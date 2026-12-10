@@ -1,0 +1,40 @@
+{
+  "finding": "main-cea-e70-label-repeats-row-57",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Main CEA rows 52-71 and searched the entire workbook for 'target population'. Main CEA!E70 ('Expected number of malaria-attributable mortalities among the target population during the SMC season in the absence of SMC') is a verbatim copy of Main CEA!E57. Row 57 (=I55*I56) genuinely counts deaths among the under-5 target population receiving SMC, whereas row 70 sits under section heading C60 ('Mortality reduction among people age 5 and older (untreated population)'), multiplies row 57 by row 69 ('Malaria mortalities among people age 5 and older per malaria mortality among 3-59-month-olds'), and feeds row 71 ('Total deaths averted among people age 5 and older'). Everywhere else in the workbook (Main CEA!E55, E57, and notes on Inputs!I109 and P115), 'target population' refers specifically to the under-5 children targeted for SMC, never to the untreated 5-and-older population. Leaving E57's wording on row 70 gives two distinct rows identical labels with different values (e.g., I57 = 5.248554503e-06 vs I70 = 4.272732556e-06) and misleads a reader about which age group row 70 counts. Category (label-mismatch), proposed wording, and impact (none) are all confirmed.",
+  "impact_check": "No recalculation needed: trace.py confirms Main CEA!E70 is a text label read by 0 cells, and the underlying formula =I57*I69 in I70:AB70 is unchanged.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E57",
+      "value": "Expected number of malaria-attributable mortalities among the target population during the SMC season in the absence of SMC"
+    },
+    {
+      "cell": "Main CEA!E70",
+      "value": "Expected number of malaria-attributable mortalities among the target population during the SMC season in the absence of SMC"
+    },
+    {
+      "cell": "Main CEA!C60",
+      "value": "Mortality reduction among people age 5 and older (untreated population)"
+    },
+    {
+      "cell": "Main CEA!I70",
+      "formula": "=I57*I69",
+      "value": 4.272732556e-06
+    },
+    {
+      "cell": "Main CEA!I57",
+      "formula": "=I55*I56",
+      "value": 5.248554503e-06
+    },
+    {
+      "cell": "Main CEA!I71",
+      "formula": "=I68*I70",
+      "value": 4.537089065e-07
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
