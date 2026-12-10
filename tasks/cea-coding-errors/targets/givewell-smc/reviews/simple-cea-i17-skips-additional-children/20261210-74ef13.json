@@ -1,0 +1,33 @@
+{
+  "finding": "simple-cea-i17-skips-additional-children",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Simple CEA rows 10-22 via rows.py, trace.py, and recalc.py, and checked the sister ITN Simple CEA tab. In SMC Simple CEA, row 12 ('Proportion of reached children who would have received SMC in the absence of the program', entered as 0) feeds row 13 ('Number of additional children receiving SMC as a result of the program', =I11*(1-I12)), and row 12 is even surfaced on Sensitivity analysis row 30. Yet row 17 ('Number of deaths averted among people under age five') uses =I11*I14*I15*I16 across all 20 location columns I:AB, skipping row 13 and going back to row 11. trace.py confirms row 13 is read by 0 cells anywhere in the workbook, leaving both row 12 and row 13 completely disconnected from Simple CEA's outputs (rows 17, 20, 22, 40, 41). No note explains why row 13 is bypassed. Two minor metadata notes on the finding: (1) under TASK.md, impact.size should be 'latent' rather than 'none' since editing Simple CEA row 12 fails to move Simple CEA outputs (rows 17, 40, 41) unless row 17 reads row 13; (2) proposed_fix lists only three cells (I17, J17, AB17) rather than the full range Simple CEA!I17:AB17.",
+  "impact_check": "With current inputs (row 12 = 0), changing Simple CEA!I17:AB17 to =I13*I14*I15*I16 leaves all cells unchanged (+0%). Latent check with recalc.py setting Simple CEA!J12=0.25: without fix, Simple CEA!J13 falls 1283379.904 -> 962534.9277 (-25.0%), while J17 (3439.800323), J40 (16.35764776), and J41 (3468.981118) stay unchanged (+0%). With the fix =I13*I14*I15*I16, J17 falls to 2579.850242 (-25.0%), J40 falls to 12.26823582 (-25.0%), and J41 rises to 4625.308158 (+33.3%).",
+  "evidence": [
+    {
+      "cell": "Simple CEA!I12",
+      "value": 0
+    },
+    {
+      "cell": "Simple CEA!I13",
+      "formula": "=I11*(1-I12)"
+    },
+    {
+      "cell": "Simple CEA!I17",
+      "formula": "=I11*I14*I15*I16"
+    },
+    {
+      "cell": "Simple CEA!J13",
+      "value": 1283379.904
+    },
+    {
+      "cell": "Simple CEA!J17",
+      "value": 3439.800323
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}

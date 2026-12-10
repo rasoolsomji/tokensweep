@@ -1,0 +1,40 @@
+{
+  "finding": "leveragefunging-c81-scenario-3-misdescribed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs!E116 (text and note), LeverageFunging!C81, I38, I83, I105, and the sister ITN workbook in sources/1VEtie59Tg (LeverageFunging!C81, I83, and Inputs!E197). In SMC, LeverageFunging!I83 (=I21*(1-I38)) removes domestic government spending in proportion to program shrinkage (all of it in the 14 columns where I38 = 0) and LeverageFunging!I105 (=SUM(I89,I99)) counts Scenario 3's resulting shift as leverage—matching the updated row labels in Inputs!E116 and LeverageFunging!E32/E38 ('Other actors' upstream costs would stay the same (downstream costs would shrink...)'). Yet the block header LeverageFunging!C81 still says 'Scenario 3: The government would spend the same amount and the program would be smaller', and the note on Inputs!E116 explicitly states 'The government would continue funding the program at the same level as it currently does. Government financial costs are neither leveraged nor \"funged\".' Comparison with the sister ITN CEA (1VEtie59Tg) confirms which side is stale: 1VEtie59Tg has the identical formula in LeverageFunging!I83 (=I21*(1-I38)), but its C81 header ('Scenario 3: Other upstream costs would stay the same and the program would be smaller') and Inputs!E197 note ('In-kind government costs are partially leveraged because the program gets smaller...') were updated to match. Category (label-mismatch), explanation, and impact ('none') are all confirmed.",
+  "impact_check": "No recalculation applies to fixing the header text and note (trace.py confirms LeverageFunging!C81 and Inputs!E116 are read by 0 cells, and Scenario 3 probability is currently 0 across all columns). Verified the author's contextual check: setting Inputs!I116:AB116=0.2 moves Main CEA!I193 by +0% (still 13.31086766 since I38=0 makes Scenario 3 identical to Scenario 4), L193 by +0.161% (10.28276323 -> 10.29936323), and AA193 by +0.207% (8.013238575 -> 8.02983857), whereas zeroing I83:AB83 as the stale E116 note implies raises I193 to 13.34643422 (+0.267%), Z193 to 5.258752228 (+0.542%), and AB193 to 6.700544863 (+0.540%).",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!C81",
+      "value": "Scenario 3: The government would spend the same amount and the program would be smaller"
+    },
+    {
+      "cell": "Inputs!E116",
+      "value": "Scenario 3: Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"
+    },
+    {
+      "cell": "LeverageFunging!I83",
+      "formula": "=I21*(1-I38)",
+      "value": 0.00117963232
+    },
+    {
+      "cell": "LeverageFunging!I105",
+      "formula": "=SUM(I89,I99)"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "LeverageFunging!C81",
+      "value": "Scenario 3: Other upstream costs would stay the same and the program would be smaller"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "LeverageFunging!I83",
+      "formula": "=I21*(1-I38)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
