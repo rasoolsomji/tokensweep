@@ -1,0 +1,46 @@
+{
+  "finding": "main-cea-i66-reads-mortality-not-incidence",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Main CEA rows 46-49, 61-69, and 74-77 via rows.py and recalc.py. Row 47 is the expected reduction in under-5 malaria incidence, row 48 (H48 = Inputs!H50 = 1) is the ratio of mortality reduction to incidence reduction, and row 49 (=I47*$H48) is the expected reduction in under-5 malaria mortality. In the 5-and-older block, row 66 is explicitly labeled 'Expected reduction in malaria incidence among people age 5 and older', row 67 re-feeds =H48, and row 68 (=I66*$H67) converts row 66 into the 5-and-older mortality reduction; row 77 (=I66*I56*I75) also consumes row 66 as an incidence reduction (parallel to under-5 row 76 =I47*I56*I74). Yet row 66 across all 20 columns I66:AB66 uses =I49*$H65 instead of =I47*$H65, pulling the under-5 mortality reduction (which already includes H48). Whenever Inputs!H50 != 1, this double-applies H48 to 5+ mortality in row 68 (H48^2) and erroneously applies the mortality ratio to 5-14 incidence in row 77. No note explains or justifies this. Two minor metadata notes: (1) under TASK.md, impact.size should be 'latent' rather than 'none' since changing the live input Inputs!H50 moves Main CEA!I193:AB193 erroneously; (2) proposed_fix names only Main CEA!I66 instead of the full range Main CEA!I66:AB66.",
+  "impact_check": "With current Inputs!H50 = 1, changing Main CEA!I66:AB66 to =I47*$H65 leaves all outputs unchanged (+0%). Latent check with recalc.py setting Inputs!H50 = 0.8: without fix, Main CEA!I66 drops -20% (0.106187 -> 0.084950), I68 drops -36% (0.106187 -> 0.067960), I77 drops -20% (0.022432 -> 0.017946), I193 drops 13.31086766 -> 11.49244548 (-13.7%), and W193 drops 16.51671098 -> 13.92482646 (-15.7%). With the fix =I47*$H65, I66 and I77 stay unchanged (+0%), I68 drops -20% (0.106187 -> 0.084950), I193 is 11.62053832 (-12.7%), and W193 is 14.29222711 (-13.5%).",
+  "evidence": [
+    {
+      "cell": "Main CEA!E47",
+      "value": "Expected reduction in malaria incidence among children under age 5 receiving SMC"
+    },
+    {
+      "cell": "Main CEA!I49",
+      "formula": "=I47*$H48"
+    },
+    {
+      "cell": "Main CEA!E66",
+      "value": "Expected reduction in malaria incidence among people age 5 and older"
+    },
+    {
+      "cell": "Main CEA!I66",
+      "formula": "=I49*$H65"
+    },
+    {
+      "cell": "Main CEA!H67",
+      "formula": "=H48",
+      "value": 1
+    },
+    {
+      "cell": "Main CEA!I68",
+      "formula": "=I66*$H67"
+    },
+    {
+      "cell": "Main CEA!I76",
+      "formula": "=I47*I56*I74"
+    },
+    {
+      "cell": "Main CEA!I77",
+      "formula": "=I66*I56*I75"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}

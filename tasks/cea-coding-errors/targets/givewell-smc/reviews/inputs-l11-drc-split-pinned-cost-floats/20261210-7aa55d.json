@@ -1,0 +1,42 @@
+{
+  "finding": "inputs-l11-drc-split-pinned-cost-floats",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs!L11:O13, Inputs!L16:O16, their cell notes, Chad's cost formula in J16, Togo's values in AA11:AA16, and recalc.py sensitivity tests. For all four DRC columns (L:O), the funding-share rows 11-13 are hard-pinned to Togo (=$AA11, =$AA12, =$AA13), with notes stating 'we use our most expensive Sahelian cost estimates (Togo) as a best guess'. By contrast, row 16 (cost per SMC cycle) uses a dynamic =max($I$16:$J$16,$Q$16:$Y$16,$AA$16). Currently Togo (AA16 = 1.932602162) exceeds Chad (J16 = 2.144263*0.9 = 1.9298367) by only 0.14%. Because Chad's 10% downward adjustment is a rough judgment call, any slight revision to Chad's or Togo's cost causes L16:O16 to switch to Chad while L11:O13 remain locked to Togo's outlier funding split (50.1% grantee / 43.9% other philanthropic / 5.9% domestic government vs Chad's 90.2% / 0% / 9.8%), silently mixing two different countries' cost parameters. No note justifies linking row 16 dynamically while pinning rows 11-13 statically. Category (inconsistent-formula), latent impact, and tying both blocks to the same proxy (either =$AA16 or dynamic lookup for rows 11-13) are confirmed.",
+  "impact_check": "With current inputs, setting Inputs!L16:O16==$AA16 leaves Main CEA!L193:O193 unchanged (+0%). Latent check with recalc.py setting Inputs!J16==2.144263*0.91 (1.95127933, overtaking Togo): with published formulas, Inputs!L16 rises to 1.95127933 while L11:O13 stay on Togo, pulling Main CEA!L193:O193 down by -0.91% to -0.92% (L193 10.28276323 -> 10.18949858, O193 12.89188529 -> 12.77364677). Pinning L16:O16 to =$AA16 keeps L193:O193 unchanged; moving L11:O13 to Chad alongside row 16 instead raises L193:O193 by +3.23% to +3.24% (L193 -> 10.61487622, O193 -> 13.30965021).",
+  "evidence": [
+    {
+      "cell": "Inputs!L11",
+      "formula": "=$AA11",
+      "value": 0.5014996177
+    },
+    {
+      "cell": "Inputs!L12",
+      "formula": "=$AA12",
+      "value": 0.439374142
+    },
+    {
+      "cell": "Inputs!L13",
+      "formula": "=$AA13",
+      "value": 0.0591262403
+    },
+    {
+      "cell": "Inputs!L16",
+      "formula": "=max($I$16:$J$16,$Q$16:$Y$16,$AA$16)",
+      "value": 1.932602162
+    },
+    {
+      "cell": "Inputs!AA16",
+      "value": 1.932602162
+    },
+    {
+      "cell": "Inputs!J16",
+      "formula": "=2.144263*0.9",
+      "value": 1.9298367
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
