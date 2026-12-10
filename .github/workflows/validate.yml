@@ -6,6 +6,11 @@ name: Validate records
 on:
   pull_request_target:
     types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to check
+        required: true
 
 permissions:
   contents: read
@@ -14,13 +19,16 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Fetch the pull request as data
+      - name: Fetch the base branch and the pull request
         env:
-          PR: ${{ github.event.pull_request.number }}
-        run: git fetch --no-tags origin "pull/${PR}/head:refs/remotes/pr/head"
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          git init -q gate
+          cd gate
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --no-tags origin "refs/heads/${BASE}:refs/remotes/origin/base" "pull/${PR}/head:refs/remotes/pr/head"
+          git checkout -q refs/remotes/origin/base
       - name: Check the pull request
+        working-directory: gate
         run: python3 .github/check_pr.py HEAD refs/remotes/pr/head
