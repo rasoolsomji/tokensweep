@@ -1,0 +1,35 @@
+{
+  "id": "inputs-o115-togo-pbo-single-bioassay",
+  "snapshot": "fbb9439edfb6",
+  "unit": "inputs-r0072-r0127",
+  "category": "other",
+  "cells": ["Inputs!O115"],
+  "claim": "Inputs!O115 (Togo, average mosquito mortality in pyrethroid-plus-PBO bioassays, 0.928) is the result of the first of Togo's four bioassays only, not their average (0.962), because the cited analysis divides by 100 inside AVERAGE(FILTER(...)) in the Togo column alone; the paired pyrethroid-only figure in O116 is the average of all four.",
+  "evidence": [
+    {"cell": "Inputs!O115", "value": 0.928},
+    {"cell": "Inputs!O116", "value": 0.1115},
+    {"source": "14G_rG5755", "cell": "Info for insecticide resistance!O22", "formula": "=average(filter('Matched standard and synergist '!$H$2:$H$409,'Matched standard and synergist '!$A$2:$A$409=O1,'Matched standard and synergist '!$I$2:$I$409<>\"N/A\")/100)", "value": 0.928},
+    {"source": "14G_rG5755", "cell": "Info for insecticide resistance!O23", "formula": "=average(filter('Matched standard and synergist '!$I$2:$I$409,'Matched standard and synergist '!$A$2:$A$409=O1,'Matched standard and synergist '!$I$2:$I$409<>\"N/A\"))/100", "value": 0.1115},
+    {"source": "14G_rG5755", "cell": "Info for insecticide resistance!O21", "value": 4},
+    {"source": "14G_rG5755", "cell": "Matched standard and synergist !H28", "value": 92.8},
+    {"source": "14G_rG5755", "cell": "Matched standard and synergist !H29", "value": 100},
+    {"source": "14G_rG5755", "cell": "Matched standard and synergist !H30", "value": 92},
+    {"source": "14G_rG5755", "cell": "Matched standard and synergist !H31", "value": 100},
+    {"source": "14G_rG5755", "cell": "Matched standard and synergist !I28", "value": 7.5},
+    {"source": "14G_rG5755", "cell": "Matched standard and synergist !I29", "value": 14.8},
+    {"source": "14G_rG5755", "cell": "Matched standard and synergist !I30", "value": 7.5},
+    {"source": "14G_rG5755", "cell": "Matched standard and synergist !I31", "value": 14.8}
+  ],
+  "expected": "The average over the same four Togo bioassays that O116 averages: (92.8 + 100 + 92 + 100) / 4 / 100 = 0.962.",
+  "proposed_fix": [{"cell": "Inputs!O115", "value": 0.962}],
+  "explanation": "To be clear about what kind of slip this is: O115 is a faithful copy of the cell its row cites (GW's insecticide resistance analysis, Info for insecticide resistance!O22). The slip is in that cell's formula, and its result is carried into this workbook. Row 115's label is 'Average mosquito mortality rate found in bioassays of pyrethroid plus PBO' and row 116's is 'Average mosquito mortality rate found in the same bioassays of pyrethroid only'. The cited analysis has four matched Togo bioassays (O21 = 4; rows 28:31 of 'Matched standard and synergist '). Their pyrethroid-only results are 7.5, 14.8, 7.5, 14.8, mean 11.15, and O116 = 0.1115: all four. Their PBO results are 92.8, 100, 92, 100, mean 96.2, but O115 = 0.928, which is exactly the first row (92.8/100; the source cell's cached result is 0.9279999999999999). The reason is visible in the source formulas. Every other country's column, and Togo's own pyrethroid-only cell O23, is average(filter(...))/100. Togo's PBO cell O22 alone is average(filter(...)/100), with the division inside AVERAGE. In Google Sheets, arithmetic on an array outside ARRAYFORMULA keeps only the first element, so AVERAGE receives a single number. The stored result confirms this independently of any view about Sheets semantics: 0.928 is the first bioassay and is not the mean of the four. Innocent explanations I looked for: a note saying only one Togo bioassay is used (the source note on O21:O23 and the workbook note on O115 say only that Togo's bioassays date from 2013, and the count cell says 4); de-duplication (rows 28:29 and 30:31 look like the same two assays from two datasets, but de-duplicating gives (92.8+100)/2 = 0.964, not 0.928, and O116 uses all four). The effect is that Togo's 'proportion of resistance that remains when using PBO' (Insecticide resistance!O29 = (1-O27)/(1-O28)) is computed from a one-assay numerator and a four-assay denominator.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Inputs!O115=0.962': Main CEA!O203 8.806165397 -> 8.959489017 (+1.74%); Main CEA!O225 7966.478396 -> 7829.756203 (-1.72%). Only the Togo column moves. This workbook is superseded; the newer version in sources/1v3WuUPQEY has no Togo column and I found no 0.928 among its inputs, so I cannot say the slip survives there. The broken formula itself is still in the cited analysis as downloaded on 2026-12-10."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

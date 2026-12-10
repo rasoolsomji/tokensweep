@@ -1,0 +1,19 @@
+{
+  "finding": "inputs-q30-state-rates-not-gbd",
+  "verdict": "refuted",
+  "reasoning": "The typed values are not stale or left behind: they are the published result of the analysis that row 30 cites. Inputs!AE30 ('GW's analysis of malaria burden in SMC-eligible countries') links to workbook 1kQkG42-Kr, snapshotted under sources/1kQkG42-Kr. Its 'Nigeria' tab row 52, 'Adjusted under-5 malaria mortality rate per 100,000 people per year' (=$C$47*(1+I50*(1+I51))), holds Bauchi I52 = 553.5002561, Borno O52 = 357.0959242, FCT U52 = 333.2826595, Kebbi AA52 = 715.6198922, Kogi AG52 = 372.6843037, Nasarawa AM52 = 360.6751875, Oyo AS52 = 288.9397495, Plateau AY52 = 365.7640205, Sokoto BE52 = 588.0875868. Rounded to whole numbers these are exactly Inputs!Q30:Y30 (554, 357, 333, 716, 373, 361, 289, 366, 588), all nine. That row is a deliberate construction: the GBD 2021 national rate (C44 = 338.64) is raised by 30.8% for other national sources (IGME, DHS, MICS; weights explained in the note on A42), then moved toward each state by a weighted average of the state/national differences across sources (row 50) and regressed toward the national figure (row 51, with a note on I51 explaining why Bauchi is regressed by 40% instead of 15%). So the rate GiveWell means to use for each state is its own multi-source estimate, not the raw GBD 2021 state rate, and replacing Q30:Y30 with the GBD table would override a documented modelling choice. This is the 'deliberate use of GiveWell's own subnational rates' explanation that the finding considered and could not check without the source workbook. What I verified of the finding's facts, all correct as far as they go: the GBD 2021 state rate table (GBD estimates BF:BQ) is read by no formula; the typed rates are 6% to 85% above it; state deaths / GBD state rate sums to 37,117,842.5 against H1450 = 37,117,842; and rows 22, 24, 25 and 36 for the Nigerian columns are raw GBD 2021 state death counts (the source workbook's Nigeria J8, J10, J11 hold the same figures, e.g. 8241.349008 all-ages deaths for Bauchi). What remains true but is not an error in the sense of this task: Counterfactual malaria row 23 ('Implied population of people under age 5') divides a raw GBD death count by an adjusted rate, so for the Nigerian columns it is not a real population (Kebbi 539,548 against about 996,000 on GBD's own figures). That has no effect on results, because row 28 reduces to rate x (3-59-month share of under-5 deaths) / 0.95 and the population cancels; the death counts only supply the age split. The unread pasted table is harmless clutter. I had first drafted this review as 'confirmed' from the workbook alone; the cited source settles it the other way.",
+  "impact_check": "My own run of the finding's proposed values (the nine GBD 2021 state rates set directly, since recalc.py cannot evaluate FILTER): Main CEA!Q193 49.5320273 -> 42.13082475 (-14.94%), R193 55.53456784 -> 40.41083897 (-27.23%), T193 61.52736635 -> 38.14047605 (-38.01%), W193 16.51671098 -> 15.86267302 (-3.96%), Y193 55.98446773 -> 40.93606162 (-26.88%); T214 918.3089062 -> 1682.554502 (+83.22%); the 11 non-Nigerian columns unchanged. The arithmetic in the finding is reproduced, but it measures the effect of replacing GiveWell's adjusted estimate with the raw GBD figure, not the effect of an error. The impact of the actual state of the sheet is none.",
+  "evidence": [
+    {"cell": "Inputs!Q30", "value": 554},
+    {"cell": "Inputs!T30", "value": 716},
+    {"cell": "Inputs!W30", "value": 289},
+    {"cell": "Inputs!AE30", "value": "GW's analysis of malaria burden in SMC-eligible countries"},
+    {"cell": "GBD estimates!BN8", "value": 450.2168085},
+    {"cell": "GBD estimates!BN25", "value": 387.7121125},
+    {"cell": "Counterfactual malaria!Q23", "formula": "=Q8/Q22*100000"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

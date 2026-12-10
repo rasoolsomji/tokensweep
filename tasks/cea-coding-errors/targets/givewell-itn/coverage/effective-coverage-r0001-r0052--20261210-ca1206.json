@@ -1,0 +1,68 @@
+{
+  "unit": "effective-coverage-r0001-r0052",
+  "snapshot": "fbb9439edfb6",
+  "completed": true,
+  "checked": "All 187 formula cells in rows 1-52, every row, not a sample. Pull-through rows 8-11, 14-17, 23, 24, 33, 41, 45, 51 (each F:P =Inputs!<same column>, row 11 also E): checked by script over the cells files that every cell reads the same column of one Inputs row, that the Inputs row label is character-for-character the label here, and that values agree; also ran trace.py --brief on rows 4-17 (no column-header flags). Row 4 (='Main CEA'!F203 etc.): confirmed it reads the headline row for the same column. Calc cells H18, H19, H20, H27, H28, H29, H30, H34, H35, H36, H37, H40, H42, H48 and I52:P52: traced reference by reference with trace.py (labels, units, $ anchoring, range ends, readers), recomputed each stored value by hand from its inputs, and checked what reads each row (every row is read downstream except display row 4). Read the full notes on Inputs E35, E44, E47, E48, E54, E60 and Effective coverage E40, E42 in the notes files and checked each typed input against its note: H8=100% (note: coverage stayed above targets), H17=0.33 (note: one-third less damage, consistent with 1-H17 in H18:H19), H41=-15% (note: about 15% worse, rounded to nearest 5), J51=-0.1737 (note: -17.4%), sign conventions of H41 and J51 against (1+x) in H42 and row 52. Listed every non-formula cell in the unit by script: there are no typed numbers, only labels, unit/type tags and dashes. Ran recalc.py for both findings (as written and corrected, several input settings) and for the alternative reading of row 17. Checked both mechanical leads on row 4.",
+  "not_checked": "The typed Inputs values themselves (Inputs rows 35-60) against their cited source workbooks: the target has no sources/ folder, and those cells belong to unit inputs-r0001-r0070. I checked them only against their notes and for plausibility/monotonicity. Did not audit rows 54 onward of this tab or the Net decay model tab beyond reading them to see how rows 34-36, 40, 48 and 52 are used.",
+  "findings": [
+    "effective-coverage-h27-insecticide-term-misapplied",
+    "effective-coverage-e17-ratio-label-is-reduction"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effective coverage!F4:P4",
+      "suspicion": "Mechanical lead 3: row label ('Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet for visibility)') does not match the source row label; the label also names a tab 'Main calcs' that does not exist (the tab is 'Main CEA').",
+      "why_dismissed": "The row reads Main CEA row 203, the headline cost-effectiveness row, column for column, which is what the label describes. The stale tab name is wording only and the same text appears on the Inputs tab; nobody would be misled about what the number is."
+    },
+    {
+      "cells": "Effective coverage!I4:P4",
+      "suspicion": "Mechanical lead 8: calculated numbers that nothing reads.",
+      "why_dismissed": "A display row repeated at the top of the tab 'for visibility', as its label says."
+    },
+    {
+      "cells": "Effective coverage!H27",
+      "suspicion": "H8 is labelled 'Percentage of nets remaining in use two years after the CTN distributions' (an end-of-period figure) but is used as (1-H8) in a row labelled 'Coverage years lost per year', where an average over the two years would be the like-for-like counterpart of rows 9-11 ('Average percentage ... during the Nth year').",
+      "why_dismissed": "H8 is 100% and its note argues coverage stayed above target throughout the trial, so nothing changes; how to turn an end-point attrition figure into a per-year loss is a modelling choice I cannot show to be unintended."
+    },
+    {
+      "cells": "Effective coverage!H34:H36",
+      "suspicion": "Year 3 of grantee ITNs is compared with a CTN loss rate (H27) that is a two-year average, and H33 is tagged 'Arbitrary value' on the Inputs tab although H$33-(H28-H$27) only makes sense if it is exactly 1 (losses are fractions of one coverage year, so a different reference value would not scale through).",
+      "why_dismissed": "Both follow from the model's stated design: trial CTNs are the reference and are defined as providing 1 coverage year per year. Modelling, not a mechanical slip. The 'Arbitrary value' source tag is on Inputs!R51, outside this unit, and is at most imprecise."
+    },
+    {
+      "cells": "Effective coverage!H42",
+      "suspicion": "Reads H37 rather than H40, the row the 'Adjustment for generic ITNs' section sets up as its starting point; H48 uses H40.",
+      "why_dismissed": "H40 is =H37, so the two can never differ. Untidy only."
+    },
+    {
+      "cells": "Effective coverage!H40",
+      "suspicion": "Type tag 'calc' on a row that only repeats H37 (the Key's 'feed' type), and E11 is a formula (=Inputs!E38) where every other label in the unit is typed.",
+      "why_dismissed": "Imprecise type tag and a harmless label formula; excluded by the task rules."
+    },
+    {
+      "cells": "Effective coverage!I52:P52",
+      "suspicion": "IF(I51<>\"-\",(1+I51),1) might mis-handle the dash or apply the DRC adjustment to the wrong column; $H48 anchoring.",
+      "why_dismissed": "Row 51 holds '-' in every column but J (from Inputs!I60:P60), the test is on the same column, J52 = 2.11198*(1-0.1737044) = 1.74512 and the other columns equal H48. $H48 is correctly column-anchored."
+    },
+    {
+      "cells": "Effective coverage!H20",
+      "suspicion": "AVERAGE(H18:H19) might leave out a third year.",
+      "why_dismissed": "The label says two-year period, the trials ran two years, and there is no year-3 CTN row; the range is the two CTN rows exactly."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!J60, Inputs!J68:J70",
+      "note": "The DRC durability adjustment enters twice with slightly different sizes. Effective coverage!J52 applies Inputs!J60 (-17.37%) to the three-year total (1.7451), while Effective coverage!J82:J84 apply Inputs!J68:J70 (-11.65%, -16.10%, -32.47%) year by year, and those three years sum to 1.7340, which is -17.90% against the non-DRC total (I82:I84 sum 2.1120 = H48). If J60 was meant to be the coverage-weighted result of the three yearly adjustments, one of the two sets may be stale relative to the other or to the current yearly weights (H34:H36). I could not check the cited 'GW's analysis of DRC net durability' workbook (no sources/ folder), so this is only a suspicion."
+    },
+    {
+      "cells": "Inputs!R51",
+      "note": "Source tag 'Arbitrary value' for the reference value of 1 coverage year per trial CTN. Effective coverage!H34:H36 (=H$33-(H28-H$27)) are only correct when it is exactly 1, so the value is a normalisation rather than arbitrary. Probably just wording; mentioned in case the Inputs auditor sees it differently."
+    }
+  ],
+  "feedback": "1) trace.py --brief on pull-through rows prints two lines per cell (about 300 lines for rows 4-17) and gives no row-level verdict. A one-line summary per row ('F:P read Inputs row 35, same columns, label identical') would let an agent verify a 'copies the right cell' row at a glance; I wrote a read-only script to compare labels and values instead. 2) trace.py cuts notes at about 700 characters and row labels at about 140; the E35 note was cut mid-sentence and long labels lose their distinguishing tail ('...from gran'). The decisive phrase for one of my findings ('one-third less damage') sits at the very end of its note and only just survived. Print the note in full in non-brief mode, or say that it is truncated and where the full text is. 3) The category table has no home for 'a term of a formula is built from the wrong factor' when it is not a wrong reference, an IF/lookup, or a neighbour inconsistency; I used 'other'. 'logic-slip' could be widened to cover it. 4) Step 5 ('check every entered number in the unit') is unclear for a unit like this one that has no typed numbers but fourteen rows pulling inputs: step 6 says the Inputs values belong to another unit, so I checked them only against their notes. Say so explicitly. 5) Target README: 'This target has no sources/ folder yet' but there is a folder called source/ (the workbook itself), which is easy to mistake for it; and this unit's inputs all cite 'GW's model of ITN coverage years compared to CTNs' and 'GW's analysis of DRC net durability', which are exactly the workbooks needed to settle my first finding and my handoff. 6) The README's remark that the workbook is superseded makes every impact statement conditional on a version that is not in the repository; a snapshot of the newer version, or a note of which tabs changed, would let agents avoid filing what is already fixed. 7) new.py coverage sets completed to false by default, which is easy to leave unchanged; validate.py could warn when completed is false and not_checked is empty.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

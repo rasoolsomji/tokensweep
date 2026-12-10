@@ -1,0 +1,106 @@
+{
+  "id": "inputs-z30-south-sudan-contradicts-note",
+  "snapshot": "3157f3345b78",
+  "unit": "inputs-r0001-r0058",
+  "category": "transcription-error",
+  "cells": [
+    "Inputs!Z30",
+    "Inputs!Z39:Z40"
+  ],
+  "claim": "Inputs!Z30, Z39 and Z40 (South Sudan under-5 malaria mortality rate and under-5 / 5-14 incidence, per 100k) hold 280, 46,489 and 19,498, which are 0.797x and 0.664x the national GBD 2021 figures for South Sudan in the GBD estimates tab (351.4, 70,025 and 29,370), although the column's own note (attached to Z33) says the Northern Bahr El Ghazal subnational estimates were set aside 'in favor of national-level data from IHME'; either the three cells should hold the national values or the note no longer describes the inputs.",
+  "evidence": [
+    {
+      "cell": "Inputs!Z2",
+      "value": "South Sudan"
+    },
+    {
+      "cell": "Inputs!Z3",
+      "value": "Northern Bahr El Ghazal "
+    },
+    {
+      "cell": "Inputs!Z30",
+      "value": 280
+    },
+    {
+      "cell": "GBD estimates!X49",
+      "value": "South Sudan"
+    },
+    {
+      "cell": "GBD estimates!AD49",
+      "value": 351.3933147
+    },
+    {
+      "cell": "Inputs!Z39",
+      "value": 46489
+    },
+    {
+      "cell": "GBD estimates!AI139",
+      "value": "South Sudan"
+    },
+    {
+      "cell": "GBD estimates!AK139",
+      "value": "<5 years"
+    },
+    {
+      "cell": "GBD estimates!AO139",
+      "value": 70024.86165
+    },
+    {
+      "cell": "Inputs!Z40",
+      "value": 19498
+    },
+    {
+      "cell": "GBD estimates!AK140",
+      "value": "5-14 years"
+    },
+    {
+      "cell": "GBD estimates!AO140",
+      "value": 29369.73005
+    },
+    {
+      "cell": "Inputs!Z22",
+      "value": 99
+    },
+    {
+      "cell": "GBD estimates!S274",
+      "value": 5489.937084
+    },
+    {
+      "cell": "Inputs!Z33",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!AA30",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"FILTER('GBD estimates'!$AD$4:$AD$54,'GBD estimates'!$X$4:$X$54=AA$2)\"),194.2996635)"
+    },
+    {
+      "cell": "Inputs!AA39",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"FILTER('GBD estimates'!$AO$4:$AO$156,'GBD estimates'!$AI$4:$AI$156=AA$2,'GBD estimates'!$AK$4:$AK$156=\"\"<5 years\"\")\"),63337.56905)"
+    }
+  ],
+  "expected": "If the note is current, the three cells should hold the South Sudan rows of the national GBD 2021 tables (351.39 for Z30, 70,024.9 for Z39, 29,369.7 for Z40), which is what Togo's AA30, AA39 and AA40 pull by FILTER. If the subnational values are the intended ones, the note on Z33 should say so instead of saying they were ignored.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!Z30",
+      "formula": "=FILTER('GBD estimates'!$AD$4:$AD$54,'GBD estimates'!$X$4:$X$54=Z$2)"
+    },
+    {
+      "cell": "Inputs!Z39",
+      "formula": "=FILTER('GBD estimates'!$AO$4:$AO$156,'GBD estimates'!$AI$4:$AI$156=Z$2,'GBD estimates'!$AK$4:$AK$156=\"<5 years\")"
+    },
+    {
+      "cell": "Inputs!Z40",
+      "formula": "=FILTER('GBD estimates'!$AO$4:$AO$156,'GBD estimates'!$AI$4:$AI$156=Z$2,'GBD estimates'!$AK$4:$AK$156=\"5-14 years\")"
+    }
+  ],
+  "explanation": "The note. Column Z is South Sudan / Northern Bahr El Ghazal. Its only burden note sits on Z33 and reads: 'We created subnational malaria burden estimates specific to Northern Bahr El Ghazal, but we are choosing to ignore these estimates in favor of national-level data from IHME based on: -a) Our understanding is that MAP is geospatially smoothing burden data, which in this case could bias estimates of malaria burden in Northern Bahr El Ghazal state downward ... -b) MAP's data implies a population estimate for Northern Bahr El Ghazal state that are ~60% lower than the census-based estimate ... -c) Malaria Consortium has told us that malaria burden in South Sudan could be much higher than what is reported'. So the stated intent is that the South Sudan burden inputs are the national IHME figures, and that the subnational ones are biased low. The values. The workbook carries the national IHME (GBD 2021) figures for South Sudan in the GBD estimates tab: under-5 malaria death rate 351.39 per 100k (AD49), under-5 incidence 70,024.9 (AO139), 5-14 incidence 29,369.7 (AO140). The typed inputs are 280, 46,489 and 19,498. The two incidence cells are the national pair multiplied by one common factor: 46489/70024.86 = 0.66389 and 19498/29369.73 = 0.66388. The rate is the national rate times 0.7968. That is the same signature as the other subnationally adjusted columns, where both incidence cells are the national GBD 2021 pair times a single location factor (Burkina Faso 0.73795/0.73795, Chad 1.04208/1.04206, Haut-Katanga 0.91305/0.91306, Nampula 0.98873/0.98873) and the rate carries a different factor. A national-level figure would have a factor of 1, as Togo (AA) does. The typed values are also below national, which is the direction the note says the rejected subnational estimates are biased. The death counts in Z22, Z24, Z25 and Z36 (99, 7, 48, 135) are 1.8% of the national counts, so they are area-specific too, but only their ratios enter the model and those match the national ratios to rounding. So the cells hold what looks like the Northern Bahr El Ghazal estimates that the note says were dropped. I cannot tell from the workbook which side is out of date: the values may not have been replaced after the decision in the note, or the note may be left over from an earlier version. Innocent explanations considered. (1) 'National-level data from IHME' from an older GBD round: ruled out for incidence, because the 5-14 / under-5 ratio of the typed pair (0.41941) equals the GBD 2021 national ratio (0.41942) to four significant figures, while that ratio differs between countries in the second decimal (0.410 to 0.456), so the typed pair is the GBD 2021 national pair rescaled. (2) A workbook-wide adjustment applied to every location: Togo's cells are unscaled FILTERs on the same tables, and the factors differ by location. (3) The note refers only to some rows: it speaks of 'malaria burden estimates' in general and is the only note on a burden input in column Z; Z30, Z39 and Z40 carry no cell notes, and the label note on E39 is only about using under-5 incidence as a proxy for 3-59 months. (4) 'National-level data' passed through some further adjustment that I cannot see: the country-level columns I, J and K are also scaled relative to the national tables, so the linked analysis evidently does more than copy GBD; if it has a step that turns national South Sudan figures into these values, the note is merely terse. I could not rule this out from the workbook. I am confident that the cells do not hold the national IHME figures the workbook itself carries; I cannot tell whether the cells or the note are out of date, and a stale note is about as likely as stale values.",
+  "impact": {
+    "size": "unknown",
+    "basis": "It depends on which side is out of date. If the note is stale, no output changes. If the values should be national: recalc.py --set 'Inputs!Z30=351.3933147' --set 'Inputs!Z39=70024.86165' --set 'Inputs!Z40=29369.73005' --watch 'Main CEA!Z193' --watch 'Main CEA!Z214' gives Z193 5.230381871 -> 6.664713997 (+27.42%) and Z214 (cost per life saved) 11574.54498 -> 9465.462478 (-18.22%); with Z30 alone, Z193 5.230381871 -> 6.169258395 (+17.95%). Counterfactual malaria!Z30 0.002479145522 -> 0.003111268438 (+25.50%); Counterfactual malaria!Z43 0.46489 -> 0.7002486165 (+50.63%). Only the South Sudan column changes. (FILTER is not supported by recalc.py, so the national values were set directly.)"
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

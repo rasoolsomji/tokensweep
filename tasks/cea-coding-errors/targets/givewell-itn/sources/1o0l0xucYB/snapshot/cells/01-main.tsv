@@ -1,0 +1,42 @@
+cell	type	value	format	formula	link
+A1	s	What this is: This sheet calculates GiveWell's cost-effectiveness benchmark. We define 1 unit of value as doubling consumption for one year for someone at the global poverty line ($2.15/day in 2017 PPP), then estimate the cost to achieve this in countries where we fund programs: ~$300 in nominal USD, or ~0.003 units of value per dollar. This replaces our previous benchmark, which was based on modeling GiveDirectly's cash transfers, but arrives at a similar value, preserving continuity while providing a more stable reference point. We set our bar for funding at a multiple of this benchmark, e.g. 8x our benchmark (as of November 2025).			
+B3	s	Value			
+C3	s	Notes			
+A4	s	Value of doubling consumption for one person for one year			
+B4	n	1	#,##0		
+C4	s	Set by our moral weights			https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/moral-weights
+A5	s	Global poverty line (2017 international dollars)			
+B5	n	2.15	"$"#,##0.00		
+C5	s	The new international poverty line is set at $2.15 (2017 PPP).\n\nhttps://datahelpdesk.worldbank.org/knowledgebase/articles/746163-what-is-the-2-15-poverty-line-and-based-on-this			https://datahelpdesk.worldbank.org/knowledgebase/articles/746163-what-is-the-2-15-poverty-line-and-based-on-this
+A6	s	Baseline annual consumption at the poverty line (2017 international dollars)			
+B6	n	784.75	"$"#,##0	=B5*365	
+C6	s	Calculation			
+A7	s	USD inflation factor: 2017-2024			
+B7	n	1.28	0.00		
+C7	s	Inflation Calculator			https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator
+A8	s	Baseline annual consumption (2024 international dollars)			
+B8	n	1004.48	"$"#,##0	=B6*B7	
+C8	s	Calculation\nInterpretation: $785 in 2017 international dollars buys a basket of goods. This same basket of goods costs $1,004 in 2024 international dollars, due to US inflation (international dollars are pegged to the US dollar).			
+A9	s	PPP adjustment factor (local price level relative to US, 2024)			
+B9	n	0.2991033317	0.0000	=average(B14:B19)	
+C9	s	We take an average of countries we think are broadly representative of the countries where GiveWell funds programs.			
+A10	s	Baseline annual consumption in representative countries, adjusted for purchasing power (2024 nominal USD)			
+B10	n	300.4433146	"$"#,##0	=B8*B9	
+C10	s	Calculation\nInterpretation: In countries mentioned above, only $300 in nominal 2024 USD is needed to buy what would cost $1,004 in the United States in 2024. This accounts for both the exchange rate and these countries' lower cost of living relative to the US.			
+A11	s	Units of value per dollar spent, benchmark			
+B11	n	0.003328414884	#,##0.00000	=B4/B10	
+C11	s	Calculation			
+A13	s	PPP adjustment factor (local price level relative to US, 2024)			
+A14	s	Kenya			
+B14	n	0.33328531			
+A15	s	Congo, Dem. Rep.			
+B15	n	0.3786767			
+A16	s	Malawi			
+B16	n	0.27339903			
+A17	s	Nigeria			
+B17	n	0.12530577			
+A18	s	Burkina Faso			
+B18	n	0.34090383			
+A19	s	Chad			
+B19	n	0.34304935			
+A20	s	Source: World Bank data			https://data.worldbank.org/indicator/PA.NUS.PPPC.RF

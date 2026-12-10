@@ -1,0 +1,68 @@
+{
+  "unit": "main-cea-r0001-r0057",
+  "snapshot": "fbb9439edfb6",
+  "completed": true,
+  "checked": "Every formula row in Main CEA rows 1 to 57, in order: 4, 8, 11, 12, 13, 16, 19, 20, 21, 24, 25, 28, 29, 34, 35, 36, 37, 38, 41, 42, 43, 44, 47, 48, 49, 50, 51, 52, 55, 56, 57. For each I stated the label and unit, read the formula, and traced every reference: trace.py --brief over F:P for every row (all columns), and full trace.py on column I (and H where the formula lives in H) for every calc row, including the list of readers. Pull rows (4, 8, 11-13, 28, 35, 36, 41, 43, 47-49) were checked to land on the row with the same label in Inputs / Effective coverage / Main CEA row 203, in the same column; I confirmed row 203 is the last cost-effectiveness row and Effective coverage row 145 is that tab's final output. Calc rows were checked for $ anchoring ($H8 in row 16, $H37 in row 38, I$16 in rows 19-21, I$44 in rows 55-57), SUM ranges (I19:I20 in row 24 against the note on E24; I50:I51 in row 52) and plausibility of values (shares sum to 1, proportions between 0 and 1, row 19 returns the grant size, Uganda's 235,489 nets matches the figure quoted in the note on Inputs!E11). Listed every cell in rows 1-57 from the cells file to confirm there are no stray entered numbers, no cells beyond column P, and no typed numbers in the unit at all (only labels, unit/type tags and dashes). Followed the readers of rows 16-25, 29, 34, 35, 37, 41-44, 50-57 into rows 59-225, LeverageFunging and Simple CEA far enough to see that each reads the row its label calls for. Outside the unit, as a check on what my rows copy: read Inputs rows 8-30 and their notes; compared Inputs rows 28-30 (population) with the GBD estimates tab via lookup.py for all seven countries (all match, both Nigeria columns use the national figure); compare.py on Main CEA!I47:P49 against Inputs!I28:P30 (0 differ). recalc.py tests: grant size doubled in H8 and separately in J8 only (headline rows 203 and 225 unchanged, so the IF in row 16 and everything downstream scale correctly); a non-zero other-philanthropic share in column J (see leads_dismissed); the I11 correction (see finding).",
+  "not_checked": "Whether the formulas and typed values on the other tabs that my rows copy are themselves right, beyond what is said above: Inputs rows 11-25 are typed from an unpublished GiveWell cost analysis and a people-per-net analysis that are not in the repository (this target has no sources folder), so I could only check them against their notes and each other. I did not audit Effective coverage row 145's own formula, LeverageFunging, or Simple CEA row 10; I only confirmed they read the right rows of my unit.",
+  "findings": [
+    "inputs-i11-chad-share-hardcoded"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!F4:P4",
+      "suspicion": "Mechanical lead: label differs from the row it reads (row 203), and nothing reads row 4.",
+      "why_dismissed": "The label says it is the final estimate pulled up for visibility; row 203 is the final cost-effectiveness row. A display row is not expected to have readers."
+    },
+    {
+      "cells": "Main CEA!I25:P25",
+      "suspicion": "Mechanical lead: 'downstream spending' simply copies 'spending contributed by domestic governments' (=I21).",
+      "why_dismissed": "The note on E25 says domestic government costs are the downstream costs; the note on E24 says the grantee and other philanthropic actors are upstream, which is what =SUM(I19:I20) in row 24 covers."
+    },
+    {
+      "cells": "Main CEA!I57:P57",
+      "suspicion": "Mechanical lead: person-years of coverage among people over 14 is read by nothing, so a later formula might point elsewhere by mistake.",
+      "why_dismissed": "By design nothing needs it: deaths averted among people 5 and older are derived from under-5 deaths averted times a ratio (row 85 =I77*I83*$H84), and the income benefit covers only under-15s (rows 92-93 read rows 55 and 56). Row 57 completes the three-way split for display."
+    },
+    {
+      "cells": "Main CEA!I34:P34",
+      "suspicion": "Number of nets distributed is =I19/I29, grantee spending divided by upstream cost per net, where the numerator matching 'upstream cost per net' would be upstream spending (I24). The two are equal today only because the other-philanthropic share (row 12) is 0 everywhere. Setting Inputs!J11=0.8449092 and J12=0.1: as written J34 stays 180896.2477 and J203 goes 14.62902526 -> 14.62064191; with =I24/I29 J34 becomes 202306.3883 and J203 16.250752.",
+      "why_dismissed": "Deliberate as far as the workbook shows. The note on Inputs!E11 computes exactly this for Uganda ('$1m / $4.25' = 235,489 nets, i.e. grantee dollars over upstream cost per net), every later ratio divides by grantee spending (rows 141, 153, 201), and LeverageFunging row 38 (=I20/I24) treats other upstream funders' nets as separate from the grantee's. Counting only the nets the grantee's own dollars buy is the consistent reading; I24/I29 would credit the grantee with other funders' nets."
+    },
+    {
+      "cells": "Main CEA!F50:F52",
+      "suspicion": "Unit tag is '#' (Number in the Key) on three rows labelled 'Proportion of population ...' and formatted 0%. Every other 'Proportion' or 'Percentage' row I found with a typed unit tag, on any tab, carries '%'.",
+      "why_dismissed": "The tag is wrong, but the cells display as percentages, nothing reads column F here, and no reader would mistake the quantity. I treated it like the excluded 'row-type tag that is merely imprecise' rather than a label-mismatch. If unit-tag slips are wanted, this one is certain: F50:F52 should be '%'."
+    },
+    {
+      "cells": "Inputs!N11, Inputs!N13",
+      "suspicion": "South Sudan's cost shares sum to 1.0000001 (0.936798 + 0 + 0.0632021); the other seven columns sum to exactly 1. So Main CEA!N19 + N21 exceeds N16 by about $0.11.",
+      "why_dismissed": "Consistent with both seven-decimal figures having been rounded up from a value ending in 5 at the eighth decimal. Rounding of an entered value is excluded, and the effect is one part in ten million."
+    },
+    {
+      "cells": "Inputs!I12, Inputs!I13, Inputs!I16",
+      "suspicion": "Chad's cells are formulas pointing at the Guinea column (=K12, =K13, =K16); trace.py --brief flags them as landing under a different column header.",
+      "why_dismissed": "Explained by the note on I11/I12/I13/I16: Chad uses Guinea's cost data. (The one sibling that does not follow the pattern, I11, is the finding.)"
+    },
+    {
+      "cells": "Main CEA!L47:M49",
+      "suspicion": "Both Nigeria columns (GF states, PMI states) carry the same national population figures.",
+      "why_dismissed": "Row labels say 'national', and the rows are used only as age-share ratios (rows 50-52). A modelling choice, not a slip."
+    },
+    {
+      "cells": "Inputs!I124:I126",
+      "suspicion": "Chad's typed net-type proportions (0.3, 0, 0) equal Guinea's, so they might be frozen copies of the Guinea column like Inputs!I11.",
+      "why_dismissed": "The section note on Inputs!C123 says these are separate best guesses from conversations with AMF, and no note says Chad borrows Guinea's values here. Typed values are the expected form."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!I100:I101",
+      "note": "Chad's malaria incidence is the same typed number, 22099.69987 per 100k, for 'under age 5' (I100) and 'age 5 to 14' (I101). In every other column the under-5 figure is about 2.3 to 2.5 times the 5-14 figure, and the GBD estimates tab has distinct Chad values (BU26 = 34554.49623 for <5 years, BU27 = 16222.6214 for 5-14 years). The note on I100/I101 points to a single row (range=45:45) of an external GiveWell sheet, where the Nigeria note points to two rows (47:48), so this may be one all-ages or subnational figure deliberately used for both, or one row pasted twice. It flows to Counterfactual malaria!I36:I37 and Main CEA!I88:I89, I90:I91 and the income benefit for Chad. I could not settle it without the cited sheet."
+    }
+  ],
+  "feedback": "1. trace.py, when it lists what a cell reads, shows the referenced cell's value, label and note but not whether that cell is itself a formula. Main CEA!I28 -> Inputs!I16 looked like a plain input; only the Inputs view showed I16 is =K16 while its sibling I11 is typed, which is where the one finding came from. Printing the referenced cell's formula (or 'typed') on that line would surface this kind of thing for every pull row. 2. trace.py --brief prints one block per column even when all eight columns follow the same pattern; for 31 rows that is a lot of identical lines. A mode that collapses identical patterns and prints only the columns that differ or are flagged would be much faster to read. 3. The --brief flag 'column is \"Overall\"' fires on every $H reference. In this layout column H is the shared-value column (the README says so), so the flag is noise on every row that uses a shared parameter; it could be suppressed for the column named as shared in the target README. 4. Step 6 says a pull row's job is only to copy the right cell, and step 5 says to check every entered number in the unit. A Main CEA unit has no entered numbers at all, so for this kind of unit step 5 is empty unless one looks at the Inputs cells behind the pull rows; it would help to say outright whether that look is expected (I did it, lightly). 5. TASK.md excludes 'a row-type tag that is merely imprecise' but does not say whether a wrong unit tag in column F (here '#' on a percentage) is in or out; I left it out and recorded it under leads_dismissed. 6. Nothing about this target was broken: pick, unit, trace, lookup, compare, recalc, new and validate all worked first time, the README orientation was accurate, and recalc reproduced every value I watched. The '[also I12 I13 I16]' grouping in the notes file was particularly useful. The missing sources folder is the only real limit: the Chad incidence handoff and all of Inputs rows 11-25 rest on GiveWell sheets that are cited but not snapshotted.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

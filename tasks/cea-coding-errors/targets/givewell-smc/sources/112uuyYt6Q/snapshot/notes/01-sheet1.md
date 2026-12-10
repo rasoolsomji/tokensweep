@@ -1,0 +1,4 @@
+# Notes: Sheet1
+
+- **C3**: When one individual experiences a higher income, many individuals may experience consumption increases due to consumption sharing within households. This sheet allows users to input information about a hypothetical household, and a value for "Multiplier for resource sharing within households" is suggested based on that information. Note: This sheet is not intended to provide a formal model of household size or consumption. Estimates that come from this sheet will be rough.
+- **C13**: In a household with one wage-earner, a 10% increase in consumption could allow all individuals to consume 10% more. However, in a two-wage earner household, a single individual earning 10% more would not be able to raise all individual's consumption by 10% (rather all individuals could have their consumption raised by a smaller amount). In this sheet, it is assumed that, absent deworming, all wage earners would have the same income.

@@ -1,0 +1,62 @@
+{
+  "unit": "leveragefunging-r0071-r0116",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "All 28 formula rows and both entered rows in LeverageFunging rows 71-116 (566 formula cells), every column. (1) Read the Key, the target README, the whole LeverageFunging view and its notes, the unit.py output, the Main CEA rows my rows feed or draw on (16-25, 133-135, 145, 160-214) and Inputs rows 110-125 with their notes. (2) For each formula row (73-79, 83-84, 86-89, 93-94, 96-99, 104-108, 111-113, 116) said what the label claims and its unit, read the formula, and ran full trace.py on the column I cell plus the F and H cells of the three 'feed' rows (78, 88, 98); followed every precedent to its label, column and note, and every consumer (rows 111, 112, 113 feed Main CEA 182, 183, 185; row 116 feeds Main CEA 199 and 205; row 108 is read only by the F/H label cells of Main CEA row 190). Also traced H36, H37, I38, H39, H56, H57, I47, I53, I33 and Main CEA I24, I25. (3) Checked with a read-only script over snapshot/cells/04-leveragefunging.tsv that each of the 28 rows holds exactly the expected formula in all 20 location columns (560 cells, 0 differences; the other 6 are F/H of rows 78, 88, 98), that the only anchored references are $H56 (rows 84, 94) and $H57 (row 75), each the right 'All locations' value for its scenario (government rate for the government scenarios, Global Fund rate for Scenario 2), and recomputed every cell from its stored precedents (0 mismatches beyond the TSV's 10-digit rounding). (4) Structure checks: scenario probabilities in rows 68, 78, 88, 98 sum to 1 in every column and each block reads its own scenario's row (30, 31, 32, 33); row 105 sums the two leverage scenarios (3, 4) and row 106 the two funging scenarios (1, 2); row 107 = 105 + 106; rows 111-113 all divide by row 104; signs are negative where value is lost. compare.py: row 108 equals Main CEA row 190 in all 20 columns (an independent recomputation there), row 116 equals row 113 in all 20 (the MIN caps do not bind), row 74 equals row 104. (5) Entered numbers: rows 85 and 95 are 0 in all 20 columns, as the note on E85/E95 says they should be; no other entered numbers in the unit. (6) Searched every tab's formulas for readers of LeverageFunging: only Main CEA reads rows 108, 111, 112, 113 and 116. (7) recalc.py tests for the two suspicions that survived (see findings and the review of inputs-h119-proportions-wired-to-nothing). (8) After the sources folder was added: compared the block with the same block in GiveWell's ITN CEA (sources/1VEtie59Tg, LeverageFunging rows 61-126 and the Inputs notes on rows 195-202), which uses the same template.",
+  "not_checked": "Did not audit the rows my unit only reads (LeverageFunging rows 19-57 and the Main CEA and Inputs cells behind them) beyond confirming they are the quantities my formulas need; the unit leveragefunging-r0001-r0069 covers them. Did not judge the modelling behind the scenario design (for example using a UoV-based adjustment for people covered and lives saved, or capping only the funging terms in row 116). Traced column I in full and relied on the exact-grouping guarantee plus my own TSV check for the other 19 columns rather than reading 20 traces per row.",
+  "findings": [
+    "leveragefunging-c81-scenario-3-misdescribed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!I93:AB93, I73:AB73 (with H36, H37, H39 and Inputs!H119:H121)",
+      "suspicion": "Row 93 is =I21 where its twin row 83 is =I21*(1-I38); rows 63 and 73 are =I19. The Scenario 1, 2 and 4 'Proportion of the program that would still occur' inputs are read by nothing.",
+      "why_dismissed": "Not dismissed as wrong: I had this ready to file, but pick.py --existing showed inputs-h119-proportions-wired-to-nothing had been filed minutes earlier from the Inputs unit, so I wrote a confirming review of it instead (found independently, with a note that the ITN CEA carries the same unwired rows)."
+    },
+    {
+      "cells": "LeverageFunging!I116:AB116",
+      "suspicion": "The 'counterfactual impact' adjustment is built from UoV rows (67, 77, 105, 104) although it is applied to people covered and lives saved; the lives-saved rows 50-53 on this tab are calculated and read by nothing; MIN(...,0) is applied to the funging terms but not to the leverage term.",
+      "why_dismissed": "The ITN CEA has the identical formula (its I118) for 'counterfactual output estimates', so the form is the template's and deliberate. The cap exists so that a funging scenario can never raise a count of people or lives; leverage is always negative here so needs no cap. The cap binds in no column (row 116 = row 113 everywhere). The unused rows 50-53 are covered by the handoff below."
+    },
+    {
+      "cells": "LeverageFunging!I73:AB73",
+      "suspicion": "Header C71 says the Global Fund would replace 'philanthropic spending', which in the columns with another philanthropic funder (DRC, Togo, Bauchi) could mean I19+I20, but the row reads only I19 (the grantee).",
+      "why_dismissed": "Row 31 and Inputs row 115 say 'replace the grantee's costs', Scenario 1 (row 63) does the same, the ITN CEA does the same, and every adjustment is expressed as a share of the grantee's value (row 104 = I19*I47). Consistent."
+    },
+    {
+      "cells": "LeverageFunging!I85:AB85, I95:AB95",
+      "suspicion": "Typed zeros in rows tagged 'calc'.",
+      "why_dismissed": "The note on E85/E95 explains that no value lost is modelled for leverage scenarios. The tag is only imprecise."
+    },
+    {
+      "cells": "LeverageFunging!I108:AB108",
+      "suspicion": "mechanical.md section 8: calculated and read by nothing; Main CEA row 190 takes only its unit label (F) and H from here and computes I:AB itself.",
+      "why_dismissed": "Main CEA!I190 =I133*(1+$H163)*(1+I179)*(1+I185) is an independent route to the same number and compare.py shows the two rows equal in all 20 columns, so nothing points at a wrong row. The 'UOV' capitalisation in F108 is cosmetic."
+    },
+    {
+      "cells": "LeverageFunging rows 73, 78, 88, 93, 98",
+      "suspicion": "mechanical.md sections 3 and 3b: direct copies whose labels differ from their source rows, or that skip an identically labelled row.",
+      "why_dismissed": "Each block's probability row reads its own scenario's row in the probability table (31, 32, 33); row 73 is the grantee's spending because that is what the Global Fund would replace; row 93 is all government spending because nothing of the program survives in Scenario 4. The identically labelled rows are the same line in the other scenario blocks."
+    },
+    {
+      "cells": "LeverageFunging!E89, E99",
+      "suspicion": "Label says 'generated by the program' where rows 69 and 79 say 'by the grantee program'.",
+      "why_dismissed": "Wording only; same quantity."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!I205:AB205",
+      "note": "Lives saved are adjusted with LeverageFunging row 116, the same figure used for people covered (Main CEA row 199). In GiveWell's ITN CEA (sources/1VEtie59Tg, LeverageFunging rows 120-126) lives saved get their own adjustment: the leverage part is the deaths the leveraged money would have averted elsewhere (-I105 divided by the value of averting an under-5 death) as a share of 'Total lives saved (after supplemental adjustments)', plus the capped funging part. The SMC tab has that lives-saved row (LeverageFunging row 53, with its inputs in rows 50-52) but nothing reads it, which looks like the start or remnant of the same section. Applying the ITN form here would change the leverage part from -0.40% to about -0.75% in Burkina Faso and from -2.2% to about -3.8% in South Sudan, so cost per life saved (row 214) would move by under 2%. I could not show this is a slip rather than an older template version, so it is not filed."
+    },
+    {
+      "cells": "Inputs!E116",
+      "note": "The note on this cell ('Government financial costs are neither leveraged nor funged') contradicts LeverageFunging rows 83-89; filed as leveragefunging-c81-scenario-3-misdescribed. Whoever audits inputs-r0060-r0125 need not file it again."
+    }
+  ],
+  "feedback": "Dry run: git/gh skipped, unit assigned. In rough order of cost. (1) sources/ arrived while I was working and reversed one of my reviews: from the workbook alone inputs-q30-state-rates-not-gbd looked right and I had written 'confirmed'; the cited analysis (sources/1kQkG42-Kr, Nigeria row 52) holds exactly the typed values, so it is refuted. TASK.md does not mention sources/ anywhere. It should say, in audit step 5 and review step 3: before claiming an entered value is stale, hardcoded or mistyped, find its citation in columns AD/AE and check the source folder listed under 'Cited from' in sources/README.md. It should also say that a sister workbook on the same template (here the ITN CEA) is the quickest test of 'is this deliberate'. (2) Evidence cannot quote a note or a source-workbook cell (validate.py only knows the target's tabs), yet for both my finding and my refutation the decisive facts are a note and source cells. They are in prose only and nothing checks them. Allow {\"note\": \"Inputs!E116\", \"text\": ...} and {\"source\": \"<folder>\", \"cell\": ..., \"value\": ...}. (3) unit.py shows only 'handoffs' from other agents. The agent on the neighbouring unit had left two leads squarely about my rows under leads_dismissed ('left for those units' auditors'); unit.py printed 'None' and I found them only by opening its coverage file. Either show leads_dismissed entries whose cells fall in the unit, or tell agents that handoffs is the only channel that is delivered. (4) Duplicate race: I ran pick.py --existing and new.py in one command, so the stub for a finding someone had filed minutes earlier was already on disk; I deleted my own stub. An empty stub sits in findings/ where pick.py --review and a bare validate.py see it. new.py could take the cells as an argument, run the --existing check itself and refuse or warn. (5) recalc.py's closing note ('the watched cells depend on 102 formula(s) that use unsupported functions ... may understate the change') appears on every run that touches Main CEA and does not say which formulas. They are the GBD FILTER lookups in Inputs, upstream of nothing I changed; I had to write a script to learn that. Name the tab and rows, and print the warning only when an unsupported formula lies downstream of a --set cell. (6) The target README says the 702 Google-only cells are all in Sensitivity analysis; 600 are, and 102 are FILTER lookups in Inputs (rows 22-40, 61-62). That matters: a correction to GBD estimates will not flow through Inputs in recalc.py, and the README does not warn of it. (7) recalc.py --watch on a source folder prints #REF! for a cell whose formula points at a tab that was left out as too large (sources/1kQkG42-Kr 'Nigeria!I52'), with no explanation, while trace.py shows the stored 553.5. It should fall back to the stored value or say why. (8) trace.py --brief on a uniform 20-column row prints the same two or three lines 20 times (over 60 lines a row). Since the grouping is exact, collapse identical patterns to one entry and list only the columns that differ; I gave up on --brief and traced column I. (9) Two rules need a sentence each: whether a review written in place of a duplicate finding counts towards 'up to two reviews' (I counted it), and whether a stale label or note whose only harm is a wrong expectation about an input is 'none' or 'latent' (I used none once the source showed the formulas were intended). (10) With several agents running, pick.py --review gave me a finding another agent was reviewing at the same moment; 'fewest reviews' collides. A random choice among the least-reviewed would spread the work. (11) Small: recalc.py prints 'filling the formula across as a spreadsheet would' when a plain value is set on a range.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

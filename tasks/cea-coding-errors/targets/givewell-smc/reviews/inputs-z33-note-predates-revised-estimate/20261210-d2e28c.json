@@ -1,0 +1,32 @@
+{
+  "finding": "inputs-z33-note-predates-revised-estimate",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot and the two source workbooks without reading the earlier reviews first. (1) What column Z holds. Inputs rows 30, 36, 39 and 40 cite 'GW's analysis of malaria burden in SMC-eligible countries' (sources/1kQkG42-Kr). Its South Sudan tab has a national block (columns B:E, headed 'South Sudan') and a subnational block (G:H, headed 'Northern Bahr El Ghazal'). Z30 = 280 is G52 = 279.585 ('Adjusted under-5 malaria mortality rate per 100,000 people per year', formula =$C$47*(1+G50*(1+G51)), i.e. the national 335.1 pulled 30% of the way to the subnational estimate). Z39 = 46489 and Z40 = 19498 are G18 and G19, the subnational incidence rates with no regression at all (national: C18 = 70025, C19 = 29370). Z36 = 135 is G8 = 135.106, the subnational death count (national C8 = 7458). None of the four is a national figure. (2) What the note says. The note on Z33 says the subnational estimates for Northern Bahr El Ghazal were created 'but we are choosing to ignore these estimates in favor of national-level data from IHME'. That is not what the column contains. (3) Which side is out of date. The other location columns of row 30 take the same row 52 of the same workbook (K30 = 295 is Cote dIvoire!W52 = 295.08; AB30 = 248 is Uganda!H52 = 248.49), so Z30 follows the rule the whole row follows. The burden analysis carries its own note on A51 explaining the 70% regression for South Sudan ('we do not regress fully to the national mean'), a considered decision that differs from 'ignore'. The Z33 note links the older subnational sheet (sources/1Eet9pIrYp), where the choice was between 352.26 (B12) and 159.99 (C12). So the values are faithful copies of the cited analysis and the note is the stale side; under TASK.md that is a label-mismatch on the note's cell with impact none, which is how this is filed. (4) Innocent explanations tried: no other note on column Z rows 30-40 qualifies the statement; row 33 itself (ITN adjustment, value 0) has nothing to do with the note's subject, so the note cannot be read as being about that row only; and 'national-level data from IHME' cannot describe 46489 or 280 under any reading, since the IHME national figures are 70025 and 351.4. One correction to the finding: its impact basis quotes -0.35% for replacing the rounded inputs with the unrounded source cells; I get -0.10%. That does not affect the verdict or the impact size.",
+  "impact_check": "Text only, so no output changes from correcting the note. For scale: recalc.py --set 'Inputs!Z30=279.5850166' --set 'Inputs!Z39=46489.06048' --set 'Inputs!Z40=19498.37707' gives Main CEA!Z193 5.230381871 -> 5.224927373 (-0.104%) and Z214 11574.54498 -> 11590.24621 (+0.136%); adding Z36=135.1060122 gives Z193 -> 5.22530779 (-0.097%). If the note were followed instead (Z30=335.1137307, Z39=70024.86165, Z40=29369.73005), Z193 would be 6.450625054 (+23.3%), which shows the note and the inputs describe materially different models.",
+  "evidence": [
+    {"cell": "Inputs!Z30", "value": 280},
+    {"cell": "Inputs!Z36", "value": 135},
+    {"cell": "Inputs!Z39", "value": 46489},
+    {"cell": "Inputs!Z40", "value": 19498},
+    {"cell": "Inputs!K30", "value": 295},
+    {"cell": "Inputs!AB30", "value": 248},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G52", "formula": "=$C$47*(1+G50*(1+G51))"},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G52", "value": 279.5850166},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G18", "value": 46489.06048},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G19", "value": 19498.37707},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G8", "value": 135.1060122},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!C18", "value": 70024.86165},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!C19", "value": 29369.73005},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!C47", "value": 335.1137307},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G51", "value": -0.7},
+    {"source": "1kQkG42-Kr", "cell": "Côte dIvoire!W52", "value": 295.0832795},
+    {"source": "1kQkG42-Kr", "cell": "Uganda!H52", "value": 248.488577},
+    {"source": "1Eet9pIrYp", "cell": "South Sudan!B12", "value": 352.2649799},
+    {"source": "1Eet9pIrYp", "cell": "South Sudan!C12", "value": 159.9942039}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

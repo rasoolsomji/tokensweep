@@ -1,0 +1,8 @@
+# Notes: Matched standard and synergist 
+
+- **J60** [also J61]: PMI Uganda Annual Entomology Report 2018, Pg 22, Figure 7B. https://d1u4sg1s9ptc4z.cloudfront.net/uploads/2021/03/nigeria-2018-entomological-monitoring-final-report-1.pdf
+- **J63** [also J64 J65 J66 J67 J68 J69 J70 J71 J72 J73 J74]: PMI Nigeria Annual Entomology Report 2018, Pg 27. https://d1u4sg1s9ptc4z.cloudfront.net/uploads/2021/03/nigeria-2018-entomological-monitoring-final-report-1.pdf
+- **J75** [also J76 J77 J78 J79 J80 J81 J82 J83 J84 J85 J86 J87 J88 J89 J90 J91 J92 J93 J94 J95 J96 J97 J98 J100 J101 J102 J103 J104 J105 J106 J107 J108 J109 J110]: PMI Nigeria Annual Entomology Report 2018, Pg 28. https://d1u4sg1s9ptc4z.cloudfront.net/uploads/2021/03/nigeria-2018-entomological-monitoring-final-report-1.pdf
+- **J99**: PMI Nigeria Annual Entomology Report 2018, Pg 28, Figure 19. https://d1u4sg1s9ptc4z.cloudfront.net/uploads/2021/03/nigeria-2018-entomological-monitoring-final-report-1.pdf
+- **J111** [also J112 J113 J114 J115 J116 J117 J118 J119 J120 J121 J122 J123 J124 J125 J126 J127 J128 J129 J130 J131 J132 J133 J134 J135 J136 J137 J138 J139 J140 J141 J142 J143 J144 J145 J146 J147 J148 J149 J150 J151 J152 J153 J154 J155 J156 J157 J158 J159 J160 J161]: PMI Nigeria Annual Entomology Report 2018, Pg 29. https://d1u4sg1s9ptc4z.cloudfront.net/uploads/2021/03/nigeria-2018-entomological-monitoring-final-report-1.pdf
+- **J162** [also J163 J164 J165 J166 J167 J168 J169 J170 J171]: PMI Nigeria Annual Entomology Report 2018, Pg 30. https://d1u4sg1s9ptc4z.cloudfront.net/uploads/2021/03/nigeria-2018-entomological-monitoring-final-report-1.pdf

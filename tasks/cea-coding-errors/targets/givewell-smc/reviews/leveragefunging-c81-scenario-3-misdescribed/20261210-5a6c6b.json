@@ -1,0 +1,36 @@
+{
+  "finding": "leveragefunging-c81-scenario-3-misdescribed",
+  "verdict": "confirmed",
+  "reasoning": "Re-derived from the snapshot, then checked against a sibling workbook in sources/. What the block calculates: LeverageFunging!I38 (=I20/I24) is the share of the program that survives if only the other philanthropic funders remain; I83 (=I21*(1-I38)) is the government spending that leaves the program as it shrinks; rows 84-89 value that spending at the government's counterfactual rate, and row 105 (=SUM(I89,I99)) counts it as leverage together with Scenario 4. With no other philanthropic funder (14 columns) I38 is 0 and Scenario 3 is identical to Scenario 4. This agrees with the scenario's label in LeverageFunging!E32, E38 and Inputs!E116 ('downstream costs would shrink in proportion to the total size of the program'; government spending is the downstream spending, Main CEA!I25 =I21) and with the row labels inside the block (D82, E83). What the header and note say: C81 says 'The government would spend the same amount', and the note on Inputs!E116 says 'The government would continue funding the program at the same level as it currently does. Government financial costs are neither leveraged nor \"funged\".' Both contradict the calculation, in which government spending falls and is counted as leveraged. I could find no reading of 'spend the same amount' that fits =I21*(1-I38). Which side is intended can be settled, which the finding left open. GiveWell's ITN workbook, snapshotted in sources/1VEtie59Tg (cited from Inputs!S33), has the same block with the same formulas (I38 =I20/I24, I83 =I21*(1-I38), I105 =SUM(I89,I99)) and the same row labels, but its header C81 reads 'Scenario 3: Other upstream costs would stay the same and the program would be smaller' and its note on the Scenario 3 probability reads 'Other upstream actors would continue funding the program at the same level they currently do. In-kind government costs are partially leveraged because the program gets smaller...'. So the formulas are the intent, and the SMC header and note are wording left over from an earlier definition of the scenario that the sibling workbook has since corrected. The finding's proposed header is almost word for word the sibling's. Corrections to the record: (1) the alternative offered in 'expected' (I83:AB83 should be 0) can be dropped; (2) the fix should also reword the note on Inputs!E116, along the lines of the sibling's note; (3) on impact, by TASK.md's definitions a wrong label or note with correct formulas is 'none' rather than 'latent', since no formula gives a wrong answer for any input; the practical risk the finding describes (someone entering a Scenario 3 probability on the strength of the note) is real but is a reader being misled, which is what label-mismatch already means. Category is right. I would rate confidence high rather than medium.",
+  "impact_check": "My own runs. Published inputs: Scenario 3 probability is 0 in all 20 columns, so nothing depends on the block today. recalc.py --set 'Inputs!I116:AB116=0.2' with the formulas as they are: Main CEA!I193 13.31086766 -> 13.31086766 (+0.00%), L193 10.28276323 -> 10.29936323 (+0.16%), Q193 49.5320273 -> 49.53548622 (+0.01%), AA193 8.013238575 -> 8.02983857 (+0.21%); LeverageFunging!L38 is 0.4669852225 and L83 0.0006284184216 against L93 0.001178988741. Same input with --set 'LeverageFunging!I83:AB83=0' (the reading in the note): I193 -> 13.34643422 (+0.27%), Z193 5.230381871 -> 5.258752228 (+0.54%), AB193 6.664536426 -> 6.700544863 (+0.54%). These match the finding. They measure how far the note's scenario is from the calculated one, not an error in any output.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!C81",
+      "value": "Scenario 3: The government would spend the same amount and the program would be smaller"
+    },
+    {
+      "cell": "LeverageFunging!I83",
+      "formula": "=I21*(1-I38)"
+    },
+    {
+      "cell": "LeverageFunging!I38",
+      "formula": "=I20/I24"
+    },
+    {
+      "cell": "LeverageFunging!I105",
+      "formula": "=SUM(I89,I99)"
+    },
+    {
+      "cell": "LeverageFunging!E83",
+      "value": "Amount of spending domestic governments would shift away from the grantee program"
+    },
+    {
+      "cell": "Main CEA!I25",
+      "formula": "=I21"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

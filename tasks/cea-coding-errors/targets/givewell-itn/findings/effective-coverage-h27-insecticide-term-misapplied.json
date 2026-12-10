@@ -1,0 +1,37 @@
+{
+  "id": "effective-coverage-h27-insecticide-term-misapplied",
+  "snapshot": "fbb9439edfb6",
+  "unit": "effective-coverage-r0001-r0052",
+  "category": "other",
+  "cells": ["Effective coverage!H27:H30"],
+  "claim": "In Effective coverage!H27:H30 the insecticide-decay term multiplies the insecticide-loss proportion (H23 / H24) by the nets already counted as lost to physical damage (H8*H20, H9*H14, ...) instead of by the nets that are still in use and physically intact (H8*(1-H20), H9*(1-H14), ...), so a non-zero insecticide-decay input would re-count the physically lost nets and leave the intact nets untouched.",
+  "evidence": [
+    {"cell": "Effective coverage!H27", "formula": "=(1-H8)+(H8*H20)+(H8*H20*H23)"},
+    {"cell": "Effective coverage!H28", "formula": "=(1-H9)+(H9*H14)+(H9*H14*H$24)"},
+    {"cell": "Effective coverage!H29", "formula": "=(1-H10)+(H10*H15)+(H10*H15*H$24)"},
+    {"cell": "Effective coverage!H30", "formula": "=(1-H11)+(H11*H16)+(H11*H16*H$24)"},
+    {"cell": "Effective coverage!H23", "formula": "=Inputs!H47"},
+    {"cell": "Effective coverage!H23", "value": 0},
+    {"cell": "Effective coverage!H24", "formula": "=Inputs!H48"},
+    {"cell": "Effective coverage!H24", "value": 0},
+    {"cell": "Inputs!H47", "value": 0},
+    {"cell": "Inputs!H48", "value": 0}
+  ],
+  "expected": "Coverage years lost = nets out of use (1 - remaining) + remaining nets lost to physical damage (remaining x damaged) + remaining, undamaged nets whose coverage is lost to insecticide decay (remaining x (1 - damaged) x insecticide proportion). With an insecticide proportion of 100% the loss should be 1 whole coverage year per year.",
+  "proposed_fix": [
+    {"cell": "Effective coverage!H27", "formula": "=(1-H8)+(H8*H20)+(H8*(1-H20)*H23)"},
+    {"cell": "Effective coverage!H28", "formula": "=(1-H9)+(H9*H14)+(H9*(1-H14)*H$24)"},
+    {"cell": "Effective coverage!H29", "formula": "=(1-H10)+(H10*H15)+(H10*(1-H15)*H$24)"},
+    {"cell": "Effective coverage!H30", "formula": "=(1-H11)+(H11*H16)+(H11*(1-H16)*H$24)"}
+  ],
+  "explanation": "Rows 27-30 ('Coverage years lost ...') add up three losses. Term 1, (1-H9), is nets no longer in use (H9 = 'Average percentage of nets remaining in use during the 1st year'). Term 2, H9*H14, is nets still in use but lost to physical damage (H14 = 'Percentage of remaining nets lost due to physical damage'). Term 3 is meant to bring in rows 23/24, 'Proportion of net coverage lost due to insecticide decay'. As written it is H9*H14*H24: the share of nets that are in use AND physically lost, times the insecticide proportion. Those nets were already counted as fully lost in term 2, so term 3 counts part of them a second time, while the nets that are in use and intact, H9*(1-H14), the only ones whose coverage insecticide decay could still remove, get no insecticide loss at all. The same structure is in all four cells (H27 with H8, H20, H23 for trial CTNs; H28:H30 with H$24 for grantee ITNs). Sanity check with recalc.py: setting Inputs!H48 to 1 (all coverage lost to insecticide decay) moves H28 only from 0.0791 to 0.1121, and H34 ('Effective coverage years provided per net in the 1st year') only from 0.984 to 0.951, i.e. a net with no insecticidal effect at all is still credited with 95% of a trial net's coverage in year 1; with the corrected term H28:H30 become 1 and H34:H36 fall to 0.063. Setting it to 0.1 lowers H34 by 0.34% as written against 9.36% corrected. Refutation attempts: (a) the Inputs notes on E47/E48 only say the input is uncertain and that insecticide residuals are similar for LLINs and CTNs; they explain why the inputs are 0, not the form of the term. (b) I looked for a reading of 'Proportion of net coverage lost due to insecticide decay' under which multiplying by the physically lost share is right (for example a loss defined relative to physical decay) and found none that is consistent with term 2 already counting those nets as a total loss. (c) The four cells agree with one another, so this is not an inconsistent-formula slip; it is the same term written the same way four times. (d) Both inputs are 0 today, so the term is currently inert, which is why it could go unnoticed. I could not check the cited 'GW's model of ITN coverage years compared to CTNs' workbook (no sources/ folder for this target); if that workbook defines the insecticide proportion differently, this finding would need revisiting, hence medium rather than high confidence.",
+  "impact": {
+    "size": "latent",
+    "basis": "Inputs!H47 and Inputs!H48 are both 0, so no number changes today: recalc.py with the four corrected formulas and inputs unchanged leaves H27:H30 and Main CEA!I203:P203 at +0.00%. With Inputs!H48=0.1: as written H37 2.2705 -> 2.2305 (-1.77%) and Main CEA!I203:P203 fall 0.94% to 1.79% (M203 13.2504 -> 13.0132); with the correction H37 2.2705 -> 2.0624 (-9.17%) and Main CEA!I203:P203 fall 6.08% to 11.27% (M203 13.2504 -> 11.7576). With Inputs!H47=0.1 and Inputs!H48=0.1 together (the notes say the two are similar): as written H37 -> 2.2494 (-0.93%, K203 22.7922 -> 22.5891); corrected H37 -> 2.3435 (+3.21%, K203 22.7922 -> 23.4993), so even the sign of the effect differs. The workbook's Key tab says a more recent version of this analysis has been published; the slip matters to the extent that these formulas survive in that version, which I could not check."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

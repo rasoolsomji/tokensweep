@@ -1,0 +1,328 @@
+cell	type	value	format	formula	link
+A1	s	color key:			
+B1	s	original data			
+C1	s	GiveWell guess			
+D1	s	GiveWell calculation			
+B3	s	National burden analysis	#,##0		
+G3	s	Subnational burden analysis			
+A4	s	Location			
+B4	s	South Sudan	#,##0		
+G4	s	Northern Bahr El Ghazal			
+A5	s	Data source			
+B5	s	UN IGME (2021)	#,##0		https://childmortality.org/all-cause-mortality/data?d_refArea=SSD&type=FRACTION&cause=HIV&age=Y0T4&ifex=CAUSE_OF_DEATH&refArea=SSD&sex=_T&year=2021&causes=MALARIA&indicator=MRY0T4
+C5	s	GBD (2021)	#,##0		https://vizhub.healthdata.org/gbd-results?params=gbd-api-2021-permalink/1c8db8cacdbed6fa7e65ed4ab5ffba52
+D5	s	MAP (2021)			https://data.malariaatlas.org/trends?year=2021&metricGroup=Malaria&geographicLevel=admin0&metricSubcategory=Pf&metricType=count&metricName=mortality
+E5	s	LBD (2017/2019)			https://vizhub.healthdata.org/lbd/malaria
+G5	s	MAP (2021)			https://data.malariaatlas.org/trends?year=2021&metricGroup=Malaria&geographicLevel=admin1&metricSubcategory=Pf&metricType=count&metricName=mortality
+H5	s	LBD (2017/2019)			https://vizhub.healthdata.org/lbd/malaria
+A8	s	Malaria deaths per year, all-ages			
+B8	s	-	#,##0		
+C8	n	7457.541571	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""All ages"",'Source GBD estimates'!$AY$4:$AY975=""2021"")"),7457.541571)	
+D8	n	7559.198528	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$AF$4:$AF975,'Source MAP estimates'!$Z$4:$Z975=$B$4,'Source MAP estimates'!$AA$4:$AA975="""",'Source MAP estimates'!$AE$4:$AE975=""2021"")"),7559.198528)	
+E8	s	-	#,##0		
+G8	n	135.1060122	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$AF$4:$AF975,'Source MAP estimates'!$Z$4:$Z975=$B$4,'Source MAP estimates'!$AA$4:$AA975=G$4,'Source MAP estimates'!$AE$4:$AE975=""2021"")"),135.1060122)	
+H8	s	-	#,##0		
+A9	s	Malaria deaths per year, early neonatal			
+B9	s	-	#,##0		
+C9	n	0	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""0-6 days"",'Source GBD estimates'!$AY$4:$AY975=""2021"")"),0.0)	
+D9	s	-	#,##0		
+E9	s	-	#,##0		
+G9	n	0	#,##0	=$C9/$C$8*G$8	
+H9	s	-	#,##0		
+A10	s	Malaria deaths per year, late neonatal			
+B10	s	-	#,##0		
+C10	n	404.4213834	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""7-27 days"",'Source GBD estimates'!$AY$4:$AY975=""2021"")"),404.4213834)	
+D10	s	-	#,##0		
+E10	s	-	#,##0		
+G10	n	7.326779186	#,##0	=$C10/$C$8*G$8	
+H10	s	-	#,##0		
+A11	s	Malaria deaths per year, post neonatal			
+B11	s	-	#,##0		
+C11	n	2652.199751	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""<1 year"",'Source GBD estimates'!$AY$4:$AY975=""2021"")-C10"),2652.1997506)	
+D11	s	-	#,##0		
+E11	s	-	#,##0		
+G11	n	48.04909613	#,##0	=$C11/$C$8*G$8	
+H11	s	-	#,##0		
+A12	s	Malaria deaths per year, 1 to 4 years of age			
+B12	s	-	#,##0		
+C12	n	2433.31595	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""<5 years"",'Source GBD estimates'!$AY$4:$AY975=""2021"")-sum(C9:C11)"),2433.31595)	
+D12	s	-	#,##0		
+E12	s	-	#,##0		
+G12	n	44.0836449	#,##0	=$C12/$C$8*G$8	
+H12	s	-	#,##0		
+A14	s	Malaria deaths per year, under 5 years of age			
+B14	n	4928.763138	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$AF$4:$AF975,'Source IGME estimates'!$X$4:$X975=$B$4,'Source IGME estimates'!$AE$4:$AE975=""2021"")"),4928.763138)	
+C14	n	5489.937084	#,##0	=sum(C9:C12)	
+D14	s	-	#,##0		
+E14	s	-	#,##0		
+G14	n	99.45952022	#,##0	=sum(G9:G12)	
+H14	s	-	#,##0		
+A15	s	Malaria deaths per year, 5 years of age and older			
+B15	s	-	#,##0		
+C15	n	1967.604487	#,##0	=C8-C14	
+D15	s	-	#,##0		
+E15	s	-	#,##0		
+G15	n	35.64649198	#,##0	=G8-G14	
+H15	s	-	#,##0		
+A17	s	Malaria incidence rate, all ages, per 100k			
+B17	s	-	#,##0		
+C17	n	26572.09989	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$BV$4:$BV975,'Source GBD estimates'!$BP$4:$BP975=$B$4,'Source GBD estimates'!$BR$4:$BR975=""All ages"",'Source GBD estimates'!$BU$4:$BU975=""2021"")"),26572.09989)	
+D17	n	26698.46783	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$P$4:$P975,'Source MAP estimates'!$J$4:$J975=$B$4,'Source MAP estimates'!$K$4:$K975="""",'Source MAP estimates'!$O$4:$O975=""2021"")*100"),26698.467829999998)	
+E17	n	23557.4188	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$AX$4:$AX975,'Source LBD estimates'!$AR$4:$AR975=B$4,'Source LBD estimates'!$AS$4:$AS975=""2019"",'Source LBD estimates'!$AT$4:$AT975=""0 to 99 years"")*100000"),23557.4188)	
+G17	n	17641.04819	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$P$4:$P975,'Source MAP estimates'!$J$4:$J975=$B$4,'Source MAP estimates'!$K$4:$K975=G$4,'Source MAP estimates'!$O$4:$O975=""2021"")*100"),17641.04819)	
+H17	n	17455.8959	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$BJ$4:$BJ975,'Source LBD estimates'!$BC$4:$BC975=$B$4,'Source LBD estimates'!$BD$4:$BD975=G$4,'Source LBD estimates'!$BE$4:$BE975=""2019"",'Source LBD estimates'!$BF$4:$BF975=""0 to 99 years"")*100000"),17455.895900000003)	
+A18	s	Malaria incidence rate, under 5, per 100k			
+B18	s	-	#,##0		
+C18	n	70024.86165	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$BV$4:$BV975,'Source GBD estimates'!$BP$4:$BP975=$B$4,'Source GBD estimates'!$BR$4:$BR975=""<5 years"",'Source GBD estimates'!$BU$4:$BU975=""2021"")"),70024.86165)	
+D18	s	-	#,##0		
+E18	n	59115.4381	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$AX$4:$AX975,'Source LBD estimates'!$AR$4:$AR975=B$4,'Source LBD estimates'!$AS$4:$AS975=""2019"",'Source LBD estimates'!$AT$4:$AT975=""0 to 4 years"")*100000"),59115.43809999999)	
+G18	n	46489.06048	#,##0	=($C18/$C$17)*G$17	
+H18	n	43804.1596	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$BJ$4:$BJ975,'Source LBD estimates'!$BC$4:$BC975=$B$4,'Source LBD estimates'!$BD$4:$BD975=G$4,'Source LBD estimates'!$BE$4:$BE975=""2019"",'Source LBD estimates'!$BF$4:$BF975=""0 to 4 years"")*100000"),43804.1596)	
+A19	s	Malaria incidence rate, 5-14, per 100k			
+B19	s	-	#,##0		
+C19	n	29369.73005	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$BV$4:$BV975,'Source GBD estimates'!$BP$4:$BP975=$B$4,'Source GBD estimates'!$BR$4:$BR975=""5-14 years"",'Source GBD estimates'!$BU$4:$BU975=""2021"")"),29369.73005)	
+D19	s	-	#,##0		
+E19	n	25049.5246	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$AX$4:$AX975,'Source LBD estimates'!$AR$4:$AR975=B$4,'Source LBD estimates'!$AS$4:$AS975=""2019"",'Source LBD estimates'!$AT$4:$AT975=""5 to 14 years"")*100000"),25049.5246)	
+G19	n	19498.37707	#,##0	=($C19/$C$17)*G$17	
+H19	n	18561.5367	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$BJ$4:$BJ975,'Source LBD estimates'!$BC$4:$BC975=$B$4,'Source LBD estimates'!$BD$4:$BD975=G$4,'Source LBD estimates'!$BE$4:$BE975=""2019"",'Source LBD estimates'!$BF$4:$BF975=""5 to 14 years"")*100000"),18561.5367)	
+A21	s	All-ages malaria prevalence rate			
+B21	s	-	#,##0		
+C21	n	0.2035568521	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$CG$4:$CG975,'Source GBD estimates'!$CA$4:$CA975=$B$4,'Source GBD estimates'!$CC$4:$CC975=""All ages"",'Source GBD estimates'!$CF$4:$CF975=""2021"")/100000"),0.2035568521)	
+D21	s	-	#,##0		
+E21	s	-	#,##0		
+G21	s	-	#,##0		
+H21	s	-	#,##0		
+A22	s	Under-5 malaria prevalence rate according to RDT			
+B22	s	-	#,##0		
+C22	n	0.2346713437	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$CG$4:$CG975,'Source GBD estimates'!$CA$4:$CA975=$B$4,'Source GBD estimates'!$CC$4:$CC975=""<5 years"",'Source GBD estimates'!$CF$4:$CF975=""2021"")/100000"),0.2346713437)	
+D22	s	-	#,##0		
+E22	s	-	#,##0		
+G22	s	-	#,##0		
+H22	s	-	#,##0		
+A23	s	Under-5 malaria prevalence rate according to microscopy			
+B23	s	-	#,##0		
+C23	s	-	#,##0		
+D23	s	-	#,##0		
+E23	s	-	#,##0		
+G23	s	-	#,##0		
+H23	s	-	#,##0		
+A24	s	2-10 malaria prevalence rate			
+B24	s	-	#,##0		
+C24	s	-	#,##0		
+D24	n	0.2508103095	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$X$4:$X975,'Source MAP estimates'!$R$4:$R975=$B$4,'Source MAP estimates'!$S$4:$S975="""",'Source MAP estimates'!$W$4:$W975=""2021"")/100"),0.2508103095)	
+E24	n	0.202328785	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$BU$4:$BU975,'Source LBD estimates'!$BO$4:$BO975=B$4,'Source LBD estimates'!$BP$4:$BP975=""2019"")"),0.202328785)	
+G24	n	0.131689119	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$X$4:$X975,'Source MAP estimates'!$R$4:$R975=$B$4,'Source MAP estimates'!$S$4:$S975=G$4,'Source MAP estimates'!$W$4:$W975=""2021"")/100"),0.131689119)	
+H24	n	0.127800943	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$CF$4:$CF975,'Source LBD estimates'!$BY$4:$BY975=$B$4,'Source LBD estimates'!$BZ$4:$BZ975=G$4,'Source LBD estimates'!$CA$4:$CA975=""2019"")"),0.127800943)	
+A26	s	1-59 month all-cause mortality rate, per 100,000 people per year			
+B26	s	-	#,##0		
+C26	n	2083.015632	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$S$4:$S975,'Source GBD estimates'!$M$4:$M975=$B$4,'Source GBD estimates'!$O$4:$O975=""<5 years"",'Source GBD estimates'!$R$4:$R975=""2021"")-filter('Source GBD estimates'!$S$4:$S975,'Source GBD estimates'!$M$4:$M975=$B$4,'So"&"urce GBD estimates'!$O$4:$O975=""<28 days"",'Source GBD estimates'!$R$4:$R975=""2021""))/(filter('Source GBD estimates'!$H$4:$H975,'Source GBD estimates'!$C$4:$C975=$B$4,'Source GBD estimates'!$E$4:$E975=""<5 years"",'Source GBD estimates'!$G$4:$G975=""20"&"21"")-filter('Source GBD estimates'!$H$4:$H975,'Source GBD estimates'!$C$4:$C975=$B$4,'Source GBD estimates'!$E$4:$E975=""<28 days"",'Source GBD estimates'!$G$4:$G975=""2021""))*100000"),2083.015632362158)	
+D26	s	-	#,##0		
+E26	s	-	#,##0		
+G26	s	-	#,##0		
+A27	s	1-59 month all-cause probability of death, per 1,000 livebirths			
+B27	n	59.26505161	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$J$4:$J975,'Source IGME estimates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Under-five mortality rate"",'Source IGME estimates'!$I$4:$I975=""2021-06"")-filter('Source IGME estimates'!$J$4:$J975,'Source IGME estim"&"ates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Neonatal mortality rate"",'Source IGME estimates'!$I$4:$I975=""2021-06"")"),59.26505160999999)	
+C27	n	87.505217	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<5 years"",'Source GBD estimates'!$AC$4:$AC975=""2021"")-filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B"&"$4,'Source GBD estimates'!$Z$4:$Z975=""<28 days"",'Source GBD estimates'!$AC$4:$AC975=""2021""))*1000"),87.50521700000002)	
+D27	s	-	#,##0		
+E27	n	70.570309	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source LBD estimates'!$G$4:$G975,'Source LBD estimates'!$B$4:$B975=B$4,'Source LBD estimates'!$D$4:$D975=""Under 5"")-filter('Source LBD estimates'!$G$4:$G975,'Source LBD estimates'!$B$4:$B975=B$4,'Source LBD estimates'!$D$4:$D975=""Neonatal""))*"&"1000"),70.570309)	
+G27	s	-	#,##0		
+H27	n	101.620755	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source LBD estimates'!$Q$4:$Q975,'Source LBD estimates'!$K$4:$K975=$B$4,'Source LBD estimates'!$L$4:$L975=G$4,'Source LBD estimates'!$N$4:$N975=""Under 5"")-filter('Source LBD estimates'!$Q$4:$Q975,'Source LBD estimates'!$K$4:$K975=$B$4,'Source L"&"BD estimates'!$L$4:$L975=G$4,'Source LBD estimates'!$N$4:$N975=""Neonatal""))*1000"),101.620755)	
+A28	s	1-59 month malaria mortality rate, per 100,000 people per year			
+B28	s	-	#,##0		
+C28	n	331.5711376	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=B$4,'Source GBD estimates'!$AV$4:$AV975=""<5 years"",'Source GBD estimates'!$AY$4:$AY975=""2021"")-filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT9"&"75=B$4,'Source GBD estimates'!$AV$4:$AV975=""<28 days"",'Source GBD estimates'!$AY$4:$AY975=""2021""))/(filter('Source GBD estimates'!$H$4:$H975,'Source GBD estimates'!$C$4:$C975=B$4,'Source GBD estimates'!$E$4:$E975=""<5 years"",'Source GBD estimates'!$G"&"$4:$G975=""2021"")-filter('Source GBD estimates'!$H$4:$H975,'Source GBD estimates'!$C$4:$C975=B$4,'Source GBD estimates'!$E$4:$E975=""<28 days"",'Source GBD estimates'!$G$4:$G975=""2021""))*100000"),331.57113761071463)	
+D28	s	-	#,##0		
+E28	s	-	#,##0		
+G28	s	-	#,##0		
+H28	s	-	#,##0		
+A29	s	1-59 month malaria probability of death, per 1,000 livebirths			
+B29	n	12.70518	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME estimates'!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""Under 5 years"",'Source IGME estimates'!$AQ$4:$AQ975=""2021"")-filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME estimates'"&"!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""Neonatal"",'Source IGME estimates'!$AQ$4:$AQ975=""2021"")"),12.70518)	
+C29	n	14.002626	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<5 years"",'Source GBD estimates'!$AN$4:$AN975=""2021"")-filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI"&"975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<28 days"",'Source GBD estimates'!$AN$4:$AN975=""2021""))*1000"),14.002626)	
+D29	s	-	#,##0		
+E29	s	-	#,##0		
+G29	s	-	#,##0		
+H29	s	-	#,##0		
+A30	s	Fraction of 1-59 month all-cause mortality due to malaria			
+B30	n	0.25462	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$BD$4:$BD975,'Source IGME estimates'!$AV$4:$AV975=$B$4,'Source IGME estimates'!$AZ$4:$AZ975=""1 to 59 months"",'Source IGME estimates'!$BC$4:$BC975=""2021"")"),0.25462)	
+C30	n	0.1591784202	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""<5 years"",'Source GBD estimates'!$AY$4:$AY975=""2021"")-filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT"&"975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""0-6 days"",'Source GBD estimates'!$AY$4:$AY975=""2021"")-filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""7-27 days"",'Source GBD estim"&"ates'!$AY$4:$AY975=""2021""))/(filter('Source GBD estimates'!$S$4:$S975,'Source GBD estimates'!$M$4:$M975=$B$4,'Source GBD estimates'!$O$4:$O975=""<5 years"",'Source GBD estimates'!$R$4:$R975=""2021"")-filter('Source GBD estimates'!$S$4:$S975,'Source GBD "&"estimates'!$M$4:$M975=$B$4,'Source GBD estimates'!$O$4:$O975=""0-6 days"",'Source GBD estimates'!$R$4:$R975=""2021"")-filter('Source GBD estimates'!$S$4:$S975,'Source GBD estimates'!$M$4:$M975=$B$4,'Source GBD estimates'!$O$4:$O975=""7-27 days"",'Source G"&"BD estimates'!$R$4:$R975=""2021""))"),0.1591784202096777)	
+D30	s	-	#,##0		
+E30	s	-	#,##0		
+G30	s	-	#,##0		
+H30	s	-	#,##0		
+A32	s	Under-5 all-cause mortality rate, per 100,000 people per year			
+B32	s	-	#,##0		
+C32	n	3057.196835	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$S$4:$S975,'Source GBD estimates'!$M$4:$M975=$B$4,'Source GBD estimates'!$O$4:$O975=""<5 years"",'Source GBD estimates'!$R$4:$R975=""2021"")/filter('Source GBD estimates'!$H$4:$H975,'Source GBD estimates'!$C$4:$C975=$B$4,'Sou"&"rce GBD estimates'!$E$4:$E975=""<5 years"",'Source GBD estimates'!$G$4:$G975=""2021"")*100000"),3057.1968352126178)	
+D32	s	-	#,##0		
+E32	s	-	#,##0		
+G32	s	-	#,##0		
+H32	s	-	#,##0		
+A33	s	Under-5 all-cause probability of death, per 1,000 livebirths			
+B33	n	98.7726034	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$J$4:$J975,'Source IGME estimates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Under-five mortality rate"",'Source IGME estimates'!$I$4:$I975=""2021-06"")"),98.7726034)	
+C33	n	128.645205	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<5 years"",'Source GBD estimates'!$AC$4:$AC975=""2021"")*1000"),128.645205)	
+D33	s	-	#,##0		
+E33	n	104.787277	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source LBD estimates'!$G$4:$G975,'Source LBD estimates'!$B$4:$B975=B$4,'Source LBD estimates'!$D$4:$D975=""Under 5"")*1000)"),104.787277)	
+G33	s	-	#,##0		
+H33	n	150.732211	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$Q$4:$Q975,'Source LBD estimates'!$K$4:$K975=$B$4,'Source LBD estimates'!$L$4:$L975=G$4,'Source LBD estimates'!$N$4:$N975=""Under 5"")*1000"),150.732211)	
+A34	s	Under-5 malaria mortality rate, per 100,000 people per year			
+B34	s	-	#,##0		
+C34	n	351.3933146	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=B$4,'Source GBD estimates'!$AV$4:$AV975=""<5 years"",'Source GBD estimates'!$AY$4:$AY975=""2021"")/filter('Source GBD estimates'!$H$4:$H975,'Source GBD estimates'!$C$4:$C975=B$"&"4,'Source GBD estimates'!$E$4:$E975=""<5 years"",'Source GBD estimates'!$G$4:$G975=""2021"")*100000"),351.39331462230604)	
+D34	s	-	#,##0		
+E34	n	234.5571	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$AA$4:$AA975,'Source LBD estimates'!$U$4:$U975=B$4,'Source LBD estimates'!$V$4:$V975=""2019"")*100000"),234.5571)	
+G34	s	-	#,##0		
+H34	n	148.8568	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$AM$4:$AM975,'Source LBD estimates'!$AF$4:$AF975=$B$4,'Source LBD estimates'!$AG$4:$AG975=G$4,'Source LBD estimates'!$AH$4:$AH975=""2019"")*100000"),148.8568)	
+A35	s	Under-5 malaria probability of death, per 1,000 livebirths			
+B35	n	12.70518	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME estimates'!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""Under 5 years"",'Source IGME estimates'!$AQ$4:$AQ975=""2021"")"),12.70518)	
+C35	n	15.056693	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<5 years"",'Source GBD estimates'!$AN$4:$AN975=""2021"")*1000"),15.056693)	
+D35	s	-	#,##0		
+E35	s	-	#,##0		
+G35	s	-	#,##0		
+H35	s	-	#,##0		
+A36	s	Fraction of under-5 all-cause mortality due to malaria			
+B36	n	0.15516	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$BD$4:$BD975,'Source IGME estimates'!$AV$4:$AV975=$B$4,'Source IGME estimates'!$AZ$4:$AZ975=""Under 5 years"",'Source IGME estimates'!$BC$4:$BC975=""2021"")"),0.15516)	
+C36	n	0.114939709	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""<5 years"",'Source GBD estimates'!$AY$4:$AY975=""2021"")/filter('Source GBD estimates'!$S$4:$S975,'Source GBD estimates'!$M$4:$M975=$"&"B$4,'Source GBD estimates'!$O$4:$O975=""<5 years"",'Source GBD estimates'!$R$4:$R975=""2021"")"),0.11493970900891236)	
+D36	s	-	#,##0		
+E36	s	-	#,##0		
+G36	s	-	#,##0		
+H36	s	-	#,##0		
+A38	s	All-ages malaria mortality rate per 100,000 people per year			
+B38	s	-	#,##0		
+C38	n	77.10027722	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!AV$4:AV975=""All ages"",'Source GBD estimates'!$AY$4:$AY975=""2021"")/filter('Source GBD estimates'!$H$4:$H975,'Source GBD estimates'!$C$4:$C975=$B$"&"4,'Source GBD estimates'!$E$4:$E975=""All ages"",'Source GBD estimates'!$G$4:$G975=""2021"")*100000"),77.10027722321998)	
+D38	n	82.26331117	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP estimates'!$C$4:$C975="""",'Source MAP estimates'!$G$4:$G975=""2021"")"),82.26331117)	
+E38	s	-	#,##0		
+G38	n	35.1173	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP estimates'!$C$4:$C975=G$4,'Source MAP estimates'!$G$4:$G975=""2021"")"),35.1173)	
+H38	s	-	#,##0		
+A40	s	Final calculations			
+A42	s	Weight assigned to each data source			
+B42	n	0.5	0%		
+C42	n	0.5	0%		
+D42	n	0	0%		
+E42	n	0	0%		
+G42	n	0.9	0%		
+H42	n	0.1	0%		
+A44	s	Under-5 malaria mortality rate per 100,000 people per year, GBD 2021			
+B44	s	-			
+C44	n	351.3933146	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$AZ$4:$AZ975,'Source GBD estimates'!$AT$4:$AT975=$B$4,'Source GBD estimates'!$AV$4:$AV975=""<5 years"",'Source GBD estimates'!$AY$4:$AY975=""2021"")/filter('Source GBD estimates'!$H$4:$H975,'Source GBD estimates'!$C$4:$C975=$"&"B$4,'Source GBD estimates'!$E$4:$E975=""<5 years"",'Source GBD estimates'!$G$4:$G975=""2021"")*100000"),351.39331462230604)	
+D44	s	-	#,##0		
+E44	s	-	#,##0		
+G44	s	-	#,##0		
+H44	s	-	#,##0		
+A45	s	Percentage difference in national malaria burden between GBD 2021 and data source (by data source)			
+B45	n	-0.09265733442	0%	=iferror(B29/$C$29-1, "-")	
+C45	n	0	0%	=iferror(C29/$C$29-1, "-")	
+D45	s	-	0%	=iferror(D29/$C$29-1, "-")	
+E45	s	-	0%	=iferror(E29/$C$29-1, "-")	
+G45	s	-	#,##0		
+H45	s	-	#,##0		
+A46	s	Percent adjustment to GBD 2021 data to account for other sources of national malaria burden (weighted average of data sources)			
+B46	s	-	#,##0		
+C46	n	-0.04632866721	"+"0%;"-"0%;	=sumproduct(B45:E45,B42:E42)	
+D46	s	-	#,##0		
+E46	s	-	#,##0		
+G46	s	-	#,##0		
+H46	s	-	#,##0		
+A47	s	Under-5 malaria mortality rate per 100,000 people per year, adjusted for non-GBD sources of national malaria burden data			
+B47	s	-	#,##0		
+C47	n	335.1137307	#,##0	=C44*(1+C46)	
+D47	s	-	#,##0		
+E47	s	-	#,##0		
+G47	s	-	#,##0		
+H47	s	-	#,##0		
+A49	s	Percentage difference between subnational and national malaria burden (by data source)			
+B49	s	-	#,##0		
+C49	s	-	#,##0		
+D49	s	-	#,##0		
+E49	s	-	#,##0		
+G49	n	-0.5731110321	"+"0%;"-"0%;	=G38/D38-1	
+H49	n	-0.3653707349	"+"0%;"-"0%;	=H34/E34-1	
+A50	s	Percent adjustment to national malaria burden data to account for differences between subnational and national malaria burden (weighted average of data sources)			
+B50	s	-	#,##0		
+C50	s	-	#,##0		
+D50	s	-	#,##0		
+E50	s	-	#,##0		
+G50	n	-0.5523370024	"+"0%;"-"0%;	=sumproduct(G49:H49,G42:H42)	
+A51	s	Regression towards national malaria burden data to account for noisy subnational data			
+B51	s	-	#,##0		
+C51	s	-	#,##0		
+D51	s	-	#,##0		
+E51	s	-	#,##0		
+G51	n	-0.7	0%		
+A52	s	Adjusted under-5 malaria mortality rate per 100,000 people per year			
+B52	s	-	#,##0		
+C52	s	-	#,##0		
+D52	s	-	#,##0		
+E52	s	-	#,##0		
+G52	n	279.5850166	#,##0	=$C$47*(1+G50*(1+G51))	
+A54	s	Sense-checks/data triangulation			
+A55	s	Time trend abnormalities			
+A56	s	Percentage change in under-5 malaria mortality rate per 100,000 people per year for the year 2019, GBD 2021 vs. GBD 2019			
+B56	s	-	"+"0%;"-"0%;		
+C56	n	0.5336704963	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source GBD estimates'!$BK$4:$BK975,'Source GBD estimates'!$BE$4:$BE975=B$4,'Source GBD estimates'!$BJ$4:$BJ975=""2019"")/filter('Source GBD estimates'!$FS$4:$FS975,'Source GBD estimates'!$FM$4:$FM975=B$4)-1"),0.5336704963479766)	
+D56	s	-	"+"0%;"-"0%;		
+E56	s	-	"+"0%;"-"0%;		
+G56	s	-	"+"0%;"-"0%;		
+H56	s	-	"+"0%;"-"0%;		
+A57	s	Percentage change in all-cause mortality, 2020 vs. 2019			
+B57	n	0.001135294963	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$J$4:$J975,'Source IGME estimates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Mortality rate 1-59 months"",'Source IGME estimates'!$I$4:$I975=""2020-06"")/filter('Source IGME estimates'!$J$4:$J975,'Source IGME esti"&"mates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Mortality rate 1-59 months"",'Source IGME estimates'!$I$4:$I975=""2019-06"")-1"),0.0011352949625538233)	
+C57	n	-0.06216451781	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<5 years"",'Source GBD estimates'!$AC$4:$AC975=""2020"")-filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B"&"$4,'Source GBD estimates'!$Z$4:$Z975=""<28 days"",'Source GBD estimates'!$AC$4:$AC975=""2020""))/(filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<5 years"",'Source GBD estimates'!$AC$4"&":$AC975=""2019"")-filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<28 days"",'Source GBD estimates'!$AC$4:$AC975=""2019""))-1"),-0.06216451781285237)	
+D57	s	-	"+"0%;"-"0%;		
+E57	s	-	"+"0%;"-"0%;		
+G57	s	-	"+"0%;"-"0%;		
+H57	s	-	"+"0%;"-"0%;		
+A58	s	Percentage change in all-cause mortality, 2021 vs. 2020			
+B58	n	0.001026242576	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$J$4:$J975,'Source IGME estimates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Mortality rate 1-59 months"",'Source IGME estimates'!$I$4:$I975=""2021-06"")/filter('Source IGME estimates'!$J$4:$J975,'Source IGME esti"&"mates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Mortality rate 1-59 months"",'Source IGME estimates'!$I$4:$I975=""2020-06"")-1"),0.0010262425764391292)	
+C58	n	-0.03689934815	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<5 years"",'Source GBD estimates'!$AC$4:$AC975=""2021"")-filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B"&"$4,'Source GBD estimates'!$Z$4:$Z975=""<28 days"",'Source GBD estimates'!$AC$4:$AC975=""2021""))/(filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<5 years"",'Source GBD estimates'!$AC$4"&":$AC975=""2020"")-filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<28 days"",'Source GBD estimates'!$AC$4:$AC975=""2020""))-1"),-0.036899348147403366)	
+D58	s	-	"+"0%;"-"0%;		
+E58	s	-	"+"0%;"-"0%;		
+G58	s	-	"+"0%;"-"0%;		
+H58	s	-	"+"0%;"-"0%;		
+A59	s	Percentage change in all-cause mortality, 2022 vs. 2021			
+B59	n	0.001334690813	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$J$4:$J975,'Source IGME estimates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Mortality rate 1-59 months"",'Source IGME estimates'!$I$4:$I975=""2022-06"")/filter('Source IGME estimates'!$J$4:$J975,'Source IGME esti"&"mates'!$B$4:$B975=$B$4,'Source IGME estimates'!$C$4:$C975=""Mortality rate 1-59 months"",'Source IGME estimates'!$I$4:$I975=""2021-06"")-1"),0.001334690813450612)	
+C59	s	-	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("iferror((filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<5 years"",'Source GBD estimates'!$AC$4:$AC975=""2022"")-filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:"&"$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<28 days"",'Source GBD estimates'!$AC$4:$AC975=""2022""))/(filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<5 years"",'Source GBD estimate"&"s'!$AC$4:$AC975=""2021"")-filter('Source GBD estimates'!$AD$4:$AD975,'Source GBD estimates'!$X$4:$X975=$B$4,'Source GBD estimates'!$Z$4:$Z975=""<28 days"",'Source GBD estimates'!$AC$4:$AC975=""2021""))-1,""-"")"),"-")	
+D59	s	-	"+"0%;"-"0%;		
+E59	s	-	"+"0%;"-"0%;		
+G59	s	-	"+"0%;"-"0%;		
+H59	s	-	"+"0%;"-"0%;		
+A60	s	Percentage change in malaria mortality, 2020 vs. 2019			
+B60	n	-0.1544116224	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME estimates'!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""1 to 59 months"",'Source IGME estimates'!$AQ$4:$AQ975=""2020"")/filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME estimates"&"'!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""1 to 59 months"",'Source IGME estimates'!$AQ$4:$AQ975=""2019"")-1"),-0.1544116224153953)	
+C60	n	-0.08232905702	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<5 years"",'Source GBD estimates'!$AN$4:$AN975=""2020"")-filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI"&"975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<28 days"",'Source GBD estimates'!$AN$4:$AN975=""2020""))/(filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<5 years"",'Source GBD esti"&"mates'!$AN$4:$AN975=""2019"")-filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<28 days"",'Source GBD estimates'!$AN$4:$AN975=""2019""))-1"),-0.08232905702334037)	
+D60	n	-0.02840478216	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP estimates'!$C$4:$C975="""",'Source MAP estimates'!$G$4:$G975=""2020"")/filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP "&"estimates'!$C$4:$C975="""",'Source MAP estimates'!$G$4:$G975=""2019"")-1"),-0.028404782155872055)	
+E60	s	-	"+"0%;"-"0%;		
+G60	n	-0.05597644324	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP estimates'!$C$4:$C975=G$4,'Source MAP estimates'!$G$4:$G975=""2020"")/filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP e"&"stimates'!$C$4:$C975=G$4,'Source MAP estimates'!$G$4:$G975=""2019"")-1"),-0.055976443235771556)	
+H60	n	-0.03611926555	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$AM$4:$AM975,'Source LBD estimates'!$AF$4:$AF975=$B$4,'Source LBD estimates'!$AG$4:$AG975=G$4,'Source LBD estimates'!$AH$4:$AH975=""2018"")/filter('Source LBD estimates'!$AM$4:$AM975,'Source LBD estimates'!$AF$4:$AF975=$B$4,'"&"Source LBD estimates'!$AG$4:$AG975=G$4,'Source LBD estimates'!$AH$4:$AH975=""2017"")-1"),-0.036119265546199264)	
+A61	s	Percentage change in malaria mortality, 2021 vs. 2020			
+B61	n	-0.07633934492	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME estimates'!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""1 to 59 months"",'Source IGME estimates'!$AQ$4:$AQ975=""2021"")/filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME estimates"&"'!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""1 to 59 months"",'Source IGME estimates'!$AQ$4:$AQ975=""2020"")-1"),-0.07633934491835836)	
+C61	n	-0.07068306718	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("(filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<5 years"",'Source GBD estimates'!$AN$4:$AN975=""2021"")-filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI"&"975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<28 days"",'Source GBD estimates'!$AN$4:$AN975=""2021""))/(filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<5 years"",'Source GBD esti"&"mates'!$AN$4:$AN975=""2020"")-filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<28 days"",'Source GBD estimates'!$AN$4:$AN975=""2020""))-1"),-0.0706830671848453)	
+D61	n	-0.01450304215	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP estimates'!$C$4:$C975="""",'Source MAP estimates'!$G$4:$G975=""2021"")/filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP "&"estimates'!$C$4:$C975="""",'Source MAP estimates'!$G$4:$G975=""2020"")-1"),-0.014503042154336065)	
+E61	s	-	"+"0%;"-"0%;		
+G61	n	-0.01494802273	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP estimates'!$C$4:$C975=G$4,'Source MAP estimates'!$G$4:$G975=""2021"")/filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP e"&"stimates'!$C$4:$C975=G$4,'Source MAP estimates'!$G$4:$G975=""2020"")-1"),-0.014948022731990251)	
+H61	n	0.03200204103	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source LBD estimates'!$AM$4:$AM975,'Source LBD estimates'!$AF$4:$AF975=$B$4,'Source LBD estimates'!$AG$4:$AG975=G$4,'Source LBD estimates'!$AH$4:$AH975=""2019"")/filter('Source LBD estimates'!$AM$4:$AM975,'Source LBD estimates'!$AF$4:$AF975=$B$4,'"&"Source LBD estimates'!$AG$4:$AG975=G$4,'Source LBD estimates'!$AH$4:$AH975=""2018"")-1"),0.032002041031386375)	
+A62	s	Percentage change in malaria mortality, 2022 vs. 2021			
+B62	s	-	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME estimates'!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""1 to 59 months"",'Source IGME estimates'!$AQ$4:$AQ975=""2022"")/filter('Source IGME estimates'!$AR$4:$AR975,'Source IGME e"&"stimates'!$AJ$4:$AJ975=$B$4,'Source IGME estimates'!$AN$4:$AN975=""1 to 59 months"",'Source IGME estimates'!$AQ$4:$AQ975=""2021"")-1,""-"")"),"-")	
+C62	s	-	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("iferror((filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<5 years"",'Source GBD estimates'!$AN$4:$AN975=""2022"")-filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$"&"AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<28 days"",'Source GBD estimates'!$AN$4:$AN975=""2022""))/(filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<5 years"",'Source "&"GBD estimates'!$AN$4:$AN975=""2021"")-filter('Source GBD estimates'!$AO$4:$AO975,'Source GBD estimates'!$AI$4:$AI975=$B$4,'Source GBD estimates'!$AK$4:$AK975=""<28 days"",'Source GBD estimates'!$AN$4:$AN975=""2021""))-1,""-"")"),"-")	
+D62	n	-0.1128874826	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP estimates'!$C$4:$C975="""",'Source MAP estimates'!$G$4:$G975=""2022"")/filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP "&"estimates'!$C$4:$C975="""",'Source MAP estimates'!$G$4:$G975=""2021"")-1"),-0.11288748262040083)	
+E62	s	-	"+"0%;"-"0%;		
+G62	n	-0.1114635806	"+"0%;"-"0%;	=IFERROR(__xludf.DUMMYFUNCTION("filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP estimates'!$C$4:$C975=G$4,'Source MAP estimates'!$G$4:$G975=""2022"")/filter('Source MAP estimates'!$H$4:$H975,'Source MAP estimates'!$B$4:$B975=$B$4,'Source MAP e"&"stimates'!$C$4:$C975=G$4,'Source MAP estimates'!$G$4:$G975=""2021"")-1"),-0.11146358062835127)	
+H62	s	-	"+"0%;"-"0%;		
+A64	s	Recency of inputs into modeled burden estimates			
+A65	s	Year of most recent input into all-cause mortality estimate			
+B65	n	2006			
+C65	n	2010			
+A66	s	Year of most recent input into malaria mortality estimate			
+B66	s	Unknown			
+C66	s	Unknown			
+A68	s	Comparison of under-5 vs. 1-59 month estimates			
+A69	s	Implied national/subnational adjustments based on 1-59 month mortality burden			
+B69	n	-0.09265733442	0%	=B29/$C$29-1	
+A70	s	Implied national/subnational adjustments based on under-5 mortality burden			
+B70	n	-0.1561772562	0%	=B35/$C$35-1	
+A71	s	Difference	"+"0%;"-"0%;		
+B71	n	-0.06351992177	"+"0%;"-"0%;	=iferror(B70-B69,"-")	
+A73	s	Plausibility cap for indirect malaria deaths assumption			
+A74	s	Percentage of 1-59 month all-cause mortality due to malaria (weighted average of data sources)			
+B74	n	0.1819701378	0%	=sumproduct(B29:E29,B42:E42)/sumproduct(B27:E27,B42:E42)	
+A75	s	Current standard assumption for indirect deaths per direct malaria death			
+B75	n	0.75		=0.75	
+A76	s	Implied percentage of 1-59 month all-cause mortality due to direct and indirect malaria death			
+B76	n	0.3184477411	0%	=B74*(1+B75)	
+A77	s	Plausibility cap for percentage of 1-59 month all-cause mortality due to direct and indirect malaria deaths			
+B77	n	0.8	0%		
+A78	s	Adjusted assumption for indirect deaths per direct malaria death, accounting for plausibility cap			
+B78	n	0.75		=if(B76>B77,B77/(B76/1.75)-1,B75)	

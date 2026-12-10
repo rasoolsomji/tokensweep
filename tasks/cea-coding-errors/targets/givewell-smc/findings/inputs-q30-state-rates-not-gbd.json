@@ -1,0 +1,181 @@
+{
+  "id": "inputs-q30-state-rates-not-gbd",
+  "snapshot": "3157f3345b78",
+  "unit": "inputs-r0001-r0058",
+  "category": "hardcoded-value",
+  "cells": [
+    "Inputs!Q30:Y30"
+  ],
+  "claim": "Inputs!Q30:Y30 (annual under-5 malaria mortality rate per 100k for the nine Nigerian states) are typed whole numbers that are 6% to 85% above the GBD 2021 state rates pasted in 'GBD estimates'!BF3:BQ40, a table no formula reads; the under-5 death counts they are paired with (Inputs!Q22:Y22) and Togo's equivalent cell AA30 are pulled live from the GBD 2021 tables, so Q30:Y30 should pull the GBD 2021 state rate for the state named in row 3.",
+  "evidence": [
+    {
+      "cell": "Inputs!E30",
+      "value": "Annual malaria mortality rate among people under age 5"
+    },
+    {
+      "cell": "Counterfactual malaria!E23",
+      "value": "Implied population of people under age 5"
+    },
+    {
+      "cell": "Counterfactual malaria!Q23",
+      "formula": "=Q8/Q22*100000"
+    },
+    {
+      "cell": "Counterfactual malaria!Q22",
+      "formula": "=Inputs!Q30"
+    },
+    {
+      "cell": "Inputs!Q22",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"FILTER('GBD estimates'!$BA$4:$BA$258,'GBD estimates'!$AV$4:$AV$258=Q$3,'GBD estimates'!$AU$4:$AU$258=\"\"Under 5\"\")\"),6310.369098)"
+    },
+    {
+      "cell": "Inputs!AA30",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"FILTER('GBD estimates'!$AD$4:$AD$54,'GBD estimates'!$X$4:$X$54=AA$2)\"),194.2996635)"
+    },
+    {
+      "cell": "GBD estimates!BF2",
+      "value": "GBD 2021: Malaria mortality rate among people under age 5 (Nigerian states)"
+    },
+    {
+      "cell": "GBD estimates!BK8",
+      "value": "Rate (per 100,000)"
+    },
+    {
+      "cell": "Inputs!Q30",
+      "value": 554
+    },
+    {
+      "cell": "GBD estimates!BI8",
+      "value": "Bauchi"
+    },
+    {
+      "cell": "GBD estimates!BN8",
+      "value": 450.2168085
+    },
+    {
+      "cell": "Inputs!R30",
+      "value": 357
+    },
+    {
+      "cell": "GBD estimates!BI11",
+      "value": "Borno"
+    },
+    {
+      "cell": "GBD estimates!BN11",
+      "value": 234.0815687
+    },
+    {
+      "cell": "Inputs!S30",
+      "value": 333
+    },
+    {
+      "cell": "GBD estimates!BI18",
+      "value": "FCT (Abuja)"
+    },
+    {
+      "cell": "GBD estimates!BN18",
+      "value": 272.7681721
+    },
+    {
+      "cell": "Inputs!T30",
+      "value": 716
+    },
+    {
+      "cell": "GBD estimates!BI25",
+      "value": "Kebbi"
+    },
+    {
+      "cell": "GBD estimates!BN25",
+      "value": 387.7121125
+    },
+    {
+      "cell": "Inputs!U30",
+      "value": 373
+    },
+    {
+      "cell": "GBD estimates!BI26",
+      "value": "Kogi"
+    },
+    {
+      "cell": "GBD estimates!BN26",
+      "value": 277.0939949
+    },
+    {
+      "cell": "Inputs!V30",
+      "value": 361
+    },
+    {
+      "cell": "GBD estimates!BI29",
+      "value": "Nasarawa"
+    },
+    {
+      "cell": "GBD estimates!BN29",
+      "value": 229.1483197
+    },
+    {
+      "cell": "Inputs!W30",
+      "value": 289
+    },
+    {
+      "cell": "GBD estimates!BI34",
+      "value": "Oyo"
+    },
+    {
+      "cell": "GBD estimates!BN34",
+      "value": 272.0057684
+    },
+    {
+      "cell": "Inputs!X30",
+      "value": 366
+    },
+    {
+      "cell": "GBD estimates!BI35",
+      "value": "Plateau"
+    },
+    {
+      "cell": "GBD estimates!BN35",
+      "value": 246.1656505
+    },
+    {
+      "cell": "Inputs!Y30",
+      "value": 588
+    },
+    {
+      "cell": "GBD estimates!BI37",
+      "value": "Sokoto"
+    },
+    {
+      "cell": "GBD estimates!BN37",
+      "value": 401.0866985
+    },
+    {
+      "cell": "GBD estimates!H1450",
+      "value": 37117842
+    },
+    {
+      "cell": "Counterfactual malaria!AA23",
+      "value": 1172509.557
+    },
+    {
+      "cell": "Inputs!AA61",
+      "value": 1172510
+    }
+  ],
+  "expected": "Each of Q30:Y30 should return the 'Value' from 'GBD estimates'!BN4:BN40 for the state named in row 3, in the way AA30 does for Togo from the national table. That gives Bauchi 450.2, Borno 234.1, FCT (Abuja) 272.8, Kebbi 387.7, Kogi 277.1, Nasarawa 229.1, Oyo 272.0, Plateau 246.2, Sokoto 401.1. The cells now hold 554, 357, 333, 716, 373, 361, 289, 366, 588.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!Q30:Y30",
+      "formula": "=FILTER('GBD estimates'!$BN$4:$BN$40,'GBD estimates'!$BI$4:$BI$40=Q$3)"
+    }
+  ],
+  "explanation": "What the row is for. Inputs row 30 is 'Annual malaria mortality rate among people under age 5' (per 100k). Its only reader is Counterfactual malaria row 22, which row 23 ('Implied population of people under age 5', =Q8/Q22*100000) divides into the under-5 death count from Inputs row 22. The note on Counterfactual malaria!E27 states the method: 'The GBD defines the under-5 malaria mortality rate as the ratio of the number of annual under-5 deaths from malaria to the mid-year under-5 population divided by 100,000. We use this information to back out the the mid-year under-5 population.' The back-out only works if the death count and the rate come from the same GBD estimate. What the cells hold. For the Nigerian state columns Q:Y, every other burden row is a live FILTER on a GBD 2021 Nigerian-state table in the GBD estimates tab: rows 22, 24, 25 and 36 read the deaths table (AS:BD), rows 39 and 40 read the incidence table (BS:CD). Row 30 alone is typed. The GBD estimates tab also holds a third state table, BF2 'GBD 2021: Malaria mortality rate among people under age 5 (Nigerian states)', with unit 'Rate (per 100,000)', whose title matches row 30's label. Searching every formula in the snapshot for 'GBD estimates' ranges shows that this is the only table in that tab which nothing reads (B/D/H, M/O/S, X/AD, AI/AK/AO, AU/AV/BA and BU/BV/CA are all read; BI/BN never). The typed values disagree with it in all nine states: typed/GBD = 1.23 (Bauchi), 1.53 (Borno), 1.22 (FCT), 1.85 (Kebbi), 1.35 (Kogi), 1.58 (Nasarawa), 1.06 (Oyo), 1.49 (Plateau), 1.47 (Sokoto). Why the GBD table is the consistent partner for row 22. Dividing each state's GBD 2021 under-5 deaths (BA) by its GBD 2021 rate (BN) and summing over the 37 states gives 37,117,842.5, which is the GBD 2021 national under-5 population of Nigeria in 'GBD estimates'!H1450 (37,117,842). So the two pasted state tables share one population base, and the typed rates do not: with them, Counterfactual malaria!Q23:Y23 understates each state's GBD under-5 population by 6% (Oyo) to 46% (Kebbi). The parallel column that is wired completely shows the intended behaviour: Togo's AA30 is a FILTER on the national GBD 2021 rate table, and its implied population (Counterfactual malaria!AA23 = 1,172,509.6) reproduces the GBD 2021 under-5 population of Togo (Inputs!AA61 = 1,172,510). Because row 28 = row 18 / row 27 reduces algebraically to (row 30 rate) x (3-59-month share of deaths) / 0.95, the state mortality rate that reaches Main CEA row 50 is driven entirely by the typed number; the GBD 2021 death counts only set the age split. Innocent explanations considered. (1) A note: row 30 has no cell notes; Inputs!E33 and Q33 still say 'The most recent GBD data available is for the year 2019' and row 33's label still says 'GBD 2019', which suggests the Nigerian inputs were moved from an older GBD round to GBD 2021 row by row and row 30 was left behind. (2) Deliberate use of GiveWell's own subnational rates: AD30/AE30 cite 'GW analysis' / 'GW's analysis of malaria burden in SMC-eligible countries', and the non-Nigerian subnational columns (I:P, Z, AB) do hold typed deaths and rates from that analysis. But in those columns deaths and rate are both typed from the same source, whereas in Q:Y the deaths are GBD 2021 state figures, the same source labels sit on the FILTER rows too, and a GBD 2021 state rate table was pasted in and then not used. I could not identify the source of the typed numbers from the workbook (they are not the lower or upper bounds in BO/BP either), so I cannot rule out that the authors prefer them; that is why confidence is medium and not high. (3) A different reading of the label: none found; the label, the unit and the E27 note all describe the GBD rate.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py cannot evaluate FILTER, so the nine GBD values were set directly: --set 'Inputs!Q30=450.2168085' --set 'Inputs!R30=234.0815687' --set 'Inputs!S30=272.7681721' --set 'Inputs!T30=387.7121125' --set 'Inputs!U30=277.0939949' --set 'Inputs!V30=229.1483197' --set 'Inputs!W30=272.0057684' --set 'Inputs!X30=246.1656505' --set 'Inputs!Y30=401.0866985' --watch 'Main CEA!Q193:Y193' --watch 'Main CEA!Q214:Y214'. Before -> after, cost-effectiveness: Q193 49.5320273 -> 42.13082475 (-14.94%), R193 55.53456784 -> 40.41083897 (-27.23%), S193 14.61278558 -> 12.65488137 (-13.40%), T193 61.52736635 -> 38.14047605 (-38.01%), U193 27.73213049 -> 22.38498696 (-19.28%), V193 26.60101901 -> 19.20755083 (-27.79%), W193 16.51671098 -> 15.86267302 (-3.96%), X193 25.17766224 -> 19.0144513 (-24.48%), Y193 55.98446773 -> 40.93606162 (-26.88%). Cost per life saved (row 214) rises by 6.03% (W214 3819.430257 -> 4049.789078) to 83.22% (T214 918.3089062 -> 1682.554502). Counterfactual malaria!Q23:Y23 (implied under-5 population) rises by 6.25% (Oyo) to 84.67% (Kebbi). Other columns are unaffected. recalc.py notes that the watched cells depend on 72 formulas it cannot evaluate; those are the FILTER cells in Inputs rows 22 to 40 and 61 to 62, which read pasted data and do not depend on row 30, so the figures are not understated."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

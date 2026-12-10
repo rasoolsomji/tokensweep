@@ -1,0 +1,90 @@
+{
+  "id": "inputs-l11-drc-split-pinned-cost-floats",
+  "snapshot": "3157f3345b78",
+  "unit": "inputs-r0001-r0058",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Inputs!L11:O13",
+    "Inputs!L16:O16"
+  ],
+  "claim": "For the four DRC columns, the funding split in Inputs!L11:O13 is pinned to Togo (=$AA11, =$AA12, =$AA13) while the cost per cycle in L16:O16 is =max(...) over all Sahelian locations; Togo is the maximum today by 0.14% over Chad, so the two agree, but if any other Sahelian cost overtakes Togo's the DRC columns will silently combine that location's cost with Togo's funding split, and the two blocks should be tied to the same location.",
+  "evidence": [
+    {
+      "cell": "Inputs!L11",
+      "formula": "=$AA11"
+    },
+    {
+      "cell": "Inputs!L12",
+      "formula": "=$AA12"
+    },
+    {
+      "cell": "Inputs!L13",
+      "formula": "=$AA13"
+    },
+    {
+      "cell": "Inputs!L16",
+      "formula": "=max($I$16:$J$16,$Q$16:$Y$16,$AA$16)"
+    },
+    {
+      "cell": "Inputs!O16",
+      "formula": "=max($I$16:$J$16,$Q$16:$Y$16,$AA$16)"
+    },
+    {
+      "cell": "Inputs!AA16",
+      "value": 1.9326021624
+    },
+    {
+      "cell": "Inputs!J16",
+      "formula": "=2.144263*0.9"
+    },
+    {
+      "cell": "Inputs!J16",
+      "value": 1.9298367
+    },
+    {
+      "cell": "Inputs!L16",
+      "value": 1.932602162
+    },
+    {
+      "cell": "Inputs!AA11",
+      "value": 0.5014996177
+    },
+    {
+      "cell": "Inputs!AA12",
+      "value": 0.439374142
+    },
+    {
+      "cell": "Inputs!AA13",
+      "value": 0.0591262403
+    },
+    {
+      "cell": "Inputs!J11",
+      "value": 0.90224903
+    },
+    {
+      "cell": "Inputs!J12",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!J13",
+      "value": 0.09775097
+    }
+  ],
+  "expected": "The DRC proxy should take its cost per cycle and its three funding shares from one and the same Sahelian location. Either L16:O16 should point at Togo as rows 11 to 13 do (the notes on L11:O13 name Togo), or L11:O13 should follow whichever location supplies the maximum in row 16.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!L16:O16",
+      "formula": "=$AA16"
+    }
+  ],
+  "explanation": "What the cells are for. Malaria Consortium has no SMC programme in DRC, so the DRC columns borrow cost data from elsewhere. The notes say the same thing for both blocks: L11:O13 'we use our most expensive Sahelian cost estimates (Togo) as a best guess', L16:O16 'we use our most expensive Sahelian cost estimates as a best guess'. The intent is one proxy programme, the most expensive Sahelian one, supplying both the cost per cycle and the split of that cost between the grantee, other philanthropic actors and governments. What the formulas do. Rows 11 to 13 are hard-wired to column AA (Togo). Row 16 is =max($I$16:$J$16,$Q$16:$Y$16,$AA$16), which picks whichever of Burkina Faso, Chad, the nine Nigerian states and Togo is highest at the time. The range itself is right (it leaves out the non-Sahel columns K, P, Z, AB, which the notes on K53 and Z49 confirm are outside the Sahel). Today the maximum is Togo's 1.932602162, so the two mechanisms agree. But the runner-up is Chad at 1.9298367, 0.14% lower, and Chad's figure is itself a budget projection with a judgemental 10% haircut (=2.144263*0.9). Any small revision to Chad's cost, or to Togo's, flips the maximum, and then row 16 moves to Chad while rows 11 to 13 stay on Togo. The two programmes have very different splits: Togo 50.1% grantee / 43.9% other philanthropic / 5.9% government, Chad 90.2% / 0% / 9.8%. Nothing in the sheet would signal the mismatch. Why I think it is a slip and not a choice. Writing MAX in row 16 shows the authors expected the most expensive location might change; the three rows above were not given the same ability. The notes on the two blocks are otherwise word-for-word the same, so I see no reason given for treating them differently. Innocent explanations considered: (1) the notes on rows 11 to 13 name Togo explicitly, so pinning to Togo may be the real intent, in which case it is row 16 that should be pinned (that is the fix proposed, since it changes nothing today); (2) the authors may plan to revisit the DRC proxy by hand whenever costs are updated, which no note says. Either way the two blocks should not be able to drift apart.",
+  "impact": {
+    "size": "latent",
+    "basis": "No output changes today: recalc.py --set 'Inputs!L16:O16==$AA16' --watch 'Main CEA!L193:O193' leaves L193 10.28276323, M193 11.28600674, N193 12.26736198, O193 12.89188529 unchanged. Plausible input change, Chad's cost 1.1% higher (--set 'Inputs!J16==2.144263*0.91', giving 1.95127933, above Togo): with the published formulas Inputs!L16 moves to 1.95127933 and L193 10.28276323 -> 10.18949858 (-0.91%), O193 12.89188529 -> 12.77364677 (-0.92%), i.e. Chad's cost with Togo's split. With the proposed fix (row 16 pinned to Togo) L193:O193 stay at 10.28276323 ... 12.89188529. With the alternative fix (rows 11 to 13 following Chad as well, --set 'Inputs!L11:O11==$J11' --set 'Inputs!L12:O12==$J12' --set 'Inputs!L13:O13==$J13') L193 -> 10.61487622 (+3.23%), O193 -> 13.30965021 (+3.24%). So after such a change the published DRC figures would sit 0.9% below one consistent answer and 4% below the other. If Chad's 10% haircut were removed (--set 'Inputs!J16=2.144263'), the published formulas give L193 -> 9.32095618 (-9.35%). (recalc.py notes 8 unsupported formulas upstream of the watched cells; they are FILTER cells on pasted data that do not depend on rows 11 to 16.)"
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

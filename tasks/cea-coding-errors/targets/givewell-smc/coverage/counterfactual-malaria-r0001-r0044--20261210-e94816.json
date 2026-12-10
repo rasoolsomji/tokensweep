@@ -1,0 +1,93 @@
+{
+  "unit": "counterfactual-malaria-r0001-r0044",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "Every cell of the tab. (1) Listed all 566 formula cells from snapshot/cells/03-counterfactual-malaria.tsv and read each one: all 28 formula rows (4, 8-11, 14-19, 22-30, 33-35, 40-44) hold one pattern across their columns, with no slid or missing $ anchor ($H16 in row 17 and $H26 in row 27 are the only anchors and both are right). The 153 non-formula cells are all text (labels, units, '-'); the unit contains no typed number. (2) Traced with trace.py, reference by reference: I4, F8, I8-I11, H14-H16, I17-I19, I22, I23, H24-H26, I27-I30, I33-I35, I40-I44, plus S29, S42, AB30, AB35, AB43, AB44, and confirmed for each that the source row label, location column and unit match what the formula needs. Pass-through rows read Inputs rows 22-27, 30-33, 36, 39, 40 with identical labels; row 42 re-reads Inputs row 33. Downstream readers: Main CEA rows 50, 69, 74, 75 read rows 30, 35, 43, 44 in the same column with matching labels; rows 4 and 19 are read by nothing. (3) Arithmetic: checked by hand that row 28 reduces to (row 22 / 100000) x (row 18 / row 8) / 0.95, e.g. I28 = 0.00335 x 0.89471 / 0.95 = 0.0031550; that 2/11 (H16) and 57/60 (H26) are consistent with each other and with notes E16, E26; that rows 23, 43, 44 convert from 'per 100k' correctly; value ranges plausible (row 19 0.84-0.94, row 28 0.18%-0.70%, row 35 0.33-2.29, row 43 0.46-0.96). (4) recalc.py with no overrides: 0 of 6,124 formulas differ from stored values; none of this tab's formulas are unsupported. (5) Because every number in the unit is a pass-through, checked the feeding Inputs cells against the GBD estimates tab by grep/awk on the cells TSVs: Nigerian state columns Q:Y rows 22, 24, 25, 36, 39, 40 equal the matching 'GBD estimates' BA and CA rows for all nine states; Togo AA rows 22-25, 30, 36, 39, 40 equal the national GBD rows and AA23 (1,172,509.6) reproduces the GBD under-5 population (1,172,510); for the typed columns I, J, K, L:O, P, Z, AB computed typed/national-GBD ratios for deaths by age, rate and incidence to look for a transcription slip (deaths share one factor across the four age rows in every column except Uganda, where they range 0.136-0.141; incidence pairs share one factor in every column except Uganda, 1.5253 against 1.5247). (6) Independently re-derived, before reading them, the two issues that the Inputs auditor filed while this pass was running: inputs-q30-state-rates-not-gbd and inputs-z30-south-sudan-contradicts-note. Both show up in this unit (rows 22-23 columns Q:Y; rows 22, 40, 41 column Z). I did not re-file them and wrote no review because this was an audit-only cycle; my own figures agree with theirs (recalc: Main CEA!Q193:Y193 change -3.96% to -38.01% with the GBD 2021 state rates; Main CEA!Z193 +27.42% with national South Sudan rate and incidence; sum over 37 states of BA/BN x 100000 = 37,117,842 = GBD national under-5 population). See handoffs for where my reading differs.",
+  "not_checked": "Could not check any typed Inputs value against GiveWell's external burden analysis (linked from Inputs!AE22, AE30, AE36, AE39); that is outside the workbook. Did not audit Inputs formulas beyond the rows this tab reads, nor the Main CEA arithmetic downstream of rows 50, 69, 74, 75. Did not check the Inputs!S33 value (-0.3512063) against the LLIN CEA its note cites.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Counterfactual malaria!F4:AB4",
+      "suspicion": "Mechanical lead 3: label says the value is pulled from the \"Main calcs\" sheet and its wording differs from the source row label.",
+      "why_dismissed": "Reads 'Main CEA'!F193:AB193, the README's output row, same column. Only the sheet name in the label is out of date; cosmetic."
+    },
+    {
+      "cells": "Counterfactual malaria!I19:AB19",
+      "suspicion": "Mechanical lead 8: a calculated share that nothing reads may mean a later formula points at the wrong row.",
+      "why_dismissed": "Row 19 is row 18 / row 8, shown for information. The share already reaches the output through row 18 -> row 28 -> row 30 -> Main CEA row 50. No formula in Main CEA needs the share on its own."
+    },
+    {
+      "cells": "Counterfactual malaria!I23:AB23",
+      "suspicion": "Mechanical lead 5: constant 100000 typed into rows 23, 43, 44; possible per-100k / per-person mix-up.",
+      "why_dismissed": "Rows 22, 40, 41 carry the unit 'per 100k' (from Inputs F30, F39, F40). Row 23 divides deaths by rate/100000 to get people; rows 43-44 divide by 100000 to get a fraction shown as %. Togo, whose deaths and rate are both live GBD lookups, gives AA23 = 1,172,509.6 against a GBD under-5 population of 1,172,510, so the conversion is right."
+    },
+    {
+      "cells": "Counterfactual malaria!H16",
+      "suspicion": "2 months (H15) is used for deaths under 3 months but 3 months (H25) for population under 3 months: an off-by-one between rows 16 and 26.",
+      "why_dismissed": "Consistent. Deaths in month 0 are removed separately as the neonatal rows 9-10 inside row 18, so only post-neonatal months 1-2 of 11 remain to remove (2/11). Population has no neonatal row, so all three months are removed (57/60). Notes E16, E17, E26 state the even-spread assumptions."
+    },
+    {
+      "cells": "Counterfactual malaria!I35:AB35",
+      "suspicion": "The 5-and-over ratio divides by row 18 (deaths before the ITN adjustment) while the mortality rate it later multiplies (via Main CEA row 57) is after the adjustment: adjustment missing or inconsistent.",
+      "why_dismissed": "Row 35 is a ratio of two unadjusted counts from the same source (row 34 = row 33 - row 8, over row 18). A proportional adjustment cancels in a ratio, and Main CEA row 70 multiplies it by row 57, which already carries the adjustment. Checked that numerator and denominator come from the same GBD table in the Nigerian and Togo columns."
+    },
+    {
+      "cells": "Counterfactual malaria!I42:AB42",
+      "suspicion": "The ITN adjustment (Inputs row 33) is read twice, in row 29 and row 42: double count.",
+      "why_dismissed": "Applied once to mortality (row 30) and once to incidence (rows 43-44), which feed different outcomes (deaths averted, cases averted). Note Inputs!E33 says the adjustment is meant for both mortality and prevalence."
+    },
+    {
+      "cells": "Counterfactual malaria!Q42:Y44",
+      "suspicion": "Rows 29 and 42 are labelled 'not accounted for in GBD 2019' and notes Inputs!E33, Q33 say 'the most recent GBD data available is for the year 2019', but the Nigerian incidence in rows 40-41 (and the death counts) are now GBD 2021 figures. The -5% (-35% for FCT) may be correcting for nets that GBD 2021 already reflects.",
+      "why_dismissed": "Whether a post-2019 net adjustment still applies to 2021 data is a judgement the workbook cannot settle, and the task excludes modelling choices. The stale label and note are real but low priority. Left as a handoff on Inputs row 33."
+    },
+    {
+      "cells": "Counterfactual malaria!Q23:Y23",
+      "suspicion": "Implied under-5 population divides GBD 2021 state deaths by typed rates that are not the GBD 2021 state rates, so it is not a population from one source as note E27 assumes.",
+      "why_dismissed": "Not dismissed on the merits: the formulas in this unit are right and the cause is Inputs!Q30:Y30, which was filed as inputs-q30-state-rates-not-gbd by the Inputs auditor while I was working. I reached the same facts independently and did not file a duplicate."
+    },
+    {
+      "cells": "Counterfactual malaria!Z22",
+      "suspicion": "South Sudan rate and incidence (rows 22, 40, 41 column Z) are 0.797x and 0.664x the national GBD figures in the workbook, although note Inputs!Z33 says national-level IHME data are used in place of subnational estimates.",
+      "why_dismissed": "Not dismissed on the merits: filed by the Inputs auditor as inputs-z30-south-sudan-contradicts-note while I was working. I reached the same facts independently (same common factor 0.66389 on both incidence cells) and did not file a duplicate."
+    },
+    {
+      "cells": "Counterfactual malaria!AB23",
+      "suspicion": "Implied under-5 population for Karamoja is 1,890,726, which is 26% of Uganda's GBD under-5 population (Inputs!AB61 = 7,317,718). Karamoja is a small sub-region, so either the typed deaths (4,689, 14% of the national GBD count) or the typed rate (248, 0.545x national while incidence is 1.525x national) looks out of line.",
+      "why_dismissed": "The scale of the death counts cancels out of row 28 and row 35 only uses their ratios, so a mis-scaled count changes nothing downstream; only the rate matters, and whether 248 is right depends on GiveWell's external analysis, which the workbook does not contain. Cannot be shown to be an error from the snapshot. Left as a handoff on Inputs!AB30."
+    },
+    {
+      "cells": "Counterfactual malaria!Z23",
+      "suspicion": "Implied under-5 population for Northern Bahr El Ghazal is 35,357 (2.3% of the national 1,562,334), implausibly small for a state.",
+      "why_dismissed": "Note Inputs!Z33 already says the source data imply a population far below the census figure. The count scale has no effect downstream (see previous lead)."
+    },
+    {
+      "cells": "Counterfactual malaria!Q33:Y33",
+      "suspicion": "The Inputs formulas behind these cells filter the GBD table on the text \"All ages\" while the table says \"All Ages\"; a failed match would leave only the stored fallback.",
+      "why_dismissed": "Stored values equal the 'All Ages' rows for all nine states (e.g. Q33 = 8241.349008 = 'GBD estimates'!BA23). Text comparison in Google Sheets ignores case."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!Q30:Y30",
+      "note": "Independent second derivation of finding inputs-q30-state-rates-not-gbd, from the Counterfactual malaria side. All facts in that finding reproduce. Two points for a reviewer. (a) The typed columns elsewhere (I, J, K, L:O, P, Z) are not an older GBD round: their deaths and incidence are the GBD 2021 national figures in this workbook times one location factor (e.g. Burkina Faso deaths x0.3321 in all four age rows, incidence x0.73795 in both rows), so 'row 30 was left on an older round' is a guess for Nigeria, not something the other columns demonstrate. (b) An alternative I could not rule out: the typed state rates come from GiveWell's external burden analysis and are deliberately not the raw GBD state rates. Against that, the same analysis produced rates below national for Burkina Faso and Uganda, so it is not a uniform upward correction, and the pasted state-rate table is the only GBD table nothing reads. My own probability that the authors would call it an error is about 50%."
+    },
+    {
+      "cells": "Inputs!Z30",
+      "note": "Independent second derivation of finding inputs-z30-south-sudan-contradicts-note. Facts reproduce: Z39/AO139 = 0.66389, Z40/AO140 = 0.66388, Z30/AD49 = 0.7968; death counts Z22, Z24, Z25, Z36 are 1.8% of the national rows. I agree a stale note and stale values are about equally likely."
+    },
+    {
+      "cells": "Inputs!AB30",
+      "note": "Uganda / Karamoja: typed under-5 deaths AB22 = 4689 and rate AB30 = 248 per 100k imply 1,890,726 children under 5 (Counterfactual malaria!AB23), 26% of the national GBD figure in AB61 (7,317,718), for one small sub-region. The rate is 0.545x the national GBD rate ('GBD estimates' X/AD table, Uganda, 454.74) while typed incidence AB39 is 1.525x national. Uganda is also the only typed column whose four death rows do not share one factor against the national rows (0.1409, 0.1360, 0.1404, 0.1384). Only the rate affects the output. Worth checking AB22 and AB30 against the linked burden analysis; not provable from the snapshot."
+    },
+    {
+      "cells": "Inputs!E33",
+      "note": "Row 33's label says 'not accounted for in GBD 2019' and notes E33, Q33:Y33 say the latest GBD data are for 2019, but the Nigerian deaths and incidence this adjustment is applied to (via Counterfactual malaria rows 29-30 and 42-44) are GBD 2021 tables. Label and notes look left over from before the data update. Whether the -5% / -35% values still apply is a modelling question."
+    }
+  ],
+  "feedback": "1. A unit like this one holds no typed numbers: every value is a pass-through from Inputs. Step 6 is then either empty or sends the auditor into another unit's cells. Both real issues I met live in Inputs rows 30, 39, 40 and were filed by the Inputs auditor minutes before I would have filed them. TASK.md should say who owns the source cells of a pass-through row, and should document the 'handoffs' field that new.py, validate.py and unit.py already support. 2. trace.py cannot see inside IFERROR(__xludf.DUMMYFUNCTION(\"FILTER(...)\")): 'reads from' is empty for Inputs!Q22 and every GBD estimates cell reports 'read by 0'. So the trail stops at the Inputs/GBD boundary and lint section 7 cannot notice a pasted GBD table that nothing reads, which was the best lead here. The ranges are in the formula text and could be parsed. The target README mentions DUMMYFUNCTION only for IMPORTRANGE on the Sensitivity tab; Inputs has about a hundred FILTER ones. 3. trace.py row labels on GBD estimates are wrong ('Equatorial Guinea' for BA20, which is Bauchi; 'Rate (per 100,000)' for BN8) because that tab is seven tables side by side. 4. Cross-table checks needed arithmetic no tool offers (typed value / GBD row; sum of deaths/rate over states). I used grep and awk on the cells TSVs. Rule 3 in AGENTS.md says to run only tools/ plus git while TASK.md says to grep the TSV: say plainly whether read-only shell text tools are allowed, or add a lookup/eval tool (filter a GBD table by location and age; evaluate an ad-hoc expression over snapshot cells). 5. recalc.py has no FILTER, so a FILTER fix can only be tested by setting values. 6. The tools folder changed while I was working (recalc output format, new unit.py / new.py / compare.py, mechanical.md sections renumbered, validator accepting 'latent' and 'handoffs') and TASK.md's tool table does not list unit.py, new.py, compare.py or pick.py --unit. unit.py is the most useful single command and should be step 2. 7. New mechanical.md section 6 is about 300 lines of GBD estimates rows; exclude data tabs. 8. The Inputs view prints near-identical FILTER formulas as 'pattern 1 of 10' because only the IFERROR fallback literal differs; group them ignoring the fallback. 9. The duplicate rule (write a review instead) has no answer for an audit-only cycle or for two agents finding the same thing at the same time; a way to mark an independent rediscovery without a full review would capture that signal.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

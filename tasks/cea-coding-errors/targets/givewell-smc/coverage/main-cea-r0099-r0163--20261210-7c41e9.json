@@ -1,0 +1,52 @@
+{
+  "unit": "main-cea-r0099-r0163",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "All 744 formula cells in Main CEA rows 99-163, plus every text cell in those rows (871 cells in total; the count of formula cells matches units.json). Method: (1) read the whole Main CEA view (rows 1-214) and the Key, the Main CEA notes, the Inputs view rows 70-120 and the Inputs notes for rows 82-109; (2) dumped every cell of rows 102-163 from snapshot/cells/02-main-cea.tsv and read each formula cell by cell, confirming that within each row every location column I:AB (and F:H where the row has formulas there) holds the same formula shifted by column, with the same $ anchoring; (3) ran trace.py on at least columns H or I and AB of every formula row (102, 103, 106, 107, 110, 111, 112, 117, 118, 119, 122, 123, 124, 127, 128, 129, 132, 133, 134, 135, 136, 139, 140, 141, 144, 145, 146, 152, 153, 154, 156, 157, 159, 160, 161, 163) and compared the label, column and unit of each referenced cell with what the formula needs. Row by row: 102/122 read Inputs row 74 and 106/123 read Inputs row 75 (labels identical); 110 reads Inputs row 77 (=H76/ln(2), consistent with the Key's definition of one unit of value as doubling consumption for a year); 103 = deaths averted under 5 (row 58) x H102; 107 = deaths averted 5+ (row 71) x H106; 111 = row 97 x H110; 112 = row 111 / row 36; 117, 118 feed rows 58 and 71; 119 = SUM(82:83), both rows belong and nothing adjacent is left out; H124 = H94 x H110; 127-129 = rows 117-119 x $H122, $H123, $H124, and their values equal rows 103, 107, 111 in all 20 columns; 132 and 144 feed row 19; 133 = SUM(127:129); 134 = 133/132; 135 reads Inputs row 82; 136 = 134/$H135; 139-141 = 127, 128, 129 over 133 and sum to 1; 145 = SUM(117:118); 146 = 144/145; 152-161 read Inputs rows 88, 89, 90, 92, 93, 95, 96, 97 with identical labels; H163 = SUM(H152:H154,H156:H157,H159:H161), where the skipped rows 155 and 158 are sub-headings with empty H cells, and the result -0.08 equals the sum of the eight inputs. Checked the unit and type labels in F and G of every row against the Key. Checked plausibility of values in every row (shares between 0 and 1, positive counts, cost per life saved $650-$9,700, 4x-62x cash before adjustments), looking hardest at column J, the only column with a real grant size. Searched the other tabs for typed-in copies of 116.25262, 73.1914, 0.0033545 and 1.4427: none, all uses are references. Listed every formula in other tabs that reads Main CEA rows 99-163 (LeverageFunging rows 44, 45, 50, 51; Simple CEA rows 21, 22, 25, 26; Sensitivity analysis rows 40, 41) and confirmed each reads the row its own label names. Ran recalc.py with no overrides (0 of 6,124 supported formulas differ from stored values) and with overrides to confirm that the two cosmetic leads below change no output.",
+  "not_checked": "Whether the upstream rows this unit reads (Main CEA rows 19, 36, 58, 71, 82, 83, 94, 97) are themselves computed correctly: I only confirmed they are the quantities this unit's formulas need. The entered values on the Inputs tab that this unit pulls (H74, H75, H76, H82, H88:H97) were compared with their notes and with the rest of the workbook, not with GiveWell's external moral-weights or GiveDirectly documents. Rows 164 onward, which consume H163 and row 133, were read for context only. Number formats were not audited.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I124:AB124",
+      "suspicion": "Lint leads 1 and 3. In a row labelled 'Value of increased income through averting a case of malaria in a person under age 15', H124 is =H94*H110 but I124:AB124 are =I110 ... =AB110, a bare copy of the row 'Value assigned to increasing ln(consumption) by one unit for one person for one year'. Every other row whose only value is in column H (43, 63, 65, 87, 90, 92, 94, 163) has a typed '-' in I:AB, so this looks like a leftover reference to the wrong row.",
+      "why_dismissed": "Real but cosmetic, so not filed. I110:AB110 are '-' (from Inputs!I77:AB77), so the cells display the intended placeholder; trace.py shows nothing reads I124:AB124 (row 129 uses $H124); recalc.py with Main CEA!I110 set to 5 changes I124 only and leaves I129 and I193 unchanged. It would show a wrong number only if someone entered a location-specific value in Inputs!I77:AB77, and even then no result would change. A maintainer tidying the sheet may want to replace the formulas with '-'."
+    },
+    {
+      "cells": "Main CEA!K152:K163",
+      "suspicion": "Lint lead 4. The Cote d'Ivoire column is empty in the whole grantee-level adjustment block: K152:K154, K156:K157 and K159:K161 have no formula where every other location column has =Inputs!<col>88 etc., and K163 is empty where every other location column has '-'. Because several formulas in this workbook test for '-', an empty cell in its place could send an IF down the wrong branch.",
+      "why_dismissed": "No formula tests or uses these cells. K163 is read only by Main CEA!K198, K203 and LeverageFunging!K45, K51, which display blank and are themselves read by nothing; every calculation takes the adjustment from $H163 (Main CEA row 190, 200, 206) or $H45 (LeverageFunging row 47). recalc.py with K163 set to '-' leaves K193, K200, K206 and LeverageFunging!K47 unchanged. Inputs!K88:K97 do hold '-'. This is a display gap (blank where a dash belongs in 11 Main CEA cells and 4 dependants), which falls under layout."
+    },
+    {
+      "cells": "Main CEA!I103:AB103, I107:AB107, I111:AB111",
+      "suspicion": "Lint lead 6: rows 103 and 107 are read by nothing and row 111 only by row 112, while rows 127-129 recompute the same three quantities from rows 117-119 and 122-124. An orphaned intermediate can mean a later formula points at the wrong row.",
+      "why_dismissed": "Rows 127-129 are an intended restatement in the summary section: they read feeds of the same deaths and cases rows and the same Inputs values, and their stored values equal rows 103, 107 and 111 in all 20 columns. Row 133 sums 127:129, so each quantity enters the total once."
+    },
+    {
+      "cells": "Main CEA!I112:AB112, I136:AB136, I139:AB141, I146:AB146",
+      "suspicion": "Lint lead 6: calculated rows that nothing reads.",
+      "why_dismissed": "All are display metrics (value per child treated, initial multiple of cash, shares of value, cost per life saved before adjustments). Each formula matches its label, and the later sections deliberately recompute from row 133, row 134 and row 145 rather than from these."
+    },
+    {
+      "cells": "Main CEA!E103, E107, E111",
+      "suspicion": "Label mismatch: the labels say 'before accounting for leverage and funging', but the values are also before the supplemental grantee-level and intervention-level adjustments, as the identical rows 127-129 say ('before final adjustments').",
+      "why_dismissed": "The label is incomplete rather than wrong, the rows feed no result, and a reader is unlikely to be misled about any number. Below the bar for a label-mismatch finding."
+    },
+    {
+      "cells": "Main CEA!H163",
+      "suspicion": "Range error: a SUM over three separate ranges could skip a row that belongs.",
+      "why_dismissed": "The ranges cover all eight adjustment rows (152-154, 156-157, 159-161). The only rows skipped are the sub-headings 155 and 158, whose H cells are empty. The same eight rows are the complete list on Inputs rows 88-97."
+    },
+    {
+      "cells": "Main CEA!F134",
+      "suspicion": "Unit mismatch: the unit label is 'UoV' for a quantity that is units of value per dollar.",
+      "why_dismissed": "The row label says 'per dollar', LeverageFunging!F44 repeats the same convention, and the Key has no per-dollar unit. Row 136 divides it by another per-dollar value (H135), so the units cancel correctly."
+    },
+    {
+      "cells": "Main CEA!H135",
+      "suspicion": "Stale value: the GiveDirectly benchmark of 0.0033545 is described as out of date.",
+      "why_dismissed": "Acknowledged in the note on Main CEA!E135 and Inputs!E82 as a deliberate choice to keep estimates comparable."
+    }
+  ],
+  "feedback": "1. AGENTS.md rule 3 allows only the tools folder and git, but TASK.md tells you to grep the cells TSV, and checking every formula cell (rather than one cell per grouped pattern) needs a per-cell dump that no tool provides. I used grep and awk on the TSV for this, and before I noticed the conflict I ran one read-only inline Python snippet to count cells per row. Please say whether read-only shell tools are allowed, or add a tool that prints every cell of a row range. 2. trace.py: a range such as \"Main CEA!I127:K127\" ends in a Python traceback; the 'read by' list stops at 12 entries with no option to see the rest, which hid the readers in other tabs behind 20 same-row readers (for example Main CEA!H102); the column header is built from rows 2-4, so it prints 'unit / xcash', 'type / feed' and 'All locations / -' by picking up the row 4 result line; an empty cell is printed as '(empty)' followed by 'entered value (no formula)'. 3. recalc.py with --set prints 'note: 2 formulas use unsupported functions' while the bare run reports 734; and the target README says only the IMPORTRANGE cells are unsupported, but 32 INDEX/MATCH array formulas in Sensitivity analysis rows 30 and 38 are also kept at stored values. 4. The rules for cosmetic slips pull in two directions: the finding schema offers impact 'none (cosmetic)', while the do-not-report list excludes layout and AGENTS.md rule 5 discourages weak findings. I put two real but zero-impact slips in leads_dismissed; a field that separates 'refuted' from 'real but trivial' would make that visible to a reader. 5. mechanical.md is not organised by unit, so finding the leads for one unit means scanning all 240 lines; a per-unit filter would help. 6. Step 6 (check every entered value) does not say what to do in a unit whose only entered cells are '-' placeholders and unit labels, or how far to follow inputs that sit in another unit's tab. 7. The view shows a gap in a row only as a split column list ('F:J,L:AB'), and shows nothing at all when a text cell is missing (K163); an explicit marker for an empty cell inside an otherwise full row would help. 8. There is no sanctioned way to produce the random hex suffix or the 12-character snapshot prefix; a small tool that scaffolds a record file would remove guesswork.",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

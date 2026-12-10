@@ -1,0 +1,33 @@
+{
+  "id": "effective-coverage-e17-ratio-label-is-reduction",
+  "snapshot": "fbb9439edfb6",
+  "unit": "effective-coverage-r0001-r0052",
+  "category": "label-mismatch",
+  "cells": ["Effective coverage!E17", "Inputs!E44"],
+  "claim": "The label of Effective coverage row 17 / Inputs row 44 calls the 33% input the 'Ratio of physical net decay in trials of CTN distributions ... compared to physical net decay from grantee ITN distributions', but Effective coverage!H18:H19 and the input's own note use it as a one-third reduction, so trial-net decay is modelled as 67% of grantee-net decay, not 33%.",
+  "evidence": [
+    {"cell": "Effective coverage!E17", "value": "Ratio of physical net decay in trials of CTN distributions from the Pryce et al. 2018 meta-analysis compared to physical net decay from grantee ITN distributions"},
+    {"cell": "Inputs!E44", "value": "Ratio of physical net decay in trials of CTN distributions from the Pryce et al. 2018 meta-analysis compared to physical net decay from grantee ITN distributions"},
+    {"cell": "Effective coverage!H17", "formula": "=Inputs!H44"},
+    {"cell": "Inputs!H44", "value": 0.33},
+    {"cell": "Effective coverage!H18", "formula": "=H14*(1-H$17)"},
+    {"cell": "Effective coverage!H19", "formula": "=H15*(1-H$17)"},
+    {"cell": "Effective coverage!H14", "value": 0.0346098},
+    {"cell": "Effective coverage!H18", "value": 0.023188566}
+  ],
+  "expected": "A label that says the 33% is a reduction, for example 'Percentage reduction in physical net decay in trials of CTN distributions from the Pryce et al. 2018 meta-analysis compared to physical net decay from grantee ITN distributions'. (Alternatively keep the word 'Ratio', enter 67% and change H18:H19 to =H14*H$17 and =H15*H$17; the numbers would be the same.)",
+  "proposed_fix": [
+    {"cell": "Effective coverage!E17", "value": "Percentage reduction in physical net decay in trials of CTN distributions from the Pryce et al. 2018 meta-analysis compared to physical net decay from grantee ITN distributions"},
+    {"cell": "Inputs!E44", "value": "Percentage reduction in physical net decay in trials of CTN distributions from the Pryce et al. 2018 meta-analysis compared to physical net decay from grantee ITN distributions"}
+  ],
+  "explanation": "The label says the row holds the ratio of CTN (trial) physical decay to grantee ITN physical decay, and the value is 33%. Read literally, trial nets decayed 33% as much as grantee nets, and the CTN rows would be H14*H17. The formulas in H18 and H19 instead compute H14*(1-H$17) and H15*(1-H$17): H18 = 0.0346098 * 0.67 = 0.023188566, i.e. trial-net decay is 67% of grantee-net decay. The note on Inputs!E44 settles which is meant: 'guess that nets took one-third less damage in trials for each relevant monitoring point up to 24 months post-distribution'. So the formula and the note agree (0.33 is a reduction of one third) and the label is the odd one out: the quantity it names, the ratio, is 0.67, not the 0.33 shown beside it. A reader of either tab who relies on the label would misread the assumption by a factor of two, and someone updating the input from the label would enter the wrong kind of number. Refutation attempts: the note does not acknowledge that the label is loose; no other row, the Key tab, or another tab restates this parameter under a different name (searched all tabs for 'Ratio of physical' and 'one-third'); both copies of the label are typed text and identical. I treated 0.33 for one third as rounding and do not report it. This is filed as a label problem only because two of the three pieces of evidence (formula, note) agree; if the label were right and the formula wrong, the effect would be the one given under impact.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the two label cells are wrong on the reading the note supports; no number changes. For completeness, under the opposite reading (label right, formulas should be =H14*H$17 and =H15*H$17), recalc.py gives Effective coverage!H20 0.0631 -> 0.0311, H37 2.2705 -> 2.1745 (-4.23%), and Main CEA!I203:P203 fall by 2.79% to 4.93% (M203 13.2504 -> 12.5971). The workbook's Key tab says a more recent version of this analysis has been published; this matters to the extent that the label survives there, which I could not check."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

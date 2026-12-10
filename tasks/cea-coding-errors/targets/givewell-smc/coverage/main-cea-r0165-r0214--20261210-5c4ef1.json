@@ -1,0 +1,47 @@
+{
+  "unit": "main-cea-r0165-r0214",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "All 29 formula rows of Main CEA rows 165-214 (627 formula cells; no entered numbers exist in the unit). Read the key, the Main CEA view and notes, the whole LeverageFunging and Simple CEA views, Inputs rows 84-125 with their notes, and every mechanical lead touching these rows. (1) Uniformity: confirmed from snapshot/cells/02-main-cea.tsv that each row holds one position-adjusted formula across its columns, the only exception being row 190 (F,H versus I:AB). (2) Pull rows 167-172, 174-177 (Inputs 100-109), 182, 183, 185 (LeverageFunging 111-113), 190 F/H (LeverageFunging 108), 191 (row 19), 198, 203 (row 163), 199, 205 (LeverageFunging 116): ran trace.py on every column F:AB of every one of these rows (487 references) and compared row label and column header at both ends. All match, apart from row 185 ('Overall adjustment for leverage and funging' reading 'Adjustment for leverage and funging') which is the same quantity. Confirmed all ten Inputs intervention-level rows are pulled, none skipped or repeated, and that in rows 167-177 each row has a number either in H or in I:AB, never both, so the SUMs in rows 179 and 204 cannot double count. (3) Calculation rows 179, 190, 192, 193, 200, 204, 206, 209, 210, 213, 214: traced reference by reference in column I, checked $ anchoring ($H column anchors in 179, 190, 193, 200, 204, 206; harmless row anchors I$200, I$206), checked SUM ranges (179: rows 167-178 = all ten adjustments; 204: rows 174-178 = the four under the 'affecting cost per life saved' heading), and re-derived by hand I179, K179, L179, AA179, Q179, I200, I204, I206, I209, I210. (4) Cross-checks: Main CEA I190:AB190 equals LeverageFunging I108:AB108 in all 20 columns; I193:AB193 equals Simple CEA I40:AB40 and I214:AB214 equals Simple CEA I41:AB41 (independent restatements); rows 185 and 199 agree in all 20 columns as expected when no funging scenario has a positive change. (5) Pulled input values against Inputs notes: drug resistance -20% in exactly the columns with an outside-Sahel note (L:P, AB) and -4% elsewhere, consistent with Main CEA row 46; row 177 values consistent with each column's note on Inputs row 109. (6) Plausibility of every result row (signs, magnitudes, units against column F). recalc.py baseline: 0 of 6124 supported formulas differ.",
+  "not_checked": "Did not audit the internals of LeverageFunging rows 104-116 or the Inputs values themselves beyond what rows in this unit read (they belong to units leveragefunging-r0071-r0116 and inputs-r0060-r0125). Did not check external sources linked from notes. Calculation rows were traced cell by cell in column I only; the other 19 columns rely on the uniformity check in (1) and on spot arithmetic in K, L, Q, AA. Whether the +3.2% 'Subnational adjustments' (Inputs H108, applied to every location including the province- and state-level columns) overlaps with subnational mortality data used elsewhere cannot be settled from this unit and was not pursued.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I190:AB190",
+      "suspicion": "Row 190 is typed 'supp' in G190 and its F and H cells read LeverageFunging row 108, but I190:AB190 recompute locally as =I133*(1+$H163)*(1+I179)*(1+I185); LeverageFunging I108:AB108 is read by nothing (mechanical leads 1 and 6).",
+      "why_dismissed": "Algebraically identical: LeverageFunging I108 = I104+I107 = I104*(1+I113), and I104 = I19*I47 = Main CEA I133*(1+H163)*(1+I179). Stored values are equal in all 20 columns, and recalc.py with I190 and AA190 set to =LeverageFunging!I108 / AA108 leaves Main CEA I193:AB193 unchanged (+0.00%). Only the type label and an orphaned duplicate row are off; no reader is misled about a number, so below the bar for a label-mismatch finding."
+    },
+    {
+      "cells": "Main CEA!K198, Main CEA!K203",
+      "suspicion": "=K163 reads an empty cell (mechanical lead 4); every other location column shows '-'.",
+      "why_dismissed": "Root cause is outside this unit: Main CEA K152:K161 and K163 are blank while J and L hold pulls or '-'. The shared value sits in H163 and all consumers use $H163, $H198 or $H203. recalc.py with K163 set to '-' leaves K193, K200, K214 and LeverageFunging K47 unchanged. Cosmetic."
+    },
+    {
+      "cells": "Main CEA!G185, Main CEA!G190",
+      "suspicion": "Type column says 'calc' for row 185, which is a pure pull from LeverageFunging row 113, and 'supp' for row 190, whose location cells are calculated.",
+      "why_dismissed": "Layout labels only; values are right. Not a reader-misleading label mismatch."
+    },
+    {
+      "cells": "Main CEA!I204:AB204",
+      "suspicion": "'Failure to ingest first day of treatment of SMC' (row 172, -3.5%) and 'Serious adverse events' (row 171) sit under 'Adjustments not affecting cost per life saved' and are left out of the lives-saved total in row 204, although reduced ingestion would seem to affect deaths averted.",
+      "why_dismissed": "The SUM range matches the sheet's own heading at D173 exactly, so the formula does what the layout says; which adjustments affect lives saved is the authors' classification, not a mechanical slip, and nothing in the workbook shows it is unintended. For scale only: starting the range at row 172 would move I214 from 4892.96 to 5116.23 (+4.56%) and leave I193 unchanged."
+    },
+    {
+      "cells": "Main CEA!I199:AB199, Main CEA!I205:AB205",
+      "suspicion": "The counterfactual-impact leverage/funging adjustment is identical to the ordinary one in row 185 in every column; possible wrong reference.",
+      "why_dismissed": "Rows 199 and 205 read LeverageFunging row 116, whose label matches word for word; its formula differs from row 113 only by MIN(.,0) caps that do not bind in any column because every funging scenario has a negative change."
+    },
+    {
+      "cells": "Main CEA!I179:AB179, Main CEA!I204:AB204",
+      "suspicion": "SUM ranges run to row 178, one row past the last adjustment, and row 179 spans the sub-heading row 173.",
+      "why_dismissed": "Rows 173 and 178 hold no values in H:AB; '-' text cells are ignored by SUM. Hand totals match (for example I179 = 0.381 - 0.04 - 0.15 = 0.191)."
+    },
+    {
+      "cells": "Main CEA!I210:AB210, Main CEA!I214:AB214",
+      "suspicion": "Calculated rows that nothing reads (mechanical lead 6).",
+      "why_dismissed": "Terminal outputs. Row 214 is reproduced independently by Simple CEA row 41 with equal values in all columns."
+    }
+  ],
+  "feedback": "Rules: AGENTS.md rule 3 (run only tools/ plus git) conflicts with TASK.md telling agents to grep the cells TSV, and is silent on read-only shell post-processing. Before re-reading it strictly I ran two read-only inline Python snippets over snapshot/cells/02-main-cea.tsv (dump rows 163-214; position-adjusted formula pattern per row), and piped trace.py output through grep/awk to compare labels. Say plainly whether that is allowed. Tools: (a) trace.py takes single cells only and crashes with a traceback on a range such as \"Main CEA!I204:K204\"; checking a 23-column pull row needs 23 arguments and yields about 200 lines, mostly repeated 'read by' lists. A row or range mode that prints one line per cell and flags only label or column-header mismatches would have saved most of my time. (b) recalc.py --set with a range (\"Main CEA!I204:J204==...\") is a silent no-op: no error, watched cells unchanged, which reads as 'the fix has no effect'. It should fail loudly or fill the range. (c) recalc.py --watch without --set is ignored and prints the baseline summary. (d) The closing 'note: N formulas use unsupported functions' count varied between runs (102, 4, 2) against 734 in the baseline, with no explanation. (e) trace.py column headers fold in row 4 and merged-cell leftovers: column F shows as 'unit / xcash', G as 'type / feed' in Main CEA but 'type / main' in Inputs, S as 'Malaria Consortium / Nigeria / FCT (Abuja)' while Q is 'Nigeria / Bauchi'; column E's header is the row-4 sentence. This produces false header differences across tabs. Docs: the target README says only IMPORTRANGE cells are left at stored values, but 32 Sensitivity analysis INDEX/MATCH array formulas are also unsupported ('cannot read'). TASK.md step 2 says to read the notes for your tab; for Main CEA nearly all relevant notes are on the Inputs rows being pulled, so it should say to read notes for referenced rows too. The view file for Main CEA is larger than some harnesses' single-read limit and units.json gives no line offsets; a per-unit view or line range would help. mechanical.md is not grouped by unit and section 4 is dominated by near-identical Confidence intervals lines. No guidance on (i) whether to file when the root cause lies in a neighbouring unit (K163 here), (ii) how deep to follow cross-tab references into rows owned by another unit, (iii) whether disagreements between the type column (calc/supp/feed/input) and the formula are worth filing. Coverage file name date: say UTC or local.",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

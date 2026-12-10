@@ -1,0 +1,98 @@
+{
+  "id": "inputs-e33-label-says-gbd-2019",
+  "snapshot": "3157f3345b78",
+  "unit": "inputs-r0001-r0058",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!E33",
+    "Counterfactual malaria!E29",
+    "Counterfactual malaria!E42"
+  ],
+  "claim": "The label of Inputs row 33 (repeated on Counterfactual malaria rows 29 and 42) says the adjustment is for ITN effects 'not accounted for in GBD 2019', and the notes on E33, Q33:Y33 and S33 say the most recent GBD data are for 2019, but every burden figure the adjustment is applied to is now a GBD 2021 figure (the pasted tables are headed 'GBD 2021', year 2021, and the typed Nigerian rates come from an analysis built on 'GBD (2021)' plus surveys up to 2023); the label and notes should name the data the adjustment is actually applied to.",
+  "evidence": [
+    {
+      "cell": "Inputs!E33",
+      "value": "Adjustment for malaria averted by ITN distributions not accounted for in GBD 2019"
+    },
+    {
+      "cell": "Counterfactual malaria!E29",
+      "value": "Adjustment for malaria averted by ITN distributions not accounted for in GBD 2019"
+    },
+    {
+      "cell": "Counterfactual malaria!E42",
+      "value": "Adjustment for malaria averted by ITN distributions not accounted for in GBD 2019"
+    },
+    {
+      "cell": "Counterfactual malaria!I30",
+      "formula": "=I28*(1+I29)"
+    },
+    {
+      "cell": "Counterfactual malaria!I43",
+      "formula": "=(I40/100000)*(1+I42)"
+    },
+    {
+      "cell": "Inputs!Q33",
+      "value": -0.05
+    },
+    {
+      "cell": "Inputs!S33",
+      "value": -0.3512063
+    },
+    {
+      "cell": "Inputs!Q39",
+      "formula": "=FILTER('GBD estimates'!$CA$4:$CA$105,'GBD estimates'!$BV$4:$BV$105=Q$3,'GBD estimates'!$BU$4:$BU$105=\"Under 5\")"
+    },
+    {
+      "cell": "GBD estimates!BS2",
+      "value": "GBD 2021: Malaria incidence rate among people under age 5 (Nigerian states)"
+    },
+    {
+      "cell": "GBD estimates!BZ4",
+      "value": "2021"
+    },
+    {
+      "cell": "GBD estimates!AS2",
+      "value": "GBD 2021: Malaria mortalities among people under age 5 (Nigerian states)"
+    },
+    {
+      "cell": "GBD estimates!W2",
+      "value": "GBD 2021 Results Tool: Malaria mortality rate among people under age 5"
+    },
+    {
+      "cell": "Inputs!Q30",
+      "value": 554
+    },
+    {
+      "cell": "Nigeria!I52",
+      "value": 553.5002561,
+      "source": "1kQkG42-Kr"
+    },
+    {
+      "cell": "Nigeria!A44",
+      "value": "Under-5 malaria mortality rate per 100,000 people per year, GBD 2021",
+      "source": "1kQkG42-Kr"
+    },
+    {
+      "cell": "Nigeria!J5",
+      "value": "GBD (2021)",
+      "source": "1kQkG42-Kr"
+    },
+    {
+      "cell": "Nigeria!K5",
+      "value": "DHS (2023)",
+      "source": "1kQkG42-Kr"
+    }
+  ],
+  "expected": "Inputs!E33 and the two copies of the label in Counterfactual malaria should refer to the GBD round the model now uses, for example 'Adjustment for malaria averted by ITN distributions not accounted for in GBD 2021', and the notes on Inputs!E33, Q33:Y33 and S33 ('The most recent GBD data available is for the year 2019', 'the most recent GBD data (GBD 2019)') should be brought into line. Whether the -5% and -35% values should themselves change now that the data are two years newer is the authors' call and is not claimed here.",
+  "proposed_fix": [],
+  "explanation": "What the row is. Inputs row 33 holds a per-location downward adjustment (0 everywhere except Nigeria: -5% for eight states, -35.1% for FCT). Counterfactual malaria reads it twice, on rows 29 and 42, and multiplies it into the under-5 malaria mortality rate (row 30, =I28*(1+I29)) and into under-5 and 5-14 incidence (rows 43 and 44, =(I40/100000)*(1+I42)). The label on all three rows is 'Adjustment for malaria averted by ITN distributions not accounted for in GBD 2019'. The notes give the reasoning: E33 and Q33:Y33 say 'The most recent GBD data available is for the year 2019. Our understanding is that LLIN coverage in Nigeria has been increasing relatively rapidly year-to-year ... we think it's likely that the LLIN coverage estimates informing GBD's malaria modeling for Nigeria have become somewhat outdated since 2019'; S33 says the larger FCT adjustment accounts for 'ITN distributions that are not accounted for in the most recent GBD data (GBD 2019)'. What the adjustment is applied to. None of the Nigerian inputs is GBD 2019 any longer. Incidence (Inputs!Q39:Y40) is a FILTER on the 'GBD estimates' table headed 'GBD 2021: Malaria incidence rate among people under age 5 (Nigerian states)', whose Year column is 2021 throughout. Death counts (Q22:Y25, Q36:Y36) are FILTERs on 'GBD 2021: Malaria mortalities among people under age 5 (Nigerian states)', also year 2021. The typed mortality rates (Q30:Y30) are the 'Adjusted under-5 malaria mortality rate' cells of the burden analysis that Inputs!AE30 cites (sources/1kQkG42-Kr, 'Nigeria' row 52: I52 553.5 -> Q30 554, and likewise for the other eight states), which starts from 'Under-5 malaria mortality rate per 100,000 people per year, GBD 2021' and blends in UN IGME (2021), DHS (2023) and MICS (2021). Every other pasted table on the 'GBD estimates' tab is also headed 'GBD 2021'; I found no GBD 2019 figure feeding these rows. Why it matters to a reader. The label and notes are the only justification given for cutting Nigerian burden by 5% (35% in FCT), and the justification is specifically that the data stop in 2019 and miss later net distributions. A reader will take the burden inputs to be 2019 data, and will take the adjustment to bridge 2019 to the present; in fact it is applied to 2021 estimates and, for mortality, to rates informed by a 2023 survey. Either the wording was not updated when the burden data were, or the adjustment was meant to be revisited at the same time; in both cases the label does not describe what the number is applied to. Innocent explanations considered. (1) The label could describe how the adjustment was derived, not the data it is applied to: but the notes say in the present tense that 2019 is the most recent GBD year, which the workbook's own tables contradict. (2) Other columns: the adjustment is 0 outside Nigeria, so the label only bites on Q:Y. (3) Earlier passes over this unit and over Counterfactual malaria noticed the wording and left it as a modelling question; I agree the size of the adjustment is a modelling question, and file only the label and notes, which are checkable. The source workbooks added since those passes confirm that the typed rates as well as the pasted tables are GBD 2021 based.",
+  "impact": {
+    "size": "none",
+    "basis": "Text cells only: no formula reads Inputs!E33 or Counterfactual malaria!E29/E42, so correcting the wording changes no number. For scale, the values the label describes are not small: recalc.py --set 'Inputs!Q33:Y33=0' --watch 'Main CEA!Q193:Y193' gives Q193 49.5320273 -> 52.09803553 (+5.18%), R193 55.53456784 -> 58.44164936 (+5.23%), S193 14.61278558 -> 22.3606009 (+53.02%), W193 16.51671098 -> 17.34507099 (+5.02%), Y193 55.98446773 -> 58.89007809 (+5.19%). That run is not a proposed correction; it shows what rests on a rationale that the label and notes state in terms of GBD 2019."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

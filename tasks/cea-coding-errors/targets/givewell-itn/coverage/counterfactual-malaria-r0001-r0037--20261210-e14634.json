@@ -1,0 +1,75 @@
+{
+  "unit": "counterfactual-malaria-r0001-r0037",
+  "snapshot": "fbb9439edfb6",
+  "completed": true,
+  "checked": "Every formula row of the tab (the unit is the whole tab; the cells file ends at row 37), in order: 4, 8, 9, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 31, 32, 33, 34, 35, 36, 37. For each I stated the label and unit, read the formula and traced every reference with trace.py --brief over F:Q (all columns), plus full trace.py on column I of rows 14, 15, 26, 35, 36, 37 and on L19/N19 including their readers. Pull rows (4, 8, 9, 12, 13, 18, 21, 22, 23, 25, 31, 32, 33, 34) each land on the row with the same label in Inputs or Main CEA, in their own column. Calc rows: row 14 (rates per 100k times populations, /100000), row 15 (deaths over SUM(I8:I9), the two population rows and nothing else), row 19 (same sum), row 20 (SMC target over population, dash test), row 24 (all three branches of the nested IF worked through for every column: J, K, P give a dash; L, M take row 20; N takes row 21; O takes the weighted form), row 26 (per 1k to a fraction, /1000, dash to 0), row 35 (1/(1-reduction*net use)-1, the same denominator as Main CEA row 76), rows 36:37 (per 100k to a fraction; I$35 fixed row is right for the copy from 36 to 37). Readers: the only cells outside the tab that read it are Main CEA rows 70, 73, 88, 89, which read rows 15, 26, 36, 37 respectively, same column, same label; I read Main CEA rows 59:107 to confirm the units fit where they are used (row 74 =I72-I73 subtracts a fraction from a fraction; rows 90:91 multiply rows 88:89 by row 67). Listed every cell of rows 19:26 from the cells file to see which dashes are typed and which are formula results, and confirmed the only cell outside columns A:P is Q21. Behind the pull rows (glance, as the task asks): recomputed the stored result of every Google-only FILTER in Inputs rows 85, 86, 89, 90, 100, 101 for Chad, DRC, Guinea, South Sudan, Togo, Uganda from the GBD estimates tab with a read-only script (exactly one matching row each, all equal the stored value; the two exceptions are the typed Chad cells I100:I101, see leads_dismissed). whence.py on Inputs!L85:M90, L93:O97, I97:P97, I100:M101, I137:P137: the Nigeria populations and mortality rates (L85:M86, L89:M90) match sources/1sZAarP83X Nigeria!P9, D9, P10, D10, P17, D17, P18, D18, with L = Global Fund 'Overall' (column P) and M = PMI 'Overall' (column D) as the headers require; L93 and M93 match sources/1xlIU3kEZF Calculations!B20 and B19 and the ratios in rows 20 reproduce that workbook's B22 and B21; Chad I100:I101 match sources/1M8oDu73Yc Chad!G45. Sister model: compared rows 17:26 with the newer ITN workbook (sources/1v3WuUPQEY 'Malaria mortality' rows 30:40), which keeps the same row 24 construction, including the typed 1 for Chad with the same note. recalc.py: the alternative reading of O24 (see leads_dismissed) and the handoff on Inputs!M93.",
+  "not_checked": "Values I could not compare with anything: Inputs!L100:M101 (Nigeria incidence, GF and PMI states) match no cell in any source snapshot, because the cited workbook (1M8oDu73Yc, Nigeria rows 47:48) has since been rebuilt on GBD 2021 and now holds different figures in rows 27:28 (PMI 80,815 and 34,002; GF 86,224 and 36,258, against the typed 75,404 / 32,080 and 61,766 / 26,874); they are in a plausible ratio to the national GBD 2019 figures in the GBD estimates tab (69,733 and 30,219) but that is all I can say. Inputs!I97:P97 (deaths averted by SMC per 1k) come from an unpublished SMC model, as their note says. Inputs!O93 (Togo SMC target, 490,000) and Inputs!I137:P137 (baseline net use) cite a PDF and a .docx that are not in the repository. I did not audit Main CEA row 67 (the reduction read by row 33) or anything else on Main CEA beyond confirming that the right rows are read.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Counterfactual malaria!O24",
+      "suspicion": "The Togo branch is =(O20*O22)+O23: share of children in SMC areas times P(nets spread evenly), plus P(nets targeted at non-SMC areas) counted in full. If row 24 meant 'share of the nets that would be handed out without the grant that land in SMC areas', nets targeted at non-SMC areas should contribute 0, not 1, and the formula would be =O20*O22 (O24 0.6126 -> 0.3126, Main CEA!O203 8.806 -> 9.410, +6.9%).",
+      "why_dismissed": "There is a reading under which the formula is right, and it is the one the row is used for. Row 26 lowers baseline mortality for the people the grantee's nets reach. If the nets available without the grant would go to non-SMC areas, the grantee's nets are what covers the SMC areas, so all of the grantee's counterfactual coverage is in SMC areas: weight 1. 'Counterfactually distributed nets' means the nets whose distribution is due to the grant. Under the other reading the adjustment would shrink as the grantee's impact concentrates in SMC areas, which is backwards. The newer ITN workbook keeps the identical formula ('Malaria mortality'!K38 =IF(K36=\"-\",IF(K34=\"-\",IF(K35=\"-\",\"-\",K35),K34),(K34*K36)+K37))."
+    },
+    {
+      "cells": "Inputs!I100:I101 (read by Counterfactual malaria!I31:I32)",
+      "suspicion": "Chad has the same typed value, 22099.69987, for incidence under age 5 and for age 5 to 14, where every other country has two different GBD figures (Chad's own in the GBD estimates tab are 34,554 and 16,223). Looks like one cell pasted twice.",
+      "why_dismissed": "Deliberate. The note on both cells cites row 45 of the Chad tab of 1M8oDu73Yc, and whence.py finds the value at Chad!G45, 'Estimated malaria incidence among people under age 15 (rate per 100,000)', a region-weighted Malaria Atlas figure for the regions AMF covers. One under-15 rate is being used for both age rows. The newer ITN workbook does the same (its Inputs!I170 and I171 are both 22099.69987)."
+    },
+    {
+      "cells": "Counterfactual malaria!I24",
+      "suspicion": "A typed 1 in a calc row whose neighbours J24:P24 are formulas.",
+      "why_dismissed": "The note on I24 explains it: all areas targeted for nets in Chad are assumed to receive SMC. The newer ITN workbook has the same typed value with the same note."
+    },
+    {
+      "cells": "Counterfactual malaria!N22:N23, I19:K19, P19",
+      "suspicion": "Typed dashes where the neighbours are formulas (N22:N23 against =Inputs!M95 and so on; I19:K19 and P19 against =SUM(L8:L9)), and N19 is computed although N20 can only return a dash. An input entered later for those columns would not flow through.",
+      "why_dismissed": "Untidy, not wrong. Inputs!N95:N96 hold dashes, so nothing differs today. South Sudan supplies its SMC share directly in row 21 and has no row 18 target, so entering N95 would make (N20*N22)+N23 fail visibly on the text in N20, not give a silent wrong number; likewise an SMC target entered for Chad, DRC, Guinea or Uganda would give a visible error in row 20 (number divided by the dash in row 19). No silent failure, so I did not file it as latent."
+    },
+    {
+      "cells": "Counterfactual malaria!Q21",
+      "suspicion": "Mechanical lead: =Inputs!Q94 reads an empty cell, one column beyond the table.",
+      "why_dismissed": "A stray fill past column P. It returns an empty string and nothing reads it. (The newer workbook has the same stray cell one column past its table, 'Malaria mortality'!AD35.)"
+    },
+    {
+      "cells": "Counterfactual malaria!F4:P4",
+      "suspicion": "Mechanical leads: label differs from the row it reads (Main CEA row 203), the label calls the tab 'Main calcs', and nothing reads row 4.",
+      "why_dismissed": "A display row repeated at the top of every tab; row 203 is the final cost-effectiveness row. The tab name in the label is out of date but nobody would be misled about the number."
+    },
+    {
+      "cells": "Counterfactual malaria!I14:P14, I36:P37",
+      "suspicion": "Mechanical lead: the constant 100000 typed into formulas.",
+      "why_dismissed": "It is the per-100k conversion for rows 12:13 and 31:32, whose unit tag is 'per 100k'. Row 26 divides the 'per 1k' row 25 by 1000. All consistent."
+    },
+    {
+      "cells": "Counterfactual malaria!L20:O20",
+      "suspicion": "The numerator is a target population of 3-59-month-olds and the denominator is the population aged 1-59 months, and the SMC targets are for 2020 to 2022 against 2019 populations.",
+      "why_dismissed": "An approximation the authors chose and label openly in rows 18:20; the cited Nigeria workbook computes the same ratio the same way (Calculations!B21:B22). Not a mechanical slip."
+    },
+    {
+      "cells": "Counterfactual malaria!I35:P35, I37:P37",
+      "suspicion": "The 5-to-14 incidence row is scaled up by an increase computed from under-5 inputs only (row 33 is the reduction for under-5s, row 34 is net use among 1-59-month-olds).",
+      "why_dismissed": "The workbook has no separate net-use or efficacy input for ages 5 to 14 (searched Inputs), row 35's label is not age-specific, and Main CEA row 91 applies the same under-5 reduction (I$67) to the 5-to-14 row. A modelling simplification applied consistently."
+    },
+    {
+      "cells": "Inputs!L89:M90",
+      "suspicion": "Typed Nigeria rates are rounded to two decimals (279.38, 339.26, 268.21, 278.52) where the source holds 279.3836, 339.2552, 268.2123, 278.5184.",
+      "why_dismissed": "Rounding of an entered value, under 0.002% in every case. Recorded here as the task asks."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!M93",
+      "note": "The typed SMC target population for the PMI states, 8,960,943, faithfully copies its cited source (sources/1xlIU3kEZF Calculations!B19), so under this task's rules it is not a finding. But the source cell is built on a mislabel, and the result is wrong in this workbook's own terms. Calculations!B19 is =B6+sumif(D8:D17,\"PMI state\",B8:B17), and Calculations!D9 tags Borno (B9 = 2,051,770) as a 'PMI state'. The note on D9 says to see the 'State-level bed net information' tab, where Borno's source of funding is 'WB' (F13), not 'PMI'. Borno is also absent from the eleven PMI states listed in this workbook's own note on Inputs!M3, and from the eleven state columns (Benue to Oyo) whose populations are summed into Inputs!M85:M86 (sources/1sZAarP83X Nigeria!D9:D10 = sum of E:O). So Counterfactual malaria!M20 = M18/M19 divides a twelve-state SMC target by an eleven-state population and gives 90.3%. Without Borno the target is 6,909,173 and the share 69.6%. recalc.py with Inputs!M93=6909173: Counterfactual malaria!M20 0.9031230356 -> 0.6963366795, M26 0.001422761968 -> 0.001096994878, Main CEA!M203 13.25042655 -> 13.98044412 (+5.51%), Main CEA!M225 5191.904725 -> 4783.823712 (-7.86%); no other column moves. It survives in the newer ITN workbook and is worse there: sources/1v3WuUPQEY Inputs!O138 (PMI states) is still 8,960,943 while Borno now has its own column with Inputs!T138 = 2,051,770, so Borno's SMC population is counted in two columns. The other eight state tags in Calculations!D8:D17 agree with the state-level tab (Bauchi, Kebbi, Nasarawa, Plateau, Sokoto, Oyo = PMI; Kogi, FCT = IsDB)."
+    },
+    {
+      "cells": "Inputs!L100:M101",
+      "note": "Typed Nigeria incidence figures (61766.0557, 75404.46357, 26873.55512, 32080.31149) match nothing in sources/: the cited workbook 1M8oDu73Yc now holds GBD 2021 figures, in rows 27:28, not the cited 47:48. Whoever audits these rows cannot confirm them from the snapshot; that is a revised source, not evidence of a slip. I found nothing against them (GF below PMI is the same ordering as the GBD 2019 state figures in sources/1sZAarP83X Nigeria!D47 and P47)."
+    }
+  ],
+  "feedback": "1. The task has no place for an error that sits in a cited source workbook and flows into the target through a faithfully copied value. The rules say such a value 'is not an error here' and that sources 'are not themselves being audited', so I left the Borno mislabel (first handoff: +5.5% on the PMI-states headline, and still present in the newer ITN workbook) as a handoff. But a handoff is only shown to the next agent on those rows, who is under the same rule, so nothing would ever surface it. If upstream slips are wanted, say how to file them (for example as a finding on the target cell with a category such as 'upstream-error' and source evidence); if they are not, say so, because 'faithfully copies its source' was written with mistyping in mind and an agent could reasonably read it either way. 2. units.json gives the tabs a unit reads from but unit.py does not show the Inputs notes for rows that the unit's pull rows copy. For a tab like this one, where 14 of 23 formula rows are pulls, nearly all the explanatory notes (Chad incidence, Nigeria sources, SMC) live on Inputs; I had to fetch them with rows.py. Printing the notes of directly referenced rows, or saying in TASK.md step 4 to run rows.py on them, would save time and prevent a false finding like the Chad one in leads_dismissed. 3. whence.py reports '0 matching cell(s)' both when a value was never in the source and when the source has since been rebuilt (here GBD 2019 replaced by GBD 2021 in 1M8oDu73Yc, with the cited row numbers no longer valid). TASK.md says a value that 'matches nothing in its cited source ... deserves a close look'; a line in whence.py's output or sources/README.md noting when the cited range no longer exists or is labelled with a different data year would stop that close look ending in a wrong stale-value finding. 4. An existing coverage record for this target says 'this target has no sources folder' and one of the findings I reviewed says its author could not check the cited source model for the same reason; both sources are present now. Records written before add_sources.py ran may deserve a second pass, and reviews are the only place that happens at present.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

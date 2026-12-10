@@ -1,0 +1,28 @@
+{
+  "id": "main-cea-e70-label-repeats-row-57",
+  "snapshot": "3157f3345b78",
+  "unit": "main-cea-r0060-r0097",
+  "category": "label-mismatch",
+  "cells": ["Main CEA!E70"],
+  "claim": "The label in Main CEA!E70 is a word-for-word copy of the label in E57 (deaths 'among the target population', that is, the under-5 children receiving SMC), but row 70 holds a different quantity: malaria-attributable deaths during the SMC season among people age 5 and older, the untreated population (row 57 x row 69).",
+  "evidence": [
+    {"cell": "Main CEA!E70", "value": "Expected number of malaria-attributable mortalities among the target population during the SMC season in the absence of SMC"},
+    {"cell": "Main CEA!E57", "value": "Expected number of malaria-attributable mortalities among the target population during the SMC season in the absence of SMC"},
+    {"cell": "Main CEA!I70", "formula": "=I57*I69"},
+    {"cell": "Main CEA!E69", "value": "Malaria mortalities among people age 5 and older per malaria mortality among 3-59-month-olds"},
+    {"cell": "Main CEA!C60", "value": "Mortality reduction among people age 5 and older (untreated population)"},
+    {"cell": "Main CEA!E71", "value": "Total deaths averted among people age 5 and older"},
+    {"cell": "Main CEA!I71", "formula": "=I68*I70"},
+    {"cell": "Main CEA!I57", "value": 5.248554503e-06},
+    {"cell": "Main CEA!I70", "value": 4.272732556e-06}
+  ],
+  "expected": "A label that names the population the row counts, in the wording the neighbouring rows 66, 68 and 71 already use: 'Expected number of malaria-attributable mortalities among people age 5 and older during the SMC season in the absence of SMC'. The formula stays as it is.",
+  "proposed_fix": [{"cell": "Main CEA!E70", "value": "Expected number of malaria-attributable mortalities among people age 5 and older during the SMC season in the absence of SMC"}],
+  "explanation": "Row 57 (=I55*I56) is the number of seasonal malaria-attributable deaths among the children the grant reaches: row 55 is row 36 ('Total people under age 5 receiving a year of SMC') times the mortality rate, and its label and row 57's both say 'among the target population'. Row 70 multiplies row 57 by row 69, the number of malaria deaths at age 5 and over per malaria death among 3-59-month-olds, so it is the corresponding number of deaths among people age 5 and older; row 71 then applies the 5-and-over mortality reduction to it and is labelled 'Total deaths averted among people age 5 and older'. The section heading in C60 calls this group the 'untreated population', which is the opposite of the 'target population' that E70 names. The text of E70 is identical, character for character, to E57, so it reads as a label carried over when the row was built from row 57 and never reworded. As it stands the sheet shows two rows with the same label and different values in every column (for example I57 = 5.248554503e-06 and I70 = 4.272732556e-06), and a reader of row 70 on its own is told it counts deaths among the children targeted for SMC. What I checked to rule out an innocent reading: (1) the formula is right for the section (the under-5 count scaled by the age ratio is how the 5-and-over count is meant to be derived, and row 71 and Main CEA!I107/I118 use it as 5-and-over deaths); (2) 'target population' appears in only three row labels in the workbook, E55, E57 and E70, and in the first two it means the under-5 children receiving SMC (row 36); the two notes on the Inputs tab that use the phrase also mean children targeted for SMC, so there is no second sense in which it would cover people over 5; (3) there is no note on row 70 or on C60 in Main CEA. This is a wording slip only; no number depends on it.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of a label is wrong; the formula in I70:AB70 computes the quantity the section needs and nothing reads E70. No recalculation applies: Main CEA!I193:AB193 cannot change."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

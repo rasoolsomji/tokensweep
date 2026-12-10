@@ -1,0 +1,28 @@
+# Notes: Inputs - evidence on Yorkool pe
+
+- **E2**: Ketoh et al. was a hut trial, not a field trial that was part of a mass distribution campaign. It didn't test durability in a real mass net distribution or contribute any results on physical integrity.
+- **D4**: "The Three brands of nets tested were: PermaNet 2.0®, DawaPlus®, and Yorkool®." p. 3.
+- **B5**: "A total of 600 nets, 200 for each of the three brands, were sampled." p. 5
+- **C5**: "Five hundred (500) LLINs were selected, marked and enrolled int he study, i.e., 250 LLINs from the central (urban) zone and 250 LLINs from the peripheral (rural) zone." p. 75
+- **B6**: p. 6, Table 4
+- **C6**: Pp. 80, 82, Table 1 and Table 2
+- **D6**: "PermaNet 2.0® was tested at baseline (new nets coming from packaging), and at three/six, 12 and 24 months of use while DawaPlus®, and Yorkool® were tested after 24 months of use only." p. 3.
+- **B9** [also B10 B11 B12]: Table 6 (average of Mandoto and Sakaraha for Yorkool Net), https://parasitesandvectors.biomedcentral.com/articles/10.1186/s13071-017-2419-7#Tab6
+- **C9** [also C10 C11 C12 C13 C14]: Average of % urban and % rural, Table 2, Ahogni et al. 2020 https://www.scirp.org/journal/paperinformation.aspx?paperid=97456
+- **D15** [also D16]: Average of performance in the two districts that received Yorkool nets, Manja and Beloha. Table 13, https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf
+- **B19** [also B20 B21]: Table 7, https://parasitesandvectors.biomedcentral.com/articles/10.1186/s13071-017-2419-7/tables/7
+- **E19** [also E23]: Ketoh et al. 2018, Table 3, p. 8. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6040683/pdf/pone.0192492.pdf
+- **D22**: Average of Yorkool districts, Table 15, https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf
+- **C25** [also C26 C27 C28]: Percent of tested nets with mean mosquito mortality >=80%, Table 4. https://www.scirp.org/journal/paperinformation.aspx?paperid=97456
+- **B30** [also B31 B32]: Based only on mortality. WHO criteria also take into account knockdown rate. "The average mortality was 48.6%, with only 20.8% (10/38) being above the minimum threshold".
+- **C30**: Based on interpretation of Figure 8, Ahogni et al. 2020 https://www.scirp.org/journal/paperinformation.aspx?paperid=97456. The WHO mortality threshold for minimum effectiveness is 50%, and it appears that one net fell at/below this threshold (2% of tested nets).
+- **C31** [also C32 C33]: Based on interpretation of Figure 8, Ahogni et al. 2020 https://www.scirp.org/journal/paperinformation.aspx?paperid=97456. The WHO mortality threshold for minimum effectiveness is 50%, and it appears that no nets fell below this threshold.
+- **D35**: Sum of nets given away to relatives and nets given away to others, averaged in the two districts that received Yorkool nets, Manja and Beloha. Table 12, https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf
+- **D36**: Average of remaining nets in the two districts that received Yorkool nets, Manja and Beloha. Table 12, https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf
+- **A39**: Of the Yorkool studies, only one distribution, Madagascar 2015, simultaneously tracked PermaNet 2.0 durability.
+- **D40**: Based on Total of Nets Still in Cohort, Table 2, p. 12, with the denominator adjusted for the proportion of households not found at 24 mos. Yorkool survival was only measured at 24 mos, so no earlier households were lost to follow-up, so this correction makes the brands more comparable. https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf
+- **D41**: Average of all districts in Table 6, sum of nets given away to relatives and nets given away to others. https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf
+- **D43**: Average of all districts in Table 7, https://www.pmi.gov/docs/default-source/default-document-library/pmi-reports/durability-monitoring-of-llin-in-madagascar-final-report-after-24-months-follow-up-2017.pdf?sfvrsn=4.
+- **D44**: Average of all districts in Table 7, https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf
+- **D46** [also D47 D48]: Average of PermaNet districts (Ankazobe, Antsohihy, Mananjary and Toliary II), Table 14, https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf
+- **D49**: Average of PermaNet districts (Ankazobe, Antsohihy, Mananjary and Toliary II), Table 15, https://files.givewell.org/files/DWDA%202009/Interventions/Nets/LLIN_Equivalent_Coverage_Years/Rahaivondrafahitra_et_al_2017.pdf

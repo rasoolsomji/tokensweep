@@ -1,0 +1,68 @@
+{
+  "unit": "main-cea-r0060-r0097",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "Every formula row in rows 61-97 (33 rows: 61-71, 74-83, 86-97), in order. For each I read the label and unit, read the formula, and followed every reference with trace.py: all 20 location columns plus F, G and H with --brief for rows 61-97, full traces for H63, H65, I66 and L66. unit.py's grouping showed one pattern per row, so column-by-column anchoring was checked on the grouped formula ($H65, $H67, $H94 fixed; everything else sliding with the column). Copy rows: confirmed that rows 61, 62, 64, 78, 79, 86, 88, 89, 91, 93 read the Inputs row with the same label (56, 57, 58, 61, 62, 65, 66, 67, 68, 69), that row 67 feeds row 48, and that rows 69, 74, 75 read Counterfactual malaria rows 35, 43, 44 with the same labels; read those three source rows' formulas to confirm units (ratio of deaths; cases per person per year). Readers: listed what reads every row (columns H and I) and read Main CEA rows 99-136 to confirm that rows 58, 71, 82, 83, 94 and 97 are consumed as the quantities they are. Arithmetic: recomputed column J by hand for rows 66, 70, 71, 76, 77, 80-83, 95, 97 and column H for rows 63, 65, 87, 90, 92, 94; all agree with the stored values. Entered numbers (none are typed in this unit; all arrive through Inputs): H56 and H57 against their notes (60%, 26%); H58 against both cited copies of the indirect-effects workbook (sources/1lWE_IQzlX and 1y0xZlu9CF: 0.3087421125 - 1); H65 against sources/1zeVV1nDmM Main calcs D43 (0.006454265501); H67 against the moral-weights workbook (4%); H69 against the household-multiplier workbook (1.97, used as 2); H66 against its note (see reviews); Inputs I61:AB62 against the GBD estimates tab for all nine countries (all match, one row per country and age group). Compared the income block (rows 86-97) with the same block in GiveWell's ITN workbook (sources/1VEtie59Tg Main CEA rows 96-107): same formulas, including pv(...,,1). Outcome: one new finding (row 70). Two further errors I derived independently were already filed, so I wrote confirming reviews instead: main-cea-i66-reads-mortality-not-incidence and inputs-h66-gap-uses-stale-share.",
+  "not_checked": "Whether the Cisse et al. figures match the paper itself (only against the notes that quote it). The internals of Counterfactual malaria rows 18, 33-35, 40-44 beyond reading their formulas (their own unit has a pass). Inputs values that reach this unit only through Counterfactual malaria. Readers that reach these rows through whole-table lookups in Confidence intervals and Sensitivity analysis (trace.py does not list them). The 'Population treated' tab behind Inputs!H58.",
+  "findings": [
+    "main-cea-i70-inherits-under5-vaccine-cut"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I66:AB66",
+      "suspicion": "Row 66 (incidence at 5 and over) reads row 49 (under-5 mortality reduction) instead of row 47, so the mortality-to-incidence ratio enters row 68 twice and row 77 once.",
+      "why_dismissed": "Not dismissed: real, but already filed as main-cea-i66-reads-mortality-not-incidence. Wrote a confirming review (found independently) with my own recalc."
+    },
+    {
+      "cells": "Inputs!H66 (Main CEA!H88)",
+      "suspicion": "12.5 years is derived in its note with a 70% under-5 share of cases averted; rows 82-83 give 91-92%, implying about 14.3 years and 1-2% lower outputs.",
+      "why_dismissed": "Not dismissed: real, but inputs-h66-gap-uses-stale-share was filed while I was preparing the same finding. Wrote a confirming review instead."
+    },
+    {
+      "cells": "Main CEA!E70",
+      "suspicion": "The label is word for word the label of row 57 ('...among the target population...') although the row holds deaths among people age 5 and older, who are the untreated population.",
+      "why_dismissed": "The calculation is right and the section heading in C60 tells a reader which population is meant; 'target population' can be read loosely as the population of targeted areas (the note on Inputs!C55 uses 'populations targeted with SMC' that way). Probably a copied label, but I am not sure enough that a reader is misled to file a no-impact finding."
+    },
+    {
+      "cells": "Main CEA!I76:AB77",
+      "suspicion": "Rows 76 and 77 scale incidence by row 56, labelled 'Proportion of annual malaria mortality that occurs during the SMC season'.",
+      "why_dismissed": "The note on Inputs!E53 derives the figure from the seasonal share of incidence in the first place, so using it for both is a stated approximation, not a wrong reference."
+    },
+    {
+      "cells": "Main CEA!I66:AB66, H63",
+      "suspicion": "H63 is a ratio of two population-level (intention-to-treat) reductions from Cisse et al., but it is applied to the per-recipient effect (row 47/49, already divided by trial coverage H42).",
+      "why_dismissed": "A modelling choice about what the ratio transfers to; nothing in the workbook says which base was intended."
+    },
+    {
+      "cells": "Main CEA!H92",
+      "suspicion": "pv(H89,H91,-H90,,1) treats the income stream as paid at the start of each year, after H90 has already been discounted to the start of benefits; a possible off-by-one-year.",
+      "why_dismissed": "Internally consistent (first payment at year H88) and identical in GiveWell's ITN workbook (sources/1VEtie59Tg Main CEA!H102), so it is the house convention."
+    },
+    {
+      "cells": "Main CEA!I78:AB81",
+      "suspicion": "Provincial and state columns (DRC, Nigeria) use national populations, and the denominator is all under-5s rather than 3-59-month-olds.",
+      "why_dismissed": "Labels say 'National population'; only the ratio 5-14 to under-5 is used. Modelling choice."
+    },
+    {
+      "cells": "Main CEA!I70:AB70",
+      "suspicion": "Row 70 also inherits the indirect-deaths multiplier (1+H51) and the ITN adjustment from the under-5 chain.",
+      "why_dismissed": "The row's label says 'malaria-attributable', which the Key defines as including indirect deaths, and the ITN adjustment is a correction to burden for the whole population. Only the vaccine factor is specific to under-5s; that one is filed."
+    },
+    {
+      "cells": "Inputs!C60",
+      "suspicion": "Section heading says 'Malaria prevalence reduction among people under age 15' where Main CEA!C73 says 'incidence'.",
+      "why_dismissed": "Wording of a heading; the rows under it are populations. Cosmetic."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!I51:AB51",
+      "note": "For whoever audits Inputs rows 1-58: the vaccine adjustment values match row 127 of the cited workbook (sources/13THU_t4rY) to two decimals in the columns I checked (I, J, P, Z, AB). The label in Inputs!E51 drops the words 'under 5' / 'among children targeted' that the source uses; see finding main-cea-i70-inherits-under5-vaccine-cut for why that matters downstream."
+    }
+  ],
+  "feedback": "(1) unit.py did not tell me that a finding already existed on a row inside my unit (main-cea-i66..., filed from the neighbouring unit before I started). I re-derived it in full and only saw it at pick.py --existing. unit.py should list existing findings whose cells fall in the unit or in rows the unit reads. (2) pick.py --existing exits 0 whether or not it finds something, so 'pick.py --existing ... && new.py finding ...' created a duplicate skeleton that I had to delete. A non-zero exit on a hit, or new.py taking the cell and refusing, would prevent this. (3) 'Up to two reviews' (AGENTS.md) and 'write a review instead of a second finding' (TASK.md) do not say whether the second kind counts towards the first. I wrote two of each. (4) trace.py --brief is not brief for a row: about 2-3 lines per cell, 480 lines for nine rows. A mode that groups by referenced row ('20 cells read Main CEA row 49') is what is needed; I built that with sort | uniq. Its '<-- column is \"All locations\"' flag fires on every deliberate $H reference and is noise. (5) TASK.md does not mention sources/ or lookup.py. The sources decided two of my reviews and my finding (the vaccine workbook is under-5 only; the ITN sibling workbook has the corrected Scenario 3 wording; the South Sudan values are the cited burden analysis's subnational column). Step 5 and review step 3 should point to them, and should say that a sibling CEA by the same publisher is the best test of 'did they mean it'. There is no documented way to quote a source-workbook cell in 'evidence'; I put those in prose. (6) mechanical.md is about 30,000 tokens, two thirds of it one line per GBD-estimates row with an empty cell. Nothing warns against opening it whole, and unit.py already extracts the relevant part. Collapse section 6 or say 'do not read in full'. (7) impact.size: findings in this target use 'none' for a latent formula slip and 'latent' for a stale label. TASK.md could say outright: wrong label or note with correct formulas is 'none'; correct today but wrong if an input moves is 'latent'. (8) Step 5 says to check every entered number 'in the unit', and step 6 says a copied cell's value belongs to the unit that contains it. My unit has no typed numbers at all, only copies from Inputs, so it was unclear how far to go; I checked them and thereby duplicated the Inputs auditor's work on H66.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

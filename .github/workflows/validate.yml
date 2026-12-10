@@ -1,0 +1,26 @@
+name: Validate records
+
+# pull_request_target runs this file and the scripts from the base branch, so a
+# pull request cannot change its own gate. The pull request's files are fetched
+# and read as data only; nothing from them is executed.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the pull request as data
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "pull/${PR}/head:refs/remotes/pr/head"
+      - name: Check the pull request
+        run: python3 .github/check_pr.py HEAD refs/remotes/pr/head

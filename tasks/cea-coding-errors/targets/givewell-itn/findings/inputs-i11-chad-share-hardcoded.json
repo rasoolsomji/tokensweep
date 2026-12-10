@@ -1,0 +1,26 @@
+{
+  "id": "inputs-i11-chad-share-hardcoded",
+  "snapshot": "fbb9439edfb6",
+  "unit": "main-cea-r0001-r0057",
+  "category": "hardcoded-value",
+  "cells": ["Inputs!I11"],
+  "claim": "Inputs!I11 (Chad, percentage of total costs covered by the grantee) is a typed copy of Guinea's value, while the other three Chad cost cells covered by the same note (I12, I13, I16) are live references to Guinea (=K12, =K13, =K16); I11 should be =K11 so that Chad's cost shares stay tied to Guinea's and keep summing to 100%.",
+  "evidence": [
+    {"cell": "Inputs!I11", "value": 0.9562847},
+    {"cell": "Inputs!K11", "value": 0.9562847},
+    {"cell": "Inputs!I12", "formula": "=K12"},
+    {"cell": "Inputs!I13", "formula": "=K13"},
+    {"cell": "Inputs!I16", "formula": "=K16"},
+    {"cell": "Main CEA!I11", "formula": "=Inputs!I11"},
+    {"cell": "Main CEA!I16", "formula": "=IF(I8=\"-\",$H8/I11,I8/I11)"}
+  ],
+  "expected": "Inputs!I11 should hold =K11, like its siblings I12, I13 and I16, so that all four Chad cost inputs follow the Guinea column they are said to borrow from.",
+  "proposed_fix": [{"cell": "Inputs!I11", "formula": "=K11"}],
+  "explanation": "One note is attached to Inputs!I11, I12, I13 and I16 together: 'We have not seen detailed cost information for AMF's programs in Chad. We use data from Guinea as a reference...'. Three of those four cells implement the note as a live reference to the Guinea column (I12 =K12, I13 =K13, I16 =K16). The fourth, I11, is a typed number, 0.9562847, which is identical to Guinea's K11 today. Nothing in the note or the row distinguishes I11 from the other three, and row 11 is the complement of rows 12 and 13 (the three shares sum to 1 in every column), so it makes no sense for the government share to follow Guinea while the grantee share stays frozen. I found this by following Main CEA!I11 (my unit) back to its source. Main CEA!I16 divides the grant by I11 and Main CEA!I21 multiplies total spending by I13, so if Guinea's split is ever updated, Chad would get the new government share (via =K13) applied to a total computed from the old grantee share, and Chad's three shares would no longer sum to 100%. Checked for an innocent explanation: no other note on the row or cell; no other column mixes typed and referenced cells in rows 11 to 16; the typed value equals K11 to all seven digits, so it is not a separate Chad estimate.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: recalc.py with --set 'Inputs!I11==K11' leaves Main CEA!I203:P203 unchanged (I203 4.820299402 -> 4.820299402). It bites when Guinea's split is updated. With --set 'Inputs!K11=0.94' --set 'Inputs!K13=0.06' and I11 left typed: Main CEA!I11 stays 0.9562847 while I13 becomes 0.06 (shares sum to 1.016), Main CEA!I16 stays 1045713.688, I21 goes 45713.68757 -> 62742.82125, I203 goes 4.820299402 -> 4.804782946 (-0.32%) and I225 15638.66725 -> 15748.12908. With the same two changes plus the correction --set 'Inputs!I11==K11': I16 -> 1063829.787, I21 -> 63829.78723, I203 -> 4.855905975 (+0.74%), I225 -> 15583.74744. So without the correction Chad moves in the opposite direction from the one intended. The workbook's Key tab says a more recent version of this analysis has been published; this slip matters only to the extent that it survives in that newer version, which is not in this repository."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

@@ -1,0 +1,61 @@
+{
+  "unit": "net-decay-model-r0001-r0057",
+  "snapshot": "fbb9439edfb6",
+  "completed": true,
+  "checked": "Every row of the unit, cell by cell, not a sample. Rows 1 to 6 and 15 to 16 (titles, headers, the link in B3): read. Rows 7 to 13 (annual decay function): traced C8:C13 and H8:H13 with trace.py; each reads the 'Final effective coverage years ... in the Nth year' row of Effective coverage (rows 82 to 87) for the matching year, column J (DRC) for the DRC block and column I (Chad) for the 'other countries' block; confirmed with compare.py that I82:I87 equals K82:K87 and P82:P87, and by reading the formulas that all non-DRC columns are identical by construction. Typed values B7:B13 and G7:G13 are 0 to 6 and C7, H7 are 1. Rows 17 to 57 (monthly function), columns C and H: read each formula and checked that month 0 reads the year-0 value, months 6, 18 and 30 read annual rows 8, 9 and 10 (the midpoints of years 1 to 3), months 12, 24 and 36 average the midpoints either side, months 3, 9, 15 and so on average their neighbours three months either side, and the two months in between step down by a third of the quarter's fall, with the right anchor cells in every row. Columns D and I: =AVERAGE(C$17:Cn) with the start anchored and the end on the current row, in every row. Columns E and J: =SUM(Cn+1:Cn+72)/12 in every row. Besides reading, I ran a read-only script over the cells file that (a) generates the expected formula text for every cell of C, D, E, H, I and J in rows 17 to 89 from the rule above and compares it with the snapshot (0 differences, so the next unit's rows follow the same pattern too), (b) checks B and G are exactly 0 to 72 with no gap or repeat, (c) recomputes C and H as a piecewise-linear curve through the annual knots and D, E, I, J from those, and compares with the stored values (largest difference 5e-10, so no stale values), and (d) confirms the tab has no cells below row 89 or outside columns A to J, so the E and J ranges that run past row 89 sum only blanks. Followed everything that reads the unit: the only readers are Effective coverage rows 105 to 107 (columns D, I via MATCH on B, G) and rows 124 to 126 (columns E, J); checked that DRC (column J there) reads the DRC block and all other columns read the other-countries block, and that a 36-month lookup lands on row 53 in both. That is where the one finding comes from. Plausibility: all values lie between 0 and 1 and fall monotonically; E17 and J17 (1.81 and 2.36) are close to the sums of the annual values (1.80 and 2.39).",
+  "not_checked": "Whether Effective coverage rows 82 to 87 are themselves right (they belong to effective-coverage-r0054-r0102). The linked GiveWell page in B3 (no network use). Rows 58 to 89 were only pattern-checked by script and by reading, not audited as a unit. I did not judge the modelling choices in the interpolation (see leads_dismissed).",
+  "findings": [
+    "effective-coverage-i105-lookup-stops-month-54"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Net decay model!H8:H13",
+      "suspicion": "The 'other countries' curve reads only the Chad column (Effective coverage!I82:I87), so a durability adjustment entered for one non-DRC country would either be ignored or, if entered for Chad, applied to all of them.",
+      "why_dismissed": "The adjustment rows (Effective coverage 74 to 79) are labelled as DRC-specific and the tab is built as two curves, DRC and everyone else. All non-DRC columns of rows 82 to 87 are identical by construction. Reading one representative column is a design choice, not a slip."
+    },
+    {
+      "cells": "Net decay model!C7, Net decay model!H7",
+      "suspicion": "The month-0 value is typed as 1 rather than linked to the reference value (Effective coverage!H33 / Inputs!H51 = 1), and unlike every later knot it carries neither the generic-ITN adjustment nor the DRC adjustment. Setting Inputs!H51 to 0.9 moves H8 but leaves H7 at 1.",
+      "why_dismissed": "The reference value is 1 by definition and is not a quantity that will drift; whether a brand-new net should start at 1 or at the adjusted level is a modelling choice I cannot show to be unintended."
+    },
+    {
+      "cells": "Net decay model!E17:E57, Net decay model!J17:J57",
+      "suspicion": "The SUM window is a fixed 72 rows that slides, so from row 18 on it extends past the end of the table (E57 reads C58:C129). Mechanical lead 5 also flags the typed 12 and 3.",
+      "why_dismissed": "Nothing exists below row 89 on this tab, so the extra rows add zero and each cell is the sum of all remaining months, as labelled. 12 converts months to years and 3 is the number of steps in a quarter; both are structural constants. Untidy, not wrong."
+    },
+    {
+      "cells": "Net decay model!D17:D57, Net decay model!I17:I57",
+      "suspicion": "The cumulative average at month n takes n+1 monthly points (months 0 to n inclusive), so the figure used for a 36-month interval averages 37 points, while the remaining-years column starts at month n+1.",
+      "why_dismissed": "An inclusive average of point values is a reasonable approximation to the mean of the curve over the interval (within about 0.1% of the trapezoid value at month 36) and the two columns partition the months without overlap. A choice of approximation, not a coding error."
+    },
+    {
+      "cells": "Net decay model!C17:C29, Net decay model!H17:H29",
+      "suspicion": "The first segment runs from 1 at month 0 to the year-1 value at month 6, so the monthly curve averages about 0.904 over year 1 for other countries against the annual input of 0.915; interpolation through midpoints does not preserve the annual totals.",
+      "why_dismissed": "This is how the authors chose to turn annual values into a monthly curve (the header calls the annual points midpoints of each year). Modelling judgement, out of scope."
+    },
+    {
+      "cells": "Net decay model rows 7 to 57 (mechanical leads 2, 6, 7)",
+      "suspicion": "Entered numbers among formulas in column G, empty cells in D:F and F, and entered numbers no formula reads in B7:B13 and G7:G13.",
+      "why_dismissed": "Column G is the month label of the second block and is read by MATCH in Effective coverage; the empty cells are the gap between the two side-by-side blocks; B7:B13 and G7:G13 are year labels for the reader."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effective coverage!I125:P126, Effective coverage!I139:P139",
+      "note": "Rows 125 and 126 use an exact MATCH (third argument 0) wrapped in IFERROR(...,\"-\"), while rows 105 to 107 use an approximate MATCH. If an interval in Inputs rows 74 or 75 is not a whole number of months, the exact match fails, the cell becomes a dash, and row 139 (=IFERROR(I135-I136,-I134)) silently falls back to the standard 36-month figure meant for columns with no interval. recalc.py with Inputs!N75 = 35.5: N126 0.321 -> dash, N139 -0.102 -> -0.146, Main CEA!N203 7.163 -> 7.452, with no error shown. Latent; I did not file it because whole months may be an unstated rule of the inputs. For whoever audits effective-coverage-r0104-r0145."
+    },
+    {
+      "cells": "Effective coverage!M107:N107",
+      "note": "These two cells drop the IF(x<>\"-\",...,\"-\") wrapper that the other six cells of row 107 and all of rows 105 and 106 have. No effect today (M94 and N94 are numbers). Probably just untidy; noted so it is not re-derived."
+    },
+    {
+      "cells": "Net decay model!C89, Net decay model!H89",
+      "note": "For the next unit (rows 58 to 89): the month-72 value is a typed 0, the only typed knot besides month 0. Following the pattern of the rest of the table, month 72 would be the average of the year-6 midpoint (H83 = 0.0102) and a year-7 midpoint, i.e. about 0.005 rather than 0 if year 7 is zero. I read it as a deliberate cut-off at six years and the effect is tiny, but I did not audit those rows. All formulas in rows 58 to 89 matched the generating pattern in my script check."
+    }
+  ],
+  "feedback": "The unit view worked well for this tab. Things that cost time or could mislead: (1) The tab has no row labels (two blocks side by side, labels only in header rows), so trace.py prints row: \"\" and --brief prints an empty label for every reference; the column-header check has nothing to work with and the header rows 6 and 16 that do describe the columns are not picked up. For a tab laid out like this, using the nearest text cell above in the same column as the header would make trace useful. (2) unit.py prints 170 lines of mechanical leads that are one fact repeated per row (lead 2, 5, 6 on every row of a 41-row block); collapsing consecutive rows with the same lead into a range would cut the output by over a quarter. (3) The unit boundary at row 57 cuts one continuous table (rows 17 to 89) in two, and row 57's own formula reads row 59. Splitting at a table boundary, or saying in pick.py that the block continues, would help; I checked the whole table's pattern anyway because it was cheaper than stopping. (4) units.json says the unit reads only Effective coverage, which is right, but the useful fact for this unit is who reads it; pick.py could list read-by tabs too. (5) The proposed_fix convention (one formula filled across a range) does not fit a row with a different pattern in one column (J here), so a three-row fix needed nine entries. (6) recalc.py and the validator behaved correctly on everything I tried, including formulas with quoted dashes and sheet names with spaces; quoting those on the shell is fiddly, and an example in TASK.md with a sheet name containing a space and a \"-\" string would help. (7) TASK.md says 'latent' needs a plausible input change; a line on how plausible is plausible enough would help, since my finding needs an interval above 54 months against current inputs of 42 to 45.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

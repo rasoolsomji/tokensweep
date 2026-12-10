@@ -1,0 +1,120 @@
+{
+  "unit": "inputs-r0001-r0058",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "All 868 cells of Inputs rows 1 to 58 (393 numeric, 110 of them formulas). Formula rows, each read and traced: row 4 (20 copies of Main CEA row 193, same column each); rows 11 to 13 L:O (=$AA11 etc., checked against the notes naming Togo); row 16 (five 'budget x 0.9' formulas checked against their notes, and the MAX range in L:O checked cell by cell against which columns the notes call Sahelian); row 53 L:P (=AVERAGE(33%, 70%) against the note). The 62 Google-only FILTER formulas in rows 22 to 25, 30, 36, 39 and 40 (Q:Y on the Nigerian-state tables, AA on the national tables): I re-evaluated every one with a read-only script against the GBD estimates cells, checked that each criterion matches exactly one data row, that the lookup ranges cover the whole of each table (tables end at rows 309, 54, 156, 151 and 77; ranges end at or beyond those), and that the stored result equals the looked-up value. All 62 match. I also listed every 'GBD estimates' range that any formula in the workbook uses, to see which pasted tables are read. Readers: for every row I listed every formula in the other tabs that reads it (Main CEA rows 8 to 64, Counterfactual malaria rows 8 to 42, LeverageFunging rows 8 to 13, Simple CEA row 7) and confirmed that each reads the same column and a row with the identical label, then read the consuming formulas to check units and signs (per-100k rows are divided by 100000; the negative adjustments in rows 33, 47, 49, 51 and 58 are applied as 1+x). Entered values: every one read against its note (all notes for rows 1 to 58 read in full). Rows 11 to 13 sum to 1 in every column. Rows 22, 24, 25, 30, 36, 39 and 40: each typed value compared with the national GBD 2021 value for the same country in the GBD estimates tab, as ratios (late-neonatal and post-neonatal share of under-5 deaths, under-5 share of all deaths, 5-14 / under-5 incidence) and as scale factors; Q30:Y30 compared with the pasted Nigerian-state rate table; implied under-5 populations (row 22 / row 30) computed for all 20 columns and, for the 37 Nigerian states, summed and compared with the national GBD population. Rows 26, 27, 31, 32, 45 to 52, 56 to 58: value checked against label, note and the way Main CEA or Counterfactual malaria uses it. recalc.py was run for each finding and for the baseline (0 of 6,124 differ).",
+  "not_checked": "Nothing in the unit was skipped, but much of it cannot be verified from the snapshot: the typed values come from linked GiveWell workbooks (cost per cycle and funding shares in rows 11 to 17, the subnational burden figures in rows 22 to 40 for columns I:P, Z and AB, 0.8977 in H46, -0.3512063 in S33, the vaccine adjustments in row 51, -0.6912579 in H58) and from Malaria Consortium budgets. I did not open any external link, so for those cells I checked only internal consistency, plausibility and agreement with the notes. Cisse et al. and Meremikwu et al. figures were checked against the quotations in the notes, not against the papers.",
+  "findings": [
+    "inputs-q30-state-rates-not-gbd",
+    "inputs-z30-south-sudan-contradicts-note",
+    "inputs-l11-drc-split-pinned-cost-floats"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!L16:O16",
+      "suspicion": "The MAX range skips columns K, P, Z and AB, so it might be leaving out locations by accident (mechanical lead 1).",
+      "why_dismissed": "The note says 'most expensive Sahelian cost estimates'. The skipped columns are Côte d'Ivoire, Mozambique, South Sudan and Uganda, which the notes on K53, Z49 and E49 place outside the Sahel. The range is exactly the Sahelian columns."
+    },
+    {
+      "cells": "Inputs!J16, K16, P16, Z16, AB16",
+      "suspicion": "Constants typed into formulas (=2.144263*0.9 and so on; mechanical lead 5).",
+      "why_dismissed": "Each cell's note says a budget projection is reduced by 10%; the formula shows exactly that. The budget figures themselves are in external workbooks."
+    },
+    {
+      "cells": "Inputs!AB53",
+      "suspicion": "0.62 is typed, but the note's recipe (Mozambique value plus 10 points) gives 0.515 + 0.10 = 0.615 from the live value in P53.",
+      "why_dismissed": "The note itself says 52% + 10%, so the author worked from the rounded figure. Rounding of an entered value, about 0.8% on one column."
+    },
+    {
+      "cells": "Inputs!E33, Q33:Y33 (and Counterfactual malaria!E29, E42)",
+      "suspicion": "The label and notes say the ITN adjustment is for effects 'not accounted for in GBD 2019' and that 2019 is the most recent GBD year, but the burden tables in the workbook are GBD 2021.",
+      "why_dismissed": "Whether a -5% adjustment still belongs on GBD 2021 data is a modelling question. The stale wording is used as supporting evidence in finding inputs-q30-state-rates-not-gbd, not filed on its own. W33 has no note although it holds the same -5% as its neighbours: untidy only."
+    },
+    {
+      "cells": "Inputs!I11:I13, P11:P13, R11:Y13",
+      "suspicion": "Burkina Faso, Mozambique and eight of the nine Nigerian states hold the identical split 0.8944838 / 0 / 0.1055162 to seven digits, while every other location has its own; P16 cites a Mozambique-specific budget but P11:P13 have no note.",
+      "why_dismissed": "Looks like one programme-wide average applied where no location-specific split exists. It comes from the linked cost analysis and I cannot show it is unintended."
+    },
+    {
+      "cells": "Inputs!J11:J13 vs J16:J17",
+      "suspicion": "The notes on Chad's funding split cite the 2026 projection in one budget workbook ('the scale of the program will be drastically reduced'), while the notes on Chad's cost per cycle and cycles per year cite the 2027 projection in a different, apparently newer workbook (the one J8's grant size also cites). The split may not have been refreshed with the cost.",
+      "why_dismissed": "Cannot be settled without the two external workbooks."
+    },
+    {
+      "cells": "Inputs!AB22:AB40",
+      "suspicion": "Uganda / Karamoja is the only typed column whose figures are not the national GBD 2021 figures times a constant: late-neonatal share of under-5 deaths 0.0599 against 0.0621 nationally, under-5 share of all deaths 0.7467 against 0.7336 (too far apart for rounding), whereas I:P reproduce the national ratios to three or four digits. Also AB30 is 0.55x the national rate while AB39 is 1.53x national incidence, and AB22/AB30 implies 1.89 million under-5s.",
+      "why_dismissed": "Consistent with an older data vintage or a different method for Uganda, but nothing in the workbook says which is intended. Left as a suspicion; see handoffs."
+    },
+    {
+      "cells": "Inputs!I30:P30, AB30",
+      "suspicion": "Typed rates differ from the national GBD 2021 rates in the workbook (for example Chad 308 against 152, Burkina Faso 335 against 507).",
+      "why_dismissed": "These columns are sub-areas of each country with typed deaths and rates from the same linked analysis; unlike Q:Y there is no pasted table for them to disagree with and no note they contradict."
+    },
+    {
+      "cells": "Inputs!Z53",
+      "suspicion": "South Sudan uses the Sahel value of 70% with no note, although the note on Z49 says South Sudan is outside the Sahel and K53 has a note justifying the same choice for Côte d'Ivoire.",
+      "why_dismissed": "A parameter choice; a missing note is not an error."
+    },
+    {
+      "cells": "Inputs!Q36:Y36",
+      "suspicion": "The FILTER criterion is \"All ages\" but the state table spells it 'All Ages'.",
+      "why_dismissed": "Google Sheets compares text without regard to case, and the stored results equal the 'All Ages' rows."
+    },
+    {
+      "cells": "Inputs!Q22:Y40",
+      "suspicion": "The FILTER ranges run to row 258 and row 105 although the state tables end at rows 151 and 77.",
+      "why_dismissed": "Over-long ranges over empty cells; harmless. No range is too short."
+    },
+    {
+      "cells": "Inputs!I23:Z23, AB23",
+      "suspicion": "Early neonatal deaths are typed as 0 everywhere except Togo, which looks them up.",
+      "why_dismissed": "Togo's lookup also returns 0, and the Nigerian-state table has no early-neonatal rows to look up."
+    },
+    {
+      "cells": "Inputs!F4:AB4",
+      "suspicion": "Label says 'Main calcs' sheet; nothing reads the row (mechanical leads 3 and 8).",
+      "why_dismissed": "Display row copying the right cells of Main CEA row 193, column for column; the old tab name in the label is cosmetic."
+    },
+    {
+      "cells": "Inputs!I8:AB8",
+      "suspicion": "Grant size is 0.01 everywhere except Chad (10,427,075).",
+      "why_dismissed": "Placeholder in the public copy, as the target README says; J8's note cites the Chad budget."
+    },
+    {
+      "cells": "Inputs!Z17",
+      "suspicion": "The note on Z17 (cycles per year) is the cost-projection note copied from Z11:Z13.",
+      "why_dismissed": "Misplaced note text; the value 5 is consistent with Z53 and the 5-cycle locations."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "GBD estimates!BF3:BQ40",
+      "note": "No formula anywhere reads this table (GBD 2021 under-5 malaria mortality rate, Nigerian states). Every other table on the tab is read. See finding inputs-q30-state-rates-not-gbd. Dividing state deaths (BA, 'Under 5' rows) by these rates and summing over the 37 states reproduces H1450, so the table is internally sound."
+    },
+    {
+      "cells": "GBD estimates!B315",
+      "note": "Country name is 'CÃ´te d'Ivoire' (mis-encoded) on this one row (All ages population); the other 38 rows say 'Côte d'Ivoire'. Inputs K61 and K62 look up '<5 years' and '5-14 years' (rows 280 and 300) and are not affected, but any lookup of the all-ages row by name would return nothing."
+    },
+    {
+      "cells": "Inputs!I61:AB62",
+      "note": "While checking the FILTER formulas I re-evaluated these 40 as well: each matches exactly one row of GBD estimates B:H and the stored value equals it. Not otherwise audited."
+    },
+    {
+      "cells": "Counterfactual malaria!Q23:Y23",
+      "note": "'Implied population of people under age 5' divides GBD 2021 state deaths by typed rates that are not the GBD 2021 state rates; results are 6% to 46% below the GBD populations. See finding inputs-q30-state-rates-not-gbd."
+    },
+    {
+      "cells": "Counterfactual malaria!AB23",
+      "note": "Implied under-5 population for Uganda / Karamoja is 1,890,726, about a quarter of Uganda's national under-5 population in GBD estimates (7,317,718) for a single sub-region. The typed deaths and rate in Inputs!AB22 and AB30 may not describe the same area. I could not settle it from the workbook."
+    },
+    {
+      "cells": "Counterfactual malaria!Z23",
+      "note": "Implied under-5 population for Northern Bahr El Ghazal is 35,357 (99 deaths at 280 per 100k). The note on Inputs!Z33 says MAP data implied a population about 60% below census for this state and that the subnational estimates were therefore dropped; see finding inputs-z30-south-sudan-contradicts-note."
+    }
+  ],
+  "feedback": "The instructions, tools, views and notes files were all rewritten under me partway through this cycle (AGENTS.md rule 3 and rule 5, TASK.md, the view format, deduplicated notes, new unit.py / new.py / compare.py, new mechanical sections, trace.py output). I finished under the new text; some early work was done under the old. Points below refer to the files as they stood at the end. (1) This unit is mostly lookups into the GBD estimates tab, and that is where the tools are weakest. recalc.py cannot evaluate FILTER, so the 62 lookups in the unit (102 on the tab) are never checked against the data they read; I wrote a read-only script to do it. A tool that evaluates a simple FILTER/INDEX-MATCH against a data tab, or a 'lookup.py <tab> <column>=<text> ...' that prints matching rows of a pasted table, would have saved most of my time. The target README says the 702 stored-value cells are all the Sensitivity analysis imports; about 100 of them are these Inputs lookups, which unlike the imports can be fully checked offline. (2) trace.py on a FILTER cell now recovers the formula but reports the ranges under a tab called 'GBD ESTIMATES' (upper-cased), so first/last row labels come out blank and the reverse direction is lost: 'GBD estimates'!BA20 and BN8 are reported as 'read by 0 cell(s)' although BA20 is read by Inputs!Q22. 'read by 0' on a data tab is therefore not evidence of anything. pick.py --unit lists reads_tabs as only 'Main CEA' for this unit, although 62 of its 110 formulas read GBD estimates. (3) trace.py --brief prints the raw IFERROR(__xludf.DUMMYFUNCTION(...)) wrapper, not the recovered formula, and shows only the in-tab criterion cell. It labels that cell with the longest text to its left in the row, which for a header row is another column's header: Togo's lookups are shown as reading Inputs!AA2 \"Côte d'Ivoire\" (AA2 is 'Togo'), and the Nigerian ones as reading Q3 \"All locations\" with a '<-- column is \"Nigeria\"' warning. Both look like wrong-reference bugs and are not. The same row-label rule mislabels data-tab cells (BA20 is given the row label 'Equatorial Guinea'; it is Bauchi's row in a different table). (4) mechanical.md: section 2 reports only entered numbers to the right of the first formula and only in rows with three or more formulas, so rows 22 to 40 are listed as 'entered numbers at Z,AB' when I:P are entered too, and row 30 (one lookup, nineteen typed numbers, the row with the largest finding here) is not listed at all. Sections 1 and 2 label Inputs rows with the text from column AE (the source citation) instead of the row label in column E. Section 6 spends about 300 lines on the blank spacer columns between tables in GBD estimates. Section 7 does not look at data tabs; a line such as 'pasted table BF:BQ is read by no formula' would have pointed straight at the finding. (5) recalc.py's new warning 'the watched cells depend on N unsupported formulas ... may understate the change' fires whenever any upstream cell is a FILTER, even when the FILTER does not depend on the overridden cell. For this unit it fires on every run and is never true. (6) The view marks [note] on label cells only. Notes on value cells (J16, Z33, K49 and others) are invisible in the row blocks because the values are grouped; unit.py's notes section does list them, which is the only reason they get read. A marker such as 'notes on: J, K, L:O' on the values line would help. (7) The record format has no clean way to say 'a value and its note contradict each other and I cannot tell which is stale'. I used transcription-error with impact 'unknown' and both outcomes in the basis. A convention for this would help reviewers. (8) TASK.md step 5 asks for every entered number to be checked against 'the same quantity elsewhere in the workbook'. For an inputs tab fed by a 26,000-cell data tab that is the main job and deserves a sentence on how (which tables exist, that subnational columns are scaled national figures, that ratios between age groups are a quick test). (9) Because other agents write into the same folders, 'validate.py $T' with no file names can fail on someone else's half-written record; the new text says to pass file names, which is right.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

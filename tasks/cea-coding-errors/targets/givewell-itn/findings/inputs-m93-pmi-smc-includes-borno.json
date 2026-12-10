@@ -1,0 +1,34 @@
+{
+  "id": "inputs-m93-pmi-smc-includes-borno",
+  "snapshot": "fbb9439edfb6",
+  "unit": "inputs-r0072-r0127",
+  "category": "other",
+  "cells": ["Inputs!M93"],
+  "claim": "Inputs!M93, the SMC target population for Nigeria's PMI states (8,960,943), includes 2,051,770 children in Borno, which is not one of the 11 PMI states this column is defined as (note on Inputs!M3) and is not in the population it is divided by in Counterfactual malaria!M20; without Borno the figure is 6,909,173.",
+  "evidence": [
+    {"cell": "Inputs!M93", "value": 8960943},
+    {"cell": "Counterfactual malaria!M19", "formula": "=SUM(M8:M9)", "value": 9922173},
+    {"cell": "Counterfactual malaria!M20", "formula": "=IF(M18=\"-\",\"-\",M18/M19)", "value": 0.9031230356},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!B19", "formula": "=B6+sumif(D8:D17,\"PMI state\",B8:B17)", "value": 8960943},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!A9", "value": "Target population of 3-59 month-olds for SMC (2021), philanthropic funding, Borno"},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!B9", "value": 2051770},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!D9", "value": "PMI state"},
+    {"source": "1xlIU3kEZF", "cell": "State-level bed net information!B13", "value": "Borno"},
+    {"source": "1xlIU3kEZF", "cell": "State-level bed net information!F13", "value": "WB"},
+    {"source": "1sZAarP83X", "cell": "Nigeria!D9", "formula": "=SUM(E9:O9)", "value": 1982319.879},
+    {"source": "1v3WuUPQEY", "cell": "Inputs!O138", "value": 8960943},
+    {"source": "1v3WuUPQEY", "cell": "Inputs!T138", "value": 2051770}
+  ],
+  "expected": "The SMC target population of the same 11 PMI states whose 1-59-month population is in Inputs!M85:M86: 8,960,943 less Borno's 2,051,770, i.e. 6,909,173.",
+  "proposed_fix": [{"cell": "Inputs!M93", "value": 6909173}],
+  "explanation": "To be clear about what kind of slip this is: M93 is a faithful copy of the cell its row cites (GW's analysis of Nigerian state-level population estimates, Calculations!B19). The slip is one step upstream, in how that cell is built, and it makes M93 inconsistent with this workbook's own definition of the column. (1) The note on Inputs!M3 defines the PMI-states column as Benue, Nasarawa, Plateau, Bauchi, Kebbi, Sokoto, Zamfara, Ebonyi, Akwa Ibom, Cross River and Oyo. Borno is not among them. The populations in Inputs!M85:M86 are the sums over exactly those 11 states (source Nigeria!D9 = SUM(E9:O9), columns E:O being those 11). (2) The cited Calculations!B19 is B6 plus a SUMIF over rows tagged \"PMI state\" in column D. Row 9 (Borno, 2,051,770) carries that tag. The note on those tags says to see the 'State-level bed net information' sheet of the same workbook, and that sheet gives Borno's funder as WB (World Bank), not PMI (F13); the other tagged rows (Bauchi, Kebbi, Nasarawa, Plateau, Sokoto, Oyo = PMI; Kogi, FCT = IsDB) all agree with that sheet. So Borno's tag is the one mislabel and the SUMIF picks up one state too many. (3) In this workbook Counterfactual malaria!M20 = M18/M19 then divides a 12-state SMC target by an 11-state population and gets 90.3% SMC coverage for PMI states; with Borno removed it is 69.6%. (4) The publisher's newer model (sources/1v3WuUPQEY) gives Borno its own column with an SMC target of 2,051,770 (Inputs!T138) while the PMI-states column still holds 8,960,943 (Inputs!O138), so there Borno's children are counted in both columns. Innocent explanations I looked for: a note saying Borno is treated as a PMI state for SMC purposes (none in the workbook or the source); the possibility that the population denominator also includes Borno (it does not: 11 columns); a different reading of 'PMI state' (the source's own tag note points to the bed-net sheet, where Borno is WB). I could not check the Malaria Consortium PDFs behind the source (no network), so the state-level target numbers themselves are taken as given.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Inputs!M93=6909173': Counterfactual malaria!M20 0.9031230356 -> 0.6963366795; Counterfactual malaria!M26 0.001422761968 -> 0.001096994878; Main CEA!M203 13.25042655 -> 13.98044412 (+5.51%); Main CEA!M225 5191.904725 -> 4783.823712 (-7.86%). Other columns unchanged. This workbook is superseded; the same figure survives in the newer version's PMI-states column (sources/1v3WuUPQEY Inputs!O138 = 8,960,943), where Borno also has its own column, so the slip appears to carry over."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

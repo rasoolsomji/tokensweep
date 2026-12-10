@@ -1,0 +1,41 @@
+{
+  "unit": "main-cea-r0099-r0163",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "Every formula row in Main CEA rows 99-163 (36 rows: 102, 103, 106, 107, 110, 111, 112, 117, 118, 119, 122, 123, 124, 127, 128, 129, 132, 133, 134, 135, 136, 139, 140, 141, 144, 145, 146, 152, 153, 154, 156, 157, 159, 160, 161, 163), in order. For each I read the label and unit, read the formula from unit.py, and ran trace.py --brief on F:AB of the row, so every reference in every column was followed to its row label and checked for column alignment and $ anchoring. Rows that copy from Inputs (102, 106, 110, 122, 123, 135, 152-161) were compared label by label with Inputs rows 74, 75, 77, 82, 88-90, 92-93, 95-97: all identical, every column reads its own column. Calculated rows: 103 = row 58 x $H102; 107 = row 71 x $H106; 111 = row 97 x $H110; 112 = row 111 / row 36; 119 = SUM(82:83), both rows belong and no neighbour is left out; H124 = H94 x H110; 127-129 = rows 117-119 x $H122/$H123/$H124; 133 = SUM(127:129); 134 = 133/132; 136 = 134/$H135; 139-141 = 127, 128, 129 over 133; 145 = SUM(117:118); 146 = 144/145; H163 = SUM(H152:H154,H156:H157,H159:H161), which covers all eight adjustment rows and skips only the two sub-heading rows. compare.py: rows 103/127, 107/128, 111/129 and 132/144 agree in all 20 columns. Read rows 5-98 and 164-214 of Main CEA (formulas) to confirm that the rows this unit reads (19, 36, 58, 71, 82, 83, 94, 97) are the quantities needed and to see how rows 133, 135, 145 and 163 are consumed. Listed every formula in other tabs that reads rows 99-163 by searching the cells TSVs (LeverageFunging rows 44, 45, 50, 51; Simple CEA rows 21, 22, 25, 26, 35; Sensitivity analysis rows 40, 41): each reads the row its label names, and every use of the grantee-level adjustment takes column H ($H163, $H45, $H51). Compared the section with the same section of the sister ITN model (sources/1VEtie59Tg, Main CEA rows 109-172): same construction row for row. The unit has no typed numbers (checked in the cells TSV: all 416 numeric cells are formulas), so step 5 reduced to a glance at the Inputs cells behind it: whence.py finds H74, H75 and H82 in the cited moral-weights and counterfactual-value workbooks. recalc.py: Inputs!H93 changed from -0.02 to -0.1 moves H163 from -0.08 to -0.16 and flows to J193, J214 and Simple CEA!J40, so the adjustment block is live; the two cosmetic leads below change no number.",
+  "not_checked": "Whether the upstream rows (19, 36, 58, 71, 82, 83, 94, 97) are themselves right: that belongs to the units that contain them. The typed Inputs values behind this unit beyond the whence.py glance. Number formats.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I124:AB124",
+      "suspicion": "Mechanical leads 1 and 3: H124 is =H94*H110 but I124:AB124 are =I110, a bare copy of the row 'Value assigned to increasing ln(consumption) by one unit'. The sister ITN model has a typed '-' in the same cells.",
+      "why_dismissed": "Real oddity, but it only produces the '-' placeholder (I110:AB110 are '-' from Inputs!I77:AB77) and nothing reads these cells: row 129 uses $H124. recalc.py with Inputs!I77=5 changes I124 from '-' to 5 and leaves I129, I111 and I193 unchanged. A placeholder made the long way round is untidy, not an error."
+    },
+    {
+      "cells": "Main CEA!K152:K154, K156:K157, K159:K161, K163",
+      "suspicion": "Mechanical lead 6: the Cote d'Ivoire column is empty through the grantee-level adjustment block where every other location column has =Inputs!<col>88 and so on (all '-'), and K163 lacks the typed '-'. Other formulas in the workbook test for '-', so a blank in its place could send an IF the wrong way.",
+      "why_dismissed": "Nothing tests or uses these cells. K163 is read only by Main CEA!K198, K203 and LeverageFunging!K45, K51, which are read by nothing; every calculation takes $H163, $H198, $H203, $H45 or $H51. recalc.py with K163 set to '-' leaves K190, K193, K200, K206, K214 and LeverageFunging!K47, K53 unchanged. A missing 'not applicable' dash is layout, which the task excludes."
+    },
+    {
+      "cells": "Main CEA!I103:AB103, I107:AB107, I111:AB112, I136:AB136, I139:AB141, I146:AB146",
+      "suspicion": "Mechanical lead 8: calculated rows that nothing (or only row 112) reads, while rows 127-129 recompute the same three quantities; an orphaned result can mean a later formula points at the wrong row.",
+      "why_dismissed": "Rows 127-129 restate rows 103, 107 and 111 through feeds of the same rows and the same Inputs cells, and compare.py shows the values equal in all 20 columns; row 133 sums each once. The other rows are display figures whose formulas match their labels. The sister ITN model has the same duplicated layout."
+    },
+    {
+      "cells": "Main CEA!E103, E107, E111",
+      "suspicion": "Labels say 'before accounting for leverage and funging' although the values are also before the supplemental adjustments ('before final adjustments' in rows 127-129).",
+      "why_dismissed": "Incomplete wording, not a wrong description; the sister model uses the same labels and nothing depends on these rows."
+    },
+    {
+      "cells": "Main CEA!H135",
+      "suspicion": "Benchmark value described as out of date.",
+      "why_dismissed": "Acknowledged in the note on E135 and Inputs!E82 as deliberate."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. whence.py gives no near matches. For Inputs!I11 (0.8944838) it reports '0 matching cell(s)' although the cited workbook holds 0.8945352499 in Summary!B11, 0.006% away. TASK.md says a typed value within about 0.1% of its source is not to be reported, but also that a value matching nothing in its cited source 'deserves a close look'; a bare '0 matching' is how inputs-i11-cost-inputs-lag-source came to be filed. whence.py should print the closest cell of the cited workbook when the difference is under 0.1% and say that this falls under the do-not-report rule. 2. recalc.py on a source folder prints #REF! for cells whose formulas read tabs left out of the source snapshot (for example sources/1kQkG42-Kr 'South Sudan!G52', stored value 279.585). The sources README says the tools work on source folders; say there that recalc.py does not, and that rows.py or the cells TSV gives the stored value. 3. inputs-z33-note-predates-revised-estimate quotes an impact figure (-0.35%) taken from a review of another finding; my own recalc.py gives -0.10%. TASK.md asks reviewers not to copy figures; the same should be said to authors who re-file a finding. 4. trace.py --brief prints a separate block for each column when the formula is a SUM over a range (rows 119, 133, 145: 20 blocks each) instead of grouping them like other formulas.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

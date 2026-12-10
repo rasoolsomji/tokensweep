@@ -1,0 +1,41 @@
+{
+  "id": "inputs-h119-proportions-wired-to-nothing",
+  "snapshot": "3157f3345b78",
+  "unit": "inputs-r0060-r0125",
+  "category": "other",
+  "cells": [
+    "Inputs!H119:H121",
+    "LeverageFunging!H36:H37",
+    "LeverageFunging!H39",
+    "LeverageFunging!I63:AB63",
+    "LeverageFunging!I73:AB73",
+    "LeverageFunging!I93:AB93"
+  ],
+  "claim": "The three inputs Inputs!H119:H121 (\"Proportion of the program that would still occur\" in Scenarios 1, 2 and 4) are copied to LeverageFunging!H36, H37 and H39 and then read by nothing; LeverageFunging rows 63, 73 and 93 have the values 100%, 100% and 0% built into their formulas instead of reading them, so editing these inputs changes no result.",
+  "evidence": [
+    {"cell": "Inputs!H119", "value": 1},
+    {"cell": "Inputs!H120", "value": 1},
+    {"cell": "Inputs!H121", "value": 0},
+    {"cell": "LeverageFunging!H36", "formula": "=Inputs!H119"},
+    {"cell": "LeverageFunging!H37", "formula": "=Inputs!H120"},
+    {"cell": "LeverageFunging!H39", "formula": "=Inputs!H121"},
+    {"cell": "LeverageFunging!I38", "formula": "=I20/I24"},
+    {"cell": "LeverageFunging!I63", "formula": "=I19"},
+    {"cell": "LeverageFunging!I73", "formula": "=I19"},
+    {"cell": "LeverageFunging!I83", "formula": "=I21*(1-I38)"},
+    {"cell": "LeverageFunging!I93", "formula": "=I21"}
+  ],
+  "expected": "Rows 63, 73 and 93 of LeverageFunging should scale by the Scenario 1, 2 and 4 proportions in H36, H37 and H39, the way row 83 already scales by the Scenario 3 proportion in row 38. (If the three values are meant as fixed assumptions rather than inputs, they should not be presented as editable inputs.)",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!I63:AB63", "formula": "=I19*$H36"},
+    {"cell": "LeverageFunging!I73:AB73", "formula": "=I19*$H37"},
+    {"cell": "LeverageFunging!I93:AB93", "formula": "=I21*(1-$H39)"}
+  ],
+  "explanation": "Inputs rows 119 to 121 sit under the heading \"Proportion of the program that would still occur in each scenario\", carry the type tag \"input\" and the unit \"%\", and hold 100% (Scenario 1), 100% (Scenario 2) and 0% (Scenario 4). LeverageFunging rows 36, 37 and 39 copy them (F:AB =Inputs!F119, F120, F121), next to row 38, which calculates the Scenario 3 proportion. trace.py shows that row 38 is read by row 83 (=I21*(1-I38), amount of government spending shifted away in Scenario 3), but that H36, H37 and H39 are each \"read by 0 cell(s)\", and the Inputs cells are read only by those three dead-end cells. I also searched every formula in the workbook for references to Inputs rows 119-121: only LeverageFunging rows 36, 37 and 39 have any. The corresponding 'amount of spending shifted' rows for the other three scenarios do not use a proportion at all: row 63 (Scenario 1) and row 73 (Scenario 2) are =I19, the grantee's whole spending, which is what a 100% proportion implies, and row 93 (Scenario 4) is =I21, all government spending, which is row 83's formula with the proportion fixed at 0%. So the formulas hard-code exactly the values the inputs happen to hold. Nothing is wrong today. The slip is that the section offers three editable inputs that do nothing: someone who lowers the Scenario 2 proportion to model partial replacement by the Global Fund (the note on Inputs!P115 describes just such a case, the Global Fund covering 'about 40%' of the Nampula program) would see no change and might not notice. Innocent explanations considered: no note on Inputs rows 119-121 or LeverageFunging rows 35-39 says the rows are for information only; the mechanical list flags rows 63, 73 and 93 only as label mismatches; and the parallel between row 83 (reads its proportion) and row 93 (same formula without the proportion term) suggests the wiring was intended and left out for the scenarios whose proportion is all-or-nothing. The proposed formulas are one natural wiring and reproduce today's results exactly; the authors may prefer another.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py, published formulas, --set 'Inputs!H119=0.5' --set 'Inputs!H120=0.5' --set 'Inputs!H121=0.5': LeverageFunging!H36 1 -> 0.5, H37 1 -> 0.5, H39 0 -> 0.5, but Main CEA!I193:AB193 unchanged in all 20 columns (e.g. I193 13.31086766 -> 13.31086766, AA193 8.013238575 -> 8.013238575). With the proposed formulas in LeverageFunging rows 63, 73 and 93 and the published inputs: Main CEA!I193:AB193 again unchanged in all 20 columns, so the correction changes nothing today. With the proposed formulas and only Inputs!H120=0.5: every column moves, e.g. I193 13.31086766 -> 17.71041686 (+33.05%), P193 8.470949855 -> 9.544064801 (+12.67%), AA193 8.013238575 -> 11.23980184 (+40.27%), Z193 5.230381871 -> 5.296582186 (+1.27%). The same input change without the correction moves nothing."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

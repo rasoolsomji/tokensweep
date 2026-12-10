@@ -1,0 +1,36 @@
+{
+  "finding": "inputs-h66-gap-uses-stale-share",
+  "verdict": "confirmed",
+  "reasoning": "Found independently while auditing unit main-cea-r0060-r0097 (Main CEA!H88 copies this cell); I was about to file the same claim when pick.py --existing showed this finding. The note on Inputs!E66 gives the derivation: 15 years for under-5s, 7 years for ages 5-14, weighted by the under-5 share of cases averted, 'SMC averts more malaria cases in children under 5 (~70%)'. Only a weight of about 0.69 turns 15 and 7 into 12.5, so the 70% is the weight and nothing else. The workbook computes that share: Main CEA row 82 / (row 82 + row 83). I get 92.2% in column I, 91.7% in J (327479.7512 against 29527.87773), 91.0% in L:O, 90.6% in AA, and nothing outside 90.6% to 92.2% in the 20 location columns. The note's method with those shares gives 14.25 to 14.38 years. Attempts to refute: (1) Other readings of '~70%'. It is not SMC's efficacy (the model uses 75% in H41 and 79% in I47, and an efficacy is not a weight). It may never have come from rows 82-83 at all: 60/(60+26), the two Cisse et al. incidence reductions in Inputs!H56:H57, is 69.8% and reproduces 12.6. Removing the later coverage/transmission adjustment (recalc with Inputs!H58=0) gives an under-5 share of 77.4% in column J, also nearer 70%. Either origin supports the finding rather than refuting it: the 70% reflects relative reductions before the -69% adjustment in H58 and before weighting by population and incidence, which is not the split of cases the model now produces. (2) Is this just disagreement with a guesstimate? The row is sourced 'GW guesstimate', and TASK.md excludes disagreement with parameter values. But the claim does not dispute the 15, the 7, the age of starting work or the method; it only says that the one figure in the derivation which the workbook itself computes is contradicted by the workbook. That is a stale value, not a judgement call. (3) No note elsewhere acknowledges the gap. Reservation: the authors could reply that 12.5 was only ever a rough figure, so 'medium' confidence is right and I would not raise it. The proposed value 14.3 is reasonable; a formula would be awkward because the share differs slightly by column while H66 is an all-locations input. Category and impact size (moderate) are right.",
+  "impact_check": "My own runs. recalc.py --set 'Inputs!H66=14.3' --watch 'Main CEA!I193:AB193': I193 13.31086766 -> 13.13038626 (-1.36%), J193 16.35764776 -> 16.17685807 (-1.11%), W193 16.51671098 -> 16.20204228 (-1.91%, largest), AB193 6.664536426 -> 6.539520662 (-1.88%), Y193 55.98446773 -> 55.44825284 (-0.96%, smallest). With 14.36 (the column-I share): H90 0.003940348441 -> 0.003663132405 (-7.04%), I193 -> 13.1245869 (-1.40%), W193 -> 16.19193111 (-1.97%). Worst column is between 1% and 10%, so 'moderate' holds.",
+  "evidence": [
+    {
+      "cell": "Inputs!H66",
+      "value": 12.5
+    },
+    {
+      "cell": "Main CEA!J82",
+      "value": 327479.7512
+    },
+    {
+      "cell": "Main CEA!J83",
+      "value": 29527.87773
+    },
+    {
+      "cell": "Inputs!H56",
+      "value": 0.6
+    },
+    {
+      "cell": "Inputs!H57",
+      "value": 0.26
+    },
+    {
+      "cell": "Inputs!H58",
+      "value": -0.6912579
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

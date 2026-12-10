@@ -1,0 +1,45 @@
+{
+  "id": "sensitivity-analysis-o38-drc-funging-row-shifted",
+  "snapshot": "3157f3345b78",
+  "unit": "sensitivity-analysis-r0001-r0041",
+  "category": "wrong-reference",
+  "cells": ["Sensitivity analysis!O38:Z38", "Sensitivity analysis!O39:Z39"],
+  "claim": "In the four DRC column groups (O:Z) the input-percentile block is shifted down one source row: O38:Z38, in the row labelled 'Adjustment for leverage', read the 'Adjustment for funging' row of Confidence intervals (row 38), and O39:Z39, in the 'Adjustment for funging' row, read Confidence intervals row 39, which is empty and lies below the end of that table. Every other column of row 39 (E:N, AA:BM) reads Confidence intervals row 38.",
+  "evidence": [
+    {"cell": "Sensitivity analysis!E38", "value": "Adjustment for leverage"},
+    {"cell": "Sensitivity analysis!O38", "formula": "='Confidence intervals'!O38", "value": "-"},
+    {"cell": "Sensitivity analysis!Z38", "formula": "='Confidence intervals'!Z38"},
+    {"cell": "Confidence intervals!E38", "value": "Adjustment for funging"},
+    {"cell": "Confidence intervals!O38", "value": "-"},
+    {"cell": "Sensitivity analysis!E39", "formula": "='Confidence intervals'!E38", "value": "Adjustment for funging"},
+    {"cell": "Sensitivity analysis!N39", "formula": "='Confidence intervals'!N38"},
+    {"cell": "Sensitivity analysis!O39", "formula": "='Confidence intervals'!O39", "value": ""},
+    {"cell": "Sensitivity analysis!Z39", "formula": "='Confidence intervals'!Z39", "value": ""},
+    {"cell": "Sensitivity analysis!AA39", "formula": "='Confidence intervals'!AA38"},
+    {"cell": "Sensitivity analysis!O37", "formula": "='Confidence intervals'!O37", "value": "-"},
+    {"cell": "Sensitivity analysis!N38", "value": "-"},
+    {"cell": "Sensitivity analysis!G38", "formula": "=INDEX('Simple CEA'!$A:$GA, MATCH($E38, 'Simple CEA'!$E:$E, 0), MATCH(1, ('Simple CEA'!$2:$2 = F$2) * ('Simple CEA'!$3:$3 = F$3), 0))"}
+  ],
+  "expected": "O39:Z39 should read row 38 of Confidence intervals like the rest of row 39 (O39 ='Confidence intervals'!O38, filled right to Z39). O38:Z38 should not point at the funging row: either left empty, as the DRC cells are in the other rows that Confidence intervals does not cover (rows 28, 30, 40 and 41), or given the pattern the other locations use in row 38 (a text '-' in the 25th and 75th columns and the Simple CEA lookup in the best-guess column).",
+  "proposed_fix": [
+    {"cell": "Sensitivity analysis!O39", "formula": "='Confidence intervals'!O38"},
+    {"cell": "Sensitivity analysis!P39", "formula": "='Confidence intervals'!P38"},
+    {"cell": "Sensitivity analysis!Q39", "formula": "='Confidence intervals'!Q38"},
+    {"cell": "Sensitivity analysis!R39", "formula": "='Confidence intervals'!R38"},
+    {"cell": "Sensitivity analysis!S39", "formula": "='Confidence intervals'!S38"},
+    {"cell": "Sensitivity analysis!T39", "formula": "='Confidence intervals'!T38"},
+    {"cell": "Sensitivity analysis!U39", "formula": "='Confidence intervals'!U38"},
+    {"cell": "Sensitivity analysis!V39", "formula": "='Confidence intervals'!V38"},
+    {"cell": "Sensitivity analysis!W39", "formula": "='Confidence intervals'!W38"},
+    {"cell": "Sensitivity analysis!X39", "formula": "='Confidence intervals'!X38"},
+    {"cell": "Sensitivity analysis!Y39", "formula": "='Confidence intervals'!Y38"},
+    {"cell": "Sensitivity analysis!Z39", "formula": "='Confidence intervals'!Z38"}
+  ],
+  "explanation": "Rows 29 to 39 of this tab restate the 25th / best-guess / 75th input values from the Confidence intervals tab. The Sensitivity tab has extra rows that Confidence intervals lacks (28 Grant size, 30 Proportion who would have received SMC, 38 Adjustment for leverage, 40, 41), so the source row is not always the same row number: 29 reads CI row 26, 31 to 33 read CI 27 to 29, 34 and 35 read CI 32 and 33, 36 and 37 read CI 36 and 37, and row 39 (funging) reads CI row 38, which is the last row of that table and is labelled 'Adjustment for funging'. I traced all 60 value cells of each of rows 29 and 31 to 37 with trace.py and each reads the CI row with the identical label in the identical column, DRC columns included. Rows 38 and 39 are the exception, and only in O:Z. There the references carry the same row number as the cell itself (O38 reads CI!O38, O39 reads CI!O39), which is what a fill-down from row 37 (where same-row is correct) produces. The result is that the DRC cells of the leverage row point at the funging row, and the DRC cells of the funging row point at CI row 39, which holds nothing. Leverage has no row in Confidence intervals at all, so no column of row 38 should read that tab; the other 16 locations hold a typed '-' in the 25th and 75th cells and a Simple CEA lookup in the best-guess cell. Innocent explanations considered: (1) the notes on O2, R2, U2 and X2 say sensitivity analyses for DRC will be added later, which explains why every DRC value in Confidence intervals is a '-' placeholder, but not why these two rows read different source rows from their neighbours; rows 29 and 31 to 37 show the DRC columns are meant to mirror the same CI rows as every other column. (2) No parallel section does the same thing on purpose: Confidence intervals has no row 39 and no leverage row. (3) There is no reading of 'Adjustment for leverage' under which the funging percentiles are the right content. Today the only visible symptom is that O39:Z39 are blank where the rest of the DRC block shows '-', and O38:Z38 show a '-' that comes from the wrong row. The error becomes material when the DRC percentiles are filled in as the notes say is planned: setting Confidence intervals!O38:Q38 to trial values with recalc.py makes them appear in Sensitivity analysis!O38:Q38 under 'Adjustment for leverage' while O39:Q39 under 'Adjustment for funging' stay blank.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads these cells and they feed no output. recalc.py with O39:Z39 set to ='Confidence intervals'!O38 (filled right) changes each of Sensitivity analysis!O39:Z39 from '' to '-' and leaves all 20 output cells Main CEA!I193:AB193 unchanged (+0.00%). Latent effect, shown with recalc.py --set \"Confidence intervals!O38=-0.15\" --set \"Confidence intervals!P38=-0.1\" --set \"Confidence intervals!Q38=-0.05\": Sensitivity analysis!O38 '-' -> -0.15, P38 '-' -> -0.1, Q38 '-' -> -0.05 (the leverage row), while O39, P39 and Q39 (the funging row) stay blank."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

@@ -1,0 +1,23 @@
+{
+  "finding": "inputs-i11-cost-inputs-lag-source",
+  "verdict": "refuted",
+  "confidence": "high",
+  "reasoning": "The facts are right; what they describe is not an error under this task. Facts, checked against the source snapshot myself: the cost analysis (sources/1EpzJgI3mJ) 'Summary' tab holds 0.8945352499 for Burkina Faso's grantee share (B11) against the typed 0.8944838 in Inputs!I11 (-0.0058%), 0.1054647501 for the government share (B10) against 0.1055162 in I13 (+0.049%), and 1.641704462 for cost per cycle (B9) against 1.641799 in I16 (+0.0058%). The Nigerian-state rows 17 to 19 and the Uganda 2026 analysis (sources/1UmQhCtO8P, F31 and F33) differ from the typed values by the same proportions, while Inputs!I17 = 4.312275 still equals Summary!B13 = 4.31227476. So the finding's own reading is the natural one: one shared input of the cited analyses (the government contribution) was revised by about 0.05% after the values were copied into the CEA. That is exactly the case TASK.md lists under 'Do not report': 'a typed value that differs from its cited source by less than about 0.1%: the source was almost certainly revised slightly after the value was copied. Mention it in your coverage record.' The largest difference here is 0.049%, half that threshold. Nothing was mistyped, no cell reads the wrong place, and when the values were entered they did what the authors meant: they are faithful copies of an earlier state of the cited workbooks. The source snapshots were also fetched on 2026-12-10, four days after the CEA export of 2026-12-06, so the workbook cannot even be shown to have lagged its sources on the day it was exported. The practice of typing values in rather than importing them is a design choice of the whole Inputs tab, not a slip in these 35 cells. The observation belongs in a coverage record, as the task says, not in the list a person has to read. Note for tool maintainers: whence.py reports '0 matching cell(s)' for these values because it matches only after rounding, which makes them look like values with no source at all.",
+  "impact_check": "recalc.py with the source's current values for a subset of the cells (--set 'Inputs!I11=0.8945352499' --set 'Inputs!I13=0.1054647501' --set 'Inputs!I16=1.641704462' --set 'Inputs!P11=0.8945352499' --set 'Inputs!P13=0.1054647501' --set 'Inputs!Q11=0.8159083484' --set 'Inputs!Q12=0.08789693097' --set 'Inputs!Q13=0.09619472066' --set 'Inputs!Q16=0.8840677613' --set 'Inputs!R11=0.8945352516' --set 'Inputs!R13=0.1054647484' --set 'Inputs!R16=0.7385642864' --set 'Inputs!AB11=0.8933646709' --set 'Inputs!AB13=0.1066353291'): Main CEA!I193 13.31086766 -> 13.31091686 (+0.00037%), P193 8.470949855 -> 8.470611615 (-0.00399%), Q193 49.5320273 -> 49.53209672 (+0.00014%), R193 55.53456784 -> 55.53467233 (+0.00019%), AB193 6.664536426 -> 6.664308485 (-0.00342%); I214 4892.955942 -> 4892.937856, P214 7591.246705 -> 7591.549831 (+0.004%). These agree with the author's figures: at most four parts in 100,000.",
+  "evidence": [
+    {"cell": "Inputs!I11", "value": 0.8944838},
+    {"cell": "Inputs!I13", "value": 0.1055162},
+    {"cell": "Inputs!I16", "value": 1.641799},
+    {"cell": "Inputs!I17", "value": 4.312275},
+    {"source": "1EpzJgI3mJ", "cell": "Summary!B11", "value": 0.8945352499},
+    {"source": "1EpzJgI3mJ", "cell": "Summary!B10", "value": 0.1054647501},
+    {"source": "1EpzJgI3mJ", "cell": "Summary!B9", "value": 1.641704462},
+    {"source": "1EpzJgI3mJ", "cell": "Summary!B13", "value": 4.31227476},
+    {"cell": "Inputs!AB11", "value": 0.89331272},
+    {"source": "1UmQhCtO8P", "cell": "Uganda analysis (2026)!F31", "value": 0.8933646709}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

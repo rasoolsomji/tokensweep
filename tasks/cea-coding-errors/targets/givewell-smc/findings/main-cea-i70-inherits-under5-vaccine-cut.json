@@ -1,0 +1,89 @@
+{
+  "id": "main-cea-i70-inherits-under5-vaccine-cut",
+  "snapshot": "3157f3345b78",
+  "unit": "main-cea-r0060-r0097",
+  "category": "other",
+  "cells": [
+    "Main CEA!I70:AB70"
+  ],
+  "claim": "Main CEA!I70:AB70, the number of malaria deaths among people age 5 and older in the absence of SMC, is row 57 x row 69, and row 57 already contains the 'reduction in mortality rate due to vaccine rollout' (row 53), an adjustment that its cited source derives for under-5 mortality only; the 5-and-over baseline is therefore cut by 6% to 17% for a vaccine given to young children, and row 70 should start from the under-5 deaths before the vaccine adjustment (row 52), which nothing currently reads.",
+  "evidence": [
+    {
+      "cell": "Main CEA!C60",
+      "value": "Mortality reduction among people age 5 and older (untreated population)"
+    },
+    {
+      "cell": "Main CEA!I70",
+      "formula": "=I57*I69"
+    },
+    {
+      "cell": "Main CEA!I57",
+      "formula": "=I55*I56"
+    },
+    {
+      "cell": "Main CEA!I55",
+      "formula": "=I36*I54"
+    },
+    {
+      "cell": "Main CEA!I54",
+      "formula": "=I50*(1+$H51)*(1+I53)"
+    },
+    {
+      "cell": "Main CEA!E53",
+      "value": "Relative reduction in mortality rate due to vaccine rollout"
+    },
+    {
+      "cell": "Main CEA!I53",
+      "value": -0.14
+    },
+    {
+      "cell": "Main CEA!J53",
+      "value": -0.06
+    },
+    {
+      "cell": "Main CEA!P53",
+      "value": -0.17
+    },
+    {
+      "cell": "Main CEA!I52",
+      "formula": "=I50*(1+$H51)"
+    },
+    {
+      "cell": "Main CEA!E69",
+      "value": "Malaria mortalities among people age 5 and older per malaria mortality among 3-59-month-olds"
+    },
+    {
+      "cell": "Main CEA!I69",
+      "formula": "='Counterfactual malaria'!I35"
+    },
+    {
+      "cell": "Counterfactual malaria!I35",
+      "formula": "=I34/I18"
+    },
+    {
+      "cell": "Counterfactual malaria!I34",
+      "formula": "=I33-I8"
+    },
+    {
+      "cell": "Inputs!AE51",
+      "value": "GW's analysis of malaria mortality averted due to vaccine rollout"
+    }
+  ],
+  "expected": "Deaths at age 5 and over in the absence of SMC built from under-5 deaths before the vaccine adjustment: people treated (row 36) x the malaria-attributable mortality rate without the vaccine factor (row 52) x the share in the SMC season (row 56) x the 5-and-over ratio (row 69). The under-5 chain (rows 54, 55, 57, 58) keeps the vaccine adjustment.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!I70:AB70",
+      "formula": "=I36*I52*I56*I69"
+    }
+  ],
+  "explanation": "What the rows are. Rows 50-58 sit under 'Mortality reduction among people under age 5 (treated population)'. Row 53 pulls a per-location reduction 'due to vaccine rollout' (-6% to -17%) and row 54 applies it to the malaria-attributable mortality rate of 3-59-month-olds; rows 55 and 57 turn that into under-5 deaths among the children treated, per year and per SMC season. Rows 60-71 sit under 'Mortality reduction among people age 5 and older (untreated population)'. Row 69 is the number of malaria deaths at age 5 and over per malaria death among 3-59-month-olds, and row 70 multiplies it by row 57 to get deaths at age 5 and over. Why that is not what was meant. (1) The ratio in row 69 is measured on burden data with no vaccine effect in it: Counterfactual malaria!I35 =I34/I18, both terms built from the malaria death counts on the Inputs tab (rows 22-25 and 36), which are burden estimates with no vaccine adjustment. Multiplied by under-5 deaths before the vaccine adjustment it returns deaths at 5 and over; multiplied by under-5 deaths after the adjustment it returns 6% to 17% fewer, although nothing has been said about older people. (2) The adjustment is an under-5 quantity. Inputs!AE51 cites 'GW's analysis of malaria mortality averted due to vaccine rollout'; in the snapshot of that workbook (sources/13THU_t4rY) the calculation splits under-5 malaria deaths into age bands from 0-5 to 55-60 months, applies vaccine coverage and efficacy to the bands from 6 months up, and its result row 98 is labelled 'Relative reduction in under 5 malaria mortality due to vaccines over grant period', under the heading 'Mortality reduction among people under age 5 (treated population)'. The values entered in Inputs row 51 are that workbook's final row 127, 'Malaria-attributable mortality rate reduction among children targeted for malaria vaccines (relative to baseline)' (-0.1357, -0.0615 and -0.1697 in columns I, J and P, entered as -0.14, -0.06 and -0.17). It has no step for anyone aged 5 or over. (3) The model keeps the pre-vaccine rate as its own row: row 52 (=I50*(1+$H51)) is exactly the quantity row 70 needs, and no cell reads it; row 54 repeats its formula inline with the vaccine factor added. That is what the sheet would look like if the vaccine rows were inserted into the under-5 chain and the older-age block, which hangs off row 57, picked the adjustment up unnoticed. What I checked to rule out an innocent explanation. No note on Main CEA rows 50-71 or Inputs rows 51-58 mentions the vaccine adjustment applying beyond under-5s, and no note in the vaccine workbook mentions older ages. The other things row 70 inherits from row 57 do belong to all ages or are stated: the ITN adjustment inside row 50 is a burden correction for the whole population, the seasonal share (row 56) is about the calendar, and the indirect-deaths multiplier is named in row 70's own label ('malaria-attributable'). The vaccine factor is the only inherited term that is specific to the treated age group. All 20 columns hold the same pattern. Why confidence is not high: the authors may regard carrying every under-5 adjustment into the older-age figure as an accepted simplification, or may think vaccinating young children lowers transmission to older people too; neither is stated anywhere in the workbook or the cited analysis.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Main CEA!I70:AB70==I36*I52*I56*I69' --watch 'Main CEA!I193:AB193': every column rises, by 0.25% to 1.63%. I193 13.31086766 -> 13.39915709 (+0.66%); J193 16.35764776 -> 16.40220557 (+0.27%); P193 8.470949855 -> 8.608853639 (+1.63%, the largest); W193 16.51671098 -> 16.7387069 (+1.34%); U193 27.73213049 -> 28.08883858 (+1.29%); M193 11.28600674 -> 11.31449404 (+0.25%, the smallest). Deaths at 5 and over in the absence of SMC: J70 2829.436652 -> 3010.038992 (+6.38%, = 1/(1-0.06)); P70 +20.48% (= 1/(1-0.17)); J71 300.4495584 -> 319.6271897. Cost per life saved: P214 7591.246705 -> 7330.884817 (-3.43%), W214 3819.430257 -> 3714.396634 (-2.75%), J214 3468.981118 -> 3451.46806 (-0.50%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

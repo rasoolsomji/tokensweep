@@ -1,0 +1,66 @@
+{
+  "unit": "inputs-r0060-r0125",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "Every row of the unit, in order. Formula rows: (a) rows 61-62 (40 FILTER cells, I:AB): re-evaluated each one with a read-only script against 'GBD estimates'!B4:H1992; each location/age pair matches exactly one row, the range covers the whole population table (last data row 1992), the table is uniform in sex, year, measure and metric so the missing conditions do not matter, and all 40 stored values equal the matched value. (b) H77 =H76/ln(2): correct for the label, and the same formula as the cited moral-weights sheet. Entered values: read every entered cell in rows 65-69, 74-76, 82, 88-97, 100-109, 114-116, 119-121, 124-125 against its note, its neighbours across columns and the rest of the workbook, and listed every non-dash cell in the rows from the cells file to make sure nothing sits outside the columns the view shows. Checked that each row has its value in H or in I:AB as the readers expect (rows 107, 109, 114-116 per location, the rest in H). Readers: with a script, found every formula in the workbook that references Inputs rows 60-125 (Main CEA rows 78-79, 86-93, 102, 106, 110, 122-123, 135, 152-161, 167-177; LeverageFunging rows 30-32, 36-37, 39, 56-57) and confirmed for each that the row label equals the Inputs row label and the column letter is the same; then read the formulas that consume those rows (Main CEA 80, 87-97, 103, 107, 111, 127-129, 136, 163, 179, 190-193, 204; LeverageFunging 33, 38, 63-99, 104-116) far enough to see that H-only inputs are read with $H and per-location inputs per column. Used trace.py to find what reads Inputs!H76, H119:H121 and LeverageFunging!H36, H37, H39. Against cited sources (the sources/ folder appeared part-way through the run): H65 = 0.006454265501 in the income-effect sheet (D43, the SMC figure); H67 = 4% and H74, H75 = 116.2526158, 73.19140463 in the moral-weights sheet; H82 = 0.003354557974 in the GiveDirectly CEA; H100-H106 and H108 equal the weighted values in the supplemental-adjustments sheet's SMC tab (0.09, 0.09, 0.05, 0.2, -0.006, -0.035, -0.04, 0.032) and the split into rows that do and do not affect cost per life saved matches that sheet's column N; I115, Q115:Y115 and AA115 equal the leverage/funging sheet's row 22 (Burkina Faso 50%, PMI states 20%, other Nigerian states 10%, Togo 65%, with the nine states assigned to the right group per that sheet's notes); H124 = 0.00505715056 and H125 = 0.015433 in the two counterfactual-value sheets; H69 = 2 against 1.974769107 suggested by the household-multiplier sheet, which the note describes as 'close to 2'. All agree apart from rounding.",
+  "not_checked": "Values with no figure in a note and no snapshot source to compare with: H66 beyond its note (see finding), H68, H88:H97, I109, K109 (its linked sheet is a burden analysis and does not contain the -20%), AA109, K115:P115, Z115, AB115, and J115 (the linked sheet gives 45% for Chad; the note on J115 explains a later revision to 10%). I did not audit the cells that read this unit beyond confirming they read the right rows; Main CEA rows 87-92 (the present-value chain) and LeverageFunging rows 63-116 belong to other units. FILTER results cannot be recomputed by recalc.py; I checked them by script instead.",
+  "findings": [
+    "inputs-h119-proportions-wired-to-nothing",
+    "inputs-h66-gap-uses-stale-share"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!P115",
+      "suspicion": "The note says the Global Fund would have supported 'about 40%' of the Nampula program, but the Scenario 2 probability entered is 35%.",
+      "why_dismissed": "The note also says the Global Fund would 'likely' have moved its funding; a probability of roughly 0.875 times 40% coverage gives 35%, and the model is linear in this probability, so folding the two into one number is a reasonable reading. Cannot show it is unintended. (It does illustrate why the unused Scenario 2 proportion input in H120 matters; see the finding.)"
+    },
+    {
+      "cells": "Inputs!Z107, Inputs!K107",
+      "suspicion": "South Sudan and Cote d'Ivoire get the Sahel drug-resistance adjustment (-4%) although notes elsewhere (Z49, K53) say both are outside the Sahel, and the note on L107 gives -20% for 'outside the Sahel'.",
+      "why_dismissed": "The -20% columns (L:P, AB) are exactly the three countries the note on E49 names as the outside-Sahel group for resistance purposes (DRC, Mozambique, Uganda), and row 49 treats Z and K the same way with a note for Z. A consistent, deliberate grouping; a judgement, not a slip."
+    },
+    {
+      "cells": "Inputs!C60",
+      "suspicion": "Section heading says 'Malaria prevalence reduction among people under age 15' while the matching Main CEA section (C73) says 'Malaria incidence reduction' and the rows under it hold populations.",
+      "why_dismissed": "A heading left over from an earlier version; no reader would mistake what the two population rows are. Untidy only."
+    },
+    {
+      "cells": "Inputs!I61:AB62",
+      "suspicion": "The FILTER has no condition on sex, year or measure, and one GBD location cell is garbled ('GBD estimates'!B315 reads 'CÃ´te d'Ivoire'), so a lookup could return several rows or none.",
+      "why_dismissed": "Column B:H is a single table of 1,989 rows, all 'both' / 2021 / Population / Number, so location and age identify one row. The garbled cell is the 'All ages' row for Cote d'Ivoire, which no formula looks up; the '<5 years' and '5-14 years' rows (280, 300) are spelled correctly and K61, K62 match them."
+    },
+    {
+      "cells": "Inputs!L61:O62, Inputs!Q61:Y62",
+      "suspicion": "Subnational columns (DRC provinces, Nigerian states) carry national populations.",
+      "why_dismissed": "The label says 'National population', and the only use is the ratio row 79 / row 78 in Main CEA row 80 (5-14-year-olds per under-5). Using the national age structure for that ratio is a modelling choice."
+    },
+    {
+      "cells": "Inputs!H76",
+      "suspicion": "Read by nothing outside the tab.",
+      "why_dismissed": "It is read by H77 (=H76/ln(2)), which Main CEA row 110 reads. Intended."
+    },
+    {
+      "cells": "Inputs!H104, Inputs!H105, Inputs!H108",
+      "suspicion": "Displayed as -1%, -4% and 3% because of the 0% number format, while holding -0.6%, -3.5% and 3.2%.",
+      "why_dismissed": "Formatting; the stored values match the cited sheet."
+    },
+    {
+      "cells": "Main CEA!K152:K161, Main CEA!K163",
+      "suspicion": "The cells that copy Inputs rows 88-97 are missing in column K (mechanical lead, section 6), so K198, K203 and LeverageFunging!K45, K51 read an empty cell.",
+      "why_dismissed": "Inputs!K88:K97 hold '-' like every other location column, and every formula reads the grantee-level adjustment from $H163, never from the location columns. No effect; a missing placeholder."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "LeverageFunging!I63:AB63, LeverageFunging!I73:AB73, LeverageFunging!I93:AB93",
+      "note": "Filed as inputs-h119-proportions-wired-to-nothing from the Inputs side: these three rows are where the unused proportions in H36, H37 and H39 would have to be wired in. Whoever audits LeverageFunging rows 60-116 should review that finding against the formulas there."
+    },
+    {
+      "cells": "GBD estimates!A1, GBD estimates!B1876:B1914",
+      "note": "The note on A1 says 'United Republic of Tanzania' was shortened to 'Tanzania', but column B still holds the long name. No location column is Tanzania, so nothing depends on it; recorded only in case a Tanzania column is ever added with the short name in row 2."
+    }
+  ],
+  "feedback": "1. unit.py shows only other agents' handoffs. A lead about this unit's cells that another agent had recorded under leads_dismissed, with the words 'Flagged for whoever audits inputs-r0060-r0125', never reached me; I found it by accident after reaching the same point myself. Either show dismissed leads whose cells fall in the unit, or tell agents that anything meant for another unit must go in handoffs. 2. An input whose only reader is a plain copy that nothing reads (Inputs!H119:H121 -> LeverageFunging!H36, H37, H39) is listed in mechanical.md only against the copy's tab, so unit.py reported 'Mechanical leads: None' for the unit that owns the inputs. Dead ends should be followed back through plain copies. 3. TASK.md pulls two ways on unused inputs: 'Slips that change nothing today' says to file an input wired to nothing when sure of the slip, while confidence is defined as the chance the authors would agree the sheet does not do what they meant. Another agent dismissed at '35%' the same thing I filed at 'medium'. Say which governs. 4. The line between 'disagreement with a parameter value' (excluded) and a value that contradicts the derivation in its own note (stale-value / transcription-error) needs an example; my H66 finding sits on it. 5. pick.py --review handed me a finding that was an empty stub another agent had just created with new.py (all fields blank). It should skip findings that do not validate. It can also return your own finding; an option to exclude ids would avoid re-rolling. 6. recalc.py prints 'the watched cells depend on N formula(s) that use unsupported functions ... may understate the change' on every run, including when none of the cells being set feeds an unsupported formula. It should say so only when a changed cell is upstream of one; as it is, every impact statement needs a sentence explaining the warning away. 7. trace.py --brief does not show what reads a cell, which is the one thing needed for the 'look at what reads the row' step; the full trace is long for a row of 20 cells. For a header-row reference it prints a wrong row label (Inputs!L2 = 'DRC' is shown with row: \"Cote d'Ivoire\"), and for ranges in the pasted-data tab it prints empty first/last row labels and the tab name in capitals. 8. mechanical.md, the tools folder and a new sources/ folder changed while I was working (mechanical.md went from about 600 lines to 300 and gained sections 7, 7b and 8; lookup.py and sources/README.md appeared). TASK.md mentions neither sources/ nor lookup.py (I was told of them by message later). The sources were the most useful thing for step 5 (checking entered values): TASK.md should point to them, and say that a source may be a later version than the one the value was taken from (the leverage sheet gives 45% for Chad where the workbook, with a note, has 10%). 9. The first version of mechanical.md I read was mostly a 380-line list of empty GBD cells; the regenerated one is far better."
+  ,
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

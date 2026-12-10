@@ -1,0 +1,85 @@
+# Notes: Results cycles per child (2019-
+
+- **A1**: Source: Malaria Consortium, End-of-round questionnaire, 2019
+- **A10**: Note that these figures exclude SMC cycles received per child in Mangodara health district. See tab "Source: 2019 SMC cycles received per child."
+- **D10**: (6.5%–8.1%)
+- **E10**: (0.3%–0.8%)
+- **F10**: (1.6%–2.5%)
+- **G10**: (5.9%–7.4%)
+- **H10**: (82.3%–84.7%)
+- **L10** [also L11 L12]: https://docs.google.com/spreadsheets/d/16VCq4IRtIL-TlwkA6LXVHatZagyJNQkKWDbq_1oKzUo/edit#gid=216021353
+- **D11**: (1.1%–2.0%)
+- **E11**: (18.5%–21.5%)
+- **F11**: (9.7%–12.1%)
+- **G11**: (19.0%–22.1%)
+- **H11**: (45.3%–49.1%)
+- **D12**: (10.0%–21.1%)
+- **E12**: (17.4%–28.5%)
+- **F12**: (7.2%–19.4%)
+- **G12**: (10.6%–17.8%)
+- **H12**: (24.6%–51.1%)
+- **A14** [also A28]: Sources: Malaria Consortium, 2020 SMC coverage report, Burkina Faso, Chad, Nigeria, Togo, pg. 40-41, tables 21-22 Malaria Consortium, Nigeria EoR Questionnaire, 2020
+- **L21**: https://docs.google.com/spreadsheets/d/1QJDh8UEM99h52c75U4DVarLAkStbZJnK_CIbzdaaVAE/edit#gid=347793029
+- **D23**: (0.0–0.4)
+- **E23**: (0.8–3.1)
+- **F23**: (1.3–3.1)
+- **G23**: (3.2–5.8)
+- **H23**: (89.3–94.1)
+- **D24**: (0.6–3.6)
+- **E24**: (0.5–2.0)
+- **F24**: (2.7–6.7)
+- **G24**: (8.0–15.8)
+- **H24**: (74.9–87.3)
+- **D25**: (5.4–6.6)
+- **E25**: (4.7–5.8)
+- **F25**: (12.5–14.2)
+- **G25**: (14.4–16.2)
+- **H25**: (59.0–61.4)
+- **D26**: (1.4–4.9)
+- **E26**: (2.2–9.5)
+- **F26**: (8.6–15.8)
+- **G26**: (12.5–21.1)
+- **H26**: (56.8–71.7)
+- **A29**: Source: Malaria Consortium, End-of-round questionnaire, 2020 2021 questionnaires were based on the 2020 questionnaires: "Survey forms were based on those used in 2020 in all cases." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 13
+- **B31**: Malaria Consortium, End-of-round questionnaire, 2020, pg. 5.
+- **B32** [also J34 C36 C37 C38 C39 C40 C41 C42]: Note: there are different sample sizes listed for different tables that reference the post-round reports. That is because different tables employ slightly different denominators. The sample sizes below are from Table 25. "The denominator in Table 14 is all eligible children present in the household at the time of cycle 4 whose caregivers responded to the question on coverage. For Table 17, it was the number of children who were present in the household during all cycles of the 2021 round, and whose caregivers gave information on coverage for all the cycles." Malaria Consortium, Response to GiveWell Questions, August 9, 2022 (unpublished) Table 25 sample sizes match those of Table 17 (where they report on the same countries), which leads us to believe that Table 25's denominator is also "the number of children who were present in the household during all cycles of the 2021 round, and whose caregivers gave information on coverage for all the cycles."
+- **L34**: Listed here are what we consider to be the highest risks of bias in the post-round survey conducted for each respective country. Our full analysis of risk of bias for each country is available on the individual post-round "Methods" tabs.
+- **M34** [also J46]: https://docs.google.com/spreadsheets/d/1Uy0eDoA0DNSyAk8VtCnJGsR_I4OM4okWwZVF8fwToiQ/edit#gid=201987454&range=A26:J26
+- **A36**: This row pulls from post-round survey results from one commune in Burkina Faso, since the nationally representative survey was cancelled. These should therefore not be viewed as nationally representative results and do not include the areas in Burkina Faso in which five cycles of SMC were delivered. "...in Burkina Faso, however, the survey was not nationally representative as it was conducted in the commune of Ipelcé in the region of Centre-Sud only. These surveys assessed coverage of Malaria Consortium’s SMC program in terms of proportions of households with eligible children visited by a community distributor, eligible children who received SMC per cycle, and eligible children who received SPAQ in all four cycles." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 6
+- **D36**: CI: 0.0-1.6
+- **E36**: CI: 0.3-2.0
+- **F36**: CI: 1.3-4.0
+- **G36**: CI: 1.7-5.0
+- **H36**: CI: 91.3-95.6
+- **M36**: This is a rough estimate based on the fact that the survey was only in one district, Sapone, and SMC was delivered in 859 districts for cycles 2-4. However, the real percentage is likely smaller, because the survey was only representative of one commune within that district. "In cycle 1, SAs were selected only from among the 296 health facilities in areas with the additional cycle of SMC delivery (namely the Cascades and Hauts Bassins regions—except Dandé district—and Pô district in the Centre-Sud region). In subsequent cycles, health facilities were selected from a list of 859. For this reason, coverage estimates from the cycle 1 EoC survey were not comparable with those from other cycles. "
+- **A37**: Barh El Gazal, Batha, Chari Baguirmi, Hadjer Lamis, Mayo Kebbi Est and N'Djamena provinces. "We conducted a quantitative study covering 26 health districts (DS) in six (6) provinces (Barh El Gazal, Batha, Chari Baguirmi, Hadjer Lamis, Mayo Kebbi Est and N'Djamena) where Malaria Consortium is supporting the implementation of SMC from July to October 2021." Malaria Consortium, Chad EoR report, 2021, Pg. 8. (translation)
+- **D37**: CI: 2.9-4.2
+- **E37**: CI: 1.8-2.9
+- **F37** [also D39]: CI: 3.8-5.3
+- **G37**: CI: 5.5-7.2
+- **H37**: CI: 82.2-84.8
+- **A38**: Malema and Mecubúri districts, Nampula region "Between November 2020 and February 2021, we delivered SMC to a target population of around 72,000 children under five in the districts of Malema and Mecubúri. As part of the sixth objective of the project, we conducted an end-of-round (EoR) coverage survey in these two districts between 15th and 29th March 2021 after the final cycle of the annual SMC round." Malaria Consortium, Mozambique end of round survey report, 2021, Pg. 4.
+- **D38**: CI: 2.9-8.1
+- **H38**: CI: 69.7-82.9
+- **A39** [also A40]: “In each state, six LGAs were randomly selected (two from each senatorial district).” Nigeria end of round survey report, 2021, Pg. 34
+- **E39**: CI: 1.2-2.0
+- **F39**: CI: 10.1–12.0
+- **G39**: CI: 7.3–9.0
+- **H39**: CI: 9.8-11.7
+- **I39**: CI: 64.3-67.3
+- **D40**: CI: 1.1–1.6
+- **E40**: CI: 2.0–2.8
+- **F40**: CI: 11.2-12.7
+- **G40**: CI: 6.0-7.2
+- **H40**: CI: 76.8–78.8
+- **A41**: "Togo. The sampling strategy employed was the same as in 2020. In brief, a simple random sample of clusters (comprising both villages and urban districts, referred to as ‘localities’) was performed in the three northern most regions of the country where SMC was delivered in 2021 (Centrale, Kara, and Savanes). A randomizer was designed by Malaria Consortium, and data on localities and their populations (provided by the country’s National Malaria Control Program) were entered into the randomizer, which selected 201 new localities for 2021 with probability proportional to their population size (Table 7). A total of 10 compounds was randomly sampled in each locality." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda, Pg. 27
+- **D41**: CI: 1.6-2.8
+- **E41**: CI: 2.6-4.1
+- **F41**: CI: 6.6-8.9
+- **G41**: CI: 15.2-18.4
+- **H41**: CI: 68.2-72.2
+- **A42**: Kotido and Moroto districts, Karamoja region, 5 cycles "In some regions of Burkina Faso, inthe Nigerian states of Kogi, Nasarawa, and Plateau, and in the Karamoja region of Uganda, five cycles of SMC were delivered during 2020." Malaria Consortium, 2021 coverage survey report, Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 6
+- **D42**: CI: 1.6-3.3
+- **I42**: CI: 79.9-84.3
+- **C47**: "...in Burkina Faso, however, the survey was not nationally representative as it was conducted in the commune of Ipelcé in the region of Centre-Sud only. These surveys assessed coverage of Malaria Consortium’s SMC program in terms of proportions of households with eligible children visited by a community distributor, eligible children who received SMC per cycle, and eligible children who received SPAQ in all four cycles." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 6
+- **J47**: The amount of spending for which we haven't seen results is less than 20%, because 20% is the total spending on Burkina Faso. We do have results for the Ipelcé commune (see row 41). We don't know what percentage of spending was allocated to SMC campaigns in Ipelcé specifically, but we estimate it by .

@@ -1,0 +1,36 @@
+{
+  "finding": "main-cea-i66-reads-mortality-not-incidence",
+  "verdict": "confirmed",
+  "reasoning": "Found independently while auditing unit main-cea-r0060-r0097 (the unit that contains row 66), before reading this finding. Row 66 is labelled a reduction in incidence and is the product of H65 (a share built from two incidence reductions, H62/H61, then adjusted by H64) and row 49. Row 49 is the under-5 reduction in mortality (=I47*$H48); the under-5 reduction in incidence is row 47. The section then repeats the under-5 pattern: row 67 feeds the mortality-to-incidence ratio again (=H48) and row 68 (=I66*$H67) converts row 66 to mortality. With row 66 reading row 49, row 68 is row 47 x H48 x H65 x H48, and row 77 (=I66*I56*I75, incidence at ages 5 to 14) carries a mortality ratio, whereas its under-5 twin row 76 (=I47*I56*I74) reads row 47. Innocent explanations I looked for and did not find: all 20 columns of row 66 hold the same pattern (so it is a design-level slip, not a one-cell one); there is no note on rows 60-71 of Main CEA or on Inputs rows 55-58 that mentions the ratio; and there is no reading of the labels under which both row 66 (incidence) and row 68 (mortality, after multiplying by the ratio) are right unless the ratio is 1. If the authors had meant row 66 to be a mortality figure, row 67 and the multiplication in row 68 would be redundant and row 77 would still be wrong. The proposed fix (=I47*$H65) is the right one. One correction to the record: impact.size is given as 'none', but by TASK.md's definitions this is 'latent' (no output changes today; outputs are wrong if H48 moves off 1), which is also what the finding's own basis text says. Category wrong-reference is fine; it could equally be called double-count.",
+  "impact_check": "My own runs. recalc.py --set 'Main CEA!I66:AB66==I47*$H65' --watch 'Main CEA!I193:AB193': all 20 outputs unchanged (+0.00%). With --set 'Inputs!H50=0.8' and the published formulas: I66 0.1061870596 -> 0.08494964766 (-20.00%), I68 0.1061870596 -> 0.06795971812 (-36.00%), I77 0.0224323349 -> 0.01794586792 (-20.00%), I193 13.31086766 -> 11.49244548, W193 16.51671098 -> 13.92482646, AB193 6.664536426 -> 5.996397918. With Inputs!H50=0.8 and the fix: I66 unchanged, I68 -> 0.08494964766 (-20.00%), I77 unchanged, I193 -> 11.62053832, W193 -> 14.29222711, AB193 -> 6.044893521. So in that scenario the published formulas understate the headline by 1.1% (I), 2.6% (W) and 0.8% (AB), matching the finding's figures.",
+  "evidence": [
+    {
+      "cell": "Main CEA!I66",
+      "formula": "=I49*$H65"
+    },
+    {
+      "cell": "Main CEA!I49",
+      "formula": "=I47*$H48"
+    },
+    {
+      "cell": "Main CEA!H63",
+      "formula": "=H62/H61"
+    },
+    {
+      "cell": "Main CEA!I68",
+      "formula": "=I66*$H67"
+    },
+    {
+      "cell": "Main CEA!I76",
+      "formula": "=I47*I56*I74"
+    },
+    {
+      "cell": "Main CEA!I77",
+      "formula": "=I66*I56*I75"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "leveragefunging-c81-scenario-3-misdescribed",
+  "snapshot": "3157f3345b78",
+  "unit": "leveragefunging-r0071-r0116",
+  "category": "label-mismatch",
+  "cells": [
+    "LeverageFunging!C81",
+    "Inputs!E116",
+    "LeverageFunging!I83:AB83"
+  ],
+  "claim": "The Scenario 3 block header (LeverageFunging!C81, \"The government would spend the same amount and the program would be smaller\") and the note on the Scenario 3 probability input (Inputs!E116, government costs \"are neither leveraged nor funged\") describe a scenario in which government spending does not change, but the block's formulas do the opposite: I83:AB83 (=I21*(1-I38)) removes government spending from the program as it shrinks (all of it in 14 of 20 columns) and row 105 counts that as leverage; the header and note are stale wording and should describe the scenario that is calculated.",
+  "evidence": [
+    {"cell": "LeverageFunging!C81", "value": "Scenario 3: The government would spend the same amount and the program would be smaller"},
+    {"cell": "Inputs!E116", "value": "Scenario 3: Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"},
+    {"cell": "LeverageFunging!E32", "value": "Scenario 3: Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"},
+    {"cell": "LeverageFunging!I83", "formula": "=I21*(1-I38)"},
+    {"cell": "LeverageFunging!I38", "formula": "=I20/I24"},
+    {"cell": "LeverageFunging!I38", "value": 0},
+    {"cell": "LeverageFunging!L38", "value": 0.4669852225},
+    {"cell": "LeverageFunging!I83", "value": 0.00117963232},
+    {"cell": "LeverageFunging!I93", "value": 0.00117963232},
+    {"cell": "LeverageFunging!I21", "value": 0.00117963232},
+    {"cell": "Main CEA!I25", "formula": "=I21"},
+    {"cell": "LeverageFunging!I105", "formula": "=SUM(I89,I99)"},
+    {"cell": "LeverageFunging!I88", "value": 0}
+  ],
+  "expected": "C81 should name the scenario the way rows 32 and 38 do and the way rows 83 to 89 calculate it: other upstream funders keep spending the same, the program shrinks to their share, and government (downstream) spending shrinks with it and counts as leveraged. The note on Inputs!E116 should say the same instead of saying that government costs are neither leveraged nor funged. GiveWell's ITN workbook, which the SMC workbook cites and which has the identical formulas, already carries the corrected wording in both places.",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!C81", "value": "Scenario 3: Other actors' upstream costs would stay the same and the program would be smaller"}
+  ],
+  "explanation": "Three texts describe Scenario 3. (1) The row labels on Inputs!E116 and LeverageFunging!E32 and E38: 'Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)'. (2) The block header LeverageFunging!C81: 'The government would spend the same amount and the program would be smaller'. (3) The note on Inputs!E116, where a user sets the Scenario 3 probability: 'The government would continue funding the program at the same level as it currently does. Government financial costs are neither leveraged nor \"funged\".' In this workbook government spending is entirely downstream (Main CEA!I25, 'Total spending causally downstream of donations to grantee', is =I21, government spending; upstream is =SUM(I19:I20), grantee plus other philanthropic actors). The calculation follows text (1): row 38 sets the surviving share of the program to other-philanthropic over upstream spending (=I20/I24), row 83 'Amount of spending domestic governments would shift away from the grantee program' is =I21*(1-I38), row 84 values it at the government's counterfactual rate ($H56), rows 86-89 turn it into an expected loss and row 105 '(leverage)' adds it (=SUM(I89,I99)). That is government spending on the program changing and being leveraged, which text (3) says does not happen and the natural reading of text (2) also denies. The gap is not marginal: I38 is 0 in 14 of the 20 columns (every column with no other philanthropic funder), so there the program is not 'smaller', it disappears, the whole of government spending is treated as leveraged (I83 = I21 = I93) and Scenario 3 is numerically identical to Scenario 4. Which side is stale is settled by the sister workbook the SMC model cites in the note on Inputs!S33, GiveWell's ITN CEA (sources/1VEtie59Tg), built on the same template: its LeverageFunging!I83 is the same formula =I21*(1-I38), but its header LeverageFunging!C81 reads 'Scenario 3: Other upstream costs would stay the same and the program would be smaller' and the note on its Scenario 3 input (Inputs!E197) reads 'Other upstream actors would continue funding the program at the same level they currently do. In-kind government costs are partially leveraged because the program gets smaller in the absence of spending from AMF and other philanthropic actors.' So the authors' current description of this calculation says government costs are leveraged; the SMC workbook kept the older header and an older note that says the reverse. Innocent readings tried: C81 alone can be stretched to mean 'the government would not step in with extra money', but the E116 note cannot be reconciled with row 83 unless I38 = 1, which holds in no column; no note on LeverageFunging rows 81-89, the A59 note or the Key explains the difference.",
+  "impact": {
+    "size": "none",
+    "basis": "The formulas are the intended ones (see the sister workbook), so the correction is to wording only and no output can change. Scenario 3 also has probability 0 in all 20 columns (LeverageFunging row 88), so it contributes nothing today. What the stale note costs is a wrong expectation: someone entering a Scenario 3 probability on the strength of the note would expect that weight to carry no leverage penalty. recalc.py --set 'Inputs!I116:AB116=0.2' (the weight comes off Scenario 4 through row 33) with the formulas as published: Main CEA!I193:AB193 unchanged in the 14 columns where I38 = 0 (I193 13.31086766 -> 13.31086766) and almost unchanged in the other six (L193 10.28276323 -> 10.29936323, +0.16%; AA193 8.013238575 -> 8.02983857, +0.21%). What the note would lead them to expect (same input with I83:AB83 set to 0): I193 13.31086766 -> 13.34643422 (+0.27%), Z193 5.230381871 -> 5.258752228 (+0.54%), AB193 6.664536426 -> 6.700544863 (+0.54%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

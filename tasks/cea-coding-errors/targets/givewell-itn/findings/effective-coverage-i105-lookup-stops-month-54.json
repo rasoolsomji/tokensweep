@@ -1,0 +1,44 @@
+{
+  "id": "effective-coverage-i105-lookup-stops-month-54",
+  "snapshot": "fbb9439edfb6",
+  "unit": "net-decay-model-r0001-r0057",
+  "category": "range-error",
+  "cells": ["Effective coverage!I105:P107"],
+  "claim": "The lookups in Effective coverage!I105:P107 search only rows 17 to 71 of the Net decay model table (months 0 to 54), although the table runs to row 89 (month 72) and the sibling lookups in rows 124 to 126 search rows 17 to 89; for any distribution interval above 54 months they silently return the month-54 average instead of the average for the interval entered.",
+  "evidence": [
+    {"cell": "Effective coverage!I106", "formula": "=IF(I93<>\"-\",INDEX('Net decay model'!$I$17:$I$71,MATCH(I93,'Net decay model'!$G$17:$G$71)),\"-\")"},
+    {"cell": "Effective coverage!J106", "formula": "=IF(J93<>\"-\",INDEX('Net decay model'!$D$17:$D$71,MATCH(J93,'Net decay model'!$B$17:$B$71)),\"-\")"},
+    {"cell": "Effective coverage!N106", "formula": "=IF(N93<>\"-\",INDEX('Net decay model'!$I$17:$I$71,MATCH(N93,'Net decay model'!$G$17:$G$71)),\"-\")"},
+    {"cell": "Effective coverage!N125", "formula": "=IFERROR(INDEX('Net decay model'!$J$17:$J$89,MATCH(N120,'Net decay model'!$G$17:$G$89,0)),\"-\")"},
+    {"cell": "Net decay model!G71", "value": 54},
+    {"cell": "Net decay model!G89", "value": 72},
+    {"cell": "Net decay model!I71", "formula": "=AVERAGE(H$17:H71)", "value": 0.5261087521},
+    {"cell": "Net decay model!I72", "formula": "=AVERAGE(H$17:H72)", "value": 0.5177330876},
+    {"cell": "Net decay model!I77", "formula": "=AVERAGE(H$17:H77)", "value": 0.4789266286},
+    {"cell": "Net decay model!D71", "value": 0.413158896},
+    {"cell": "Net decay model!D77", "value": 0.3725203161},
+    {"cell": "Inputs!N74", "value": 45}
+  ],
+  "expected": "The INDEX and MATCH ranges in rows 105 to 107 should cover the whole monthly table, rows 17 to 89 (months 0 to 72), as the lookups into the same table in rows 124 to 126 already do: $I$17:$I$89 with $G$17:$G$89 for the other-country columns, and $D$17:$D$89 with $B$17:$B$89 for DRC.",
+  "proposed_fix": [
+    {"cell": "Effective coverage!I105", "formula": "=IF(I93<>\"-\",INDEX('Net decay model'!$I$17:$I$89,MATCH($H92,'Net decay model'!$G$17:$G$89)),\"-\")"},
+    {"cell": "Effective coverage!J105", "formula": "=IF(J93<>\"-\",INDEX('Net decay model'!$D$17:$D$89,MATCH($H92,'Net decay model'!$B$17:$B$89)),\"-\")"},
+    {"cell": "Effective coverage!K105:P105", "formula": "=IF(K93<>\"-\",INDEX('Net decay model'!$I$17:$I$89,MATCH($H92,'Net decay model'!$G$17:$G$89)),\"-\")"},
+    {"cell": "Effective coverage!I106", "formula": "=IF(I93<>\"-\",INDEX('Net decay model'!$I$17:$I$89,MATCH(I93,'Net decay model'!$G$17:$G$89)),\"-\")"},
+    {"cell": "Effective coverage!J106", "formula": "=IF(J93<>\"-\",INDEX('Net decay model'!$D$17:$D$89,MATCH(J93,'Net decay model'!$B$17:$B$89)),\"-\")"},
+    {"cell": "Effective coverage!K106:P106", "formula": "=IF(K93<>\"-\",INDEX('Net decay model'!$I$17:$I$89,MATCH(K93,'Net decay model'!$G$17:$G$89)),\"-\")"},
+    {"cell": "Effective coverage!I107", "formula": "=IF(I94<>\"-\",INDEX('Net decay model'!$I$17:$I$89,MATCH(I94,'Net decay model'!$G$17:$G$89)),\"-\")"},
+    {"cell": "Effective coverage!J107", "formula": "=IF(J94<>\"-\",INDEX('Net decay model'!$D$17:$D$89,MATCH(J94,'Net decay model'!$B$17:$B$89)),\"-\")"},
+    {"cell": "Effective coverage!K107:P107", "formula": "=IF(K94<>\"-\",INDEX('Net decay model'!$I$17:$I$89,MATCH(K94,'Net decay model'!$G$17:$G$89)),\"-\")"}
+  ],
+  "explanation": "Found while following what reads the Net decay model tab (unit net-decay-model-r0001-r0057); the cells are in Effective coverage. Rows 105 to 107 are labelled as the average coverage years per net per year over a distribution interval of a given number of months (36 standard, the no-grant interval from row 93, the with-grant interval from row 94). They get it by looking the interval up in the month column of the Net decay model table (G for other countries, B for DRC) and returning the cumulative average from column I or D. The month column runs 0 to 72 in rows 17 to 89 (I checked every value), and the cumulative-average columns D and I are filled with the same formula all the way to row 89. But all 24 lookups in rows 105 to 107 stop at row 71, which is month 54. MATCH is used here without a third argument, so it is an approximate match: an interval longer than 54 months does not raise an error, it returns the last row of the range, i.e. the average over months 0 to 54. The averages keep falling after row 71 (I71 = 0.526, I72 = 0.518, I77 = 0.479, I89 = 0.402; DRC D71 = 0.413, D77 = 0.373), so the returned figure is too high for any longer interval. The lookups into the very same table further down the tab (rows 124 to 126, coverage years remaining at the end of the interval) use rows 17 to 89 and would correctly pick up month 60, so for such an input the two halves of the same adjustment would describe different intervals. What I checked to rule out an innocent reason: there is no note on rows 105 to 107 or on Inputs rows 73 to 75 capping the interval at 54 months; row 71 is the month at which the DRC curve first reaches zero (C71 = 0), but that does not justify stopping there, because the cumulative average in D still changes after that point and the other-countries curve is non-zero until month 72 (H72 = 0.057); nothing in the labels restricts the interval. The most likely history is that the monthly table was extended to 72 months when the residual-nets section (rows 116 to 140) was added and the older lookups were not widened. Today's inputs are 36, 42, 45, 33, 36 and 35 months, all inside the truncated range, so no current number is affected.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: applying the proposed fix to all of I105:P107 with recalc.py leaves Effective coverage!I105:P107 and Main CEA!I203:P203 unchanged (0 cells differ). It bites when a no-grant interval above 54 months is entered in Inputs row 74 (currently 42, 45, 45; these are GiveWell's rough guesses of campaign spacing, so a value of 55 or more would need campaigns to slip a further 10+ months; possible but not close). recalc.py with Inputs!J74, M74 and N74 set to 60: as the workbook stands, Effective coverage!J106 0.5195 -> 0.4132, M106 and N106 0.6078 -> 0.5261, and Main CEA!J203 14.629 -> 14.512, M203 13.250 -> 12.317, N203 7.163 -> 6.771. With the fix, J106 -> 0.3725, M106 and N106 -> 0.4789, and Main CEA!J203 -> 17.249, M203 -> 15.444, N203 -> 8.364. So at 60 months the truncated range understates cost-effectiveness in those three columns by roughly 16 to 20%. Just past the boundary, Inputs!N74 = 55 gives Main CEA!N203 = 7.703 as is and 8.029 with the fix. This workbook is marked on its Key tab as superseded by a newer published version, which is not in this repository; I could not check whether the truncated range survives there."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

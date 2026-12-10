@@ -1,0 +1,56 @@
+{
+  "finding": "inputs-z30-south-sudan-contradicts-note",
+  "verdict": "confirmed",
+  "reasoning": "Re-derived from the snapshot before reading the finding's explanation, then checked against the cited source workbooks in sources/. The contradiction is real. The note on Inputs!Z33 says the Northern Bahr El Ghazal subnational burden estimates were set aside 'in favor of national-level data from IHME'. The workbook's own national IHME figures for South Sudan are 351.3933147 (GBD estimates!AD49), 70024.86165 (AO139) and 29369.73005 (AO140); column Z holds 280, 46489 and 19498. In every typed column the two incidence cells are the national pair times one common factor and the mortality rate carries a different factor; South Sudan has that signature (0.66389 and 0.66388 for incidence, 0.797 for the rate), while Togo (AA), the one column that does use national figures, pulls them unscaled by FILTER. The death counts in Z22 and Z36 imply only 35,357 children under 5 (Counterfactual malaria!Z23). The sources show exactly where the typed values come from, which the finding could not see. They are the 'Northern Bahr El Ghazal' column of the South Sudan tab of the burden analysis that column AE of the Inputs burden rows cites (sources/1kQkG42-Kr): G8 135.106 (Z36), G14 99.46 (Z22), G18 46489.06 (Z39), G19 19498.38 (Z40), and G52 279.585 (Z30), the 'Adjusted under-5 malaria mortality rate' =$C$47*(1+G50*(1+G51)). So nothing was mistyped: column Z is filled from the same pipeline as the other columns. That analysis does not ignore the subnational data. For mortality it starts from a national rate of 335.1 (a 50/50 blend of IGME and GBD, C47), applies the subnational difference of -55% and regresses it 70% towards national (G51 = -0.7, with a note that says of South Sudan 'we do not regress fully to the national mean'). For incidence it uses the MAP-based subnational figure with no regression at all. The workbook the Z33 note links to (sources/1Eet9pIrYp, South Sudan tab) has the same subnational incidence figures (C15 46489.06, C16 19498.38) and a subnational mortality rate of 160, and its population check (C24 = -62%) is the note's point (b). What this changes. (1) Z30 = 280 is a deliberate product of the cited analysis, not the rejected 160 and not a slip; for that cell the note is the stale side, and the proposed FILTER to the national GBD rate (351.39) is not what either the note's method or the cited analysis would produce today (the analysis's own national figure is 335.1). (2) Z39:Z40 are precisely the subnational incidence estimates that the note says were ignored, and the note's reasons (MAP smoothing biasing this state downward) apply to them in full; here the workbook and sources cannot settle whether the note or the values reflect the current intent. Attempts to refute that did not succeed: an older GBD round as the 'national-level data' (would not move both age groups by one factor to five figures, and the sources show the actual derivation); the note belonging to another cell (it sits on the ITN-adjustment row, an odd place, but its text is about this column's burden estimates and no other note in column Z covers rows 22-40). Verdict: I would put my name to the claim as worded (the cells do not hold what their note says they hold; one side is out of date). I would not endorse the proposed fix as the default reading. More likely than not the note is a leftover from before the burden analysis was rebuilt, in which case the impact is 'none' and the fix is to the note; 'unknown' is a fair setting, and medium confidence is right.",
+  "impact_check": "My own runs. recalc.py --set 'Inputs!Z30=351.3933147' --set 'Inputs!Z39=70024.86165' --set 'Inputs!Z40=29369.73005': Main CEA!Z193 5.230381871 -> 6.664713997 (+27.42%), Main CEA!Z214 11574.54498 -> 9465.462478 (-18.22%); Y193 and AA193 unchanged. With Z30 alone: Z193 -> 6.169258395 (+17.95%). Adding the national death counts as well (Z22=5489.937084, Z24=404.4213834, Z25=2652.199751, Z36=7457.541571): Z193 -> 6.648375632 (+27.11%). These are the upper bound, for the case where the values are the stale side and raw national GBD figures are wanted. If the note is the stale side, nothing changes.",
+  "evidence": [
+    {
+      "cell": "Inputs!Z30",
+      "value": 280
+    },
+    {
+      "cell": "Inputs!Z39",
+      "value": 46489
+    },
+    {
+      "cell": "Inputs!Z40",
+      "value": 19498
+    },
+    {
+      "cell": "Inputs!Z22",
+      "value": 99
+    },
+    {
+      "cell": "Inputs!Z36",
+      "value": 135
+    },
+    {
+      "cell": "GBD estimates!AD49",
+      "value": 351.3933147
+    },
+    {
+      "cell": "GBD estimates!AO139",
+      "value": 70024.86165
+    },
+    {
+      "cell": "GBD estimates!AO140",
+      "value": 29369.73005
+    },
+    {
+      "cell": "GBD estimates!S274",
+      "value": 5489.937084
+    },
+    {
+      "cell": "GBD estimates!S277",
+      "value": 7457.541571
+    },
+    {
+      "cell": "Counterfactual malaria!Z23",
+      "formula": "=Z8/Z22*100000"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

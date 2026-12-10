@@ -1,0 +1,28 @@
+{
+  "id": "main-cea-i66-reads-mortality-not-incidence",
+  "snapshot": "3157f3345b78",
+  "unit": "main-cea-r0001-r0058",
+  "category": "wrong-reference",
+  "cells": ["Main CEA!I66:AB66"],
+  "claim": "Main CEA!I66:AB66 (\"Expected reduction in malaria incidence among people age 5 and older\") is built from row 49, the under-5 mortality reduction, which already contains the mortality-to-incidence ratio H48; it should be built from row 47, the under-5 incidence reduction, because row 68 applies the same ratio again (H67 =H48) and row 77 uses row 66 as an incidence figure.",
+  "evidence": [
+    {"cell": "Main CEA!E66", "value": "Expected reduction in malaria incidence among people age 5 and older"},
+    {"cell": "Main CEA!I66", "formula": "=I49*$H65"},
+    {"cell": "Main CEA!E49", "value": "Expected reduction in malaria mortality among children under age 5 receiving SMC"},
+    {"cell": "Main CEA!I49", "formula": "=I47*$H48"},
+    {"cell": "Main CEA!E47", "value": "Expected reduction in malaria incidence among children under age 5 receiving SMC"},
+    {"cell": "Main CEA!H48", "value": 1},
+    {"cell": "Main CEA!H67", "formula": "=H48"},
+    {"cell": "Main CEA!I68", "formula": "=I66*$H67"},
+    {"cell": "Main CEA!I77", "formula": "=I66*I56*I75"}
+  ],
+  "expected": "=I47*$H65 in I66, filled right to AB66 (J66 =J47*$H65, and so on), so that the ratio in H48 enters the 5-and-over mortality reduction once (through H67 in row 68) and does not enter the 5-to-14 incidence reduction in row 77 at all.",
+  "proposed_fix": [{"cell": "Main CEA!I66", "formula": "=I47*$H65"}],
+  "explanation": "Scope note: row 66 lies just outside unit main-cea-r0001-r0058. It was found while following the readers of row 49, which is inside the unit. Rows 41-49 build the under-5 effect in two steps: row 47 is the reduction in incidence, row 48 is the ratio of mortality reduction to incidence reduction, and row 49 = row 47 x H48 is the reduction in mortality. Rows 61-68 repeat the same two steps for people aged 5 and over: row 66 is labelled a reduction in incidence, row 67 pulls the ratio again (H67 =H48, type 'feed'), and row 68 = row 66 x H67 is labelled the reduction in mortality. H65, the other factor in row 66, is a share of SMC's protective effect derived from two incidence reductions in Cisse et al. 2016 (H63 =H62/H61). So the incidence figure in row 66 calls for the under-5 incidence reduction in row 47. Instead it reads row 49, which has already been multiplied by H48. Consequences: (1) row 68 = row 47 x H48 x H65 x H48, the ratio applied twice to deaths averted at age 5 and over; (2) row 77, the incidence reduction at ages 5 to 14 that feeds the income benefit, is scaled by a mortality ratio that has no place in an incidence figure, while the parallel under-5 row 76 (=I47*I56*I74) correctly reads row 47. All 20 location columns hold the same pattern, so it is not a one-column slip, and no note in the Main CEA or Inputs notes mentions it. Innocent explanations considered: with H48 = 1, rows 47 and 49 are numerically equal, so the published results are unaffected, and that is presumably why it has gone unnoticed; but the model carries H48 as a live input with its own note (Inputs!E50 describes what a value below 100% would mean) and re-feeds it in row 67 precisely so that it can be changed, and there is no reading of the row 66 label under which both row 66 and row 68 are right once H48 differs from 1.",
+  "impact": {
+    "size": "none",
+    "basis": "At the published inputs (H48 = 1) nothing changes: recalc.py with I66:AB66 set to =<col>47*$H65 gives Main CEA!I193:AB193 unchanged in all 20 columns (e.g. I193 13.31086766 -> 13.31086766, +0.00%). The error is latent. With Inputs!H50 (the source of H48) set to 0.8 and the published formulas: I49 -20.00%, I66 0.1061870596 -> 0.08494964766 (-20.00%, though incidence should not move), I68 0.1061870596 -> 0.06795971812 (-36.00% instead of -20%), I77 -20.00% (should be 0%), I193 13.31086766 -> 11.49244548. With the same input and the fix: I66 unchanged, I68 -> 0.08494964766 (-20.00%), I77 unchanged, I193 -> 11.62053832. Across locations the published formulas understate the output by 0.8% (Uganda, Bauchi) to 2.6% (Oyo) in that scenario."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

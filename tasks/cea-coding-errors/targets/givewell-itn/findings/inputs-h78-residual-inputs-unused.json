@@ -1,0 +1,36 @@
+{
+  "id": "inputs-h78-residual-inputs-unused",
+  "snapshot": "fbb9439edfb6",
+  "unit": "inputs-r0072-r0127",
+  "category": "other",
+  "cells": ["Inputs!H78", "Inputs!H80", "Effective coverage!H129", "Effective coverage!H131"],
+  "claim": "Two of the three residual-net inputs are wired to nothing: Inputs!H78 (share of residual nets retained) and Inputs!H80 (share of durability studies that capture residual nets) are copied to Effective coverage!H129 and H131, which no formula reads; only the separately typed discard share Inputs!H79 enters the adjustment, whereas the analysis the Key cites for this adjustment derives the discard share as 1 minus the retained share and uses all three.",
+  "evidence": [
+    {"cell": "Inputs!H78", "value": 0.5},
+    {"cell": "Inputs!H79", "value": 0.5},
+    {"cell": "Inputs!H80", "value": 0.5},
+    {"cell": "Effective coverage!H129", "formula": "=Inputs!H78"},
+    {"cell": "Effective coverage!H130", "formula": "=Inputs!H79"},
+    {"cell": "Effective coverage!H131", "formula": "=Inputs!H80"},
+    {"cell": "Effective coverage!I134", "formula": "=I124*$H130"},
+    {"cell": "Effective coverage!I135", "formula": "=IFERROR(I125*$H130,\"-\")"},
+    {"cell": "Effective coverage!I136", "formula": "=IFERROR(I126*$H130,\"-\")"},
+    {"cell": "Effective coverage!I139", "formula": "=IFERROR(I135-I136,-I134)"},
+    {"source": "1Qx0xKqUfm", "cell": "Impact on coverage years - aver!B10", "formula": "=1-B9"},
+    {"source": "1Qx0xKqUfm", "cell": "Impact on coverage years - aver!B14", "formula": "=$B$4*B9*B11"},
+    {"source": "1Qx0xKqUfm", "cell": "Impact on coverage years - aver!B15", "formula": "=$B$4*B10"},
+    {"source": "1Qx0xKqUfm", "cell": "Impact on coverage years - aver!B16", "formula": "=B14-B15"}
+  ],
+  "expected": "Either the discard share is derived from the retained share (Inputs!H79 = 1 - H78, as in the cited analysis) and the retained share and the durability-study share enter Effective coverage rows 134:136 as they do there, or the two unused inputs are removed. As it stands a reader can change H78 or H80 and nothing in the workbook moves.",
+  "proposed_fix": [{"cell": "Inputs!H79", "formula": "=1-H78"}],
+  "explanation": "What is certain. trace.py shows Inputs!H78 is read only by Effective coverage!H129 and Inputs!H80 only by Effective coverage!H131, and that H129 and H131 are read by 0 cells. The whole residual-net adjustment (Effective coverage rows 134:140) uses only $H130, the discard share, which is its own typed 0.5 in Inputs!H79. The retained and discarded shares are complements by definition and are both typed, and the only note in the section (on the retained row, E78) describes the discard assumption. What the cited analysis does. The Key lists 'GW's analysis of counterfactual scenarios on pre-existing nets' (sources/1Qx0xKqUfm) among the analyses informing the model. Its first tab has the same three inputs with the same labels and values (B9 retained 0.5, B10 discarded, B11 'What proportion of net durability studies already captures contributions from residual nets?' 0.5), but there B10 is the formula =1-B9, and the net change is B16 = B14 - B15, where B15 = remaining years x discarded (the term the CEA has) and B14 = remaining years x retained x durability-study share (a term the CEA does not have). That is where the other two inputs go. What is not certain. I cannot tell from the workbook whether the offsetting term was dropped on purpose when the calculation was rebuilt in the CEA (leaving two vestigial inputs) or left out by mistake. So I am filing only the part I am sure of: two inputs that are presented as live, are pulled into the calculation tab next to the one that is used, and do nothing. Innocent explanations I looked for: a note on Inputs rows 78:80 or Effective coverage rows 116:140 saying the inputs are informational (none); a reader of H129 or H131 anywhere in the workbook, including Simple CEA, Confidence intervals and Sensitivity analysis (none); the same section in the newer model (it has no residual-net section at all, so there is nothing to compare).",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today for the part I am sure of. recalc.py --set 'Inputs!H78=0.7': Main CEA!I203:P203 and Effective coverage!I140:P140 all unchanged (+0%). Same change with --set 'Inputs!H79==1-H78': Effective coverage!I140 -0.069305701 -> -0.0415834206 and Main CEA!I203:P203 rise by 1.3% (J) to 2.77% (K), e.g. K203 22.79223041 -> 23.4241625. recalc.py --set 'Inputs!H80=1': everything unchanged. If, beyond that, the cited analysis's offsetting term was meant to be in the CEA, today's numbers would move: setting Effective coverage!I134:P134 to =I124*$H130-I124*$H129*$H131 and rows 135:136 likewise halves row 140 (I140 -0.069305701 -> -0.0346528505) and raises Main CEA!I203:P203 by 1.62% (J) to 3.47% (K), e.g. K203 22.79223041 -> 23.58214552. I do not claim that reading. This workbook is superseded, and the newer version in sources/1v3WuUPQEY has no residual-net inputs, so this slip does not appear to survive there."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

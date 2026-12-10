@@ -1,0 +1,15 @@
+{
+  "finding": "inputs-h66-gap-uses-stale-share",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing unit main-cea-r0060-r0097 (Main CEA!H88 copies Inputs!H66, and rows 82-83 of that unit are the two case counts the note's weighting refers to); this review is written in place of a duplicate. What I checked myself: (1) The note on Inputs!E66 states the derivation: about 70% of cases averted are among under-5s, the gap is about 15 years for them and about 7 for ages 5 to 14, and the weighted average is about 12.5. 0.7 x 15 + 0.3 x 7 = 12.6, so the typed 12.5 does follow from the note; value and note agree with each other. (2) The under-5 share of cases averted as the model now computes it, row 82 / (row 82 + row 83), from the stored values of all 20 columns: 92.2% in I, 90.6% in AA, and between those everywhere else. The note's method with these shares gives 14.25 to 14.38 years. (3) whence.py on Inputs!H66 finds no source cell for 12.5 (only coincidental near-matches in burden data), consistent with the row's 'GW guesstimate' tag: the figure is derived in the note, not copied from a cited workbook, so the 'faithfully copies its source' exemption does not apply. (4) The share cannot be rescued by the open finding on Main CEA!I66: at the published inputs that correction leaves rows 82-83 unchanged. (5) The age-5-to-14 cases depend on H65, which includes the -69% adjustment from Inputs!H58; with recalc.py --set 'Inputs!H58=0' the under-5 share comes out at 78.5% in column I (I83 5.404769476e-05 -> 0.0001750577416) and 74.8% in AA, much nearer the note's figure, which fits the reading that the 70% was worked out against an earlier, larger spillover estimate and not refreshed. Why only medium: the row is a guesstimate with every figure prefixed by '~', and the authors could reasonably answer that 12.5 is a round number they are content with; the workbook cannot settle whether they would re-derive it. But the checkable claim, that the weight written into the note is not the weight the model implies, is solid, and the finding is careful to say that either the value or the note has to move. I agree with stale-value as the category and with the impact size.",
+  "impact_check": "recalc.py --set 'Inputs!H66=14.3' --watch 'Main CEA!I193:AB193': I193 13.31086766 -> 13.13038626 (-1.36%); W193 16.51671098 -> 16.20204228 (-1.91%, largest); AB193 6.664536426 -> 6.539520662 (-1.88%); Y193 55.98446773 -> 55.44825284 (-0.958%, smallest). All 20 columns fall by between 0.96% and 1.91%, so 'moderate' is right.",
+  "evidence": [
+    {"cell": "Inputs!H66", "value": 12.5},
+    {"cell": "Main CEA!H88", "formula": "=Inputs!H66"},
+    {"cell": "Main CEA!I82", "value": 0.0006386812225},
+    {"cell": "Main CEA!I83", "value": 5.404769476e-05},
+    {"cell": "Main CEA!H64", "value": -0.6912579}
+  ],
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

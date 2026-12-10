@@ -1,0 +1,28 @@
+{
+  "id": "inputs-h66-gap-uses-stale-share",
+  "snapshot": "3157f3345b78",
+  "unit": "inputs-r0060-r0125",
+  "category": "stale-value",
+  "cells": ["Inputs!H66"],
+  "claim": "Inputs!H66 (12.5 years between receiving SMC and the start of income benefits) is, by its own note, an average of 15 and 7 years weighted by the under-5 share of malaria cases averted, taken as about 70%; the model itself puts that share at 91% to 92% in every location (Main CEA rows 82 and 83), which by the note's method gives about 14.3 years.",
+  "evidence": [
+    {"cell": "Inputs!H66", "value": 12.5},
+    {"cell": "Main CEA!H88", "formula": "=Inputs!H66"},
+    {"cell": "Main CEA!H90", "formula": "=H87/(1+H89)^H88"},
+    {"cell": "Main CEA!I82", "value": 0.0006386812225},
+    {"cell": "Main CEA!I83", "value": 5.404769476e-05},
+    {"cell": "Main CEA!AA82", "value": 0.0004838149291},
+    {"cell": "Main CEA!AA83", "value": 5.024241551e-05},
+    {"cell": "Main CEA!I95", "formula": "=I82*$H94"},
+    {"cell": "Main CEA!I96", "formula": "=I83*$H94"}
+  ],
+  "expected": "A value consistent with the split of cases averted that the model computes: 15 x 0.91 + 7 x 0.09 = about 14.3 years (14.25 to 14.38 across locations). Alternatively, if 12.5 is the value the authors want, the note's reasoning no longer supports it.",
+  "proposed_fix": [{"cell": "Inputs!H66", "value": 14.3}],
+  "explanation": "The note on Inputs!E66 derives the value: children start work at about 17; 'SMC averts more malaria cases in children under 5 (~70%) than in children ages 5-14. There are ~15 years between program implementation and starting work for children under-5, and ~7 years for children ages 5-14. Taking a weighted average implies an average gap of ~12.5 years'. The arithmetic confirms that 70% is the weight: 0.7 x 15 + 0.3 x 7 = 12.6, and 12.5 needs a weight of 69%. So the entered value rests on the share of averted cases that fall among under-5s. That share is a quantity the workbook computes: Main CEA row 82 is 'Malaria cases averted among people under age 5' and row 83 'Malaria cases averted among people age 5 to 14', and rows 95 and 96 turn exactly these two rows into income benefits with one common per-case value (H94), which is where the single gap in H88 (=Inputs!H66) is applied through H90. In the snapshot the under-5 share row 82 / (row 82 + row 83) is 92.2% in column I (0.0006386812225 against 5.404769476e-05), 90.6% in column AA (0.0004838149291 against 5.024241551e-05), and between 90.6% and 92.2% in all 20 location columns. The note's 70% therefore describes some earlier state of the model, not the present one, and the 12.5 built on it is stale: the note's own method applied to the model's shares gives 14.25 to 14.38 years. What I checked to rule out an innocent reading: (1) the 70% cannot be SMC's efficacy rather than a weight, because only a 69-70% weight reproduces 12.5 from 15 and 7; (2) no other note in the workbook mentions this weighting or explains the difference (searched all notes for '70%', '12.5' and 'weighted average'); (3) the open finding on Main CEA!I66 does not change rows 82-83 at the published inputs, so the share stays at 91-92% either way; (4) this is not a matter of rounding: 70% against 91% moves the gap by almost two years. I am not questioning the choice of 15 and 7 years, the starting-work age or the weighting method; the claim is only that the entered figure no longer matches the quantity its note says it was built from. The row is sourced as a 'GW guesstimate', so the authors may regard the figure as rough enough not to matter, which is why confidence is not high.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Inputs!H66=14.3' --watch 'Main CEA!I193:AB193': every column falls by 0.96% to 1.91%. Examples: I193 13.31086766 -> 13.13038626 (-1.36%); W193 16.51671098 -> 16.20204228 (-1.91%, the largest); AB193 6.664536426 -> 6.539520662 (-1.88%); Y193 55.98446773 -> 55.44825284 (-0.96%, the smallest). Cost per life counterfactually saved (Main CEA!I214:AB214) moves only through the leverage and funging adjustment, by -0.01% to -0.77% (AA214 8289.961259 -> 8226.224588)."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

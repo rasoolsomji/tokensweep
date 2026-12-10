@@ -1,0 +1,30 @@
+{
+  "id": "simple-cea-i17-skips-additional-children",
+  "snapshot": "3157f3345b78",
+  "unit": "simple-cea-r0001-r0041",
+  "category": "wrong-reference",
+  "cells": ["Simple CEA!I17:AB17"],
+  "claim": "Simple CEA!I17:AB17 (deaths averted under five) multiplies row 11 (people reached) instead of row 13 (additional children receiving SMC as a result of the program), so rows 12-13 feed nothing and the counterfactual-coverage input in row 12 cannot affect any result; it should read row 13.",
+  "evidence": [
+    {"cell": "Simple CEA!I17", "formula": "=I11*I14*I15*I16"},
+    {"cell": "Simple CEA!I13", "formula": "=I11*(1-I12)"},
+    {"cell": "Simple CEA!I12", "value": 0},
+    {"cell": "Simple CEA!I11", "formula": "=IF(I7=\"-\",$H7/I10,I7/I10)"},
+    {"cell": "Simple CEA!J13", "value": 1283379.904},
+    {"cell": "Simple CEA!J17", "value": 3439.800323},
+    {"cell": "Sensitivity analysis!G30", "value": 0}
+  ],
+  "expected": "=I13*I14*I15*I16 in I17, filled across to AB17, so that deaths averted are counted only for children who receive SMC because of the program.",
+  "proposed_fix": [
+    {"cell": "Simple CEA!I17", "formula": "=I13*I14*I15*I16"},
+    {"cell": "Simple CEA!J17", "formula": "=J13*J14*J15*J16"},
+    {"cell": "Simple CEA!AB17", "formula": "=AB13*AB14*AB15*AB16"}
+  ],
+  "explanation": "The 'Under-five mortality benefits' block is built as a chain. Row 11 is 'Number of people under age five reached' (grant size / cost per person). Row 12 is an entered input, 'Proportion of reached children who would have received SMC in the absence of the program'. Row 13, 'Number of additional children receiving SMC as a result of the program', is =I11*(1-I12). Row 17, 'Number of deaths averted among people under age five', is then =I11*I14*I15*I16: it goes back to row 11 and skips row 13. The same formula is in all 20 location columns (I:AB), so this is not a one-column slip but the row as designed or as copied. Consequences: (1) row 13 is read by no formula anywhere in the workbook (trace.py: 'read by 0 cell(s)'; the only other tabs that read Simple CEA look rows up by label and none asks for row 13's label); (2) row 12 is read only by row 13, so the input is dead: nothing downstream (rows 17, 20, 22, 40, 41) can respond to it. Row 12 is nevertheless presented as a live parameter of the simple model: it is typed 'input', and the Sensitivity analysis tab lists it among the Simple CEA parameters (row 30, looked up by label, value 0). A parameter that is displayed, has a dependent row computed from it, and then has no path to the output is the signature of a broken link rather than a choice. What I checked to rule out an innocent explanation: there is no note on rows 11-17 (the only Simple CEA notes are on E22 and E40, about the GiveDirectly benchmark); the Key says nothing about these rows; Main CEA has no counterpart to rows 12-13 (it handles other funders stepping in through the leverage/funging adjustment), which is presumably why row 12 is 0 everywhere, but that explains the value 0, not why row 17 bypasses row 13. The remaining innocent reading is that rows 12-13 are kept only as display rows from a template shared with other programs' simple CEAs and were deliberately disconnected; I cannot exclude that from the workbook, which is why confidence is medium rather than high. Because row 12 is 0 in every column, row 13 equals row 11 today and the correction changes no number.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with I17:AB17 set to =<col>13*<col>14*<col>15*<col>16: Simple CEA!I17:AB17, I40:AB41 and Main CEA!I193:AB193 all unchanged (+0.00% in all 80 watched cells). The error is latent: recalc.py --set 'Simple CEA!J12=0.25' gives Simple CEA!J13 1283379.904 -> 962534.9277 (-25.00%) but J17 3439.800323 -> 3439.800323, J40 16.35764776 -> 16.35764776 and J41 3468.981118 -> 3468.981118 (all +0.00%); with the fix also applied, J17 -> 2579.850242 (-25.00%), J40 -> 12.26823582 (-25.00%), J41 -> 4625.308158 (+33.33%). Main CEA!J193 does not depend on these cells in either case."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

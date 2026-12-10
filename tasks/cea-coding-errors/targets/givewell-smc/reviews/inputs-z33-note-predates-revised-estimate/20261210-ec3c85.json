@@ -1,0 +1,21 @@
+{
+  "finding": "inputs-z33-note-predates-revised-estimate",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot and both source workbooks. (1) The note on Inputs!Z33 says the Northern Bahr El Ghazal subnational estimates are being ignored 'in favor of national-level data from IHME' and links the older sheet (sources/1Eet9pIrYp, tab South Sudan, column B national, column C Northern Bahr El Ghazal). (2) Every South Sudan burden input in column Z is nevertheless a subnational figure, not a national one. I matched all seven against the analysis the rows cite in column AE (sources/1kQkG42-Kr, tab South Sudan, column G 'Northern Bahr El Ghazal'): Z22 = 99 is G14 = 99.45952022 (national C14 = 5489.937084); Z24 = 7 is G10 = 7.326779186; Z25 = 48 is G11 = 48.04909613; Z36 = 135 is G8 = 135.1060122 (national C8 = 7457.541571); Z30 = 280 is G52 = 279.5850166 (national C44 = 351.3933146); Z39 = 46489 is G18 = 46489.06048 (national C18 = 70024.86165); Z40 = 19498 is G19 = 19498.37707. whence.py finds the same cells for Z30, Z39 and Z40. None of the national figures appears anywhere in column Z, so the note cannot be describing the inputs as they stand. (3) Which side is stale: the values faithfully copy the cited analysis, and that analysis records a later, different decision. Its G52 is =$C$47*(1+G50*(1+G51)) with G51 = -0.7, and the note on A51 says of South Sudan specifically that subnational data are noisy but 'we do not regress fully to the national mean'. That supersedes the Z33 note's all-or-nothing choice, which was made against the older sheet where the subnational rate was 159.99 against a national 352.26; 280 exists only in the newer analysis. By the task's rule for a value that matches its source and contradicts its note, the note is the stale side, the category is label-mismatch on the note's cell, and the values should not change, which is what the finding says. Innocent readings I tried: that the note refers only to the ITN adjustment in Z33 itself (no: it speaks of burden estimates, and Z33 is simply 0 like most columns); that some other row applies a national override for South Sudan (no: Counterfactual malaria column Z reads Z22:Z40 directly, and Inputs rows 108-109 carry no South Sudan-specific burden adjustment). One small imprecision in the finding: only the mortality rate (Z30) is regressed 70% towards national; the death counts and incidence rates in column Z are the raw subnational column G. That does not affect the claim.",
+  "impact_check": "Text only, so 'none' is right. For scale: recalc.py with the seven inputs set to the unrounded subnational source cells (Z22=99.45952022, Z24=7.326779186, Z25=48.04909613, Z30=279.5850166, Z36=135.1060122, Z39=46489.06048, Z40=19498.37707) gives Main CEA!Z193 5.230381871 -> 5.211927803 (-0.353%), rounding only. If the note were followed instead and the national column C figures entered (Z22=5489.937084, Z24=404.4213834, Z25=2652.199751, Z30=351.3933146, Z36=7457.541571, Z39=70024.86165, Z40=29369.73005), Z193 would be 6.64837563 (+27.1%); that is what is at stake if the authors turned out to regard the note, not the values, as current.",
+  "evidence": [
+    {"cell": "Inputs!Z22", "value": 99},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G14", "value": 99.45952022},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!C14", "value": 5489.937084},
+    {"cell": "Inputs!Z36", "value": 135},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G8", "value": 135.1060122},
+    {"cell": "Inputs!Z30", "value": 280},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G52", "formula": "=$C$47*(1+G50*(1+G51))"},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!G51", "value": -0.7},
+    {"source": "1kQkG42-Kr", "cell": "South Sudan!C18", "value": 70024.86165},
+    {"cell": "Inputs!Z39", "value": 46489},
+    {"source": "1Eet9pIrYp", "cell": "South Sudan!C12", "value": 159.9942039}
+  ],
+  "agent": {"model": "claude-fable-5-2", "harness": "claude-code"}
+}

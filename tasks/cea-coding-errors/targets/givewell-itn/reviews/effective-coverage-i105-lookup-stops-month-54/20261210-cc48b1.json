@@ -1,0 +1,20 @@
+{
+  "finding": "effective-coverage-i105-lookup-stops-month-54",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. The monthly table on 'Net decay model' runs from row 17 (month 0) to row 89 (month 72) in both blocks (B:E for DRC, G:J for other countries), and the cumulative-average columns D and I carry the same formula, =AVERAGE(C$17:Cn), down to row 89. All 24 lookups in Effective coverage!I105:P107 use rows 17 to 71 for both the INDEX and the MATCH range, and MATCH has no third argument, so it is an approximate match that returns the last row of the range for any interval above 54 months instead of failing. The lookups into the same table in rows 124:126 use rows 17 to 89 with an exact match. So the two halves of one adjustment, both keyed on the same interval inputs (rows 120:121 are =F93 and =F94), cover different ranges of months. I looked for a reason to stop at row 71 and found only a historical one, not a justification: the monthly table is interpolated between the annual anchors in rows 7:13 (C71 is =C12, the year-5 midpoint at month 54; C83 is =C13, the year-6 midpoint at month 66), so row 71 is where a five-year version of the table would have ended; the lookups look like they were written against that and not widened when the sixth year and the residual-nets section were added. Nothing in the labels of rows 105:107, in Inputs rows 73:75 or in their notes limits the interval to 54 months (the notes on E74, J74 and J75 only say where the guesses come from). The average is still changing after row 71 in both blocks (I71 0.5261 -> I77 0.4789 -> I89 0.4023; D71 0.4132 -> D89 0.3113), so the clamp is not harmless. The direct demonstration: with Inputs!N74 set to 54 and then to 60, Effective coverage!N106 is 0.5261087521 both times, while N125, reading the same input through the wider range, moves from 0.03577608094 to 0.01256416607. Range-error and latent are the right category and size. Two things to add. (1) The trigger is remote: today's no-grant intervals are 42, 45 and 45 months and would have to rise past 54. (2) On survival into the newer version, which the finding left open: the newer workbook is in sources/1v3WuUPQEY and has no 'Net decay model' tab, no rows for months between distributions, and no INDEX/MATCH lookups outside its Confidence intervals tab, so this slip does not carry over. A side observation in the same rows, not part of this finding: M107:N107 drop the IF(M94<>\"-\",...) wrapper that the other six cells of row 107 have; it makes no difference to any value while M94 and N94 hold numbers.",
+  "impact_check": "My own recalc.py runs. The proposed formulas applied to all of I105:P107 with inputs unchanged: 0 of the watched cells (Effective coverage!I105:P107, Main CEA!I203:P203) change. Inputs!J74, M74, N74 = 60 as the workbook stands: Effective coverage!J106 0.5194829326 -> 0.413158896 (the month-54 value D71), M106 and N106 0.6077855608 -> 0.5261087521 (I71); Main CEA!J203 14.62902526 -> 14.51223133, M203 13.25042655 -> 12.3174119, N203 7.163000428 -> 6.771080466. Same inputs with the fix: J106 -> 0.3725203161 (D77), M106 and N106 -> 0.4789266286 (I77); Main CEA!J203 -> 17.24893719, M203 -> 15.44442281, N203 -> 8.364341097. So at 60 months the short range understates the headline in those three columns by about 16% (J), 20% (M) and 19% (N) relative to the corrected figure. These match the figures in the finding.",
+  "evidence": [
+    {"cell": "Effective coverage!M106", "formula": "=IF(M93<>\"-\",INDEX('Net decay model'!$I$17:$I$71,MATCH(M93,'Net decay model'!$G$17:$G$71)),\"-\")"},
+    {"cell": "Effective coverage!M125", "formula": "=IFERROR(INDEX('Net decay model'!$J$17:$J$89,MATCH(M120,'Net decay model'!$G$17:$G$89,0)),\"-\")"},
+    {"cell": "Net decay model!C71", "formula": "=C12"},
+    {"cell": "Net decay model!C83", "formula": "=C13"},
+    {"cell": "Net decay model!I89", "formula": "=AVERAGE(H$17:H89)"},
+    {"cell": "Net decay model!G89", "value": 72},
+    {"cell": "Inputs!M74", "value": 45}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

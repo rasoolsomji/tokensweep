@@ -1,0 +1,22 @@
+{
+  "finding": "main-cea-i66-reads-mortality-not-incidence",
+  "verdict": "confirmed",
+  "reasoning": "Re-derived from the Main CEA view and trace.py. The under-5 block goes incidence (row 47) x ratio (H48) = mortality (row 49). The 5-and-over block is laid out as the same two steps: row 66 is labelled a reduction in incidence, row 67 re-feeds the ratio (H67 =H48, tagged 'feed'), row 68 = row 66 x H67 is labelled a reduction in mortality. Row 66 is =I49*$H65 in all 20 columns, so it starts from the under-5 mortality reduction, which already contains H48. Row 68 is therefore row 47 x H48 x H65 x H48. I tried three ways to make the published formula the intended one. (1) Read row 66 as really being a mortality figure that is merely mislabelled: then row 67/68 applying the ratio a second time is the slip instead, and row 77, which multiplies row 66 by the incidence rate at ages 5 to 14 and is labelled a reduction in incidence, would be using a mortality figure; its under-5 twin row 76 reads row 47, the incidence row. So under either reading the ratio enters the 5-and-over deaths twice, and only the proposed change to row 66 makes rows 66, 68 and 77 all match their labels. (2) H65 might be a share of the mortality effect rather than the incidence effect: it is not, H63 =H62/H61 divides two incidence reductions from Cisse et al. 2016 (the notes on Inputs!E56 and E57 quote incidence of confirmed malaria), so it scales an incidence reduction. (3) A note or deliberate squared ratio: no note on Main CEA rows 60 to 77 or on Inputs rows 50 and 55 to 58 mentions it; the note on Inputs!E50 describes the ratio as converting an incidence reduction into a mortality reduction once. H48 equals 1 today, which is why rows 47 and 49 are numerically identical and nothing shows. The input is live (its note explains what a value below 100% means), so the slip matters as soon as it is changed. Corrections to the finding: by TASK.md's definitions the impact size should be 'latent', not 'none' (the finding's own basis says the error is latent and shows outputs moving when Inputs!H50 changes); 'none' is reserved for cells that can never change a number. Category and fix are right.",
+  "impact_check": "At published inputs, recalc.py --set 'Main CEA!I66:AB66==I47*$H65' --watch 'Main CEA!I193:AB193' --watch 'Main CEA!I214:AB214': all 40 watched cells unchanged (+0.00%). Latent check with my own trial value, Inputs!H50=0.9. Published formulas: I49 0.7936949983 -> 0.7143254985 (-10.00%), I66 0.1061870596 -> 0.09556835361 (-10.00%; an incidence figure should not move), I68 0.1061870596 -> 0.08601151825 (-19.00%, i.e. 0.9 squared), I77 0.0224323349 -> 0.02018910141 (-10.00%; should not move), I193 13.31086766 -> 12.39623307, W193 16.51671098 -> 15.20280723. With the fix and the same input: I66 unchanged, I68 -> 0.09556835361 (-10.00%), I77 unchanged, I193 -> 12.46570299, W193 -> 15.40446905. So at a ratio of 0.9 the published formulas understate the headline figure by 0.39% (Bauchi, Q193 45.40333745 against 45.58122741) to 1.31% (Oyo, W193), 0.56% for Burkina Faso; this is consistent with the roughly double gaps the finding reports at 0.8.",
+  "evidence": [
+    {"cell": "Main CEA!E66", "value": "Expected reduction in malaria incidence among people age 5 and older"},
+    {"cell": "Main CEA!I66", "formula": "=I49*$H65"},
+    {"cell": "Main CEA!AB66", "formula": "=AB49*$H65"},
+    {"cell": "Main CEA!I49", "formula": "=I47*$H48"},
+    {"cell": "Main CEA!H67", "formula": "=H48"},
+    {"cell": "Main CEA!I68", "formula": "=I66*$H67"},
+    {"cell": "Main CEA!I76", "formula": "=I47*I56*I74"},
+    {"cell": "Main CEA!I77", "formula": "=I66*I56*I75"},
+    {"cell": "Main CEA!H63", "formula": "=H62/H61"},
+    {"cell": "Main CEA!H48", "value": 1}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}

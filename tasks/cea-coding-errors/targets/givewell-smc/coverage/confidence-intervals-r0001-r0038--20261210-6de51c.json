@@ -1,0 +1,56 @@
+{
+  "unit": "confidence-intervals-r0001-r0038",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "Every cell in rows 1-38 (1,225 cells, 452 formulas), not a sample. Row 5 (20 formulas): each cell reads Main CEA row 193 in the column whose country and sub-national headers (Main CEA rows 2-3) equal this tab's headers for that three-column block, and the stored value equals the Main CEA value; checked by script over all 20 and by trace.py --brief. Rows 26-29, 32, 33, 36-38 (432 formulas in 16 non-DRC locations x 9 rows x 3 columns): compared every formula as text against the expected pattern for its position. Best-guess cells: confirmed the lookup tests the header of its own block (F$3 for column G, and so on), that row and column match ranges are aligned with the INDEX range (both start at Simple CEA row 7 and column H), that each of the nine labels in E26:E38 occurs exactly once in Simple CEA!E7:E39 (rows 10, 14, 15, 16, 25, 26, 34, 35, 37) with no duplicate labels in that range, that every country or sub-national key lands in the Simple CEA column for the same location (sub-national names are unique in Simple CEA row 3; the four locations with no sub-national name match a country that has a single column), and that all 144 stored values equal the Simple CEA cell the lookup should land on. 25th and 75th cells: confirmed each multiplies the best guess in its own block by (1 + the uncertainty cell in its own column), and that the row pairing is 26-9, 27-10, 28-11, 29-12, 32-15, 33-16, 36-19, 37-20, 38-21 with matching labels; recomputed all 288 values (agree to stored precision) and confirmed 25th <= best guess <= 75th in every case, including rows 37-38 where the best guess is negative and the entered signs are deliberately reversed. Entered values in rows 9-21 (288 numbers): all numeric, every 25th/75th pair is symmetric, every best-guess cell in the block is the '-' text, and all implied percentiles are plausible for their labels (no proportion above 1; the largest are 0.952 for South Sudan's effect of SMC and 0.84 for its seasonal share). Cross-check of the entered values against the only other place the workbook holds them: for each of the nine parameters and 16 locations, the ratio of the stored 75th to 25th percentile result in Sensitivity analysis rows 10, 12-18 and 20 (imported from the Monte Carlo workbook) equals the ratio implied by this tab's percentiles to within 1e-9 (inverse for cost, (1+p) for the adjustments, (1+leverage+p) for funging), so the values here are the ones the published sensitivity results were run with, in the right rows and columns. DRC columns O:Z hold '-' in every cell of rows 9-21 and 26-38 and no formulas, as the note on O2 explains. Readers of the unit: rows 9-21 are read only by rows 26-38; rows 26-38 are read by Sensitivity analysis rows 29-39 with matching labels and columns, apart from the DRC cells already filed by another agent as sensitivity-analysis-o38-drc-funging-row-shifted. Header rows 1-4 compared with Main CEA and Simple CEA headers. Notes on O2 and A23 read.",
+  "not_checked": "Whether the Simple CEA rows that the best-guess lookups land on hold the right quantity (they belong to the Simple CEA unit). Whether the size of each subjective uncertainty percentage is reasonable (a judgement, and the workbook gives no source for individual values beyond the note on A23). Number formats.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Confidence intervals!F20:BM21",
+      "suspicion": "In rows 20 and 21 (grantee-level factors, funging) the 25th-percentile column holds a positive percentage and the 75th a negative one, the reverse of every other row.",
+      "why_dismissed": "The best guesses in rows 37 and 38 are negative, so multiplying by (1 + a positive number) gives the more negative, lower value, which is what a 25th percentile is. The result is ordered 25th < best guess < 75th in all 32 cells, and the imported sensitivity results move in the matching direction."
+    },
+    {
+      "cells": "Confidence intervals!G26:BL38",
+      "suspicion": "mechanical.md sections 1 and 4: three formula patterns per row, and the best-guess lookups read empty cells F3, I3, L3, BH3.",
+      "why_dismissed": "The three patterns are the 25th / best guess / 75th triplet repeated per location. The empty row-3 cells are the locations with no sub-national name; the formula tests for exactly that (IF(F$3=\"\", ...)) and falls back to the country name, which lands on the right Simple CEA column in all four cases."
+    },
+    {
+      "cells": "Confidence intervals!F5:BK5",
+      "suspicion": "mechanical.md sections 3, 6 and 8: label differs from the source row, gaps in the row, nothing reads it; the label says 'Main calcs' where the tab is called Main CEA.",
+      "why_dismissed": "A display row repeating the headline figure once per three-column block; the gaps are the merged cells. All 20 references are right. The tab name in the label is wording, not a wrong reference."
+    },
+    {
+      "cells": "Confidence intervals!E10",
+      "suspicion": "Label reads '...among people under five' while E27, Simple CEA!E14 and Sensitivity analysis!E31 read '...among people under age five'; the lookups in this tab match on label text.",
+      "why_dismissed": "No formula matches on E10; the lookup in row 27 uses E27, which matches Simple CEA exactly. Wording only."
+    },
+    {
+      "cells": "Confidence intervals!A3",
+      "suspicion": "The tab's title cell says 'Simple CEA' (as does Sensitivity analysis!A3), where every other tab's title cell names its own tab; it may be left over from copying the Simple CEA tab.",
+      "why_dismissed": "Layout rather than a number a reader would misread, and it can be read as deliberate: the Key describes this tab as percentile values 'for each of the parameters of our simple CEA'. Not sure enough to file."
+    },
+    {
+      "cells": "Confidence intervals!E36:E38",
+      "suspicion": "Simple CEA has both 'Adjustment for leverage' (row 36) and 'Adjustment for funging' (row 37) and combines them in its result; this tab has percentiles for funging only.",
+      "why_dismissed": "Sensitivity analysis row 38 lists leverage with '-' for both percentiles, like grant size and the moral weight, so leaving it out of the uncertainty analysis is a choice, not an omission in this tab."
+    },
+    {
+      "cells": "Confidence intervals!AD10:AF10, I19:K19",
+      "suspicion": "Bauchi's mortality uncertainty (65%) differs from the other eight Nigerian states (50%); Chad's uncertainty on additional benefits (55%) differs from Nigeria's and South Sudan's (35%, 40%) although all three share the best guess of 34.1%.",
+      "why_dismissed": "Other rows also vary by state (row 21), and the imported sensitivity results in Sensitivity analysis!AD12:AF12 and I17:K17 reproduce exactly these values, so they are what the authors ran. Nothing in the workbook says they should be uniform."
+    },
+    {
+      "cells": "Sensitivity analysis!AD18:BJ18, AD20:BJ20, BE13:BG14",
+      "suspicion": "While cross-checking: the imported results for the Nigerian states, South Sudan and Togo are not centred on row 5 for grantee-level factors and funging (about 3% to 9% high on both sides), nor for South Sudan's seasonal share and effect of SMC (5% and 11% high), although this tab's percentiles are symmetric and identical in form to the other five locations. Already noted as a dismissed lead in the Sensitivity analysis coverage record.",
+      "why_dismissed": "The 75th/25th ratios still match this tab exactly, so the inputs are the same; only the baseline differs. The offsets are what one gets if the external simulation resamples draws beyond a bound: a normal fitted to -14.4% / -1.6% and cut off at 0 has mean about -11.2%, which gives the 0.964 / 1.109 seen for grantee-level factors, and one fitted to South Sudan's 0.635 / 0.952 and cut off at 1 has mean about 0.715, which gives the 0.887 / 1.331 seen there. That is behaviour of the external workbook, which the snapshot cannot show, and whether bounds should apply in some location tabs and not others is not something this workbook settles."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. trace.py mislabels references to header rows, and this fired on all 144 lookup cells in this unit. Example: trace.py --brief 'Confidence intervals!BF26' prints `Confidence intervals!BE3 \"Haut-Katanga\" <-- column is \"South Sudan\"` and `Confidence intervals!BE2 \"Côte d'Ivoire\"`, but BE3 holds 'Northern Bahr El Ghazal' and BE2 holds 'South Sudan'. The text shown seems to be a 'row label' picked from elsewhere in the header row, and the mismatch flag is false. An agent trusting it would report a wrong reference that does not exist. The full trace has the same problem for ranges ('Simple CEA!H3:AB3 ... last row: \"Northern Bahr El Ghazal\" | column: \"Uganda\"'). 2. trace.py does not say which cell an INDEX/MATCH lookup lands on, so for a unit made of lookups the 'follow each reference' step cannot be done with the tools; I wrote a read-only script over snapshot/cells to resolve the 144 lookups and compare values. Since recalc.py already evaluates these formulas, trace.py could print the landed cell with its row label and column header. 3. Lead noise: for this unit unit.py printed 36 'reads an empty cell' leads and 9 'formula changes partway' leads that are two design patterns; one line per pattern would do. mechanical.md as a whole is about 30,000 tokens, most of it empty-cell lines for GBD estimates; TASK.md should say not to read it whole, since unit.py already gives the relevant slice. 4. The target README says the 32 array lookups in Sensitivity analysis rows 30 and 38 keep their stored values under recalc.py, but recalc.py did recompute Sensitivity analysis!J30 (0 -> 0.25) when I set Simple CEA!J12; one of the two is out of date. 5. TASK.md is ambiguous on impact size when the cells affected are outputs of a secondary tab and not the README's headline cells: 'latent' is defined by 'an output would be wrong', 'none' by 'no output can ever change', and impact.size by 'the model's headline outputs'. A finding I reviewed chose 'none' while describing its effect as latent. Say which outputs count. 6. 'Skip it if you wrote it' in the review steps: nothing in a finding identifies its author beyond model and harness, which are the same for every agent of one kind, so an agent that has lost its context cannot tell. 7. A technique worth adding to this target's README: the imported results in Sensitivity analysis rows 9-22 can be used to check the Confidence intervals inputs, because the ratio of the 75th to the 25th percentile result reproduces the ratio of the percentile inputs exactly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}
