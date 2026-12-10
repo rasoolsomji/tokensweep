@@ -1,0 +1,49 @@
+{
+  "finding": "main-cea-i70-inherits-under5-vaccine-cut",
+  "verdict": "unclear",
+  "confidence": "high",
+  "reasoning": "Independently verified the formula chain in Main CEA rows 50-71, Counterfactual malaria rows 28-35, and the cited vaccine workbook 13THU_t4rY ('Vaccine adjustment for SMC CEA' rows 95-128). Every factual claim in the finding checks out: Main CEA!I70 (=I57*I69) multiplies post-vaccine seasonal under-5 deaths by the unadjusted GBD 5+/under-5 death ratio (Counterfactual malaria!I35 = I34/I18), so 5-and-over baseline deaths inherit the -6% to -17% vaccine reduction derived strictly for 0-5-year-olds in 13THU_t4rY (row 98 'Relative reduction in under 5 malaria mortality due to vaccines over grant period', row 127 'Malaria-attributable mortality rate reduction among children targeted for malaria vaccines'). Main CEA!I52 (=I50*(1+$H51)) also sits unread with 0 readers because row 54 repeats the expression inline with (1+I53). However, checking GiveWell's sister malaria CEAs built on the same template reveals the exact same structural pattern: GiveWell's newer ITN CEA (1v3WuUPQEY) also applies under-5 SMC and vaccine cuts in Main CEA rows 102-104 and then derives 5+ deaths in row 115 (=I110*I113*$H114) by multiplying the adjusted under-5 deaths by the unadjusted GBD/WHO 5+/under-5 ratio (and the older ITN CEA does the same for SMC in row 85). Neither the SMC workbook nor 13THU_t4rY states whether carrying the under-5 vaccine reduction into 5+ deaths is an overlooked wiring side-effect of splicing rows 53-54 into the under-5 chain or an accepted modeling simplification across GiveWell's malaria CEA template (or an implicit assumption of indirect spillover). Because neither the workbook nor its sources settle intent, 'unclear' is the right verdict.",
+  "impact_check": "recalc.py --set 'Main CEA!I70:AB70==I36*I52*I56*I69': Main CEA!I193:AB193 rise in all 20 columns by +0.252% (M193: 11.28600674 -> 11.31449404) to +1.63% (P193: 8.470949855 -> 8.608853639; I193: 13.31086766 -> 13.39915709, +0.663%; J193: 16.35764776 -> 16.40220557, +0.272%). Main CEA!J70 rises 2829.436652 -> 3010.038992 (+6.38%), J71 rises 300.4495584 -> 319.6271897 (+6.38%), and P214 (cost per life saved) falls 7591.246705 -> 7330.884817 (-3.43%).",
+  "evidence": [
+    {
+      "cell": "Main CEA!I52",
+      "formula": "=I50*(1+$H51)",
+      "value": 0.005521310042
+    },
+    {
+      "cell": "Main CEA!I53",
+      "formula": "=Inputs!I51",
+      "value": -0.14
+    },
+    {
+      "cell": "Main CEA!I54",
+      "formula": "=I50*(1+$H51)*(1+I53)",
+      "value": 0.004748326636
+    },
+    {
+      "cell": "Main CEA!I70",
+      "formula": "=I57*I69",
+      "value": 4.272732556e-06
+    },
+    {
+      "cell": "Counterfactual malaria!I35",
+      "formula": "=I34/I18",
+      "value": 0.8140779626
+    },
+    {
+      "source": "13THU_t4rY",
+      "cell": "Vaccine adjustment for SMC CEA!E98",
+      "value": "Relative reduction in under 5 malaria mortality due to vaccines over grant period"
+    },
+    {
+      "source": "13THU_t4rY",
+      "cell": "Vaccine adjustment for SMC CEA!I127",
+      "formula": "=I98*(1+$H113)*(1+$H122)",
+      "value": -0.135654594
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
