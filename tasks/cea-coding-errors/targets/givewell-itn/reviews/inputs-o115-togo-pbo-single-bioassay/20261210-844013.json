@@ -1,0 +1,58 @@
+{
+  "finding": "inputs-o115-togo-pbo-single-bioassay",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs!O115:O116 and the cited source workbook 14G_rG5755 ('Info for insecticide resistance'!O21:O23 and 'Matched standard and synergist '!A28:I31). In 14G_rG5755, Togo has four matched bioassays (O21 = 4, rows 28-31 of 'Matched standard and synergist '). Their pyrethroid-only mortality rates in column I are 7.5, 14.8, 7.5, 14.8, and O23 uses =average(filter(...))/100 to obtain 0.1115 (matching Inputs!O116). Their pyrethroid+PBO mortality rates in column H are 92.8, 100, 92, 100, whose mean divided by 100 is 0.962. However, O22 uniquely places /100 inside AVERAGE: =average(filter(...)/100), whereas every other country in row 22 and Togo's own O23 put /100 outside AVERAGE. Without ARRAYFORMULA in Google Sheets, scalar division on the filtered range collapses to its first element (92.8/100 = 0.928), which is the stored value copied into Inputs!O115. Neither the source note on O21:O23 nor the workbook note on Inputs!O115 suggests dropping three of the four bioassays (and rows 28-29 vs 30-31 are not de-duplicated either, since averaging two distinct assays gives 0.964, not 0.928). One minor metadata note: because Inputs!O115 faithfully copies a mechanically broken formula in its cited source workbook, the category 'source-error' fits better than 'other'. The finding, proposed fix (0.962), and moderate impact are all confirmed.",
+  "impact_check": "recalc.py --set 'Inputs!O115=0.962': Main CEA!O203 changes from 8.806165397 to 8.959489017 (+1.74%); Main CEA!O225 changes from 7966.478396 to 7829.756203 (-1.72%). All other location columns are unchanged.",
+  "evidence": [
+    {
+      "cell": "Inputs!O115",
+      "value": 0.928
+    },
+    {
+      "cell": "Inputs!O116",
+      "value": 0.1115
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Info for insecticide resistance!O21",
+      "value": 4
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Info for insecticide resistance!O22",
+      "formula": "=average(filter('Matched standard and synergist '!$H$2:$H$409,'Matched standard and synergist '!$A$2:$A$409=O1,'Matched standard and synergist '!$I$2:$I$409<>\"N/A\")/100)",
+      "value": 0.928
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Info for insecticide resistance!O23",
+      "formula": "=average(filter('Matched standard and synergist '!$I$2:$I$409,'Matched standard and synergist '!$A$2:$A$409=O1,'Matched standard and synergist '!$I$2:$I$409<>\"N/A\"))/100",
+      "value": 0.1115
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Matched standard and synergist !H28",
+      "value": 92.8
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Matched standard and synergist !H29",
+      "value": 100
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Matched standard and synergist !H30",
+      "value": 92
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Matched standard and synergist !H31",
+      "value": 100
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}

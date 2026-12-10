@@ -1,0 +1,47 @@
+{
+  "finding": "inputs-e118-label-wrong-period",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs!E118:P118, Insecticide resistance!E34:P34, their notes, and both cited source workbooks (14G_rG5755 and 15QWc-B3Oi). Inputs!E118 and Insecticide resistance!E34 both label the row 'Proportion of test sites detected to have relevant resistance mechanism (2015-2019)', matching the '(2015-2019)' suffix on rows 106, 115, and 117. However, whence.py and direct inspection of 14G_rG5755 confirm that Inputs!I118:P118 come from 'Info for insecticide resistance'!H26:P26, whose section header in C25 is 'Resistance mechanism data from the WHO Malaria Threat Map dataset (2010-2017)' and whose row label E26 intentionally omits '(2015-2019)'. Even the cell notes on Inputs!K118 and O118 refer to WHO Malaria Threat Map data 'since 2010'. Tracing the underlying counts in 15QWc-B3Oi ('Analysis of resistance mechanis') to the raw tabs confirms there is no 2015-2019 filter: Chad (5/7 = 0.7142857) consists of 2 molecular tests in 2013 and 5 PBO synergist bioassays in 2009-2010, and Uganda (5/6 = 0.8333333) consists of 1 molecular test in 2012 and 5 synergist bioassays in 2009 and 2011—zero tests from 2015-2019. Because resistance evolves over time, stamping '(2015-2019)' on a 2010-2017 (or older) dataset is a genuine label-mismatch carried over from row 117, not an innocent shorthand. Category (label-mismatch) and impact (none) are accurate.",
+  "impact_check": "No recalculation needed: Inputs!E118 and Insecticide resistance!E34 are text labels read by no formulas (confirmed via trace.py), and the underlying numeric values match the cited source.",
+  "evidence": [
+    {
+      "cell": "Inputs!E118",
+      "value": "Proportion of test sites detected to have relevant resistance mechanism (2015-2019)"
+    },
+    {
+      "cell": "Insecticide resistance!E34",
+      "value": "Proportion of test sites detected to have relevant resistance mechanism (2015-2019)"
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Info for insecticide resistance!C25",
+      "value": "Resistance mechanism data from the WHO Malaria Threat Map dataset (2010-2017)"
+    },
+    {
+      "source": "14G_rG5755",
+      "cell": "Info for insecticide resistance!E26",
+      "value": "Proportion of sites detected to have relevant resistance mechanism"
+    },
+    {
+      "source": "15QWc-B3Oi",
+      "cell": "Analysis of resistance mechanis!E12",
+      "formula": "=sum(E5,E7:E8)/sum(E4+E6)",
+      "value": 0.7142857143
+    },
+    {
+      "source": "15QWc-B3Oi",
+      "cell": "WHO molecular resistance tests!K149",
+      "value": 2013
+    },
+    {
+      "source": "15QWc-B3Oi",
+      "cell": "WHO synergist bioassay data!O26",
+      "value": 2011
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}

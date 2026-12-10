@@ -1,0 +1,63 @@
+{
+  "finding": "inputs-m93-pmi-smc-includes-borno",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs!M3, M85:M86, M93, Counterfactual malaria!M18:M20, and all three source workbooks (1xlIU3kEZF, 1sZAarP83X, and 1v3WuUPQEY). Inputs!M3's note explicitly defines Nigeria's PMI states as 11 states (Benue, Nasarawa, Plateau, Bauchi, Kebbi, Sokoto, Zamfara, Ebonyi, Akwa Ibom, Cross River, Oyo), excluding Borno. Inputs!M85:M86 (summed in Counterfactual malaria!M19 to 9,922,173) come from 1sZAarP83X ('Nigeria'!D9:D10 = SUM(E9:O9) and SUM(E10:O10)), which cover exactly those 11 PMI states. Meanwhile, Inputs!M93 = 8,960,943 is copied from 1xlIU3kEZF ('Calculations'!B19 = B6+sumif(D8:D17,\"PMI state\",B8:B17)). In that table, row 9 is Borno (B9 = 2,051,770) tagged 'PMI state' in D9, whose own cell note says 'See \"State-level bed net information\" sheet'; yet on 'State-level bed net information'!B13:F13, Borno's funder is 'WB' (World Bank), whereas every other tagged state in Calculations!D8:D17 matches that sheet. Including Borno inflates the numerator of Counterfactual malaria!M20 (SMC coverage in PMI states) from 69.6% (6,909,173 / 9,922,173) to 90.3% (8,960,943 / 9,922,173) by dividing a 12-state target population by an 11-state denominator. Moreover, in the newer ITN CEA (1v3WuUPQEY), Borno has its own column (Inputs!T138 = 2,051,770) while PMI states still carries 8,960,943 (Inputs!O138), confirming the error persisted. One minor metadata note: because Inputs!M93 faithfully copies an upstream mechanical slip in its cited workbook 1xlIU3kEZF, 'source-error' fits better than 'other'. Claim, proposed fix (6,909,173), and moderate impact are all confirmed.",
+  "impact_check": "recalc.py --set 'Inputs!M93=6909173': Counterfactual malaria!M20 changes 0.9031230356 -> 0.6963366795 (-22.9%); Counterfactual malaria!M26 changes 0.001422761968 -> 0.001096994878 (-22.9%); Main CEA!M203 changes 13.25042655 -> 13.98044412 (+5.51%); Main CEA!M225 changes 5191.904725 -> 4783.823712 (-7.86%). All other columns are unchanged.",
+  "evidence": [
+    {
+      "cell": "Inputs!M93",
+      "value": 8960943
+    },
+    {
+      "cell": "Counterfactual malaria!M19",
+      "formula": "=SUM(M8:M9)",
+      "value": 9922173
+    },
+    {
+      "cell": "Counterfactual malaria!M20",
+      "formula": "=IF(M18=\"-\",\"-\",M18/M19)",
+      "value": 0.9031230356
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "Calculations!B19",
+      "formula": "=B6+sumif(D8:D17,\"PMI state\",B8:B17)",
+      "value": 8960943
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "Calculations!B9",
+      "value": 2051770
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "Calculations!D9",
+      "value": "PMI state"
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "State-level bed net information!B13",
+      "value": "Borno"
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "State-level bed net information!F13",
+      "value": "WB"
+    },
+    {
+      "source": "1v3WuUPQEY",
+      "cell": "Inputs!O138",
+      "value": 8960943
+    },
+    {
+      "source": "1v3WuUPQEY",
+      "cell": "Inputs!T138",
+      "value": 2051770
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
