@@ -1,0 +1,56 @@
+{
+  "finding": "inputs-h78-residual-inputs-unused",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs!E77:H80, Effective coverage!E116:P140, trace.py dependencies for all three inputs, and the cited analysis 1Qx0xKqUfm ('Impact on coverage years - aver'!A1:B20). Both Inputs!H78 (share of residual nets retained = 0.5) and Inputs!H80 (share of net durability studies capturing residual nets = 0.5) are entered as live inputs with explanatory notes on E78 and E80, and both are explicitly pulled into Effective coverage!H129 (=Inputs!H78) and H131 (=Inputs!H80) alongside H130 (=Inputs!H79, discard share = 0.5). However, trace.py confirms Effective coverage!H129 and H131 are read by 0 cells anywhere in the workbook; rows 134:136 read only $H130, and Inputs!H79 is hardcoded to 0.5 rather than linked to H78 via =1-H78. By contrast, 1Qx0xKqUfm defines B10 = 1-B9 and uses all three inputs (B14 = $B$4*B9*B11, B15 = $B$4*B10, B16 = B14-B15). No note on Inputs rows 77-80 or Effective coverage rows 116-140 marks H78/H80 as informational; in fact, E78 carries the only note describing the 50% discard assumption. The finding appropriately refrains from claiming that the omitted B14 term was definitely accidental, and its narrower claim—two live inputs wired to nothing and a decoupled complement—is unambiguously verified with latent impact.",
+  "impact_check": "recalc.py --set 'Inputs!H78=0.7': Effective coverage!I140:P140 and Main CEA!I203:P203 all unchanged (+0%). With --set 'Inputs!H78=0.7' --set 'Inputs!H79==1-H78': Effective coverage!I140:P140 shrink in magnitude by 40% (e.g., I140 -0.069305701 -> -0.0415834206) and Main CEA!I203:P203 rise by +1.30% (J203: 14.62902526 -> 14.81893066) to +2.77% (K203: 22.79223041 -> 23.4241625).",
+  "evidence": [
+    {
+      "cell": "Inputs!H78",
+      "value": 0.5
+    },
+    {
+      "cell": "Inputs!H79",
+      "value": 0.5
+    },
+    {
+      "cell": "Inputs!H80",
+      "value": 0.5
+    },
+    {
+      "cell": "Effective coverage!H129",
+      "formula": "=Inputs!H78"
+    },
+    {
+      "cell": "Effective coverage!H130",
+      "formula": "=Inputs!H79"
+    },
+    {
+      "cell": "Effective coverage!H131",
+      "formula": "=Inputs!H80"
+    },
+    {
+      "cell": "Effective coverage!I134",
+      "formula": "=I124*$H130"
+    },
+    {
+      "source": "1Qx0xKqUfm",
+      "cell": "Impact on coverage years - aver!B10",
+      "formula": "=1-B9"
+    },
+    {
+      "source": "1Qx0xKqUfm",
+      "cell": "Impact on coverage years - aver!B14",
+      "formula": "=$B$4*B9*B11"
+    },
+    {
+      "source": "1Qx0xKqUfm",
+      "cell": "Impact on coverage years - aver!B16",
+      "formula": "=B14-B15"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
