@@ -1,0 +1,47 @@
+{
+  "finding": "inputs-h66-gap-uses-stale-share",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs!E66:H66 (including its full note), Main CEA rows 63-66 and 80-96 across all 20 locations, and recalc.py impact. The note on Inputs!E66 explicitly derives Inputs!H66 = 12.5 as a weighted average of ~15 years (for under-5 children) and ~7 years (for 5-14-year-olds) using the model's share of malaria cases averted in children under 5, which the note states as '~70%' (0.70*15 + 0.30*7 = 12.6). However, across all 20 location columns of the current workbook, Main CEA rows 82 and 83 (the exact rows multiplied by the resulting discounted income benefit in rows 95-96) yield an under-5 share of 90.6% (Togo, AA82/(AA82+AA83)) to 92.2% (Burkina Faso, I82/(I82+I83))—likely because the -69.1% external-validity haircut on 5+ spillover effects in Main CEA!H64 (=Inputs!H58) sharply reduced 5-14 averted cases without Inputs!H66 being updated. Applying the note's own weighting formula to the workbook's actual 90.6%-92.2% share gives 14.25 to 14.38 years (~14.3), nearly two years longer than the hardcoded 12.5. Category (stale-value), proposed value (~14.3), and moderate impact (-0.96% to -1.91% across all locations) are all confirmed.",
+  "impact_check": "recalc.py --set 'Inputs!H66=14.3': Main CEA!I193:AB193 fall in all 20 columns by -0.958% (Y193: 55.98446773 -> 55.44825284) to -1.91% (W193: 16.51671098 -> 16.20204228; I193: 13.31086766 -> 13.13038626, -1.36%; AB193: 6.664536426 -> 6.539520662, -1.88%). Main CEA!AA214 moves 8289.961259 -> 8226.224588 (-0.769%).",
+  "evidence": [
+    {
+      "cell": "Inputs!H66",
+      "value": 12.5
+    },
+    {
+      "cell": "Main CEA!H88",
+      "formula": "=Inputs!H66",
+      "value": 12.5
+    },
+    {
+      "cell": "Main CEA!H64",
+      "formula": "=Inputs!H58",
+      "value": -0.6912579
+    },
+    {
+      "cell": "Main CEA!I82",
+      "formula": "=I36*I76",
+      "value": 0.0006386812225
+    },
+    {
+      "cell": "Main CEA!I83",
+      "formula": "=I77*I81",
+      "value": 5.404769476e-05
+    },
+    {
+      "cell": "Main CEA!AA82",
+      "formula": "=AA36*AA76",
+      "value": 0.0004838149291
+    },
+    {
+      "cell": "Main CEA!AA83",
+      "formula": "=AA77*AA81",
+      "value": 5.024241551e-05
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
