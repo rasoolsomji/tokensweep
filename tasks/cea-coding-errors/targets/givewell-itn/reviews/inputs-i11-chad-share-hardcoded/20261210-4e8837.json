@@ -1,0 +1,36 @@
+{
+  "finding": "inputs-i11-chad-share-hardcoded",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs rows 10-16, their cell notes, and recalc.py behavior. In column I (Chad), cells I11, I12, I13, and I16 all share the identical note stating that GiveWell uses data from Guinea (column K) as a reference for Chad's AMF costs. Three of the four cells are live formulas referencing Guinea (I12 =K12, I13 =K13, I16 =K16), while I11 alone is a hardcoded float 0.9562847 matching K11 to all seven digits. Because rows 11-13 are complementary cost shares that must sum to 100%, hardcoding I11 while linking I12 and I13 to Guinea means any update to Guinea's cost split breaks Chad's share sum and causes Main CEA!I16 (total spending) to remain frozen while Main CEA!I21 (government spending) changes. No note distinguishes I11 from I12/I13/I16. Category (hardcoded-value), proposed fix (=K11), and latent impact are all confirmed.",
+  "impact_check": "With current inputs, setting Inputs!I11==K11 changes 0 cells. Latent check with recalc.py setting Inputs!K11=0.94 and Inputs!K13=0.06: without fix, Main CEA!I11 stays 0.9562847 while I13 becomes 0.06 (sum = 1.0163), Main CEA!I16 stays 1045713.688, I21 rises 45713.68757 -> 62742.82125, Main CEA!I203 falls 4.820299402 -> 4.804782946 (-0.322%), and I225 rises 15638.66725 -> 15748.12908 (+0.70%). With --set 'Inputs!I11==K11', I16 rises to 1063829.787, I21 rises to 63829.78723, Main CEA!I203 rises to 4.855905975 (+0.739%), and I225 falls to 15583.74744 (-0.351%).",
+  "evidence": [
+    {
+      "cell": "Inputs!I11",
+      "value": 0.9562847
+    },
+    {
+      "cell": "Inputs!K11",
+      "value": 0.9562847
+    },
+    {
+      "cell": "Inputs!I12",
+      "formula": "=K12",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!I13",
+      "formula": "=K13",
+      "value": 0.0437153
+    },
+    {
+      "cell": "Inputs!I16",
+      "formula": "=K16",
+      "value": 3.93785
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
