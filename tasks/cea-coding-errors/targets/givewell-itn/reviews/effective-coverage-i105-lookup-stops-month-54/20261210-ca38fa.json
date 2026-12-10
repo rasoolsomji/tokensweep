@@ -1,0 +1,43 @@
+{
+  "finding": "effective-coverage-i105-lookup-stops-month-54",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Effective coverage rows 105-107 and 124-126, Net decay model rows 69-89, and recalc.py before/after behavior. Every formula in Effective coverage!I105:P107 restricts INDEX/MATCH to rows 17:71 of 'Net decay model' (months 0-54), even though the monthly table continues uniformly through row 89 (month 72) with valid cumulative averages in columns D and I (D71 = 0.4132 down to D89 = 0.3113; I71 = 0.5261 down to I89 = 0.4023) and sibling lookups in Effective coverage rows 124-126 already search rows 17:89. Because MATCH in rows 105-107 omits the third argument (approximate match), any interval above 54 months silently clamps to month 54 without raising an error, while cost per year and residual-net rows (124-126) use the true interval. No note caps intervals at 54 months. Category (range-error), proposed fix ($17:$89; optionally also adding exact match ,0 as in rows 124-126), and latent impact are all confirmed.",
+  "impact_check": "With current inputs (33-45 months), widening I105:P107 to $17:$89 changes 0 outputs. Latent check with recalc.py setting Inputs!J74=60, M74=60, N74=60: without fix, Effective coverage!J106 -> 0.413158896 and M106/N106 -> 0.5261087521 (clamped at month 54), causing Main CEA!J203 to fall 14.62902526 -> 14.51223133 (-0.80%), M203 to fall 13.25042655 -> 12.3174119 (-7.04%), and N203 to fall 7.163000428 -> 6.771080466 (-5.47%). With the $17:$89 fix, J106 -> 0.3725203161 and M106/N106 -> 0.4789266286 (month 60), raising Main CEA!J203 to 17.24893719 (+17.9%), M203 to 15.44442281 (+16.6%), and N203 to 8.364341097 (+16.8%).",
+  "evidence": [
+    {
+      "cell": "Effective coverage!I105",
+      "formula": "=IF(I93<>\"-\",INDEX('Net decay model'!$I$17:$I$71,MATCH($H92,'Net decay model'!$G$17:$G$71)),\"-\")"
+    },
+    {
+      "cell": "Effective coverage!J106",
+      "formula": "=IF(J93<>\"-\",INDEX('Net decay model'!$D$17:$D$71,MATCH(J93,'Net decay model'!$B$17:$B$71)),\"-\")"
+    },
+    {
+      "cell": "Effective coverage!N125",
+      "formula": "=IFERROR(INDEX('Net decay model'!$J$17:$J$89,MATCH(N120,'Net decay model'!$G$17:$G$89,0)),\"-\")"
+    },
+    {
+      "cell": "Net decay model!G71",
+      "value": 54
+    },
+    {
+      "cell": "Net decay model!G89",
+      "value": 72
+    },
+    {
+      "cell": "Net decay model!I71",
+      "formula": "=AVERAGE(H$17:H71)",
+      "value": 0.5261087521
+    },
+    {
+      "cell": "Net decay model!I89",
+      "formula": "=AVERAGE(H$17:H89)",
+      "value": 0.402264306
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}

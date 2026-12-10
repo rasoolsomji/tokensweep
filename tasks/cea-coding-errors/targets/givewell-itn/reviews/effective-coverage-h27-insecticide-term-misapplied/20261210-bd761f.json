@@ -1,0 +1,47 @@
+{
+  "finding": "effective-coverage-h27-insecticide-term-misapplied",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Effective coverage rows 22-37, Inputs rows 46-48, the cited source workbook 1w48klZFrz ('LLIN - CTN comparison' rows 1-39, which was not available to the finding's author), and recalc.py before/after results. In Effective coverage!H27:H30, total coverage years lost sums three terms: nets lost to attrition (1-H9), remaining nets lost to physical damage (H9*H14), and an insecticide-decay term written as H9*H14*H$24 (and analogously H8*H20*H23 in H27, H10*H15*H$24 in H29, H11*H16*H$24 in H30). Multiplying the insecticide-loss proportion by H9*H14 applies insecticide decay exclusively to nets already counted as 100% lost to physical damage in term 2, double-counting physically damaged nets while leaving intact in-use nets H9*(1-H14) untouched. Checking 1w48klZFrz removes the author's remaining caveat: that workbook does not define insecticide decay as a fraction of physically damaged nets (it treats insecticide loss as an independent additive adjustment B32 = 0). No note justifies multiplying by damaged rather than undamaged nets. Category note: 'logic-slip' ('a term of a formula built from the wrong factor') fits better than 'other'. Claim, proposed fix using (1-H20)/(1-H14)/(1-H15)/(1-H16), and latent impact are all confirmed with high confidence.",
+  "impact_check": "With current inputs (Inputs!H47 = 0, H48 = 0), applying the fix changes 0 cells. Latent checks with recalc.py: (1) Inputs!H48 = 0.1: as written, Effective coverage!H37 falls 2.270537204 -> 2.230458923 (-1.77%) and Main CEA!M203 falls 13.25042655 -> 13.01320854 (-1.79%); with the fix, H37 falls to 2.062407864 (-9.17%) and Main CEA!M203 falls to 11.75760104 (-11.3%). (2) Inputs!H47 = 0.1 and H48 = 0.1 together: as written, H37 falls to 2.249383304 (-0.93%) and Main CEA!K203 falls 22.79223041 -> 22.58908019 (-0.89%); with the fix, H37 rises to 2.343483483 (+3.21%) and Main CEA!K203 rises to 23.4993273 (+3.10%), reversing the sign.",
+  "evidence": [
+    {
+      "cell": "Effective coverage!H27",
+      "formula": "=(1-H8)+(H8*H20)+(H8*H20*H23)",
+      "value": 0.0630812705
+    },
+    {
+      "cell": "Effective coverage!H28",
+      "formula": "=(1-H9)+(H9*H14)+(H9*H14*H$24)",
+      "value": 0.07907036297
+    },
+    {
+      "cell": "Effective coverage!H29",
+      "formula": "=(1-H10)+(H10*H15)+(H10*H15*H$24)",
+      "value": 0.293690887
+    },
+    {
+      "cell": "Effective coverage!H30",
+      "formula": "=(1-H11)+(H11*H16)+(H11*H16*H$24)",
+      "value": 0.5459453578
+    },
+    {
+      "cell": "Inputs!H47",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!H48",
+      "value": 0
+    },
+    {
+      "source": "1w48klZFrz",
+      "cell": "LLIN - CTN comparison!B36",
+      "formula": "=B35-(1-B8)-(B17-B25)-B32",
+      "value": 0.9840108716
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
