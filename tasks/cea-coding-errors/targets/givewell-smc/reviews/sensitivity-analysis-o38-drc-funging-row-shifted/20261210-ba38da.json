@@ -1,0 +1,44 @@
+{
+  "finding": "sensitivity-analysis-o38-drc-funging-row-shifted",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Sensitivity analysis rows 35-41 and Confidence intervals rows 35-39 via rows.py, trace.py, and recalc.py. In Sensitivity analysis, row 38 is 'Adjustment for leverage' (which does not exist on Confidence intervals; all 16 non-DRC locations use '-' in 25th/75th and a Simple CEA INDEX/MATCH in Best guess), and row 39 is 'Adjustment for funging' (which in all non-DRC columns E:N and AA:BM reads Confidence intervals row 38). Only in the four DRC groups (O:Z) are both rows shifted down by one: O38:Z38 hold ='Confidence intervals'!O38 (pointing at funging), and O39:Z39 hold ='Confidence intervals'!O39 (pointing at an empty row past the end of Confidence intervals). This matches an accidental fill-down from row 37 (where same-row alignment with Confidence intervals!O37:Z37 is valid). While DRC sensitivity analyses are currently '-' placeholders, the notes on O2/R2/U2/X2 explain only the placeholders, not reading the wrong row. Two minor notes on the record: (1) under TASK.md, impact.size fits 'latent' better than 'none' because filling in Confidence intervals!O38:Z38 as planned causes Sensitivity analysis!O38:Z38 to display funging values under leverage while leaving O39:Z39 blank; (2) proposed_fix corrects O39:Z39 but omits changing O38:Z38 away from ='Confidence intervals'!O38.",
+  "impact_check": "recalc.py --set \"Sensitivity analysis!O39:Z39=='Confidence intervals'!O38\": Sensitivity analysis!O39:Z39 change from '' to '-'; Main CEA!I193:AB193 all unchanged (+0%). Latent check with --set \"Confidence intervals!O38=-0.15\" --set \"Confidence intervals!P38=-0.1\" --set \"Confidence intervals!Q38=-0.05\": without fix, Sensitivity analysis!O38:Q38 (leverage row) become -0.15, -0.1, -0.05 while O39:Q39 (funging row) stay blank; Main CEA!I193:AB193 unchanged (+0%).",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!E38",
+      "value": "Adjustment for leverage"
+    },
+    {
+      "cell": "Sensitivity analysis!O38",
+      "formula": "='Confidence intervals'!O38",
+      "value": "-"
+    },
+    {
+      "cell": "Sensitivity analysis!E39",
+      "formula": "='Confidence intervals'!E38",
+      "value": "Adjustment for funging"
+    },
+    {
+      "cell": "Sensitivity analysis!N39",
+      "formula": "='Confidence intervals'!N38"
+    },
+    {
+      "cell": "Sensitivity analysis!O39",
+      "formula": "='Confidence intervals'!O39",
+      "value": ""
+    },
+    {
+      "cell": "Sensitivity analysis!AA39",
+      "formula": "='Confidence intervals'!AA38"
+    },
+    {
+      "cell": "Confidence intervals!E38",
+      "value": "Adjustment for funging"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
