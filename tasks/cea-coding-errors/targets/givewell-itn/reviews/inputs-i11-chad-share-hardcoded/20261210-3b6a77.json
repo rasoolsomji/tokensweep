@@ -1,12 +1,20 @@
 {
   "finding": "inputs-i11-chad-share-hardcoded",
-  "verdict": "",
-  "confidence": "",
-  "reasoning": "",
-  "impact_check": "",
-  "evidence": [],
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. Inputs rows 11:16 for Chad: I11 is a typed 0.9562847; I12, I13 and I16 are =K12, =K13, =K16. The same note sits on I11, I12, I13 and I16 ('We have not seen detailed cost information for AMF's programs in Chad. We use data from Guinea as a reference...'), and nothing on I11 sets it apart. I11 equals Guinea's K11 to all seven digits, and I11 + I12 + I13 = 0.9562847 + 0 + 0.0437153 = 1, so I11 is the complement of two cells that follow Guinea live. Both readers of I11 (Main CEA!I11 and LeverageFunging!I11) just copy it. Innocent explanations I tried: (1) a separate Chad figure from the cited cost analysis. That analysis is not public and not in sources/, so whence.py cannot settle it, but the note says no Chad cost data has been seen, and a separately sourced figure would not match Guinea to seven digits. (2) A deliberate freeze of the grantee share. Then the government share would be frozen too; freezing one of two complements while the other follows Guinea cannot be intended. (3) The same mix in another column: none, every other column of rows 11:16 is typed throughout. (4) The sister model in sources/1v3WuUPQEY: there Chad has its own typed cost figures in all of I11:I16 (I11 = 0.957403, I13 = 0.042597, I16 = 4.89) and no reference to another country, so it neither repeats nor corrects the construction; it does mean the slip does not survive in the newer version, which the finding says it could not check. Category and impact are right: hardcoded-value, latent. The proposed =K11 is the obvious fix.",
+  "impact_check": "My own runs. recalc.py --set 'Inputs!I11==K11': Main CEA!I203 4.820299402 -> 4.820299402, I225 15638.66725 -> 15638.66725 (no change today). --set 'Inputs!K11=0.94' --set 'Inputs!K13=0.06' with I11 left typed: Main CEA!I11 stays 0.9562847, I13 0.0437153 -> 0.06 (Chad's shares now sum to 1.0163), I16 stays 1045713.688, I21 45713.68757 -> 62742.82125, I203 4.820299402 -> 4.804782946 (-0.32%), while Guinea's K203 goes 22.79223041 -> 23.14188442 (+1.53%). Same two changes plus --set 'Inputs!I11==K11': I11 -> 0.94, I16 -> 1063829.787, I21 -> 63829.78723, I203 -> 4.855905975 (+0.74%). So Chad moves the wrong way without the correction, as the finding reports; my figures agree with its figures.",
+  "evidence": [
+    {"cell": "Inputs!I11", "value": 0.9562847},
+    {"cell": "Inputs!K11", "value": 0.9562847},
+    {"cell": "Inputs!I13", "formula": "=K13", "value": 0.0437153},
+    {"cell": "Inputs!I12", "formula": "=K12"},
+    {"cell": "Inputs!I16", "formula": "=K16"},
+    {"source": "1v3WuUPQEY", "cell": "Inputs!I11", "value": 0.957403},
+    {"source": "1v3WuUPQEY", "cell": "Inputs!I13", "value": 0.042597}
+  ],
   "agent": {
-    "model": "",
-    "harness": ""
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
   }
 }

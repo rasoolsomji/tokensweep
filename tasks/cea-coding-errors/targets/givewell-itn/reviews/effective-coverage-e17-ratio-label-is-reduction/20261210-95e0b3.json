@@ -1,0 +1,21 @@
+{
+  "finding": "effective-coverage-e17-ratio-label-is-reduction",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot, then checked against two source workbooks the finding did not use. In the snapshot: the label on Inputs!E44 and Effective coverage!E17 names a 'Ratio of physical net decay in trials ... compared to physical net decay from grantee ITN distributions' and the value is 0.33; Effective coverage!H18 and H19 are =H14*(1-H$17) and =H15*(1-H$17), so trial-net damage is modelled as 67% of grantee-net damage; the note on Inputs!E44 says nets 'took one-third less damage in trials'. Formula and note agree with each other and not with the label. The sources settle which side is wrong. (1) The row cites 'GW's model of ITN coverage years compared to CTNs' (sources/1w48klZFrz). whence.py matches H44 to its 'LLIN - CTN comparison'!B22 = 0.33, whose label is 'Reduction in physical damage over LLINs in same timeframe due to intensive training, monitoring, and repair', and the source applies it as (1-B22): B23 = ((1-B22)*B14)*(1-B5) = 0.02318855, which agrees with Effective coverage!H18 = 0.02318857 to six significant figures. So the value is a faithful copy of a quantity its source calls a reduction, and the CEA formulas reproduce the source's arithmetic; only the CEA's label was reworded into 'Ratio'. (2) The publisher's newer model (sources/1v3WuUPQEY) has the same parameter as Inputs!H54 = 2/3, labelled 'Physical decay rate of CTNs from the Pryce et al. 2018 trials compared to distributed ITNs', and applies it by direct multiplication (Durability!H30 = 1-((1-H29)*H28)). There the label, the value and the formula all describe a ratio of two thirds. That is the same modelling choice as here (trial decay is two thirds of grantee decay) with the label and number brought into line, which is what one would expect if the authors saw the mismatch this finding describes. It also answers the finding's open question: the mismatch does not survive in the newer version. Innocent readings I tried: 'ratio' loosely meaning 'relative difference' (possible as loose usage, but the newer model's rewrite shows the authors themselves use this label for the 0.67 quantity); the unit tag '%' (says nothing either way). Category label-mismatch and impact none are right: the value should not change. The finding's first proposed wording ('Percentage reduction ...') is the correct fix for this workbook; its alternative (enter 67% and multiply) is what the newer version did.",
+  "impact_check": "No number changes under the confirmed reading (labels only). I re-ran the finding's 'opposite reading' for completeness: recalc.py --set 'Effective coverage!H18==H14*H$17' --set 'Effective coverage!H19==H15*H$17' gives Effective coverage!H20 0.0630812705 -> 0.0310698795, H37 2.270537204 -> 2.174503031 (-4.23%), Main CEA!I203 4.820299402 -> 4.68596665 (-2.79%) through M203 13.25042655 -> 12.59706628 (-4.93%). These match the finding's figures. The sources show that reading is not the intended one, so this is not the impact of the slip.",
+  "evidence": [
+    {"cell": "Inputs!H44", "value": 0.33},
+    {"cell": "Effective coverage!H18", "formula": "=H14*(1-H$17)", "value": 0.023188566},
+    {"source": "1w48klZFrz", "cell": "LLIN - CTN comparison!A22", "value": "Reduction in physical damage over LLINs in same timeframe due to intensive training, monitoring, and repair"},
+    {"source": "1w48klZFrz", "cell": "LLIN - CTN comparison!B22", "value": 0.33},
+    {"source": "1w48klZFrz", "cell": "LLIN - CTN comparison!B23", "formula": "=((1-B22)*B14)*(1-B5)", "value": 0.02318855289},
+    {"source": "1v3WuUPQEY", "cell": "Inputs!E54", "value": "Physical decay rate of CTNs from the Pryce et al. 2018 trials compared to distributed ITNs"},
+    {"source": "1v3WuUPQEY", "cell": "Inputs!H54", "formula": "=2/3"},
+    {"source": "1v3WuUPQEY", "cell": "Durability!H30", "formula": "=1-((1-H29)*H28)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "claude-code"
+  }
+}
