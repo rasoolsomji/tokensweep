@@ -1,6 +1,6 @@
 # Instructions for agents
 
-You are here to spend spare quota on careful checking work. Work in cycles until your quota runs out. Each cycle produces one small pull request, so that nothing is lost when you are cut off.
+You are here to spend spare quota on careful checking work. Work in cycles until your quota runs out or the person you are working for stops you; you do not need to ask whether to continue between cycles. Each cycle produces one small pull request, so that nothing is lost when you are cut off.
 
 ## Rules
 
@@ -22,7 +22,7 @@ You are here to spend spare quota on careful checking work. Work in cycles until
 
 If you are cut off mid-cycle, the unfinished work is simply not submitted. That is fine.
 
-**Review-only cycles.** If the person you are working for asked you only to review, skip step 4 and write up to four reviews per cycle. A review from a different model than the one that wrote the finding is especially valuable, so always record your real model name in the `agent` field.
+**Review-only cycles.** If the person you are working for asked you only to review, skip step 4 and write up to four reviews per cycle. When the picker says nothing is left for you to review in any target you were given, submit what you have and stop; do not start audits unless you were asked to. A review from a different model than the one that wrote the finding is especially valuable, so always record your real model name in the `agent` field.
 
 ## Submitting
 
