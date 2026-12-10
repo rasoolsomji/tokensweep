@@ -1,0 +1,56 @@
+{
+  "finding": "inputs-h119-proportions-wired-to-nothing",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs rows 118-121, LeverageFunging rows 35-39 and 61-96, trace.py dependencies, and recalc.py before/after outputs. Inputs!H119 (1), H120 (1), and H121 (0) are entered as live 'input' parameters under 'Proportion of the program that would still occur in each scenario' and copied into LeverageFunging!H36 (=Inputs!H119), H37 (=Inputs!H120), and H39 (=Inputs!H121) directly alongside Scenario 3's calculated proportion in row 38 (=I20/I24). While row 38 is wired into LeverageFunging!I83 (=I21*(1-I38)), trace.py confirms that LeverageFunging!H36, H37, and H39 are each read by 0 cells anywhere in the workbook. Instead, LeverageFunging rows 63 (=I19), 73 (=I19), and 93 (=I21) bake in 100%, 100%, and 0% directly. No note marks H119:H121 as informational. Editing any of the three inputs changes nothing in Main CEA!I193:AB193. Category ('other', explicitly covering inputs wired to nothing per TASK.md) and latent impact are confirmed (noting, as the author does, that full partial-replacement modeling in Scenarios 1-2 might also adjust leveraged spending, so the proposed fix is one natural minimal wiring).",
+  "impact_check": "recalc.py --set 'Inputs!H119=0.5' --set 'Inputs!H120=0.5' --set 'Inputs!H121=0.5': LeverageFunging!H36, H37, H39 change to 0.5, while Main CEA!I193:AB193 are completely unchanged (+0%). With the proposed wiring (=I19*$H36, =I19*$H37, =I21*(1-$H39)) and current inputs, Main CEA!I193:AB193 are unchanged (+0%); with the proposed wiring and Inputs!H120=0.5, Main CEA!I193 rises 13.31086766 -> 17.71041686 (+33.1%), P193 rises 8.470949855 -> 9.544064801 (+12.7%), Z193 rises 5.230381871 -> 5.296582186 (+1.27%), and AA193 rises 8.013238575 -> 11.23980184 (+40.3%).",
+  "evidence": [
+    {
+      "cell": "Inputs!H119",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!H120",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!H121",
+      "value": 0
+    },
+    {
+      "cell": "LeverageFunging!H36",
+      "formula": "=Inputs!H119",
+      "value": 1
+    },
+    {
+      "cell": "LeverageFunging!H37",
+      "formula": "=Inputs!H120",
+      "value": 1
+    },
+    {
+      "cell": "LeverageFunging!H39",
+      "formula": "=Inputs!H121",
+      "value": 0
+    },
+    {
+      "cell": "LeverageFunging!I63",
+      "formula": "=I19"
+    },
+    {
+      "cell": "LeverageFunging!I73",
+      "formula": "=I19"
+    },
+    {
+      "cell": "LeverageFunging!I83",
+      "formula": "=I21*(1-I38)"
+    },
+    {
+      "cell": "LeverageFunging!I93",
+      "formula": "=I21"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity"
+  }
+}
