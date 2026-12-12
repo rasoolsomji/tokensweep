@@ -1,0 +1,15 @@
+# Notes: Inputs from CEA
+
+- **A3**: See the published ITN CEA here: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?usp=sharing
+- **E6**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1266854728#gid=1266854728&range=44:44
+- **E9**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=24:24
+- **E10**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=31:31
+- **E11**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=38:38
+- **E14**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=26:26
+- **E15**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=33:33
+- **E16**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=40:40
+- **E19**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=53:53
+- **E20**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=56:56
+- **E21**: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=61:61
+- **E24**: Calculated from coverage rows 65-67 from the published ITN CEA: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1593899921#gid=1593899921&range=65:67. For each country: the proportion of children under 5 who would sleep under nets from sources other than routine channels (Coverage row 65), multiplied by (1 + that country's adjustment for access to these nets, relative to DRC) (Coverage row 67). Chad: 10% × (1 + 30%) = 13% DRC: 10% × (1 + 0%) = 10% PMI states: 10% × (1 - 50%) = 5% Zambia: 10% × (1 - 30%) = 7% Côte d'Ivoire: 4.54% × (1 + 0%) = 4.54% This is net use before any reduction for nets wearing out.
+- **E27**: Calculated from Main CEA rows 61-71 in the published ITN CEA: https://docs.google.com/spreadsheets/d/1v3WuUPQEY9WULeL-CZVqylCv80GZ6TyDtIGpVB4Hofg/edit?gid=1266854728#gid=1266854728&range=61:71 The calculation is the share of the benefit of a distribution that would have happened anyway: effective coverage among children under 5 with no distribution (Main CEA row 61), divided by average effective coverage over the 3 years after a distribution (Main CEA rows 65, 68 and 71). Chad: 3 × 17.93% / (59.87% + 42.88% + 31.38%) = 40.11% DRC: 3 × 16.78% / (71.18% + 42.18% + 25.33%) = 36.29% PMI states: 3 × 15.75% / (65.26% + 50.97% + 39.24%) = 30.39% Zambia: 3 × 19.05% / (64.66% + 46.72% + 33.90%) = 39.34% Côte d'Ivoire: 3 × 18.12% / (63.60% + 45.85% + 33.14%) = 38.12% Note that the ITN CEA does not show these figures directly because it already includes this spreadsheet's age-skew adjustment.

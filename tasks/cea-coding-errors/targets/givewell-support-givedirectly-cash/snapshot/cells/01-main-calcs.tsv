@@ -1,0 +1,241 @@
+cell	type	value	format	formula	link
+A1	s	Main calculations			
+F1	s	unit			
+G1	s	type			
+H1	s	Overall			
+E2	s	Final cost-effectiveness estimate (pulled from below for visibility)			
+F2	s	xcash		='Main calcs'!F93	
+G2	s	calc		='Main calcs'!G93	
+H2	n	1	#,##0.0	='Main calcs'!H93	
+A3	s	Costs			
+C5	s	Total funding transferred to households			
+E6	s	Grant size			
+F6	s	$			
+G6	s	input	0		
+H6	n	1000000	"$"#,##0	=Inputs!H6	
+E7	s	Proportion of total costs transferred to households			
+F7	s	%			
+G7	s	input	0		
+H7	n	0.83	0%	=Inputs!H9	
+E8	s	Total funding transferred to households			
+F8	s	$			
+G8	s	calc			
+H8	n	830000	"$"#,##0	=H6*H7	
+A10	s	Outputs			
+C12	s	Cash transfers			
+E13	s	Size of cash transfer per household			
+F13	s	$			
+G13	s	input	0		
+H13	n	1000	"$"#,##0	=Inputs!H14	
+E14	s	Number of cash transfers made			
+F14	s	#			
+G14	s	calc	0		
+H14	n	830	#,##0	=H8/H13	
+E15	s	People per household			
+F15	s	#			
+G15	s	input	0		
+H15	n	4.7	#,##0.0	=Inputs!H15	
+E16	s	Size of cash transfer per person			
+F16	s	$			
+G16	s	calc	0		
+H16	n	212.7659574	"$"#,##0	=H13/H15	
+A18	s	Outcomes			
+C20	s	Baseline consumption			
+E21	s	Baseline annual consumption per capita			
+F21	s	nom. $			
+G21	s	input	#,##0		
+H21	n	285.92	"$"#,##0	=Inputs!H20	
+C23	s	Investment returns			
+E24	s	Percentage of transfers invested			
+F24	s	%			
+G24	s	input			
+H24	n	0.39	0%	=Inputs!H23	
+E25	s	Amount invested per person			
+F25	s	$			
+G25	s	calc			
+H25	n	82.9787234	"$"#,##0	=H16*H24	
+E26	s	Return on investment			
+F26	s	%			
+G26	s	input			
+H26	n	0.1	0%	=Inputs!H24	
+E27	s	Annual increase in consumption per person from investment returns			
+F27	s	nom. $			
+G27	s	calc			
+H27	n	8.29787234	"$"#,##0.00	=H25*H26	
+E28	s	Annual increase in ln(consumption) per person from investment returns			
+F28	s	ln($)			
+G28	s	calc	#,##0		
+H28	n	0.02860850386	0.00	=ln(H21+H27)-ln(H21)	
+E29	s	Years of investment benefits			
+F29	s	#			
+G29	s	input			
+H29	n	10		=Inputs!H25	
+E30	s	Discount rate for future benefits			
+F30	s	%			
+G30	s	input	#,##0		
+H30	n	0.04	0%	=Inputs!H26	
+E31	s	Present value of future increases in ln(consumption) per person (excluding the last year of expected benefits)			
+F31	s	ln($)			
+G31	s	calc			
+H31	n	0.2127137131	#,##0.00	=PV(H30,(H29-1),-H28)	
+E32	s	Percent of investment returned when benefits end			
+F32	s	%			
+G32	s	input			
+H32	n	0.2	0%	=Inputs!H27	
+E33	s	Present value of ln(consumption) increase in the last year of expected benefits			
+F33	s	ln($)			
+G33	s	calc			
+H33	n	0.05639702837	0.00	=(ln(H21+H25*(H26+H32))-ln(H21))/(1+H30)^H29	
+E34	s	Present value of all future increases in ln(consumption) per person			
+F34	s	ln($)			
+G34	s	calc			
+H34	n	0.2691107414	#,##0.00	=H31+H33	
+C36	s	Short-term consumption			
+E37	s	Percentage of transfers not invested			
+F37	s	%			
+G37	s	calc	#,##0		
+H37	n	0.61	0%	=1-H24	
+E38	s	Increase in short-term consumption per person from funds transferred			
+F38	s	$			
+G38	s	calc	#,##0		
+H38	n	129.787234	"$"#,##0	=H16*H37	
+E39	s	Short-term increase in ln(consumption) per person from funds transferred			
+F39	s	ln($)			
+G39	s	calc	#,##0		
+H39	n	0.3742691968	0.00	=ln(H21+H38)-ln(H21)	
+C41	s	Total present value of cash transfers			
+E42	s	Total present value of cash transfer per person in terms of increases in ln(consumption)			
+F42	s	ln($)			
+G42	s	calc			
+H42	n	0.6433799382	#,##0.00	=H34+H39	
+E43	s	Discount to the benefits of cash from potential negative spillover effects on consumption			
+F43	s	%			
+G43	s	input			
+H43	n	-0.05	0%	=Inputs!H30	
+E44	s	Total present value of cash transfer per person, accounting for spillovers			
+F44	s	ln($)			
+G44	s	calc			
+H44	n	0.6112109413	0.00	=H42*(1+H43)	
+E45	s	Total units of increase in ln(consumption) per household			
+F45	s	ln($)			
+G45	s	calc			
+H45	n	2.872691424	0.00	=H15*H44	
+A47	s	Value of outcomes			
+C49	s	Units of value generated from cash transfers			
+E50	s	Number of transfers made			
+F50	s	#			
+G50	s	calc			
+H50	n	830		=H8/H13	
+E51	s	Total units of increase in ln(consumption)			
+F51	s	ln($)			
+G51	s	calc			
+H51	n	2384.333882	0	=H45*H50	
+E52	s	Value assigned to increasing ln(consumption) by one unit for one person for one year			
+F52	s	#			
+G52	s	input			
+H52	n	1.442695041	0.00	=Inputs!H36	
+E53	s	Total units of value generated			
+F53	s	#			
+G53	s	calc			
+H53	n	3439.866667	#,##0	=H51*H52	
+E54	s	Units of value generated per dollar spent			
+F54	s	#			
+G54	s	calc			
+H54	n	0.003439866667	#,##0.000	=H53/H6	
+C56	s	Contribution of each outcome to overall cost-effectiveness			
+E57	s	Percent of modeled benefits coming from investment returns in the future			
+F57	s	%			
+G57	s	calc			
+H57	n	0.4182765509	0%	=H34/H42	
+E58	s	Percent of modeled benefits coming from short-term consumption increases			
+F58	s	%			
+G58	s	calc			
+H58	n	0.5817234491	0%	=H39/H42	
+A60	s	Adjustments			
+C62	s	Supplemental charity-level adjustments			
+D63	s	Risk of wastage			
+E64	s	Double treatment			
+F64	s	%			
+G64	s	input			
+H64	n	0	0%	=Inputs!H42	
+E65	s	Ineffective goods			
+F65	s	%			
+G65	s	input			
+H65	n	0	0%	=Inputs!H43	
+E66	s	Goods purchased and left in storage until they expire / cash doesn't receive recipients or is taken back from them inappropriately			
+F66	s	%			
+G66	s	input			
+H66	n	-0.03	0%	=Inputs!H44	
+E67	s	Total adjusment for risk of wastage			
+F67	s	%			
+G67	s	calc			
+H67	n	-0.03	0%	=SUM(H64:H66)	
+D68	s	Quality of monitoring and evaluation			
+E69	s	Misappropriation without monitoring results			
+F69	s	%			
+G69	s	input			
+H69	n	0	0%	=Inputs!H46	
+E70	s	Misappropriation without monitoring results			
+F70	s	%			
+G70	s	input			
+H70	n	0	0%	=Inputs!H47	
+E71	s	Total adjustment for quality of monitoring and evaluation			
+F71	s	%			
+G71	s	calc			
+H71	n	0	0%	=SUM(H69:H70)	
+D72	s	Confidence in funds being used for intended purpose			
+E73	s	Change of priorities			
+F73	s	%			
+G73	s	input			
+H73	n	0	0%	=Inputs!H49	
+E74	s	Non-funding bottlenecks			
+F74	s	%			
+G74	s	input			
+H74	n	0	0%	=Inputs!H50	
+E75	s	Within-org fungibility			
+F75	s	%			
+G75	s	input			
+H75	n	-0.05	0%	=Inputs!H51	
+E76	s	Total adjustment for confidence in funds being used for intended purpose			
+F76	s	%			
+G76	s	calc			
+H76	n	-0.05	0%	=SUM(H73:H75)	
+D78	s	Total supplemental charity-level adjustment			
+F78	s	%			
+G78	s	calc			
+H78	n	-0.08	0%	=sum(H67,H71,H76)	
+C80	s	Supplemental intervention-level adjustments			
+E81	s	Changes in purchasing power parity (PPP) and exchange rates			
+F81	s	%			
+G81	s	input			
+H81	n	-0.07	0%	=Inputs!H54	
+E82	s	Developmental effects			
+F82	s	%			
+G82	s	input			
+H82	n	0.05	0%	=Inputs!H55	
+E83	s	Reduced morbidity			
+F83	s	%			
+G83	s	input			
+H83	n	0.04	0%	=Inputs!H56	
+E84	s	Child mortality effects			
+F84	s	%			
+G84	s	input			
+H84	n	0.04	0%	=Inputs!H57	
+D86	s	Total supplemental intervention-level adjustment			
+F86	s	%			
+G86	s	calc			
+H86	n	0.06	0%	=sum(Inputs!H54:H57)	
+A88	s	Cost-effectiveness (after all adjustments)			
+C90	s	Cost-effectiveness after all adjustments			
+E91	s	Total units of value generated, after accounting for all adjustments			
+F91	s	UoV			
+G91	s	calc	0.0		
+H91	n	3354.557974	#,##0	=H53*(1+H78)*(1+H86)	
+E92	s	Units of value generated per philanthropic dollar spent, after accounting for all adjustments			
+F92	s	UoV / $			
+G92	s	calc			
+H92	n	0.003354557974	#,##0.000	=H91/H6	
+E93	s	Cost-effectiveness in terms of multiples of GiveDirectly's unconditional cash transfer program, after all adjustments			
+F93	s	xcash			
+G93	s	calc			
+H93	n	1	#,##0.0	=H92/H92	

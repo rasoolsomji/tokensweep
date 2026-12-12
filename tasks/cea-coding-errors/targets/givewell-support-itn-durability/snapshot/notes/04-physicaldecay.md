@@ -1,0 +1,28 @@
+# Notes: PhysicalDecay
+
+- **A1**: We identified the studies used in this tab by searching for President's Malaria Initiative (PMI) durability studies, and supplemented those with other non-PMI longitudinal durability studies. we did not systematically search for those non-PMI studies. We could get a more precise estimate by spending more time to incorporate more studies, but have not done so as we do not think the would fundamentally change the estimates we derive.
+- **F1** [also J1 N1]: This only assesses nets that weren't lost to any cause (see Attrition tab)
+- **A2**: Data from PMI studies pulled from the "Durability of Campaign LLINs" sections of each report (Physical Integrity tables)
+- **F2** [also J2 N2]: In most of the durability studies conducted by PMI, this is referred to as "baseline". Note that the timing isn't always exactly 6 months, for example, we found 3 months in Liberia, 1-6 months for Burkina Faso, and 6 months for Ghana. Journal articles generally reported on 6 months findings, and those are shown here.
+- **A3** [also A4 A5]: All figures roughly read off https://parasitesandvectors.biomedcentral.com/articles/10.1186/s13071-024-06504-1/figures/2
+- **J3** [also K3 L3 M3 J4 K4 L4 M4 J5 K5 L5 M5]: https://parasitesandvectors.biomedcentral.com/articles/10.1186/s13071-024-06504-1/tables/2
+- **A6** [also A7 A8 A9]: All figures roughly read off the chart on p. 9.
+- **A10** [also A11]: Table 19, p.26
+- **A12** [also A13 A14 A15]: Table 16, p. 45
+- **A16** [also A17]: p. 1
+- **A18** [also A19 A28]: Table 16, p. 23
+- **A20**: Table 16, p. 24. We take averages of data from Grand Gedeh and Lofa, as both used DuraNets.
+- **A21** [also A22]: Table 16, p. 22
+- **A23** [also A24 A25]: Table 17, p. 32
+- **A26** [also A27]: Table 17, p. 33
+- **E26** [also E35 E36]: This cell capture number of nets in arm at 12 months (data was not collected at a 6-month baseline)
+- **A29** [also A30]: Table 13, p. 31
+- **A31** [also A32]: Table 13, p. 28
+- **A33** [also A34]: Table 13, p. 30
+- **A35** [also A36]: Table 11, p. 21
+- **A37**: Table 13, p. 33
+- **A38** [also A39]: Table 13, p. 34
+- **A40**: Table 7, pdf p. 19
+- **A41**: Table 8, p. 34, 35
+- **B41**: From the study, it is not clear which net type was used in which of the four provinces (Tigray, Amhara, Oromia, SSNPR). Therefore, we report on pooled outcomes.
+- **E41**: This cell capture number of nets in arm at 12 months (data was not collected at a 6-months)

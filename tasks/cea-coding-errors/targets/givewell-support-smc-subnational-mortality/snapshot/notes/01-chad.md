@@ -1,0 +1,31 @@
+# Notes: Chad
+
+- **A2**: According to 2021 census estimates: hhttps://www.citypopulation.de/en/ivorycoast/cities/
+- **A3**: Very rough guess based on comparing the map from Malaria Consortium's concept note and MAP's map
+- **D5**: Archived MAP data on national incidence and mortality rate: https://files.givewell.org//files/DWDA%202009/Malaria%20Consortium/MAP_October2024_NationalUnit_data_rates.csv
+- **J5**: Archived MAP data on subnational mortality count: https://files.givewell.org//files/DWDA%202009/Malaria%20Consortium/MAP_October2024_SubnationalUnit_data_counts.csv Archived MAP data on subnational incidence and mortality rate: https://files.givewell.org//files/DWDA%202009/Malaria%20Consortium/MAP_October2024_SubnationalUnit_data_rates.csv
+- **A6**: Malaria Consortium, Chad SMC target population for 2026: https://files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Chad_SMC_Target_Population_2025_26.xlsx
+- **A9**: National-level data from GBD 2021: https://vizhub.healthdata.org/gbd-results?params=gbd-api-2021-permalink/3de052545c253c336196341ff0ed1aee Regional data from Malaria Atlas Project (accessed October 2024): https://data.malariaatlas.org/
+- **A10**: National-level data from GBD 2021. Regional data from Malaria Atlas Project: https://malariaatlas.org/trends/country/UGA
+- **C10** [also C11 C12 C13 C14]: https://clients.ihme.services/permalink/c96a72272ecd8ae6e04872d0d2338a59
+- **A11** [also A12 A13 A14]: National-level data from GBD 2021. Region-level data calculated in proportion to age distribution of malaria deaths in national-level data (see cell formulas).
+- **A18** [also A21]: Data from Malaria Atlas Project (accessed October 2024): https://data.malariaatlas.org/
+- **A19**: National-level data from GBD 2021 https://vizhub.healthdata.org/gbd-results?params=gbd-api-2021-permalink/c9e7f9c1deb5d8979fcdd1013aade8f0 Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas).
+- **C19**: https://clients.ihme.services/permalink/8b85f7911c019dcdf493086731789d56
+- **C20**: The source data is presented as a percentage, hence we multiply it by 1000 to convert units to per 1,000 livebirths. http://ihmeuw.org/6n3j
+- **E20**: "Infant and child mortality fell from 203 per 1000 live births in 2004 to 122 per 1000 live births in 2019, a reduction of 60.09% (Figure 8)."
+- **L20** [also M20]: Figure 8
+- **A22**: National-level data from GBD 2021: https://vizhub.healthdata.org/gbd-results?params=gbd-api-2021-permalink/ae84b171a72edc1f6dc2487a3f507210 Region-level data calculated in proportion to age distribution of malaria incidence in national-level data (see cell formulas).
+- **A23** [also A26]: https://malariaatlas.org/trends/country/UGA
+- **C23** [also C24]: https://clients.ihme.services/permalink/cbafcfc999918072569d174efd688874
+- **A24**: National-level data from GBD 2021. Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas).
+- **C26** [also C27 C28]: https://clients.ihme.services/permalink/03b409e69cf7834e724617349a0b1ea4
+- **E26**: "The adjusted incidence of malaria was, on average, 374 cases per 1000 people in the country. However, it varied according to health districts. "
+- **L26** [also M26]: Figure 2
+- **A27** [also A28]: Using GBD 2021 for the national figure and imputing the regional value
+- **E27**: "The incidence adjusted for laboratory confirmation and malaria attendance rates per 1000 person-years in children under five (5) years old was 788 cases per 1000 children nationwide but varied by district."
+- **E30**: "The average prevalence of malaria infection in the general population (Figure 4) is 40.8% with a disparity according to the provinces."
+- **L30** [also M30]: Figure 4
+- **E31**: "The average prevalence of malaria infection in children aged 6–59 months (Figure 5) old was 40.9%, with variation by province."
+- **L31**: Figure 5
+- **M31**: "It was, on average, 40.9% with a variation by province (Figure 4): Lac 1.3%, Ennedi Est 6.8%, Batha 18.8%, Chari-Baguirmi 37.4%, Mayo-Kebbi Est 50.9%, Mandoul 68.4 and Tandjilé 80.3%. "

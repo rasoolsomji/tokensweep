@@ -28,4 +28,4 @@
 - About half of `Sensitivity analysis` (rows 9 to 25) imports results from a separate workbook that is not public, using Google-only functions (`IMPORTRANGE`). The export keeps only the stored results. The view shows the original formulas, recovered from the export's wrapper, so you can check what they ask for; you cannot check what the other workbook returned beyond internal consistency.
 - `Inputs` pulls many burden figures from the `GBD estimates` tab with Google's `FILTER`. These are recovered and recomputed like any other formula.
 - `recalc.py` reproduces 6,258 of the 6,858 formulas exactly. The other 600 are the imports above and keep their stored values.
-- `sources/` holds snapshots of the 27 public spreadsheets this workbook cites, including GiveWell's malaria-burden analysis, from which many typed values in `Inputs` are taken.
+- `sources/` holds snapshots of the 27 public spreadsheets this workbook cites, including GiveWell's malaria-burden analysis, from which many typed values in `Inputs` are taken. Most of them are now targets of their own (`targets/givewell-support-*`): an error inside one of those belongs there.

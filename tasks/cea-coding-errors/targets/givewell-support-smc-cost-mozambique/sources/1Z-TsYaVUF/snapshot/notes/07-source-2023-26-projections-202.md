@@ -1,0 +1,3 @@
+# Notes: Source 2023-26 projections (202
+
+- **E7**: This estimate deviates from the estimate in Malaria Consortium's room for more funding analysis due to a sharp decline in the value of the Nigerian Naira in 2023. "the Nigerian naira experienced a sharp decline in value on the foreign exchange market In July 2023. In response, the exchange rate Malaria Consortium uses for accounting and forecasting purposes dropped by around 75%, which has resulted in substantially reduced expenditure in USD terms. We currently expect the total 2023 philanthropic expenditure for SMC in Nigeria (excluding digital, research and external relations) to be in the region of USD 35.16m." Email from Malaria Consortium, November 2023 (unpublished)

@@ -1,0 +1,87 @@
+cell	type	value	format	formula	link
+A1	s	DRC - Kasai Oriental			
+C1	s	Colour key:			
+D1	s	Original/raw data			
+D2	s	GiveWell calculation			
+F2	n	0.0034	0.00%		
+D3	s	GiveWell input			
+F3	n	0.31	0%		
+D4	s	Imputed data			
+F4	n	-0.16	0%		
+A5	s	National 'Annual malaria mortality rate among 1-59-month-olds' from CEA			
+B5	n	0.00374136	0.00%	=F2*(1+F3)*(1+F4)	
+A7	s	Part 1 of adjustment: Provincial-National comparison			
+B8	s	DRC			
+C8	s	Kasai Oriental			
+D8	s	Net-recipient areas			
+A9	s	Population			
+C9	n	3601000	#,##0		
+D9	n	3601000	#,##0	=sum(C9)	
+A11	s	All-ages malaria mortality rate per 100,000 people per year - GBD			
+B11	n	69.3703538	0.00	='GBD data'!H5	
+A12	s	All-ages malaria mortality rate per 100,000 people per year - MAP			
+B12	n	67.23537314	0.00	='MAP data - National'!G2	
+C12	n	54.9314	0.00	='MAP data - Subnational'!H178	
+A13	s	Under-5 malaria mortality rate per 100,000 people per year - GBD			
+B13	n	353.0784241	0.00	='GBD data'!H4	
+A16	s	Ratio of GBD U5 malaria mortality to GBD all ages malaria mortality rates			
+B16	n	5.089759599	0.00	=B13/B11	
+A17	s	Ratio of MAP all ages malaria mortality to GBD all ages malaria mortality rates			
+B17	n	0.9692234428	0.00	=B12/B11	
+A19	s	Under-5 malaria mortality rate per 100,000 people per year - MAP imputed			
+B19	n	342.2118858	0.00	=B12*B16	
+C19	n	279.5876204	0.00	=$B$19/$B$12*C12	
+D19	n	279.5876204	0.00	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C19,C9)"),279.58762041238685)	
+A20	s	Under-5 mortality rate, deaths per 1,000 live births - UN IGME			
+B20	n	78.15		='UN IGME data'!B32	
+A22	s	Adjustment factor: Under-5 malaria mortality rate			
+B22	n	0.8170014895	0.000	=D19/B19	
+A23	s	Adjustment factor: Under-5 all-cause death rate			
+A25	s	Weight on U5 malaria mortality adjustment			
+B25	n	1			
+A26	s	Weight on U5 ACM adjustment			
+B26	n	0			
+A28	s	Overall adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting			
+B28	n	0.8170014895	0.000	=B22*B25+B23*B26	
+C28	n	-0.1829985105	0.00%	=B28-1	
+A29	s	Adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting - With 50% haircut			
+B29	n	0.9085007447	#,##0.000	=((B28-1)*0.5)+1	
+C29	n	-0.09149925527	0.00%	=B29-1	
+A30	s	Malaria mortality rate among 1-59 month olds - Adjusted for subnational targetting			
+B30	n	0.003399028346	0.00%	=B29*B5	
+A32	s	Overall adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting			
+B32	n	0.8170014895	0.000	=B25*B22	
+C32	n	-0.1829985105	0.00%	=B32-1	
+A33	s	Adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting - With 75% haircut			
+B33	n	0.9542503724	#,##0.000	=((B32-1)*0.25)+1	
+C33	n	-0.04574962763	0.00%	=B33-1	
+A34	s	Malaria mortality rate among 1-59 month olds - Adjusted for subnational targetting			
+B34	n	0.003570194173	0.00%	=B33*B5	
+A36	s	Part 2 of adjustment: Within-province health zone comparison			
+A37	s	Provincial average incidence - AMF			
+B37	n	214.0990685	0	='AMF Source Data - KO'!E22	
+A38	s	Provincial average prevalence - AMF			
+B38	n	0.266329729	0%	='AMF Source Data - KO'!D22	
+A39	s	Provincial average mortality - AMF			
+B39	n	7.199019728	0	='AMF Source Data - KO'!F22	
+A41	s	K-O health zones 4-5 average incidence - AMF			
+B41	n	184.3476731	0	='AMF Source Data - KO'!E23	
+A42	s	K-O health zones 4-5 average prevalence - AMF			
+B42	n	0.2325841697	0%	='AMF Source Data - KO'!D23	
+A43	s	K-O health zones 4-5 average mortality - AMF			
+B43	n	2.487992307	0	='AMF Source Data - KO'!F23	
+A45	s	Adjustment factor: Incidence			
+B45	n	0.8610391177	#,##0.000	=B41/B37	
+C45	n	-0.1389608823	#,##0.000	=B45-1	
+A46	s	Adjustment factor: Prevalence			
+B46	n	0.8732940573	#,##0.000	=B42/B38	
+C46	n	-0.1267059427	#,##0.000	=B46-1	
+A47	s	Adjustment factor: Mortality			
+B47	n	0.3456015403	#,##0.000	=B43/B39	
+C47	n	-0.6543984597	#,##0.000	=B47-1	
+A49	s	Within province health zone adjustment factor			
+B49	n	0.6933115718	#,##0.000	=AVERAGE(B45:B47)	
+C49	n	-0.3066884282	0.00%	=B49-1	
+A51	s	Final K-O adjustment factor			
+B51	n	0.6615928255	0.000	=B33*B49	
+C51	n	-0.3384071745	0.00%	=B51-1	

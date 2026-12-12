@@ -1,0 +1,82 @@
+cell	type	value	format	formula	link
+A2	s	Inputs for value of counterfactual government health spending			
+A3	s	What percent of counterfactual government health spending is spent on programs targeting under-5s?			
+B3	s	What proportion of government funding spent on our programs would otherwise have been spent on programs aimed at preventing child deaths	#,##0.000		
+C3	n	0.454	0%		
+D3	n	0.454	0%	=$C3	
+A4	s	What is the cost per under-5 life saved for marginal government money spent on under-5s?			
+B4	s	How much government spending does it take to prevent one child death?	#,##0.000		
+C4	n	12254.19241	"$"#,##0		
+D4	n	12254.19241	#,##0	=$C4	
+A5	s	For every $10,000 spent on health by the government, how many under 5 deaths are prevented?			
+D5	n	0.3704854509	0.00	=10000*D3/D4	
+A6	s	What % of counterfactual government health spending is spent on programs targeting adults?			
+B6	s	What proportion of government funding spent on our programs would otherwise have been spent on programs aimed at preventing adult deaths	#,##0.000		
+C6	n	0.546	0%		
+D6	n	0.546	0%	=$C6	
+A7	s	What is the cost per adult life saved for marginal government money spent on adults?			
+B7	s	How much government spending does it take to prevent one adult death?	#,##0.000		
+C7	n	30000	"$"#,##0		
+D7	n	30000	#,##0	=$C7	
+A8	s	For every $10,000 spent on health by the government, how many adult deaths are prevented?			
+D8	n	0.182	0.00	=10000*D6/D7	
+A10	s	Inputs for value of counterfactual education spending			
+A11	s	What is the cost per unit increase in ln(consumption) from government spending on education?			
+B11	s	How much does it cost the government to increase ln(income) by one unit through education?	#,##0.000		
+C11	n	448.2386391	"$"#,##0		
+D11	n	448.2386391	"$"#,##0	=$C11	
+A12	s	For every $10,000 spent, how many units of increase in ln(consumption) are achieved?			
+D12	n	22.3095448	0	=10000/D11	
+A14	s	Inputs for value of counterfactual social security spending			
+A15	s	What is the cost per unit increase in ln(income) from government spending on social security?			
+B15	s	How much does it cost the government to increase ln(income) by one unit through social security?	#,##0.000		
+C15	n	483.9901982	"$"#,##0		
+D15	n	483.9901982	"$"#,##0	=$C15	
+A16	s	For every $10,000 spent, how many units of increase in ln(consumption) are achieved?			
+D16	n	20.66157546	0	=10000/D15	
+A18	s	Moral weights			
+A19	s	Value assigned to averting the death of an individual under 5			
+C19	s	From "Moral weights" tab			
+D19	n	100	0	=index('Moral weights'!$A$1:$E$16,match($A19,'Moral weights'!$A$1:$A$16,0),match("Active",'Moral weights'!$A$1:$E$1,0))	
+A20	s	Value assigned to averting the death of an individual 5 or older			
+C20	s	From "Moral weights" tab			
+D20	n	100	0	=index('Moral weights'!$A$1:$E$16,match($A20,'Moral weights'!$A$1:$A$16,0),match("Active",'Moral weights'!$A$1:$E$1,0))	
+A21	s	Value assigned to increasing ln(consumption) by one unit for one person for one year			
+C21	s	From "Moral weights" tab			
+D21	n	1.442695041	0.00	=index('Moral weights'!$A$1:$E$16,match($A21,'Moral weights'!$A$1:$A$16,0),match("Active",'Moral weights'!$A$1:$E$1,0))	
+A22	s	Value assigned to averting the death of an under 5 (in under-5 life saved equivalents)			
+D22	n	1	0%	=D19/D$19	
+A23	s	Value assigned to averting the death of an individual 5 or older (in under-5 life saved equivalents)	0		
+D23	n	1	0%	=D20/D$19	
+A24	s	Value assigned to increasing ln(consumption) by one unit for one person for one year  (in under-5 life saved equivalents)			
+D24	n	0.01442695041	0%	=D21/D$19	
+A26	s	Cost-effectiveness of different broad categories of spending (under 5 lives saved equivalents)			
+A27	s	Cost-effectiveness of counterfactual government health spending			
+B27	s	How cost-effective are government funds spent on health (in under-5 child life saved equivalents)?	#,##0.000		
+C27	s	Calculated from above	#,##0.000		
+D27	n	18100.02414	"$"#,##0	=10000/((D5*D22)+(D8*D23))	
+A28	s	Cost-effectiveness of counterfactual government education spending			
+B28	s	How cost-effective are government funds spent on education (in under-5 child life saved equivalents)?	#,##0.000		
+C28	s	Calculated from above	#,##0.000		
+D28	n	31069.53489	"$"#,##0	=10000/(D12*D24)	
+A29	s	Cost-effectiveness of counterfactual government social security spending			
+B29	s	How cost-effective are government funds spent on social security (in under-5 child life saved equivalents)?	#,##0.000		
+C29	s	Calculated from above	#,##0.000		
+D29	n	33547.64413	"$"#,##0	=10000/(D16*D24)	
+A31	s	Counterfactual value of different entities' funds: cost per under 5 life saved equivalent			
+A32	s	Counterfactual value of government costs spent on deworming			
+B32	s	This input is used for deworming charities	#,##0.000		
+C32	s	Weighted average of 25% health, 70% education, 5% social security	#,##0.000		
+D32	n	27951.06267	"$"#,##0	=25%*D27+70%*D28+5%*D29	
+A33	s	Counterfactual value of government costs spent on malaria and Vitamin A programs			
+B33	s	This input is used for AMF, Malaria Consortium and HKI	#,##0.000		
+C33	s	Weighted average of 80% health, 10% education, 10% social security	#,##0.000		
+D33	n	20941.73722	"$"#,##0	=80%*D27+10%*D28+10%*D29	
+A34	s	Counterfactual value of donated deworming drug costs			
+B34	s	This input is used for all deworming charities. In the absence of donating drugs to deworming campaigns, pharmaceutical companies might donate to other activities or reinvest in their business. How valuable is the alternative use for these funds?	#,##0.000		
+C34	s	10% as good as AMF	#,##0.000		
+D34	n	19073.88691	"$"#,##0	='Moral weights'!B6/(AMF!C138*0.1)	
+A35	s	Counterfactual value of Global Fund spending			
+B35	s	This input is used for AMF and Malaria Consortium. If the Global Fund funded the programs our charities currently fund, how valuable is what they otherwise would have funded?	#,##0.000		
+C35	s	60% as good as AMF	"$"#,##0		
+D35	n	3178.981152	"$"#,##0	='Moral weights'!B6/(AMF!C138*0.6)	

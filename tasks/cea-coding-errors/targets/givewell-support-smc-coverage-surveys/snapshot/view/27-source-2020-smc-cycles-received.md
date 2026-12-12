@@ -1,0 +1,77 @@
+# Source 2020 SMC cycles received
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] A="Source: Malaria Consortium, 2020 SMC cycles received per child"
+[2] A="Table 21: Proportions of eligible children (3–59 months) who received day 1 SPAQ from community distributors by number of cycles during 2020 (EoR survey), by country"
+[4] A="Number of cycles" | B="Number of children sampled" | C="Number of children covered" | D="Percent (%) coverage (95% CI)"
+[5] A="Burkina Faso"
+[6] A="None"
+    B  entered values: B=2156  fmt #,##0
+    C  entered values: C=1
+    D  entered values: D=0  fmt 0.0%
+[7] A="One"
+    C  entered values: C=35
+    D  entered values: D=0.016  fmt 0.0%
+[8] A="Two"
+    C  entered values: C=43
+    D  entered values: D=0.02  fmt 0.0%
+[9] A="Three"
+    C  entered values: C=93
+    D  entered values: D=0.043  fmt 0.0%
+[10] A="Four"
+    C  entered values: C=1984  fmt #,##0
+    D  entered values: D=0.92  fmt 0.0%
+[11] A="Chad"
+[12] A="None"
+    B  entered values: B=2420  fmt #,##0
+    C  entered values: C=36
+    D  entered values: D=0.015  fmt 0.0%
+[13] A="One"
+    C  entered values: C=24
+    D  entered values: D=0.01  fmt 0.0%
+[14] A="Two"
+    C  entered values: C=103
+    D  entered values: D=0.043  fmt 0.0%
+[15] A="Three"
+    C  entered values: C=274
+    D  entered values: D=0.113  fmt 0.0%
+[16] A="Four"
+    C  entered values: C=1983  fmt #,##0
+    D  entered values: D=0.819  fmt 0.0%
+[17] A="Nigeria (total, weighted proportion)"
+[18] A="None"
+    B  entered values: B=7898  fmt #,##0
+    C  entered values: C=507
+    D  entered values: D=0.06  fmt 0.0%
+[19] A="One"
+    C  entered values: C=411
+    D  entered values: D=0.052  fmt 0.0%
+[20] A="Two"
+    C  entered values: C=1066  fmt #,##0
+    D  entered values: D=0.133  fmt 0.0%
+[21] A="Three"
+    C  entered values: C=1198  fmt #,##0
+    D  entered values: D=0.153  fmt 0.0%
+[22] A="Four"
+    C  entered values: C=4716  fmt #,##0
+    D  entered values: D=0.602  fmt 0.0%
+[23] A="Togo"
+[24] A="None"
+    B  entered values: B=1991  fmt #,##0
+    C  entered values: C=53
+    D  entered values: D=0.027  fmt 0.0%
+[25] A="One"
+    C  entered values: C=92
+    D  entered values: D=0.046  fmt 0.0%
+[26] A="Two"
+    C  entered values: C=234
+    D  entered values: D=0.118  fmt 0.0%
+[27] A="Three"
+    C  entered values: C=326
+    D  entered values: D=0.164  fmt 0.0%
+[28] A="Four"
+    C  entered values: C=1286  fmt #,##0
+    D  entered values: D=0.646  fmt 0.0%
+```

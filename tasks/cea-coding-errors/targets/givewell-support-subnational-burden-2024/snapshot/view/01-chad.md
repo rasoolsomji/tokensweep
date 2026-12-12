@@ -1,0 +1,99 @@
+# Chad
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] A="Chad" | B="Colour key:" | C="Original/raw data"
+[2] C="GiveWell calculation"
+[3] C="GiveWell input"
+[4] C="Imputed data"
+[5] A="National 'Annual malaria mortality rate among 1-59-month-olds' from CEA" [note]
+    B  entered values: B=0.0026  fmt 0.00%
+[7] B="Chad" | C="Mayo Kebbi Est" | D="Tandjile" | E="Chari Bagurimi" | F="Hadjer Lamis" | G="Guera" | H="Batha" | I="Sila" | J="Ouaddai" | K="Net-recipient areas"
+[8] A="Population" [note]
+    B:J  entered values: B=20041855, C=1370237, D=1190460, E=1009730, F=983949, G=838684, H=823279, I=764795, J=1307018.834  fmt #,##0
+    K  =sum(C8:J8)   <- as written in K8  fmt #,##0
+        values: K=8288152.834
+[10] A="All-ages malaria mortality rate per 100,000 people per year - GBD"
+    B  ='GBD data'!H13   <- as written in B10  fmt 0.00
+        values: B=49.6802122
+[11] A="All-ages malaria mortality rate per 100,000 people per year - MAP"
+    B  ='MAP data - National'!G3   <- as written in B11  (pattern 1 of 9 in this row)  fmt 0.00
+        values: B=50.97210534
+    C  ='MAP data - Subnational'!H34   <- as written in C11  (pattern 2 of 9 in this row)  fmt 0.00
+        values: C=66.8041
+    D  ='MAP data - Subnational'!H30   <- as written in D11  (pattern 3 of 9 in this row)  fmt 0.00
+        values: D=39.0917
+    E  ='MAP data - Subnational'!H20   <- as written in E11  (pattern 4 of 9 in this row)  fmt 0.00
+        values: E=79.9054
+    F  ='MAP data - Subnational'!H28   <- as written in F11  (pattern 5 of 9 in this row)  fmt #,##0.00
+        values: F=62.77
+    G  ='MAP data - Subnational'!H26   <- as written in G11  (pattern 6 of 9 in this row)  fmt #,##0.00
+        values: G=66.7764
+    H  ='MAP data - Subnational'!H14   <- as written in H11  (pattern 7 of 9 in this row)  fmt #,##0.00
+        values: H=27.3378
+    I  ='MAP data - Subnational'!H12   <- as written in I11  (pattern 8 of 9 in this row)  fmt #,##0.00
+        values: I=59.9219
+    J  ='MAP data - Subnational'!H8   <- as written in J11  (pattern 9 of 9 in this row)  fmt #,##0.00
+        values: J=30.3352
+[12] A="Under-5 malaria mortality rate per 100,000 people per year - GBD"
+    B  ='GBD data'!H12   <- as written in B12  fmt 0.00
+        values: B=152.4026371
+[15] A="Ratio of GBD U5 malaria mortality to GBD all ages malaria mortality rates"
+    B  =B12/B10   <- as written in B15  fmt 0.00
+        values: B=3.067672829
+[16] A="Ratio of MAP all ages malaria mortality to GBD all ages malaria mortality rates"
+    B  =B11/B10   <- as written in B16  fmt 0.00
+        values: B=1.026004179
+[18] A="Under-5 malaria mortality rate per 100,000 people per year - MAP imputed"
+    B  =B11*B15   <- as written in B18  (pattern 1 of 3 in this row)  fmt 0.00
+        values: B=156.3657426
+    C:J  =$B$15*C11   <- as written in C18  (pattern 2 of 3 in this row)  fmt 0.00
+        values: C=204.9331224, D=119.9205459, E=245.1236245, F=192.5578235, G=204.8481479, H=83.86342626, I=183.8207845, J=93.0584688
+    K  =AVERAGE.WEIGHTED(C18:J18,C8:J8)   <- Google-only formula recovered from the export wrapper, as in K18; the stored result is all the export keeps  (pattern 3 of 3 in this row)  fmt 0.00
+        values: K=164.5244233
+[19] A="Under-5 mortality rate, deaths per 1,000 live births - UN IGME"
+    B  ='UN IGME data'!B3   <- as written in B19  (pattern 1 of 10 in this row)
+        values: B=106.38
+    C  ='UN IGME data'!B5   <- as written in C19  (pattern 2 of 10 in this row)
+        values: C=139.64
+    D  ='UN IGME data'!B19   <- as written in D19  (pattern 3 of 10 in this row)
+        values: D=132.94
+    E  ='UN IGME data'!B7   <- as written in E19  (pattern 4 of 10 in this row)
+        values: E=172.99
+    F  ='UN IGME data'!B9   <- as written in F19  (pattern 5 of 10 in this row)
+        values: F=89.26
+    G  ='UN IGME data'!B10   <- as written in G19  (pattern 6 of 10 in this row)
+        values: G=81.14
+    H  ='UN IGME data'!B11   <- as written in H19  (pattern 7 of 10 in this row)
+        values: H=155.81
+    I  ='UN IGME data'!B12   <- as written in I19  (pattern 8 of 10 in this row)
+        values: I=95.94
+    J  ='UN IGME data'!B13   <- as written in J19  (pattern 9 of 10 in this row)
+        values: J=79.66
+    K  =AVERAGE.WEIGHTED(C19:J19,C8:J8)   <- Google-only formula recovered from the export wrapper, as in K19; the stored result is all the export keeps  (pattern 10 of 10 in this row)
+        values: K=118.9550459
+[21] A="Adjustment factor: Under-5 malaria mortality rate" [note]
+    B  =K18/B18   <- as written in B21  fmt 0.000
+        values: B=1.052176906
+[22] A="Adjustment factor: Under-5 all-cause death rate" [note]
+    B  =K19/B19   <- as written in B22  fmt 0.000
+        values: B=1.118208741
+[24] A="Weight on U5 malaria mortality adjustment"
+    B  entered values: B=0.75
+[25] A="Weight on U5 ACM adjustment"
+    B  entered values: B=0.25
+[27] A="Naive adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting"
+    B  =B21*B24+B22*B25   <- as written in B27  (pattern 1 of 2 in this row)  fmt 0.000
+        values: B=1.068684865
+    C  =B27-1   <- as written in C27  (pattern 2 of 2 in this row)  fmt 0.00%
+        values: C=0.06868486523
+[28] A="Adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting - With 50% haircut"
+    B  =((B27-1)*0.5)+1   <- as written in B28  (pattern 1 of 2 in this row)  fmt #,##0.000
+        values: B=1.034342433
+    C  =B28-1   <- as written in C28  (pattern 2 of 2 in this row)  fmt 0.00%
+        values: C=0.03434243261
+[29] A="Malaria mortality rate among 1-59 month olds - Adjusted for subnational targetting"
+    B  =B28*B5   <- as written in B29  fmt 0.00%
+        values: B=0.002689290325
+```

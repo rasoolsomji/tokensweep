@@ -1,0 +1,125 @@
+cell	type	value	format	formula	link
+A1	s	Cash Transfers - GiveDirectly			
+B1	s	Overall			
+A3	s	Size of transfer	"$"#,##0		
+A4	s	Arbitrary donation size	"$"#,##0		
+B4	n	100000	"$"#,##0		
+A5	s	Transfers as a percentage of total cost			
+B5	n	0.83	0%		
+A6	s	Total funding available for cash transfers out of hypothetical donation	"$"#,##0		
+B6	n	83000	"$"#,##0	=B4*B5	
+A7	s	Total size of transfer per household (nominal USD)	"$"#,##0		
+B7	n	1000	"$"#,##0		
+A8	s	Average household size	#,##0.0		
+B8	n	4.7	#,##0.0		
+A9	s	Size of transfer per person (nominal USD)			
+B9	n	212.7659574	"$"#,##0.00	=B7/B8	
+A11	s	Investment returns			
+A12	s	Percentage of transfers invested			
+B12	n	0.39	0%		
+A13	s	Amount invested (nominal USD)	"$"#,##0		
+B13	n	82.9787234	"$"#,##0	=B9*B12	
+A14	s	Total increase in consumption per person made possible by funds transferred (nominal USD)	"$"#,##0		
+B14	n	129.787234	"$"#,##0	=(1-B12)*B9	
+A15	s	Return on investment			
+B15	n	0.1	0%		
+A16	s	Annual increase in consumption per person made possible by investment returns (nominal USD)			
+B16	n	8.29787234	"$"#,##0.00	=B13*B15	
+A18	s	Present value of transfer			
+A19	s	Baseline annual consumption per capita (in nominal USD)			
+B19	n	285.922288106034	"$"#,##0.00		
+A20	s	Total immediate increase in ln(consumption) per person made possible by funds transferred			
+B20	n	0.3742666983	#,##0.00	=LN(B19+B14)-LN(B19)	
+A21	s	Future annual increase in ln(consumption) per person — from returns on investments			
+B21	n	0.02860827816	0.00	=LN(B19+B16)-LN(B19)	
+A22	s	Discount rate	0.00%		
+B22	n	0.04	0.00%	=index('Moral weights and discount rate'!1:39,match("Overall discount rate",'Moral weights and discount rate'!A:A,0), match("Active",'Moral weights and discount rate'!1:1,0))	
+A23	s	Duration of investment benefits (in years)	#,##0		
+B23	n	10	#,##0		
+A24	s	Present value of future increases in ln(consumption) per person (excluding the last year of expected benefits)	0.00		
+B24	n	0.2127120349	0.00	=PV(B22,B23-1,-B21)	
+A25	s	Percent of investment returned when benefits end			
+B25	n	0.2	0%		
+A26	s	Present value of ln(consumption) increase in the last year of expected benefits	#,##0.000		
+B26	n	0.05639659538	#,##0.000	=(LN(B19+B13*(B15+B25))-LN(B19))/(1+B22)^B23	
+A27	s	Present value of all future increases in ln(consumption)			
+B27	n	0.2691086303	#,##0.00	=B26+B24	
+A28	s	Total present value of cash transfer in terms of increases in ln(consumption)			
+B28	n	0.6433753286	#,##0.00	=B27+B20	
+A29	s	Discount to the benefits of cash from potential negative spillover effects on consumption			
+B29	n	0.05	0%		
+A30	s	Total present value of cash transfer accounting for spillovers			
+B30	n	0.6112065622	#,##0.00	=(1-B29)*B28	
+A31	s	Total units of increase in ln(consumption) per household	#,##0.0000		
+B31	n	2.872670842	#,##0.0	=B30*B8	
+A33	s	Number of transfers made	#,##0.0000		
+B33	n	83	#,##0	=B6/B7	
+A34	s	Total units of increase in ln(consumption)	#,##0.0000		
+B34	n	238.4316799	#,##0	=B31*B33	
+A35	s	Value assigned to increasing ln(consumption) by one unit for one person for one year	#,##0.0		
+B35	n	1.442695041	#,##0.00	=index('Moral weights and discount rate'!$A$1:$ZU$39,match($A35,'Moral weights and discount rate'!$A$1:$A$39,0),match('Moral weights and discount rate'!$A$17,'Moral weights and discount rate'!$A$1:$ZU1,0))	
+A37	s	Total units of value generated	#,##0.0000		
+B37	n	343.9842022	#,##0	=B34*B35	
+A38	s	Units of value generated per dollar spent	#,##0.0000		
+B38	n	0.003439842022	#,##0.0000	=B37/B4	
+A40	s	Contribution of each outcome to overall cost-effectiveness			
+A42	s	Percent of cash's modeled benefits coming from short-term consumption increases			
+B42	n	0.5817237337	0%	=if(B12<>"", iferror(B20/(B20+B27)," "), "")	
+A43	s	Percent of cash's modeled benefits coming from investment returns in the future			
+B43	n	0.4182762663	0%	=if(B12<>"", iferror(B27/(B27+B20)," "), "")	
+A45	s	Initial cost-effectiveness estimate in multiples of cash transfers	0.0		
+B45	n	1.025430681	#,##0.0	=B37/index(GiveDirectly!B:B,match("Total units of value generated, after accounting for all adjustments",GiveDirectly!A:A,0))	
+A47	s	Supplemental charity-level adjustments — GiveDirectly			
+A49	s	Risk of wastage			
+A50	s	Double treatment			
+B50	n	0	0%		
+A51	s	Ineffective goods			
+B51	n	0	0%		
+A52	s	Goods purchased and left in storage until they expire / Cash doesn't reach recipients or is taken back from them inappropriately			
+B52	n	0.03	0%		
+A53	s	Total adjustment for risk of wastage			
+B53	n	0.03	0%	=sum(B50:B52)	
+A55	s	Quality of monitoring and evaluation			
+A56	s	Misappropriation without monitoring results			
+B56	n	0	0%		
+A57	s	False monitoring results			
+B57	n	0	0%		
+A58	s	Total adjustment for quality of monitoring and evaluation			
+B58	n	0	0%	=sum(B55:B57)	
+A60	s	Confidence in funds being used for intended purpose			
+A61	s	Change of priorities			
+B61	n	0	0%		
+A62	s	Non-funding bottlenecks			
+B62	n	0	0%		
+A63	s	Within-org fungibility			
+B63	n	0.05	0%		
+A64	s	Total adjustment for confidence in funds being used for intended purpose			
+B64	n	0.05	0%	=sum(B61:B63)	
+A66	s	Total adjustment factor			
+B66	n	0.92	0%	=1-sum(B53,B58,B64)	
+A68	s	Results after supplemental charity-level adjustments			
+A70	s	Cost-effectiveness in multiples of cash transfers, after supplemental charity-level adjustments			
+B70	n	0.9433962264	#,##0.00	=B45*B66	
+A72	s	Supplemental intervention-level adjustments — Cash			
+A73	s	Outcomes included in our core model (above)			
+A74	s	Immediate consumption benefit		=IFERROR(__xludf.DUMMYFUNCTION("filter('Supplemental intervention-level'!C:C,'Supplemental intervention-level'!A:A=""Cash"",'Supplemental intervention-level'!D:D=""Explicitly modeled"")"),"Immediate consumption benefit")	
+A75	s	Investment of income increases		=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"Investment of income increases")	
+A77	s	Supplemental intervention-level adjustments			
+A78	s	Changes in PPP and exchange rates		=IFERROR(__xludf.DUMMYFUNCTION("filter('Supplemental intervention-level'!C:C,'Supplemental intervention-level'!A:A=""Cash"",'Supplemental intervention-level'!D:D=""Not explicitly modeled"")"),"Changes in PPP and exchange rates")	
+B78	n	-0.07	0%	=iferror(if(isblank(A78),"",index('Supplemental intervention-level'!$M:M,match(1,('Supplemental intervention-level'!C:C=A78)*('Supplemental intervention-level'!A:A="Cash"),0))),"Not specified")	
+A79	s	Developmental effects		=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"Developmental effects")	
+B79	n	0.05	0%	=iferror(if(isblank(A79),"",index('Supplemental intervention-level'!$M:M,match(1,('Supplemental intervention-level'!C:C=A79)*('Supplemental intervention-level'!A:A="Cash"),0))),"Not specified")	
+A80	s	Reduced morbidity		=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"Reduced morbidity")	
+B80	n	0.04	0%	=iferror(if(isblank(A80),"",index('Supplemental intervention-level'!$M:M,match(1,('Supplemental intervention-level'!C:C=A80)*('Supplemental intervention-level'!A:A="Cash"),0))),"Not specified")	
+A81	s	Child mortality effects		=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"Child mortality effects")	
+B81	n	0.04	0%	=iferror(if(isblank(A81),"",index('Supplemental intervention-level'!$M:M,match(1,('Supplemental intervention-level'!C:C=A81)*('Supplemental intervention-level'!A:A="Cash"),0))),"Not specified")	
+B82	s		0%	=iferror(if(isblank(A82),"",index('Supplemental intervention-level'!$M:M,match(1,('Supplemental intervention-level'!C:C=A82)*('Supplemental intervention-level'!A:A="Cash"),0))),"Not specified")	
+A83	s	Total adjustment factor			
+B83	n	1.06	0%	=1+sum(B77:B82)	
+A85	s	Cost-effectiveness after all adjustments			
+A86	s	Total units of value generated, after accounting for all adjustments			
+B86	n	335.453394	#,##0	=B37*(B66)*B83	
+A87	s	Units of value generated per philanthropic dollar spent, after accounting for all adjustments			
+B87	n	0.00335453394	#,##0.00000	=B86/B4	
+A89	s	Cost-effectiveness in multiples of cash transfers, after all adjustments	#,##0.0		
+B89	n	1	#,##0.0	=B86/index(GiveDirectly!$B:$B,match("Total units of value generated, after accounting for all adjustments",GiveDirectly!$A:$A,0))	

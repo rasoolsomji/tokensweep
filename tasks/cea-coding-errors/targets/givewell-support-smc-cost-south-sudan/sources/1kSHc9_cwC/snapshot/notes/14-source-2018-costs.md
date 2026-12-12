@@ -1,0 +1,3 @@
+# Notes: Source 2018 costs
+
+- **D70** [also D71]: " For the 2018 SMC campaign, Malaria Consortium used the following non-GiveWell-directed funding: GBP 385,457 through a SuNMaP2 accountable grant from DIFID to support SMC implementation in Jigawa state (approx. 236,000 children), Nigeria. Using an average historical exchange rate of 1.3032, this converts to USD 502,328. USD 64,776 from the International Federation of Red Cross and Red Crescent Societies (IFRC). This was a transfer of unused funds from the Rapid Access Expansion (RAcE) programme and was used to support pre-implementation activities such planning meetings and development of training materials in Sokoto and Zamfara states, Nigeria."

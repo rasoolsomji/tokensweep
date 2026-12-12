@@ -1,0 +1,9 @@
+# Notes: Source DHS estimates
+
+- **A1**: These tables have been copied directly from the DHS. We have slightly cleaned the data and changed some column titles for brevity and ease of use. Full datasets can be found directly on DHS's STAT Compiler website: https://www.statcompiler.com/en/
+- **B2** [also L2]: Dataset accessed December 2024 National-level dataset: Subnational-level dataset:
+- **F3** [also G3]: Definition from DHS: "Probability of dying in the first month of life in the five or ten years preceding the survey, per 1,000 live births. Estimates are given for ten year periods for all characteristics, but for five year periods only for the national total, by residence, and by sex."
+- **H3** [also I3]: Definition from DHS: "Probability of dying before the fifth birthday in the five or ten years preceding the survey, per 1,000 live births. Estimates are given for ten year periods for all characteristics, but for five year periods only for the national total, by residence, and by sex."
+- **J3** [also P3]: Definition from DHS: "Median date of household interview in years"
+- **Q3** [also R3]: Definition from DHS: "Percentage of children age 6-59 months tested using a rapid diagnostic test (RDT) who are positive for malaria. The confidence intervals (CIs) presented may differ from CIs in DHS and MIS final reports as the CIs in STATcompiler were calculated using the Jackknife Estimation Method rather the Taylor Series Linearization Method used in DHS and MIS final reports."
+- **S3** [also T3]: Definition from DHS: "Percentage of children age 6-59 months tested using microscopy who are positive for malaria. The confidence intervals (CIs) presented may differ from CIs in DHS and MIS final reports as the CIs in STATcompiler were calculated using the Jackknife Estimation Method rather the Taylor Series Linearization Method used in DHS and MIS final reports."

@@ -1,0 +1,130 @@
+cell	type	value	format	formula	link
+A1	s	Cash Transfers - GiveDirectly			
+B1	s	Active			
+A3	s	Size of transfer	"$"#,##0		
+A4	s	Arbitrary donation size	"$"#,##0		
+B4	n	100000	"$"#,##0		
+A5	s	Transfers as a percentage of total cost			
+B5	n	0.83	0%		
+A6	s	Total funding available for cash transfers out of hypothetical donation	"$"#,##0		
+B6	n	83000	"$"#,##0	=B4*B5	
+A7	s	Total size of transfer per household (nominal USD)	"$"#,##0		
+B7	n	1000	"$"#,##0		
+A8	s	Average household size	#,##0.0		
+B8	n	4.7	#,##0.0		
+A9	s	Size of transfer per person (nominal USD)			
+B9	n	212.7659574	"$"#,##0.00	=B7/B8	
+A11	s	Investment returns			
+A12	s	Percentage of transfers invested			
+B12	n	0.39	0%	=index('User inputs'!$A$1:$ZZ$17,match($A12,'User inputs'!$A$1:$A$17,0),match(B$1,'User inputs'!$A$1:$ZZ$1,0))	
+A13	s	Amount invested (nominal USD)	"$"#,##0		
+B13	n	82.9787234	"$"#,##0	=B9*B12	
+A14	s	Total increase in consumption per person made possible by funds transferred (nominal USD)	"$"#,##0		
+B14	n	129.787234	"$"#,##0	=(1-B12)*B9	
+A15	s	Return on investment			
+B15	n	0.1	0%	=index('User inputs'!$A$1:$ZZ$17,match($A15,'User inputs'!$A$1:$A$17,0),match(B$1,'User inputs'!$A$1:$ZZ$1,0))	
+A16	s	Annual increase in consumption per person made possible by investment returns (nominal USD)			
+B16	n	8.29787234	"$"#,##0.00	=B13*B15	
+A18	s	Present value of transfer			
+A19	s	Baseline annual consumption per capita (in nominal USD)			
+B19	n	285.922288106034	"$"#,##0.00		
+A20	s	Total immediate increase in ln(consumption) per person made possible by funds transferred			
+B20	n	0.3742666983	#,##0.00	=LN(B19+B14)-LN(B19)	
+A21	s	Future annual increase in ln(consumption) per person — from returns on investments			
+B21	n	0.02860827816	0.00	=LN(B19+B16)-LN(B19)	
+A22	s	Discount rate	0.00%		
+B22	n	0.03995	0.00%	=index('User inputs'!$A$1:$ZZ$17,match($A22,'User inputs'!$A$1:$A$17,0),match(B$1,'User inputs'!$A$1:$ZZ$1,0))	
+A23	s	Duration of investment benefits (in years)	#,##0		
+B23	n	10	#,##0	=index('User inputs'!$A$1:$ZZ$17,match($A23,'User inputs'!$A$1:$A$17,0),match(B$1,'User inputs'!$A$1:$ZZ$1,0))	
+A24	s	Present value of future increases in ln(consumption) per person (excluding the last year of expected benefits)	0.00		
+B24	n	0.2127605076	0.00	=PV(B22,B23-1,-B21)	
+A25	s	Percent of investment returned when benefits end			
+B25	n	0.2	0%		
+A26	s	Present value of ln(consumption) increase in the last year of expected benefits	#,##0.000		
+B26	n	0.05642371629	#,##0.000	=(LN(B19+B13*(B15+B25))-LN(B19))/(1+B22)^B23	
+A27	s	Present value of all future increases in ln(consumption)			
+B27	n	0.2691842239	#,##0.00	=B26+B24	
+A28	s	Total present value of cash transfer in terms of increases in ln(consumption)			
+B28	n	0.6434509222	#,##0.00	=B27+B20	
+A29	s	Discount to the benefits of cash from potential negative spillover effects on consumption			
+B29	n	0.05	0%		
+A30	s	Total present value of cash transfer accounting for spillovers			
+B30	n	0.6112783761	#,##0.00	=(1-B29)*B28	
+A31	s	Total units of increase in ln(consumption) per household	#,##0.0000		
+B31	n	2.873008368	#,##0.0	=B30*B8	
+A33	s	Number of transfers made	#,##0.0000		
+B33	n	83	#,##0	=B6/B7	
+A34	s	Total units of increase in ln(consumption)	#,##0.0000		
+B34	n	238.4596945	#,##0	=B31*B33	
+A35	s	Value assigned to increasing ln(consumption) by one unit for one person for one year	#,##0.0		
+B35	n	1.442695041	#,##0.00	=index('Moral weights'!$A$1:$ZU$28,match($A35,'Moral weights'!$A$1:$A$28,0),match(B$1,'Moral weights'!$A$1:$ZU1,0))	
+A37	s	Total units of value generated	#,##0.0000		
+B37	n	344.0246187	#,##0	=B34*B35	
+A38	s	Units of value generated per dollar spent	#,##0.0000		
+B38	n	0.003440246187	#,##0.0000	=B37/B4	
+A40	s	Outcome metric (select below)			
+A42	s	Cost per outcome as good as: averting the death of an individual under 5	"$"#,##0		
+B42	n	29067.68718	"$"#,##0	=iferror((index('Moral weights'!$A$1:$ZU$28,match(CONCATENATE("Value assigned to ",mid($A42, 30,1000)),'Moral weights'!$A$1:$A$28,0),match(B$1,'Moral weights'!$A$1:$ZU$1,0))/B37)*B4," ")	
+A44	s	Contribution of each outcome to overall cost-effectiveness			
+A46	s	Percent of cash's modeled benefits coming from short-term consumption increases			
+B46	n	0.5816553919	0%	=if(B12<>"", iferror(B20/(B20+B27)," "), "")	
+A47	s	Percent of cash's modeled benefits coming from investment returns in the future			
+B47	n	0.4183446081	0%	=if(B12<>"", iferror(B27/(B27+B20)," "), "")	
+A49	s	Initial cost-effectiveness estimate in multiples of cash transfers	0.0		
+B49	n	1	#,##0.0	=B37/index(GiveDirectly!B:B,match("Total units of value generated",GiveDirectly!A:A,0))	
+A51	s	Downside adjustments — GiveDirectly			
+A53	s	Risk of wastage			
+A54	s	Double treatment			
+B54	n	0	0%		
+A55	s	Ineffective goods			
+B55	n	0	0%		
+A56	s	Goods purchased and left in storage until they expire / Cash doesn't reach recipients or is taken back from them inappropriately			
+B56	n	0.03	0%		
+A57	s	Total adjustment for risk of wastage			
+B57	n	0.03	0%	=sum(B54:B56)	
+A59	s	Quality of monitoring and evaluation			
+A60	s	Misappropriation without monitoring results			
+B60	n	0	0%		
+A61	s	False monitoring results			
+B61	n	0	0%		
+A62	s	Total adjustment for quality of monitoring and evaluation			
+B62	n	0	0%	=sum(B59:B61)	
+A64	s	Confidence in funds being used for intended purpose			
+A65	s	Change of priorities			
+B65	n	0	0%		
+A66	s	Non-funding bottlenecks			
+B66	n	0	0%		
+A67	s	Within-org fungibility			
+B67	n	0.05	0%		
+A68	s	Total adjustment for confidence in funds being used for intended purpose			
+B68	n	0.05	0%	=sum(B65:B67)	
+A70	s	Total downside adjustment factor			
+B70	n	0.92	0%	=1-sum(B57,B62,B68)	
+A72	s	Results after downside adjustments			
+A74	s	Cost-effectiveness in multiples of cash transfers, after downside adjustments			
+B74	n	0.92	#,##0.00	=B49*B70	
+A76	s	Inclusion/exclusion — Cash			
+A77	s	Included effects			
+A78	s	Immediate consumption benefit		=IFERROR(__xludf.DUMMYFUNCTION("filter(InclusionExclusion!B:B,InclusionExclusion!A:A=""Cash"",InclusionExclusion!C:C=""Included"")"),"Immediate consumption benefit")	
+A79	s	Investment of income increases		=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"Investment of income increases")	
+A81	s	Adjustments for excluded effects			
+A82	s	Changes in PPP and exchange rates		=IFERROR(__xludf.DUMMYFUNCTION("filter(InclusionExclusion!B:B,InclusionExclusion!A:A=""Cash"",InclusionExclusion!C:C=""Excluded"")"),"Changes in PPP and exchange rates")	
+B82	n	-0.07	0%	=iferror(if(isblank(A82),"",index(InclusionExclusion!$L:L,match(1,(InclusionExclusion!B:B=A82)*(InclusionExclusion!A:A="Cash"),0))),"Not specified")	
+A83	s	Developmental effects		=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"Developmental effects")	
+B83	n	0.05	0%	=iferror(if(isblank(A83),"",index(InclusionExclusion!$L:L,match(1,(InclusionExclusion!B:B=A83)*(InclusionExclusion!A:A="Cash"),0))),"Not specified")	
+A84	s	Reduced morbidity		=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"Reduced morbidity")	
+B84	n	0.04	0%	=iferror(if(isblank(A84),"",index(InclusionExclusion!$L:L,match(1,(InclusionExclusion!B:B=A84)*(InclusionExclusion!A:A="Cash"),0))),"Not specified")	
+A85	s	Child mortality effects		=IFERROR(__xludf.DUMMYFUNCTION("""COMPUTED_VALUE"""),"Child mortality effects")	
+B85	n	0.04	0%	=iferror(if(isblank(A85),"",index(InclusionExclusion!$L:L,match(1,(InclusionExclusion!B:B=A85)*(InclusionExclusion!A:A="Cash"),0))),"Not specified")	
+B86	s		0%	=iferror(if(isblank(A86),"",index(InclusionExclusion!$L:L,match(1,(InclusionExclusion!B:B=A86)*(InclusionExclusion!A:A="Cash"),0))),"Not specified")	
+A87	s	Total adjustment factor for excluded effects	0%		
+B87	n	1.06	0%	=1+sum(B81:B86)	
+A88	s	Checksum			
+B88	s	OK	#,##0	=if(B87=index(InclusionExclusion!$L:$L,match("Cash adjustment factor",InclusionExclusion!$J:$J,0)),"OK","Error")	
+A90	s	Cost-effectiveness after all adjustments			
+A91	s	Total units of value generated, after accounting for downside adjustments and adjustments for excluded effects			
+B91	n	335.4928082	#,##0	=B37*(B70)*B87	
+A92	s	Units of value generated per philanthropic dollar spent, after accounting for downside adjustments and adjustments for excluded effects			
+B92	n	0.003354928082	#,##0.000	=B91/B4	
+A94	s	Cost-effectiveness in multiples of cash, after accounting for downside adjustments and adjustments for excluded effects	#,##0.0		
+B94	n	0.9752	#,##0.0	=B91/index(GiveDirectly!$B:$B,match("Total units of value generated",GiveDirectly!$A:$A,0))	

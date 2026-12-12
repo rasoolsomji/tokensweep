@@ -1,0 +1,822 @@
+cell	type	value	format	formula	link
+A1	s	Charity/Intervention	#,##0		
+B1	s	Items considered for inclusion			
+C1	s	Included?	#,##0		
+D1	s	Rough best guess of effect size	#,##0		
+E1	s	Can it be objectively justified?	#,##0		
+F1	s	Ease of modeling	#,##0.000		
+G1	s	Consistency	#,##0		
+H1	s	Notes	#,##0		
+J2	s	3-criteria score			
+K2	s	Weighting of best guess of effect			
+J3	n	1			
+K3	n	0.1	0%		
+J4	n	2			
+K4	n	0.2	0%	=K3+10%	
+J5	n	3			
+K5	n	0.3	0%	=K4+10%	
+J6	n	4			
+K6	n	0.4	0%	=K5+10%	
+J7	n	5			
+K7	n	0.5	0%	=K6+10%	
+J8	n	6			
+K8	n	0.6	0%	=K7+10%	
+J9	n	7			
+K9	n	0.7	0%	=K8+10%	
+J10	n	8			
+K10	n	0.8	0%	=K9+10%	
+J11	n	9			
+K11	n	0.9	0%	=K10+10%	
+C13	s	Color code			
+D13	s	<15% = very low			
+E13	s	0 = Not really			
+F13	s	0 = It is impossible to model the effect with any reasonable degree of accuracy			
+D14	s	15-25% = medium			
+E14	s	1 = Quantifying the effect is a guess - but some answers are more likely than others; the evidence relies on non-experimental studies; or the evidence is very contradictory.			
+F14	s	1 = It's unclear how we would model this effect, and it would add a lot of complexity to the model			
+G14	s	1 = The effect would be equally relevant to other CEAs, and has not been included			
+D15	s	25-50% = high			
+E15	s	2 = Quantifying the effect requires an extrapolation from direct evidence, the evidence is mixed, or the evidence relies on quasi-experimental studies.			
+F15	s	2 = The methodology is clear, but adds substantial complexity to the model			
+G15	s	2 = The effect is included in other CEAs, but is less (half as) relevant here OR the effect is not included in other CEAs, but is more (twice as) relevant here			
+D16	s	>50% = very high			
+E16	s	3 = There is strong direct evidence of this effect (e.g. an RCT in a similar setting); or the effect is obvious			
+F16	s	3 = The methodology is clear and simple			
+G16	s	3 = The effect is included in other CEAs			
+B18	s	AMF			
+J18	s	3 criteria score			
+K18	s	Weighting of best guess of effect			
+L18	s	Weighted best guess of effect (if excluded)			
+M18	s	Impacts cost per life saved estimates? (if excluded)			
+A19	s	AMF			
+B19	s	Malaria child mortality			
+C19	s	Included			
+E19	n	3			
+F19	n	3			
+G19	n	3			
+H19	s	Main effect of intervention; Meta-analysis of RCTs; simple modeling; consistent with SMC			
+J19	n	9		=sum(E19:G19)	
+K19	n	0.9	0%	=index($K$3:$K$11,MATCH(J19,$J$3:$J$11,0))	
+L19	n	0	0.00%	=iferror(if(C19="Excluded",K19*D19,0),"Not specified")	
+M19	s	-			
+A20	s	AMF			
+B20	s	Malaria adult mortality			
+C20	s	Included			
+E20	n	2			
+F20	n	3			
+G20	n	2			
+H20	s	Large effect; extrapolation from effect on child mortality; simple modeling; inconsistent with SMC (but more important for nets)			
+J20	n	7		=sum(E20:G20)	
+K20	n	0.7	0%	=index($K$3:$K$11,MATCH(J20,$J$3:$J$11,0))	
+L20	n	0	0.00%	=iferror(if(C20="Excluded",K20*D20,0),"Not specified")	
+M20	s	-			
+A21	s	AMF			
+B21	s	Developmental effects			
+C21	s	Included			
+D21	s	 			
+E21	n	2			
+F21	n	1			
+G21	n	3			
+H21	s	Smallish effect; Quasi-experimental evidence; hard to model; consistency with deworming (but less important here)			
+J21	n	6		=sum(E21:G21)	
+K21	n	0.6	0%	=index($K$3:$K$11,MATCH(J21,$J$3:$J$11,0))	
+L21	n	0	0.00%	=iferror(if(C21="Excluded",K21*D21,0),"Not specified")	
+M21	s	-			
+A22	s	AMF			
+B22	s	Malaria morbidity			
+C22	s	Excluded			
+D22	n	0.15	0%		
+E22	n	3			
+F22	n	2			
+G22	n	1			
+H22	s	Likely small effect, see here: https://docs.google.com/spreadsheets/d/1_rKbwvqAJ_ixg_wSy6qLSy3hn-XPsFipbpARpv3nLZo/edit?usp=sharing. Clearly a relevant effect but tricky to model because depends on severity of episodes; none of our CEAs include morbidity.			
+J22	n	6		=sum(E22:G22)	
+K22	n	0.6	0%	=index($K$3:$K$11,MATCH(J22,$J$3:$J$11,0))	
+L22	n	0.09	0.00%	=iferror(if(C22="Excluded",K22*D22,0),"Not specified")	
+M22	s	-			
+A23	s	AMF			
+B23	s	Short-term anemia effects			
+C23	s	Excluded			
+D23	n	0.15	0%		
+E23	n	3			
+F23	n	2			
+G23	n	1			
+H23	s	We have not done a detailed calculation of how much this could matter. It is currently excluded from our core CEA for similar reasons to why we exclude other kinds of morbidity: we do not expect short-term anemia effects to be the dominant effects of the relevant interventions, and they may apply to some extent to each of AMF, SMC, deworming, and vitamin A supplementation, so we have excluded the benefits from all core CEAs now for simplicity. However, we do include short-term anemia effects in incubation grants that we have made relevant to iron supplementation and fortification (see, e.g. https://www.givewell.org/research/incubation-grants/march-2018-evidence-action-beta-iron-folic-acid ) where reducing anemia is one of the primary goals of the intervention, so for consistency in the future we may want to add these effects into the core CEA. Other considerations to have in mind: 1) The benefits of reducing anemia may be partially captured by "development effects" that we have included in our model in some cases; 2) If we add short-term anemia effects to our CEA, we should be careful not to double-count anemia morbidity and other kinds of illness-related morbidity.			
+J23	n	6		=sum(E23:G23)	
+K23	n	0.6	0%	=index($K$3:$K$11,MATCH(J23,$J$3:$J$11,0))	
+L23	n	0.09	0.00%	=iferror(if(C23="Excluded",K23*D23,0),"Not specified")	
+M23	s	-			
+A24	s	AMF			
+B24	s	Prevention of diseases other than malaria (e.g. dengue, yellow fever, zika, encephalitis)			
+C24	s	Excluded			
+D24	n	0.05	0%		
+E24	n	2			
+F24	n	1			
+G24	n	1			
+H24	s	Don't know if there's evidence for this; small effect because original RCTs included all-cause mortality; complicated to model and other CEAs don't include non-main disease effects			
+J24	n	4		=sum(E24:G24)	
+K24	n	0.4	0%	=index($K$3:$K$11,MATCH(J24,$J$3:$J$11,0))	
+L24	n	0.02	0.00%	=iferror(if(C24="Excluded",K24*D24,0),"Not specified")	
+M24	s	-			
+A25	s	AMF			
+B25	s	Prevention of stillbirths			
+C25	s	Excluded			
+D25	n	0.1	0%		
+E25	n	3			
+F25	n	3			
+G25	n	3			
+H25	s	Chris estimated ~10% ; essentially a mortality effect so consistent			
+J25	n	9		=sum(E25:G25)	
+K25	n	0.9	0%	=index($K$3:$K$11,MATCH(J25,$J$3:$J$11,0))	
+L25	n	0.09	0.00%	=iferror(if(C25="Excluded",K25*D25,0),"Not specified")	
+M25	s	-			
+A26	s	AMF			
+B26	s	Investment of income increases			
+C26	s	Excluded			
+D26	n	0.05	0%		
+E26	n	1			
+F26	n	2			
+G26	n	2			
+H26	s	Guess would double income effect; the evidence is likely to be speculative; consistency with GD but inconsistency with SMC/Deworming			
+J26	n	5		=sum(E26:G26)	
+K26	n	0.5	0%	=index($K$3:$K$11,MATCH(J26,$J$3:$J$11,0))	
+L26	n	0.025	0.00%	=iferror(if(C26="Excluded",K26*D26,0),"Not specified")	
+M26	s	-			
+A27	s	AMF			
+B27	s	Rebound effects / decreased immunity development			
+C27	s	Excluded			
+D27	n	-0.1	0%		
+E27	n	2			
+F27	n	1			
+G27	n	1			
+H27	s	Guess would have ~10% effect, uncertain if it can be justified; seems difficult to model; haven't included for SMC			
+J27	n	4		=sum(E27:G27)	
+K27	n	0.4	0%	=index($K$3:$K$11,MATCH(J27,$J$3:$J$11,0))	
+L27	n	-0.04	0.00%	=iferror(if(C27="Excluded",K27*D27,0),"Not specified")	
+M27	s	Yes			
+A28	s	AMF			
+B28	s	Effect on fertility			
+C28	s	Excluded			
+D28	s	?			
+E28	n	1			
+F28	n	1			
+G28	n	1			
+H28	s	Excluded because very difficult to model as depends on population dynamics and controversial population ethics; evidence is contradictory and non-experimental; don't include anywhere else. Individuals who place weight on this should do so through subjective moral weights.			
+J28	n	3		=sum(E28:G28)	
+K28	n	0.3	0%	=index($K$3:$K$11,MATCH(J28,$J$3:$J$11,0))	
+L28	s	Not specified	0.00%	=iferror(if(C28="Excluded",K28*D28,0),"Not specified")	
+M28	s	-			
+A29	s	AMF			
+B29	s	Treatment costs averted from prevention			
+C29	s	Excluded			
+D29	n	0.1	0%		
+E29	n	3			
+F29	n	2			
+G29	n	1			
+H29	s	Excluded for now but obviously a relevant effect which is feasible to model and could affect our judgment on the value of treatment vs. prevention. Seems particularly important for interventions like antiretroviral therapy			
+J29	n	6		=sum(E29:G29)	
+K29	n	0.6	0%	=index($K$3:$K$11,MATCH(J29,$J$3:$J$11,0))	
+L29	n	0.06	0.00%	=iferror(if(C29="Excluded",K29*D29,0),"Not specified")	
+M29	s	-			
+A30	s	AMF			
+B30	s	Subnational adjustments			
+C30	s	Excluded			
+D30	n	0.03	0%		
+E30	n	3			
+F30	n	3			
+G30	n	2			
+H30	s	Excluded because such a small effect and would involve annual updating. An internal-only email thread discussing possible subnational adjustments is at https://givewell.box.com/s/xmkmr616eomejjy3bntnfl2d2num8foq.			
+J30	n	8		=sum(E30:G30)	
+K30	n	0.8	0%	=index($K$3:$K$11,MATCH(J30,$J$3:$J$11,0))	
+L30	n	0.024	0.00%	=iferror(if(C30="Excluded",K30*D30,0),"Not specified")	
+M30	s	Yes			
+A31	s	AMF			
+B31	s	Marginal funding goes to lower priority areas			
+C31	s	Excluded			
+D31	n	-0.3	0%		
+E31	n	2			
+F31	n	1			
+G31	n	2			
+H31	s	When a country program is already receiving substantial funds, it is likely that additional funds will be used to cover lower priority areas. Excluded because we often have relatively little data on which distributions are being funded with marginal funds. Funding gaps in countries AMF serves are small, but we have limited information about which distributions would be funded on the margin. Distributions at the 75th percentile of cost-effectiveness in DRC and Malawi have ~70% of the cost-effectiveness of the average distribution. (https://givewell.box.com/s/6oct4jbgdz6t03nipj12jx7v54wqxlh4)			
+J31	n	5		=sum(E31:G31)	
+K31	n	0.5	0%	=index($K$3:$K$11,MATCH(J31,$J$3:$J$11,0))	
+L31	n	-0.15	0.00%	=iferror(if(C31="Excluded",K31*D31,0),"Not specified")	
+M31	s	Yes			
+A32	s	AMF			
+B32	s	Mosquito insecticide resistance in trials underlying our estimates			
+C32	s	Excluded			
+D32	n	0.1	0%		
+E32	n	2			
+F32	n	2			
+G32	n	1			
+H32	s	Our cost-effectiveness analysis assumes that the trials underlying our estimates were conducted in contexts without mosquito insecticide resistance (our data come from Lengeler 2004 and Pryce et al. 2018: http://doi.org/10.1002/14651858.CD000363.pub2, https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD000363.pub3/epdf/full).  Our insecticide resistance adjustment calculation also assumes that the trials that underlie it were conducted in contexts without insecticide resistance (https://docs.google.com/spreadsheets/d/1Igt89pPBais7EP6sODpCj8JSulVJqLM2XSqbSxfa3NQ/edit#gid=0).  However, in further work we have determined that insecticide resistance was present in some of these trials (see full report here: https://docs.google.com/document/d/1GU4e9WU-wlw8xtKTKvomovffLIk92tG4rYClRfczJng/edit?usp=sharing).  We have excluded this from the cost-effectiveness estimate because 1) to estimate the impact of insecticide resistance, we would have to make very uncertain assumptions about trials with missing information on insecticide resistance, and 2) we believe insecticide resistance would probably have a small impact on overall cost-effectiveness, in part because adjusting for this variable would have opposite impacts on our estimate of insecticide-treated bed net effectiveness and our insecticide resistance adjustment, partially canceling itself out.			
+J32	n	5		=sum(E32:G32)	
+K32	n	0.5	0%	=index($K$3:$K$11,MATCH(J32,$J$3:$J$11,0))	
+L32	n	0.05	0.00%	=iferror(if(C32="Excluded",K32*D32,0),"Not specified")	
+M32	s	Yes			
+A33	s	AMF			
+B33	s	Differences in net types			
+C33	s	Excluded			
+D33	n	0.05	0%		
+E33	n	1			
+F33	n	2			
+G33	n	1			
+H33	s	The types of insecticide-treated bed net distributed by AMF are different than the nets that were used in the trials that underlie our estimates of bed net effectiveness, yet we currently assume that they are functionally the same.  We evaluated this assumption and found that over the relevant time period, one type of net used by AMF (PermaNet 2.0) likely retains greater insecticidal activity but also develops many more holes (see our full report here: https://docs.google.com/document/d/1GU4e9WU-wlw8xtKTKvomovffLIk92tG4rYClRfczJng/edit?usp=sharing).  We are unsure of the net effect of these two opposing factors and we believe it would be difficult to accurately estimate.			
+J33	n	4		=sum(E33:G33)	
+K33	n	0.4	0%	=index($K$3:$K$11,MATCH(J33,$J$3:$J$11,0))	
+L33	n	0.02	0.00%	=iferror(if(C33="Excluded",K33*D33,0),"Not specified")	
+M33	s	Yes			
+A34	s	AMF			
+B34	s	Differences in mosquito species			
+C34	s	Excluded			
+D34	n	-0.05	0%		
+E34	n	1			
+F34	n	2			
+G34	n	1			
+H34	s	Our insecticide resistance adjustment model is based on resistance data from specific mosquito species in specific regions. The model assumes that the species represented in the resistance data we use are the same species that are prevalent in our locations of interest.  This assumption matters because some evidence suggests that mosquito species differ in their resistance levels to the insecticides commonly used on bed nets.  We evaluated this assumption and found that there may be differences in the species distributions that underlie our estimates and those that are prevalent in our locations of interest (see our full report here: https://docs.google.com/document/d/1GU4e9WU-wlw8xtKTKvomovffLIk92tG4rYClRfczJng/edit?usp=sharing).  We excluded this because we believe it would be complex to model and we are unsure how accurate the resulting model would be because we have little confidence in the representativeness of the data that underlie the apparent differences in insecticide resistance between species.			
+J34	n	4		=sum(E34:G34)	
+K34	n	0.4	0%	=index($K$3:$K$11,MATCH(J34,$J$3:$J$11,0))	
+L34	n	-0.02	0.00%	=iferror(if(C34="Excluded",K34*D34,0),"Not specified")	
+M34	s	Yes			
+J35	s	AMF adjustment factor			
+L35	n	1.259	0.00%	=1+sum(iferror(L19:L34,0))	
+B36	s	Deworming			
+A37	s	Deworming			
+B37	s	Developmental effects			
+C37	s	Included			
+E37	n	2			
+F37	n	1			
+G37	n	3			
+H37	s	Very large effect; complex and contradictory evidence base; difficult to model (because involves large replicability adjustment); not modeling for Vit A			
+J37	n	6		=sum(E37:G37)	
+K37	n	0.6	0%	=index($K$3:$K$11,MATCH(J37,$J$3:$J$11,0))	
+L37	n	0	0.00%	=iferror(if(C37="Excluded",K37*D37,0),"Not specified")	
+M37	s	-			
+A38	s	Deworming			
+B38	s	Direct health effects			
+C38	s	Excluded			
+D38	n	0.02	0%		
+E38	n	2			
+F38	n	1			
+G38	n	1			
+H38	s	Unclear what benefits are at typical levels of worm prevalence and instensity seen in today's programs. Difficult to model in a satisfying way. 			
+J38	n	4		=sum(E38:G38)	
+K38	n	0.4	0%	=index($K$3:$K$11,MATCH(J38,$J$3:$J$11,0))	
+L38	n	0.008	0.00%	=iferror(if(C38="Excluded",K38*D38,0),"Not specified")	
+M38	s	-			
+A39	s	Deworming			
+B39	s	HIV reduction			
+C39	s	Excluded			
+D39	n	0.1	0%		
+E39	n	2			
+F39	n	2			
+G39	n	2			
+H39	s	We have not seen strong evidence for these effects; fairly easy to model; consistency not obvious: on the one hand it's mortality, on the other it's side effects which we don't include for e.g. malaria			
+J39	n	6		=sum(E39:G39)	
+K39	n	0.6	0%	=index($K$3:$K$11,MATCH(J39,$J$3:$J$11,0))	
+L39	n	0.06	0.00%	=iferror(if(C39="Excluded",K39*D39,0),"Not specified")	
+M39	s	-			
+A40	s	Deworming			
+B40	s	Possible increases in diseases of affluence (harms of deworming)			
+C40	s	Excluded			
+D40	n	-0.05	0%		
+E40	n	2			
+F40	n	1			
+G40	n	2			
+H40	s	Initial evidence scan suggests this is a small effect; hard to model and a kind of long-run, speculative effect.			
+J40	n	5		=sum(E40:G40)	
+K40	n	0.5	0%	=index($K$3:$K$11,MATCH(J40,$J$3:$J$11,0))	
+L40	n	-0.025	0.00%	=iferror(if(C40="Excluded",K40*D40,0),"Not specified")	
+M40	s	-			
+A41	s	Deworming			
+B41	s	Averted mortality			
+C41	s	Excluded			
+D41	n	0.05	0%		
+E41	n	1			
+F41	n	3			
+G41	n	3			
+H41	s	Our understanding is that mortality is rare enough that it would have only a very small effect on CEA			
+J41	n	7		=sum(E41:G41)	
+K41	n	0.7	0%	=index($K$3:$K$11,MATCH(J41,$J$3:$J$11,0))	
+L41	n	0.035	0.00%	=iferror(if(C41="Excluded",K41*D41,0),"Not specified")	
+M41	s	-			
+A42	s	Deworming			
+B42	s	Short-term anemia effects			
+C42	s	Excluded			
+D42	n	0.15	0%		
+E42	n	3			
+F42	n	2			
+G42	n	1			
+H42	s	We have not done a detailed calculation of how much this could matter. It is currently excluded from our core CEA for similar reasons to why we exclude other kinds of morbidity: we do not expect short-term anemia effects to be the dominant effects of the relevant interventions, and they may apply to some extent to each of AMF, SMC, deworming, and vitamin A supplementation, so we have excluded the benefits from all core CEAs now for simplicity. However, we do include short-term anemia effects in incubation grants that we have made relevant to iron supplementation and fortification (see, e.g. https://www.givewell.org/research/incubation-grants/march-2018-evidence-action-beta-iron-folic-acid ) where reducing anemia is one of the primary goals of the intervention, so for consistency in the future we may want to add these effects into the core CEA. Other considerations to have in mind: 1) The benefits of reducing anemia may be partially captured by "development effects" that we have included in our model in some cases; 2) If we add short-term anemia effects to our CEA, we should be careful not to double-count anemia morbidity and other kinds of illness-related morbidity.			
+J42	n	6		=sum(E42:G42)	
+K42	n	0.6	0%	=index($K$3:$K$11,MATCH(J42,$J$3:$J$11,0))	
+L42	n	0.09	0.00%	=iferror(if(C42="Excluded",K42*D42,0),"Not specified")	
+M42	s	-			
+A43	s	Deworming			
+B43	s	Investment of income increases			
+C43	s	Excluded			
+D43	n	0.2	0%		
+E43	n	1			
+F43	n	2			
+G43	n	2			
+H43	s	Evidence likely to be speculative, income earned in future so won't compound that much; relatively easy to model and consistent with GiveDirectly			
+J43	n	5		=sum(E43:G43)	
+K43	n	0.5	0%	=index($K$3:$K$11,MATCH(J43,$J$3:$J$11,0))	
+L43	n	0.1	0.00%	=iferror(if(C43="Excluded",K43*D43,0),"Not specified")	
+M43	s	-			
+A44	s	Deworming			
+B44	s	Non-income long-run benefits of deworming			
+C44	s	Excluded			
+D44	n	0.4	0%		
+E44	n	0			
+F44	n	0			
+G44	n	1			
+H44	s	Doubt there'll be any evidence and seems very difficult to model; we don't do this for anything else			
+J44	n	1		=sum(E44:G44)	
+K44	n	0.1	0%	=index($K$3:$K$11,MATCH(J44,$J$3:$J$11,0))	
+L44	n	0.04	0.00%	=iferror(if(C44="Excluded",K44*D44,0),"Not specified")	
+M44	s	-			
+A45	s	Deworming			
+B45	s	Other NTD prevention (relevant to Sightsavers and END Fund)			
+C45	s	Excluded			
+D45	n	0.2	0%		
+E45	n	3			
+F45	n	2			
+G45	n	2			
+H45	s	Guess ~20% effect; likely to be decent evidence but hard to model because involves doing CEAs of everything else; most relevant for Sightsavers and END Fund.			
+J45	n	7		=sum(E45:G45)	
+K45	n	0.7	0%	=index($K$3:$K$11,MATCH(J45,$J$3:$J$11,0))	
+L45	n	0.14	0.00%	=iferror(if(C45="Excluded",K45*D45,0),"Not specified")	
+M45	s	-			
+A46	s	Deworming			
+B46	s	Drug resistance			
+C46	s	Excluded			
+D46	n	-0.1	0%		
+E46	n	1			
+F46	n	1			
+G46	n	2			
+H46	s	Have not seen evidence on this in the past, so would be a speculative input; consistent with AMF to include			
+J46	n	4		=sum(E46:G46)	
+K46	n	0.4	0%	=index($K$3:$K$11,MATCH(J46,$J$3:$J$11,0))	
+L46	n	-0.04	0.00%	=iferror(if(C46="Excluded",K46*D46,0),"Not specified")	
+M46	s	-			
+A47	s	Deworming			
+B47	s	Unprogrammed deworming			
+C47	s	Excluded			
+D47	n	-0.35	0%		
+E47	n	1			
+F47	n	1			
+G47	n	2			
+H47	s	Deworming separate from national MDAs may be common, but we have little sense of how common it is. Harris et al. 2015, Hafiz et al. 2013, and Addiss 2015 all found relatively high rates of unprogrammed deworming in the studied populations.			
+J47	n	4		=sum(E47:G47)	
+K47	n	0.4	0%	=index($K$3:$K$11,MATCH(J47,$J$3:$J$11,0))	
+L47	n	-0.14	0.00%	=iferror(if(C47="Excluded",K47*D47,0),"Not specified")	
+M47	s	-			
+A48	s	Deworming			
+B48	s	Marginal funding goes to lower priority areas			
+C48	s	Excluded			
+D48	n	-0.05	0%		
+E48	n	2			
+F48	n	1			
+G48	n	2			
+H48	s	When a country program is already receiving substantial funds, it is likely that additional funds will be used to cover lower priority areas			
+J48	n	5		=sum(E48:G48)	
+K48	n	0.5	0%	=index($K$3:$K$11,MATCH(J48,$J$3:$J$11,0))	
+L48	n	-0.025	0.00%	=iferror(if(C48="Excluded",K48*D48,0),"Not specified")	
+M48	s	-			
+A49	s	Deworming			
+B49	s	General equilibrium effects			
+C49	s	Excluded			
+D49	n	-0.1	0%		
+E49	n	1			
+F49	n	1			
+G49	n	1			
+H49	s	We cannot directly measure the "general equilibrium" effects of deworming. For example, the randomised evaluations we rely on likely overestimate the effect because they do not account for the fact that recipients and non-recipients interact in a competitive labor market. On the other hand, people may benefit from others' higher productivity, for example through lower prices. We believe the overall effect is likely to be small. For more discussion see https://blog.givewell.org/2016/12/06/why-i-mostly-believe-in-worms/#comment-940797			
+J49	n	3		=sum(E49:G49)	
+K49	n	0.3	0%	=index($K$3:$K$11,MATCH(J49,$J$3:$J$11,0))	
+L49	n	-0.03	0.00%	=iferror(if(C49="Excluded",K49*D49,0),"Not specified")	
+M49	s	-			
+J50	s	Deworming adjustment factor			
+L50	n	1.213	0.00%	=1+sum(iferror(L37:L49,0))	
+B51	s	SMC			
+A52	s	SMC			
+B52	s	Malaria child mortality			
+C52	s	Included			
+E52	n	3			
+F52	n	3			
+G52	n	3			
+H52	s	Main effect of intervention; Meta-analysis of RCTs; simple modeling; consistent with AMF			
+J52	n	9		=sum(E52:G52)	
+K52	n	0.9	0%	=index($K$3:$K$11,MATCH(J52,$J$3:$J$11,0))	
+L52	n	0	0.00%	=iferror(if(C52="Excluded",K52*D52,0),"Not specified")	
+M52	s	-			
+A53	s	SMC			
+B53	s	Developmental effects			
+C53	s	Included			
+E53	n	2			
+F53	n	1			
+G53	n	3			
+H53	s	Smallish effect; Quasi-experimental evidence; hard to model; consistency with deworming (but less important here)			
+J53	n	6		=sum(E53:G53)	
+K53	n	0.6	0%	=index($K$3:$K$11,MATCH(J53,$J$3:$J$11,0))	
+L53	n	0	0.00%	=iferror(if(C53="Excluded",K53*D53,0),"Not specified")	
+M53	s	-			
+A54	s	SMC			
+B54	s	Malaria adult mortality			
+C54	s	Included			
+D54	n	0.05	0%		
+E54	n	3			
+F54	n	3			
+G54	n	3			
+H54	s	Medium effect (less than nets), one recent cluster RCT showing reduction; easy to model and consistent with AMF			
+J54	n	9		=sum(E54:G54)	
+K54	n	0.9	0%	=index($K$3:$K$11,MATCH(J54,$J$3:$J$11,0))	
+L54	n	0	0.00%	=iferror(if(C54="Excluded",K54*D54,0),"Not specified")	
+M54	s	-			
+A55	s	SMC			
+B55	s	Malaria morbidity			
+C55	s	Excluded			
+D55	n	0.15	0%		
+E55	n	3			
+F55	n	2			
+G55	n	1			
+H55	s	Likely small effect, see here: https://docs.google.com/spreadsheets/d/1_rKbwvqAJ_ixg_wSy6qLSy3hn-XPsFipbpARpv3nLZo/edit?usp=sharing. Clearly a relevant effect but tricky to model because depends on severity of episodes; none of our CEAs include morbidity.			
+J55	n	6		=sum(E55:G55)	
+K55	n	0.6	0%	=index($K$3:$K$11,MATCH(J55,$J$3:$J$11,0))	
+L55	n	0.09	0.00%	=iferror(if(C55="Excluded",K55*D55,0),"Not specified")	
+M55	s	-			
+A56	s	SMC			
+B56	s	Short-term anemia effects			
+C56	s	Excluded			
+D56	n	0.15	0%		
+E56	n	3			
+F56	n	2			
+G56	n	1			
+H56	s	We have not done a detailed calculation of how much this could matter. It is currently excluded from our core CEA for similar reasons to why we exclude other kinds of morbidity: we do not expect short-term anemia effects to be the dominant effects of the relevant interventions, and they may apply to some extent to each of AMF, SMC, deworming, and vitamin A supplementation, so we have excluded the benefits from all core CEAs now for simplicity. However, we do include short-term anemia effects in incubation grants that we have made relevant to iron supplementation and fortification (see, e.g. https://www.givewell.org/research/incubation-grants/march-2018-evidence-action-beta-iron-folic-acid ) where reducing anemia is one of the primary goals of the intervention, so for consistency in the future we may want to add these effects into the core CEA. Other considerations to have in mind: 1) The benefits of reducing anemia may be partially captured by "development effects" that we have included in our model in some cases; 2) If we add short-term anemia effects to our CEA, we should be careful not to double-count anemia morbidity and other kinds of illness-related morbidity.			
+J56	n	6		=sum(E56:G56)	
+K56	n	0.6	0%	=index($K$3:$K$11,MATCH(J56,$J$3:$J$11,0))	
+L56	n	0.09	0.00%	=iferror(if(C56="Excluded",K56*D56,0),"Not specified")	
+M56	s	-			
+A57	s	SMC			
+B57	s	Investment of income increases			
+C57	s	Excluded			
+D57	n	0.1	0%		
+E57	n	1			
+F57	n	2			
+G57	n	3			
+H57	s	Guess would double income effect; evidence likely to be speculative; consistency with GD			
+J57	n	6		=sum(E57:G57)	
+K57	n	0.6	0%	=index($K$3:$K$11,MATCH(J57,$J$3:$J$11,0))	
+L57	n	0.06	0.00%	=iferror(if(C57="Excluded",K57*D57,0),"Not specified")	
+M57	s	-			
+A58	s	SMC			
+B58	s	Rebound effects / decreased immunity development			
+C58	s	Excluded			
+D58	n	-0.1	0%		
+E58	n	2			
+F58	n	1			
+G58	n	1			
+H58	s	Guess would have ~10% effect, evidence that this isn't happening in short term but may happen in long term; seems difficult to model; haven't included for AMF			
+J58	n	4		=sum(E58:G58)	
+K58	n	0.4	0%	=index($K$3:$K$11,MATCH(J58,$J$3:$J$11,0))	
+L58	n	-0.04	0.00%	=iferror(if(C58="Excluded",K58*D58,0),"Not specified")	
+M58	s	Yes			
+A59	s	SMC			
+B59	s	Drug resistance			
+C59	s	Excluded			
+D59	n	-0.1	0%		
+E59	n	1			
+F59	n	1			
+G59	n	2			
+H59	s	Did some initial work looking into this and doesn't appear to be happening yet (although there will be a long term effect)			
+J59	n	4		=sum(E59:G59)	
+K59	n	0.4	0%	=index($K$3:$K$11,MATCH(J59,$J$3:$J$11,0))	
+L59	n	-0.04	0.00%	=iferror(if(C59="Excluded",K59*D59,0),"Not specified")	
+M59	s	Yes			
+A60	s	SMC			
+B60	s	Effect on fertility			
+C60	s	Excluded			
+D60	s	?			
+E60	n	1			
+F60	n	1			
+G60	n	1			
+H60	s	Excluded because very difficult to model as depends on population dynamics and controversial population ethics; evidence is contradictory and non-experimental; don't include anywhere else. Individuals who place weight on this should do so through subjective moral weights.			
+J60	n	3		=sum(E60:G60)	
+K60	n	0.3	0%	=index($K$3:$K$11,MATCH(J60,$J$3:$J$11,0))	
+L60	s	Not specified	0.00%	=iferror(if(C60="Excluded",K60*D60,0),"Not specified")	
+M60	s	-			
+A61	s	SMC			
+B61	s	Treatment costs averted from prevention			
+C61	s	Excluded			
+D61	n	0.1	0%		
+E61	n	3			
+F61	n	2			
+G61	n	1			
+H61	s	Excluded for now but obviously a relevant effect which is feasible to model and could affect our judgement on the value of treatment vs. prevention. Seems particularly important for ART			
+J61	n	6		=sum(E61:G61)	
+K61	n	0.6	0%	=index($K$3:$K$11,MATCH(J61,$J$3:$J$11,0))	
+L61	n	0.06	0.00%	=iferror(if(C61="Excluded",K61*D61,0),"Not specified")	
+M61	s	-			
+A62	s	SMC			
+B62	s	Subnational adjustments			
+C62	s	Excluded			
+D62	n	0.04	0%		
+E62	n	3			
+F62	n	3			
+G62	n	2			
+H62	s	Excluded because such a small effect and would involve annual updating. An internal-only email thread discussing possible subnational adjustments is at https://givewell.box.com/s/xmkmr616eomejjy3bntnfl2d2num8foq.			
+J62	n	8		=sum(E62:G62)	
+K62	n	0.8	0%	=index($K$3:$K$11,MATCH(J62,$J$3:$J$11,0))	
+L62	n	0.032	0.00%	=iferror(if(C62="Excluded",K62*D62,0),"Not specified")	
+M62	s	Yes			
+A63	s	SMC			
+B63	s	Marginal funding goes to lower priority areas			
+C63	s	Excluded			
+D63	n	-0.05	0%		
+E63	n	2			
+F63	n	1			
+G63	n	2			
+H63	s	When a country program is already receiving substantial funds, it is likely that additional funds will be used to cover lower priority areas. Excluded because we often have relatively little data on which distributions are being funded with marginal funds. Funding gaps in countries Malaria Consortium serves are reasonably large; uncovered but eligible areas in Niger appear to have incidence roughly similar to covered areas (https://givewell.box.com/s/6oct4jbgdz6t03nipj12jx7v54wqxlh4)			
+J63	n	5		=sum(E63:G63)	
+K63	n	0.5	0%	=index($K$3:$K$11,MATCH(J63,$J$3:$J$11,0))	
+L63	n	-0.025	0.00%	=iferror(if(C63="Excluded",K63*D63,0),"Not specified")	
+M63	s	Yes			
+A64	s	SMC			
+B64	s	Spillover effects prevent child deaths <3 months, as well as adult deaths			
+C64	s	Excluded			
+D64	n	-0.005	0%		
+E64	n	3			
+F64	n	3			
+G64	n	3			
+H64	s	The SMC cost-effectiveness analysis currently assumes all deaths prevented by spillovers to the untreated population are adults rather than children. In fact, some of these spillovers will be untreated children under the age of 5. This affects the final answer because we value child and adult lives differently. As ~17% of malaria deaths affected by spillovers are infants under the age of 3 months (IHME, see SMC sheet supplementary calculations), and we value preventing infant deaths ~half as much as preventing adult deaths, this would reduce the value created by the mortality effects of spillovers by ~8.5%. Spillover effects currently comprise ~6% of overall benefits for SMC (as of August 2018), suggesting the difference made by this simplification is ~6%*8.5%=0.5%. We may include this in our cost-effectiveness analysis in future but do not consider it a high priority.			
+J64	n	9		=sum(E64:G64)	
+K64	n	0.9	0%	=index($K$3:$K$11,MATCH(J64,$J$3:$J$11,0))	
+L64	n	-0.0045	0.00%	=iferror(if(C64="Excluded",K64*D64,0),"Not specified")	
+M64	s	Yes			
+A65	s	SMC			
+B65	s	Counterfactual mortality rates			
+C65	s	Excluded			
+D65	n	-0.02	0%		
+E65	n	2			
+F65	n	3			
+G65	n	3			
+H65	s	Mortality rates in areas receiving SMC programs might be even higher in absence of SMC. We don't currently make adjustments to account for this possibility. At the moment (November 2018), we don't expect this omission has a large effect on our bottom line estimates. Large-scale SMC programs only began recently. The mortality estimates we rely on are a few years old and are drawn from models that may include year-to-year smoothing.			
+J65	n	8		=sum(E65:G65)	
+K65	n	0.8	0%	=index($K$3:$K$11,MATCH(J65,$J$3:$J$11,0))	
+L65	n	-0.016	0.00%	=iferror(if(C65="Excluded",K65*D65,0),"Not specified")	
+M65	s	Yes			
+A66	s	SMC			
+B66	s	Serious adverse events due to side effects of treatment			
+C66	s	Excluded			
+D66	n	-0.01	0%		
+E66	n	3			
+F66	n	2			
+G66	n	1			
+H66	s	For more details, see this document: https://docs.google.com/document/d/1r7WhAkJTGrhwjU2xF-SvQxOy-CVhFunessPfchI3T_U/edit?usp=sharing. For minor adverse events, see discussion here under "Side effects of SMC drugs": https://www.givewell.org/charities/malaria-consortium#Are_there_any_negative_or_offsetting_impacts			
+J66	n	6		=sum(E66:G66)	
+K66	n	0.6	0%	=index($K$3:$K$11,MATCH(J66,$J$3:$J$11,0))	
+L66	n	-0.006	0.00%	=iferror(if(C66="Excluded",K66*D66,0),"Not specified")	
+M66	s	-			
+J67	s	SMC adjustment factor			
+L67	n	1.2005	0.00%	=1+sum(iferror(L53:L66,0))	
+B68	s	HKI			
+A69	s	HKI			
+B69	s	Mortality effects			
+C69	s	Included			
+E69	n	3			
+F69	n	3			
+G69	n	3			
+H69	s	Main effect; strong evidence			
+J69	n	9		=sum(E69:G69)	
+K69	n	0.9	0%	=index($K$3:$K$11,MATCH(J69,$J$3:$J$11,0))	
+L69	n	0	0.00%	=iferror(if(C69="Excluded",K69*D69,0),"Not specified")	
+M69	s	-			
+A70	s	HKI			
+B70	s	Development effects			
+C70	s	Included			
+E70	n	1			
+F70	n	1			
+G70	n	3			
+H70	s	Don't know about evidence; difficult to model; would be consistent with deworming to include			
+J70	n	5		=sum(E70:G70)	
+K70	n	0.5	0%	=index($K$3:$K$11,MATCH(J70,$J$3:$J$11,0))	
+L70	n	0	0.00%	=iferror(if(C70="Excluded",K70*D70,0),"Not specified")	
+M70	s	-			
+A71	s	HKI			
+B71	s	Short-term consequences of reduced infectious disease morbidity			
+C71	s	Excluded			
+D71	n	0.35	0%		
+E71	n	2			
+F71	n	1			
+G71	n	1			
+H71	s	Don't know about evidence; quite difficult to model; inconsistent to include			
+J71	n	4		=sum(E71:G71)	
+K71	n	0.4	0%	=index($K$3:$K$11,MATCH(J71,$J$3:$J$11,0))	
+L71	n	0.14	0.00%	=iferror(if(C71="Excluded",K71*D71,0),"Not specified")	
+M71	s	-			
+A72	s	HKI			
+B72	s	Short-term anemia effects			
+C72	s	Excluded			
+D72	n	0.15	0%		
+E72	n	3			
+F72	n	2			
+G72	n	1			
+H72	s	We have not done a detailed calculation of how much this could matter. It is currently excluded from our core CEA for similar reasons to why we exclude other kinds of morbidity: we do not expect short-term anemia effects to be the dominant effects of the relevant interventions, and they may apply to some extent to each of AMF, SMC, deworming, and vitamin A supplementation, so we have excluded the benefits from all core CEAs now for simplicity. However, we do include short-term anemia effects in incubation grants that we have made relevant to iron supplementation and fortification (see, e.g. https://www.givewell.org/research/incubation-grants/march-2018-evidence-action-beta-iron-folic-acid ) where reducing anemia is one of the primary goals of the intervention, so for consistency in the future we may want to add these effects into the core CEA. Other considerations to have in mind: 1) The benefits of reducing anemia may be partially captured by "development effects" that we have included in our model in some cases; 2) If we add short-term anemia effects to our CEA, we should be careful not to double-count anemia morbidity and other kinds of illness-related morbidity.			
+J72	n	6		=sum(E72:G72)	
+K72	n	0.6	0%	=index($K$3:$K$11,MATCH(J72,$J$3:$J$11,0))	
+L72	n	0.09	0.00%	=iferror(if(C72="Excluded",K72*D72,0),"Not specified")	
+M72	s	-			
+A73	s	HKI			
+B73	s	Investment of income increases			
+C73	s	Excluded			
+D73	n	0.05	0%		
+E73	n	1			
+F73	n	2			
+G73	n	3			
+H73	s	Guess would double income effect; evidence likely to be speculative; consistency with GD			
+J73	n	6		=sum(E73:G73)	
+K73	n	0.6	0%	=index($K$3:$K$11,MATCH(J73,$J$3:$J$11,0))	
+L73	n	0.03	0.00%	=iferror(if(C73="Excluded",K73*D73,0),"Not specified")	
+M73	s	-			
+A74	s	HKI			
+B74	s	Vision benefits			
+C74	s	Excluded			
+D74	n	0.15	0%		
+E74	n	1			
+F74	n	2			
+G74	n	2			
+H74	s	There seems to be strong evidence that VAS reduces the risk of night blindness and Bitot's spots. It is much less clear how often VAS progams may be expected to avert cases of total blindness. Additional rough notes on this topic here: https://docs.google.com/document/d/1wuZC00Llw3SpvNFGCadCHNFBSqwo4wU3Elu80n6Cl6k/edit?usp=sharing 			
+J74	n	5		=sum(E74:G74)	
+K74	n	0.5	0%	=index($K$3:$K$11,MATCH(J74,$J$3:$J$11,0))	
+L74	n	0.075	0.00%	=iferror(if(C74="Excluded",K74*D74,0),"Not specified")	
+M74	s	-			
+A75	s	HKI			
+B75	s	Benefits from other programs supported by our funding (e.g. deworming, immunizations)			
+C75	s	Excluded			
+D75	n	0.3	0%		
+E75	n	2			
+F75	n	2			
+G75	n	2			
+H75	s	Seems to be happening; don't have a good sense of how much yet. At least in Guinea, Burkina Faso, and Mali (countries where HKI supported VAS programs in 2018), worm burdens among preschool-aged children may be low enough that including the impacts of deworming does not make much difference in HKI's overall cost-effectiveness. See this rough copy of our cost-effectiveness analysis that incorporates the benefits of deworming for HKI in Guinea, Mali, and Burkina Faso (https://docs.google.com/spreadsheets/d/1A5Ur_U9CLXELX8iawfj1o8aRp_Nm09M23HBUCCfGjig/edit?usp=sharing) and this rough copy of our worm intensity workbook including estimates of worm burdens among children targeted by HKI's programs in Guinea, Mali, and Burkina Faso (https://docs.google.com/spreadsheets/d/1lbKvHqO1lblOUoqvoTtEbNaExk9FumCdCxXzYJ-eGgM/edit?usp=sharing).			
+J75	n	6		=sum(E75:G75)	
+K75	n	0.6	0%	=index($K$3:$K$11,MATCH(J75,$J$3:$J$11,0))	
+L75	n	0.18	0.00%	=iferror(if(C75="Excluded",K75*D75,0),"Not specified")	
+M75	s	-			
+A76	s	HKI			
+B76	s	Interaction between VAS and vaccines			
+C76	s	Excluded			
+D76	n	0.05	0%		
+E76	n	1			
+F76	n	1			
+G76	n	1			
+H76	s	Our write-up on the biological plausibility of an interaction between VAS and vaccines is here: https://docs.google.com/document/d/15N-fwdm08kIe0RdFYz8iXTYXwfezChwXvnMcIbr7xBM/edit?usp=sharing. Our best guess is that there would be a small positive effect size for this item. From our write-up: "...it is fairly plausible that VAS can enhance the beneficial nonspecific effects of vaccines in charity-relevant settings, but we are fairly uncertain about this conclusion. Due to a weaker evidence base, we believe the plausibility of harmful nonspecific effects of vaccines is lower but not negligible."			
+J76	n	3		=sum(E76:G76)	
+K76	n	0.3	0%	=index($K$3:$K$11,MATCH(J76,$J$3:$J$11,0))	
+L76	n	0.015	0.00%	=iferror(if(C76="Excluded",K76*D76,0),"Not specified")	
+M76	s	Yes			
+A77	s	HKI			
+B77	s	Effect on fertility			
+C77	s	Excluded			
+D77	s	?	0%		
+E77	n	1			
+F77	n	1			
+G77	n	1			
+H77	s	Excluded because very difficult to model as depends on population dynamics and controversial population ethics; evidence is contradictory and non-experimental; don't include anywhere else. Individuals who place weight on this should do so through subjective moral weights.			
+J77	n	3		=sum(E77:G77)	
+K77	n	0.3	0%	=index($K$3:$K$11,MATCH(J77,$J$3:$J$11,0))	
+L77	s	Not specified	0.00%	=iferror(if(C77="Excluded",K77*D77,0),"Not specified")	
+M77	s	-			
+A78	s	HKI			
+B78	s	Treatment costs averted from prevention			
+C78	s	Excluded			
+D78	n	0.1	0%		
+E78	n	3			
+F78	n	2			
+G78	n	1			
+H78	s	Excluded for now but obviously a relevant effect which is feasible to model and could affect our judgement on the value of treatment vs. prevention. Seems particularly important for ART			
+J78	n	6		=sum(E78:G78)	
+K78	n	0.6	0%	=index($K$3:$K$11,MATCH(J78,$J$3:$J$11,0))	
+L78	n	0.06	0.00%	=iferror(if(C78="Excluded",K78*D78,0),"Not specified")	
+M78	s	-			
+A79	s	HKI			
+B79	s	Marginal funding goes to lower priority areas			
+C79	s	Excluded			
+D79	n	0	0%		
+E79	n	2			
+F79	n	1			
+G79	n	2			
+H79	s	When a country program is already receiving substantial funds, it is likely that additional funds will be used to cover lower priority areas. Even though HKI and UNICEF are officially supporting different regions, it makes the most sense to think of the impact of our funding to HKI as enabling an additional VAS campaign to occur *in the whole country* each year. In 2017, at least one VAS campaign (of the recommended two per year) was skipped in Burkina Faso, Mali, and Guinea because of lack of funds. Even though HKI and UNICEF are officially supporting different regions, it makes most sense to think of the impact of our funding to HKI as enabling an additional VAS campaign to occur *in the whole country* each year. In 2017, at least one VAS campaign (of the recommended two per year) was skipped in Burkina Faso, Mali, and Guinea because of lack of funds.			
+J79	n	5		=sum(E79:G79)	
+K79	n	0.5	0%	=index($K$3:$K$11,MATCH(J79,$J$3:$J$11,0))	
+L79	n	0	0.00%	=iferror(if(C79="Excluded",K79*D79,0),"Not specified")	
+M79	s	Yes			
+J80	s	HKI adjustment factor			
+L80	n	1.59	0.00%	=1+sum(iferror(L69:L79,0))	
+B81	s	Cash			
+A82	s	Cash			
+B82	s	Immediate consumption benefit			
+C82	s	Included			
+E82	n	3			
+F82	n	3			
+G82	n	3			
+H82	s	Main effect; strong evidence			
+J82	n	9		=sum(E82:G82)	
+K82	n	0.9	0%	=index($K$3:$K$11,MATCH(J82,$J$3:$J$11,0))	
+L82	n	0	0.00%	=iferror(if(C82="Excluded",K82*D82,0),"Not specified")	
+M82	s	-			
+A83	s	Cash			
+B83	s	Investment of income increases			
+C83	s	Included			
+E83	n	2			
+F83	n	2			
+G83	n	1			
+H83	s	Big effect; relies on guesses of ROI			
+J83	n	5		=sum(E83:G83)	
+K83	n	0.5	0%	=index($K$3:$K$11,MATCH(J83,$J$3:$J$11,0))	
+L83	n	0	0.00%	=iferror(if(C83="Excluded",K83*D83,0),"Not specified")	
+M83	s	-			
+A84	s	Cash			
+B84	s	Changes in PPP and exchange rates			
+C84	s	Excluded			
+D84	n	-0.1	0%		
+E84	n	3			
+F84	n	2			
+G84	n	2			
+H84	s	Unlikely to have large effect			
+J84	n	7		=sum(E84:G84)	
+K84	n	0.7	0%	=index($K$3:$K$11,MATCH(J84,$J$3:$J$11,0))	
+L84	n	-0.07	0.00%	=iferror(if(C84="Excluded",K84*D84,0),"Not specified")	
+M84	s	-			
+A85	s	Cash			
+B85	s	Developmental effects			
+C85	s	Excluded			
+D85	n	0.1	0%		
+E85	n	1			
+F85	n	2			
+G85	n	2			
+H85	s	No strong evidence on this specifically			
+J85	n	5		=sum(E85:G85)	
+K85	n	0.5	0%	=index($K$3:$K$11,MATCH(J85,$J$3:$J$11,0))	
+L85	n	0.05	0.00%	=iferror(if(C85="Excluded",K85*D85,0),"Not specified")	
+M85	s	-			
+A86	s	Cash			
+B86	s	Reduced morbidity			
+C86	s	Excluded			
+D86	n	0.1	0%		
+E86	n	1			
+F86	n	2			
+G86	n	1			
+H86	s	Do children in households that receive cash transfers have better access to health care and experience less morbidity? No strong evidence on this suggesting large effects that we're aware of.			
+J86	n	4		=sum(E86:G86)	
+K86	n	0.4	0%	=index($K$3:$K$11,MATCH(J86,$J$3:$J$11,0))	
+L86	n	0.04	0.00%	=iferror(if(C86="Excluded",K86*D86,0),"Not specified")	
+M86	s	-			
+A87	s	Cash			
+B87	s	Child mortality effects			
+C87	s	Excluded			
+D87	n	0.1	0%		
+E87	n	1			
+F87	n	2			
+G87	n	1			
+H87	s	No strong evidence on this specifically			
+J87	n	4		=sum(E87:G87)	
+K87	n	0.4	0%	=index($K$3:$K$11,MATCH(J87,$J$3:$J$11,0))	
+L87	n	0.04	0.00%	=iferror(if(C87="Excluded",K87*D87,0),"Not specified")	
+M87	s	-			
+J88	s	Cash adjustment factor			
+L88	n	1.06	0.00%	=1+sum(iferror(L82:L87,0))	
+B89	s	Cross-cutting / Structural			
+B90	s	Leverage/Funging			
+C90	s	Included			
+E90	n	1			
+F90	n	2			
+G90	n	3			
+H90	s	Very big effect but difficult to model well			
+B91	s	Long-term funging (does it displace government funding in the long term?)			
+C91	s	Excluded			
+D91	s	?			
+E91	n	0			
+F91	n	0			
+G91	n	1			
+H91	s	Very difficult to model well; have not seen strong evidence on this			
+B92	s	Long-term funging (does it deter private actors, e.g., bednet manufacturers from creating local businesses)			
+C92	s	Excluded			
+D92	s	?			
+E92	n	0			
+F92	n	0			
+G92	n	1			
+H92	s	Very difficult to model well; have not seen strong evidence on this			
+B93	s	Other flow-through effects			
+C93	s	Excluded			
+D93	s	?			
+E93	n	1			
+F93	n	0			
+G93	n	1			
+H93	s	Extremely difficult to model well; read more at https://blog.givewell.org/2013/05/15/flow-through-effects/			
+B94	s	Subjective reported well-being			
+C94	s	Excluded			
+D94	s	?			
+E94	n	1			
+F94	n	2			
+G94	n	1			
+H94	s	Ultimately, we care about increasing the well-being of beneficiaries. In our current cost-effectiveness analysis, we use improvements in health and consumption as proxies for well-being because (i) Most studies we rely on do not collect subjective reported well-being data, (ii) We have not yet addressed the difficult conceptual question of how to incorporate subjective reported well-being into our terminal outcomes without double-counting, and (iii) We have not yet reviewed the literature on subjective reported well-being to determine the limitations of using that outcome (e.g. self-reporting bias).			
