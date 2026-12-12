@@ -1,0 +1,28 @@
+{
+  "id": "source-gbd-estimates-a1-drc-lookup-name",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "drc-r0001-r0047",
+  "category": "label-mismatch",
+  "cells": ["Source GBD estimates!A1"],
+  "claim": "The note on Source GBD estimates!A1 says the country name was shortened to DRC, but the GBD tables and the formulas that search them use the full name Democratic Republic of the Congo.",
+  "evidence": [
+    {"cell": "DRC!B4", "value": "Democratic Republic of the Congo"},
+    {"cell": "DRC!C8", "formula": "=filter('Source GBD estimates'!$AZ$4:$AZ,'Source GBD estimates'!$AT$4:$AT=$B$4,'Source GBD estimates'!$AV$4:$AV=\"All ages\",'Source GBD estimates'!$AY$4:$AY=\"2021\")"},
+    {"cell": "Source GBD estimates!AT223", "value": "Democratic Republic of the Congo"},
+    {"cell": "Source GBD estimates!AZ223", "value": 62358.60893},
+    {"cell": "DRC!C8", "value": 62358.60893},
+    {"cell": "Source GBD estimates!BP117", "value": "Democratic Republic of the Congo"},
+    {"cell": "Source GBD estimates!C1455", "value": "Democratic Republic of the Congo"}
+  ],
+  "expected": "Remove the Congo replacement from the A1 note or say that the location key is 'Democratic Republic of the Congo'. Leave the data and formulas as they are.",
+  "explanation": "A1 describes a find and replace operation as 'Democratic Republic of the Congo -> DRC'. A reader searching for that abbreviation would find no matching rows. The retained GBD tables contain 211 cells with the full name and no cell with the value 'DRC'. DRC!C8 compares the location in AT to DRC!B4 and returns AZ223 for all ages in 2021. The incidence and population tables also use the full name in BP117 and C1455. DRC is the worksheet name, while B4 supplies the country name for these lookups.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the note changes. No formula reads A1, and the existing location keys already agree. All supporting workbook values and copied SMC inputs stay the same."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
