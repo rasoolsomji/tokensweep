@@ -35,7 +35,7 @@ def main():
     units = []
     for tab_meta in meta['tabs']:
         name = tab_meta['name']
-        if name in args.skip:
+        if name in args.skip or not os.path.exists(os.path.join(args.target_dir, 'snapshot', 'view', tab_meta['file'] + '.md')):
             continue
         cells = tabs[name]
         rows = {}
@@ -50,7 +50,7 @@ def main():
                 info['first_col'], info['first_text'] = col, ' '.join(str(cell['v']).split())
         if not rows:
             continue
-        has_formulas = tab_meta['formulas'] > 0
+        has_formulas = not workbook.is_data(cells)
         limit = args.rows if has_formulas else args.rows * 20
         ordered = sorted(rows)
 

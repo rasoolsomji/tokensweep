@@ -6,7 +6,8 @@ entered values can be checked against where they came from.
 Finds every Google Sheets link in the target's cells and notes, downloads each
 workbook that is public, and writes <target-dir>/sources/<id>/snapshot/ in the same
 form as the target's own snapshot, plus <target-dir>/sources/README.md as an index.
-Existing source folders are left alone.
+Existing source folders are left alone, and a workbook that another target already
+holds as a source is copied from there.
 """
 import argparse
 import datetime
@@ -14,14 +15,14 @@ import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
-import urllib.error
-import urllib.request
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import fetch
 import workbook
 
 LINK = re.compile(r'https://docs\.google\.com/spreadsheets/d/([A-Za-z0-9_-]{20,})')
@@ -33,12 +34,9 @@ def tab_for_gid(sheet_id, gid, folder):
     whose text cells it shares most."""
     import csv
     import io
-    url = f'https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv&gid={gid}'
     try:
-        request = urllib.request.Request(url, headers={'User-Agent': 'tokensweep'})
-        with urllib.request.urlopen(request, timeout=120) as response:
-            text = response.read(400_000).decode('utf-8', 'replace')
-    except (urllib.error.URLError, OSError):
+        text = fetch.get(f'{fetch.sheet_url(sheet_id)}/export?format=csv&gid={gid}', limit=400_000)[0].decode('utf-8', 'replace')
+    except OSError:
         return None
     words = set()
     for i, row in enumerate(csv.reader(io.StringIO(text))):
@@ -58,6 +56,14 @@ def tab_for_gid(sheet_id, gid, folder):
     return best if score >= max(3, len(words) // 3) else None
 
 
+def held_elsewhere(target, sheet_id):
+    """The snapshot another target already has of this workbook as a source, if any. Copying it
+    keeps the two identical, so that git stores the contents once."""
+    for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(target)), '*', 'sources', sheet_id[:10], 'snapshot'))):
+        if not os.path.abspath(path).startswith(os.path.abspath(target) + os.sep):
+            return path
+    return None
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -72,7 +78,7 @@ def main():
     cited, gids = {}, {}
     for tab, cells in tabs.items():
         for ref, cell in cells.items():
-            for text in (cell.get('link') or '', notes.get(tab, {}).get(ref, ''),
+            for text in (cell.get('link') or '', cell['f'] or '', notes.get(tab, {}).get(ref, ''),
                          cell['v'] if isinstance(cell['v'], str) else ''):
                 for m in LINK.finditer(text):
                     cited.setdefault(m.group(1), []).append(f'{tab}!{ref}')
@@ -86,17 +92,16 @@ def main():
     rows, skipped = [], []
     for sheet_id in sorted(cited):
         folder = os.path.join(root, sheet_id[:10])
-        url = f'https://docs.google.com/spreadsheets/d/{sheet_id}'
+        url = fetch.sheet_url(sheet_id)
+        if not os.path.exists(os.path.join(folder, 'snapshot', 'meta.json')):
+            held = held_elsewhere(target, sheet_id)
+            if held:
+                shutil.copytree(held, os.path.join(folder, 'snapshot'))
         if not os.path.exists(os.path.join(folder, 'snapshot', 'meta.json')):
             try:
-                request = urllib.request.Request(url + '/export?format=xlsx', headers={'User-Agent': 'tokensweep'})
-                with urllib.request.urlopen(request, timeout=180) as response:
-                    data = response.read()
-            except (urllib.error.URLError, OSError) as e:
+                data, title = fetch.workbook(sheet_id)
+            except (OSError, ValueError) as e:
                 skipped.append((url, f'could not be downloaded ({e})'))
-                continue
-            if not data.startswith(b'PK'):
-                skipped.append((url, 'not public'))
                 continue
             if len(data) > args.max_mb * 1e6:
                 skipped.append((url, f'too large to include ({len(data) / 1e6:.0f} MB)'))
@@ -105,7 +110,8 @@ def main():
             book = os.path.join(folder, 'workbook.xlsx')
             with open(book, 'wb') as fh:
                 fh.write(data)
-            result = subprocess.run([sys.executable, os.path.join(HERE, 'snapshot.py'), book, folder, '--source', url],
+            result = subprocess.run([sys.executable, os.path.join(HERE, 'snapshot.py'), book, folder, '--source', url,
+                                     '--title', title],
                                     capture_output=True, text=True)
             os.remove(book)
             if result.returncode != 0:
@@ -146,7 +152,8 @@ def main():
             tab_list += '. Left out as too large: ' + ', '.join(smeta['omitted_tabs'])
         refs = sorted(set(cited[sheet_id]))
         where = ', '.join(refs[:6]) + (f' and {len(refs) - 6} more' if len(refs) > 6 else '')
-        rows.append(f'| `{sheet_id[:10]}` | {url} | {tab_list[:1200]} | {where} |')
+        name = f'[{smeta["title"]}]({url})' if smeta.get('title') else url
+        rows.append(f'| `{sheet_id[:10]}` | {name} | {tab_list[:1200]} | {where} |')
 
     with open(os.path.join(root, 'README.md'), 'w', encoding='utf-8') as fh:
         fh.write('# Source workbooks\n\n'
