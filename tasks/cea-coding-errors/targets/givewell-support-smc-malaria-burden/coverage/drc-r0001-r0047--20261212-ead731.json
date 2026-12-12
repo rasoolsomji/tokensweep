@@ -1,0 +1,56 @@
+{
+  "unit": "drc-r0001-r0047",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "Read DRC rows 1–47, notes and mechanical leads. Traced references and readers for all 180 formulas and checked the 30 entered numbers with whence.py and the notes. Matched the country, province, age, units and period against the five pasted source tables. Independently reproduced all 180 results from those rows and the entered inputs, including the death counts, incidence and prevalence conversions, mortality denominators, Katanga ratios, population weights and national adjustment. Followed C47 through the provincial adjustments to row 52. All 32 comparisons to SMC Inputs!L:O agreed after rounding (DRC rows 14, 9, 10, 11, 52, 8, 18 and 19 against model rows 22, 23, 24, 25, 30, 36, 39 and 40). Compared sister tabs, checked --leads and checked pending findings after independent examination.",
+  "not_checked": "The statistical yearbook cited at A6 and the preliminary 2023 DHS report cited at D5 are external PDFs. The local DHS table covers earlier DRC surveys and the only source workbook is for Chad. I could check the populations and 2023 survey figures for internal consistency but could not verify the original transcriptions offline.",
+  "findings": ["source-gbd-estimates-a1-drc-lookup-name"],
+  "leads_dismissed": [
+    {
+      "cells": "DRC!H6:S6",
+      "suspicion": "Population gaps could omit a province from the weighted averages.",
+      "why_dismissed": "Each three-column block shares one population in H, K, N or Q. Every weighted average uses all four. U8:U12 sum counts as specified in U8. The near matches for H6, K6 and Q6 are different GBD population measures."
+    },
+    {
+      "cells": "DRC!A8:A17",
+      "suspicion": "The MAP links in A8 and A17 end in UGA, and A14 cites MAP in October while the MAP table notes say December.",
+      "why_dismissed": "The same links appear across countries and could be general entry points. The DRC filters select the correct 2021 national and provincial observations. Regional under-five counts do use MAP totals scaled by the GBD shares described in A9:A12. The two access dates alone cannot establish which data changed."
+    },
+    {
+      "cells": "DRC!C11",
+      "suspicion": "Subtracting C10 alone from infant deaths might leave early neonatal deaths in the post-neonatal group.",
+      "why_dismissed": "GBD AZ221 is zero and AZ222 equals the entire neonatal count AZ225. All 24 retained GBD early neonatal malaria death estimates and both bounds are zero. The same subtraction recurs across the formula-based country tabs. There is no evidence of a plausible nonzero input in this series."
+    },
+    {
+      "cells": "DRC!D27",
+      "suspicion": "The 92 in =92-24 repeats D33 and could drift if D33 changed alone.",
+      "why_dismissed": "Both entries cite the same Table 8, and D5 explains manual entry. Nigeria and Uganda use the same manual subtraction for their published survey values. With D33 set to 93, recalc.py leaves H52 at 379.4009649, whereas linking D27 to D33 gives 381.1131735. This demonstrates a maintenance risk, but both copies agree and there is no indication that D33 alone is meant to control a survey update."
+    },
+    {
+      "cells": "DRC!H27:Q33",
+      "suspicion": "Each province uses the same Katanga mortality ratios and both historical filters use ten years despite the five-year national reference in H27.",
+      "why_dismissed": "The note describes the four successors to Katanga and the use of historical ratios. The 2013–14 comparisons use matching ten-year periods for Katanga and the national total (DHS rows 2759 and 2732). The resulting ratios of 86/82 and 121/112 are applied to the separate 2023 national inputs. The five-year description can refer to that newer national baseline."
+    },
+    {
+      "cells": "DRC!B27:D36",
+      "suspicion": "B29 differs from the direct IGME 1–59 month series, and the DHS estimate for months 1–59 exceeds its under-five estimate.",
+      "why_dismissed": "IGME AP429 uses children aged one month as its denominator. AR432 and AR435 use live births as required here. The workbook calculates the two DHS-based proxies separately. Each uses its own all-cause risk and GBD malaria fraction, with the documented half adjustment for prevalence. Those proxies can give 31.23 versus 28.01 per thousand without a reference error. O30 is an unused MAP position."
+    },
+    {
+      "cells": "DRC!B42:V47",
+      "suspicion": "The under-five adjustment compares 1–59 month probabilities, and two national comparisons return dashes.",
+      "why_dismissed": "C44 agrees with C34 and GBD BK46. Rows 69–70 distinguish the two possible comparisons. B45 and D45 match the 1–59 month comparison used across the template. The two missing series have zero national weight. Each weight block sums to one and matches A42."
+    },
+    {
+      "cells": "DRC!A15",
+      "suspicion": "The note says incidence, but I15, L15, O15 and R15 use the national age distribution of deaths.",
+      "why_dismissed": "Already included in the pending finding mozambique-a15-death-shares-mislabeled. The checks of row 22 and row 29 readers also identified the survey comparison notes on H61, K61, N61 and Q61 and the fixed 1.75 in B78. Pending findings mozambique-i61-dhs-comparison-note and mozambique-b78-fixed-indirect-multiplier include those DRC cells."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "whence.py reports no entered numbers for D27 alone because it skips short formula constants. The mechanical leads did identify 92 and 24, so I checked them manually against D33 and the available survey rows.",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
