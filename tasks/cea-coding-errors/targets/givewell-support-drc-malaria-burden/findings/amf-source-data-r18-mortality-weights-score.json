@@ -1,0 +1,69 @@
+{
+  "id": "amf-source-data-r18-mortality-weights-score",
+  "snapshot": "71ec9211b48c",
+  "unit": "summary-r0001-r0023",
+  "category": "wrong-reference",
+  "cells": [
+    "AMF Source Data!R18:R19"
+  ],
+  "claim": "The funded and unfunded AMF score averages use mortality rates in column G as weights instead of the population in D used for the national and priority-specific scores.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data!D4",
+      "value": "Population 2024"
+    },
+    {
+      "cell": "AMF Source Data!G4",
+      "value": "Taux de mortalité liée au paludisme (/100,000)"
+    },
+    {
+      "cell": "AMF Source Data!H17",
+      "formula": "=F17*E17*G17"
+    },
+    {
+      "cell": "AMF Source Data!R7",
+      "formula": "=SUMPRODUCT(H$5:H$214,$D$5:$D$214)/SUM($D$5:$D$214)"
+    },
+    {
+      "cell": "AMF Source Data!R17",
+      "formula": "=SUMPRODUCT($H$5:$H$523,$D$5:$D$523)/SUM($D$5:$D$523)"
+    },
+    {
+      "cell": "AMF Source Data!R18",
+      "formula": "=SUMPRODUCT(H5:H378,G5:G378)/SUM(G5:G378)"
+    },
+    {
+      "cell": "AMF Source Data!R19",
+      "formula": "=SUMPRODUCT(H379:H523,G379:G523)/SUM(G379:G523)"
+    },
+    {
+      "cell": "AMF Source Data!R34",
+      "value": 86606754
+    },
+    {
+      "cell": "AMF Source Data!R35",
+      "value": 51387858
+    }
+  ],
+  "expected": "Use the same population weights as the priority and whole-country aggregates in both funding groups.",
+  "proposed_fix": [
+    {
+      "cell": "AMF Source Data!R18",
+      "formula": "=SUMPRODUCT(H5:H378,D5:D378)/SUM(D5:D378)"
+    },
+    {
+      "cell": "AMF Source Data!R19",
+      "formula": "=SUMPRODUCT(H379:H523,D379:D523)/SUM(D379:D523)"
+    }
+  ],
+  "explanation": "All eight priority rows and the national score use the population in D, as do the other three metrics in rows 18 and 19. Only the two pooled scores weight each zone by its mortality rate, already a factor of the score itself. The funded average of 4480.27 exceeds the largest of the four funded priority averages, 3320.02. The unfunded average of 750.74 also exceeds its largest component, 386.53. With population weights the two groups recombine to the national 1424.516769.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc moves R18 from 4480.266619 to 2103.440065 and R19 from 750.7414802 to 280.2903874. Neither feeds another formula or model input. Summary!B23:D23 remain −40%, −25% and −40%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
