@@ -1,0 +1,53 @@
+{
+  "id": "coverage-analysis-k2-stops-at-togo",
+  "snapshot": "da2c3ff89250",
+  "unit": "coverage-analysis-r0001-r0017",
+  "category": "range-error",
+  "cells": [
+    "Coverage Analysis!K2"
+  ],
+  "claim": "The overall target in Coverage Analysis!K2 ends at Togo in I2 and omits the 170,000 Ugandan children in J2.",
+  "evidence": [
+    {
+      "cell": "Coverage Analysis!I1",
+      "value": "Togo"
+    },
+    {
+      "cell": "Coverage Analysis!J1",
+      "value": "Uganda"
+    },
+    {
+      "cell": "Coverage Analysis!K1",
+      "value": "Overall "
+    },
+    {
+      "cell": "Coverage Analysis!J2",
+      "value": 170000
+    },
+    {
+      "cell": "Coverage Analysis!K2",
+      "formula": "=SUM(B2:I2)"
+    },
+    {
+      "cell": "Coverage Analysis!J17",
+      "formula": "=J2*SUMPRODUCT(J11:J16,$K$11:$K$16)"
+    }
+  ],
+  "expected": "Include all nine population columns B:J in the overall total.",
+  "proposed_fix": [
+    {
+      "cell": "Coverage Analysis!K2",
+      "formula": "=SUM(B2:J2)"
+    }
+  ],
+  "explanation": "Burkina Faso and Nigeria each occupy two complementary cycle groups. The remaining five countries each have one column through J. J2 is a grant projection, unlike the historical values in B:I, so I checked whether K2 deliberately isolates the historical group. The source 1qazIM1BVb has the same cutoff in 2023 Coverage Analysis!K2 even when J2 comes from the same historical table as the other countries. Its Overall Per-year analysis!A36 discusses exclusions for 2021, including Togo and Mozambique which K2 does include. Nothing identifies the total here as excluding Uganda. Row 17 uses J2 on the same basis as all the other populations.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc changes K2 from 16916259 to 17086259. With J2 set to 175000 the published K2 still gives 16916259 versus 17091259 with the fix. K2 has no readers. Uganda analysis (2026)!F29 stays 2.256601918 with the range fix. Reapplying that value times 0.9 in givewell-smc Inputs!AB16 leaves Main CEA!AB193 at 6.664536426 and AB214 at 12115.13731."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
