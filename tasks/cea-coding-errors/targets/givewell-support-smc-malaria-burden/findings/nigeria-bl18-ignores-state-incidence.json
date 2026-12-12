@@ -1,0 +1,74 @@
+{
+  "id": "nigeria-bl18-ignores-state-incidence",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "nigeria-r0001-r0047",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Nigeria!BL18:BL19"
+  ],
+  "claim": "Nigeria!BL18:BL19 apply national age ratios to pooled all-age incidence instead of weighting the nine state GBD incidence rates for each age group.",
+  "evidence": [
+    {
+      "cell": "Nigeria!BK4",
+      "value": "Weighted average"
+    },
+    {
+      "cell": "Nigeria!BL5",
+      "value": "GBD (2021)"
+    },
+    {
+      "cell": "Nigeria!BL17",
+      "formula": "=average.weighted(J17,$I$6,P17,$O$6,V17,$U$6,AB17,$AA$6,AH17,$AG$6,AN17,$AM$6,AT17,$AS$6,AZ17,$AY$6,BF17,$BE$6)",
+      "value": 32725.6762
+    },
+    {
+      "cell": "Nigeria!BL18",
+      "formula": "=($C18/$C$17)*BL$17",
+      "value": 86461.51437
+    },
+    {
+      "cell": "Nigeria!BL19",
+      "formula": "=($C19/$C$17)*BL$17",
+      "value": 36214.58256
+    },
+    {
+      "cell": "Nigeria!J18",
+      "formula": "=filter('Source GBD estimates'!$ET$4:$ET,'Source GBD estimates'!$EO$4:$EO=I$4,'Source GBD estimates'!$EN$4:$EN=\"Under 5\",'Source GBD estimates'!$ES$4:$ES=\"2021\")",
+      "value": 92549.9
+    },
+    {
+      "cell": "Nigeria!P19",
+      "formula": "=filter('Source GBD estimates'!$ET$4:$ET,'Source GBD estimates'!$EO$4:$EO=O$4,'Source GBD estimates'!$EN$4:$EN=\"5 to 14\",'Source GBD estimates'!$ES$4:$ES=\"2021\")",
+      "value": 29057.47
+    },
+    {
+      "cell": "Nigeria!M18",
+      "formula": "=($C18/$C$17)*M$17"
+    },
+    {
+      "cell": "Nigeria!BP18",
+      "formula": "=average.weighted(N18,$I$6,T18,$O$6,Z18,$U$6,AF18,$AA$6,AL18,$AG$6,AR18,$AM$6,AX18,$AS$6,BD18,$AY$6,BJ18,$BE$6)"
+    }
+  ],
+  "expected": "Apply the nine population weights in row 6 to the GBD state rates in rows 18 and 19, following BL17.",
+  "proposed_fix": [
+    {
+      "cell": "Nigeria!BL18",
+      "formula": "=average.weighted(J18,$I$6,P18,$O$6,V18,$U$6,AB18,$AA$6,AH18,$AG$6,AN18,$AM$6,AT18,$AS$6,AZ18,$AY$6,BF18,$BE$6)"
+    },
+    {
+      "cell": "Nigeria!BL19",
+      "formula": "=average.weighted(J19,$I$6,P19,$O$6,V19,$U$6,AB19,$AA$6,AH19,$AG$6,AN19,$AM$6,AT19,$AS$6,AZ19,$AY$6,BF19,$BE$6)"
+    }
+  ],
+  "explanation": "BK4 labels the block as a weighted average. BL17 weights each state’s GBD all-age rate by its population. The next two rows have direct GBD rates for every state, but BL18 and BL19 switch to the MAP imputation formula. A18 and A19 mention regional imputation and M18 explains why the national GBD age ratio is used for MAP. That works in BO because each state MAP estimate uses the same ratio. The GBD state rates come directly from the age-specific source data and have different ratios. For instance, J18/J17 is about 2.35 against C18/C17 of about 2.64. Neither GBD summary reads any state rate for its age group. The adjacent LBD summaries BP18:BP19 use the corresponding state rows as expected.",
+  "impact": {
+    "size": "latent",
+    "basis": "With the same weights as BL17, recalc.py changes BL18 from 86461.51437 to 83664.66634 and BL19 from 36214.58256 to 35137.33864 per 100,000. Neither summary has a formula reader and all nine row 52 outputs stay unchanged. The SMC model obtains Inputs!Q39:Y40 directly from its own state GBD table. It copies neither summary."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

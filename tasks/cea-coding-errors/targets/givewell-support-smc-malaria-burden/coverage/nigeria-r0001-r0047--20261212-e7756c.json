@@ -1,0 +1,72 @@
+{
+  "unit": "nigeria-r0001-r0047",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "Read Nigeria rows 1–47, notes and mechanical leads. Checked all 521 formulas by row, including full versions of J26 and C30, and mapped references and readers. Matched all 461 FILTER calls to the five pasted source tabs. Each non-DHS lookup selected one observation. For the 20 DHS calls I checked the first qualifying survey, geography, test and percentage conversion. Checked the age splits, count sums, per-person and per-1,000 conversions, all nine population anchors in each weighted formula, all 20 survey subtractions against row 33 and all 11 weight blocks against their notes and totals. Ran whence.py over A1:BP47 and compared the country templates. Tested the rate identities for rows 26–36, C34 against C44 and the links from rows 42–47 through row 52 to givewell-smc Inputs!Q30:Y30. Recalculated both headline rows after copying the corrected rates at the model’s whole-number precision. Following the direct readers of rows 10, 14, 27, 29 and 42 exposed the trend and MICS issues. Tested all 54 state GBD trend cells and the cap check. Checked existing leads after the independent pass. The incidence wording on the A15 death note is already covered by the pending cross-country finding mozambique-a15-death-shares-mislabeled.",
+  "not_checked": "The 2019 population bulletin and DHS and MICS report tables cited in rows 6, 27 and 33 are absent locally. The only external source workbook here concerns Chad. I could check the internal copies and dates, but could not verify those original reports or the destinations of live links. Outside rows 1–47 I followed dependencies and compared parallel calculations only.",
+  "findings": [
+    "nigeria-p28-early-neonatal-population",
+    "nigeria-bl18-ignores-state-incidence",
+    "nigeria-a42-bauchi-weights-generalized",
+    "nigeria-b74-unpaired-mics-denominator",
+    "nigeria-j57-reuses-2021-counts"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Nigeria!I6:BE6",
+      "suspicion": "Gaps between population entries, or the near matches from whence.py, might indicate missing or incorrect weights.",
+      "why_dismissed": "There is one population per state at the head of each six-column group. Every weighted average pairs the states with the right row 6 cells. The nearby source values concern different locations, ages or years. Column H separates the national and state blocks."
+    },
+    {
+      "cells": "Nigeria!A8",
+      "suspicion": "MAP links at A8, A17 and A38 end in UGA. B5 also contains a mixture of country parameters.",
+      "why_dismissed": "The MAP and IGME filters actually select Nigeria and the intended states where applicable. These links recur as general data portal references and the offline snapshot cannot establish which selections the portals display."
+    },
+    {
+      "cells": "Nigeria!J9:BF12",
+      "suspicion": "GBD zeros are typed in row 9, and row 11 deducts only late neonatal deaths from infant deaths.",
+      "why_dismissed": "C9 returns zero nationally. The GBD state malaria tables contain no separate early neonatal series, and rows 9–12 reconcile to every under-five count. Zero deaths do not imply zero population, which is the separate issue in row 28."
+    },
+    {
+      "cells": "Nigeria!BL8:BO15",
+      "suspicion": "The weighted average block sums death counts.",
+      "why_dismissed": "BL8 and BO8 explicitly specify totals for annual counts. Each sum uses all nine states exactly once. The rounded matches of AQ11 to Inputs!T30 and BL28 to Inputs!I24 are coincidences across different areas and units. The corresponding inputs are Kebbi’s AA52 and Burkina Faso’s AA10."
+    },
+    {
+      "cells": "Nigeria!D22:BG23",
+      "suspicion": "The DHS headings say 2023, and two state lookups use literal names.",
+      "why_dismissed": "The cell notes specify 2021 MIS prevalence for ages 6–59 months. Every selection matches that survey, including the explicit Kebbi and Plateau keys. The 0.5 adjustments in rows 30 and 36 agree with the documented half-difference rule."
+    },
+    {
+      "cells": "Nigeria!D27:BH27",
+      "suspicion": "Duplicated under-five constants could drift from row 33, which also has an unused E33. Oyo’s 1–59 month result is particularly low.",
+      "why_dismissed": "Every first operand equals its corresponding row 33 survey value and each pair cites the same report table. Oyo’s 23 minus 17 gives 6. Other manually entered surveys use this pattern too. No conflicting value or intended link to E33 was evident."
+    },
+    {
+      "cells": "Nigeria!B29",
+      "suspicion": "The source also offers a direct 1–59 month estimate that differs from B29.",
+      "why_dismissed": "Source IGME estimates!AP1172 specifies a denominator of children aged one month. AR1175 and AR1178 are both per 1,000 live births, so their difference matches the denominator in A29."
+    },
+    {
+      "cells": "Nigeria!K29:BG35",
+      "suspicion": "Some DHS estimates for ages 1–59 months exceed the corresponding under-five malaria probabilities.",
+      "why_dismissed": "Rows 29 and 35 apply separate age-specific GBD shares to survey all-cause probabilities. The notes explicitly describe a rough prevalence-based proxy. Both formulas use the stated inputs and there is no prescribed constraint across age groups."
+    },
+    {
+      "cells": "Nigeria!A44",
+      "suspicion": "The note mentions regional all-age mortality scaling and C44 repeats C34.",
+      "why_dismissed": "Row 44 only supplies a national baseline, and the two national calculations agree. The all-age comparison occurs in the MAP columns of row 49 with zero weight. The general note does not identify a specific regional value in row 44."
+    },
+    {
+      "cells": "Nigeria!E45:G45",
+      "suspicion": "E45 uses row 27 while the other national comparisons use row 29, and F45:G45 return dashes.",
+      "why_dismissed": "MICS supplies only all-cause mortality, as A42 explains. E45 compares like quantities for MICS and GBD. MAP and LBD have zero national weight. C46 includes every weighted source exactly once."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "whence.py skips short constants in formulas such as D27 even though unit.py flags them. Comparing the first operand against row 33 directly covered all 20 survey pairs.",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
