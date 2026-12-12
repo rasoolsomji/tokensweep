@@ -1,0 +1,46 @@
+{
+  "unit": "c-te-divoire-r0065-r0092",
+  "snapshot": "7384c7810233",
+  "completed": true,
+  "checked": "Read Côte dIvoire rows 65–92 and the notes. Traced all 46 formulas and their dependents, checked the age columns and year references, and compared the template across all five countries. Recomputed the 15 overlaps and totals, both weighted sums and the adjustment through H92 and Inputs from CEA!L32. Verified H88 selects L27 and reproduced 0.3812112743 from 3 × Main CEA!J61 divided by the sum of J65, J68 and J71 in givewell-itn-2026. Used whence and the cited tables to check entered values and formula constants. Checked the model's Inputs!J34 note. No handoffs or filed findings appeared with --leads. Checked pending records after the independent pass.",
+  "not_checked": "Did not reassess the underlying mortality estimates or the size of the subjective adjustments. The model documents a separate estimate for J34, so I did not substitute H92 for it.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Côte dIvoire!I66:M68",
+      "suspicion": "Zero use of other non-campaign nets makes the overlap calculation divide by zero for ages three and four.",
+      "why_dismissed": "Already covered by pending drc-i66-zero-usage-division. With Inputs from CEA!L24 set to zero, recalc gives #DIV/0! in L66:M68 and H92. Filling =MAX(I37*I$46,I32*I$51) across and down gives zero overlap there and H92 of -0.09452814328 in that scenario. At current inputs it preserves H92 at -0.150935943."
+    },
+    {
+      "cells": "Côte dIvoire!K67",
+      "suspicion": "Taking the maximum after pooling non-campaign sources can differ from choosing the better net separately for routine and private users.",
+      "why_dismissed": "Splitting the comparison changes K67 from 0.121880959 to 0.1219697168. Rows 46 and 51 explicitly pool these sources, and the surrounding coverage blocks use the same two groups. C65 does not specify a separate rule for private nets. I could not establish a mechanical error."
+    },
+    {
+      "cells": "Côte dIvoire!I78:M78",
+      "suspicion": "J78 and K78 are 29.2% and 14.2%, whereas the cited Malaria!D4:D5 give 29.473% and 13.878%.",
+      "why_dismissed": "Rebuilt Malaria!D3:D7 from the monthly Carneiro!F4:F63 data. Rounding to whole percentages gives 45, 29, 14, 7 and 4, totaling 99. The December 2024 workbook linked from givewell-itn-2026 Key!E78 explains in DRC!E78 that the remaining percentage point was split equally. Adding 0.2 points to each reproduces all five entries."
+    },
+    {
+      "cells": "Côte dIvoire!I81:M82",
+      "suspicion": "K81 is entered among formulas, and the interpolation crosses age columns.",
+      "why_dismissed": "The four weights match Sheet1!E2:H2 in 1uN2lEYioS. The infant proportions match E6:F6 rounded to 5% and 33%. K81 supplies the 127.3 anchor for interpolation as described in C80. The fixed I:M denominator normalizes the five weights to one."
+    },
+    {
+      "cells": "Côte dIvoire!E86:H86",
+      "suspicion": "E86 says routine channels only, but H86 counts other sources as well. The C65 note also describes only routine nets as the alternative to a campaign.",
+      "why_dismissed": "The same wording issue is covered by pending drc-e86-private-nets-included. L49 is zero but L50 contributes 0.03152594799 to L51. Using row 49 alone would lower H86 from 0.1515136151 to 0.1340612517. All non-campaign sources belong in the comparison with H88. Multiplying by three matches the three annual terms in H85."
+    },
+    {
+      "cells": "Côte dIvoire!H90:H92",
+      "suspicion": "H90 comes from DRC, and H91 exactly matches the model's Inputs!J34 despite H92 being the final adjustment.",
+      "why_dismissed": "The country tabs share DRC!H90 and Côte dIvoire!H91. Both factors reduce the magnitude of H89 as the notes imply. H92 flows to Inputs from CEA!L32. The model's J34 note explicitly describes an independent rough estimate, so the -0.15 match does not establish a copy from H91."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
