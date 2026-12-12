@@ -1,0 +1,4 @@
+# Notes: Insecticide resistance
+
+- **C32**: Bioassays conducted with pyrethroid insecticide + PBO to test relative mosquito mortality are sparse, and we guess that study site selection is skewed toward areas where PBO is more likely to be effective rather than random. For this reason, we expect the bioassay data alone to overestimate the effectiveness of PBO nets for the country at large. This section makes adjustments to account for the likely lack of site representativeness using additional tests that contribute data from substantially more sites.
+- **E41**: While we have not investigated other types of Dual AI nets deeply, we have not yet seen compelling evidence that other types of Dual AI nets significantly increase net effectiveness in areas with insecticide resistance, so we assume that these nets are roughly equal in effectiveness to standard LLINs.

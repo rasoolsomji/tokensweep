@@ -1,0 +1,86 @@
+cell	type	value	format	formula	link
+A1	s	Chad			
+B1	s	Colour key:			
+C1	s	Original/raw data			
+C2	s	GiveWell calculation			
+C3	s	GiveWell input			
+C4	s	Imputed data			
+A5	s	National 'Annual malaria mortality rate among 1-59-month-olds' from CEA			
+B5	n	0.0026	0.00%		
+B7	s	Chad			
+C7	s	Mayo Kebbi Est			
+D7	s	Tandjile			
+E7	s	Chari Bagurimi			
+F7	s	Hadjer Lamis			
+G7	s	Guera			
+H7	s	Batha			
+I7	s	Sila			
+J7	s	Ouaddai			
+K7	s	Net-recipient areas			
+A8	s	Population			
+B8	n	20041855	#,##0		
+C8	n	1370237	#,##0		
+D8	n	1190460	#,##0		
+E8	n	1009730	#,##0		
+F8	n	983949	#,##0		
+G8	n	838684	#,##0		
+H8	n	823279	#,##0		
+I8	n	764795	#,##0		
+J8	n	1307018.83353143	#,##0		
+K8	n	8288152.834	#,##0	=sum(C8:J8)	
+A10	s	All-ages malaria mortality rate per 100,000 people per year - GBD			
+B10	n	49.6802122	0.00	='GBD data'!H13	
+A11	s	All-ages malaria mortality rate per 100,000 people per year - MAP			
+B11	n	50.97210534	0.00	='MAP data - National'!G3	
+C11	n	66.8041	0.00	='MAP data - Subnational'!H34	
+D11	n	39.0917	0.00	='MAP data - Subnational'!H30	
+E11	n	79.9054	0.00	='MAP data - Subnational'!H20	
+F11	n	62.77	#,##0.00	='MAP data - Subnational'!H28	
+G11	n	66.7764	#,##0.00	='MAP data - Subnational'!H26	
+H11	n	27.3378	#,##0.00	='MAP data - Subnational'!H14	
+I11	n	59.9219	#,##0.00	='MAP data - Subnational'!H12	
+J11	n	30.3352	#,##0.00	='MAP data - Subnational'!H8	
+A12	s	Under-5 malaria mortality rate per 100,000 people per year - GBD			
+B12	n	152.4026371	0.00	='GBD data'!H12	
+A15	s	Ratio of GBD U5 malaria mortality to GBD all ages malaria mortality rates			
+B15	n	3.067672829	0.00	=B12/B10	
+A16	s	Ratio of MAP all ages malaria mortality to GBD all ages malaria mortality rates			
+B16	n	1.026004179	0.00	=B11/B10	
+A18	s	Under-5 malaria mortality rate per 100,000 people per year - MAP imputed			
+B18	n	156.3657426	0.00	=B11*B15	
+C18	n	204.9331224	0.00	=$B$15*C11	
+D18	n	119.9205459	0.00	=$B$15*D11	
+E18	n	245.1236245	0.00	=$B$15*E11	
+F18	n	192.5578235	0.00	=$B$15*F11	
+G18	n	204.8481479	0.00	=$B$15*G11	
+H18	n	83.86342626	0.00	=$B$15*H11	
+I18	n	183.8207845	0.00	=$B$15*I11	
+J18	n	93.0584688	0.00	=$B$15*J11	
+K18	n	164.5244233	0.00	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C18:J18,C8:J8)"),164.52442330098756)	
+A19	s	Under-5 mortality rate, deaths per 1,000 live births - UN IGME			
+B19	n	106.38		='UN IGME data'!B3	
+C19	n	139.64		='UN IGME data'!B5	
+D19	n	132.94		='UN IGME data'!B19	
+E19	n	172.99		='UN IGME data'!B7	
+F19	n	89.26		='UN IGME data'!B9	
+G19	n	81.14		='UN IGME data'!B10	
+H19	n	155.81		='UN IGME data'!B11	
+I19	n	95.94		='UN IGME data'!B12	
+J19	n	79.66		='UN IGME data'!B13	
+K19	n	118.9550459		=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C19:J19,C8:J8)"),118.95504591329217)	
+A21	s	Adjustment factor: Under-5 malaria mortality rate			
+B21	n	1.052176906	0.000	=K18/B18	
+A22	s	Adjustment factor: Under-5 all-cause death rate			
+B22	n	1.118208741	0.000	=K19/B19	
+A24	s	Weight on U5 malaria mortality adjustment			
+B24	n	0.75			
+A25	s	Weight on U5 ACM adjustment			
+B25	n	0.25			
+A27	s	Naive adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting			
+B27	n	1.068684865	0.000	=B21*B24+B22*B25	
+C27	n	0.06868486523	0.00%	=B27-1	
+A28	s	Adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting - With 50% haircut			
+B28	n	1.034342433	#,##0.000	=((B27-1)*0.5)+1	
+C28	n	0.03434243261	0.00%	=B28-1	
+A29	s	Malaria mortality rate among 1-59 month olds - Adjusted for subnational targetting			
+B29	n	0.002689290325	0.00%	=B28*B5	

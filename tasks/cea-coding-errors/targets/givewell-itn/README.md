@@ -3,7 +3,7 @@
 - **Publisher:** GiveWell
 - **Source:** https://docs.google.com/spreadsheets/d/1VEtie59TgRvZSEVjfG7qcKBKcQyJn8zO91Lau9YNqXc
 - **Snapshot:** exported as .xlsx on 2026-12-10; hash in `snapshot/meta.json`
-- **Superseded:** the workbook's own Key tab says GiveWell has published a more recent version of this analysis. A slip found here matters to the extent that it survives in the newer version, which is not in this repository. Say so in the `impact.basis` of anything you file.
+- **Retired.** GiveWell has replaced this version, and the current one is in `targets/givewell-itn-2026`. Do not start new audits here; the records are kept because some of the slips may survive in the newer version.
 
 ## Orientation
 
