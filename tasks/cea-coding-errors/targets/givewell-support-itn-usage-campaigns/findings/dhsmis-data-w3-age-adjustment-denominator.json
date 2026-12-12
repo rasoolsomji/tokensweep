@@ -1,0 +1,93 @@
+{
+  "id": "dhsmis-data-w3-age-adjustment-denominator",
+  "snapshot": "2be02545a04c",
+  "unit": "dhsmis-data-r0123-r0137",
+  "category": "logic-slip",
+  "cells": [
+    "DHSMIS data!W3:AA135",
+    "MICS data!Q3:U16"
+  ],
+  "claim": "The DHS/MIS and MICS age adjustments divide the usage gap by the age group's own rate, although the adjustment multiplies the all-age rate and needs that rate as its denominator.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!G2",
+      "value": "Total"
+    },
+    {
+      "cell": "DHSMIS data!H2",
+      "value": "Age 0-4"
+    },
+    {
+      "cell": "DHSMIS data!G123",
+      "value": 55
+    },
+    {
+      "cell": "DHSMIS data!H123",
+      "value": 62
+    },
+    {
+      "cell": "DHSMIS data!W123",
+      "formula": "=IFERROR((H123-$G123)/H123,\"-\")",
+      "value": 0.1129032258
+    },
+    {
+      "cell": "DHSMIS data!W136",
+      "formula": "=AVERAGE(W3:W135)",
+      "value": 0.1694503051
+    },
+    {
+      "cell": "MICS data!Q3",
+      "formula": "=(H3-$G3)/H3"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!AG3",
+      "formula": "=(AC3-AF3)/AF3"
+    },
+    {
+      "cell": "Aggregated estimates!D39",
+      "formula": "='GW summary of DHSMISMICS data'!I4"
+    },
+    {
+      "cell": "Aggregated estimates!D40",
+      "formula": "='GW summary of DHSMISMICS data'!I5"
+    },
+    {
+      "cell": "Aggregated estimates!D41",
+      "formula": "='GW summary of DHSMISMICS data'!R4"
+    },
+    {
+      "cell": "Aggregated estimates!D43",
+      "formula": "=SUMPRODUCT(D39:D42,C39:C42)"
+    },
+    {
+      "cell": "Aggregated estimates!B54",
+      "value": "Final adjustment for higher ITN use among children under age 5"
+    },
+    {
+      "cell": "Aggregated estimates!D54",
+      "formula": "=D43*(1+C53)",
+      "value": 0.1238130829
+    }
+  ],
+  "expected": "For each age group, divide its usage rate by the all-age rate in column G and subtract one. Keep G fixed across the age columns.",
+  "proposed_fix": [
+    {
+      "cell": "DHSMIS data!W3:AA135",
+      "formula": "=IFERROR((H3-$G3)/$G3,\"-\")"
+    },
+    {
+      "cell": "MICS data!Q3:U16",
+      "formula": "=(H3-$G3)/$G3"
+    }
+  ],
+  "explanation": "Uganda's 2016 survey reports 55% overall and 62% under five. W123 gives 7/62, the proportional shortfall of overall usage relative to child usage. Applying this as an increase to 55% gives only 61.21%. The increase that reproduces 62% is 7/55. Both survey tabs repeat the same calculation across all five age groups. The intended direction for the under-five columns is explicit in the receiving workbook. In givewell-itn-2026 the note on Inputs!E167 describes an increase relative to the overall population, Main CEA!I43 reads Inputs!I26 and I44 computes =I42*(1+I43) from overall usage in I42. The survey estimates enter D43 with weights 15%, 35% and 50%, with no conversion of the denominator before transfer. The parallel AMF calculation in AG3 also uses the forward ratio, dividing children's share of net users by their population share and subtracting one. It receives zero weight. The denominator correction keeps the survey selection and weighting unchanged.",
+  "impact": {
+    "size": "moderate",
+    "basis": "With both ranges corrected, recalc.py changes W123 from 0.1129032258 to 0.1272727273 and Aggregated estimates!D54 from 0.1238130829 to 0.1532980079. Changing just the two under-five columns gives the same D54. In givewell-itn-2026, setting Inputs!I26 and K26:AC26 from 0.12381 to 0.1532980079 gives the largest change in Main CEA!L239, 17.46647272 to 17.92094716 (+2.60%), and L260, 3328.194917 to 3243.792038 (-2.54%). J26 contains a different value. Its near match to AA131 is for Zambians aged 50+ while J26 is for children under five in Côte d'Ivoire, so I left J26 unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

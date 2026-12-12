@@ -1,0 +1,82 @@
+{
+  "id": "dhsmis-data-d137-wrong-survey-years",
+  "snapshot": "2be02545a04c",
+  "unit": "dhsmis-data-r0123-r0137",
+  "category": "wrong-reference",
+  "cells": [
+    "DHSMIS data!D137"
+  ],
+  "claim": "DHSMIS data!D137 averages two Côte d'Ivoire survey years from D25:D26 in place of the two DRC years in D28:D29 when computing the CEA country average.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!A137",
+      "value": "CEA country average"
+    },
+    {
+      "cell": "DHSMIS data!D137",
+      "formula": "=AVERAGE(D21,D25:D26,D42:D45,D83:D89,D121:D122,D123:D128)",
+      "value": 2013.477273
+    },
+    {
+      "cell": "DHSMIS data!E137",
+      "formula": "=AVERAGE(FILTER(E3:E135,$B3:$B135=\"Yes\"))"
+    },
+    {
+      "cell": "DHSMIS data!A25",
+      "value": "Cote d'Ivoire"
+    },
+    {
+      "cell": "DHSMIS data!B25",
+      "value": "No"
+    },
+    {
+      "cell": "DHSMIS data!B26",
+      "value": "No"
+    },
+    {
+      "cell": "DHSMIS data!D25",
+      "value": 2021
+    },
+    {
+      "cell": "DHSMIS data!D26",
+      "value": 2011.5
+    },
+    {
+      "cell": "DHSMIS data!A28",
+      "value": "DRC"
+    },
+    {
+      "cell": "DHSMIS data!B28",
+      "value": "Yes"
+    },
+    {
+      "cell": "DHSMIS data!B29",
+      "value": "Yes"
+    },
+    {
+      "cell": "DHSMIS data!D28",
+      "value": 2013.5
+    },
+    {
+      "cell": "DHSMIS data!D29",
+      "value": 2007
+    }
+  ],
+  "expected": "Average the 22 survey years with Yes in column B, using the same filter as E137:AA137.",
+  "proposed_fix": [
+    {
+      "cell": "DHSMIS data!D137",
+      "formula": "=AVERAGE(FILTER(D3:D135,$B3:$B135=\"Yes\"))"
+    }
+  ],
+  "explanation": "B2 asks whether the country is in the nets CEA. D137 selects 22 rows by address. Comparing them with every Yes in B3:B135 shows exactly two substitutions. Rows 25 and 26 are marked No, and rows 28 and 29 are marked Yes. The summary tab likewise marks DRC Yes in C10 and Côte d'Ivoire No in C34. The selected years sum to 12 more than the qualifying years, raising the mean by 12/22 years. No note specifies a different sample for the year.",
+  "impact": {
+    "size": "latent",
+    "basis": "With the column B filter, recalc.py changes DHSMIS data!D137 and GW summary of DHSMISMICS data!F6 from 2013.477273 to 2012.931818. The summary's Average branch does not filter on year. G6:I6 and Aggregated estimates!D18:L18, D36:L36 and D54:L54 are unchanged. No model input copies this mean year, so there is no changed value to transfer."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
