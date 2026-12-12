@@ -1,0 +1,22 @@
+{
+  "finding": "main-cea-i70-inherits-under5-vaccine-cut",
+  "verdict": "unclear",
+  "confidence": "high",
+  "reasoning": "I reproduced the dependency. The cited 13THU_t4rY computes a reduction among under-fives at row 98, then adjusts it at row 127. P127 rounds to Inputs!P51. Main CEA!P54 applies it and the age ratio at P69 does not cancel it. The source establishes the age basis of the estimate but says nothing about whether the model should hold the age ratio fixed when extrapolating. The 2026 nets model also scales an under-five result containing its vaccine adjustment (Main CEA rows 103–110) by an age ratio and common efficacy term in row 115. That parallel makes a deliberate approximation credible. The unused pre-vaccine rate in SMC row 52 cannot distinguish those intentions.",
+  "impact_check": "Setting only Inputs!P51 to zero leaves P69 at 1.761848739 while P70 rises from 5.486421357e-06 to 6.610146214e-06. Separately, filling I70:AB70 with =I36*I52*I56*I69 raises all 20 row 193 outputs by 0.252% to 1.63%. P193 moves from 8.470949855 to 8.608853639 and P214 from 7591.246705 to 7330.884817. These are scenario results conditional on removing the adjustment for older ages.",
+  "evidence": [
+    {
+      "source": "13THU_t4rY",
+      "cell": "Vaccine adjustment for SMC CEA!P127",
+      "value": -0.169746003
+    },
+    {
+      "cell": "Main CEA!P54",
+      "formula": "=P50*(1+$H51)*(1+P53)"
+    }
+  ],
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
