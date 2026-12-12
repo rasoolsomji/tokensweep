@@ -1,0 +1,54 @@
+{
+  "id": "source-summary-2026-27-f4-includes-percentage-in-total",
+  "snapshot": "b417d6dc0e36",
+  "unit": "source-summary-2026-27-r0001-r0056",
+  "category": "range-error",
+  "cells": [
+    "Source Summary 2026-27!F4:F5",
+    "Source Summary 2026-27!F8:F10",
+    "Source Summary 2026-27!F13:F15",
+    "Source Summary 2026-27!F18:F24",
+    "Source Summary 2026-27!F27:F30",
+    "Source Summary 2026-27!F33:F35",
+    "Source Summary 2026-27!F38:F40"
+  ],
+  "claim": "The two-year totals in column F add the 2026 percentage in C to the annual costs in B and D, so the seven subtotals together exceed F42 by $1.",
+  "evidence": [
+    {"cell": "Source Summary 2026-27!B2", "value": 2026},
+    {"cell": "Source Summary 2026-27!C2", "value": "% of total (added by GiveWell)"},
+    {"cell": "Source Summary 2026-27!D2", "value": 2027},
+    {"cell": "Source Summary 2026-27!F2", "value": "TOTAL"},
+    {"cell": "Source Summary 2026-27!F4", "formula": "=SUM(B4:D4)"},
+    {"cell": "Source Summary 2026-27!C24", "formula": "=B24/B$42", "value": 0.5834081426},
+    {"cell": "Source Summary 2026-27!F24", "formula": "=SUM(B24:D24)"},
+    {"cell": "Source Summary 2026-27!F29", "formula": "=SUM(B29:D29)"},
+    {"cell": "Source Summary 2026-27!B34", "value": 155000},
+    {"cell": "Source Summary 2026-27!C34", "formula": "=B34/B$42", "value": 0.03967912496},
+    {"cell": "Source Summary 2026-27!D34", "value": 215000},
+    {"cell": "Source Summary 2026-27!F34", "formula": "=SUM(B34:D34)", "value": 370000.0397},
+    {"cell": "Source Summary 2026-27!B42", "formula": "=B30+B24+B15+B10+B5+B35+B40"},
+    {"cell": "Source Summary 2026-27!F42", "formula": "=SUM(B42:D42)"},
+    {"cell": "Source Summary 2026-27!D51", "formula": "=F46-F44-F29"},
+    {"cell": "Source Summary 2026-27!D53", "formula": "=F44+F29"}
+  ],
+  "expected": "Add the two annual amounts B and D on each budget line and subtotal. Keep the shares in C, E and G separate.",
+  "proposed_fix": [
+    {"cell": "Source Summary 2026-27!F4:F5", "formula": "=B4+D4"},
+    {"cell": "Source Summary 2026-27!F8:F10", "formula": "=B8+D8"},
+    {"cell": "Source Summary 2026-27!F13:F15", "formula": "=B13+D13"},
+    {"cell": "Source Summary 2026-27!F18:F24", "formula": "=B18+D18"},
+    {"cell": "Source Summary 2026-27!F27:F30", "formula": "=B27+D27"},
+    {"cell": "Source Summary 2026-27!F33:F35", "formula": "=B33+D33"},
+    {"cell": "Source Summary 2026-27!F38:F40", "formula": "=B38+D38"}
+  ],
+  "explanation": "Both annual columns reconcile to the corresponding budget tabs. The range B:D also contains the share of the 2026 pre-fee budget. For example, the two digitalisation amounts add to exactly $370,000, yet F34 includes another 0.03967912496 from C34. The shares on subtotal rows 5, 10, 15, 24, 30, 35 and 40 sum to 1 by construction. F42 sums the two annual totals with C42 blank, so it avoids this extra dollar. The same holds for F44 and F46. The range error also affects the shares in G and the overhead amount in F29 used to estimate government contributions.",
+  "impact": {
+    "size": "latent",
+    "basis": "With all 25 formulas corrected, recalc.py gives F24 5182717.288 -> 5182716.704, F29 198884.4798 -> 198884.4663 and D55 1218056.239 -> 1218056.241. The seven F subtotals less F42 go from 1.000000002 to 0. No changed value is copied to the model. F46 and Chad analysis!H5 stay at 10427074.71, G24 at 2.144263124 and G28 at 4.666166539. Reapplying these at the model's precision in givewell-smc (Inputs!J8=10427075, J16=2.144263*0.9, J17=4.666167) leaves Main CEA!J193 at 16.35764776 and J214 at 3468.981118."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
