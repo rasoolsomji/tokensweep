@@ -1,0 +1,33 @@
+{
+  "unit": "aggregated-estimates-r0050-r0054",
+  "snapshot": "2be02545a04c",
+  "completed": true,
+  "checked": "Read Aggregated estimates rows 50–54 and traced both inputs and all 17 formulas, including each country reference and dependent. Compared the final blocks in rows 14–18, 32–36 and 50–54. Checked D43 against the survey summary columns and weights, followed E52:L52 back to the available sources in row 49 and tested C51 and C53 separately. Compared the final adjustment with givewell-itn-2026 Inputs row 26 and its use in Main CEA rows 42–44. Recalculated the missing MICS weights and tested their effect on Zambia's model outputs. I independently identified the copied B50 heading and the survey age adjustment denominator while following D54. Existing pending findings aggregated-estimates-b25-copied-metric-labels and dhsmis-data-w3-age-adjustment-denominator already cover those issues.",
+  "not_checked": "Did not verify the original surveys or audit individual national survey records. The checks followed the inputs to this unit using the local snapshots.",
+  "findings": [
+    "aggregated-estimates-k13-weights-missing-mics"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Aggregated estimates!C51:C53",
+      "suspicion": "The two zeros could be placeholders or unused settings.",
+      "why_dismissed": "Both notes explicitly call for zero. whence.py skips zeros. Setting C51 to 0.5 left D54 unchanged and moved Chad's E54 from 0.1238130829 to 0.09806893071. Separately, setting C53 to -0.05 moved every numeric row 54 result to 0.1176224287."
+    },
+    {
+      "cells": "Aggregated estimates!D54:L54",
+      "suspicion": "The formula changes after D54 and no formula reads the country results.",
+      "why_dismissed": "D54 applies C53 to the overall adjustment. Each country multiplies the fixed $D54 by one plus its own row 52 adjustment, matching rows 18 and 36. These are final outputs for manual transfer. Twenty model inputs in row 26 equal the rounded 0.12381, so the exact source column cannot be distinguished."
+    },
+    {
+      "cells": "Aggregated estimates!I52:I54",
+      "suspicion": "South Sudan has a dash even with no weight on country differences.",
+      "why_dismissed": "All four sources in I39:I42 are missing. I49 carries a dash and both IFERROR formulas preserve it, consistent with South Sudan's I18 and I36. The model has no South Sudan column."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
