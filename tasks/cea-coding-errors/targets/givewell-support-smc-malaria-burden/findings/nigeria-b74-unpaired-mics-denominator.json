@@ -1,0 +1,79 @@
+{
+  "id": "nigeria-b74-unpaired-mics-denominator",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "nigeria-r0001-r0047",
+  "category": "range-error",
+  "cells": [
+    "Nigeria!B74"
+  ],
+  "claim": "Nigeria!B74 gives MICS a 10% weight in all-cause mortality while counting its missing malaria estimate as zero, lowering the estimated malaria share.",
+  "evidence": [
+    {
+      "cell": "Nigeria!A74",
+      "value": "Percentage of 1-59 month all-cause mortality due to malaria (weighted average of data sources)"
+    },
+    {
+      "cell": "Nigeria!B74",
+      "formula": "=sumproduct(B29:F29,B42:F42)/sumproduct(B27:F27,B42:F42)",
+      "value": 0.2629857988
+    },
+    {
+      "cell": "Nigeria!E5",
+      "value": "MICS (2021)"
+    },
+    {
+      "cell": "Nigeria!E42",
+      "value": 0.1
+    },
+    {
+      "cell": "Nigeria!E27",
+      "formula": "=102-34",
+      "value": 68
+    },
+    {
+      "cell": "Nigeria!E29",
+      "value": "-"
+    },
+    {
+      "cell": "Nigeria!E45",
+      "formula": "=iferror(E27/$C$27-1,\"-\")"
+    },
+    {
+      "cell": "Nigeria!F42",
+      "value": 0
+    },
+    {
+      "cell": "Nigeria!B29",
+      "value": 23.94859
+    },
+    {
+      "cell": "Nigeria!C29",
+      "value": 15.045739
+    },
+    {
+      "cell": "Nigeria!D29",
+      "value": 21.71039561
+    },
+    {
+      "cell": "Nigeria!B76",
+      "formula": "=B74*(1+B75)"
+    }
+  ],
+  "expected": "Use matched sources in the two sums. Restricting this check to B:D retains the relative weights of IGME, GBD and DHS, the three sources with both probabilities.",
+  "proposed_fix": [
+    {
+      "cell": "Nigeria!B74",
+      "formula": "=sumproduct(B29:D29,B42:D42)/sumproduct(B27:D27,B42:D42)"
+    }
+  ],
+  "explanation": "B74 divides weighted malaria mortality by weighted all-cause mortality. In E27 the 2021 MICS contributes 68 × 0.1 = 6.8 deaths per 1,000 to the denominator. The dash in E29 contributes zero to the numerator. A42 says MICS does not report malaria burden directly, and E45 specifically switches to an all-cause comparison for that reason. A missing observation therefore has the same effect here as a measured malaria death probability of zero. Every other country’s B74 has both measures for each positive-weight source it includes. Restricting both sums to B:D drops the unmatched pair and zero-weight MAP. The common normalization cancels in the ratio. This leaves the separate use of MICS for the national adjustment in E45 intact.",
+  "impact": {
+    "size": "latent",
+    "basis": "With the matched ranges, recalc.py changes B74 from 0.2629857988 to 0.2920133558 and B76 from 0.4602251479 to 0.5110233726. Both remain below the 0.8 cap so B78 stays at 0.75. Neither changed check is copied to the model. C47 and all nine row 52 outputs are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

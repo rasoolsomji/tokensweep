@@ -1,0 +1,129 @@
+{
+  "id": "nigeria-p28-early-neonatal-population",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "nigeria-r0001-r0047",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Nigeria!P28",
+    "Nigeria!V28",
+    "Nigeria!AB28",
+    "Nigeria!AH28",
+    "Nigeria!AN28",
+    "Nigeria!AT28",
+    "Nigeria!AZ28",
+    "Nigeria!BF28"
+  ],
+  "claim": "Eight GBD state rates in Nigeria row 28 leave infants aged 0–6 days in the denominator for ages 1–59 months, understating malaria mortality outside Bauchi.",
+  "evidence": [
+    {
+      "cell": "Nigeria!A28",
+      "value": "1-59 month malaria mortality rate, per 100,000 people per year"
+    },
+    {
+      "cell": "Nigeria!P28",
+      "formula": "=(P14-P10)/((P14/(filter('Source GBD estimates'!$EG$4:$EG,'Source GBD estimates'!$EB$4:$EB=O$4,'Source GBD estimates'!$EA$4:$EA=\"Under 5\",'Source GBD estimates'!$EF$4:$EF=\"2021\")))-(P10/(filter('Source GBD estimates'!$EG$4:$EG,'Source GBD estimates'!$EB$4:$EB=O$4,'Source GBD estimates'!$EA$4:$EA=\"7 to 27 days (late neonatal)\",'Source GBD estimates'!$EF$4:$EF=\"2021\"))))",
+      "value": 225.2264077
+    },
+    {
+      "cell": "Nigeria!P26",
+      "value": 862.5068367
+    },
+    {
+      "cell": "Nigeria!P30",
+      "value": 0.2621818218
+    },
+    {
+      "cell": "Nigeria!J26",
+      "value": 2388.014524
+    },
+    {
+      "cell": "Nigeria!J28",
+      "value": 446.6549886
+    },
+    {
+      "cell": "Nigeria!J30",
+      "value": 0.1870403149
+    },
+    {
+      "cell": "Source GBD estimates!CM410",
+      "value": "0 to 6 days (early neonatal)"
+    },
+    {
+      "cell": "Source GBD estimates!CN410",
+      "value": "Borno"
+    },
+    {
+      "cell": "Source GBD estimates!CR410",
+      "value": "2021"
+    },
+    {
+      "cell": "Source GBD estimates!CS410",
+      "value": 4023.565418
+    },
+    {
+      "cell": "Source GBD estimates!DC410",
+      "value": "Rate (per 100,000)"
+    },
+    {
+      "cell": "Source GBD estimates!DF410",
+      "value": 122024.7534
+    },
+    {
+      "cell": "Nigeria!P49",
+      "formula": "=P28/$C$28-1"
+    },
+    {
+      "cell": "Nigeria!O50",
+      "formula": "=sumproduct(O49:T49,O42:T42)"
+    },
+    {
+      "cell": "Nigeria!O52",
+      "formula": "=$C$47*(1+O50*(1+O51))"
+    }
+  ],
+  "expected": "Exclude both neonatal age groups from the population, as J28 and all nine state rates in row 26 do. Equivalently multiply each state’s all-cause rate by its malaria fraction for the same ages.",
+  "proposed_fix": [
+    {
+      "cell": "Nigeria!P28",
+      "formula": "=P26*P30"
+    },
+    {
+      "cell": "Nigeria!V28",
+      "formula": "=V26*V30"
+    },
+    {
+      "cell": "Nigeria!AB28",
+      "formula": "=AB26*AB30"
+    },
+    {
+      "cell": "Nigeria!AH28",
+      "formula": "=AH26*AH30"
+    },
+    {
+      "cell": "Nigeria!AN28",
+      "formula": "=AN26*AN30"
+    },
+    {
+      "cell": "Nigeria!AT28",
+      "formula": "=AT26*AT30"
+    },
+    {
+      "cell": "Nigeria!AZ28",
+      "formula": "=AZ26*AZ30"
+    },
+    {
+      "cell": "Nigeria!BF28",
+      "formula": "=BF26*BF30"
+    }
+  ],
+  "explanation": "Dividing deaths by the corresponding rate per 100,000 recovers population in units of 100,000. P28 subtracts the late neonatal population from the under-five population and stops there. The zero malaria deaths in P9 explain why only late neonatal deaths are deducted in the numerator, but infants aged 0–6 days still contribute population. For Borno, the missing subtraction is Source GBD estimates!CS410/DF410, about 3,297 infants. P26 already subtracts that term. P30 divides the same malaria deaths by the same all-cause deaths as P26 uses, so P26 × P30 gives the intended rate. This identity holds for the national column C and for Bauchi in J, and fails for every other state. The rates feed row 49, the weighted adjustment in row 50 and the model inputs from row 52.",
+  "impact": {
+    "size": "small",
+    "basis": "With all eight fixes recalc.py changes P28 from 225.2264077 to 226.1336138. The row 52 estimates change in O from 357.0959242 to 357.6135875, U from 333.2826595 to 333.9367191, AA from 715.6198922 to 716.5973976, AG from 372.6843037 to 373.2701398, AM from 360.6751875 to 361.221791, AS from 288.9397495 to 289.5336546, AY from 365.7640205 to 366.3186934 and BE from 588.0875868 to 589.1506273. Preserving the whole-number precision of givewell-smc Inputs!Q30:Y30 changes R30 to 358, S30 to 334, T30 to 717, W30 to 290 and Y30 to 589. Recalculating both headline rows across I:AB gives the largest changes in Oyo. Main CEA!W193 goes from 16.51671098 to 16.55519686 (+0.233%) and W214 from 3819.430257 to 3806.697128 (−0.333%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
