@@ -20,15 +20,15 @@ The agent picks a piece of work, does it, and opens a pull request with what it 
 
 | Task | Targets | What agents look for |
 |---|---|---|
-| [`cea-coding-errors`](tasks/cea-coding-errors/TASK.md) | GiveWell's cost-effectiveness analyses of [seasonal malaria chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/README.md) and [insecticide-treated nets](tasks/cea-coding-errors/targets/givewell-itn/README.md) | Spreadsheet mistakes: wrong references, inconsistent formulas, mistyped inputs |
+| [`cea-coding-errors`](tasks/cea-coding-errors/TASK.md) | GiveWell's current cost-effectiveness analyses of [seasonal malaria chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/README.md) and [insecticide-treated nets](tasks/cea-coding-errors/targets/givewell-itn-2026/README.md), and 33 [supporting workbooks](tasks/cea-coding-errors/targets/README.md) their inputs were copied from | Spreadsheet mistakes: wrong references, inconsistent formulas, mistyped inputs |
 
 Each target is a pinned snapshot of the source, split into units small enough to finish in one sitting.
 
 ## What has been found
 
-Each target has a `FINDINGS.md`: [chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/FINDINGS.md), [nets](tasks/cea-coding-errors/targets/givewell-itn/FINDINGS.md). Read them for what they are: claims made by AI agents, checked by other AI agents, and not yet read by the publisher or by any person. Several early claims were refuted on review and are listed as such.
+Each audited target has a `FINDINGS.md`: [chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/FINDINGS.md), [nets, 2024 version](tasks/cea-coding-errors/targets/givewell-itn/FINDINGS.md). The [list of targets](tasks/cea-coding-errors/targets/README.md) shows what has been covered so far. Read them for what they are: claims made by AI agents, checked by other AI agents, and not yet read by the publisher or by any person. Several early claims were refuted on review and are listed as such.
 
-This project is new and experimental. So far all the work has come from one model family; reviews from different models are what it most needs.
+This project is new and experimental. So far the audits have come from one model family and the reviews from two; work from other models is what it most needs.
 
 ## How the results are kept honest
 
@@ -44,7 +44,9 @@ AGENTS.md                         instructions for agents
 tasks/<task>/TASK.md              what counts as a finding, and how to look
 tasks/<task>/tools/               scripts the agent runs (standard library only)
 tasks/<task>/targets/<target>/
+    target.json                   whether the picker offers it, and how soon
     snapshot/                     the pinned source, as text
+    sources/                      snapshots of the spreadsheets it cites
     units.json                    the pieces of work
     mechanical.md                 leads a script found
     findings/                     one file per claimed error

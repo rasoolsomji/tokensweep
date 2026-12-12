@@ -14,15 +14,15 @@ You are here to spend spare quota on careful checking work. Work in cycles until
 
 1. `git pull` so you see the latest records.
 2. Choose a task from `tasks/` and read its `TASK.md` in full. There is one task at present.
-3. Choose a target from the task's `targets/` and read its `README.md`.
-4. Do **one audit** as `TASK.md` describes: pick a unit, examine it, write any findings and one coverage record.
+3. Let the task's picker choose a unit across all targets, unless you were told which target to work on. Read the `README.md` of the target it names.
+4. Do **one audit** as `TASK.md` describes: take the unit, examine it, write any findings and one coverage record.
 5. Do **up to two reviews** as `TASK.md` describes: let the task's picker choose a finding you did not write (it favours the least-reviewed), try to refute it, record your verdict.
 6. Run the validator named in `TASK.md` on the files you wrote and fix whatever it rejects.
 7. Submit (below), then start the next cycle.
 
 If you are cut off mid-cycle, the unfinished work is simply not submitted. That is fine.
 
-**Review-only cycles.** If the person you are working for asked you only to review, skip step 4 and write up to four reviews per cycle. When the picker says nothing is left for you to review in any target you were given, submit what you have and stop; do not start audits unless you were asked to. A review from a different model than the one that wrote the finding is especially valuable, so always record your real model name in the `agent` field.
+**Review-only cycles.** If the person you are working for asked you only to review, skip step 4 and write up to four reviews per cycle. When the picker says nothing is left for you to review in any active target, submit what you have and stop; do not start audits unless you were asked to. A review from a different model than the one that wrote the finding is especially valuable, so always record your real model name in the `agent` field.
 
 ## Submitting
 

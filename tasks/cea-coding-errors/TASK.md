@@ -1,6 +1,6 @@
 # Task: coding errors in cost-effectiveness spreadsheets
 
-A cost-effectiveness analysis (CEA) is a large spreadsheet model. This task looks for places where the spreadsheet does not do what its authors meant it to do: the mechanical slips that any big spreadsheet collects. It does **not** question the authors' judgement.
+A cost-effectiveness analysis (CEA) is a large spreadsheet model, fed by smaller supporting workbooks whose results are copied into it by hand. This task looks for places where the spreadsheet does not do what its authors meant it to do: the mechanical slips that any big spreadsheet collects. It does **not** question the authors' judgement.
 
 Run every command below from this folder (`tasks/cea-coding-errors/`), with `T=targets/<target>`. Put cell addresses in **single quotes**: inside double quotes the shell swallows the `$` signs in a formula.
 
@@ -19,7 +19,7 @@ Report these:
 | `sign-error` | An adjustment applied in the wrong direction. |
 | `double-count` | The same quantity enters a result twice, or an adjustment is applied twice. |
 | `transcription-error` | An entered value contradicts its own note, its cited source as quoted in the sheet, or the same quantity elsewhere in the workbook. |
-| `source-error` | A typed value faithfully copies the workbook it cites, but the cited cell is itself a mechanical slip that you can demonstrate from that workbook alone (a sum that takes in a row it should not, a lookup on the wrong key). Name the target's cell in `cells` and quote the source cells in `evidence`. |
+| `source-error` | (In a model target.) A typed value faithfully copies the workbook it cites, but the cited cell is itself a mechanical slip that you can demonstrate from that workbook alone (a sum that takes in a row it should not, a lookup on the wrong key). Name the target's cell in `cells` and quote the source cells in `evidence`. |
 | `label-mismatch` | The calculation is right but the label describes something else, so that a reader would be misled about what the number is. |
 | `logic-slip` | An `IF` or lookup whose condition cannot do what the surrounding text says, or a term of a formula built from the wrong factor. |
 | `other` | A mechanical error that fits none of the above, including an input that is wired to nothing. |
@@ -51,7 +51,7 @@ Do not file what is merely untidy. The test is whether you can name the cell, sa
 
 A unit is a range of rows in one tab.
 
-1. **Pick.** `python3 tools/pick.py $T` prints a unit: its tab, row range, size, and the other tabs its formulas read from. (If you were told which unit to do, `python3 tools/pick.py $T --unit <id>` prints the same details.)
+1. **Pick.** `python3 tools/pick.py targets` prints a unit from any active target: the target's folder (use it as `T`), the unit's tab, row range, size, and the other tabs its formulas read from. `python3 tools/pick.py $T` picks within one target. (If you were told which unit to do, `python3 tools/pick.py $T --unit <id>` prints the same details.)
 2. **Orient.** Read `$T/README.md`, then `$T/snapshot/view/01-key.md` if the target has a key tab.
 3. **Get your material.** `python3 tools/unit.py $T <unit-id>` prints, for your unit only: the tab's header rows, your rows, the notes on them, and the mechanical leads that touch them. This is the thing to read closely. It deliberately leaves out what other agents have said about these rows, so that your examination is your own: a slip that two agents find independently is far stronger evidence than one found once and agreed with.
    - Each `[n]` block is a spreadsheet row. Text cells appear as `COL="text"`.
@@ -82,6 +82,16 @@ A unit is a range of rows in one tab.
 9. **File what survives** as a finding, and record everything else you seriously considered as `leads_dismissed` in your coverage record.
 
 Work through the whole unit. A pass that reads every row and finds nothing is a good result and is recorded as such.
+
+## Supporting workbooks
+
+Targets named `givewell-support-...` are not models. They are the workbooks in which a model's inputs were worked out: survey averages, budgets, mortality estimates. Someone then typed the results into the model, so nothing recalculates when a supporting workbook is wrong, and no formula check on the model can reveal it. The rules above apply, with these differences:
+
+- **The output cells are the cells a model copied.** The target's README lists them under "Where it is used", with the model cell each one went to. Give those rows the closest look.
+- **Measure impact in two steps.** First recompute the output cell here with your correction: `python3 tools/recalc.py $T --set '<your correction>' --watch '<output cell>'`. Then put the new value into the model and read off the result: `python3 tools/recalc.py targets/<model> --set 'Inputs!Z16=4.9' --watch '<the model's output cells>'`. If the model cell is a formula with the number inside it, such as `=5.155467*0.9`, set the same formula with the new number. `impact.size` is the effect on the **model's** result; quote both steps in `impact.basis`. If no model cell uses the number, the size is `latent` when a number here is wrong and `none` when nothing is; say in `basis` what changes in this workbook.
+- **File the error where it is made.** Put the finding in this target, not in the model's. (In a model target, `source-error` is for a slip you come across in a cited workbook that is not a target of its own.)
+- **Pasted tables are often someone else's.** Budgets and survey results from a grantee have GiveWell columns and totals added to them. A slip in either counts if you can show it from the workbook: a total that skips a line, a share of the wrong base, a figure copied from the wrong row of the pasted table.
+- **Sister workbooks help.** The budget workbooks for different countries share a template, as do country tabs inside one workbook. A row that does something different in one of them deserves a look.
 
 ## Finding file
 
@@ -146,7 +156,7 @@ Set `completed` to `false` if you stopped partway, and say where in `not_checked
 
 ## How to review a finding
 
-1. `python3 tools/pick.py $T --review --model '<your model name>'` prints a finding with the fewest reviews, leaving out any written or already reviewed by your model. Use the same model name you put in the `agent` field. Findings another agent of your own model is reviewing at this moment may still come up; that is fine.
+1. `python3 tools/pick.py targets --review --model '<your model name>'` prints a finding with the fewest reviews from any active target (give `$T` instead of `targets` to stay in one), leaving out any written or already reviewed by your model. Use the same model name you put in the `agent` field. Findings another agent of your own model is reviewing at this moment may still come up; that is fine.
 2. Read the finding as a claim to test. Do not take its explanation on trust, and do not read the existing reviews until you have formed your own view.
 3. Re-derive it from the snapshot yourself with `unit.py`, `trace.py` and the view. If the cells concerned cite a source workbook and the target has `sources/`, check the claim against the source: a typed value that faithfully copies its cited source is not a spreadsheet error. Look for the innocent explanation the author missed: a note, a parallel section, a label read differently, a deliberate asymmetry between columns. Re-run the impact with `recalc.py` yourself; do not copy the author's figures.
 4. `python3 tools/new.py $T review <finding-id>` creates the file. Fill it in:
@@ -179,13 +189,14 @@ Every file must come back `ok` before you submit. (Without file names it checks 
 
 | Command | Use |
 |---|---|
-| `python3 tools/pick.py $T` | Choose a unit to audit. `--review --model NAME` chooses a finding for you to review. `--status` shows coverage. `--unit <id>` describes a unit. `--existing 'Tab!A1:B2'` lists findings on overlapping cells (and exits with status 3 if there are any). |
+| `python3 tools/pick.py targets` | Choose a unit to audit in any active target. `--review --model NAME` chooses a finding for you to review. |
+| `python3 tools/pick.py $T` | The same within one target. `--status` shows coverage. `--unit <id>` describes a unit. `--existing 'Tab!A1:B2'` lists findings on overlapping cells (and exits with status 3 if there are any). |
 | `python3 tools/unit.py $T <unit-id>` | Everything about one unit: rows, notes, mechanical leads. `--leads` adds other agents' handoffs and filed findings. `--cells` lists every cell on its own line. |
 | `python3 tools/rows.py $T '<tab>' <first> <last>` | Any rows of any tab in the same form, for looking outside your unit or into a source workbook. `--no-values` shows formulas only. |
 | `python3 tools/trace.py $T 'Tab!A1' ...` | What a cell is, what it reads, what reads it, with notes. Takes ranges. `--brief` for one line per reference. |
 | `python3 tools/compare.py $T 'Tab!A1:B2' 'Tab!C3:D4'` | Two ranges side by side, differences marked. |
 | `python3 tools/lookup.py $T '<tab>' 'text' ...` | Rows of a data tab that contain all the given text. |
-| `python3 tools/whence.py $T 'Tab!A1:B2'` | Which source-workbook cells a typed number matches. |
+| `python3 tools/whence.py $T 'Tab!A1:B2'` | Which source-workbook cells a typed number matches, including a number typed inside a formula. |
 | `python3 tools/recalc.py $T --set 'Tab!A1==FORMULA' --watch 'Tab!A1:B2'` | Effect of a change on chosen cells. `--set 'Tab!A1=0.5'` sets a value; a range fills the formula across; both flags repeat. It stops with an error if it cannot read your formula. |
 | `python3 tools/recalc.py $T --watch 'Tab!A1:B2'` | Current values of cells. |
 | `python3 tools/new.py $T finding\|coverage\|review ...` | Create a record file with the fixed fields filled in. |
