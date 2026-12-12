@@ -1,0 +1,106 @@
+{
+  "id": "inputs-n131-unweighted-state-mortality",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0118-r0164",
+  "category": "transcription-error",
+  "cells": [
+    "Inputs!N131:O131"
+  ],
+  "claim": "Inputs!N131:O131 contain the unweighted means of the individual state mortality rates instead of the two overall rates calculated for those groups on the cited Nigeria 2023 tab.",
+  "evidence": [
+    {
+      "cell": "Inputs!E131",
+      "value": "Annual malaria mortality rate among 1-59-month-olds (Nigerian states)"
+    },
+    {
+      "cell": "Inputs!N3",
+      "value": "GF states"
+    },
+    {
+      "cell": "Inputs!O3",
+      "value": "PMI states"
+    },
+    {
+      "cell": "Inputs!N131",
+      "value": 0.0031444
+    },
+    {
+      "cell": "Inputs!O131",
+      "value": 0.0031757
+    },
+    {
+      "cell": "Inputs!N139",
+      "value": 18615632
+    },
+    {
+      "cell": "Inputs!O139",
+      "value": 11309555
+    },
+    {
+      "cell": "Nigeria 2023!P1",
+      "value": "Nigeria (Global Fund states)",
+      "source": "1ipbxHxnFw"
+    },
+    {
+      "cell": "Nigeria 2023!P2",
+      "value": "Overall",
+      "source": "1ipbxHxnFw"
+    },
+    {
+      "cell": "Nigeria 2023!P20",
+      "formula": "=SUM(Q19:AC19)/SUM(Q11:AC11)",
+      "source": "1ipbxHxnFw"
+    },
+    {
+      "cell": "Nigeria 2023!P20",
+      "value": 0.003372170138,
+      "source": "1ipbxHxnFw"
+    },
+    {
+      "cell": "Nigeria 2023!D1",
+      "value": "Nigeria (PMI states)",
+      "source": "1ipbxHxnFw"
+    },
+    {
+      "cell": "Nigeria 2023!D2",
+      "value": "Overall",
+      "source": "1ipbxHxnFw"
+    },
+    {
+      "cell": "Nigeria 2023!D20",
+      "formula": "=SUM(E19:O19)/SUM(E11:O11)",
+      "source": "1ipbxHxnFw"
+    },
+    {
+      "cell": "Nigeria 2023!D20",
+      "value": 0.003186892955,
+      "source": "1ipbxHxnFw"
+    },
+    {
+      "cell": "Nigeria 2023!C20",
+      "value": "Annual malaria mortality rate among 1-59-month-olds (Nigerian states)",
+      "source": "1ipbxHxnFw"
+    }
+  ],
+  "expected": "Use Nigeria 2023 P20 for the Global Fund group and D20 for the PMI group to match the cited definition of the mortality rate among children in each group.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!N131",
+      "value": 0.003372170138
+    },
+    {
+      "cell": "Inputs!O131",
+      "value": 0.003186892955
+    }
+  ],
+  "explanation": "AF131 points to Nigeria 2023. The group boundaries match the notes at N3 and O3. D2 explicitly describes weighting by the estimated 1–59 month population. Both Overall formulas divide total deaths in that age group by total children. I rebuilt the 24 state counts from the GBD 2023 tab. For the 13 GF states this gives 62775.08 deaths among 18615632.29 children. For the 11 PMI states it gives 36042.34 among 11309555.16. Both denominators reproduce row 139. Averaging the state percentages directly instead gives 0.003144394704 and 0.003175675565, reproducing both model entries to seven decimal places. This explains the discrepancy without any revision to underlying state figures. The source explicitly supplies group rates, and the model describes a rate among children and applies it to people. I found no instruction to switch to equal state weights. An intentional choice to estimate a typical state is possible, hence medium confidence. The individual state entries Q131:AC131 already match their respective raw state rates to rounding.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Recalc replacing just N131 and O131 with the cited overall rates gives Main CEA N239 23.88780109 to 25.05837673 (+4.90%), N260 2750.625972 to 2568.599121 (−6.62%), O239 15.23918852 to 15.27785225 (+0.254%) and O260 4171.376977 to 4156.399695 (−0.359%). All other locations stay unchanged. Rounding both replacements to seven decimals gives N260 2568.576858 and O260 4156.390303."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
