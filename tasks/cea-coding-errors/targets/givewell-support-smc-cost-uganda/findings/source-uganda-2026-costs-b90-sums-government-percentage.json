@@ -1,0 +1,31 @@
+{
+  "id": "source-uganda-2026-costs-b90-sums-government-percentage",
+  "snapshot": "da2c3ff89250",
+  "unit": "source-uganda-2026-costs-r0042-r0100",
+  "category": "range-error",
+  "cells": ["Source Uganda 2026 costs!B90"],
+  "claim": "B90 adds the 11.8% government share in B88 as $0.118 to the all-country cost total and should sum only B84:B87 and B89.",
+  "evidence": [
+    {"cell": "Source Uganda 2026 costs!B90", "formula": "=SUM(B84:B89)"},
+    {"cell": "Source Uganda 2026 costs!A88", "value": "Estimate of government contributions (as a percentage of total recurrent costs)"},
+    {"cell": "Source Uganda 2026 costs!B88", "value": 0.118},
+    {"cell": "Source Uganda 2026 costs!B89", "value": 7825078},
+    {"cell": "Source Uganda 2026 costs!B100", "formula": "=B99-B90"},
+    {"cell": "Source Uganda 2025 costs!B90", "formula": "=sum(B84,B85,B86,B87,B89)"},
+    {"cell": "Source 2023 costs!B90", "formula": "=sum(B84,B85,B86,B87,B89)"}
+  ],
+  "expected": "Add the four expense amounts in B84:B87 and the government contribution in dollars in B89. Skip the rate in B88.",
+  "proposed_fix": [
+    {"cell": "Source Uganda 2026 costs!B90", "formula": "=SUM(B84:B87,B89)"}
+  ],
+  "explanation": "A90 calls for total costs in dollars. B89 already supplies the government amount. B88 is a fraction of recurrent costs, so the contiguous range treats a rate as an additional cash expense. Both parallel tabs skip B88 explicitly. Only B100 reads B90. The much larger residual in that check comes from substituting the 2026 Uganda budget in H64 while retaining 2023 totals in column K. The difference including the fee is (1852418 - 1125204) × 1.12 = 814479.68.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with B90 = SUM(B84:B87,B89) gives B90 76123392.84 -> 76123392.72 (exact decrease $0.118 before display rounding), B100 -814479.798 -> -814479.68 and Uganda analysis (2026)!F29 2.256601918 -> 2.256601918. With B88 set to 12%, B100 is -814479.80 with the original range and -814479.68 with the fix. The affected numbers stay in this workbook. With the unchanged F29 in givewell-smc Inputs!AB16 = 2.256601918*0.9, Main CEA!AB193 stays 6.664536426 and AB214 stays 12115.13731."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
