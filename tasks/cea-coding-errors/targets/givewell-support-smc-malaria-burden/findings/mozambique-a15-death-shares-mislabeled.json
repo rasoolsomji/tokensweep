@@ -1,0 +1,72 @@
+{
+  "id": "mozambique-a15-death-shares-mislabeled",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "mozambique-r0001-r0047",
+  "category": "label-mismatch",
+  "cells": [
+    "Burkina Faso!A15",
+    "Chad (currently funded areas)!A15",
+    "Chad (expansion areas)!A15",
+    "Côte dIvoire!A15",
+    "DRC!A15",
+    "Mozambique!A15",
+    "Nigeria!A15",
+    "South Sudan!A15",
+    "Uganda!A15"
+  ],
+  "claim": "The repeated A15 note describes regional malaria deaths at age five and above as allocated by the national age distribution of incidence, but the MAP calculations use the age distribution of deaths.",
+  "evidence": [
+    {
+      "cell": "Mozambique!A15",
+      "value": "Malaria deaths per year, 5 years of age and older"
+    },
+    {
+      "cell": "Mozambique!J15",
+      "formula": "=J8-J14"
+    },
+    {
+      "cell": "Mozambique!J14",
+      "formula": "=sum(J9:J12)"
+    },
+    {
+      "cell": "Mozambique!J11",
+      "formula": "=$C11/$C$8*J$8"
+    },
+    {
+      "cell": "Mozambique!J8",
+      "value": 9444.324858
+    },
+    {
+      "cell": "Mozambique!C14",
+      "value": 10818.08519
+    },
+    {
+      "cell": "Mozambique!C8",
+      "value": 27422.79487
+    },
+    {
+      "cell": "Mozambique!J18",
+      "formula": "=($C18/$C$17)*J$17"
+    },
+    {
+      "cell": "Uganda!J15",
+      "formula": "=J8-J14"
+    },
+    {
+      "cell": "Uganda!J10",
+      "formula": "=$C10/$C$8*J$8"
+    }
+  ],
+  "expected": "Describe the regional MAP allocation using national GBD malaria death shares. Distinguish any regional GBD counts taken directly from the source.",
+  "proposed_fix": [],
+  "explanation": "On Mozambique the note explicitly points to the cell formulas. J15 subtracts under-five deaths from all-age deaths. J14 sums J9:J12, each allocated from J8 using the corresponding national death count divided by C8. The result is 9444.324858 × (1 − 10818.08519/27422.79487) = 5718.61. Incidence enters the separate calculations J18:J19. The same note and death allocation appear across the country tabs. Nigeria also has state GBD columns using direct death counts. Neither method uses the age distribution of incidence for row 15.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the explanatory notes change. All death counts, including the Nampula J14 output of 3725.714733 copied as 3726, are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

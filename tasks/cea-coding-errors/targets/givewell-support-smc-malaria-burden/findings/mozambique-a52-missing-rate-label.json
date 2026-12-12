@@ -1,0 +1,57 @@
+{
+  "id": "mozambique-a52-missing-rate-label",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "mozambique-r0001-r0047",
+  "category": "label-mismatch",
+  "cells": [
+    "Mozambique!A52"
+  ],
+  "claim": "Mozambique!A52 contains the number 3 in the label column for the adjusted under-five mortality output I52.",
+  "evidence": [
+    {
+      "cell": "Mozambique!A52",
+      "value": 3
+    },
+    {
+      "cell": "Mozambique!C47",
+      "value": 258.0021938
+    },
+    {
+      "cell": "Mozambique!I50",
+      "value": 0.5138521798
+    },
+    {
+      "cell": "Mozambique!I51",
+      "value": -0.3
+    },
+    {
+      "cell": "Mozambique!I52",
+      "formula": "=$C$47*(1+I50*(1+I51))"
+    },
+    {
+      "cell": "Uganda!A52",
+      "value": "Adjusted under-5 malaria mortality rate per 100,000 people per year"
+    },
+    {
+      "cell": "DRC!A52",
+      "value": "Adjusted under-5 malaria mortality rate per 100,000 people per year"
+    }
+  ],
+  "expected": "Restore the row label used on the other eight country tabs.",
+  "proposed_fix": [
+    {
+      "cell": "Mozambique!A52",
+      "value": "Adjusted under-5 malaria mortality rate per 100,000 people per year"
+    }
+  ],
+  "explanation": "Following C47 leads to I52, which takes the national rate per 100,000 and applies the Nampula adjustment with regression. All eight parallel tabs use the same explicit rate label in A52. The number 3 gives no indication of the quantity or units for this output, which rounds to the 351 copied into the SMC model.",
+  "impact": {
+    "size": "none",
+    "basis": "Recalc replacing A52 with the label leaves I52 at 350.8046866 and the death and incidence outputs unchanged. Re-entering the rounded outputs in SMC leaves Main CEA!P193 at 8.470949855 and P214 at 7591.246705."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
