@@ -1,0 +1,38 @@
+{
+  "id": "source-summary-2025-27-b28-equipment-overheads-swapped",
+  "snapshot": "b141dbd8f502",
+  "unit": "source-2027-budget-r0001-r0032",
+  "category": "wrong-reference",
+  "cells": ["Source Summary 2025-27!B28:B29"],
+  "claim": "Source Summary 2025-27!B28:B29 swaps the 2025 equipment and overhead costs and should read rows 28 and 29 of the 2025 budget in that order.",
+  "evidence": [
+    {"cell": "Source Summary 2025-27!A28", "value": "Equipment"},
+    {"cell": "Source Summary 2025-27!B28", "formula": "='Source 2025 budget'!B29"},
+    {"cell": "Source Summary 2025-27!A29", "value": "Overheads"},
+    {"cell": "Source Summary 2025-27!B29", "formula": "='Source 2025 budget'!B28"},
+    {"cell": "Source 2025 budget!A28", "value": "Equipment"},
+    {"cell": "Source 2025 budget!B28", "value": 96452},
+    {"cell": "Source 2025 budget!C28", "value": "Vehicle, office equipment, IT equipment"},
+    {"cell": "Source 2025 budget!A29", "value": "Overheads"},
+    {"cell": "Source 2025 budget!B29", "value": 174168.691138579},
+    {"cell": "Source Summary 2025-27!C29", "formula": "='Source 2026 budget'!B29"},
+    {"cell": "Source Summary 2025-27!D29", "formula": "='Source 2027 budget'!B29"},
+    {"cell": "Source Summary 2025-27!B41", "formula": "=B36-B35-B29"},
+    {"cell": "Source Summary 2025-27!B46", "formula": "=(B41+B42)/(1-B45)-(B41+B42)"}
+  ],
+  "expected": "Use $96,452 for equipment and $174,168.69 for overheads in the 2025 column, matching the source categories.",
+  "proposed_fix": [
+    {"cell": "Source Summary 2025-27!B28", "formula": "='Source 2025 budget'!B28"},
+    {"cell": "Source Summary 2025-27!B29", "formula": "='Source 2025 budget'!B29"}
+  ],
+  "explanation": "All three annual budgets put equipment on row 28 and overheads on row 29. The 2025 descriptions identify purchases including a vehicle on row 28 and office running costs on row 29. The summary preserves those categories in 2026 and 2027 but reverses them in 2025. Summing both rows masks the swap in B30. F41 explains that overheads are excluded to estimate government contributions. B41 therefore subtracts B29, which currently removes the equipment cost and leaves the higher overhead cost in the base for B46.",
+  "impact": {
+    "size": "latent",
+    "basis": "With both references corrected, recalc.py leaves summary B32 at 992774.4506 but changes B41 from 1045238.618 to 967521.9271 and B46 from 180428.6048 to 170038.6078. Cote DIvoire analysis!F24 falls from 3.965291861 to 3.941929335 and I24 from 3.182827947 to 3.176823322. The SMC model uses year 3. H24, H25 and H27 remain 2.806329572, 0.9066594936 and 0.09334050642, and G28 and H28 remain 5. Reapplying the unchanged rounded inputs K11, K13, K16 (=2.80633*0.9) and K17 in givewell-smc leaves Main CEA!K193 at 8.518485599 and K214 at 8014.888329. The error affects the supporting workbook today."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
