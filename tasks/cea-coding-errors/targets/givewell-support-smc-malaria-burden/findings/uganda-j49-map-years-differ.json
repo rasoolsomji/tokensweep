@@ -1,0 +1,85 @@
+{
+  "id": "uganda-j49-map-years-differ",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "uganda-r0049-r0078",
+  "category": "wrong-reference",
+  "cells": [
+    "Uganda!J49"
+  ],
+  "claim": "J49 estimates the geographic difference in MAP mortality by dividing Northern Uganda in 2019 by Uganda in 2022, mixing a change over time into the geographic adjustment.",
+  "evidence": [
+    {
+      "cell": "Uganda!J49",
+      "formula": "=J38/$E$38-1"
+    },
+    {
+      "cell": "Uganda!J5",
+      "value": "MAP (2019)"
+    },
+    {
+      "cell": "Uganda!E5",
+      "value": "MAP (2022)"
+    },
+    {
+      "cell": "Uganda!J38",
+      "value": 73.8005
+    },
+    {
+      "cell": "Uganda!E38",
+      "value": 51.29206065
+    },
+    {
+      "cell": "Uganda!J42",
+      "value": 0.5
+    },
+    {
+      "cell": "Uganda!H50",
+      "formula": "=sumproduct(H49:K49,H42:K42)"
+    },
+    {
+      "cell": "Source MAP estimates!G7144",
+      "value": 2019
+    },
+    {
+      "cell": "Source MAP estimates!H7144",
+      "value": 53.11294499
+    },
+    {
+      "cell": "Source MAP estimates!G7147",
+      "value": 2022
+    },
+    {
+      "cell": "Source MAP estimates!H7147",
+      "value": 51.29206065
+    },
+    {
+      "cell": "Source MAP estimates!C7148",
+      "value": "Northern"
+    },
+    {
+      "cell": "Source MAP estimates!H7148",
+      "value": 73.8005
+    },
+    {
+      "cell": "Source MAP estimates!H7151",
+      "value": 71.2968
+    }
+  ],
+  "expected": "Compare the Northern and national rates in the same year for J49. For example, retain J38 and look up national 2019 mortality for this comparison only.",
+  "proposed_fix": [
+    {
+      "cell": "Uganda!J49",
+      "formula": "=J38/filter('Source MAP estimates'!$H$4:$H,'Source MAP estimates'!$B$4:$B=$B$4,'Source MAP estimates'!$C$4:$C=\"\",'Source MAP estimates'!$G$4:$G=\"2019\")-1"
+    }
+  ],
+  "explanation": "Row 49 measures subnational versus national burden. The J5 note explains the Northern proxy for Karamoja. Both headers correctly describe their own inputs, so separate year choices may be deliberate. But the resulting +43.88% difference exceeds the Northern premium in every observed year. Pairing rows 7148–7151 with 7144–7147 gives +38.95%, +38.43%, +38.86% and +39.00% for 2019–22. The other eight country tabs align MAP years in this ratio. The C5 note on anomalous GBD years does not explain comparing two different years within MAP. Neither changing other uses of J38 nor revising the 50% MAP weight is necessary.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc with J49=J38/'Source MAP estimates'!H7144-1 changes J49 from 0.4388289155 to 0.389501185 and H52 from 248.488577 to 245.8868542. Pairing H7151 with E38 for 2022 gives H52 of 245.9140229. Both round to 246 at the model's precision. In givewell-smc, setting Inputs!AB30 from 248 to 246 changes Main CEA!AB193 from 6.664536426 to 6.639550825 (−0.375%) and AB214 from 12115.13731 to 12197.49234 (+0.68%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

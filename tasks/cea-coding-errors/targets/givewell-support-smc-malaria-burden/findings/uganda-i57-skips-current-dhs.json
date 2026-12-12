@@ -1,0 +1,68 @@
+{
+  "id": "uganda-i57-skips-current-dhs",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "uganda-r0049-r0078",
+  "category": "wrong-reference",
+  "cells": [
+    "Uganda!I57:I58"
+  ],
+  "claim": "I57:I58 omit the manually entered 2022 Karamoja mortality estimate, leaving the earlier comparison blank and presenting 2016 versus 2011 as the current comparison.",
+  "evidence": [
+    {
+      "cell": "Uganda!I5",
+      "value": "DHS (2022)"
+    },
+    {
+      "cell": "Uganda!I27",
+      "formula": "=56-7"
+    },
+    {
+      "cell": "Uganda!D27",
+      "formula": "=52-22"
+    },
+    {
+      "cell": "Uganda!I57",
+      "value": "-"
+    },
+    {
+      "cell": "Uganda!I58",
+      "value": -0.4193548387
+    },
+    {
+      "cell": "Source DHS estimates!C13667",
+      "value": "2016 DHS"
+    },
+    {
+      "cell": "Source DHS estimates!F13667",
+      "value": 30
+    },
+    {
+      "cell": "Source DHS estimates!H13667",
+      "value": 102
+    },
+    {
+      "cell": "Source DHS estimates!C13772",
+      "value": "2011 DHS"
+    },
+    {
+      "cell": "Source DHS estimates!F13772",
+      "value": 29
+    },
+    {
+      "cell": "Source DHS estimates!H13772",
+      "value": 153
+    }
+  ],
+  "expected": "Use the first and second nonempty Karamoja survey observations in I57. In I58 divide I27 by the first nonempty Karamoja observation and subtract one, as D58 does nationally.",
+  "proposed_fix": [],
+  "explanation": "The I57 note specifies the two surveys before the one used in the model. I58 specifies the current survey against its predecessor. I5 explains that the 2022 survey has been entered by hand and is absent from STATcompiler. The first two nonblank ten-year Karamoja entries in the pasted data give 102−30=72 for 2016 and 153−29=124 for 2011. I57 asks for entries two and three and returns a dash. I58 uses entries one and two. The national D57:D58 formulas account for the manual 2022 entry. The separate note about unavailable 2022 malaria prevalence applies to the RDT series, not the all-cause mortality data in I27.",
+  "impact": {
+    "size": "latent",
+    "basis": "Using the survey rows directly in recalc, I57 changes from a dash to 72/124−1 = −0.4193548387 and I58 from −0.4193548387 to 49/72−1 = −0.3194444444. No model input copies these diagnostics. H52 remains 248.488577."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
