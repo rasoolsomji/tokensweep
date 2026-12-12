@@ -1,0 +1,109 @@
+{
+  "id": "inputs-o138-borno-in-pmi-total",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0118-r0164",
+  "category": "source-error",
+  "cells": [
+    "Inputs!O138"
+  ],
+  "claim": "Inputs!O138 copies a PMI-state target that includes 2,051,770 children in Borno because the cited workbook classifies Borno as PMI despite its own funding table assigning it to WB.",
+  "evidence": [
+    {
+      "cell": "Inputs!O3",
+      "value": "PMI states"
+    },
+    {
+      "cell": "Inputs!O138",
+      "value": 8960943
+    },
+    {
+      "cell": "Inputs!O139",
+      "value": 11309555
+    },
+    {
+      "cell": "Inputs!T3",
+      "value": "Borno"
+    },
+    {
+      "cell": "Inputs!T138",
+      "value": 2051770
+    },
+    {
+      "cell": "Inputs!AF138",
+      "value": "GW's analysis of Nigerian state-level population estimates"
+    },
+    {
+      "cell": "Calculations!A9",
+      "value": "Target population of 3-59 month-olds for SMC (2021), philanthropic funding, Borno",
+      "source": "1xlIU3kEZF"
+    },
+    {
+      "cell": "Calculations!B9",
+      "value": 2051770,
+      "source": "1xlIU3kEZF"
+    },
+    {
+      "cell": "Calculations!D9",
+      "value": "PMI state",
+      "source": "1xlIU3kEZF"
+    },
+    {
+      "cell": "Calculations!B19",
+      "formula": "=B6+sumif(D8:D17,\"PMI state\",B8:B17)",
+      "source": "1xlIU3kEZF"
+    },
+    {
+      "cell": "Calculations!B19",
+      "value": 8960943,
+      "source": "1xlIU3kEZF"
+    },
+    {
+      "cell": "State-level bed net information!F3",
+      "value": "Source of funding",
+      "source": "1xlIU3kEZF"
+    },
+    {
+      "cell": "State-level bed net information!B13",
+      "value": "Borno",
+      "source": "1xlIU3kEZF"
+    },
+    {
+      "cell": "State-level bed net information!F13",
+      "value": "WB",
+      "source": "1xlIU3kEZF"
+    },
+    {
+      "cell": "Malaria mortality!O31",
+      "formula": "=Inputs!O138"
+    },
+    {
+      "cell": "Malaria mortality!O32",
+      "formula": "=Inputs!O139"
+    },
+    {
+      "cell": "Malaria mortality!O34",
+      "value": 0.7923338275
+    },
+    {
+      "cell": "Malaria mortality!O42",
+      "formula": "=O40*(1-$H41)"
+    }
+  ],
+  "expected": "In the population workbook change Calculations D9 to the WB category shown for Borno, then copy the recalculated PMI subtotal of 6909173 into O138. Retain the separate Borno target in T138.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!O138",
+      "value": 6909173
+    }
+  ],
+  "explanation": "Whence confirms O138 and T138 faithfully copy B19 and B9. The source's D9 note refers to its State-level bed net information tab. I matched every named state in D8:D17 to that table by name. Borno is the only inconsistent classification. The O3 note in the model lists eleven PMI states and excludes Borno. The sum of those eleven 1–59 month populations in Nigeria 2023 E11:O11 is 11309555.16, matching O139 and likewise excluding Borno. The mismatch therefore inflates the numerator of the PMI overlap calculation even if each location column is considered separately. This does not depend on adding the results for two different grants.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Recalc in 1xlIU3kEZF with Calculations D9 set to WB state moves B19 from 8960943 to 6909173 and leaves B20 at 6450000. In the model changing only Inputs O138 moves Malaria mortality O34 from 0.7923338275 to 0.6109146646 and O42 from 0.0003771509019 to 0.0002907953804. Main CEA O239 rises from 15.23918852 to 15.39566694 (+1.03%) and O260 falls from 4171.376977 to 4111.425645 (−1.44%). All other locations in both rows are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
