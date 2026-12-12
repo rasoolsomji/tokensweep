@@ -1,0 +1,33 @@
+{
+  "id": "source-summary-2025-27-e42-omits-later-funding",
+  "snapshot": "b141dbd8f502",
+  "unit": "source-2027-budget-r0001-r0032",
+  "category": "range-error",
+  "cells": ["Source Summary 2025-27!E42"],
+  "claim": "Source Summary 2025-27!E42 repeats the 2025 third-party funding estimate and should sum B42:D42 to include any 2026 and 2027 funding in the three-year total.",
+  "evidence": [
+    {"cell": "Source Summary 2025-27!E40", "value": "TOTAL"},
+    {"cell": "Source Summary 2025-27!A42", "value": "Funding from third-party funders for Malaria Consortium's philanthropically supported SMC program"},
+    {"cell": "Source Summary 2025-27!B42", "formula": "=(C10/D10)*C10"},
+    {"cell": "Source Summary 2025-27!C42", "value": 0},
+    {"cell": "Source Summary 2025-27!D42", "value": 0},
+    {"cell": "Source Summary 2025-27!E42", "formula": "=(C10/D10)*C10"},
+    {"cell": "Source Summary 2025-27!F42", "value": "SPAQ for 2025 will be procured by the Global Fund. We back-calculate Global Fund SMC medicines costs for 2025 based on the difference between costs for 2026 and 2027"},
+    {"cell": "Cote DIvoire analysis!H6", "formula": "='Source Summary 2025-27'!D42"},
+    {"cell": "Cote DIvoire analysis!I6", "formula": "='Source Summary 2025-27'!E42"}
+  ],
+  "expected": "Keep the 2025 estimate in B42 and total the three annual funding amounts in E42.",
+  "proposed_fix": [
+    {"cell": "Source Summary 2025-27!E42", "formula": "=SUM(B42:D42)"}
+  ],
+  "explanation": "F42 explains how the 2026 and 2027 medicine and freight subtotals provide an estimate for 2025. E42 performs that same extrapolation under TOTAL. The two later funding amounts are zero today, so the estimate happens to equal the total. Both amounts are annual dollar inputs used in the corresponding years of analysis row 6 and the government contribution calculations. The SMC model's Inputs!K115 note specifically describes uncertainty about Global Fund funding for 2027–29 in Côte d'Ivoire. A revised contribution would enter the annual spending figures while the total in analysis I6 would still report only 2025.",
+  "impact": {
+    "size": "latent",
+    "basis": "At current inputs recalc.py leaves E42 at 304358.9005 and E47 at 5507349.941 with SUM(B42:D42). Setting D42 to a hypothetical $10,000 raises analysis H6 to 10000 in both versions. Without the fix E42 and analysis I6 stay at 304358.9005. With it both become 314358.9005, E47 rises from 5507349.941 to 5518686.847 including government contributions, and I24 rises from 3.182827947 to 3.189379814. Only the combined totals differ between formulas. The current model inputs from H24, H25, H27 and H28 remain 2.806329572, 0.9066594936, 0.09334050642 and 5. Reapplying the same rounded inputs with K16's 0.9 factor leaves givewell-smc Main CEA!K193 at 8.518485599 and K214 at 8014.888329."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
