@@ -1,0 +1,78 @@
+{
+  "id": "drc-e86-private-nets-included",
+  "snapshot": "7384c7810233",
+  "unit": "drc-r0065-r0092",
+  "category": "label-mismatch",
+  "cells": [
+    "DRC!E86",
+    "DRC!C55",
+    "DRC!E56:E58",
+    "Chad!E86",
+    "Chad!C55",
+    "Chad!E56:E58",
+    "Nigeria - PMI states!E86",
+    "Nigeria - PMI states!C55",
+    "Nigeria - PMI states!E56:E58",
+    "Côte dIvoire!E86",
+    "Côte dIvoire!C55",
+    "Côte dIvoire!E56:E58",
+    "Zambia!E86",
+    "Zambia!C55",
+    "Zambia!E56:E58"
+  ],
+  "claim": "E86 calls the comparator routine channels only, and rows 55–58 describe excluding routine users, but both calculations also include private and other non-campaign sources in that group.",
+  "evidence": [
+    {
+      "cell": "DRC!E86",
+      "value": "Mortality-weighted ITN coverage with ITNs routine channels only"
+    },
+    {
+      "cell": "DRC!H86",
+      "formula": "=SUMPRODUCT(I51:M51,I78:M78,I82:M82)*3"
+    },
+    {
+      "cell": "DRC!L49",
+      "value": 0
+    },
+    {
+      "cell": "DRC!L50",
+      "value": 0.061308
+    },
+    {
+      "cell": "DRC!L51",
+      "formula": "=SUM(L49:L50)"
+    },
+    {
+      "cell": "DRC!C55",
+      "value": "Effective coverage rate among people who wouldn't use a routine ITN"
+    },
+    {
+      "cell": "DRC!L56",
+      "formula": "=(1-L$46)*L37"
+    },
+    {
+      "cell": "DRC!L46",
+      "formula": "=SUM(L44:L45)"
+    },
+    {
+      "cell": "DRC!L44",
+      "value": 0
+    },
+    {
+      "cell": "DRC!L45",
+      "value": 0.1
+    }
+  ],
+  "expected": "Describe E86 as mortality-weighted coverage without a mass distribution. In C55 and E56:E58 refer to people who would use no net from any non-campaign source.",
+  "proposed_fix": [],
+  "explanation": "The workbook explicitly separates routine provision (44 and 49) from other sources including the private market (45 and 50). For three-year-olds in DRC, routine use is zero but row 56 still excludes 10% and row 86 counts positive coverage. Row 86 uses their combined effective coverage in 51, consistent with the no-distribution comparison in E88 and the explanation in E90. The same wording and references recur on all five tabs.",
+  "impact": {
+    "size": "none",
+    "basis": "Only wording needs to change. DRC!H86 stays 0.1526662942. A diagnostic substitution of routine-only row 49 for row 51 gives 0.1187269661 in recalc, demonstrating the difference between the label and the calculation."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
