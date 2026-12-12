@@ -1,0 +1,45 @@
+{
+  "id": "coverage-f4-wrong-benchmark-row",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0002-r0060",
+  "category": "wrong-reference",
+  "cells": [
+    "Coverage!F4"
+  ],
+  "claim": "Coverage!F4 pulls the result unit from empty Main CEA!F254 even though the results alongside it come from row 239.",
+  "evidence": [
+    {
+      "cell": "Coverage!F4",
+      "formula": "='Main CEA'!F254"
+    },
+    {
+      "cell": "Coverage!I4",
+      "formula": "='Main CEA'!I239"
+    },
+    {
+      "cell": "Main CEA!F239",
+      "value": "xbenchmark"
+    },
+    {
+      "cell": "Inputs!F4",
+      "formula": "='Main CEA'!F239"
+    }
+  ],
+  "expected": "Pull the unit for the benchmark multiples from Main CEA!F239 just as the other summary rows do.",
+  "proposed_fix": [
+    {
+      "cell": "Coverage!F4",
+      "formula": "='Main CEA'!F239"
+    }
+  ],
+  "explanation": "The F column displays the unit. Trace locates the current source on a section heading for counterfactual program outputs. Coverage!H4:AC4 all read row 239, and the same summary on Malaria mortality, Insecticide resistance, Durability, LeverageFunging and Inputs reads F239. There are no downstream readers of Coverage!F4.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc changes the empty display to xbenchmark. Coverage!I4 and AC4 remain 14.52683054 and 13.44414222 and the text has no numerical dependents."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

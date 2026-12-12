@@ -1,0 +1,89 @@
+{
+  "id": "inputs-k34-missing-final-adjustment",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0002-r0060",
+  "category": "stale-value",
+  "cells": [
+    "Inputs!K34"
+  ],
+  "claim": "The national DRC age-skew input is the cited calculation before its final 15% reduction in magnitude, leaving the adjustment at −20.7658% instead of the source's final −17.6509%.",
+  "evidence": [
+    {
+      "cell": "Inputs!K2",
+      "value": "DRC"
+    },
+    {
+      "cell": "Inputs!K34",
+      "value": -0.207657946205704
+    },
+    {
+      "cell": "Main CEA!K62",
+      "formula": "=Inputs!K34"
+    },
+    {
+      "cell": "Main CEA!K66",
+      "formula": "=(K65-K61)*(1+K62)*(1+K63)"
+    },
+    {
+      "cell": "Main CEA!K63",
+      "value": 0
+    },
+    {
+      "cell": "Inputs from CEA!I2",
+      "value": "DRC",
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Inputs from CEA!I32",
+      "formula": "=DRC!H92",
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "DRC!H89",
+      "value": -0.2307310513,
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "DRC!H90",
+      "value": -0.1,
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "DRC!H91",
+      "value": -0.15,
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "DRC!H92",
+      "formula": "=H89*(1+H90)*(1+H91)",
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "DRC!H92",
+      "value": -0.1765092543,
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "DRC!H91",
+      "formula": "=H89*(1+H90)",
+      "source": "1mLHEYGMzt"
+    }
+  ],
+  "expected": "Use the final national DRC result in Inputs from CEA!I32 of the workbook linked by AF34, or document an override if the intention was to omit the last adjustment.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!K34",
+      "value": -0.1765092543
+    }
+  ],
+  "explanation": "The current supporting workbook identifies I32 as its final DRC result. DRC!E91 explains the reduction for overly conservative assumptions about older children's use of routine nets. Recomputing the source with H91 set to zero gives −0.2076579462, matching K34 to ten decimal places. That reproduces the calculation structure of the earlier workbook linked in Key!E78. Main CEA!K62 applies the copied number directly to all three coverage increases, and K63 is a separate timing adjustment of zero. J34 has an explicit local override. K34 has no such note. The other countries also differ from the latest workbook, so a decision to retain older estimates is possible. Only K34 exactly reproduces this identifiable intermediate calculation.",
+  "impact": {
+    "size": "moderate",
+    "basis": "In 1fou-tXq06, recalc gives DRC!H92 and Inputs from CEA!I32 of −0.1765092543, changing to −0.2076579462 if H91 is zeroed. In the 2026 nets model, replacing K34 with −0.1765092543 changes Main CEA!K239 from 16.31792191 to 16.93509732 (+3.78%) and K260 from 3881.70467 to 3740.241493 (−3.64%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

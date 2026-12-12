@@ -1,0 +1,66 @@
+{
+  "id": "main-cea-h8-disconnected-grant-size",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0002-r0060",
+  "category": "hardcoded-value",
+  "cells": [
+    "Main CEA!H8"
+  ],
+  "claim": "The shared grant amount is entered again in Main CEA!H8, so changing Inputs!H8 leaves grantee spending and the number of nets distributed fixed.",
+  "evidence": [
+    {
+      "cell": "Inputs!H8",
+      "value": 1000000
+    },
+    {
+      "cell": "Main CEA!H8",
+      "value": 1000000
+    },
+    {
+      "cell": "Main CEA!G8",
+      "value": "input"
+    },
+    {
+      "cell": "Main CEA!I8",
+      "formula": "=Inputs!I8"
+    },
+    {
+      "cell": "Main CEA!O16",
+      "formula": "=IF(O8=\"-\",$H8/O11,O8/O11)"
+    },
+    {
+      "cell": "Main CEA!O19",
+      "formula": "=O11*O$16"
+    },
+    {
+      "cell": "Main CEA!O34",
+      "formula": "=O19/O29"
+    },
+    {
+      "cell": "LeverageFunging!H8",
+      "formula": "=Inputs!H8"
+    },
+    {
+      "cell": "Main CEA!H8",
+      "formula": "=Inputs!H8",
+      "source": "1VEtie59Tg"
+    }
+  ],
+  "expected": "Link Main CEA!H8 to Inputs!H8 so the common grant amount updates alongside the location-specific inputs.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!H8",
+      "formula": "=Inputs!H8"
+    }
+  ],
+  "explanation": "Inputs!E8 describes a common arbitrary donation and the key defines an input as pulled from Inputs. The unit and location columns on Main CEA row 8 link to that tab. All location amounts are dashes, so row 16 uses the shared H8. LeverageFunging!H8 and the previous model's Main CEA!H8 both use the missing link. The chosen donation is valid. The two copies can diverge when a user changes the size of the grant being modeled.",
+  "impact": {
+    "size": "latent",
+    "basis": "With both copies at $1 million there is no effect. After setting Inputs!H8 to $2 million, recalc shows LeverageFunging!H8 at $2 million but Main CEA!O19 still at $1 million and O34 at 215455.1559 nets. With the link restored, O19 is $2 million and O34 is 430910.3119. O239 and O260 remain 15.23918852 and 4171.376977 in both runs because the ratios are scale invariant."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
