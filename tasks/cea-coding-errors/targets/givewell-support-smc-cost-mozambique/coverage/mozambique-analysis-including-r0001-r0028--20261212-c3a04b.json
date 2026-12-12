@@ -1,0 +1,45 @@
+{
+  "unit": "mozambique-analysis-including-r0001-r0028",
+  "snapshot": "fd5156533379",
+  "completed": true,
+  "checked": "Read rows 1–28 and both notes. Traced every reference and consumer of all 48 formulas in F:H (5–13, 17, 20, 24–28) and both inputs E18:E19. Checked year alignment, sum boundaries, anchors and units against Source Summary 2025-27 and Coverage projection. Compared both Mozambique tabs row by row and checked both inputs with whence.py. Independently reconciled annual and pooled spending, costs per target child, payer shares and cost per cycle. Summary D65 plus D54 gives $19,394,377.06. Projected population × coverage × cycles summed over both years and adjusted by 0.939 and 0.85 gives 8,078,519.388 person-months. Their ratio agrees with recalc.py H24 of 2.400734111 and the six-decimal input in givewell-smc Inputs!P16 (=2.400734*0.9). Checked --leads after the independent pass. No prior findings or handoffs on these rows.",
+  "not_checked": "No rows skipped. Used local snapshots only. Checked the upstream totals and projections needed for these references without re-auditing the underlying annual budget lines or external surveys.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Mozambique analysis (including !F5:H8",
+      "suspicion": "The payer labels differ from the source labels and H8 exceeds the summary total in D65 by $784,000.",
+      "why_dismissed": "Summary row 55 includes research, overheads and the cancellation allowance. Rows 60 and 64 supply third-party and government spending. A54 describes one $700,000 estimate, which becomes $784,000 with the 12% fee. The other tab uses row 52 instead of 55. Zeroing B54:D54 reproduced its annual spending and moved H24 from 2.400734111 to 2.303686624, exactly matching that tab."
+    },
+    {
+      "cells": "Mozambique analysis (including !F9:H13",
+      "suspicion": "Row 9 uses mean targets per cycle and row 12 omits the row lock used in rows 10–11.",
+      "why_dismissed": "Coverage projection D2 describes a target per round. Each season contributes its target once to H9. All three payer rows divide by the same column's row 9, including the relative references in row 12. Row 13 equals spending divided by the target in each column."
+    },
+    {
+      "cells": "Mozambique analysis (including !E18:I20",
+      "suspicion": "The named adherence sheet is absent here and the note on I19 describes dosing. The two coverage discounts could be misplaced or duplicated.",
+      "why_dismissed": "Both 2023 analysis tabs in 1EpzJgI3mJ match E18 and E19 exactly and use the same note placement. Their E18 notes lead to the historical workbook's Calc Adherence adjustment!B42, where 0.938700566 rounds to 0.939. I19 separately states a 15% self-report discount, leaving 0.85. Row 20 applies each factor once to row 17."
+    },
+    {
+      "cells": "Mozambique analysis (including !F24:H28",
+      "suspicion": "Rows 13 and 24–28 have no internal consumers. Equal annual cycle counts could conceal a wrong weight in H28.",
+      "why_dismissed": "These are summary outputs. The model copies H24, which agrees with the adjusted person-month weighted mean of F24 and G24. Payer shares sum to one in each column. Changing Coverage projection C5 to 5 in recalc.py moved H28 from 4 to 4.524560991, matching an independent average weighted by population times coverage."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Source Summary 2025-27!B54:D54",
+      "note": "The two $392,000 allocations and $784,000 total are independently typed. With both allocations set to $420,000, H24 stays 2.400734111 unless D54 sums B54:C54, which gives 2.407666074. A54 describes one aggregate expense. It is unclear whether the annual allocations are intended as editable inputs or a fixed split of that estimate."
+    },
+    {
+      "cells": "Source Summary 2025-27!B60:D60",
+      "note": "D60 is a separate zero feeding both H6 and government costs via D64. Setting C60 to $100,000 leaves H24 at 2.400734111, versus 2.414767507 if D60 sums the years. E60 explicitly assumes no third-party funding and the Chad summaries also enter zeros throughout. Check whether these are fixed scenario assumptions before treating D60 as a missing sum."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
