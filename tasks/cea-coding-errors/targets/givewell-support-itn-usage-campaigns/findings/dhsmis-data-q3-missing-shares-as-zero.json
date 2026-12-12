@@ -1,0 +1,92 @@
+{
+  "id": "dhsmis-data-q3-missing-shares-as-zero",
+  "snapshot": "2be02545a04c",
+  "unit": "dhsmis-data-r0123-r0137",
+  "category": "logic-slip",
+  "cells": [
+    "DHSMIS data!Q3:Q135",
+    "DHSMIS data!Q136:Q137",
+    "DHSMIS data!S13",
+    "DHSMIS data!S136"
+  ],
+  "claim": "DHSMIS data!Q3:Q135 turns 87 pairs of missing ANC and immunization shares into zeros that Q136 and Q137 count as observations.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!Q1",
+      "value": "Summed nets from ANC & immunization visits"
+    },
+    {
+      "cell": "DHSMIS data!B125",
+      "value": "Yes"
+    },
+    {
+      "cell": "DHSMIS data!O125",
+      "value": "-"
+    },
+    {
+      "cell": "DHSMIS data!P125",
+      "value": "-"
+    },
+    {
+      "cell": "DHSMIS data!Q125",
+      "formula": "=IFERROR(SUM(O125:P125),\"-\")",
+      "value": 0
+    },
+    {
+      "cell": "DHSMIS data!R125",
+      "value": "-"
+    },
+    {
+      "cell": "DHSMIS data!S125",
+      "value": "-"
+    },
+    {
+      "cell": "DHSMIS data!Q136",
+      "formula": "=AVERAGE(Q3:Q135)",
+      "value": 2.829323308
+    },
+    {
+      "cell": "DHSMIS data!O137",
+      "value": 4.2
+    },
+    {
+      "cell": "DHSMIS data!P137",
+      "value": 2.828571429
+    },
+    {
+      "cell": "DHSMIS data!Q137",
+      "formula": "=AVERAGE(FILTER(Q3:Q135,$B3:$B135=\"Yes\"))",
+      "value": 2.236363636
+    },
+    {
+      "cell": "DHSMIS data!N13",
+      "value": null
+    },
+    {
+      "cell": "DHSMIS data!Q13",
+      "value": 0
+    },
+    {
+      "cell": "DHSMIS data!S13",
+      "formula": "=IFERROR(Q13/(100-N13),\"-\")",
+      "value": 0
+    }
+  ],
+  "expected": "Return a dash when both shares are missing so AVERAGE skips the survey. Keep numeric observations, including any measured zeros, and retain the current handling of a single reported share.",
+  "proposed_fix": [
+    {
+      "cell": "DHSMIS data!Q3:Q135",
+      "formula": "=IF(COUNT(O3:P3)=0,\"-\",SUM(O3:P3))"
+    }
+  ],
+  "explanation": "SUM ignores text and returns zero for two dashes, so IFERROR never reaches its dash fallback on these rows. The CEA sample makes the inconsistency visible without any assumption about partially reported surveys. The same seven surveys report both O and P, and the other 15 lack all three source percentages. O137 and P137 average the seven observations. The mean of their sums must be 4.2 + 2.828571429 = 7.028571429 percentage points. Q137 instead divides 49.2 by 22, giving less than either component. Across all surveys, N and R have 46 observations, while Q divides by 133. The corrected means of N, Q and R add to 100 in both samples. No note describes imputing zeros. In row 13 the empty N13 also allows the zero in Q13 to pass through to S13.",
+  "impact": {
+    "size": "latent",
+    "basis": "Filling the COUNT guard down Q3:Q135 with recalc.py changes Q136 from 2.829323308 to 8.180434783 and Q137 from 2.236363636 to 7.028571429. S13 changes from 0 to a dash and S136 from 0.3289234549 to 0.3360739648. Q129 stays 1.5. The affected means have no readers and no listed model copies. S6 stays 0.4537037037 and Aggregated estimates rows 18, 36 and 54 are unchanged, so there is no new model input to transfer."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

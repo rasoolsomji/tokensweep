@@ -1,0 +1,62 @@
+{
+  "unit": "dhsmis-data-r0123-r0137",
+  "snapshot": "2be02545a04c",
+  "completed": true,
+  "checked": "Traced all 182 formulas in DHSMIS data rows 123–137 and checked the readers of D123:P135. Independently recomputed Q:AA for each of the 13 survey rows, including missing values, percentage conversions, the T/U ratio and the fixed G versus moving age columns. Rebuilt all 48 means from rows 3–135, compared D137's row list with the 22 Yes flags and counted numeric observations per column. Ran whence.py on D123:P135 and checked all 140 entered numbers against headers, available notes, survey dates, neighbours and repeated quantities. Reproduced the averages and latest surveys in GW summary of DHSMISMICS data rows 18–19 and 74–77 and traced rows 4 and 6. Compared the parallel MICS and AMF calculations and followed the outputs to the nets model, including the suggested U130 and AA131 matches. Recalculated each proposed change separately and tested the age adjustment and alternative Zimbabwe figure in givewell-itn-2026. Checked --leads and overlapping findings before filing. No prior handoffs or duplicates appeared.",
+  "not_checked": "Statcompiler and the Zimbabwe MICS report are absent from the local sources, which cover AMF adjustments. I could not verify the raw survey export or resolve the conflicting MICS quotation. I used the other tabs and the model only for comparisons, tracing and impact checks.",
+  "findings": [
+    "dhsmis-data-d137-wrong-survey-years",
+    "dhsmis-data-q3-missing-shares-as-zero",
+    "dhsmis-data-w3-age-adjustment-denominator",
+    "mics-data-e16-household-size-conflict",
+    "aggregated-estimates-b25-copied-metric-labels"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "DHSMIS data!D123:D128",
+      "suspicion": "Uganda's first listed survey is from 2016, earlier than the next one.",
+      "why_dismissed": "The years match column C, including the midpoint 2018.5 for 2018–19. The summary takes MAX and returns row 124's figures for the latest survey."
+    },
+    {
+      "cells": "DHSMIS data!B129:B132",
+      "suspicion": "Zambia is marked No despite having a column in Aggregated estimates.",
+      "why_dismissed": "The summary also marks Zambia No in C74:C75. A country estimate can be available outside the flagged subset. The later model's coverage does not establish that the earlier workbook's flags were entered incorrectly."
+    },
+    {
+      "cells": "DHSMIS data!O129:S129",
+      "suspicion": "Q129 uses the 1.5 immunization share alone because the ANC field is a dash.",
+      "why_dismissed": "Rows 52 and 54 similarly sum the sole reported source. The snapshot does not establish whether the unreported category was available separately. The Q finding covers cases with neither share reported and leaves partial reports intact."
+    },
+    {
+      "cells": "DHSMIS data!M132:V132",
+      "suspicion": "The Zambia row has a calculated number of sleepers but no people-per-net result.",
+      "why_dismissed": "T uses household size and population use. M132 is unavailable, so U and V cannot be inferred. The summary averages three numeric M and V values across the four surveys."
+    },
+    {
+      "cells": "DHSMIS data!G135:L135",
+      "suspicion": "Zimbabwe's 2005–06 total use of 2.4% is below all five age rates, whose minimum is 2.5%.",
+      "why_dismissed": "This is a discrepancy among exported figures. No second copy of this survey or breakdown of the aggregate is available to identify a miscopied cell or a justified replacement. The Zimbabwe MICS figures cover 2019."
+    },
+    {
+      "cells": "DHSMIS data!U130",
+      "suspicion": "The README associates U130 with Inputs!T24 in the nets model.",
+      "why_dismissed": "1.3 times 63.6% gives 0.8268 used nets per household in Zambia. T24 is a proportion of distributed nets used in Borno, Nigeria (0.8273). The close numerical match does not establish a transfer."
+    },
+    {
+      "cells": "DHSMIS data!AA131",
+      "suspicion": "The README associates AA131 with Inputs!J26 in the nets model.",
+      "why_dismissed": "The 0.1254752852 adjustment concerns Zambians aged 50+ in 2007. J26 is 0.125503 for children under five in Côte d'Ivoire. I excluded this apparent match from the model scenario."
+    },
+    {
+      "cells": "DHSMIS data!E136:AA137",
+      "suspicion": "Many summary means have no readers.",
+      "why_dismissed": "The summary selects survey year, existing ITN use, people per used net and the under-five adjustment from D, M, V and W. The other columns provide descriptive averages. No downstream formula requires the unused series."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The README's value matching can pair nearly equal numbers for unrelated countries and metrics, as with U130 and AA131. Showing both cells' headers and the unrounded values would help distinguish these cases.",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

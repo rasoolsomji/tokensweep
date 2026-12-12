@@ -1,0 +1,89 @@
+{
+  "id": "aggregated-estimates-b25-copied-metric-labels",
+  "snapshot": "2be02545a04c",
+  "unit": "dhsmis-data-r0123-r0137",
+  "category": "label-mismatch",
+  "cells": [
+    "Aggregated estimates!B25",
+    "Aggregated estimates!B43",
+    "Aggregated estimates!B50"
+  ],
+  "claim": "Aggregated estimates!B25 should describe people per used net, and B43 and B50 should describe the under-five usage adjustment, but all three repeat labels from earlier sections.",
+  "evidence": [
+    {
+      "cell": "Aggregated estimates!B7",
+      "value": "Weighted overall net use rate estimate"
+    },
+    {
+      "cell": "Aggregated estimates!B20",
+      "value": "Number of people per net derived from..."
+    },
+    {
+      "cell": "Aggregated estimates!B25",
+      "value": "Weighted overall net use rate estimate"
+    },
+    {
+      "cell": "Aggregated estimates!D25",
+      "formula": "=SUMPRODUCT(D21:D24,C21:C24)",
+      "value": 1.849800568
+    },
+    {
+      "cell": "Aggregated estimates!B36",
+      "value": "Final people per net estimates"
+    },
+    {
+      "cell": "Aggregated estimates!D36",
+      "formula": "=D25*(1+C35)"
+    },
+    {
+      "cell": "Aggregated estimates!B38",
+      "value": "Adjustment for higher ITN use among children under 5 derived from..."
+    },
+    {
+      "cell": "Aggregated estimates!B43",
+      "value": "Weighted overall net use rate estimate"
+    },
+    {
+      "cell": "Aggregated estimates!D43",
+      "formula": "=SUMPRODUCT(D39:D42,C39:C42)",
+      "value": 0.1238130829
+    },
+    {
+      "cell": "Aggregated estimates!B50",
+      "value": "Final people per net estimates"
+    },
+    {
+      "cell": "Aggregated estimates!B54",
+      "value": "Final adjustment for higher ITN use among children under age 5"
+    },
+    {
+      "cell": "Aggregated estimates!D54",
+      "formula": "=D43*(1+C53)"
+    }
+  ],
+  "expected": "Name the weighted people-per-net estimate in B25, the weighted under-five adjustment in B43 and the final under-five adjustments in the B50 section heading.",
+  "proposed_fix": [
+    {
+      "cell": "Aggregated estimates!B25",
+      "value": "Weighted overall estimate of people per used net"
+    },
+    {
+      "cell": "Aggregated estimates!B43",
+      "value": "Weighted overall adjustment for higher ITN use among children under five"
+    },
+    {
+      "cell": "Aggregated estimates!B50",
+      "value": "Final adjustments for higher ITN use among children under five"
+    }
+  ],
+  "explanation": "Following DHSMIS data!V136 and W136 through the summary tab leads to D21 and D39 respectively. The three sections begin 18 rows apart. B7 accurately describes the proportion of nets used. B25 repeats B7 even though D25 averages the people-per-net estimates in D21:D24 and feeds D36. Reading 1.8498 as a usage proportion would imply 185% of nets used. B43 repeats the same label for the relative adjustment in D39:D42, so the 12.38% adjustment could be mistaken for an absolute usage rate. B50 repeats the people-per-net heading from B32, but the block it introduces applies adjustments to D43 and ends at the correctly labelled B54.",
+  "impact": {
+    "size": "none",
+    "basis": "trace.py finds no readers of B25, B43 or B50. Setting all three labels in recalc.py leaves D25 at 1.849800568, D43 at 0.1238130829 and all estimates in D18:L18, D36:L36 and D54:L54 unchanged. No model input changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

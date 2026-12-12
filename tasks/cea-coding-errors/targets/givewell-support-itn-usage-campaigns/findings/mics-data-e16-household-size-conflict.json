@@ -1,0 +1,70 @@
+{
+  "id": "mics-data-e16-household-size-conflict",
+  "snapshot": "2be02545a04c",
+  "unit": "dhsmis-data-r0123-r0137",
+  "category": "transcription-error",
+  "cells": [
+    "MICS data!E16"
+  ],
+  "claim": "MICS data!E16 uses 4 people per household for Zimbabwe in 2019, while its own note quotes an average household size of 8.0 for that survey.",
+  "evidence": [
+    {
+      "cell": "MICS data!E1",
+      "value": "Mean number of household members"
+    },
+    {
+      "cell": "MICS data!A16",
+      "value": "Zimbabwe"
+    },
+    {
+      "cell": "MICS data!C16",
+      "value": "2019 MICS6"
+    },
+    {
+      "cell": "MICS data!E16",
+      "value": 4
+    },
+    {
+      "cell": "MICS data!N16",
+      "formula": "=E16*(G16/100)",
+      "value": 0.492
+    },
+    {
+      "cell": "MICS data!P16",
+      "formula": "=N16/O16",
+      "value": 0.9628180039
+    },
+    {
+      "cell": "MICS data!A8",
+      "value": "Gambia"
+    },
+    {
+      "cell": "MICS data!E8",
+      "value": 8
+    },
+    {
+      "cell": "DHSMIS data!E133",
+      "value": 4.1
+    },
+    {
+      "cell": "DHSMIS data!E134",
+      "value": 4.1
+    },
+    {
+      "cell": "DHSMIS data!E135",
+      "value": 4.5
+    }
+  ],
+  "expected": "The entry and the note should agree with the mean household size in the cited Zimbabwe MICS report. Verify the quotation before changing the number.",
+  "proposed_fix": [],
+  "explanation": "While comparing the Zimbabwe household sizes in DHSMIS data!E133:E135 with the MICS survey, I found that the note on MICS data!E16 gives 8.0 for Zimbabwe, page iii. N16 uses the entered 4 directly as people per household, with no scaling. The Gambia entry at E8 and its note both give 8.0, so a copied quotation is possible. The earlier Zimbabwe surveys are closer to 4, but they cover different years. whence.py skips 4 as a small integer and the local sources contain neither the cited PDF nor a second copy of this survey. The contradiction is clear, but the available evidence cannot establish which side is wrong.",
+  "impact": {
+    "size": "unknown",
+    "basis": "If 4 is correct, updating only the note changes no number. As a sensitivity check, setting E16 to 8 in recalc.py changes MICS data!P16 from 0.9628180039 to 1.925636008 and P17 from 1.573244122 to 1.642016836. Aggregated estimates!E36, F36, H36 and L36 change from 1.737970375, 1.849218375, 1.712895366 and 1.765831032 to 1.745066271, 1.861723569, 1.738368482 and 1.792091375. Applying those figures respectively to givewell-itn-2026 Inputs!I25, K25 and M25, N25:O25 and Q25:AC25, and P25 gives Main CEA!Q239 of 19.77273762 versus 19.48647881 (+1.47%) and Q260 of 2949.196065 versus 2992.520124 (-1.45%). This scenario assumes the country matches for the rounded model inputs."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
