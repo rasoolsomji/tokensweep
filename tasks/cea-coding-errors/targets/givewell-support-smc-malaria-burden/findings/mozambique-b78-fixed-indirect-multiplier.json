@@ -1,0 +1,113 @@
+{
+  "id": "mozambique-b78-fixed-indirect-multiplier",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "mozambique-r0001-r0047",
+  "category": "hardcoded-value",
+  "cells": [
+    "Burkina Faso!B78",
+    "Chad (currently funded areas)!B78",
+    "Chad (expansion areas)!B78",
+    "Côte dIvoire!B78",
+    "DRC!B78",
+    "Mozambique!B78",
+    "Nigeria!B78",
+    "South Sudan!B78",
+    "Uganda!B78"
+  ],
+  "claim": "The cap in B78 on all nine country tabs recovers the direct death share by dividing B76 by a fixed 1.75, which can increase the assumption and exceed the cap if B75 changes.",
+  "evidence": [
+    {
+      "cell": "Mozambique!B74",
+      "formula": "=sumproduct(B29:G29,B42:G42)/sumproduct(B27:G27,B42:G42)"
+    },
+    {
+      "cell": "Mozambique!A75",
+      "value": "Current standard assumption for indirect deaths per direct malaria death"
+    },
+    {
+      "cell": "Mozambique!B75",
+      "value": 0.75
+    },
+    {
+      "cell": "Mozambique!B76",
+      "formula": "=B74*(1+B75)"
+    },
+    {
+      "cell": "Mozambique!B77",
+      "value": 0.8
+    },
+    {
+      "cell": "Mozambique!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)"
+    },
+    {
+      "cell": "DRC!B74",
+      "value": 0.4170775344
+    },
+    {
+      "cell": "DRC!B75",
+      "formula": "=0.75"
+    },
+    {
+      "cell": "DRC!B76",
+      "formula": "=B74*(1+B75)"
+    },
+    {
+      "cell": "DRC!B77",
+      "value": 0.8
+    },
+    {
+      "cell": "DRC!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)"
+    }
+  ],
+  "expected": "When the total exceeds B77, divide the cap by the direct share in B74 and subtract one. Keep B75 otherwise.",
+  "proposed_fix": [
+    {
+      "cell": "Burkina Faso!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    },
+    {
+      "cell": "Chad (currently funded areas)!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    },
+    {
+      "cell": "Chad (expansion areas)!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    },
+    {
+      "cell": "Côte dIvoire!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    },
+    {
+      "cell": "DRC!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    },
+    {
+      "cell": "Mozambique!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    },
+    {
+      "cell": "Nigeria!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    },
+    {
+      "cell": "South Sudan!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    },
+    {
+      "cell": "Uganda!B78",
+      "formula": "=if(B76>B77,B77/B74-1,B75)"
+    }
+  ],
+  "explanation": "Following the Mozambique weights to B74 shows that B74 already holds the direct fraction. B76 includes indirect deaths by multiplying it by 1+B75. Solving B74 × (1+adjusted assumption) = B77 gives B77/B74−1. Dividing B76 by 1.75 to get B74 works only while the current standard assumption is 0.75. Every tab uses the same constant. No note sets an independent 1.75 factor. In the binding branch the resulting total is B77 × 1.75/(1+B75), so a smaller assumption can leave the total above the very cap the calculation is meant to enforce.",
+  "impact": {
+    "size": "latent",
+    "basis": "Every tab is below its cap today. Recalc on DRC leaves B78 at 0.75 with the fix. With only B75 raised to 1, B76 reaches 0.8341550687 and B78 becomes 0.6783450134 as written versus 0.9181085868 corrected (70% versus 80% total). With B75 = 0.60 and B77 = 0.65, B76 is 0.667324055. Recalc gives B78 = 0.7045691543 as written, raising the assumption and yielding 71.09375% total, versus 0.5584632268 corrected for 65%. No B78 transfer is listed in the model input mapping."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

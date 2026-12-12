@@ -1,0 +1,41 @@
+{
+  "finding": "main-cea-i66-reads-mortality-not-incidence",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I traced all 20 columns. H63 compares incidence reductions from rows 61 and 62, and H65 adjusts that share. The share should operate on row 47. As written, row 49 introduces H48 before the split, then H67 imports H48 again for row 68. Row 77 also inherits the ratio while the parallel row 76 uses incidence directly. Inputs E50 explicitly considers values below 100%, so the equality of incidence and mortality effects today cannot justify the extra factor. Fill the proposed correction through AB66. The impact category should be latent.",
+  "impact_check": "Recalc with the corrected range leaves all 20 results in rows 193 and 214 unchanged at H50 = 1. With Inputs H50 = 0.8, published versus corrected I66 is 0.08494964766 versus 0.1061870596, I68 is 0.06795971812 versus 0.08494964766 and I77 is 0.01794586792 versus 0.0224323349. From baseline 13.31086766, I193 reaches 11.49244548 versus 11.62053832. I214 goes from 4892.955942 to 6042.06914 versus 5938.940219.",
+  "evidence": [
+    {
+      "cell": "Main CEA!H48",
+      "formula": "=Inputs!H50"
+    },
+    {
+      "cell": "Main CEA!I49",
+      "formula": "=I47*$H48"
+    },
+    {
+      "cell": "Main CEA!H65",
+      "formula": "=H63*(1+H64)"
+    },
+    {
+      "cell": "Main CEA!I66",
+      "formula": "=I49*$H65"
+    },
+    {
+      "cell": "Main CEA!H67",
+      "formula": "=H48"
+    },
+    {
+      "cell": "Main CEA!I68",
+      "formula": "=I66*$H67"
+    },
+    {
+      "cell": "Main CEA!I77",
+      "formula": "=I66*I56*I75"
+    }
+  ],
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
