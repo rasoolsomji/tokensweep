@@ -1,0 +1,77 @@
+{
+  "id": "amf-monitoring-data-copied-fro-u3-divides-by-increment",
+  "snapshot": "2be02545a04c",
+  "unit": "amf-monitoring-data-copied-fro-r0033-r0062",
+  "category": "logic-slip",
+  "cells": [
+    "AMF monitoring data (copied fro!U3:U66"
+  ],
+  "claim": "The adjusted people per net formulas divide by the 3.20% increase in nets received instead of the full 1.0320 multiplier, turning about two people per net into about 64.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (copied fro!U2",
+      "value": "Adjusted people per AMF net received"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!U3",
+      "formula": "=T3/'AMF PDMs'!C$5"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!G33",
+      "value": 127032
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!H33",
+      "value": 67040
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!T33",
+      "formula": "=G33/H33"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!U33",
+      "formula": "=T33/'AMF PDMs'!C$5"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!U66",
+      "formula": "=T66/'AMF PDMs'!C$5"
+    },
+    {
+      "cell": "AMF PDMs!C5",
+      "formula": "='Self-report adjustment'!G7-1"
+    },
+    {
+      "cell": "AMF PDMs!C5",
+      "value": 0.03202676551
+    },
+    {
+      "cell": "AMF PDMs!C8",
+      "formula": "=C4*(1/(1+$C5))*(1/(1+$C6))*(1/(1+$C7))"
+    },
+    {
+      "cell": "AMF PDMs!C26",
+      "formula": "=AVERAGE('AMF monitoring data (copied fro'!$U$3:U$66)"
+    },
+    {
+      "cell": "Self-report adjustment!G7",
+      "value": 1.032026766
+    }
+  ],
+  "expected": "Use T divided by one plus AMF PDMs C5. Clarify L26's note that the upward adjustment applies to the count of nets received and therefore reduces people per net.",
+  "proposed_fix": [
+    {
+      "cell": "AMF monitoring data (copied fro!U3:U66",
+      "formula": "=T3/(1+'AMF PDMs'!C$5)"
+    }
+  ],
+  "explanation": "Ghana row 33 reports 127032 people and 67040 nets, or 1.895 people per reported net. AMF PDMs B5 says to increase the denominator for under-reported receipts while leaving the number of people alone. Self-report adjustment G3 defines the conversion factor, G7 averages it and AMF PDMs C5 subtracts one. The parallel C8 calculation restores the one. U3:U66 all divide directly by C5, which would even divide by zero if reported receipts were accurate. L26 refers to an upward adjustment of about 3% to people per net. Even that reading cannot explain a factor of 31. The denominator treatment follows B5, G3 and C8. The six survey percentages behind G7 match the cited source to rounding.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc over U3:U66 changes U33 from 59.16516093 to 1.836065496 and AMF PDMs C26 from 63.54931252 to 1.972118358. C26:J26 have no formula readers. C28 stays −0.05666666667 and C13 stays −0.06 because the ratings are entered separately. Aggregated estimates E36, F36 and H36 remain 1.737970375, 1.849218375 and 1.712895366. Re-entering the unchanged rounded transfers in givewell-itn-2026 leaves rows 239 and 260 unchanged, including I239 at 14.52683054 and I260 at 3742.427981. The supporting workbook's comparison is wrong today."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}

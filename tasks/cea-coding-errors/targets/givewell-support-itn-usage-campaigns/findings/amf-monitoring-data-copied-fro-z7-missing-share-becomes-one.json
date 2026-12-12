@@ -1,0 +1,85 @@
+{
+  "id": "amf-monitoring-data-copied-fro-z7-missing-share-becomes-one",
+  "snapshot": "2be02545a04c",
+  "unit": "amf-monitoring-data-copied-fro-r0033-r0062",
+  "category": "logic-slip",
+  "cells": [
+    "AMF monitoring data (copied fro!Z7:Z66"
+  ],
+  "claim": "Z52 counts every Togo net user as an AMF net user because MIN(X52,1) returns 1 for the missing share marked with a dash.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (copied fro!B52",
+      "value": "Togo"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!J52",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!K52",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!W52",
+      "formula": "=IF(J52=\"-\",\"-\",(SUM(J52:K52)))"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!X52",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!N52",
+      "value": 66193
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!Z52",
+      "formula": "=IFERROR(N52*MIN(X52,1),\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!Z52",
+      "value": 66193
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!I52",
+      "value": 30884
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!AB52",
+      "formula": "=IFERROR(Z52/I52,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!X3",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!Z3",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!Z3",
+      "formula": "=IFERROR(N3*X3,\"-\")"
+    },
+    {
+      "cell": "AMF PDMs!H27",
+      "value": 1.689414638
+    }
+  ],
+  "expected": "Return the missing-value marker when the AMF share is unavailable. Keep the ceiling of 1 for numeric shares.",
+  "proposed_fix": [
+    {
+      "cell": "AMF monitoring data (copied fro!Z7:Z66",
+      "formula": "=IF(X7=\"-\",\"-\",IFERROR(N7*MIN(X7,1),\"-\"))"
+    }
+  ],
+  "explanation": "AMF PDMs L27 describes inferring users from users of any net multiplied by the AMF share of hanging nets. It acknowledges incomplete data but gives no rule to assume 100% AMF. Rows 3–6 have missing shares and leave the inferred quantities missing. The capped formula from row 7 onward uses MIN on a cell reference containing text, leaving 1 as the only number. This produces a valid number so IFERROR never fires. Row 52 is the only missing share in that block. The separate comparison on the AMF spreadsheet tab also returns a dash for the corresponding Togo observation in O72.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with the guard changes Z52 from 66193 and AB52 from 2.143278073 to dashes, retaining the cap in Z35 at 119018. AMF PDMs H27 changes from 1.689414638 to 1.538126826 and C27 from 1.948481299 to 1.945179659. C27:J27 have no readers. C13 stays −0.06 and Aggregated estimates E36, F36, H36 stay 1.737970375, 1.849218375, 1.712895366. The model receives no change. Recalc with the original rounded transfers in givewell-itn-2026 leaves Main CEA I239 at 14.52683054 and I260 at 3742.427981."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
