@@ -1,0 +1,77 @@
+{
+  "id": "amf-monitoring-data-amf-spread-o7-complements-amf-share",
+  "snapshot": "2be02545a04c",
+  "unit": "amf-monitoring-data-amf-spread-r0078-r0102",
+  "category": "logic-slip",
+  "cells": [
+    "AMF monitoring data (AMF spread!O7:O9"
+  ],
+  "claim": "O7:O9 compare the non-AMF share in DES to the AMF share in the spreadsheet and should compare the two AMF shares directly.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (AMF spread!O5",
+      "value": "Difference between % of nets hanging that are from AMF in DES data vs. here"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!N7",
+      "formula": "=H7/D7"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!O7",
+      "formula": "=IFERROR(((1-'AMF monitoring data (copied fro'!X3)-N7)/N7,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!O9",
+      "formula": "=IFERROR(((1-'AMF monitoring data (copied fro'!X5)-N9)/N9,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!O10",
+      "formula": "=IFERROR((('AMF monitoring data (copied fro'!X7)-N10)/N10,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!I2",
+      "value": "AMF nets hung"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!W2",
+      "value": "Total nets hung"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!X2",
+      "value": "Proportion of hung nets that are AMF nets"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!X3",
+      "formula": "=IFERROR(I3/W3,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!I3",
+      "value": 20084
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!J3",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!K3",
+      "value": "-"
+    }
+  ],
+  "expected": "Use (X minus N) divided by N, retaining the IFERROR fallback for absent data.",
+  "proposed_fix": [
+    {
+      "cell": "AMF monitoring data (AMF spread!O7:O9",
+      "formula": "=IFERROR(('AMF monitoring data (copied fro'!X3-N7)/N7,\"-\")"
+    }
+  ],
+  "explanation": "While checking the O98 average I found that only rows 7–9 complement X. The DES tab computes X from AMF nets divided by total hung nets even on these rows. Column N computes the same share in the AMF spreadsheet. A difference of zero should mean identical shares, which the current formulas would report only for complementary shares. Missing counts in DES currently hide the discrepancy. The notes about swapped hanging categories on other rows do not change the meaning of AMF ownership.",
+  "impact": {
+    "size": "latent",
+    "basis": "Today O7:O9 display dashes. Supplying 20000 correctly hung and 100 incorrectly hung nets at J3:K3 of the DES tab in recalc gives X3 = 0.9992039801. O7 then reports -0.9991985531 with the current formula and 0.006016279142 with the fix. O98 goes from 0.01394250363 to -0.002139100445 versus 0.01381669054 with the fix, leaving its range as published. AMF PDMs!C12 stays 2.060057122 and Aggregated estimates!F36 stays 1.849218375 in both runs. No model cell takes O7 or O98."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
