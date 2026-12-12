@@ -1,0 +1,55 @@
+{
+  "id": "aggregated-estimates-k13-weights-missing-mics",
+  "snapshot": "2be02545a04c",
+  "unit": "aggregated-estimates-r0050-r0054",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Aggregated estimates!K13:L13",
+    "Aggregated estimates!K31:L31",
+    "Aggregated estimates!K49:L49"
+  ],
+  "claim": "In rows 13, 31 and 49, Uganda and Zambia retain the weight of missing MICS observations in their averages and should exclude that weight as Guinea does.",
+  "evidence": [
+    {"cell": "Aggregated estimates!G2", "value": "Guinea"},
+    {"cell": "Aggregated estimates!K2", "value": "Uganda"},
+    {"cell": "Aggregated estimates!L2", "value": "Zambia"},
+    {"cell": "Aggregated estimates!C11", "value": 0.4},
+    {"cell": "Aggregated estimates!K11", "value": "-"},
+    {"cell": "Aggregated estimates!L11", "value": "-"},
+    {"cell": "Aggregated estimates!G13", "formula": "=SUMPRODUCT({G9,G10,G12},{$C9,$C10,$C12})/SUM($C9,$C10,$C12)"},
+    {"cell": "Aggregated estimates!L13", "formula": "=(SUMPRODUCT({L9,L10,L11,L12},{$C9,$C10,$C11,$C12})/SUM($C9,$C10,$C11,$C12))"},
+    {"cell": "Aggregated estimates!K27", "value": -0.08856182392},
+    {"cell": "Aggregated estimates!K28", "value": -0.1323199003},
+    {"cell": "Aggregated estimates!C29", "value": 0.4},
+    {"cell": "Aggregated estimates!G29", "value": "-"},
+    {"cell": "Aggregated estimates!K29", "value": "-"},
+    {"cell": "Aggregated estimates!L29", "value": "-"},
+    {"cell": "Aggregated estimates!K30", "value": -0.08851533927},
+    {"cell": "Aggregated estimates!G31", "formula": "=SUMPRODUCT({G27,G28,G30},{$C27,$C28,$C30})/SUM($C27,$C28,$C30)"},
+    {"cell": "Aggregated estimates!K31", "formula": "=(SUMPRODUCT({K27,K28,K29,K30},{$C27,$C28,$C29,$C30})/SUM($C27,$C28,$C29,$C30))", "value": -0.06625522033},
+    {"cell": "Aggregated estimates!C47", "value": 0.5},
+    {"cell": "Aggregated estimates!K47", "value": "-"},
+    {"cell": "Aggregated estimates!L47", "value": "-"},
+    {"cell": "Aggregated estimates!G49", "formula": "=SUMPRODUCT({G45,G46,G48},{$C45,$C46,$C48})/SUM($C45,$C46,$C48)"},
+    {"cell": "Aggregated estimates!K49", "formula": "=(SUMPRODUCT({K45,K46,K47,K48},{$C45,$C46,$C47,$C48})/SUM($C45,$C46,$C47,$C48))"},
+    {"cell": "Aggregated estimates!L49", "formula": "=(SUMPRODUCT({L45,L46,L47,L48},{$C45,$C46,$C47,$C48})/SUM($C45,$C46,$C47,$C48))"},
+    {"cell": "Aggregated estimates!C51", "value": 0},
+    {"cell": "Aggregated estimates!K52", "formula": "=IFERROR(K49*$C51,\"-\")"}
+  ],
+  "expected": "Use the same three sources as column G in both the numerator and denominator. Their weights sum to 0.6 in rows 13 and 31 and 0.5 in row 49.",
+  "proposed_fix": [
+    {"cell": "Aggregated estimates!K13:L13", "formula": "=SUMPRODUCT({K9,K10,K12},{$C9,$C10,$C12})/SUM($C9,$C10,$C12)"},
+    {"cell": "Aggregated estimates!K31:L31", "formula": "=SUMPRODUCT({K27,K28,K30},{$C27,$C28,$C30})/SUM($C27,$C28,$C30)"},
+    {"cell": "Aggregated estimates!K49:L49", "formula": "=SUMPRODUCT({K45,K46,K48},{$C45,$C46,$C48})/SUM($C45,$C46,$C48)"}
+  ],
+  "explanation": "Guinea, Uganda and Zambia all have both DHS/MIS estimates and AMF monitoring data. None appears in the MICS country list in GW summary of DHSMISMICS data!K6:K19. In all three blocks, G omits the missing survey, as H also does for its missing sources. K and L instead include the dash in SUMPRODUCT, which contributes zero, while SUM still includes the full MICS weight. This pulls each result toward zero. For instance, Uganda's K31 is -6.63% even though all three available adjustments lie between -13.23% and -8.85%. The workbook sets the weight on country differences separately in C15, C33 and C51. No note describes a further reduction for Uganda and Zambia alone.",
+  "impact": {
+    "size": "small",
+    "basis": "With all three ranges corrected, recalc.py gives K49 -0.3276736159 -> -0.6553472317 and L49 -0.105670997 -> -0.211341994. C51 is zero, so K54 and L54 stay at 0.1238130829. Uganda's K18 changes from 0.7186901732 to 0.7255880626 and K36 from 1.68120983 to 1.642808028. Uganda has no column in givewell-itn-2026. Zambia's L18 changes from 0.6986257198 to 0.6921473068 and L36 from 1.765831032 to 1.783843364. Model Inputs!P24:P25 cite this workbook and match the original displayed values of 70% and 1.77, so I assume these were the source. Using the corrected values at the same precision (0.69 and 1.78), recalc.py gives Main CEA!P239 8.24394875 -> 8.208747473 (-0.427%) and P260 9623.960642 -> 9665.230727 (+0.429%). Using 0.6921473068 and 1.783843364 instead gives P239 8.240411118 and P260 9628.092235, changes of -0.0429% and +0.0429% from the stored model."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
