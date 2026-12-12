@@ -8,7 +8,7 @@ Cost-effectiveness models.
 
 | Target | Workbook | Priority | Units audited | Findings |
 |---|---|---|---|---|
-| [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 0 of 20 | 0 |
+| [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 2 of 20 | 11 |
 | [`givewell-smc`](givewell-smc/README.md) | GiveWell, seasonal malaria chemoprevention (SMC) CEA | 1 | 12 of 12 | 14 |
 
 ## Supporting workbooks
@@ -17,27 +17,27 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 
 | Target | Workbook | Used by | Priority | Units audited | Findings |
 |---|---|---|---|---|---|
-| [`givewell-support-drc-malaria-burden`](givewell-support-drc-malaria-burden/README.md) | GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions, December 2024 | `givewell-itn-2026` | 1 | 0 of 9 | 0 |
-| [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 0 of 8 | 0 |
-| [`givewell-support-itn-age-skew-2026`](givewell-support-itn-age-skew-2026/README.md) | GiveWell, Analysis of age skew in routine ITN coverage, 2026 (public) | `givewell-itn-2026` | 1 | 0 of 11 | 0 |
+| [`givewell-support-drc-malaria-burden`](givewell-support-drc-malaria-burden/README.md) | GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions, December 2024 | `givewell-itn-2026` | 1 | 1 of 9 | 4 |
+| [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 2 of 8 | 0 |
+| [`givewell-support-itn-age-skew-2026`](givewell-support-itn-age-skew-2026/README.md) | GiveWell, Analysis of age skew in routine ITN coverage, 2026 (public) | `givewell-itn-2026` | 1 | 3 of 11 | 2 |
 | [`givewell-support-itn-routine-coverage`](givewell-support-itn-routine-coverage/README.md) | GW's analysis of routine ITN coverage, December 2024 | `givewell-itn-2026` | 1 | 0 of 1 | 0 |
-| [`givewell-support-itn-usage-campaigns`](givewell-support-itn-usage-campaigns/README.md) | GW's analysis of ITN usage following mass campaigns, December 2024 | `givewell-itn-2026` | 1 | 0 of 23 | 0 |
+| [`givewell-support-itn-usage-campaigns`](givewell-support-itn-usage-campaigns/README.md) | GW's analysis of ITN usage following mass campaigns, December 2024 | `givewell-itn-2026` | 1 | 4 of 23 | 13 |
 | [`givewell-support-malaria-income-effect`](givewell-support-malaria-income-effect/README.md) | Malaria income effect size, April 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 0 of 6 | 0 |
 | [`givewell-support-moral-weights`](givewell-support-moral-weights/README.md) | GW's moral weights and discount rate (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 0 of 2 | 0 |
 | [`givewell-support-nigeria-other-net-coverage`](givewell-support-nigeria-other-net-coverage/README.md) | GW's analysis of non-campaign, non-routine ITN coverage in Nigerian states | `givewell-itn-2026` | 1 | 0 of 1 | 0 |
 | [`givewell-support-nigeria-states-mortality-2026`](givewell-support-nigeria-states-mortality-2026/README.md) | [Nigeria orphan states] GW's subnational counterfactual mortality calculations [public] | `givewell-itn-2026` | 1 | 0 of 5 | 0 |
-| [`givewell-support-smc-cost-2023`](givewell-support-smc-cost-2023/README.md) | GiveWell's analysis of Malaria Consortium's 2023 cost per SMC cycle administered (public) | `givewell-smc` | 1 | 0 of 7 | 0 |
+| [`givewell-support-smc-cost-2023`](givewell-support-smc-cost-2023/README.md) | GiveWell's analysis of Malaria Consortium's 2023 cost per SMC cycle administered (public) | `givewell-smc` | 1 | 1 of 7 | 0 |
 | [`givewell-support-smc-cost-chad-2025`](givewell-support-smc-cost-chad-2025/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Chad in 2025-2026, 2024 (public) | `givewell-smc` | 1 | 0 of 8 | 0 |
-| [`givewell-support-smc-cost-chad-2026`](givewell-support-smc-cost-chad-2026/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Chad in 2026-2027 (public) | `givewell-smc` | 1 | 0 of 8 | 0 |
-| [`givewell-support-smc-cost-cote-divoire`](givewell-support-smc-cost-cote-divoire/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Côte d'Ivoire in 2025-2027, 2024 (public) | `givewell-smc` | 1 | 0 of 6 | 0 |
-| [`givewell-support-smc-cost-mozambique`](givewell-support-smc-cost-mozambique/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Mozambique in 2025/26-2026/27 (January 2025) (public) | `givewell-smc` | 1 | 0 of 8 | 0 |
-| [`givewell-support-smc-cost-south-sudan`](givewell-support-smc-cost-south-sudan/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in South Sudan in 2023-2025 (public) | `givewell-smc` | 1 | 0 of 5 | 0 |
-| [`givewell-support-smc-cost-uganda`](givewell-support-smc-cost-uganda/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Uganda in 2025-2026 (April 2025) (public) | `givewell-smc` | 1 | 0 of 9 | 0 |
-| [`givewell-support-smc-malaria-burden`](givewell-support-smc-malaria-burden/README.md) | GiveWell's analysis of malaria burden in SMC-eligible countries (June 2025) (public) | `givewell-smc` | 1 | 0 of 18 | 0 |
+| [`givewell-support-smc-cost-chad-2026`](givewell-support-smc-cost-chad-2026/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Chad in 2026-2027 (public) | `givewell-smc` | 1 | 1 of 8 | 3 |
+| [`givewell-support-smc-cost-cote-divoire`](givewell-support-smc-cost-cote-divoire/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Côte d'Ivoire in 2025-2027, 2024 (public) | `givewell-smc` | 1 | 2 of 6 | 2 |
+| [`givewell-support-smc-cost-mozambique`](givewell-support-smc-cost-mozambique/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Mozambique in 2025/26-2026/27 (January 2025) (public) | `givewell-smc` | 1 | 3 of 8 | 0 |
+| [`givewell-support-smc-cost-south-sudan`](givewell-support-smc-cost-south-sudan/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in South Sudan in 2023-2025 (public) | `givewell-smc` | 1 | 3 of 5 | 3 |
+| [`givewell-support-smc-cost-uganda`](givewell-support-smc-cost-uganda/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Uganda in 2025-2026 (April 2025) (public) | `givewell-smc` | 1 | 2 of 9 | 4 |
+| [`givewell-support-smc-malaria-burden`](givewell-support-smc-malaria-burden/README.md) | GiveWell's analysis of malaria burden in SMC-eligible countries (June 2025) (public) | `givewell-smc` | 1 | 5 of 18 | 17 |
 | [`givewell-support-smc-vaccine-adjustment`](givewell-support-smc-vaccine-adjustment/README.md) | GiveWell, Malaria mortality adjustments due to vaccine rollout (public) | `givewell-smc` | 1 | 0 of 3 | 0 |
-| [`givewell-support-subnational-burden-2024`](givewell-support-subnational-burden-2024/README.md) | GiveWell, subnational analysis of malaria burden, Nov 2024 (public) | `givewell-itn-2026` | 1 | 0 of 7 | 0 |
+| [`givewell-support-subnational-burden-2024`](givewell-support-subnational-burden-2024/README.md) | GiveWell, subnational analysis of malaria burden, Nov 2024 (public) | `givewell-itn-2026` | 1 | 2 of 7 | 0 |
 | [`givewell-support-subnational-mortality-2024`](givewell-support-subnational-mortality-2024/README.md) | GW's subnational counterfactual mortality calculations, December 2024 (public) | `givewell-itn-2026` | 1 | 0 of 2 | 0 |
-| [`givewell-support-supplemental-adjustments`](givewell-support-supplemental-adjustments/README.md) | Supplemental intervention-level adjustments (public) | `givewell-itn-2026` | 1 | 0 of 6 | 0 |
+| [`givewell-support-supplemental-adjustments`](givewell-support-supplemental-adjustments/README.md) | Supplemental intervention-level adjustments (public) | `givewell-itn-2026` | 1 | 3 of 6 | 1 |
 | [`givewell-support-amf-mortality-2022`](givewell-support-amf-mortality-2022/README.md) | Copy of AMF mortality calculations supplemental spreadsheet [April 2022] | `givewell-smc`, `givewell-itn-2026` | 2 | 0 of 4 | 0 |
 | [`givewell-support-household-multiplier`](givewell-support-household-multiplier/README.md) | Estimating multiplier for benefits experienced by other household members (public) | `givewell-smc`, `givewell-itn-2026` | 2 | 0 of 1 | 0 |
 | [`givewell-support-net-usage-gbd-2021`](givewell-support-net-usage-gbd-2021/README.md) | GBD 2021 - Net usage estimates | `givewell-itn-2026` | 2 | 0 of 3 | 0 |
