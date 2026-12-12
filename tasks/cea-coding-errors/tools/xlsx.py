@@ -20,6 +20,7 @@ BUILTIN_FORMATS = {
 TOKEN = re.compile(r'''
     (?P<str>"(?:[^"]|"")*")
   | (?P<sheet>'(?:[^']|'')*'!|[A-Za-z_][\w.]*!)
+  | (?P<open>\$?[A-Za-z]{1,3}\$?[0-9]+:\$?[A-Za-z]{1,3}(?![\w(.$]))
   | (?P<cell>\$?[A-Za-z]{1,3}\$?[0-9]+(?![\w(.]))
   | (?P<cols>\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}(?![\w(.]))
   | (?P<name>[A-Za-z_][\w.]*)
@@ -53,13 +54,21 @@ def split_ref(ref):
 def tokens(formula):
     for m in TOKEN.finditer(formula):
         kind, text = m.lastgroup, m.group()
-        yield kind, text.upper() if kind in ('cell', 'cols') else text
+        yield kind, text.upper() if kind in ('cell', 'cols', 'open') else text
+
+
+def split_open(kind, text):
+    """An open-ended range such as B$4:B is handled as its first cell plus a column."""
+    if kind != 'open':
+        return [(kind, text)]
+    first, col = text.split(':')
+    return [('cell', first), ('other', ':'), ('cols', col)]
 
 
 def shift_formula(formula, dcol, drow):
     """Translate a formula as a spreadsheet does when it is copied by (dcol, drow)."""
     out = []
-    for kind, text in tokens(formula):
+    for kind, text in (piece for token in tokens(formula) for piece in split_open(*token)):
         if kind == 'cell':
             cabs, col, rabs, row = CELL.match(text).groups()
             if not cabs:
@@ -82,7 +91,7 @@ def shift_formula(formula, dcol, drow):
 def to_r1c1(formula, col, row):
     """Position-independent form: two cells hold 'the same' formula iff this matches."""
     out = []
-    for kind, text in tokens(formula):
+    for kind, text in (piece for token in tokens(formula) for piece in split_open(*token)):
         if kind == 'cell':
             cabs, c, rabs, r = CELL.match(text).groups()
             cn, rn = col_to_num(c), int(r)
@@ -105,10 +114,10 @@ def to_r1c1(formula, col, row):
 DUMMY = 'IFERROR(__xludf.DUMMYFUNCTION('
 
 
-def google_formula(formula):
-    """Recover the original formula from the wrapper that an export puts around
-    Google-only functions: IFERROR(__xludf.DUMMYFUNCTION("<text>"), <stored result>).
-    The export breaks <text> into pieces joined by &. Returns None if not wrapped."""
+def unwrap(formula):
+    """(original formula, what follows it in the wrapper), or None if not wrapped. An export puts
+    Google-only functions in IFERROR(__xludf.DUMMYFUNCTION("<text>"), <stored result>) and
+    breaks <text> into pieces joined by &."""
     if not formula or not formula.startswith(DUMMY):
         return None
     i, parts = len(DUMMY), []
@@ -131,7 +140,13 @@ def google_formula(formula):
             i += 1
             continue
         break
-    return ''.join(parts)
+    return ''.join(parts), formula[i:]
+
+
+def google_formula(formula):
+    """The original Google formula if this one is an export's wrapper around it, else None."""
+    found = unwrap(formula)
+    return found[0] if found else None
 
 
 def logical(formula):
@@ -174,6 +189,16 @@ def _rels(z, part):
     root = ET.fromstring(z.read(path))
     return {r.get('Id'): (r.get('Type').rsplit('/', 1)[-1], r.get('Target'), r.get('TargetMode'))
             for r in root.findall(PR + 'Relationship')}
+
+
+def reopen(formula, rows):
+    """Undo what Google's export does to an open-ended range. B$4:B is written with the row count
+    of the tab that holds the formula as its last row, whichever tab the range points at."""
+    wrapped = unwrap(formula)
+    if wrapped:
+        inner = reopen(wrapped[0], rows)
+        return formula if inner == wrapped[0] else DUMMY + '"' + inner.replace('"', '""') + '"' + wrapped[1]
+    return re.sub(r'(\$?\b[A-Z]{1,3}\$?[0-9]+:\$?[A-Z]{1,3})' + str(rows) + r'(?![\w(.])', r'\1', formula)
 
 
 def load(path):
@@ -241,6 +266,10 @@ def load(path):
             fmt = xf_fmt[int(c.get('s') or 0)] if xf_fmt else None
             cells[ref] = {'v': value, 't': kind, 'f': formula,
                           'fmt': None if fmt == 'General' else fmt, 'link': None}
+        rows = max((int(r.get('r')) for r in root.iter(M + 'row')), default=0)
+        for cell in cells.values():
+            if cell['f'] and rows > 100:
+                cell['f'] = reopen(cell['f'], rows)
         for h in root.iter(M + 'hyperlink'):
             rid = h.get(R + 'id')
             if rid in rels and h.get('ref') in cells:

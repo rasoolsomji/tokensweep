@@ -32,13 +32,16 @@ def main():
            'These are places a script found something irregular. Most are deliberate. '
            'Each needs a look before it is called an error.', '']
 
-    data_tabs = {tab for tab, cells in tabs.items() if not any(c['f'] is not None for c in cells.values())}
-    read = set()
+    data_tabs = {tab for tab, cells in tabs.items() if workbook.is_data(cells)}
+    read, expanded = set(), set()
     for tab, cells in tabs.items():
         for ref, cell in cells.items():
             if cell['f'] is None:
                 continue
             for t, c1, r1, c2, r2 in workbook.references(cell['f'], tab):
+                if (t, c1, r1, c2, r2) in expanded:
+                    continue
+                expanded.add((t, c1, r1, c2, r2))
                 if t in data_tabs:
                     last = max((xlsx.split_ref(x)[1] for x in tabs[t]), default=1)
                     for r in range(r1 or 1, (r2 or last) + 1):

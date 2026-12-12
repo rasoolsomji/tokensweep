@@ -3,7 +3,8 @@ cells whose value rounds to it.
 
     python3 whence.py <target-dir> 'Inputs!Q30:Y30' ['Inputs!Z39' ...]
 
-For each entered number in the given cells, lists source cells (and cells in the
+For each entered number in the given cells (including one typed inside a formula, as
+in =2.80633*0.9), lists source cells (and cells in the
 target's own data tabs) that equal it once rounded to the precision it was typed
 at. A typed value that matches the workbook its row cites was copied, not mistyped.
 Small whole numbers match too many cells to be informative and are skipped.
@@ -40,12 +41,12 @@ def main():
         for r in range(r1, r2 + 1):
             for c in range(c1, c2 + 1):
                 cell = tabs[tab].get(f'{xlsx.num_to_col(c)}{r}')
-                if cell and cell['f'] is None and cell['t'] == 'n':
-                    wanted.append((tab, f'{xlsx.num_to_col(c)}{r}', cell['v']))
+                for value in workbook.typed_numbers(cell) if cell else []:
+                    wanted.append((tab, f'{xlsx.num_to_col(c)}{r}', value))
     if not wanted:
         sys.exit('no entered numbers in the cells given')
 
-    pools = [('(this workbook)', {t: c for t, c in tabs.items() if not any(x['f'] is not None for x in c.values())})]
+    pools = [('(this workbook)', {t: c for t, c in tabs.items() if workbook.is_data(c)})]
     for meta_path in sorted(glob.glob(os.path.join(target, 'sources', '*', 'snapshot', 'meta.json'))):
         folder = os.path.dirname(os.path.dirname(meta_path))
         pools.append((os.path.basename(folder), workbook.load(folder)[1]))

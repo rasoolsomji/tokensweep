@@ -40,12 +40,14 @@ TOK = re.compile(r'''
     \s+
   | (?P<str>"(?:[^"]|"")*")
   | (?P<sheet>'(?:[^']|'')*'!|[A-Za-z_][\w.]*!)
+  | (?P<err>\#(?:REF!|N/A|VALUE!|DIV/0!|NUM!|NAME\?))
+  | (?P<open>\$?[A-Za-z]{1,3}\$?[0-9]+:\$?[A-Za-z]{1,3}(?![\w(.$]))
   | (?P<cell>\$?[A-Za-z]{1,3}\$?[0-9]+(?![\w(.]))
   | (?P<cols>\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}(?![\w(.]))
   | (?P<rows>\$?[0-9]+:\$?[0-9]+(?![\w(.]))
   | (?P<name>[A-Za-z_][\w.]*)
   | (?P<num>[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?|\.[0-9]+(?:[eE][+-]?[0-9]+)?)
-  | (?P<op><=|>=|<>|[-+*/^&=<>%(),:;])
+  | (?P<op><=|>=|<>|[-+*/^&=<>%(),:;{}])
 ''', re.X)
 
 
@@ -81,10 +83,13 @@ def num(v):
 
 
 class Model:
-    def __init__(self, tabs):
+    def __init__(self, tabs, omitted=()):
         self.tabs = tabs
+        self.omitted = set(omitted)
         self.overrides = {}
         self.memo = {}
+        self.ranges = {}
+        self.data_tabs = {t for t, cells in tabs.items() if workbook.is_data(cells)}
         self.unsupported = {}
         self.parsed = {}
         self.max_row = {t: max((xlsx.split_ref(r)[1] for r in c), default=1) for t, c in tabs.items()}
@@ -93,6 +98,8 @@ class Model:
     def set(self, tab, ref, content):
         self.overrides[(tab, ref)] = content
         self.memo.clear()
+        self.ranges.clear()
+        self.data_tabs.discard(tab)
 
     def value(self, tab, ref):
         key = (tab, ref)
@@ -141,10 +148,19 @@ class Model:
     def operand(self, v):
         """A multi-cell range or an array stays a list; anything else becomes one value."""
         if isinstance(v, Range) and not (v.c1 == v.c2 and v.r1 == v.r2):
-            return list(self.cells_or_errors(v))
+            return self.listed(v)
         if isinstance(v, list):
             return v
         return self.scalar(v)
+
+    def listed(self, rng):
+        """The cells of a range. Ranges in tabs of pasted data are kept, because formulas look them up over and over."""
+        if rng.tab not in self.data_tabs:
+            return list(self.cells_or_errors(rng))
+        key = (rng.tab, rng.c1, rng.r1, rng.c2, rng.r2)
+        if key not in self.ranges:
+            self.ranges[key] = list(self.cells_or_errors(rng))
+        return self.ranges[key]
 
     def cells_or_errors(self, rng):
         for r in range(rng.r1, rng.r2 + 1):
@@ -168,13 +184,19 @@ class Model:
         kind = node[0]
         if kind == 'lit':
             return node[1]
+        if kind == 'err':
+            raise XlError(node[1])
         if kind == 'ref':
             _, sheet, c1, r1, c2, r2 = node
             sheet = sheet or tab
+            if sheet in self.omitted:
+                raise Unsupported('reads a tab left out of this snapshot')
             if sheet not in self.tabs:
                 raise XlError('#REF!')
             if r1 is None:
                 r1, r2 = 1, self.max_row[sheet]
+            elif r2 is None:
+                r2 = max(r1, self.max_row[sheet])
             if c1 is None:
                 c1, c2 = 1, self.max_col[sheet]
             return Range(sheet, c1, r1, c2, r2)
@@ -204,6 +226,13 @@ class Model:
                         out.append(e)
                 return out
             return self.apply(op, a, b)
+        if kind == 'array':
+            items = [self.operand(self.run(item, tab)) for item in node[1]]
+            if len(items) == 1:
+                return items[0] if isinstance(items[0], list) else items
+            if any(isinstance(item, list) for item in items):
+                raise Unsupported('array built from several ranges')
+            return items
         if kind == 'call':
             name = node[1].upper()
             if name not in FUNCTIONS:
@@ -332,10 +361,19 @@ class Parser:
             return ('lit', float(t))
         if kind == 'str':
             return ('lit', t[1:-1].replace('""', '"'))
+        if kind == 'err':
+            return ('err', t)
         if kind == 'op' and t == '(':
             node = self.comparison()
             self.take(')')
             return node
+        if kind == 'op' and t == '{':
+            items = [self.comparison()]
+            while self.peek()[1] in (',', ';'):
+                self.take()
+                items.append(self.comparison())
+            self.take('}')
+            return ('array', items)
         sheet = None
         if kind == 'sheet':
             sheet = t[:-1]
@@ -349,6 +387,10 @@ class Parser:
                 self.take()
                 c2, r2 = xlsx.split_ref(self.take()[1].replace('$', '').upper())
             return ('ref', sheet, c1, r1, c2, r2)
+        if kind == 'open':
+            a, b = t.replace('$', '').upper().split(':')
+            c1, r1 = xlsx.split_ref(a)
+            return ('ref', sheet, c1, r1, xlsx.col_to_num(b), None)
         if kind == 'cols':
             a, b = t.replace('$', '').upper().split(':')
             return ('ref', sheet, xlsx.col_to_num(a), None, xlsx.col_to_num(b), None)
@@ -500,6 +542,13 @@ def fn_ifna(model, tab, args):
 
 def fn_index(model, tab, args):
     rng = model.run(args[0], tab)
+    if isinstance(rng, list) and len(args) == 2:
+        at = int(num(one(model, tab, args, 1)))
+        if not 1 <= at <= len(rng):
+            raise XlError('#REF!')
+        if isinstance(rng[at - 1], XlError):
+            raise rng[at - 1]
+        return rng[at - 1]
     if not isinstance(rng, Range):
         raise Unsupported('INDEX over a non-range')
     row = int(num(model.scalar(model.run(args[1], tab)))) if len(args) > 1 and args[1] != ('lit', None) else 0
@@ -536,6 +585,245 @@ def fn_pv(model, tab, args):
     return -(fv + pmt * (1 + rate * due) * (growth - 1) / rate) / growth
 
 
+def one(model, tab, args, i, default=None):
+    """Argument i as a single value."""
+    return model.scalar(model.run(args[i], tab)) if len(args) > i and args[i] != ('lit', None) else default
+
+
+def many(model, tab, node):
+    """An argument as a list of values, errors left in place."""
+    v = model.run(node, tab)
+    if isinstance(v, Range):
+        return list(model.cells_or_errors(v))
+    return v if isinstance(v, list) else [v]
+
+
+def criterion(want):
+    """The test a SUMIF or COUNTIF criterion stands for."""
+    op, goal = '=', want
+    if isinstance(want, str):
+        m = re.match(r'(<=|>=|<>|=|<|>)(.*)', want, re.S)
+        if m:
+            op, goal = m.groups()
+        try:
+            goal = float(goal)
+        except ValueError:
+            pass
+    if isinstance(goal, str) and re.search(r'[*?~]', goal):
+        raise Unsupported('wildcard in a criterion')
+
+    def test(v):
+        if isinstance(v, XlError):
+            return False
+        if isinstance(goal, float) and not isinstance(goal, bool):
+            if isinstance(v, str) and op == '=':
+                try:
+                    return float(v) == goal
+                except ValueError:
+                    return False
+            if v is None or isinstance(v, (str, bool)):
+                return op == '<>'
+        elif v is None:
+            return (op == '=' and goal == '') or (op == '<>' and goal != '')
+        return compare(op, v, goal)
+    return test
+
+
+def matching(model, tab, pairs):
+    """Positions that satisfy every (range, criterion) pair."""
+    keep = None
+    for rng, crit in pairs:
+        test = criterion(model.scalar(model.run(crit, tab)))
+        flags = [test(v) for v in many(model, tab, rng)]
+        if keep is not None and len(keep) != len(flags):
+            raise XlError('#VALUE!')
+        keep = flags if keep is None else [a and b for a, b in zip(keep, flags)]
+    return keep
+
+
+def total(values, keep):
+    out = []
+    for v, k in zip(values, keep):
+        if k:
+            if isinstance(v, XlError):
+                raise v
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                out.append(float(v))
+    return out
+
+
+def fn_conditional(average, several):
+    def run(model, tab, args):
+        if several:
+            keep = matching(model, tab, list(zip(args[1::2], args[2::2])))
+            values = many(model, tab, args[0])
+        else:
+            keep = matching(model, tab, [(args[0], args[1])])
+            values = many(model, tab, args[2] if len(args) > 2 else args[0])
+        if len(values) != len(keep):
+            raise Unsupported('sum range of a different size from its criteria range')
+        picked = total(values, keep)
+        if average:
+            if not picked:
+                raise XlError('#DIV/0!')
+            return sum(picked) / len(picked)
+        return sum(picked)
+    return run
+
+
+def fn_average_weighted(model, tab, args):
+    top = bottom = 0.0
+    for a, b in zip(args[::2], args[1::2]):
+        values, weights = many(model, tab, a), many(model, tab, b)
+        if len(values) != len(weights):
+            raise XlError('#VALUE!')
+        for v, w in zip(values, weights):
+            for x in (v, w):
+                if isinstance(x, XlError):
+                    raise x
+            if isinstance(v, (int, float)) and isinstance(w, (int, float)):
+                top, bottom = top + v * w, bottom + w
+    if bottom == 0:
+        raise XlError('#DIV/0!')
+    return top / bottom
+
+
+def fn_averagea(model, tab, args):
+    values = [v for a in args for v in many(model, tab, a) if v is not None]
+    for v in values:
+        if isinstance(v, XlError):
+            raise v
+    if not values:
+        raise XlError('#DIV/0!')
+    return sum(0.0 if isinstance(v, str) else float(v) for v in values) / len(values)
+
+
+def fn_count(kinds):
+    def run(model, tab, args):
+        values = [v for a in args for v in many(model, tab, a)]
+        return float(sum(1 for v in values if kinds(v)))
+    return run
+
+
+def fn_median(model, tab, args):
+    values = sorted(numbers(model, tab, args))
+    if not values:
+        raise XlError('#NUM!')
+    mid = len(values) // 2
+    return values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+
+
+def rounded(x, digits, how):
+    shift = 10.0 ** digits
+    scaled = abs(x) * shift
+    near = round(scaled)
+    scaled = float(near) if math.isclose(scaled, near, rel_tol=1e-14, abs_tol=1e-12) else scaled
+    n = math.floor(scaled + 0.5) if how == 'near' else math.ceil(scaled) if how == 'up' else math.floor(scaled)
+    return math.copysign(n / shift, x) if n else 0.0
+
+
+def fn_round(how):
+    return lambda m, t, a: rounded(num(one(m, t, a, 0)), int(num(one(m, t, a, 1, 0.0))), how)
+
+
+def fn_mround(model, tab, args):
+    x, step = num(one(model, tab, args, 0)), num(one(model, tab, args, 1))
+    return 0.0 if step == 0 else rounded(x / step, 0, 'near') * step
+
+
+def fn_log(model, tab, args):
+    x, base = num(one(model, tab, args, 0)), num(one(model, tab, args, 1, 10.0))
+    if x <= 0 or base <= 0 or base == 1:
+        raise XlError('#NUM!')
+    return math.log(x, base)
+
+
+def fn_n(model, tab, args):
+    def plain(v):
+        return v if isinstance(v, XlError) else float(v) if isinstance(v, (int, float)) else 0.0
+    v = model.operand(model.run(args[0], tab))
+    return [plain(x) for x in v] if isinstance(v, list) else plain(v)
+
+
+def fn_isnumber(model, tab, args):
+    def check(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    try:
+        v = model.operand(model.run(args[0], tab))
+    except XlError:
+        return False
+    return [check(x) for x in v] if isinstance(v, list) else check(v)
+
+
+def fn_search(model, tab, args):
+    needle, first = text(one(model, tab, args, 0, '')).lower(), int(num(one(model, tab, args, 2, 1.0))) - 1
+    if re.search(r'[*?~]', needle):
+        raise Unsupported('wildcard in SEARCH')
+
+    def find(hay):
+        at = -1 if isinstance(hay, XlError) else text(hay).lower().find(needle, first)
+        return XlError('#VALUE!') if at < 0 else at + 1.0
+    hays = model.operand(model.run(args[1], tab))
+    if isinstance(hays, list):
+        return [find(h) for h in hays]
+    found = find(hays)
+    if isinstance(found, XlError):
+        raise found
+    return found
+
+
+def fn_rank(model, tab, args):
+    x = num(one(model, tab, args, 0))
+    values = [float(v) for v in many(model, tab, args[1]) if isinstance(v, (int, float)) and not isinstance(v, bool)]
+    if x not in values:
+        raise XlError('#N/A')
+    ascending = num(one(model, tab, args, 2, 0.0)) != 0
+    return 1.0 + sum(1 for v in values if (v < x if ascending else v > x))
+
+
+def fn_step(how):
+    def run(model, tab, args):
+        x, step = num(one(model, tab, args, 0)), num(one(model, tab, args, 1, 1.0))
+        return 0.0 if step == 0 else rounded(x / step, 0, how) * step
+    return run
+
+
+def fn_vlookup(model, tab, args):
+    needle, rng = one(model, tab, args, 0), model.run(args[1], tab)
+    if not isinstance(rng, Range):
+        raise Unsupported('VLOOKUP over a non-range')
+    if one(model, tab, args, 3, True):
+        raise Unsupported('VLOOKUP with approximate matching')
+    col = rng.c1 + int(num(one(model, tab, args, 2))) - 1
+    if col > rng.c2:
+        raise XlError('#REF!')
+    for r in range(rng.r1, rng.r2 + 1):
+        try:
+            v = model.value(rng.tab, f'{xlsx.num_to_col(rng.c1)}{r}')
+        except XlError:
+            continue
+        if v is not None and compare('=', v, needle):
+            return model.value(rng.tab, f'{xlsx.num_to_col(col)}{r}')
+    raise XlError('#N/A')
+
+
+def fn_array_constrain(model, tab, args):
+    if num(one(model, tab, args, 1)) != 1 or num(one(model, tab, args, 2)) != 1:
+        raise Unsupported('ARRAY_CONSTRAIN to more than one cell')
+    v = model.run(args[0], tab)
+    return next(iter(model.cells(v))) if isinstance(v, Range) else model.scalar(v)
+
+
+def fn_logical(combine):
+    def run(model, tab, args):
+        values = [v for a in args for v in many(model, tab, a) if v is not None and not isinstance(v, str)]
+        for v in values:
+            if isinstance(v, XlError):
+                raise v
+        return combine(bool(v) for v in values)
+    return run
+
+
 FUNCTIONS = {
     'SUM': lambda m, t, a: sum(numbers(m, t, a)),
     'AVERAGE': fn_average,
@@ -553,6 +841,40 @@ FUNCTIONS = {
     'ABS': lambda m, t, a: abs(num(m.scalar(m.run(a[0], t)))),
     'SQRT': lambda m, t, a: math.sqrt(num(m.scalar(m.run(a[0], t)))),
     'EXP': lambda m, t, a: math.exp(num(m.scalar(m.run(a[0], t)))),
+    'SUMIF': fn_conditional(False, False),
+    'SUMIFS': fn_conditional(False, True),
+    'AVERAGEIF': fn_conditional(True, False),
+    'AVERAGEIFS': fn_conditional(True, True),
+    'COUNTIF': lambda m, t, a: float(sum(matching(m, t, [(a[0], a[1])]))),
+    'COUNTIFS': lambda m, t, a: float(sum(matching(m, t, list(zip(a[::2], a[1::2]))))),
+    'COUNT': fn_count(lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)),
+    'COUNTA': fn_count(lambda v: v is not None),
+    'AVERAGE.WEIGHTED': fn_average_weighted,
+    'AVERAGEA': fn_averagea,
+    'MEDIAN': fn_median,
+    'ROUND': fn_round('near'),
+    'ROUNDUP': fn_round('up'),
+    'ROUNDDOWN': fn_round('down'),
+    'MROUND': fn_mround,
+    'LOG': fn_log,
+    'RANK': fn_rank,
+    'SEARCH': fn_search,
+    'FLOOR': fn_step('down'),
+    'CEILING': fn_step('up'),
+    'INT': lambda m, t, a: float(math.floor(num(one(m, t, a, 0)))),
+    'LEN': lambda m, t, a: float(len(text(one(m, t, a, 0)))),
+    'N': fn_n,
+    'VLOOKUP': fn_vlookup,
+    'ARRAY_CONSTRAIN': fn_array_constrain,
+    'ARRAYFORMULA': lambda m, t, a: m.run(a[0], t),
+    'ISNUMBER': fn_isnumber,
+    'HYPERLINK': lambda m, t, a: one(m, t, a, 1, one(m, t, a, 0)),
+    'CONCATENATE': lambda m, t, a: ''.join(text(m.scalar(m.run(x, t))) for x in a),
+    'LEFT': lambda m, t, a: text(one(m, t, a, 0))[:int(num(one(m, t, a, 1, 1.0)))],
+    'RIGHT': lambda m, t, a: text(one(m, t, a, 0))[-int(num(one(m, t, a, 1, 1.0))):],
+    'AND': fn_logical(all),
+    'OR': fn_logical(any),
+    'NOT': lambda m, t, a: not one(m, t, a, 0),
 }
 
 
@@ -598,7 +920,7 @@ def main():
     args.watch = [x for group in args.watch for x in group]
 
     meta, tabs = workbook.load(args.target_dir)
-    model = Model(tabs)
+    model = Model(tabs, [re.sub(r' \([0-9]+ cells\)$', '', t) for t in meta.get('omitted_tabs', [])])
 
     if not args.set and args.watch:
         for tab, ref in [addr for w in args.watch for addr in expand(w)]:
@@ -618,7 +940,8 @@ def main():
                     continue
                 checked += 1
                 stored = cell['v']
-                if not same(got, stored):
+                residue = isinstance(got, float) and isinstance(stored, float) and 0 in (got, stored) and abs(got - stored) < 1e-6
+                if not same(got, stored) and not residue:
                     wrong += 1
                     if wrong <= 40:
                         print(f"DIFF {tab}!{ref}  stored={show(stored)}  recalculated={show(got)}  ={cell['f'][:100]}")

@@ -53,6 +53,23 @@ def load(target_dir):
     return meta, tabs
 
 
+def is_data(cells):
+    """A tab of pasted data: no formulas, or a stray one among thousands of values."""
+    return sum(c['f'] is not None for c in cells.values()) * 1000 < max(len(cells), 1)
+
+
+def typed_numbers(cell):
+    """The numbers someone typed into a cell: its value if it has no formula, otherwise the
+    constants of four or more digits inside the formula, as in =2.80633*0.9."""
+    import xlsx
+    if cell['f'] is None:
+        return [cell['v']] if cell['t'] == 'n' else []
+    if xlsx.google_formula(cell['f']) is not None:
+        return []
+    found = [text for kind, text in xlsx.tokens(cell['f']) if kind == 'num']
+    return [float(x) for x in found if len(x.replace('.', '').strip('0')) >= 4]
+
+
 def parse_address(address, default_tab=None):
     """'Main CEA!I20' -> ('Main CEA', 'I20'). Quotes around the tab name are optional.
     A tab whose real name has stray spaces at either end is still found."""
@@ -86,6 +103,10 @@ def references(formula, tab):
                 c2, r2 = xlsx.split_ref(toks[i + 2][1].replace('$', ''))
                 i += 2
             out.append((sheet or tab, min(c1, c2), min(r1, r2), max(c1, c2), max(r1, r2)))
+            sheet = None
+        elif kind == 'open':
+            a, b = text.replace('$', '').split(':')
+            out.append((sheet or tab, xlsx.split_ref(a)[0], None, xlsx.col_to_num(b), None))
             sheet = None
         elif kind == 'cols':
             a, b = text.replace('$', '').split(':')
