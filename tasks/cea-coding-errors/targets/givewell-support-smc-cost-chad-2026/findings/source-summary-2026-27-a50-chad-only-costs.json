@@ -1,0 +1,36 @@
+{
+  "id": "source-summary-2026-27-a50-chad-only-costs",
+  "snapshot": "b417d6dc0e36",
+  "unit": "source-summary-2026-27-r0001-r0056",
+  "category": "label-mismatch",
+  "cells": ["Source Summary 2026-27!A50"],
+  "claim": "A50 describes the additional costs as covering all countries, but the dollar amounts in rows 51–56 cover Chad alone.",
+  "evidence": [
+    {"cell": "Source Summary 2026-27!A50", "value": "Calculating additional costs (all countries)"},
+    {"cell": "Source Summary 2026-27!A1", "value": "Source: Malaria Consortium, SMC Chad budget 2026-27"},
+    {"cell": "Source Summary 2026-27!B50", "value": "2026"},
+    {"cell": "Source Summary 2026-27!C50", "value": "2027"},
+    {"cell": "Source Summary 2026-27!D50", "value": "TOTAL"},
+    {"cell": "Source Summary 2026-27!D51", "formula": "=F46-F44-F29"},
+    {"cell": "Source Summary 2026-27!D55", "formula": "=(D51+D52)/(1-D54)-(D51+D52)"},
+    {"cell": "Source Summary 2026-27!D56", "formula": "=sum(D51,D52,D53,D55)"},
+    {"cell": "Chad analysis!H7", "formula": "='Source Summary 2026-27'!D55"},
+    {"source": "1qazIM1BVb", "cell": "Source 2023 costs!A83", "value": "Calculating additional costs (all countries)"},
+    {"source": "1qazIM1BVb", "cell": "Source 2023 costs!B84", "formula": "=K4+K10+K16+K25+K28+K29+K40+K62"},
+    {"source": "1qazIM1BVb", "cell": "Source 2023 costs!A92", "value": "Combination of costs reported by Malaria Consortium and other costs (by country)"}
+  ],
+  "expected": "Label the block as additional costs for Chad.",
+  "proposed_fix": [
+    {"cell": "Source Summary 2026-27!A50", "value": "Calculating additional costs (Chad)"}
+  ],
+  "explanation": "In the historical workbook the same heading introduces a calculation on column K, the total across countries, followed by a separate allocation by country. Here B and C are years of the Chad budget and D combines those years. The historical government share in row 54 is pooled across countries, but it is applied to Chad's costs in row 55. Chad analysis!H7 takes the entire result as spending in Chad, with no allocation. A50 therefore misstates the geographic scope of the amount a reader sees in D55.",
+  "impact": {
+    "size": "none",
+    "basis": "A50 is an unreferenced heading. Changing it with recalc.py leaves D56 at 11645130.95 and Chad analysis!H5, G24 and G28 at 10427074.71, 2.144263124 and 4.666166539. The same rounded inputs in givewell-smc leave Main CEA!J193 at 16.35764776 and J214 at 3468.981118."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "GPT-6",
+    "harness": "Codex"
+  }
+}
