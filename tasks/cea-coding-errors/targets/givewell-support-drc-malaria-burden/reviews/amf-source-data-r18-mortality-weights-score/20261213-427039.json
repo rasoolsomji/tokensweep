@@ -1,0 +1,46 @@
+{
+  "finding": "amf-source-data-r18-mortality-weights-score",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified AMF Source Data!O7:R19 via rows.py, trace.py, and recalc.py. Every priority-tier average in O7:R10 and O13:R16, the national averages in O17:R17, and the funded/unfunded averages for prevalence, incidence, and mortality in O18:Q19 weight health zones by 2024 population in column $D. Only R18 ('=SUMPRODUCT(H5:H378,G5:G378)/SUM(G5:G378)') and R19 ('=SUMPRODUCT(H379:H523,G379:G523)/SUM(G379:G523)') weight by column G ('Taux de mortalité liée au paludisme (/100,000)')—a classic relative-reference slip from dragging three columns right from O (where an unanchored D shifts to G) without the '$D' anchor present in O18:Q19. That weighting makes the pooled funded average (4480.27) exceed every individual funded tier average (max R7 = 3320.02) and the pooled unfunded average (750.74) exceed every unfunded tier average (max R16 = 386.53). Restoring population weights ($D5:$D378 and $D379:$D523) makes the funded and unfunded averages recombine cleanly to the national average in R17 (1424.516769). Because R18:R19 have zero downstream dependents and are not copied into the model, category (wrong-reference) and impact (latent, per supporting-workbook rules) are accurate (anchoring '$D' in proposed_fix would match O18:Q19, though unanchored D evaluates identically in column R).",
+  "impact_check": "Independently ran recalc.py setting AMF Source Data!R18 to =SUMPRODUCT(H5:H378,$D5:$D378)/SUM($D5:$D378) and R19 to =SUMPRODUCT(H379:H523,$D379:$D523)/SUM($D379:$D523): R18 changes from 4480.266619 to 2103.440065 (-53.1%) and R19 changes from 750.7414802 to 280.2903874 (-62.7%), while R17 (1424.516769), Summary!C23 (-0.25), and Malaria burden (MAP vs AMF)!J12 (-0.08770061308) are unchanged.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data!D4",
+      "value": "Population 2024"
+    },
+    {
+      "cell": "AMF Source Data!G4",
+      "value": "Taux de mortalité liée au paludisme (/100,000)"
+    },
+    {
+      "cell": "AMF Source Data!O18",
+      "formula": "=SUMPRODUCT(E5:E378,$D5:$D378)/SUM($D5:$D378)",
+      "value": 0.3868616528
+    },
+    {
+      "cell": "AMF Source Data!R7",
+      "formula": "=SUMPRODUCT(H$5:H$214,$D$5:$D$214)/SUM($D$5:$D$214)",
+      "value": 3320.0219
+    },
+    {
+      "cell": "AMF Source Data!R17",
+      "formula": "=SUMPRODUCT($H$5:$H$523,$D$5:$D$523)/SUM($D$5:$D$523)",
+      "value": 1424.516769
+    },
+    {
+      "cell": "AMF Source Data!R18",
+      "formula": "=SUMPRODUCT(H5:H378,G5:G378)/SUM(G5:G378)",
+      "value": 4480.266619
+    },
+    {
+      "cell": "AMF Source Data!R19",
+      "formula": "=SUMPRODUCT(H379:H523,G379:G523)/SUM(G379:G523)",
+      "value": 750.7414802
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

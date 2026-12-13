@@ -1,0 +1,46 @@
+{
+  "finding": "summary-a12-haut-katanga-threshold",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Summary!A12 (and its cell note), Least funded provinces!A3:N28, and Malaria burden (MAP vs AMF)!A2:M27. The note on Summary!A12 states: 'The least funded provinces are Kinshasa, Sud-Kivu, Nord-Kivu, Kasaï-Oriental, Haut-Katanga, all of which are less than 26% covered by current funding.' On Least funded provinces, those five provinces (rows 3-7) have funded shares of 6.98%, 21.49%, 22.10%, 23.34%, and 26.4744% (Haut-Katanga, N7 = 2,607,666 / (2,607,666 + 7,242,092) = 0.2647441693), while all remaining 21 provinces (rows 8-28) range from 61.10% (Tshopo, N8 = 0.6109917052) to 100%. Because N7 is formatted as whole percent ('0%'), it displays as '26%', which likely led the author to write 'less than 26%' in prose instead of '26% or less' / 'less than 27%' (or 'less than 28%' matching the explicit `< 0.28` cutoff used in Malaria burden (MAP vs AMF)!M2:M27 so Haut-Katanga evaluates to 'Yes'). Either way, 'less than 26%' strictly contradicts Haut-Katanga's 26.47% share. Because Summary!B12:D12 and B18:D18 average fixed rows 2:6 directly (which include Haut-Katanga at row 6), no formula or number changes; category (label-mismatch) and impact (none) are accurate.",
+  "impact_check": "Verified with recalc.py: Summary!A12 is a text cell with an explanatory note and no formula depends on the note text. Summary!B12:D12 = (0.1743851218, 168.0050127, 9.287776064) and output cells Summary!C23 = -0.25 and Malaria burden (MAP vs AMF)!J12 are completely unaffected.",
+  "evidence": [
+    {
+      "cell": "Summary!A12",
+      "value": "Average in least-funded provinces, AMF"
+    },
+    {
+      "cell": "Least funded provinces!A7",
+      "value": "Haut-Katanga"
+    },
+    {
+      "cell": "Least funded provinces!L7",
+      "formula": "=sum(D7:G7)",
+      "value": 2607666
+    },
+    {
+      "cell": "Least funded provinces!M7",
+      "formula": "=sum(H7:K7)",
+      "value": 7242092
+    },
+    {
+      "cell": "Least funded provinces!N7",
+      "formula": "=L7/(L7+M7)",
+      "value": 0.2647441693
+    },
+    {
+      "cell": "Least funded provinces!N8",
+      "formula": "=L8/(L8+M8)",
+      "value": 0.6109917052
+    },
+    {
+      "cell": "Malaria burden (MAP vs AMF)!M6",
+      "formula": "=IF(INDEX('Least funded provinces'!N:N, MATCH(A6, 'Least funded provinces'!A:A, 0)) < 0.28, \"Yes\", \"No\")",
+      "value": "Yes"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

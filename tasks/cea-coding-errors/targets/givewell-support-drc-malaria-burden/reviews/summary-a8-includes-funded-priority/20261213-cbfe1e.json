@@ -1,0 +1,57 @@
+{
+  "finding": "summary-a8-includes-funded-priority",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Summary!A7:D8, AMF Source Data!N6:R35, AMF Source Data!J5:J523, and Least funded provinces!D2:M29. Every health zone in rows 5-378 of AMF Source Data belongs to Priorité 1a, 1b, 2a, or 2b (ending at J378 = 'Priorité 2b'), and every health zone in rows 379-523 belongs to Priorité 3a, 3c, 4, or 5 (starting at J379 = 'Priorité 3a', with zero Priorité 2b rows in 379-523). Every calculation in the workbook treats Priorité 2b as 100% funded and 3a-5 as unfunded: AMF Source Data!N6:N10 groups 1a-2b under 'BEING FUNDED' and N12:N16 groups 3a-5 under 'NOT BEING FUNDED'; O18:Q18 ('Funded (1a - 2b)') averages rows 5:378 and O19:Q19 averages rows 379:523; R34 ('Total funded') sums R25:R28 (1a-2b = 86,606,754) and R35 ('Total not funded') sums R29:R32 (3a-5 = 51,387,858); and Least funded provinces!D2:G2 vs H2:K2 make the identical 1a-2b vs 3a-5 split. Labeling AMF Source Data!N19 'Unfunded (2b - 5)' and Summary!A8 'Average in unfunded health zones (2b - 5), AMF' falsely implies to a reader that Priorité 2b is split between funded and unfunded. Category (label-mismatch), proposed text fix ('3a - 5'), and impact (none) are accurate.",
+  "impact_check": "No recalculation needed: Summary!A8 and AMF Source Data!N19 are text labels not referenced by any formula. Summary!B8:D8 read AMF Source Data!O19:Q19 (0.1764381605, 165.0925538, 7.070151935), which already compute over rows 379:523 (3a-5), so Summary!C23 remains -0.25.",
+  "evidence": [
+    {
+      "cell": "Summary!A7",
+      "value": "Average in funded health zones (1a - 2b), AMF"
+    },
+    {
+      "cell": "Summary!A8",
+      "value": "Average in unfunded health zones (2b - 5), AMF"
+    },
+    {
+      "cell": "Summary!B8",
+      "formula": "='AMF Source Data'!O19",
+      "value": 0.1764381605
+    },
+    {
+      "cell": "AMF Source Data!N18",
+      "value": "Funded (1a - 2b)"
+    },
+    {
+      "cell": "AMF Source Data!O18",
+      "formula": "=SUMPRODUCT(E5:E378,$D5:$D378)/SUM($D5:$D378)",
+      "value": 0.3868616528
+    },
+    {
+      "cell": "AMF Source Data!N19",
+      "value": "Unfunded (2b - 5)"
+    },
+    {
+      "cell": "AMF Source Data!O19",
+      "formula": "=SUMPRODUCT(E379:E523,$D379:$D523)/SUM($D379:$D523)",
+      "value": 0.1764381605
+    },
+    {
+      "cell": "AMF Source Data!J378",
+      "value": "Priorité 2b"
+    },
+    {
+      "cell": "AMF Source Data!J379",
+      "value": "Priorité 3a"
+    },
+    {
+      "cell": "AMF Source Data!R34",
+      "formula": "=sum(R25:R28)",
+      "value": 86606754
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
