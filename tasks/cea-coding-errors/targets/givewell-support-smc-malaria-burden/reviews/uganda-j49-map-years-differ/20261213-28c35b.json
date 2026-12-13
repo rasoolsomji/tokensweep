@@ -1,0 +1,55 @@
+{
+  "finding": "uganda-j49-map-years-differ",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Uganda!E5:K52, all notes on Uganda, all eight sister country tabs, and Source MAP estimates!B7144:AF7151 via rows.py, lookup.py, and recalc.py. On all eight other country tabs, both national and subnational MAP columns use 2021, so the template formula '=<subnational_MAP>38/$<national_MAP>$38-1' in row 49 ('Percentage difference between subnational and national malaria burden (by data source)') compares subnational and national MAP mortality in the same year. On Uganda alone, GiveWell updated national GBD (C5) and national MAP (E5) to 2022 to avoid an anomalous 2020-2021 spike (explained in C5's note), while subnational MAP (J5) uses 2019 (J5's note only explains using Northern Uganda as a proxy for Karamoja, not the 2019 year). Leaving the template formula '=J38/$E$38-1' in Uganda!J49 divides Northern Uganda in 2019 (73.8005) by National Uganda in 2022 (51.29206065) = +43.88%, folding the 2019-to-2022 national mortality decline (-3.43%) into the cross-sectional geographic adjustment. In Source MAP estimates, Northern Uganda's mortality premium over National Uganda in every individual year is +38.95% (2019), +38.43% (2020), +38.86% (2021), and +39.00% (2022)—never +43.88%. Whether 2019 in J5 was deliberate (e.g., pre-2021 SMC baseline, requiring a 2019/2019 ratio in J49) or an oversight when E5 moved to 2022 (which would make J49 a 2022/2022 ratio and also update J8 and J17), J49 should not divide 2019 by 2022. Both same-year pairings move Uganda!H52 from 248.49 (248) to 245.89-245.91 (246), giving a sub-1% ('small') effect in givewell-smc.",
+  "impact_check": "Independently ran recalc.py on both workbooks: (1) in givewell-support-smc-malaria-burden, pairing 2019 Northern with 2019 National (H7144 = 53.11294499) changes Uganda!J49 from 0.4388289155 to 0.389501185, H50 from 0.6889604588 to 0.6642965935, and H52 from 248.488577 to 245.8868542 (-1.05%); pairing 2022 Northern (H7151 = 71.2968) with 2022 National (E38 = 51.29206065) gives J49 = 0.3900162929 and H52 = 245.9140229 (-1.04%). Both round to 246. (2) In givewell-smc, setting Inputs!AB30=246 (from 248) changes Main CEA!AB193 from 6.664536426 to 6.639550825 (-0.375%) and Main CEA!AB214 from 12115.13731 to 12197.49234 (+0.68%).",
+  "evidence": [
+    {
+      "cell": "Uganda!E5",
+      "value": "MAP (2022)"
+    },
+    {
+      "cell": "Uganda!J5",
+      "value": "MAP (2019)"
+    },
+    {
+      "cell": "Uganda!E38",
+      "value": 51.29206065
+    },
+    {
+      "cell": "Uganda!J38",
+      "value": 73.8005
+    },
+    {
+      "cell": "Uganda!J49",
+      "formula": "=J38/$E$38-1",
+      "value": 0.4388289155
+    },
+    {
+      "cell": "Uganda!H52",
+      "formula": "=$C$47*(1+H50*(1+H51))",
+      "value": 248.488577
+    },
+    {
+      "cell": "Source MAP estimates!H7144",
+      "value": 53.11294499
+    },
+    {
+      "cell": "Source MAP estimates!H7147",
+      "value": 51.29206065
+    },
+    {
+      "cell": "Source MAP estimates!H7148",
+      "value": 73.8005
+    },
+    {
+      "cell": "Source MAP estimates!H7151",
+      "value": 71.2968
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

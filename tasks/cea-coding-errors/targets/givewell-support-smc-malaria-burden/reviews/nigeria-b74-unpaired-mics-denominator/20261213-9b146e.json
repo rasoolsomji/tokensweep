@@ -1,0 +1,54 @@
+{
+  "finding": "nigeria-b74-unpaired-mics-denominator",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Nigeria!B27:G30, B42:G45, and B73:B78 alongside sister MICS tabs (Chad currently funded and Chad expansion) via rows.py, trace.py, and recalc.py. On Chad, MICS (column E, weight 10%) populates both all-cause PoD (E27 = 89) and imputed malaria PoD (E29 = 15.21), so the template formula '=sumproduct(B29:G29,B42:G42)/sumproduct(B27:G27,B42:G42)' pairs matched numerators and denominators. On Nigeria, however, MICS 2021 (column E, weight E42 = 0.10) reports 1-59m all-cause PoD (E27 = 68) while 1-59m malaria PoD is missing (E29 = '-'). Because SUMPRODUCT ignores text strings as 0, Nigeria!B74 ('=sumproduct(B29:F29,B42:F42)/sumproduct(B27:F27,B42:F42)') includes 68 * 0.10 = 6.8 in the all-cause denominator while contributing 0 to the malaria numerator—effectively treating unmeasured MICS malaria mortality as 0% malaria share and biasing the ratio downward by ~10% (from 29.20% to 26.30%, compared with individual shares of 31.59% in IGME, 24.75% in GBD, and 31.46% in DHS). Restricting B74 to the matched sources B:D (or masking the denominator by ISNUMBER(B29:G29)) fixes the unpaired denominator. Because B76 rises from 46.02% to 51.10%—still below the 80% plausibility cap in B77—B78 remains 0.75 and no model-copied cells change; category (range-error) and impact (latent) are accurate.",
+  "impact_check": "Independently ran recalc.py with Nigeria!B74==sumproduct(B29:D29,B42:D42)/sumproduct(B27:D27,B42:D42): Nigeria!B74 changes from 0.2629857988 to 0.2920133558 (+11.0%) and B76 changes from 0.4602251479 to 0.5110233726 (+11.0%). Because 0.5110 < 0.8 (B77), B78 stays 0.75, and Nigeria!C47 (442.7967332) and all nine state outputs in row 52 (e.g., I52 = 553.5002561) are unchanged.",
+  "evidence": [
+    {
+      "cell": "Nigeria!A74",
+      "value": "Percentage of 1-59 month all-cause mortality due to malaria (weighted average of data sources)"
+    },
+    {
+      "cell": "Nigeria!B74",
+      "formula": "=sumproduct(B29:F29,B42:F42)/sumproduct(B27:F27,B42:F42)",
+      "value": 0.2629857988
+    },
+    {
+      "cell": "Nigeria!E5",
+      "value": "MICS (2021)"
+    },
+    {
+      "cell": "Nigeria!E27",
+      "formula": "=102-34",
+      "value": 68
+    },
+    {
+      "cell": "Nigeria!E29",
+      "value": "-"
+    },
+    {
+      "cell": "Nigeria!E42",
+      "value": 0.1
+    },
+    {
+      "cell": "Nigeria!B76",
+      "formula": "=B74*(1+B75)",
+      "value": 0.4602251479
+    },
+    {
+      "cell": "Nigeria!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)",
+      "value": 0.75
+    },
+    {
+      "cell": "Chad (currently funded areas)!E29",
+      "formula": "=E30*E27",
+      "value": 15.20697595
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
