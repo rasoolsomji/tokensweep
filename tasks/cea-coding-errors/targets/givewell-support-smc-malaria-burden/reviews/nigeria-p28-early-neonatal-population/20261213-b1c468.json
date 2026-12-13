@@ -1,0 +1,51 @@
+{
+  "finding": "nigeria-p28-early-neonatal-population",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Nigeria!C26:BF30, O52:BE52, Source GBD estimates!CM410:DF410, and givewell-smc Inputs!Q30:Y30 via rows.py, trace.py, and recalc.py. Across all nine Nigerian states in row 26 ('1-59 month all-cause mortality rate, per 100,000 people per year'), the GBD formulas back out the 1-59 month population by subtracting both late-neonatal (7-27d) and early-neonatal (0-6d, CS/DF) populations from the under-5 population. In row 28 ('1-59 month malaria mortality rate, per 100,000 people per year'), Bauchi (J28) subtracts that same early-neonatal population term (so J28 = J26 * J30 = 446.6549886), whereas the other eight state GBD cells (P28, V28, AB28, AH28, AN28, AT28, AZ28, BF28) stop after subtracting late-neonatal population—evidently J28 was fixed without copying the updated formula across the remaining eight states. Leaving 0-6 day infants in the 1-59m denominator slightly understates GBD 1-59m malaria mortality in all eight states (e.g., Borno P28 = 225.23 vs P26*P30 = 226.13). Because P30..BF30 equal (DT_U5 - DT_7to27d) / (CS_U5 - CS_0to6d - CS_7to27d), the proposed fix '=P26*P30' is algebraically identical to J28's full formula. Category (inconsistent-formula), proposed fix, and impact (small, max +0.233% in givewell-smc Oyo Main CEA!W193) are accurate.",
+  "impact_check": "Independently ran two-step recalc.py: (1) setting P28..BF28 to P26*P30..BF26*BF30 moves P28 from 225.2264077 to 226.1336138 (+0.403%) and nudges the eight row-52 adjusted under-5 malaria mortality outputs upward by 0.14%-0.21% (O52: 357.10->357.61, U52: 333.28->333.94, AA52: 715.62->716.60, AG52: 372.68->373.27, AM52: 360.68->361.22, AS52: 288.94->289.53, AY52: 365.76->366.32, BE52: 588.09->589.15), rounding five integer inputs in givewell-smc up by 1 (R30=358, S30=334, T30=717, W30=290, Y30=589). (2) In givewell-smc, applying those five rounded values gives the largest effect in Oyo: Main CEA!W193 moves 16.51671098 -> 16.55519686 (+0.233%) and W214 moves 3819.430257 -> 3806.697128 (-0.333%).",
+  "evidence": [
+    {
+      "cell": "Nigeria!A28",
+      "value": "1-59 month malaria mortality rate, per 100,000 people per year"
+    },
+    {
+      "cell": "Nigeria!J26",
+      "value": 2388.014524
+    },
+    {
+      "cell": "Nigeria!J28",
+      "value": 446.6549886
+    },
+    {
+      "cell": "Nigeria!J30",
+      "value": 0.1870403149
+    },
+    {
+      "cell": "Nigeria!P26",
+      "value": 862.5068367
+    },
+    {
+      "cell": "Nigeria!P28",
+      "value": 225.2264077
+    },
+    {
+      "cell": "Nigeria!P30",
+      "value": 0.2621818218
+    },
+    {
+      "cell": "Nigeria!O52",
+      "formula": "=$C$47*(1+O50*(1+O51))",
+      "value": 357.0959242
+    },
+    {
+      "cell": "Nigeria!AS52",
+      "formula": "=$C$47*(1+AS50*(1+AS51))",
+      "value": 288.9397495
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
