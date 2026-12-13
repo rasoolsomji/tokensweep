@@ -1,0 +1,57 @@
+{
+  "finding": "source-summary-2026-27-f4-includes-percentage-in-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Source Summary 2026-27!A1:G56, Chad analysis!A1:I28, and givewell-smc Inputs!J8:J17 via unit.py, rows.py, and recalc.py. When GiveWell inserted column C ('% of total (added by GiveWell)') between the 2026 cost column (B) and the 2027 cost column (D), the original two-column total formulas expanded to '=SUM(B<r>:D<r>)' across rows 4-46. On rows 42, 44, and 46 column C is blank so F42, F44, and F46 remain exact, but across all 25 line-item and subtotal rows (F4:F5, F8:F10, F13:F15, F18:F24, F27:F30, F33:F35, F38:F40) column F adds the 2026 share fraction in column C to the dollar totals (e.g., F34 = 155,000 + 0.03967912496 + 215,000 = 370,000.0397), making the seven F subtotals exceed F42 by exactly $1.00. Because F29 (Overheads) feeds D51 ('=F46-F44-F29') -> D55 -> Chad analysis!H7, the extra 0.0134939 in F29 also perturbs the two-year government contribution and pooled total-column cost/share cells on Chad analysis (H7, H8, H24, H25, H27). None of the three cells copied into givewell-smc (Chad analysis!H5 -> Inputs!J8, G24 -> Inputs!J16, G28 -> Inputs!J17; Inputs!J11:J13 use older 2023 shares) changes, so category (range-error), proposed fix (=B<r>+D<r>), and impact (latent) are accurate.",
+  "impact_check": "Independently ran recalc.py replacing all 25 SUM(B:D) formulas with =B<r>+D<r>: F24 changes 5182717.288 -> 5182716.704, F29 changes 198884.4798 -> 198884.4663, F34 changes 370000.0397 -> 370000, and D55 / Chad analysis!H7 change 1218056.239 -> 1218056.241 (+1.48e-07%), while the three model-copied output cells Chad analysis!H5 (10427074.71), G24 (2.144263124), and G28 (4.666166539) change by 0%.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2026-27!C2",
+      "value": "% of total (added by GiveWell)"
+    },
+    {
+      "cell": "Source Summary 2026-27!F4",
+      "formula": "=SUM(B4:D4)",
+      "value": 918005.1696
+    },
+    {
+      "cell": "Source Summary 2026-27!B34",
+      "formula": "='Source 2026 Budget'!B34",
+      "value": 155000
+    },
+    {
+      "cell": "Source Summary 2026-27!C34",
+      "formula": "=B34/B$42",
+      "value": 0.03967912496
+    },
+    {
+      "cell": "Source Summary 2026-27!D34",
+      "formula": "='Source 2027 Budget'!B34",
+      "value": 215000
+    },
+    {
+      "cell": "Source Summary 2026-27!F34",
+      "formula": "=SUM(B34:D34)",
+      "value": 370000.0397
+    },
+    {
+      "cell": "Source Summary 2026-27!F29",
+      "formula": "=SUM(B29:D29)",
+      "value": 198884.4798
+    },
+    {
+      "cell": "Source Summary 2026-27!D51",
+      "formula": "=F46-F44-F29",
+      "value": 9111003.656
+    },
+    {
+      "cell": "Chad analysis!H7",
+      "formula": "='Source Summary 2026-27'!D55",
+      "value": 1218056.239
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
