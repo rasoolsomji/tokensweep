@@ -1,0 +1,21 @@
+{
+  "finding": "nigeria-bl18-ignores-state-incidence",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Recomputed the summary block from the nine state blocks. BL17 is the population-weighted mean of the states' GBD all-age incidence, and I get the same 32725.676. BL18 and BL19 instead scale BL17 by the national under-5 and 5-14 ratios, although each state block has its own GBD rate for both ages. Two things in the sheet could excuse this and I checked both. The A18 note says regional values are imputed, but in Nigeria's GBD columns they are looked up, not imputed. And the M18 note defends the national ratio for MAP, which has no age split; BO18 uses it for that reason, and it fits there. For GBD it does not, and the LBD summary BP18 does weight the states' own under-5 rates. The formula in BL looks copied from the MAP column. No formula reads BL18 or BL19 and the model takes state rates directly, so latent is right.",
+  "impact_check": "Weighted by the row 6 populations: BL18 86461.51437 -> 83664.66634 (-3.2%), BL19 36214.58256 -> 35137.33864 (-3.0%). trace.py shows no readers for either.",
+  "evidence": [
+    {
+      "cell": "Nigeria!BL18",
+      "formula": "=($C18/$C$17)*BL$17"
+    },
+    {
+      "cell": "Nigeria!BO18",
+      "formula": "=($C18/$C$17)*BO$17"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
