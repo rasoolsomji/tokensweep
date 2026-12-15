@@ -1,0 +1,25 @@
+{
+  "finding": "inputs-k11-shares-exceed-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Summed rows 11-13 for every column from the entered values. K:M give 0.944143+0+0.0560289 = 1.0001719 and O gives 0.962933+0+0.0386617 = 1.0015947; all other columns sum to 1. The rows are labelled as percentages of total costs split among grantee, other philanthropy and government, and the E11 note says all non-governmental costs are assigned to the grantee, so they must exhaust the total; P13 is even written as =100%-P11. For O the origin is visible: O13 equals N13 and the PMI-state government share in the 2024 model (0.0386617, paired there with 0.9613383), while O11 is a new number, so one half of the pair was updated and the other was not. The entries carry six or seven digits, so this is not rounding. The analysis behind the shares is not public, so which side is right cannot be settled, as the finding says. 'stale-value' or 'transcription-error' would fit at least as well as 'other'.",
+  "impact_check": "Setting Inputs!K13:O13 to 1-row 11-row 12: Main CEA!O239 15.23918852 -> 15.24120049 (+0.0132%), O260 4171.376977 -> 4170.826319, K239 +0.0014%, L239 +0.0015%, M239 +0.0017%, N239 unchanged. Setting K11:O11 to the remainder instead: O239 -> 15.26293021 (+0.156%), K239 to M239 about +0.017%. Small either way.",
+  "evidence": [
+    {
+      "cell": "Inputs!O11",
+      "value": 0.962933
+    },
+    {
+      "cell": "Inputs!O13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Inputs!P13",
+      "formula": "=100%-P11"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
