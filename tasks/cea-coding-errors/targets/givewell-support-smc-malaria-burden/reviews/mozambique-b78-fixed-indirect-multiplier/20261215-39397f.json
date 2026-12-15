@@ -1,0 +1,21 @@
+{
+  "finding": "mozambique-b78-fixed-indirect-multiplier",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The block caps direct plus indirect malaria deaths at 80% of all deaths (B77). B76 = B74*(1+B75), so undoing it needs 1+B75; B78 uses the number 1.75, which is 1+B75 only while B75 is 0.75. The formula is the same on all nine country tabs. B75 is labelled 'Current standard assumption', i.e. something expected to be revised, and B78's own label says it is the assumption 'accounting for plausibility cap', so with another B75 the result should still land on the cap. It does not: in the binding case the total comes to B77*1.75/(1+B75). I looked for a note that fixes 1.75 on its own account and found none. B77/B74-1 is the simplest correct form. No tab is at its cap today (DRC is the closest, 73% against 80%), and nothing reads B78, so latent is right.",
+  "impact_check": "DRC with B75=1: B76 0.8341550687, B78 0.6783450134 as published and 0.9181085868 corrected. With B75=0.6 and B77=0.65: B76 0.667324055, B78 0.7045691543 as published (higher than the 0.6 it is meant to reduce) and 0.5584632268 corrected. At current inputs both give 0.75.",
+  "evidence": [
+    {
+      "cell": "DRC!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)"
+    },
+    {
+      "cell": "DRC!B76",
+      "formula": "=B74*(1+B75)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
