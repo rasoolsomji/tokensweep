@@ -1,0 +1,21 @@
+{
+  "finding": "dhsmis-data-q3-missing-shares-as-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Counted the pasted shares: in 87 of the 133 surveys both O (antenatal) and P (immunization) are a dash, and on each of those rows Q = IFERROR(SUM(O:P),\"-\") gives 0, because SUM skips text and never errors. The fallback dash shows that the authors meant missing data to stay missing, and column R (=100-SUM(N:P), present only where data exist) and S do stay missing on those rows. The averages make the fault visible without any assumption: for the countries in the nets model O137 is 4.2 and P137 is 2.8, yet Q137, their 'sum', is 2.2, smaller than either part. Only three surveys report one share and not the other (rows 52, 54 and 129), and the proposed formula treats them as now. Row 13 is a small extra case: N13 is blank, so S13 shows 0 where the other rows without data show a dash. I checked the headers and the notes on O1, P1 and S1 and none describes missing shares as zero. The values that depend on it (Q136, Q137, S13, S136) feed nothing else.",
+  "impact_check": "Q3:Q135 with the COUNT guard: Q136 2.829323308 -> 8.180434783, Q137 2.236363636 -> 7.028571429, S136 0.3289234549 -> 0.3360739648, S13 0 -> dash; S137 0.4000480486 and S6 0.4537037037 unchanged. Nothing reads Q136, Q137 or S136.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!Q125",
+      "formula": "=IFERROR(SUM(O125:P125),\"-\")"
+    },
+    {
+      "cell": "DHSMIS data!O137",
+      "value": 4.2
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
