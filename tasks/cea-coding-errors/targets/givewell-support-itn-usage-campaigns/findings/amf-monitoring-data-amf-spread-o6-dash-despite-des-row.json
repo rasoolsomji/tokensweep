@@ -1,0 +1,102 @@
+{
+  "id": "amf-monitoring-data-amf-spread-o6-dash-despite-des-row",
+  "snapshot": "2be02545a04c",
+  "unit": "amf-monitoring-data-amf-spread-r0002-r0023",
+  "category": "hardcoded-value",
+  "cells": [
+    "AMF monitoring data (AMF spread!O6:Q6",
+    "AMF monitoring data (AMF spread!O12:Q12"
+  ],
+  "claim": "O6:Q6 (DRC 2016, month 6) and O12:Q12 (Equateur 2019, month 27) hold typed dashes, as if AMF's database (DES) had no matching survey, but rows 6 and 9 of the DES tab are those surveys; the cells should hold the same comparison formulas as the rows around them.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (AMF spread!P6",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!C6",
+      "value": 6
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!E6",
+      "value": 34847
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!H6",
+      "value": 15847
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!D6",
+      "value": 6
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!N6",
+      "value": 34847
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!I6",
+      "value": 15508
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!P12",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!C12",
+      "value": 27
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!E12",
+      "value": 21895
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!D9",
+      "value": 27
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!N9",
+      "value": 21895
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!P7",
+      "formula": "=('AMF monitoring data (copied fro'!I3-H7)/H7"
+    }
+  ],
+  "expected": "The comparison formulas used in the neighbouring rows, pointed at DES row 6 for spreadsheet row 6 and at DES row 9 for spreadsheet row 12.",
+  "proposed_fix": [
+    {
+      "cell": "AMF monitoring data (AMF spread!O6",
+      "formula": "=IFERROR((('AMF monitoring data (copied fro'!X6)-N6)/N6,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!P6",
+      "formula": "=('AMF monitoring data (copied fro'!I6-H6)/H6"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!Q6",
+      "formula": "=('AMF monitoring data (copied fro'!N6-E6)/E6"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!O12",
+      "formula": "=IFERROR((('AMF monitoring data (copied fro'!X9)-N12)/N12,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!P12",
+      "formula": "=('AMF monitoring data (copied fro'!I9-H12)/H12"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!Q12",
+      "formula": "=('AMF monitoring data (copied fro'!N9-E12)/E12"
+    }
+  ],
+  "explanation": "Columns O to Q were added by GiveWell to show how far AMF's spreadsheet differs from the figures in DES, one survey at a time. A typed dash is used where DES has no such survey, for example Sud Ubangi in row 16. Rows 6 and 12 also have dashes, but their surveys are in DES. DES row 6 is North Ubangi 2015 at month 6, and its count of people under nets (34,847) equals E6 exactly. The other three North Ubangi rows are matched to 'DRC 2016' in rows 7 to 9. DES lists month 6 last in that block, after month 24, which may be why it was missed. DES row 9 is Equateur 2019 at month 27: people under nets (21,895), AMF nets hung (6,044) and total nets hung (9,552) all equal row 12 exactly. The authors marked the DES surveys that are absent from AMF's spreadsheet with a note (rows 17 and 19 of the DES tab); rows 6 and 9 have no such note. No note on this tab explains the dashes.",
+  "impact": {
+    "size": "latent",
+    "basis": "No model cell uses these columns, and no people-per-net figure changes. With the formulas filled in, P6 becomes -2.1% (DES has 15,508 AMF nets hung, the spreadsheet 15,847), Q6 becomes 0, O6 stays a dash, and O12:Q12 become 0. recalc.py: the overall averages move, O98 0.01394 -> 0.01372, P98 0.06932 -> 0.06696, Q98 0.03816 -> 0.03703."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
