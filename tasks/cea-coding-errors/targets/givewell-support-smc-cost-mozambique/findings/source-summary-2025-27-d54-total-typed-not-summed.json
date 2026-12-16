@@ -1,0 +1,61 @@
+{
+  "id": "source-summary-2025-27-d54-total-typed-not-summed",
+  "snapshot": "fd5156533379",
+  "unit": "source-summary-2025-27-r0050-r0065",
+  "category": "hardcoded-value",
+  "cells": [
+    "Source Summary 2025-27!D54"
+  ],
+  "claim": "The two-year total for the cancelled-campaign costs is typed as 784,000 and not added up from the two yearly amounts beside it. If GiveWell revises the yearly amounts, the two yearly costs per cycle move but the two-year cost per cycle that the model copies does not.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-27!A54",
+      "value": "Costs from cancelled '24-'25 campaign expected to be incurred in first half of 2025, plus management fee"
+    },
+    {
+      "cell": "Source Summary 2025-27!B54",
+      "value": 392000
+    },
+    {
+      "cell": "Source Summary 2025-27!C54",
+      "value": 392000
+    },
+    {
+      "cell": "Source Summary 2025-27!D54",
+      "value": 784000
+    },
+    {
+      "cell": "Source Summary 2025-27!D50",
+      "formula": "=SUM(B50:C50)"
+    },
+    {
+      "cell": "Source Summary 2025-27!D52",
+      "formula": "=SUM(B52:C52)"
+    },
+    {
+      "cell": "Source Summary 2025-27!D55",
+      "formula": "=D52+D54"
+    },
+    {
+      "cell": "Mozambique analysis (including !H5",
+      "formula": "='Source Summary 2025-27'!D55"
+    }
+  ],
+  "expected": "D54 should be the sum of B54 and C54, as the other cost lines in the Total column are.",
+  "proposed_fix": [
+    {
+      "cell": "Source Summary 2025-27!D54",
+      "formula": "=SUM(B54:C54)"
+    }
+  ],
+  "explanation": "The note on A54 gives the amount as 'roughly $700k'. With the 12% fee that is 784,000, split evenly over the two years. The three typed cells agree today. Every budget line in column D above this row is a sum of columns B and C, and D55 adds D54 to such a sum. The estimate is the kind of entry GiveWell would update when the actual closing costs are known. Entering it in the yearly cells, where the two yearly analyses read it, would leave the headline unchanged without warning. An innocent reading is that 784,000 is the entered figure and the yearly cells are its split, but then those should be formulas and they are typed too. Another agent raised this as a handoff; I reached the same view and tested it again.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today. Test: raise the estimate to $750,000, or 420,000 a year with the fee. As built, the yearly costs per cycle move (F24 2.49722915 to 2.504519216, G24 2.313275252 to 2.319882647) but the two-year figure the model copies, Mozambique analysis (including !H24, stays at 2.400734111. With the correction H24 becomes 2.407666074. In givewell-smc, Inputs!P16 =2.407666*0.9 moves Main CEA!P193 from 8.470949855 to 8.450864128 (-0.2%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
