@@ -1,0 +1,63 @@
+{
+  "finding": "uganda-i57-skips-current-dhs",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Uganda!D5, I5, D27, I27, D57:D58, I57:I58, Source DHS estimates!B13600:I13772, and parallel manual-entry DHS tabs (Nigeria!K27, K57:K58 and DRC!H27, H57:H58) via trace.py, lookup.py, and recalc.py. Because Uganda's 2022 DHS is not yet in STATcompiler (Source DHS estimates), GiveWell manually entered 2022 1-59m all-cause mortality in both Uganda!D27 ('=52-22' = 30) and Karamoja Uganda!I27 ('=56-7' = 49). Where a DHS estimate is manually entered in row 27 (such as Uganda!D57:D58 and Nigeria!K57:K58), row 57 compares STATcompiler index 1 vs. index 2 (2016 vs. 2011) and row 58 divides row 27 by STATcompiler index 1 (current vs. prior DHS, matching I58's own note). On Uganda!I57:I58, however, the author left the unadjusted STATcompiler-only template formulas comparing index 2 vs. index 3 in I57 and index 1 vs. index 2 in I58. Because STATcompiler holds only two non-blank 10-year Karamoja mortality rows (2016 DHS at row 13667: 102-30=72; 2011 DHS at row 13772: 153-29=124), I57 errors out to '-' and I58 displays the 2016-vs-2011 change (-41.94%) in place of the 2022-vs-2016 change (49/72 - 1 = -31.94%). Because I57:I58 are diagnostic trend cells with 0 readers and are not copied to givewell-smc, category (wrong-reference; or logic-slip/inconsistent-formula) and impact (latent) are accurate.",
+  "impact_check": "Independently ran recalc.py comparing 2016 vs. 2011 in I57 and I27 vs. 2016 in I58: Uganda!I57 changes from '-' to -0.4193548387 and Uganda!I58 changes from -0.4193548387 to -0.3194444444 (+23.8% of original magnitude), while Uganda!H52 (248.488577) and all model-copied outputs remain unchanged.",
+  "evidence": [
+    {
+      "cell": "Uganda!I5",
+      "value": "DHS (2022)"
+    },
+    {
+      "cell": "Uganda!D27",
+      "formula": "=52-22",
+      "value": 30
+    },
+    {
+      "cell": "Uganda!I27",
+      "formula": "=56-7",
+      "value": 49
+    },
+    {
+      "cell": "Uganda!D58",
+      "value": -0.1891891892
+    },
+    {
+      "cell": "Uganda!I57",
+      "value": "-"
+    },
+    {
+      "cell": "Uganda!I58",
+      "value": -0.4193548387
+    },
+    {
+      "cell": "Source DHS estimates!C13667",
+      "value": "2016 DHS"
+    },
+    {
+      "cell": "Source DHS estimates!F13667",
+      "value": 30
+    },
+    {
+      "cell": "Source DHS estimates!H13667",
+      "value": 102
+    },
+    {
+      "cell": "Source DHS estimates!C13772",
+      "value": "2011 DHS"
+    },
+    {
+      "cell": "Source DHS estimates!F13772",
+      "value": 29
+    },
+    {
+      "cell": "Source DHS estimates!H13772",
+      "value": 153
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
