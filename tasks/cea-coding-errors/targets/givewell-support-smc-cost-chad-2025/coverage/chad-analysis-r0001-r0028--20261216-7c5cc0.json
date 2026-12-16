@@ -1,0 +1,31 @@
+{
+  "unit": "chad-analysis-r0001-r0028",
+  "snapshot": "b37350765fc4",
+  "completed": true,
+  "checked": "Read all 28 rows. Traced every formula row (5 to 13, 17, 20, 24 to 28) reference by reference with trace.py --brief: rows 5 to 7 read the Malaria Consortium total with management fee, third-party funding and government contribution of the same year's column in Source Summary 2025-26; rows 9, 17 and 28 read target population, person-months and number of cycles of the same year; column H sums both years or, in row 28, weights cycles by population times coverage. Checked that the three cost shares add to 1 and that the two output cells (G25, G27) are the 2026 column that the notes on the model cells (givewell-smc Inputs!J11, J13) describe. Ran whence.py on the typed adjustments: E18 0.939 rounds the cited cell (Calc Adherence adjustment!B42, 0.938700566), E19 0.85 matches the 15% discount in its note. Compared the tab row by row, formulas only, with the analysis tabs of the Chad 2026, Cote d'Ivoire, Mozambique, South Sudan and Uganda cost workbooks.",
+  "not_checked": "The adherence figures behind the cited cell in the source workbook were read (rows 33 to 57 of that tab) but not recomputed. The 15% self-report discount is a judgement and has no source to compare with.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Chad analysis!B24, F24:H24",
+      "suspicion": "The label says total costs / total person-months of coverage, but the divisor is row 20, the person-months after the adherence and self-report adjustments, not row 17 of that name.",
+      "why_dismissed": "Row 20 is itself called adjusted total person-months of coverage, and all five sister workbooks divide by the adjusted row under the same label. Imprecise wording, not a slip."
+    },
+    {
+      "cells": "Chad analysis!F12:H12",
+      "suspicion": "F7/F9 lacks the $ that rows 10 and 11 have on the row of the divisor.",
+      "why_dismissed": "It reads the right cell in every column, and the sister workbooks have the same formula."
+    },
+    {
+      "cells": "Chad analysis!H9",
+      "suspicion": "The total target population adds the same districts in two years.",
+      "why_dismissed": "The costs in H5:H8 also cover two years, so H10:H13 is a cost per child per year, consistent with F and G."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "About the model, not this workbook: givewell-smc Inputs!J11:J13 (Chad's cost split) are still typed from this older workbook (2026, ten districts), while J8, J16 and J17 were moved to the newer 2026-27 Chad workbook, whose 2027 split is 0.895946832 / 0 / 0.104053168. A coverage record in givewell-smc already weighs this and leaves it unfiled because the values match the workbook their own note links. I re-ran it: setting J11 and J13 to the 2027 split moves Inputs!J4 from 16.35764776 to 16.45992953 (+0.63%).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
