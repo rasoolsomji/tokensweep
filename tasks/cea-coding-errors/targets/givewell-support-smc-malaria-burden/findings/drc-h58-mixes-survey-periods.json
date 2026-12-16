@@ -1,0 +1,100 @@
+{
+  "id": "drc-h58-mixes-survey-periods",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "drc-r0049-r0078",
+  "category": "unit-mismatch",
+  "cells": [
+    "DRC!H58",
+    "DRC!K58",
+    "DRC!N58",
+    "DRC!Q58"
+  ],
+  "claim": "The four provincial DHS mortality trends in DRC row 58 divide a figure built from the 2023 national five-year death rate by Katanga's 2013-14 ten-year death rate, so Katanga cancels out and the -17% shown is not a provincial trend.",
+  "evidence": [
+    {
+      "cell": "DRC!H58",
+      "value": -0.1707317073
+    },
+    {
+      "cell": "DRC!D58",
+      "value": -0.1052631579
+    },
+    {
+      "cell": "DRC!H27",
+      "value": 71.31707317
+    },
+    {
+      "cell": "DRC!D27",
+      "formula": "=92-24"
+    },
+    {
+      "cell": "DRC!D27",
+      "value": 68
+    },
+    {
+      "cell": "Source DHS estimates!D2732",
+      "value": "Ten years preceding the survey"
+    },
+    {
+      "cell": "Source DHS estimates!H2732",
+      "value": 112
+    },
+    {
+      "cell": "Source DHS estimates!F2732",
+      "value": 30
+    },
+    {
+      "cell": "Source DHS estimates!D2759",
+      "value": "Ten years preceding the survey"
+    },
+    {
+      "cell": "Source DHS estimates!H2759",
+      "value": 121
+    },
+    {
+      "cell": "Source DHS estimates!F2759",
+      "value": 35
+    },
+    {
+      "cell": "Source DHS estimates!D2731",
+      "value": "Five years preceding the survey"
+    },
+    {
+      "cell": "Source DHS estimates!H2731",
+      "value": 104
+    },
+    {
+      "cell": "Source DHS estimates!F2731",
+      "value": 28
+    }
+  ],
+  "expected": "A dash, because there is no 2023 provincial death rate to compare with 2013-14. If a figure is wanted, it can only repeat the national change on matching periods, -10.5%, as in D58.",
+  "proposed_fix": [
+    {
+      "cell": "DRC!H58",
+      "value": "-"
+    },
+    {
+      "cell": "DRC!K58",
+      "value": "-"
+    },
+    {
+      "cell": "DRC!N58",
+      "value": "-"
+    },
+    {
+      "cell": "DRC!Q58",
+      "value": "-"
+    }
+  ],
+  "explanation": "Row 58 is meant to show how the death rate in each place changed between the last two surveys. The 2023 survey has no provincial death rates yet, so H27 estimates one: Katanga's 2013-14 rate over the national 2013-14 rate (86/82, both over ten years), times the 2023 national rate (68, over five years). H58 then divides H27 by Katanga's 2013-14 rate (86). The 86 cancels, leaving 68/82-1 = -17.1%. That compares a national five-year figure with a national ten-year figure. On matching five-year periods the national change is 68/76-1 = -10.5%, which is what D58 shows. The extra fall comes only from the change of period, and all four provinces show the same number. The same formula works on the Nigeria tab, where the typed 2023 state figures come from the survey's own ten-year table. The note on H27 explains the proxy and accepts mixing periods when comparing levels between places. The note on row 58 says only that the cell compares the current estimate with the previous survey, and does not say the result holds no provincial information.",
+  "impact": {
+    "size": "latent",
+    "basis": "The four cells themselves are wrong, but nothing reads them and no model cell uses them. Test of the cancelling: setting Katanga's 2013-14 under-five rate (Source DHS estimates!H2759) from 121 to 150 moves H27 from 71.317 to 95.366 and H57 from -18.1% to +9.5%, while H58 stays at -0.1707317073. Replacing H58 with a dash leaves H52, the rate copied to the SMC model, at 379.4009649."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
