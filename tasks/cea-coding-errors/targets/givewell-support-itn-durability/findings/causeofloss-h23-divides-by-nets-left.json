@@ -1,0 +1,57 @@
+{
+  "id": "causeofloss-h23-divides-by-nets-left",
+  "snapshot": "4165e6cd6273",
+  "unit": "causeofloss-r0001-r0042",
+  "category": "transcription-error",
+  "cells": [
+    "CauseOfLoss!H23"
+  ],
+  "claim": "The share of lost Benin Interceptor G2 nets that were given away by 24 months divides by 359, which is the number of nets still present, instead of 461, the number lost.",
+  "evidence": [
+    {
+      "cell": "CauseOfLoss!H23",
+      "formula": "=271/359"
+    },
+    {
+      "cell": "CauseOfLoss!G23",
+      "formula": "=201/247"
+    },
+    {
+      "cell": "CauseOfLoss!I23",
+      "formula": "=540/655"
+    },
+    {
+      "cell": "Attrition!G2",
+      "formula": "=247/E2"
+    },
+    {
+      "cell": "Attrition!H2",
+      "formula": "=461/E2"
+    },
+    {
+      "cell": "Attrition!I2",
+      "formula": "=655/E2"
+    },
+    {
+      "cell": "PhysicalDecay!L3",
+      "formula": "=299/359"
+    }
+  ],
+  "expected": "271/461, or 58.8% instead of 75.5%.",
+  "proposed_fix": [
+    {
+      "cell": "CauseOfLoss!H23",
+      "formula": "=271/461"
+    }
+  ],
+  "explanation": "The table is headed 'Of total attrition, share of nets given away after...'. Every other count ratio in the Benin rows divides by the number of nets lost, as used on the Attrition tab: 122, 247 and 655 in this row, 181, 351, 540 and 756 in the next, and 372 and 638 in the third. Only H23 does not. 461 nets had been lost by 24 months, and 820 - 461 = 359 were left. PhysicalDecay!L3 uses 359 as its base for nets still present. No note mentions it.",
+  "impact": {
+    "size": "latent",
+    "basis": "The cell is wrong today, but no formula reads it, because the averages in rows 41 and 42 leave out the Benin rows (see the finding causeofloss-f41-average-skips-benin). recalc.py with H23 =271/461: H23 0.7549 -> 0.5879 and nothing else changes. Once the average includes Benin it matters: CauseOfLoss!H41 is 0.6026 with H23 as it stands and 0.5872 with it corrected. No current model takes a number from this workbook."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
