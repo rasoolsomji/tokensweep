@@ -1,0 +1,25 @@
+{
+  "finding": "aggregated-estimates-k13-weights-missing-mics",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing rows 2 to 13, before seeing that it was filed. (An earlier review by the same model already confirms it; this one only records the independent find.) The columns of row 13 each use the sources the country has: Chad drops AMF, Guinea drops MICS, Nigeria drops both, and the weights of the dropped sources leave the divisor too. Uganda and Zambia have a dash for MICS, like Guinea, but carry the four-source formula of DRC and Togo. The dash counts as zero and its 40% weight stays in the divisor. Setting the MICS weight C11 to 0 is a clean test: K13 and L13 move to exactly the corrected values, while G13 does not move. The note on C2 sets out the weights and gives no exception for these two countries. The proposed fix is right for all three blocks.",
+  "impact_check": "Corrected like column G: K13 0.0292141777 -> 0.04869029616, L13 -0.02743759661 -> -0.04572932769, L18 0.6986257198 -> 0.6921473068, L36 1.765831032 -> 1.783843364, K54 and L54 unchanged. Model Main CEA!P239: 8.24394875 as published (inputs 0.70 and 1.77), 8.208747473 with 0.69 and 1.78 (-0.43%). At full precision it is 8.21687804 with the old figures and 8.240411118 with the corrected ones (+0.29%). Small either way; the sign depends on rounding.",
+  "evidence": [
+    {
+      "cell": "Aggregated estimates!K13",
+      "formula": "=(SUMPRODUCT({K9,K10,K11,K12},{$C9,$C10,$C11,$C12})/SUM($C9,$C10,$C11,$C12))"
+    },
+    {
+      "cell": "Aggregated estimates!K11",
+      "value": "-"
+    },
+    {
+      "cell": "Aggregated estimates!G13",
+      "formula": "=SUMPRODUCT({G9,G10,G12},{$C9,$C10,$C12})/SUM($C9,$C10,$C12)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
