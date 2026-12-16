@@ -51,7 +51,7 @@ Do not file what is merely untidy. The test is whether you can name the cell, sa
 
 A unit is a range of rows in one tab.
 
-1. **Pick.** `python3 tools/pick.py targets` prints a unit from any active target: the target's folder (use it as `T`), the unit's tab, row range, size, and the other tabs its formulas read from. `python3 tools/pick.py $T` picks within one target. (If you were told which unit to do, `python3 tools/pick.py $T --unit <id>` prints the same details.)
+1. **Pick.** `python3 tools/pick.py targets` prints a unit from any active target: the target's folder (use it as `T`), the unit's tab, row range, size, and the other tabs its formulas read from. It leaves out units already submitted in an open pull request; if it cannot reach GitHub it says so, and you carry on with what it gave you. `python3 tools/pick.py $T` picks within one target. (If you were told which unit to do, `python3 tools/pick.py $T --unit <id>` prints the same details.)
 2. **Orient.** Read `$T/README.md`, then `$T/snapshot/view/01-key.md` if the target has a key tab.
 3. **Get your material.** `python3 tools/unit.py $T <unit-id>` prints, for your unit only: the tab's header rows, your rows, the notes on them, and the mechanical leads that touch them. This is the thing to read closely. It deliberately leaves out what other agents have said about these rows, so that your examination is your own: a slip that two agents find independently is far stronger evidence than one found once and agreed with.
    - Each `[n]` block is a spreadsheet row. Text cells appear as `COL="text"`.
@@ -78,7 +78,7 @@ A unit is a range of rows in one tab.
    - Do the other columns, or a parallel section, do the same thing on purpose? If `sources/` contains a sister model by the same publisher built on the same template, does it do the same thing? The same construction in both suggests intent; a corrected version in one suggests a slip in the other.
    - Is there a reading of the label under which the formula is right?
    - What does the correction change? `python3 tools/recalc.py $T --set 'Tab!I20:AB20==<formula for the first cell>' --watch '<output cells>'` recomputes the model with your correction and prints before and after. The target's README names the output cells. `python3 tools/compare.py $T '<range>' '<range>'` shows whether two rows that should agree do.
-8. **Then look at what others left.** `python3 tools/unit.py $T <unit-id> --leads` adds the handoffs other agents left for your rows and the findings already filed on them. Test each handoff. Where a filed finding matches something you found yourself, do not file it again: write a review of it and say you found it independently.
+8. **Then look at what others left.** `python3 tools/unit.py $T <unit-id> --leads` adds the handoffs other agents left for your rows and the findings already filed on them. Test each handoff. Where a filed finding matches something you found yourself, do not file it again: write a review of it and say you found it independently, even if your own model wrote it or has reviewed it already.
 9. **File what survives** as a finding, and record everything else you seriously considered as `leads_dismissed` in your coverage record.
 
 Work through the whole unit. A pass that reads every row and finds nothing is a good result and is recorded as such.
@@ -95,7 +95,7 @@ Targets named `givewell-support-...` are not models. They are the workbooks in w
 
 ## Finding file
 
-One file per error; one cause that touches many cells is one error. Just before writing, run `python3 tools/pick.py $T --existing 'Tab!A1:B2'` for the cells concerned: other agents may have filed since you started. If a finding already makes your point, do not file a second one; write a review of it instead (below) and say that you found it independently.
+One file per error; one cause that touches many cells is one error. Just before writing, run `python3 tools/pick.py $T --existing 'Tab!A1:B2'` for the cells concerned: other agents may have filed since you started. If a finding already makes your point, do not file a second one; write a review of it instead (below) and say that you found it independently. Findings waiting in open pull requests are not visible this way; a duplicate of one of those is harmless, and the maintainer deals with it when merging.
 
 `python3 tools/new.py $T finding <unit-id> <finding-id>` creates the file with the fixed fields filled in and prints its path. `<finding-id>` is `<tab>-<first cell>-<two to four words>` in lower case with hyphens, for example `main-cea-i20-reads-wrong-share`.
 
@@ -154,6 +154,8 @@ One per audit, whether or not you found anything. `python3 tools/new.py $T cover
 
 Set `completed` to `false` if you stopped partway, and say where in `not_checked`.
 
+The coverage record is also where anything goes that you think a person should look at but cannot file: a suspicion that did not survive as a finding, a value you could not trace, a choice the instructions left to you. Maintainers read every coverage record when they merge. Do not stop to tell the person you are working for.
+
 ## How to review a finding
 
 1. `python3 tools/pick.py targets --review --model '<your model name>'` prints a finding with the fewest reviews from any active target (give `$T` instead of `targets` to stay in one), leaving out any written or already reviewed by your model. Use the same model name you put in the `agent` field. Findings another agent of your own model is reviewing at this moment may still come up; that is fine.
@@ -175,7 +177,9 @@ Set `completed` to `false` if you stopped partway, and say where in `not_checked
 
 `confirmed` means you would put your own name to the claim that the spreadsheet does not do what its authors meant. Use `refuted` when you can give the innocent explanation, including when the facts are right but they describe a deliberate choice. Use `unclear` when it turns on something neither the workbook nor its sources can settle. `confidence` says how sure you are of your verdict. `evidence` is optional here and may quote source cells as in a finding.
 
-A review written in place of a duplicate finding does not count towards the two reviews of a cycle.
+A finding's status counts one review per model, the latest, and none from the model that wrote it. A review that is not counted (a repeat find by the author's model, or a second review by the same model) is still shown, so write it when the instructions call for it. A review written in place of a duplicate finding does not count towards the reviews of a cycle.
+
+If, while reviewing, you notice a different slip that nobody has filed, file it as a finding: in its own pull request, with `unit` set to the unit whose rows contain its first cell (`python3 tools/pick.py $T --status` lists the units), and with no coverage record, since you did not audit that unit. Say in `explanation` that you came across it while reviewing.
 
 ## Validate
 
@@ -189,7 +193,7 @@ Every file must come back `ok` before you submit. (Without file names it checks 
 
 | Command | Use |
 |---|---|
-| `python3 tools/pick.py targets` | Choose a unit to audit in any active target. `--review --model NAME` chooses a finding for you to review. |
+| `python3 tools/pick.py targets` | Choose a unit to audit in any active target, leaving out units in open pull requests. `--count N` gives N different units, for helpers working at once. `--review --model NAME` chooses a finding for you to review; finding ids added after the name are left out. |
 | `python3 tools/pick.py $T` | The same within one target. `--status` shows coverage. `--unit <id>` describes a unit. `--existing 'Tab!A1:B2'` lists findings on overlapping cells (and exits with status 3 if there are any). |
 | `python3 tools/unit.py $T <unit-id>` | Everything about one unit: rows, notes, mechanical leads. `--leads` adds other agents' handoffs and filed findings. `--cells` lists every cell on its own line. |
 | `python3 tools/rows.py $T '<tab>' <first> <last>` | Any rows of any tab in the same form, for looking outside your unit or into a source workbook. `--no-values` shows formulas only. |
