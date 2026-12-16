@@ -1,0 +1,33 @@
+{
+  "unit": "calcs-r0001-r0094",
+  "snapshot": "b74f1f71aea9",
+  "completed": true,
+  "checked": "Read all rows 1 to 94. Every country row has the same two formulas, confirmed by counting the patterns. Checked the lookup ranges against the first and last data rows of both pasted tabs, and the anchoring of the column headers and country names. With a script that only reads, checked for every country in rows 5 to 133 that its name appears in 'ByCountry' and in 'GBD data', that each country and disease appears once in 'GBD data', that each country name has one location id and each disease name the right cause id, that all rates are deaths for both sexes and all ages in 2019, and that the headers Malaria, HIV and HIV/Aids, and Tuberculosis match the names used in the two pasted tabs. Read the resulting values for plausibility.",
+  "not_checked": "The pasted tabs were not compared with the Global Fund or IHME websites. The location ids were looked over but not compared with an official list.",
+  "findings": [
+    "calcs-e5-lookup-skips-afghanistan"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Calcs!E69:G69, Calcs!E132:G132",
+      "suspicion": "Kosovo and Zanzibar are missing from the burden data, so the lookup gives 0 and the weighted average counts their money at zero burden.",
+      "why_dismissed": "They are truly absent from the pasted data. The amounts are small (Zanzibar 30 million dollars of malaria money out of 16.7 billion) and Kosovo has no malaria money. Treating them as zero may have been accepted."
+    },
+    {
+      "cells": "Calcs!B5:D133",
+      "suspicion": "Multi-country grants and the TB/HIV, RSSH and Multicomponent lines in 'ByCountry' are not picked up.",
+      "why_dismissed": "They cannot be assigned to one country or one disease, and the columns are labelled by single disease."
+    },
+    {
+      "cells": "Calcs!F5:F133",
+      "suspicion": "The header 'HIV/Aids' differs from 'HIV/AIDS' in the data.",
+      "why_dismissed": "SUMIFS ignores case, and the values are found."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
