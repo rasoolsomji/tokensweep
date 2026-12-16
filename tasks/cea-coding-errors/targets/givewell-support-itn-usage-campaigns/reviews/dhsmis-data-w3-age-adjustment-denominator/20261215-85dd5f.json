@@ -1,0 +1,21 @@
+{
+  "finding": "dhsmis-data-w3-age-adjustment-denominator",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked the definition at both ends. At the source, W = (H-G)/H, where H is use among ages 0-4 and G use in the whole population: the gap as a share of the children's rate. At the destination, Main CEA!I44 = I42*(1+I43), where I42 is use in the whole target population and I43 is this adjustment: the gap has to be a share of the overall rate. The two do not match, and the model's own note on Inputs!E167 says which is meant: 'We adjust ITN usage upwards by 12% for children under age 5 relative to the overall population'. A round trip shows the error: Uganda 2016 has 55% overall and 62% for under-fives, and 55% raised by W123 (11.29%) gives 61.2%, not 62%. I looked for a conversion in between (GW summary, Aggregated estimates rows 39-54) and there is none, only weighting. The third source in the same average is built the other way: the AMF tab's AG3 is (AC3-AF3)/AF3, with the overall share as the base. The header, 'Implied adjustment for usage among age 0-4', fits the corrected formula and gives no reason for the published one. The MICS tab has the same formula in Q3:U16. The fix is right. One caveat on size: the mean of survey ratios is sensitive to surveys with very low net use, so the authors may prefer another average once the base is corrected; the direction does not change. Inputs!J26 (Côte d'Ivoire, 0.125503) comes from elsewhere and I also left it alone.",
+  "impact_check": "With (H3-$G3)/$G3 in DHSMIS data!W3:AA135 and MICS data!Q3:U16: D39 0.1694503051 -> 0.2251024449, D40 0.1346897423 -> 0.1725052814, D41 0.1025082546 -> 0.1183115854, D54 0.1238130829 -> 0.1532980079. Model with Inputs!I26 and K26:AC26 at 0.1532980079: every location but Côte d'Ivoire rises, from +2.27% (Zambia, P239 8.24394875 -> 8.431304926) to +2.60% (Ituri, L239 17.46647272 -> 17.92094716); L260 3328.194917 -> 3243.792038.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!W123",
+      "formula": "=IFERROR((H123-$G123)/H123,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!AG3",
+      "formula": "=(AC3-AF3)/AF3"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
