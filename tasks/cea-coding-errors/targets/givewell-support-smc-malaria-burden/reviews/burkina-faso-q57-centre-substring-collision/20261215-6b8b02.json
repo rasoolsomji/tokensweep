@@ -1,0 +1,25 @@
+{
+  "finding": "burkina-faso-q57-centre-substring-collision",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Replayed the lookups on the DHS tab. Q4 is 'Centre' and the trend formulas keep every region whose name contains it, then take matches 1, 2 and 3. In sheet order the first prevalence matches are Centre 12.1, Centre-Sud 41.2 and Centre-Est 19.7, and the first ten-year mortality matches are Centre 39/18, Centre-Sud 52/20 and Centre-Est 58/24, all from the 2021 survey. These reproduce the four published values exactly: 12.1/41.2-1 = -70.6%, 41.2/19.7-1 = +109.1%, 21/32-1 = -34.4%, 32/34-1 = -5.9%. So cells labelled as changes over time compare neighbouring regions in one year. The authors met this problem before: Q22 and Q27 on the same tab search for the full name 'Regions : Centre (including Ouagadougou) (L1)'. Filtering that way gives prevalence of 12.1 (2021), 13.5 (2017-18) and 19.2 (2014), and mortality in 2021 and 2010 only, since the 2003 region excludes Ouagadougou. The fix and the dash for Q57 are right.",
+  "impact_check": "By hand from the exact-name rows: Q58 = (39-18)/(93-27)-1 = -68.2%, Q61 = 12.1/13.5-1 = -10.4%, Q60 = 13.5/19.2-1 = -29.7%, Q57 has no third comparable survey. trace.py shows no reader for any of the four, so no burden figure and no model input moves.",
+  "evidence": [
+    {
+      "cell": "Burkina Faso!Q4",
+      "value": "Centre"
+    },
+    {
+      "cell": "Source DHS estimates!Q1035",
+      "value": 41.2
+    },
+    {
+      "cell": "Source DHS estimates!Q1071",
+      "value": 13.5
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
