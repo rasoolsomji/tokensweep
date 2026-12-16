@@ -1,0 +1,62 @@
+{
+  "finding": "nigeria-j57-reuses-2021-counts",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Nigeria!J10, J14, J26, J28, C57:C62, and J57:BF62 alongside Source GBD estimates!CM:EJ via trace.py, rows.py, and recalc.py. In rows 26 and 28 (which compute 2021 1-59 month all-cause and malaria mortality rates), the author backed out 2021 state populations by dividing 2021 U5 and late-neonatal malaria death counts in J14 and J10 by 2021 malaria mortality rates in Source GBD estimates column EG. When building the 'Time trend abnormalities' rows 57-62 across all nine state GBD columns (J, P, V, AB, AH, AN, AT, AZ, BF), the author copied those 2021 rate expressions and updated the year strings ('2019', '2020', '2021', '2022') inside the inline filter() calls, but left the cell references J14..BF14 and J10..BF10 fixed to 2021 malaria death counts. Dividing 2021 malaria death counts by 2019, 2020, or 2022 malaria mortality rates does not recover those years' populations—it scales inversely with the malaria mortality rate. In Bauchi (J57), because malaria mortality rose +11.3% from 2019 to 2020, the inferred 2020 population denominator shrinks artificially and flips a true -3.96% decrease in 1-59m all-cause mortality (consistent with the -4.58% national GBD change in C57) into a spurious +8.06% increase. In rows 60-62, the common (J14-J10) numerator largely cancels, leaving a small residual distortion from fixing the U5-to-late-neonatal death mix at 2021. Because rows 57-62 are diagnostic trend checks with zero downstream readers and are not copied to givewell-smc, category (wrong-reference) and impact (latent) are accurate.",
+  "impact_check": "Independently recomputed Bauchi 2019-2022 rates from Source GBD estimates (columns CS, DF, DT, EG): pairing each year's own malaria death counts in DT with its rates in EG changes Nigeria!J57 from +0.08059496574 to -0.03963926682 (-0.03965138207 if early-neonatal population CS/DF is also subtracted as in J26), J58 from -0.05580650238 to -0.04231925225, J59 from -0.09468301727 to -0.08649493424, and J60 from +0.1133397034 to +0.1133142485 (+0.1133002037 with early-neonatal subtraction). Output cells I52..BE52 (copied to givewell-smc Inputs!Q30:Y30) are completely unchanged.",
+  "evidence": [
+    {
+      "cell": "Nigeria!A57",
+      "value": "Percentage change in all-cause mortality, 2020 vs. 2019"
+    },
+    {
+      "cell": "Nigeria!C57",
+      "value": -0.04579603124
+    },
+    {
+      "cell": "Nigeria!J57",
+      "value": 0.08059496574
+    },
+    {
+      "cell": "Nigeria!J60",
+      "value": 0.1133397034
+    },
+    {
+      "cell": "Nigeria!J14",
+      "formula": "=sum(J9:J12)",
+      "value": 6310.369098
+    },
+    {
+      "cell": "Nigeria!J10",
+      "value": 159.3470041
+    },
+    {
+      "cell": "Source GBD estimates!DS20",
+      "value": "2019"
+    },
+    {
+      "cell": "Source GBD estimates!DT20",
+      "value": 5687.590819
+    },
+    {
+      "cell": "Source GBD estimates!DS168",
+      "value": "2020"
+    },
+    {
+      "cell": "Source GBD estimates!DT168",
+      "value": 6399.822319
+    },
+    {
+      "cell": "Source GBD estimates!DS316",
+      "value": "2021"
+    },
+    {
+      "cell": "Source GBD estimates!DT316",
+      "value": 6310.369098
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
