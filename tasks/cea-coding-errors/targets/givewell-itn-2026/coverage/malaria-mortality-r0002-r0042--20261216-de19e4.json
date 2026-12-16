@@ -1,0 +1,51 @@
+{
+  "unit": "malaria-mortality-r0002-r0042",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row from 4 to 42 in order, with its label, unit, formula and values in all columns I:AC. Followed the references of every formula row in column J with trace.py --brief, and of N28, N40, N42, I34 and I38:J38 in full including their readers. Pull rows (8:11, 16:19, 22, 24, 25, 27, 31, 32, 35:37, 39, 41) each read the Inputs row with the same label in their own column. Recomputed the mortality rate in row 28 by hand from the populations, deaths and three adjustments for Chad and Côte d'Ivoire, and from the typed state rate and adjustments for Borno and Lagos; all agree. Worked through each branch of the nested IFs in rows 34 and 38 for the columns that reach them. Read the Inputs rows 118 to 164 and their notes, since most rows here copy them. Compared the typed state death rates (Inputs row 131, Q:AC) and the 1-59-month populations (Inputs row 139) with the cited workbook (sources/1ipbxHxnFw, 'Nigeria 2023' rows 11 and 20): all thirteen state rates match after rounding, the state order is the same, and the Global Fund and PMI populations equal the sums of that tab's 13 and 11 states. Read Main CEA rows 94 to 112 to check that rows 28 and 42 are used in the units they are stated in (both plain fractions; the SMC term is subtracted once). Compared the tab with the 2024 nets model's 'Counterfactual malaria' rows 8 to 26. The SMC target populations (Inputs row 138) and the subnational adjustments for Chad, Ituri, Kasai Oriental and Zambia (Inputs row 135) match their cited workbooks.",
+  "not_checked": "The 'GBD estimates' lookups behind Inputs rows 121 to 130 were not re-derived (the audit of Inputs rows 118 to 164 did that). The adjustment percentages in Inputs rows 132 and 133, the other row 135 adjustments that are not zero (Côte d'Ivoire, DRC, Lagos) and the SMC deaths averted in row 143 were not confirmed against any source, and their cited analyses for Nigeria and SMC are unpublished, so I could not check them. For the rows that copy Inputs I followed references one column at a time only for column J; for the others I relied on the exact grouping shown by unit.py.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Malaria mortality!K38:AC38",
+      "suspicion": "The weighted branch is (share of children in SMC areas x chance nets are spread evenly) + chance nets go to non-SMC areas. Adding the last term in full looks backwards. This is the handoff left by the audit of Inputs rows 118 to 164.",
+      "why_dismissed": "There is a reading under which it is right. The row weights the SMC adjustment for the people the grant's nets reach. If existing nets would have gone to non-SMC areas, the grant's nets are the ones covering SMC areas, so that case counts in full. Two audits of the 2024 model reached the same view. No column uses the branch now: row 36 holds a dash in K:AC, and I38:J38 are typed."
+    },
+    {
+      "cells": "Malaria mortality!J38",
+      "suspicion": "A typed 0.2 for Côte d'Ivoire in a calculated row, with no note, while the Inputs cells meant to feed it (J141:J142) are blank.",
+      "why_dismissed": "It looks like a judgement entered in place, like the typed 1 for Chad beside it, which has a note. Nothing in the workbook gives a different figure for it, so I cannot show it is wrong. Raising it to 0.3 moves Main CEA!J239 from 15.41 to 15.32."
+    },
+    {
+      "cells": "Malaria mortality!I34:AC34",
+      "suspicion": "IF(I31=\"-\",IF(I32=\"-\",\"-\"),...) has no value for the case where the SMC target is a dash but a population is entered, so it returns FALSE.",
+      "why_dismissed": "Tested by setting Inputs!K139 to 1000: rows 34 and 38 show FALSE, row 40 stays 0 and Main CEA!K239 does not move. Zero is the right SMC adjustment in that case, so it is untidy and harmless."
+    },
+    {
+      "cells": "Malaria mortality!T34, X34, Z34",
+      "suspicion": "The SMC target exceeds the whole 1-59-month population in Borno (2,051,770 against 843,152), FCT and Kogi.",
+      "why_dismissed": "The formula caps the share at 1 on purpose, and the targets and populations both match their cited workbooks. The sources disagree about population; that is not a slip here."
+    },
+    {
+      "cells": "Malaria mortality!Q28, T28",
+      "suspicion": "The cited workbook recommends lowering Abia's GBD rate (0.51% to 0.43%) and raising Borno's (0.28% to 0.33%), but the model uses the unadjusted rates.",
+      "why_dismissed": "The model applies its own state adjustments for all-cause mortality and malaria share in rows 24 and 25, so the workbook's separate corrections may have been left out on purpose. I cannot show which was intended."
+    },
+    {
+      "cells": "Malaria mortality!E26",
+      "suspicion": "A row for a Ghana campaign in a model with no Ghana column, read by nothing and left out of row 28.",
+      "why_dismissed": "A leftover from an internal version. It is empty in every column, so nobody could be misled about a number."
+    },
+    {
+      "cells": "Malaria mortality!AD35",
+      "suspicion": "Reads an empty cell one column past the table.",
+      "why_dismissed": "A stray fill that nothing reads."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
