@@ -1,0 +1,49 @@
+{
+  "id": "declines-in-malaria-mortality-a-a6-ratio-label-reversed",
+  "snapshot": "1d5c58945fc2",
+  "unit": "declines-in-malaria-mortality-a-r0001-r0007",
+  "category": "label-mismatch",
+  "cells": [
+    "Declines in malaria mortality a!A6"
+  ],
+  "claim": "The label in A6 states the ratio upside down: it says the fall in malaria cases over the fall in malaria deaths, but B7 multiplies the share for cases by B6, which only works if B6 is deaths over cases.",
+  "evidence": [
+    {
+      "cell": "Declines in malaria mortality a!A6",
+      "value": "Ratio of decline in malaria cases attributable to insecticide-treated nets to declines in malaria mortality attributed to insecticide-treated nets"
+    },
+    {
+      "cell": "Declines in malaria mortality a!B6",
+      "value": 1
+    },
+    {
+      "cell": "Declines in malaria mortality a!A5",
+      "value": "Percentage of decline in malaria cases attributable to insecticide-treated nets, 2000 to 2015"
+    },
+    {
+      "cell": "Declines in malaria mortality a!B7",
+      "formula": "=B4*B5*B6"
+    },
+    {
+      "cell": "Declines in malaria mortality a!A7",
+      "value": "Declines in malaria mortality attributable to insecticide-treated nets, children under 5, sub-Saharan Africa, 2000 to 2015"
+    }
+  ],
+  "expected": "The label should read the other way round: the ratio of the decline in malaria mortality attributable to nets to the decline in malaria cases attributable to nets. The formula in B7 can stay as it is.",
+  "proposed_fix": [
+    {
+      "cell": "Declines in malaria mortality a!A6",
+      "value": "Ratio of decline in malaria mortality attributable to insecticide-treated nets to decline in malaria cases attributable to insecticide-treated nets"
+    }
+  ],
+  "explanation": "B5 is the share of the fall in malaria cases that is due to nets (68%). To turn that into the share of the fall in malaria deaths due to nets, it has to be multiplied by deaths over cases, or divided by cases over deaths. B7 multiplies, but A6 describes cases over deaths. GiveWell's nets and SMC models hold the same quantity under the label 'Ratio of the reduction in malaria mortality to the reduction in malaria incidence' and the nets model multiplies by it, so the formula here follows the usual method and the label is the side that is reversed. I looked for a reading of the label under which multiplying is right and found none. The note in D6 says only that the two declines are assumed proportional, which does not settle the direction.",
+  "impact": {
+    "size": "latent",
+    "basis": "B6 is 100%, so multiplying and dividing give the same answer today: B7 is 30.8%. B6 is marked as a rough guess. If someone entered 80% as the label describes it (cases fall 80% as much as deaths), B7 would show 24.6%, where the label's meaning calls for 38.5%. Both figures are from recalc.py, the second with B7 set to =B4*B5/B6. Nothing else in this workbook reads B7, and the README lists no model cell that uses it."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
