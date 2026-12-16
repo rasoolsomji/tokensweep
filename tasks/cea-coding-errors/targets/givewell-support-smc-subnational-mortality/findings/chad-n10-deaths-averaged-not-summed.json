@@ -1,0 +1,49 @@
+{
+  "id": "chad-n10-deaths-averaged-not-summed",
+  "snapshot": "bb9258f8890b",
+  "unit": "chad-r0001-r0031",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Chad!N10:N17"
+  ],
+  "claim": "For the two targeted Chad regions together, malaria deaths per year (column N) are a weighted average of the two regions' death counts; they should be the sum, as on the Côte d'Ivoire tab.",
+  "evidence": [
+    {
+      "cell": "Chad!N6",
+      "formula": "=average(J6)+average(K6)"
+    },
+    {
+      "cell": "Chad!J10",
+      "value": 163.6819
+    },
+    {
+      "cell": "Chad!K10",
+      "value": 762.8168
+    },
+    {
+      "cell": "Chad!N10",
+      "value": 562.0149509
+    },
+    {
+      "cell": "Côte dIvoire!H7",
+      "formula": "=SUM(C7:G7)"
+    }
+  ],
+  "expected": "The sum of the two regions' deaths in each age row: about 926 at all ages and 582 under age 5.",
+  "proposed_fix": [
+    {
+      "cell": "Chad!N10:N14",
+      "formula": "=sum(J10:K10)"
+    }
+  ],
+  "explanation": "Rows 10 to 17 hold numbers of deaths, not rates. Deaths in two regions together are the sum of the two. A population-weighted average is right for the rates in rows 24 to 28, but for counts it gives a figure lower than Mayo-Kebbi Est alone (562 against 763). Row 6 of the same column does add up the two regions' populations, so the deaths and the population in column N do not belong together. The Côte d'Ivoire tab adds up deaths across its regions. The column is headed 'weighted average', which describes what was done, but GiveWell changed it in the workbook that replaced this one: givewell-support-smc-malaria-burden, 'Chad (currently funded areas)', AK8 adds up the regions, with a note that deaths are 'summed across selected subregions (instead of weighted averages)'.",
+  "impact": {
+    "size": "latent",
+    "basis": "With N10:N14 as sums, every figure in N10:N17 rises by 64.9%: N10 562 -> 926, N16 353 -> 582, N17 209 -> 344. The current SMC model takes Chad's deaths from the later workbook, so none of its numbers change. The earlier SMC model (2025 version 1) used these as Inputs!J22 = 353, J24 = 15, J25 = 104 and J36 = 562. Putting in 582, 24, 171 and 926 moves its cost-effectiveness for Chad (Main CEA!J193) only from 13.04 to 13.06 (+0.1%), because that model uses the split of deaths by age, which is the same either way; the 0.1% is rounding."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
