@@ -1,0 +1,61 @@
+{
+  "id": "coverage-h13-trial-nets-physical-only",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "coverage-r0002-r0053",
+  "category": "wrong-reference",
+  "cells": [
+    "Coverage!H13"
+  ],
+  "claim": "Coverage!H13 measures the nets in the trials by their physical protection only (Durability!H30, 90%), while the nets being funded are measured by their full protection, physical plus insecticide (Durability rows 47 to 49). The matching full-protection figure for the trial nets is worked out in Durability!H46 (91%) and nothing reads it.",
+  "evidence": [
+    {
+      "cell": "Coverage!H13",
+      "formula": "=Durability!H30"
+    },
+    {
+      "cell": "Coverage!H17",
+      "formula": "=H9*H12*H13"
+    },
+    {
+      "cell": "Durability!H30",
+      "value": 0.8978134143
+    },
+    {
+      "cell": "Durability!E46",
+      "value": "Effective coverage provided by CTNs in each year following a distribution"
+    },
+    {
+      "cell": "Durability!H46",
+      "formula": "=(H30*H39)+H40+(H30*H41)"
+    },
+    {
+      "cell": "Durability!H46",
+      "value": 0.9131414021
+    },
+    {
+      "cell": "Durability!I47",
+      "formula": "=(I25*$H$39)+$H40+(I25*$H$41)"
+    },
+    {
+      "cell": "Coverage!I26",
+      "formula": "=Durability!I47"
+    }
+  ],
+  "expected": "Coverage!H13 should hold the share of full protection that the trial nets (conventionally treated nets, CTNs) still provide, which is Durability!H46, so that trial nets and funded nets are measured the same way. The label in E13 should change with it.",
+  "proposed_fix": [
+    {
+      "cell": "Coverage!H13",
+      "formula": "=Durability!H46"
+    }
+  ],
+  "explanation": "The model turns the trial result into an effect per unit of 'effective coverage' (Main CEA!H79 = the 45% reduction divided by Coverage!H18), then multiplies that by the effective coverage the funded nets add. So both sides need the same measure of effective coverage.\n\nFor funded nets, Coverage rows 26, 33 and 40 read Durability rows 47 to 49. Those rows say 30% of a net's protection comes from the physical barrier alone, 15% from the insecticide alone and 55% from both together, and that holes reduce the first and third parts but not the second.\n\nFor trial nets, Durability!H46 does exactly the same sum, directly above rows 47 to 49 and under the same heading, 'Effective coverage provided for each year following a distribution'. But nothing reads it. Coverage!H13 reads H30 instead, which is the physical part only. That lets holes in trial nets remove all of their protection, including the 15% the model says holes do not affect.\n\nInnocent explanations checked. (1) The label in Coverage!E13 does say 'physical protection', so the label and the reference agree with each other; but the rows it feeds are labelled 'Effective net coverage rate', the same quantity as in rows 27, 34 and 41. (2) There is no note on either cell. (3) GiveWell's December 2024 public version of this model has the same reference and the same unread cell (its Durability!H63), so this is inherited and not new. It does not look deliberate there either: in that version a separate row for the insecticide left on trial nets fed only the unread cell. The formula in H46 was then updated for this version in step with rows 47 to 49, which suggests the authors think of it as part of the calculation.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Coverage!H13 set to =Durability!H46: Coverage!H18 0.6006 -> 0.6108, and Main CEA!H84 (mortality reduction at full effective coverage) 0.6762 -> 0.6649. Cost-effectiveness (Main CEA row 239) falls in every column, by 1.8% to 2.8%. Examples: Côte d'Ivoire J239 15.41 -> 14.98 (-2.8%, the largest), Ituri L239 17.47 -> 16.99 (-2.7%), Global Fund states N239 23.89 -> 23.36 (-2.2%), Lagos AA239 5.98 -> 5.87 (-1.8%). Cost per life saved J260 4,689 -> 4,825."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
