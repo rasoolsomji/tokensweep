@@ -9,7 +9,7 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pick import completed_passes, load
+from pick import completed_passes, is_stub, load
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
             title = fh.readline().replace('# Target:', '').strip()
         units = [u for u in load(os.path.join(target, 'units.json')) if u['kind'] == 'formulas']
         done = completed_passes(target, units)
-        findings = len(glob.glob(os.path.join(target, 'findings', '*.json')))
+        findings = sum(1 for p in glob.glob(os.path.join(target, 'findings', '*.json')) if not is_stub(load(p)))
         used = ', '.join(f'`{u["target"]}`' for u in about.get('used_by', []))
         row = [f'[`{name}`]({name}/README.md)', title, used, str(about.get('priority', '')),
                f'{sum(1 for n in done.values() if n)} of {len(units)}', str(findings)]
