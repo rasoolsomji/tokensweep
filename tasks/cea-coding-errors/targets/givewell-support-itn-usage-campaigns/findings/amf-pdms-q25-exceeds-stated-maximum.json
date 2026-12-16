@@ -1,0 +1,61 @@
+{
+  "id": "amf-pdms-q25-exceeds-stated-maximum",
+  "snapshot": "2be02545a04c",
+  "unit": "amf-pdms-r0002-r0028",
+  "category": "transcription-error",
+  "cells": [
+    "AMF PDMs!Q21:Q26"
+  ],
+  "claim": "The scale of self-report adjustments in AMF PDMs!Q22:Q26 runs to -12% ('High') and -15% ('Very high'), but the note on its own header Q21 says -10% is the absolute maximum, so the note or the scale is out of date.",
+  "evidence": [
+    {
+      "cell": "AMF PDMs!Q21",
+      "value": "Self-report adjustment"
+    },
+    {
+      "cell": "AMF PDMs!P24",
+      "value": "Medium"
+    },
+    {
+      "cell": "AMF PDMs!Q24",
+      "value": -0.09
+    },
+    {
+      "cell": "AMF PDMs!P25",
+      "value": "High"
+    },
+    {
+      "cell": "AMF PDMs!Q25",
+      "value": -0.12
+    },
+    {
+      "cell": "AMF PDMs!P26",
+      "value": "Very high"
+    },
+    {
+      "cell": "AMF PDMs!Q26",
+      "value": -0.15
+    },
+    {
+      "cell": "AMF PDMs!C28",
+      "value": -0.05666666667
+    },
+    {
+      "cell": "AMF PDMs!C13",
+      "formula": "=ROUND(C28,2)",
+      "value": -0.06
+    }
+  ],
+  "expected": "The five steps and the note should agree: either a scale that ends at -10%, or a note that gives -15% as the maximum.",
+  "proposed_fix": [],
+  "explanation": "The note on Q21 explains the scale: it reflects 'the plausible minimum and maximum adjustments', -10% is 'the absolute maximum' and only for data that look very strange, and the writer's prior is about 5%. The five typed steps are -3%, -6%, -9%, -12% and -15%. The top two exceed the stated maximum, and 'Medium' is nearly twice the stated prior. A scale ending at -10% in even steps (-2%, -4%, -6%, -8%, -10%) would fit every statement in the note, which suggests that one of the two was revised without the other. I cannot tell which: the steps are judgement values that match nothing in the cited workbooks (whence.py), and no other note gives them. This is not a view on the right size of the adjustment, only that the cell values and their own note contradict each other.",
+  "impact": {
+    "size": "unknown",
+    "basis": "If the note is out of date, no number changes. If only the top two steps were capped at -10%, nothing changes either, because no row uses them. If the scale was meant to end at -10% in even steps of 2%, recalc.py gives C28 -0.05666666667 -> -0.03777777778, C13 -0.06 -> -0.04, and 'Aggregated estimates'!E36 1.737970375 -> 1.774948468, F36 1.849218375 -> 1.888563446, H36 1.712895366 -> 1.749339948, L36 1.765831032 -> 1.803401905. With those figures in givewell-itn-2026 Inputs row 25 (1.77495 for Chad, 1.88856 for DRC columns K and M, 1.74934 for Nigeria and 1.80 for Zambia), Main CEA!I239 goes from 14.52683054 to 14.81211669 (+1.96%) and the largest change is about +2.1%, in several Nigerian states."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
