@@ -1,0 +1,57 @@
+{
+  "id": "main-cea-e108-no-nets-not-no-distribution",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "main-cea-r0059-r0110",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA!E108",
+    "Main CEA!E122:E125"
+  ],
+  "claim": "The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E108",
+      "value": "Expected annual malaria deaths among people under age 5 in the target population in the absence of an ITN distribution"
+    },
+    {
+      "cell": "Main CEA!T108",
+      "formula": "=T55*T107"
+    },
+    {
+      "cell": "Main CEA!E107",
+      "value": "Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs"
+    },
+    {
+      "cell": "Main CEA!T107",
+      "formula": "=T104/(1-T106)"
+    },
+    {
+      "cell": "Main CEA!E122",
+      "value": "Malaria incidence among people under age 5 in the absence of a distribution"
+    },
+    {
+      "cell": "Main CEA!T122",
+      "formula": "=(T118/100000)/(1-T$120)*(1+T$121)"
+    },
+    {
+      "cell": "Coverage!E71",
+      "value": "Effective ITN coverage rate among people under age 5 in the absence of a distribution"
+    },
+    {
+      "cell": "Coverage!T71",
+      "value": 0.3400405029
+    }
+  ],
+  "expected": "The labels in E108 and E122:E125 should end 'in the absence of ITNs', as E107 does.",
+  "proposed_fix": [],
+  "explanation": "Row 107 divides the observed death rate by one minus the effect of all nets now in use, and is correctly labelled 'in the absence of ITNs'. Row 108 multiplies that rate by the number of children, but its label changes to 'in the absence of an ITN distribution'. Rows 122 and 123 remove the effect of all nets in the same way for incidence, and rows 124 and 125 multiply by the population; all four say 'in the absence of a distribution'. In this workbook that phrase means something else: Coverage row 71 gives the effective coverage that would exist 'in the absence of a distribution', from routine nets and other sources, and it is well above zero. The calculation itself is right: the reductions in rows 109, 126 and 127 are stated relative to a population without nets. The label misleads a reader who takes row 108 as the deaths to expect if the grant were not made, or row 109 as a percentage fall from that level.",
+  "impact": {
+    "size": "none",
+    "basis": "Only label text is wrong and no formula reads it. To show the size of the misreading: deaths without this distribution, with the model's own counterfactual coverage from row 61, would be =T55*T107*(1-$H$84*(1+AVERAGE(T87,T91,T95))*T61). recalc.py gives T108 535.6316929 -> 418.6260008 (-21.8%) for Borno and K108 551.6042079 -> 492.6683272 (-10.7%) for DRC."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
