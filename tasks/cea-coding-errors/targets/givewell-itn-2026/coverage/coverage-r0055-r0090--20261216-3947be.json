@@ -1,0 +1,44 @@
+{
+  "unit": "coverage-r0055-r0090",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row from 56 to 90 with label, unit, formula and values in all columns. Followed every reference with trace.py --brief for column T, and in full for Q61, N67 and their inputs. Rows 56, 59, 60, 61, 65, 66 and 67 each read the Inputs row with the same label. Rows 57 and 58 average years 1 to 3 of the right rows (24, 31, 38 and 26, 33, 40). Row 62 checked factor by factor against rows 53 to 61. Row 68 checked in both patterns, including the fall-back to the DRC figure. Rows 77 to 90 checked as three parallel yearly blocks: each takes 1 minus that year's row (25, 32, 39), multiplies by row 71 and adds that year's distribution coverage (27, 34, 41). Confirmed that Main CEA rows 61, 65, 68 and 71 read rows 71, 80, 85 and 90. Compared the rows with the Coverage tab of GiveWell's December 2024 public version, and the routine-channel formula with the age-skew workbooks in sources/ (1fou-tXq06 and 1mLHEYGMzt). Read the notes on Inputs rows 107 to 116.",
+  "not_checked": "I did not check the typed values in Inputs rows 113 and 114 against sources; they belong to the unit for Inputs rows 62 to 116, and the analysis behind row 114 is partly unpublished.",
+  "findings": [
+    "coverage-q61-funding-gap-unused",
+    "coverage-n67-typed-over-inputs-dash"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Coverage!H78:AC78, H83:AC83, H88:AC88",
+      "suspicion": "The three rows carry the same label but all read row 71.",
+      "why_dismissed": "The notes on E78, E83 and E88 explain it: people without a distributed net are assumed to have the coverage expected without a distribution."
+    },
+    {
+      "cells": "Coverage!Q68:AC68",
+      "suspicion": "The state formula leaves out the 'relative to DRC' adjustment in row 67.",
+      "why_dismissed": "The states have their own typed figures in row 65 and nothing in row 67, so there is nothing to adjust."
+    },
+    {
+      "cells": "Coverage!I68, N68:P68",
+      "suspicion": "A 10% figure from the Inputs tab is then multiplied by an adjustment that is relative to DRC.",
+      "why_dismissed": "The note on Inputs!E114 says 10% is a placeholder for these columns, and it equals the DRC figure, so the result is the same as using DRC."
+    },
+    {
+      "cells": "Coverage!I62:AC62",
+      "suspicion": "Campaign coverage is raised for higher net use among under-5s (Main CEA row 43) but routine coverage is not.",
+      "why_dismissed": "A modelling choice. Routine nets go to infants, and the age-skew workbook uses the same unadjusted usage figure for them."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!K116:M116",
+      "note": "The workbook this row cites (sources/1-tQ7d5CMN, Routine coverage!J53) has -24% for DRC, but the model has a dash. The December 2024 age-skew workbook used -24% for DRC and the 2026 one uses 0. The row is not used by any formula today (see coverage-q61-funding-gap-unused)."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
