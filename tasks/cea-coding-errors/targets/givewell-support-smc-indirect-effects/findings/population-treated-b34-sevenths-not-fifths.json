@@ -1,0 +1,50 @@
+{
+  "id": "population-treated-b34-sevenths-not-fifths",
+  "snapshot": "fdc57adc442a",
+  "unit": "population-treated-r0001-r0036",
+  "category": "logic-slip",
+  "cells": [
+    "Population treated!B34",
+    "Population treated!B36"
+  ],
+  "claim": "B34 works out the extra treatment of 6-7 year olds as a share of seven years of age (2/7), but B36 adds it as an increase on the under-5 group, which spans five years, so the factor should be 2/5.",
+  "evidence": [
+    {
+      "cell": "Population treated!B33",
+      "formula": "=G29/(1-B29)"
+    },
+    {
+      "cell": "Population treated!B34",
+      "formula": "=B33*2/7"
+    },
+    {
+      "cell": "Population treated!A34",
+      "value": "Proportion of children treated who are 6-7 years old"
+    },
+    {
+      "cell": "Population treated!B36",
+      "formula": "=F10*(1+B34)"
+    },
+    {
+      "cell": "Population treated!F10",
+      "formula": "=sum(C10:E10)"
+    }
+  ],
+  "expected": "The number of 6-7 year olds treated for each child under 5 treated: their relative coverage (65.6%) times two years of age over five, which is 26.2%. B36 would then be 66.5% instead of 62.5%.",
+  "proposed_fix": [
+    {
+      "cell": "Population treated!B34",
+      "formula": "=B33*2/5"
+    }
+  ],
+  "explanation": "F10 is the share of children treated in the Cisse trial who were aged 3 to 59 months (52.7%). B36 scales it up for the 6-7 year olds whom the ACCESS-SMC programmes also treated, by multiplying by one plus B34. For that, B34 must be the number of 6-7 year olds treated divided by the number of under-5s treated. The note in 'Relative effect size'!D5 says the same: mistaken treatment raised the proportion treated by about 19% 'vs only treating under 5s'. Two one-year age groups against five, at 65.6% of the coverage, gives 0.656 x 2/5 = 26.2%. The formula divides by seven, which is the under-5s and the 6-7 year olds together. The label in A34 calls the result a share of all children treated. That reading does not rescue it: a share of the whole cannot be added to one and multiplied by a part of the whole, and the true share would be 20.8%, not 18.7%. Using that share properly, F10/(1-20.8%), also gives 66.5%. The tab's own simplification in L3, that 3 to 59 months and 59 months to 10 years hold equal numbers of children, supports counting five equal years for the under-5s. I looked for a note giving another reason for the seven and found none.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Step 1, in this workbook: with B34 set to =B33*2/5, B34 goes from 18.7% to 26.2%, B36 from 62.5% to 66.5%, and the output cell 'Relative effect size'!B13 from -0.6913 to -0.6598. Step 2, in the SMC model (targets/givewell-smc): with Inputs!H58 set to -0.6597996911, every location in Main CEA!I193:AB193 rises, by 0.4% to 1.35%. The largest change is column W, from 16.52 to 16.74; most are under 1%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
