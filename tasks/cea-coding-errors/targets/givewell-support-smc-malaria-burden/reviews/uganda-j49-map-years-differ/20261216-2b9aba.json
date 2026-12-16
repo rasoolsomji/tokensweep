@@ -1,0 +1,25 @@
+{
+  "finding": "uganda-j49-map-years-differ",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Row 49 is headed 'Percentage difference between subnational and national malaria...', so it should isolate geography. J49 divides Northern Uganda in 2019 (73.80) by Uganda in 2022 (51.29). I extracted the MAP years on every country tab: the other eight use 2021 for both sides, and within Uganda the LBD ratio next to it (K49) uses 2019 for both. MAP has both years for both areas, and the Northern excess is 38.4% to 39.0% in every year from 2019 to 2022, so 43.9% is produced only by the mix. The innocent explanation is that the years were chosen on purpose, since J5 and E5 state them openly and the C5 note describes an anomalous spike in 2020-21 that 2019 and 2022 both avoid. That explains choosing 2019 or 2022, but not dividing one by the other, and no note defends it. More likely the national column was moved to 2022 and the regional one was not. The fix does not depend on which year is kept. Medium because the headings show that the authors could see the two years side by side.",
+  "impact_check": "J49 on 2019 for both: 0.4388289155 -> 0.389501185, Uganda!H52 248.488577 -> 245.8868542 (-1.05%). On 2022 for both: 0.3900162929 and 245.9140229. Chemoprevention model, Inputs!AB30 248 -> 246: Main CEA!AB193 6.664536426 -> 6.639550825 (-0.375%), AB214 12115.13731 -> 12197.49234 (+0.68%).",
+  "evidence": [
+    {
+      "cell": "Uganda!J49",
+      "formula": "=J38/$E$38-1"
+    },
+    {
+      "cell": "Uganda!E5",
+      "value": "MAP (2022)"
+    },
+    {
+      "cell": "Uganda!J5",
+      "value": "MAP (2019)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
