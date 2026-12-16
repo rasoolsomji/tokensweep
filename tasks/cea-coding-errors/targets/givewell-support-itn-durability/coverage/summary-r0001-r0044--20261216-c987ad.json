@@ -1,0 +1,50 @@
+{
+  "unit": "summary-r0001-r0044",
+  "snapshot": "4165e6cd6273",
+  "completed": true,
+  "checked": "Read every row of the tab and its notes. For rows 3 and 5 to 7 I worked through each formula pattern and matched each column to its source column: Summary D:G to Attrition F:I (attrition after 6, 12, 24, 36 months), and H:O to PhysicalDecay F:M (good, then serviceable). I checked that each average leaves the same empty arms out of its top and bottom, that the net-type labels in A5:A7 match those used in both source tabs, that the three types add up to the all-nets row for nets (19,724 + 3,063 + 4,037 = 26,824) and arms (28 + 7 + 6 = 41), and that P:S is 1 minus the matching serviceable column. For the chart tables in rows 11 to 15 and 40 to 44 I checked every cell against the row and column its label calls for. To look behind the averages I read all rows of Attrition and PhysicalDecay. With a short script I tested that serviceable is never below good, and looked for attrition that falls or condition that improves over time.",
+  "not_checked": "The charts in rows 16 to 37 are not in the snapshot. The study reports behind the typed values are not in the repository, so I checked those values only against each other. The entered values in the two source tabs belong to other units; what I noticed there is under handoffs.",
+  "findings": [
+    "physicaldecay-l29-serviceable-below-good"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Summary!H3:O7",
+      "suspicion": "The share of surviving nets in each condition is weighted by nets at the start of the study, not by nets surviving at each survey.",
+      "why_dismissed": "The notes on D1, H1 and L1 say the weighting is by nets initially present. It is a stated choice."
+    },
+    {
+      "cells": "Summary!D3:O3",
+      "suspicion": "The all-nets row uses a different formula from the net-type rows.",
+      "why_dismissed": "Both forms give a weighted average over arms with a value above zero. The type rows only add the type condition."
+    },
+    {
+      "cells": "Summary!D3:G3",
+      "suspicion": "The average after 6 months covers fewer arms than the later ones, so the time points are not the same set of studies.",
+      "why_dismissed": "This follows from which studies measured at 6 months. The denominator leaves out the same arms as the numerator."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Attrition!E30:E31",
+      "note": "The two Burma arms have 267 nets for DawaPlus 2 and 315 for PermaNet 2 here, and the other way round in PhysicalDecay!E29:E30. One tab has the brands or the sizes crossed."
+    },
+    {
+      "cells": "Attrition!B18:C18",
+      "note": "The second Sierra Leone arm (294 nets) is Olyset Plus, a PBO net, here, and Olyset, a standard net, in PhysicalDecay!B17:C17. It counts towards different net types in the two halves of the Summary."
+    },
+    {
+      "cells": "Attrition!E26",
+      "note": "369 nets for Burkina Faso PermaNet 3, against 359 in CauseOfLoss!E12 and 369 in CauseOfLoss!E32."
+    },
+    {
+      "cells": "PhysicalDecay!N3",
+      "note": "Reads J5 (Benin Interceptor) instead of J3. The Summary does not use column N."
+    }
+  ],
+  "feedback": "TASK.md says a wrong number that no model uses is `latent`. This target's README says to mark the impact on this workbook's own outputs. I used `latent` for the size and gave this workbook's before and after figures in `basis`.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

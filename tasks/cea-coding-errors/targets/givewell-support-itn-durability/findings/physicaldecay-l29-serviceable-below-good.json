@@ -1,0 +1,53 @@
+{
+  "id": "physicaldecay-l29-serviceable-below-good",
+  "snapshot": "4165e6cd6273",
+  "unit": "summary-r0001-r0044",
+  "category": "transcription-error",
+  "cells": [
+    "PhysicalDecay!L29"
+  ],
+  "claim": "The share of surviving PermaNet 2 nets in Burma in serviceable condition after 24 months is typed as 0.071 (7.1%), but the same row has 84.7% of those nets in good condition at 24 months, and serviceable includes good, so the entry cannot be right; it looks like 0.971 with the 9 mistyped.",
+  "evidence": [
+    {
+      "cell": "PhysicalDecay!H29",
+      "value": 0.847
+    },
+    {
+      "cell": "PhysicalDecay!K29",
+      "value": 0.989
+    },
+    {
+      "cell": "PhysicalDecay!L29",
+      "value": 0.071
+    },
+    {
+      "cell": "PhysicalDecay!M29",
+      "value": 0.957
+    },
+    {
+      "cell": "PhysicalDecay!P29",
+      "value": 0.929
+    },
+    {
+      "cell": "Summary!N3",
+      "formula": "=SUMPRODUCT(PhysicalDecay!L:L,PhysicalDecay!$E:$E)/SUMIFS(PhysicalDecay!$E:$E, PhysicalDecay!L:L,\">0\")"
+    }
+  ],
+  "expected": "A share between 0.847 (good at 24 months) and 1. The neighbours at 12 months (0.989) and 36 months (0.957) point to 0.971. The exact figure is in Table 13, p. 31 of the report the row's note cites.",
+  "proposed_fix": [
+    {
+      "cell": "PhysicalDecay!L29",
+      "value": 0.971
+    }
+  ],
+  "explanation": "Columns F:I hold the share of surviving nets in good condition and columns J:M the share in serviceable condition. Serviceable includes good: CEA Inputs!B56 takes the moderately damaged share as serviceable minus good, and the too-torn columns N:Q are 1 minus serviceable. In every other row of the tab, serviceable is at least as large as good at every survey. Here good is 84.7% and serviceable is 7.1% at 24 months, which makes 92.9% of nets too torn to use (P29) while 84.7% are in good condition. The same arm is 98.9% serviceable at 12 months and 95.7% at 36 months. Replacing the leading 0 after the point with a 9 gives 97.1%, which fits between its neighbours. No note explains the value. The cited report is not in the repository, so the exact figure is inferred.",
+  "impact": {
+    "size": "latent",
+    "basis": "No current model takes a number from this workbook, so no headline result changes. In this workbook numbers are wrong today. recalc.py with PhysicalDecay!L29=0.971: Summary!N3 (all nets, serviceable after 24 months) 0.7524 -> 0.7625; Summary!R3 (too torn after 24 months) 0.2476 -> 0.2375; Summary!R5 (standard nets, too torn after 24 months) 0.2247 -> 0.2109, a 6.1% fall. In the final rows, CEA Inputs!B98 (severely damaged, second year) goes 0.1799 -> 0.1748 and CEA Inputs!B93 (serviceable but not good, second year) 0.1893 -> 0.1944."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
