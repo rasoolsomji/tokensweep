@@ -1,0 +1,61 @@
+{
+  "id": "tb-b12-adds-percent-as-value",
+  "snapshot": "b74f1f71aea9",
+  "unit": "tb-r0001-r0015",
+  "category": "unit-mismatch",
+  "cells": [
+    "TB!B12"
+  ],
+  "claim": "TB!B12 adds the morbidity percentage itself (B11, 3.6%) to the mortality benefit (B10, 0.0695 units of value), as if it were units of value. It should add that percentage of the mortality benefit, B10*B11. The tuberculosis result is overstated by almost half (3.2 instead of 2.1 times cash).",
+  "evidence": [
+    {
+      "cell": "TB!B12",
+      "formula": "=(B10+(1*B11))/B6"
+    },
+    {
+      "cell": "TB!A11",
+      "value": "Morbidity effects as % of mortality effects"
+    },
+    {
+      "cell": "TB!B11",
+      "formula": "=483/13279"
+    },
+    {
+      "cell": "TB!B10",
+      "value": 0.06953754072
+    },
+    {
+      "cell": "SMC!B16",
+      "formula": "=B13*B14"
+    },
+    {
+      "cell": "SMC!B18",
+      "formula": "=(B13+B16+B17)/B7"
+    },
+    {
+      "cell": "NetsIRS!B22",
+      "formula": "=B19*B20"
+    },
+    {
+      "cell": "NetsIRS!B24",
+      "formula": "=(B19+B22+B23)/B13"
+    }
+  ],
+  "expected": "Mortality benefits plus morbidity benefits (mortality benefits times the morbidity percentage), divided by the cost per person.",
+  "proposed_fix": [
+    {
+      "cell": "TB!B12",
+      "formula": "=(B10+(B10*B11))/B6"
+    }
+  ],
+  "explanation": "Row 11 is labelled 'Morbidity effects as % of mortality effects', is formatted as a percentage, and is the ratio 483/13279. It has no units of value. Row 10 is units of value per person treated. Row 12 adds the two directly, multiplying the percentage by 1 instead of by the mortality benefit. As a result morbidity counts for 0.0364 on top of 0.0695, which is 52% of the mortality benefit and not the 3.6% the label states. The nets and SMC tabs of the same workbook have the same kind of input (other effects as a percentage of mortality effects) and both multiply it by the mortality benefit before adding. I looked for a reading in which B11 is already in units of value per person, and found none: the label, the number format and the way it is computed all say it is a ratio. The notes on the TB tab do not mention it.",
+  "impact": {
+    "size": "unknown",
+    "basis": "In this workbook: TB!B12 goes from 0.0132388452 to 0.009008355631, TB!B15 and Overall!C11 from 3.156803624 to 2.148043071 (-32%). Overall!C15, the number both models copied, does not recalculate, because it uses a multiple of 4.6 typed in Overall!C13. That multiple appears to summarise the table containing C11, but its weights are not in the workbook, so the effect on the models cannot be computed. Illustration only: if tuberculosis carried 18% of the weight (its share of the public malaria, HIV and tuberculosis disbursements on the Calcs tab), 4.6 would become about 4.42 and C15 about 0.014834. Setting that in the chemoprevention model (Inputs!H125) lowers its worst affected location, Togo, from 8.013238575 to 7.897170606 (-1.45%). In the nets model (Inputs!H236) the worst affected, Zambia, goes from 8.24394875 to 8.19897878 (-0.5%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
