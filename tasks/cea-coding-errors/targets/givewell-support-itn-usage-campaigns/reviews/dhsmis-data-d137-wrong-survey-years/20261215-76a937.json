@@ -1,0 +1,25 @@
+{
+  "finding": "dhsmis-data-d137-wrong-survey-years",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Listed the rows with 'Yes' in column B (22 of them: 21, 28, 29, 42-45, 83-89, 121-128) and the rows D137 averages (also 22). They differ in exactly one pair: D137 takes rows 25 and 26, Côte d'Ivoire, marked 'No', and leaves out 28 and 29, DRC, marked 'Yes'. The other columns of row 137 that I traced (E, G, Q) filter on column B, so the row is meant to be the mean over countries flagged as in the nets model. I considered whether D137 could be the up-to-date one, since Côte d'Ivoire is a location in the 2026 nets model. But DRC is in that model too, so leaving it out would still be wrong, and the rest of the row follows the flag. The flag for Côte d'Ivoire may itself be out of date for the 2026 model, which is a separate question.",
+  "impact_check": "With the column B filter: DHSMIS data!D137 and GW summary of DHSMISMICS data!F6 move 2013.477273 -> 2012.931818; G6, H6 and I6 of that tab and Aggregated estimates!D18 are unchanged.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!D137",
+      "formula": "=AVERAGE(D21,D25:D26,D42:D45,D83:D89,D121:D122,D123:D128)"
+    },
+    {
+      "cell": "DHSMIS data!B25",
+      "value": "No"
+    },
+    {
+      "cell": "DHSMIS data!B28",
+      "value": "Yes"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

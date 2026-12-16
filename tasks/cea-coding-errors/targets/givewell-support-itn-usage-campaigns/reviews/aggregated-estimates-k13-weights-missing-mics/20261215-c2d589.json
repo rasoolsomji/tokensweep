@@ -1,0 +1,21 @@
+{
+  "finding": "aggregated-estimates-k13-weights-missing-mics",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Compared the pattern of rows 13, 31 and 49 with which sources exist for each country. Every other column drops its missing sources from both the sum and the divisor: Chad (no AMF data) uses rows 9:11, Guinea (no MICS) rows 9, 10 and 12, Nigeria (DHS only) rows 9:10, and DRC and Togo, which have all four, use all four. Uganda and Zambia have a dash for MICS (K5, L5, and K11, L11), the same position as Guinea, but their formula has the four-source form. The dash counts as zero in SUMPRODUCT while its 40% weight (50% in row 49) stays in the divisor, so the weighted deviation is shrunk to 60% of what it should be. I considered whether the shrinkage is wanted as caution for countries with less data. The tab does that openly and for all countries through C15, C33 and C51, and the note on C2 gives the weights with no exception for Uganda or Zambia. Uganda in row 31 shows the effect plainly: three sources at -8.9%, -13.2% and -8.9% give a 'weighted average' of -6.6%. On the model side the effect on Zambia is small and even its sign depends on rounding, because lower net use and more people per net pull in opposite directions: the inputs are entered as 0.70 and 1.77, so refreshing them at two decimals (0.69 and 1.78) gives -0.43%, while comparing published and corrected figures both at full precision gives +0.29%. 'small' is right either way, but the finding's -0.427% should not be read as the direction of the error.",
+  "impact_check": "With the three ranges written like column G: L18 0.6986257198 -> 0.6921473068, L36 1.765831032 -> 1.783843364, K18 0.7186901732 -> 0.7255880626, K36 1.68120983 -> 1.642808028, K54 and L54 unchanged. Model: Inputs!P24=0.69, P25=1.78 moves Main CEA!P239 8.24394875 -> 8.208747473 (-0.427%) and P260 9623.960642 -> 9665.230727; at full precision P239 is 8.21687804 with the published figures (0.6986257198, 1.765831032) and 8.240411118 with the corrected ones (+0.29%).",
+  "evidence": [
+    {
+      "cell": "Aggregated estimates!L11",
+      "value": "-"
+    },
+    {
+      "cell": "Aggregated estimates!G13",
+      "formula": "=SUMPRODUCT({G9,G10,G12},{$C9,$C10,$C12})/SUM($C9,$C10,$C12)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
