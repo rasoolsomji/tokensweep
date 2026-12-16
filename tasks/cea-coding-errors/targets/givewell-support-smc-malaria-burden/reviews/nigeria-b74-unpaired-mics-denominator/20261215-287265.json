@@ -1,0 +1,21 @@
+{
+  "finding": "nigeria-b74-unpaired-mics-denominator",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B74 is the malaria share of all-cause deaths, a ratio of two weighted sums over the same sources. On Nigeria the MICS column has an all-cause value (E27 = 68), a dash for malaria (E29) and a weight of 10%, so it adds 6.8 to the bottom and nothing to the top, as if MICS had measured zero malaria. I checked the other eight tabs for the same pattern, a source with positive weight and only one of the two values, and there is none, so the shared formula is harmless everywhere but here. The A42 note says MICS 'does not report directly on malaria burden', which is a reason to leave it out of this ratio and not to count it as zero. Dropping E and the zero-weight F from both sums is right; the weights need no rescaling because it is a ratio. The result is used for the plausibility cap only.",
+  "impact_check": "With B:D in both sums: B74 0.2629857988 -> 0.2920133558 (+11%), B76 0.4602251479 -> 0.5110233726, still under the cap of 0.8, so B78 stays 0.75 and nothing else moves.",
+  "evidence": [
+    {
+      "cell": "Nigeria!E29",
+      "value": "-"
+    },
+    {
+      "cell": "Nigeria!E42",
+      "value": 0.1
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
