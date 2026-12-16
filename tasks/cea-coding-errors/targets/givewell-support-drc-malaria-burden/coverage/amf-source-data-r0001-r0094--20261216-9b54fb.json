@@ -1,0 +1,36 @@
+{
+  "unit": "amf-source-data-r0001-r0094",
+  "snapshot": "71ec9211b48c",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 94). Summary block N3:Z35: read each formula and compared each range with the block of rows that carries that priority in column J, for the averages (O7:R19), the ratios (T7:Z16) and the population table (R25:R35). Health zone table, rows 5 to 94: read all rows in a compact listing, and used a script over the whole table (rows 5 to 523) to confirm that every H cell is incidence x prevalence x mortality of its own row, that every K cell ranks its own H over H5:H523, that columns D to G are filled with typed numbers, that the two-letter prefix of each zone name always goes with the same province, and that no zone name is repeated. Looked at the smallest and largest values of columns D to G. Recomputed the 2b averages and the two pooled AMF scores with corrected ranges and weights. Followed the block forward to Summary rows 6 to 10, the weights used in 'Malaria burden (MAP vs AMF)' row 28 (the provinces are in the same order as in 'Least funded provinces'), and the model row that cites this workbook (givewell-itn-2026 Inputs!J172:M172).",
+  "not_checked": "The typed zone data (population, prevalence, incidence, mortality, priority) could not be compared with AMF's original file, which is not in the repository. In the other tabs I only read the rows named above.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "AMF Source Data!O10:R10",
+      "suspicion": "The 2b averages start one row early, in a 2a zone.",
+      "why_dismissed": "Real, and already filed as amf-source-data-o10-range-starts-early. I found it independently and wrote a review."
+    },
+    {
+      "cells": "AMF Source Data!R18:R19",
+      "suspicion": "The pooled AMF scores are weighted by mortality (column G) where the others are weighted by population (column D).",
+      "why_dismissed": "Real, and already filed as amf-source-data-r18-mortality-weights-score. Found independently. With population weights I get R18 4480.266619 -> 2103.440065 and R19 750.7414802 -> 280.2903874; no model input moves. It already has a review from this model, so I did not add another."
+    },
+    {
+      "cells": "AMF Source Data!Y4:Z4, AMF Source Data!N19",
+      "suspicion": "Y4 and Z4 say national average but divide by priority 1a; N19 says 2b - 5 but averages 3a to 5.",
+      "why_dismissed": "Real, and already filed as amf-source-data-y4-wrong-reference-group and summary-a8-includes-funded-priority. Found independently; both already have a review from this model."
+    },
+    {
+      "cells": "AMF Source Data!C5:C523",
+      "suspicion": "Two provinces are in capitals (MAI NDOMBE, KWILU) while the province tabs write Mai Ndombe and Kwilu, so lookups might miss them.",
+      "why_dismissed": "The spreadsheet's comparisons ignore case, and both provinces have their population in the province tabs."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
