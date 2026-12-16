@@ -1,0 +1,70 @@
+{
+  "id": "source-uganda-2026-costs-b89-typed-government-total",
+  "snapshot": "da2c3ff89250",
+  "unit": "uganda-analysis-2026-r0001-r0033",
+  "category": "hardcoded-value",
+  "cells": [
+    "Source Uganda 2026 costs!B89",
+    "Source Uganda 2026 costs!B86"
+  ],
+  "claim": "B89, the dollar estimate of government contributions, is typed as 7,825,078 on the 2026 cost tab, so the government share entered one row above in B88 does nothing; on the 2023 and 2025 tabs the same cell is a formula that reads B84, B85 and B88.",
+  "evidence": [
+    {
+      "cell": "Source Uganda 2026 costs!B88",
+      "value": 0.118
+    },
+    {
+      "cell": "Source Uganda 2026 costs!B89",
+      "value": 7825078
+    },
+    {
+      "cell": "Source Uganda 2026 costs!B86",
+      "value": 1436376
+    },
+    {
+      "cell": "Source Uganda 2026 costs!C89",
+      "value": "Calculation. Assumes total recurrent costs include Malaria Consortium, government, and third-party funding for non-research expenses."
+    },
+    {
+      "cell": "Source Uganda 2026 costs!H97",
+      "formula": "=$B$89*H93/sum($B$93:$H$93)"
+    },
+    {
+      "cell": "Source Uganda 2025 costs!B89",
+      "formula": "=(B84+B85)/(1-B88)-(B84+B85)"
+    },
+    {
+      "cell": "Source 2023 costs!B89",
+      "formula": "=(B84+B85)/(1-B88)-(B84+B85)"
+    },
+    {
+      "cell": "Source Uganda 2025 costs!B86",
+      "formula": "=K56+sumifs(B70:B73,G70:G73,\"yes\",H70:H73,\"yes\")"
+    }
+  ],
+  "expected": "B89 should compute the government amount from the Malaria Consortium costs (B84), third-party funding (B85) and government share (B88), as on the 2023 and 2025 tabs, with B88 holding the unrounded 0.1179251792 those tabs hold. B86 should likewise read the research sub-total in K56.",
+  "proposed_fix": [
+    {
+      "cell": "Source Uganda 2026 costs!B89",
+      "formula": "=(B84+B85)/(1-B88)-(B84+B85)"
+    },
+    {
+      "cell": "Source Uganda 2026 costs!B88",
+      "value": 0.1179251792
+    },
+    {
+      "cell": "Source Uganda 2026 costs!B86",
+      "formula": "=K56+sumifs(B70:B73,G70:G73,\"yes\",H70:H73,\"yes\")"
+    }
+  ],
+  "explanation": "C89 describes B89 as a calculation. It is the pool that H97 shares out to Uganda, and H97 feeds the cost per cycle in Uganda analysis (2026)!F29, the figure copied into the model. On the 2023 and 2025 tabs B89 is calculated from B88. On the 2026 tab it is the rounded result of that calculation, typed in. The only reader of B88 here is the total in B90, so changing the government share on this tab leaves the cost per cycle and the cost shares unchanged. In the earlier version of this workbook (givewell-smc/sources/1UmQhCtO8P) all of B84:B87, B89 and B90 on this tab were typed. In this version B84, B85, B87 and B90 have been turned into formulas and B86 and B89 have not, which looks like a step left unfinished and not a choice. Today's value is right to the dollar, so nothing is wrong at present. No note says the amount is meant to be frozen. B86 has the same gap but feeds only the check total in B90.",
+  "impact": {
+    "size": "latent",
+    "basis": "Today B89 matches the calculated 7825077.843, so no result changes: with the proposed formula and B88=0.1179251792, Uganda analysis (2026)!F29 is 2.256601918 -> 2.256601913. If the government share were revised to 15% (B88=0.15), then as the tab stands B89 stays 7825078 and F29 stays 2.256601918, while the 2025 tab responds (Uganda analysis (2025)!F29 2.438501524 -> 2.521558215). With the proposed formula and B88=0.15, B89 becomes 10329038.12, F29 becomes 2.33360264, F31 0.8638867625 and F33 0.1361132375. Putting those in givewell-smc (Inputs!AB16 =2.33360264*0.9, AB11, AB13) moves Main CEA!AB193 6.664536426 -> 6.629760122 (-0.52%) and AB214 12115.13731 -> 12178.68707."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
