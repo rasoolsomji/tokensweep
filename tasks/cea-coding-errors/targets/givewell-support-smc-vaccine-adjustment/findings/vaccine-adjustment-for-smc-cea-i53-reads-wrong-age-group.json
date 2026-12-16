@@ -1,0 +1,49 @@
+{
+  "id": "vaccine-adjustment-for-smc-cea-i53-reads-wrong-age-group",
+  "snapshot": "fd83a9c96901",
+  "unit": "vaccine-adjustment-for-smc-cea-r0051-r0089",
+  "category": "wrong-reference",
+  "cells": [
+    "Vaccine adjustment for SMC CEA!I53:AB53"
+  ],
+  "claim": "Deaths averted among children aged 19-30 months in 2026 (row 53) are worked out from malaria deaths at 6-18 months (row 27); they should use deaths at 19-30 months (row 28).",
+  "evidence": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I53",
+      "formula": "=I6*I$27*I36"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I61",
+      "formula": "=I7*I$28*I36"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I69",
+      "formula": "=I8*I$28*I36"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I27",
+      "value": 349.44
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I28",
+      "value": 168.84
+    }
+  ],
+  "expected": "Coverage in 2025, times deaths at 19-30 months (row 28), times efficacy in months 13-24.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I53:AB53",
+      "formula": "=I6*I$28*I36"
+    }
+  ],
+  "explanation": "Each line in this section multiplies coverage in the year the children were vaccinated, the malaria deaths in the line's age group, and the efficacy for the time since vaccination. Row 53 is labelled 19-30 months. Its coverage (2025) and efficacy (months 13-24) are right for that age group, but its deaths come from row 27, '...6-18 months'. The same line for 2027, 2028, 2029 and 2030 (rows 61, 69, 77, 85) reads row 28, '...19-30 months'. Deaths at 6-18 months are about twice deaths at 19-30 months (41.6% against 20.1% of under-five malaria deaths), so row 53 is about twice too large. Row 53 feeds row 57, then row 97 and the output row 127. I found no note that explains the difference. The older version of this workbook has the same formula. Chad is unaffected, because its 2025 coverage is zero.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Step 1, this workbook, I53:AB53 set to =I6*I$28*I36: output row 127 changes by 7.5% to 7.8% in every column except Chad. I127 -0.1357 -> -0.1251, K127 -0.1227 -> -0.1135, L127:O127 and Q127:Y127 -0.1079 -> -0.0998, P127 and AB127 -0.1697 -> -0.1569, Z127 -0.1353 -> -0.1249, AA127 -0.1346 -> -0.1242. Step 2, givewell-smc, Inputs!I51:AB51 retyped at two decimals as the model has them (Burkina Faso -0.13, Cote d'Ivoire -0.11, DRC and Nigeria -0.10, Mozambique and Uganda -0.16, South Sudan and Togo -0.12): Main CEA row 193 rises by 0.5% to 0.95%, for example T193 61.527 -> 62.100, and by 1.64% in South Sudan (Z193 5.230 -> 5.316). South Sudan is above 1% only because of rounding: with unrounded values before and after it goes 5.250 -> 5.295, which is 0.8%. Possibly also givewell-itn-2026: its Inputs!L163, M163 and O163 hold -0.107855, which equals L127 here to six decimals, though they cite an unpublished version of this analysis that I cannot see."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

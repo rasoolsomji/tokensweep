@@ -1,0 +1,41 @@
+{
+  "id": "vaccine-adjustment-for-smc-cea-i80-stray-minus-sign",
+  "snapshot": "fd83a9c96901",
+  "unit": "vaccine-adjustment-for-smc-cea-r0051-r0089",
+  "category": "sign-error",
+  "cells": [
+    "Vaccine adjustment for SMC CEA!I80:AB80"
+  ],
+  "claim": "Deaths averted at 55-60 months in 2029 (row 80) has a minus sign in front that no other line in the section has, so it would subtract deaths averted if efficacy in months 49-60 were above zero.",
+  "evidence": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I80",
+      "formula": "=-I6*I$31*I39"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I79",
+      "formula": "=I7*I$30*I38"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I39",
+      "value": 0
+    }
+  ],
+  "expected": "The same product without the minus sign.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I80:AB80",
+      "formula": "=I6*I$31*I39"
+    }
+  ],
+  "explanation": "Row 80 is added to the other age groups in row 81 to give total deaths averted in 2029. The other lines are positive products. The three references in row 80 are right: 2025 coverage, deaths at 55-60 months, and efficacy in months 49-60. Only the sign differs. It does no harm now because efficacy in months 49-60 is set to zero.",
+  "impact": {
+    "size": "latent",
+    "basis": "Today row 80 is zero. With efficacy in months 49-60 (I39:AB39) set to 10%, I80 gives -0.907 and the 2029 total I81 falls from 177.67 to 176.76; without the minus sign I80 gives 0.907 and I81 rises to 178.58. The output row 127 and the SMC model use only 2025 to 2027, so they do not change in either case."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
