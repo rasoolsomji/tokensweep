@@ -1,0 +1,21 @@
+{
+  "finding": "amf-monitoring-data-copied-fro-z7-missing-share-becomes-one",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing rows 2 to 32, before seeing this finding, by comparing the two patterns in column Z. Rows 3 to 6 use N*X, so a missing AMF share (a dash) gives a dash. Rows 7 to 66 use N*MIN(X,1) to cap shares above 100%. MIN ignores text in a cell reference, so a dash becomes 1 and all net users are counted as AMF net users. Row 52 (Togo 2017, month 18) is the only row in that block with a missing share. The cap itself is sensible, since several Ghana and Guinea shares are above 100%. No note says a missing share should be treated as 100%, and rows 3 to 6 and the other tab's O72 show a dash in the same situation.",
+  "impact_check": "recalc.py with a guard that returns a dash when the share is not a number: AB52 2.143 -> dash, AMF PDMs!H27 1.689 -> 1.538, AMF PDMs!C27 1.948 -> 1.945. Nothing reads row 27 of 'AMF PDMs', so no estimate moves. Latent is right.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (copied fro!Z7",
+      "formula": "=IFERROR(N7*MIN(X7,1),\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!Z3",
+      "formula": "=IFERROR(N3*X3,\"-\")"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
