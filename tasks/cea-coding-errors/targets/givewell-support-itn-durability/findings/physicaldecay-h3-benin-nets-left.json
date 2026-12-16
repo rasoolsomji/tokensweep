@@ -1,0 +1,57 @@
+{
+  "id": "physicaldecay-h3-benin-nets-left",
+  "snapshot": "4165e6cd6273",
+  "unit": "physicaldecay-r0001-r0041",
+  "category": "transcription-error",
+  "cells": [
+    "PhysicalDecay!H3"
+  ],
+  "claim": "The share of Benin Interceptor G2 nets in good condition after 24 months is entered as 35/55, where 55 should be the percentage of nets still present, but the study's counts on the same row and on the Attrition tab give 43.8% still present (359 of 820), so the divisor should be about 44 or 45.",
+  "evidence": [
+    {
+      "cell": "PhysicalDecay!H3",
+      "formula": "=35/55"
+    },
+    {
+      "cell": "PhysicalDecay!E3",
+      "value": 820
+    },
+    {
+      "cell": "PhysicalDecay!L3",
+      "formula": "=299/359"
+    },
+    {
+      "cell": "Attrition!H2",
+      "formula": "=461/E2"
+    },
+    {
+      "cell": "PhysicalDecay!G3",
+      "formula": "=55/70"
+    },
+    {
+      "cell": "PhysicalDecay!H4",
+      "formula": "=25/35"
+    },
+    {
+      "cell": "PhysicalDecay!H5",
+      "formula": "=36/55"
+    }
+  ],
+  "expected": "A divisor close to 43.8, the percentage of the 820 nets still present at 24 months.",
+  "proposed_fix": [
+    {
+      "cell": "PhysicalDecay!H3",
+      "formula": "=35/45"
+    }
+  ],
+  "explanation": "The note says the Benin good-condition figures were roughly read off a chart. Each is written as percent in good condition over percent of nets still present. The second number can be checked, because the counts of nets still present are in the workbook (column E less the losses on the Attrition tab). In 11 of the 12 cells the reading is within 3.2 points of the count: for example 70 against 69.9, 35 against 33.8, 55 against 53.0. Here it is 55 against 43.8, which is 11 points off. Rough reading does not explain a gap that size when the rest are so close. 55 is the right reading for the Interceptor arm two rows down (H5), and one digit away from 45. The counts are firm: 461 lost and 359 left add up to 820, and 359 is also the base of the serviceable share in L3. I could not look at the chart, so the 35 on top is untested and the exact divisor is inferred.",
+  "impact": {
+    "size": "latent",
+    "basis": "No current model takes a number from this workbook. recalc.py with H3 =35/45: PhysicalDecay!H3 0.636 -> 0.778, Summary!J7 (dual-AI nets in good condition after 24 months) 0.4905 -> 0.5195, a 5.9% rise, and Summary!J3 (all nets) 0.5275 -> 0.5326. In the final rows, CEA Inputs!B88 0.6308 -> 0.6333 and B89 0.4652 -> 0.4677."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
