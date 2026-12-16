@@ -1,0 +1,55 @@
+{
+  "id": "netsirs-b37-used-share-as-loss",
+  "snapshot": "b74f1f71aea9",
+  "unit": "netsirs-r0001-r0046",
+  "category": "logic-slip",
+  "cells": [
+    "NetsIRS!B37"
+  ],
+  "claim": "NetsIRS!B37 treats the share of extra nets that are eventually used (B35) as the share that is lost: it computes 1 - B34*B35 where the labels call for 1 - B34*(1-B35). Both give the same answer today only because B35 is 50%.",
+  "evidence": [
+    {
+      "cell": "NetsIRS!B37",
+      "formula": "=(1-B34*B35)/B36"
+    },
+    {
+      "cell": "NetsIRS!B34",
+      "value": 0.5
+    },
+    {
+      "cell": "NetsIRS!B35",
+      "value": 0.5
+    },
+    {
+      "cell": "NetsIRS!A35",
+      "value": "Proportion of \"extra\" nets distributed that are eventually used, GiveWell CEA \"Overall\" value"
+    },
+    {
+      "source": "1BmFwVYeGM",
+      "cell": "AMF!C50",
+      "formula": "=(1-C49*C48)"
+    },
+    {
+      "source": "1BmFwVYeGM",
+      "cell": "AMF!A49",
+      "value": "Proportion of \"extra\" nets distributed that are eventually used"
+    }
+  ],
+  "expected": "One minus the share of recipients who already own enough nets times the share of those extra nets that are never used, all divided by the adjustment already in the campaign estimate.",
+  "proposed_fix": [
+    {
+      "cell": "NetsIRS!B37",
+      "formula": "=(1-B34*(1-B35))/B36"
+    }
+  ],
+  "explanation": "Row 34 is the share of recipients who already own enough nets. Row 35 is the share of those extra nets that are eventually used, so the nets that do no good are B34*(1-B35). The formula subtracts B34*B35, which is the part that does some good. The direction is therefore reversed: if every extra net were eventually used (B35 = 100%), nothing would be lost and the numerator should be 100%, but the formula gives its lowest value, 50%. If none were used, it gives no loss at all. I looked for a reading of row 35 that would make the formula right. Its cell note points to row 49 of the AMF tab in GiveWell's 2020 cost-effectiveness workbook, where the note says the input is the average proportion of a net's lifespan that extra nets are eventually used for. That confirms the label. The 2020 workbook has the same formula (AMF!C50), also with 50%, so the slip was carried over from there and has been hidden by the 50% in both places.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: with B35 at 50% both formulas give 0.7731958763. If B35 were revised to 80%, the present formula moves NetsIRS!B37 from 0.7731958763 to 0.618556701 and the continuous-distribution result Overall!C4 from 5.645130044 down to 4.516104035. With the correction, B37 goes to 0.9278350515 and Overall!C4 up to 6.774156053. The cell the models copied, Overall!C15, does not move in either case because it depends on the typed 4.6 in Overall!C13."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
