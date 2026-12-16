@@ -1,0 +1,57 @@
+{
+  "id": "nigeria-c12-says-all-deaths",
+  "snapshot": "65ec3b992534",
+  "unit": "nigeria-r0001-r0028",
+  "category": "label-mismatch",
+  "cells": [
+    "Nigeria!C12"
+  ],
+  "claim": "Nigeria!C12 labels row 12 'Total number of deaths among children aged 1-59 months per year', but the row counts malaria deaths only.",
+  "evidence": [
+    {
+      "cell": "Nigeria!C12",
+      "value": "Total number of deaths among children aged 1-59 months per year"
+    },
+    {
+      "cell": "Nigeria!E12",
+      "formula": "=(E5*E9+E6*E10)/100000"
+    },
+    {
+      "cell": "Nigeria!E12",
+      "value": 3653.42084
+    },
+    {
+      "cell": "Nigeria!C5",
+      "value": "Annual post-neonatal (1-11 month) malaria mortality rate in Nigeria states (per 100,000 child-years, GBD 2021)"
+    },
+    {
+      "cell": "Nigeria!C6",
+      "value": "Annual 12-59 month malaria mortality rate in Nigeria states (per 100,000 child-years, GBD 2021)"
+    },
+    {
+      "cell": "Chad!E13",
+      "value": "Total number of deaths among children aged 1-59 months per year (2019)"
+    },
+    {
+      "cell": "Chad!E19",
+      "value": "Total number of malaria deaths among children aged 1-59 months per year (2019)"
+    }
+  ],
+  "expected": "The label should say malaria deaths: 'Total number of malaria deaths among children aged 1-59 months per year'.",
+  "proposed_fix": [
+    {
+      "cell": "Nigeria!C12",
+      "value": "Total number of malaria deaths among children aged 1-59 months per year"
+    }
+  ],
+  "explanation": "Row 12 multiplies the two malaria death rates in rows 5 and 6 by the populations in rows 9 and 10, so it equals the sum of the malaria death counts in rows 7 and 8 (Benue: 1,412.6 + 2,240.8 = 3,653.4). Row 13 then uses it, correctly, for the malaria mortality rate. The same workbook's Chad tab uses the Nigeria wording for deaths from all causes (row 13) and adds the word malaria for malaria deaths (row 19), so a reader who goes from one tab to the other would take row 12 for all-cause deaths. The note on C12 does not say which deaths are meant. GiveWell's later copy of this tab, 'GBD 2021 Nigeria w comparison' in givewell-support-nigeria-states-mortality-2026, has the same formulas and values, and there the label reads 'Total number of malaria deaths among children aged 1-59 months per year'. It is the only row label that differs between the two copies.",
+  "impact": {
+    "size": "none",
+    "basis": "A label only. The formulas in rows 12 and 13 are right, and no number here or in the nets model changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
