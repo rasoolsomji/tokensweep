@@ -1,0 +1,43 @@
+{
+  "unit": "simple-cea-r0002-r0041",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row from 7 to 41 with label, unit, formula and values in all columns. Followed every reference with trace.py --brief for column AA, and I14, I16, I25 and H7 in full. Compared results with Main CEA in all 21 columns using compare.py: under-5 deaths averted (row 17 with Main CEA row 110), cost-effectiveness (row 40 with row 239) and cost per life saved (row 41 with row 260) all agree. Then changed inputs to see whether the two tabs still agree: a 10% share for other philanthropic funders in Chad; a different grant size for Chad alone; and a joint change to ten inputs covering efficacy, usage, nets remaining, routine-net adjustments, net types, older-age efficacy and rebound effects. Deaths averted (Chad), cost-effectiveness (Chad, Abia, PMI states) and cost per life saved (Chad, PMI states) matched each time. Checked by algebra that rows 29 to 31 give the three shares of total value, and by eye that they equal Main CEA rows 184 to 186. Read Main CEA rows 144 to 260. Compared the formulas with the Simple CEA tab of GiveWell's December 2024 public version. Confirmed that the labels and column headers the Confidence intervals tab looks up here match.",
+  "not_checked": "The Main CEA, Coverage and LeverageFunging rows that feed this tab were followed one step back, not audited here.",
+  "findings": [
+    "simple-cea-h7-grant-size-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA!Q14:AC14",
+      "suspicion": "The formula reads empty cells in Main CEA row 63 for the thirteen single states.",
+      "why_dismissed": "An empty cell counts as zero, and Main CEA leaves this adjustment out for the states. The results agree with Main CEA."
+    },
+    {
+      "cells": "Simple CEA!I12:AC12",
+      "suspicion": "The label says a share of children who would have slept under nets, but the formula starts from effective coverage.",
+      "why_dismissed": "It divides effective coverage by the average protection of the distributed nets, which turns it back into an equivalent share of children sleeping under such nets. The December 2024 version does the same, and row 17 matches Main CEA."
+    },
+    {
+      "cells": "Simple CEA!H37",
+      "suspicion": "Reads Main CEA!H231, the combined leverage and funging row, where the rest of the row reads the funging row.",
+      "why_dismissed": "Both cells hold a dash, the column is 'not applicable' in this row, and nothing uses H37."
+    },
+    {
+      "cells": "Simple CEA!E15",
+      "suspicion": "The label leaves out that this is the death rate with no nets at all.",
+      "why_dismissed": "A short label, not a wrong one. The figure is the one the calculation needs."
+    },
+    {
+      "cells": "Simple CEA!J2",
+      "suspicion": "'Cote d'Ivoire' is spelled without the accent used on the other tabs, which could break a lookup.",
+      "why_dismissed": "The Confidence intervals tab, which looks columns up by this header, uses the same unaccented spelling."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
