@@ -17,7 +17,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 
 | Target | Workbook | Used by | Priority | Units audited | Findings |
 |---|---|---|---|---|---|
-| [`givewell-support-drc-malaria-burden`](givewell-support-drc-malaria-burden/README.md) | GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions, December 2024 | `givewell-itn-2026` | 1 | 1 of 9 | 4 |
+| [`givewell-support-drc-malaria-burden`](givewell-support-drc-malaria-burden/README.md) | GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions, December 2024 | `givewell-itn-2026` | 1 | 1 of 9 | 5 |
 | [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 2 of 8 | 0 |
 | [`givewell-support-itn-age-skew-2026`](givewell-support-itn-age-skew-2026/README.md) | GiveWell, Analysis of age skew in routine ITN coverage, 2026 (public) | `givewell-itn-2026` | 1 | 3 of 11 | 2 |
 | [`givewell-support-itn-routine-coverage`](givewell-support-itn-routine-coverage/README.md) | GW's analysis of routine ITN coverage, December 2024 | `givewell-itn-2026` | 1 | 0 of 1 | 0 |

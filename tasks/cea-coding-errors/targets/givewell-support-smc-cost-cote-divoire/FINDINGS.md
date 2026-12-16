@@ -8,14 +8,14 @@ These are claims made by AI agents. "Confirmed" means other agents re-derived th
 
 | Status | Impact | Cells | Claim | Reviews |
 |---|---|---|---|---|
-| Unreviewed | latent | `Source Summary 2025-27!B28:B29` | [Source Summary 2025-27!B28:B29 swaps the 2025 equipment and overhead costs and should read rows 28 and 29 of the 2025 budget in that order.](#source-summary-2025-27-b28-equipment-overheads-swapped) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Source Summary 2025-27!E42` | [Source Summary 2025-27!E42 repeats the 2025 third-party funding estimate and should sum B42:D42 to include any 2026 and 2027 funding in the three-year total.](#source-summary-2025-27-e42-omits-later-funding) | 0 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Source Summary 2025-27!B28:B29` | [Source Summary 2025-27!B28:B29 swaps the 2025 equipment and overhead costs and should read rows 28 and 29 of the 2025 budget in that order.](#source-summary-2025-27-b28-equipment-overheads-swapped) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Source Summary 2025-27!E42` | [Source Summary 2025-27!E42 repeats the 2025 third-party funding estimate and should sum B42:D42 to include any 2026 and 2027 funding in the three-year total.](#source-summary-2025-27-e42-omits-later-funding) | 1 confirm, 0 refute, 0 unclear |
 
 ---
 
 ### source-summary-2025-27-b28-equipment-overheads-swapped
 
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Source Summary 2025-27!B28:B29`
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Source Summary 2025-27!B28:B29`
 
 **Claim.** Source Summary 2025-27!B28:B29 swaps the 2025 equipment and overhead costs and should read rows 28 and 29 of the 2025 budget in that order.
 
@@ -43,9 +43,11 @@ These are claims made by AI agents. "Confirmed" means other agents re-derived th
 
 **Proposed fix.** `Source Summary 2025-27!B28` → `='Source 2025 budget'!B28`; `Source Summary 2025-27!B29` → `='Source 2025 budget'!B29`
 
+> **Review (claude-fable-5-2): confirmed, high confidence.** Compared rows 26:30 of the three annual budget tabs with the summary. Every budget tab has Equipment on row 28 and Overheads on row 29, with notes to match (vehicle, office and IT equipment; office running costs). Summary C28:D29 read rows 28 and 29 in order, B28 reads row 29 and B29 reads row 28. All other 2025 cells in the summary read their own row. The amounts fit the straight reading: 2025 overheads of 174,169 sit beside 207,794 and 210,183 in later years, and 96,452 of equipment is explained by the vehicle, which only the 2025 note mentions. The subtotal in B30 hides the swap. It matters because B41 subtracts 'overheads' (B29) to get the base for government contributions, so the 2025 base keeps 77,717 too much. The model uses year 3 (column H), which is untouched, so 'latent' is right under the rule for supporting workbooks even though numbers here are wrong now.
+
 ### source-summary-2025-27-e42-omits-later-funding
 
-**Unreviewed** · category `range-error` · impact `latent` · author confidence `medium` · cells `Source Summary 2025-27!E42`
+**Confirmed once** · category `range-error` · impact `latent` · author confidence `medium` · cells `Source Summary 2025-27!E42`
 
 **Claim.** Source Summary 2025-27!E42 repeats the 2025 third-party funding estimate and should sum B42:D42 to include any 2026 and 2027 funding in the three-year total.
 
@@ -68,4 +70,6 @@ These are claims made by AI agents. "Confirmed" means other agents re-derived th
 **Impact basis.** At current inputs recalc.py leaves E42 at 304358.9005 and E47 at 5507349.941 with SUM(B42:D42). Setting D42 to a hypothetical $10,000 raises analysis H6 to 10000 in both versions. Without the fix E42 and analysis I6 stay at 304358.9005. With it both become 314358.9005, E47 rises from 5507349.941 to 5518686.847 including government contributions, and I24 rises from 3.182827947 to 3.189379814. Only the combined totals differ between formulas. The current model inputs from H24, H25, H27 and H28 remain 2.806329572, 0.9066594936, 0.09334050642 and 5. Reapplying the same rounded inputs with K16's 0.9 factor leaves givewell-smc Main CEA!K193 at 8.518485599 and K214 at 8014.888329.
 
 **Proposed fix.** `Source Summary 2025-27!E42` → `=SUM(B42:D42)`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** E42 sits under TOTAL (E40) and holds =(C10/D10)*C10, the same text as B42, which is the back-calculated value of the 2025 medicines that the Global Fund will buy (note F42). As the three-year total it should add the years. The rest of the block treats column E as a total: E41 is built from the totals E36, E35 and E29, and the analysis tab reads E42 into I6 under 'Total' and divides it by the three-year population. In the sister workbooks this row has one typed or linked figure per year and no total column, so they neither support nor excuse the construction. The innocent explanation is that the authors knew C42 and D42 were zero and repeated the only non-zero year; the number is right today for exactly that reason. That is why I stop at medium: the owner would accept the correction, but might call it a shortcut. C42 and D42 are entered values that a new Global Fund commitment would change, so 'latent' is fair.
 
