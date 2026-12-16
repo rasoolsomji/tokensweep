@@ -1,0 +1,21 @@
+{
+  "finding": "coverage-f4-wrong-benchmark-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Traced F4 on every tab that carries the summary row. Malaria mortality, Insecticide resistance, Durability, LeverageFunging and Inputs all read Main CEA!F239 and Main CEA!F4 reads its own F239; only Coverage!F4 reads F254, which is empty because row 254 is the section heading 'Counterfactual program outputs'. The rest of the same row (Coverage!H4:AC4) reads row 239, so the label and the numbers come from row 239 and only the unit does not. I looked for a reading under which 254 is intended and found none: that row has no unit and no note. Nothing reads Coverage!F4. Category and 'none' impact are right.",
+  "impact_check": "recalc.py with Coverage!F4=='Main CEA'!F239 turns the blank into 'xbenchmark'; Coverage!H4:AC4 are all unchanged (I4 stays 14.52683054, AC4 stays 13.44414222).",
+  "evidence": [
+    {
+      "cell": "Coverage!F4",
+      "formula": "='Main CEA'!F254"
+    },
+    {
+      "cell": "Durability!F4",
+      "formula": "='Main CEA'!F239"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

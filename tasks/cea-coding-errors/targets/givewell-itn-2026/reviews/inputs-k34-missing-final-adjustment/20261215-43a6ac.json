@@ -1,0 +1,22 @@
+{
+  "finding": "inputs-k34-missing-final-adjustment",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The main innocent explanation would be that K34 was taken from an older run of the age-skew workbook with different inputs. That does not hold for this column: I compared the source's 'Inputs from CEA' column I with the model's current DRC column (usage in Main CEA!K44; Coverage!K24, K31, K38, K26, K33, K40, K53, K56) and those values are identical, and setting only the source's H91 to zero reproduces K34 to ten decimals. So K34 is this workbook's own DRC result without the -15% step. No cell in the current source displays that intermediate product, so the likeliest history is that row 91 was added to the source after K34 was pasted, which makes K34 stale rather than copied from a wrong row; the December 2024 version (1mLHEYGMzt) indeed ends at H89*(1+H90). I checked whether leaving the step out could be deliberate: the model's own note on J34 says the age-skew sheet is 'overconservative' about older children and routine nets, which is the reason the source gives for the -15%, so omitting it for DRC runs against the authors' stated view. Two reservations keep this at medium. Chad, PMI states and Zambia (I34, O34, P34) also differ from the source's final row, by other ratios (and L34:M34 have no column there), so the authors may simply not have refreshed row 34 after the source changed; if so the remedy is to refresh the whole row, not K34 alone. And there is no note saying which version the row was meant to follow.",
+  "impact_check": "Source 1fou-tXq06: DRC!H91=0 moves DRC!H92 and Inputs from CEA!I32 from -0.1765092543 to -0.2076579462, the value in K34. Model: Inputs!K34=-0.1765092543 moves Main CEA!K239 from 16.31792191 to 16.93509732 (+3.78%) and K260 from 3881.70467 to 3740.241493 (-3.64%); I239, J239, L239 and M239 do not move.",
+  "evidence": [
+    {
+      "cell": "Inputs!K34",
+      "value": -0.207657946205704
+    },
+    {
+      "source": "1fou-tXq06",
+      "cell": "DRC!H92",
+      "formula": "=H89*(1+H90)*(1+H91)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
