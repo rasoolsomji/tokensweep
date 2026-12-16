@@ -1,0 +1,62 @@
+{
+  "id": "inputs-p92-standard-share-typed-zero",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0062-r0116",
+  "category": "hardcoded-value",
+  "cells": [
+    "Inputs!J92",
+    "Inputs!P92:AC92"
+  ],
+  "claim": "The share of standard nets is a typed 0 for Côte d'Ivoire, Zambia and the 13 single Nigerian states, while Chad, DRC and the two Nigerian groups compute it as 1 minus the other three net types, so the shares stop adding to 100% if the net mix is changed.",
+  "evidence": [
+    {
+      "cell": "Inputs!I92",
+      "formula": "=1-SUM(I89:I91)"
+    },
+    {
+      "cell": "Inputs!O92",
+      "formula": "=1-SUM(O89:O91)"
+    },
+    {
+      "cell": "Inputs!J92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!P92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!AC92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!P89",
+      "value": 1
+    },
+    {
+      "cell": "Insecticide resistance!P61",
+      "formula": "=Inputs!P92"
+    }
+  ],
+  "expected": "The same formula as the other columns: 1 minus the shares of PBO, chlorfenapyr and other dual-ingredient nets.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!J92",
+      "formula": "=1-SUM(J89:J91)"
+    },
+    {
+      "cell": "Inputs!P92:AC92",
+      "formula": "=1-SUM(P89:P91)"
+    }
+  ],
+  "explanation": "Rows 89 to 92 split the nets bought into four types that must add to 100%. Row 92, standard nets, is the remainder, and columns I and K to O calculate it that way. The 2024 model calculates it in every column. Columns J and P to AC hold a typed 0. Insecticide resistance rows 67 to 69 multiply each type's loss from resistance by its share, so any nets missing from the four shares are treated as having no loss at all. Today each of these columns has 100% of one type, so the typed 0 is right. The note on C88 says the split is a best guess from conversations with AMF, so it is an input GiveWell would expect to revise.",
+  "impact": {
+    "size": "latent",
+    "basis": "Replacing the typed zeros with the formula changes nothing today: recalc.py gives the same Main CEA!J239 and P239:AC239. If Zambia's PBO share (Inputs!P89) were cut from 1 to 0.7, then as the sheet stands P92 stays 0 and P239 rises from 8.24394875 to 8.459326721 (+2.61%), because 30% of the nets get no resistance loss. With the formula, P92 becomes 0.3 and P239 falls to 7.875478727 (-4.47%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
