@@ -1,0 +1,88 @@
+{
+  "id": "sensitivity-analysis-o10-not-rebased",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "sensitivity-analysis-r0002-r0040",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Sensitivity analysis!O10:O21",
+    "Sensitivity analysis!Q10:R21",
+    "Sensitivity analysis!T10:U21",
+    "Sensitivity analysis!W10:W21"
+  ],
+  "claim": "For the two Nigerian groups and Zambia, rows 10 to 21 show the simulation's raw results, while Chad, Côte d'Ivoire and DRC show the simulation's percentage change applied to the model's best guess, so the three columns are 10% to 20% too high against the best guess in row 5 and several ranges leave it out.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!F10",
+      "formula": "=Iferror(IF( IFNA( FILTER( IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(F$3=\"\",F$2,F$2&\", \"&F$3)&\"]'!D1:D20\"), IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(F$3=\"\",F$2,F$2&\", \"&F$3)&\"]'!A1:A20\")=$E10 ), \"\" ) = \"\", \"-\", F$5 * ( 1 + IFNA( FILTER( IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(F$3=\"\",F$2,F$2&\", \"&F$3)&\"]'!D1:D20\"), IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(F$3=\"\",F$2,F$2&\", \"&F$3)&\"]'!A1:A20\")=$E10 ), \"\" ) ) ), \"-\")"
+    },
+    {
+      "cell": "Sensitivity analysis!O10",
+      "formula": "=IFERROR(FILTER(IMPORTRANGE($F$8,\"'Sensitivity [\"&if(O$3=\"\",O$2,O$2&\", \"&O$3)&\"]'!B1:B20\"), IMPORTRANGE($F$8,\"'Sensitivity [\"&if(O$3=\"\",O$2,O$2&\", \"&O$3)&\"]'!A1:A20\")=$E10), \"-\")"
+    },
+    {
+      "cell": "Sensitivity analysis!O5",
+      "value": 23.88780109
+    },
+    {
+      "cell": "Sensitivity analysis!O18",
+      "value": 26.79157674
+    },
+    {
+      "cell": "Sensitivity analysis!Q18",
+      "value": 29.12127906
+    },
+    {
+      "cell": "Sensitivity analysis!R5",
+      "value": 15.23918852
+    },
+    {
+      "cell": "Sensitivity analysis!R18",
+      "value": 16.04510701
+    },
+    {
+      "cell": "Sensitivity analysis!T18",
+      "value": 17.44033371
+    },
+    {
+      "cell": "Sensitivity analysis!U5",
+      "value": 8.24394875
+    },
+    {
+      "cell": "Sensitivity analysis!U18",
+      "value": 9.428559678
+    },
+    {
+      "cell": "Sensitivity analysis!W18",
+      "value": 10.24843443
+    },
+    {
+      "cell": "Sensitivity analysis!L5",
+      "value": 16.31792191
+    },
+    {
+      "cell": "Sensitivity analysis!L18",
+      "value": 14.10957798
+    },
+    {
+      "cell": "Sensitivity analysis!N18",
+      "value": 18.56523418
+    }
+  ],
+  "expected": "The same formula as columns F to N: the best guess in row 5 times 1 plus the percentage change from columns D and E of the simulation workbook.",
+  "proposed_fix": [
+    {
+      "cell": "Sensitivity analysis!O10:O21",
+      "formula": "=Iferror(IF( IFNA( FILTER( IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(O$3=\"\",O$2,O$2&\", \"&O$3)&\"]'!D1:D20\"), IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(O$3=\"\",O$2,O$2&\", \"&O$3)&\"]'!A1:A20\")=$E10 ), \"\" ) = \"\", \"-\", O$5 * ( 1 + IFNA( FILTER( IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(O$3=\"\",O$2,O$2&\", \"&O$3)&\"]'!D1:D20\"), IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(O$3=\"\",O$2,O$2&\", \"&O$3)&\"]'!A1:A20\")=$E10 ), \"\" ) ) ), \"-\")"
+    }
+  ],
+  "explanation": "Rows 10 to 21 show what cost-effectiveness would be if one input were at its 25th or 75th percentile. For Chad, Côte d'Ivoire and DRC the formula takes a percentage change from the simulation workbook (columns D and E) and applies it to the model's best guess in row 5. For the Global Fund states, PMI states and Zambia it takes columns B and C of the same workbook as they are. The values show that these are raw results on the simulation's own scale. An input with an even range should give two results evenly spaced around the best guess. For the effect of nets (row 14, plus or minus 20%) the middle of the two results is 27.94 for the Global Fund states, 16.70 for the PMI states and 9.90 for Zambia, against best guesses of 23.89, 15.24 and 8.24. In the first three locations the middle is within 0.5% of the best guess. The clearest sign is grantee-level factors (row 18): the 25th and 75th percentile results for the Global Fund states are 26.8 and 29.1, both above the best guess of 23.9. Two things point to an update that was not finished. Row 9 already has the newer formula in columns O, R and U. And the SMC model uses the newer formula in every location that has results. The 2024 nets model had the same mix. The note on A6 does not mention any difference between locations. The simulation workbook is not public, so I inferred what its columns hold from the formulas and values.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline output changes, because nothing reads these cells. The published sensitivity results themselves are off today. recalc.py cannot run these imports, so I rescaled the stored values by the best guess over the middle of row 14: Global Fund states fall by 14.5% (row 18: 26.8 and 29.1 become 22.9 and 24.9), PMI states by 8.8% (16.0 and 17.4 become 14.6 and 15.9) and Zambia by 16.7% (9.4 and 10.2 become 7.9 and 8.5)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

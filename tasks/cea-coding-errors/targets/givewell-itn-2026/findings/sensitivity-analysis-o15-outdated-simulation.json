@@ -1,0 +1,79 @@
+{
+  "id": "sensitivity-analysis-o15-outdated-simulation",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "sensitivity-analysis-r0002-r0040",
+  "category": "stale-value",
+  "cells": [
+    "Sensitivity analysis!O10:O19",
+    "Sensitivity analysis!Q10:Q19",
+    "Sensitivity analysis!O24",
+    "Sensitivity analysis!Q24"
+  ],
+  "claim": "The simulation results shown for the Nigerian Global Fund states were run on an earlier version of the model: they imply an adjustment for deaths averted at age 5 and older of 34.7%, while the sheet now has 39.4%.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!O15",
+      "value": 24.40281397
+    },
+    {
+      "cell": "Sensitivity analysis!Q15",
+      "value": 31.62145125
+    },
+    {
+      "cell": "Sensitivity analysis!O33",
+      "value": 0.1967858462
+    },
+    {
+      "cell": "Sensitivity analysis!P33",
+      "value": 0.3935716923
+    },
+    {
+      "cell": "Sensitivity analysis!Q33",
+      "value": 0.5903575385
+    },
+    {
+      "cell": "Sensitivity analysis!R15",
+      "value": 14.3954177
+    },
+    {
+      "cell": "Sensitivity analysis!T15",
+      "value": 19.11029976
+    },
+    {
+      "cell": "Sensitivity analysis!R33",
+      "value": 0.1958336604
+    },
+    {
+      "cell": "Sensitivity analysis!S33",
+      "value": 0.3916673209
+    },
+    {
+      "cell": "Sensitivity analysis!T33",
+      "value": 0.5875009813
+    },
+    {
+      "cell": "Inputs!N151",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!H151",
+      "value": 0.5
+    },
+    {
+      "cell": "Simple CEA!N25",
+      "value": 0.3935716923
+    }
+  ],
+  "expected": "Results from a simulation run on the current inputs for the Global Fund states.",
+  "proposed_fix": [],
+  "explanation": "Rows 28 to 38 list the inputs behind the simulation, and rows 10 to 19 show its results. Cost-effectiveness is proportional to 1 plus the older-age adjustment, so the 75th percentile result divided by the 25th should equal (1 + Q33) / (1 + O33), whatever scale the results are on. I checked this ratio for all six locations. In five it matches to four decimals, for example 1.3275 against 1.3275 for the PMI states. For the Global Fund states the inputs give 1.3289 and the results give 1.2958. Solving for the best guess that gives 1.2958 yields 0.3472, not 0.3936. That is exactly what the model gives if the Global Fund states use the same weights on the three older-age mortality sources as every other column (50%, 25%, 25%) instead of the 100%, 0%, 0% now in Inputs!N151:N153: recalc.py then gives Simple CEA!N25 = 0.3471584341. So those weights were different when the simulation was run. The long-term income row (16) is out in the same way: 1.3870 from the inputs, 1.3495 in the results. Zambia looks out of date too: its ratios in rows 16 and 19 are 1.5306 and 1.2630 against 1.6144 and 1.2314 from the inputs. I left it out of the claim because those two rows also differ slightly in other locations. This is separate from the formula difference filed as sensitivity-analysis-o10-not-rebased, which no ratio can reveal.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline output reads these cells. The range shown for the Global Fund states (8.1 to 37.3 in row 24) and their sensitivity results come from different inputs than the best guess of 23.9 beside them. The corrected figures need a new run of the simulation, which is in a workbook that is not public."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
