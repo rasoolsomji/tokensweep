@@ -1,0 +1,43 @@
+{
+  "unit": "chad-r0001-r0045",
+  "snapshot": "65ec3b992534",
+  "completed": true,
+  "checked": "Read every row. Recomputed all 49 formulas with a separate script. The ten lookups for Chad (rows 5 to 8, 11, 12, 17, 18, 23, 24) each match exactly one row of the pasted GBD tables, with the year, cause and unit the label gives, apart from a difference in capitals that the sheet ignores. Checked the sliding start and end rows of the lookups in rows 5 to 8, 23 and 24: none drops Chad. Checked that deaths are rebuilt from rates per 100,000 and the population of the same age group, that the 1-59 month rates divide by both age groups, that the net shares in row 30 sum to one and are used as weights in the right order in rows 34, 35, 39, 40, 44 and 45, and that rows 39 and 40 scale the national rate of the right year by each region's ratio to the national under-5 mortality. Compared the typed 2017 under-5 mortality in row 35 with the pasted IHME table in givewell-support-smc-malaria-burden: all seven regions and the national figure agree. Compared row 44 with the Malaria Atlas Project tables in that same target. Followed G45 into the 2026 nets model. Confirmed that the Chad tab in givewell-support-nigeria-states-mortality-2026 is identical cell for cell.",
+  "not_checked": "The typed net numbers in row 29, whose source is an internal file, and the 2004 under-5 mortality in row 34, for which no source is held here.",
+  "findings": [
+    "chad-e44-incidence-age-band"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Chad!F5:F8, Chad!F23:F24",
+      "suspicion": "The lookup ranges have no $ signs and start one row lower in every second row, so a row of data could be lost.",
+      "why_dismissed": "Chad is far from either end of the tables, and each lookup returns the one right row."
+    },
+    {
+      "cells": "Chad!H40:N40",
+      "suspicion": "The 2019 national rate is scaled with regional under-5 mortality from 2017.",
+      "why_dismissed": "Both labels give their year. The regional IHME table held in the repository is for 2017 only, and only the ratio between region and nation is used."
+    },
+    {
+      "cells": "Chad!G39",
+      "suspicion": "Weighted with net counts in row 29, while the neighbouring averages use the shares in row 30.",
+      "why_dismissed": "It divides by the sum of the counts, so the two are the same."
+    },
+    {
+      "cells": "Chad!F17:F20",
+      "suspicion": "The malaria mortality block is read by nothing and has no regional version.",
+      "why_dismissed": "It is a national figure only. The current model takes Chad's malaria deaths from GBD 2023 directly and no longer uses this block."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!AE170:AE171 (givewell-itn-2026)",
+      "note": "The source column says GBD 2021 for the two Nigerian groups and GBD 2023 for the rest, but the Chad values in I170 and I171 come from row 45 of this tab, which is Malaria Atlas Project data for 2019. The cell notes on I170 and I171 do link here."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

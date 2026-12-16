@@ -1,0 +1,61 @@
+{
+  "id": "chad-e44-incidence-age-band",
+  "snapshot": "65ec3b992534",
+  "unit": "chad-r0001-r0045",
+  "category": "label-mismatch",
+  "cells": [
+    "Chad!E44:N44",
+    "Chad!E45:N45"
+  ],
+  "claim": "Chad!E44 calls the Malaria Atlas Project figures 'Malaria incidence among 2-10-year-olds', but the project reports incidence for all ages and uses ages 2 to 10 only for infection prevalence, so either the label is wrong or row 45 turns a prevalence into yearly cases per 100,000.",
+  "evidence": [
+    {
+      "cell": "Chad!E44",
+      "value": "Malaria incidence among 2-10-year-olds (2019)"
+    },
+    {
+      "cell": "Chad!P44",
+      "value": "Malaria Atlas Project"
+    },
+    {
+      "cell": "Chad!F44",
+      "value": 0.2032612
+    },
+    {
+      "cell": "Chad!H44",
+      "value": 0.1970746
+    },
+    {
+      "cell": "Chad!L44",
+      "value": 0.295283
+    },
+    {
+      "cell": "Chad!E45",
+      "value": "Estimated malaria incidence among people under age 15 (rate per 100,000)"
+    },
+    {
+      "cell": "Chad!H45",
+      "formula": "=H44*100000"
+    },
+    {
+      "cell": "Chad!G45",
+      "formula": "=SUMPRODUCT(H45:N45,H$30:N$30)"
+    },
+    {
+      "cell": "Chad!G45",
+      "value": 22099.69987
+    }
+  ],
+  "expected": "State which Malaria Atlas Project series row 44 holds. If it is all-ages incidence, E44 should say all ages. If it is prevalence among 2-10-year-olds, row 44 should be replaced by an incidence series before row 45 converts it to cases per 100,000.",
+  "proposed_fix": [],
+  "explanation": "Row 44 is typed, with the Malaria Atlas Project as its only source. Row 45 multiplies it by 100,000 and calls the result yearly incidence under age 15. The weighted average in G45 is typed into the nets model for both children under 5 and children aged 5 to 14. Incidence is new cases per year; prevalence is the share infected at one time. GiveWell's other Chad workbook, held here as givewell-support-smc-malaria-burden, keeps the project's two series apart: its tab of pasted project data heads one table 'All-ages malaria incidence rate', in cases per thousand, and the other '2-10 years malaria prevalence rate', per 100 children. No project table there gives incidence for ages 2 to 10. So the label in E44 joins the name of one series to the age band of the other. I tried to settle which series was used and could not. The same three regions lead, in the same order, in row 44 and in both 2019 series, and none of the typed values appears in either table. The typed values are 0.79 to 0.99 of the 2019 all-ages incidence in the later release pasted there, and 1.16 to 1.45 times its 2019 prevalence, which leans towards incidence, but the numbers were probably taken from an earlier release. There is no cell note on rows 44 or 45. The Chad tab in givewell-support-nigeria-states-mortality-2026 is an identical copy.",
+  "impact": {
+    "size": "unknown",
+    "basis": "It depends on which series was typed. If it is all-ages incidence, only the label is wrong and no number changes. If it is prevalence, G45 (22,099.7) is not an incidence rate and the model's Inputs!I170 and I171 need one. Two possible replacements, run in the 2026 nets model with recalc.py: GBD 2023, which the model already holds for Chad and uses for other countries (44,598.52 under 5 and 20,108.89 for ages 5 to 14), moves Main CEA!I239 from 14.52683054 to 15.26996143 (+5.12%) and I260 from 3742.427981 to 3757.465921 (+0.40%). The project's 2019 all-ages incidence for the same seven regions, weighted by the net shares in row 30 (24,508.44 for both ages), moves I239 to 14.75243555 (+1.55%) and I260 to 3747.153462 (+0.13%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
