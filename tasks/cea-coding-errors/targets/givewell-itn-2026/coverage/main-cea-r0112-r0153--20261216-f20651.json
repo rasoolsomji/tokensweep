@@ -1,0 +1,36 @@
+{
+  "unit": "main-cea-r0112-r0153",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row of the unit. Traced every reference in rows 113 to 153 with trace.py --brief: each copied row lands on the row with the matching label, in its own column, and each calculated row reads the rows its label calls for. Checked anchoring, the conversion from per 100,000 to per person in rows 122 and 123, the division by H83 that turns a mortality reduction into an incidence reduction (rows 120, 126, 127), the factor of 3 for the three-year period (rows 128, 129), and the discounting in rows 133 to 138. Compared the section with rows 79 to 107 of the retired 2024 model, where the same steps appear. Ran whence.py on the incidence inputs behind rows 118, 119 and 121 (Inputs I170:AC172) and read the results for rows 170 and 171: every typed state value matches its own state and age group in 1ipbxHxnFw, and Chad and the two Nigeria groups match 1M8oDu73Yc.",
+  "not_checked": "The other typed inputs behind these rows (Inputs rows 167, 175 to 179, 184 and 185) and the Malaria mortality tab beyond reading it; they belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I115:AC115",
+      "suspicion": "Deaths averted among people over 5 are scaled from under-5 deaths, so adjustments that only concern young children carry over to them.",
+      "why_dismissed": "The note on Inputs!E167 (row 114) works through this and settles on a 0% adjustment on purpose."
+    },
+    {
+      "cells": "Main CEA!Q114:AC114",
+      "suspicion": "Most of these cells read empty Inputs cells.",
+      "why_dismissed": "Only H114 is used, with a fixed reference, so nothing is lost."
+    },
+    {
+      "cells": "Main CEA!I149:AC149, Main CEA!I153:AC153",
+      "suspicion": "Nothing reads these units-of-value rows.",
+      "why_dismissed": "Rows 172 and 173 repeat the same products in the summary section and give the same values."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!L172:M172",
+      "note": "The incidence adjustment for the single provinces Ituri (L) and Kasai Oriental (M) is -25%, the same figure as the DRC column K. The note on E172 says it describes the unfunded areas of DRC as a group (1DOl-EL288 Summary!C23). The mortality adjustment in row 135 was updated for each province, and for Ituri it goes the other way: +26.37%. Other DRC proxies have a note saying so (L132, M132); check whether this one is a proxy or was left behind. Setting L172 to 0 moves Main CEA!L239 by +5.82%; setting it to 0.2637 moves it by +12%."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
