@@ -1,0 +1,79 @@
+{
+  "id": "cea-inputs-c68-no-data-shown-as-100",
+  "snapshot": "4165e6cd6273",
+  "unit": "cea-inputs-r0052-r0099",
+  "category": "logic-slip",
+  "cells": [
+    "CEA Inputs!C68:I68",
+    "CEA Inputs!C73:I73",
+    "CEA Inputs!C78:I78"
+  ],
+  "claim": "For the five countries with no durability study (Chad, Guinea, South Sudan, Togo, Uganda), the first-year rows show 100% of nets in good condition and 0% damaged instead of a dash, because AVERAGE skips the dashes for 6 and 12 months and returns the typed starting value alone, so the IFERROR never triggers.",
+  "evidence": [
+    {
+      "cell": "CEA Inputs!C68",
+      "formula": "=IFERROR(AVERAGE(C46:C48),\"-\")"
+    },
+    {
+      "cell": "CEA Inputs!C68",
+      "value": 1
+    },
+    {
+      "cell": "CEA Inputs!C46",
+      "value": 1
+    },
+    {
+      "cell": "CEA Inputs!C47",
+      "value": "-"
+    },
+    {
+      "cell": "CEA Inputs!C48",
+      "value": "-"
+    },
+    {
+      "cell": "CEA Inputs!C69",
+      "value": "-"
+    },
+    {
+      "cell": "CEA Inputs!C73",
+      "value": 0
+    },
+    {
+      "cell": "CEA Inputs!C78",
+      "value": 0
+    },
+    {
+      "cell": "CEA Inputs!C10",
+      "formula": "=IF(C4=\"-\",\"-\",1)"
+    },
+    {
+      "cell": "CEA Inputs!C32",
+      "value": "-"
+    }
+  ],
+  "expected": "A dash for countries with no data, as rows 69, 70, 74, 75, 79 and 80 show. The starting values in rows 46, 53 and 60 should test for missing data, as row 10 does for attrition.",
+  "proposed_fix": [
+    {
+      "cell": "CEA Inputs!C46:I46",
+      "formula": "=IF(C47=\"-\",\"-\",1)"
+    },
+    {
+      "cell": "CEA Inputs!C53:I53",
+      "formula": "=IF(C54=\"-\",\"-\",0)"
+    },
+    {
+      "cell": "CEA Inputs!C60:I60",
+      "formula": "=IF(C61=\"-\",\"-\",0)"
+    }
+  ],
+  "explanation": "Rows 68, 73 and 78 estimate the state of surviving nets midway through the first year by averaging the values at the start, at 6 months and at 12 months. The IFERROR with a dash shows that a country with no data should get a dash. AVERAGE gives an error only if it finds no number at all. The starting value is typed in for every country (100%, 0%, 0%), so there is always one number and the average returns it. The result reads as a finding that all nets in Chad are in good condition in the first year. The attrition section on the same tab avoids this: row 10 puts a dash in place of the starting value when the country has no data, so row 32 correctly shows a dash. The final rows 87, 92 and 97 are protected, because they test row 32 for a dash first.",
+  "impact": {
+    "size": "latent",
+    "basis": "No current model takes a number from this workbook. Within it, the 15 cells for the five countries are wrong today. recalc.py with the proposed fix: CEA Inputs!C68 1 -> dash, C73 0 -> dash, C78 0 -> dash, and the same for columns E, G, H and I. The final rows 87 to 99 do not change, and nor do DRC and Nigeria."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
