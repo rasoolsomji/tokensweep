@@ -1,0 +1,70 @@
+{
+  "id": "attrition-e26-burkina-permanet-arm-size",
+  "snapshot": "4165e6cd6273",
+  "unit": "attrition-r0001-r0042",
+  "category": "transcription-error",
+  "cells": [
+    "Attrition!E26",
+    "CauseOfLoss!E32"
+  ],
+  "claim": "The Burkina Faso PermaNet 3 arm is entered with 369 nets on the Attrition tab and in the lower CauseOfLoss table, but with 359 in the upper CauseOfLoss table, and the arm's own loss rate fits about 359, not 369.",
+  "evidence": [
+    {
+      "cell": "Attrition!E26",
+      "value": 369
+    },
+    {
+      "cell": "Attrition!F26",
+      "value": 0.033
+    },
+    {
+      "cell": "CauseOfLoss!E32",
+      "value": 369
+    },
+    {
+      "cell": "CauseOfLoss!E12",
+      "value": 359
+    },
+    {
+      "cell": "CauseOfLoss!F12",
+      "value": 0.033
+    },
+    {
+      "cell": "PhysicalDecay!E25",
+      "value": 346
+    },
+    {
+      "cell": "Attrition!E24",
+      "value": 307
+    },
+    {
+      "cell": "Attrition!F24",
+      "value": 0.042
+    },
+    {
+      "cell": "PhysicalDecay!E23",
+      "value": 294
+    }
+  ],
+  "expected": "One arm size in all three places. The figures in the workbook point to 359. The report (PMI_Burkina_Faso_2022.pdf) settles it.",
+  "proposed_fix": [
+    {
+      "cell": "Attrition!E26",
+      "value": 359
+    },
+    {
+      "cell": "CauseOfLoss!E32",
+      "value": 359
+    }
+  ],
+  "explanation": "For the PMI studies, the number of nets on PhysicalDecay is the number still there at the first survey. The other two Burkina Faso arms show this: 294 of 307 is a loss of 4.2%, and 282 of 293 is 3.8%, both equal to the attrition entered for them. For PermaNet 3, 346 nets were left and the loss is entered as 3.3%. From 359 nets that is a loss of 3.6%, off by one net. From 369 it would be 6.2%, nearly double the entered rate. The two CauseOfLoss tables list the same arms, and this is the only arm whose size differs between them. 369 is also the size of the next arm down on Attrition (Madagascar PermaNet 2, E27), where it fits its own loss rate, so the number may have been picked up from there.",
+  "impact": {
+    "size": "latent",
+    "basis": "No current model takes a number from this workbook. recalc.py with both cells set to 359: Summary!D6 (PBO attrition after 6 months) 0.10350 -> 0.10376, Summary!D3 0.09275 -> 0.09278, CauseOfLoss!I41 0.5557 -> 0.5561, CEA Inputs!B42 0.61046 -> 0.61054. All changes are under 0.4%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
