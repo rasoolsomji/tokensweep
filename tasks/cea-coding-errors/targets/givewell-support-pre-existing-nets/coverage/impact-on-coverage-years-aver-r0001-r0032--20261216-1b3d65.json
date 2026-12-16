@@ -1,0 +1,23 @@
+{
+  "unit": "impact-on-coverage-years-aver-r0001-r0032",
+  "snapshot": "4e879ef84293",
+  "completed": true,
+  "checked": "Read all 32 rows and both notes. Traced every reference in the 16 formulas. Checked that B4, B5 and B26 read the 3-year and 4-year figures their labels name on 'Remaining coverage yrs'. Checked the signs of the added and lost coverage years, and that the two scenarios are built the same way. Set the share in B11 to 80% and recomputed with and without the correction. Looked at how the nets model (targets/givewell-itn, 'Effective coverage' rows 116 to 140) handles residual nets: it counts only the discarded nets and does not use the share of studies.",
+  "not_checked": "The workbook cited for B4 and B5, which could not be downloaded. The 50% assumptions, which are judgements.",
+  "findings": [
+    "impact-on-coverage-years-aver-b14-captured-share-inverted"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Impact on coverage years - aver!B30:B32",
+      "suspicion": "Row 30 applies the change between a 3-year and a 4-year cycle to the 3-year estimate, while row 27 applies the full 3-year change.",
+      "why_dismissed": "The labels say so: one is the adjustment as used in the CEA at the time, the other is relative to the counterfactual. Row 32 compares the two on the same base."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "While testing this I ran pick.py --existing on the nets model's residual-net rows and saw an earlier finding there, inputs-h78-residual-inputs-unused in givewell-itn. It says the model does not read the retained and captured shares. I had already formed my view of B14 here, and that finding does not mention the slip. If the model's owner ever connects the captured share, the formula should use one minus it, not copy the one in this workbook.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "impact-on-coverage-years-aver-b14-captured-share-inverted",
+  "snapshot": "4e879ef84293",
+  "unit": "impact-on-coverage-years-aver-r0001-r0032",
+  "category": "logic-slip",
+  "cells": [
+    "Impact on coverage years - aver!B14",
+    "Impact on coverage years - aver!B19",
+    "Impact on coverage years - DRC!B15",
+    "Impact on coverage years - DRC!B21",
+    "Impact on coverage years - DRC!B29"
+  ],
+  "claim": "The 'Added future coverage years from residual nets' rows multiply by the share of durability studies that already capture residual nets (B11 and B12), when only the share that does not yet capture them should be added, so they need one minus that share.",
+  "evidence": [
+    {
+      "cell": "Impact on coverage years - aver!A11",
+      "value": "What proportion of net durability studies already captures contributions from residual nets?"
+    },
+    {
+      "cell": "Impact on coverage years - aver!B11",
+      "value": 0.5
+    },
+    {
+      "cell": "Impact on coverage years - aver!A14",
+      "value": "Added future coverage years from residual nets"
+    },
+    {
+      "cell": "Impact on coverage years - aver!B14",
+      "formula": "=$B$4*B9*B11"
+    },
+    {
+      "cell": "Impact on coverage years - aver!B19",
+      "formula": "=$B$5*B9*B11"
+    },
+    {
+      "cell": "Impact on coverage years - DRC!B12",
+      "value": 0.5
+    },
+    {
+      "cell": "Impact on coverage years - DRC!B15",
+      "formula": "=$B$4*B10*B12"
+    },
+    {
+      "cell": "Impact on coverage years - DRC!B21",
+      "formula": "=$B$6*B10*B12"
+    },
+    {
+      "cell": "Impact on coverage years - DRC!B29",
+      "formula": "=$B$5*B10*B12"
+    }
+  ],
+  "expected": "Remaining coverage years, times the share of residual nets retained, times one minus the share of studies that already capture them.",
+  "proposed_fix": [
+    {
+      "cell": "Impact on coverage years - aver!B14",
+      "formula": "=$B$4*B9*(1-B11)"
+    },
+    {
+      "cell": "Impact on coverage years - aver!B19",
+      "formula": "=$B$5*B9*(1-B11)"
+    },
+    {
+      "cell": "Impact on coverage years - DRC!B15",
+      "formula": "=$B$4*B10*(1-B12)"
+    },
+    {
+      "cell": "Impact on coverage years - DRC!B21",
+      "formula": "=$B$6*B10*(1-B12)"
+    },
+    {
+      "cell": "Impact on coverage years - DRC!B29",
+      "formula": "=$B$5*B10*(1-B12)"
+    }
+  ],
+  "explanation": "These rows work out how much coverage old nets add on top of the standard estimate for a new campaign, and the result is then added to that estimate. The note on the share says why it is there: some durability surveys were done where old nets were still in use, which 'likely extends survival estimates'. For those studies the old nets' contribution is already inside the standard estimate and must not be added again. So if every study captured it, nothing should be added, and if none did, all of it should. The formulas do the opposite: at 100% they add the full amount and at 0% they add none. I looked for a reading in which the captured share is the right factor, such as a deduction of what is already counted, but the rows are labelled as added years and enter the net change with a plus sign. The share is 50%, so it equals its complement and the slip cannot be seen today.",
+  "impact": {
+    "size": "latent",
+    "basis": "At 50% the correction changes nothing: recalc.py leaves B28 to B32 on the average tab and B37 to B41 on the DRC tab as they are. The share is marked as an uncertain guess. At 80%, the average tab's adjustment for the 4-to-3-year counterfactual (B31) is 99.0% as written and 96.1% with the correction, against 97.6% today: the result moves the wrong way. On the DRC tab, B40 is 98.9% as written and 95.6% corrected, against 97.3% today. No current model cell uses these numbers."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
