@@ -1,0 +1,71 @@
+{
+  "id": "uganda-c28-early-neonatal-population",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "uganda-r0001-r0047",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Uganda!C28"
+  ],
+  "claim": "Uganda!C28, the GBD 2022 malaria death rate at 1 to 59 months, leaves babies aged 0 to 6 days in its population, although C26 takes them out and the 2021 rate it is compared with in C29 does too.",
+  "evidence": [
+    {
+      "cell": "Uganda!A28",
+      "value": "1-59 month malaria mortality rate, per 100,000 people per year"
+    },
+    {
+      "cell": "Uganda!C28",
+      "formula": "=(16857.3561325323-1011.26804119276)/((16857.3561325323/(228.603426679209/100000))-(1011.26804119276/(1113.49471250045/100000)))*100000",
+      "value": 217.569164
+    },
+    {
+      "cell": "Uganda!C26",
+      "formula": "=(82588.3376522997-28240.1805378281-6204.95968775565)/((82588.3376522997/(1119.98446509771/100000))-(28240.1805378281/(92196.9758827273/100000))-(6204.95968775565/(6832.20424472745/100000)))*100000",
+      "value": 663.8050009
+    },
+    {
+      "cell": "Uganda!C30",
+      "value": 0.3291449039
+    },
+    {
+      "cell": "Uganda!C29",
+      "value": 9.828574188
+    },
+    {
+      "cell": "Uganda!H52",
+      "value": 248.488577
+    },
+    {
+      "cell": "Source GBD estimates!AZ850",
+      "value": 33276.60431
+    },
+    {
+      "cell": "Source GBD estimates!AZ855",
+      "value": 2066.759453
+    },
+    {
+      "cell": "Source GBD estimates!H5673",
+      "value": 7317718.23
+    },
+    {
+      "cell": "Source GBD estimates!H5763",
+      "value": 118851.8498
+    }
+  ],
+  "expected": "The population under five minus both newborn groups, 0 to 6 days and 7 to 27 days, as in C26. The rate then equals C26 times C30, 218.49.",
+  "proposed_fix": [
+    {
+      "cell": "Uganda!C28",
+      "formula": "=(16857.3561325323-1011.26804119276)/((16857.3561325323/(228.603426679209/100000))-(28240.1805378281/(92196.9758827273/100000))-(1011.26804119276/(1113.49471250045/100000)))*100000"
+    }
+  ],
+  "explanation": "C28 finds each population by dividing deaths by the death rate. It takes the 7 to 27 day population, about 90,819, off the under-five population of about 7,374,061, and stops. Malaria deaths at 0 to 6 days are zero, so nothing is missing from the deaths, but about 30,630 babies of that age stay in the population. C26, two rows up, subtracts that group with the term 28240.18/(92196.98/100000). C29 then divides C28 by 434, the 2021 rate. I rebuilt 434 from the GBD 2021 table: (33276.60 - 2066.76)/(7317718 - 118852) gives 433.5, and that population excludes everyone under 28 days. With the omission in C28 it would be 431.7. So the two sides of the comparison use different populations. The other eight tabs' C28 also excludes everyone under 28 days. The notes on C5 and C29 explain the use of 2022 data and the scaling, not this. The same omission in eight Nigerian states is filed as nigeria-p28-early-neonatal-population, which does not cover this cell.",
+  "impact": {
+    "size": "latent",
+    "basis": "Numbers here change, but the rounded figure copied to the model does not. With the fix recalc.py gives C28 217.569164 -> 218.4880333, C29 9.828574188 -> 9.870083631, C46 -0.2309299551 -> -0.2324821093, C47 175.8120476 -> 175.4572198 and H52 248.488577 -> 247.9870719 (-0.2%). The chemoprevention model types H52 as 248 in Inputs!AB30, and both values round to 248, so Main CEA!AB193 stays 6.664536426. It would differ if another input moved. For example, with the regression rate H51 at -0.3 instead of -0.4, H52 is 260.6 without the fix and 260.1 with it, so the model would be given 261 or 260."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
