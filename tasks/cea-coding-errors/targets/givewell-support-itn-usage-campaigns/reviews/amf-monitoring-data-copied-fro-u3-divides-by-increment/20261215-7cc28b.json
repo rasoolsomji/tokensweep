@@ -1,0 +1,21 @@
+{
+  "finding": "amf-monitoring-data-copied-fro-u3-divides-by-increment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "U is 'Adjusted people per AMF net received' and divides T (about two people per net) by AMF PDMs!C5, which is the 3.2% increase itself (G7-1), not 1.032. The results, 54 to 86 people per net by country in AMF PDMs row 26, cannot be what was meant. The note on K26 settles it: it says the averages are 'at or above 2.0 in some countries, even once we adjust for underreporting of received nets', and with the corrected formula DRC is 2.11, Guinea 2.01 and Zambia 2.66, with the rest below 2. So the author was once looking at the right numbers and the formula broke later, probably when C5 changed from a multiplier to an increment; C8 on the same tab was written for the increment (1/(1+C5)). On direction, B5 says the nets received are adjusted up, which lowers people per net, so dividing by 1.032 is right, and L26's 'adjusted the people per net received values upward' is loosely worded.",
+  "impact_check": "U3:U66=T3/(1+'AMF PDMs'!C$5): U33 59.16516093 -> 1.836065496, AMF PDMs!C26 63.54931252 -> 1.972118358, D26 68.09002726 -> 2.113029826, J26 85.7946626 -> 2.662455696. C28 stays -0.05666666667, because the ratings are typed, so nothing goes on to the estimates.",
+  "evidence": [
+    {
+      "cell": "AMF PDMs!C5",
+      "formula": "='Self-report adjustment'!G7-1"
+    },
+    {
+      "cell": "AMF PDMs!C8",
+      "formula": "=C4*(1/(1+$C5))*(1/(1+$C6))*(1/(1+$C7))"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

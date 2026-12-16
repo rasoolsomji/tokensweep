@@ -1,0 +1,21 @@
+{
+  "finding": "amf-monitoring-data-copied-fro-z7-missing-share-becomes-one",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "X is a dash on five rows: 3 to 6 and 52. On rows 3 to 6 Z is N*X, which errors on the dash and falls back to a dash. From row 7 down Z is N*MIN(X,1); MIN ignores text in a cell reference, so for row 52 it returns 1 and Z52 equals N52, 66,193, i.e. every net user is counted as using an AMF net. The IFERROR around it shows that a missing share was meant to give a dash. The cap itself is deliberate and does its work (row 35 among others). Could 100% AMF be a fair assumption for Togo? The note on L27 mentions incomplete data and lists no such assumption, and the spreadsheet from AMF has 98.5% for that survey (AMF spread!N72), so the assumption would be close to right for nets hanging. The trouble is that the published result is then compared as if it were measured. A slip with small consequences.",
+  "impact_check": "Z7:Z66 guarded for a dash: Z52 66193 -> dash, AB52 2.143278073 -> dash, Z35 unchanged at 119018, AMF PDMs!H27 1.689414638 -> 1.538126826, C27 1.948481299 -> 1.945179659, C13 unchanged at -0.06.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (copied fro!X52",
+      "value": "-"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!Z52",
+      "formula": "=IFERROR(N52*MIN(X52,1),\"-\")"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
