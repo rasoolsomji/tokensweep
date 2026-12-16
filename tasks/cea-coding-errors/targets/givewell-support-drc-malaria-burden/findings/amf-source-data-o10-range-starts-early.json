@@ -1,0 +1,57 @@
+{
+  "id": "amf-source-data-o10-range-starts-early",
+  "snapshot": "71ec9211b48c",
+  "unit": "amf-source-data-r0001-r0094",
+  "category": "range-error",
+  "cells": [
+    "AMF Source Data!O10:R10"
+  ],
+  "claim": "The Priorité 2b averages in AMF Source Data!O10:R10 start at row 345, which is a Priorité 2a health zone already counted in row 9; they should start at row 346.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data!N10",
+      "value": "Priorité 2b"
+    },
+    {
+      "cell": "AMF Source Data!O10",
+      "formula": "=SUMPRODUCT(E$345:E$378,$D$345:$D$378)/SUM($D$345:$D$378)"
+    },
+    {
+      "cell": "AMF Source Data!O9",
+      "formula": "=SUMPRODUCT(E$300:E$345,$D$300:$D$345)/SUM($D$300:$D$345)"
+    },
+    {
+      "cell": "AMF Source Data!J345",
+      "value": "Priorité 2a"
+    },
+    {
+      "cell": "AMF Source Data!J346",
+      "value": "Priorité 2b"
+    },
+    {
+      "cell": "AMF Source Data!R27",
+      "formula": "=SUM($D$300:$D$345)"
+    },
+    {
+      "cell": "AMF Source Data!R28",
+      "formula": "=SUM($D$346:$D$378)"
+    }
+  ],
+  "expected": "Average rows 346 to 378, the 33 zones marked Priorité 2b, in all four columns.",
+  "proposed_fix": [
+    {
+      "cell": "AMF Source Data!O10:R10",
+      "formula": "=SUMPRODUCT(E$346:E$378,$D$346:$D$378)/SUM($D$346:$D$378)"
+    }
+  ],
+  "explanation": "Column J marks rows 300 to 345 as Priorité 2a and rows 346 to 378 as Priorité 2b, with no exceptions. Row 9 averages 300:345, so the zone in row 345 (population 146,989, Tshopo) is counted in both groups. Each of the other seven priority rows in the table covers exactly its own zones, with no overlap or gap. The population table on the same tab draws the line correctly: R27 ends 2a at row 345 and R28 starts 2b at row 346. I looked for a reason to share the boundary row and found none: the zone has one priority, no cell note covers the table, and no other pair of neighbouring groups shares a row. The pooled figures in rows 17 to 19 have their own ranges and are not affected. Found while reviewing amf-source-data-r18-mortality-weights-score, not in an audit of this unit, so there is no coverage record.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the corrected range: O10 0.3184836953 -> 0.3125374971 (-1.87%), P10 200.4369662 -> 200.6519612, Q10 7.36201259 -> 7.474771725 (+1.53%), R10 384.9159253 -> 390.811431. Only the comparison cells T10:V10 and X10:Z10 read these (T10 1.032355431 -> 1.013081006), and nothing reads those. Summary!B23:D23 stay -0.4, -0.25 and -0.4 and 'Malaria burden (MAP vs AMF)!J12' stays -0.08770061308, so no number copied to the nets model changes. The averages shown in this workbook are wrong today."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
