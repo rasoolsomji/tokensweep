@@ -1,0 +1,62 @@
+{
+  "id": "uganda-analysis-2025-e20-different-bias-adjustment",
+  "snapshot": "da2c3ff89250",
+  "unit": "uganda-analysis-2025-r0001-r0030",
+  "category": "hardcoded-value",
+  "cells": [
+    "Uganda analysis (2025)!E20"
+  ],
+  "claim": "The self-report bias adjustment in E20 of the 2025 tab is =1/1.15 (0.870), while the 2026 tab applies 0.85 to the same 2023 coverage figures; 2025 should use the same 0.85.",
+  "evidence": [
+    {
+      "cell": "Uganda analysis (2025)!B20",
+      "value": "Adjustment for self-report bias"
+    },
+    {
+      "cell": "Uganda analysis (2025)!E20",
+      "formula": "=1/1.15"
+    },
+    {
+      "cell": "Uganda analysis (2026)!B20",
+      "value": "Adjustment for self-report bias"
+    },
+    {
+      "cell": "Uganda analysis (2026)!E20",
+      "value": 0.85
+    },
+    {
+      "cell": "Uganda analysis (2025)!F17",
+      "formula": "='Coverage Analysis'!J9"
+    },
+    {
+      "cell": "Uganda analysis (2026)!F17",
+      "formula": "='Coverage Analysis'!J9"
+    },
+    {
+      "cell": "Uganda analysis (2025)!F21",
+      "formula": "=F17*$E$19*$E$20"
+    },
+    {
+      "source": "1qazIM1BVb",
+      "cell": "Per-country analysis (2018-2023!B16",
+      "value": 0.85
+    }
+  ],
+  "expected": "0.85, the adjustment used on the 2026 tab, in the historical cost workbook this one cites, and in GiveWell's other country cost workbooks.",
+  "proposed_fix": [
+    {
+      "cell": "Uganda analysis (2025)!E20",
+      "value": 0.85
+    }
+  ],
+  "explanation": "Both tabs take the same coverage figures (Coverage Analysis J9 and J17) and correct them for the same survey bias, so the adjustment cannot differ by year. The 2025 note says coverage is 'overstated by roughly 15%', and 1/1.15 is one literal reading of that. But the historical cost workbook cited here, and the cost workbooks for Chad 2025, South Sudan and Cote d'Ivoire, carry the same 'overstated by roughly 15%' note beside a typed 0.85. The 2026 tab has the note reworded to 'we apply a 15% discount', with 0.85. In the earlier version of this workbook (givewell-smc/sources/1UmQhCtO8P) the 2025 tab also held 0.85. It therefore looks as if 1/1.15 was tried on this tab and not changed back when the wording was settled. No note explains a different rate for 2025. If 1/1.15 were the intended value, the 2026 tab would be the one to change.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with E20 = 0.85: adjusted coverage F21 0.7683469565 -> 0.75105915, cost per cycle F29 2.438501524 -> 2.494630715 (+2.3%). Uganda analysis (2026)!F29 stays 2.256601918. givewell-smc Inputs!AB16 is =2.256601918*0.9, the 2026 figure, so no model result changes. The 2025 cost per cycle here is too low by 2.3%, and the fall in cost from 2025 to 2026 is understated."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
