@@ -1,0 +1,86 @@
+{
+  "id": "leveragefunging-h36-scenario-shares-unused",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "leveragefunging-r0002-r0069",
+  "category": "other",
+  "cells": [
+    "LeverageFunging!H36:H37",
+    "LeverageFunging!H39",
+    "Inputs!H230:H232",
+    "LeverageFunging!I63:AC63",
+    "LeverageFunging!I73:AC73",
+    "LeverageFunging!I93:AC93"
+  ],
+  "claim": "The inputs for how much of the program would still happen if governments stepped in (100%), if the Global Fund or PMI stepped in (100%), or if nobody did (0%) are read by no calculation, so changing them has no effect; rows 63, 73 and 93 have those values built in.",
+  "evidence": [
+    {
+      "cell": "Inputs!H230",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!H231",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!H232",
+      "value": 0
+    },
+    {
+      "cell": "LeverageFunging!H36",
+      "formula": "=Inputs!H230"
+    },
+    {
+      "cell": "LeverageFunging!H37",
+      "formula": "=Inputs!H231"
+    },
+    {
+      "cell": "LeverageFunging!H39",
+      "formula": "=Inputs!H232"
+    },
+    {
+      "cell": "LeverageFunging!I38",
+      "formula": "=I20/I24"
+    },
+    {
+      "cell": "LeverageFunging!I83",
+      "formula": "=I21*(1-I38)"
+    },
+    {
+      "cell": "LeverageFunging!I63",
+      "formula": "=I19"
+    },
+    {
+      "cell": "LeverageFunging!I73",
+      "formula": "=I19"
+    },
+    {
+      "cell": "LeverageFunging!I93",
+      "formula": "=I21"
+    }
+  ],
+  "expected": "Rows 63, 73 and 93 should scale by the shares in H36, H37 and H39, as row 83 already does with the Scenario 3 share in row 38. If the three shares are fixed assumptions and not meant to be changed, they should not be shown as inputs.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!I63:AC63",
+      "formula": "=I19*$H36"
+    },
+    {
+      "cell": "LeverageFunging!I73:AC73",
+      "formula": "=I19*$H37"
+    },
+    {
+      "cell": "LeverageFunging!I93:AC93",
+      "formula": "=I21*(1-$H39)"
+    }
+  ],
+  "explanation": "Section C35, 'Proportion of the program that would still occur in each scenario', has four rows. Three are entered on Inputs (rows 230 to 232) and copied here to H36, H37 and H39. trace.py shows that nothing reads them. The fourth, row 38 for Scenario 3, is calculated and is used: row 83 is government spending times (1 - row 38). The matching rows in the other scenarios leave the share out. Row 63 (spending governments would shift in) and row 73 (spending the Global Fund or PMI would shift in) are the whole grant, and row 93 (spending governments would shift away) is all government spending. Those are the right answers only for shares of 100%, 100% and 0%, which are today's values. No note says the three are fixed; they are tagged 'input' like the rest. The 2024 nets model and the SMC model have the same gap, so it comes from the shared template. It is already filed for the SMC model as inputs-h119-proportions-wired-to-nothing, where three reviews confirmed it and one was unsure whether the shares are meant as definitions.",
+  "impact": {
+    "size": "latent",
+    "basis": "With the proposed formulas and today's inputs, recalc.py gives the same Main CEA!I239:AC239. If GiveWell judged that the Global Fund or PMI would replace only half of a grant (Inputs!H231 = 0.5), nothing moves as the sheet stands. With the correction, the Global Fund states (N239) go from 23.89 to 29.08 (+21.7%), Chad (I239) from 14.53 to 16.18 (+11.4%) and DRC (K239) from 16.32 to 17.36 (+6.4%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
