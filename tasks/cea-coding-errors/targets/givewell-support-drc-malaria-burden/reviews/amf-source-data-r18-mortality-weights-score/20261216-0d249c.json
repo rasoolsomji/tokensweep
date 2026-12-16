@@ -1,0 +1,21 @@
+{
+  "finding": "amf-source-data-r18-mortality-weights-score",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read the whole averages table. O18:Q19 and every priority row weight by column D (population); R18 and R19 alone weight by column G, the mortality rate. The formulas in O:Q fix the weight column with a $ and R18 has no $ at all (G5:G378), which looks like a relative reference that slid when the formula was filled to the right; the two score cells were evidently written or filled differently from the rest. A population-weighted group mean has to lie between the means of its parts: the funded parts run from 380 to 3320 and R18 says 4480, the unfunded parts from 37 to 387 and R19 says 751. Weighting by mortality cannot be a deliberate emphasis, because the score is already prevalence times incidence times mortality. With population weights the two groups also recombine to the national 1424.5. While reading the table I noticed a separate slip that no finding covers: O10:R10, 'Priorité 2b', start at row 345, which belongs to 2a and is already in row 9; 2b starts at 346, as R28 has it. It changes O10 from 31.8% to 31.3% and does not reach the Summary.",
+  "impact_check": "R18 4480.266619 -> 2103.440065, R19 750.7414802 -> 280.2903874, R17 unchanged at 1424.516769. Neither has a reader; Summary!B23:D23 stay -0.4, -0.25, -0.4.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data!R18",
+      "formula": "=SUMPRODUCT(H5:H378,G5:G378)/SUM(G5:G378)"
+    },
+    {
+      "cell": "AMF Source Data!Q18",
+      "formula": "=SUMPRODUCT(G5:G378,$D5:$D378)/SUM($D5:$D378)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
