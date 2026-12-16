@@ -1,0 +1,31 @@
+{
+  "unit": "amf-source-data-r0275-r0364",
+  "snapshot": "71ec9211b48c",
+  "completed": true,
+  "checked": "Read rows 275 to 364 in a compact listing: zone, province, population, prevalence, incidence, mortality, AMF score, risk group, priority, rank and comment. Rows 275 to 299 are Priorité 1b, 300 to 345 are 2a and 346 to 364 are 2b. I compared these boundaries with the ranges in the summary block: the 1b and 2a averages and all the population sums respect them, and the 2b averages (O10:R10) do not, because they start at row 345. Scripts over the whole table (rows 5 to 523) confirmed: every H formula multiplies its own row's incidence, prevalence and mortality; every K formula ranks its own H over H5:H523, and the stored ranks agree with my own ranking; scores fall steadily within each priority block; no population, prevalence or non-zero mortality value appears twice; no typed value has an odd number of decimals; each zone's two-letter prefix goes with its province; no zone is listed twice.",
+  "not_checked": "The typed zone data could not be compared with AMF's original file, which is not in the repository.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "AMF Source Data!D345:H345",
+      "suspicion": "This 2a zone (Bengamisa) is also counted in the 2b averages in O10:R10.",
+      "why_dismissed": "Real, and already filed as amf-source-data-o10-range-starts-early. I reviewed it when I audited rows 1 to 94."
+    },
+    {
+      "cells": "AMF Source Data!L298, AMF Source Data!L341",
+      "suspicion": "Kindu and Kambala have no comment, while the zones above and below them with similar scores say High priority but low score.",
+      "why_dismissed": "A hand-written remark in the data AMF shared, with no stated cutoff. Nothing reads the column, so I cannot show that a comment was meant here."
+    },
+    {
+      "cells": "AMF Source Data!G344:G345",
+      "suspicion": "Mortality is exactly zero, which might be missing data.",
+      "why_dismissed": "Eight zones in the table have a typed 0. They are plausible as zones with no recorded malaria deaths, and nothing in the workbook says otherwise."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
