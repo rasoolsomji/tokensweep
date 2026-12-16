@@ -1,0 +1,45 @@
+{
+  "id": "smc-n21-first-day-flag-says-no",
+  "snapshot": "a49f38e03bd5",
+  "unit": "smc-r0001-r0021",
+  "category": "other",
+  "cells": [
+    "SMC!N21"
+  ],
+  "claim": "The SMC tab says 'Failure to ingest first day of treatment' does not affect cost per life saved ('-' in column N), but children who do not take the first dose are not protected, so it lowers lives saved and the flag should be 'Yes'. The SMC model follows the flag and leaves this 3.5% reduction out of its lives-saved figures.",
+  "evidence": [
+    {
+      "cell": "SMC!N21",
+      "value": "-"
+    },
+    {
+      "cell": "SMC!F21",
+      "value": -0.05
+    },
+    {
+      "cell": "SMC!N15",
+      "value": "Yes"
+    },
+    {
+      "cell": "SMC!N14",
+      "value": "Yes"
+    }
+  ],
+  "expected": "The cell should say Yes, and the SMC model should count this line among the adjustments that affect cost per life saved.",
+  "proposed_fix": [
+    {
+      "cell": "SMC!N21",
+      "value": "Yes"
+    }
+  ],
+  "explanation": "Column N asks 'Impacts cost per life saved estimates? (if excluded)'. The note on this line says some children counted as having received day 1 of treatment did not fully take it. That means fewer children are protected than the coverage surveys suggest, so fewer deaths are averted for the same money. The flag is '-', the same as for morbidity, anemia and income effects, which do not change the number of deaths. Drug resistance and rebound effects, which also make the treatment avert fewer deaths, are 'Yes'. In the SMC model this line sits under 'Adjustments not affecting cost per life saved' (Main CEA row 172), and the lives-saved total in Main CEA row 204 adds only rows 174 to 178. I looked for a note in this workbook and in the model that explains the choice and found none. The fact that the workbook and the model agree could mean the choice was deliberate, so my confidence is medium. The line above, serious adverse events (N20, -0.6%), raises the same question, because its note measures the harm in deaths; I leave it out of this claim because adverse events are mostly not fatal.",
+  "impact": {
+    "size": "moderate",
+    "basis": "The main result, cost-effectiveness in Main CEA!I193:AB193, does not change, because row 179 already includes the line. The effect is on the second headline figure, cost per life saved. With givewell-smc Main CEA!I204:AB204 set to =SUM($H172,$H174:$H178,I174:I178), I214:AB214 rises by 3.8% to 4.9%: I214 4,893 -> 5,116, J214 3,469 -> 3,601, K214 8,015 -> 8,406 (largest, +4.88%). Nothing in this workbook reads column N."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
