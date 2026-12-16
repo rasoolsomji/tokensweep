@@ -1,0 +1,55 @@
+{
+  "finding": "key-a3-shifted-input-columns",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Key!A3 and all six programme tabs (Deworming, Immunizations, ITNs, SMC, Cash, VAS) via rows.py and trace.py. Key!A3 tells the reader that rough guesses of effect size appear in 'column E', the three ranking criteria appear in 'columns F through H', and the weighted best guesses appear in 'columns K through M'. Across every one of the six programme tabs, however, column E contains the outcome text labels (e.g., Deworming!E8 = 'Direct health effects'), column F holds 'Rough best guess of effect size', and columns G through I hold the three 0-3 scoring criteria ('Can it be objectively justified?', 'Ease of modeling', 'Consistency'), while columns K through M ('3 criteria score', 'Weighting of best guess of effect', 'Weighted best guess of effect (if excluded)') remain in K:M after empty spacer column J. (On Immunizations, ITNs, SMC, Cash, and VAS, row A2 repeats the same explanatory paragraph without column-letter parentheticals.) Key!A3 is clearly stale after a one-column right shift of the left block. Category (label-mismatch), proposed text fix ('column F' and 'columns G through I'), and impact (none) are accurate.",
+  "impact_check": "No recalculation needed: Key!A3 is an unreferenced explanatory text cell (read by 0 cells per trace.py), so all workbook outputs (ITNs!M13 = 0.02, ITNs!M15 = 0.025, Immunizations!M18 = -0.02) and downstream model inputs are unchanged.",
+  "evidence": [
+    {
+      "cell": "Key!A3",
+      "value": "We only explicitly model some of the potential outcomes of each top charity's intervention. Many other potential outcomes of each intervention are excluded to keep the core models tractable. On this sheet, we include rough guesses on how much other potential impacts of our top charity's interventions would change our overall cost-effectiveness estimates if it were explicitly modeled (column E). We also rank each effect according to three criteria (columns F through H). We use these rankings to create a weighted best guess of the impact of each effect on cost-effectiveness (columns K through M). We apply these adjustments in the \"Supplemental intervention-level adjustments\" section of each top charity sheet."
+    },
+    {
+      "cell": "Deworming!E8",
+      "value": "Direct health effects"
+    },
+    {
+      "cell": "Deworming!F1",
+      "value": "Rough best guess of effect size"
+    },
+    {
+      "cell": "Deworming!G1",
+      "value": "Can it be objectively justified?"
+    },
+    {
+      "cell": "Deworming!H1",
+      "value": "Ease of modeling"
+    },
+    {
+      "cell": "Deworming!I1",
+      "value": "Consistency"
+    },
+    {
+      "cell": "Deworming!K8",
+      "formula": "=SUM(G8:I8)",
+      "value": 4
+    },
+    {
+      "cell": "Deworming!M8",
+      "formula": "=IFERROR(F8*L8,\"Not specified\")",
+      "value": 0.008
+    },
+    {
+      "cell": "ITNs!F1",
+      "value": "Rough best guess of effect size"
+    },
+    {
+      "cell": "VAS!F1",
+      "value": "Rough best guess of effect size"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
