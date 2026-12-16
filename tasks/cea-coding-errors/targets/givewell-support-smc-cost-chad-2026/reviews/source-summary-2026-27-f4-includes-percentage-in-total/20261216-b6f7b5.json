@@ -1,0 +1,21 @@
+{
+  "finding": "source-summary-2026-27-f4-includes-percentage-in-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Column C, between the 2026 and 2027 dollars, holds each line's share of the 2026 total ('% of total (added by GiveWell)'). F = SUM(B:D) therefore adds that fraction to the dollars. The clearest case is row 34: 155,000 + 215,000 shows as 370,000.0397, and C34 is 0.0397. The seven subtotals add to one dollar more than F42, as they must, because the shares sum to 1. F42, F44 and F46 use the same range but have an empty C, so they are right. The cause is plain: the share columns were inserted after the totals were written. The amounts are trivial, but the formula is wrong in every line and would matter if the inserted column ever held something larger.",
+  "impact_check": "With B+D in all 25 cells: F34 370000.0397 -> 370000, F24 5182717.288 -> 5182716.704, F29 198884.4798 -> 198884.4663, D55 1218056.239 -> 1218056.241. The cells the model copied do not move: Chad analysis!H5 10427074.71, G24 2.144263124, G28 4.666166539.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2026-27!F34",
+      "formula": "=SUM(B34:D34)"
+    },
+    {
+      "cell": "Source Summary 2026-27!C34",
+      "formula": "=B34/B$42"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
