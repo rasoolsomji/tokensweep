@@ -1,0 +1,54 @@
+{
+  "id": "inputs-t200-wastage-contradicts-note",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "main-cea-r0155-r0206",
+  "category": "transcription-error",
+  "cells": [
+    "Inputs!T200",
+    "Inputs!Z200",
+    "Inputs!E200"
+  ],
+  "claim": "Borno (T200) and Kogi (Z200) carry a -15% adjustment for nets that are bought but never reach households, while the note on the same row says the cost per net already covers this and no adjustment is needed.",
+  "evidence": [
+    {
+      "cell": "Inputs!E200",
+      "value": "Goods purchased and left in storage until they expire / cash doesn't receive recipients or is taken back from them inappropriately"
+    },
+    {
+      "cell": "Inputs!T200",
+      "value": -0.15
+    },
+    {
+      "cell": "Inputs!Z200",
+      "value": -0.15
+    },
+    {
+      "cell": "Inputs!Q200",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!X200",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!T199",
+      "formula": "=Inputs!T200"
+    },
+    {
+      "cell": "Main CEA!T208",
+      "formula": "=SUM($H197:$H206,T197:T206)"
+    }
+  ],
+  "expected": "Either the two values are meant and the note should say why Borno and Kogi are different, or the note is right and both cells should be 0 like the other locations.",
+  "proposed_fix": [],
+  "explanation": "The note on E200 reads: 'Our cost per net analysis already accounts for nets that are purchased and do not reach households, so we do not need to adjust for that here.' If that holds for Borno and Kogi, the -15% counts the same loss twice. The other 19 locations have 0, as the note says. No cell note sits on T200 or Z200, and column AE gives only 'GW guesstimate'. The same note is in the retired 2024 model, where the row was a single value of 0 for all locations (2024 Inputs H170). In the 2026 model the row was split by location, so the likelier reading is that the two values were added on purpose and the note was carried over without an update. I cannot rule out the other reading from the workbook.",
+  "impact": {
+    "size": "unknown",
+    "basis": "If the note is out of date, no number changes. If the note is right, recalc.py with Inputs!T200 and Z200 set to 0 gives Main CEA!T239 18.03925933 -> 21.33638051 (+18.3%), Z239 18.45043611 -> 21.82425217 (+18.3%), T260 3507.843181 -> 2965.774481 (-15.5%) and Z260 3157.714975 -> 2669.563105 (-15.5%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

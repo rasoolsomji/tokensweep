@@ -1,0 +1,33 @@
+{
+  "unit": "main-cea-r0155-r0206",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row of the unit. Traced the references in rows 156 to 178 and 197 to 206 with trace.py --brief, reading the output up to row 178 column AA and then rows 197 to 206: each row reads the rows its label calls for, in its own column. Read the formulas in rows 179 to 191 against the labels of the rows they name. Confirmed with compare.py that row 174 equals row 157 in every column, and saw that rows 172 and 173 show the same values as rows 149 and 153. Compared the section with the matching rows of the retired 2024 nets model (rows 112 to 170) and of the SMC model (rows 101 to 161). Ran whence.py on the values of a death averted (Inputs H184, H185) and the benchmark (H192): each matches a cited or earlier GiveWell workbook. Compared the entered adjustments in rows 197 to 206 with their notes on Inputs.",
+  "not_checked": "Whether the judgement values for grantee-level adjustments are reasonable. The remaining Inputs values belong to another unit.",
+  "findings": [
+    "inputs-t200-wastage-contradicts-note"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!H199",
+      "suspicion": "Reads an empty cell on Inputs where its neighbours hold a dash or a number.",
+      "why_dismissed": "The row is entered by location, and SUM in row 208 ignores the blank."
+    },
+    {
+      "cells": "Main CEA!I181:AC181, Main CEA!I184:AC186, Main CEA!I191:AC191",
+      "suspicion": "Nothing reads these rows.",
+      "why_dismissed": "They are summary figures for the reader, and the 2024 and SMC models have the same rows."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!H217",
+      "note": "The 'Subnational adjustments' value is 0 and cites the supplemental adjustments workbook, whose ITNs tab still gives 2.4% (1UFFeXbEEF and 1YgMgML21R, ITNs!M18). The 2024 model used 0.024. It may have been set to 0 on purpose because most columns now use subnational data, but no note says so. Setting it to 0.024 raises Main CEA!I239 by about 1.5%."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
