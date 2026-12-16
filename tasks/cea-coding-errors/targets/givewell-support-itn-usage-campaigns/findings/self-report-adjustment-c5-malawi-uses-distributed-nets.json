@@ -1,0 +1,62 @@
+{
+  "id": "self-report-adjustment-c5-malawi-uses-distributed-nets",
+  "snapshot": "2be02545a04c",
+  "unit": "self-report-adjustment-r0001-r0007",
+  "category": "label-mismatch",
+  "cells": [
+    "Self-report adjustment!C5"
+  ],
+  "claim": "Self-report adjustment!C5 sits under '% registered nets present', and the note on C3 says the denominator is nets allocated at registration, but the Malawi figure is the share of nets distributed, not registered.",
+  "evidence": [
+    {
+      "cell": "Self-report adjustment!C3",
+      "value": "% registered nets present"
+    },
+    {
+      "cell": "Self-report adjustment!C5",
+      "value": 0.9341195
+    },
+    {
+      "source": "1rpNurlVxA",
+      "cell": "Self-report adjustment!C4",
+      "formula": "='Source Allocated vs Distributed'!C32+'Source Allocated vs Distributed'!E32+'Source Allocated vs Distributed'!G32"
+    },
+    {
+      "source": "1rpNurlVxA",
+      "cell": "Source Allocated vs Distributed!B21",
+      "value": "DISTRIBUTED (as the denominator)"
+    },
+    {
+      "source": "1rpNurlVxA",
+      "cell": "Source Allocated vs Distributed!B32",
+      "value": "Malawi 9m"
+    },
+    {
+      "source": "1rpNurlVxA",
+      "cell": "Self-report adjustment!C5",
+      "formula": "='Source Allocated vs Distributed'!C19+'Source Allocated vs Distributed'!E19+'Source Allocated vs Distributed'!G19"
+    },
+    {
+      "source": "1rpNurlVxA",
+      "cell": "Source Allocated vs Distributed!B7",
+      "value": "REGISTERED (as the denominator)"
+    },
+    {
+      "source": "1rpNurlVxA",
+      "cell": "Source Allocated vs Distributed!B19",
+      "value": "Guinea 9m"
+    }
+  ],
+  "expected": "A note on C5 (or wording in C3) saying that the Malawi figure uses nets distributed, as the cited workbook does. The value itself should stay.",
+  "proposed_fix": [],
+  "explanation": "The three values in C4:C6 were copied from the cited workbook's own 'Self-report adjustment' tab. There, Uganda and Guinea add up the hung, present and worn-out shares from the block headed 'REGISTERED (as the denominator)' (rows 10 to 12 and row 19). Malawi adds them up from row 32, in the block headed 'DISTRIBUTED (as the denominator)'. That is deliberate: the source cell's note opens with 'Using distributed nets' and quotes AMF saying that 12% fewer nets were distributed than registered in Malawi in 2018. The note was not carried over. Here the tab title, the column header and the note on C3 all say registered, so a reader would take D5 (95%) as the share of registered Malawi nets that were reported received. On registered nets the Malawi share in the source is 0.6148 + 0.1942 + 0.0224 = 0.8314, and D5 would be 85%. I do not propose changing the value, because the source explains the choice.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the description is wrong, so no number changes. For scale, if the registered share were used as the label says, recalc.py with C5 = 0.8313837182 gives G7 1.032026766 -> 1.053658044, 'AMF PDMs'!C8 0.8773040115 -> 0.8592932274 and 'Aggregated estimates'!D18 0.7083433392 -> 0.7049212902 (-0.48%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
