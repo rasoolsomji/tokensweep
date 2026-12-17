@@ -1,0 +1,29 @@
+{
+  "finding": "amf-source-data-ko-j2-rank-reads-text-column",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Verified AMF Source Data - KO rows 1-24 against Copy of AMF Source Data. When the 19 Kasaï-Oriental health-zone rows were copied from Copy of AMF Source Data (where AMF score sits in column H and national rank in column K reads =RANK(H55,$H$5:$H$523)) into AMF Source Data - KO shifted one column left (AMF score in column G, risk-tier text such as '1) Élevé 1' in column H, and 'Rank in DRC' in column J), the relative argument shifted to G2:G20 while the anchored range remained $H$5:$H$523 on the local tab. Because AMF Source Data - KO!H5:H20 contains text strings and H21:H523 is empty, all 19 cells in J2:J20 evaluate to #N/A. Moreover, because J1 is titled 'Rank in DRC' rather than rank within the province, the range must reference 'Copy of AMF Source Data'!$H$5:$H$523.",
+  "impact_check": "trace.py confirms zero cells read AMF Source Data - KO!J2:J20. recalc.py with AMF Source Data - KO!J2:J20==RANK(G2,'Copy of AMF Source Data'!$H$5:$H$523) resolves J2:J20 from #N/A to 51, 66, 157, 186, 209, 266, 372, 407, 442, 309, 328, 425, 434, 459, 471, 485, 490, 492, and 493, while leaving DRC - KO!C51 (-0.3384071745) and DRC - KO!C33 (-0.04574962763) unchanged (latent impact).",
+  "evidence": [
+    {
+      "cell": "AMF Source Data - KO!J1",
+      "value": "Rank in DRC"
+    },
+    {
+      "cell": "AMF Source Data - KO!J2",
+      "formula": "=RANK(G2,$H$5:$H$523)"
+    },
+    {
+      "cell": "AMF Source Data - KO!H5",
+      "value": "1) Élevé 1"
+    },
+    {
+      "cell": "Copy of AMF Source Data!K55",
+      "formula": "=RANK(H55,$H$5:$H$523)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

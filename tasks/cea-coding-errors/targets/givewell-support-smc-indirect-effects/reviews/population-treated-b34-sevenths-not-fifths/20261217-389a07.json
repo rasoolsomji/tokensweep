@@ -1,0 +1,29 @@
+{
+  "finding": "population-treated-b34-sevenths-not-fifths",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked both tabs of the workbook in full. Population treated!F10 (0.5265151515) is the share of Cisse et al. 2016's treated children who were in the 3-59 month group, using the explicit simplification in L3 that 3-59 months and 59 months-10 years contain equal numbers of children (five one-year cohorts each). B33 (=G29/(1-B29) = 0.61/0.93 = 0.6559139785) is coverage among 6-7 year olds (two one-year cohorts) relative to 3-59 month olds in ACCESS-SMC. B36 (=F10*(1+B34)) scales the under-5 share F10 up by (1+B34) to include mistakenly treated 6-7 year olds, matching Relative effect size!D5 ('increased the proportion of prevalent cases that were treated by ~19% (vs only treating under 5s)'). For F10*(1+B34) to give total treated relative to Cisse, B34 must be treated 6-7 year olds divided by treated under-5s, which is B33*2/5 = 0.2623655914 (26.2%), not B33*2/7 = 0.1874039939 (18.7%), which erroneously divides by 5+2=7 cohorts. Even under A34's literal label ('Proportion of children treated who are 6-7 years old'), the true share of all treated children would be (2*B33)/(5+2*B33) = 0.2078364566 (not 18.7%), and scaling F10 by 1/(1-0.2078364566) yields the exact same B36 = 0.6646546106 (66.5%) as setting B34 to =B33*2/5. Note that A34's label and the prose summary in Relative effect size!D5 should be updated alongside B34.",
+  "impact_check": "Two-step recalc.py check. Step 1 (this workbook, setting Population treated!B34==B33*2/5): B34 moves 0.1874039939 -> 0.2623655914 (+40%), B36 moves 0.6251861937 -> 0.6646546106 (+6.31%), and output cell Relative effect size!B13 moves -0.6912578875 -> -0.6597996911 (+4.55%). Step 2 (targets/givewell-smc, setting Inputs!H58=-0.6597996911): Main CEA!I193:AB193 rises in all 20 columns by 0.388% (Q193: 49.5320273 -> 49.72406109) to 1.35% (W193: 16.51671098 -> 16.74048855; U193: +1.27%; P193: +1.00%), and Main CEA!W214 moves 3819.430257 -> 3732.859831 (-2.27%), confirming moderate impact.",
+  "evidence": [
+    {
+      "cell": "Population treated!L3",
+      "value": "As a simplification, we assume there are an equal number of people aged 3-months to 59-months, and 59-months to 10 years. Cisse et al. 2016 does not report what proportion of children were in each age group"
+    },
+    {
+      "cell": "Population treated!B33",
+      "formula": "=G29/(1-B29)"
+    },
+    {
+      "cell": "Population treated!B34",
+      "formula": "=B33*2/7"
+    },
+    {
+      "cell": "Population treated!B36",
+      "formula": "=F10*(1+B34)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

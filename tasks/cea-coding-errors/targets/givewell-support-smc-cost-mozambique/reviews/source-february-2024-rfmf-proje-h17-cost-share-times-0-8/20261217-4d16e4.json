@@ -1,0 +1,33 @@
+{
+  "finding": "source-february-2024-rfmf-proje-h17-cost-share-times-0-8",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked all four budget-round blocks on Source February 2024 RFMF proje (rows 1-40). In each two-year round (2023/24 rows 5-9, 2024/2025 rows 15-19, and 2025/2026 rows 25-29), column E holds the first calendar year's 'Share of total cost' and column H holds the second calendar year's 'Share of total cost'. Every other line in all three rounds—including 'Other commodities' in 2023/24 (H7 = =1-E7) and 2025/2026 (H27 = =1-E27), as well as the other four lines of 2024/2025 (H15, H16, H18, H19)—computes column H as =1-E<row> so the two shares sum to 100%. Only H17 holds =H7*0.8 (0.4768910035), leaving E17 + H17 = 88.08%. Note K17 ('Cost savings as SMC becomes more established resulting in 20% reduction in unit cost') applies to the adjacent unit-cost cells F17 (=F7*0.8) and I17 (=I7*0.8), showing =H7*0.8 was inadvertently copied across column H when filling F17 to I17.",
+  "impact_check": "trace.py confirms zero cells read Source February 2024 RFMF proje!H17 (J17 computes =D15*I17 directly from I17 = =I7*0.8), and no other tab reads this tab. recalc.py with Source February 2024 RFMF proje!H17==1-E17 changes H17 from 0.4768910035 to 0.5961137544 (+25%) while leaving output cell Mozambique analysis (including !H24 unchanged at 2.400734111 (latent impact).",
+  "evidence": [
+    {
+      "cell": "Source February 2024 RFMF proje!H7",
+      "formula": "=1-E7"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!F17",
+      "formula": "=F7*0.8"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!H17",
+      "formula": "=H7*0.8"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!I17",
+      "formula": "=I7*0.8"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!H27",
+      "formula": "=1-E27"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
