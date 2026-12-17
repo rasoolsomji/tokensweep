@@ -1,0 +1,69 @@
+{
+  "id": "main-cea-i30-people-per-used-net",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "main-cea-r0002-r0057",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!I30:AC30"
+  ],
+  "claim": "The cost per under-5 targeted in I30:AC30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times 1.8 people per net distributed (H35).",
+  "evidence": [
+    {
+      "cell": "Main CEA!E30",
+      "value": "Cost per under-5 targeted"
+    },
+    {
+      "cell": "Main CEA!I30",
+      "formula": "=I28/I40/I50"
+    },
+    {
+      "cell": "Main CEA!E40",
+      "value": "People sleeping under each used ITN"
+    },
+    {
+      "cell": "Main CEA!I40",
+      "value": 1.738
+    },
+    {
+      "cell": "Main CEA!E35",
+      "value": "People in the population per ITN distributed"
+    },
+    {
+      "cell": "Main CEA!H35",
+      "value": 1.8
+    },
+    {
+      "cell": "Main CEA!E36",
+      "value": "People in the target population"
+    },
+    {
+      "cell": "Main CEA!I36",
+      "formula": "=I34*$H35"
+    },
+    {
+      "cell": "Main CEA!E55",
+      "value": "People under age 5 in the target population"
+    },
+    {
+      "cell": "Main CEA!I55",
+      "formula": "=I$36*I50"
+    }
+  ],
+  "expected": "Total cost per net, divided by the people in the target population per net (H35), divided by the share of the population under age 5 (row 50). This equals total spending (row 16) divided by the people under age 5 in the target population (row 55).",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!I30:AC30",
+      "formula": "=I28/$H35/I50"
+    }
+  ],
+  "explanation": "The label says 'targeted'. The sheet says how many people are targeted just below: row 36 is nets distributed times 1.8, and row 55 takes the under-5 share of that. Total spending divided by row 55 is therefore the cost per under-5 targeted. Row 30 gives a different number, because it uses row 40, the number of people who sleep under a net that is in use. Row 40 belongs to the usage section, and only makes sense together with the share of nets that are used (row 39), which row 30 leaves out. So row 30 is neither the cost per child targeted nor the cost per child who sleeps under a net; Simple CEA row 10 computes the latter and includes row 39. Innocent readings I looked for: there is no note on row 30, the retired 2024 model has no such row, and the seasonal malaria chemoprevention model has no counterpart. Row 30 also lacks the unit and type tags its neighbours have, so it may be a quick check that was left in.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads row 30, so no headline output can change. Row 30 itself is off today. recalc.py with I30:AC30 set to =I28/$H35/I50: I30 13.5775618 -> 13.10989023 (-3.44%), J30 17.33046259 -> 18.15125255 (+4.74%), K30 17.27293144 -> 17.74505823 (+2.73%), N30 14.35530066 -> 13.66066362 (-4.84%), and -4.84% in every other Nigerian column. Setting it to =I16/I55 gives the same numbers. Main CEA!I239:AC239 is unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
