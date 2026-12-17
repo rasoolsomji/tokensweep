@@ -1,0 +1,45 @@
+{
+  "id": "vas-n18-missing-lives-saved-flag",
+  "snapshot": "a49f38e03bd5",
+  "unit": "vas-r0001-r0019",
+  "category": "other",
+  "cells": [
+    "VAS!N18"
+  ],
+  "claim": "On the VAS tab, the adjustment for children reached having lower baseline mortality (row 18) has no entry in the column that says whether it affects cost per life saved. It should say 'Yes'.",
+  "evidence": [
+    {
+      "cell": "VAS!E18",
+      "value": "Children reached by VAS campaigns may have lower than average baseline mortality rates"
+    },
+    {
+      "cell": "VAS!M18",
+      "value": -0.1
+    },
+    {
+      "cell": "VAS!N19",
+      "value": "Yes"
+    },
+    {
+      "cell": "VAS!N17",
+      "value": "-"
+    }
+  ],
+  "expected": "The cell should say Yes, because the line is about baseline mortality and so changes deaths averted.",
+  "proposed_fix": [
+    {
+      "cell": "VAS!N18",
+      "value": "Yes"
+    }
+  ],
+  "explanation": "Column N asks 'Impacts cost per life saved estimates? (if excluded)'. Every other line under 'Not explicitly modeled outcomes' on this tab, and on the other five programme tabs, has either 'Yes' or '-'. Row 18 is blank. The line is a 10% cut because children reached by campaigns may have lower mortality to begin with, so fewer deaths are averted per child reached. The older version of this workbook does not have this line, so the flag was probably missed when the line was added.",
+  "impact": {
+    "size": "none",
+    "basis": "Column N holds typed text that no formula reads, so no number in this workbook can change. No model in this repository uses the VAS tab. The risk is that whoever copies the adjustments into the vitamin A model leaves this 10% cut out of cost per life saved."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
