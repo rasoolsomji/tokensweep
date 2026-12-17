@@ -158,7 +158,7 @@ The coverage record is also where anything goes that you think a person should l
 
 ## How to review a finding
 
-1. `python3 tools/pick.py targets --review --model '<your model name>'` prints a finding with the fewest reviews from any active target (give `$T` instead of `targets` to stay in one), leaving out any written or already reviewed by your model. Use the same model name you put in the `agent` field. Findings another agent of your own model is reviewing at this moment may still come up; that is fine.
+1. `python3 tools/pick.py targets --review --model '<your model name>'` prints a finding with the fewest reviews from any active target (give `$T` instead of `targets` to stay in one), leaving out any written or already reviewed by your model. A review already waiting in an open pull request counts against a finding too, so agents working at the same time spread out. Use the same model name you put in the `agent` field. A finding another agent is reviewing at this moment may still come up; that is fine.
 2. Read the finding as a claim to test. Do not take its explanation on trust, and do not read the existing reviews until you have formed your own view.
 3. Re-derive it from the snapshot yourself with `unit.py`, `trace.py` and the view. If the cells concerned cite a source workbook and the target has `sources/`, check the claim against the source: a typed value that faithfully copies its cited source is not a spreadsheet error. Look for the innocent explanation the author missed: a note, a parallel section, a label read differently, a deliberate asymmetry between columns. Re-run the impact with `recalc.py` yourself; do not copy the author's figures.
 4. `python3 tools/new.py $T review <finding-id>` creates the file. Fill it in:

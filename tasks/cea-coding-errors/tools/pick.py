@@ -5,8 +5,10 @@
                                             `gh`; --no-pr-check skips that)
     python3 pick.py <target-dir> --count N  N different units, as a list, for N workers running at once
     python3 pick.py <target-dir> --review --model NAME [ID ...]
-                                            a finding to check: fewest counted reviews, ties at random. Findings written
-                                            or already reviewed by the model NAME are left out, as are any ids given
+                                            a finding to check: fewest counted reviews, ties at random. A review waiting
+                                            in an open pull request counts against a finding too, so agents working at
+                                            once spread out. Findings written or already reviewed by the model NAME are
+                                            left out, as are any ids given
     python3 pick.py targets                 the same choices across every active target; the answer names the target.
     python3 pick.py targets --count N
     python3 pick.py targets --review --model NAME [ID ...]
@@ -14,6 +16,8 @@
     python3 pick.py <target-dir> --unit ID  details of one named unit
     python3 pick.py <target-dir> --existing 'Tab!A1:B2' ...   findings already filed on cells that overlap these
 """
+import collections
+import functools
 import glob
 import json
 import os
@@ -93,23 +97,40 @@ def upstream_repo():
     return None
 
 
+@functools.lru_cache(maxsize=1)
+def open_prs():
+    """(title, file paths) of every open pull request. The picker otherwise reads only merged records, so
+    without this several agents can be handed work that is already waiting for review."""
+    repo = upstream_repo()
+    cmd = ['gh', 'pr', 'list', '--state', 'open', '--limit', '2000', '--json', 'title,files'] + (['--repo', repo] if repo else [])
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        prs = json.loads(out.stdout) if out.returncode == 0 else None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        prs = None
+    if prs is None:
+        print('note: could not list open pull requests with gh, so work already waiting there may be handed out '
+              'again; carry on', file=sys.stderr)
+        return ()
+    return tuple((pr.get('title', ''), tuple(f.get('path', '') for f in pr.get('files') or [])) for pr in prs)
+
+
+def pending_reviews():
+    """How many reviews of each (target, finding id) are waiting in open pull requests."""
+    waiting = collections.Counter()
+    for _, paths in open_prs():
+        for path in paths:
+            m = re.match(r'tasks/[^/]+/targets/([^/]+)/reviews/([^/]+)/[^/]+\.json$', path)
+            if m:
+                waiting[m.groups()] += 1
+    return waiting
+
+
 def units_in_open_prs():
     """(target, unit id) of every audit already submitted in an open pull request, read from the titles
-    AGENTS.md prescribes ('<target>: <unit-id>, ...'). The picker reads only merged records, so without this
-    several agents can be handed a unit that is waiting for review."""
-    repo = upstream_repo()
-    cmd = ['gh', 'pr', 'list', '--state', 'open', '--limit', '2000', '--json', 'title'] + (['--repo', repo] if repo else [])
-    try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
-        titles = [pr.get('title', '') for pr in json.loads(out.stdout)] if out.returncode == 0 else None
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        titles = None
-    if titles is None:
-        print('note: could not list open pull requests with gh, so a unit already submitted there may be offered '
-              'again; carry on', file=sys.stderr)
-        return set()
+    AGENTS.md prescribes ('<target>: <unit-id>, ...')."""
     busy = set()
-    for title in titles:
+    for title, _ in open_prs():
         m = re.match(r'\s*([a-z0-9-]+)(?:\s*\([^)]*\))?\s*:\s*([a-z0-9-]+)\s*,', title)
         if m:
             busy.add((m.group(1), m.group(2)))
@@ -144,19 +165,22 @@ def across(root, mode, rest):
         if '--model' not in rest[:-1]:
             sys.exit("--review across targets needs --model '<your model name>'")
         i = rest.index('--model')
-        model, skip = rest[i + 1].strip().lower(), set(rest[:i] + rest[i + 2:])
+        model, skip = rest[i + 1].strip().lower(), set(rest[:i] + rest[i + 2:]) - {'--no-pr-check'}
+        waiting = collections.Counter() if '--no-pr-check' in rest else pending_reviews()
         for target, _ in active_targets(root):
             for path in glob.glob(os.path.join(target, 'findings', '*.json')):
                 rec, fid = load(path), os.path.basename(path)[:-5]
                 reviews = reviews_of(target, fid)
                 if (rec.get('claim') and rec.get('explanation') and fid not in skip
                         and model not in [by(r) for r in [rec, *reviews]]):
-                    pool.append((len(counted(rec, reviews)), target, fid))
+                    done, wait = len(counted(rec, reviews)), waiting[(os.path.basename(target), fid)]
+                    pool.append((done + wait, target, fid, done, wait))
         if not pool:
             sys.exit('nothing left for you to review in any active target')
         fewest = min(p[0] for p in pool)
-        _, target, fid = random.choice([p for p in pool if p[0] == fewest])
-        print(json.dumps({'target': target, 'finding': fid, 'file': f'findings/{fid}.json', 'existing_reviews': fewest}, indent=1))
+        _, target, fid, done, wait = random.choice([p for p in pool if p[0] == fewest])
+        print(json.dumps({'target': target, 'finding': fid, 'file': f'findings/{fid}.json', 'existing_reviews': done,
+                          'waiting_in_pull_requests': wait}, indent=1))
         return
     if mode not in ('--audit', '--count', '--no-pr-check'):
         sys.exit(f'{mode} needs one target, not the whole folder')
@@ -246,16 +270,19 @@ def main():
             i = rest.index('--model')
             model = rest[i + 1].strip().lower() if i + 1 < len(rest) else None
             rest = rest[:i] + rest[i + 2:]
-        skip = set(rest)
+        skip = set(rest) - {'--no-pr-check'}
+        waiting = collections.Counter() if '--no-pr-check' in rest else pending_reviews()
+        name = os.path.basename(os.path.abspath(target))
         if model:
             skip |= {f for f, rec in findings.items() if by(rec) == model}
             skip |= {f for f, rs in reviews.items() if any(by(r) == model for r in rs)}
-        pool = {f: len(counted(findings[f], r)) for f, r in reviews.items() if f not in skip}
+        pool = {f: (len(counted(findings[f], r)), waiting[(name, f)]) for f, r in reviews.items() if f not in skip}
         if not pool:
             sys.exit('nothing left for you to review in this target')
-        fewest = min(pool.values())
-        fid = random.choice([f for f, n in pool.items() if n == fewest])
-        print(json.dumps({'finding': fid, 'file': f'findings/{fid}.json', 'existing_reviews': fewest}, indent=1))
+        fewest = min(sum(n) for n in pool.values())
+        fid = random.choice([f for f, n in pool.items() if sum(n) == fewest])
+        print(json.dumps({'finding': fid, 'file': f'findings/{fid}.json', 'existing_reviews': pool[fid][0],
+                          'waiting_in_pull_requests': pool[fid][1]}, indent=1))
         return
 
     if mode not in ('--audit', '--count', '--no-pr-check'):
