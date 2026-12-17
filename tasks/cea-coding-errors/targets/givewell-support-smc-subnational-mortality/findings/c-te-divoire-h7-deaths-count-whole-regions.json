@@ -1,0 +1,57 @@
+{
+  "id": "c-te-divoire-h7-deaths-count-whole-regions",
+  "snapshot": "bb9258f8890b",
+  "unit": "c-te-divoire-r0001-r0021",
+  "category": "other",
+  "cells": [
+    "Côte dIvoire!H7:H14"
+  ],
+  "claim": "Column H is headed 'SMC-eligible areas', but its malaria deaths (rows 7 to 14) add up all deaths in the five regions, including the parts of three regions that the sheet says are not eligible.",
+  "evidence": [
+    {
+      "cell": "Côte dIvoire!H1",
+      "value": "SMC-eligible areas"
+    },
+    {
+      "cell": "Côte dIvoire!H7",
+      "formula": "=SUM(C7:G7)"
+    },
+    {
+      "cell": "Côte dIvoire!E3",
+      "value": 0.65
+    },
+    {
+      "cell": "Côte dIvoire!F3",
+      "value": 0.75
+    },
+    {
+      "cell": "Côte dIvoire!G3",
+      "value": 0.55
+    },
+    {
+      "cell": "Côte dIvoire!C4",
+      "formula": "=C2*C3"
+    }
+  ],
+  "expected": "Each region's deaths times the share of the region that is eligible (row 3), then added up: about 4,364 deaths at all ages and 2,081 under age 5.",
+  "proposed_fix": [
+    {
+      "cell": "Côte dIvoire!H7",
+      "formula": "=SUMPRODUCT(C7:G7,C$3:G$3)"
+    },
+    {
+      "cell": "Côte dIvoire!H13",
+      "formula": "=SUMPRODUCT(C13:G13,C$3:G$3)"
+    }
+  ],
+  "explanation": "Row 3 gives the share of each region that is eligible for SMC: 100% for two regions, and 65%, 75% and 55% for the others. Row 4 uses those shares to get the eligible population, and the rates in column H (rows 16 to 21) are weighted by that eligible population. The deaths in column H are not: row 7 adds 1,471, 1,349 and 1,363 deaths for the three partly eligible regions in full. So the deaths and the rates in the same column cover different areas. The region columns C to G are headed with the whole region, so they are right as they stand; only column H claims to be eligible areas. The later workbook (givewell-support-smc-malaria-burden) also adds the regions in full, but its column is not headed 'SMC-eligible areas' and its population row has no eligible share. I found no note that explains the choice.",
+  "impact": {
+    "size": "latent",
+    "basis": "With eligible shares applied, H7:H14 all fall by 25.1%: H7 5,829 -> 4,364, H13 2,780 -> 2,081. The SMC model holds the same four numbers (givewell-smc Inputs!K22, K24, K25 and K36), though it now cites the later workbook. Typing in 2,081, 101, 785 and 4,364 leaves its cost-effectiveness for Côte d'Ivoire (Main CEA!K193) at 8.52 (a change of less than 0.1%, from rounding), because the model uses only the split of deaths by age, and that is the same in every region."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
