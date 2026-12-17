@@ -1,0 +1,25 @@
+{
+  "finding": "amf-monitoring-data-amf-spread-o61-malawi-reads-png",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing rows 41 to 62, before seeing this finding. I matched every comparison row on the tab to its DES row by place, campaign year and month. O61 is the only one whose share comes from a different survey than the two cells beside it: P61 and Q61 read DES row 45 (Malawi 2018, month 27), while O61 reads X47 (Papua New Guinea 2017, month 24), which O65 already uses for its own row. No note explains it. The older copy of this tab kept with the givewell-itn target (1MnNwE52Ti) has the same reference, so it was carried over and not introduced on purpose later.",
+  "impact_check": "recalc.py with O61 pointed at X45: O61 0.18567 -> -0.00446, Malawi average O62 0.04536 -> 0.02160, overall average O98 0.01394 -> 0.01049. AMF PDMs!C12:G12 and Aggregated estimates!D36 do not move. Latent is right.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (AMF spread!O61",
+      "formula": "=IFERROR((('AMF monitoring data (copied fro'!X47)-N61)/N61,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!P61",
+      "formula": "=('AMF monitoring data (copied fro'!I45-H61)/H61"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!B47",
+      "value": "Papua New Guinea"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
