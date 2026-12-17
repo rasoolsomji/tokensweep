@@ -1,0 +1,44 @@
+{
+  "finding": "results-analysis-g280-overall-average-unweighted",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked the 2018, 2019, 2020, and 2021 post-round summary tables on 'Results Analysis (2015-2021)' (rows 103-117, 165-172, 219-226, and 272-282). Column G of the 2021 table is explicitly headed 'Overall (weighted by target population where appropriate)' (G273), and in both 2019 (E172 = =SUMPRODUCT(B172:D172,$B$166:$D$166)/$E$166) and 2020 (F226 = =SUMPRODUCT(B226:E226,$B$220:$E$220)/$F$220) the Overall 'Average coverage across cycles' cell computes the target-population-weighted average of the programmes' averages. In 2021, however, G280 holds =AVERAGE(G275:G279) (filled across from Nigeria 5-cycle column E280), giving equal 20% weight to Cycle 5 (G279 = 0.9624458157) even though Cycle 5 was delivered only in Nigeria's 5-cycle states (1,767,091 of 9,611,759 targeted children = 18.38% of children and just 4.39% of total targeted child-cycles). Consequently, G280 reports 88.21% overall coverage even though three of the four programmes—covering 88.76% of all children—have average coverage between 85.61% and 87.35% (C280=91.025%, D280=86.195%, E280=85.609%, F280=87.350%). Weighting by target population gives 86.69% (or 86.64% if weighting by targeted child-cycles across all five cycles).",
+  "impact_check": "trace.py and recalc.py on targets/givewell-support-smc-coverage-surveys confirm latent impact: 0 cells in the workbook read G280, and README confirms no current model copies from this workbook. Setting 'Results Analysis (2015-2021)'!G280 to =SUMPRODUCT(C280:F280,$C$274:$F$274)/$G$274 moves G280 from 0.8820903274 (88.2%) to 0.8668897875 (86.7%, -1.72% relative / -1.52 percentage points) while leaving all other cells unchanged.",
+  "evidence": [
+    {
+      "cell": "Results Analysis (2015-2021)!E172",
+      "formula": "=SUMPRODUCT(B172:D172,$B$166:$D$166)/$E$166"
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!F226",
+      "formula": "=SUMPRODUCT(B226:E226,$B$220:$E$220)/$F$220"
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!G273",
+      "value": "Overall (weighted by target population where appropriate)"
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!E274",
+      "formula": "='Calculation Nigeria 2021 post-c'!B8",
+      "value": 1767091
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!G274",
+      "formula": "=SUM(C274:F274)",
+      "value": 9611759
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!G279",
+      "value": 0.9624458157
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!G280",
+      "formula": "=AVERAGE(G275:G279)",
+      "value": 0.8820903274
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
