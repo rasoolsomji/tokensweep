@@ -15,6 +15,7 @@ Only the functions listed in FUNCTIONS are supported. A formula that uses anythi
 else keeps its stored value, and that is reported.
 """
 import argparse
+import datetime
 import math
 import os
 import re
@@ -245,7 +246,7 @@ class Model:
             if len(items) == 1:
                 return items[0] if isinstance(items[0], list) else items
             if any(isinstance(item, list) for item in items):
-                raise Unsupported('array built from several ranges')
+                return self.joined(node[1], node[2], tab)
             return items
         if kind == 'call':
             name = node[1].upper()
@@ -253,6 +254,23 @@ class Model:
                 raise Unsupported(f'function {node[1]}')
             return FUNCTIONS[name](self, tab, node[2])
         raise Unsupported(str(kind))
+
+    def joined(self, nodes, seps, tab):
+        """{A1:C1,E1} side by side, or {A1:A3;A5} one above the other, as one flat list."""
+        if len(seps) != 1:
+            raise Unsupported('array built from several ranges')
+        out = []
+        for item in nodes:
+            v = self.run(item, tab)
+            if isinstance(v, Range):
+                if (v.r1 != v.r2) if ',' in seps else (v.c1 != v.c2):
+                    raise Unsupported('array built from several ranges')
+                out.extend(self.cells_or_errors(v))
+            elif isinstance(v, list):
+                raise Unsupported('array built from several ranges')
+            else:
+                out.append(self.scalar(v))
+        return out
 
     def apply(self, op, a, b):
         if True:
@@ -382,12 +400,12 @@ class Parser:
             self.take(')')
             return node
         if kind == 'op' and t == '{':
-            items = [self.comparison()]
+            items, seps = [self.comparison()], set()
             while self.peek()[1] in (',', ';'):
-                self.take()
+                seps.add(self.take()[1])
                 items.append(self.comparison())
             self.take('}')
-            return ('array', items)
+            return ('array', items, seps)
         sheet = None
         if kind == 'sheet':
             sheet = t[:-1]
@@ -769,6 +787,84 @@ def fn_isnumber(model, tab, args):
     return [check(x) for x in v] if isinstance(v, list) else check(v)
 
 
+def fn_istext(model, tab, args):
+    try:
+        return isinstance(one(model, tab, args, 0), str)
+    except XlError:
+        return False
+
+
+def fn_ifs(model, tab, args):
+    for cond, then in zip(args[::2], args[1::2]):
+        c = model.scalar(model.run(cond, tab))
+        if isinstance(c, str):
+            raise XlError('#VALUE!')
+        if c:
+            return model.run(then, tab)
+    raise XlError('#N/A')
+
+
+def fn_product(model, tab, args):
+    values = list(numbers(model, tab, args))
+    return math.prod(values) if values else 0.0
+
+
+def fn_rows(model, tab, args):
+    v = model.run(args[0], tab)
+    if not isinstance(v, Range):
+        raise Unsupported('ROWS of something other than a range')
+    return float(v.r2 - v.r1 + 1)
+
+
+def each(fn):
+    """A one-argument function that maps over a range or array cell by cell."""
+    def run(model, tab, args):
+        v = model.operand(model.run(args[0], tab))
+        if not isinstance(v, list):
+            return fn(v)
+        out = []
+        for x in v:
+            try:
+                if isinstance(x, XlError):
+                    raise x
+                out.append(fn(x))
+            except XlError as e:
+                out.append(e)
+        return out
+    return run
+
+
+def year(v):
+    if isinstance(v, str) and v != '':
+        raise XlError('#VALUE!')
+    return float((datetime.date(1899, 12, 30) + datetime.timedelta(days=int(num(v)))).year)
+
+
+def fn_xlookup(model, tab, args):
+    needle = one(model, tab, args, 0)
+    keys, found = model.run(args[1], tab), model.run(args[2], tab)
+    if not isinstance(keys, Range) or not isinstance(found, Range):
+        raise Unsupported('XLOOKUP over a non-range')
+    if num(one(model, tab, args, 4, 0.0)) != 0 or num(one(model, tab, args, 5, 1.0)) != 1:
+        raise Unsupported('XLOOKUP with approximate matching or another search order')
+    down = keys.c1 == keys.c2
+    n = keys.r2 - keys.r1 + 1 if down else keys.c2 - keys.c1 + 1
+    if (found.c1 != found.c2) if down else (found.r1 != found.r2):
+        raise Unsupported('XLOOKUP returning several cells')
+    if (found.r2 - found.r1 + 1 if down else found.c2 - found.c1 + 1) != n:
+        raise XlError('#VALUE!')
+    for i in range(n):
+        try:
+            v = model.value(keys.tab, f'{xlsx.num_to_col(keys.c1 + (0 if down else i))}{keys.r1 + (i if down else 0)}')
+        except XlError:
+            continue
+        if v is not None and compare('=', v, needle):
+            return model.value(found.tab, f'{xlsx.num_to_col(found.c1 + (0 if down else i))}{found.r1 + (i if down else 0)}')
+    if len(args) > 3 and args[3] != ('lit', None):
+        return model.run(args[3], tab)
+    raise XlError('#N/A')
+
+
 def fn_search(model, tab, args):
     needle, first = text(one(model, tab, args, 0, '')).lower(), int(num(one(model, tab, args, 2, 1.0))) - 1
     if re.search(r'[*?~]', needle):
@@ -852,10 +948,16 @@ FUNCTIONS = {
     'INDEX': fn_index,
     'LN': fn_ln,
     'PV': fn_pv,
-    'ABS': lambda m, t, a: abs(num(m.scalar(m.run(a[0], t)))),
+    'ABS': each(lambda v: abs(num(v))),
     'SQRT': lambda m, t, a: math.sqrt(num(m.scalar(m.run(a[0], t)))),
     'EXP': lambda m, t, a: math.exp(num(m.scalar(m.run(a[0], t)))),
     'POWER': lambda m, t, a: m.apply('^', one(m, t, a, 0), one(m, t, a, 1)),
+    'PRODUCT': fn_product,
+    'IFS': fn_ifs,
+    'ISTEXT': fn_istext,
+    'ROWS': fn_rows,
+    'YEAR': each(year),
+    'XLOOKUP': fn_xlookup,
     'SUMIF': fn_conditional(False, False),
     'SUMIFS': fn_conditional(False, True),
     'AVERAGEIF': fn_conditional(True, False),
