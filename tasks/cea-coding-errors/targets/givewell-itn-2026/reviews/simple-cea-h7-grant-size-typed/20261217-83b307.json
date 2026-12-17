@@ -1,0 +1,37 @@
+{
+  "finding": "simple-cea-h7-grant-size-typed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Simple CEA rows 6-41, Inputs row 8, Main CEA row 8, and LeverageFunging row 8, and checked against the December 2024 public nets model (1gMS_XmXwT, Simple CEA!H7:N7). Simple CEA row 7 ('Grant size', tagged G7 = 'input', which Key defines as a value pulled from Inputs) pulls =Inputs!I8 across every location column I7:AC7, whereas the shared 'All locations' cell H7 holds a typed literal 1000000 instead of =Inputs!H8 (unlike LeverageFunging!H8 and the December 2024 model's Simple CEA!H7, both of which use =Inputs!H8). Because Inputs!I8:AC8 all hold '-', Simple CEA!I11:AC11 (=IF(I7=\"-\",$H7/I10,I7/I10)) falls back to $H7 for all 21 locations, so changing Inputs!H8 fails to update people reached (row 11) and deaths averted (row 17) on Simple CEA.",
+  "impact_check": "Independent recalc.py verification on targets/givewell-itn-2026 confirms latent impact. Today Inputs!H8 and Simple CEA!H7 are both 1000000, so linking Simple CEA!H7 to =Inputs!H8 changes nothing. With Inputs!H8 set to 2000000 and Main CEA!H8 linked to =Inputs!H8: without fixing Simple CEA!H7, Main CEA!I110 doubles from 221.3581407 to 442.7162814 (+100%) while Simple CEA!I11 stays at 58797.04236 and Simple CEA!I17 stays at 221.3581407; with Simple CEA!H7 also set to =Inputs!H8, Simple CEA!I11 doubles to 117594.0847 and Simple CEA!I17 matches Main CEA!I110 at 442.7162814 (scale-invariant outputs Simple CEA!I40 = 14.52683054 and I41 = 3742.427981 remain unchanged).",
+  "evidence": [
+    {
+      "cell": "Inputs!H8",
+      "value": 1000000
+    },
+    {
+      "cell": "Simple CEA!G7",
+      "value": "input"
+    },
+    {
+      "cell": "Simple CEA!H7",
+      "value": 1000000
+    },
+    {
+      "cell": "Simple CEA!I7",
+      "formula": "=Inputs!I8"
+    },
+    {
+      "cell": "Simple CEA!I11",
+      "formula": "=IF(I7=\"-\",$H7/I10,I7/I10)"
+    },
+    {
+      "cell": "LeverageFunging!H8",
+      "formula": "=Inputs!H8"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

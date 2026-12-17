@@ -1,0 +1,41 @@
+{
+  "finding": "inputs-l164-old-drc-net-use",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked Inputs rows 121-135 and 162-164 in givewell-itn-2026 against the December 2024 public nets model (targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J166:L166). In the December 2024 model, all three DRC columns—national DRC (J166), Ituri (K166), and Kasai Oriental (L166)—held the national GBD 2021 net-use estimate 0.67518 under source label 'GBD 2021'. In givewell-itn-2026, Inputs!AE164 was updated to 'GBD 2023 (DRC); GBD 2021 (rest)' and national DRC in K164 was updated to 0.647599561081538, while Ituri (L164) and Kasai Oriental (M164) still hold 0.67518. Yet Ituri and Kasai Oriental already use GBD 2023 national population and malaria mortality figures in Inputs rows 121-130 (L121:M130 = K121:K130) and national DRC proxy adjustments in rows 132-133 (explicitly noted in L132:M133). Because Main CEA!L107:M107 divides the GBD 2023 mortality rate by one minus baseline net protection derived from row 164 (Main CEA!L105:M105), leaving the old GBD 2021 national figure 0.67518 in L164:M164 mismatches both the GBD 2023 mortality rate in those columns and the source tag in AE164. (As the finding notes, L163:M163 similarly retained the December 2024 national figure -0.107855 when K163 was updated to -0.051488.)",
+  "impact_check": "Independent recalc.py run on targets/givewell-itn-2026 setting Inputs!L164:M164 to =$K164 confirms moderate impact: Main CEA!L239 (Ituri) moves from 17.46647272 to 17.01143212 (-2.61%), Main CEA!M239 (Kasai Oriental) moves from 13.7276516 to 13.38324994 (-2.51%), Main CEA!L260 moves from 3328.194917 to 3417.221156 (+2.67%), and Main CEA!M260 moves from 4912.837075 to 5039.262961 (+2.57%).",
+  "evidence": [
+    {
+      "cell": "Inputs!E164",
+      "value": "Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets"
+    },
+    {
+      "cell": "Inputs!AE164",
+      "value": "GBD 2023 (DRC); GBD 2021 (rest)"
+    },
+    {
+      "cell": "Inputs!K164",
+      "value": 0.647599561081538
+    },
+    {
+      "cell": "Inputs!L164",
+      "value": 0.67518
+    },
+    {
+      "cell": "Inputs!M164",
+      "value": 0.67518
+    },
+    {
+      "cell": "Main CEA!L105",
+      "formula": "=Inputs!L164"
+    },
+    {
+      "cell": "Main CEA!L107",
+      "formula": "=L104/(1-L106)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
