@@ -1,0 +1,48 @@
+{
+  "finding": "source-2025-26-budget-d4-share-of-total-before-fee",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently inspected 'Source 2025_26 Budget' (rows 1-51), 'Source 2026_27 Budget' (rows 1-51), and 'Source Summary 2025-27' (rows 1-52). Both yearly budget tabs have the exact same row layout—with 'TOTAL (excl. management fee)' in row 47, the 12% 'Management fee' in row 49, and 'TOTAL (incl. management fee)' in row 51—and the same GiveWell-added column D headed '(added by GiveWell) % of total'. However, every filled row in 'Source 2025_26 Budget'!D4:D44 divides by $B$47 (excluding the 12% management fee, and leaving D49 empty), whereas every filled row in 'Source 2026_27 Budget'!D4:D49 divides by $B$51 (including the 12% management fee, matching 'Source Summary 2025-27'!E4:E50 = D4/$D$52). As a result, every displayed 2025/26 cost share is 1.12x higher than its fee-inclusive counterpart in 2026/27 and the two-year summary (making staff & consultancies appear to fall from 17.7% to 16.1% when on the same fee-inclusive base it actually rises from 15.8% to 16.1%).",
+  "impact_check": "Independent recalc.py run on targets/givewell-support-smc-cost-mozambique confirms latent impact: no downstream cell reads column D on either yearly budget tab, so 'Mozambique analysis (including '!H24 stays at 2.400734111. Rebasing 'Source 2025_26 Budget' shares to =$B$51 scales each share by 1/1.12 (-10.71%), e.g. D4 moves from 0.1771556077 to 0.1581746497, D8 from 0.2619308549 to 0.2338668347, D9 from 0.01964481412 to 0.0175400126, and D21 from 0.1613243132 to 0.1440395653.",
+  "evidence": [
+    {
+      "cell": "Source 2025_26 Budget!D2",
+      "value": "(added by GiveWell) % of total"
+    },
+    {
+      "cell": "Source 2025_26 Budget!D4",
+      "formula": "=B4/$B$47",
+      "value": 0.1771556077
+    },
+    {
+      "cell": "Source 2025_26 Budget!A47",
+      "value": "TOTAL (excl. management fee)"
+    },
+    {
+      "cell": "Source 2026_27 Budget!D2",
+      "value": "(added by GiveWell) % of total"
+    },
+    {
+      "cell": "Source 2026_27 Budget!D4",
+      "formula": "=B4/$B$51",
+      "value": 0.1610682881
+    },
+    {
+      "cell": "Source 2026_27 Budget!D49",
+      "formula": "=B49/$B$51",
+      "value": 0.1071428571
+    },
+    {
+      "cell": "Source 2026_27 Budget!A51",
+      "value": "TOTAL (incl. management fee)"
+    },
+    {
+      "cell": "Source Summary 2025-27!E4",
+      "formula": "=D4/$D$52"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "finding": "source-summary-2025-27-d54-total-typed-not-summed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked all rows of 'Source Summary 2025-27' (rows 1-65) and 'Mozambique analysis (including ' (rows 1-28). On 'Source Summary 2025-27', columns B, C, and D hold 2025/26, 2026/27, and TOTAL, and every budget and subtotal line above row 54 in column D computes the two-year total by formula (e.g. D4:D45 =SUM(B4:C4), D50 =SUM(B50:C50), D52 =SUM(B52:C52)). In row 54 ('Costs from cancelled '24-'25 campaign expected to be incurred in first half of 2025, plus management fee', explained in A54's note as 'roughly $700k' plus the 12% fee = $784,000), all three cells B54 (392000), C54 (392000), and D54 (784000) are typed literals. Because D55 (=D52+D54) feeds 'Mozambique analysis (including '!H5 and H24 (the two-year cost per SMC cycle copied into givewell-smc Inputs!P16) while B55 and C55 feed the yearly columns F24 and G24, updating the rough closing-cost estimate in B54 and C54 updates the yearly costs per cycle while silently leaving the headline two-year figure H24 unchanged.",
+  "impact_check": "Two-step recalc.py verification confirms latent impact. Today 392000 + 392000 = 784000, so setting D54 to =SUM(B54:C54) leaves 'Mozambique analysis (including '!H24 at 2.400734111. If the rough $700k closing-cost estimate is revised to $750k ($420,000/year with the 12% fee in B54 and C54): without the fix, yearly costs per cycle F24 (2.49722915 -> 2.504519216) and G24 (2.313275252 -> 2.319882647) move while two-year H24 stays frozen at 2.400734111; with D54 set to =SUM(B54:C54), Step 1 moves H24 from 2.400734111 to 2.407666074 (+0.289%), and Step 2 in targets/givewell-smc (Inputs!P16==2.407666*0.9) lowers Main CEA!P193 from 8.470949855 to 8.450864128 (-0.237%).",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-27!A54",
+      "value": "Costs from cancelled '24-'25 campaign expected to be incurred in first half of 2025, plus management fee"
+    },
+    {
+      "cell": "Source Summary 2025-27!B54",
+      "value": 392000
+    },
+    {
+      "cell": "Source Summary 2025-27!C54",
+      "value": 392000
+    },
+    {
+      "cell": "Source Summary 2025-27!D54",
+      "value": 784000
+    },
+    {
+      "cell": "Source Summary 2025-27!D50",
+      "formula": "=SUM(B50:C50)"
+    },
+    {
+      "cell": "Source Summary 2025-27!D52",
+      "formula": "=SUM(B52:C52)"
+    },
+    {
+      "cell": "Source Summary 2025-27!D55",
+      "formula": "=D52+D54"
+    },
+    {
+      "cell": "Mozambique analysis (including !H5",
+      "formula": "='Source Summary 2025-27'!D55"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
