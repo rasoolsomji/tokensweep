@@ -1,0 +1,46 @@
+{
+  "unit": "leveragefunging-r0071-r0116",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row and both notes. Traced each formula to the rows it reads: the spending rows 19 and 21, the value per dollar in row 47, the counterfactual values in H56 and H57, the Scenario 3 share in row 38, and the matching probability row (31, 32, 33). Recalculated rows 79, 89, 99, 105, 106, 108, 111 to 113 and 116 for all 21 locations with a separate script: no differences. Compared row 108 with Main CEA row 236, and row 113 with row 116: equal in every column. Compared the formulas with the 2024 nets model. Tested row 116 with inputs that make the program worth less than the Global Fund's other spending.",
+  "not_checked": "Nothing in the unit was skipped. Scenario 3 has a probability of 0 everywhere, so its results were checked by formula only.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!I73:AC73, I93:AC93",
+      "suspicion": "These leave out the share of the program that would still occur (H37 and H39), which row 83 includes for Scenario 3.",
+      "why_dismissed": "Filed as leveragefunging-h36-scenario-shares-unused from the unit for rows 2 to 69."
+    },
+    {
+      "cells": "LeverageFunging!I116:AC116",
+      "suspicion": "The funging terms are capped at zero with MIN, while rows 112 and 113 are not.",
+      "why_dismissed": "The row adjusts counts of nets and lives, which replacement funding cannot raise. With a cost per net of $20 in Lagos and a 50% Global Fund probability, row 113 turns to +79% and row 116 stays at -3%, as it should. The 2024 model has the same form. The cap has no effect today."
+    },
+    {
+      "cells": "LeverageFunging!I116:AC116",
+      "suspicion": "One adjustment, built from units of value, is used for both nets distributed and lives saved.",
+      "why_dismissed": "The 2024 model had a separate one for lives saved, which was removed in this version and in the SMC model. The label was changed to match, so it reads as a change of method."
+    },
+    {
+      "cells": "LeverageFunging!I85:AC85, I95:AC95",
+      "suspicion": "Typed zeros in calculated rows.",
+      "why_dismissed": "The notes on E85 and E95 explain that lost value is left out on purpose."
+    },
+    {
+      "cells": "LeverageFunging!I111:AC111",
+      "suspicion": "The leverage adjustment is negative, although the Key says leverage usually raises cost-effectiveness.",
+      "why_dismissed": "The note on E85 explains it: leveraged government costs are left out of the cost side, so only the good those funds would have done elsewhere is subtracted here."
+    },
+    {
+      "cells": "LeverageFunging!I108:AC108",
+      "suspicion": "Nothing reads this row.",
+      "why_dismissed": "Main CEA row 236 calculates the same total by another route, and the two agree."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
