@@ -1,0 +1,47 @@
+{
+  "unit": "coverage-r0002-r0053",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row from 4 to 53 with label, unit, formula and values in all columns. Followed every reference with trace.py --brief for column L, rows 8 to 53, and in full for H13. Rows 8, 9, 12, 24, 31, 38, 46, 47, 50 and 52 each read the Inputs row with the same label; rows 26, 33 and 40 read Durability rows 47, 48 and 49 (years 1, 2 and 3 in the right order); rows 23, 30 and 37 all read Main CEA row 44, as their shared label says. Worked through the routine-channel sum in rows 46 to 53: the maximum overlap, the independent overlap, the halfway point between them, then ANC plus the EPI nets that do not overlap. Checked that both formula patterns in rows 48, 51 and 53 do the same thing where there is data, and that columns I, N, O and P fall back to the DRC figures times (1 + their own adjustment), as Inputs row 110's label says. Read the whole Durability tab and the Inputs rows behind this unit, with notes. Compared the tab row by row with the Coverage and Durability tabs of GiveWell's December 2024 public version (a source of givewell-support-subnational-burden-2024). Ran whence.py on the trial net use and the DRC routine figures: both match their cited workbooks.",
+  "not_checked": "Inputs rows 102 to 104 (nets still in use each year) cite a private durability workbook. I did not check the state figures for routine nets (Inputs rows 107 and 108) one by one against a source; they belong to the unit for Inputs rows 62 to 116.",
+  "findings": [
+    "coverage-h13-trial-nets-physical-only"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Coverage!N53, N52",
+      "suspicion": "The Global Fund states use the DRC routine figure with no adjustment, while the PMI states take 15% off and the note behind that cites data for all of Nigeria.",
+      "why_dismissed": "The formula does what it should with the 0 it is given. Whether the 0 is meant is a question about Inputs!N110, left as a handoff."
+    },
+    {
+      "cells": "Coverage!I48:P48, I51:P51, I53:P53",
+      "suspicion": "These formulas differ from Q:AC in the same rows.",
+      "why_dismissed": "I:P need the fallback because four of the columns have no routine data. The states all have data and no adjustment, so the shorter formula gives the same result."
+    },
+    {
+      "cells": "Coverage!Q26, R26:AC26",
+      "suspicion": "Abia matches the Global Fund and PMI columns, but the other twelve states differ in the fifth decimal place.",
+      "why_dismissed": "Two roundings of the same typed damage shares (Inputs rows 41, 44 and 47). The gap is under 0.1%."
+    },
+    {
+      "cells": "Coverage!J53, K53",
+      "suspicion": "Multiplying by (1 + adjustment relative to DRC) would be wrong in a column that has its own data.",
+      "why_dismissed": "The adjustment is 0 in J:M, so nothing changes."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!N110",
+      "note": "The Global Fund states have 0 for the routine-net adjustment relative to DRC, while the PMI states have -0.15 with a note based on surveys for all of Nigeria. I could not tell whether 0 is a choice or a placeholder."
+    },
+    {
+      "cells": "Inputs!J113, Q113, T113, X113, Z113",
+      "note": "These hold 62% where the other columns hold 55%. The note on E113 explains only 55% (2.75 years out of 5). I did not look for the source of 62%."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
