@@ -1,0 +1,53 @@
+{
+  "id": "causeofloss-g19-nigeria-site-decimal",
+  "snapshot": "4165e6cd6273",
+  "unit": "causeofloss-r0001-r0042",
+  "category": "transcription-error",
+  "cells": [
+    "CauseOfLoss!G19"
+  ],
+  "claim": "In the Nigeria average of nets given away after 12 months, the second site is typed as 0.0047 (0.47%); the site's other figures show it should be 0.047 (4.7%).",
+  "evidence": [
+    {
+      "cell": "CauseOfLoss!G19",
+      "formula": "=average(0.19,0.0047,0.293)"
+    },
+    {
+      "cell": "CauseOfLoss!F19",
+      "formula": "=average(0.106,0.035,0.09)"
+    },
+    {
+      "cell": "CauseOfLoss!H19",
+      "formula": "=average(0.271,0.127,0.339)"
+    },
+    {
+      "cell": "CauseOfLoss!K19",
+      "formula": "=average(1.3%, 0.3%,2.8%)"
+    },
+    {
+      "cell": "CauseOfLoss!O19",
+      "formula": "=average(1.5%,0.3%,0%)"
+    },
+    {
+      "cell": "Attrition!G38",
+      "formula": "=average(0.218,0.053,0.321)"
+    }
+  ],
+  "expected": "0.047 for the second site, so that the average is taken over 0.19, 0.047 and 0.293.",
+  "proposed_fix": [
+    {
+      "cell": "CauseOfLoss!G19",
+      "formula": "=average(0.19,0.047,0.293)"
+    }
+  ],
+  "explanation": "For each site, given away + discarded + unknown should add up to total attrition. At 12 months the first site gives 19% + 1.3% + 1.5% = 21.8%, and the third 29.3% + 2.8% + 0% = 32.1%, both equal to the attrition entered on the Attrition tab (0.218 and 0.321). For the second site, attrition is 5.3%, discarded 0.3% and unknown 0.3%, which leaves 4.7% given away. The typed 0.47% is ten times too small. It would also mean the share given away fell from 3.5% at 6 months to 0.5% at 12 months, before rising to 12.7% at 24 months.",
+  "impact": {
+    "size": "latent",
+    "basis": "No current model takes a number from this workbook. recalc.py with the corrected entry: CauseOfLoss!G19 0.1626 -> 0.1767, G39 (Nigeria, share of lost nets given away) 0.8872 -> 0.8953, G41 (weighted average) 0.6564 -> 0.6579, CEA Inputs!F27 (Nigeria, nets used as intended after 12 months) 0.8902 -> 0.8910, and the final CEA Inputs!F41 0.8031 -> 0.8034."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
