@@ -1,0 +1,50 @@
+{
+  "unit": "sensitivity-analysis-r0002-r0040",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row and both notes. Checked that row 5 and rows 28 to 40 read the right location and parameter in Main CEA, Confidence intervals and Simple CEA, including the jump from DRC to the Nigerian groups past the two DRC provinces. Compared the import formulas across locations, row by row. For all six locations and ten parameters, compared the ratio of the stored 75th and 25th percentile results with the ratio that today's inputs imply, and compared the middle of the two results with the best guess. Tested with recalc.py which older inputs reproduce the stored Global Fund results. Compared the formulas with the 2024 nets model and the SMC model.",
+  "not_checked": "The simulation itself. It is in a separate workbook that is not public, so the imported values could only be tested against each other and against the inputs listed on this tab.",
+  "findings": [
+    "sensitivity-analysis-o10-not-rebased",
+    "sensitivity-analysis-o15-outdated-simulation",
+    "sensitivity-analysis-a26-links-smc-report"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Sensitivity analysis!U16:W16, U19:W19",
+      "suspicion": "Zambia's results for long-term income and funging do not match today's inputs, so its simulation may be out of date too.",
+      "why_dismissed": "The gaps are larger than elsewhere (5.2% and 2.6%), but the same two rows also differ by up to 0.7% in other locations, and Zambia's older-age row matches exactly. Mentioned in the finding about the Global Fund states, not claimed."
+    },
+    {
+      "cells": "Sensitivity analysis!F24:W24",
+      "suspicion": "The overall range is imported as it is and not scaled to the best guess.",
+      "why_dismissed": "All six locations do it the same way, and so does the SMC model. Every range contains its best guess."
+    },
+    {
+      "cells": "Sensitivity analysis!I19:K19",
+      "suspicion": "Côte d'Ivoire's funging results equal the best guess exactly.",
+      "why_dismissed": "Its funging adjustment is 0, so there is nothing to vary."
+    },
+    {
+      "cells": "Sensitivity analysis!G27:V27",
+      "suspicion": "Grant size is typed and not linked to Simple CEA.",
+      "why_dismissed": "Results do not depend on it, and Simple CEA also holds a typed 1,000,000."
+    },
+    {
+      "cells": "Sensitivity analysis!F2:W4",
+      "suspicion": "The two DRC provinces and the 13 single states have no results, although Confidence intervals has ranges for them.",
+      "why_dismissed": "The tab does not say it covers every location. It looks unfinished, not wrong."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!N132:N133, Inputs!N151:N153",
+      "note": "The stored simulation results for the Global Fund states match a version of the model in which this column used the PMI states' mortality adjustments (+6.7% and +9%) and the shared 50/25/25 weights. Setting those five cells gives Simple CEA!N25 = 0.3472 and N26 = 0.3702, against 0.3472 and 0.3708 implied by the simulation. The cells now hold 0, 0 and 100/0/0. No note says why, so check whether they were changed on purpose or reset. With the earlier values Main CEA!N239 is 25.92 instead of 23.89 (+8.5%)."
+    }
+  ],
+  "feedback": "recalc.py cannot evaluate IMPORTRANGE, so corrections to imported results can only be estimated by hand.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
