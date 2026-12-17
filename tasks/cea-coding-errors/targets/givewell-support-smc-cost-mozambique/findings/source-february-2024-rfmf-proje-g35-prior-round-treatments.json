@@ -1,0 +1,65 @@
+{
+  "id": "source-february-2024-rfmf-proje-g35-prior-round-treatments",
+  "snapshot": "fd5156533379",
+  "unit": "source-february-2024-rfmf-proje-r0001-r0040",
+  "category": "wrong-reference",
+  "cells": [
+    "Source February 2024 RFMF proje!G35:G39"
+  ],
+  "claim": "The cost totals for the 2026/27 round multiply that round's unit costs by the number of treatments of the round before (D25), not by its own number of treatments (D35), so the round's total is 3% too low.",
+  "evidence": [
+    {
+      "cell": "Source February 2024 RFMF proje!B32",
+      "value": "2026/2027 round"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!G35",
+      "formula": "=$D$25*F35"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!D35",
+      "formula": "=(B35*4)+(C35*5)"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!D35",
+      "value": 8194509.203
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!D25",
+      "value": 7955834.178
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!B22",
+      "value": "2025/2026 round"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!G25",
+      "formula": "=$D$25*F25"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!G15",
+      "formula": "=D15*F15"
+    },
+    {
+      "cell": "Source February 2024 RFMF proje!G40",
+      "value": 4840733.995
+    }
+  ],
+  "expected": "G35:G39 should multiply by $D$35, the treatments of the 2026/27 round.",
+  "proposed_fix": [
+    {
+      "cell": "Source February 2024 RFMF proje!G35:G39",
+      "formula": "=$D$35*F35"
+    }
+  ],
+  "explanation": "Each block of the table is one SMC round with its own population, number of treatments, unit costs and totals. The 2024/25 and 2025/26 blocks multiply their own treatments by their own unit costs. The 2026/27 block works out its own treatments in D35, 3% more than the year before, but nothing reads that cell. Its totals still point at $D$25. The dollar signs kept the reference fixed when the 2025/26 block was copied down. No note explains using the earlier round. The table is Malaria Consortium's; the copy of the 2023 version in GiveWell's room for more funding workbook has the same formulas, so the slip came with the pasted table.",
+  "impact": {
+    "size": "latent",
+    "basis": "No other tab reads this one, so no model input changes: Mozambique analysis (including !H24 stays at 2.400734111. Here the correction raises every 2026/27 line by 3% and the total G40 from 4840733.995 to 4985956.015."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
