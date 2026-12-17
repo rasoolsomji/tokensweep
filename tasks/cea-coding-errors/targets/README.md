@@ -9,7 +9,9 @@ Cost-effectiveness models.
 | Target | Workbook | Priority | Units audited | Findings |
 |---|---|---|---|---|
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 30 |
+| [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 0 of 37 | 0 |
 | [`givewell-smc`](givewell-smc/README.md) | GiveWell, seasonal malaria chemoprevention (SMC) CEA | 1 | 12 of 12 | 14 |
+| [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 0 of 18 | 0 |
 
 ## Supporting workbooks
 
@@ -18,12 +20,17 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | Target | Workbook | Used by | Priority | Units audited | Findings |
 |---|---|---|---|---|---|
 | [`givewell-support-drc-malaria-burden`](givewell-support-drc-malaria-burden/README.md) | GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions, December 2024 | `givewell-itn-2026` | 1 | 9 of 9 | 5 |
-| [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 8 of 8 | 3 |
+| [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-new-incentives` | 1 | 8 of 8 | 3 |
 | [`givewell-support-itn-age-skew-2026`](givewell-support-itn-age-skew-2026/README.md) | GiveWell, Analysis of age skew in routine ITN coverage, 2026 (public) | `givewell-itn-2026` | 1 | 11 of 11 | 2 |
 | [`givewell-support-itn-routine-coverage`](givewell-support-itn-routine-coverage/README.md) | GW's analysis of routine ITN coverage, December 2024 | `givewell-itn-2026` | 1 | 1 of 1 | 1 |
 | [`givewell-support-itn-usage-campaigns`](givewell-support-itn-usage-campaigns/README.md) | GW's analysis of ITN usage following mass campaigns, December 2024 | `givewell-itn-2026` | 1 | 23 of 23 | 16 |
 | [`givewell-support-malaria-income-effect`](givewell-support-malaria-income-effect/README.md) | Malaria income effect size, April 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 6 of 6 | 0 |
-| [`givewell-support-moral-weights`](givewell-support-moral-weights/README.md) | GW's moral weights and discount rate (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 2 of 2 | 1 |
+| [`givewell-support-moral-weights`](givewell-support-moral-weights/README.md) | GW's moral weights and discount rate (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-vas`, `givewell-new-incentives` | 1 | 2 of 2 | 1 |
+| [`givewell-support-new-incentives-cost-per-infant`](givewell-support-new-incentives-cost-per-infant/README.md) | New Incentives cost per infant immunized [May 2024] (public) | `givewell-new-incentives` | 1 | 0 of 5 | 0 |
+| [`givewell-support-new-incentives-coverage-surveys`](givewell-support-new-incentives-coverage-surveys/README.md) | GiveWell's analysis of vaccination coverage found in New Incentives' coverage surveys [November 2024] | `givewell-new-incentives` | 1 | 0 of 3 | 0 |
+| [`givewell-support-new-incentives-etiology`](givewell-support-new-incentives-etiology/README.md) | GW's analysis of disease etiology for lower respiratory infections and meningitis [October 2024] | `givewell-new-incentives` | 1 | 0 of 2 | 0 |
+| [`givewell-support-new-incentives-monitoring`](givewell-support-new-incentives-monitoring/README.md) | New Incentives monitoring results [January 2024] (public) | `givewell-new-incentives` | 1 | 0 of 6 | 0 |
+| [`givewell-support-new-incentives-post-program`](givewell-support-new-incentives-post-program/README.md) | GiveWell's analysis of post-program effects for New Incentives [October 2024] | `givewell-new-incentives` | 1 | 0 of 42 | 0 |
 | [`givewell-support-nigeria-other-net-coverage`](givewell-support-nigeria-other-net-coverage/README.md) | GW's analysis of non-campaign, non-routine ITN coverage in Nigerian states | `givewell-itn-2026` | 1 | 1 of 1 | 1 |
 | [`givewell-support-nigeria-states-mortality-2026`](givewell-support-nigeria-states-mortality-2026/README.md) | [Nigeria orphan states] GW's subnational counterfactual mortality calculations [public] | `givewell-itn-2026` | 1 | 5 of 5 | 0 |
 | [`givewell-support-smc-cost-2023`](givewell-support-smc-cost-2023/README.md) | GiveWell's analysis of Malaria Consortium's 2023 cost per SMC cycle administered (public) | `givewell-smc` | 1 | 7 of 7 | 1 |
@@ -37,7 +44,19 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-smc-vaccine-adjustment`](givewell-support-smc-vaccine-adjustment/README.md) | GiveWell, Malaria mortality adjustments due to vaccine rollout (public) | `givewell-smc` | 1 | 3 of 3 | 4 |
 | [`givewell-support-subnational-burden-2024`](givewell-support-subnational-burden-2024/README.md) | GiveWell, subnational analysis of malaria burden, Nov 2024 (public) | `givewell-itn-2026` | 1 | 7 of 7 | 1 |
 | [`givewell-support-subnational-mortality-2024`](givewell-support-subnational-mortality-2024/README.md) | GW's subnational counterfactual mortality calculations, December 2024 (public) | `givewell-itn-2026` | 1 | 2 of 2 | 2 |
-| [`givewell-support-supplemental-adjustments`](givewell-support-supplemental-adjustments/README.md) | Supplemental intervention-level adjustments (public) | `givewell-itn-2026` | 1 | 6 of 6 | 4 |
+| [`givewell-support-supplemental-adjustments`](givewell-support-supplemental-adjustments/README.md) | Supplemental intervention-level adjustments (public) | `givewell-itn-2026`, `givewell-vas`, `givewell-new-incentives` | 1 | 6 of 6 | 4 |
+| [`givewell-support-vas-all-cause-mortality`](givewell-support-vas-all-cause-mortality/README.md) | GiveWell, Analysis of all-cause mortality rate, December 2024 (public) | `givewell-vas` | 1 | 0 of 4 | 0 |
+| [`givewell-support-vas-baseline-coverage`](givewell-support-vas-baseline-coverage/README.md) | GiveWell, Analysis of baseline VAS coverage, 2024 (public) | `givewell-vas` | 1 | 0 of 1 | 0 |
+| [`givewell-support-vas-codelivery-coverage`](givewell-support-vas-codelivery-coverage/README.md) | Counterfactual VAS coverage estimates for codelivery grant, 2024 (public) | `givewell-vas` | 1 | 0 of 1 | 0 |
+| [`givewell-support-vas-cost-chad`](givewell-support-vas-cost-chad/README.md) | GiveWell, Nutrition International cost per supplement estimates for Chad, 2024 (public) | `givewell-vas` | 1 | 0 of 5 | 0 |
+| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 0 of 33 | 0 |
+| [`givewell-support-vas-cost-nutrition-international-2022`](givewell-support-vas-cost-nutrition-international-2022/README.md) | Nutrition International rough cost per supplement estimates [2022] (public) | `givewell-vas` | 1 | 0 of 3 | 0 |
+| [`givewell-support-vas-deficiency-surveys`](givewell-support-vas-deficiency-surveys/README.md) | GiveWell's analysis of recent vitamin A deficiency surveys, 2024 v2 (public) | `givewell-vas` | 1 | 0 of 1 | 0 |
+| [`givewell-support-vas-diarrhea-measles-deaths`](givewell-support-vas-diarrhea-measles-deaths/README.md) | GiveWell, Analysis of shares of death due to diarrhea and measles, 2024 (public) | `givewell-vas` | 1 | 0 of 1 | 0 |
+| [`givewell-support-vas-external-validity`](givewell-support-vas-external-validity/README.md) | HKI VAS - external validity after 2022 revisions (public) | `givewell-vas` | 1 | 0 of 9 | 0 |
+| [`givewell-support-vas-madagascar`](givewell-support-vas-madagascar/README.md) | GiveWell, Madagascar subnational mortality rates and counterfactual coverage for VAS CEA, 2024 (public) | `givewell-vas` | 1 | 0 of 2 | 0 |
+| [`givewell-support-vas-trial-baseline-mortality`](givewell-support-vas-trial-baseline-mortality/README.md) | GiveWell, Analysis of baseline mortality for Imdad et al. 2017 trials for VAS CEA [GBD 2021 update] (public) | `givewell-vas` | 1 | 0 of 2 | 0 |
+| [`givewell-support-vas-trial-coverage`](givewell-support-vas-trial-coverage/README.md) | GiveWell, Coverage estimates from RCTs of vitamin A supplementation included in Imdad et al 2017 meta-analysis, 2024 (public) | `givewell-vas` | 1 | 0 of 1 | 0 |
 | [`givewell-support-amf-mortality-2022`](givewell-support-amf-mortality-2022/README.md) | Copy of AMF mortality calculations supplemental spreadsheet [April 2022] | `givewell-smc`, `givewell-itn-2026` | 2 | 4 of 4 | 1 |
 | [`givewell-support-household-multiplier`](givewell-support-household-multiplier/README.md) | Estimating multiplier for benefits experienced by other household members (public) | `givewell-smc`, `givewell-itn-2026` | 2 | 1 of 1 | 0 |
 | [`givewell-support-net-usage-gbd-2021`](givewell-support-net-usage-gbd-2021/README.md) | GBD 2021 - Net usage estimates | `givewell-itn-2026` | 2 | 3 of 3 | 0 |
@@ -46,8 +65,9 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-smc-coverage-surveys`](givewell-support-smc-coverage-surveys/README.md) | GiveWell's summary of Malaria Consortium SMC Coverage Surveys [2022] (public) | `givewell-smc` | 2 | 21 of 21 | 18 |
 | [`givewell-support-smc-indirect-effects`](givewell-support-smc-indirect-effects/README.md) | GW's analysis of the indirect effects of Malaria Consortium's SMC programs relative to Cisse et al. 2016 (public) | `givewell-smc` | 2 | 2 of 2 | 2 |
 | [`givewell-support-smc-subnational-mortality`](givewell-support-smc-subnational-mortality/README.md) | GiveWell's analysis of subnational mortality rates for SMC, 2024 (public) | `givewell-smc` | 2 | 6 of 6 | 5 |
-| [`givewell-support-givedirectly-cash`](givewell-support-givedirectly-cash/README.md) | GiveWell's CEA for GiveDirectly's unconditional cash transfers [Dec 2023] (public) | `givewell-smc` | 3 | 3 of 3 | 1 |
+| [`givewell-support-givedirectly-cash`](givewell-support-givedirectly-cash/README.md) | GiveWell's CEA for GiveDirectly's unconditional cash transfers [Dec 2023] (public) | `givewell-smc`, `givewell-vas`, `givewell-new-incentives` | 3 | 3 of 3 | 1 |
 | [`givewell-support-itn-durability`](givewell-support-itn-durability/README.md) | GW's analysis of ITN durability, December 2024 | `givewell-itn-2026` | 3 | 8 of 8 | 13 |
+| [`givewell-support-new-incentives-cohort-population`](givewell-support-new-incentives-cohort-population/README.md) | Cohort-State Population [August 12, 2024 copy] | `givewell-new-incentives` | 3 | 0 of 2 | 0 |
 | [`givewell-support-pre-existing-nets`](givewell-support-pre-existing-nets/README.md) | Counterfactual scenarios on pre-existing nets [public version] | `givewell-itn-2026` | 3 | 3 of 3 | 1 |
 | [`givewell-support-smc-fifth-round`](givewell-support-smc-fifth-round/README.md) | SMC fourth to fifth round calculations [January 2022] (public) | `givewell-smc` | 3 | 2 of 2 | 2 |
 

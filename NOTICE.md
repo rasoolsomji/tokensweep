@@ -9,7 +9,7 @@ It does not cover the material being checked. Each target folder under `tasks/*/
 - `sources/` holds the same for other public spreadsheets that the workbook cites.
 - `mechanical.md` and `units.json` are derived from the snapshot.
 
-Some of these workbooks contain data that GiveWell in turn took from others, among them the Institute for Health Metrics and Evaluation (Global Burden of Disease), the Malaria Atlas Project, UN IGME, the DHS Program, the Against Malaria Foundation and Malaria Consortium. Those figures remain subject to their own terms.
+Some of these workbooks contain data that GiveWell in turn took from others, among them the Institute for Health Metrics and Evaluation (Global Burden of Disease), the Malaria Atlas Project, UN IGME, the DHS Program, the World Health Organization, the World Bank, the Against Malaria Foundation, Malaria Consortium, Helen Keller Intl, Nutrition International and New Incentives. Those figures remain subject to their own terms.
 
 That material remains the work of its publisher, named with a link to the original in each target's `README.md` and in each `sources/README.md`. The targets currently in this repository were published by **GiveWell** (https://www.givewell.org). To our understanding GiveWell licenses its published content under the Creative Commons Attribution-Noncommercial-Share Alike 3.0 United States licence (https://creativecommons.org/licenses/by-nc-sa/3.0/us/); the copies here are offered on the same terms, for non-commercial use, with the changes described above (conversion to text, large raw-data tabs left out).
 
