@@ -1,0 +1,7 @@
+# Source workbooks
+
+Snapshots of the public spreadsheets this target cites. Each folder has the same layout as the target's own `snapshot/`, so the tools work on it: for example `python3 tools/trace.py $T/sources/<folder> 'Tab!A1'`, or `grep` its `snapshot/cells/*.tsv`. They are here so that an entered value can be compared with the sheet it was taken from. They are not themselves being audited in this target. Each was downloaded on the date in its `snapshot/meta.json` (`fetched`), which may be later than the date the value was copied from it.
+
+| Folder | Workbook | Tabs (cells), and the tab each cited link points at | Cited from |
+|---|---|---|---|
+| `1zSLAGWqQX` | [New Incentives monitoring results [January 2024] (public)](https://docs.google.com/spreadsheets/d/1zSLAGWqQXJvGDXTl-pIMuX3wANz9wVSWT3Zd3FQScdM) | Summary through Dec 2023 (507), Source Indicators through Dec 2 (2302), Older results and sources >> (0), Additional 2021 data (7), Mid 2020 results  (232), Enrollments_CCTs form methods (58), Retention methods (60), BCG scarring methods (52), Enrollments_audit methods (50), Fraud deterrance and mitigation (59), Disbursement days methods (49), Supply side methods (47), Transport costs methods (47), Disbursement fraud_CCT survey m (61), Disbursement fraud_audit method (50), Negative and offsetting effects (23), Source vaccine supply (12) (9160), Source vaccine supply (22) (707). Links: gid 49295687 is "Summary through Dec 2023" | 2020-2023 per-year analysis!G4, 2020-2023 per-year analysis!G8, 2020-2023 per-year analysis!G9 |

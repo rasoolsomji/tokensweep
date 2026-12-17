@@ -16,8 +16,24 @@ Found by matching the typed numbers on the model rows that cite this workbook ag
 | nets | `Inputs!H212` | 0.02 | `ITNs!M13`, `ITNs!M18` |
 | nets | `Inputs!H214` | 0.025 | `ITNs!M15` |
 | nets | `Inputs!H220` | -0.02 | `Immunizations!M18`, `ITNs!M21` |
+| vitamin A | `Inputs!H204` | 0.06 | `VAS!M10`, `Deworming!M9` and 2 more |
+| vitamin A | `Inputs!H205`, `Inputs!H207` | 0.09 | `VAS!M11`, `VAS!M13` and 6 more |
+| vitamin A | `Inputs!H206` | 0.03 | `VAS!M12`, `SMC!M18` and 1 more |
+| vitamin A | `Inputs!I208:AK208` | 0.18 | `VAS!M14` |
+| vitamin A | `Inputs!H210` | 0.015 | `VAS!M15` |
+| vitamin A | `Inputs!H211` | -0.1 | `Cash!M10`, `Deworming!M17` and 1 more |
+| New Incentives | `Inputs!H300`, `Inputs!H306` | 0.06 | `Immunizations!M12`, `Immunizations!M14` and 2 more |
+| New Incentives | `Inputs!H301` | 0.007 | `Immunizations!M16` |
+| New Incentives | `Inputs!H302` | -0.05 | `Immunizations!M20` |
+| New Incentives | `Inputs!H304` | 0.05 | `Immunizations!M23`, `ITNs!M20` and 2 more |
+| New Incentives | `Inputs!H307` | 0.125 | `Immunizations!M13` |
+| New Incentives | `Inputs!H308` | 0.036 | `Immunizations!M15` |
+| New Incentives | `Inputs!H309` | 0.04 | `Immunizations!M17`, `Immunizations!M15` and 5 more |
+| New Incentives | `Inputs!H310` | -0.02 | `Immunizations!M18`, `ITNs!M21` |
+| New Incentives | `Inputs!H311` | -0.04 | `Immunizations!M19`, `Deworming!M16` and 4 more |
+| New Incentives | `Inputs!H312` | 0.035 | `Immunizations!M22`, `Deworming!M11` |
 
-**Output cells** (pass to `recalc.py --watch`): `ITNs!M13`, `ITNs!M15`, `Immunizations!M18`.
+**Output cells** (pass to `recalc.py --watch`): `ITNs!M13`, `ITNs!M15`, `Immunizations!M18`, `VAS!M10`, `VAS!M11`, `VAS!M12`, `VAS!M14`, `VAS!M15`, `Cash!M10`, `Immunizations!M12`, `Immunizations!M16`, `Immunizations!M20`, `Immunizations!M23`, `Immunizations!M13`, `Immunizations!M15`, `Immunizations!M17`, `Immunizations!M19`, `Immunizations!M22`.
 
 ## Tabs
 

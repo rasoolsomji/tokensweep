@@ -1,0 +1,96 @@
+cell	type	value	format	formula	link
+A1	s	Per-year analysis			
+B2	s	March - December 2020			
+C2	s	2021 (Jan - December)			
+D2	s	2022 (Jan - December)			
+E2	s	2023 (Jan - December)			
+F2	s	Overall (March 2020 - Dec 2023)			
+G2	s	Source			
+H2	s	Notes			
+A3	s	Number of infants enrolled			
+A4	s	Number of infants enrolled in New Incentives program			
+B4	n	58178	#,##0		
+C4	n	171910	#,##0		
+D4	n	630119	#,##0		
+E4	n	1518511	#,##0		
+F4	n	2378718	#,##0	=SUM(B4:E4)	
+G4	s	New Incentives monitoring results [January 2024]			https://docs.google.com/spreadsheets/d/1zSLAGWqQXJvGDXTl-pIMuX3wANz9wVSWT3Zd3FQScdM/edit
+A6	s	Estimate of repeat enrollments			
+A7	s	Expected scarring rate from BCG vaccination			
+B7	n	0.9	0%		
+C7	n	0.9	0%		
+D7	n	0.9	0%		
+E7	n	0.9	0%		
+F7	n	0.9	0%		
+G7	s	BCG vaccines: WHO position paper – February 2018			https://apps.who.int/iris/bitstream/handle/10665/260306/WER9308.pdf;jsessionid=01DE21B880B9831ED27161F87AC01E21?sequence=1
+A8	s	% of infants with only one BCG scar			
+B8	n	0.9401	0%		
+C8	n	0.9789	0%		
+D8	n	0.9895	0%		
+E8	n	0.9964	0%		
+F8	n	0.9919305053	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B8:E8,$B$4:$E$4)"),0.9919305052973912)	
+G8	s	New Incentives monitoring results [January 2024]			https://docs.google.com/spreadsheets/d/1zSLAGWqQXJvGDXTl-pIMuX3wANz9wVSWT3Zd3FQScdM/edit
+A9	s	% of infants with two or more BCG scars			
+B9	n	0.0044	0.0%		
+C9	n	0.0009	0.0%		
+D9	n	0.0003	0.0%		
+E9	n	0.0001	0.0%		
+F9	n	0.0003159638932	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B9:E9,$B$4:$E$4)"),3.159638931558932E-4)	
+G9	s	New Incentives monitoring results [January 2024]			https://docs.google.com/spreadsheets/d/1zSLAGWqQXJvGDXTl-pIMuX3wANz9wVSWT3Zd3FQScdM/edit
+A10	s	Difference between expected scarring rate and actual scarring rate			
+B10	n	0.0401	0%	=B8-B7	
+C10	n	0.0789	0%	=C8-C7	
+D10	n	0.0895	0%	=D8-D7	
+E10	n	0.0964	0%	=E8-E7	
+F10	n	0.0919305053	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B10:E10,$B$4:$E$4)"),0.09193050529739125)	
+G10	s	Calculation			
+A11	s	Repeat enrollments as a % of total enrollments, best guess based on BCG scar data			
+B11	n	0.04895555556	0%	=B10/B7+B9	
+C11	n	0.08856666667	0%	=C10/C7+C9	
+D11	n	0.09974444444	0%	=D10/D7+D9	
+E11	n	0.1072111111	0.00%	=E10/E7+E9	
+F11	n	0.1024609698	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B11:E11,$B$4:$E$4)"),0.10246096977914616)	
+G11	s	Calculation			
+A13	s	Total infants enrolled, adjusted for repeat enrollments			
+B13	n	55329.86369	#,##0	=B4*(1-B11)	
+C13	n	156684.5043	#,##0	=C4*(1-C11)	
+D13	n	567268.1304	#,##0	=D4*(1-D11)	
+E13	n	1355709.748	#,##0	=E4*(1-E11)	
+F13	n	2134992.247	#,##0	=SUM(B13:E13)	
+G13	s	Calculation			
+A15	s	Costs			
+A16	s	Total costs to New Incentives			
+B16	n	2152757	"$"#,##0	=sum('Source NI Nov 2017 - Dec 2023 m'!AD93:AM93)	
+C16	n	3634603.53	"$"#,##0	=sum('Source NI Nov 2017 - Dec 2023 m'!AN93:AY93)	
+D16	n	11355940.06	"$"#,##0	=sum('Source NI Nov 2017 - Dec 2023 m'!AZ93:BK93)	
+E16	n	23399096.75	"$"#,##0	=sum('Source NI Nov 2017 - Dec 2023 m'!BL93:BW93)	
+F16	n	40542397.34	"$"#,##0	=sum(B16:E16)	
+G16	s	Calculation			
+A17	s	New Incentives' cost per enrolled infant (not adjusted for repeat enrollments)			
+B17	n	37.00293926	"$"#,##0.00	=B16/B4	
+C17	n	21.1424788	"$"#,##0.00	=C16/C4	
+D17	n	18.02189755	"$"#,##0.00	=D16/D4	
+E17	n	15.40923757	"$"#,##0.00	=E16/E4	
+F17	n	17.04380147	"$"#,##0.00	=F16/F4	
+G17	s	Calculation			
+A18	s	New Incentives' cost per enrolled infant (adjusted for repeat enrollments)			
+B18	n	38.90768667	"$"#,##0.00	=B16/B13	
+C18	n	23.19695585	"$"#,##0.00	=C16/C13	
+D18	n	20.0186463	"$"#,##0.00	=D16/D13	
+E18	n	17.25966548	"$"#,##0.00	=E16/E13	
+F18	n	18.98948223	"$"#,##0.00	=F16/F13	
+G18	s	Calculation			
+A19	s	Government cost per (counterfactual) full immunization			
+B19	n	34.28597591	"$"#,##0.00	='Government and Gavi costs'!$C$36	
+C19	n	34.28597591	"$"#,##0.00	='Government and Gavi costs'!$C$36	
+D19	n	34.28597591	"$"#,##0.00	='Government and Gavi costs'!$C$36	
+E19	n	34.28597591	"$"#,##0.00	='Government and Gavi costs'!$C$36	
+F19	n	34.28597591	"$"#,##0.00	='Government and Gavi costs'!$C$36	
+G19	s	Calculation			
+A20	s	Gavi cost per (counterfactual) full immunization			
+B20	n	28.63798472	"$"#,##0.00	='Government and Gavi costs'!$C$37	
+C20	n	28.63798472	"$"#,##0.00	='Government and Gavi costs'!$C$37	
+D20	n	28.63798472	"$"#,##0.00	='Government and Gavi costs'!$C$37	
+E20	n	28.63798472	"$"#,##0.00	='Government and Gavi costs'!$C$37	
+F20	n	28.63798472	"$"#,##0.00	='Government and Gavi costs'!$C$37	
+G20	s	Calculation			

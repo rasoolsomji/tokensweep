@@ -1,0 +1,40 @@
+# Notes: Probability of death
+
+- **E1**: We adjust the probability of death from specific diseases to account for the etiological fraction of different pathogens (i.e., the share of LRTI deaths due to S. pneumoniae and HiB, and the share of diarrhea deaths due to rotavirus). This adjustment is based on our best guess of percent of deaths for children under 5 due to specific etiologies. We apply this same adjustment for deaths over 5 but have not investigated how accurate this assumption is and as a result are highly uncertain about it. Details for specific adjustments are described in cell notes below.
+- **F1**: Some deaths from vaccine-preventable diseases occur after a vaccine is administered. We need to exclude these from probability of death. See 'Deaths before vaccine administered' tab for calculations
+- **G3** [also H3]: http://ihmeuw.org/5guf
+- **I3**: http://ihmeuw.org/5gug
+- **J3**: http://ihmeuw.org/5guh
+- **K3**: http://ihmeuw.org/5gui
+- **C4**: The contribution of different pathogens varies by pneumonia severity strata, with viral etiologies becoming relatively less important and most deaths in 2010 caused by the main bacterial agents - SP (33%) and Hib (16%), accounting for vaccine use against these two pathogens. https://www.ncbi.nlm.nih.gov/pubmed/23826505
+- **E4**: Percent of lower respiratory infections due to S. pneumoniae is based on data from View-Hub. For more explanation on why we use this source and discussion of alternative sources, see this write-up: https://docs.google.com/document/d/18FkjYLTVMRLHRXPwxh7lhiBsACKTWTGPozXCiZYKKwA/edit Calculations are here: https://docs.google.com/spreadsheets/d/1aYJ8BOW8o7wWW-Dp04Ea4ahG_RgbgI0W4-M0Xw_FQlg/edit?usp=sharing
+- **E6**: Percent of lower respiratory infections due to HiB is based on data from View-Hub. For more explanation on why we use this source and discussion of alternative sources, see this write-up: https://docs.google.com/document/d/18FkjYLTVMRLHRXPwxh7lhiBsACKTWTGPozXCiZYKKwA/edit Calculations are here: https://docs.google.com/spreadsheets/d/1aYJ8BOW8o7wWW-Dp04Ea4ahG_RgbgI0W4-M0Xw_FQlg/edit?usp=sharing
+- **D8**: IHME http://ghdx.healthdata.org/gbd-results-tool?params=gbd-api-2017-permalink/d1a61ecb86c01b9ac1499bd2b718d189 Here we use data from IHME's GBD Results tool for 2017 because the GBD Compare tool from which we're gathering data for 2019 doesn't include probability of death estimates for pneumococcal meningitis. Our understanding is that cause 333 in the link above refers to pneumococcal meningitis and cause 334 refers to H influenzae type B meningitis, because the probability of death estimates for those numbered causes match what we found for pneumococcal meningitis and H influenzae type B meningitis when GBD 2017 was the most up-to-date GBD version available. See a previous version of this spreadsheet here: https://docs.google.com/spreadsheets/d/14yDwBsole1B59rbbuXt-rUn19Y1ps_oiKn1XDOkNn8c/edit#gid=1898938765
+- **E8** [also E12]: We compare deaths due to pneumococcal meningitis in IHME vs. View-Hub, which may be a more reliable source for deaths due to S. pneumoniae and HiB. We apply an adjustment to bring IHME data in line with data from View-Hub. For more explanation on why we use this source and discussion of alternative sources, see this write-up: https://docs.google.com/document/d/18FkjYLTVMRLHRXPwxh7lhiBsACKTWTGPozXCiZYKKwA/edit Calculations are here: https://docs.google.com/spreadsheets/d/1aYJ8BOW8o7wWW-Dp04Ea4ahG_RgbgI0W4-M0Xw_FQlg/edit?usp=sharing
+- **G9**: http://ihmeuw.org/5guj
+- **I9**: http://ihmeuw.org/5guk
+- **J9**: http://ihmeuw.org/5gul
+- **K9**: http://ihmeuw.org/5gum
+- **G10**: http://ihmeuw.org/5gun
+- **I10**: http://ihmeuw.org/5guo
+- **J10**: http://ihmeuw.org/5gup
+- **K10**: http://ihmeuw.org/5guq
+- **G11**: http://ihmeuw.org/5gur
+- **I11**: http://ihmeuw.org/5gus
+- **J11**: http://ihmeuw.org/5gut
+- **K11**: http://ihmeuw.org/5guu
+- **D12**: IHME http://ghdx.healthdata.org/gbd-results-tool?params=gbd-api-2017-permalink/d1a61ecb86c01b9ac1499bd2b718d189 Here we use data from IHME's GBD Results tool for 2017 because the GBD Compare tool from which we're gathering data for 2019 doesn't include probability of death estimates for H influenzae type B meningitis. Our understanding is that cause 333 in the link above refers to pneumococcal meningitis and cause 334 refers to H influenzae type B meningitis, because the probability of death estimates for those numbered causes match what we found for pneumococcal meningitis and H influenzae type B meningitis when GBD 2017 was the most up-to-date GBD version available. See a previous version of this spreadsheet here: https://docs.google.com/spreadsheets/d/14yDwBsole1B59rbbuXt-rUn19Y1ps_oiKn1XDOkNn8c/edit#gid=1898938765
+- **G13**: http://ihmeuw.org/5guv
+- **I13**: http://ihmeuw.org/5guw
+- **J13**: http://ihmeuw.org/5gux
+- **K13**: http://ihmeuw.org/5guy
+- **G14**: http://ihmeuw.org/5gv2
+- **I14**: http://ihmeuw.org/5gv1
+- **J14**: http://ihmeuw.org/5gv0
+- **K14**: http://ihmeuw.org/5guz
+- **G15**: http://ihmeuw.org/5gv3
+- **I15**: http://ihmeuw.org/5gv4
+- **J15**: http://ihmeuw.org/5gv5
+- **K15**: http://ihmeuw.org/5gv6
+- **E16**: Hardcoded estimate from GBD 2019: http://ghdx.healthdata.org/gbd-results-tool?params=gbd-api-2019-permalink/7f3eb053aceebce3bc2d3101d713a9bb We multiply this estimate by the percent of vaccinated infants in years 2021-2023 covered by rotavirus vaccines (see cell formula).
+- **D23**: New Incentives has indicated that rotavirus's incorporation into the Nigerian vaccination schedule has been delayed to 2021. New Incentives' best guess is rotavirus will not be fully incorporated until Q3 2021. As a result, we assume 5/6 of infants vaccinated in 2021-2023 will have rotavirus available.

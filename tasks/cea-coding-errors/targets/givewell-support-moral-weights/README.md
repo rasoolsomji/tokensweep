@@ -19,8 +19,13 @@ Found by matching the typed numbers on the model rows that cite this workbook ag
 | nets | `Inputs!H177` | 0.04 | `GiveWells moral weights and dis!H37`, `Comparison to conventional valu!H37` and 1 more |
 | nets | `Inputs!H184` | 116.25262 | `GiveWells moral weights and dis!H11`, `Comparison to conventional valu!H8` and 1 more |
 | nets | `Inputs!H185` | 73.1914 | `Comparison to conventional valu!H9` |
+| vitamin A | `Inputs!H178` | 118.73259 | `Comparison to conventional valu!H10` |
+| New Incentives | `Inputs!H272` | 116.25262 | `GiveWells moral weights and dis!H11`, `Comparison to conventional valu!H8` and 1 more |
+| New Incentives | `Inputs!H273` | 133.7 | `Comparison to conventional valu!H12` |
+| New Incentives | `Inputs!H274` | 103.58571 | `Comparison to conventional valu!H13` |
+| New Incentives | `Inputs!H275` | 42.44 | `Comparison to conventional valu!H14` |
 
-**Output cells** (pass to `recalc.py --watch`): `GiveWells moral weights and dis!H37`, `GiveWells moral weights and dis!H11`, `Comparison to conventional valu!H9`.
+**Output cells** (pass to `recalc.py --watch`): `GiveWells moral weights and dis!H37`, `GiveWells moral weights and dis!H11`, `Comparison to conventional valu!H9`, `Comparison to conventional valu!H10`, `Comparison to conventional valu!H12`, `Comparison to conventional valu!H13`, `Comparison to conventional valu!H14`.
 
 ## Tabs
 

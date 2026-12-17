@@ -14,8 +14,10 @@ Found by matching the typed numbers on the model rows that cite this workbook ag
 | Model | Model cell | Typed there | Matches here |
 |---|---|---|---|
 | chemoprevention | `Inputs!H82` | 0.0033545 | `Main calcs!H92` |
+| vitamin A | `Inputs!H185` | 0.0033545 | `Main calcs!H92` |
+| New Incentives | `Inputs!H267` | 285.92 | `Main calcs!H21` |
 
-**Output cells** (pass to `recalc.py --watch`): `Main calcs!H92`.
+**Output cells** (pass to `recalc.py --watch`): `Main calcs!H92`, `Main calcs!H21`.
 
 ## Tabs
 

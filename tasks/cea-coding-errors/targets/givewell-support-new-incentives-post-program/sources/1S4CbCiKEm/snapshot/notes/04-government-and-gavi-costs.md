@@ -1,0 +1,5 @@
+# Notes: Government and Gavi costs
+
+- **A3**: We use vaccine coverage rate estimates from 2014 to 2018 to match the only recent years for which we have seen vaccine expenditure data from WHO (see next section).
+- **A12**: 2014 to 2018 are the only recent years for which we have seen routine vaccine expenditure data from WHO. See "Source: WHO gov expenditure routine immunization" sheet and "Source: WHO total expenditure routine immunization" sheet.
+- **B33** [also B34]: We are unsure about the extent to which the plan from 2018 to scale down Gavi spending and scale up government spending on routine immunization has been followed. (See the NIGERIA STRATEGY FOR IMMUNISATION AND PHC SYSTEM STRENGTHENING [NSIPSS] 2018 –2028 document.) As a rough guess, we estimate that the proportion of costs covered by government and Gavi in 2022-2024 are an average of the historical costs covered by each actor in 2014-2018 and the planned proportion covered by each actor for 2022-2024 from NIGERIA STRATEGY FOR IMMUNISATION AND PHC SYSTEM STRENGTHENING [NSIPSS] 2018 –2028, Pg 24, Figure 8.
