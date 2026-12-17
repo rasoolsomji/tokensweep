@@ -1,0 +1,56 @@
+{
+  "unit": "vaccine-adjustment-for-smc-cea-r0001-r0049",
+  "snapshot": "fd83a9c96901",
+  "completed": true,
+  "checked": "Read every row from 1 to 49, and rows 50 to 128 for context. Checked each formula in rows 7-11, 23, 26-31, 44 and 49 against its label, including the $ anchors. Compared the typed mortality rates in I22:AB22 with Main CEA row 52 of the cited SMC model (2025 version 1): all 20 match after rounding, in the right columns. Compared the typed age shares in H16:H21 with the 'Carneiro' tab of a workbook held by another target (givewell-support-itn-age-skew-2026/sources/1YJ-Ff2_gk): all six match its high-transmission column after rounding. They sum to 1.001, which is rounding. Compared the tab with the older version in givewell-smc/sources/1dNqYgIXoP using a cell diff, of which I read the first 40 lines; the typed change in these rows was J7. Compared the efficacy rows 35-39 with their notes.",
+  "not_checked": "The coverage rates (rows 6-10) and efficacy values (rows 35-39) cite an unpublished vaccine analysis, so I could not compare them with a source.",
+  "findings": [
+    "vaccine-adjustment-for-smc-cea-i38-note-says-80-percent"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine adjustment for SMC CEA!J8",
+      "suspicion": "Chad's 2027 coverage is =L6, the 2025 value for Haut-Katanga, in a row of typed values.",
+      "why_dismissed": "Chad's rollout starts later, so its first full year is set to another country's first year. The note on J6 says Chad is a best guess based on similar countries. The older version of the workbook has the same formula."
+    },
+    {
+      "cells": "Vaccine adjustment for SMC CEA!AA7:AA10",
+      "suspicion": "Togo adds 3 points a year by formula while other columns are typed.",
+      "why_dismissed": "Togo is one of the countries the note on J6 says were guessed. Chad does the same from 2028."
+    },
+    {
+      "cells": "Vaccine adjustment for SMC CEA!I35:I39",
+      "suspicion": "Burkina Faso has lower efficacy than every other column.",
+      "why_dismissed": "It is lower in every year by a similar ratio, which fits a different vaccine product (RTS,S against R21). That reading is my inference, not stated on the row."
+    },
+    {
+      "cells": "Vaccine adjustment for SMC CEA!I26:AB26",
+      "suspicion": "Deaths at 0-5 months are calculated but nothing reads them.",
+      "why_dismissed": "Children under 6 months are not vaccinated, so no later row needs them."
+    },
+    {
+      "cells": "Vaccine adjustment for SMC CEA!J49",
+      "suspicion": "Chad's 2025 total is not read by row 97.",
+      "why_dismissed": "Chad's grant period starts in 2026 (J94)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vaccine adjustment for SMC CEA!I53:AB53",
+      "note": "Deaths averted at 19-30 months in 2026 read row 27 (deaths at 6-18 months). The same line for 2027 to 2030 reads row 28."
+    },
+    {
+      "cells": "Vaccine adjustment for SMC CEA!I80:AB80",
+      "note": "Has a leading minus sign that its neighbours lack. Harmless while row 39 is zero."
+    },
+    {
+      "cells": "Vaccine adjustment for SMC CEA!I87:AB88",
+      "note": "The third factor is coverage (rows 8 and 9) where the pattern calls for efficacy (rows 38 and 39)."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
