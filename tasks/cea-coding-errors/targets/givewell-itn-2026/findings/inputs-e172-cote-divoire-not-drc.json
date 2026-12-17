@@ -1,0 +1,66 @@
+{
+  "id": "inputs-e172-cote-divoire-not-drc",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0166-r0236",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!E172",
+    "Main CEA!E121"
+  ],
+  "claim": "The incidence adjustment for targeted subnational areas is labelled '(DRC)' and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172), which the model applies.",
+  "evidence": [
+    {
+      "cell": "Inputs!E172",
+      "value": "Adjustment for malaria incidence in targeted subnational areas (DRC)"
+    },
+    {
+      "cell": "Inputs!J2",
+      "value": "Côte d'Ivoire"
+    },
+    {
+      "cell": "Inputs!J172",
+      "value": -0.09
+    },
+    {
+      "cell": "Inputs!K172",
+      "value": -0.25
+    },
+    {
+      "cell": "Inputs!J135",
+      "value": -0.092
+    },
+    {
+      "cell": "Inputs!AF172",
+      "value": "GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions"
+    },
+    {
+      "cell": "Main CEA!E121",
+      "value": "Adjustment for malaria incidence in targeted subnational areas (DRC)"
+    },
+    {
+      "cell": "Main CEA!J121",
+      "formula": "=Inputs!J172"
+    }
+  ],
+  "expected": "A label without '(DRC)', as in the matching mortality row (Inputs!E135, 'Adjustment for malaria mortality in targeted subnational areas'), and a word in the note or source column on where the Côte d'Ivoire figure comes from.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!E172",
+      "value": "Adjustment for malaria incidence in targeted subnational areas"
+    },
+    {
+      "cell": "Main CEA!E121",
+      "value": "Adjustment for malaria incidence in targeted subnational areas"
+    }
+  ],
+  "explanation": "Row 172 lowers malaria incidence where a grant targets particular areas of a country. The label says DRC. The note on E172 explains how the DRC figure was worked out, and the source column links to the DRC workbook, whose summary gives the -25% used in the three DRC columns. Column J is Côte d'Ivoire and holds -9%. Main CEA!J121 reads it, and J122 and J123 multiply incidence by it. The figure itself looks intended: it is the rounded form of the -9.2% mortality adjustment for Côte d'Ivoire in J135. So the label and note are the stale side, probably left from when only DRC had a value. The cited DRC workbook has -0.088 as the change in prevalence for the province of Ituri, which is a coincidence and not a source for this. A reader would take the adjustment to be for DRC alone and would find no support for the Côte d'Ivoire figure.",
+  "impact": {
+    "size": "none",
+    "basis": "Only label text is wrong, and no formula reads it. To show that the Côte d'Ivoire figure does matter: setting Inputs!J172 to 0 with recalc.py moves Main CEA!J239 from 15.40929352 to 15.99168992 (+3.78%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
