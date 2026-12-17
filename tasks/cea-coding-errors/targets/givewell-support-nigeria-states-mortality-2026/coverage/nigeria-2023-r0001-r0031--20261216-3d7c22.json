@@ -1,0 +1,36 @@
+{
+  "unit": "nigeria-2023-r0001-r0031",
+  "snapshot": "c4816abfa780",
+  "completed": true,
+  "checked": "Read every row. Recomputed all 20 lookup and arithmetic rows for the 37 states with a separate script that read the pasted GBD 2023 tables directly: each of the 13 lookup rows (6 to 9, 14 to 17, 25 to 27, 30, 31) and the seven derived rows (10, 11, 18 to 20, 28, 29) agree with the stored results in every state column. Confirmed that the three pasted tables hold exactly one row per state and age group, and only malaria, both sexes, 2023, deaths or population as counts and incidence as a rate per 100,000, so the lookups that do not test cause, sex, year or unit cannot pick up a wrong row. Summed the 37 states for each age group: deaths in the four age groups and population in the six reproduce the pasted Nigeria row, so no state is missing or repeated. Checked the age arithmetic: 12-59 months is under 5 minus under 1, and 1-59 months adds 1-5 and 6-11 months. Checked that the two Overall rates in D20 and P20 cover exactly the states named in the notes and divide total deaths by total population. Compared rows 11, 16, 20, 30 and 31 with the values typed in rows 131, 139, 147, 170 and 171 of the 2026 nets model for the 13 single states: all agree to the precision typed, in the right column.",
+  "not_checked": "Whether the pasted tables match the IHME website. The model's total-deaths row (Inputs row 148) could not be compared, because this workbook holds no all-ages deaths for 2023.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Nigeria 2023!AD20",
+      "suspicion": "The other-states group is headed Overall but has no overall rate, while the other two groups and the GBD 2021 tab have one.",
+      "why_dismissed": "The cell is empty, not wrong, and nothing reads it. The model treats those 13 states one by one. The formula used for the other two groups would give 0.35%."
+    },
+    {
+      "cells": "Nigeria 2023!C20",
+      "suspicion": "The note says deaths are backed out from mortality rates and population. That was the method of the GBD 2021 tab. This tab looks up death counts directly and has separate 1-5 and 6-11 month groups.",
+      "why_dismissed": "The note is a leftover in its detail, but its point (the 1-59 month rate is assembled from narrower age groups) still holds and no reader would get a wrong number from it."
+    },
+    {
+      "cells": "Nigeria 2023!E30:AQ31",
+      "suspicion": "Incidence for children under 5 and 5 to 14 is read by nothing in this workbook.",
+      "why_dismissed": "The 13 single-state values are typed into the nets model (Inputs rows 170 and 171), where they match."
+    },
+    {
+      "cells": "Nigeria 2023!D20, Nigeria 2023!P20",
+      "suspicion": "The nets model does not hold these two overall rates; its group values 0.0031757 and 0.0031444 are the plain averages of the state rates.",
+      "why_dismissed": "The formulas here are right. The model side is already filed there as inputs-n131-unweighted-state-mortality."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
