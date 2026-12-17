@@ -1,0 +1,41 @@
+{
+  "unit": "malaria-mortality-r0044-r0054",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read all ten rows (45 to 54) with labels, units, formulas and values in every column. Traced N54:Q54 and I47:I48 in full, with their readers. Rows 45, 46 and 49:53 each copy the Inputs row with the same label (147 to 153) in their own column. Row 47 is all ages minus under 5; row 48 divides that by under 5. Row 54 has two forms: I:M and O:P use the shared weights in H51:H53; N and Q:AC use their own weights. Every active set of weights sums to 1. Confirmed Main CEA row 113 reads row 54 and multiplies it by under-5 deaths averted, which is the unit the label gives. Ran whence.py on the typed inputs behind the rows: the thirteen state under-5 death counts match 'Nigeria 2023' row 16 of sources/1ipbxHxnFw in the right state order, and the Global Fund and PMI state group counts match the 2021 figures in sources/1M8oDu73Yc. Compared the Chad, Côte d'Ivoire, DRC and Zambia under-5 and all-age deaths with the pasted 'GBD estimates' rows. As a sense check on the typed global ratio 0.63958 (marked GBD 2021), summed every country in the 2023 'GBD estimates' tab and got 0.617; 0.3157894737 is exactly 24/76.",
+  "not_checked": "The all-age death counts for the thirteen single states (Inputs row 148, Q:AC) match nothing in sources/. The cited workbook holds only under-5 age groups, so I could only check that they exceed the under-5 counts by plausible amounts. The GBD 2021 global ratio has no source cell to compare with.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Malaria mortality!N54, Q54:AC54",
+      "suspicion": "The formula differs from I:M and O:P in the same row.",
+      "why_dismissed": "Those columns have their own weights entered in Inputs rows 151 to 153, and the formula reads them. For Q:AC the weights equal the shared ones, so both forms give the same answer."
+    },
+    {
+      "cells": "Malaria mortality!O51:O53",
+      "suspicion": "Inputs!O151:O153 are blank where the other columns have a number or a dash, so the PMI states might be given zero weight.",
+      "why_dismissed": "O54 uses the shared weights in column H and does not read O51:O53. The result, 0.622, is right."
+    },
+    {
+      "cells": "Malaria mortality!N51:N53",
+      "suspicion": "The Global Fund states put full weight on the location-specific ratio, while every other column uses 50/25/25, and no note says why.",
+      "why_dismissed": "The three values are entered on purpose as a consistent set (1, 0, 0) and are labelled as a GiveWell guess. It may be left from an earlier version, but nothing in the workbook shows that."
+    },
+    {
+      "cells": "Malaria mortality!N54, Q54:AC54",
+      "suspicion": "If a state's weight were a dash the formula would use the location ratio alone, not the shared weights as I:M, O and P do.",
+      "why_dismissed": "Tested by putting dashes in Inputs!N151:N153: nothing changes, because that column already has full weight on its own ratio. No state has a dash today, and I cannot show which fallback was meant."
+    },
+    {
+      "cells": "Malaria mortality!N45:O46",
+      "suspicion": "The state-group counts are for 2021 while the row source says GBD 2023.",
+      "why_dismissed": "Already filed as inputs-ae147-nigerian-group-vintage. The ratio in row 48 takes both counts from the same year, so it is consistent within itself."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
