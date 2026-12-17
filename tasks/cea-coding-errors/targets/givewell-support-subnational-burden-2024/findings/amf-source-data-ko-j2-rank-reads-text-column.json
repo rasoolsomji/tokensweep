@@ -1,0 +1,65 @@
+{
+  "id": "amf-source-data-ko-j2-rank-reads-text-column",
+  "snapshot": "cea15b0ce43d",
+  "unit": "amf-source-data-ko-r0001-r0024",
+  "category": "wrong-reference",
+  "cells": [
+    "AMF Source Data - KO!J2:J20"
+  ],
+  "claim": "The 'Rank in DRC' column (J2:J20) ranks each health zone's AMF score against column H, which holds risk-category text on this tab, so all 19 cells show #N/A; it should rank against the scores of all the country's health zones in column H of 'Copy of AMF Source Data'.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data - KO!J1",
+      "value": "Rank in DRC"
+    },
+    {
+      "cell": "AMF Source Data - KO!G1",
+      "value": "AMF score* = PREV*INC*MORT"
+    },
+    {
+      "cell": "AMF Source Data - KO!H1",
+      "value": "Risque de transmission (composite incidence, prévalence, mortalité)"
+    },
+    {
+      "cell": "AMF Source Data - KO!J2",
+      "formula": "=RANK(G2,$H$5:$H$523)"
+    },
+    {
+      "cell": "AMF Source Data - KO!H5",
+      "value": "1) Élevé 1"
+    },
+    {
+      "cell": "AMF Source Data - KO!G2",
+      "formula": "=E2*D2*F2"
+    },
+    {
+      "cell": "Copy of AMF Source Data!H4",
+      "value": "AMF score* = PREV*INC*MORT"
+    },
+    {
+      "cell": "Copy of AMF Source Data!K55",
+      "formula": "=RANK(H55,$H$5:$H$523)"
+    },
+    {
+      "cell": "Copy of AMF Source Data!K55",
+      "value": 51
+    }
+  ],
+  "expected": "Each zone's rank by AMF score among the 519 health zones of DRC, as in column K of 'Copy of AMF Source Data': 51 for Miabi, 66 for Kasansa, and so on.",
+  "proposed_fix": [
+    {
+      "cell": "AMF Source Data - KO!J2:J20",
+      "formula": "=RANK(G2,'Copy of AMF Source Data'!$H$5:$H$523)"
+    }
+  ],
+  "explanation": "This tab holds the 19 Kasai Oriental rows of 'Copy of AMF Source Data', moved one column to the left. In the full table the score is in column H and the rank formula compares it with $H$5:$H$523. After the move the score sits in column G. The first part of the formula moved with it, but the fixed range did not, and on this tab column H holds text such as '1) Élevé 1'. A number cannot be ranked in a range with no numbers, so every cell returns #N/A. Changing the range to column G of this tab would still be wrong, because it would rank the zones within the province and the header says 'Rank in DRC'. I matched all 19 zones to the full table by name; the other columns are identical, and the corrected formula gives the same ranks as column K there.",
+  "impact": {
+    "size": "latent",
+    "basis": "No cell in this workbook reads the ranks and no model copies them. With the fix, recalc.py changes J2:J20 from #N/A to 51, 66, 157, 186, 209, 266, 372, 407, 442, 309, 328, 425, 434, 459, 471, 485, 490, 492 and 493. 'DRC - KO'!C51, the adjustment copied to the net model, stays at -0.3384071745."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
