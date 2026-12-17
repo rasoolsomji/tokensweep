@@ -1,0 +1,61 @@
+{
+  "id": "source-2025-26-budget-d4-share-of-total-before-fee",
+  "snapshot": "fd5156533379",
+  "unit": "source-2026-27-budget-r0001-r0051",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Source 2025_26 Budget!D4:D44"
+  ],
+  "claim": "The '% of total' column that GiveWell added divides by the total before the management fee in the 2025/26 budget (B47), but by the total including the fee in the 2026/27 budget (B51), so the shares of the two years cannot be compared.",
+  "evidence": [
+    {
+      "cell": "Source 2025_26 Budget!D2",
+      "value": "(added by GiveWell) % of total"
+    },
+    {
+      "cell": "Source 2025_26 Budget!D4",
+      "formula": "=B4/$B$47"
+    },
+    {
+      "cell": "Source 2025_26 Budget!A47",
+      "value": "TOTAL (excl. management fee)"
+    },
+    {
+      "cell": "Source 2026_27 Budget!D2",
+      "value": "(added by GiveWell) % of total"
+    },
+    {
+      "cell": "Source 2026_27 Budget!D4",
+      "formula": "=B4/$B$51"
+    },
+    {
+      "cell": "Source 2026_27 Budget!A51",
+      "value": "TOTAL (incl. management fee)"
+    },
+    {
+      "cell": "Source 2026_27 Budget!D49",
+      "formula": "=B49/$B$51"
+    },
+    {
+      "cell": "Source Summary 2025-27!E4",
+      "formula": "=D4/$D$52"
+    }
+  ],
+  "expected": "Both budget tabs should use the same total. The 2026/27 tab and the two-year summary both use the total including the management fee, so the 2025/26 column should too.",
+  "proposed_fix": [
+    {
+      "cell": "Source 2025_26 Budget!D4",
+      "formula": "=B4/$B$51"
+    }
+  ],
+  "explanation": "The two tabs have the same layout, the same heading and the same two totals in rows 47 and 51. All 20 shares in the 2025/26 tab divide by row 47 and all 21 in the 2026/27 tab divide by row 51. The 2026/27 tab also shows the fee's own share in D49, which the 2025/26 tab lacks. Read side by side, staff appear to fall from 17.7% to 16.1% of the budget. On the same base they rise slightly, from 15.8% to 16.1%. No note gives a reason for the difference. The same change applies to each filled cell of D4:D44.",
+  "impact": {
+    "size": "latent",
+    "basis": "No formula reads these shares, so no result and no model input changes: Mozambique analysis (including !H24 stays at 2.400734111. The displayed 2025/26 shares are 12% too high next to the 2026/27 ones. With the correction D4 goes from 0.1771556077 to 0.1581746497, D8 from 0.2619308549 to 0.2338668347 and D21 from 0.1613243132 to 0.1440395653."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
