@@ -1,0 +1,62 @@
+# 2023 cost per infant
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[2] B="Note: In 2023, we used the following methodology to calculate our best guess of New Incentives' future cost per child: 1) Rather than averaging cost data from several previous program years, we use cost data from the most recent program year as we believe it is a better indicator of future costs (cost per infant has been decreasing each year so averaging over multiple years seems likely to overest…"
+[4] B="Cost per child in most recent program year (2022)"
+[6] B="Cost per child in 2022 (not adjusted for repeat enrollments)"
+    C  ='2019-2022 per-year analysis'!G17   <- as written in C6  fmt "$"#,##0.00
+        values: C=17.95914128
+[7] B="Average exchange rate New Incentives received in 2022 (naira per USD)"
+    C  entered values: C=668
+[8] B="Cost per child at that exchange rate, according to New Incentives"
+    C  entered values: C=18.1  fmt "$"#,##0.00
+[9] B="Additional cost per child to reconcile estimates"
+    C  =sum(C8-C6)   <- as written in C9  fmt "$"#,##0.00
+        values: C=0.1408587151
+[11] B="Current cost per child assumption (2023)"
+[13] B="Exchange rate adjustment"
+[14] B="Exchange rate we assume New Incentives will receive in 2023 (naira per USD)"
+    C  entered values: C=650
+[15] B="Cost per child in 2022 (naira per USD), according to New Incentives"
+    C  entered values: C=18.1  fmt "$"#,##0.00
+[16] B="Proportion of New Incentives' expenses incurred in USD"
+    C  entered values: C=0.25  fmt 0%
+[17] B="Proportion of New Incentives' expenses incurred in naira"
+    C  entered values: C=0.75  fmt 0%
+[18] B="Cost per child at expected 2023 exchange rate"
+    C  =((C15*C17)*C7/C14)+C15*C16   <- as written in C18  fmt "$"#,##0.00
+        values: C=18.47592308
+[19] B="Adjustment for exchange rates"
+    C  =sum(C18-C15)   <- as written in C19  fmt "$"#,##0.00
+        values: C=0.3759230769
+[21] B="Adjustment for increase in measles 2 incentive" [note]
+[22] B="Increase in measles 2 incentive (naira)"
+    C  entered values: C=500
+[23] B="Increase in measles 2 incentive (USD)"
+    C  =C22/C14   <- as written in C23  fmt "$"#,##0.00
+        values: C=0.7692307692
+[24] B="Target measles 2 vaccination rate" [note]
+    C  entered values: C=0.880163  fmt 0%
+[25] B="Increase in measles 2 incentive (USD), adjusted for vaccination rate"
+    C  =C23*C24   <- as written in C25  fmt "$"#,##0.00
+        values: C=0.6770484615
+[26] B="Cost per child, including increased measles 2 incentive"
+    C  =C18+C25   <- as written in C26  fmt "$"#,##0.00
+        values: C=19.15297154
+[28] B="Adjustment for repeat enrollments" [note]
+[29] B="Current best guess of the % of total enrollments that are repeat enrollments"
+    C  ='2019-2022 per-year analysis'!G11   <- as written in C29  fmt 0.00%
+        values: C=0.09972377778
+[31] B="Totals"
+[32] B="Best guess 2023 cost per child, adjusted for exchange rates, measles 2 incentive, and repeat enrollments"
+    C  =C26/(1-C29)   <- as written in C32  fmt "$"#,##0.00
+        values: C=21.27455004
+[33] B="Total adjustment"
+    C  =sum(C32-C6)   <- as written in C33  fmt "$"#,##0.00
+        values: C=3.315408754
+[34] B="Percentage adjustment"
+    C  =sum(C33/C6)   <- as written in C34  fmt 0%
+        values: C=0.1846084232
+```

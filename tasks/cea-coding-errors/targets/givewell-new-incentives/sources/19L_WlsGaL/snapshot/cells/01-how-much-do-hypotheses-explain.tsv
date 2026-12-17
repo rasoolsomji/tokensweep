@@ -1,0 +1,36 @@
+cell	type	value	format	formula	link
+B1	s	Parameter			
+C1	s	Value			
+D1	s	Source			
+B2	s	Test sensitivity			
+C2	n	0.86	0%	=0.86	
+D2	s	We are unable to share the source for this estimate			
+B3	s	Vaccine effectiveness, accounting for vaccine age and doses in Nigeria			
+C3	n	0.708	0%	=average(C15,C17)	
+D3	s	Calc			
+B4	s	False report best guess			
+C4	n	0.15	0%		
+D4	s	Best guess			
+B5	s	Children who were immune because of acquiring infection			
+C5	n	0.05	0%		
+D5	s	Best guess, based on: "In Nigeria, 21% of measles patients develop disease before being vaccinated at 9 months of age." https://www.sciencedirect.com/science/article/pii/S0264410X00004552?via%3Dihub#!\n"People w/ previous measles infection would be expected to have highest antibody levels" https://docs.google.com/document/d/1y_KqhupK_1m4iT50xCaCVdwQtvEu8bFP7mb8vgtzQPc/edit#\n"All the infants screened had low pre-vaccination measles antibody titers. Thirty one (8.0%) of the infants had measles prior to vaccination" Fowotade et al. 2015			https://doi.org/10.1080/15321819.2014.920713
+B6	s	Expected test results accounting for best guess of (i) test sensitivity, (ii) age (iii) doses (iv) false report best guess (v) immunity acquired before vaccine			
+C6	n	0.5346706	0%	=C2*(((1-C5)*(1-C4)*C3)+C5)	
+D6	s	Calc			
+B7	s	Rate testing positive, among those reporting vaccine			
+C7	n	0.22	0%		
+B8	s	Gap between observed test results and expected test results			
+C8	n	0.3146706	0%	=if(C6-C7>0,C6-C7,0)	
+D8	s	Calc			
+B10	s	What would test sensitivity in this specific population have to be to explain results, assuming VE is as reported in the literature			
+C10	n	0.3569110967	0%	=C7/((C3*((1-C4-C5))+C5))	
+D10	s	Calc			
+B11	s	What would VE have to be to explain results, assuming test sensitivity is as reported			
+C11	n	0.2572674419	0%	=(C7-(C2*C5))/(C2*(1-C4-C5))	
+A14	s	Vaccine effectiveness, accounting for vaccine age and doses in Nigeria, est. 1			
+C15	n	0.73	0%		
+D15	s	Uzicanin and Zimmerman 2011			https://doi.org/10.1093/infdis/jir102
+A16	s	Vaccine effectiveness, accounting for vaccine age and doses in Nigeria, est. 1			
+B17	s	Test results, among infants receiving measles immunization in Ilorin, Kwara State, Nigeria			
+C17	n	0.686	0%		
+D17	s	Fowotade et al. 2015			https://doi.org/10.1080/15321819.2014.920713
