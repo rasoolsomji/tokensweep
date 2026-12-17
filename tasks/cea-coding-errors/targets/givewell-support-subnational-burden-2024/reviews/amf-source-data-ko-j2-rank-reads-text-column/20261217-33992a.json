@@ -1,0 +1,45 @@
+{
+  "finding": "amf-source-data-ko-j2-rank-reads-text-column",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I matched all 19 zone names and scores in the provincial tab to the national table. The provincial scores are in G while the local H column contains risk labels. The national table ranks the same scores against H5:H523. Ranking the local G column alone would cap the rank at 19 despite J1 specifying a national rank.",
+  "impact_check": "Pointing the range to the national tab replaced all 19 #N/A results with ranks matching the national K column. J2 became 51, J11 became 309 and J20 became 493. DRC - KO C33 and C51 stayed at −0.04574962763 and −0.3384071745, so there is no changed downstream input.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data - KO!J1",
+      "value": "Rank in DRC"
+    },
+    {
+      "cell": "AMF Source Data - KO!G1",
+      "value": "AMF score* = PREV*INC*MORT"
+    },
+    {
+      "cell": "AMF Source Data - KO!H1",
+      "value": "Risque de transmission (composite incidence, prévalence, mortalité)"
+    },
+    {
+      "cell": "AMF Source Data - KO!J2",
+      "formula": "=RANK(G2,$H$5:$H$523)"
+    },
+    {
+      "cell": "AMF Source Data - KO!H5",
+      "value": "1) Élevé 1"
+    },
+    {
+      "cell": "AMF Source Data - KO!G2",
+      "formula": "=E2*D2*F2"
+    },
+    {
+      "cell": "Copy of AMF Source Data!K55",
+      "formula": "=RANK(H55,$H$5:$H$523)"
+    },
+    {
+      "cell": "Copy of AMF Source Data!K55",
+      "value": 51
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

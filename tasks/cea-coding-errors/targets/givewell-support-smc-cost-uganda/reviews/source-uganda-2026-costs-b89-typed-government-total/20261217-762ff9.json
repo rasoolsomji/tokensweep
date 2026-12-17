@@ -1,0 +1,37 @@
+{
+  "finding": "source-uganda-2026-costs-b89-typed-government-total",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The typed amount agrees with the rounded Source 2023 costs B89 in 1qazIM1BVb. The issue is the missing dependency. C88 says the historical percentage is used as the estimate, C89 describes a calculation, and the 2023 and 2025 tabs implement it. B84 and B85 now recalculate, but B89 still holds the old fixed amount used by H97. The earlier all-typed source block makes a static copy plausible. The restored formulas and current descriptions favor reconnecting B89 with the original precision of B88.",
+  "impact_check": "Using 0.118 directly in the restored calculation gives 7830706.902. With the source precision it gives 7825077.843 and F29 moves only from 2.256601918 to 2.256601913. At 15% the existing sheet keeps F29 at 2.256601918, while the linked calculation gives 2.33360264 and shares 0.8638867625 and 0.1361132375. Transferring these to SMC AB16 with the 0.9 factor and AB11 and AB13 changed AB193 from 6.664536426 to 6.629760122 and AB214 from 12115.13731 to 12178.68707.",
+  "evidence": [
+    {
+      "cell": "Source Uganda 2026 costs!B88",
+      "value": 0.118
+    },
+    {
+      "cell": "Source Uganda 2026 costs!B89",
+      "value": 7825078
+    },
+    {
+      "cell": "Source Uganda 2026 costs!C89",
+      "value": "Calculation. Assumes total recurrent costs include Malaria Consortium, government, and third-party funding for non-research expenses."
+    },
+    {
+      "cell": "Source Uganda 2026 costs!H97",
+      "formula": "=$B$89*H93/sum($B$93:$H$93)"
+    },
+    {
+      "cell": "Source Uganda 2025 costs!B89",
+      "formula": "=(B84+B85)/(1-B88)-(B84+B85)"
+    },
+    {
+      "cell": "Source 2023 costs!B89",
+      "formula": "=(B84+B85)/(1-B88)-(B84+B85)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
