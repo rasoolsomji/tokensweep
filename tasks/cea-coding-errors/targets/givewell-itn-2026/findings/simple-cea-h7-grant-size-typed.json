@@ -1,0 +1,53 @@
+{
+  "id": "simple-cea-h7-grant-size-typed",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "simple-cea-r0002-r0041",
+  "category": "hardcoded-value",
+  "cells": [
+    "Simple CEA!H7"
+  ],
+  "claim": "The shared grant size in Simple CEA!H7 is typed in as $1,000,000 instead of being read from Inputs!H8, so if the grant size is changed on the Inputs tab, Simple CEA keeps reporting people reached and deaths averted for the old amount.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!H7",
+      "value": 1000000
+    },
+    {
+      "cell": "Simple CEA!G7",
+      "value": "input"
+    },
+    {
+      "cell": "Simple CEA!I7",
+      "formula": "=Inputs!I8"
+    },
+    {
+      "cell": "Simple CEA!I11",
+      "formula": "=IF(I7=\"-\",$H7/I10,I7/I10)"
+    },
+    {
+      "cell": "Inputs!H8",
+      "value": 1000000
+    },
+    {
+      "cell": "LeverageFunging!H8",
+      "formula": "=Inputs!H8"
+    }
+  ],
+  "expected": "=Inputs!H8, like the rest of row 7.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!H7",
+      "formula": "=Inputs!H8"
+    }
+  ],
+  "explanation": "Row 7 is tagged 'input', which the Key tab defines as a value pulled from the Inputs sheet. Every location column in the row reads Inputs row 8, and they all hold a dash, so rows 11, 20 and 22 use H7 for every location. H7 is the one cell in the row that is typed.\n\nGiveWell's December 2024 public version of this model has =Inputs!H8 in this cell, so the link was lost later. (The retired model before that had typed amounts in every column.) No note explains the typed number.\n\nThe finding main-cea-h8-disconnected-grant-size reports the same slip in Main CEA!H8. This is a second cell that needs its own fix: if only Main CEA!H8 is relinked, the two tabs will disagree as soon as the grant size changes.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today, because both cells hold $1,000,000. With Inputs!H8 set to 2,000,000 and Main CEA!H8 linked to it, recalc.py gives 442.7 under-5 deaths averted for Chad in Main CEA!I110 but still 221.4 in Simple CEA!I17. With H7 linked too, both give 442.7, and people reached (I11) goes 58,797 -> 117,594. Cost-effectiveness (I40) and cost per life saved (I41) do not depend on the grant size and stay at 14.53 and $3,742."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
