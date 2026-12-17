@@ -1,0 +1,49 @@
+{
+  "finding": "main-cea-i106-raw-use-as-effective-coverage",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I followed H84 back through H79 to Coverage H18. The treatment term in H17 already discounts for remaining protection via H13, so the inferred effect assumes full protection. K105 comes directly from a sleeping-under-nets input. The three resistance terms in K106 address a separate effect, and I found no counterpart to K58, which discounts use in both routine and other-channel coverage. The older model normalized by trial use in H63, consistent with its raw baseline use. This supports a missed conversion in the revised model. The precise protection of nets already in use is uncertain, so the three-year mean is a proxy.",
+  "impact_check": "Applying the proposed factor across I:AC gave K106 of 0.252868847 instead of 0.4124565261 and K107 of 0.007267515024 instead of 0.009241506578. K239 fell from 16.31792191 to 12.96453225 and K260 rose from 3881.70467 to 4885.741533. AA239 fell only 2.22%. These effects depend on using the row 58 age mix.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E84",
+      "value": "Expected reduction in malaria mortality for people under age 5 with full effective ITN coverage"
+    },
+    {
+      "cell": "Main CEA!H79",
+      "formula": "=H77/H78"
+    },
+    {
+      "cell": "Main CEA!H78",
+      "formula": "=Coverage!H18"
+    },
+    {
+      "cell": "Main CEA!E105",
+      "value": "Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets"
+    },
+    {
+      "cell": "Main CEA!K106",
+      "formula": "=$H84*(1+AVERAGE(K87,K91,K95))*K105"
+    },
+    {
+      "cell": "Coverage!H17",
+      "formula": "=H9*H12*H13"
+    },
+    {
+      "cell": "Coverage!E58",
+      "value": "Average proportion of the full protection provided by newly distributed ITNs remaining over the 3-year period following a distribution"
+    },
+    {
+      "cell": "Coverage!K58",
+      "value": 0.61308
+    },
+    {
+      "cell": "Coverage!K68",
+      "formula": "=iferror(K65*K58*(1+$H66)*(1+K67),$K$65*K58*(1+$H66)*(1+K67))"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
