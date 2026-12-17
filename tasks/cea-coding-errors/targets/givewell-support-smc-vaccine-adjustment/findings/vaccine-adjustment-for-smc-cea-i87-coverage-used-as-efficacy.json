@@ -1,0 +1,53 @@
+{
+  "id": "vaccine-adjustment-for-smc-cea-i87-coverage-used-as-efficacy",
+  "snapshot": "fd83a9c96901",
+  "unit": "vaccine-adjustment-for-smc-cea-r0051-r0089",
+  "category": "wrong-reference",
+  "cells": [
+    "Vaccine adjustment for SMC CEA!I87:AB88"
+  ],
+  "claim": "In the 2030 block, the lines for ages 43-54 and 55-60 months multiply by vaccination coverage a second time (rows 8 and 9) where they should multiply by vaccine efficacy (rows 38 and 39).",
+  "evidence": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I87",
+      "formula": "=I8*I$30*I8"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I88",
+      "formula": "=I7*I$31*I9"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I79",
+      "formula": "=I7*I$30*I38"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I71",
+      "formula": "=I6*I$30*I38"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I39",
+      "value": 0
+    }
+  ],
+  "expected": "Row 87: coverage in 2027, times deaths at 43-54 months, times efficacy in months 37-48 (row 38). Row 88: coverage in 2026, times deaths at 55-60 months, times efficacy in months 49-60 (row 39, which is zero).",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I87:AB87",
+      "formula": "=I8*I$30*I38"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I88:AB88",
+      "formula": "=I7*I$31*I39"
+    }
+  ],
+  "explanation": "Every other line in rows 44 to 86 that has a formula multiplies coverage, deaths in the age group, and an efficacy from rows 35 to 39. The 43-54 month line uses efficacy row 38 in 2028 and 2029 (rows 71 and 79). In 2030, row 87 multiplies coverage by itself, and row 88 multiplies 2026 coverage by 2028 coverage. Neither has an efficacy term. Row 88 should be zero, because the note on row 39 says there is no protection after four years, yet it shows deaths averted. I found no note that explains the difference.",
+  "impact": {
+    "size": "latent",
+    "basis": "With both rows corrected: I87 20.739 -> 4.953, I88 6.774 -> 0, and the 2030 total I89 201.03 -> 178.47 (-11.2%); J89 69.90 -> 68.34; AB89 147.50 -> 136.08. The output row 127 does not change, because row 97 adds up only 2025 to 2027. So no number in the SMC model changes today. The wrong 2030 total would be used if the grant period were extended to 2030."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
