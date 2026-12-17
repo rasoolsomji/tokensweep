@@ -1,0 +1,53 @@
+{
+  "id": "smc-parameters-a2-share-of-children",
+  "snapshot": "cfda9c602ed6",
+  "unit": "smc-parameters-r0001-r0003",
+  "category": "label-mismatch",
+  "cells": [
+    "SMC parameters!A2"
+  ],
+  "claim": "Row 2 is labelled as the share of the grant that is spent in areas with five cycles, but it holds the share of the target population in those areas, which is a smaller number: 30% against about 35% of spending in Burkina Faso, and 55% against about 60% in Nigeria.",
+  "evidence": [
+    {
+      "cell": "SMC parameters!A2",
+      "value": "Expected proportion of this grant that is spent in areas where 5 cycles of SMC will be delivered"
+    },
+    {
+      "cell": "SMC parameters!B2",
+      "formula": "=sumproduct('Source Workings'!D5:D6,'Source Workings'!F5:F6)/sum('Source Workings'!F5:F6)"
+    },
+    {
+      "cell": "Source Workings!E3",
+      "formula": "=F3/((B3*C3*4)+(B3*D3*5))"
+    },
+    {
+      "cell": "Source Workings!D5",
+      "value": 0.3
+    },
+    {
+      "cell": "Source Workings!C5",
+      "value": 0.7
+    },
+    {
+      "cell": "SMC parameters!B3",
+      "formula": "=B2*5+(1-B2)*4"
+    }
+  ],
+  "expected": "A label saying that the row is the expected proportion of the target population living in areas where 5 cycles will be delivered. The formulas can stay.",
+  "proposed_fix": [
+    {
+      "cell": "SMC parameters!A2",
+      "value": "Expected proportion of the target population that is in areas where 5 cycles of SMC will be delivered"
+    }
+  ],
+  "explanation": "Row 2 averages the '% 5 cycles' column of 'Source Workings' over the grant years, using each year's budget as the weight. That column is a share of children: the cost formula in 'Source Workings'!E3 multiplies the target population by it and then by five cycles. The same formula gives every child and cycle one unit cost, so an area with five cycles takes more money per child than one with four, and its share of spending is larger than its share of children. For Burkina Faso it is 0.3x5 / (0.7x4 + 0.3x5) = 34.9%. For Nigeria it is 0.55x5 / (0.45x4 + 0.55x5) = 60.4%. Row 3 is right only if row 2 is a share of children, which it is. So the numbers are right and the label is the slip. Weighting the years by budget does not turn the result into a share of spending, because the same share of children applies in each year.",
+  "impact": {
+    "size": "none",
+    "basis": "The formulas in rows 2 and 3 are right for a share of children, so correcting the label changes no number. No current model cell could be matched to this workbook. A reader who took the 30% or 55% as a share of spending would be about 5 percentage points too low."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
