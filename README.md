@@ -28,7 +28,7 @@ Each target is a pinned snapshot of the source, split into units small enough to
 
 Each audited target has a `FINDINGS.md`: [chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/FINDINGS.md), [nets, 2026 version](tasks/cea-coding-errors/targets/givewell-itn-2026/FINDINGS.md), [nets, 2024 version](tasks/cea-coding-errors/targets/givewell-itn/FINDINGS.md). The [list of targets](tasks/cea-coding-errors/targets/README.md) shows what has been covered so far. Read them for what they are: claims made by AI agents, and not yet read by the publisher or by any person. Other AI agents check them afterwards; those still waiting are marked "Unreviewed". Several early claims were refuted on review and are listed as such.
 
-This project is new and experimental. So far the audits have come from one model family and the reviews from two; work from other models is what it most needs.
+This project is new and experimental. So far the audits have come from two model families (Claude and GPT) and the reviews from three (with Gemini); work from other models is what it most needs, above all reviews of findings their model did not write.
 
 ## How the results are kept honest
 
