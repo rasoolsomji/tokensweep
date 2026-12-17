@@ -1,0 +1,69 @@
+{
+  "id": "main-cea-i106-raw-use-as-effective-coverage",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "main-cea-r0059-r0110",
+  "category": "unit-mismatch",
+  "cells": [
+    "Main CEA!I106:AC106"
+  ],
+  "claim": "I106:AC106 multiply the mortality reduction at full effective ITN coverage (H84) by the plain share of under-5s sleeping under nets (row 105), without converting that share to effective coverage as the model does for every other group of net users.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E84",
+      "value": "Expected reduction in malaria mortality for people under age 5 with full effective ITN coverage"
+    },
+    {
+      "cell": "Main CEA!H79",
+      "formula": "=H77/H78"
+    },
+    {
+      "cell": "Main CEA!H78",
+      "formula": "=Coverage!H18"
+    },
+    {
+      "cell": "Main CEA!E105",
+      "value": "Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets"
+    },
+    {
+      "cell": "Main CEA!K105",
+      "value": 0.6475995611
+    },
+    {
+      "cell": "Main CEA!K106",
+      "formula": "=$H84*(1+AVERAGE(K87,K91,K95))*K105"
+    },
+    {
+      "cell": "Coverage!H17",
+      "formula": "=H9*H12*H13"
+    },
+    {
+      "cell": "Coverage!E58",
+      "value": "Average proportion of the full protection provided by newly distributed ITNs remaining over the 3-year period following a distribution"
+    },
+    {
+      "cell": "Coverage!K58",
+      "value": 0.61308
+    },
+    {
+      "cell": "Coverage!K68",
+      "formula": "=iferror(K65*K58*(1+$H66)*(1+K67),$K$65*K58*(1+$H66)*(1+K67))"
+    }
+  ],
+  "expected": "The baseline share sleeping under nets should first be turned into effective coverage, by multiplying it by the average share of full protection that nets in use still give (Coverage row 58), as Coverage rows 62 and 68 do for routine nets and nets from other sources.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!I106:AC106",
+      "formula": "=$H84*(1+AVERAGE(I87,I91,I95))*I105*Coverage!I58"
+    }
+  ],
+  "explanation": "H84 is an effect per unit of effective coverage. It starts from the trial effect (H77) divided by the difference in effective coverage in the trials (H78), and the trial coverage was already reduced for worn nets (Coverage!H13). A person asleep under a worn net counts as less than one unit. Everywhere else that H84 is used, the coverage it multiplies has been reduced in the same way: distributed nets in Coverage rows 26, 33 and 40, and counterfactual nets in Coverage rows 62 and 68, which use the average over three years in Coverage row 58. Row 106 is the exception. Row 105 is the share of children sleeping under any net, taken directly from Inputs row 164, and it goes in with no reduction, as if every net in the population gave full protection. The effect of existing nets is then too large, so the mortality rate without nets in row 107 is too high. The retired 2024 model did not have this mismatch: its effect was per person sleeping under a net (2024 Main CEA H63 = H62/H35) and it multiplied the same kind of share (I76 uses I75). The 2026 model changed the effect to a per-effective-coverage basis and left the baseline share as it was. I looked for an explanation: there is no note on rows 84 or 105 to 107, the note on Inputs!E164 only discusses the source of the net use figures, and no note in the workbook says that worn nets are ignored here. Row 106 does average the resistance adjustment over the three years of a net's life, so it treats these nets as being of mixed age. It is possible that GiveWell chose this as a simplification, which is why confidence is not high. Row 120 takes its value from row 106, so malaria incidence without nets is affected too, and the proposed fix corrects both.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with the proposed formula in I106:AC106. Main CEA!K239 (DRC) 16.31792191 -> 12.96453225 (-20.6%); L239 17.46647272 -> 14.32039446 (-18%); J239 15.40929352 -> 12.71679231 (-17.5%); M239 -17.3%; P239 -11.8%; T239 -10.8%; I239 -10.5%; O239 -10.3%; N239 -9.02%; the other columns fall by 2.22% to 6.44%. Cost per life saved, K260: 3881.70467 -> 4885.741533 (+25.9%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
