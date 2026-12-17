@@ -1,0 +1,29 @@
+{
+  "finding": "inputs-p92-standard-share-typed-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Verified Inputs rows 89-92 and Insecticide resistance rows 61-69. In columns I (Chad) and K:O (DRC, Ituri, Kasai Oriental, GF states, PMI states), Inputs row 92 ('Expected proportion of standard ITNs purchased for distributions') computes the residual share =1-SUM(<col>89:<col>91) so the four net-type shares always sum to 100%. In column J (Côte d'Ivoire) and columns P:AC (Zambia and all 13 single Nigerian states), row 92 instead holds a typed 0. Because J90=1, P89=1, and Q90:AC90=1 today, the residual is currently 0; however, Insecticide resistance!I67:AC69 takes SUMPRODUCT over the four net-type shares without normalizing by their sum, so if any share in J89:J91 or P89:AC91 is reduced below 100% (note C88 describes this section as best guesses from conversations with AMF), the missing fraction receives 0% resistance loss rather than the standard-net resistance penalty.",
+  "impact_check": "recalc.py confirms latent impact: setting Inputs!J92==1-SUM(J89:J91) and Inputs!P92:AC92==1-SUM(P89:P91) leaves all Main CEA!I239:AC239 unchanged today. If Zambia's PBO share (Inputs!P89) is lowered from 1 to 0.7 without the fix, Inputs!P92 remains 0 and Main CEA!P239 rises from 8.24394875 to 8.459326721 (+2.61%; P260: 9623.960642 -> 9378.930607, -2.55%), whereas with the formula P92 becomes 0.3 and Main CEA!P239 falls to 7.875478727 (-4.47%; P260: 9623.960642 -> 10074.23689, +4.68%).",
+  "evidence": [
+    {
+      "cell": "Inputs!I92",
+      "formula": "=1-SUM(I89:I91)"
+    },
+    {
+      "cell": "Inputs!J92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!P92",
+      "value": 0
+    },
+    {
+      "cell": "Insecticide resistance!P67",
+      "formula": "=SUMPRODUCT({P28,P42,$H49,P54},{P$61,P$62,P$63,P$64})"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

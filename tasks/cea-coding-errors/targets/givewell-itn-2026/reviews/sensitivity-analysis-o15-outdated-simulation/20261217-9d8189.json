@@ -1,0 +1,37 @@
+{
+  "finding": "sensitivity-analysis-o15-outdated-simulation",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently tested the 75th-to-25th percentile ratio in Sensitivity analysis row 15 against the older-age mortality adjustment inputs in row 33 across all six simulated geographies, and traced the underlying formulas in Simple CEA and Confidence intervals. In Simple CEA!I40:AC40, cost-effectiveness scales linearly with 1/I29 = (1 + I25)*(1 + I26), where row 25 is the older-age mortality adjustment, and Confidence intervals sets the 25th and 75th percentiles symmetrically at 0.5x and 1.5x the best guess. In Chad, Côte d'Ivoire, DRC, Nigeria PMI states, and Zambia, the imported simulation ratio (75th / 25th in row 15) equals (1 + row33_75th)/(1 + row33_25th) to six decimal places (1.301700, 1.374318, 1.201947, 1.327527, and 1.333040 respectively). Only Nigeria Global Fund states disagrees: Q15/O15 = 31.62145125 / 24.40281397 = 1.2958116752, whereas current inputs (O33 = 0.1967858462, Q33 = 0.5903575385 from Simple CEA!N25 = 0.3935716923) imply 1.32885721. When Inputs!N151:N153 use the standard 50%/25%/25% older-age mortality weights instead of the current 100%/0%/0%, recalc.py gives Simple CEA!N25 = 0.3471584341, for which (1 + 1.5*0.3471584341)/(1 + 0.5*0.3471584341) = 1.2958116751—matching Q15/O15 to ten significant digits and proving the external Monte Carlo sheet (1NvQPaO5MyLZfSpwT-WqEIa2gRa_AaCidEV4SW6Xe_k8) was not rerun for GF states after Inputs!N151:N153 changed. Minor note on impact classification: because Main CEA!I239:AC239 does not read Sensitivity analysis, headline model outputs change by 0% (impact on headline outputs is none, while the displayed sensitivity cells for GF states are ~2.5%-3% stale and require rerunning the non-public simulation).",
+  "impact_check": "recalc.py setting Inputs!N151=0.5, Inputs!N152=0.25, Inputs!N153=0.25 reproduces Simple CEA!N25: 0.3935716923 -> 0.3471584341 (-11.8%) and Main CEA!N239: 23.88780109 -> 23.36389723 (-2.19%), matching the ratio 1.295811675 stored in Sensitivity analysis!Q15/O15. Updating the external Monte Carlo run would alter Sensitivity analysis!O10:O19, Q10:Q19, O24, and Q24 without changing Main CEA!I239:AC239.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!O15",
+      "value": 24.40281397
+    },
+    {
+      "cell": "Sensitivity analysis!Q15",
+      "value": 31.62145125
+    },
+    {
+      "cell": "Sensitivity analysis!O33",
+      "value": 0.1967858462
+    },
+    {
+      "cell": "Sensitivity analysis!Q33",
+      "value": 0.5903575385
+    },
+    {
+      "cell": "Inputs!N151",
+      "value": 1
+    },
+    {
+      "cell": "Simple CEA!N25",
+      "value": 0.3935716923
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
