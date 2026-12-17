@@ -1,0 +1,57 @@
+{
+  "id": "target-population-d52-count-range-shifted",
+  "snapshot": "b417d6dc0e36",
+  "unit": "source-target-population-2026-2-r0001-r0054",
+  "category": "range-error",
+  "cells": [
+    "Source Target population 2026_2!D52"
+  ],
+  "claim": "The count of health districts implementing 3 cycles (D52) counts rows 2 to 44, one row too high: it takes in the header and leaves out the last district, Ndam (row 45). Every other count and sum in this block covers rows 3 to 45.",
+  "evidence": [
+    {
+      "cell": "Source Target population 2026_2!D52",
+      "formula": "=COUNTIF(D2:D44,\"3\")"
+    },
+    {
+      "cell": "Source Target population 2026_2!D53",
+      "formula": "=COUNTIF(D3:D45,\"4\")"
+    },
+    {
+      "cell": "Source Target population 2026_2!D54",
+      "formula": "=COUNTIF(D3:D45,\"5\")"
+    },
+    {
+      "cell": "Source Target population 2026_2!E52",
+      "formula": "=SUMIF($D$3:$D$45,\"3\",E3:E45)"
+    },
+    {
+      "cell": "Source Target population 2026_2!B45",
+      "value": "Ndam"
+    },
+    {
+      "cell": "Source Target population 2026_2!D45",
+      "value": 5
+    },
+    {
+      "cell": "Source Target population 2026_2!D2",
+      "value": "Number of cycles"
+    }
+  ],
+  "expected": "A count over all 43 districts, rows 3 to 45, like the two counts below it.",
+  "proposed_fix": [
+    {
+      "cell": "Source Target population 2026_2!D52",
+      "formula": "=COUNTIF(D3:D45,\"3\")"
+    }
+  ],
+  "explanation": "Rows 52 to 54 count the districts that run 3, 4 and 5 cycles and add up their target populations. The district list runs from row 3 (Chaddra) to row 45 (Ndam). D53 and D54 count D3:D45, and the population sums beside them, E52:F54, use $D$3:$D$45. Only D52 reads D2:D44. Its range is not anchored with $, so this looks like a formula filled or moved up by one row. The header cell D2 is text and is never counted, so the only effect is that Ndam is missed. Today Ndam runs 5 cycles, so the answer of 2 (Michemiré and Salal) is right. I looked for a reason to leave Ndam out and found none: the sums in the same row include it, and there are no notes on this tab.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: with the range corrected, D52 stays at 2 and Chad analysis!H5, G24 and G28 are unchanged. If Ndam moved to 3 cycles (recalc.py --set D45=3), E52 and F52 would rise to 28,706 and 29,739 and D54 would fall to 30, but D52 would stay at 2. With the correction it becomes 3. No cell and no model reads D52, so only this summary block would be wrong."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
