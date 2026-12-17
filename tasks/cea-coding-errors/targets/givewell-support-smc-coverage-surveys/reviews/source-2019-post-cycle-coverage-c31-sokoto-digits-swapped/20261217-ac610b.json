@@ -1,0 +1,37 @@
+{
+  "finding": "source-2019-post-cycle-coverage-c31-sokoto-digits-swapped",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked all five Nigerian states' end-of-round ('EoR: at least 1 dose') rows on Source 2019 post-cycle coverage (rows 21, 26, 31, 36, 41) against the Nigeria total in row 43 and against Table 18 from the same 2019 end-of-round survey on Source 2019 SMC cycles received (rows 27-60). In column B ('Number of children surveyed'), the five states sum to 1633 + 1690 + 859 + 797 + 835 = 5814, matching Nigeria's total in B43 (5814) exactly. In column C ('Number of children covered'), 1463 + 1576 + 669 + 723 + 719 = 5150, falling short of C43 (5177) by exactly 27. On Source 2019 SMC cycles received, Sokoto's 2019 end-of-round breakdown (rows 40-44) reports 856 surveyed, 160 with 0 cycles, and 202 + 145 + 148 + 201 = 696 children receiving 1 to 4 cycles (856 - 160 = 696, matching the missing 27 = 696 - 669), while the other states match between the two tables to within 1 child (Jigawa 1463 vs 1463, Katsina 1576 vs 1577, Yobe 723 vs 723). C31 (669) is clearly a transposition of the last two digits of 696.",
+  "impact_check": "trace.py confirms zero cells read Source 2019 post-cycle coverage!C31 (downstream sheets read the weighted percentage in D31), and no current model copies a figure from this workbook, so correcting C31 from 669 to 696 changes no other cell (latent impact).",
+  "evidence": [
+    {
+      "cell": "Source 2019 post-cycle coverage!B31",
+      "value": 859
+    },
+    {
+      "cell": "Source 2019 post-cycle coverage!C31",
+      "value": 669
+    },
+    {
+      "cell": "Source 2019 post-cycle coverage!B43",
+      "value": 5814
+    },
+    {
+      "cell": "Source 2019 post-cycle coverage!C43",
+      "value": 5177
+    },
+    {
+      "cell": "Source 2019 SMC cycles received!B40",
+      "value": 856
+    },
+    {
+      "cell": "Source 2019 SMC cycles received!C40",
+      "value": 160
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
