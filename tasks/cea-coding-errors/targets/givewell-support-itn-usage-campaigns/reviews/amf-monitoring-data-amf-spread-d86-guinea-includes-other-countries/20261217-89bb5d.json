@@ -1,0 +1,56 @@
+{
+  "finding": "amf-monitoring-data-amf-spread-d86-guinea-includes-other-countries",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified rows 64-102 of 'AMF monitoring data (AMF spread' and traced all downstream references with trace.py. Each country section ends with a TOTAL row summing only that country's PDMs (e.g. PNG TOTAL in D70 =SUM(D64:D69), Togo TOTAL in D76 =SUM(D72:D75), Zambia TOTAL in D81 =SUM(D78:D80), Uganda TOTAL in D96 =SUM(D88:D95)). For Guinea TOTAL (row 86), the AMF-purchased-nets totals in H86:I86 (=SUM(H83:H85), =SUM(I83:I85)) and GiveWell's added averages in N86:Q86 (=AVERAGE(N83:N85)) rightly cover only the three Guinea 2019 survey rows (83:85). By contrast, D86 (=SUM(D68:D85)) and E86 (=SUM(E68:E85)) start 15 rows too high at PNG 2018 (row 68), sweeping in PNG rows 68-69, PNG TOTAL (row 70), Togo rows 72-75, Togo TOTAL (row 76), Zambia rows 78-80, and Zambia TOTAL (row 81) alongside Guinea rows 83-85. This corrupts Guinea's all-nets people-per-net ratio F86 (=E86/D86 = 1.9507 vs 2.1128), Guinea's all-vs-AMF delta L86 (=F86-J86 = -0.1635 vs -0.0015), and the Overall all-nets ratio F98 (=(E23+E39+E62+E70+E76+E81+E86+E96)/(D23+D39+D62+D70+D76+D81+D86+D96)) and L98, which consequently count PNG rows 68-69, Togo, and Zambia three times each.",
+  "impact_check": "trace.py and recalc.py confirm latent impact: 'AMF PDMs'!C12:J12 average the survey-level AMF-only ratios in column J directly (e.g. 'AMF PDMs'!F12 =AVERAGE('AMF monitoring data (AMF spread'!J83:J85)) and do not read row 86 or row 98. Setting 'AMF monitoring data (AMF spread'!D86:E86 to =SUM(D83:D85) changes D86 614788 -> 156131 (-74.6%), E86 1199285 -> 329868 (-72.5%), F86 1.950729357 -> 2.112764281 (+8.31%), L86 -0.1634988911 -> -0.001463966928, F98 1.957488617 -> 1.967876916 (+0.531%), and L98 -0.01513862437 -> -0.004750325409, while leaving 'AMF PDMs'!C12:J14 and 'Aggregated estimates'!D36:L36 unchanged.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (AMF spread!B68",
+      "value": "PNG 2018"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!B70",
+      "value": "PNG TOTAL"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!B76",
+      "value": "Togo TOTAL"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!B81",
+      "value": "Zambia TOTAL"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!B83",
+      "value": "Guinea 2019"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!B86",
+      "value": "Guinea TOTAL"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!D86",
+      "formula": "=SUM(D68:D85)",
+      "value": 614788
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!E86",
+      "formula": "=SUM(E68:E85)",
+      "value": 1199285
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!H86",
+      "formula": "=SUM(H83:H85)",
+      "value": 153631
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!F98",
+      "formula": "=(E23+E39+E62+E70+E76+E81+E86+E96) / (D23+D39+D62+D70+D76+D81+D86+D96)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

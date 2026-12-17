@@ -1,0 +1,51 @@
+{
+  "finding": "mics-data-e16-household-size-conflict",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked 'MICS data' rows 1-18 and 'DHSMIS data' rows 133-135. 'MICS data'!E16 (Zimbabwe, '2019 MICS6') holds the entered value 4 (formatted 0.0), which feeds directly into N16 (=E16*(G16/100) = 0.492) and P16 (=N16/O16 = 0.9628180039), whereas E16's own cell note explicitly quotes '\"Average household size: 8.0\" MICS Zimbabwe, p. iii. https://mics.unicef.org/sites/mics/files/Zimbabwe%202019%20MICS%20Survey%20Findings%20Report-31012020_English.pdf'. In every other MICS6 row with a page-header quote (E4:E15), the typed value in column E matches the quoted number verbatim, including Gambia in E8 (entered 8, note '\"Average household size: 8.0\" MICS Gambia, p. iv...'). Meanwhile, Zimbabwe's three DHS surveys in 'DHSMIS data'!E133:E135 (2015 DHS, 2010-11 DHS, 2005-06 DHS) report mean household sizes of 4.1, 4.1, and 4.5, suggesting E16 = 4 (4.0) is plausibly right and the '8.0' quote in E16's note may have been left over from Gambia's note template; however, because the cited Zimbabwe MICS PDF is not in sources/, neither the workbook nor local sources can settle which side is wrong, so filing under transcription-error with unknown impact and reporting both readings follows TASK.md.",
+  "impact_check": "Two-step recalc.py verification. If E16 = 4 is right and only the note on E16 is stale, no number changes (impact none). Under the alternative reading where E16 should be 8, Step 1 in givewell-support-itn-usage-campaigns moves 'MICS data'!N16 from 0.492 to 0.984, 'MICS data'!P16 from 0.9628180039 to 1.925636008 (+100%), 'MICS data'!P17 / 'GW summary of DHSMISMICS data'!Q4 / 'Aggregated estimates'!D23 from 1.573244122 to 1.642016836 (+4.37%), and 'Aggregated estimates'!E36, F36, H36, L36 from 1.737970375, 1.849218375, 1.712895366, 1.765831032 to 1.745066271, 1.861723569, 1.738368482, 1.792091375. Step 2 in targets/givewell-itn-2026 (Inputs!I25=1.7451, K25=1.8617, M25=1.8617, N25:O25=1.7384, P25=1.79, Q25:AC25=1.7384) raises Main CEA!I239:AC239 by up to +1.47% (Main CEA!Q239: 19.48647881 -> 19.77309187; Main CEA!T239: 18.03925933 -> 18.30431484) and lowers Main CEA!Q260 from 2992.520124 to 2949.143228 (-1.45%).",
+  "evidence": [
+    {
+      "cell": "MICS data!A16",
+      "value": "Zimbabwe"
+    },
+    {
+      "cell": "MICS data!C16",
+      "value": "2019 MICS6"
+    },
+    {
+      "cell": "MICS data!E16",
+      "value": 4
+    },
+    {
+      "cell": "MICS data!N16",
+      "formula": "=E16*(G16/100)",
+      "value": 0.492
+    },
+    {
+      "cell": "MICS data!P16",
+      "formula": "=N16/O16",
+      "value": 0.9628180039
+    },
+    {
+      "cell": "MICS data!E8",
+      "value": 8
+    },
+    {
+      "cell": "DHSMIS data!E133",
+      "value": 4.1
+    },
+    {
+      "cell": "DHSMIS data!E134",
+      "value": 4.1
+    },
+    {
+      "cell": "DHSMIS data!E135",
+      "value": 4.5
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
