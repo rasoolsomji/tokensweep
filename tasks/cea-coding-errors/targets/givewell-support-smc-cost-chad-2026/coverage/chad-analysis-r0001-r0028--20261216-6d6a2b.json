@@ -1,0 +1,31 @@
+{
+  "unit": "chad-analysis-r0001-r0028",
+  "snapshot": "b417d6dc0e36",
+  "completed": true,
+  "checked": "Read all 28 rows and traced every formula reference by reference. Row 5 reads the Malaria Consortium total with fee for 2026, 2027 and both years (columns B, D and F of the summary, skipping its percentage columns); rows 6 and 7 read columns B, C and D of the summary's lower block, where those columns hold 2026, 2027 and the total. Rows 9 and 17: column F is the 2026 expansion districts, column G adds the 2027 expansion and currently supported districts, column H adds all three, which matches what each year's budget covers (the 2026 budget notes say it is on top of the approved grant for 12 districts; the 2027 notes speak of 43 districts). Recomputed the two stored weighted averages in row 28 by hand: 4.666 (G) and 4.795 (H), as stored. The shares in rows 25 to 27 add to 1. Checked that the three output cells (H5, G24, G28) are the ones the notes on givewell-smc Inputs!J8, J16 and J17 describe. Compared the tab with the Chad 2025, Cote d'Ivoire, Mozambique, South Sudan and Uganda analysis tabs. E18 and E19 hold the same typed adjustments as the Chad 2025 tab (0.939 rounds the linked 0.938700566).",
+  "not_checked": "The summary tab's own formulas were read but not audited; another agent has done that unit. The 15% self-report discount is a judgement with no source.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Chad analysis!D1, I5:I7",
+      "suspicion": "The title says 2025-2026 and three notes point to a 'Summary 2025-26' sheet, but the columns are 2026 and 2027.",
+      "why_dismissed": "A real slip that I found independently. It is already filed as chad-analysis-d1-stale-budget-years and already has a review from my model, so I add nothing."
+    },
+    {
+      "cells": "Chad analysis!B24, F24:H24",
+      "suspicion": "The label divides by total person-months of coverage but the formula divides by the adjusted row 20.",
+      "why_dismissed": "Same label and formula in every sister workbook; row 20 is the adjusted total of the same name."
+    },
+    {
+      "cells": "Chad analysis!H9:H13",
+      "suspicion": "The total column adds 2026 and 2027 children, so expansion districts count twice.",
+      "why_dismissed": "The costs also cover both years, so the result is a cost per child per year."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "About the model, not this workbook: givewell-smc Inputs!J11:J13 still hold the cost split of the older Chad 2025-26 workbook while J8, J16 and J17 use this one, whose 2027 split (G25:G27) is 0.895946832 / 0 / 0.104053168. A coverage record in givewell-smc already weighs this. Using the split from here moves Inputs!J4 from 16.35764776 to 16.45992953 (+0.63%).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
