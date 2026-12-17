@@ -1,0 +1,74 @@
+{
+  "id": "calculations-d12-old-under-five-adjustment",
+  "snapshot": "d20f84e98d06",
+  "unit": "calculations-r0001-r0058",
+  "category": "stale-value",
+  "cells": [
+    "Calculations!D12",
+    "Calculations!D26",
+    "Calculations!D41"
+  ],
+  "claim": "The adjustment for higher net use among children under 5 is typed as 0.11983 in D12, D26 and D41, but the workbook cited in the note on D12 gives 0.12381, and the 2026 nets model uses 0.12381 for the same quantity.",
+  "evidence": [
+    {
+      "cell": "Calculations!C12",
+      "value": "Adjustment for higher use among people under age 5"
+    },
+    {
+      "cell": "Calculations!D12",
+      "value": 0.11983
+    },
+    {
+      "cell": "Calculations!D26",
+      "value": 0.11983
+    },
+    {
+      "cell": "Calculations!D41",
+      "value": 0.11983
+    },
+    {
+      "cell": "Calculations!E13",
+      "formula": "=E11*(1+$D12)"
+    },
+    {
+      "source": "1-wDxFjmnX",
+      "cell": "Aggregated estimates!B54",
+      "value": "Final adjustment for higher ITN use among children under age 5"
+    },
+    {
+      "source": "1-wDxFjmnX",
+      "cell": "Aggregated estimates!D54",
+      "value": 0.1238130829
+    },
+    {
+      "source": "1-wDxFjmnX",
+      "cell": "Aggregated estimates!H54",
+      "value": 0.1238130829
+    }
+  ],
+  "expected": "All three cells should hold the current value of the cited cell, 0.12381.",
+  "proposed_fix": [
+    {
+      "cell": "Calculations!D12",
+      "value": 0.12381
+    },
+    {
+      "cell": "Calculations!D26",
+      "value": 0.12381
+    },
+    {
+      "cell": "Calculations!D41",
+      "value": 0.12381
+    }
+  ],
+  "explanation": "The note on D12 links to the Aggregated estimates tab of GiveWell's net usage workbook. That tab has one final figure for this adjustment, in row 54, and it is the same for every country, Nigeria included: 0.1238130829. whence.py finds no cell in that workbook equal to 0.11983, and I found none among the 0.10 to 0.14 values on the tab. The gap is 3.3% of the adjustment, too large for rounding. The nets model takes the same adjustment from the same analysis and holds 0.12381 for all 13 single Nigerian states (Inputs!Q26:AC26), so the two parts of one estimate use different versions of it. The likely cause is that the usage workbook was revised after the figure was copied here. No note here says that an older figure was kept on purpose.",
+  "impact": {
+    "size": "small",
+    "basis": "Setting the three cells to 0.1238130829 with recalc.py raises every state in Calculations!F54:AP54 by 0.356%, for example K54 (Bayelsa) from 0.06977302384 to 0.07002119699. Putting the new row 54 values into the nets model's Inputs row 114 for the nine states copied from this row lowers Main CEA row 239 by 0.01% to 0.03%. The largest change is Bayelsa, S239 from 14.57148898 to 14.56697174 (-0.031%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

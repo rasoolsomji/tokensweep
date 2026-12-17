@@ -1,0 +1,43 @@
+{
+  "unit": "calculations-r0001-r0058",
+  "snapshot": "d20f84e98d06",
+  "completed": true,
+  "checked": "Read every row. Recomputed all 731 formulas with a separate script that read the pasted DHS Data table directly: all agree with the stored results. Confirmed that the table has one row for each of the 37 states and the national total in each survey, that the lookups test both survey and state, and that the net-source shares in each row add up to about 100. Checked that routine channels means antenatal plus immunisation visits in both survey blocks, which is how the nets model defines them. Checked the chain from use, to non-campaign use, to non-campaign and non-routine use, to the under-5 figure, and that rows 13 and 14, 27 and 28, 42 and 43 each read their own block's adjustment. Checked that the weights in rows 46 to 50 add to 100% in every state, that Anambra and Ondo, the two states with Malaria Consortium data, are the only ones with weight on it, and that rows 54 and 55 pair each weight with the right estimate, with the national figures fixed to column E. Ran whence.py on the typed adjustment in D12 and compared it with the cited tab. Compared row 54 with row 114 of the 2026 nets model, state by state.",
+  "not_checked": "The Malaria Consortium figures in rows 32 to 34, which come from unpublished reports, and the pasted DHS table against the STATcompiler website.",
+  "findings": [
+    "calculations-d12-old-under-five-adjustment"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Calculations!E20:AP20",
+      "suspicion": "Nets from government health facilities are left out of routine channels. In the 2018 survey they are 59% of nets in Nasarawa and 47% in Ondo, so those states show very high use of other nets.",
+      "why_dismissed": "The same definition is used in both surveys, and the nets model describes routine channels as antenatal care and child vaccination visits. Where to put facility nets is a judgement."
+    },
+    {
+      "cells": "Calculations!F43:H43, Calculations!J43:AG43, Calculations!AI43:AP43",
+      "suspicion": "Row 55 reads empty cells in row 43, where row 42 has dashes.",
+      "why_dismissed": "The weight on them is zero in all those states."
+    },
+    {
+      "cells": "Calculations!I38, Calculations!AH38",
+      "suspicion": "The routine share is a plain average of the two surveys, although the surveys get different weights in rows 46 and 48.",
+      "why_dismissed": "It fills a gap in the Malaria Consortium data and no text says which weights were meant."
+    },
+    {
+      "cells": "Calculations!F55:AP55",
+      "suspicion": "Nothing reads this row and no model value matches it.",
+      "why_dismissed": "The note in C58 says highlighted rows are model inputs. The snapshot does not show which rows are highlighted. The formula is right."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!R114 (givewell-itn-2026)",
+      "note": "The model's value for Anambra, 0.066772, is this tab's value for Bauchi (J54, 0.06677232738). Anambra is the column next to it, I54, 0.03087378489. The other eight states copied from row 54 (Bayelsa, Edo, Ekiti, Enugu, Imo, Lagos, Ondo, Rivers) all match their own column, and Bauchi is not a column of the model. With 0.030874 in R114, Main CEA!R239 goes from 7.089429813 to 7.394262884 (+4.3%) and R260 from 8502.053225 to 8151.55081. The slip is in the model, not here, so it is not filed in this target."
+    }
+  ],
+  "feedback": "The README's table pairs Inputs!R114 with Calculations!J54 without showing that the model column is Anambra and the cell here is Bauchi. Printing the column header on both sides would make such slips stand out.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
