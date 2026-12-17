@@ -1,0 +1,37 @@
+{
+  "finding": "causeofloss-h23-divides-by-nets-left",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked CauseOfLoss rows 3-5 and 23-25 against Attrition rows 2-4 and PhysicalDecay rows 3-5. For the Benin Interceptor G2 cohort (820 nets at baseline in E23 / Attrition!E2), cumulative lost nets at 6, 12, 24, and 36 months on Attrition!F2:I2 are 122, 247, 461, and 655, leaving 698, 573, 359, and 165 nets present (verified by PhysicalDecay!J3:M3 denominators =662/698, =515/573, =299/359, =131/165, since 820 - 461 = 359). In CauseOfLoss rows 23-25 ('Of total attrition, share of nets given away after...'), all nine other ratio formulas divide given-away counts by cumulative lost counts (109/122, 201/247, 540/655 in row 23; 178/181, 278/351, 238/540, 333/756 in row 24; 216/372, 495/638 in row 25). Only CauseOfLoss!H23 (=271/359 = 0.7548746518) divides by the 359 surviving nets instead of the 461 lost nets (=271/461 = 0.5878524946).",
+  "impact_check": "No current model copies from this workbook, and CauseOfLoss!H41:H42 currently skips row 23 (filed separately as causeofloss-f41-average-skips-benin). recalc.py with CauseOfLoss!H23==271/461 changes H23 from 0.7548746518 to 0.5878524946 (-22.1%); when combined with extending H41 to H23:H39, H41 moves from 0.6025706123 to 0.5872094462 (latent impact).",
+  "evidence": [
+    {
+      "cell": "CauseOfLoss!F23",
+      "formula": "=109/122"
+    },
+    {
+      "cell": "CauseOfLoss!G23",
+      "formula": "=201/247"
+    },
+    {
+      "cell": "CauseOfLoss!H23",
+      "formula": "=271/359"
+    },
+    {
+      "cell": "CauseOfLoss!I23",
+      "formula": "=540/655"
+    },
+    {
+      "cell": "Attrition!H2",
+      "formula": "=461/E2"
+    },
+    {
+      "cell": "PhysicalDecay!L3",
+      "formula": "=299/359"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

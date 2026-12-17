@@ -1,0 +1,33 @@
+{
+  "finding": "causeofloss-f41-average-skips-benin",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Verified CauseOfLoss rows 1-42 against Attrition, PhysicalDecay, Summary, and CEA Inputs. Across all three study tabs, the three arms of the 2020-23 Benin next-generation net trial sit in the first three data rows (Attrition rows 2-4, PhysicalDecay rows 3-5, and CauseOfLoss rows 3-5 and 23-25), and every fixed-start range referencing those tables starts exactly three rows below the header: CEA Inputs!C4 filters Attrition!$F$5:$F$43, CEA Inputs!C47 filters PhysicalDecay!$F$6:$F$42, and CauseOfLoss!F41:I42 aggregates F26:F39 / I26:I39. In Google Sheets, inserting three new rows immediately above the first data row automatically shifts ranges starting on that first data row downward by three rows, leaving newly inserted top rows excluded. Meanwhile Summary uses whole-column references (Attrition!E:E, PhysicalDecay!F:F), so CEA Inputs column B combines all-country attrition and physical-decay averages that include Benin with given-away shares from CauseOfLoss!F41:I41 that omit Benin, despite note A1/A41 stating CauseOfLoss specifically prioritizes recent Dual-AI/PBO durability studies.",
+  "impact_check": "No current model copies from this workbook. Within this workbook, recalc.py extending CauseOfLoss!F41:I42 to start at row 23 (including E23:E25 in I41's denominator) moves CauseOfLoss!F41: 0.7895977098 -> 0.8223743449 (+4.15%), G41: 0.6564310752 -> 0.6783789979 (+3.34%), H41: 0.6063705844 -> 0.6025706123 (-0.627%), I41: 0.5556501321 -> 0.5924121196 (+6.62%), and CEA Inputs!B40: 0.9288499226 -> 0.930213228 (+0.147%), B41: 0.7654962588 -> 0.7663562314 (+0.112%), B42: 0.610457972 -> 0.6159811218 (+0.905%), confirming latent impact.",
+  "evidence": [
+    {
+      "cell": "CauseOfLoss!A23",
+      "value": "Benin"
+    },
+    {
+      "cell": "CauseOfLoss!A26",
+      "value": "DRC"
+    },
+    {
+      "cell": "CauseOfLoss!I41",
+      "formula": "=SUMPRODUCT(I26:I39,$E26:$E39)/(SUM(E26:E32)+SUM(E35:E39))"
+    },
+    {
+      "cell": "CauseOfLoss!F42",
+      "formula": "=MEDIAN(F26:F39)"
+    },
+    {
+      "cell": "Summary!B3",
+      "formula": "=SUM(Attrition!E:E)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
