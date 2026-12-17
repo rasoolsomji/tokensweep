@@ -1,0 +1,33 @@
+{
+  "finding": "sensitivity-analysis-o10-not-rebased",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I counted 12 raw B/C imports in each of O,Q,R,T,U,W, versus 12 D/E imports per corresponding column for Chad, Côte d'Ivoire and DRC. O9, R9 and U9 already multiply by their own baseline. Row 14 midpoints for the three affected groups are 27.9423, 16.7018 and 9.8961. The first two row 18 pairs both have even their lower endpoints above row 5. This supports a partial formula update. The proposed O formula illustrates the lower side only. The upper side needs column E and the same location's baseline.",
+  "impact_check": "Live imports cannot be recomputed. Using the stored O14/Q14 midpoint to approximate the simulation base gave O18 26.79157674 to 22.90403638 and Q18 29.12127906 to 24.89569172. Main CEA N239 stayed 23.88780109. The corresponding approximate row 18 pairs are 14.64–15.91 for PMI and 7.85–8.54 for Zambia.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!F10",
+      "formula": "=Iferror(IF( IFNA( FILTER( IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(F$3=\"\",F$2,F$2&\", \"&F$3)&\"]'!D1:D20\"), IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(F$3=\"\",F$2,F$2&\", \"&F$3)&\"]'!A1:A20\")=$E10 ), \"\" ) = \"\", \"-\", F$5 * ( 1 + IFNA( FILTER( IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(F$3=\"\",F$2,F$2&\", \"&F$3)&\"]'!D1:D20\"), IMPORTRANGE($F$8,\"'Sensitivity [\"&IF(F$3=\"\",F$2,F$2&\", \"&F$3)&\"]'!A1:A20\")=$E10 ), \"\" ) ) ), \"-\")"
+    },
+    {
+      "cell": "Sensitivity analysis!O10",
+      "formula": "=IFERROR(FILTER(IMPORTRANGE($F$8,\"'Sensitivity [\"&if(O$3=\"\",O$2,O$2&\", \"&O$3)&\"]'!B1:B20\"), IMPORTRANGE($F$8,\"'Sensitivity [\"&if(O$3=\"\",O$2,O$2&\", \"&O$3)&\"]'!A1:A20\")=$E10), \"-\")"
+    },
+    {
+      "cell": "Sensitivity analysis!O5",
+      "value": 23.88780109
+    },
+    {
+      "cell": "Sensitivity analysis!O18",
+      "value": 26.79157674
+    },
+    {
+      "cell": "Sensitivity analysis!Q18",
+      "value": 29.12127906
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
