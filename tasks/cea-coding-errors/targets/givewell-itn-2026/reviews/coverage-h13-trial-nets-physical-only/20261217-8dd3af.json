@@ -1,0 +1,29 @@
+{
+  "finding": "coverage-h13-trial-nets-physical-only",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Traced Coverage!H13, Durability!H30, and Durability!H46 across the workbook. Durability rows 25-30 first compute physical-barrier retention alone (0.8978134143 in H30 for Pryce et al. trial CTNs, and I25:AC27 for distributed ITNs). Durability rows 38-49 then weight net protection into 30% physical barrier only (H39), 15% insecticide content only (H40, unaffected by physical holes), and 55% joint physical + insecticide (H41), producing full remaining protection for trial CTNs in Durability!H46 (=(H30*H39)+H40+(H30*H41) = 0.9131414021) directly above distributed ITNs in Durability!I47:AC49. On Coverage, distributed ITNs pull both label and value from Durability rows 47-49 (Coverage!E26:AC26 = Durability!E47, and similarly rows 33 and 40), and counterfactual nets average those full-protection rows in Coverage!I58:AC58. By contrast, Coverage!H13 still points to Durability!H30 (with a typed label in E13 matching Durability!E30), leaving Durability!H46 read by zero cells anywhere in the workbook. Also verified that Durability!H30 is not a proxy for CTN chemical decay: H30 depends purely on physical hole damage (H29 and H28 = 2/3), while the legacy chemical-decay inputs in Inputs!H57:H60 and H67:H69 are completely unwired. Pointing Coverage!H13 to Durability!H46 (and updating E13 to match Durability!E46) puts trial nets and program nets on the same effective-coverage basis.",
+  "impact_check": "recalc.py with Coverage!H13==Durability!H46 increases Coverage!H18 from 0.6005833053 to 0.6108368095 (+1.71%) and reduces Main CEA!H84 from 0.6762175978 to 0.6648666119 (-1.68%). Headline cost-effectiveness (Main CEA!I239:AC239) falls in all 21 locations by 1.76% (AA239: 5.976111583 -> 5.871201851) to 2.82% (J239: 15.40929352 -> 14.97544946), and cost per life saved in Côte d'Ivoire (Main CEA!J260) rises from 4689.115442 to 4824.960772 (+2.9%), confirming moderate impact.",
+  "evidence": [
+    {
+      "cell": "Coverage!H13",
+      "formula": "=Durability!H30"
+    },
+    {
+      "cell": "Durability!H30",
+      "formula": "=1-((1-H29)*H28)"
+    },
+    {
+      "cell": "Durability!H46",
+      "formula": "=(H30*H39)+H40+(H30*H41)"
+    },
+    {
+      "cell": "Coverage!I26",
+      "formula": "=Durability!I47"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "finding": "main-cea-i106-raw-use-as-effective-coverage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked Main CEA rows 77-125, Coverage rows 8-71, and the earlier ITN model in sources/1VEtie59Tg (Main CEA rows 62-76). In 1VEtie59Tg, the trial incidence effect (0.45) was divided by raw trial net usage without any physical-decay reduction (Main CEA!H63 = H62/H35 = 0.45/0.70 = 0.642857, labelled 'Implied reduction in malaria incidence for people under age 5 sleeping under nets'), so multiplying that per-user effect by the baseline share of children sleeping under nets (I75) in I76 matched units on both sides. When the 2026 model refactored Main CEA!H78 to divide by decay-adjusted trial effective coverage (Coverage!H18 = 0.6005833053, which incorporates trial physical wear via Coverage!H13 = 0.8978134143), Main CEA!H84 became the mortality reduction at full undamaged effective ITN coverage (0.6762175978). Elsewhere in the 2026 model, cross-sectional survey shares of children sleeping under nets are multiplied by 3-year average remaining full protection (Coverage!I58:AC58, ~0.61-0.74) before entering effective coverage—specifically Coverage!I68:AC68 multiplies cross-sectional non-campaign, non-routine net usage (row 65) by Coverage!I58 (omitting attrition row 57 because cross-sectional usage already reflects surviving nets, while still applying physical degradation row 58). By contrast, Main CEA!I106:AC106 applies the 3-year average insecticide-resistance adjustment AVERAGE(I87,I91,I95)—confirming these baseline GBD nets are modelled as mixed-age nets across a 3-year cycle—yet multiplies $H84 directly by raw GBD net usage I105 without any physical-wear factor, implicitly treating every pre-existing net in 2017-2021 as having 100% physical integrity (even higher than year-1 trial CTNs) and inflating counterfactual no-net mortality (row 107) and incidence (rows 120-123).",
+  "impact_check": "recalc.py with Main CEA!I106:AC106 set to =$H84*(1+AVERAGE(I87,I91,I95))*I105*Coverage!I58 lowers Main CEA!I239:AC239 across all 21 locations by 2.22% to 20.6%: worst affected is DRC (K239: 16.31792191 -> 12.96453225, -20.6%; K260 cost per life saved: 3881.70467 -> 4885.741533, +25.9%), followed by Ituri (L239: 17.46647272 -> 14.32039446, -18.0%), Côte d'Ivoire (J239: 15.40929352 -> 12.71679231, -17.5%), and Kasai Oriental (M239: 13.7276516 -> 11.34651339, -17.3%), confirming large impact.",
+  "evidence": [
+    {
+      "cell": "Main CEA!H79",
+      "formula": "=H77/H78"
+    },
+    {
+      "cell": "Main CEA!I106",
+      "formula": "=$H84*(1+AVERAGE(I87,I91,I95))*I105"
+    },
+    {
+      "cell": "Coverage!I68",
+      "formula": "=iferror(I65*I58*(1+$H66)*(1+I67),$K$65*I58*(1+$H66)*(1+I67))"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Main CEA!H63",
+      "formula": "=H62/H35"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

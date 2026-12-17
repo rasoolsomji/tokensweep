@@ -1,0 +1,33 @@
+{
+  "finding": "coverage-n67-typed-over-inputs-dash",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked Coverage rows 65-68, Inputs rows 114-115, and the cited Nigerian survey analysis in sources/1bEpdUmoLv (Calculations row 54). Note E114 on Inputs states that 10% (0.1) is used as a placeholder in row 114 for Chad, Nigeria GF states (N114), Nigeria PMI states (O114), and Zambia, whereas individual Nigerian states (Q114:AC114) enter state-specific values directly. Inputs row 115 then adjusts those 10% placeholders relative to DRC for Chad (I115 = 0.3), PMI states (O115 = -0.5), and Zambia (P115 = -0.3), while Inputs!N115 holds '-'. On Coverage row 67 (tagged G67 = 'input' via =Inputs!G115), every other multi-province/country column (I67:M67, O67:P67) links to =Inputs!<col>115, but Coverage!N67 overrides the formula with a typed -0.5, which Coverage!N68 applies to N65. Checking 1bEpdUmoLv across the Global Fund states confirms non-campaign, non-routine under-5 net use is well below 10% (similar to PMI states), so -0.5 is intended, and typing it directly in Coverage!N67 while leaving '-' in Inputs!N115 leaves the Inputs sheet misrepresented and disconnected from the calculation. Also confirmed both cells must be updated together because IFERROR in Coverage!N68 repeats (1+N67) in its fallback branch and would return #VALUE! if N67 read '-'.",
+  "impact_check": "recalc.py confirms latent impact: setting Inputs!N115=-0.5 and Coverage!N67==Inputs!N115 leaves Main CEA!N239 unchanged at 23.88780109. If an author updates Inputs!N115 to -0.3 without the fix, nothing recalculates; with Coverage!N67==Inputs!N115, Coverage!N68 moves 0.03703405657 -> 0.0518476792 (+40%), Coverage!N71 moves 0.1787645699 -> 0.1935781925 (+8.29%), Main CEA!N239 moves 23.88780109 -> 23.31475089 (-2.4%), and Main CEA!N260 moves 2750.625972 -> 2818.233247 (+2.46%).",
+  "evidence": [
+    {
+      "cell": "Coverage!M67",
+      "formula": "=Inputs!M115"
+    },
+    {
+      "cell": "Coverage!N67",
+      "value": -0.5
+    },
+    {
+      "cell": "Coverage!O67",
+      "formula": "=Inputs!O115"
+    },
+    {
+      "cell": "Inputs!N115",
+      "value": "-"
+    },
+    {
+      "cell": "Coverage!N68",
+      "formula": "=iferror(N65*N58*(1+$H66)*(1+N67),$K$65*N58*(1+$H66)*(1+N67))"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

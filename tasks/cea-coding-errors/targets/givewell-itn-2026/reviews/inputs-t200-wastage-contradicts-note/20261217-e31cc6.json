@@ -1,0 +1,34 @@
+{
+  "finding": "inputs-t200-wastage-contradicts-note",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Verified on the Inputs and Main CEA tabs and against the earlier ITN CEA snapshot in sources/1VEtie59Tg. In 1VEtie59Tg (Inputs row 170), this wastage parameter was a single all-locations cell (H170 = 0, I170:P170 = '-') carrying the exact same note on E170 ('Our cost per net analysis already accounts for nets that are purchased and do not reach households, so we do not need to adjust for that here.'). In the 2026 model, unlike neighbouring grantee-level wastage rows (198, 199, 205-207) that remain 0 in column H and '-' across I:AC, row 200 was deliberately expanded into a per-location row wired into Main CEA!I199:AC199 and summed in Main CEA!I208:AC208, with -0.15 entered in T200 (Borno) and Z200 (Kogi) and 0 in the other 19 locations. However, the unconditional note on E200 was left unchanged and no cell notes were added on T200 or Z200 (by contrast with the DRC-specific adjustments in L202:M202 and K203:M203 immediately below, which carry explicit explanatory cell notes). Because AE200 lists 'GW guesstimate' and the cost-per-net workbook cited in Inputs!AF16 is non-public, the snapshot cannot settle whether the note is stale or whether -0.15 double-counts pre-household net loss in Borno and Kogi; transcription-error with unknown impact size and both readings stated is appropriate.",
+  "impact_check": "If -0.15 in T200 and Z200 is intended and only the E200 note is stale, no numbers change. If E200's note applies to all locations and Inputs!T200=0, Inputs!Z200=0, recalc.py gives Main CEA!T239: 18.03925933 -> 21.33638051 (+18.3%), Main CEA!Z239: 18.45043611 -> 21.82425217 (+18.3%), Main CEA!T260: 3507.843181 -> 2965.774481 (-15.5%), and Main CEA!Z260: 3157.714975 -> 2669.563105 (-15.5%).",
+  "evidence": [
+    {
+      "cell": "Inputs!E200",
+      "value": "Goods purchased and left in storage until they expire / cash doesn't receive recipients or is taken back from them inappropriately"
+    },
+    {
+      "cell": "Inputs!T200",
+      "value": -0.15
+    },
+    {
+      "cell": "Inputs!Z200",
+      "value": -0.15
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Inputs!H170",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!T199",
+      "formula": "=Inputs!T200"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
