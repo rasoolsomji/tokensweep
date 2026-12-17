@@ -1,0 +1,33 @@
+{
+  "finding": "cea-inputs-c68-no-data-shown-as-100",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Compared the physical-condition midpoint calculations in CEA Inputs rows 45-80 with the parallel attrition section in rows 3-34. In the attrition section, the 0-month row (C10:I10) guards against missing country data via =IF(C4=\"-\",\"-\",1), so for the five countries without studies (Chad C, Guinea E, South Sudan G, Togo H, Uganda I), all three inputs to =IFERROR(AVERAGE(C10:C12),\"-\") in row 32 are '-', causing AVERAGE to error and IFERROR to output '-'. In the three physical-condition blocks, however, the 0-month assumptions in C46:I46 (1), C53:I53 (0), and C60:I60 (0) are typed numbers rather than =IF(C47=\"-\",\"-\",...). Because AVERAGE ignores text strings in ranges when at least one numeric cell is present, =IFERROR(AVERAGE(C46:C48),\"-\") in row 68 (and similarly rows 73 and 78) returns 100%, 0%, and 0% instead of '-' for the five countries with no data, even though their year-2 and year-3 rows (69-70, 74-75, 79-80) all display '-'.",
+  "impact_check": "No current model copies from this workbook, and the final blended rows CEA Inputs!C87:I99 check =IF(C$32=\"-\",\"-\",...) so they already evaluate to '-'. recalc.py with CEA Inputs!C46:I46==IF(C47=\"-\",\"-\",1), C53:I53==IF(C54=\"-\",\"-\",0), and C60:I60==IF(C61=\"-\",\"-\",0) changes C68, E68, G68:I68 from 1 to '-' and C73, E73, G73:I73, C78, E78, G78:I78 from 0 to '-' while leaving B87:I99 unchanged (latent impact).",
+  "evidence": [
+    {
+      "cell": "CEA Inputs!C10",
+      "formula": "=IF(C4=\"-\",\"-\",1)"
+    },
+    {
+      "cell": "CEA Inputs!C46",
+      "value": 1
+    },
+    {
+      "cell": "CEA Inputs!C47",
+      "value": "-"
+    },
+    {
+      "cell": "CEA Inputs!C68",
+      "formula": "=IFERROR(AVERAGE(C46:C48),\"-\")"
+    },
+    {
+      "cell": "CEA Inputs!C87",
+      "formula": "=IF(C$32=\"-\",\"-\",SUMPRODUCT({C68,$B68},{C$82,C$83}))"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

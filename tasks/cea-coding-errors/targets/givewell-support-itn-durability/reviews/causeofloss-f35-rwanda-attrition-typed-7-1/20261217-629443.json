@@ -1,0 +1,37 @@
+{
+  "finding": "causeofloss-f35-rwanda-attrition-typed-7-1",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Verified CauseOfLoss rows 13-18 and 33-38 against Attrition rows 11-16 and PhysicalDecay row 12. Note F33 on CauseOfLoss explains that where a study's sum of cause-specific attrition differs from its reported total cohort attrition, the lower table divides by a hard-pasted 'Total cohort ITN attrition' denominator. Five 6-month cells use such a typed denominator: F33 (13.8% = Attrition!F11), F34 (33.2% = Attrition!F12), F35 (7.1% vs Attrition!F13 = 7.9%), F37 (4% = Attrition!F15), and F38 (3.9% = Attrition!F16). Every other cell matches the Attrition tab identically, and for Rwanda PermaNet 3 (CauseOfLoss row 15 / Attrition row 13 / PhysicalDecay row 12) both the sum of causes (0.051 + 0.002 + 0.011 = 6.4%) and the cohort net counts (530 at baseline in Attrition!E13 vs 488 surviving at 6 months in PhysicalDecay!E12, implying (530 - 488)/530 = 7.92%) confirm that 7.9% is the study's total attrition and 7.1% in CauseOfLoss!F35 is a transcription error.",
+  "impact_check": "No current model copies from this retired December 2024 durability workbook. Within this workbook, recalc.py with CauseOfLoss!F35==F15/7.9% changes CauseOfLoss!F35: 0.7183098592 -> 0.6455696203 (-10.1%), CauseOfLoss!F41: 0.7895977098 -> 0.7836252347 (-0.756%), and CEA Inputs!B40: 0.9288499226 -> 0.9287575937 (-0.00994%), confirming latent impact.",
+  "evidence": [
+    {
+      "cell": "CauseOfLoss!F35",
+      "formula": "=F15/7.1%"
+    },
+    {
+      "cell": "Attrition!F13",
+      "value": 0.079
+    },
+    {
+      "cell": "Attrition!E13",
+      "value": 530
+    },
+    {
+      "cell": "PhysicalDecay!E12",
+      "value": 488
+    },
+    {
+      "cell": "CauseOfLoss!F33",
+      "formula": "=F13/13.8%"
+    },
+    {
+      "cell": "Attrition!F11",
+      "value": 0.138
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
