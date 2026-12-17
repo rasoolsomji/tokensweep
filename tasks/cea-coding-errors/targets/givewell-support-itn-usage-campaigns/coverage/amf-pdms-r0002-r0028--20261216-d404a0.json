@@ -1,0 +1,48 @@
+{
+  "unit": "amf-pdms-r0002-r0028",
+  "snapshot": "2be02545a04c",
+  "completed": true,
+  "checked": "Read every row of the tab and all its notes. Traced rows 4, 8, 22 to 28 reference by reference (the 'Overall' and first country columns in rows 22 to 27; the other countries use the same formula). Recomputed every value in rows 4, 18 and 22 to 27 from 'AMF monitoring data (copied fro' with my own script, including the 12-month limit in row 4, and every value in row 12 from the detail rows of the AMF spreadsheet tab, matching countries by name: all agree, so the block ranges in row 12 are right and leave out the totals. Recomputed the weighted average in C28 by hand. Checked the direction of the adjustments in C8 and C14 against the notes on B5 and B6. Compared C6 (-2%) with the average adjustment of 0.975 in the cited workbook. Compared the sentences in the notes that quote figures from this table with the figures: household size, people per sleeping space, under-five shares, and the gap between the two AMF sources.",
+  "not_checked": "Did not check the IHME shares quoted in the notes on rows 23 and 24 against the CEA beyond comparing the under-five ones with column AF of the AMF tab. Did not audit the typed counts in the two AMF data tabs, which are separate units.",
+  "findings": [
+    "amf-pdms-q25-exceeds-stated-maximum"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "AMF PDMs!C6",
+      "suspicion": "The sign may be wrong. The cited workbook's factor (0.975) lowers the share of nets still present, but here it divides, so it raises net use.",
+      "why_dismissed": "The note on B6 describes exactly this: it treats the adjustment as one to nets received, the denominator, and says it increases net use. That is the authors' stated reasoning, so I leave it."
+    },
+    {
+      "cells": "AMF PDMs!C28",
+      "suspicion": "The weighted average takes in row 28 itself (M28 and N28).",
+      "why_dismissed": "Both cells are empty and the formula sits in column C, so the result is the average of the six rated rows."
+    },
+    {
+      "cells": "AMF PDMs!C26:J26",
+      "suspicion": "About 64 people per net received is impossible.",
+      "why_dismissed": "This comes from column U of the AMF tab, which divides by the 3.2% adjustment and not by 1.032. It is already filed as amf-monitoring-data-copied-fro-u3-divides-by-increment; I had seen that title before I looked at this row."
+    },
+    {
+      "cells": "AMF PDMs!K27",
+      "suspicion": "The note says the people per net inferred from DES are about 4% lower than AMF's, while C27 is 5.4% below C12.",
+      "why_dismissed": "The country figures range from 8% below to 1% above and their plain average is about 3% below, so 'about 4%' is a fair description of some version of the comparison."
+    },
+    {
+      "cells": "AMF PDMs!C14:J14",
+      "suspicion": "Nothing reads the adjusted people per net.",
+      "why_dismissed": "'Aggregated estimates' takes the unadjusted row 12 and applies C13 itself at the end, so the adjustment is made once."
+    },
+    {
+      "cells": "AMF PDMs!C4",
+      "suspicion": "Net use keeps only surveys up to 12 months, while people per net in row 12 uses all of them.",
+      "why_dismissed": "The label on row 4 states the limit, and a limit matters for net use, which falls as nets wear out, more than for people per net."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
