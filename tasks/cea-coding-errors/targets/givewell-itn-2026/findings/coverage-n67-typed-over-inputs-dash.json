@@ -1,0 +1,57 @@
+{
+  "id": "coverage-n67-typed-over-inputs-dash",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "coverage-r0055-r0090",
+  "category": "hardcoded-value",
+  "cells": [
+    "Coverage!N67"
+  ],
+  "claim": "Coverage!N67 holds a typed -50% for the Global Fund states, where every other country column in the row reads the Inputs tab; the matching input cell, Inputs!N115, holds a dash, so the Inputs tab shows no adjustment where the model applies one.",
+  "evidence": [
+    {
+      "cell": "Coverage!N67",
+      "value": -0.5
+    },
+    {
+      "cell": "Coverage!M67",
+      "formula": "=Inputs!M115"
+    },
+    {
+      "cell": "Coverage!O67",
+      "formula": "=Inputs!O115"
+    },
+    {
+      "cell": "Inputs!N115",
+      "value": "-"
+    },
+    {
+      "cell": "Inputs!O115",
+      "value": -0.5
+    },
+    {
+      "cell": "Coverage!G67",
+      "value": "input"
+    }
+  ],
+  "expected": "-50% should be entered in Inputs!N115, and Coverage!N67 should read it like its neighbours.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!N115",
+      "value": -0.5
+    },
+    {
+      "cell": "Coverage!N67",
+      "formula": "=Inputs!N115"
+    }
+  ],
+  "explanation": "Row 67 is tagged 'input', which the Key tab defines as a value pulled from the Inputs sheet. Columns I:M, O and P do that. N67 is the only typed number in the row. Inputs!N115 holds a dash, which this workbook uses for 'not applicable', yet row 68 does apply -50% to the Global Fund states.\n\nThe value itself looks intended: it equals the PMI states' figure, and the note on Inputs!O115 explains that one from Nigerian survey data. So I do not claim that -50% is wrong. The slip is where it is typed. Both cells have to change together: linking N67 to the dash as it stands would give an error in N68. There is no note on either cell saying why the number is typed here.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: with -0.5 in Inputs!N115 and N67 linked to it, recalc.py gives the same Main CEA!N239, 23.89. If GiveWell revised the figure on the Inputs tab, say to -0.3, recalc.py shows no change at all as the sheet stands; with N67 linked, Coverage!N68 goes 0.0370 -> 0.0518 and Main CEA!N239 23.89 -> 23.31 (-2.4%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

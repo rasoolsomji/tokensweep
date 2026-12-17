@@ -1,0 +1,61 @@
+{
+  "id": "coverage-q61-funding-gap-unused",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "coverage-r0055-r0090",
+  "category": "other",
+  "cells": [
+    "Coverage!Q62:AC62",
+    "Coverage!Q61:AC61"
+  ],
+  "claim": "The adjustment for funding gaps in routine net distribution (Coverage row 61, from Inputs row 116) is not used by any formula: row 62, the routine-channel coverage it sits directly above, leaves it out.",
+  "evidence": [
+    {
+      "cell": "Coverage!Q61",
+      "formula": "=Inputs!Q116"
+    },
+    {
+      "cell": "Coverage!Q62",
+      "formula": "=Q53*Q56*Q57*Q58*(1+$H59)*Q60"
+    },
+    {
+      "cell": "Coverage!E61",
+      "value": "Adjustment for funding gaps for routine ITN distribution"
+    },
+    {
+      "cell": "Inputs!Q116",
+      "value": 0
+    },
+    {
+      "source": "1fou-tXq06",
+      "cell": "DRC!I44",
+      "formula": "=$H18*$H19*$H8*(1+$H20)"
+    },
+    {
+      "source": "1fou-tXq06",
+      "cell": "DRC!E20",
+      "value": "Adjustment for funding gaps for routine ITN distribution"
+    },
+    {
+      "source": "1-tQ7d5CMN",
+      "cell": "Routine coverage!J53",
+      "formula": "=(J52/3)-1"
+    }
+  ],
+  "expected": "Row 62 should also multiply by (1 + row 61), as it already does for the adjustment in row 59.",
+  "proposed_fix": [
+    {
+      "cell": "Coverage!Q62:AC62",
+      "formula": "=Q53*Q56*Q57*Q58*(1+$H59)*Q60*(1+Q61)"
+    }
+  ],
+  "explanation": "Rows 53 to 61 list the parts of routine-channel coverage, and row 62 multiplies them together. Row 62 uses rows 53, 56, 57, 58, 59 and 60 but not row 61. trace.py shows that nothing else in the workbook reads row 61, and that Inputs row 116 is read only by row 61. So whatever is typed in Inputs row 116 has no effect.\n\nGiveWell's own companion workbook shows how the adjustment is meant to work. The analysis of age skew in routine coverage (sources/1fou-tXq06), which links its figure to this model's Inputs row 116 and Coverage row 61, multiplies access, use and nets remaining by (1 + funding-gap adjustment). The workbook that row 116 cites (sources/1-tQ7d5CMN) works the adjustment out as years funded divided by 3, minus 1, so it is a cut to be applied as (1 + x).\n\nChecked for an innocent explanation: no note on either row says the adjustment is switched off, and the authors did enter a value (0) for each of the thirteen Nigerian states. Columns I:P hold a dash in Inputs row 116, so the fix is given only for the states; those columns would need a 0 in place of the dash before the same formula could be used there. The cited workbook has -24% for DRC, where this model has a dash, while the newer age-skew workbook has 0 for DRC. I cannot tell which is meant, so I make no claim about the DRC value.",
+  "impact": {
+    "size": "latent",
+    "basis": "All thirteen state values are 0 today, so recalc.py with the corrected formula changes nothing. With Inputs!Q116:AC116 set to -0.2: without the fix no cell in Coverage row 62 or Main CEA row 239 moves; with the fix Coverage!Q62 goes 0.1008 -> 0.0807, Abia (Main CEA!Q239) 19.49 -> 20.17 (+3.5%) and Borno (T239) 18.04 -> 18.94 (+5.0%). For scale, the cited workbook's -24% for DRC, if it were entered and wired in, would move K239 16.32 -> 17.12 (+4.9%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
