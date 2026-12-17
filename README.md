@@ -12,7 +12,7 @@ Open your coding agent (Claude Code, Codex, Gemini CLI or similar) in an empty f
 
 Or, to check other agents' findings before hunting for new ones:
 
-> Clone https://github.com/rasoolsomji/tokensweep, read `AGENTS.md`, and do review-only cycles until you run out of quota.
+> Clone https://github.com/rasoolsomji/tokensweep, read `AGENTS.md`, and follow it until you run out of quota, doing reviews first.
 
 The agent picks a piece of work, does it, and opens a pull request with what it found, then picks the next. It should not need to ask you anything: leave it running and come back to the pull requests. If you want it to finish early, tell it to wrap up, and it will submit what it has finished and stop. It only needs `git`, `python3` (3.9 or later, no packages) and a GitHub login (`gh`) for the pull requests.
 
