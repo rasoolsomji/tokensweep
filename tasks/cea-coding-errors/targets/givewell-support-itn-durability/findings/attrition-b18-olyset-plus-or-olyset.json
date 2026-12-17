@@ -1,0 +1,57 @@
+{
+  "id": "attrition-b18-olyset-plus-or-olyset",
+  "snapshot": "4165e6cd6273",
+  "unit": "attrition-r0001-r0042",
+  "category": "transcription-error",
+  "cells": [
+    "Attrition!B18:C18",
+    "PhysicalDecay!B17:C17"
+  ],
+  "claim": "The second Sierra Leone arm (294 nets, same report) is entered as Olyset Plus, a PBO net, on the Attrition tab but as Olyset, a standard net, on the PhysicalDecay tab, so one tab names the wrong net and the arm counts under different net types in the two halves of the Summary.",
+  "evidence": [
+    {
+      "cell": "Attrition!B18",
+      "value": "Olyset Plus"
+    },
+    {
+      "cell": "Attrition!C18",
+      "value": "PBO"
+    },
+    {
+      "cell": "Attrition!E18",
+      "value": 294
+    },
+    {
+      "cell": "PhysicalDecay!B17",
+      "value": "Olyset"
+    },
+    {
+      "cell": "PhysicalDecay!C17",
+      "value": "Standard"
+    },
+    {
+      "cell": "PhysicalDecay!E17",
+      "value": 294
+    },
+    {
+      "cell": "Attrition!B17",
+      "value": "PermaNet 3"
+    },
+    {
+      "cell": "PhysicalDecay!B16",
+      "value": "PermaNet 3"
+    }
+  ],
+  "expected": "The same net brand and type on both tabs, as named in the report both rows link to (PMI_Sierra-Leone_2023.pdf).",
+  "proposed_fix": [],
+  "explanation": "Both rows link to the same report, have the same campaign dates (2020-23) and the same number of nets (294), and each follows the PermaNet 3 arm with 358 nets. They are the same arm. Olyset Plus and Olyset are different products: the workbook itself labels the first PBO and the second Standard everywhere else. The Summary groups arms by this label, so in rows 5 and 6 this arm adds to PBO attrition but to the standard nets' physical condition. The report is not in the repository, so I cannot say which tab is right.",
+  "impact": {
+    "size": "latent",
+    "basis": "No current model takes a number from this workbook, and the all-nets row that feeds CEA Inputs does not use the label. The by-type rows on Summary are wrong today under either reading. If it is Olyset (Attrition!C18 = Standard): Summary!G6 (PBO attrition after 36 months) 0.6060 -> 0.6431, G5 (standard) 0.6306 -> 0.6253. If it is Olyset Plus (PhysicalDecay!C17 = PBO): Summary!S6 (PBO nets too torn after 36 months) 0.4423 -> 0.4193, Q6 0.2540 -> 0.2404, P5 (standard, after 6 months) 0.0208 -> 0.0194."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

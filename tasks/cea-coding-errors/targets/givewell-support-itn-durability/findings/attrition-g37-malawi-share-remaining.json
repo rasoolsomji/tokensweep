@@ -1,0 +1,57 @@
+{
+  "id": "attrition-g37-malawi-share-remaining",
+  "snapshot": "4165e6cd6273",
+  "unit": "attrition-r0001-r0042",
+  "category": "transcription-error",
+  "cells": [
+    "Attrition!G37"
+  ],
+  "claim": "Attrition of Royal Sentry nets in Malawi after 12 months is entered as 67.4%, but the PhysicalDecay tab has 279 of the 412 nets still in the arm at that survey, a loss of about 32%; 67.4% looks like the share of nets remaining.",
+  "evidence": [
+    {
+      "cell": "Attrition!E37",
+      "value": 412
+    },
+    {
+      "cell": "Attrition!G37",
+      "value": 0.674
+    },
+    {
+      "cell": "Attrition!H37",
+      "value": 0.672
+    },
+    {
+      "cell": "Attrition!I37",
+      "value": 0.761
+    },
+    {
+      "cell": "PhysicalDecay!E36",
+      "value": 279
+    },
+    {
+      "cell": "Attrition!G36",
+      "value": 0.564
+    },
+    {
+      "cell": "PhysicalDecay!E35",
+      "value": 327
+    }
+  ],
+  "expected": "About 0.326 (1 minus 0.674), if the report's attrition table agrees with its count of nets. The report is PMI_Malawi_2019.pdf.",
+  "proposed_fix": [
+    {
+      "cell": "Attrition!G37",
+      "value": 0.326
+    }
+  ],
+  "explanation": "The note on PhysicalDecay!E36 says 279 is the number of nets in the arm at 12 months. 279 of 412 is 67.7%, almost the same as the 67.4% entered as attrition. If 67.4% of the nets had been lost, only about 134 would have been left to examine, not 279. The entry also makes attrition fall slightly from 12 to 24 months (67.4% to 67.2%), which total losses should not do. With 32.6% the series runs 33%, 67%, 76%. Of the other arms first surveyed at 12 months, Madagascar PermaNet 2 agrees on both tabs (312 of 369 left, a loss of 15.4%, as entered). Ethiopia has an entered loss (22.2%) below the one its counts give (27.9%), which is possible if some nets were present but not examined. Only the Malawi arms have more nets examined than the entered loss would leave. The doubt: the Yorkool arm in the same study is also odd. Its entered loss of 56.4% would leave 213 of 489 nets, yet 327 were in the arm, and there 1 minus the entry (43.6% lost) does not match the count either. The report may define attrition over a different base. It is not in the repository, so it needs checking before either cell is changed.",
+  "impact": {
+    "size": "latent",
+    "basis": "No current model takes a number from this workbook. recalc.py with Attrition!G37=0.326: Summary!E3 (attrition after 12 months, all nets) 0.2342 -> 0.2288, Summary!E5 (standard nets) 0.2257 -> 0.2184. In the final rows, CEA Inputs!B40 0.9288 -> 0.9300 and B41 0.7655 -> 0.7673."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
