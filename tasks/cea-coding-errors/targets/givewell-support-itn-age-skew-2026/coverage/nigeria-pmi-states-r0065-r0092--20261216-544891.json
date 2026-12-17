@@ -1,0 +1,46 @@
+{
+  "unit": "nigeria-pmi-states-r0065-r0092",
+  "snapshot": "7384c7810233",
+  "completed": true,
+  "checked": "Read every row from 65 to 92 and the notes on them. Compared every formula with the Chad tab, which I had traced reference by reference: they are the same formulas in the same cells. Ran trace.py --brief on this tab too; the only references it flagged under another column heading are the deliberate ones between ages in row 81. Rebuilt all 47 formula cells in the unit in a separate script, starting from the Nigeria - PMI states column of Inputs from CEA and the typed values here; all agree, with differences only in the last stored digits. Checked that the three groups added in rows 71 to 73 (campaign net only, other net only, both) do not overlap and use the same year. Checked that the factor of 3 in H86 matches the three yearly terms in H85. Checked row 78 against the cited monthly death shares (sources/1YJ-Ff2_gk, Carneiro and Malaria tabs), and the constants in row 81 against Sheet1 rows 2 and 6 of the moral weights workbook. Checked that H88 picks column J of Inputs from CEA, whose value I had recomputed from Main CEA rows 61, 65, 68 and 71 (column O). Checked the direction of H89 to H92 against how Main CEA rows 62 and 66 of the nets model use the result.",
+  "not_checked": "The sizes of the two subjective adjustments in H90 and H91, which are stated guesses.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Nigeria - PMI states!I78:M78",
+      "suspicion": "J78 and K78 are 29.2% and 14.2%, but the cited workbook gives 29.47% and 13.88%.",
+      "why_dismissed": "All five values are the published shares rounded to whole percentages (45, 29, 14, 7, 4, which add to 99) plus 0.2 points each. The note on DRC!E78 in the December 2024 version of this workbook (targets/givewell-itn-2026/sources/1mLHEYGMzt) says so. The 2026 note no longer says it. Using the unrounded shares moves H92 only from -0.1337900999 to -0.1340396459."
+    },
+    {
+      "cells": "Nigeria - PMI states!J81:M81",
+      "suspicion": "The interpolation puts the middle of the 1-4 age group at 2.5 and of the 5-9 group at 7, while the single ages use 0.5, 1.5, 3.5 and 4.5. Counting completed years, the group middles would be 3 and 7.5.",
+      "why_dismissed": "The note on C80 calls these rough values and says only that they run between group midpoints. 2.5 and 7 are the plain averages of 1 and 4 and of 5 and 9, so the choice looks deliberate. With 3 and 7.5, H92 would move only from -0.1337900999 to -0.1343966647."
+    },
+    {
+      "cells": "Nigeria - PMI states!K81",
+      "suspicion": "A typed number in a row of formulas.",
+      "why_dismissed": "It is the cited weight for ages 1 to 4 (127.3), the anchor for the interpolation."
+    },
+    {
+      "cells": "Nigeria - PMI states!I66:M68",
+      "suspicion": "The formula divides by use from other sources, so it fails if that use is zero.",
+      "why_dismissed": "Already filed as drc-i66-zero-usage-division, and already reviewed by my model."
+    },
+    {
+      "cells": "Nigeria - PMI states!E86",
+      "suspicion": "The label says routine channels only, but H86 reads row 51, which also includes other non-campaign nets.",
+      "why_dismissed": "Already filed as drc-e86-private-nets-included, and already reviewed by my model. The formula is right."
+    },
+    {
+      "cells": "Nigeria - PMI states!H90:H91",
+      "suspicion": "These are copied from the tabs of other countries (DRC and Côte d'Ivoire).",
+      "why_dismissed": "Each is one shared assumption typed once and linked from the other four tabs. The notes on E90 and E91 are general and name no country."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Before starting, the output of pick.py --status showed me the ids (not the contents) of the two findings already filed on this target, so I knew there was one about E86 and one about I66.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
