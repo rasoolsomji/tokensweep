@@ -1,0 +1,49 @@
+{
+  "id": "routine-coverage-j6-conflicting-dhs-attendance",
+  "snapshot": "5ce8cdf3da48",
+  "unit": "routine-coverage-r0001-r0053",
+  "category": "transcription-error",
+  "cells": [
+    "Routine coverage!J6"
+  ],
+  "claim": "J6 takes the DRC 2014 DHS share of mothers with at least one antenatal visit as 88.4%, but J10 and its note, four rows down, give the same survey's figure for the same thing as 89.9% (100% minus the 10.1% with no visit), so one of the two is mislabelled or misread.",
+  "evidence": [
+    {
+      "cell": "Routine coverage!E6",
+      "value": "Proportion of infants whose mothers attended at least one ANC visit during pregnancy"
+    },
+    {
+      "cell": "Routine coverage!J6",
+      "formula": "=AVERAGE(88.4%,88.6%)"
+    },
+    {
+      "cell": "Routine coverage!J10",
+      "formula": "=(87.7%-89.9%)/89.9%"
+    },
+    {
+      "cell": "Routine coverage!Q6",
+      "formula": "=1-0.059"
+    },
+    {
+      "cell": "Routine coverage!J17",
+      "formula": "=J11*J16"
+    }
+  ],
+  "expected": "One figure for the 2014 DHS share of mothers with at least one antenatal visit, used in both cells. Going by J10's own working (100% minus 10.1%), J6 would average 89.9% and 88.6%.",
+  "proposed_fix": [
+    {
+      "cell": "Routine coverage!J6",
+      "formula": "=AVERAGE(89.9%,88.6%)"
+    }
+  ],
+  "explanation": "The note on J6 says the 2014 DHS reported 88.4% for at least one antenatal visit and cites pages 125-126. The note on J10 says the same survey 'reported that 87.7% of pregnant people attended at least one ANC visit in rural areas compared to 89.9% overall', cites Table 9.1 on pages 124-125, and shows the working: 100% minus 12.3% and 100% minus 10.1%. Both cannot be the national share with at least one visit. The Nigerian states in row 6 are also worked out as one minus the share with no visit, which is how 89.9% is reached. A possible explanation is that 88.4% counts only visits to a skilled provider, which the same DHS table may also report. If so, the number was read from a neighbouring column, or it was chosen on purpose and the label and note on J6 do not say so. The survey report is not in the repository, so I could not check which. The 88.6% from the 2022 survey would need the same check.",
+  "impact": {
+    "size": "small",
+    "basis": "With 89.9% in J6, recalc.py moves J6 from 0.885 to 0.8925 and J17 from 0.5309347431 to 0.5354341901. J30 does not change. Putting 0.53543 in the 2026 net model's Inputs!K107:M107 moves Main CEA!K239 (DRC) from 16.31792191 to 16.29763986, L239 (Ituri) from 17.46647272 to 17.44809528 and M239 (Kasai Oriental) from 13.7276516 to 13.71006698, at most -0.13%. If 88.4% is the intended skilled-provider figure, no number changes and only the label and note on J6 need correcting."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
