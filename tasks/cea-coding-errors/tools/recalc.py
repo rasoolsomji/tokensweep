@@ -121,7 +121,11 @@ class Model:
         else:
             self.memo[key] = XlError('#CYCLE!')
             try:
-                v = self.scalar(self.evaluate(xlsx.logical(formula), tab), tab, ref)
+                formula = xlsx.logical(formula)
+                v = self.evaluate(formula, tab)
+                if self.parsed[formula][0] == 'ref' and isinstance(v, Range):
+                    v = self.intersect(v, ref)
+                v = self.scalar(v, tab, ref)
             except XlError as e:
                 v = e
             except Unsupported as e:
@@ -144,6 +148,16 @@ class Model:
                 raise XlError('#N/A')
             return v[0]
         return v
+
+    def intersect(self, rng, ref):
+        """A formula that is only a reference to part of a row or column shows the cell in its own
+        column or row (implicit intersection), as Excel and Google Sheets do."""
+        col, row = xlsx.split_ref(ref)
+        if rng.r1 == rng.r2 and rng.c1 <= col <= rng.c2:
+            return Range(rng.tab, col, rng.r1, col, rng.r1)
+        if rng.c1 == rng.c2 and rng.r1 <= row <= rng.r2:
+            return Range(rng.tab, rng.c1, row, rng.c1, row)
+        return rng
 
     def operand(self, v):
         """A multi-cell range or an array stays a list; anything else becomes one value."""
@@ -841,6 +855,7 @@ FUNCTIONS = {
     'ABS': lambda m, t, a: abs(num(m.scalar(m.run(a[0], t)))),
     'SQRT': lambda m, t, a: math.sqrt(num(m.scalar(m.run(a[0], t)))),
     'EXP': lambda m, t, a: math.exp(num(m.scalar(m.run(a[0], t)))),
+    'POWER': lambda m, t, a: m.apply('^', one(m, t, a, 0), one(m, t, a, 1)),
     'SUMIF': fn_conditional(False, False),
     'SUMIFS': fn_conditional(False, True),
     'AVERAGEIF': fn_conditional(True, False),
