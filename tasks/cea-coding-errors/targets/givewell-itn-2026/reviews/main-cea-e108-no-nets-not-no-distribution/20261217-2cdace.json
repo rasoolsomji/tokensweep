@@ -1,0 +1,53 @@
+{
+  "finding": "main-cea-e108-no-nets-not-no-distribution",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Main CEA rows 86-96, 104-110, and 118-129 alongside Coverage row 71. Main CEA!I107:AC107 (=I104/(1-I106)) divides observed under-5 malaria mortality by one minus the protective effect of all existing ITN usage, and E107 accurately labels this 'Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs'. Row 108 (=I55*I107) multiplies target under-5 population directly by that zero-ITN mortality rate, so it gives annual deaths in the absence of all ITNs rather than in the absence of the grant-funded distribution. Likewise, Main CEA!I122:AC123 (=(I118/100000)/(1-I$120)*(1+I$121) and =(I119/100000)/(1-I$120)*(1+I$121)) back out all baseline ITN protection in row 120, and rows 124-125 multiply those zero-ITN incidence rates by population. Elsewhere in the workbook (e.g. Coverage!E71, 'Effective ITN coverage rate among people under age 5 in the absence of a distribution', where Coverage!T71 = 0.3400405029), 'in the absence of a distribution' denotes the non-zero counterfactual coverage from routine channels and existing nets. Because the incremental mortality and incidence reductions in Main CEA rows 88, 92, 96, 109, and 126-127 are already scaled relative to the zero-ITN rate, the downstream deaths and cases averted in rows 110 and 128-129 are mathematically right; only the labels in Main CEA!E108 and E122:E125 misdescribe the zero-ITN baseline as the no-distribution counterfactual.",
+  "impact_check": "Confirmed impact is none: trace.py shows no formula reads Main CEA!E108 or Main CEA!E122:E125, and the formulas in I108:AC108 and I122:AC125 are algebraically consistent with rows 109-110 and 126-129. Independently checked the magnitude of the conceptual distinction with recalc.py: for Borno (column T), zero-ITN annual under-5 deaths in T108 are 535.6316929, whereas expected annual deaths under counterfactual no-distribution coverage Coverage!T71 (=Main CEA!T61 = 0.3400405029) via =T55*T107*(1-$H$84*(1+AVERAGE(T87,T91,T95))*T61) are 418.6260008 (-21.84%); for DRC (column K), K108 is 551.6042079 vs 492.6683272 (-10.68%) under counterfactual coverage.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E107",
+      "value": "Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs"
+    },
+    {
+      "cell": "Main CEA!T107",
+      "formula": "=T104/(1-T106)"
+    },
+    {
+      "cell": "Main CEA!E108",
+      "value": "Expected annual malaria deaths among people under age 5 in the target population in the absence of an ITN distribution"
+    },
+    {
+      "cell": "Main CEA!T108",
+      "formula": "=T55*T107"
+    },
+    {
+      "cell": "Main CEA!E122",
+      "value": "Malaria incidence among people under age 5 in the absence of a distribution"
+    },
+    {
+      "cell": "Main CEA!T122",
+      "formula": "=(T118/100000)/(1-T$120)*(1+T$121)"
+    },
+    {
+      "cell": "Main CEA!E124",
+      "value": "Expected annual malaria cases among people under age 5 in the target population in the absence of a distribution"
+    },
+    {
+      "cell": "Main CEA!T124",
+      "formula": "=T55*T122"
+    },
+    {
+      "cell": "Coverage!E71",
+      "value": "Effective ITN coverage rate among people under age 5 in the absence of a distribution"
+    },
+    {
+      "cell": "Coverage!T71",
+      "value": 0.3400405029
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
