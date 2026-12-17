@@ -1,0 +1,37 @@
+{
+  "finding": "cea-inputs-c68-no-data-shown-as-100",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A68 describes three observation times. In Chad, C46 provides the only numeric observation, so the average succeeds despite both follow-up cells containing dashes. The two damage categories likewise retain their starting zeros. Row 10 already tests for missing data in the corresponding attrition calculation, and every later midpoint in the no-study columns is a dash. This supports a missing-data guard here too. The row 32 check in the final block prevents propagation.",
+  "impact_check": "I applied the guards in rows 46, 53 and 60 across C:I. In C, E, G, H and I all three first-year results changed from 1, 0, 0 to dashes. D68 remained 0.8905, F68 remained 0.9476666667 and C87, C92 and C97 stayed dashes. I found no mapped model input.",
+  "evidence": [
+    {
+      "cell": "CEA Inputs!C68",
+      "formula": "=IFERROR(AVERAGE(C46:C48),\"-\")"
+    },
+    {
+      "cell": "CEA Inputs!C46",
+      "value": 1
+    },
+    {
+      "cell": "CEA Inputs!C47",
+      "value": "-"
+    },
+    {
+      "cell": "CEA Inputs!C48",
+      "value": "-"
+    },
+    {
+      "cell": "CEA Inputs!C10",
+      "formula": "=IF(C4=\"-\",\"-\",1)"
+    },
+    {
+      "cell": "CEA Inputs!C32",
+      "value": "-"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
