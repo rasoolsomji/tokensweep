@@ -1,0 +1,50 @@
+{
+  "id": "results-analysis-b63-checksum-tolerance-fifty-points",
+  "snapshot": "a5a5f1c34b06",
+  "unit": "results-analysis-2015-2021-r0001-r0063",
+  "category": "logic-slip",
+  "cells": [
+    "Results Analysis (2015-2021)!B63:C63",
+    "Results Analysis (2015-2021)!E63:F63"
+  ],
+  "claim": "The 2017 check row \"Check sum to ~100%\" passes whenever the shares add to anything between 50% and 150%, because the tolerance is typed as 0.5 (50 percentage points) where 0.5% was needed.",
+  "evidence": [
+    {
+      "cell": "Results Analysis (2015-2021)!A63",
+      "value": "Check sum to ~100%"
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!B63",
+      "formula": "=if(abs(SUM(B58:B62)-100%)<0.5, \"PASS\", \"FAIL\")"
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!B62",
+      "value": 0.905
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!F63",
+      "formula": "=if(abs(SUM(F58:F62)-100%)<0.5, \"PASS\", \"FAIL\")"
+    }
+  ],
+  "expected": "A tolerance that tests for about 100%, such as 0.5% (0.005). The typed shares are rounded to 0.1% and add to 99.9% or 100.0%, so 0.5% leaves room for rounding.",
+  "proposed_fix": [
+    {
+      "cell": "Results Analysis (2015-2021)!B63:C63",
+      "formula": "=if(abs(SUM(B58:B62)-100%)<0.5%, \"PASS\", \"FAIL\")"
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!E63:F63",
+      "formula": "=if(abs(SUM(E58:E62)-100%)<0.5%, \"PASS\", \"FAIL\")"
+    }
+  ],
+  "explanation": "Rows 58 to 62 hold the shares of children who received 0, 1, 2, 3 and 4 cycles in 2017, typed as fractions (0.905 is 90.5%). The check compares their sum with 100%, which is 1, and accepts a gap below 0.5. On that scale 0.5 is 50 percentage points. The label asks for a sum of about 100%, so the check cannot catch the typing errors it exists to catch. No note explains the wide tolerance. The current shares do add to 99.9% or 100.0%, so the check gives the right answer today. The same formula was carried into GiveWell's later copy of this tab (in the cost per SMC cycle workbook), so it has not been noticed.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: with a 0.5% tolerance B63, C63, E63 and F63 all still say PASS (recalc.py). If Burkina Faso's share for 4 cycles (B62) were mistyped as 0.605 instead of 0.905, the shares would add to 69.9%. The current check still says PASS in B63 and F63, while the 2015-2017 average share receiving all 4 cycles (B7) falls from 0.5567 to 0.5214. With the 0.5% tolerance B63 and F63 say FAIL. No model reads these cells."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
