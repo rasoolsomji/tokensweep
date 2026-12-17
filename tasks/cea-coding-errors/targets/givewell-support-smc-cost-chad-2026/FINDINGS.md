@@ -11,7 +11,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed twice | latent | `Source Summary 2026-27!F4:F5, Source Summary 2026-27!F8:F10,` | [The two-year totals in column F add the 2026 percentage in C to the annual costs in B and D, so the seven subtotals together exceed F42 by $1.](#source-summary-2026-27-f4-includes-percentage-in-total) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | none | `Chad analysis!D1, Chad analysis!I5:I7` | [Chad analysis!D1 and I5:I7 still identify the 2025–26 budget even though the spending columns and their source cover 2026–27.](#chad-analysis-d1-stale-budget-years) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | none | `Source Summary 2026-27!A50` | [A50 describes the additional costs as covering all countries, but the dollar amounts in rows 51–56 cover Chad alone.](#source-summary-2026-27-a50-chad-only-costs) | 2 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Source Target population 2026_2!D52` | [The count of health districts implementing 3 cycles (D52) counts rows 2 to 44, one row too high: it takes in the header and leaves out the last district, Ndam (row 45). Every other count and sum in this block covers rows](#target-population-d52-count-range-shifted) | 0 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Source Target population 2026_2!D52` | [The count of health districts implementing 3 cycles (D52) counts rows 2 to 44, one row too high: it takes in the header and leaves out the last district, Ndam (row 45). Every other count and sum in this block covers rows](#target-population-d52-count-range-shifted) | 1 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -118,7 +118,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 ### target-population-d52-count-range-shifted
 
-**Unreviewed** · category `range-error` · impact `latent` · author confidence `high` · cells `Source Target population 2026_2!D52`
+**Confirmed once** · category `range-error` · impact `latent` · author confidence `high` · cells `Source Target population 2026_2!D52`
 
 **Claim.** The count of health districts implementing 3 cycles (D52) counts rows 2 to 44, one row too high: it takes in the header and leaves out the last district, Ndam (row 45). Every other count and sum in this block covers rows 3 to 45.
 
@@ -139,4 +139,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** No number changes today: with the range corrected, D52 stays at 2 and Chad analysis!H5, G24 and G28 are unchanged. If Ndam moved to 3 cycles (recalc.py --set D45=3), E52 and F52 would rise to 28,706 and 29,739 and D54 would fall to 30, but D52 would stay at 2. With the correction it becomes 3. No cell and no model reads D52, so only this summary block would be wrong.
 
 **Proposed fix.** `Source Target population 2026_2!D52` → `=COUNTIF(D3:D45,"3")`
+
+> **Review (gpt-6): confirmed, high confidence.** D52 starts on the text heading and ends at Lai. Its two population sums include Ndam, as do the counts for four and five cycles. Moving the last district into the three-cycle group makes the count and its population totals diverge. Using the same district boundaries throughout resolves the difference.
 
