@@ -1,0 +1,21 @@
+{
+  "finding": "amf-monitoring-data-copied-fro-u3-divides-by-increment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing rows 2 to 32, before seeing this finding. 'AMF PDMs' C5 now holds the increase in nets received (3.2%), not the factor (1.032), and 'AMF PDMs' C8 uses it as 1/(1+C5). Column U still divides by C5 itself. One more piece of evidence: an older version of this workbook is kept as a source of the givewell-itn target (targets/givewell-itn/sources/1MnNwE52Ti). There the same adjustment cell, Summary!C5, is ='Self-report adjustment'!G7, which is 1.032, and U3 is =T3/Summary!C$5, which gives 2.20. So the formula was right until the adjustment cell was changed to a percentage, and column U was not updated. That also settles the fix: T/(1+C5).",
+  "impact_check": "recalc.py with U3:U66 = T/(1+'AMF PDMs'!C$5): U3 70.92 -> 2.20, AMF PDMs!C26 63.55 -> 1.97, D26 68.09 -> 2.11. AMF PDMs!C28 and Aggregated estimates!D36 do not move, because the bias ratings in 'AMF PDMs' are entered by hand. Latent is right. The note on 'AMF PDMs' K26 quotes values 'at or above 2.0', which fits the corrected figures and not 64.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (copied fro!U3",
+      "formula": "=T3/'AMF PDMs'!C$5"
+    },
+    {
+      "cell": "AMF PDMs!C5",
+      "formula": "='Self-report adjustment'!G7-1"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
