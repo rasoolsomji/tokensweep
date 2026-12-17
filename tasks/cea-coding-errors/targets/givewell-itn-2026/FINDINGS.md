@@ -9,23 +9,24 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
 | Confirmed twice | large | `Main CEA!I106:AC106` | [I106:AC106 multiply the mortality reduction at full effective ITN coverage (H84) by the plain share of under-5s sleeping under nets (row 105), without converting that share to effective coverage as the model does for eve](#main-cea-i106-raw-use-as-effective-coverage) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | moderate | `Inputs!O138` | [Inputs!O138 copies a PMI-state target that includes 2,051,770 children in Borno because the cited workbook classifies Borno as PMI despite its own funding table assigning it to WB.](#inputs-o138-borno-in-pmi-total) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | moderate | `Inputs!R114` | [Inputs!R114, the share of under-5s in Anambra who would sleep under nets from shops and other non-routine sources, holds 0.066772, which is the figure for Bauchi in the source workbook; Anambra's figure is 0.030874.](#inputs-r114-anambra-holds-bauchi) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | moderate | `Coverage!H13` | [Coverage!H13 measures the nets in the trials by their physical protection only (Durability!H30, 90%), while the nets being funded are measured by their full protection, physical plus insecticide (Durability rows 47 to 49](#coverage-h13-trial-nets-physical-only) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | moderate | `Inputs!L164:M164` | [The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, which was the national DRC fig](#inputs-l164-old-drc-net-use) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | unknown | `Inputs!T200, Inputs!Z200, Inputs!E200` | [Borno (T200) and Kogi (Z200) carry a -15% adjustment for nets that are bought but never reach households, while the note on the same row says the cost per net already covers this and no adjustment is needed.](#inputs-t200-wastage-contradicts-note) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | small | `Inputs!K11:M13, Inputs!O11:O13` | [The three funding shares sum to 100.15947% for Nigeria's PMI states and 100.01719% for each DRC column, so the component amounts exceed total spending.](#inputs-k11-shares-exceed-total) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | small | `Sensitivity analysis!O10:O21, Sensitivity analysis!Q10:R21, ` | [For the two Nigerian groups and Zambia, rows 10 to 21 show the simulation's raw results, while Chad, Côte d'Ivoire and DRC show the simulation's percentage change applied to the model's best guess, so the three columns a](#sensitivity-analysis-o10-not-rebased) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | small | `Sensitivity analysis!O10:O19, Sensitivity analysis!Q10:Q19, ` | [The simulation results shown for the Nigerian Global Fund states were run on an earlier version of the model: they imply an adjustment for deaths averted at age 5 and older of 34.7%, while the sheet now has 39.4%.](#sensitivity-analysis-o15-outdated-simulation) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | latent | `Coverage!Q62:AC62, Coverage!Q61:AC61` | [The adjustment for funding gaps in routine net distribution (Coverage row 61, from Inputs row 116) is not used by any formula: row 62, the routine-channel coverage it sits directly above, leaves it out.](#coverage-q61-funding-gap-unused) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | latent | `Inputs!J92, Inputs!P92:AC92` | [The share of standard nets is a typed 0 for Côte d'Ivoire, Zambia and the 13 single Nigerian states, while Chad, DRC and the two Nigerian groups compute it as 1 minus the other three net types, so the shares stop adding ](#inputs-p92-standard-share-typed-zero) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | latent | `Simple CEA!H7` | [The shared grant size in Simple CEA!H7 is typed in as $1,000,000 instead of being read from Inputs!H8, so if the grant size is changed on the Inputs tab, Simple CEA keeps reporting people reached and deaths averted for t](#simple-cea-h7-grant-size-typed) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | latent | `Coverage!N67` | [Coverage!N67 holds a typed -50% for the Global Fund states, where every other country column in the row reads the Inputs tab; the matching input cell, Inputs!N115, holds a dash, so the Inputs tab shows no adjustment wher](#coverage-n67-typed-over-inputs-dash) | 2 confirm, 0 refute, 0 unclear |
-| Confirmed once | moderate | `Inputs!O138` | [Inputs!O138 copies a PMI-state target that includes 2,051,770 children in Borno because the cited workbook classifies Borno as PMI despite its own funding table assigning it to WB.](#inputs-o138-borno-in-pmi-total) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed twice | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed once | moderate | `Inputs!K34` | [The national DRC age-skew input is the cited calculation before its final 15% reduction in magnitude, leaving the adjustment at −20.7658% instead of the source's final −17.6509%.](#inputs-k34-missing-final-adjustment) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | moderate | `Inputs!L164:M164` | [The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, which was the national DRC fig](#inputs-l164-old-drc-net-use) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | moderate | `Inputs!N131:O131` | [Inputs!N131:O131 contain the unweighted means of the individual state mortality rates instead of the two overall rates calculated for those groups on the cited Nigeria 2023 tab.](#inputs-n131-unweighted-state-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Inputs!Q16, Inputs!X16, Inputs!Z16, Inputs!R11, Inputs!R13, ` | [The notes say five states use Ondo’s cost per net or funding breakdown, but Abia, FCT and Kogi have different unit costs and Anambra and Lagos have different shares.](#inputs-q16-ondo-cost-notes) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Inputs!J113, Inputs!Q113, Inputs!T113, Inputs!X113, Inputs!Z` | [Five columns of row 113 (Côte d'Ivoire, Abia, Borno, FCT and Kogi) hold 62% for the share of under-5s who could have routine nets, while the row's note works out 55% and says the most it could be is 60%.](#inputs-j113-cohort-share-contradicts-note) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | small | `Inputs!K11:M13, Inputs!O11:O13` | [The three funding shares sum to 100.15947% for Nigeria's PMI states and 100.01719% for each DRC column, so the component amounts exceed total spending.](#inputs-k11-shares-exceed-total) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | latent | `Coverage!Q62:AC62, Coverage!Q61:AC61` | [The adjustment for funding gaps in routine net distribution (Coverage row 61, from Inputs row 116) is not used by any formula: row 62, the routine-channel coverage it sits directly above, leaves it out.](#coverage-q61-funding-gap-unused) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Main CEA!H8` | [The shared grant amount is entered again in Main CEA!H8, so changing Inputs!H8 leaves grantee spending and the number of nets distributed fixed.](#main-cea-h8-disconnected-grant-size) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | latent | `Simple CEA!H7` | [The shared grant size in Simple CEA!H7 is typed in as $1,000,000 instead of being read from Inputs!H8, so if the grant size is changed on the Inputs tab, Simple CEA keeps reporting people reached and deaths averted for t](#simple-cea-h7-grant-size-typed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Coverage!F4` | [Coverage!F4 pulls the result unit from empty Main CEA!F254 even though the results alongside it come from row 239.](#coverage-f4-wrong-benchmark-row) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!AE147:AE148` | [AE147 and AE148 label all death counts GBD 2023, but the GF and PMI state groups in N:O use the 2021 counts from the workbook cited on those rows.](#inputs-ae147-nigerian-group-vintage) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E159` | [The E159 note describes the internal validity adjustment as applying to Lengeler's 2004 summary effect, but H159 is applied to the incidence effect from Pryce et al. 2018.](#inputs-e159-outdated-trial-review) | 1 confirm, 0 refute, 0 unclear |
@@ -34,7 +35,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Sensitivity analysis!A26` | [The note on Sensitivity analysis!A26 sends readers to 'our intervention report' for how the percentile values were set, but its link goes to GiveWell's report on seasonal malaria chemoprevention, not the one on nets.](#sensitivity-analysis-a26-links-smc-report) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!AE149` | [The source label for the global ratio of malaria deaths at age 5 and older to deaths under 5 still says GBD 2021, but the number beside it (0.63958) is not the GBD 2021 one, which was 0.76285 in the December 2024 model; ](#inputs-ae149-gbd-year-not-updated) | 1 confirm, 0 refute, 1 unclear |
 | Confirmed once | none | `Inputs!E172, Main CEA!E121` | [The incidence adjustment for targeted subnational areas is labelled '(DRC)' and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172), which the model applies.](#inputs-e172-cote-divoire-not-drc) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!I30:AC30` | [The cost per under-5 targeted in I30:AC30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times 1.8 people per net distributed (](#main-cea-i30-people-per-used-net) | 1 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
@@ -76,6 +76,45 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gemini-4-carbon): confirmed, high confidence.** Independently checked Main CEA rows 77-125, Coverage rows 8-71, and the earlier ITN model in sources/1VEtie59Tg (Main CEA rows 62-76). In 1VEtie59Tg, the trial incidence effect (0.45) was divided by raw trial net usage without any physical-decay reduction (Main CEA!H63 = H62/H35 = 0.45/0.70 = 0.642857, labelled 'Implied reduction in malaria incidence for people under age 5 sleeping under nets'), so multiplying that per-user effect by the baseline share of children sleeping under nets (I75) in I76 matched units on both sides. When the 2026 model refactored Main CEA!H78 to divide by decay-adjusted trial effective coverage (Coverage!H18 = 0.6005833053, which incorporates trial physical wear via Coverage!H13 = 0.8978134143), Main CEA!H84 became the mortality reduction at full undamaged effective ITN coverage (0.6762175978). Elsewhere in the 2026 model, cross-sectional survey shares of children sleeping under nets are multiplied by 3-year average remaining full protection (Coverage!I58:AC58, ~0.61-0.74) before entering effective coverage—specifically Coverage!I68:AC68 multiplies cross-sectional non-campaign, non-routine net usage (row 65) by Coverage!I58 (omitting attrition row 57 because cross-sectional usage already reflects surviving nets, while still applying physical degradation row 58). By contrast, Main CEA!I106:AC106 applies the 3-year average insecticide-resistance adjustment AVERAGE(I87,I91,I95)—confirming these baseline GBD nets are modelled as mixed-age nets across a 3-year cycle—yet multiplies $H84 directly by raw GBD net usage I105 without any physical-wear factor, implicitly treating every pre-existing net in 2017-2021 as having 100% physical integrity (even higher than year-1 trial CTNs) and inflating counterfactual no-net mortality (row 107) and incidence (rows 120-123).
 
 > **Review (gpt-6): confirmed, medium confidence.** I followed H84 back through H79 to Coverage H18. The treatment term in H17 already discounts for remaining protection via H13, so the inferred effect assumes full protection. K105 comes directly from a sleeping-under-nets input. The three resistance terms in K106 address a separate effect, and I found no counterpart to K58, which discounts use in both routine and other-channel coverage. The older model normalized by trial use in H63, consistent with its raw baseline use. This supports a missed conversion in the revised model. The precise protection of nets already in use is uncertain, so the three-year mean is a proxy.
+
+### inputs-o138-borno-in-pmi-total
+
+**Confirmed twice** · category `source-error` · impact `moderate` · author confidence `high` · cells `Inputs!O138`
+
+**Claim.** Inputs!O138 copies a PMI-state target that includes 2,051,770 children in Borno because the cited workbook classifies Borno as PMI despite its own funding table assigning it to WB.
+
+**Evidence.**
+
+- `Inputs!O3`: `value 'PMI states'`
+- `Inputs!O138`: `value 8960943`
+- `Inputs!O139`: `value 11309555`
+- `Inputs!T3`: `value 'Borno'`
+- `Inputs!T138`: `value 2051770`
+- `Inputs!AF138`: `value "GW's analysis of Nigerian state-level population estimates"`
+- `Calculations!A9`: `value 'Target population of 3-59 month-olds for SMC (2021), philanthropic funding, Borno'`
+- `Calculations!B9`: `value 2051770`
+- `Calculations!D9`: `value 'PMI state'`
+- `Calculations!B19`: `=B6+sumif(D8:D17,"PMI state",B8:B17)`
+- `Calculations!B19`: `value 8960943`
+- `State-level bed net information!F3`: `value 'Source of funding'`
+- `State-level bed net information!B13`: `value 'Borno'`
+- `State-level bed net information!F13`: `value 'WB'`
+- `Malaria mortality!O31`: `=Inputs!O138`
+- `Malaria mortality!O32`: `=Inputs!O139`
+- `Malaria mortality!O34`: `value 0.7923338275`
+- `Malaria mortality!O42`: `=O40*(1-$H41)`
+
+**Expected.** In the population workbook change Calculations D9 to the WB category shown for Borno, then copy the recalculated PMI subtotal of 6909173 into O138. Retain the separate Borno target in T138.
+
+**Explanation.** Whence confirms O138 and T138 faithfully copy B19 and B9. The source's D9 note refers to its State-level bed net information tab. I matched every named state in D8:D17 to that table by name. Borno is the only inconsistent classification. The O3 note in the model lists eleven PMI states and excludes Borno. The sum of those eleven 1–59 month populations in Nigeria 2023 E11:O11 is 11309555.16, matching O139 and likewise excluding Borno. The mismatch therefore inflates the numerator of the PMI overlap calculation even if each location column is considered separately. This does not depend on adding the results for two different grants.
+
+**Impact basis.** Recalc in 1xlIU3kEZF with Calculations D9 set to WB state moves B19 from 8960943 to 6909173 and leaves B20 at 6450000. In the model changing only Inputs O138 moves Malaria mortality O34 from 0.7923338275 to 0.6109146646 and O42 from 0.0003771509019 to 0.0002907953804. Main CEA O239 rises from 15.23918852 to 15.39566694 (+1.03%) and O260 falls from 4171.376977 to 4111.425645 (−1.44%). All other locations in both rows are unchanged.
+
+**Proposed fix.** `Inputs!O138` → `6909173`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Checked in both workbooks. Calculations!B19 in 1xlIU3kEZF sums the rows tagged 'PMI state', and D9 tags Borno that way. The note on D9 sends the reader to the 'State-level bed net information' tab, where Borno (row 13) is funded by 'WB'. I compared the other tagged states with that tab: Bauchi, Kebbi, Nasarawa, Plateau, Sokoto and Oyo are PMI there, Kogi and FCT are IsDB, so Borno is the only wrong tag. The model agrees that Borno is not a PMI state: the O3 note lists eleven states without it, and it has its own column T with the same 2,051,770. The denominator O139 excludes it too: Nigeria 2023 row 11 summed over those eleven states gives 11,309,555. The ratio in Malaria mortality!O34 therefore has Borno in the numerator only, which no reading of the label supports. One note on the history: the source's own older denominator (B2, 9,922,172.5) is described as the PMI-state sum as well, so the slip predates the 2026 model.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently verified Inputs rows 3 and 138-139, Malaria mortality rows 31-42, and both tabs of cited source workbook sources/1xlIU3kEZF ('Calculations' and 'State-level bed net information'). Inputs!O138 (8960943, Nigeria PMI states SMC target) copies 1xlIU3kEZF Calculations!B19 (=B6+sumif(D8:D17,"PMI state",B8:B17)). In Calculations!D8:D17, every state's cell note cites the 'State-level bed net information' tab, and every state matches its 'Source of funding' in column F of that tab except Borno (Calculations!A9, B9 = 2051770), which D9 tags 'PMI state' even though 'State-level bed net information'!B13/F13 explicitly classifies Borno as 'WB' (World Bank). Consistently, in givewell-itn-2026, Inputs!O3's note lists the 11 PMI states (Benue, Nasarawa, Plateau, Bauchi, Kebbi, Sokoto, Zamfara, Ebonyi, Akwa Ibom, Cross River, Oyo)—excluding Borno, which is modelled separately in column T (T138 = 2051770)—and the PMI-states 1-59 month population denominator in Inputs!O139 (11309555) likewise excludes Borno. Including Borno's 2,051,770 children in O138 while excluding Borno from O139 inflates the PMI-states SMC overlap ratio Malaria mortality!O34 from 61.09% to 79.23%.
 
 ### inputs-r114-anambra-holds-bauchi
 
@@ -136,6 +175,37 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** E13 does describe the physical factor H30. The mismatch occurs when H16 and H17 use that factor alone for effective coverage, which H18 supplies to Main CEA H78. Funded coverage uses Durability rows 47–49. The parallel, unused trial calculation H46 preserves the 15% insecticide-only share even when the barrier deteriorates. The difference is exactly 0.15 times (1 minus H30). I found no rationale for using different definitions in the trial denominator and program calculation. If H13 changes, update E13 to describe full protection too.
 
+### inputs-l164-old-drc-net-use
+
+**Confirmed twice** · category `stale-value` · impact `moderate` · author confidence `medium` · cells `Inputs!L164:M164`
+
+**Claim.** The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, which was the national DRC figure in the December 2024 version of the model.
+
+**Evidence.**
+
+- `Inputs!E164`: `value 'Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets'`
+- `Inputs!AE164`: `value 'GBD 2023 (DRC); GBD 2021 (rest)'`
+- `Inputs!K2`: `value 'DRC'`
+- `Inputs!L3`: `value 'Ituri'`
+- `Inputs!M3`: `value 'Kasai Oriental'`
+- `Inputs!K164`: `value 0.647599561081538`
+- `Inputs!L164`: `value 0.67518`
+- `Inputs!M164`: `value 0.67518`
+- `Main CEA!L105`: `=Inputs!L164`
+- `Main CEA!L107`: `=L104/(1-L106)`
+
+**Expected.** The GBD 2023 figure for DRC in L164 and M164, as in K164. If the older figure was kept on purpose, the source label should say so.
+
+**Explanation.** All three columns K, L and M sit under the heading DRC. The published December 2024 nets model (a copy is in this repository at targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J166:L166) has 0.67518 in all three, labelled GBD 2021. So 0.67518 is the old national figure and not a figure worked out for either province. In the 2026 model only K164 changed, and the label became 'GBD 2023 (DRC); GBD 2021 (rest)'. Net use is used to undo the effect of existing nets on the GBD death rate, so it should be from the same GBD round as that rate. In the province columns the rate is already GBD 2023: rows 121 to 130 look up the same 2023 figures in L and M as in K, and rows 132 and 133 hold the new national adjustments in L and M, with a note that the national value stands in until there is a subnational one. Comparing the two versions row by row, the other baseline-mortality rows that depend on GBD were updated in L and M together with K. The exception is the row above, 163 (deaths averted by vaccines): K163 is now -0.051488, while L163 and M163 keep the December 2024 national value, -0.107855. That row has no label that contradicts it, so it is not part of this claim, but it looks like the same omission. Innocent reading considered: the provinces may be kept on older data on purpose. No note says so, and the label says the opposite. The source file is not public, so K164 itself could not be checked.
+
+**Impact basis.** recalc.py, L164:M164 set to =$K164: Main CEA!L239 17.46647272 -> 17.01143212 (-2.61%), M239 13.7276516 -> 13.38324994 (-2.51%), L260 3328.194917 -> 3417.221156, M260 4912.837075 -> 5039.262961. For comparison, not claimed: L163:M163 set to =$K163 gives L239 18.36822117 (+5.16%) and M239 14.31593398 (+4.29%).
+
+**Proposed fix.** `Inputs!L164:M164` → `=$K164`
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently checked Inputs rows 121-135 and 162-164 in givewell-itn-2026 against the December 2024 public nets model (targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J166:L166). In the December 2024 model, all three DRC columns—national DRC (J166), Ituri (K166), and Kasai Oriental (L166)—held the national GBD 2021 net-use estimate 0.67518 under source label 'GBD 2021'. In givewell-itn-2026, Inputs!AE164 was updated to 'GBD 2023 (DRC); GBD 2021 (rest)' and national DRC in K164 was updated to 0.647599561081538, while Ituri (L164) and Kasai Oriental (M164) still hold 0.67518. Yet Ituri and Kasai Oriental already use GBD 2023 national population and malaria mortality figures in Inputs rows 121-130 (L121:M130 = K121:K130) and national DRC proxy adjustments in rows 132-133 (explicitly noted in L132:M133). Because Main CEA!L107:M107 divides the GBD 2023 mortality rate by one minus baseline net protection derived from row 164 (Main CEA!L105:M105), leaving the old GBD 2021 national figure 0.67518 in L164:M164 mismatches both the GBD 2023 mortality rate in those columns and the source tag in AE164. (As the finding notes, L163:M163 similarly retained the December 2024 national figure -0.107855 when K163 was updated to -0.051488.)
+
+> **Review (gpt-6): confirmed, medium confidence.** K:M are all headed DRC and the population lookups in rows 121–123 agree across the three columns. The earlier 1gMS_XmXwT Inputs J166:L166 all have 0.67518. Only K164 changed when the source label changed for DRC. That is strong evidence of a partial update. The 2017–2021 u5_use mean in the linked public national table is about 0.64128 and whence.py cannot verify either input. I confirm the carryover against the stated source scope, with the K164 substitution conditional on both provinces still using the national estimate.
+
 ### inputs-t200-wastage-contradicts-note
 
 **Confirmed twice** · category `transcription-error` · impact `unknown` · author confidence `medium` · cells `Inputs!T200, Inputs!Z200, Inputs!E200`
@@ -161,6 +231,41 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): confirmed, high confidence.** E200 says loss before receipt is already included in cost per net. Borno and Kogi nevertheless have separate −15% inputs that flow through row 199 to the sum in row 208. I checked the prior model, where the same note accompanied a shared zero, and found no state-level explanation here. The round value has many unrelated source matches. The unpublished cost analysis prevents determining whether there is double counting. I confirm the contradiction only. Two specific deviations in a newly disaggregated row make a stale note plausible.
 
 > **Review (gemini-4-carbon): confirmed, high confidence.** Verified on the Inputs and Main CEA tabs and against the earlier ITN CEA snapshot in sources/1VEtie59Tg. In 1VEtie59Tg (Inputs row 170), this wastage parameter was a single all-locations cell (H170 = 0, I170:P170 = '-') carrying the exact same note on E170 ('Our cost per net analysis already accounts for nets that are purchased and do not reach households, so we do not need to adjust for that here.'). In the 2026 model, unlike neighbouring grantee-level wastage rows (198, 199, 205-207) that remain 0 in column H and '-' across I:AC, row 200 was deliberately expanded into a per-location row wired into Main CEA!I199:AC199 and summed in Main CEA!I208:AC208, with -0.15 entered in T200 (Borno) and Z200 (Kogi) and 0 in the other 19 locations. However, the unconditional note on E200 was left unchanged and no cell notes were added on T200 or Z200 (by contrast with the DRC-specific adjustments in L202:M202 and K203:M203 immediately below, which carry explicit explanatory cell notes). Because AE200 lists 'GW guesstimate' and the cost-per-net workbook cited in Inputs!AF16 is non-public, the snapshot cannot settle whether the note is stale or whether -0.15 double-counts pre-household net loss in Borno and Kogi; transcription-error with unknown impact size and both readings stated is appropriate.
+
+### inputs-k11-shares-exceed-total
+
+**Confirmed twice** · category `other` · impact `small` · author confidence `high` · cells `Inputs!K11:M13, Inputs!O11:O13`
+
+**Claim.** The three funding shares sum to 100.15947% for Nigeria's PMI states and 100.01719% for each DRC column, so the component amounts exceed total spending.
+
+**Evidence.**
+
+- `Inputs!O11`: `value 0.962933`
+- `Inputs!O12`: `value 0`
+- `Inputs!O13`: `value 0.0386617`
+- `Inputs!N11`: `value 0.9613383`
+- `Inputs!N13`: `value 0.0386617`
+- `Inputs!K11`: `value 0.944143`
+- `Inputs!K12`: `value 0`
+- `Inputs!K13`: `value 0.0560289`
+- `Inputs!P13`: `=100%-P11`
+- `Main CEA!O16`: `value 1038493.852`
+- `Main CEA!O19`: `value 1000000`
+- `Main CEA!O20`: `value 0`
+- `Main CEA!O21`: `value 40149.93774`
+- `Inputs!M3`: `value 'PMI states'`
+- `Inputs!M11`: `value 0.9613383`
+- `Inputs!M13`: `value 0.0386617`
+
+**Expected.** Reconcile the entered cost shares to 100% in each column using the underlying cost analysis. With the grantee and other philanthropy shares fixed, the government residuals would be 3.7067% for O and 5.5857% for K:M.
+
+**Explanation.** Rows 11–13 divide total costs among the grantee, other philanthropic actors and government. E11 explains that the public version assigns all non-governmental costs to the grantee. Seventeen columns sum to one, including Zambia where row 13 explicitly computes the remainder. The excesses in K:M and O are much larger than the precision of the entered shares allows. For O, Main CEA rows 19–21 total $1,040,149.94 against $1,038,493.85 in row 16. The previous model used 0.0386617 with a different grantee fraction in both Nigerian groups. The private cost analysis is unavailable, so the inconsistent totals are clear but which share needs updating is uncertain.
+
+**Impact basis.** Recalculating government as 1 minus rows 11 and 12 moves Main CEA!O239 from 15.23918852 to 15.24120049 (+0.0132%) and O260 from 4171.376977 to 4170.826319. K239 moves from 16.31792191 to 16.31815693 and K260 from 3881.70467 to 3881.648764. Recomputing the grantee shares instead gives O239 of 15.26293021 (+0.156%) and O260 of 4164.888345, with changes below 0.02% in K:M.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Summed rows 11-13 for every column from the entered values. K:M give 0.944143+0+0.0560289 = 1.0001719 and O gives 0.962933+0+0.0386617 = 1.0015947; all other columns sum to 1. The rows are labelled as percentages of total costs split among grantee, other philanthropy and government, and the E11 note says all non-governmental costs are assigned to the grantee, so they must exhaust the total; P13 is even written as =100%-P11. For O the origin is visible: O13 equals N13 and the PMI-state government share in the 2024 model (0.0386617, paired there with 0.9613383), while O11 is a new number, so one half of the pair was updated and the other was not. The entries carry six or seven digits, so this is not rounding. The analysis behind the shares is not public, so which side is right cannot be settled, as the finding says. 'stale-value' or 'transcription-error' would fit at least as well as 'other'.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently checked all 21 location columns (I:AC) of Inputs rows 11-13 and Main CEA rows 16 and 19-21, and compared against prior public nets models (sources/1VEtie59Tg and 1gMS_XmXwT). Rows 11-13 partition total campaign costs into grantee, other philanthropic, and domestic government shares. In 17 of the 21 columns (I, J, N, P, Q:AC), the three shares sum to 100% exactly (with Zambia P13 written as =100%-P11). In the earlier model 1VEtie59Tg, Nigeria GF states and PMI states both held 0.9613383 + 0 + 0.0386617 = 1.0000000 and DRC held 0.9449092 + 0 + 0.0550908 = 1.0000000. When PMI states grantee share (Inputs!O11) was updated to 0.962933, government share (Inputs!O13) remained at the old 0.0386617, making O11:O13 sum to 1.0015947 (100.15947%); similarly, DRC columns K11:M13 hold 0.944143 + 0 + 0.0560289 = 1.0001719 (100.01719%, more than 300x larger than 6-decimal rounding tolerance). As a result, actor spending in Main CEA rows 19-21 exceeds total spending in row 16 ($1,040,149.94 vs $1,038,493.85 in O, and $1,059,343.66 vs $1,059,161.59 in K:M).
 
 ### sensitivity-analysis-o10-not-rebased
 
@@ -229,6 +334,34 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** I compared the high/low ratio in row 15 with the ratio of 1 plus the two row 33 endpoints. Five pairs agreed to five decimal places. O:Q gave 1.29581 against 1.32886. A shared scale factor cancels, and solving the endpoint ratio for the central value gives 0.347158. The exact match to the alternative mortality weighting is strong evidence against random simulation noise. It identifies a mismatch in the imported sensitivity calculation. I cannot date the run or independently establish the effect on the full-distribution percentiles in row 24.
 
+### coverage-q61-funding-gap-unused
+
+**Confirmed twice** · category `other` · impact `latent` · author confidence `high` · cells `Coverage!Q62:AC62, Coverage!Q61:AC61`
+
+**Claim.** The adjustment for funding gaps in routine net distribution (Coverage row 61, from Inputs row 116) is not used by any formula: row 62, the routine-channel coverage it sits directly above, leaves it out.
+
+**Evidence.**
+
+- `Coverage!Q61`: `=Inputs!Q116`
+- `Coverage!Q62`: `=Q53*Q56*Q57*Q58*(1+$H59)*Q60`
+- `Coverage!E61`: `value 'Adjustment for funding gaps for routine ITN distribution'`
+- `Inputs!Q116`: `value 0`
+- `DRC!I44`: `=$H18*$H19*$H8*(1+$H20)`
+- `DRC!E20`: `value 'Adjustment for funding gaps for routine ITN distribution'`
+- `Routine coverage!J53`: `=(J52/3)-1`
+
+**Expected.** Row 62 should also multiply by (1 + row 61), as it already does for the adjustment in row 59.
+
+**Explanation.** Rows 53 to 61 list the parts of routine-channel coverage, and row 62 multiplies them together. Row 62 uses rows 53, 56, 57, 58, 59 and 60 but not row 61. trace.py shows that nothing else in the workbook reads row 61, and that Inputs row 116 is read only by row 61. So whatever is typed in Inputs row 116 has no effect. GiveWell's own companion workbook shows how the adjustment is meant to work. The analysis of age skew in routine coverage (sources/1fou-tXq06), which links its figure to this model's Inputs row 116 and Coverage row 61, multiplies access, use and nets remaining by (1 + funding-gap adjustment). The workbook that row 116 cites (sources/1-tQ7d5CMN) works the adjustment out as years funded divided by 3, minus 1, so it is a cut to be applied as (1 + x). Checked for an innocent explanation: no note on either row says the adjustment is switched off, and the authors did enter a value (0) for each of the thirteen Nigerian states. Columns I:P hold a dash in Inputs row 116, so the fix is given only for the states; those columns would need a 0 in place of the dash before the same formula could be used there. The cited workbook has -24% for DRC, where this model has a dash, while the newer age-skew workbook has 0 for DRC. I cannot tell which is meant, so I make no claim about the DRC value.
+
+**Impact basis.** All thirteen state values are 0 today, so recalc.py with the corrected formula changes nothing. With Inputs!Q116:AC116 set to -0.2: without the fix no cell in Coverage row 62 or Main CEA row 239 moves; with the fix Coverage!Q62 goes 0.1008 -> 0.0807, Abia (Main CEA!Q239) 19.49 -> 20.17 (+3.5%) and Borno (T239) 18.04 -> 18.94 (+5.0%). For scale, the cited workbook's -24% for DRC, if it were entered and wired in, would move K239 16.32 -> 17.12 (+4.9%).
+
+**Proposed fix.** `Coverage!Q62:AC62` → `=Q53*Q56*Q57*Q58*(1+$H59)*Q60*(1+Q61)`
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently verified using rows.py and trace.py on givewell-itn-2026 and its cited companion workbooks (sources/1-tQ7d5CMN and sources/1fou-tXq06). Inputs!Q116:AC116 ('Adjustment for funding gaps for routine ITN distribution', currently entered as 0 for all 13 single Nigerian states while H116:P116 hold '-') is read only by Coverage!Q61:AC61 (=Inputs!Q116), and trace.py confirms that 0 cells anywhere in the workbook read Coverage!Q61:AC61. Immediately below row 61, Coverage!I62:AC62 ('Effective ITN coverage rate from routine channels among people under age 5') multiplies every other routine-channel component in rows 53 and 56:60 (=Q53*Q56*Q57*Q58*(1+$H59)*Q60 in Q62) while omitting row 61. Both cited source workbooks confirm how row 61 is intended to enter: sources/1-tQ7d5CMN (Routine coverage!J53, =(J52/3)-1) defines the funding-gap adjustment as a proportional reduction relative to 3 funded years, and sources/1fou-tXq06 (DRC!E20 and DRC!I44, =$H18*$H19*$H8*(1+$H20)) multiplies routine coverage by (1 + funding-gap adjustment). Because I116:P116 hold '-' text placeholders, scoping the formula fix to Coverage!Q62:AC62 (=Q53*Q56*Q57*Q58*(1+$H59)*Q60*(1+Q61)) unless numeric values replace '-' in I116:P116 is also accurate, and no note indicates the adjustment was intentionally disconnected.
+
+> **Review (gpt-6): confirmed, high confidence.** Inputs Q116 has a single reader, Coverage Q61, which itself has none. The routine coverage product ends at row 60 throughout Q:AC. I checked the sign against Routine coverage J53, where 2.28 funded years give −0.24, and the DRC companion tab applies 1 plus the adjustment directly in I44. That construction supports a missing factor here. A blanket extension to I:P would require handling the text dashes in those columns.
+
 ### inputs-p92-standard-share-typed-zero
 
 **Confirmed twice** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Inputs!J92, Inputs!P92:AC92`
@@ -257,6 +390,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gemini-4-carbon): confirmed, high confidence.** Verified Inputs rows 89-92 and Insecticide resistance rows 61-69. In columns I (Chad) and K:O (DRC, Ituri, Kasai Oriental, GF states, PMI states), Inputs row 92 ('Expected proportion of standard ITNs purchased for distributions') computes the residual share =1-SUM(<col>89:<col>91) so the four net-type shares always sum to 100%. In column J (Côte d'Ivoire) and columns P:AC (Zambia and all 13 single Nigerian states), row 92 instead holds a typed 0. Because J90=1, P89=1, and Q90:AC90=1 today, the residual is currently 0; however, Insecticide resistance!I67:AC69 takes SUMPRODUCT over the four net-type shares without normalizing by their sum, so if any share in J89:J91 or P89:AC91 is reduced below 100% (note C88 describes this section as best guesses from conversations with AMF), the missing fraction receives 0% resistance loss rather than the standard-net resistance penalty.
 
+### simple-cea-h7-grant-size-typed
+
+**Confirmed twice** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Simple CEA!H7`
+
+**Claim.** The shared grant size in Simple CEA!H7 is typed in as $1,000,000 instead of being read from Inputs!H8, so if the grant size is changed on the Inputs tab, Simple CEA keeps reporting people reached and deaths averted for the old amount.
+
+**Evidence.**
+
+- `Simple CEA!H7`: `value 1000000`
+- `Simple CEA!G7`: `value 'input'`
+- `Simple CEA!I7`: `=Inputs!I8`
+- `Simple CEA!I11`: `=IF(I7="-",$H7/I10,I7/I10)`
+- `Inputs!H8`: `value 1000000`
+- `LeverageFunging!H8`: `=Inputs!H8`
+
+**Expected.** =Inputs!H8, like the rest of row 7.
+
+**Explanation.** Row 7 is tagged 'input', which the Key tab defines as a value pulled from the Inputs sheet. Every location column in the row reads Inputs row 8, and they all hold a dash, so rows 11, 20 and 22 use H7 for every location. H7 is the one cell in the row that is typed. GiveWell's December 2024 public version of this model has =Inputs!H8 in this cell, so the link was lost later. (The retired model before that had typed amounts in every column.) No note explains the typed number. The finding main-cea-h8-disconnected-grant-size reports the same slip in Main CEA!H8. This is a second cell that needs its own fix: if only Main CEA!H8 is relinked, the two tabs will disagree as soon as the grant size changes.
+
+**Impact basis.** Nothing changes today, because both cells hold $1,000,000. With Inputs!H8 set to 2,000,000 and Main CEA!H8 linked to it, recalc.py gives 442.7 under-5 deaths averted for Chad in Main CEA!I110 but still 221.4 in Simple CEA!I17. With H7 linked too, both give 442.7, and people reached (I11) goes 58,797 -> 117,594. Cost-effectiveness (I40) and cost per life saved (I41) do not depend on the grant size and stay at 14.53 and $3,742.
+
+**Proposed fix.** `Simple CEA!H7` → `=Inputs!H8`
+
+> **Review (gpt-6): confirmed, high confidence.** The numeric match to Inputs H8 conceals a missing link. H7 is tagged as an input and feeds all 21 locations through the fallback in rows 11, 20 and 22. In the 1gMS_XmXwT copy, H7 links directly to H8. Relinking only the main sheet allows the two sets of grant totals to diverge, so this cell needs separate attention.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently verified Simple CEA rows 6-41, Inputs row 8, Main CEA row 8, and LeverageFunging row 8, and checked against the December 2024 public nets model (1gMS_XmXwT, Simple CEA!H7:N7). Simple CEA row 7 ('Grant size', tagged G7 = 'input', which Key defines as a value pulled from Inputs) pulls =Inputs!I8 across every location column I7:AC7, whereas the shared 'All locations' cell H7 holds a typed literal 1000000 instead of =Inputs!H8 (unlike LeverageFunging!H8 and the December 2024 model's Simple CEA!H7, both of which use =Inputs!H8). Because Inputs!I8:AC8 all hold '-', Simple CEA!I11:AC11 (=IF(I7="-",$H7/I10,I7/I10)) falls back to $H7 for all 21 locations, so changing Inputs!H8 fails to update people reached (row 11) and deaths averted (row 17) on Simple CEA.
+
 ### coverage-n67-typed-over-inputs-dash
 
 **Confirmed twice** · category `hardcoded-value` · impact `latent` · author confidence `medium` · cells `Coverage!N67`
@@ -284,42 +444,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Both branches of N68 use N67. This puts N in the group I:P with a live adjustment, unlike Q:AC where the formula omits it. The other seven active columns link to row 115, consistent with Key F57. N115 has a dash and no readers. The source matches do not establish a different parameter. Moving the existing -0.5 to the input sheet and linking N67 preserves the assumption while making it editable there.
 
-### inputs-o138-borno-in-pmi-total
+### main-cea-e108-no-nets-not-no-distribution
 
-**Confirmed once** · category `source-error` · impact `moderate` · author confidence `high` · cells `Inputs!O138`
+**Confirmed twice** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Main CEA!E108, Main CEA!E122:E125`
 
-**Claim.** Inputs!O138 copies a PMI-state target that includes 2,051,770 children in Borno because the cited workbook classifies Borno as PMI despite its own funding table assigning it to WB.
+**Claim.** The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.
 
 **Evidence.**
 
-- `Inputs!O3`: `value 'PMI states'`
-- `Inputs!O138`: `value 8960943`
-- `Inputs!O139`: `value 11309555`
-- `Inputs!T3`: `value 'Borno'`
-- `Inputs!T138`: `value 2051770`
-- `Inputs!AF138`: `value "GW's analysis of Nigerian state-level population estimates"`
-- `Calculations!A9`: `value 'Target population of 3-59 month-olds for SMC (2021), philanthropic funding, Borno'`
-- `Calculations!B9`: `value 2051770`
-- `Calculations!D9`: `value 'PMI state'`
-- `Calculations!B19`: `=B6+sumif(D8:D17,"PMI state",B8:B17)`
-- `Calculations!B19`: `value 8960943`
-- `State-level bed net information!F3`: `value 'Source of funding'`
-- `State-level bed net information!B13`: `value 'Borno'`
-- `State-level bed net information!F13`: `value 'WB'`
-- `Malaria mortality!O31`: `=Inputs!O138`
-- `Malaria mortality!O32`: `=Inputs!O139`
-- `Malaria mortality!O34`: `value 0.7923338275`
-- `Malaria mortality!O42`: `=O40*(1-$H41)`
+- `Main CEA!E108`: `value 'Expected annual malaria deaths among people under age 5 in the target population in the absence of an ITN distribution'`
+- `Main CEA!T108`: `=T55*T107`
+- `Main CEA!E107`: `value 'Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs'`
+- `Main CEA!T107`: `=T104/(1-T106)`
+- `Main CEA!E122`: `value 'Malaria incidence among people under age 5 in the absence of a distribution'`
+- `Main CEA!T122`: `=(T118/100000)/(1-T$120)*(1+T$121)`
+- `Coverage!E71`: `value 'Effective ITN coverage rate among people under age 5 in the absence of a distribution'`
+- `Coverage!T71`: `value 0.3400405029`
 
-**Expected.** In the population workbook change Calculations D9 to the WB category shown for Borno, then copy the recalculated PMI subtotal of 6909173 into O138. Retain the separate Borno target in T138.
+**Expected.** The labels in E108 and E122:E125 should end 'in the absence of ITNs', as E107 does.
 
-**Explanation.** Whence confirms O138 and T138 faithfully copy B19 and B9. The source's D9 note refers to its State-level bed net information tab. I matched every named state in D8:D17 to that table by name. Borno is the only inconsistent classification. The O3 note in the model lists eleven PMI states and excludes Borno. The sum of those eleven 1–59 month populations in Nigeria 2023 E11:O11 is 11309555.16, matching O139 and likewise excluding Borno. The mismatch therefore inflates the numerator of the PMI overlap calculation even if each location column is considered separately. This does not depend on adding the results for two different grants.
+**Explanation.** Row 107 divides the observed death rate by one minus the effect of all nets now in use, and is correctly labelled 'in the absence of ITNs'. Row 108 multiplies that rate by the number of children, but its label changes to 'in the absence of an ITN distribution'. Rows 122 and 123 remove the effect of all nets in the same way for incidence, and rows 124 and 125 multiply by the population; all four say 'in the absence of a distribution'. In this workbook that phrase means something else: Coverage row 71 gives the effective coverage that would exist 'in the absence of a distribution', from routine nets and other sources, and it is well above zero. The calculation itself is right: the reductions in rows 109, 126 and 127 are stated relative to a population without nets. The label misleads a reader who takes row 108 as the deaths to expect if the grant were not made, or row 109 as a percentage fall from that level.
 
-**Impact basis.** Recalc in 1xlIU3kEZF with Calculations D9 set to WB state moves B19 from 8960943 to 6909173 and leaves B20 at 6450000. In the model changing only Inputs O138 moves Malaria mortality O34 from 0.7923338275 to 0.6109146646 and O42 from 0.0003771509019 to 0.0002907953804. Main CEA O239 rises from 15.23918852 to 15.39566694 (+1.03%) and O260 falls from 4171.376977 to 4111.425645 (−1.44%). All other locations in both rows are unchanged.
+**Impact basis.** Only label text is wrong and no formula reads it. To show the size of the misreading: deaths without this distribution, with the model's own counterfactual coverage from row 61, would be =T55*T107*(1-$H$84*(1+AVERAGE(T87,T91,T95))*T61). recalc.py gives T108 535.6316929 -> 418.6260008 (-21.8%) for Borno and K108 551.6042079 -> 492.6683272 (-10.7%) for DRC.
 
-**Proposed fix.** `Inputs!O138` → `6909173`
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently verified Main CEA rows 86-96, 104-110, and 118-129 alongside Coverage row 71. Main CEA!I107:AC107 (=I104/(1-I106)) divides observed under-5 malaria mortality by one minus the protective effect of all existing ITN usage, and E107 accurately labels this 'Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs'. Row 108 (=I55*I107) multiplies target under-5 population directly by that zero-ITN mortality rate, so it gives annual deaths in the absence of all ITNs rather than in the absence of the grant-funded distribution. Likewise, Main CEA!I122:AC123 (=(I118/100000)/(1-I$120)*(1+I$121) and =(I119/100000)/(1-I$120)*(1+I$121)) back out all baseline ITN protection in row 120, and rows 124-125 multiply those zero-ITN incidence rates by population. Elsewhere in the workbook (e.g. Coverage!E71, 'Effective ITN coverage rate among people under age 5 in the absence of a distribution', where Coverage!T71 = 0.3400405029), 'in the absence of a distribution' denotes the non-zero counterfactual coverage from routine channels and existing nets. Because the incremental mortality and incidence reductions in Main CEA rows 88, 92, 96, 109, and 126-127 are already scaled relative to the zero-ITN rate, the downstream deaths and cases averted in rows 110 and 128-129 are mathematically right; only the labels in Main CEA!E108 and E122:E125 misdescribe the zero-ITN baseline as the no-distribution counterfactual.
 
-> **Review (claude-fable-5-2): confirmed, high confidence.** Checked in both workbooks. Calculations!B19 in 1xlIU3kEZF sums the rows tagged 'PMI state', and D9 tags Borno that way. The note on D9 sends the reader to the 'State-level bed net information' tab, where Borno (row 13) is funded by 'WB'. I compared the other tagged states with that tab: Bauchi, Kebbi, Nasarawa, Plateau, Sokoto and Oyo are PMI there, Kogi and FCT are IsDB, so Borno is the only wrong tag. The model agrees that Borno is not a PMI state: the O3 note lists eleven states without it, and it has its own column T with the same 2,051,770. The denominator O139 excludes it too: Nigeria 2023 row 11 summed over those eleven states gives 11,309,555. The ratio in Malaria mortality!O34 therefore has Borno in the numerator only, which no reading of the label supports. One note on the history: the source's own older denominator (B2, 9,922,172.5) is described as the PMI-state sum as well, so the slip predates the 2026 model.
+> **Review (gpt-6): confirmed, high confidence.** T108 multiplies the population by the no-ITN rate in T107. Rows 122–125 similarly remove baseline protection using row 120 and scale the resulting rates by population. The workbook gives ‘absence of a distribution’ a distinct meaning in Coverage 71, where routine and other sources still supply coverage. T61 carries 34.0% from that calculation. A reader could reasonably take the labels to describe this counterfactual. The correction belongs in the text alone.
 
 ### inputs-k34-missing-final-adjustment
 
@@ -352,35 +502,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Inputs!K34` → `-0.1765092543`
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** The main innocent explanation would be that K34 was taken from an older run of the age-skew workbook with different inputs. That does not hold for this column: I compared the source's 'Inputs from CEA' column I with the model's current DRC column (usage in Main CEA!K44; Coverage!K24, K31, K38, K26, K33, K40, K53, K56) and those values are identical, and setting only the source's H91 to zero reproduces K34 to ten decimals. So K34 is this workbook's own DRC result without the -15% step. No cell in the current source displays that intermediate product, so the likeliest history is that row 91 was added to the source after K34 was pasted, which makes K34 stale rather than copied from a wrong row; the December 2024 version (1mLHEYGMzt) indeed ends at H89*(1+H90). I checked whether leaving the step out could be deliberate: the model's own note on J34 says the age-skew sheet is 'overconservative' about older children and routine nets, which is the reason the source gives for the -15%, so omitting it for DRC runs against the authors' stated view. Two reservations keep this at medium. Chad, PMI states and Zambia (I34, O34, P34) also differ from the source's final row, by other ratios (and L34:M34 have no column there), so the authors may simply not have refreshed row 34 after the source changed; if so the remedy is to refresh the whole row, not K34 alone. And there is no note saying which version the row was meant to follow.
-
-### inputs-l164-old-drc-net-use
-
-**Confirmed once** · category `stale-value` · impact `moderate` · author confidence `medium` · cells `Inputs!L164:M164`
-
-**Claim.** The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, which was the national DRC figure in the December 2024 version of the model.
-
-**Evidence.**
-
-- `Inputs!E164`: `value 'Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets'`
-- `Inputs!AE164`: `value 'GBD 2023 (DRC); GBD 2021 (rest)'`
-- `Inputs!K2`: `value 'DRC'`
-- `Inputs!L3`: `value 'Ituri'`
-- `Inputs!M3`: `value 'Kasai Oriental'`
-- `Inputs!K164`: `value 0.647599561081538`
-- `Inputs!L164`: `value 0.67518`
-- `Inputs!M164`: `value 0.67518`
-- `Main CEA!L105`: `=Inputs!L164`
-- `Main CEA!L107`: `=L104/(1-L106)`
-
-**Expected.** The GBD 2023 figure for DRC in L164 and M164, as in K164. If the older figure was kept on purpose, the source label should say so.
-
-**Explanation.** All three columns K, L and M sit under the heading DRC. The published December 2024 nets model (a copy is in this repository at targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J166:L166) has 0.67518 in all three, labelled GBD 2021. So 0.67518 is the old national figure and not a figure worked out for either province. In the 2026 model only K164 changed, and the label became 'GBD 2023 (DRC); GBD 2021 (rest)'. Net use is used to undo the effect of existing nets on the GBD death rate, so it should be from the same GBD round as that rate. In the province columns the rate is already GBD 2023: rows 121 to 130 look up the same 2023 figures in L and M as in K, and rows 132 and 133 hold the new national adjustments in L and M, with a note that the national value stands in until there is a subnational one. Comparing the two versions row by row, the other baseline-mortality rows that depend on GBD were updated in L and M together with K. The exception is the row above, 163 (deaths averted by vaccines): K163 is now -0.051488, while L163 and M163 keep the December 2024 national value, -0.107855. That row has no label that contradicts it, so it is not part of this claim, but it looks like the same omission. Innocent reading considered: the provinces may be kept on older data on purpose. No note says so, and the label says the opposite. The source file is not public, so K164 itself could not be checked.
-
-**Impact basis.** recalc.py, L164:M164 set to =$K164: Main CEA!L239 17.46647272 -> 17.01143212 (-2.61%), M239 13.7276516 -> 13.38324994 (-2.51%), L260 3328.194917 -> 3417.221156, M260 4912.837075 -> 5039.262961. For comparison, not claimed: L163:M163 set to =$K163 gives L239 18.36822117 (+5.16%) and M239 14.31593398 (+4.29%).
-
-**Proposed fix.** `Inputs!L164:M164` → `=$K164`
-
-> **Review (gpt-6): confirmed, medium confidence.** K:M are all headed DRC and the population lookups in rows 121–123 agree across the three columns. The earlier 1gMS_XmXwT Inputs J166:L166 all have 0.67518. Only K164 changed when the source label changed for DRC. That is strong evidence of a partial update. The 2017–2021 u5_use mean in the linked public national table is about 0.64128 and whence.py cannot verify either input. I confirm the carryover against the stated source scope, with the K164 substitution conditional on both provinces still using the national estimate.
 
 ### inputs-n131-unweighted-state-mortality
 
@@ -473,65 +594,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The five 0.62 inputs imply 3.1 years under E113's division by five. Even the from-birth example allows only three, and the stated prenatal adjustment shortens that interval. The other 16 locations use 2.75/5. I checked the source matches for each exception. The routine coverage matches concern ANC receipt, and the 62% in O110 is DTP3 coverage. AF114 describes a separate unpublished analysis. The discrepancy is verifiable, but the available material cannot tell us which assumption to retain.
 
-### inputs-k11-shares-exceed-total
-
-**Confirmed once** · category `other` · impact `small` · author confidence `high` · cells `Inputs!K11:M13, Inputs!O11:O13`
-
-**Claim.** The three funding shares sum to 100.15947% for Nigeria's PMI states and 100.01719% for each DRC column, so the component amounts exceed total spending.
-
-**Evidence.**
-
-- `Inputs!O11`: `value 0.962933`
-- `Inputs!O12`: `value 0`
-- `Inputs!O13`: `value 0.0386617`
-- `Inputs!N11`: `value 0.9613383`
-- `Inputs!N13`: `value 0.0386617`
-- `Inputs!K11`: `value 0.944143`
-- `Inputs!K12`: `value 0`
-- `Inputs!K13`: `value 0.0560289`
-- `Inputs!P13`: `=100%-P11`
-- `Main CEA!O16`: `value 1038493.852`
-- `Main CEA!O19`: `value 1000000`
-- `Main CEA!O20`: `value 0`
-- `Main CEA!O21`: `value 40149.93774`
-- `Inputs!M3`: `value 'PMI states'`
-- `Inputs!M11`: `value 0.9613383`
-- `Inputs!M13`: `value 0.0386617`
-
-**Expected.** Reconcile the entered cost shares to 100% in each column using the underlying cost analysis. With the grantee and other philanthropy shares fixed, the government residuals would be 3.7067% for O and 5.5857% for K:M.
-
-**Explanation.** Rows 11–13 divide total costs among the grantee, other philanthropic actors and government. E11 explains that the public version assigns all non-governmental costs to the grantee. Seventeen columns sum to one, including Zambia where row 13 explicitly computes the remainder. The excesses in K:M and O are much larger than the precision of the entered shares allows. For O, Main CEA rows 19–21 total $1,040,149.94 against $1,038,493.85 in row 16. The previous model used 0.0386617 with a different grantee fraction in both Nigerian groups. The private cost analysis is unavailable, so the inconsistent totals are clear but which share needs updating is uncertain.
-
-**Impact basis.** Recalculating government as 1 minus rows 11 and 12 moves Main CEA!O239 from 15.23918852 to 15.24120049 (+0.0132%) and O260 from 4171.376977 to 4170.826319. K239 moves from 16.31792191 to 16.31815693 and K260 from 3881.70467 to 3881.648764. Recomputing the grantee shares instead gives O239 of 15.26293021 (+0.156%) and O260 of 4164.888345, with changes below 0.02% in K:M.
-
-> **Review (claude-fable-5-2): confirmed, high confidence.** Summed rows 11-13 for every column from the entered values. K:M give 0.944143+0+0.0560289 = 1.0001719 and O gives 0.962933+0+0.0386617 = 1.0015947; all other columns sum to 1. The rows are labelled as percentages of total costs split among grantee, other philanthropy and government, and the E11 note says all non-governmental costs are assigned to the grantee, so they must exhaust the total; P13 is even written as =100%-P11. For O the origin is visible: O13 equals N13 and the PMI-state government share in the 2024 model (0.0386617, paired there with 0.9613383), while O11 is a new number, so one half of the pair was updated and the other was not. The entries carry six or seven digits, so this is not rounding. The analysis behind the shares is not public, so which side is right cannot be settled, as the finding says. 'stale-value' or 'transcription-error' would fit at least as well as 'other'.
-
-### coverage-q61-funding-gap-unused
-
-**Confirmed once** · category `other` · impact `latent` · author confidence `high` · cells `Coverage!Q62:AC62, Coverage!Q61:AC61`
-
-**Claim.** The adjustment for funding gaps in routine net distribution (Coverage row 61, from Inputs row 116) is not used by any formula: row 62, the routine-channel coverage it sits directly above, leaves it out.
-
-**Evidence.**
-
-- `Coverage!Q61`: `=Inputs!Q116`
-- `Coverage!Q62`: `=Q53*Q56*Q57*Q58*(1+$H59)*Q60`
-- `Coverage!E61`: `value 'Adjustment for funding gaps for routine ITN distribution'`
-- `Inputs!Q116`: `value 0`
-- `DRC!I44`: `=$H18*$H19*$H8*(1+$H20)`
-- `DRC!E20`: `value 'Adjustment for funding gaps for routine ITN distribution'`
-- `Routine coverage!J53`: `=(J52/3)-1`
-
-**Expected.** Row 62 should also multiply by (1 + row 61), as it already does for the adjustment in row 59.
-
-**Explanation.** Rows 53 to 61 list the parts of routine-channel coverage, and row 62 multiplies them together. Row 62 uses rows 53, 56, 57, 58, 59 and 60 but not row 61. trace.py shows that nothing else in the workbook reads row 61, and that Inputs row 116 is read only by row 61. So whatever is typed in Inputs row 116 has no effect. GiveWell's own companion workbook shows how the adjustment is meant to work. The analysis of age skew in routine coverage (sources/1fou-tXq06), which links its figure to this model's Inputs row 116 and Coverage row 61, multiplies access, use and nets remaining by (1 + funding-gap adjustment). The workbook that row 116 cites (sources/1-tQ7d5CMN) works the adjustment out as years funded divided by 3, minus 1, so it is a cut to be applied as (1 + x). Checked for an innocent explanation: no note on either row says the adjustment is switched off, and the authors did enter a value (0) for each of the thirteen Nigerian states. Columns I:P hold a dash in Inputs row 116, so the fix is given only for the states; those columns would need a 0 in place of the dash before the same formula could be used there. The cited workbook has -24% for DRC, where this model has a dash, while the newer age-skew workbook has 0 for DRC. I cannot tell which is meant, so I make no claim about the DRC value.
-
-**Impact basis.** All thirteen state values are 0 today, so recalc.py with the corrected formula changes nothing. With Inputs!Q116:AC116 set to -0.2: without the fix no cell in Coverage row 62 or Main CEA row 239 moves; with the fix Coverage!Q62 goes 0.1008 -> 0.0807, Abia (Main CEA!Q239) 19.49 -> 20.17 (+3.5%) and Borno (T239) 18.04 -> 18.94 (+5.0%). For scale, the cited workbook's -24% for DRC, if it were entered and wired in, would move K239 16.32 -> 17.12 (+4.9%).
-
-**Proposed fix.** `Coverage!Q62:AC62` → `=Q53*Q56*Q57*Q58*(1+$H59)*Q60*(1+Q61)`
-
-> **Review (gpt-6): confirmed, high confidence.** Inputs Q116 has a single reader, Coverage Q61, which itself has none. The routine coverage product ends at row 60 throughout Q:AC. I checked the sign against Routine coverage J53, where 2.28 funded years give −0.24, and the DRC companion tab applies 1 plus the adjustment directly in I44. That construction supports a missing factor here. A blanket extension to I:P would require handling the text dashes in those columns.
-
 ### main-cea-h8-disconnected-grant-size
 
 **Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Main CEA!H8`
@@ -559,31 +621,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Main CEA!H8` → `=Inputs!H8`
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Main CEA!H8 is a typed 1000000 in a row tagged 'input', while I8:AC8 beside it read Inputs row 8, the other entries in column H of that tab are links (H11, H12, H13, H28, H35 and so on), LeverageFunging!H8 is =Inputs!H8, and the 2024 nets model (1VEtie59Tg) and the current chemoprevention model both have =Inputs!H8 in this very cell. No note explains the exception. The typed copy is the live one: I16:AC16 use $H8 because every location's grant size is a dash, whereas Inputs!H8, where a user would change the grant, reaches only LeverageFunging!H8, which nothing reads. The finding is also right that the cost-effectiveness ratios cannot move, so 'latent' applies to the spending, net and outcome counts only.
-
-### simple-cea-h7-grant-size-typed
-
-**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Simple CEA!H7`
-
-**Claim.** The shared grant size in Simple CEA!H7 is typed in as $1,000,000 instead of being read from Inputs!H8, so if the grant size is changed on the Inputs tab, Simple CEA keeps reporting people reached and deaths averted for the old amount.
-
-**Evidence.**
-
-- `Simple CEA!H7`: `value 1000000`
-- `Simple CEA!G7`: `value 'input'`
-- `Simple CEA!I7`: `=Inputs!I8`
-- `Simple CEA!I11`: `=IF(I7="-",$H7/I10,I7/I10)`
-- `Inputs!H8`: `value 1000000`
-- `LeverageFunging!H8`: `=Inputs!H8`
-
-**Expected.** =Inputs!H8, like the rest of row 7.
-
-**Explanation.** Row 7 is tagged 'input', which the Key tab defines as a value pulled from the Inputs sheet. Every location column in the row reads Inputs row 8, and they all hold a dash, so rows 11, 20 and 22 use H7 for every location. H7 is the one cell in the row that is typed. GiveWell's December 2024 public version of this model has =Inputs!H8 in this cell, so the link was lost later. (The retired model before that had typed amounts in every column.) No note explains the typed number. The finding main-cea-h8-disconnected-grant-size reports the same slip in Main CEA!H8. This is a second cell that needs its own fix: if only Main CEA!H8 is relinked, the two tabs will disagree as soon as the grant size changes.
-
-**Impact basis.** Nothing changes today, because both cells hold $1,000,000. With Inputs!H8 set to 2,000,000 and Main CEA!H8 linked to it, recalc.py gives 442.7 under-5 deaths averted for Chad in Main CEA!I110 but still 221.4 in Simple CEA!I17. With H7 linked too, both give 442.7, and people reached (I11) goes 58,797 -> 117,594. Cost-effectiveness (I40) and cost per life saved (I41) do not depend on the grant size and stay at 14.53 and $3,742.
-
-**Proposed fix.** `Simple CEA!H7` → `=Inputs!H8`
-
-> **Review (gpt-6): confirmed, high confidence.** The numeric match to Inputs H8 conceals a missing link. H7 is tagged as an input and feeds all 21 locations through the fallback in rows 11, 20 and 22. In the 1gMS_XmXwT copy, H7 links directly to H8. Relinking only the main sheet allows the two sets of grant totals to diverge, so this cell needs separate attention.
 
 ### coverage-f4-wrong-benchmark-row
 
@@ -789,31 +826,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Inputs!E172` → `Adjustment for malaria incidence in targeted subnational areas`; `Main CEA!E121` → `Adjustment for malaria incidence in targeted subnational areas`
 
 > **Review (gpt-6): confirmed, high confidence.** J2 identifies Côte d'Ivoire. Main CEA J121 takes J172 directly and applies the -9% adjustment to both age groups in J122:J123. The cited DRC Summary C23 supplies -25%, consistent with K:M. The rounded J135 figure is plausible context for J172, but the source matches do not establish its derivation. Both E172 and Main CEA E121 should describe the broader scope and the note should distinguish the countries.
-
-### main-cea-e108-no-nets-not-no-distribution
-
-**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Main CEA!E108, Main CEA!E122:E125`
-
-**Claim.** The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.
-
-**Evidence.**
-
-- `Main CEA!E108`: `value 'Expected annual malaria deaths among people under age 5 in the target population in the absence of an ITN distribution'`
-- `Main CEA!T108`: `=T55*T107`
-- `Main CEA!E107`: `value 'Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs'`
-- `Main CEA!T107`: `=T104/(1-T106)`
-- `Main CEA!E122`: `value 'Malaria incidence among people under age 5 in the absence of a distribution'`
-- `Main CEA!T122`: `=(T118/100000)/(1-T$120)*(1+T$121)`
-- `Coverage!E71`: `value 'Effective ITN coverage rate among people under age 5 in the absence of a distribution'`
-- `Coverage!T71`: `value 0.3400405029`
-
-**Expected.** The labels in E108 and E122:E125 should end 'in the absence of ITNs', as E107 does.
-
-**Explanation.** Row 107 divides the observed death rate by one minus the effect of all nets now in use, and is correctly labelled 'in the absence of ITNs'. Row 108 multiplies that rate by the number of children, but its label changes to 'in the absence of an ITN distribution'. Rows 122 and 123 remove the effect of all nets in the same way for incidence, and rows 124 and 125 multiply by the population; all four say 'in the absence of a distribution'. In this workbook that phrase means something else: Coverage row 71 gives the effective coverage that would exist 'in the absence of a distribution', from routine nets and other sources, and it is well above zero. The calculation itself is right: the reductions in rows 109, 126 and 127 are stated relative to a population without nets. The label misleads a reader who takes row 108 as the deaths to expect if the grant were not made, or row 109 as a percentage fall from that level.
-
-**Impact basis.** Only label text is wrong and no formula reads it. To show the size of the misreading: deaths without this distribution, with the model's own counterfactual coverage from row 61, would be =T55*T107*(1-$H$84*(1+AVERAGE(T87,T91,T95))*T61). recalc.py gives T108 535.6316929 -> 418.6260008 (-21.8%) for Borno and K108 551.6042079 -> 492.6683272 (-10.7%) for DRC.
-
-> **Review (gpt-6): confirmed, high confidence.** T108 multiplies the population by the no-ITN rate in T107. Rows 122–125 similarly remove baseline protection using row 120 and scale the resulting rates by population. The workbook gives ‘absence of a distribution’ a distinct meaning in Coverage 71, where routine and other sources still supply coverage. T61 carries 34.0% from that calculation. A reader could reasonably take the labels to describe this counterfactual. The correction belongs in the text alone.
 
 ### main-cea-i30-people-per-used-net
 

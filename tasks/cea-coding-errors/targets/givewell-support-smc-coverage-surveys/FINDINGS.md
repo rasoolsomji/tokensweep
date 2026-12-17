@@ -9,6 +9,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
 | Confirmed twice | latent | `Source 2019 post-cycle coverage!C31` | [The number of children covered in Sokoto's 2019 end-of-round survey is typed as 669 but should be 696: only 696 makes the five states add up to the table's own Nigeria total of 5,177.](#source-2019-post-cycle-coverage-c31-sokoto-digits-swapped) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | latent | `Results Analysis (2015-2021)!G280` | [The 2021 overall "Average coverage across cycles" is a plain average of the five overall cycle figures, so cycle 5, which only the five-cycle Nigerian states had (18% of the children), gets a full fifth of the weight; in](#results-analysis-g280-overall-average-unweighted) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | latent | `Source 2020 post-cycle coverage!C36, Source 2020 post-cycle ` | [In the cycle three rows for Kano, Katsina, Kebbi, Sokoto and Yobe, 'Number of children covered' holds the same number as 'Number of children sampled', which would mean 100% coverage, while the coverage typed beside it is](#source-2020-post-cycle-coverage-c36-covered-repeats-sampled) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | none | `Results Analysis (2015-2021)!E20:J21, Results Analysis (2015` | [In the source rows of the 2015, 2016, 2017 and 2018 post-round tables, the entries after Chad sit one or two columns to the right of their country, so for example the 2016 Guinea report is listed under Mali and the Mali ](#results-analysis-d20-sources-under-wrong-country) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | none | `Results post-cycle coverage (20!A10` | [The note on Burkina Faso's 2019 post-cycle row says the figures exclude Mangodara health district, but the three figures come from source lines that cover all 23 districts, Mangodara included.](#results-post-cycle-a10-mangodara-not-excluded) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | none | `Results post-cycle coverage (20!F36, Results post-cycle cove` | [Four cell notes give the confidence interval (and in two cases the sample size) of a neighbouring survey result, because the note was copied from another cell and not updated.](#results-post-cycle-f36-copied-intervals) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Source 2020 post-round coverage!D25, Source 2020 post-cycle ` | [Togo's cycle four coverage in 2020 is typed as 95.5% with a 95% interval of 96.9 to 98.4, which does not contain it, while the other tab gives the same survey with the same counts as 96.9% with an interval of 95.5 to 98.](#source-2020-post-round-coverage-d25-togo-cycle-four-interval) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Calculation Nigeria 2021 post-c!F7` | [Plateau's cycle 4 post-cycle coverage for 2021 reads Nasarawa's figure (C28, 92.2%) where it should read Plateau's own (C34, 90.4%).](#calculation-nigeria-2021-f7-plateau-reads-nasarawa) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Results Analysis (2015-2021)!B63:C63, Results Analysis (2015` | [The 2017 check row "Check sum to ~100%" passes whenever the shares add to anything between 50% and 150%, because the tolerance is typed as 0.5 (50 percentage points) where 0.5% was needed.](#results-analysis-b63-checksum-tolerance-fifty-points) | 1 confirm, 0 refute, 0 unclear |
@@ -18,13 +23,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Source 2020 post-round coverage!B7:C9, Source 2020 post-roun` | [For cycles one to three in Burkina Faso and in Togo, the numbers of children sampled and covered are in each other's columns, so more children are 'covered' than were 'sampled', and the average sample sizes in E7 and E22](#source-2020-post-round-coverage-b7-sampled-covered-swapped) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Source 2020 post-round coverage!D23` | [Togo's cycle two coverage in 2020 is typed as 79.8%, but its own counts (1,569 of 1,990) and the middle of its own confidence interval (77.0 to 80.6) both give 78.8%.](#source-2020-post-round-coverage-d23-togo-cycle-two) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Results Analysis (2015-2021)!B304` | [Burkina Faso's 2021 post-cycle person-months of coverage multiplies the whole national target population by 5 cycles, although only some regions had five cycles and the rest had four.](#results-analysis-b304-five-cycles-for-all) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | latent | `Results Analysis (2015-2021)!G280` | [The 2021 overall "Average coverage across cycles" is a plain average of the five overall cycle figures, so cycle 5, which only the five-cycle Nigerian states had (18% of the children), gets a full fifth of the weight; in](#results-analysis-g280-overall-average-unweighted) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | latent | `Source 2020 post-cycle coverage!C36, Source 2020 post-cycle ` | [In the cycle three rows for Kano, Katsina, Kebbi, Sokoto and Yobe, 'Number of children covered' holds the same number as 'Number of children sampled', which would mean 100% coverage, while the coverage typed beside it is](#source-2020-post-cycle-coverage-c36-covered-repeats-sampled) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Source 2020 post-round coverage!C12:C14` | [The numbers of children covered in Chad in cycles one to three are the typed percentages of 2,169, which is Burkina Faso's sample, not of the 2,435 children sampled in Chad, so counts and coverage disagree by about 10 pe](#source-2020-post-round-coverage-c12-chad-counts-wrong-base) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | none | `Results Analysis (2015-2021)!E20:J21, Results Analysis (2015` | [In the source rows of the 2015, 2016, 2017 and 2018 post-round tables, the entries after Chad sit one or two columns to the right of their country, so for example the 2016 Guinea report is listed under Mali and the Mali ](#results-analysis-d20-sources-under-wrong-country) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | none | `Results post-cycle coverage (20!A10` | [The note on Burkina Faso's 2019 post-cycle row says the figures exclude Mangodara health district, but the three figures come from source lines that cover all 23 districts, Mangodara included.](#results-post-cycle-a10-mangodara-not-excluded) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Results post-cycle coverage (20!A27, Results cycles per chil` | [The source notes on the two "2021" headings cite Malaria Consortium's 2020 coverage report, copied from the "2020" headings above them, but the 2021 results come from the 2021 report.](#results-post-cycle-a27-cites-2020-report) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | none | `Results post-cycle coverage (20!F36, Results post-cycle cove` | [Four cell notes give the confidence interval (and in two cases the sample size) of a neighbouring survey result, because the note was copied from another cell and not updated.](#results-post-cycle-f36-copied-intervals) | 1 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -62,6 +62,157 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): confirmed, high confidence.** The five sampled counts total 5814. Deducting the other four covered counts from 5177 leaves 696 for Sokoto. The separate cycles table also gives 202 + 145 + 148 + 201 = 696 and 856 − 160 = 696. Its sample differs from B31 by three, so I would avoid treating the two denominators as identical. The independent residual and the exact digit reversal both support correcting C31.
 
 > **Review (gemini-4-carbon): confirmed, high confidence.** Independently checked all five Nigerian states' end-of-round ('EoR: at least 1 dose') rows on Source 2019 post-cycle coverage (rows 21, 26, 31, 36, 41) against the Nigeria total in row 43 and against Table 18 from the same 2019 end-of-round survey on Source 2019 SMC cycles received (rows 27-60). In column B ('Number of children surveyed'), the five states sum to 1633 + 1690 + 859 + 797 + 835 = 5814, matching Nigeria's total in B43 (5814) exactly. In column C ('Number of children covered'), 1463 + 1576 + 669 + 723 + 719 = 5150, falling short of C43 (5177) by exactly 27. On Source 2019 SMC cycles received, Sokoto's 2019 end-of-round breakdown (rows 40-44) reports 856 surveyed, 160 with 0 cycles, and 202 + 145 + 148 + 201 = 696 children receiving 1 to 4 cycles (856 - 160 = 696, matching the missing 27 = 696 - 669), while the other states match between the two tables to within 1 child (Jigawa 1463 vs 1463, Katsina 1576 vs 1577, Yobe 723 vs 723). C31 (669) is clearly a transposition of the last two digits of 696.
+
+### results-analysis-g280-overall-average-unweighted
+
+**Confirmed twice** · category `inconsistent-formula` · impact `latent` · author confidence `medium` · cells `Results Analysis (2015-2021)!G280`
+
+**Claim.** The 2021 overall "Average coverage across cycles" is a plain average of the five overall cycle figures, so cycle 5, which only the five-cycle Nigerian states had (18% of the children), gets a full fifth of the weight; in 2019 and 2020 the same cell weights each programme's average by its target population.
+
+**Evidence.**
+
+- `Results Analysis (2015-2021)!G280`: `=AVERAGE(G275:G279)`
+- `Results Analysis (2015-2021)!F226`: `=SUMPRODUCT(B226:E226,$B$220:$E$220)/$F$220`
+- `Results Analysis (2015-2021)!E172`: `=SUMPRODUCT(B172:D172,$B$166:$D$166)/$E$166`
+- `Results Analysis (2015-2021)!G273`: `value 'Overall (weighted by target population where appropriate)'`
+- `Results Analysis (2015-2021)!G279`: `value 0.9624458157`
+- `Results Analysis (2015-2021)!E274`: `value 1767091`
+- `Results Analysis (2015-2021)!G274`: `value 9611759`
+- `Results Analysis (2015-2021)!G280`: `value 0.8820903274`
+
+**Expected.** The average of the four programmes' figures in C280:F280, weighted by their target populations in C274:F274: 86.7%.
+
+**Explanation.** Column G is headed "Overall (weighted by target population where appropriate)". Row 280 gives each programme's average coverage across its cycles: 91.0% in Chad, 86.2% in Nigeria's four-cycle states, 85.6% in its five-cycle states and 87.4% in Togo. Chad is the only one above 88% and has 11% of the children, yet the overall figure is 88.2%. The reason is that G280 averages G275 to G279 with equal weights. The first four cover all 9.6 million children, but G279 (cycle 5, 96.2%) covers only the 1.8 million in Nigeria's five-cycle states. The formula looks as if it was filled across from E280, where a plain average of five cycles is right because the same children had all five. In 2018 (E117) a plain average was harmless, because every country had four cycles and both methods give the same number. For 2019 and 2020 the authors used the weighted form. Weighting by child-cycles instead of by programme gives the same answer to one decimal place (86.6% against 86.7%), so the choice between those two does not matter.
+
+**Impact basis.** With the weighted formula G280 goes from 0.8821 to 0.8669 (recalc.py). No other cell in this workbook reads G280 and no model copies it, so only this published figure is wrong.
+
+**Proposed fix.** `Results Analysis (2015-2021)!G280` → `=SUMPRODUCT(C280:F280,$C$274:$F$274)/$G$274`
+
+> **Review (gpt-6): confirmed, high confidence.** G273 excludes Burkina Faso, and G274 includes 9611759 children across C:F. G279 uses only E's 1767091 children. Giving it equal weight with each full-population cycle overrepresents the five-cycle group. E172 and F226 give a direct precedent for combining the programme means by target population. An equally weighted cycle statistic is conceivable, but would change the interpretation from earlier years without explanation.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently checked the 2018, 2019, 2020, and 2021 post-round summary tables on 'Results Analysis (2015-2021)' (rows 103-117, 165-172, 219-226, and 272-282). Column G of the 2021 table is explicitly headed 'Overall (weighted by target population where appropriate)' (G273), and in both 2019 (E172 = =SUMPRODUCT(B172:D172,$B$166:$D$166)/$E$166) and 2020 (F226 = =SUMPRODUCT(B226:E226,$B$220:$E$220)/$F$220) the Overall 'Average coverage across cycles' cell computes the target-population-weighted average of the programmes' averages. In 2021, however, G280 holds =AVERAGE(G275:G279) (filled across from Nigeria 5-cycle column E280), giving equal 20% weight to Cycle 5 (G279 = 0.9624458157) even though Cycle 5 was delivered only in Nigeria's 5-cycle states (1,767,091 of 9,611,759 targeted children = 18.38% of children and just 4.39% of total targeted child-cycles). Consequently, G280 reports 88.21% overall coverage even though three of the four programmes—covering 88.76% of all children—have average coverage between 85.61% and 87.35% (C280=91.025%, D280=86.195%, E280=85.609%, F280=87.350%). Weighting by target population gives 86.69% (or 86.64% if weighting by targeted child-cycles across all five cycles).
+
+### source-2020-post-cycle-coverage-c36-covered-repeats-sampled
+
+**Confirmed twice** · category `transcription-error` · impact `latent` · author confidence `medium` · cells `Source 2020 post-cycle coverage!C36, Source 2020 post-cycle coverage!C41, Source 2020 post-cycle coverage!C46, Source 2020 post-cycle coverage!C51, Source 2020 post-cycle coverage!C56`
+
+**Claim.** In the cycle three rows for Kano, Katsina, Kebbi, Sokoto and Yobe, 'Number of children covered' holds the same number as 'Number of children sampled', which would mean 100% coverage, while the coverage typed beside it is 92.6% to 96.7%.
+
+**Evidence.**
+
+- `Source 2020 post-cycle coverage!B36`: `value 12096`
+- `Source 2020 post-cycle coverage!C36`: `value 12096`
+- `Source 2020 post-cycle coverage!D36`: `value 0.967`
+- `Source 2020 post-cycle coverage!B41`: `value 8230`
+- `Source 2020 post-cycle coverage!C41`: `value 8230`
+- `Source 2020 post-cycle coverage!D41`: `value 0.946`
+- `Source 2020 post-cycle coverage!B46`: `value 5612`
+- `Source 2020 post-cycle coverage!C46`: `value 5612`
+- `Source 2020 post-cycle coverage!D46`: `value 0.926`
+- `Source 2020 post-cycle coverage!B51`: `value 5872`
+- `Source 2020 post-cycle coverage!C51`: `value 5872`
+- `Source 2020 post-cycle coverage!D51`: `value 0.955`
+- `Source 2020 post-cycle coverage!B56`: `value 4204`
+- `Source 2020 post-cycle coverage!C56`: `value 4204`
+- `Source 2020 post-cycle coverage!D56`: `value 0.935`
+
+**Expected.** The number of children covered in cycle three from Table 15 of the 2020 coverage report. Going by the percentages it should be about 11,700 in Kano, 7,790 in Katsina, 5,200 in Kebbi, 5,610 in Sokoto and 3,930 in Yobe. If the report shows that the repeated number is the covered count, then it is column B that needs correcting.
+
+**Explanation.** In every other state row of this table (Table 15, rows 24 to 57) the covered count divided by the sampled count gives the typed percentage to within 0.1 percentage points. In these five rows it gives 100%. That lies outside the 95% confidence interval in the note on each percentage, for example 96.4 to 97.0 for Kano. Bauchi and Jigawa have two different numbers in the same cycle, so there is no rule that cycle three reports only one count. A weighting cannot explain it: the note on 'Methods Nigeria post-cycle (201'!E5 quotes the report as saying that no weights were used within Nigerian states. The percentages look right, because they are in line with cycles one and two and each sits in the middle of its interval. Column C is the more likely wrong column, because the column B figures are in line with the sampled counts for cycles one and two. The report itself is not in the snapshot, so it is possible that the repeated numbers were already in the published table.
+
+**Impact basis.** No formula reads column C, and the headline rows use the percentages, so nothing changes if column C is the wrong one. If column B is the wrong one, the sampled total in B61 is too low: recalc.py with B36=12509, B41=8700, B46=6060, B51=6149 and B56=4496 (each covered count divided by its percentage) moves B61 from 47133 to 49033, and the same 47,133 is typed in the note on 'Results post-cycle coverage (20'!F25 and in the text of 'Methods Nigeria post-cycle (201'!E7. 'Results Analysis (2015-2021)'!B328:E328 do not move in either case. No current model uses a number from this workbook.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently checked all 28 Nigerian state-by-cycle rows of Table 15 on 'Source 2020 post-cycle coverage' (rows 24-57) and the methodological notes on 'Methods Nigeria post-cycle (201' (rows 3-7). In 23 of the 28 rows—including EoC cycle three in Bauchi (C26/B26 = 3786/4087 = 92.64% vs D26 = 92.7%) and Jigawa (C31/B31 = 6880/7032 = 97.84% vs D31 = 97.8%)—the covered count divided by the sampled count reproduces the typed percentage in column D within 0.1 percentage points. Survey weighting cannot explain any discrepancy within a state because the note on 'Methods Nigeria post-cycle (201'!E5 explicitly quotes page 27 of the 2020 SMC coverage report: 'No weightings were used for Burkina Faso, Chad, or Togo—or within Nigerian states—as samples were designed to be self-weighting'. Yet in the remaining five EoC cycle-three rows—Kano (B36=C36=12096 vs D36=96.7%, 95% CI 96.4-97.0), Katsina (B41=C41=8230 vs D41=94.6%, CI 94.1-95.0), Kebbi (B46=C46=5612 vs D46=92.6%, CI 91.9-93.3), Sokoto (B51=C51=5872 vs D51=95.5%, CI 95.0-96.0), and Yobe (B56=C56=4204 vs D56=93.5%, CI 92.7-94.2)—column C repeats column B identically (implying 100.0% coverage, well outside every 95% CI). Comparing across cycles 1-3 in each state also confirms column C is almost certainly the duplicated side: B36/B41/B46/B51/B56 closely match cycles 1-2 sampled counts (e.g. Kebbi 5511, 5506, 5612; Sokoto 5600, 5843, 5872; Yobe 3755, 4250, 4204), whereas treating them as covered counts would make cycle-3 sampled counts jump 3-10%. (Note: 'Methods Nigeria post-cycle (201'!E7 also states 47,133 interviewed after cycle 3, matching B61, though E7's cell note says GiveWell obtained that total by summing the state samples in Table 15 rather than from a separate published total.)
+
+> **Review (gpt-6): confirmed, high confidence.** I checked the cycle-three rows against the B22:D22 headers. The first two states have separate covered counts. For the next five, identical counts imply 100% even though each reported confidence interval excludes it. The methods text rules out weighting within states and independently reports 47,133 interviews, the exact sum of B. This points to C as the repeated column. The rounded percentages cannot recover unique counts, and the underlying report is unavailable here.
+
+### results-analysis-d20-sources-under-wrong-country
+
+**Confirmed twice** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Results Analysis (2015-2021)!E20:J21, Results Analysis (2015-2021)!E50:J50, Results Analysis (2015-2021)!E77:F81, Results Analysis (2015-2021)!E130:E132`
+
+**Claim.** In the source rows of the 2015, 2016, 2017 and 2018 post-round tables, the entries after Chad sit one or two columns to the right of their country, so for example the 2016 Guinea report is listed under Mali and the Mali report under Niger.
+
+**Evidence.**
+
+- `Results Analysis (2015-2021)!E31`: `value 'Mali'`
+- `Results Analysis (2015-2021)!E50`: `value 'http://files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Malaria_Consortium_Coverage_survey_summary_2016_Guinea.pdf'`
+- `Results Analysis (2015-2021)!F31`: `value 'Niger'`
+- `Results Analysis (2015-2021)!F50`: `value 'http://files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Malaria_Consortium_Coverage_survey_summary_2016_Mali.pdf'`
+- `Results Analysis (2015-2021)!H31`: `value 'The Gambia'`
+- `Results Analysis (2015-2021)!H50`: `value 'http://files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Malaria_Consortium_Coverage_survey_summary_2016_Niger.pdf'`
+- `Results Analysis (2015-2021)!E55`: `value 'Nigeria'`
+- `Results Analysis (2015-2021)!E78`: `value '-'`
+- `Results Analysis (2015-2021)!F78`: `value 'Table 31, p37, files.givewell.org/files/DWDA%202009/Malaria%20Consortium/SMC_in_Nigeria_Coverage_surveys_2017.pdf'`
+- `Results Analysis (2015-2021)!D104`: `value 'Nigeria'`
+- `Results Analysis (2015-2021)!E130`: `value 'Table 5, pg. 21, files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Malaria_Consortium_2018_end-of-round_survey_report_Nigeria.pdf'`
+
+**Expected.** Each source under the country whose figures it supports. Rows 20, 21 and 50: Guinea in D, Mali in E, Niger in F, Nigeria in G, The Gambia in H. Rows 77 to 81: Guinea Bissau in D, Nigeria in E. Rows 130 to 132: Nigeria in D.
+
+**Explanation.** The data rows above each source block use the column headings in rows 10, 31, 55 and 104. The source rows start correctly (Burkina Faso in B, Chad in C) and then skip column D. In rows 20, 21 and 50 they also skip column G. The report names in the links show which country each entry belongs to, so the shift is certain. In row 20 the quoted text names the countries: the Mali text is in the Niger column and the Niger text is in The Gambia's column. A reader who checks a figure against the source in its own column opens another country's report, or finds nothing. The source row for the 2017 post-cycle surveys (row 93) is aligned correctly, so the shift is not a layout rule of the tab. GiveWell's later copy of this tab (the tab "Source Coverage, 2017-2022" in its cost per SMC cycle workbook) has the same entries moved to the right columns. Two formulas depend on row 77: D56 (Guinea Bissau) takes its link from F77 and E56 (Nigeria) from E77. Both links are the same workbook, and each formula names the right row of it, so the numbers are right.
+
+**Impact basis.** These cells are text. The only formulas that read them are the import formulas in row 56, and every link in row 77 is to the same workbook, so no number is affected.
+
+> **Review (gpt-6): confirmed, high confidence.** F20 quotes Mali under Niger. In 2016 the Guinea, Mali and Niger filenames fall under Mali, Niger and The Gambia. In 2017 F78 places the Nigerian report under Overall, whereas E93 has Nigeria in its own column. E130 likewise falls under Overall in 2018. The later source copy in 1qazIM1BVb places the 2016 reports in D:F and the 2017 Nigerian report in E84. This rules out a consistent convention of listing references separately from their data.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently checked all four post-round tables and source blocks on 'Results Analysis (2015-2021)': 2015 (headers in row 10, sources in rows 20-21), 2016 (headers in row 31, sources in row 50), 2017 (headers in row 55, sources in rows 77-81), and 2018 (headers in row 104, sources in rows 130-132). In every one of those four blocks, Burkina Faso (column B) and Chad (column C) sit under the right country header, and then column D is left empty, shifting every subsequent country's source entry one or two columns right: in rows 20-21 and row 50 (where column G is also empty), Guinea sits in E (under Mali), Mali sits in F (under Niger), Niger sits in H (under The Gambia), Nigeria sits in I (under Overall), and The Gambia sits in J; in rows 77-81, Guinea Bissau's '-' sits in E (under Nigeria) and Nigeria's report sits in F (under Overall); and in rows 130-132, Nigeria's report sits in E (under Overall) instead of D. The country names inside the PDF URLs and quoted text prove the shift unambiguously.
+
+### results-post-cycle-a10-mangodara-not-excluded
+
+**Confirmed twice** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Results post-cycle coverage (20!A10`
+
+**Claim.** The note on Burkina Faso's 2019 post-cycle row says the figures exclude Mangodara health district, but the three figures come from source lines that cover all 23 districts, Mangodara included.
+
+**Evidence.**
+
+- `Results post-cycle coverage (20!D10`: `='Source 2019 post-cycle coverage'!D6`
+- `Source 2019 post-cycle coverage!A5`: `value 'Burkina Faso (*23 health districts / **22 health districts exc. Mangodara)'`
+- `Source 2019 post-cycle coverage!A6`: `value 'EoC: cycle 1*'`
+- `Source 2019 post-cycle coverage!A7`: `value 'EoC: cycle 2*'`
+- `Source 2019 post-cycle coverage!A8`: `value 'EoC: cycle 3*'`
+- `Source 2019 post-cycle coverage!A9`: `value 'EoR: at least 1 dose**'`
+- `Methods Burkina Faso post-cycle!C4`: `value 'LQAS sampling. No selection done at this level. All health districts included.'`
+
+**Expected.** No such note here, or one saying that the figures cover all 23 health districts.
+
+**Explanation.** The source table marks each line with one star (23 districts) or two (22 districts, without Mangodara). The post-cycle lines for cycles 1, 2 and 3 have one star. Only the post-round line "at least 1 dose" has two, and this table does not use it. The note reads "Note that these figures exclude SMC cycles received per child in Mangodara health district". That is the note on the same row of the tab Results cycles per child, where it is correct because that source table covers 22 districts. It looks as if it was copied here with only the tab name changed.
+
+**Impact basis.** This is a note. The figures in D10:F10 are right and no formula reads a note.
+
+> **Review (gpt-6): confirmed, high confidence.** D10:F10 link directly to D6:D8 in the 2019 post-cycle table. A5 defines one star as all 23 districts and two as excluding Mangodara. All three selected rows carry one star. The exclusion applies to the separate end-of-round measure in row 9. The A10 wording refers to cycles received per child, which also explains its presence on the other results tab.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently verified 'Results post-cycle coverage (20' row 10, 'Source 2019 post-cycle coverage' rows 3-11, 'Methods Burkina Faso post-cycle' row 4, and 'Results cycles per child (2019-' row 10. The cell note on 'Results post-cycle coverage (20'!A10 (Burkina Faso, 2019) states: 'Note that these figures exclude SMC cycles received per child in Mangodara health district. See tab "Source: 2019 post-cycle coverage."' However, D10:F10 pull ='Source 2019 post-cycle coverage'!D6, D7, and D8, whose row labels in A6:A8 are 'EoC: cycle 1*', 'EoC: cycle 2*', and 'EoC: cycle 3*' (single asterisk). Header A5 on that source tab explicitly defines '*23 health districts / **22 health districts exc. Mangodara', and 'Methods Burkina Faso post-cycle'!C4 likewise confirms 'All health districts included.' Only the post-round line A9 ('EoR: at least 1 dose**') and 'Results cycles per child (2019-'!A10—whose note uses the identical wording 'exclude SMC cycles received per child in Mangodara health district'—exclude Mangodara, showing the note was copied from 'Results cycles per child (2019-'!A10 onto the post-cycle row where Mangodara was in fact included.
+
+### results-post-cycle-f36-copied-intervals
+
+**Confirmed twice** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Results post-cycle coverage (20!F36, Results post-cycle coverage (20!E37, Results post-round coverage (20!G39, Results cycles per child (2019-!D39`
+
+**Claim.** Four cell notes give the confidence interval (and in two cases the sample size) of a neighbouring survey result, because the note was copied from another cell and not updated.
+
+**Evidence.**
+
+- `Results post-cycle coverage (20!F36`: `='Source 2021 post-cycle and post'!C9`
+- `Source 2021 post-cycle and post!B9`: `value 2108`
+- `Source 2021 post-cycle and post!D9`: `value '98.3-99.2'`
+- `Results post-cycle coverage (20!E37`: `='Source 2021 post-cycle and post'!C14`
+- `Results post-cycle coverage (20!E37`: `value 0.932`
+- `Source 2021 post-cycle and post!B14`: `value 3666`
+- `Source 2021 post-cycle and post!D14`: `value '92.3-94.0'`
+- `Results post-round coverage (20!G39`: `='Source 2021 post-cycle and post'!C19`
+- `Results post-round coverage (20!G39`: `value 0.858`
+- `Source 2021 post-cycle and post!D19`: `value '82.1-88.9'`
+- `Results cycles per child (2019-!D39`: `='Source 2021 SMC cycles received'!C$18`
+- `Results cycles per child (2019-!D39`: `value 0.028`
+- `Source 2021 SMC cycles received!D18`: `value '2.3-3.3'`
+
+**Expected.** Notes that match the source line each cell reads. Burkina Faso 2021 cycle 3 (post-cycle F36): sample 2,108, interval 98.3-99.2. Chad 2021 cycle 2 (post-cycle E37): sample 3,666, interval 92.3-94.0. Mozambique 2021 cycle 4 (post-round G39): interval 82.1-88.9. Nigeria five-cycle states, no cycles received, 2021 (cycles per child D39): interval 2.3-3.3.
+
+**Explanation.** In these result tables the columns for sample size and confidence interval say "See cell notes", so the notes are where a reader finds them. The notes on F36 and E37 both say "Sample size: 2,202 CI: 98.5-99.3", which is the note on E36 (Burkina Faso cycle 2). The note on G39 says "CI: 94.7-96.8", which belongs to Uganda in H40. The note on D39 says "CI: 3.8-5.3", which belongs to Chad in F37. In three of the four cases the interval does not even contain the result: Chad's 93.2% is outside 98.5-99.3, Mozambique's 85.8% is outside 94.7-96.8, and Nigeria's 2.8% is outside 3.8-5.3. I compared the notes in the three results tabs with the source lines for every linked result that has an interval in both places. These four were the only ones that disagreed.
+
+**Impact basis.** These are notes. The results in the cells are right and no formula reads a note.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently verified each of the four result cells, their cell notes, their neighbouring cells, and the exact source rows their formulas reference across 'Source 2021 post-cycle and post' and 'Source 2021 SMC cycles received': (1) 'Results post-cycle coverage (20'!F36 (='Source 2021 post-cycle and post'!C9 = 0.989, Burkina Faso 2021 EoC cycle 3) carries note 'Sample size: 2,202 CI: 98.5-99.3' copied from E36 (EoC cycle 2), whereas source row 9 has B9 = 2108 and D9 = '98.3-99.2'; (2) 'Results post-cycle coverage (20'!E37 (='Source 2021 post-cycle and post'!C14 = 0.932, Chad 2021 EoC cycle 2) carries that same note 'Sample size: 2,202 CI: 98.5-99.3' copied from E36 directly above (an interval that excludes 93.2%), whereas source row 14 has B14 = 3666 and D14 = '92.3-94.0'; (3) 'Results post-round coverage (20'!G39 (='Source 2021 post-cycle and post'!C19 = 0.858, Mozambique 2021 EoR cycle 4) carries note 'Sample size: 1,165 CI: 94.7-96.8' whose CI was copied from Uganda H40 ('Source 2021 post-cycle and post'!D30 = '94.7-96.8') and excludes 85.8%, whereas source row 19 has D19 = '82.1-88.9'; and (4) 'Results cycles per child (2019-'!D39 (='Source 2021 SMC cycles received'!C$18 = 0.028, Nigeria 5-cycle states, 0 cycles received) carries note 'CI: 3.8-5.3' matching Chad 2 cycles ('Source 2021 SMC cycles received'!D14 = '3.8-5.3', excluding 2.8%), whereas source row 18 has D18 = '2.3-3.3'.
+
+> **Review (gpt-6): confirmed, high confidence.** I followed all four links to the sample and interval columns alongside the imported percentages. Post-cycle F36 should report 2108 and 98.3–99.2%, E37 should report 3666 and 92.3–94.0%. Their shared annotation belongs to E36. Post-round G39 has the right sample of 1165 but needs 82.1–88.9%. Cycles per child D39 needs 2.3–3.3%. These are consistent with the actual point estimates.
 
 ### source-2020-post-round-coverage-d25-togo-cycle-four-interval
 
@@ -293,65 +444,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Even with perfect coverage, the formula would credit five months to every child. B299 explicitly limits the first survey to a subset. In 1qazIM1BVb the Burkina Faso calculation separates 673359 five-cycle children and 1348394 four-cycle children, summing exactly to B274. D304 and E304 demonstrate separate cycle counts for Nigeria. The precise corrected estimate depends on how missing survey rounds are imputed, but the national multiplier is inconsistent with the schedule.
 
-### results-analysis-g280-overall-average-unweighted
-
-**Confirmed once** · category `inconsistent-formula` · impact `latent` · author confidence `medium` · cells `Results Analysis (2015-2021)!G280`
-
-**Claim.** The 2021 overall "Average coverage across cycles" is a plain average of the five overall cycle figures, so cycle 5, which only the five-cycle Nigerian states had (18% of the children), gets a full fifth of the weight; in 2019 and 2020 the same cell weights each programme's average by its target population.
-
-**Evidence.**
-
-- `Results Analysis (2015-2021)!G280`: `=AVERAGE(G275:G279)`
-- `Results Analysis (2015-2021)!F226`: `=SUMPRODUCT(B226:E226,$B$220:$E$220)/$F$220`
-- `Results Analysis (2015-2021)!E172`: `=SUMPRODUCT(B172:D172,$B$166:$D$166)/$E$166`
-- `Results Analysis (2015-2021)!G273`: `value 'Overall (weighted by target population where appropriate)'`
-- `Results Analysis (2015-2021)!G279`: `value 0.9624458157`
-- `Results Analysis (2015-2021)!E274`: `value 1767091`
-- `Results Analysis (2015-2021)!G274`: `value 9611759`
-- `Results Analysis (2015-2021)!G280`: `value 0.8820903274`
-
-**Expected.** The average of the four programmes' figures in C280:F280, weighted by their target populations in C274:F274: 86.7%.
-
-**Explanation.** Column G is headed "Overall (weighted by target population where appropriate)". Row 280 gives each programme's average coverage across its cycles: 91.0% in Chad, 86.2% in Nigeria's four-cycle states, 85.6% in its five-cycle states and 87.4% in Togo. Chad is the only one above 88% and has 11% of the children, yet the overall figure is 88.2%. The reason is that G280 averages G275 to G279 with equal weights. The first four cover all 9.6 million children, but G279 (cycle 5, 96.2%) covers only the 1.8 million in Nigeria's five-cycle states. The formula looks as if it was filled across from E280, where a plain average of five cycles is right because the same children had all five. In 2018 (E117) a plain average was harmless, because every country had four cycles and both methods give the same number. For 2019 and 2020 the authors used the weighted form. Weighting by child-cycles instead of by programme gives the same answer to one decimal place (86.6% against 86.7%), so the choice between those two does not matter.
-
-**Impact basis.** With the weighted formula G280 goes from 0.8821 to 0.8669 (recalc.py). No other cell in this workbook reads G280 and no model copies it, so only this published figure is wrong.
-
-**Proposed fix.** `Results Analysis (2015-2021)!G280` → `=SUMPRODUCT(C280:F280,$C$274:$F$274)/$G$274`
-
-> **Review (gpt-6): confirmed, high confidence.** G273 excludes Burkina Faso, and G274 includes 9611759 children across C:F. G279 uses only E's 1767091 children. Giving it equal weight with each full-population cycle overrepresents the five-cycle group. E172 and F226 give a direct precedent for combining the programme means by target population. An equally weighted cycle statistic is conceivable, but would change the interpretation from earlier years without explanation.
-
-### source-2020-post-cycle-coverage-c36-covered-repeats-sampled
-
-**Confirmed once** · category `transcription-error` · impact `latent` · author confidence `medium` · cells `Source 2020 post-cycle coverage!C36, Source 2020 post-cycle coverage!C41, Source 2020 post-cycle coverage!C46, Source 2020 post-cycle coverage!C51, Source 2020 post-cycle coverage!C56`
-
-**Claim.** In the cycle three rows for Kano, Katsina, Kebbi, Sokoto and Yobe, 'Number of children covered' holds the same number as 'Number of children sampled', which would mean 100% coverage, while the coverage typed beside it is 92.6% to 96.7%.
-
-**Evidence.**
-
-- `Source 2020 post-cycle coverage!B36`: `value 12096`
-- `Source 2020 post-cycle coverage!C36`: `value 12096`
-- `Source 2020 post-cycle coverage!D36`: `value 0.967`
-- `Source 2020 post-cycle coverage!B41`: `value 8230`
-- `Source 2020 post-cycle coverage!C41`: `value 8230`
-- `Source 2020 post-cycle coverage!D41`: `value 0.946`
-- `Source 2020 post-cycle coverage!B46`: `value 5612`
-- `Source 2020 post-cycle coverage!C46`: `value 5612`
-- `Source 2020 post-cycle coverage!D46`: `value 0.926`
-- `Source 2020 post-cycle coverage!B51`: `value 5872`
-- `Source 2020 post-cycle coverage!C51`: `value 5872`
-- `Source 2020 post-cycle coverage!D51`: `value 0.955`
-- `Source 2020 post-cycle coverage!B56`: `value 4204`
-- `Source 2020 post-cycle coverage!C56`: `value 4204`
-- `Source 2020 post-cycle coverage!D56`: `value 0.935`
-
-**Expected.** The number of children covered in cycle three from Table 15 of the 2020 coverage report. Going by the percentages it should be about 11,700 in Kano, 7,790 in Katsina, 5,200 in Kebbi, 5,610 in Sokoto and 3,930 in Yobe. If the report shows that the repeated number is the covered count, then it is column B that needs correcting.
-
-**Explanation.** In every other state row of this table (Table 15, rows 24 to 57) the covered count divided by the sampled count gives the typed percentage to within 0.1 percentage points. In these five rows it gives 100%. That lies outside the 95% confidence interval in the note on each percentage, for example 96.4 to 97.0 for Kano. Bauchi and Jigawa have two different numbers in the same cycle, so there is no rule that cycle three reports only one count. A weighting cannot explain it: the note on 'Methods Nigeria post-cycle (201'!E5 quotes the report as saying that no weights were used within Nigerian states. The percentages look right, because they are in line with cycles one and two and each sits in the middle of its interval. Column C is the more likely wrong column, because the column B figures are in line with the sampled counts for cycles one and two. The report itself is not in the snapshot, so it is possible that the repeated numbers were already in the published table.
-
-**Impact basis.** No formula reads column C, and the headline rows use the percentages, so nothing changes if column C is the wrong one. If column B is the wrong one, the sampled total in B61 is too low: recalc.py with B36=12509, B41=8700, B46=6060, B51=6149 and B56=4496 (each covered count divided by its percentage) moves B61 from 47133 to 49033, and the same 47,133 is typed in the note on 'Results post-cycle coverage (20'!F25 and in the text of 'Methods Nigeria post-cycle (201'!E7. 'Results Analysis (2015-2021)'!B328:E328 do not move in either case. No current model uses a number from this workbook.
-
-> **Review (gpt-6): confirmed, high confidence.** I checked the cycle-three rows against the B22:D22 headers. The first two states have separate covered counts. For the next five, identical counts imply 100% even though each reported confidence interval excludes it. The methods text rules out weighting within states and independently reports 47,133 interviews, the exact sum of B. This points to C as the repeated column. The rounded percentages cannot recover unique counts, and the underlying report is unavailable here.
-
 ### source-2020-post-round-coverage-c12-chad-counts-wrong-base
 
 **Confirmed once** · category `transcription-error` · impact `latent` · author confidence `medium` · cells `Source 2020 post-round coverage!C12:C14`
@@ -378,58 +470,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The three Chad counts divided by 2435 give 79.0%, 82.0% and 86.9%. The first is far outside D12's 87.4–89.9 interval. All three counts divided by 2169 round to D12:D14. The reverse check is approximate because 92.0% of 2169 is 1995.48, which rounds to 1995, one below C13. That denominator appears in Burkina Faso C7:C9, where the sample and covered columns are reversed. The methods quote excludes weighting for Chad, and 2420 in the cycles table supports the larger sample. whence.py did not identify a source for the counts.
 
-### results-analysis-d20-sources-under-wrong-country
-
-**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Results Analysis (2015-2021)!E20:J21, Results Analysis (2015-2021)!E50:J50, Results Analysis (2015-2021)!E77:F81, Results Analysis (2015-2021)!E130:E132`
-
-**Claim.** In the source rows of the 2015, 2016, 2017 and 2018 post-round tables, the entries after Chad sit one or two columns to the right of their country, so for example the 2016 Guinea report is listed under Mali and the Mali report under Niger.
-
-**Evidence.**
-
-- `Results Analysis (2015-2021)!E31`: `value 'Mali'`
-- `Results Analysis (2015-2021)!E50`: `value 'http://files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Malaria_Consortium_Coverage_survey_summary_2016_Guinea.pdf'`
-- `Results Analysis (2015-2021)!F31`: `value 'Niger'`
-- `Results Analysis (2015-2021)!F50`: `value 'http://files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Malaria_Consortium_Coverage_survey_summary_2016_Mali.pdf'`
-- `Results Analysis (2015-2021)!H31`: `value 'The Gambia'`
-- `Results Analysis (2015-2021)!H50`: `value 'http://files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Malaria_Consortium_Coverage_survey_summary_2016_Niger.pdf'`
-- `Results Analysis (2015-2021)!E55`: `value 'Nigeria'`
-- `Results Analysis (2015-2021)!E78`: `value '-'`
-- `Results Analysis (2015-2021)!F78`: `value 'Table 31, p37, files.givewell.org/files/DWDA%202009/Malaria%20Consortium/SMC_in_Nigeria_Coverage_surveys_2017.pdf'`
-- `Results Analysis (2015-2021)!D104`: `value 'Nigeria'`
-- `Results Analysis (2015-2021)!E130`: `value 'Table 5, pg. 21, files.givewell.org/files/DWDA%202009/Malaria%20Consortium/Malaria_Consortium_2018_end-of-round_survey_report_Nigeria.pdf'`
-
-**Expected.** Each source under the country whose figures it supports. Rows 20, 21 and 50: Guinea in D, Mali in E, Niger in F, Nigeria in G, The Gambia in H. Rows 77 to 81: Guinea Bissau in D, Nigeria in E. Rows 130 to 132: Nigeria in D.
-
-**Explanation.** The data rows above each source block use the column headings in rows 10, 31, 55 and 104. The source rows start correctly (Burkina Faso in B, Chad in C) and then skip column D. In rows 20, 21 and 50 they also skip column G. The report names in the links show which country each entry belongs to, so the shift is certain. In row 20 the quoted text names the countries: the Mali text is in the Niger column and the Niger text is in The Gambia's column. A reader who checks a figure against the source in its own column opens another country's report, or finds nothing. The source row for the 2017 post-cycle surveys (row 93) is aligned correctly, so the shift is not a layout rule of the tab. GiveWell's later copy of this tab (the tab "Source Coverage, 2017-2022" in its cost per SMC cycle workbook) has the same entries moved to the right columns. Two formulas depend on row 77: D56 (Guinea Bissau) takes its link from F77 and E56 (Nigeria) from E77. Both links are the same workbook, and each formula names the right row of it, so the numbers are right.
-
-**Impact basis.** These cells are text. The only formulas that read them are the import formulas in row 56, and every link in row 77 is to the same workbook, so no number is affected.
-
-> **Review (gpt-6): confirmed, high confidence.** F20 quotes Mali under Niger. In 2016 the Guinea, Mali and Niger filenames fall under Mali, Niger and The Gambia. In 2017 F78 places the Nigerian report under Overall, whereas E93 has Nigeria in its own column. E130 likewise falls under Overall in 2018. The later source copy in 1qazIM1BVb places the 2016 reports in D:F and the 2017 Nigerian report in E84. This rules out a consistent convention of listing references separately from their data.
-
-### results-post-cycle-a10-mangodara-not-excluded
-
-**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Results post-cycle coverage (20!A10`
-
-**Claim.** The note on Burkina Faso's 2019 post-cycle row says the figures exclude Mangodara health district, but the three figures come from source lines that cover all 23 districts, Mangodara included.
-
-**Evidence.**
-
-- `Results post-cycle coverage (20!D10`: `='Source 2019 post-cycle coverage'!D6`
-- `Source 2019 post-cycle coverage!A5`: `value 'Burkina Faso (*23 health districts / **22 health districts exc. Mangodara)'`
-- `Source 2019 post-cycle coverage!A6`: `value 'EoC: cycle 1*'`
-- `Source 2019 post-cycle coverage!A7`: `value 'EoC: cycle 2*'`
-- `Source 2019 post-cycle coverage!A8`: `value 'EoC: cycle 3*'`
-- `Source 2019 post-cycle coverage!A9`: `value 'EoR: at least 1 dose**'`
-- `Methods Burkina Faso post-cycle!C4`: `value 'LQAS sampling. No selection done at this level. All health districts included.'`
-
-**Expected.** No such note here, or one saying that the figures cover all 23 health districts.
-
-**Explanation.** The source table marks each line with one star (23 districts) or two (22 districts, without Mangodara). The post-cycle lines for cycles 1, 2 and 3 have one star. Only the post-round line "at least 1 dose" has two, and this table does not use it. The note reads "Note that these figures exclude SMC cycles received per child in Mangodara health district". That is the note on the same row of the tab Results cycles per child, where it is correct because that source table covers 22 districts. It looks as if it was copied here with only the tab name changed.
-
-**Impact basis.** This is a note. The figures in D10:F10 are right and no formula reads a note.
-
-> **Review (gpt-6): confirmed, high confidence.** D10:F10 link directly to D6:D8 in the 2019 post-cycle table. A5 defines one star as all 23 districts and two as excluding Mangodara. All three selected rows carry one star. The exclusion applies to the separate end-of-round measure in row 9. The A10 wording refers to cycles received per child, which also explains its presence on the other results tab.
-
 ### results-post-cycle-a27-cites-2020-report
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Results post-cycle coverage (20!A27, Results cycles per child (2019-!A28`
@@ -453,36 +493,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** These are notes. The 2021 figures are linked to the right source tabs.
 
 > **Review (gpt-6): confirmed, high confidence.** I compared both year headings with their shared A14 notes and followed D36 on each tab. The first links to C6 in the 2021 post-cycle data, whose heading identifies Table 14. The second links to the 2021 cycles-received data, headed Table 25. Both sources include Mozambique and Uganda. Reuse of questionnaires is explained separately one row below each heading and cannot explain the 2020 results citations.
-
-### results-post-cycle-f36-copied-intervals
-
-**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Results post-cycle coverage (20!F36, Results post-cycle coverage (20!E37, Results post-round coverage (20!G39, Results cycles per child (2019-!D39`
-
-**Claim.** Four cell notes give the confidence interval (and in two cases the sample size) of a neighbouring survey result, because the note was copied from another cell and not updated.
-
-**Evidence.**
-
-- `Results post-cycle coverage (20!F36`: `='Source 2021 post-cycle and post'!C9`
-- `Source 2021 post-cycle and post!B9`: `value 2108`
-- `Source 2021 post-cycle and post!D9`: `value '98.3-99.2'`
-- `Results post-cycle coverage (20!E37`: `='Source 2021 post-cycle and post'!C14`
-- `Results post-cycle coverage (20!E37`: `value 0.932`
-- `Source 2021 post-cycle and post!B14`: `value 3666`
-- `Source 2021 post-cycle and post!D14`: `value '92.3-94.0'`
-- `Results post-round coverage (20!G39`: `='Source 2021 post-cycle and post'!C19`
-- `Results post-round coverage (20!G39`: `value 0.858`
-- `Source 2021 post-cycle and post!D19`: `value '82.1-88.9'`
-- `Results cycles per child (2019-!D39`: `='Source 2021 SMC cycles received'!C$18`
-- `Results cycles per child (2019-!D39`: `value 0.028`
-- `Source 2021 SMC cycles received!D18`: `value '2.3-3.3'`
-
-**Expected.** Notes that match the source line each cell reads. Burkina Faso 2021 cycle 3 (post-cycle F36): sample 2,108, interval 98.3-99.2. Chad 2021 cycle 2 (post-cycle E37): sample 3,666, interval 92.3-94.0. Mozambique 2021 cycle 4 (post-round G39): interval 82.1-88.9. Nigeria five-cycle states, no cycles received, 2021 (cycles per child D39): interval 2.3-3.3.
-
-**Explanation.** In these result tables the columns for sample size and confidence interval say "See cell notes", so the notes are where a reader finds them. The notes on F36 and E37 both say "Sample size: 2,202 CI: 98.5-99.3", which is the note on E36 (Burkina Faso cycle 2). The note on G39 says "CI: 94.7-96.8", which belongs to Uganda in H40. The note on D39 says "CI: 3.8-5.3", which belongs to Chad in F37. In three of the four cases the interval does not even contain the result: Chad's 93.2% is outside 98.5-99.3, Mozambique's 85.8% is outside 94.7-96.8, and Nigeria's 2.8% is outside 3.8-5.3. I compared the notes in the three results tabs with the source lines for every linked result that has an interval in both places. These four were the only ones that disagreed.
-
-**Impact basis.** These are notes. The results in the cells are right and no formula reads a note.
-
-> **Review (gpt-6): confirmed, high confidence.** I followed all four links to the sample and interval columns alongside the imported percentages. Post-cycle F36 should report 2108 and 98.3–99.2%, E37 should report 3666 and 92.3–94.0%. Their shared annotation belongs to E36. Post-round G39 has the right sample of 1165 but needs 82.1–88.9%. Cycles per child D39 needs 2.3–3.3%. These are consistent with the actual point estimates.
 
 ### source-2019-post-round-coverage-c31-sokoto-repeats-yobe
 
