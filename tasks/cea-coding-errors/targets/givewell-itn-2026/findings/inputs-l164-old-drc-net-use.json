@@ -1,0 +1,69 @@
+{
+  "id": "inputs-l164-old-drc-net-use",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0118-r0164",
+  "category": "stale-value",
+  "cells": [
+    "Inputs!L164:M164"
+  ],
+  "claim": "The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, which was the national DRC figure in the December 2024 version of the model.",
+  "evidence": [
+    {
+      "cell": "Inputs!E164",
+      "value": "Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets"
+    },
+    {
+      "cell": "Inputs!AE164",
+      "value": "GBD 2023 (DRC); GBD 2021 (rest)"
+    },
+    {
+      "cell": "Inputs!K2",
+      "value": "DRC"
+    },
+    {
+      "cell": "Inputs!L3",
+      "value": "Ituri"
+    },
+    {
+      "cell": "Inputs!M3",
+      "value": "Kasai Oriental"
+    },
+    {
+      "cell": "Inputs!K164",
+      "value": 0.647599561081538
+    },
+    {
+      "cell": "Inputs!L164",
+      "value": 0.67518
+    },
+    {
+      "cell": "Inputs!M164",
+      "value": 0.67518
+    },
+    {
+      "cell": "Main CEA!L105",
+      "formula": "=Inputs!L164"
+    },
+    {
+      "cell": "Main CEA!L107",
+      "formula": "=L104/(1-L106)"
+    }
+  ],
+  "expected": "The GBD 2023 figure for DRC in L164 and M164, as in K164. If the older figure was kept on purpose, the source label should say so.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!L164:M164",
+      "formula": "=$K164"
+    }
+  ],
+  "explanation": "All three columns K, L and M sit under the heading DRC. The published December 2024 nets model (a copy is in this repository at targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J166:L166) has 0.67518 in all three, labelled GBD 2021. So 0.67518 is the old national figure and not a figure worked out for either province. In the 2026 model only K164 changed, and the label became 'GBD 2023 (DRC); GBD 2021 (rest)'. Net use is used to undo the effect of existing nets on the GBD death rate, so it should be from the same GBD round as that rate. In the province columns the rate is already GBD 2023: rows 121 to 130 look up the same 2023 figures in L and M as in K, and rows 132 and 133 hold the new national adjustments in L and M, with a note that the national value stands in until there is a subnational one. Comparing the two versions row by row, the other baseline-mortality rows that depend on GBD were updated in L and M together with K. The exception is the row above, 163 (deaths averted by vaccines): K163 is now -0.051488, while L163 and M163 keep the December 2024 national value, -0.107855. That row has no label that contradicts it, so it is not part of this claim, but it looks like the same omission. Innocent reading considered: the provinces may be kept on older data on purpose. No note says so, and the label says the opposite. The source file is not public, so K164 itself could not be checked.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py, L164:M164 set to =$K164: Main CEA!L239 17.46647272 -> 17.01143212 (-2.61%), M239 13.7276516 -> 13.38324994 (-2.51%), L260 3328.194917 -> 3417.221156, M260 4912.837075 -> 5039.262961. For comparison, not claimed: L163:M163 set to =$K163 gives L239 18.36822117 (+5.16%) and M239 14.31593398 (+4.29%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

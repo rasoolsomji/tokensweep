@@ -1,0 +1,49 @@
+{
+  "id": "inputs-ae149-gbd-year-not-updated",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0118-r0164",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!AE149"
+  ],
+  "claim": "The source label for the global ratio of malaria deaths at age 5 and older to deaths under 5 still says GBD 2021, but the number beside it (0.63958) is not the GBD 2021 one, which was 0.76285 in the December 2024 model; it appears to be from GBD 2023.",
+  "evidence": [
+    {
+      "cell": "Inputs!E149",
+      "value": "Global malaria deaths among people age 5 and older per malaria death among people under age 5 according to GBD "
+    },
+    {
+      "cell": "Inputs!H149",
+      "value": 0.63958
+    },
+    {
+      "cell": "Inputs!AE149",
+      "value": "GBD 2021"
+    },
+    {
+      "cell": "Inputs!AE147",
+      "value": "GBD 2023"
+    },
+    {
+      "cell": "Inputs!AE148",
+      "value": "GBD 2023"
+    }
+  ],
+  "expected": "The label should name the GBD round the number comes from, which appears to be GBD 2023.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!AE149",
+      "value": "GBD 2023"
+    }
+  ],
+  "explanation": "The published December 2024 nets model (copy at targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!H151) has 0.76285 for the same quantity, with a row label ending 'according to GBD 2021' and the source GBD 2021. In the 2026 model the number changed to 0.63958 and 'GBD 2021' was cut to 'GBD' in the row label, but the source cell was left. I tested which round fits from the pasted GBD tables. Neither has a global row, but both list the same number of countries (51). Adding up malaria deaths over them, deaths at age 5 and older per death under 5 come to 0.728 in the GBD 2021 table of the 2024 model and 0.617 in the GBD 2023 table here. The missing countries raise both a little, which fits 0.763 for 2021 and 0.640 for 2023. The two rows above, which this ratio is weighed against, are labelled GBD 2023.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the source label is wrong. H149 is what the model reads (Malaria mortality!H49), and no change to it is proposed."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
