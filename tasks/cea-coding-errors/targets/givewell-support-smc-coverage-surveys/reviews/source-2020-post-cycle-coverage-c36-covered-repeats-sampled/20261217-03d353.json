@@ -1,0 +1,89 @@
+{
+  "finding": "source-2020-post-cycle-coverage-c36-covered-repeats-sampled",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked all 28 Nigerian state-by-cycle rows of Table 15 on 'Source 2020 post-cycle coverage' (rows 24-57) and the methodological notes on 'Methods Nigeria post-cycle (201' (rows 3-7). In 23 of the 28 rows—including EoC cycle three in Bauchi (C26/B26 = 3786/4087 = 92.64% vs D26 = 92.7%) and Jigawa (C31/B31 = 6880/7032 = 97.84% vs D31 = 97.8%)—the covered count divided by the sampled count reproduces the typed percentage in column D within 0.1 percentage points. Survey weighting cannot explain any discrepancy within a state because the note on 'Methods Nigeria post-cycle (201'!E5 explicitly quotes page 27 of the 2020 SMC coverage report: 'No weightings were used for Burkina Faso, Chad, or Togo—or within Nigerian states—as samples were designed to be self-weighting'. Yet in the remaining five EoC cycle-three rows—Kano (B36=C36=12096 vs D36=96.7%, 95% CI 96.4-97.0), Katsina (B41=C41=8230 vs D41=94.6%, CI 94.1-95.0), Kebbi (B46=C46=5612 vs D46=92.6%, CI 91.9-93.3), Sokoto (B51=C51=5872 vs D51=95.5%, CI 95.0-96.0), and Yobe (B56=C56=4204 vs D56=93.5%, CI 92.7-94.2)—column C repeats column B identically (implying 100.0% coverage, well outside every 95% CI). Comparing across cycles 1-3 in each state also confirms column C is almost certainly the duplicated side: B36/B41/B46/B51/B56 closely match cycles 1-2 sampled counts (e.g. Kebbi 5511, 5506, 5612; Sokoto 5600, 5843, 5872; Yobe 3755, 4250, 4204), whereas treating them as covered counts would make cycle-3 sampled counts jump 3-10%. (Note: 'Methods Nigeria post-cycle (201'!E7 also states 47,133 interviewed after cycle 3, matching B61, though E7's cell note says GiveWell obtained that total by summing the state samples in Table 15 rather than from a separate published total.)",
+  "impact_check": "Verified with trace.py and recalc.py on targets/givewell-support-smc-coverage-surveys, plus README check ('Where it is used': no current model copies from this workbook). Zero formulas read C36, C41, C46, C51, or C56, so replacing them with round(B*D) (C36=11697, C41=7786, C46=5197, C51=5608, C56=3931) leaves all formula cells in the workbook—including B61 (47133), 'Calculation Nigeria 2020 post-c'!E12 (0.9531300791), and 'Results Analysis (2015-2021)'!B328:E328—unchanged. Under the alternative reading where column B duplicated column C, recalc.py setting B36=12509, B41=8700, B46=6060, B51=6149, B56=4496 moves 'Source 2020 post-cycle coverage'!B61 from 47133 to 49033 (+4.03%) while leaving 'Calculation Nigeria 2020 post-c'!E12 unchanged. Impact is latent.",
+  "evidence": [
+    {
+      "cell": "Source 2020 post-cycle coverage!B26",
+      "value": 4087
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!C26",
+      "value": 3786
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!D26",
+      "value": 0.927
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!B36",
+      "value": 12096
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!C36",
+      "value": 12096
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!D36",
+      "value": 0.967
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!B41",
+      "value": 8230
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!C41",
+      "value": 8230
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!D41",
+      "value": 0.946
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!B46",
+      "value": 5612
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!C46",
+      "value": 5612
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!D46",
+      "value": 0.926
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!B51",
+      "value": 5872
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!C51",
+      "value": 5872
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!D51",
+      "value": 0.955
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!B56",
+      "value": 4204
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!C56",
+      "value": 4204
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!D56",
+      "value": 0.935
+    },
+    {
+      "cell": "Source 2020 post-cycle coverage!B61",
+      "formula": "=SUM(B26,B31,B36,B41,B46,B51,B56)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

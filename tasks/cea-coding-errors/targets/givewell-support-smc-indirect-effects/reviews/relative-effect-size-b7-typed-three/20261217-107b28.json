@@ -1,0 +1,37 @@
+{
+  "finding": "relative-effect-size-b7-typed-three",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified using rows.py and trace.py on targets/givewell-support-smc-indirect-effects. Relative effect size!B3 (entered value 3, labelled 'Increase in indirect effects from treating 5-10 year olds as well as treating 3 month to 5 year olds') is the primary heuristic input parameter on the tab, with D3 noting that the ~3x multiplier is an assumption based on unpublished modelling rather than published literature. Four rows below, Relative effect size!B7 (=B5^(log(3,2))) applies that heuristic ('raising the proportion of the population covered to the power of log, base 2 (3)' in D7) by hardcoding 3 inside log(3,2) instead of referencing B3, while the base 2 represents the ~doubling of the covered population. trace.py confirms that 0 cells anywhere in the workbook read B3, so updating the parameter in B3 has no effect on B7, B11, or the exported adjustment in B13.",
+  "impact_check": "Two-step recalc.py verification confirms latent impact. Today B3 = 3, so replacing Relative effect size!B7 with =B5^(log(B3,2)) leaves B7 (0.4749878654) and B13 (-0.6912578875, copied into givewell-smc Inputs!H58 as -0.6912579) unchanged. If the parameter in B3 is revised to 2: without the fix, B7 (0.4749878654) and B13 (-0.6912578875) do not move; with B7 set to =B5^(log(B3,2)), Step 1 in givewell-support-smc-indirect-effects moves B7 from 0.4749878654 to 0.6251861937 (+31.62%) and B13 from -0.6912578875 to -0.5936289741 (+14.12%), and Step 2 in targets/givewell-smc (setting Inputs!H58=-0.5936289741) raises cost-effectiveness Main CEA!I193:AB193 across all 20 columns by 1.20% (Main CEA!Q193: 49.5320273 -> 50.12799426) to 4.20% (Main CEA!W193: 16.51671098 -> 17.21119312).",
+  "evidence": [
+    {
+      "cell": "Relative effect size!A3",
+      "value": "Increase in indirect effects from treating 5-10 year olds as well as treating 3 month to 5 year olds"
+    },
+    {
+      "cell": "Relative effect size!B3",
+      "value": 3
+    },
+    {
+      "cell": "Relative effect size!B5",
+      "formula": "='Population treated'!B36"
+    },
+    {
+      "cell": "Relative effect size!B7",
+      "formula": "=B5^(log(3,2))"
+    },
+    {
+      "cell": "Relative effect size!B11",
+      "formula": "=B9*B7"
+    },
+    {
+      "cell": "Relative effect size!B13",
+      "formula": "=B11-1"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

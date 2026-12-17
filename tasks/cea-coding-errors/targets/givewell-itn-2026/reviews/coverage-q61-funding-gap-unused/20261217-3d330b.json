@@ -1,0 +1,44 @@
+{
+  "finding": "coverage-q61-funding-gap-unused",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified using rows.py and trace.py on givewell-itn-2026 and its cited companion workbooks (sources/1-tQ7d5CMN and sources/1fou-tXq06). Inputs!Q116:AC116 ('Adjustment for funding gaps for routine ITN distribution', currently entered as 0 for all 13 single Nigerian states while H116:P116 hold '-') is read only by Coverage!Q61:AC61 (=Inputs!Q116), and trace.py confirms that 0 cells anywhere in the workbook read Coverage!Q61:AC61. Immediately below row 61, Coverage!I62:AC62 ('Effective ITN coverage rate from routine channels among people under age 5') multiplies every other routine-channel component in rows 53 and 56:60 (=Q53*Q56*Q57*Q58*(1+$H59)*Q60 in Q62) while omitting row 61. Both cited source workbooks confirm how row 61 is intended to enter: sources/1-tQ7d5CMN (Routine coverage!J53, =(J52/3)-1) defines the funding-gap adjustment as a proportional reduction relative to 3 funded years, and sources/1fou-tXq06 (DRC!E20 and DRC!I44, =$H18*$H19*$H8*(1+$H20)) multiplies routine coverage by (1 + funding-gap adjustment). Because I116:P116 hold '-' text placeholders, scoping the formula fix to Coverage!Q62:AC62 (=Q53*Q56*Q57*Q58*(1+$H59)*Q60*(1+Q61)) unless numeric values replace '-' in I116:P116 is also accurate, and no note indicates the adjustment was intentionally disconnected.",
+  "impact_check": "Independent recalc.py verification on targets/givewell-itn-2026 confirms latent impact. Because Inputs!Q116:AC116 are all 0 today, setting Coverage!Q62:AC62 to =Q53*Q56*Q57*Q58*(1+$H59)*Q60*(1+Q61) leaves all current outputs unchanged. If a -20% routine funding-gap adjustment is entered (Inputs!Q116=-0.2, Inputs!T116=-0.2): without the fix, Coverage!Q62 (0.1008209973), Coverage!T62 (0.1045107595), Main CEA!Q239 (19.48647881), and Main CEA!T239 (18.03925933) do not move at all; with the fix, Coverage!Q62 falls 0.1008209973 -> 0.08065679787 (-20.0%), Coverage!T62 falls 0.1045107595 -> 0.0836086076 (-20.0%), Abia cost-effectiveness Main CEA!Q239 rises 19.48647881 -> 20.17238532 (+3.52%), and Borno Main CEA!T239 rises 18.03925933 -> 18.94108434 (+5.00%).",
+  "evidence": [
+    {
+      "cell": "Inputs!E116",
+      "value": "Adjustment for funding gaps for routine ITN distribution"
+    },
+    {
+      "cell": "Inputs!Q116",
+      "value": 0
+    },
+    {
+      "cell": "Coverage!Q61",
+      "formula": "=Inputs!Q116"
+    },
+    {
+      "cell": "Coverage!Q62",
+      "formula": "=Q53*Q56*Q57*Q58*(1+$H59)*Q60"
+    },
+    {
+      "source": "1fou-tXq06",
+      "cell": "DRC!E20",
+      "value": "Adjustment for funding gaps for routine ITN distribution"
+    },
+    {
+      "source": "1fou-tXq06",
+      "cell": "DRC!I44",
+      "formula": "=$H18*$H19*$H8*(1+$H20)"
+    },
+    {
+      "source": "1-tQ7d5CMN",
+      "cell": "Routine coverage!J53",
+      "formula": "=(J52/3)-1"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
