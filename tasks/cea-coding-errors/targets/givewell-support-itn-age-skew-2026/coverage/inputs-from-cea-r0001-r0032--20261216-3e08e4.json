@@ -1,0 +1,31 @@
+{
+  "unit": "inputs-from-cea-r0001-r0032",
+  "snapshot": "7384c7810233",
+  "completed": true,
+  "checked": "Read rows 1 to 32 and all notes on them. Ran whence.py on every typed number in rows 6 to 27 and compared each match with the row and country it should come from in the cited nets CEA (sources/1v3WuUPQEY): row 6 against Main CEA row 44, rows 9 to 11 against Coverage rows 24, 31 and 38, rows 14 to 16 against Coverage rows 26, 33 and 40, row 19 against Coverage row 53, row 20 against Coverage row 56. The five countries map to source columns I, K, O, P and J, and every value agrees to the digits stored. Row 24 was recomputed from Coverage rows 65 and 67 as its note describes. Row 27 was recomputed for all five countries as 3 x Main CEA row 61 / (rows 65 + 68 + 71); all five agree to ten decimal places. Checked that each link in the notes names the right tab and rows. Traced the five formulas in row 32 to the final row of the matching country tab. Read how the five country tabs look these rows up, and checked the row and country name each lookup uses. Compared the results in row 32 with the typed values in row 34 of Inputs in targets/givewell-itn-2026.",
+  "not_checked": "Whether the figures in the cited CEA are themselves right. That belongs to targets/givewell-itn-2026.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs from CEA!H21:L21",
+      "suspicion": "The cited row (Coverage row 61) holds a dash, not 0, for these countries, and the country tabs apply the figure as (1 + adjustment), so a funding gap entered as a positive number would raise coverage.",
+      "why_dismissed": "A dash read as no adjustment is 0, and 0 changes nothing. The CEA's other adjustments are entered as negative numbers to lower a quantity, so (1 + adjustment) is the house convention."
+    },
+    {
+      "cells": "Inputs from CEA!H32:L32",
+      "suspicion": "The nets model's typed adjustments (Inputs!I34, K34, O34 and P34 of givewell-itn-2026: -9.9%, -20.8%, -14.5%, -20.4%) differ from the results here (-13.3%, -17.7%, -13.4%, -19.1%).",
+      "why_dismissed": "The formulas here are right. The difference lies in the model, where finding inputs-k34-missing-final-adjustment already covers DRC and notes that the other countries differ too."
+    },
+    {
+      "cells": "Inputs from CEA!E27",
+      "suspicion": "The worked figures in the note give 39.24% for PMI states and 33.14% for Cote d'Ivoire in year 3, where the CEA has 39.235% and 33.135%.",
+      "why_dismissed": "A last-digit rounding difference. The typed results in row 27 match the unrounded source."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Putting this workbook's current results into givewell-itn-2026 Inputs I34, K34, O34 and P34 moves Main CEA row 239 by -3.4% (Chad), +3.8% (DRC), +1.2% (PMI states) and +1.4% (Zambia). Only K34 has a finding in that target, and a record there cannot be written from this one.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
