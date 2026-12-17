@@ -1,0 +1,36 @@
+{
+  "unit": "drc-ituri-r0001-r0033",
+  "snapshot": "cea15b0ce43d",
+  "completed": true,
+  "checked": "Read every row and the three notes. Followed every reference in the 23 formulas. The two GBD cells are the 2021 all-ages and under-5 malaria death rates for DRC; the two MAP cells are the 2021 mortality rates for DRC and for Ituri, not the 2022 rows or other metrics in the same table; the UN IGME cell is the 2021 national figure. Recomputed B5, B21, B31 and C32 from the pasted tables by hand and got the stored values (C32 = 0.26365). Ran whence.py on the typed numbers: F2, F3 and F4 are the rounded values of Malaria mortality!K23:K25 in the cited net model, as the note says. Compared the layout row by row with the Chad, Zambia and Kasai Oriental tabs. Checked the copy in the 2026 net model, Inputs!L135 = 0.2637, and that it feeds that model's Ituri column.",
+  "not_checked": "Ituri's population is cited to Wikipedia, which is not in the repository; it is the only weight in its average, so it cannot affect any result. The pasted GBD, MAP and UN IGME figures were not compared with the original websites.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "DRC - Ituri!B27",
+      "suspicion": "The formula reads B22, the all-cause adjustment, which is empty.",
+      "why_dismissed": "The weight on that term is set to 0 and the malaria weight to 1, because UN IGME has no figure for Ituri (shown as N/A in the pasted table). Kasai Oriental does the same."
+    },
+    {
+      "cells": "DRC - Ituri!B28:C29, DRC - Ituri!B32:C33",
+      "suspicion": "The tab ends with two versions of the result, with a 50% and a 75% reduction, so the model could have taken the wrong one.",
+      "why_dismissed": "D32 says the 75% version is the one in use, and the model holds 0.2637, which is C32."
+    },
+    {
+      "cells": "DRC - Ituri!B32",
+      "suspicion": "'75% haircut' is written as a multiplication by 0.25.",
+      "why_dismissed": "Removing 75% of the difference from 1 leaves 25% of it. The 50% rows use the same construction."
+    },
+    {
+      "cells": "DRC - Ituri!C18",
+      "suspicion": "Chad multiplies the regional rate by B15, while this tab uses B18 divided by B11.",
+      "why_dismissed": "B18 is B11 times B15, so the two are the same. recalc.py with Chad's form leaves C32 at 0.2636522397."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
