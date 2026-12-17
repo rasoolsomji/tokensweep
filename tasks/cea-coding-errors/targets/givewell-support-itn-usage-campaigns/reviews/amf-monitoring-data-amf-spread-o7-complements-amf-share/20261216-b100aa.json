@@ -1,0 +1,25 @@
+{
+  "finding": "amf-monitoring-data-amf-spread-o7-complements-amf-share",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing rows 2 to 23, before seeing this finding. O10:O22 compute (DES share of hung nets that are AMF nets - N) / N. O7:O9 compute (1 - that share - N) / N. The column read is the same in both cases: X3:X5 on the DES tab are headed 'Proportion of hung nets that are AMF nets' and computed as AMF nets hung / total nets hung, exactly as in X7 onwards. N7:N9 are also AMF shares (H/D). So the '1 -' turns one side into the non-AMF share. I looked for a note or a different layout in the DES tab for North Ubangi that would make X3:X5 a non-AMF share and found none.",
+  "impact_check": "O7:O9 show a dash today because DES has no correct/incorrect hung-net counts for North Ubangi (J3:M5 are dashes). I entered trial counts J3=20000 and K3=221 on the DES tab: O7 becomes -0.993 as written and -0.0000036 with the '1 -' removed, and the overall average O98 becomes -0.0020 as written against 0.0137 corrected. Aggregated estimates!D36 and AMF PDMs!C14 do not move in either case. Latent is right.",
+  "evidence": [
+    {
+      "cell": "AMF monitoring data (AMF spread!O7",
+      "formula": "=IFERROR(((1-'AMF monitoring data (copied fro'!X3)-N7)/N7,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (AMF spread!O10",
+      "formula": "=IFERROR((('AMF monitoring data (copied fro'!X7)-N10)/N10,\"-\")"
+    },
+    {
+      "cell": "AMF monitoring data (copied fro!X3",
+      "formula": "=IFERROR(I3/W3,\"-\")"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
