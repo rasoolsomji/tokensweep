@@ -1,0 +1,46 @@
+{
+  "unit": "nigeria-r0049-r0078",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "Read rows 49-78 and their notes, plus rows 4-47 and their notes for context. Rows 49-52: traced every reference to its row label and checked that each source column is compared with its own national column, that the weights in row 42 line up with row 49, and that the nine rounded row 52 values match SMC model Inputs!Q30:Y30. Rows 57, 58, 60, 61 and 62: recomputed 99 state cells (UN IGME, DHS, MAP and LBD columns) directly from the source tabs with a separate script; all agree. This also confirmed which DHS surveys are compared: 2018 with 2013 and the typed 2023 with 2018 for mortality; 2018 with 2015 and 2021 with 2018 for prevalence. Row 56: checked that both GBD releases are read for 2019, under 5, malaria rate, same place. National cells B57, C57, D57, D58, C60, C61, D60 and D61: checked by hand against the source rows. Read the full state GBD formulas in J57:J59. Rows 69-71 and 74-78: traced each reference and compared column B with the other eight country tabs. Compared the notes on B65:C66 with the other country tabs. Ran whence.py on I51:BE51 and B65:C66.",
+  "not_checked": "The state GBD cells in rows 56-62 were read as formulas and not recomputed by hand. No published database was opened, so the recency years in rows 65-66 were not verified. The regression percentages in row 51 are judgements with no source to compare. The names of the findings already filed on this target were visible in a folder listing before this audit, though not their contents, so agreement with them is not fully independent.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Nigeria!B65",
+      "suspicion": "The value is 2015 but its note names the 2018 DHS.",
+      "why_dismissed": "Every country tab shows the same kind of gap in the UN IGME column (Chad 2013 from the 2014-15 DHS, Côte d'Ivoire 2020 from the 2021 survey, DRC 2010 from the 2013-14 DHS). The year looks like the reference date of the last IGME data point, not the survey year."
+    },
+    {
+      "cells": "Nigeria!J57:BF62",
+      "suspicion": "State GBD trends divide 2021 death counts by rates for other years.",
+      "why_dismissed": "Already filed as nigeria-j57-reuses-2021-counts."
+    },
+    {
+      "cells": "Nigeria!B74",
+      "suspicion": "MICS adds to the all-cause total but has no malaria figure.",
+      "why_dismissed": "Already filed as nigeria-b74-unpaired-mics-denominator."
+    },
+    {
+      "cells": "Nigeria!B78",
+      "suspicion": "1.75 is typed in instead of 1+B75.",
+      "why_dismissed": "Already filed for all country tabs as mozambique-b78-fixed-indirect-multiplier."
+    },
+    {
+      "cells": "Nigeria!N60:N61",
+      "suspicion": "The LBD columns compare 2018 with 2017 and 2019 with 2018, not the years in the row label.",
+      "why_dismissed": "Already filed for all country tabs as uganda-a60-lbd-comparison-years."
+    },
+    {
+      "cells": "Nigeria!K57:BG58",
+      "suspicion": "State DHS cells use the ten-year window while the national cell uses five years.",
+      "why_dismissed": "The note on K27 explains it. The state rows have no five-year figures in the source tab."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py cuts long formulas short (for example J57 and K57), so the second half of a ratio cannot be checked from its output. The cells .tsv has the full text.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
