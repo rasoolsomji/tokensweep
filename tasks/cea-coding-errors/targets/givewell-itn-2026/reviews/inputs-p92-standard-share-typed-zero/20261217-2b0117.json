@@ -1,0 +1,29 @@
+{
+  "finding": "inputs-p92-standard-share-typed-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The existing single-type mix cannot explain the asymmetry. L, M and N also allocate 100% to PBO but retain a residual formula. The prior model calculates the residual in every location in row 127. P92 feeds resistance row 61, and row 67 sums the weighted losses without normalizing the four weights. Thus an incomplete split silently understates loss. C88 describes estimates subject to revision. whence.py cannot resolve a typed zero.",
+  "impact_check": "Restoring the residual in J and P:AC changed no current row 239 result. With P89 reduced to 0.7 the original kept P92 at 0 and P239 rose from 8.24394875 to 8.459326721. With the residual P92 became 0.3 and P239 fell to 7.875478727.",
+  "evidence": [
+    {
+      "cell": "Inputs!I92",
+      "formula": "=1-SUM(I89:I91)"
+    },
+    {
+      "cell": "Inputs!O92",
+      "formula": "=1-SUM(O89:O91)"
+    },
+    {
+      "cell": "Inputs!P92",
+      "value": 0
+    },
+    {
+      "cell": "Insecticide resistance!P61",
+      "formula": "=Inputs!P92"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
