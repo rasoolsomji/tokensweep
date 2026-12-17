@@ -1,0 +1,49 @@
+{
+  "id": "physicaldecay-n3-reads-wrong-arm",
+  "snapshot": "4165e6cd6273",
+  "unit": "physicaldecay-r0001-r0041",
+  "category": "wrong-reference",
+  "cells": [
+    "PhysicalDecay!N3"
+  ],
+  "claim": "The share of Benin Interceptor G2 nets too torn to use after 6 months is worked out from the Interceptor row (J5) instead of its own row (J3), so it shows 2.3% where it should show 5.2%.",
+  "evidence": [
+    {
+      "cell": "PhysicalDecay!N3",
+      "formula": "=1-J5"
+    },
+    {
+      "cell": "PhysicalDecay!O3",
+      "formula": "=1-K3"
+    },
+    {
+      "cell": "PhysicalDecay!N4",
+      "formula": "=1-J4"
+    },
+    {
+      "cell": "PhysicalDecay!N5",
+      "formula": "=1-J5"
+    },
+    {
+      "cell": "PhysicalDecay!J3",
+      "formula": "=662/698"
+    }
+  ],
+  "expected": "1 minus the serviceable share of the same arm at the same survey.",
+  "proposed_fix": [
+    {
+      "cell": "PhysicalDecay!N3",
+      "formula": "=1-J3"
+    }
+  ],
+  "explanation": "Columns N:Q are 1 minus the serviceable share in J:M of the same row. Every other formula in N:Q follows this. N3 reads two rows down, so it repeats the value in N5. No note explains it, and the two arms are different nets.",
+  "impact": {
+    "size": "latent",
+    "basis": "The cell itself is wrong today, but no formula reads it: the Summary takes 1 minus its own serviceable average, and the country filters on CEA Inputs start at row 6. recalc.py with N3 =1-J3: PhysicalDecay!N3 0.0230 -> 0.0516 and nothing else changes. No current model takes a number from this workbook."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
