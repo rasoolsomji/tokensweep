@@ -1,0 +1,25 @@
+{
+  "finding": "chad-e44-incidence-age-band",
+  "verdict": "unclear",
+  "confidence": "high",
+  "reasoning": "Row 45 scales the seven regional rates per 100,000 and combines them using net shares. Both Chad inputs in the 2026 nets model explicitly cite this row. This is consistent with using one age group as a proxy for two others. The separate SMC workbook distinguishes incidence and prevalence, but its MAP 2024 table gives Batha in 2019 as 208.9123 cases per thousand and 14.4403 infections per hundred. Neither converts to H44's 0.1970746. whence.py found no exact regional matches and the only source here covers net usage. The later table cannot establish which series the original export contained or exclude a different age breakdown. I would verify that export before changing the label or values.",
+  "impact_check": "G45 is 22099.69987. Substituting the seven 2019 all-age rates in H44:N44 gave 24508.44066. Putting 24508.44 into Inputs!I170:I171 moved Main CEA!I239 from 14.52683054 to 14.75243555 and I260 from 3742.427981 to 3747.153462. With GBD AD24:AD25 instead, I got 15.26996143 and 3757.465921. These are scenarios. A label edit alone changes neither output.",
+  "evidence": [
+    {
+      "cell": "Chad!H44",
+      "value": 0.1970746
+    },
+    {
+      "cell": "Chad!H45",
+      "formula": "=H44*100000"
+    },
+    {
+      "cell": "Chad!G45",
+      "formula": "=SUMPRODUCT(H45:N45,H$30:N$30)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
