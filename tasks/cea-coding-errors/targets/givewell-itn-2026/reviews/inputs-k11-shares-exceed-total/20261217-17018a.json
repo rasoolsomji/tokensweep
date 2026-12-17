@@ -1,0 +1,71 @@
+{
+  "finding": "inputs-k11-shares-exceed-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked all 21 location columns (I:AC) of Inputs rows 11-13 and Main CEA rows 16 and 19-21, and compared against prior public nets models (sources/1VEtie59Tg and 1gMS_XmXwT). Rows 11-13 partition total campaign costs into grantee, other philanthropic, and domestic government shares. In 17 of the 21 columns (I, J, N, P, Q:AC), the three shares sum to 100% exactly (with Zambia P13 written as =100%-P11). In the earlier model 1VEtie59Tg, Nigeria GF states and PMI states both held 0.9613383 + 0 + 0.0386617 = 1.0000000 and DRC held 0.9449092 + 0 + 0.0550908 = 1.0000000. When PMI states grantee share (Inputs!O11) was updated to 0.962933, government share (Inputs!O13) remained at the old 0.0386617, making O11:O13 sum to 1.0015947 (100.15947%); similarly, DRC columns K11:M13 hold 0.944143 + 0 + 0.0560289 = 1.0001719 (100.01719%, more than 300x larger than 6-decimal rounding tolerance). As a result, actor spending in Main CEA rows 19-21 exceeds total spending in row 16 ($1,040,149.94 vs $1,038,493.85 in O, and $1,059,343.66 vs $1,059,161.59 in K:M).",
+  "impact_check": "Independent recalc.py verification on targets/givewell-itn-2026 confirms small impact under either reconciliation. Recomputing government share as =1-K11-K12 in Inputs!K13:M13 (0.055857) and =1-O11-O12 in Inputs!O13 (0.037067) lowers Main CEA!O21 from 40149.93774 to 38493.8516 (-4.12%), raising Main CEA!O239 from 15.23918852 to 15.24120049 (+0.0132%) and Main CEA!K239 from 16.31792191 to 16.31815693 (+0.00144%). Recomputing grantee share as =1-K12-K13 in Inputs!K11:M11 and =1-O12-O13 in Inputs!O11 instead raises Main CEA!O16 from 1038493.852 to 1040216.54, moving Main CEA!O239 from 15.23918852 to 15.26293021 (+0.156%), Main CEA!O260 from 4171.376977 to 4164.888345 (-0.156%), and Main CEA!K239:M239 by +0.0173% to +0.0180%.",
+  "evidence": [
+    {
+      "cell": "Inputs!K11",
+      "value": 0.944143
+    },
+    {
+      "cell": "Inputs!K12",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!K13",
+      "value": 0.0560289
+    },
+    {
+      "cell": "Inputs!N11",
+      "value": 0.9613383
+    },
+    {
+      "cell": "Inputs!N13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Inputs!O11",
+      "value": 0.962933
+    },
+    {
+      "cell": "Inputs!O12",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!O13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Inputs!P13",
+      "formula": "=100%-P11"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Inputs!M11",
+      "value": 0.9613383
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Inputs!M13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Main CEA!O16",
+      "value": 1038493.852
+    },
+    {
+      "cell": "Main CEA!O19",
+      "value": 1000000
+    },
+    {
+      "cell": "Main CEA!O21",
+      "value": 40149.93774
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

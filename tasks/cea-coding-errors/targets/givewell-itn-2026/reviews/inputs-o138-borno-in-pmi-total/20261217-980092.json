@@ -1,0 +1,60 @@
+{
+  "finding": "inputs-o138-borno-in-pmi-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Inputs rows 3 and 138-139, Malaria mortality rows 31-42, and both tabs of cited source workbook sources/1xlIU3kEZF ('Calculations' and 'State-level bed net information'). Inputs!O138 (8960943, Nigeria PMI states SMC target) copies 1xlIU3kEZF Calculations!B19 (=B6+sumif(D8:D17,\"PMI state\",B8:B17)). In Calculations!D8:D17, every state's cell note cites the 'State-level bed net information' tab, and every state matches its 'Source of funding' in column F of that tab except Borno (Calculations!A9, B9 = 2051770), which D9 tags 'PMI state' even though 'State-level bed net information'!B13/F13 explicitly classifies Borno as 'WB' (World Bank). Consistently, in givewell-itn-2026, Inputs!O3's note lists the 11 PMI states (Benue, Nasarawa, Plateau, Bauchi, Kebbi, Sokoto, Zamfara, Ebonyi, Akwa Ibom, Cross River, Oyo)—excluding Borno, which is modelled separately in column T (T138 = 2051770)—and the PMI-states 1-59 month population denominator in Inputs!O139 (11309555) likewise excludes Borno. Including Borno's 2,051,770 children in O138 while excluding Borno from O139 inflates the PMI-states SMC overlap ratio Malaria mortality!O34 from 61.09% to 79.23%.",
+  "impact_check": "Two-step recalc.py verification confirms moderate impact. Step 1 in targets/givewell-itn-2026/sources/1xlIU3kEZF (setting Calculations!D9 to 'WB state') lowers Calculations!B19 from 8960943 to 6909173 (-22.9%) while leaving B20 at 6450000. Step 2 in targets/givewell-itn-2026 (setting Inputs!O138=6909173) lowers Malaria mortality!O34 from 0.7923338275 to 0.6109146646 and Malaria mortality!O42 from 0.0003771509019 to 0.0002907953804 (-22.9%), raising Nigeria PMI-states cost-effectiveness Main CEA!O239 from 15.23918852 to 15.39566694 (+1.03%) and lowering cost per life saved Main CEA!O260 from 4171.376977 to 4111.425645 (-1.44%).",
+  "evidence": [
+    {
+      "cell": "Inputs!O3",
+      "value": "PMI states"
+    },
+    {
+      "cell": "Inputs!O138",
+      "value": 8960943
+    },
+    {
+      "cell": "Inputs!O139",
+      "value": 11309555
+    },
+    {
+      "cell": "Inputs!T138",
+      "value": 2051770
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "Calculations!B9",
+      "value": 2051770
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "Calculations!D9",
+      "value": "PMI state"
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "Calculations!B19",
+      "formula": "=B6+sumif(D8:D17,\"PMI state\",B8:B17)",
+      "value": 8960943
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "State-level bed net information!B13",
+      "value": "Borno"
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "State-level bed net information!F13",
+      "value": "WB"
+    },
+    {
+      "cell": "Malaria mortality!O34",
+      "formula": "=IF(O31=\"-\",IF(O32=\"-\",\"-\"),IF(O32=\"-\",MIN(1,O31/O33),MIN(1,O31/O32)))",
+      "value": 0.7923338275
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
