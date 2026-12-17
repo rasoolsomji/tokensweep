@@ -1,0 +1,33 @@
+{
+  "unit": "cea-inputs-r0052-r0099",
+  "snapshot": "4165e6cd6273",
+  "completed": true,
+  "checked": "Read every row and the note. Traced every reference in rows 52 to 99. For column B I checked that rows 54 to 57 take serviceable minus good, and rows 61 to 64 too torn, for the matching time point on Summary. For the country columns I checked that each filter reads the PhysicalDecay column for its condition and time point, and that the subtraction in rows 54 to 57 uses the same time point of the good-condition rows. I checked the midpoints in rows 68 to 80, that rows 82 and 83 copy the weights in rows 36 and 37, and the order of values and weights in rows 87 to 99. With a short script I confirmed that good, moderately damaged and severely damaged add up to 100% at every time point in rows 46 to 64, 68 to 80 and 87 to 99, for all countries, DRC and Nigeria.",
+  "not_checked": "The entered study values behind the filters belong to the PhysicalDecay unit.",
+  "findings": [
+    "cea-inputs-c68-no-data-shown-as-100"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA Inputs!C87:I99",
+      "suspicion": "These rows test row 32, an attrition row, for missing data, not the physical-condition rows they combine.",
+      "why_dismissed": "Attrition and PhysicalDecay cover the same 17 countries, so the test gives the right answer for every column. It could only matter for a country with one kind of data and not the other."
+    },
+    {
+      "cells": "CEA Inputs!B82:I83",
+      "suspicion": "The weights for physical condition are copied from the attrition section instead of being entered separately.",
+      "why_dismissed": "The labels are the same and one shared weight is a reasonable design."
+    },
+    {
+      "cells": "CEA Inputs!C54:I57",
+      "suspicion": "The label says the figures come from durability studies, but the formula subtracts another row.",
+      "why_dismissed": "The studies report serviceable including good. Subtracting good gives the share the label names."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
