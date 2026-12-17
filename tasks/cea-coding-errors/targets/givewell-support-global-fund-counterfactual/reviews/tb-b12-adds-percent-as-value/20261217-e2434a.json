@@ -1,0 +1,29 @@
+{
+  "finding": "tb-b12-adds-percent-as-value",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B8 times B9 gives value per treated person. A11 specifies a share of that value. Multiplying the share by 1 in B12 credits a fixed 0.03637 units per person regardless of the treatment effect. I tested B8 = 0 and B12 still returned 0.004546652609 per dollar. With B10*(1+B11)/B6 it returned zero. SMC!B16 and NetsIRS!B22 also scale the percentage by the relevant benefit. The internal source for the ratio is unavailable, but the inconsistency is in applying it here.",
+  "impact_check": "Recalculating B12 as B10*(1+B11)/B6 gave 0.0132388452 to 0.009008355631. B15 and Overall!C11 fell from 3.156803624 to 2.148043071. C13 is a typed 4.6, so C15 stayed 0.015433. I reproduced the illustrative 0.014834 case at SMC AA193 (8.013238575 to 7.897170606) and 2026 nets P239 (8.24394875 to 8.19897878). The workbook supplies no formula for that reweighting.",
+  "evidence": [
+    {
+      "cell": "TB!B10",
+      "formula": "=B8*B9"
+    },
+    {
+      "cell": "TB!B11",
+      "formula": "=483/13279"
+    },
+    {
+      "cell": "TB!B12",
+      "formula": "=(B10+(1*B11))/B6"
+    },
+    {
+      "cell": "Overall!C13",
+      "value": 4.6
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
