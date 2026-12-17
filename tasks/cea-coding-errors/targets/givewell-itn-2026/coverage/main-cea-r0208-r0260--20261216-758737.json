@@ -1,0 +1,31 @@
+{
+  "unit": "main-cea-r0208-r0260",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row of the unit and the note on E260. Traced the references in rows 212 to 260 with trace.py --brief, and K208, K225 and K250 in full: each row reads the rows its label calls for, in its own column. Checked the first and last cell of the sums in rows 208, 225, 231 and 250, including that row 250 covers only the block headed 'Adjustments affecting cost per life saved'. Checked that adjustments are combined the same way in rows 236, 246 and 252. Confirmed with compare.py that row 236 equals LeverageFunging row 108, and that rows 231 and 245 both equal LeverageFunging row 113, in all 21 columns. Read LeverageFunging rows 8 to 116. Compared the entered adjustments behind rows 212 to 223 with column M of the ITNs tab in the cited workbook (1UFFeXbEEF): all match except row 220. Compared the section with the matching rows of the retired 2024 nets model and of the SMC model.",
+  "not_checked": "The correctness of the LeverageFunging tab beyond reading its formulas, and the judgement values on Inputs; both belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!H231, Main CEA!F236, Main CEA!H236",
+      "suspicion": "These cells point to LeverageFunging while the rest of their rows are calculated on this tab.",
+      "why_dismissed": "They only hold a dash or a unit label, and the calculated cells agree with the LeverageFunging rows in every column."
+    },
+    {
+      "cells": "Main CEA!I245:AC245, Main CEA!I251:AC251",
+      "suspicion": "The same leverage and funging adjustment is used for nets distributed and for lives saved, where the 2024 model had one for each.",
+      "why_dismissed": "LeverageFunging now has a single row for both (row 116), and the SMC model does the same, so this is a change of method."
+    },
+    {
+      "cells": "Main CEA!H220",
+      "suspicion": "'Subnational adjustments' sits in the block that affects cost per life saved, but the cited workbook (ITNs!N18) does not mark it as doing so.",
+      "why_dismissed": "The 2024 nets model and the SMC model place it in the same block, and the value is 0 here."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
