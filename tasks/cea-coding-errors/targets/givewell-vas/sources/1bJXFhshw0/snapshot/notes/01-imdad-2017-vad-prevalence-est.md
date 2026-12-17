@@ -1,0 +1,33 @@
+# Notes: Imdad 2017 - VAD prevalence est
+
+- **A1**: Imdad et al. 2022, Figure 3, p. 18 (https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD008524.pub4/epdf/full) We include the trials from the Imdad et al. 2022 meta-analysis that included all-cause mortality as a primary outcome. See write-up here: https://docs.google.com/document/d/1NwWyKND529Z5T2x43y5aWsAKMTBOWq9TBiX8Xa1D4ho/edit
+- **B1**: Imdad et al. 2022, Figure 3, p. 18 (https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD008524.pub4/epdf/full)
+- **C1**: These weights were generated based on a meta-analysis conducted in R. You can see details of this analysis and the code that generated these weights here: https://docs.google.com/document/d/1NwWyKND529Z5T2x43y5aWsAKMTBOWq9TBiX8Xa1D4ho/edit
+- **F1**: See sources and notes to the right.
+- **D2** [also E2]: "A double blind study conducted during January 90–March 91 in a rural part of Varanasi district in Uttar Pradesh state of India on 9987 and 5260 children under six years of age demonstrated that administration of vitamin A reduced overall mortality by 14.0%." Agarwal 1995, Abstract.
+- **G2**: Agarwal 1995, Pg 678: "Children Having Established Xerophthalmia at the Start and During Study Period": 363+127=490 Pg 669: "9987 and 5260 children" We estimate that 490/(9987+5260)=3.2% of children in this study were diagnosed with xerophthalmia. Stevens et al. 2015, Pg e531, Table 1. WHO Global Prevalence of Vitamin A Deficiency 1995, Table 5, Pg. 9.
+- **D3**: "SETTING--Jumla district, Nepal." Daulaire 1992, Abstract.
+- **E3**: "During three weeks in May-June 1989 a single high dose capsule of retinol palmitate (with vitamin E) was given to all children in the selected districts." Daulaire 1992, Pg. 207.
+- **G3**: "In a survey of 6351 children under 5 years, active xerophthalmia was detected in 13.2%." Daulaire et al. 1992, Pg 207. Stevens et al. 2015, Pg e531, Table 1.
+- **D4**: "In rural Uttar Pradesh in north India, our plans to use the ICDS infrastructure for a large cluster-randomised trial of the effects of 6-monthly deworming with albendazole on pre-school child mortality were revised into plans for a factorial trial that would also evaluate the effects on mortality of enhancing vitamin A coverage." DEVTA trial 2013, Pg. 1469.
+- **E4**: "11–14 6-monthly non-treatment visits scheduled to each AWC (first before May, 1999, last after April, 2004)..." DEVTA trial 2013, Pg. 1470
+- **G4**: Pg 1472, Table 1.
+- **D5**: "We randomized children aged 6 to 23 months 1:1 to VAS (100 000 IU if aged 6–11 months, 200 000 IU if aged 12–23 months) or placebo at vaccination contacts in Guinea-Bissau." Fisker 2014, Abstract.
+- **E5**: "Between August 2007 and November 2010, 7587 children were enrolled." Fisker 2014, Abstract.
+- **G5**: WHO, Global prevalence of vitamin A deficiency in populations at risk 1995–2005, 2009, Pg. 39, Table A3.3: Country estimates of the prevalence of serum retinol <0.70 µmol/l in preschool–age children 1995–2005. Estimate for Guinea-Bissau is 54.7%.
+- **D6** [also E6]: "The study was conducted between June, 1988, and December, 1990, among children between 9 and 72 months of age in five rural councils in northern Sudan where vitamin A deficiency was present." Herrera 1992, Pg 267.
+- **G6**: "There were 17 031 eligible households enrolled at baseline. 29 615 children were screened, of whom 862 (3%)were diagnosed as xerophthalmic, treated, and not followed-up further." Herrera et al. 1992, Pg 268. Stevens et al. 2015, Pg e531, Table 1. WHO Global Prevalence of Vitamin A Deficiency 1995, Table 5, Pg. 9.
+- **D7**: "The study design consisted of a tow-stage area probability sample of 100 area units (clusters of wards, which resemble a rural village or community) in seven of Nepal's 75 districts." Pant 1996, Pg. 535.
+- **E7**: "The evaluation was completed in 1992 after three rounds of examinations." Pant 1996, Pg. 534
+- **G7** [also G11]: Stevens et al. 2015, Pg e531, Table 1.
+- **D8**: "The study was carried out in three drought-prone, economically and environmentally deprived panchayat unions (local-government areas) in the Trichy district of Tamil Nadu in southern India." Rahmathullah 1990, Pg. 929.
+- **D9**: "The trials took place in the guinea savannah area of Ghana in the Kassena-Nankana District, on the border with Burkina Faso (figure 1)." Ross 1993 HEALTH, Pg. 7.
+- **E9**: "The Survival Study trial was carried out between September, 1989, and December, 1991, and the Health Study trial between June, 1990, and August, 1991." Ross 1993 SURVIVAL, Pg. 8.
+- **G9**: "In the Survival Study,14-4% were severely deficient (< 0-35 mol/L) and 42-5%moderately deficient (0-35-0-69 )J.mol/L), the equivalent rates were 15-8% and 57-6% among the Health Study children." Ross et al. 1993, Pg 10.
+- **D10**: "The study was carried out in Aceh Province, which is at the northern tip of Sumatra and where xerophthalmia is prevalent...The sampling frame consisted of 2048villages in Aceh Utara and Pidie, two contiguous rural kabupatens (districts) chosen because they had no current or planned development projects or vitamin A supplementation schemes." Sommer 1986, Pg. 1169.
+- **E10**: "Teams first visited villages between September, 1982, andAugust, 1983, and follow-up visits were made by the same team inthe same sequence 9-13 months later." Sommer 1986, Pg. 1169.
+- **G10**: Sommer et al 1986, Pg 1170, Table I.
+- **D11** [also E11]: "We have done a prospective study in a rural community to assess the effect of vitamin A supplementation on morbidity and mortality in preschool children...The study was done between January, 1987, and January, 1989, in five primary health centres, which served 84 villages (total population of about 165 000) in one of the backward districts of Andhra Pradesh in India." Vijayaraghavan 1990, Pgs. 1342-1343.
+- **D12**: "To resolve the question, a randomised, double-masked, placebo-controlled community trial of 28 630 children aged 6-72 months was carried out in rural Nepal, an area representative of the Gangetic flood plain of South Asia." West 1991, Abstract.
+- **E12**: "A randomised, double-masked, placebo-controlled vitamin A supplementation trial was carried out from September, 1989, to December, 1990, in the rural, plains (Terai) district of Sarlahi." West 1991, Pg. 67.
+- **G12**: Stevens et al. 2015, Pg e531, Table 1. WHO Global Prevalence of Vitamin A Deficiency 1995

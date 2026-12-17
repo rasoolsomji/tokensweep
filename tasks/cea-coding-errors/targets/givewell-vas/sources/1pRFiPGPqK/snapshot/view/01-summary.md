@@ -1,0 +1,367 @@
+# Summary
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1]
+    A  ="Cost per output: "&B3&""   <- as written in A1
+        values: A=Cost per output: Helen Keller Intl
+[3] A="Organization:" | B="Helen Keller Intl"
+[4] A="Estimated costs for years:" | B="2025-2027"
+[5] A="Source data from years:" | B="2022-R1 2024"
+[7] A="Calculated cost per supplement" | C="Burkina Faso" | D="Cameroon" | E="Cote d'Ivoire" | F="DRC" | G="Guinea" | H="Madagascar" | I="Mali" | J="Niger" | K="Adamawa" | L="Akwa Ibom" | M="Anambra" | N="Benue" | O="Delta" | P="Ebonyi" | Q="Edo" | R="Ekiti" | S="Imo" | T="Kogi" | U="Nasarawa" | V="Ogun" | W="Osun" | X="Rivers" | Y="Taraba" | Z="Kaduna" | AA="Niger" | AB="Plateau" | AC="Sokoto" | AD="Kebbi" | AE="FCT (Abuja)" [note] | AF="Nigeria-national"
+[8] A="Estimated cost per supplement (2022 to mid-2024), including other actors"
+    C  ='Burkina Faso'!C68   <- as written in C8  (pattern 1 of 17 in this row)  fmt "$"#,##0.00
+        values: C=1.440773165
+    D  =Cameroon!C33   <- as written in D8  (pattern 2 of 17 in this row)  fmt "$"#,##0.00
+        values: D=1.163473782
+    E  ='Cote dIvoire'!C33   <- as written in E8  (pattern 3 of 17 in this row)  fmt "$"#,##0.00
+        values: E=0.7489568342
+    F  =DRC!C33   <- as written in F8  (pattern 4 of 17 in this row)  fmt "$"#,##0.00
+        values: F=0.5701600381
+    G  =Guinea!C33   <- as written in G8  (pattern 5 of 17 in this row)  fmt "$"#,##0.00
+        values: G=1.304312973
+    H  =Madagascar!C33   <- as written in H8  (pattern 6 of 17 in this row)  fmt "$"#,##0.00
+        values: H=0.783306434
+    I  =Mali!C33   <- as written in I8  (pattern 7 of 17 in this row)  fmt "$"#,##0.00
+        values: I=0.7827116725
+    J  =Niger!C33   <- as written in J8  (pattern 8 of 17 in this row)  fmt "$"#,##0.00
+        values: J=0.4267489057
+    K  =Adamawa!$C$33   <- as written in K8  (pattern 9 of 17 in this row)  fmt "$"#,##0.00
+        values: K=0.6988730803
+    L  ='Akwa Ibom'!$C$33   <- as written in L8  (pattern 10 of 17 in this row)  fmt "$"#,##0.00
+        values: L=0.726015874
+    M,O,Q,S:T,V:X,Z:AD,AF  ='Nigeria (national)'!$C$33   <- as written in M8  (pattern 11 of 17 in this row)  fmt "$"#,##0.00
+        values: M=0.700924698, O=0.700924698, Q=0.700924698, S=0.700924698, T=0.700924698, V=0.700924698, W=0.700924698, X=0.700924698, Z=0.700924698, AA=0.700924698, AB=0.700924698, AC=0.700924698, AD=0.700924698, AF=0.700924698
+    N  =Benue!$C$33   <- as written in N8  (pattern 12 of 17 in this row)  fmt "$"#,##0.00
+        values: N=0.7460538243
+    P  =Ebonyi!$C$33   <- as written in P8  (pattern 13 of 17 in this row)  fmt "$"#,##0.00
+        values: P=0.8030230027
+    R  =Ekiti!C33   <- as written in R8  (pattern 14 of 17 in this row)  fmt "$"#,##0.00
+        values: R=0.9044750538
+    U  =Nasarawa!$C$33   <- as written in U8  (pattern 15 of 17 in this row)  fmt "$"#,##0.00
+        values: U=0.5449834535
+    Y  =Taraba!$C$33   <- as written in Y8  (pattern 16 of 17 in this row)  fmt "$"#,##0.00
+        values: Y=0.811794565
+    AE  ='FCT (Abuja)'!$C$33   <- as written in AE8  (pattern 17 of 17 in this row)  fmt "$"#,##0.00
+        values: AE=0.6102114191
+[9] A="Helen Keller only cost per supplement, 2022 to mid-2024" | M="-" | O="-" | Q="-" | S:T="-" | V:X="-"
+    C  ='Burkina Faso'!$C$63   <- as written in C9  (pattern 1 of 22 in this row)  fmt "$"#,##0.00
+        values: C=0.7592274756
+    D  =Cameroon!$C$30   <- as written in D9  (pattern 2 of 22 in this row)  fmt "$"#,##0.00
+        values: D=0.8598819633
+    E  ='Cote dIvoire'!$C$30   <- as written in E9  (pattern 3 of 22 in this row)  fmt "$"#,##0.00
+        values: E=0.5282684048
+    F  =DRC!$C$30   <- as written in F9  (pattern 4 of 22 in this row)  fmt "$"#,##0.00
+        values: F=0.3852309679
+    G  =Guinea!$C$30   <- as written in G9  (pattern 5 of 22 in this row)  fmt "$"#,##0.00
+        values: G=0.9725533162
+    H  =Madagascar!C30   <- as written in H9  (pattern 6 of 22 in this row)  fmt "$"#,##0.00
+        values: H=0.5557480846
+    I  =Mali!$C$30   <- as written in I9  (pattern 7 of 22 in this row)  fmt "$"#,##0.00
+        values: I=0.5552722754
+    J  =Niger!$C$30   <- as written in J9  (pattern 8 of 22 in this row)  fmt "$"#,##0.00
+        values: J=0.270502062
+    K  =Adamawa!C30   <- as written in K9  (pattern 9 of 22 in this row)  fmt "$"#,##0.00
+        values: K=0.4882014017
+    L  ='Akwa Ibom'!$C$30   <- as written in L9  (pattern 10 of 22 in this row)  fmt "$"#,##0.00
+        values: L=0.5099156367
+    N  =Benue!C30   <- as written in N9  (pattern 11 of 22 in this row)  fmt "$"#,##0.00
+        values: N=0.5259459969
+    P  =Ebonyi!C30   <- as written in P9  (pattern 12 of 22 in this row)  fmt "$"#,##0.00
+        values: P=0.5715213396
+    R  =Ekiti!C30   <- as written in R9  (pattern 13 of 22 in this row)  fmt "$"#,##0.00
+        values: R=0.6526829805
+    U  =Nasarawa!C30   <- as written in U9  (pattern 14 of 22 in this row)  fmt "$"#,##0.00
+        values: U=0.3650897002
+    Y  =Taraba!C30   <- as written in Y9  (pattern 15 of 22 in this row)  fmt "$"#,##0.00
+        values: Y=0.5785385894
+    Z  =AF9   <- as written in Z9  (pattern 16 of 22 in this row)  fmt "$"#,##0.00
+        values: Z=0.4898426959
+    AA  =AF9   <- as written in AA9  (pattern 17 of 22 in this row)  fmt "$"#,##0.00
+        values: AA=0.4898426959
+    AB  =AF9   <- as written in AB9  (pattern 18 of 22 in this row)  fmt "$"#,##0.00
+        values: AB=0.4898426959
+    AC  =AF9   <- as written in AC9  (pattern 19 of 22 in this row)  fmt "$"#,##0.00
+        values: AC=0.4898426959
+    AD  =AF9   <- as written in AD9  (pattern 20 of 22 in this row)  fmt "$"#,##0.00
+        values: AD=0.4898426959
+    AE  ='FCT (Abuja)'!C30   <- as written in AE9  (pattern 21 of 22 in this row)  fmt "$"#,##0.00
+        values: AE=0.4172720727
+    AF  ='Nigeria (national)'!$C$30   <- as written in AF9  (pattern 22 of 22 in this row)  fmt "$"#,##0.00
+        values: AF=0.4898426959
+[10] A="Helen Keller only estimated cost per supplement, FY25" [note] | M="-" | O="-" | Q="-" | S:T="-" | V:X="-"
+    C:D,F:G,I:K  ='Forward-looking adjustment (202'!C9   <- as written in C10  (pattern 1 of 9 in this row)  fmt "$"#,##0.00
+        values: C=0.9706846594, D=0.8681858182, F=0.379828243, G=1.142130447, I=0.8094669185, J=0.4222878354, K=0.6524469106
+    E  ='Forward-looking adjustment (202'!E34   <- as written in E10  (pattern 2 of 9 in this row)  fmt "$"#,##0.00
+        values: E=0.8430348829
+    H  =H9*(1+H11)   <- as written in H10  (pattern 3 of 9 in this row)  fmt "$"#,##0.00
+        values: H=0.6853532383
+    L,R,AE  =L9*(L11+1)   <- as written in L10  (pattern 4 of 9 in this row)  fmt "$"#,##0.00
+        values: L=0.5193055884, R=0.6647019524, AE=0.4249560196
+    N  ='Forward-looking adjustment (202'!L9   <- as written in N10  (pattern 5 of 9 in this row)  fmt "$"#,##0.00
+        values: N=0.6426890321
+    P  ='Forward-looking adjustment (202'!M9   <- as written in P10  (pattern 6 of 9 in this row)  fmt "$"#,##0.00
+        values: P=0.9583872328
+    U  ='Forward-looking adjustment (202'!N9   <- as written in U10  (pattern 7 of 9 in this row)  fmt "$"#,##0.00
+        values: U=0.4733835421
+    Y:AD  ='Forward-looking adjustment (202'!O9   <- as written in Y10  (pattern 8 of 9 in this row)  fmt "$"#,##0.00
+        values: Y=0.6604249507, Z=0.1708235144, AA=0.3348476313, AB=0.5089773734, AC=0.5517042927, AD=0.6070945478
+    AF  =AVERAGE.WEIGHTED('Forward-looking adjustment (202'!K9:T9,'Forward-looking adjustment (202'!K5:T5)   <- Google-only formula recovered from the export wrapper, as in AF10; the stored result is all the export keeps  (pattern 9 of 9 in this row)  fmt "$"#,##0.00
+        values: AF=0.4988630101
+[11] A="% change from 2022-mid-2024 to estimated 2025" | M="-" | O="-" | Q="-" | S:T="-" | V:X="-" | Z:AD="-"
+    C:G,I:K,N,P,U,Y,AF  =(C10-C9)/C9   <- as written in C11  (pattern 1 of 5 in this row)  fmt 0.00%
+        values: C=0.2785162426, D=0.009656970733, E=0.5958457391, F=-0.01402463822, G=0.1743628117, I=0.4577837834, J=0.5611261233, K=0.3364298183, N=0.2219677227, P=0.6769054213, U=0.2966225611, Y=0.1415400161, AF=0.01841471627
+    H  =average.weighted({C11:G11,I11:J11,AF11},{C26:G26,I26:J26,AF26})   <- Google-only formula recovered from the export wrapper, as in H11; the stored result is all the export keeps  (pattern 2 of 5 in this row)  fmt 0.00%
+        values: H=0.2332084576
+    L  =AF11   <- as written in L11  (pattern 3 of 5 in this row)  fmt 0.00%
+        values: L=0.01841471627
+    R  =AF11   <- as written in R11  (pattern 4 of 5 in this row)  fmt 0.00%
+        values: R=0.01841471627
+    AE  =AF11   <- as written in AE11  (pattern 5 of 5 in this row)  fmt 0.00%
+        values: AE=0.01841471627
+[12] A="Weighted average 2022 to mid-2024 and FY 25 Helen Keller-only cost per supplement" [note]
+    C:AF  =sumproduct({C9,C10},{0.75,0.25})   <- as written in C12  fmt "$"#,##0.00
+        values: C=0.8120917715, D=0.861957927, E=0.6069600243, F=0.3838802867, G=1.014947599, H=0.588149373, I=0.6188209362, J=0.3084485053, K=0.5292627789, L=0.5122631246, M=0, N=0.5551317557, O=0, P=0.6682378129, Q=0, R=0.6556877235, S=0, T=0, U=0.3921631607, V=0, W=0, X=0, Y=0.5990101798, Z=0.4100879005, AA=0.4510939297, AB=0.4946263652, AC=0.5053080951, AD=0.5191556588, AE=0.4191930594, AF=0.4920977744
+[13] A="Total adjusted cost per supplement"
+    C:L,N,P,R,U,Y:AF  =C12/C18   <- as written in C13  (pattern 1 of 2 in this row)  fmt "$"#,##0.00
+        values: C=1.541092847, D=1.16628269, E=0.8605225188, F=0.5681609661, G=1.361168893, H=0.8289748553, I=0.8722898502, J=0.4866138955, K=0.7576535162, L=0.7293582181, N=0.7874537914, P=0.9389156587, R=0.9086389667, U=0.5853970504, Y=0.8405199189, Z=0.5868021311, AA=0.6454783936, AB=0.7077697363, AC=0.7230544151, AD=0.7428691424, AE=0.6130206367, AF=0.7041515304
+    M,O,Q,S:T,V:X  =$AF$13   <- as written in M13  (pattern 2 of 2 in this row)  fmt "$"#,##0.00
+        values: M=0.7041515304, O=0.7041515304, Q=0.7041515304, S=0.7041515304, T=0.7041515304, V=0.7041515304, W=0.7041515304, X=0.7041515304
+[16] A="Cost per supplement to use in CEA" | B="Weighted average" | C="Burkina Faso" | D="Cameroon" | E="Cote d'Ivoire" | F="DRC" | G="Guinea" | H="Madagascar" | I="Mali" | J="Niger" | K="Adamawa" | L="Akwa Ibom" | M="Anambra" [note] | N="Benue" | O="Delta" [note] | P="Ebonyi" | Q="Edo" [note] | R="Ekiti" | S="Imo" [note] | T="Kogi" [note] | U="Nasarawa" | V="Ogun" [note] | W="Osun" [note] | X="Rivers" [note] | Y="Taraba" | Z="Kaduna" [note] | AA="Niger" [note] | AB="Plateau" [note] | AC="Sokoto" [note] | AD="Kebbi" [note] | AE="FCT (Abuja)" [note] | AF="Nigeria-national"
+[17] A="Total cost per child covered per supplementation round"
+    B  =AVERAGE.WEIGHTED({C17:G17,I17:J17,AF17},{$C$27:$G$27,$I$27:$J$27,$AF$27})   <- Google-only formula recovered from the export wrapper, as in B17; the stored result is all the export keeps  (pattern 1 of 3 in this row)  fmt "$"#,##0.00
+        values: B=0.788589233
+    C:AF  =C13   <- as written in C17  (pattern 2 of 3 in this row)  fmt "$"#,##0.00
+        values: C=1.541092847, D=1.16628269, E=0.8605225188, F=0.5681609661, G=1.361168893, H=0.8289748553, I=0.8722898502, J=0.4866138955, K=0.7576535162, L=0.7293582181, M=0.7041515304, N=0.7874537914, O=0.7041515304, P=0.9389156587, Q=0.7041515304, R=0.9086389667, S=0.7041515304, T=0.7041515304, U=0.5853970504, V=0.7041515304, W=0.7041515304, X=0.7041515304, Y=0.8405199189, Z=0.5868021311, AA=0.6454783936, AB=0.7077697363, AC=0.7230544151, AD=0.7428691424, AE=0.6130206367, AF=0.7041515304
+    AH  =average(C17:G17,I17:AE17)   <- as written in AH17  (pattern 3 of 3 in this row)  fmt "$"#,##0.00
+        values: AH=0.7877241242
+    AG  EMPTY (no value, no formula)
+[18] A="Percentage of costs covered by Helen Keller Intl"
+    B  =AVERAGE.WEIGHTED({C18:G18,I18:J18,AF18},{$C$27:$G$27,$I$27:$J$27,$AF$27})   <- Google-only formula recovered from the export wrapper, as in B18; the stored result is all the export keeps  (pattern 1 of 18 in this row)  fmt 0%
+        values: B=0.6878192371
+    C  ='Burkina Faso'!C71   <- as written in C18  (pattern 2 of 18 in this row)  fmt 0%
+        values: C=0.526958368
+    D  =Cameroon!C36   <- as written in D18  (pattern 3 of 18 in this row)  fmt 0%
+        values: D=0.739064323
+    E  ='Cote dIvoire'!C36   <- as written in E18  (pattern 4 of 18 in this row)  fmt 0%
+        values: E=0.7053389203
+    F  =DRC!C36   <- as written in F18  (pattern 5 of 18 in this row)  fmt 0%
+        values: F=0.6756541009
+    G  =Guinea!C36   <- as written in G18  (pattern 6 of 18 in this row)  fmt 0%
+        values: G=0.745644133
+    H  =Madagascar!C36   <- as written in H18  (pattern 7 of 18 in this row)  fmt 0%
+        values: H=0.7094900036
+    I  =Mali!C36   <- as written in I18  (pattern 8 of 18 in this row)  fmt 0%
+        values: I=0.7094212274
+    J  =Niger!C36   <- as written in J18  (pattern 9 of 18 in this row)  fmt 0%
+        values: J=0.6338670314
+    K  =Adamawa!C36   <- as written in K18  (pattern 10 of 18 in this row)  fmt 0%
+        values: K=0.6985551675
+    L  ='Akwa Ibom'!C36   <- as written in L18  (pattern 11 of 18 in this row)  fmt 0%
+        values: L=0.702347779
+    M,O,Q,S:T,V:X,Z:AD,AF  ='Nigeria (national)'!$C$36   <- as written in M18  (pattern 12 of 18 in this row)  fmt 0%
+        values: M=0.6988520982, O=0.6988520982, Q=0.6988520982, S=0.6988520982, T=0.6988520982, V=0.6988520982, W=0.6988520982, X=0.6988520982, Z=0.6988520982, AA=0.6988520982, AB=0.6988520982, AC=0.6988520982, AD=0.6988520982, AF=0.6988520982
+    N  =Benue!C36   <- as written in N18  (pattern 13 of 18 in this row)  fmt 0%
+        values: N=0.7049705795
+    P  =Ebonyi!C36   <- as written in P18  (pattern 14 of 18 in this row)  fmt 0%
+        values: P=0.7117122893
+    R  =Ekiti!C36   <- as written in R18  (pattern 15 of 18 in this row)  fmt 0%
+        values: R=0.7216152372
+    U  =Nasarawa!C36   <- as written in U18  (pattern 16 of 18 in this row)  fmt 0%
+        values: U=0.6699096971
+    Y  =Taraba!C36   <- as written in Y18  (pattern 17 of 18 in this row)  fmt 0%
+        values: Y=0.7126662513
+    AE  ='FCT (Abuja)'!C36   <- as written in AE18  (pattern 18 of 18 in this row)  fmt 0%
+        values: AE=0.6838155755
+[19] A="Percentage of total costs covered by Nutrition International (vitamin A capsule procurement)"
+    B  =AVERAGE.WEIGHTED({C19:G19,I19:J19,AF19},{$C$27:$G$27,$I$27:$J$27,$AF$27})   <- Google-only formula recovered from the export wrapper, as in B19; the stored result is all the export keeps  (pattern 1 of 18 in this row)  fmt 0%
+        values: B=0.1066230877
+    C  ='Burkina Faso'!C72   <- as written in C19  (pattern 2 of 18 in this row)  fmt 0%
+        values: C=0.04920765065
+    D  =Cameroon!C37   <- as written in D19  (pattern 3 of 18 in this row)  fmt 0%
+        values: D=0.06093567697
+    E  ='Cote dIvoire'!C37   <- as written in E19  (pattern 4 of 18 in this row)  fmt 0%
+        values: E=0.09466107968
+    F  =DRC!C37   <- as written in F19  (pattern 5 of 18 in this row)  fmt 0%
+        values: F=0.1243458991
+    G  =Guinea!C37   <- as written in G19  (pattern 6 of 18 in this row)  fmt 0%
+        values: G=0.05435586704
+    H  =Madagascar!C37   <- as written in H19  (pattern 7 of 18 in this row)  fmt 0%
+        values: H=0.09050999645
+    I  =Mali!C37   <- as written in I19  (pattern 8 of 18 in this row)  fmt 0%
+        values: I=0.09057877255
+    J  =Niger!C37   <- as written in J19  (pattern 9 of 18 in this row)  fmt 0%
+        values: J=0.1661329686
+    K  =Adamawa!C37   <- as written in K19  (pattern 10 of 18 in this row)  fmt 0%
+        values: K=0.1014448325
+    L  ='Akwa Ibom'!C37   <- as written in L19  (pattern 11 of 18 in this row)  fmt 0%
+        values: L=0.09765222097
+    M,O,Q,S:T,V:X,Z:AD,AF  ='Nigeria (national)'!$C$37   <- as written in M19  (pattern 12 of 18 in this row)  fmt 0%
+        values: M=0.1011479018, O=0.1011479018, Q=0.1011479018, S=0.1011479018, T=0.1011479018, V=0.1011479018, W=0.1011479018, X=0.1011479018, Z=0.1011479018, AA=0.1011479018, AB=0.1011479018, AC=0.1011479018, AD=0.1011479018, AF=0.1011479018
+    N  =Benue!C37   <- as written in N19  (pattern 13 of 18 in this row)  fmt 0%
+        values: N=0.09502942047
+    P  =Ebonyi!C37   <- as written in P19  (pattern 14 of 18 in this row)  fmt 0%
+        values: P=0.08828771071
+    R  =Ekiti!C37   <- as written in R19  (pattern 15 of 18 in this row)  fmt 0%
+        values: R=0.07838476281
+    U  =Nasarawa!C37   <- as written in U19  (pattern 16 of 18 in this row)  fmt 0%
+        values: U=0.1300903029
+    Y  =Taraba!C37   <- as written in Y19  (pattern 17 of 18 in this row)  fmt 0%
+        values: Y=0.08733374873
+    AE  ='FCT (Abuja)'!C37   <- as written in AE19  (pattern 18 of 18 in this row)  fmt 0%
+        values: AE=0.1161844245
+[20] A="Percentage of total costs covered by other philanthropic actors"
+    B  =AVERAGE.WEIGHTED({C20:G20,I20:J20,AF20},{$C$27:$G$27,$I$27:$J$27,$AF$27})   <- Google-only formula recovered from the export wrapper, as in B20; the stored result is all the export keeps  (pattern 1 of 18 in this row)  fmt 0%
+        values: B=0.001872328528
+    C  ='Burkina Faso'!C73   <- as written in C20  (pattern 2 of 18 in this row)  fmt 0%
+        values: C=0.07540756498
+    D  =Cameroon!C38   <- as written in D20  (pattern 3 of 18 in this row)  fmt 0%
+        values: D=0
+    E  ='Cote dIvoire'!C38   <- as written in E20  (pattern 4 of 18 in this row)  fmt 0%
+        values: E=0
+    F  =DRC!C38   <- as written in F20  (pattern 5 of 18 in this row)  fmt 0%
+        values: F=0
+    G  =Guinea!C38   <- as written in G20  (pattern 6 of 18 in this row)  fmt 0%
+        values: G=0
+    H  =Madagascar!C38   <- as written in H20  (pattern 7 of 18 in this row)  fmt 0%
+        values: H=0
+    I  =Mali!C38   <- as written in I20  (pattern 8 of 18 in this row)  fmt 0%
+        values: I=0
+    J  =Niger!C38   <- as written in J20  (pattern 9 of 18 in this row)  fmt 0%
+        values: J=0
+    K  =Adamawa!C38   <- as written in K20  (pattern 10 of 18 in this row)  fmt 0%
+        values: K=0
+    L  ='Akwa Ibom'!C38   <- as written in L20  (pattern 11 of 18 in this row)  fmt 0%
+        values: L=0
+    M,O,Q,S:T,V:X,Z:AD,AF  ='Nigeria (national)'!$C$38   <- as written in M20  (pattern 12 of 18 in this row)  fmt 0%
+        values: M=0, O=0, Q=0, S=0, T=0, V=0, W=0, X=0, Z=0, AA=0, AB=0, AC=0, AD=0, AF=0
+    N  =Benue!C38   <- as written in N20  (pattern 13 of 18 in this row)  fmt 0%
+        values: N=0
+    P  =Ebonyi!C38   <- as written in P20  (pattern 14 of 18 in this row)  fmt 0%
+        values: P=0
+    R  =Ekiti!C38   <- as written in R20  (pattern 15 of 18 in this row)  fmt 0%
+        values: R=0
+    U  =Nasarawa!C38   <- as written in U20  (pattern 16 of 18 in this row)  fmt 0%
+        values: U=0
+    Y  =Taraba!C38   <- as written in Y20  (pattern 17 of 18 in this row)  fmt 0%
+        values: Y=0
+    AE  ='FCT (Abuja)'!C38   <- as written in AE20  (pattern 18 of 18 in this row)  fmt 0%
+        values: AE=0
+[21] A="Government financial costs as a percentage of total costs"
+    B  =AVERAGE.WEIGHTED({C21:G21,I21:J21,AF21},{$C$27:$G$27,$I$27:$J$27,$AF$27})   <- Google-only formula recovered from the export wrapper, as in B21; the stored result is all the export keeps  (pattern 1 of 18 in this row)  fmt 0%
+        values: B=0.003685346606
+    C  ='Burkina Faso'!C74   <- as written in C21  (pattern 2 of 18 in this row)  fmt 0%
+        values: C=0.1484264163
+    D  =Cameroon!C39   <- as written in D21  (pattern 3 of 18 in this row)  fmt 0%
+        values: D=0
+    E  ='Cote dIvoire'!C39   <- as written in E21  (pattern 4 of 18 in this row)  fmt 0%
+        values: E=0
+    F  =DRC!C39   <- as written in F21  (pattern 5 of 18 in this row)  fmt 0%
+        values: F=0
+    G  =Guinea!C39   <- as written in G21  (pattern 6 of 18 in this row)  fmt 0%
+        values: G=0
+    H  =Madagascar!C39   <- as written in H21  (pattern 7 of 18 in this row)  fmt 0%
+        values: H=0
+    I  =Mali!C39   <- as written in I21  (pattern 8 of 18 in this row)  fmt 0%
+        values: I=0
+    J  =Niger!C39   <- as written in J21  (pattern 9 of 18 in this row)  fmt 0%
+        values: J=0
+    K  =Adamawa!C39   <- as written in K21  (pattern 10 of 18 in this row)  fmt 0%
+        values: K=0
+    L  ='Akwa Ibom'!C39   <- as written in L21  (pattern 11 of 18 in this row)  fmt 0%
+        values: L=0
+    M,O,Q,S:T,V:X,Z:AD,AF  ='Nigeria (national)'!$C$39   <- as written in M21  (pattern 12 of 18 in this row)  fmt 0%
+        values: M=0, O=0, Q=0, S=0, T=0, V=0, W=0, X=0, Z=0, AA=0, AB=0, AC=0, AD=0, AF=0
+    N  =Benue!C39   <- as written in N21  (pattern 13 of 18 in this row)  fmt 0%
+        values: N=0
+    P  =Ebonyi!C39   <- as written in P21  (pattern 14 of 18 in this row)  fmt 0%
+        values: P=0
+    R  =Ekiti!C39   <- as written in R21  (pattern 15 of 18 in this row)  fmt 0%
+        values: R=0
+    U  =Nasarawa!C39   <- as written in U21  (pattern 16 of 18 in this row)  fmt 0%
+        values: U=0
+    Y  =Taraba!C39   <- as written in Y21  (pattern 17 of 18 in this row)  fmt 0%
+        values: Y=0
+    AE  ='FCT (Abuja)'!C39   <- as written in AE21  (pattern 18 of 18 in this row)  fmt 0%
+        values: AE=0
+[22] A="In-kind government costs as a percentage of total costs"
+    B  =AVERAGE.WEIGHTED({C22:G22,I22:J22,AF22},{$C$27:$G$27,$I$27:$J$27,$AF$27})   <- Google-only formula recovered from the export wrapper, as in B22; the stored result is all the export keeps  (pattern 1 of 18 in this row)  fmt 0%
+        values: B=0.2
+    C  ='Burkina Faso'!C75   <- as written in C22  (pattern 2 of 18 in this row)  fmt 0%
+        values: C=0.2
+    D  =Cameroon!C40   <- as written in D22  (pattern 3 of 18 in this row)  fmt 0%
+        values: D=0.2
+    E  ='Cote dIvoire'!C40   <- as written in E22  (pattern 4 of 18 in this row)  fmt 0%
+        values: E=0.2
+    F  =DRC!C40   <- as written in F22  (pattern 5 of 18 in this row)  fmt 0%
+        values: F=0.2
+    G  =Guinea!C40   <- as written in G22  (pattern 6 of 18 in this row)  fmt 0%
+        values: G=0.2
+    H  =Madagascar!C40   <- as written in H22  (pattern 7 of 18 in this row)  fmt 0%
+        values: H=0.2
+    I  =Mali!C40   <- as written in I22  (pattern 8 of 18 in this row)  fmt 0%
+        values: I=0.2
+    J  =Niger!C40   <- as written in J22  (pattern 9 of 18 in this row)  fmt 0%
+        values: J=0.2
+    K  =Adamawa!C40   <- as written in K22  (pattern 10 of 18 in this row)  fmt 0%
+        values: K=0.2
+    L  ='Akwa Ibom'!C40   <- as written in L22  (pattern 11 of 18 in this row)  fmt 0%
+        values: L=0.2
+    M,O,Q,S:T,V:X,Z:AD,AF  ='Nigeria (national)'!$C$40   <- as written in M22  (pattern 12 of 18 in this row)  fmt 0%
+        values: M=0.2, O=0.2, Q=0.2, S=0.2, T=0.2, V=0.2, W=0.2, X=0.2, Z=0.2, AA=0.2, AB=0.2, AC=0.2, AD=0.2, AF=0.2
+    N  =Benue!C40   <- as written in N22  (pattern 13 of 18 in this row)  fmt 0%
+        values: N=0.2
+    P  =Ebonyi!C40   <- as written in P22  (pattern 14 of 18 in this row)  fmt 0%
+        values: P=0.2
+    R  =Ekiti!C40   <- as written in R22  (pattern 15 of 18 in this row)  fmt 0%
+        values: R=0.2
+    U  =Nasarawa!C40   <- as written in U22  (pattern 16 of 18 in this row)  fmt 0%
+        values: U=0.2
+    Y  =Taraba!C40   <- as written in Y22  (pattern 17 of 18 in this row)  fmt 0%
+        values: Y=0.2
+    AE  ='FCT (Abuja)'!C40   <- as written in AE22  (pattern 18 of 18 in this row)  fmt 0%
+        values: AE=0.2
+[25] A="Outputs" | C="Burkina Faso" | D="Cameroon" | E="Cote d'Ivoire" | F="DRC" | G="Guinea" | H="Madagascar" | I="Mali" | J="Niger" | K="Adamawa" | L="Akwa Ibom" | M="Anambra" | N="Benue" | O="Delta" | P="Ebonyi" | Q="Edo" | R="Ekiti" | S="Imo" | T="Kogi" | U="Nasarawa" | V="Ogun" | W="Osun" | X="Rivers" | Y="Taraba" | Z="Kaduna" | AA="Niger" | AB="Plateau" | AC="Sokoto" | AD="Kebbi" | AE="FCT (Abuja)" | AF="Nigeria-national"
+[26] A="Total estimated supplements delivered, 2022 to R1 2024" | O="-" | Q="-" | S:T="-" | V:X="-" | Z:AD="-"
+    C  ='Burkina Faso'!C41   <- as written in C26  (pattern 1 of 17 in this row)  fmt #,##0
+        values: C=4213133.91
+    D  =Cameroon!C27   <- as written in D26  (pattern 2 of 17 in this row)  fmt #,##0
+        values: D=15770965.94
+    E  ='Cote dIvoire'!C27   <- as written in E26  (pattern 3 of 17 in this row)  fmt #,##0
+        values: E=16749967.97
+    F  =DRC!C27   <- as written in F26  (pattern 4 of 17 in this row)  fmt #,##0
+        values: F=27958438.5
+    G  =Guinea!C27   <- as written in G26  (pattern 5 of 17 in this row)  fmt #,##0
+        values: G=6956714.875
+    H  =Madagascar!C27   <- as written in H26  (pattern 6 of 17 in this row)  fmt #,##0
+        values: H=2249765.014
+    I  =Mali!C27   <- as written in I26  (pattern 7 of 17 in this row)  fmt #,##0
+        values: I=8651072.756
+    J  =Niger!C27   <- as written in J26  (pattern 8 of 17 in this row)  fmt #,##0
+        values: J=24752353.09
+    K  =Adamawa!C27   <- as written in K26  (pattern 9 of 17 in this row)  fmt #,##0
+        values: K=3936819.805
+    L  ='Akwa Ibom'!C27   <- as written in L26  (pattern 10 of 17 in this row)  fmt #,##0
+        values: L=2072917.202
+    N  =Benue!C27   <- as written in N26  (pattern 11 of 17 in this row)  fmt #,##0
+        values: N=5297070.879
+    P  =Ebonyi!C27   <- as written in P26  (pattern 12 of 17 in this row)  fmt #,##0
+        values: P=2130262.475
+    R  =Ekiti!C27   <- as written in R26  (pattern 13 of 17 in this row)  fmt #,##0
+        values: R=1190725.47
+    U  =Nasarawa!C27   <- as written in U26  (pattern 14 of 17 in this row)  fmt #,##0
+        values: U=4999972.08
+    Y  =Taraba!C27   <- as written in Y26  (pattern 15 of 17 in this row)  fmt #,##0
+        values: Y=2825540.329
+    AE  ='FCT (Abuja)'!C27   <- as written in AE26  (pattern 16 of 17 in this row)  fmt #,##0
+        values: AE=3047227.009
+    AF  ='Nigeria (national)'!$C$27   <- as written in AF26  (pattern 17 of 17 in this row)  fmt #,##0
+        values: AF=25500535.25
+    M  EMPTY (no value, no formula)
+[27] A="Number of supplements effectively covered by Helen Keller Intl, 2022 to R1 2024" | O="-" | Q="-" | S:T="-" | V:X="-" | Z:AD="-"
+    C:L,N,P,R,U,Y,AE:AF  =C18*C26   <- as written in C27  fmt #,##0
+        values: C=2220146.17, D=11655758.27, E=11814404.33, F=18890233.63, G=5187233.631, H=1596185.787, I=6137254.653, J=15689700.58, K=2750085.819, L=1455908.793, N=3734279.127, P=1516133.983, R=859245.6425, U=3349529.781, Y=2013667.234, AE=2083741.291, AF=17821102.56
+    M  EMPTY (no value, no formula)
+[29] A="Explanatory notes (2022 edition, not updated for 2024)"
+```

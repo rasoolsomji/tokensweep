@@ -1,0 +1,36 @@
+# Notes: Supplementation interval
+
+- **A2**: We include the trials from the Imdad et al. 2022 meta-analysis that included all-cause mortality as a primary outcome. See write-up here: https://docs.google.com/document/d/1NwWyKND529Z5T2x43y5aWsAKMTBOWq9TBiX8Xa1D4ho/edit
+- **B2**: Risk Ratios reported in Figure 3 of Imdad et al. 2022, page 18 https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD008524.pub4/epdf/full
+- **C2**: These weights were generated based on a meta-analysis conducted in R. You can see details of this analysis and the code that generated these weights here: https://docs.google.com/document/d/1NwWyKND529Z5T2x43y5aWsAKMTBOWq9TBiX8Xa1D4ho/edit
+- **E2**: Time between supplementation, or in trials with one-off supplementation, follow-up period after supplementation.
+- **F2**: Note: in studies that looked at multiple age groups, base dose-per-frequency on the dose given to the oldest kids. In most cases where this happens, the dosing schedule changes at 12 months, and so 12-59 months captures the majority of kids. It's also more consistent with the claim that HKI administers 400,000 I.U. per year, since this is only the case for children >12 months
+- **A3**: https://doi.org/10.1016/0271-5317(95)00034-G
+- **B3** [also D3]: "A team of field workers with nutritionist visited each indexed child every 4 months to administer the drug", Agarwal et al. (1995), page 2
+- **F3**: "In experimental group children of age 1 - 6 months received vitamin A + E 50,000 I.U. + 10 I.U. and for 7 - 72 months Vitamin A + E 100,000 I.U. + 20 I.U. respectively", Agarwal et al. (1995), page 2
+- **A4**: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1881470/
+- **B4** [also D4]: "All children aged under 5 years; 3786 in eight subdistricts given single dose of vitamin A and 3411 in remaining eight subdistricts given no supplementation", Daulaire et al. (1992), page 1 "MAIN OUTCOME MEASURES--Mortality and cause of death in the five months after supplementation" Daulaire et al. (1992), abstract.
+- **F4**: "The standard dose was 200 000 IU vitamin A for children aged 12-59 months, 100 000 IU for infants aged 6-11 months, and 50000 IU for infants under 6 months", Daulaire et al. (1992), page 1
+- **A5**: https://files.givewell.org/files/DWDA%202009/Interventions/Vitamin%20A/Awasthi_etal_2013a_VitaminASupplementation.pdf
+- **B5** [also D5]: "The study spanned 5 calendar years, with 11 6-monthly mass-treatment days for all children then aged 6–72 months", DEVTA (2013), page 1
+- **F5**: "Groups of four neighbouring blocks (clusters) were cluster-randomly allocated in Oxford, UK, between 6-monthly vitamin A (retinol capsule of 200 000 IU retinyl acetate in oil, to be cut and dripped into the child’s mouth every 6 months)", DEVTA (2013), page 1
+- **A6**: https://pubmed.ncbi.nlm.nih.gov/25136048/
+- **B6** [also D6]: "Children received vitamin A or placebo oils only at the time of randomization", Fisker et al. (2014), page 3
+- **F6**: "We randomized children aged 6 to 23 months 1:1 to VAS(100 000 IU if aged 6–11 months, 200 000 IU if aged 12–23 months) or placebo at vaccination contacts in Guinea-Bissau", Fisker et al. (2014), page 1 Table 1 reports that median age is 10 months, and the age interquartile range is about 8.7 - 12.5 months. This indicates that most participants were 6-11 months of age and would have received the lower dose of 100,000 IU. However, to standardize, we have chosen to focus on the higher dose given to children 12-60 months.
+- **A7**: https://pubmed.ncbi.nlm.nih.gov/1353192/
+- **B7** [also D7 F7]: "Children were assigned to receive either 200,000 IU vitamin A and 40 IU vitamin E every 6 months (vitamin A group) or 40 IU vitamin E alone (placebo group)", Herrera et al. (1992), page 1
+- **A8**: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2486860/
+- **B8** [also D8 F8]: "The impact on vitamin A deficiency (VAD), wasting malnutrition, and excessive childhood mortality oftwo alternative approaches - nutrition education and mega-dose capsule distribution (6-12-month-olds:100 000 IU; 1-5-year-olds: 200 000 IU) - in communities in Nepal are compared", Pant et al. (1996), page 1
+- **A9**: https://doi.org/10.1056/NEJM199010043231401
+- **B9** [also D9]: "Vitamin supplements were delivered weekly by community health volunteers", Rahmathullah et al. (1990), page 1
+- **F9**: "We conducted a randomised controlled trial in South India involving 15,419 pre-school age children who received either 8,333 of vitamin A or 20mg of vitamin E (the treated group) or vitamin E alone (the control group)", Rahmathullah et al. (1990), page 1
+- **A10**: https://pubmed.ncbi.nlm.nih.gov/8100345/
+- **B10** [also D10 F10]: "Children were randomly assigned either 200,000 IU retinol equivalent (100,000 IU under 12 months) or placebo every 4 months", Ross SURVIVAL, page 1
+- **A11**: https://pubmed.ncbi.nlm.nih.gov/2871418/
+- **B11** [also D11]: "Capsules containing 200 000 IU vitamin A were distributedto preschool children aged over 1 year by local volunteers 1 to3 months after baseline enumeration and again 6 months later", Sommer et al. (1996), page 1
+- **F11**: "Capsules containing 200 000 IU vitamin A were distributed to preschool children aged over 1 year by local volunteers 1 to3 months after baseline enumeration and again 6 months later", Sommer et al. (1996), page 1
+- **A12**: https://pubmed.ncbi.nlm.nih.gov/8772901/
+- **B12** [also D12 F12]: "Every six months 200 000 IU vitamin A was given to 7691 children (treatment group) whereas 8084 children received a placebo (control group)", Vijaravaghavan et al. (1990), page 1
+- **A13**: https://pubmed.ncbi.nlm.nih.gov/1676467/
+- **B13** [also D13]: "The vitamin-Asupplemented children received 60 000 retinol equivalents every 4 months", West et al. (1991), page 1
+- **F13**: Two codes contained a standard 60 000 ug retinol equivalent (200 000 IU) dose of vitamin A and two served as control, containing 300 retinol equivalents (1000 IU) of vitamin A", West et al. (1991), page 2
