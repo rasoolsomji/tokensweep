@@ -1,0 +1,29 @@
+{
+  "finding": "smc-parameters-a2-share-of-children",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Source Workings E3 applies column D to the child population before multiplying by five. SMC parameters B2 weights these fractions across years by budget. B3 then averages the cycle counts using the result. Under the sheet's common cost per child-cycle the corresponding spending fractions are 1.5/4.3 and 2.75/4.55, or 34.9% and 60.4%. I would call the row a budget-weighted average of annual target-population shares.",
+  "impact_check": "recalc.py gives B2 = 0.30 and D2 = 0.55, leading to 4.30 and 4.55 cycles in B3 and D3. Changing A2 alone preserves all four numbers.",
+  "evidence": [
+    {
+      "cell": "SMC parameters!A2",
+      "value": "Expected proportion of this grant that is spent in areas where 5 cycles of SMC will be delivered"
+    },
+    {
+      "cell": "SMC parameters!B2",
+      "formula": "=sumproduct('Source Workings'!D5:D6,'Source Workings'!F5:F6)/sum('Source Workings'!F5:F6)"
+    },
+    {
+      "cell": "Source Workings!E3",
+      "formula": "=F3/((B3*C3*4)+(B3*D3*5))"
+    },
+    {
+      "cell": "SMC parameters!B3",
+      "formula": "=B2*5+(1-B2)*4"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
