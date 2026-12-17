@@ -1,0 +1,33 @@
+{
+  "finding": "source-uganda-2026-costs-b89-typed-government-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Compared Source Uganda 2026 costs!B84:B100 with Source Uganda 2025 costs!B84:B100 and Source 2023 costs!B84:B100. On all three tabs, C89 labels row 89 'Calculation. Assumes total recurrent costs include Malaria Consortium, government, and third-party funding for non-research expenses.' On the 2023 and 2025 tabs, B89 computes =(B84+B85)/(1-B88)-(B84+B85) from B88 = 0.1179251792, and on the 2025 tab B86 computes =K56+sumifs(B70:B73,G70:G73,\"yes\",H70:H73,\"yes\"). On the 2026 tab, although B84, B85, B87, and B90 are formulas, B89 holds a typed 7825078 (the dollar-rounded result of (56603968+1927248)/(1-0.1179251792)-(56603968+1927248) = 7825077.843) and B86 holds a typed 1436376. Because Source Uganda 2026 costs!H97 allocates $B$89 to Uganda and feeds Uganda analysis (2026)!F7 -> F8 -> F28 -> F29, editing the government cost share in B88 on the 2026 tab currently has zero effect on the cost per cycle or cost shares.",
+  "impact_check": "Two-step recalc.py check confirms latent impact. Today, restoring B89==(B84+B85)/(1-B88)-(B84+B85) with B88=0.1179251792 leaves Uganda analysis (2026)!F29 at 2.256601913 vs 2.256601918. Under a plausible revision of B88 to 0.15, currently B89 stays 7825078 and F29 stays 2.256601918; with B89 linked, Step 1 gives B89: 7825078 -> 10329038.12 (+32%), F29: 2.256601918 -> 2.33360264 (+3.41%), F31: 0.8933646709 -> 0.8638867625, and F33: 0.1066353291 -> 0.1361132375, and Step 2 in targets/givewell-smc (Inputs!AB16==2.33360264*0.9, AB11=0.8638867625, AB13=0.1361132375) moves Main CEA!AB193: 6.664536426 -> 6.629760122 (-0.522%) and AB214: 12115.13731 -> 12178.68707 (+0.525%).",
+  "evidence": [
+    {
+      "cell": "Source Uganda 2026 costs!B88",
+      "value": 0.118
+    },
+    {
+      "cell": "Source Uganda 2026 costs!B89",
+      "value": 7825078
+    },
+    {
+      "cell": "Source Uganda 2026 costs!C89",
+      "value": "Calculation. Assumes total recurrent costs include Malaria Consortium, government, and third-party funding for non-research expenses."
+    },
+    {
+      "cell": "Source Uganda 2025 costs!B89",
+      "formula": "=(B84+B85)/(1-B88)-(B84+B85)"
+    },
+    {
+      "cell": "Source Uganda 2026 costs!H97",
+      "formula": "=$B$89*H93/sum($B$93:$H$93)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "finding": "uganda-c28-early-neonatal-population",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Verified Uganda!C26:C30, sister tabs (Mozambique, DRC), and Source GBD estimates. In Uganda!C26, the GBD 2022 1-59 month all-cause mortality rate (663.8050009) subtracts both the 0-6 day population (28240.1805/(92196.9759/100000) = 30,630.27) and the 7-27 day population (6204.9597/(6832.2042/100000) = 90,819.30) from the under-5 population (7,374,060.98). In Uganda!C28, because GBD malaria deaths at 0-6 days are zero, the author omitted the 0-6 day term from both numerator and denominator, inadvertently leaving 30,630.27 early-neonatal babies in the population denominator. Consequently, C28/C26 (0.327760658) contradicts the 28d-5y malaria cause fraction in C30 (0.3291449039)—subtracting the 0-6 day population gives C28 = 218.4880333 = C26 * C30 identically—and C29 divides C28 by the GBD 2021 1-59 month rate (434, from (33276.60431 - 2066.759453)/(7317718.23 - 118851.8498)*100000 = 433.54), which properly excludes the entire <28-day population.",
+  "impact_check": "recalc.py on this workbook with the 0-6 day population subtracted in Uganda!C28 gives C28: 217.569164 -> 218.4880333 (+0.422%), C29: 9.828574188 -> 9.870083631 (+0.422%), C46: -0.2309299551 -> -0.2324821093, C47: 175.8120476 -> 175.4572198, and output cell Uganda!H52: 248.488577 -> 247.9870719 (-0.202%). Because targets/givewell-smc enters integer-rounded 248 in Inputs!AB30 and both figures round to 248, Main CEA!AB193 (6.664536426) is unchanged today unless another input shifts H52 across a rounding boundary (latent impact).",
+  "evidence": [
+    {
+      "cell": "Uganda!C26",
+      "formula": "=(82588.3376522997-28240.1805378281-6204.95968775565)/((82588.3376522997/(1119.98446509771/100000))-(28240.1805378281/(92196.9758827273/100000))-(6204.95968775565/(6832.20424472745/100000)))*100000"
+    },
+    {
+      "cell": "Uganda!C28",
+      "formula": "=(16857.3561325323-1011.26804119276)/((16857.3561325323/(228.603426679209/100000))-(1011.26804119276/(1113.49471250045/100000)))*100000"
+    },
+    {
+      "cell": "Uganda!C30",
+      "value": 0.3291449039
+    },
+    {
+      "cell": "Uganda!H52",
+      "value": 248.488577
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

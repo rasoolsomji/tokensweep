@@ -1,0 +1,37 @@
+{
+  "finding": "drc-h58-mixes-survey-periods",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Recovered and verified the exact formulas and notes in DRC!D27, H27:Q27, D58, and H58:Q58 against Source DHS estimates. DRC!D27 (=92-24 = 68) is the 2023-24 DHS national 1-59 month death probability for the five years preceding the survey, and DRC!D58 compares D27 against the matching five-year window from the 2013-14 DHS national row (104-28 = 76), giving 68/76 - 1 = -0.1052631579 (-10.5%). Because 2023-24 provincial DHS mortality was unavailable, H27, K27, N27, and Q27 proxy current subnational mortality as (Katanga_2013_10yr / National_2013_10yr) * $D$27 = ((121-35)/(112-30)) * 68 = (86/82)*68 = 71.31707317 (explained in note H27). However, the diagnostic trend formula in H58, K58, N58, and Q58 then divides H27 by Katanga_2013_10yr (86) minus 1: ((86/82)*68)/86 - 1 = 68/82 - 1 = -0.1707317073 (-17.1%). Katanga's rate cancels out identically, leaving a comparison of the 2023-24 national 5-year figure (68) against the 2013-14 national 10-year figure (82), which carries zero provincial signal and mixes recall windows.",
+  "impact_check": "trace.py confirms zero cells read DRC!H58, K58, N58, or Q58. Setting those four diagnostic cells to '-' changes no other cell in this workbook and leaves output cells DRC!H52, K52, N52, and Q52 (379.4009649, 406.5974347, 449.2624328, 485.1743511) unchanged (latent impact).",
+  "evidence": [
+    {
+      "cell": "DRC!D27",
+      "formula": "=92-24"
+    },
+    {
+      "cell": "DRC!H27",
+      "value": 71.31707317
+    },
+    {
+      "cell": "DRC!D58",
+      "value": -0.1052631579
+    },
+    {
+      "cell": "DRC!H58",
+      "value": -0.1707317073
+    },
+    {
+      "cell": "Source DHS estimates!H2731",
+      "value": 104
+    },
+    {
+      "cell": "Source DHS estimates!F2731",
+      "value": 28
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

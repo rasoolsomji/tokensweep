@@ -1,0 +1,41 @@
+{
+  "finding": "sensitivity-analysis-o10-not-rebased",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Inspected all formulas and stored values across Sensitivity analysis!F5:W24. For Chad (F/H), Côte d'Ivoire (I/K), and DRC (L/N), rows 9-21 all import percentage changes from columns D (25th) and E (75th) of the external Monte Carlo sheet ($F$8) and rebase them to the model's best guess in row 5 (F$5*(1 + ...)). For Nigeria Global Fund states (O/Q), Nigeria PMI states (R/T), and Zambia (U/W), row 9 ('Grant size') already has that updated rebasing formula in O9, Q9, R9, T9, U9, and W9, confirming the conversion was intended across all six geographies, but rows 10-21 still pull raw unscaled values from columns B and C of the Monte Carlo sheet. As a result, symmetric sensitivity bounds fail to bracket the row-5 best guess: in row 18 ('Adjustment for grantee-level factors', varying -8% to 0% around -4%), both the 25th and 75th percentile numbers exceed row 5 in all three geographies (GF: 26.79 and 29.12 vs O5 = 23.89; PMI: 16.05 and 17.44 vs R5 = 15.24; Zambia: 9.43 and 10.25 vs U5 = 8.24). Two minor notes: (1) proposed_fix lists only O10:O21; R10:R21 and U10:U21 also need the D1:D20 rebasing formula (using R$5 and U$5), while Q10:Q21, T10:T21, and W10:W21 need the E1:E20 counterpart (using O$5, R$5, and U$5, as in Q9, T9, W9); (2) Main CEA!I239:AC239 does not read Sensitivity analysis, so headline outputs change by 0% while the displayed sensitivity table for these three geographies shifts down by ~9%-17%.",
+  "impact_check": "No formula reads Sensitivity analysis!O10:W21, so Main CEA!I239:AC239 changes by 0%. Comparing the midpoint of symmetric row 14 (+/-20% ITN mortality effect) against row 5 confirms the unscaled values in columns O/Q, R/T, and U/W sit 16.9% above O5 (27.94 vs 23.89, or -14.5% when rebased), 9.6% above R5 (16.70 vs 15.24, -8.8% rebased), and 20.0% above U5 (9.90 vs 8.24, -16.7% rebased).",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!O5",
+      "value": 23.88780109
+    },
+    {
+      "cell": "Sensitivity analysis!O18",
+      "value": 26.79157674
+    },
+    {
+      "cell": "Sensitivity analysis!Q18",
+      "value": 29.12127906
+    },
+    {
+      "cell": "Sensitivity analysis!R5",
+      "value": 15.23918852
+    },
+    {
+      "cell": "Sensitivity analysis!R18",
+      "value": 16.04510701
+    },
+    {
+      "cell": "Sensitivity analysis!U5",
+      "value": 8.24394875
+    },
+    {
+      "cell": "Sensitivity analysis!U18",
+      "value": 9.428559678
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
