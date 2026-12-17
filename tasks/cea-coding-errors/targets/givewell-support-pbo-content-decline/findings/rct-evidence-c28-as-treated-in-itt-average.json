@@ -1,0 +1,81 @@
+{
+  "id": "rct-evidence-c28-as-treated-in-itt-average",
+  "snapshot": "527f860fa8fa",
+  "unit": "rct-evidence-on-net-effectivene-r0001-r0038",
+  "category": "wrong-reference",
+  "cells": [
+    "RCT evidence on net effectivene!C28:G28"
+  ],
+  "claim": "The cross-study averages labelled ITT (C28:G28) take the Ugandan trial's as-treated relative risks from row 15, although the trial's ITT relative risks are in row 14, which no formula reads.",
+  "evidence": [
+    {
+      "cell": "RCT evidence on net effectivene!B28",
+      "value": "Average cross-study relative risk of malaria, PBO vs. standard LLINs, ITT"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!B14",
+      "value": "Relative risk of malaria, PBO vs. standard LLINs, ITT"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!B15",
+      "value": "Relative risk of malaria, PBO vs. standard LLINs, as treated"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!C28",
+      "formula": "=average(C7,C15)"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!D28",
+      "formula": "=average(D7,D15,D22)"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!F28",
+      "formula": "=average(F7,G15,F22)"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!C14",
+      "value": 0.78
+    },
+    {
+      "cell": "RCT evidence on net effectivene!C15",
+      "value": 0.74
+    },
+    {
+      "cell": "RCT evidence on net effectivene!E14",
+      "value": 0.94
+    },
+    {
+      "cell": "RCT evidence on net effectivene!E15",
+      "value": 0.84
+    }
+  ],
+  "expected": "Average the Ugandan ITT figures in row 14 with the other trials' ITT figures. If the as-treated figures were chosen on purpose, rows 28 to 32 here and Summary rows 4 and 5 should say so instead of ITT.",
+  "proposed_fix": [
+    {
+      "cell": "RCT evidence on net effectivene!C28",
+      "formula": "=average(C7,C14)"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!D28:E28",
+      "formula": "=average(D7,D14,D22)"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!F28",
+      "formula": "=average(F7,G14,F22)"
+    },
+    {
+      "cell": "RCT evidence on net effectivene!G28",
+      "formula": "=average(G7,G14,G22)"
+    }
+  ],
+  "explanation": "The tab keeps two sets of Ugandan results: ITT in row 14 and as treated in row 15. Row 28 is labelled ITT, and so is everything built on it (rows 29 to 32 and Summary rows 4 and 5). Its Tanzanian input from Muleba, row 7, is labelled ITT. But all four Ugandan inputs come from row 15. Row 14 is read by nothing. The as-treated figures do have a proper use: row 17 divides them by net usage to get the treatment-on-treated (TOT) effect, which is then averaged separately in row 34. So the same as-treated results now sit in both the ITT and the TOT averages, which Summary rows 8 and 9 combine as two different views. The best innocent explanation is the note on B15, which says as-treated results account for nets that went to the wrong areas. It explains why row 15 exists, but not why an average called ITT should use it. The note on F28 explains only why the 25-30 month Ugandan figure stands in for 19-24 months. Because all the cells use row 15, a deliberate choice is possible; in that case the labels are wrong.",
+  "impact": {
+    "size": "latent",
+    "basis": "With row 14 in C28:G28, the year-two change in ITT effect (Summary!B4) goes from -0.3168750949 to -0.3644659771 and the year-three change (Summary!B5) from -0.5110761172 to -0.5086962945. The averages with TOT move less: Summary!B8 -0.2283173586 -> -0.2521127997, Summary!B9 -0.3026842179 -> -0.3014943066. Summary!B34 rounds to one decimal and stays -0.3, so the output cells Summary!B36 and B37 stay -0.2 and -0.4. The values typed in the nets model (givewell-itn-2026 Inputs!H80 and H81) therefore do not change."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
