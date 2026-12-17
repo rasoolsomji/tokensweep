@@ -1,0 +1,29 @@
+{
+  "finding": "vaccine-adjustment-for-smc-cea-i87-coverage-used-as-efficacy",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "In I87 the same coverage input occurs twice. I88 applies 2028 coverage to the 2026 cohort and still credits 6.77376 deaths averted despite zero efficacy after four years. Rows 85–86 step through efficacy rows 36–37, and row 79 uses row 38 for the same age group as row 87. Continuing with 38 and 39 restores both age-specific effects. Row 97 hardcodes annual totals, so changing the grant end date alone would not bring 2030 into that sum.",
+  "impact_check": "Recalculation gave I87 20.73918 to 4.95264, I88 6.77376 to 0 and I89 201.02586 to 178.46556. J89 moved from 69.90333 to 68.335176 and AB89 from 147.50315 to 136.0837. No value in I127:AB127 changed.",
+  "evidence": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I87",
+      "formula": "=I8*I$30*I8"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I88",
+      "formula": "=I7*I$31*I9"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I79",
+      "formula": "=I7*I$30*I38"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I97",
+      "formula": "=SUM(I49,I57,I65)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

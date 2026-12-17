@@ -1,0 +1,29 @@
+{
+  "finding": "c-te-divoire-h7-deaths-count-whole-regions",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "H1 specifies eligible areas. Rows 4 and 5 scale the regional populations by eligibility before H16 uses them. H7 instead includes all of E7:G7 despite eligibility of 65%, 75% and 55%. The source note describes regional totals. Scaling deaths by eligible population share is consistent with the rates if risk is uniform within each region. Otherwise the counts need a whole-region label. Limit the formula change to populated rows, leaving H12 blank.",
+  "impact_check": "Weighting the populated totals gave H7 5829.163434 to 4363.994976 and H13 2779.503641 to 2080.871478. H8 stayed zero and H16 stayed 90.52821234. Substituting 2081, 101, 785 and 4364 into SMC K22, K24, K25 and K36 changed K193 from 8.518485599 to 8.518527139 and K214 from 8014.888329 to 8014.716484. This is illustrative because the model cites a later analysis.",
+  "evidence": [
+    {
+      "cell": "Côte dIvoire!H1",
+      "value": "SMC-eligible areas"
+    },
+    {
+      "cell": "Côte dIvoire!H7",
+      "formula": "=SUM(C7:G7)"
+    },
+    {
+      "cell": "Côte dIvoire!E3",
+      "value": 0.65
+    },
+    {
+      "cell": "Côte dIvoire!H16",
+      "formula": "=SUMPRODUCT(C16:G16,C$5:G$5)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
