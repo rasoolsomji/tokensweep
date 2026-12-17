@@ -1,0 +1,53 @@
+{
+  "id": "source-south-sudan-summary-2023-c40-above-country-costs-blank",
+  "snapshot": "448a7c89c39b",
+  "unit": "south-sudan-analysis-r0001-r0028",
+  "category": "other",
+  "cells": [
+    "Source South Sudan Summary 2023!C40:D40"
+  ],
+  "claim": "The row 'Above-country costs', which GiveWell added and which the yearly total includes, is filled in for 2023 only. It is blank for 2024 and 2025, so the 2025 cost per cycle that the model uses leaves these costs out.",
+  "evidence": [
+    {
+      "cell": "Source South Sudan Summary 2023!A40",
+      "value": "[added by GiveWell] Above-country costs"
+    },
+    {
+      "cell": "Source South Sudan Summary 2023!B40",
+      "formula": "='Source 2023 Malaria Consortium '!F94"
+    },
+    {
+      "cell": "Source South Sudan Summary 2023!C40",
+      "value": null
+    },
+    {
+      "cell": "Source South Sudan Summary 2023!D40",
+      "value": null
+    },
+    {
+      "cell": "Source South Sudan Summary 2023!D41",
+      "formula": "=sum(D37:D40)"
+    },
+    {
+      "cell": "South Sudan analysis!H24",
+      "value": 5.155466949
+    }
+  ],
+  "expected": "C40 and D40 should hold an estimate of above-country costs for 2024 and 2025, for example the 2023 share of the country total, or a note should say why they are left out.",
+  "proposed_fix": [
+    {
+      "cell": "Source South Sudan Summary 2023!C40:D40",
+      "formula": "=(C37+C38)*$B40/($B37+$B38)"
+    }
+  ],
+  "explanation": "Row 41 adds row 40 in all three years, and the analysis tab labels the result 'Total spending by Malaria Consortium (including research and overheads)' in all three. For 2023 it includes $37,761 of above-country costs, 2.9% of the country total. For 2024 and 2025 it includes none. The budget pasted for 2025 covers the country only, so it does not contain these costs under another name. No note explains the gap.\n\nGiveWell's other forward-looking workbooks do estimate this cost for budget years. The Mozambique workbook adds 1.75% (Source Summary 2025-27 row 47). The Uganda workbook allocates a share to 2026 (Source Uganda 2026 costs!H94). The Cote d'Ivoire workbook includes it in a markup (Source Summary 2025-27 row 33).\n\nAgainst this: the two Chad workbooks have no such row, and an earlier audit of these rows dismissed the gap because the later budgets give no figure. I file it because the row exists here, feeds the total, and was estimated in three sister workbooks that had no budget figure either. The authors may have left it blank knowingly, hence the low confidence.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Step 1, this workbook: with the 2023 share (2.9%) in C40:D40, recalc.py moves South Sudan analysis!H24 from 5.155466949 to 5.285298742, H25 from 0.9139968227 to 0.9132126682 and H27 from 0.08600317734 to 0.08678733182. Step 2, givewell-smc: with Inputs!Z16 =5.285299*0.9 and Z11 and Z13 updated to match, Main CEA!Z193 goes from 5.230381871 to 5.118589331 (-2.1%). With Mozambique's 1.75% method instead, H24 becomes 5.221222544 and Z193 5.173091481 (-1.1%)."
+  },
+  "confidence": "low",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
