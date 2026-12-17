@@ -1,0 +1,52 @@
+{
+  "finding": "aggregated-estimates-k13-weights-missing-mics",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked all eight country columns (E:L) across all three blocks of 'Aggregated estimates' (net use rows 3-18, people per net rows 20-36, and under-5 ITN use adjustment rows 38-54). Every other country missing one or more data sources omits the missing source from both SUMPRODUCT and the denominator SUM of weights: Chad (E13, E31, E49, missing AMF PDM), Guinea (G13, G31, G49, missing MICS, using =SUMPRODUCT({G9,G10,G12},{$C9,$C10,$C12})/SUM($C9,$C10,$C12) etc.), and Nigeria (H13, H31, H49, missing both MICS and AMF PDM). Uganda (column K) and Zambia (column L) have the exact same three sources as Guinea—DHS/MIS average, DHS/MIS most recent, and AMF PDM, with '-' in MICS rows 11, 29, and 47—yet K13:L13, K31:L31, and K49:L49 include the MICS cell and weight ($C11 = 0.4, $C29 = 0.4, $C47 = 0.5) in both arrays. Because SUMPRODUCT treats text '-' as 0 while SUM still adds 0.4 (rows 13 and 31) or 0.5 (row 49) to the denominator, Uganda's and Zambia's weighted adjustments are scaled down to 60% or 50% of their true weighted average—pushing Uganda's K31 (-6.63%) outside the range of all three of its available adjustments (-8.86%, -13.23%, -8.85%) even before the explicit 50% shrinkage toward the overall mean in C15 and C33 is applied.",
+  "impact_check": "Two-step recalc.py verification confirms small impact. Step 1 in givewell-support-itn-usage-campaigns (updating K13:L13, K31:L31, and K49:L49 to omit the missing MICS row as column G does) changes K13 0.0292141777 -> 0.04869029616, L13 -0.02743759661 -> -0.04572932769, K18 0.7186901732 -> 0.7255880626 (+0.96%), L18 0.6986257198 -> 0.6921473068 (-0.927%), K31 -0.06625522033 -> -0.1104253672, L31 0.03107695358 -> 0.05179492263, K36 1.68120983 -> 1.642808028 (-2.28%), L36 1.765831032 -> 1.783843364 (+1.02%), K49 -0.3276736159 -> -0.6553472317, and L49 -0.105670997 -> -0.211341994 (K54:L54 stay 0.1238130829 because C51 = 0). Uganda is not modelled in givewell-itn-2026; Zambia's Inputs!P24 (0.7) and Inputs!P25 (1.77) match L18 and L36 at 2-decimal display precision. Step 2 in targets/givewell-itn-2026: with 2-decimal rounded values (Inputs!P24=0.69, Inputs!P25=1.78), Main CEA!P239 moves 8.24394875 -> 8.208747473 (-0.427%) and Main CEA!P260 moves 9623.960642 -> 9665.230727 (+0.429%); with unrounded values (Inputs!P24=0.69215, Inputs!P25=1.7838), Main CEA!P239 moves 8.24394875 -> 8.240258078 (-0.0448%).",
+  "evidence": [
+    {
+      "cell": "Aggregated estimates!C11",
+      "value": 0.4
+    },
+    {
+      "cell": "Aggregated estimates!K11",
+      "value": "-"
+    },
+    {
+      "cell": "Aggregated estimates!L11",
+      "value": "-"
+    },
+    {
+      "cell": "Aggregated estimates!G13",
+      "formula": "=SUMPRODUCT({G9,G10,G12},{$C9,$C10,$C12})/SUM($C9,$C10,$C12)"
+    },
+    {
+      "cell": "Aggregated estimates!K13",
+      "formula": "=(SUMPRODUCT({K9,K10,K11,K12},{$C9,$C10,$C11,$C12})/SUM($C9,$C10,$C11,$C12))",
+      "value": 0.0292141777
+    },
+    {
+      "cell": "Aggregated estimates!G31",
+      "formula": "=SUMPRODUCT({G27,G28,G30},{$C27,$C28,$C30})/SUM($C27,$C28,$C30)"
+    },
+    {
+      "cell": "Aggregated estimates!K31",
+      "formula": "=(SUMPRODUCT({K27,K28,K29,K30},{$C27,$C28,$C29,$C30})/SUM($C27,$C28,$C29,$C30))",
+      "value": -0.06625522033
+    },
+    {
+      "cell": "Aggregated estimates!G49",
+      "formula": "=SUMPRODUCT({G45,G46,G48},{$C45,$C46,$C48})/SUM($C45,$C46,$C48)"
+    },
+    {
+      "cell": "Aggregated estimates!K49",
+      "formula": "=(SUMPRODUCT({K45,K46,K47,K48},{$C45,$C46,$C47,$C48})/SUM($C45,$C46,$C47,$C48))",
+      "value": -0.3276736159
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

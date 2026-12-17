@@ -1,0 +1,58 @@
+{
+  "finding": "amf-pdms-q25-exceeds-stated-maximum",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked 'AMF PDMs' rows 10-28, 'Self-report adjustment', and both cited source workbooks (sources/17H__081xn and sources/1rpNurlVxA). 'AMF PDMs'!P22:Q26 maps the five qualitative bias ratings ('Very low', 'Low', 'Medium', 'High', 'Very high') to entered self-report adjustments of -3.0%, -6.0%, -9.0%, -12.0%, and -15.0% (Q22:Q26 = -0.03, -0.06, -0.09, -0.12, -0.15), which M22:M27 look up via INDEX/MATCH to compute the weighted average in C28 (-0.05666666667) and the rounded adjustment in C13 (=ROUND(C28,2) = -0.06, read by 'Aggregated estimates'!C35). However, the cell note on header Q21 ('Self-report adjustment') explicitly states: '-10% seems like the absolute maximum adjustment I can imagine us making without hard evidence, and only if, for example, the people per net data looked very strange or implausible. My vague prior expectation before doing this exercises was that a reasonable self-report adjustment would likely fall at ~5%.' Both Q25 (-12%) and Q26 (-15%) exceed that stated '-10% ... absolute maximum', and 'Medium' (Q24 = -9%) is nearly double the ~5% prior (whereas a 2%-step scale of -2%, -4%, -6%, -8%, -10% matches every statement in Q21's note). Neither local source workbook contains this lookup table, so we cannot tell whether the author widened the step size from 2% to 3% without updating Q21's note or mistyped the scale; per TASK.md, filing as transcription-error with unknown impact and reporting both readings is exact.",
+  "impact_check": "Two-step recalc.py verification. If Q21's note is stale (or if only Q25:Q26 were capped at -0.10, since K22:K27 assign only 'Very low', 'Low', and 'Medium'), no number changes. Under the alternative reading where Q22:Q26 were meant to run in 2% steps to the -10% maximum (-0.02, -0.04, -0.06, -0.08, -0.10), Step 1 in givewell-support-itn-usage-campaigns moves 'AMF PDMs'!C28 from -0.05666666667 to -0.03777777778, 'AMF PDMs'!C13 from -0.06 to -0.04, and 'Aggregated estimates'!E36, F36, H36, L36 from 1.737970375, 1.849218375, 1.712895366, 1.765831032 to 1.774948468, 1.888563446, 1.749339948, 1.803401905 (+2.13%). Step 2 in targets/givewell-itn-2026 (Inputs!I25=1.7749, K25=1.8886, M25=1.8886, N25:O25=1.7493, P25=1.80, Q25:AC25=1.7493) increases Main CEA!I239:AC239 across 19 columns by +1.47% (Main CEA!P239: 8.24394875 -> 8.364970509) to +2.10% (Main CEA!Q239: 19.48647881 -> 19.8956049; Main CEA!T239: 18.03925933 -> 18.41761308).",
+  "evidence": [
+    {
+      "cell": "AMF PDMs!Q21",
+      "value": "Self-report adjustment"
+    },
+    {
+      "cell": "AMF PDMs!P22",
+      "value": "Very low"
+    },
+    {
+      "cell": "AMF PDMs!Q22",
+      "value": -0.03
+    },
+    {
+      "cell": "AMF PDMs!P24",
+      "value": "Medium"
+    },
+    {
+      "cell": "AMF PDMs!Q24",
+      "value": -0.09
+    },
+    {
+      "cell": "AMF PDMs!P25",
+      "value": "High"
+    },
+    {
+      "cell": "AMF PDMs!Q25",
+      "value": -0.12
+    },
+    {
+      "cell": "AMF PDMs!P26",
+      "value": "Very high"
+    },
+    {
+      "cell": "AMF PDMs!Q26",
+      "value": -0.15
+    },
+    {
+      "cell": "AMF PDMs!C28",
+      "value": -0.05666666667
+    },
+    {
+      "cell": "AMF PDMs!C13",
+      "formula": "=ROUND(C28,2)",
+      "value": -0.06
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
