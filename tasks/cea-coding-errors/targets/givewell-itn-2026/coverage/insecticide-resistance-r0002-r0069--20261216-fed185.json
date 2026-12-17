@@ -1,0 +1,50 @@
+{
+  "unit": "insecticide-resistance-r0002-r0069",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Read every row from 4 to 69 with label, unit, formula and values in all columns. Followed every reference with trace.py --brief for column N. Rows 15:17, 19:21 and 23:25 read Durability rows 55:57, 59:61 and 63:65, so the parts and the years line up. Rows 61:64 read Inputs rows 92, 89, 90 and 91; the order differs from the Inputs tab but each label matches. The lists in rows 67:69 pair each net type with its own share and the right year. Units: row 9 is a fraction, row 10 is a percentage-point rate divided by 100, and the x100 in row 11 undoes that. Recomputed rows 11, 28, 36, 42 and 67 by hand for Chad and the PMI states; all agree. Compared the cut-offs in Inputs row 75 with the note on E75: all four match. Compared the PBO washout figures (0, -20%, -40%) with the Summary tab of the cited workbook (sources/1ezR7dKtrI, B33, B36, B37): they match. Compared the tab with the Insecticide resistance tab of GiveWell's December 2024 public version. Confirmed Main CEA rows 87, 91 and 95 read rows 67, 68 and 69.",
+  "not_checked": "The projected mosquito mortality rates (Inputs rows 74 and 78) cite a workbook that is not public, so I could not check them. The shares of each net type (Inputs rows 89 to 91) are GiveWell guesses from talks with the Against Malaria Foundation.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Insecticide resistance!I11:AC11",
+      "suspicion": "Multiplying by 100 looks like a unit slip.",
+      "why_dismissed": "Inputs row 75 divides its rate by 100, and row 11 multiplies it back. For Chad: a 66.5-point loss at 0.60% per point gives 39.9%, as the note on Inputs!E75 describes."
+    },
+    {
+      "cells": "Insecticide resistance!I54:AC56",
+      "suspicion": "Other dual-ingredient nets are given the same loss as standard nets, not a smaller one.",
+      "why_dismissed": "The December 2024 version does the same, and the share of these nets is 0 in every column. It reads as a cautious assumption."
+    },
+    {
+      "cells": "Insecticide resistance!J49:J50",
+      "suspicion": "These read empty cells in Inputs where the other columns hold a dash.",
+      "why_dismissed": "Rows 67:69 use the shared value in column H, so the blanks are not read."
+    },
+    {
+      "cells": "Insecticide resistance!Q67:AC69",
+      "suspicion": "The single states all show exactly -5% in every year.",
+      "why_dismissed": "All their nets are entered as chlorfenapyr nets, which are set at -5% for each year."
+    },
+    {
+      "cells": "Insecticide resistance!H9",
+      "suspicion": "Blank where the rest of the column holds a dash.",
+      "why_dismissed": "Nothing reads it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!J92, Inputs!P92:AC92",
+      "note": "The standard-net share is a typed 0 here, while I92 and K92:O92 compute 1 minus the other three shares. Tested with Inputs!P89 set to 0.8: P92 stays 0, so Zambia's shares add to 0.8 and the missing 20% of nets get no resistance loss."
+    },
+    {
+      "cells": "Inputs!H67:H69",
+      "note": "These three coefficients relate insecticide content to effectiveness. trace.py shows nothing reads them. In the December 2024 version the Durability tab did, but that section is gone in this version, so they look left over, like Inputs!H57:H60."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
