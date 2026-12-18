@@ -30,23 +30,23 @@ The model types row 4 of `Post-Program BOTEC`, rounded and with the opposite sig
 | Post-Program Effects Evidence | 15 formulas, 50 cells | Karing, Finetti, and Kuloszewsk |
 | Karing, Finetti, and Kuloszewsk | 59 formulas, 167 cells | Aggregation across vaccines |
 | DHS18_Birth Intervals | 1 formula, 453 cells | - |
-| Main CEA | 6,143 formulas, 7,117 cells | Aggregation across vaccines, Treatment effect, Disease burden, LeverageFunging, Inputs |
-| Aggregation across vaccines | 4,315 formulas, 4,740 cells | Main CEA, Disease burden, Vaccine coverage, Vaccine efficacy, Inputs |
-| Treatment effect | 1,078 formulas, 2,025 cells | Main CEA, Disease burden, Inputs |
-| Disease burden | 10,036 formulas, 11,952 cells | Main CEA, Vaccine coverage, Vaccine efficacy, Inputs |
-| Vaccine coverage | 4,066 formulas, 4,611 cells | Main CEA, Inputs |
-| Vaccine efficacy | 787 formulas, 1,524 cells | Main CEA, Aggregation across vaccines, Inputs |
-| LeverageFunging | 2,007 formulas, 2,375 cells | Main CEA, Inputs |
-| Inputs | 2,042 formulas, 9,144 cells | Main CEA, GBD estimates |
-| Simple CEA | 1,685 formulas, 4,064 cells | Main CEA, LeverageFunging, Inputs, Sensitivity analysis |
-| Sensitivity analysis | 1,373 formulas, 2,356 cells | Simple CEA |
+| Main CEA | 6,143 formulas, 7,117 cells. Not split into units here; see below | Aggregation across vaccines, Treatment effect, Disease burden, LeverageFunging, Inputs |
+| Aggregation across vaccines | 4,315 formulas, 4,740 cells. Not split into units here; see below | Main CEA, Disease burden, Vaccine coverage, Vaccine efficacy, Inputs |
+| Treatment effect | 1,078 formulas, 2,025 cells. Not split into units here; see below | Main CEA, Disease burden, Inputs |
+| Disease burden | 10,036 formulas, 11,952 cells. Not split into units here; see below | Main CEA, Vaccine coverage, Vaccine efficacy, Inputs |
+| Vaccine coverage | 4,066 formulas, 4,611 cells. Not split into units here; see below | Main CEA, Inputs |
+| Vaccine efficacy | 787 formulas, 1,524 cells. Not split into units here; see below | Main CEA, Aggregation across vaccines, Inputs |
+| LeverageFunging | 2,007 formulas, 2,375 cells. Not split into units here; see below | Main CEA, Inputs |
+| Inputs | 2,042 formulas, 9,144 cells. Not split into units here; see below | Main CEA, GBD estimates |
+| Simple CEA | 1,685 formulas, 4,064 cells. Not split into units here; see below | Main CEA, LeverageFunging, Inputs, Sensitivity analysis |
+| Sensitivity analysis | 1,373 formulas, 2,356 cells. Not split into units here; see below | Simple CEA |
 
 Pasted data or text, no calculations: Key (103 cells), GBD estimates (29,975 cells).
 
 ## Things to know
 
 - `Post-Program BOTEC` has one column per state. Row 4 is the post-program adjustment; for the prospective states Niger, Taraba and Yobe the model types it, rounded and with the opposite sign, into `Inputs` row 313. `feeds.py` does not find these matches because of the sign.
-- The copied model (`Main CEA` to `Sensitivity analysis`) is not the current one, which is `targets/givewell-new-incentives`. Its formulas are checked here like any other.
+- The copied model (`Main CEA` to `Sensitivity analysis`) is not the current one. Its tabs are not split into units, because the current model is audited as `givewell-new-incentives`. They stay in the snapshot so that the first tabs can be traced into them.
 - `Exit Date` projects each state's cost-effectiveness year by year to find the year the programme would leave it (row 15).
 - `recalc.py` reproduces all 36,443 formulas exactly.
 - `sources/` holds snapshots of the public spreadsheets this workbook cites.
