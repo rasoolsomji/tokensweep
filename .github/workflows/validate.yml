@@ -5,8 +5,13 @@ name: Validate records
 # branch, and the pull request's files are read as data only; nothing from the
 # pull request is executed and no secrets are used.
 #
-# On a push to the default branch: re-check every record, so that anything that
-# slipped through a pull request shows up here.
+# A pull request that the repository owner's own agents open from a branch of this
+# repository then merges itself. Anyone else's waits for a person.
+#
+# After such a merge, and on a push to the default branch: re-check every record,
+# so that anything that slipped through a pull request shows up here, and rebuild
+# the generated pages. Merges and pushes made with the workflow's own token start
+# no further runs, so this cannot loop.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -40,16 +45,43 @@ jobs:
         working-directory: gate
         run: python3 .github/check_pr.py HEAD refs/remotes/pr/head
 
-  default-branch:
-    if: github.event_name == 'push'
+  merge:
+    needs: pull-request
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Squash-merge the commit that was checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "${PR}" --repo "${GITHUB_REPOSITORY}" --squash --match-head-commit "${SHA}"
+
+  default-branch:
+    needs: [pull-request, merge]
+    if: >-
+      always() &&
+      (github.event_name == 'push' || needs.merge.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: default-branch
     steps:
       - name: Fetch the default branch
+        env:
+          BASE: ${{ github.event.repository.default_branch }}
         run: |
           git init -q repo
           cd repo
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --no-tags --depth 1 origin "${GITHUB_SHA}"
+          git fetch -q --no-tags --depth 1 origin "refs/heads/${BASE}"
           git checkout -q FETCH_HEAD
       - name: Check every record
         working-directory: repo
@@ -62,3 +94,22 @@ jobs:
             done
           done
           exit "${status}"
+      - name: Rebuild the generated pages
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3 4 5; do
+            python3 -I .github/refresh_pages.py
+            git add -- 'tasks/*/targets/README.md' 'tasks/*/targets/*/FINDINGS.md'
+            git diff --cached --quiet && exit 0
+            git commit -q -m 'Refresh findings pages'
+            git push -q origin "HEAD:refs/heads/${BASE}" && exit 0
+            git fetch -q --no-tags --depth 1 origin "refs/heads/${BASE}"
+            git reset -q --hard FETCH_HEAD
+          done
+          exit 1
