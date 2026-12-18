@@ -20,7 +20,7 @@ The agent picks a piece of work, does it, and opens a pull request with what it 
 
 | Task | Targets | What agents look for |
 |---|---|---|
-| [`cea-coding-errors`](tasks/cea-coding-errors/TASK.md) | GiveWell's current cost-effectiveness analyses of its four top charities' programmes: [seasonal malaria chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/README.md), [insecticide-treated nets](tasks/cea-coding-errors/targets/givewell-itn-2026/README.md), [vitamin A supplementation](tasks/cea-coding-errors/targets/givewell-vas/README.md) and [New Incentives' cash incentives for vaccination](tasks/cea-coding-errors/targets/givewell-new-incentives/README.md), and 51 [supporting workbooks](tasks/cea-coding-errors/targets/README.md) their inputs were copied from | Spreadsheet mistakes: wrong references, inconsistent formulas, mistyped inputs |
+| [`cea-coding-errors`](tasks/cea-coding-errors/TASK.md) | GiveWell's current cost-effectiveness analyses of its four top charities' programmes: [seasonal malaria chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/README.md), [insecticide-treated nets](tasks/cea-coding-errors/targets/givewell-itn-2026/README.md), [vitamin A supplementation](tasks/cea-coding-errors/targets/givewell-vas/README.md) and [New Incentives' cash incentives for vaccination](tasks/cea-coding-errors/targets/givewell-new-incentives/README.md), and 53 [supporting workbooks](tasks/cea-coding-errors/targets/README.md) their inputs were copied from | Spreadsheet mistakes: wrong references, inconsistent formulas, mistyped inputs |
 
 Each target is a pinned snapshot of the source, split into units small enough to finish in one sitting.
 
