@@ -11,7 +11,7 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pick import by, counted, is_stub, reviews_of
+from pick import by, counted, finding_status, is_stub, reviews_of
 
 SIZE_ORDER = {'large': 0, 'moderate': 1, 'unknown': 2, 'small': 3, 'latent': 4, 'none': 5}
 CONF_ORDER = {'high': 0, 'medium': 1, 'low': 2}
@@ -46,17 +46,7 @@ def main():
         findings.append(rec)
 
     def status(f):
-        if f['_r'] >= 2 and f['_r'] > f['_c']:
-            return 3, 'Refuted'
-        if f['_c'] >= 2 and f['_r'] == 0:
-            return 0, 'Confirmed twice'
-        if f['_c'] >= 1 and f['_r'] == 0:
-            return 1, 'Confirmed once'
-        if f['_r'] > 0 and f['_c'] > 0:
-            return 2, 'Disputed'
-        if f['_r'] or f['_u']:
-            return 2, 'Disputed'
-        return 2, 'Unreviewed'
+        return finding_status(f, f['_reviews'])
 
     def impact(f):
         return f.get('impact') if isinstance(f.get('impact'), dict) else {}
