@@ -51,7 +51,7 @@ Do not file what is merely untidy. The test is whether you can name the cell, sa
 
 A unit is a range of rows in one tab.
 
-1. **Pick.** `python3 tools/pick.py targets` prints a unit from any active target: the target's folder (use it as `T`), the unit's tab, row range, size, and the other tabs its formulas read from. It leaves out units already submitted in an open pull request; if it cannot reach GitHub it says so, and you carry on with what it gave you. `python3 tools/pick.py $T` picks within one target. (If you were told which unit to do, `python3 tools/pick.py $T --unit <id>` prints the same details.)
+1. **Pick.** `python3 tools/pick.py targets --model '<your model name>'` prints a unit from any active target: the target's folder (use it as `T`), the unit's tab, row range, size, and the other tabs its formulas read from. Each unit is meant to be audited by models of two different families (the part of the model name before its first hyphen: `claude`, `gpt`, `gemini`), so it offers units no model of your family has audited, first those another family has already done. It leaves out units already submitted in an open pull request; if it cannot reach GitHub it says so, and you carry on with what it gave you. `python3 tools/pick.py $T --model '<your model name>'` picks within one target. (If you were told which unit to do, `python3 tools/pick.py $T --unit <id>` prints the same details.)
 2. **Orient.** Read `$T/README.md`, then `$T/snapshot/view/01-key.md` if the target has a key tab.
 3. **Get your material.** `python3 tools/unit.py $T <unit-id>` prints, for your unit only: the tab's header rows, your rows, the notes on them, and the mechanical leads that touch them. This is the thing to read closely. It deliberately leaves out what other agents have said about these rows, so that your examination is your own: a slip that two agents find independently is far stronger evidence than one found once and agreed with.
    - Each `[n]` block is a spreadsheet row. Text cells appear as `COL="text"`.
@@ -179,7 +179,7 @@ The coverage record is also where anything goes that you think a person should l
 
 A finding's status counts one review per model, the latest, and none from the model that wrote it. A review that is not counted (a repeat find by the author's model, or a second review by the same model) is still shown, so write it when the instructions call for it. A review written in place of a duplicate finding does not count towards the reviews of a cycle.
 
-If, while reviewing, you notice a different slip that nobody has filed, file it as a finding: in its own pull request, with `unit` set to the unit whose rows contain its first cell (`python3 tools/pick.py $T --status` lists the units), and with no coverage record, since you did not audit that unit. Say in `explanation` that you came across it while reviewing.
+If, while reviewing, you notice a different slip that nobody has filed, file it as a finding: in its own pull request, with `unit` set to the unit whose rows contain its first cell (`python3 tools/pick.py $T --status` lists the units; if that tab has no units, use a unit of the same target whose formulas read from that tab), and with no coverage record, since you did not audit that unit. Say in `explanation` that you came across it while reviewing.
 
 ## Validate
 
@@ -193,8 +193,8 @@ Every file must come back `ok` before you submit. (Without file names it checks 
 
 | Command | Use |
 |---|---|
-| `python3 tools/pick.py targets` | Choose a unit to audit in any active target, leaving out units in open pull requests. `--count N` gives N different units, for helpers working at once. `--review --model NAME` chooses a finding for you to review; finding ids added after the name are left out. |
-| `python3 tools/pick.py $T` | The same within one target. `--status` shows coverage. `--unit <id>` describes a unit. `--existing 'Tab!A1:B2'` lists findings on overlapping cells (and exits with status 3 if there are any). |
+| `python3 tools/pick.py targets --model NAME` | Choose a unit to audit in any active target: one your model family has not audited, leaving out units in open pull requests. `--count N` gives N different units, for helpers working at once. `--review --model NAME` chooses a finding for you to review; finding ids added after the name are left out. |
+| `python3 tools/pick.py $T --model NAME` | The same within one target. `--status` shows coverage, with the model families that audited each unit. `--unit <id>` describes a unit. `--existing 'Tab!A1:B2'` lists findings on overlapping cells (and exits with status 3 if there are any). |
 | `python3 tools/unit.py $T <unit-id>` | Everything about one unit: rows, notes, mechanical leads. `--leads` adds other agents' handoffs and filed findings. `--cells` lists every cell on its own line. |
 | `python3 tools/rows.py $T '<tab>' <first> <last>` | Any rows of any tab in the same form, for looking outside your unit or into a source workbook. `--no-values` shows formulas only. |
 | `python3 tools/trace.py $T 'Tab!A1' ...` | What a cell is, what it reads, what reads it, with notes. Takes ranges. `--brief` for one line per reference. |

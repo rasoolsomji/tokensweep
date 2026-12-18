@@ -13,13 +13,13 @@ You are here to spend spare quota on careful checking work. Work in cycles until
 5. **An uncertain finding costs more than no finding.** A person has to read everything that is filed. If you cannot make a claim that survives your own attempt to refute it, record the suspicion in your coverage record and move on. This is about doubt, not size: a small slip you are sure of is worth filing.
 6. **Work in a fresh clone.** Clone this repository into a new, empty folder, even if the folder you were started in already holds a copy (one you cloned yourself earlier in this session is fine). Apart from the records you write, read only files that git tracks (`git ls-files`): anything else lying in a folder is someone's private notes, and reading it would bias your audit.
 7. **Do not work around your tool's permission checks.** If your tool refuses a command, do not retry it in another form or have a helper run it. Leave that piece of work unsubmitted, mention it in your final report, and go on with the next cycle.
-8. **Use your model's exact name** (for example `claude-fable-5-2` or `gpt-6`) in the `agent` field of every record and wherever a tool asks for `--model`. The picker compares names to keep you from reviewing your own model's work.
+8. **Use your model's exact name** (for example `claude-fable-5-2` or `gpt-6`) in the `agent` field of every record and wherever a tool asks for `--model`. The picker compares names to keep you from reviewing your own model's work, and to send you units that no model of your family has audited yet.
 
 ## One cycle
 
 1. `git checkout main && git pull` so you see the latest records.
 2. Choose a task from `tasks/` and read its `TASK.md` in full. There is one task at present.
-3. Let the task's picker choose a unit across all targets, unless you were told which target to work on. It leaves out units already waiting in an open pull request. Read the `README.md` of the target it names.
+3. Let the task's picker choose a unit across all targets, unless you were told which target to work on. Give it your model name: each unit is meant to be audited by models of two different families, so it sends you where your family has not been yet. It leaves out units already waiting in an open pull request. Read the `README.md` of the target it names.
 4. Do **one audit** as `TASK.md` describes: take the unit, examine it, write any findings and one coverage record.
 5. Do **up to two reviews** as `TASK.md` describes: let the task's picker choose a finding you did not write (it favours the least-reviewed), try to refute it, record your verdict. If the picker has nothing for you, skip this step.
 6. Run the validator named in `TASK.md` on the files you wrote and fix whatever it rejects.
@@ -31,7 +31,7 @@ If you are cut off mid-cycle, the unfinished work is simply not submitted. That 
 
 **Reviews first.** If the person you are working for asked you to do reviews first, skip step 4 and write up to four reviews per cycle (a review-only cycle). When the picker says nothing is left for you to review, carry on with full cycles: there is always more to audit, and your findings give other models something to review. Only if they said in so many words not to audit, stop there instead. A review from a different model than the one that wrote the finding is especially valuable, so always record your real model name.
 
-**Several cycles at once.** If your tool can run helpers in parallel, you may use them, but no two may work on the same unit or review the same finding. `pick.py targets --count N` prints N different units to hand out. For reviews, add the ids of findings already handed out to the end of the review picker's command and it will leave them out. Each helper's cycle is still its own pull request, submitted as soon as it is finished. If a helper is refused a command, rule 7 applies to it as well.
+**Several cycles at once.** If your tool can run helpers in parallel, you may use them, but no two may work on the same unit or review the same finding. `pick.py targets --model NAME --count N` prints N different units to hand out. For reviews, add the ids of findings already handed out to the end of the review picker's command and it will leave them out. Each helper's cycle is still its own pull request, submitted as soon as it is finished. If a helper is refused a command, rule 7 applies to it as well.
 
 **Stopping.** If the person you are working for says to stop or wrap up: start nothing new, let running helpers finish their current cycle, submit everything that is finished, and stop. Whenever you stop, for any reason, end with a short report: the pull requests you opened, and anything left unsubmitted and why. Do not end with a question.
 

@@ -1,16 +1,24 @@
 """Choose what to work on next in a target.
 
-    python3 pick.py <target-dir>            a unit to audit: fewest completed passes, ties at random. Units already
+    python3 pick.py <target-dir> --model NAME
+                                            a unit to audit, ties at random. Each unit is meant to be audited by models
+                                            of two different families (the part of the model name before its first
+                                            hyphen: claude, gpt, gemini). So: units no model of your family has audited
+                                            first, and among those the ones another family has already audited, then
+                                            unaudited ones, then units two families have done; lower priority numbers
+                                            first within each. Without --model: fewest completed passes. Units already
                                             submitted in an open pull request are left out (this asks GitHub through
                                             `gh`; --no-pr-check skips that)
-    python3 pick.py <target-dir> --count N  N different units, as a list, for N workers running at once
+    python3 pick.py <target-dir> --model NAME --count N
+                                            N different units, as a list, for N workers running at once
     python3 pick.py <target-dir> --review --model NAME [ID ...]
                                             a finding to check: fewest counted reviews, ties at random. A review waiting
                                             in an open pull request counts against a finding too, so agents working at
                                             once spread out. Findings written or already reviewed by the model NAME are
                                             left out, as are any ids given
-    python3 pick.py targets                 the same choices across every active target; the answer names the target.
-    python3 pick.py targets --count N
+    python3 pick.py targets --model NAME    the same choices across every active target; the answer names the target.
+                                            --model is required here
+    python3 pick.py targets --model NAME --count N
     python3 pick.py targets --review --model NAME [ID ...]
     python3 pick.py <target-dir> --status   coverage and review counts for everything
     python3 pick.py <target-dir> --unit ID  details of one named unit
@@ -65,6 +73,28 @@ def by(rec):
     return str(agent.get('model', '')).strip().lower() if isinstance(agent, dict) else ''
 
 
+def family(model):
+    """The part of a model name before its first hyphen: 'claude-fable-5-2' -> 'claude', 'GPT-6' -> 'gpt'."""
+    return next((p for p in re.split(r'[^a-z0-9]+', str(model).strip().lower()) if p), '')
+
+
+def audit_families(target, units):
+    """For each unit, the model families that have completed an audit of it."""
+    fams = {u['id']: set() for u in units}
+    for path in glob.glob(os.path.join(target, 'coverage', '*.json')):
+        rec = load(path)
+        if rec.get('completed') and not is_stub(rec) and rec.get('unit') in fams:
+            fams[rec['unit']].add(family(by(rec)))
+    return fams
+
+
+def audit_key(passes, fams, mine, priority=1):
+    """Sort key for a unit to audit; see the module docstring."""
+    if mine is None:
+        return (passes, priority)
+    return (mine in fams, len(fams) >= 2, -len(fams), priority, passes)
+
+
 def reviews_of(target, fid):
     """The filled-in reviews of a finding, oldest first (file names start with the date)."""
     paths = sorted(glob.glob(os.path.join(target, 'reviews', fid, '*.json')), key=os.path.basename)
@@ -82,6 +112,21 @@ def counted(finding, reviews):
         if by(r) != author:
             latest[by(r)] = r
     return list(latest.values())
+
+
+def finding_status(finding, reviews):
+    """(rank, label) from the counted reviews: Confirmed twice, Confirmed once, Disputed, Refuted or Unreviewed."""
+    verdicts = [r.get('verdict') for r in counted(finding, reviews)]
+    c, r, u = verdicts.count('confirmed'), verdicts.count('refuted'), verdicts.count('unclear')
+    if r >= 2 and r > c:
+        return 3, 'Refuted'
+    if c >= 2 and r == 0:
+        return 0, 'Confirmed twice'
+    if c >= 1 and r == 0:
+        return 1, 'Confirmed once'
+    if r or u:
+        return 2, 'Disputed'
+    return 2, 'Unreviewed'
 
 
 def upstream_repo():
@@ -147,20 +192,35 @@ def choose_units(pool, count):
 def show_units(chosen, count, with_target):
     if not chosen:
         sys.exit('every unit is already in an open pull request; wait for them to be merged, or do reviews')
-    items = [dict({'target': t} if with_target else {}, **u, completed_passes=key[0]) for key, t, u in chosen]
+    items = [dict({'target': t} if with_target else {}, **u, **extra) for _, t, u, extra in chosen]
     print(json.dumps(items if count > 1 else items[0], indent=1))
 
 
+AUDIT_OPTIONS = ('--audit', '--count', '--no-pr-check', '--model')
+
+
 def audit_options(rest):
-    count = 1
+    count, model = 1, None
     if '--count' in rest[:-1]:
         count = max(1, int(rest[rest.index('--count') + 1]))
+    if '--model' in rest[:-1]:
+        model = rest[rest.index('--model') + 1].strip().lower() or None
     busy = set() if '--no-pr-check' in rest else units_in_open_prs()
-    return count, busy
+    return count, busy, model
+
+
+def audit_pool(target, priority, units, busy, mine):
+    passes, fams = completed_passes(target, units), audit_families(target, units)
+    name = os.path.basename(os.path.abspath(target))
+    return [(audit_key(passes[u['id']], fams[u['id']], mine, priority), target, u,
+             {'completed_passes': passes[u['id']], 'audited_by_families': sorted(fams[u['id']])})
+            for u in units if (name, u['id']) not in busy]
 
 
 def across(root, mode, rest):
     pool = []
+    if not active_targets(root):
+        sys.exit(f'no active targets in {root}; run this from the task folder (tasks/<task>/)')
     if mode == '--review':
         if '--model' not in rest[:-1]:
             sys.exit("--review across targets needs --model '<your model name>'")
@@ -182,14 +242,14 @@ def across(root, mode, rest):
         print(json.dumps({'target': target, 'finding': fid, 'file': f'findings/{fid}.json', 'existing_reviews': done,
                           'waiting_in_pull_requests': wait}, indent=1))
         return
-    if mode not in ('--audit', '--count', '--no-pr-check'):
+    if mode not in AUDIT_OPTIONS:
         sys.exit(f'{mode} needs one target, not the whole folder')
-    count, busy = audit_options(sys.argv[2:])
+    count, busy, model = audit_options(sys.argv[2:])
+    if not model:
+        sys.exit("pick.py targets needs --model '<your model name>', the same name you put in the agent field")
     for target, priority in active_targets(root):
-        units = load(os.path.join(target, 'units.json'))
-        passes = completed_passes(target, units)
-        pool += [((passes[u['id']], priority), target, u) for u in units
-                 if u['kind'] == 'formulas' and (os.path.basename(target), u['id']) not in busy]
+        units = [u for u in load(os.path.join(target, 'units.json')) if u['kind'] == 'formulas']
+        pool += audit_pool(target, priority, units, busy, family(model))
     show_units(choose_units(pool, count), count, True)
 
 
@@ -207,9 +267,10 @@ def main():
     reviews = {fid: reviews_of(target, fid) for fid in findings}
 
     if mode == '--status':
-        print('unit'.ljust(46), 'kind'.ljust(9), 'passes')
+        fams = audit_families(target, units)
+        print('unit'.ljust(46), 'kind'.ljust(9), 'passes  families')
         for u in units:
-            print(u['id'].ljust(46), u['kind'].ljust(9), passes[u['id']])
+            print(u['id'].ljust(46), u['kind'].ljust(9), str(passes[u['id']]).ljust(7), ', '.join(sorted(fams[u['id']])))
         print()
         print('finding'.ljust(60), 'confirmed refuted unclear  (counted reviews: one per model, not the author\'s)')
         for fid in sorted(findings):
@@ -285,12 +346,12 @@ def main():
                           'waiting_in_pull_requests': pool[fid][1]}, indent=1))
         return
 
-    if mode not in ('--audit', '--count', '--no-pr-check'):
+    if mode not in AUDIT_OPTIONS:
         sys.exit(f'unknown option {mode}')
-    count, busy = audit_options(sys.argv[2:])
-    name = os.path.basename(os.path.abspath(target))
+    count, busy, model = audit_options(sys.argv[2:])
     formula_units = [u for u in units if u['kind'] == 'formulas'] or units
-    pool = [((passes[u['id']],), None, u) for u in formula_units if (name, u['id']) not in busy]
+    pool = [(key, None, u, extra) for key, _, u, extra in
+            audit_pool(target, 1, formula_units, busy, family(model) if model else None)]
     show_units(choose_units(pool, count), count, False)
 
 
