@@ -1,0 +1,25 @@
+{
+  "finding": "sensitivity-analysis-o10-not-rebased",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I independently found the change from applying D/E to row 5 to importing B/C directly at O10. The location and parameter keys are right on both sides. A6 allows a simulated mean to differ from a point estimate, so a range missing the point alone would be weak evidence. But the split exactly tracks the formula boundary. For the symmetric grantee adjustment, the midpoint divided by row 5 is 1.001, 1.000 and 1.001 in F:N versus 1.170, 1.099 and 1.193 in O:W. Rows 12–18 consistently show the same separation. Row 9 uses the first convention throughout, as do all 288 numeric sensitivity imports in the SMC model. I agree the methods should match. The fix shown covers just the first lower bound. The upper bounds need the E series and each block's own row 5 reference.",
+  "impact_check": "The private D/E series cannot be recomputed. As an impact check only, replacing O18 and Q18 with 22.9 and 24.9 in recalc.py left Main CEA!N239 at 23.88780109 and N260 at 2750.625972. The change concerns displayed sensitivities. Exact corrected values cannot be inferred from those substitutes.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!O18",
+      "value": 26.79157674
+    },
+    {
+      "cell": "Sensitivity analysis!Q18",
+      "value": 29.12127906
+    },
+    {
+      "cell": "Sensitivity analysis!O5",
+      "value": 23.88780109
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
