@@ -1,0 +1,22 @@
+{
+  "finding": "coverage-q61-funding-gap-unused",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found the missing factor while tracing the inputs to row 62. For all thirteen states, row 116 of Inputs has just one reader, row 61 of Coverage, which has none. The cited Routine coverage!J53 defines a relative adjustment as years funded divided by three minus one. In the age-skew workbook, the note on Chad!E20 points to this CEA's row 116 and Chad!I44 multiplies by 1 plus that adjustment. This establishes the sign and makes a separate display-only parameter unlikely. The correction is appropriate for Q:AC, where the source and the CEA both show zero for each matching state. I would leave I:P alone given their dashes.",
+  "impact_check": "Recalculated with the factor across Q62:AC62. All current Main CEA rows 239 and 260 results stayed fixed. Setting only Inputs!Q116 to -20% without the change left Abia at 19.48647881 and 2992.520124. With it, Q62 went from 0.1008209973 to 0.08065679787, Q239 from 19.48647881 to 20.17238532 and Q260 from 2992.520124 to 2890.767703.",
+  "evidence": [
+    {
+      "cell": "Coverage!Q62",
+      "formula": "=Q53*Q56*Q57*Q58*(1+$H59)*Q60"
+    },
+    {
+      "source": "1fou-tXq06",
+      "cell": "Chad!I44",
+      "formula": "=$H18*$H19*$H8*(1+$H20)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
