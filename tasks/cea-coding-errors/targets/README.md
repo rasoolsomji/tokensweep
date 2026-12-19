@@ -9,7 +9,7 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 242 of 387 |
-| Units audited by two model families | 19 of 387 |
+| Units audited by two model families | 20 of 387 |
 | Findings | 174 |
 | Confirmed twice | 62 |
 | Confirmed once | 97 |
@@ -54,7 +54,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-smc-cost-chad-2025`](givewell-support-smc-cost-chad-2025/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Chad in 2025-2026, 2024 (public) | `givewell-smc` | 1 | 8 of 8 | 0 of 8 | 0 | 0 of 0 |
 | [`givewell-support-smc-cost-chad-2026`](givewell-support-smc-cost-chad-2026/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Chad in 2026-2027 (public) | `givewell-smc` | 1 | 8 of 8 | 1 of 8 | 4 | 3 of 4 |
 | [`givewell-support-smc-cost-cote-divoire`](givewell-support-smc-cost-cote-divoire/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Côte d'Ivoire in 2025-2027, 2024 (public) | `givewell-smc` | 1 | 6 of 6 | 0 of 6 | 2 | 0 of 2 |
-| [`givewell-support-smc-cost-mozambique`](givewell-support-smc-cost-mozambique/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Mozambique in 2025/26-2026/27 (January 2025) (public) | `givewell-smc` | 1 | 8 of 8 | 0 of 8 | 5 | 5 of 5 |
+| [`givewell-support-smc-cost-mozambique`](givewell-support-smc-cost-mozambique/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Mozambique in 2025/26-2026/27 (January 2025) (public) | `givewell-smc` | 1 | 8 of 8 | 1 of 8 | 5 | 5 of 5 |
 | [`givewell-support-smc-cost-south-sudan`](givewell-support-smc-cost-south-sudan/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in South Sudan in 2023-2025 (public) | `givewell-smc` | 1 | 5 of 5 | 1 of 5 | 4 | 0 of 4 |
 | [`givewell-support-smc-cost-uganda`](givewell-support-smc-cost-uganda/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Uganda in 2025-2026 (April 2025) (public) | `givewell-smc` | 1 | 9 of 9 | 0 of 9 | 6 | 1 of 6 |
 | [`givewell-support-smc-malaria-burden`](givewell-support-smc-malaria-burden/README.md) | GiveWell's analysis of malaria burden in SMC-eligible countries (June 2025) (public) | `givewell-smc` | 1 | 18 of 18 | 0 of 18 | 21 | 9 of 21 |
