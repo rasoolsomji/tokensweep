@@ -1,0 +1,21 @@
+{
+  "finding": "amf-source-data-r18-mortality-weights-score",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently noticed the change of weights in the two pooled rows. Column H already multiplies by G, so weighting by G again gives extra weight to high mortality zones regardless of population. The other pooled metrics, all eight priority scores and the national score use D. Weighting the two corrected averages by the funded and unfunded headcounts reproduces the national score of 1424.52.",
+  "impact_check": "Changing the weights to D in both numerator and denominator in recalc.py gave R18 4480.266619 → 2103.440065 and R19 750.7414802 → 280.2903874. Summary!C23 stayed at -0.25 and Malaria burden (MAP vs AMF)!J12 at -0.08770061308.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data!R17",
+      "formula": "=SUMPRODUCT($H$5:$H$523,$D$5:$D$523)/SUM($D$5:$D$523)"
+    },
+    {
+      "cell": "AMF Source Data!R19",
+      "formula": "=SUMPRODUCT(H379:H523,G379:G523)/SUM(G379:G523)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
