@@ -1,0 +1,49 @@
+{
+  "id": "source-summary-2026-27-d52-frozen-funding-total",
+  "snapshot": "b417d6dc0e36",
+  "unit": "source-summary-2026-27-r0001-r0056",
+  "category": "hardcoded-value",
+  "cells": [
+    "Source Summary 2026-27!D52"
+  ],
+  "claim": "D52 fixes the combined third-party contribution at zero, so an entered 2026 or 2027 contribution affects its year but leaves the combined grant cost unchanged.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2026-27!D50",
+      "value": "TOTAL"
+    },
+    {
+      "cell": "Source Summary 2026-27!D52",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2026-27!D55",
+      "formula": "=(D51+D52)/(1-D54)-(D51+D52)"
+    },
+    {
+      "cell": "Source Summary 2026-27!D56",
+      "formula": "=sum(D51,D52,D53,D55)"
+    },
+    {
+      "cell": "Chad analysis!H6",
+      "formula": "='Source Summary 2026-27'!D52"
+    }
+  ],
+  "expected": "Calculate the total from the two annual dollar amounts in B52 and C52.",
+  "proposed_fix": [
+    {
+      "cell": "Source Summary 2026-27!D52",
+      "formula": "=SUM(B52:C52)"
+    }
+  ],
+  "explanation": "I noticed this while reviewing the same budget block in the 2025–26 Chad workbook. Here B50, C50 and D50 mark 2026, 2027 and TOTAL. The annual amounts flow to F6 and G6, and the combined amount flows to H6 and into the government contribution in D55. Whence cannot distinguish sources for zero. There is no documented reason to exclude third-party costs from the combined amount while counting them annually. This omission is independent of the separate percentage included in F46. The test below keeps that earlier issue fixed at its published value and measures only the increment.",
+  "impact": {
+    "size": "latent",
+    "basis": "With the sum alone, recalc leaves Chad analysis!H8 at 11645130.95 and H24 at 2.210448605. Setting B52 to 50000 alone raises F8 from 4890290.136 to 4946974.67 but H8 and H24 stay fixed. With the sum and the same input, H6 becomes 50000, H7 rises to 1224740.773, H8 to 11701815.49 and H24 to 2.221208317. H5, G24 and G28 stay at 10427074.71, 2.144263124 and 4.666166539 throughout, so no model input changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
