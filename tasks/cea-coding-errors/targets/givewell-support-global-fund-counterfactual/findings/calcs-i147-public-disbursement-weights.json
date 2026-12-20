@@ -1,0 +1,52 @@
+{
+  "id": "calcs-i147-public-disbursement-weights",
+  "snapshot": "b74f1f71aea9",
+  "unit": "calcs-r0095-r0147",
+  "category": "label-mismatch",
+  "cells": [
+    "Calcs!I147"
+  ],
+  "claim": "I147 says the TB adjustment uses non-public Global Fund weights, but every weight in the calculation comes from the disbursements in ByCountry, which identifies its public source.",
+  "evidence": [
+    {
+      "cell": "Calcs!I147",
+      "value": "Note: This calculation is weighted according to non-public Global Fund data."
+    },
+    {
+      "cell": "Calcs!E147",
+      "formula": "=G137/E142"
+    },
+    {
+      "cell": "Calcs!E142",
+      "formula": "=G60"
+    },
+    {
+      "cell": "Calcs!G137",
+      "value": 25.52216701
+    },
+    {
+      "cell": "Calcs!D60",
+      "formula": "=SUMIFS(ByCountry!$C$6:$C$489,ByCountry!$A$6:$A$489,D$4,ByCountry!$B$6:$B$489,$A60)"
+    },
+    {
+      "cell": "ByCountry!A1",
+      "value": "What is this? Raw GF data about malaria/HIV/TB spend by country (not confidential)"
+    },
+    {
+      "cell": "ByCountry!C5",
+      "value": "Disbursement (USD)"
+    }
+  ],
+  "expected": "Describe the numerator as a weighted average of 2019 TB death rates using ByCountry TB disbursements. The denominator is India's TB death rate.",
+  "proposed_fix": [],
+  "explanation": "I reproduced G137 using all 129 G values with their D weights. Each D value is the TB disbursement for that location from ByCountry column C. ByCountry A1 calls the data nonconfidential and A2 cites the Global Fund disbursement visualization. The only other input to E147 is India's GBD rate. I145 and I146 have identical wording but their formulas include a separate 43% weight whose provenance is unclear. E147 has no such term. Its full weighting is reproducible from the visible disbursement table.",
+  "impact": {
+    "size": "none",
+    "basis": "Replacing only I147 in recalc.py left E147 at 0.839825371 and Overall C15 at 0.015433. Both model transfers stay fixed."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

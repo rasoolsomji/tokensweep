@@ -1,0 +1,73 @@
+{
+  "id": "calcs-e69-missing-rates-as-zero",
+  "snapshot": "b74f1f71aea9",
+  "unit": "calcs-r0095-r0147",
+  "category": "logic-slip",
+  "cells": [
+    "Calcs!E69:G69",
+    "Calcs!E132:G132",
+    "Calcs!E134:G134",
+    "Calcs!E137:G137"
+  ],
+  "claim": "The averages treat Kosovo and Zanzibar as having measured zero mortality rates for all three diseases even though neither location has observations in GBD data.",
+  "evidence": [
+    {
+      "cell": "GBD data!A1",
+      "value": "What is this? GBD burden estimates across the 3 diseases for all the countries GF funds programs in."
+    },
+    {
+      "cell": "Calcs!A69",
+      "value": "Kosovo"
+    },
+    {
+      "cell": "Calcs!C69",
+      "value": 12692850.73
+    },
+    {
+      "cell": "Calcs!F69",
+      "formula": "=SUMIFS('GBD data'!$N$9:$N$386,'GBD data'!$J$9:$J$386,F$4,'GBD data'!$D$9:$D$386,$A69)",
+      "value": 0
+    },
+    {
+      "cell": "Calcs!A132",
+      "value": "Zanzibar"
+    },
+    {
+      "cell": "Calcs!B132",
+      "value": 30110012.36
+    },
+    {
+      "cell": "Calcs!E132",
+      "formula": "=SUMIFS('GBD data'!$N$9:$N$386,'GBD data'!$J$9:$J$386,E$4,'GBD data'!$D$9:$D$386,$A132)",
+      "value": 0
+    },
+    {
+      "cell": "Calcs!E134",
+      "formula": "=AVERAGE(E5:E133)"
+    },
+    {
+      "cell": "Calcs!E137",
+      "value": 48.37519776
+    },
+    {
+      "cell": "GBD data!D9",
+      "value": "Albania"
+    },
+    {
+      "cell": "GBD data!N9",
+      "value": 0
+    }
+  ],
+  "expected": "Test whether the country and disease are present before accepting the SUMIFS result. Flag missing observations and exclude the corresponding value and weight from averages until a rate is supplied. Keep actual zero observations and all disbursement totals.",
+  "proposed_fix": [],
+  "explanation": "GBD data A1 assumes full coverage. Comparing the 129 Calcs countries against all 381 source records, including rows 6–8, gives 127 countries with one record per disease and two without any record. Expanding the range to restore Afghanistan leaves this separate problem intact. SUMIFS returns zero for every missing pair, indistinguishable from an observed zero such as Albania's malaria rate. Row 134 counts both places in each mean. Row 137 includes their full disease spending in the denominators, with no corresponding burden data. Five of the six weights are positive. No note describes a zero imputation. Excluding unmatched pairs requires no assumption about the actual local rates.",
+  "impact": {
+    "size": "latent",
+    "basis": "In recalc.py I marked E69:G69 and E132:G132 as missing and omitted only those two pairs in each weighted average. E137 rose from 48.37519776 to 48.46243605, F137 from 60.12143769 to 60.16106906 and G137 from 25.52216701 to 25.56367399. Overall C3 rose from 9.734713143 to 9.743417908 and C11 from 3.156803624 to 3.160174404. Typed C13 stays 4.6, so C15 stays 0.015433. Reapplying it at SMC H125 and ITN H236 left Main CEA I193 at 13.31086766 and I239 at 14.52683054 respectively."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
