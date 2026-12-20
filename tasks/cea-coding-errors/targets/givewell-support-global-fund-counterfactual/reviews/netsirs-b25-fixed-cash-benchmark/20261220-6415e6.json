@@ -1,0 +1,41 @@
+{
+  "finding": "netsirs-b25-fixed-cash-benchmark",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently read Overall, NetsIRS, SMC, CM, HIV, and TB in givewell-support-global-fund-counterfactual. Each of the five program BOTEC tabs computes 'Units of value per $' and then divides by a literal 0.003355 (NetsIRS!B25 =B24/0.003355, SMC!B19 =B18/0.003355, CM!B18 =B17/0.003355, HIV!B16 =B15/0.003355, TB!B13 =B12/0.003355) to express cost-effectiveness in multiples of cash ('x cash'), which Overall!C3:C5, C7:C8, and C10:C11 pull and display. Meanwhile, Overall!C14 explicitly stores the parameter 'GiveDirectly units of value per $' as 0.003355, and Overall!C15 (=C14*C13) multiplies the overall x-cash estimate C13 by C14 to convert back into units of value per dollar. No note on any tab calls for freezing the five BOTEC denominators at a historical GiveDirectly value if Overall!C14 is revised; hardcoding 0.003355 in the five formulas causes the 'x cash' scale in Overall rows 3-11 to drift from the 'x cash' conversion factor in Overall!C14 whenever C14 is updated.",
+  "impact_check": "Confirmed latent impact with recalc.py. Linking all five cells to Overall!$C$14 leaves every cell in the workbook unchanged today (+0%; Overall!C15 stays 0.015433, matching givewell-smc Inputs!H125 and givewell-itn-2026 Inputs!H236). If Overall!C14 is updated from 0.003355 to 0.0035 without the fix, C15 updates to 0.0161 while all seven calculated program x-cash multiples in Overall!C3:C11 remain frozen on the old 0.003355 benchmark (e.g., C3 stays 9.734713143 and C8 stays 13.56593059); with the fix, all seven calculated multiples update by -4.14% to the new benchmark (C3 -> 9.331417884, C4 -> 5.411260371, C5 -> 3.064715204, C7 -> 2.410714286, C8 -> 13.00391347, C10 -> 1.073132521, C11 -> 3.02602176; C15 is 0.0161 in both cases because C13=4.6 is typed).",
+  "evidence": [
+    {
+      "cell": "Overall!C14",
+      "value": 0.003355
+    },
+    {
+      "cell": "Overall!C15",
+      "formula": "=C14*C13"
+    },
+    {
+      "cell": "NetsIRS!B25",
+      "formula": "=B24/0.003355"
+    },
+    {
+      "cell": "SMC!B19",
+      "formula": "=B18/0.003355"
+    },
+    {
+      "cell": "CM!B18",
+      "formula": "=B17/0.003355"
+    },
+    {
+      "cell": "HIV!B16",
+      "formula": "=B15/0.003355"
+    },
+    {
+      "cell": "TB!B13",
+      "formula": "=B12/0.003355"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
