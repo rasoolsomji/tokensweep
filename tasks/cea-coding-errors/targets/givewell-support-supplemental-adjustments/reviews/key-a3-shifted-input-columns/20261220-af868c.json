@@ -1,0 +1,25 @@
+{
+  "finding": "key-a3-shifted-input-columns",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found the column shift while checking the ITNs instructions against row 13. E describes the effect, F holds the estimate, G through I supply the three scores. K sums those scores and M multiplies F by L. The other five programme tabs use the same layout. The guide's K through M references are correct.",
+  "impact_check": "Changing Key!A3 in recalc left every ITNs!M11:M21 output unchanged, including M13 at 0.02, M18 at 0.024 and M21 at -0.02. No formula reads A3, so there is no new value to transfer to a model.",
+  "evidence": [
+    {
+      "cell": "ITNs!F1",
+      "value": "Rough best guess of effect size"
+    },
+    {
+      "cell": "ITNs!K13",
+      "formula": "=SUM(G13:I13)"
+    },
+    {
+      "cell": "ITNs!M13",
+      "formula": "=IFERROR(F13*L13,\"Not specified\")"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
