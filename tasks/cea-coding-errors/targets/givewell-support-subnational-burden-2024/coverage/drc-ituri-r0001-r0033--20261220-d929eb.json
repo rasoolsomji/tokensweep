@@ -1,0 +1,26 @@
+{
+  "unit": "drc-ituri-r0001-r0033",
+  "snapshot": "cea15b0ce43d",
+  "completed": true,
+  "checked": "Traced all 23 formula cells and all entered values in 'DRC - Ituri' rows 1-33, cross-checking every source reference against 'GBD data' (rows 4-5, DRC 2021 under-5 and all-ages malaria mortality per 100k), 'MAP data - National' (row 2, COD admin0 2021 mortality rate), 'MAP data - Subnational' (row 174, COD Ituri admin1 2021 mortality rate 138.1424, confirming year alignment with 2021 national series vs 2022 row 109), and 'UN IGME data' (rows 32-34, confirming DRC national 78.15 and 'N/A' for Ituri and Kasai Oriental). Ran whence.py on F2:F4 (0.0034, 0.31, -0.16) and verified alignment with the Nov 2024 ITN CEA (1gMS_XmXwT Malaria mortality!K23:K25) cited in notes F2 and A5, and checked Ituri population C8 (4,008,000, cited to Wikipedia). Compared all formulas against sister tabs Chad, Zambia, and 'DRC - KO', verifying U5/all-ages ratio B15, MAP/GBD ratio B16, imputed U5 MAP rates B18:D18, malaria mortality adjustment factor B21 (=D18/B18 = 2.054608959), weights B24=1 and B25=0, 50%-haircut block rows 27-29, and 75%-haircut block rows 31-33 (confirming C32 = 0.2636522397 matches givewell-itn-2026 Inputs!L135 = 0.2637). Checked --leads (no prior findings or handoffs).",
+  "not_checked": "",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "DRC - Ituri!B31",
+      "suspicion": "In the 75%-haircut block added on Nov 26, B31 uses =B24*B21, omitting the +B22*B25 U5 ACM term included in B27 (=B21*B24+B22*B25) above (a pattern shared with DRC - KO!B32).",
+      "why_dismissed": "B22 ('Adjustment factor: Under-5 all-cause death rate') and C19:D19 are empty because 'UN IGME data'!B33 is 'N/A' for Ituri, so B25=0 is structural unless new provincial ACM data and formulas are added to rows 19 and 22 first."
+    },
+    {
+      "cells": "DRC - Ituri!F2:F4",
+      "suspicion": "F2:F4 (0.0034, 0.31, -0.16) are rounded to two decimal places relative to 1gMS_XmXwT Malaria mortality!K23:K25 (0.003369, 0.31415, -0.16079).",
+      "why_dismissed": "Note F2 states these are rounded inputs for replicating the illustrative national rate in B5 (which feeds only display cells B29 and B33, not the CEA output C32), and rounding of entered values is excluded by TASK.md."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
