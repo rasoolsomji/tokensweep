@@ -1,0 +1,25 @@
+{
+  "finding": "drc-i66-zero-usage-division",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently noticed the risk following Zambia's age-three and age-four zeros through rows 46 and 51 into the two denominators in 66–68. E44 explicitly rules out routine use at those ages. With no private or other nets either, the entire non-campaign group is empty. Multiplying both arguments of MAX through by the overlap probability agrees for positive use and gives zero for that empty group. I checked the same pattern across the five tabs.",
+  "impact_check": "Recalc.py kept Zambia H92 and Inputs from CEA K32 at −0.1913046359 with the cross-products. With K24=0, Zambia L66, M68, H92 and K32 all became #DIV/0! originally. The fix gave 0 for L66 and M68 and −0.1063221278 for H92 and K32. I also reproduced DRC I24's zero scenario by setting Inputs from CEA I24 to zero. DRC H92 went from −0.1765092543 to #DIV/0! or −0.06527665966 corrected. These are supporting workbook tests. No current model transfer changes.",
+  "evidence": [
+    {
+      "cell": "Zambia!L44",
+      "value": 0
+    },
+    {
+      "cell": "Zambia!L66",
+      "formula": "=L32*L$46*MAX((L37/L32),(L$51/L$46))"
+    },
+    {
+      "cell": "Inputs from CEA!K24",
+      "value": 0.07
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
