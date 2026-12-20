@@ -1,0 +1,21 @@
+{
+  "finding": "mozambique-b78-fixed-indirect-multiplier",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found the fixed 1.75 when tracing the plausibility check on Côte dIvoire. All nine tabs derive the combined share in B76 by multiplying B74 by 1+B75. Dividing it by 1.75 recovers B74 only at today's assumption. The effective combined share in the binding branch is B77×1.75/(1+B75), so it can exceed the cap. B74 already supplies the required base.",
+  "impact_check": "Recalc.py gives B78=0.75 today for Côte dIvoire and DRC. With DRC B75=0.60 and B77=0.65 I got B76=0.667324055 and B78=0.7045691543, versus 0.5584632268 using B77/B74-1. The former implies 71.09375% and the latter 65%. B78 has no listed model transfer.",
+  "evidence": [
+    {
+      "cell": "Côte dIvoire!B76",
+      "formula": "=B74*(1+B75)"
+    },
+    {
+      "cell": "Côte dIvoire!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
