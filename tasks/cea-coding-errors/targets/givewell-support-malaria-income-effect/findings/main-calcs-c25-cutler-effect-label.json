@@ -1,0 +1,61 @@
+{
+  "id": "main-calcs-c25-cutler-effect-label",
+  "snapshot": "94a9200f7ce6",
+  "unit": "main-calcs-r0001-r0043",
+  "category": "label-mismatch",
+  "cells": [
+    "Main calcs!C25"
+  ],
+  "claim": "C25 describes the income effect of a year of malaria eradication, but D25:F25 annualize Cutler's expenditure effect for a 10 percentage point reduction in population incidence.",
+  "evidence": [
+    {
+      "cell": "Main calcs!C25",
+      "value": "Percentage increase in income from eradicating malaria for one year during childhood"
+    },
+    {
+      "cell": "Main calcs!C23",
+      "value": "Rise in expenditure from 10 percentage point decrease in malaria incidence throughout childhood"
+    },
+    {
+      "cell": "Main calcs!D23",
+      "value": 0.015
+    },
+    {
+      "cell": "Main calcs!D24",
+      "value": 15
+    },
+    {
+      "cell": "Main calcs!D25",
+      "formula": "=D23/D24"
+    },
+    {
+      "cell": "Main calcs!D26",
+      "value": 0.1
+    },
+    {
+      "cell": "Main calcs!D28",
+      "formula": "=D26*D27"
+    },
+    {
+      "cell": "Main calcs!D29",
+      "formula": "=D25/D28"
+    }
+  ],
+  "expected": "Describe the one-year effect on consumption expenditure of a 10 percentage point fall in all-age malaria incidence during childhood. Align the note on C25 with that description.",
+  "proposed_fix": [
+    {
+      "cell": "Main calcs!C25",
+      "value": "Percentage increase in consumption expenditure from a 10 percentage point reduction in population malaria incidence for one year during childhood"
+    }
+  ],
+  "explanation": "The Cutler quote on C23 and C26 specifies the endpoints and the size of the incidence change. Row 25 divides each endpoint by 15, retaining that exposure scale. Row 28 then converts the 10 percentage points into a 13.5 percentage point reduction for children, and row 29 uses this to calculate expenditure per case averted. Even if expenditure is used as an income proxy in the combined result, the row 25 calculation does not convert the study contrast to complete eradication. The note on equal returns across ages explains annualization only. The preceding Bleakley block uses a different contrast based on estimated baseline incidence.",
+  "impact": {
+    "size": "none",
+    "basis": "C25 has no formula readers. The label and note can be corrected without changing D25:F25 (0.001, 0.004533333333, 0.002766666667 in recalc.py), the nets input D40 (0.005808838951) or the SMC input D43 (0.006454265501)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
