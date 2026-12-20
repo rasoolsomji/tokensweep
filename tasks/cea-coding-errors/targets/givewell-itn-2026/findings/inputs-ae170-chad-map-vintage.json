@@ -1,0 +1,70 @@
+{
+  "id": "inputs-ae170-chad-map-vintage",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0166-r0236",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!AE170:AE171"
+  ],
+  "claim": "Inputs AE170 and AE171 attribute Chad incidence to GBD 2023 under “rest”, although I170 and I171 copy a weighted regional estimate based on 2019 Malaria Atlas Project data.",
+  "evidence": [
+    {
+      "cell": "Inputs!AE170",
+      "value": "GBD 2021 (calculations for Nigeria GF and PMI states); GBD 2023 (rest)"
+    },
+    {
+      "cell": "Inputs!AE171",
+      "value": "GBD 2021 (calculations for Nigeria GF and PMI states); GBD 2023 (rest)"
+    },
+    {
+      "cell": "Inputs!I170",
+      "value": 22099.69987
+    },
+    {
+      "cell": "Inputs!I171",
+      "value": 22099.69987
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Chad!G45",
+      "formula": "=SUMPRODUCT(H45:N45,H$30:N$30)"
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Chad!H45",
+      "formula": "=H44*100000"
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Chad!P44",
+      "value": "Malaria Atlas Project"
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Chad!E44",
+      "value": "Malaria incidence among 2-10-year-olds (2019)"
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Chad!G45",
+      "value": 22099.69987
+    }
+  ],
+  "expected": "Include a Chad exception for the regional estimate from Malaria Atlas Project 2019 in both source descriptions.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!AE170:AE171",
+      "value": "Malaria Atlas Project 2019 for Chad, GBD 2021 for Nigeria GF and PMI, GBD 2023 elsewhere"
+    }
+  ],
+  "explanation": "I found this while reviewing inputs-ae147-nigerian-group-vintage and checking the suggested parallel description. Both Chad notes link to row 45 of the same supporting sheet and whence matches both values to G45. That cell weights seven regional rates. Each rate multiplies a fraction in row 44 by 100,000. E44 supplies the year and P44 identifies the source. The analysis link explains where to find that calculation but the Source column gives the wrong underlying series for Chad. This concerns only the attribution, leaving the use of a common proxy for both ages intact.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing only both source descriptions in recalc.py left Main CEA I239 at 14.52683054 and I260 at 3742.427981. No numerical calculation changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
