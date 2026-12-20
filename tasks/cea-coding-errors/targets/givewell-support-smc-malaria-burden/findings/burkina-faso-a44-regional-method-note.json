@@ -1,0 +1,68 @@
+{
+  "id": "burkina-faso-a44-regional-method-note",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "burkina-faso-r0001-r0047",
+  "category": "label-mismatch",
+  "cells": [
+    "Burkina Faso!A44",
+    "Chad (currently funded areas)!A44",
+    "Chad (expansion areas)!A44",
+    "Côte dIvoire!A44",
+    "DRC!A44",
+    "Mozambique!A44",
+    "Nigeria!A44",
+    "South Sudan!A44",
+    "Uganda!A44"
+  ],
+  "claim": "The A44 notes on all nine country tabs say regional rates are proportional to all-age malaria mortality, although row 44 holds only a national estimate and rows 49–52 weight several measures and regress toward the national rate.",
+  "evidence": [
+    {
+      "cell": "Burkina Faso!A44",
+      "value": "Under-5 malaria mortality rate per 100,000 people per year, GBD 2021"
+    },
+    {
+      "cell": "Burkina Faso!H49",
+      "formula": "=H29/$D$29-1"
+    },
+    {
+      "cell": "Burkina Faso!I49",
+      "formula": "=I38/$E$38-1"
+    },
+    {
+      "cell": "Burkina Faso!J49",
+      "formula": "=J34/$F$34-1"
+    },
+    {
+      "cell": "Burkina Faso!H50",
+      "formula": "=sumproduct(H49:J49,H42:J42)"
+    },
+    {
+      "cell": "Burkina Faso!H52",
+      "formula": "=$C$47*(1+H50*(1+H51))"
+    },
+    {
+      "cell": "Nigeria!M49",
+      "formula": "=M38/$F$38-1"
+    },
+    {
+      "cell": "Nigeria!M42",
+      "value": 0
+    },
+    {
+      "cell": "Nigeria!I50",
+      "formula": "=sumproduct(I49:N49,I42:N42)"
+    }
+  ],
+  "expected": "Keep the national GBD attribution. Direct readers to the weighted regional comparisons and regression in rows 49–52 in place of the claim about proportional scaling.",
+  "proposed_fix": [],
+  "explanation": "Each A44 note says “Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas).” C44 is the only numeric cell on that row in each tab. Even if the note refers ahead to regional estimates, the Cascades weights are 20% DHS probability, 70% MAP all-age mortality and 10% LBD under-five mortality. Row 52 also dampens the weighted adjustment by 20%. For Bauchi the all-age ratio in M49 has weight zero, ruling out a general proportional relationship.",
+  "impact": {
+    "size": "none",
+    "basis": "The correction is confined to notes. Recalc.py gives −27.5208% for the Cascades all-age difference I49, −24.1682% for the weighted difference H50 and 346.2355136 for H52. Simple proportional scaling of C47 by 1+I49 would give 311.098. The actual copied Z52 stays 334.9355399."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
