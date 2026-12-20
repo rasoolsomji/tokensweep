@@ -10,12 +10,12 @@ Active targets only. Units are those with formulas.
 |---|---|
 | Units audited at least once | 242 of 387 |
 | Units audited by two model families | 53 of 387 |
-| Findings | 194 |
+| Findings | 195 |
 | Confirmed twice | 63 |
 | Confirmed once | 96 |
 | Disputed | 12 |
 | Refuted | 2 |
-| Unreviewed | 21 |
+| Unreviewed | 22 |
 
 ## Models
 
@@ -25,7 +25,7 @@ Cost-effectiveness models.
 |---|---|---|---|---|---|---|
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 7 of 20 | 33 | 14 of 33 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 0 of 37 | 0 of 37 | 0 | 0 of 0 |
-| [`givewell-smc`](givewell-smc/README.md) | GiveWell, seasonal malaria chemoprevention (SMC) CEA | 1 | 12 of 12 | 5 of 12 | 18 | 12 of 18 |
+| [`givewell-smc`](givewell-smc/README.md) | GiveWell, seasonal malaria chemoprevention (SMC) CEA | 1 | 12 of 12 | 5 of 12 | 19 | 12 of 19 |
 | [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
 
 ## Supporting workbooks
