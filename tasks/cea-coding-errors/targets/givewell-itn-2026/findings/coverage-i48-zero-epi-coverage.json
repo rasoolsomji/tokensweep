@@ -1,0 +1,79 @@
+{
+  "id": "coverage-i48-zero-epi-coverage",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "coverage-r0002-r0053",
+  "category": "logic-slip",
+  "cells": [
+    "Coverage!I48:AC48",
+    "Coverage!I51:AC51",
+    "Coverage!I53:AC53"
+  ],
+  "claim": "When EPI net receipt is zero, dividing ANC coverage by EPI coverage in row 48 can break row 53 or silently replace known local ANC coverage with the DRC estimate.",
+  "evidence": [
+    {
+      "cell": "Inputs!Z108",
+      "value": 0.04
+    },
+    {
+      "cell": "Inputs!Z107",
+      "value": 0.07
+    },
+    {
+      "cell": "Coverage!Z48",
+      "formula": "=MIN(1,Z46/Z47)"
+    },
+    {
+      "cell": "Coverage!Z51",
+      "formula": "=Z49+((Z48-Z49)*$H50)"
+    },
+    {
+      "cell": "Coverage!Z53",
+      "formula": "=Z46+(Z47*(1-Z51))"
+    },
+    {
+      "cell": "Coverage!J48",
+      "formula": "=iferror(MIN(1,J46/J47),\"-\")"
+    },
+    {
+      "cell": "Coverage!J53",
+      "formula": "=iferror((J46+(J47*(1-J51)))*(1+J52),($K$46+($K$47*(1-$K$51)))*(1+J52))"
+    },
+    {
+      "cell": "Inputs!J107",
+      "value": 0.67
+    },
+    {
+      "cell": "Inputs!J110",
+      "value": 0
+    }
+  ],
+  "expected": "When the EPI rate is numeric zero there are no additional EPI recipients. Keep the local ANC rate and any row 52 adjustment. Preserve the existing fallback for missing country data.",
+  "proposed_fix": [
+    {
+      "cell": "Coverage!I48:P48",
+      "formula": "=IF(I47=0,0,IFERROR(MIN(1,I46/I47),\"-\"))"
+    },
+    {
+      "cell": "Coverage!I51:P51",
+      "formula": "=IF(I47=0,0,IFERROR(I49+((I48-I49)*$H50),\"-\"))"
+    },
+    {
+      "cell": "Coverage!Q48:AC48",
+      "formula": "=IF(Q47=0,0,MIN(1,Q46/Q47))"
+    },
+    {
+      "cell": "Coverage!Q51:AC51",
+      "formula": "=IF(Q47=0,0,Q49+((Q48-Q49)*$H50))"
+    }
+  ],
+  "explanation": "Row 53 adds EPI recipients without ANC nets to ANC recipients. The overlap conditional on EPI receipt is undefined when that channel supplies no nets, but its contribution is unambiguously zero. No delivery through EPI is a plausible revision to an entered rate, especially for Kogi at 4%. Inputs E109 mentions stockouts. In Q:AC the division error propagates directly. In I:P the text returned by IFERROR leads to an error in the local calculation, triggering the DRC fallback even when ANC is known. A zero DRC EPI input breaks that fallback too. Using zero as a computational placeholder in 48 and 51 for an empty EPI group leaves the union formula intact. The dashes indicating unavailable data still trigger the existing fallback.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc showed no changes in rows 48–53 or Main CEA 239 and 260 under current inputs. With Inputs Z108 changed from 0.04 to 0, Z53 and Main CEA Z239 and Z260 return #DIV/0! without the fix. With it they are 0.07, 18.60290423 and 3131.83456. Setting J108 to zero yields J53 of 0.6139577353 and J239 of 16.18081185 without the fix, versus 0.67 and 15.85715812 with ANC alone. Setting K108 to zero also produced #VALUE! in I, K and N:P before correction."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
