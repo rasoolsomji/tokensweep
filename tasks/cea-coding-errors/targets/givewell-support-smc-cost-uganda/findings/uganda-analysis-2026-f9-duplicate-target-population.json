@@ -1,0 +1,70 @@
+{
+  "id": "uganda-analysis-2026-f9-duplicate-target-population",
+  "snapshot": "da2c3ff89250",
+  "unit": "uganda-analysis-2026-r0001-r0033",
+  "category": "hardcoded-value",
+  "cells": [
+    "Uganda analysis (2026)!F9",
+    "Uganda analysis (2025)!F9"
+  ],
+  "claim": "The F9 target populations on both analysis tabs are separate copies of Coverage Analysis!J2, so revising J2 changes only one of the two cost estimates averaged in F29.",
+  "evidence": [
+    {
+      "cell": "Uganda analysis (2026)!F9",
+      "value": 170000
+    },
+    {
+      "cell": "Uganda analysis (2025)!F9",
+      "value": 170000
+    },
+    {
+      "cell": "Coverage Analysis!J2",
+      "value": 170000
+    },
+    {
+      "cell": "Coverage Analysis!J17",
+      "formula": "=J2*SUMPRODUCT(J11:J16,$K$11:$K$16)"
+    },
+    {
+      "cell": "Uganda analysis (2026)!F10",
+      "formula": "=F5/F$9"
+    },
+    {
+      "cell": "Uganda analysis (2026)!F18",
+      "formula": "='Coverage Analysis'!J17"
+    },
+    {
+      "cell": "Uganda analysis (2026)!F27",
+      "formula": "=(F13/F26)/F21"
+    },
+    {
+      "cell": "Uganda analysis (2026)!F28",
+      "formula": "=F8/F22"
+    },
+    {
+      "cell": "Uganda analysis (2026)!F29",
+      "formula": "=AVERAGE(F27:F28)"
+    }
+  ],
+  "expected": "Use a single target population for both methods for the same grant. Both F9 cells should read Coverage Analysis!J2 while the grant projection is shared.",
+  "proposed_fix": [
+    {
+      "cell": "Uganda analysis (2026)!F9",
+      "formula": "='Coverage Analysis'!J2"
+    },
+    {
+      "cell": "Uganda analysis (2025)!F9",
+      "formula": "='Coverage Analysis'!J2"
+    }
+  ],
+  "explanation": "The note on J2 and the 2026 G9 note quote the same grant request for 2025 and 2026, and both annual tabs name that grant on row 9. The two approaches use different survey measures of cycles received, but their target populations should agree. F27 uses the F9 denominator via costs per child in rows 10–13, while F28 uses J2 through J17, F18 and F22. The earlier workbook under givewell-smc/sources/1UmQhCtO8P links both F9s and J2 to the same Source 2023 Coverage D25. The newer projection rightly changes that historical figure to 170000. Entering it three times loses the link.",
+  "impact": {
+    "size": "latent",
+    "basis": "The copies agree today. In recalc.py with J2 set to 175000, 2026 F27 stays 2.27444537 and F28 becomes 2.174793938, giving F29 of 2.224619654. With F9 linked, F27 becomes 2.209461216 and F29 becomes 2.192127577, preserving the relative difference between methods. The corresponding 2025 F29 figures are 2.403941242 and 2.368830052. Transferring the 2026 results into givewell-smc Inputs AB16 with its 0.9 multiplier gives AB193 of 6.7354455 versus 6.809603706 and AB214 of 11987.59219 versus 11857.04446. Today's values are 6.664536426 and 12115.13731."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
