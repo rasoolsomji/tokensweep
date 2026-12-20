@@ -1,0 +1,31 @@
+{
+  "finding": "inputs-k34-missing-final-adjustment",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I independently found the mismatch between national DRC I32 in the linked workbook and K34 while reconciling all five returned adjustments. The subsequent handoff suggested the specific test of zeroing H91. I verified that this alone reproduces K34 to ten decimals. The December 2024 calculation linked at Key E78 ends one factor earlier but its actual output is −0.1535292388. The national K34 value uniquely matches the current inputs evaluated with that earlier formula. Main CEA K62 passes it straight through and K63 is a separate zero timing factor. J34 explicitly describes an override, whereas K34 has no such explanation. Other countries do retain older values, so intentional use of an intermediate version remains possible.",
+  "impact_check": "Recalc of the supporting workbook yielded −0.1765092543 for DRC H92 and the I32 summary, both changing to −0.2076579462 with H91 set to zero. Substituting the final value in model Inputs K34 alone raised Main CEA K239 from 16.31792191 to 16.93509732 (+3.78%) and lowered K260 from 3881.70467 to 3740.241493 (−3.64%).",
+  "evidence": [
+    {
+      "cell": "Inputs!K34",
+      "value": -0.207657946205704
+    },
+    {
+      "source": "1fou-tXq06",
+      "cell": "DRC!H92",
+      "formula": "=H89*(1+H90)*(1+H91)"
+    },
+    {
+      "source": "1mLHEYGMzt",
+      "cell": "DRC!H91",
+      "formula": "=H89*(1+H90)"
+    },
+    {
+      "cell": "Main CEA!K62",
+      "formula": "=Inputs!K34"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
