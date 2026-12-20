@@ -1,0 +1,30 @@
+{
+  "finding": "aggregated-estimates-b25-copied-metric-labels",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing unit aggregated-estimates-r0032-r0049 (noticing B43 and B50, and verifying B25 in the people-per-net section). The three 18-row blocks in Aggregated estimates compute distinct metrics: net use rate (rows 2-18), people per used net (rows 20-36), and the relative adjustment for higher ITN use among children under 5 (rows 38-54). When blocks 2 and 3 were copied from earlier blocks, B25 and B43 retained Block 1's row 7 label (\"Weighted overall net use rate estimate\") even though D25 computes weighted overall people per net (1.849800568) and D43 computes the weighted overall under-5 ITN usage adjustment (0.1238130829, or 12.4%). Likewise, B50 retained Block 2's row 32 subheading (\"Final people per net estimates\") above rows 51-54, which compute the final under-5 ITN usage adjustment.",
+  "impact_check": "Verified that B25, B43, and B50 are pure text labels referenced by no formulas; changing them has zero numerical impact (impact size: none) on D18:L18, D36:L36, D54:L54, or givewell-itn-2026.",
+  "evidence": [
+    {
+      "cell": "Aggregated estimates!B38",
+      "value": "Adjustment for higher ITN use among children under 5 derived from..."
+    },
+    {
+      "cell": "Aggregated estimates!B43",
+      "value": "Weighted overall net use rate estimate"
+    },
+    {
+      "cell": "Aggregated estimates!D43",
+      "formula": "=SUMPRODUCT(D39:D42,C39:C42)",
+      "value": 0.1238130829
+    },
+    {
+      "cell": "Aggregated estimates!B50",
+      "value": "Final people per net estimates"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
