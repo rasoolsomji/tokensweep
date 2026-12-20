@@ -9,7 +9,7 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 242 of 387 |
-| Units audited by two model families | 70 of 387 |
+| Units audited by two model families | 71 of 387 |
 | Findings | 203 |
 | Confirmed twice | 63 |
 | Confirmed once | 96 |
@@ -49,7 +49,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-new-incentives-post-program`](givewell-support-new-incentives-post-program/README.md) | GiveWell's analysis of post-program effects for New Incentives [October 2024] | `givewell-new-incentives` | 1 | 0 of 6 | 0 of 6 | 0 | 0 of 0 |
 | [`givewell-support-new-incentives-self-report-bias`](givewell-support-new-incentives-self-report-bias/README.md) | GiveWell, Analysis of self-report bias in vaccine coverage sources for New Incentives, 2024 (public) | `givewell-new-incentives` | 1 | 0 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`givewell-support-nigeria-other-net-coverage`](givewell-support-nigeria-other-net-coverage/README.md) | GW's analysis of non-campaign, non-routine ITN coverage in Nigerian states | `givewell-itn-2026` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
-| [`givewell-support-nigeria-states-mortality-2026`](givewell-support-nigeria-states-mortality-2026/README.md) | [Nigeria orphan states] GW's subnational counterfactual mortality calculations [public] | `givewell-itn-2026` | 1 | 5 of 5 | 1 of 5 | 0 | 0 of 0 |
+| [`givewell-support-nigeria-states-mortality-2026`](givewell-support-nigeria-states-mortality-2026/README.md) | [Nigeria orphan states] GW's subnational counterfactual mortality calculations [public] | `givewell-itn-2026` | 1 | 5 of 5 | 2 of 5 | 0 | 0 of 0 |
 | [`givewell-support-smc-cost-2023`](givewell-support-smc-cost-2023/README.md) | GiveWell's analysis of Malaria Consortium's 2023 cost per SMC cycle administered (public) | `givewell-smc` | 1 | 7 of 7 | 4 of 7 | 3 | 0 of 3 |
 | [`givewell-support-smc-cost-chad-2025`](givewell-support-smc-cost-chad-2025/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Chad in 2025-2026, 2024 (public) | `givewell-smc` | 1 | 8 of 8 | 3 of 8 | 2 | 0 of 2 |
 | [`givewell-support-smc-cost-chad-2026`](givewell-support-smc-cost-chad-2026/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Chad in 2026-2027 (public) | `givewell-smc` | 1 | 8 of 8 | 2 of 8 | 5 | 3 of 5 |
