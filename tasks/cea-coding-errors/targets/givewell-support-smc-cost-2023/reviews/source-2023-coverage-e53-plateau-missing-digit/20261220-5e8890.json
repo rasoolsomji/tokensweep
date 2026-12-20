@@ -1,0 +1,41 @@
+{
+  "finding": "source-2023-coverage-e53-plateau-missing-digit",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently verified Table 18 ('Source 2023 Coverage' rows 28-60) across all nine Nigerian states and the national Total block, and ran whence.py and trace.py. In Plateau (rows 52-54), Cycle 1 combined 3-59m doses (E54 = '102636\\n 2' = 1,026,362) minus 3-<12m doses (E52 = 198,667) equals 827,695, whereas E53 holds 82,769 (missing the final digit '5'). Every other state in Cycle 1 and all four remaining cycles in Plateau (G53=829,794, I53=830,758, K53=833,129, M53=833,555) reconcile across age groups, and Plateau's 3-59m five-cycle mean O54 (1,028,162) already uses 1,026,362 in Cycle 1 ((1026362+1026343+1027631+1029872+1030604)/5 = 1,028,162.4). Furthermore, in the Nigeria Total block (rows 58-60), Cycle 1 12-59m doses E59 (8,566,202) sums the nine state 12-59m entries using 82,769, whereas Cycle 1 combined 3-59m doses E60 (11,546,748) equals E58 (2,235,620) + 9,311,128 (= 8,566,202 + 744,926), proving that the table's combined totals were computed from 827,695 before the trailing '5' was dropped from E53 and propagated into F53 (0.102 vs 1.021), O53 (682,001 vs 830,986.2), P53 (0.841 vs 1.025), E59 (8,566,202 vs 9,311,128), F59 (0.919 vs 0.999), O59 (9,249,081 vs 9,398,066), and P59 (0.992 vs 1.008). Per TASK.md's supporting-workbook rules, an arithmetic/transcription slip inside a pasted report table demonstrated from the workbook alone is reportable with impact size 'latent' when no model cell reads the affected numbers.",
+  "impact_check": "Confirmed with trace.py and recalc.py that E53:F53, O53:P53, E59:F59, and O59:P59 have 0 formula readers in givewell-support-smc-cost-2023; updating those eight pasted cells changes E53 (82769 -> 827695), F53 (0.102 -> 1.021), O53 (682001 -> 830986), P53 (0.841 -> 1.025), E59 ('856620\\n 2' -> 9311128), F59 (0.919 -> 0.999), O59 ('924908\\n 1' -> 9398066), and P59 (0.992 -> 1.008) while leaving Summary!I17:I20 (1.246180439, 0.1054647484, 0.8945352516, 0), Summary!E9:E12 (1.090601738, 0.1039113288, 0.8813593776, 0.01472929354), and givewell-smc unchanged.",
+  "evidence": [
+    {
+      "cell": "Source 2023 Coverage!E52",
+      "value": 198667
+    },
+    {
+      "cell": "Source 2023 Coverage!E53",
+      "value": 82769
+    },
+    {
+      "cell": "Source 2023 Coverage!F53",
+      "value": 0.102
+    },
+    {
+      "cell": "Source 2023 Coverage!O53",
+      "value": 682001
+    },
+    {
+      "cell": "Source 2023 Coverage!E54",
+      "value": "102636\n 2"
+    },
+    {
+      "cell": "Source 2023 Coverage!E59",
+      "value": "856620\n 2"
+    },
+    {
+      "cell": "Source 2023 Coverage!E60",
+      "value": "115467\n 48"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

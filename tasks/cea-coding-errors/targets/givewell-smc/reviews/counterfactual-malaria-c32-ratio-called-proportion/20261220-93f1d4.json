@@ -1,0 +1,35 @@
+{
+  "finding": "counterfactual-malaria-c32-ratio-called-proportion",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently checked 'Counterfactual malaria' rows 18-35, 'Inputs' rows 35-36, and 'Main CEA' rows 69-70 in givewell-smc. Both section headings—'Counterfactual malaria'!C32 and 'Inputs'!C35—read 'Proportion of malaria mortalities that are among the SMC-eligible population', yet neither section computes that share (which would be 3-59-month deaths divided by all-age deaths, col18/col33, e.g. 3245.454545 / 9444 = 34.37% in Mozambique). Instead, 'Inputs' row 36 supplies total all-age malaria deaths per year, 'Counterfactual malaria' row 34 subtracts under-5 deaths (=col33-col8) to obtain age-5-and-older deaths, and row 35 ('Malaria mortalities among people age 5 and older per malaria mortality among 3-59-month-olds', unit '#', =col34/col18) computes the ratio of age-5+ deaths to 3-59m deaths (ranging from 0.3266 in Bauchi to 2.2864 in Oyo, and 1.761848739 in Mozambique), which Main CEA!I69:AB69 pulls and Main CEA!I70:AB70 (=I57*I69) multiplies by 3-59-month seasonal deaths to obtain age-5+ seasonal deaths. The formulas and row 35 label are right; the two section headings misdescribe the quantity as an eligible-population proportion.",
+  "impact_check": "Verified via trace.py and recalc.py that neither 'Counterfactual malaria'!C32 nor 'Inputs'!C35 has any formula readers; updating both text headings has zero numerical impact (impact size: none), leaving Main CEA!I193:AB193 and I214:AB214 unchanged (e.g., Mozambique Main CEA!P193 = 8.470949855 and P214 = 7591.246705).",
+  "evidence": [
+    {
+      "cell": "Counterfactual malaria!C32",
+      "value": "Proportion of malaria mortalities that are among the SMC-eligible population"
+    },
+    {
+      "cell": "Inputs!C35",
+      "value": "Proportion of malaria mortalities that are among the SMC-eligible population"
+    },
+    {
+      "cell": "Counterfactual malaria!P34",
+      "formula": "=P33-P8",
+      "value": 5718
+    },
+    {
+      "cell": "Counterfactual malaria!P35",
+      "formula": "=P34/P18",
+      "value": 1.761848739
+    },
+    {
+      "cell": "Main CEA!P70",
+      "formula": "=P57*P69"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
