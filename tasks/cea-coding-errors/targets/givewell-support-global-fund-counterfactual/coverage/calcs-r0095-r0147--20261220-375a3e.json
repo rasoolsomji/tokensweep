@@ -1,0 +1,44 @@
+{
+  "unit": "calcs-r0095-r0147",
+  "snapshot": "b74f1f71aea9",
+  "completed": true,
+  "checked": "Checked all 249 formulas in rows 95–147. Rebuilt both SUMIFS blocks from country and disease keys for the entire 129-country table, checked source bounds and uniqueness, recomputed row 134 and verified each of the 387 rate and disbursement pairs in row 137. Traced the three benchmarks to DRC, Burkina Faso and India, the ratios to NetsIRS, SMC and TB and the results to Overall. Recalculated the effects of fixing Afghanistan and of handling missing countries separately. Independently rediscovered and reviewed the Afghanistan finding.",
+  "not_checked": "Could not verify the origin of the two 43% constants or recompute the typed overall 4.6 from any available program allocation weights. Did not infer GBD rates for the two unrepresented locations.",
+  "findings": [
+    "calcs-e69-missing-rates-as-zero",
+    "calcs-i147-public-disbursement-weights"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Calcs!E140:E142",
+      "suspicion": "The linked labels differ from the program names.",
+      "why_dismissed": "E34 and E22 are the correct malaria rates for DRC and Burkina Faso. G60 is the TB rate for India. Each is used as the denominator in the appropriate program adjustment."
+    },
+    {
+      "cells": "Calcs!E145:E146",
+      "suspicion": "Both adjustments use 0.43 twice, and their notes cite non-public data.",
+      "why_dismissed": "Each blends a burden ratio with unity using complementary weights. The source of that blend cannot be determined from the country spending table."
+    },
+    {
+      "cells": "Calcs!F137",
+      "suspicion": "The weighted HIV rate has no downstream use.",
+      "why_dismissed": "The HIV sketch uses treatment cost and life expectancy per patient and has no geographic burden adjustment to populate."
+    },
+    {
+      "cells": "Calcs!B134:G134",
+      "suspicion": "The Total label covers sums and means.",
+      "why_dismissed": "Dollars are additive and country death rates are not. The separate spending-weighted estimates in row 137 feed the adjustments."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Overall!C13",
+      "note": "The typed 4.6 breaks automatic propagation from C3:C11. It may represent a separate weighting that the public workbook does not include. No alternate value was established."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
