@@ -1,0 +1,81 @@
+{
+  "id": "netsirs-b25-fixed-cash-benchmark",
+  "snapshot": "b74f1f71aea9",
+  "unit": "overall-r0002-r0015",
+  "category": "hardcoded-value",
+  "cells": [
+    "NetsIRS!B25",
+    "SMC!B19",
+    "CM!B18",
+    "HIV!B16",
+    "TB!B13"
+  ],
+  "claim": "Five program formulas divide by a fixed 0.003355, so changing the GiveDirectly benchmark in Overall!C14 leaves all seven calculated x-cash estimates on the old scale.",
+  "evidence": [
+    {
+      "cell": "Overall!C14",
+      "value": 0.003355
+    },
+    {
+      "cell": "Overall!C15",
+      "formula": "=C14*C13"
+    },
+    {
+      "cell": "NetsIRS!B25",
+      "formula": "=B24/0.003355"
+    },
+    {
+      "cell": "SMC!B19",
+      "formula": "=B18/0.003355"
+    },
+    {
+      "cell": "CM!B18",
+      "formula": "=B17/0.003355"
+    },
+    {
+      "cell": "HIV!B16",
+      "formula": "=B15/0.003355"
+    },
+    {
+      "cell": "TB!B13",
+      "formula": "=B12/0.003355"
+    },
+    {
+      "cell": "Overall!C3",
+      "formula": "=NetsIRS!B29"
+    }
+  ],
+  "expected": "Convert each program's value per dollar to multiples of cash using the same GiveDirectly value per dollar that Overall uses for the reverse conversion.",
+  "proposed_fix": [
+    {
+      "cell": "NetsIRS!B25",
+      "formula": "=B24/Overall!$C$14"
+    },
+    {
+      "cell": "SMC!B19",
+      "formula": "=B18/Overall!$C$14"
+    },
+    {
+      "cell": "CM!B18",
+      "formula": "=B17/Overall!$C$14"
+    },
+    {
+      "cell": "HIV!B16",
+      "formula": "=B15/Overall!$C$14"
+    },
+    {
+      "cell": "TB!B13",
+      "formula": "=B12/Overall!$C$14"
+    }
+  ],
+  "explanation": "Overall C2 and B13 both specify multiples of cash. C14 names the GiveDirectly conversion factor and C15 multiplies by it. Tracing the calculated multiples in C3:C11 back through their adjustments leads to five divisions by the identical six-decimal factor. Both GiveDirectly outputs found by whence.py (2023 B87 and 2020 B92) round to this value. There is no separate benchmark identified for these programs. A revision to C14 alone would make a given multiple of cash represent different amounts in the two directions. This does not assume any particular weighting of the programs into C13.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc.py with the five references changes no current numbers. Overall C15 remains 0.015433, the value copied to SMC Inputs H125 and ITN Inputs H236. Setting C14 to 0.0035 leaves C3 at 9.734713143 and C8 at 13.56593059 without the fix. With it they become 9.331417884 and 13.00391347, with all seven calculated multiples falling 4.14%. C15 is 0.0161 in both scenarios because C13 is a separate typed estimate. There is no difference to transfer to either model."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
