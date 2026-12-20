@@ -1,0 +1,62 @@
+{
+  "id": "counterfactual-malaria-c32-ratio-called-proportion",
+  "snapshot": "3157f3345b78",
+  "unit": "counterfactual-malaria-r0001-r0044",
+  "category": "label-mismatch",
+  "cells": [
+    "Counterfactual malaria!C32",
+    "Inputs!C35"
+  ],
+  "claim": "The two section headings describe the proportion of malaria deaths in SMC-eligible children, but the calculation is the ratio of deaths at age 5 and older to deaths at ages 3–59 months.",
+  "evidence": [
+    {
+      "cell": "Counterfactual malaria!C32",
+      "value": "Proportion of malaria mortalities that are among the SMC-eligible population"
+    },
+    {
+      "cell": "Inputs!C35",
+      "value": "Proportion of malaria mortalities that are among the SMC-eligible population"
+    },
+    {
+      "cell": "Counterfactual malaria!P33",
+      "formula": "=Inputs!P36"
+    },
+    {
+      "cell": "Counterfactual malaria!P34",
+      "formula": "=P33-P8"
+    },
+    {
+      "cell": "Counterfactual malaria!P35",
+      "formula": "=P34/P18"
+    },
+    {
+      "cell": "Counterfactual malaria!P18",
+      "value": 3245.454545
+    },
+    {
+      "cell": "Main CEA!I70",
+      "formula": "=I57*I69"
+    }
+  ],
+  "expected": "Describe the ratio of deaths at age 5 and older to deaths among eligible children in both headings. Keep the ratio and its downstream use.",
+  "proposed_fix": [
+    {
+      "cell": "Counterfactual malaria!C32",
+      "value": "Malaria deaths among people age 5 and older per malaria death among 3–59-month-olds"
+    },
+    {
+      "cell": "Inputs!C35",
+      "value": "Malaria deaths among people age 5 and older per malaria death among 3–59-month-olds"
+    }
+  ],
+  "explanation": "The section takes the all-age count from Inputs row 36, subtracts under-five deaths and divides by deaths at 3–59 months. For Mozambique, 5718 divided by 3245.45 gives 1.762 older deaths per eligible death. The share promised by the headings would instead be 3245.45 divided by 9444, about 34.4%. Row 19 elsewhere uses only under-fives as its denominator and cannot supply the promised all-age share either. The detailed label E35 and the multiplication in Main CEA row 70 both establish that the ratio is intended.",
+  "impact": {
+    "size": "none",
+    "basis": "Neither heading has any readers. In a text-only recalc with corrected headings, P35 stayed 1.761848739 and both outputs were unchanged across all locations, including Main CEA!P193 at 8.470949855 and P214 at 7591.246705."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
