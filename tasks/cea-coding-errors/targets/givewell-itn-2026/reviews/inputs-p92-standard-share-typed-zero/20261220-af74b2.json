@@ -1,0 +1,30 @@
+{
+  "finding": "inputs-p92-standard-share-typed-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently noticed the break in the residual formula while tracing the weights in rows 61–64. Whence cannot attribute the typed zeros. C88 describes estimates of net mix, with no location-specific exception to the four shares covering all nets. The 2024 Inputs row 127 computes the residual throughout, even for pure PBO mixes. In the current workbook L, M and N also have 100% PBO and retain the formula. A fixed zero in P leaves an unallocated share when P89 falls, and the sumproducts do not normalize it.",
+  "impact_check": "I found no change in either headline row from restoring the residual in J and P:AC today. Recalc.py with P89=0.7 gives P92=0, P239=8.459326721 and P260=9378.930607. With the formula I got 0.3, 7.875478727 and 10074.23689 respectively. Separately a 90% chlorfenapyr scenario in J gives J239=15.54739729 as written versus 14.18697373 corrected.",
+  "evidence": [
+    {
+      "cell": "Inputs!P92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!L92",
+      "formula": "=1-SUM(L89:L91)"
+    },
+    {
+      "cell": "Inputs!L89",
+      "value": 1
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Inputs!I127",
+      "formula": "=1-SUM(I124:I126)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

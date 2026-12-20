@@ -1,0 +1,40 @@
+{
+  "id": "inputs-e75-low-resistance-boundary",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "insecticide-resistance-r0002-r0069",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!E75"
+  ],
+  "claim": "The note on E75 says low resistance requires mosquito mortality above 70%, but I75:AC75 assign the low-resistance coefficient at exactly 70% too.",
+  "evidence": [
+    {
+      "cell": "Inputs!E75",
+      "value": "Percentage point decline in insecticide efficacy per percentage point decline in mosquito mortality measured in pyrethroid bioassays"
+    },
+    {
+      "cell": "Inputs!L75",
+      "formula": "=if(L74<0.2,0.75,if(L74<0.45,0.6,if(L74<0.7,0.45,0.3)))/100"
+    },
+    {
+      "cell": "Insecticide resistance!L10",
+      "formula": "=Inputs!L75"
+    },
+    {
+      "cell": "Insecticide resistance!L11",
+      "formula": "=(L9*L10)*100"
+    }
+  ],
+  "expected": "Describe the implemented low-resistance band as 70% or higher and the moderate band as 45% up to but excluding 70%.",
+  "proposed_fix": [],
+  "explanation": "The note specifies >70% for the 0.30 coefficient and 45–70% for 0.45. At exactly 0.70 all three less-than tests fail, so the row returns 0.003. Row 11 then models a 9% efficacy loss instead of the 13.5% implied by the note. This is an explicit exclusion at the upper boundary, unlike the shared 45% endpoint in the two middle descriptions. All columns use the same strict comparisons at every cutoff, so I would clarify the note. The workbook cannot independently establish which coefficient the authors prefer at equality.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing the note leaves all figures unchanged. Recalc.py also showed no change today in either headline row when I tested <=0.7 instead. To isolate the distinction I set Ituri Inputs L74 to 0.70. The implemented rule gave L75=0.003, Main CEA L239=19.94543738 and L260=2914.54254. Using the note's rule gave 0.0045, 19.13423119 and 3038.106164 respectively."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
