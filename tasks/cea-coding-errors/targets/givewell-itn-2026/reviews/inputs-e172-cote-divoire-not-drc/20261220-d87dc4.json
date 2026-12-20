@@ -1,0 +1,30 @@
+{
+  "finding": "inputs-e172-cote-divoire-not-drc",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found the DRC-only description while checking the README matches for −9% against the underlying provincial data. Ituri J12 and Haut-Katanga J6 in the comparison sheet are province-level prevalence differences, both rounding to −9%. Neither measures incidence for Côte d’Ivoire. The DRC incidence estimate actually comes from Summary C23 at −25%. Model J172 nonetheless multiplies both Ivorian age-specific incidence rates through J121. The separate J135 figure rounds to the same −9% but is a mortality estimate, so I would avoid asserting its provenance. Removing the country restriction from the labels is warranted regardless.",
+  "impact_check": "Recalc with both descriptions changed retained Main CEA J239 at 15.40929352 and J260 at 4689.115442. Separately zeroing J172 as a diagnostic changed them to 15.99168992 and 4688.351584. That confirms the value is in use and is not a proposed change.",
+  "evidence": [
+    {
+      "cell": "Inputs!J172",
+      "value": -0.09
+    },
+    {
+      "cell": "Main CEA!J121",
+      "formula": "=Inputs!J172"
+    },
+    {
+      "cell": "Main CEA!J122",
+      "formula": "=(J118/100000)/(1-J$120)*(1+J$121)"
+    },
+    {
+      "source": "1DOl-EL288",
+      "cell": "Summary!C23",
+      "value": -0.25
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
