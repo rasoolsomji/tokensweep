@@ -1,0 +1,49 @@
+{
+  "id": "source-summary-2025-26-d57-fixed-third-party-total",
+  "snapshot": "b37350765fc4",
+  "unit": "source-summary-2025-26-r0049-r0062",
+  "category": "hardcoded-value",
+  "cells": [
+    "Source Summary 2025-26!D57"
+  ],
+  "claim": "The two-year total for third-party funding is fixed at zero in D57, so adding a contribution in either year changes the annual cost but never reaches the combined cost.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-26!D55",
+      "value": "TOTAL"
+    },
+    {
+      "cell": "Source Summary 2025-26!D57",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-26!D51",
+      "formula": "=SUM(B51:C51)"
+    },
+    {
+      "cell": "Source Summary 2025-26!D61",
+      "formula": "=(D56+D57)/(1-D60)-(D56+D57)"
+    },
+    {
+      "cell": "Chad analysis!H6",
+      "formula": "='Source Summary 2025-26'!D57"
+    }
+  ],
+  "expected": "Add the 2025 and 2026 contributions to get the total.",
+  "proposed_fix": [
+    {
+      "cell": "Source Summary 2025-26!D57",
+      "formula": "=SUM(B57:C57)"
+    }
+  ],
+  "explanation": "The two annual amounts are zero today, and whence has no separate source for the total. D55 and Chad analysis H4 both mark the third column as a total. All other dollar lines in this block derive from the underlying costs. E61 specifically includes third-party funding in the recurrent base, so a frozen D57 also omits the corresponding government contribution. The later Chad template repeats this zero, but neither workbook documents an override or an alternative definition of the total.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with the sum alone leaves Chad analysis!H8 at 3721512.096 and H24 at 2.197747114. A test $50000 in B57 alone takes F8 to 1917330.898 but leaves H8 and H24 frozen. With that test input and the sum, H8 becomes 3778196.63 and H24 rises to 2.231222289. The copied 2026 shares G25 and G27 remain 0.9022490264 and 0.09775097361 in both runs. The two-year total has no model transfer."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
