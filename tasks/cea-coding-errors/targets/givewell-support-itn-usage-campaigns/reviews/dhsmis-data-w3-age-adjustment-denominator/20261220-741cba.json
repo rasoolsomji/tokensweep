@@ -1,0 +1,29 @@
+{
+  "finding": "dhsmis-data-w3-age-adjustment-denominator",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently noticed the use of H instead of G as the denominator while checking the source for the summary's Rwanda row. The 2019–20 survey gives 47.7% overall and 55.6% for under-fives. The existing adjustment of 7.9/55.6 raises 47.7% to only 54.48% using the forward multiplier in ITN Main CEA row 44. Dividing by 47.7 reproduces 55.6%. I verified the same pattern throughout both sets of five age columns and the 20 matching model inputs. The formula could express a relative shortfall, but that would require a different calculation in the receiving model.",
+  "impact_check": "With just the two under-five survey columns corrected, recalc.py moves W90 from 0.1420863309 to 0.1656184486 and Aggregated estimates D54 from 0.1238130829 to 0.1532980079. Correcting all groups yields the same D54. Transferring the latter to ITN 2026 Inputs I26 and K26:AC26 (leaving J alone) changes L239 from 17.46647272 to 17.92094716 and L260 from 3328.194917 to 3243.792038. With the input rounded to 0.15330 these are 17.92097787 and 3243.786481.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!G90",
+      "value": 47.7
+    },
+    {
+      "cell": "DHSMIS data!H90",
+      "value": 55.6
+    },
+    {
+      "cell": "DHSMIS data!W90",
+      "formula": "=IFERROR((H90-$G90)/H90,\"-\")"
+    },
+    {
+      "cell": "MICS data!Q3",
+      "formula": "=(H3-$G3)/H3"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
