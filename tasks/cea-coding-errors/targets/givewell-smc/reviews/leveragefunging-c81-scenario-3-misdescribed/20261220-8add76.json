@@ -1,0 +1,26 @@
+{
+  "finding": "leveragefunging-c81-scenario-3-misdescribed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently noticed the contradiction between C81, the E116 input note and row 83. Main CEA assigns domestic spending to downstream costs, while the numerator of row 38 is other philanthropic funding. For Togo the fraction remaining is 0.467 and 53.3% of government spending leaves the program. Even if the government's total budget stays constant, the note explicitly claims unchanged funding of this program. The cited ITN sheet in 1VEtie59Tg has identical row 83 mechanics and describes other upstream costs staying fixed in C81 and government leverage in its E197 note. This supports changing the description.",
+  "impact_check": "Relabeling C81 in recalc left all columns of Main CEA rows 193 and 214 unchanged, including AA193 at 8.013238575 and AA214 at 8289.961259. Testing a 0.2 probability at Inputs!AA116 gives AA89 of -6.355823916e-7 and AA193 of 8.02983857. Holding government program funding fixed instead by also zeroing AA83 gives 8.048785727.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!I83",
+      "formula": "=I21*(1-I38)"
+    },
+    {
+      "cell": "Main CEA!I25",
+      "formula": "=I21"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "LeverageFunging!C81",
+      "value": "Scenario 3: Other upstream costs would stay the same and the program would be smaller"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
