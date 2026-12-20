@@ -1,0 +1,61 @@
+{
+  "id": "source-summary-2025-27-d60-fixed-funding-total",
+  "snapshot": "fd5156533379",
+  "unit": "source-summary-2025-27-r0001-r0048",
+  "category": "hardcoded-value",
+  "cells": [
+    "Source Summary 2025-27!D60"
+  ],
+  "claim": "D60 fixes total third-party funding at zero, so the two-year estimates in both analyses ignore a contribution entered in B60 or C60.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-27!D58",
+      "value": "TOTAL"
+    },
+    {
+      "cell": "Source Summary 2025-27!B60",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-27!C60",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-27!D60",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-27!D64",
+      "formula": "=(D59+D60)/(1-D63)-(D59+D60)"
+    },
+    {
+      "cell": "Mozambique analysis (including !G6",
+      "formula": "='Source Summary 2025-27'!C60"
+    },
+    {
+      "cell": "Mozambique analysis (including !H6",
+      "formula": "='Source Summary 2025-27'!D60"
+    },
+    {
+      "cell": "Mozambique analysis (without ca!H6",
+      "formula": "='Source Summary 2025-27'!D60"
+    }
+  ],
+  "expected": "Calculate the total from the two seasonal amounts while retaining the current forecast of zero funding.",
+  "proposed_fix": [
+    {
+      "cell": "Source Summary 2025-27!D60",
+      "formula": "=SUM(B60:C60)"
+    }
+  ],
+  "explanation": "I traced the summary into both analyses. E60 explains why the annual estimates are currently zero. D60 sits under TOTAL and represents the same funding over both seasons. It is used independently in the combined spending and government contribution, even though the annual columns use B60 and C60. The zero forecast is consistent today. If a donor commits funds in either season, D60 and hence both combined estimates will miss the change.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with SUM(B60:C60) leaves the included-cost analysis H24 at 2.400734111. With hypothetical C60 of 100000, annual G8 rises from 9802911.339 to 9916280.406 but H8 stays 19394377.06 and H24 stays 2.400734111 without the fix. With it D64 reaches 1950838.992, H8 reaches 19507746.13 and H24 reaches 2.414767507. The other analysis H24 goes from 2.303686624 to 2.317720021. Reapplying the current SMC Inputs P16 formula gives Main CEA P193 of 8.470949855 and P214 of 7591.246705. Using =2.414768*0.9 instead gives 8.430405417 and 7627.755368."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
