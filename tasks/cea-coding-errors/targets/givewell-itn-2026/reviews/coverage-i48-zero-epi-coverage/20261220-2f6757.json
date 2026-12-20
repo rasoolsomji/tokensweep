@@ -1,0 +1,33 @@
+{
+  "finding": "coverage-i48-zero-epi-coverage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently inspected Coverage rows 45-55 and Inputs rows 106-112 (including all cell notes) in givewell-itn-2026. Row 53 computes P(ANC or EPI) = P(ANC) + P(EPI)*(1 - P(ANC | EPI)), where row 51 interpolates P(ANC | EPI) between independence (row 49 = P(ANC)) and maximum overlap (row 48 = MIN(1, P(ANC)/P(EPI))). When EPI ITN coverage (row 47, from Inputs row 108) is 0—a plausible input given low values like Kogi's 4% in Z108 and stockout discussion in note E109—the EPI term contributes 0 additional recipients so P(ANC or EPI) should simply equal P(ANC) (times 1+row 52 in I:P). Instead, dividing by 0 in row 48 causes three bugs: (1) in Q:AC (no IFERROR), #DIV/0! propagates through rows 48, 51, 53 to Main CEA rows 239 and 260; (2) in I:P, IFERROR turns row 48 and row 51 into \"-\", causing 1-col51 in row 53 to raise #VALUE! and silently trigger the DRC ($K) fallback even when local ANC coverage is known (e.g. Cote d'Ivoire J46=0.67 drops to DRC's 0.6139577353); and (3) if DRC's K108 is 0, #VALUE! breaks I53, K53, and N53:P53. Also verified that the proposed fix (=IF(I47=0,0,...)) preserves the \"-\" fallback when local inputs hold \"-\" because \"-\"=0 evaluates to FALSE.",
+  "impact_check": "Confirmed latent impact with recalc.py on givewell-itn-2026. Applying the proposed fix across Coverage!I48:AC48 and I51:AC51 changes no values in Main CEA!I239:AC239 or I260:AC260 under current inputs (+0%). Setting Inputs!Z108=0 without the fix turns Coverage!Z48, Z51, Z53, Main CEA!Z239, and Z260 into #DIV/0!; with the fix, Z53=0.07, Main CEA!Z239=18.60290423, and Z260=3131.83456. Setting Inputs!J108=0 without the fix silently replaces Cote d'Ivoire's 0.67 ANC rate with DRC's 0.6139577353 in J53 (giving Main CEA!J239=16.18081185, J260=4465.533428), whereas with the fix J53=0.67, Main CEA!J239=15.85715812, and J260=4556.677536. Setting Inputs!K108=0 without the fix produces #VALUE! in Coverage and Main CEA row 239 for columns I, K, N, O, and P.",
+  "evidence": [
+    {
+      "cell": "Coverage!J48",
+      "formula": "=iferror(MIN(1,J46/J47),\"-\")"
+    },
+    {
+      "cell": "Coverage!J51",
+      "formula": "=iferror(J49+((J48-J49)*$H50),\"-\")"
+    },
+    {
+      "cell": "Coverage!J53",
+      "formula": "=iferror((J46+(J47*(1-J51)))*(1+J52),($K$46+($K$47*(1-$K$51)))*(1+J52))"
+    },
+    {
+      "cell": "Coverage!Z48",
+      "formula": "=MIN(1,Z46/Z47)"
+    },
+    {
+      "cell": "Coverage!Z53",
+      "formula": "=Z46+(Z47*(1-Z51))"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

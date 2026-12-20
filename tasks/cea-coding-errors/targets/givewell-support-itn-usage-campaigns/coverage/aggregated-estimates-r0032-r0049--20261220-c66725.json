@@ -1,0 +1,26 @@
+{
+  "unit": "aggregated-estimates-r0032-r0049",
+  "snapshot": "2be02545a04c",
+  "completed": true,
+  "checked": "Traced every formula and entered value in Aggregated estimates rows 32-49 reference by reference, cross-checking against rows 2-31 and 50-54, AMF PDMs rows 1-32, and GW summary of DHSMISMICS data rows 1-77. Checked row 33 country-adjustment weight (C33=0.5), row 34 country-specific people-per-net adjustments (E34:L34 = IFERROR(col31*$C33,\"-\")), row 35 self-report bias adjustment (C35 = 'AMF PDMs'!C13 = -0.06), and row 36 final people-per-net estimates (D36 = D25*(1+C35), E36:L36 = IFERROR($D36*(1+E34),\"-\")), verifying exact matches to copied values in givewell-itn-2026 Inputs!I25, K25, M25, N25, O25, Q25:AC25, and P25. Checked the under-5 ITN usage adjustment block (rows 38-49): verified weights in C39:C42 and C45:C48 (0.15, 0.35, 0.5, 0) against the C38 cell note, checked D39:D42 and FILTER lookups E39:L42 into GW summary of DHSMISMICS data (rows 8-77 for DHS/MIS Average and Latest survey; rows 6-19 for MICS) and AMF PDMs row 18, verified overall weighted sum in C43:D43 (0.1238130829, copied to givewell-itn-2026 Inputs row 26), verified relative country adjustments in E45:L48, and checked weighted country-specific adjustment formulas in E49:L49. Independently identified both the missing-MICS denominator weight bug in K49:L49 (and parallel K13:L13, K31:L31) and the copied section/row label in B43 (and B25, B50); both were already filed, so wrote independent-find reviews on aggregated-estimates-k13-weights-missing-mics and aggregated-estimates-b25-copied-metric-labels.",
+  "not_checked": "",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Aggregated estimates!C45:C48",
+      "suspicion": "Source weights in C45:C48 (0.15, 0.35, 0.5, 0) are re-entered as literals rather than referencing C39:C42 (just as C9:C12 and C27:C30 repeat C3:C6 and C21:C24).",
+      "why_dismissed": "All three blocks use separate typed weight columns for the overall estimate and the country-specific adjustment table, and the values agree with C39:C42 and the C38 note."
+    },
+    {
+      "cells": "Aggregated estimates!C35",
+      "suspicion": "Mechanical lead flagged C35 ('Self-report bias adjustment') reading 'AMF PDMs'!C13 ('Adjustment for social desirability bias (rounded to nearest %)'), whereas Block 1 C17 is a typed -0.05.",
+      "why_dismissed": "'AMF PDMs'!C13 (=ROUND(C28,2) = -0.06) is specifically the social-desirability/self-report bias adjustment calculated in the People per net sense-check table on AMF PDMs, matching Block 2's people-per-net metric."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Earlier in this session, two parallel subagent helpers had their sandboxed run_command refused OS access to the parent agent's working directory before creating any files; per AGENTS.md Rule 7 and the cautious-choice rule, those two cycles were left untouched and unsubmitted rather than retried, and execution continued sequentially in the main session.",
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

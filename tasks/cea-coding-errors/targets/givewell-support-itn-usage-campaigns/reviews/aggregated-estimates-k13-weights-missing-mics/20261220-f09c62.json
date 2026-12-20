@@ -1,0 +1,37 @@
+{
+  "finding": "aggregated-estimates-k13-weights-missing-mics",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing unit aggregated-estimates-r0032-r0049 (specifically K49:L49, and verified parallel K13:L13 and K31:L31). Neither Uganda (column K) nor Zambia (column L) appears in the MICS table ('GW summary of DHSMISMICS data'!K6:K19), so K11:L11, K29:L29, and K47:L47 evaluate to \"-\". Guinea (column G) has the exact same three available sources (DHS/MIS average, DHS/MIS latest, and AMF PDM, with MICS = \"-\") and explicitly omits the MICS cell and its weight from both numerator and denominator in G13, G31, and G49, as Chad (E) and Nigeria (H) also do for their missing sources. By contrast, K and L include the MICS row in SUMPRODUCT (where \"-\" contributes 0) and include the full MICS weight ($C11=0.4, $C29=0.4, $C47=0.5) in SUM, shrinking Uganda's and Zambia's country-specific adjustments toward zero by 40% in rows 13 and 31 and by 50% in row 49.",
+  "impact_check": "Independent recalc.py on givewell-support-itn-usage-campaigns omitting the missing MICS terms in K13:L13, K31:L31, and K49:L49 changes K13 0.0292141777 -> 0.04869029616, L13 -0.02743759661 -> -0.04572932769, K18 0.7186901732 -> 0.7255880626, L18 0.6986257198 -> 0.6921473068, K31 -0.06625522033 -> -0.1104253672, L31 0.03107695358 -> 0.05179492263, K36 1.68120983 -> 1.642808028, L36 1.765831032 -> 1.783843364, K49 -0.3276736159 -> -0.6553472317, and L49 -0.105670997 -> -0.211341994 (K54:L54 remain 0.1238130829 while C51=0; with C51=0.5, K54 changes from 0.1035279426 to 0.08324280232 and L54 from 0.1172713569 to 0.110729631). Propagating Zambia's updated L18 and L36 into givewell-itn-2026 Inputs!P24:P25 changes Main CEA!P239 from 8.24394875 to 8.240411118 (-0.0429%) at full precision (or 8.208747473, -0.427%, rounded to 0.69 and 1.78) and Main CEA!P260 from 9623.960642 to 9628.092235 (+0.0429%, or 9665.230727, +0.429%, rounded).",
+  "evidence": [
+    {
+      "cell": "Aggregated estimates!K47",
+      "value": "-"
+    },
+    {
+      "cell": "Aggregated estimates!L47",
+      "value": "-"
+    },
+    {
+      "cell": "Aggregated estimates!C47",
+      "value": 0.5
+    },
+    {
+      "cell": "Aggregated estimates!G49",
+      "formula": "=SUMPRODUCT({G45,G46,G48},{$C45,$C46,$C48})/SUM($C45,$C46,$C48)"
+    },
+    {
+      "cell": "Aggregated estimates!K49",
+      "formula": "=(SUMPRODUCT({K45,K46,K47,K48},{$C45,$C46,$C47,$C48})/SUM($C45,$C46,$C47,$C48))"
+    },
+    {
+      "cell": "Aggregated estimates!L49",
+      "formula": "=(SUMPRODUCT({L45,L46,L47,L48},{$C45,$C46,$C47,$C48})/SUM($C45,$C46,$C47,$C48))"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
