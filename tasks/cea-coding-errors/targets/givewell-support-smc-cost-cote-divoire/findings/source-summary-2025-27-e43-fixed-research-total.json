@@ -1,0 +1,49 @@
+{
+  "id": "source-summary-2025-27-e43-fixed-research-total",
+  "snapshot": "b141dbd8f502",
+  "unit": "source-summary-2025-27-r0001-r0047",
+  "category": "hardcoded-value",
+  "cells": [
+    "Source Summary 2025-27!E43"
+  ],
+  "claim": "The three-year research total E43 is fixed at zero and should sum the yearly research amounts in B43:D43.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-27!E40",
+      "value": "TOTAL"
+    },
+    {
+      "cell": "Source Summary 2025-27!A43",
+      "value": "Research (including third-party funding)"
+    },
+    {
+      "cell": "Source Summary 2025-27!E43",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-27!D47",
+      "formula": "=sum(D41,D42,D43,D44,D46)"
+    },
+    {
+      "cell": "Source Summary 2025-27!E47",
+      "formula": "=sum(E41,E42,E43,E44,E46)"
+    }
+  ],
+  "expected": "The total should always include any separately recorded research costs from the three years.",
+  "proposed_fix": [
+    {
+      "cell": "Source Summary 2025-27!E43",
+      "formula": "=SUM(B43:D43)"
+    }
+  ],
+  "explanation": "E is the total across 2025–2027. Each annual row 47 calculation adds the corresponding research amount as a dollar cost. E47 adds E43, but E43 has no connection to those amounts. The current annual zeros are consistent with no separate research line in the budget. Row 33 bundles several expenses, so there is no basis for extracting a research component from it. The problem is confined to aggregation if a separate expense such as third-party research support is entered in one year, explicitly allowed by A43. In the analogous Chad 2025–26 and Mozambique budgets the total for this line follows the sum of the annual research amounts.",
+  "impact": {
+    "size": "latent",
+    "basis": "All three entries are zero today. With just D43 set to 5000 in recalc.py, D47 rose from 1887847.93 to 1892847.93 while E47 stayed 5507349.941. With E43 summing B43:D43, E47 rose to 5512349.941. Cote DIvoire analysis H24:H27 stayed 2.806329572, 0.9066594936, 0 and 0.09334050642 in both tests. The model copies no value from this total."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
