@@ -9,7 +9,7 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 242 of 387 |
-| Units audited by two model families | 71 of 387 |
+| Units audited by two model families | 72 of 387 |
 | Findings | 203 |
 | Confirmed twice | 63 |
 | Confirmed once | 96 |
@@ -34,7 +34,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 
 | Target | Workbook | Used by | Priority | Units audited | By two families | Findings | Settled |
 |---|---|---|---|---|---|---|---|
-| [`givewell-support-drc-malaria-burden`](givewell-support-drc-malaria-burden/README.md) | GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions, December 2024 | `givewell-itn-2026` | 1 | 9 of 9 | 3 of 9 | 5 | 4 of 5 |
+| [`givewell-support-drc-malaria-burden`](givewell-support-drc-malaria-burden/README.md) | GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions, December 2024 | `givewell-itn-2026` | 1 | 9 of 9 | 4 of 9 | 5 | 4 of 5 |
 | [`givewell-support-givedirectly-cash`](givewell-support-givedirectly-cash/README.md) | GiveWell's CEA for GiveDirectly's unconditional cash transfers [Dec 2023] (public) | `givewell-smc`, `givewell-vas`, `givewell-new-incentives` | 1 | 3 of 3 | 1 of 3 | 1 | 0 of 1 |
 | [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-new-incentives` | 1 | 8 of 8 | 2 of 8 | 5 | 0 of 5 |
 | [`givewell-support-itn-age-skew-2026`](givewell-support-itn-age-skew-2026/README.md) | GiveWell, Analysis of age skew in routine ITN coverage, 2026 (public) | `givewell-itn-2026` | 1 | 11 of 11 | 7 of 11 | 3 | 0 of 3 |
