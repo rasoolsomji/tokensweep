@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 242 of 387 |
-| Units audited by two model families | 40 of 387 |
-| Findings | 185 |
+| Units audited by two model families | 41 of 387 |
+| Findings | 187 |
 | Confirmed twice | 63 |
 | Confirmed once | 96 |
 | Disputed | 12 |
 | Refuted | 2 |
-| Unreviewed | 12 |
+| Unreviewed | 14 |
 
 ## Models
 
@@ -58,7 +58,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-smc-cost-south-sudan`](givewell-support-smc-cost-south-sudan/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in South Sudan in 2023-2025 (public) | `givewell-smc` | 1 | 5 of 5 | 1 of 5 | 4 | 0 of 4 |
 | [`givewell-support-smc-cost-uganda`](givewell-support-smc-cost-uganda/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Uganda in 2025-2026 (April 2025) (public) | `givewell-smc` | 1 | 9 of 9 | 1 of 9 | 6 | 1 of 6 |
 | [`givewell-support-smc-malaria-burden`](givewell-support-smc-malaria-burden/README.md) | GiveWell's analysis of malaria burden in SMC-eligible countries (June 2025) (public) | `givewell-smc` | 1 | 18 of 18 | 1 of 18 | 23 | 9 of 23 |
-| [`givewell-support-smc-vaccine-adjustment`](givewell-support-smc-vaccine-adjustment/README.md) | GiveWell, Malaria mortality adjustments due to vaccine rollout (public) | `givewell-smc` | 1 | 3 of 3 | 0 of 3 | 4 | 0 of 4 |
+| [`givewell-support-smc-vaccine-adjustment`](givewell-support-smc-vaccine-adjustment/README.md) | GiveWell, Malaria mortality adjustments due to vaccine rollout (public) | `givewell-smc` | 1 | 3 of 3 | 1 of 3 | 6 | 0 of 6 |
 | [`givewell-support-subnational-burden-2024`](givewell-support-subnational-burden-2024/README.md) | GiveWell, subnational analysis of malaria burden, Nov 2024 (public) | `givewell-itn-2026` | 1 | 7 of 7 | 2 of 7 | 1 | 1 of 1 |
 | [`givewell-support-subnational-mortality-2024`](givewell-support-subnational-mortality-2024/README.md) | GW's subnational counterfactual mortality calculations, December 2024 (public) | `givewell-itn-2026` | 1 | 2 of 2 | 0 of 2 | 2 | 0 of 2 |
 | [`givewell-support-supplemental-adjustments`](givewell-support-supplemental-adjustments/README.md) | Supplemental intervention-level adjustments (public) | `givewell-itn-2026`, `givewell-vas`, `givewell-new-incentives` | 1 | 6 of 6 | 1 of 6 | 4 | 1 of 4 |
