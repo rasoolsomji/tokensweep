@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 242 of 387 |
-| Units audited by two model families | 26 of 387 |
-| Findings | 177 |
+| Units audited by two model families | 27 of 387 |
+| Findings | 179 |
 | Confirmed twice | 62 |
 | Confirmed once | 97 |
 | Disputed | 11 |
 | Refuted | 3 |
-| Unreviewed | 4 |
+| Unreviewed | 6 |
 
 ## Models
 
@@ -36,7 +36,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 |---|---|---|---|---|---|---|---|
 | [`givewell-support-drc-malaria-burden`](givewell-support-drc-malaria-burden/README.md) | GW's analysis of subnational malaria burden and stratification for DRC 2024-26 distributions, December 2024 | `givewell-itn-2026` | 1 | 9 of 9 | 1 of 9 | 5 | 4 of 5 |
 | [`givewell-support-givedirectly-cash`](givewell-support-givedirectly-cash/README.md) | GiveWell's CEA for GiveDirectly's unconditional cash transfers [Dec 2023] (public) | `givewell-smc`, `givewell-vas`, `givewell-new-incentives` | 1 | 3 of 3 | 1 of 3 | 1 | 0 of 1 |
-| [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-new-incentives` | 1 | 8 of 8 | 0 of 8 | 3 | 0 of 3 |
+| [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-new-incentives` | 1 | 8 of 8 | 1 of 8 | 5 | 0 of 5 |
 | [`givewell-support-itn-age-skew-2026`](givewell-support-itn-age-skew-2026/README.md) | GiveWell, Analysis of age skew in routine ITN coverage, 2026 (public) | `givewell-itn-2026` | 1 | 11 of 11 | 3 of 11 | 2 | 0 of 2 |
 | [`givewell-support-itn-routine-coverage`](givewell-support-itn-routine-coverage/README.md) | GW's analysis of routine ITN coverage, December 2024 | `givewell-itn-2026` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-itn-usage-campaigns`](givewell-support-itn-usage-campaigns/README.md) | GW's analysis of ITN usage following mass campaigns, December 2024 | `givewell-itn-2026` | 1 | 23 of 23 | 6 of 23 | 16 | 3 of 16 |
