@@ -1,0 +1,57 @@
+{
+  "id": "vaccine-adjustment-for-smc-cea-i97-ignores-grant-dates",
+  "snapshot": "fd83a9c96901",
+  "unit": "vaccine-adjustment-for-smc-cea-r0001-r0049",
+  "category": "range-error",
+  "cells": [
+    "Vaccine adjustment for SMC CEA!I97:AB97"
+  ],
+  "claim": "Row 97 sums fixed years of deaths averted even when the grant dates in rows 94–95 change the years counted in row 96, so the two sides of the mortality reduction can cover different periods.",
+  "evidence": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I95",
+      "value": 2027
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I96",
+      "formula": "=(I95-I94+1)*I23"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I97",
+      "formula": "=SUM(I49,I57,I65)"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!J97",
+      "formula": "=SUM(J57,J65)"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!E67",
+      "value": 2028
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I73",
+      "value": 175.179648
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I98",
+      "formula": "=-I97/I96"
+    }
+  ],
+  "expected": "Use the same inclusive grant dates for both rows, summing each annual total whose year falls between the start and end. The available annual estimates span 2025–2030.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I97:AB97",
+      "formula": "=SUM(IF(AND(I94<=$E43,I95>=$E43),I49,0),IF(AND(I94<=$E51,I95>=$E51),I57,0),IF(AND(I94<=$E59,I95>=$E59),I65,0),IF(AND(I94<=$E67,I95>=$E67),I73,0),IF(AND(I94<=$E75,I95>=$E75),I81,0),IF(AND(I94<=$E83,I95>=$E83),I89,0))"
+    }
+  ],
+  "explanation": "I followed the first year's total in row 49 to the grant-period calculation. Chad correctly excludes 2025 with a separate formula because it starts in 2026. All other columns include 2025. The two year inputs only feed the denominator in row 96. None of the formulas in row 97 can pick up a later year, even though rows 73, 81 and 89 already give the annual totals and the numerator is labeled as covering the grant period. The bespoke Chad sum confirms the inclusive period is intended. Extending the end year by one currently lowers the cumulative benefit per year by a quarter even though 2028 has positive estimated benefits.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with the date-based sum leaves all current row 127 values unchanged. Setting I95 to 2028 alone raises I96 from 2520 to 3360 but leaves I97 at 446.862192 and changes I127 from -0.135654594 to -0.1017409455. With the same date and the fix, I97 includes I73 and becomes 622.04184, giving I127 of -0.1416255975. Transferring these alternatives at the model's published precision to SMC Inputs!I51 (-0.10 versus -0.14) gives Main CEA!I193 of 13.70396751 versus 13.31086766 and I214 of 4702.212386 versus 4892.955942. This isolates the date error with the existing cohort estimates."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

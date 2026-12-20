@@ -1,0 +1,29 @@
+{
+  "finding": "vaccine-adjustment-for-smc-cea-i53-reads-wrong-age-group",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found this while following the readers of the age bands. In 2026 the 2025 recipients have advanced one year. Row 53 uses the second efficacy period but multiplies it by the same baseline deaths as the first age group. The parallel calculation in row 61 uses row 28 as it should. There is no exception in the notes. Only Chad has zero initial uptake, so its results are unaffected.",
+  "impact_check": "Recalc with I53:AB53 set to I6*I$28*I36 reduces P53 from 56.749056 to 27.419616, P127 from -0.169746003 in magnitude to -0.156851163 and Z127 from -0.135308763 to -0.124946838. I verified that every published 127 value rounds to its SMC Inputs row 51 entry, then transferred all corrected rates at that precision. Main CEA!Z193 changes from 5.230381871 to 5.316014743 (+1.64%) and Z214 from 11574.54498 to 11333.75222 (-2.08%). P193 increases from 8.470949855 to 8.533723574, and J193 stays at 16.35764776.",
+  "evidence": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I53",
+      "formula": "=I6*I$27*I36"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I61",
+      "formula": "=I7*I$28*I36"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I27",
+      "value": 349.44
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I28",
+      "value": 168.84
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
