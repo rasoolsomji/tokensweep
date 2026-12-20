@@ -1,0 +1,26 @@
+{
+  "finding": "dhsmis-data-q3-missing-shares-as-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found the missing-pair problem in Rwanda and older Senegal surveys. In 20 of these 30 rows, both inputs are dashes. SUM silently produces zero, so IFERROR cannot distinguish these from genuine observations. Across rows 3–135 I counted 87 missing pairs, 43 complete pairs and three with just one number. The COUNT guard preserves the original handling of the latter three.",
+  "impact_check": "With the COUNT guard Q122 changed from zero to a dash, Q121 stayed 1.1 and Q129 stayed 1.5. Q136 rose from 2.829323308 to 8.180434783 and Q137 from 2.236363636 to 7.028571429. S13 became a dash and S136 rose from 0.3289234549 to 0.3360739648. The means have no readers. Aggregated estimates E18, E36 and D54 did not change.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!Q122",
+      "formula": "=IFERROR(SUM(O122:P122),\"-\")",
+      "value": 0
+    },
+    {
+      "cell": "DHSMIS data!O122",
+      "value": "-"
+    },
+    {
+      "cell": "DHSMIS data!P122",
+      "value": "-"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
