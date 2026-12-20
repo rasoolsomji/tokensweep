@@ -1,0 +1,37 @@
+{
+  "finding": "source-summary-2025-27-e43-fixed-research-total",
+  "verdict": "refuted",
+  "confidence": "high",
+  "reasoning": "Inspected 'Source Summary 2025-27' rows 1-47 and 'Cote DIvoire analysis' rows 1-28, and compared the 'Calculating additional costs (all countries)' sub-table directly against the two sister workbooks the finding cites (givewell-support-smc-cost-chad-2025 'Source Summary 2025-26' rows 55-62 and givewell-support-smc-cost-mozambique 'Source Summary 2025-27' rows 58-65). None of the rows in column E ('TOTAL') of this sub-table (E41:E47) uses =SUM(B...:D...); every row is filled column-by-column across B:E from the budget table above (E41 is =E36-E35-E29, E42 is =(C10/D10)*C10, E44 is =E29+E35, E46 is =(E41+E42)/(1-E45)-(E41+E42), and E47 is =sum(E41,E42,E43,E44,E46)). Likewise, in Chad 2025 and Mozambique, the research totals D58 (=D40) and D61 (=D40) do not use =SUM(B:C) on the sub-table row—they link to column D of the budget's Research subtotal row 40 above—and whenever a line in that sub-table has no separate budget row above (such as Chad 2025 row 57 B57:D57 and Mozambique row 60 B60:D60), GiveWell enters literal 0 across all columns including TOTAL. In Cote d'Ivoire, F43 says 'See budget above.', and there is no Research row in the budget above because Research is bundled into GiveWell's 15% markup in row 33 ('[added by GiveWell] Markup for excluded cost categories: Digital, Research, External relations, Above-country'). Thus B43:E43 are structural zeros reflecting an absent budget row, not editable annual input parameters (editing D43 alone would also fail to subtract research from D41 and would be ignored by 'Cote DIvoire analysis' rows 5-8, which read rows 36, 42, and 46 rather than rows 43 or 47).",
+  "impact_check": "Confirmed with trace.py and recalc.py that D47 and E47 have 0 downstream readers in 'Cote DIvoire analysis' (H24:H27 remain 2.806329572, 0.9066594936, 0, 0.09334050642 and I24:I27 remain 3.182827947, 0.8485470779, 0.05526412953, 0.0961887926 whether D43=0 or D43=5000 with or without E43==SUM(B43:D43)), and under current values E43==SUM(B43:D43) changes no cell in the workbook (+0%).",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-27!A33",
+      "value": "[added by GiveWell] Markup for excluded cost categories: Digital, Research, External relations, Above-country"
+    },
+    {
+      "cell": "Source Summary 2025-27!E41",
+      "formula": "=E36-E35-E29"
+    },
+    {
+      "cell": "Source Summary 2025-27!E42",
+      "formula": "=(C10/D10)*C10"
+    },
+    {
+      "cell": "Source Summary 2025-27!E43",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-27!F43",
+      "value": "See budget above."
+    },
+    {
+      "cell": "Source Summary 2025-27!E47",
+      "formula": "=sum(E41,E42,E43,E44,E46)"
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

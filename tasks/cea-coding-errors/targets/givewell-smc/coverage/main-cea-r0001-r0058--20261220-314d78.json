@@ -1,0 +1,31 @@
+{
+  "unit": "main-cea-r0001-r0058",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "Traced every formula row and reference in Main CEA rows 1-58 across all columns F:AB, cross-checking referenced rows in Inputs (rows 8, 11-13, 16-17, 45-53), Counterfactual malaria (rows 8-35, specifically row 30 feeding Main CEA row 50), LeverageFunging (rows 16-25), Simple CEA (rows 14, 41), and Main CEA downstream readers (rows 59-75, 103, 117, 132, 144, 191, 193, 210, 214), as well as comparing the upstream/downstream cost structure against givewell-itn-2026 Main CEA rows 10-36. Verified row 4 headline feed (=F193..AB193), row 8 grant size, rows 11-13 cost breakdown shares (confirming I11+I12+I13 = 1.0 in all 20 location columns), row 16 total spending (=IF(I8=\"-\",$H8/I11,I8/I11)), rows 19-21 actor spending with I$16 row anchoring, rows 24-25 upstream/downstream split, rows 28-31 total and upstream cost per child treated per year, row 36 children receiving a year of SMC (=I19/I31), rows 41-49 TOT incidence and mortality reduction with Sahel/non-Sahel adjustments, and rows 50-58 baseline 3-59-month malaria mortality, indirect deaths multiplier ($H51=0.75), vaccine rollout reduction (Inputs row 51), seasonal mortality share (Inputs row 53), and under-5 deaths averted (=I49*I57). Checked existing findings and handoffs via --leads (none unfiled in rows 1-58).",
+  "not_checked": "",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I36:AB36",
+      "suspicion": "Row 36 (=I19/I31) divides grantee-only spending (I19) by upstream cost per child (I31 = grantee + other philanthropic cost per child), which is smaller than I24/I31 whenever other philanthropic actors cover a positive share (DRC L:O, Bauchi Q, Togo AA).",
+      "why_dismissed": "Cross-checking LeverageFunging and the matching construction and notes on E24:E25 in givewell-itn-2026 Main CEA (=I19/I29) confirms this is GiveWell's deliberate upstream/downstream leverage convention: domestic government spending (row 21/25) is treated as leveraged downstream spending, whereas other philanthropic spending (row 20, grouped into upstream row 24) is not leveraged by marginal GiveWell grants."
+    },
+    {
+      "cells": "Main CEA!I52:AB52",
+      "suspicion": "Mechanical lead flagged row 52 (=I50*(1+$H51)) as having zero formula readers because row 54 computes =I50*(1+$H51)*(1+I53) directly rather than =I52*(1+I53).",
+      "why_dismissed": "Row 54 is algebraically identical to =I52*(1+I53); row 52 serves as a valid intermediate display row showing pre-vaccine malaria-attributable mortality."
+    },
+    {
+      "cells": "Main CEA!G4",
+      "suspicion": "Type tag G4 is 'feed', whereas Key!E51 defines 'feed' as a value pulled from an earlier section within the same sheet (row 193 is below row 4).",
+      "why_dismissed": "Imprecise type tags are explicitly excluded from reporting by TASK.md and have no computational effect."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}

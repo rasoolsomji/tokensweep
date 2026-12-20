@@ -1,0 +1,36 @@
+{
+  "finding": "inputs-c99-missing-adjustments-tab",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently read Inputs rows 99-106 (and the cell note on Inputs!C99), verified the nine tabs of givewell-smc (Key, Main CEA, Counterfactual malaria, LeverageFunging, Inputs, GBD estimates, Simple CEA, Confidence intervals, Sensitivity analysis), and inspected the cited source workbook 1YgMgML21R ('GW's supplemental intervention-level adjustments', linked in Inputs!AE100:AE102 and AE104:AE106). The final sentence of the note on Inputs!C99 states: 'The \"Supplemental intervention-level adjustments\" tab of this spreadsheet includes more details on how these adjustments are calculated and some brief justifications.' No such tab exists in givewell-smc; instead, those exact 3-criteria scoring tables and notes live on the SMC tab of 1YgMgML21R (where SMC!A1 is titled 'Supplemental intervention-level adjustments', SMC!M11=0.09 matches Inputs!H100, M12=0.09 matches H101, M13=0.05 matches H102, and M14=-0.04 matches H106). Filing this stale note under label-mismatch with impact 'none' follows TASK.md.",
+  "impact_check": "Confirmed with trace.py and recalc.py that Inputs!C99 has 0 formula readers; Main CEA!I193:AB193 and I214:AB214 (e.g., Chad Main CEA!J193 = 16.35764776 and J214 = 3468.981118) cannot change.",
+  "evidence": [
+    {
+      "cell": "Inputs!C99",
+      "value": "Supplemental intervention-level adjustments"
+    },
+    {
+      "cell": "Inputs!AE100",
+      "value": "GW's supplemental intervention-level adjustments"
+    },
+    {
+      "cell": "Inputs!H100",
+      "value": 0.09
+    },
+    {
+      "source": "1YgMgML21R",
+      "cell": "SMC!A1",
+      "value": "Supplemental intervention-level adjustments"
+    },
+    {
+      "source": "1YgMgML21R",
+      "cell": "SMC!M11",
+      "formula": "=IFERROR(F11*L11,\"Not specified\")",
+      "value": 0.09
+    }
+  ],
+  "agent": {
+    "model": "gemini-4-carbon",
+    "harness": "antigravity"
+  }
+}
