@@ -1,0 +1,31 @@
+{
+  "unit": "drc-r0049-r0078",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "Rebuilt the three source ratios and weights for each province and the aggregate, the regression and row 52. H/K/N/Q give 379.401, 407.253, 448.801 and 484.839, matching SMC Inputs L30:O30 at whole precision. Recomputed rows 56–62 from the five source tables, checking years, survey order, geographic keys, age differences and missing observations. Checked the recency notes and whence matches, rows 69–71 against both national baselines and the weighted mortality and cap in 74–78. At B75=1 the existing fixed divisor yields 0.678345 instead of 0.918109. Verified that the subnational DHS 61 notes describe the older comparison and LBD uses 2017–19.",
+  "not_checked": "The source catalogues behind the recency estimates are external. I checked the diagnostics and their immediate dependencies, without validating the underlying choice of proxies or source weights.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "DRC!B65",
+      "suspicion": "2010 appears earlier than the named 2013–14 survey.",
+      "why_dismissed": "The row asks about the year of the underlying mortality input. Many sister tabs give earlier dates than fieldwork, including 2015 for Nigeria DHS 2018 and 2012 for Mozambique's 2017 census. Neither the whence matches nor a fieldwork date establishes a replacement."
+    },
+    {
+      "cells": "DRC!H57:Q58",
+      "suspicion": "Repeated values for four provinces could indicate an unintended repeated reference.",
+      "why_dismissed": "The H27 and K27 notes explicitly use old Katanga for all four. On testing the existing H58 finding, changing Source DHS estimates H2759 to 130 moved H27 to 78.78049 but H58 remained -17.073% because the proxy cancels. Using D58 gives -10.526% with H52 unchanged. The mixed windows are real, but the proxy is documented and row 58 asks for the modeled estimate versus the prior survey."
+    },
+    {
+      "cells": "DRC!D60:Q60",
+      "suspicion": "Missing DHS comparisons could mask lookup failure.",
+      "why_dismissed": "Only 2013–14 has a nonblank historical prevalence for Total and Katanga. The earlier survey lacks it, so no prior ratio is available."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The existing B78, LBD year and DHS row 61 findings were already reviewed during this session on parallel tabs. I tested the separate H58 claim after it appeared in the leads.",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
