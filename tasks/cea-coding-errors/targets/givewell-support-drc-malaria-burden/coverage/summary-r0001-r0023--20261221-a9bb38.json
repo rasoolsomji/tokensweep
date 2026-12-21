@@ -1,0 +1,31 @@
+{
+  "unit": "summary-r0001-r0023",
+  "snapshot": "71ec9211b48c",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 23) and followed each reference. Rows 6 to 8 read 'AMF Source Data'!O17:Q19; I read those cells' formulas and labels: row 17 is the whole country, row 18 the funded health zones and row 19 the unfunded ones, and columns O, P, Q are prevalence, incidence and mortality in the order of this tab's columns B, C, D. Rows 12, 13, 18 and 19 are population-weighted averages over rows 2 to 6 and 7 to 27 of 'Malaria burden (MAP vs AMF)'; I printed that table: rows 2 to 6 are Kinshasa, Sud-Kivu, Nord-Kivu, Kasai-Oriental and Haut-Katanga, the five provinces the note on A12 names, rows 7 to 27 are the other 21, columns D to F are the AMF measures and G to I the MAP measures in the same order, and C is population. With a read-only script I recomputed all twelve weighted averages and the six national figures from that table: every one equals the stored value. Rows 9, 10, 14, 15, 20 and 21 each divide by the national figure of the same source; row 22 averages the three 'least funded or unfunded' ratios; row 23 rounds the shortfall down to a multiple of 5 points (C23 = -0.25, the value the nets model holds in Inputs!K172:M172). Tested the lead left on B12:D13.",
+  "not_checked": "The formulas inside 'AMF Source Data' and 'Malaria burden (MAP vs AMF)' beyond the cells this tab reads; those are other units. The funding percentages behind the split into least-funded and other provinces ('Least funded provinces' tab), which is where the two filed findings on this tab's labels and note get their evidence; I did not find either of those myself.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Summary!B12:D13, Summary!B18:D19",
+      "suspicion": "Lead from another agent: the ranges for the least-funded and other provinces are fixed (rows 2 to 6 and 7 to 27) and would not follow a change in the funding threshold that flags provinces.",
+      "why_dismissed": "Tested: the flags in column M of the province table are 'Yes' for rows 2 to 6 and for no other row, so the ranges agree with the flags today, and the note on A12 names the five provinces. The split is a stated judgement about which provinces count as least funded, and the table is sorted to put them first; a fixed range over a sorted, named group is a design choice, though a fragile one. I agree with the lead's own conclusion."
+    },
+    {
+      "cells": "Summary!B23:D23",
+      "suspicion": "FLOOR rounds the shortfall towards zero, so a 44% shortfall becomes -40% and a 29% shortfall -25%.",
+      "why_dismissed": "The row applies the same rule to all three measures and the result is described as an adjustment, not an exact figure; rounding down is a conservative choice, not a slip."
+    },
+    {
+      "cells": "Summary!B14:D14",
+      "suspicion": "The 'other provinces' average from the province table is divided by the national average from the health-zone table.",
+      "why_dismissed": "Both come from the same AMF data and the province table's own total row reads the same national cells (D28 = 'AMF Source Data'!O17), so the two national figures are one number."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The view shows A7 as 'funded health zones (1a - 2b)' and A8 as 'unfunded health zones (2b - 5)'; I read past the overlap that another agent filed. unit.py could flag ranges in labels that overlap, though that may be too narrow a check to be worth it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
