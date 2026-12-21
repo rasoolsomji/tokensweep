@@ -1,0 +1,29 @@
+{
+  "finding": "source-2023-nigeria-costs-by-st-b25-frozen-delivery-subtotal",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "With a read-only script I listed every sub-total cell of the state cost table (rows 5, 10, 16, 25, 31, 36, 42 and 46, columns B to K). All of them are SUM formulas over their own lines except one: B25, Bauchi's SMC delivery sub-total, is a typed 2220138.02. The same row in Borno, FCT and the TOTAL column is =SUM(C19:C24), =SUM(D19:D24), =SUM(L19:L24), and Bauchi's own other sub-totals are sums. The typed figure equals the sum of B19:B24 to the cent, so nothing is wrong today; the cell is simply a pasted value where a formula belongs. B47, Bauchi's total, reads B25, while L25 adds Bauchi's lines across the row, so a change to any of B19:B24 would reach the grand total by one route and not the other, and the table's own reconciliation check would open up. One cell out of eighty that breaks the pattern, with no note, is a slip and not a choice. The delivery lines are historical costs that are unlikely to be revised, so the practical exposure is small, but the cell can be named and what it should contain is not in doubt.",
+  "impact_check": "My own recalc.py run with B22 raised from 1322809.15 to 1400000 and nothing else changed: B25 stays 2220138.02 and B47 stays 2564123.48, while L25 goes 13991093.44 -> 14068284.29 and the check in B61 goes from 0 to -86453.752. I did not re-run the model step the finding describes. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Source 2023 Nigeria costs by st!B25",
+      "value": 2220138.02
+    },
+    {
+      "cell": "Source 2023 Nigeria costs by st!C25",
+      "formula": "=SUM(C19:C24)"
+    },
+    {
+      "cell": "Source 2023 Nigeria costs by st!B31",
+      "formula": "=SUM(B28:B30)"
+    },
+    {
+      "cell": "Source 2023 Nigeria costs by st!B47",
+      "formula": "=B5+B10+B16+B25+B31+B36+B42+B46"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

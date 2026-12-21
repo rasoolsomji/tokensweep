@@ -1,0 +1,33 @@
+{
+  "finding": "coverage-i48-zero-epi-coverage",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read Coverage rows 46 to 53 and Inputs rows 107 to 110. Row 48 divides the ANC rate by the EPI rate, row 51 uses row 48, and row 53 is ANC + EPI x (1 - row 51). For I:P the formulas are wrapped in IFERROR, and row 53 falls back to the DRC columns' figures (column K) whenever the local calculation errors; that fallback is there for locations with no data, which hold '-' in rows 46 and 47. An EPI rate of exactly zero is a different case: there the right answer is known, ANC coverage alone, but the division fails. In I:P the failure turns into '-', which makes row 53's local branch fail and silently substitutes the DRC figure for a location whose own ANC rate is entered. In Q:AC there is no IFERROR and the failure propagates as an error to the headline rows. So the formulas do not do what the labels describe when the EPI channel delivers nothing, and in one group of columns they do so without any visible sign. How plausible the input is decides how much this matters: the entered EPI rates run from 4% to 47%, and the note on the correlation input mentions stock-outs, so zero for some location is conceivable but is not the present case anywhere. The loud failure in Q:AC would be caught at once; the silent substitution in I:P is the part I would put my name to. Medium confidence because the authors may regard an exact zero as outside the range the sheet was built for.",
+  "impact_check": "My own recalc.py runs. Inputs!J108 set to 0: Coverage!J48 1 -> '-', J51 0.835 -> '-', J53 0.74755 -> 0.6139577353, which is the DRC figure, where ANC alone would give 0.67. Inputs!Z108 set to 0: Coverage!Z48 and Z53 and Main CEA!Z239 all become #DIV/0!. Under current inputs nothing changes. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Coverage!J48",
+      "formula": "=iferror(MIN(1,J46/J47),\"-\")"
+    },
+    {
+      "cell": "Coverage!J53",
+      "formula": "=iferror((J46+(J47*(1-J51)))*(1+J52),($K$46+($K$47*(1-$K$51)))*(1+J52))"
+    },
+    {
+      "cell": "Coverage!Z48",
+      "formula": "=MIN(1,Z46/Z47)"
+    },
+    {
+      "cell": "Inputs!Z108",
+      "value": 0.04
+    },
+    {
+      "cell": "Inputs!J107",
+      "value": 0.67
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
