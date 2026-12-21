@@ -1,0 +1,51 @@
+{
+  "unit": "nigeria-r0001-r0047",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 47) with its notes and mechanical leads. For each formula row said what the label claims and compared it with what the formula reads. Checked every lookup against the header rows of the five Source tabs: each filter reads the table and value column its row label calls for (GBD national tables C:H, M:S, X:AD, AI:AO, AT:AZ, BP:BV, CA:CG; GBD state tables CM:CS, CZ:DF, DN:DT, EA:EG, EN:ET, FA:FG; MAP B:H, J:P, R:X, Z:AF; IGME B:J, N:T, X:AF, AJ:AR, AV:BD; LBD B:G, K:Q, U:AA, AF:AM, AR:AX, BC:BJ, BO:BU, BY:CF), with matching unit conversions. With a read-only script, confirmed that each GBD state table has exactly one row per state, age and year (so no filter can return two matches) and one sex ('Both'). Re-derived the DHS prevalence lookups of rows 22 and 23 by listing the Nigeria rows of 'Source DHS estimates': for all nine states and the national total the first non-blank match is the 2021 MIS row and equals the stored value. Read the full text of the long formulas in rows 26, 28 and 30 from snapshot/cells and compared Bauchi with the other eight states term by term. Checked the weighted-average columns BK:BP row by row for the pairing of each state's value with its own population in row 6, and BL8:BL12 and BO8:BO12 for all nine states in the sums. Checked that the typed DHS and MICS figures in row 33 agree with the first number typed in the row 27 subtractions in all 20 cells. Checked that the weights in row 42 sum to 100% for the national block, Bauchi, the other eight states and the weighted-average block, and compared them with the notes on A42 and I42. Checked C45:C47 by hand. Traced what reads rows 28 and 18. Ran recalc.py for the two formula slips (see the reviews in this pull request).",
+  "not_checked": "The typed DHS 2023-24 and MICS 2021 mortality figures in rows 27 and 33 and the typed populations in row 6 against their publications: those are not in sources/ and I did not use the network. The size of the weights and of the 0.5 factor in rows 30 and 36, which are judgements. Rows 48 onward belong to the next unit; I read rows 49 to 52 only to see what uses rows 27 to 38.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Nigeria!U6",
+      "suspicion": "The FCT's 'Population, 2019 estimate' is 1,406,239. From memory that is the FCT's 2006 census count, not a 2019 projection. The other eight states' figures are 25% to 62% above their 2006 census counts as I remember them, so the FCT looks as if it was taken from a different column of the NBS table. If so the FCT is under-weighted in the weighted-average columns BK:BP.",
+      "why_dismissed": "Not dismissed, but not demonstrable from the workbook: the NBS bulletin cited on A6 is not in sources/ and I may not use the network. The workbook gives no second population figure for the FCT to compare against (the populations implied by the GBD and MAP tables are far from NBS figures for several states, so they prove nothing). A person with the bulletin (pp. 9-10) can settle this in a minute. Row 6 feeds only the weighted-average columns, which no model cell copies, so the effect would be latent."
+    },
+    {
+      "cells": "Nigeria!AZ8, Nigeria!BC8, Nigeria!V8, Nigeria!AN8",
+      "suspicion": "Deaths for Plateau (about 10,000), the FCT and Nasarawa look too high for their size. Dividing MAP deaths by MAP rates gives implied populations of 13.5m for Plateau, 6.9m for the FCT and 6.0m for Nasarawa, and the GBD state tables imply the same. I suspected mislabelled rows in the pasted tables.",
+      "why_dismissed": "The implied populations of all 37 states in the pasted MAP table sum to the implied national population (229m), and the GBD state tables give the same implied population from all-cause and from malaria figures. So the tables are internally consistent and the oddity is in how the source distributes population across states (Lagos comes out at 5.7m). That is the publisher's data, not a slip in this workbook. It does mean that death counts by state (rows 8 to 15) rest on populations very different from row 6."
+    },
+    {
+      "cells": "Nigeria!K30:BG30, Nigeria!K36:BG36",
+      "suspicion": "The DHS state columns scale the national GBD fraction (C30, C36) by state DHS prevalence over national GBD prevalence (C22), although GBD state prevalence and fractions exist in columns J, P and so on.",
+      "why_dismissed": "The note on these cells describes this construction, D30 does the same for the national figure, and the other country tabs use the same template. A modelling choice."
+    },
+    {
+      "cells": "Nigeria!BM29, Nigeria!BM35",
+      "suspicion": "The weighted-average DHS column multiplies two weighted averages (BM30*BM27) where a weighted average of the nine state products would differ slightly.",
+      "why_dismissed": "It is the row's own formula filled across, the difference is small, and the column feeds only BK50:BK52, which no model cell copies. An approximation, not a slip I can show to be unintended."
+    },
+    {
+      "cells": "Nigeria!C11, Nigeria!J11:BF11",
+      "suspicion": "Post-neonatal deaths subtract only late neonatal deaths from 'under 1', so early neonatal malaria deaths would be counted as post-neonatal and then subtracted again in row 12.",
+      "why_dismissed": "Early neonatal malaria deaths are zero in GBD by construction (C9 = 0, and the state table has no such age group), so nothing can go wrong."
+    },
+    {
+      "cells": "Nigeria!C38",
+      "suspicion": "One range in the filter is written AV$4:AV without the $ on the column, unlike its neighbours.",
+      "why_dismissed": "The formula exists only in column C and reads the right column there. Nothing is wrong unless it is copied sideways."
+    },
+    {
+      "cells": "Nigeria!E45",
+      "suspicion": "The MICS column compares all-cause mortality (row 27) with GBD while the other columns compare malaria mortality (row 29).",
+      "why_dismissed": "MICS reports no malaria measure, as the note on A42 says; row 49 treats MICS the same way. Deliberate."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "I found three slips in this unit independently (P28:BF28, BL18:BL19 and the A42 note) and all three were already filed by a GPT-family agent, with recalc figures identical to mine. As TASK.md asks, I wrote a repeat-find review of each instead of a duplicate. claude-fable-5-2 had already reviewed all three, so these do not count; a maintainer may prefer TASK.md to say whether a repeat find by a model that has already reviewed the finding is still wanted. The picker sent me to this unit because no Claude-family model had audited it, although a Claude model had already reviewed every finding on it; that is working as described, I only note that the independence of this pass rests on unit.py hiding those findings, which it did.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
