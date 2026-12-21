@@ -17,6 +17,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed twice | small | `Inputs!K11:M13, Inputs!O11:O13` | [The three funding shares sum to 100.15947% for Nigeria's PMI states and 100.01719% for each DRC column, so the component amounts exceed total spending.](#inputs-k11-shares-exceed-total) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed twice | small | `Sensitivity analysis!O10:O21, Sensitivity analysis!Q10:R21, ` | [For the two Nigerian groups and Zambia, rows 10 to 21 show the simulation's raw results, while Chad, Côte d'Ivoire and DRC show the simulation's percentage change applied to the model's best guess, so the three columns a](#sensitivity-analysis-o10-not-rebased) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed twice | small | `Sensitivity analysis!O10:O19, Sensitivity analysis!Q10:Q19, ` | [The simulation results shown for the Nigerian Global Fund states were run on an earlier version of the model: they imply an adjustment for deaths averted at age 5 and older of 34.7%, while the sheet now has 39.4%.](#sensitivity-analysis-o15-outdated-simulation) | 2 confirm, 0 refute, 0 unclear |
+| Confirmed twice | latent | `Coverage!I48:AC48, Coverage!I51:AC51, Coverage!I53:AC53` | [When EPI net receipt is zero, dividing ANC coverage by EPI coverage in row 48 can break row 53 or silently replace known local ANC coverage with the DRC estimate.](#coverage-i48-zero-epi-coverage) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | latent | `Coverage!Q62:AC62, Coverage!Q61:AC61` | [The adjustment for funding gaps in routine net distribution (Coverage row 61, from Inputs row 116) is not used by any formula: row 62, the routine-channel coverage it sits directly above, leaves it out.](#coverage-q61-funding-gap-unused) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed twice | latent | `Inputs!J92, Inputs!P92:AC92` | [The share of standard nets is a typed 0 for Côte d'Ivoire, Zambia and the 13 single Nigerian states, while Chad, DRC and the two Nigerian groups compute it as 1 minus the other three net types, so the shares stop adding ](#inputs-p92-standard-share-typed-zero) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed twice | latent | `Simple CEA!H7` | [The shared grant size in Simple CEA!H7 is typed in as $1,000,000 instead of being read from Inputs!H8, so if the grant size is changed on the Inputs tab, Simple CEA keeps reporting people reached and deaths averted for t](#simple-cea-h7-grant-size-typed) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -26,7 +27,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `Inputs!N131:O131` | [Inputs!N131:O131 contain the unweighted means of the individual state mortality rates instead of the two overall rates calculated for those groups on the cited Nigeria 2023 tab.](#inputs-n131-unweighted-state-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Inputs!Q16, Inputs!X16, Inputs!Z16, Inputs!R11, Inputs!R13, ` | [The notes say five states use Ondo’s cost per net or funding breakdown, but Abia, FCT and Kogi have different unit costs and Anambra and Lagos have different shares.](#inputs-q16-ondo-cost-notes) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | unknown | `Inputs!J113, Inputs!Q113, Inputs!T113, Inputs!X113, Inputs!Z` | [Five columns of row 113 (Côte d'Ivoire, Abia, Borno, FCT and Kogi) hold 62% for the share of under-5s who could have routine nets, while the row's note works out 55% and says the most it could be is 60%.](#inputs-j113-cohort-share-contradicts-note) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
-| Confirmed once | latent | `Coverage!I48:AC48, Coverage!I51:AC51, Coverage!I53:AC53` | [When EPI net receipt is zero, dividing ANC coverage by EPI coverage in row 48 can break row 53 or silently replace known local ANC coverage with the DRC estimate.](#coverage-i48-zero-epi-coverage) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Main CEA!H8` | [The shared grant amount is entered again in Main CEA!H8, so changing Inputs!H8 leaves grantee spending and the number of nets distributed fixed.](#main-cea-h8-disconnected-grant-size) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Coverage!F4` | [Coverage!F4 pulls the result unit from empty Main CEA!F254 even though the results alongside it come from row 239.](#coverage-f4-wrong-benchmark-row) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Inputs!AE147:AE148` | [AE147 and AE148 label all death counts GBD 2023, but the GF and PMI state groups in N:O use the 2021 counts from the workbook cited on those rows.](#inputs-ae147-nigerian-group-vintage) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -347,6 +347,36 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** I compared the high/low ratio in row 15 with the ratio of 1 plus the two row 33 endpoints. Five pairs agreed to five decimal places. O:Q gave 1.29581 against 1.32886. A shared scale factor cancels, and solving the endpoint ratio for the central value gives 0.347158. The exact match to the alternative mortality weighting is strong evidence against random simulation noise. It identifies a mismatch in the imported sensitivity calculation. I cannot date the run or independently establish the effect on the full-distribution percentiles in row 24.
 
+### coverage-i48-zero-epi-coverage
+
+**Confirmed twice** · category `logic-slip` · impact `latent` · author confidence `high` · cells `Coverage!I48:AC48, Coverage!I51:AC51, Coverage!I53:AC53`
+
+**Claim.** When EPI net receipt is zero, dividing ANC coverage by EPI coverage in row 48 can break row 53 or silently replace known local ANC coverage with the DRC estimate.
+
+**Evidence.**
+
+- `Inputs!Z108`: `value 0.04`
+- `Inputs!Z107`: `value 0.07`
+- `Coverage!Z48`: `=MIN(1,Z46/Z47)`
+- `Coverage!Z51`: `=Z49+((Z48-Z49)*$H50)`
+- `Coverage!Z53`: `=Z46+(Z47*(1-Z51))`
+- `Coverage!J48`: `=iferror(MIN(1,J46/J47),"-")`
+- `Coverage!J53`: `=iferror((J46+(J47*(1-J51)))*(1+J52),($K$46+($K$47*(1-$K$51)))*(1+J52))`
+- `Inputs!J107`: `value 0.67`
+- `Inputs!J110`: `value 0`
+
+**Expected.** When the EPI rate is numeric zero there are no additional EPI recipients. Keep the local ANC rate and any row 52 adjustment. Preserve the existing fallback for missing country data.
+
+**Explanation.** Row 53 adds EPI recipients without ANC nets to ANC recipients. The overlap conditional on EPI receipt is undefined when that channel supplies no nets, but its contribution is unambiguously zero. No delivery through EPI is a plausible revision to an entered rate, especially for Kogi at 4%. Inputs E109 mentions stockouts. In Q:AC the division error propagates directly. In I:P the text returned by IFERROR leads to an error in the local calculation, triggering the DRC fallback even when ANC is known. A zero DRC EPI input breaks that fallback too. Using zero as a computational placeholder in 48 and 51 for an empty EPI group leaves the union formula intact. The dashes indicating unavailable data still trigger the existing fallback.
+
+**Impact basis.** Recalc showed no changes in rows 48–53 or Main CEA 239 and 260 under current inputs. With Inputs Z108 changed from 0.04 to 0, Z53 and Main CEA Z239 and Z260 return #DIV/0! without the fix. With it they are 0.07, 18.60290423 and 3131.83456. Setting J108 to zero yields J53 of 0.6139577353 and J239 of 16.18081185 without the fix, versus 0.67 and 15.85715812 with ANC alone. Setting K108 to zero also produced #VALUE! in I, K and N:P before correction.
+
+**Proposed fix.** `Coverage!I48:P48` → `=IF(I47=0,0,IFERROR(MIN(1,I46/I47),"-"))`; `Coverage!I51:P51` → `=IF(I47=0,0,IFERROR(I49+((I48-I49)*$H50),"-"))`; `Coverage!Q48:AC48` → `=IF(Q47=0,0,MIN(1,Q46/Q47))`; `Coverage!Q51:AC51` → `=IF(Q47=0,0,Q49+((Q48-Q49)*$H50))`
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently inspected Coverage rows 45-55 and Inputs rows 106-112 (including all cell notes) in givewell-itn-2026. Row 53 computes P(ANC or EPI) = P(ANC) + P(EPI)*(1 - P(ANC | EPI)), where row 51 interpolates P(ANC | EPI) between independence (row 49 = P(ANC)) and maximum overlap (row 48 = MIN(1, P(ANC)/P(EPI))). When EPI ITN coverage (row 47, from Inputs row 108) is 0—a plausible input given low values like Kogi's 4% in Z108 and stockout discussion in note E109—the EPI term contributes 0 additional recipients so P(ANC or EPI) should simply equal P(ANC) (times 1+row 52 in I:P). Instead, dividing by 0 in row 48 causes three bugs: (1) in Q:AC (no IFERROR), #DIV/0! propagates through rows 48, 51, 53 to Main CEA rows 239 and 260; (2) in I:P, IFERROR turns row 48 and row 51 into "-", causing 1-col51 in row 53 to raise #VALUE! and silently trigger the DRC ($K) fallback even when local ANC coverage is known (e.g. Cote d'Ivoire J46=0.67 drops to DRC's 0.6139577353); and (3) if DRC's K108 is 0, #VALUE! breaks I53, K53, and N53:P53. Also verified that the proposed fix (=IF(I47=0,0,...)) preserves the "-" fallback when local inputs hold "-" because "-"=0 evaluates to FALSE.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Read Coverage rows 46 to 53 and Inputs rows 107 to 110. Row 48 divides the ANC rate by the EPI rate, row 51 uses row 48, and row 53 is ANC + EPI x (1 - row 51). For I:P the formulas are wrapped in IFERROR, and row 53 falls back to the DRC columns' figures (column K) whenever the local calculation errors; that fallback is there for locations with no data, which hold '-' in rows 46 and 47. An EPI rate of exactly zero is a different case: there the right answer is known, ANC coverage alone, but the division fails. In I:P the failure turns into '-', which makes row 53's local branch fail and silently substitutes the DRC figure for a location whose own ANC rate is entered. In Q:AC there is no IFERROR and the failure propagates as an error to the headline rows. So the formulas do not do what the labels describe when the EPI channel delivers nothing, and in one group of columns they do so without any visible sign. How plausible the input is decides how much this matters: the entered EPI rates run from 4% to 47%, and the note on the correlation input mentions stock-outs, so zero for some location is conceivable but is not the present case anywhere. The loud failure in Q:AC would be caught at once; the silent substitution in I:P is the part I would put my name to. Medium confidence because the authors may regard an exact zero as outside the range the sheet was built for.
+
 ### coverage-q61-funding-gap-unused
 
 **Confirmed twice** · category `other` · impact `latent` · author confidence `high` · cells `Coverage!Q62:AC62, Coverage!Q61:AC61`
@@ -620,34 +650,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): confirmed, high confidence (a later review by this model replaces it; not counted).** The five 0.62 inputs imply 3.1 years under E113's division by five. Even the from-birth example allows only three, and the stated prenatal adjustment shortens that interval. The other 16 locations use 2.75/5. I checked the source matches for each exception. The routine coverage matches concern ANC receipt, and the 62% in O110 is DTP3 coverage. AF114 describes a separate unpublished analysis. The discrepancy is verifiable, but the available material cannot tell us which assumption to retain.
 
 > **Review (gpt-6): confirmed, medium confidence.** I independently found five values of 0.62 while comparing each entry against the 2.75/5 derivation in E113. Even three full years from birth gives 0.60 on the note’s assumptions. Coverage row 60 feeds each exception into row 62 without conversion. The four Nigerian exceptions coincide with the locations singled out in AF114 for a different analysis, so this could be a deliberate revision left out of the note. Whence returned no matching documented age-cohort calculation for 62%. I confirm the discrepancy, not a unique numeric correction.
-
-### coverage-i48-zero-epi-coverage
-
-**Confirmed once** · category `logic-slip` · impact `latent` · author confidence `high` · cells `Coverage!I48:AC48, Coverage!I51:AC51, Coverage!I53:AC53`
-
-**Claim.** When EPI net receipt is zero, dividing ANC coverage by EPI coverage in row 48 can break row 53 or silently replace known local ANC coverage with the DRC estimate.
-
-**Evidence.**
-
-- `Inputs!Z108`: `value 0.04`
-- `Inputs!Z107`: `value 0.07`
-- `Coverage!Z48`: `=MIN(1,Z46/Z47)`
-- `Coverage!Z51`: `=Z49+((Z48-Z49)*$H50)`
-- `Coverage!Z53`: `=Z46+(Z47*(1-Z51))`
-- `Coverage!J48`: `=iferror(MIN(1,J46/J47),"-")`
-- `Coverage!J53`: `=iferror((J46+(J47*(1-J51)))*(1+J52),($K$46+($K$47*(1-$K$51)))*(1+J52))`
-- `Inputs!J107`: `value 0.67`
-- `Inputs!J110`: `value 0`
-
-**Expected.** When the EPI rate is numeric zero there are no additional EPI recipients. Keep the local ANC rate and any row 52 adjustment. Preserve the existing fallback for missing country data.
-
-**Explanation.** Row 53 adds EPI recipients without ANC nets to ANC recipients. The overlap conditional on EPI receipt is undefined when that channel supplies no nets, but its contribution is unambiguously zero. No delivery through EPI is a plausible revision to an entered rate, especially for Kogi at 4%. Inputs E109 mentions stockouts. In Q:AC the division error propagates directly. In I:P the text returned by IFERROR leads to an error in the local calculation, triggering the DRC fallback even when ANC is known. A zero DRC EPI input breaks that fallback too. Using zero as a computational placeholder in 48 and 51 for an empty EPI group leaves the union formula intact. The dashes indicating unavailable data still trigger the existing fallback.
-
-**Impact basis.** Recalc showed no changes in rows 48–53 or Main CEA 239 and 260 under current inputs. With Inputs Z108 changed from 0.04 to 0, Z53 and Main CEA Z239 and Z260 return #DIV/0! without the fix. With it they are 0.07, 18.60290423 and 3131.83456. Setting J108 to zero yields J53 of 0.6139577353 and J239 of 16.18081185 without the fix, versus 0.67 and 15.85715812 with ANC alone. Setting K108 to zero also produced #VALUE! in I, K and N:P before correction.
-
-**Proposed fix.** `Coverage!I48:P48` → `=IF(I47=0,0,IFERROR(MIN(1,I46/I47),"-"))`; `Coverage!I51:P51` → `=IF(I47=0,0,IFERROR(I49+((I48-I49)*$H50),"-"))`; `Coverage!Q48:AC48` → `=IF(Q47=0,0,MIN(1,Q46/Q47))`; `Coverage!Q51:AC51` → `=IF(Q47=0,0,Q49+((Q48-Q49)*$H50))`
-
-> **Review (gemini-4-carbon): confirmed, high confidence.** Independently inspected Coverage rows 45-55 and Inputs rows 106-112 (including all cell notes) in givewell-itn-2026. Row 53 computes P(ANC or EPI) = P(ANC) + P(EPI)*(1 - P(ANC | EPI)), where row 51 interpolates P(ANC | EPI) between independence (row 49 = P(ANC)) and maximum overlap (row 48 = MIN(1, P(ANC)/P(EPI))). When EPI ITN coverage (row 47, from Inputs row 108) is 0—a plausible input given low values like Kogi's 4% in Z108 and stockout discussion in note E109—the EPI term contributes 0 additional recipients so P(ANC or EPI) should simply equal P(ANC) (times 1+row 52 in I:P). Instead, dividing by 0 in row 48 causes three bugs: (1) in Q:AC (no IFERROR), #DIV/0! propagates through rows 48, 51, 53 to Main CEA rows 239 and 260; (2) in I:P, IFERROR turns row 48 and row 51 into "-", causing 1-col51 in row 53 to raise #VALUE! and silently trigger the DRC ($K) fallback even when local ANC coverage is known (e.g. Cote d'Ivoire J46=0.67 drops to DRC's 0.6139577353); and (3) if DRC's K108 is 0, #VALUE! breaks I53, K53, and N53:P53. Also verified that the proposed fix (=IF(I47=0,0,...)) preserves the "-" fallback when local inputs hold "-" because "-"=0 evaluates to FALSE.
 
 ### main-cea-h8-disconnected-grant-size
 
