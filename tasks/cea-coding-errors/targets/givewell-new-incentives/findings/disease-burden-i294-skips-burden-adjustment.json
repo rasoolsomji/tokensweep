@@ -1,0 +1,114 @@
+{
+  "id": "disease-burden-i294-skips-burden-adjustment",
+  "snapshot": "b7f657880c4d",
+  "unit": "disease-burden-r0293-r0336",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Disease burden!I294:AV299",
+    "Disease burden!I339:AV344"
+  ],
+  "claim": "The unvaccinated-probability rows for ages 15-49 and 50-74 start from the raw GBD probabilities, skipping the adjustment for expected change in disease burden (-30% and -60%) that the rows just above them apply, whereas the same rows for ages 5-14 start from the adjusted probabilities; the totals in rows 300 and 345 are therefore 1/0.7 and 1/0.4 times the figures Main CEA computes under the same labels.",
+  "evidence": [
+    {
+      "cell": "Disease burden!I249",
+      "formula": "=(I223/((I233*(1-$H241))+(1-I233)))"
+    },
+    {
+      "cell": "Disease burden!I223",
+      "formula": "=I9*(1+$H222)"
+    },
+    {
+      "cell": "Disease burden!I294",
+      "formula": "=(I10/((I277*(1-$H286))+(1-I277)))"
+    },
+    {
+      "cell": "Disease burden!I267",
+      "formula": "=I10*(1+$H266)"
+    },
+    {
+      "cell": "Disease burden!I339",
+      "formula": "=(I11/((I322*(1-$H331))+(1-I322)))"
+    },
+    {
+      "cell": "Disease burden!I312",
+      "formula": "=I11*(1+$H311)"
+    },
+    {
+      "cell": "Disease burden!I300",
+      "value": 0.01108877833
+    },
+    {
+      "cell": "Main CEA!I67",
+      "value": 0.007762144828
+    },
+    {
+      "cell": "Disease burden!I345",
+      "value": 0.0763323106
+    },
+    {
+      "cell": "Main CEA!I80",
+      "value": 0.03053292424
+    }
+  ],
+  "expected": "Rows 294-299 divide rows 267-272 (the 15-to-50 probabilities after the burden adjustment), and rows 339-344 divide rows 312-317, in the way rows 249-254 divide rows 223-228.",
+  "proposed_fix": [
+    {
+      "cell": "Disease burden!I294:AV294",
+      "formula": "=(I267/((I277*(1-$H286))+(1-I277)))"
+    },
+    {
+      "cell": "Disease burden!I295:AV295",
+      "formula": "=(I268/((I278*(1-$H287))+(1-I278)))"
+    },
+    {
+      "cell": "Disease burden!I296:AV296",
+      "formula": "=(I269/((I278*(1-$H288))+(1-I278)))"
+    },
+    {
+      "cell": "Disease burden!I297:AV297",
+      "formula": "=(I270/((I279*(1-$H289))+(1-I279)))"
+    },
+    {
+      "cell": "Disease burden!I298:AV298",
+      "formula": "=(I271/((I280*(1-$H290))+(1-I280)))"
+    },
+    {
+      "cell": "Disease burden!I299:AV299",
+      "formula": "=(I272/((I281*(1-$H291))+(1-I281)))"
+    },
+    {
+      "cell": "Disease burden!I339:AV339",
+      "formula": "=(I312/((I322*(1-$H331))+(1-I322)))"
+    },
+    {
+      "cell": "Disease burden!I340:AV340",
+      "formula": "=(I313/((I323*(1-$H332))+(1-I323)))"
+    },
+    {
+      "cell": "Disease burden!I341:AV341",
+      "formula": "=(I314/((I323*(1-$H333))+(1-I323)))"
+    },
+    {
+      "cell": "Disease burden!I342:AV342",
+      "formula": "=(I315/((I324*(1-$H334))+(1-I324)))"
+    },
+    {
+      "cell": "Disease burden!I343:AV343",
+      "formula": "=(I316/((I325*(1-$H335))+(1-I325)))"
+    },
+    {
+      "cell": "Disease burden!I344:AV344",
+      "formula": "=(I317/((I326*(1-$H336))+(1-I326)))"
+    }
+  ],
+  "explanation": "Each age block of the tab has the same three steps: (a) the probability of dying of each vaccine's causes, scaled by an adjustment for expected change in disease burden by the time the cohort reaches that age; (b) coverage and efficacy for that age group; (c) the probability for an unvaccinated person, which divides the probability by coverage x (1 - efficacy) + (1 - coverage). For ages 5-14, step (c) (rows 249-254) divides the adjusted probabilities of step (a) (rows 223-228). For ages 15-49 and 50-74, step (c) reads the unadjusted GBD rows instead (row 10 where it should be row 267, and so on; row 11 where it should be row 312), so the -30% and -60% adjustments of rows 266 and 311 never reach rows 294-300 and 339-345. Main CEA shows the size of the gap: its rows 67 and 80 carry the same labels as rows 300 and 345 here ('Probability that an unvaccinated 15-year-old / 50-year-old will die of a vaccine-preventable cause...') and compute them from the adjusted probabilities; they equal 0.7 and 0.4 times rows 300 and 345 in every one of the 40 columns, while for ages 5-14 the two tabs agree exactly. The model's results escape because only the shares in rows 303-308 and 348 onward are used downstream, and a factor common to all six vaccines cancels in a share; the unit and dash cells Main CEA!F67, H67, F80, H80 are the only other readers of rows 300 and 345.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with the twelve proposed formulas: Disease burden!I300 0.01108877833 -> 0.007762144828 (-30%, now equal to Main CEA!I67) and I345 0.0763323106 -> 0.03053292424 (-60%, now equal to Main CEA!I80); the share Disease burden!I303 stays 0.6521026253 and Main CEA!I242 (20.03960646) and R242 (1.694686289) do not move. The numbers displayed in rows 294-300 and 339-345 are wrong for their labels, but no output depends on their level."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
