@@ -1,0 +1,49 @@
+{
+  "id": "disease-burden-i189-hib-coverage-typed",
+  "snapshot": "b7f657880c4d",
+  "unit": "disease-burden-r0248-r0291",
+  "category": "hardcoded-value",
+  "cells": [
+    "Disease burden!I189:AV189"
+  ],
+  "claim": "The under-5 Hib coverage row is typed numbers in all 40 location columns, while the four coverage rows around it are links to the Vaccine coverage tab; the typed numbers equal 'Vaccine coverage' row 165 today but will not follow it.",
+  "evidence": [
+    {
+      "cell": "Disease burden!I189",
+      "value": 0.367570668649477
+    },
+    {
+      "cell": "Disease burden!I188",
+      "formula": "='Vaccine coverage'!I164"
+    },
+    {
+      "cell": "Disease burden!I190",
+      "formula": "='Vaccine coverage'!I166"
+    },
+    {
+      "cell": "Vaccine coverage!I165",
+      "formula": "=SUMPRODUCT(I137:I139,$H150:$H152)"
+    },
+    {
+      "cell": "Disease burden!I205",
+      "formula": "=I180/((I189*(1-$H197))+(1-I189))"
+    }
+  ],
+  "expected": "Row 189 links to the Hib row of the Vaccine coverage tab, ='Vaccine coverage'!I165 filled across I:AV, as rows 187, 188, 190, 191 and 192 link to rows 163, 164, 166, 167 and 168.",
+  "proposed_fix": [
+    {
+      "cell": "Disease burden!I189:AV189",
+      "formula": "='Vaccine coverage'!I165"
+    }
+  ],
+  "explanation": "Rows 187 to 192 of Disease burden hold the share of the under-5 GBD population that received each vaccine (BCG, DTP, Hib, PCV, rotavirus, measles). Five of the six rows are links to 'Vaccine coverage' rows 163, 164, 166, 167, 168 in every column. Row 189 (Hib) has no formula in any of I:AV; a script over the tab found it is the only row in the tab's I:AV grid that holds typed numbers. The typed numbers agree with 'Vaccine coverage' row 165 (the Hib row, which the links skip) to within 5e-11 in all 40 columns, so they are a pasted copy of that row's results at some earlier time. Row 189 feeds row 205, the probability that an unvaccinated child dies of Hib-addressable causes before age 5. Because the values are frozen, a change to any coverage input (the MICS Penta doses in Inputs, the survey adjustment, the dose weights) moves DTP coverage in row 188 and the DTP result in row 204 but leaves Hib coverage and row 205 where they were, although Hib is delivered in the same Penta vaccine and 'Vaccine coverage' row 165 uses the same formula as row 164. I looked for a reason for typing the row: there is no note on it, the type cell G189 says 'calc' rather than an input type, and the 5-14 and 15-49 blocks further down do not carry a separate Hib coverage row at all (they reuse the Penta row). The numbers are right today, so this is latent.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with --set \"Disease burden!I189:AV189=='Vaccine coverage'!I165\" alone: I189 0.3675706686 -> 0.3675706686 and I205 0.0008754076945 -> 0.0008754076945 (no change today). With --set 'Inputs!I59=0.6' (Bauchi Penta 1st-dose coverage, 0.423 in the snapshot) and nothing else: I188 0.3675706686 -> 0.4264276621 (+16%), I204 +7.86%, but I189 and I205 +0%. With both --set arguments: I189 0.3675706686 -> 0.4264276621 and I205 0.0008754076945 -> 0.0009313682818 (+6.39%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
