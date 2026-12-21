@@ -1,0 +1,41 @@
+{
+  "id": "summary-diarrhea-and-measles-mo-c20-age-test-on-2022-tab",
+  "snapshot": "5c54e75a141c",
+  "unit": "summary-diarrhea-and-measles-mo-r0001-r0047",
+  "category": "wrong-reference",
+  "cells": [
+    "Summary Diarrhea and Measles Mo!C20:P20"
+  ],
+  "claim": "In C20:P20 the measles numerator filters the 2023 data tab's values by the age column of the 2022 data tab ('GBD 2021 (2022)'!$E:$E) instead of the 2023 tab's own age column; it gives the right figures today only because the two tabs happen to list ages in the same row order.",
+  "evidence": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C20",
+      "formula": "=(filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2022)'!$E:$E=\"<5 years\", 'GBD 2021 (2023)'!$F:$F=\"Measles\",'GBD 2021 (2023)'!$C:$C=C$1))/(filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"<5 years\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1) - filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"0-6 days\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1) - filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"7-27 days\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1))"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C20",
+      "value": 0.02471216123
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!A20",
+      "value": "Share of 1-59mo deaths due to measles, GBD 2021 (year 2022 or 2023)"
+    }
+  ],
+  "expected": "All four ranges in the numerator's FILTER should come from 'GBD 2021 (2023)', as they do in the denominator of the same formula.",
+  "proposed_fix": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C20:P20",
+      "formula": "=(filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"<5 years\", 'GBD 2021 (2023)'!$F:$F=\"Measles\",'GBD 2021 (2023)'!$C:$C=C$1))/(filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"<5 years\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1) - filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"0-6 days\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1) - filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"7-27 days\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1))"
+    }
+  ],
+  "explanation": "Row 20 is the measles share from the 2023 year of GBD 2021 for the 14 countries (the Nigerian states in Q:AK use the 2022 tab, as the label of row 23 and the note on A23 explain). In C20:P20 the numerator is filter(value, age = '<5 years', cause = 'Measles', location = the column's country). The value, cause and location ranges are on 'GBD 2021 (2023)'; the age range is on 'GBD 2021 (2022)'. The three FILTERs in the denominator of the same formula take all four ranges from the 2023 tab. So the numerator decides which row of the 2023 tab is an under-5 row by looking at the same row number on a different tab. I rebuilt the formula from the pasted data with a read-only script, both as written and with the age test on the 2023 tab: all 14 countries give the stored value either way, because the first 280 data rows of the 2022 tab (which has 980) carry the same sequence of ages as the 280 rows of the 2023 tab. That is an accident of how the two downloads were sorted, not something the formula guarantees. It is also the reason recalc.py cannot evaluate these 14 cells (the two whole-column ranges have different lengths), as the target's README notes. I looked for a reason to read the 2022 tab here and found none: the row's other 2022 references are confined to the state columns, which read the 2022 tab throughout.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py keeps the stored values for C20:P20, so I measured this with a read-only script on the snapshot. Today the as-written and corrected formulas agree in all 14 columns (for example C20 = 0.02471216 both ways). To show what the stray reference risks, I shifted the 2022 tab's rows down by one, as inserting a row or re-pasting that tab in another order would: the numerator then picks each country's '28-364 days' measles row instead of '<5 years' in all 14 columns, with no error shown. For Burkina Faso C20 would go 0.024712 -> 0.007019 and the output C33 -0.058648 -> -0.103672; for DRC F33 1.724857 -> 1.534063; for Niger K33 0.370811 -> 0.221053. Row 33 is what the vitamin A model types into Inputs row 140 (33 columns), so a silent change of that size would move its results; with the correction the same shift changes nothing. No number is wrong today."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

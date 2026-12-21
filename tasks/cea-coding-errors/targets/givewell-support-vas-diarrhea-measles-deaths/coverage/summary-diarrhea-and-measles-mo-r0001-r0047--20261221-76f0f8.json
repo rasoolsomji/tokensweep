@@ -1,0 +1,49 @@
+{
+  "unit": "summary-diarrhea-and-measles-mo-r0001-r0047",
+  "snapshot": "5c54e75a141c",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 47) and all notes in full. Read each distinct formula pattern and said what it computes against its label: the GBD shares in rows 3, 4, 7, 19, 20, 21, 39 and 40 (under 5 less the two neonatal age groups, for the cause over all causes), the IGME lookups in rows 5, 22 and 41, the category adjustment in rows 8 and 9 against the note on A9, the weights (1/3, 1/6, 1/2 in both blocks), the national-ratio device for the Nigerian states in rows 14, 15, 26 and 27, the adjustments in rows 16, 28, 31 to 35, and the two sensitivity checks. With read-only scripts on the pasted data tabs: confirmed that every national and state table has one row per location, age and cause, a single sex, metric and year, and contains all 14 countries or all 21 states, so no FILTER can return more than one match or miss a location; confirmed the year of each table against the tab it sits on; confirmed the IGME tables are fractions for 1-59 months (and under 5 for the second) covering 2016 to 2021, so row 22's '>=2017' is five years; rebuilt row 20 for all 14 countries as written and as corrected; reproduced rows 27 and 33 by hand for three countries. Checked the 33 typed values in the vitamin A model's Inputs row 140 against row 33 here: each equals the column of the location named in the model's own header.",
+  "not_checked": "The pasted GBD and IGME figures against their publishers. Rows 3, 4, 19 and 21 number by number (recalc.py reproduces them, and I checked their structure and the uniqueness of every lookup, but did not recompute each of the 140 values by hand). The size of the weights and of the 10% in row 9, which are judgements.",
+  "findings": [
+    "summary-diarrhea-and-measles-mo-c20-age-test-on-2022-tab",
+    "summary-diarrhea-and-measles-mo-c46-unadjusted-igme"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Summary Diarrhea and Measles Mo!C20:AK20",
+      "suspicion": "Row 20's numerator does not subtract neonatal measles deaths, unlike rows 19 and 21.",
+      "why_dismissed": "The 2022 and 2023 tabs hold measles rows only for 'under 5' and '28-364 days': there are no neonatal measles rows to subtract, and measles deaths in the first month are in any case nil in GBD. The formula could not be written like row 19 on these tabs."
+    },
+    {
+      "cells": "Summary Diarrhea and Measles Mo!P26, Summary Diarrhea and Measles Mo!Q27:AK27",
+      "suspicion": "For the Nigerian states the national ratio in row 26 is built with Nigeria's 2023 figure (P20) while the states' own figures in row 20 are for 2022.",
+      "why_dismissed": "The label of row 23 and the note on A23 say 2022 is used for states because 2023 is not published subnationally. A stated approximation."
+    },
+    {
+      "cells": "Summary Diarrhea and Measles Mo!F28, Summary Diarrhea and Measles Mo!I28, Summary Diarrhea and Measles Mo!O28",
+      "suspicion": "The measles adjustment is above 1,000% for DRC, Madagascar and Uganda.",
+      "why_dismissed": "It is the ratio of a best guess that leans on IGME and on 2023 to GBD's 2021 figure, which the note on A20 says was unusually low; the arithmetic is right (I reproduced DRC's row 33 by hand)."
+    },
+    {
+      "cells": "Summary Diarrhea and Measles Mo!C5:P5",
+      "suspicion": "The IGME tables give their unit as '%' but the values are fractions (0.124 for Burkina Faso).",
+      "why_dismissed": "The values are plainly fractions of 1 and are used as such; the unit text is the publisher's."
+    },
+    {
+      "cells": "Summary Diarrhea and Measles Mo!C42:P42",
+      "suspicion": "The weights are anchored by column only ($B11) here and fully ($B$11) elsewhere.",
+      "why_dismissed": "The formula sits in one row and reads the right three cells."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "GBD 2021 (2023)!X4:AF817",
+      "note": "The Nigerian-states block on the 2023 data tab holds year 2021 values (814 rows, all with Year = 2021), under a heading that names no year. Nothing reads it today: the state columns of row 20 read the 2022 tab. If someone later points a state formula at this block expecting 2023 they will get 2021."
+    }
+  ],
+  "feedback": "This was a first pass on the unit. recalc.py keeps stored values for row 20 because of the mixed-length ranges; that limitation is itself the symptom of the slip filed here, so a mechanical lead for 'FILTER whose ranges come from different tabs' would have pointed straight at it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
