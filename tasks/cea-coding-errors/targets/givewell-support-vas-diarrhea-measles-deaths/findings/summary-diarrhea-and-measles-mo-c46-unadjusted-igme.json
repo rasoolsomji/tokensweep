@@ -1,0 +1,64 @@
+{
+  "id": "summary-diarrhea-and-measles-mo-c46-unadjusted-igme",
+  "snapshot": "5c54e75a141c",
+  "unit": "summary-diarrhea-and-measles-mo-r0001-r0047",
+  "category": "wrong-reference",
+  "cells": [
+    "Summary Diarrhea and Measles Mo!C46",
+    "Summary Diarrhea and Measles Mo!E46",
+    "Summary Diarrhea and Measles Mo!J46",
+    "Summary Diarrhea and Measles Mo!P46"
+  ],
+  "claim": "The 'ignore GBD 2019' sensitivity check averages GBD 2021 with the unadjusted IGME share in row 5, where the main calculation in row 15 uses the IGME share adjusted for differences in disease categories (row 9), so the check also drops that adjustment and overstates how much GBD 2019 matters.",
+  "evidence": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C46",
+      "formula": "=average.weighted(C3,$B$11,C5,$B$13)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C15",
+      "formula": "=C3*$B$11+C4*$B$12+C9*$B$13"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C9",
+      "formula": "=C5*(1-C8)*(1/0.9)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!A45",
+      "value": "Sensitivity check: ignore GBD 2019"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C47",
+      "formula": "=C46/C3 - 1"
+    }
+  ],
+  "expected": "Row 46 should differ from row 15 only by leaving out GBD 2019: a weighted average of C3 and C9 with the weights in B11 and B13.",
+  "proposed_fix": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C46",
+      "formula": "=average.weighted(C3,$B$11,C9,$B$13)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!E46",
+      "formula": "=average.weighted(E3,$B$11,E9,$B$13)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!J46",
+      "formula": "=average.weighted(J3,$B$11,J9,$B$13)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!P46",
+      "formula": "=average.weighted(P3,$B$11,P9,$B$13)"
+    }
+  ],
+  "explanation": "Rows 45 to 47 are headed 'Sensitivity check: ignore GBD 2019', and row 46 carries the same label as row 15, 'Best guess share of 1-59mo deaths due to diarrhea'. Row 15 combines GBD 2021 (row 3), GBD 2019 (row 4) and IGME as adjusted in row 9; the note on A9 explains why the raw IGME share in row 5 is not comparable with GBD's until it is adjusted. Row 46 drops GBD 2019, as intended, but takes IGME from row 5, the raw series. The check therefore changes two things at once. With row 9 in its place the 'ignore GBD 2019' adjustments in row 47 would be -9.5%, +24.6%, +43.0% and +8.0% for Burkina Faso, Cote d'Ivoire, Mali and Nigeria, close to the main adjustments in row 16 (-7.2%, +24.1%, +41.0%, +12.4%), which is the reassurance a sensitivity check of this kind is meant to give. As written it shows +5.0%, +52.9%, +95.0% and +11.4%, and almost all of that gap comes from the missing category adjustment, not from GBD 2019. The other sensitivity check (rows 39 to 44, under-5 shares) uses a raw IGME series too, but there no adjusted under-5 series exists; here one does. I cannot rule out that the authors wanted the raw series, which is why my confidence is medium: the row is filled for only four columns and may predate row 9.",
+  "impact": {
+    "size": "latent",
+    "basis": "By hand from the stored values, replacing row 5 with row 9: C46 0.120618 -> 0.104002 and C47 0.049771 -> -0.094836; E46 0.132289 -> 0.107795 and E47 0.529219 -> 0.246080; J46 0.123591 -> 0.090653 and J47 0.949904 -> 0.430241; P46 0.210246 -> 0.203760 and P47 0.114359 -> 0.079982. trace.py lists no reader of rows 46 and 47, and the model copies row 33 only, so no model input changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
