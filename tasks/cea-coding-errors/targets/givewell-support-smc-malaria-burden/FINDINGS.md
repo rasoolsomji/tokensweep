@@ -22,6 +22,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Nigeria!BL18:BL19` | [Nigeria!BL18:BL19 apply national age ratios to pooled all-age incidence instead of weighting the nine state GBD incidence rates for each age group.](#nigeria-bl18-ignores-state-incidence) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Uganda!H57:H58, Uganda!K60:K61` | [The Karamoja trend filters list just four districts, dropping available values for Abim, Kaabong and Napak and comparing seven districts with four in H58.](#uganda-h57-missing-karamoja-districts) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Burkina Faso!A44, Chad (currently funded areas)!A44, Chad (e` | [The A44 notes on all nine country tabs say regional rates are proportional to all-age malaria mortality, although row 44 holds only a national estimate and rows 49–52 weight several measures and regress toward the nation](#burkina-faso-a44-regional-method-note) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Chad (currently funded areas)!A8, Chad (currently funded are` | [The MAP source notes in A8 and A17 on eight non-Uganda tabs, and A38 on three of them, point readers to Uganda's country page even though the formulas select each tab's own country.](#chad-currently-funded-areas-a8-uganda-map-links) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Chad (expansion areas)!A9, Nigeria!A9` | [The source note on A9, early neonatal malaria deaths, gives a Wikipedia page listing Chad's regions (and, on the Nigeria tab, Nigeria's states), but the row holds GBD 2021 deaths shared out by MAP totals.](#chad-expansion-areas-a9-population-link-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Burkina Faso!A15, Chad (currently funded areas)!A15, Chad (e` | [The repeated A15 note describes regional malaria deaths at age five and above as allocated by the national age distribution of incidence, but the MAP calculations use the age distribution of deaths.](#mozambique-a15-death-shares-mislabeled) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Mozambique!D5, Mozambique!I5, Mozambique!D23, Mozambique!I23` | [The DHS (2022-23) headings on Mozambique also cover row 23, whose national and Nampula microscopy values both come from the 2011 DHS.](#mozambique-d23-microscopy-survey-year) | 1 confirm, 0 refute, 0 unclear |
@@ -29,7 +30,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Mozambique!I61, Burkina Faso!H61, Burkina Faso!K61, Burkina ` | [The regional DHS notes on row 61 in Mozambique, Burkina Faso, Côte dIvoire and DRC describe the older survey comparison in row 60 even though row 61 includes the current estimate.](#mozambique-i61-dhs-comparison-note) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Nigeria!A42` | [The subnational rationale in Nigeria!A42 presents Bauchi’s exceptional IGME, GBD and DHS weights as the general weights for Nigeria.](#nigeria-a42-bauchi-weights-generalized) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Uganda!A5, Uganda!A8:A12, Uganda!A15, Uganda!A18:A19` | [The notes on these Uganda row labels say the national figures come from GBD 2021, but the GBD column holds typed GBD 2022 figures.](#uganda-a5-notes-cite-gbd-2021) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Chad (currently funded areas)!A8, Chad (currently funded are` | [The MAP source notes in A8 and A17 on eight non-Uganda tabs, and A38 on three of them, point readers to Uganda's country page even though the formulas select each tab's own country.](#chad-currently-funded-areas-a8-uganda-map-links) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Chad (currently funded areas)!K22, Chad (currently funded ar` | [The ENIPT notes on 36 regional prevalence cells on the two Chad tabs call the observations national, although the national figure is 40.9% and these values vary by area.](#chad-currently-funded-areas-k22-regional-prevalence-notes) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Chad (expansion areas)!J59, Chad (expansion areas)!O59, Chad` | [Twenty regional DHS cells in row 59 on the two Chad tabs and Uganda query IGME using blank location keys and should carry the same unavailable marker as the other DHS columns.](#chad-expansion-areas-j59-igme-in-dhs) | 0 confirm, 0 refute, 0 unclear |
 
@@ -496,6 +496,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gemini-4-carbon): confirmed, high confidence.** Independently traced cell A44 and inspected rows 38-53 across all nine country tabs (Burkina Faso, Chad (currently funded areas), Chad (expansion areas), Cote dIvoire, DRC, Mozambique, Nigeria, South Sudan, and Uganda). Every A44 cell carries the note 'National-level data from GBD 2021 [GBD 2022 on Uganda]. Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas).' In reality, on all nine tabs row 44 contains only the national GBD under-5 malaria mortality rate in C44 while every regional column on row 44 holds "-" (no regional formulas on row 44). In the actual subnational mortality block in rows 49-52, regional rates are computed by taking a weighted average (row 50) of relative subnational-vs-national differences across multiple indicators (row 49—including IGME, DHS, MAP all-ages mortality, GBD, and LBD under-5 mortality, with Nigeria's Bauchi assigning M42 = 0% weight to all-ages malaria mortality M49) and then shrinking toward the national rate via the regression parameter in row 51 (=$C$47*(1+col50*(1+col51))). The A44 note misdescribes both the contents of row 44 and the regional calculation method.
 
+### chad-currently-funded-areas-a8-uganda-map-links
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Chad (currently funded areas)!A8, Chad (currently funded areas)!A17, Chad (currently funded areas)!A38, Burkina Faso!A8, Burkina Faso!A17, Chad (expansion areas)!A8, Chad (expansion areas)!A17, Côte dIvoire!A8, Côte dIvoire!A17, DRC!A8, DRC!A17, Mozambique!A8, Mozambique!A17, Nigeria!A8, Nigeria!A17, Nigeria!A38, South Sudan!A8, South Sudan!A17, South Sudan!A38`
+
+**Claim.** The MAP source notes in A8 and A17 on eight non-Uganda tabs, and A38 on three of them, point readers to Uganda's country page even though the formulas select each tab's own country.
+
+**Evidence.**
+
+- `Chad (currently funded areas)!B4`: `value 'Chad'`
+- `Chad (currently funded areas)!I4`: `value 'Bahr El Ghazal'`
+- `Chad (currently funded areas)!L8`: `=filter('Source MAP estimates'!$AF$4:$AF,'Source MAP estimates'!$Z$4:$Z=$B$4,'Source MAP estimates'!$AA$4:$AA=I$4,'Source MAP estimates'!$AE$4:$AE="2021")`
+- `Source MAP estimates!Z1486`: `value 'Chad'`
+- `Source MAP estimates!AA1486`: `value 'Bahr El Ghazal'`
+- `Source MAP estimates!AF1486`: `value 163.6818759`
+- `Chad (currently funded areas)!L17`: `value 17889.0388`
+- `Source MAP estimates!P1486`: `value 178.890388`
+- `Chad (currently funded areas)!L38`: `value 34.6583`
+- `Source MAP estimates!H1486`: `value 34.6583`
+
+**Expected.** Use the dataset link https://data.malariaatlas.org/ already given in Source MAP estimates A1 and the three table headings, or cite the corresponding country in each note.
+
+**Explanation.** All 19 notes repeat the country-specific path /trends/country/UGA from the Uganda tab. In rows 17 and 38 this is the entire note. In each listed row the MAP filters select the country in B4. For example, the three Bahr El Ghazal values come from the Chad records in source row 1486, including conversion of cases per thousand to cases per 100,000. The source sheet itself gives a general download link for these tables. A reader following the country reference has been directed to a different geography. The calculations select the intended countries.
+
+**Impact basis.** Source citations only. Recalc.py shows Chad AK8 at 2389.220874, AK17 at 21261.56602 and AK38 at 56.84111276. Changing note text leaves all three and every model input unchanged.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Checked the notes of all nine country tabs in snapshot/notes. On every one, the note on A8 reads 'National-level data from GBD 2021. Regional data from Malaria Atlas Project: https://malariaatlas.org/trends/country/UGA' and the note on A17 is that link alone; on 'Chad (currently funded areas)', Nigeria and South Sudan the A17 note is shared with A38. That matches the 19 cells listed (eight non-Uganda tabs for A8 and A17, three for A38). UGA is Uganda's country page, and it is right only on the Uganda tab, which looks like the template the others were copied from. I then checked the formulas the notes describe: in each tab the MAP filters in rows 8 and 17 match 'Source MAP estimates' column Z (or J) against $B$4, and B4 holds the tab's own country (Burkina Faso, Chad, Cote d'Ivoire, Democratic Republic of the Congo, Mozambique, Nigeria, South Sudan). So the numbers are for the right country and only the citation is wrong. I looked for an innocent reading and found none: the link is country-specific, not a general landing page, and the same tabs cite the general address https://data.malariaatlas.org/ on A14 and in 'Source MAP estimates'!A1 where a general one was meant. The slip is real and the category and impact are right; it is a citation slip of very small consequence, since a reader sees at once that the page is Uganda's.
+
 ### chad-expansion-areas-a9-population-link-note
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Chad (expansion areas)!A9, Nigeria!A9`
@@ -725,31 +752,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gemini-4-carbon): confirmed, high confidence.** Recovered and verified the exact formulas and notes in DRC!D27, H27:Q27, D58, and H58:Q58 against Source DHS estimates. DRC!D27 (=92-24 = 68) is the 2023-24 DHS national 1-59 month death probability for the five years preceding the survey, and DRC!D58 compares D27 against the matching five-year window from the 2013-14 DHS national row (104-28 = 76), giving 68/76 - 1 = -0.1052631579 (-10.5%). Because 2023-24 provincial DHS mortality was unavailable, H27, K27, N27, and Q27 proxy current subnational mortality as (Katanga_2013_10yr / National_2013_10yr) * $D$27 = ((121-35)/(112-30)) * 68 = (86/82)*68 = 71.31707317 (explained in note H27). However, the diagnostic trend formula in H58, K58, N58, and Q58 then divides H27 by Katanga_2013_10yr (86) minus 1: ((86/82)*68)/86 - 1 = 68/82 - 1 = -0.1707317073 (-17.1%). Katanga's rate cancels out identically, leaving a comparison of the 2023-24 national 5-year figure (68) against the 2013-14 national 10-year figure (82), which carries zero provincial signal and mixes recall windows.
 
 > **Review (gpt-6): refuted, high confidence.** The cancellation is real, but the notes explain it. H27 explicitly acknowledges five-year versus ten-year periods and holds the subnational-to-national ratio fixed at its 2013–14 level because new provincial data are unavailable. All four areas belonged to Katanga. The note attached to H58, K58, N58 and Q58 specifies the comparison of the estimate used above with the previous DHS estimate. For H58 that is (68 × 86/82)/86 − 1, exactly what the formula returns. The limitation on interpreting this as independent local evidence follows from the stated proxy. The snapshot supplies no evidence of an unintended formula.
-
-### chad-currently-funded-areas-a8-uganda-map-links
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Chad (currently funded areas)!A8, Chad (currently funded areas)!A17, Chad (currently funded areas)!A38, Burkina Faso!A8, Burkina Faso!A17, Chad (expansion areas)!A8, Chad (expansion areas)!A17, Côte dIvoire!A8, Côte dIvoire!A17, DRC!A8, DRC!A17, Mozambique!A8, Mozambique!A17, Nigeria!A8, Nigeria!A17, Nigeria!A38, South Sudan!A8, South Sudan!A17, South Sudan!A38`
-
-**Claim.** The MAP source notes in A8 and A17 on eight non-Uganda tabs, and A38 on three of them, point readers to Uganda's country page even though the formulas select each tab's own country.
-
-**Evidence.**
-
-- `Chad (currently funded areas)!B4`: `value 'Chad'`
-- `Chad (currently funded areas)!I4`: `value 'Bahr El Ghazal'`
-- `Chad (currently funded areas)!L8`: `=filter('Source MAP estimates'!$AF$4:$AF,'Source MAP estimates'!$Z$4:$Z=$B$4,'Source MAP estimates'!$AA$4:$AA=I$4,'Source MAP estimates'!$AE$4:$AE="2021")`
-- `Source MAP estimates!Z1486`: `value 'Chad'`
-- `Source MAP estimates!AA1486`: `value 'Bahr El Ghazal'`
-- `Source MAP estimates!AF1486`: `value 163.6818759`
-- `Chad (currently funded areas)!L17`: `value 17889.0388`
-- `Source MAP estimates!P1486`: `value 178.890388`
-- `Chad (currently funded areas)!L38`: `value 34.6583`
-- `Source MAP estimates!H1486`: `value 34.6583`
-
-**Expected.** Use the dataset link https://data.malariaatlas.org/ already given in Source MAP estimates A1 and the three table headings, or cite the corresponding country in each note.
-
-**Explanation.** All 19 notes repeat the country-specific path /trends/country/UGA from the Uganda tab. In rows 17 and 38 this is the entire note. In each listed row the MAP filters select the country in B4. For example, the three Bahr El Ghazal values come from the Chad records in source row 1486, including conversion of cases per thousand to cases per 100,000. The source sheet itself gives a general download link for these tables. A reader following the country reference has been directed to a different geography. The calculations select the intended countries.
-
-**Impact basis.** Source citations only. Recalc.py shows Chad AK8 at 2389.220874, AK17 at 21261.56602 and AK38 at 56.84111276. Changing note text leaves all three and every model input unchanged.
 
 ### chad-currently-funded-areas-k22-regional-prevalence-notes
 

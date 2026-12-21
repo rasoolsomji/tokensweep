@@ -20,9 +20,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed twice | none | `Simple CEA!I17:AB17` | [Simple CEA!I17:AB17 (deaths averted under five) multiplies row 11 (people reached) instead of row 13 (additional children receiving SMC as a result of the program), so rows 12-13 feed nothing and the counterfactual-cover](#simple-cea-i17-skips-additional-children) | 2 confirm, 0 refute, 0 unclear (+3 not counted) |
 | Confirmed once | none | `Counterfactual malaria!C32, Inputs!C35` | [The two section headings describe the proportion of malaria deaths in SMC-eligible children, but the calculation is the ratio of deaths at age 5 and older to deaths at ages 3–59 months.](#counterfactual-malaria-c32-ratio-called-proportion) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!C99` | [The note on Inputs!C99 points to a nonexistent “Supplemental intervention-level adjustments” tab in this model instead of the SMC tab of the separate workbook linked at AE100.](#inputs-c99-missing-adjustments-tab) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `LeverageFunging!E4, Counterfactual malaria!E4, Inputs!E4, Co` | [Five display labels name “Main calcs” as the source of the final cost-effectiveness estimate, but there is no such tab and all five displays pull from Main CEA row 193.](#leveragefunging-e4-incorrect-source-tab) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!J17` | [The source link in the Chad cycles note at J17 points to the combined 2026–27 estimate in H28, while the note and the entered value use the 2027 estimate in G28.](#inputs-j17-links-combined-years) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!K17` | [The Côte d’Ivoire note on K17 specifies 2027 but links to G28 in the 2026 column instead of H28 in the 2027 column.](#inputs-k17-links-previous-year) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `LeverageFunging!E4, Counterfactual malaria!E4, Inputs!E4, Co` | [Five display labels name “Main calcs” as the source of the final cost-effectiveness estimate, but there is no such tab and all five displays pull from Main CEA row 193.](#leveragefunging-e4-incorrect-source-tab) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
 
@@ -456,6 +456,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gemini-4-carbon): confirmed, high confidence.** Independently read Inputs rows 99-106 (and the cell note on Inputs!C99), verified the nine tabs of givewell-smc (Key, Main CEA, Counterfactual malaria, LeverageFunging, Inputs, GBD estimates, Simple CEA, Confidence intervals, Sensitivity analysis), and inspected the cited source workbook 1YgMgML21R ('GW's supplemental intervention-level adjustments', linked in Inputs!AE100:AE102 and AE104:AE106). The final sentence of the note on Inputs!C99 states: 'The "Supplemental intervention-level adjustments" tab of this spreadsheet includes more details on how these adjustments are calculated and some brief justifications.' No such tab exists in givewell-smc; instead, those exact 3-criteria scoring tables and notes live on the SMC tab of 1YgMgML21R (where SMC!A1 is titled 'Supplemental intervention-level adjustments', SMC!M11=0.09 matches Inputs!H100, M12=0.09 matches H101, M13=0.05 matches H102, and M14=-0.04 matches H106). Filing this stale note under label-mismatch with impact 'none' follows TASK.md.
 
+### leveragefunging-e4-incorrect-source-tab
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `LeverageFunging!E4, Counterfactual malaria!E4, Inputs!E4, Confidence intervals!A5, Sensitivity analysis!A5`
+
+**Claim.** Five display labels name “Main calcs” as the source of the final cost-effectiveness estimate, but there is no such tab and all five displays pull from Main CEA row 193.
+
+**Evidence.**
+
+- `Key!E4`: `value 'Main CEA'`
+- `LeverageFunging!E4`: `value 'Final cost-effectiveness estimate (pulled from "Main calcs" sheet for visibility)'`
+- `Confidence intervals!A5`: `value 'Final cost-effectiveness estimate (pulled from "Main calcs" sheet)'`
+- `LeverageFunging!I4`: `='Main CEA'!I193`
+- `Counterfactual malaria!I4`: `='Main CEA'!I193`
+- `Inputs!I4`: `='Main CEA'!I193`
+- `Confidence intervals!F5`: `='Main CEA'!I193`
+- `Sensitivity analysis!F5`: `='Main CEA'!I193`
+
+**Expected.** Replace “Main calcs” with “Main CEA” in the five labels. Keep the links to row 193.
+
+**Explanation.** These labels quote a sheet name to help readers locate the estimate. The Key lists Main CEA, and none of the nine tabs is called Main calcs. All 106 references across these display rows lead to Main CEA, including the first and last of the grouped estimates on both uncertainty tabs. A reader following the quoted tab name cannot locate the stated source by name.
+
+**Impact basis.** Trace shows zero readers for all five labels. Recalc with corrected source names left all 20 locations in Main CEA rows 193 and 214 unchanged, including I193 at 13.31086766 and I214 at 4892.955942. LeverageFunging!I4 and Sensitivity analysis!F5 both stayed at 13.31086766.
+
+**Proposed fix.** `LeverageFunging!E4` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet for visibility)`; `Counterfactual malaria!E4` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet for visibility)`; `Inputs!E4` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet for visibility)`; `Confidence intervals!A5` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet)`; `Sensitivity analysis!A5` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Searched every tab of the snapshot for the text 'Main calcs'. It occurs in exactly the five cells listed: E4 of 'Counterfactual malaria', 'LeverageFunging' and 'Inputs', and A5 of 'Confidence intervals' and 'Sensitivity analysis'. The workbook's nine tabs (snapshot/meta.json) are Key, Main CEA, Counterfactual malaria, LeverageFunging, Inputs, GBD estimates, Simple CEA, Confidence intervals and Sensitivity analysis: none is called 'Main calcs'. The cells beside the labels read 'Main CEA' row 193 (I4 and AB4 on the three model tabs, F5 on the two uncertainty tabs), and Main CEA!E193 is the final cost-effectiveness row, so the label is right about what the number is and wrong only about the name of the tab it comes from. I looked for an innocent reading. 'Main calcs' is not used as a general term anywhere else in the workbook, the labels put it in quotation marks as a sheet name, and the Key calls the tab 'Main CEA'. The same wording appears in the sister models in this repository (givewell-itn, givewell-itn-2026, givewell-vas, givewell-new-incentives), each of which also has a 'Main CEA' tab and no 'Main calcs' tab. I read that as a label carried over from a shared template after the tab was renamed, not as a deliberate choice: repeating it does not make the name exist. The slip is real, and of very small consequence, since a reader will find 'Main CEA' without help. Category and impact are right.
+
 ### main-cea-i70-inherits-under5-vaccine-cut
 
 **Disputed** · category `other` · impact `moderate` · author confidence `medium` · cells `Main CEA!I70:AB70`
@@ -578,31 +605,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** I found this while reviewing the 2025 Côte d’Ivoire cost summary and checking which projections flow into the model. The note explicitly selects 2027 to represent steady state, consistent with year three in the K11, K13 and K16 notes. Its gid 1064691828 identifies Cote DIvoire analysis. Whence skips small integers so I checked the year headings and the cycle counts directly. G28 takes the 2026 projection from C5 and H28 the 2027 projection from D5. Both yield five. Only the link needs updating.
 
 **Impact basis.** A note URL has no arithmetic effect. Recalc with K17 kept at the intended 5 shows K193 unchanged at 8.518485599 and K214 unchanged at 8014.888329 in Main CEA.
-
-### leveragefunging-e4-incorrect-source-tab
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `LeverageFunging!E4, Counterfactual malaria!E4, Inputs!E4, Confidence intervals!A5, Sensitivity analysis!A5`
-
-**Claim.** Five display labels name “Main calcs” as the source of the final cost-effectiveness estimate, but there is no such tab and all five displays pull from Main CEA row 193.
-
-**Evidence.**
-
-- `Key!E4`: `value 'Main CEA'`
-- `LeverageFunging!E4`: `value 'Final cost-effectiveness estimate (pulled from "Main calcs" sheet for visibility)'`
-- `Confidence intervals!A5`: `value 'Final cost-effectiveness estimate (pulled from "Main calcs" sheet)'`
-- `LeverageFunging!I4`: `='Main CEA'!I193`
-- `Counterfactual malaria!I4`: `='Main CEA'!I193`
-- `Inputs!I4`: `='Main CEA'!I193`
-- `Confidence intervals!F5`: `='Main CEA'!I193`
-- `Sensitivity analysis!F5`: `='Main CEA'!I193`
-
-**Expected.** Replace “Main calcs” with “Main CEA” in the five labels. Keep the links to row 193.
-
-**Explanation.** These labels quote a sheet name to help readers locate the estimate. The Key lists Main CEA, and none of the nine tabs is called Main calcs. All 106 references across these display rows lead to Main CEA, including the first and last of the grouped estimates on both uncertainty tabs. A reader following the quoted tab name cannot locate the stated source by name.
-
-**Impact basis.** Trace shows zero readers for all five labels. Recalc with corrected source names left all 20 locations in Main CEA rows 193 and 214 unchanged, including I193 at 13.31086766 and I214 at 4892.955942. LeverageFunging!I4 and Sensitivity analysis!F5 both stayed at 13.31086766.
-
-**Proposed fix.** `LeverageFunging!E4` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet for visibility)`; `Counterfactual malaria!E4` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet for visibility)`; `Inputs!E4` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet for visibility)`; `Confidence intervals!A5` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet)`; `Sensitivity analysis!A5` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet)`
 
 ### inputs-q30-state-rates-not-gbd
 
