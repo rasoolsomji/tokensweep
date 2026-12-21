@@ -1,0 +1,37 @@
+{
+  "unit": "estimated-acm-in-nigeria-r0001-r0048",
+  "snapshot": "0894f5183b39",
+  "completed": true,
+  "checked": "The 74 formulas (N7:N43, O7:O43): one pattern per column; N weights the zonal GBD mean (E), zonal UN IGME mean (G) and zonal MICS average (I) by B2, B3 and B4, matching the weight labels, and O is N/D - 1. The rest of the tab is typed, so I recomputed it from its own columns for all 37 states: K = I + J, L = 0.4*D + 0.2*F + 0.4*K and M = L/D - 1 hold to rounding error in every row; E and G equal the population-weighted (column C) zonal means of D and F for all six zones; the zone assigned to each state is right (checked against Nigeria's six geopolitical zones, from memory). Group rows 46-48: D, F, H and L equal population-weighted means over the states listed in the notes (PMI, Global Fund) and over all 37; M46 and M47 equal L/D - 1. C7 matches the cited population workbook (1M8oDu73Yc Nigeria!AE11). Other tabs read only columns A, D, F and K of rows 7-43.",
+  "not_checked": "The typed GBD, UN IGME and MICS probabilities (D, F, H, I, J) against their sources: whence.py finds no match in sources/ and the surveys are outside the repository. Population figures C8:C43 beyond the one traced. Whether zonal MICS averages (I) are the survey's own zone estimates; they are not the population-weighted means of column H.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Estimated ACM in Nigeria!M48"
+      ],
+      "suspicion": "The All States adjustment (0.0979) is not L48/D48 - 1 (0.0935), although the two group rows above it are computed that way.",
+      "why_dismissed": "M48 equals the population-weighted mean of the 37 state adjustments in M7:M43 (0.09794), so it is a different aggregation of the same data, not a slip of arithmetic. It is typed, no formula reads it, and I found no model cell that uses an all-Nigeria adjustment from this tab. Recorded here in case a later use of row 48 makes the difference (0.4 percentage points) matter."
+    },
+    {
+      "cells": [
+        "Estimated ACM in Nigeria!G6"
+      ],
+      "suspicion": "Column G has no header.",
+      "why_dismissed": "Its values are the zonal means of column F, parallel to E for D; only the unread N column uses it."
+    },
+    {
+      "cells": [
+        "Estimated ACM in Nigeria!N7:O43"
+      ],
+      "suspicion": "Mechanical lead: nothing reads the formula columns.",
+      "why_dismissed": "They are a labelled alternative ('zonal mean only method') shown beside the main estimate for comparison."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Most of this tab's logic sits in typed values (L, M, E, G and the group rows), so the unit's 74 formulas are the least consequential part. Recomputing typed columns from their neighbours was the useful check here.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
