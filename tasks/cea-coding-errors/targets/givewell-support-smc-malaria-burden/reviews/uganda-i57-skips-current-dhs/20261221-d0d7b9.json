@@ -1,0 +1,37 @@
+{
+  "finding": "uganda-i57-skips-current-dhs",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently while auditing uganda-r0049-r0078, before looking at filed findings, and write this in place of a duplicate finding. For Uganda the DHS figures the analysis uses are typed from the 2022 report (D27 =52-22, I27 =56-7) because that survey is not in the pasted table, whose first two Uganda surveys are 2016 and 2011. The national sense-checks were adapted for this: D58 divides D27 by the first survey in the table (2022 against 2016) and D57 compares the first with the second (2016 against 2011), which is what their notes describe. The Karamoja cells were left as the template has them: I58 compares the first survey in the table with the second (72/124 - 1, 2016 against 2011) and I57 the second with a third that does not exist, so it shows '-'. The notes on I57 and I58 are the same as on D57 and D58, so I58 is meant to be the current estimate against the previous one, 49/72 - 1. The prevalence rows 60 and 61 need no such shift, because there the estimate in use (2018-19 MIS) is itself in the table, and they are consistent between D and I.",
+  "impact_check": "My own recalc.py run with I58 set to iferror(I27/(first Karamoja under-5 rate minus first Karamoja neonatal rate)-1,\"-\"): I58 -0.4193548387 -> -0.3194444444; H52 stays 248.488577. By hand, I57 corrected is 72/124 - 1 = -0.4193548387, the value I58 shows today. trace.py lists no reader of I57 or I58. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Uganda!I27",
+      "formula": "=56-7"
+    },
+    {
+      "cell": "Uganda!D27",
+      "formula": "=52-22"
+    },
+    {
+      "cell": "Source DHS estimates!H13667",
+      "value": 102
+    },
+    {
+      "cell": "Source DHS estimates!F13667",
+      "value": 30
+    },
+    {
+      "cell": "Source DHS estimates!H13772",
+      "value": 153
+    },
+    {
+      "cell": "Source DHS estimates!F13772",
+      "value": 29
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

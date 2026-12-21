@@ -1,0 +1,25 @@
+{
+  "finding": "mozambique-b78-fixed-indirect-multiplier",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently on the Uganda tab while auditing uganda-r0049-r0078, before looking at filed findings, and write this in place of a duplicate finding. B76 is B74*(1+B75), the share of deaths due to malaria directly and indirectly. When B76 exceeds the cap B77, B78 is meant to return the indirect-per-direct ratio that brings the total down to the cap, which is B77/B74 - 1. The formula gets B74 back by dividing B76 by a typed 1.75, which equals 1+B75 only while B75 is 0.75. B75 is labelled the 'current standard assumption', so it is an input the authors expect to revise, and it is itself written as a formula (=0.75) in its own cell for that purpose. With any other B75 the cap branch returns the wrong ratio. Nothing in the notes explains a fixed 1.75.",
+  "impact_check": "My own recalc.py runs on the Uganda tab. As stored, B76 = 0.4806544687 is under the cap of 0.8, so B78 = B75 = 0.75 and the slip is dormant. With B75 = 1 and B77 = 0.5: B76 = 0.5493193928 and B78 as written = 0.5928802287, which gives a total of 0.2746596964 x 1.5928802287 = 0.4375, not the cap of 0.5; the correct value is 0.5/0.2746596964 - 1 = 0.8204. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Uganda!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)"
+    },
+    {
+      "cell": "Uganda!B76",
+      "formula": "=B74*(1+B75)"
+    },
+    {
+      "cell": "Uganda!B75",
+      "formula": "=0.75"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
