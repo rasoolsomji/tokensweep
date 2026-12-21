@@ -20,9 +20,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed twice | none | `Simple CEA!I17:AB17` | [Simple CEA!I17:AB17 (deaths averted under five) multiplies row 11 (people reached) instead of row 13 (additional children receiving SMC as a result of the program), so rows 12-13 feed nothing and the counterfactual-cover](#simple-cea-i17-skips-additional-children) | 2 confirm, 0 refute, 0 unclear (+3 not counted) |
 | Confirmed once | none | `Counterfactual malaria!C32, Inputs!C35` | [The two section headings describe the proportion of malaria deaths in SMC-eligible children, but the calculation is the ratio of deaths at age 5 and older to deaths at ages 3–59 months.](#counterfactual-malaria-c32-ratio-called-proportion) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!C99` | [The note on Inputs!C99 points to a nonexistent “Supplemental intervention-level adjustments” tab in this model instead of the SMC tab of the separate workbook linked at AE100.](#inputs-c99-missing-adjustments-tab) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Inputs!K17` | [The Côte d’Ivoire note on K17 specifies 2027 but links to G28 in the 2026 column instead of H28 in the 2027 column.](#inputs-k17-links-previous-year) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `LeverageFunging!E4, Counterfactual malaria!E4, Inputs!E4, Co` | [Five display labels name “Main calcs” as the source of the final cost-effectiveness estimate, but there is no such tab and all five displays pull from Main CEA row 193.](#leveragefunging-e4-incorrect-source-tab) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!J17` | [The source link in the Chad cycles note at J17 points to the combined 2026–27 estimate in H28, while the note and the entered value use the 2027 estimate in G28.](#inputs-j17-links-combined-years) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Inputs!K17` | [The Côte d’Ivoire note on K17 specifies 2027 but links to G28 in the 2026 column instead of H28 in the 2027 column.](#inputs-k17-links-previous-year) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
 
@@ -456,6 +456,28 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gemini-4-carbon): confirmed, high confidence.** Independently read Inputs rows 99-106 (and the cell note on Inputs!C99), verified the nine tabs of givewell-smc (Key, Main CEA, Counterfactual malaria, LeverageFunging, Inputs, GBD estimates, Simple CEA, Confidence intervals, Sensitivity analysis), and inspected the cited source workbook 1YgMgML21R ('GW's supplemental intervention-level adjustments', linked in Inputs!AE100:AE102 and AE104:AE106). The final sentence of the note on Inputs!C99 states: 'The "Supplemental intervention-level adjustments" tab of this spreadsheet includes more details on how these adjustments are calculated and some brief justifications.' No such tab exists in givewell-smc; instead, those exact 3-criteria scoring tables and notes live on the SMC tab of 1YgMgML21R (where SMC!A1 is titled 'Supplemental intervention-level adjustments', SMC!M11=0.09 matches Inputs!H100, M12=0.09 matches H101, M13=0.05 matches H102, and M14=-0.04 matches H106). Filing this stale note under label-mismatch with impact 'none' follows TASK.md.
 
+### inputs-k17-links-previous-year
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!K17`
+
+**Claim.** The Côte d’Ivoire note on K17 specifies 2027 but links to G28 in the 2026 column instead of H28 in the 2027 column.
+
+**Evidence.**
+
+- `Inputs!K17`: `value 5`
+- `Cote DIvoire analysis!G4`: `value 2026`
+- `Cote DIvoire analysis!H4`: `value 2027`
+- `Cote DIvoire analysis!G28`: `value 5`
+- `Cote DIvoire analysis!H28`: `value 5`
+
+**Expected.** Change range=G28 to range=H28 in the K17 note, preserving the tab, year and entered value.
+
+**Explanation.** I found this while reviewing the 2025 Côte d’Ivoire cost summary and checking which projections flow into the model. The note explicitly selects 2027 to represent steady state, consistent with year three in the K11, K13 and K16 notes. Its gid 1064691828 identifies Cote DIvoire analysis. Whence skips small integers so I checked the year headings and the cycle counts directly. G28 takes the 2026 projection from C5 and H28 the 2027 projection from D5. Both yield five. Only the link needs updating.
+
+**Impact basis.** A note URL has no arithmetic effect. Recalc with K17 kept at the intended 5 shows K193 unchanged at 8.518485599 and K214 unchanged at 8014.888329 in Main CEA.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read the note on Inputs!K17 in snapshot/notes: 'We assume that Malaria Consortium's projected SMC cycles per year in 2027 is more reflective of the steady state of this program', followed by a link to gid 1064691828 with range=G28. In the snapshot of the linked workbook (sources/1c-ouQp1N9), that gid is the tab 'Cote DIvoire analysis', whose row 4 heads column G '2026' and column H '2027', and row 28 is 'Number of SMC cycles per year' with G28 = 5 (from 'Coverage projection'!C5) and H28 = 5 (from D5). So the note names 2027 and its link lands on the 2026 cell; the 2027 cell is H28. This agrees with the notes on K11 and K16, which say year 3 of the projection is used. The typed value is right under either cell because both years have five cycles. The slip is real and as small as a slip can be: one letter in a link, with no effect and little chance of misleading, since the cell it lands on shows the same number under a clearly labelled year.
+
 ### leveragefunging-e4-incorrect-source-tab
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `LeverageFunging!E4, Counterfactual malaria!E4, Inputs!E4, Confidence intervals!A5, Sensitivity analysis!A5`
@@ -585,26 +607,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** I came across this while reviewing the Chad 2026–27 budget and checking which outputs the model uses. The note specifies the 2027 program as the steady state and links to gid 38603178. Whence finds just one rounded match in the cited workbook, Chad analysis G28. Its formula weights the two 2027 populations in Coverage projection C and D. H28 also includes the 2026 expansion districts in column B and returns a different value. The link is the stale part of the note.
 
 **Impact basis.** Only a note link changes. Recalc.py with the same 2027 value leaves Main CEA J29 at 4.666167, J193 at 16.35764776 and J214 at 3468.981118.
-
-### inputs-k17-links-previous-year
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!K17`
-
-**Claim.** The Côte d’Ivoire note on K17 specifies 2027 but links to G28 in the 2026 column instead of H28 in the 2027 column.
-
-**Evidence.**
-
-- `Inputs!K17`: `value 5`
-- `Cote DIvoire analysis!G4`: `value 2026`
-- `Cote DIvoire analysis!H4`: `value 2027`
-- `Cote DIvoire analysis!G28`: `value 5`
-- `Cote DIvoire analysis!H28`: `value 5`
-
-**Expected.** Change range=G28 to range=H28 in the K17 note, preserving the tab, year and entered value.
-
-**Explanation.** I found this while reviewing the 2025 Côte d’Ivoire cost summary and checking which projections flow into the model. The note explicitly selects 2027 to represent steady state, consistent with year three in the K11, K13 and K16 notes. Its gid 1064691828 identifies Cote DIvoire analysis. Whence skips small integers so I checked the year headings and the cycle counts directly. G28 takes the 2026 projection from C5 and H28 the 2027 projection from D5. Both yield five. Only the link needs updating.
-
-**Impact basis.** A note URL has no arithmetic effect. Recalc with K17 kept at the intended 5 shows K193 unchanged at 8.518485599 and K214 unchanged at 8014.888329 in Main CEA.
 
 ### inputs-q30-state-rates-not-gbd
 
