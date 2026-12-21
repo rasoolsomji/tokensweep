@@ -1,0 +1,41 @@
+{
+  "finding": "burkina-faso-q57-centre-substring-collision",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently while auditing burkina-faso-r0049-r0078, before looking at filed findings, and write this in place of a duplicate finding. The regional DHS formulas in rows 57, 58, 60 and 61 keep every row of the pasted DHS table whose characteristic contains the text in row 4 of the column, and then take the first, second and third matches as three successive surveys. For five of the six regions the key matches one region name. For column Q the key is 'Centre', which in table order matches 'Centre (including Ouagadougou)', 'Centre-Sud', 'Centre-Est', 'Centre-Nord' and 'Centre-Ouest' of the 2021 survey before it reaches the 2010 survey. I worked the four cells through by hand from the table and they reproduce the stored values exactly as comparisons between regions of one survey: Q58 = (39-18)/(52-20) - 1 = -0.34375 (Centre against Centre-Sud, 2021); Q57 = (52-20)/(58-24) - 1 = -0.0588 (Centre-Sud against Centre-Est); Q61 = 12.1/41.2 - 1 = -0.7063; Q60 = 41.2/19.7 - 1 = +1.0914. The comparisons the row labels and notes describe are Centre 2021 against Centre 2010 for mortality, (39-18)/(93-27) - 1 = -0.682, and Centre 2021 against 2017-18 and 2017-18 against 2014 for prevalence, 12.1/13.5 - 1 = -0.104 and 13.5/19.2 - 1 = -0.297. The first-match lookups in rows 22, 27 and 33 are not affected, because Centre's own row comes first. I also scanned the other eight country tabs for keys that match more than one region name and found no other case of this kind.",
+  "impact_check": "By hand, as above: Q58 -0.34375 -> -0.6818, Q60 +1.0914 -> -0.2969, Q61 -0.7063 -> -0.1037; Q57 has no valid third survey under the exact region name and would show '-'. These agree with the finding's recalc figures. The four cells are sense-checks with no readers, so the row 52 outputs and the model are unchanged. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Burkina Faso!Q4",
+      "value": "Centre"
+    },
+    {
+      "cell": "Burkina Faso!Q58",
+      "value": -0.34375
+    },
+    {
+      "cell": "Source DHS estimates!H1025",
+      "value": 39
+    },
+    {
+      "cell": "Source DHS estimates!F1025",
+      "value": 18
+    },
+    {
+      "cell": "Source DHS estimates!E1034",
+      "value": "Regions : Centre-Sud (L1)"
+    },
+    {
+      "cell": "Source DHS estimates!H1034",
+      "value": 52
+    },
+    {
+      "cell": "Source DHS estimates!F1034",
+      "value": 20
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
