@@ -1,0 +1,28 @@
+{
+  "unit": "sheet17-r0001-r0038",
+  "snapshot": "bb250b9e840a",
+  "completed": true,
+  "checked": "All formula rows of the unit (4-11, 13-20, 22-29, 31-38) in the 15 state columns D:R; a script reduced each row to one relative pattern and found none that breaks across columns apart from the parameter rows described under dismissed leads. Lookups (rows 4-7, 13-16, 22-25, 31-34): the key is cause & age band & state & \"Deaths\" & \"Number\", matched against the Condition, Age, Location, Measure and Unit columns of the GBD tab, returning the Value column; I rebuilt the same lookup in a script and all 240 results equal the stored values (to the 10 digits stored). The GBD tab has one sex and one year throughout; its 160 repeated keys all carry identical values, so a first-match lookup is safe. Derived rows: post-neonatal deaths / 11 per month, x5 x the relative-rate parameter for months 1-5, and under-5 deaths less early neonatal, late neonatal and 1-5-month deaths, each reading its own block. Readers: the 45 references from 'External validity' into this tab read rows 11, 20 and 56 (remaining deaths at 6-59 months for measles, diarrhea, all infectious) in the column of the same state.",
+  "not_checked": "The pasted GBD 2019 figures against GBD. Rows 39-56 (nutritional deficiencies and all infectious diseases) belong to the next unit; I read their formulas but did not recompute their lookups.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Sheet17!D17",
+        "Sheet17!D26",
+        "Sheet17!D35",
+        "Sheet17!E17:R17",
+        "Sheet17!E26:R26",
+        "Sheet17!E35:R35"
+      ],
+      "suspicion": "The 'mortality rate in months 1-5 relative to 6-11' parameter is wired unevenly: in every cause block after measles the first state column holds its own typed 1, while the other 14 columns read the measles block's cell ($D$8). Changing D17 moves only Anambra's diarrhea figures (recalc.py --set 'Sheet17!D17=1.5': D20 327.72 -> 256.07, E20 and F20 unchanged); changing D8 moves every block except column D of the later blocks.",
+      "why_dismissed": "Not filed: every one of these cells is 1 today, so no number is wrong; the note on C8/C17/C26/C35 calls the value a single simplifying guess; and the two sister tabs ('Supplementary calculations for ...' and 'Supplementary calcs for studies') are built the same way, so it is the template's design rather than a slip in this tab. The model copies only the vitamin A deficiency row from this workbook. Worth fixing if the parameter is ever changed: the typed cells in the first column of blocks 2-6 should link to the first block like their neighbours."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A rule of thumb for the instructions might help here: whether a wiring inconsistency that changes nothing today, in a workbook whose affected numbers no model uses, should be filed with impact 'none' or left in the coverage record. I left it in the coverage record.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
