@@ -1,0 +1,32 @@
+{
+  "unit": "disease-burden-r0248-r0291",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "All formula rows of the unit in I:AV (rows 249-255, 258-263, 267-272, 277-281, 286-291) and the H-column parameters (266, 276, 284, 285). A script converted every formula in I:AV of rows 248-291 to relative form: each row has one pattern across all 40 columns. Rows 249-254: read the labels of every referenced row and confirmed each divides the 5-14 probability for its vaccine (rows 223-228) by coverage x (1 - efficacy) + (1 - coverage), with the matching coverage row (233 BCG, 234 Penta for both DTP and Hib, 235 PCV, 236 rotavirus, 237 measles) and efficacy row (H241-H246). Rows 255 and 258-263: sum and shares. H266, H276, H284, H285 read Inputs F199, F196, F197, F198; read those Inputs labels and they match. Rows 267-272: each reads the 15-to-50 probability rows for its vaccine (10; 22, 38, 54; 90, 123; 96, 131; 156; 164), labels read, parallel to the 5-14 block. Rows 277-281 and 286-291: coverage and efficacy for 15-49 scale rows 187, 188, 190-192 and H195:H200 by the Inputs adjustments, BCG efficacy using its own adjustment. Following references out of the unit I found row 189 typed and filed it.",
+  "not_checked": "Whether the Inputs adjustments (-30%, -80%, -40%, -80%) are reasonable values. The GBD probability rows that rows 267-272 read (rows 10-164) beyond reading their labels. Rows 292 onward.",
+  "findings": [
+    "disease-burden-i189-hib-coverage-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Disease burden!I250:AV251"
+      ],
+      "suspicion": "DTP and Hib unvaccinated-probability rows both read coverage row 234; one might be meant to read a separate Hib row.",
+      "why_dismissed": "Row 234 is labelled as Penta coverage for ages 5-14, the vaccine that delivers both, and the block has no separate Hib row; the 15-49 coverage rows (277-281) likewise have one Penta row."
+    },
+    {
+      "cells": [
+        "Disease burden!I277:AV281"
+      ],
+      "suspicion": "The 15-49 coverage rows skip row 189 (Hib) when scaling the under-5 rows.",
+      "why_dismissed": "Deliberate and consistent with the 5-14 block: five coverage rows (BCG, Penta, PCV, rotavirus, measles) serve six vaccines."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A script that lists rows whose I:AV cells are all typed numbers on a tab where every other such row is formulas found the row-189 issue at once; a mechanical lead of that kind might be worth adding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
