@@ -1,0 +1,33 @@
+{
+  "finding": "chad-expansion-areas-j59-igme-in-dhs",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "With a read-only script I went through row 59 of the country tabs, taking each column's source from its heading in row 5. On 'Chad (currently funded areas)' 5 columns headed DHS hold a formula that queries 'Source IGME estimates', on 'Chad (expansion areas)' 14 do, and on Uganda 1 does (I59): 20 cells, as listed. In every one the formula matches the IGME location against row 4 of its own column, which is blank there (the region name sits one column to the left, over the IGME column), so the lookup fails and IFERROR shows '-'. On the Burkina Faso and Nigeria tabs the DHS cells of row 59 are a typed '-' (8 and 11 cells), and the national DHS cells of the Chad and Uganda tabs are too, which is what these 20 should be: the notes on rows 57 and 58 describe two DHS comparisons and no third. I noticed the Uganda cell myself while auditing uganda-r0049-r0078 and did not file it, judging it too slight; on reflection it meets the bar TASK.md sets for slips that change nothing, because the cell can be named and what it should contain is not in doubt. The formula is the IGME column's, filled one column too far. It cannot produce a number while row 4 stays blank, so the display is right by accident.",
+  "impact_check": "All 20 cells store '-' in the snapshot, and the earlier trace of Uganda!I59 showed no readers of the row. Replacing a formula that returns '-' with a typed '-' changes nothing. Impact none, as filed.",
+  "evidence": [
+    {
+      "cell": "Uganda!I5",
+      "value": "DHS (2022)"
+    },
+    {
+      "cell": "Uganda!I59",
+      "value": "-"
+    },
+    {
+      "cell": "Chad (expansion areas)!J5",
+      "value": "DHS (2014-15)"
+    },
+    {
+      "cell": "Chad (expansion areas)!J59",
+      "value": "-"
+    },
+    {
+      "cell": "Chad (expansion areas)!I4",
+      "value": "Batha"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
