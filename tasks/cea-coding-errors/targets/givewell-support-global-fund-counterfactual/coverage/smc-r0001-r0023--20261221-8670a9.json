@@ -1,0 +1,36 @@
+{
+  "unit": "smc-r0001-r0023",
+  "snapshot": "b74f1f71aea9",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 23). Checked each of the ten formulas against its label and followed the units: B10 reads Calcs!E146, the row labelled 'Burden adjustment for SMC CEA'; B11 is baseline risk times treatment effect times that adjustment; B13 values it; B16 and B17 scale it by the two typed ratios; B18 divides the three kinds of benefit by the cost per child; B23 applies the three adjustment factors and feeds Overall!C8. Traced the typed inputs to the cited model with whence.py and by reading the Burkina Faso column of the 'Malaria Consortium' tab in sources/10JFJaWnFA (2023 analysis, version 2): cost per child 6.353809 at line 17 (B7 = 6.35), expected reduction in malaria cases 0.7937 at line 27 with a mortality-to-incidence ratio of 1 at line 67 (B9 = 0.79), and the value of averting an under-5 death 116.25 at line 70 (B12 = 116). Compared the implementer, intervention and funging factors with the same rows of the four sister tabs.",
+  "not_checked": "The adjustment factors in B20:B22, which are stated guesses. The earlier version of the 2023 model that B8, B14 and B15 appear to come from (see below), which is not in sources/.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "SMC!B8, SMC!B14:B15",
+      "suspicion": "Three typed figures do not match the version of the cited model in sources/. B8 is 0.0047 where line 66 of the Malaria Consortium tab gives 4.04 deaths per 1,000 (0.00404), and B14 and B15 divide by 7718 where the model's units of value from mortality in the treated population are 6615.59.",
+      "why_dismissed": "The three differ from the snapshot by the same factor: 0.0047/0.00404 = 1.163, 7718/6615.59 = 1.167 and 509/436.37 = 1.166 (436.37 being the model's units of value from the untreated population), while the development figure, 2204, is the snapshot's own 2204.38. So 509/7718 equals the snapshot's ratio of untreated to treated mortality benefits (0.0660 on both), and the whole set is what an earlier 2023 version with a 17% higher baseline mortality would give. The tab cites 'GiveWell cost-effectiveness model 2023' without a version, so these read as faithful copies of an earlier version of the source, which TASK.md says not to report. The consequence is that the development ratio (B15 = 0.286) would be 0.333 against the version in sources/; a maintainer who knows which version was meant can judge whether an update is wanted."
+    },
+    {
+      "cells": "SMC!B20",
+      "suspicion": "The implementer adjustment is 0.7 here and on the nets tab but 0.8 on the case management, HIV and TB tabs, under the same note ('slightly lower confidence').",
+      "why_dismissed": "A judgement set per programme; nothing in the workbook says the five should be equal."
+    },
+    {
+      "cells": "SMC!B19",
+      "suspicion": "The benchmark 0.003355 is typed into the formula.",
+      "why_dismissed": "Already filed as netsirs-b25-fixed-cash-benchmark, which I reviewed in an earlier cycle."
+    },
+    {
+      "cells": "SMC!A9",
+      "suspicion": "The label says 'treatment effect on malaria mortality' and the value is the model's reduction in malaria cases.",
+      "why_dismissed": "The cited model sets the ratio of mortality reduction to incidence reduction to 1 (line 67), so the two are the same number there."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For supporting workbooks that cite a model without a version, it would help if sources/README.md said which version the snapshot is and whether an earlier one exists; here the ratios let me infer it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
