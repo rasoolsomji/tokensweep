@@ -1,0 +1,38 @@
+{
+  "unit": "treatment-effect-r0001-r0049",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 49). Rows 8 to 15 and 18 read Inputs rows 208 to 215 and 218; I read those Inputs labels and each matches the label here (BCG, three Penta doses, three PCV doses, measles; the self-report adjustment). Rows 21 to 28 apply the adjustment in H18 to H8:H15, row by row. Rows 31 to 39 read rows 388 to 394 and 398 to 399 of the Disease burden tab; I read those rows' labels and formulas (BCG, Penta 1 to 3, PCV 1 to 3, then rotavirus 1 to 3 in rows 395 to 397, then measles 1 and 2) and compared the reference in every location column: all agree except column L in rows 38 and 39. Rows 42 to 49 average columns K, N and Q, which the header row shows are Jigawa, Katsina and Zamfara, the three RCT states named in the section heading. To see whether the column L slip was isolated, scanned every tab of the model with a read-only script for rows where column L's formula departs from the pattern shared by columns K and M; it found three places (see findings and handoffs). Ran recalc.py with all of them corrected.",
+  "not_checked": "The typed RCT figures in Inputs rows 208 to 218 against the trial's publications. The Disease burden formulas behind rows 388 to 399 beyond reading them. My pattern scan compared column L with K and M only; it would not catch a slip shared by all three columns, or one in another column.",
+  "findings": [
+    "treatment-effect-l38-measles-reads-rotavirus",
+    "main-cea-l103-transfer-rows-shifted"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Treatment effect!I39:AV39",
+      "suspicion": "The 2nd measles dose row is brought over for every location but nothing reads it: rows 42 to 49 stop at the 1st measles dose.",
+      "why_dismissed": "The section that follows (from row 73) is headed 'Treatment effects, adjusted for second measles dose' and handles the second dose separately; that is outside this unit."
+    },
+    {
+      "cells": "Treatment effect!E4",
+      "suspicion": "The label says the final estimate is pulled from the 'Main calcs' sheet; the tab is called 'Main CEA'.",
+      "why_dismissed": "The same stale tab name is filed for the other models (I reviewed the chemoprevention one earlier in this session); I leave it to the unit that owns the first occurrence in this target."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vaccine efficacy!L63",
+      "note": "L63 (Kaduna - cohort 17) reads 'Aggregation across vaccines'!AG55:AG60, the Kaduna column, where every other column reads rows 55 to 60 of its own column. Today L55:L60 and AG55:AG60 hold the same values, so the result is the same (recalc.py: L63 stays -0.1423143469 with the references changed to column L). If cohort-specific values are ever entered for column L this cell will not follow."
+    },
+    {
+      "cells": "Main CEA!I102:AV102",
+      "note": "Row 102 ('Total travel costs ...') is a calculation in column H, but its location columns hold links to Inputs row 258 (the cash transfer at birth), which show '-'. Harmless as it stands; it looks like a fill-down of the links below it."
+    }
+  ],
+  "feedback": "First pass on this unit. Comparing one column's formulas with its neighbours across the whole workbook took a few lines of script and found three places at once; a mechanical lead of that kind ('column X breaks the pattern shared by the columns either side') would be cheap to add to lint.py. The existing 'formula changes partway across' lead did show the rows in this unit, though I only saw that after finding them by reading.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "main-cea-l103-transfer-rows-shifted",
+  "snapshot": "b7f657880c4d",
+  "unit": "treatment-effect-r0001-r0049",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!L103:L107"
+  ],
+  "claim": "In the 'Kaduna - cohort 17' column the five cash-transfer rows of the Main CEA read the Inputs row below the one their label names, and the last of them reads the exchange-rate row; every other location column reads the matching rows.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E103",
+      "value": "Size of cash transfer disbursed for the routine vaccination visit at birth"
+    },
+    {
+      "cell": "Main CEA!K103",
+      "formula": "=Inputs!K258"
+    },
+    {
+      "cell": "Main CEA!L103",
+      "formula": "=Inputs!L259"
+    },
+    {
+      "cell": "Inputs!E259",
+      "value": "Size of cash transfer disbursed for the routine vaccination visit at 6 weeks"
+    },
+    {
+      "cell": "Main CEA!E107",
+      "value": "Size of cash transfer disbursed for the routine vaccination visit at 9 months"
+    },
+    {
+      "cell": "Main CEA!K107",
+      "formula": "=Inputs!K262"
+    },
+    {
+      "cell": "Main CEA!L107",
+      "formula": "=Inputs!L265"
+    },
+    {
+      "cell": "Inputs!E265",
+      "value": "Nigerian naira per U.S. dollar"
+    }
+  ],
+  "expected": "L103 to L107 should read Inputs!L258 to L262, as columns K and M read rows 258 to 262 of their own columns.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!L103",
+      "formula": "=Inputs!L258"
+    },
+    {
+      "cell": "Main CEA!L104",
+      "formula": "=Inputs!L259"
+    },
+    {
+      "cell": "Main CEA!L105",
+      "formula": "=Inputs!L260"
+    },
+    {
+      "cell": "Main CEA!L106",
+      "formula": "=Inputs!L261"
+    },
+    {
+      "cell": "Main CEA!L107",
+      "formula": "=Inputs!L262"
+    }
+  ],
+  "explanation": "I came across this outside my unit, while checking whether the 'Kaduna - cohort 17' column departs from its neighbours anywhere else in the model. Main CEA rows 103 to 107 are the sizes of the cash transfers at birth, 6 weeks, 10 weeks, 14 weeks and 9 months. In each of the other 39 location columns (I to K and M to AV) they read Inputs rows 258 to 262 of their own column, whose labels are the same five visits. In column L they read Inputs rows 259, 260, 261, 262 and 265: each of the first four is one visit too late, and the fifth is 'Nigerian naira per U.S. dollar'. The transfer sizes are entered once, in the 'Overall' column H, and the location columns of those Inputs rows hold '-', so all five cells show '-' whichever row they read and nothing changes. The references would matter only if location-specific transfer sizes were ever entered in column L of Inputs. I did not audit the rest of this part of the Main CEA; I note only that row 102, a calculated row in column H, also holds links to Inputs row 258 in its location columns, which may be part of the same untidiness.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with L103:L107 pointed at Inputs!L258:L262: all five cells stay '-', and Main CEA!L242 stays 9.002767152. trace.py lists no reader of L103 or L107. The Inputs cells concerned (L258 to L265) all hold '-'."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
