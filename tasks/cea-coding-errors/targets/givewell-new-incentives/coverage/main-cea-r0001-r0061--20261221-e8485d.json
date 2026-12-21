@@ -1,0 +1,54 @@
+{
+  "unit": "main-cea-r0001-r0061",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "Every formula row in rows 1-61 (4, 8, 11, 14-16, 21, 24, 25, 28-32, 35, 36, 41-48, 51-61), columns F:AV. A script converted each row's I:AV formulas to relative form: one pattern per row in every row (row 30 has a blank Q30 among dashes). For every reference to another tab I read the label of the row it reads: Inputs 8, 11, 12, 236, 241, 242, 245, 246; Aggregation across vaccines 36/42, 63, 74, 95, 107; Treatment effect 71/84; Disease burden 184, 209, 229, 255. Arithmetic of the chain (spending / cost per infant -> enrolled -> target population -> counterfactually vaccinated -> deaths averted under 5 and 5-14, discounting) read step by step. Compared the in-line rows 44 and 54 with 'Disease burden' rows 209 and 255 in all 40 columns: row 54 identical everywhere, row 44 identical except column R, which led to the finding in Aggregation across vaccines. Notes on E51:E53 (10%, 50%, 10%) agree with Inputs H195, H193, H194. recalc.py on the whole snapshot: 0 formulas differ from stored values.",
+  "not_checked": "Whether dividing enrolled children by the proportion vaccinated (row 35) is the intended way to size the target population; I took it as a modelling choice. The Aggregation across vaccines, Treatment effect and Disease burden rows behind the references, beyond reading their labels and the one comparison above. Rows 62 onward.",
+  "findings": [
+    "aggregation-across-vaccines-r57-reads-bauchi-column"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Main CEA!I24:AV24"
+      ],
+      "suspicion": "The state columns read 'Aggregation across vaccines' row 42 (coverage projected to the middle year of the grant period) while F24, H24 and the label match row 36 (baseline year).",
+      "why_dismissed": "Row 42 is row 36 moved forward by the counterfactual trend in rows 37-41, which is what the grant-period calculation needs; the Main CEA label is the shorter one but not wrong, and H24 is only a dash."
+    },
+    {
+      "cells": [
+        "Main CEA!H28"
+      ],
+      "suspicion": "H28 reads 'Treatment effect'!H84 while F28 and I28:AV28 read row 71.",
+      "why_dismissed": "Rows 71 and 84 carry the same label; H84 is H71 blended with the measles second-dose effect (H77*H80+H71*H81) and is the final figure. I28:AV28 are dashes."
+    },
+    {
+      "cells": [
+        "Main CEA!I44:AV44",
+        "Main CEA!I54:AV54"
+      ],
+      "suspicion": "F and H read 'Disease burden' rows 209 and 255 but the state columns recompute the figure in line.",
+      "why_dismissed": "The in-line form gives the same numbers as the Disease burden rows whenever the shares in Aggregation across vaccines sum to 1; they do in every column except R (filed)."
+    },
+    {
+      "cells": [
+        "Main CEA!I16:AV16"
+      ],
+      "suspicion": "H16 is a formula but I16:AV16 read Inputs row 11.",
+      "why_dismissed": "Inputs I11:AV11 are all dashes; only $H16 is used (row 21)."
+    },
+    {
+      "cells": [
+        "Main CEA!AW60"
+      ],
+      "suspicion": "A formula outside the grid reads the empty cell Inputs!AW246.",
+      "why_dismissed": "Stray fill one column past the last location; nothing reads it."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A cheap mechanical check that would have caught the finding: in a block of shares that should sum to 1 per column, flag columns whose sum differs; and, for single-cell cross-tab links, flag a cell whose referenced column differs from its own when its row neighbours' do not.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

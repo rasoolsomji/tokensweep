@@ -1,0 +1,65 @@
+{
+  "id": "aggregation-across-vaccines-r57-reads-bauchi-column",
+  "snapshot": "b7f657880c4d",
+  "unit": "main-cea-r0001-r0061",
+  "category": "wrong-reference",
+  "cells": [
+    "Aggregation across vaccines!R57"
+  ],
+  "claim": "In the Abia column, the share of under-5 vaccine-preventable deaths addressable by the Hib vaccine reads Bauchi's column of Disease burden (I214) instead of Abia's (R214), so Abia's six shares sum to 0.975 instead of 1 and its cost-effectiveness is understated by 2.8%.",
+  "evidence": [
+    {
+      "cell": "Aggregation across vaccines!R57",
+      "formula": "='Disease burden'!I214"
+    },
+    {
+      "cell": "Aggregation across vaccines!R57",
+      "value": 0.02709759941
+    },
+    {
+      "cell": "Aggregation across vaccines!Q57",
+      "formula": "='Disease burden'!Q214"
+    },
+    {
+      "cell": "Aggregation across vaccines!S57",
+      "formula": "='Disease burden'!S214"
+    },
+    {
+      "cell": "Aggregation across vaccines!R56",
+      "formula": "='Disease burden'!R213"
+    },
+    {
+      "cell": "Disease burden!R214",
+      "value": 0.05189547881
+    },
+    {
+      "cell": "Disease burden!I214",
+      "value": 0.02709759941
+    },
+    {
+      "cell": "Main CEA!R44",
+      "value": 0.009325327037
+    },
+    {
+      "cell": "Disease burden!R209",
+      "value": 0.009526774044
+    }
+  ],
+  "expected": "='Disease burden'!R214, the Abia column, as every other cell of rows 55 to 60 reads its own column.",
+  "proposed_fix": [
+    {
+      "cell": "Aggregation across vaccines!R57",
+      "formula": "='Disease burden'!R214"
+    }
+  ],
+  "explanation": "Rows 55 to 60 of Aggregation across vaccines bring in, for each location, the shares of under-5 vaccine-preventable deaths among the unvaccinated that each of the six vaccines addresses (Disease burden rows 212 to 217). Every cell reads its own column, except R57 (column header Abia), which reads column I (Bauchi). A script over the calculation tabs (Main CEA, Aggregation across vaccines, Treatment effect, Disease burden, Vaccine coverage, Vaccine efficacy, Leverage/Funging, Inputs, Simple CEA) found this is the only state-column cell in Aggregation across vaccines that reads another state's column; the other cross-column reads in the model are the Kaduna and Niger cohort columns copying their parent state, and the Simple CEA lookups into Confidence intervals. The neighbours Q57 and S57 and the cells above and below (R56, R58) all read their own column. Consequence: Abia's Hib share is 0.0271 (Bauchi's) instead of 0.0519, and Abia's six shares R55:R60 sum to 0.9752 while the shares in each of the other 39 columns sum to 1. The shares weight vaccine efficacy (R63) and GBD-population coverage (R74), which Main CEA rows 42 to 44 use to back out the unvaccinated probability of death. I came to this from Main CEA: row 44 computed in line equals 'Disease burden' row 209 to ten digits in 39 of the 40 columns and is 2.1% lower in column R only. With the reference corrected, Main CEA!R44 equals Disease burden!R209 exactly. R57 is also read by 'Vaccine efficacy' R60 and R63.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set \"Aggregation across vaccines!R57=='Disease burden'!R214\": Aggregation across vaccines!R57 0.02709759941 -> 0.05189547881; R63 0.4905600146 -> 0.5089677475 (+3.75%); R74 0.591359121 -> 0.599464873 (+1.37%); Main CEA!R44 0.009325327037 -> 0.009526774044 (+2.16%); Main CEA!R48 (deaths averted under 5) 15.79426135 -> 16.74091649 (+5.99%); Main CEA!R178 1.581242684 -> 1.624419415 (+2.73%); Main CEA!R242 and R4 (final cost-effectiveness, Abia) 1.694686289 -> 1.742257158 (+2.81%). Only the Abia column is affected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
