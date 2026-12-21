@@ -1,0 +1,31 @@
+{
+  "unit": "coverage-projection-r0001-r0006",
+  "snapshot": "448a7c89c39b",
+  "completed": true,
+  "checked": "Read all six rows of the unit and the rows of 'South Sudan analysis' that read them (9, 17, 28). Row 2: whence.py matches the 2023 target population (61986) to South Sudan's cell in the cited 2023 coverage analysis (sources/1EpzJgI3mJ, Coverage Analysis!H3). Row 4: the four percentages typed inside B4 (88.9, 89.5, 88.1, 88.1) are South Sudan's four cycle coverages in that analysis (Coverage Analysis!H5:H8 = 0.889, 0.895, 0.881, 0.881), and their average 0.8865 equals its H10; C4 and D4 carry it forward, as the note in E4 says. Row 6: B4 x B5 x B2 in each column, checked by hand (0.8865 x 4 x 61986 = 219802.356; 0.8865 x 5 x 76457.24 = 338896.716; 0.8865 x 5 x 77680 = 344316.6). Checked that the analysis tab reads the matching year's column for rows 9 and 28 and for 2024 and 2025 in row 17.",
+  "not_checked": "The 2024 and 2025 target populations (C2, D2) and the number of cycles (row 5) against the 2025 budget file they cite: it is an external xlsx that is not in sources/, and the pasted budget tab in this workbook does not contain them.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Coverage projection!B6",
+      "suspicion": "The 2023 person-months computed here (219802) are read by nothing: 'South Sudan analysis'!F17 holds a typed 221352 instead, while G17 and H17 read C6 and D6.",
+      "why_dismissed": "The use of a typed historical figure in F17 is the subject of a finding already filed on the analysis tab (south-sudan-analysis-j17-historical-coverage-source), where it belongs. Nothing in this unit is wrong on that account."
+    },
+    {
+      "cells": "Coverage projection!C2",
+      "suspicion": "The 2024 target population has a fractional part (76457.24), unlike 2023 and 2025.",
+      "why_dismissed": "It looks like a figure computed in the budget file (for example a growth rate applied to an earlier count). I cannot see that file; nothing in the workbook contradicts it."
+    },
+    {
+      "cells": "Coverage projection!B4",
+      "suspicion": "Four percentages are typed inside the formula where the sister workbooks link to a pasted coverage tab.",
+      "why_dismissed": "This workbook has no pasted coverage tab; the four values match the cited analysis exactly."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A six-formula unit; the only thing that needs a person is the external budget file behind C2, D2 and row 5.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
