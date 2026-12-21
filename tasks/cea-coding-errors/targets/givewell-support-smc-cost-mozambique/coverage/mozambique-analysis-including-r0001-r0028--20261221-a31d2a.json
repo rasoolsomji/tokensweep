@@ -1,0 +1,41 @@
+{
+  "unit": "mozambique-analysis-including-r0001-r0028",
+  "snapshot": "fd5156533379",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 28) and traced every reference. Rows 5 to 7 read 'Source Summary 2025-27' rows 55, 60 and 64; I read rows 50 to 65 of that tab to confirm that these are Malaria Consortium's total including the cancelled-campaign costs, third-party funding and the government estimate, and that columns B, C and D there are 2025-26, 2026-27 and the total, matching F, G and H here. Rows 9, 17 and 28 read 'Coverage projection'; I read that whole tab (rows 1 to 6) and checked its arithmetic against its notes (1.56 million times 1.034, the four cycle coverages averaged, plus 5 points in the second year, four cycles). Checked rows 8, 10 to 13, 20 and 24 to 27 cell by cell in all three columns, including that the Total column divides two-year costs by two-year population and two-year person-months. Diffed this tab against 'Mozambique analysis (without ca' cell by cell: the only formula difference is row 5 (row 55 here, row 52 there), which is the stated purpose of the two tabs. Ran whence.py on E18 and E19: both match the cited per-country analysis (0.939 and 0.85). Confirmed that the model's Inputs!P16 (=2.400734*0.9) copies H24 of this tab.",
+  "not_checked": "The budget tabs behind 'Source Summary 2025-27' and the summary's own formulas beyond the rows this unit reads; those are other units. The funding request and survey report cited on 'Coverage projection', which are not in sources/.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Mozambique analysis (including !F5:H5",
+      "suspicion": "Mechanical lead: the row is labelled 'Total spending by Malaria Consortium (including research and overheads)' but reads 'Adjusted total (incl. management fee)'.",
+      "why_dismissed": "The adjusted total is the budget total plus the costs of the cancelled 2024-25 campaign, which is what the 'including' tab exists to show; the sister tab reads the unadjusted row 52. Both are Malaria Consortium's total spending."
+    },
+    {
+      "cells": "Mozambique analysis (including !F7:H7",
+      "suspicion": "Government contributions are estimated on a base that leaves out the cancelled-campaign costs that row 5 includes.",
+      "why_dismissed": "'Source Summary 2025-27'!B59 builds the base from row 52 on purpose: the cancelled-campaign costs are staff and severance costs of Malaria Consortium, not recurrent delivery costs that a government share would apply to. A modelling choice, the same in both tabs."
+    },
+    {
+      "cells": "Mozambique analysis (including !F9:H9",
+      "suspicion": "The label says 'Total reported target population' but the source row is a mean per cycle, and H9 adds two years.",
+      "why_dismissed": "H5 to H8 are two-year costs, so dividing by the sum of the two years' target populations gives a cost per child per year, consistent with F and G."
+    },
+    {
+      "cells": "Mozambique analysis (including !I19",
+      "suspicion": "The note on I19 (self-report bias) quotes the passage about directly observed first doses, which belongs with the adherence adjustment in row 18.",
+      "why_dismissed": "The same placement appears in the Uganda workbook's analysis tabs, so it comes from the template. A misplaced citation over correct numbers; too slight to file."
+    },
+    {
+      "cells": "Mozambique analysis (including !H28",
+      "suspicion": "The Total column weights the number of cycles by target population times coverage and not by population alone.",
+      "why_dismissed": "Both years have four cycles, so any weights give 4, and weighting by children reached is a reasonable choice."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The model's Mozambique cost shares (givewell-smc Inputs!P11 and P13) do not match H25 and H27 of this tab; that is already filed in the model target as inputs-i11-cost-inputs-lag-source, so I left it. README.md prints the 'Where it is used' heading and its first paragraph twice in this target.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
