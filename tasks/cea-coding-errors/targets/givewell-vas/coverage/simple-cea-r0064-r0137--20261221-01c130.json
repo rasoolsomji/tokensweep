@@ -1,0 +1,27 @@
+{
+  "unit": "simple-cea-r0064-r0137",
+  "snapshot": "2fc81754b07e",
+  "completed": true,
+  "checked": "Rows 65-70 (75th percentile inputs): each cell in I:AM reads the 75th percentile column of its own location on 'Sensitivity analysis' (three columns per location, checked against that tab's headers) and the row with the same label (30, 33, 34, 35); AN and AO read a missing tab (filed, together with the same fault in rows 43-62 above the unit). Rows 72-105, the copy of the simple CEA: its 382 typed cells equal the live block (rows 7-37) cell for cell, and its 264 formulas are the live block's formulas shifted down 68 rows, except that rows 79, 87 and 89 test for the dash in the grant-size cell with IFERROR in place of IF, which gives the same result; row 105 equals Main CEA row 153 in all 33 columns. Rows 107-137, the script-written results on 25th and 75th percentile values: typed numbers in I:AM and #REF! errors in AN:AO (32 cells), which follow from the filed fault.",
+  "not_checked": "Whether the script-written results in rows 110-137 are what the model gives when each percentile value is substituted; I did not re-run the substitutions. The percentile multipliers on the Sensitivity analysis tab (rows 8-19), which are judgement values.",
+  "findings": [
+    "simple-cea-an43-reads-deleted-tab"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Simple CEA!I79:AO79",
+        "Simple CEA!I87:AO87",
+        "Simple CEA!I89:AO89"
+      ],
+      "suspicion": "The copy uses IFERROR($H75/..., I75/...) where the live block uses IF(I7=\"-\", ...).",
+      "why_dismissed": "Both pick column H when the location cell holds a dash; the results are identical in every column."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The mechanical leads have no category for cells whose stored value is an error or for formulas naming a tab that is not in the workbook (recalc.py reproduces the #REF! faithfully, so it does not stand out there either). Such a lead would surface this fault at once: this snapshot has 64 error cells on Simple CEA and 32 on Sensitivity analysis, all from the one cause filed here.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
