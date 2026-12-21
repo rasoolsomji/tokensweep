@@ -12,8 +12,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Calcs!E5:G133` | [The burden lookups in Calcs!E5:G133 search 'GBD data' from row 9, but the data starts in row 6. The three rows left out are Afghanistan's, so its malaria, HIV and tuberculosis burden all come back as 0 and pull down the ](#calcs-e5-lookup-skips-afghanistan) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `NetsIRS!B25, SMC!B19, CM!B18, HIV!B16, TB!B13` | [Five program formulas divide by a fixed 0.003355, so changing the GiveDirectly benchmark in Overall!C14 leaves all seven calculated x-cash estimates on the old scale.](#netsirs-b25-fixed-cash-benchmark) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `NetsIRS!B37` | [NetsIRS!B37 treats the share of extra nets that are eventually used (B35) as the share that is lost: it computes 1 - B34*B35 where the labels call for 1 - B34*(1-B35). Both give the same answer today only because B35 is ](#netsirs-b37-used-share-as-loss) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Calcs!I147` | [I147 says the TB adjustment uses non-public Global Fund weights, but every weight in the calculation comes from the disbursements in ByCountry, which identifies its public source.](#calcs-i147-public-disbursement-weights) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Calcs!E69:G69, Calcs!E132:G132, Calcs!E134:G134, Calcs!E137:` | [The averages treat Kosovo and Zanzibar as having measured zero mortality rates for all three diseases even though neither location has observations in GBD data.](#calcs-e69-missing-rates-as-zero) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Calcs!I147` | [I147 says the TB adjustment uses non-public Global Fund weights, but every weight in the calculation comes from the disbursements in ByCountry, which identifies its public source.](#calcs-i147-public-disbursement-weights) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -126,6 +126,30 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The A35 citation leads to AMF!A49, where the measure is the fraction of useful life actually obtained from surplus nets. Effective use should therefore be the ordinary share plus recovered use of the surplus, (1-B34)+B34*B35. B36 just rescales that total. At full recovery the current numerator would still discard half of all nets. The same reversal appears in the source's C50, where a 50% assumption also conceals it.
 
+### calcs-i147-public-disbursement-weights
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Calcs!I147`
+
+**Claim.** I147 says the TB adjustment uses non-public Global Fund weights, but every weight in the calculation comes from the disbursements in ByCountry, which identifies its public source.
+
+**Evidence.**
+
+- `Calcs!I147`: `value 'Note: This calculation is weighted according to non-public Global Fund data.'`
+- `Calcs!E147`: `=G137/E142`
+- `Calcs!E142`: `=G60`
+- `Calcs!G137`: `value 25.52216701`
+- `Calcs!D60`: `=SUMIFS(ByCountry!$C$6:$C$489,ByCountry!$A$6:$A$489,D$4,ByCountry!$B$6:$B$489,$A60)`
+- `ByCountry!A1`: `value 'What is this? Raw GF data about malaria/HIV/TB spend by country (not confidential)'`
+- `ByCountry!C5`: `value 'Disbursement (USD)'`
+
+**Expected.** Describe the numerator as a weighted average of 2019 TB death rates using ByCountry TB disbursements. The denominator is India's TB death rate.
+
+**Explanation.** I reproduced G137 using all 129 G values with their D weights. Each D value is the TB disbursement for that location from ByCountry column C. ByCountry A1 calls the data nonconfidential and A2 cites the Global Fund disbursement visualization. The only other input to E147 is India's GBD rate. I145 and I146 have identical wording but their formulas include a separate 43% weight whose provenance is unclear. E147 has no such term. Its full weighting is reproducible from the visible disbursement table.
+
+**Impact basis.** Replacing only I147 in recalc.py left E147 at 0.839825371 and Overall C15 at 0.015433. Both model transfers stay fixed.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Read Calcs rows 133 to 147 and the head of ByCountry. E147 is =G137/E142. G137 is the weighted average of the tuberculosis death rates in column G with the tuberculosis disbursements in column D as weights (the row's formula in E137 uses E with B; in G it is G with D), and column D is a SUMIFS over ByCountry column C, 'Disbursement (USD)'. ByCountry!A1 describes that tab as raw Global Fund data, 'not confidential', and A2 gives the Global Fund's public disbursements page as its source. E142 is India's GBD rate (G60). So every input to E147 is visible in the workbook and public, and the note in I147, 'This calculation is weighted according to non-public Global Fund data', does not describe it. The same sentence sits on I145 and I146, whose formulas carry a typed 0.43 weight with no visible source, which is the only candidate for a non-public weight in this block; E147 has no such term. The note on I147 reads as copied down with the block. I looked for another meaning of 'non-public' that would fit row 147 and found none in the workbook: the text appears only in these three cells. The slip is real but slight: it misstates where a figure comes from and changes nothing. Medium confidence because the authors may regard the sentence as a general caveat for the three rows and not care to distinguish them.
+
 ### calcs-e69-missing-rates-as-zero
 
 **Unreviewed** · category `logic-slip` · impact `latent` · author confidence `high` · cells `Calcs!E69:G69, Calcs!E132:G132, Calcs!E134:G134, Calcs!E137:G137`
@@ -151,26 +175,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** GBD data A1 assumes full coverage. Comparing the 129 Calcs countries against all 381 source records, including rows 6–8, gives 127 countries with one record per disease and two without any record. Expanding the range to restore Afghanistan leaves this separate problem intact. SUMIFS returns zero for every missing pair, indistinguishable from an observed zero such as Albania's malaria rate. Row 134 counts both places in each mean. Row 137 includes their full disease spending in the denominators, with no corresponding burden data. Five of the six weights are positive. No note describes a zero imputation. Excluding unmatched pairs requires no assumption about the actual local rates.
 
 **Impact basis.** In recalc.py I marked E69:G69 and E132:G132 as missing and omitted only those two pairs in each weighted average. E137 rose from 48.37519776 to 48.46243605, F137 from 60.12143769 to 60.16106906 and G137 from 25.52216701 to 25.56367399. Overall C3 rose from 9.734713143 to 9.743417908 and C11 from 3.156803624 to 3.160174404. Typed C13 stays 4.6, so C15 stays 0.015433. Reapplying it at SMC H125 and ITN H236 left Main CEA I193 at 13.31086766 and I239 at 14.52683054 respectively.
-
-### calcs-i147-public-disbursement-weights
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Calcs!I147`
-
-**Claim.** I147 says the TB adjustment uses non-public Global Fund weights, but every weight in the calculation comes from the disbursements in ByCountry, which identifies its public source.
-
-**Evidence.**
-
-- `Calcs!I147`: `value 'Note: This calculation is weighted according to non-public Global Fund data.'`
-- `Calcs!E147`: `=G137/E142`
-- `Calcs!E142`: `=G60`
-- `Calcs!G137`: `value 25.52216701`
-- `Calcs!D60`: `=SUMIFS(ByCountry!$C$6:$C$489,ByCountry!$A$6:$A$489,D$4,ByCountry!$B$6:$B$489,$A60)`
-- `ByCountry!A1`: `value 'What is this? Raw GF data about malaria/HIV/TB spend by country (not confidential)'`
-- `ByCountry!C5`: `value 'Disbursement (USD)'`
-
-**Expected.** Describe the numerator as a weighted average of 2019 TB death rates using ByCountry TB disbursements. The denominator is India's TB death rate.
-
-**Explanation.** I reproduced G137 using all 129 G values with their D weights. Each D value is the TB disbursement for that location from ByCountry column C. ByCountry A1 calls the data nonconfidential and A2 cites the Global Fund disbursement visualization. The only other input to E147 is India's GBD rate. I145 and I146 have identical wording but their formulas include a separate 43% weight whose provenance is unclear. E147 has no such term. Its full weighting is reproducible from the visible disbursement table.
-
-**Impact basis.** Replacing only I147 in recalc.py left E147 at 0.839825371 and Overall C15 at 0.015433. Both model transfers stay fixed.
 
