@@ -1,0 +1,37 @@
+{
+  "finding": "calcs-e69-missing-rates-as-zero",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "With a read-only script I compared the 129 locations in Calcs rows 5 to 133 with the location column of 'GBD data'. Two of them, Kosovo (row 69) and Zanzibar (row 132), have no row in 'GBD data' at all, so the SUMIFS in E:G return 0 for all three diseases; both have positive Global Fund disbursements in B:D (Kosovo 12.7m for HIV and 12.2m for tuberculosis; Zanzibar 30.1m, 3.6m and 2.3m). Row 137 is a weighted average of the rates with those disbursements as weights, so the two locations enter with their full weight and a rate of zero, and row 134 counts them as zeros in the simple mean. A zero from a failed match is not a measured rate: Kosovo certainly has tuberculosis deaths, and Zanzibar is part of Tanzania in GBD. Nothing in the tab says zero is assumed for them. (Afghanistan in row 5 is also zero, for a different reason that the finding sets aside: its rows sit above the SUMIFS range.) So the averages are slightly understated, by a mechanism the authors would not have chosen on purpose. The effect is small and the finding's category is reasonable. Medium confidence because the authors may regard two small recipients as too minor to treat specially, and the right treatment (drop them, or map Zanzibar to Tanzania) is theirs to choose.",
+  "impact_check": "My own recomputation from the stored cells: the weighted averages reproduce the stored E137 = 48.37519776, F137 = 60.12143769 and G137 = 25.52216701; leaving out rows 69 and 132 from both the values and the weights gives 48.462436, 60.161069 and 25.563674, the figures the finding reports. I did not re-run the steps downstream of row 137; the finding says the typed Overall!C13 keeps the model inputs unchanged, which I have not verified. Latent on that basis.",
+  "evidence": [
+    {
+      "cell": "Calcs!A69",
+      "value": "Kosovo"
+    },
+    {
+      "cell": "Calcs!C69",
+      "value": 12692850.73
+    },
+    {
+      "cell": "Calcs!A132",
+      "value": "Zanzibar"
+    },
+    {
+      "cell": "Calcs!B132",
+      "value": 30110012.36
+    },
+    {
+      "cell": "Calcs!E137",
+      "value": 48.37519776
+    },
+    {
+      "cell": "Calcs!E134",
+      "formula": "=AVERAGE(E5:E133)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
