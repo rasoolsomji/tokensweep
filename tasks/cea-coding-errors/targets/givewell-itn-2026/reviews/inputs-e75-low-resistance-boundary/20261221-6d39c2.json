@@ -1,0 +1,29 @@
+{
+  "finding": "inputs-e75-low-resistance-boundary",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The facts are right: the note on Inputs!E75 gives the bands as '>70%', '45-70%', '20-45%' and '<20%', and I75:AC75 test I74<0.2, <0.45 and <0.7, so a mortality of exactly 70% gets the low-resistance coefficient (0.30) where a strict reading of the note puts it in the 45-70% band (0.45). I do not think this is a spreadsheet error. The note describes four bands in ordinary prose and is already loose at the other shared edges (45% belongs to two of its bands, and the formula's choice there cannot be read off the note either); the only place the formula and a literal reading part is one exact point. Row 74 holds projected bioassay mortality to six decimal places (0.334526, 0.060716, 0.30366, 0.474206, 0.476942 across I:AC), so no location is at or close to 0.70, and a projected value landing exactly on it is not a plausible input change. A reader of the note is not misled about what any figure in row 75 is: every one of the 21 values is the coefficient the note assigns to its band. This is the kind of imprecise wording TASK.md says not to report ('a row-type or unit tag that is merely imprecise', 'merely untidy'). Writing '>=70%' in the note would be tidier, and the finding itself says the workbook cannot establish which coefficient the authors want at equality. Medium confidence because a maintainer may take a stricter view of notes than I do.",
+  "impact_check": "I74:AC74 as stored: none equals 0.7 and the nearest to any cutoff are the columns at 0.474206 and 0.476942 (cutoff 0.45). Changing the wording of the note changes no number, and with today's inputs '<0.7' and '<=0.7' give the same coefficient in every column. I did not re-run the finding's hypothetical with L74 set to exactly 0.70, since my verdict does not turn on it.",
+  "evidence": [
+    {
+      "cell": "Inputs!I75",
+      "formula": "=if(I74<0.2,0.75,if(I74<0.45,0.6,if(I74<0.7,0.45,0.3)))/100"
+    },
+    {
+      "cell": "Inputs!N74",
+      "value": 0.474206
+    },
+    {
+      "cell": "Inputs!P74",
+      "value": 0.476942
+    },
+    {
+      "cell": "Inputs!J74",
+      "value": 0.060716
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

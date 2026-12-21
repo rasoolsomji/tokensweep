@@ -1,0 +1,33 @@
+{
+  "finding": "calcs-i147-public-disbursement-weights",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read Calcs rows 133 to 147 and the head of ByCountry. E147 is =G137/E142. G137 is the weighted average of the tuberculosis death rates in column G with the tuberculosis disbursements in column D as weights (the row's formula in E137 uses E with B; in G it is G with D), and column D is a SUMIFS over ByCountry column C, 'Disbursement (USD)'. ByCountry!A1 describes that tab as raw Global Fund data, 'not confidential', and A2 gives the Global Fund's public disbursements page as its source. E142 is India's GBD rate (G60). So every input to E147 is visible in the workbook and public, and the note in I147, 'This calculation is weighted according to non-public Global Fund data', does not describe it. The same sentence sits on I145 and I146, whose formulas carry a typed 0.43 weight with no visible source, which is the only candidate for a non-public weight in this block; E147 has no such term. The note on I147 reads as copied down with the block. I looked for another meaning of 'non-public' that would fit row 147 and found none in the workbook: the text appears only in these three cells. The slip is real but slight: it misstates where a figure comes from and changes nothing. Medium confidence because the authors may regard the sentence as a general caveat for the three rows and not care to distinguish them.",
+  "impact_check": "I147 is a text cell with no readers; E147 is 25.52216701/30.38984995 = 0.839825371 whatever the note says. No recalculation is needed to see that no number changes. Impact none, as filed.",
+  "evidence": [
+    {
+      "cell": "Calcs!I147",
+      "value": "Note: This calculation is weighted according to non-public Global Fund data."
+    },
+    {
+      "cell": "Calcs!E147",
+      "formula": "=G137/E142"
+    },
+    {
+      "cell": "Calcs!E146",
+      "formula": "=$E$137/E141*(1-0.43)+0.43"
+    },
+    {
+      "cell": "Calcs!D60",
+      "formula": "=SUMIFS(ByCountry!$C$6:$C$489,ByCountry!$A$6:$A$489,D$4,ByCountry!$B$6:$B$489,$A60)"
+    },
+    {
+      "cell": "ByCountry!A1",
+      "value": "What is this? Raw GF data about malaria/HIV/TB spend by country (not confidential)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
