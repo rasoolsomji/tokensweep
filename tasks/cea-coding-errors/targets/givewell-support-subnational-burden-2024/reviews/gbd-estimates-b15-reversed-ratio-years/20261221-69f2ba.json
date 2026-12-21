@@ -1,0 +1,29 @@
+{
+  "finding": "gbd-estimates-b15-reversed-ratio-years",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read 'GBD Estimates' rows 10 to 16. Rows 12 and 13 hold Uganda's under-5 all-cause death rate for 2021 (J12 = 1379.22266) and 2022 (J13 = 1119.98447). B15 labels the cell below it 'Ratio of 2021:2022 all-cause U5 death rate', and B16 is =J13/J12 = 0.812, which is 2022 divided by 2021. A ratio written 2021:2022 is 2021 over 2022, which would be 1.231, the reciprocal of what the cell holds. The block's heading (B10, 'Uganda 2022 data adjustment') and the direction of the number, a factor below one that brings a 2021 figure to 2022 levels, show that the formula is the intended one and the label has the years the wrong way round. An innocent reading is that the author meant 'between 2021 and 2022' and listed the years in date order without thinking of numerator and denominator; that is plausible, which is why my confidence is medium, but it still leaves a label that states the inverse of the number under it. The slip is slight: the value under the label makes the direction obvious to anyone who looks at the two rates.",
+  "impact_check": "trace.py lists no reader of B16, and the label feeds nothing. B16 stays 0.8120403634 whatever B15 says. Impact none, as filed.",
+  "evidence": [
+    {
+      "cell": "GBD Estimates!B15",
+      "value": "Ratio of 2021:2022 all-cause U5 death rate"
+    },
+    {
+      "cell": "GBD Estimates!B16",
+      "formula": "=J13/J12"
+    },
+    {
+      "cell": "GBD Estimates!I13",
+      "value": 2022
+    },
+    {
+      "cell": "GBD Estimates!J12",
+      "value": 1379.22266
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
