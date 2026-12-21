@@ -33,13 +33,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Inputs!E159` | [The E159 note describes the internal validity adjustment as applying to Lengeler's 2004 summary effect, but H159 is applied to the incidence effect from Pryce et al. 2018.](#inputs-e159-outdated-trial-review) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E162` | [The E162 note says the model uses 0.75 indirect deaths per direct death, while all 21 columns use location-specific estimates, ranging from 0.48128 to 0.7551462331.](#inputs-e162-stale-uniform-multiplier) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E4, Malaria mortality!E4, Coverage!E4, Insecticide re` | [Eight summary labels direct readers to a tab called Main calcs for the final estimate, but the formulas pull the estimates from Main CEA row 239.](#inputs-e4-incorrect-source-tab) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `Inputs!J218, Inputs!P218` | [The notes explaining the zero adjustment for Côte d'Ivoire and Zambia both link to Chad’s calculations, and the Côte d'Ivoire note also describes Chad by name.](#inputs-j218-notes-cite-chad) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Sensitivity analysis!A26` | [The note on Sensitivity analysis!A26 sends readers to 'our intervention report' for how the percentile values were set, but its link goes to GiveWell's report on seasonal malaria chemoprevention, not the one on nets.](#sensitivity-analysis-a26-links-smc-report) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Inputs!AE149` | [The source label for the global ratio of malaria deaths at age 5 and older to deaths under 5 still says GBD 2021, but the number beside it (0.63958) is not the GBD 2021 one, which was 0.76285 in the December 2024 model; ](#inputs-ae149-gbd-year-not-updated) | 1 confirm, 0 refute, 1 unclear |
 | Confirmed once | none | `Inputs!E172, Main CEA!E121` | [The incidence adjustment for targeted subnational areas is labelled '(DRC)' and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172), which the model applies.](#inputs-e172-cote-divoire-not-drc) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Main CEA!I30:AC30` | [The cost per under-5 targeted in I30:AC30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times 1.8 people per net distributed (](#main-cea-i30-people-per-used-net) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!AE170:AE171` | [Inputs AE170 and AE171 attribute Chad incidence to GBD 2023 under “rest”, although I170 and I171 copy a weighted regional estimate based on 2019 Malaria Atlas Project data.](#inputs-ae170-chad-map-vintage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!C209` | [The note on Inputs!C209 directs readers to a “Supplemental intervention-level adjustments” tab in this model, but the scores and justifications are on the ITNs tab of the separate workbook linked at AF210.](#inputs-c209-nonexistent-adjustments-tab) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Inputs!J218, Inputs!P218` | [The notes explaining the zero adjustment for Côte d'Ivoire and Zambia both link to Chad’s calculations, and the Côte d'Ivoire note also describes Chad by name.](#inputs-j218-notes-cite-chad) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (3)
 
@@ -818,6 +818,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence (same model as the finding; not counted).** While independently tracing row 5 I found the label names Main calcs. The six formulas actually take I, J, K, N, O and P from Main CEA row 239. The same obsolete name occurs in the other seven headings. I checked the first displayed estimate on each and all eight read Main CEA!I239, consistent with the Key. No tab is named Main calcs.
 
+### inputs-j218-notes-cite-chad
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!J218, Inputs!P218`
+
+**Claim.** The notes explaining the zero adjustment for Côte d'Ivoire and Zambia both link to Chad’s calculations, and the Côte d'Ivoire note also describes Chad by name.
+
+**Evidence.**
+
+- `Inputs!J2`: `value "Côte d'Ivoire"`
+- `Inputs!P2`: `value 'Zambia'`
+- `Inputs!J218`: `value 0`
+- `Inputs!P218`: `value 0`
+- `Inputs!I135`: `value 0.0343`
+- `Inputs!J135`: `value -0.092`
+- `Inputs!P135`: `value -0.0756`
+- `Chad!C28`: `value 0.03434243261`
+- `Zambia!C28`: `value -0.07559495231`
+
+**Expected.** Point P218 to the Zambia tab (gid 902037098). Replace the copied Chad explanation in J218 with the rationale and source for Côte d'Ivoire, or remove the unsupported citation until these are available. Keep the numeric inputs unchanged.
+
+**Explanation.** I found this while reviewing the model links from the subnational burden workbook. Trace shows that I218 and J218 share the entire note starting with 'For Chad'. P218 names Zambia but retains the same link ending in gid=691832224. The source index maps that ID to Chad. The Zambia tab has its own weighted calculation, and its C28 rounds to P135 just as Chad's C28 rounds to I135. The source has no Côte d'Ivoire tab and J135 has a distinct adjustment. A common assumption of zero additional adjustment is plausible, but neither note explains using Chad as a proxy. Readers following either citation are taken to the wrong country's analysis.
+
+**Impact basis.** Only cell notes change. Main CEA!J221 and P221 still read zero. The recalc.py baselines of 15.40929352 and 8.24394875 for J239 and P239 and 4689.115442 and 9623.960642 for J260 and P260 are unaffected.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read Inputs row 218 with its notes and the column headings in row 2 (I Chad, J Cote d'Ivoire, P Zambia). The note on J218 is word for word the note on I218: 'For Chad, we assessed subnational malaria burden data ...', with a link ending gid=691832224. The note on P218 begins 'For Zambia, we use a weighted average of subnational-level data on mortality rates' and carries the same link. In the snapshot of the linked workbook (sources/1d9bK31oYQ, meta.json), gid 691832224 is the tab 'Chad' and gid 902037098 is the tab 'Zambia'; the workbook has no Cote d'Ivoire tab. The typed adjustments in row 135 agree with this reading: I135 (0.0343) matches Chad!C28 (0.03434243261) and P135 (-0.0756) matches Zambia!C28 (-0.07559495231), so the Zambia figure does come from the Zambia tab and only the link in its note points at Chad's. For Cote d'Ivoire the note explains the zero by an assessment of Chad, which cannot be the reason for that column; J135 holds its own figure (-0.092) whose source is not this note. I looked for an innocent reading, such as Chad being used on purpose as a stand-in for Cote d'Ivoire, and found nothing in the notes of rows 135 or 218 to support it; the DRC and Nigeria columns each carry a note written for their own location. Both notes are copies that were not fully edited. The zeros themselves are not in question.
+
 ### sensitivity-analysis-a26-links-smc-report
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Sensitivity analysis!A26`
@@ -1026,30 +1052,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** I found this while reviewing the supplemental adjustments workbook and following its results into the model. C209 says that the “Supplemental intervention-level adjustments” tab of this spreadsheet gives calculation details and justifications. None of the 12 model tabs bears that name. It is a section title here. The link in AF210 and several following rows points to gid 1510029182, identified in sources/README.md as ITNs in 1UFFeXbEEF. A1 there carries that title and the rows below it contain the actual scoring formulas and notes. Even the separate copy linked by Key!E88 has an ITNs tab.
 
 **Impact basis.** The correction concerns a note only. No formula reads C209. As a check, even adding the pointer to the heading itself in recalc left all 21 Main CEA!I4:AC4 estimates unchanged, including I4 at 14.52683054 and AC4 at 13.44414222.
-
-### inputs-j218-notes-cite-chad
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!J218, Inputs!P218`
-
-**Claim.** The notes explaining the zero adjustment for Côte d'Ivoire and Zambia both link to Chad’s calculations, and the Côte d'Ivoire note also describes Chad by name.
-
-**Evidence.**
-
-- `Inputs!J2`: `value "Côte d'Ivoire"`
-- `Inputs!P2`: `value 'Zambia'`
-- `Inputs!J218`: `value 0`
-- `Inputs!P218`: `value 0`
-- `Inputs!I135`: `value 0.0343`
-- `Inputs!J135`: `value -0.092`
-- `Inputs!P135`: `value -0.0756`
-- `Chad!C28`: `value 0.03434243261`
-- `Zambia!C28`: `value -0.07559495231`
-
-**Expected.** Point P218 to the Zambia tab (gid 902037098). Replace the copied Chad explanation in J218 with the rationale and source for Côte d'Ivoire, or remove the unsupported citation until these are available. Keep the numeric inputs unchanged.
-
-**Explanation.** I found this while reviewing the model links from the subnational burden workbook. Trace shows that I218 and J218 share the entire note starting with 'For Chad'. P218 names Zambia but retains the same link ending in gid=691832224. The source index maps that ID to Chad. The Zambia tab has its own weighted calculation, and its C28 rounds to P135 just as Chad's C28 rounds to I135. The source has no Côte d'Ivoire tab and J135 has a distinct adjustment. A common assumption of zero additional adjustment is plausible, but neither note explains using Chad as a proxy. Readers following either citation are taken to the wrong country's analysis.
-
-**Impact basis.** Only cell notes change. Main CEA!J221 and P221 still read zero. The recalc.py baselines of 15.40929352 and 8.24394875 for J239 and P239 and 4689.115442 and 9623.960642 for J260 and P260 are unaffected.
 
 ### inputs-e75-low-resistance-boundary
 

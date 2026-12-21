@@ -14,7 +14,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed twice | latent | `Source February 2024 RFMF proje!K15, Source February 2024 RF` | [The note on staff costs for the 2024/25 round says the unit cost falls by 25%, but the two formulas it describes cut it by 20% (times 0.8). One of them is wrong.](#source-february-2024-rfmf-proje-k15-says-25-formula-20) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed twice | latent | `Source Summary 2025-27!D54` | [The two-year total for the cancelled-campaign costs is typed as 784,000 and not added up from the two yearly amounts beside it. If GiveWell revises the yearly amounts, the two yearly costs per cycle move but the two-year](#source-summary-2025-27-d54-total-typed-not-summed) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Source Summary 2025-27!D60` | [D60 fixes total third-party funding at zero, so the two-year estimates in both analyses ignore a contribution entered in B60 or C60.](#source-summary-2025-27-d60-fixed-funding-total) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Source Summary 2025-27!A58` | [A58 says “all countries” above calculations covering only the two Mozambique seasons.](#source-summary-2025-27-a58-country-scope) | 0 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Source Summary 2025-27!A58` | [A58 says “all countries” above calculations covering only the two Mozambique seasons.](#source-summary-2025-27-a58-country-scope) | 1 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -199,7 +199,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 ### source-summary-2025-27-a58-country-scope
 
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Source Summary 2025-27!A58`
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Source Summary 2025-27!A58`
 
 **Claim.** A58 says “all countries” above calculations covering only the two Mozambique seasons.
 
@@ -218,4 +218,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Recalc with A58 relabelled kept the analysis including cancelled costs H24 at 2.400734111. Transferring the same rounded cost via =2.400734*0.9 kept SMC Main CEA P193 at 8.470949855 and P214 at 7591.246705.
 
 **Proposed fix.** `Source Summary 2025-27!A58` → `Calculating additional costs (Mozambique)`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** I read rows 50 to 65 of 'Source Summary 2025-27' while auditing the analysis tab that reads them. A58 heads the block GiveWell added with 'Calculating additional costs (all countries)'. The tab's source line (A1) is the Mozambique 2025/26-2026/27 budget; the three columns under the heading are two seasons and their total, not countries; every row of the block is built from Mozambique's budget lines (row 59 from rows 52, 50, 40 and 29); and E60 speaks of 'their SMC program in Mozambique'. There is nothing in the block that covers any other country. A search of the repository shows the same heading in GiveWell's cost workbooks for other countries and in the earlier multi-country analysis, where the columns of this block are countries, so the words were carried over with the template and are simply out of date here. I looked for a sense in which the block is for all countries (for example the 11.8% government share in row 63, which comes from a multi-country costing study) and that does not rescue the label: the dollar figures it heads are Mozambique's. The slip is real and slight; a reader is unlikely to be misled for long. Medium confidence only because the authors may regard a template heading as not worth correcting.
 
