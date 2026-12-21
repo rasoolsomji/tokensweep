@@ -1,0 +1,38 @@
+{
+  "unit": "cm-r0001-r0020",
+  "snapshot": "b74f1f71aea9",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 20) and its notes. Checked each of the six formulas against its label and followed the units through: B8 (test plus treatment cost per person), B12 (share of febrile arrivals treated and infected), B15 (lives saved per febrile arrival), B17 (value per dollar), B18 (multiple of cash) and B20. Checked each typed input against the note beside it: the DCP3 cost arithmetic in D6:D8 (0.05 x 193 + 0.95 x 5 + 4 = 18.4 in 2012 dollars), the 48% in E10 against B10 = 0.5, the adherence arithmetic in E13 (0.7 + 0.3 x 0.2 = 0.76 against B13 = 0.75), and D14's case-fatality reasoning against B14 = 0.01. Ran recalc.py for both repairs described in the finding. Read the earlier audit's coverage record after forming my own view.",
+  "not_checked": "The DCP3 chapter and the internal BOTEC the tab cites, which are not in sources/. The moral weight of 90 and the 0.8 implementer adjustment, which are judgements.",
+  "findings": [
+    "cm-b17-benefit-and-cost-populations-differ"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CM!B9",
+      "suspicion": "The share of febrile arrivals who have malaria (0.5) is read by nothing.",
+      "why_dismissed": "B12 needs B10 and B11 only; B9 is a marginal rate shown for context. It is not wired wrongly, though it suggests the block was once built differently (see the finding)."
+    },
+    {
+      "cells": "CM!A14",
+      "suspicion": "The label says the death risk is 'among those arriving at hospital with fever', but the note on D14 derives it for malaria cases, and B15 multiplies it by the share who have malaria.",
+      "why_dismissed": "The formula treats B14 as a risk per malaria case, which is what the note supports, so the arithmetic is coherent; the label is loose. Too slight to file separately."
+    },
+    {
+      "cells": "CM!B6:B7",
+      "suspicion": "The note inflates the 2012 total of $18.4 to $24 (a factor of 1.30) but splits it as $18 and $6, which are 1.25 and 1.5 times the 2012 parts.",
+      "why_dismissed": "Only the sum in B8 is used, and it matches the note's $24."
+    },
+    {
+      "cells": "CM!B18",
+      "suspicion": "The benchmark 0.003355 is typed into the formula.",
+      "why_dismissed": "Already filed as netsirs-b25-fixed-cash-benchmark, which I reviewed in my previous cycle."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The earlier coverage record for this unit dismissed the same doubt that I have filed. TASK.md might say what a second auditor should do when a prior audit considered and dropped a lead that the second auditor would file: I filed it and said so in the explanation.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
