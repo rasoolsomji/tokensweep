@@ -1,0 +1,59 @@
+{
+  "id": "cm-b17-benefit-and-cost-populations-differ",
+  "snapshot": "b74f1f71aea9",
+  "unit": "cm-r0001-r0020",
+  "category": "unit-mismatch",
+  "cells": [
+    "CM!B17",
+    "CM!B15",
+    "CM!B8"
+  ],
+  "claim": "CM!B17 divides lives saved per febrile person brought to hospital (B15, which counts only the 50% who are given antimalarials) by the cost of a test and a full ACT course for one person (B8 = $24), so the cost is charged for everyone while the benefit is counted for half.",
+  "evidence": [
+    {
+      "cell": "CM!A10",
+      "value": "% of febrile individuals brought to hospital who are provided antimalarials"
+    },
+    {
+      "cell": "CM!B10",
+      "value": 0.5
+    },
+    {
+      "cell": "CM!B12",
+      "formula": "=B11*B10"
+    },
+    {
+      "cell": "CM!B15",
+      "formula": "=B14*B13*B12"
+    },
+    {
+      "cell": "CM!A8",
+      "value": "Total cost of diagnostic test and malaria treatment (ACT) per person"
+    },
+    {
+      "cell": "CM!B8",
+      "formula": "=B6+B7"
+    },
+    {
+      "cell": "CM!B17",
+      "formula": "=(B15*B16)/B8"
+    }
+  ],
+  "expected": "Benefit and cost on the same population. Either cost per febrile person brought to hospital (a test for each, and an ACT course only for the share in B10 who are given one), or benefit per person treated (B14*B13*B11, without B10) against the $24 per person treated.",
+  "proposed_fix": [
+    {
+      "cell": "CM!B8",
+      "formula": "=B6+B10*B7"
+    }
+  ],
+  "explanation": "The tab works out value per dollar in three steps. B12 is the share of febrile people brought to hospital who are given antimalarials and have malaria: B10 (50% are given antimalarials) times B11 (75% of those have malaria). B15, 'Probability that ACT saves a person's life', multiplies that by the death risk and efficacy, so it is lives saved per febrile person brought to hospital. B17 then divides by B8, the cost of a diagnostic test ($6) plus a course of ACT ($18) for one person. But by B10 only half of the febrile people get a course, so the cost of treating one febrile arrival is $6 + 0.5 x $18 = $15, not $24. As built, the full treatment cost is charged for every arrival while the benefit is counted only for the half who are treated. Read the other way, with $24 as the cost per person actually treated, the benefit per person treated is B14*B13*B11 and B10 should not enter at all. I looked for a reading in which the formula is consistent and found none: it would need every febrile arrival to cost $24, which contradicts B10. The earlier audit of this unit recorded the same doubt ('costs and mortality risk might refer to different populations') and dismissed it as not established; I am filing it because the inconsistency follows from the tab's own labels, whichever of the two repairs the authors prefer. B9, the unused input for the share of arrivals who have malaria, suggests the block was restructured at some point. This is a rough calculation by its own description, and the authors may regard the factor of 0.5 as a deliberate haircut, which is why my confidence is not higher.",
+  "impact": {
+    "size": "latent",
+    "basis": "No model cell depends on it: CM!B20 feeds Overall!C7, but the figure the models copy, Overall!C15, is the typed 4.6 in C13 times C14 and stays 0.015433. In this workbook, recalc.py with B8 = B6+B10*B7 gives B8 24 -> 15, B17 0.010546875 -> 0.016875, B20 and Overall!C7 2.51490313 -> 4.023845007 (+60%). With the other repair, B15 = B14*B13*B11, B15 goes 0.0028125 -> 0.005625 and B20 2.51490313 -> 5.029806259 (+100%). Either way the displayed cost-effectiveness of case management, one of the inputs a reader would weigh against the typed 4.6, is understated."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

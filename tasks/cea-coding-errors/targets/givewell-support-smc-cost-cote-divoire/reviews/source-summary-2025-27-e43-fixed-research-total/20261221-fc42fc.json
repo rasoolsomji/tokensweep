@@ -1,0 +1,29 @@
+{
+  "finding": "source-summary-2025-27-e43-fixed-research-total",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The facts are right: B43, C43, D43 and E43 are four typed zeros in the row 'Research (including third-party funding)', E is the TOTAL column, and E47 adds E43. I formed my view before reading the existing review and then found it reaches the same conclusion. What decides it for me is what kind of cells B43:D43 are. A latent slip needs a plausible input, one the authors would expect to revise. In this workbook research is not a line of the budget: A33 is a mark-up that GiveWell added for 'excluded cost categories: Digital, Research, External relations, Above-country', so research is already inside row 33 and from there inside row 41. Row 43 survives from the template (in the Chad and Mozambique workbooks it is a link to the budget's research sub-total in every column, including the total column, and F43 here still says 'See budget above'), and with no research row to link to, all four cells were set to zero. They are placeholders for a line this budget does not have, not annual amounts waiting to be entered; putting a figure in D43 would count research twice unless the mark-up were changed too. On that reading E43 is no more a hard-coded sum than D43 is a hard-coded input. This is different from the third-party funding rows in the Chad and Mozambique workbooks, which I confirmed earlier in this session: there the annual cells are real inputs with a note about what is expected, and only the total is typed. The row's label does say 'including third-party funding', so a third-party research grant could in principle be entered here, which is why my confidence is medium and not high.",
+  "impact_check": "My own recalc.py runs reproduce the finding's arithmetic: with D43 = 5000, D47 goes 1887847.93 -> 1892847.93 and E47 stays 5507349.941; with E43 = SUM(B43:D43) as well, E47 -> 5512349.941. Under current values the proposed formula changes nothing. So the numbers in the finding are right; my disagreement is about whether D43 is an input.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-27!A33",
+      "value": "[added by GiveWell] Markup for excluded cost categories: Digital, Research, External relations, Above-country"
+    },
+    {
+      "cell": "Source Summary 2025-27!F43",
+      "value": "See budget above."
+    },
+    {
+      "cell": "Source Summary 2025-27!D43",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-27!E43",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
