@@ -1,0 +1,73 @@
+{
+  "id": "vaccine-coverage-h130-niger-counted-three-times",
+  "snapshot": "b7f657880c4d",
+  "unit": "vaccine-coverage-r0112-r0168",
+  "category": "range-error",
+  "cells": [
+    "Vaccine coverage!H130:H131"
+  ],
+  "claim": "The across-state averages of MICS 2017 and MICS 2021 coverage leave out the duplicate Kaduna cohort column (L) but include the two duplicate Niger cohort columns (AM, AN), so Niger is counted three times in the average that sets the coverage growth rate.",
+  "evidence": [
+    {
+      "cell": "Vaccine coverage!H130",
+      "formula": "=AVERAGE(I130:K130,M130:AV130)"
+    },
+    {
+      "cell": "Vaccine coverage!H131",
+      "formula": "=AVERAGE(I131:K131,M131:AV131)"
+    },
+    {
+      "cell": "Vaccine coverage!L130",
+      "value": 0.4005042998
+    },
+    {
+      "cell": "Vaccine coverage!AG130",
+      "value": 0.4005042998
+    },
+    {
+      "cell": "Vaccine coverage!AL130",
+      "value": 0.3124813768
+    },
+    {
+      "cell": "Vaccine coverage!AM130",
+      "value": 0.3124813768
+    },
+    {
+      "cell": "Vaccine coverage!AN130",
+      "value": 0.3124813768
+    },
+    {
+      "cell": "Vaccine coverage!AL131",
+      "value": 0.5450698329
+    },
+    {
+      "cell": "Vaccine coverage!AM131",
+      "value": 0.5450698329
+    },
+    {
+      "cell": "Vaccine coverage!AN131",
+      "value": 0.5450698329
+    }
+  ],
+  "expected": "An average over each state once: the ranges skip AM and AN as they skip L, e.g. =AVERAGE(I130:K130,M130:AL130,AO130:AV130).",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine coverage!H130",
+      "formula": "=AVERAGE(I130:K130,M130:AL130,AO130:AV130)"
+    },
+    {
+      "cell": "Vaccine coverage!H131",
+      "formula": "=AVERAGE(I131:K131,M131:AL131,AO131:AV131)"
+    }
+  ],
+  "explanation": "Columns I:AV hold 37 states plus three cohort columns that repeat a state: L ('Kaduna - cohort 17') repeats Kaduna (AG), and AM and AN ('Niger - cohorts 32 & 36', 'Niger - cohort 34') repeat Niger (AL). The cohort columns carry the same state-level MICS figures as their parent column (Inputs!L58 is =AG58; Inputs AM58 and AN58 hold the same 0.667 as AL58), so rows 130 and 131 are identical in L and AG and identical in AL, AM and AN. H130 and H131 average the row across states to get the coverage growth rate between the two surveys (H132) and the adjustment applied to every state's GBD-population coverage (H133). The ranges are written I:K, M:AV: they step around L, which shows the intent to count Kaduna once, but run straight through AM and AN, so Niger enters three times and the average is over 39 values for 37 states. The likely history is that the Niger cohort columns were added after the formula was written and fell inside the M:AV range. I looked for a note explaining the choice: H132 and H133 have notes (on the 2016 date and the one-year shift), H130 and H131 have none. A search of columns A:H on the tabs from Main CEA to Inputs for AVERAGE, SUM, MEDIAN or SUMPRODUCT over a range that runs through the Niger columns found only these two cells.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with both proposed formulas: Vaccine coverage!H130 0.5380272932 -> 0.5502189643 (+2.27%), H131 0.6889036452 -> 0.6966784458 (+1.13%), H132 0.05068089437 -> 0.04833325799 (-4.63%), H133 0.9517637613 -> 0.9538951401 (+0.224%). Main CEA row 242 (final cost-effectiveness) rises in all 40 columns, from +0.0219% (P242 38.57993882 -> 38.58838719) to +0.148% (AH242 2.260662053 -> 2.264014263)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
