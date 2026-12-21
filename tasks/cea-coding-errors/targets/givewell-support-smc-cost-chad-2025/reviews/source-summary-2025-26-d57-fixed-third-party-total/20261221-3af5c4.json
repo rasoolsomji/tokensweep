@@ -1,0 +1,29 @@
+{
+  "finding": "source-summary-2025-26-d57-fixed-third-party-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read rows 46 to 62 of 'Source Summary 2025-26' and rows 3 to 27 of 'Chad analysis'. Column D of the summary is headed TOTAL (D2 and D55). In the block GiveWell added, D56, D58, D59, D61 and D62 hold the row's formula filled across, which gives the two-year figure because the rows above them in column D are sums of B and C. Row 57, third-party funding, is the block's one dollar input: B57 and C57 are the annual amounts, and D57 is a third typed 0 where the two-year total belongs. (D60 is also typed, but it is a percentage that is rightly the same in every column.) D57 is not an independent input: by its heading it is B57 plus C57. It feeds D61 and D62 and, through 'Chad analysis'!H6, the two-year spending and cost per cycle in column H. So an amount entered for either year would reach the annual columns F and G and never the Total column. I looked for a note or a reason to hold the total at zero and found none; the tab has no notes and E57 is empty. Unlike a sourced figure typed in several places, this is a derived quantity typed as a constant, and I expect the authors would agree it should be the sum. Category and impact are right: latent, since both annual amounts are zero today and the model copies the 2026 shares (G25, G27), not the Total column.",
+  "impact_check": "My own recalc.py runs. D57 set to =SUM(B57:C57) alone: 'Chad analysis'!F8, G8, H8, H24, G25 and G27 all unchanged (H8 3721512.096, H24 2.197747114, G25 0.9022490264, G27 0.09775097361). B57 set to 50000 without the fix: F8 1860646.365 -> 1917330.898, H8 and H24 unchanged. B57 set to 50000 with the fix: F8 -> 1917330.898, H8 -> 3778196.63 (+1.52%), H24 -> 2.231222289 (+1.52%); G25 and G27 unchanged in every run.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-26!B57",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-26!D57",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-26!D56",
+      "formula": "=D51-D49-D29-D40"
+    },
+    {
+      "cell": "Chad analysis!H6",
+      "formula": "='Source Summary 2025-26'!D57"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

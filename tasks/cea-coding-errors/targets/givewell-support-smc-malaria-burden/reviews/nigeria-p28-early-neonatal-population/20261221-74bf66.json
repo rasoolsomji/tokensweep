@@ -1,0 +1,21 @@
+{
+  "finding": "nigeria-p28-early-neonatal-population",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently while auditing nigeria-r0001-r0047, before looking at filed findings, and write this in place of a duplicate finding. Reading the full formulas in snapshot/cells, J28 (Bauchi) divides malaria deaths at 1-59 months by the under-5 population minus the late neonatal population minus the early neonatal population (all-cause early neonatal deaths over the all-cause early neonatal rate). P28, V28, AB28, AH28, AN28, AT28, AZ28 and BF28 have only the first two terms, so the 0 to 6 day population stays in the denominator. Row 26, the all-cause rate for the same ages, subtracts all three terms in all nine states, and the national C28 uses the population under 5 minus the population under 28 days. So the eight cells are the odd ones out, and they understate the rate by about 0.4%. Row 28 is read by row 49 (GBD column, weight 50%) and so reaches the row 52 outputs that the chemoprevention model copies. The proposed fix (row 26 times row 30) is algebraically the same as J28's form.",
+  "impact_check": "My own recalc.py run, setting the eight cells to J28's formula with the column letters changed: P28 225.2264077 -> 226.1336138, V28 260.5796634 -> 261.7259045, AB28 379.6982021 -> 381.4112826, AH28 263.366588 -> 264.3932673, AN28 221.4219732 -> 222.3798972, AT28 260.1995336 -> 261.2403537, AZ28 235.7718801 -> 236.7439456, BF28 396.1545953 -> 398.0175763; O52 357.0959242 -> 357.6135875, U52 333.2826595 -> 333.9367191, AA52 715.6198922 -> 716.5973976, AG52 372.6843037 -> 373.2701398, AM52 360.6751875 -> 361.221791, AS52 288.9397495 -> 289.5336546, AY52 365.7640205 -> 366.3186934, BE52 588.0875868 -> 589.1506273; I52 unchanged. In targets/givewell-smc, retyping the rounded values that change (Inputs!R30=358, S30=334, T30=717, W30=290, Y30=589) moves Main CEA!R193 55.53456784 -> 55.65760658, S193 14.61278558 -> 14.64529171, T193 61.52736635 -> 61.59860532, W193 16.51671098 -> 16.55519686 (+0.233%), Y193 55.98446773 -> 56.06497782. Small, as filed.",
+  "evidence": [
+    {
+      "cell": "Nigeria!P28",
+      "formula": "=(P14-P10)/((P14/(filter('Source GBD estimates'!$EG$4:$EG,'Source GBD estimates'!$EB$4:$EB=O$4,'Source GBD estimates'!$EA$4:$EA=\"Under 5\",'Source GBD estimates'!$EF$4:$EF=\"2021\")))-(P10/(filter('Source GBD estimates'!$EG$4:$EG,'Source GBD estimates'!$EB$4:$EB=O$4,'Source GBD estimates'!$EA$4:$EA=\"7 to 27 days (late neonatal)\",'Source GBD estimates'!$EF$4:$EF=\"2021\"))))"
+    },
+    {
+      "cell": "Nigeria!P49",
+      "formula": "=P28/$C$28-1"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

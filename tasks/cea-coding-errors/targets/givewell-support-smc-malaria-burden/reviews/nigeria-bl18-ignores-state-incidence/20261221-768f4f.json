@@ -1,0 +1,21 @@
+{
+  "finding": "nigeria-bl18-ignores-state-incidence",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently while auditing nigeria-r0001-r0047, before looking at filed findings, and write this in place of a duplicate finding. BL is the GBD column of the 'Weighted average' block. In rows 17, 21, 22, 26, 28, 30, 32, 34 and 36 it is average.weighted over the nine GBD state cells (J, P, V, AB, AH, AN, AT, AZ, BF) with the row 6 populations. In rows 18 and 19 it instead holds the MAP columns' formula, ($C18/$C$17)*BL$17: the national age ratio applied to the pooled all-age rate. That imputation exists because MAP has no rates by age (note on M18); GBD has them for every state, in the same row (J18 = 92549.9 and so on), and BP18:BP19 average the LBD state figures directly. I looked for a reason to impute where the data is present and found none; the formula looks copied across from the MAP columns. Nothing reads BL18 or BL19, so only the two displayed figures are wrong.",
+  "impact_check": "My own recalc.py run with BL18 and BL19 set to the BL17 pattern on their own rows: BL18 86461.51437 -> 83664.66634 (-3.23%), BL19 36214.58256 -> 35137.33864 (-2.97%), BL17 unchanged. trace.py lists no reader of either cell. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Nigeria!BL18",
+      "formula": "=($C18/$C$17)*BL$17"
+    },
+    {
+      "cell": "Nigeria!J18",
+      "value": 92549.9
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
