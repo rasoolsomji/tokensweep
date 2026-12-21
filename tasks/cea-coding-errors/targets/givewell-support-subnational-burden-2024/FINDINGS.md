@@ -9,7 +9,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
 | Confirmed twice | latent | `AMF Source Data - KO!J2:J20` | [The 'Rank in DRC' column (J2:J20) ranks each health zone's AMF score against column H, which holds risk-category text on this tab, so all 19 cells show #N/A; it should rank against the scores of all the country's health ](#amf-source-data-ko-j2-rank-reads-text-column) | 2 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `GBD Estimates!B15` | [B15 describes the ratio as 2021 to 2022, but B16 divides Uganda's 2022 death rate by its 2021 rate.](#gbd-estimates-b15-reversed-ratio-years) | 0 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `GBD Estimates!B15` | [B15 describes the ratio as 2021 to 2022, but B16 divides Uganda's 2022 death rate by its 2021 rate.](#gbd-estimates-b15-reversed-ratio-years) | 1 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -45,7 +45,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 ### gbd-estimates-b15-reversed-ratio-years
 
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `GBD Estimates!B15`
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `GBD Estimates!B15`
 
 **Claim.** B15 describes the ratio as 2021 to 2022, but B16 divides Uganda's 2022 death rate by its 2021 rate.
 
@@ -65,4 +65,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** After changing B15 in recalc.py, B16 stays 0.8120403634. Chad C28, DRC - Ituri C32, DRC - KO C51 and C33, and Zambia C28 all show 0% change. B16 has no readers. No model input changes.
 
 **Proposed fix.** `GBD Estimates!B15` → `Uganda under-five all-cause death rate in 2022 divided by the rate in 2021`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Read 'GBD Estimates' rows 10 to 16. Rows 12 and 13 hold Uganda's under-5 all-cause death rate for 2021 (J12 = 1379.22266) and 2022 (J13 = 1119.98447). B15 labels the cell below it 'Ratio of 2021:2022 all-cause U5 death rate', and B16 is =J13/J12 = 0.812, which is 2022 divided by 2021. A ratio written 2021:2022 is 2021 over 2022, which would be 1.231, the reciprocal of what the cell holds. The block's heading (B10, 'Uganda 2022 data adjustment') and the direction of the number, a factor below one that brings a 2021 figure to 2022 levels, show that the formula is the intended one and the label has the years the wrong way round. An innocent reading is that the author meant 'between 2021 and 2022' and listed the years in date order without thinking of numerator and denominator; that is plausible, which is why my confidence is medium, but it still leaves a label that states the inverse of the number under it. The slip is slight: the value under the label makes the direction obvious to anyone who looks at the two rates.
 
