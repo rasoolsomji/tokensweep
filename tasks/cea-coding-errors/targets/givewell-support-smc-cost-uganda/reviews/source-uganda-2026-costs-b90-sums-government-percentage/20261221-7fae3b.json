@@ -1,0 +1,25 @@
+{
+  "finding": "source-uganda-2026-costs-b90-sums-government-percentage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently while auditing source-uganda-2026-costs-r0042-r0100, before looking at filed findings, and write this in place of a duplicate finding. B90, the total cost, is =SUM(B84:B89). Rows 84 to 87 and 89 are dollar amounts; row 88 is the government share, a typed 0.118. The range therefore adds 0.118 dollars to the total. On this workbook's other two cost tabs the same cell is =sum(B84,B85,B86,B87,B89), which leaves the percentage out, and so does the South Sudan workbook's copy of the table. The effect is twelve cents on 76 million dollars, so this matters only as a sign that the block on this tab was rebuilt by hand; the slip itself is beyond doubt.",
+  "impact_check": "My own recalc.py run with B90 = SUM(B84:B87,B89) (together with the B89 formula): the check cell B100 goes from -814479.798 to -814479.68, a difference of 0.118. B90 feeds only B100. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Source Uganda 2026 costs!B90",
+      "formula": "=SUM(B84:B89)"
+    },
+    {
+      "cell": "Source Uganda 2026 costs!B88",
+      "value": 0.118
+    },
+    {
+      "cell": "Source 2023 costs!B90",
+      "formula": "=sum(B84,B85,B86,B87,B89)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
