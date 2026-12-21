@@ -1,0 +1,41 @@
+{
+  "unit": "deworming-r0001-r0019",
+  "snapshot": "a49f38e03bd5",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 19) and its notes. For each of rows 8 to 19 checked the three formulas cell by cell in snapshot/cells: K sums G:I of its own row, L divides K of its own row by 10, M multiplies F by L of its own row. No row reads another row. Checked every entered score against the scales in the Key (G and H 0 to 3, I 1 to 3): all in range. Compared the entered guesses and scores with their own notes where the note states a size (E15 'Guess ~20% effect' against F15 = 0.2; E14 'doubt there'll be any evidence', 'very difficult to model', 'don't do this for anything else' against 0, 0, 1). Compared rows that also appear on sister tabs (Developmental effects, Short-term anemia effects, Drug resistance, Marginal funding going to lower priority areas, Investment of income increases). Ran whence.py on F8:I19: the guesses are round judgement values and match the cited sources only by coincidence. Diffed the tab's cells (value and formula) against the older public copy of this workbook in targets/givewell-smc/sources/1YgMgML21R: identical. Read the Key tab to interpret the columns.",
+  "not_checked": "The size of the judgement values. Whether a deworming model copies any of M8:M19: no deworming model is a target in this repository, so I could not check the copies.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Deworming!L8:L19",
+      "suspicion": "The three scores have a maximum of 9 (3+3+3), but the weighting divides the total by 10, so no effect can ever be weighted at 100%.",
+      "why_dismissed": "All 56 weighting formulas on the six programme tabs divide by 10, and the older public copy does the same. A uniform convention is a modelling choice, not a slip."
+    },
+    {
+      "cells": "Deworming!N8:N19",
+      "suspicion": "Column N ('Impacts cost per life saved estimates?') is '-' on every row, including 'Averted mortality' (row 11) and 'HIV reduction' (row 9), which concern deaths. On other tabs mortality-related lines are 'Yes'.",
+      "why_dismissed": "To my knowledge GiveWell's deworming model values income effects only and produces no cost per life saved estimate, so there is nothing for these lines to affect and '-' throughout is consistent. That is from memory, not from a file in this repository, so I cannot demonstrate a slip either way."
+    },
+    {
+      "cells": "Deworming!E5",
+      "suspicion": "The note on 'Developmental effects' ends 'not modeling for Vit A', which is about a different programme.",
+      "why_dismissed": "The same row and scores (2, 1, 3) appear on the Immunizations, ITNs and SMC tabs; the note reads as a shared remark carried across tabs. It contradicts nothing on this tab, and wording of a note is not a mechanical error."
+    },
+    {
+      "cells": "Deworming!G5:I5",
+      "suspicion": "Entered scores that no formula reads (mechanical lead 7).",
+      "why_dismissed": "Row 5 is under 'Explicitly modeled outcomes': it needs no weighted guess. Every tab scores its modelled outcomes in the same way without K:M."
+    },
+    {
+      "cells": "Deworming!G9",
+      "suspicion": "The note says 'We have not seen strong evidence for these effects', yet the evidence score is 2 rather than 0 or 1.",
+      "why_dismissed": "Score 2 in the Key covers mixed evidence and extrapolation from direct evidence; 'not strong' is compatible with it. A judgement, not a contradiction."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "I noticed independently that Key!A3 names columns E and F through H where the tabs use F and G through I. That is already filed as key-a3-shifted-input-columns, so as TASK.md asks I wrote a repeat-find review of it, although claude-fable-5-2 has already reviewed that finding; the maintainers may prefer to drop it. unit.py --leads printed nothing at all for this unit (no 'none' line), which left me unsure for a moment whether the flag had worked.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

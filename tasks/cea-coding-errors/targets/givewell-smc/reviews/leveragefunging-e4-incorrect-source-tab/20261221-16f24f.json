@@ -1,0 +1,33 @@
+{
+  "finding": "leveragefunging-e4-incorrect-source-tab",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Searched every tab of the snapshot for the text 'Main calcs'. It occurs in exactly the five cells listed: E4 of 'Counterfactual malaria', 'LeverageFunging' and 'Inputs', and A5 of 'Confidence intervals' and 'Sensitivity analysis'. The workbook's nine tabs (snapshot/meta.json) are Key, Main CEA, Counterfactual malaria, LeverageFunging, Inputs, GBD estimates, Simple CEA, Confidence intervals and Sensitivity analysis: none is called 'Main calcs'. The cells beside the labels read 'Main CEA' row 193 (I4 and AB4 on the three model tabs, F5 on the two uncertainty tabs), and Main CEA!E193 is the final cost-effectiveness row, so the label is right about what the number is and wrong only about the name of the tab it comes from. I looked for an innocent reading. 'Main calcs' is not used as a general term anywhere else in the workbook, the labels put it in quotation marks as a sheet name, and the Key calls the tab 'Main CEA'. The same wording appears in the sister models in this repository (givewell-itn, givewell-itn-2026, givewell-vas, givewell-new-incentives), each of which also has a 'Main CEA' tab and no 'Main calcs' tab. I read that as a label carried over from a shared template after the tab was renamed, not as a deliberate choice: repeating it does not make the name exist. The slip is real, and of very small consequence, since a reader will find 'Main CEA' without help. Category and impact are right.",
+  "impact_check": "The five cells are text labels; grep finds no formula that refers to any of them and no tab named 'Main calcs' for a formula to read. I did not run recalc.py, since changing label text cannot change a number. Main CEA!I193 is 13.31086766 in the snapshot and LeverageFunging!I4, Counterfactual malaria!I4, Inputs!I4, Confidence intervals!F5 and Sensitivity analysis!F5 all hold ='Main CEA'!I193. Impact none, as filed.",
+  "evidence": [
+    {
+      "cell": "Counterfactual malaria!E4",
+      "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet for visibility)"
+    },
+    {
+      "cell": "Inputs!E4",
+      "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet for visibility)"
+    },
+    {
+      "cell": "Sensitivity analysis!A5",
+      "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet)"
+    },
+    {
+      "cell": "Counterfactual malaria!AB4",
+      "formula": "='Main CEA'!AB193"
+    },
+    {
+      "cell": "Main CEA!I193",
+      "formula": "=I192/$H135"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

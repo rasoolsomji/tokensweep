@@ -1,0 +1,25 @@
+{
+  "finding": "key-a3-shifted-input-columns",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently while auditing deworming-r0001-r0019, before looking at filed findings, and write this in place of a duplicate finding. Reading the Key to interpret the Deworming columns, A3 says the rough guesses are in column E and the three criteria in columns F through H. On the Deworming tab E holds the outcome names, F1 is 'Rough best guess of effect size', and G1:I1 are the three criteria; K8 sums G8:I8 and M8 multiplies F8 by L8. The Key's third reference, K through M, is correct, so the first two are stale by one column and not a different way of counting.",
+  "impact_check": "trace.py shows Key!A3 is an entered text read by 0 cells, and no formula in the workbook refers to the Key tab, so no number can change. Impact none, as filed.",
+  "evidence": [
+    {
+      "cell": "Deworming!F1",
+      "value": "Rough best guess of effect size"
+    },
+    {
+      "cell": "Deworming!K8",
+      "formula": "=SUM(G8:I8)"
+    },
+    {
+      "cell": "Deworming!M8",
+      "formula": "=IFERROR(F8*L8,\"Not specified\")"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
