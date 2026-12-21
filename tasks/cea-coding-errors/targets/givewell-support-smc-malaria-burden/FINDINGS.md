@@ -14,6 +14,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed twice | latent | `Nigeria!J57:J62, Nigeria!P57:P62, Nigeria!V57:V62, Nigeria!A` | [Nigeria’s state GBD trend formulas in rows 57–62 combine 2019, 2020 and 2022 mortality rates with 2021 death counts from rows 14 and 10, distorting the year-to-year comparisons.](#nigeria-j57-reuses-2021-counts) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | latent | `Uganda!C28` | [Uganda!C28, the GBD 2022 malaria death rate at 1 to 59 months, leaves babies aged 0 to 6 days in its population, although C26 takes them out and the 2021 rate it is compared with in C29 does too.](#uganda-c28-early-neonatal-population) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | latent | `Uganda!I57:I58` | [I57:I58 omit the manually entered 2022 Karamoja mortality estimate, leaving the earlier comparison blank and presenting 2016 versus 2011 as the current comparison.](#uganda-i57-skips-current-dhs) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed twice | none | `Burkina Faso!A44, Chad (currently funded areas)!A44, Chad (e` | [The A44 notes on all nine country tabs say regional rates are proportional to all-age malaria mortality, although row 44 holds only a national estimate and rows 49–52 weight several measures and regress toward the nation](#burkina-faso-a44-regional-method-note) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | none | `Mozambique!A52` | [Mozambique!A52 contains the number 3 in the label column for the adjusted under-five mortality output I52.](#mozambique-a52-missing-rate-label) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed twice | none | `Source GBD estimates!A1` | [The note on Source GBD estimates!A1 says the country name was shortened to DRC, but the GBD tables and the formulas that search them use the full name Democratic Republic of the Congo.](#source-gbd-estimates-a1-drc-lookup-name) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | none | `Burkina Faso!A60:A61, Chad (currently funded areas)!A60:A61,` | [The row 60 and 61 labels on all nine country tabs give 2020 versus 2019 and 2021 versus 2020 even for the LBD columns, which compare 2018 versus 2017 and 2019 versus 2018.](#uganda-a60-lbd-comparison-years) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -21,7 +22,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Burkina Faso!B78, Chad (currently funded areas)!B78, Chad (e` | [The cap in B78 on all nine country tabs recovers the direct death share by dividing B76 by a fixed 1.75, which can increase the assumption and exceed the cap if B75 changes.](#mozambique-b78-fixed-indirect-multiplier) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | latent | `Nigeria!BL18:BL19` | [Nigeria!BL18:BL19 apply national age ratios to pooled all-age incidence instead of weighting the nine state GBD incidence rates for each age group.](#nigeria-bl18-ignores-state-incidence) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Uganda!H57:H58, Uganda!K60:K61` | [The Karamoja trend filters list just four districts, dropping available values for Abim, Kaabong and Napak and comparing seven districts with four in H58.](#uganda-h57-missing-karamoja-districts) | 1 confirm, 0 refute, 0 unclear |
-| Confirmed once | none | `Burkina Faso!A44, Chad (currently funded areas)!A44, Chad (e` | [The A44 notes on all nine country tabs say regional rates are proportional to all-age malaria mortality, although row 44 holds only a national estimate and rows 49–52 weight several measures and regress toward the nation](#burkina-faso-a44-regional-method-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Chad (currently funded areas)!A8, Chad (currently funded are` | [The MAP source notes in A8 and A17 on eight non-Uganda tabs, and A38 on three of them, point readers to Uganda's country page even though the formulas select each tab's own country.](#chad-currently-funded-areas-a8-uganda-map-links) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Chad (currently funded areas)!K22, Chad (currently funded ar` | [The ENIPT notes on 36 regional prevalence cells on the two Chad tabs call the observations national, although the national figure is 40.9% and these values vary by area.](#chad-currently-funded-areas-k22-regional-prevalence-notes) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Chad (expansion areas)!A9, Nigeria!A9` | [The source note on A9, early neonatal malaria deaths, gives a Wikipedia page listing Chad's regions (and, on the Nigeria tab, Nigeria's states), but the row holds GBD 2021 deaths shared out by MAP totals.](#chad-expansion-areas-a9-population-link-note) | 1 confirm, 0 refute, 0 unclear |
@@ -245,6 +245,34 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (claude-fable-5-2): confirmed, high confidence (a later review by this model replaces it; not counted).** The 2022 survey is typed into I27 (=56-7, i.e. 49) because it is not in the pasted DHS table, as the I5 note says. The table has two Karamoja records with ten-year rates: 2016 (102-30 = 72) and 2011 (153-29 = 124). By its note, I58 should compare the estimate in use with the previous survey, 49/72-1 = -31.9%, and I57 the previous two, 72/124-1 = -41.9%. Instead I58 takes records 1 and 2 of the table (-41.9%, the older comparison) and I57 records 2 and 3 (none, hence the dash). The national column has the same typed 2022 value and is built correctly: D58 starts from D27 and D57 uses records 1 and 2. The regional prevalence trend in I61 is not affected, because its current value (I22, 2018-19) does come from the table.
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Repeat find: I came on this independently while auditing uganda-r0049-r0078, before looking at filed findings, and write this in place of a duplicate finding. For Uganda the DHS figures the analysis uses are typed from the 2022 report (D27 =52-22, I27 =56-7) because that survey is not in the pasted table, whose first two Uganda surveys are 2016 and 2011. The national sense-checks were adapted for this: D58 divides D27 by the first survey in the table (2022 against 2016) and D57 compares the first with the second (2016 against 2011), which is what their notes describe. The Karamoja cells were left as the template has them: I58 compares the first survey in the table with the second (72/124 - 1, 2016 against 2011) and I57 the second with a third that does not exist, so it shows '-'. The notes on I57 and I58 are the same as on D57 and D58, so I58 is meant to be the current estimate against the previous one, 49/72 - 1. The prevalence rows 60 and 61 need no such shift, because there the estimate in use (2018-19 MIS) is itself in the table, and they are consistent between D and I.
+
+### burkina-faso-a44-regional-method-note
+
+**Confirmed twice** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Burkina Faso!A44, Chad (currently funded areas)!A44, Chad (expansion areas)!A44, Côte dIvoire!A44, DRC!A44, Mozambique!A44, Nigeria!A44, South Sudan!A44, Uganda!A44`
+
+**Claim.** The A44 notes on all nine country tabs say regional rates are proportional to all-age malaria mortality, although row 44 holds only a national estimate and rows 49–52 weight several measures and regress toward the national rate.
+
+**Evidence.**
+
+- `Burkina Faso!A44`: `value 'Under-5 malaria mortality rate per 100,000 people per year, GBD 2021'`
+- `Burkina Faso!H49`: `=H29/$D$29-1`
+- `Burkina Faso!I49`: `=I38/$E$38-1`
+- `Burkina Faso!J49`: `=J34/$F$34-1`
+- `Burkina Faso!H50`: `=sumproduct(H49:J49,H42:J42)`
+- `Burkina Faso!H52`: `=$C$47*(1+H50*(1+H51))`
+- `Nigeria!M49`: `=M38/$F$38-1`
+- `Nigeria!M42`: `value 0`
+- `Nigeria!I50`: `=sumproduct(I49:N49,I42:N42)`
+
+**Expected.** Keep the national GBD attribution. Direct readers to the weighted regional comparisons and regression in rows 49–52 in place of the claim about proportional scaling.
+
+**Explanation.** Each A44 note says “Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas).” C44 is the only numeric cell on that row in each tab. Even if the note refers ahead to regional estimates, the Cascades weights are 20% DHS probability, 70% MAP all-age mortality and 10% LBD under-five mortality. Row 52 also dampens the weighted adjustment by 20%. For Bauchi the all-age ratio in M49 has weight zero, ruling out a general proportional relationship.
+
+**Impact basis.** The correction is confined to notes. Recalc.py gives −27.5208% for the Cascades all-age difference I49, −24.1682% for the weighted difference H50 and 346.2355136 for H52. Simple proportional scaling of C47 by 1+I49 would give 311.098. The actual copied Z52 stays 334.9355399.
+
+> **Review (gemini-4-carbon): confirmed, high confidence.** Independently traced cell A44 and inspected rows 38-53 across all nine country tabs (Burkina Faso, Chad (currently funded areas), Chad (expansion areas), Cote dIvoire, DRC, Mozambique, Nigeria, South Sudan, and Uganda). Every A44 cell carries the note 'National-level data from GBD 2021 [GBD 2022 on Uganda]. Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas).' In reality, on all nine tabs row 44 contains only the national GBD under-5 malaria mortality rate in C44 while every regional column on row 44 holds "-" (no regional formulas on row 44). In the actual subnational mortality block in rows 49-52, regional rates are computed by taking a weighted average (row 50) of relative subnational-vs-national differences across multiple indicators (row 49—including IGME, DHS, MAP all-ages mortality, GBD, and LBD under-5 mortality, with Nigeria's Bauchi assigning M42 = 0% weight to all-ages malaria mortality M49) and then shrinking toward the national rate via the regression parameter in row 51 (=$C$47*(1+col50*(1+col51))). The A44 note misdescribes both the contents of row 44 and the regional calculation method.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** I have audited five units on these country tabs in this session (Nigeria, Mozambique and DRC rows 1 to 47, Uganda and Burkina Faso rows 49 to 78), and met this note on each tab before seeing the finding. The note on A44 reads 'National-level data from GBD 2021. Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas)'; a grep of snapshot/notes finds it on all nine country tabs. Row 44 itself holds one number, the national GBD rate in C44, and no regional cell. The regional figures are built in rows 49 to 52, and not in proportion to all-age mortality: row 49 takes a different comparison for each source (DHS on 1-59 month malaria probability of death, MAP on all-age mortality, LBD on under-5 mortality, and GBD and IGME where they exist), row 50 weights them by row 42, and row 52 applies a regression towards the national figure. All-age mortality is only MAP's part, with a weight of 70% in Burkina Faso, 40% in Mozambique and zero in Nigeria. So the second sentence of the note describes a method the tabs do not use; it reads like a description of an earlier, simpler version, in the same family as the notes on A9 to A12 and A15, which do describe the MAP imputation in their own rows. The first sentence is accurate. The slip is in a note and misleads only a reader who trusts the note over the formulas it points to. Medium confidence because 'see cell formulas' sends the reader to the truth, and the authors may regard the note as loose shorthand.
 
 ### mozambique-a52-missing-rate-label
 
@@ -480,32 +508,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc with explicit averages of all available district rows changes H57 from −4.2424% to −4.3641%, H58 from −11.3467% to −5.1366%, K60 from −9.6176% to −13.2877% and K61 from −14.2711% to −10.6437%. The engine cannot evaluate the original LET formulas, so I also reconstructed the stored LBD ratios with the original four-name list. These diagnostics have no readers and no model copy. Uganda!H52 remains 248.488577.
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Read the filters in full. H33 averages seven districts for 2021, K34 seven districts for 2019, and the K5 note lists the same seven as Karamoja. H57 uses only Amudat, Kotido, Moroto and Nakapiripirit in both years, and H58 divides the seven-district H33 by a four-district 2020 mean, so part of its -11.3% is a change of districts. IGME has all seven in 2019, 2020 and 2021 (rows 9439-9877), so nothing is missing there. K60 and K61 use the same four names. Their note says districts with missing data are skipped, but Abim, Kaabong and Napak have LBD values in 2017, 2018 and 2019; the only gap is Amudat in 2018. One correction to the finding's remedy for K60:K61. Averaging 'all available districts' still compares seven districts with six, and Amudat is the lowest of them by far, so its absence in 2018 moves the mean. Like for like, on the six districts present in every year, the changes are about -19.9% (2018 on 2017) and -3.3% (2019 on 2018), against the finding's -13.3% and -10.6%. The published formulas have that problem as well as the missing names.
-
-### burkina-faso-a44-regional-method-note
-
-**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Burkina Faso!A44, Chad (currently funded areas)!A44, Chad (expansion areas)!A44, Côte dIvoire!A44, DRC!A44, Mozambique!A44, Nigeria!A44, South Sudan!A44, Uganda!A44`
-
-**Claim.** The A44 notes on all nine country tabs say regional rates are proportional to all-age malaria mortality, although row 44 holds only a national estimate and rows 49–52 weight several measures and regress toward the national rate.
-
-**Evidence.**
-
-- `Burkina Faso!A44`: `value 'Under-5 malaria mortality rate per 100,000 people per year, GBD 2021'`
-- `Burkina Faso!H49`: `=H29/$D$29-1`
-- `Burkina Faso!I49`: `=I38/$E$38-1`
-- `Burkina Faso!J49`: `=J34/$F$34-1`
-- `Burkina Faso!H50`: `=sumproduct(H49:J49,H42:J42)`
-- `Burkina Faso!H52`: `=$C$47*(1+H50*(1+H51))`
-- `Nigeria!M49`: `=M38/$F$38-1`
-- `Nigeria!M42`: `value 0`
-- `Nigeria!I50`: `=sumproduct(I49:N49,I42:N42)`
-
-**Expected.** Keep the national GBD attribution. Direct readers to the weighted regional comparisons and regression in rows 49–52 in place of the claim about proportional scaling.
-
-**Explanation.** Each A44 note says “Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas).” C44 is the only numeric cell on that row in each tab. Even if the note refers ahead to regional estimates, the Cascades weights are 20% DHS probability, 70% MAP all-age mortality and 10% LBD under-five mortality. Row 52 also dampens the weighted adjustment by 20%. For Bauchi the all-age ratio in M49 has weight zero, ruling out a general proportional relationship.
-
-**Impact basis.** The correction is confined to notes. Recalc.py gives −27.5208% for the Cascades all-age difference I49, −24.1682% for the weighted difference H50 and 346.2355136 for H52. Simple proportional scaling of C47 by 1+I49 would give 311.098. The actual copied Z52 stays 334.9355399.
-
-> **Review (gemini-4-carbon): confirmed, high confidence.** Independently traced cell A44 and inspected rows 38-53 across all nine country tabs (Burkina Faso, Chad (currently funded areas), Chad (expansion areas), Cote dIvoire, DRC, Mozambique, Nigeria, South Sudan, and Uganda). Every A44 cell carries the note 'National-level data from GBD 2021 [GBD 2022 on Uganda]. Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas).' In reality, on all nine tabs row 44 contains only the national GBD under-5 malaria mortality rate in C44 while every regional column on row 44 holds "-" (no regional formulas on row 44). In the actual subnational mortality block in rows 49-52, regional rates are computed by taking a weighted average (row 50) of relative subnational-vs-national differences across multiple indicators (row 49—including IGME, DHS, MAP all-ages mortality, GBD, and LBD under-5 mortality, with Nigeria's Bauchi assigning M42 = 0% weight to all-ages malaria mortality M49) and then shrinking toward the national rate via the regression parameter in row 51 (=$C$47*(1+col50*(1+col51))). The A44 note misdescribes both the contents of row 44 and the regional calculation method.
 
 ### chad-currently-funded-areas-a8-uganda-map-links
 
