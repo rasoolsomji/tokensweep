@@ -1,0 +1,49 @@
+{
+  "id": "mozambique-g30-fractions-contradict-note",
+  "snapshot": "b3b3a3f1b05a",
+  "unit": "mozambique-r0001-r0047",
+  "category": "transcription-error",
+  "cells": [
+    "Mozambique!G30",
+    "Mozambique!L30"
+  ],
+  "claim": "The COMSA malaria fractions are typed as 22% for Mozambique (G30) and 17.6% for Nampula (L30), but the note on L30 says the fractions currently assumed are 18% national and 22% for the province, so either the two values are transposed or the note gives them in the wrong order.",
+  "evidence": [
+    {
+      "cell": "Mozambique!G30",
+      "value": 0.22
+    },
+    {
+      "cell": "Mozambique!L30",
+      "value": 0.176
+    },
+    {
+      "cell": "Mozambique!G29",
+      "formula": "=G30*G27"
+    },
+    {
+      "cell": "Mozambique!L29",
+      "formula": "=L30*L27"
+    },
+    {
+      "cell": "Mozambique!L49",
+      "formula": "=L29/G29-1"
+    },
+    {
+      "cell": "Mozambique!I52",
+      "formula": "=$C$47*(1+I50*(1+I51))"
+    }
+  ],
+  "expected": "G30 and L30 should hold the fractions that the note on L30 describes: about 18% (17.6%) for the country and 22% for Nampula's region, if the note is right. If instead the cells are right, the note on L30 should say '22% and 18%'. Someone with the COMSA paper's Figures 5 and 6 can settle which.",
+  "proposed_fix": [],
+  "explanation": "Row 30 is 'Fraction of 1-59 month all-cause mortality due to malaria'. G30 (national, COMSA) is a typed 0.22 with the note 'Figure 5', and L30 (Nampula, COMSA) is a typed 0.176 with a note that says the figure for northern Mozambique is used. That note ends: 'We found that updating cause of death fractions from COMSA to the national and state-level estimates from the alternative COMSA report (13% and 18% respectively, instead of the 18% and 22% assumed currently) made little impact to our bottom line adjustment'. Read in the order it gives (national, then state-level), the note says the workbook assumes 18% nationally and 22% for the province. The cells hold the opposite: 22% nationally and 17.6% (18%) for Nampula. Three things in the workbook bear on which side is wrong. (1) The note's own arithmetic. With the cells as they stand, entering the alternative report's 13% and 18% moves the output I52 from 350.80 to 372.38, a 6% change, which is not 'little impact'. With the two values transposed (G30 = 0.176, L30 = 0.22), I52 is 372.47, and the alternative figures then move it to 372.38, a change of 0.02%. The note's statement is true only of the transposed values. (2) Every other source on the tab puts Nampula's malaria burden well above the national figure: row 49 shows +76% (DHS), +73% (MAP) and +74% (LBD), against -2% for COMSA as typed; transposed, COMSA gives +54%. (3) Against that, the note on A51 says some sources 'appear to contradict at the subnational level for Mozambique (namely COMSA)', which describes the cells as they stand, so the authors saw the -2% and accepted it, at least when that note was written. I could not check the paper: it is not in sources/ and I did not use the network; whence.py finds only coincidental matches. I therefore cannot tell whether the values or the note are wrong, and file this as TASK.md directs for a value and note that contradict each other, with the effect under each reading.",
+  "impact": {
+    "size": "unknown",
+    "basis": "If the values are transposed: recalc.py with Mozambique!G30=0.176 and L30=0.22 gives G29 12.54 -> 10.032, L29 12.32 -> 15.4, C47 258.0021938 -> 252.3950159, L49 -0.01754385965 -> 0.5350877193, I50 0.5138521798 -> 0.6796416535 and I52 350.8046866 -> 372.4717321 (+6.18%). The chemoprevention model copies I52 as Inputs!P30 = 351; with Inputs!P30 = 372 in targets/givewell-smc, Main CEA!P193 goes 8.470949855 -> 8.782672341 (+3.68%) and Main CEA!P214 7591.246705 -> 7217.175482 (-4.93%). That would be moderate. If the cells are right and the note lists the two percentages in the wrong order, no number changes (none). For reference, the alternative report's figures entered into the cells as they stand (G30=0.13, L30=0.18) give I52 = 372.3796036."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

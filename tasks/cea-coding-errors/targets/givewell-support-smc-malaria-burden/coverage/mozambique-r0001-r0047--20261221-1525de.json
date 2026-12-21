@@ -1,0 +1,38 @@
+{
+  "unit": "mozambique-r0001-r0047",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 47) with its notes. Checked each lookup against the header rows of the Source tabs (same template as the Nigeria tab, which I audited earlier in this session: GBD national tables, MAP B:H, J:P, R:X, Z:AF, IGME, LBD national and subnational, DHS mortality B:H and prevalence L:S), including the unit conversions. Re-derived the DHS lookups by listing the Mozambique rows of 'Source DHS estimates': D22 and I22 (RDT) resolve to the 2022-23 DHS (32.3 and 54.7); D23 and I23 (microscopy) resolve to the 2011 DHS (35.1 and 42.2) because later surveys have no microscopy figure; D27 and D33 resolve to the 2022-23 five-year national row (under-five 60, neonatal 24) and I27 and I33 to the 2022-23 ten-year Nampula row (72 and 26). Compared each typed figure in rows 27, 30 and 33 with its note. Checked the MAP imputations in rows 9 to 15 and 18 to 19, the row 29 and 35 products, C45:C47 by hand, and that the weights in row 42 sum to 100% and agree with the note on A42 (35/35/20/0/0/10 national; 20/40/10/30 subnational). Read rows 49 to 52 to see what uses rows 27 to 38. Ran recalc.py for the finding.",
+  "not_checked": "The typed COMSA figures (G27, G30, G33, L27, L30, L33) against the paper they cite: it is not in sources/ and I did not use the network. The size of the weights and of the 0.5 factor, which are judgements.",
+  "findings": [
+    "mozambique-g30-fractions-contradict-note"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Mozambique!L27",
+      "suspicion": "L27 is typed =85-15, and its note says neonatal mortality in Nampula is 15 per 1,000 (COMSA, Figure 4). The link stored on the G27 note ends in a text fragment that quotes the paper's section on age-specific mortality rates as ending '... Nampula, and Zambezia), reaching 26 in Nampula'. COMSA's national neonatal rate is 23 (G27 note), so a rate that is highest in the north and reaches 26 in Nampula reads like the neonatal rate, which would make L27 85-26 = 59, not 70. I also noticed that 15 is the 2011 DHS neonatal figure for Nampula in 'Source DHS estimates' (row 8600), which may be a coincidence.",
+      "why_dismissed": "Not dismissed, but I cannot show it: the fragment does not say which rate reaches 26, and I could not read the paper. If L27 were 59, L29 would be 10.384 and L49 about -17% instead of -2%. A person with the paper's Figure 4 can settle it at once."
+    },
+    {
+      "cells": "Mozambique!I27, Mozambique!D27",
+      "suspicion": "The Nampula DHS figure uses the ten years before the survey and the national one the five years before.",
+      "why_dismissed": "The DHS publishes provincial rates only for the ten-year period, as the note on the pasted table says, and the Nigeria tab's note on K27 acknowledges the same mismatch."
+    },
+    {
+      "cells": "Mozambique!C11",
+      "suspicion": "Post-neonatal deaths subtract only late neonatal deaths from 'under 1'.",
+      "why_dismissed": "Early neonatal malaria deaths are zero in GBD (C9 = 0)."
+    },
+    {
+      "cells": "Mozambique!E45:F45",
+      "suspicion": "MAP and LBD show '-' in the comparison with GBD.",
+      "why_dismissed": "Row 29 has no MAP or LBD figure and both carry zero weight in row 42; the iferror is there for this."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Two slips I found independently in this unit (the D27 note and the 2011 microscopy figures under a 2022-23 heading) were already filed, so I wrote repeat-find reviews; claude-fable-5-2 had reviewed both already. The lead on L27 above needs a person with the COMSA paper, as does the finding. It would help audits of this kind if sources/ could hold a text copy of a cited paper's key table when a typed value rests on it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
