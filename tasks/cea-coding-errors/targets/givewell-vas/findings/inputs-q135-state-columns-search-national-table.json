@@ -1,0 +1,48 @@
+{
+  "id": "inputs-q135-state-columns-search-national-table",
+  "snapshot": "2fc81754b07e",
+  "unit": "inputs-r0115-r0173",
+  "category": "wrong-reference",
+  "cells": [
+    "Inputs!Q135:AK136"
+  ],
+  "claim": "In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name (\"Nigeria\") instead of the state-level table for the state; they return a dash today only because GBD has no such rows.",
+  "evidence": [
+    {
+      "cell": "Inputs!Q135",
+      "formula": "=IFERROR(FILTER('GBD estimates'!$I$4:$I$1203,'GBD estimates'!$C$4:$C$1203=Q$2,'GBD estimates'!$F$4:$F$1203=\"Nutritional deficiencies\",'GBD estimates'!$E$4:$E$1203=\"0-6 days\"),\"-\")"
+    },
+    {
+      "cell": "Inputs!Q136",
+      "formula": "=IFERROR(FILTER('GBD estimates'!$I$4:$I$1203,'GBD estimates'!$C$4:$C$1203=Q$2,'GBD estimates'!$F$4:$F$1203=\"Nutritional deficiencies\",'GBD estimates'!$E$4:$E$1203=\"7-27 days\"),\"-\")"
+    },
+    {
+      "cell": "Inputs!Q137",
+      "formula": "=FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203=\"Nutritional deficiencies\",'GBD estimates'!$Z$4:$Z$1203=\"28 to 364 days (post neonatal)\")"
+    },
+    {
+      "cell": "Inputs!Q129",
+      "formula": "=FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203=\"Maternal and neonatal disorders\",'GBD estimates'!$Z$4:$Z$1203=\"0 to 6 days (early neonatal)\")"
+    },
+    {
+      "cell": "Inputs!Q2",
+      "value": "Nigeria"
+    },
+    {
+      "cell": "Inputs!Q3",
+      "value": "Adamawa"
+    }
+  ],
+  "expected": "The state-table form used by every other lookup in columns Q:AK, wrapped in IFERROR as now: =IFERROR(FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203=\"Nutritional deficiencies\",'GBD estimates'!$Z$4:$Z$1203=\"0 to 6 days (early neonatal)\"),\"-\") in row 135 and the \"7 to 27 days (late neonatal)\" equivalent in row 136.",
+  "proposed_fix": [],
+  "explanation": "Every GBD lookup in Inputs rows 112 to 137 comes in two forms. Country columns (I:P, AL:AO) search the country table (GBD estimates columns C, E, F, I) for the name in row 2. Nigerian state columns (Q:AK) search the state table (columns X, Z, AA, AF) for the state name in row 3, with that table's own age labels (\"0 to 6 days (early neonatal)\"). A script over rows 112 to 137 confirmed the split for every row except 135 and 136, where all 33 columns carry the country form. In Q:AK that form asks the country table for \"Nigeria\" (Q$2), so if it found a row it would put the national death count into each of the 21 state columns. It finds nothing: the country table has nutritional-deficiency rows only for '<5 years' and '28-364 days', the state table only for 'Under 5' and '28 to 364 days (post neonatal)', so the IFERROR returns a dash in every column and the corrected form would return the same dash. The formula looks filled across from the country columns without being switched to the state table. It would start returning national numbers in state columns if a GBD refresh pasted in neonatal nutritional-deficiency rows for Nigeria (the country table already carries such rows with zeros for measles). The values feed 'External validity' rows 146 and 147, which are subtracted from under-5 nutritional and neonatal deaths.",
+  "impact": {
+    "size": "latent",
+    "basis": "No effect today: Inputs!I135:AO136 are all dashes and neither GBD table has a matching row. To show what the formula would do, recalc.py --set 'GBD estimates!E769=0-6 days' (relabels the Nigeria national post-neonatal nutritional-deficiency row, 1869 deaths, as early neonatal): Inputs!Q135, R135, S135 and AK135 each go from - to 1869 (the national count in every state), External validity!Q146 - -> 1869, Main CEA!Q153 7.813260623 -> 8.741242379 (+11.9%), Main CEA!AK153 2.06918781 -> 2.496551863 (+20.7%). The same test with '7-27 days' moves Inputs!Q136 to 1869 with the same effect on Main CEA."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
