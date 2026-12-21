@@ -1,0 +1,64 @@
+{
+  "id": "inputs-al15-in-kind-share-not-updated",
+  "snapshot": "2fc81754b07e",
+  "unit": "inputs-r0175-r0229",
+  "category": "stale-value",
+  "cells": [
+    "Inputs!AL15:AO15",
+    "Inputs!AL11:AO11"
+  ],
+  "claim": "The in-kind government share for the four Nutrition International columns is 30% (and the grantee's share 70%) under a note saying it is assumed equal to Helen Keller's, while the Helen Keller columns of the same row hold 20% after the November 2024 revision of the Helen Keller cost workbook.",
+  "evidence": [
+    {
+      "cell": "Inputs!AL15",
+      "value": 0.3
+    },
+    {
+      "cell": "Inputs!AO15",
+      "value": 0.3
+    },
+    {
+      "cell": "Inputs!I15",
+      "value": 0.2
+    },
+    {
+      "cell": "Inputs!AK15",
+      "value": 0.2
+    },
+    {
+      "cell": "Inputs!AL11",
+      "value": 0.7
+    },
+    {
+      "source": "1pRFiPGPqK",
+      "cell": "Burkina Faso!C9",
+      "value": 0.2
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Adamawa!C9",
+      "value": 0.3
+    }
+  ],
+  "expected": "0.2 in AL15:AO15 and 0.8 in AL11:AO11 (the note on AL11 says Nutrition International covers all costs not covered by in-kind government contributions), if the stated assumption still holds.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!AL15:AO15",
+      "value": 0.2
+    },
+    {
+      "cell": "Inputs!AL11:AO11",
+      "value": 0.8
+    }
+  ],
+  "explanation": "The note on AL15 (also AM15, AN15, AO15) reads: 'We assume the proportion of costs covered by in-kind government contributions for Nutrition International's programs is the same as for Helen Keller International's programs.' In the same row every Helen Keller column (I15:AK15) holds 0.2, and the row cites the Helen Keller cost-per-supplement workbook, 2024 v2. That workbook's location tabs hold 0.2 with a note saying 'In November 2024 we updated this percentage from 30% to 20% based on feedback from HKI'; version 1 of the workbook held 0.3. The Nutrition International columns still hold the old 0.3, and AL11:AO11 hold the matching 0.7. So the four columns no longer do what their note says. I came to this from an audit of the Chad cost workbook (finding calculations-b3-in-kind-share-not-updated in givewell-support-vas-cost-chad covers that workbook's own 30%); it lies outside the rows of the unit named here. What I cannot rule out is that the November 2024 change was meant for Helen Keller's programmes only, being based on Helen Keller's feedback; if so the note on AL15 is what is out of date.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Inputs!AL15:AO15=0.2' 'Inputs!AL11:AO11=0.8': Main CEA!AL153 3.690803672 -> 3.52735398 (-4.43%), AM153 13.01602859 -> 11.75314225 (-9.7%), AN153 4.658564093 -> 4.374144349 (-6.11%), AO153 3.920175347 -> 3.627379189 (-7.47%). For Uganda and Angola the total cost per supplement (row 18) is based on Helen Keller's average cost (AO18, and AL18 = AO18*1.5), so it does not depend on this share and these are the full effects. For Chad the cost in AM18 (0.97) was itself built by dividing Nutrition International's cost by (1 - 30%) in the Chad workbook; rebuilding it on 20% gives 0.85, and with that as well (--set 'Inputs!AM18=0.85') AM153 ends at 13.06767965 (+0.397% on the original). Togo's cost comes from a budget workbook that also includes in-kind costs, so its net effect is probably small too. The rating is for Uganda and Angola."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

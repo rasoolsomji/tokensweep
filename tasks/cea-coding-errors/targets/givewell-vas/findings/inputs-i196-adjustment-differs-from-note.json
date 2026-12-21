@@ -1,0 +1,42 @@
+{
+  "id": "inputs-i196-adjustment-differs-from-note",
+  "snapshot": "2fc81754b07e",
+  "unit": "inputs-r0175-r0229",
+  "category": "transcription-error",
+  "cells": [
+    "Inputs!I196:L196",
+    "Inputs!N196",
+    "Inputs!P196:AK196"
+  ],
+  "claim": "The monitoring adjustment for Helen Keller locations other than Guinea and Mali is -7%, but the note that derives the row gives -15% plus 7%, which is -8%; the same note's arithmetic reproduces the Guinea and Mali cells exactly.",
+  "evidence": [
+    {
+      "cell": "Inputs!I196",
+      "value": -0.07
+    },
+    {
+      "cell": "Inputs!M196",
+      "value": -0.05
+    },
+    {
+      "cell": "Inputs!O196",
+      "value": -0.15
+    },
+    {
+      "cell": "Inputs!Q196",
+      "value": -0.07
+    }
+  ],
+  "expected": "-0.08 in the 27 Helen Keller columns other than Guinea and Mali, if the note's two components are right; or a note that gives components adding to -7%.",
+  "proposed_fix": [],
+  "explanation": "The note on E196 says the values for Helen Keller are set from two parts: (1) an adjustment for recall and social desirability bias of -15% in all locations, and (2) an adjustment for the risk that past surveys under-reported coverage of +0% in Mali, +10% in Guinea and +7% everywhere else. Adding the parts gives -15% for Mali, which is what O196 holds, -5% for Guinea, which is what M196 holds, and -8% everywhere else, where the cells hold -0.07. Combining the parts multiplicatively does not rescue it: 0.85 x 1.07 - 1 = -9.1%, and 0.85 x 1.10 - 1 = -6.5% would not give Guinea's -5% either. So either the 27 cells were typed one point off (the '+7%' of part 2 may have been typed as the result), or the note's '+7%' should read '+8%'. I cannot tell which from the workbook; the row is a judgement value with no source workbook. The four Nutrition International columns hold -0.15 under a separate note and are not part of this.",
+  "impact": {
+    "size": "unknown",
+    "basis": "If the cells are wrong: recalc.py --set 'Inputs!I196:L196=-0.08' 'Inputs!N196=-0.08' 'Inputs!P196:AK196=-0.08' lowers Main CEA row 153 in those columns by 0.85% to 1.19% (I153 6.851640881 -> 6.793285246, -0.852%; Q153 7.813260623 -> 7.71997662, -1.19%); Guinea (M153) and Mali (O153) do not move. If instead the note is wrong, no number changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
