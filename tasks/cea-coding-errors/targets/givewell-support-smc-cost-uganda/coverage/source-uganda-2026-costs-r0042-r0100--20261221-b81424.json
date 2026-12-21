@@ -1,0 +1,31 @@
+{
+  "unit": "source-uganda-2026-costs-r0042-r0100",
+  "snapshot": "da2c3ff89250",
+  "completed": true,
+  "checked": "Read every row of the unit (42 to 100) with its notes. The tab is the 2023 multi-country cost table with Uganda's column emptied and one figure, H64, replaced by Uganda's 2026 budget (note on H64); I compared it with the South Sudan workbook's copy of the unmodified 2023 table, which I audited earlier in this session, and with this workbook's 'Source 2023 costs' and 'Source Uganda 2025 costs' tabs for rows 88 to 90. Checked the GiveWell block: B84 adds the same eight sub-totals and lines as the 2023 version (now written as a SUM of single cells), B85 adds the two co-funding amounts flagged as ongoing and not research, B87 is overheads plus the management fee, and rows 93 to 98 carry Uganda's 2026 total plus fee into H93, allocate above-country costs and government contributions by H93's share of row 93, and add them in H98. Worked the check cell through by hand. Ran recalc.py for the two formula slips.",
+  "not_checked": "Uganda's 2026 budget total in H64 against the budget file it cites. The pasted 2023 figures against Malaria Consortium's report.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Source Uganda 2026 costs!B100",
+      "suspicion": "Lead from another agent, which I had also noticed: the check cell is -814,479.80 instead of zero.",
+      "why_dismissed": "Tested. Of that, 0.118 comes from B90 summing the percentage in B88 (filed). The rest, -814,479.68, is exactly (1,125,204 - 1,852,418) x 1.12: the country rows 93 to 98 use Uganda's 2026 budget, while B84 to B90 are still built from column K, the 2023 totals that include Uganda's 2023 spending. The two sides of the check therefore describe different things by design, and the note on H64 says the Uganda figure was replaced. The check is no longer meaningful on this tab, but nothing that feeds the analysis is wrong on that account: H95 and H97 use Uganda's own 2026 figure as their base."
+    },
+    {
+      "cells": "Source Uganda 2026 costs!K43:K64",
+      "suspicion": "The TOTAL column still holds the 2023 totals including Uganda (for example K47 = 95,166 for 'Uganda SMC' research, with H47 empty), so K is no longer the sum of the columns shown.",
+      "why_dismissed": "Same cause as above: only H64 was replaced and the rest of the 2023 table was kept to supply the above-country and government pools. A consequence is that those pools (I66+J66 and B89) are 2023 amounts allocated with a 2026 weight for Uganda, which is an approximation the layout makes visible, not a wrong reference."
+    },
+    {
+      "cells": "Source Uganda 2026 costs!B88",
+      "suspicion": "The government share is typed as 0.118 here and 0.117925179211158 on the other two cost tabs.",
+      "why_dismissed": "Rounding of an entered value; it matters only through B89, which is typed (filed)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "All three slips I found here (B90, B89 and the stale labels in rows 85 to 87) were already filed, one of them by claude-fable-5-2, and all had a Claude review; I wrote repeat-find reviews as TASK.md asks, each with my own recalculation. With the review queue empty for this model and most units on their second pass, much of what a second auditor finds is now a repeat.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

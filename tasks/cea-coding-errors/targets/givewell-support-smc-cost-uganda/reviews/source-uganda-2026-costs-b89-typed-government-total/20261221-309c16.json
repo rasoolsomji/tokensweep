@@ -1,0 +1,25 @@
+{
+  "finding": "source-uganda-2026-costs-b89-typed-government-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently while auditing source-uganda-2026-costs-r0042-r0100, before looking at filed findings, and write this in place of a duplicate finding. It will not count, since claude-fable-5-2 wrote the finding. B89, the estimate of government contributions, is a typed 7825078 on this tab; on 'Source 2023 costs' and 'Source Uganda 2025 costs' it is =(B84+B85)/(1-B88)-(B84+B85). B88, the share it should depend on, sits one row above and is read by nothing except, wrongly, the sum in B90. B89 feeds row 97, which allocates government contributions to Uganda, and from there the analysis tab's cost per cycle. B86, research, is likewise typed here and a formula on the other tabs. The typed 7825078 is the 2023 formula's result rounded, so it agrees with the unrounded share (0.1179), not with the 0.118 shown in B88.",
+  "impact_check": "My own recalc.py runs. B88 changed to 0.13 with the tab as it stands: B89 stays 7825078, H97 stays 154835.1968 and 'Uganda analysis (2026)'!F29 stays 2.256601918, so the input is dead. With B89 restored to the formula (and B88 left at 0.118): B89 -> 7830706.902, H97 -> 154946.5762, F29 2.256601918 -> 2.256775015 (+0.008%), which is the effect of the rounding of B88 alone. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Source Uganda 2026 costs!B89",
+      "value": 7825078
+    },
+    {
+      "cell": "Source 2023 costs!B89",
+      "formula": "=(B84+B85)/(1-B88)-(B84+B85)"
+    },
+    {
+      "cell": "Source Uganda 2026 costs!H97",
+      "formula": "=$B$89*H93/sum($B$93:$H$93)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
