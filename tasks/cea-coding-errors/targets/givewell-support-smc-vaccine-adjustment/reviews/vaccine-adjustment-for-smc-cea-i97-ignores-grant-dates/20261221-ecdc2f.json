@@ -1,0 +1,37 @@
+{
+  "finding": "vaccine-adjustment-for-smc-cea-i97-ignores-grant-dates",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read the cells concerned in snapshot/cells. Rows 94 and 95 hold the typed first and last year of the programme for each location (2025 to 2027 in 19 columns; 2026 to 2027 for Chad in column J). Row 96, deaths without vaccines over the period, is driven by those dates: (I95-I94+1)*I23. Row 97, deaths averted over the period, is not: in 18 columns it is SUM of rows 49, 57 and 65, the annual totals for 2025, 2026 and 2027 (the year labels are in E43, E51 and E59), and for Chad it is SUM of rows 57 and 65 only. So the years in the numerator were chosen by hand to match the dates, and Chad's separate formula shows the numerator is meant to cover exactly the dated period. The dates are laid out as inputs, and annual totals already exist for 2028 to 2030 (rows 73, 81, 89), yet changing a date moves only the denominator of row 98. That is an input wired to half of the calculation it governs. The innocent reading is that the authors intend to edit row 97 by hand whenever a date changes, as they did for Chad; that is possible, which is why my confidence is medium, but nothing in the notes says so and a reader changing I95 gets no warning. The proposed formula is one way to tie the two together; the category could equally be hardcoded-value. Latent is right: with today's dates every column sums the right years.",
+  "impact_check": "My own recalc.py run with I95 set to 2028 and nothing else changed: I96 2520 -> 3360, I97 stays 446.862192, I98 -0.1773262667 -> -0.1329947, I127 -0.135654594 -> -0.1017409455. The year that should have been added, I73, is 175.179648, so the consistent figure would be I97 = 622.04184 and I98 = -622.04184/3360 = -0.18513, against -0.13299 as computed. I did not re-run the model step.",
+  "evidence": [
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I96",
+      "formula": "=(I95-I94+1)*I23"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I97",
+      "formula": "=SUM(I49,I57,I65)"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!J97",
+      "formula": "=SUM(J57,J65)"
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!J94",
+      "value": 2026
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!E67",
+      "value": 2028
+    },
+    {
+      "cell": "Vaccine adjustment for SMC CEA!I73",
+      "value": 175.179648
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
