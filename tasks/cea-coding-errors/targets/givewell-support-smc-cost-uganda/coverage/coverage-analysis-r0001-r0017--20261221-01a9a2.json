@@ -1,0 +1,31 @@
+{
+  "unit": "coverage-analysis-r0001-r0017",
+  "snapshot": "da2c3ff89250",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 17). With a read-only script, printed for each of the 104 cells that read 'Source 2023 Coverage' the block heading, row label and value of the row it lands on, and compared them with the column heading and row label here. Row 2: each country reads its own 3-59 month target population; Burkina Faso's four-cycle figure is all districts less the five-cycle districts; Nigeria's four-cycle column adds Borno, Kebbi and Sokoto and its five-cycle column the other six states, which matches the list of five-cycle states in the heading of source row 91. Rows 4 to 8: each country reads the cycles of its own block of the coverage table (Burkina Faso's four-cycle districts are cycles 2 to 5 of the calendar, read in order; Nigeria's cycles 1 to 3 are the all-states rows, cycle 4 the four-cycle areas' row, cycle 5 the five-cycle areas' row). Rows 11 to 16: each country reads the 'None' to 'Four' or 'Five' rows of its own block of the cycles-received table; I checked that each block's shares sum to 100 within rounding. Rows 9 and 17 by formula and, for Uganda, by hand (170000 x 4.78 = 812600). The multipliers in K11:K16 are 0 to 5.",
+  "not_checked": "The pasted survey figures against Malaria Consortium's report. Uganda's typed target population (J2), which is the subject of a finding I reviewed earlier in this session.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Coverage Analysis!G4:G7",
+      "suspicion": "The Nigeria five-cycle column copies cycles 1 to 4 from the four-cycle column, and cycle 4 there comes from a source row headed 'areas with four cycles'.",
+      "why_dismissed": "The pasted table has no cycle 4 figure for the five-cycle areas (cycles 1 to 3 are reported for all states together, cycle 4 for the four-cycle areas and cycle 5 for the five-cycle areas), so using the four-cycle areas' figure is an assumption forced by the source, not a wrong reference. A note would help; nothing is demonstrably unintended."
+    },
+    {
+      "cells": "Coverage Analysis!B4:B7",
+      "suspicion": "Burkina Faso's four-cycle 'Cycle 1' to 'Cycle 4' read source rows labelled cycle 2 to cycle 5.",
+      "why_dismissed": "In the four-cycle districts the campaign starts at the second cycle of the calendar; the four rows of that block are read in order."
+    },
+    {
+      "cells": "Coverage Analysis!B16",
+      "suspicion": "Text ('No cycle 5') sits inside the range of a SUMPRODUCT.",
+      "why_dismissed": "SUMPRODUCT treats text as zero, and recalc.py reproduces the row exactly."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The one slip I found (K2 stops at column I) was already filed; I wrote a repeat-find review and added the comparison with the multi-country 2023 analysis, where the same total includes Uganda.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

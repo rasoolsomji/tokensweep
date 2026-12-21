@@ -1,0 +1,33 @@
+{
+  "finding": "burkina-faso-a44-regional-method-note",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I have audited five units on these country tabs in this session (Nigeria, Mozambique and DRC rows 1 to 47, Uganda and Burkina Faso rows 49 to 78), and met this note on each tab before seeing the finding. The note on A44 reads 'National-level data from GBD 2021. Region-level data calculated in proportion to all-ages malaria mortality rates (see cell formulas)'; a grep of snapshot/notes finds it on all nine country tabs. Row 44 itself holds one number, the national GBD rate in C44, and no regional cell. The regional figures are built in rows 49 to 52, and not in proportion to all-age mortality: row 49 takes a different comparison for each source (DHS on 1-59 month malaria probability of death, MAP on all-age mortality, LBD on under-5 mortality, and GBD and IGME where they exist), row 50 weights them by row 42, and row 52 applies a regression towards the national figure. All-age mortality is only MAP's part, with a weight of 70% in Burkina Faso, 40% in Mozambique and zero in Nigeria. So the second sentence of the note describes a method the tabs do not use; it reads like a description of an earlier, simpler version, in the same family as the notes on A9 to A12 and A15, which do describe the MAP imputation in their own rows. The first sentence is accurate. The slip is in a note and misleads only a reader who trusts the note over the formulas it points to. Medium confidence because 'see cell formulas' sends the reader to the truth, and the authors may regard the note as loose shorthand.",
+  "impact_check": "The note feeds nothing. C44 and rows 49 to 52 are unchanged by its wording. Impact none, as filed.",
+  "evidence": [
+    {
+      "cell": "Burkina Faso!A44",
+      "value": "Under-5 malaria mortality rate per 100,000 people per year, GBD 2021"
+    },
+    {
+      "cell": "Burkina Faso!H49",
+      "formula": "=H29/$D$29-1"
+    },
+    {
+      "cell": "Burkina Faso!J49",
+      "formula": "=J34/$F$34-1"
+    },
+    {
+      "cell": "Burkina Faso!H50",
+      "formula": "=sumproduct(H49:J49,H42:J42)"
+    },
+    {
+      "cell": "Nigeria!M42",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

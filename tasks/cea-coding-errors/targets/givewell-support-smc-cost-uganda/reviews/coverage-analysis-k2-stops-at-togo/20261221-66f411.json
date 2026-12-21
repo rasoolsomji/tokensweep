@@ -1,0 +1,25 @@
+{
+  "finding": "coverage-analysis-k2-stops-at-togo",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came on this independently while auditing coverage-analysis-r0001-r0017, before looking at filed findings, and write this in place of a duplicate finding. Row 2 holds the target population of each programme in columns B to J, Uganda being J, and K is headed 'Overall'. K2 is =SUM(B2:I2), which ends at Togo and leaves out J2, Uganda's 170,000. The multi-country 2023 analysis that this tab was taken from (sources copy 1EpzJgI3mJ in the South Sudan target, 'Coverage Analysis'!K3) has =SUM(B3:J3) = 17,070,254 with Uganda included, so the shorter range is not how the total was built originally; the earlier version of this Uganda workbook (targets/givewell-smc/sources/1UmQhCtO8P) already has the short range. An overall total in a workbook about Uganda that omits Uganda is not a deliberate choice I can find a reason for. Nothing reads K2, so the slip is confined to the displayed figure.",
+  "impact_check": "trace.py lists no reader of K2. By hand, the corrected total is 16,916,259 + 170,000 = 17,086,259. No other cell changes. A number here is wrong and no model cell uses it.",
+  "evidence": [
+    {
+      "cell": "Coverage Analysis!K2",
+      "formula": "=SUM(B2:I2)"
+    },
+    {
+      "cell": "Coverage Analysis!J2",
+      "value": 170000
+    },
+    {
+      "cell": "Coverage Analysis!K1",
+      "value": "Overall "
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
