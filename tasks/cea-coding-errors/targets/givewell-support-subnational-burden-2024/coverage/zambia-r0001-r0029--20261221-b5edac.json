@@ -1,0 +1,26 @@
+{
+  "unit": "zambia-r0001-r0029",
+  "snapshot": "cea15b0ce43d",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 29) with its notes and, with a read-only script, printed the label of the data row behind each direct reference. B10 and B12 read the GBD rows for malaria in Zambia at all ages and under 5; B11 reads Zambia's national MAP row; C11 and D11 read 'MAP data - Subnational' rows 306 and 304, which are Eastern and Central (2021 mortality rate per 100,000), under the matching headings in row 7; B19, C19 and D19 read 'UN IGME data' rows 23, 24 and 25, which are National, Eastern and Central in the Zambia block. Checked rows 15 to 29 by hand: C18:D18 scale the regional MAP rates by the national ratio of under-5 to all-age mortality (written as B18/B11, the same number as B15), the two population-weighted averages use C8:D8, the adjustment factors divide by the national figure of the same source, the weights sum to 1, and C28 = (0.8488-1) x 0.5 = -0.0756, the value the nets model holds in Inputs!P135. Compared the tab row by row with the Chad tab of the same workbook, which I audited earlier in this session: same structure.",
+  "not_checked": "The typed populations in row 8 against the unpublished AMF evaluation they cite. The pasted MAP, GBD and UN IGME figures against their publishers. The 75/25 weights and the 50% haircut, which are judgements.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Zambia!C18:D18",
+      "suspicion": "The regional imputation is written =$B$18/$B$11*C11 here and =$B$15*C11 on the Chad tab.",
+      "why_dismissed": "B18 is B11*B15, so the two forms are the same number. A difference of style between tabs, not of result."
+    },
+    {
+      "cells": "Zambia!B5",
+      "suspicion": "The national rate is a round 0.001.",
+      "why_dismissed": "It feeds only B29, which no model cell copies; the adjustment in C28 does not depend on it. Rounding of an entered value is not reportable."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Nothing to add for this unit.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
