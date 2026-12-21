@@ -1,0 +1,36 @@
+{
+  "finding": "inputs-ae170-chad-map-vintage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read Inputs rows 170 and 171 with their notes, and the cited cells of the source workbook (sources/1M8oDu73Yc, tab 'Chad'). The Source column (AE170, AE171) says 'GBD 2021 (calculations for Nigeria GF and PMI states); GBD 2023 (rest)'. Chad (column I) is not one of the Nigeria groups, so by the label its figures are GBD 2023. They are not: I170 and I171 are both a typed 22099.69987, and the notes on those cells point to row 45 of the Chad tab, where G45 = SUMPRODUCT(H45:N45,H$30:N$30) = 22099.69987 is a weighted average of regional rates, each of them row 44 times 100,000. Row 44 is labelled 'Malaria incidence among 2-10-year-olds (2019)' and its source cell P44 says 'Malaria Atlas Project'. The other 'rest' columns of the two rows (J:M and P) are live lookups on the model's 'GBD estimates' tab, which is what the label describes; Chad is the one location that is neither. So the Source column misstates where Chad's figure comes from and its year. The label was written for the columns that use GBD and does not mention the exception. I looked for a note that qualifies it and found only the two cell notes, which lead to the Malaria Atlas Project figure. The numbers are not in question here, only the attribution.",
+  "impact_check": "AE170 and AE171 are text cells that no formula reads; I170 and I171 are typed and stay 22099.69987. No number can change. Impact none, as filed.",
+  "evidence": [
+    {
+      "cell": "Inputs!I170",
+      "value": 22099.69987
+    },
+    {
+      "cell": "Inputs!I171",
+      "value": 22099.69987
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Chad!G45",
+      "value": 22099.69987
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Chad!P44",
+      "value": "Malaria Atlas Project"
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Chad!E44",
+      "value": "Malaria incidence among 2-10-year-olds (2019)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

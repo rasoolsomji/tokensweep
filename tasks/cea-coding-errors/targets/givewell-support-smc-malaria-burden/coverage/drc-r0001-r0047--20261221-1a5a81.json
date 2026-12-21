@@ -1,0 +1,36 @@
+{
+  "unit": "drc-r0001-r0047",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "Read every row of the unit (1 to 47) with its notes. Checked each lookup against the header rows of the Source tabs (the same template as the Nigeria and Mozambique tabs, which I audited earlier in this session): table, value column, age group, year and unit conversion for the GBD, IGME, MAP and LBD formulas in columns B to F and for the MAP and LBD formulas of the four provinces. Checked that every provincial lookup takes its province from row 4 of its own column group (H, K, N, Q) and that the weighted-average columns T to V pair each province's value with its own population in row 6; U8:U12 sum all four provinces. Worked the provincial DHS mortality formulas (H27, K27, N27, Q27 and row 33) through by hand against 'Source DHS estimates': the first ten-year rows are the 2013-14 DHS, Katanga 121 and 35, national 112 and 30, giving (121-35)/(112-30) x 68 = 71.317 and 121/112 x 92 = 99.393, as stored and as the notes describe. Checked the typed national DHS figures against each other (D27 = 92-24 and D33 = 92), rows 29, 30, 35 and 36 for every DHS column, the weights in row 42 (40/40/20/0/0 national; 10/80/10 for each province and for the average) against the note on A42, and C45:C47 by hand (0.4 x 0.2368 + 0.2 x 0.9807 = 0.2909).",
+  "not_checked": "The typed 2023 DHS figures (D22, H22, K22, N22, Q22, D27, D33) and the typed populations in row 6 against their publications, which are not in sources/. The size of the weights and of the 0.5 factor, which are judgements.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "DRC!H27:Q27, DRC!H33:Q33",
+      "suspicion": "All four provinces hold the same DHS mortality figure, from a lookup on the text 'Katanga' and not on the province name in row 4.",
+      "why_dismissed": "The notes explain it: the 2023 DHS has no provincial mortality yet, so the 2013-14 ratio for the old Katanga province, which contained all four, is applied to the 2023 national figure. The lookup finds the 2013-14 row first, as intended."
+    },
+    {
+      "cells": "DRC!D45",
+      "suspicion": "The DHS-based national estimate is 98% above GBD's, far more than any other source.",
+      "why_dismissed": "It follows from the typed 2023 DHS figures (68 per 1,000 at 1-59 months against GBD's 36) and the row 30 formula. A large difference between sources, not a formula slip; the DHS column has 20% weight."
+    },
+    {
+      "cells": "DRC!O30",
+      "suspicion": "O30 is blank where the other MAP and LBD cells of the row hold '-'.",
+      "why_dismissed": "Layout only: nothing reads it."
+    },
+    {
+      "cells": "DRC!C11",
+      "suspicion": "Post-neonatal deaths subtract only late neonatal deaths from 'under 1'.",
+      "why_dismissed": "Early neonatal malaria deaths are zero in GBD (C9 = 0)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Nothing new on this unit. By the third tab of this template in one session I was checking mostly for departures from the pattern; a fresh agent may read it differently.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
