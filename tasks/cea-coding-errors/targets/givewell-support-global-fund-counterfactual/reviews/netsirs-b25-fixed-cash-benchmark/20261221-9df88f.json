@@ -1,0 +1,37 @@
+{
+  "finding": "netsirs-b25-fixed-cash-benchmark",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Searched every tab for 0.003355. It is typed once as a labelled input, Overall!C14 ('GiveDirectly units of value per $'), and five more times inside formulas: NetsIRS!B25, SMC!B19, CM!B18, HIV!B16 and TB!B13, each of which divides a programme's units of value per dollar by 0.003355 to get its 'x cash' multiple. Those multiples flow to Overall!C3:C11. Overall!C15 goes the other way, multiplying the typed 4.6x in C13 by C14. So the workbook converts to multiples of cash with a constant written into five formulas and back again with the input cell, and the two agree only while nobody changes C14. C14 is the benchmark GiveWell revises from time to time, so it is a plausible input to change. I looked for a reason to keep the five divisions fixed, such as a different vintage of the benchmark for the programme estimates, and found no note to that effect; the constant is identical to six decimals. One qualification the finding also makes: C13 is itself a typed judgement, not a formula over C3:C11, so even with the fix a change in C14 would not flow through to C15 by way of the multiples, and the figure the models copy (C15) would move by the same amount either way. The slip therefore affects the displayed programme multiples only. Medium confidence on that account: the authors may see the five constants as harmless.",
+  "impact_check": "My own recalc.py runs. Overall!C14 set to 0.0035 alone: C3 stays 9.734713143, C8 stays 13.56593059, NetsIRS!B25 stays 10.44049029, C15 0.015433 -> 0.0161. With NetsIRS!B25 and SMC!B19 pointed at Overall!$C$14 as well: C3 -> 9.331417884 and C8 -> 13.00391347 (-4.14%). I tested two of the five formulas, not all five. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Overall!C14",
+      "value": 0.003355
+    },
+    {
+      "cell": "NetsIRS!B25",
+      "formula": "=B24/0.003355"
+    },
+    {
+      "cell": "SMC!B19",
+      "formula": "=B18/0.003355"
+    },
+    {
+      "cell": "TB!B13",
+      "formula": "=B12/0.003355"
+    },
+    {
+      "cell": "Overall!C15",
+      "formula": "=C14*C13"
+    },
+    {
+      "cell": "Overall!C13",
+      "value": 4.6
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

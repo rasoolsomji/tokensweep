@@ -1,0 +1,33 @@
+{
+  "finding": "source-2023-coverage-e53-plateau-missing-digit",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "With a read-only script I took every block of the pasted dose table that has a 3 to <12 month row, a 12 to 59 month row and a 3 to 59 month row, joined the digits that the paste split across lines, and tested whether the two age bands add to the total in each of the five cycle columns. 43 of 47 tests agree exactly. Plateau cycle 1 does not: 198,667 + 82,769 is 281,436 against a stated total of 1,026,362, and the total less the younger band is 827,695, which is E53 with a 5 on the end. The other four Plateau cycles have 829,794 to 833,555 in that band, and the row's target population is 811,061, so 827,695 fits and 82,769 does not. The national row carries the same gap: its cycle 1 older band is short of total-less-younger by 744,926, exactly 827,695 minus 82,769. The coverage beside it, F53 = 0.102, is 82,769 over 811,061, so the short figure was already in the table when the percentages were worked out; the slip is in the report that was pasted, not in the pasting, and the workbook shows it from its own totals. My script also turned up a second, immaterial case the finding does not mention: Borno cycle 2 (G35) is 1,837,765 where the total implies 1,837,756, two digits transposed, and the national cycle 2 figure is off by the same 9. The filed correction for Plateau is right. Nothing reads these cells, so the cost per cycle and the model are unaffected.",
+  "impact_check": "trace.py lists no reader of E53. I did not re-run recalc.py: with no readers, changing E53, F53, O53, P53 and the national cells cannot move any other cell. By hand, the corrected Plateau cycle 1 coverage is 827,695/811,061 = 1.021, and the national cycle 1 figure rises by 744,926 to 9,311,128. I checked those two figures only; I did not re-derive the five-cycle means that the finding proposes for O53 and O59. Latent in TASK.md's sense for a supporting workbook: numbers here are wrong and no model cell uses them.",
+  "evidence": [
+    {
+      "cell": "Source 2023 Coverage!E52",
+      "value": 198667
+    },
+    {
+      "cell": "Source 2023 Coverage!E53",
+      "value": 82769
+    },
+    {
+      "cell": "Source 2023 Coverage!D53",
+      "value": 811061
+    },
+    {
+      "cell": "Source 2023 Coverage!F53",
+      "value": 0.102
+    },
+    {
+      "cell": "Source 2023 Coverage!G53",
+      "value": 829794
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
