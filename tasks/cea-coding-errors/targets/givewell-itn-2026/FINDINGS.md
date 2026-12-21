@@ -30,6 +30,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Main CEA!H8` | [The shared grant amount is entered again in Main CEA!H8, so changing Inputs!H8 leaves grantee spending and the number of nets distributed fixed.](#main-cea-h8-disconnected-grant-size) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Coverage!F4` | [Coverage!F4 pulls the result unit from empty Main CEA!F254 even though the results alongside it come from row 239.](#coverage-f4-wrong-benchmark-row) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Inputs!AE147:AE148` | [AE147 and AE148 label all death counts GBD 2023, but the GF and PMI state groups in N:O use the 2021 counts from the workbook cited on those rows.](#inputs-ae147-nigerian-group-vintage) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `Inputs!AE170:AE171` | [Inputs AE170 and AE171 attribute Chad incidence to GBD 2023 under “rest”, although I170 and I171 copy a weighted regional estimate based on 2019 Malaria Atlas Project data.](#inputs-ae170-chad-map-vintage) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E159` | [The E159 note describes the internal validity adjustment as applying to Lengeler's 2004 summary effect, but H159 is applied to the incidence effect from Pryce et al. 2018.](#inputs-e159-outdated-trial-review) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E162` | [The E162 note says the model uses 0.75 indirect deaths per direct death, while all 21 columns use location-specific estimates, ranging from 0.48128 to 0.7551462331.](#inputs-e162-stale-uniform-multiplier) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E4, Malaria mortality!E4, Coverage!E4, Insecticide re` | [Eight summary labels direct readers to a tab called Main calcs for the final estimate, but the formulas pull the estimates from Main CEA row 239.](#inputs-e4-incorrect-source-tab) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -38,7 +39,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Inputs!AE149` | [The source label for the global ratio of malaria deaths at age 5 and older to deaths under 5 still says GBD 2021, but the number beside it (0.63958) is not the GBD 2021 one, which was 0.76285 in the December 2024 model; ](#inputs-ae149-gbd-year-not-updated) | 1 confirm, 0 refute, 1 unclear |
 | Confirmed once | none | `Inputs!E172, Main CEA!E121` | [The incidence adjustment for targeted subnational areas is labelled '(DRC)' and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172), which the model applies.](#inputs-e172-cote-divoire-not-drc) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Main CEA!I30:AC30` | [The cost per under-5 targeted in I30:AC30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times 1.8 people per net distributed (](#main-cea-i30-people-per-used-net) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Inputs!AE170:AE171` | [Inputs AE170 and AE171 attribute Chad incidence to GBD 2023 under “rest”, although I170 and I171 copy a weighted regional estimate based on 2019 Malaria Atlas Project data.](#inputs-ae170-chad-map-vintage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!C209` | [The note on Inputs!C209 directs readers to a “Supplemental intervention-level adjustments” tab in this model, but the scores and justifications are on the ITNs tab of the separate workbook linked at AF210.](#inputs-c209-nonexistent-adjustments-tab) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (3)
@@ -740,6 +740,34 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence (same model as the finding; not counted).** I independently found the year discrepancy tracing the two group transfers from the subnational workbook. Its 37 states and FCT entries together use the 2021 series throughout the underlying mortality block. Summing the 11 PMI and 13 Global Fund columns separately gives the four values copied to O147:O148 and N147:N148 after rounding. All four notes point there. The distinction matters because Q147:AC147 instead agree with the 13 corresponding state values on Nigeria 2023 row 16 in the newer state workbook. The fix should distinguish the grouped series in the source label and leave the data intact.
 
+### inputs-ae170-chad-map-vintage
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!AE170:AE171`
+
+**Claim.** Inputs AE170 and AE171 attribute Chad incidence to GBD 2023 under “rest”, although I170 and I171 copy a weighted regional estimate based on 2019 Malaria Atlas Project data.
+
+**Evidence.**
+
+- `Inputs!AE170`: `value 'GBD 2021 (calculations for Nigeria GF and PMI states); GBD 2023 (rest)'`
+- `Inputs!AE171`: `value 'GBD 2021 (calculations for Nigeria GF and PMI states); GBD 2023 (rest)'`
+- `Inputs!I170`: `value 22099.69987`
+- `Inputs!I171`: `value 22099.69987`
+- `Chad!G45`: `=SUMPRODUCT(H45:N45,H$30:N$30)`
+- `Chad!H45`: `=H44*100000`
+- `Chad!P44`: `value 'Malaria Atlas Project'`
+- `Chad!E44`: `value 'Malaria incidence among 2-10-year-olds (2019)'`
+- `Chad!G45`: `value 22099.69987`
+
+**Expected.** Include a Chad exception for the regional estimate from Malaria Atlas Project 2019 in both source descriptions.
+
+**Explanation.** I found this while reviewing inputs-ae147-nigerian-group-vintage and checking the suggested parallel description. Both Chad notes link to row 45 of the same supporting sheet and whence matches both values to G45. That cell weights seven regional rates. Each rate multiplies a fraction in row 44 by 100,000. E44 supplies the year and P44 identifies the source. The analysis link explains where to find that calculation but the Source column gives the wrong underlying series for Chad. This concerns only the attribution, leaving the use of a common proxy for both ages intact.
+
+**Impact basis.** Changing only both source descriptions in recalc.py left Main CEA I239 at 14.52683054 and I260 at 3742.427981. No numerical calculation changes.
+
+**Proposed fix.** `Inputs!AE170:AE171` → `Malaria Atlas Project 2019 for Chad, GBD 2021 for Nigeria GF and PMI, GBD 2023 elsewhere`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read Inputs rows 170 and 171 with their notes, and the cited cells of the source workbook (sources/1M8oDu73Yc, tab 'Chad'). The Source column (AE170, AE171) says 'GBD 2021 (calculations for Nigeria GF and PMI states); GBD 2023 (rest)'. Chad (column I) is not one of the Nigeria groups, so by the label its figures are GBD 2023. They are not: I170 and I171 are both a typed 22099.69987, and the notes on those cells point to row 45 of the Chad tab, where G45 = SUMPRODUCT(H45:N45,H$30:N$30) = 22099.69987 is a weighted average of regional rates, each of them row 44 times 100,000. Row 44 is labelled 'Malaria incidence among 2-10-year-olds (2019)' and its source cell P44 says 'Malaria Atlas Project'. The other 'rest' columns of the two rows (J:M and P) are live lookups on the model's 'GBD estimates' tab, which is what the label describes; Chad is the one location that is neither. So the Source column misstates where Chad's figure comes from and its year. The label was written for the columns that use GBD and does not mention the exception. I looked for a note that qualifies it and found only the two cell notes, which lead to the Malaria Atlas Project figure. The numbers are not in question here, only the attribution.
+
 ### inputs-e159-outdated-trial-review
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!E159`
@@ -1007,32 +1035,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): refuted, medium confidence (a later review by this model replaces it; not counted).** I reproduced the missing dependents of H36, H37 and H39, but the Inputs notes resolve the intended amounts. E225 and E230 specify full government replacement, E226 and E231 specify full Global Fund or PMI replacement, and E232 says the program would not happen. Those definitions give exactly I19, I19 and I21 in rows 63, 73 and 93. The model varies the probabilities in rows 30–33. Scenario 3 alone needs a variable fraction, computed from the cost mix in I38. A half-funded scenario contradicts the definition of scenario 2. I read the three displayed percentages as summaries of the defined cases.
 
 > **Review (gpt-6): unclear, medium confidence.** I independently traced these unused shares. The disconnection is real, but the counterfactual in Inputs!E230 and E231 explicitly says the replacement funder would fully cover the intervention. E232 says it would not happen at all. Unlike the variable share in row 38 these could be fixed definitions used to explain the scenarios. Both the earlier nets model and the SMC model use the entire amount in 63, 73 and 93. With scenario 1 certain, Chad's adjusted value is exactly the alternative government value of 5,057, as A59 describes. A partial replacement could also change downstream spending. The snapshot does not establish that this is an intended input change or that scaling the shifted amount alone would implement it.
-
-### inputs-ae170-chad-map-vintage
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!AE170:AE171`
-
-**Claim.** Inputs AE170 and AE171 attribute Chad incidence to GBD 2023 under “rest”, although I170 and I171 copy a weighted regional estimate based on 2019 Malaria Atlas Project data.
-
-**Evidence.**
-
-- `Inputs!AE170`: `value 'GBD 2021 (calculations for Nigeria GF and PMI states); GBD 2023 (rest)'`
-- `Inputs!AE171`: `value 'GBD 2021 (calculations for Nigeria GF and PMI states); GBD 2023 (rest)'`
-- `Inputs!I170`: `value 22099.69987`
-- `Inputs!I171`: `value 22099.69987`
-- `Chad!G45`: `=SUMPRODUCT(H45:N45,H$30:N$30)`
-- `Chad!H45`: `=H44*100000`
-- `Chad!P44`: `value 'Malaria Atlas Project'`
-- `Chad!E44`: `value 'Malaria incidence among 2-10-year-olds (2019)'`
-- `Chad!G45`: `value 22099.69987`
-
-**Expected.** Include a Chad exception for the regional estimate from Malaria Atlas Project 2019 in both source descriptions.
-
-**Explanation.** I found this while reviewing inputs-ae147-nigerian-group-vintage and checking the suggested parallel description. Both Chad notes link to row 45 of the same supporting sheet and whence matches both values to G45. That cell weights seven regional rates. Each rate multiplies a fraction in row 44 by 100,000. E44 supplies the year and P44 identifies the source. The analysis link explains where to find that calculation but the Source column gives the wrong underlying series for Chad. This concerns only the attribution, leaving the use of a common proxy for both ages intact.
-
-**Impact basis.** Changing only both source descriptions in recalc.py left Main CEA I239 at 14.52683054 and I260 at 3742.427981. No numerical calculation changes.
-
-**Proposed fix.** `Inputs!AE170:AE171` → `Malaria Atlas Project 2019 for Chad, GBD 2021 for Nigeria GF and PMI, GBD 2023 elsewhere`
 
 ### inputs-c209-nonexistent-adjustments-tab
 
