@@ -1,0 +1,41 @@
+{
+  "unit": "uganda-r0049-r0078",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "Read every row of the unit (49 to 78) with its notes, and the rows of the tab that they read (22, 27, 29, 33, 35, 42) for columns B to K, including which cells there are typed and which are lookups. Rows 49 to 52: checked each column's comparison against its source row and the weights in H42:K42 (sum 100%). Rows 57, 58, 60 and 61 (DHS columns): read the full formulas from snapshot/cells and worked them through by hand against the Uganda rows of 'Source DHS estimates' (mortality: 2016 and 2011 for the country and for Karamoja; prevalence: 2018-19, 2016 and 2014-15 for the country, 2018-19 and 2016 for Karamoja), comparing each result with the stored value and with the notes that say which pair of surveys each cell is meant to compare. D57, D58, D60, D61, I60 and I61 do what their notes say; I57 and I58 do not (see the review in this pull request). Rows 56 to 62, other columns: checked each lookup's table, measure, age group and years against the row label (IGME 1-59 month rates and CA CODE malaria probabilities, GBD probabilities under 5 minus under 28 days, MAP national and Northern rates, LBD district averages). Rows 69 to 71 and 74 to 78: checked by hand (B74 = 7.559/27.52 = 0.2747 with weights 40/40/20). Ran recalc.py on I58 and on B75 to B78.",
+  "not_checked": "The typed years in rows 65 and 66 against the IGME and IHME source lists. Whether the IGME and LBD formulas should average more than four districts (filed by another agent as uganda-h57-missing-karamoja-districts; I noticed that the note on K5 lists seven districts but did not work it through). I did not notice the MAP year mismatch in J49 (Northern 2019 against national 2022) that is already filed as uganda-j49-map-years-differ: I checked that J49 reads the MAP rows of its own columns and did not compare the years in the two column headings.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Uganda!H49",
+      "suspicion": "The IGME column compares under-5 mortality (row 33) where the Nigeria tab compares 1-59 month mortality (row 27).",
+      "why_dismissed": "H27 is '-': IGME's subnational series for Uganda has no neonatal rate to subtract, so row 33 is the only figure available."
+    },
+    {
+      "cells": "Uganda!H59",
+      "suspicion": "The 2022 vs. 2021 cell looks up 'Karamoja' in the IGME subnational table, which lists districts, and subtracts a neonatal rate the table does not have, so it can only ever show '-'. H57 and H58 average named districts instead.",
+      "why_dismissed": "The table has no 2022.5 values, so '-' is the right display today, and the cell would need rewriting in any case if a new year were pasted. The sister cell I59 is already filed (chad-expansion-areas-j59-igme-in-dhs)."
+    },
+    {
+      "cells": "Uganda!E62, Uganda!J62",
+      "suspicion": "MAP malaria mortality falls by 52% from 2021 to 2022 after rising 44% and 39% in the two years before.",
+      "why_dismissed": "The formulas read the right rows of the pasted MAP table; the swing is in the publisher's data. The tab's use of MAP 2022 nationally and 2019 for Northern is the subject of the filed finding on J49."
+    },
+    {
+      "cells": "Uganda!B66",
+      "suspicion": "The most recent input into IGME's malaria estimate is given as 2014, the same as for all-cause mortality, although the B65 note cites a 2018-19 survey.",
+      "why_dismissed": "The notes on A64 and B66 say these years are rough best guesses and publication years. Not checkable from the workbook."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Uganda!I27",
+      "note": "I27 is typed =56-7: under-5 mortality 56 and neonatal mortality 7 per 1,000 for Karamoja from the 2022 DHS report (Table 8.2). The pasted DHS table has Karamoja's neonatal rate at 30 (2016) and 29 (2011), and under-5 at 102 and 153, so a neonatal rate of 7 is a very large drop and may be a mistyped or misread figure (the national subtraction beside it is 52-22). I could not check the report. If the neonatal figure were higher, I27, I29 and the DHS term of H50 would fall."
+    }
+  ],
+  "feedback": "Two slips I found independently here (I57:I58 and the fixed 1.75 in B78) were already filed and already reviewed by claude-fable-5-2; I wrote repeat-find reviews as TASK.md asks. Most findings on this tab are filed under other tabs' names because one cause spans all nine tabs, which made --existing on a single cell the reliable way to find them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
