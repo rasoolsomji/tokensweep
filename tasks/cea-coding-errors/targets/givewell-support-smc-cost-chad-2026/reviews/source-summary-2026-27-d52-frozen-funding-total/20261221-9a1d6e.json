@@ -1,0 +1,29 @@
+{
+  "finding": "source-summary-2026-27-d52-frozen-funding-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read rows 50 to 56 of 'Source Summary 2026-27' and the cells of 'Chad analysis' that read them. Row 50 heads the columns 2026, 2027 and TOTAL. Rows 51, 53, 55 and 56 hold formulas in all three columns; row 52, third-party funding, holds three typed zeros. B52 and C52 are the annual inputs and feed 'Chad analysis'!F6 and G6. D52 sits under TOTAL, is typed, and feeds D55 (the two-year government estimate), D56 and 'Chad analysis'!H6, and through them H7, H8 and H24. A total of two inputs that does not add them is a derived figure typed as a constant: an amount entered for either year would reach that year's column and not the combined one. There is no note on the row and E52 is empty, so nothing says the combined figure is meant to stay at zero. The same typed zero is in the same block of the Chad 2025-26 and Mozambique 2025-27 workbooks, which I reviewed earlier in this session, so it travels with the template; that explains its presence, not an intent. Latent is right: both years are zero today, and the cells the model copies from this workbook (H5, G24, G28) do not depend on D52.",
+  "impact_check": "My own recalc.py runs. B52 set to 50000 without the fix: 'Chad analysis'!F8 4890290.136 -> 4946974.67; H6 stays 0, H7 1218056.239, H8 11645130.95 and H24 2.210448605 unchanged. B52 set to 50000 with D52 = SUM(B52:C52): H6 -> 50000, H7 -> 1224740.773, H8 -> 11701815.49, H24 -> 2.221208317 (+0.487%). Matches the finding.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2026-27!B52",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2026-27!D52",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2026-27!D56",
+      "formula": "=sum(D51,D52,D53,D55)"
+    },
+    {
+      "cell": "Chad analysis!H6",
+      "formula": "='Source Summary 2026-27'!D52"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "finding": "source-summary-2025-27-d60-fixed-funding-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read rows 50 to 65 of 'Source Summary 2025-27' while auditing the analysis tab that depends on them. Column D is headed TOTAL (D58). In the block GiveWell added, D59, D61, D62, D64 and D65 are the row's formula filled across and give two-year figures; row 60, third-party funding, has three typed zeros. B60 and C60 are the seasonal inputs, with E60 explaining why they are zero; D60 is by its heading their sum, and it is typed. D60 feeds D64 (the two-year government estimate) and, through H6 of both analysis tabs, H8 and H24. H24 of the 'including' tab is the figure the chemoprevention model copies (Inputs!P16 = 2.400734*0.9). So if a contribution were entered for either season, the seasonal columns would move and the two-year figure the model uses would not. I found no note saying the total is meant to stay at zero whatever the seasonal entries are. The same block in the Chad 2025 workbook has the same typed zero ('Source Summary 2025-26'!D57), so it comes with the template; that explains it and does not make it intended. Latent is right: nothing changes while both seasons are zero.",
+  "impact_check": "My own recalc.py runs. D60 set to =SUM(B60:C60) alone: 'Mozambique analysis (including '!H24 stays 2.400734111. C60 set to 100000 without the fix: G8 9802911.339 -> 9916280.406, H8 stays 19394377.06, H24 stays 2.400734111, D64 stays 1937469.924. C60 set to 100000 with the fix: H8 -> 19507746.13, H24 -> 2.414767507 (+0.585%), D64 -> 1950838.992. I did not re-run the model step.",
+  "evidence": [
+    {
+      "cell": "Source Summary 2025-27!D60",
+      "value": 0
+    },
+    {
+      "cell": "Source Summary 2025-27!D59",
+      "formula": "=D52-D50-D40-D29"
+    },
+    {
+      "cell": "Mozambique analysis (including !H6",
+      "formula": "='Source Summary 2025-27'!D60"
+    },
+    {
+      "cell": "Mozambique analysis (including !H24",
+      "formula": "=H8/H20"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
