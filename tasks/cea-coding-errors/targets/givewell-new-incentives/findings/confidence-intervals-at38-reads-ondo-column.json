@@ -1,0 +1,74 @@
+{
+  "id": "confidence-intervals-at38-reads-ondo-column",
+  "snapshot": "b7f657880c4d",
+  "unit": "confidence-intervals-r0001-r0040",
+  "category": "wrong-reference",
+  "cells": [
+    "Confidence intervals!AT38",
+    "Confidence intervals!AH38"
+  ],
+  "claim": "Two best-guess cells in row 38 (adjustment for additional program benefits and downsides) read another state's column of the Simple CEA: AT38, for Niger cohort 34, reads Ondo's column AP (0.3163) instead of its own column AN (0.353), and AH38, for Adamawa, reads Abia's column R instead of S. The first makes Niger cohort 34's 25th and 75th percentile values 10% too low; the second happens to return the same value.",
+  "evidence": [
+    {
+      "cell": "Confidence intervals!AT38",
+      "formula": "='Simple CEA'!AP$35"
+    },
+    {
+      "cell": "Confidence intervals!AT38",
+      "value": 0.3163333333
+    },
+    {
+      "cell": "Simple CEA!AP3",
+      "value": "Ondo"
+    },
+    {
+      "cell": "Simple CEA!AN35",
+      "value": 0.353
+    },
+    {
+      "cell": "Confidence intervals!AQ38",
+      "formula": "='Simple CEA'!AM$35"
+    },
+    {
+      "cell": "Confidence intervals!AH38",
+      "formula": "='Simple CEA'!R$35"
+    },
+    {
+      "cell": "Confidence intervals!AG3",
+      "value": "Adamawa"
+    },
+    {
+      "cell": "Simple CEA!R3",
+      "value": "Abia"
+    },
+    {
+      "cell": "Simple CEA!S3",
+      "value": "Adamawa"
+    },
+    {
+      "cell": "Confidence intervals!AS38",
+      "formula": "=AT38*(1+AS20)"
+    }
+  ],
+  "expected": "AT38 ='Simple CEA'!AN$35 (0.353) and AH38 ='Simple CEA'!S$35.",
+  "proposed_fix": [
+    {
+      "cell": "Confidence intervals!AT38",
+      "formula": "='Simple CEA'!AN$35"
+    },
+    {
+      "cell": "Confidence intervals!AH38",
+      "formula": "='Simple CEA'!S$35"
+    }
+  ],
+  "explanation": "The tab has three columns (25th percentile, best guess, 75th percentile) for each of 16 states. In row 38 the best guess is a direct link to row 35 of the Simple CEA, with the column letter typed by hand for each state (the other input rows use INDEX/MATCH on the state name, so they cannot drift). I compared the state named in each block's header with the header of the Simple CEA column its row-38 link reads: 14 of 16 agree. The Adamawa block reads column R, which is Abia (Adamawa is S), and the 'Niger - cohort 34' block reads column AP, which is Ondo (cohort 34 is AN; the neighbouring 'Niger - cohorts 32 & 36' block correctly reads AM). Abia and Adamawa both hold 0.3163, so AH38 shows the right number by coincidence. Ondo holds 0.3163 but Niger cohort 34 holds 0.353, so AT38 is wrong today, and with it the percentile values built from it (AS38 = 0.14235 and AU38 = 0.49032, where 0.15885 and 0.54715 are meant). Those feed the Simple CEA's percentile blocks (AN58 and AN76) and the Sensitivity analysis tab (AS36:AU36), and the typed scenario results for this state and parameter (Simple CEA!AN133 and AN151) were generated from the wrong values.",
+  "impact": {
+    "size": "small",
+    "basis": "Headline outputs do not depend on this tab: recalc.py with both references corrected leaves Main CEA!AN242 (5.309486223) and AN264 unchanged. What changes is the sensitivity analysis for Niger cohort 34: Confidence intervals!AT38 0.3163333333 -> 0.353 (+11.6%), AS38 0.14235 -> 0.15885, AU38 0.4903166667 -> 0.54715, and the same in Simple CEA!AN58, AN76 and Sensitivity analysis!AT36. AH38 does not change (0.3163333333 in both columns); it would if the Abia and Adamawa adjustments were ever set apart. I chose 'small' because a number shown in the workbook is wrong today although the headline rows are untouched."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "simple-cea-i122-scenario-results-stale",
+  "snapshot": "b7f657880c4d",
+  "unit": "confidence-intervals-r0001-r0040",
+  "category": "stale-value",
+  "cells": [
+    "Simple CEA!I122:AV153"
+  ],
+  "claim": "The pasted sensitivity-scenario results ('Cost-effectiveness estimates from 25th/75th percentile values', rows 122-153) no longer correspond to the model: all 320 values, for all 16 states, are 0.745% lower than the Simple CEA's own formula gives with the percentile values now on the Confidence intervals tab.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!I122",
+      "value": 24.8628500398538
+    },
+    {
+      "cell": "Simple CEA!I41",
+      "formula": "=I21/I29*(1+I35)*(1+$H36)*(1+SUM(I37:I38))"
+    },
+    {
+      "cell": "Simple CEA!I41",
+      "value": 20.03960646
+    },
+    {
+      "cell": "Simple CEA!I117",
+      "value": 20.03960646
+    },
+    {
+      "cell": "Simple CEA!I47",
+      "formula": "='Confidence intervals'!F27"
+    },
+    {
+      "cell": "Confidence intervals!F27",
+      "formula": "=G27*(1+F9)"
+    },
+    {
+      "cell": "Confidence intervals!F9",
+      "value": -0.2
+    },
+    {
+      "cell": "Simple CEA!I140",
+      "value": 16.5752333599025
+    }
+  ],
+  "expected": "Results regenerated from the current model. For example I122 (Bauchi, cost per child at its 25th percentile, which is exactly 20% below the best guess) should be I41/0.8 = 25.0495, and I140 (20% above) I41/1.2 = 16.6997.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!I122",
+      "value": 25.049508075
+    }
+  ],
+  "explanation": "Rows 122-153 are typed numbers, written by GiveWell's sensitivity script: for each state and each input, the cost-effectiveness that results when that one input is set to its 25th or 75th percentile value. They can be checked exactly, because cost-effectiveness in the Simple CEA is a product in which each of these inputs enters as a simple factor (inversely for cost per child, as one minus the share for counterfactual vaccination, as one plus the adjustment for the adjustments). The cleanest case is cost per child: its 25th percentile is the best guess times 0.8 (Confidence intervals!F9 = -0.2), so the scenario result must be the current result divided by 0.8. For Bauchi that is 20.0396/0.8 = 25.0495; the sheet has 24.8629. I recomputed all ten inputs at both percentiles for the 16 states that have results (320 values): every one is lower than the recomputation by the same 0.745%. A uniform gap across inputs and states is what one would see if the script ran with these percentile inputs and the model's results were later raised by 0.75% through something outside the ten inputs, without the script being run again; I could not identify the change. whence.py finds none of these values in the earlier model versions in sources/. No formula reads these rows; they are the tab's displayed sensitivity results (and the data behind any chart built on them). For Niger cohort 34 two of the values (AN133, AN151) also carry the wrong percentile values described in the finding confidence-intervals-at38-reads-ondo-column, so the script should be re-run after that is fixed.",
+  "impact": {
+    "size": "small",
+    "basis": "Headline outputs do not read these rows (no formula in the workbook does), so Main CEA rows 242 and 264 are unaffected. The stale numbers themselves are each 0.745% below what the current model gives: for example I122 24.8629 against 25.0495, I140 16.5752 against 16.6997, AN122 6.5874 against 6.6369. Measured by recomputing all 320 results from the Simple CEA's own formula (row 41) and the percentile values in rows 47-78; minimum and maximum gap are both -0.745% in every state."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
