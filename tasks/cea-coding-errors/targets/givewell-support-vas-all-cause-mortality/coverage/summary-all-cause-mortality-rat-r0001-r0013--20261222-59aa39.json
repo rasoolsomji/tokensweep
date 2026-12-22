@@ -1,0 +1,23 @@
+{
+  "unit": "summary-all-cause-mortality-rat-r0001-r0013",
+  "snapshot": "0894f5183b39",
+  "completed": true,
+  "checked": "All 307 formulas; 34 location columns (8 Helen Keller countries, 21 Nigerian states, 4 Nutrition International countries and Kenya). Rebuilt every lookup from the source tabs by location name and compared with the stored values: GBD probability of death (countries from the GBD tab, states from the GBD column of 'Estimated ACM in Nigeria'), UN IGME (countries from the 2021 under-five rate of the IGME tab, states from the IGME column), DHS/MICS (countries from 'Other mortality estimates' rows marked Country, states from the adjusted MICS 2021 column), the compiled survey row, and the survey weight (40% where the matching Country or State row of 'Other mortality estimates' says to put weight on it, otherwise 0). Each source key matches exactly one row. The GBD and IGME weights split the remainder two to one, so the three weights total 1 in every column. Recomputed the adjustment factor (weighted average over the GBD value, minus 1) for all 34 columns: every stored value reproduced. No column puts weight on a missing survey value. Niger: the country and the Nigerian state share a name; the state's country-survey cell is a typed null (explained by its note), and the country column's state-survey cell does pick up the state's figure, but it is not used because the country has its own survey value and that carries no weight. Outputs against the vitamin A model were compared in my audit of its Inputs rows 1-59: every column of Inputs row 37 equals row 13 here rounded to two decimals, except Burkina Faso, which notes on both sides explain.",
+  "not_checked": "The 40% survey weight and the yes/no judgements on which surveys to weight (inputs). The source tabs themselves (other units).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Summary All-cause Mortality Rat!J6"
+      ],
+      "suspicion": "Niger the country shows a state-level survey value (0.081), which is the Nigerian state of Niger's figure matched by name.",
+      "why_dismissed": "Harmless today: row 7 prefers the country's own survey value (0.118), and its weight is 0. It would matter only if the country row lost its survey value while the weight was switched on."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
