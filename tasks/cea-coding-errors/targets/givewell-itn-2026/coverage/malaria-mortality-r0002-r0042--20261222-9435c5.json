@@ -1,0 +1,37 @@
+{
+  "unit": "malaria-mortality-r0002-r0042",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Rows 2-42: populations, baseline malaria mortality among 1-59-month-olds and the adjustment for seasonal malaria chemoprevention (SMC); 615 formulas, 21 location columns. Links to Inputs (419 cells): own column, same location header, identical row label. Country columns (Chad, Cote d'Ivoire, the three DRC columns, Zambia): population and deaths at 12-59 months by subtraction, the 1-59-month totals, and the rate as deaths over population; the Nigerian columns take a typed rate from Inputs instead, and row 28 picks whichever is present before applying the three adjustments (the unused 'rurality in Ghana' row 26 is not part of the product). SMC block: the share of the population in SMC areas (target population over the 1-59-month population, capped at 1), the share of nets in SMC areas, the deaths averted by SMC per 1,000 and the part not already in GBD (one minus H41). Recomputed all 133 calculated cells: no mismatch. Tested the handoff left on K38:AC38 (see leads_dismissed).",
+  "not_checked": "The Inputs values (other units). The typed shares of nets in SMC areas for Chad and Cote d'Ivoire (I38, J38).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Malaria mortality!K38:AC38"
+      ],
+      "suspicion": "Another agent's handoff: the formula's second branch adds row 37 (probability that nets would be targeted at non-SMC areas) to the share in SMC areas.",
+      "why_dismissed": "Read with the row's label, the branch is coherent: the row is the share of the nets that exist only because of the grant ('counterfactually distributed') that go to SMC areas. If other nets would have been spread evenly, that share is the population share (row 34 times row 36); if other nets would have gone to non-SMC areas, the grant's nets are the ones covering SMC areas, so the whole of that probability is added. The retired 2024 model has the identical formula. Both probabilities are dashes in every column, so the branch is not in use."
+    },
+    {
+      "cells": [
+        "Malaria mortality!J38"
+      ],
+      "suspicion": "Cote d'Ivoire's share (0.2) is typed into a row of formulas with no note or source, unlike Chad's typed 1, which has a note; the Inputs row for this quantity holds a dash for the column.",
+      "why_dismissed": "I cannot show it is unintended: it looks like a judgement entered on the calculation tab instead of on Inputs. For a person: it is worth 1.2% of Cote d'Ivoire's result (with a dash instead, Main CEA!J239 goes from 15.41 to 15.60) and has no stated basis."
+    },
+    {
+      "cells": [
+        "Malaria mortality!H26"
+      ],
+      "suspicion": "A 'rurality in Ghana' adjustment row that nothing reads.",
+      "why_dismissed": "A leftover from an earlier version with a Ghana column; its note says it was never vetted, and it is empty."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
