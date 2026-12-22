@@ -1,0 +1,30 @@
+{
+  "unit": "coverage-by-state-r0001-r0009",
+  "snapshot": "c62586f666b6",
+  "completed": true,
+  "checked": "All 185 formulas (37 state columns x 5 vaccine rows). Each formula is the same weighted average: the final coverage column for the vaccine named in the row label (Q BCG, R Penta 1, S Penta 2, T Penta 3, U measles on 'Coverage by cohort') times the state-level weight (Z), over the cohort rows whose state equals the column heading. The row ranges differ between column groups ($3:$35, $3:$38, $3:$40); checked for every state that all of its cohort rows fall inside the range its column uses (none is cut off, including the Yobe and Niger cohorts in rows 36-39), and that each state's weights sum to 1. Recomputed all 185 cells independently: the 13 states with cohorts match and the 24 without show '-'. Cross-check with the New Incentives model (Inputs rows 48-52): 12 of the 13 states are typed to four decimals and agree exactly; the model's three cohort columns agree with the cohort rows they name (cohort 17, cohort 34, and the combined 32 & 36 row).",
+  "not_checked": "The QUERY formulas on 'Coverage by cohort' that produce the cohort figures, and the cohort populations behind the weights (another unit; see my handoff there about cohort 6's population being shown under both Sokoto and Zamfara, which affects Sokoto's weights).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Coverage by state!D5:AN9"
+      ],
+      "suspicion": "Mechanical pattern: three different row ranges are used across the state columns, so some states might miss cohorts added at the bottom of the cohort tab.",
+      "why_dismissed": "Checked state by state: every state reads all of its cohort rows. The shorter ranges belong to states with no cohorts below row 35. Fragile if cohorts are added, but no number is wrong."
+    },
+    {
+      "cells": [
+        "Coverage by state!V5:V9"
+      ],
+      "suspicion": "The model's Kaduna column (Inputs!AG48:AG52) holds 0.77, 0.74, 0.67, 0.58, 0.54 where this tab gives 0.7738, 0.7427, 0.6702, 0.5767, 0.5371.",
+      "why_dismissed": "Two-decimal rounding of an entered value (largest gap 0.004); excluded by TASK.md. Every other state is typed to four decimals."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
