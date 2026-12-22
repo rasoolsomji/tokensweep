@@ -1,0 +1,66 @@
+{
+  "id": "main-cea-i165-lives-saved-uses-output-adjustment",
+  "snapshot": "2fc81754b07e",
+  "unit": "leveragefunging-r0123-r0148",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!I165:AO165",
+    "LeverageFunging!I148:AO148"
+  ],
+  "claim": "In the Main CEA's 'Adjustments affecting program outcomes (lives saved)' section, row 165 repeats row 159: it is labelled 'Leverage and funging adjustment for counterfactual output estimates' and reads LeverageFunging row 140 (the output adjustment). The adjustment LeverageFunging computes for exactly this purpose, 'counterfactual outcome estimates (lives saved)' in row 148, is read by nothing. Lives saved and cost per life saved (rows 173-174) therefore use the wrong adjustment.",
+  "evidence": [
+    {
+      "cell": "Main CEA!I165",
+      "formula": "=LeverageFunging!I140"
+    },
+    {
+      "cell": "Main CEA!I165",
+      "value": -0.4496321222
+    },
+    {
+      "cell": "Main CEA!I159",
+      "formula": "=LeverageFunging!I140"
+    },
+    {
+      "cell": "Main CEA!I166",
+      "formula": "=((1+I163)*(1+I164)*(1+I165))-1"
+    },
+    {
+      "cell": "Main CEA!I173",
+      "formula": "=I105*(1+I$166)"
+    },
+    {
+      "cell": "LeverageFunging!I148",
+      "formula": "=SUM(I146:I147)"
+    },
+    {
+      "cell": "LeverageFunging!I148",
+      "value": -0.4703488407
+    },
+    {
+      "cell": "LeverageFunging!S140",
+      "value": -0.3059326638
+    },
+    {
+      "cell": "LeverageFunging!S148",
+      "value": -0.613009869
+    }
+  ],
+  "expected": "=LeverageFunging!I148 in Main CEA!I165 (filled across to AO165), with the row label changed to 'Leverage and funging adjustment for counterfactual outcome estimates'.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!I165:AO165",
+      "formula": "=LeverageFunging!I148"
+    }
+  ],
+  "explanation": "The Main CEA ends with two parallel blocks: 'Adjustments affecting program outputs (people covered)' (rows 158-160) and 'Adjustments affecting program outcomes (lives saved)' (rows 163-166). LeverageFunging likewise ends with two results: row 140, 'Leverage and funging adjustment for counterfactual output estimates', and rows 143-148 under the heading 'Leverage and funging adjustment for counterfactual outcome estimates (lives saved)', which convert the value lost to leverage into deaths (row 144), take it off the lives saved (row 146) and add the funging adjustment (row 147) to give row 148. The outputs block reads row 140, as it should. The outcomes block also reads row 140, under a label that still says 'output estimates'; row 148 has no reader anywhere in the workbook (searched all tabs for references to LeverageFunging rows 144-148). The two adjustments differ in every column, because the outcome version converts all of the value lost to leverage into deaths ('assuming they would have been spent on exclusively life-saving programs', row 144) and takes them off lives saved, where the output version spreads that loss over total value. The gap is small where the program saves many lives (Burkina Faso -0.4496 against -0.4703; Niger -0.3993 against -0.4041) and large in the Nigerian states where it saves few (Anambra -0.3059 against -0.6130). The headline cost-effectiveness multiple (row 153) is not involved; the affected results are 'Total lives saved that wouldn't have been saved otherwise' (row 173), 'Cost per life counterfactually saved' (row 174) and the Simple CEA's 'Final cost per life saved' (row 38). I cannot rule out that GiveWell decided to use the output adjustment for outcomes and left the other block unused, hence medium confidence; the duplicated label and the orphaned purpose-built calculation point the other way.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py --set 'Main CEA!I165:AO165==LeverageFunging!I148' (33 cells), watching the second headline row, cost per life counterfactually saved (Main CEA!I174:AO174). Worst column Anambra: lives saved S173 18.18 -> 10.14 (-44.2%), cost per life saved S174 55,006 -> 98,653 (+79.4%). Smallest change Niger, P174 +0.8%; Burkina Faso I174 11,002 -> 11,432 (+3.9%); Adamawa +8.4%; Angola +8.3%. Simple CEA row 38 moves identically. The cost-effectiveness multiple (Main CEA row 153) does not change in any column."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
