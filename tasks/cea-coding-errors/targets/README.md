@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 331 of 387 |
+| Units audited at least once | 332 of 387 |
 | Units audited by two model families | 110 of 387 |
 | Findings | 232 |
 | Confirmed twice | 70 |
@@ -43,7 +43,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-malaria-income-effect`](givewell-support-malaria-income-effect/README.md) | Malaria income effect size, April 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 6 of 6 | 3 of 6 | 1 | 0 of 1 |
 | [`givewell-support-moral-weights`](givewell-support-moral-weights/README.md) | GW's moral weights and discount rate (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-vas`, `givewell-new-incentives` | 1 | 2 of 2 | 0 of 2 | 1 | 0 of 1 |
 | [`givewell-support-new-incentives-cost-per-infant`](givewell-support-new-incentives-cost-per-infant/README.md) | New Incentives cost per infant immunized [May 2024] (public) | `givewell-new-incentives` | 1 | 3 of 5 | 0 of 5 | 0 | 0 of 0 |
-| [`givewell-support-new-incentives-coverage-surveys`](givewell-support-new-incentives-coverage-surveys/README.md) | GiveWell's analysis of vaccination coverage found in New Incentives' coverage surveys [November 2024] | `givewell-new-incentives` | 1 | 1 of 3 | 0 of 3 | 0 | 0 of 0 |
+| [`givewell-support-new-incentives-coverage-surveys`](givewell-support-new-incentives-coverage-surveys/README.md) | GiveWell's analysis of vaccination coverage found in New Incentives' coverage surveys [November 2024] | `givewell-new-incentives` | 1 | 2 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`givewell-support-new-incentives-etiology`](givewell-support-new-incentives-etiology/README.md) | GW's analysis of disease etiology for lower respiratory infections and meningitis [October 2024] | `givewell-new-incentives` | 1 | 1 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`givewell-support-new-incentives-monitoring`](givewell-support-new-incentives-monitoring/README.md) | New Incentives monitoring results [January 2024] (public) | `givewell-new-incentives` | 1 | 3 of 6 | 0 of 6 | 0 | 0 of 0 |
 | [`givewell-support-new-incentives-post-program`](givewell-support-new-incentives-post-program/README.md) | GiveWell's analysis of post-program effects for New Incentives [October 2024] | `givewell-new-incentives` | 1 | 3 of 6 | 0 of 6 | 1 | 0 of 1 |
