@@ -13,9 +13,9 @@ Active targets only. Units are those with formulas.
 | Findings | 259 |
 | Confirmed twice | 70 |
 | Confirmed once | 119 |
-| Disputed | 16 |
+| Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 51 |
+| Unreviewed | 50 |
 
 ## Models
 
