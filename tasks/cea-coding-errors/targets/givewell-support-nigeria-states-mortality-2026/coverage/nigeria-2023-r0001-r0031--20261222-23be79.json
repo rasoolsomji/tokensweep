@@ -1,0 +1,31 @@
+{
+  "unit": "nigeria-2023-r0001-r0031",
+  "snapshot": "c4816abfa780",
+  "completed": true,
+  "checked": "All 742 formulas; a second pass by my model family (the first was by an earlier run). Lookups: for each of the 37 state columns I rebuilt the 13 lookups into the pasted GBD 2023 data (populations, deaths, incidence) from their keys. The lookups filter only on state and age band, so I checked that nothing else varies in the three data blocks (one cause, one sex, one measure, one unit, one year each) and that every state and age-band pair occurs once; all stored values match. State calculations (12-59 month and 1-59 month populations and deaths by subtraction and addition, the 1-59 month rate, population shares) recomputed; the under-1 figures exceed the sum of the 1-5 and 6-11 month figures in every state, as they should. The two Overall rates (D20, P20) divide summed deaths by summed population over exactly their own group of states. 742 checks, no mismatch. Second step, the nets model (givewell-itn-2026): the 13 single-state values typed in Inputs row 147 (under-5 malaria deaths) equal row 16 here for the same state exactly, the three typed populations in row 139 match row 11 here for Borno and Kogi, and the 13 typed rates in row 131 equal row 20 here after rounding to two significant figures.",
+  "not_checked": "The pasted GBD 2023 figures against IHME's own tool (not held here). FCT's column in the model is headed 'FCT' and here 'FCT (Abuja)'; I matched it by hand for row 20 only.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Nigeria 2023!AE20",
+        "Nigeria 2023!AH20"
+      ],
+      "suspicion": "The notes on these cells recommend adjusted rates for Abia (0.43%) and Borno (0.33%), but the nets model types the unadjusted 0.51% and 0.28% in Inputs!Q131 and T131.",
+      "why_dismissed": "Already raised: five earlier coverage records (both for this workbook and for the model) noted it and measured the effect (Main CEA!Q239 19.49 to about 17.2, T239 18.04 to about 20.7). None could show which rate the model intends, and I have nothing new to add. It remains a question for a person rather than a demonstrable slip."
+    },
+    {
+      "cells": [
+        "Nigeria 2023!E20:AQ20"
+      ],
+      "suspicion": "The model's typed rates are rounded to two significant figures, which moves them by up to 1.0% (Bayelsa 0.0028 against 0.00277) from the values here.",
+      "why_dismissed": "Rounding of an entered value, which the task rules exclude. The differences run in both directions (-0.6% to +1.0%)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
