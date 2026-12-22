@@ -1,0 +1,31 @@
+{
+  "unit": "confidence-intervals-r0002-r0040",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "All 651 formulas; 21 locations, three columns each. A second pass by my model family; the first was by an earlier run. Row 5: each block's link reads Main CEA row 239 in the column of the same location. Best guesses (rows 27 to 40): the lookup formula is identical in every block apart from its own header cells; its ten row labels each occur once in the Simple CEA's label column; every stored value equals the Simple CEA cell for that location and row. The national DRC block is looked up by country name, which occurs three times in the Simple CEA's header; the lookup takes the first, which is the national column, as intended. Percentile values: best guess times one plus the typed percentage of the same column, 18 rows up, by formula text and by value. In all 630 checks, no problem.",
+  "not_checked": "The percentage ranges themselves (subjective intervals).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Confidence intervals!L22",
+        "Confidence intervals!N22"
+      ],
+      "suspicion": "The national DRC funging range is the only one of the 210 that is not symmetric: +100% at the 25th percentile and -50% at the 75th, where every other pair mirrors (the two DRC provinces use +80% and -80%).",
+      "why_dismissed": "The ranges are subjective judgements and an asymmetric one is allowed by the method described on the Sensitivity analysis tab. It might equally be a mistyped -1; no note explains it. Worth a glance by a person, with no effect on the cost-effectiveness estimate."
+    },
+    {
+      "cells": [
+        "Confidence intervals!L27:N40"
+      ],
+      "suspicion": "The national DRC block depends on the national column being the first of the three DRC columns in the Simple CEA; if the columns were reordered it would silently pick a province.",
+      "why_dismissed": "Today the first DRC column is the national one and all values are right. A fragile lookup, not a wrong one."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
