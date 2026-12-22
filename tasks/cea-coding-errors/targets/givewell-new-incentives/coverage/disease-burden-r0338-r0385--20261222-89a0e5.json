@@ -1,0 +1,30 @@
+{
+  "unit": "disease-burden-r0338-r0385",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "Rows 339-345 (unvaccinated 50-year-old's probability of dying of each vaccine's causes): read every referenced row's label: each formula takes the 50-to-75 probability for the right causes (tuberculosis; diphtheria, pertussis, tetanus; the two Hib rows; the two pneumococcal rows; rotavirus; measles), the 50-74 coverage row for the right vaccine (Penta coverage for both DTP and Hib) and the 50-74 efficacy row for the same vaccine. Rows 348-353 and 367-372 (shares): each divides by its own block's total and each set sums to 1 in all 40 columns. Rows 358-364: each multiplies the vaccine's universal-coverage efficacy (H195:H200) by the under-5 unvaccinated probability for the same vaccine (rows 203-208). Recomputed rows 339-372 independently for all 40 location columns: no mismatch. Rows 375-385: each reads the Inputs row with the identical label; the dose shares of each vaccine sum to 1. Compared the block's formula shapes with the under-5, 5-14 and 15-49 sibling blocks.",
+  "not_checked": "The efficacy-waning adjustments (-70% and BCG's) as judgements. Rows 386 onward.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Disease burden!I339:AV344"
+      ],
+      "suspicion": "Like the 15-49 rows, these start from the raw GBD probabilities and skip the adjustment for expected change in disease burden that the under-5 and 5-14 blocks apply.",
+      "why_dismissed": "Already filed as disease-burden-i294-skips-burden-adjustment, whose cells include this range; not filed again."
+    },
+    {
+      "cells": [
+        "Disease burden!AW375:AW385"
+      ],
+      "suspicion": "One column beyond the last location holds links to Inputs.",
+      "why_dismissed": "They read blank Inputs cells and show nothing; leftover fill."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
