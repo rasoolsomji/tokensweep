@@ -1,0 +1,42 @@
+{
+  "unit": "main-cea-r0124-r0174",
+  "snapshot": "2fc81754b07e",
+  "completed": true,
+  "checked": "All formula rows of the unit (124, 128-137, 139, 142-145, 150-153, 158-160, 163-166, 169-170, 173-174), columns F:AO. Relative-pattern scan: every row is uniform across the 33 locations except row 169 (filed). The links to Inputs (rows 128-137) and LeverageFunging (142, 143, 145, 159, 165) read rows with the same label. Row 124 adds the column-H and location values of the grantee-level adjustments (rows 111-122); row 139 does the same for the intervention-level adjustments (rows 128-138) and row 164 for the subset affecting lives saved (rows 135-138), matching the section headings. Rows 150-153 apply the three adjustments to total value (row 94) and divide by spending and the GiveDirectly benchmark; rows 160 and 166 combine the adjustments for outputs and outcomes; rows 173-174 apply them to lives saved (row 105). Recomputed rows 124, 139, 150, 153, 160, 164, 166, 170, 173 and 174 from their inputs in all 33 columns: no difference. Also ran the pattern scan over the Counterfactual mortality, External validity and LeverageFunging tabs: no other row has a few columns breaking a uniform pattern, apart from External validity!M78, which lacks the IFERROR wrapper its neighbours have.",
+  "not_checked": "The LeverageFunging calculations behind rows 142-145 and 159/165. The adjustment values in Inputs (two findings on Inputs rows 196 and 229 are already filed).",
+  "findings": [
+    "main-cea-an169-reads-total-recipients"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Main CEA!H159",
+        "Main CEA!H165",
+        "Main CEA!F159",
+        "Main CEA!F165"
+      ],
+      "suspicion": "Mechanical leads: the unit and all-locations cells read LeverageFunging row 138 (empty) while the location columns read row 140.",
+      "why_dismissed": "Label cells only; they show blank where a dash or unit was meant. No number involved."
+    },
+    {
+      "cells": [
+        "Main CEA!I136:AO136"
+      ],
+      "suspicion": "Mechanical lead: reads empty Inputs cells.",
+      "why_dismissed": "Inputs row 211 holds its value in column H only; blanks count as zero in row 139."
+    },
+    {
+      "cells": [
+        "External validity!M78"
+      ],
+      "suspicion": "Guinea is the one column in its row without the IFERROR wrapper.",
+      "why_dismissed": "It returns a number, so the wrapper would change nothing; outside this unit."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The mechanical lead for row 169 ('formula changes partway across: I:AM ... ; AN:AO ...') was exactly right and would have been enough on its own. Leads of that type where the minority is one or two columns at the edge of the grid seem worth ranking first.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
