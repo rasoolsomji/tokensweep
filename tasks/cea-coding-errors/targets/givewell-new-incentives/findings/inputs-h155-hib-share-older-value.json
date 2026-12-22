@@ -1,0 +1,75 @@
+{
+  "id": "inputs-h155-hib-share-older-value",
+  "snapshot": "b7f657880c4d",
+  "unit": "inputs-r0108-r0156",
+  "category": "stale-value",
+  "cells": [
+    "Inputs!H155"
+  ],
+  "claim": "Inputs!H155, the share of lower respiratory infection deaths caused by Hib, still holds the April 2024 model's value (0.0281715). The etiology workbook the cell cites gives 0.0285350 (Main!B62), and the pneumococcal share in the next row, H156, was updated to that same workbook's figure.",
+  "evidence": [
+    {
+      "cell": "Inputs!E155",
+      "value": "Proportion of lower respiratory infection deaths caused by pathogens addressed by the Penta vaccine (H. influenzae type B)"
+    },
+    {
+      "cell": "Inputs!H155",
+      "value": 0.0281715
+    },
+    {
+      "cell": "Inputs!AY155",
+      "value": "GW's analysis of disease etiology for lower respiratory infections and meningitis"
+    },
+    {
+      "cell": "Inputs!H156",
+      "value": 0.39512600167
+    },
+    {
+      "source": "1bHCRvkrJ3",
+      "cell": "Main!A62",
+      "value": "All LRTI vs. pneumonia due to HiB"
+    },
+    {
+      "source": "1bHCRvkrJ3",
+      "cell": "Main!B62",
+      "formula": "=(B50+B52)/B57"
+    },
+    {
+      "source": "1bHCRvkrJ3",
+      "cell": "Main!B62",
+      "value": 0.02853499369
+    },
+    {
+      "source": "1bHCRvkrJ3",
+      "cell": "Main!F38",
+      "value": 0.3951260017
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Inputs!H144",
+      "value": 0.0281715
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Inputs!H145",
+      "value": 0.5041559
+    }
+  ],
+  "expected": "0.02853499369, the cited workbook's Main!B62, or a note on the cell saying the earlier figure is kept on purpose.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!H155",
+      "value": 0.02853499369
+    }
+  ],
+  "explanation": "Rows 155 and 156 of Inputs hold two shares of lower respiratory infection deaths, one for Hib and one for pneumococcus, and both cite the same GiveWell etiology workbook (sources/1bHCRvkrJ3, dated October 2024). The pneumococcal share in H156 equals that workbook's result (Main!F38) to all the digits typed, and it changed from the April 2024 version of this model (sources/11WUg59i_k, Inputs!H145 = 0.5041559), so it was refreshed from the workbook. The Hib share in H155 was not: it is still 0.0281715, the figure in the April 2024 model (Inputs!H144 there), while the workbook's Hib result, Main!B62, is 0.02853499369, about 1.3% higher. whence.py finds 0.0281715 only in earlier versions of the model, nowhere in the cited workbook. The workbook's Hib figure is built from a GBD 2021 respiratory death rate (465.04 per 100,000), so the typed value appears to predate that revision. The two alignment factors further down (H168, H170) match the workbook to the five decimals typed; they too are unchanged from the April 2024 model, so those parts of the workbook evidently did not move. I came across this while comparing the model's typed inputs with their cited workbooks on a later pass; my first audit of this unit left the Hib and pneumococcal shares unchecked, and I then noted the mismatch as a handoff without filing it. On re-reading the task's rules it qualifies: the typed value differs from its cited source by well over 0.1% and no note explains it.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py --set 'Inputs!H155=0.02853499369' --watch 'Main CEA!I242:AV242': every location rises, by +0.007% (AA242, 1.081805798 -> 1.081883307) to +0.058% (L242, 9.002767152 -> 9.008019103); for example I242 20.03960646 -> 20.04783453 (+0.041%) and K242 18.1775049 -> 18.18554872 (+0.044%). Cost per death averted K264 3012.074875 -> 3010.689691 (-0.046%). Upstream, the Hib share of preventable deaths among the unvaccinated (Disease burden!K214) rises 0.97%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
