@@ -1,0 +1,41 @@
+{
+  "unit": "inputs-r0001-r0059",
+  "snapshot": "2fc81754b07e",
+  "completed": true,
+  "checked": "Rows 1-59: costs, counterfactual mortality inputs and the first external-validity inputs; 234 formulas plus the typed inputs, 33 location columns. Row 4: every column links to its own column of Main CEA row 153. Cost shares (rows 11-15): summed the five shares for every location (32 total 1, Burkina Faso 1.01: filed) and compared each Helen Keller location with the same-named column of the cited cost workbook's Summary: all equal the source after rounding to two decimals. Cost per supplement (row 18): each of the 29 Helen Keller columns equals its own location's 'Total adjusted cost per supplement' in that workbook (states without their own estimate take the Nigeria-national figure; Akwa Ibom and Ekiti are typed to two decimals); Angola is 1.5 times Uganda as the note describes, and Chad cites its own workbook. GBD lookups (rows 24-27 and 33): rebuilt all 165; countries are matched on the row-2 name and Nigerian states on the row-3 name, each filter matches exactly one row of the right block (numbers for rows 24-27, rates for row 33), ages and 'All causes' are as labelled, and the data hold one year, sex and measure, so the absence of those keys is harmless. Row 34: the 54/59 share (filed). Row 37 (mortality adjustment): each column equals the same location's adjustment factor in the all-cause mortality workbook rounded to two decimals, except Burkina Faso, whose different value is explained by notes on both sides. Rows 43-44 (deficiency prevalence and survey year): equal to the same country's column in the deficiency-survey workbook. Rows 47-59 (DHS and World Bank proxies): compared country by country with the 2024 v1 table in sources/: for Cameroon, Cote d'Ivoire, DRC, Madagascar, Nigeria and Uganda the DHS figures, their years and the 'closest to survey' poverty figures agree (Burkina Faso is under not_checked).",
+  "not_checked": "The most-recent World Bank poverty figures for Burkina Faso, Cameroon, Cote d'Ivoire, DRC and Uganda (row 57) and Burkina Faso's rows 47-49 and 56: the model cites the v2 table, which is not in sources/, and these differ from v1 in the way an update to later survey years would (the years in rows 49, 58 and 59 changed with them). Nigeria's 13.5% deficiency prevalence (cited to an October 2024 update not in sources/). The 0.53 share of post-neonatal deaths at 1-5 months and the Madagascar subnational adjustment against their workbooks (audited as their own targets). The finding already filed on the Nutrition International in-kind share (inputs-al15-in-kind-share-not-updated) was written by my own model from another unit; I did not re-derive it here beyond noticing the same 0.7/0.3 split.",
+  "findings": [
+    "inputs-i11-burkina-faso-shares-total-101",
+    "inputs-i34-share-uses-59-months"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Inputs!R18",
+        "Inputs!X18"
+      ],
+      "suspicion": "Akwa Ibom and Ekiti costs per supplement are typed as 0.73 and 0.91 where the source has 0.7294 and 0.9086.",
+      "why_dismissed": "Rounding of an entered value (0.09% and 0.15%); these are single values, not shares of a total."
+    },
+    {
+      "cells": [
+        "Inputs!I37"
+      ],
+      "suspicion": "Burkina Faso's mortality adjustment (-0.38) does not match the all-cause mortality workbook (-0.23).",
+      "why_dismissed": "The note on the cell and the note on the workbook cell both say the model uses an unpublished Burkina Faso analysis (9.4/15.2 - 1)."
+    },
+    {
+      "cells": [
+        "Inputs!J11:AK12"
+      ],
+      "suspicion": "Other locations are also rounded to two decimals.",
+      "why_dismissed": "Their shares still total 1, so the new rule does not apply; the rounding only moves up to half a point between Helen Keller and Nutrition International."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "I took this unit directly (pick.py --unit) because the person I am working for pointed to it after the rule on rounded shares changed; the picker would have offered it eventually. The earlier coverage record for leveragefunging-r0001-r0057 dismissed the Burkina Faso shares under the old rule; this finding supersedes that. A zsh trap for anyone scripting the tools in a loop: \"Inputs!I$R:AO$R\" applies zsh's :A modifier to $R, so use ${R}.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

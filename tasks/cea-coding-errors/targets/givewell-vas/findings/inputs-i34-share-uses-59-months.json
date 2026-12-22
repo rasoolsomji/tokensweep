@@ -1,0 +1,53 @@
+{
+  "id": "inputs-i34-share-uses-59-months",
+  "snapshot": "2fc81754b07e",
+  "unit": "inputs-r0001-r0059",
+  "category": "logic-slip",
+  "cells": [
+    "Inputs!I34:AO34"
+  ],
+  "claim": "The proportion of under-5s who are 6-59 months old is entered as 54/59 in all 33 location columns; with the stated assumption of equal numbers in each monthly age bracket from 0 to 59 months there are 60 brackets, 54 of them aged 6-59 months, so the proportion is 54/60 = 0.900, not 0.915. The 6-59-month population is overstated by 1.7% and the mortality rate, and with it cost-effectiveness, understated by 1.1% to 1.9%.",
+  "evidence": [
+    {
+      "cell": "Inputs!I34",
+      "formula": "=54/59"
+    },
+    {
+      "cell": "Inputs!I34",
+      "value": 0.9152542373
+    },
+    {
+      "cell": "Inputs!AO34",
+      "formula": "=54/59"
+    },
+    {
+      "cell": "Counterfactual mortality!I22",
+      "formula": "=Inputs!I34"
+    },
+    {
+      "cell": "Counterfactual mortality!I23",
+      "formula": "=I21*I22"
+    },
+    {
+      "cell": "Counterfactual mortality!I24",
+      "formula": "=I16/I23"
+    }
+  ],
+  "expected": "=54/60 in I34:AO34.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!I34:AO34",
+      "formula": "=54/60"
+    }
+  ],
+  "explanation": "The note on the row gives the assumption behind the number: 'the population size is equal across monthly age brackets from 0 to 59 months'. Children under 5 are aged 0 to 59 completed months, which is 60 one-month brackets (0, 1, ..., 59); those aged 6 to 59 months occupy 54 of them. The numerator is right and the denominator is one short: 59 is the number of brackets from 1 to 59, or the last bracket's label, not the count of brackets. The Counterfactual mortality tab multiplies the implied under-5 population (deaths over the GBD under-5 death rate) by this share to get the 6-59-month population, and divides 6-59-month deaths by it, so the mortality rate among the children who receive vitamin A is 1.7% too low in every location. Elsewhere the same model counts months correctly (the post-neonatal period is treated as 11 months, months 1 to 11). The identical 54/59 appears in GiveWell's 2022 external-validity workbook, where I filed it separately (target givewell-support-vas-external-validity, child-mortality-rates-c14-share-uses-59-months); it has evidently been carried forward. Medium rather than high confidence only because the authors might regard 54/59 as a deliberate approximation, though I can find no reading of the label or note under which it is the right count.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Inputs!I34:AO34==54/60': Inputs!I34 0.9153 -> 0.9, Counterfactual mortality!I23 (6-59-month population) -1.67%, I24 (mortality rate) +1.69%; cost-effectiveness Main CEA!I153:AO153 rises in every column, by +1.09% (Angola) to +1.95%, for example Burkina Faso 6.8516 -> 6.9466 (+1.39%), Adamawa +1.74%, Chad +1.39%; cost per life saved (row 174) falls by 1.08% to 1.92%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
