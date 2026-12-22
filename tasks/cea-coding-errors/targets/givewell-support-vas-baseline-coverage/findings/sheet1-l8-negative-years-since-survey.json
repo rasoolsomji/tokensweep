@@ -1,0 +1,77 @@
+{
+  "id": "sheet1-l8-negative-years-since-survey",
+  "snapshot": "745cf254c340",
+  "unit": "sheet1-r0002-r0016",
+  "category": "logic-slip",
+  "cells": [
+    "Sheet1!L8",
+    "Sheet1!L10",
+    "Sheet1!L15",
+    "Sheet1!L16",
+    "Sheet1!D11"
+  ],
+  "claim": "Kenya's survey (2022) is later than the year of analysis (2021), so 'years since most recent survey' comes out as -1; the formulas downstream are not built for a negative value and give Kenya a survey weight of 1.1 (above the 1.0 of a same-year survey) and a regression toward the mean of -4.4%, below the stated 5% minimum, which moves Kenya's estimate away from the mean (64.3%, above its own survey's 63.6%).",
+  "evidence": [
+    {
+      "cell": "Sheet1!L5",
+      "value": 2022
+    },
+    {
+      "cell": "Sheet1!D7",
+      "value": 2021
+    },
+    {
+      "cell": "Sheet1!L8",
+      "formula": "=$D7-L5"
+    },
+    {
+      "cell": "Sheet1!L8",
+      "value": -1
+    },
+    {
+      "cell": "Sheet1!L10",
+      "formula": "=(($D9+1)-L8)/($D9+1)"
+    },
+    {
+      "cell": "Sheet1!L10",
+      "value": 1.1
+    },
+    {
+      "cell": "Sheet1!D13",
+      "value": 0.05
+    },
+    {
+      "cell": "Sheet1!L15",
+      "formula": "=$D13+((L8/$D9)*($D14-$D13))"
+    },
+    {
+      "cell": "Sheet1!L15",
+      "value": -0.04444444444
+    },
+    {
+      "cell": "Sheet1!L16",
+      "value": 0.6425382716
+    },
+    {
+      "cell": "Sheet1!L6",
+      "value": 0.636
+    }
+  ],
+  "expected": "Years since the survey should not go below zero: =MAX(0,$D7-L5) in row 8 (or the absolute distance, ABS($D7-L5)). With MAX, Kenya gets weight 1.0, regression 5% and a best guess of 62.9%.",
+  "proposed_fix": [
+    {
+      "cell": "Sheet1!L8",
+      "formula": "=MAX(0,$D7-L5)"
+    }
+  ],
+  "explanation": "The sheet interpolates between a 'minimum mean regression' of 5% for a survey from the analysis year and a maximum of 90% for the oldest survey (9 years), and weights surveys from 1.0 down to 0.1 on the same scale. Both scales take 'years since most recent survey' as their input and assume it runs from 0 to the maximum. Kenya's survey is one year after the analysis year, so its input is -1, outside that range: the weight formula returns (10 - -1)/10 = 1.1 and the regression formula returns 5% - (1/9) x 85% = -4.4%. A negative regression pushes the estimate away from the overall mean, so Kenya's 'best guess' (64.3%) lies above its own survey figure (63.6%) although the overall mean is 48.9%. That contradicts the row labels ('minimum' 5%, 'regression toward the overall mean'). The same row formula is used for all 14 countries, so the natural repair is to floor the row at zero for every column (only Kenya is affected). Kenya's extra weight also raises the overall mean (D11) slightly, which feeds every other country's estimate.",
+  "impact": {
+    "size": "small",
+    "basis": "Step 1, this workbook: recalc.py --set 'Sheet1!E8:R8==MAX(0,$D7-E5)' gives L10 1.1 -> 1, L15 -0.0444 -> 0.05, D11 0.48889 -> 0.48724 (-0.34%), Kenya L16 0.64254 -> 0.62856 (-2.2%), and the 13 other countries' outputs fall by 0.02% to 0.31% (Niger O16 0.4996 -> 0.49811). With ABS instead, L16 -> 0.61427 (-4.4%) and D11 -> 0.48555. Step 2, the model (targets/givewell-vas, Inputs row 169): Kenya is not one of the model's locations, so only the small shifts for the other countries reach it; setting the 33 Inputs!I169:AO169 cells to the MAX-variant values moves Main CEA row 153 by -0.0005% (Burkina Faso) to -0.017% (Niger)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
