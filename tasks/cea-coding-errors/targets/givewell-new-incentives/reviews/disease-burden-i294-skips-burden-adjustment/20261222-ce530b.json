@@ -1,0 +1,21 @@
+{
+  "finding": "disease-burden-i294-skips-burden-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found the discrepancy comparing Main CEA 67/80 with Disease burden 300/345. The ratios correspond to the future burden factors in 266 and 311. The younger comparator uses the scaled numerator in 249, while the older blocks undo vaccination using raw cause risks, despite using aged coverage and efficacy. Replacing just the numerators makes the totals agree with Main CEA. All six numerator risks in each block scale together, so the shares used downstream are invariant.",
+  "impact_check": "I recalculated all 12 rows across I:AV with adjusted cause numerators and the original coverage/efficacy pairs. For Yobe, AV300 goes 0.01048733229 to 0.007341132606 and AV345 goes 0.06764994415 to 0.02705997766. These match Main CEA AV67 and AV80. AV303 remains 0.6507725772, Main CEA AV242 stays 11.47196265 and AV264 stays 4825.639982.",
+  "evidence": [
+    {
+      "cell": "Disease burden!I294",
+      "formula": "=(I10/((I277*(1-$H286))+(1-I277)))"
+    },
+    {
+      "cell": "Disease burden!I267",
+      "formula": "=I10*(1+$H266)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
