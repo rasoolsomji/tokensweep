@@ -1,0 +1,40 @@
+{
+  "unit": "other-mortality-estimates-r0002-r0037",
+  "snapshot": "0894f5183b39",
+  "completed": true,
+  "checked": "All 22 formulas. E7 (DRC): AVERAGE.WEIGHTED(70,2,92,3) = 83.2 is the linear interpolation to 2021 between the 2018 MICS figure (70) and the 2023/24 DHS figure (92) that its note describes: the weights 2 and 3 are the distances to the other survey year, so they are the right way round. E13:E33 (21 Nigerian states): rebuilt each lookup by state name against column K of 'Estimated ACM in Nigeria' (headed 'Probability of death before age 5, 2021 MICS, after state-level adjustment'); every name matches exactly one row there and all 21 values agree after the x1000 conversion to deaths per 1,000, the unit of the typed country rows. How the tab is read: the Summary tab filters by name and by the Country/State column, converts back to a probability (/1000), and uses the 'Put weight on it?' column for the 40% weight; checked that both of the rows named 'Niger' (country, row 12; state, row 29) end up in the right Summary column.",
+  "not_checked": "The typed country figures (E4:E6, E8, E11, E12) against the DHS/MICS reports, which are not in the repository. The yes/no weighting decisions in column G (judgements explained in the notes).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Other mortality estimates!B12",
+        "Other mortality estimates!B29"
+      ],
+      "suspicion": "Two rows are named 'Niger' (the country and the Nigerian state); a lookup by name could return the wrong one.",
+      "why_dismissed": "The Summary lookups also filter on the Country/State column. The one place the collision bites (the Niger-state column of Summary row 5 would pick up the country's figure) has been overridden with a typed '-' in Summary!AA5, and the country column's row-6 value (the state's figure) is not used because row 7 prefers row 5 and the country's weight is 0. No wrong output."
+    },
+    {
+      "cells": [
+        "Other mortality estimates!E9:E10",
+        "Other mortality estimates!E34:E37"
+      ],
+      "suspicion": "Zeros are entered for countries with no data.",
+      "why_dismissed": "The Summary formula turns a zero into '-' and the weight for these rows is 'No'."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": [
+        "Summary All-cause Mortality Rat!AA5",
+        "Summary All-cause Mortality Rat!J6"
+      ],
+      "note": "For whoever audits the Summary tab: AA5 is a typed '-' where its neighbours have the lookup formula (a manual fix for the Niger country/state name collision; the formula there would return the country's 0.11821 for the state), and J6 shows the Niger state's MICS figure under the Niger country column. Both are harmless today (see my dismissed lead), but the typed override would hide a future state-level entry. I did not audit that tab."
+    }
+  ],
+  "feedback": "In the cells files, long Google-only formulas are stored as two string pieces joined by \"&\" inside the DUMMYFUNCTION wrapper, which can look like a stray '\"&\"' in the middle of a comparison; trace.py's recovered formula is the one to read.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
