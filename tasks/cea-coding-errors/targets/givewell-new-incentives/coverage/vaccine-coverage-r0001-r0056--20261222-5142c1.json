@@ -1,0 +1,30 @@
+{
+  "unit": "vaccine-coverage-r0001-r0056",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "Rows 1-56: survey coverage, the survey weight and effective year, and the 2021 MICS block; 1,544 formulas, 40 state columns. Cross-tab links (860 cells in 22 rows): each reads its own column under the same state header, from a row of Inputs (or Main CEA row 242 for the visibility copy) whose label matches. Survey weight (rows 10-12): LGAs surveyed over LGAs in the state, raised by the 50% confidence adjustment in column H and capped at 1, zero where no LGA was surveyed. Effective year (row 15): the mean of the survey's start and end years weighted against 2021 for the MICS share; for the 24 unsurveyed states it is 2021. Self-report adjustments: H25 is the model's input (0.00059, which is the coverage-survey workbook's 'Implied adjustment due to reporting bias' rounded), rows 26-30 apply it to the five survey figures (leaving '-' where a state has no survey), H47 scales it by the 2021 MICS share of self-reported responses, and rows 48-56 apply that to the nine MICS figures row for row. Recomputed all 681 calculated cells: no mismatch.",
+  "not_checked": "The Inputs values (other units).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Vaccine coverage!AW14"
+      ],
+      "suspicion": "A formula (=Inputs!AW44) sits one column to the right of the last state.",
+      "why_dismissed": "It reads an empty cell and is read by nothing; a leftover from filling the row across."
+    },
+    {
+      "cells": [
+        "Vaccine coverage!H25"
+      ],
+      "suspicion": "The self-report adjustment is positive (raising reported coverage), which is unusual for a bias correction.",
+      "why_dismissed": "It copies its cited workbook, where detected BCG scars slightly exceed the 90% expected among reported vaccinations; the note on the input says the same."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
