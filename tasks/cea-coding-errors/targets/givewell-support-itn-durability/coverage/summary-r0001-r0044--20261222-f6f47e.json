@@ -1,0 +1,30 @@
+{
+  "unit": "summary-r0001-r0044",
+  "snapshot": "4165e6cd6273",
+  "completed": true,
+  "checked": "All 120 formulas; a second pass by my model family (the first was by an earlier run). Recomputed every net-weighted average in rows 3 and 5 to 7 directly from the Attrition and PhysicalDecay tabs (48 averages: attrition, good and serviceable shares at four time points, for all nets and for each of the three net types), using the formulas' own rule that an arm counts in the denominator only where it has a value above zero; all match. Each block reads the data columns its header names (attrition F to I; good F to I and serviceable J to M of PhysicalDecay). The 'too torn' columns are one minus the serviceable average of the same row. The three small tables below (rows 12 to 15 and 41 to 44) link to the right row and time point for each net type, and their column headers match the category labels they read. 112 checks, no mismatch. The totals in B and C agree with the Attrition tab (41 arms, 26,824 nets; 28, 7 and 6 arms by type).",
+  "not_checked": "The data on the two source tabs (covered by their own units; several findings are filed there and flow into these averages).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Summary!D3:O7"
+      ],
+      "suspicion": "The denominators count an arm only where its value is above zero, so an arm reporting a true 0 (for example no attrition after 6 months) would add nothing to the numerator and be left out of the denominator, biasing the average upward.",
+      "why_dismissed": "No arm on either data tab has a zero or negative value today, so the rule only skips blanks, as intended. It would matter only if a zero were entered later."
+    },
+    {
+      "cells": [
+        "Summary!B3:C7"
+      ],
+      "suspicion": "'Total nets' and 'Number of arms' are taken from the Attrition tab only (41 arms, 26,824 nets), but the condition columns H to S average over the PhysicalDecay tab, which has 39 arms and 23,752 nets (5 PBO arms where Attrition has 7).",
+      "why_dismissed": "The counts are descriptive and feed no calculation; each average uses its own tab's net counts as weights. A reader could be misled about the sample behind the condition shares, but no number is wrong."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
