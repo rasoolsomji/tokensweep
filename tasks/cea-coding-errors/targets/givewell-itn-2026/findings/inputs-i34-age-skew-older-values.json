@@ -1,0 +1,119 @@
+{
+  "id": "inputs-i34-age-skew-older-values",
+  "snapshot": "fe11c7f2a7b7",
+  "unit": "inputs-r0002-r0060",
+  "category": "stale-value",
+  "cells": [
+    "Inputs!I34",
+    "Inputs!O34",
+    "Inputs!P34"
+  ],
+  "claim": "The age-skew adjustments typed for Chad, the Nigerian PMI states and Zambia (-9.9%, -14.5%, -20.4%) are the values of the December 2024 version of this model. The row cites the 2026 age-skew workbook, which has since been rebuilt on this model's current coverage figures and gives -13.25%, -13.38% and -19.13% for the same three locations.",
+  "evidence": [
+    {
+      "cell": "Inputs!E34",
+      "value": "Adjustment for ITNs from routine channels disproportionally covering very young children"
+    },
+    {
+      "cell": "Inputs!I34",
+      "value": -0.099322
+    },
+    {
+      "cell": "Inputs!O34",
+      "value": -0.144614
+    },
+    {
+      "cell": "Inputs!P34",
+      "value": -0.204316
+    },
+    {
+      "cell": "Inputs!AF34",
+      "value": "GW's analysis of age skew in routine ITN coverage [unpublished]"
+    },
+    {
+      "cell": "Main CEA!I62",
+      "formula": "=Inputs!I34"
+    },
+    {
+      "cell": "Inputs from CEA!H2",
+      "value": "Chad",
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Inputs from CEA!H32",
+      "formula": "=Chad!H92",
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Inputs from CEA!H32",
+      "value": -0.1325281644,
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Inputs from CEA!J2",
+      "value": "PMI states",
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Inputs from CEA!J32",
+      "value": -0.1337900999,
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Inputs from CEA!K2",
+      "value": "Zambia",
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Inputs from CEA!K32",
+      "value": -0.1913046359,
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Inputs from CEA!H27",
+      "value": 0.401053908056152,
+      "source": "1fou-tXq06"
+    },
+    {
+      "cell": "Main CEA!I61",
+      "value": 0.179325516
+    },
+    {
+      "cell": "Main CEA!I65",
+      "value": 0.5987328839
+    },
+    {
+      "cell": "Main CEA!I68",
+      "value": 0.428842427
+    },
+    {
+      "cell": "Main CEA!I71",
+      "value": 0.3138317595
+    }
+  ],
+  "expected": "Each of the three cells should hold the final adjustment that the cited workbook gives for its location (Inputs from CEA!H32, J32 and K32 of the workbook linked in AF34), or carry a note saying that an older value is being kept on purpose, as the Côte d'Ivoire cell (J34) does.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!I34",
+      "value": -0.1325281644
+    },
+    {
+      "cell": "Inputs!O34",
+      "value": -0.1337900999
+    },
+    {
+      "cell": "Inputs!P34",
+      "value": -0.1913046359
+    }
+  ],
+  "explanation": "I came across this while auditing the cited age-skew workbook (its own target, givewell-support-itn-age-skew-2026), not while auditing this unit. Three things together make me think these cells were left behind rather than kept on purpose. First, the three values are exactly those of the December 2024 model: the copy of that model held under targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT has -0.099322, -0.144614 and -0.204316 in its row 34 for Chad, the PMI states and Zambia. Second, the workbook this row cites has been rebuilt on the current model: every other typed figure on its 'Inputs from CEA' tab (rows 6 to 24, all five locations) is found to the digits typed among this model's cells, and the one input that this model does not display, the reduction from counterfactual coverage in its row 27, reproduces from this model to ten digits by the rule its note gives (three times Main CEA row 61, divided by the sum of rows 65, 68 and 71; for Chad 3 x 0.179325516 / (0.5987328839 + 0.428842427 + 0.3138317595) = 0.4010539081). So the workbook's results are results for this version of the model, and they differ from the typed values. Third, the DRC cell in the same row (K34) was refreshed from this workbook, although without its last step, which is filed separately as inputs-k34-missing-final-adjustment; both reviews of that finding note that these three cells also differ from the workbook. The innocent explanation is that the authors chose to keep the older values: the note on J34 says the analysis is laborious to redo each time the model changes. That note explains the round number used for Côte d'Ivoire, but for these three locations the work has already been redone in the cited workbook, and no note on I34, O34 or P34 says an older value is intended. Earlier audits of this row, including one of my own model family, recorded the difference as a lead and left it unfiled; what is new here is the check that the workbook's inputs match the current model exactly. The state-level columns Q to AC have their own typed values and no column in the workbook, so they are not part of this finding.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py targets/givewell-itn-2026 --set 'Inputs!I34=-0.1325281644' --set 'Inputs!O34=-0.1337900999' --set 'Inputs!P34=-0.1913046359' --watch 'Main CEA!I239' 'Main CEA!O239' 'Main CEA!P239' 'Main CEA!I260' 'Main CEA!O260' 'Main CEA!P260': cost-effectiveness for Chad (I239) goes from 14.52683054 to 14.03210405 (-3.41%), for the PMI states (O239) from 15.23918852 to 15.42091077 (+1.19%) and for Zambia (P239) from 8.24394875 to 8.360709715 (+1.42%); cost per life saved (row 260) moves by +3.53%, -1.18% and -1.40%. Other columns are unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
