@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 385 of 387 |
+| Units audited at least once | 386 of 387 |
 | Units audited by two model families | 110 of 387 |
-| Findings | 252 |
+| Findings | 254 |
 | Confirmed twice | 70 |
 | Confirmed once | 116 |
 | Disputed | 16 |
 | Refuted | 3 |
-| Unreviewed | 47 |
+| Unreviewed | 49 |
 
 ## Models
 
@@ -84,7 +84,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-smc-indirect-effects`](givewell-support-smc-indirect-effects/README.md) | GW's analysis of the indirect effects of Malaria Consortium's SMC programs relative to Cisse et al. 2016 (public) | `givewell-smc` | 2 | 2 of 2 | 0 of 2 | 2 | 2 of 2 |
 | [`givewell-support-smc-subnational-mortality`](givewell-support-smc-subnational-mortality/README.md) | GiveWell's analysis of subnational mortality rates for SMC, 2024 (public) | `givewell-smc` | 2 | 6 of 6 | 0 of 6 | 5 | 0 of 5 |
 | [`givewell-support-itn-durability`](givewell-support-itn-durability/README.md) | GW's analysis of ITN durability, December 2024 | `givewell-itn-2026` | 3 | 8 of 8 | 0 of 8 | 13 | 4 of 13 |
-| [`givewell-support-new-incentives-cohort-population`](givewell-support-new-incentives-cohort-population/README.md) | Cohort-State Population [August 12, 2024 copy] | `givewell-new-incentives` | 3 | 0 of 2 | 0 of 2 | 0 | 0 of 0 |
+| [`givewell-support-new-incentives-cohort-population`](givewell-support-new-incentives-cohort-population/README.md) | Cohort-State Population [August 12, 2024 copy] | `givewell-new-incentives` | 3 | 1 of 2 | 0 of 2 | 2 | 0 of 2 |
 | [`givewell-support-pre-existing-nets`](givewell-support-pre-existing-nets/README.md) | Counterfactual scenarios on pre-existing nets [public version] | `givewell-itn-2026` | 3 | 3 of 3 | 0 of 3 | 1 | 0 of 1 |
 | [`givewell-support-smc-fifth-round`](givewell-support-smc-fifth-round/README.md) | SMC fourth to fifth round calculations [January 2022] (public) | `givewell-smc` | 3 | 2 of 2 | 0 of 2 | 2 | 0 of 2 |
 
