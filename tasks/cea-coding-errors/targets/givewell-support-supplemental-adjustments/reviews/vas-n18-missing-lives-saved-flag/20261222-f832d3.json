@@ -1,0 +1,25 @@
+{
+  "finding": "vas-n18-missing-lives-saved-flag",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the same model as the author, from a different run: I audited this unit as a second pass and noted the blank flag in N18 before looking at what had been filed. Re-derived from the snapshot: column N is filled for every other adjustment with a number in column M ('-' for rows 10-14 and 17, 'Yes' for rows 15 and 19), and N18 alone is empty although M18 holds -0.1. One thing to add to the finding: the vitamin A model is now a target in this repository and it does use this tab. Its Main CEA places this adjustment (row 136, read from Inputs!H211 = -0.1) in the block 'adjustments affecting lives saved' together with the vaccine-interaction and marginal-funding adjustments, which are the two rows flagged 'Yes' here, and sums the three into the lives-saved adjustment (Main CEA!I164). So the model treats row 18 as affecting cost per life saved, which is what the missing flag should say, and the model was not misled by the gap. The impact stays 'none'.",
+  "impact_check": "No recalculation applies: column N is text that no formula reads. Checked that the three outputs of this tab that the model types as lives-saved adjustments (0.015, -0.1 and 0) equal VAS!M15, M18 and M19.",
+  "evidence": [
+    {
+      "cell": "VAS!N15",
+      "value": "Yes"
+    },
+    {
+      "cell": "VAS!M18",
+      "value": -0.1
+    },
+    {
+      "cell": "VAS!N14",
+      "value": "-"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
