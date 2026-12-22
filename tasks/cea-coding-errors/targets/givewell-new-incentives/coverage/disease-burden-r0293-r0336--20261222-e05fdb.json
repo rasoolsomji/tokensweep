@@ -1,0 +1,30 @@
+{
+  "unit": "disease-burden-r0293-r0336",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "Rows 293-336: the unvaccinated probabilities and cause shares for ages 15-49, and the burden, coverage and efficacy rows for ages 50-74; 1,178 formulas, 40 state columns, one pattern per row. Read the label of every row referenced: each vaccine row draws on its own causes (BCG tuberculosis; DTP diphtheria, pertussis and tetanus; Hib and PCV their pathogen's lower respiratory infections and meningitis; rotavirus; measles) in the right age band, and pairs them with that vaccine's coverage row and efficacy row (DTP and Hib share the Penta coverage row). The six shares in rows 303-308 divide by the total in row 300 and sum to 1. The 50-74 rows repeat the 15-49 construction with the 50-74 inputs: burden times one plus the change adjustment, under-5 coverage times one plus the coverage adjustment, efficacy times one plus the BCG or non-BCG decay adjustment. The four Inputs links read rows with identical labels. Recomputed all 1,006 calculated cells: no mismatch.",
+  "not_checked": "The inputs and the under-5 coverage and efficacy rows these build on (other units).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Disease burden!I294:AV299"
+      ],
+      "suspicion": "The unvaccinated rows start from the raw GBD probabilities rather than the burden-adjusted ones in rows 267-272.",
+      "why_dismissed": "Already filed by my own model as disease-burden-i294-skips-burden-adjustment; seeing it again in this pass is not an independent confirmation."
+    },
+    {
+      "cells": [
+        "Disease burden!I296:AV296"
+      ],
+      "suspicion": "The Hib row uses the Penta (DTP-based) coverage row for adults although Hib has its own, lower coverage row for under-5s.",
+      "why_dismissed": "The adult coverage rows are labelled by vaccine product (Penta), and the row then takes an 80% reduction; a modelling simplification rather than a wrong reference."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
