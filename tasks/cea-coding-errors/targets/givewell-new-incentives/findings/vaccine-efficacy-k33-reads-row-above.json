@@ -1,0 +1,54 @@
+{
+  "id": "vaccine-efficacy-k33-reads-row-above",
+  "snapshot": "b7f657880c4d",
+  "unit": "vaccine-efficacy-r0001-r0063",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Vaccine efficacy!K33",
+    "Vaccine efficacy!L33"
+  ],
+  "claim": "In row 33 ('Proportion of the adjustment for geography-specific measles vaccine efficacy that applies to other vaccines') the Jigawa and 'Kaduna - cohort 17' cells read Inputs row 32, the weight on the Uzicanin and Zimmerman efficacy rate, where the other 39 cells read Inputs row 33. Both rows hold '-' in these columns, so nothing shows.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!K33",
+      "formula": "=Inputs!K32"
+    },
+    {
+      "cell": "Vaccine efficacy!L33",
+      "formula": "=Inputs!L32"
+    },
+    {
+      "cell": "Vaccine efficacy!J33",
+      "formula": "=Inputs!J33"
+    },
+    {
+      "cell": "Vaccine efficacy!M33",
+      "formula": "=Inputs!M33"
+    },
+    {
+      "cell": "Inputs!E32",
+      "value": "Weight assigned to the vaccine efficacy rate from Uzicanin and Zimmerman 2011"
+    }
+  ],
+  "expected": "=Inputs!K33 and =Inputs!L33.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine efficacy!K33",
+      "formula": "=Inputs!K33"
+    },
+    {
+      "cell": "Vaccine efficacy!L33",
+      "formula": "=Inputs!L33"
+    }
+  ],
+  "explanation": "Row 33 is a straight link to the Inputs row with the same label, one cell per column. Comparing the 41 formulas, two are shifted up by one row: K33 and L33 read row 32 of Inputs, which is the last of the four measles-efficacy weights and belongs to row 28 of this tab. The parameter is a single value held in column H (0.75) and the state columns of both Inputs rows are placeholders ('-'), so the cells display the same thing either way, and the calculation (H34 = H32*H33) uses only column H.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today, and none that feeds a result can: only H33 is read (by H34). The two cells themselves would show the wrong quantity if the state columns of Inputs row 32 were ever filled in: recalc.py with Inputs!K32 set to 0.35 makes Vaccine efficacy!K33 show 0.35 under a label about a different parameter, while H34 and Main CEA!K242 (18.1775049) are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
