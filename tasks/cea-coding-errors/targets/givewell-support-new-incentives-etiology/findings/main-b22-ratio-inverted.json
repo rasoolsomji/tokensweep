@@ -1,0 +1,57 @@
+{
+  "id": "main-b22-ratio-inverted",
+  "snapshot": "72c830836263",
+  "unit": "main-r0002-r0063",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Main!B22"
+  ],
+  "claim": "The pneumococcal meningitis alignment factor divides the IHME rate by the View-Hub rate (1.00085), the reverse of the explainer above it and of the matching Hib factor in B63, which divides View-Hub by IHME. The model uses both as multipliers on GBD-based shares, so the pneumococcal factor should be 19.66/19.6768 = 0.99915.",
+  "evidence": [
+    {
+      "cell": "Main!B22",
+      "formula": "=B20/B15"
+    },
+    {
+      "cell": "Main!B22",
+      "value": 1.000854527
+    },
+    {
+      "cell": "Main!B63",
+      "formula": "=B51/B60"
+    },
+    {
+      "cell": "Main!B63",
+      "value": 0.1126088691
+    },
+    {
+      "cell": "Main!B15",
+      "value": 19.66
+    },
+    {
+      "cell": "Main!B20",
+      "value": 19.6768
+    },
+    {
+      "cell": "Main!A11",
+      "value": "To calculate the % of pneumococcal meningitis deaths due to SP, we divided pneumococcal meningitis death rate from View-Hub by the pneumococcal meningitis death rate from IHME"
+    }
+  ],
+  "expected": "=B15/B20, which is 0.999146 (View-Hub over IHME, as in B63 and as the explainer in row 11 describes).",
+  "proposed_fix": [
+    {
+      "cell": "Main!B22",
+      "formula": "=B15/B20"
+    }
+  ],
+  "explanation": "The tab builds two factors of the same kind, one per pathogen, to scale the GBD share of meningitis deaths so that it agrees with View-Hub's burden estimate. Rows 15 and 51 hold the View-Hub rates; rows 20 and 60 hold the IHME rates after removing neonatal deaths. For Hib, B63 is View-Hub divided by IHME (2.71/24.07 = 0.113): View-Hub's burden is about a ninth of IHME's, and the model multiplies its GBD share by 0.113 (New Incentives model, Inputs!H168, 'Adjustment for alignment with Hib meningitis burden estimates from View-Hub'). For pneumococcus, B22 is IHME divided by View-Hub. The model treats it exactly like the Hib factor (Inputs!H170 = 1.00085 multiplies the GBD share in Disease burden!H128), so the direction matters: View-Hub's rate is slightly lower than IHME's, and the factor raises the share slightly where it should lower it. The explainer in row 11 states the intended direction ('divided ... rate from View-Hub by the ... rate from IHME'). Because the two rates happen to be almost equal, the inversion changes little; had they differed as the Hib rates do, the factor would be off by the square of their ratio.",
+  "impact": {
+    "size": "small",
+    "basis": "Step 1, this workbook: recalc.py --set 'Main!B22==B15/B20' changes the output cell B22 from 1.000854527 to 0.9991462026 (-0.17%). Step 2, the model: the New Incentives model types this as Inputs!H170 = 1.00085; setting it to 0.9991462026 changes Disease burden!H128 by -0.17% and cost-effectiveness (Main CEA!I242:AV242) by -0.0008% to -0.012% depending on the location, with cost per death averted (row 264) rising by 0.007% to 0.013%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
