@@ -35,11 +35,22 @@ jobs:
         env:
           PR: ${{ github.event.pull_request.number || inputs.pr }}
           BASE: ${{ github.event.repository.default_branch }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        # GitHub can start this run before pull/N/head exists or points at the new
+        # commit, so wait until it is the commit that the merge job will name.
         run: |
           git init -q gate
           cd gate
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --no-tags origin "refs/heads/${BASE}:refs/remotes/origin/base" "pull/${PR}/head:refs/remotes/pr/head"
+          for attempt in 1 2 3 4 5 6 7; do
+            if git fetch -q --no-tags origin "+refs/heads/${BASE}:refs/remotes/origin/base" "+pull/${PR}/head:refs/remotes/pr/head"; then
+              head="$(git rev-parse refs/remotes/pr/head)"
+              [ "${head}" = "${SHA:-${head}}" ] && break
+              echo "pull/${PR}/head is ${head}, waiting for ${SHA}"
+            fi
+            [ "${attempt}" -lt 7 ] || exit 1
+            sleep 10
+          done
           git checkout -q refs/remotes/origin/base
       - name: Check the pull request
         working-directory: gate
@@ -61,7 +72,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           SHA: ${{ github.event.pull_request.head.sha }}
-        run: gh pr merge "${PR}" --repo "${GITHUB_REPOSITORY}" --squash --match-head-commit "${SHA}"
+        # GitHub refuses a merge while another one is landing on the default branch.
+        run: |
+          for attempt in 1 2 3 4 5; do
+            gh pr merge "${PR}" --repo "${GITHUB_REPOSITORY}" --squash --match-head-commit "${SHA}" && exit 0
+            sleep "$((attempt * 5))"
+          done
+          exit 1
 
   default-branch:
     needs: [pull-request, merge]
