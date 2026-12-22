@@ -1,0 +1,26 @@
+{
+  "unit": "confidence-intervals-r0001-r0040",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "All 496 formulas; 16 states, three columns each. Row 5 (final cost-effectiveness): each link reads the Main CEA column whose header names the same state. Best guesses (rows 27-40): the INDEX/MATCH lookups in rows 28-30, 33-35 and 40 are the same formula in every block, their row labels exist exactly once in the Simple CEA's label column, and each stored value equals the Simple CEA cell for that state and row; rows 27 and 39 read the Simple CEA's overall column H in every block (the per-state cells there are '-', so that is by design); row 38 is a hand-typed link per state and two of the sixteen read another state's column (filed). Percentile values: all 320 are best guess times one plus the typed percentage in rows 9-22 of the same column, by formula text and by value. The typed percentages have the expected signs (reversed for the two negative adjustments) and are symmetric; only the counterfactual-vaccination row varies by state. Followed the values downstream: the Simple CEA's percentile blocks and the Sensitivity analysis tab link to these cells; the script-written scenario results in Simple CEA rows 122-153 are out of date with the model (filed, although outside this unit, because they are this tab's results).",
+  "not_checked": "The percentage ranges themselves (GiveWell's subjective intervals). The Simple CEA's own formulas beyond what was needed to recompute the scenario results (unit simple-cea-r0110-r0153 has no audit yet).",
+  "findings": [
+    "confidence-intervals-at38-reads-ondo-column",
+    "simple-cea-i122-scenario-results-stale"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Confidence intervals!P27"
+      ],
+      "suspicion": "One block reads 'Simple CEA'!H10 with a relative reference where the other fifteen use $H$10.",
+      "why_dismissed": "Same cell; nothing is filled from it."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The impact scale has no clean value for a number that is wrong today but does not feed the headline outputs (here, sensitivity-analysis values): 'none' and 'latent' are defined as no number changing today, and the sizes refer to headline outputs. I used 'small' and said so in the basis; an earlier finding of mine of the same kind (simple-cea-an43-reads-deleted-tab in givewell-vas) used 'none', which under the current wording is too low. I re-read TASK.md after the change to the rounding rule (shares that should total 100%) before finishing this unit.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
