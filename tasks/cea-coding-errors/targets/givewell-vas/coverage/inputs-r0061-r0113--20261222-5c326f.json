@@ -1,0 +1,34 @@
+{
+  "unit": "inputs-r0061-r0113",
+  "snapshot": "2fc81754b07e",
+  "completed": true,
+  "checked": "Rows 61-113: the remaining external-validity inputs, the vitamin A deficiency estimates and their weights, and the measles death counts; 306 formulas, 33 location columns. Weights that must total 1: the three change-over-time proxies (1/3 each), the four state-variation proxies (1/4 each) and the survey-versus-GBD weights in rows 97-98 (every column with values totals exactly 1). GBD lookups (rows 87-88, 90-91 and 110-113): rebuilt all 180; ages, cause and the block read (2019 or 2021 prevalence, national or state deaths) are as labelled and the stored values are the first matching data row. Derived prevalence (rows 89, 92, 93): 6/54 of the post-neonatal rate plus 48/54 of the 1-4-year rate, and the average of the three GBD vintages; recomputed with no mismatch. Typed values: GBD 2017 prevalence (row 86) equals the 2022 external-validity workbook for the ten locations it covers; the trial-population prevalence (H101) equals the 'Overall' cell of its cited workbook; Nigeria's national poverty rate and the state stunting, wasting, anaemia and poverty figures are identical to the previous model version for the nine states it had (Kaduna's poverty rate is now given to four decimals); from memory, the 2019 poverty rates for several of the added states (Adamawa 75.4%, Ebonyi 79.8%, Delta 6.0%, Anambra 14.8%, Akwa Ibom 26.8%, Benue 32.9%) match the NBS report. Traced which rows are read: rows 84-85 are read by nothing (filed).",
+  "not_checked": "DHS 2018 stunting, wasting and anaemia for the twelve states not in the previous model version (the report is not in the repository). The Pedro et al. figures typed into H104:H106 and the 0.5 guess in H107. Chad's and Madagascar's GBD 2017 values, which the note says were derived the same way outside the cited sheet.",
+  "findings": [
+    "inputs-i84-survey-rows-read-by-nothing"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Inputs!P87:P88",
+        "Inputs!AN87:AN88"
+      ],
+      "suspicion": "The GBD 2019 prevalence lookups match more than one row: the data block lists 'Niger' both for the country and for the Nigerian state, repeats Niger's 1-4-year row, and repeats both Togo rows.",
+      "why_dismissed": "The formula uses the first match, which is the country row in each case (the duplicates are identical), so today's values are right. For a person: this works only because the country rows come before the state rows in the pasted block; if the lookup returned the state's rows, Niger's deficiency rate would fall from 0.65 to 0.08 and its cost-effectiveness by 34% (recalc.py with P87 and P88 set to the state values). Not filed because no input the authors would revise triggers it."
+    },
+    {
+      "cells": [
+        "Inputs!I84",
+        "Inputs!O84"
+      ],
+      "suspicion": "Rounded copies of the survey prevalence (0.5, 0.93) against 0.502 and 0.927 in row 43.",
+      "why_dismissed": "Rounding; covered by the finding on the unused rows."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A lookup that filters on a location name shared by a country and a Nigerian state (Niger) recurs across these workbooks. A tool check that lists FILTER or MATCH keys matching more than one data row would surface all of them at once.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
