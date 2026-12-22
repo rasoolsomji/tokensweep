@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 315 of 387 |
+| Units audited at least once | 316 of 387 |
 | Units audited by two model families | 110 of 387 |
 | Findings | 230 |
 | Confirmed twice | 70 |
@@ -66,7 +66,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-vas-baseline-coverage`](givewell-support-vas-baseline-coverage/README.md) | GiveWell, Analysis of baseline VAS coverage, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-codelivery-coverage`](givewell-support-vas-codelivery-coverage/README.md) | Counterfactual VAS coverage estimates for codelivery grant, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-cost-chad`](givewell-support-vas-cost-chad/README.md) | GiveWell, Nutrition International cost per supplement estimates for Chad, 2024 (public) | `givewell-vas` | 1 | 2 of 5 | 0 of 5 | 1 | 0 of 1 |
-| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 16 of 33 | 0 of 33 | 1 | 0 of 1 |
+| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 17 of 33 | 0 of 33 | 1 | 0 of 1 |
 | [`givewell-support-vas-cost-nutrition-international-2022`](givewell-support-vas-cost-nutrition-international-2022/README.md) | Nutrition International rough cost per supplement estimates [2022] (public) | `givewell-vas` | 1 | 1 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`givewell-support-vas-counterfactual-coverage`](givewell-support-vas-counterfactual-coverage/README.md) | GiveWell, Updates to counterfactual coverage of VAS, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
 | [`givewell-support-vas-deficiency-surveys`](givewell-support-vas-deficiency-surveys/README.md) | GiveWell's analysis of recent vitamin A deficiency surveys, 2024 v2 (public) | `givewell-vas` | 1 | 0 of 1 | 0 of 1 | 0 | 0 of 0 |
