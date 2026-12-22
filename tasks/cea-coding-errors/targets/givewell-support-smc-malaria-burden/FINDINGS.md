@@ -18,6 +18,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed twice | none | `Mozambique!A52` | [Mozambique!A52 contains the number 3 in the label column for the adjusted under-five mortality output I52.](#mozambique-a52-missing-rate-label) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed twice | none | `Source GBD estimates!A1` | [The note on Source GBD estimates!A1 says the country name was shortened to DRC, but the GBD tables and the formulas that search them use the full name Democratic Republic of the Congo.](#source-gbd-estimates-a1-drc-lookup-name) | 2 confirm, 0 refute, 0 unclear |
 | Confirmed twice | none | `Burkina Faso!A60:A61, Chad (currently funded areas)!A60:A61,` | [The row 60 and 61 labels on all nine country tabs give 2020 versus 2019 and 2021 versus 2020 even for the LBD columns, which compare 2018 versus 2017 and 2019 versus 2018.](#uganda-a60-lbd-comparison-years) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | unknown | `Mozambique!G30, Mozambique!L30` | [The COMSA malaria fractions are typed as 22% for Mozambique (G30) and 17.6% for Nampula (L30), but the note on L30 says the fractions currently assumed are 18% national and 22% for the province, so either the two values ](#mozambique-g30-fractions-contradict-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Burkina Faso!Q57:Q58, Burkina Faso!Q60:Q61` | [The DHS trend formulas search for the substring Centre, so their first three observations come from Centre, Centre-Sud and Centre-Est within the 2021 survey instead of successive surveys of Centre.](#burkina-faso-q57-centre-substring-collision) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Burkina Faso!B78, Chad (currently funded areas)!B78, Chad (e` | [The cap in B78 on all nine country tabs recovers the direct death share by dividing B76 by a fixed 1.75, which can increase the assumption and exceed the cap if B75 changes.](#mozambique-b78-fixed-indirect-multiplier) | 1 confirm, 0 refute, 0 unclear (+3 not counted) |
 | Confirmed once | latent | `Nigeria!BL18:BL19` | [Nigeria!BL18:BL19 apply national age ratios to pooled all-age incidence instead of weighting the nine state GBD incidence rates for each age group.](#nigeria-bl18-ignores-state-incidence) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -32,7 +33,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Mozambique!I61, Burkina Faso!H61, Burkina Faso!K61, Burkina ` | [The regional DHS notes on row 61 in Mozambique, Burkina Faso, Côte dIvoire and DRC describe the older survey comparison in row 60 even though row 61 includes the current estimate.](#mozambique-i61-dhs-comparison-note) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Nigeria!A42` | [The subnational rationale in Nigeria!A42 presents Bauchi’s exceptional IGME, GBD and DHS weights as the general weights for Nigeria.](#nigeria-a42-bauchi-weights-generalized) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Uganda!A5, Uganda!A8:A12, Uganda!A15, Uganda!A18:A19` | [The notes on these Uganda row labels say the national figures come from GBD 2021, but the GBD column holds typed GBD 2022 figures.](#uganda-a5-notes-cite-gbd-2021) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | unknown | `Mozambique!G30, Mozambique!L30` | [The COMSA malaria fractions are typed as 22% for Mozambique (G30) and 17.6% for Nampula (L30), but the note on L30 says the fractions currently assumed are 18% national and 22% for the province, so either the two values ](#mozambique-g30-fractions-contradict-note) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -362,6 +362,29 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (claude-fable-5-2): confirmed, high confidence.** Extracted the years from every LBD formula in rows 60 and 61 on the nine country tabs. There are 46 in each row; all of row 60 use 2018 and 2017, and all of row 61 use 2019 and 2018, under row labels that say '2020 vs. 2019' and '2021 vs. 2020'. I considered whether the column heading settles it: 'LBD (2017/2019)' tells the reader the source ends in 2019, so a careful reader would see that the label cannot apply, but not which years are compared. The authors thought this kind of mismatch needed a note for the DHS columns in the same rows, and gave one; LBD has none (Uganda K60's note is about missing districts). A note on the LBD cells would be enough.
 
 > **Review (gpt-6): confirmed, high confidence (same model as the finding; not counted).** I independently found these dates in the Côte dIvoire LBD columns and checked the year filters on all nine tabs. J60 divides Denguele's 2018 mortality rate by its 2017 rate and J61 compares 2019 with 2018. The LBD series ends in 2019 here. A60:A61 gives the years of the MAP comparison, and the LBD header alone does not identify the years used in each row.
+
+### mozambique-g30-fractions-contradict-note
+
+**Confirmed once** · category `transcription-error` · impact `unknown` · author confidence `medium` · cells `Mozambique!G30, Mozambique!L30`
+
+**Claim.** The COMSA malaria fractions are typed as 22% for Mozambique (G30) and 17.6% for Nampula (L30), but the note on L30 says the fractions currently assumed are 18% national and 22% for the province, so either the two values are transposed or the note gives them in the wrong order.
+
+**Evidence.**
+
+- `Mozambique!G30`: `value 0.22`
+- `Mozambique!L30`: `value 0.176`
+- `Mozambique!G29`: `=G30*G27`
+- `Mozambique!L29`: `=L30*L27`
+- `Mozambique!L49`: `=L29/G29-1`
+- `Mozambique!I52`: `=$C$47*(1+I50*(1+I51))`
+
+**Expected.** G30 and L30 should hold the fractions that the note on L30 describes: about 18% (17.6%) for the country and 22% for Nampula's region, if the note is right. If instead the cells are right, the note on L30 should say '22% and 18%'. Someone with the COMSA paper's Figures 5 and 6 can settle which.
+
+**Explanation.** Row 30 is 'Fraction of 1-59 month all-cause mortality due to malaria'. G30 (national, COMSA) is a typed 0.22 with the note 'Figure 5', and L30 (Nampula, COMSA) is a typed 0.176 with a note that says the figure for northern Mozambique is used. That note ends: 'We found that updating cause of death fractions from COMSA to the national and state-level estimates from the alternative COMSA report (13% and 18% respectively, instead of the 18% and 22% assumed currently) made little impact to our bottom line adjustment'. Read in the order it gives (national, then state-level), the note says the workbook assumes 18% nationally and 22% for the province. The cells hold the opposite: 22% nationally and 17.6% (18%) for Nampula. Three things in the workbook bear on which side is wrong. (1) The note's own arithmetic. With the cells as they stand, entering the alternative report's 13% and 18% moves the output I52 from 350.80 to 372.38, a 6% change, which is not 'little impact'. With the two values transposed (G30 = 0.176, L30 = 0.22), I52 is 372.47, and the alternative figures then move it to 372.38, a change of 0.02%. The note's statement is true only of the transposed values. (2) Every other source on the tab puts Nampula's malaria burden well above the national figure: row 49 shows +76% (DHS), +73% (MAP) and +74% (LBD), against -2% for COMSA as typed; transposed, COMSA gives +54%. (3) Against that, the note on A51 says some sources 'appear to contradict at the subnational level for Mozambique (namely COMSA)', which describes the cells as they stand, so the authors saw the -2% and accepted it, at least when that note was written. I could not check the paper: it is not in sources/ and I did not use the network; whence.py finds only coincidental matches. I therefore cannot tell whether the values or the note are wrong, and file this as TASK.md directs for a value and note that contradict each other, with the effect under each reading.
+
+**Impact basis.** If the values are transposed: recalc.py with Mozambique!G30=0.176 and L30=0.22 gives G29 12.54 -> 10.032, L29 12.32 -> 15.4, C47 258.0021938 -> 252.3950159, L49 -0.01754385965 -> 0.5350877193, I50 0.5138521798 -> 0.6796416535 and I52 350.8046866 -> 372.4717321 (+6.18%). The chemoprevention model copies I52 as Inputs!P30 = 351; with Inputs!P30 = 372 in targets/givewell-smc, Main CEA!P193 goes 8.470949855 -> 8.782672341 (+3.68%) and Main CEA!P214 7591.246705 -> 7217.175482 (-4.93%). That would be moderate. If the cells are right and the note lists the two percentages in the wrong order, no number changes (none). For reference, the alternative report's figures entered into the cells as they stand (G30=0.13, L30=0.18) give I52 = 372.3796036.
+
+> **Review (gpt-6): confirmed, high confidence.** The inconsistency is demonstrable. G29 and L29 multiply the national and northern all-cause figures by G30 and L30 in that order. The last part of L30's note gives the current fractions in the opposite order after rounding. The alternative-report test aligns remarkably closely with the swapped reading, but A51 explicitly mentions COMSA disagreeing with other subnational sources, consistent with the negative L49 now shown. Whence does not establish either figure from the paper. I would flag the discrepancy without prescribing a swap.
 
 ### burkina-faso-q57-centre-substring-collision
 
@@ -792,27 +815,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only note text is wrong. No formula reads a note, so no number changes in this workbook or in the chemoprevention model.
 
 > **Review (gpt-6): confirmed, high confidence.** C5 explicitly explains why the authors replaced the 2021 series for Uganda. A44 and A25 agree with its 2022 heading. In the pasted GBD table AT853, AV853 and AY853 identify the Uganda all-age 2021 observation. Its 45,361 deaths are incompatible with the typed 22,580 in C8. The shared A5 and A18 notes and the A8 and A15 notes still direct readers to 2021. This establishes a documentation error even though the private replacement series cannot be independently verified.
-
-### mozambique-g30-fractions-contradict-note
-
-**Unreviewed** · category `transcription-error` · impact `unknown` · author confidence `medium` · cells `Mozambique!G30, Mozambique!L30`
-
-**Claim.** The COMSA malaria fractions are typed as 22% for Mozambique (G30) and 17.6% for Nampula (L30), but the note on L30 says the fractions currently assumed are 18% national and 22% for the province, so either the two values are transposed or the note gives them in the wrong order.
-
-**Evidence.**
-
-- `Mozambique!G30`: `value 0.22`
-- `Mozambique!L30`: `value 0.176`
-- `Mozambique!G29`: `=G30*G27`
-- `Mozambique!L29`: `=L30*L27`
-- `Mozambique!L49`: `=L29/G29-1`
-- `Mozambique!I52`: `=$C$47*(1+I50*(1+I51))`
-
-**Expected.** G30 and L30 should hold the fractions that the note on L30 describes: about 18% (17.6%) for the country and 22% for Nampula's region, if the note is right. If instead the cells are right, the note on L30 should say '22% and 18%'. Someone with the COMSA paper's Figures 5 and 6 can settle which.
-
-**Explanation.** Row 30 is 'Fraction of 1-59 month all-cause mortality due to malaria'. G30 (national, COMSA) is a typed 0.22 with the note 'Figure 5', and L30 (Nampula, COMSA) is a typed 0.176 with a note that says the figure for northern Mozambique is used. That note ends: 'We found that updating cause of death fractions from COMSA to the national and state-level estimates from the alternative COMSA report (13% and 18% respectively, instead of the 18% and 22% assumed currently) made little impact to our bottom line adjustment'. Read in the order it gives (national, then state-level), the note says the workbook assumes 18% nationally and 22% for the province. The cells hold the opposite: 22% nationally and 17.6% (18%) for Nampula. Three things in the workbook bear on which side is wrong. (1) The note's own arithmetic. With the cells as they stand, entering the alternative report's 13% and 18% moves the output I52 from 350.80 to 372.38, a 6% change, which is not 'little impact'. With the two values transposed (G30 = 0.176, L30 = 0.22), I52 is 372.47, and the alternative figures then move it to 372.38, a change of 0.02%. The note's statement is true only of the transposed values. (2) Every other source on the tab puts Nampula's malaria burden well above the national figure: row 49 shows +76% (DHS), +73% (MAP) and +74% (LBD), against -2% for COMSA as typed; transposed, COMSA gives +54%. (3) Against that, the note on A51 says some sources 'appear to contradict at the subnational level for Mozambique (namely COMSA)', which describes the cells as they stand, so the authors saw the -2% and accepted it, at least when that note was written. I could not check the paper: it is not in sources/ and I did not use the network; whence.py finds only coincidental matches. I therefore cannot tell whether the values or the note are wrong, and file this as TASK.md directs for a value and note that contradict each other, with the effect under each reading.
-
-**Impact basis.** If the values are transposed: recalc.py with Mozambique!G30=0.176 and L30=0.22 gives G29 12.54 -> 10.032, L29 12.32 -> 15.4, C47 258.0021938 -> 252.3950159, L49 -0.01754385965 -> 0.5350877193, I50 0.5138521798 -> 0.6796416535 and I52 350.8046866 -> 372.4717321 (+6.18%). The chemoprevention model copies I52 as Inputs!P30 = 351; with Inputs!P30 = 372 in targets/givewell-smc, Main CEA!P193 goes 8.470949855 -> 8.782672341 (+3.68%) and Main CEA!P214 7591.246705 -> 7217.175482 (-4.93%). That would be moderate. If the cells are right and the note lists the two percentages in the wrong order, no number changes (none). For reference, the alternative report's figures entered into the cells as they stand (G30=0.13, L30=0.18) give I52 = 372.3796036.
 
 ### drc-h58-mixes-survey-periods
 

@@ -11,8 +11,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | large | `Main CEA!I165:AO165, LeverageFunging!I148:AO148` | [In the Main CEA's 'Adjustments affecting program outcomes (lives saved)' section, row 165 repeats row 159: it is labelled 'Leverage and funging adjustment for counterfactual output estimates' and reads LeverageFunging ro](#main-cea-i165-lives-saved-uses-output-adjustment) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | moderate | `Inputs!AL15:AO15, Inputs!AL11:AO11` | [The in-kind government share for the four Nutrition International columns is 30% (and the grantee's share 70%) under a note saying it is assumed equal to Helen Keller's, while the Helen Keller columns of the same row hol](#inputs-al15-in-kind-share-not-updated) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | moderate | `Inputs!I34:AO34` | [The proportion of under-5s who are 6-59 months old is entered as 54/59 in all 33 location columns; with the stated assumption of equal numbers in each monthly age bracket from 0 to 59 months there are 60 brackets, 54 of ](#inputs-i34-share-uses-59-months) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | unknown | `Inputs!I196:L196, Inputs!N196, Inputs!P196:AK196` | [The monitoring adjustment for Helen Keller locations other than Guinea and Mali is -7%, but the note that derives the row gives -15% plus 7%, which is -8%; the same note's arithmetic reproduces the Guinea and Mali cells ](#inputs-i196-adjustment-differs-from-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Inputs!I11:I15` | [Burkina Faso's five cost shares (grantee 0.53, Nutrition International 0.05, other philanthropic actors 0.08, government financial 0.15, government in-kind 0.20) add up to 1.01, because each was rounded to two decimals w](#inputs-i11-burkina-faso-shares-total-101) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | unknown | `Inputs!I196:L196, Inputs!N196, Inputs!P196:AK196` | [The monitoring adjustment for Helen Keller locations other than Guinea and Mali is -7%, but the note that derives the row gives -15% plus 7%, which is -8%; the same note's arithmetic reproduces the Guinea and Mali cells ](#inputs-i196-adjustment-differs-from-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `External validity!AL9:AM9` | [The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow ](#external-validity-al9-survey-year-typed) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!AO229` | [Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.](#inputs-ao229-typed-copy-of-h228) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!I84:AO85` | [Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the surve](#inputs-i84-survey-rows-read-by-nothing) | 0 confirm, 0 refute, 0 unclear |
@@ -101,6 +101,27 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Inputs E34 specifies equal monthly cohorts starting at zero. Counterfactual mortality I21 divides all under-five deaths by their rate, so the base includes the first month. Removing the six cohorts aged 0 through 5 from the 60 leaves 54. The existing fraction would exclude only five of 59. The older external validity calculation in 1Vh1_QS0Zo also contains 54/59, but it does not explain excluding a cohort from this base. I22 carries the share to I23, the denominator for deaths at 6–59 months in I24.
 
+### inputs-i196-adjustment-differs-from-note
+
+**Confirmed once** · category `transcription-error` · impact `unknown` · author confidence `medium` · cells `Inputs!I196:L196, Inputs!N196, Inputs!P196:AK196`
+
+**Claim.** The monitoring adjustment for Helen Keller locations other than Guinea and Mali is -7%, but the note that derives the row gives -15% plus 7%, which is -8%; the same note's arithmetic reproduces the Guinea and Mali cells exactly.
+
+**Evidence.**
+
+- `Inputs!I196`: `value -0.07`
+- `Inputs!M196`: `value -0.05`
+- `Inputs!O196`: `value -0.15`
+- `Inputs!Q196`: `value -0.07`
+
+**Expected.** -0.08 in the 27 Helen Keller columns other than Guinea and Mali, if the note's two components are right; or a note that gives components adding to -7%.
+
+**Explanation.** The note on E196 says the values for Helen Keller are set from two parts: (1) an adjustment for recall and social desirability bias of -15% in all locations, and (2) an adjustment for the risk that past surveys under-reported coverage of +0% in Mali, +10% in Guinea and +7% everywhere else. Adding the parts gives -15% for Mali, which is what O196 holds, -5% for Guinea, which is what M196 holds, and -8% everywhere else, where the cells hold -0.07. Combining the parts multiplicatively does not rescue it: 0.85 x 1.07 - 1 = -9.1%, and 0.85 x 1.10 - 1 = -6.5% would not give Guinea's -5% either. So either the 27 cells were typed one point off (the '+7%' of part 2 may have been typed as the result), or the note's '+7%' should read '+8%'. I cannot tell which from the workbook; the row is a judgement value with no source workbook. The four Nutrition International columns hold -0.15 under a separate note and are not part of this.
+
+**Impact basis.** If the cells are wrong: recalc.py --set 'Inputs!I196:L196=-0.08' 'Inputs!N196=-0.08' 'Inputs!P196:AK196=-0.08' lowers Main CEA row 153 in those columns by 0.85% to 1.19% (I153 6.851640881 -> 6.793285246, -0.852%; Q153 7.813260623 -> 7.71997662, -1.19%); Guinea (M153) and Mali (O153) do not move. If instead the note is wrong, no number changes.
+
+> **Review (gpt-6): confirmed, high confidence.** I checked the full E196 note against all 29 Helen Keller entries. The stated common deduction of 15 points combines with zero in Mali and ten in Guinea to give the observed −15% and −5%. The other 27 all show −7%, implying an eight-point offset instead of the stated seven. Compounding would fail to reproduce Guinea as well. The row is a judgement and whence gave no linked derivation to decide whether the result or the offset was rounded or revised. The contradiction warrants review, but it does not establish a unique new value.
+
 ### inputs-i11-burkina-faso-shares-total-101
 
 **Confirmed once** · category `transcription-error` · impact `small` · author confidence `high` · cells `Inputs!I11:I15`
@@ -130,25 +151,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Inputs!I11` → `0.526958368`; `Inputs!I12` → `0.04920765065`; `Inputs!I13` → `0.07540756498`; `Inputs!I14` → `0.1484264163`
 
 > **Review (gpt-6): confirmed, high confidence.** I summed rows 11–15 by location and found only I out of balance among 33 columns. The direct links in Summary C18:C22 of 1pRFiPGPqK give five shares totaling one to the precision available. Rounding separately explains all five entries. Main CEA I19 divides the grant by the grantee fraction and I22:I26 multiply that total by each fraction, allocating 101% in aggregate. I29 sums selected payers and I36 uses I29/I19, so there is no normalization by all five weights. This meets the exception for rounded shares.
-
-### inputs-i196-adjustment-differs-from-note
-
-**Unreviewed** · category `transcription-error` · impact `unknown` · author confidence `medium` · cells `Inputs!I196:L196, Inputs!N196, Inputs!P196:AK196`
-
-**Claim.** The monitoring adjustment for Helen Keller locations other than Guinea and Mali is -7%, but the note that derives the row gives -15% plus 7%, which is -8%; the same note's arithmetic reproduces the Guinea and Mali cells exactly.
-
-**Evidence.**
-
-- `Inputs!I196`: `value -0.07`
-- `Inputs!M196`: `value -0.05`
-- `Inputs!O196`: `value -0.15`
-- `Inputs!Q196`: `value -0.07`
-
-**Expected.** -0.08 in the 27 Helen Keller columns other than Guinea and Mali, if the note's two components are right; or a note that gives components adding to -7%.
-
-**Explanation.** The note on E196 says the values for Helen Keller are set from two parts: (1) an adjustment for recall and social desirability bias of -15% in all locations, and (2) an adjustment for the risk that past surveys under-reported coverage of +0% in Mali, +10% in Guinea and +7% everywhere else. Adding the parts gives -15% for Mali, which is what O196 holds, -5% for Guinea, which is what M196 holds, and -8% everywhere else, where the cells hold -0.07. Combining the parts multiplicatively does not rescue it: 0.85 x 1.07 - 1 = -9.1%, and 0.85 x 1.10 - 1 = -6.5% would not give Guinea's -5% either. So either the 27 cells were typed one point off (the '+7%' of part 2 may have been typed as the result), or the note's '+7%' should read '+8%'. I cannot tell which from the workbook; the row is a judgement value with no source workbook. The four Nutrition International columns hold -0.15 under a separate note and are not part of this.
-
-**Impact basis.** If the cells are wrong: recalc.py --set 'Inputs!I196:L196=-0.08' 'Inputs!N196=-0.08' 'Inputs!P196:AK196=-0.08' lowers Main CEA row 153 in those columns by 0.85% to 1.19% (I153 6.851640881 -> 6.793285246, -0.852%; Q153 7.813260623 -> 7.71997662, -1.19%); Guinea (M153) and Mali (O153) do not move. If instead the note is wrong, no number changes.
 
 ### external-validity-al9-survey-year-typed
 
