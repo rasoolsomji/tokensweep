@@ -1,0 +1,40 @@
+{
+  "unit": "coverage-by-cohort-r0001-r0043",
+  "snapshot": "c62586f666b6",
+  "completed": true,
+  "checked": "All 800 formulas; 37 cohort rows (cohort 6 appears once for Sokoto and once for Zamfara) and the combined Niger row 43. Lookups (columns D:O): the twelve QUERY formulas are identical down each column; rebuilt all 444 against the pasted 'Cohort Coverage NI' data: each matches exactly one row (cohort baseline, 'Weighted 3/15' and 'Qualified' for D:I, 'Weighted' and 'Planned' for J:O), selects the column named in its header, and returns the stored value. Column P averages the absolute planned-qualified gap over the five vaccines. Final estimates (Q:V) copy the qualified figures except for cohorts 3 and 4, which average qualified and planned as the note describes. State totals and weights (Y, Z): recomputed; the weights sum to 1 in each of the 13 states. Row 43 weights cohorts 32 and 36 by population as its note says. In all, 318 calculated cells recomputed with no mismatch. Typed data: every cohort population equals the sum of that cohort's wards in the cited population data, except the two cells whose note acknowledges an input error (X6, X9); LGA counts compared with the names in column C and with the data (three are one short: filed).",
+  "not_checked": "The pasted survey results in 'Cohort Coverage NI' against New Incentives' own files. Why New Incentives' state-level summary shows cohort 16 with twice its ward total (a feature of the source workbook, not of this one).",
+  "findings": [
+    "coverage-by-cohort-w10-lga-count-one-short"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Coverage by cohort!Y3:Y34"
+      ],
+      "suspicion": "The state-population SUMIFS covers rows 3-35 in rows 3-34 but rows 3-40 in rows 35-39.",
+      "why_dismissed": "No state in rows 3-34 has a cohort below row 35, so every total is complete; the shorter range only reflects when the later cohorts were added."
+    },
+    {
+      "cells": [
+        "Coverage by cohort!X6",
+        "Coverage by cohort!X9"
+      ],
+      "suspicion": "Cohort 4's population is twice its ward total, and Zamfara's cohort 6 carries Sokoto's cohort 6 population (1,418,159 against a ward total of 537,886).",
+      "why_dismissed": "Both cells carry GiveWell's note acknowledging an input error left in place deliberately. For a person: the note gives one corrected figure (971,601), which fits X6 but not X9. X9 has no effect, since Zamfara has a single cohort and its weight is 1 either way."
+    },
+    {
+      "cells": [
+        "Coverage by cohort!J3:O39"
+      ],
+      "suspicion": "Planned results use the 'Weighted' partition while qualified results use 'Weighted 3/15'.",
+      "why_dismissed": "The pasted data has no 'Weighted 3/15' rows for planned surveys."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

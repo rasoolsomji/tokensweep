@@ -1,0 +1,67 @@
+{
+  "id": "coverage-by-cohort-w10-lga-count-one-short",
+  "snapshot": "c62586f666b6",
+  "unit": "coverage-by-cohort-r0001-r0043",
+  "category": "transcription-error",
+  "cells": [
+    "Coverage by cohort!W10",
+    "Coverage by cohort!W17",
+    "Coverage by cohort!W19"
+  ],
+  "claim": "The typed 'Number of LGAs in cohort' is 7 for cohort 7 (Jigawa), cohort 14 (Kano) and cohort 16 (Kano), but the list of LGAs in column C of the same rows names eight in each case, and New Incentives' population data has eight LGAs for each of these cohorts.",
+  "evidence": [
+    {
+      "cell": "Coverage by cohort!W10",
+      "value": 7
+    },
+    {
+      "cell": "Coverage by cohort!C10",
+      "value": "Gumel, Kiri Kasama, Dutse, Auyo, Biriniwa, Maigatari, Kiyawa & Jahun"
+    },
+    {
+      "cell": "Coverage by cohort!W17",
+      "value": 7
+    },
+    {
+      "cell": "Coverage by cohort!C17",
+      "value": "Tsanyawa, Gabasawa, Dawakin Tofa, Dambatta, Bichi, Makoda, Minjibir & Kunchi"
+    },
+    {
+      "cell": "Coverage by cohort!W19",
+      "value": 7
+    },
+    {
+      "cell": "Coverage by cohort!C19",
+      "value": "Rimin Gado, Shanono, Tofa, Gwarzo, Kabo, Madobi, Bagwai & Karaye"
+    },
+    {
+      "cell": "Coverage by cohort!W43",
+      "formula": "=W35+W39"
+    }
+  ],
+  "expected": "8 in W10, W17 and W19.",
+  "proposed_fix": [
+    {
+      "cell": "Coverage by cohort!W10",
+      "value": 8
+    },
+    {
+      "cell": "Coverage by cohort!W17",
+      "value": 8
+    },
+    {
+      "cell": "Coverage by cohort!W19",
+      "value": 8
+    }
+  ],
+  "explanation": "Column W is a typed count of the local government areas in each cohort, and column C lists them by name. I counted the names in column C for all 37 cohort rows: 34 agree with column W and these three have eight names against a count of 7. I also counted the distinct LGAs per cohort in the ward-level population data this tab cites (sources/10FYogDtnL, 'Population' tab): 8 for each of the three cohorts, with the same names as column C. No LGA in Jigawa or Kano belongs to two cohorts in that data, so the lower count is not a correction for overlap (summing column W gives 22 for Jigawa and 42 for Kano against 23 and 44 distinct LGAs). The populations in column X for these rows are right: they equal the ward totals of all eight LGAs. Nothing reads these three cells: the only formula on column W is W43, which adds the two Niger cohorts.",
+  "impact": {
+    "size": "latent",
+    "basis": "A number in this workbook is wrong, but nothing uses it. Step 1: no formula reads W10, W17 or W19 (the only reference to column W is W43 = W35+W39, which is unaffected), so no other cell here changes when they are set to 8. Step 2: the only cell of this column that the New Incentives model copies is W43 (12, Inputs!N42 and AM42); the model's 'Number of LGAs surveyed' for Jigawa and Kano (Inputs!K42 = 23 and M42 = 44) already equal the totals with eight LGAs in each of these cohorts, not the sums of this column (22 and 42), so the model is not affected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
