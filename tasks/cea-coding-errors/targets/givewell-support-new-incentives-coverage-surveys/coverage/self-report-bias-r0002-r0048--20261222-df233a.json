@@ -1,0 +1,44 @@
+{
+  "unit": "self-report-bias-r0002-r0048",
+  "snapshot": "c62586f666b6",
+  "completed": true,
+  "checked": "All 184 formulas. Lookups (D:F, rows 6-41): rebuilt each FILTER from the cohort number and state against 'Coverage by cohort' columns Q (final BCG coverage), V (BCG scar rate) and X (cohort population): all 108 values match, and each cohort/state pair matches exactly one row there. Weights (G) are each cohort's share of the summed populations and sum to 1. D44 and D45 are the population-weighted reported BCG coverage and scar rate; D47 divides the scar rate by the 90% expected scarring; D48 = D47/D44 - 1. Recomputed D44, D45, D47, D48 and all of column H independently: all match. D48 (0.00059) is the figure the New Incentives model types in Inputs!H55.",
+  "not_checked": "The 90% scarring assumption (a stated judgement, note on B46). Whether a population-weighted average over cohorts is the right aggregation. The QUERY formulas on 'Coverage by cohort' that produce the coverage figures (another unit).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Self-report bias!B11:F11"
+      ],
+      "suspicion": "'Coverage by cohort' has 37 rows but this table 36: the Zamfara row of cohort 6 is absent.",
+      "why_dismissed": "Cohort 6 covers LGAs in Sokoto and Zamfara and appears on two rows of the cohort tab with identical coverage and the same cohort population; including both here would count the cohort twice, so one row is right."
+    },
+    {
+      "cells": [
+        "Self-report bias!H6:H41"
+      ],
+      "suspicion": "Column H has the same heading as D48 ('Implied adjustment due to reporting bias') but holds a ratio (about 0.8 to 1.2) where D48 holds the ratio minus 1.",
+      "why_dismissed": "Nothing reads column H; a presentation inconsistency, no wrong number."
+    },
+    {
+      "cells": [
+        "Self-report bias!D7:D41"
+      ],
+      "suspicion": "Column D uses relative column references for the match ranges where D6 and columns E:F use absolute ones.",
+      "why_dismissed": "In place they point at the same columns A and B; values verified."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": [
+        "Coverage by cohort!X8:Z9"
+      ],
+      "note": "Cohort 6 is listed once under Sokoto (5 LGAs) and once under Zamfara (Gusau, 1 LGA), and both rows carry the same 'Total population in cohort' (1,418,158.69). If that figure is the whole cohort's, Sokoto's state total (Y8) and cohort 6's weight within Sokoto (Z8 = 0.318) include Gusau's population, and Zamfara's total is overstated too (its weight is 1 either way). Worth checking by whoever audits the cohort tab; I did not verify which population the figure refers to."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
