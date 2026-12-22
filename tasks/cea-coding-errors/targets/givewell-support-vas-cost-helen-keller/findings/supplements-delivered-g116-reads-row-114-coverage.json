@@ -1,0 +1,53 @@
+{
+  "id": "supplements-delivered-g116-reads-row-114-coverage",
+  "snapshot": "f3ab467045d8",
+  "unit": "supplements-delivered-r0113-r0159",
+  "category": "wrong-reference",
+  "cells": [
+    "Supplements delivered!G116"
+  ],
+  "claim": "G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of its own row's 0.5, giving 1,008,242 where its own coverage gives 854,442.",
+  "evidence": [
+    {
+      "cell": "Supplements delivered!G116",
+      "formula": "=F114*E116"
+    },
+    {
+      "cell": "Supplements delivered!G116",
+      "value": 1008241.56
+    },
+    {
+      "cell": "Supplements delivered!F114",
+      "value": 0.59
+    },
+    {
+      "cell": "Supplements delivered!F116",
+      "value": 0.5
+    },
+    {
+      "cell": "Supplements delivered!E116",
+      "value": 1708884
+    },
+    {
+      "cell": "Supplements delivered!G115",
+      "formula": "=F115*E115"
+    }
+  ],
+  "expected": "=F116*E116, which is 854,442.",
+  "proposed_fix": [
+    {
+      "cell": "Supplements delivered!G116",
+      "formula": "=F116*E116"
+    }
+  ],
+  "explanation": "Column G is target population times administrative coverage, row by row; every other row in the Cote d'Ivoire and Niger blocks pairs its own E and F cells. G116 takes E116 but F114. Rows 114 and 116 are the two 2022 'routine' rows (round 1 and round 2), so the reference looks like a copy of G114 with only one of the two row numbers changed. The same formula is in the earlier public version of the workbook. The number that counts for costs, column J (target population times survey-based coverage), is built correctly in this row, and nothing reads column G.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py --set 'Supplements delivered!G116==F116*E116' changes G116 1,008,241.56 -> 854,442 and leaves Cote dIvoire!C25 and Summary!E13 unchanged. No formula in the workbook reads column G of this tab (searched every tab), so nothing reaches the model."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
