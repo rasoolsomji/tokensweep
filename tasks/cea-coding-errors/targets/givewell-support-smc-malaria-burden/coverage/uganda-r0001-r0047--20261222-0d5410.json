@@ -1,0 +1,31 @@
+{
+  "unit": "uganda-r0001-r0047",
+  "snapshot": "b3b3a3f1b05a",
+  "completed": true,
+  "checked": "All 76 formulas in rows 1 to 47; a second pass by my model family (the first was by an earlier run). I rebuilt every lookup into the five pasted source tabs from its conditions and recomputed every formula: 68 by a script that evaluates the lookups and arithmetic independently of the workbook, and the other eight by hand (two Karamoja prevalence lookups and the national adjustment in rows 45 to 47). All match. Of the lookups, all but two return exactly one row; the two national prevalence lookups in D22 and D23 match several surveys and take the first, which is the most recent survey that has a figure. The hand-built GBD 2022 formulas in column C were read term by term: the 1-59 month all-cause rate removes early and late neonatal deaths and both neonatal populations; the malaria fraction divides the matching deaths; the probabilities of death scale the GBD 2021 probability by the ratio of the 2022 rate to a typed, rounded 2021 rate. The already-filed point that C28 keeps the early neonatal population is as described. The source weights in row 42 total 100% for the national block and for the Karamoja block.",
+  "not_checked": "The typed GBD 2022 figures and the four typed GBD 2021 rates (906, 434, 1379, 455) against IHME's tool; only the last could be compared with another copy in the repository (454.74 in the chemoprevention model's pasted table).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Uganda!I27"
+      ],
+      "suspicion": "Handoff: Karamoja's 1-59 month mortality is typed as 56 minus 7, and a neonatal rate of 7 per 1,000 would be a very large drop from 30 in 2016.",
+      "why_dismissed": "Tested as far as the snapshot allows: the pasted survey table stops at 2016 for mortality, so the 2022 report's 7 cannot be confirmed or refuted here. The national cell beside it (52 minus 22) uses the same construction. It stays a question for someone with the 2022 report; if the neonatal rate were 20, I27 would be 36 and not 49, and Karamoja's survey-based figures would fall by about a quarter."
+    },
+    {
+      "cells": [
+        "Uganda!D22:D23",
+        "Uganda!I22:I23"
+      ],
+      "suspicion": "The columns are headed DHS (2022), but the prevalence figures in them are from the 2018-19 malaria survey.",
+      "why_dismissed": "The 2022 survey did not measure malaria prevalence, so the latest survey with a figure is the right fallback; the header describes the mortality rows. Worth a note in the tab."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The lookups in this workbook are regular enough to rebuild mechanically (filter on a value column with equality conditions on other columns of the same source tab). A small tool that does this and reports how many rows each lookup matches would let auditors confirm every lookup on these country tabs in one pass.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
