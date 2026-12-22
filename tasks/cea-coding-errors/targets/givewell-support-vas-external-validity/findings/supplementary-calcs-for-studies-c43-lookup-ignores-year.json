@@ -1,0 +1,74 @@
+{
+  "id": "supplementary-calcs-for-studies-c43-lookup-ignores-year",
+  "snapshot": "bb250b9e840a",
+  "unit": "supplementary-calcs-for-studies-r0042-r0068",
+  "category": "logic-slip",
+  "cells": [
+    "Supplementary calcs for studies!C43:T46",
+    "Supplementary calcs for studies!C52:T55",
+    "Supplementary calcs for studies!C7:T10",
+    "Supplementary calcs for studies!C16:T19",
+    "Supplementary calcs for studies!C25:T28",
+    "Supplementary calcs for studies!C34:T37"
+  ],
+  "claim": "The GBD lookups for each trial match on location, age group, cause and metric but not on year, although the data tab holds seven years for every location and row 5 sets a 'Year (for this analysis)' for each trial. Each lookup returns whichever year is listed first (1990 or 1991), so 244 of the tab's 432 lookups return deaths for a year other than the trial's; for example the 2009 Guinea-Bissau trial gets 1991 measles deaths (1,570 against 275 in 2009).",
+  "evidence": [
+    {
+      "cell": "Supplementary calcs for studies!K16",
+      "formula": "=index('GBD 2019 mortality data - Imdad'!$A$1:$J$1513,match(concatenate(K$2,\"Under 5\",$A16,\"Number\"),'GBD 2019 mortality data - Imdad'!$B$1:$B$1513&'GBD 2019 mortality data - Imdad'!$D$1:$D$1513&'GBD 2019 mortality data - Imdad'!$E$1:$E$1513&'GBD 2019 mortality data - Imdad'!$F$1:$F$1513,0),match(\"val\",'GBD 2019 mortality data - Imdad'!$A$1:$J$1,0))"
+    },
+    {
+      "cell": "Supplementary calcs for studies!K16",
+      "value": 1569.767544
+    },
+    {
+      "cell": "Supplementary calcs for studies!K5",
+      "value": 2009
+    },
+    {
+      "cell": "GBD 2019 mortality data - Imdad!G82",
+      "value": 1991
+    },
+    {
+      "cell": "GBD 2019 mortality data - Imdad!H82",
+      "value": 1569.76754374096
+    },
+    {
+      "cell": "GBD 2019 mortality data - Imdad!G1377",
+      "value": 2009
+    },
+    {
+      "cell": "GBD 2019 mortality data - Imdad!H1377",
+      "value": 274.803285890195
+    },
+    {
+      "cell": "Supplementary calcs for studies!H43",
+      "value": 852761.1771
+    },
+    {
+      "cell": "Supplementary calcs for studies!H5",
+      "value": 2001
+    },
+    {
+      "cell": "GBD 2019 mortality data - Imdad!H1114",
+      "value": 759127.015516571
+    }
+  ],
+  "expected": "The year added to the match key and the year column to the searched columns, e.g. K16 =index('GBD 2019 mortality data - Imdad'!$A$1:$J$1513,match(concatenate(K$2,\"Under 5\",$A16,\"Number\",K$5),'GBD 2019 mortality data - Imdad'!$B$1:$B$1513&'GBD 2019 mortality data - Imdad'!$D$1:$D$1513&'GBD 2019 mortality data - Imdad'!$E$1:$E$1513&'GBD 2019 mortality data - Imdad'!$F$1:$F$1513&'GBD 2019 mortality data - Imdad'!$G$1:$G$1513,0),match(\"val\",'GBD 2019 mortality data - Imdad'!$A$1:$J$1,0)) (275 measles deaths for Guinea-Bissau in 2009), and likewise in all 24 lookup rows.",
+  "proposed_fix": [
+    {
+      "cell": "Supplementary calcs for studies!K16",
+      "formula": "=index('GBD 2019 mortality data - Imdad'!$A$1:$J$1513,match(concatenate(K$2,\"Under 5\",$A16,\"Number\",K$5),'GBD 2019 mortality data - Imdad'!$B$1:$B$1513&'GBD 2019 mortality data - Imdad'!$D$1:$D$1513&'GBD 2019 mortality data - Imdad'!$E$1:$E$1513&'GBD 2019 mortality data - Imdad'!$F$1:$F$1513&'GBD 2019 mortality data - Imdad'!$G$1:$G$1513,0),match(\"val\",'GBD 2019 mortality data - Imdad'!$A$1:$J$1,0))"
+    }
+  ],
+  "explanation": "Row 5 gives each trial a year for the analysis, and its note explains the choice (1990 where the trial was earlier, otherwise the trial's first year). The data tab was downloaded for exactly the seven years that appear in row 5 (1990, 1991, 1992, 1994, 1998, 2001, 2009), for all nine locations. But the lookup key is location & age & cause & metric, and MATCH with exact matching returns the first row that fits, whatever its year. Every one of the 216 keys occurs seven times in the data, so the year returned depends only on the order of the download: 1990 for some cause and location blocks, 1991 for others. Row 5 is not read by any formula on the tab. Thirteen of the eighteen trial columns are affected in at least some rows, including the trials after 1990 (DEVTA, 2001, gets 1990 India figures: 852,761 maternal and neonatal deaths in H43 against 759,127 for 2001) and six 1990 trials that receive 1991 figures for some causes. The later version of this calculation, in the workbook the vitamin A model now takes its trial-population shares from (target givewell-support-vas-trial-baseline-mortality, tab '2021 Supplementary calcs for Im'), has the same lookup with the year in the key (concatenate(D$2,\"Under 5\",$A7,\"Number\",D$5) searched against columns B, D, E, F and G), which confirms what was intended here. The proposed fix shows one cell; the same change applies to all 432 lookups (rows 7-10, 16-19, 25-28, 34-37, 43-46 and 52-55, columns C to T).",
+  "impact": {
+    "size": "latent",
+    "basis": "Step 1, this workbook: recalc.py with the year added to all 24 lookup rows (C:T filled across) changes the weighted trial-population shares on the External validity tab: measles AG8 0.1352 -> 0.1237 (-8.5%), diarrhoea AG9 0.2016 -> 0.2133 (+5.8%), all infectious diseases AG10 0.7513 -> 0.7535 (+0.3%). The two large changes offset each other in the sum used by row 11, so the final external validity adjustments (row 19, C to AD) fall by only 0.09% to 0.12%. Row 5, the one row the vitamin A model copies from this workbook, does not depend on these lookups (External validity!C5 unchanged). Step 2: no model cell takes a number affected by them; the model's trial-population shares (Inputs!H143 and H144) come from the later workbook, which matches on year."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

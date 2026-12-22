@@ -1,0 +1,32 @@
+{
+  "unit": "supplementary-calcs-for-studies-r0042-r0068",
+  "snapshot": "bb250b9e840a",
+  "completed": true,
+  "checked": "Rows 42-68 (maternal and neonatal disorders, nutritional deficiencies, and the 'all infectious diseases' block derived from them); 412 formulas, 18 trial columns. Lookups (rows 43-46 and 52-55): rebuilt all 144 from the trial's location, the row's age group and the block's cause; each returns the value of the first data row with that location, age, cause and metric, and the stored values match, but the key has no year, so many return the wrong year's figure (filed; I extended the check to the 288 lookups in rows 7-37, which have the same key). Rows 61-64 subtract the two blocks above from 'Communicable, maternal, neonatal, and nutritional diseases' (rows 34-37), age group by age group. The post-neonatal split (per-month deaths, deaths at 1-5 months, remaining deaths at 6-59 months) in rows 47-50, 56-59 and 65-68: recomputed 234 cells with no mismatch. Traced the tab's readers: External validity!AG8:AG10 read rows 14, 23, 32 and 68 with the weights in row 4.",
+  "not_checked": "The GBD figures against IHME's database. Trial dates and meta-analysis weights in rows 3-4 (part of the unit covering rows 1-41, which has no audit yet).",
+  "findings": [
+    "supplementary-calcs-for-studies-c43-lookup-ignores-year"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Supplementary calcs for studies!C65:T65"
+      ],
+      "suspicion": "The months-1-5 mortality ratio is typed (1) in all 18 columns of the 'all infectious diseases' block, where the other blocks link every column to C11.",
+      "why_dismissed": "Same value everywhere, so no number differs; changing C11 would leave this block behind, the uneven wiring already noted on the other supplementary tabs of this workbook."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": [
+        "Supplementary calcs for studies!C7:T37"
+      ],
+      "note": "The finding filed from this unit also covers the lookups in rows 7-37 (unit supplementary-calcs-for-studies-r0001-r0041); whoever audits that unit need not file it again."
+    }
+  ],
+  "feedback": "When a lookup concatenates several key fields, it is worth counting how many data rows share each key: here every key had seven rows (one per year), which is what exposed the missing field. A tool option that reports non-unique MATCH keys would catch this class directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
