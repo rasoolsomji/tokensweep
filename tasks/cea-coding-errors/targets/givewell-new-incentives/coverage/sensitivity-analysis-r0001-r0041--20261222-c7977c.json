@@ -1,0 +1,30 @@
+{
+  "unit": "sensitivity-analysis-r0001-r0041",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "The tab has three columns (25th, best guess, 75th) for each of 16 states. Row 5: each state's link to Main CEA row 242 reads the column of the same state (checked by header). Rows 28-41, the percentile inputs: all 490 links to 'Confidence intervals' read the same column and a row with the same label, and the two tabs' state and percentile headers are identical column for column; the grant size, moral value and benchmark cells read the single all-location cells they should (Inputs!$H$8, 'Simple CEA'!$H$20, 'Main CEA'!$H$177); the leverage row looks each state up by name on Simple CEA, and all 16 results equal Simple CEA row 37 for that state (the lookup range is wide enough in both variants of the formula). Rows 9-25, the results imported from the Monte Carlo workbook: these are IMPORTRANGE formulas that recalc.py cannot evaluate, so I checked only their stored values for plausibility: in all 176 state-and-parameter pairs with results, the best-guess cost-effectiveness lies between the 25th- and 75th-percentile results, and the final 25th-75th range brackets the best guess for every state.",
+  "not_checked": "The imported results in rows 9-25 against the Monte Carlo workbook, which is outside the repository; a wrong sheet or row there would not be visible here except as an implausible value. Rows 42 onward.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Sensitivity analysis!G38:AZ38"
+      ],
+      "suspicion": "Mechanical lead: the leverage lookups come in two forms, one searching 'Simple CEA'!$A:$Z and one $A:$BB.",
+      "why_dismissed": "The narrower form is used only for states whose Simple CEA column lies within A:Z (the nine current states and Adamawa); every result matches the Simple CEA value."
+    },
+    {
+      "cells": [
+        "Sensitivity analysis!F5:AY5"
+      ],
+      "suspicion": "Mechanical lead: the row-5 links step through different Main CEA columns.",
+      "why_dismissed": "This tab has three columns per state and 16 states; each link was checked against the state name."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Units made mostly of IMPORTRANGE formulas cannot be audited from the snapshot beyond a plausibility check; it might be worth marking them so the picker gives them lower priority.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
