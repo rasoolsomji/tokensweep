@@ -1,0 +1,53 @@
+{
+  "id": "main-cea-ak114-ignores-ineffective-goods",
+  "snapshot": "2fc81754b07e",
+  "unit": "main-cea-r0060-r0122",
+  "category": "hardcoded-value",
+  "cells": [
+    "Main CEA!AK114"
+  ],
+  "claim": "Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.",
+  "evidence": [
+    {
+      "cell": "Main CEA!AK114",
+      "value": "-%"
+    },
+    {
+      "cell": "Inputs!AK193",
+      "value": "-%"
+    },
+    {
+      "cell": "Main CEA!AJ114",
+      "formula": "=Inputs!AJ193"
+    },
+    {
+      "cell": "Main CEA!AL114",
+      "formula": "=Inputs!AL193"
+    },
+    {
+      "cell": "Main CEA!AK115",
+      "formula": "=Inputs!AK194"
+    },
+    {
+      "cell": "Main CEA!AK124",
+      "formula": "=SUM($H111:$H122,AK111:AK122)"
+    }
+  ],
+  "expected": "Pull the local adjustment from the same column of Inputs row 193 in every location.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!AK114",
+      "formula": "=Inputs!AK193"
+    }
+  ],
+  "explanation": "The grantee subtotal accepts shared and local adjustments. All other locations link to Inputs 193. Even the identical '-%' placeholder just below in AK115 comes through its normal link. AK193 has no reader. The note on Inputs E193 explains low risk generally, with a shared zero, and gives no exemption for Abuja. If local evidence of ineffective goods leads to a small FCT-specific discount, AK124 alone among these columns cannot pick it up through this row.",
+  "impact": {
+    "size": "latent",
+    "basis": "Restoring the link alone leaves AK153 at 2.06918781 and AK174 at 36430.59154. With Inputs AK193 set to -0.02 and the common zero retained, recalc.py leaves AK124 at -0.14 and both headlines unchanged. With the same input and the link restored, AK124 goes to -0.16, AK153 to 2.017731165 and AK174 to 37359.65289."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
