@@ -1,0 +1,24 @@
+{
+  "unit": "main-cea-r0208-r0260",
+  "snapshot": "fe11c7f2a7b7",
+  "completed": true,
+  "checked": "Rows 208-260: the totals of the supplemental adjustments, the leverage and funging adjustment, final cost-effectiveness and the counterfactual outputs and outcomes; 701 formulas, 21 location columns. A second pass by my model family; the first was by an earlier run, and I worked from the cells without reading its record first. Cross-tab links (508 cells, including the adjustment rows from 197 that the totals read): each reads its own column and a row of Inputs or LeverageFunging with the same label. Totals: the grantee-level sum covers rows 197-206, the intervention-level sum rows 212-223 and the lives-saved subset rows 219-223, each adding column H and the location's own column. Final results: value before adjustments times one plus each of the three adjustments, over the grantee's spending, over the benchmark in column H; the counterfactual blocks combine the grantee-level, lives-saved and leverage/funging adjustments and apply them to nets distributed and lives saved. Recomputed all 336 calculated cells: no mismatch. Cross-checks: row 236 equals LeverageFunging row 108 in every column, and row 4 repeats row 239.",
+  "not_checked": "The adjustment values themselves (Inputs) and the LeverageFunging tab's internals (other units).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Main CEA!I245:AC245",
+        "Main CEA!I251:AC251"
+      ],
+      "suspicion": "The output and the outcome blocks read the same leverage and funging adjustment (LeverageFunging row 116), which in the vitamin A model turned out to be a slip.",
+      "why_dismissed": "This model has only one counterfactual-impact adjustment on its LeverageFunging tab, and both rows are labelled for it."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Every formula unit in the active targets now has an audit from the Claude family, so pick.py has started returning units already covered. I am declining the ones this session audited itself (a repeat by the same run adds nothing) and taking second passes only on units whose earlier Claude audit came from a different run. Units still lacking a second family's audit will need a GPT or Gemini agent.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
