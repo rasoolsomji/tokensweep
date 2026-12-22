@@ -1,0 +1,40 @@
+{
+  "unit": "external-validity-r0001-r0053",
+  "snapshot": "2fc81754b07e",
+  "completed": true,
+  "checked": "All formula rows of the unit (4, 8-9, 12-18, 21-24, 27, 30-38, 41, 43, 46, 51-53), columns F:AO. The 708 single-cell links to Inputs (and row 4 to Main CEA) were compared by script: each reads its own column and an Inputs row with the same label. Row 9 has two typed cells among the links (filed). Rows 30-35: total and per-year changes in stunting, wasting and poverty; each per-year formula uses the matching pair of years (rows 14 and 17 for the DHS proxies, 23 and 24 for the World Bank figures). Row 41: countries with proxy data take the weighted average of their three per-year changes with the weights in $H$36:$H$38; countries without take the average of the five countries that have one, as the note on E41 says. Row 43 = 2021 less the survey year; row 46 compounds the survey prevalence by row 41 over row 43 years, falling back to the survey figure for Burkina Faso and the Nigerian states (whose survey is from 2021, so no projection applies). Read every column's rows 9, 14, 17, 33-35, 41-43 and 46 side by side.",
+  "not_checked": "The survey and proxy figures in Inputs rows 43-72 against their sources (the README says the 2024 proxy table is not public). Rows 54 onward.",
+  "findings": [
+    "external-validity-al9-survey-year-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "External validity!AL41:AN41"
+      ],
+      "suspicion": "Angola, Chad and Togo average a different list from the other countries without data: =average($I$41:$L$41,$N$41,$Q$41,$AO$41) against =average($J$41:$L$41,$N$41,$AO$41). The longer list adds Burkina Faso (itself that average) and Adamawa (a dash).",
+      "why_dismissed": "Adding the mean of a set to the set leaves the mean unchanged, and AVERAGE skips the dash, so both forms give -0.02144 today. Untidy rather than wrong; it would diverge only if Adamawa or Burkina Faso acquired their own estimates."
+    },
+    {
+      "cells": [
+        "External validity!AO46"
+      ],
+      "suspicion": "Uganda is the one column without the IFERROR wrapper.",
+      "why_dismissed": "It returns a number; the wrapper would change nothing."
+    },
+    {
+      "cells": [
+        "External validity!I46",
+        "External validity!Q46:AK46"
+      ],
+      "suspicion": "The error fallback is the survey figure in these columns and a dash in the others.",
+      "why_dismissed": "Deliberate: the Nigerian states have no per-year change (a dash in row 41), their survey is from 2021, and the fallback returns it unprojected."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

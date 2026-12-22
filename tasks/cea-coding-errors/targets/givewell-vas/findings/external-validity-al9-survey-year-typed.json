@@ -1,0 +1,57 @@
+{
+  "id": "external-validity-al9-survey-year-typed",
+  "snapshot": "2fc81754b07e",
+  "unit": "external-validity-r0001-r0053",
+  "category": "hardcoded-value",
+  "cells": [
+    "External validity!AL9:AM9"
+  ],
+  "claim": "The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow them.",
+  "evidence": [
+    {
+      "cell": "External validity!AL9",
+      "value": 1999
+    },
+    {
+      "cell": "External validity!AM9",
+      "value": 2008
+    },
+    {
+      "cell": "External validity!AK9",
+      "formula": "=Inputs!AK44"
+    },
+    {
+      "cell": "External validity!AO9",
+      "formula": "=Inputs!AO44"
+    },
+    {
+      "cell": "Inputs!AL44",
+      "value": 1999
+    },
+    {
+      "cell": "Inputs!AM44",
+      "value": 2008
+    },
+    {
+      "cell": "External validity!AL43",
+      "formula": "=iferror(AL42-AL9,\"-\")"
+    }
+  ],
+  "expected": "=Inputs!AL44 and =Inputs!AM44, like the rest of row 9.",
+  "proposed_fix": [
+    {
+      "cell": "External validity!AL9:AM9",
+      "formula": "=Inputs!AL44"
+    }
+  ],
+  "explanation": "Row 9 brings the survey year from Inputs row 44 into the External validity tab, where row 43 turns it into the number of years between the survey and 2021 and row 46 projects deficiency prevalence forward by that many years. In 31 of the 33 location columns the cell is a link (=Inputs!I44 and so on), including the two columns on either side (AK9, AN9, AO9). In the Angola and Chad columns it is a typed number. The typed numbers are the same as Inputs!AL44 and AM44, so nothing is wrong today, but the Inputs row is where the model's survey years are kept and documented, and an update there (a newer survey for Chad, say) would leave rows 43 and 46 of these two columns on the old year. These are Nutrition International columns, which have other one-off differences from the rest of the grid (see the dismissed leads in this unit's coverage record).",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py --set 'External validity!AL9:AM9==Inputs!AL44' changes nothing today (AL9 1999, AM9 2008, Main CEA!AL153 3.690803672). With a changed input and the cells as they are (--set 'Inputs!AL44=2010'): External validity!AL9 stays 1999, AL43 stays 22 and AL46 stays 0.3972866082. With the links in place and --set 'Inputs!AM44=2015': External validity!AM46 0.2112491217 -> 0.2458570949 (+16.4%) and Main CEA!AM153 13.01602859 -> 13.26081081 (+1.88%); today that change in Inputs would be silently ignored."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
