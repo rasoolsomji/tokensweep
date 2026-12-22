@@ -1,0 +1,38 @@
+{
+  "unit": "simple-cea-r0001-r0062",
+  "snapshot": "2fc81754b07e",
+  "completed": true,
+  "checked": "The simple CEA (rows 7-38): read the label of every Main CEA row it pulls from (cost per child-year, counterfactual coverage, mortality rate at 6-59 months, effect of VAS, moral value, the grantee-level, intervention-level, leverage and funging adjustments) against the row's own label, same column throughout. Recomputed rows 11, 13, 16, 19, 21, 24, 27, 28, 37 and 38 for all 33 location columns: no mismatch; the final estimate in row 37 equals Main CEA row 153 and the cost per life saved in row 38 equals Main CEA row 174 in every column, so the simple version reproduces the full model. Percentile inputs (rows 43-62): 372 links to 'Sensitivity analysis' each read the column of the same location, the right percentile (25th above, 75th below) and a row with the same label, and show that cell's value. The Togo and Uganda columns are the exception, already filed as simple-cea-an43-reads-deleted-tab.",
+  "not_checked": "The percentile values themselves (Sensitivity analysis tab). Whether 'cost per person reached' should be labelled a cost per child-year of VAS (wording only; the arithmetic reproduces the main model).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Simple CEA!H15",
+        "Simple CEA!H34"
+      ],
+      "suspicion": "In the all-locations column these two cells read Main CEA rows 58 (total deaths averted) and 145 (overall leverage and funging) where the location columns read rows 54 and 143.",
+      "why_dismissed": "Both show '-' and nothing reads them; leftover references in a placeholder column."
+    },
+    {
+      "cells": [
+        "Simple CEA!I38:AO38"
+      ],
+      "suspicion": "The formula contains 'Main CEA'!I58/SUM('Main CEA'!I58), a ratio that is always 1.",
+      "why_dismissed": "A vestige of a version with several age groups; harmless, and row 38 matches Main CEA row 174."
+    },
+    {
+      "cells": [
+        "Simple CEA!AN43:AO62"
+      ],
+      "suspicion": "Togo and Uganda read a tab named 'Sensitivity analysis (old)' and show #REF!.",
+      "why_dismissed": "Already filed (simple-cea-an43-reads-deleted-tab, which covers AN43:AO70); not filed again."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
