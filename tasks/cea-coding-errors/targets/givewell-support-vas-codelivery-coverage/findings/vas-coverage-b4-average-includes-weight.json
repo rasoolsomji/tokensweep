@@ -1,0 +1,49 @@
+{
+  "id": "vas-coverage-b4-average-includes-weight",
+  "snapshot": "05b20a619d90",
+  "unit": "vas-coverage-r0001-r0016",
+  "category": "range-error",
+  "cells": [
+    "VAS coverage!B4"
+  ],
+  "claim": "The across-state average of 2018 DHS coverage runs to column N and so includes the source weight in M4 (0.05) as if it were an eleventh state, giving 0.397 where the ten states average 0.432.",
+  "evidence": [
+    {
+      "cell": "VAS coverage!B4",
+      "formula": "=AVERAGE(C4:N4)"
+    },
+    {
+      "cell": "VAS coverage!B4",
+      "value": 0.397
+    },
+    {
+      "cell": "VAS coverage!M4",
+      "value": 0.05
+    },
+    {
+      "cell": "VAS coverage!B6",
+      "formula": "=AVERAGE(C6:L6)"
+    },
+    {
+      "cell": "VAS coverage!B8",
+      "formula": "=AVERAGE(C8:L8)"
+    }
+  ],
+  "expected": "=AVERAGE(C4:L4), the ten state columns, as in rows 6 and 8.",
+  "proposed_fix": [
+    {
+      "cell": "VAS coverage!B4",
+      "formula": "=AVERAGE(C4:L4)"
+    }
+  ],
+  "explanation": "Column B holds the average across the ten states (C:L) for each source. The averages for the other sources stop at column L (B6, B8) or earlier where data run out (B12). B4's range continues to N4: column M is the weight assigned to the source (0.05) and column N a text note. AVERAGE ignores the text but counts the weight, so the result is (4.317 + 0.05)/11 = 0.397 instead of 4.317/10 = 0.4317. Nothing reads B4: the weighted averages in row 14 are built from the state cells, and the model copies only row 16 for six states, so the slip stays on the page.",
+  "impact": {
+    "size": "latent",
+    "basis": "Step 1, this workbook: recalc.py --set 'VAS coverage!B4==AVERAGE(C4:L4)' gives B4 0.397 -> 0.4317; B14 and the cells the model copies (D16:F16 and the rest of row 16) do not move. Step 2: no model cell uses B4 (the vitamin A model's Inputs!AF161:AK161 come from row 16), so there is nothing to recompute; the displayed DHS average is simply wrong."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
