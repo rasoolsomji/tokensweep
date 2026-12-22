@@ -1,0 +1,35 @@
+{
+  "unit": "exit-date-r0001-r0049",
+  "snapshot": "29c81d121ad3",
+  "completed": true,
+  "checked": "All 2,544 formulas, by rebuilding the tab independently. Inputs (J5:J9) read the embedded model's cost per child, treatment effect, discount rate and benchmark by label. Each of the 13 state blocks (rows 23-49, seven columns) was recomputed from its base-year coverage and value per child with the tab's own rules (unvaccinated share falling 5% a year, increase = unvaccinated share x treatment effect, children in the target population, children counterfactually vaccinated, value, cost-effectiveness rounded to one decimal): 2,429 cells, no mismatch. For the nine existing states the base values are looked up in the embedded Main CEA by the block's own state name (every MATCH points at its own block header); for the four prospective states they are typed from the September 2024 model, as the notes say. Summary rows 14-18: each state's formulas read its own block's columns, and the exit year, children enrolled, children counterfactually vaccinated and whole-period cost-effectiveness were recomputed for all 13 states with no mismatch. Found one inconsistency in how the value per child is discounted after the grant period (filed).",
+  "not_checked": "The typed base values for Niger, Niger cohorts 32 & 36, Taraba and Yobe against the September 2024 model, which is not in the repository (the model copy embedded in this workbook and the current model both give somewhat different figures, as expected for other versions). The 8x exit threshold and the 5%-a-year coverage assumption (judgements).",
+  "findings": [
+    "exit-date-k26-discount-starts-a-year-early"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Exit Date!CC24:CC49",
+        "Exit Date!CK24:CK49",
+        "Exit Date!CS24:CS49",
+        "Exit Date!DA24:DA49"
+      ],
+      "suspicion": "In the prospective-state blocks, 'children in target population' divides the previous row's enrolment ($D23 on row 24, and so on) where the existing-state blocks use the same row's.",
+      "why_dismissed": "Column D is the same number in every year (grant size / a constant cost per child), so the offset changes nothing today."
+    },
+    {
+      "cells": [
+        "Exit Date!J16"
+      ],
+      "suspicion": "Bauchi uses relative references (J6/J5) where the other states use $J$6/$J5.",
+      "why_dismissed": "In column J they are the same cells."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
