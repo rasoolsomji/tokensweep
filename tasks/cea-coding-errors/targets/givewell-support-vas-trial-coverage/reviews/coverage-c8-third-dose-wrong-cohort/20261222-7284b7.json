@@ -1,0 +1,17 @@
+{
+  "finding": "coverage-c8-third-dose-wrong-cohort",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "D7 gives 26386 second-dose recipients. Independently summing the four categories in D8 gives that same starting cohort. Excluding deaths and xerophthalmia leaves just the 24978 dosed and 1181 missed. C8 instead starts with the dosed subset and subtracts the other categories again. C7 uses the entering cohort correctly. I reproduced the correction directly as dosed divided by dosed plus missed.",
+  "impact_check": "C8=24978/(24978+1181) moved C8 from 0.9522847562 to 0.9548530143 and G17 from 0.8817054658 to 0.8818559933. I used that exact displayed G17 instead of the slightly different number in the finding's second step. VAS Main CEA I153 went 6.851640881 → 6.850655601 and AM153 13.01602859 → 13.014129.",
+  "evidence": [
+    {
+      "cell": "Coverage!C8",
+      "formula": "=(24978-1181-59-168)/(24978-168-59)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
