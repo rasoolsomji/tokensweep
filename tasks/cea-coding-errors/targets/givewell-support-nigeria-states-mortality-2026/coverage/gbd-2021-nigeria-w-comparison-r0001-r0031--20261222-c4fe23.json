@@ -1,0 +1,30 @@
+{
+  "unit": "gbd-2021-nigeria-w-comparison-r0001-r0031",
+  "snapshot": "c4816abfa780",
+  "completed": true,
+  "checked": "All 822 formulas; a second pass by my model family (the first was by an earlier run). Lookups: for each of the 37 state columns I rebuilt the 11 lookups into the pasted GBD 2021 data from their keys (state, cause, unit, age band). Every key combination occurs exactly once in the data (so no lookup can return a second row), every lookup is keyed on its own column's header, and all stored values match. State calculations (populations backed out from deaths and rates, 1-59 month deaths and rate, population shares): 740 checks in total with the lookups, no mismatch. The three Overall columns: each sums or averages exactly its own group of states (11, 13 and 13 columns; the Global Fund list matches the note on P1), and each weighted average uses the population row that matches its age band (rows 9, 10, 11, 21, 24); 43 checks, no mismatch. The typed GBD 2023 comparison row (row 14) equals row 20 of the Nigeria 2023 tab for the same state in all 37 columns. The GBD 2023 incidence lookup (row 30) has one matching row per state and returns it; the two percentage-difference rows recompute.",
+  "not_checked": "Row 25 (total population, typed from an unpublished IHME file cited in the note on C25). It differs by up to 2.5% from the population implied by GBD's all-age malaria deaths and rate, which is expected from a different source.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "GBD 2021 Nigeria w comparison!D9:D10"
+      ],
+      "suspicion": "The first Overall column leaves the two population rows blank where the other two Overall columns sum them.",
+      "why_dismissed": "Nothing reads D9 or D10; the weighted averages in D5 and D6 take the state cells directly. Presentation only."
+    },
+    {
+      "cells": [
+        "GBD 2021 Nigeria w comparison!R5:R29"
+      ],
+      "suspicion": "The state of Niger shares its name with the country, so a lookup by name could pick up the country's rows.",
+      "why_dismissed": "The pasted data blocks this tab reads hold only Nigerian states (37 locations in each), so each key matches one row."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
