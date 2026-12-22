@@ -10,12 +10,12 @@ Active targets only. Units are those with formulas.
 |---|---|
 | Units audited at least once | 387 of 387 |
 | Units audited by two model families | 110 of 387 |
-| Findings | 255 |
+| Findings | 256 |
 | Confirmed twice | 70 |
 | Confirmed once | 116 |
 | Disputed | 16 |
 | Refuted | 3 |
-| Unreviewed | 50 |
+| Unreviewed | 51 |
 
 ## Models
 
@@ -80,7 +80,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-net-usage-gbd-2021`](givewell-support-net-usage-gbd-2021/README.md) | GBD 2021 - Net usage estimates | `givewell-itn-2026` | 2 | 3 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`givewell-support-pbo-content-decline`](givewell-support-pbo-content-decline/README.md) | GW's Analysis of PBO content declines relative to standard nets, December 2024 | `givewell-itn-2026` | 2 | 3 of 3 | 0 of 3 | 2 | 0 of 2 |
 | [`givewell-support-smc-coverage-in-trials`](givewell-support-smc-coverage-in-trials/README.md) | SMC coverage in RCTs | `givewell-smc` | 2 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
-| [`givewell-support-smc-coverage-surveys`](givewell-support-smc-coverage-surveys/README.md) | GiveWell's summary of Malaria Consortium SMC Coverage Surveys [2022] (public) | `givewell-smc` | 2 | 21 of 21 | 0 of 21 | 18 | 6 of 18 |
+| [`givewell-support-smc-coverage-surveys`](givewell-support-smc-coverage-surveys/README.md) | GiveWell's summary of Malaria Consortium SMC Coverage Surveys [2022] (public) | `givewell-smc` | 2 | 21 of 21 | 0 of 21 | 19 | 6 of 19 |
 | [`givewell-support-smc-indirect-effects`](givewell-support-smc-indirect-effects/README.md) | GW's analysis of the indirect effects of Malaria Consortium's SMC programs relative to Cisse et al. 2016 (public) | `givewell-smc` | 2 | 2 of 2 | 0 of 2 | 2 | 2 of 2 |
 | [`givewell-support-smc-subnational-mortality`](givewell-support-smc-subnational-mortality/README.md) | GiveWell's analysis of subnational mortality rates for SMC, 2024 (public) | `givewell-smc` | 2 | 6 of 6 | 0 of 6 | 5 | 0 of 5 |
 | [`givewell-support-itn-durability`](givewell-support-itn-durability/README.md) | GW's analysis of ITN durability, December 2024 | `givewell-itn-2026` | 3 | 8 of 8 | 0 of 8 | 13 | 4 of 13 |
