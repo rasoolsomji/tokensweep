@@ -1,0 +1,57 @@
+{
+  "id": "main-cea-an169-reads-total-recipients",
+  "snapshot": "2fc81754b07e",
+  "unit": "main-cea-r0124-r0174",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!AN169:AO169"
+  ],
+  "claim": "For Togo and Uganda, the count of people who would not have received VAS otherwise starts from all people receiving VAS (row 41) instead of the additional people (row 43) that the other 31 locations use, so it is 43% too high and the cost per person counterfactually reached is 30% too low.",
+  "evidence": [
+    {
+      "cell": "Main CEA!AN169",
+      "formula": "=AN41*(1+AN$160)"
+    },
+    {
+      "cell": "Main CEA!AO169",
+      "formula": "=AO41*(1+AO$160)"
+    },
+    {
+      "cell": "Main CEA!AM169",
+      "formula": "=AM43*(1+AM$160)"
+    },
+    {
+      "cell": "Main CEA!I169",
+      "formula": "=I43*(1+I$160)"
+    },
+    {
+      "cell": "Main CEA!AN43",
+      "formula": "=AN41*(1-AN42)"
+    },
+    {
+      "cell": "Main CEA!AN170",
+      "formula": "=AN22/AN169"
+    },
+    {
+      "cell": "Main CEA!AN170",
+      "value": 2.908119365
+    }
+  ],
+  "expected": "=AN43*(1+AN$160) and =AO43*(1+AO$160), as in I169:AM169.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!AN169:AO169",
+      "formula": "=AN43*(1+AN$160)"
+    }
+  ],
+  "explanation": "Row 169 is labelled 'Total people receiving vitamin A supplements who wouldn't have received VAS otherwise'. In columns I:AM it takes row 43, 'Additional people under age 5 receiving a year of VAS as a result of the program' (row 41 less the share who would get VAS without campaigns, row 42), and applies the overall adjustment for program outputs (row 160). In the last two columns, Togo (AN) and Uganda (AO), it takes row 41, 'Total people under age 5 receiving a year of VAS', which still includes the 30% who would have been covered anyway (AN42 and AO42 are 0.3). A scan of every row of Main CEA for columns that break the row's pattern found only this row. Row 170, the cost per person counterfactually receiving VAS, divides spending by row 169 and so is understated for the two countries. The lives-saved results do not pass through row 169 (row 173 starts from row 105), so cost-effectiveness and cost per life saved are unaffected. The same two columns are the ones whose Simple CEA percentile inputs point at a deleted tab (finding simple-cea-an43-reads-deleted-tab), which suggests they were added or edited apart from the rest.",
+  "impact": {
+    "size": "none",
+    "basis": "The headline outputs do not move: with --set 'Main CEA!AN169:AO169==AN43*(1+AN$160)', Main CEA!AN153 stays 4.658564093 and AN174 stays 14320.21344. The two rows that do change are outputs of their own section: AN169 343864.8399 -> 240705.388 and AO169 303799.671 -> 212659.7697 (-30%); AN170 2.908119365 -> 4.154456236 and AO170 3.2916428 -> 4.702346858 (+42.9%). Nothing else in the workbook reads rows 169-170."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
