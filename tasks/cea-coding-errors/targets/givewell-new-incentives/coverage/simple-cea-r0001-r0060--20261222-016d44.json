@@ -1,0 +1,40 @@
+{
+  "unit": "simple-cea-r0001-r0060",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "All formula rows of the unit across H:AV. Rows 4-42 (the simple CEA): each row is one relative pattern across the 40 locations. Read the label of every Main CEA and LeverageFunging row they read (Main CEA 16, 21, 36, 43, 46, 48, 61, 74, 87, 124, 166-171, 177, 208, 228, 242, 256; LeverageFunging 95, 96): each is the quantity the simple row names, including the two that share one relative offset (rows 37 and 38 read rows 95 and 96, leverage and funging). Row 41 uses the all-locations cell $H36 for grantee-level factors, which is where that adjustment lives (I36:AV36 are dashes). Two reconciliations in all 40 columns: row 41, the simple CEA's final cost-effectiveness, equals Main CEA row 242 exactly, and row 42, its cost per life saved, equals Main CEA row 264 exactly. Rows 47-60 (25th percentile inputs): all 202 links to 'Confidence intervals' checked by script: each reads the block of the same state, the column headed '25th', and the row with the same label (two labels differ only in 'age 5' against 'age five'); the 24 locations without confidence intervals hold dashes.",
+  "not_checked": "The Confidence intervals tab's own calculations. Rows 61 onward (75th percentile block and script-written results).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Simple CEA!I47:AV60"
+      ],
+      "suspicion": "Mechanical leads: the formula changes across the row (each column reads a different column of Confidence intervals).",
+      "why_dismissed": "That tab has three columns per location and only 16 locations, so the offsets differ by design; every link was checked against the state name and percentile header."
+    },
+    {
+      "cells": [
+        "Simple CEA!I51:Q52",
+        "Simple CEA!I56:AV57"
+      ],
+      "suspicion": "Spacer and heading rows inside the percentile block carry link formulas in some columns.",
+      "why_dismissed": "They read the matching spacer and heading rows of Confidence intervals and return blanks; left over from filling the block down."
+    },
+    {
+      "cells": [
+        "Simple CEA!H10:AV10",
+        "Simple CEA!H15:AV15",
+        "Simple CEA!H35:AV35"
+      ],
+      "suspicion": "Mechanical leads: labels differ from the Main CEA rows read.",
+      "why_dismissed": "Shorter names for the same quantities (cost per infant enrolled, efficacy of full vaccination, total intervention-level adjustment)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
