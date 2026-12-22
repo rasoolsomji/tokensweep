@@ -1,0 +1,61 @@
+{
+  "id": "calculation-nigeria-2021-g8-weighted-by-coverage",
+  "snapshot": "a5a5f1c34b06",
+  "unit": "results-analysis-2015-2021-r0234-r0280",
+  "category": "wrong-reference",
+  "cells": [
+    "Calculation Nigeria 2021 post-c!G8"
+  ],
+  "claim": "The cycle 5 coverage for Nigeria's five-cycle states (G8) is an average of the three states' figures weighted by their cycle 1 coverage percentages (C5:C7) instead of by their target populations (B5:B7), which every other weighted average on the tab uses.",
+  "evidence": [
+    {
+      "cell": "Calculation Nigeria 2021 post-c!G8",
+      "formula": "=AVERAGE.WEIGHTED(G5:G7,C$5:C$7)"
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!F8",
+      "formula": "=AVERAGE.WEIGHTED(F5:F7,B$5:B$7)"
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!G13",
+      "formula": "=AVERAGE.WEIGHTED(G9:G12,B9:B12)"
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!B4",
+      "value": "Target population, 3-59 months"
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!C4",
+      "value": "EoC cycle 1"
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!C5",
+      "value": 0.812
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!B5",
+      "value": 384155
+    },
+    {
+      "cell": "Results Analysis (2015-2021)!E279",
+      "formula": "='Calculation Nigeria 2021 post-c'!G8"
+    }
+  ],
+  "expected": "G8 should weight by target population like C8:F8 beside it: =AVERAGE.WEIGHTED(G5:G7,B$5:B$7), which gives 0.9622588361 where the cell shows 0.9624458157.",
+  "proposed_fix": [
+    {
+      "cell": "Calculation Nigeria 2021 post-c!G8",
+      "formula": "=AVERAGE.WEIGHTED(G5:G7,B$5:B$7)"
+    }
+  ],
+  "explanation": "Row 8 gives the five-cycle states' coverage for each cycle as a population-weighted average of Kogi, Nasarawa and Plateau. C8 to F8 take their weights from B$5:B$7, the target populations. The weight range is anchored on its rows but not its column, so filling the formula one cell to the right moves the weights to the next column; in G8 they have moved to C$5:C$7, which holds cycle 1 coverage (81.2%, 89.3%, 88.8%). Those three numbers are close to each other, so G8 is in effect a near-plain average of the three states, although Plateau has twice Kogi's target population. The matching cell for the four-cycle states (G13) and the all-Nigeria cell (G14) use populations.",
+  "impact": {
+    "size": "small",
+    "basis": "No model in the repository copies these cells, so no headline result changes. Within the workbook the effect today is very small because the three states' cycle 5 figures are close (95.9%, 97.0%, 95.8%). recalc.py with the proposed formula: G8 0.9624458157 -> 0.9622588361 (-0.019%); Results Analysis (2015-2021)!E279, G279 and E303 the same; E280 0.8560891631 -> 0.8560517672; G280 0.8820903274 -> 0.8820529315; post-cycle person-months for the five-cycle states (E304) 8080792.227 -> 8080461.817; the 2021 gap between the two survey methods (B311) 0.05520619248 -> 0.05519746074. The error grows with the spread between states: with Kogi's cycle 5 figure set to 0.8 as a test, the formula as written gives 0.9126 and the population-weighted formula 0.9277."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
