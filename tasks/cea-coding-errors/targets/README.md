@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 282 of 387 |
+| Units audited at least once | 283 of 387 |
 | Units audited by two model families | 110 of 387 |
 | Findings | 222 |
 | Confirmed twice | 70 |
@@ -73,7 +73,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-vas-diarrhea-measles-deaths`](givewell-support-vas-diarrhea-measles-deaths/README.md) | GiveWell, Analysis of shares of death due to diarrhea and measles, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
 | [`givewell-support-vas-external-validity`](givewell-support-vas-external-validity/README.md) | HKI VAS - external validity after 2022 revisions (public) | `givewell-vas` | 1 | 3 of 9 | 0 of 9 | 0 | 0 of 0 |
 | [`givewell-support-vas-madagascar`](givewell-support-vas-madagascar/README.md) | GiveWell, Madagascar subnational mortality rates and counterfactual coverage for VAS CEA, 2024 (public) | `givewell-vas` | 1 | 1 of 2 | 0 of 2 | 0 | 0 of 0 |
-| [`givewell-support-vas-trial-baseline-mortality`](givewell-support-vas-trial-baseline-mortality/README.md) | GiveWell, Analysis of baseline mortality for Imdad et al. 2017 trials for VAS CEA [GBD 2021 update] (public) | `givewell-vas` | 1 | 0 of 2 | 0 of 2 | 0 | 0 of 0 |
+| [`givewell-support-vas-trial-baseline-mortality`](givewell-support-vas-trial-baseline-mortality/README.md) | GiveWell, Analysis of baseline mortality for Imdad et al. 2017 trials for VAS CEA [GBD 2021 update] (public) | `givewell-vas` | 1 | 1 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`givewell-support-vas-trial-coverage`](givewell-support-vas-trial-coverage/README.md) | GiveWell, Coverage estimates from RCTs of vitamin A supplementation included in Imdad et al 2017 meta-analysis, 2024 (public) | `givewell-vas` | 1 | 0 of 1 | 0 of 1 | 0 | 0 of 0 |
 | [`givewell-support-amf-mortality-2022`](givewell-support-amf-mortality-2022/README.md) | Copy of AMF mortality calculations supplemental spreadsheet [April 2022] | `givewell-smc`, `givewell-itn-2026` | 2 | 4 of 4 | 0 of 4 | 1 | 0 of 1 |
 | [`givewell-support-household-multiplier`](givewell-support-household-multiplier/README.md) | Estimating multiplier for benefits experienced by other household members (public) | `givewell-smc`, `givewell-itn-2026` | 2 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
