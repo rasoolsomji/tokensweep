@@ -1,0 +1,31 @@
+{
+  "unit": "sensitivity-analysis-r0001-r0041",
+  "snapshot": "3157f3345b78",
+  "completed": true,
+  "checked": "All 1,251 formulas; a second pass by my model family (the first was by an earlier run). Links: row 5 reads Main CEA row 193 in the column of the same location for all 20 blocks; rows 29 to 39 read the Confidence intervals row with the identical label in their own column (apart from the DRC shift in rows 38 and 39, which is already filed); the two looked-up rows (30 and 38) use labels that occur once in the Simple CEA; rows 40 and 41 read the Main CEA cells their labels name; E9:E22 repeat E28:E41 in order. Imports (rows 9 to 22 and 25, 16 locations): all 480 formulas are identical to the first block's apart from their own header cells, take column D for the 25th and E for the 75th percentile, and filter on their own row's label. New in this pass: I compared every stored scenario result with what the model's own Simple CEA gives when the one parameter is set to the percentile value shown lower on the tab (288 results). They differ by up to 15% (see the lead below), but the tab's note explains why they need not agree: each result is a simulation mean with the other parameters varying, not a single recalculation.",
+  "not_checked": "The simulation workbook is not public, so the distributions it uses and its own copy of the model could not be read; the comparison above is the internal-consistency check the README allows. Row 25 (overall 25th and 75th percentiles) only checked to bracket row 5.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Sensitivity analysis!F18:BM18",
+        "Sensitivity analysis!F20:BM20"
+      ],
+      "suspicion": "The simulation appears to be set up in two different ways across locations. Backing out the simulation's mean for the grantee-level adjustment from row 18 gives about -0.080 (the best guess) for Burkina Faso, Chad, Côte d'Ivoire, Nampula and Karamoja (-0.0775 to -0.0807), but -0.111 to -0.114 for the nine Nigerian states, Northern Bahr El Ghazal and Togo. The second group is what a normal distribution cut off at zero would give (-0.113). The funging row shows the same split: for ten of the eleven the implied mean is within 0.005 of the zero-bounded prediction (Bauchi -0.254 implied, -0.252 predicted, best guess -0.185; Togo is the exception), while for the five it is within 0.013 of the best guess. As a result, for the eleven locations the grantee row is 3.5% to 3.8% higher, and the funging row 1% to 9% higher, than a single recalculation at the percentile value would give, and those rows are not comparable with the same rows for the other five.",
+      "why_dismissed": "The difference is inside a workbook I cannot see, both set-ups are defensible modelling choices, and the tab's note says results are simulation means rather than recalculations. I cannot show which set-up is intended or that either is a mistake. A person with access to the simulation workbook could check whether the two groups of location tabs were meant to use different distribution bounds."
+    },
+    {
+      "cells": [
+        "Sensitivity analysis!F10:BM10"
+      ],
+      "suspicion": "The cost-per-child results are 2.4% to 15% lower than the model gives at the percentile cost (Chad: 17.98 shown against 16.36/0.8 = 20.45), by the same factor at both percentiles, which could mean the simulation ran on older costs.",
+      "why_dismissed": "The direction is what the method predicts: cost enters as a divisor, so the simulation's mean cost-effectiveness sits above the best-guess value and results expressed relative to that mean come out lower. The size is not fully explained, though: locations with the same plus or minus 30% range show gaps from 6.5% (Borno) to 14.9% (Kogi). That could be simulation noise (the reciprocal of a widely spread cost is heavy-tailed) or costs in the simulation's copy that differ from the current model; the snapshot cannot tell these apart, so I did not file it. Worth a look by someone who can open the simulation workbook."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For imported simulation results, the useful internal-consistency check is to back out the simulation's implied mean for each parameter from the two percentile results (they give the same answer when the result is a ratio to a common base) and compare it with the best guess. Reading the tab's method note first matters: these are conditional means, so a gap is not by itself evidence of a stale run.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
