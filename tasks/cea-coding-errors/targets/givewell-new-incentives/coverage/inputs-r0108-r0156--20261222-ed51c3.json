@@ -1,0 +1,23 @@
+{
+  "unit": "inputs-r0108-r0156",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "All formula rows of the unit (111-114, 118-123, 127-132, 136-143, 147-153) in the 40 location columns. Rebuilt every GBD lookup independently of the formulas: for each row I took the cause from its section and the age band from its label, looked the state up in the matching pasted table on 'GBD estimates' (probabilities of death in columns B:G, deaths under 5 in columns K:R; the under-1 rows add early neonatal, late neonatal and post-neonatal deaths) and compared with the stored value. All 1,147 lookups in the 37 state columns agree, so every formula has the cause, age band, table and state its label calls for. Neither table has a duplicate key, and no formula's range (some stop at row 1371, others at 1713) ends before the row it needs. The three cohort columns (Kaduna cohort 17, the two Niger cohorts) are plain copies of their parent state's column in every row (=AG, =AL, =AM). The typed parameters in column H (rows 115, 124, 133, 144, 154-156) sit in the all-locations column with dashes in the state columns.",
+  "not_checked": "The pasted GBD figures against GBD (the probability table is described as preliminary and unpublished). The assumed shares in H124, H133, H144 and H154 and the etiology shares in H155:H156 against the analysis they cite.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Inputs!I111:AV153"
+      ],
+      "suspicion": "The lookup ranges end at row 1371 in some formulas and row 1713 in others.",
+      "why_dismissed": "The probability table ends at row 1371 and the deaths table at 1713; the deaths formulas with the shorter range read causes whose rows all lie above 1371. Checked for every cell: no needed row falls outside its formula's range. Worth extending if rows are ever appended."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For lookup-heavy units, rebuilding the lookups from the row labels (cause, age, state) and comparing with stored values checks all the formulas at once and is quicker than reading them; my first attempt to parse the exported formula text gave a false alarm that trace.py's recovered formula cleared.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
