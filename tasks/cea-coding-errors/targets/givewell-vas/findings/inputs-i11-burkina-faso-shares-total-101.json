@@ -1,0 +1,90 @@
+{
+  "id": "inputs-i11-burkina-faso-shares-total-101",
+  "snapshot": "2fc81754b07e",
+  "unit": "inputs-r0001-r0059",
+  "category": "transcription-error",
+  "cells": [
+    "Inputs!I11:I15"
+  ],
+  "claim": "Burkina Faso's five cost shares (grantee 0.53, Nutrition International 0.05, other philanthropic actors 0.08, government financial 0.15, government in-kind 0.20) add up to 1.01, because each was rounded to two decimals when copied from the Helen Keller cost workbook, where they are 0.5270, 0.0492, 0.0754, 0.1484 and 0.2 and add up to 1. The model's formulas do not divide by the total, so the extra point lowers Burkina Faso's cost-effectiveness by about 1%.",
+  "evidence": [
+    {
+      "cell": "Inputs!I11",
+      "value": 0.53
+    },
+    {
+      "cell": "Inputs!I12",
+      "value": 0.05
+    },
+    {
+      "cell": "Inputs!I13",
+      "value": 0.08
+    },
+    {
+      "cell": "Inputs!I14",
+      "value": 0.15
+    },
+    {
+      "cell": "Inputs!I15",
+      "value": 0.2
+    },
+    {
+      "source": "1pRFiPGPqK",
+      "cell": "Summary!C18",
+      "value": 0.526958368
+    },
+    {
+      "source": "1pRFiPGPqK",
+      "cell": "Summary!C19",
+      "value": 0.04920765065
+    },
+    {
+      "source": "1pRFiPGPqK",
+      "cell": "Summary!C20",
+      "value": 0.07540756498
+    },
+    {
+      "source": "1pRFiPGPqK",
+      "cell": "Summary!C21",
+      "value": 0.1484264163
+    },
+    {
+      "source": "1pRFiPGPqK",
+      "cell": "Summary!C22",
+      "value": 0.2
+    },
+    {
+      "cell": "Main CEA!I36",
+      "formula": "=(I29/I19)*I35"
+    }
+  ],
+  "expected": "The unrounded shares from the cited workbook (Summary!C18:C22 of 'GiveWell, Helen Keller Intl cost per supplement, 2024 v2'), which total exactly 1: 0.526958368, 0.04920765065, 0.07540756498, 0.1484264163 and 0.2.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!I11",
+      "value": 0.526958368
+    },
+    {
+      "cell": "Inputs!I12",
+      "value": 0.04920765065
+    },
+    {
+      "cell": "Inputs!I13",
+      "value": 0.07540756498
+    },
+    {
+      "cell": "Inputs!I14",
+      "value": 0.1484264163
+    }
+  ],
+  "explanation": "Rows 11-15 split the total cost of a campaign between five payers, and the model builds total spending, each payer's contribution and the cost per child from them (Main CEA rows 12-36 and the LeverageFunging tab read the five cells directly; nothing rescales them to their sum). I summed the five shares for all 33 locations: 32 total exactly 1 and Burkina Faso totals 1.01. Each Burkina Faso value is the correctly rounded version of its source cell, so no single cell is mistyped; it is the only location with five non-zero payers, and four of the five happen to round upwards (0.527 to 0.53, 0.0492 to 0.05, 0.0754 to 0.08, 0.1484 to 0.15). The effect is that costs are attributed that nobody pays: cost per child reached comes out 1.2% too high. The other locations are rounded to two decimals as well, but their two non-zero Helen Keller shares still total 1, so their rounding only shifts a little between payers and is not reported here. Filed under the task's rule for rounded shares that no longer total 100%.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Inputs!I11:I14 set to the unrounded shares (I15 is already exact): Main CEA!I153 6.851640881 -> 6.918343645 (+0.97%), cost per life saved Main CEA!I174 11,002 -> 10,896 (-0.96%), cost per child reached Main CEA!I36 2.3425 -> 2.3141 (-1.2%). Only the Burkina Faso column changes. For comparison, keeping the rounded shares but dividing each by 1.01 gives +0.82% on I153."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
