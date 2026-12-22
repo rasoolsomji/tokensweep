@@ -1,0 +1,40 @@
+{
+  "unit": "calculations-r0001-r0035",
+  "snapshot": "be0393a309c5",
+  "completed": true,
+  "checked": "All 20 formulas. The four country blocks share one pattern: expected supplements = target population x coverage (B2) x years (B3) x rounds (B4); budget per supplement = Nutrition International's three-year budget / supplements; total cost = that / (1 - in-kind share, $B$5). Target populations: read the 'NI target populations' tab: B2 Angola, B3 Chad, B4 Togo, B5 Uganda, and each block reads its own country. Budgets: read the headers of 'Source Updated NI budget': the grand-total row is 16 and the three-year 'Total' columns are G (Uganda), R (Angola, second version), X (Chad) and AD (Togo); each block reads its own country's total. Recomputed Angola (24,496,430 supplements; 0.7010; 1.0015) and Togo (4,800,000; 0.76265; 1.0895) by hand; Togo's B29 is the 1.0895 the vitamin A model holds in Inputs!AN18. Totals: B32 adds the four budgets as used above, B33 reads the Chad grant total ('NI budget for Chad grant'!E15), B34 and B35 are the differences their labels describe.",
+  "not_checked": "The factor 0.45 applied to Togo's budget in B27 (see handoffs). The pasted budgets and target populations against Nutrition International's documents. The 30% in-kind share in B5, which follows the 2020 Helen Keller analysis; the same assumption in the model's Nutrition International columns is the subject of finding inputs-al15-in-kind-share-not-updated in givewell-vas.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Calculations!B9",
+        "Calculations!B15",
+        "Calculations!B21",
+        "Calculations!B33"
+      ],
+      "suspicion": "Mechanical leads: labels ('NI budget, Y1-Y3', 'Grant made for Chad') differ from the source row label ('Grand Total').",
+      "why_dismissed": "Each reads the grand total of the right country block."
+    },
+    {
+      "cells": [
+        "Source Updated NI budget!J2:N16"
+      ],
+      "suspicion": "The budget tab carries two Angola blocks and the calculation uses the second.",
+      "why_dismissed": "The first is headed as a separate version; nothing in the workbook says which is current, and the calculation's choice is at least consistent (it reads the block headed plainly 'Angola')."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": [
+        "Calculations!B27"
+      ],
+      "note": "Togo's budget is multiplied by 0.45 inside the formula (='Source Updated NI budget'!AD16*0.45) with no note, label or source saying why; the other three countries use the full budget. The factor more than halves Togo's cost per supplement (1.09 with it, 2.42 without) and that figure is in the vitamin A model (Inputs!AN18). It may well be deliberate (for example a share of the Togo budget attributable to vitamin A, or to a GiveWell-funded portion), but the workbook gives no way to tell; someone with access to GiveWell's notes should confirm it."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
