@@ -1,0 +1,63 @@
+{
+  "id": "karing-e19-weights-shifted-nine-rows",
+  "snapshot": "29c81d121ad3",
+  "unit": "karing-finetti-and-kuloszewsk-r0001-r0040",
+  "category": "range-error",
+  "cells": [
+    "Karing, Finetti, and Kuloszewsk!E19",
+    "Karing, Finetti, and Kuloszewsk!G19",
+    "Karing, Finetti, and Kuloszewsk!I19"
+  ],
+  "claim": "In the 'overall completion' block, three of the weighted averages (E19, G19, I19) take their weights from $D32:$D36, which are the mortality shares of five individual vaccine doses (Penta 1-3, PCV 1-2), not the five visit weights in $D$23:$D$27 that the other four cells of the row and the whole of row 10 use.",
+  "evidence": [
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!E19",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"AVERAGE.WEIGHTED(E14:E18,$D32:$D36)\"),0.016292101357252897)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!E19",
+      "value": 0.01629210136
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!F19",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"AVERAGE.WEIGHTED(F14:F18,$D$23:$D$27)\"),0.006715654997073376)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!E10",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"AVERAGE.WEIGHTED(E5:E9,$D23:$D27)\"),-0.030594638327635607)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!G19",
+      "value": -0.03763010781
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!I19",
+      "value": -0.01924595362
+    }
+  ],
+  "expected": "The visit weights, as in F19, H19 and J19: AVERAGE.WEIGHTED(E14:E18,$D$23:$D$27), which gives 0.0062 for E19, -0.0140 for G19 and -0.0099 for I19.",
+  "proposed_fix": [
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!E19",
+      "formula": "=AVERAGE.WEIGHTED(E14:E18,$D$23:$D$27)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!G19",
+      "formula": "=AVERAGE.WEIGHTED(G14:G18,$D$23:$D$27)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!I19",
+      "formula": "=AVERAGE.WEIGHTED(I14:I18,$D$23:$D$27)"
+    }
+  ],
+  "explanation": "Rows 5-9 and 14-18 give the study's results for five vaccination visits, and rows 10 and 19 average them with each visit's share of vaccine-preventable deaths, built in D23:D27 (visit 1 = BCG, visit 2 = the first Penta, PCV and rotavirus doses, and so on; the five shares sum to 1). Row 10 writes the weights as $D23:$D27 with relative rows. Row 19 is nine rows lower, and in E19, G19 and I19 the reference has moved by nine rows as well, to $D32:$D36: the per-dose table underneath, where those five cells are the first, second and third Penta doses and the first and second PCV doses. Those are not visit weights (they do not sum to 1, and they give the BCG visit the Penta-1 share). The percentage columns of the same row (F19, H19, J19) and D19 were written with absolute references and are right. Recomputing with the visit weights gives 0.0062, -0.0140 and -0.0099 where the cells show 0.0163, -0.0376 and -0.0192. Nothing reads row 19: the evidence tab takes only row 10 (timely completion).",
+  "impact": {
+    "size": "latent",
+    "basis": "The three cells show wrong weighted averages, but no formula reads them. recalc.py with the corrected formula in E19 changes it 0.01629 -> 0.00621 and leaves Post-Program Effects Evidence!G10 unchanged (-0.02821); the evidence tab reads F10, H10 and J10 only, so the post-program adjustment and the model are unaffected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
