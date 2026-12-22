@@ -1,0 +1,105 @@
+{
+  "id": "forward-looking-c6-coverage-rates-not-updated",
+  "snapshot": "f3ab467045d8",
+  "unit": "forward-looking-adjustment-202-r0001-r0034",
+  "category": "stale-value",
+  "cells": [
+    "Forward-looking adjustment (202!C6",
+    "Forward-looking adjustment (202!G6",
+    "Forward-looking adjustment (202!J6",
+    "Forward-looking adjustment (202!K6:T6"
+  ],
+  "claim": "The typed 'Estimated coverage' rates for FY25 are the fallback coverage rates of the previous version of this workbook's 'Supplements delivered' sheet; that sheet has since been updated with 2023-24 survey data, and for Burkina Faso (0.87 typed, now 0.821), Guinea (0.72, now 0.825), Niger (0.91, now 0.86) and the Nigerian states (0.94, now 0.946) the typed rates no longer match it, although the row's note says it uses 'the same coverage adjustment' as that sheet, based on 2022-24 data.",
+  "evidence": [
+    {
+      "cell": "Forward-looking adjustment (202!C6",
+      "value": 0.87
+    },
+    {
+      "cell": "Supplements delivered!I2",
+      "formula": "=IF(H2=\"No coverage survey\",MEDIAN(H$2:H$66),H2)"
+    },
+    {
+      "cell": "Supplements delivered!I2",
+      "value": 0.821
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Supplements delivered!I2",
+      "value": 0.87
+    },
+    {
+      "cell": "Forward-looking adjustment (202!G6",
+      "value": 0.72
+    },
+    {
+      "cell": "Supplements delivered!I73",
+      "value": 0.825
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Supplements delivered!I47",
+      "value": 0.715
+    },
+    {
+      "cell": "Forward-looking adjustment (202!J6",
+      "value": 0.91
+    },
+    {
+      "cell": "Supplements delivered!I122",
+      "value": 0.86
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Supplements delivered!I75",
+      "value": 0.913
+    },
+    {
+      "cell": "Forward-looking adjustment (202!K6",
+      "value": 0.94
+    },
+    {
+      "cell": "Supplements delivered!I162",
+      "value": 0.946
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Supplements delivered!I103",
+      "value": 0.9385
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Forward-looking adjustment (202!C6",
+      "value": 0.87
+    }
+  ],
+  "expected": "The country's current fallback coverage on 'Supplements delivered' (the median of its surveyed rows): 0.821 for Burkina Faso, 0.825 for Guinea, 0.86 for Niger and 0.946 for the Nigerian states; ideally linked to that sheet so the two cannot drift apart again.",
+  "proposed_fix": [
+    {
+      "cell": "Forward-looking adjustment (202!C6",
+      "value": 0.821
+    },
+    {
+      "cell": "Forward-looking adjustment (202!G6",
+      "value": 0.825
+    },
+    {
+      "cell": "Forward-looking adjustment (202!J6",
+      "value": 0.86
+    },
+    {
+      "cell": "Forward-looking adjustment (202!K6:T6",
+      "value": 0.946
+    }
+  ],
+  "explanation": "Row 6 converts each country's FY25 target population into supplements delivered, and so sets the FY25 cost per supplement in row 9, which the Summary blends 25:75 with the historical cost. The note on B6 says the rate is 'the same coverage adjustment from the \"Supplements delivered\" sheet (based on 2022-24 data where available)', but its link points at the earlier public version of the workbook (the 2024 v1 file, kept in sources/17STqrH5qj). On that earlier sheet the coverage used for unsurveyed rows was 0.87 for Burkina Faso (typed, no survey yet), 0.715 for Guinea, 0.913 for Niger, 0.9385 for Nigeria, 0.747 for Cameroon, 0.775 for Cote d'Ivoire, 0.911 for DRC and 0.824 for Mali: rounded to two decimals these are exactly the eight rates typed in row 6, and the earlier version's own row 6 holds the same numbers. In the current workbook 'Supplements delivered' has new survey rows, and the same fallback is now 0.821 for Burkina Faso, 0.825 for Guinea, 0.86 for Niger and 0.946 for Nigeria (unchanged for the other four). So the historical cost per supplement on the country tabs uses the updated coverage while the FY25 projection beside it still uses the old one; the wording of the note ('2022-24 data', where the FY26 and FY27 notes still say '2022-23') suggests the update was intended. I could not rule out that the earlier rates were kept on purpose, hence medium confidence. Rows 14 and 24 hold the same typed rates but only Cote d'Ivoire's FY26 figure is used downstream, and its rate has not changed.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Step 1, this workbook: recalc.py with C6=0.821, G6=0.825, J6=0.86 and K6:T6=0.946 moves the FY25 cost per supplement (row 9) by +5.97% (Burkina Faso), -12.7% (Guinea), +5.81% (Niger) and -0.63% (Adamawa), and the Summary's total adjusted cost per supplement (row 13) by +1.78% (C13 1.5411 -> 1.5686), -3.58% (G13 1.3612 -> 1.3124), +1.99% (J13 0.4866 -> 0.4963) and -0.07% to -0.23% for the ten Nigerian state columns. Step 2, the model (targets/givewell-vas, Inputs row 18 holds these costs): setting the 13 affected Inputs!18 cells to the recalculated values moves Main CEA row 153 by -1.43% for Burkina Faso (6.852 -> 6.753), +3.54% for Guinea (11.405 -> 11.809), -1.95% for Niger (79.13 -> 77.59) and +0.07% to +0.24% for the Nigerian states checked (Adamawa, Ebonyi, Kaduna)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
