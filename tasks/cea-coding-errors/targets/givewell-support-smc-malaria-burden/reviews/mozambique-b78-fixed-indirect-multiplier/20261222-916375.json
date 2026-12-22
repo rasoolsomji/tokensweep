@@ -1,0 +1,25 @@
+{
+  "finding": "mozambique-b78-fixed-indirect-multiplier",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find from the same model family as two earlier reviews, by a different run: auditing rows 49-78 of the currently-funded Chad tab as a second pass, I flagged the typed 1.75 in B78 before looking at what was filed. B76 is B74*(1+B75), so dividing B76 by 1.75 returns the direct share B74 only while B75 is 0.75; the cap in B77 is meant to limit direct plus indirect deaths to that share of all-cause mortality, which requires B77/B74-1 whatever B75 is. I compared B75 to B78 on all nine country tabs: the formula is identical on every one and B75 is 0.75 on every one, so nothing is wrong today, and no tab is currently capped (the highest B76 is DRC's 0.73 against a cap of 0.8).",
+  "impact_check": "recalc.py on this tab with B75 set to 1 and the cap B77 lowered to 0.3 so that it binds: B76 becomes 0.3059 and B78 as written returns 0.716, whereas the cap implies 0.3/0.15296-1 = 0.961. With the snapshot's inputs B78 is 0.75 on all nine tabs.",
+  "evidence": [
+    {
+      "cell": "Chad (currently funded areas)!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)"
+    },
+    {
+      "cell": "Chad (currently funded areas)!B76",
+      "formula": "=B74*(1+B75)"
+    },
+    {
+      "cell": "Chad (currently funded areas)!B75",
+      "value": 0.75
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
