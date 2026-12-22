@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 350 of 387 |
+| Units audited at least once | 351 of 387 |
 | Units audited by two model families | 110 of 387 |
-| Findings | 235 |
+| Findings | 236 |
 | Confirmed twice | 70 |
 | Confirmed once | 116 |
 | Disputed | 16 |
 | Refuted | 3 |
-| Unreviewed | 30 |
+| Unreviewed | 31 |
 
 ## Models
 
@@ -46,7 +46,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-new-incentives-coverage-surveys`](givewell-support-new-incentives-coverage-surveys/README.md) | GiveWell's analysis of vaccination coverage found in New Incentives' coverage surveys [November 2024] | `givewell-new-incentives` | 1 | 2 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`givewell-support-new-incentives-etiology`](givewell-support-new-incentives-etiology/README.md) | GW's analysis of disease etiology for lower respiratory infections and meningitis [October 2024] | `givewell-new-incentives` | 1 | 1 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`givewell-support-new-incentives-monitoring`](givewell-support-new-incentives-monitoring/README.md) | New Incentives monitoring results [January 2024] (public) | `givewell-new-incentives` | 1 | 3 of 6 | 0 of 6 | 0 | 0 of 0 |
-| [`givewell-support-new-incentives-post-program`](givewell-support-new-incentives-post-program/README.md) | GiveWell's analysis of post-program effects for New Incentives [October 2024] | `givewell-new-incentives` | 1 | 4 of 6 | 0 of 6 | 2 | 0 of 2 |
+| [`givewell-support-new-incentives-post-program`](givewell-support-new-incentives-post-program/README.md) | GiveWell's analysis of post-program effects for New Incentives [October 2024] | `givewell-new-incentives` | 1 | 5 of 6 | 0 of 6 | 3 | 0 of 3 |
 | [`givewell-support-new-incentives-self-report-bias`](givewell-support-new-incentives-self-report-bias/README.md) | GiveWell, Analysis of self-report bias in vaccine coverage sources for New Incentives, 2024 (public) | `givewell-new-incentives` | 1 | 1 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`givewell-support-nigeria-other-net-coverage`](givewell-support-nigeria-other-net-coverage/README.md) | GW's analysis of non-campaign, non-routine ITN coverage in Nigerian states | `givewell-itn-2026` | 1 | 1 of 1 | 1 of 1 | 1 | 0 of 1 |
 | [`givewell-support-nigeria-states-mortality-2026`](givewell-support-nigeria-states-mortality-2026/README.md) | [Nigeria orphan states] GW's subnational counterfactual mortality calculations [public] | `givewell-itn-2026` | 1 | 5 of 5 | 2 of 5 | 0 | 0 of 0 |
