@@ -1,0 +1,40 @@
+{
+  "unit": "post-program-botec-r0001-r0053",
+  "snapshot": "29c81d121ad3",
+  "completed": true,
+  "checked": "All 280 formulas in the 13 state columns E:Q. Rows whose formulas differ by column because each state has its own 8-column block on 'Exit Date' (3, 7, 9, 14): checked every reference against that tab's block headers: row 7 counts the state's own cost-effectiveness column, row 9 sums its 'children counterfactually vaccinated' column between the start year (2024 for current states, 2025 for prospective ones, as the note says) and the exit year, row 14 looks up its counterfactual-coverage column at the exit year, row 3 reads the state's cost-effectiveness. Row 8 divides the hypothetical grant by the cost per child ('Main CEA'!$H$16); row 25 reads one evidence figure for all states. The sibling arithmetic (rows 19-22, 31-34), the coverage reductions (26, 37, 38) and the summary (43-53) are uniform across columns (row 26's two spellings multiply the same three cells). Rebuilt rows 9 and 14 from the Exit Date tab and recomputed rows 4, 21, 26, 33, 38, 48, 52 and 53 for all 13 states: equal to the stored values, including the four the model copies (N4:Q4 = 0.147, 0.105, 0.297, 0.108). Found and filed the typed duration for Kebbi.",
+  "not_checked": "The Exit Date projections themselves and the evidence tab. The judgement inputs in rows 19, 20, 31, 32 and 37 (sibling counts, overlap shares, 50% fade-out). The copies of the model tabs kept in this workbook.",
+  "findings": [
+    "post-program-botec-k7-kebbi-duration-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Post-Program BOTEC!E7"
+      ],
+      "suspicion": "Bauchi's duration is wrapped in MAX(..., 10) and its range starts one row higher than the others.",
+      "why_dismissed": "The count is 16, so the floor does not bind, and the extra row is the text header; the result equals the plain count."
+    },
+    {
+      "cells": [
+        "Post-Program BOTEC!N20",
+        "Post-Program BOTEC!P20"
+      ],
+      "suspicion": "Niger and Taraba hold 0.1 where the other states hold 0.2.",
+      "why_dismissed": "The note on B20 says a smaller share applies when the enrolment window is shorter than 5 years; these are the two states with durations of 3 and 2 years."
+    },
+    {
+      "cells": [
+        "Post-Program BOTEC!E13:Q13"
+      ],
+      "suspicion": "Mechanical lead: start year 2024 in some columns and 2025 in others.",
+      "why_dismissed": "Current against prospective states, as the note on B13 explains."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
