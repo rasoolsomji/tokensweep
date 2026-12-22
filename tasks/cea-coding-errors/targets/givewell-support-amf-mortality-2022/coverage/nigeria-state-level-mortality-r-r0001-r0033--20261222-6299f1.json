@@ -1,0 +1,23 @@
+{
+  "unit": "nigeria-state-level-mortality-r-r0001-r0033",
+  "snapshot": "1d5c58945fc2",
+  "completed": true,
+  "checked": "All 660 formulas; a second pass by my model family (the first was by an earlier run). Lookups: the 13 lookup rows match on a key made by joining condition, age, state, measure, unit and year. I rebuilt that joined key for all 3,101 data rows: no joined key repeats, so the missing separators cause no collision (in particular the state Niger cannot pick up the country's rows, since the match is exact). Every lookup in the 24 state columns is keyed on its own header, has the same text as the first column's, and returns the data value divided by the factor its label implies (100 for rates per 1,000, 100,000 for prevalence shares); 312 checks, no mismatch. The typed all-cause rates in rows 3 and 4 equal the data's rates divided by 100 in all 24 columns. Calculations (populations backed out from deaths and rates, 1-59 month deaths and rates, under-5 and 5-14 populations) and the two Overall columns (each covers exactly its own group of states, with the population row that matches the age band as weights): 300 checks, no mismatch. The populations backed out by the all-cause route and the malaria route agree exactly.",
+  "not_checked": "The pasted GBD 2019 data against IHME's own tool (not held here).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Nigeria state-level mortality r!G33"
+      ],
+      "suspicion": "The README lists this cell (Kebbi's prevalence at age 5 to 14, 0.531429) as a match for the nets model's Inputs!R162 (0.53133), which would mean a prevalence had been typed into a row for indirect deaths per direct death.",
+      "why_dismissed": "The two numbers differ in the fourth significant figure, and R162 belongs to a series of state-specific ratios (0.51 to 0.73) that this tab does not produce. A chance near-match in the automatic matching, not a copy."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "README 'Where it is used': the match of givewell-itn-2026 Inputs!R162 to this tab's G33 is a coincidence (0.53133 against 0.531429) and could be dropped from the table.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
