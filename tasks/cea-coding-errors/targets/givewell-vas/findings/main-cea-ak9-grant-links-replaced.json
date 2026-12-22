@@ -1,0 +1,74 @@
+{
+  "id": "main-cea-ak9-grant-links-replaced",
+  "snapshot": "2fc81754b07e",
+  "unit": "main-cea-r0001-r0058",
+  "category": "hardcoded-value",
+  "cells": [
+    "Main CEA!AK9",
+    "Simple CEA!AF7:AK7"
+  ],
+  "claim": "Literal dashes in Main CEA AK9 and Simple CEA AF7:AK7 prevent the grant formulas from picking up location-specific amounts in Inputs row 8 when the shared grant is switched off.",
+  "evidence": [
+    {
+      "cell": "Main CEA!AJ9",
+      "formula": "=Inputs!AJ8"
+    },
+    {
+      "cell": "Main CEA!AK9",
+      "value": "-"
+    },
+    {
+      "cell": "Main CEA!AL9",
+      "formula": "=Inputs!AL8"
+    },
+    {
+      "cell": "Main CEA!AK19",
+      "formula": "=IF(AK9=\"-\",$H9/AK12,AK9/AK12)"
+    },
+    {
+      "cell": "LeverageFunging!AK8",
+      "formula": "=Inputs!AK8"
+    },
+    {
+      "cell": "Simple CEA!AE7",
+      "formula": "=Inputs!AE8"
+    },
+    {
+      "cell": "Simple CEA!AF7",
+      "value": "-"
+    },
+    {
+      "cell": "Simple CEA!AK7",
+      "value": "-"
+    },
+    {
+      "cell": "Simple CEA!AL7",
+      "formula": "=Inputs!AL8"
+    },
+    {
+      "cell": "Simple CEA!AF11",
+      "formula": "=IF(AF7=\"-\",$H7/AF10,AF7/AF10)"
+    }
+  ],
+  "expected": "Read Inputs row 8 in the same column for every location. Keep the existing shared grant as the default.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!AK9",
+      "formula": "=Inputs!AK8"
+    },
+    {
+      "cell": "Simple CEA!AF7:AK7",
+      "formula": "=Inputs!AF8"
+    }
+  ],
+  "explanation": "Inputs E8 describes the current common donation, which makes a dash and a link to the dash indistinguishable. Main CEA row 19 explicitly uses a local grant when present. The only missing link is for Abuja, even though LeverageFunging AK8 reads its local grant. In Simple CEA row 11 the same choice is available, but the six columns from Kaduna through Abuja always fall back to H7. Both blocks are flanked by working links. I tested a complete switch to local amounts so there is no ambiguity about precedence between simultaneous local and shared amounts. Even when the Main CEA link alone is restored, all six Simple CEA columns still fail.",
+  "impact": {
+    "size": "latent",
+    "basis": "Restoring the links with the current inputs leaves Main CEA AK153 at 2.06918781. With Inputs H8 set to the text dash and I8:AO8 to 500000, recalc.py gives #VALUE! in AK19, AK43 and AK153 while AJ19 and AL19 correctly halve. With the AK9 link restored, AK19 goes 1470588.235 → 735294.1176, AK43 515768.0699 → 257884.035 and AK153 stays 2.06918781. Under those same local grants Simple CEA AF11:AK11 all give #VALUE! until row 7 is linked too. Then AF11 goes 1217251.398 → 608625.6989 and AK11 1199460.628 → 599730.3139."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
