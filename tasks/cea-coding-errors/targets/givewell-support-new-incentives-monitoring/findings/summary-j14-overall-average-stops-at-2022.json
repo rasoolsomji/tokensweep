@@ -1,0 +1,58 @@
+{
+  "id": "summary-j14-overall-average-stops-at-2022",
+  "snapshot": "4fabe352e024",
+  "unit": "summary-through-dec-2023-r0001-r0049",
+  "category": "range-error",
+  "cells": [
+    "Summary through Dec 2023!J14",
+    "Summary through Dec 2023!J16"
+  ],
+  "claim": "Two of the 'Since March 2020' averages stop at December 2022: J14 (retention, measles 1) and J16 (infants with one BCG scar) read the source months through column AO and weights through AJ, while every other row of the column runs to December 2023 (BA and AV).",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!J14",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!$H20:$AO20,$C$4:$AJ$4)/sum($C$4:$AJ$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!J14",
+      "value": 0.8946158497
+    },
+    {
+      "cell": "Summary through Dec 2023!J13",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!$H19:$BA19,$C$4:$AV$4)/sum($C$4:$AV$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!J16",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!$J11:$AO11,$E$4:$AJ$4)/sum($E$4:$AJ$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!J16",
+      "value": 0.983721826
+    },
+    {
+      "cell": "Summary through Dec 2023!J17",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!$J12:$BA12,$E$4:$AV$4)/sum($E$4:$AV$4)"
+    }
+  ],
+  "expected": "The same ranges as the neighbouring rows, through December 2023: J14 = 0.8812 and J16 = 0.9920.",
+  "proposed_fix": [
+    {
+      "cell": "Summary through Dec 2023!J14",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!$H20:$BA20,$C$4:$AV$4)/sum($C$4:$AV$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!J16",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!$J11:$BA11,$E$4:$AV$4)/sum($E$4:$AV$4)"
+    }
+  ],
+  "explanation": "Column J is headed 'Since March 2020 (end of RCT)' and the tab covers results through December 2023. Each cell is a disbursement- or enrolment-weighted average of monthly indicators; the source months run from column H (March 2020) to BA (December 2023) and the matching weights from C to AV. In rows 11-13, 15 and 17 the ranges end at BA and AV. In J14 and J16 they end at AO and AJ, which are December 2022, so the twelve months of 2023 (present in the source tab for both indicators) are left out; the 2023 columns of the same rows (I14, I16) do use them. It looks like these two cells were not extended when the 2023 data were added. The effect is visible: 2023 is the largest year by volume, so the overall retention figure for measles 1 is overstated (0.8946 against 0.8812) and the one-scar share understated (0.9837 against 0.9920).",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the ranges extended gives J14 0.8946 -> 0.8812 (-1.5%) and J16 0.9837 -> 0.9920 (+0.8%); an independent recomputation from the source tab agrees. No other tab reads this summary, and the New Incentives model takes only I34 from it (unchanged), so no model number moves."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
