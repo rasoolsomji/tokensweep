@@ -1,0 +1,74 @@
+{
+  "id": "ni-spending-vs-budgets-h12-indirect-share-on-direct-row",
+  "snapshot": "773633a737b3",
+  "unit": "ni-spending-vs-budgets-r0001-r0024",
+  "category": "wrong-reference",
+  "cells": [
+    "NI spending vs. budgets!H12",
+    "NI spending vs. budgets!H15"
+  ],
+  "claim": "In the '% of total' column, the cell on the 'Total direct cost' row (H12) divides the indirect-cost total (G13) by the grand total and shows 13.0%; total direct cost is 86.9% of the grand total. The check below it (H15) adds this cell to the two direct-cost shares and shows 99.95%, not 100%.",
+  "evidence": [
+    {
+      "cell": "NI spending vs. budgets!H12",
+      "formula": "=G13/G15"
+    },
+    {
+      "cell": "NI spending vs. budgets!H12",
+      "value": 0.1303685226
+    },
+    {
+      "cell": "NI spending vs. budgets!H4",
+      "formula": "=G4/$G$15"
+    },
+    {
+      "cell": "NI spending vs. budgets!H8",
+      "formula": "=G8/$G$15"
+    },
+    {
+      "cell": "NI spending vs. budgets!G12",
+      "value": 16827783.74
+    },
+    {
+      "cell": "NI spending vs. budgets!G13",
+      "value": 2524167.611
+    },
+    {
+      "cell": "NI spending vs. budgets!G15",
+      "value": 19361787.35
+    },
+    {
+      "cell": "NI spending vs. budgets!H15",
+      "formula": "=SUM(H4,H8,H12)"
+    },
+    {
+      "cell": "NI spending vs. budgets!H15",
+      "value": 0.9994919885
+    }
+  ],
+  "expected": "The indirect share belongs on the 'Indirect 15%' row (H13 = G13/$G$15 = 13.0%), with H12 = G12/$G$15 = 86.9% for total direct cost; the check in H15 would then add the direct and indirect shares (and the 0.05% of interest in row 14 if it is to reach 100%).",
+  "proposed_fix": [
+    {
+      "cell": "NI spending vs. budgets!H12",
+      "formula": "=G12/$G$15"
+    },
+    {
+      "cell": "NI spending vs. budgets!H13",
+      "formula": "=G13/$G$15"
+    },
+    {
+      "cell": "NI spending vs. budgets!H15",
+      "formula": "=SUM(H12,H13)"
+    }
+  ],
+  "explanation": "Column H gives each cost line's share of the five-year grand total: H4 is programme activities (71.8%) and H8 programme management (15.1%), each dividing its own row's total by G15. The next entry sits on row 12, 'Total direct cost', but its formula reads G13, the indirect-cost total, so the row that should show 86.9% (16,827,784 / 19,361,787) shows 13.0%. H15 sums H4, H8 and H12, which only makes sense if H12 is meant to be the indirect share, so the intent was evidently an indirect-cost percentage placed one row too high; the sum falls short of 100% by the interest line (9,836), which has no share of its own. The companion table in the Nutrition International 2022 workbook ('NI budget for Chad grant') puts 87.0% on its total-direct-cost row. Nothing reads column H, and the Calculations tab takes only the grand totals in row 15 from this tab.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula in the workbook reads column H of this tab (searched every tab); the Calculations tab reads only B15, C15 and F15. A misplaced percentage in a presentation column."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
