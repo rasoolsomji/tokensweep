@@ -1,0 +1,61 @@
+{
+  "id": "vaccine-efficacy-l63-reads-kaduna-column",
+  "snapshot": "b7f657880c4d",
+  "unit": "vaccine-efficacy-r0001-r0063",
+  "category": "wrong-reference",
+  "cells": [
+    "Vaccine efficacy!L63"
+  ],
+  "claim": "L63, the aggregated geography adjustment for 'Kaduna - cohort 17', takes its six vaccine weights from column AG of 'Aggregation across vaccines' (the Kaduna state column) instead of its own column L; every other column of the row, and L60 just above it, reads its own column. The two columns hold the same values today, so the result is unchanged.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!L63",
+      "formula": "=SUMPRODUCT({$H34,$H34,$H34,$H34,$H34,$H32},{'Aggregation across vaccines'!AG55,'Aggregation across vaccines'!AG56,'Aggregation across vaccines'!AG57,'Aggregation across vaccines'!AG58,'Aggregation across vaccines'!AG59,'Aggregation across vaccines'!AG60})"
+    },
+    {
+      "cell": "Vaccine efficacy!L63",
+      "value": -0.1423143469
+    },
+    {
+      "cell": "Vaccine efficacy!K63",
+      "formula": "=SUMPRODUCT({$H34,$H34,$H34,$H34,$H34,$H32},{'Aggregation across vaccines'!K55,'Aggregation across vaccines'!K56,'Aggregation across vaccines'!K57,'Aggregation across vaccines'!K58,'Aggregation across vaccines'!K59,'Aggregation across vaccines'!K60})"
+    },
+    {
+      "cell": "Vaccine efficacy!L60",
+      "formula": "=SUMPRODUCT($H8:$H13,'Aggregation across vaccines'!L55:L60)"
+    },
+    {
+      "cell": "Vaccine efficacy!L3",
+      "value": "Kaduna - cohort 17"
+    },
+    {
+      "cell": "Aggregation across vaccines!AG3",
+      "value": "Kaduna"
+    },
+    {
+      "cell": "Aggregation across vaccines!L55",
+      "formula": "='Disease burden'!L212"
+    },
+    {
+      "cell": "Aggregation across vaccines!AG55",
+      "formula": "='Disease burden'!AG212"
+    }
+  ],
+  "expected": "The same formula as its neighbours, reading 'Aggregation across vaccines'!L55 to L60.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine efficacy!L63",
+      "formula": "=SUMPRODUCT({$H34,$H34,$H34,$H34,$H34,$H32},{'Aggregation across vaccines'!L55,'Aggregation across vaccines'!L56,'Aggregation across vaccines'!L57,'Aggregation across vaccines'!L58,'Aggregation across vaccines'!L59,'Aggregation across vaccines'!L60})"
+    }
+  ],
+  "explanation": "Row 63 weights the per-vaccine geography adjustments by each state's shares of vaccine-preventable deaths (Aggregation across vaccines rows 55-60, one column per state). In 39 of the 40 state columns the six references are to the formula's own column. In L, the column for the Kaduna cohort that is modelled separately, all six point at column AG, the column for Kaduna as a whole. The shares for the two columns are separate links to the Disease burden tab ('Disease burden'!L212:L217 and AG212:AG217) that currently return identical numbers, because the cohort column carries the state's burden figures; the slip would surface as soon as the cohort column is given figures of its own. Row 60, built from the same weights, reads column L correctly. I found this before reading other agents' notes; a handoff left for this unit describes the same cell.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: with the references corrected, L63 stays -0.1423143469 and Main CEA!L242 stays 9.002767152. Shown with recalc.py by changing one of column L's weights ('Aggregation across vaccines'!L55 set to 0.2): as written, L63 does not move (-0.1423143469) although L60 in the same column does (0.6030 -> 0.6710); with the corrected formula L63 moves to -0.1567374793. No other formula reads row 63."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
