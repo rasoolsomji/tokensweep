@@ -1,0 +1,49 @@
+{
+  "id": "child-mortality-rates-c14-share-uses-59-months",
+  "snapshot": "bb250b9e840a",
+  "unit": "child-mortality-rates-r0001-r0021",
+  "category": "logic-slip",
+  "cells": [
+    "Child mortality rates!C14:Z14"
+  ],
+  "claim": "The population aged 6-59 months is estimated as 54/59 of the under-5 population; with the stated assumption of equal numbers in each monthly age bracket from 0 to 59 months there are 60 brackets, of which 54 are aged 6-59 months, so the share is 54/60 (0.900, not 0.915). The population is 1.7% too high and the death rate per 1,000 child-years 1.7% too low in every column.",
+  "evidence": [
+    {
+      "cell": "Child mortality rates!C14",
+      "formula": "=(54/59)*(C4/C13)*100000"
+    },
+    {
+      "cell": "Child mortality rates!C14",
+      "value": 3702164.318
+    },
+    {
+      "cell": "Child mortality rates!C15",
+      "formula": "=(C11/C14)*1000"
+    },
+    {
+      "cell": "Child mortality rates!C15",
+      "value": 15.66202829
+    },
+    {
+      "cell": "Child mortality rates!Z14",
+      "formula": "=(54/59)*(Z4/Z13)*100000"
+    }
+  ],
+  "expected": "=(54/60)*(C4/C13)*100000, filled across C14:Z14.",
+  "proposed_fix": [
+    {
+      "cell": "Child mortality rates!C14:Z14",
+      "formula": "=(54/60)*(C4/C13)*100000"
+    }
+  ],
+  "explanation": "Row 14 backs out the under-5 population from deaths and the death rate (C4/C13 x 100,000) and scales it to the 6-59-month age group. The note on B14 gives the assumption: 'the population size is equal across monthly age brackets from 0 to 59 months'. Children under 5 are aged 0 to 59 completed months, which is 60 one-month brackets (0, 1, ..., 59); those aged 6-59 months occupy 54 of them. The numerator 54 is right, but the denominator counts 59, which is the number of brackets from 1 to 59, or the distance from 0 to 59 rather than from 0 to 60. The same fencepost appears nowhere else in the tab: the post-neonatal split, for instance, correctly divides by 11 months (1-11). Every column uses the same formula, so all 24 locations are affected equally. Within this workbook the figure feeds only rows 15, 18, 20 and 21 of this tab; the External validity tab reads row 11 (a count of deaths), which does not depend on it. The vitamin A model does not read these cells, but it carries the identical expression as its own input: 'Estimated proportion of people under age 5 who are 6-59-month-olds', Inputs!I34:AO34 = 54/59, with the same note about brackets from 0 to 59 months, so the slip matters there (see the impact basis and my handoff).",
+  "impact": {
+    "size": "latent",
+    "basis": "Step 1, this workbook: recalc.py --set 'Child mortality rates!C14:Z14==(54/60)*(C4/C13)*100000' gives C14 3,702,164 -> 3,640,462 (-1.67%), C15 15.662 -> 15.927 (+1.69%) and C21 1.679 -> 1.707 (+1.69%); External validity!C19 is unchanged. Step 2: no model cell takes a number from these rows, hence 'latent' for this workbook. For reference, the model's own copy of the expression (targets/givewell-vas, Inputs!I34:AO34 = 54/59) is not latent: setting those 33 cells to 0.9 raises the 6-59-month mortality rate (Counterfactual mortality!I24) by 1.69% and Main CEA row 153 by +1.39% (Burkina Faso), +1.66% (DRC), +1.69% (Niger), +1.74% (the first Nigerian state column) and +1.09% (Angola)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
