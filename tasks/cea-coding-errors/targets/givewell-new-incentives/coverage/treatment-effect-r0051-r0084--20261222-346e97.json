@@ -1,0 +1,39 @@
+{
+  "unit": "treatment-effect-r0051-r0084",
+  "snapshot": "b7f657880c4d",
+  "completed": true,
+  "checked": "All calculation is in column H (columns I:AV are '-' placeholders). Rows 52-53: control-group coverage aggregated across the eight RCT vaccine doses, weighted by each dose's share of preventable deaths; checked that the coverage rows 21-28 and weight rows 42-49 line up dose for dose. Rows 58-65: each reads the Inputs row with the identical label (221-228). Row 68: the same weights applied to the treatment effects, aligned dose for dose. Row 71 = increase / control unvaccinated share. Rows 76-77: second-measles-dose ratio (filed: typed, not linked) and its use with the measles effect and measles control coverage. Rows 80-81: second-dose share averaged over the three RCT states (columns K, N, Q are Jigawa, Katsina, Zamfara). Row 84 combines the two effects with those shares. Recomputed H52, H53, H68, H71, H77, H80, H81 and H84 independently: all match. Main CEA!H28 reads H84, the adjusted figure.",
+  "not_checked": "The RCT treatment effects on Inputs against the RCT paper. The 0.85 ratio as a judgement.",
+  "findings": [
+    "treatment-effect-h76-measles-ratio-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Treatment effect!I76:AV77"
+      ],
+      "suspicion": "These cells read Inputs rows 241 and 242, parameters unrelated to rows 76-77.",
+      "why_dismissed": "They show '-' in every column and nothing reads them; mentioned in the finding as evidence of the broken link but not filed separately."
+    },
+    {
+      "cells": [
+        "Treatment effect!H81"
+      ],
+      "suspicion": "'All other doses' (1 - second measles dose share) includes the rotavirus doses, which the RCT did not measure and which are absent from the weights in rows 42-49.",
+      "why_dismissed": "A modelling choice: the aggregate RCT effect is applied to the vaccines not measured; not a coding error."
+    },
+    {
+      "cells": [
+        "Treatment effect!L38"
+      ],
+      "suspicion": "While reading the weights: L38 reads Disease burden row 395 where the other columns read row 398.",
+      "why_dismissed": "Outside this unit and already filed (treatment-effect-l38-measles-reads-rotavirus); it is not one of the three RCT-state columns averaged in rows 42-49 and 80."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
