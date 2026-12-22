@@ -30,7 +30,7 @@ Do not report these:
 - Anything a note in the workbook explains or acknowledges for that cell or row. A general note such as "this section will be filled in later" does not excuse a wrong reference inside the section.
 - Formatting, spelling, layout, or a row-type or unit tag that is merely imprecise.
 - A typed value that faithfully copies the workbook its row cites, on the grounds that you would have used a different source or method. (If the cited cell is itself a mechanical slip, that is a `source-error` and is wanted.)
-- Rounding of an entered value, or a typed value that differs from its cited source by less than about 0.1%: the source was almost certainly revised slightly after the value was copied. Mention it in your coverage record.
+- Rounding of an entered value, or a typed value that differs from its cited source by less than about 0.1%: the source was almost certainly revised slightly after the value was copied. Mention it in your coverage record. One exception: shares or weights that must add up to 100% but, because each was rounded, do not (five cost shares that total 101%). If that moves a result by more than about 0.1%, file it as a `transcription-error` even though each value matches its source after rounding. Propose the unrounded shares, or the same shares rescaled to 100% if you cannot find them, and report the measured effect. If the formulas divide by the total, or the effect is smaller, mention it in your coverage record instead.
 - Placeholder inputs in a public copy of a model (for example a grant size of 0.01 in every column), unless a formula mishandles them.
 - A formula that looks unusual but that you cannot show to be unintended.
 
