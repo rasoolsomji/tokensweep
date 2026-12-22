@@ -1,0 +1,31 @@
+{
+  "unit": "leveragefunging-r0001-r0057",
+  "snapshot": "2fc81754b07e",
+  "completed": true,
+  "checked": "Cross-tab links in columns H:AO (916, to Inputs and Main CEA): each reads the same column and a row with the same label and shows that cell's value; the one label difference is row 4, which says in its own label that it is pulled from the main sheet. Location headers match Main CEA's column for column. Calculated rows, recomputed for all 33 location columns with no mismatch: row 37 (scenario 4 = 1 minus the other three probabilities), row 42 (share of the program that survives in scenario 3 = (upstream spending - grant) / upstream spending, using the shared grant size in H8), rows 51 and 57 (value per dollar and lives saved after the two supplemental adjustments; row 55 reads the same grantee-level adjustment as row 49, row 56 the lives-specific intervention adjustment). Range checks: row 42 lies between 0 and 1 everywhere; the five cost shares in rows 11-15 sum to 1 in every column except Burkina Faso (see below).",
+  "not_checked": "The scenario probabilities and cost shares as judgements. Rows 58 onward (how the scenarios are combined).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Inputs!I11:I15",
+        "LeverageFunging!I11:I15"
+      ],
+      "suspicion": "Burkina Faso's five cost shares (0.53, 0.05, 0.08, 0.15, 0.20) sum to 101%; every other location sums to 100%.",
+      "why_dismissed": "Not filed because TASK.md excludes rounding of entered values. The source figures (Helen Keller cost workbook, Summary!C18:C22: 0.52696, 0.04921, 0.07541, 0.14843, 0.2) sum to 1; the model types every country's shares to two decimals, and for Burkina Faso four of the five happen to round up. The effect is not negligible, though: recalc.py with the unrounded shares in Inputs!I11:I14 moves total spending Main CEA!I19 +0.58% and Burkina Faso's cost-effectiveness Main CEA!I153 6.852 -> 6.918 (+0.97%)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": [
+        "Inputs!I11:I15"
+      ],
+      "note": "For whoever audits the first Inputs rows, and for a maintainer: Burkina Faso's cost shares sum to 1.01 because of two-decimal rounding (details and measured effect, about +1% on Burkina Faso's result, in my dismissed lead on unit leveragefunging-r0001-r0057). Typing the shares with more decimals, or linking them, would remove it. For the eight country columns I compared, the grantee share is typed within 0.005 of the workbook's figure (largest gap: Côte d'Ivoire, 0.71 vs 0.7053); I did not compare the Nigerian state columns."
+    }
+  ],
+  "feedback": "The rounding exclusion in TASK.md is clear, but this case (rounded shares that no longer sum to 1, worth about 1% on one location) sits near its edge; a sentence on whether a rounding artefact with a measurable effect should be filed would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
