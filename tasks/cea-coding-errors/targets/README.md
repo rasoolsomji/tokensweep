@@ -94,4 +94,4 @@ Superseded versions. Not offered by the picker.
 
 | Target | Workbook | Priority | Units audited | By two families | Findings | Settled |
 |---|---|---|---|---|---|---|
-| [`givewell-itn`](givewell-itn/README.md) | GiveWell, insecticide-treated nets (ITN) CEA | 9 | 5 of 19 | 0 of 19 | 8 | 0 of 8 |
+| [`givewell-itn`](givewell-itn/README.md) | GiveWell, insecticide-treated nets (ITN) CEA | 9 | 5 of 19 | 0 of 19 | 8 | 2 of 8 |
