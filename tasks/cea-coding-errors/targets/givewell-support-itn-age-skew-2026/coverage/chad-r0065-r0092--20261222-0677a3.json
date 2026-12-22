@@ -1,0 +1,37 @@
+{
+  "unit": "chad-r0065-r0092",
+  "snapshot": "7384c7810233",
+  "completed": true,
+  "checked": "All 47 formulas in rows 65 to 92; a second pass by my model family (the first was by an earlier run). Compared the block formula by formula with the same rows on the other four country tabs: identical except for the two shared judgement cells (H90, H91), which here are links to the tabs where they are typed. Recomputed every formula from the cells it reads: the overlap rows, the yearly totals, the interpolated moral weights and their shares (total 100%), the two mortality-weighted coverage figures, their ratio, the comparison with the model's counterfactual-coverage figure and the final adjustment; 47 checks, no mismatch. The lookup in H88 picks the inputs-tab column headed Chad (exactly one match). The typed mortality shares total 100%. I rebuilt the whole chain from row 66 to H92 independently to test the leads below, and it reproduces the stored result (-0.1325281644).",
+  "not_checked": "Rows 1 to 63 of this tab, which are a separate unit, and the two shared judgement values typed on other tabs.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Chad!K67"
+      ],
+      "suspicion": "Handoff: the choice of the better net compares the campaign net with routine and other-source nets pooled; comparing with each source separately would differ.",
+      "why_dismissed": "Tested by rebuilding rows 66 to 68 with a separate comparison for each source: the final adjustment moves from -0.1325281644 to -0.1324922991 (0.03% of its size), and only row 67 contributes. The pooling follows the tab's own structure (rows 46 and 51) and the effect is negligible."
+    },
+    {
+      "cells": [
+        "Chad!H92"
+      ],
+      "suspicion": "Handoff: the nets model's typed adjustment for Chad (givewell-itn-2026 Inputs!I34, -0.099322) is not this tab's result (-0.1325281644).",
+      "why_dismissed": "Not a slip in either file as far as the snapshots show. The model's Chad value is carried over unchanged from the earlier version of the model (the copy under givewell-support-subnational-burden-2024/sources/1gMS_XmXwT has -0.099322 in the same cell), and the model's note on J34 says the team finds it excessive to redo this analysis every time the model changes. It is the largest of these lags, so worth a maintainer's attention: recalc.py on givewell-itn-2026 with --set 'Inputs!I34=-0.1325281644' moves Chad's cost-effectiveness (Main CEA!I239) from 14.52683054 to 14.03210405, -3.4%."
+    },
+    {
+      "cells": [
+        "Chad!L66:M68"
+      ],
+      "suspicion": "Division by a channel's use where that use is zero.",
+      "why_dismissed": "Already filed as drc-i66-zero-usage-division. On this tab routine use is zero at ages three and four but the pooled use the formulas divide by is not, so nothing breaks today."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
