@@ -1,0 +1,57 @@
+{
+  "id": "inputs-c60-heading-says-prevalence",
+  "snapshot": "3157f3345b78",
+  "unit": "inputs-r0060-r0125",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!C60"
+  ],
+  "claim": "The section heading above the two national-population inputs says 'Malaria prevalence reduction among people under age 15', but the section these inputs feed in Main CEA is headed 'Malaria incidence reduction among people under age 15' and works entirely in incidence and cases averted; the model has no prevalence calculation.",
+  "evidence": [
+    {
+      "cell": "Inputs!C60",
+      "value": "Malaria prevalence reduction among people under age 15"
+    },
+    {
+      "cell": "Inputs!E61",
+      "value": "National population under 5"
+    },
+    {
+      "cell": "Inputs!E62",
+      "value": "National population age 5 to 14"
+    },
+    {
+      "cell": "Main CEA!C73",
+      "value": "Malaria incidence reduction among people under age 15"
+    },
+    {
+      "cell": "Main CEA!I78",
+      "formula": "=Inputs!I61"
+    },
+    {
+      "cell": "Main CEA!I79",
+      "formula": "=Inputs!I62"
+    },
+    {
+      "cell": "Main CEA!E82",
+      "value": "Malaria cases averted among people under age 5"
+    }
+  ],
+  "expected": "The Inputs heading should carry the same wording as the Main CEA section its rows feed, as the neighbouring headings do (for example Inputs!C64 and Main CEA!C85 both read 'Long-term income increases for people under age 15').",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!C60",
+      "value": "Malaria incidence reduction among people under age 15"
+    }
+  ],
+  "explanation": "Section headings on the Inputs tab mirror those on Main CEA. This one differs by a single word, and it is the only place the word 'prevalence' appears in the cells of the Inputs, Main CEA or Simple CEA tabs. The rows under it (national populations under 5 and 5 to 14) are read by Main CEA rows 78 and 79, inside the incidence section, to work out how many older children are exposed to spillover effects per child treated. The heading looks left over from an earlier wording. A reader looking for the inputs to the incidence calculation would not expect them under a prevalence heading.",
+  "impact": {
+    "size": "none",
+    "basis": "The heading is text that no formula reads; correcting it changes no number."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
