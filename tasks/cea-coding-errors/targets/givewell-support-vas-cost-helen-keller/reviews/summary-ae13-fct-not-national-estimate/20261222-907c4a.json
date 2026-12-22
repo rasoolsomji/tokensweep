@@ -1,0 +1,22 @@
+{
+  "finding": "summary-ae13-fct-not-national-estimate",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The mismatch is real. I found useful version evidence in 17STqrH5qj. In v1 the FCT column was AF. It too computed a local projection in AF13, but the actual transfer cell AF17 explicitly overrode it with =$AG17 and the payer shares were national. In v2 AE17 takes AE13 and AE18:AE19 take FCT shares. The model copies both the local cost and the corresponding rounded shares. AE11 uses only the national growth rate. The AE7 wording survives unchanged from v1. I suspect a stale note, though the prior override means a missed override is also possible. If the notes are corrected, the primary cells to edit are AE7 and AE16.",
+  "impact_check": "Using national cost and shares changed Summary AE17 0.6130206367 → 0.7041515304, AE18 0.6838155755 → 0.6988520982 and AE19 0.1161844245 → 0.1011479018. Transferring to VAS AK18 with 0.70 and 0.10 in AK11:AK12 moved AK153 2.06918781 → 1.779673999 and AK174 36430.59154 → 42357.04739. A note update alone has no numerical effect.",
+  "evidence": [
+    {
+      "source": "17STqrH5qj",
+      "cell": "Summary!AF17",
+      "formula": "=$AG17"
+    },
+    {
+      "cell": "Summary!AE17",
+      "formula": "=AE13"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
