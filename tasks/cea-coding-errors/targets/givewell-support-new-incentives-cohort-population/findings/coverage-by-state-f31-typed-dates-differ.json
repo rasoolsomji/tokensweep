@@ -1,0 +1,58 @@
+{
+  "id": "coverage-by-state-f31-typed-dates-differ",
+  "snapshot": "062e23a09ee8",
+  "unit": "coverage-by-state-r0001-r0040",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Coverage by State!F31:G32",
+    "Coverage by State!F39:G40"
+  ],
+  "claim": "For four cohorts (Niger 34 and 36, Yobe 33 and 35) the survey start and end dates are typed in instead of being looked up like the other 34 rows, and the typed dates disagree with the workbook's Survey Dates tab by two to twelve weeks; for Yobe cohort 33 the typed start is 2 December 2023 where the Survey Dates tab has 29 February 2024.",
+  "evidence": [
+    {
+      "cell": "Coverage by State!F30",
+      "formula": "=XLOOKUP(B30&E30, 'Survey Dates'!B:B&'Survey Dates'!C:C,{'Survey Dates'!E:E,'Survey Dates'!F:F})"
+    },
+    {
+      "cell": "Coverage by State!F39",
+      "value": 45262
+    },
+    {
+      "cell": "Coverage by State!G39",
+      "value": 45398
+    },
+    {
+      "cell": "Survey Dates!E91",
+      "value": 45351
+    },
+    {
+      "cell": "Survey Dates!F91",
+      "value": 45379
+    },
+    {
+      "cell": "Coverage by State!F31",
+      "value": 45358
+    },
+    {
+      "cell": "Survey Dates!E77",
+      "value": 45372
+    }
+  ],
+  "expected": "The same lookup as the other rows, which returns the Survey Dates tab's dates: cohort 34 21 March to 13 May 2024, cohort 36 16 May to 18 July 2024, cohort 33 29 February to 28 March 2024, cohort 35 28 March to 18 May 2024.",
+  "proposed_fix": [
+    {
+      "cell": "Coverage by State!F31",
+      "formula": "=XLOOKUP(B31&E31, 'Survey Dates'!B:B&'Survey Dates'!C:C,{'Survey Dates'!E:E,'Survey Dates'!F:F})"
+    }
+  ],
+  "explanation": "Column F holds a lookup that returns each survey's start and end date from the Survey Dates tab (the end date spills into column G). I rebuilt the lookup for all 38 rows: 34 return exactly what is stored. The four most recent baseline surveys have typed start and end dates instead, and each typed pair is wider than the pair on the Survey Dates tab (for cohort 33, 2 December 2023 to 16 April 2024 against 29 February to 28 March 2024), as if planned or provisional dates were entered by hand before the Survey Dates tab was filled in and never replaced by the lookup. I cannot tell from the workbook which side is right, but the two tabs give different answers to the same question and only these four rows break the column's pattern. It matters a little because the New Incentives model cites this workbook for the years of the coverage surveys: for Yobe the model has 2024 as the starting year, which agrees with the Survey Dates tab and not with the typed start date here.",
+  "impact": {
+    "size": "latent",
+    "basis": "No formula reads columns F and G, so no number in this workbook changes. The model's survey years for Niger (2024) and Yobe (2024 start and end, Inputs!AV43:AV44) agree with the Survey Dates tab; had the typed dates on this tab been used, Yobe's starting year would be 2023."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

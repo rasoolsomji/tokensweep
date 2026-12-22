@@ -1,0 +1,27 @@
+{
+  "unit": "coverage-by-state-r0001-r0040",
+  "snapshot": "062e23a09ee8",
+  "completed": true,
+  "checked": "All 332 formulas and the typed populations; 38 rows (37 baseline surveys and one control survey). Survey results (columns I:R): the lookups key on cohort and the 'Weighted 3/15' partition; rebuilt by hand because recalc.py does not evaluate them. Every row holds the ten figures of its own cohort's qualified survey; for cohort 24, which has two surveys, the baseline row holds the baseline survey and the control row the control survey (the unusual match-mode arguments in rows 27 and 29-32 are what selects between them). Survey dates (F:G): rebuilt from the Survey Dates tab; 34 rows agree and four typed rows do not (filed). Populations (C:D): compared with ward sums from the Population tab for all 37 cohort-state pairs; three are doubled (filed). State aggregates (T:AC by total population, AE:AN by surveyed population): each range covers exactly its state's baseline rows (the Kebbi range stops before the control row) and all 260 recompute.",
+  "not_checked": "The pasted survey results, ward populations and survey dates against New Incentives' own systems.",
+  "findings": [
+    "coverage-by-state-c19-cohort-populations-doubled",
+    "coverage-by-state-f31-typed-dates-differ"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Coverage by State!I27",
+        "Coverage by State!I29:I32"
+      ],
+      "suspicion": "Five lookups use a non-default match mode, and the control row builds its key from a cell two rows up.",
+      "why_dismissed": "Cohort 24 has two rows with the same key in the survey data; the match modes pick the right one for each row (checked against the identifiers 24A and 24B), and the cell two rows up holds the same cohort number. The three Niger rows inherited the mode by copying and have unique keys."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A correction to my own earlier record in givewell-support-new-incentives-coverage-surveys (coverage-by-cohort-r0001-r0043): it says every cohort population there equals its ward sum apart from the two acknowledged cells. My check had printed that cohort 24's wards are repeated in the population data and I did not follow it up; cohort 24's population there (X27) is double-counted, as the finding filed here explains, and that affects the model's Kebbi inputs. The error is made in this workbook, so I filed it here as TASK.md directs; whoever reviews the coverage-survey workbook should treat X27 like the acknowledged X6.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
