@@ -1,0 +1,30 @@
+{
+  "unit": "mortality-rate-calculations-r0001-r0022",
+  "snapshot": "1d5c58945fc2",
+  "completed": true,
+  "checked": "All 86 formulas; a second pass by my model family (the first was by an earlier run). Lookups for the five countries taken from the pasted GBD 2019 tables (DRC, Guinea, Togo, Uganda, Zambia): I rebuilt each from its joined key (country, year, age band, cause, unit for mortality; country, age band, year for population). Every key matches exactly one row, the lookups return the value column, and the stored rates and populations agree, with rates divided by 100 to give deaths per 1,000 as labelled. The derived rows (deaths at 1 to 59 months, the combined rate, the same for malaria, malaria's share of deaths, the trial share read from the meta-analysis tab, and the ratio) recompute for all six columns. 80 checks, no mismatch.",
+  "not_checked": "Chad's column: its four rates and two populations are typed (the pasted tables hold no Chad rows), so they could not be traced. The two rows of earlier model values at the bottom (rows 21 and 22), which are typed for reference.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": [
+        "Mortality rate calculations!G12"
+      ],
+      "suspicion": "The README lists this cell (Zambia's malaria mortality rate at 12 to 59 months, 0.6386 per 1,000) as a match for the nets model's Inputs!O162 (0.63857), which would mean a mortality rate had been copied into the row for indirect deaths per direct death.",
+      "why_dismissed": "The numbers differ in the fourth significant figure (0.63861 against 0.63857), the model column is a group of Nigerian states and not Zambia, and the model row holds a series of ratios this workbook does not produce. A chance near-match."
+    },
+    {
+      "cells": [
+        "Mortality rate calculations!F18"
+      ],
+      "suspicion": "Chad's malaria share of deaths at 1 to 59 months comes out at 7%, far below the other five countries (13% to 39%), and rests on typed figures with no source in the workbook.",
+      "why_dismissed": "The implied 4,300 malaria deaths a year is in line with the GBD figure for Chad that the current nets model uses elsewhere (about 4,800 under-5 deaths), so the typed rates look right; Chad's high all-cause mortality explains the low share. No ratio is computed for Chad in row 20."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "README 'Where it is used': the match of givewell-itn-2026 Inputs!O162 to Mortality rate calculations!G12 is a coincidence and could be dropped, like the R162 match noted in my record for the Nigeria tab of this workbook.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
