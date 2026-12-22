@@ -1,0 +1,96 @@
+{
+  "id": "inputs-z161-overlooks-kogi-coverage",
+  "snapshot": "2fc81754b07e",
+  "unit": "inputs-r0115-r0173",
+  "category": "wrong-reference",
+  "cells": [
+    "Inputs!Z161",
+    "Inputs!Q161:Y161",
+    "Inputs!AA161:AE161"
+  ],
+  "claim": "Kogi uses the fallback average in Z161 despite having its own counterfactual coverage estimate in the cited Nigerian workbook, and the average used for 14 other states omits Kogi.",
+  "evidence": [
+    {
+      "cell": "Inputs!Z3",
+      "value": "Kogi"
+    },
+    {
+      "cell": "Inputs!Z161",
+      "formula": "=average($AF$161:$AK$161)"
+    },
+    {
+      "cell": "Inputs!Q161",
+      "formula": "=average($AF$161:$AK$161)"
+    },
+    {
+      "cell": "Inputs!AA161",
+      "formula": "=average($AF$161:$AK$161)"
+    },
+    {
+      "source": "15oZFNaG2c",
+      "cell": "VAS coverage!G2",
+      "value": "Kogi"
+    },
+    {
+      "source": "15oZFNaG2c",
+      "cell": "VAS coverage!G12",
+      "value": 0.602
+    },
+    {
+      "source": "15oZFNaG2c",
+      "cell": "VAS coverage!G16",
+      "value": 0.571428
+    },
+    {
+      "source": "15oZFNaG2c",
+      "cell": "VAS coverage!F16",
+      "value": 0.530376
+    },
+    {
+      "cell": "Inputs!AH161",
+      "value": 0.53
+    },
+    {
+      "source": "15oZFNaG2c",
+      "cell": "VAS coverage!H16",
+      "value": 0.383031
+    },
+    {
+      "cell": "Inputs!AI161",
+      "value": 0.38
+    },
+    {
+      "cell": "Main CEA!Z42",
+      "formula": "=Inputs!Z161"
+    },
+    {
+      "cell": "Main CEA!Z43",
+      "formula": "=Z41*(1-Z42)"
+    }
+  ],
+  "expected": "Use the direct Kogi estimate, rounded to 57% consistently with the other six directly matched states. Include all seven direct observations when estimating coverage for states without data.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!Z161",
+      "value": 0.57
+    },
+    {
+      "cell": "Inputs!Q161:Y161",
+      "formula": "=AVERAGE($Z$161,$AF$161:$AK$161)"
+    },
+    {
+      "cell": "Inputs!AA161:AE161",
+      "formula": "=AVERAGE($Z$161,$AF$161:$AK$161)"
+    }
+  ],
+  "explanation": "The Nigeria-specific part of the note on E161 says to use direct information where available and average the supported states with information otherwise. Matching the 21 state names against VAS coverage row 2 gives seven overlaps, including Kogi. The six cell notes in AF:AK cite I16, L16, F16, H16, D16 and E16, respectively, and each value is that state estimate rounded to a whole percent. Kogi is G, between Plateau and Sokoto, and has a 2023 observation in G12 as well as the earlier surveys in G4 and G6. The source calculates a weighted 0.5772, then applies the same bias and reach adjustments as for its neighbors to obtain 0.571428. No note excludes it. Instead Z161 repeats the default for states without data. This overstates additional reach via Main CEA 42–43 and leaves a measured state out of the fallback pool.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with Z161=0.57 and the two revised average ranges changes Kogi's Main CEA Z43 from 551153.0137 to 436188.5814, Z153 from 3.480370199 to 2.735303504 (-21.4%) and Z174 from 21659.11429 to 27558.81964 (+27.2%). For the other 14 fallback states the average rises from 0.4566666667 to 0.4728571429. For example Q153 goes from 7.813260623 to 7.574205037 and Q174 from 9647.922881 to 9952.428746."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
