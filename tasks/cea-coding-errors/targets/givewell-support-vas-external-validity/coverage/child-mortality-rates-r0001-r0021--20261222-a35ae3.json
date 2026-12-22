@@ -1,0 +1,24 @@
+{
+  "unit": "child-mortality-rates-r0001-r0021",
+  "snapshot": "bb250b9e840a",
+  "completed": true,
+  "checked": "All 360 formulas. GBD lookups (rows 4-7 and 13, 24 location columns): rebuilt all 120 from the column's location and the row's age group and metric, against the country tab for the nine country columns and the state-level tab for the fifteen Nigerian states: every key is the intended one (all causes; under 5, early, late and post neonatal; number of deaths, or the death rate in row 13) and every value matches. Rows 8-12: the months-1-5 parameter (all columns read C8), post-neonatal deaths per month, deaths at 1-5 months, deaths at 6-59 months and their share. Rows 14-15: population and death rate at 6-59 months (the 54/59 factor is filed). Rows 16-21: the trial relative risk (0.76) and effectiveness share (0.5) are the same typed values in every column, and rows 18, 20 and 21 follow from them. Recomputed rows 9-21 for all 24 columns: no mismatch with the formulas as written. The External validity tab reads only row 11 from this tab.",
+  "not_checked": "The GBD figures against IHME's database. The 0.76 relative risk, the 0.5 effectiveness share and the 10.6 reference rate (inputs explained in the notes).",
+  "findings": [
+    "child-mortality-rates-c14-share-uses-59-months"
+  ],
+  "leads_dismissed": [],
+  "handoffs": [
+    {
+      "cells": [
+        "Child mortality rates!C14:Z14"
+      ],
+      "note": "The same 54/59 expression is typed in the vitamin A model (targets/givewell-vas, Inputs!I34:AO34, 'Estimated proportion of people under age 5 who are 6-59-month-olds'), where it is read by Counterfactual mortality row 22 and changes results: with 54/60 (0.9), Main CEA row 153 rises by about 1.1% to 1.7% depending on the location. That unit of the model (the first Inputs rows) had no audit record when I looked; whoever audits it should file this there."
+    }
+  ],
+  "feedback": "A finding in a supporting workbook can point to the same slip in the model itself, where the impact is different (here latent in the workbook, about 1.5% in the model). The record format has no clean way to file against cells in another target from the unit being audited; I used the impact basis and a handoff.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
