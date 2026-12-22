@@ -1,0 +1,61 @@
+{
+  "id": "disease-burden-e150-label-says-rotavirus",
+  "snapshot": "b7f657880c4d",
+  "unit": "disease-burden-r0099-r0150",
+  "category": "label-mismatch",
+  "cells": [
+    "Disease burden!E150"
+  ],
+  "claim": "Row 150 is labelled as the probability of dying of diarrheal disease 'caused by rotavirus' before age 5, but it holds the probability of dying of any diarrheal disease (row 137) reduced for deaths before the vaccination age; the rotavirus share is only applied in row 154, which carries almost the same label. For the first column the row shows 2.7% where the rotavirus figure is 1.1%.",
+  "evidence": [
+    {
+      "cell": "Disease burden!E150",
+      "value": "Probability that a person will die of diarrheal disease caused by rotavirus before reaching age 5, adjusted for deaths occurring before the age of vaccination"
+    },
+    {
+      "cell": "Disease burden!I150",
+      "formula": "=I137*(1-I149)"
+    },
+    {
+      "cell": "Disease burden!I150",
+      "value": 0.02724099292
+    },
+    {
+      "cell": "Disease burden!E137",
+      "value": "Probability that a person will die of diarrheal disease before reaching age 5"
+    },
+    {
+      "cell": "Disease burden!E154",
+      "value": "Probability that a person will die of diarrheal disease caused by rotavirus before reaching age 5, adjusted for mortalities occuring before the age of rotavirus vaccination"
+    },
+    {
+      "cell": "Disease burden!I154",
+      "formula": "=I150*$H$153"
+    },
+    {
+      "cell": "Disease burden!I154",
+      "value": 0.01116871721
+    },
+    {
+      "cell": "Disease burden!E114",
+      "value": "Probability that a person will die of meningitis before reaching age 5, adjusted for deaths occurring before the age of vaccination"
+    }
+  ],
+  "expected": "A label without 'caused by rotavirus', in the form used by the matching meningitis row 114: 'Probability that a person will die of diarrheal disease before reaching age 5, adjusted for deaths occurring before the age of vaccination'.",
+  "proposed_fix": [
+    {
+      "cell": "Disease burden!E150",
+      "value": "Probability that a person will die of diarrheal disease before reaching age 5, adjusted for deaths occurring before the age of vaccination"
+    }
+  ],
+  "explanation": "The diarrheal block follows the meningitis block above it: take the all-pathogen probability of death before age 5, remove the share of deaths that happen before the first dose can be given, then multiply by the share of deaths caused by the pathogen the vaccine addresses. In the meningitis block the intermediate row (114) is labelled as all meningitis, and the pathogen appears only in the rows that multiply by the etiology share (121 and 129). In the diarrheal block the intermediate row 150 already says 'caused by rotavirus', although its formula multiplies the all-diarrhea probability in row 137 by one minus the pre-vaccination share and nothing else; the multiplication by the rotavirus share (H153, 0.41) happens in row 154. Rows 150 and 154 therefore carry the same description for two different quantities (0.0272 and 0.0112 in the first column), and a reader taking row 150 at its word would overstate rotavirus mortality by a factor of about 2.4. The calculation itself is right: row 154 is the only reader of row 150 and applies the share exactly once.",
+  "impact": {
+    "size": "none",
+    "basis": "A label only. Row 150 is read only by row 154 (=I150*$H$153), which applies the rotavirus share once; no number changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
