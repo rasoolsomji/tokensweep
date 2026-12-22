@@ -1,0 +1,69 @@
+{
+  "id": "inputs-i84-survey-rows-read-by-nothing",
+  "snapshot": "2fc81754b07e",
+  "unit": "inputs-r0061-r0113",
+  "category": "other",
+  "cells": [
+    "Inputs!I84:AO85"
+  ],
+  "claim": "Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the survey prevalence and year from rows 43-44, which hold the same quantities; the two copies already differ by rounding for Burkina Faso (0.5 against 0.502) and Mali (0.93 against 0.927), and a change made in rows 84-85 has no effect.",
+  "evidence": [
+    {
+      "cell": "Inputs!E84",
+      "value": "Vitamin A deficiency prevalence found in most recent survey of people under age 5"
+    },
+    {
+      "cell": "Inputs!I84",
+      "value": 0.5
+    },
+    {
+      "cell": "Inputs!I43",
+      "value": 0.502
+    },
+    {
+      "cell": "Inputs!O84",
+      "value": 0.93
+    },
+    {
+      "cell": "Inputs!O43",
+      "value": 0.927
+    },
+    {
+      "cell": "Inputs!I85",
+      "value": 2020
+    },
+    {
+      "cell": "Inputs!I44",
+      "value": 2020
+    },
+    {
+      "cell": "External validity!I8",
+      "formula": "=Inputs!I43"
+    },
+    {
+      "cell": "External validity!I9",
+      "formula": "=Inputs!I44"
+    }
+  ],
+  "expected": "Either the two rows removed, or each cell linked to the row that is used (=I43 in I84 and =I44 in I85, filled across), so that the survey figures are entered once.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!I84:AO84",
+      "formula": "=I43"
+    },
+    {
+      "cell": "Inputs!I85:AO85",
+      "formula": "=I44"
+    }
+  ],
+  "explanation": "The Inputs tab holds the latest vitamin A deficiency survey result twice: in rows 43-44, under 'Vitamin A deficiency prevalence according to the latest survey', and again in rows 84-85, at the head of the block 'Vitamin A deficiency prevalence for countries other than Nigeria' whose remaining rows (the GBD estimates in rows 86-93 and the source weights in rows 97-98) are all in use. I searched every tab for references to Inputs rows 84 and 85 and found none; External validity rows 8 and 9 read rows 43 and 44. The values in the two places are the same survey figures for every country that has one (same years, same prevalence apart from rounding in two columns; the Nigeria columns are filled only in rows 43-44). So the slip changes nothing today, but the rows look like live inputs, sit inside the block that the weights below refer to, and someone updating a survey result there would see no change in the model.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today. Shown with recalc.py: setting Inputs!I84 to 0.4 and I85 to 2010 leaves External validity!I8 (0.502) and Main CEA!I153 (6.851640881) unchanged, whereas the same change in the row that is wired in, Inputs!I43 = 0.4, moves External validity!I8 to 0.4 and Main CEA!I153 to 5.898661331 (-13.9%). With the proposed links, an edit to either pair would act on the model."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
