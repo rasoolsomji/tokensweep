@@ -1,0 +1,33 @@
+{
+  "finding": "causeofloss-f41-average-skips-benin",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently in a second pass on CEA Inputs rows 1 to 50, while following B17:B20 to the cells they read, and before reading the filed findings. The lower CauseOfLoss table runs from row 23 (three Benin arms) to row 39, but the weighted average in row 41 and the median in row 42 start at row 26. The same three Benin arms are included in the cross-country averages for attrition and net condition, because the Summary tab reads whole columns there, so leaving them out here is inconsistent and looks like rows added above a fixed range. The I41 denominator correctly skips the two Burundi arms with no 36-month figure. Same model family as the author, so this is a repeat find.",
+  "impact_check": "Agree with latent for current models and with the measured effects. recalc.py with the proposed formulas: CauseOfLoss!F41 0.7895977098 -> 0.8223743449, G41 0.6564310752 -> 0.6783789979, H41 0.6063705844 -> 0.6025706123, I41 0.5556501321 -> 0.5924121196; CEA Inputs!B40 0.9288499226 -> 0.930213228, B41 0.7654962588 -> 0.7663562314, B42 0.610457972 -> 0.6159811218 (+0.9%).",
+  "evidence": [
+    {
+      "cell": "CauseOfLoss!F41",
+      "formula": "=AVERAGE.WEIGHTED(F26:F39,$E26:$E39)"
+    },
+    {
+      "cell": "CauseOfLoss!I41",
+      "formula": "=SUMPRODUCT(I26:I39,$E26:$E39)/(SUM(E26:E32)+SUM(E35:E39))"
+    },
+    {
+      "cell": "CauseOfLoss!F42",
+      "formula": "=MEDIAN(F26:F39)"
+    },
+    {
+      "cell": "CauseOfLoss!F23",
+      "formula": "=109/122"
+    },
+    {
+      "cell": "CEA Inputs!B17",
+      "formula": "=CauseOfLoss!F41"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
