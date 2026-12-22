@@ -1,0 +1,78 @@
+{
+  "id": "cohort-coverage-revision-202310-g2-increase-decrease-swapped",
+  "snapshot": "062e23a09ee8",
+  "unit": "cohort-coverage-revision-202310-r0001-r0032",
+  "category": "label-mismatch",
+  "cells": [
+    "Cohort Coverage Revision_202310!G2",
+    "Cohort Coverage Revision_202310!G3"
+  ],
+  "claim": "The rows labelled 'Maximum Increase' and 'Maximum Decrease' are the wrong way round for a tab that documents a revision: the difference columns are original minus revised, so the largest positive difference (row 2, 'Maximum Increase') is the largest fall caused by the revision and the largest negative one (row 3, 'Maximum Decrease') the largest rise. For BCG, the 0.0226 'increase' is cohort 5 going down from 0.3991 to 0.3765.",
+  "evidence": [
+    {
+      "cell": "Cohort Coverage Revision_202310!G2",
+      "value": "Maximum Increase"
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!I2",
+      "formula": "=MAX(I6:I33)"
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!I2",
+      "value": 0.0226
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!G3",
+      "value": "Maximum Decrease"
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!I3",
+      "formula": "=ABS(MIN(I6:I33))"
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!I6",
+      "formula": "=AH6-H6"
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!A4",
+      "value": "Revised values"
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!AA4",
+      "value": "Original values before change"
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!H10",
+      "value": 0.3765
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!AH10",
+      "value": 0.3991
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!I10",
+      "value": 0.0226
+    }
+  ],
+  "expected": "Either the two labels exchanged, or the difference columns computed as revised minus original (for example I6 =H6-AH6) so that a positive difference is an increase.",
+  "proposed_fix": [
+    {
+      "cell": "Cohort Coverage Revision_202310!G2",
+      "value": "Maximum Decrease"
+    },
+    {
+      "cell": "Cohort Coverage Revision_202310!G3",
+      "value": "Maximum Increase"
+    }
+  ],
+  "explanation": "The tab sets the revised survey results (columns A to Y, headed 'Revised values') beside the results before the weighting change (columns AA to AP, headed 'Original values before change'), with a 'Difference' column after each revised measure. Every difference is the original figure minus the revised one (I6 =AH6-H6, and likewise for the other eight measures). Row 2 takes the maximum of each difference column and calls it 'Maximum Increase'; row 3 takes the absolute value of the minimum and calls it 'Maximum Decrease'. A positive difference means the original was higher, that is, the revision lowered the figure. So what is shown as the largest increase from the revision is the largest decrease, and the reverse. The numbers themselves and the 'Maximum Absolute Difference' row are right. The read.me describes this tab as documenting the changes caused by the new weighting, which is how a reader will take 'increase' and 'decrease'; I allow that the author may have meant the sign of the difference column itself, hence medium confidence.",
+  "impact": {
+    "size": "none",
+    "basis": "Labels only. The three summary rows recompute from the difference columns, and nothing outside this tab reads them."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
