@@ -13,9 +13,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `Inputs!I34:AO34` | [The proportion of under-5s who are 6-59 months old is entered as 54/59 in all 33 location columns; with the stated assumption of equal numbers in each monthly age bracket from 0 to 59 months there are 60 brackets, 54 of ](#inputs-i34-share-uses-59-months) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Inputs!I196:L196, Inputs!N196, Inputs!P196:AK196` | [The monitoring adjustment for Helen Keller locations other than Guinea and Mali is -7%, but the note that derives the row gives -15% plus 7%, which is -8%; the same note's arithmetic reproduces the Guinea and Mali cells ](#inputs-i196-adjustment-differs-from-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Inputs!I11:I15` | [Burkina Faso's five cost shares (grantee 0.53, Nutrition International 0.05, other philanthropic actors 0.08, government financial 0.15, government in-kind 0.20) add up to 1.01, because each was rounded to two decimals w](#inputs-i11-burkina-faso-shares-total-101) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `External validity!AL9:AM9` | [The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow ](#external-validity-al9-survey-year-typed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!Q135:AK136` | [In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return](#inputs-q135-state-columns-search-national-table) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Inputs!Z161, Inputs!Q161:Y161, Inputs!AA161:AE161` | [Kogi uses the fallback average in Z161 despite having its own counterfactual coverage estimate in the cited Nigerian workbook, and the average used for 14 other states omits Kogi.](#inputs-z161-overlooks-kogi-coverage) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `External validity!AL9:AM9` | [The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow ](#external-validity-al9-survey-year-typed) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!AO229` | [Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.](#inputs-ao229-typed-copy-of-h228) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK114` | [Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.](#main-cea-ak114-ignores-ineffective-goods) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK9, Simple CEA!AF7:AK7` | [Literal dashes in Main CEA AK9 and Simple CEA AF7:AK7 prevent the grant formulas from picking up location-specific amounts in Inputs row 8 when the shared grant is switched off.](#main-cea-ak9-grant-links-replaced) | 0 confirm, 0 refute, 0 unclear |
@@ -157,6 +157,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** I summed rows 11–15 by location and found only I out of balance among 33 columns. The direct links in Summary C18:C22 of 1pRFiPGPqK give five shares totaling one to the precision available. Rounding separately explains all five entries. Main CEA I19 divides the grant by the grantee fraction and I22:I26 multiply that total by each fraction, allocating 101% in aggregate. I29 sums selected payers and I36 uses I29/I19, so there is no normalization by all five weights. This meets the exception for rounded shares.
 
+### external-validity-al9-survey-year-typed
+
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `External validity!AL9:AM9`
+
+**Claim.** The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow them.
+
+**Evidence.**
+
+- `External validity!AL9`: `value 1999`
+- `External validity!AM9`: `value 2008`
+- `External validity!AK9`: `=Inputs!AK44`
+- `External validity!AO9`: `=Inputs!AO44`
+- `Inputs!AL44`: `value 1999`
+- `Inputs!AM44`: `value 2008`
+- `External validity!AL43`: `=iferror(AL42-AL9,"-")`
+
+**Expected.** =Inputs!AL44 and =Inputs!AM44, like the rest of row 9.
+
+**Explanation.** Row 9 brings the survey year from Inputs row 44 into the External validity tab, where row 43 turns it into the number of years between the survey and 2021 and row 46 projects deficiency prevalence forward by that many years. In 31 of the 33 location columns the cell is a link (=Inputs!I44 and so on), including the two columns on either side (AK9, AN9, AO9). In the Angola and Chad columns it is a typed number. The typed numbers are the same as Inputs!AL44 and AM44, so nothing is wrong today, but the Inputs row is where the model's survey years are kept and documented, and an update there (a newer survey for Chad, say) would leave rows 43 and 46 of these two columns on the old year. These are Nutrition International columns, which have other one-off differences from the rest of the grid (see the dismissed leads in this unit's coverage record).
+
+**Impact basis.** recalc.py --set 'External validity!AL9:AM9==Inputs!AL44' changes nothing today (AL9 1999, AM9 2008, Main CEA!AL153 3.690803672). With a changed input and the cells as they are (--set 'Inputs!AL44=2010'): External validity!AL9 stays 1999, AL43 stays 22 and AL46 stays 0.3972866082. With the links in place and --set 'Inputs!AM44=2015': External validity!AM46 0.2112491217 -> 0.2458570949 (+16.4%) and Main CEA!AM153 13.01602859 -> 13.26081081 (+1.88%); today that change in Inputs would be silently ignored.
+
+**Proposed fix.** `External validity!AL9:AM9` → `=Inputs!AL44`
+
+> **Review (gpt-6): confirmed, high confidence.** The dates themselves match the cited Past VAD surveys cells L6 and M27. The defect is the duplicated input. Both Inputs cells have no readers while the identical row labels, the 31 other location links and the year differences in row 43 all support following the dates entered on Inputs. The distinction matters in Chad. Angola has zero survey weight at AL97 but its intermediate prevalence also uses the survey year.
+
 ### inputs-q135-state-columns-search-national-table
 
 **Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `medium` · cells `Inputs!Q135:AK136`
@@ -209,30 +235,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with Z161=0.57 and the two revised average ranges changes Kogi's Main CEA Z43 from 551153.0137 to 436188.5814, Z153 from 3.480370199 to 2.735303504 (-21.4%) and Z174 from 21659.11429 to 27558.81964 (+27.2%). For the other 14 fallback states the average rises from 0.4566666667 to 0.4728571429. For example Q153 goes from 7.813260623 to 7.574205037 and Q174 from 9647.922881 to 9952.428746.
 
 **Proposed fix.** `Inputs!Z161` → `0.57`; `Inputs!Q161:Y161` → `=AVERAGE($Z$161,$AF$161:$AK$161)`; `Inputs!AA161:AE161` → `=AVERAGE($Z$161,$AF$161:$AK$161)`
-
-### external-validity-al9-survey-year-typed
-
-**Unreviewed** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `External validity!AL9:AM9`
-
-**Claim.** The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow them.
-
-**Evidence.**
-
-- `External validity!AL9`: `value 1999`
-- `External validity!AM9`: `value 2008`
-- `External validity!AK9`: `=Inputs!AK44`
-- `External validity!AO9`: `=Inputs!AO44`
-- `Inputs!AL44`: `value 1999`
-- `Inputs!AM44`: `value 2008`
-- `External validity!AL43`: `=iferror(AL42-AL9,"-")`
-
-**Expected.** =Inputs!AL44 and =Inputs!AM44, like the rest of row 9.
-
-**Explanation.** Row 9 brings the survey year from Inputs row 44 into the External validity tab, where row 43 turns it into the number of years between the survey and 2021 and row 46 projects deficiency prevalence forward by that many years. In 31 of the 33 location columns the cell is a link (=Inputs!I44 and so on), including the two columns on either side (AK9, AN9, AO9). In the Angola and Chad columns it is a typed number. The typed numbers are the same as Inputs!AL44 and AM44, so nothing is wrong today, but the Inputs row is where the model's survey years are kept and documented, and an update there (a newer survey for Chad, say) would leave rows 43 and 46 of these two columns on the old year. These are Nutrition International columns, which have other one-off differences from the rest of the grid (see the dismissed leads in this unit's coverage record).
-
-**Impact basis.** recalc.py --set 'External validity!AL9:AM9==Inputs!AL44' changes nothing today (AL9 1999, AM9 2008, Main CEA!AL153 3.690803672). With a changed input and the cells as they are (--set 'Inputs!AL44=2010'): External validity!AL9 stays 1999, AL43 stays 22 and AL46 stays 0.3972866082. With the links in place and --set 'Inputs!AM44=2015': External validity!AM46 0.2112491217 -> 0.2458570949 (+16.4%) and Main CEA!AM153 13.01602859 -> 13.26081081 (+1.88%); today that change in Inputs would be silently ignored.
-
-**Proposed fix.** `External validity!AL9:AM9` → `=Inputs!AL44`
 
 ### inputs-ao229-typed-copy-of-h228
 
