@@ -1,0 +1,69 @@
+{
+  "id": "coverage-by-cohort-x9-misidentifies-corrected-population",
+  "snapshot": "c62586f666b6",
+  "unit": "coverage-by-cohort-r0001-r0043",
+  "category": "label-mismatch",
+  "cells": [
+    "Coverage by cohort!X9"
+  ],
+  "claim": "The correction note on X9 gives Sokoto cohort 4's population of 971,601 for Gusau in Zamfara cohort 6, whose source population is 537,886.",
+  "evidence": [
+    {
+      "cell": "Coverage by cohort!B9",
+      "value": "Zamfara"
+    },
+    {
+      "cell": "Coverage by cohort!C9",
+      "value": "Gusau"
+    },
+    {
+      "cell": "Coverage by cohort!A9",
+      "value": 6
+    },
+    {
+      "cell": "Coverage by cohort!B6",
+      "value": "Sokoto"
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!A38",
+      "value": "Zamfara"
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!B38",
+      "value": 6
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!C38",
+      "value": 537886.429605482
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Population!G312",
+      "value": "Gusau"
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Population!G322",
+      "value": "Gusau"
+    },
+    {
+      "cell": "Coverage by cohort!Z9",
+      "formula": "=X9/Y9"
+    }
+  ],
+  "expected": "Keep the historical entry as requested by the authors. In X9's note only, give 537,886 for the Zamfara portion of cohort 6. Keep 971,601 in X6's note.",
+  "proposed_fix": [],
+  "explanation": "The existing note explains why the original number remains in the published analysis. The separate problem is that its proposed replacement is for a different cohort. X6 and X9 have identical correction text. Summing Total on the cited Population tab for cohort 4 in Sokoto gives 971600.68571, exactly the correction on X6 after rounding. The eleven Gusau wards in H312:H322 instead sum to 537886.429605482, independently matching the Zamfara cohort 6 total in Coverage by State!C38. Row 9 names just Gusau. The other portion of cohort 6 belongs to Sokoto in row 8 and has its own state weight.",
+  "impact": {
+    "size": "none",
+    "basis": "The correction is to the explanatory note alone, which enters no calculation. As a cross-check, even substituting the sourced number temporarily in recalc.py leaves the sole Zamfara weight Z9 at 1 and AN5:AN9 unchanged (AN5 stays 0.214021317). There is no new model input."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
