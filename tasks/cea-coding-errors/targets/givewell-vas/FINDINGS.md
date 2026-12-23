@@ -14,9 +14,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | unknown | `Inputs!I196:L196, Inputs!N196, Inputs!P196:AK196` | [The monitoring adjustment for Helen Keller locations other than Guinea and Mali is -7%, but the note that derives the row gives -15% plus 7%, which is -8%; the same note's arithmetic reproduces the Guinea and Mali cells ](#inputs-i196-adjustment-differs-from-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Inputs!I11:I15` | [Burkina Faso's five cost shares (grantee 0.53, Nutrition International 0.05, other philanthropic actors 0.08, government financial 0.15, government in-kind 0.20) add up to 1.01, because each was rounded to two decimals w](#inputs-i11-burkina-faso-shares-total-101) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `External validity!AL9:AM9` | [The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow ](#external-validity-al9-survey-year-typed) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Inputs!AO229` | [Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.](#inputs-ao229-typed-copy-of-h228) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!Q135:AK136` | [In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return](#inputs-q135-state-columns-search-national-table) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Inputs!Z161, Inputs!Q161:Y161, Inputs!AA161:AE161` | [Kogi uses the fallback average in Z161 despite having its own counterfactual coverage estimate in the cited Nigerian workbook, and the average used for 14 other states omits Kogi.](#inputs-z161-overlooks-kogi-coverage) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Inputs!AO229` | [Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.](#inputs-ao229-typed-copy-of-h228) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK114` | [Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.](#main-cea-ak114-ignores-ineffective-goods) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK9, Simple CEA!AF7:AK7` | [Literal dashes in Main CEA AK9 and Simple CEA AF7:AK7 prevent the grant formulas from picking up location-specific amounts in Inputs row 8 when the shared grant is switched off.](#main-cea-ak9-grant-links-replaced) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!I84:AO85` | [Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the surve](#inputs-i84-survey-rows-read-by-nothing) | 0 confirm, 0 refute, 0 unclear |
@@ -183,6 +183,30 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The dates themselves match the cited Past VAD surveys cells L6 and M27. The defect is the duplicated input. Both Inputs cells have no readers while the identical row labels, the 31 other location links and the year differences in row 43 all support following the dates entered on Inputs. The distinction matters in Chad. Angola has zero survey weight at AL97 but its intermediate prevalence also uses the survey year.
 
+### inputs-ao229-typed-copy-of-h228
+
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Inputs!AO229`
+
+**Claim.** Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.
+
+**Evidence.**
+
+- `Inputs!AO229`: `value 0.0056391`
+- `Inputs!H228`: `value 0.0056391`
+- `Inputs!O229`: `=$H228`
+- `Inputs!AK229`: `=$H228`
+- `Inputs!AN229`: `value 0.01231`
+
+**Expected.** =$H228, as in O229:AK229.
+
+**Explanation.** Row 229 holds one of two values. The note on E229 explains them: 0.01231 where UNICEF's funding comes from the Global Affairs Canada grant (it names Angola, Burkina Faso, Cameroon, Chad, Cote d'Ivoire, DRC, Guinea, Madagascar and Togo, and those nine columns hold a typed 0.01231), and a lower value in the other countries. The lower value is entered as the formula =$H228 in Mali, Niger and all 21 Nigerian state columns (O229:AK229), so it tracks the Nutrition International figure in H228. Uganda (AO229) is the only other lower-value column and holds the same number, 0.0056391, typed. Nothing marks Uganda as an exception, and the typed number equals H228 to every digit stored, so it is a pasted copy of the same quantity. Today the result is unaffected.
+
+**Impact basis.** recalc.py --set 'Inputs!AO229==$H228' leaves Main CEA!AO153 at 3.920175347. With H228 changed (--set 'Inputs!H228=0.008'): Inputs!AK229 0.0056391 -> 0.008 and Main CEA!AK153 2.06918781 -> 2.116797869 (+2.3%), while Inputs!AO229 stays 0.0056391 and Main CEA!AO153 stays 3.920175347; with the link in place as well, AO229 -> 0.008 and Main CEA!AO153 -> 4.205214697 (+7.27%).
+
+**Proposed fix.** `Inputs!AO229` → `=$H228`
+
+> **Review (gpt-6): confirmed, medium confidence.** The cited workbook 1zl2r2tHhz makes the common parameter more plausible. F52 explicitly combines philanthropic VAS spending and capsule procurement outside the special grant group. It uses F18, the same health-spending benchmark E228 describes. F51 gives 0.0123142 for the special group and Uganda is outside the list in E229. AO229 faithfully rounds F52, but only this lower-valued column bypasses H228. I see no note indicating a separate Uganda assumption. A deliberate independent copy is possible because row 228 names a different actor.
+
 ### inputs-q135-state-columns-search-national-table
 
 **Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `medium` · cells `Inputs!Q135:AK136`
@@ -235,28 +259,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with Z161=0.57 and the two revised average ranges changes Kogi's Main CEA Z43 from 551153.0137 to 436188.5814, Z153 from 3.480370199 to 2.735303504 (-21.4%) and Z174 from 21659.11429 to 27558.81964 (+27.2%). For the other 14 fallback states the average rises from 0.4566666667 to 0.4728571429. For example Q153 goes from 7.813260623 to 7.574205037 and Q174 from 9647.922881 to 9952.428746.
 
 **Proposed fix.** `Inputs!Z161` → `0.57`; `Inputs!Q161:Y161` → `=AVERAGE($Z$161,$AF$161:$AK$161)`; `Inputs!AA161:AE161` → `=AVERAGE($Z$161,$AF$161:$AK$161)`
-
-### inputs-ao229-typed-copy-of-h228
-
-**Unreviewed** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Inputs!AO229`
-
-**Claim.** Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.
-
-**Evidence.**
-
-- `Inputs!AO229`: `value 0.0056391`
-- `Inputs!H228`: `value 0.0056391`
-- `Inputs!O229`: `=$H228`
-- `Inputs!AK229`: `=$H228`
-- `Inputs!AN229`: `value 0.01231`
-
-**Expected.** =$H228, as in O229:AK229.
-
-**Explanation.** Row 229 holds one of two values. The note on E229 explains them: 0.01231 where UNICEF's funding comes from the Global Affairs Canada grant (it names Angola, Burkina Faso, Cameroon, Chad, Cote d'Ivoire, DRC, Guinea, Madagascar and Togo, and those nine columns hold a typed 0.01231), and a lower value in the other countries. The lower value is entered as the formula =$H228 in Mali, Niger and all 21 Nigerian state columns (O229:AK229), so it tracks the Nutrition International figure in H228. Uganda (AO229) is the only other lower-value column and holds the same number, 0.0056391, typed. Nothing marks Uganda as an exception, and the typed number equals H228 to every digit stored, so it is a pasted copy of the same quantity. Today the result is unaffected.
-
-**Impact basis.** recalc.py --set 'Inputs!AO229==$H228' leaves Main CEA!AO153 at 3.920175347. With H228 changed (--set 'Inputs!H228=0.008'): Inputs!AK229 0.0056391 -> 0.008 and Main CEA!AK153 2.06918781 -> 2.116797869 (+2.3%), while Inputs!AO229 stays 0.0056391 and Main CEA!AO153 stays 3.920175347; with the link in place as well, AO229 -> 0.008 and Main CEA!AO153 -> 4.205214697 (+7.27%).
-
-**Proposed fix.** `Inputs!AO229` → `=$H228`
 
 ### main-cea-ak114-ignores-ineffective-goods
 
