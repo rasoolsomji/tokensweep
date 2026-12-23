@@ -1,0 +1,44 @@
+{
+  "finding": "external-validity-e174-excludes-measles-and-diarrhea",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot, the trial workbook and the older model in sources. External validity row 174 is =(I164/$H170)-1. Row 164 is =(I158-(I118+I126))/I107: infectious deaths among 6-59-month-olds less measles (118) and diarrhea (126), over all deaths, and its own label says so ('any infectious disease (excluding measles and diarrheal disease)'). H170 is Inputs!H144 = 0.42897576, labelled 'other infectious diseases', which is C71 of the trial workbook (1m1BjjmUtO); that workbook has a separate C72, =sum(C70,C71) = 0.7448801367, labelled 'any infectious disease (including measles or diarrheal disease)', and the model does not use it. So both sides of row 174 leave measles and diarrhea out, while E174, E176 and Inputs!E148 say 'any infectious disease' with no qualification, and the note on Inputs!E147 describes the first proxy as '(a) all infectious diseases'. The text and the calculation disagree; the question is which one is out of date, because the two readings are far apart (below). The older model in sources (1FMx18d6pM, October 2023) answers it. There the same block is inclusive throughout: row 201 is =I197/I146 with the label 'any infectious disease', row 207 is the trial share under the same label, and rows 211 and 213 have exactly the wording now in E174 and E176. In the current model the location row, the trial row and the trial workbook were all changed to the narrower measure and each was relabelled to say so, which is three deliberate signs that the calculation is what the authors now intend; the adjustment label and the two weight labels are what was left behind. I therefore agree with the finding that this is a label-mismatch to be fixed in the text, with impact none, and that neither input nor the weights should be touched. Its supporting figures check out (+39.33% as computed against about -3.46% on the inclusive measure for Burkina Faso). I would add one thing for the person who reads this: if the authors did mean the inclusive measure after all, the correction would be to the formula and would not be small, so the labels are worth settling and not merely tidying.",
+  "impact_check": "My own recalc.py runs. As the workbook stands: External validity!I164 = 0.5977003471, I174 = 0.3933196297, I177 = -0.4319996813, Main CEA!I153 = 6.851640881, I174 = 11001.99751; a change to label text alters none of them, so the filed impact of none holds. For the other reading only, to show what is at stake: with External validity!I164:AO164 set to =I158/I107 and Inputs!H144 set to 0.7448801367, I174 -> -0.03464757229, I177 -> -0.5175931217, Main CEA!I153 -> 6.305067733 (-7.98%), and across I153:AO153 the changes run from -15.4% (AC153 1.496399104 -> 1.26647097) to +1.07% (AM153).",
+  "evidence": [
+    {
+      "cell": "External validity!E164",
+      "value": "Proportion of mortalities among 6-59-month-olds attributed to any infectious disease (excluding measles and diarrheal disease)"
+    },
+    {
+      "cell": "External validity!I164",
+      "formula": "=(I158-(I118+I126))/I107"
+    },
+    {
+      "cell": "Inputs!E144",
+      "value": "Proportion of mortalities among 6-59-month-olds attributed to other infectious diseases for the populations studied by trials from GiveWell's meta-analysis"
+    },
+    {
+      "cell": "External validity!E176",
+      "value": "Weight placed on the assumption that VAS-susceptible mortalities are best approximated by mortalities attributed to any infectious disease"
+    },
+    {
+      "source": "1m1BjjmUtO",
+      "cell": "2021 Supplementary calcs for Im!C72",
+      "value": 0.7448801367
+    },
+    {
+      "source": "1FMx18d6pM",
+      "cell": "External validity!I201",
+      "formula": "=I197/I146"
+    },
+    {
+      "source": "1FMx18d6pM",
+      "cell": "External validity!E201",
+      "value": "Proportion of mortalities among 6-59-month-olds attributed to any infectious disease"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
