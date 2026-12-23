@@ -1,0 +1,58 @@
+{
+  "id": "disease-burden-e128-names-wrong-pathogen",
+  "snapshot": "b7f657880c4d",
+  "unit": "disease-burden-r0099-r0150",
+  "category": "label-mismatch",
+  "cells": [
+    "Disease burden!E128"
+  ],
+  "claim": "E128 says the PCV share was adjusted for alignment with Hib meningitis, but H128 applies the pneumococcal meningitis factor.",
+  "evidence": [
+    {
+      "cell": "Disease burden!E128",
+      "value": "Proportion of meningitis deaths caused by pathogens addressed by the PCV vaccine (S. pneumoniae), after adjusting for alignment with Hib meningitis burden estimates from View-Hub"
+    },
+    {
+      "cell": "Disease burden!H128",
+      "formula": "=H126*H127"
+    },
+    {
+      "cell": "Disease burden!E127",
+      "value": "Adjustment for alignment with pneumococcal meningitis burden estimates from View-Hub"
+    },
+    {
+      "cell": "Disease burden!H127",
+      "formula": "=Inputs!H170"
+    },
+    {
+      "cell": "Inputs!H170",
+      "value": 1.00085
+    },
+    {
+      "source": "1bHCRvkrJ3",
+      "cell": "Main!A22",
+      "value": "Pneumococcal meningitis in IHME vs. View-Hub"
+    },
+    {
+      "cell": "Disease burden!H120",
+      "formula": "=H118*H119"
+    }
+  ],
+  "expected": "Describe the comparator as pneumococcal meningitis, consistent with the PCV section and E127.",
+  "proposed_fix": [
+    {
+      "cell": "Disease burden!E128",
+      "value": "Proportion of meningitis deaths caused by pathogens addressed by the PCV vaccine (S. pneumoniae), after adjusting for alignment with pneumococcal meningitis burden estimates from View-Hub"
+    }
+  ],
+  "explanation": "H128 multiplies the pneumococcal share 0.2672 by 1.00085 from the pneumococcal comparison at Main B22 in the source. The separate Hib series in rows 118–120 uses 0.11261 from Main B63. The earlier CEA has the same wording but there is no cross-pathogen calculation here. Only the comparator named in E128 needs changing.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing the descriptive cell does not touch the 0.26742712 result in H128 or the four PCV risk formulas using it."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
