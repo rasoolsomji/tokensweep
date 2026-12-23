@@ -1,0 +1,37 @@
+{
+  "finding": "supplements-delivered-h296-skips-first-three-regions",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. The data rows of Supplements delivered run from row 2 to row 291, and three summary cells sit under them. H293 ('Average in all locations in which we have surveys') and H294 (the count of rows with no coverage survey) both take H2:H291. H296 ('Median in all locations in which we have surveys') takes H5:H291 in both places the range appears. Rows 2 to 4 are ordinary data rows: Centre-Est, Centre-Ouest and Centre-Sud, the first three of the thirteen regions of Burkina Faso's 2022 first round (rows 2 to 14); row 5, Haut-Bassins, is the fourth region of the same round and marks no boundary. Elsewhere on the tab the Burkina Faso median in column I is taken from row 2 (MEDIAN(H$2:H$66)). So H5 is a wrong first cell, and I can find no reading of the label under which three regions of one round are meant to be left out; there is no note on G296 or H296. It changes nothing today because H2:H14 all hold the text 'No coverage survey', which MEDIAN ignores: I computed the median of the 65 numeric entries of H2:H291 directly from the snapshot and it is 0.85 over either range. The finding is right and latent is the right label, with two remarks on its weight. First, it only bites if survey results are entered for rows 2 to 4, a 2022 round, which is possible but not likely. Second, H296 is read by nothing (trace.py shows no readers), and the medians that do feed the cost estimates are the per-country ones in column I, which are not affected. So this is a correct, small observation about a display statistic. A side note on the formula: the IF(NOT(ISTEXT(range)), ...) wrapper in H293 and H296 does not filter anything (the stored results show the functions already skip the text cells), so the proposed plain MEDIAN(H2:H291) is equivalent to the wrapper with the corrected range.",
+  "impact_check": "My own checks. recalc.py cannot evaluate the ISTEXT wrapper and says so, so like the author I set H296 to plain MEDIAN expressions. Current inputs: MEDIAN(H5:H291) and MEDIAN(H2:H291) both give 0.85. With H2:H14 set to 0.8: MEDIAN(H5:H291) gives 0.824 and MEDIAN(H2:H291) gives 0.821, and H294 goes 217 -> 204. I confirmed both figures with a read-only script on the snapshot's values (65 numeric entries, six of them equal to 0.85, which is why smaller changes such as three low values in H2:H4 leave both medians at 0.85). trace.py reports 0 readers of H296 and of H293, so no cost estimate and no model input changes under either range. Latent, and confined to H296 itself.",
+  "evidence": [
+    {
+      "cell": "Supplements delivered!H296",
+      "formula": "=IF(NOT(ISTEXT(H5:H291)),MEDIAN(H5:H291))"
+    },
+    {
+      "cell": "Supplements delivered!H293",
+      "formula": "=IF(NOT(ISTEXT(H2:H291)),AVERAGE(H2:H291))"
+    },
+    {
+      "cell": "Supplements delivered!I2",
+      "formula": "=IF(H2=\"No coverage survey\",MEDIAN(H$2:H$66),H2)"
+    },
+    {
+      "cell": "Supplements delivered!D4",
+      "value": "Centre-Sud"
+    },
+    {
+      "cell": "Supplements delivered!D5",
+      "value": "Haut-Bassins"
+    },
+    {
+      "cell": "Supplements delivered!H4",
+      "value": "No coverage survey"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "finding": "simple-cea-r135-missing-percentiles-as-zero",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the snapshot. Simple CEA rows 122 to 135 and 140 to 153 hold typed results, one row per parameter, of re-running the copy of the simple CEA in rows 83 to 117 with that parameter at its 25th or 75th percentile (rows 47 to 60 and 65 to 78, linked to Confidence intervals). Sixteen states have percentiles. For the other 24 (columns R, T:AF, AH:AK, AO:AT, which I identified by the text dash in rows 60 and 78) nine of the ten scenario rows in each block hold #VALUE!, as one would expect when a dash is put through arithmetic. The tenth, 'Adjustment for funging' (rows 135 and 153), holds a number in all 24 columns, the same number in both blocks, and not the column's central estimate: for Abia R135 = R153 = 1.723459688 against R117 = 1.694686289. The cause is in the live formula of row 117, =R97/R105*IFERROR((1+$H111),(1+R111))*IFERROR((1+$H112),(1+R112))*(1+SUM(R113:R114)): every other parameter enters by multiplication or division, so a dash gives an error, but leverage and funging enter through SUM, which skips text, so a dash in R114 is silently a funging adjustment of zero. I confirmed this as the origin in all 24 columns, not only Abia: each stored value equals the column's R117 times (1+leverage)/(1+leverage+funging) times 0.00333/0.003355, to within 3 parts in ten billion (the last factor is the older benchmark that the pasted block was computed with, the subject of the separate finding on rows 122 to 153). The central funging adjustments of these states run from -7.7% to +4.4% and none is zero, so the stored figures are not a harmless restatement. So the facts are as claimed: 48 cells present a cost-effectiveness figure for a percentile scenario that does not exist, which is really the estimate with funging removed. Why medium: the question is whether this is something the authors meant not to happen or an unattended corner. The 24 columns are plainly outside the sensitivity analysis (neither Confidence intervals nor Sensitivity analysis lists these states, and the neighbouring rows are errors), nothing reads rows 135 or 153, and the authors might answer that the whole block should be ignored for those states. I still confirm, because a number that looks like a result and equals neither the central estimate nor an error is the kind of output a reader will take at face value (identical 25th and 75th percentile results read as 'funging does not matter here'), and the cause is a specific formula behaviour that can be named. On the filing: logic-slip is a fair category. For impact I would say none on the headline outputs, not unknown: no formula reads these cells, and the correction (an error or a dash in 48 display cells) changes no other number.",
+  "impact_check": "My own recalc.py runs. Reconstruction for Abia: with Simple CEA!R114 set to a dash, R117 goes 1.694686289 -> 1.736398575; with Main CEA!H177 also set to 0.003355 (it is 0.00333 now) R117 -> 1.723459688, the value typed in R135 and R153. A read-only script over the snapshot's cells reproduced all 24 columns the same way (largest relative difference 2.6e-10), confirmed that rows 135 and 153 are equal in each of the 24 and in none of the 16 states with percentiles, and that the other nine scenario rows are #VALUE! in all 24. trace.py reports 0 readers of R135 (and of I135), so no output depends on these cells.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!R60",
+      "value": "-"
+    },
+    {
+      "cell": "Simple CEA!R117",
+      "formula": "=R97/R105*IFERROR((1+$H111),(1+R111))*IFERROR((1+$H112),(1+R112))*(1+SUM(R113:R114))"
+    },
+    {
+      "cell": "Simple CEA!R134",
+      "value": "#VALUE!"
+    },
+    {
+      "cell": "Simple CEA!R135",
+      "value": 1.72345968836602
+    },
+    {
+      "cell": "Simple CEA!R153",
+      "value": 1.72345968836602
+    },
+    {
+      "cell": "Main CEA!H177",
+      "value": 0.00333
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

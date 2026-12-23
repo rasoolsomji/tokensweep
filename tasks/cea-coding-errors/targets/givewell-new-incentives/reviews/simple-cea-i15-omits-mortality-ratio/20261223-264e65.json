@@ -1,0 +1,37 @@
+{
+  "finding": "simple-cea-i15-omits-mortality-ratio",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. The live block of Simple CEA (rows 7 to 42) restates Main CEA in fewer steps and ends on the same two headline figures: I compared Simple CEA!I41:AV41 with Main CEA!I242:AV242 and I42:AV42 with I264:AV264 and all 40 pairs agree in both rows today. Deaths averted before age five is I16, =I13*I14*I15: additional children vaccinated (equal to Main CEA row 36), the unvaccinated child's probability of dying (=Main CEA row 46) and row 15, labelled 'Effect of vaccination on under-five deaths attributable to vaccine-preventable disease', which is ='Main CEA'!I43. Main CEA row 43 is the proportion of disease incidence averted. Main CEA computes the same quantity in I48 as =I36*I43*I46*$H47, where H47 (=Inputs!H242, typed 1) is the 'Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence'. So the simple version carries every factor of row 48 except that ratio, and the label of row 15 (an effect on deaths) describes incidence efficacy times the ratio, not incidence efficacy alone. Nothing later in Simple CEA brings the ratio back: I traced rows 19, 21, 41 and 42, and although row 42 reads Main CEA row 48, it uses it only as a share of deaths across age groups. The note on Inputs!E242 calls the input a best guess without good evidence and describes what a value below 100% means, so it is a parameter the authors expect might move, and the Simple CEA would then stop agreeing with the model it summarises. I looked for a sign that the omission is deliberate and found none: no note on Simple CEA row 15, and the ratio is not among the parameters varied in the percentile blocks, so nothing suggests it is handled elsewhere. Confirmed; logic-slip and latent are right, and the proposed formula restores agreement exactly (below).",
+  "impact_check": "My own recalc.py runs. Today: Simple CEA!I16 = Main CEA!I48 = 300.4551374, I41 = Main I242 = 20.03960646, I42 = Main I264 = 2684.193824. Proposed formula alone: no cell in Simple CEA!I41:AV42 changes. With Inputs!H242 = 0.9 as the workbook stands: Main CEA!I48 -> 270.4096237, I242 -> 18.04149318 (-9.97%), I264 -> 2996.267804 (+11.6%), while Simple CEA!I16 stays 300.4551374, I41 -> 20.04610353 and I42 -> 2696.641023. Same input with Simple CEA!I15:AV15 set to ='Main CEA'!I43*'Main CEA'!$H$47: Simple I16 -> 270.4096237, I41 -> 18.04149318, I42 -> 2996.267804, equal to Main CEA in each. These match the author's figures. Main CEA itself is unaffected by the correction: latent.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!I15",
+      "formula": "='Main CEA'!I43"
+    },
+    {
+      "cell": "Simple CEA!I16",
+      "formula": "=I13*I14*I15"
+    },
+    {
+      "cell": "Simple CEA!I14",
+      "formula": "='Main CEA'!I46"
+    },
+    {
+      "cell": "Main CEA!I48",
+      "formula": "=I36*I43*I46*$H47"
+    },
+    {
+      "cell": "Main CEA!E43",
+      "value": "Proportion of vaccine-preventable disease incidence averted by full vaccination among people under age 5, aggregated across vaccines"
+    },
+    {
+      "cell": "Inputs!H242",
+      "value": 1
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

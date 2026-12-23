@@ -1,0 +1,45 @@
+{
+  "finding": "inputs-e55-reverses-scar-comparison",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot and both versions of the cited analysis. The note on Inputs!E55 sets out the method (compare the share of children with a BCG scar with the share reported vaccinated, expecting about 90% of vaccinated children to scar), then says the surveys 'imply that <90% of children reported to have received the BCG vaccine developed a detectable scar, which we take as evidence that vaccination rates are being slightly underreported'. Those two halves cannot both hold: if fewer than 90% of the children reported vaccinated have scars, scarring implies fewer vaccinations than reported, which is over-reporting; under-reporting needs the ratio to be above 90%. The calculation settles which half is wrong. In the November 2024 workbook that AY55 links (1zPm8-bC2k), Self-report bias!D45/D44 = 0.5543891206/0.6156245923 = 0.90053, just above 0.90, and D48 = (D45/0.9)/D44 - 1 = +0.00059016, which is the typed H55 = 0.00059. In the September 2024 workbook that the note itself links (1KmpcCIpC8) the ratio is 0.5558567404/0.6170180302 = 0.90088, also above 0.90, with D48 = +0.00097334. The model applies the number in the under-reporting direction: Vaccine coverage!H25 is =Inputs!H55 and I26 is =IFERROR(I18*(1+$H$25),\"-\"), which raises surveyed coverage. So the sign of the input, the conclusion of the note and both source versions agree, and only the '<90%' is wrong; it should say slightly more than 90%. The second point in the finding also checks out: the note's link is to the September version, whose result (0.00097) is not the number entered, while the row's source column already points to the November version that gives 0.00059. Both are corrections to the note's text; the value should stay. Label-mismatch with impact none is right.",
+  "impact_check": "No value changes: the correction is to the wording and the link of a note. For reference, recomputed by hand from the quoted cells: November 0.5543891206/0.9/0.6156245923 - 1 = 0.00059016 (H55 holds 0.00059); September 0.5558567404/0.9/0.6170180302 - 1 = 0.00097334. Impact none.",
+  "evidence": [
+    {
+      "cell": "Inputs!H55",
+      "value": 0.00059
+    },
+    {
+      "cell": "Vaccine coverage!H25",
+      "formula": "=Inputs!H55"
+    },
+    {
+      "cell": "Vaccine coverage!I26",
+      "formula": "=IFERROR(I18*(1+$H$25),\"-\")"
+    },
+    {
+      "source": "1zPm8-bC2k",
+      "cell": "Self-report bias!D48",
+      "formula": "=(D47/D44)-1"
+    },
+    {
+      "source": "1zPm8-bC2k",
+      "cell": "Self-report bias!D48",
+      "value": 0.0005901640419
+    },
+    {
+      "source": "1KmpcCIpC8",
+      "cell": "Self-report bias!D44",
+      "value": 0.6170180302
+    },
+    {
+      "source": "1KmpcCIpC8",
+      "cell": "Self-report bias!D45",
+      "value": 0.5558567404
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
