@@ -1,0 +1,53 @@
+{
+  "id": "supplements-delivered-h296-skips-first-three-regions",
+  "snapshot": "f3ab467045d8",
+  "unit": "supplements-delivered-r0276-r0296",
+  "category": "range-error",
+  "cells": [
+    "Supplements delivered!H296"
+  ],
+  "claim": "The median for all surveyed locations starts at H5, excluding the first three Burkina Faso regions in H2:H4 if coverage estimates are entered for them.",
+  "evidence": [
+    {
+      "cell": "Supplements delivered!G296",
+      "value": "Median in all locations in which we have surveys"
+    },
+    {
+      "cell": "Supplements delivered!H296",
+      "formula": "=IF(NOT(ISTEXT(H5:H291)),MEDIAN(H5:H291))"
+    },
+    {
+      "cell": "Supplements delivered!H293",
+      "formula": "=IF(NOT(ISTEXT(H2:H291)),AVERAGE(H2:H291))"
+    },
+    {
+      "cell": "Supplements delivered!H294",
+      "formula": "=COUNTIF(H2:H291,\"No coverage survey\")"
+    },
+    {
+      "cell": "Supplements delivered!H2",
+      "value": "No coverage survey"
+    },
+    {
+      "cell": "Supplements delivered!D2",
+      "value": "Centre-Est"
+    }
+  ],
+  "expected": "Take the median over the same H2:H291 survey population as the mean, ignoring text and empty cells.",
+  "proposed_fix": [
+    {
+      "cell": "Supplements delivered!H296",
+      "formula": "=MEDIAN(H2:H291)"
+    }
+  ],
+  "explanation": "Rows 2 through 14 are the first Burkina Faso round. Row 5 has no special boundary. The two preceding summaries include rows 2 through 4 and the median label gives no exclusion. All three cells currently contain text, which MEDIAN over a range already ignores. H5 is text too. Starting at H5 therefore does not implement a filter for missing surveys. Entering results for that round would count ten regions in the median and all thirteen in the mean.",
+  "impact": {
+    "size": "latent",
+    "basis": "Both ranges currently give 0.85 across the same 65 numeric entries. Recalc.py cannot evaluate H296’s array ISTEXT wrapper, so I explicitly tested the two MEDIAN expressions in H296 and cross-checked them in H294. With H2:H14 set to 0.80 for one newly reported round, MEDIAN(H5:H291) gives 0.824 versus 0.821 for MEDIAN(H2:H291). H296 has zero readers. Summary C13 and H13 are 1.541092847 and 0.8289748553 today, and 1.561919423 and 0.8288052064 under either test range with the added survey. The range correction therefore changes no model input."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
