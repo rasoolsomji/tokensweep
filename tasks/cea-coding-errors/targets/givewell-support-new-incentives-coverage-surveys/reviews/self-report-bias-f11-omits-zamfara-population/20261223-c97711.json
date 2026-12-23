@@ -1,0 +1,42 @@
+{
+  "finding": "self-report-bias-f11-omits-zamfara-population",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the snapshot and the New Incentives source workbook. Self-report bias rows 6 to 41 list the 36 survey cohorts, one row each, with a state in column C; D, E and F pull the cohort's reported BCG coverage, scar rate and population from Coverage by cohort with a FILTER on cohort and state. G is each row's share of SUM($F$6:$F$42), and D44 and D45 are the G-weighted averages that give the adjustment in D48. Cohort 6 is the only cohort in two states: Coverage by cohort has it in row 8 (Sokoto, five areas) and row 9 (Zamfara, Gusau), with the same survey results in both (Q8 = Q9 = 0.214021317), so one row for it here is right. But row 11 names Sokoto, so F11 returns X8 alone, 1,418,158.69. I summed the source's Population tab by cohort and state: that figure is the Sokoto wards of cohort 6 only (53 wards), and the 11 Gusau wards add 537,886.43, which no row of this tab picks up. The column is headed 'Cohort population' and the survey's result is applied to a weight that leaves out about 27% of the people it covers. The omission and its size are not in doubt. What I am less sure of is intent, hence medium: there is no note either way, and the state criterion was needed in any case to stop the FILTER returning two rows, so the author may have chosen one row knowingly as a shortcut. Against that, X9 on the other tab holds the same number as X8 (an input error its own note admits), so anyone building this tab would have seen 1,418,158.69 twice and could reasonably have taken it for the whole cohort; on that view F11 was meant to be the full cohort population and is not. Either way the cell does not hold what its heading says, and I expect the authors would agree. The proposed remedy is sound, with the caution the finding itself gives: summing column X by cohort as it stands would add the erroneous X9 and double the Sokoto figure, so the Gusau population has to come from the source (537,886.43). Range-error is a fair category. Impact small is right.",
+  "impact_check": "My own recalc.py runs, both steps. Step 1, this workbook, with Self-report bias!F11 set to 1956045.121353142 (1,418,158.69 + 537,886.43): G11 0.0231894789 -> 0.03170603421, D44 0.6156245923 -> 0.6121231184, D45 0.5543891206 -> 0.5514194, D47 0.6159879118 -> 0.6126882223, D48 0.0005901640374 -> 0.0009231865425. Step 2, New Incentives model, Inputs!H55 from 0.00059 to 0.00092: across Main CEA!I242:AV242 the largest change is S242 3.935219868 -> 3.930677675 (-0.115%); across I264:AV264 the largest is AA264 369014.152 -> 370759.773 (+0.473%). Under 1% in every column: small. These match the author's D48 and AA264.",
+  "evidence": [
+    {
+      "cell": "Self-report bias!C11",
+      "value": "Sokoto"
+    },
+    {
+      "cell": "Self-report bias!G11",
+      "formula": "=F11/SUM($F$6:$F$42)"
+    },
+    {
+      "cell": "Self-report bias!D44",
+      "formula": "=SUMPRODUCT(D6:D41,G6:G41)"
+    },
+    {
+      "cell": "Coverage by cohort!B8",
+      "value": "Sokoto"
+    },
+    {
+      "cell": "Coverage by cohort!X8",
+      "value": 1418158.69174766
+    },
+    {
+      "cell": "Coverage by cohort!X9",
+      "value": 1418158.69174766
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!C38",
+      "value": 537886.429605482
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

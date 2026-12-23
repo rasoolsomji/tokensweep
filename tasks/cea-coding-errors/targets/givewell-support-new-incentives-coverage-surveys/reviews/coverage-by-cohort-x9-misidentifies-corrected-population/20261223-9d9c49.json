@@ -1,0 +1,40 @@
+{
+  "finding": "coverage-by-cohort-x9-misidentifies-corrected-population",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot and from the New Incentives workbook that the note on X2 cites (10FYogDtnL). X6 (cohort 4, Sokoto) and X9 (cohort 6, Zamfara, the single area Gusau) carry the same note: an error was made 'when inputting the population of this cohort and it should be 971,601', left as it is on purpose. I summed the Total column of the source's Population tab by cohort and state myself. Cohort 4 in Sokoto (44 wards in Kware, Sokoto North, Sokoto South and Wamakko, rows 150 to 193) comes to 971,600.69, so the note is right for X6, whose typed 1,943,201.37 is exactly double. Cohort 6 splits in two: Sokoto (53 wards in five areas, rows 259 to 311) 1,418,158.69, and Zamfara (11 wards, all Gusau, rows 312 to 322) 537,886.43, which is also the figure in the source's Coverage by State!C38. X8, the Sokoto part of cohort 6, holds 1,418,158.69 and is right. X9, the Zamfara part, holds the same 1,418,158.69, which is the Sokoto figure; that is the input error the note on X9 owns up to. But the replacement the note gives, 971,601, is cohort 4's population and has nothing to do with Gusau; the figure it should give is 537,886. So the acknowledgement is sound and the number inside it is wrong for this cell, most likely because one note was written for X6 and put on X9 unchanged. I looked for a reading under which 971,601 belongs to Gusau or to cohort 6 and found none in either workbook: no cohort 6 total, state total or surveyed population equals it. The finding does not ask for the typed value to change, which the note explains is deliberate, and I agree with that restraint. Category label-mismatch and impact none are right for a correction to the note's text. One qualification on the finding's cross-check: it says substituting the sourced number changes nothing, and that holds for the cells recalc.py can recompute (below), but Self-report bias!F6:F13 also read column X through a Google-only FILTER whose stored result recalc.py keeps, so that check is not complete. It does not matter here, since no value is being changed, and the reading of X by that tab is the subject of a separate finding.",
+  "impact_check": "The correction is to a note, which no formula reads: impact none. For the cross-check, my own recalc.py run with Coverage by cohort!X9 set to 537886.429605482: Y9 1418158.692 -> 537886.4296, Z9 stays 1 (Gusau is the only Zamfara row, so its state weight is X9/X9), Z6 and Z8 unchanged (0.4362361004, 0.3183674253), Coverage by state!AN5:AN9 unchanged (AN5 = 0.214021317). Self-report bias!F11 shows 1418158.692 before and after, but only because it is an imported FILTER that recalc.py does not recompute.",
+  "evidence": [
+    {
+      "cell": "Coverage by cohort!X6",
+      "value": 1943201.37139897
+    },
+    {
+      "cell": "Coverage by cohort!X8",
+      "value": 1418158.69174766
+    },
+    {
+      "cell": "Coverage by cohort!X9",
+      "value": 1418158.69174766
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!C34",
+      "value": 1418158.69174766
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!C38",
+      "value": 537886.429605482
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!A34",
+      "value": "Sokoto"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

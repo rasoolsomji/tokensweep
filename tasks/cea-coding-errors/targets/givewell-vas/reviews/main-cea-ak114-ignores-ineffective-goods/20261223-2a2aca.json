@@ -1,0 +1,37 @@
+{
+  "finding": "main-cea-ak114-ignores-ineffective-goods",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. Main CEA rows 113 to 115 repeat Inputs rows 192 to 194 (the three 'risk of wastage' adjustments) by link: row 114 is =Inputs!F193 filled across F114:AJ114 and AL114:AO114, and the one exception is AK114 (FCT, Abuja), which is the typed text '-%'. The rows above and below link in that column (AK113 is =Inputs!AK192, AK115 is =Inputs!AK194). Inputs!AK193 itself holds the text '-%' where the other location columns of the row hold '-', so the typed cell shows exactly what a link would show, and I found no formula on any tab that reads Inputs!AK193. The subtotal AK124 is =SUM($H111:$H122,AK111:AK122), which is built to add a location's own adjustment to the shared one, so a number entered in Inputs!AK193 is meant to reach it and cannot. No note on AK114 or on Inputs!E193 sets FCT apart (the E193 note is about why the shared value is zero). This is the same slip, in the same column, as the typed dash in Main CEA!AK9, and the FCT column also has an empty cell at LeverageFunging!AK43 where its neighbours link, so the column appears to have been pasted in part as values. The finding is right. Latent is the right impact, with one caveat on how likely it is to bite: row 193 is entered once in column H for all locations, and a location-specific value there would be unusual, though the layout allows it and rows 196 and 197 of the same block are entered by location. Hardcoded-value fits loosely since the cell holds text; inconsistent-formula would describe it equally well.",
+  "impact_check": "My own recalc.py runs. Link alone (Main CEA!AK114 = Inputs!AK193): AK114 still shows '-%', AK124 stays -0.14, AK153 stays 2.06918781, AK174 stays 36430.59154. With Inputs!AJ193 and Inputs!AK193 both set to -0.02 and no correction: the neighbouring column responds (AJ124 -0.14 -> -0.16) and FCT does not (AK124 stays -0.14, AK153 and AK174 unchanged). Same inputs with the link: AK124 -> -0.16, AK153 2.06918781 -> 2.017731165 (-2.49%), AK174 36430.59154 -> 37359.65289 (+2.55%). These match the author's figures. Nothing changes today: latent.",
+  "evidence": [
+    {
+      "cell": "Main CEA!AJ114",
+      "formula": "=Inputs!AJ193"
+    },
+    {
+      "cell": "Main CEA!AK114",
+      "value": "-%"
+    },
+    {
+      "cell": "Main CEA!AK113",
+      "formula": "=Inputs!AK192"
+    },
+    {
+      "cell": "Main CEA!AK115",
+      "formula": "=Inputs!AK194"
+    },
+    {
+      "cell": "Inputs!AK193",
+      "value": "-%"
+    },
+    {
+      "cell": "Main CEA!AK124",
+      "formula": "=SUM($H111:$H122,AK111:AK122)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

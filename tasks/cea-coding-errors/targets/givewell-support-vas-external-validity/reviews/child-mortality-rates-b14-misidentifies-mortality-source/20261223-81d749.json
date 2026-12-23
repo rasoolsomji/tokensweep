@@ -1,0 +1,33 @@
+{
+  "finding": "child-mortality-rates-b14-misidentifies-mortality-source",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot; I read the whole Child mortality rates tab and its notes. Row 14, 'Estimated population of 6-59 month olds', is =(54/59)*(C4/C13)*100000 in C14:Z14. C4 is 'Number of under-5 deaths (per year), 2019' and C13 is 'Under-5 mortality rate (per 100,000 child years), 2019'; both lookups ask for \"All causes\" (C4:K4 and C13:K13 match on \"Under 5\", \"All causes\" and \"Number\" or \"Rate\"; the state columns L:Z match on \"All causes\" as well). For Burkina Faso they return rows 338 and 339 of the pasted country data, cause 'All causes', 98779.14 deaths and a rate of 2442.03. The note on B14 says the population is estimated 'based on the under-5 malaria mortality rate' and that the rate is 'the ratio of the number of annual under-5 deaths from malaria to the mid-year under-5 population'. That cannot describe this workbook: I counted the causes in the pasted country tab and there are six (all causes, communicable/maternal/neonatal/nutritional, diarrheal diseases, maternal and neonatal disorders, measles, nutritional deficiencies), with no malaria rows at all. The header B2 says the tab estimates all-cause mortality, and the note on B15, about the same step, speaks only of 'the under-5 mortality rate'. So the word malaria in the B14 note is a leftover, presumably from a malaria analysis in which the same device is used, and the method the note describes (deaths divided by rate gives population) is otherwise exactly what the formula does. The calculation is unaffected: any matched pair of deaths and rate recovers the same population. The finding is right, with category label-mismatch and impact none as filed. It is a small one: a reader is told the wrong pair of inputs, but the row labels beside the note name the right ones.",
+  "impact_check": "recalc.py --watch: Child mortality rates!C14 = 3702164.318 and External validity!C19 = 0.3396346791, the figures the finding quotes. The correction is to the text of a note; no formula reads it and no value changes. Impact none.",
+  "evidence": [
+    {
+      "cell": "Child mortality rates!C14",
+      "formula": "=(54/59)*(C4/C13)*100000"
+    },
+    {
+      "cell": "Child mortality rates!B13",
+      "value": "Under-5 mortality rate (per 100,000 child years), 2019"
+    },
+    {
+      "cell": "Child mortality rates!B2",
+      "value": "Below, we estimate all-cause mortality in the population participating in VAS programs (6- to 59-month olds in the specified countries) based on estimates from the Global Burden of Disease Project (GBD)."
+    },
+    {
+      "cell": "GBD 2019 mortality data—HKI cou!E339",
+      "value": "All causes"
+    },
+    {
+      "cell": "GBD 2019 mortality data—HKI cou!F339",
+      "value": "Rate"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
