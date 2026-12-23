@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 387 |
-| Units audited by two model families | 179 of 387 |
+| Units audited by two model families | 180 of 387 |
 | Findings | 272 |
 | Confirmed twice | 70 |
-| Confirmed once | 145 |
+| Confirmed once | 146 |
 | Disputed | 18 |
 | Refuted | 3 |
-| Unreviewed | 36 |
+| Unreviewed | 35 |
 
 ## Models
 
@@ -62,7 +62,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-subnational-burden-2024`](givewell-support-subnational-burden-2024/README.md) | GiveWell, subnational analysis of malaria burden, Nov 2024 (public) | `givewell-itn-2026` | 1 | 7 of 7 | 6 of 7 | 2 | 1 of 2 |
 | [`givewell-support-subnational-mortality-2024`](givewell-support-subnational-mortality-2024/README.md) | GW's subnational counterfactual mortality calculations, December 2024 (public) | `givewell-itn-2026` | 1 | 2 of 2 | 1 of 2 | 2 | 0 of 2 |
 | [`givewell-support-supplemental-adjustments`](givewell-support-supplemental-adjustments/README.md) | Supplemental intervention-level adjustments (public) | `givewell-itn-2026`, `givewell-vas`, `givewell-new-incentives` | 1 | 6 of 6 | 4 of 6 | 4 | 1 of 4 |
-| [`givewell-support-vas-all-cause-mortality`](givewell-support-vas-all-cause-mortality/README.md) | GiveWell, Analysis of all-cause mortality rate, December 2024 (public) | `givewell-vas` | 1 | 4 of 4 | 0 of 4 | 0 | 0 of 0 |
+| [`givewell-support-vas-all-cause-mortality`](givewell-support-vas-all-cause-mortality/README.md) | GiveWell, Analysis of all-cause mortality rate, December 2024 (public) | `givewell-vas` | 1 | 4 of 4 | 1 of 4 | 0 | 0 of 0 |
 | [`givewell-support-vas-baseline-coverage`](givewell-support-vas-baseline-coverage/README.md) | GiveWell, Analysis of baseline VAS coverage, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-codelivery-coverage`](givewell-support-vas-codelivery-coverage/README.md) | Counterfactual VAS coverage estimates for codelivery grant, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-cost-chad`](givewell-support-vas-cost-chad/README.md) | GiveWell, Nutrition International cost per supplement estimates for Chad, 2024 (public) | `givewell-vas` | 1 | 5 of 5 | 0 of 5 | 2 | 0 of 2 |
