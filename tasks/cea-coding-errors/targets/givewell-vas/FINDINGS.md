@@ -15,11 +15,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Inputs!I11:I15` | [Burkina Faso's five cost shares (grantee 0.53, Nutrition International 0.05, other philanthropic actors 0.08, government financial 0.15, government in-kind 0.20) add up to 1.01, because each was rounded to two decimals w](#inputs-i11-burkina-faso-shares-total-101) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `External validity!AL9:AM9` | [The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow ](#external-validity-al9-survey-year-typed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!AO229` | [Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.](#inputs-ao229-typed-copy-of-h228) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Inputs!I84:AO85` | [Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the surve](#inputs-i84-survey-rows-read-by-nothing) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!Q135:AK136` | [In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return](#inputs-q135-state-columns-search-national-table) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Inputs!Z161, Inputs!Q161:Y161, Inputs!AA161:AE161` | [Kogi uses the fallback average in Z161 despite having its own counterfactual coverage estimate in the cited Nigerian workbook, and the average used for 14 other states omits Kogi.](#inputs-z161-overlooks-kogi-coverage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK114` | [Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.](#main-cea-ak114-ignores-ineffective-goods) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK9, Simple CEA!AF7:AK7` | [Literal dashes in Main CEA AK9 and Simple CEA AF7:AK7 prevent the grant formulas from picking up location-specific amounts in Inputs row 8 when the shared grant is switched off.](#main-cea-ak9-grant-links-replaced) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Inputs!I84:AO85` | [Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the surve](#inputs-i84-survey-rows-read-by-nothing) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `External validity!E174, External validity!E176, Inputs!E147:` | [The second mortality adjustment and its 20% weight are described as covering all infectious diseases, but both sides of the comparison exclude measles and diarrhea.](#external-validity-e174-excludes-measles-and-diarrhea) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E227` | [The note on Inputs E227 points to deworming in F48 of the counterfactual spending workbook, while the VAS estimate entered in H227 is from F49.](#inputs-e227-links-to-deworming) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Main CEA!AN169:AO169` | [For Togo and Uganda, the count of people who would not have received VAS otherwise starts from all people receiving VAS (row 41) instead of the additional people (row 43) that the other 31 locations use, so it is 43% too](#main-cea-an169-reads-total-recipients) | 0 confirm, 0 refute, 0 unclear |
@@ -207,6 +207,34 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** The cited workbook 1zl2r2tHhz makes the common parameter more plausible. F52 explicitly combines philanthropic VAS spending and capsule procurement outside the special grant group. It uses F18, the same health-spending benchmark E228 describes. F51 gives 0.0123142 for the special group and Uganda is outside the list in E229. AO229 faithfully rounds F52, but only this lower-valued column bypasses H228. I see no note indicating a separate Uganda assumption. A deliberate independent copy is possible because row 228 names a different actor.
 
+### inputs-i84-survey-rows-read-by-nothing
+
+**Confirmed once** · category `other` · impact `latent` · author confidence `medium` · cells `Inputs!I84:AO85`
+
+**Claim.** Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the survey prevalence and year from rows 43-44, which hold the same quantities; the two copies already differ by rounding for Burkina Faso (0.5 against 0.502) and Mali (0.93 against 0.927), and a change made in rows 84-85 has no effect.
+
+**Evidence.**
+
+- `Inputs!E84`: `value 'Vitamin A deficiency prevalence found in most recent survey of people under age 5'`
+- `Inputs!I84`: `value 0.5`
+- `Inputs!I43`: `value 0.502`
+- `Inputs!O84`: `value 0.93`
+- `Inputs!O43`: `value 0.927`
+- `Inputs!I85`: `value 2020`
+- `Inputs!I44`: `value 2020`
+- `External validity!I8`: `=Inputs!I43`
+- `External validity!I9`: `=Inputs!I44`
+
+**Expected.** Either the two rows removed, or each cell linked to the row that is used (=I43 in I84 and =I44 in I85, filled across), so that the survey figures are entered once.
+
+**Explanation.** The Inputs tab holds the latest vitamin A deficiency survey result twice: in rows 43-44, under 'Vitamin A deficiency prevalence according to the latest survey', and again in rows 84-85, at the head of the block 'Vitamin A deficiency prevalence for countries other than Nigeria' whose remaining rows (the GBD estimates in rows 86-93 and the source weights in rows 97-98) are all in use. I searched every tab for references to Inputs rows 84 and 85 and found none; External validity rows 8 and 9 read rows 43 and 44. The values in the two places are the same survey figures for every country that has one (same years, same prevalence apart from rounding in two columns; the Nigeria columns are filled only in rows 43-44). So the slip changes nothing today, but the rows look like live inputs, sit inside the block that the weights below refer to, and someone updating a survey result there would see no change in the model.
+
+**Impact basis.** No number changes today. Shown with recalc.py: setting Inputs!I84 to 0.4 and I85 to 2010 leaves External validity!I8 (0.502) and Main CEA!I153 (6.851640881) unchanged, whereas the same change in the row that is wired in, Inputs!I43 = 0.4, moves External validity!I8 to 0.4 and Main CEA!I153 to 5.898661331 (-13.9%). With the proposed links, an edit to either pair would act on the model.
+
+**Proposed fix.** `Inputs!I84:AO84` → `=I43`; `Inputs!I85:AO85` → `=I44`
+
+> **Review (gpt-6): confirmed, medium confidence.** Both rows are designated inputs and duplicate the survey data for non-Nigerian locations, but trace finds no consumer. The cited source confirms the more precise Burkina Faso (B37) and Mali (I37) values in row 43. The issue is the redundant editable copy, not rounding. I would limit the links to I:P and AL:AO. C83 explicitly excludes Nigeria, so copying the proposed formulas through Q:AK would populate intentionally unused cells. Also a link only works from 43–44 to 84–85. Overwriting the linked copy would break the link and still not update the model.
+
 ### inputs-q135-state-columns-search-national-table
 
 **Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `medium` · cells `Inputs!Q135:AK136`
@@ -309,32 +337,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Restoring the links with the current inputs leaves Main CEA AK153 at 2.06918781. With Inputs H8 set to the text dash and I8:AO8 to 500000, recalc.py gives #VALUE! in AK19, AK43 and AK153 while AJ19 and AL19 correctly halve. With the AK9 link restored, AK19 goes 1470588.235 → 735294.1176, AK43 515768.0699 → 257884.035 and AK153 stays 2.06918781. Under those same local grants Simple CEA AF11:AK11 all give #VALUE! until row 7 is linked too. Then AF11 goes 1217251.398 → 608625.6989 and AK11 1199460.628 → 599730.3139.
 
 **Proposed fix.** `Main CEA!AK9` → `=Inputs!AK8`; `Simple CEA!AF7:AK7` → `=Inputs!AF8`
-
-### inputs-i84-survey-rows-read-by-nothing
-
-**Unreviewed** · category `other` · impact `latent` · author confidence `medium` · cells `Inputs!I84:AO85`
-
-**Claim.** Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the survey prevalence and year from rows 43-44, which hold the same quantities; the two copies already differ by rounding for Burkina Faso (0.5 against 0.502) and Mali (0.93 against 0.927), and a change made in rows 84-85 has no effect.
-
-**Evidence.**
-
-- `Inputs!E84`: `value 'Vitamin A deficiency prevalence found in most recent survey of people under age 5'`
-- `Inputs!I84`: `value 0.5`
-- `Inputs!I43`: `value 0.502`
-- `Inputs!O84`: `value 0.93`
-- `Inputs!O43`: `value 0.927`
-- `Inputs!I85`: `value 2020`
-- `Inputs!I44`: `value 2020`
-- `External validity!I8`: `=Inputs!I43`
-- `External validity!I9`: `=Inputs!I44`
-
-**Expected.** Either the two rows removed, or each cell linked to the row that is used (=I43 in I84 and =I44 in I85, filled across), so that the survey figures are entered once.
-
-**Explanation.** The Inputs tab holds the latest vitamin A deficiency survey result twice: in rows 43-44, under 'Vitamin A deficiency prevalence according to the latest survey', and again in rows 84-85, at the head of the block 'Vitamin A deficiency prevalence for countries other than Nigeria' whose remaining rows (the GBD estimates in rows 86-93 and the source weights in rows 97-98) are all in use. I searched every tab for references to Inputs rows 84 and 85 and found none; External validity rows 8 and 9 read rows 43 and 44. The values in the two places are the same survey figures for every country that has one (same years, same prevalence apart from rounding in two columns; the Nigeria columns are filled only in rows 43-44). So the slip changes nothing today, but the rows look like live inputs, sit inside the block that the weights below refer to, and someone updating a survey result there would see no change in the model.
-
-**Impact basis.** No number changes today. Shown with recalc.py: setting Inputs!I84 to 0.4 and I85 to 2010 leaves External validity!I8 (0.502) and Main CEA!I153 (6.851640881) unchanged, whereas the same change in the row that is wired in, Inputs!I43 = 0.4, moves External validity!I8 to 0.4 and Main CEA!I153 to 5.898661331 (-13.9%). With the proposed links, an edit to either pair would act on the model.
-
-**Proposed fix.** `Inputs!I84:AO84` → `=I43`; `Inputs!I85:AO85` → `=I44`
 
 ### external-validity-e174-excludes-measles-and-diarrhea
 
