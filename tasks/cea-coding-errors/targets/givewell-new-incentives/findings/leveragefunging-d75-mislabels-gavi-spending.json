@@ -1,0 +1,53 @@
+{
+  "id": "leveragefunging-d75-mislabels-gavi-spending",
+  "snapshot": "b7f657880c4d",
+  "unit": "leveragefunging-r0069-r0100",
+  "category": "label-mismatch",
+  "cells": [
+    "LeverageFunging!D75"
+  ],
+  "claim": "D75 repeats the government spending heading from D70 over a block that calculates the impact of shifting Gavi spending.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!D75",
+      "value": "Hypothetical impact of shifting government spending"
+    },
+    {
+      "cell": "LeverageFunging!E23",
+      "value": "Total spending contributed by Gavi"
+    },
+    {
+      "cell": "LeverageFunging!I76",
+      "formula": "=I23"
+    },
+    {
+      "cell": "LeverageFunging!E55",
+      "value": "Counterfactual value per dollar spent by Gavi"
+    },
+    {
+      "cell": "LeverageFunging!I77",
+      "formula": "=I76*$H55"
+    },
+    {
+      "cell": "LeverageFunging!I81",
+      "formula": "=-SUM(I74,I79)"
+    }
+  ],
+  "expected": "Identify Gavi as the funder in the second heading.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!D75",
+      "value": "Hypothetical impact of shifting Gavi spending"
+    }
+  ],
+  "explanation": "Rows 71–74 account for domestic government costs from row 14 at the value per dollar in H54. Rows 76–79 each name Gavi and use Gavi's separate amount from row 23 and value in H55. Row 81 combines these two subtotals once each. The older model repeats the heading too, but the two distinct funding sources and prices make the attribution in the second heading unambiguous.",
+  "impact": {
+    "size": "none",
+    "basis": "D75 has no readers. Only the displayed heading changes. Both spending streams already enter the subtotal correctly."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
