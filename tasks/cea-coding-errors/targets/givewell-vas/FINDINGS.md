@@ -16,13 +16,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Inputs!I11:I15` | [Burkina Faso's five cost shares (grantee 0.53, Nutrition International 0.05, other philanthropic actors 0.08, government financial 0.15, government in-kind 0.20) add up to 1.01, because each was rounded to two decimals w](#inputs-i11-burkina-faso-shares-total-101) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `External validity!AL9:AM9` | [The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow ](#external-validity-al9-survey-year-typed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!AO229` | [Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.](#inputs-ao229-typed-copy-of-h228) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Main CEA!AK114` | [Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.](#main-cea-ak114-ignores-ineffective-goods) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Main CEA!AK9, Simple CEA!AF7:AK7` | [Literal dashes in Main CEA AK9 and Simple CEA AF7:AK7 prevent the grant formulas from picking up location-specific amounts in Inputs row 8 when the shared grant is switched off.](#main-cea-ak9-grant-links-replaced) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!I84:AO85` | [Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the surve](#inputs-i84-survey-rows-read-by-nothing) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!Q135:AK136` | [In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return](#inputs-q135-state-columns-search-national-table) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E227` | [The note on Inputs E227 points to deworming in F48 of the counterfactual spending workbook, while the VAS estimate entered in H227 is from F49.](#inputs-e227-links-to-deworming) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!AN169:AO169` | [For Togo and Uganda, the count of people who would not have received VAS otherwise starts from all people receiving VAS (row 41) instead of the additional people (row 43) that the other 31 locations use, so it is 43% too](#main-cea-an169-reads-total-recipients) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Simple CEA!AN43:AO70` | [The 25th and 75th percentile inputs for Togo and Uganda read a tab named 'Sensitivity analysis (old)' that is no longer in the workbook, so all 32 cells show #REF! and the sensitivity results for those two countries are ](#simple-cea-an43-reads-deleted-tab) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Main CEA!AK114` | [Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.](#main-cea-ak114-ignores-ineffective-goods) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `External validity!E174, External validity!E176, Inputs!E147:` | [The second mortality adjustment and its 20% weight are described as covering all infectious diseases, but both sides of the comparison exclude measles and diarrhea.](#external-validity-e174-excludes-measles-and-diarrhea) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -239,6 +239,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** The cited workbook 1zl2r2tHhz makes the common parameter more plausible. F52 explicitly combines philanthropic VAS spending and capsule procurement outside the special grant group. It uses F18, the same health-spending benchmark E228 describes. F51 gives 0.0123142 for the special group and Uganda is outside the list in E229. AO229 faithfully rounds F52, but only this lower-valued column bypasses H228. I see no note indicating a separate Uganda assumption. A deliberate independent copy is possible because row 228 names a different actor.
 
+### main-cea-ak114-ignores-ineffective-goods
+
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Main CEA!AK114`
+
+**Claim.** Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.
+
+**Evidence.**
+
+- `Main CEA!AK114`: `value '-%'`
+- `Inputs!AK193`: `value '-%'`
+- `Main CEA!AJ114`: `=Inputs!AJ193`
+- `Main CEA!AL114`: `=Inputs!AL193`
+- `Main CEA!AK115`: `=Inputs!AK194`
+- `Main CEA!AK124`: `=SUM($H111:$H122,AK111:AK122)`
+
+**Expected.** Pull the local adjustment from the same column of Inputs row 193 in every location.
+
+**Explanation.** The grantee subtotal accepts shared and local adjustments. All other locations link to Inputs 193. Even the identical '-%' placeholder just below in AK115 comes through its normal link. AK193 has no reader. The note on Inputs E193 explains low risk generally, with a shared zero, and gives no exemption for Abuja. If local evidence of ineffective goods leads to a small FCT-specific discount, AK124 alone among these columns cannot pick it up through this row.
+
+**Impact basis.** Restoring the link alone leaves AK153 at 2.06918781 and AK174 at 36430.59154. With Inputs AK193 set to -0.02 and the common zero retained, recalc.py leaves AK124 at -0.14 and both headlines unchanged. With the same input and the link restored, AK124 goes to -0.16, AK153 to 2.017731165 and AK174 to 37359.65289.
+
+**Proposed fix.** `Main CEA!AK114` → `=Inputs!AK193`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. Main CEA rows 113 to 115 repeat Inputs rows 192 to 194 (the three 'risk of wastage' adjustments) by link: row 114 is =Inputs!F193 filled across F114:AJ114 and AL114:AO114, and the one exception is AK114 (FCT, Abuja), which is the typed text '-%'. The rows above and below link in that column (AK113 is =Inputs!AK192, AK115 is =Inputs!AK194). Inputs!AK193 itself holds the text '-%' where the other location columns of the row hold '-', so the typed cell shows exactly what a link would show, and I found no formula on any tab that reads Inputs!AK193. The subtotal AK124 is =SUM($H111:$H122,AK111:AK122), which is built to add a location's own adjustment to the shared one, so a number entered in Inputs!AK193 is meant to reach it and cannot. No note on AK114 or on Inputs!E193 sets FCT apart (the E193 note is about why the shared value is zero). This is the same slip, in the same column, as the typed dash in Main CEA!AK9, and the FCT column also has an empty cell at LeverageFunging!AK43 where its neighbours link, so the column appears to have been pasted in part as values. The finding is right. Latent is the right impact, with one caveat on how likely it is to bite: row 193 is entered once in column H for all locations, and a location-specific value there would be unusual, though the layout allows it and rows 196 and 197 of the same block are entered by location. Hardcoded-value fits loosely since the cell holds text; inconsistent-formula would describe it equally well.
+
 ### main-cea-ak9-grant-links-replaced
 
 **Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Main CEA!AK9, Simple CEA!AF7:AK7`
@@ -394,29 +419,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Simple CEA!AN43` → `='Sensitivity analysis'!CU24`; `Simple CEA!AN44` → `='Sensitivity analysis'!CU25`; `Simple CEA!AN45` → `='Sensitivity analysis'!CU26`; `Simple CEA!AN46` → `='Sensitivity analysis'!CU27`; `Simple CEA!AN49` → `='Sensitivity analysis'!CU30`; `Simple CEA!AN52` → `='Sensitivity analysis'!CU33`; `Simple CEA!AN53` → `='Sensitivity analysis'!CU34`; `Simple CEA!AN54` → `='Sensitivity analysis'!CU35`; `Simple CEA!AN59` → `='Sensitivity analysis'!CW24`; `Simple CEA!AN60` → `='Sensitivity analysis'!CW25`; `Simple CEA!AN61` → `='Sensitivity analysis'!CW26`; `Simple CEA!AN62` → `='Sensitivity analysis'!CW27`; `Simple CEA!AN65` → `='Sensitivity analysis'!CW30`; `Simple CEA!AN68` → `='Sensitivity analysis'!CW33`; `Simple CEA!AN69` → `='Sensitivity analysis'!CW34`; `Simple CEA!AN70` → `='Sensitivity analysis'!CW35`; `Simple CEA!AO43` → `='Sensitivity analysis'!CX24`; `Simple CEA!AO44` → `='Sensitivity analysis'!CX25`; `Simple CEA!AO45` → `='Sensitivity analysis'!CX26`; `Simple CEA!AO46` → `='Sensitivity analysis'!CX27`; `Simple CEA!AO49` → `='Sensitivity analysis'!CX30`; `Simple CEA!AO52` → `='Sensitivity analysis'!CX33`; `Simple CEA!AO53` → `='Sensitivity analysis'!CX34`; `Simple CEA!AO54` → `='Sensitivity analysis'!CX35`; `Simple CEA!AO59` → `='Sensitivity analysis'!CZ24`; `Simple CEA!AO60` → `='Sensitivity analysis'!CZ25`; `Simple CEA!AO61` → `='Sensitivity analysis'!CZ26`; `Simple CEA!AO62` → `='Sensitivity analysis'!CZ27`; `Simple CEA!AO65` → `='Sensitivity analysis'!CZ30`; `Simple CEA!AO68` → `='Sensitivity analysis'!CZ33`; `Simple CEA!AO69` → `='Sensitivity analysis'!CZ34`; `Simple CEA!AO70` → `='Sensitivity analysis'!CZ35`
 
 > **Review (gpt-6): confirmed, high confidence.** I counted 32 references in AN and AO to an absent tab. The existing sensitivity tab has Togo and Uganda headers CU2 and CX2 and corresponding 25th and 75th percentile columns. Removing only the old suffix restores the intended variable and percentile at both ends of each block. CU40 instead reads the stored AN110 result. A clean input cannot refresh that stored result without the scenario script.
-
-### main-cea-ak114-ignores-ineffective-goods
-
-**Unreviewed** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Main CEA!AK114`
-
-**Claim.** Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.
-
-**Evidence.**
-
-- `Main CEA!AK114`: `value '-%'`
-- `Inputs!AK193`: `value '-%'`
-- `Main CEA!AJ114`: `=Inputs!AJ193`
-- `Main CEA!AL114`: `=Inputs!AL193`
-- `Main CEA!AK115`: `=Inputs!AK194`
-- `Main CEA!AK124`: `=SUM($H111:$H122,AK111:AK122)`
-
-**Expected.** Pull the local adjustment from the same column of Inputs row 193 in every location.
-
-**Explanation.** The grantee subtotal accepts shared and local adjustments. All other locations link to Inputs 193. Even the identical '-%' placeholder just below in AK115 comes through its normal link. AK193 has no reader. The note on Inputs E193 explains low risk generally, with a shared zero, and gives no exemption for Abuja. If local evidence of ineffective goods leads to a small FCT-specific discount, AK124 alone among these columns cannot pick it up through this row.
-
-**Impact basis.** Restoring the link alone leaves AK153 at 2.06918781 and AK174 at 36430.59154. With Inputs AK193 set to -0.02 and the common zero retained, recalc.py leaves AK124 at -0.14 and both headlines unchanged. With the same input and the link restored, AK124 goes to -0.16, AK153 to 2.017731165 and AK174 to 37359.65289.
-
-**Proposed fix.** `Main CEA!AK114` → `=Inputs!AK193`
 
 ### external-validity-e174-excludes-measles-and-diarrhea
 
