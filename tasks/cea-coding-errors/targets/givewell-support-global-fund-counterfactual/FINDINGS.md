@@ -12,9 +12,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | unknown | `TB!B12` | [TB!B12 adds the morbidity percentage itself (B11, 3.6%) to the mortality benefit (B10, 0.0695 units of value), as if it were units of value. It should add that percentage of the mortality benefit, B10*B11. The tuberculos](#tb-b12-adds-percent-as-value) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Calcs!E5:G133` | [The burden lookups in Calcs!E5:G133 search 'GBD data' from row 9, but the data starts in row 6. The three rows left out are Afghanistan's, so its malaria, HIV and tuberculosis burden all come back as 0 and pull down the ](#calcs-e5-lookup-skips-afghanistan) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Calcs!E69:G69, Calcs!E132:G132, Calcs!E134:G134, Calcs!E137:` | [The averages treat Kosovo and Zanzibar as having measured zero mortality rates for all three diseases even though neither location has observations in GBD data.](#calcs-e69-missing-rates-as-zero) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `CM!B17, CM!B15, CM!B8` | [CM!B17 divides lives saved per febrile person brought to hospital (B15, which counts only the 50% who are given antimalarials) by the cost of a test and a full ACT course for one person (B8 = $24), so the cost is charged](#cm-b17-benefit-and-cost-populations-differ) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `NetsIRS!B37` | [NetsIRS!B37 treats the share of extra nets that are eventually used (B35) as the share that is lost: it computes 1 - B34*B35 where the labels call for 1 - B34*(1-B35). Both give the same answer today only because B35 is ](#netsirs-b37-used-share-as-loss) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Calcs!I147` | [I147 says the TB adjustment uses non-public Global Fund weights, but every weight in the calculation comes from the disbursements in ByCountry, which identifies its public source.](#calcs-i147-public-disbursement-weights) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `CM!B17, CM!B15, CM!B8` | [CM!B17 divides lives saved per febrile person brought to hospital (B15, which counts only the 50% who are given antimalarials) by the cost of a test and a full ACT course for one person (B8 = $24), so the cost is charged](#cm-b17-benefit-and-cost-populations-differ) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -132,6 +132,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** With a read-only script I compared the 129 locations in Calcs rows 5 to 133 with the location column of 'GBD data'. Two of them, Kosovo (row 69) and Zanzibar (row 132), have no row in 'GBD data' at all, so the SUMIFS in E:G return 0 for all three diseases; both have positive Global Fund disbursements in B:D (Kosovo 12.7m for HIV and 12.2m for tuberculosis; Zanzibar 30.1m, 3.6m and 2.3m). Row 137 is a weighted average of the rates with those disbursements as weights, so the two locations enter with their full weight and a rate of zero, and row 134 counts them as zeros in the simple mean. A zero from a failed match is not a measured rate: Kosovo certainly has tuberculosis deaths, and Zanzibar is part of Tanzania in GBD. Nothing in the tab says zero is assumed for them. (Afghanistan in row 5 is also zero, for a different reason that the finding sets aside: its rows sit above the SUMIFS range.) So the averages are slightly understated, by a mechanism the authors would not have chosen on purpose. The effect is small and the finding's category is reasonable. Medium confidence because the authors may regard two small recipients as too minor to treat specially, and the right treatment (drop them, or map Zanzibar to Tanzania) is theirs to choose.
 
+### cm-b17-benefit-and-cost-populations-differ
+
+**Confirmed once** · category `unit-mismatch` · impact `latent` · author confidence `medium` · cells `CM!B17, CM!B15, CM!B8`
+
+**Claim.** CM!B17 divides lives saved per febrile person brought to hospital (B15, which counts only the 50% who are given antimalarials) by the cost of a test and a full ACT course for one person (B8 = $24), so the cost is charged for everyone while the benefit is counted for half.
+
+**Evidence.**
+
+- `CM!A10`: `value '% of febrile individuals brought to hospital who are provided antimalarials'`
+- `CM!B10`: `value 0.5`
+- `CM!B12`: `=B11*B10`
+- `CM!B15`: `=B14*B13*B12`
+- `CM!A8`: `value 'Total cost of diagnostic test and malaria treatment (ACT) per person'`
+- `CM!B8`: `=B6+B7`
+- `CM!B17`: `=(B15*B16)/B8`
+
+**Expected.** Benefit and cost on the same population. Either cost per febrile person brought to hospital (a test for each, and an ACT course only for the share in B10 who are given one), or benefit per person treated (B14*B13*B11, without B10) against the $24 per person treated.
+
+**Explanation.** The tab works out value per dollar in three steps. B12 is the share of febrile people brought to hospital who are given antimalarials and have malaria: B10 (50% are given antimalarials) times B11 (75% of those have malaria). B15, 'Probability that ACT saves a person's life', multiplies that by the death risk and efficacy, so it is lives saved per febrile person brought to hospital. B17 then divides by B8, the cost of a diagnostic test ($6) plus a course of ACT ($18) for one person. But by B10 only half of the febrile people get a course, so the cost of treating one febrile arrival is $6 + 0.5 x $18 = $15, not $24. As built, the full treatment cost is charged for every arrival while the benefit is counted only for the half who are treated. Read the other way, with $24 as the cost per person actually treated, the benefit per person treated is B14*B13*B11 and B10 should not enter at all. I looked for a reading in which the formula is consistent and found none: it would need every febrile arrival to cost $24, which contradicts B10. The earlier audit of this unit recorded the same doubt ('costs and mortality risk might refer to different populations') and dismissed it as not established; I am filing it because the inconsistency follows from the tab's own labels, whichever of the two repairs the authors prefer. B9, the unused input for the share of arrivals who have malaria, suggests the block was restructured at some point. This is a rough calculation by its own description, and the authors may regard the factor of 0.5 as a deliberate haircut, which is why my confidence is not higher.
+
+**Impact basis.** No model cell depends on it: CM!B20 feeds Overall!C7, but the figure the models copy, Overall!C15, is the typed 4.6 in C13 times C14 and stays 0.015433. In this workbook, recalc.py with B8 = B6+B10*B7 gives B8 24 -> 15, B17 0.010546875 -> 0.016875, B20 and Overall!C7 2.51490313 -> 4.023845007 (+60%). With the other repair, B15 = B14*B13*B11, B15 goes 0.0028125 -> 0.005625 and B20 2.51490313 -> 5.029806259 (+100%). Either way the displayed cost-effectiveness of case management, one of the inputs a reader would weigh against the typed 4.6, is understated.
+
+**Proposed fix.** `CM!B8` → `=B6+B10*B7`
+
+> **Review (gpt-6): confirmed, medium confidence.** I confirm the denominator mismatch, with some uncertainty about the intended repair. A1 frames the calculation around positive cases and D8 explicitly budgets $24 per case. But E10 describes all fever visits to a provider. For 100 such arrivals, B12 counts 37.5 true malaria cases treated among 50 treatments, while B17 effectively spends $2,400. Even testing all 100 and providing 50 treatments would cost $1,500 on the stated unit costs. Neither the notes nor the quoted source says a course is purchased for every arrival. A treated-case analysis dropping B10 may fit A1 better. The D14 discussion of case fatality also warrants care in interpreting either scenario.
+
 ### netsirs-b37-used-share-as-loss
 
 **Confirmed once** · category `logic-slip` · impact `latent` · author confidence `medium` · cells `NetsIRS!B37`
@@ -180,28 +206,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Replacing only I147 in recalc.py left E147 at 0.839825371 and Overall C15 at 0.015433. Both model transfers stay fixed.
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** Read Calcs rows 133 to 147 and the head of ByCountry. E147 is =G137/E142. G137 is the weighted average of the tuberculosis death rates in column G with the tuberculosis disbursements in column D as weights (the row's formula in E137 uses E with B; in G it is G with D), and column D is a SUMIFS over ByCountry column C, 'Disbursement (USD)'. ByCountry!A1 describes that tab as raw Global Fund data, 'not confidential', and A2 gives the Global Fund's public disbursements page as its source. E142 is India's GBD rate (G60). So every input to E147 is visible in the workbook and public, and the note in I147, 'This calculation is weighted according to non-public Global Fund data', does not describe it. The same sentence sits on I145 and I146, whose formulas carry a typed 0.43 weight with no visible source, which is the only candidate for a non-public weight in this block; E147 has no such term. The note on I147 reads as copied down with the block. I looked for another meaning of 'non-public' that would fit row 147 and found none in the workbook: the text appears only in these three cells. The slip is real but slight: it misstates where a figure comes from and changes nothing. Medium confidence because the authors may regard the sentence as a general caveat for the three rows and not care to distinguish them.
-
-### cm-b17-benefit-and-cost-populations-differ
-
-**Unreviewed** · category `unit-mismatch` · impact `latent` · author confidence `medium` · cells `CM!B17, CM!B15, CM!B8`
-
-**Claim.** CM!B17 divides lives saved per febrile person brought to hospital (B15, which counts only the 50% who are given antimalarials) by the cost of a test and a full ACT course for one person (B8 = $24), so the cost is charged for everyone while the benefit is counted for half.
-
-**Evidence.**
-
-- `CM!A10`: `value '% of febrile individuals brought to hospital who are provided antimalarials'`
-- `CM!B10`: `value 0.5`
-- `CM!B12`: `=B11*B10`
-- `CM!B15`: `=B14*B13*B12`
-- `CM!A8`: `value 'Total cost of diagnostic test and malaria treatment (ACT) per person'`
-- `CM!B8`: `=B6+B7`
-- `CM!B17`: `=(B15*B16)/B8`
-
-**Expected.** Benefit and cost on the same population. Either cost per febrile person brought to hospital (a test for each, and an ACT course only for the share in B10 who are given one), or benefit per person treated (B14*B13*B11, without B10) against the $24 per person treated.
-
-**Explanation.** The tab works out value per dollar in three steps. B12 is the share of febrile people brought to hospital who are given antimalarials and have malaria: B10 (50% are given antimalarials) times B11 (75% of those have malaria). B15, 'Probability that ACT saves a person's life', multiplies that by the death risk and efficacy, so it is lives saved per febrile person brought to hospital. B17 then divides by B8, the cost of a diagnostic test ($6) plus a course of ACT ($18) for one person. But by B10 only half of the febrile people get a course, so the cost of treating one febrile arrival is $6 + 0.5 x $18 = $15, not $24. As built, the full treatment cost is charged for every arrival while the benefit is counted only for the half who are treated. Read the other way, with $24 as the cost per person actually treated, the benefit per person treated is B14*B13*B11 and B10 should not enter at all. I looked for a reading in which the formula is consistent and found none: it would need every febrile arrival to cost $24, which contradicts B10. The earlier audit of this unit recorded the same doubt ('costs and mortality risk might refer to different populations') and dismissed it as not established; I am filing it because the inconsistency follows from the tab's own labels, whichever of the two repairs the authors prefer. B9, the unused input for the share of arrivals who have malaria, suggests the block was restructured at some point. This is a rough calculation by its own description, and the authors may regard the factor of 0.5 as a deliberate haircut, which is why my confidence is not higher.
-
-**Impact basis.** No model cell depends on it: CM!B20 feeds Overall!C7, but the figure the models copy, Overall!C15, is the typed 4.6 in C13 times C14 and stays 0.015433. In this workbook, recalc.py with B8 = B6+B10*B7 gives B8 24 -> 15, B17 0.010546875 -> 0.016875, B20 and Overall!C7 2.51490313 -> 4.023845007 (+60%). With the other repair, B15 = B14*B13*B11, B15 goes 0.0028125 -> 0.005625 and B20 2.51490313 -> 5.029806259 (+100%). Either way the displayed cost-effectiveness of case management, one of the inputs a reader would weigh against the typed 4.6, is understated.
-
-**Proposed fix.** `CM!B8` → `=B6+B10*B7`
 
