@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 387 |
-| Units audited by two model families | 199 of 387 |
+| Units audited by two model families | 200 of 387 |
 | Findings | 276 |
 | Confirmed twice | 70 |
-| Confirmed once | 166 |
+| Confirmed once | 167 |
 | Disputed | 18 |
 | Refuted | 3 |
-| Unreviewed | 19 |
+| Unreviewed | 18 |
 
 ## Models
 
@@ -39,7 +39,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-global-fund-counterfactual`](givewell-support-global-fund-counterfactual/README.md) | GiveWell's analysis of the counterfactual value of Global Fund spending, July 2023 (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-new-incentives` | 1 | 8 of 8 | 6 of 8 | 7 | 1 of 7 |
 | [`givewell-support-itn-age-skew-2026`](givewell-support-itn-age-skew-2026/README.md) | GiveWell, Analysis of age skew in routine ITN coverage, 2026 (public) | `givewell-itn-2026` | 1 | 11 of 11 | 8 of 11 | 3 | 0 of 3 |
 | [`givewell-support-itn-routine-coverage`](givewell-support-itn-routine-coverage/README.md) | GW's analysis of routine ITN coverage, December 2024 | `givewell-itn-2026` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
-| [`givewell-support-itn-usage-campaigns`](givewell-support-itn-usage-campaigns/README.md) | GW's analysis of ITN usage following mass campaigns, December 2024 | `givewell-itn-2026` | 1 | 23 of 23 | 13 of 23 | 16 | 4 of 16 |
+| [`givewell-support-itn-usage-campaigns`](givewell-support-itn-usage-campaigns/README.md) | GW's analysis of ITN usage following mass campaigns, December 2024 | `givewell-itn-2026` | 1 | 23 of 23 | 14 of 23 | 16 | 4 of 16 |
 | [`givewell-support-malaria-income-effect`](givewell-support-malaria-income-effect/README.md) | Malaria income effect size, April 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 6 of 6 | 4 of 6 | 1 | 0 of 1 |
 | [`givewell-support-moral-weights`](givewell-support-moral-weights/README.md) | GW's moral weights and discount rate (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-vas`, `givewell-new-incentives` | 1 | 2 of 2 | 0 of 2 | 1 | 0 of 1 |
 | [`givewell-support-new-incentives-cost-per-infant`](givewell-support-new-incentives-cost-per-infant/README.md) | New Incentives cost per infant immunized [May 2024] (public) | `givewell-new-incentives` | 1 | 5 of 5 | 1 of 5 | 0 | 0 of 0 |

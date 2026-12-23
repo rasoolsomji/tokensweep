@@ -18,12 +18,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Inputs!I84:AO85` | [Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the surve](#inputs-i84-survey-rows-read-by-nothing) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!Q135:AK136` | [In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return](#inputs-q135-state-columns-search-national-table) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!AN169:AO169` | [For Togo and Uganda, the count of people who would not have received VAS otherwise starts from all people receiving VAS (row 41) instead of the additional people (row 43) that the other 31 locations use, so it is 43% too](#main-cea-an169-reads-total-recipients) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Simple CEA!AN43:AO70` | [The 25th and 75th percentile inputs for Togo and Uganda read a tab named 'Sensitivity analysis (old)' that is no longer in the workbook, so all 32 cells show #REF! and the sensitivity results for those two countries are ](#simple-cea-an43-reads-deleted-tab) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Inputs!Z161, Inputs!Q161:Y161, Inputs!AA161:AE161` | [Kogi uses the fallback average in Z161 despite having its own counterfactual coverage estimate in the cited Nigerian workbook, and the average used for 14 other states omits Kogi.](#inputs-z161-overlooks-kogi-coverage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK114` | [Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.](#main-cea-ak114-ignores-ineffective-goods) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK9, Simple CEA!AF7:AK7` | [Literal dashes in Main CEA AK9 and Simple CEA AF7:AK7 prevent the grant formulas from picking up location-specific amounts in Inputs row 8 when the shared grant is switched off.](#main-cea-ak9-grant-links-replaced) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `External validity!E174, External validity!E176, Inputs!E147:` | [The second mortality adjustment and its 20% weight are described as covering all infectious diseases, but both sides of the comparison exclude measles and diarrhea.](#external-validity-e174-excludes-measles-and-diarrhea) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E227` | [The note on Inputs E227 points to deworming in F48 of the counterfactual spending workbook, while the VAS estimate entered in H227 is from F49.](#inputs-e227-links-to-deworming) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Simple CEA!AN43:AO70` | [The 25th and 75th percentile inputs for Togo and Uganda read a tab named 'Sensitivity analysis (old)' that is no longer in the workbook, so all 32 cells show #REF! and the sensitivity results for those two countries are ](#simple-cea-an43-reads-deleted-tab) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -284,6 +284,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** I traced rows 41–43 and 158–160. The output adjustments combine grantee effects with leverage and funging. The location-specific 30% already covered comes out separately in row 43, which these columns also use for other additional-beneficiary calculations. The row 169 wording explicitly requires incremental recipients. I confirm the formula fix but disagree with impact none. Two numerical outputs per country are already wrong, even though neither headline changes.
 
+### simple-cea-an43-reads-deleted-tab
+
+**Confirmed once** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Simple CEA!AN43:AO70`
+
+**Claim.** The 25th and 75th percentile inputs for Togo and Uganda read a tab named 'Sensitivity analysis (old)' that is no longer in the workbook, so all 32 cells show #REF! and the sensitivity results for those two countries are errors; the other 31 locations read 'Sensitivity analysis'.
+
+**Evidence.**
+
+- `Simple CEA!AN65`: `='Sensitivity analysis (old)'!CW30`
+- `Simple CEA!AN65`: `value '#REF!'`
+- `Simple CEA!AO65`: `='Sensitivity analysis (old)'!CZ30`
+- `Simple CEA!AM65`: `='Sensitivity analysis'!CT30`
+- `Simple CEA!AN43`: `='Sensitivity analysis (old)'!CU24`
+- `Sensitivity analysis!CW30`: `=CV30*(1+CW14)`
+- `Sensitivity analysis!CU40`: `='Simple CEA'!AN110`
+- `Sensitivity analysis!CU40`: `value '#REF!'`
+
+**Expected.** The same cells of the current 'Sensitivity analysis' tab, as in columns I:AM: Togo's 25th and 75th percentile columns there are CU and CW, Uganda's CX and CZ, and they hold computed values.
+
+**Explanation.** Rows 43-54 and 59-70 of Simple CEA bring in each location's 25th and 75th percentile values of the eight sensitivity parameters. In columns I:AM every cell reads the 'Sensitivity analysis' tab, three columns per location (25th, best guess, 75th); Chad (AM) reads CR and CT. In the last two columns, Togo (AN) and Uganda (AO), all 32 cells read the same addresses on a tab called 'Sensitivity analysis (old)'. The workbook has no such tab, so each shows #REF!. The cells they were meant to read exist: 'Sensitivity analysis'!CU24:CZ35 hold Togo's and Uganda's percentile values, computed from the Simple CEA best guesses. The broken inputs carry through: the script-written results for these two columns in Simple CEA rows 110-137 are #REF! (32 cells, the only error cells in those rows), the cost-effectiveness ranges in 'Sensitivity analysis' rows 40-51 for Togo and Uganda are #REF!, and the percentage changes below them fall back to a dash. It looks as if the two columns were left pointing at the earlier version of the tab when it was replaced. No other tab of the model refers to the '(old)' tab.
+
+**Impact basis.** Headline outputs do not depend on these cells: with all 32 references pointed at 'Sensitivity analysis' (recalc.py --set, the proposed fix) Main CEA!AN153 stays 4.658564093. What changes is the sensitivity analysis for two of the 33 locations: Simple CEA!AN43 #REF! -> 0.686385, AN65 #REF! -> 0.490352, AO70 #REF! -> -0.1344806107. Simple CEA!AN110 and Sensitivity analysis!CU40 stay #REF! after the fix because rows 110-137 are values written by GiveWell's sensitivity script, which would need to be run again.
+
+**Proposed fix.** `Simple CEA!AN43` → `='Sensitivity analysis'!CU24`; `Simple CEA!AN44` → `='Sensitivity analysis'!CU25`; `Simple CEA!AN45` → `='Sensitivity analysis'!CU26`; `Simple CEA!AN46` → `='Sensitivity analysis'!CU27`; `Simple CEA!AN49` → `='Sensitivity analysis'!CU30`; `Simple CEA!AN52` → `='Sensitivity analysis'!CU33`; `Simple CEA!AN53` → `='Sensitivity analysis'!CU34`; `Simple CEA!AN54` → `='Sensitivity analysis'!CU35`; `Simple CEA!AN59` → `='Sensitivity analysis'!CW24`; `Simple CEA!AN60` → `='Sensitivity analysis'!CW25`; `Simple CEA!AN61` → `='Sensitivity analysis'!CW26`; `Simple CEA!AN62` → `='Sensitivity analysis'!CW27`; `Simple CEA!AN65` → `='Sensitivity analysis'!CW30`; `Simple CEA!AN68` → `='Sensitivity analysis'!CW33`; `Simple CEA!AN69` → `='Sensitivity analysis'!CW34`; `Simple CEA!AN70` → `='Sensitivity analysis'!CW35`; `Simple CEA!AO43` → `='Sensitivity analysis'!CX24`; `Simple CEA!AO44` → `='Sensitivity analysis'!CX25`; `Simple CEA!AO45` → `='Sensitivity analysis'!CX26`; `Simple CEA!AO46` → `='Sensitivity analysis'!CX27`; `Simple CEA!AO49` → `='Sensitivity analysis'!CX30`; `Simple CEA!AO52` → `='Sensitivity analysis'!CX33`; `Simple CEA!AO53` → `='Sensitivity analysis'!CX34`; `Simple CEA!AO54` → `='Sensitivity analysis'!CX35`; `Simple CEA!AO59` → `='Sensitivity analysis'!CZ24`; `Simple CEA!AO60` → `='Sensitivity analysis'!CZ25`; `Simple CEA!AO61` → `='Sensitivity analysis'!CZ26`; `Simple CEA!AO62` → `='Sensitivity analysis'!CZ27`; `Simple CEA!AO65` → `='Sensitivity analysis'!CZ30`; `Simple CEA!AO68` → `='Sensitivity analysis'!CZ33`; `Simple CEA!AO69` → `='Sensitivity analysis'!CZ34`; `Simple CEA!AO70` → `='Sensitivity analysis'!CZ35`
+
+> **Review (gpt-6): confirmed, high confidence.** I counted 32 references in AN and AO to an absent tab. The existing sensitivity tab has Togo and Uganda headers CU2 and CX2 and corresponding 25th and 75th percentile columns. Removing only the old suffix restores the intended variable and percentile at both ends of each block. CU40 instead reads the stored AN110 result. A clean input cannot refresh that stored result without the scenario script.
+
 ### inputs-z161-overlooks-kogi-coverage
 
 **Unreviewed** · category `wrong-reference` · impact `large` · author confidence `high` · cells `Inputs!Z161, Inputs!Q161:Y161, Inputs!AA161:AE161`
@@ -407,29 +434,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The note directs the reader to the calculation of the roughly 0.005 value per dollar of in-kind government support for VAS. Its link ends in range=F48. In the cited snapshot that row uses the deworming allocation (25%, 70%, 5%). The next row specifically names VAS and uses different weights (80%, 10%, 10%). whence.py finds F49 as the unique rounded match for H227. Both the program and value agree there, so only the note's pointer is stale.
 
 **Impact basis.** Only the note link changes. LeverageFunging H60 reads the existing numeric H227, which already agrees with the VAS source.
-
-### simple-cea-an43-reads-deleted-tab
-
-**Unreviewed** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Simple CEA!AN43:AO70`
-
-**Claim.** The 25th and 75th percentile inputs for Togo and Uganda read a tab named 'Sensitivity analysis (old)' that is no longer in the workbook, so all 32 cells show #REF! and the sensitivity results for those two countries are errors; the other 31 locations read 'Sensitivity analysis'.
-
-**Evidence.**
-
-- `Simple CEA!AN65`: `='Sensitivity analysis (old)'!CW30`
-- `Simple CEA!AN65`: `value '#REF!'`
-- `Simple CEA!AO65`: `='Sensitivity analysis (old)'!CZ30`
-- `Simple CEA!AM65`: `='Sensitivity analysis'!CT30`
-- `Simple CEA!AN43`: `='Sensitivity analysis (old)'!CU24`
-- `Sensitivity analysis!CW30`: `=CV30*(1+CW14)`
-- `Sensitivity analysis!CU40`: `='Simple CEA'!AN110`
-- `Sensitivity analysis!CU40`: `value '#REF!'`
-
-**Expected.** The same cells of the current 'Sensitivity analysis' tab, as in columns I:AM: Togo's 25th and 75th percentile columns there are CU and CW, Uganda's CX and CZ, and they hold computed values.
-
-**Explanation.** Rows 43-54 and 59-70 of Simple CEA bring in each location's 25th and 75th percentile values of the eight sensitivity parameters. In columns I:AM every cell reads the 'Sensitivity analysis' tab, three columns per location (25th, best guess, 75th); Chad (AM) reads CR and CT. In the last two columns, Togo (AN) and Uganda (AO), all 32 cells read the same addresses on a tab called 'Sensitivity analysis (old)'. The workbook has no such tab, so each shows #REF!. The cells they were meant to read exist: 'Sensitivity analysis'!CU24:CZ35 hold Togo's and Uganda's percentile values, computed from the Simple CEA best guesses. The broken inputs carry through: the script-written results for these two columns in Simple CEA rows 110-137 are #REF! (32 cells, the only error cells in those rows), the cost-effectiveness ranges in 'Sensitivity analysis' rows 40-51 for Togo and Uganda are #REF!, and the percentage changes below them fall back to a dash. It looks as if the two columns were left pointing at the earlier version of the tab when it was replaced. No other tab of the model refers to the '(old)' tab.
-
-**Impact basis.** Headline outputs do not depend on these cells: with all 32 references pointed at 'Sensitivity analysis' (recalc.py --set, the proposed fix) Main CEA!AN153 stays 4.658564093. What changes is the sensitivity analysis for two of the 33 locations: Simple CEA!AN43 #REF! -> 0.686385, AN65 #REF! -> 0.490352, AO70 #REF! -> -0.1344806107. Simple CEA!AN110 and Sensitivity analysis!CU40 stay #REF! after the fix because rows 110-137 are values written by GiveWell's sensitivity script, which would need to be run again.
-
-**Proposed fix.** `Simple CEA!AN43` → `='Sensitivity analysis'!CU24`; `Simple CEA!AN44` → `='Sensitivity analysis'!CU25`; `Simple CEA!AN45` → `='Sensitivity analysis'!CU26`; `Simple CEA!AN46` → `='Sensitivity analysis'!CU27`; `Simple CEA!AN49` → `='Sensitivity analysis'!CU30`; `Simple CEA!AN52` → `='Sensitivity analysis'!CU33`; `Simple CEA!AN53` → `='Sensitivity analysis'!CU34`; `Simple CEA!AN54` → `='Sensitivity analysis'!CU35`; `Simple CEA!AN59` → `='Sensitivity analysis'!CW24`; `Simple CEA!AN60` → `='Sensitivity analysis'!CW25`; `Simple CEA!AN61` → `='Sensitivity analysis'!CW26`; `Simple CEA!AN62` → `='Sensitivity analysis'!CW27`; `Simple CEA!AN65` → `='Sensitivity analysis'!CW30`; `Simple CEA!AN68` → `='Sensitivity analysis'!CW33`; `Simple CEA!AN69` → `='Sensitivity analysis'!CW34`; `Simple CEA!AN70` → `='Sensitivity analysis'!CW35`; `Simple CEA!AO43` → `='Sensitivity analysis'!CX24`; `Simple CEA!AO44` → `='Sensitivity analysis'!CX25`; `Simple CEA!AO45` → `='Sensitivity analysis'!CX26`; `Simple CEA!AO46` → `='Sensitivity analysis'!CX27`; `Simple CEA!AO49` → `='Sensitivity analysis'!CX30`; `Simple CEA!AO52` → `='Sensitivity analysis'!CX33`; `Simple CEA!AO53` → `='Sensitivity analysis'!CX34`; `Simple CEA!AO54` → `='Sensitivity analysis'!CX35`; `Simple CEA!AO59` → `='Sensitivity analysis'!CZ24`; `Simple CEA!AO60` → `='Sensitivity analysis'!CZ25`; `Simple CEA!AO61` → `='Sensitivity analysis'!CZ26`; `Simple CEA!AO62` → `='Sensitivity analysis'!CZ27`; `Simple CEA!AO65` → `='Sensitivity analysis'!CZ30`; `Simple CEA!AO68` → `='Sensitivity analysis'!CZ33`; `Simple CEA!AO69` → `='Sensitivity analysis'!CZ34`; `Simple CEA!AO70` → `='Sensitivity analysis'!CZ35`
 
