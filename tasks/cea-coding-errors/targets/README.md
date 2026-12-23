@@ -9,7 +9,7 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 387 |
-| Units audited by two model families | 205 of 387 |
+| Units audited by two model families | 207 of 387 |
 | Findings | 277 |
 | Confirmed twice | 70 |
 | Confirmed once | 168 |
@@ -45,7 +45,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-new-incentives-cost-per-infant`](givewell-support-new-incentives-cost-per-infant/README.md) | New Incentives cost per infant immunized [May 2024] (public) | `givewell-new-incentives` | 1 | 5 of 5 | 1 of 5 | 0 | 0 of 0 |
 | [`givewell-support-new-incentives-coverage-surveys`](givewell-support-new-incentives-coverage-surveys/README.md) | GiveWell's analysis of vaccination coverage found in New Incentives' coverage surveys [November 2024] | `givewell-new-incentives` | 1 | 3 of 3 | 0 of 3 | 1 | 0 of 1 |
 | [`givewell-support-new-incentives-etiology`](givewell-support-new-incentives-etiology/README.md) | GW's analysis of disease etiology for lower respiratory infections and meningitis [October 2024] | `givewell-new-incentives` | 1 | 2 of 2 | 0 of 2 | 1 | 0 of 1 |
-| [`givewell-support-new-incentives-monitoring`](givewell-support-new-incentives-monitoring/README.md) | New Incentives monitoring results [January 2024] (public) | `givewell-new-incentives` | 1 | 6 of 6 | 1 of 6 | 2 | 0 of 2 |
+| [`givewell-support-new-incentives-monitoring`](givewell-support-new-incentives-monitoring/README.md) | New Incentives monitoring results [January 2024] (public) | `givewell-new-incentives` | 1 | 6 of 6 | 2 of 6 | 2 | 0 of 2 |
 | [`givewell-support-new-incentives-post-program`](givewell-support-new-incentives-post-program/README.md) | GiveWell's analysis of post-program effects for New Incentives [October 2024] | `givewell-new-incentives` | 1 | 6 of 6 | 2 of 6 | 4 | 0 of 4 |
 | [`givewell-support-new-incentives-self-report-bias`](givewell-support-new-incentives-self-report-bias/README.md) | GiveWell, Analysis of self-report bias in vaccine coverage sources for New Incentives, 2024 (public) | `givewell-new-incentives` | 1 | 2 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`givewell-support-nigeria-other-net-coverage`](givewell-support-nigeria-other-net-coverage/README.md) | GW's analysis of non-campaign, non-routine ITN coverage in Nigerian states | `givewell-itn-2026` | 1 | 1 of 1 | 1 of 1 | 1 | 0 of 1 |
@@ -66,7 +66,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-vas-baseline-coverage`](givewell-support-vas-baseline-coverage/README.md) | GiveWell, Analysis of baseline VAS coverage, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-codelivery-coverage`](givewell-support-vas-codelivery-coverage/README.md) | Counterfactual VAS coverage estimates for codelivery grant, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-cost-chad`](givewell-support-vas-cost-chad/README.md) | GiveWell, Nutrition International cost per supplement estimates for Chad, 2024 (public) | `givewell-vas` | 1 | 5 of 5 | 1 of 5 | 2 | 0 of 2 |
-| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 33 of 33 | 7 of 33 | 6 | 0 of 6 |
+| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 33 of 33 | 8 of 33 | 6 | 0 of 6 |
 | [`givewell-support-vas-cost-nutrition-international-2022`](givewell-support-vas-cost-nutrition-international-2022/README.md) | Nutrition International rough cost per supplement estimates [2022] (public) | `givewell-vas` | 1 | 3 of 3 | 1 of 3 | 0 | 0 of 0 |
 | [`givewell-support-vas-counterfactual-coverage`](givewell-support-vas-counterfactual-coverage/README.md) | GiveWell, Updates to counterfactual coverage of VAS, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
 | [`givewell-support-vas-deficiency-surveys`](givewell-support-vas-deficiency-surveys/README.md) | GiveWell's analysis of recent vitamin A deficiency surveys, 2024 v2 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
