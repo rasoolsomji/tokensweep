@@ -1,0 +1,33 @@
+{
+  "finding": "disease-burden-e128-names-wrong-pathogen",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. The meningitis etiology section of Disease burden has two parallel three-row blocks. For the Penta vaccine: row 118 the GBD share of meningitis deaths due to H. influenzae type B, row 119 'Adjustment for alignment with Hib meningitis burden estimates from View-Hub' (=Inputs!F168 filled across, 0.11261 in H), row 120 their product, labelled '... after adjusting for alignment with Hib meningitis burden estimates from View-Hub'. For the PCV vaccine: row 126 the share due to S. pneumoniae, row 127 'Adjustment for alignment with pneumococcal meningitis burden estimates from View-Hub' (=Inputs!F170, 1.00085 in H), and row 128, H128 = H126*H127. The label of row 128 names the PCV vaccine and S. pneumoniae and then ends 'after adjusting for alignment with Hib meningitis burden estimates from View-Hub', the ending of row 120. The factor actually applied is the pneumococcal one in the row directly above, and the four rows that use H128 (129 to 132) are all labelled S. pneumoniae. So the tail of E128 was carried over from E120 without changing the pathogen. I looked for a reading under which the PCV share is meant to be aligned to the Hib comparison and there is none: the model has a separate pneumococcal factor entered for exactly this row (Inputs!E170), and no note on E128. The calculation is right and one word of the label is wrong; label-mismatch, impact none, and the proposed replacement text is correct. Small, and unlikely to mislead for long given the row above it, but certain.",
+  "impact_check": "recalc.py --watch: Disease burden!H126 = 0.2672, H127 = 1.00085, H128 = 0.26742712 (their product); for comparison H119 = 0.11261. E128 is a text cell that no formula reads; changing it leaves H128 and rows 129 to 132 as they are. Impact none.",
+  "evidence": [
+    {
+      "cell": "Disease burden!E120",
+      "value": "Proportion of meningitis deaths caused by pathogens addressed by the Penta vaccine (H. influenzae type B), after adjusting for alignment with Hib meningitis burden estimates from View-Hub"
+    },
+    {
+      "cell": "Disease burden!E127",
+      "value": "Adjustment for alignment with pneumococcal meningitis burden estimates from View-Hub"
+    },
+    {
+      "cell": "Disease burden!E128",
+      "value": "Proportion of meningitis deaths caused by pathogens addressed by the PCV vaccine (S. pneumoniae), after adjusting for alignment with Hib meningitis burden estimates from View-Hub"
+    },
+    {
+      "cell": "Disease burden!H128",
+      "formula": "=H126*H127"
+    },
+    {
+      "cell": "Disease burden!I129",
+      "formula": "=I114*$H$128"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

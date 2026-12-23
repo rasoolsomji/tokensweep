@@ -1,0 +1,33 @@
+{
+  "finding": "2021-supplementary-calcs-for-im-d13-misapplies-monthly-ratio",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the snapshot. In each of the seven blocks the post-neonatal deaths (28 to 364 days, eleven months) are split at six months in three rows: an input r labelled 'Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds' (row 11), the average per monthly bracket, =D10/11 (row 12), and deaths at 1 to 5 months, =5*D12*D11 (row 13), which row 14 subtracts to leave deaths at 6 to 59 months. Taking the label at its word, with r the early monthly rate over the later monthly rate, the five early months carry weight 5r against 6 for the later months, so the early share of post-neonatal deaths is 5r/(5r+6). The formula gives 5r/11. The two agree only at r = 1, the current value. At r = 1.2 the label implies an even split (6 against 6) and the formula gives 6/11; and nothing bounds it: at r = 2.5 it puts more deaths at 1 to 5 months than there are post-neonatal deaths in total (E13 = 13546.87 against E10 = 11921.24). So the arithmetic in the finding is right, and the proposed formula, 5*D12*D11*11/(5*D11+6), is the one the label calls for and reduces to the present one at r = 1. Why medium and not high: the mismatch can be read from either end. If the authors think of r as the early monthly rate relative to the post-neonatal average, the formula is what they meant (for r up to 2.2) and it is the label that misstates the input; then the correction is to the wording and changes no number. Neither workbook settles which they meant, and the notes describe the whole step as a rough, arbitrary assumption. Three things make me side with the finding that the cell does not do what was meant. The note on rows 13 and 14 says 'We recommend trying different values', so the input is there to be moved. The formula produces impossible counts within the range a user might try. And the present vitamin A model no longer uses this device: it enters the split directly as 'Proportion of post-neonatal mortalities that are among 1-5-month-olds' (Inputs!H30 = 0.53, above the 5/11 that r = 1 implies), which shows both that a non-uniform split is what the authors now believe for the locations and that they moved to a parameter that cannot be misapplied. The same three-row construction appears in the 2022 workbook's Child mortality rates tab (rows 8 to 10), so this is an inherited pattern, not a one-off typo. Logic-slip and latent are right.",
+  "impact_check": "My own recalc.py runs, both steps. Step 1. Proposed formulas alone, r = 1: C70, C71 and D13 unchanged (0.3159043812, 0.4289757555, 339290.8461). D11 = 1.2 as the workbook stands: D13 -> 407149.0154 (6/11 of D10 = 746439.8615), C70 -> 0.3168007024, C71 -> 0.4545888621. D11 = 1.2 with the proposed formulas in rows 13, 22, 31, 40, 49, 58 and 67: D13 -> 373219.9308 (half of D10), C70 -> 0.3163375, C71 -> 0.4413961032. These match the author's figures. Both runs leave the links to D11 as they are, so they also carry the separate wiring problem in the D column and row 65 that another finding covers; the comparison between the two formulas is like for like. Step 2, vitamin A model with Inputs!H143 = 0.31633750 and H144 = 0.44139610: Main CEA!I153 6.851640881 -> 6.798902314, AC153 1.496399104 -> 1.4777451, AC174 50375.42174 -> 51011.32526 (the uncorrected pair gave 6.74590717 and 51666.38523 in my review of that other finding). Nothing changes at r = 1: latent.",
+  "evidence": [
+    {
+      "cell": "2021 Supplementary calcs for Im!B11",
+      "value": "Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D12",
+      "formula": "=D10/11"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D13",
+      "formula": "=5*D12*D11"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D14",
+      "formula": "=D7-sum(D8:D9,D13)"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!E10",
+      "value": 11921.24344
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
