@@ -1,0 +1,52 @@
+{
+  "id": "child-mortality-rates-b14-misidentifies-mortality-source",
+  "snapshot": "bb250b9e840a",
+  "unit": "child-mortality-rates-r0001-r0021",
+  "category": "label-mismatch",
+  "cells": [
+    "Child mortality rates!B14"
+  ],
+  "claim": "The note on B14 says row 14 uses under-five malaria mortality, but the counts and rates used to infer population are both for all causes.",
+  "evidence": [
+    {
+      "cell": "Child mortality rates!C14",
+      "formula": "=(54/59)*(C4/C13)*100000"
+    },
+    {
+      "cell": "Child mortality rates!C4",
+      "value": 98779.14033
+    },
+    {
+      "cell": "Child mortality rates!C13",
+      "value": 2442.031714
+    },
+    {
+      "cell": "GBD 2019 mortality data—HKI cou!E338",
+      "value": "All causes"
+    },
+    {
+      "cell": "GBD 2019 mortality data—HKI cou!H338",
+      "value": 98779.14033
+    },
+    {
+      "cell": "GBD 2019 mortality data—HKI cou!E339",
+      "value": "All causes"
+    },
+    {
+      "cell": "GBD 2019 mortality data—HKI cou!H339",
+      "value": 2442.031714
+    }
+  ],
+  "expected": "Describe dividing annual under-five deaths from all causes by the corresponding all-cause rate per 100,000 and multiplying by 100,000 to recover the under-five population.",
+  "proposed_fix": [],
+  "explanation": "I came across this while reviewing the monthly age fraction. The first sentence of the B14 note explicitly identifies the rate as malaria-specific and the next sentence also names deaths from malaria. A matched count and rate for a single disease might in principle recover the same population. But a reader following this note would look for a different pair of observations. Both country and Nigerian state lookups in rows 4 and 13 request “All causes”, in agreement with B2. The Burkina Faso pair matches the two all-cause rows in the data exactly. This correction concerns only the description of the source, independent of the subsequent age adjustment.",
+  "impact": {
+    "size": "none",
+    "basis": "Correcting the note leaves all calculations intact. Recalc.py reports Child mortality rates!C14 at 3702164.318 and External validity!C19 at 0.3396346791, with no change to transfer to the VAS model."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
