@@ -9,7 +9,7 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 387 |
-| Units audited by two model families | 203 of 387 |
+| Units audited by two model families | 204 of 387 |
 | Findings | 277 |
 | Confirmed twice | 70 |
 | Confirmed once | 168 |
@@ -55,7 +55,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-smc-cost-chad-2026`](givewell-support-smc-cost-chad-2026/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Chad in 2026-2027 (public) | `givewell-smc` | 1 | 8 of 8 | 4 of 8 | 5 | 3 of 5 |
 | [`givewell-support-smc-cost-cote-divoire`](givewell-support-smc-cost-cote-divoire/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Côte d'Ivoire in 2025-2027, 2024 (public) | `givewell-smc` | 1 | 6 of 6 | 6 of 6 | 4 | 1 of 4 |
 | [`givewell-support-smc-cost-mozambique`](givewell-support-smc-cost-mozambique/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Mozambique in 2025/26-2026/27 (January 2025) (public) | `givewell-smc` | 1 | 8 of 8 | 6 of 8 | 7 | 5 of 7 |
-| [`givewell-support-smc-cost-south-sudan`](givewell-support-smc-cost-south-sudan/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in South Sudan in 2023-2025 (public) | `givewell-smc` | 1 | 5 of 5 | 3 of 5 | 4 | 0 of 4 |
+| [`givewell-support-smc-cost-south-sudan`](givewell-support-smc-cost-south-sudan/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in South Sudan in 2023-2025 (public) | `givewell-smc` | 1 | 5 of 5 | 4 of 5 | 4 | 0 of 4 |
 | [`givewell-support-smc-cost-uganda`](givewell-support-smc-cost-uganda/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Uganda in 2025-2026 (April 2025) (public) | `givewell-smc` | 1 | 9 of 9 | 4 of 9 | 7 | 1 of 7 |
 | [`givewell-support-smc-malaria-burden`](givewell-support-smc-malaria-burden/README.md) | GiveWell's analysis of malaria burden in SMC-eligible countries (June 2025) (public) | `givewell-smc` | 1 | 18 of 18 | 13 of 18 | 26 | 10 of 26 |
 | [`givewell-support-smc-vaccine-adjustment`](givewell-support-smc-vaccine-adjustment/README.md) | GiveWell, Malaria mortality adjustments due to vaccine rollout (public) | `givewell-smc` | 1 | 3 of 3 | 3 of 3 | 6 | 0 of 6 |
