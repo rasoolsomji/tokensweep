@@ -10,8 +10,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | moderate | `Forward-looking adjustment (202!C6, Forward-looking adjustme` | [The typed 'Estimated coverage' rates for FY25 are the fallback coverage rates of the previous version of this workbook's 'Supplements delivered' sheet; that sheet has since been updated with 2023-24 survey data, and for ](#forward-looking-c6-coverage-rates-not-updated) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Summary!AE13, Summary!AE17:AE19` | [Two notes on the FCT (Abuja) column say the Nigeria-national cost per supplement is used for Abuja in the CEA, but the column computes Abuja's own estimate (0.613 against the national 0.704) and that is the figure the vi](#summary-ae13-fct-not-national-estimate) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Supplements delivered!G116` | [G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of i](#supplements-delivered-g116-reads-row-114-coverage) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Cote dIvoire!B13` | [Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote ](#cote-divoire-b13-label-copied-from-row-9) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Supplements delivered!G116` | [G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of i](#supplements-delivered-g116-reads-row-114-coverage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Burkina Faso!B4, Cameroon!B4, Cote dIvoire!B4, DRC!B4, Guine` | [B4 on the 17 location tabs dates the capsule price to 2022–23, although C4 uses the average price index from January 2022 through June 2024.](#burkina-faso-b4-capsule-price-period) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -73,6 +73,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The mismatch is real. I found useful version evidence in 17STqrH5qj. In v1 the FCT column was AF. It too computed a local projection in AF13, but the actual transfer cell AF17 explicitly overrode it with =$AG17 and the payer shares were national. In v2 AE17 takes AE13 and AE18:AE19 take FCT shares. The model copies both the local cost and the corresponding rounded shares. AE11 uses only the national growth rate. The AE7 wording survives unchanged from v1. I suspect a stale note, though the prior override means a missed override is also possible. If the notes are corrected, the primary cells to edit are AE7 and AE16.
 
+### supplements-delivered-g116-reads-row-114-coverage
+
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Supplements delivered!G116`
+
+**Claim.** G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of its own row's 0.5, giving 1,008,242 where its own coverage gives 854,442.
+
+**Evidence.**
+
+- `Supplements delivered!G116`: `=F114*E116`
+- `Supplements delivered!G116`: `value 1008241.56`
+- `Supplements delivered!F114`: `value 0.59`
+- `Supplements delivered!F116`: `value 0.5`
+- `Supplements delivered!E116`: `value 1708884`
+- `Supplements delivered!G115`: `=F115*E115`
+
+**Expected.** =F116*E116, which is 854,442.
+
+**Explanation.** Column G is target population times administrative coverage, row by row; every other row in the Cote d'Ivoire and Niger blocks pairs its own E and F cells. G116 takes E116 but F114. Rows 114 and 116 are the two 2022 'routine' rows (round 1 and round 2), so the reference looks like a copy of G114 with only one of the two row numbers changed. The same formula is in the earlier public version of the workbook. The number that counts for costs, column J (target population times survey-based coverage), is built correctly in this row, and nothing reads column G.
+
+**Impact basis.** recalc.py --set 'Supplements delivered!G116==F116*E116' changes G116 1,008,241.56 -> 854,442 and leaves Cote dIvoire!C25 and Summary!E13 unchanged. No formula in the workbook reads column G of this tab (searched every tab), so nothing reaches the model.
+
+**Proposed fix.** `Supplements delivered!G116` → `=F116*E116`
+
+> **Review (gpt-6): confirmed, high confidence.** I checked the two routine rounds and all eight administrative products in the Côte d’Ivoire block. Only G116 crosses rounds. The note shared by F114 and F116 explains which source tab supplies the separate rates, without directing any reuse of the first. The v1 sheet already had this mismatch in G71. The later round has both its own denominator (1,708,884) and rate (50%). The missing survey affects I116 and J116 separately.
+
 ### cote-divoire-b13-label-copied-from-row-9
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Cote dIvoire!B13`
@@ -96,29 +121,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Cote dIvoire!B13` → `Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Cote d'Ivoire`
 
 > **Review (gpt-6): confirmed, high confidence.** The actual in-kind fraction is C9 (20%, with a note explaining the update). C13 sits between program grants and regional allocations in a dollar subtotal. I traced the $2,514,872 to Personnel through Monitoring and Indirect Costs in column E of Helen Keller spending. The corresponding expenses are identified explicitly in B18 for the following period and in B13 on the Mali, Guinea and Niger tabs. There is no second percentage here.
-
-### supplements-delivered-g116-reads-row-114-coverage
-
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Supplements delivered!G116`
-
-**Claim.** G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of its own row's 0.5, giving 1,008,242 where its own coverage gives 854,442.
-
-**Evidence.**
-
-- `Supplements delivered!G116`: `=F114*E116`
-- `Supplements delivered!G116`: `value 1008241.56`
-- `Supplements delivered!F114`: `value 0.59`
-- `Supplements delivered!F116`: `value 0.5`
-- `Supplements delivered!E116`: `value 1708884`
-- `Supplements delivered!G115`: `=F115*E115`
-
-**Expected.** =F116*E116, which is 854,442.
-
-**Explanation.** Column G is target population times administrative coverage, row by row; every other row in the Cote d'Ivoire and Niger blocks pairs its own E and F cells. G116 takes E116 but F114. Rows 114 and 116 are the two 2022 'routine' rows (round 1 and round 2), so the reference looks like a copy of G114 with only one of the two row numbers changed. The same formula is in the earlier public version of the workbook. The number that counts for costs, column J (target population times survey-based coverage), is built correctly in this row, and nothing reads column G.
-
-**Impact basis.** recalc.py --set 'Supplements delivered!G116==F116*E116' changes G116 1,008,241.56 -> 854,442 and leaves Cote dIvoire!C25 and Summary!E13 unchanged. No formula in the workbook reads column G of this tab (searched every tab), so nothing reaches the model.
-
-**Proposed fix.** `Supplements delivered!G116` → `=F116*E116`
 
 ### burkina-faso-b4-capsule-price-period
 
