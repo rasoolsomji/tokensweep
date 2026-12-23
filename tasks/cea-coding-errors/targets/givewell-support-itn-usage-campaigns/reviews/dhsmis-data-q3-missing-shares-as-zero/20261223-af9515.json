@@ -1,0 +1,21 @@
+{
+  "finding": "dhsmis-data-q3-missing-shares-as-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found this on the 19 rows in 63–92 with both source fields dashed. On row 65 the adjacent residual and proportion are dashes, whereas SUM ignores the two text cells and returns a numeric zero. IFERROR never fires. Tracing Q65 showed both survey means take this zero. Across the whole table I counted 87 empty pairs, three partial pairs and 43 complete ones. The finding’s guard preserves the partial pairs.",
+  "impact_check": "Returning a dash only for the empty pairs gives Q136 2.829323308 to 8.180434783, Q137 2.236363636 to 7.028571429 and S136 0.3289234549 to 0.3360739648. Requiring both entries would instead give Q136 8.51627907. Neither Q average has readers. Aggregated estimates H18 and D43 stay 0.7250771107 and 0.1238130829 with the proposed guard.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!Q65",
+      "value": 0
+    },
+    {
+      "cell": "DHSMIS data!Q136",
+      "formula": "=AVERAGE(Q3:Q135)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
