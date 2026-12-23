@@ -1,0 +1,38 @@
+{
+  "finding": "vaccine-efficacy-c59-misstates-trial-coverage",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the snapshot and two earlier versions of the model. The Vaccine efficacy tab gives 'with universal coverage' a definite meaning: under the heading C49, rows 50 to 55 take each vaccine's efficacy in programme areas (rows 37 to 42) and divide by H47, the 95% vaccination coverage assumed in the trials, and the note on Inputs!E36 explains that this division is how intention-to-treat rates are turned into the effect of actually being vaccinated. The report block further down has the heading C59, 'Vaccine efficacy with universal coverage before adjusting for lower efficacy in program areas', and one row, I60 = SUMPRODUCT($H8:$H13,'Aggregation across vaccines'!I55:I60). H8:H13 are the efficacy rates as they come from the meta-analyses (0.66, 0.94, 0.82, 0.475, 0.46, 0.9), before the geography adjustment and before the division by 95%. So row 60 is the weighted raw trial efficacy: 'before adjusting for lower efficacy in program areas' is true of it and 'with universal coverage' is not. The label and the number disagree, as the finding says. Which side is out of step cannot be settled from the workbook, and the finding is right to leave both corrections open: either the two labels should drop 'with universal coverage', or the row should divide by H47. Why medium: the same formula under the same label appears in the April 2024 model (11WUg59i_k, row 59) and in the September 2024 model (1QMxEUilbd, row 59; that snapshot is kept under the sources of the post-program target, not this one), so the wording has stood through three versions and the authors may simply be using the phrase loosely here; repetition across versions points to habit as much as to a slip. I still confirm, because the phrase is defined a few rows above by a calculation that this row does not perform, and the gap is not trivial for the number the row exists to report (0.58 against 0.61 for Bauchi). The note on A57 says these rows play no part in the cost-effectiveness estimate, and trace.py shows no reader of I60, so impact none on the model is right under either correction. Label-mismatch is the cautious category.",
+  "impact_check": "My own recalc.py runs. Vaccine efficacy!I60 is 0.5798625456 as built. Dividing the same SUMPRODUCT by $H$47 gives 0.6103816269 (+5.26%), which is what the label describes; Main CEA!I242 and I264 are unchanged by that (20.03960646, 2684.193824), and trace.py reports 0 readers of I60. For orientation, the figure the model itself uses, with both the geography adjustment and the division by 95%, is Main CEA!I43 = 0.5225560494, which equals SUMPRODUCT of rows 50 to 55 with the same weights. Impact none on any model output.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!C49",
+      "value": "Vaccine efficacy with universal coverage"
+    },
+    {
+      "cell": "Vaccine efficacy!H50",
+      "formula": "=H37/H$47"
+    },
+    {
+      "cell": "Vaccine efficacy!C59",
+      "value": "Vaccine efficacy with universal coverage before adjusting for lower efficacy in program areas"
+    },
+    {
+      "cell": "Vaccine efficacy!I60",
+      "formula": "=SUMPRODUCT($H8:$H13,'Aggregation across vaccines'!I55:I60)"
+    },
+    {
+      "cell": "Vaccine efficacy!H47",
+      "value": 0.95
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Vaccine efficacy!I59",
+      "formula": "=SUMPRODUCT($H8:$H13,'Aggregation across vaccines'!I45:I50)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "finding": "burkina-faso-b4-capsule-price-period",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot and from the earlier version of this workbook. On each location tab C4 is =C3*'Inflation adjustment'!G6, the 2004 capsule price of $0.04 times an inflation factor, and B4 calls the result '(2022-23 USD)'. On the Inflation adjustment tab G6 is =G5/G4 and G5 is =average(B220:B249), labelled in F5 'Mean Jan 2022 - June 2024'. I converted the dates in column A: row 220 is 1 January 2022, row 243 is 1 December 2023 and row 249 is 1 June 2024, so the average runs over 30 months, six of them in 2024, and the label on that tab is correct. The price in C4 (0.0638073563) is therefore in average January 2022 to June 2024 dollars, and '2022-23' in B4 is out of date. I checked two of the other 16 tabs (Cameroon and FCT (Abuja)) and they carry the same label and formula; I did not open the remaining 14, which the finding lists. The earlier version of the workbook (2024 v1, source 17STqrH5qj) shows how this came about: there G5 was =average(B220:B237), labelled 'Mean Jan 2022 - June 2023', under the same B4 text, which was then a fair description. In this version the range and its label on the inflation tab were extended by a year, in step with the spending rows now running to mid-2024 (B22, 'total spending, 2022- mid 2024'), and the caption on the location tabs was not. That is a stale label, not a deliberate shorthand, and I would not treat it as a merely imprecise unit tag for that reason, though it is close to that line and small: the two periods differ by 0.9% in the price. The value is right and should stay; label-mismatch with impact none is the right filing.",
+  "impact_check": "recalc.py --watch: Inflation adjustment!G4 = 188.9083333, G5 = 301.3435333, G6 = 1.595183908, Burkina Faso!C4 = 0.0638073563. From the snapshot's values with a read-only script: the mean of B220:B243 (January 2022 to December 2023) is 298.6606667, which would give 0.04 x 298.6606667 / 188.9083333 = 0.0632393 per capsule, 0.9% below the figure used. That is only to size the difference between what the label says and what the cell holds; the correction is to the label, so no value changes. Impact none.",
+  "evidence": [
+    {
+      "cell": "Burkina Faso!B4",
+      "value": "Cost to procure and ship a vitamin A capsule (2022-23 USD)"
+    },
+    {
+      "cell": "Burkina Faso!C4",
+      "formula": "=C3*'Inflation adjustment'!G6"
+    },
+    {
+      "cell": "Inflation adjustment!F5",
+      "value": "Mean Jan 2022 - June 2024"
+    },
+    {
+      "cell": "Inflation adjustment!G5",
+      "formula": "=average(B220:B249)"
+    },
+    {
+      "cell": "Inflation adjustment!A243",
+      "value": 45261
+    },
+    {
+      "cell": "Inflation adjustment!A249",
+      "value": 45444
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Inflation adjustment!F5",
+      "value": "Mean Jan 2022 - June 2023"
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Inflation adjustment!G5",
+      "formula": "=average(B220:B237)"
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Burkina Faso!B4",
+      "value": "Cost to procure and ship a vitamin A capsule (2022-23 USD)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

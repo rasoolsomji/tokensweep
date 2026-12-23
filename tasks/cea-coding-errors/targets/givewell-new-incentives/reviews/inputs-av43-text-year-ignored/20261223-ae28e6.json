@@ -1,0 +1,41 @@
+{
+  "finding": "inputs-av43-text-year-ignored",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. Inputs rows 43 and 44 hold the starting and ending year of New Incentives' coverage surveys for each state. I checked the stored type of every location cell in both rows: all are numbers except Inputs!AV43 (Yobe), which is stored as text '2024' with the text number format (@). Vaccine coverage!AV13 is =Inputs!AV43 and so carries the text; AV14 is =Inputs!AV44, a number. AV15, 'Effective year of baseline measurement', is =AVERAGE(AV13:AV14)*AV12+2021*(1-AV12), and AVERAGE over a range leaves text cells out, so for Yobe it is the ending year alone and not the midpoint of the two. Today both years are 2024, so the result is the same either way (2023.647059). The note on AV43 explains why 2024 was chosen as the starting year, not why it would be text, and the three Niger columns that share that note (AL43, AM43, AN43) hold the number 2024. So this is a typed value in the wrong form: the number was entered as text in one cell of a numeric row. The finding is right, and its proposed correction (store 2024 as a number) changes nothing today. Latent is the right impact: the ending year is an input that moves whenever another survey round is added, and the states with surveys spanning two years (for example J43 = 2022, J44 = 2023) show that the midpoint is what the row is for. On the category, logic-slip is a loose fit (the formula is the same as its neighbours' and the fault is in the input's type); other or transcription-error would describe it as well. Nothing turns on that.",
+  "impact_check": "My own recalc.py runs. Inputs!AV43 set to the number 2024, nothing else changed: Vaccine coverage!AV15 stays 2023.647059, Main CEA!AV242 stays 11.47196265 and AV264 stays 4825.639982. Inputs!AV44 = 2025 with AV43 left as text: AV15 -> 2024.529412 (the ending year only, at weight 0.8823529412), AV242 -> 12.14496331 (+5.87%), AV264 -> 4538.607839. Inputs!AV44 = 2025 with AV43 as a number: AV15 -> 2024.088235 (the midpoint 2024.5 at the same weight), AV242 -> 11.80177439 (+2.87%), AV264 -> 4680.571204. So with one more survey year the text cell would overstate Yobe's cost-effectiveness by about 2.9% relative to the intended calculation. These match the author's figures. Latent.",
+  "evidence": [
+    {
+      "cell": "Inputs!AV43",
+      "value": "2024"
+    },
+    {
+      "cell": "Inputs!AL43",
+      "value": 2024
+    },
+    {
+      "cell": "Inputs!AV44",
+      "value": 2024
+    },
+    {
+      "cell": "Vaccine coverage!AV13",
+      "formula": "=Inputs!AV43"
+    },
+    {
+      "cell": "Vaccine coverage!AV15",
+      "formula": "=AVERAGE(AV13:AV14)*AV12+2021*(1-AV12)"
+    },
+    {
+      "cell": "Inputs!J43",
+      "value": 2022
+    },
+    {
+      "cell": "Inputs!J44",
+      "value": 2023
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
