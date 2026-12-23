@@ -1,0 +1,49 @@
+{
+  "id": "vaccine-efficacy-c59-misstates-trial-coverage",
+  "snapshot": "b7f657880c4d",
+  "unit": "vaccine-efficacy-r0001-r0063",
+  "category": "label-mismatch",
+  "cells": [
+    "Vaccine efficacy!C59",
+    "Vaccine efficacy!E60"
+  ],
+  "claim": "The report summary calls row 60 efficacy “with universal coverage” even though it averages the trial rates before the conversion from 95% to universal coverage.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!E60",
+      "value": "Overall vaccine efficacy rate with universal coverage before adjusting for lower efficacy in program areas, aggregated across vaccines"
+    },
+    {
+      "cell": "Vaccine efficacy!I60",
+      "formula": "=SUMPRODUCT($H8:$H13,'Aggregation across vaccines'!I55:I60)"
+    },
+    {
+      "cell": "Vaccine efficacy!H47",
+      "value": 0.95
+    },
+    {
+      "cell": "Vaccine efficacy!H50",
+      "formula": "=H37/H$47"
+    },
+    {
+      "cell": "Vaccine efficacy!H55",
+      "formula": "=H42/H$47"
+    },
+    {
+      "cell": "Vaccine efficacy!H8",
+      "formula": "=Inputs!H17"
+    }
+  ],
+  "expected": "Describe the weighted rate shown as efficacy before both the trial coverage and geographic adjustments, or apply the trial coverage adjustment if a universal rate is wanted.",
+  "proposed_fix": [],
+  "explanation": "The note on Inputs E36 explains that the study rates include participants who did not receive a vaccine and specifically defines division by 95% to recover efficacy among those actually vaccinated. The calculation in rows 50:55 performs that step. Row 60 deliberately skips geography but also omits the separate coverage conversion. Its weights are the six death shares, with no trial adjustment. The report-only note A57 explains the separate purpose of this summary but does not redefine universal coverage. Both parallel versions 11WUg59i_k and 1mNmvYDlq2 also show the raw aggregate in row 59, so I would clarify the two labels while retaining the published quantity.",
+  "impact": {
+    "size": "none",
+    "basis": "Correcting the wording changes no number. To check the distinction, dividing the row 60 SUMPRODUCT by $H$47 in recalc.py would change Bauchi I60 from 0.5798625456 to 0.6103816269. No reader for I60. Main CEA I242 and I264 stay 20.03960646 and 2684.193824."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
