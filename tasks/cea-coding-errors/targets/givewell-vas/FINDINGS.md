@@ -13,13 +13,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `Inputs!I34:AO34` | [The proportion of under-5s who are 6-59 months old is entered as 54/59 in all 33 location columns; with the stated assumption of equal numbers in each monthly age bracket from 0 to 59 months there are 60 brackets, 54 of ](#inputs-i34-share-uses-59-months) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Inputs!I196:L196, Inputs!N196, Inputs!P196:AK196` | [The monitoring adjustment for Helen Keller locations other than Guinea and Mali is -7%, but the note that derives the row gives -15% plus 7%, which is -8%; the same note's arithmetic reproduces the Guinea and Mali cells ](#inputs-i196-adjustment-differs-from-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Inputs!I11:I15` | [Burkina Faso's five cost shares (grantee 0.53, Nutrition International 0.05, other philanthropic actors 0.08, government financial 0.15, government in-kind 0.20) add up to 1.01, because each was rounded to two decimals w](#inputs-i11-burkina-faso-shares-total-101) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Inputs!Q135:AK136` | [In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return](#inputs-q135-state-columns-search-national-table) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Inputs!Z161, Inputs!Q161:Y161, Inputs!AA161:AE161` | [Kogi uses the fallback average in Z161 despite having its own counterfactual coverage estimate in the cited Nigerian workbook, and the average used for 14 other states omits Kogi.](#inputs-z161-overlooks-kogi-coverage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `External validity!AL9:AM9` | [The year of the latest vitamin A deficiency survey is typed for Angola (1999) and Chad (2008), where the other 31 location columns link to Inputs row 44; the typed years equal the Inputs values today but will not follow ](#external-validity-al9-survey-year-typed) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!AO229` | [Uganda's counterfactual value of other philanthropic actors' spending is typed as 0.0056391, the same figure the 23 other 'lower value' columns take by formula from $H228; if H228 is revised, Uganda will not follow.](#inputs-ao229-typed-copy-of-h228) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK114` | [Main CEA AK114 hardcodes the current '-%' placeholder instead of reading the FCT (Abuja) ineffective-goods adjustment from Inputs AK193, so a local change there is ignored.](#main-cea-ak114-ignores-ineffective-goods) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Main CEA!AK9, Simple CEA!AF7:AK7` | [Literal dashes in Main CEA AK9 and Simple CEA AF7:AK7 prevent the grant formulas from picking up location-specific amounts in Inputs row 8 when the shared grant is switched off.](#main-cea-ak9-grant-links-replaced) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!I84:AO85` | [Rows 84-85 of Inputs ('Vitamin A deficiency prevalence found in most recent survey of people under age 5' and its survey year) are inputs wired to nothing: no formula in the workbook reads them. The model takes the surve](#inputs-i84-survey-rows-read-by-nothing) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Inputs!Q135:AK136` | [In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return](#inputs-q135-state-columns-search-national-table) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `External validity!E174, External validity!E176, Inputs!E147:` | [The second mortality adjustment and its 20% weight are described as covering all infectious diseases, but both sides of the comparison exclude measles and diarrhea.](#external-validity-e174-excludes-measles-and-diarrhea) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E227` | [The note on Inputs E227 points to deworming in F48 of the counterfactual spending workbook, while the VAS estimate entered in H227 is from F49.](#inputs-e227-links-to-deworming) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Main CEA!AN169:AO169` | [For Togo and Uganda, the count of people who would not have received VAS otherwise starts from all people receiving VAS (row 41) instead of the additional people (row 43) that the other 31 locations use, so it is 43% too](#main-cea-an169-reads-total-recipients) | 0 confirm, 0 refute, 0 unclear |
@@ -156,6 +156,29 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Inputs!I11` → `0.526958368`; `Inputs!I12` → `0.04920765065`; `Inputs!I13` → `0.07540756498`; `Inputs!I14` → `0.1484264163`
 
 > **Review (gpt-6): confirmed, high confidence.** I summed rows 11–15 by location and found only I out of balance among 33 columns. The direct links in Summary C18:C22 of 1pRFiPGPqK give five shares totaling one to the precision available. Rounding separately explains all five entries. Main CEA I19 divides the grant by the grantee fraction and I22:I26 multiply that total by each fraction, allocating 101% in aggregate. I29 sums selected payers and I36 uses I29/I19, so there is no normalization by all five weights. This meets the exception for rounded shares.
+
+### inputs-q135-state-columns-search-national-table
+
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `medium` · cells `Inputs!Q135:AK136`
+
+**Claim.** In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return a dash today only because GBD has no such rows.
+
+**Evidence.**
+
+- `Inputs!Q135`: `=IFERROR(FILTER('GBD estimates'!$I$4:$I$1203,'GBD estimates'!$C$4:$C$1203=Q$2,'GBD estimates'!$F$4:$F$1203="Nutritional deficiencies",'GBD estimates'!$E$4:$E$1203="0-6 days"),"-")`
+- `Inputs!Q136`: `=IFERROR(FILTER('GBD estimates'!$I$4:$I$1203,'GBD estimates'!$C$4:$C$1203=Q$2,'GBD estimates'!$F$4:$F$1203="Nutritional deficiencies",'GBD estimates'!$E$4:$E$1203="7-27 days"),"-")`
+- `Inputs!Q137`: `=FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203="Nutritional deficiencies",'GBD estimates'!$Z$4:$Z$1203="28 to 364 days (post neonatal)")`
+- `Inputs!Q129`: `=FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203="Maternal and neonatal disorders",'GBD estimates'!$Z$4:$Z$1203="0 to 6 days (early neonatal)")`
+- `Inputs!Q2`: `value 'Nigeria'`
+- `Inputs!Q3`: `value 'Adamawa'`
+
+**Expected.** The state-table form used by every other lookup in columns Q:AK, wrapped in IFERROR as now: =IFERROR(FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203="Nutritional deficiencies",'GBD estimates'!$Z$4:$Z$1203="0 to 6 days (early neonatal)"),"-") in row 135 and the "7 to 27 days (late neonatal)" equivalent in row 136.
+
+**Explanation.** Every GBD lookup in Inputs rows 112 to 137 comes in two forms. Country columns (I:P, AL:AO) search the country table (GBD estimates columns C, E, F, I) for the name in row 2. Nigerian state columns (Q:AK) search the state table (columns X, Z, AA, AF) for the state name in row 3, with that table's own age labels ("0 to 6 days (early neonatal)"). A script over rows 112 to 137 confirmed the split for every row except 135 and 136, where all 33 columns carry the country form. In Q:AK that form asks the country table for "Nigeria" (Q$2), so if it found a row it would put the national death count into each of the 21 state columns. It finds nothing: the country table has nutritional-deficiency rows only for '<5 years' and '28-364 days', the state table only for 'Under 5' and '28 to 364 days (post neonatal)', so the IFERROR returns a dash in every column and the corrected form would return the same dash. The formula looks filled across from the country columns without being switched to the state table. It would start returning national numbers in state columns if a GBD refresh pasted in neonatal nutritional-deficiency rows for Nigeria (the country table already carries such rows with zeros for measles). The values feed 'External validity' rows 146 and 147, which are subtracted from under-5 nutritional and neonatal deaths.
+
+**Impact basis.** No effect today: Inputs!I135:AO136 are all dashes and neither GBD table has a matching row. To show what the formula would do, recalc.py --set 'GBD estimates!E769=0-6 days' (relabels the Nigeria national post-neonatal nutritional-deficiency row, 1869 deaths, as early neonatal): Inputs!Q135, R135, S135 and AK135 each go from - to 1869 (the national count in every state), External validity!Q146 - -> 1869, Main CEA!Q153 7.813260623 -> 8.741242379 (+11.9%), Main CEA!AK153 2.06918781 -> 2.496551863 (+20.7%). The same test with '7-27 days' moves Inputs!Q136 to 1869 with the same effect on Main CEA.
+
+> **Review (gpt-6): confirmed, high confidence.** The two age groups are absent from both tables. I counted 49 country and 37 state nutritional-deficiency records per available age group, all under-five or post-neonatal. I compared the 21 formulas per row. Only 135 and 136 among the surrounding GBD lookups use the country value column for states. Q135 feeds an absolute Adamawa death count in External validity Q146, so even an intentional national proxy would need scaling. I tested adding records in blank rows to avoid removing any existing mortality data.
 
 ### inputs-z161-overlooks-kogi-coverage
 
@@ -308,27 +331,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** No number changes today. Shown with recalc.py: setting Inputs!I84 to 0.4 and I85 to 2010 leaves External validity!I8 (0.502) and Main CEA!I153 (6.851640881) unchanged, whereas the same change in the row that is wired in, Inputs!I43 = 0.4, moves External validity!I8 to 0.4 and Main CEA!I153 to 5.898661331 (-13.9%). With the proposed links, an edit to either pair would act on the model.
 
 **Proposed fix.** `Inputs!I84:AO84` → `=I43`; `Inputs!I85:AO85` → `=I44`
-
-### inputs-q135-state-columns-search-national-table
-
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `medium` · cells `Inputs!Q135:AK136`
-
-**Claim.** In the 21 Nigerian state columns, the early and late neonatal nutritional-deficiency lookups search the country-level GBD table for the country name ("Nigeria") instead of the state-level table for the state; they return a dash today only because GBD has no such rows.
-
-**Evidence.**
-
-- `Inputs!Q135`: `=IFERROR(FILTER('GBD estimates'!$I$4:$I$1203,'GBD estimates'!$C$4:$C$1203=Q$2,'GBD estimates'!$F$4:$F$1203="Nutritional deficiencies",'GBD estimates'!$E$4:$E$1203="0-6 days"),"-")`
-- `Inputs!Q136`: `=IFERROR(FILTER('GBD estimates'!$I$4:$I$1203,'GBD estimates'!$C$4:$C$1203=Q$2,'GBD estimates'!$F$4:$F$1203="Nutritional deficiencies",'GBD estimates'!$E$4:$E$1203="7-27 days"),"-")`
-- `Inputs!Q137`: `=FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203="Nutritional deficiencies",'GBD estimates'!$Z$4:$Z$1203="28 to 364 days (post neonatal)")`
-- `Inputs!Q129`: `=FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203="Maternal and neonatal disorders",'GBD estimates'!$Z$4:$Z$1203="0 to 6 days (early neonatal)")`
-- `Inputs!Q2`: `value 'Nigeria'`
-- `Inputs!Q3`: `value 'Adamawa'`
-
-**Expected.** The state-table form used by every other lookup in columns Q:AK, wrapped in IFERROR as now: =IFERROR(FILTER('GBD estimates'!$AF$4:$AF$1203,'GBD estimates'!$AA$4:$AA$1203=Q$3,'GBD estimates'!$X$4:$X$1203="Nutritional deficiencies",'GBD estimates'!$Z$4:$Z$1203="0 to 6 days (early neonatal)"),"-") in row 135 and the "7 to 27 days (late neonatal)" equivalent in row 136.
-
-**Explanation.** Every GBD lookup in Inputs rows 112 to 137 comes in two forms. Country columns (I:P, AL:AO) search the country table (GBD estimates columns C, E, F, I) for the name in row 2. Nigerian state columns (Q:AK) search the state table (columns X, Z, AA, AF) for the state name in row 3, with that table's own age labels ("0 to 6 days (early neonatal)"). A script over rows 112 to 137 confirmed the split for every row except 135 and 136, where all 33 columns carry the country form. In Q:AK that form asks the country table for "Nigeria" (Q$2), so if it found a row it would put the national death count into each of the 21 state columns. It finds nothing: the country table has nutritional-deficiency rows only for '<5 years' and '28-364 days', the state table only for 'Under 5' and '28 to 364 days (post neonatal)', so the IFERROR returns a dash in every column and the corrected form would return the same dash. The formula looks filled across from the country columns without being switched to the state table. It would start returning national numbers in state columns if a GBD refresh pasted in neonatal nutritional-deficiency rows for Nigeria (the country table already carries such rows with zeros for measles). The values feed 'External validity' rows 146 and 147, which are subtracted from under-5 nutritional and neonatal deaths.
-
-**Impact basis.** No effect today: Inputs!I135:AO136 are all dashes and neither GBD table has a matching row. To show what the formula would do, recalc.py --set 'GBD estimates!E769=0-6 days' (relabels the Nigeria national post-neonatal nutritional-deficiency row, 1869 deaths, as early neonatal): Inputs!Q135, R135, S135 and AK135 each go from - to 1869 (the national count in every state), External validity!Q146 - -> 1869, Main CEA!Q153 7.813260623 -> 8.741242379 (+11.9%), Main CEA!AK153 2.06918781 -> 2.496551863 (+20.7%). The same test with '7-27 days' moves Inputs!Q136 to 1869 with the same effect on Main CEA.
 
 ### external-validity-e174-excludes-measles-and-diarrhea
 
