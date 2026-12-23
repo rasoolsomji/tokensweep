@@ -10,8 +10,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | moderate | `Forward-looking adjustment (202!C6, Forward-looking adjustme` | [The typed 'Estimated coverage' rates for FY25 are the fallback coverage rates of the previous version of this workbook's 'Supplements delivered' sheet; that sheet has since been updated with 2023-24 survey data, and for ](#forward-looking-c6-coverage-rates-not-updated) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Summary!AE13, Summary!AE17:AE19` | [Two notes on the FCT (Abuja) column say the Nigeria-national cost per supplement is used for Abuja in the CEA, but the column computes Abuja's own estimate (0.613 against the national 0.704) and that is the figure the vi](#summary-ae13-fct-not-national-estimate) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Cote dIvoire!B13` | [Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote ](#cote-divoire-b13-label-copied-from-row-9) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Supplements delivered!G116` | [G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of i](#supplements-delivered-g116-reads-row-114-coverage) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Cote dIvoire!B13` | [Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote ](#cote-divoire-b13-label-copied-from-row-9) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -72,6 +72,30 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The mismatch is real. I found useful version evidence in 17STqrH5qj. In v1 the FCT column was AF. It too computed a local projection in AF13, but the actual transfer cell AF17 explicitly overrode it with =$AG17 and the payer shares were national. In v2 AE17 takes AE13 and AE18:AE19 take FCT shares. The model copies both the local cost and the corresponding rounded shares. AE11 uses only the national growth rate. The AE7 wording survives unchanged from v1. I suspect a stale note, though the prior override means a missed override is also possible. If the notes are corrected, the primary cells to edit are AE7 and AE16.
 
+### cote-divoire-b13-label-copied-from-row-9
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Cote dIvoire!B13`
+
+**Claim.** Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote d'Ivoire.
+
+**Evidence.**
+
+- `Cote dIvoire!B13`: `value 'In-kind government contributions, as a percentage of total costs'`
+- `Cote dIvoire!C13`: `=SUM('Helen Keller spending'!E50:E60,'Helen Keller spending'!E69)`
+- `Cote dIvoire!C13`: `value 2514872`
+- `Cote dIvoire!B9`: `value 'in-kind government contributions, as a percentage of total costs'`
+- `Cote dIvoire!B18`: `value "Helen Keller's mid 2023 - mid 2024 actual expenses on other direct and indirect costs for Cote d'Ivoire"`
+
+**Expected.** The label the same row carries on the other country tabs: "Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Cote d'Ivoire".
+
+**Explanation.** The formula in C13 sums the personnel-to-activities rows and the indirect-cost row of Cote d'Ivoire's column in the Jan 2022-June 2023 finance table, exactly as row 13 does on the Mali, Cameroon, Niger, DRC and Guinea tabs, where the label reads "Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for <country>". Together with C12 it equals the country's total in that table (C12 + C13 = 4,108,859 against 'Helen Keller spending'!E70 = 4,108,860), so the number is right and feeds the total in C15 correctly. Only the label is wrong: it repeats the text of row 9, describing a percentage, on a row that holds a dollar amount of Helen Keller's own spending. A reader checking the tab line by line would take the figure for a government contribution.
+
+**Impact basis.** A wrong label over a correct formula; no number changes.
+
+**Proposed fix.** `Cote dIvoire!B13` → `Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Cote d'Ivoire`
+
+> **Review (gpt-6): confirmed, high confidence.** The actual in-kind fraction is C9 (20%, with a note explaining the update). C13 sits between program grants and regional allocations in a dollar subtotal. I traced the $2,514,872 to Personnel through Monitoring and Indirect Costs in column E of Helen Keller spending. The corresponding expenses are identified explicitly in B18 for the following period and in B13 on the Mali, Guinea and Niger tabs. There is no second percentage here.
+
 ### supplements-delivered-g116-reads-row-114-coverage
 
 **Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Supplements delivered!G116`
@@ -94,26 +118,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py --set 'Supplements delivered!G116==F116*E116' changes G116 1,008,241.56 -> 854,442 and leaves Cote dIvoire!C25 and Summary!E13 unchanged. No formula in the workbook reads column G of this tab (searched every tab), so nothing reaches the model.
 
 **Proposed fix.** `Supplements delivered!G116` → `=F116*E116`
-
-### cote-divoire-b13-label-copied-from-row-9
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Cote dIvoire!B13`
-
-**Claim.** Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote d'Ivoire.
-
-**Evidence.**
-
-- `Cote dIvoire!B13`: `value 'In-kind government contributions, as a percentage of total costs'`
-- `Cote dIvoire!C13`: `=SUM('Helen Keller spending'!E50:E60,'Helen Keller spending'!E69)`
-- `Cote dIvoire!C13`: `value 2514872`
-- `Cote dIvoire!B9`: `value 'in-kind government contributions, as a percentage of total costs'`
-- `Cote dIvoire!B18`: `value "Helen Keller's mid 2023 - mid 2024 actual expenses on other direct and indirect costs for Cote d'Ivoire"`
-
-**Expected.** The label the same row carries on the other country tabs: "Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Cote d'Ivoire".
-
-**Explanation.** The formula in C13 sums the personnel-to-activities rows and the indirect-cost row of Cote d'Ivoire's column in the Jan 2022-June 2023 finance table, exactly as row 13 does on the Mali, Cameroon, Niger, DRC and Guinea tabs, where the label reads "Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for <country>". Together with C12 it equals the country's total in that table (C12 + C13 = 4,108,859 against 'Helen Keller spending'!E70 = 4,108,860), so the number is right and feeds the total in C15 correctly. Only the label is wrong: it repeats the text of row 9, describing a percentage, on a row that holds a dollar amount of Helen Keller's own spending. A reader checking the tab line by line would take the figure for a government contribution.
-
-**Impact basis.** A wrong label over a correct formula; no number changes.
-
-**Proposed fix.** `Cote dIvoire!B13` → `Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Cote d'Ivoire`
 
