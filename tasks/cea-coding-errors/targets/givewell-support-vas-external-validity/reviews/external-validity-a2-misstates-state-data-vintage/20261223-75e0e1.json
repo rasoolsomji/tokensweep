@@ -1,0 +1,37 @@
+{
+  "finding": "external-validity-a2-misstates-state-data-vintage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. The heading A2 reads 'Changes in rates of vitamin A deficiency (GBD 2017)', the labels B3 and B4 both end 'GBD 2017 data', and the note on B3 and B4 says the authors are 'continuing to cite GBD 2017 data' because the 2019 release lowered the prevalence estimates sharply. That is true of the typed country values in C3:K4, whose notes carry gbd-api-2017 links. The 15 Nigerian state columns are different: L3:T3, V3:AA3, L4:T4 and V4:AA4 are INDEX/MATCH lookups into the pasted tab 'GBD 2019 state-level Nigeria da'. I checked that tab as a whole, not only the rows quoted: all 2,272 data rows have Year (column G) 2019 and Data Suite (column K) 'GBD 2019', so no lookup into it can return a 2017 figure. L3 and L4 reproduce H1809 and H1811 divided by 100,000. The values show the break the note describes: Anambra is 2.9% in L3 beside 23.5% for Nigeria as a whole in K3, a gap that comes from the release, not from the state. A reader who trusts the labels would compare the two as like for like. No note on any of the state cells in rows 3 and 4 says otherwise (the only notes on those rows are on C:K, AE and AF). So the labels misdescribe these 30 cells and the finding's facts are right. What limits its weight: nothing reads these cells. Row 5 for the states is typed, not computed from rows 3 and 4, and whence.py matches L5 and V5 to the separate state model (1o-9HAURCz, 'Final estimated state-level vitamin A deficiency rates', K44 and E44). The state lookups in rows 3 and 4 are display values only, so this is a label-mismatch with impact none, as filed. The category and the impact are right. The proposed wording (say that the state lookups are GBD 2019) is the cautious fix; I would not propose changing the values, since the workbook holds no 2017 state data to replace them with.",
+  "impact_check": "My own recalc.py run: setting all 30 state cells (L3:T3, L4:T4, V3:AA3, V4:AA4) to 0.5 leaves External validity!C5 at 0.3068666667, L5 at 0.1165035, L6 at 0.1977316701, V5 at 0.233671 and V6 at 0.3965902919, and changes no cell in C6:AF6 or C11:AF30. Only L3 (0.02898002468) and L4 (0.02627549636) themselves move. No output cell of this workbook and no model cell depends on them: impact none.",
+  "evidence": [
+    {
+      "cell": "External validity!A2",
+      "value": "Changes in rates of vitamin A deficiency (GBD 2017)"
+    },
+    {
+      "cell": "External validity!K3",
+      "value": 0.235
+    },
+    {
+      "cell": "External validity!L3",
+      "value": 0.02898002468
+    },
+    {
+      "cell": "GBD 2019 state-level Nigeria da!G1809",
+      "value": 2019
+    },
+    {
+      "cell": "GBD 2019 state-level Nigeria da!K1809",
+      "value": "GBD 2019"
+    },
+    {
+      "cell": "External validity!L5",
+      "value": 0.1165035
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

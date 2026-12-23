@@ -1,0 +1,36 @@
+{
+  "finding": "inputs-z161-overlooks-kogi-coverage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot and the cited workbook. The note on Inputs!E161 states the Nigerian rule: use the state's own figure from the counterfactual coverage workbook where available, and for states without direct information use an average of the states that have it. The six typed cells AF161:AK161 each carry a note naming one cell of row 16 of that workbook's VAS coverage tab (I16, L16, F16, H16, D16, E16), and each typed value is that cell rounded to a whole percent (0.42669 to 0.43, 0.402435 to 0.40, 0.530376 to 0.53, 0.383031 to 0.38, 0.4288185 to 0.43, 0.56628 to 0.57). The same row holds Kogi in column G (header G2), between the cited F16 and H16, built the same way as its neighbours E and F: a weighted average of the two 2018 surveys and the August 2023 Malaria Consortium survey (G4, G6, G12), times 0.9, times 1.1, giving 0.571428. Kogi is column Z of the model, and Z161 holds the fallback average instead. I matched all 21 state headers in Inputs row 3 against row 2 of the source: seven overlap, and Kogi is the only one of the seven not used. I looked for an innocent explanation and found none. No note on row 161, on Z161 or anywhere else in the model's notes sets Kogi aside (the only mention of Kogi in the notes is the shared funging note on row 218), and the source carries no caveat on its Kogi column. The pool is not limited to states with a Helen Keller track record either: the cost workbook the model cites says there is no past cost or supplement data for Kaduna, Niger, Plateau, Sokoto or Kebbi, and all five are in the pool, so nothing distinguishes Kogi from them. The layout suggests how it happened: the six states with typed values sit together at the end of the Nigerian block (AF:AK), while Kogi sits in the alphabetical block Q:AE that was filled with one formula. Two qualifications. First, the category fits loosely: the formula reads the cells it was written to read, and the slip is that the fallback was filled into a column that has its own figure, so it is closer to an entered rule not followed (other or transcription-error) than to a wrong reference. Second, the correction to Z161 itself is the firm part. Adding Kogi to the average used by the other 14 states follows from the wording of the note (an average of the states we have information about), but it is a smaller and slightly less certain step, since the authors could hold the pool to the six on purpose; the split of the impact below shows what each part does.",
+  "impact_check": "My own recalc.py run. Setting only Inputs!Z161=0.57: Main CEA!Z153 3.480370199 -> 2.735303504 (-21.4%), Main CEA!Z174 21659.11429 -> 27558.81964 (+27.2%), and no other column moves (Q153 stays 7.813260623). Adding the revised average in Q161:Y161 and AA161:AE161 (=AVERAGE($Z$161,$AF$161:$AK$161)): Inputs!Q161 0.4566666667 -> 0.4728571429, Main CEA!Z43 551153.0137 -> 436188.5814, Q153 7.813260623 -> 7.574205037 (-3.06%), Q174 9647.922881 -> 9952.428746 (+3.16%), AE153 11.03572213 -> 10.70143195 (-3.03%). These reproduce the finding's figures. Large is right for Kogi's column; the effect on the other 14 fallback states is moderate, about 3%.",
+  "evidence": [
+    {
+      "cell": "Inputs!Z161",
+      "formula": "=average($AF$161:$AK$161)"
+    },
+    {
+      "cell": "Inputs!AK161",
+      "value": 0.57
+    },
+    {
+      "source": "15oZFNaG2c",
+      "cell": "VAS coverage!G2",
+      "value": "Kogi"
+    },
+    {
+      "source": "15oZFNaG2c",
+      "cell": "VAS coverage!G16",
+      "value": 0.571428
+    },
+    {
+      "source": "15oZFNaG2c",
+      "cell": "VAS coverage!E16",
+      "value": 0.56628
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "finding": "main-a46-misidentifies-meningitis-denominator",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot; the Main tab is short and I read all of it. The Hib section's explainer has two sentences for its two results. A45 describes B62 correctly (Hib pneumonia deaths from View-Hub over all LRTI deaths from IHME; B62 is =(B50+B52)/B57). A46 is meant to describe B63, and does not: it says 'the % of HiB meningitis deaths due to SP' and names 'the pneumococcal meningitis death rate from IHME' as the denominator. B63 is =B51/B60. B51 is the View-Hub Hib meningitis rate (its note gives the variable hib_meningitis_total_drate) and B60 is =B58*(1-B59), the IHME Hib meningitis rate (B58, labelled 'HiB meningitis - deaths per 100,000') with deaths before one month removed. The pneumococcal IHME rate is B20, in the PCV section, and nothing in the Hib section reads it. So both the 'due to SP' and the 'pneumococcal' in A46 are wrong, and a share of Hib deaths due to S. pneumoniae is not a meaningful quantity in any case. A46 is word for word A11, the PCV section's sentence, with only the first 'pneumococcal' and one 'pneumococcal meningitis death rate' changed to HiB, which is how the leftover wording got there. I looked for a reading under which A46 is right and found none: the row label A63 ('HiB meningitis in IHME vs. View-Hub'), the labels of B51, B58 and B60, and the New Incentives model's label for the cell that copies B63 (Inputs!E168, 'Adjustment for alignment with Hib meningitis burden estimates from View-Hub', H168 = 0.11261) all describe a Hib to Hib comparison. The calculation is right and the text is wrong, so label-mismatch with impact none is the right filing, and the proposed replacement sentence describes B63 accurately. A small point on the finding's own wording: its explanation mentions 'the model's description in Inputs!E168' without quoting it; I checked it and it supports the claim.",
+  "impact_check": "recalc.py --watch: Main!B63 = 0.1126088691, Main!B60 = 24.0656, Main!F38 = 0.3951260017, Main!B22 = 1.000854527. A46 is a text cell that no formula reads, so correcting it changes none of these, and the model cell that copies B63 (New Incentives Inputs!H168 = 0.11261) is unaffected. Impact none.",
+  "evidence": [
+    {
+      "cell": "Main!A11",
+      "value": "To calculate the % of pneumococcal meningitis deaths due to SP, we divided pneumococcal meningitis death rate from View-Hub by the pneumococcal meningitis death rate from IHME"
+    },
+    {
+      "cell": "Main!A46",
+      "value": "To calculate the % of HiB meningitis deaths due to SP, we divided HiB meningitis death rate from View-Hub by the pneumococcal meningitis death rate from IHME"
+    },
+    {
+      "cell": "Main!B63",
+      "formula": "=B51/B60"
+    },
+    {
+      "cell": "Main!B60",
+      "formula": "=B58*(1-B59)"
+    },
+    {
+      "cell": "Main!A58",
+      "value": "HiB meningitis - deaths per 100,000"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
