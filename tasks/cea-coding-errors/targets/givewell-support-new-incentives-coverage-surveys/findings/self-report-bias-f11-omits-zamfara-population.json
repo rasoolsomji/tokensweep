@@ -1,0 +1,80 @@
+{
+  "id": "self-report-bias-f11-omits-zamfara-population",
+  "snapshot": "c62586f666b6",
+  "unit": "self-report-bias-r0002-r0048",
+  "category": "range-error",
+  "cells": [
+    "Self-report bias!F11"
+  ],
+  "claim": "F11 weights the shared cohort 6 survey by the Sokoto population alone, omitting the 537,886 people in the Zamfara part from the population-weighted reporting adjustment.",
+  "evidence": [
+    {
+      "cell": "Self-report bias!F5",
+      "value": "Cohort population"
+    },
+    {
+      "cell": "Self-report bias!F11",
+      "formula": "=FILTER('Coverage by cohort'!X$3:X949,'Coverage by cohort'!$A$3:$A949=$B11,'Coverage by cohort'!$B$3:$B949=$C11)"
+    },
+    {
+      "cell": "Self-report bias!C11",
+      "value": "Sokoto"
+    },
+    {
+      "cell": "Self-report bias!G11",
+      "formula": "=F11/SUM($F$6:$F$42)"
+    },
+    {
+      "cell": "Coverage by cohort!A8",
+      "value": 6
+    },
+    {
+      "cell": "Coverage by cohort!A9",
+      "value": 6
+    },
+    {
+      "cell": "Coverage by cohort!B9",
+      "value": "Zamfara"
+    },
+    {
+      "cell": "Coverage by cohort!Q8",
+      "value": 0.214021317
+    },
+    {
+      "cell": "Coverage by cohort!Q9",
+      "value": 0.214021317
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!C34",
+      "value": 1418158.69174766
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!A38",
+      "value": "Zamfara"
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!B38",
+      "value": 6
+    },
+    {
+      "source": "10FYogDtnL",
+      "cell": "Coverage by State!C38",
+      "value": 537886.429605482
+    }
+  ],
+  "expected": "Weight each survey once by its full population. For cohort 6 use 1,418,158.692 from Sokoto plus 537,886.430 from Zamfara. With verified state populations use SUMIF on cohort ID across original rows 3–39 for F11. D11 and E11 can retain the common survey results.",
+  "proposed_fix": [],
+  "explanation": "There are 36 survey identifiers and 37 state-cohort rows. Only cohort 6 spans two states. Both rows use survey 6B, so one observation is appropriate, but its weight should include the distinct populations. The source gives five Sokoto LGAs and one more in Gusau, whose eleven ward totals alone reproduce C38. F11 filters on Sokoto as well as cohort, and there is no other row for Zamfara before B41 reaches 36. The note preserving an erroneous historical number in X9 does not explain this omission. Even replacing X9 with the correct source count alone leaves F11 and D48 unchanged. To test the omission without duplicating the known erroneous X9, I used the verified Gusau count and left all other cohorts as published.",
+  "impact": {
+    "size": "small",
+    "basis": "Recalc with the source population for X9 and F11 summing by cohort ID raises F11 from 1418158.692 to 1956045.121 and G11 from 0.0231894789 to 0.03170603421. D48 rises from 0.0005901640 to 0.0009231865. Carrying 0.00092 into New Incentives Inputs!H55 at published precision takes I242 from 20.03960646 to 20.03243772 and AA264 from 369014.152 to 370759.773 (+0.473%, largest absolute relative change across both headline rows). Simply adding the historical X9 would double the Sokoto count and give 0.0014638324, overstating the effect."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
