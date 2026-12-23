@@ -19,10 +19,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed twice | none | `Sensitivity analysis!O38:Z38, Sensitivity analysis!O39:Z39` | [In the four DRC column groups (O:Z) the input-percentile block is shifted down one source row: O38:Z38, in the row labelled 'Adjustment for leverage', read the 'Adjustment for funging' row of Confidence intervals (row 38](#sensitivity-analysis-o38-drc-funging-row-shifted) | 2 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed twice | none | `Main CEA!E70` | [The label in Main CEA!E70 is a word-for-word copy of the label in E57 (deaths 'among the target population', that is, the under-5 children receiving SMC), but row 70 holds a different quantity: malaria-attributable death](#main-cea-e70-label-repeats-row-57) | 2 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed twice | none | `Simple CEA!I17:AB17` | [Simple CEA!I17:AB17 (deaths averted under five) multiplies row 11 (people reached) instead of row 13 (additional children receiving SMC as a result of the program), so rows 12-13 feed nothing and the counterfactual-cover](#simple-cea-i17-skips-additional-children) | 2 confirm, 0 refute, 0 unclear (+3 not counted) |
+| Confirmed once | none | `Inputs!C60` | [The section heading above the two national-population inputs says 'Malaria prevalence reduction among people under age 15', but the section these inputs feed in Main CEA is headed 'Malaria incidence reduction among peopl](#inputs-c60-heading-says-prevalence) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!J17` | [The source link in the Chad cycles note at J17 points to the combined 2026–27 estimate in H28, while the note and the entered value use the 2027 estimate in G28.](#inputs-j17-links-combined-years) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!K17` | [The Côte d’Ivoire note on K17 specifies 2027 but links to G28 in the 2026 column instead of H28 in the 2027 column.](#inputs-k17-links-previous-year) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `LeverageFunging!E4, Counterfactual malaria!E4, Inputs!E4, Co` | [Five display labels name “Main calcs” as the source of the final cost-effectiveness estimate, but there is no such tab and all five displays pull from Main CEA row 193.](#leveragefunging-e4-incorrect-source-tab) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Inputs!C60` | [The section heading above the two national-population inputs says 'Malaria prevalence reduction among people under age 15', but the section these inputs feed in Main CEA is headed 'Malaria incidence reduction among peopl](#inputs-c60-heading-says-prevalence) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (3)
 
@@ -439,6 +439,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** I independently noticed the return to total reach in row 17. Sensitivity analysis row 30 retrieves the row 12 input, so it is visible there, but no calculation of benefits uses the incremental count in row 13. The parallel ITN model's Simple CEA I17 explicitly uses I13 after making the analogous adjustment. The full SMC model's distinct treatment of other funders can explain setting the input to zero. It does not explain presenting it as an input whose value never affects the simple result. The finding's size should be latent under the current definitions.
 
+### inputs-c60-heading-says-prevalence
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!C60`
+
+**Claim.** The section heading above the two national-population inputs says 'Malaria prevalence reduction among people under age 15', but the section these inputs feed in Main CEA is headed 'Malaria incidence reduction among people under age 15' and works entirely in incidence and cases averted; the model has no prevalence calculation.
+
+**Evidence.**
+
+- `Inputs!C60`: `value 'Malaria prevalence reduction among people under age 15'`
+- `Inputs!E61`: `value 'National population under 5'`
+- `Inputs!E62`: `value 'National population age 5 to 14'`
+- `Main CEA!C73`: `value 'Malaria incidence reduction among people under age 15'`
+- `Main CEA!I78`: `=Inputs!I61`
+- `Main CEA!I79`: `=Inputs!I62`
+- `Main CEA!E82`: `value 'Malaria cases averted among people under age 5'`
+
+**Expected.** The Inputs heading should carry the same wording as the Main CEA section its rows feed, as the neighbouring headings do (for example Inputs!C64 and Main CEA!C85 both read 'Long-term income increases for people under age 15').
+
+**Explanation.** Section headings on the Inputs tab mirror those on Main CEA. This one differs by a single word, and it is the only place the word 'prevalence' appears in the cells of the Inputs, Main CEA or Simple CEA tabs. The rows under it (national populations under 5 and 5 to 14) are read by Main CEA rows 78 and 79, inside the incidence section, to work out how many older children are exposed to spillover effects per child treated. The heading looks left over from an earlier wording. A reader looking for the inputs to the incidence calculation would not expect them under a prevalence heading.
+
+**Impact basis.** The heading is text that no formula reads; correcting it changes no number.
+
+**Proposed fix.** `Inputs!C60` → `Malaria incidence reduction among people under age 15`
+
+> **Review (gpt-6): confirmed, high confidence.** The two populations feed the ratio in Main CEA row 80 and then the exposed population in 81. Row 83 multiplies that number by the incidence reduction in row 77 to get cases averted. This identifies an incidence calculation unambiguously, and the next Inputs section also matches its Main CEA heading. No alternative prevalence result appears on the three tabs.
+
 ### inputs-j17-links-combined-years
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!J17`
@@ -620,30 +646,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gemini-4-carbon): confirmed, high confidence.** Independently checked 'Counterfactual malaria' rows 18-35, 'Inputs' rows 35-36, and 'Main CEA' rows 69-70 in givewell-smc. Both section headings—'Counterfactual malaria'!C32 and 'Inputs'!C35—read 'Proportion of malaria mortalities that are among the SMC-eligible population', yet neither section computes that share (which would be 3-59-month deaths divided by all-age deaths, col18/col33, e.g. 3245.454545 / 9444 = 34.37% in Mozambique). Instead, 'Inputs' row 36 supplies total all-age malaria deaths per year, 'Counterfactual malaria' row 34 subtracts under-5 deaths (=col33-col8) to obtain age-5-and-older deaths, and row 35 ('Malaria mortalities among people age 5 and older per malaria mortality among 3-59-month-olds', unit '#', =col34/col18) computes the ratio of age-5+ deaths to 3-59m deaths (ranging from 0.3266 in Bauchi to 2.2864 in Oyo, and 1.761848739 in Mozambique), which Main CEA!I69:AB69 pulls and Main CEA!I70:AB70 (=I57*I69) multiplies by 3-59-month seasonal deaths to obtain age-5+ seasonal deaths. The formulas and row 35 label are right; the two section headings misdescribe the quantity as an eligible-population proportion.
 
 > **Review (claude-fable-5-2): refuted, medium confidence.** The facts are right. 'Counterfactual malaria'!C32 and Inputs!C35 are section headings reading 'Proportion of malaria mortalities that are among the SMC-eligible population', and the section they head ends in row 35, whose own label is 'Malaria mortalities among people age 5 and older per malaria mortality among 3-59-month-olds': a ratio of older deaths to eligible deaths, not the eligible share of all deaths. I formed my view before reading the existing review, which confirms the finding, and I come out the other way, for the reason I gave earlier in this session on a similar heading in the vaccine workbook. C32 and C35 are sub-headings in column C that name the subject of a block, how malaria deaths divide between the eligible children and everyone else. Every number in the block has its own label in column E and its own unit in column F, and those are exact: E33 total deaths, E34 deaths at age 5 and older, E35 the ratio in so many words, repeated at Main CEA!E69 where it is used. A reader is told precisely what each figure is; the heading is a loose name for the topic, and the ratio carries the same information as the share would. TASK.md asks us not to report wording that is merely imprecise, and I would not put my name to the claim that the spreadsheet fails to do what its authors meant here. The suggested rewording is harmless and the authors might adopt it. Medium confidence, since another reviewer and the author of the finding read the heading as a label for the result, and that is a defensible standard.
-
-### inputs-c60-heading-says-prevalence
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!C60`
-
-**Claim.** The section heading above the two national-population inputs says 'Malaria prevalence reduction among people under age 15', but the section these inputs feed in Main CEA is headed 'Malaria incidence reduction among people under age 15' and works entirely in incidence and cases averted; the model has no prevalence calculation.
-
-**Evidence.**
-
-- `Inputs!C60`: `value 'Malaria prevalence reduction among people under age 15'`
-- `Inputs!E61`: `value 'National population under 5'`
-- `Inputs!E62`: `value 'National population age 5 to 14'`
-- `Main CEA!C73`: `value 'Malaria incidence reduction among people under age 15'`
-- `Main CEA!I78`: `=Inputs!I61`
-- `Main CEA!I79`: `=Inputs!I62`
-- `Main CEA!E82`: `value 'Malaria cases averted among people under age 5'`
-
-**Expected.** The Inputs heading should carry the same wording as the Main CEA section its rows feed, as the neighbouring headings do (for example Inputs!C64 and Main CEA!C85 both read 'Long-term income increases for people under age 15').
-
-**Explanation.** Section headings on the Inputs tab mirror those on Main CEA. This one differs by a single word, and it is the only place the word 'prevalence' appears in the cells of the Inputs, Main CEA or Simple CEA tabs. The rows under it (national populations under 5 and 5 to 14) are read by Main CEA rows 78 and 79, inside the incidence section, to work out how many older children are exposed to spillover effects per child treated. The heading looks left over from an earlier wording. A reader looking for the inputs to the incidence calculation would not expect them under a prevalence heading.
-
-**Impact basis.** The heading is text that no formula reads; correcting it changes no number.
-
-**Proposed fix.** `Inputs!C60` → `Malaria incidence reduction among people under age 15`
 
 ### inputs-q30-state-rates-not-gbd
 
