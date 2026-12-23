@@ -1,0 +1,59 @@
+{
+  "id": "inputs-av43-text-year-ignored",
+  "snapshot": "b7f657880c4d",
+  "unit": "vaccine-coverage-r0001-r0056",
+  "category": "logic-slip",
+  "cells": [
+    "Inputs!AV43",
+    "Vaccine coverage!AV13",
+    "Vaccine coverage!AV15"
+  ],
+  "claim": "Yobe's start year in Inputs AV43 is text, so the AVERAGE in Vaccine coverage AV15 ignores the start and takes only the end year if the survey window expands.",
+  "evidence": [
+    {
+      "cell": "Inputs!AV43",
+      "value": "2024"
+    },
+    {
+      "cell": "Inputs!AV44",
+      "value": 2024
+    },
+    {
+      "cell": "Inputs!AL43",
+      "value": 2024
+    },
+    {
+      "cell": "Vaccine coverage!AV13",
+      "formula": "=Inputs!AV43"
+    },
+    {
+      "cell": "Vaccine coverage!AV14",
+      "formula": "=Inputs!AV44"
+    },
+    {
+      "cell": "Vaccine coverage!AV15",
+      "formula": "=AVERAGE(AV13:AV14)*AV12+2021*(1-AV12)"
+    },
+    {
+      "cell": "Vaccine coverage!AV12",
+      "value": 0.8823529412
+    }
+  ],
+  "expected": "Keep the chosen start year 2024 and store it as a number so both survey years enter the midpoint.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!AV43",
+      "value": 2024
+    }
+  ],
+  "explanation": "The note on AL43, shared with AV43, explains the choice of 2024. AL43 and the other states use numeric years, while AV43 alone passes a text string into row 13. The range average excludes text. Other surveys spanning two years, such as Jigawa, use both endpoints. If another round extends Yobe's survey data through 2025, its midpoint should be 2024.5 before weighting with MICS 2021. The current formula would use 2025 at weight 0.8823529412. That changes the amount of coverage growth applied to Yobe through Aggregation across vaccines AV38.",
+  "impact": {
+    "size": "latent",
+    "basis": "Today numeric AV43 leaves AV15 at 2023.647059, Main CEA AV242 at 11.47196265 and AV264 at 4825.639982. With only Inputs AV44 changed to 2025, recalc.py gives AV15 2024.529412, AV242 12.14496331 and AV264 4538.607839. With the same end year and numeric start year, AV15 is 2024.088235, AV242 is 11.80177439 and AV264 is 4680.571204."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
