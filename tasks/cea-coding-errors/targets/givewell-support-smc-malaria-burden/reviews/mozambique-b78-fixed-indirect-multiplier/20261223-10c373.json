@@ -1,0 +1,21 @@
+{
+  "finding": "mozambique-b78-fixed-indirect-multiplier",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently spotted the 1.75 literal when tracing Chad's B78 back to B74. All nine tabs compute the combined fraction with a variable 1+B75, so recovering the direct fraction from B76 using a fixed divisor only works at 0.75. The capped parameter must satisfy B74*(1+parameter)=B77, which needs no such divisor.",
+  "impact_check": "All nine existing B76 values are below the cap. To test a binding case I increased DRC B75 to 1.1. Recalc put B76 at 0.8758628222. B78 fell to 0.5984238223 with the fixed divisor, implying 66.67% instead of the 80% limit. Using B77/B74-1 yielded 0.9181085868, exactly reaching the limit. The DRC H52 transfer stayed 379.4009649, and B78 has no listed direct transfer.",
+  "evidence": [
+    {
+      "cell": "Chad (currently funded areas)!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)"
+    },
+    {
+      "cell": "DRC!B74",
+      "value": 0.4170775344
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
