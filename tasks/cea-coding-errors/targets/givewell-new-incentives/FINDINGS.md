@@ -15,6 +15,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Simple CEA!I122:AV153` | [The pasted sensitivity-scenario results ('Cost-effectiveness estimates from 25th/75th percentile values', rows 122-153) no longer correspond to the model: all 320 values, for all 16 states, are 0.745% lower than the Simp](#simple-cea-i122-scenario-results-stale) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Vaccine coverage!H130:H131` | [The across-state averages of MICS 2017 and MICS 2021 coverage leave out the duplicate Kaduna cohort column (L) but include the two duplicate Niger cohort columns (AM, AN), so Niger is counted three times in the average t](#vaccine-coverage-h130-niger-counted-three-times) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Disease burden!I189:AV189` | [The under-5 Hib coverage row is typed numbers in all 40 location columns, while the four coverage rows around it are links to the Vaccine coverage tab; the typed numbers equal 'Vaccine coverage' row 165 today but will no](#disease-burden-i189-hib-coverage-typed) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Inputs!AV43, Vaccine coverage!AV13, Vaccine coverage!AV15` | [Yobe's start year in Inputs AV43 is text, so the AVERAGE in Vaccine coverage AV15 ignores the start and takes only the end year if the survey window expands.](#inputs-av43-text-year-ignored) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Simple CEA!I15:AV15` | [The simplified effect on deaths copies incidence efficacy from Main CEA row 43 without the mortality-to-incidence factor in Main CEA H47, so a revision to Inputs H242 breaks the restatement.](#simple-cea-i15-omits-mortality-ratio) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Treatment effect!H76` | [The second-measles-dose ratio in H76 is a typed 0.85 on a row marked 'input', not a link to its Inputs cell (Inputs!H231, same label, also 0.85); no formula in the workbook reads Inputs!H231, so changing that input chang](#treatment-effect-h76-measles-ratio-typed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Vaccine efficacy!K33, Vaccine efficacy!L33` | [In row 33 ('Proportion of the adjustment for geography-specific measles vaccine efficacy that applies to other vaccines') the Jigawa and 'Kaduna - cohort 17' cells read Inputs row 32, the weight on the Uzicanin and Zimme](#vaccine-efficacy-k33-reads-row-above) | 1 confirm, 0 refute, 0 unclear |
@@ -27,8 +28,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `LeverageFunging!D75` | [D75 repeats the government spending heading from D70 over a block that calculates the impact of shifting Gavi spending.](#leveragefunging-d75-mislabels-gavi-spending) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!L103:L107` | [In the 'Kaduna - cohort 17' column the five cash-transfer rows of the Main CEA read the Inputs row below the one their label names, and the last of them reads the exchange-rate row; every other location column reads the ](#main-cea-l103-transfer-rows-shifted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment effect!L38:L39` | [In the 'Kaduna - cohort 17' column the two measles rows of the Treatment effect tab read the rotavirus rows of the Disease burden tab (L395 and L396) where every other location reads the measles rows (398 and 399).](#treatment-effect-l38-measles-reads-rotavirus) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Inputs!AV43, Vaccine coverage!AV13, Vaccine coverage!AV15` | [Yobe's start year in Inputs AV43 is text, so the AVERAGE in Vaccine coverage AV15 ignores the start and takes only the end year if the survey window expands.](#inputs-av43-text-year-ignored) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Vaccine efficacy!C59, Vaccine efficacy!E60` | [The report summary calls row 60 efficacy “with universal coverage” even though it averages the trial rates before the conversion from 95% to universal coverage.](#vaccine-efficacy-c59-misstates-trial-coverage) | 0 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Vaccine efficacy!C59, Vaccine efficacy!E60` | [The report summary calls row 60 efficacy “with universal coverage” even though it averages the trial rates before the conversion from 95% to universal coverage.](#vaccine-efficacy-c59-misstates-trial-coverage) | 1 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -222,6 +222,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Disease burden!I189:AV189` → `='Vaccine coverage'!I165`
 
 > **Review (gpt-6): confirmed, high confidence.** I independently noticed the only pasted row in 187–192 and compared all 40 entries against Vaccine coverage 165. They match to export precision, yet the disease model uses the copies in 205 while Aggregation uses the live values in 68. DTP and Hib are part of the same Penta series, and both source rows use the same weighted three doses. Unlike H153 there is no documented historical freeze or averaging over duplicated states to justify this.
+
+### inputs-av43-text-year-ignored
+
+**Confirmed once** · category `logic-slip` · impact `latent` · author confidence `high` · cells `Inputs!AV43, Vaccine coverage!AV13, Vaccine coverage!AV15`
+
+**Claim.** Yobe's start year in Inputs AV43 is text, so the AVERAGE in Vaccine coverage AV15 ignores the start and takes only the end year if the survey window expands.
+
+**Evidence.**
+
+- `Inputs!AV43`: `value '2024'`
+- `Inputs!AV44`: `value 2024`
+- `Inputs!AL43`: `value 2024`
+- `Vaccine coverage!AV13`: `=Inputs!AV43`
+- `Vaccine coverage!AV14`: `=Inputs!AV44`
+- `Vaccine coverage!AV15`: `=AVERAGE(AV13:AV14)*AV12+2021*(1-AV12)`
+- `Vaccine coverage!AV12`: `value 0.8823529412`
+
+**Expected.** Keep the chosen start year 2024 and store it as a number so both survey years enter the midpoint.
+
+**Explanation.** The note on AL43, shared with AV43, explains the choice of 2024. AL43 and the other states use numeric years, while AV43 alone passes a text string into row 13. The range average excludes text. Other surveys spanning two years, such as Jigawa, use both endpoints. If another round extends Yobe's survey data through 2025, its midpoint should be 2024.5 before weighting with MICS 2021. The current formula would use 2025 at weight 0.8823529412. That changes the amount of coverage growth applied to Yobe through Aggregation across vaccines AV38.
+
+**Impact basis.** Today numeric AV43 leaves AV15 at 2023.647059, Main CEA AV242 at 11.47196265 and AV264 at 4825.639982. With only Inputs AV44 changed to 2025, recalc.py gives AV15 2024.529412, AV242 12.14496331 and AV264 4538.607839. With the same end year and numeric start year, AV15 is 2024.088235, AV242 is 11.80177439 and AV264 is 4680.571204.
+
+**Proposed fix.** `Inputs!AV43` → `2024`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. Inputs rows 43 and 44 hold the starting and ending year of New Incentives' coverage surveys for each state. I checked the stored type of every location cell in both rows: all are numbers except Inputs!AV43 (Yobe), which is stored as text '2024' with the text number format (@). Vaccine coverage!AV13 is =Inputs!AV43 and so carries the text; AV14 is =Inputs!AV44, a number. AV15, 'Effective year of baseline measurement', is =AVERAGE(AV13:AV14)*AV12+2021*(1-AV12), and AVERAGE over a range leaves text cells out, so for Yobe it is the ending year alone and not the midpoint of the two. Today both years are 2024, so the result is the same either way (2023.647059). The note on AV43 explains why 2024 was chosen as the starting year, not why it would be text, and the three Niger columns that share that note (AL43, AM43, AN43) hold the number 2024. So this is a typed value in the wrong form: the number was entered as text in one cell of a numeric row. The finding is right, and its proposed correction (store 2024 as a number) changes nothing today. Latent is the right impact: the ending year is an input that moves whenever another survey round is added, and the states with surveys spanning two years (for example J43 = 2022, J44 = 2023) show that the midpoint is what the row is for. On the category, logic-slip is a loose fit (the formula is the same as its neighbours' and the fault is in the input's type); other or transcription-error would describe it as well. Nothing turns on that.
 
 ### simple-cea-i15-omits-mortality-ratio
 
@@ -531,33 +557,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently while reconciling Disease burden 388:399 to the two receiving tabs by dose across 40 locations. The only two mismatches in Treatment effect were in L. While 395:396 allocate rotavirus weight 371, the measles pair uses 372 with H384 and H385. All other locations and the separate Aggregation tab pick the intended measles weights. The RCT mean in H49 uses K, N and Q only. Trace gives no readers for either affected L cell.
 
-### inputs-av43-text-year-ignored
-
-**Unreviewed** · category `logic-slip` · impact `latent` · author confidence `high` · cells `Inputs!AV43, Vaccine coverage!AV13, Vaccine coverage!AV15`
-
-**Claim.** Yobe's start year in Inputs AV43 is text, so the AVERAGE in Vaccine coverage AV15 ignores the start and takes only the end year if the survey window expands.
-
-**Evidence.**
-
-- `Inputs!AV43`: `value '2024'`
-- `Inputs!AV44`: `value 2024`
-- `Inputs!AL43`: `value 2024`
-- `Vaccine coverage!AV13`: `=Inputs!AV43`
-- `Vaccine coverage!AV14`: `=Inputs!AV44`
-- `Vaccine coverage!AV15`: `=AVERAGE(AV13:AV14)*AV12+2021*(1-AV12)`
-- `Vaccine coverage!AV12`: `value 0.8823529412`
-
-**Expected.** Keep the chosen start year 2024 and store it as a number so both survey years enter the midpoint.
-
-**Explanation.** The note on AL43, shared with AV43, explains the choice of 2024. AL43 and the other states use numeric years, while AV43 alone passes a text string into row 13. The range average excludes text. Other surveys spanning two years, such as Jigawa, use both endpoints. If another round extends Yobe's survey data through 2025, its midpoint should be 2024.5 before weighting with MICS 2021. The current formula would use 2025 at weight 0.8823529412. That changes the amount of coverage growth applied to Yobe through Aggregation across vaccines AV38.
-
-**Impact basis.** Today numeric AV43 leaves AV15 at 2023.647059, Main CEA AV242 at 11.47196265 and AV264 at 4825.639982. With only Inputs AV44 changed to 2025, recalc.py gives AV15 2024.529412, AV242 12.14496331 and AV264 4538.607839. With the same end year and numeric start year, AV15 is 2024.088235, AV242 is 11.80177439 and AV264 is 4680.571204.
-
-**Proposed fix.** `Inputs!AV43` → `2024`
-
 ### vaccine-efficacy-c59-misstates-trial-coverage
 
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Vaccine efficacy!C59, Vaccine efficacy!E60`
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Vaccine efficacy!C59, Vaccine efficacy!E60`
 
 **Claim.** The report summary calls row 60 efficacy “with universal coverage” even though it averages the trial rates before the conversion from 95% to universal coverage.
 
@@ -575,4 +577,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The note on Inputs E36 explains that the study rates include participants who did not receive a vaccine and specifically defines division by 95% to recover efficacy among those actually vaccinated. The calculation in rows 50:55 performs that step. Row 60 deliberately skips geography but also omits the separate coverage conversion. Its weights are the six death shares, with no trial adjustment. The report-only note A57 explains the separate purpose of this summary but does not redefine universal coverage. Both parallel versions 11WUg59i_k and 1mNmvYDlq2 also show the raw aggregate in row 59, so I would clarify the two labels while retaining the published quantity.
 
 **Impact basis.** Correcting the wording changes no number. To check the distinction, dividing the row 60 SUMPRODUCT by $H$47 in recalc.py would change Bauchi I60 from 0.5798625456 to 0.6103816269. No reader for I60. Main CEA I242 and I264 stay 20.03960646 and 2684.193824.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Re-derived from the snapshot and two earlier versions of the model. The Vaccine efficacy tab gives 'with universal coverage' a definite meaning: under the heading C49, rows 50 to 55 take each vaccine's efficacy in programme areas (rows 37 to 42) and divide by H47, the 95% vaccination coverage assumed in the trials, and the note on Inputs!E36 explains that this division is how intention-to-treat rates are turned into the effect of actually being vaccinated. The report block further down has the heading C59, 'Vaccine efficacy with universal coverage before adjusting for lower efficacy in program areas', and one row, I60 = SUMPRODUCT($H8:$H13,'Aggregation across vaccines'!I55:I60). H8:H13 are the efficacy rates as they come from the meta-analyses (0.66, 0.94, 0.82, 0.475, 0.46, 0.9), before the geography adjustment and before the division by 95%. So row 60 is the weighted raw trial efficacy: 'before adjusting for lower efficacy in program areas' is true of it and 'with universal coverage' is not. The label and the number disagree, as the finding says. Which side is out of step cannot be settled from the workbook, and the finding is right to leave both corrections open: either the two labels should drop 'with universal coverage', or the row should divide by H47. Why medium: the same formula under the same label appears in the April 2024 model (11WUg59i_k, row 59) and in the September 2024 model (1QMxEUilbd, row 59; that snapshot is kept under the sources of the post-program target, not this one), so the wording has stood through three versions and the authors may simply be using the phrase loosely here; repetition across versions points to habit as much as to a slip. I still confirm, because the phrase is defined a few rows above by a calculation that this row does not perform, and the gap is not trivial for the number the row exists to report (0.58 against 0.61 for Bauchi). The note on A57 says these rows play no part in the cost-effectiveness estimate, and trace.py shows no reader of I60, so impact none on the model is right under either correction. Label-mismatch is the cautious category.
 

@@ -12,8 +12,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | unknown | `Summary!AE13, Summary!AE17:AE19` | [Two notes on the FCT (Abuja) column say the Nigeria-national cost per supplement is used for Abuja in the CEA, but the column computes Abuja's own estimate (0.613 against the national 0.704) and that is the figure the vi](#summary-ae13-fct-not-national-estimate) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Supplements delivered!G116` | [G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of i](#supplements-delivered-g116-reads-row-114-coverage) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Supplements delivered!H296` | [The median for all surveyed locations starts at H5, excluding the first three Burkina Faso regions in H2:H4 if coverage estimates are entered for them.](#supplements-delivered-h296-skips-first-three-regions) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Burkina Faso!B4, Cameroon!B4, Cote dIvoire!B4, DRC!B4, Guine` | [B4 on the 17 location tabs dates the capsule price to 2022–23, although C4 uses the average price index from January 2022 through June 2024.](#burkina-faso-b4-capsule-price-period) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Cote dIvoire!B13` | [Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote ](#cote-divoire-b13-label-copied-from-row-9) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Burkina Faso!B4, Cameroon!B4, Cote dIvoire!B4, DRC!B4, Guine` | [B4 on the 17 location tabs dates the capsule price to 2022–23, although C4 uses the average price index from January 2022 through June 2024.](#burkina-faso-b4-capsule-price-period) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -124,6 +124,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. The data rows of Supplements delivered run from row 2 to row 291, and three summary cells sit under them. H293 ('Average in all locations in which we have surveys') and H294 (the count of rows with no coverage survey) both take H2:H291. H296 ('Median in all locations in which we have surveys') takes H5:H291 in both places the range appears. Rows 2 to 4 are ordinary data rows: Centre-Est, Centre-Ouest and Centre-Sud, the first three of the thirteen regions of Burkina Faso's 2022 first round (rows 2 to 14); row 5, Haut-Bassins, is the fourth region of the same round and marks no boundary. Elsewhere on the tab the Burkina Faso median in column I is taken from row 2 (MEDIAN(H$2:H$66)). So H5 is a wrong first cell, and I can find no reading of the label under which three regions of one round are meant to be left out; there is no note on G296 or H296. It changes nothing today because H2:H14 all hold the text 'No coverage survey', which MEDIAN ignores: I computed the median of the 65 numeric entries of H2:H291 directly from the snapshot and it is 0.85 over either range. The finding is right and latent is the right label, with two remarks on its weight. First, it only bites if survey results are entered for rows 2 to 4, a 2022 round, which is possible but not likely. Second, H296 is read by nothing (trace.py shows no readers), and the medians that do feed the cost estimates are the per-country ones in column I, which are not affected. So this is a correct, small observation about a display statistic. A side note on the formula: the IF(NOT(ISTEXT(range)), ...) wrapper in H293 and H296 does not filter anything (the stored results show the functions already skip the text cells), so the proposed plain MEDIAN(H2:H291) is equivalent to the wrapper with the corrected range.
 
+### burkina-faso-b4-capsule-price-period
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Burkina Faso!B4, Cameroon!B4, Cote dIvoire!B4, DRC!B4, Guinea!B4, Madagascar!B4, Mali!B4, Niger!B4, Nigeria (national)!B4, Adamawa!B4, Akwa Ibom!B4, Benue!B4, Ebonyi!B4, Ekiti!B4, Nasarawa!B4, Taraba!B4, FCT (Abuja)!B4`
+
+**Claim.** B4 on the 17 location tabs dates the capsule price to 2022–23, although C4 uses the average price index from January 2022 through June 2024.
+
+**Evidence.**
+
+- `Burkina Faso!B4`: `value 'Cost to procure and ship a vitamin A capsule (2022-23 USD)'`
+- `Burkina Faso!C4`: `=C3*'Inflation adjustment'!G6`
+- `Inflation adjustment!G6`: `=G5/G4`
+- `Inflation adjustment!F5`: `value 'Mean Jan 2022 - June 2024'`
+- `Inflation adjustment!G5`: `=average(B220:B249)`
+- `Inflation adjustment!A249`: `value 45444`
+- `FCT (Abuja)!C4`: `=C3*'Inflation adjustment'!G6`
+
+**Expected.** Give the full period of the CPI average in the label on each location tab. Keep the factor and the capsule costs as calculated.
+
+**Explanation.** All 17 tabs multiply the 2004 price by the same CPI ratio. I checked the dates as well as the labels. Row 243 is December 2023, and the numerator includes six more observations through row 249. Using just the two years in the caption would give $0.06323928 instead of $0.06380736 per capsule before wastage. The longer interval matches the spending and delivery period in this revision and is explicitly named on the inflation sheet. The shared caption appears to have retained the earlier end date.
+
+**Impact basis.** Only the text changes. Recalc with the revised Burkina Faso label left Summary C13 at 1.541092847 and all five C18:C22 shares unchanged. No changed amount flows to the VAS model.
+
+**Proposed fix.** `Burkina Faso!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Cameroon!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Cote dIvoire!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `DRC!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Guinea!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Madagascar!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Mali!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Niger!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Nigeria (national)!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Adamawa!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Akwa Ibom!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Benue!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Ebonyi!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Ekiti!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Nasarawa!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Taraba!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `FCT (Abuja)!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot and from the earlier version of this workbook. On each location tab C4 is =C3*'Inflation adjustment'!G6, the 2004 capsule price of $0.04 times an inflation factor, and B4 calls the result '(2022-23 USD)'. On the Inflation adjustment tab G6 is =G5/G4 and G5 is =average(B220:B249), labelled in F5 'Mean Jan 2022 - June 2024'. I converted the dates in column A: row 220 is 1 January 2022, row 243 is 1 December 2023 and row 249 is 1 June 2024, so the average runs over 30 months, six of them in 2024, and the label on that tab is correct. The price in C4 (0.0638073563) is therefore in average January 2022 to June 2024 dollars, and '2022-23' in B4 is out of date. I checked two of the other 16 tabs (Cameroon and FCT (Abuja)) and they carry the same label and formula; I did not open the remaining 14, which the finding lists. The earlier version of the workbook (2024 v1, source 17STqrH5qj) shows how this came about: there G5 was =average(B220:B237), labelled 'Mean Jan 2022 - June 2023', under the same B4 text, which was then a fair description. In this version the range and its label on the inflation tab were extended by a year, in step with the spending rows now running to mid-2024 (B22, 'total spending, 2022- mid 2024'), and the caption on the location tabs was not. That is a stale label, not a deliberate shorthand, and I would not treat it as a merely imprecise unit tag for that reason, though it is close to that line and small: the two periods differ by 0.9% in the price. The value is right and should stay; label-mismatch with impact none is the right filing.
+
 ### cote-divoire-b13-label-copied-from-row-9
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Cote dIvoire!B13`
@@ -147,28 +173,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Cote dIvoire!B13` → `Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Cote d'Ivoire`
 
 > **Review (gpt-6): confirmed, high confidence.** The actual in-kind fraction is C9 (20%, with a note explaining the update). C13 sits between program grants and regional allocations in a dollar subtotal. I traced the $2,514,872 to Personnel through Monitoring and Indirect Costs in column E of Helen Keller spending. The corresponding expenses are identified explicitly in B18 for the following period and in B13 on the Mali, Guinea and Niger tabs. There is no second percentage here.
-
-### burkina-faso-b4-capsule-price-period
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Burkina Faso!B4, Cameroon!B4, Cote dIvoire!B4, DRC!B4, Guinea!B4, Madagascar!B4, Mali!B4, Niger!B4, Nigeria (national)!B4, Adamawa!B4, Akwa Ibom!B4, Benue!B4, Ebonyi!B4, Ekiti!B4, Nasarawa!B4, Taraba!B4, FCT (Abuja)!B4`
-
-**Claim.** B4 on the 17 location tabs dates the capsule price to 2022–23, although C4 uses the average price index from January 2022 through June 2024.
-
-**Evidence.**
-
-- `Burkina Faso!B4`: `value 'Cost to procure and ship a vitamin A capsule (2022-23 USD)'`
-- `Burkina Faso!C4`: `=C3*'Inflation adjustment'!G6`
-- `Inflation adjustment!G6`: `=G5/G4`
-- `Inflation adjustment!F5`: `value 'Mean Jan 2022 - June 2024'`
-- `Inflation adjustment!G5`: `=average(B220:B249)`
-- `Inflation adjustment!A249`: `value 45444`
-- `FCT (Abuja)!C4`: `=C3*'Inflation adjustment'!G6`
-
-**Expected.** Give the full period of the CPI average in the label on each location tab. Keep the factor and the capsule costs as calculated.
-
-**Explanation.** All 17 tabs multiply the 2004 price by the same CPI ratio. I checked the dates as well as the labels. Row 243 is December 2023, and the numerator includes six more observations through row 249. Using just the two years in the caption would give $0.06323928 instead of $0.06380736 per capsule before wastage. The longer interval matches the spending and delivery period in this revision and is explicitly named on the inflation sheet. The shared caption appears to have retained the earlier end date.
-
-**Impact basis.** Only the text changes. Recalc with the revised Burkina Faso label left Summary C13 at 1.541092847 and all five C18:C22 shares unchanged. No changed amount flows to the VAS model.
-
-**Proposed fix.** `Burkina Faso!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Cameroon!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Cote dIvoire!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `DRC!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Guinea!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Madagascar!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Mali!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Niger!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Nigeria (national)!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Adamawa!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Akwa Ibom!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Benue!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Ebonyi!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Ekiti!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Nasarawa!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `Taraba!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`; `FCT (Abuja)!B4` → `Cost to procure and ship a vitamin A capsule (Jan 2022 to June 2024 USD)`
 
