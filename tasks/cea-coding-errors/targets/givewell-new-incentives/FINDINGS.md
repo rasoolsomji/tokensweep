@@ -17,17 +17,17 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Treatment effect!H76` | [The second-measles-dose ratio in H76 is a typed 0.85 on a row marked 'input', not a link to its Inputs cell (Inputs!H231, same label, also 0.85); no formula in the workbook reads Inputs!H231, so changing that input chang](#treatment-effect-h76-measles-ratio-typed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Vaccine efficacy!K33, Vaccine efficacy!L33` | [In row 33 ('Proportion of the adjustment for geography-specific measles vaccine efficacy that applies to other vaccines') the Jigawa and 'Kaduna - cohort 17' cells read Inputs row 32, the weight on the Uzicanin and Zimme](#vaccine-efficacy-k33-reads-row-above) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Vaccine efficacy!L63` | [L63, the aggregated geography adjustment for 'Kaduna - cohort 17', takes its six vaccine weights from column AG of 'Aggregation across vaccines' (the Kaduna state column) instead of its own column L; every other column o](#vaccine-efficacy-l63-reads-kaduna-column) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Disease burden!C310, Disease burden!C338` | [Both section headings describe deaths before reaching age 74, but the probabilities below them include deaths at age 74 and end at the 75th birthday.](#disease-burden-c310-excludes-age-74) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Disease burden!E150` | [Row 150 is labelled as the probability of dying of diarrheal disease 'caused by rotavirus' before age 5, but it holds the probability of dying of any diarrheal disease (row 137) reduced for deaths before the vaccination ](#disease-burden-e150-label-says-rotavirus) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Disease burden!I294:AV299, Disease burden!I339:AV344` | [The unvaccinated-probability rows for ages 15-49 and 50-74 start from the raw GBD probabilities, skipping the adjustment for expected change in disease burden (-30% and -60%) that the rows just above them apply, whereas ](#disease-burden-i294-skips-burden-adjustment) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `LeverageFunging!D75` | [D75 repeats the government spending heading from D70 over a block that calculates the impact of shifting Gavi spending.](#leveragefunging-d75-mislabels-gavi-spending) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!L103:L107` | [In the 'Kaduna - cohort 17' column the five cash-transfer rows of the Main CEA read the Inputs row below the one their label names, and the last of them reads the exchange-rate row; every other location column reads the ](#main-cea-l103-transfer-rows-shifted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment effect!L38:L39` | [In the 'Kaduna - cohort 17' column the two measles rows of the Treatment effect tab read the rotavirus rows of the Disease burden tab (L395 and L396) where every other location reads the measles rows (398 and 399).](#treatment-effect-l38-measles-reads-rotavirus) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `Simple CEA!R135, Simple CEA!T135:AF135, Simple CEA!AH135:AK1` | [For the 24 states without funging percentiles, rows 135 and 153 show numerical 25th and 75th percentile scenarios produced by treating both missing adjustments as zero.](#simple-cea-r135-missing-percentiles-as-zero) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!AV43, Vaccine coverage!AV13, Vaccine coverage!AV15` | [Yobe's start year in Inputs AV43 is text, so the AVERAGE in Vaccine coverage AV15 ignores the start and takes only the end year if the survey window expands.](#inputs-av43-text-year-ignored) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Simple CEA!I15:AV15` | [The simplified effect on deaths copies incidence efficacy from Main CEA row 43 without the mortality-to-incidence factor in Main CEA H47, so a revision to Inputs H242 breaks the restatement.](#simple-cea-i15-omits-mortality-ratio) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Disease burden!C310, Disease burden!C338` | [Both section headings describe deaths before reaching age 74, but the probabilities below them include deaths at age 74 and end at the 75th birthday.](#disease-burden-c310-excludes-age-74) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Disease burden!E128` | [E128 says the PCV share was adjusted for alignment with Hib meningitis, but H128 applies the pneumococcal meningitis factor.](#disease-burden-e128-names-wrong-pathogen) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E55` | [The note on Inputs E55 describes a scar rate below 90% relative to reported BCG coverage, but the calculation supporting the positive adjustment gives a ratio just above 90%.](#inputs-e55-reverses-scar-comparison) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `LeverageFunging!D75` | [D75 repeats the government spending heading from D70 over a block that calculates the impact of shifting Gavi spending.](#leveragefunging-d75-mislabels-gavi-spending) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Vaccine efficacy!C59, Vaccine efficacy!E60` | [The report summary calls row 60 efficacy “with universal coverage” even though it averages the trial rates before the conversion from 95% to universal coverage.](#vaccine-efficacy-c59-misstates-trial-coverage) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -273,6 +273,29 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Independently spotted AG in the L63 weight vector when comparing the two report aggregates. The similar names make a deliberate reuse conceivable, but the workbook already generates six distinct cohort links, uses them in L60 and otherwise follows the same within-column rule for this summary. The two sets of weights are numerically identical now. I tested a change in the cohort's typed coverage so the shares would still normalize.
 
+### disease-burden-c310-excludes-age-74
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Disease burden!C310, Disease burden!C338`
+
+**Claim.** Both section headings describe deaths before reaching age 74, but the probabilities below them include deaths at age 74 and end at the 75th birthday.
+
+**Evidence.**
+
+- `Disease burden!C310`: `value 'Probability that a 50-year-old will die of each vaccine-preventable cause before reaching age 74'`
+- `Disease burden!C338`: `value 'Probability that an unvaccinated 50-year-old will die of each vaccine-preventable cause before reaching age 74'`
+- `Disease burden!I312`: `=I11*(1+$H311)`
+- `Disease burden!I339`: `=(I11/((I322*(1-$H331))+(1-I322)))`
+- `Disease burden!I11`: `=Inputs!I114`
+- `Disease burden!E345`: `value 'Probability that an unvaccinated 50-year-old will die of a vaccine-preventable cause before reaching age 75'`
+
+**Expected.** Use “before reaching age 75” in both headings.
+
+**Explanation.** The endpoints in C221/C248 and C265/C293 are the birthdays just after the last included year, respectively 15 and 50. Here the detail lines 312:318 and 339:345 likewise all specify 75. For example, both BCG rows start from row 11, whose Inputs I114 selects the GBD age group “50 to 74 years”. Neither adjustment truncates the last year. Main CEA E80 also says 75. Describing the period as ending before the 74th birthday drops that entire last year from the description.
+
+**Impact basis.** Only text headings change. No age filter, calculated probability or output changes.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. I listed every column C section heading in Disease burden rows 200 to 390. The three older age bands are built as parallel sections, and the convention is 'before reaching age X' with X the birthday that ends the band: C221 and C248 say 'before reaching age 15' for the 5 to 14 band, C265 and C293 say 'before reaching age 50' for the 15 to 49 band. For the 50 to 74 band, C310 and C338 say 'before reaching age 74'. Everything else about that band says 75: the row labels directly under the two headings (E312:E318 and E339:E345), the label of the tuberculosis row the block starts from (E11, and Inputs!E114 behind it), and Main CEA E77, E80 and E82. The data is the whole band: Inputs!I114 filters GBD estimates on the age group '50 to 74 years', and neither I312 (=I11*(1+$H311)) nor I339 removes the last year. The other headings of the same band (C320, C328, C347) say '50-74-year-olds', which is consistent with 75 as the end point and is the likely origin of the 74. So C310 and C338 are off by one year against their own rows and against the sister sections; no note on either explains it. The finding is right, impact none. It is at the small end of what is worth filing: the labels on every row under the headings are correct, so a reader is told the right thing one line down, and the slip is close to a typing error in a heading. I confirm it because the cells can be named, the correct text is not in doubt, and the authors would agree.
+
 ### disease-burden-e150-label-says-rotavirus
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Disease burden!E150`
@@ -328,6 +351,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Disease burden!I294:AV294` → `=(I267/((I277*(1-$H286))+(1-I277)))`; `Disease burden!I295:AV295` → `=(I268/((I278*(1-$H287))+(1-I278)))`; `Disease burden!I296:AV296` → `=(I269/((I278*(1-$H288))+(1-I278)))`; `Disease burden!I297:AV297` → `=(I270/((I279*(1-$H289))+(1-I279)))`; `Disease burden!I298:AV298` → `=(I271/((I280*(1-$H290))+(1-I280)))`; `Disease burden!I299:AV299` → `=(I272/((I281*(1-$H291))+(1-I281)))`; `Disease burden!I339:AV339` → `=(I312/((I322*(1-$H331))+(1-I322)))`; `Disease burden!I340:AV340` → `=(I313/((I323*(1-$H332))+(1-I323)))`; `Disease burden!I341:AV341` → `=(I314/((I323*(1-$H333))+(1-I323)))`; `Disease burden!I342:AV342` → `=(I315/((I324*(1-$H334))+(1-I324)))`; `Disease burden!I343:AV343` → `=(I316/((I325*(1-$H335))+(1-I325)))`; `Disease burden!I344:AV344` → `=(I317/((I326*(1-$H336))+(1-I326)))`
 
 > **Review (gpt-6): confirmed, high confidence.** I independently found the discrepancy comparing Main CEA 67/80 with Disease burden 300/345. The ratios correspond to the future burden factors in 266 and 311. The younger comparator uses the scaled numerator in 249, while the older blocks undo vaccination using raw cause risks, despite using aged coverage and efficacy. Replacing just the numerators makes the totals agree with Main CEA. All six numerator risks in each block scale together, so the shares used downstream are invariant.
+
+### leveragefunging-d75-mislabels-gavi-spending
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `LeverageFunging!D75`
+
+**Claim.** D75 repeats the government spending heading from D70 over a block that calculates the impact of shifting Gavi spending.
+
+**Evidence.**
+
+- `LeverageFunging!D75`: `value 'Hypothetical impact of shifting government spending'`
+- `LeverageFunging!E23`: `value 'Total spending contributed by Gavi'`
+- `LeverageFunging!I76`: `=I23`
+- `LeverageFunging!E55`: `value 'Counterfactual value per dollar spent by Gavi'`
+- `LeverageFunging!I77`: `=I76*$H55`
+- `LeverageFunging!I81`: `=-SUM(I74,I79)`
+
+**Expected.** Identify Gavi as the funder in the second heading.
+
+**Explanation.** Rows 71–74 account for domestic government costs from row 14 at the value per dollar in H54. Rows 76–79 each name Gavi and use Gavi's separate amount from row 23 and value in H55. Row 81 combines these two subtotals once each. The older model repeats the heading too, but the two distinct funding sources and prices make the attribution in the second heading unambiguous.
+
+**Impact basis.** D75 has no readers. Only the displayed heading changes. Both spending streams already enter the subtotal correctly.
+
+**Proposed fix.** `LeverageFunging!D75` → `Hypothetical impact of shifting Gavi spending`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. Scenario 2 (C69, 'The grantee program would go unfunded') has two blocks, each under a column D sub-heading, and a third sub-heading (D80, 'Overall impact of shifting spending') over their sum. D70 and D75 hold the same text, 'Hypothetical impact of shifting government spending'. Under D70, rows 71 to 74 are the domestic government block: I71 is =I14 ('Costs incurred by the domestic government as a result of a grant') and I72 values it at $H54 ('Counterfactual value per dollar spent by domestic governments on immunization programs'). Under D75, rows 76 to 79 are the Gavi block: every row label names Gavi, I76 is =I23 ('Total spending contributed by Gavi', itself =I15) and I77 values it at $H55 ('Counterfactual value per dollar spent by Gavi'). I81 is =-SUM(I74,I79), one subtotal from each block. So the heading in D75 is a copy of D70 that was not changed when the Gavi block was added under it. I looked for a reading under which 'government spending' covers Gavi and the workbook does not support one: it keeps the two apart everywhere else (C10 'Leveraged government and Gavi costs', separate rows 14 and 15, 22 and 23, 54 and 55). No note sits on D70, D75 or C69. The finding is right, and so are the category and the impact. Its weight is small: the row labels under D75 all say Gavi, so a reader is unlikely to mistake what the numbers are; the heading is simply wrong for its block and the authors would, I expect, change it on sight. In passing I checked the one asymmetry between the blocks, that row 71 reads row 14 while row 76 reads row 23 and not row 15: I23 is =I15 and the two are equal (291253.7635 in column I), so it is not an error.
 
 ### main-cea-l103-transfer-rows-shifted
 
@@ -452,27 +500,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 **Proposed fix.** `Simple CEA!I15:AV15` → `='Main CEA'!I43*'Main CEA'!$H$47`
 
-### disease-burden-c310-excludes-age-74
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Disease burden!C310, Disease burden!C338`
-
-**Claim.** Both section headings describe deaths before reaching age 74, but the probabilities below them include deaths at age 74 and end at the 75th birthday.
-
-**Evidence.**
-
-- `Disease burden!C310`: `value 'Probability that a 50-year-old will die of each vaccine-preventable cause before reaching age 74'`
-- `Disease burden!C338`: `value 'Probability that an unvaccinated 50-year-old will die of each vaccine-preventable cause before reaching age 74'`
-- `Disease burden!I312`: `=I11*(1+$H311)`
-- `Disease burden!I339`: `=(I11/((I322*(1-$H331))+(1-I322)))`
-- `Disease burden!I11`: `=Inputs!I114`
-- `Disease burden!E345`: `value 'Probability that an unvaccinated 50-year-old will die of a vaccine-preventable cause before reaching age 75'`
-
-**Expected.** Use “before reaching age 75” in both headings.
-
-**Explanation.** The endpoints in C221/C248 and C265/C293 are the birthdays just after the last included year, respectively 15 and 50. Here the detail lines 312:318 and 339:345 likewise all specify 75. For example, both BCG rows start from row 11, whose Inputs I114 selects the GBD age group “50 to 74 years”. Neither adjustment truncates the last year. Main CEA E80 also says 75. Describing the period as ending before the 74th birthday drops that entire last year from the description.
-
-**Impact basis.** Only text headings change. No age filter, calculated probability or output changes.
-
 ### disease-burden-e128-names-wrong-pathogen
 
 **Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Disease burden!E128`
@@ -519,29 +546,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** E55 says '<90%' and then infers that coverage is underreported. The cited calculation compares two population proportions. In the November sheet linked from AY55, D45/D44 is 0.90053115. Dividing that by the 0.90 expected scarring rate and subtracting one gives +0.000590164, matching H55 after rounding. A ratio below 0.90 would give a negative adjustment. Even the older September sheet linked inside E55 gives 0.5558567404/0.6170180302 = 0.900876, above the threshold. The newer source explains the amount, and both versions support the positive sign.
 
 **Impact basis.** Only the explanatory note and its citation need changing. Vaccine coverage H25 already takes the rounded November result from Inputs H55.
-
-### leveragefunging-d75-mislabels-gavi-spending
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `LeverageFunging!D75`
-
-**Claim.** D75 repeats the government spending heading from D70 over a block that calculates the impact of shifting Gavi spending.
-
-**Evidence.**
-
-- `LeverageFunging!D75`: `value 'Hypothetical impact of shifting government spending'`
-- `LeverageFunging!E23`: `value 'Total spending contributed by Gavi'`
-- `LeverageFunging!I76`: `=I23`
-- `LeverageFunging!E55`: `value 'Counterfactual value per dollar spent by Gavi'`
-- `LeverageFunging!I77`: `=I76*$H55`
-- `LeverageFunging!I81`: `=-SUM(I74,I79)`
-
-**Expected.** Identify Gavi as the funder in the second heading.
-
-**Explanation.** Rows 71–74 account for domestic government costs from row 14 at the value per dollar in H54. Rows 76–79 each name Gavi and use Gavi's separate amount from row 23 and value in H55. Row 81 combines these two subtotals once each. The older model repeats the heading too, but the two distinct funding sources and prices make the attribution in the second heading unambiguous.
-
-**Impact basis.** D75 has no readers. Only the displayed heading changes. Both spending streams already enter the subtotal correctly.
-
-**Proposed fix.** `LeverageFunging!D75` → `Hypothetical impact of shifting Gavi spending`
 
 ### vaccine-efficacy-c59-misstates-trial-coverage
 
