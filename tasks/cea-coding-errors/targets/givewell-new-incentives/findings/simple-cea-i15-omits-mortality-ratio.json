@@ -1,0 +1,53 @@
+{
+  "id": "simple-cea-i15-omits-mortality-ratio",
+  "snapshot": "b7f657880c4d",
+  "unit": "simple-cea-r0001-r0060",
+  "category": "logic-slip",
+  "cells": [
+    "Simple CEA!I15:AV15"
+  ],
+  "claim": "The simplified effect on deaths copies incidence efficacy from Main CEA row 43 without the mortality-to-incidence factor in Main CEA H47, so a revision to Inputs H242 breaks the restatement.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!E15",
+      "value": "Effect of vaccination on under-five deaths attributable to vaccine-preventable disease"
+    },
+    {
+      "cell": "Simple CEA!I15",
+      "formula": "='Main CEA'!I43"
+    },
+    {
+      "cell": "Simple CEA!I16",
+      "formula": "=I13*I14*I15"
+    },
+    {
+      "cell": "Main CEA!I48",
+      "formula": "=I36*I43*I46*$H47"
+    },
+    {
+      "cell": "Main CEA!H47",
+      "formula": "=Inputs!H242"
+    },
+    {
+      "cell": "Inputs!H242",
+      "value": 1
+    }
+  ],
+  "expected": "Convert efficacy against incidence to efficacy against mortality in the live Simple CEA calculation, using the same overall ratio as Main CEA.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!I15:AV15",
+      "formula": "='Main CEA'!I43*'Main CEA'!$H$47"
+    }
+  ],
+  "explanation": "The note on Inputs E242 explicitly discusses values below 100% when mortality falls less than incidence. Main CEA row 48 applies that parameter after multiplying vaccinated children, incidence efficacy and unvaccinated risk. Simple CEA rows 13 and 14 already reproduce Main CEA 36 and 46, and the only remaining factor in row 16 is row 15. It takes just incidence efficacy. No later step restores the conversion. Rows 41 and 42 agree with Main CEA 242 and 264 in every location today because the parameter is unity. This concerns the live block before the sensitivity copies.",
+  "impact": {
+    "size": "latent",
+    "basis": "With Inputs H242=0.9, recalc.py leaves Simple CEA I16 at 300.4551374 while Main CEA I48 falls to 270.4096237. Simple I41 goes 20.03960646 to 20.04610353 and I42 goes 2684.193824 to 2696.641023. With the same input and the row 15 fix, I16 becomes 270.4096237, I41 becomes 18.04149318 and I42 becomes 2996.267804, exactly matching Main CEA I48, I242 and I264. Main CEA is unaffected by this repair."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
