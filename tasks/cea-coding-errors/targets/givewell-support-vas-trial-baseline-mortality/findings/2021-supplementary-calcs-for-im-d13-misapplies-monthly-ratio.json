@@ -1,0 +1,83 @@
+{
+  "id": "2021-supplementary-calcs-for-im-d13-misapplies-monthly-ratio",
+  "snapshot": "193f65f97d51",
+  "unit": "2021-supplementary-calcs-for-im-r0042-r0072",
+  "category": "logic-slip",
+  "cells": [
+    "2021 Supplementary calcs for Im!D13:U13",
+    "2021 Supplementary calcs for Im!D22:U22",
+    "2021 Supplementary calcs for Im!D31:U31",
+    "2021 Supplementary calcs for Im!D40:U40",
+    "2021 Supplementary calcs for Im!D49:U49",
+    "2021 Supplementary calcs for Im!D58:U58",
+    "2021 Supplementary calcs for Im!D67:U67"
+  ],
+  "claim": "The age split multiplies the average over all 11 months by a ratio defined relative to months 6–11, so changing that ratio fails to produce the specified monthly comparison.",
+  "evidence": [
+    {
+      "cell": "2021 Supplementary calcs for Im!B11",
+      "value": "Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D10",
+      "value": 746439.8615
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D12",
+      "formula": "=D10/11"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D13",
+      "formula": "=5*D12*D11"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D49",
+      "formula": "=5*D48*D47"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D67",
+      "formula": "=5*D66*D65"
+    }
+  ],
+  "expected": "For an early-to-late monthly ratio r, assign 5r/(5r+6) of post-neonatal deaths to the five early months, leaving 6/(5r+6) for the six later months.",
+  "proposed_fix": [
+    {
+      "cell": "2021 Supplementary calcs for Im!D13:U13",
+      "formula": "=5*D12*D11*11/(5*D11+6)"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D22:U22",
+      "formula": "=5*D21*D20*11/(5*D20+6)"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D31:U31",
+      "formula": "=5*D30*D29*11/(5*D29+6)"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D40:U40",
+      "formula": "=5*D39*D38*11/(5*D38+6)"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D49:U49",
+      "formula": "=5*D48*D47*11/(5*D47+6)"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D58:U58",
+      "formula": "=5*D57*D56*11/(5*D56+6)"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D67:U67",
+      "formula": "=5*D66*D65*11/(5*D65+6)"
+    }
+  ],
+  "explanation": "The notes assume uniform deaths by default but explicitly recommend trying other values. The label compares each early month with a later month. Taking 1.2, five months at 1.2 each have exactly the weight of six months at 1 each, so the split should be 50:50. The formula instead assigns 6/11 and leaves 5/11, giving a per-month ratio of (6/5)/(5/6) = 1.44. Only an input defined relative to the overall monthly mean would justify the current formula. The proposed change preserves the monthly average row and rescales the resulting counts to the fixed GBD total. It works independently of which trial cells link to D11.",
+  "impact": {
+    "size": "latent",
+    "basis": "At r=1 the multiplier 11/(5r+6) is 1. Recalc varying only D11 to 1.2, leaving the current link pattern intact, gives D13 407149.0154 versus 373219.9308 with this correction. C70/C71 go from 0.3168007024/0.4545888621 to 0.3163375/0.4413961032 in that scenario. Pasting each pair at eight decimals in VAS Inputs!H143:H144 gives Main CEA!I153 6.74590717 versus 6.798902314 and AC174 51666.38523 versus 51011.32526. Current values are 6.851640881 and 50375.42174."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
