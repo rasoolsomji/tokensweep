@@ -12,10 +12,10 @@ Active targets only. Units are those with formulas.
 | Units audited by two model families | 224 of 387 |
 | Findings | 282 |
 | Confirmed twice | 70 |
-| Confirmed once | 185 |
+| Confirmed once | 189 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 7 |
+| Unreviewed | 3 |
 
 ## Models
 

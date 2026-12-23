@@ -20,6 +20,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Vaccine efficacy!K33, Vaccine efficacy!L33` | [In row 33 ('Proportion of the adjustment for geography-specific measles vaccine efficacy that applies to other vaccines') the Jigawa and 'Kaduna - cohort 17' cells read Inputs row 32, the weight on the Uzicanin and Zimme](#vaccine-efficacy-k33-reads-row-above) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Vaccine efficacy!L63` | [L63, the aggregated geography adjustment for 'Kaduna - cohort 17', takes its six vaccine weights from column AG of 'Aggregation across vaccines' (the Kaduna state column) instead of its own column L; every other column o](#vaccine-efficacy-l63-reads-kaduna-column) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Disease burden!C310, Disease burden!C338` | [Both section headings describe deaths before reaching age 74, but the probabilities below them include deaths at age 74 and end at the 75th birthday.](#disease-burden-c310-excludes-age-74) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Disease burden!E128` | [E128 says the PCV share was adjusted for alignment with Hib meningitis, but H128 applies the pneumococcal meningitis factor.](#disease-burden-e128-names-wrong-pathogen) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Disease burden!E150` | [Row 150 is labelled as the probability of dying of diarrheal disease 'caused by rotavirus' before age 5, but it holds the probability of dying of any diarrheal disease (row 137) reduced for deaths before the vaccination ](#disease-burden-e150-label-says-rotavirus) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Disease burden!I294:AV299, Disease burden!I339:AV344` | [The unvaccinated-probability rows for ages 15-49 and 50-74 start from the raw GBD probabilities, skipping the adjustment for expected change in disease burden (-30% and -60%) that the rows just above them apply, whereas ](#disease-burden-i294-skips-burden-adjustment) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E55` | [The note on Inputs E55 describes a scar rate below 90% relative to reported BCG coverage, but the calculation supporting the positive adjustment gives a ratio just above 90%.](#inputs-e55-reverses-scar-comparison) | 1 confirm, 0 refute, 0 unclear |
@@ -27,7 +28,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Main CEA!L103:L107` | [In the 'Kaduna - cohort 17' column the five cash-transfer rows of the Main CEA read the Inputs row below the one their label names, and the last of them reads the exchange-rate row; every other location column reads the ](#main-cea-l103-transfer-rows-shifted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment effect!L38:L39` | [In the 'Kaduna - cohort 17' column the two measles rows of the Treatment effect tab read the rotavirus rows of the Disease burden tab (L395 and L396) where every other location reads the measles rows (398 and 399).](#treatment-effect-l38-measles-reads-rotavirus) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!AV43, Vaccine coverage!AV13, Vaccine coverage!AV15` | [Yobe's start year in Inputs AV43 is text, so the AVERAGE in Vaccine coverage AV15 ignores the start and takes only the end year if the survey window expands.](#inputs-av43-text-year-ignored) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Disease burden!E128` | [E128 says the PCV share was adjusted for alignment with Hib meningitis, but H128 applies the pneumococcal meningitis factor.](#disease-burden-e128-names-wrong-pathogen) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Vaccine efficacy!C59, Vaccine efficacy!E60` | [The report summary calls row 60 efficacy “with universal coverage” even though it averages the trial rates before the conversion from 95% to universal coverage.](#vaccine-efficacy-c59-misstates-trial-coverage) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -346,6 +346,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. I listed every column C section heading in Disease burden rows 200 to 390. The three older age bands are built as parallel sections, and the convention is 'before reaching age X' with X the birthday that ends the band: C221 and C248 say 'before reaching age 15' for the 5 to 14 band, C265 and C293 say 'before reaching age 50' for the 15 to 49 band. For the 50 to 74 band, C310 and C338 say 'before reaching age 74'. Everything else about that band says 75: the row labels directly under the two headings (E312:E318 and E339:E345), the label of the tuberculosis row the block starts from (E11, and Inputs!E114 behind it), and Main CEA E77, E80 and E82. The data is the whole band: Inputs!I114 filters GBD estimates on the age group '50 to 74 years', and neither I312 (=I11*(1+$H311)) nor I339 removes the last year. The other headings of the same band (C320, C328, C347) say '50-74-year-olds', which is consistent with 75 as the end point and is the likely origin of the 74. So C310 and C338 are off by one year against their own rows and against the sister sections; no note on either explains it. The finding is right, impact none. It is at the small end of what is worth filing: the labels on every row under the headings are correct, so a reader is told the right thing one line down, and the slip is close to a typing error in a heading. I confirm it because the cells can be named, the correct text is not in doubt, and the authors would agree.
 
+### disease-burden-e128-names-wrong-pathogen
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Disease burden!E128`
+
+**Claim.** E128 says the PCV share was adjusted for alignment with Hib meningitis, but H128 applies the pneumococcal meningitis factor.
+
+**Evidence.**
+
+- `Disease burden!E128`: `value 'Proportion of meningitis deaths caused by pathogens addressed by the PCV vaccine (S. pneumoniae), after adjusting for alignment with Hib meningitis burden estimates from View-Hub'`
+- `Disease burden!H128`: `=H126*H127`
+- `Disease burden!E127`: `value 'Adjustment for alignment with pneumococcal meningitis burden estimates from View-Hub'`
+- `Disease burden!H127`: `=Inputs!H170`
+- `Inputs!H170`: `value 1.00085`
+- `Main!A22`: `value 'Pneumococcal meningitis in IHME vs. View-Hub'`
+- `Disease burden!H120`: `=H118*H119`
+
+**Expected.** Describe the comparator as pneumococcal meningitis, consistent with the PCV section and E127.
+
+**Explanation.** H128 multiplies the pneumococcal share 0.2672 by 1.00085 from the pneumococcal comparison at Main B22 in the source. The separate Hib series in rows 118–120 uses 0.11261 from Main B63. The earlier CEA has the same wording but there is no cross-pathogen calculation here. Only the comparator named in E128 needs changing.
+
+**Impact basis.** Changing the descriptive cell does not touch the 0.26742712 result in H128 or the four PCV risk formulas using it.
+
+**Proposed fix.** `Disease burden!E128` → `Proportion of meningitis deaths caused by pathogens addressed by the PCV vaccine (S. pneumoniae), after adjusting for alignment with pneumococcal meningitis burden estimates from View-Hub`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. The meningitis etiology section of Disease burden has two parallel three-row blocks. For the Penta vaccine: row 118 the GBD share of meningitis deaths due to H. influenzae type B, row 119 'Adjustment for alignment with Hib meningitis burden estimates from View-Hub' (=Inputs!F168 filled across, 0.11261 in H), row 120 their product, labelled '... after adjusting for alignment with Hib meningitis burden estimates from View-Hub'. For the PCV vaccine: row 126 the share due to S. pneumoniae, row 127 'Adjustment for alignment with pneumococcal meningitis burden estimates from View-Hub' (=Inputs!F170, 1.00085 in H), and row 128, H128 = H126*H127. The label of row 128 names the PCV vaccine and S. pneumoniae and then ends 'after adjusting for alignment with Hib meningitis burden estimates from View-Hub', the ending of row 120. The factor actually applied is the pneumococcal one in the row directly above, and the four rows that use H128 (129 to 132) are all labelled S. pneumoniae. So the tail of E128 was carried over from E120 without changing the pathogen. I looked for a reading under which the PCV share is meant to be aligned to the Hib comparison and there is none: the model has a separate pneumococcal factor entered for exactly this row (Inputs!E170), and no note on E128. The calculation is right and one word of the label is wrong; label-mismatch, impact none, and the proposed replacement text is correct. Small, and unlikely to mislead for long given the row above it, but certain.
+
 ### disease-burden-e150-label-says-rotavirus
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Disease burden!E150`
@@ -528,30 +554,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Today numeric AV43 leaves AV15 at 2023.647059, Main CEA AV242 at 11.47196265 and AV264 at 4825.639982. With only Inputs AV44 changed to 2025, recalc.py gives AV15 2024.529412, AV242 12.14496331 and AV264 4538.607839. With the same end year and numeric start year, AV15 is 2024.088235, AV242 is 11.80177439 and AV264 is 4680.571204.
 
 **Proposed fix.** `Inputs!AV43` → `2024`
-
-### disease-burden-e128-names-wrong-pathogen
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Disease burden!E128`
-
-**Claim.** E128 says the PCV share was adjusted for alignment with Hib meningitis, but H128 applies the pneumococcal meningitis factor.
-
-**Evidence.**
-
-- `Disease burden!E128`: `value 'Proportion of meningitis deaths caused by pathogens addressed by the PCV vaccine (S. pneumoniae), after adjusting for alignment with Hib meningitis burden estimates from View-Hub'`
-- `Disease burden!H128`: `=H126*H127`
-- `Disease burden!E127`: `value 'Adjustment for alignment with pneumococcal meningitis burden estimates from View-Hub'`
-- `Disease burden!H127`: `=Inputs!H170`
-- `Inputs!H170`: `value 1.00085`
-- `Main!A22`: `value 'Pneumococcal meningitis in IHME vs. View-Hub'`
-- `Disease burden!H120`: `=H118*H119`
-
-**Expected.** Describe the comparator as pneumococcal meningitis, consistent with the PCV section and E127.
-
-**Explanation.** H128 multiplies the pneumococcal share 0.2672 by 1.00085 from the pneumococcal comparison at Main B22 in the source. The separate Hib series in rows 118–120 uses 0.11261 from Main B63. The earlier CEA has the same wording but there is no cross-pathogen calculation here. Only the comparator named in E128 needs changing.
-
-**Impact basis.** Changing the descriptive cell does not touch the 0.26742712 result in H128 or the four PCV risk formulas using it.
-
-**Proposed fix.** `Disease burden!E128` → `Proportion of meningitis deaths caused by pathogens addressed by the PCV vaccine (S. pneumoniae), after adjusting for alignment with pneumococcal meningitis burden estimates from View-Hub`
 
 ### vaccine-efficacy-c59-misstates-trial-coverage
 
