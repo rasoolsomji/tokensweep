@@ -1,0 +1,21 @@
+{
+  "finding": "child-mortality-rates-c14-share-uses-59-months",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Rows 4 and 13 select the entire under-five age band. Excluding the neonatal month from the denominator would require removing its population first, and that subtraction never happens. B14 expressly includes month zero. There are six excluded bins (0 through 5) plus 54 included bins (6 through 59), giving 54/60. The separate subtraction of deaths in row 11 does not change the population base.",
+  "impact_check": "Filled the corrected factor across all 24 locations. C14 drops 3702164.318 to 3640461.58, C15 rises 15.66202829 to 15.9274864 and Z15 rises 15.506167 to 15.76898339. External validity C19 stays 0.3396346791 as it uses the death count path. Separately setting VAS Inputs I34:AO34 to 0.9 gives Main CEA I153 6.851640881 to 6.946592421 and Q153 7.813260623 to 7.949233915. That requires a separate change to the model, already filed there.",
+  "evidence": [
+    {
+      "cell": "Child mortality rates!C14",
+      "formula": "=(54/59)*(C4/C13)*100000"
+    },
+    {
+      "cell": "Child mortality rates!C11",
+      "formula": "=C4-sum(C5:C6,C10)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
