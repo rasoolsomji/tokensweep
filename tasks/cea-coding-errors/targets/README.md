@@ -9,10 +9,10 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 387 |
-| Units audited by two model families | 195 of 387 |
-| Findings | 274 |
+| Units audited by two model families | 196 of 387 |
+| Findings | 275 |
 | Confirmed twice | 70 |
-| Confirmed once | 162 |
+| Confirmed once | 163 |
 | Disputed | 18 |
 | Refuted | 3 |
 | Unreviewed | 21 |
@@ -66,12 +66,12 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-vas-baseline-coverage`](givewell-support-vas-baseline-coverage/README.md) | GiveWell, Analysis of baseline VAS coverage, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-codelivery-coverage`](givewell-support-vas-codelivery-coverage/README.md) | Counterfactual VAS coverage estimates for codelivery grant, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-cost-chad`](givewell-support-vas-cost-chad/README.md) | GiveWell, Nutrition International cost per supplement estimates for Chad, 2024 (public) | `givewell-vas` | 1 | 5 of 5 | 0 of 5 | 2 | 0 of 2 |
-| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 33 of 33 | 2 of 33 | 5 | 0 of 5 |
+| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 33 of 33 | 3 of 33 | 5 | 0 of 5 |
 | [`givewell-support-vas-cost-nutrition-international-2022`](givewell-support-vas-cost-nutrition-international-2022/README.md) | Nutrition International rough cost per supplement estimates [2022] (public) | `givewell-vas` | 1 | 3 of 3 | 1 of 3 | 0 | 0 of 0 |
 | [`givewell-support-vas-counterfactual-coverage`](givewell-support-vas-counterfactual-coverage/README.md) | GiveWell, Updates to counterfactual coverage of VAS, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
 | [`givewell-support-vas-deficiency-surveys`](givewell-support-vas-deficiency-surveys/README.md) | GiveWell's analysis of recent vitamin A deficiency surveys, 2024 v2 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
 | [`givewell-support-vas-diarrhea-measles-deaths`](givewell-support-vas-diarrhea-measles-deaths/README.md) | GiveWell, Analysis of shares of death due to diarrhea and measles, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
-| [`givewell-support-vas-external-validity`](givewell-support-vas-external-validity/README.md) | HKI VAS - external validity after 2022 revisions (public) | `givewell-vas` | 1 | 9 of 9 | 0 of 9 | 3 | 0 of 3 |
+| [`givewell-support-vas-external-validity`](givewell-support-vas-external-validity/README.md) | HKI VAS - external validity after 2022 revisions (public) | `givewell-vas` | 1 | 9 of 9 | 0 of 9 | 4 | 0 of 4 |
 | [`givewell-support-vas-madagascar`](givewell-support-vas-madagascar/README.md) | GiveWell, Madagascar subnational mortality rates and counterfactual coverage for VAS CEA, 2024 (public) | `givewell-vas` | 1 | 2 of 2 | 0 of 2 | 1 | 0 of 1 |
 | [`givewell-support-vas-trial-baseline-mortality`](givewell-support-vas-trial-baseline-mortality/README.md) | GiveWell, Analysis of baseline mortality for Imdad et al. 2017 trials for VAS CEA [GBD 2021 update] (public) | `givewell-vas` | 1 | 2 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`givewell-support-vas-trial-coverage`](givewell-support-vas-trial-coverage/README.md) | GiveWell, Coverage estimates from RCTs of vitamin A supplementation included in Imdad et al 2017 meta-analysis, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
