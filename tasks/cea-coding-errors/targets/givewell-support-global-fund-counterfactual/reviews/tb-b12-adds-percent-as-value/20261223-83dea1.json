@@ -1,0 +1,21 @@
+{
+  "finding": "tb-b12-adds-percent-as-value",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found the missing mortality factor in B12. At zero burden B8 and B10 vanish, yet the sheet would still assign TB 1.08415 times cash from morbidity alone. That contradicts A11, where the morbidity contribution is explicitly a fraction of mortality. SMC B16 uses the mortality base for an analogous ratio. The internal origin of 483/13279 does not explain using one full unit for the base.",
+  "impact_check": "Recalculated B10*(1+B11)/B6. B12 falls from 0.0132388452 to 0.009008355631 and Overall C11 from 3.156803624 to 2.148043071. C13 is typed, so C15 stays 0.015433. I separately tested the illustrative 0.014834 input and got Togo AA193 8.013238575 to 7.897170606 and Zambia P239 8.24394875 to 8.19897878. Those changes require a manual weighting assumption that cannot be verified here.",
+  "evidence": [
+    {
+      "cell": "TB!B12",
+      "formula": "=(B10+(1*B11))/B6"
+    },
+    {
+      "cell": "SMC!B16",
+      "formula": "=B13*B14"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
