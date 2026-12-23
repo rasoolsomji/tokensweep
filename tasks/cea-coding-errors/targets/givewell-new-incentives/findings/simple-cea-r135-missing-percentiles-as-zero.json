@@ -1,0 +1,63 @@
+{
+  "id": "simple-cea-r135-missing-percentiles-as-zero",
+  "snapshot": "b7f657880c4d",
+  "unit": "simple-cea-r0110-r0153",
+  "category": "logic-slip",
+  "cells": [
+    "Simple CEA!R135",
+    "Simple CEA!T135:AF135",
+    "Simple CEA!AH135:AK135",
+    "Simple CEA!AO135:AT135",
+    "Simple CEA!R153",
+    "Simple CEA!T153:AF153",
+    "Simple CEA!AH153:AK153",
+    "Simple CEA!AO153:AT153"
+  ],
+  "claim": "For the 24 states without funging percentiles, rows 135 and 153 show numerical 25th and 75th percentile scenarios produced by treating both missing adjustments as zero.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!A119",
+      "value": "Cost-effectiveness estimates from 25th percentile values (for sensitivity analysis)"
+    },
+    {
+      "cell": "Simple CEA!A137",
+      "value": "Cost-effectiveness estimates from 75th percentile values (for sensitivity analysis)"
+    },
+    {
+      "cell": "Simple CEA!R60",
+      "value": "-"
+    },
+    {
+      "cell": "Simple CEA!R78",
+      "value": "-"
+    },
+    {
+      "cell": "Simple CEA!R114",
+      "value": -0.0215484798227436
+    },
+    {
+      "cell": "Simple CEA!R117",
+      "formula": "=R97/R105*IFERROR((1+$H111),(1+R111))*IFERROR((1+$H112),(1+R112))*(1+SUM(R113:R114))"
+    },
+    {
+      "cell": "Simple CEA!R135",
+      "value": 1.72345968836602
+    },
+    {
+      "cell": "Simple CEA!R153",
+      "value": 1.72345968836602
+    }
+  ],
+  "expected": "Skip or mark unavailable both scenario outputs wherever the corresponding sensitivity input is a dash. Only run a percentile when the state has a numerical estimate.",
+  "proposed_fix": [],
+  "explanation": "This is separate from the benchmark drift for the 16 states with intervals. In the other 24 columns rows 60 and 78 both contain text dashes. Nine scenario pairs give #VALUE! there. Only funging produces two identical numeric results in every such state despite distinct, nonzero central funging adjustments. Row 117 uses SUM of leverage and funging, which ignores a text dash. Removing funging entirely and applying the same old benchmark factor 0.00333/0.003355 seen in the other scenarios reproduces all 48 values. Rerunning against a new benchmark alone would still generate spurious results unless missing parameters are skipped. There is no percentile for these states on Confidence intervals.",
+  "impact": {
+    "size": "unknown",
+    "basis": "No correct numeric comparison is defined for a missing percentile. With R114 set to a dash and Main CEA H177 to 0.003355 for reconstruction only, recalc.py gives Simple CEA R117 1.694686289 to 1.723459688, the pasted number in both slots. Separately replacing R135 and R153 with dashes leaves Main CEA R242 at 1.694686289 and R264 at 58077.46405. The problem affects the displayed scenarios alone."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
