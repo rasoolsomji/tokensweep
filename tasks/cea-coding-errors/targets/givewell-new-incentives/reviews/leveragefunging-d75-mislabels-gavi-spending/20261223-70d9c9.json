@@ -1,0 +1,37 @@
+{
+  "finding": "leveragefunging-d75-mislabels-gavi-spending",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. Scenario 2 (C69, 'The grantee program would go unfunded') has two blocks, each under a column D sub-heading, and a third sub-heading (D80, 'Overall impact of shifting spending') over their sum. D70 and D75 hold the same text, 'Hypothetical impact of shifting government spending'. Under D70, rows 71 to 74 are the domestic government block: I71 is =I14 ('Costs incurred by the domestic government as a result of a grant') and I72 values it at $H54 ('Counterfactual value per dollar spent by domestic governments on immunization programs'). Under D75, rows 76 to 79 are the Gavi block: every row label names Gavi, I76 is =I23 ('Total spending contributed by Gavi', itself =I15) and I77 values it at $H55 ('Counterfactual value per dollar spent by Gavi'). I81 is =-SUM(I74,I79), one subtotal from each block. So the heading in D75 is a copy of D70 that was not changed when the Gavi block was added under it. I looked for a reading under which 'government spending' covers Gavi and the workbook does not support one: it keeps the two apart everywhere else (C10 'Leveraged government and Gavi costs', separate rows 14 and 15, 22 and 23, 54 and 55). No note sits on D70, D75 or C69. The finding is right, and so are the category and the impact. Its weight is small: the row labels under D75 all say Gavi, so a reader is unlikely to mistake what the numbers are; the heading is simply wrong for its block and the authors would, I expect, change it on sight. In passing I checked the one asymmetry between the blocks, that row 71 reads row 14 while row 76 reads row 23 and not row 15: I23 is =I15 and the two are equal (291253.7635 in column I), so it is not an error.",
+  "impact_check": "No formula in the workbook reads LeverageFunging!D75 (searched every tab's cells for a reference to it). recalc.py --watch: I74 = 1763.350663, I79 = 2038.776345, I81 = -3802.127008, which is -(I74+I79), so both streams already enter once each. Changing the heading text changes no number. Impact none.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!D70",
+      "value": "Hypothetical impact of shifting government spending"
+    },
+    {
+      "cell": "LeverageFunging!D75",
+      "value": "Hypothetical impact of shifting government spending"
+    },
+    {
+      "cell": "LeverageFunging!E76",
+      "value": "Amount of spending Gavi would shift away from the grantee program"
+    },
+    {
+      "cell": "LeverageFunging!I76",
+      "formula": "=I23"
+    },
+    {
+      "cell": "LeverageFunging!I23",
+      "formula": "=I15"
+    },
+    {
+      "cell": "LeverageFunging!I71",
+      "formula": "=I14"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

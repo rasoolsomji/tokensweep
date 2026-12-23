@@ -1,0 +1,41 @@
+{
+  "finding": "main-cea-ak9-grant-links-replaced",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. Grant size is entered in Inputs row 8 (H8 = 1,000,000, a text dash in every location column) and each model tab repeats that row by link. In Main CEA row 9, F9:AJ9 and AL9:AO9 are =Inputs!F8 filled across and AK9 alone is a typed dash. In Simple CEA row 7, H7:AE7 and AL7:AO7 are =Inputs!H8 filled across and AF7:AK7 are six typed dashes. LeverageFunging row 8 links all the way across, AK8 included. The formulas that use the row are written to take a location's own amount when it has one: Main CEA I19:AO19 is =IF(I9=\"-\",$H9/I12,I9/I12) and Simple CEA I11:AO11 is =IF(I7=\"-\",$H7/I10,I7/I10). A typed dash and a link to a dash show the same thing today, which is why nothing is wrong at present, but the typed ones cannot follow Inputs. I looked for a reason the seven cells would be meant to differ and found none: the note on Inputs!E8 says only that the row assumes an arbitrary donation of $1,000,000 across countries, there is no note on the seven cells or on their row labels, the columns are ordinary Helen Keller states (Kaduna to FCT), and the same column has a sister slip already filed (Main CEA!AK114 is a typed '-%' where its neighbours link to Inputs row 193), which points to these columns having been pasted in as values. So the finding is right, and latent is the right impact. The category is arguable (the cells hold text, so inconsistent-formula describes it as well as hardcoded-value) but nothing turns on it. One thing for whoever weighs the impact, outside the claim: the two tabs do not agree on which amount wins when both a shared and a local grant are present. Main CEA row 19 takes the local one unless it is a dash; LeverageFunging I42:AO42 is =IF($H8=\"-\",((I28-I8)/I28),(I28-$H8)/I28), which takes the shared one unless it is a dash. With only one of the two entered, as the layout intends, they agree, so I do not call that a slip; it does mean that headline outputs under a mixed entry are not a clean test, and I measured the effect on the rows that read the grant directly instead. That is also why the author tested with H8 set to a dash.",
+  "impact_check": "My own recalc.py runs. Proposed links alone, current inputs: no cell in Main CEA!I153:AO153 or Simple CEA!I11:AO11 changes. Then with Inputs!AE8, AJ8 and AK8 set to 500000 and H8 left at 1,000,000. Without the correction: Main CEA!AJ19 1428571.429 -> 714285.7143 and AJ43 548068.07 -> 274034.035 (both halve, as they should), but AK9 stays a dash, AK19 stays 1470588.235 and AK43 stays 515768.0699, while LeverageFunging!AK8 becomes 500000; in Simple CEA, AE11 837844.9294 -> 418922.4647 but AJ11 stays 961522.9298 and AK11 stays 1199460.628. With Main CEA!AK9 = Inputs!AK8 and Simple CEA!AF7:AK7 = Inputs!AF8 filled across: AK19 -> 735294.1176, AK43 -> 257884.035, Simple CEA AJ11 -> 480761.4649, AK11 -> 599730.3139. These match the author's corrected figures for AK19, AK43 and AK11. Latent.",
+  "evidence": [
+    {
+      "cell": "Main CEA!AJ9",
+      "formula": "=Inputs!AJ8"
+    },
+    {
+      "cell": "Main CEA!AK9",
+      "value": "-"
+    },
+    {
+      "cell": "Simple CEA!AE7",
+      "formula": "=Inputs!AE8"
+    },
+    {
+      "cell": "Simple CEA!AJ7",
+      "value": "-"
+    },
+    {
+      "cell": "LeverageFunging!AK8",
+      "formula": "=Inputs!AK8"
+    },
+    {
+      "cell": "Main CEA!AK19",
+      "formula": "=IF(AK9=\"-\",$H9/AK12,AK9/AK12)"
+    },
+    {
+      "cell": "LeverageFunging!AK42",
+      "formula": "=IF($H8=\"-\",((AK28-AK8)/AK28),(AK28-$H8)/AK28)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

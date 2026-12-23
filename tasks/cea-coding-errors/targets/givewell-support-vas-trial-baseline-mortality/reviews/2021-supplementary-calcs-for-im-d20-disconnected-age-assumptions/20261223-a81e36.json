@@ -1,0 +1,41 @@
+{
+  "finding": "2021-supplementary-calcs-for-im-d20-disconnected-age-assumptions",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot; I read the whole calculation tab. Each of seven blocks (all causes, five named causes, and other infectious diseases, which is derived by subtraction) has a row 'Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds' that splits post-neonatal deaths at six months. In the all-cause block D11 is typed (1) and E11:U11 are =$D$11, so D11 is the one place the assumption is entered. In the five cause blocks (rows 20, 29, 38, 47, 56) columns E:U are again =$D$11, but the D cell of each is a typed 1. In the other-infectious block all of D65:U65 are typed 1. The pattern in rows 20 to 56 is what copying row 11 downwards produces: the absolute reference travels with E:U and the typed 1 travels with D. The effect is that changing D11 moves 17 of 18 trials in the five cause blocks and none in the sixth, while the all-cause denominator moves for all 18. I checked the example the finding gives: Agarwal (D) and Rahmathullah (O) are both India 1990 and have identical figures throughout, so their shares can only differ through this wiring; with D11 = 1.2 they do (D70 0.3972, O70 0.3736). Is the assumption meant to be varied? The note on B13 and the twelve cells that share it says so in terms: 'an arbitrary assumption ... We recommend trying different values'. Is one shared value meant? The seven rows carry one note between them (B11, also B20 to B65, the same text), E:U of every cause block already point at the all-cause cell, and a share computed with one split in the numerator and another in the denominator is not a share of anything. So I agree with the finding's reading and its fix. The alternative reading, that each cause was meant to have its own value entered in column D, would make E20:U20 and its four sister rows the wrong cells (they should then read $D$20 and so on) and is still a slip in the same rows; under either reading the tab does not do what was meant once the value is moved off 1. The part about row 65 is a little less certain than the part about the five D cells, since that block was built by hand and not by copying, but leaving it at 1 while D11 moves is what produces most of the distortion in C71 below, so it belongs in the same finding. Category and impact (latent) are right.",
+  "impact_check": "My own recalc.py runs, both steps. Step 1, this workbook. Proposed links alone: C70 and C71 unchanged (0.3159043812, 0.4289757555). D11 = 1.2 as the workbook stands: C70 -> 0.3168007024, C71 -> 0.4545888621 (+5.97%); D14 and O14 both -> 1027673.138 but D23 stays 117963.5947 while O23 -> 114720.914; D70 -> 0.3972004159 against O70 -> 0.3736109058. D11 = 1.2 with D20, D29, D38, D47, D56 and D65:U65 set to =$D$11: C70 -> 0.315857122, C71 -> 0.4304008787 (+0.33%), and D70 = O70 = 0.3736109058. Step 2, the vitamin A model, Inputs!H143 and H144 (currently 0.31590438 and 0.42897576). Unlinked values (0.31680070, 0.45458886): Main CEA!I153 6.851640881 -> 6.74590717 (-1.54%), AC153 1.496399104 -> 1.459009288 (-2.5%, the most affected column), AC174 50375.42174 -> 51666.38523. Linked values (0.31585712, 0.43040088): I153 -> 6.846009249 (-0.08%), AC153 -> 1.494348645 (-0.14%), AC174 -> 50444.54397. So if the assumption were moved to 1.2, the disconnected cells would overstate its effect on the model by up to about 2.4 percentage points in the worst column. Nothing changes today: latent.",
+  "evidence": [
+    {
+      "cell": "2021 Supplementary calcs for Im!D11",
+      "value": 1
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!E11",
+      "formula": "=$D$11"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D20",
+      "value": 1
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!E20",
+      "formula": "=$D$11"
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D65",
+      "value": 1
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!U65",
+      "value": 1
+    },
+    {
+      "cell": "2021 Supplementary calcs for Im!D71",
+      "formula": "=D68/D14"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "finding": "disease-burden-c310-excludes-age-74",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. I listed every column C section heading in Disease burden rows 200 to 390. The three older age bands are built as parallel sections, and the convention is 'before reaching age X' with X the birthday that ends the band: C221 and C248 say 'before reaching age 15' for the 5 to 14 band, C265 and C293 say 'before reaching age 50' for the 15 to 49 band. For the 50 to 74 band, C310 and C338 say 'before reaching age 74'. Everything else about that band says 75: the row labels directly under the two headings (E312:E318 and E339:E345), the label of the tuberculosis row the block starts from (E11, and Inputs!E114 behind it), and Main CEA E77, E80 and E82. The data is the whole band: Inputs!I114 filters GBD estimates on the age group '50 to 74 years', and neither I312 (=I11*(1+$H311)) nor I339 removes the last year. The other headings of the same band (C320, C328, C347) say '50-74-year-olds', which is consistent with 75 as the end point and is the likely origin of the 74. So C310 and C338 are off by one year against their own rows and against the sister sections; no note on either explains it. The finding is right, impact none. It is at the small end of what is worth filing: the labels on every row under the headings are correct, so a reader is told the right thing one line down, and the slip is close to a typing error in a heading. I confirm it because the cells can be named, the correct text is not in doubt, and the authors would agree.",
+  "impact_check": "C310 and C338 are text headings that no formula reads; correcting them cannot change a number. For reference, recalc-independent stored values under them: I318 = 0.03045312196 and I345 = 0.0763323106, both labelled 'before reaching age 75'. Impact none.",
+  "evidence": [
+    {
+      "cell": "Disease burden!C293",
+      "value": "Probability that an unvaccinated 15-year-old will die of each vaccine-preventable cause before reaching age 50"
+    },
+    {
+      "cell": "Disease burden!C338",
+      "value": "Probability that an unvaccinated 50-year-old will die of each vaccine-preventable cause before reaching age 74"
+    },
+    {
+      "cell": "Disease burden!E339",
+      "value": "Probability that an unvaccinated 50-year-old will die of causes addressable by the BCG vaccine before reaching age 75"
+    },
+    {
+      "cell": "Disease burden!E11",
+      "value": "Probability that a 50-year-old will die of tuberculosis before reaching age 75"
+    },
+    {
+      "cell": "Disease burden!C320",
+      "value": "Vaccine coverage for 50-74-year-olds represented by GBD 2021, aggregated across doses"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
