@@ -1,0 +1,49 @@
+{
+  "id": "disease-burden-c310-excludes-age-74",
+  "snapshot": "b7f657880c4d",
+  "unit": "disease-burden-r0338-r0385",
+  "category": "label-mismatch",
+  "cells": [
+    "Disease burden!C310",
+    "Disease burden!C338"
+  ],
+  "claim": "Both section headings describe deaths before reaching age 74, but the probabilities below them include deaths at age 74 and end at the 75th birthday.",
+  "evidence": [
+    {
+      "cell": "Disease burden!C310",
+      "value": "Probability that a 50-year-old will die of each vaccine-preventable cause before reaching age 74"
+    },
+    {
+      "cell": "Disease burden!C338",
+      "value": "Probability that an unvaccinated 50-year-old will die of each vaccine-preventable cause before reaching age 74"
+    },
+    {
+      "cell": "Disease burden!I312",
+      "formula": "=I11*(1+$H311)"
+    },
+    {
+      "cell": "Disease burden!I339",
+      "formula": "=(I11/((I322*(1-$H331))+(1-I322)))"
+    },
+    {
+      "cell": "Disease burden!I11",
+      "formula": "=Inputs!I114"
+    },
+    {
+      "cell": "Disease burden!E345",
+      "value": "Probability that an unvaccinated 50-year-old will die of a vaccine-preventable cause before reaching age 75"
+    }
+  ],
+  "expected": "Use “before reaching age 75” in both headings.",
+  "proposed_fix": [],
+  "explanation": "The endpoints in C221/C248 and C265/C293 are the birthdays just after the last included year, respectively 15 and 50. Here the detail lines 312:318 and 339:345 likewise all specify 75. For example, both BCG rows start from row 11, whose Inputs I114 selects the GBD age group “50 to 74 years”. Neither adjustment truncates the last year. Main CEA E80 also says 75. Describing the period as ending before the 74th birthday drops that entire last year from the description.",
+  "impact": {
+    "size": "none",
+    "basis": "Only text headings change. No age filter, calculated probability or output changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
