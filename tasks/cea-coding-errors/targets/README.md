@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 387 |
-| Units audited by two model families | 264 of 387 |
-| Findings | 301 |
+| Units audited by two model families | 265 of 387 |
+| Findings | 302 |
 | Confirmed twice | 70 |
 | Confirmed once | 192 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 19 |
+| Unreviewed | 20 |
 
 ## Models
 
@@ -64,7 +64,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-supplemental-adjustments`](givewell-support-supplemental-adjustments/README.md) | Supplemental intervention-level adjustments (public) | `givewell-itn-2026`, `givewell-vas`, `givewell-new-incentives` | 1 | 6 of 6 | 4 of 6 | 4 | 1 of 4 |
 | [`givewell-support-vas-all-cause-mortality`](givewell-support-vas-all-cause-mortality/README.md) | GiveWell, Analysis of all-cause mortality rate, December 2024 (public) | `givewell-vas` | 1 | 4 of 4 | 1 of 4 | 0 | 0 of 0 |
 | [`givewell-support-vas-baseline-coverage`](givewell-support-vas-baseline-coverage/README.md) | GiveWell, Analysis of baseline VAS coverage, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 1 of 1 | 1 | 0 of 1 |
-| [`givewell-support-vas-codelivery-coverage`](givewell-support-vas-codelivery-coverage/README.md) | Counterfactual VAS coverage estimates for codelivery grant, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
+| [`givewell-support-vas-codelivery-coverage`](givewell-support-vas-codelivery-coverage/README.md) | Counterfactual VAS coverage estimates for codelivery grant, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 1 of 1 | 2 | 0 of 2 |
 | [`givewell-support-vas-cost-chad`](givewell-support-vas-cost-chad/README.md) | GiveWell, Nutrition International cost per supplement estimates for Chad, 2024 (public) | `givewell-vas` | 1 | 5 of 5 | 3 of 5 | 2 | 0 of 2 |
 | [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 33 of 33 | 18 of 33 | 14 | 0 of 14 |
 | [`givewell-support-vas-cost-nutrition-international-2022`](givewell-support-vas-cost-nutrition-international-2022/README.md) | Nutrition International rough cost per supplement estimates [2022] (public) | `givewell-vas` | 1 | 3 of 3 | 1 of 3 | 0 | 0 of 0 |
