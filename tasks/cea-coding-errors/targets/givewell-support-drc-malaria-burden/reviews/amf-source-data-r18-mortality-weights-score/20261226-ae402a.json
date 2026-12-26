@@ -1,0 +1,25 @@
+{
+  "finding": "amf-source-data-r18-mortality-weights-score",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently tracing H95 to R7 and R18. Mortality G is already a factor in H. Weighting by G again squares its contribution in the numerator, while every adjacent metric uses population D. The reported funded score 4480.27 even exceeds the largest funded priority mean 3320.02. It cannot be the corresponding population-weighted aggregation. The same column shift occurs for unfunded zones. The national score R17 also uses D.",
+  "impact_check": "Using D as the weight with the original funded and unfunded boundaries, recalc.py gives R18 4480.266619 to 2103.440065 and R19 750.7414802 to 280.2903874. Independent sums over the zone records agree. Both scores have no dependents. Summary C23 stays −0.25 and Malaria burden (MAP vs AMF) J12 stays −0.08770061308.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data!R18",
+      "formula": "=SUMPRODUCT(H5:H378,G5:G378)/SUM(G5:G378)"
+    },
+    {
+      "cell": "AMF Source Data!R19",
+      "formula": "=SUMPRODUCT(H379:H523,G379:G523)/SUM(G379:G523)"
+    },
+    {
+      "cell": "AMF Source Data!R17",
+      "formula": "=SUMPRODUCT($H$5:$H$523,$D$5:$D$523)/SUM($D$5:$D$523)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
