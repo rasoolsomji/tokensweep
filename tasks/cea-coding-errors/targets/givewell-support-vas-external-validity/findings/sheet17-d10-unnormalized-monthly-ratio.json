@@ -1,0 +1,156 @@
+{
+  "id": "sheet17-d10-unnormalized-monthly-ratio",
+  "snapshot": "bb250b9e840a",
+  "unit": "sheet17-r0001-r0038",
+  "category": "logic-slip",
+  "cells": [
+    "Sheet17!D10:R10",
+    "Sheet17!D19:R19",
+    "Sheet17!D28:R28",
+    "Sheet17!D37:R37",
+    "Sheet17!D46:R46",
+    "Sheet17!D55:R55",
+    "Supplementary calculations for !C10:K10",
+    "Supplementary calculations for !C19:K19",
+    "Supplementary calculations for !C28:K28",
+    "Supplementary calculations for !C37:K37",
+    "Supplementary calculations for !C46:K46",
+    "Supplementary calculations for !C55:K55",
+    "Supplementary calcs for studies!C13:T13",
+    "Supplementary calcs for studies!C22:T22",
+    "Supplementary calcs for studies!C31:T31",
+    "Supplementary calcs for studies!C40:T40",
+    "Supplementary calcs for studies!C49:T49",
+    "Supplementary calcs for studies!C58:T58",
+    "Supplementary calcs for studies!C67:T67",
+    "Child mortality rates!C10:Z10"
+  ],
+  "claim": "The age split multiplies the mean over all eleven months by the early-to-late monthly ratio, so the resulting groups do not have the specified ratio when the assumption is varied.",
+  "evidence": [
+    {
+      "cell": "Sheet17!C8",
+      "value": "Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds"
+    },
+    {
+      "cell": "Sheet17!D8",
+      "value": 1
+    },
+    {
+      "cell": "Sheet17!D9",
+      "formula": "=D7/11"
+    },
+    {
+      "cell": "Sheet17!D10",
+      "formula": "=5*D9*D8"
+    },
+    {
+      "cell": "Sheet17!D11",
+      "formula": "=D4-sum(D5:D6,D10)"
+    },
+    {
+      "cell": "Supplementary calculations for !C19",
+      "formula": "=5*C18*C17"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C67",
+      "formula": "=5*C66*C65"
+    },
+    {
+      "cell": "Child mortality rates!C10",
+      "formula": "=5*C9*C8"
+    }
+  ],
+  "expected": "For post-neonatal deaths P and monthly ratio r, assign P × 5r/(5r + 6) to ages 1–5 months, leaving P × 6/(5r + 6) for ages 6–11 months.",
+  "proposed_fix": [
+    {
+      "cell": "Sheet17!D10:R10",
+      "formula": "=5*D7*D8/(5*D8+6)"
+    },
+    {
+      "cell": "Sheet17!D19:R19",
+      "formula": "=5*D16*D17/(5*D17+6)"
+    },
+    {
+      "cell": "Sheet17!D28:R28",
+      "formula": "=5*D25*D26/(5*D26+6)"
+    },
+    {
+      "cell": "Sheet17!D37:R37",
+      "formula": "=5*D34*D35/(5*D35+6)"
+    },
+    {
+      "cell": "Sheet17!D46:R46",
+      "formula": "=5*D43*D44/(5*D44+6)"
+    },
+    {
+      "cell": "Sheet17!D55:R55",
+      "formula": "=5*D52*D53/(5*D53+6)"
+    },
+    {
+      "cell": "Supplementary calculations for !C10:K10",
+      "formula": "=5*C7*C8/(5*C8+6)"
+    },
+    {
+      "cell": "Supplementary calculations for !C19:K19",
+      "formula": "=5*C16*C17/(5*C17+6)"
+    },
+    {
+      "cell": "Supplementary calculations for !C28:K28",
+      "formula": "=5*C25*C26/(5*C26+6)"
+    },
+    {
+      "cell": "Supplementary calculations for !C37:K37",
+      "formula": "=5*C34*C35/(5*C35+6)"
+    },
+    {
+      "cell": "Supplementary calculations for !C46:K46",
+      "formula": "=5*C43*C44/(5*C44+6)"
+    },
+    {
+      "cell": "Supplementary calculations for !C55:K55",
+      "formula": "=5*C52*C53/(5*C53+6)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C13:T13",
+      "formula": "=5*C10*C11/(5*C11+6)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C22:T22",
+      "formula": "=5*C19*C20/(5*C20+6)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C31:T31",
+      "formula": "=5*C28*C29/(5*C29+6)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C40:T40",
+      "formula": "=5*C37*C38/(5*C38+6)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C49:T49",
+      "formula": "=5*C46*C47/(5*C47+6)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C58:T58",
+      "formula": "=5*C55*C56/(5*C56+6)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C67:T67",
+      "formula": "=5*C64*C65/(5*C65+6)"
+    },
+    {
+      "cell": "Child mortality rates!C10:Z10",
+      "formula": "=5*C7*C8/(5*C8+6)"
+    }
+  ],
+  "explanation": "C8 compares months 1–5 directly with months 6–11. The calculation assumes equal monthly populations (also stated at Child mortality rates B15). Five months at r times the later rate and six months at that rate give 5r + 6 units. D10 instead assigns the fraction 5r/11, which would work for a multiplier relative to the overall mean. For r = 1.5 this implies an early-to-late ratio of (7.5/5)/(3.5/6) = 2.57. For r above 2.2 it assigns more deaths than the whole post-neonatal total. The uniform default is explicitly acknowledged and works, but C10 and its counterparts recommend trying other values. The same arithmetic and labels recur in all four tabs.",
+  "impact": {
+    "size": "latent",
+    "basis": "With all ratios at 1, recalc.py leaves D11 at 15.84908005. Setting Sheet17 D8 to 1.5 gives D10 = 3.015926132 and D11 = 14.84377134. With the normalized split those become 2.457421293 and 15.40227618. External validity L8 is 0.005027174951 versus 0.005216325098. The copied VAD cells in External validity row 5 are unchanged, so there is no revised model input."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
