@@ -1,0 +1,52 @@
+{
+  "id": "supplements-delivered-d7-allocation-uses-target-population",
+  "snapshot": "f3ab467045d8",
+  "unit": "supplements-delivered-r0001-r0066",
+  "category": "label-mismatch",
+  "cells": [
+    "Supplements delivered!D7",
+    "Supplements delivered!D19",
+    "Supplements delivered!D32",
+    "Supplements delivered!D45",
+    "Supplements delivered!D59"
+  ],
+  "claim": "The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.",
+  "evidence": [
+    {
+      "cell": "Supplements delivered!D7",
+      "value": "Boucle du Mouhoun"
+    },
+    {
+      "cell": "Supplements delivered!J7",
+      "formula": "=E7*I7"
+    },
+    {
+      "cell": "Burkina Faso!C45",
+      "formula": "=SUM('Supplements delivered'!E7:E14)"
+    },
+    {
+      "cell": "Burkina Faso!C48",
+      "formula": "=SUM('Supplements delivered'!E19:E27)"
+    },
+    {
+      "cell": "Burkina Faso!C59",
+      "formula": "=sum(C44,C47,C50,C53,C56)/sum(C44:C57)"
+    },
+    {
+      "cell": "Burkina Faso!C60",
+      "formula": "=sum(C44,C47,C50,C53,C56)/sum(C44:C57)"
+    }
+  ],
+  "expected": "Describe the use of target population sizes in E for the split of Ministry of Health and World Bank spending. Keep the existing allocation formulas.",
+  "proposed_fix": [],
+  "explanation": "The D notes point to the allocation section on Burkina Faso. B43 there explicitly says target population, and E59 and E60 both describe allocating by target population size. All ten inputs for C59:C60 sum E, whereas the numbers of children reached in G and J for the unsupported rows have no consumers. Because every current I value is 82.1%, a ratio using J would happen to agree today. I tested a change in reach with the population held fixed to distinguish the two methods.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the notes need editing. As a diagnostic, recalc.py with H7 at 0.5 moved J7 from 276007.064 to 168092 while Burkina Faso C59 and C60 both stayed 0.3139729441. Summary C13 stayed 1.541092847 and C18:C22 were unchanged. No model value changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
