@@ -1,0 +1,27 @@
+{
+  "finding": "ni-spending-vs-budgets-h12-indirect-share-on-direct-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently. In the actual cited budget, G17 and G18 divide direct and indirect amounts by the same grand total. The target preserves that row order but H12 reads the next line. H15 currently reads H12, so changing H12 alone would count direct cost twice. The proposed three-cell fix restores the split. The remaining gap is separate. G19 in the source is blank even though its grand total includes interest, so I would not infer that an interest percentage was required.",
+  "impact_check": "recalc.py with H12 = G12/$G$15, H13 = G13/$G$15 and H15 = SUM(H12:H13) gives H12 0.1303685226 → 0.8691234665, H13 blank → 0.1303685226 and H15 0.9994919885 → 0.999491989. Adding the 0.0005080109508 interest share would bring H15 to 1. Calculations!B11 stays 0.9747887126 in both runs. The supporting-workbook rule suggests latent since H12 changes numerically and no model uses it. H15 does read H12, though H15 itself has no readers.",
+  "evidence": [
+    {
+      "cell": "NI spending vs. budgets!H12",
+      "formula": "=G13/G15"
+    },
+    {
+      "source": "1m29LbCwCZ",
+      "cell": "GiveWell_Chad Budget per year!G17",
+      "formula": "=+F17/$F$20"
+    },
+    {
+      "source": "1m29LbCwCZ",
+      "cell": "GiveWell_Chad Budget per year!G18",
+      "formula": "=+F18/$F$20"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
