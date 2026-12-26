@@ -1,0 +1,57 @@
+{
+  "id": "new-incentives-rct-b1-misstates-tab-purpose",
+  "snapshot": "92832cac1b89",
+  "unit": "new-incentives-rct-r0001-r0018",
+  "category": "label-mismatch",
+  "cells": [
+    "New Incentives RCT!B1"
+  ],
+  "claim": "The introduction says the tab estimates how treatment effect size relates to coverage, but its only calculation estimates self-report bias in control-group coverage.",
+  "evidence": [
+    {
+      "cell": "New Incentives RCT!B1",
+      "value": "What is this? This tab estimates the relationship between vaccine coverage and treatment effect size using data from the New Incentives RCT"
+    },
+    {
+      "cell": "New Incentives RCT!C6",
+      "value": "Unadjusted endline coverage estimates in the control group"
+    },
+    {
+      "cell": "New Incentives RCT!C13",
+      "value": "Reporting bias adjustment"
+    },
+    {
+      "cell": "New Incentives RCT!F14",
+      "formula": "=D11"
+    },
+    {
+      "cell": "New Incentives RCT!F17",
+      "formula": "=F16*F14"
+    },
+    {
+      "cell": "New Incentives RCT!C18",
+      "value": "Implied adjustment due to reporting bias"
+    },
+    {
+      "cell": "New Incentives RCT!F18",
+      "formula": "=(F15/F17)-1"
+    }
+  ],
+  "expected": "Describe the comparison of observed and expected BCG scarring used to estimate the bias in reported vaccination coverage.",
+  "proposed_fix": [
+    {
+      "cell": "New Incentives RCT!B1",
+      "value": "This tab estimates self-report bias in vaccination coverage in the New Incentives RCT control group by comparing observed and expected BCG scarring."
+    }
+  ],
+  "explanation": "The B1 note explains why the trial matters to the wider analysis. The opening sentence specifically says what this tab estimates. It contains only control-group coverage and scar information, with no treatment-group coverage, estimated treatment effect or relationship fitted to effect sizes. I traced all three formulas to the single reporting correction described at C13. The parent model also calls the value at H218 an adjustment for self-report bias.",
+  "impact": {
+    "size": "none",
+    "basis": "Recalc.py with a revised B1 left F18 at -0.2768959436, MICS F12 at 0.2171755235 and MICS F24 at 0.4415068089. No model input changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
