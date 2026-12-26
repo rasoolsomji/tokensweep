@@ -1,0 +1,21 @@
+{
+  "finding": "drc-i66-zero-usage-division",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently noticed the division by row 46 while tracing consumers of the age-three and age-four zeros. With no private or other net use, both 46 and 51 vanish for these ages. The overlap must then be zero. Distributing the nonnegative product over MAX cancels the denominators for positive inputs and extends to this boundary. Tested on Côte d'Ivoire, where the 4.54% input is a pasted estimate that can vary.",
+  "impact_check": "With current inputs, filling MAX(I37*I$46,I32*I$51) across and down I66:M68 preserved L66 = 0.02477663276 and H92 = −0.150935943. Setting Inputs from CEA!L24 = 0 alone produced #DIV/0! in L66:L68 and H92. With the same input and the fix, L66:M68 all became zero and H92 and Inputs from CEA!L32 were −0.09452814328. No present model transfer changes.",
+  "evidence": [
+    {
+      "cell": "Côte dIvoire!L66",
+      "formula": "=L32*L$46*MAX((L37/L32),(L$51/L$46))"
+    },
+    {
+      "cell": "Inputs from CEA!L24",
+      "value": 0.0454
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
