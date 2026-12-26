@@ -1,0 +1,25 @@
+{
+  "finding": "coverage-c8-third-dose-wrong-cohort",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found this independently while reconciling the two Herrera rows. C7 gives 26,386 recipients from 28,753 entrants. D8 accounts for those same 26,386 children exactly (24,978 dosed + 1,181 missed + 59 dead + 168 excluded). The eligible denominator after exclusions is 26,159. C8 starts with the dosed group, leaving a numerator of 23,570 that contradicts the quoted 24,978. Starting both expressions at 26,386 restores the stated method.",
+  "impact_check": "recalc.py with C8 = (26386-1181-59-168)/(26386-168-59) gives 0.9522847562 → 0.9548530143 and G17 0.8817054658 → 0.8818559933. Used that G17 directly for givewell-vas Inputs!H167. The finding used a slightly different 0.8818560676 in step two. I get Main CEA!I153 6.851640881 → 6.850655601 and AM153 13.01602859 → 13.014129. The greatest relative changes across I:AO were S153 1.370433022 → 1.370161749 and S174 55005.779 → 55016.66938 (about 0.0198% each). Small impact stands.",
+  "evidence": [
+    {
+      "cell": "Coverage!C7",
+      "formula": "=(28753-135-93-2139)/(28753-135-93)"
+    },
+    {
+      "cell": "Coverage!C8",
+      "formula": "=(24978-1181-59-168)/(24978-168-59)"
+    },
+    {
+      "cell": "Coverage!G17",
+      "formula": "=sumproduct(C3:C14,G3:G14)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
