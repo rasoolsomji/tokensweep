@@ -1,0 +1,29 @@
+{
+  "finding": "summary-j14-overall-average-stops-at-2022",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I independently found the J16 truncation comparing the overall scar result against the annual data used for cost per infant. I then verified J14 as well. J8 explicitly includes December 2023. The May 2020 start for scars is explained in the notes, but the last source and weight cells both have date 44896 (December 2022). I14 and I16 use the omitted 2023 records. Extending both ends to the December 2023 columns while retaining the two different start dates aligns them with J13 and J17.",
+  "impact_check": "Recalc.py moved J14 from 0.8946158497 to 0.8812314088 and J16 from 0.983721826 to 0.9920414844. I34 stayed 0.6772192557 and Source Indicators X37 stayed 0.8509. Neither corrected cell has a formula reader, and the cost workbook takes F16:I16 individually, so the error is confined to the monitoring summary.",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!J16",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!$J11:$AO11,$E$4:$AJ$4)/sum($E$4:$AJ$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!AJ2",
+      "value": 44896
+    },
+    {
+      "cell": "Summary through Dec 2023!AV2",
+      "value": 45261
+    },
+    {
+      "cell": "Summary through Dec 2023!J14",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!$H20:$AO20,$C$4:$AJ$4)/sum($C$4:$AJ$4)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
