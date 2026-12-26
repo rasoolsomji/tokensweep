@@ -1,0 +1,29 @@
+{
+  "finding": "nigeria-b74-unpaired-mics-denominator",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently. E27 contributes 6.8 to the weighted denominator but the missing E29 is treated as zero by SUMPRODUCT. The A42 note explains that MICS has no direct malaria estimate and E45 uses an all-cause proxy instead. That proxy is absent here. The other country checks have paired observations for their positively weighted terms. Retaining B:D is a reproducible comparison on the same source base.",
+  "impact_check": "recalc.py using B:D in both sums changes B74 from 0.2629857988 to 0.2920133558 and B76 from 0.4602251479 to 0.5110233726. B78 remains 0.75 and the nine model transfers in row 52 remain unchanged.",
+  "evidence": [
+    {
+      "cell": "Nigeria!E27",
+      "formula": "=102-34"
+    },
+    {
+      "cell": "Nigeria!E29",
+      "value": "-"
+    },
+    {
+      "cell": "Nigeria!E42",
+      "value": 0.1
+    },
+    {
+      "cell": "Nigeria!B74",
+      "formula": "=sumproduct(B29:F29,B42:F42)/sumproduct(B27:F27,B42:F42)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
