@@ -1,0 +1,33 @@
+{
+  "finding": "amf-source-data-ko-j2-rank-reads-text-column",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently from the mismatch between the 519-row rank range and this 19-zone extract. I matched all 19 zone names to the national table and compared the population, inputs, score and priority fields. The national H column contains exactly those numeric scores. In this extract H is text and G is the score. Ranking against the local G values would give provincial positions, incompatible with J1. The national K formula and all 19 ranks confirm the cross-sheet reference.",
+  "impact_check": "Changing J2:J20 to rank each G score against 'Copy of AMF Source Data'!$H$5:$H$523 in recalc.py replaced every #N/A with the corresponding national position. For example J2 became 51, J10 became 442 and J11 became 309. There are no rank readers. DRC - KO C51 stayed -0.3384071745 and C33 stayed -0.04574962763. Nothing changes in the nets model.",
+  "evidence": [
+    {
+      "cell": "AMF Source Data - KO!J1",
+      "value": "Rank in DRC"
+    },
+    {
+      "cell": "AMF Source Data - KO!J2",
+      "formula": "=RANK(G2,$H$5:$H$523)"
+    },
+    {
+      "cell": "AMF Source Data - KO!H5",
+      "value": "1) Élevé 1"
+    },
+    {
+      "cell": "Copy of AMF Source Data!K55",
+      "value": 51
+    },
+    {
+      "cell": "Copy of AMF Source Data!K5",
+      "formula": "=RANK(H5,$H$5:$H$523)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
