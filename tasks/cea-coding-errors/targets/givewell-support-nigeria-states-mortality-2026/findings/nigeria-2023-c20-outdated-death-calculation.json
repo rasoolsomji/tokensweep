@@ -1,0 +1,52 @@
+{
+  "id": "nigeria-2023-c20-outdated-death-calculation",
+  "snapshot": "c4816abfa780",
+  "unit": "nigeria-2023-r0001-r0031",
+  "category": "label-mismatch",
+  "cells": [
+    "Nigeria 2023!C20"
+  ],
+  "claim": "The note on C20 describes deriving deaths from age-specific rates and populations, but this tab builds the numerator directly from GBD death counts.",
+  "evidence": [
+    {
+      "cell": "Nigeria 2023!E14",
+      "formula": "=filter('GBD 2023'!$H:$H,'GBD 2023'!$D:$D=E2,'GBD 2023'!$C:$C=\"1 to 5 months\")"
+    },
+    {
+      "cell": "GBD 2023!E29",
+      "value": "Deaths"
+    },
+    {
+      "cell": "GBD 2023!F29",
+      "value": "Number"
+    },
+    {
+      "cell": "Nigeria 2023!E18",
+      "formula": "=E16-E17"
+    },
+    {
+      "cell": "Nigeria 2023!E19",
+      "formula": "=E18+E14+E15"
+    },
+    {
+      "cell": "Nigeria 2023!E20",
+      "formula": "=E19/E11"
+    },
+    {
+      "cell": "GBD 2021 Nigeria w comparison!E12",
+      "formula": "=(E5*E9+E6*E10)/100000"
+    }
+  ],
+  "expected": "Update only the C20 note. Describe subtracting under-one deaths from under-five deaths, adding the counts for ages 1–5 and 6–11 months, and dividing by the matching population.",
+  "proposed_fix": [],
+  "explanation": "The explanation about backing out deaths using mortality rates and population estimates is identical to the C12 note on the 2021 comparison tab, where row 12 actually multiplies two age-specific rates by population. In 2023 the four filters in rows 14–17 return counts, with no mortality rates as inputs. For example, E14 retrieves the Benue death count in H29. Population first enters the mortality calculation as the denominator in row 20. Although the note describes a possible alternative, it would send a reader trying to reproduce the 2023 estimate to different inputs and age bands.",
+  "impact": {
+    "size": "none",
+    "basis": "The correction is confined to the note. recalc.py gives Benue E19 = 4184.622066 and E11 = 1587785.786, hence E20 = 0.002635507953. These and the other state outputs stay unchanged. No model transfer changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

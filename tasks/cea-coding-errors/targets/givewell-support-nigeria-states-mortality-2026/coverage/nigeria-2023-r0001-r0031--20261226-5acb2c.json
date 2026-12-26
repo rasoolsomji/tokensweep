@@ -1,0 +1,33 @@
+{
+  "unit": "nigeria-2023-r0001-r0031",
+  "snapshot": "c4816abfa780",
+  "completed": true,
+  "checked": "Checked all 742 formulas. Rebuilt all 481 FILTER results across 37 distinct locations by state and age, checking uniqueness, both sexes, 2023, measure, units, point estimate and bounds in the three GBD tables. Independently reconstructed rows 10–11, 18–20 and 28–29, including 11-state and 13-state population weighting. Maximum relative difference from the snapshot was below 5e-10. Checked age nesting, totals and shares, row 14 on the comparison tab, the adjustment and summary links and the nets transfers at rows 131, 139 and 147. No numeric literals outside formulas. Independently rediscovered and reviewed inputs-n131-unweighted-state-mortality in givewell-itn-2026.",
+  "not_checked": "No external GBD release or grant documentation checked. Used embedded data and model snapshots.",
+  "findings": [
+    "nigeria-2023-c20-outdated-death-calculation"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Nigeria 2023!AD20",
+      "suspicion": "Overall is blank although D20, P20 and the older AD13 are populated.",
+      "why_dismissed": "The 13 other states are used individually. No formula reads AD20 and no combined model column requires it. The other empty aggregate cells likewise do not interrupt any state calculation."
+    },
+    {
+      "cells": "Nigeria 2023!AE20",
+      "suspicion": "Both Abia and Borno have recommendations for different rates.",
+      "why_dismissed": "AE20 and AH20 are explicitly raw estimates. Separate adjustment tabs use them and feed the summary. The model row citing this raw tab uses rounded raw rates for all 13 states."
+    },
+    {
+      "cells": "Nigeria 2023!E28:AQ31",
+      "suspicion": "No readers of the shares or incidence rates.",
+      "why_dismissed": "These are additional outputs. The shares use total population and incidence is explicitly a rate per 100,000, so an incidence over 100,000 does not violate a probability bound."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The README's near match of nets N131 to Taraba U20 is incidental. N131 and O131 are the rounded means of Q20:AC20 and E20:O20. N139 and O139 match the corresponding sums of row 11 rounded to whole children.",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
