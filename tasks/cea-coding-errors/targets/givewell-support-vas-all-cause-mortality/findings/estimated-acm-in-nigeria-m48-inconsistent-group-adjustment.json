@@ -1,0 +1,73 @@
+{
+  "id": "estimated-acm-in-nigeria-m48-inconsistent-group-adjustment",
+  "snapshot": "0894f5183b39",
+  "unit": "estimated-acm-in-nigeria-r0001-r0048",
+  "category": "hardcoded-value",
+  "cells": [
+    "Estimated ACM in Nigeria!M48"
+  ],
+  "claim": "The pasted All States adjustment in M48 is a population-weighted mean of state adjustments, breaking the M = L/D − 1 relationship in both preceding state groups and every state.",
+  "evidence": [
+    {
+      "cell": "Estimated ACM in Nigeria!M6",
+      "value": "Adjustment"
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!D46",
+      "value": 0.105127278575032
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!L46",
+      "value": 0.110537042677927
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!M46",
+      "value": 0.0514591852487996
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!D47",
+      "value": 0.105851368911403
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!L47",
+      "value": 0.117822742280347
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!M47",
+      "value": 0.113096065663211
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!A48",
+      "value": "All States"
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!D48",
+      "value": 0.095169179154653
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!L48",
+      "value": 0.104069350669058
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!M48",
+      "value": 0.0979408483899606
+    }
+  ],
+  "expected": "As for both other groups, the adjustment applied to the group's GBD rate D48 should recover the group's weighted estimate L48. This implies 9.35195%.",
+  "proposed_fix": [
+    {
+      "cell": "Estimated ACM in Nigeria!M48",
+      "formula": "=L48/D48-1"
+    }
+  ],
+  "explanation": "For all 37 states and both grouped rows 46 and 47, D times (1 + M) reproduces L to export precision. The D and L group figures themselves reproduce using C population weights for the named members in all three groups. Only M48 changes the order of operations. Its 9.79408% is exactly the C-weighted mean of M7:M43. Applying that to D48 overshoots L48. An average state adjustment could be useful separately, but M46 and M47 would then be 6.80034% and 10.50799% instead of 5.14592% and 11.30961%. Nothing in the shared header or group notes indicates a change of definition for the final group. whence found no independent source for M48.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with M48 = L48/D48-1 changes 0.09794084839 to 0.09351947336. Summary All-cause Mortality Rat!K13:AE13 are unchanged. M48 has no readers and the model takes individual state adjustments from summary row 13. No model input changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
