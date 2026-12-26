@@ -1,0 +1,60 @@
+{
+  "id": "helen-keller-spending-k150-budget-used-in-allocation",
+  "snapshot": "f3ab467045d8",
+  "unit": "helen-keller-spending-r0127-r0195",
+  "category": "label-mismatch",
+  "cells": [
+    "Helen Keller spending!K150"
+  ],
+  "claim": "The K150 note calls the Nigerian budget comparison-only, yet K151 and K152 set the regional management shares used in FY25 and FY26 cost estimates.",
+  "evidence": [
+    {
+      "cell": "Helen Keller spending!K150",
+      "value": "Nigeria (ext.)"
+    },
+    {
+      "cell": "Helen Keller spending!K151",
+      "value": 9916733
+    },
+    {
+      "cell": "Helen Keller spending!L168",
+      "formula": "=K151/($M$151-$L$151)"
+    },
+    {
+      "cell": "Helen Keller spending!L169",
+      "formula": "=L168*$D$165"
+    },
+    {
+      "cell": "Helen Keller spending!L170",
+      "formula": "=K152/($M$152-$L$152)"
+    },
+    {
+      "cell": "Helen Keller spending!I177",
+      "formula": "=L169"
+    },
+    {
+      "cell": "Helen Keller spending!D183",
+      "formula": "=D181*$I$177"
+    },
+    {
+      "cell": "Helen Keller spending!D184",
+      "formula": "=D180+D182+D183"
+    },
+    {
+      "cell": "Forward-looking adjustment (202!K8",
+      "formula": "='Helen Keller spending'!D184"
+    }
+  ],
+  "expected": "Explain in K150 that FY25 and FY26 national budgets determine regional management allocations, and that state projections supply the underlying local costs.",
+  "proposed_fix": [],
+  "explanation": "The shared K150/K156 note says the figures appear only for comparison because Nigeria is modeled by state. This fits the population series at K156. The national budgets, however, enter the country denominator via M151:M152 and the Nigerian numerator via L168 and L170. The resulting amounts pass through I177:J177 to all eleven states. The state-by-state approach and the allocation both operate. Whence matches the two budgets to the preceding workbook, and I175 explicitly describes the allocation, so the correction belongs in the K150 note.",
+  "impact": {
+    "size": "none",
+    "basis": "The note edit has no numerical effect. To test the claim, I changed only K151 from 9,916,733 to 10,000,000 in recalc.py. I177 moved from 655,843.10 to 659,943.75, the Adamawa FY25 budget from 1,083,700.53 to 1,084,120.86 and Summary C13 from 1.541092847 to 1.541032106. This was a dependency test. There is no proposed input change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
