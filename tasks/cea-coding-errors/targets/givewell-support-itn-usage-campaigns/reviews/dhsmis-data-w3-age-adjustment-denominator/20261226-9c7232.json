@@ -1,0 +1,33 @@
+{
+  "finding": "dhsmis-data-w3-age-adjustment-denominator",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently. For Chad the survey gives 33.3% overall and 36.4% for ages 0–4. W21 computes the gap as a fraction of 36.4. Although this is a valid measure of the shortfall relative to children, Main CEA I44 uses I42 × (1 + I43) with I43 copied from Inputs I26. That operation requires the increase relative to the all-age baseline. Only 36.4/33.3 − 1 converts 33.3 to 36.4. I followed W through the survey summary and the weighted adjustment and checked the parallel MICS Q formula. Repetition across surveys does not resolve the mismatch with the operation in the model.",
+  "impact_check": "Recalc.py with only W3:W135 and MICS Q3:Q16 corrected changes W21 from 0.08516483516 to 0.09309309309 and Aggregated estimates D54 from 0.1238130829 to 0.1532980079. I entered that value in Inputs I26 and K26:AC26 of givewell-itn-2026. I left J26 alone because its distinct value is not traced to this estimate. Across 20 columns Main CEA row 239 rises by 2.27% to 2.60%. Ituri L239 moves from 17.46647272 to 17.92094716 and L260 from 3328.194917 to 3243.792038. This supports moderate impact.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!G21",
+      "value": 33.3
+    },
+    {
+      "cell": "DHSMIS data!H21",
+      "value": 36.4
+    },
+    {
+      "cell": "DHSMIS data!W21",
+      "formula": "=IFERROR((H21-$G21)/H21,\"-\")"
+    },
+    {
+      "cell": "MICS data!Q3",
+      "formula": "=(H3-$G3)/H3"
+    },
+    {
+      "cell": "Aggregated estimates!D43",
+      "formula": "=SUMPRODUCT(D39:D42,C39:C42)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

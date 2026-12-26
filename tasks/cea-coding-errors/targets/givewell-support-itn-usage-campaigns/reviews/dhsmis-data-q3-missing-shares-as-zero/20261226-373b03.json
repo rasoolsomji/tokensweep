@@ -1,0 +1,33 @@
+{
+  "finding": "dhsmis-data-q3-missing-shares-as-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently in the Angola and Burkina Faso rows. SUM ignores the dashes in O and P and returns zero, so IFERROR never substitutes the intended missing marker. The same missing surveys are skipped by the separate input averages. I counted 87 pairs of dashes, 43 fully numeric pairs and three with one numeric component. The count guard distinguishes missing pairs from reported zeros and preserves those partial observations. N13 is blank, which lets the false zero pass into the non-campaign proportion as well.",
+  "impact_check": "With IF(COUNT(O3:P3)=0,\"-\",SUM(O3:P3)) filled down, recalc.py moves Q136 from 2.829323308 to 8.180434783 and Q137 from 2.236363636 to 7.028571429. S13 becomes a dash and S136 changes from 0.3289234549 to 0.3360739648. Q136:Q137 and S136 have no readers. S6 and S14 remain 0.4537037037 and 0.6191709845, and the usage, people-per-net and under-five estimates are unchanged. There is no revised input to transfer.",
+  "evidence": [
+    {
+      "cell": "DHSMIS data!O4",
+      "value": "-"
+    },
+    {
+      "cell": "DHSMIS data!P4",
+      "value": "-"
+    },
+    {
+      "cell": "DHSMIS data!Q4",
+      "formula": "=IFERROR(SUM(O4:P4),\"-\")"
+    },
+    {
+      "cell": "DHSMIS data!Q136",
+      "formula": "=AVERAGE(Q3:Q135)"
+    },
+    {
+      "cell": "DHSMIS data!S13",
+      "formula": "=IFERROR(Q13/(100-N13),\"-\")"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
