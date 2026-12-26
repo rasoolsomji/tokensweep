@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 387 |
-| Units audited by two model families | 256 of 387 |
-| Findings | 295 |
+| Units audited by two model families | 257 of 387 |
+| Findings | 296 |
 | Confirmed twice | 70 |
 | Confirmed once | 191 |
 | Disputed | 18 |
 | Refuted | 3 |
-| Unreviewed | 13 |
+| Unreviewed | 14 |
 
 ## Models
 
@@ -42,7 +42,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-itn-usage-campaigns`](givewell-support-itn-usage-campaigns/README.md) | GW's analysis of ITN usage following mass campaigns, December 2024 | `givewell-itn-2026` | 1 | 23 of 23 | 17 of 23 | 16 | 4 of 16 |
 | [`givewell-support-malaria-income-effect`](givewell-support-malaria-income-effect/README.md) | Malaria income effect size, April 2023 (public) | `givewell-smc`, `givewell-itn-2026` | 1 | 6 of 6 | 5 of 6 | 2 | 0 of 2 |
 | [`givewell-support-moral-weights`](givewell-support-moral-weights/README.md) | GW's moral weights and discount rate (public) | `givewell-smc`, `givewell-itn-2026`, `givewell-vas`, `givewell-new-incentives` | 1 | 2 of 2 | 1 of 2 | 1 | 0 of 1 |
-| [`givewell-support-new-incentives-cost-per-infant`](givewell-support-new-incentives-cost-per-infant/README.md) | New Incentives cost per infant immunized [May 2024] (public) | `givewell-new-incentives` | 1 | 5 of 5 | 1 of 5 | 0 | 0 of 0 |
+| [`givewell-support-new-incentives-cost-per-infant`](givewell-support-new-incentives-cost-per-infant/README.md) | New Incentives cost per infant immunized [May 2024] (public) | `givewell-new-incentives` | 1 | 5 of 5 | 2 of 5 | 1 | 0 of 1 |
 | [`givewell-support-new-incentives-coverage-surveys`](givewell-support-new-incentives-coverage-surveys/README.md) | GiveWell's analysis of vaccination coverage found in New Incentives' coverage surveys [November 2024] | `givewell-new-incentives` | 1 | 3 of 3 | 2 of 3 | 3 | 0 of 3 |
 | [`givewell-support-new-incentives-etiology`](givewell-support-new-incentives-etiology/README.md) | GW's analysis of disease etiology for lower respiratory infections and meningitis [October 2024] | `givewell-new-incentives` | 1 | 2 of 2 | 1 of 2 | 2 | 0 of 2 |
 | [`givewell-support-new-incentives-monitoring`](givewell-support-new-incentives-monitoring/README.md) | New Incentives monitoring results [January 2024] (public) | `givewell-new-incentives` | 1 | 6 of 6 | 2 of 6 | 2 | 0 of 2 |
