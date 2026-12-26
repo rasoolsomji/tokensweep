@@ -1,0 +1,21 @@
+{
+  "finding": "mozambique-b78-fixed-indirect-multiplier",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently in Nigeria. B76 is the product of B74 and 1+B75, so B76/1.75 recovers B74 only for today's B75. There is no reason to reconstruct B74 from a fixed factor. In the binding case B77/B74−1 is the value that makes the resulting total equal the cap. The same problem is reproducible in the DRC where B76 is already close to its cap.",
+  "impact_check": "With recalc.py setting DRC B75 to 1, B76 reaches 0.8341550687. B78 is 0.6783450134 as written versus 0.9181085868 using B74. Also tested Nigeria with B75 = 0.72 and B77 = 0.45. The current formula raises the assumption to 0.7409641102, whereas using B74 yields 0.7111190112. At current inputs the cap is nonbinding and no model transfer changes.",
+  "evidence": [
+    {
+      "cell": "Nigeria!B76",
+      "formula": "=B74*(1+B75)"
+    },
+    {
+      "cell": "Nigeria!B78",
+      "formula": "=if(B76>B77,B77/(B76/1.75)-1,B75)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
