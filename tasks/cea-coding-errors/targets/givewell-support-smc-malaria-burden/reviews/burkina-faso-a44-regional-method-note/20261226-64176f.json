@@ -1,0 +1,29 @@
+{
+  "finding": "burkina-faso-a44-regional-method-note",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently on South Sudan. A44 describes a proportional all-age scaling step. Only the national GBD rate is calculated there. G49 uses the MAP all-age contrast while H49 compares under-five LBD estimates. G50 weights them 90/10 and G52 retains 30% of that contrast. I checked row 44 across all country templates and found only a national formula on each, with SUMPRODUCT and regression in the later rows. The local A42 and A51 explanations agree with that calculation.",
+  "impact_check": "Recalc.py gives South Sudan G49 = -0.5731110321, G50 = -0.5523370024 and G52 = 279.5850166. As a check, taking G51 to -1 gives the adjusted national rate 335.1137307. The proposed text edit leaves 279.5850166 and the copied model input 280 unchanged.",
+  "evidence": [
+    {
+      "cell": "South Sudan!G49",
+      "formula": "=G38/D38-1"
+    },
+    {
+      "cell": "South Sudan!H49",
+      "formula": "=H34/E34-1"
+    },
+    {
+      "cell": "South Sudan!G50",
+      "formula": "=sumproduct(G49:H49,G42:H42)"
+    },
+    {
+      "cell": "South Sudan!G52",
+      "formula": "=$C$47*(1+G50*(1+G51))"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
