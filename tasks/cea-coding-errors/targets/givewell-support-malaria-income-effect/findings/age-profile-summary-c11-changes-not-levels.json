@@ -1,0 +1,49 @@
+{
+  "id": "age-profile-summary-c11-changes-not-levels",
+  "snapshot": "94a9200f7ce6",
+  "unit": "age-profile-summary-r0001-r0023",
+  "category": "label-mismatch",
+  "cells": [
+    "Age profile summary!C11"
+  ],
+  "claim": "C11 describes a ratio of two rates, but D11 divides the percentage point change in the child spleen rate by the percentage point change in malaria incidence.",
+  "evidence": [
+    {
+      "cell": "Age profile summary!C11",
+      "value": "Ratio of childhood splenomelagy (age range unspecified) to malaria incidence at all ages"
+    },
+    {
+      "cell": "Age profile summary!C9",
+      "value": "Basis value: percentage point change in malaria incidence"
+    },
+    {
+      "cell": "Age profile summary!D9",
+      "value": 10
+    },
+    {
+      "cell": "Age profile summary!D10",
+      "value": 28.8
+    },
+    {
+      "cell": "Age profile summary!D11",
+      "formula": "=D10/D9"
+    }
+  ],
+  "expected": "Label the 2.88 as the ratio of percentage point changes in the child spleen rate and all-age malaria incidence.",
+  "proposed_fix": [
+    {
+      "cell": "Age profile summary!C11",
+      "value": "Percentage point change in the child spleen rate per percentage point increase in all-age malaria incidence"
+    }
+  ],
+  "explanation": "The quoted regression result in the C9 and C10 notes describes an associated change of 28.8 points for a 10-point increase in incidence. No baseline levels appear. The resulting slope cannot determine the ratio of levels without a further assumption about the intercept. Rows 20–23 actually compare incidence levels, so applying the same description to this benchmark can lead a reader to interpret 2.88 as a measured relative rate. This concerns the description only, leaving the use of the benchmark to inform a judgment intact.",
+  "impact": {
+    "size": "none",
+    "basis": "I edited the text in recalc.py. D11 remained 2.88 and Main calcs D40 and D43 remained 0.005808838951 and 0.006454265501. Neither model receives a revised input."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
