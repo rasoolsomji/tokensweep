@@ -1,0 +1,35 @@
+{
+  "finding": "sheet1-l8-negative-years-since-survey",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently by checking the regression interval for each country. DHS By country confirms Kenya at 63.6% in 2022. C7 fixes the analysis at 2021. A relative weight of 1.1 alone might be intentional, but the negative interpolation coefficient violates the stated minimum and pushes coverage above both the observation and the pooled mean. Both zero elapsed years and an absolute one-year distance fix the direction. The data cannot distinguish which method the authors would choose.",
+  "impact_check": "Flooring L8 at zero with recalc.py lowered D11 from 0.4888888889 to 0.4872359551 and L16 from 0.6425382716 to 0.6285617978. ABS instead gave 0.6142676768 for L16. Putting the zero-floor results in all 33 VAS Inputs I169:AO169 moved Main CEA P153 from 79.13069972 to 79.11688195 and P174 from 952.6231438 to 952.7895195, the largest movements at about 0.0175%. Kenya itself has no model column. If only L15 is bounded below by 5%, L16 becomes 0.6286444444 and all copied inputs stay unchanged.",
+  "evidence": [
+    {
+      "source": "1wWl8Ncqz2",
+      "cell": "DHS By country!C21",
+      "value": "2022 DHS"
+    },
+    {
+      "source": "1wWl8Ncqz2",
+      "cell": "DHS By country!D21",
+      "value": 63.6
+    },
+    {
+      "cell": "Sheet1!L8",
+      "formula": "=$D7-L5"
+    },
+    {
+      "cell": "Sheet1!L15",
+      "formula": "=$D13+((L8/$D9)*($D14-$D13))"
+    },
+    {
+      "cell": "Sheet1!L16",
+      "formula": "=L6+(($D11-L6)*L15)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
