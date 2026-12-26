@@ -1,0 +1,65 @@
+{
+  "id": "supplementary-calcs-for-studies-c65-disconnected-infectious-split",
+  "snapshot": "bb250b9e840a",
+  "unit": "supplementary-calcs-for-studies-r0042-r0068",
+  "category": "hardcoded-value",
+  "cells": [
+    "Supplementary calcs for studies!C65:T65"
+  ],
+  "claim": "All 18 infectious-disease age splits stay fixed at 1 when the component categories follow the shared assumption, allowing infectious deaths at 6–59 months to exceed the parent total.",
+  "evidence": [
+    {
+      "cell": "Supplementary calcs for studies!D38",
+      "formula": "=$C$11"
+    },
+    {
+      "cell": "Supplementary calcs for studies!D47",
+      "formula": "=$C$11"
+    },
+    {
+      "cell": "Supplementary calcs for studies!D56",
+      "formula": "=$C$11"
+    },
+    {
+      "cell": "Supplementary calcs for studies!D61",
+      "formula": "=D34-(D43+D52)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!D64",
+      "formula": "=D37-(D46+D55)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!D65",
+      "value": 1
+    },
+    {
+      "cell": "Supplementary calcs for studies!T65",
+      "value": 1
+    },
+    {
+      "cell": "Supplementary calcs for studies!D67",
+      "formula": "=5*D66*D65"
+    },
+    {
+      "cell": "Supplementary calcs for studies!D68",
+      "formula": "=D61-sum(D62:D63,D67)"
+    }
+  ],
+  "expected": "Use the shared input C11 in row 65 as in the component blocks, so the age split preserves the identity between infectious deaths and the parent less both exclusions.",
+  "proposed_fix": [
+    {
+      "cell": "Supplementary calcs for studies!C65:T65",
+      "formula": "=$C$11"
+    }
+  ],
+  "explanation": "Rows 61–64 define infectious deaths by subtracting maternal/neonatal and nutritional deaths from the broader total for each age group. Thus D68 should equal D41 minus D50 and D59. Since all three component blocks in D use the same ratio, even a distinct infectious-disease assumption cannot explain a different split of their residual. Notes invite sensitivity tests. With C11 at 1.5, D41 is 6740.206 and D50 and D59 are 613.702 and 903.335. D68 stays 7571.727, above its parent. This occurs in column D and persists after fixing both the previously reported first-column links and the monthly ratio calculation. Neither earlier repair links row 65.",
+  "impact": {
+    "size": "latent",
+    "basis": "At the current 1 the proposed link leaves External validity AG10 at 0.7512943929. With C11=1.5 recalc.py gives D68 of 7571.726807 versus 5223.168815 with the link, and AG10 of 0.8619739752 versus 0.750328111. With the two earlier fixes applied first, linking row 65 still changes D68 from 7571.726807 to 6527.923255, exactly the residual, and AG10 from 0.7966078638 to 0.7509089301. The copied deficiency inputs on External validity row 5 do not move."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
