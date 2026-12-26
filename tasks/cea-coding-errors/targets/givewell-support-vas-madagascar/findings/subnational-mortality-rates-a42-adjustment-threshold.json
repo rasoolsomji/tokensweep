@@ -1,0 +1,44 @@
+{
+  "id": "subnational-mortality-rates-a42-adjustment-threshold",
+  "snapshot": "ae7a28867078",
+  "unit": "counterfactual-vas-coverage-r0001-r0023",
+  "category": "label-mismatch",
+  "cells": [
+    "Subnational mortality rates!A42"
+  ],
+  "claim": "The A42 note uses 1 as the dividing line for higher versus lower mortality, but D42 subtracts 1 from the ratio so its dividing line is zero.",
+  "evidence": [
+    {
+      "cell": "Subnational mortality rates!A42",
+      "value": "Implied mortality adjustment for children 6-59 months old"
+    },
+    {
+      "cell": "Subnational mortality rates!D42",
+      "formula": "=D41/D40-1"
+    },
+    {
+      "cell": "Subnational mortality rates!D40",
+      "value": 35.90909091
+    },
+    {
+      "cell": "Subnational mortality rates!D41",
+      "value": 33.43428196
+    },
+    {
+      "cell": "Subnational mortality rates!C31",
+      "formula": "=C30/C29"
+    }
+  ],
+  "expected": "Describe positive values as higher mortality, negative values as lower and zero as equality.",
+  "proposed_fix": [],
+  "explanation": "The earlier note at A31 correctly uses 1 for the unshifted mortality ratios. D42 expresses a fractional change instead. At parity the formula gives zero and at 20% higher mortality it gives 0.2. The note classifies both as lower because both fall below 1. The linked model describes the current negative adjustment as lower mortality, consistent with retaining the calculation.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the explanation changes. As a check, setting D41 to D40*1.2 in recalc.py changed D42 from -0.06891873031 to +0.2, still below the stated threshold despite higher target mortality. Editing the note cannot change either copied output."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
