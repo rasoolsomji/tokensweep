@@ -18,13 +18,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Cote dIvoire!B13` | [Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote ](#cote-divoire-b13-label-copied-from-row-9) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Forward-looking adjustment (202!K26:T26, Forward-looking adj` | [The FY27 state budget notes claim a regional management allocation that the formulas omit, while the explanatory notes describe missing data even though the spending sheet lists a management total.](#forward-looking-adjustment-202-k26-fy27-management-note) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Summary!L10:L11, Summary!R10:R11, Summary!AE11, Summary!AF10` | [The Nigerian projection notes still describe a 2022–23 baseline, while the national change they apply uses expenses and supplements through mid-2024.](#summary-l10-nigeria-baseline-period) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Supplements delivered!H146, Supplements delivered!H145` | [The note explaining imputed survey coverage for Diffa is on Dosso's H146, while Diffa's H145 has only the standard survey citation.](#supplements-delivered-h146-diffa-note-on-dosso) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!L161` | [The Nigeria 2022 block cites a Mali survey in L161 where the population and administrative coverage notes identify the October 2023 annual report.](#supplements-delivered-l161-mali-source-in-nigeria) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!E15:E27` | [All 13 distinct population entries for Burkina Faso round 2 in 2022 cite the same three source cells D30–D32.](#supplements-delivered-e15-short-population-citation) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!E97:E102` | [The source notes for all three Mali regional populations cite one cell per round, K3 for the first and K4 for the second, although each round has three distinct counts.](#supplements-delivered-e97-mali-regional-source-cells) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Nigeria (national)!C13, Nigeria (national)!C18` | [Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.](#nigeria-national-c13-grants-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Helen Keller spending!K150` | [The K150 note calls the Nigerian budget comparison-only, yet K151 and K152 set the regional management shares used in FY25 and FY26 cost estimates.](#helen-keller-spending-k150-budget-used-in-allocation) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Madagascar!B17` | [Madagascar B17 describes grants in Kenya while C17 totals the Madagascar column of the spending table.](#madagascar-b17-grants-labelled-kenya) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Supplements delivered!H146, Supplements delivered!H145` | [The note explaining imputed survey coverage for Diffa is on Dosso's H146, while Diffa's H145 has only the standard survey citation.](#supplements-delivered-h146-diffa-note-on-dosso) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Supplements delivered!I122` | [The note on I122 says only one Niger coverage survey was available for 2022–23, but its median includes separate second-round surveys from both years.](#supplements-delivered-i122-stale-survey-count) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Supplements delivered!D7, Supplements delivered!D19, Supplem` | [The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.](#supplements-delivered-d7-allocation-uses-target-population) | 0 confirm, 0 refute, 0 unclear |
 
@@ -313,6 +313,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Read the three notes and followed the formula. The note shared by L10, R10, L11 and R11 and the note on AE11 both say the forward-looking adjustment is 'the nationwide average percentage change from 2022-23 costs to 2025 costs'; the note on AF10 says 'the change from 2022-3 to 2025'. The number they describe is AF11 = (AF10-AF9)/AF9, and AF9 is 'Nigeria (national)'!C30 = C22/C27, where C22 adds the row labelled 'Helen Keller's total 2022-mid 2023 spending in Nigeria' to the row labelled 'Helen Keller's total mid 2023-mid 2024 spending in Nigeria', and C27 is built on 'Supplements delivered in Helen Keller-supported areas, 2022-mid-2024'. So the baseline of the change runs to mid-2024, a year later than the notes say. The row headings were brought up to date (A9 '2022 to mid-2024', A11 '% change from 2022-mid-2024 to estimated 2025'), and the earlier workbook in sources/17STqrH5qj has the old headings (A9 '2022 to mid-2023', A11 '% change from 2022-3 to estimated 2025'), which is where the notes' wording comes from: the headings were revised when the extra year of data was added and the three notes were not. I checked whether '2022-23' could be read loosely enough to cover the new period; it cannot, since the added block is July 2023 to June 2024 and the headings themselves now distinguish the two. A reader who trusted the notes would misdate the baseline by a year, so label-mismatch with impact none is the right filing.
 
+### supplements-delivered-h146-diffa-note-on-dosso
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!H146, Supplements delivered!H145`
+
+**Claim.** The note explaining imputed survey coverage for Diffa is on Dosso's H146, while Diffa's H145 has only the standard survey citation.
+
+**Evidence.**
+
+- `Supplements delivered!D145`: `value 'Diffa'`
+- `Supplements delivered!D146`: `value 'Dosso'`
+- `Supplements delivered!H145`: `value 0.86`
+- `Supplements delivered!H146`: `value 0.86`
+- `Campaign results!B238`: `value 'Diffa'`
+- `Campaign results!B239`: `value 'Dosso'`
+- `Campaign results!T238`: `value 0.86`
+- `Campaign results!T239`: `value 0.86`
+
+**Expected.** Place the Diffa exclusion and imputation explanation on H145 and use the ordinary survey citation on H146. Keep both values.
+
+**Explanation.** The region-specific text on H146 names Diffa and says it was excluded for security reasons, so its coverage was assumed equal to other non-Niamey regions. Every other row of the round, including H145, carries just the Table 16 citation. D145 and E145 match the Diffa source row (211517 children) and D146 and E146 match Dosso (766338). whence and direct inspection confirm 0.86 for both. The exceptional note is displaced by one row, leaving the reader unable to distinguish imputed and reported coverage at Diffa's cell.
+
+**Impact basis.** Swapping the note texts leaves H145 and H146 at 0.86 in recalc.py. Their median contribution and Summary!J13 = 0.4866138955 are unchanged. No model transfer changes.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Checked the Niger 2023 round 2 rows in snapshot/cells and their notes. Column D reads Agadez in row 144, Diffa in row 145 and Dosso in row 146. One note is shared by H144, H145 and H147 to H151: the plain citation of the Niger S2 2023 survey, Table 16, p. 37. H146 alone has a different note, which begins 'Note: Diffa was not included in the coverage survey for security reasons (p. 9), but we assume the same coverage as in the other non-Niamey regions'. So the explanation that a region's coverage is imputed sits on Dosso's cell, and Diffa's own cell, one row up, carries the ordinary citation as if 0.86 had been measured there. Both cells hold 0.86, so no number is affected, but the reader of H145 is not told that its value is an assumption, and the reader of H146 is told something about another region. I looked for a way the placement could be intended: the note names Diffa explicitly, row labels are unambiguous, and nothing else on row 146 concerns Diffa. A row was presumably inserted or the regions reordered after the note was written (in the 2022 round 2 block above, Diffa also sits between Agadez and Dosso). The note should move to H145 and H146 should take the shared citation. Category and impact (none) are right.
+
 ### supplements-delivered-l161-mali-source-in-nigeria
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!L161`
@@ -474,29 +499,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The July 2023 to June 2024 finance table separates Kenya (H4) from Madagascar (I4). The nonzero entries in I16:I22 sum to 347908, whereas H16:H22 sum to 2219. C18 and C19 use I for the rest of Madagascar spending, and C20 includes C17 in the Madagascar total. No other location template calls these Kenya grants, and no note indicates an intentional cross-country allocation.
 
 **Impact basis.** Only the B17 text changes. recalc.py gives C17 = 347908, C20 = 1250302.597, C33 = 0.783306434 and Summary H13 = 0.8289748553. The formulas and the value copied to vitamin A Inputs N18 are unaffected.
-
-### supplements-delivered-h146-diffa-note-on-dosso
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!H146, Supplements delivered!H145`
-
-**Claim.** The note explaining imputed survey coverage for Diffa is on Dosso's H146, while Diffa's H145 has only the standard survey citation.
-
-**Evidence.**
-
-- `Supplements delivered!D145`: `value 'Diffa'`
-- `Supplements delivered!D146`: `value 'Dosso'`
-- `Supplements delivered!H145`: `value 0.86`
-- `Supplements delivered!H146`: `value 0.86`
-- `Campaign results!B238`: `value 'Diffa'`
-- `Campaign results!B239`: `value 'Dosso'`
-- `Campaign results!T238`: `value 0.86`
-- `Campaign results!T239`: `value 0.86`
-
-**Expected.** Place the Diffa exclusion and imputation explanation on H145 and use the ordinary survey citation on H146. Keep both values.
-
-**Explanation.** The region-specific text on H146 names Diffa and says it was excluded for security reasons, so its coverage was assumed equal to other non-Niamey regions. Every other row of the round, including H145, carries just the Table 16 citation. D145 and E145 match the Diffa source row (211517 children) and D146 and E146 match Dosso (766338). whence and direct inspection confirm 0.86 for both. The exceptional note is displaced by one row, leaving the reader unable to distinguish imputed and reported coverage at Diffa's cell.
-
-**Impact basis.** Swapping the note texts leaves H145 and H146 at 0.86 in recalc.py. Their median contribution and Summary!J13 = 0.4866138955 are unchanged. No model transfer changes.
 
 ### supplements-delivered-i122-stale-survey-count
 

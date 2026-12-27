@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 523 of 1392 |
+| Units audited at least once | 528 of 1392 |
 | Units audited by two model families | 335 of 1392 |
-| Findings | 386 |
+| Findings | 391 |
 | Confirmed twice | 70 |
-| Confirmed once | 222 |
+| Confirmed once | 224 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 74 |
+| Unreviewed | 77 |
 
 ## Models
 
@@ -37,7 +37,7 @@ Cost-effectiveness models.
 | [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 1 of 17 | 0 of 17 | 0 | 0 of 0 |
 | [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 10 of 12 | 0 of 12 | 10 | 0 of 10 |
 | [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 7 of 14 | 0 of 14 | 3 | 0 of 3 |
-| [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 1 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 3 of 5 | 0 of 5 | 3 | 0 of 3 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
 | [`givewell-new-incentives-ors`](givewell-new-incentives-ors/README.md) | GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public) | 1 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
 | [`givewell-ors-zinc-bauchi`](givewell-ors-zinc-bauchi/README.md) | CHAI ORS/Zinc CEA - updated costs January 2024 (public) | 1 | 2 of 25 | 0 of 25 | 0 | 0 of 0 |
@@ -56,7 +56,7 @@ Cost-effectiveness models.
 | [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 0 of 21 | 0 of 21 | 0 | 0 of 0 |
 | [`aim-digital-self-help`](aim-digital-self-help/README.md) | Ambitious Impact, "Treating depression with guided digital self-help programs", S5 CEA (2025) | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`aim-education-information`](aim-education-information/README.md) | Ambitious Impact, "2024 SDG – CEA – #48 – Education information" | 2 | 2 of 2 | 0 of 2 | 3 | 0 of 3 |
-| [`aim-kangaroo-care`](aim-kangaroo-care/README.md) | Ambitious Impact, "2024 - Replication - #25 Kangaroo care (KC) - S5 CEA" | 2 | 1 of 11 | 0 of 11 | 0 | 0 of 0 |
+| [`aim-kangaroo-care`](aim-kangaroo-care/README.md) | Ambitious Impact, "2024 - Replication - #25 Kangaroo care (KC) - S5 CEA" | 2 | 3 of 11 | 0 of 11 | 2 | 0 of 2 |
 | [`aim-lead-paint`](aim-lead-paint/README.md) | Ambitious Impact, CEA - lead paint regulation (2020) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`aim-livelihoods-evaluator`](aim-livelihoods-evaluator/README.md) | Ambitious Impact, 2024 SDG – CEA – #26 Livelihoods evaluator (income and growth) new | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`aim-low-welfare-imports`](aim-low-welfare-imports/README.md) | Ambitious Impact, CEA: Imports to Meet UK Welfare Standards (2022) | 2 | 5 of 10 | 0 of 10 | 2 | 0 of 2 |
@@ -85,7 +85,7 @@ Cost-effectiveness models.
 | [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 0 of 34 | 0 of 34 | 0 | 0 of 0 |
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 0 of 13 | 0 of 13 | 0 | 0 of 0 |
-| [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 9 of 19 | 0 of 19 | 4 | 0 of 4 |
+| [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 10 of 19 | 0 of 19 | 4 | 0 of 4 |
 | [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 0 of 30 | 0 of 30 | 0 | 0 of 0 |
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 5 of 8 | 0 of 8 | 1 | 0 of 1 |
