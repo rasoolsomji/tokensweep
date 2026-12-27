@@ -1,0 +1,101 @@
+{
+  "id": "summary-all-cause-mortality-rat-j6-state-in-country-column",
+  "snapshot": "0894f5183b39",
+  "unit": "summary-all-cause-mortality-rat-r0001-r0013",
+  "category": "wrong-reference",
+  "cells": [
+    "Summary All-cause Mortality Rat!J6"
+  ],
+  "claim": "J6 in the Niger country column retrieves Niger State’s Nigerian survey rate by name alone, so J7 can fall back to the wrong country’s survey if the national observation is absent.",
+  "evidence": [
+    {
+      "cell": "Summary All-cause Mortality Rat!J1",
+      "value": "Niger"
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!AA1",
+      "value": "Niger"
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!J5",
+      "value": 0.11821
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!J6",
+      "value": 0.08097797798
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!AA6",
+      "value": 0.08097797798
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!J7",
+      "formula": "=IF(ISNUMBER(J5),J5,IF(ISNUMBER(J6),J6,0))"
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!J11",
+      "value": 0
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!AA11",
+      "value": 0.4
+    },
+    {
+      "cell": "Other mortality estimates!B12",
+      "value": "Niger"
+    },
+    {
+      "cell": "Other mortality estimates!C12",
+      "value": "Country"
+    },
+    {
+      "cell": "Other mortality estimates!E12",
+      "value": 118.21
+    },
+    {
+      "cell": "Other mortality estimates!G12",
+      "value": "No"
+    },
+    {
+      "cell": "Other mortality estimates!B29",
+      "value": "Niger"
+    },
+    {
+      "cell": "Other mortality estimates!C29",
+      "value": "State"
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!A33",
+      "value": "Niger"
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!B33",
+      "value": "North Central"
+    },
+    {
+      "cell": "Estimated ACM in Nigeria!K33",
+      "value": 0.080977977977978
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!J6",
+      "formula": "=iferror(filter('Estimated ACM in Nigeria'!$K$7:$K$43,'Estimated ACM in Nigeria'!$A$7:$A$43 = J$1),\"-\")"
+    }
+  ],
+  "expected": "Leave J6 as a dash, like the other country columns in row 6, and retain the Nigerian estimate at AA6 only.",
+  "proposed_fix": [
+    {
+      "cell": "Summary All-cause Mortality Rat!J6",
+      "value": "-"
+    }
+  ],
+  "explanation": "J3:J5 and J11 select national data. AA is the state column. The source distinguishes country and state in C12 and C29. Both headers say Niger, and the row 6 filter only tests the name against the Nigerian state list. Its K33 result therefore appears in two places. The AA5 note documents excluding national survey data from the state column. It does not explain the reverse fallback in J7. Every other country column has a dash on row 6. Although J5 and the zero weight at J11 protect the current output, the state observation is already mislocated in J6.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py setting J6 to a dash preserves J7 at 0.11821, J13 at 0.1148511318 and AA13 at 0.07882543655. With Other mortality estimates E12 set to 0, the same missing-data convention used at E9:E10, J7 incorrectly gives 0.08097797798 instead of 0 with the fix. The national survey has zero weight. Inputs P37 and AG37 remain 0.11 and 0.08, so no model values change."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
