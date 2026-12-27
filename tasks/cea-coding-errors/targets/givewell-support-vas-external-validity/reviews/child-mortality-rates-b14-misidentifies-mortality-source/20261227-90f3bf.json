@@ -1,0 +1,37 @@
+{
+  "finding": "child-mortality-rates-b14-misidentifies-mortality-source",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently when following B14 back to both GBD tables. The note twice names malaria. B2 and both lookup families specify all causes, and I independently matched all 24 pairs of counts and rates at that cause in 2019. A matched malaria pair could in principle estimate the same population but is not the pair the reader should look up.",
+  "impact_check": "A description-only change in recalc.py leaves C14 at 3702164.318 and the transferred External validity C5 at 0.3068666667. The age fraction is a separate numerical issue.",
+  "evidence": [
+    {
+      "cell": "Child mortality rates!B2",
+      "value": "Below, we estimate all-cause mortality in the population participating in VAS programs (6- to 59-month olds in the specified countries) based on estimates from the Global Burden of Disease Project (GBD)."
+    },
+    {
+      "cell": "Child mortality rates!C4",
+      "formula": "=index('GBD 2019 mortality data—HKI cou'!$A$1:$J$433,match(concatenate(C1,\"Under 5\",\"All causes\",\"Number\"),'GBD 2019 mortality data—HKI cou'!$B$1:$B$433&'GBD 2019 mortality data—HKI cou'!$D$1:$D$433&'GBD 2019 mortality data—HKI cou'!$E$1:$E$433&'GBD 2019 mortality data—HKI cou'!$F$1:$F$433,0),match(\"val\",'GBD 2019 mortality data—HKI cou'!$A$1:$J$1,0))"
+    },
+    {
+      "cell": "Child mortality rates!C13",
+      "formula": "=index('GBD 2019 mortality data—HKI cou'!$A$1:$J$433,match(concatenate(C1,\"Under 5\",\"All causes\",\"Rate\"),'GBD 2019 mortality data—HKI cou'!$B$1:$B$433&'GBD 2019 mortality data—HKI cou'!$D$1:$D$433&'GBD 2019 mortality data—HKI cou'!$E$1:$E$433&'GBD 2019 mortality data—HKI cou'!$F$1:$F$433,0),match(\"val\",'GBD 2019 mortality data—HKI cou'!$A$1:$J$1,0))"
+    },
+    {
+      "cell": "Child mortality rates!M4",
+      "formula": "=index('GBD 2019 state-level Nigeria da'!$A$1:$K$2273,match(\"All causes\"&\"Under 5\"&M$1&\"Deaths\"&\"Number\",'GBD 2019 state-level Nigeria da'!$A$1:$A$2273&'GBD 2019 state-level Nigeria da'!$C$1:$C$2273&'GBD 2019 state-level Nigeria da'!$D$1:$D$2273&'GBD 2019 state-level Nigeria da'!$E$1:$E$2273&'GBD 2019 state-level Nigeria da'!$F$1:$F$2273,0),match(\"Value\",'GBD 2019 state-level Nigeria da'!$A$1:$K$1,0))"
+    },
+    {
+      "cell": "Child mortality rates!M13",
+      "formula": "=index('GBD 2019 state-level Nigeria da'!$A$1:$K$2273,match(\"All causes\"&\"Under 5\"&M$1&\"Deaths\"&\"Rate (per 100,000)\",'GBD 2019 state-level Nigeria da'!$A$1:$A$2273&'GBD 2019 state-level Nigeria da'!$C$1:$C$2273&'GBD 2019 state-level Nigeria da'!$D$1:$D$2273&'GBD 2019 state-level Nigeria da'!$E$1:$E$2273&'GBD 2019 state-level Nigeria da'!$F$1:$F$2273,0),match(\"Value\",'GBD 2019 state-level Nigeria da'!$A$1:$K$1,0))"
+    },
+    {
+      "cell": "Child mortality rates!C14",
+      "formula": "=(54/59)*(C4/C13)*100000"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

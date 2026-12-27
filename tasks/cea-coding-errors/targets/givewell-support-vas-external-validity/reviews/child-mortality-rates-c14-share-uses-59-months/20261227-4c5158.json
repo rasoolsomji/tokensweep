@@ -1,0 +1,41 @@
+{
+  "finding": "child-mortality-rates-c14-share-uses-59-months",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently. Both lookup tables supply deaths and rates for all under-fives, so their quotient after scaling includes month zero. The neonatal counts are subtracted only in the death numerator. B14 explicitly assumes equal population in months 0 through 59. Omitting 0 would give 59 months but would require a different population base. The 54 selected months therefore account for 90%.",
+  "impact_check": "Recalc with 54/60 changes C14 from 3702164.318 to 3640461.58 and C15 from 15.66202829 to 15.9274864. Ebonyi M20 crosses 10.6 from 10.58520612 to 10.76461639. External validity C5 and N5 are unchanged. Separately tested the parallel expression in givewell-vas Inputs I34:AO34. Main CEA I153 goes from 6.851640881 to 6.946592421 and Adamawa Q153 from 7.813260623 to 7.949233915, with Q174 falling from 9647.922881 to 9482.893162. That model effect requires changing its own formula.",
+  "evidence": [
+    {
+      "cell": "Child mortality rates!B14",
+      "value": "Estimated population of 6-59 month olds"
+    },
+    {
+      "cell": "Child mortality rates!C14",
+      "formula": "=(54/59)*(C4/C13)*100000"
+    },
+    {
+      "cell": "Child mortality rates!C15",
+      "formula": "=(C11/C14)*1000"
+    },
+    {
+      "cell": "Child mortality rates!M1",
+      "value": "Ebonyi"
+    },
+    {
+      "cell": "Child mortality rates!M14",
+      "formula": "=(54/59)*(M4/M13)*100000"
+    },
+    {
+      "cell": "Child mortality rates!M20",
+      "formula": "=M18"
+    },
+    {
+      "cell": "Child mortality rates!M21",
+      "formula": "=M20/10.6"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
