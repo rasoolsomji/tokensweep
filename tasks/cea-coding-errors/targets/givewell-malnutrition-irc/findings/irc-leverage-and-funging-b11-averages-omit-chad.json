@@ -1,0 +1,69 @@
+{
+  "id": "irc-leverage-and-funging-b11-averages-omit-chad",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-leverage-and-funging-r0002-r0050",
+  "category": "range-error",
+  "cells": [
+    "IRC Leverage and funging!B11:F12"
+  ],
+  "claim": "The cost increase for children moving from government treatment to IRC averages the treatment-effect ratios over columns B to E of 'IRC Treatment effect', four of that tab's five countries; Chad, in column F, is left out, in every column including Chad's own.",
+  "evidence": [
+    {
+      "cell": "IRC Leverage and funging!C12",
+      "formula": "=C10*(average('IRC Treatment effect'!$B$9:$E$9)/average('IRC Treatment effect'!$B$7:$E$7)-1)"
+    },
+    {
+      "cell": "IRC Leverage and funging!C11",
+      "formula": "=C9*(average('IRC Treatment effect'!$B$8:$E$8)/average('IRC Treatment effect'!$B$6:$E$6)-1)"
+    },
+    {
+      "cell": "IRC Leverage and funging!B12",
+      "value": 9.676567474
+    },
+    {
+      "cell": "IRC Treatment effect!F5",
+      "value": "Chad"
+    },
+    {
+      "cell": "IRC Treatment effect!E5",
+      "value": "Niger"
+    },
+    {
+      "cell": "IRC Treatment effect!F9",
+      "value": 3.72
+    },
+    {
+      "cell": "IRC Treatment effect!F7",
+      "value": 2.89
+    },
+    {
+      "cell": "IRC Treatment effect!F8",
+      "value": 1.71
+    },
+    {
+      "cell": "IRC Treatment effect!F6",
+      "value": 1.69
+    }
+  ],
+  "expected": "The averages should run over all five country columns, B to F. For SAM the ratio of average IRC effect to average government effect is then 3.462 / 2.89 = 1.198 in place of 3.3975 / 2.89 = 1.176, so row 12 is 10.91 dollars in place of 9.68; for MAM row 11 is 0.309 in place of 0.300.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Leverage and funging!B11",
+      "formula": "=B9*(average('IRC Treatment effect'!$B$8:$F$8)/average('IRC Treatment effect'!$B$6:$F$6)-1)"
+    },
+    {
+      "cell": "IRC Leverage and funging!B12",
+      "formula": "=B10*(average('IRC Treatment effect'!$B$9:$F$9)/average('IRC Treatment effect'!$B$7:$F$7)-1)"
+    }
+  ],
+  "explanation": "Rows 11 and 12 scale the cost of supplies by how much more effective IRC treatment is than government treatment, 'proportional to the increase in treatment effect' (note on A11 and A12), using one average across the model's countries for all columns. 'IRC Treatment effect' has five country columns: DRC, Burkina Faso, Ethiopia (standing in for Somalia), Niger and Chad, in B to F. Every formula in rows 11 and 12 stops at column E. Chad has the largest IRC effect for SAM (3.72 against 3.23 to 3.55 elsewhere), so leaving it out lowers the SAM ratio from 1.198 to 1.176 and the row 12 cost by 11%. Chad's own column F uses the four-country average that excludes Chad. The tab heading for Chad ('Chad (Guera') and the range ending one column short suggest Chad was added after the formulas were written. Rows 11 and 12 feed the UNICEF/WFP and government spending lines (rows 23 and 24), which rise by up to 1.3%. The proposed fix shows column B; columns C to F take the same ranges.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with both averages extended to $B:$F in rows 11 and 12 of all five columns: B12 9.676567474 -> 10.90639723; 'IRC Main CEA'!B74:F74 change by -0.001%, -0.086%, -0.074%, -0.15% and -0.33% (Chad 8.162271839 -> 8.135431544); 'Simple CEA'!F35 8.10997583 -> 8.099622771 (-0.13%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
