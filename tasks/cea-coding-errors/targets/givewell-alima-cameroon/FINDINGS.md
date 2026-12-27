@@ -8,11 +8,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | moderate | `Simple CEA for CA!D13, Simple CEA for CA!D25, Simple CEA for` | [Three averages take rows from the wrong age group of the Consultation type BOTEC table: the under-5 treatment effect averages all thirteen rows (3 to 15) instead of the eight under-5 rows, and the over-5 mortality rate a](#simple-cea-for-ca-d13-averages-cross-age-groups) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Development effects estimate!E23` | [The weighted development benefit for the ANC column is a typed 0.04, while the other four columns of the row are weight times ratio; the ANC weight times its ratio is 0.2117 x 0.15 = 0.0318.](#development-effects-estimate-e23-typed-weighted-term) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `Consultation type BOTEC!B37` | [The uplift for development effects, which is defined as a proportion of under-5 mortality benefit, is applied to over-5 deaths averted as well; the other two places that use it (Population level BOTEC and Simple CEA for ](#consultation-type-botec-b37-development-effects-on-over-5-deaths) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Development effects estimate!B24` | [The total of the five weighted development benefits in row 23 also adds cell F2, an empty cell in the unrelated table at the top of the tab.](#development-effects-estimate-b24-stray-f2-in-total) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `People treated BOTEC!B29` | [The adjusted number of over-5 deaths averted adds the second adjustment factor instead of multiplying by it: B25*(100%+B26)+(100%+B27) gives 118.44 + 0.80 = 119.24, where the under-5 block's parallel formula multiplies b](#people-treated-botec-b29-plus-instead-of-times) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | moderate | `Simple CEA for CA!D13, Simple CEA for CA!D25, Simple CEA for` | [Three averages take rows from the wrong age group of the Consultation type BOTEC table: the under-5 treatment effect averages all thirteen rows (3 to 15) instead of the eight under-5 rows, and the over-5 mortality rate a](#simple-cea-for-ca-d13-averages-cross-age-groups) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Consultation type BOTEC!B37` | [The uplift for development effects, which is defined as a proportion of under-5 mortality benefit, is applied to over-5 deaths averted as well; the other two places that use it (Population level BOTEC and Simple CEA for ](#consultation-type-botec-b37-development-effects-on-over-5-deaths) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Number treated sense check w hi!B40` | [The total labelled 'exc psycosocial and health education' sums rows 25 to 38, and row 38 is psychosocial care; the 724 psychosocial sessions are included in the total the label says excludes them.](#number-treated-sense-check-w-hi-b40-total-includes-psychosocial) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Number treated sense check w hi!B42` | [The 'discount for double counting' is a positive 28.4%, and the estimate of unique patients multiplies consultations by (100% + discount), so it comes out larger than the number of consultations (35,956 from 28,000) inst](#number-treated-sense-check-w-hi-b42-double-counting-discount-added) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Consultation type BOTEC!H16` | ['Malaria as % total benefit' divides only the under-5 malaria row (H3) by all deaths averted, leaving out over-5 malaria (H11); the Simple CEA tab computes the same share with both rows and shows 10.6% where this cell sh](#consultation-type-botec-h16-malaria-share-under-5-only) | 0 confirm, 0 refute, 0 unclear |
@@ -21,6 +21,37 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `People treated BOTEC!A25:A26, People treated BOTEC!A28, Peop` | [In the over-5 block, rows 25 and 26 are labelled as being about under-5s, the notes in column D for rows 27 and 28 each describe the row above, and row 28's 'sense check' on under-5s sits among the over-5 steps and uses ](#people-treated-botec-a25-over-5-rows-labelled-under-5) | 0 confirm, 0 refute, 0 unclear |
 
 ---
+
+### simple-cea-for-ca-d13-averages-cross-age-groups
+
+**Confirmed once** · category `range-error` · impact `moderate` · author confidence `high` · cells `Simple CEA for CA!D13, Simple CEA for CA!D25, Simple CEA for CA!D26`
+
+**Claim.** Three averages take rows from the wrong age group of the Consultation type BOTEC table: the under-5 treatment effect averages all thirteen rows (3 to 15) instead of the eight under-5 rows, and the over-5 mortality rate and treatment effect start at row 10, the 'Under-5 Antenatal' row, instead of row 11.
+
+**Evidence.**
+
+- `Simple CEA for CA!D12`: `=average('Consultation type BOTEC'!D3:D10)`
+- `Simple CEA for CA!D13`: `=AVERAGE('Consultation type BOTEC'!E3:E15)`
+- `Simple CEA for CA!D11`: `=sum('Consultation type BOTEC'!B3:B10)`
+- `Simple CEA for CA!D24`: `=sum('Consultation type BOTEC'!B11:B15)`
+- `Simple CEA for CA!D25`: `=AVERAGE('Consultation type BOTEC'!D10:D15)`
+- `Simple CEA for CA!D26`: `=average('Consultation type BOTEC'!E10:E15)`
+- `Consultation type BOTEC!A10`: `value 'Under-5 Antenatal'`
+- `Consultation type BOTEC!A11`: `value 'Over-5 Malaria'`
+- `Consultation type BOTEC!D10`: `value 0.03`
+- `Consultation type BOTEC!E10`: `value 0.02`
+- `Simple CEA for CA!D25`: `value 0.007866666667`
+- `Simple CEA for CA!D40`: `value 7.956198039`
+
+**Expected.** D13 should average E3:E10 (0.44, not 0.463); D25 should average D11:D15 (0.34%, not 0.79%); D26 should average E11:E15 (0.50, not 0.42).
+
+**Explanation.** In 'Consultation type BOTEC' rows 3 to 10 are the under-5 conditions and rows 11 to 15 the over-5 ones. This tab's own counts respect that split: children under 5 treated is the sum of B3:B10 and people over 5 treated the sum of B11:B15, and the under-5 mortality rate averages D3:D10. The three other averages do not. The under-5 'average reduction in mortality from treatment' (D13) runs over E3:E15, so the five over-5 rows are mixed into the under-5 figure. The over-5 'average mortality rate' (D25) and 'average reduction in mortality' (D26) run over rows 10 to 15, one row too many at the top: row 10 is 'Under-5 Antenatal', whose mortality rate of 3% is between about 4 and 300 times the over-5 rates beside it (0.6%, 0.3%, 0.01%, 0.01%, 0.8%) and whose treatment effect of 2% is the lowest in the table. Including it more than doubles the over-5 mortality rate (0.79% against 0.34%) and lowers the over-5 treatment effect (0.42 against 0.50). Net, over-5 deaths averted come to 104 where the over-5 rows alone give 54, and under-5 deaths to 433 where the under-5 rows give 411.
+
+**Impact basis.** recalc.py with the three ranges corrected: D13 0.4630769231 -> 0.44, D14 432.7969943 -> 411.2290378, D25 0.007866666667 -> 0.00344, D26 0.42 -> 0.5, D27 104.2962954 -> 54.29468164, 'Simple CEA for CA'!D40 7.956198039 -> 7.181943794 (-9.73%). Taken one at a time the changes are -4.43% (D13), -6.22% (D25) and +2.11% (D26).
+
+**Proposed fix.** `Simple CEA for CA!D13` → `=AVERAGE('Consultation type BOTEC'!E3:E10)`; `Simple CEA for CA!D25` → `=AVERAGE('Consultation type BOTEC'!D11:D15)`; `Simple CEA for CA!D26` → `=average('Consultation type BOTEC'!E11:E15)`
+
+> **Review (gpt-6): confirmed, high confidence.** I checked whether antenatal care justified sharing row 10 between age groups. The mother's count is already included in row 14 via K8, while row 10 uses G8 and is included in neonatal deaths in B19. The source totals put over-fives in H11:H15. Changing just the under-five D10 from 3% to 2% nevertheless changes the over-five D25 from 0.00786667 to 0.0062. D13 similarly includes the five older rows even though the count and mortality factor multiplying it stop at row 10. The proposed boundaries align all three factors for each age group.
 
 ### development-effects-estimate-e23-typed-weighted-term
 
@@ -48,6 +79,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Development effects estimate!E23` → `=E22*E20`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently tracing the five contributions to B24. ANC has its own normalized weight E22 but no formula consumes it. The ratio of 0.12 to 0.8 agrees with E20's 15%, giving a contribution of 3.1755% at the present weight. Even rounding to whole percentage points would give 3%. The unpublished source concerns the relative benefit, whereas this weight comes from local beneficiary counts. No explanation for overriding their product appears here.
+
+### consultation-type-botec-b37-development-effects-on-over-5-deaths
+
+**Confirmed once** · category `logic-slip` · impact `small` · author confidence `medium` · cells `Consultation type BOTEC!B37`
+
+**Claim.** The uplift for development effects, which is defined as a proportion of under-5 mortality benefit, is applied to over-5 deaths averted as well; the other two places that use it (Population level BOTEC and Simple CEA for CA) apply it to under-5 value only.
+
+**Evidence.**
+
+- `Consultation type BOTEC!A37`: `value 'Over-5 deaths averted, after discounts + adjustments'`
+- `Consultation type BOTEC!B37`: `=B21*(100%+B28)*(100%+B29)*(100%+B30)*(100%+B31)*(100%+B32)*(100%+B33)`
+- `Consultation type BOTEC!A32`: `value 'Adjustment: additional impact through dev effects'`
+- `Consultation type BOTEC!B32`: `='Development effects estimate'!B24`
+- `Development effects estimate!A20`: `value 'Development benefits as a proportion of under-5 mortality benefit'`
+- `Population level BOTEC!A13`: `value 'Units of value from development effects, as a proportion of value from under-5 mortality effects'`
+- `Population level BOTEC!B14`: `=B12*(100%+B13)`
+- `Population level BOTEC!B25`: `=(B23+B14)/B3`
+- `Simple CEA for CA!D20`: `=D16*(100%+D19)`
+- `Consultation type BOTEC!B37`: `value 30.26270473`
+
+**Expected.** B37 should leave out the (100%+B32) term: 27.05 x 0.9 x 0.8 x 0.95 x 1.25 x 1.1 = 25.44 over-5 deaths after adjustments, not 30.26.
+
+**Explanation.** B32 is 'Development effects estimate'!B24, 19%, built in that tab from rows headed 'Development benefits as a proportion of under-5 mortality benefit': it is later-life income gains for children whose health improves, expressed as a share of the value of under-5 deaths averted. Rows 35, 36 and 37 apply one formula to neonatal, under-5 and over-5 deaths alike, so over-5 deaths averted (mostly adults treated for malaria and infections, and mothers at delivery) are also raised by 19% for development effects. The workbook's other two estimates treat the same parameter differently: 'Population level BOTEC' multiplies under-5 value by (100% + development effects) in row 14 and adds over-5 value without it in row 25, and 'Simple CEA for CA', which restates this tab, applies it to under-5 value in D20 and not to over-5 value in D29. So the same number is used with two meanings within the workbook, and the one in B37 does not fit its definition.
+
+**Impact basis.** recalc.py with the (100%+B32) term removed from B37: B37 30.26270473 -> 25.43797511, B39 48102.32652 -> 47750.12126, 'Consultation type BOTEC'!B45 8.439004652 -> 8.377214256 (-0.73%). 'Simple CEA for CA'!D40 does not change.
+
+**Proposed fix.** `Consultation type BOTEC!B37` → `=B21*(100%+B28)*(100%+B29)*(100%+B30)*(100%+B31)*(100%+B33)`
+
+> **Review (gpt-6): confirmed, medium confidence.** Found independently while following the age split from Simple CEA for CA back to Consultation type BOTEC rows 35–37. The common formula extends B32 to B21's over-five deaths as well. The source in Development effects estimate A24 defines the denominator as under-five mortality benefit, and both the population-level and simple estimates keep the older group outside that multiplier. No explanation extends the percentage to all ages in this approach. There is a secondary consequence for the descriptive mortality share in Simple CEA for CA D41. Its common development multiplier currently cancels. When updating B37, using the underlying B19:B21 counts there would preserve the mortality-only share.
 
 ### development-effects-estimate-b24-stray-f2-in-total
 
@@ -98,62 +158,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with B29 set to =B25*(100%+B26)*(100%+B27): B29 119.238166 -> 94.75053281, B30 15934.49534 -> 20052.65769, B35 1.527085284 -> 1.213471736, 'People treated BOTEC'!B37 7.339714823 -> 7.026101275 (-4.27%).
 
 **Proposed fix.** `People treated BOTEC!B29` → `=B25*(100%+B26)*(100%+B27)`
-
-### simple-cea-for-ca-d13-averages-cross-age-groups
-
-**Unreviewed** · category `range-error` · impact `moderate` · author confidence `high` · cells `Simple CEA for CA!D13, Simple CEA for CA!D25, Simple CEA for CA!D26`
-
-**Claim.** Three averages take rows from the wrong age group of the Consultation type BOTEC table: the under-5 treatment effect averages all thirteen rows (3 to 15) instead of the eight under-5 rows, and the over-5 mortality rate and treatment effect start at row 10, the 'Under-5 Antenatal' row, instead of row 11.
-
-**Evidence.**
-
-- `Simple CEA for CA!D12`: `=average('Consultation type BOTEC'!D3:D10)`
-- `Simple CEA for CA!D13`: `=AVERAGE('Consultation type BOTEC'!E3:E15)`
-- `Simple CEA for CA!D11`: `=sum('Consultation type BOTEC'!B3:B10)`
-- `Simple CEA for CA!D24`: `=sum('Consultation type BOTEC'!B11:B15)`
-- `Simple CEA for CA!D25`: `=AVERAGE('Consultation type BOTEC'!D10:D15)`
-- `Simple CEA for CA!D26`: `=average('Consultation type BOTEC'!E10:E15)`
-- `Consultation type BOTEC!A10`: `value 'Under-5 Antenatal'`
-- `Consultation type BOTEC!A11`: `value 'Over-5 Malaria'`
-- `Consultation type BOTEC!D10`: `value 0.03`
-- `Consultation type BOTEC!E10`: `value 0.02`
-- `Simple CEA for CA!D25`: `value 0.007866666667`
-- `Simple CEA for CA!D40`: `value 7.956198039`
-
-**Expected.** D13 should average E3:E10 (0.44, not 0.463); D25 should average D11:D15 (0.34%, not 0.79%); D26 should average E11:E15 (0.50, not 0.42).
-
-**Explanation.** In 'Consultation type BOTEC' rows 3 to 10 are the under-5 conditions and rows 11 to 15 the over-5 ones. This tab's own counts respect that split: children under 5 treated is the sum of B3:B10 and people over 5 treated the sum of B11:B15, and the under-5 mortality rate averages D3:D10. The three other averages do not. The under-5 'average reduction in mortality from treatment' (D13) runs over E3:E15, so the five over-5 rows are mixed into the under-5 figure. The over-5 'average mortality rate' (D25) and 'average reduction in mortality' (D26) run over rows 10 to 15, one row too many at the top: row 10 is 'Under-5 Antenatal', whose mortality rate of 3% is between about 4 and 300 times the over-5 rates beside it (0.6%, 0.3%, 0.01%, 0.01%, 0.8%) and whose treatment effect of 2% is the lowest in the table. Including it more than doubles the over-5 mortality rate (0.79% against 0.34%) and lowers the over-5 treatment effect (0.42 against 0.50). Net, over-5 deaths averted come to 104 where the over-5 rows alone give 54, and under-5 deaths to 433 where the under-5 rows give 411.
-
-**Impact basis.** recalc.py with the three ranges corrected: D13 0.4630769231 -> 0.44, D14 432.7969943 -> 411.2290378, D25 0.007866666667 -> 0.00344, D26 0.42 -> 0.5, D27 104.2962954 -> 54.29468164, 'Simple CEA for CA'!D40 7.956198039 -> 7.181943794 (-9.73%). Taken one at a time the changes are -4.43% (D13), -6.22% (D25) and +2.11% (D26).
-
-**Proposed fix.** `Simple CEA for CA!D13` → `=AVERAGE('Consultation type BOTEC'!E3:E10)`; `Simple CEA for CA!D25` → `=AVERAGE('Consultation type BOTEC'!D11:D15)`; `Simple CEA for CA!D26` → `=average('Consultation type BOTEC'!E11:E15)`
-
-### consultation-type-botec-b37-development-effects-on-over-5-deaths
-
-**Unreviewed** · category `logic-slip` · impact `small` · author confidence `medium` · cells `Consultation type BOTEC!B37`
-
-**Claim.** The uplift for development effects, which is defined as a proportion of under-5 mortality benefit, is applied to over-5 deaths averted as well; the other two places that use it (Population level BOTEC and Simple CEA for CA) apply it to under-5 value only.
-
-**Evidence.**
-
-- `Consultation type BOTEC!A37`: `value 'Over-5 deaths averted, after discounts + adjustments'`
-- `Consultation type BOTEC!B37`: `=B21*(100%+B28)*(100%+B29)*(100%+B30)*(100%+B31)*(100%+B32)*(100%+B33)`
-- `Consultation type BOTEC!A32`: `value 'Adjustment: additional impact through dev effects'`
-- `Consultation type BOTEC!B32`: `='Development effects estimate'!B24`
-- `Development effects estimate!A20`: `value 'Development benefits as a proportion of under-5 mortality benefit'`
-- `Population level BOTEC!A13`: `value 'Units of value from development effects, as a proportion of value from under-5 mortality effects'`
-- `Population level BOTEC!B14`: `=B12*(100%+B13)`
-- `Population level BOTEC!B25`: `=(B23+B14)/B3`
-- `Simple CEA for CA!D20`: `=D16*(100%+D19)`
-- `Consultation type BOTEC!B37`: `value 30.26270473`
-
-**Expected.** B37 should leave out the (100%+B32) term: 27.05 x 0.9 x 0.8 x 0.95 x 1.25 x 1.1 = 25.44 over-5 deaths after adjustments, not 30.26.
-
-**Explanation.** B32 is 'Development effects estimate'!B24, 19%, built in that tab from rows headed 'Development benefits as a proportion of under-5 mortality benefit': it is later-life income gains for children whose health improves, expressed as a share of the value of under-5 deaths averted. Rows 35, 36 and 37 apply one formula to neonatal, under-5 and over-5 deaths alike, so over-5 deaths averted (mostly adults treated for malaria and infections, and mothers at delivery) are also raised by 19% for development effects. The workbook's other two estimates treat the same parameter differently: 'Population level BOTEC' multiplies under-5 value by (100% + development effects) in row 14 and adds over-5 value without it in row 25, and 'Simple CEA for CA', which restates this tab, applies it to under-5 value in D20 and not to over-5 value in D29. So the same number is used with two meanings within the workbook, and the one in B37 does not fit its definition.
-
-**Impact basis.** recalc.py with the (100%+B32) term removed from B37: B37 30.26270473 -> 25.43797511, B39 48102.32652 -> 47750.12126, 'Consultation type BOTEC'!B45 8.439004652 -> 8.377214256 (-0.73%). 'Simple CEA for CA'!D40 does not change.
-
-**Proposed fix.** `Consultation type BOTEC!B37` → `=B21*(100%+B28)*(100%+B29)*(100%+B30)*(100%+B31)*(100%+B33)`
 
 ### number-treated-sense-check-w-hi-b40-total-includes-psychosocial
 
