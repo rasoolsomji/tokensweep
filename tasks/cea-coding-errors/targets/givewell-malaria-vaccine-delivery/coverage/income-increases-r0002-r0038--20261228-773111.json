@@ -1,0 +1,51 @@
+{
+  "unit": "income-increases-r0002-r0038",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read every row of the tab (it ends at row 38) and ran trace.py --brief on E4:M38: every formula row reads its own column or a $-fixed one, and no reference lands under a different column header. Followed each reference by label and unit: row 8/9 to Inputs rows 82/83 (GBD incidence rate per 100,000, both sexes; looked at the header of the GBD table at CF:CO, confirmed each of the five countries has exactly one 'Under 5' and one '5 to 14' row there, for 2023, and that all ten values in rows 8 and 9 equal the table's); rows 10/11 divide by 100000 to give cases per person per year; row 16 to 'Vaccine efficacy' row 93 (read that formula: efficacy by period weighted by months {6;6;12;12;12;12}, divided by 60, weighted by the shares of children receiving 4, 3 and 2 doses, times the IV/EV adjustments, so a five-year average, on the incidence not the mortality basis); row 22 to 'Children vaccinated' row 50 (grant divided by cost per child, where a child is one who gets at least one dose, the same base the dose shares in 'Vaccine efficacy' rows 14:17 use); row 24 = children x annual incidence x average efficacy x 5 years, against its note; rows 27, 29, 30, 32, 34, 37 to Inputs rows 129 to 133 and 140; rows 28, 31, 33, 35 (log transform, 15-year delay discount, 40-year annuity with payments at the start of each year, household multiplier) recomputed by hand from the stored values; rows 36 and 38 and their $ anchoring; and the only reader of the tab, CEA row 26, with how CEA rows 27, 30 and 39 use it. Compared the tab row by row by label with the Income increases tabs of the sister models givewell-gavi-malaria-vaccines and givewell-path-vaccine-threshold and with the income section of givewell-smc (Main CEA rows 75 to 112). The tab holds no typed numbers (checked the cells file); the constants inside formulas are 100000 and 5. Ran whence.py on Inputs!H122 and H129:H133 and read the cited workbook 1zeVV1nDmM 'Main calcs' rows 1 to 43. Ran unit.py --leads: no handoffs and no findings were filed on these rows. No finding survived.",
+  "not_checked": "Did not audit the rows this tab reads beyond reading their formulas and labels: 'Vaccine efficacy' rows 49 to 93, 'Children vaccinated' rows 8 to 50, Inputs rows 82, 83, 122 to 140 and the GBD tables belong to other units. Did not check the FILTER results in Inputs rows 125 and 126 against the GBD population table (they feed only the unused spillover rows here).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Income increases!I9:M9, I11:M11, H18, I19:M21, I23:M23",
+      "suspicion": "The spillover chain for 5-14-year-olds (incidence at age 5 to 14, the -69% coverage and transmission adjustment, the population ratio, the number exposed) is built but nothing reads it: rows 24, 36 and 38 count only cases averted in children under 5, so Inputs!H122 (and Inputs!H120:H121, which no cell reads at all) are wired to nothing. The path model's sister tab does carry these rows through to a 5-14 term.",
+      "why_dismissed": "Acknowledged in the workbook: the note on Inputs!E129 says 'we apply that annual figure only to malaria cases averted among vaccinated children under age 5', and row 36 is labelled 'among people under age 5'. The Gavi sister model types 0 for cases averted at age 5 to 14 with the notes 'We think spillover effects are unlikely...' and 'We're not modeling spillover impacts into the 5-14 age group'. The rows are leftovers of the SMC template, not a broken link."
+    },
+    {
+      "cells": "Income increases!F16, H16",
+      "suspicion": "The unit and the dash of row 16 are read from 'Vaccine efficacy' row 86 (the mortality aggregate) while I16:M16 read row 93 (the incidence aggregate).",
+      "why_dismissed": "Only the text cells are affected, and F86/H86 hold the same text ('%' and '-') as row 93 would give. The Gavi sister model has the same split (F94/H94 against I101). Untidy, no number involved."
+    },
+    {
+      "cells": "Income increases!I24:M24",
+      "suspicion": "Multiplying a 'five-year' effect by 5 might double count the period, or the children counted might not be the children the efficacy average describes.",
+      "why_dismissed": "'Vaccine efficacy' row 93 divides the month-weighted efficacy by 60, so it is an average annual reduction over the five years; times annual incidence times 5 gives cases over five years, as the note on E24 says. The child count is children receiving at least one dose ('Children vaccinated' row 22 is 100%), and row 93 weights by the shares receiving 4, 3 and 2 doses with nothing for one dose, so the bases agree. The Gavi sister model computes the same product."
+    },
+    {
+      "cells": "Income increases!H31, H33",
+      "suspicion": "Discounting by the 15-year delay and then taking a present value with payments at the start of each period might discount one year too few or too many.",
+      "why_dismissed": "H31 moves the annual gain to year 15 and pv(...,0,1) values 40 payments starting in that year, which is what the labels describe. The Gavi, PATH and SMC sister models use the identical pair of formulas."
+    },
+    {
+      "cells": "Income increases!I8:M8",
+      "suspicion": "Under-5 incidence is used as GBD reports it, while the Gavi sister model first adjusts incidence for subnational targeting and for other GiveWell grants (its rows 10 to 15), and this model's mortality side adjusts for SMC.",
+      "why_dismissed": "A difference in modelling between two models with different purposes (this one is hypothetical and illustrative); nothing in this workbook says an adjustment was intended here. Not a mechanical slip."
+    },
+    {
+      "cells": "Income increases!I17:M17",
+      "suspicion": "Row 17 (percentage-point reduction in incidence) is computed and read by nothing; row 24 might have been meant to read it.",
+      "why_dismissed": "Row 24 multiplies the same two factors inline (I10*I16). recalc.py with I24:M24 set to =I22*I17*5 leaves CEA!I39:M39 unchanged."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!H129",
+      "note": "The typed 0.00645 matches the cited workbook (1zeVV1nDmM 'Main calcs'!D43 = 0.006454265501, the row labelled 'for SMC', which leaves out the -10% external validity adjustment). The Gavi sister model (givewell-gavi-malaria-vaccines, Inputs!H147 = 0.0058088) takes the 'for nets' row D40 of the same workbook for the same parameter. Both models are dated November 2026 and nothing in either note says which row a vaccine model should use, so I could not tell whether the difference is intended. The note on E129 here (-70% from -25% and -60%) agrees with the source's D38 (=0.4*0.75-1)."
+    }
+  ],
+  "feedback": "A choice the instructions did not cover: while comparing with the sister target givewell-gavi-malaria-vaccines I noticed that the note on its Inputs!E147 describes a -55% replicability adjustment (-25% and -30%), while the value there (0.0058088) matches 'Main calcs'!D40 of the cited workbook, which applies -70% (D38 =0.4*0.75-1) and a further -10%. That is a possible stale note in another target; no finding is filed on that cell there. I did not file it because this cycle writes only under this target, and I did not audit that row. Someone auditing that target's Inputs rows may want to look.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
