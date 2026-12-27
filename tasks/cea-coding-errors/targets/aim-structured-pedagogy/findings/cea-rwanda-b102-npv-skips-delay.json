@@ -1,0 +1,110 @@
+{
+  "id": "cea-rwanda-b102-npv-skips-delay",
+  "snapshot": "b41a9a687dbf",
+  "unit": "cea-rwanda-r0051-r0102",
+  "category": "logic-slip",
+  "cells": [
+    "CEA (Rwanda)!B102:E102",
+    "CEA (SSA)!B104:E104"
+  ],
+  "claim": "The growth benefit rows leave years 1–4 blank, so NPV treats year 5 as year 1 and discounts both countries’ benefit streams four years too little.",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!B95",
+      "formula": "=ROUNDUP(B14/2,0)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B99",
+      "value": 1
+    },
+    {
+      "cell": "CEA (Rwanda)!E99",
+      "value": 4
+    },
+    {
+      "cell": "CEA (Rwanda)!F99",
+      "value": 5
+    },
+    {
+      "cell": "CEA (Rwanda)!G99",
+      "value": 6
+    },
+    {
+      "cell": "CEA (Rwanda)!F102",
+      "formula": "=F101-$B94"
+    },
+    {
+      "cell": "CEA (Rwanda)!G102",
+      "formula": "=G101-$B94"
+    },
+    {
+      "cell": "CEA (Rwanda)!B105",
+      "formula": "=B87"
+    },
+    {
+      "cell": "CEA (Rwanda)!B106",
+      "formula": "=NPV($B$58,102:102)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B106",
+      "value": 215515221.1
+    },
+    {
+      "cell": "CEA (Rwanda)!B58",
+      "value": 0.04
+    },
+    {
+      "cell": "CEA (Rwanda)!B74",
+      "value": 0
+    },
+    {
+      "cell": "CEA (Rwanda)!B77",
+      "formula": "=NPV($B$59,$74:74)"
+    },
+    {
+      "cell": "CEA (SSA)!B97",
+      "formula": "=ROUNDUP(B14/2,0)"
+    },
+    {
+      "cell": "CEA (SSA)!F101",
+      "value": 5
+    },
+    {
+      "cell": "CEA (SSA)!F104",
+      "formula": "=F103-$B96"
+    },
+    {
+      "cell": "CEA (SSA)!G104",
+      "formula": "=G103-$B96"
+    },
+    {
+      "cell": "CEA (SSA)!B108",
+      "formula": "=NPV($B$60,104:104)"
+    },
+    {
+      "cell": "CEA (SSA)!B108",
+      "value": 730695735.3
+    }
+  ],
+  "expected": "Enter numeric zeros for the first four years in each growth benefit row so the first nonzero effect in year 6 receives six years of discounting.",
+  "proposed_fix": [
+    {
+      "cell": "CEA (Rwanda)!B102:E102",
+      "value": 0
+    },
+    {
+      "cell": "CEA (SSA)!B104:E104",
+      "value": 0
+    }
+  ],
+  "explanation": "I noticed this while reviewing cea-rwanda-ag83-children-reached-after-costs-end. The growth series has an explicit four-year delay. Rwanda row 99 labels B:E as years 1–4, F as 5 and G as 6. F102 is a numeric zero and G102 is the first gain. B102:E102 are empty. The same layout occurs two rows lower in SSA. I independently summed each annual benefit divided by 1.04 raised to its printed year. That gives 184223314.25 and 624601776.90. Subtracting four from every exponent instead reproduces both exported results, 215515221.1 and 730695735.3. Thus this is visible in the saved numbers as well as in recalc.py. Costs are valued from the pilot year and the individual income calculation explicitly uses zeroes for its own initial wait. There is no indication that only growth benefits should be valued four years later than costs.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py setting the two blank ranges to zero moves Rwanda B106 from 215515221.1 to 184223314.3 and SSA B108 from 730695735.3 to 624601776.9. Summary B4:D4 move from 25.18879301, 57.00521083, 41.09700192 to 24.34419783, 55.03692521, 39.69056152. B5:D5 rise from 52.36729932, 46.30678643, 49.33704288 to 54.17295397, 47.95258246, 51.06276822 (up to +3.55%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
