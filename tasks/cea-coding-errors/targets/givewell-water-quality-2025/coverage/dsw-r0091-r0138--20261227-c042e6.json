@@ -1,0 +1,57 @@
+{
+  "unit": "dsw-r0091-r0138",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Read rows 1 to 90 of the tab for context, then every row of the unit in order. Traced reference by reference: rows 91, 92, 99, 101, 106, 111, 113, 120 to 124, 126, 127, 129, 132 to 135 and 138, with a unit check on each (per dollar, per person, per $10,000, per 100,000 covered). Typed values: ran whence.py on rows 95, 116 and 137 and read the cited cells in sources/1cCwtsgnz- (Costs!B65:D65, Grant size!C36:E36, with the country order of each tab checked against its header) and sources/1B1fODKVbn (Counterfactual non-philanthropi!D19 and D27). Compared the imported funging probabilities in row 104 with Funging!B17:D17 in both cost workbooks (column order Kenya, Uganda, Malawi there, so no swap). Checked E137's note arithmetic (64,723,380 less 775,362). Compared rows 116 to 140 with the same rows of DSW_long term and DSW 2022 to 2023 estimates, the leverage section with the 2022 public model (sources/1dxRfhPnTB, DSW rows 104 to 150) and with GiveWell's 2021 model (sources/1B1fODKVbn, Deworm the World), and row 138 with row 158 of the two copies of the 2022 model. Ran recalc.py for each suspicion; the shares in rows 132 to 135 sum to 1 in each column.",
+  "not_checked": "Column E (Nigeria) beyond reading it: the README says no result uses it and its inputs come from a workbook that is not public. The stored results of the IMPORTRANGE cells in rows 104 and 128 could only be compared with the published workbooks, not with the working copy row 104 names. Whether 1.2 in row 117 and the probabilities in rows 103 to 112 are sensible is judgement and was not questioned.",
+  "findings": [
+    "dsw-b120-funging-mixes-cost-bases",
+    "dsw-b138-deaths-omit-downside-factor"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "DSW!B98:E98",
+      "suspicion": "'How much of government spending is upstream of DSW' is an entered input that no formula reads (setting B98:D98 to 0.1 with recalc.py changes nothing anywhere). Row 101, 'Expenditure causally downstream of our donation', is also read by nothing: row 123 reads row 95 directly.",
+      "why_dismissed": "The rows are plainly vestigial, but I could not say what the cells should contain: row 98 is formatted in dollars yet worded as a share, row 100 is labelled 'other donors' and typed 0, and the 2022 public model has the same unwired rows. Any wiring I proposed would be a design choice of mine. Entered as 0, it agrees with what the formulas assume (all government cost downstream)."
+    },
+    {
+      "cells": "DSW!B122:E122",
+      "suspicion": "The scenario 'other actors' upstream costs would stay the same' values row 100, labelled 'upstream of our donation - other donors', at the government rate in row 116 and not at the philanthropic rate in row 117.",
+      "why_dismissed": "Row 100 is 0 and its scenario probability (row 105) is 0. Whether 'other actors' here means government or donors cannot be settled from the workbook; row 98 suggests government upstream spending was once meant to enter here. The unit problem in the same formula is covered by the finding on rows 120 to 123."
+    },
+    {
+      "cells": "DSW!C95:D95",
+      "suspicion": "Government cost per person is typed (0.0329 Uganda, 0.2219 Malawi) while the cost per person in row 57 is imported from the September 2025 cost workbook, whose Costs!B72:C72 now give 0.2443 and 0.0347. The 2022 public model imported these cells.",
+      "why_dismissed": "The note on A95 cites the 2021 workbook (sources/1cCwtsgnz-), and the typed values match its Costs!C65 and B65 exactly, so this is a faithful copy of the cited source. The effect is small: these enter only through row 123. The note's link points at the Grant size tab (gid 1729789655) although the values are on Costs; not reportable."
+    },
+    {
+      "cells": "DSW!B116:E116",
+      "suspicion": "=117/20005 types both numbers in.",
+      "why_dismissed": "20005 matches 'Counterfactual non-philanthropi'!D27 of the cited 2021 model (20005.49) and 117 is its under-5 moral weight (D19 = 116.9) rounded. Rounding of an entered value."
+    },
+    {
+      "cells": "DSW!E128",
+      "suspicion": "Typed 33.5 beside imported 33.54557974 in B:D.",
+      "why_dismissed": "Column E is Nigeria, which no result uses; the README notes the typed 33.5 in several tabs."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "ILC_May22 grant!B117:D120",
+      "note": "Same construction as the finding dsw-b120-funging-mixes-cost-bases (counterfactual value per dollar x cost per person x 10,000 set against value per $10,000). I did not measure it there; check whether Internal validity adjustment, which reads rows 11 and 34 of that tab, is affected (probably not, those rows are upstream of the leverage section)."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates as o!B157:D157",
+      "note": "The notes on B157:D157 give Grant size!E36, D36 and C36 of the 2021 cost workbook as the source, but the cells hold =(64723380/77416486)*B156, a share of projected 2022 to 2023 costs. The notes look carried over from 'DSW estimates as of 2022'!B157:D157, where the typed values do match those cells. Possibly a label-mismatch with impact none; I did not check further."
+    },
+    {
+      "cells": "DSW_long term!B127:E127",
+      "note": "GiveDirectly's value per $10,000 is typed 33.5 in all four columns here, while DSW!B128:D128 and 'DSW 2022 to 2023 estimates'!B128:D128 import 33.54557974. The README mentions that some tabs hold a typed 33.5; Results summary row 4 reads this tab, so the long-term figure uses a slightly different benchmark (about 0.14%) from the grant-term figure in row 3."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), so this unit may duplicate one waiting there. For the same reason this cycle could not be submitted as a pull request; it is left as a commit on its branch. AGENTS.md rule 3 allows 'a short script that only reads and prints'; I used awk on snapshot/cells/*.tsv to get exact stored values for evidence, since rows.py rounds what it prints differently from recalc.py in the last digit (for example DSW!B138 702.6881553 in the snapshot, 702.6881554 from recalc.py). It would help if unit.py or trace.py had a flag that prints the value exactly as validate.py expects it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

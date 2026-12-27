@@ -1,0 +1,35 @@
+{
+  "id": "dsw-b138-deaths-omit-downside-factor",
+  "snapshot": "fee8660dd59e",
+  "unit": "dsw-r0091-r0138",
+  "category": "inconsistent-formula",
+  "cells": [
+    "DSW!B138:D138",
+    "DSW 2022 to 2023 estimates!B140:D140"
+  ],
+  "claim": "The deaths-averted formulas in DSW!B138:D138 and 'DSW 2022 to 2023 estimates'!B140:D140 leave out the total downside adjustment factor (row 84), which the same formula in both copies of the 2022 model (row 158, factor in row 101) includes, so a downside adjustment lowers cost-effectiveness but not deaths averted.",
+  "evidence": [
+    {"cell": "DSW!B138", "formula": "=SUM(B11+B26)/100000/B57*(1+B89)*(1+B127)*B137"},
+    {"cell": "DSW 2022 to 2023 estimates!B140", "formula": "=SUM(B11+B26)/100000/B57*SUM(1+B89)*SUM(1+B127)*B139"},
+    {"cell": "DSW!B84", "formula": "=1-sum(B71,B76,B82)"},
+    {"cell": "DSW!B84", "value": 1},
+    {"cell": "DSW estimates as of 2022!B158", "formula": "=SUM(B11+B23)/100000/B74*B101*(1+B106)*(1+B144)*B157"},
+    {"cell": "DSW 2022 to 2023 estimates as o!B158", "formula": "=SUM(B11+B23)/100000/B74*B101*(1+B106)*(1+B144)*B157"},
+    {"cell": "DSW estimates as of 2022!B101", "value": 0.9}
+  ],
+  "expected": "The same formula as the 2022 copies, with the factor in row 84 ('Total downside adjustment factor') multiplied in.",
+  "proposed_fix": [
+    {"cell": "DSW!B138:D138", "formula": "=SUM(B11+B26)/100000/B57*B84*(1+B89)*(1+B127)*B137"},
+    {"cell": "DSW 2022 to 2023 estimates!B140:D140", "formula": "=SUM(B11+B26)/100000/B57*B84*SUM(1+B89)*SUM(1+B127)*B139"}
+  ],
+  "explanation": "Row 138 turns deaths averted per 100,000 people covered (rows 11 and 26) into deaths per dollar (dividing by 100,000 and by the cost per person in row 57), applies the spillover adjustment (row 89) and the leverage and funging adjustment (row 127), and multiplies by spending. The two tabs that hold the model as it stood at the 2022 grant compute the same thing in row 158 with one more factor: B101, labelled 'Total downside adjustment factor', which is 0.9 there. In those tabs rows 11, 23, 74, 106, 144 and 157 are the same quantities as rows 11, 26, 57, 89, 127 and 137 here, so the formulas match term for term except that B101's counterpart here, row 84, is missing. Results summary puts the two versions side by side (row 37 reads 'DSW 2022 to 2023 estimates'!B140, row 41 reads 'DSW 2022 to 2023 estimates as o'!B158), so they are meant to be the same calculation. Row 84 is 1 in columns B to D today because every downside adjustment in rows 68 to 81 is 0 for those countries, so nothing changes now; that is also the likely reason the factor was dropped unnoticed. Innocent explanations I looked for: no note on row 138 or row 84 says deaths averted should ignore downside adjustments, and the adjustments in question (wastage, unrepresentative or false monitoring, funds not used as intended) reduce deaths averted as much as they reduce value. Row 88 (treatment costs averted) is rightly left out of both versions, since it is not a mortality effect, which shows the terms were chosen with care in the 2022 version. Column E of row 138 is a sum of B to D and is not affected separately.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with only the proposed formulas: DSW!B138:E138 and Results summary!B37:E37 do not change (for example DSW!B138 702.6881554 -> 702.6881554), nor do Results summary!B3:E4. With a 10% downside adjustment entered in DSW!B74:D74 and 'DSW 2022 to 2023 estimates'!B74:D74 (row 84 becomes 0.9): as the workbook stands, DSW!B129:D129 fall (4.269041758 -> 3.910112536, 5.45289081 -> 4.934576545, 5.386377324 -> 4.862329868) while deaths averted rise slightly: DSW!B138:E138 702.6881554 -> 715.1200878, 3547.863232 -> 3567.364195, 3383.628419 -> 3393.812151, 7634.179807 -> 7676.296434, and Results summary!E37 1916.627852 -> 1955.564372 (+2.03%). With the proposed formulas the same input gives DSW!B138:E138 643.6080791, 3210.627776, 3054.430935, 6908.66679 (-9.5%) and Results summary!E37 1760.007935 (-8.17%), in step with the cost-effectiveness rows."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
