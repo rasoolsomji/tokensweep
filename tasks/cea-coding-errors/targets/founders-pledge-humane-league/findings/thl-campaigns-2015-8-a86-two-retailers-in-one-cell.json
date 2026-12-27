@@ -1,0 +1,70 @@
+{
+  "id": "thl-campaigns-2015-8-a86-two-retailers-in-one-cell",
+  "snapshot": "f2564d14304d",
+  "unit": "thl-campaigns-2015-8-r0040-r0103",
+  "category": "other",
+  "cells": [
+    "THL campaigns 2015-8!A86",
+    "THL campaigns 2015-8!B154"
+  ],
+  "claim": "One cell of the retailers list holds two companies, 'Smart & Final, Meijer'. The number of US cage-free campaigns is a count of non-empty cells, so the two retailers are counted as one campaign: B154 shows 146 where the list names 147 companies.",
+  "evidence": [
+    {
+      "cell": "THL campaigns 2015-8!A86",
+      "value": "Smart & Final, Meijer"
+    },
+    {
+      "cell": "THL campaigns 2015-8!A85",
+      "value": "Ingles Markets"
+    },
+    {
+      "cell": "THL campaigns 2015-8!A87",
+      "value": "Walgreen's"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B154",
+      "formula": "=countif(A5:A29, \"*\")+countif(A32:A38, \"*\")+countif(A41:A103, \"*\")+countif(A106:A112, \"*\")+countif(A115:A117,\"*\")+countif(D5:D45, \"*\")"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B154",
+      "value": 146
+    },
+    {
+      "cell": "THL campaigns 2015-8!B155",
+      "formula": "=B154/B153"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B156",
+      "formula": "=B152*B155"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B156",
+      "value": 175182794.5
+    }
+  ],
+  "expected": "147 campaigns, a ratio of 147 / 28 = 5.25 and 176,382,677 hens in B156 instead of 175,182,795.",
+  "proposed_fix": [
+    {
+      "cell": "THL campaigns 2015-8!A86",
+      "value": "Smart & Final"
+    },
+    {
+      "cell": "THL campaigns 2015-8!A104",
+      "value": "Meijer"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B154",
+      "formula": "=countif(A5:A29, \"*\")+countif(A32:A38, \"*\")+countif(A41:A104, \"*\")+countif(A106:A112, \"*\")+countif(A115:A117,\"*\")+countif(D5:D45, \"*\")"
+    }
+  ],
+  "explanation": "Smart & Final and Meijer are two separate grocery chains. Every other cell of the list holds one company; here two names from the pasted source stayed in one cell, separated by a comma. COUNTIF(range, \"*\") counts cells, not names, so the estimate that scales the 28 case studies up to all campaigns is short by one campaign. The README warns that a missing or extra name changes the result; this is such a case. (The broiler list has the opposite slip, one company spread over two cells, filed separately.)",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B154 set to 147: B156 175182794.5 -> 176382676.7 (+0.685%), Summary sheet!B18 216654227.6 -> 217854109.7, result Summary sheet!B37 11.97558619 -> 12.0254162 (+0.416%), B48 12.94887953 -> 13.00910688 (+0.465%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
