@@ -1,0 +1,166 @@
+cell	type	value	format	formula	link
+A1	s	Parameter name			
+A3	s	Intervention parameters			
+C3	s	Unit			
+D3	s	Source			
+E3	s	Notes			
+A4	s	No. of women of reproductive age reached			
+B4	n	2240000	0.00		
+C4	s	No.			
+D4	s	Info from FEM (note that FEM has especially low cost per person): Freedom Radio reaches 5.6 million listeners (based on third party eval, freedom radio says they reach 10 million), 40% of which are women of reproductive age. I used estimates based off of their Kano campaign only.			
+I4	s	Assumptions and limitations			
+A5	s	Effect of radio intervention (% fewer births per year in treatment vs. control)			
+B5	n	0.1	0.00		
+C5	s	%			
+D5	s	This is based on RCT in Burkina Faso, from DMI			https://www.developmentmedia.net/app/uploads/2021/03/The-Media-or-the-Message-Experimental-Evidence-on-Mass-Media-and-Modern-Contraception-Uptake-in-Burkina-Faso.pdf
+A6	s	Generalisability discount			
+B6	n	0.25	0.00		
+C6	s	Proportion			
+D6	s	I discounted for generalisability: I am uncertain about this value. Survey data is from women who live in rural areas, <5km from health facility, in villages without electricty access. I think these factors likely limit generalisability to Kano. 			
+I6	s	* Does not include additional benefits inc economic benefits, health benefits beyond avoiding fistula (such as avoiding postpartum depression, hypertension, etc), benefits to future children (from larger birth spacing) and wellbeing benefits from women's empowerment.			
+A7	s	Average no. of births per year per woman of repro age in Kano			
+B7	n	0.19	0.00		
+C7	s	No.			
+D7	s	DHS Nigeria 2018 data			https://www.dhsprogram.com/publications/publication-fr359-dhs-final-reports.cfm
+I7	s	* Does not include government costs of providing contraception.			
+A8	s	Maternal mortality ratio			
+B8	n	0.00576	0.00		
+C8	s	Proportion			
+D8	s	From Kano state data; this includes deaths from unsafe abortion as well as pregnancy complications			https://www.mnch2.com/kano-state/
+I8	s	* Super rough way of estimating long-term effects, the probabilites of each scenario are subjective estimates.			
+A9	s	Fistula prevalence			
+B9	n	0.426	0.00		
+C9	s	Percentage			
+D9	s	https://www.sciencedirect.com/science/article/pii/S2214109X14703481			https://www.sciencedirect.com/science/article/pii/S2214109X14703481
+I9	s	* Not sure how benefits stack up year on year (aka how much of audience in a given year is the same as the last year's audience?) Didn't spend much time here since it has relatively minor effect on overall CE			
+A10	s	Mean number of children for someone with fistula			
+B10	n	3.1	0.00		
+C10	s	No.			
+D10	s	https://www.sciencedirect.com/science/article/pii/S2214109X14703481			https://www.sciencedirect.com/science/article/pii/S2214109X14703481
+I10	s	* Note this is for FEM's current operations in Kano. Benefits are likely to be less in areas with lower maternal mortality (but would obv have to be significantly less to become non cost-effective).			
+A11	s	Percentage fistulas that are due to pregnancy			
+B11	n	71.4	0.00		
+C11	s	Percentage			
+D11	s	https://www.sciencedirect.com/science/article/pii/S2214109X14703481			https://www.sciencedirect.com/science/article/pii/S2214109X14703481
+A12	s	Disability weight fistula			
+B12	n	0.5925	0.00		
+C12	s	No.			
+D12	s	GBD			https://vizhub.healthdata.org/gbd-results/
+E12	s	This is the average disability weight from rectovaginal fistula and vesicovaginal fistula			
+A13	s	Average length of time using contraception			
+B13	n	1.96	#,##0.00		
+C13	s	Years			
+E13	s	This is quite rough. From paper, most of the women who use contraception at baseline were using implants (~51%), while some were using injectables (~37%) and others were using pills (~9%). I assumed that the average implant lasts around 3 years, and that the women on injectables or pills would use them for around 1 year, then did a weighted average.			
+A15	s	Calculations			
+A16	s	Total number fewer births per year			
+B16	n	42560	0.00	=B17*B4	
+C16	s	No.			
+A17	s	Reduction in average no. of births per year in Kano			
+B17	n	0.019	0.00	=B7*B5	
+C17	s	Proportion			
+A18	s	Total fewer births (with generalisability discount)			
+B18	n	31920	0.00	=B16*(1-B6)	
+C18	s	No.			
+D18	s	I am discounting by 40% from burkina faso RCT			
+A19	s	Deaths averted			
+B19	n	183.8592	0.00	=B18*B8	
+C19	s	No.			
+A20	s	Chance of fistula per pregnancy			
+B20	n	0.0009811741935	0.000	=((B11/100)*(B9/100))/B10	
+C20	s	No.			
+D20	s	Fistula prevalence x percentage of fistulas that are due to pregnancy/ average number of children for a person with a fistula			
+A21	s	Reduction in number of women suffering from fistulas			
+B21	n	31.31908026	0.00	=B20*B16*(1-B6)	
+C21	s	No.			
+D21	s	Chance of fistula per pregnancy x number of averted pregnancies			
+A23	s	Costs			
+A24	s	Total costs			
+B24	n	400000	0.00		
+C24	s	$			
+D24	s	From email with Anna Christina. This is their approximate cost from campaign in Kano.			
+A26	s	Worst case scenario: effects for one year only			
+A27	s	DALY avoided by averting fistulas			
+B27	n	18.55655505	0.00	=B21*B12	
+C27	s	DALYS			
+A28	s	DALY equivalents avoided by averting maternal deaths			
+B28	n	7556.61312	0.00	=B19*41.1	
+C28	s	DALY-equivalents			
+A29	s	Total no. DALYs avoided (DALY total per year x length of time using contraception)			
+B29	n	14847.33256	0.00	=(B28+B27)*B13	
+C29	s	DALY-equivalents			
+A30	s	Total no. WELLBYs, inc discount			
+B30	n	54935.13048	0.00	=B29*3.7	
+C30	s	WELLBY-equivalents			
+D30	s	Using 1 DALY = 3.7 WELLBY conversion			
+A31	s	$/ WELLBY			
+B31	n	7.281315189	0.00	=B24/B30	
+C31	s	$/WELLBY			
+A32	s	GD multiples			
+B32	n	22.5234035	0.00	=164/B31	
+C32	s	GDX			
+D32	s	164/$ WELLBY for GD			
+E32	s	This includes discount for generalisability from Burkina Faso trial			
+A33	s	Probability that this occurs			
+B33	n	0.7	0.00		
+C33	s	Probability			
+E33	s	This is rough, subjective estimate. For full investigation, would use different weigh to weight probabilites 			
+A35	s	Best case scenario: effects over 8 years (if contraceptive accesss/ knowledge became new social norm)			
+A36	s	Discount rate			
+B36	n	0.08	0.00		
+C36	s	rate			
+E36	s	I put the discount rate higher than usual, because i think contraceptive access/ knowledge will increase even without this intervention			
+A37	s	DALYs avoided by averting fistulas			
+B37	n	115.1688477	0.00	=PV(B36,B41,-B27,0,1)	
+C37	s	DALYs			
+A38	s	DALY equivalents by averting maternal deaths			
+B38	n	46899.13742	0.00	=PV(B36,B41,-B28,0,1)	
+C38	s	DALY-equivalents			
+A39	s	Total no. WELLBY equivalents			
+B39	n	173952.9332	0.00	=((B37+B38)*3.7)	
+C39	s	WELLBY-equivalents			
+E39	s	Using 1 DALY = 3.7 WELLBY conversion			https://docs.google.com/document/d/1cL9m1h6Mb_BMqYUY_fdW2jU-JiKuKh67Idh5-P282w4/edit
+A40	s	$/WELLBY			
+B40	n	2.29947258	0.00	=B24/B39	
+C40	s	$/WELLBY			
+A41	s	Years of effectiveness			
+B41	n	8	0.00		
+C41	s	years			
+E41	s	I assume that within 10 years time, even without this intervnetion there would be widespread contraceptive knowledge/ access			
+A42	s	GD multiples			
+B42	n	71.3207026	0.00	=164/B40	
+C42	s	GDX			
+A43	s	Probability that this occurs			
+B43	n	0.05	0.00		
+C43	s	Probability			
+D43	s	Note: I think it's unlikely, but not impossibly so, that new contraceptive knowledge/ behavior establishes self as new social norm			
+A45	s	Medium scenario: strongly diminuishing effects over 4 years			
+A46	s	Discount rate			
+B46	n	0.6	0.00		
+C46	s	rate			
+E46	s	Assuming strongly diminuishing effects			
+A47	s	DALYs avoided by averting fistulas			
+B47	n	41.93346523	0.00	=PV(B46,B51,-B27,0,1)	
+C47	s	DALYs			
+A48	s	DALY equivalents by averting maternal deaths			
+B48	n	17076.17457	0.00	=PV(B46,B51,-B28,0,1)	
+C48	s	DALY-equivalents			
+A49	s	Total no. WELLBYs			
+B49	n	63336.99973	0.00	=(B47+B48)*3.7	
+C49	s	WELLBYs			
+E49	s	Using 1 DALY = 3.7 WELLBY conversion			https://docs.google.com/document/d/1cL9m1h6Mb_BMqYUY_fdW2jU-JiKuKh67Idh5-P282w4/edit
+A50	s	$/WELLBY			
+B50	n	6.315423871	0.00	=B24/B49	
+C50	s	$/WELLBY			
+A51	s	Years of effectiveness			
+B51	n	4	0.00		
+C51	s	years			
+A52	s	GD multiples			
+B52	n	25.96816989	0.00	=164/B50	
+C52	s	GDX			
+A53	s	Probability that this occurs			
+B53	n	0.25	0.00		
+C53	s	probability			
+D53	s	Note: I think it's unlikely, but not impossibly so, that new contraceptive knowledge/ behavior establishes self as new social norm			
+A55	s	Overall cost-effectiveness			
+B55	n	25.82446005	0.00	=(B33*B32)+(B42*B43)+(B53*B52)	
+C55	s	GDX			

@@ -1,0 +1,21 @@
+# Notes: CEA treatment
+
+- **A2**: See our analysis of psilocybin-assisted therapy for an explanation of this approach: we are adopting a similar approach here for comparability reasons and because the effect sizes of alternative treatments for PTSD don't appear to be meaningfully different from those for MDD. We developed two different methods to estimated this and took the average of the two results.
+- **G2**: Estimated effect sizes of alternative treatments range from 0.4-1.6, but as we expect each of these treatments individually to be far less well studied than antidepressants and psychotherapy for MDD, we expect the 'true' average effect sizes to be closer to the lower end of that spectrum.
+- **C3**: Using the pooled pre-intervention SD of the two studies we updated on to destandardise
+- **A6**: The score that the DALY weighting for PTSD reflects.
+- **C6**: The average pre-intervention CAPS-IV score based on 105 patients from 6 phase 2 drug development studies.
+- **E7**: 0.11-0.66; world
+- **F7**: 0.13-0.21; Netherlands, PTSD from physical injury
+- **G7**: 0.34-0.54; South Korea
+- **C8**: Assuming linear decline in severity on the CAPS-IV scale.
+- **A12**: We attempt to estimate the retention rate of the benefits of the treatment from limited available data by comparing long-term follow-up outcomes of MDMA-assisted psychotherapy to the spontaneous remission from PTSD.
+- **A13**: 44% of study participants remitted from PTSD spontaneously, after a mean of 40 months.
+- **A14**: From the six Phase 2 MDMA-assisted psychotherapy trials, the mean CAPS-IV score at treatment exit was 40.2 and at long-term follow-up (on average 1.5 years later) was 35.
+- **A15**: We expect CAPS-IV score to decrease due to spontaneous remission. This is the expected CAPS-IV score due to spontaneous remission we would expect one year post-treatment, given a CAPS-IV score of 40.2 directly post-treatment.
+- **A16**: This is the estimated CAPS-IV score of MDMA-assisted psychotherapy patients 1 year post-treatment. This is higher than the long-term follow-up CAPS-IV score of 35 because the long-term follow-up took place about 1.5 years post-treatment on average.
+- **A17**: This difference in CAPS-IV scores represents the benefits of the treatment that were 'lost' in the intervening year.
+- **A18**: We are using the non-Bayesian estimate here because we need multiple inputs to estimate the retention rate, and we don't have Bayesian estimates for the other inputs.
+- **A19**: If patients lost 2.87 CAPS-IV points in one year out of an initial effect of 22 points, this means they retained 19.13 points, or about 87%.
+- **C21**: We have made an adjustment - based on our prior expectation - to the retention rate suggested by the studies, as the study estimate is based on very limited evidence.
+- **A22**: Assuming full benefits post-treatment persist for 6 months and then are retained at the yearly retention rate of benefits.

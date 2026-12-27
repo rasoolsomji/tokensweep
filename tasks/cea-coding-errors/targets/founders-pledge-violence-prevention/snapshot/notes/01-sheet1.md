@@ -1,0 +1,37 @@
+# Notes: Sheet1
+
+- **F1**: this is to account for the fact that lands rights advocacy might not successfully change laws; land based advocacy is only 'hits based' intervention
+- **I1**: hugely simplistically, I just assumed that it's reasonable to estimate this as 'proportion of risk deleterious effect' x 'expected reduction IPV' (I.e. that effect size is similar)
+- **M1**: In previous work, I estimated that a year of IPV results in a cost of 0.72 WELLBYs https://docs.google.com/document/d/1jU0Vv20q5RGnJdWSa44S1NdYTsNiLOU03pQF2bV6gVg/edit
+- **B2**: see CE's CEA here https://docs.google.com/spreadsheets/d/1KFi1YrBzwXIgcs-Q_epufZKOWV2LgJ5PcrtBT0GyZHQ/edit#gid=1403721101
+- **C2**: Lots of RCTs studying this which are high quality; but potential for social desirability bias. I used an internal validity discount of 53%; this accounts for social desirability bias, and risk of publication bias/ being slightly underpowered. This is high compared to other estimates; see my view on discounts here; https://docs.google.com/document/d/1eJBSmNG-iRJ-twoHaoztQUmB4pmEHut8_oT3xgtldnI/edit I did not apply an external validity discount- I assume (given per participant cost) that program maintains similar effectiveness at scale. this could be over generous.
+- **D2**: CE estimate per participant cost of $ 11.52
+- **G2**: 1 in 5 of the RCTs found a negative effect. It is possible that we would be able to work out which programs are likely to have negative effect before directing funding, but I also assume that the RCT funders were motivated to study the promising-seeming intereventions
+- **K2**: see table in report; some RCTs have found (smaller) effects persisting at 2 year mark
+- **M2**: 1.2 WELLBY-equivlaent value comes from: https://docs.google.com/spreadsheets/d/1mvL49ESIGLWWQc3ugH8DhDfpmeThZv1uV1xu1jdxhGY/edit#gid=0
+- **B3**: In the Green study, violence decreases by ~25% for women experiencing VAWG (around 20% sample). https://www.povertyactionlab.org/evaluation/mass-media-intervention-reduce-violence-against-women-rural-uganda
+- **C3**: Internal validity: 40% (reported non pre-reg estimate, plus unedrpowered) External validity: 65% (used film screenings, which could be more impactful, but also means people weren't exposed as often as radio). 40% x 65% = 26% https://forum.effectivealtruism.org/posts/cfFokZu7mH7SKCjwH/mass-media-interventions-probably-deserve-more-attention
+- **D3**: Family Empowerment Media (FEM) can reach a women of reproductive age for around $0.17. Assume average org is 20% less lean, so reaches women of repro age (which matches onto relationship age fairly well- possibly over conservative) for $0.20 500,000/ 0.20 =2.5 million
+- **E3**: This is at 100% since the measured effect size (column B) for this intervention is for all women, not just women already currently experiencing IPV.
+- **G3**: Significant uncertainty here, I assume risk is slightly higher than CASE approach (which is highly locally-tailored)
+- **K3**: Green et al. found effects at 15 month mark https://journals.sagepub.com/doi/10.1177/00104140221139385
+- **M3** [also M4 M5 M6]: 1.2 WELLBY-equivalent value comes from: https://docs.google.com/spreadsheets/d/1mvL49ESIGLWWQc3ugH8DhDfpmeThZv1uV1xu1jdxhGY/edit#gid=0
+- **B4**: I used the Anderson 2021 paper. violence in areas without land reform was estimated to be 8 pp higher as a result, compared to the average of 27%. 27% compared to 35% would reflect a ~23% decrease https://pubmed.ncbi.nlm.nih.gov/33737731/
+- **C4**: I have uncertainty here- there is a small evidence base. But I think effect size is less likely to be inflated, since it's from a very large dataset. My main concern is whether causal relationship would hold up in present day, rather than effect size inflation. I estimated this at 40%.
+- **D4**: I have significant uncertainty here. In FP work on alcohol tax, Tom estimated that an average cost of a 5 year alcohol tax campaign is ~ $250k. So $500k covers two campaigns, if we assume that the cost of campaigning is similar. A successful campaign would impact women who marry, who would not otherwise have access to land, for the area under that specific legislation. Tanzania has ~64 million people, so 32 million women. Assume that the legislation covers 7% of those people (aka it is for a specific sub region, or covers a specific ethnic group) = 2.24 million women. Assume that 1 in 65 of those women get married each year = 34462 women who might be impacted per year. Assume that 20% those stand to gain land, that would not have done otherwise. Assume two campaigns = ~13784
+- **E4**: This is at 100% since the effect size for this intervention (column B) is for all women, and is not specific to women already experiencing IPV
+- **F4**: I have significant uncertainty here. This is meant to encapsulate both 'will the policy go through' and then 'will it actually be acted upon'. See UNICEF report here; https://policy-practice.oxfam.org/resources/womens-land-rights-scorecard-the-failure-of-land-policy-and-legal-reforms-in-se-621108/
+- **G4**: I have not seen any evidence suggesting a negative impact from land ownership specifically, but there is a small evidence base in general and doesn't seem impossible.
+- **K4**: Each woman affected experiences benefit for rest of her lifetime (since she now owns property) I then assume that this law comes into place ~5 years earlier than it would otherwise have down; highly speculative.
+- **B5**: The Haushofer paper lists 4 types of physical IPV- I averaged across (see pg. 31). https://haushofer.ne.su.se/publications/Haushofer_et_al_IPV_2019.pdf
+- **C5**: RCT studying this, was well-powered and I don't see methodological problems
+- **D5**: Assuming transfer size of $227 per person
+- **E5**: Subjective estimate; CT's aren't nescessarily prioritised for areas with high IPV rates, but tend to be in areas with high IPV rates
+- **G5**: CTs are well-studied, and I haven't seen any evidence of negative impacts.
+- **K5**: Also speculative; I assume effects from CT don't last beyond 1 year
+- **B6**: see my BOTEC here (there were no existing studies examining the link between alcohol tax and IPV directly that found an effect) https://docs.google.com/spreadsheets/d/1A64o26kMcmpp1mKbpda4JRB93j3FqAlmiUEMwnVmT2s/edit#gid=0
+- **C6**: The only estimates have a high probability of confounds
+- **D6**: Assume a population with 32 million women, 60% of whom are in a relationship
+- **E6**: I assume we would prioritise interventions in areas with especially high levels of VAWG
+- **G6**: I assume there is some risk of backlash, e.g. being viewed as overly paternalistic intervention
+- **K6**: I assume that the intervention results in a tax getting passed 5 years earlier than it would otherwise have done

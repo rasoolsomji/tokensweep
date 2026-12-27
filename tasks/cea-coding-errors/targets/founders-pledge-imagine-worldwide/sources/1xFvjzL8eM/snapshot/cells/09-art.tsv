@@ -1,0 +1,184 @@
+cell	type	value	format	formula	link
+C1	s	Source			
+D1	s	Optimistic			
+E1	s	Best guess			
+F1	s	Pessimistic			
+G1	s	"Standard" moral weight assumptions			
+H1	s	Note			
+B2	s	Discount rate			
+C2	s	GiveWell CEA Nov 16			
+E2	n	0.025	0.00%		
+G2	n	0.025	0.00%		
+H2	s	Financial costs are discounted, health benefits are not			
+A3	s	Benefits to patient			
+B4	s	Life expectancy of an HIV patient without ART			
+C4	s	"For incident HIV cases the median survival from seroconversion to death was 9.0 years (95% CI 7.5, 10.6). Removing background mortality (as measured in the HIV-negative population) from the mortality experience of the HIV-positive individuals yielded an estimate for net mortality attributable to HIV that would correspond to a median survival of 10.2 years." van der Paal 2007			
+E4	n	9			
+G4	n	9			
+B5	s	Life expectancy of an HIV patient with ART			
+C5	s	Mills et al 2011, see sheet 2 of this workbook			
+E5	n	26.97888864	0	=$D$70	
+G5	n	26.97888864	0	=$D$70	
+B6	s	Life years gained from ART			
+C6	s	calc			
+E6	n	17.97888864	0	=E5-E4	
+G6	n	17.97888864	0	=G5-G4	
+B8	s	DALY estimate for someone with HIV/AIDS, receiving ART			
+C8	s	Salomon et al 2015 Pg. e717			
+E8	n	0.078	0.000		
+G8	n	0.078			
+B9	s	DALY estimate for someone with HIV/AIDS, not receiving ART			
+C9	s	Salomon et al 2015 Pg. e717; "we average the DALY weight for "HIV: symptomatic, pre-AIDS" (0.274) with the DALY weight for "AIDS: not receiving antiretroviral treatment" (0.582)"			
+E9	n	0.428	0.000	=(0.274+0.582)/2	
+G9	n	0.428			
+B11	s	YLD for HIV patient with ART			
+C11	s	calc			
+E11	n	2.104353314	0.0	=E8*E5	
+G11	n	2.104353314	0.0	=G8*G5	
+B12	s	YLD for HIV patient without ART			
+C12	s	calc			
+E12	n	3.852	0.0	=E9*E4	
+G12	n	3.852	0.0	=G9*G4	
+B13	s	YLD gained from ART			
+C13	s	calc			
+E13	n	1.747646686	0.0	=E12-E11	
+G13	n	1.747646686	0.0	=G12-G11	
+B15	s	DALYs averted from lifetime of ART			
+C15	s	calc			
+E15	n	19.72653533	0.0	=E13+E6	
+G15	n	19.72653533	0.0	=G13+G6	
+A16	s	Benefits of reduced transmission			
+B17	s	Reduction in rate of transmission			
+C17	s	Best guess. See "Does ART reduce the risk of HIV transmission?" section of GiveWell report; 75% chosen as a compromise between single RCT and multiple cohort studies, adjusted downwards to account for not all infections being sexually transmitted			
+D17	n	0.96	0%		
+E17	n	0.75	0%		
+F17	n	0.42	0%		
+B18	s	Additional cases of HIV averted by treating one person with ART			
+C18	s	See Prevention model on "Prevention" sheet here: https://docs.google.com/spreadsheets/d/1O2P9rTHGJU57mAXWD8ncEa7zDRAY7fK0n3Z0quHQxqk/edit#gid=1570236816			
+E18	n	0.13			
+G18	n	0.13			
+A19	s	Total benefits			
+B20	s	Value of a malaria death prevented for an individual 5 or older relative to that of a child younger than 5 (median parameter)			
+C20	s	GiveWell cost-effectiveness analyses November 2016		=HYPERLINK("http://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/cost-effectiveness-models","GiveWell cost-effectiveness analyses November 2016")	
+E20	n	4			
+G20	n	0.8150588148	#,##0.00	='Moral weights'!B28	
+B21	s	Value of extending an HIV patient's life for 18 years relative to preventing an adult malaria death			
+C21	s	best guess			
+D21	n	0.5			
+E21	n	0.625		=AVERAGE(D21,F21)	
+F21	n	0.75			
+B22	s	Value of extending an HIV patient's life for 18 years relative to preventing a child malaria death			
+C22	s	calc			
+E22	n	2.5		=E21*E20	
+G22	n	0.6112941111	0.00	=F21*G20	
+B24	s	Proportion of eligible people in SSA receiving ART			
+C24	s	GiveWell VMMV cost-effectiveness model: "VMMC Extraction"			
+E24	n	0.6952	0.00%		
+G24	n	0.6952			
+B25	s	Value of averting a case of HIV relative to preventing a child malaria death			
+C25	s	calc; assumes only benefit is to those who would not have received ART			
+E25	n	0.762	0.00	=E22*(1-E24)	
+G25	n	0.1863224451	0.00	=G22*(1-G24)	
+B26	s	Benefits from reduced transmission (relative to preventing child malaria deaths)			
+E26	n	0.09906	0.00	=E25*E18	
+G26	n	0.02422191786	0.00	=G25*G18	
+A27	s	Costs			
+B28	s	Annual per person cost of delivering anti-retroviral therapy			
+C28	s	"In 2014, treatment costs for the national ART program were estimated at US$480 per person.[14] This cost is expected to rise to US$600 per person by 2030" Million Saved; "The Masa program costs $357 per patient for the government in 2011 [40]." Mirelman, Glassman, Temin 2016". We chose the 2014 estimate because it was more recent			
+D28	n	357			
+E28	n	480			
+F28	n	480			
+G28	n	480		=E28	
+B29	s	Proportion of patients who adhere to ART			
+C29	s	“Our pooled analysis of African studies (12 116 patients total) indicated a pooled estimate of 77% (95% confidence interval, 68%-85%; I2, 98.4%).” Mills 2006, P 679			
+E29	n	0.77	0.00%		
+G29	n	0.77	0.00%		
+B30	s	Annual per person cost after accounting for imperfect adherence			
+C30	s	calc			
+E30	n	623.3766234	0	=E28/E29	
+G30	n	623.3766234	0	=G28/G29	
+B31	s	Cost of lifetime of ART			
+C31	s	calc			
+E31	n	16818.0085	0	=E30*E5	
+G31	n	16818.0085	0	=G30*G5	
+B32	s	Discounted cost of lifetime of ART (use this)			
+E32	n	12126.7342	0	=PV(E2,E5,-E30)	
+G32	n	12126.7342	0	=PV(G2,G5,-G30)	
+A33	s	Cost-effectiveness			
+B34	s	$/DALY			
+C34	s	calc			
+E34	n	614.7422241	0	=E32/E15	
+G34	n	614.7422241	0	=G32/G15	
+B36	s	Cost per under-5 life saved equivalent			
+C36	s	calc			
+E36	n	4665.81541	0	=E32/(E22+E26)	
+G36	n	19081.71257	0	=G32/(G22+G26)	
+B37	s	GiveDirectly cost per under-5 life saved equivalent (median parameters)			
+C37	s	GiveWell cost-effectiveness analyses November 2016		=HYPERLINK("http://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/cost-effectiveness-models","GiveWell cost-effectiveness analyses November 2016")	
+E37	n	7702			
+G37	n	7702			
+B38	s	Multiple versus cash			
+C38	s	calc			
+E38	n	1.650729684	0.0	=E37/E36	
+G38	n	0.403632534	0.0	=G37/G36	
+A39	s	Sources			
+B41	s	van der Paal 2007		=HYPERLINK("http://journals.lww.com/aidsonline/Fulltext/2007/11006/HIV_1_disease_progression_and_mortality_before_the.4.aspx","van der Paal 2007")	
+B42	s	Mills et al 2011		=HYPERLINK("http://annals.org/aim/article/747069/life-expectancy-persons-receiving-combination-antiretroviral-therapy-low-income-countries","Mills et al 2011")	
+B43	s	Salomon et al 2015		=HYPERLINK("http://www.thelancet.com/journals/langlo/article/PIIS2214-109X(15)00069-8/abstract","Salomon et al 2015")	
+B44	s	Mirelman, Glassman, Temin 2016		=HYPERLINK("https://www.cgdev.org/publication/estimating-avertable-disease-burden-and-cost-effectiveness-millions-saved-third-edition","Mirelman, Glassman, Temin 2016")	
+B45	s	Millions Saved		=HYPERLINK("http://millionssaved.cgdev.org/case-studies/botswanas-mass-antiretroviral-therapy-program","Millions Saved")	
+A47	s	Recreating Mirelman, Glassman, Temin 2016		="Recreating Mirelman, Glassman, Temin 2016"	
+B48	s	Deaths averted			
+E48	n	143637			
+B49	s	Cost (USD)			
+E49	n	813000000			
+B50	s	Cost per life saved equivalent			
+E50	n	5660.101506	0	=E49/E48	
+B52	s	Cost per under-5 life saved equivalent			
+E52	n	2264.040602		=E50/E22	
+B53	s	Multiple versus cash			
+E53	n	3.401882454	0.0	=E37/E52	
+B58	s	For sources for these calculations, see "Sheet2" here: https://docs.google.com/spreadsheets/d/1O2P9rTHGJU57mAXWD8ncEa7zDRAY7fK0n3Z0quHQxqk/edit#gid=791744129			
+B59	s	Age			
+C59	s	N			
+D59	s	Life expectancy			
+E59	s	General life expectancy			
+B60	s	14-19			
+C60	n	333			
+D60	n	26.2			
+E60	n	45.9			
+B61	s	20-24			
+C61	n	866			
+D61	n	26.7			
+E61	n	41.6			
+B62	s	25-29			
+C62	n	2620			
+D62	n	28.1			
+E62	n	37.4			
+B63	s	30-34			
+C63	n	4801			
+D63	n	28.2			
+E63	n	33.5			
+B64	s	35-39			
+C64	n	4973			
+D64	n	27.9			
+E64	n	30.1			
+B65	s	40-44			
+C65	n	3944			
+D65	n	26.9			
+E65	n	27.1			
+B66	s	45-49			
+C66	n	2348			
+D66	n	25.4			
+E66	n	24.3			
+B67	s	50-54			
+C67	n	1271			
+D67	n	24			
+E67	n	21.3			
+B68	s	>55			
+C68	n	1159			
+D68	n	22.6			
+E68	n	10			
+B70	s	Weighted average			
+D70	n	26.97888864			
+E70	n	29.68497423			

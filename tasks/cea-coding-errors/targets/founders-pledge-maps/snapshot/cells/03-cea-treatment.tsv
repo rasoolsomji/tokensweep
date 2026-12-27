@@ -1,0 +1,81 @@
+cell	type	value	format	formula	link
+A1	s	MDMA-assisted psychotherapy for PTSD cost-effectiveness analysis of treatment			
+B1	s	90% LB			
+C1	s	Best guess estimate			
+D1	s	90% UB			
+E1	s	Sources			
+A2	s	Average placebo-controlled standardised reduction in CAPS-IV score per participant d, conditional on d >= 0.3			
+B2	n	0.3155	0.00	=median('BA effect size'!O4,'Non-Bayesian effect size'!E9)	
+C2	n	0.589	0.00	=median('BA effect size'!N4,'Non-Bayesian effect size'!D9)	
+D2	n	1.051	0.00	=median('BA effect size'!P4,'Non-Bayesian effect size'!F9)	
+E2	s	Bayesian analysis			
+F2	s	Usona CEA			https://docs.google.com/spreadsheets/d/1wRdWOx61k0hk26mAPWvrQKWGk_aDi3V_9OaEPLWS7HA/edit
+G2	s	Watts et al. 2013			https://www.ptsd.va.gov/professional/articles/article-pdf/id41029.pdf
+A3	s	Average placebo-controlled reduction in CAPS-IV score per participant, conditional on d >=0.3			
+C3	n	10.26049577	0.00	='BA effect size'!G24*C2	
+E3	s	Bayesian analysis			
+F3	s	Calculation			
+A5	s	Minimum CAPS-IV score			
+C5	n	0			
+E5	s	Blake et al. 2000			https://www.ptsd.va.gov/professional/assessment/documents/CAPSmanual.pdf
+A6	s	Typical CAPS-IV score for PTSD			
+C6	n	84.5			
+E6	s	Mithoefer et al. 2019	#,##0.00	=hyperlink("https://pubmed.ncbi.nlm.nih.gov/31065731/","Mithoefer et al. 2019")	
+A7	s	DALY weighting of PTSD			
+B7	n	0.1			
+C7	n	0.35			
+D7	n	0.6			
+E7	s	Freed et al. 2010			https://www.researchgate.net/publication/290227870_Estimating_the_Disease_Burden_of_Combat-Related_Posttraumatic_Stress_Disorder_in_United_States_Veterans_and_Military_Service_Members
+F7	s	Haagsma et al.2011			https://pubmed.ncbi.nlm.nih.gov/20929853/
+G7	s	Ock et al. 2016			https://pubmed.ncbi.nlm.nih.gov/27775250/
+A8	s	DALY weighting per point on CAPS-IV scale			
+C8	n	0.004142011834	0.000	=C7/(C6-C5)	
+E8	s	Calculation			
+A10	s	Health benefits per participant directly post-treatment in expectation (DALYs), conditional on d >= 0.3			
+C10	n	0.04249909491	0.000	=C3*C8	
+E10	s	Calculation			
+A12	s	Average CAPS-IV score directly post-treatment			
+C12	n	40.2			
+E12	s	Jerome et al. 2020			https://link.springer.com/content/pdf/10.1007/s00213-020-05548-2.pdf
+A13	s	Yearly spontaneous remission rate			
+C13	n	0.1596573457	0.00	=1-0.56^(12/40)	
+E13	s	Morina et al. 2014			https://www.sciencedirect.com/science/article/abs/pii/S0272735814000518
+F13	s	Calculation			
+A14	s	Yearly remission rate post-treatment			
+C14	n	0.08821034421	0.00	=1-(35/40.2)^(2/3)	
+E14	s	Jerome et al. 2020			https://link.springer.com/content/pdf/10.1007/s00213-020-05548-2.pdf
+F14	s	Calculation			
+A15	s	Expected CAPS-IV score at 1 year follow-up due to spontaneous remission			
+C15	n	33.7817747	0.00	=C12*(1-C13)	
+E15	s	Calculation			
+A16	s	Average CAPS-IV score 1 year post-treatment			
+C16	n	36.65394416	0.00	=C12*(1-C14)	
+E16	s	Calculation			
+A17	s	Average absolute effect size loss from treatment to 1 year post-treatment			
+C17	n	2.872169461	0.00	=C16-C15	
+E17	s	Calculation			
+A18	s	Average placebo-controlled reduction in CAPS-IV score per participant directly post-treatment			
+C18	n	22	0		
+E18	s	Mithoefer et al. 2019			https://pubmed.ncbi.nlm.nih.gov/31065731/
+A19	s	Yearly retention rate of benefits suggested by studies			
+C19	n	0.8694468427	#,##0.00	=1-C17/C18	
+E19	s	Calculation			
+A21	s	Yearly retention rate of benefits			
+B21	n	0.65	#,##0.00		
+C21	n	0.83	#,##0.00		
+D21	n	0.95	#,##0.00		
+E21	s	Subjective estimate			
+A22	s	Retention multiplier	#,##0.00		
+C22	n	5.382352941	0.0000	=1/(1-C21)*(1+C21)/2	
+E22	s	Calculation	#,##0.00		
+A23	s	Total DALYs-equivalent averted per participant, conditional on d >= 0.3	#,##0.00		
+C23	n	0.2287451285	0.0000	=C22*C10	
+E23	s	Calculation	#,##0.00		
+A25	s	Cost of treatment per participant at scale	#,##0.00		
+B25	n	10000	"$"#,##0		
+C25	n	7686	"$"#,##0		
+D25	n	5500	"$"#,##0		
+E25	s	Elliot Marseille CEA via communication with MAPS 22 March 2020	#,##0.00		
+A27	s	Cost-effectiveness of treatment, conditional on d >= 0.3 (DALYs per million dollars)	#,##0.00		
+C27	n	29.76127095	#,##0	=C23/C25*1000000	
+E27	s	Calculation	#,##0.00		

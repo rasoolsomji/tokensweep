@@ -1,0 +1,62 @@
+cell	type	value	format	formula	link
+A1	s	Psilocybin-assisted therapy for MDD cost-effectiveness analysis of treatment			
+B1	s	90% LB			
+C1	s	Best guess estimate			
+D1	s	90% UB			
+E1	s	Sources			
+A2	s	Average placebo-controlled standardised reduction in HAM-D score per participant d, conditional on d >= 0.3			
+B2	n	0.314	0.00	=median('Bayesian effect size'!O4,'Non-Bayesian effect size'!E9)	
+C2	n	0.566	0.00	=median('Bayesian effect size'!N4,'Non-Bayesian effect size'!D9)	
+D2	n	0.9475	0.00	=median('Bayesian effect size'!P4,'Non-Bayesian effect size'!F9)	
+E2	s	Bayesian analysis			
+F2	s	Cipriani et al. 2018			https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(17)32802-7/fulltext
+G2	s	Cuijpers et al. 2014			https://pubmed.ncbi.nlm.nih.gov/23552610/
+A3	s	Average placebo-controlled reduction in HAM-D score per participant, conditional on d >=0.3			
+C3	n	2.769663302	0.00	='Bayesian effect size'!G25*C2	
+E3	s	Bayesian analysis			
+F3	s	Calculation			
+A5	s	Minimum HAM-D score			
+C5	n	0			
+E5	s	The Hamilton Rating Scale for Depression, Occupational Medicine, 2015		=HYPERLINK("https://academic.oup.com/occmed/article/65/4/340/1377801","The Hamilton Rating Scale for Depression, Occupational Medicine, 2015")	
+F5	s	Hamilton 1967		=HYPERLINK("https://www.ncbi.nlm.nih.gov/pubmed/6080235","Hamilton 1967")	
+A6	s	Maximum HAM-D score			
+C6	n	52			
+E6	s	The Hamilton Rating Scale for Depression, Occupational Medicine, 2015		=HYPERLINK("https://academic.oup.com/occmed/article/65/4/340/1377801","The Hamilton Rating Scale for Depression, Occupational Medicine, 2015")	
+F6	s	Hamilton 1967		=HYPERLINK("https://www.ncbi.nlm.nih.gov/pubmed/6080235","Hamilton 1967")	
+A7	s	Cutoff HAM-D score for severe major depressive disorder			
+C7	n	24			
+E7	s	Zimmerman et al. 2013	#,##0.00	=HYPERLINK("https://www.sciencedirect.com/science/article/abs/pii/S0165032713003017?via%3Dihub","Zimmerman et al. 2013")	
+A8	s	Typical HAM-D score for severe major depressive disorder			
+C8	n	28		=(C6+C7)/2-10	
+E8	s	Carhart-Harris et al. 2018			https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5813086/
+F8	s	Calculation			
+A9	s	DALY weighting of severe major depressive disorder			
+C9	n	0.658			
+E9	s	Global Burden of Disease Study 2016 (GBD 2016) Disability Weights		=HYPERLINK("http://ghdx.healthdata.org/record/global-burden-disease-study-2016-gbd-2016-disability-weights","Global Burden of Disease Study 2016 (GBD 2016) Disability Weights")	
+A10	s	DALY weighting per point on HAM-D scale			
+C10	n	0.0235	0.000	=C9/(C8-C5)	
+E10	s	Calculation			
+A12	s	Health benefits per participant directly post-treatment in expectation, conditional on d >= 0.3 (DALYs)			
+C12	n	0.06508708759	0.000	=C3*C10	
+E12	s	Calculation			
+A14	s	Yearly retention rate of benefits			
+B14	n	0.5	#,##0.00		
+C14	n	0.75	#,##0.00		
+D14	n	0.9	#,##0.00		
+E14	s	Reay et al. 2012	#,##0.00		https://link.springer.com/article/10.1007/s00737-012-0280-4
+F14	s	MAPS CEA			https://docs.google.com/spreadsheets/d/1r1aSck5-JyN1U5ku4I4b4CC7fQ0_ysP9-kgoD2JLQ_s/edit
+A15	s	Retention multiplier			
+C15	n	3.5	0.0000	=1/(1-C14)*(1+C14)/2	
+E15	s	Calculation	#,##0.00		
+A16	s	Total DALYs averted per participant, conditional on d >= 0.3	#,##0.00		
+C16	n	0.2278048066	0.0000	=C15*C12	
+E16	s	Calculation	#,##0.00		
+A18	s	Cost of treatment per participant at scale	#,##0.00		
+B18	n	10000	"$"#,##0		
+C18	n	3000	"$"#,##0		
+D18	n	1000	"$"#,##0		
+E18	s	Conversation with Usona 04-11-2019	#,##0.00		
+A20	s	Cost-effectiveness of treatment, conditional on d >= 0.3 (DALYs per million dollars)	#,##0.00		
+C20	n	75.93493553	#,##0	=C16/C18*1000000	
+E20	s	Calculation	#,##0.00		
+F20	s	Guesstimate model	#,##0.00		https://www.getguesstimate.com/models/16582
