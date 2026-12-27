@@ -1,0 +1,36 @@
+{
+  "unit": "main-cea-r0050-r0089",
+  "snapshot": "8163c9b56d62",
+  "completed": true,
+  "checked": "Every row, both columns, again with attention to column order. The first two blocks of the Vaccination tab have Niger in B and Nigeria in C, so B53:C53 (average vaccination rate, row 12) and B68:C68 (benefit of vaccinating four months earlier, row 23) read their own columns correctly; the double-counting block has Nigeria in D, and C58 and C69 read D38 as they should. B54 takes the surveyed Niger increase (Vaccination!D79) and C54 scales it by the unvaccinated share in Nigeria relative to Niger, as its note says. Rows 55, 56, 59: population x increase, halved to annualize a two-year cohort, x value per fully vaccinated child x double-counting adjustment. Rows 62 to 72 repeat the population and coverage, annualize, and apply the earlier-vaccination share, double-counting, the 70% reach and the 0.67 validity adjustment; row 74 adds the two vaccination benefits. The 4578/1123 typed in rows 57 and 66 matches the New Incentives tab of the cited 2022 CEA (sources/1tytvmV_32: 4,577.8 units over 1,123.5 infants, a difference of under 0.1%). Malaria, rows 77 to 82: the rate from 'Malaria mortality rates' row 3 times all children treated per year (rows 24 to 27), x 25%, x the moral weight. Row 85 adds the four benefit lines once each (rows 38, 48, 74, 82); rows 86 to 89 apply the downside factor, the excluded-effects factor of the right country and take the leverage-adjusted total. Hand check for Niger: 122,603 x 0.8 x 1.41772 = 139,053, the stored B88. No finding.",
+  "not_checked": "The typed populations in B52 and C52 (ALIMA files not in sources), the 70% and 0.67 adjustments and the 25% malaria reduction (stated guesses). The Vaccination and Malaria mortality tabs themselves, beyond which cells are read.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B56:C56, Main CEA!B65:C65",
+      "suspicion": "Dividing by two to annualize.",
+      "why_dismissed": "The note explains it: the cohort is children under two, so a year's programme reaches half of it."
+    },
+    {
+      "cells": "Main CEA!A71",
+      "suspicion": "The note says 'a downward adjustment of 2/3' while the value multiplies by 0.67, a reduction of one third.",
+      "why_dismissed": "The tab's notes consistently name the multiplier, not the size of the cut (see rows 6 and 32). Wording."
+    },
+    {
+      "cells": "Main CEA!B81:C81",
+      "suspicion": "Malaria deaths averted are valued with the moral weight built for malnutrition deaths.",
+      "why_dismissed": "Same children and ages; the row label says so, and the note on A76 calls the section crude."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vaccination!D37",
+      "note": "For Nigeria the share of all children 6-59 months in the district who move from no treatment to ALIMA treatment each year comes to 69% (39,765 of 57,748), against 9% for Niger, which drives the Nigeria double-counting adjustment down to 0.84. It may reflect high incidence and out-of-catchment cases, or a population denominator that is too small. Not examined; for whoever audits the Vaccination tab."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
