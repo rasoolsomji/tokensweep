@@ -1,0 +1,65 @@
+{
+  "id": "irc-main-cea-d55-fifteen-month-count-as-annual",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-main-cea-r0051-r0078",
+  "category": "unit-mismatch",
+  "cells": [
+    "IRC Main CEA!D55"
+  ],
+  "claim": "Somalia's 'additional children fully vaccinated, a year' is the count from IRC's Year 1 report times the counterfactual share, with no annualization, but that report covers 15 months (June 2021 to August 2022); the model annualizes the Somalia caseload from the same report by 12/15.",
+  "evidence": [
+    {
+      "cell": "IRC Main CEA!A55",
+      "value": "Total additional children fully vaccinated, a year"
+    },
+    {
+      "cell": "IRC Main CEA!D55",
+      "formula": "=D53*D54"
+    },
+    {
+      "cell": "IRC Main CEA!D53",
+      "formula": "=average(3552,3858,3857,5593)"
+    },
+    {
+      "cell": "IRC Main CEA!D53",
+      "value": 4215
+    },
+    {
+      "cell": "IRC Treatment change!A32",
+      "value": "Y1 caseload"
+    },
+    {
+      "cell": "IRC Treatment change!D32",
+      "formula": "=14636 /15*12"
+    },
+    {
+      "cell": "IRC Treatment change!G32",
+      "value": "IRC, CMAM Avancé, Year 1 Report to GiveWell, June 1, 2021-August 31, 2022"
+    },
+    {
+      "cell": "IRC Main CEA!D57",
+      "value": 12887.09038
+    },
+    {
+      "cell": "IRC Main CEA!D60",
+      "value": 25889.94865
+    }
+  ],
+  "expected": "If the vaccination counts cover the same 15 months as the report, the annual figure is D53 x D54 x 12/15 = 2,529 children, not 3,161.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Main CEA!D55",
+      "formula": "=D53*D54*12/15"
+    }
+  ],
+  "explanation": "The note on D53 says the figure is 'the number of children vaccinated with the BCG, OPV, PENTA, and Measles vaccines through the IRC's program in Somalia during Y1 of the program' and cites IRC's 'Year 1 Report to GiveWell, June 1, 2021-August 31, 2022'. That period is 15 months. The model knows this elsewhere: 'IRC Treatment change'!D32 takes Somalia's Y1 caseload from the same report and converts it to a year as 14636/15*12 (and DRC's, reported over 11 months, as 7132/11*12). In the vaccination block the Y1 count is carried straight into a row labelled 'a year' and multiplied by a per-child value to give annual units of value, which are then added to annual mortality and development value and set against a 12-month cost. Vaccination is half of Somalia's modelled value (12,887 of 25,890 units), so the missing 12/15 matters for that country. I rate this medium because I cannot open the report: if its vaccination table covers only 12 of the 15 months, the cell is right. Nothing in the workbook says so, and the report period given in the note is the only one on offer.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with 'IRC Main CEA'!D55 set to =D53*D54*12/15: D57 12887.09038 -> 10309.67231 (-20%), 'IRC Main CEA'!D74 (Somalia) 5.169274915 -> 4.540483139 (-12.2%), 'Simple CEA'!F35 (five-country average) 8.10997583 -> 8.016097099 (-1.16%). Of the other countries, DRC does not move and Burkina Faso, Niger and Chad rise by 0.29%, 0.20% and 0.37%, through the shared UNICEF value in the leverage tab."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "irc-main-cea-d77-shares-omit-vaccination",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-main-cea-r0051-r0078",
+  "category": "range-error",
+  "cells": [
+    "IRC Main CEA!B77:F78"
+  ],
+  "claim": "The two 'Percent of cost-effectiveness coming from ...' rows divide by mortality plus development value only, leaving vaccination value (row 57) out of the denominator and without a row of its own, so for Somalia the table says 93% of value comes from mortality reduction when it is 47%.",
+  "evidence": [
+    {
+      "cell": "IRC Main CEA!A76",
+      "value": "Contribution of each outcome to overall cost-effectiveness"
+    },
+    {
+      "cell": "IRC Main CEA!A77",
+      "value": "Percent of cost-effectiveness coming from mortality reduction"
+    },
+    {
+      "cell": "IRC Main CEA!D77",
+      "formula": "=D39/(D$39+D$49)"
+    },
+    {
+      "cell": "IRC Main CEA!D77",
+      "value": 0.933222307
+    },
+    {
+      "cell": "IRC Main CEA!D39",
+      "value": 12134.55739
+    },
+    {
+      "cell": "IRC Main CEA!D49",
+      "value": 868.3008771
+    },
+    {
+      "cell": "IRC Main CEA!D57",
+      "value": 12887.09038
+    },
+    {
+      "cell": "IRC Main CEA!D60",
+      "formula": "=D39+D49+D57"
+    },
+    {
+      "cell": "IRC Main CEA!D60",
+      "value": 25889.94865
+    },
+    {
+      "cell": "Simple CEA!J23",
+      "value": 0.4686976229
+    },
+    {
+      "cell": "Simple CEA!J25",
+      "formula": "='IRC Main CEA'!D57/'IRC Main CEA'!D$60"
+    }
+  ],
+  "expected": "The shares should be taken over total value in row 60, with a third row for vaccination: for Somalia 46.9% mortality, 3.4% development and 49.8% vaccination; for Chad 94.0%, 2.4% and 3.6%. The other three countries have no vaccination value and are unaffected.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Main CEA!D77",
+      "formula": "=D39/D$60"
+    },
+    {
+      "cell": "IRC Main CEA!D78",
+      "formula": "=D49/D$60"
+    }
+  ],
+  "explanation": "Row 60 defines total annual value as mortality (row 39) plus development effects (row 49) plus vaccination (row 57). The contribution table under the results has two rows, and both divide by D$39+D$49. Where there is no vaccination value (DRC, Burkina Faso, Niger) that equals the total and the shares are right. For Somalia vaccination is 12,887 of 25,890 units, half of the total, and for Chad 1,555 of 43,806. So Somalia's row 77 shows 93.3% from mortality reduction where the figure is 12,135 / 25,890 = 46.9%, and the table gives no sign that vaccination contributes at all. The Simple CEA tab computes the same shares over row 60 and has a vaccination row: its Somalia column shows 46.9%, 3.4% and 49.8% (J23:J25), contradicting this table. The ALIMA model built on the same template has one row per benefit with all benefits in the denominator. The proposed fix shows column D; all five columns take the same form, and a vaccination row (row 57 over row 60) should be added.",
+  "impact": {
+    "size": "latent",
+    "basis": "trace.py shows rows 77 and 78 are read by nothing, so no result changes; 'IRC Main CEA'!B74:F74 and 'Simple CEA'!F35 are unaffected. The displayed shares for Somalia are wrong by 46 and 3 percentage points (0.933 and 0.067 against 0.469 and 0.034) and for Chad by 3.5 and 0.1 points."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
