@@ -1,0 +1,41 @@
+{
+  "finding": "inputs-k11-shares-exceed-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independently found the excess in the PMI states while comparing the two public nets models. O11 and O13 alone sum to 1.0015947 and O12 is zero. Main CEA O16 converts the donation to total spending using O11. Rows 19–21 allocate that total to each party without normalizing. The same problem is much smaller for K:M, with shares totaling 1.0001719. Only the PMI states clear the 0.1% impact threshold on proportional rescaling. The underlying unpublished data leave the choice of which share to replace uncertain.",
+  "impact_check": "recalc.py rescaling both positive PMI shares by 1/1.0015947 changes Main CEA O239 from 15.23918852 to 15.2620901 (+0.15%) and O260 from 4171.376977 to 4165.117603. Replacing only O11 with 1-O13 yields 15.26293021 and replacing only O13 with 1-O11 yields 15.24120049. Both residual tests move each of K239:M239 by less than 0.02%.",
+  "evidence": [
+    {
+      "cell": "Inputs!O11",
+      "value": 0.962933
+    },
+    {
+      "cell": "Inputs!O12",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!O13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Inputs!K11",
+      "value": 0.944143
+    },
+    {
+      "cell": "Inputs!K13",
+      "value": 0.0560289
+    },
+    {
+      "cell": "Main CEA!O16",
+      "formula": "=IF(O8=\"-\",$H8/O11,O8/O11)"
+    },
+    {
+      "cell": "Main CEA!O21",
+      "formula": "=O13*O$16"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
