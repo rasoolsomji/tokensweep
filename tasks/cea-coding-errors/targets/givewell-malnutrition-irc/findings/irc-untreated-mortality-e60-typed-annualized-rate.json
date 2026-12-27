@@ -1,0 +1,65 @@
+{
+  "id": "irc-untreated-mortality-e60-typed-annualized-rate",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-untreated-mortality-r0039-r0099",
+  "category": "hardcoded-value",
+  "cells": [
+    "IRC Untreated mortality!E60"
+  ],
+  "claim": "DRC's annualized 6-11 month mortality rate is a typed 0.032, while the half-year rate above it is 0.017 and the other three countries' cells in the row are formulas that double theirs; twice 0.017 is 0.034.",
+  "evidence": [
+    {
+      "cell": "IRC Untreated mortality!D60",
+      "value": "6-11 (annualized)"
+    },
+    {
+      "cell": "IRC Untreated mortality!D55",
+      "value": "DRC (Tanganyika)"
+    },
+    {
+      "cell": "IRC Untreated mortality!E60",
+      "value": 0.032
+    },
+    {
+      "cell": "IRC Untreated mortality!E59",
+      "value": 0.017
+    },
+    {
+      "cell": "IRC Untreated mortality!B60",
+      "formula": "=B59*2"
+    },
+    {
+      "cell": "IRC Untreated mortality!H60",
+      "formula": "=H59*2"
+    },
+    {
+      "cell": "IRC Untreated mortality!K60",
+      "formula": "=K59*2"
+    },
+    {
+      "cell": "IRC Untreated mortality!K60",
+      "value": 0.032
+    },
+    {
+      "cell": "IRC Untreated mortality!B69",
+      "formula": "=(B60+E60+H60+K60)/4"
+    }
+  ],
+  "expected": "E60 should be =E59*2 = 0.034, like the other three columns of the row.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Untreated mortality!E60",
+      "formula": "=E59*2"
+    }
+  ],
+  "explanation": "Row 59 holds each country's mortality rate for the six months from 6 to 11 months of age and row 60 doubles it to an annual rate. Chad, Burkina Faso and Niger have =B59*2, =H59*2 and =K59*2. DRC's cell is a typed 0.032, which is not twice its 0.017. It equals Niger's result (0.016 x 2), so it looks like a value left from an earlier set of figures or pasted from the neighbouring block when the DRC data were entered. If instead 0.017 is the mistyped figure, row 59 is wrong and the DRC share of deaths in row 77 moves; either way the two cells disagree. E60 enters the four-country mean in B69 and so all five age weighting factors.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with E60 set to =E59*2: B69 0.038 -> 0.0385, C69 1.735159817 -> 1.75 and C70:C73 down 0.46%; 'IRC Main CEA'!B74:F74 change by +0.09%, +0.22%, -0.02%, +0.16% and +0.21%; 'Simple CEA'!F35 8.10997583 -> 8.121821434 (+0.15%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
