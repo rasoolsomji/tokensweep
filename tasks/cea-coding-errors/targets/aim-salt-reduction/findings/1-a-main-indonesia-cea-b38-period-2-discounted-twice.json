@@ -1,0 +1,92 @@
+{
+  "id": "1-a-main-indonesia-cea-b38-period-2-discounted-twice",
+  "snapshot": "a488a9577424",
+  "unit": "1-a-main-indonesia-cea-r0001-r0050",
+  "category": "logic-slip",
+  "cells": [
+    "1.a MAIN Indonesia CEA!B38",
+    "1.a MAIN Indonesia CEA!B39",
+    "1.b ALT. Georgia CEA!B38",
+    "1.b ALT. Georgia CEA!B39"
+  ],
+  "claim": "The present value of the charity's fixed costs in cost period 2 (years 4 to 7) is discounted for the three years before the period twice. The formula takes the value of a cost paid from year 1 to year 7 and subtracts the value of years 1 to 3, which already leaves years 4 to 7 valued at year 1, and then multiplies the remainder by (1 - 4%)^3 again. The cost is 11.5% too low in both country tabs.",
+  "evidence": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!B38",
+      "formula": "=(IF(B36=\"ongoing\", B37/B$17, B37*((1-(1-B$17)^B36))/(B$17)) - B37*((1-(1-B$17)^(B35-1)))/(B$17))     *(1-B$17)^(B35-1)"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B38",
+      "value": 737032.2107
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B37",
+      "value": 250000
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B35",
+      "value": 4
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B36",
+      "value": 7
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B17",
+      "value": 0.04
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B39",
+      "formula": "=IF(B$12<B35,0,IF(B$12>B36,B38, B37*((1-(1-B$17)^B$12))/(B$17) - B37*((1-(1-B$17)^(B35-1)))/(B$17) )) *(1-B$17)^(B35-1)"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B110",
+      "formula": "=IF(B107=\"ongoing\", B108/B$101, B108*((1-(1-B$101)^B107))/(B$101)) - B108*((1-(1-B$101)^(B106-1)))/(B$101) "
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B27",
+      "formula": "=B31*(1-B$17)^(B21-1)"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B38",
+      "formula": "=(IF(B36=\"ongoing\", B37/B$17, B37*((1-(1-B$17)^B36))/(B$17)) - B37*((1-(1-B$17)^(B35-1)))/(B$17))     *(1-B$17)^(B35-1)"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B38",
+      "value": 663328.9896
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B37",
+      "value": 225000
+    }
+  ],
+  "expected": "Years 4 to 7 at 250,000 dollars a year, discounted at 4% from year 1, are worth 250,000 x (0.96^3 + 0.96^4 + 0.96^5 + 0.96^6) = 833,053 dollars in the Indonesia tab, not 737,032. In the Georgia tab, with 225,000 dollars a year, 749,748 dollars, not 663,329.",
+  "proposed_fix": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!B38",
+      "formula": "=IF(B36=\"ongoing\", B37/B$17, B37*((1-(1-B$17)^B36))/(B$17)) - B37*((1-(1-B$17)^(B35-1)))/(B$17)"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B39",
+      "formula": "=IF(B$12<B35,0,IF(B$12>B36,B38, B37*((1-(1-B$17)^B$12))/(B$17) - B37*((1-(1-B$17)^(B35-1)))/(B$17) ))"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B38",
+      "formula": "=IF(B36=\"ongoing\", B37/B$17, B37*((1-(1-B$17)^B36))/(B$17)) - B37*((1-(1-B$17)^(B35-1)))/(B$17)"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B39",
+      "formula": "=IF(B$12<B35,0,IF(B$12>B36,B38, B37*((1-(1-B$17)^B$12))/(B$17) - B37*((1-(1-B$17)^(B35-1)))/(B$17) ))"
+    }
+  ],
+  "explanation": "B37*(1-(1-r)^n)/r is the sum of B37*(1-r)^k for k = 0 to n-1, the value in year 1 of a cost paid in each of years 1 to n. Taking it to year 7 (B36) and subtracting the same sum to year 3 (B35-1) leaves the terms for k = 3 to 6, and each of them already carries its own discount for the years since year 1. The trailing factor *(1-B$17)^(B35-1), 0.96^3 = 0.8847, is the one that belongs to the other way of writing the sum, used for period 1 in B27, where the total is first valued at the period's own first year (B31) and then moved back to year 1. Here both are applied. The reach formulas in B109 and B110 use the same subtraction without the extra factor, which shows the subtraction is meant to stand alone. B39, the same cost when the charity fails, carries the same factor after its closing bracket; it returns 0 with the present inputs because the charity is assumed to stop in year 3 (B12), before period 2 starts. The formula is the template's and is the same in both country tabs.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with the trailing factor removed from B38: Indonesia B38 737032.2107 -> 833053.2618 (+13%), B54 9167075.211 -> 9263096.262, cost per DALY B131 1.191441471 -> 1.203921292 (+1.05%), B132 839.31945 -> 830.6190831 (-1.04%). Georgia B38 663328.9896 -> 749747.9356, B131 58.59608165 -> 59.41341546 (+1.39%), B132 17.06598755 -> 16.83121551 (-1.38%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
