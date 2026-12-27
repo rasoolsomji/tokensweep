@@ -1,0 +1,86 @@
+{
+  "id": "irc-costs-g29-typed-hq-split-leaves-costs-unallocated",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-costs-r0001-r0033",
+  "category": "hardcoded-value",
+  "cells": [
+    "IRC Costs!G29",
+    "IRC Costs!G31"
+  ],
+  "claim": "In the Year 5 block the headquarters cost shares for Burkina Faso and Chad are typed numbers equal to their percentage of HQ direct costs only, while Niger's is a formula on the HQ total including indirect costs, as are all ten shares in the other two blocks; $62,057 of Year 5 HQ cost is left unallocated and the block's cost total no longer equals its budget total.",
+  "evidence": [
+    {
+      "cell": "IRC Costs!G28",
+      "formula": "=F28*$D$27"
+    },
+    {
+      "cell": "IRC Costs!G29",
+      "value": 386702
+    },
+    {
+      "cell": "IRC Costs!F29",
+      "value": 0.45
+    },
+    {
+      "cell": "IRC Costs!G31",
+      "value": 171868
+    },
+    {
+      "cell": "IRC Costs!F31",
+      "value": 0.2
+    },
+    {
+      "cell": "IRC Costs!B27",
+      "value": 859339
+    },
+    {
+      "cell": "IRC Costs!D27",
+      "value": 954811
+    },
+    {
+      "cell": "IRC Costs!G19",
+      "formula": "=$D$17*F19"
+    },
+    {
+      "cell": "IRC Costs!G9",
+      "formula": "=F9*$D$7"
+    },
+    {
+      "cell": "IRC Costs!D33",
+      "value": 4419822
+    },
+    {
+      "cell": "IRC Costs!H33",
+      "value": 4357765.85
+    },
+    {
+      "cell": "IRC Costs!H13",
+      "value": 1448090
+    },
+    {
+      "cell": "IRC Costs!D13",
+      "value": 1448090
+    }
+  ],
+  "expected": "G29 and G31 should follow the pattern of the other twelve allocations, the country's percentage of total HQ cost: =F29*$D$27 = 429,665 and =F31*$D$27 = 190,962. The Year 5 cost total (H33) then equals the Year 5 budget total (4,419,823 against D33 = 4,419,822), as the totals do in the other two blocks.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Costs!G29",
+      "formula": "=F29*$D$27"
+    },
+    {
+      "cell": "IRC Costs!G31",
+      "formula": "=F31*$D$27"
+    }
+  ],
+  "explanation": "Each block spreads the HQ budget over the countries by the percentages in column F. In the three-month and Year 4 blocks every country's share is a formula, percentage times the HQ total in column D (which includes indirect costs), and the block's 'calculation cost' total equals its budget total (H13 = D13 = 1,448,090; H23 = 7,485,321 against D23 = 7,485,323). In the Year 5 block Niger keeps that formula (0.35 x 954,811 = 334,184), but Burkina Faso and Chad hold typed numbers: 386,702 and 171,868. Those are 0.45 and 0.20 of 859,339, the HQ direct budget in B27, not of the 954,811 total (0.45 x 859,339 = 386,702.55; 0.20 x 859,339 = 171,867.80). So within one block one country is charged its share of HQ costs with indirect costs and two without, and the three shares add to 892,754, short of the 954,811 to be allocated by 62,057 though the percentages sum to 100%. H33 (4,357,766) falls short of the Year 5 budget (4,419,822) by the same amount. The typed values were presumably copied from IRC's own sheet, which seems to allocate direct HQ costs only; the note on G15 and H15 explains a different departure from IRC's figures (data collection costs) for Year 4 and says nothing about Year 5. Row 2 feeds the annual cost of each country into the model, so Burkina Faso's and Chad's costs are understated.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with G29 and G31 set to =F29*$D$27 and =F31*$D$27: 'IRC Costs'!C2 1624040.556 -> 1643135.2 (+1.18%) and F2 1183990.911 -> 1192477.222 (+0.72%); 'IRC Main CEA'!C74 (Burkina Faso) 7.601294663 -> 7.514372916 (-1.14%), F74 (Chad) 8.162271839 -> 8.108106434 (-0.66%), 'Simple CEA'!F35 8.10997583 -> 8.080936293 (-0.36%). If instead the typed values are taken as right and Niger's formula as the outlier, Niger's cost falls by about 0.9%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
