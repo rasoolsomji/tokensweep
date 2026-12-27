@@ -12,10 +12,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Summary through Dec 2023!E28` | [Summary through Dec 2023!E28 reports vaccine runouts per 100 sessions as the percentage of sessions with a runout, counting some affected sessions more than once.](#summary-e28-runouts-versus-sessions) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Summary through Dec 2023!I45` | [The 2023 average of '% disbursement days where a vaccine was reported as given but there was a stockout' (I45) weights the months by incentives disbursed (row 4); the 2020, 2021, 2022 and overall cells of the same row we](#summary-i45-weighted-by-disbursements) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Summary through Dec 2023!J14, Summary through Dec 2023!J16` | [Two of the 'Since March 2020' averages stop at December 2022: J14 (retention, measles 1) and J16 (infants with one BCG scar) read the source months through column AO and weights through AJ, while every other row of the c](#summary-j14-overall-average-stops-at-2022) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | latent | `Summary through Dec 2023!I18:J18` | [I18 and J18 count December 2023's 608,998 disbursements in their denominators despite a missing duplicate-enrollment rate in BA15.](#summary-i18-missing-december-as-zero) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Mid 2020 results !A73, Mid 2020 results !A76, Summary throug` | [The trial labels in A73 and A76 and the summary label in D26 describe sessions with any indirect vaccine stockout, but the series counts only sessions without a simultaneous direct vaccine stockout.](#mid-2020-results-a73-indirect-only-sessions) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Summary through Dec 2023!B19` | [The note on Summary through Dec 2023!B19 says all supply metrics exclude rotavirus even though the summary displays rotavirus stockouts and uses all-vaccine series that include rotavirus.](#summary-b19-rotavirus-exclusion-note) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Summary through Dec 2023!H49` | [H49 divides the April–December 2022 average of paused clinics by the January–December average of operational clinics, overstating the share paused during the observed months.](#summary-h49-misaligned-clinic-months) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Summary through Dec 2023!I18:J18` | [I18 and J18 count December 2023's 608,998 disbursements in their denominators despite a missing duplicate-enrollment rate in BA15.](#summary-i18-missing-december-as-zero) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Summary through Dec 2023!E8` | [The heading calls column E results during the trial even though E16 and E17 come entirely from a June–October 2020 survey conducted after the endline.](#summary-e8-post-trial-comparators) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -129,6 +129,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** I independently found the J16 truncation comparing the overall scar result against the annual data used for cost per infant. I then verified J14 as well. J8 explicitly includes December 2023. The May 2020 start for scars is explained in the notes, but the last source and weight cells both have date 44896 (December 2022). I14 and I16 use the omitted 2023 records. Extending both ends to the December 2023 columns while retaining the two different start dates aligns them with J13 and J17.
 
+### summary-i18-missing-december-as-zero
+
+**Confirmed once** · category `range-error` · impact `latent` · author confidence `medium` · cells `Summary through Dec 2023!I18:J18`
+
+**Claim.** I18 and J18 count December 2023's 608,998 disbursements in their denominators despite a missing duplicate-enrollment rate in BA15.
+
+**Evidence.**
+
+- `Summary through Dec 2023!D18`: `value '% enrollments flagged as second enrollment within 20 km vicinity'`
+- `Summary through Dec 2023!I18`: `=sumproduct('Source Indicators through Dec 2'!$AP15:$BA15,$AK$4:$AV$4)/sum($AK$4:$AV$4)`
+- `Summary through Dec 2023!J18`: `=sumproduct( 'Source Indicators through Dec 2'!$AD15:$BA15,$Y$4:$AV$4)/sum($Y$4:$AV$4)`
+- `Summary through Dec 2023!AU2`: `value 45231`
+- `Summary through Dec 2023!AV2`: `value 45261`
+- `Summary through Dec 2023!AV4`: `='Source Indicators through Dec 2'!BA7`
+- `Source Indicators through Dec 2!AZ3`: `value 45231`
+- `Source Indicators through Dec 2!AZ15`: `value 0`
+- `Source Indicators through Dec 2!BA3`: `value 45261`
+- `Source Indicators through Dec 2!BA7`: `value 608998`
+
+**Expected.** Use the months with reported rates through November 2023, or add a verified December observation. Keep the explicit zero for November.
+
+**Explanation.** The source has consecutive numeric observations in AD15:AZ15, including a numeric zero in November. BA15 is absent. In contrast both weight ranges end at AV, so December gets positive weight but contributes nothing to SUMPRODUCT. Setting the missing cell to zero exactly reproduces both results. I checked for a convention equating missing and zero. The summary excludes missing months at the start of this same series and in rows 15 and 47. December might also have had zero flagged enrollments, but the source records no such measurement. The fix isolates this endpoint mismatch while preserving the authors' choice of monthly weights.
+
+**Impact basis.** Using recalc.py with November endpoints gives I18 0.02961088603 to 0.03344704425 and J18 0.03449974183 to 0.03762428342. An explicit zero in BA15 instead leaves both unchanged. These are monitoring statistics only. I34 stays 0.6772192557 and source X37 stays 0.8509.
+
+**Proposed fix.** `Summary through Dec 2023!I18` → `=sumproduct('Source Indicators through Dec 2'!$AP15:$AZ15,$AK$4:$AU$4)/sum($AK$4:$AU$4)`; `Summary through Dec 2023!J18` → `=sumproduct('Source Indicators through Dec 2'!$AD15:$AZ15,$Y$4:$AU$4)/sum($Y$4:$AU$4)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I printed row 15 of 'Source Indicators through Dec 2' month by month from snapshot/cells, with its type column. AD15 to AZ15 (January 2022 to November 2023) are all numeric, including a numeric 0 in AZ15; BA15 (December 2023) does not exist in the snapshot, while rows 7, 14 and 16 all have a December value in column BA. I18 and J18 run SUMPRODUCT over ranges ending at BA15 and divide by weights ending at AV4, which is December's 608,998 disbursements. A blank contributes nothing to the SUMPRODUCT, so December enters the denominator with no rate in the numerator, and the average is pulled towards zero by one twelfth of the year's weight in I18. Setting BA15 to 0 leaves both results exactly unchanged, which confirms that the missing month is being treated as a rate of zero. This is not the workbook's convention for missing months: the same row handles the months before the metric existed by starting the range at AD (note on F18: data from January 2022), and G18 is a dash. So the December endpoint is a range that runs one month past the data, and range-error is the right category. Two remarks that do not change the verdict. First, the tail of the series looks incomplete in its own right: the rate is 4 to 5.5% in every month to September 2023, then 0.42% in October and exactly 0 in November. That pattern suggests the biometric matching for the latest months had not been run when the data were pulled, so the proposed fix (keep November's zero, drop December) is the minimum correction and may still understate the 2023 rate; that is a question about the data, not about the formula, and the authors are best placed to answer it. Second, the weights are disbursements where enrolments might be expected for a share of enrolments; another finding covers weighting and I did not go into it. Impact as latent is right for a supporting workbook: the two cells change but no model reads them.
+
 ### mid-2020-results-a73-indirect-only-sessions
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Mid 2020 results !A73, Mid 2020 results !A76, Summary through Dec 2023!D26`
@@ -211,33 +240,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** In recalc.py H49 changes from 0.04108439366 to 0.03810455278. This figure is only a monitoring result. It has no downstream use in the model. I34 and source X37 remain 0.6772192557 and 0.8509.
 
 **Proposed fix.** `Summary through Dec 2023!H49` → `=H47/(SUMPRODUCT('Source Indicators through Dec 2'!AG5:AO5,$AB$4:$AJ$4)/SUM($AB$4:$AJ$4))`
-
-### summary-i18-missing-december-as-zero
-
-**Unreviewed** · category `range-error` · impact `latent` · author confidence `medium` · cells `Summary through Dec 2023!I18:J18`
-
-**Claim.** I18 and J18 count December 2023's 608,998 disbursements in their denominators despite a missing duplicate-enrollment rate in BA15.
-
-**Evidence.**
-
-- `Summary through Dec 2023!D18`: `value '% enrollments flagged as second enrollment within 20 km vicinity'`
-- `Summary through Dec 2023!I18`: `=sumproduct('Source Indicators through Dec 2'!$AP15:$BA15,$AK$4:$AV$4)/sum($AK$4:$AV$4)`
-- `Summary through Dec 2023!J18`: `=sumproduct( 'Source Indicators through Dec 2'!$AD15:$BA15,$Y$4:$AV$4)/sum($Y$4:$AV$4)`
-- `Summary through Dec 2023!AU2`: `value 45231`
-- `Summary through Dec 2023!AV2`: `value 45261`
-- `Summary through Dec 2023!AV4`: `='Source Indicators through Dec 2'!BA7`
-- `Source Indicators through Dec 2!AZ3`: `value 45231`
-- `Source Indicators through Dec 2!AZ15`: `value 0`
-- `Source Indicators through Dec 2!BA3`: `value 45261`
-- `Source Indicators through Dec 2!BA7`: `value 608998`
-
-**Expected.** Use the months with reported rates through November 2023, or add a verified December observation. Keep the explicit zero for November.
-
-**Explanation.** The source has consecutive numeric observations in AD15:AZ15, including a numeric zero in November. BA15 is absent. In contrast both weight ranges end at AV, so December gets positive weight but contributes nothing to SUMPRODUCT. Setting the missing cell to zero exactly reproduces both results. I checked for a convention equating missing and zero. The summary excludes missing months at the start of this same series and in rows 15 and 47. December might also have had zero flagged enrollments, but the source records no such measurement. The fix isolates this endpoint mismatch while preserving the authors' choice of monthly weights.
-
-**Impact basis.** Using recalc.py with November endpoints gives I18 0.02961088603 to 0.03344704425 and J18 0.03449974183 to 0.03762428342. An explicit zero in BA15 instead leaves both unchanged. These are monitoring statistics only. I34 stays 0.6772192557 and source X37 stays 0.8509.
-
-**Proposed fix.** `Summary through Dec 2023!I18` → `=sumproduct('Source Indicators through Dec 2'!$AP15:$AZ15,$AK$4:$AU$4)/sum($AK$4:$AU$4)`; `Summary through Dec 2023!J18` → `=sumproduct('Source Indicators through Dec 2'!$AD15:$AZ15,$Y$4:$AU$4)/sum($Y$4:$AU$4)`
 
 ### summary-e8-post-trial-comparators
 
