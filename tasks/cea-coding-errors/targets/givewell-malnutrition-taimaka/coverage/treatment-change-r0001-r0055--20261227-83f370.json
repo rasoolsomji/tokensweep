@@ -1,0 +1,43 @@
+{
+  "unit": "treatment-change-r0001-r0055",
+  "snapshot": "c58902d6af6b",
+  "completed": true,
+  "checked": "Every row. Typed inputs against sources with whence.py: the seven LGA populations in B20:B26 are the rounded values of column D of Taimaka's caseload projections (sources/19XVJLEFgA, Sheet1, 'Population in age range', each LGA matched by name), and the yearly patient counts in B51:B53 match 'Total patients' in the budget summary (sources/1Ciljzc8Kc, Summary B13, B18, B23). Formulas: B4 to B7 and B14 to B17 (cases to children at 85%, split by B11); B28 and B29; the coverage chain in rows 32 to 48, recomputed by hand (caseload 43,997 in current areas and 16,650 in the new one, Taimaka coverage 34.1% and 30.0%, government 0.79% doubled to 1.57%); the two external references (ICF from 'Incidence correction factor (IC'!B4, prevalence from 'Untreated mortality'!G61, labels match); and B11, where I tested the formula against the model's own inputs by counting how many government cases it moves. One finding, on B11. The '2023-2025' year labels on rows 3 to 17 are already filed (leverage-and-funging-a3-years-2023-2025).",
+  "not_checked": "The typed 1,000 government cases (B32), the 85% in B5 and the 50% in B42 cite emails and a proposal that are not in the snapshot. The prevalence and ICF themselves, which belong to other tabs.",
+  "findings": [
+    "treatment-change-b11-moves-all-government-cases"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Treatment change!B14",
+      "suspicion": "The MAM row is built from the SAM count (B7) times (1-B11) times 0, not from the MAM count and B10.",
+      "why_dismissed": "A deliberate zero: the README says the model counts only SAM and every MAM row is 0. The value is 0 either way."
+    },
+    {
+      "cells": "Treatment change!B29, Treatment change!B38, Treatment change!B45",
+      "suspicion": "Scaling a 1-59 month population to 6-59 months by 53/59; counting whole months it would be 54/59.",
+      "why_dismissed": "The notes call it a rough approximation. It also cannot move the result: every coverage rate in rows 35 to 48 is divided by one of these populations, so the factor cancels in B11, the only figure that leaves the block (recomputed by hand)."
+    },
+    {
+      "cells": "Treatment change!A46",
+      "suspicion": "Row 46 is labelled 'SAM caseload in new LGA' but holds 20000-15000, the extra patients Taimaka expects to treat there, while row 39 uses 'SAM caseload' for the number of cases in the population.",
+      "why_dismissed": "Taimaka's own documents use 'caseload' for the patients a programme treats (the source is titled Caseload Projections), so the label can be read as correct. B47 uses the value as patients treated, which is what it is."
+    },
+    {
+      "cells": "Treatment change!A41, Treatment change!A47:A48",
+      "suspicion": "Labels say children 1-59 months where the populations used are 6-59 months (row 43 says 6-59).",
+      "why_dismissed": "Loose wording on intermediate rows; the calculation uses the 6-59 month figures throughout."
+    },
+    {
+      "cells": "Treatment change!B40, Treatment change!B46",
+      "suspicion": "15,000 and 20,000 typed in formulas, while the budget summary gives 14,120, 19,160 and 20,160 patients.",
+      "why_dismissed": "The round figures are the ones quoted from Taimaka's email beside the cells and are used only for the coverage estimate; the patient totals in B51:B53 use the budget figures."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review, so the cycle has no reviews. Counting what a share implies in absolute cases, and comparing it with the stock it draws from, is what exposed B11.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

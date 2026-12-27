@@ -1,0 +1,77 @@
+{
+  "id": "treatment-change-b11-moves-all-government-cases",
+  "snapshot": "c58902d6af6b",
+  "unit": "treatment-change-r0001-r0055",
+  "category": "logic-slip",
+  "cells": [
+    "Treatment change!B11"
+  ],
+  "claim": "B11, the share of Taimaka's SAM cases that the government would have treated anyway, divides the government's whole counterfactual coverage (B36) by combined coverage, so it moves about 98% of the government's cases to Taimaka, although B42 says only 50% of them would be covered by Taimaka instead.",
+  "evidence": [
+    {
+      "cell": "Treatment change!A11",
+      "value": "Percentage of SAM cases treated by Taimaka that would be treated without Taimaka"
+    },
+    {
+      "cell": "Treatment change!B11",
+      "formula": "=B36/AVERAGE.WEIGHTED(B43,B38,B48,B45)"
+    },
+    {
+      "cell": "Treatment change!B11",
+      "value": 0.0465520683
+    },
+    {
+      "cell": "Treatment change!A42",
+      "value": "% of cases covered by government in the counterfactual that will be covered by Taimaka instead (Taimaka best guess)"
+    },
+    {
+      "cell": "Treatment change!B42",
+      "value": 0.5
+    },
+    {
+      "cell": "Treatment change!B36",
+      "value": 0.01571771444
+    },
+    {
+      "cell": "Treatment change!B41",
+      "value": 0.3409305336
+    },
+    {
+      "cell": "Treatment change!B43",
+      "formula": "=B41+B36*B42"
+    },
+    {
+      "cell": "Treatment change!B47",
+      "value": 0.3003084858
+    },
+    {
+      "cell": "Treatment change!B17",
+      "formula": "=B7*B11"
+    },
+    {
+      "cell": "Treatment change!B17",
+      "value": 2114.58115
+    },
+    {
+      "cell": "Simple CEA!E10",
+      "value": "Proportion of children reached who would have received government treatment in the absence of Taimaka"
+    }
+  ],
+  "expected": "The share of Taimaka's cases that come from government treatment should be the part of government coverage that moves to Taimaka (B36 x B42) over Taimaka's own coverage (rows 41 and 47, weighted as now): about 2.4% in place of 4.7%.",
+  "proposed_fix": [
+    {
+      "cell": "Treatment change!B11",
+      "formula": "=B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45)"
+    }
+  ],
+  "explanation": "The inputs say this: without Taimaka the government would treat B36 = 1.57% of SAM cases; Taimaka treats 34.1% of cases in its current areas (B41) and 30.0% in the new one (B47); and, from Taimaka's email quoted beside B42, about 50% of the government's cases would go to Taimaka instead, the rest staying with the government. So the cases Taimaka takes over from the government are B36 x B42 = 0.79% of all cases, and as a share of the cases Taimaka treats that is 0.79% / 33.0% = 2.4%. B11 is B36 over the weighted average of rows 43 and 48, and those rows are Taimaka's coverage plus B36*B42. The numerator is all of the government's counterfactual coverage, not the half that moves, and the denominator is coverage by Taimaka and the government together. The result, 4.66%, is the share of all treated cases (by either provider) that would have been treated anyway. It is then applied in B15 and B17 to children treated by Taimaka alone (B7), where the half of the government's cases that stay with the government are not present. A count shows the contradiction. With the model's own figures the government would treat about 2,598 cases in Taimaka's areas over the three years (1.57% of a yearly caseload of 43,997 in the current areas for three years and of 16,650 in the new area for two), which is 2,208 children at B5 = 0.85. B17 moves 2,115 children from government treatment to Taimaka, 96% of them, where B42 says 50%. Put another way, B11 times Taimaka's coverage is 97.7% of B36. With B11 = B36*B42 over Taimaka's own coverage, B17 becomes 1,082 children (49%). I rate this medium: the formula may have been meant as a deliberately cautious shortcut, but nothing says so, and as written B42 has almost no effect on the result where its label says it sets the share that switches.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with 'Treatment change'!B11 set to =B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45): B11 0.0465520683 -> 0.02383071877, B15 43309.41885 -> 44341.51343, B17 2114.58115 -> 1082.48657, 'Main CEA'!B63 8.737793073 -> 8.928422915 (+2.18%), 'Simple CEA'!F41 8.769484676 -> 8.944649288 (+2.0%), Optionality!B32 12.74588824 -> 12.92698659 (+1.42%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
