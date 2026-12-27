@@ -1,0 +1,41 @@
+{
+  "finding": "cea-rwanda-b88-benefits-of-later-years-not-discounted",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while checking whether the later cohorts already included an offset for starting year. Row 77 discounts the earnings stream for a child starting in year one. The very same B78 is applied to every new cohort, so the SUM in B88 gives the final cohort the same present value per pupil as the first. The 1% rate already allows for growth and retains an uncertainty discount. Applying it to the delay before each cohort starts is consistent with C59. The precise first-period convention may shift the answer by a year.",
+  "impact_check": "Using recalc.py with NPV of B84:AL84 at B59 in Rwanda and B86:AL86 at B61 in SSA gives B88 1196198814 → 968800260.4 and SSA B90 3903304212 → 3161282299. Summary B4:D4 falls from 25.18879301, 57.00521083, 41.09700192 to 21.50618481, 48.74548848, 35.12583664. D5 rises from 49.33704288 to 57.76343674. I kept all cohorts in this test.",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!B59",
+      "value": 0.01
+    },
+    {
+      "cell": "CEA (Rwanda)!B77",
+      "formula": "=NPV($B$59,$74:74)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B78",
+      "formula": "=B77/B17"
+    },
+    {
+      "cell": "CEA (Rwanda)!C84",
+      "formula": "=C83*$B$78"
+    },
+    {
+      "cell": "CEA (Rwanda)!AL84",
+      "formula": "=AL83*$B$78"
+    },
+    {
+      "cell": "CEA (Rwanda)!B88",
+      "formula": "=SUM(B84:AL84)"
+    },
+    {
+      "cell": "CEA (SSA)!B90",
+      "formula": "=SUM(B86:AL86)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

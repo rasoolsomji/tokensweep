@@ -1,0 +1,41 @@
+{
+  "finding": "cea-rwanda-c82-staff-costs-do-not-grow-during-scale-up",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently in the comparison of the operating cost schedules. C11 expressly describes staff growth through year nine, B52 assumes eight increments and C82:J82 use one increment each. The note's example of 550,000 for year three is itself inconsistent with doubling 225,000, so the exact path needs confirmation. The SSA formula and Rwanda endpoint support a linear schedule. The original impact includes changing school references too. Isolating just staff still gives a large effect.",
+  "impact_check": "With only the B11 term replaced by B11 times (year−1) in C82:J82, recalc.py changes B87 from 23155995.14 to 26994941.83 and Summary B4 from 25.18879301 to 21.60669848 (−14.2%), B5 from 52.36729932 to 61.04907996 (+16.6%). D4 changes from 41.09700192 to 39.30595465.",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!B11",
+      "value": 225000
+    },
+    {
+      "cell": "CEA (Rwanda)!C11",
+      "value": "Costs roughly based on 4 staff members plus additional buffer. These costs will increase each year during scale up ie. Staff costs will be $225,000 in year 2, $550,000 in year 3, and so on until scale is reached in year 9."
+    },
+    {
+      "cell": "CEA (Rwanda)!C82",
+      "formula": "=($B$11+($B$12*$B28*$B$22)+($B$13*$B28*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!D82",
+      "formula": "=($B$11+($B$12*$B29*$B$22)+($B$13*$B29*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!J82",
+      "formula": "=($B$11+($B$12*$B234*$B$22)+($B$13*$B34*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!B52",
+      "formula": "=(B11*B10)+(B12*B44)+(B13*B46)"
+    },
+    {
+      "cell": "CEA (SSA)!J84",
+      "formula": "=(($B$11*(J83-1))+($B$12*$B36*$B$24)+($B$13*$B36))*$B$56"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
