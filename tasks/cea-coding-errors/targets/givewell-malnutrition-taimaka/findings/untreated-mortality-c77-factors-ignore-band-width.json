@@ -1,0 +1,93 @@
+{
+  "id": "untreated-mortality-c77-factors-ignore-band-width",
+  "snapshot": "c58902d6af6b",
+  "unit": "untreated-mortality-r0040-r0085",
+  "category": "logic-slip",
+  "cells": [
+    "Untreated mortality!C77:C81"
+  ],
+  "claim": "The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; the factors then average 0.917 across the range instead of 1, so the age-specific rates built from them sit 8.3% below the overall rate they are scaled from.",
+  "evidence": [
+    {
+      "cell": "Untreated mortality!C76",
+      "value": "Mortality age weighting factor"
+    },
+    {
+      "cell": "Untreated mortality!C77",
+      "formula": "=B77/AVERAGE(B$77:B$81)"
+    },
+    {
+      "cell": "Untreated mortality!B77",
+      "value": 0.028
+    },
+    {
+      "cell": "Untreated mortality!B78",
+      "value": 0.017
+    },
+    {
+      "cell": "Untreated mortality!B79",
+      "value": 0.01675
+    },
+    {
+      "cell": "Untreated mortality!B80",
+      "value": 0.01
+    },
+    {
+      "cell": "Untreated mortality!B81",
+      "value": 0.0085
+    },
+    {
+      "cell": "Untreated mortality!C77",
+      "value": 1.744548287
+    },
+    {
+      "cell": "Untreated mortality!J69",
+      "value": "6-11 (annualized)"
+    },
+    {
+      "cell": "Untreated mortality!B13",
+      "formula": "=(60/54)*B12*B11"
+    },
+    {
+      "cell": "Untreated mortality!B19",
+      "formula": "=B$13*B14"
+    },
+    {
+      "cell": "Untreated mortality!B14",
+      "formula": "=$C77"
+    }
+  ],
+  "expected": "Each factor should be the band's rate over the average rate for the whole 6-59 month range, with bands weighted by their width (6, 12, 12, 12 and 12 months out of 54): a denominator of 0.014722 in place of 0.01605, giving factors of 1.902, 1.155, 1.138, 0.679 and 0.577.",
+  "proposed_fix": [
+    {
+      "cell": "Untreated mortality!C77",
+      "formula": "=B77/((6*B$77+12*SUM(B$78:B$81))/54)"
+    },
+    {
+      "cell": "Untreated mortality!C78",
+      "formula": "=B78/((6*B$77+12*SUM(B$78:B$81))/54)"
+    },
+    {
+      "cell": "Untreated mortality!C79",
+      "formula": "=B79/((6*B$77+12*SUM(B$78:B$81))/54)"
+    },
+    {
+      "cell": "Untreated mortality!C80",
+      "formula": "=B80/((6*B$77+12*SUM(B$78:B$81))/54)"
+    },
+    {
+      "cell": "Untreated mortality!C81",
+      "formula": "=B81/((6*B$77+12*SUM(B$78:B$81))/54)"
+    }
+  ],
+  "explanation": "B13 is the annual mortality rate of all children 6-59 months (the note on A14 says the factors exist because 'mortality risk is not evenly distributed across the 6-59 month age range'). Rows 19 to 23 spread it over five age bands as B13 times a factor, and row 29 re-weights those rates by the ages of admitted children. For the spreading to be consistent, the band rates weighted by the share of children in each band must come back to B13, so the factors must average 1 with those weights. The five bands are not the same width: 6-11 months is six months (its rate is annualized in row 69 for that reason) and the other four are twelve months each, so the youngest band holds about 6/54 of the children, not 1/5. C77:C81 divide by AVERAGE(B77:B81), which gives the youngest and highest-mortality band a weight of 1/5. The denominator is therefore too high (0.01605 against a width-weighted 0.014722) and every factor is too low by the same 8.3%: weighted by width the factors average (6 x 1.7445 + 12 x (1.0592 + 1.0436 + 0.6231 + 0.5296)) / 54 = 0.917. All five age-specific rates and B29 are understated by that proportion, and so are the initial untreated mortality rates in B45 and B46. Allowing for there being somewhat fewer children in the older bands would move the weights only slightly and not toward one fifth for the half-width band. The ALIMA model this workbook was built from has the same formulas, so the slip is inherited. I rate it medium because the authors might regard the simple average as an accepted rough method; the arithmetic itself is not in doubt.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with C77:C81 divided by the width-weighted mean: C77 1.744548287 -> 1.901886792, B29 0.02734576346 -> 0.02981204175 (+9.02%), B45 0.0504713809 -> 0.05502332808 and B46 0.1321771 -> 0.144097978 (+9.02%). 'Main CEA'!B63 stays 8.737793073: the plausibility adjustment from the ceiling analysis ('Main CEA'!B6) falls from 0.3286322691 to 0.3014453144 and offsets the change exactly, so the result is unaffected while the ceiling binds."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
