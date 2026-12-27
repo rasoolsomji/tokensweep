@@ -1,0 +1,58 @@
+{
+  "unit": "external-validity-r0061-r0108",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "Read every row 61:108 in unit.py's grouped form and ran trace.py --brief on H:AK of all 33 formula rows (62, 63, 66, 69:74, 77:84, 87, 90:94, 97, 100:108): every reference reads its own column or a $-fixed one, and no reference lands under a different column header. Read rows 5:60 of the tab and rows 109:135 to identify every row the unit reads (8, 9, 12, 19, 32:34, 42, 57:59) and what reads the unit (row 111, then row 137; H120 reads R81). Read Inputs rows 64:65 and 114:142 with their notes, which is everything rows 62:108 copy. Checked the copy rows land on the Inputs row with the same label (62/114, 63/115, 66/118, 72:74/121:123, 78:79/126:127, 82/128, 90/131, 92/132, 94/133, 97/136, 104:107/139:142). Checked the calculation rows term by term: 69:71 (relative changes), 77 (SUMPRODUCT with $H72:$H74, three weights of 1/3), 80, 81, 83 (campaign year minus survey year, row 9), 84, 87, 91 and 93 against their notes (state under-5 rate times national 6-59/under-5 ratio), 100:103, 108 (four ratios in the same order as the four weights of 1/4). Recomputed column S by hand for rows 69, 70, 71, 77, 81, 84, 87, 100:103 and 108 and matched the stored values. Scanned the cells file for rows 61:108: no typed number anywhere in the unit (402 numeric cells, all formulas), nothing beyond column AJ except AK72:AK74. Compared the unit's rows with the October 2023 version (sources/1FMx18d6pM): identical apart from a header and the Niger State result in row 4. Compared with the same section of GiveWell's wider VAS model (sources/1NcR1RR3Wy): read the row labels of its External validity rows 5:92 and the formulas of rows 26, 27, 55 and 56, and its Inputs rows 42:81 in full; the national inputs are identical, and for the four states both workbooks carry (Kogi, Osun, Rivers, Taraba) the state-level stunting, wasting, anaemia and poverty figures are identical. Used recalc.py to confirm that the two formula patterns in rows 100 and 101 give the same numbers, and to measure how far the under-5 and 6-59 month readings of rows 69 and 70 differ. Ran unit.py --leads at the end: no handoffs and no findings were filed on these rows.",
+  "not_checked": "The typed figures behind these rows are in Inputs (units inputs-r0057-r0111 and inputs-r0113-r0172) and cite PDF reports (Nigeria DHS 2003 and 2018, NBS 2019, World Bank), none of which is in sources/. whence.py on Inputs!R131:AF136 finds them only in the October 2023 version and, for the four shared states, the wider VAS model, so I could not check the eleven modelled states' figures against their sources. I did not audit the average.weighted rows 32, 33, 57, 58 beyond checking that each pairs six or seven rates with the matching six or seven sample counts. Columns I:Q and AG:AJ hold dashes in these rows; AD:AF (Osun, Rivers, Taraba) are leftovers that feed no result and I only read their formulas.",
+  "findings": ["external-validity-e69-labels-say-under-5"],
+  "leads_dismissed": [
+    {
+      "cells": "External validity!AD69:AF70",
+      "suspicion": "Rows 69 and 70 have two formula patterns: R:AC use the 6-59 month rates (rows 57, 32 and 58, 33) and AD:AF the under-5 rates (rows 34, 12 and 42, 19), giving -3.9% and -26.1% instead of -8.0% and -27.5%.",
+      "why_dismissed": "AD:AF are Osun, Rivers and Taraba, columns left from the wider VAS model (README); the 6-59 month inputs in rows 13:31 and 35:56 were only filled for H:AC, so the old formula was left on purpose or by neglect in columns that feed no result (their Main CEA results are #REF!). Mentioned in the finding on the labels, not filed."
+    },
+    {
+      "cells": "External validity!R100:AF101",
+      "suspicion": "Two formula patterns: R:AC divide the adjusted 6-59 month state rate by the 6-59 month national rate (=R91/R57), AD:AF divide the under-5 state rate by the under-5 national rate (=AD90/AD34).",
+      "why_dismissed": "R91 is R90*(R57/R34), so R91/R57 equals R90/R34: the two patterns are algebraically the same. recalc.py with =R90/R34 and =R92/R42 in R:AC changes nothing (differences of 1e-14%)."
+    },
+    {
+      "cells": "External validity!F81",
+      "suspicion": "Row 81 is tagged 'ppt' (and the note on E120 calls it a percentage point change), but R77/R80 is a relative change per year, and rows 84 and 87 apply it multiplicatively (=R8*(1+R84)).",
+      "why_dismissed": "The arithmetic is consistent throughout as a relative change; only the unit tag and the wording of a note are loose, which is not reportable."
+    },
+    {
+      "cells": "External validity!E104:E107",
+      "suspicion": "The four weights used for the state-to-national ratios carry the labels of the weights for changes over time ('Weight placed on change in rates of stunting ...'), the same wording as rows 72:74.",
+      "why_dismissed": "The labels come from Inputs!E139:E142 and are the same in the wider VAS model. The values (1/4 each, including anaemia) and their use in row 108 are right, and a reader is not misled about what the number is. Untidy wording only."
+    },
+    {
+      "cells": "External validity!AK72:AK74",
+      "suspicion": "Rows 72:74 run one column further than the tab (=Inputs!AK121 and so on), reading empty cells.",
+      "why_dismissed": "Stray fill past the last column; nothing reads AK."
+    },
+    {
+      "cells": "External validity!X82",
+      "suspicion": "The campaign year is 2024 for Niger State although the 2025 update added a top-up for the 2025 campaign.",
+      "why_dismissed": "The README says the 2025 update changed five entries only, none of them this one; which year to model is the authors' choice, and the grant covered two years in Niger State."
+    },
+    {
+      "cells": "External validity!R78:AF80, External validity!R82:AF83",
+      "suspicion": "The years in Inputs rows 126:128 are stored as text ('2003', '2018', '2024'), and rows 80 and 83 subtract them.",
+      "why_dismissed": "Subtraction coerces them; the stored results are 15 and 23 and recalc.py reproduces them."
+    },
+    {
+      "cells": "External validity!R83:AF84",
+      "suspicion": "The yearly change is estimated from proxies for 2003 to 2018 but applied over the years since the 2001 deficiency survey (23 years), not since 2003.",
+      "why_dismissed": "That is what the labels of rows 83 and 84 say; the note on Inputs!E114 explains that 2003 is used as the nearest data point to the 2001 survey. A modelling choice."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!R136",
+      "note": "The one formula in a row of typed poverty rates: Borno's rate is =MEDIAN(S136:AC136), the median of the eleven modelled places (0.5505, which equals Plateau's figure). No note on the row says why. Borno is not a result column, so nothing in S:AC depends on it; I did not check whether the cited NBS report has a figure for Borno."
+    }
+  ],
+  "feedback": "In zsh a loop variable followed by a colon and a letter inside double quotes (for example \"Tab!H$r:AK$r\") is read as a modifier and trace.py then fails with a traceback; writing ${r} avoids it. A line about this in TASK.md would save a retry.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
