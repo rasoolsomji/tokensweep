@@ -1,0 +1,31 @@
+{
+  "unit": "untreated-mortality-r0001-r0038",
+  "snapshot": "c58902d6af6b",
+  "completed": true,
+  "checked": "Every row. B3 is typed but equals 'Population calc'!I9 (under-5 death rate per 100,000 for Gombe, 2021) to every digit. B5, B7 and B11 (weights 1 and 0 as the notes explain). B12: one minus the neonatal and 1 to 5 month deaths over under-5 deaths from 'Population calc' (0.553, re-added by hand from I5:I8), averaged with the Nigeria DHS figure in D85 (0.626), as the note says. B13 rescales to the 6-59 month population with 60/54. B14:B18 read C77:C81 in order, and B19:B23 multiply each by B13. The admission shares in B24:B28 match Taimaka's model (sources/14IQ9L9-Rg, Main!B17:B21, by whence.py) and sum to 1. B29 pairs rates and shares row for row. B32 to B38: untreated prevalence is the sum of the MAM and SAM figures in H61:I61, B36 equals I61, and MAM is the remainder. No finding.",
+  "not_checked": "Rows 40 and below (the next unit), including the adjustment factor B4 reads from E53 and the construction of the weighting factors in rows 65 to 81, except as noted in the handoff. The side calculations in C3:D4, which the README says nothing reads.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Untreated mortality!B3",
+      "suspicion": "A 16-digit number typed into a formula.",
+      "why_dismissed": "It is the pasted IHME rate in 'Population calc'!I9; same value."
+    },
+    {
+      "cells": "Untreated mortality!B37",
+      "suspicion": "MAM prevalence is taken as a remainder (B34 - B38) while SAM is computed directly.",
+      "why_dismissed": "Equal to the direct figure in H61 (0.0931) because B33 is 1 and B32 is the sum of H61 and I61."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Untreated mortality!C77:C81",
+      "note": "The age weighting factors that B14:B18 read divide each band's annual rate by the simple average of the five bands, though the 6-11 month band is half as wide as the others. Weighted by width (6, 12, 12, 12, 12 months) the factors average 0.917, not 1, so the age-specific rates in B19:B23 average 8.3% below the overall rate in B13 that they are scaled from. With the factors normalised by the width-weighted mean, recalc.py gives B29 0.02735 -> 0.02981 and the initial untreated mortality rates in B45 and B46 up 9.0%, but 'Main CEA'!B63 does not move at all, because the ceiling adjustment in 'Main CEA'!B6 falls by the same proportion. The ALIMA model (sources/1sdCMECxGX) has the same formulas. I did not file it: it may be a deliberate simplification, and it has no effect on the result while the ceiling binds. For whoever audits rows 40 to 85."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
