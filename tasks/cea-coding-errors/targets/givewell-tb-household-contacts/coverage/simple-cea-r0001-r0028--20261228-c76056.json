@@ -1,0 +1,36 @@
+{
+  "unit": "simple-cea-r0001-r0028",
+  "snapshot": "202ac2ca19d9",
+  "completed": true,
+  "checked": "Read every row 1:28. For each of the 25 formulas, read the label of every Full CEA row it references and the formula behind the combined column B there: C2 (target population in years 1 and 2), C3 (share reached each year, weighted by that year's population), C4 (cost per child reached, implementer costs), C6 (programme initiation rate in row 108 less counterfactual coverage in row 102), C8, C9, C12, C15, C17 (single cells whose labels match), C10 (efficacy times the adherence, internal and external validity factors, all four of which are multipliers: 0.649 x 1.06 x 0.9 x 0.9), C13 (untreated share times the untreated fatality ratio, plus treated share times the ratio reduced by treatment efficacy), the products in C5, C7, C11, C14, C16 and C18 (0.00335 per dollar is the same benchmark as the 335 per $100,000 in Full CEA row 241), the six shares in C20:C25 and the adjustment in C27. Reconciled the result: C28 is 7.573237 against Full CEA!B276 at 7.573192, a gap of 0.0006% that comes from C5 (8,761,155) against the implementer cost in Full CEA!B41 (8,761,207). Followed the one cell another tab reads (C7, used in Additional benefits row 26).",
+  "not_checked": "Columns D and E are typed text ranges and results (the README says so); they cannot be recomputed and I did not test them. I did not audit the Full CEA rows behind the references beyond their labels and the form of the column B formulas.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA!C20:C25",
+      "suspicion": "The six benefit shares add to 100.2%, not 100%.",
+      "why_dismissed": "C20 uses this tab's own deaths (975.08 x 114 = 111,159 units) where the others use Full CEA's totals; Full CEA's own mortality figure is 110,660 (row 201), 0.45% lower, because the short chain multiplies averages where the full model sums by state. C28 then divides by C20, which cancels the short chain's figure and returns Full CEA's total, so the form of C20 is deliberate. The shares are approximate, not a slip."
+    },
+    {
+      "cells": "Simple CEA!C6",
+      "suspicion": "The programme rate is 'among those offered TPT' and the counterfactual rate is 'as a percent of those eligible', which are not obviously the same base.",
+      "why_dismissed": "The short CEA is a restatement and its deaths come within 0.45% of the full model's, so any difference in base is small; I cannot show the subtraction is not what was meant."
+    },
+    {
+      "cells": "Simple CEA!A16, Simple CEA!A17",
+      "suspicion": "A typed 15% and the text '5x' sit in column A beside rows 16 and 17 and are read by nothing.",
+      "why_dismissed": "Stray scratch entries outside the table; untidy, with no effect."
+    },
+    {
+      "cells": "Simple CEA!C3",
+      "suspicion": "The label says share of contacts reached, the source rows are labelled households reached.",
+      "why_dismissed": "Rows 63 and 64 of Full CEA hold the shares (55% and 65%) that the model applies to the contact population; a wording difference."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
