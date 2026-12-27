@@ -1,0 +1,38 @@
+{
+  "unit": "incidence-correction-factor-ic-r0002-r0021",
+  "snapshot": "c58902d6af6b",
+  "completed": true,
+  "checked": "Every row. Rows 4 and 5: the ICFs come from C10 and F11, the prevalences from 'MR ceiling analysis'!B7 (untreated SAM) and B6 (untreated MAM), and F4 weights each ICF by its own prevalence (5.22). Rows 8 to 11: B8 follows its note (9 less the 1 already added in the source); C10 is the weighted SAM figure with weights 1 and 0, which sum to 1; F9 and F10 use exactly the figures quoted in their notes (4.7, 5.1, 2.59 for MAM; 9.4, 5.7, 3.11 for SAM), F10 as the mean MAM-to-SAM ratio times the SAM ICF; F11 is where the finding is. Rows 14 to 21: E14 = population x prevalence x coverage (664), B20 = caseload less 20% out of catchment, B21 = B20/E14 - 1 = 23.53, recomputed by hand; this estimate has zero weight (C9). One finding.",
+  "not_checked": "F8, the typed MAM ICF of 2.6. Its note (shared with B8) says the source sheet has 1 already added 'so we subtract it here'; B8 shows the subtraction (9-1) but F8 is a bare number, and the ALIMA caseload file it cites is not among the sources, so I could not tell whether 2.6 is before or after subtracting. The typed Katsina inputs (population 77,953, prevalence 5.1%, coverage 16.7%, caseload 20,361) cite documents not in the snapshot; they have no weight in the result.",
+  "findings": [
+    "incidence-correction-factor-ic-f11-weights-sum-to-0-99"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Incidence correction factor (IC!E13",
+      "suspicion": "Column headed 'SAM caseload if ICF were 1' holds population x prevalence x coverage, which is the caseload with no incidence correction at all (ICF of 0 in the tab's own convention, where caseload = prevalence x (ICF + 1)).",
+      "why_dismissed": "Wording only: the source convention counts the factor with the 1 included, as the note on B8 explains, and B21 subtracts 1 accordingly. The weight on this estimate is 0."
+    },
+    {
+      "cells": "Incidence correction factor (IC!D14",
+      "suspicion": "average(16.7)% is an average of one number.",
+      "why_dismissed": "Harmless; the value is 16.7% as the note's source reports."
+    },
+    {
+      "cells": "Incidence correction factor (IC!C4:C5",
+      "suspicion": "Row labels say SAM and MAM while the cells read rows labelled 'Prevalence of untreated ...'.",
+      "why_dismissed": "The column header is 'Prevalence'; the references are the right ones for each row."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Incidence correction factor (IC!F8",
+      "note": "Worth checking against ALIMA's Caseload_estimation_2022to2025_Kaita file ('conversion factor' row, 'High Caseload estimation' sheet) whether the MAM factor there is 2.6 or 3.6. If it is 2.6 with the 1 included, F8 should be 1.6 by the note's own rule. Unverified."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review. A mechanical lead for 'SUMPRODUCT with a weights range that does not sum to 1' would have caught F11 directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
