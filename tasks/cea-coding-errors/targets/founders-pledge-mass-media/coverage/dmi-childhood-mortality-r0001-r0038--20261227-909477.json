@@ -1,0 +1,33 @@
+{
+  "unit": "dmi-childhood-mortality-r0001-r0038",
+  "snapshot": "60e739229f0b",
+  "completed": true,
+  "checked": "All five formulas in these rows and the way the rows below use the inputs. B34 is children with diarrhoea among those reached (3.9% of 480,000), B35 those already treated (63%), B36 those newly treated (an 80% rise in consultations), B37 the DALYs averted over the 2.9 years the show ran (newly treated x 50% x disability weight x years) and B38 the deaths averted. The model is coherent if the shares in rows 4, 8 and 11 are prevalence at a point in time and the mortality rates are deaths per prevalent case, as the note on B6 indicates. Two findings: B38 reads the malaria treatment effect where the diarrhoea one belongs, and the death discount in B30 is applied as a multiplier of 0.2 in all three death rows.",
+  "not_checked": "The GBD and DHS inputs, which are not in sources; the disability weights, whose source the README says has been deleted; the subjective treatment effects and discounts.",
+  "findings": [
+    "dmi-childhood-mortality-b38-reads-malaria-effect",
+    "dmi-childhood-mortality-b30-discount-used-as-multiplier"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "DMI childhood mortality!B37",
+      "suspicion": "A disability weight is multiplied by a count of children, as if each case lasted a year.",
+      "why_dismissed": "Right if row 4 is prevalence, which is what the GBD source cited for it reports; the label 'per year' is loose."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "DMI childhood mortality!B8",
+      "note": "The share of children with a lower respiratory infection is 0.23%, while column D says it is the DHS figure of 15% divided by two. Neither 7.5% nor any obvious reading of that sentence gives 0.23%. The DHS report is not in sources, so I could not tell whether the value or the note is wrong; at 7.5% the respiratory block would be about 33 times larger and the tab's result roughly double."
+    },
+    {
+      "cells": "DMI childhood mortality!B55",
+      "note": "Column D describes the cost as 'annual costs, average over study period', while every benefit is multiplied by the 2.9 years in B15. If 7,749,128 is a yearly figure the cost side covers one year and the benefit side 2.9; if it is the total for the study the label is wrong. The paper's Table 1 would settle it."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
