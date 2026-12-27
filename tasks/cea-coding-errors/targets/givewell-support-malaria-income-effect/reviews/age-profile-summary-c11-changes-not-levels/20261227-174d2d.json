@@ -1,0 +1,17 @@
+{
+  "finding": "age-profile-summary-c11-changes-not-levels",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The facts in the finding are right: D11 is =D10/D9, that is 28.8 divided by 10, the slope of the child spleen rate on state-level malaria incidence quoted from Cutler et al. 2010, and a slope is not a ratio of levels unless the fitted line passes through the origin. What I do not accept is that the label describes something else in a way that would mislead a reader, which is what a label-mismatch requires. The block is three rows. C9 reads 'Basis value: percentage point change in malaria incidence', C10 reads 'Corresponding percentage point change in child spleen rate', each with the regression sentence in its note, and C11 directly beneath is the ratio of the two cells above it. Read in place, 'Ratio of childhood splenomelagy ... to malaria incidence at all ages' is a shortened 'ratio of row 10 to row 9'; a reader cannot reach D11 without passing the two rows that say 'percentage point change'. The use is also deliberate: the tab is headed 'Reference values for age profile of malaria deaths' and offers three rough benchmarks for how much more malaria falls on children (2.37 from US deaths, 2.88 from this slope, 2.57 from IHME incidence). Treating the slope as an approximate child to all-age ratio is the authors' modelling shortcut, the same kind of approximation as reference 1, whose own note says deaths are an imperfect stand-in for incidence. The note on Main calcs!C12 calls the value it informs 'a rough guess informed by several reference values'. So the calculation is what the authors meant and the wording is loose, not wrong: I would expect them to say the label could be tightened, and not to agree that the spreadsheet fails to do what they intended. That falls under what the task says not to file (a label that is merely imprecise; a disagreement with how a benchmark is used). The proposed rewording is an improvement and harmless, which is why my confidence in 'refuted' is medium and not high.",
+  "impact_check": "trace.py: Age profile summary!D11 is read by 0 cells (as is D6), so the benchmark informs a typed judgement and enters no formula. Rewording C11 changes no number; recalc.py --watch is not needed to see that, since the cell is text with no readers.",
+  "evidence": [
+    {"cell": "Age profile summary!C9", "value": "Basis value: percentage point change in malaria incidence"},
+    {"cell": "Age profile summary!C10", "value": "Corresponding percentage point change in child spleen rate (splenomelagy, a symptom of malaria infection)"},
+    {"cell": "Age profile summary!D11", "formula": "=D10/D9"},
+    {"cell": "Age profile summary!C1", "value": "Reference values for age profile of malaria deaths"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
