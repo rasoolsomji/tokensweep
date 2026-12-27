@@ -1,0 +1,85 @@
+{
+  "id": "simple-iron-fortification-cea-b64-funging-typed-not-linked",
+  "snapshot": "fe3176cec114",
+  "unit": "simple-iron-fortification-cea-r0041-r0066",
+  "category": "hardcoded-value",
+  "cells": [
+    "Simple iron fortification CEA!B64:C64"
+  ],
+  "claim": "B64:C64 ('Adjustment for funging') hold =(135/670*0.25)*-1 with all three numbers typed in, giving -5.04% for both states, instead of reading the full model's funging row (Iron fortification CEA!E142:F142 = -5% and -3.84%) as rows 62, 63 and 65 read rows 140, 141 and 143; as a result the short model's final result C66 is 10.70 where the full model's F144 is 10.83.",
+  "evidence": [
+    {
+      "cell": "Simple iron fortification CEA!B64",
+      "formula": "=(135/670*0.25)*-1"
+    },
+    {
+      "cell": "Simple iron fortification CEA!C64",
+      "formula": "=(135/670*0.25)*-1"
+    },
+    {
+      "cell": "Simple iron fortification CEA!C64",
+      "value": -0.05037313433
+    },
+    {
+      "cell": "Simple iron fortification CEA!B62",
+      "formula": "='Iron fortification CEA'!E140"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B63",
+      "formula": "='Iron fortification CEA'!E141"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B65",
+      "formula": "='Iron fortification CEA'!E143"
+    },
+    {
+      "cell": "Iron fortification CEA!E142",
+      "value": -0.05
+    },
+    {
+      "cell": "Iron fortification CEA!F142",
+      "formula": "=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1"
+    },
+    {
+      "cell": "Iron fortification CEA!F142",
+      "value": -0.03840828118
+    },
+    {
+      "cell": "NI Cost!B102",
+      "formula": "=5000000/16/3"
+    },
+    {
+      "cell": "Simple iron fortification CEA!C66",
+      "value": 10.69652088
+    },
+    {
+      "cell": "Iron fortification CEA!F144",
+      "value": 10.83129202
+    },
+    {
+      "cell": "Simple iron fortification CEA!C61",
+      "value": 9.165200384
+    },
+    {
+      "cell": "Iron fortification CEA!F139",
+      "value": 9.165200384
+    }
+  ],
+  "expected": "B64:C64 should take the funging adjustment from the full model's row 142 for the same state, so that the short model ends on the same result as the full model.",
+  "proposed_fix": [
+    {
+      "cell": "Simple iron fortification CEA!B64:C64",
+      "formula": "='Iron fortification CEA'!E142"
+    }
+  ],
+  "explanation": "The Key describes this tab as a simplified version of the full model, and rows 61 to 66 restate the full model's rows 139 to 144: the pre-adjustment result, four percentage adjustments, and the final result. Three of the four adjustments are plain links to the full model for the same state (B62 to E140, B63 to E141, B65 to E143). The fourth, funging, is not a link: both columns hold the arithmetic 135/670*0.25 with the numbers typed in. Neither 135 nor 670 is typed or computed as a budget or cost figure, as such or in thousands, anywhere in the model tabs (I searched the cell lists of the Key, both CEA tabs, NI EV, Effect on iron intake, NI Cost, VOI and Iron supplementation CEA; I did not search the pasted data tables for them), the cells have no note, and whence.py reports no entered number to match in them. The expression has the same shape as the full model's F142, which divides the 'NI \"light touch\" budget' (NI Cost!B102, now 104,167 per state per year) by the average programme cost per state per year ((E5+F5)/2/3, now about 678,022) and multiplies by 0.25; 135 and 670 look like earlier, rounded values of those two quantities in thousands of dollars, though the workbook does not say so. Whatever their origin, the typed numbers no longer follow the full model: the short model applies -5.04% to both states while the full model applies -5% to West Bengal and -3.84% to Madhya Pradesh. I checked that this is the only place where the two tabs part: compare.py shows B61:C61 equal to E139:F139 exactly, and with row 64 linked to row 142 the final results B66:C66 equal E144:F144. The typed formula is also cut off from the inputs: changing NI Cost!B102 moves the full model's F142 and F144 and leaves this tab's row 64 and row 66 where they were. I looked for an innocent reading (a deliberately simplified or state-neutral funging figure for the comparison tab) and found nothing to support it: no note, no label difference (both rows are called 'Adjustment for funging'), and every other input of rows 41 to 66 is taken from the full model. An agent who audited rows 1 to 40 left a handoff describing the same thing; I reached it independently before reading it and the checks above are my own. The full model's own row 142 is inconsistent between its two columns (filed separately as iron-fortification-cea-e142-funging-typed-beside-formula); the link proposed here is right whichever way that is settled.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Simple iron fortification CEA!B66:C66 are output cells of this target. recalc.py with B64:C64 set to ='Iron fortification CEA'!E142 (filled across): B64 -0.05037313433 -> -0.05; C64 -0.05037313433 -> -0.03840828118; B66 10.84770698 -> 10.85196934 (+0.0393%); C66 10.69652088 -> 10.83129203 (+1.26%); Iron fortification CEA!E144:F144 unchanged at 10.85196934 and 10.83129203. If the full model's E142 is also given F142's formula, the same link gives B66 10.84770698 -> 10.984383 and C66 -> 10.83129203 (+1.26% each). Detachment from the inputs: recalc.py with NI Cost!B102 set to 200000 moves Iron fortification CEA!F142 from -0.03840828118 to -0.07374389987 and F144 from 10.83129203 to 10.43327445, while Simple iron fortification CEA!C64 and C66 stay at -0.05037313433 and 10.69652088."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "unit": "simple-iron-fortification-cea-r0041-r0066",
+  "snapshot": "fe3176cec114",
+  "completed": true,
+  "checked": "All 22 formula rows of the unit (42-52, 54-57, 59, 61-66), both columns, traced with trace.py --brief and read against the full-model rows they restate (Iron fortification CEA rows 100-150, which I read with rows.py, the long lookup formulas in E109:E110 only in part, together with rows 1-30 of that tab and rows 1-40 of this one for context). Rows 42-47, 49-51, 54-57, 62, 63 and 65 are single links: each lands on the full-model row with the matching label, in the same state's column. Row 48 repeats the full model's E119 term by term and has the same value; row 52 repeats E125*E126*E12/E5/E138 (B5 = B2/B3 = E5/(E5/E12) = E12) and reproduces the work-capacity share in row 57; row 59 sums E131:E134 as E136 does; row 61 sums the four per-benefit results and applies row 59. compare.py: B61:C61 equal E139:F139 exactly; B66:C66 differ from E144:F144, and recalc.py shows the whole difference comes from row 64. The unit has no entered values other than the three numbers typed inside the row 64 formula; I ran whence.py on B64:C64 (it reported no entered numbers) and on Iron fortification CEA!E142. Followed row 64 into the full model's row 142 and NI Cost!B96:B102. Ran unit.py --leads at the end: one handoff (row 64), which I tested and had already found; no findings were filed on these rows.",
+  "not_checked": "The values behind the linked full-model cells (rows 106-128 and 131-143 of Iron fortification CEA, NI Cost, Work capacity supplementary cal) were only glanced at for type and plausibility: they belong to other units. I did not examine the leverage formula in Iron fortification CEA!E143:F143 or the QUERY in E109 beyond reading them. I did not search the pasted GBD tables for the constants 135 and 670.",
+  "findings": [
+    "simple-iron-fortification-cea-b64-funging-typed-not-linked",
+    "iron-fortification-cea-e142-funging-typed-beside-formula"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple iron fortification CEA!B54:C57",
+      "suspicion": "Mechanical leads: the labels ('Anemia morbidity averted', 'Neonatal deaths averted', 'Increased physical work capacity') match section headers at rows 23, 84 and 105 of the full model, but the cells read rows 147-150.",
+      "why_dismissed": "The rows sit under the header 'Benefit streams (% of total)' and read the full model's four 'Proportion of total benefits from ...' rows in the same order. The values add to 1 in each column and the row 57 share equals B52 divided by the sum of the four per-benefit results. The matching labels in the full model are section headers with no values."
+    },
+    {
+      "cells": "Simple iron fortification CEA!B49:C49",
+      "suspicion": "Calculated but read by nothing; reads E120 where the neighbouring rows are rebuilt from this tab's own rows.",
+      "why_dismissed": "A display row. E120 carries the identical label and is the same product as row 48 without the share of beneficiaries (row 43), which is what the label describes."
+    },
+    {
+      "cells": "Simple iron fortification CEA!A61",
+      "suspicion": "The label says 'before adjustment for behavioural activities and long term benefits' but the value is also before the funging and leverage adjustments of rows 64 and 65.",
+      "why_dismissed": "Imprecise, not misleading: the value is the full model's E139 and rows 62-65 follow immediately. Not reportable."
+    },
+    {
+      "cells": "Simple iron fortification CEA!B59:C59",
+      "suspicion": "A sum over a range in another tab: could miss or take in a row.",
+      "why_dismissed": "E131:E134 are exactly the four rows under 'Supplemental intervention-level adjustments' (row 130), and the full model's E136 uses the same range."
+    },
+    {
+      "cells": "Simple iron fortification CEA!B52:C52",
+      "suspicion": "Divides by the benchmark through a relative reference to 'Iron fortification CEA'!E138, so column C reads F138.",
+      "why_dismissed": "E138 and F138 are both typed 0.0033545 and the full model reads them the same way (E139:F139). Rows 17, 28 and 40 do the same."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Iron fortification CEA!B139",
+      "note": "The label reads 'Cost-effectiveness, multiples of cash transfers, before supplemental adjustments', but E139 = E137/E138 and E136 already multiplies by (1+sum(E131:E134)), the rows headed 'Supplemental intervention-level adjustments'. The short model labels the same number 'before adjustment for behavioural activities and long term benefits'. Possibly a label that describes the wrong set of adjustments; I did not settle whether rows 140-143 are what the authors mean by 'supplemental' here."
+    },
+    {
+      "cells": "Iron fortification CEA!E143:F143",
+      "note": "Not examined, only read while checking the link from the short model: the leverage adjustment divides by E136*(1+E140), i.e. units of value after the behavioural adjustment but not the long-term one (E141), and uses typed 0.005 and a halving of programme cost. Whoever audits rows 129-150 should check what each term stands for."
+    },
+    {
+      "cells": "NI Cost!B96",
+      "note": "'NI cost per state, per year' = (E35-E25)/3/2 = 691,905 is close to, but not the same as, the per-state-per-year cost that Iron fortification CEA!F142 builds for the funging adjustment, ($E$5+$F$5)/2/3 = 678,022 (E5 and F5 subtract 1.15 times a budget line). F142 does not read B96. Probably deliberate (B96 sits under 'Cost sense-checks'), noted in case the two were meant to agree."
+    }
+  ],
+  "feedback": "TASK.md says whence.py handles 'a number typed inside a formula', but on Simple iron fortification CEA!B64:C64 (=(135/670*0.25)*-1) it prints 'no entered numbers in the cells given', so the constants in a formula with no cell references are not searched. The unit brief was given to me with the unit already chosen, so I did not run the picker to choose.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
