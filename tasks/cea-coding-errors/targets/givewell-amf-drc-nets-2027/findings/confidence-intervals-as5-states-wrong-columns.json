@@ -1,0 +1,66 @@
+{
+  "id": "confidence-intervals-as5-states-wrong-columns",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0166-r0236",
+  "category": "wrong-reference",
+  "cells": [
+    "Confidence intervals!AS5:CC5"
+  ],
+  "claim": "In the 'Final cost-effectiveness estimate' row of Confidence intervals, the cells for the 13 single Nigerian states (AS5, AV5, ... CC5) each read a different location's result from Main CEA row 239: Abia reads the empty column H, Anambra reads South Sudan, Bayelsa reads Abia, and so on; none reads its own state's column (V to AH).",
+  "evidence": [
+    {"cell": "Confidence intervals!A5", "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet)"},
+    {"cell": "Confidence intervals!AP5", "formula": "='Main CEA'!U239"},
+    {"cell": "Confidence intervals!AS3", "value": "Abia"},
+    {"cell": "Confidence intervals!AS5", "formula": "='Main CEA'!H239"},
+    {"cell": "Confidence intervals!AV3", "value": "Anambra"},
+    {"cell": "Confidence intervals!AV5", "formula": "='Main CEA'!R239"},
+    {"cell": "Confidence intervals!AY3", "value": "Bayelsa"},
+    {"cell": "Confidence intervals!AY5", "formula": "='Main CEA'!V239"},
+    {"cell": "Confidence intervals!BB3", "value": "Borno"},
+    {"cell": "Confidence intervals!BB5", "formula": "='Main CEA'!X239"},
+    {"cell": "Confidence intervals!BE5", "formula": "='Main CEA'!AA239"},
+    {"cell": "Confidence intervals!BH5", "formula": "='Main CEA'!AD239"},
+    {"cell": "Confidence intervals!BK5", "formula": "='Main CEA'!AG239"},
+    {"cell": "Confidence intervals!BN5", "formula": "='Main CEA'!V239"},
+    {"cell": "Confidence intervals!BQ5", "formula": "='Main CEA'!X239"},
+    {"cell": "Confidence intervals!BT5", "formula": "='Main CEA'!AA239"},
+    {"cell": "Confidence intervals!BW5", "formula": "='Main CEA'!AD239"},
+    {"cell": "Confidence intervals!BZ3", "value": "Ondo"},
+    {"cell": "Confidence intervals!BZ5", "formula": "='Main CEA'!AJ239"},
+    {"cell": "Confidence intervals!CC3", "value": "Rivers"},
+    {"cell": "Confidence intervals!CC5", "formula": "='Main CEA'!AG239"},
+    {"cell": "Main CEA!R2", "value": "South Sudan"},
+    {"cell": "Main CEA!V3", "value": "Abia"},
+    {"cell": "Main CEA!W3", "value": "Anambra"},
+    {"cell": "Main CEA!AG3", "value": "Ondo"},
+    {"cell": "Main CEA!AH3", "value": "Rivers"},
+    {"cell": "Confidence intervals!AV5", "value": 13.81751614},
+    {"cell": "Main CEA!W239", "value": 7.608106722}
+  ],
+  "expected": "Each state's cell in row 5 should read that state's column of Main CEA row 239: AS5 (Abia) V239, AV5 (Anambra) W239, AY5 (Bayelsa) X239, BB5 (Borno) Y239, BE5 (Edo) Z239, BH5 (Ekiti) AA239, BK5 (Enugu) AB239, BN5 (FCT) AC239, BQ5 (Imo) AD239, BT5 (Kogi) AE239, BW5 (Lagos) AF239, BZ5 (Ondo) AG239, CC5 (Rivers) AH239.",
+  "proposed_fix": [
+    {"cell": "Confidence intervals!AS5", "formula": "='Main CEA'!V239"},
+    {"cell": "Confidence intervals!AV5", "formula": "='Main CEA'!W239"},
+    {"cell": "Confidence intervals!AY5", "formula": "='Main CEA'!X239"},
+    {"cell": "Confidence intervals!BB5", "formula": "='Main CEA'!Y239"},
+    {"cell": "Confidence intervals!BE5", "formula": "='Main CEA'!Z239"},
+    {"cell": "Confidence intervals!BH5", "formula": "='Main CEA'!AA239"},
+    {"cell": "Confidence intervals!BK5", "formula": "='Main CEA'!AB239"},
+    {"cell": "Confidence intervals!BN5", "formula": "='Main CEA'!AC239"},
+    {"cell": "Confidence intervals!BQ5", "formula": "='Main CEA'!AD239"},
+    {"cell": "Confidence intervals!BT5", "formula": "='Main CEA'!AE239"},
+    {"cell": "Confidence intervals!BW5", "formula": "='Main CEA'!AF239"},
+    {"cell": "Confidence intervals!BZ5", "formula": "='Main CEA'!AG239"},
+    {"cell": "Confidence intervals!CC5", "formula": "='Main CEA'!AH239"}
+  ],
+  "explanation": "I came across this outside my unit (Inputs rows 166 to 236) while checking how the funging inputs are used on other tabs. Row 5 of Confidence intervals repeats each location's final cost-effectiveness from Main CEA row 239, in the first column of each location's three-column block. Up to Zambia the references are right and step one Main CEA column per block: F5 reads I239 (Chad), X5 reads O239 (Guinea), AP5 reads U239 (Zambia). The 13 state blocks that follow (headed Abia to Rivers in row 3) should continue with V239 to AH239, which Main CEA row 3 heads Abia to Rivers in the same order. Instead the references jump about and step three columns per block, the pattern left by copying a formula sideways across three-column blocks: AS5 (Abia) reads H239, the 'All locations' column, which holds a dash; AV5 (Anambra) reads R239, South Sudan; AY5 (Bayelsa) reads V239, Abia; BB5 (Borno) reads X239, Bayelsa; BE5 (Edo) reads AA239, Ekiti; BH5 (Ekiti) reads AD239, Imo; BK5 (Enugu) reads AG239, Ondo; then BN5 to BW5 (FCT, Imo, Kogi, Lagos) repeat V, X, AA, AD; BZ5 (Ondo) reads AJ239, beyond the last location column, and is blank; CC5 (Rivers) reads AG239, Ondo. None of the 13 shows its own state. Anambra, for example, shows 13.8 (South Sudan's result) where its own result is 7.6. The sister nets model (targets/givewell-itn-2026) has this row right: its state cells AD5 to BN5 read Q239 to AC239, one column per block, each matching its heading. So this is a slip made when the location columns were re-laid for this copy, not a design. Other things I noticed in the same row but have not filed: O5 and R5 (Ituri, Kasai Oriental) are empty, and the Ghana figure sits in V5 (the 'Best guess' column, with the Ghana heading in V2) where every other location uses the '25th' column. Nothing reads row 5 (trace.py: 'read by 0 cells'), so no other number is affected.",
+  "impact": {
+    "size": "small",
+    "basis": "The headline outputs do not change: recalc.py with the 13 corrected formulas leaves Main CEA!V239:AH239 as they are (for example V239 17.07764648, W239 7.608106722). What changes is this display row, which is meant to repeat those outputs: AS5 '-' -> 17.07764648; AV5 13.81751614 -> 7.608106722 (-44.9%); AY5 17.07764648 -> 14.47939377; BB5 14.47939377 -> 19.41460083; BE5 15.05153964 -> 9.799847742; BH5 9.866810079 -> 15.05153964 (+52.5%); BK5 11.28997602 -> 9.444652476; BN5 17.07764648 -> 14.83791207; BQ5 14.47939377 -> 9.866810079; BT5 15.05153964 -> 18.36011648; BW5 9.866810079 -> 5.714369176; BZ5 blank -> 11.28997602; CC5 11.28997602 -> 13.4126089. I marked it small, not none, because the cells show wrong numbers today, though nothing downstream uses them."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

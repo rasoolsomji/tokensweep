@@ -1,0 +1,46 @@
+{
+  "id": "inputs-aj170-incidence-vintage-label",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0166-r0236",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!AJ170:AJ171"
+  ],
+  "claim": "The Source cells for the two malaria incidence rows (AJ170, AJ171) say every location except DRC uses GBD 2021, but the typed figures for Côte d'Ivoire (J170:J171) and the 13 single Nigerian states (V170:AH171) are GBD 2023 figures, and Chad (I170:I171) is a Malaria Atlas Project estimate.",
+  "evidence": [
+    {"cell": "Inputs!AJ170", "value": "GBD 2023 (DRC); GBD 2021 (rest)"},
+    {"cell": "Inputs!AJ171", "value": "GBD 2023 (DRC); GBD 2021 (rest)"},
+    {"cell": "Inputs!J2", "value": "Côte d'Ivoire"},
+    {"cell": "Inputs!J170", "value": 81456},
+    {"cell": "GBD estimates!X18", "value": "Côte d'Ivoire"},
+    {"cell": "GBD estimates!AC18", "value": 2021},
+    {"cell": "GBD estimates!AD18", "value": 73308.84104825},
+    {"cell": "Inputs!J171", "value": 33602},
+    {"cell": "GBD estimates!AD19", "value": 30710.0816883935},
+    {"cell": "Inputs!V170", "value": 91693},
+    {"source": "1M8oDu73Yc", "cell": "Nigeria!AE2", "value": "Abia"},
+    {"source": "1M8oDu73Yc", "cell": "Nigeria!AE27", "value": 88566.28},
+    {"cell": "Inputs!V171", "value": 38179},
+    {"source": "1M8oDu73Yc", "cell": "Nigeria!AE28", "value": 36712.77},
+    {"cell": "Inputs!AF170", "value": 38700},
+    {"source": "1M8oDu73Yc", "cell": "Nigeria!AO27", "value": 45418.07},
+    {"cell": "Inputs!I170", "value": 22099.69987},
+    {"source": "1M8oDu73Yc", "cell": "Chad!G45", "value": 22099.69987},
+    {"source": "1M8oDu73Yc", "cell": "Chad!P44", "value": "Malaria Atlas Project"}
+  ],
+  "expected": "AJ170 and AJ171 should name the data actually behind each group of columns: GBD 2023 for DRC, Côte d'Ivoire and the 13 single Nigerian states; the Malaria Atlas Project estimate for Chad; GBD 2021 for the rest (Ghana, Guinea, the two Nigerian state groups, South Sudan, Togo, Uganda, Zambia). The numbers stay as they are.",
+  "proposed_fix": [
+    {"cell": "Inputs!AJ170", "value": "GBD 2023 (DRC, Côte d'Ivoire, single Nigerian states); Malaria Atlas Project 2019 (Chad); GBD 2021 (rest)"},
+    {"cell": "Inputs!AJ171", "value": "GBD 2023 (DRC, Côte d'Ivoire, single Nigerian states); Malaria Atlas Project 2019 (Chad); GBD 2021 (rest)"}
+  ],
+  "explanation": "Rows 170 and 171 hold malaria incidence per 100,000 for under-5s and for ages 5 to 14. Column AJ gives the source as 'GBD 2023 (DRC); GBD 2021 (rest)'. That is right for the formula columns: K:M look up the DRC rows of the GBD estimates tab, which are 2023, and N:O and R:U look up 2021 rows. It is right for the two Nigerian state groups (P:Q), whose typed values match the GBD 2021 calculation in the cited workbook (Nigeria!P27, D27, P28, D28). It is wrong for the other typed columns. (1) Côte d'Ivoire: J170 is 81,456 and J171 is 33,602. The GBD 2021 rows for Côte d'Ivoire in this workbook's own GBD estimates tab (rows 18 and 19, year 2021) are 73,309 and 30,710, about 10% lower. The sister nets model (targets/givewell-itn-2026) computes the same two cells by lookup from its GBD 2023 table and gets 81,455.54 and 33,601.84, which round to the typed values here. (2) The 13 single states: the cited workbook's GBD 2021 state figures (Nigeria!AE27:AQ28) differ from V170:AH171 by up to 28% (Abia 88,566 against 91,693; Lagos 45,418 against 38,700). All 26 typed values equal, after rounding to whole numbers, the GBD 2023 state figures in GiveWell's 2026 Nigerian states workbook (targets/givewell-support-nigeria-states-mortality-2026, 'Nigeria 2023'!AE30:AQ31, for example Abia 91,692.674 and 38,179.344). (3) Chad: I170 and I171 both hold the under-15 estimate from the cited workbook's Chad tab (G45), which is built from 2019 Malaria Atlas Project incidence (row 44); the note on I170 links to it but the Source cell still files Chad under GBD 2021. The authors record this same exception elsewhere: the notes on E147 and E148 say 'For Cote d'Ivoire and the Nigerian orphan states, this is according to GBD 2023'. Rows 170 and 171 have no such note, so a reader takes these 14 columns to be GBD 2021 figures and cannot reproduce them from the cited GBD 2021 workbook. I checked that the values themselves are intended: they match their GBD 2023 counterparts exactly, and the sister model uses the same ones. Only the source description is out of date.",
+  "impact": {
+    "size": "none",
+    "basis": "Only two text cells change. No formula reads column AJ. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!V239 = 17.07764648 now, and they stay the same."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

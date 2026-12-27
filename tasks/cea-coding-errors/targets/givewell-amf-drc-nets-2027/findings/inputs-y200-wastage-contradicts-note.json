@@ -1,0 +1,35 @@
+{
+  "id": "inputs-y200-wastage-contradicts-note",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0166-r0236",
+  "category": "transcription-error",
+  "cells": [
+    "Inputs!Y200",
+    "Inputs!AE200",
+    "Inputs!E200"
+  ],
+  "claim": "Borno (Y200) and Kogi (AE200) carry a -15% adjustment for nets bought but never delivered, while the note on the same row (E200) says the cost per net already accounts for this and no adjustment is needed; the other 24 locations have 0.",
+  "evidence": [
+    {"cell": "Inputs!E200", "value": "Goods purchased and left in storage until they expire / cash doesn't receive recipients or is taken back from them inappropriately"},
+    {"cell": "Inputs!Y3", "value": "Borno"},
+    {"cell": "Inputs!AE3", "value": "Kogi"},
+    {"cell": "Inputs!Y200", "value": -0.15},
+    {"cell": "Inputs!AE200", "value": -0.15},
+    {"cell": "Inputs!X200", "value": 0},
+    {"cell": "Main CEA!Y199", "formula": "=Inputs!Y200"},
+    {"cell": "Main CEA!Y208", "formula": "=SUM($H197:$H206,Y197:Y206)"},
+    {"source": "1VEtie59Tg", "cell": "Inputs!H170", "value": 0}
+  ],
+  "expected": "Either Y200 and AE200 should be 0 like the other locations (if the note holds for these two states), or the note on E200 should say that Borno and Kogi are exceptions and why.",
+  "proposed_fix": [],
+  "explanation": "Row 200 is the grantee-level adjustment for goods bought and left in storage. Its note reads: 'Our cost per net analysis already accounts for nets that are purchased and do not reach households, so we do not need to adjust for that here.' 24 of the 26 location columns hold 0, as the note says. Y200 (Borno) and AE200 (Kogi) hold -15%. No note sits on either cell and column AJ says only 'GW guesstimate'. The values are live: Main CEA row 199 copies them and row 208 adds them to the grantee-level total, which is -19% for these two states against -4% for the other Nigerian states. If the note is right for Borno and Kogi, the -15% counts the same loss twice. If the -15% is a deliberate allowance for these two states, the note is out of date and nothing in the workbook says what the allowance is for. I could not settle which from the workbook. For the note being the stale side: the 2024 nets model (sources/1VEtie59Tg) had the same note over a single all-locations value of 0 (Inputs!H170), and the sister 2026 model (targets/givewell-itn-2026) has -15% for the same two states, so the two values were carried over on purpose at least once. Against: the cost per net behind row 16 is unpublished, so I cannot check whether it already covers such losses for these states, and whence.py cannot trace a round -15%. Following the task's rule for a value that contradicts its own note when it cannot be told which is out of date, I file it with the effect under each reading.",
+  "impact": {
+    "size": "unknown",
+    "basis": "If the values are intended and only the note is stale, no number changes. If the note is right, recalc.py with Inputs!Y200=0 and Inputs!AE200=0 gives Main CEA!Y239 19.41460083 -> 22.96641488 (+18.3%) and Main CEA!AE239 18.36011648 -> 21.71720668 (+18.3%); cost per life saved Main CEA!Y260 3166.958181 -> 2677.180102 and Main CEA!AE260 3173.248844 -> 2682.721551 (-15.5%). No other column changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "inputs-e172-label-drc-only",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0166-r0236",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!E172",
+    "Main CEA!E121"
+  ],
+  "claim": "The incidence adjustment for targeted subnational areas is labelled '(DRC)', and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172) that the model applies.",
+  "evidence": [
+    {"cell": "Inputs!E172", "value": "Adjustment for malaria incidence in targeted subnational areas (DRC)"},
+    {"cell": "Main CEA!E121", "value": "Adjustment for malaria incidence in targeted subnational areas (DRC)"},
+    {"cell": "Inputs!J2", "value": "Côte d'Ivoire"},
+    {"cell": "Inputs!J172", "value": -0.09},
+    {"cell": "Inputs!K172", "value": -0.25},
+    {"cell": "Main CEA!J121", "formula": "=Inputs!J172"},
+    {"cell": "Main CEA!J122", "formula": "=(J118/100000)/(1-J$120)*(1+J$121)"},
+    {"cell": "Main CEA!J123", "formula": "=(J119/100000)/(1-J$120)*(1+J$121)"},
+    {"cell": "Inputs!J135", "value": -0.092},
+    {"source": "1DOl-EL288", "cell": "Summary!C23", "value": -0.25}
+  ],
+  "expected": "The row label on both tabs should not say the adjustment is for DRC alone (for example 'Adjustment for malaria incidence in targeted subnational areas'), and the note should say where the Côte d'Ivoire figure comes from. The values stay as they are.",
+  "proposed_fix": [
+    {"cell": "Inputs!E172", "value": "Adjustment for malaria incidence in targeted subnational areas"},
+    {"cell": "Main CEA!E121", "value": "Adjustment for malaria incidence in targeted subnational areas"}
+  ],
+  "explanation": "Row 172 lowers malaria incidence where a grant targets particular parts of a country. The label ends '(DRC)'. The note on E172 explains only the DRC figure, and column AK cites the DRC workbook, whose Summary!C23 gives the -25% typed in the three DRC columns (K:M). Every other column is 0 except J, which is Côte d'Ivoire and holds -9%. That value is live: Main CEA!J121 copies it and J122 and J123 multiply incidence for both age groups by (1 + J121). Setting J172 to 0 with recalc.py moves Main CEA!J239 from 14.99934524 to 15.49757373 (+3.3%). The -9% looks intended, not a stray entry: the mortality adjustment for Côte d'Ivoire in J135 is -9.2%, and the sister nets model (targets/givewell-itn-2026) has the same -9% in the same cell. So the label and note are the out-of-date side, most likely left from when DRC was the only column with a value. As written, a reader takes the row to apply to DRC only and finds no explanation or source for the Côte d'Ivoire figure. I looked for a note on J172 or on the Main CEA row and found none.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the two label cells change; no formula reads them. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!K239 = 15.47104338 now, and they stay the same."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
