@@ -1,0 +1,31 @@
+{
+  "unit": "data-r0047-r0083",
+  "snapshot": "f33d0d057335",
+  "completed": true,
+  "checked": "Every formula, all in the mortality block. Rows 70 to 74 convert deaths per 10,000 per day to an annual chance (0.44 -> 1.61% for all ages, 1.03 -> 3.76% for children); rows 77 to 83 convert IGME deaths per 1,000 live births to an annual figure by dividing by five (100.79 -> 2.02%, 97.54 -> 1.95%), take the ratio of the survey figure to the 2020 IGME figure (1.865) and apply it to the current IGME figure (3.64%, read by the optimistic column of 'Population level BOTEC'). The side sums in J79:K83 weight four sources at 25% each (0.75% + 0.5% + 0.5% + 0.94% = 2.69%), matching the typed 2.7% best guess on that tab. For the pasted Makary facility table (rows 48 to 67) I re-added each column and compared the typed TOTAL row and the Makary figures in the 2024 summary above (rows 19 to 24). No formula error found. The pasted table does not reconcile, which I record as a handoff and not as a finding.",
+  "not_checked": "The typed survey and IGME figures and ALIMA's facility records, none of which are in sources.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Data!B78, Data!B82",
+      "suspicion": "Deaths before age five per 1,000 live births are divided by 5 to get an annual chance of death, which understates risk in the first year and is not how the survey figure in row 74 is defined.",
+      "why_dismissed": "A stated rough conversion ('converted to % chance mortality, annual'); the ratio in row 80 is then used only to scale another figure converted the same way, so the simplification largely cancels in B83."
+    },
+    {
+      "cells": "Data!J79:K83",
+      "suspicion": "Unlabelled numbers beside the block.",
+      "why_dismissed": "The README notes them; they are the four weighted sources behind the 2.7% typed in 'Population level BOTEC'!B7, and they sum to 2.69%."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Data!C67:P67, Data!C23",
+      "note": "The Makary facility table does not add up. Summing the facility rows gives 52,040 outpatient under-5 visits against a typed total of 53,142, 66,624 outpatient over-5 against 39,034, 6,247 inpatient under-5 against 3,453, and 3,804 SAM cases (both columns) against 8,371. The typed totals agree with the 2024 summary for outpatient under-5, inpatient and SAM (53,142; 3,453; 5,776 + 2,595 = 8,371), but not for outpatient over-5, where the summary has 17,449 (C23) and the table's total row 39,034. Nothing in the model reads the Makary table or its totals, and C23 is read only by the unlabelled sum in F30, so no result depends on it; but one of the over-5 figures is wrong, or the table and the summary cover different things. Needs ALIMA's source file."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
