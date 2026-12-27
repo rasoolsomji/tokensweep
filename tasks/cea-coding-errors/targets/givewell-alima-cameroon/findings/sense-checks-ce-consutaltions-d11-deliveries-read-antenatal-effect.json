@@ -1,0 +1,69 @@
+{
+  "id": "sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect",
+  "snapshot": "f33d0d057335",
+  "unit": "sense-checks-ce-consutaltions-r0001-r0022",
+  "category": "wrong-reference",
+  "cells": [
+    "Sense checks % CE consutaltions!D11"
+  ],
+  "claim": "The 'Deliveries' row takes its mortality reduction from 'Consultation type BOTEC'!E14, the 'Over-5 Antenatal' row (15%), not from either delivery row of that table (20% for the child in row 9, 40% for the mother in row 15).",
+  "evidence": [
+    {
+      "cell": "Sense checks % CE consutaltions!A11",
+      "value": "Deliveries"
+    },
+    {
+      "cell": "Sense checks % CE consutaltions!D11",
+      "formula": "='Consultation type BOTEC'!E14"
+    },
+    {
+      "cell": "Sense checks % CE consutaltions!D11",
+      "value": 0.15
+    },
+    {
+      "cell": "Consultation type BOTEC!A14",
+      "value": "Over-5 Antenatal"
+    },
+    {
+      "cell": "Consultation type BOTEC!A15",
+      "value": "Over-5 Deliveries"
+    },
+    {
+      "cell": "Consultation type BOTEC!E15",
+      "value": 0.4
+    },
+    {
+      "cell": "Consultation type BOTEC!A9",
+      "value": "Under-5 Deliveries"
+    },
+    {
+      "cell": "Consultation type BOTEC!E9",
+      "value": 0.2
+    },
+    {
+      "cell": "Sense checks % CE consutaltions!D9",
+      "formula": "='Consultation type BOTEC'!E10"
+    },
+    {
+      "cell": "Sense checks % CE consutaltions!B11",
+      "formula": "='Number treated estimate'!B53"
+    }
+  ],
+  "expected": "D11 should read a delivery row: 'Consultation type BOTEC'!E15 (40%, the mother) or E9 (20%, the newborn), or a blend of the two, since the beneficiaries in B11 are mothers and newborns together.",
+  "proposed_fix": [
+    {
+      "cell": "Sense checks % CE consutaltions!D11",
+      "formula": "='Consultation type BOTEC'!E15"
+    }
+  ],
+  "explanation": "Each row of this check pairs a group of beneficiaries with the treatment effect assumed for it in 'Consultation type BOTEC' column E. The antenatal row reads E10 ('Under-5 Antenatal', 2%). The deliveries row reads E14, which is the other antenatal row ('Over-5 Antenatal', 15%); the delivery effects are in E9 and E15, one row above each. So deliveries are given an antenatal-care effect that is below both of the effects the model assumes for deliveries. The row's weighted contribution is 0.5 percentage points where a delivery effect would give 0.7 to 1.4, and the tab's average mortality reduction in E15 is slightly low as a result.",
+  "impact": {
+    "size": "latent",
+    "basis": "The README says nothing reads this tab, and trace.py confirms E15 has no readers, so no result changes. Within the tab, recalc.py with D11 set to 'Consultation type BOTEC'!E15 moves E11 from 0.005260564704 to 0.01402817254 and the average mortality reduction E15 from 0.5290668264 to 0.5378344342."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
