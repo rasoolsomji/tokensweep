@@ -1,0 +1,41 @@
+{
+  "finding": "calculation-nigeria-2021-g8-weighted-by-coverage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "My independent check recomputing all target-weighted averages failed before I saw the findings. I then isolated G8 and verified the recovered formula: its weight column has shifted to the cycle 1 survey. Using 384155, 595133 and 787803 reproduces 0.9622588361. G14 already uses those populations and G13 uses the other states' populations. A3 specifies the weighting and there is no separate rule for cycle 5. Anchor column B as well as rows 5:7.",
+  "impact_check": "recalc.py with =AVERAGE.WEIGHTED(G5:G7,$B$5:$B$7) in G8 changes G8 and Results Analysis E279 from 0.9624458157 to 0.9622588361, E304 from 8080792.227 to 8080461.817 and B311 from 0.05520619248 to 0.05519746074. G14 is unchanged. I would classify this as latent under the supporting-workbook rule because no model input has been traced to it.",
+  "evidence": [
+    {
+      "cell": "Calculation Nigeria 2021 post-c!A3",
+      "value": "Nigeria post-cycle coverage, total, weighted by target population (added by GiveWell)"
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!B4",
+      "value": "Target population, 3-59 months"
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!C4",
+      "value": "EoC cycle 1"
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!B5",
+      "value": 384155
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!B6",
+      "value": 595133
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!B7",
+      "value": 787803
+    },
+    {
+      "cell": "Calculation Nigeria 2021 post-c!G8",
+      "formula": "=AVERAGE.WEIGHTED(G5:G7,C$5:C$7)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
