@@ -1,0 +1,87 @@
+{
+  "id": "simple-cea-for-ca-d13-averages-cross-age-groups",
+  "snapshot": "f33d0d057335",
+  "unit": "simple-cea-for-ca-r0004-r0043",
+  "category": "range-error",
+  "cells": [
+    "Simple CEA for CA!D13",
+    "Simple CEA for CA!D25",
+    "Simple CEA for CA!D26"
+  ],
+  "claim": "Three averages take rows from the wrong age group of the Consultation type BOTEC table: the under-5 treatment effect averages all thirteen rows (3 to 15) instead of the eight under-5 rows, and the over-5 mortality rate and treatment effect start at row 10, the 'Under-5 Antenatal' row, instead of row 11.",
+  "evidence": [
+    {
+      "cell": "Simple CEA for CA!D12",
+      "formula": "=average('Consultation type BOTEC'!D3:D10)"
+    },
+    {
+      "cell": "Simple CEA for CA!D13",
+      "formula": "=AVERAGE('Consultation type BOTEC'!E3:E15)"
+    },
+    {
+      "cell": "Simple CEA for CA!D11",
+      "formula": "=sum('Consultation type BOTEC'!B3:B10)"
+    },
+    {
+      "cell": "Simple CEA for CA!D24",
+      "formula": "=sum('Consultation type BOTEC'!B11:B15)"
+    },
+    {
+      "cell": "Simple CEA for CA!D25",
+      "formula": "=AVERAGE('Consultation type BOTEC'!D10:D15)"
+    },
+    {
+      "cell": "Simple CEA for CA!D26",
+      "formula": "=average('Consultation type BOTEC'!E10:E15)"
+    },
+    {
+      "cell": "Consultation type BOTEC!A10",
+      "value": "Under-5 Antenatal"
+    },
+    {
+      "cell": "Consultation type BOTEC!A11",
+      "value": "Over-5 Malaria"
+    },
+    {
+      "cell": "Consultation type BOTEC!D10",
+      "value": 0.03
+    },
+    {
+      "cell": "Consultation type BOTEC!E10",
+      "value": 0.02
+    },
+    {
+      "cell": "Simple CEA for CA!D25",
+      "value": 0.007866666667
+    },
+    {
+      "cell": "Simple CEA for CA!D40",
+      "value": 7.956198039
+    }
+  ],
+  "expected": "D13 should average E3:E10 (0.44, not 0.463); D25 should average D11:D15 (0.34%, not 0.79%); D26 should average E11:E15 (0.50, not 0.42).",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA for CA!D13",
+      "formula": "=AVERAGE('Consultation type BOTEC'!E3:E10)"
+    },
+    {
+      "cell": "Simple CEA for CA!D25",
+      "formula": "=AVERAGE('Consultation type BOTEC'!D11:D15)"
+    },
+    {
+      "cell": "Simple CEA for CA!D26",
+      "formula": "=average('Consultation type BOTEC'!E11:E15)"
+    }
+  ],
+  "explanation": "In 'Consultation type BOTEC' rows 3 to 10 are the under-5 conditions and rows 11 to 15 the over-5 ones. This tab's own counts respect that split: children under 5 treated is the sum of B3:B10 and people over 5 treated the sum of B11:B15, and the under-5 mortality rate averages D3:D10. The three other averages do not. The under-5 'average reduction in mortality from treatment' (D13) runs over E3:E15, so the five over-5 rows are mixed into the under-5 figure. The over-5 'average mortality rate' (D25) and 'average reduction in mortality' (D26) run over rows 10 to 15, one row too many at the top: row 10 is 'Under-5 Antenatal', whose mortality rate of 3% is between about 4 and 300 times the over-5 rates beside it (0.6%, 0.3%, 0.01%, 0.01%, 0.8%) and whose treatment effect of 2% is the lowest in the table. Including it more than doubles the over-5 mortality rate (0.79% against 0.34%) and lowers the over-5 treatment effect (0.42 against 0.50). Net, over-5 deaths averted come to 104 where the over-5 rows alone give 54, and under-5 deaths to 433 where the under-5 rows give 411.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with the three ranges corrected: D13 0.4630769231 -> 0.44, D14 432.7969943 -> 411.2290378, D25 0.007866666667 -> 0.00344, D26 0.42 -> 0.5, D27 104.2962954 -> 54.29468164, 'Simple CEA for CA'!D40 7.956198039 -> 7.181943794 (-9.73%). Taken one at a time the changes are -4.43% (D13), -6.22% (D25) and +2.11% (D26)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
