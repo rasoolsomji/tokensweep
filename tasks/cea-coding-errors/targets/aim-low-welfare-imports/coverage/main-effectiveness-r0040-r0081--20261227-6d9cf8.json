@@ -1,0 +1,33 @@
+{
+  "unit": "main-effectiveness-r0040-r0081",
+  "snapshot": "373229c34bfd",
+  "completed": true,
+  "checked": "All 111 formulas. Left block (columns A to D): eggs per hen per year = 13.71 kg / 1,000 x 16,404 eggs a tonne = 224.9; weights and lifespans, where the typed values are plain and the formulas are unit conversions (chicken (33 + 38) / 2 days / 365.25 = 0.097 years, cows 715 days, pigs 22.5 weeks / 52, sheep 6.5 months / 12, sheep carcass 40.05 x 0.3524 = 14.1 kg) or stand-ins (goats take both figures from sheep; other meat takes weight from pigs and lifespan from cows: finding); farmed fish read 'Intermediate - Fish Biology' G14 (meat per fish) and E11 (age). B77 = 0.15 - 0.10. Right block (columns F to J), each scenario in its own column: dairy total and cows = milk equivalent / 8.446 t per cow (row 45); eggs in tonnes x 16,404 (row 49) / 224.9 = hens (row 52); wool tonnes x 1,000 / 4.45 kg = sheep (row 56); rows 60 to 67 tonnes x 1,000 / weight, each product from its own import row and its own weight (checked all eight pairs); rows 71 to 78 x lifespan, each with its own lifespan row; rows 79 to 81 carry the dairy cows, hens and wool sheep down. Recomputed scenario 1: chickens 939,000 t -> 565.7 million birds -> 54.98 million bird-years.",
+  "not_checked": "The typed weights, lifespans and yields against their sources. Whether one year is the right time base for dairy cows, hens and wool sheep (the model counts one animal-year per animal needed for a year's imports, which is consistent with the meat rows).",
+  "findings": [
+    "main-effectiveness-b68-other-meat-weighs-like-a-pig-lives-like-a-cow"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main - Effectiveness!G60:J60",
+      "suspicion": "Labelled 'chickens and other birds' but reads the chicken row only.",
+      "why_dismissed": "The other birds are folded into the chicken tonnage by the correction factor in Import Numbers (their own row is zero)."
+    },
+    {
+      "cells": "Main - Effectiveness!B75:B77",
+      "suspicion": "A change in probability of 5 points is a typed judgement with no source.",
+      "why_dismissed": "A stated subjective input; the README explains the result is a gain in expectation."
+    },
+    {
+      "cells": "Main - Effectiveness!G67:J67",
+      "suspicion": "Fish imports are divided by meat weight per fish, the other species by carcass weight.",
+      "why_dismissed": "Each uses the weight that matches how its imports are measured; the fish tab converts live weight to meat at 80% for this purpose."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
