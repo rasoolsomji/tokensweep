@@ -1,0 +1,71 @@
+{
+  "id": "people-treated-botec-a25-over-5-rows-labelled-under-5",
+  "snapshot": "f33d0d057335",
+  "unit": "people-treated-botec-r0001-r0040",
+  "category": "label-mismatch",
+  "cells": [
+    "People treated BOTEC!A25:A26",
+    "People treated BOTEC!A28",
+    "People treated BOTEC!D27:D28"
+  ],
+  "claim": "In the over-5 block, rows 25 and 26 are labelled as being about under-5s, the notes in column D for rows 27 and 28 each describe the row above, and row 28's 'sense check' on under-5s sits among the over-5 steps and uses the over-5 adjustments.",
+  "evidence": [
+    {
+      "cell": "People treated BOTEC!A19",
+      "value": "Over-5 treatment"
+    },
+    {
+      "cell": "People treated BOTEC!A25",
+      "value": "Estimated number of deaths averted among under-5s by receiving treatment"
+    },
+    {
+      "cell": "People treated BOTEC!B25",
+      "formula": "=B24*B23"
+    },
+    {
+      "cell": "People treated BOTEC!A24",
+      "value": "Estimated number of deaths among over-5s who would be treated, absent treatmet"
+    },
+    {
+      "cell": "People treated BOTEC!A26",
+      "value": "Adjustment for some under-5s being treated in the absence of the program"
+    },
+    {
+      "cell": "People treated BOTEC!A27",
+      "value": "Adjustment for unmodeled downsides"
+    },
+    {
+      "cell": "People treated BOTEC!A28",
+      "value": "Sense check: proportion of under-5's served who are treated (adjusted)"
+    },
+    {
+      "cell": "People treated BOTEC!B28",
+      "formula": "=(B4*(100%+B26)*(100%+B27))/'Population level BOTEC'!B6"
+    },
+    {
+      "cell": "People treated BOTEC!A8",
+      "value": "Estimated number of deaths averted among under-5s by receiving treatment"
+    }
+  ],
+  "expected": "A25 and A26 should say over-5s. The note beside row 27 should be the 'conservative adjustment' text that now sits beside row 28 (as beside row 10 in the under-5 block), and row 28's sense check should read the under-5 adjustments B9 and B10.",
+  "proposed_fix": [
+    {
+      "cell": "People treated BOTEC!A25",
+      "value": "Estimated number of deaths averted among over-5s by receiving treatment"
+    },
+    {
+      "cell": "People treated BOTEC!A26",
+      "value": "Adjustment for some over-5s being treated in the absence of the program"
+    }
+  ],
+  "explanation": "The over-5 block was made by copying the under-5 block, and three things were left as they were or slipped a row. (1) A25 has the same text as A8 ('deaths averted among under-5s'), but B25 is B24*B23, over-5 deaths times the over-5 mortality reduction; A26 likewise says 'some under-5s'. (2) In the under-5 block the note about people who would be treated anyway sits beside row 9 and the note beginning 'This is a conservative adjustment' beside row 10. In the over-5 block the first note appears beside both row 26 and row 27, and the 'conservative adjustment' note is beside row 28, the sense check, to which it does not apply: an inserted row seems to have pushed it down. (3) Row 28 is a check on under-5s (it starts from B4 and divides by the under-5 population) placed inside the over-5 steps, and it applies B26 and B27, the over-5 adjustments, where the under-5 ones are B9 and B10. Today the two pairs hold the same values (-33% and -20%), so the check shows the same 22.5% either way, and nothing reads it.",
+  "impact": {
+    "size": "none",
+    "basis": "Labels and notes only, plus a check cell that nothing reads and whose value is unchanged while rows 9, 10, 26 and 27 hold the same numbers. 'People treated BOTEC'!B37 is unaffected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "people-treated-botec-b29-plus-instead-of-times",
+  "snapshot": "f33d0d057335",
+  "unit": "people-treated-botec-r0001-r0040",
+  "category": "logic-slip",
+  "cells": [
+    "People treated BOTEC!B29"
+  ],
+  "claim": "The adjusted number of over-5 deaths averted adds the second adjustment factor instead of multiplying by it: B25*(100%+B26)+(100%+B27) gives 118.44 + 0.80 = 119.24, where the under-5 block's parallel formula multiplies both factors and would give 94.75.",
+  "evidence": [
+    {
+      "cell": "People treated BOTEC!A29",
+      "value": "Adjusted number of deaths averted among over-5s by receiving treatment"
+    },
+    {
+      "cell": "People treated BOTEC!B29",
+      "formula": "=B25*(100%+B26)+(100%+B27)"
+    },
+    {
+      "cell": "People treated BOTEC!B29",
+      "value": 119.238166
+    },
+    {
+      "cell": "People treated BOTEC!B11",
+      "formula": "=B8*(100%+B9)*(100%+B10)"
+    },
+    {
+      "cell": "People treated BOTEC!B25",
+      "value": 176.7733821
+    },
+    {
+      "cell": "People treated BOTEC!B26",
+      "value": -0.33
+    },
+    {
+      "cell": "People treated BOTEC!B27",
+      "value": -0.2
+    },
+    {
+      "cell": "People treated BOTEC!A27",
+      "value": "Adjustment for unmodeled downsides"
+    },
+    {
+      "cell": "People treated BOTEC!B37",
+      "formula": "=B17+B35"
+    }
+  ],
+  "expected": "B29 should be =B25*(100%+B26)*(100%+B27) = 176.77 x 0.67 x 0.80 = 94.75 deaths.",
+  "proposed_fix": [
+    {
+      "cell": "People treated BOTEC!B29",
+      "formula": "=B25*(100%+B26)*(100%+B27)"
+    }
+  ],
+  "explanation": "The tab has two blocks with the same steps, under-5 (rows 3 to 17) and over-5 (rows 20 to 35). In each, unadjusted deaths averted are reduced by two typed adjustments, -33% for people who would have been treated anyway and -20% for unmodelled downsides. The under-5 block does this as B8*(100%+B9)*(100%+B10). The over-5 formula has a plus sign between the two brackets, so the 20% discount is never applied: the formula computes 176.77 x 0.67 and then adds the number 0.8 to a count of deaths. The result is 119.24 deaths where applying both discounts gives 94.75, an overstatement of 26% that carries into cost per over-5 death averted (row 30), over-5 value (row 32) and the overall result in B37.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B29 set to =B25*(100%+B26)*(100%+B27): B29 119.238166 -> 94.75053281, B30 15934.49534 -> 20052.65769, B35 1.527085284 -> 1.213471736, 'People treated BOTEC'!B37 7.339714823 -> 7.026101275 (-4.27%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
