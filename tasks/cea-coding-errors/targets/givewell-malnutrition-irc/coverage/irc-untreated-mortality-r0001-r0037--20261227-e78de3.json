@@ -1,0 +1,31 @@
+{
+  "unit": "irc-untreated-mortality-r0001-r0037",
+  "snapshot": "1d9e10343ae4",
+  "completed": true,
+  "checked": "Every row across the five country columns, with each cross-reference traced to the country it should read. Row 4 multiplies a typed national IHME rate by the district adjustment in row 130 of the same column. Row 7 annualizes deaths per 10,000 per day; row 10 weights the IHME rate 3 to 1 against the survey rate. Row 11: DRC, Burkina Faso, Niger and Chad read B77, C77, D77 and A77, which row 76 labels DRC, Burkina Faso, Niger and Chad; Somalia, which has no survey figure, averages the other four. Row 12 rescales to the 6-59 month population. Rows 13 to 22 take the shared weighting factors from C69:C73 in order; rows 23 to 27 read each country's own admission shares from rows 114 to 118; row 28 pairs them row for row. Rows 31 and 35 read untreated GAM and SAM prevalence from the first district row of each country's block in the prevalence table (Burkina Faso row 84, Chad 87, DRC 90, Niger 92, Somalia 96, checked against the country names in column A), and rows 33 to 37 derive MAM as the remainder. Hand check for DRC: (0.013706 x 3 + 0.02847) / 4 = 0.017397; x 0.6339 x 60/54 = 0.012254. No finding in these rows.",
+  "not_checked": "The typed IHME rates inside row 4 and the survey rates inside row 7 (external sources). The blocks these rows read from (age structure, prevalence, admissions, district adjustments), which are the next two units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "IRC Untreated mortality!D11",
+      "suspicion": "Somalia's share of deaths at 6-59 months is an average of the other four countries.",
+      "why_dismissed": "No Somalia figure exists in the age-structure block; an explicit placeholder."
+    },
+    {
+      "cells": "IRC Untreated mortality!B5:F5, IRC Untreated mortality!B32:F32",
+      "suspicion": "Food-insecurity adjustments all set to 1.",
+      "why_dismissed": "Typed neutral values; the adjustment was dropped for this model and the rows kept."
+    },
+    {
+      "cells": "IRC Untreated mortality!B13:F17",
+      "suspicion": "The weighting factors average 0.918 over the age range when weighted by band width.",
+      "why_dismissed": "The same construction as in the two sister models, where it is filed (untreated-mortality-c83-factors-ignore-band-width in givewell-malnutrition). The cells are in rows 69 to 73, the next unit."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
