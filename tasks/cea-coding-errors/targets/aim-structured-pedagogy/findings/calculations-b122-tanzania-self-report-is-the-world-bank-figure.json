@@ -1,0 +1,81 @@
+{
+  "id": "calculations-b122-tanzania-self-report-is-the-world-bank-figure",
+  "snapshot": "b41a9a687dbf",
+  "unit": "calculations-r0068-r0124",
+  "category": "transcription-error",
+  "cells": [
+    "Calculations!B122"
+  ],
+  "claim": "In the table that compares teacher absence as reported by teachers with absence as observed by the World Bank, Tanzania's self-reported figure averages two rates: 14.4% and 46.7%. The second is the World Bank's observed rate for Tanzania, which stands in the next cell (C122 = 0.467). It appears to have been typed into the self-report formula in place of the upper end of the self-reported range.",
+  "evidence": [
+    {
+      "cell": "Calculations!A122",
+      "value": "Tanzania"
+    },
+    {
+      "cell": "Calculations!B122",
+      "formula": "=AVERAGE(0.144*1.5/5,0.467*1.5/5)"
+    },
+    {
+      "cell": "Calculations!B122",
+      "value": 0.09165
+    },
+    {
+      "cell": "Calculations!C122",
+      "value": 0.467
+    },
+    {
+      "cell": "Calculations!D122",
+      "formula": "=C122/B122"
+    },
+    {
+      "cell": "Calculations!D122",
+      "value": 5.095471904
+    },
+    {
+      "cell": "Calculations!B118",
+      "formula": "=AVERAGE(0.145*1.5/5,0.147*1.5/5)"
+    },
+    {
+      "cell": "Calculations!B120",
+      "formula": "=AVERAGE(0.155*1.5/5,0.157*1.5/5)"
+    },
+    {
+      "cell": "Calculations!B121",
+      "formula": "=AVERAGE(0.148*1.5/5,0.19*1.5/5)"
+    },
+    {
+      "cell": "Calculations!D124",
+      "formula": "=AVERAGE(D116:D123)"
+    },
+    {
+      "cell": "Calculations!D124",
+      "value": 9.624984392
+    },
+    {
+      "cell": "CEA (Rwanda)!B56",
+      "formula": "=1-((AVERAGE(0.08*1.5/5,0.09*1.5/5))*Calculations!D124)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B56",
+      "value": 0.754562898
+    }
+  ],
+  "expected": "A self-reported range of the same kind as the other countries, whose two ends lie between 9% and 19% and within a few points of each other. If the upper end were 14.7%, the row's ratio would be 10.7 instead of 5.1 and the average multiplier 10.33 instead of 9.62.",
+  "proposed_fix": [
+    {
+      "cell": "Calculations!B122",
+      "formula": "=AVERAGE(0.144*1.5/5,0.147*1.5/5)"
+    }
+  ],
+  "explanation": "Each row scales two self-reported rates (teachers absent 'at least once a week') by 1.5 days in 5 and averages them; column C holds the far higher rate observed in unannounced visits; column D is the ratio, the factor by which self-reports understate absence. In the other rows the self-reported rates are low and close to each other (0.145 and 0.147, 0.155 and 0.157, 0.13 and 0.19; Kenya has a single rate, 0.09). For Tanzania they are 0.144 and 0.467, and 0.467 is exactly the observed rate in the adjacent cell. With an observed rate inside the self-report, the row's ratio is roughly halved. The average of the eight ratios (D124) is the multiplier the Rwanda tab applies to its own self-reported 8 to 9% to get teacher attendance (B56), which scales the whole effect. I cannot see the source, so the replacement value in the fix is a guess at the lost figure (the pattern of the neighbouring rows); the finding is that 0.467 does not belong there.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B122 set to =AVERAGE(0.144*1.5/5,0.147*1.5/5): D122 5.095471904 -> 10.69873998, D124 9.624984392 -> 10.3253929 (+7.28%), CEA (Rwanda)!B56 0.754562898 -> 0.736702481, Summary!B4 25.18879301 -> 24.59244861 (-2.37%), Summary!B5 52.36729932 -> 53.63715673 (+2.42%). The SSA case does not use the multiplier."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
