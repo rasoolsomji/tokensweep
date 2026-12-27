@@ -1,0 +1,81 @@
+{
+  "id": "summary-h49-misaligned-clinic-months",
+  "snapshot": "4fabe352e024",
+  "unit": "summary-through-dec-2023-r0001-r0049",
+  "category": "range-error",
+  "cells": [
+    "Summary through Dec 2023!H49"
+  ],
+  "claim": "H49 divides the April–December 2022 average of paused clinics by the January–December average of operational clinics, overstating the share paused during the observed months.",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!D49",
+      "value": "% of clinics where program is paused (for at least one day) due to program quality issues "
+    },
+    {
+      "cell": "Summary through Dec 2023!H47",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!$AG50:$AO50,$AB$4:$AJ$4)/sum($AB$4:$AJ$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!H48",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!AD5:AO5,$Y$4:$AJ$4)/sum($Y$4:$AJ$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!H49",
+      "formula": "=H47/H48"
+    },
+    {
+      "cell": "Summary through Dec 2023!I49",
+      "formula": "=I47/I48"
+    },
+    {
+      "cell": "Summary through Dec 2023!AB2",
+      "value": 44652
+    },
+    {
+      "cell": "Summary through Dec 2023!Y2",
+      "value": 44562
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AD5",
+      "value": 989
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AF5",
+      "value": 1404
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AG5",
+      "value": 1554
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AO5",
+      "value": 3392
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AG50",
+      "value": 10
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AO50",
+      "value": 130
+    }
+  ],
+  "expected": "Keep H48 as the full-year statistic. In H49 use the average operational count for April through December with the same disbursement weights as H47. State that the percentage covers those nine months.",
+  "proposed_fix": [
+    {
+      "cell": "Summary through Dec 2023!H49",
+      "formula": "=H47/(SUMPRODUCT('Source Indicators through Dec 2'!AG5:AO5,$AB$4:$AJ$4)/SUM($AB$4:$AJ$4))"
+    }
+  ],
+  "explanation": "The H47 note explicitly dates the start of pause data to April. H47 excludes January through March entirely so those months cannot be read as zero pauses. H48 includes them. Operational counts in January and March were 989 and 1404, below even April's 1554. Bringing these earlier clinics into only the denominator depresses it. In I49 both averages use all twelve months. Matching periods preserves the existing method and every available monthly pause observation.",
+  "impact": {
+    "size": "latent",
+    "basis": "In recalc.py H49 changes from 0.04108439366 to 0.03810455278. This figure is only a monitoring result. It has no downstream use in the model. I34 and source X37 remain 0.6772192557 and 0.8509."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

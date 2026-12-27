@@ -1,0 +1,97 @@
+{
+  "id": "summary-e35-nonzero-transport-weights",
+  "snapshot": "4fabe352e024",
+  "unit": "summary-through-dec-2023-r0001-r0049",
+  "category": "logic-slip",
+  "cells": [
+    "Summary through Dec 2023!E35:J35"
+  ],
+  "claim": "The average fare for disbursements with nonzero costs weights each monthly fare by all disbursements, giving free trips weight in a mean that excludes them.",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!D35",
+      "value": "Average one-way transportation cost (in naira) across disbursements, where non-zero transportation cost is recorded"
+    },
+    {
+      "cell": "Summary through Dec 2023!I35",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!AP23:BA23,$AK4:$AV4)/sum($AK4:$AV4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!I34",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!AP22:BA22,$AK4:$AV4)/sum($AK4:$AV4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!B4",
+      "value": "Number of incentives disbursed"
+    },
+    {
+      "cell": "Source Indicators through Dec 2!B22",
+      "value": "% disbursements where caregivers have recorded 0 as transportation cost"
+    },
+    {
+      "cell": "Source Indicators through Dec 2!B23",
+      "value": "Average transportation cost across disbursements, where non-zero Transportation cost is recorded"
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AP7",
+      "value": 296959
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AP22",
+      "value": 0.63223542643934
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AP23",
+      "value": 115.40434571609
+    },
+    {
+      "cell": "Source Indicators through Dec 2!BA7",
+      "value": 608998
+    },
+    {
+      "cell": "Source Indicators through Dec 2!BA22",
+      "value": 0.705214138634281
+    },
+    {
+      "cell": "Source Indicators through Dec 2!BA23",
+      "value": 176.722396140862
+    }
+  ],
+  "expected": "Weight each monthly conditional mean by that month's disbursements times one minus the zero-cost share. Use the same nonzero counts in the denominator.",
+  "proposed_fix": [
+    {
+      "cell": "Summary through Dec 2023!E35",
+      "formula": "=(SUMPRODUCT('Source Indicators through Dec 2'!H23:Q23,$C4:$L4)-SUMPRODUCT('Source Indicators through Dec 2'!H23:Q23,'Source Indicators through Dec 2'!H22:Q22,$C4:$L4))/(SUM($C4:$L4)-SUMPRODUCT('Source Indicators through Dec 2'!H22:Q22,$C4:$L4))"
+    },
+    {
+      "cell": "Summary through Dec 2023!F35",
+      "formula": "=(SUMPRODUCT('Source Indicators through Dec 2'!H23:Q23,$C4:$L4)-SUMPRODUCT('Source Indicators through Dec 2'!H23:Q23,'Source Indicators through Dec 2'!H22:Q22,$C4:$L4))/(SUM($C4:$L4)-SUMPRODUCT('Source Indicators through Dec 2'!H22:Q22,$C4:$L4))"
+    },
+    {
+      "cell": "Summary through Dec 2023!G35",
+      "formula": "=(SUMPRODUCT('Source Indicators through Dec 2'!R23:AC23,$M4:$X4)-SUMPRODUCT('Source Indicators through Dec 2'!R23:AC23,'Source Indicators through Dec 2'!R22:AC22,$M4:$X4))/(SUM($M4:$X4)-SUMPRODUCT('Source Indicators through Dec 2'!R22:AC22,$M4:$X4))"
+    },
+    {
+      "cell": "Summary through Dec 2023!H35",
+      "formula": "=(SUMPRODUCT('Source Indicators through Dec 2'!AD23:AO23,$Y4:$AJ4)-SUMPRODUCT('Source Indicators through Dec 2'!AD23:AO23,'Source Indicators through Dec 2'!AD22:AO22,$Y4:$AJ4))/(SUM($Y4:$AJ4)-SUMPRODUCT('Source Indicators through Dec 2'!AD22:AO22,$Y4:$AJ4))"
+    },
+    {
+      "cell": "Summary through Dec 2023!I35",
+      "formula": "=(SUMPRODUCT('Source Indicators through Dec 2'!AP23:BA23,$AK4:$AV4)-SUMPRODUCT('Source Indicators through Dec 2'!AP23:BA23,'Source Indicators through Dec 2'!AP22:BA22,$AK4:$AV4))/(SUM($AK4:$AV4)-SUMPRODUCT('Source Indicators through Dec 2'!AP22:BA22,$AK4:$AV4))"
+    },
+    {
+      "cell": "Summary through Dec 2023!J35",
+      "formula": "=(SUMPRODUCT('Source Indicators through Dec 2'!H23:BA23,$C4:$AV4)-SUMPRODUCT('Source Indicators through Dec 2'!H23:BA23,'Source Indicators through Dec 2'!H22:BA22,$C4:$AV4))/(SUM($C4:$AV4)-SUMPRODUCT('Source Indicators through Dec 2'!H22:BA22,$C4:$AV4))"
+    }
+  ],
+  "explanation": "Source row 23 already excludes free trips. Summary D35 explicitly asks for the mean across disbursements with a nonzero cost. In January 2023 the 296959 payments include 109211 with a fare. In December 608998 include 179524 with a fare. The zero shares differ, so pooling by all payments changes the relative weight of those two monthly means. The adjacent row supplies the missing proportions. The twelve monthly nonzero counts sum to 1713897 out of 5309787. A general payment-weighted index could use the current method, but the parent model's Inputs E255 note specifically asks for costs among caregivers who pay. It cites this workbook and doubles its rounded 149 naira. Main CEA H102 then applies the fraction that pay. This also explains why searching for a direct match to 298 misses the link.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py gives E35 and F35 79.414831 to 79.292518, G35 81.447082 to 81.973415, H35 99.334531 to 99.715579, I35 148.999491 to 147.7219114 and J35 129.756377 to 130.093284. I34 stays 0.6772192557. In givewell-new-incentives, following the E255 note and doubling the rounded one-way fare changes Inputs H255 from 298 to 296. Across Main CEA I:AV rows 242 and 264, AA242 has the largest relative change, 1.081805798 to 1.082109166 (+0.028%). Doubling before rounding and testing 295.4438228 gives AA242 1.082193529 (+0.0358%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

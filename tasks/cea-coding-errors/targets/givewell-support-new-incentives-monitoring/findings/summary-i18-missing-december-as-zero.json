@@ -1,0 +1,73 @@
+{
+  "id": "summary-i18-missing-december-as-zero",
+  "snapshot": "4fabe352e024",
+  "unit": "summary-through-dec-2023-r0001-r0049",
+  "category": "range-error",
+  "cells": [
+    "Summary through Dec 2023!I18:J18"
+  ],
+  "claim": "I18 and J18 count December 2023's 608,998 disbursements in their denominators despite a missing duplicate-enrollment rate in BA15.",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!D18",
+      "value": "% enrollments flagged as second enrollment within 20 km vicinity"
+    },
+    {
+      "cell": "Summary through Dec 2023!I18",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!$AP15:$BA15,$AK$4:$AV$4)/sum($AK$4:$AV$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!J18",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!$AD15:$BA15,$Y$4:$AV$4)/sum($Y$4:$AV$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!AU2",
+      "value": 45231
+    },
+    {
+      "cell": "Summary through Dec 2023!AV2",
+      "value": 45261
+    },
+    {
+      "cell": "Summary through Dec 2023!AV4",
+      "formula": "='Source Indicators through Dec 2'!BA7"
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AZ3",
+      "value": 45231
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AZ15",
+      "value": 0
+    },
+    {
+      "cell": "Source Indicators through Dec 2!BA3",
+      "value": 45261
+    },
+    {
+      "cell": "Source Indicators through Dec 2!BA7",
+      "value": 608998
+    }
+  ],
+  "expected": "Use the months with reported rates through November 2023, or add a verified December observation. Keep the explicit zero for November.",
+  "proposed_fix": [
+    {
+      "cell": "Summary through Dec 2023!I18",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!$AP15:$AZ15,$AK$4:$AU$4)/sum($AK$4:$AU$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!J18",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!$AD15:$AZ15,$Y$4:$AU$4)/sum($Y$4:$AU$4)"
+    }
+  ],
+  "explanation": "The source has consecutive numeric observations in AD15:AZ15, including a numeric zero in November. BA15 is absent. In contrast both weight ranges end at AV, so December gets positive weight but contributes nothing to SUMPRODUCT. Setting the missing cell to zero exactly reproduces both results. I checked for a convention equating missing and zero. The summary excludes missing months at the start of this same series and in rows 15 and 47. December might also have had zero flagged enrollments, but the source records no such measurement. The fix isolates this endpoint mismatch while preserving the authors' choice of monthly weights.",
+  "impact": {
+    "size": "latent",
+    "basis": "Using recalc.py with November endpoints gives I18 0.02961088603 to 0.03344704425 and J18 0.03449974183 to 0.03762428342. An explicit zero in BA15 instead leaves both unchanged. These are monitoring statistics only. I34 stays 0.6772192557 and source X37 stays 0.8509."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
