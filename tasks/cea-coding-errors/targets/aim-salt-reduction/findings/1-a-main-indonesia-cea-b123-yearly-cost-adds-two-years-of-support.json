@@ -1,0 +1,86 @@
+{
+  "id": "1-a-main-indonesia-cea-b123-yearly-cost-adds-two-years-of-support",
+  "snapshot": "a488a9577424",
+  "unit": "1-a-main-indonesia-cea-r0104-r0212",
+  "category": "unit-mismatch",
+  "cells": [
+    "1.a MAIN Indonesia CEA!B123",
+    "1.b ALT. Georgia CEA!B123"
+  ],
+  "claim": "The cost per year at full scale adds one year of fixed costs (B37) to the total cost of support to firms over all the years it is given (B48, which is the yearly cost multiplied by the two years in B47). A two-year total is added to a one-year figure, so the yearly cost, and the cost per DALY per year at scale in B124, is too high: by 46% in the Indonesia tab and 16% in the Georgia tab.",
+  "evidence": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!A123",
+      "value": "Cost per year when at scale (charity costs only)"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B123",
+      "formula": "=B48+B37"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B123",
+      "value": 2901643
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B48",
+      "formula": "=B44*(B45*B46)*B47"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B48",
+      "value": 2651643
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B47",
+      "value": 2
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B37",
+      "value": 250000
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B124",
+      "formula": "=B123/B122"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B124",
+      "value": 12.80449673
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B123",
+      "formula": "=B48+B37"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B123",
+      "value": 329195.4984
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B48",
+      "value": 104195.4984
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B47",
+      "value": 2
+    }
+  ],
+  "expected": "One year of support costs B48 / B47 = 1,325,821.5 dollars in the Indonesia tab, so a year at scale costs 1,325,821.5 + 250,000 = 1,575,821.5 dollars, not 2,901,643, and B124 is 6.95 dollars per DALY, not 12.80.",
+  "proposed_fix": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!B123",
+      "formula": "=B48/B47+B37"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B123",
+      "formula": "=B48/B47+B37"
+    }
+  ],
+  "explanation": "Rows 121 to 125 describe a single year once the policy is in place: people reached per year, DALYs per year and cost per year. B37 is a yearly cost. B48 is not: its formula ends in *B47, the number of years support is given, and its label calls it the total. Adding the two gives a figure that is neither a year's cost nor the whole cost. The headline results in B131 and B132 are built from B52 and B54, where the total in B48 belongs, and are not affected; only the side results in rows 123 to 125 are.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with B123 set to =B48/B47+B37: B131 and B132 unchanged in both tabs. The side results change: Indonesia B123 2901643 -> 1575821.5, B124 12.80449673 -> 6.953853815 (-45.7%), B125 78.09756377 -> 143.8051513; Georgia B124 51.77341638 -> 43.57987037 (-15.8%), B125 19.31493167 -> 22.9463739."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
