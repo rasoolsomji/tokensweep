@@ -1,0 +1,113 @@
+{
+  "id": "dsw-long-term-b23-reads-ilc-columns",
+  "snapshot": "fee8660dd59e",
+  "unit": "dsw-long-term-r0041-r0089",
+  "category": "wrong-reference",
+  "cells": [
+    "DSW_long term!B23:D23",
+    "DSW_long term!B50:D50",
+    "DSW_long term!B6:D6",
+    "DSW!B23:D23",
+    "DSW!B50:D50",
+    "DSW!B6:D6",
+    "DSW 2022 to 2023 estimates!B23:D23",
+    "DSW 2022 to 2023 estimates!B50:D50",
+    "DSW 2022 to 2023 estimates!B6:D6"
+  ],
+  "claim": "The internal validity adjustments in the DSW tabs (rows 6, 23 and 50) read columns B to D of 'Internal validity adjustment', which are headed ILC Kenya, ILC Uganda and ILC Malawi; the columns built for this programme, E to G (DSW Kenya, DSW Uganda, DSW Malawi), are read by nothing.",
+  "evidence": [
+    {
+      "cell": "Internal validity adjustment!B2",
+      "value": "ILC Kenya"
+    },
+    {
+      "cell": "Internal validity adjustment!E2",
+      "value": "DSW Kenya"
+    },
+    {
+      "cell": "DSW_long term!B23",
+      "formula": "='Internal validity adjustment'!B6"
+    },
+    {
+      "cell": "DSW_long term!B50",
+      "formula": "='Internal validity adjustment'!B5"
+    },
+    {
+      "cell": "DSW!B23",
+      "formula": "='Internal validity adjustment'!B6"
+    },
+    {
+      "cell": "Internal validity adjustment!B6",
+      "formula": "=B3*B4"
+    },
+    {
+      "cell": "Internal validity adjustment!B28",
+      "formula": "='ILC_May22 grant'!B11"
+    },
+    {
+      "cell": "Internal validity adjustment!E28",
+      "formula": "=DSW!B10"
+    },
+    {
+      "cell": "Internal validity adjustment!E26",
+      "formula": "=DSW!B36"
+    },
+    {
+      "cell": "Internal validity adjustment!B6",
+      "value": 0.5289214218
+    },
+    {
+      "cell": "Internal validity adjustment!E6",
+      "value": 0.5289214218
+    }
+  ],
+  "expected": "Rows 6, 23 and 50 of the three DSW tabs should read columns E, F and G of 'Internal validity adjustment' for Kenya, Uganda and Malawi.",
+  "proposed_fix": [
+    {
+      "cell": "DSW!B23:D23",
+      "formula": "='Internal validity adjustment'!E6"
+    },
+    {
+      "cell": "DSW_long term!B23:D23",
+      "formula": "='Internal validity adjustment'!E6"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!B23:D23",
+      "formula": "='Internal validity adjustment'!E6"
+    },
+    {
+      "cell": "DSW!B6:D6",
+      "formula": "='Internal validity adjustment'!E5"
+    },
+    {
+      "cell": "DSW_long term!B6:D6",
+      "formula": "='Internal validity adjustment'!E5"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!B6:D6",
+      "formula": "='Internal validity adjustment'!E5"
+    },
+    {
+      "cell": "DSW!B50:D50",
+      "formula": "='Internal validity adjustment'!E5"
+    },
+    {
+      "cell": "DSW_long term!B50:D50",
+      "formula": "='Internal validity adjustment'!E5"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!B50:D50",
+      "formula": "='Internal validity adjustment'!E5"
+    }
+  ],
+  "explanation": "Row 2 of 'Internal validity adjustment' heads columns B, C, D 'ILC Kenya', 'ILC Uganda', 'ILC Malawi' and E, F, G 'DSW Kenya', 'DSW Uganda', 'DSW Malawi'. The two blocks are fed differently: the adjustment for over-5s in row 6 depends, through rows 26 to 33, on each programme's own results, 'ILC_May22 grant'!B34 and B11 for columns B to D and DSW!B36 and DSW!B10 for columns E to G. The DSW tabs take their adjustments with ='Internal validity adjustment'!B5 (rows 6 and 50) and ='Internal validity adjustment'!B6 (row 23), filled across B to D, so Kenya, Uganda and Malawi read the in-line chlorination columns. trace.py shows columns E to G of rows 5 and 6 are read by no cell, and the README of this target says the hidden ILC tabs are legacy. Today the two blocks hold the same values, because the ratio in row 29 comes out the same for both programmes, so no result changes. They stop agreeing as soon as a plausibility cap binds in one programme and not in the other, since row 28 reads the capped mortality reduction. Lowering the cap for DSW in Kenya ('Internal validity adjustment'!B19) to 3% changes E6 from 0.529 to 0.652, but DSW!B23 stays at 0.529 because it reads B6. Rows 6 and 50 read row 5, which is the same in every column by construction (=$B3, itself =$B48), so for those rows the wrong column can never change a number; they are listed because it is the same slip and would be corrected together. I came to this from row 50 of my unit; rows 6 and 23 are outside it. Innocent explanation considered: that the DSW programme is meant to share the ILC adjustment. The tab would then not carry a separate DSW block wired to DSW's own rows.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with row 23 of the three tabs set to ='Internal validity adjustment'!E6: all eight cells of Results summary!B3:E4 unchanged. With 'Internal validity adjustment'!B19 = 0.03 as the workbook stands: DSW!B10 0.05403290875 -> 0.03, 'Internal validity adjustment'!E6 0.5289214218 -> 0.6518519707, B6 unchanged, DSW!B23 unchanged at 0.5289214218, DSW!B129 4.269041758 -> 3.207398863. With the same input and DSW!B23:D23 reading E6:G6: DSW!B23 -> 0.6518519707 and DSW!B129 -> 3.30385158, 3% higher than the uncorrected result."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
