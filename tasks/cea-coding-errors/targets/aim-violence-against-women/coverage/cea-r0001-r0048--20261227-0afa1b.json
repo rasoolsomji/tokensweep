@@ -1,0 +1,33 @@
+{
+  "unit": "cea-r0001-r0048",
+  "snapshot": "81c28eb13935",
+  "completed": true,
+  "checked": "All 364 formulas. Per participant (rows 4 to 31): B12 = share of women affected x relative reduction x the two validity discounts (-0.0211 years of violence); B14 adds 45% persistence; B20 to B23 convert to DALYs with 'Health effects'!B12; B29 adds the income benefit; B30 and B31 divide the cost by DALYs and by years free from violence. Timeline (rows 40 to 48, 50 columns): I checked that each row holds one formula from column D to column BA. Scale rises by 1/40 a year from zero and stays at 1 from year 41; variable cost is scale x 10 million; people reached is variable cost over the cost per participant; first-year DALYs come from the people reached the year before and later DALYs from the year before that, as the README says; row 48 adds the two. Hand check of year 3: 21,704 people x 0.018264 = 396.4 DALYs. One finding: the income benefit in B26 uses the first-year reduction where the total years free from violence belong.",
+  "not_checked": "The typed inputs (prevalence, discounts, persistence, fixed costs).",
+  "findings": [
+    "cea-b26-income-benefit-omits-persistence"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!B14",
+      "suspicion": "A yearly retention of 45% is applied for one further year only, where a geometric series would give 1.82 instead of 1.45.",
+      "why_dismissed": "Column C calls the persistence conservative, and the timeline has exactly two rows, year 1 and year 2; a deliberate cut-off."
+    },
+    {
+      "cells": "CEA!B5",
+      "suspicion": "The scaling adjustment is entered and never used.",
+      "why_dismissed": "It is zero."
+    },
+    {
+      "cells": "CEA!B12",
+      "suspicion": "The average yearly reduction over multi-year programmes is used as the reduction 'in year of program'.",
+      "why_dismissed": "A choice about how to read the studies, made on the Calculations tab."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
