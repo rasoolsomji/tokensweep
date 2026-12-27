@@ -1,0 +1,113 @@
+{
+  "id": "cea-ssa-c84-teacher-cost-multiplied-by-schools-not-teachers",
+  "snapshot": "b41a9a687dbf",
+  "unit": "cea-ssa-r0053-r0104",
+  "category": "unit-mismatch",
+  "cells": [
+    "CEA (SSA)!C84:J84"
+  ],
+  "claim": "In the SSA tab's scale-up years the cost of lesson plans 'per teacher' (25 dollars) is multiplied by the number of schools, not the number of teachers: the factor for teachers per school (B26, 8.68) is missing from all eight cells. In one of them, D84, the school reference is also mistyped as $B3, a heading row, so year 3 has no teacher cost at all. The Rwanda tab's version of the row, and the at-scale cost in the SSA tab itself, both multiply by teachers.",
+  "evidence": [
+    {
+      "cell": "CEA (SSA)!A13",
+      "value": "Cost of lesson plans per teacher"
+    },
+    {
+      "cell": "CEA (SSA)!B13",
+      "value": 25
+    },
+    {
+      "cell": "CEA (SSA)!A26",
+      "value": "Number of teachers per school"
+    },
+    {
+      "cell": "CEA (SSA)!B26",
+      "value": 8.676213878
+    },
+    {
+      "cell": "CEA (SSA)!C84",
+      "formula": "=($B$11+($B$12*$B29*$B$24)+($B$13*$B29))*B56"
+    },
+    {
+      "cell": "CEA (SSA)!D84",
+      "formula": "=(($B$11*(D83-1))+($B$12*$B30*$B$24)+($B$13*$B3))*B56"
+    },
+    {
+      "cell": "CEA (SSA)!E84",
+      "formula": "=(($B$11*(E83-1))+($B$12*$B31*$B$24)+($B$13*$B31))*B56"
+    },
+    {
+      "cell": "CEA (SSA)!J84",
+      "formula": "=(($B$11*(J83-1))+($B$12*$B36*$B$24)+($B$13*$B36))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!J84",
+      "value": 1795490.343
+    },
+    {
+      "cell": "CEA (SSA)!B36",
+      "value": 5363.71875
+    },
+    {
+      "cell": "CEA (SSA)!B54",
+      "formula": "=(B11*B10)+(B12*B46)+(B13*B48)"
+    },
+    {
+      "cell": "CEA (SSA)!B48",
+      "formula": "=B26*B37"
+    },
+    {
+      "cell": "CEA (Rwanda)!C82",
+      "formula": "=($B$11+($B$12*$B28*$B$22)+($B$13*$B28*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!A24",
+      "value": "Number of teachers per school"
+    }
+  ],
+  "expected": "25 x schools x 8.68 teachers per school in each of years 2 to 9. For year 9: 25 x 5,363.7 x 8.68 = 1,163,420 dollars of teacher cost, not 134,093, and a year's total of 2,618,952, not 1,795,490. Total discounted costs 36,277,281 instead of 33,688,568.",
+  "proposed_fix": [
+    {
+      "cell": "CEA (SSA)!C84",
+      "formula": "=($B$11+($B$12*$B29*$B$24)+($B$13*$B29*$B$26))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!D84",
+      "formula": "=(($B$11*(D83-1))+($B$12*$B30*$B$24)+($B$13*$B30*$B$26))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!E84",
+      "formula": "=(($B$11*(E83-1))+($B$12*$B31*$B$24)+($B$13*$B31*$B$26))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!F84",
+      "formula": "=(($B$11*(F83-1))+($B$12*$B32*$B$24)+($B$13*$B32*$B$26))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!G84",
+      "formula": "=(($B$11*(G83-1))+($B$12*$B33*$B$24)+($B$13*$B33*$B$26))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!H84",
+      "formula": "=(($B$11*(H83-1))+($B$12*$B34*$B$24)+($B$13*$B34*$B$26))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!I84",
+      "formula": "=(($B$11*(I83-1))+($B$12*$B35*$B$24)+($B$13*$B35*$B$26))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!J84",
+      "formula": "=(($B$11*(J83-1))+($B$12*$B36*$B$24)+($B$13*$B36*$B$26))*$B$56"
+    }
+  ],
+  "explanation": "Rwanda's formula ends ($B$13*$B28*$B$24): cost per teacher x schools x teachers per school (row 24 in that tab). The SSA formula ends ($B$13*$B29): cost per teacher x schools. Teachers per school is row 26 in the SSA tab, and B54, the at-scale cost a few rows up, uses the number of teachers (B48 = B26*B37) correctly, so the yearly costs jump from 1.8 million in year 9 to 2.8 million at scale partly because the teachers appear only then. D84 reads $B3 where its neighbours read $B29, $B31, $B32 and so on; a digit was lost from $B30. The fix shown restores both and keeps the tab's own alignment of years and rows.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with the teacher term multiplied by $B$26 in C84:J84 and D84 reading $B30: B89 33688567.87 -> 36277281.23 (+7.68%), Summary!C4 57.00521083 -> 52.93737152 (-7.14%), C5 46.30678643 -> 49.8651151 (+7.68%), averages D4 -4.95% and D5 +3.61%. The mistyped D84 alone is worth 0.05%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
