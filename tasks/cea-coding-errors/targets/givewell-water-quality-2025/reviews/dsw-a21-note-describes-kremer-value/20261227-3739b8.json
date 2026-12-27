@@ -1,0 +1,29 @@
+{
+  "finding": "dsw-a21-note-describes-kremer-value",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing dsw-long-term-r0001-r0039, before looking at the findings filed on these rows (this is a repeat find by the model that wrote the finding, recorded as the task asks). Reading the notes of rows 1 to 39 of DSW_long term against what each row holds, I saw that A21's note describes a 'publication bias-corrected value reported in the Kremer et al. meta-analysis' and an odds ratio, while B21:E21 are =B5 and B5:D5 are 'Mortality effect size'!B11. I read the Mortality effect size tab (rows 1 to 14 and its notes): B11 is EXP of the weighted mean of ln(RR) over five trials whose relative risks are computed in K4:K8 from typed deaths and group sizes, with GiveWell's own similarity weights. It is neither a figure reported by Kremer et al. nor an odds ratio. The note on A5 of the same tab describes the number correctly as coming from 'our internal meta-analysis of chlorination RCTs'. The 2022 public model (sources/1dxRfhPnTB) has the same sentence on its over-5 row (A18), so the sentence predates the present workbook and was carried over. I looked for a reading under which the note is right (that 'Kremer et al.' is shorthand for the trial set, as in the label of 'Internal validity adjustment'!A3) and it does not rescue the words 'publication bias-corrected value reported in' or 'this odds ratio'.",
+  "impact_check": "None to measure: the note is on a label cell. Row 21 is =B5 in DSW_long term and, by a formula-by-formula comparison of rows 1 to 39 that I ran across the three tabs, identical in DSW and 'DSW 2022 to 2023 estimates'; the note on A21 has the same text in all three. No recalc.py run was needed.",
+  "evidence": [
+    {
+      "cell": "DSW_long term!B21",
+      "formula": "=B5"
+    },
+    {
+      "cell": "DSW_long term!B5",
+      "formula": "='Mortality effect size'!B11"
+    },
+    {
+      "cell": "Mortality effect size!B11",
+      "formula": "=EXP(B10)"
+    },
+    {
+      "cell": "Mortality effect size!K4",
+      "formula": "=(I4/H4)/(F4/E4)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

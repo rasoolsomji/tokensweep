@@ -1,0 +1,34 @@
+{
+  "finding": "dsw-long-term-b23-reads-ilc-columns",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing dsw-long-term-r0001-r0039, before looking at the findings filed on these rows (a repeat find by the model that wrote the finding, recorded as the task asks). Tracing row 23 of DSW_long term into 'Internal validity adjustment', I read that tab in full: row 2 heads B:D 'ILC Kenya', 'ILC Uganda', 'ILC Malawi' and E:G 'DSW Kenya', 'DSW Uganda', 'DSW Malawi'. B23:D23 read B6:D6. trace.py on B5:G6 of that tab shows E6, F6 and G6 are read by no cell, and F5 and G5 likewise (E5 is read only by the unused Nigeria column of row 6). The DSW block is fed by this programme's own rows (E26 =DSW!B36, E28 =DSW!B10) and has its own typed inputs in E25:G25 and E32:G32, which therefore reach no result. The 2022 public model (sources/1dxRfhPnTB) had a single over-5 adjustment in one column, built on ILC Kenya, that every DSW column read ('Internal validity adjustment'!B7); the split into six columns is new in this workbook, which is how a fill across B:D would land on the ILC block. I tried to refute it two ways. (1) Could the values differ today? No: B6:D6 equal E6:G6 to every stored digit, because the ratio of morbidity to mortality reduction in row 29 is the same for both programmes while no cap binds. (2) Could sharing the ILC adjustment be intended? The separate DSW block wired to DSW's rows says otherwise, and the hidden ILC tab it would depend on is a legacy tab. Rows 6 and 50 read row 5, which is =$B3 in every column, so there the column can never matter; I agree they are the same slip and harmless. I checked that the correction creates no circular reference: DSW!B10 and DSW!B36 do not depend on row 23.",
+  "impact_check": "My own recalc.py runs. Correction alone (row 23 of the three tabs set to ='Internal validity adjustment'!E6, filled across): Results summary!B3:E4 and B7:E7 unchanged. With 'Internal validity adjustment'!B19 = 0.05 (a cap that binds for DSW Kenya) and the workbook as it stands: 'Internal validity adjustment'!E6 0.5289214218 -> 0.5412986423, B6 unchanged, DSW_long term!B23 unchanged, Results summary!B3 4.269041758 -> 4.090889834 and B4 4.27485017 -> 4.096455855. Same input with the correction: DSW_long term!B23 -> 0.5412986423, Results summary!B3 -> 4.107075349 and B4 -> 4.112663392, 0.4% above the uncorrected figures. Second case, 'Internal validity adjustment'!E25 = 0.2 (the DSW Kenya copy of the typed enteric share): as the workbook stands only E6 moves (to 0.5523594532) and every watched result is unchanged; with the correction Results summary!B3 4.269041758 -> 4.302163477 and B4 4.27485017 -> 4.308016955 (+0.776%). Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Internal validity adjustment!E25",
+      "value": 0.1735
+    },
+    {
+      "cell": "Internal validity adjustment!B25",
+      "value": 0.1735
+    },
+    {
+      "cell": "Internal validity adjustment!E6",
+      "formula": "=E3*E4"
+    },
+    {
+      "cell": "DSW_long term!C23",
+      "formula": "='Internal validity adjustment'!C6"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "DSW!C20",
+      "formula": "='Internal validity adjustment'!B7"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
