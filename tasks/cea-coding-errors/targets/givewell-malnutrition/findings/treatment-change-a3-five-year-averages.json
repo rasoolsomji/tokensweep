@@ -1,0 +1,116 @@
+{
+  "id": "treatment-change-a3-five-year-averages",
+  "snapshot": "8163c9b56d62",
+  "unit": "treatment-change-r0001-r0025",
+  "category": "label-mismatch",
+  "cells": [
+    "Treatment change!A3:A4",
+    "Treatment change!A6:A7",
+    "Treatment change!A12:A19",
+    "Treatment change!A22:A25",
+    "Leverage and funging!A3:A6"
+  ],
+  "claim": "The counts labelled 2023–2025 in Treatment change and copied to Leverage and funging use three years at the 2023–2027 average rate, which differs from the workbook’s own 2023–2025 projection.",
+  "evidence": [
+    {
+      "cell": "Treatment change!A3",
+      "value": "Number of MAM cases treated, 2023-2025"
+    },
+    {
+      "cell": "Treatment change!A4",
+      "value": "Number of SAM cases treated, 2023-2025"
+    },
+    {
+      "cell": "Treatment change!B3",
+      "formula": "=(Caseload!I12+Caseload!I24)*3"
+    },
+    {
+      "cell": "Treatment change!C3",
+      "formula": "=Caseload!I45*3"
+    },
+    {
+      "cell": "Treatment change!B4",
+      "formula": "=(Caseload!I11+Caseload!I23)*3"
+    },
+    {
+      "cell": "Treatment change!C4",
+      "formula": "=Caseload!I42*3"
+    },
+    {
+      "cell": "Treatment change!C10",
+      "formula": "=Caseload!I40"
+    },
+    {
+      "cell": "Treatment change!A22",
+      "value": "Number of children with MAM who change from no treatment to ALIMA, 2023-2025"
+    },
+    {
+      "cell": "Treatment change!B22",
+      "formula": "=B18"
+    },
+    {
+      "cell": "Caseload!C3",
+      "value": 2023
+    },
+    {
+      "cell": "Caseload!E3",
+      "value": 2025
+    },
+    {
+      "cell": "Caseload!G3",
+      "value": 2027
+    },
+    {
+      "cell": "Caseload!H3",
+      "value": "3-years average"
+    },
+    {
+      "cell": "Caseload!I3",
+      "value": "5-years average"
+    },
+    {
+      "cell": "Caseload!H45",
+      "formula": "=average(C45:E45)"
+    },
+    {
+      "cell": "Caseload!I45",
+      "formula": "=AVERAGE(C45:G45)"
+    },
+    {
+      "cell": "Caseload!B72",
+      "formula": "=H45*3/B68"
+    },
+    {
+      "cell": "Caseload!B71",
+      "formula": "=sum(H12,H24)*3/B67"
+    },
+    {
+      "cell": "Caseload!A50",
+      "value": "Annual number of cases treated, average over five-year period"
+    },
+    {
+      "cell": "Caseload!B50",
+      "formula": "=I12+I24"
+    },
+    {
+      "cell": "Leverage and funging!A3",
+      "value": "Number of children with MAM who change from no treatment to ALIMA, 2023-2025"
+    },
+    {
+      "cell": "Leverage and funging!B3",
+      "formula": "='Treatment change'!B22"
+    }
+  ],
+  "expected": "Describe these as three years of treatment at average 2023–2027 rates, including in the derived counts, or qualify the period once prominently on each tab.",
+  "proposed_fix": [],
+  "explanation": "I came across this while reviewing caseload-d42-adjustment-discards-row-41. The five-year rates look deliberate. All four primary counts use Caseload column I, row 50 explicitly uses those same sums as five-year averages, and the counterfactual shares in Treatment change rows 10–11 also incorporate years four and five. But the year-specific headings imply the sums of the first three annual projections. Caseload rows 71–72 actually use column H times three to make that comparison with ALIMA for the same named years. For example, Kaita's projected MAM total over those years is 53,308, while the labelled count in C3 is 64,258. The difference propagates into the counts of children and treatment changes. This finding concerns what period the numbers describe. No change to the averaging method is proposed.",
+  "impact": {
+    "size": "none",
+    "basis": "Relabelling leaves recalc.py results unchanged. To check the distinction, substituting H for I in B3:C4 alone changes B3 from 147256.2923 to 135430.5262, C3 from 64258.02547 to 53307.81254, B4 from 65486.8891 to 69541.62272 and C4 from 78360.37008 to 83212.18746. In that diagnostic only, Main CEA B99 moves from 10.85888834 to 10.9019883 and C99 from 17.96206413 to 18.43255228."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
