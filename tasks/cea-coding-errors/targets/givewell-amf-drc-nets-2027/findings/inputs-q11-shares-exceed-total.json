@@ -1,0 +1,89 @@
+{
+  "id": "inputs-q11-shares-exceed-total",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0001-r0060",
+  "category": "transcription-error",
+  "cells": [
+    "Inputs!Q11:Q13"
+  ],
+  "claim": "The PMI states’ three funding shares sum to 100.15947%, making allocated spending exceed the total from which it was calculated.",
+  "evidence": [
+    {
+      "cell": "Inputs!Q3",
+      "value": "PMI states"
+    },
+    {
+      "cell": "Inputs!E11",
+      "value": "Percentage of total costs covered by the grantee"
+    },
+    {
+      "cell": "Inputs!E12",
+      "value": "Percentage of total costs covered by other philanthropic actors"
+    },
+    {
+      "cell": "Inputs!E13",
+      "value": "Percentage of total costs covered by domestic governments"
+    },
+    {
+      "cell": "Inputs!Q11",
+      "value": 0.962933
+    },
+    {
+      "cell": "Inputs!Q12",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!Q13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Inputs!P11",
+      "value": 0.9613383
+    },
+    {
+      "cell": "Inputs!P13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Inputs!AK11",
+      "value": "GW's analysis of AMF cost per net (unpublished)"
+    },
+    {
+      "cell": "Main CEA!Q16",
+      "formula": "=IF(Q8=\"-\",$H8/Q11,Q8/Q11)"
+    },
+    {
+      "cell": "Main CEA!Q19",
+      "formula": "=Q11*Q$16"
+    },
+    {
+      "cell": "Main CEA!Q20",
+      "formula": "=Q12*Q$16"
+    },
+    {
+      "cell": "Main CEA!Q21",
+      "formula": "=Q13*Q$16"
+    }
+  ],
+  "expected": "Use mutually consistent shares from the cost analysis. In its absence, divide each share by 1.0015947 to keep their proportions while restoring 100%.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!Q11",
+      "value": 0.9613998556501946
+    },
+    {
+      "cell": "Inputs!Q13",
+      "value": 0.03860014434980536
+    }
+  ],
+  "explanation": "I found this while reviewing inputs-y200-wastage-contradicts-note and comparing how state costs were entered. Main CEA Q16 divides the grant by the grantee share. Q19:Q21 then allocate $276,000,000, $0 and $11,081,382.82, exceeding the $286,624,303 total by about $457,080. The notes pool undisclosed funding with the grantee rather than adding a fourth share. Q13 equals P13, but P11 is the exact complement and Q11 differs. whence.py finds the government share in both Nigerian columns of the older 1VEtie59Tg model. The newer cost source is unpublished, so I cannot identify which share is stale. The same pair occurs in the general 2026 model. Proportional normalization has a measurable effect here. The smaller discrepancies in L and M change the result by less than 0.02% and are excluded.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py dividing the two positive inputs by 1.0015947 gives shares 0.9613998557 and 0.03860014435. Main CEA Q239 rises from 15.38091501 to 15.4040426 (+0.15%) and Q260 falls from 4137.105897 to 4130.894456 (−0.15%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
