@@ -126,7 +126,31 @@ def view_lines(sheet):
     return lines
 
 
-LOCATION_HEADINGS = {'location', 'country', 'national unit', 'subnational unit', 'subnational region',
+def blocks(refs):
+    """{'A2', 'A3', 'B2', 'B3'} -> ['A2:B3']"""
+    columns = {}
+    for ref in refs:
+        c, r = xlsx.split_ref(ref)
+        columns.setdefault(c, []).append(r)
+    runs = {}
+    for c, rows in columns.items():
+        rows.sort()
+        start = prev = rows[0]
+        for r in rows[1:] + [None]:
+            if r != prev + 1:
+                runs.setdefault((start, prev), []).append(c)
+                start = r
+            prev = r
+    out = []
+    for (r1, r2), cols in sorted(runs.items()):
+        for part in col_ranges(cols).split(','):
+            a, _, b = part.partition(':')
+            last = f'{b or a}{r2}'
+            out.append(f'{a}{r1}' if last == f'{a}{r1}' else f'{a}{r1}:{last}')
+    return out
+
+
+LOCATION_HEADINGS = {'location', 'country', 'entity', 'national unit', 'subnational unit', 'subnational region',
                      'municipality', 'region', 'characteristic'}
 
 
@@ -136,7 +160,7 @@ def trim(wb, countries, min_cells=100_000):
     Cells keep their addresses. A row also stays if its location is named in a calculation tab."""
     named = {c.strip().lower() for c in countries}
     for sheet in wb['sheets']:
-        if not workbook.is_data(sheet['cells']):
+        if sum(c['f'] is not None for c in sheet['cells'].values()) * 100 >= len(sheet['cells']):
             named.update(str(c['v']).strip().lower() for c in sheet['cells'].values() if c['t'] == 's')
     named -= {'total', ''}
     report = {}
@@ -236,6 +260,14 @@ def main():
     meta = {'source': args.source, 'title': args.title, 'fetched': args.fetched, 'sha256': digest, 'tabs': tabs}
     if trimmed:
         meta['trimmed'] = trimmed
+    spilled = {s['name']: blocks(r for r in s['spilled'] if r in s['cells']) for s in wb['sheets'] if s['spilled']}
+    if spilled:
+        meta['array_results'] = spilled
+    used = {text.upper() for s in wb['sheets'] for c in s['cells'].values() if c['f']
+            for kind, text in xlsx.tokens(xlsx.logical(c['f'])) if kind == 'name'}
+    names = {n: ref for n, ref in wb['names'].items() if n.upper() in used}
+    if names:
+        meta['names'] = names
     with open(os.path.join(out, 'meta.json'), 'w', encoding='utf-8') as fh:
         json.dump(meta, fh, indent=2)
         fh.write('\n')

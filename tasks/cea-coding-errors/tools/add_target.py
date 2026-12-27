@@ -70,10 +70,10 @@ def main():
         meta = json.load(fh)
     if args.supporting:
         shutil.rmtree(os.path.join(target, 'source'))
-        for tab in meta['tabs']:
-            view = os.path.join(target, 'snapshot', 'view', tab['file'] + '.md')
-            if tab['formulas'] * 1000 <= tab['cells'] and (os.path.getsize(view) > 300_000 or not tab['cells']):
-                os.remove(view)
+    for tab in meta['tabs']:
+        view = os.path.join(target, 'snapshot', 'view', tab['file'] + '.md')
+        if tab['formulas'] * 1000 <= tab['cells'] and (os.path.getsize(view) > 300_000 or not tab['cells']):
+            os.remove(view)
     with open(os.path.join(target, 'target.json'), 'w', encoding='utf-8') as fh:
         json.dump({'kind': 'supporting' if args.supporting else 'model', 'status': 'active', 'priority': args.priority}, fh, indent=1)
         fh.write('\n')

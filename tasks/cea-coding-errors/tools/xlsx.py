@@ -23,6 +23,7 @@ TOKEN = re.compile(r'''
   | (?P<open>\$?[A-Za-z]{1,3}\$?[0-9]+:\$?[A-Za-z]{1,3}(?![\w(.$]))
   | (?P<cell>\$?[A-Za-z]{1,3}\$?[0-9]+(?![\w(.]))
   | (?P<cols>\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}(?![\w(.]))
+  | (?P<rows>\$?[0-9]+:\$?[0-9]+(?![\w(.:]))
   | (?P<name>[A-Za-z_][\w.]*)
   | (?P<num>[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)
   | (?P<other>.)
@@ -84,6 +85,8 @@ def shift_formula(formula, dcol, drow):
                 else:
                     parts.append(num_to_col(col_to_num(part) + dcol))
             text = ':'.join(parts)
+        elif kind == 'rows':
+            text = ':'.join(p if p.startswith('$') else str(int(p) + drow) for p in text.split(':'))
         out.append(text)
     return ''.join(out)
 
@@ -107,6 +110,9 @@ def to_r1c1(formula, col, row):
                     d = col_to_num(part) - col
                     parts.append('C' if d == 0 else f'C[{d}]')
             text = ':'.join(parts)
+        elif kind == 'rows':
+            text = ':'.join(f'R{p[1:]}' if p.startswith('$') else 'R' if int(p) == row else f'R[{int(p) - row}]'
+                            for p in text.split(':'))
         out.append(text)
     return ''.join(out)
 
@@ -201,11 +207,30 @@ def reopen(formula, rows):
     return re.sub(r'(\$?\b[A-Z]{1,3}\$?[0-9]+:\$?[A-Z]{1,3})' + str(rows) + r'(?![\w(.])', r'\1', formula)
 
 
+def hidden_length(cells, rows):
+    """The row count of a tab whose empty last rows the export left out. A formula filled down with an
+    open-ended range shows it: the start moves with the row or is anchored, and the unanchored end stays put."""
+    seen = {}
+    for ref, cell in cells.items():
+        col, row = split_ref(ref)
+        for left, fixed, start, right, end in re.findall(
+                r'\b([A-Z]{1,3})(\$?)([0-9]+):\$?([A-Z]{1,3})([0-9]+)(?![\w(.])', google_formula(cell['f']) or cell['f'] or ''):
+            if int(end) > max(rows, 100):
+                seen.setdefault((int(end), col, left, right, fixed or int(start) - row), set()).add(row)
+    ends = {}
+    for (end, *_), where in seen.items():
+        ends[end] = max(ends.get(end, 0), len(where))
+    end = max(ends, key=ends.get, default=None)
+    return end if end and ends[end] > 1 else None
+
+
 def load(path):
-    """Return {'sheets': [{'name', 'state', 'cells': {ref: cell}, 'notes': {ref: text}}]}.
+    """Return {'sheets': [{'name', 'state', 'cells': {ref: cell}, 'notes': {ref: text}}], 'names': {named range: formula}}.
 
     cell = {'v': value, 't': 'n'|'s'|'b'|'e'|'blank', 'f': formula or None,
             'fmt': number format or None, 'link': url or None}
+    A sheet's 'spilled' set names the cells filled by an array formula in another cell. An export gives
+    such a cell its value, sometimes with a stand-in formula, which is dropped here.
     """
     z = zipfile.ZipFile(path)
     shared = []
@@ -227,7 +252,7 @@ def load(path):
         part = _resolve('xl/workbook.xml', wb_rels[s.get(R + 'id')][1])
         root = ET.fromstring(z.read(part))
         rels = _rels(z, part)
-        cells, masters = {}, {}
+        cells, masters, spilled = {}, {}, set()
         for c in root.iter(M + 'c'):
             ref = c.get('r')
             t = c.get('t') or 'n'
@@ -261,15 +286,23 @@ def load(path):
                         formula = shift_formula(mtext, cc - mc, cr - mr)
                 else:
                     formula = f_el.text
+                    if f_el.get('t') == 'array' and ':' in (f_el.get('ref') or ''):
+                        (c1, r1), (c2, r2) = map(split_ref, f_el.get('ref').split(':'))
+                        spilled.update(f'{num_to_col(x)}{y}' for x in range(c1, c2 + 1) for y in range(r1, r2 + 1))
+                        spilled.discard(ref)
+                    if google_formula(formula) == '"COMPUTED_VALUE"':
+                        spilled.add(ref)
+                        formula = None
             if kind == 'blank' and formula is None:
                 continue
             fmt = xf_fmt[int(c.get('s') or 0)] if xf_fmt else None
             cells[ref] = {'v': value, 't': kind, 'f': formula,
                           'fmt': None if fmt == 'General' else fmt, 'link': None}
         rows = max((int(r.get('r')) for r in root.iter(M + 'row')), default=0)
+        ends = [n for n in [rows if rows > 100 else 0, hidden_length(cells, rows)] if n]
         for cell in cells.values():
-            if cell['f'] and rows > 100:
-                cell['f'] = reopen(cell['f'], rows)
+            for n in ends if cell['f'] else ():
+                cell['f'] = reopen(cell['f'], n)
         for h in root.iter(M + 'hyperlink'):
             rid = h.get(R + 'id')
             if rid in rels and h.get('ref') in cells:
@@ -282,5 +315,8 @@ def load(path):
                     notes[cm.get('ref')] = ''.join(t.text or '' for t in cm.iter(M + 't')).strip()
         merges = [m.get('ref') for m in root.iter(M + 'mergeCell')]
         sheets.append({'name': s.get('name'), 'state': s.get('state') or 'visible',
-                       'cells': cells, 'notes': notes, 'merges': merges})
-    return {'sheets': sheets}
+                       'cells': cells, 'notes': notes, 'merges': merges,
+                       'spilled': {r for r in spilled if r in cells and cells[r]['f'] is None}})
+    names = {n.get('name'): n.text for n in wb.iter(M + 'definedName')
+             if n.text and not n.get('name').startswith(('_xlnm', 'Z_'))}
+    return {'sheets': sheets, 'names': names}

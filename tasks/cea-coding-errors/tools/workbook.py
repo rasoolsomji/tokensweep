@@ -86,7 +86,8 @@ def parse_address(address, default_tab=None):
 
 
 def references(formula, tab):
-    """Cells and ranges a formula points at: [(tab, c1, r1, c2, r2)], rows None for whole columns."""
+    """Cells and ranges a formula points at: [(tab, c1, r1, c2, r2)], rows None for whole columns.
+    Whole rows are given as columns A to ZZ."""
     import xlsx
     toks = list(xlsx.tokens(xlsx.logical(formula)))
     out, sheet, i = [], None, 0
@@ -111,6 +112,10 @@ def references(formula, tab):
         elif kind == 'cols':
             a, b = text.replace('$', '').split(':')
             out.append((sheet or tab, xlsx.col_to_num(a), None, xlsx.col_to_num(b), None))
+            sheet = None
+        elif kind == 'rows':
+            r1, r2 = sorted(int(x) for x in text.replace('$', '').split(':'))
+            out.append((sheet or tab, 1, r1, 702, r2))
             sheet = None
         elif kind != 'other' or text.strip():
             sheet = None
