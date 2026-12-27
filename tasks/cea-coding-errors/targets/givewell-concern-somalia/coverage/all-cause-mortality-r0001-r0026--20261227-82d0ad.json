@@ -1,0 +1,31 @@
+{
+  "unit": "all-cause-mortality-r0001-r0026",
+  "snapshot": "064e6f7ba0d0",
+  "completed": true,
+  "checked": "All eight formulas, and that each FILTER returns one row of 'Mortality data'. Table A to C holds Somalia for 2021, 2022 and 2023; B3 asks for 2021 and gets 2,082.436 per 100,000 (2.08%). Table E to G holds only 2021 and one Somalia row (0.092288), which B5 returns; table I to L has one Somalia row (104.0192 per 1,000), which B6 divides by 1,000. B13 weights the two probabilities equally (9.82%); B14 scales the GBD annual rate by the ratio of that best guess to the GBD probability (2.21%). B16 and B17 convert deaths per 10,000 per day to annual rates (0.75 x 365 / 10,000 = 2.74%; 1.78 x 365 / 10,000 = 6.50%). B26 weights the national rate raised by 10% (80%), the regional surveys (15%) and the Bardhere survey (5%), then adds 10% for the aid freeze, as its note sets out: (0.024363 x 0.8 + 0.027375 x 0.15 + 0.06497 x 0.05) x 1.1 = 2.953%, the stored value. No finding.",
+  "not_checked": "The pasted GBD and IGME values against their publishers (not in sources), the SMART survey rates typed into B16 and B17, and the weights.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "All-cause mortality!B3, All-cause mortality!B5",
+      "suspicion": "GBD 2021 is used although 2022 and 2023 rows are on the data tab.",
+      "why_dismissed": "The notes on both cells say this is the year used at grant approval and give the effect of updating."
+    },
+    {
+      "cells": "All-cause mortality!B5",
+      "suspicion": "The filter has no year condition, unlike B3.",
+      "why_dismissed": "Its table holds a single year, so one row is returned."
+    },
+    {
+      "cells": "Mortality data!A1",
+      "suspicion": "The heading says 'estimate years 2021' over a table with 2021 to 2023.",
+      "why_dismissed": "A heading on a pasted table; the formula picks its year explicitly."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
