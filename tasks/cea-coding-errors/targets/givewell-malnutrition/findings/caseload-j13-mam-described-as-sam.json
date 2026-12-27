@@ -1,0 +1,65 @@
+{
+  "id": "caseload-j13-mam-described-as-sam",
+  "snapshot": "8163c9b56d62",
+  "unit": "caseload-r0001-r0046",
+  "category": "label-mismatch",
+  "cells": [
+    "Caseload!J13",
+    "Caseload!J25"
+  ],
+  "claim": "J13 and J25 describe their counterfactual percentages as shares of SAM cases although both calculations are for MAM.",
+  "evidence": [
+    {
+      "cell": "Caseload!J13",
+      "value": "ALIMA guesses its work increases MAM caseload by 80% over a 3-year timeline.  To calculate the  \"Percentage of SAM cases treated by ALIMA that would be treated without ALIMA,\" we divide 1 by 1.8 and add a 10% upward adjustment to account for our subjective guess that counterfactual coverage increases in years 4 and 5."
+    },
+    {
+      "cell": "Caseload!J25",
+      "value": "ALIMA guesses its work increases MAM caseload by 80% over a 3-year timeline.  To calculate the  \"Percentage of SAM cases treated by ALIMA that would be treated without ALIMA,\" we divide 1 by 1.8 and add a 10% upward adjustment to account for our subjective guess that counterfactual coverage increases in years 4 and 5."
+    },
+    {
+      "cell": "Caseload!A13",
+      "value": "Percentage of MAM cases treated by ALIMA that would be treated without ALIMA"
+    },
+    {
+      "cell": "Caseload!A25",
+      "value": "Percentage of MAM cases treated by ALIMA that would be treated without ALIMA"
+    },
+    {
+      "cell": "Caseload!I13",
+      "formula": "=(1/1.8)*1.1"
+    },
+    {
+      "cell": "Caseload!I25",
+      "formula": "=(1/1.8)*1.1"
+    },
+    {
+      "cell": "Caseload!I7",
+      "formula": "=1/1.5*1.1"
+    },
+    {
+      "cell": "Treatment change!A10",
+      "value": "Percentage of MAM cases treated by ALIMA that would be treated without ALIMA"
+    },
+    {
+      "cell": "Treatment change!B10",
+      "formula": "=average(Caseload!I13,Caseload!I25)"
+    },
+    {
+      "cell": "Treatment change!B11",
+      "formula": "=average(Caseload!I7,Caseload!I21)"
+    }
+  ],
+  "expected": "In both explanations, name the percentage of MAM cases treated by ALIMA that would be treated without ALIMA.",
+  "proposed_fix": [],
+  "explanation": "I noticed this while reviewing caseload-d42-adjustment-discards-row-41. Both rows start with an 80% increase in MAM cases, then switch to SAM in the quoted description of the result. The reciprocal of 1.8 with the upward adjustment matches the MAM assumption and feeds Treatment change B10. The separate SAM assumption is 50%, uses a divisor of 1.5 and feeds B11. Neither the arithmetic nor the downstream use switches severity.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text changes. recalc.py gives I13 and I25 of 0.6111111111 and Main CEA B99 and C99 of 10.85888834 and 17.96206413. No numeric formula uses the text."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
