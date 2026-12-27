@@ -1,0 +1,74 @@
+{
+  "id": "mid-2020-results-a73-indirect-only-sessions",
+  "snapshot": "4fabe352e024",
+  "unit": "mid-2020-results-r0001-r0093",
+  "category": "label-mismatch",
+  "cells": [
+    "Mid 2020 results !A73",
+    "Mid 2020 results !A76",
+    "Summary through Dec 2023!D26"
+  ],
+  "claim": "The trial labels in A73 and A76 and the summary label in D26 describe sessions with any indirect vaccine stockout, but the series counts only sessions without a simultaneous direct vaccine stockout.",
+  "evidence": [
+    {
+      "cell": "Mid 2020 results !A73",
+      "value": "Number of disbursement days with stockout of indirectly incentivized vaccines"
+    },
+    {
+      "cell": "Mid 2020 results !C73",
+      "formula": "=SUM('Source vaccine supply (22)'!G40:G68)"
+    },
+    {
+      "cell": "Mid 2020 results !C76",
+      "formula": "=C73/C65*100"
+    },
+    {
+      "cell": "Summary through Dec 2023!D26",
+      "value": "% of disbursement sessions with stockout of any indirectly incentivized vaccine"
+    },
+    {
+      "cell": "Summary through Dec 2023!E26",
+      "formula": "='Mid 2020 results '!C76"
+    },
+    {
+      "cell": "Summary through Dec 2023!J26",
+      "formula": "=J24-J25"
+    },
+    {
+      "cell": "Source vaccine supply (22)!B51",
+      "value": 80
+    },
+    {
+      "cell": "Source vaccine supply (22)!D51",
+      "value": 80
+    },
+    {
+      "cell": "Source vaccine supply (22)!G51",
+      "value": 0
+    },
+    {
+      "cell": "Source vaccine supply (22)!H51",
+      "value": 7
+    },
+    {
+      "cell": "Source vaccine supply (22)!G52",
+      "value": 0
+    },
+    {
+      "cell": "Source vaccine supply (22)!H52",
+      "value": 11
+    }
+  ],
+  "expected": "Describe the displayed count and percentages as sessions with a stockout but no directly incentivized vaccine stockout. A measure including mixed sessions would require additional information.",
+  "proposed_fix": [],
+  "explanation": "C73 sums G in the trial months. In all 29 months G equals all stockout sessions B minus direct stockout sessions D, and summary F26:J26 explicitly implement that same subtraction in the later periods. A session with both kinds is subtracted. This is not just a theoretical distinction. In March 2019 row 51 shows 80 affected sessions, all 80 with direct stockouts, and seven indirect stockouts, but G is zero. Rows 52, 56 and 60 also have positive H and zero G. Thus at least four distinct sessions with indirect stockouts are absent from the 110. The total of individual stockouts in H cannot substitute for a count of sessions. The consistent residual definition across years supports retaining that metric and correcting its labels.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing these labels has no numerical effect. As a check on the distinction, setting C73 to the conservative lower bound of 114 for an inclusive count gives C76 and Summary E26 of 0.4618189184 instead of 0.4456147458 in recalc.py. This is not an estimate of the unknown total or a proposed value. Neither rate is used by the model."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
