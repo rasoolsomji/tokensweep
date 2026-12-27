@@ -1,0 +1,73 @@
+{
+  "id": "cea-b48-delay-before-income-not-discounted",
+  "snapshot": "3bfad791b059",
+  "unit": "cea-r0047-r0067",
+  "category": "logic-slip",
+  "cells": [
+    "CEA!B48",
+    "CEA!C48"
+  ],
+  "claim": "The present value of the income gain is an annuity that starts at once and runs for the working years, but the sheet's own delay before income starts (8.8 years, B44) is used only to shorten the annuity and never to discount it. The value is therefore dated to the first year of work, not to the year the money is spent, and is about 41% too high at the sheet's 4% rate.",
+  "evidence": [
+    {
+      "cell": "CEA!A44",
+      "value": "Delay on impact starting from intervention date"
+    },
+    {
+      "cell": "CEA!B44",
+      "formula": "=14.3-5.5"
+    },
+    {
+      "cell": "CEA!B45",
+      "formula": "=B43-B44"
+    },
+    {
+      "cell": "CEA!A48",
+      "value": "Present value of income doublings per student over lifetime"
+    },
+    {
+      "cell": "CEA!B48",
+      "formula": "=(B40/(B3/100)*(1-(1/(1+ (B3/100))^B45)) +N(\"Present value of an annuity formula\"))"
+    },
+    {
+      "cell": "CEA!B52",
+      "formula": "=(B7+B12)/(B50*B49-B27)"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!B74",
+      "value": 0
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!J74",
+      "formula": "=$B$62*($B$70)*$B$49"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!B77",
+      "formula": "=NPV($B$59,$74:74)"
+    }
+  ],
+  "expected": "The annuity should be discounted back over the delay: B48 divided by (1+B3/100)^B44, giving 0.2097 in place of 0.2961 (and 0.8320 in place of 1.1749 in C48).",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B48",
+      "formula": "=(B40/(B3/100)*(1-(1/(1+(B3/100))^B45)))/(1+B3/100)^B44"
+    },
+    {
+      "cell": "CEA!C48",
+      "formula": "=(C40/(B3/100)*(1-(1/(1+(B3/100))^B45)))/(1+B3/100)^B44"
+    }
+  ],
+  "explanation": "Rows 43 to 45 set out the timing: income is affected until retirement, it starts only when the student begins work 8.8 years after the intervention, and so it lasts 36.2 years. B48 then applies the standard annuity formula to 36.2 yearly payments at 4%. That formula gives the value one period before the first payment, here the eve of the first working year, 8.8 years after the costs in rows 7 to 27 are paid. Comparing it with those costs in B52 to B54 needs a further division by 1.04^8.8 = 1.41, which the sheet does not make. The delay row shows the author meant timing to matter, and Ambitious Impact's own lesson plans model, which this sheet cites (sources/1qp0I0djz4), does discount it: its yearly income row holds zeros for the first eight years and its NPV runs over the whole row. Because the bar leaves little margin over the cost of the messages (75 x 0.1184 = 8.88 against 4.54 per student in the conservative case), the correction more than doubles the students needed in that case.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with B48 and C48 divided by (1+B3/100)^B44: students needed after scaling B53 64924.13924 -> 161210.4821 (+148%) and C53 9178.865747 -> 13803.96826 (+50.4%); the same percentages apply to B52:C52, B54:C54 and B63:C65 (for example B64 2.199812106 -> 5.462263715 per cent of the target population)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
