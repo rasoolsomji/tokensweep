@@ -1,0 +1,69 @@
+{
+  "id": "june-2025-update-combined-benef-b4-share-added-as-uplift",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "june-2025-update-combined-benef-r0001-r0011",
+  "category": "logic-slip",
+  "cells": [
+    "June 2025 UPDATE Combined benef!B4"
+  ],
+  "claim": "B4, the net adjustment applied to VAS deaths, adds four percentages from the Simple CEA, the first of which (I23) is the share of total value that comes from income gains (15.0%), not an uplift on mortality value; the uplift that share implies is 17.6%, and the Simple CEA combines the same adjustments to +40.2% where B4 gives +35.7%, so the VAS part of this tab is 3.2% below the Simple CEA's own result from the same inputs.",
+  "evidence": [
+    {
+      "cell": "June 2025 UPDATE Combined benef!A4",
+      "value": "Net adjustments to benefits from VAS"
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B4",
+      "formula": "='June 2025 UPDATE Simple CEA for'!I23+'June 2025 UPDATE Simple CEA for'!I27+'June 2025 UPDATE Simple CEA for'!I28+'June 2025 UPDATE Simple CEA for'!I29"
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B4",
+      "value": 0.3568350409
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!E23",
+      "value": "Proportion of total units of value attributed to long-term income increases"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I23",
+      "value": 0.1496842192
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I22",
+      "value": 0.8503157808
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I32",
+      "formula": "=I19/I22*(1+I26)*(1+I27)*(1+SUM(I28:I29))"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I19",
+      "value": 8.667902389
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I32",
+      "value": 12.14911742
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B8",
+      "formula": "=((B3*(1+B4))+(B5*(1+B6)))*(1-B7)"
+    }
+  ],
+  "expected": "B4 should be the net adjustment that the Simple CEA itself applies between its mortality-only figure and its final figure, I32/I19-1 = +40.2%; at the least, the income term should be the uplift I23/I22 (17.6%), not the share I23 (15.0%).",
+  "proposed_fix": [
+    {
+      "cell": "June 2025 UPDATE Combined benef!B4",
+      "formula": "='June 2025 UPDATE Simple CEA for'!I32/'June 2025 UPDATE Simple CEA for'!I19-1"
+    }
+  ],
+  "explanation": "Row 8 scales the deaths averted by VAS (B3) by (1+B4) to turn mortality benefits into total benefits net of adjustments, and column C describes B4 as the 'combined adjustment for development effects, additional program benefits/downsides, and leveraging/funging'. The four terms come from the Simple CEA: I27 (+26.5%), I28 (-1.5%) and I29 (-4.3%) are adjustments, but I23 is labelled 'Proportion of total units of value attributed to long-term income increases': income gains are 15.0% of the total, which means they add 15.0/85.0 = 17.6% to the mortality value, not 15.0%. The Simple CEA makes that conversion itself by dividing by the mortality share (I19/I22) and then multiplies the other adjustments: I32 = I19/I22*(1+I26)*(1+I27)*(1+I28+I29), which is 12.149 against a mortality-only 8.668, a net adjustment of +40.2%. B4 adds the four numbers and gets +35.7%. The two tabs therefore disagree about the same VAS grant from the same inputs: this tab's VAS deaths, adjustment, moral value and grant size give 11.76 times cash where the Simple CEA's final figure is 12.15. The SMC line is built the same way (B6 is =0.19+0.34-0.08-0.18, and 0.19 is again a share of total value, row 31 of the Simple CEA in sources/1De3ZnT2Co, whose own uplift row 26 is 23.4%), but there the shortfall happens to be offset by adding rather than multiplying a negative term, so B6 is close to the multiplicative figure. I rate this medium because the README and the tab's layout present it as a rough estimate, and the authors may regard adding percentages as acceptable for that purpose; the specific point that a share of the total is not an uplift does not depend on that choice.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B4 set to the Simple CEA's own net adjustment (=I32/I19-1): B4 0.3568350409 -> 0.4016213933, B8 412.6103118 -> 419.8914153, B11 17.59880156 -> 17.90935777 (+1.76%). With only the income term corrected (I23/I22 in place of I23, the other three still added): B4 -> 0.3831845054 and B11 -> 17.78151325 (+1.04%). B11 is one of the three output cells named in the target README; Main CEA!S3:AC3 and the Simple CEA do not read this tab and are unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
