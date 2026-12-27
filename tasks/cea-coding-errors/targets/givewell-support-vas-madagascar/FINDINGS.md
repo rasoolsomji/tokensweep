@@ -10,8 +10,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | moderate | `Subnational mortality rates!B29:F29` | [The 'overall average' of regional mortality rates averages 24 rows, but the first two (Antananarivo, and Analamanga without Antananarivo) are the two parts of the third (Analamanga), so one of the lower-mortality regions](#subnational-mortality-rates-b29-analamanga-counted-thrice) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Source!C14` | [The pasted ALL Regions count is 1,706,598, but the eight intervention regions sum to 1,214,544 both individually and via their two subtotals.](#source-c14-eight-region-total) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Subnational mortality rates!A42` | [The A42 note uses 1 as the dividing line for higher versus lower mortality, but D42 subtracts 1 from the ratio so its dividing line is zero.](#subnational-mortality-rates-a42-adjustment-threshold) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Subnational mortality rates!H3:I3` | [The notes defining stunting and wasting say Z < 2, while the source headings quoted in those same notes specify Z < −2.](#subnational-mortality-rates-h3-missing-negative-threshold) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Subnational mortality rates!A42` | [The A42 note uses 1 as the dividing line for higher versus lower mortality, but D42 subtracts 1 from the ratio so its dividing line is zero.](#subnational-mortality-rates-a42-adjustment-threshold) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -75,6 +75,28 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** Listed the whole Source tab from snapshot/cells: it is one pasted table from an email, headed '8 Regions of intervention' and 'Children 6 to 59 Months', with every figure stored as text. I added the figures by hand. The first four regions (220,270 + 130,593 + 286,472 + 85,154) sum to 722,489, the subtotal shown in C4. The other four (175,073 + 180,047 + 75,234 + 61,701) sum to 492,055, the subtotal in C9. The two subtotals together are 1,214,544. The row labelled 'ALL Regions' shows 1,706,598, which is 492,054 more. There is no third group of regions in the table to account for the difference. The excess is the second subtotal to within one, so the stated total equals the first group plus twice the second, less 1; that looks like the second group added in twice with separate rounding somewhere upstream, though I cannot rule out that the sender meant some other quantity by the last row (the table gives no hint of one, and the country as a whole has far more children of this age than 1.7 million). So the total is inconsistent with the table it closes, and that is demonstrable from the workbook alone. What cannot be told here is whether the slip is in the email or in the copy, as the finding says; the email is unpublished. trace.py confirms nothing reads C14, and the two analysis tabs work from the eight regional figures, so nothing in the results is touched. I agree with transcription-error and with treating the size as latent (a wrong number that no formula uses), and with the proposed handling: show the eight-region sum or flag the discrepancy beside the pasted figure. Medium confidence because the origin and intended meaning of the last row cannot be checked.
 
+### subnational-mortality-rates-a42-adjustment-threshold
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Subnational mortality rates!A42`
+
+**Claim.** The A42 note uses 1 as the dividing line for higher versus lower mortality, but D42 subtracts 1 from the ratio so its dividing line is zero.
+
+**Evidence.**
+
+- `Subnational mortality rates!A42`: `value 'Implied mortality adjustment for children 6-59 months old'`
+- `Subnational mortality rates!D42`: `=D41/D40-1`
+- `Subnational mortality rates!D40`: `value 35.90909091`
+- `Subnational mortality rates!D41`: `value 33.43428196`
+- `Subnational mortality rates!C31`: `=C30/C29`
+
+**Expected.** Describe positive values as higher mortality, negative values as lower and zero as equality.
+
+**Explanation.** The earlier note at A31 correctly uses 1 for the unshifted mortality ratios. D42 expresses a fractional change instead. At parity the formula gives zero and at 20% higher mortality it gives 0.2. The note classifies both as lower because both fall below 1. The linked model describes the current negative adjustment as lower mortality, consistent with retaining the calculation.
+
+**Impact basis.** Only the explanation changes. As a check, setting D41 to D40*1.2 in recalc.py changed D42 from -0.06891873031 to +0.2, still below the stated threshold despite higher target mortality. Editing the note cannot change either copied output.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read the notes on A31 and A42 and the two formulas. Row 31 is a ratio (C31 = C30/C29), and its note says values above 1 mean higher mortality in the targeted regions and values below 1 lower, which is right for a ratio. Row 42 is the same comparison expressed as a change, D42 = D41/D40 - 1, currently -0.069, and its note repeats the sentence from row 31: 'A value >1 implies that mortality is higher in HKI-targeted regions compared to the national average, whereas a value <1 implies mortality in HKI-targeted regions is lower.' For a quantity with 1 subtracted the dividing line is 0, not 1: mortality 20% above the national average gives +0.2, which the note would classify as lower. So the note states the wrong threshold for the cell it is on; it was copied from row 31 when the subtraction was added. The value itself and its use are not in question (the vitamin A model takes the adjustment as a negative percentage, in line with the formula). I looked for a reading in which the note refers to the ratio D41/D40 before the subtraction; it is attached to the row whose result is the shifted figure and says 'a value', so the reader will apply it to what the row shows. Category and impact (none) are right.
+
 ### subnational-mortality-rates-h3-missing-negative-threshold
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Subnational mortality rates!H3:I3`
@@ -95,24 +117,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** The definitions are text and have no dependents. Recalc.py with both headers showing the negative cutoff left B36 at 0.8896554968, D42 at -0.06891873031 and Counterfactual VAS coverage B11 at 0.329957347. No amount copied to VAS changes.
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Read both notes in snapshot/notes. The note on H3 defines the column as children under five 'with a height-for-age Z score <2' and then cites Table 11.1 of the Madagascar DHS report, section 'Taille-pour-Âge', column 'Pourcentage en dessous de -2 ET'; the note on I3 says 'weight-for-height Z score <2' and cites the matching column under 'Poids-pour-Taille'. The English definition and the column it cites differ by a minus sign, in both notes. As written, '<2' would take in nearly every child; the values in the columns (about 40% stunted and 8% wasted nationally, H28 and I28) are of the size the '-2' definition gives. So the notes are missing the minus sign. I considered whether this is only a typing slip of the kind the task leaves alone. It is a typing slip, but it changes the stated definition of the two columns and contradicts the source quoted in the same sentence, and the authors would correct it on sight, so I confirm it, noting that it sits at the very bottom of what merits a record: no reader familiar with these indicators would be misled. Category and impact (none) are right.
-
-### subnational-mortality-rates-a42-adjustment-threshold
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Subnational mortality rates!A42`
-
-**Claim.** The A42 note uses 1 as the dividing line for higher versus lower mortality, but D42 subtracts 1 from the ratio so its dividing line is zero.
-
-**Evidence.**
-
-- `Subnational mortality rates!A42`: `value 'Implied mortality adjustment for children 6-59 months old'`
-- `Subnational mortality rates!D42`: `=D41/D40-1`
-- `Subnational mortality rates!D40`: `value 35.90909091`
-- `Subnational mortality rates!D41`: `value 33.43428196`
-- `Subnational mortality rates!C31`: `=C30/C29`
-
-**Expected.** Describe positive values as higher mortality, negative values as lower and zero as equality.
-
-**Explanation.** The earlier note at A31 correctly uses 1 for the unshifted mortality ratios. D42 expresses a fractional change instead. At parity the formula gives zero and at 20% higher mortality it gives 0.2. The note classifies both as lower because both fall below 1. The linked model describes the current negative adjustment as lower mortality, consistent with retaining the calculation.
-
-**Impact basis.** Only the explanation changes. As a check, setting D41 to D40*1.2 in recalc.py changed D42 from -0.06891873031 to +0.2, still below the stated threshold despite higher target mortality. Editing the note cannot change either copied output.
 
