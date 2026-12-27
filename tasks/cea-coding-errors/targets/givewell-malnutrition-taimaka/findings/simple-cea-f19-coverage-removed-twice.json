@@ -1,0 +1,69 @@
+{
+  "id": "simple-cea-f19-coverage-removed-twice",
+  "snapshot": "c58902d6af6b",
+  "unit": "simple-cea-r0001-r0041",
+  "category": "wrong-reference",
+  "cells": [
+    "Simple CEA!F19"
+  ],
+  "claim": "F19 takes 'Untreated mortality'!H61, which is already the untreated MAM prevalence (prevalence times one minus coverage), and multiplies by one minus coverage again; the SAM row above starts from total prevalence (G61) and removes coverage once.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!E19",
+      "value": "Prevalence of untreated moderate acute malnutrition"
+    },
+    {
+      "cell": "Simple CEA!F19",
+      "formula": "='Untreated mortality'!H61*(1-'Untreated mortality'!D61)"
+    },
+    {
+      "cell": "Simple CEA!F19",
+      "value": 0.09235959574
+    },
+    {
+      "cell": "Simple CEA!F18",
+      "formula": "='Untreated mortality'!G61*(1-'Untreated mortality'!E61)"
+    },
+    {
+      "cell": "Untreated mortality!H60",
+      "value": "Untreated MAM prevalence, children 6-59 months, best guess, mid 2023 to early 2024"
+    },
+    {
+      "cell": "Untreated mortality!H61",
+      "formula": "=F61*(1-D61)"
+    },
+    {
+      "cell": "Untreated mortality!H61",
+      "value": 0.09309118608
+    },
+    {
+      "cell": "Untreated mortality!F60",
+      "value": "MAM prevalence, children 6-59 months, best guess, mid 2023 to early 2024"
+    },
+    {
+      "cell": "Untreated mortality!G60",
+      "value": "SAM prevalence, children 6-59 months, best guess, mid 2023 to early 2024"
+    },
+    {
+      "cell": "MR ceiling analysis!B6",
+      "formula": "='Untreated mortality'!H61"
+    }
+  ],
+  "expected": "F19 should show 0.0931, the untreated MAM prevalence the model uses: either 'Untreated mortality'!F61*(1-'Untreated mortality'!D61), matching the form of F18, or 'Untreated mortality'!H61 alone.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!F19",
+      "formula": "='Untreated mortality'!F61*(1-'Untreated mortality'!D61)"
+    }
+  ],
+  "explanation": "Rows 18 and 19 of Simple CEA restate the two prevalences of untreated malnutrition that go into the ceiling analysis. On 'Untreated mortality' row 61, F and G are the MAM and SAM prevalences, D and E the coverage without Taimaka, and H and I the untreated prevalences, H61 = F61*(1-D61) and I61 = G61*(1-E61). F18 (SAM) is G61*(1-E61), total prevalence less coverage, and equals I61 (0.03487). F19 (MAM) should be the same thing one column over, F61*(1-D61), but it starts from H61, which already has coverage taken out, and takes it out a second time: 0.09236 where the model's untreated MAM prevalence is 0.09309 ('MR ceiling analysis'!B6 reads H61 itself). The column letters are one step off: G is to SAM what F is to MAM, and H is the next column along. The gap is small because MAM coverage is under 1% (0.79%), and it would grow with coverage.",
+  "impact": {
+    "size": "latent",
+    "basis": "The row is in the block headed 'Sensitivity checks on plausibility discount - illustrative only' and trace.py shows nothing reads F19, so no result changes; the displayed value is 0.8% low (0.09235959574 against 0.09309118608)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
