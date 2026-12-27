@@ -1,0 +1,53 @@
+{
+  "id": "cea-b43-working-years-not-60-less-age",
+  "snapshot": "3bfad791b059",
+  "unit": "cea-r0001-r0045",
+  "category": "hardcoded-value",
+  "cells": [
+    "CEA!B43"
+  ],
+  "claim": "The years from the intervention to retirement are typed as 45, which the note beside it describes as retirement at 60 less the students' current age. The students are 10 to 12 years old, so that difference is 48 to 50; 45 would fit 15-year-olds.",
+  "evidence": [
+    {
+      "cell": "CEA!A43",
+      "value": "Number of years that impact spread over"
+    },
+    {
+      "cell": "CEA!B43",
+      "value": 45
+    },
+    {
+      "cell": "CEA!F43",
+      "value": "Assumed retirement age of 60 less current age of students."
+    },
+    {
+      "cell": "CEA!A58",
+      "value": "10-12 year old population"
+    },
+    {
+      "cell": "CEA!B44",
+      "formula": "=14.3-5.5"
+    },
+    {
+      "cell": "CEA!B45",
+      "formula": "=B43-B44"
+    }
+  ],
+  "expected": "With students aged 10 to 12 (11 on average), B43 should be 60 - 11 = 49, which makes the years of impact in B45 40.2 and not 36.2.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B43",
+      "value": 49
+    }
+  ],
+  "explanation": "The sheet targets children of 10 to 12: row 58 sizes the '10-12 year old population', and B44 takes 5.5 years of schooling already completed off the 14.3 expected, which also fits a child of about 11. The note on row 43 gives the rule for B43, retirement at 60 less current age, and for these children that is 48 to 50 years. The cell holds 45. Nothing on the sheet explains the difference, and the two timing inputs next to each other therefore assume different ages: B44 an 11-year-old, B43 a 15-year-old. I cannot see where 45 came from; it may be left from an earlier version aimed at older students. The effect is to drop about four working years from the end of the income stream.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with CEA!B43 set to 49: B48 0.2961022136 -> 0.3098105555 (+4.63%); students needed after scaling B53 64924.13924 -> 59305.81229 (-8.65%) and C53 9178.865747 -> 8715.67814 (-5.05%); B52:C52 and B54:C54 move by the same percentages."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
