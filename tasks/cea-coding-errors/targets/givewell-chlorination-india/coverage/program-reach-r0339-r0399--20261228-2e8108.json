@@ -1,0 +1,56 @@
+{
+  "unit": "program-reach-r0339-r0399",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "All 806 formula cells; the unit has no typed numbers (every non-formula cell is a label, a unit or type tag, or the text '-'). Rows 340:365 (26 state rows): confirmed by script on the cells file that every cell in I:V is =<same column><row-130>, that E:F copy the label and unit of the same row, that H is =sum(I:AJ) of its own row, and that the state named in each copied label (rows 210:235) is the state of the matching rows 139:164, 279:304, 312:337 and 366:391 and of the matching column K:AJ in row 1. Rows 366:391 (26 state rows): confirmed by script that K:T is =K(r-87)-K(r-54)-K(r-26) and U:V is =U(r-87)-U(r-54) in every row with no exception, recomputed all 312 values from the stored inputs (largest difference 0.008 people, rounding), and checked that none is negative. Traced row 366 reference by reference (with Evidence Action row 279, without row 312, indirect impact row 340) and read the formulas of rows 275:337 and 139:164 to check that all three terms use the same year columns (row 271, 135 and 38 headers all give K=3 ... V=14) and the same target-population rows (K reads row 29, L row 30, M onward row 31, in both blocks). Row 392: sum covers 366:391 exactly. Row 395: traced to Inputs!L70 and L74 and compared with the parallel rows 265 (same construction), 125:126 and 76:77. Row 396: checked the exponent reads the year header (K38=3 ... V38=14) and recomputed K and V. Row 397, H398, H399: checked ranges K:V on all operands, recomputed H398 and H399 from stored values (match to 10 digits), and confirmed H398*H399*sum(K392:V392) equals sum(K397:V397) by construction. Readers: Main CEA!K89 (TRANSPOSE of H340:H365), H90 (=H399), H91 (=H398) and Program reach!K5:AJ5 (each column sums its own state's row 366:391); compared the stored Main CEA K:AJ values in rows 65, 66, 87, 88 and 89 with Program reach H210:H261, H279:H304, H312:H337 and H340:H365 (largest relative difference 4e-10), so the TRANSPOSE results are not stale. Ran unit.py --leads at the end: no handoffs and no findings on these rows.",
+  "not_checked": "Did not audit the rows this unit copies from (210:235, 279:337) beyond reading their formulas for alignment of state, year and target-population row; their inputs (Inputs rows 58:63, 85:118, 126:142) were not checked. Did not check Main CEA rows 92:109 downstream of rows 87:91.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Program reach!U366:V391",
+      "suspicion": "Years 13 and 14 use =U279-U312 and do not subtract the indirect-impact rows 340:365, unlike K:T.",
+      "why_dismissed": "The note on C339 says the indirect impact was cut off at year 12 while this stream runs to year 14, and that the authors chose not to remove the disparity. U340:V365 hold the text '-' (copied from U210:V235), so the shorter formula is needed to avoid an error."
+    },
+    {
+      "cells": "Program reach!K395:V395",
+      "suspicion": "One probability row built on the Odisha column (Inputs!$L$70, $L$74) is applied to all 26 states, although the overall result uses only Rajasthan, Bihar and Uttar Pradesh, and Rajasthan's own inputs differ (Inputs!K72 is 0.7 against 0.75, so K74 is 0.65 against 0.7).",
+      "why_dismissed": "Row 265 in the indirect-impact block is built the same way, and Main CEA applies the single figure H90 to every state column of row 96, so one representative column looks like a deliberate simplification. Bihar and Uttar Pradesh hold the same values as Odisha. Rajasthan's column in Inputs rows 69:74 follows the focal-state pattern (K69 averages Andhra Pradesh and Madhya Pradesh, K71 uses the I:K formula), which reads as a leftover of the earlier three-state design described in the note on Inputs!E118, not as a value the authors meant this row to use. Left as a handoff for the Inputs rows. Effect not measured."
+    },
+    {
+      "cells": "Program reach!K395:O395",
+      "suspicion": "The row is labelled 'Cumulative probability' but K:O read Inputs row 70 ('Probability the program is successful, years 3-7') and not row 71 ('Cumulative probability ..., years 3-7').",
+      "why_dismissed": "Inputs!L71 is =L70, so the two are equal by construction, and rows 125:126 and 265 read row 70 in the same way; the risk of years 1-2 is applied separately in Main CEA!H94."
+    },
+    {
+      "cells": "Program reach!H398:H399",
+      "suspicion": "The weights are the totals of all 26 states (row 392), while Main CEA!H87:H89 and H96 use only Rajasthan, Bihar and Uttar Pradesh.",
+      "why_dismissed": "Rows 395 and 396 do not vary by state, so only the time profile of the weights matters. Recomputing from stored values with the three states' rows (366, 378, 390) as weights gives 0.77538 and 0.95641 against the stored 0.77583 and 0.95640, a difference of 0.06% and 0.0005%. The same H90 and H91 are also applied to every state column in Main CEA row 96, for which all-state weights are a reasonable single choice."
+    },
+    {
+      "cells": "Program reach!I340:V365",
+      "suspicion": "Only the SVS indirect-impact rows (210:235) are subtracted, not the MVS rows (236:261).",
+      "why_dismissed": "This stream is built on the SVS target population only (rows 279:337 read rows 29:31), so MVS reach is not part of what is being netted."
+    },
+    {
+      "cells": "Program reach!I396:J396",
+      "suspicion": "=I127 and =J127 sit in a row whose other cells compute the discount factor.",
+      "why_dismissed": "Both return the text '-' (the follow-up grant block starts in year 5) and nothing reads them; row 266 has the same pair. Untidy only."
+    },
+    {
+      "cells": "Program reach!K397:V397",
+      "suspicion": "Mechanical lead: nothing reads this row.",
+      "why_dismissed": "It is a display row; Main CEA reaches the same total through H398 and H399, whose product times the row 392 total equals the sum of row 397."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!K69:K74",
+      "note": "Nothing outside Inputs reads the Rajasthan column of the success-probability rows (trace.py: K73 and K74 are read by 0 cells), and of rows 70:74 only column L (Odisha) is read, by Program reach rows 265 and 395, for all states. Rajasthan's typed K72 (0.7) differs from the 0.75 of the other states and Rajasthan is one of the three states in the overall result of the fourth benefit stream, so if the lower value was meant to apply, it does not. K69 (=average(I69:J69)) and K71 look like leftovers of a three-state design. I could not tell which was intended."
+    }
+  ],
+  "feedback": "While reading rows 210:261 to check what rows 340:365 copy, I noticed the slip already filed as program-reach-i243-halves-every-scenario before looking at any filed finding; as instructed I wrote a review of it saying so instead of filing it again.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
