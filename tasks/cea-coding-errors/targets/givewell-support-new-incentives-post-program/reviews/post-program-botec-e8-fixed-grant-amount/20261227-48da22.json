@@ -1,0 +1,25 @@
+{
+  "finding": "post-program-botec-e8-fixed-grant-amount",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read rows 7 to 9 of Post-Program BOTEC with their notes and reran the three recalculations myself. Row 8 (children enrolled) is duration times a literal 1000000 divided by the cost per child in Main CEA!H16; its note says it uses 'the total hypothetical grant' and that 'we arbitrarily assume $1 million granted to the program annually'. That assumption has an input cell of its own, Exit Date!J6 (note: 'We assume a hypothetical $1 million grant each year'), and row 9 (children counterfactually vaccinated) is summed from Exit Date columns that are built on J6. So the two sides of the loss ratio take the same assumption from two places, one typed inside a formula and one referenced. The test: with J6 set to 1,200,000 and nothing else changed, P9 rises 20% (10597.14 to 12716.57) while P8 and the loss in P48 do not move, and the share of impact lost in N4:Q4 falls by a sixth in every column; with row 8 pointed at J6 the same change leaves N4:Q4 where they were (differences of order 1e-14). The result should not depend on the size of an arbitrary hypothetical grant, and with the link it does not, which shows what was intended. Linking alone changes none of E4:Q4. I looked for a reason to keep the two apart (a per-year versus total distinction, or a note fixing row 8 at one million regardless) and found none; both notes describe the same assumption. One qualification on significance, not on correctness: J6 is an arbitrary scale that the authors may never change, so this is latent in the plain sense, and hardcoded-value with impact latent is the right filing.",
+  "impact_check": "recalc.py --set 'Exit Date!J6=1200000': Post-Program BOTEC!P8 109814.1451 unchanged, P9 10597.14213 -> 12716.57055, P48 3148.831115 unchanged, N4:Q4 0.1472351019 -> 0.1226959183, 0.1052878077 -> 0.08773983977, 0.2971396511 -> 0.2476163759, 0.1077546999 -> 0.08979558325 (each -16.7%). The same with row 8 set to =E7*'Exit Date'!$J$6/'Main CEA'!$H$16: P8 -> 131776.9742 and N4:Q4 unchanged. The link alone: all 13 cells of E4:Q4 unchanged.",
+  "evidence": [
+    {
+      "cell": "Post-Program BOTEC!P8",
+      "formula": "=P7*1000000/'Main CEA'!$H$16"
+    },
+    {
+      "cell": "Exit Date!J6",
+      "value": 1000000
+    },
+    {
+      "cell": "Post-Program BOTEC!P52",
+      "formula": "=P48/P9"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
