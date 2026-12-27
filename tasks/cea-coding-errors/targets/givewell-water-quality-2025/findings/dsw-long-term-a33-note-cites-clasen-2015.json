@@ -1,0 +1,69 @@
+{
+  "id": "dsw-long-term-a33-note-cites-clasen-2015",
+  "snapshot": "fee8660dd59e",
+  "unit": "dsw-long-term-r0001-r0039",
+  "category": "label-mismatch",
+  "cells": [
+    "DSW_long term!A33",
+    "DSW!A33",
+    "DSW 2022 to 2023 estimates!A33"
+  ],
+  "claim": "The note on row 33 (relative risk for diarrhea episodes) says the value is the effect size from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias, but the row now holds 0.737, built on the 0.69 that 'Morbidity effect size'!B3 takes from an unpublished 2022 update of that meta-analysis; the 2015 figure was 0.77 (0.805 after the adjustment).",
+  "evidence": [
+    {
+      "cell": "DSW_long term!A33",
+      "value": "Relative risk reduction for diarrhea episodes"
+    },
+    {
+      "cell": "DSW_long term!B33",
+      "formula": "='Morbidity effect size'!B7"
+    },
+    {
+      "cell": "DSW_long term!B33",
+      "value": 0.737173913
+    },
+    {
+      "cell": "Morbidity effect size!B7",
+      "formula": "=1-((1-B3)*B6)"
+    },
+    {
+      "cell": "Morbidity effect size!A3",
+      "value": "Diarrhea relative risk with chlorination"
+    },
+    {
+      "cell": "Morbidity effect size!B3",
+      "value": 0.69
+    },
+    {
+      "cell": "DSW estimates as of 2022!B30",
+      "value": 0.805
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Morbidity effect size!B3",
+      "value": 0.77
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Morbidity effect size!B7",
+      "value": 0.805
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "DSW!B30",
+      "formula": "='Morbidity effect size'!B7"
+    }
+  ],
+  "expected": "The note on A33 in the three current DSW tabs should name the source the value now rests on, the 2022 update of the Clasen meta-analysis described in the note on 'Morbidity effect size'!A3, not the 2015 publication and its DOI.",
+  "proposed_fix": [],
+  "explanation": "Row 33 copies 'Morbidity effect size'!B7, which adjusts the typed relative risk in B3 for self-report bias. The note on A33 reads: 'This is the effect size of home chlorination products from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias.' followed by the DOI of the 2015 review. In the 2022 public model (sources/1dxRfhPnTB) that was accurate: its 'Morbidity effect size'!B3 is 0.77 with the note 'Clasen et al. 2015, abstract', its B7 is 0.805, and its DSW tab carries the same sentence on the same row. In this workbook B3 has been changed to 0.69 and its note now says 'Based on unpublished update to Clasen Meta-analysis, 2022 update', so B7 and row 33 are 0.737. The note on the source tab was rewritten for the new figure; the note on row 33 of DSW, DSW_long term and 'DSW 2022 to 2023 estimates' (identical text in all three) was not. A reader who follows the DOI finds 0.77, which is not the figure behind the row. The same sentence is still correct where it sits over the old value: 'DSW estimates as of 2022'!A30, whose row holds the typed 0.805. whence.py on 'Morbidity effect size'!B3 reports 21 loose matches for 0.69 and prints 12 of them, all unrelated rows (household figures for districts, other charities' models), which is what one expects for an unpublished figure; I am not questioning the value, only the note. Checked for an innocent reading: 'the Clasen meta-analysis' loosely covers its update, but the note names the 2015 paper and links it, and the workbook itself distinguishes the two in the Morbidity effect size tab. Separately, the label on the same cell calls the number a 'relative risk reduction' although it is a relative risk (rows 36 and 37 use 1-B33, and the source row is labelled 'Diarrhea RR adjusted for self-report bias'); that wording is unchanged from the 2022 model and I have not filed it on its own. No number is affected by either.",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a label cell that no formula reads. Row 33 is ='Morbidity effect size'!B7 in all three tabs and is correct as it stands; rewording the note cannot change Results summary!B3:E4 or B7:E7."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

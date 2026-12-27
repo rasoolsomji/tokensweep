@@ -1,0 +1,35 @@
+{
+  "finding": "dsw-long-term-b57-kenya-grant-period-cost",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing dsw-long-term-r0001-r0039, before looking at the findings filed on this tab (a repeat find by the model that wrote the finding, recorded as the task asks). Row 14 of my unit is =sum(100000*B57), and comparing rows 1 to 39 with the DSW tab showed B14 identical in the two tabs while C14 and D14 differ, which sent me to row 57. The recovered imports are Costs!d37 for Kenya and Costs!c68, Costs!b68 for Uganda and Malawi. I read rows 1 to 75 of the Costs tab in sources/1WrgeAdKHt: row 37 closes the block 'Cost per dispenser per year, during grant' and row 68 closes 'Cost per dispenser per year, long term'; D68 holds a Kenya figure, 1.501611408, built from its own long-term rows (D42, D43, D46, D58, D61, D67), and trace.py there shows D68 is read only by D38, the short-term to long-term ratio. Every other set of row-57 imports takes one row for all three countries (DSW: d37, c37, b37; 'DSW 2022 to 2023 estimates': D91, C91, B91), and the 2022 public model's long-term tab took d61, c61, b61 of the earlier cost workbook. So the pattern, the unused D68 and the predecessor all point to B57 having been left on row 37 when C57 and D57 were repointed. Why not high confidence: the grant funded no expansion in Kenya (notes on Costs!D13:D18), so there are no start-up costs to spread there, and an author could have chosen to keep the grant-period figure for Kenya on that ground. Nothing in this workbook or the cost workbook says so, and the cost workbook goes to the trouble of computing a different long-term figure for Kenya, which is why I still confirm. A visible symptom: with B57 equal in both tabs, Results summary!B3 and B4 for Kenya differ only by the benchmark this tab types as 33.5.",
+  "impact_check": "My own run: recalc.py --set 'DSW_long term!B57=1.501611408' gives DSW_long term!B14 156785.7219 -> 150161.1408, Results summary!B4 4.27485017 -> 4.404652395 (+3.04%), E4 5.85702974 -> 5.873329692 (+0.278%); C4, D4 and rows 3 and 7 unchanged. Moderate, as filed.",
+  "evidence": [
+    {
+      "cell": "DSW_long term!B14",
+      "formula": "=sum(100000*B57)"
+    },
+    {
+      "cell": "DSW_long term!B14",
+      "value": 156785.7219
+    },
+    {
+      "cell": "DSW!B14",
+      "value": 156785.7219
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!D68",
+      "formula": "=D67/D36"
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!D37",
+      "formula": "=D31/D36"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

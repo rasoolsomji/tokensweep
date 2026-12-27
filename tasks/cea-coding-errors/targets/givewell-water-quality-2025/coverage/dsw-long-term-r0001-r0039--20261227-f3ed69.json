@@ -1,0 +1,57 @@
+{
+  "unit": "dsw-long-term-r0001-r0039",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Every row of the unit, columns B to D. First I compared rows 1 to 39 with the same rows of DSW and 'DSW 2022 to 2023 estimates': compare.py for values and a read-only script over the cell files for formulas. The only differences are three labels (A3, A19, A20 carry ', 2019' here), row 16 (0.00335 typed here, the GiveDirectly figure imported in the other two) and the values that follow from row 57 (rows 14 to 16). Then trace.py --brief on rows 4 to 16 and, for rows 20 to 38, the formulas as unit.py prints them, each followed into the tab it reads, where I read the header and label of the cell: Baseline mortality (F17, F33, F38 are the annualised under-5 rates for Kenya, Uganda, Malawi; E57:G57 the over-5 rates under Kenya, Uganda, Malawi), Mortality effect size (B11), 'Internal validity adjustment' (rows 5, 6, 10, and the caps B19:B21, which are the DSW caps), 'External validity adjustment' (B, E, H of rows 16 and 31, the DSW Kenya, Uganda, Malawi blocks for mortality and morbidity), Over-5 mortality scaling factor (C17:E17 under Kenya, Uganda, Malawi), Morbidity effect size (B7), Moral weights (B4:B6, B9:B11, B13). Calculation rows 8, 10, 11, 13 to 16, 19, 25 to 27, 29, 36, 37 and 39 were read term by term for the right rows and units. Typed values: whence.py on B3:E3, the constants of E4 and B16, E12, E20, E28 and B32:E32. Row 3 matches the cited monitoring workbook (sources/1LmUUtZbCH, Program_calcs!B12:D12 = 0.12548, 0.13621, 0.13696); row 32 matches the 2022 public model (sources/1dxRfhPnTB, DSW!B29:D29). Read every note on these rows against what its row holds, and compared the rows with the 2022 public model's DSW tab. Followed row 14 into row 57 and the cost workbook (sources/1WrgeAdKHt, Costs rows 1 to 75). Ran recalc.py for the three matters reviewed or filed. One new finding (a stale note on A33). Three things I found had already been filed by another run of this model from neighbouring units (the A21 note, row 23 reading the ILC columns, Kenya's cost in B57); as the task asks I wrote a review of each saying I found it independently instead of filing again.",
+  "not_checked": "Column E (Nigeria): it reads empty cells in rows 7, 9, 22, 23, 24 and 35, its typed values (E3, E12, E20, E28, E32) and the constants in E4 cite nothing public, and no result uses it. The typed YLD rates in row 32 cite a GBD permalink that is not in the snapshot; I only confirmed they are unchanged from the 2022 model. The contents of the tabs behind the copied rows beyond the cells read (Baseline mortality's district data, the moral-weight tables, the adherence tab) belong to their own units.",
+  "findings": [
+    "dsw-long-term-a33-note-cites-clasen-2015"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "DSW_long term!B16:D16",
+      "suspicion": "Row 16 divides by a typed 0.00335 where DSW and 'DSW 2022 to 2023 estimates' divide by the imported value of cash transfers (0.003354557974), so the 'initial cost-effectiveness estimate' here is 0.136% higher than it would be on the imported benchmark (Kenya 1.656626993 against 1.654376066 in DSW with identical inputs).",
+      "why_dismissed": "0.00335 is the imported figure rounded, the README of the target records that some tabs type it, and nothing reads row 16. The same typed benchmark in rows 62 and 127 does reach Results summary!B4:D4 (my recalc.py run with 33.54557974 in both rows: B4 4.27485017 -> 4.269041758, -0.136%, the same for C4, D4 and E4); the coverage record of dsw-long-term-r0091-r0134 already describes that and treats it as rounding. Not filed; mentioned because the effect is just above 0.1% and makes Kenya's long-term and grant-term results differ for no other reason."
+    },
+    {
+      "cells": "DSW_long term!A33",
+      "suspicion": "The label says 'Relative risk reduction for diarrhea episodes' but the value (0.737) is a relative risk: rows 36 and 37 use 1-B33 and the source row is 'Diarrhea RR adjusted for self-report bias'. Read literally the label implies a 74% reduction; the model's reduction before other adjustments is 26%.",
+      "why_dismissed": "Not filed on its own: the formulas treat the number correctly, row 36 states the implied reduction, and the wording is unchanged from the 2022 model, so I judged it imprecise wording of a label and not something a reader of the tab would act on. It is mentioned in the explanation of the finding on the same cell's note so the authors see both."
+    },
+    {
+      "cells": "DSW_long term!B6:E6",
+      "suspicion": "Row 6 reads B5:D5 of 'Internal validity adjustment' (the ILC columns) for the three countries and E5 (DSW Kenya) for Nigeria.",
+      "why_dismissed": "Covered by the filed finding dsw-long-term-b23-reads-ilc-columns, which I reviewed. Row 5 of that tab is =$B3 in every column, so for row 6 the column cannot change a number."
+    },
+    {
+      "cells": "DSW_long term!B15:D16",
+      "suspicion": "'Deaths averted per $1m spent' and 'Initial cost-effectiveness estimate' count only under-5 deaths and their value, though the labels do not say so.",
+      "why_dismissed": "Both sit inside the block headed 'Under-5 deaths averted', are read by nothing, and the final rows (60 to 128) add the other benefit streams. A sub-total, not a mislabelled result."
+    },
+    {
+      "cells": "DSW_long term!A3",
+      "suspicion": "The label and the labels of rows 19 and 20 say '2019' here but not in the two sister tabs; row 3 holds survey shares, not 2019 GBD shares.",
+      "why_dismissed": "The note on A3 says the figures come from the programme's survey and quotes the GBD ones for comparison; whence.py matches them to Program_calcs!B12:D12 of the cited workbook, and the later monitoring workbook (sources/15LJvjsE_P) names that tab 'Program_calcs, 2019'. Row 20 is 2019 GBD data. The labels are right; the sister tabs merely dropped the year."
+    },
+    {
+      "cells": "DSW_long term!B4:D4",
+      "suspicion": "Kenya's annual under-5 mortality is a rate per 100,000 divided by 100,000 while Uganda's and Malawi's are deaths per 1,000 live births divided by 1,000 and by 5: two different measures under one label.",
+      "why_dismissed": "Each is converted to an annual rate in 'Baseline mortality' (F17, F33, F38) by a formula suited to its unit, and that tab links a document explaining the choice of data. The references from row 4 are to the right cells; the conversion itself belongs to the unit for that tab."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Internal validity adjustment!A10",
+      "note": "The note on the morbidity adjustment (row 10, read by row 34 of the DSW tabs) says it allows for 'limitations of the trials included in the Clasen et al. 2015 meta-analysis, which is the basis for our mortality reduction estimate'. The row is the morbidity adjustment, and the morbidity relative risk now comes from an unpublished 2022 update of that meta-analysis ('Morbidity effect size'!A3 note). The same sentence is in the 2022 public model (its note on D3). Possibly a stale note of the kind filed here as dsw-long-term-a33-note-cites-clasen-2015; I did not audit that tab."
+    },
+    {
+      "cells": "Internal validity adjustment!E25:G25, Internal validity adjustment!E32:G32",
+      "note": "These typed inputs for the DSW columns (enteric share of under-5 deaths, relative Mills-Reincke effect) reach no result, because the DSW tabs read the ILC columns of row 6 (finding dsw-long-term-b23-reads-ilc-columns). My recalc.py run: setting E25 to 0.2 changes only E6; with row 23 of the DSW tabs repointed to E6:G6 it moves Results summary!B3 by +0.776%. Worth keeping in mind when auditing rows 24 to 33 of that tab."
+    }
+  ],
+  "feedback": "I was asked to do no reviews this cycle, but step 8 of 'How to audit a unit' says to review, not re-file, a finding one has found independently, so this pull request carries three such reviews (all repeat finds of findings written by this same model, so none counts as a confirmation); the title's review count says 3. compare.py compares values only; for sister tabs that share a layout a formula comparison is what shows the real differences (here the typed benchmark in row 16), and I used a short read-only script over snapshot/cells for it. trace.py --brief reported 'every cell reads its own column' for rows 6 and 23, which is true by letter but the columns of the tab read are headed for another programme (ILC Kenya against Kenya); a check of the target tab's header text against the reading tab's would have flagged it. whence.py prints at most 12 matches and says 'and N more' with no way to see the rest.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
