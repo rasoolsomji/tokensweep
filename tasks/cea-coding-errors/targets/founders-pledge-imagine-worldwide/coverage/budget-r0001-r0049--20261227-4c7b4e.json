@@ -1,0 +1,38 @@
+{
+  "unit": "budget-r0001-r0049",
+  "snapshot": "58126e00db86",
+  "completed": true,
+  "checked": "All 131 formulas. Rows 2 to 21 copy each input and its label from 'Budget inputs'; checked that every value is read from the same row as its label. Row 25 spreads the launch shares over 2023 to 2028 (they sum to 100%), rows 26 and 27 turn them into schools and students. Tablets (row 31): 84 x 160 per new school, 7,754,880 dollars in 2023, and in 2028 the first year's tablets are bought again (+B31), as the note says. Solar (row 32): 2,400 per new school. Solar maintenance (row 33): 5% of everything installed before the year, 69,240 in 2024 and 173,100 in 2025. Storage (row 34): 500 per new school. Implementation (row 35): 2,500 x 3 years paid up front per new school; in the takeover column 2,500 for every school every year (a fifth of the schools x 5). Contingency (row 37): 10% of rows 31 to 35, 1,375,568 in 2023. Staff (row 38) carried across by formula; research (row 36) not (finding). Totals (row 39) cover rows 30 to 38 for each year and rows 31 to 37 for the takeover column. Cumulative students (row 41) and cost per student (row 42). B45 and B46 sum the six years: 174,670,784 dollars and 11,717,043 student-years.",
+  "not_checked": "The unit costs and launch shares against Imagine Worldwide's projections, which are not public.",
+  "findings": [
+    "budget-c36-yearly-research-cost-charged-in-first-year-only"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Budget!B41",
+      "suspicion": "The first year's students are B2*0.1 with the 10% typed in, while later years read the launch shares in row 25.",
+      "why_dismissed": "Equal to B27 today. It would go wrong only if the first-year share were changed; noted here, not filed, because the same typed 10% is in the older budget and the optimistic one and the effect is nil."
+    },
+    {
+      "cells": "Budget!H32",
+      "suspicion": "After takeover a fifth of the schools get new solar equipment every year, although 'Budget inputs' row 19 speaks of a ten-year life.",
+      "why_dismissed": "The note on row 33 says maintenance is rolled into this figure for the takeover phase; a conservative simplification the workbook states."
+    },
+    {
+      "cells": "Budget!G35",
+      "suspicion": "Schools launched in 2028 are charged three years of implementation, two of which fall after the donor-funded phase.",
+      "why_dismissed": "The note on row 35 says the three years are paid up front; it makes the donor phase dearer, not cheaper."
+    },
+    {
+      "cells": "Budget!B41:G41",
+      "suspicion": "Schools count as serving all their students for the whole year in which they launch.",
+      "why_dismissed": "A simplification that applies equally to cost and student-years."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
