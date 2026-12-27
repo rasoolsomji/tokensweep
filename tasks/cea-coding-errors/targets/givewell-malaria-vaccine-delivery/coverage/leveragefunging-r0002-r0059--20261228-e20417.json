@@ -1,0 +1,58 @@
+{
+  "unit": "leveragefunging-r0002-r0059",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read the README, the Key tab and the whole unit (rows 2 to 59; the tab ends at row 59). Ran trace.py --brief over E4:M59 and read every formula reference: rows 4, 8, 11, 12 (pulls from CEA, Inputs and Children vaccinated: right row, own column), rows 18 to 20 (shares of rows 12 to 15, $-anchored ranges cover all four cost rows; label and unit pulls from 'Costs to all actors'), rows 23 and 26 to 28 (spending totals; row 26 reproduces the 1,000,000 grant in every column), rows 33 to 36 (scenario probabilities from Inputs rows 177 to 179 and the remainder; they add to 1 by construction), rows 41 to 46 (value per dollar: compared term by term with CEA!I39, which applies the same income, grantee-level and intervention-level factors), rows 49 to 51 (counterfactual values: each label matches the Inputs row it reads, although rows 50 and 51 are in the opposite order to Inputs rows 183 and 184), rows 56 to 59 (scenario value rows, total and the adjustment that CEA!I36 reads). Ran full trace.py on H33, H35, H36, F18 and Inputs!H177 for readers. Read the whole 'Costs to all actors' tab, 'Children vaccinated' rows 28 to 50, Inputs rows 18 to 31 and 140 to 184 and CEA rows 2 to 41 as context. Compared the layout with the LeverageFunging tabs of the Gavi malaria vaccine and PATH threshold models (read in full) and with the scenario blocks of the SMC, ITN and New Incentives models (searched for scenario rows only, not read in full). The unit has no typed numbers of its own; ran whence.py on Inputs!H182 (0.0051 matches the cited counterfactual-value workbook, F49 = 0.00505715056, after rounding). recalc.py runs: Inputs!H177=0.2 with and without the proposed row 58; Inputs!H178=0.2; LeverageFunging row 13 = 2 with and without Inputs!H177=0.5; row 15 = 2; Inputs!H178=0.2 with Inputs!H184=0.01. Ran unit.py --leads at the end and tested the one handoff (F18), which I filed.",
+  "not_checked": "Did not audit the cells behind the pulls (Children vaccinated rows 44 and 50, CEA rows 21 and 27, Inputs rows 161, 172 and 177 to 184) beyond reading them; they belong to other units. Did not check the Confidence intervals tab; a search of the cell files shows only CEA reads LeverageFunging.",
+  "findings": [
+    "leveragefunging-i58-omits-scenario-one",
+    "leveragefunging-f18-unit-reads-dollar"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!I13:M15",
+      "suspicion": "The three 'not covered by grant' cost rows are blank and tagged 'feed', while 'Costs to all actors' computes a cost per child for domestic governments (row 46) and Gavi (row 48) that nothing reads. The rows might have been meant to pull those figures.",
+      "why_dismissed": "The note on 'Children vaccinated'!E44 says the hypothetical grant is assumed to cover the vaccines and the recurring non-vaccine costs, so there is nothing left for governments or Gavi to pay for the same children; the README also describes the blank rows as the published state. A deliberate simplification, not a slip I can show."
+    },
+    {
+      "cells": "LeverageFunging!I15:M15, LeverageFunging!I57:M57",
+      "suspicion": "Row 15 (other actors' costs) enters the totals in rows 18 to 20 and 23 but there is no share row, no spending row and no term in the leverage row 57 for other actors. The Gavi model has all three (its rows 24, 33 and the I33*$H57 term in row 65). With row 15 set to 2, recalc.py gives I23 1,000,000 -> 1,140,464 and I18 1 -> 0.877, while I57:I59 and CEA!I39 do not move.",
+      "why_dismissed": "Latent and uncertain: the PATH threshold model this tab follows has no other-actors term either, the row is blank, and it is not clear which counterfactual value the authors would apply. Recorded here for a person to look at if rows 13 to 15 are ever filled in."
+    },
+    {
+      "cells": "LeverageFunging!I56:M56",
+      "suspicion": "Scenario 2 is 'Other actor(s) would replace the grantee's costs' but row 56 is labelled for the Global Fund and/or PMI and uses the Global Fund value (H51) where, for vaccines, Gavi (H50) would seem the likelier replacement funder.",
+      "why_dismissed": "A modelling choice carried over from the template, and H51 equals H50 by formula (Inputs!H183 is =H184; note on Inputs!E183 explains the assumption). With Inputs!H184 changed to 0.01 both cells move together, so the choice of row cannot change a result."
+    },
+    {
+      "cells": "LeverageFunging!H35",
+      "suspicion": "Scenario 3's probability, like Scenario 1's, is read only by H36 and has no change-in-value row.",
+      "why_dismissed": "Its note (Inputs!E179) says other actors' costs are 'neither leveraged nor funged', which a zero change roughly matches in this layout; the SMC and ITN models value it through an upstream/downstream split this tab does not have. Mentioned in the Scenario 1 finding but not claimed."
+    },
+    {
+      "cells": "LeverageFunging!G11:G15",
+      "suspicion": "Rows 11 and 12 are tagged 'feed' (an earlier section of the same sheet) but read the 'Children vaccinated' tab, which the Key would tag 'supp'.",
+      "why_dismissed": "An imprecise type tag, which the task says not to report."
+    },
+    {
+      "cells": "LeverageFunging!H8",
+      "suspicion": "The grant size pulled into H8 is read by nothing; row 26 rebuilds the grant as children times cost per child.",
+      "why_dismissed": "The two agree exactly in every column (1,000,000) because 'Children vaccinated'!I50 is the grant divided by the cost per child. A display row."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Children vaccinated!I43:M44",
+      "note": "The note on E44 says the hypothetical grant covers the vaccines and the recurring non-vaccine costs 'but no non-recurring costs', yet I44 =SUM(I41:I43) includes row 43, 'Total other costs of administration' (=$H$38*I26, where H38 is Inputs!H30 'Other costs of introduction, per dose', 1.38). If introduction costs are the non-recurring ones, either the note or the sum is out of step. Not tested; LeverageFunging row 12 and CEA row 11 read I44."
+    },
+    {
+      "cells": "Inputs!H177:H179",
+      "note": "For whoever audits these inputs: H177 and H179 are read only by LeverageFunging!H36 (see finding leveragefunging-i58-omits-scenario-one), so with the published blank cost rows neither can move any result."
+    }
+  ],
+  "feedback": "trace.py --brief on a block that includes blank rows prints one '(empty)' line per blank cell and stops at 400 cells, so a whole-unit range has to be split; skipping empty cells in brief mode would help. Choice the instructions left open: the task says not to report a unit tag that is 'merely imprecise'; I filed F18 because the tag is flatly wrong ('$' on a percentage) and comes from a reference that lands on the wrong row, and a comparable unit-tag finding is already filed in this target.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

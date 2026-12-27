@@ -1,0 +1,30 @@
+{
+  "id": "leveragefunging-f18-unit-reads-dollar",
+  "snapshot": "16baacf0cc30",
+  "unit": "leveragefunging-r0002-r0059",
+  "category": "label-mismatch",
+  "cells": ["LeverageFunging!F18"],
+  "claim": "The unit cell of 'Percentage of total costs covered by grant' (LeverageFunging!F18) reads 'Costs to all actors'!F51, the unit of 'Total costs per child, all actors', so the row is tagged '$' although I18:M18 are shares; it should say '%'.",
+  "evidence": [
+    {"cell": "LeverageFunging!F18", "formula": "='Costs to all actors'!F51"},
+    {"cell": "LeverageFunging!F18", "value": "$"},
+    {"cell": "LeverageFunging!I18", "formula": "=I12/SUM(I$12:I$15)"},
+    {"cell": "LeverageFunging!I18", "value": 1},
+    {"cell": "LeverageFunging!F19", "formula": "='Costs to all actors'!F52"},
+    {"cell": "LeverageFunging!F20", "formula": "='Costs to all actors'!F53"}
+  ],
+  "expected": "F18 holds '%', like F19 and F20.",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!F18", "value": "%"}
+  ],
+  "explanation": "Rows 18 to 20 are the three cost shares. Rows 19 and 20 pull their label, unit and column-H dash from 'Costs to all actors' rows 52 and 53 ('Percentage of total costs borne by domestic governments' and '... by Gavi', both '%'). Row 18 has a typed label, 'Percentage of total costs covered by grant', but its unit cell continues the same pattern one row up and lands on row 51 of 'Costs to all actors', which is 'Total costs per child, all actors', a dollar amount. That tab has no 'covered by grant' share row to read. The values in I18:M18 are =I12/SUM(I$12:I$15), formatted 0%, and equal 1. The Gavi malaria vaccine model (targets/givewell-gavi-malaria-vaccines, LeverageFunging row 21) has the same row with a typed '%'. Another agent left this as a handoff for these rows; I checked the formulas and values myself. Only the unit tag is wrong: H18 reads H51, which is a dash as intended, and no formula reads F18.",
+  "impact": {
+    "size": "none",
+    "basis": "F18 is a text cell that no formula reads (trace.py shows no readers), so no number can change. No recalc.py run is needed for a label."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

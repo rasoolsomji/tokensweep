@@ -1,0 +1,31 @@
+{
+  "id": "leveragefunging-i58-omits-scenario-one",
+  "snapshot": "16baacf0cc30",
+  "unit": "leveragefunging-r0002-r0059",
+  "category": "other",
+  "cells": ["LeverageFunging!I58:M58", "LeverageFunging!H33"],
+  "claim": "The probability of Scenario 1 (domestic governments would replace the grantee's costs, LeverageFunging!H33 from Inputs!H177) is subtracted from the 'unfunded' scenario in H36 but has no change-in-value row: I58:M58 sum only the Scenario 2 row (56) and the Scenario 4 row (57), so any probability entered for government funging is valued as no loss at all.",
+  "evidence": [
+    {"cell": "LeverageFunging!H33", "formula": "=Inputs!H177"},
+    {"cell": "Inputs!H177", "value": 0},
+    {"cell": "LeverageFunging!H36", "formula": "=1-SUM(H33:H35)"},
+    {"cell": "LeverageFunging!I56", "formula": "=-I26*(I46-$H51)*$H34"},
+    {"cell": "LeverageFunging!I57", "formula": "=-$H36*(I27*$H49+I28*$H50)"},
+    {"cell": "LeverageFunging!I58", "formula": "=SUM(I56:I57)"},
+    {"cell": "LeverageFunging!H49", "formula": "=Inputs!H182"}
+  ],
+  "expected": "A change-in-value row for Scenario 1, built like row 56 but with the domestic-government counterfactual value and the Scenario 1 probability, -I26*(I46-$H49)*$H33, included in the total in row 58.",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!I58:M58", "formula": "=SUM(I56:I57)-I26*(I46-$H49)*$H33"}
+  ],
+  "explanation": "Rows 33 to 36 list four counterfactual scenarios. H33 (Scenario 1), H34 (Scenario 2) and H35 (Scenario 3) are pulled from Inputs rows 177 to 179 and H36 (Scenario 4, unfunded) is the remainder, =1-SUM(H33:H35). The 'Change in value under different scenarios' block then has only two rows: row 56 for Scenario 2 (other actors fund it: grant spending times the gap between the program's value per dollar and the Global Fund value in H51, times $H34) and row 57 for Scenario 4 (times $H36). trace.py shows H33 is read by one cell only, H36. So a probability typed into Inputs!H177 takes weight away from the leverage row and is otherwise treated as if the grant kept its full value. The note on Inputs!E177 says the opposite is meant: 'The philanthropic donation therefore \"funges\" with the government and value of donating is equivalent to the marginal value of government funds.' The government's marginal value is already on the tab (H49, 0.0051, used in row 57) but no formula applies it to grant spending. Tried to refute: (1) no note on the tab or line in the Key says Scenario 1 is left out on purpose; note A53 describes Scenario 1 as the leading example of what the section values. (2) Sister models by the same publisher: the Gavi malaria vaccine model (targets/givewell-gavi-malaria-vaccines, LeverageFunging row 62, 'Domestic governments would fund the program (funging)') has exactly this term, with the government value and the Scenario 1 probability, summed into its total; the SMC, ITN and New Incentives models each value every scenario they give a probability to. The PATH threshold model, whose layout this tab follows, also lacks the row, but there the Scenario 1 input is not wired into the tab at all (its unfunded probability is 1-SUM(H19), Scenario 2 only), so nothing is half-counted. Here the input is wired into H36 and then dropped. (3) It is not a reading of the label: with costs in row 13 filled in, raising the government-funging probability makes the program look better, not worse (see impact). Scenario 3 (H35) is in the same position, but its note says other actors' costs are 'neither leveraged nor funged', which a zero change roughly matches in this simplified layout, so I make no claim about it. Nothing changes today because Inputs!H177 is 0 (the README says the scenario probabilities are 0 for this hypothetical grant).",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py, all runs mine. (A) --set 'Inputs!H177=0.2': LeverageFunging!H36 1 -> 0.8, but I58:M58 and I59:M59 stay 0 and CEA!I39:M39 are unchanged (12.19481623, 20.78426555, 9.504065593, 16.89951724, 11.42019091). (B) the same with the proposed row 58: LeverageFunging!I59:M59 0 -> -0.1748822532, -0.185262587, -0.1677710235, -0.1818748487, -0.1731785301 and CEA!I39:M39 -> 10.06215929, 16.93371875, 7.909558781, 13.8259201, 9.442459036 (-17.5%, -18.5%, -16.8%, -18.2%, -17.3%). (C) the proposed row 58 alone, inputs as published: CEA!I39:M39 unchanged. For comparison, the same 0.2 entered for Scenario 2 (Inputs!H178=0.2), which does have a row, gives CEA!I39 12.19481623 -> 10.75585299. Direction check: with --set 'LeverageFunging!I13:M13=2' CEA!I39 is 11.97969062; adding --set 'Inputs!H177=0.5' raises it to 12.08725343, so a higher chance that governments would have paid anyway increases the estimate."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
