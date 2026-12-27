@@ -1,0 +1,65 @@
+{
+  "id": "consultation-type-botec-h16-malaria-share-under-5-only",
+  "snapshot": "f33d0d057335",
+  "unit": "consultation-type-botec-r0001-r0045",
+  "category": "range-error",
+  "cells": [
+    "Consultation type BOTEC!H16"
+  ],
+  "claim": "'Malaria as % total benefit' divides only the under-5 malaria row (H3) by all deaths averted, leaving out over-5 malaria (H11); the Simple CEA tab computes the same share with both rows and shows 10.6% where this cell shows 6.6%.",
+  "evidence": [
+    {
+      "cell": "Consultation type BOTEC!G16",
+      "value": "Malaria as % total benefit"
+    },
+    {
+      "cell": "Consultation type BOTEC!H16",
+      "formula": "=H3/sum(H3:H15)"
+    },
+    {
+      "cell": "Consultation type BOTEC!H16",
+      "value": 0.06632209711
+    },
+    {
+      "cell": "Consultation type BOTEC!A3",
+      "value": "Under-5 Malaria"
+    },
+    {
+      "cell": "Consultation type BOTEC!A11",
+      "value": "Over-5 Malaria"
+    },
+    {
+      "cell": "Consultation type BOTEC!H11",
+      "value": 14.8951467
+    },
+    {
+      "cell": "Simple CEA for CA!C42",
+      "value": "% mortality effect through malaria"
+    },
+    {
+      "cell": "Simple CEA for CA!D42",
+      "formula": "=('Consultation type BOTEC'!H3+'Consultation type BOTEC'!H11)/SUM('Consultation type BOTEC'!H3:H15)"
+    },
+    {
+      "cell": "Simple CEA for CA!D42",
+      "value": 0.1059730607
+    }
+  ],
+  "expected": "H16 should include both malaria rows, =(H3+H11)/sum(H3:H15) = 10.6%, or be labelled as under-5 malaria only.",
+  "proposed_fix": [
+    {
+      "cell": "Consultation type BOTEC!H16",
+      "formula": "=(H3+H11)/sum(H3:H15)"
+    }
+  ],
+  "explanation": "The table has two malaria rows, 'Under-5 Malaria' in row 3 (24.9 deaths averted) and 'Over-5 Malaria' in row 11 (14.9). The summary cell labelled 'Malaria as % total benefit' takes row 3 alone over the total of 375.7, giving 6.6%. The companion cell below it for malnutrition is complete, since malnutrition has a single row. 'Simple CEA for CA'!D42, labelled '% mortality effect through malaria', takes H3 plus H11 over the same total and gives 10.6%. The two tabs therefore report different malaria shares from the same column.",
+  "impact": {
+    "size": "latent",
+    "basis": "trace.py shows H16 is read by nothing, so no result changes; the displayed share is 6.63% where both malaria rows together are 10.60%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
