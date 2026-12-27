@@ -1,0 +1,89 @@
+{
+  "id": "inputs-h295-charity-adjustments-unwired",
+  "snapshot": "66df6ab248a4",
+  "unit": "inputs-r0291-r0314",
+  "category": "other",
+  "cells": [
+    "Inputs!H295:H297",
+    "Inputs!H299:H300",
+    "Inputs!H302:H304"
+  ],
+  "claim": "The eight supplemental charity-level adjustment inputs (risk of wastage, quality of monitoring, confidence in funds; Inputs!H295:H297, H299:H300, H302:H304) are read by no formula in the workbook, so changing any of them changes nothing; the adjustment factor in Main CEA!H24, H51, H75 and H101 is built only from H305, H308:H309 and H311:H314.",
+  "evidence": [
+    {
+      "cell": "Inputs!H295",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!H297",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!H299",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!H304",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!H305",
+      "value": -0.075
+    },
+    {
+      "cell": "Main CEA!H24",
+      "formula": "=(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H311)"
+    },
+    {
+      "cell": "Main CEA!H51",
+      "formula": "=(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H312)"
+    },
+    {
+      "cell": "Main CEA!H75",
+      "formula": "=(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H313)"
+    },
+    {
+      "cell": "Main CEA!H101",
+      "formula": "=(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H314)"
+    },
+    {
+      "source": "1ZWoQhJwsS",
+      "cell": "Main calcs!H78",
+      "formula": "=sum(H67,H71,H76)"
+    },
+    {
+      "source": "1ZWoQhJwsS",
+      "cell": "Main calcs!H91",
+      "formula": "=H53*(1+H78)*(1+H86)"
+    }
+  ],
+  "expected": "The four adjustment factors in Main CEA should include the total of the charity-level adjustments, as GiveWell's template does (one plus the sum of the wastage, monitoring and confidence items), so that a value entered in Inputs rows 295 to 304 reaches the results. Alternatively the unused rows should be removed or marked as not used.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!H24",
+      "formula": "=(1+sum(Inputs!H295:H304))*(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H311)"
+    },
+    {
+      "cell": "Main CEA!H51",
+      "formula": "=(1+sum(Inputs!H295:H304))*(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H312)"
+    },
+    {
+      "cell": "Main CEA!H75",
+      "formula": "=(1+sum(Inputs!H295:H304))*(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H313)"
+    },
+    {
+      "cell": "Main CEA!H101",
+      "formula": "=(1+sum(Inputs!H295:H304))*(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H314)"
+    }
+  ],
+  "explanation": "Inputs rows 293 to 305 are the block 'Supplemental charity-level adjustments' from GiveWell's standard template: three groups (Risk of wastage, Quality of monitoring and evaluation, Confidence in funds being used for intended purpose) with eight entered items, each tagged 'input' with the source 'GW guesstimate', followed by the funging probability in H305. In this workbook the only cell of the block that any formula reads is H305. trace.py and the mechanical leads show that H295, H296, H297, H299, H300, H302, H303 and H304 are read by nothing on any tab, and there is no 'Total supplemental charity-level adjustment' row anywhere. All eight are 0 today, which is why no number is wrong: the formulas behave as if the total were 0. In the sister workbook this model cites for the value of cash (sources/1ZWoQhJwsS, cited at Inputs!AM289, built on the same Main calculations and Inputs layout with the same row labels) the same eight inputs are wired in: Main calcs rows 64 to 76 pull them from Inputs, H78 totals them and H91 multiplies the benefits by (1+H78). The chlorination model kept the inputs but not the wiring. Innocent explanations considered: (1) the label of Main CEA rows 24, 51, 75 and 101 lists only 'risk of funging, expected decline in disease burden, medical treatment costs averted, positive spillover effects', so the authors may have dropped the zero items from the formula knowingly; but the eight cells are still presented as live inputs with a source, and nothing tells a reader they are disconnected; (2) they are not placeholders for a public copy, since the same rows hold real judgements in the sister model and zeros are a normal GiveWell entry for these items; (3) no note on rows 293 to 304 or in the Key says they are unused. I file it as an input wired to nothing that happens to equal what the formulas assume. The proposed formulas are one way to wire them, following the sister model's (1 + total) form; SUM(Inputs!H295:H304) takes in the three heading rows, whose H cells are empty.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with Inputs!H295 set to -0.05 (a 5% deduction for double treatment): Main CEA!H24 0.8671875 -> 0.8671875 and Main CEA!H2:H6 unchanged (2.552449208, 5.237521931, 6.880379686, 6.968903481, 21.63925431). The same change with the proposed formulas in H24, H51, H75 and H101: Main CEA!H24 0.8671875 -> 0.823828125, H2 2.552449208 -> 2.223158818 (-12.9%), H3 5.237521931 -> 4.48685425 (-14.3%), H4 6.880379686 -> 6.506968075 (-5.43%), H5 6.968903481 -> 6.145638305 (-11.8%), H6 21.63925431 -> 19.36261945 (-10.5%). The proposed formulas alone, with the inputs at 0: H2 and H6 unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
