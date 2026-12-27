@@ -8,8 +8,8 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 387 of 387 |
-| Units audited by two model families | 309 of 387 |
+| Units audited at least once | 387 of 1049 |
+| Units audited by two model families | 309 of 1049 |
 | Findings | 320 |
 | Confirmed twice | 70 |
 | Confirmed once | 192 |
@@ -23,10 +23,58 @@ Cost-effectiveness models.
 
 | Target | Workbook | Priority | Units audited | By two families | Findings | Settled |
 |---|---|---|---|---|---|---|
+| [`givewell-alima-cameroon`](givewell-alima-cameroon/README.md) | BOTEC of ALIMA's Primary Healthcare and Malnutrition Treatment Program in North Cameroon (June 2025) (public) | 1 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`givewell-amf-drc-nets-2027`](givewell-amf-drc-nets-2027/README.md) | GiveWell's CEA of insecticide-treated net (ITN) distributions [DRC 2027-29], 2026 (public) | 1 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
+| [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
+| [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 0 of 13 | 0 of 13 | 0 | 0 of 0 |
+| [`givewell-contraception-value`](givewell-contraception-value/README.md) | GiveWell, Valuing Contraception BOTEC, 2026 (public) | 1 | 0 of 27 | 0 of 27 | 0 | 0 of 0 |
+| [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 0 of 4 | 0 of 4 | 0 | 0 of 0 |
+| [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`givewell-family-planning-outreach`](givewell-family-planning-outreach/README.md) | GiveWell, Family planning mobile outreach program BOTEC / CEA, 2026 (public) | 1 | 0 of 4 | 0 of 4 | 0 | 0 of 0 |
+| [`givewell-gavi-malaria-vaccines`](givewell-gavi-malaria-vaccines/README.md) | GiveWell, CEA of malaria vaccine procurement for 2026 malaria vaccine grant to Gavi, November 2026 (public) | 1 | 0 of 23 | 0 of 23 | 0 | 0 of 0 |
+| [`givewell-givedirectly-poverty-relief`](givewell-givedirectly-poverty-relief/README.md) | GiveWell, CEA of GiveDirectly's Cash for Poverty Relief program, 2024 (public) | 1 | 0 of 25 | 0 of 25 | 0 | 0 of 0 |
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 20 of 20 | 36 | 15 of 36 |
+| [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 0 of 17 | 0 of 17 | 0 | 0 of 0 |
+| [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
+| [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
+| [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
+| [`givewell-new-incentives-ors`](givewell-new-incentives-ors/README.md) | GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public) | 1 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
+| [`givewell-ors-zinc-bauchi`](givewell-ors-zinc-bauchi/README.md) | CHAI ORS/Zinc CEA - updated costs January 2024 (public) | 1 | 0 of 25 | 0 of 25 | 0 | 0 of 0 |
+| [`givewell-rice-fortification`](givewell-rice-fortification/README.md) | GiveWell, CEA of Nutrition International's rice fortification program, 2024 (public) | 1 | 0 of 19 | 0 of 19 | 0 | 0 of 0 |
 | [`givewell-smc`](givewell-smc/README.md) | GiveWell, seasonal malaria chemoprevention (SMC) CEA | 1 | 12 of 12 | 12 of 12 | 20 | 13 of 20 |
+| [`givewell-tb-household-contacts`](givewell-tb-household-contacts/README.md) | Community-based TB household contact management in India (public) | 1 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
+| [`givewell-unfpa-contraceptives`](givewell-unfpa-contraceptives/README.md) | UNFPA Supplies Partnership - CEA - February 2026 (public) | 1 | 0 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 18 of 18 | 18 of 18 | 16 | 0 of 16 |
+| [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 0 of 19 | 0 of 19 | 0 | 0 of 0 |
+| [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 0 of 31 | 0 of 31 | 0 | 0 of 0 |
+| [`founders-pledge-climate-impact`](founders-pledge-climate-impact/README.md) | Founders Pledge, Impact over time (climate philanthropy, January 2021) | 2 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`founders-pledge-education-income-effects`](founders-pledge-education-income-effects/README.md) | Founders Pledge, Income Effects of Education Interventions: Shared (November 2023) | 2 | 0 of 3 | 0 of 3 | 0 | 0 of 0 |
+| [`founders-pledge-growth-wellbeing`](founders-pledge-growth-wellbeing/README.md) | Founders Pledge, Easterlin Income Doubling Calculation (August 2024) | 2 | 0 of 3 | 0 of 3 | 0 | 0 of 0 |
+| [`founders-pledge-imagine-worldwide`](founders-pledge-imagine-worldwide/README.md) | Founders Pledge, Imagine Worldwide: Public (Malawi, 2023) | 2 | 0 of 9 | 0 of 9 | 0 | 0 of 0 |
+| [`founders-pledge-mass-media`](founders-pledge-mass-media/README.md) | Founders Pledge, Mass Media BOTECs (November 2022) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`founders-pledge-suvita`](founders-pledge-suvita/README.md) | Founders Pledge, Suvita example CEA (2022 figures) | 2 | 0 of 2 | 0 of 2 | 0 | 0 of 0 |
+| [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 0 of 1 | 0 of 1 | 0 | 0 of 0 |
+| [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
+| [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
+| [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 0 of 34 | 0 of 34 | 0 | 0 of 0 |
+| [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 0 of 34 | 0 of 34 | 0 | 0 of 0 |
+| [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
+| [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 0 of 13 | 0 of 13 | 0 | 0 of 0 |
+| [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 0 of 19 | 0 of 19 | 0 | 0 of 0 |
+| [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 0 of 30 | 0 of 30 | 0 | 0 of 0 |
+| [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
+| [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 0 of 8 | 0 of 8 | 0 | 0 of 0 |
+| [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
+| [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 0 of 9 | 0 of 9 | 0 | 0 of 0 |
+| [`founders-pledge-humane-league`](founders-pledge-humane-league/README.md) | Founders Pledge, THL_cost-effectiveness analysis (The Humane League, November 2018) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`founders-pledge-usona`](founders-pledge-usona/README.md) | Founders Pledge, Usona CEA (psilocybin-assisted therapy for depression, 2020) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`founders-pledge-womens-empowerment`](founders-pledge-womens-empowerment/README.md) | Founders Pledge cause area report on Women's Empowerment: cost-effectiveness analyses (2018 to 2019) | 3 | 0 of 4 | 0 of 4 | 0 | 0 of 0 |
+| [`givewell-maternal-newborn-care`](givewell-maternal-newborn-care/README.md) | Facility-based MNH BOTEC (public) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`givewell-path-vaccine-threshold`](givewell-path-vaccine-threshold/README.md) | Threshold CEA: PATH Accelerator Grant for Malaria Vaccines [January 2025] (public) | 3 | 0 of 9 | 0 of 9 | 0 | 0 of 0 |
 
 ## Supporting workbooks
 

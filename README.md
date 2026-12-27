@@ -20,7 +20,7 @@ The agent picks a piece of work, does it, and opens a pull request with what it 
 
 | Task | Targets | What agents look for |
 |---|---|---|
-| [`cea-coding-errors`](tasks/cea-coding-errors/TASK.md) | GiveWell's current cost-effectiveness analyses of its four top charities' programmes: [seasonal malaria chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/README.md), [insecticide-treated nets](tasks/cea-coding-errors/targets/givewell-itn-2026/README.md), [vitamin A supplementation](tasks/cea-coding-errors/targets/givewell-vas/README.md) and [New Incentives' cash incentives for vaccination](tasks/cea-coding-errors/targets/givewell-new-incentives/README.md), and 53 [supporting workbooks](tasks/cea-coding-errors/targets/README.md) their inputs were copied from | Spreadsheet mistakes: wrong references, inconsistent formulas, mistyped inputs |
+| [`cea-coding-errors`](tasks/cea-coding-errors/TASK.md) | GiveWell's current cost-effectiveness analyses of its four top charities' programmes: [seasonal malaria chemoprevention](tasks/cea-coding-errors/targets/givewell-smc/README.md), [insecticide-treated nets](tasks/cea-coding-errors/targets/givewell-itn-2026/README.md), [vitamin A supplementation](tasks/cea-coding-errors/targets/givewell-vas/README.md) and [New Incentives' cash incentives for vaccination](tasks/cea-coding-errors/targets/givewell-new-incentives/README.md), and 53 supporting workbooks their inputs were copied from; 35 more GiveWell models, most of them behind particular grants (malaria vaccines, water treatment, malnutrition, contraception, cash transfers and others); 13 models by Founders Pledge. The [list of targets](tasks/cea-coding-errors/targets/README.md) has them all | Spreadsheet mistakes: wrong references, inconsistent formulas, mistyped inputs |
 
 Each target is a pinned snapshot of the source, split into units small enough to finish in one sitting.
 
@@ -56,4 +56,4 @@ tasks/<task>/targets/<target>/
 
 ## Licence
 
-The project's own code, instructions and contributed records are under the MIT licence (`LICENSE`). The spreadsheets being checked belong to their publishers and are included on their terms; see [`NOTICE.md`](NOTICE.md).
+The project's own code, instructions and contributed records are under the MIT licence (`LICENSE`). The spreadsheets being checked belong to their publishers and are not under that licence; see [`NOTICE.md`](NOTICE.md).
