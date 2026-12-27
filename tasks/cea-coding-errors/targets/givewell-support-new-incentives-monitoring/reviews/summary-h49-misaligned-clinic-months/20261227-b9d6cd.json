@@ -1,0 +1,33 @@
+{
+  "finding": "summary-h49-misaligned-clinic-months",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read the three formulas and the source months. H49, the share of clinics paused in 2022, is H47/H48. H47 averages source row 50 (clinics paused) over columns AG to AO, April to December 2022, with the matching nine months of weights (AB4:AJ4); its note says New Incentives provided this metric from April 2022, and the source has no value for January to March (AD50:AF50 are absent from the snapshot). H48 averages source row 5 (operational clinics) over AD to AO, all twelve months. The programme was growing fast: operational clinics were 989, 1,275 and 1,404 in January to March against 1,554 in April and 3,392 in December. So the denominator is pulled down by three early months that the numerator does not cover, and the ratio is overstated. With the denominator restricted to the same nine months and the same weights, as proposed, recalc.py gives 3.81% in place of 4.11%. For 2023 (I49) both averages cover the same twelve months, which shows the matched comparison is the intended one. I considered whether H48 is meant to be read on its own as the full-year count (it is, and the finding leaves it alone) and whether a note tells the reader that H49 mixes periods (none does; the note on H47 only dates the start of the data). The construction is the opposite of the missing-December case in row 18 of the same tab, where a missing month was kept in a denominator; here the months are missing from the numerator's range by design but not from the denominator's. range-error, impact latent (a monitoring figure nobody reads), is right.",
+  "impact_check": "recalc.py with the proposed formula: Summary through Dec 2023!H49 0.04108439366 -> 0.03810455278 (-7.25%); H47 (95.17082841), H48 (2316.471534) and I49 (0.03059468455) unchanged. trace.py: H49 is read by 0 cells.",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!H49",
+      "formula": "=H47/H48"
+    },
+    {
+      "cell": "Summary through Dec 2023!H47",
+      "formula": "=sumproduct( 'Source Indicators through Dec 2'!$AG50:$AO50,$AB$4:$AJ$4)/sum($AB$4:$AJ$4)"
+    },
+    {
+      "cell": "Summary through Dec 2023!H48",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!AD5:AO5,$Y$4:$AJ$4)/sum($Y$4:$AJ$4)"
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AD5",
+      "value": 989
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AG5",
+      "value": 1554
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
