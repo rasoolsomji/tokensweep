@@ -1,0 +1,73 @@
+{
+  "id": "leverage-and-funging-b34-omits-government-probability",
+  "snapshot": "8163c9b56d62",
+  "unit": "leverage-and-funging-r0001-r0050",
+  "category": "logic-slip",
+  "cells": [
+    "Leverage and funging!B34:C34"
+  ],
+  "claim": "Row 34 omits the government replacement probability when computing the residual probability of no funding, so row 98 overweights outcomes whenever row 32 is positive.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!A31",
+      "value": "Probability of scenarios in absence of ALIMA's spending"
+    },
+    {
+      "cell": "Leverage and funging!A32",
+      "value": "Scenario 1: Government costs would replace ALIMA's costs"
+    },
+    {
+      "cell": "Leverage and funging!B32",
+      "value": 0
+    },
+    {
+      "cell": "Leverage and funging!C32",
+      "value": 0
+    },
+    {
+      "cell": "Leverage and funging!A33",
+      "value": "Scenario 2: Other philanthropic funders would replace ALIMA's costs"
+    },
+    {
+      "cell": "Leverage and funging!B33",
+      "value": 0.25
+    },
+    {
+      "cell": "Leverage and funging!A34",
+      "value": "Scenario 3: Distributions would go unfunded"
+    },
+    {
+      "cell": "Leverage and funging!B34",
+      "formula": "=1-B33"
+    },
+    {
+      "cell": "Leverage and funging!C34",
+      "formula": "=1-C33"
+    },
+    {
+      "cell": "Leverage and funging!B98",
+      "formula": "=sumproduct(B32:B34,B95:B97)"
+    },
+    {
+      "cell": "Leverage and funging!C98",
+      "formula": "=sumproduct(C32:C34,C95:C97)"
+    }
+  ],
+  "expected": "Subtract both types of replacement from 100% in each country.",
+  "proposed_fix": [
+    {
+      "cell": "Leverage and funging!B34:C34",
+      "formula": "=1-SUM(B32:B33)"
+    }
+  ],
+  "explanation": "I noticed this in the earlier ALIMA template while reviewing leverage-and-funging-b14-divides-by-taimaka-cost. In this target the three scenarios cover full government replacement, full philanthropic replacement and no replacement. A32's note says government replacement is unlikely, and the authors gave it both a probability input and its own computed payoff. SUMPRODUCT in row 98 counts all three weights without dividing by their sum. Row 34 always leaves the latter two summing to 100%, so changing the government's chance adds probability without taking it away from the unfunded outcome.",
+  "impact": {
+    "size": "latent",
+    "basis": "With row 32 at zero, recalc.py leaves Main CEA B99:C99 at 10.85888834 and 17.96206413 and Simple CEA F35 at 6489.398518 after the correction. Giving government replacement a 5% chance in each country produces 5%, 25%, 75% and results of 10.93457549, 18.03775127 and 6444.480081. The same input with the corrected residual gives 5%, 25%, 70% and results of 10.29972218, 16.92935292 and 6841.704336."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
