@@ -13,19 +13,19 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Supplements delivered!G116` | [G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of i](#supplements-delivered-g116-reads-row-114-coverage) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Supplements delivered!H296` | [The median for all surveyed locations starts at H5, excluding the first three Burkina Faso regions in H2:H4 if coverage estimates are entered for them.](#supplements-delivered-h296-skips-first-three-regions) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Burkina Faso!B4, Cameroon!B4, Cote dIvoire!B4, DRC!B4, Guine` | [B4 on the 17 location tabs dates the capsule price to 2022–23, although C4 uses the average price index from January 2022 through June 2024.](#burkina-faso-b4-capsule-price-period) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `Burkina Faso!B60, Burkina Faso!E60, Burkina Faso!B64` | [Burkina Faso rows 60 and 64 attribute the allocation and cost per supplement solely to the World Bank even though the amount allocated in C64 includes USAID.](#burkina-faso-b60-omits-usaid) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Cote dIvoire!B13` | [Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote ](#cote-divoire-b13-label-copied-from-row-9) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Forward-looking adjustment (202!K26:T26, Forward-looking adj` | [The FY27 state budget notes claim a regional management allocation that the formulas omit, while the explanatory notes describe missing data even though the spending sheet lists a management total.](#forward-looking-adjustment-202-k26-fy27-management-note) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `Summary!L10:L11, Summary!R10:R11, Summary!AE11, Summary!AF10` | [The Nigerian projection notes still describe a 2022–23 baseline, while the national change they apply uses expenses and supplements through mid-2024.](#summary-l10-nigeria-baseline-period) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Supplements delivered!L161` | [The Nigeria 2022 block cites a Mali survey in L161 where the population and administrative coverage notes identify the October 2023 annual report.](#supplements-delivered-l161-mali-source-in-nigeria) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Supplements delivered!E15:E27` | [All 13 distinct population entries for Burkina Faso round 2 in 2022 cite the same three source cells D30–D32.](#supplements-delivered-e15-short-population-citation) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Nigeria (national)!C13, Nigeria (national)!C18` | [Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.](#nigeria-national-c13-grants-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Summary!B17:B22` | [The country averages still skip Madagascar in both the value and weight arrays after its former placeholder was replaced with its own costs, funding shares and positive delivery weight.](#summary-b17-madagascar-weight-omitted) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Burkina Faso!B60, Burkina Faso!E60, Burkina Faso!B64` | [Burkina Faso rows 60 and 64 attribute the allocation and cost per supplement solely to the World Bank even though the amount allocated in C64 includes USAID.](#burkina-faso-b60-omits-usaid) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Helen Keller spending!K150` | [The K150 note calls the Nigerian budget comparison-only, yet K151 and K152 set the regional management shares used in FY25 and FY26 cost estimates.](#helen-keller-spending-k150-budget-used-in-allocation) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Madagascar!B17` | [Madagascar B17 describes grants in Kenya while C17 totals the Madagascar column of the spending table.](#madagascar-b17-grants-labelled-kenya) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Summary!L10:L11, Summary!R10:R11, Summary!AE11, Summary!AF10` | [The Nigerian projection notes still describe a 2022–23 baseline, while the national change they apply uses expenses and supplements through mid-2024.](#summary-l10-nigeria-baseline-period) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Supplements delivered!H146, Supplements delivered!H145` | [The note explaining imputed survey coverage for Diffa is on Dosso's H146, while Diffa's H145 has only the standard survey citation.](#supplements-delivered-h146-diffa-note-on-dosso) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Supplements delivered!I122` | [The note on I122 says only one Niger coverage survey was available for 2022–23, but its median includes separate second-round surveys from both years.](#supplements-delivered-i122-stale-survey-count) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Supplements delivered!L161` | [The Nigeria 2022 block cites a Mali survey in L161 where the population and administrative coverage notes identify the October 2023 annual report.](#supplements-delivered-l161-mali-source-in-nigeria) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Supplements delivered!D7, Supplements delivered!D19, Supplem` | [The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.](#supplements-delivered-d7-allocation-uses-target-population) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Supplements delivered!E15:E27` | [All 13 distinct population entries for Burkina Faso round 2 in 2022 cite the same three source cells D30–D32.](#supplements-delivered-e15-short-population-citation) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Supplements delivered!E97:E102` | [The source notes for all three Mali regional populations cite one cell per round, K3 for the first and K4 for the second, although each round has three distinct counts.](#supplements-delivered-e97-mali-regional-source-cells) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -171,6 +171,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence (same model as the finding; not counted).** Found independently on Akwa Ibom. I verified B4 and the inflation formula on all 17 location tabs and decoded the month dates on the CPI sheet. The 24 months ending in December 2023 average 298.66067. G5 uses 30 months ending June 2024, averaging 301.34353, consistent with F5 and the observed cost. Even though Akwa Ibom exited earlier, it uses the same conversion as the other locations. The caption needs the later end date.
 
+### burkina-faso-b60-omits-usaid
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Burkina Faso!B60, Burkina Faso!E60, Burkina Faso!B64`
+
+**Claim.** Burkina Faso rows 60 and 64 attribute the allocation and cost per supplement solely to the World Bank even though the amount allocated in C64 includes USAID.
+
+**Evidence.**
+
+- `Burkina Faso!B64`: `value "The World Bank's total cost per child covered per supplementation round"`
+- `Burkina Faso!C64`: `=C36*C60/C41`
+- `Burkina Faso!B36`: `value 'Estimate of World Bank/USAID spending for all campaign rounds, 2022-mid-2024'`
+- `Burkina Faso!C36`: `=SUM(C27:C28,C30,C32,C34)`
+- `Burkina Faso!C32`: `='Budgets of other organizations'!E48`
+- `Burkina Faso!C34`: `='Budgets of other organizations'!E49`
+- `Budgets of other organizations!E48`: `value 249415.5`
+- `Budgets of other organizations!E49`: `value 249415.5`
+
+**Expected.** Describe the combined World Bank/USAID costs in B64 and make clear in row 60 that the same geographic allocation is applied to the combined budget.
+
+**Explanation.** The first three contributions are labeled World Bank, but C36 also includes the two later rounds labeled World Bank/USAID. The note shared by E48 and E49 on Budgets of other organizations explicitly includes both funders. The entire $1,457,886 is multiplied by C60 and divided by adjusted deliveries. There is no subtraction of USAID before reporting the $0.108645196 per child as the World Bank's own contribution.
+
+**Impact basis.** The mixed budget already flows into the other funders share C73. Clarifying the labels and allocation description leaves C68, C71:C75 and all model inputs unchanged.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Read the labels of rows 26 to 36 and 59 to 75 of the Burkina Faso tab and the formulas the finding quotes. Five budget lines feed C36: rows 27, 28 and 30 are labelled 'World Bank ... budget', rows 32 and 34 'World Bank/USAID ... budget' (their source cells, 'Budgets of other organizations'!E48 and E49, carry the note 'Includes World Bank and USAID spending'), and the total in row 36 is labelled 'Estimate of World Bank/USAID spending for all campaign rounds'. Row 64 divides that whole total, after the allocation in row 60, by children covered, and is labelled 'The World Bank's total cost per child covered per supplementation round'; row 60 is 'Proportion of the World Bank's costs to attribute to Helen Keller-supported areas', and its note speaks only of the World Bank. So the labels of the inputs were brought up to date when USAID money entered the last two rounds, and the labels of the two rows that use the total were not. A reader of row 64 takes 0.1086 dollars per child as the World Bank's contribution when it is the World Bank's and USAID's together. The calculation itself is what the authors meant, since row 73 reports the result under 'other philanthropic actors' without naming either funder. I weighed whether this is only an imprecise label. It names one funder for an amount the workbook elsewhere attributes to two, in a table whose purpose is to say who pays what, so I count it as a mismatch, though a slight one: the combined figure is still mostly World Bank money, and no number changes. Hence medium confidence. Category and impact (none) are right.
+
 ### cote-divoire-b13-label-copied-from-row-9
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Cote dIvoire!B13`
@@ -225,6 +250,87 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): confirmed, high confidence (same model as the finding; not counted).** Found independently. The note describing all three budget rows promises national support and regional management. For FY27 the state totals at D195:M195 stop at base plus the national share from F177. FY25 and FY26 add a separate regional line. The B26 caveat acknowledges the absence of that allocation, but the note attached to each state still says it is included. L153 is a management total under the same heading used for FY25–26. It may be unsuitable for allocating, so the evidence supports clarifying the notes only.
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** The finding makes two points and I checked them separately. (1) One note is shared by the projected state budgets for all three years (K8:T8, K16:T16 and K26:T26): 'We combine the projected state forecasted budget with a percentage of national support costs, and a percentage of Nigeria's share of the regional management costs.' For FY25 and FY26 the cells it sits on read rows of 'Helen Keller spending' that do add three parts (D184 = D180+D182+D183 and D190 = D186+D188+D189, the last term being the regional management share). For FY27, K26 reads D195 = D192+D194: the state forecast plus national support, with no regional management term. So on the FY27 row the note describes a component the formula does not include. This part is certain. (2) The notes on B26 and on 'Helen Keller spending'!I175 explain the omission by saying there is no data on FY27 regional management costs. Yet the budget table on the spending tab has a figure in the 'Management' column for the row 'Total forecasted budget, FY 27' (L153 = 2,787,399), beside the FY25 and FY26 figures in L151 and L152 that are used as the regional management costs for those years (D165 = L151, E165 = L152). I cannot tell from the workbook whether L153 is a real forecast that was overlooked or a placeholder the authors chose not to rely on, so on this part I agree only that the notes and the table sit uneasily together and should say which it is. Taken together the notes on the FY27 row do misdescribe it, which is enough to confirm a label-mismatch. Impact none is right, and doubly so: the note on B21 says FY27 is not used in the forward-looking adjustment at all. Medium confidence because part 2 cannot be settled here and the whole concerns a row the model does not use.
+
+### summary-l10-nigeria-baseline-period
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Summary!L10:L11, Summary!R10:R11, Summary!AE11, Summary!AF10`
+
+**Claim.** The Nigerian projection notes still describe a 2022–23 baseline, while the national change they apply uses expenses and supplements through mid-2024.
+
+**Evidence.**
+
+- `Summary!A9`: `value 'Helen Keller only cost per supplement, 2022 to mid-2024'`
+- `Summary!A11`: `value '% change from 2022-mid-2024 to estimated 2025'`
+- `Summary!AF9`: `='Nigeria (national)'!$C$30`
+- `Summary!AF11`: `=(AF10-AF9)/AF9`
+- `Summary!L11`: `=AF11`
+- `Summary!R11`: `=AF11`
+- `Summary!AE11`: `=AF11`
+- `Nigeria (national)!C30`: `=C22/C27`
+- `Nigeria (national)!C22`: `=sum(C15,C20)`
+- `Nigeria (national)!B20`: `value "Helen Keller's total mid 2023-mid 2024 spending in Nigeria"`
+- `Nigeria (national)!C20`: `=SUM(C17:C19)`
+- `Nigeria (national)!B25`: `value 'Supplements delivered in Helen Keller-supported areas, 2022-mid-2024'`
+- `Nigeria (national)!C25`: `=SUM('Supplements delivered'!J161:J191)`
+- `Nigeria (national)!C27`: `=C25*C26`
+
+**Expected.** Describe the nationwide change as the change from 2022 through mid-2024 to FY25 in the notes on L10:L11, R10:R11, AE11 and AF10.
+
+**Explanation.** The shared Akwa Ibom and Ekiti note and the Abuja and national notes all date the nationwide comparison to 2022–23 or 2022–3. All three state changes point to AF11, whose denominator AF9 comes from the national sheet. Its spending includes the mid-2023 to mid-2024 block and deliveries include the 2024 round at rows 186:191. The older 17STqrH5qj Summary A9 and A11 used the earlier period. The current row headings have been extended, but the notes retain those dates. This concerns the comparison period, separately from whether Abuja uses the national cost level.
+
+**Impact basis.** Only cell notes change. Re-evaluating AF11 with recalc.py retained 0.01841471627 and Summary L13, R13 and AE13 stayed at 0.7293582181, 0.9086389667 and 0.6130206367. No revised parent input.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read the three notes and followed the formula. The note shared by L10, R10, L11 and R11 and the note on AE11 both say the forward-looking adjustment is 'the nationwide average percentage change from 2022-23 costs to 2025 costs'; the note on AF10 says 'the change from 2022-3 to 2025'. The number they describe is AF11 = (AF10-AF9)/AF9, and AF9 is 'Nigeria (national)'!C30 = C22/C27, where C22 adds the row labelled 'Helen Keller's total 2022-mid 2023 spending in Nigeria' to the row labelled 'Helen Keller's total mid 2023-mid 2024 spending in Nigeria', and C27 is built on 'Supplements delivered in Helen Keller-supported areas, 2022-mid-2024'. So the baseline of the change runs to mid-2024, a year later than the notes say. The row headings were brought up to date (A9 '2022 to mid-2024', A11 '% change from 2022-mid-2024 to estimated 2025'), and the earlier workbook in sources/17STqrH5qj has the old headings (A9 '2022 to mid-2023', A11 '% change from 2022-3 to estimated 2025'), which is where the notes' wording comes from: the headings were revised when the extra year of data was added and the three notes were not. I checked whether '2022-23' could be read loosely enough to cover the new period; it cannot, since the added block is July 2023 to June 2024 and the headings themselves now distinguish the two. A reader who trusted the notes would misdate the baseline by a year, so label-mismatch with impact none is the right filing.
+
+### supplements-delivered-l161-mali-source-in-nigeria
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!L161`
+
+**Claim.** The Nigeria 2022 block cites a Mali survey in L161 where the population and administrative coverage notes identify the October 2023 annual report.
+
+**Evidence.**
+
+- `Supplements delivered!L1`: `value 'Sources'`
+- `Supplements delivered!A161`: `value 'Nigeria'`
+- `Supplements delivered!B161`: `value 2022`
+- `Supplements delivered!C161`: `value 1`
+- `Supplements delivered!L161`: `value 'Helen Keller Intl, Post-event coverage survey report, Mali round 2 2022 (translation)'`
+- `Supplements delivered!M161`: `value 'Helen Keller Intl, post-event coverage survey report, Nigeria round 1 2022'`
+- `Supplements delivered!L122`: `value 'Helen Keller Intl, GiveWell Annual Report: Coverage Data, October 2023'`
+- `Supplements delivered!M100`: `value 'Helen Keller Intl, post-event coverage survey report, Mali round 2 2022 (translation)'`
+
+**Expected.** Use the October 2023 GiveWell Annual Report coverage data citation and link from L122 in L161. Retain the Nigeria survey in M161.
+
+**Explanation.** I followed Akwa Ibom deliveries to J162 and J168. Both are part of the Nigeria block beginning at row 161. The E161:E173 and F161:F173 notes name the Nigeria_2022 tab of the October 2023 report, including L3 and L4 for round coverage. H161 cites the Nigeria survey already in M161. L161 instead repeats the Mali survey listed in M100, with the identical Mali PDF link. Other blocks use L for the annual report and M for local surveys, and L180 resumes that pattern for Nigeria. Neither the notes nor the national coverage median use a Mali survey here.
+
+**Impact basis.** Trace reports no dependents. Replacing L161 text with the annual report citation in recalc.py leaves Summary K13:S13 and K18:S22 unchanged, including L13 at 0.7293582181. No model input changes.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I listed every non-empty cell in columns L and M of 'Supplements delivered' from snapshot/cells, with its link, and read the pattern for myself. Column L carries the workbook each block's populations and administrative coverage were taken from: the October 2023 annual report for every 2022 block (L2 Burkina Faso, L68 Guinea, L97 Mali, L113 Cote d'Ivoire, L122 Niger, L193 Cameroon, L238 DRC) and the October 2024 programme database for the later blocks (L45, L83, L106, L119, L144, L180, L217, L253, L276). Column M carries the coverage surveys. The one exception is L161, the first row of the Nigeria 2022 block, which holds the Mali survey citation: the same text as M100 apart from a capital P, and the identical link (PECS_Mali_R1_2022.pdf). Nothing in the Nigeria block draws on a Mali survey: the notes on E161:E173 and F161:F166 name the 'Nigeria_2022' tab of the October 2023 annual report, H161 cites the Nigeria round 1 survey that M161 already lists, and the medians in column I for this block run over H161:H191 only. So L161 should cite the annual report as its seven sister blocks do, and a reader following L161 for the source of the Nigeria 2022 populations would be sent to the wrong country's survey. I considered whether this is only layout or spelling, which the task excludes; it is a citation that names a different document from the one the figures came from, so label-mismatch with no numerical impact is the right filing. Aside, not part of this finding and not checked further: the citation in M100 (and so L161) says 'Mali round 2 2022' while its link is to a file named PECS_Mali_R1_2022.pdf; whether the title or the file name is off cannot be settled from the workbook.
+
+### supplements-delivered-e15-short-population-citation
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Supplements delivered!E15:E27`
+
+**Claim.** All 13 distinct population entries for Burkina Faso round 2 in 2022 cite the same three source cells D30–D32.
+
+**Evidence.**
+
+- `Supplements delivered!C15`: `value 2`
+- `Supplements delivered!E15`: `value 287006`
+- `Supplements delivered!E16`: `value 292491`
+- `Supplements delivered!E17`: `value 344195`
+- `Supplements delivered!E18`: `value 150013`
+- `Supplements delivered!E27`: `value 197050`
+- `Burkina Faso!C47`: `=SUM('Supplements delivered'!E15:E18)`
+- `Burkina Faso!C48`: `=SUM('Supplements delivered'!E19:E27)`
+
+**Expected.** Cite the October 2023 report and its Burkina_Faso_2022 tab without the three-cell locator until the complete range is verified.
+
+**Explanation.** The shared note on E15 through E27 gives cells D30-D32. Even the first four regions already require four distinct population figures. All thirteen entries match the same region in the first round after accounting for the position of Centre-Sud. Whence also found each in the corresponding row of version 1. The earlier workbook repeats the same short citation. Nothing indicates a split of three aggregate figures into regional estimates. The 2022 first-round notes give a much longer range for the same regions. The underlying October report is unavailable here, so I would remove the incomplete locator without guessing its last row.
+
+**Impact basis.** This concerns the notes only. Recalc.py reproduces Burkina Faso C47 and C48 of 1073705 and 2507417 and Summary C13 of 1.541092847. None of these calculations reads a note, so no model change follows.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** From snapshot/cells and snapshot/notes: E15:E27 are the thirteen regional populations for Burkina Faso's second round of 2022, thirteen different numbers, and one note is shared by all thirteen cells: the October 2023 annual report, 'Burkina_Faso_2022' tab, 'cells D30-D32'. Three cells cannot be the source of thirteen figures, so the locator does not describe where these numbers are. The first-round cells E2:E14, which hold the same thirteen figures region for region (Centre-Sud moves from third place to ninth), cite 'cells D10-D23' of the same tab, a range long enough to hold them. I considered two innocent readings. One, that the report gives only three aggregate figures for round 2 and the regional numbers were carried over from round 1: then the note still misdescribes the cells, since it presents D30-D32 as their source. Two, that the range is simply mistyped: D30 to D42 is exactly thirteen cells, which makes a slip of one digit likely, and I would offer that to the authors as the probable correction, to be checked against the report. Either way the note as written is wrong for these cells; the finding is right not to guess the replacement, because the report is not in the snapshot (sources/ holds the 2024 programme database and the earlier cost workbook, whose note has the same 'D30-D32'). This is a small defect in a citation with no effect on any number. I confirm it on the same footing as other wrong locators in notes; medium confidence because the authors may consider it too slight to count, and because the true range cannot be verified here.
 
 ### nigeria-national-c13-grants-counted-twice
 
@@ -290,29 +396,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 **Proposed fix.** `Summary!B17:B22` → `=AVERAGE.WEIGHTED({C17:J17,AF17},{$C$27:$J$27,$AF$27})`
 
-### burkina-faso-b60-omits-usaid
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Burkina Faso!B60, Burkina Faso!E60, Burkina Faso!B64`
-
-**Claim.** Burkina Faso rows 60 and 64 attribute the allocation and cost per supplement solely to the World Bank even though the amount allocated in C64 includes USAID.
-
-**Evidence.**
-
-- `Burkina Faso!B64`: `value "The World Bank's total cost per child covered per supplementation round"`
-- `Burkina Faso!C64`: `=C36*C60/C41`
-- `Burkina Faso!B36`: `value 'Estimate of World Bank/USAID spending for all campaign rounds, 2022-mid-2024'`
-- `Burkina Faso!C36`: `=SUM(C27:C28,C30,C32,C34)`
-- `Burkina Faso!C32`: `='Budgets of other organizations'!E48`
-- `Burkina Faso!C34`: `='Budgets of other organizations'!E49`
-- `Budgets of other organizations!E48`: `value 249415.5`
-- `Budgets of other organizations!E49`: `value 249415.5`
-
-**Expected.** Describe the combined World Bank/USAID costs in B64 and make clear in row 60 that the same geographic allocation is applied to the combined budget.
-
-**Explanation.** The first three contributions are labeled World Bank, but C36 also includes the two later rounds labeled World Bank/USAID. The note shared by E48 and E49 on Budgets of other organizations explicitly includes both funders. The entire $1,457,886 is multiplied by C60 and divided by adjusted deliveries. There is no subtraction of USAID before reporting the $0.108645196 per child as the World Bank's own contribution.
-
-**Impact basis.** The mixed budget already flows into the other funders share C73. Clarifying the labels and allocation description leaves C68, C71:C75 and all model inputs unchanged.
-
 ### helen-keller-spending-k150-budget-used-in-allocation
 
 **Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Helen Keller spending!K150`
@@ -363,35 +446,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 **Impact basis.** Only the B17 text changes. recalc.py gives C17 = 347908, C20 = 1250302.597, C33 = 0.783306434 and Summary H13 = 0.8289748553. The formulas and the value copied to vitamin A Inputs N18 are unaffected.
 
-### summary-l10-nigeria-baseline-period
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Summary!L10:L11, Summary!R10:R11, Summary!AE11, Summary!AF10`
-
-**Claim.** The Nigerian projection notes still describe a 2022–23 baseline, while the national change they apply uses expenses and supplements through mid-2024.
-
-**Evidence.**
-
-- `Summary!A9`: `value 'Helen Keller only cost per supplement, 2022 to mid-2024'`
-- `Summary!A11`: `value '% change from 2022-mid-2024 to estimated 2025'`
-- `Summary!AF9`: `='Nigeria (national)'!$C$30`
-- `Summary!AF11`: `=(AF10-AF9)/AF9`
-- `Summary!L11`: `=AF11`
-- `Summary!R11`: `=AF11`
-- `Summary!AE11`: `=AF11`
-- `Nigeria (national)!C30`: `=C22/C27`
-- `Nigeria (national)!C22`: `=sum(C15,C20)`
-- `Nigeria (national)!B20`: `value "Helen Keller's total mid 2023-mid 2024 spending in Nigeria"`
-- `Nigeria (national)!C20`: `=SUM(C17:C19)`
-- `Nigeria (national)!B25`: `value 'Supplements delivered in Helen Keller-supported areas, 2022-mid-2024'`
-- `Nigeria (national)!C25`: `=SUM('Supplements delivered'!J161:J191)`
-- `Nigeria (national)!C27`: `=C25*C26`
-
-**Expected.** Describe the nationwide change as the change from 2022 through mid-2024 to FY25 in the notes on L10:L11, R10:R11, AE11 and AF10.
-
-**Explanation.** The shared Akwa Ibom and Ekiti note and the Abuja and national notes all date the nationwide comparison to 2022–23 or 2022–3. All three state changes point to AF11, whose denominator AF9 comes from the national sheet. Its spending includes the mid-2023 to mid-2024 block and deliveries include the 2024 round at rows 186:191. The older 17STqrH5qj Summary A9 and A11 used the earlier period. The current row headings have been extended, but the notes retain those dates. This concerns the comparison period, separately from whether Abuja uses the national cost level.
-
-**Impact basis.** Only cell notes change. Re-evaluating AF11 with recalc.py retained 0.01841471627 and Summary L13, R13 and AE13 stayed at 0.7293582181, 0.9086389667 and 0.6130206367. No revised parent input.
-
 ### supplements-delivered-h146-diffa-note-on-dosso
 
 **Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!H146, Supplements delivered!H145`
@@ -436,29 +490,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 **Impact basis.** Only note text changes. recalc.py gives I122 = 0.86, Niger!C25 = 27502614.55 and Summary!J13 = 0.4866138955. No transfer changes.
 
-### supplements-delivered-l161-mali-source-in-nigeria
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!L161`
-
-**Claim.** The Nigeria 2022 block cites a Mali survey in L161 where the population and administrative coverage notes identify the October 2023 annual report.
-
-**Evidence.**
-
-- `Supplements delivered!L1`: `value 'Sources'`
-- `Supplements delivered!A161`: `value 'Nigeria'`
-- `Supplements delivered!B161`: `value 2022`
-- `Supplements delivered!C161`: `value 1`
-- `Supplements delivered!L161`: `value 'Helen Keller Intl, Post-event coverage survey report, Mali round 2 2022 (translation)'`
-- `Supplements delivered!M161`: `value 'Helen Keller Intl, post-event coverage survey report, Nigeria round 1 2022'`
-- `Supplements delivered!L122`: `value 'Helen Keller Intl, GiveWell Annual Report: Coverage Data, October 2023'`
-- `Supplements delivered!M100`: `value 'Helen Keller Intl, post-event coverage survey report, Mali round 2 2022 (translation)'`
-
-**Expected.** Use the October 2023 GiveWell Annual Report coverage data citation and link from L122 in L161. Retain the Nigeria survey in M161.
-
-**Explanation.** I followed Akwa Ibom deliveries to J162 and J168. Both are part of the Nigeria block beginning at row 161. The E161:E173 and F161:F173 notes name the Nigeria_2022 tab of the October 2023 report, including L3 and L4 for round coverage. H161 cites the Nigeria survey already in M161. L161 instead repeats the Mali survey listed in M100, with the identical Mali PDF link. Other blocks use L for the annual report and M for local surveys, and L180 resumes that pattern for Nigeria. Neither the notes nor the national coverage median use a Mali survey here.
-
-**Impact basis.** Trace reports no dependents. Replacing L161 text with the annual report citation in recalc.py leaves Summary K13:S13 and K18:S22 unchanged, including L13 at 0.7293582181. No model input changes.
-
 ### supplements-delivered-d7-allocation-uses-target-population
 
 **Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Supplements delivered!D7, Supplements delivered!D19, Supplements delivered!D32, Supplements delivered!D45, Supplements delivered!D59`
@@ -479,29 +510,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The D notes point to the allocation section on Burkina Faso. B43 there explicitly says target population, and E59 and E60 both describe allocating by target population size. All ten inputs for C59:C60 sum E, whereas the numbers of children reached in G and J for the unsupported rows have no consumers. Because every current I value is 82.1%, a ratio using J would happen to agree today. I tested a change in reach with the population held fixed to distinguish the two methods.
 
 **Impact basis.** Only the notes need editing. As a diagnostic, recalc.py with H7 at 0.5 moved J7 from 276007.064 to 168092 while Burkina Faso C59 and C60 both stayed 0.3139729441. Summary C13 stayed 1.541092847 and C18:C22 were unchanged. No model value changes.
-
-### supplements-delivered-e15-short-population-citation
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Supplements delivered!E15:E27`
-
-**Claim.** All 13 distinct population entries for Burkina Faso round 2 in 2022 cite the same three source cells D30–D32.
-
-**Evidence.**
-
-- `Supplements delivered!C15`: `value 2`
-- `Supplements delivered!E15`: `value 287006`
-- `Supplements delivered!E16`: `value 292491`
-- `Supplements delivered!E17`: `value 344195`
-- `Supplements delivered!E18`: `value 150013`
-- `Supplements delivered!E27`: `value 197050`
-- `Burkina Faso!C47`: `=SUM('Supplements delivered'!E15:E18)`
-- `Burkina Faso!C48`: `=SUM('Supplements delivered'!E19:E27)`
-
-**Expected.** Cite the October 2023 report and its Burkina_Faso_2022 tab without the three-cell locator until the complete range is verified.
-
-**Explanation.** The shared note on E15 through E27 gives cells D30-D32. Even the first four regions already require four distinct population figures. All thirteen entries match the same region in the first round after accounting for the position of Centre-Sud. Whence also found each in the corresponding row of version 1. The earlier workbook repeats the same short citation. Nothing indicates a split of three aggregate figures into regional estimates. The 2022 first-round notes give a much longer range for the same regions. The underlying October report is unavailable here, so I would remove the incomplete locator without guessing its last row.
-
-**Impact basis.** This concerns the notes only. Recalc.py reproduces Burkina Faso C47 and C48 of 1073705 and 2507417 and Summary C13 of 1.541092847. None of these calculations reads a note, so no model change follows.
 
 ### supplements-delivered-e97-mali-regional-source-cells
 
