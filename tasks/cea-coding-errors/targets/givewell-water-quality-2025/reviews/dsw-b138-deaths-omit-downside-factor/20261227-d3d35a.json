@@ -1,0 +1,29 @@
+{
+  "finding": "dsw-b138-deaths-omit-downside-factor",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independent repeat find, written by the same model family as the finding and so not a second opinion. I reached this from the other side, while auditing unit dsw-2022-to-2023-estimates-as-o-r0125-r0158 and before seeing the finding: 'DSW 2022 to 2023 estimates as o'!B158 is =SUM(B11+B23)/100000/B74*B101*(1+B106)*(1+B144)*B157, and when I compared it with the formula it is set beside in Results summary (row 37 reads 'DSW 2022 to 2023 estimates'!B140, row 41 reads this tab's B158) the only difference was the factor B101, 'Total downside adjustment factor' (0.9 in the 2022 copy), whose counterpart in the current tab is row 84. I checked the labels of the rows each formula reads (11 and 23 against 11 and 26; cost per person in 74 against 57; spillover in 106 against 89; leverage and funging in 144 against 127; spending in 157 against 139) and they match term for term. Row 84 of the current tab is =1-sum(B71,B76,B82) and is 1 for Kenya, Uganda and Malawi because all the downside items in rows 68 to 81 are 0 there (the Nigeria column has 0.1 in row 74), so nothing differs today. I also confirmed that DSW!B138 has the same omission. I found no note saying deaths averted should ignore downside adjustments, and the cost-effectiveness chain of the same tab does apply row 84 (row 92 is =B61*B84*B91).",
+  "impact_check": "My own recalc.py runs. With 0.1 entered in row 74 (columns B to D) of both DSW and 'DSW 2022 to 2023 estimates', as the workbook stands: row 84 becomes 0.9, 'DSW 2022 to 2023 estimates'!B140:D140 452.267178 -> 461.6329251, 753.9213475 -> 768.3822747, 710.4393261 -> 725.5491722 (each about +2%, because the leverage adjustment in row 127 moves), DSW!B138 702.6881554 -> 715.1200878, DSW!B129 4.269041758 -> 3.910112536, Results summary!E37 1916.627852 -> 1955.564372. With the proposed formulas as well: B140:D140 -> 415.4696326, 691.5440473, 652.994255 (about -8.2%), DSW!B138 -> 643.6080791, Results summary!E37 -> 1760.007935. These agree with the figures in the finding.",
+  "evidence": [
+    {
+      "cell": "DSW 2022 to 2023 estimates as o!B158",
+      "formula": "=SUM(B11+B23)/100000/B74*B101*(1+B106)*(1+B144)*B157"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!B140",
+      "formula": "=SUM(B11+B26)/100000/B57*SUM(1+B89)*SUM(1+B127)*B139"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!B84",
+      "formula": "=1-sum(B71,B76,B82)"
+    },
+    {
+      "cell": "DSW!B138",
+      "formula": "=SUM(B11+B26)/100000/B57*(1+B89)*(1+B127)*B137"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
