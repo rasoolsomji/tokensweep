@@ -1,0 +1,31 @@
+{
+  "unit": "caseload-r0048-r0072",
+  "snapshot": "8163c9b56d62",
+  "completed": true,
+  "checked": "Every row. Rows 50 to 57: the five-year averages for the two departments are added (MAM rows 12 and 24, SAM rows 11 and 23), reduced by 20% for out-of-catchment cases, and divided by population x prevalence x (ICF + 1). MAM and SAM each read their own prevalence ('Untreated mortality'!F144 = 7.9% and F143 = 2.8%) and their own ICF (4.4 and 8); the population is both departments at their 2025 growth factors, as the label and its note say. Hand check: 39,268 / (283,283 x 0.079 x 5.4) = 32.5%. Row 57 multiplies by one minus the counterfactual share of the same condition. Row 62 does the same for Kaita from the coverage rows (MAM after the capacity adjustment, SAM before the caseload adjustment, as the note on C62 warns). Rows 67 to 72: the comparison multiplies three-year averages by 3 and divides by ALIMA's three-year totals; Kaita MAM is ALIMA's capacity-limited total less SAM; the GAM column weights the two ratios by cases. trace.py shows nothing outside the block reads rows 57, 62, 71 or 72: they are sense checks. No finding.",
+  "not_checked": "The figures typed inside B67, C67, B68 and C68, which come from ALIMA caseload files not in sources.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Caseload!B67:C67",
+      "suspicion": "The same six numbers (677+400+700+420+720+440 = 3,357) are added to both the MAM and the SAM estimate.",
+      "why_dismissed": "Not resolved, only set aside: both column headings include 'or oedema', so these may be oedema cases counted under each definition, or a copied term. The source sheet is not in the snapshot, and the cells feed only the comparison percentages in row 71, which nothing reads. At most it shifts the MAM comparison by under 2% and the SAM comparison by about 4.5%."
+    },
+    {
+      "cells": "Caseload!C68",
+      "suspicion": "An average of two identical sums.",
+      "why_dismissed": "The upper and lower bound scenarios evidently share the SAM projection; averaging keeps the form parallel to B68."
+    },
+    {
+      "cells": "Caseload!D71:D72",
+      "suspicion": "Ratios built on three-year averages are weighted by case counts built on five-year averages.",
+      "why_dismissed": "Illustrative weights for a figure nothing reads."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
