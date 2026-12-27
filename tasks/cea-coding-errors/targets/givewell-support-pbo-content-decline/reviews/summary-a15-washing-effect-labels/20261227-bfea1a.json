@@ -1,0 +1,29 @@
+{
+  "finding": "summary-a15-washing-effect-labels",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the Summary tab. Row 15 is =-((B13-1)-(B14-1))/(B13-1): with a mortality relative risk of 1.84 unwashed and 1.2 washed it returns -76.2%, the share of the excess over 1 that is lost, while the relative risk itself falls by 34.8% (1.2/1.84-1). Row 21 is =-((1-B19)-(1-B20))/(1-B19): with a blood-feeding relative risk of 0.6 unwashed and 0.81 washed it returns -52.5%, the share of the protective effect (1-RR) that is lost, while the relative risk itself rises by 35%. So A15 and A21 ('Reduction in RR after washing') and still more A17 and A23, which spell out 'reduction in relative risk of mosquito mortality' and 'of blood feeding', name a different quantity from the one computed, and for blood feeding one that moves the other way. The formulas are clearly the intended ones: they are the washing analogue of rows 4 to 9, which are carefully labelled 'Reduction in average PBO relative risk reduction', and the 'RCT evidence on net effectivene' tab keeps 'relative risk' (rows 7, 14, 28) apart from 'relative risk reduction' (rows 29 to 38). I looked for a reading under which the labels are right. The nearest is that 'RR' is shorthand for the relative risk reduction, as in A16 and A22 ('informativeness of RR reduction'); that could excuse A15 and A21 as abbreviations, but not A17 and A23, which write 'relative risk' in full, and for mortality the quantity is an excess over 1, not a risk reduction at all. No note on rows 13 to 23 defines the term. Qualification: this is at the mild end of what is worth filing. The inputs sit directly above each result, so a reader can see what was computed, nothing reads B17 or B23, and the numbers are supporting evidence that does not enter B36 or B37. I confirm it as a label that states the wrong quantity, with no effect on any number, and agree that the calculations should be kept.",
+  "impact_check": "recalc.py --watch gives Summary!B15 -0.7619047619, C15 -0.8970588235, B17 -0.8294817927, B21 -0.525, C21 -0.1, B23 -0.525, B36 -0.2, B37 -0.4, all as stored. trace.py shows B17 and B23 are read by no cell, so relabelling changes nothing: impact none.",
+  "evidence": [
+    {
+      "cell": "Summary!B15",
+      "formula": "=-((B13-1)-(B14-1))/(B13-1)"
+    },
+    {
+      "cell": "Summary!B21",
+      "formula": "=-((1-B19)-(1-B20))/(1-B19)"
+    },
+    {
+      "cell": "Summary!A4",
+      "value": "Reduction in average PBO relative risk reduction in year two relative to year one, ITT"
+    },
+    {
+      "cell": "Summary!A23",
+      "value": "Weighted average reduction in relative risk of blood feeding, PBO vs. standard, after washing"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

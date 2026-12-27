@@ -1,0 +1,67 @@
+{
+  "id": "program-reach-i243-halves-every-scenario",
+  "snapshot": "66df6ab248a4",
+  "unit": "main-cea-r0062-r0109",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Program reach!I243:T246",
+    "Program reach!I257:T257",
+    "Program reach!I259:T259"
+  ],
+  "claim": "The MVS rows for the six adjustment group 1 states (Kerala, Uttarakhand, Maharashtra, Himachal Pradesh, Punjab, Tripura) divide the target population by 2 in all four scenario terms, whereas the note on Inputs!E86 and the matching SVS rows 217:220, 231 and 233 divide by 2 only in the Scenario 2 term; the Scenario 3 and Scenario 4 terms of these MVS rows are therefore half what they should be.",
+  "evidence": [
+    {
+      "cell": "Program reach!I243",
+      "formula": "=(product(I172/2*$H$204,$H$193,$H$206)+product(I172/2*$H$204,I$196,$H$207)+product(I172/2*$H$204,I$200,$H$208)+product(I172/2*$H$204,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I217",
+      "formula": "=(product(I146,$H$193,$H$206)+product(I146/2,I$196,$H$207)+product(I146,I$200,$H$208)+product(I146,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I236",
+      "formula": "=(product(I165*$H$204,$H$193,$H$206)+product(I165*$H$204,I$197,$H$207)+product(I165*$H$204,I$201,$H$208)+product(I165*$H$204,I$203,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I257",
+      "formula": "=(product(I186/2*$H$204,$H$193,$H$206)+product(I186/2*$H$204,I$196,$H$207)+product(I186/2*$H$204,I$200,$H$208)+product(I186/2*$H$204,I$202,$H$209))*$H$205"
+    }
+  ],
+  "expected": "In rows 243:246, 257 and 259 the population should be halved only in the second (Scenario 2) term, as in the SVS rows for the same states: the first, third and fourth terms should use the MVS target population times $H$204 without the /2.",
+  "proposed_fix": [
+    {
+      "cell": "Program reach!I243:T243",
+      "formula": "=(product(I172*$H$204,$H$193,$H$206)+product(I172/2*$H$204,I$196,$H$207)+product(I172*$H$204,I$200,$H$208)+product(I172*$H$204,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I244:T244",
+      "formula": "=(product(I173*$H$204,$H$193,$H$206)+product(I173/2*$H$204,I$196,$H$207)+product(I173*$H$204,I$200,$H$208)+product(I173*$H$204,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I245:T245",
+      "formula": "=(product(I174*$H$204,$H$193,$H$206)+product(I174/2*$H$204,I$196,$H$207)+product(I174*$H$204,I$200,$H$208)+product(I174*$H$204,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I246:T246",
+      "formula": "=(product(I175*$H$204,$H$193,$H$206)+product(I175/2*$H$204,I$196,$H$207)+product(I175*$H$204,I$200,$H$208)+product(I175*$H$204,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I257:T257",
+      "formula": "=(product(I186*$H$204,$H$193,$H$206)+product(I186/2*$H$204,I$196,$H$207)+product(I186*$H$204,I$200,$H$208)+product(I186*$H$204,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I259:T259",
+      "formula": "=(product(I188*$H$204,$H$193,$H$206)+product(I188/2*$H$204,I$196,$H$207)+product(I188*$H$204,I$200,$H$208)+product(I188*$H$204,I$202,$H$209))*$H$205"
+    }
+  ],
+  "explanation": "Found while following Main CEA!K66 (=transpose('Program reach'!H236:H261)) into Program reach from unit main-cea-r0062-r0109. Rows 210:261 compute, per state, the people reached through the indirect effect as population x (coverage increase under each of four scenarios x that scenario's likelihood, rows 206:209), times the two-states adjustment $H$205. Six states (Kerala, Uttarakhand, Maharashtra, Himachal Pradesh, Punjab, Tripura) are 'adjustment group 1' and read rows 196, 200 and 202; the other twenty read rows 197, 201 and 203. The note on Inputs!E86 (Scenario 2) explains the only halving in this block: under Scenario 2 three of the six group 1 states scale to 40% and three to 7.5%, so 'we combine both rates of scaling here for all 6 states such that they achieve 47.5% coverage at year 9, then divide by 2 in our program reach estimates'. The notes on Scenario 3 (Inputs!E95, group 1 scales to 40%) and Scenario 4 (Inputs!E104, group 1 scales to 50%) describe no halving. The SVS rows for the six states (217:220, 231, 233) do exactly this: population/2 in the Scenario 2 term only. The MVS rows for the same six states (243:246, 257, 259) instead write population/2*$H$204 in every term, so their Scenario 3 and Scenario 4 contributions are half of what the SVS rows and the notes imply (the Scenario 1 term is multiplied by $H$193 = 0 either way). Innocent explanations checked: (1) the MVS discount is a separate, named input ($H$204 = Inputs!H117 = 0.5) and is already applied in every term of both group 1 and group 2 MVS rows, so the /2 is not the MVS discount; (2) the group 2 MVS rows (e.g. I236) have no /2 at all; (3) no note on Program reach or Inputs mentions halving the MVS population of group 1 states; the block description in Program reach!I136 lists only slower scale-up, reduced impact at MVS sites and the two-instead-of-three-states reduction. The pattern is identical across I:T in each of the six rows.",
+  "impact": {
+    "size": "small",
+    "basis": "Step 1: recalc.py with the proposed formulas in the six rows: Program reach!H243 3516842.766 -> 5149812.672, H244 532412.0864 -> 779733.9481, H245 1289547.959 -> 1888582.823, H246 1452976.008 -> 2127928.25, H257 1643728.04 -> 2407290.493, H259 23377.42887 -> 34235.55205 (each about +46.5%); Program reach!H262 130350402 -> 134279101.5 (+3.01%). Step 2: because recalc.py does not carry a change through the TRANSPOSE in Main CEA!K66, the six receiving cells were also set (Main CEA!R66, S66, T66, U66, AF66, AH66 to the new H243:H246, H257, H259): Main CEA!H66 34151267.89 -> 38079967.34 (+11.5%); Main CEA!H70 60213534.94 -> 62076175.34 (+3.09%); Main CEA!H76 773896.3617 -> 783010.1694 (+1.18%); Main CEA!H4 6.880379686 -> 6.950144908 (+1.01%); Main CEA!H6 21.63925431 -> 21.70901953 (+0.322%); Simple CEA!H33 the same. Main CEA!H2, H3 and H5 unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

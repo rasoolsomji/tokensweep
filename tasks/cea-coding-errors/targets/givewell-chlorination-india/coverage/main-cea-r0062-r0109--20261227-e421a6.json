@@ -1,0 +1,57 @@
+{
+  "unit": "main-cea-r0062-r0109",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row 62:109. Traced reference by reference: H65:H66 sums and the TRANSPOSE ranges of rows 65, 66, 86, 87, 88, 89 (checked that each range has 26 rows in the same state order as K:AJ and that the 26 stored values of each row equal the current source cells in Program reach H210:H235, H236:H261, H279:H304, H312:H337, H340:H365 and Program costs H79:H104); H67, H68, H90, H91 into Program reach rows 265:269 and 395:399; H69 and H94 into Program reach J76:J77 and Inputs I69:J69; rows 71:74 and 97:100 into ILC benefits rows 17, 29, 39, 51:52 (confirmed the one-column offset, Main CEA K = ILC benefits J = Rajasthan); H75 and H101 into Inputs H305, H308:H309, H313, H314; rows 78, 104, 106 into Inputs rows 281:282; H81 and H109 (H13 and Inputs!H289); H92, H93, H95 into Inputs rows 75, 118, 77. Checked by arithmetic that the overall column agrees with the state columns it summarises: H102, H105, H107 and H108 equal the sums of their K, W and AI cells, and that the weights used in H71:H74 (row 70), H92 (rows 87-88-89), H97:H100 (row 96) and H107 (row 86) make H76, H96, H102 and H107 equal the sum of the state values. Compared the block structure with benefit streams 1 and 2 (rows 10:33 and 38:60). Read the explanation cells I63 and I84 against the row numbers they cite. Followed rows 65, 66 and 89 into Program reach rows 139:269 and 340:392, which is where the one finding was made.",
+  "not_checked": "Did not audit the values behind the referenced Program reach, Program costs, ILC benefits and Inputs cells beyond a glance at whether each is typed or a formula, except for Program reach rows 210:261. Main CEA!H77 is a typed figure from unpublished estimates and could not be checked against a source. The 109 #NAME? label cells were read only for the cell their last argument names.",
+  "findings": [
+    "program-reach-i243-halves-every-scenario"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!H90:H91",
+      "suspicion": "The success probability and intertemporal discount for benefit stream 4 are weighted by additional reach in all 26 states (Program reach K392:V392), while the Overall column of this stream covers only Rajasthan, Bihar and Uttar Pradesh.",
+      "why_dismissed": "Recomputed both with weights from the three states only (Program reach rows 366, 378, 390): 0.77538 against the stored 0.77583 and 0.956405 against 0.956401, a difference of 0.06% or less. A shared approximation rather than a demonstrable slip."
+    },
+    {
+      "cells": "Main CEA!H77",
+      "suspicion": "Typed number in a row tagged calc, where the parallel rows 26 and 53 read Program costs; Main CEA!H103 reads it although rows 26 and 53 carry the same label as row 103.",
+      "why_dismissed": "The note on C77 and C103 says the figure is calculated from unpublished government budget estimates for the initial and follow-up grants and is assumed to apply to other states; the target README says the same. It is not a simple reach-weighted average of Program costs H21 and H39 (that gives about 0.856, not 0.8225), so it could not be reproduced or contradicted from the workbook."
+    },
+    {
+      "cells": "Main CEA!A62, Main CEA!C67, Inputs!H313",
+      "suspicion": "The header and the label of row 67 say the indirect benefits run from Year 3 through Year 14 (12 years) and Inputs!H313 applies 14 years of decline, but Program reach rows 210:262 stop at Year 12 (column T), so only years 3 to 12 are counted.",
+      "why_dismissed": "The note on Program reach!C339 acknowledges that the indirect stream is cut off at Y12 while stream 4 runs to Y14 and says the model was not updated because the effect is small."
+    },
+    {
+      "cells": "Main CEA!K89:AJ89",
+      "suspicion": "Row 89 subtracts only the SVS part of the indirect reach (Program reach rows 340:365 copy rows 210:235), not the MVS part in rows 236:261.",
+      "why_dismissed": "Stream 4 models follow-up grants at SVS sites only (Program reach rows 279:304 use the SVS target population in rows 29:31), so subtracting only the SVS indirect reach is consistent."
+    },
+    {
+      "cells": "Main CEA!H107",
+      "suspicion": "GiveWell's cost in stream 4 is multiplied by H92, H93, H94 and H95 but not by the success probability H90 or the discount H91 that scale the benefits.",
+      "why_dismissed": "Stream 2 does the same on purpose (H57 uses H44 and H45 but not H42 or H43): costs are treated as incurred whether or not the supported programme later succeeds."
+    },
+    {
+      "cells": "Main CEA!G75, Main CEA!G77, Main CEA!G101",
+      "suspicion": "Type tags say input or calc where the cell is a formula over inputs or a typed number.",
+      "why_dismissed": "An imprecise tag is not reportable under TASK.md."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Program reach!I210:T261",
+      "note": "Scenarios 2 and 3 are read through the rows 'adjusted for slower scale-up than estimated by Evidence Action' (196, 197, 200, 201), but Scenario 4 is read straight from rows 202 and 203, which have no such adjusted row. I could not tell whether Scenario 4 was left unlagged on purpose; nothing in the notes says so."
+    },
+    {
+      "cells": "Program reach!K4",
+      "note": "K4 is =sum(I210:AJ210,I236:Y236): the second range stops at Y where the first runs to AJ. Columns U:AJ hold '-' in both rows, so nothing changes today; I did not check whether the other columns of row 4 have the same shape."
+    }
+  ],
+  "feedback": "The finding in this cycle lies outside my unit (Program reach rows 243:259) and is filed under my own unit id, as TASK.md step 6 says. No problems with the tools. One convenience: recalc.py reports that Main CEA!K66 kept its stored value, as the README warns; a flag to push a recalculated TRANSPOSE source into the receiving cells would save setting them by hand.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
