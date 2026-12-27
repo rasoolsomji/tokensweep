@@ -1,0 +1,57 @@
+{
+  "id": "treatment-effects-c16-interval-rate-compounded-monthly",
+  "snapshot": "bed38883b61c",
+  "unit": "treatment-effects-r0001-r0039",
+  "category": "unit-mismatch",
+  "cells": [
+    "Treatment effects!C16"
+  ],
+  "claim": "C16 compounds the reinfection rate in C15 once a month for 24 months, but C15 is not a monthly rate: it is the share of women infected over the whole interval between their first antenatal visit and delivery, so reinfection before the next birth is overstated (32% where about 6% to 12% follows from the same inputs) and the benefit to later pregnancies is understated.",
+  "evidence": [
+    {
+      "cell": "Treatment effects!B15",
+      "value": "Rate of reinfection by partner after initial syphilis treatment before birth"
+    },
+    {
+      "cell": "Treatment effects!C15",
+      "formula": "=AVERAGE(0.4%,2.8%)"
+    },
+    {
+      "cell": "Treatment effects!C16",
+      "formula": "=1-(1-C15)^24"
+    },
+    {
+      "cell": "Treatment effects!C16",
+      "value": 0.3209803188
+    },
+    {
+      "cell": "Treatment effects!D16",
+      "value": "Rough calculation extrapolating from the rate of reinfection between treatment and birth. Assuming 24 months between treatment and next birth after this one. This is used to estimate the benefit to subsequent pregnancies of treating the current pregnancy."
+    },
+    {
+      "cell": "Benefits!C30",
+      "formula": "=C23*C$29*(1-'Treatment effects'!$C$16)"
+    },
+    {
+      "cell": "Assumptions!B11",
+      "formula": "=(66.6+24.1)/(100-2.4-0.5)"
+    }
+  ],
+  "expected": "The exponent should be the number of treatment-to-delivery intervals in 24 months, not the number of months: =1-(1-C15)^(24/n), where n is the average number of months from a first antenatal visit to delivery. With n = 5 this gives 7.4%; n = 3 gives 12.1% and n = 6 gives 6.2%.",
+  "proposed_fix": [
+    {
+      "cell": "Treatment effects!C16",
+      "formula": "=1-(1-C15)^(24/5)"
+    }
+  ],
+  "explanation": "The note on D15 quotes Evidence Action on what the 0.4% to 2.8% is: the seroconversion rate, 'the fraction of women who test negative during their first ANC visit but then test positive when they are retested at time of birth. In other words, it is the rate of women who become infected between their first ANC visit and their delivery date.' The label of row 15 says the same: reinfection after treatment, before birth. So 1.6% is a risk over one interval of several months. D16 then extrapolates to the 24 months before the next birth, and the formula raises (1 - 1.6%) to the power 24, one step per month, which treats the 1.6% as if it accrued every month. The interval cannot be as short as a month: Assumptions!B11 has 93% of women making their first visit before the third trimester, at least three months before delivery, and a first visit in the fourth or fifth month leaves four to five. Counting intervals instead of months, 24 months hold 24/n of them, and reinfection is 1 - 0.984^(24/n): 12.1% for n = 3, 7.4% for n = 5, 6.2% for n = 6, against the 32.1% in the cell. The word 'rough' in D16 covers the extrapolation, not a change of time unit, and nothing on the tab says the rate was meant as monthly. Benefits rows 30 to 33 multiply the benefit to later pregnancies by (1 - C16), so every result rises when the rate falls. The same cells are in GiveWell's original model of this programme (sources/17ivGP0KAT), whose three benefit tabs this workbook carries over unchanged.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with 'Treatment effects'!C16 set to =1-(1-C15)^(24/5): 'Results Top-up'!B39 16.20453995 -> 17.37817026 (+7.24%), 'Results Overall'!B40 10.53283395 -> 11.29404543 (+7.23%), and the cost per life saved falls 6.24% in both ('Results Top-up'!B35 1043.56621 -> 978.4732386). With n = 3 the two multiples rise 5.87% and 5.86%; with n = 6, 7.60% and 7.58%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
