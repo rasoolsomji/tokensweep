@@ -1,0 +1,94 @@
+{
+  "id": "voi-b89-trial-adjustments-reduce-treatment",
+  "snapshot": "329b917a40e0",
+  "unit": "voi-r0053-r0089",
+  "category": "logic-slip",
+  "cells": [
+    "VOI!B89",
+    "Simple VOI!B28:D28"
+  ],
+  "claim": "The adjustments for errors in future decisions, alternative trial funding and learning by other funders also scale the current program’s direct treatment benefits.",
+  "evidence": [
+    {
+      "cell": "VOI!B69",
+      "formula": "=SUMPRODUCT(B51:D51,B9:D9)+SUMPRODUCT(B59:D59,B9:D9)+SUMPRODUCT(B67:D67,B9:D9)"
+    },
+    {
+      "cell": "VOI!B75",
+      "formula": "=B74*B5*10^6*B10"
+    },
+    {
+      "cell": "VOI!B78",
+      "formula": "=B51+B59+B75+B67"
+    },
+    {
+      "cell": "VOI!B80",
+      "formula": "=B79/B10"
+    },
+    {
+      "cell": "VOI!B81",
+      "formula": "=sumproduct(B80:D80,B9:D9)"
+    },
+    {
+      "cell": "VOI!F84",
+      "value": "Key parameter. This captures the possibility that we: (i) draw a noisy/biased treatment effect from the trial, (ii) update our funding decisions according to the trial, (iii) make the wrong ex post decision as a result."
+    },
+    {
+      "cell": "VOI!F85",
+      "value": "Assumption. This could vary based on likelihood of funging for specific pilot/trial. We shouldn't be assuming trial would never be funded"
+    },
+    {
+      "cell": "VOI!F86",
+      "value": "Assumption. This parameter captures the idea that the trial we fund could update the funding decisions of other grantmakers/policymakers as well as our own. "
+    },
+    {
+      "cell": "VOI!B87",
+      "formula": "=sum(B84:B86)"
+    },
+    {
+      "cell": "VOI!B89",
+      "formula": "=B81*(1+B87)"
+    },
+    {
+      "cell": "Simple VOI!A24",
+      "value": "From learning value"
+    },
+    {
+      "cell": "Simple VOI!A25",
+      "value": "From direct benefits of program"
+    },
+    {
+      "cell": "Simple VOI!B25",
+      "formula": "=CEA!$B$156"
+    },
+    {
+      "cell": "Simple VOI!B26",
+      "formula": "=VOI!$B$87"
+    },
+    {
+      "cell": "Simple VOI!B28",
+      "formula": "=(SUM(B24:B25)*(1+B26))/B3/0.00335"
+    }
+  ],
+  "expected": "Apply the combined adjustment to information value and add the unadjusted direct value before dividing by grant cost and the benchmark.",
+  "proposed_fix": [
+    {
+      "cell": "VOI!B89",
+      "formula": "=B81+B87*B69/(B3*10^6*B10)"
+    },
+    {
+      "cell": "Simple VOI!B28:D28",
+      "formula": "=(B24*(1+B26)+B25)/B3/0.00335"
+    }
+  ],
+  "explanation": "The three explanations in F84:F86 concern what is learned, who would fund the research, and how funders use the results. Row 75 separately values services during the trial at the program CEA's already adjusted return. Even when the study always fails and no funding decisions change, varying B84, the risk of acting on a misleading result, changes the value of those services. Row 81 combines both components before applying the adjustment, and Simple VOI row 28 repeats the same operation. An overall grant discount is conceivable, but no note links the risk of acting on a result to treatment already delivered. Both tabs separate the two components up to this step.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py adjusting only the learning value moves VOI B89 and Simple VOI B30 from 20.01515326 to 20.90563976 (+4.45%). To isolate the effect I set VOI B33:D33 to 100% study failure. B69 then equals zero, but B89 is 8.014378496 and rises to 9.795351495 if B84 alone is removed. With learning alone adjusted, B89 is 8.904864995 at 100% failure. No changes to the switch probabilities or amounts in this test."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

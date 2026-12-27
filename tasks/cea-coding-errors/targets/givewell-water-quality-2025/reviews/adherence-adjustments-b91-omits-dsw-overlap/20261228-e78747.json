@@ -1,0 +1,37 @@
+{
+  "finding": "adherence-adjustments-b91-omits-dsw-overlap",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently when tracing the two DHS products. A63 and A90 have an identical explanation of dispenser overlap. B64 deducts B63, whereas B90 is orphaned despite being nonzero and the same Kenya survey rate being used. A circular dependency could explain a deliberate omission, but no note discloses one. I tested an exact solution for the model as described. From B29 = B25 + B28 - B102, B90 = B29/36 and the B99 weight on B91 in B102, solve for B91 as (36*B85*B89*B88-B25-B28+(B83*B98+B95*B101+B96*B100)/SUM(B98:B101))/(36-B99/SUM(B98:B101)).",
+  "impact_check": "Recalc returned #CYCLE! with direct subtraction. Using that algebraic form instead moves B90 to 0.007053368209, B91 from 0.4158441948 to 0.4087908265 and B102 from 0.09968234396 to 0.09913977717. Results summary!B3 goes from 4.269041758 to 4.276491996 (+0.175%), B7 from 11427.95839 to 11408.04931 and E3 from 5.275528027 to 5.276165097. This agrees closely with the frozen approximation.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!B64",
+      "formula": "=B58*B62*B61-B63"
+    },
+    {
+      "cell": "Adherence adjustments!B90",
+      "formula": "=1/(0.75*48)*B$29"
+    },
+    {
+      "cell": "Adherence adjustments!B91",
+      "formula": "=B85*B89*B88"
+    },
+    {
+      "cell": "Adherence adjustments!B29",
+      "formula": "=B25-B26+B28"
+    },
+    {
+      "cell": "Adherence adjustments!B26",
+      "formula": "=B102"
+    },
+    {
+      "cell": "Adherence adjustments!B102",
+      "formula": "=(B83*B98+B91*B99+B95*B101+B96*B100)/sum(B98:B101)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

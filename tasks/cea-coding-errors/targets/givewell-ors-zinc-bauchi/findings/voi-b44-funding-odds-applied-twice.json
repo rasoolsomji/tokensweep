@@ -1,0 +1,140 @@
+{
+  "id": "voi-b44-funding-odds-applied-twice",
+  "snapshot": "329b917a40e0",
+  "unit": "voi-r0053-r0089",
+  "category": "double-count",
+  "cells": [
+    "VOI!B44:D44",
+    "VOI!B54:D54",
+    "Simple VOI!B12:D12",
+    "Simple VOI!B17:D17"
+  ],
+  "claim": "The value of a funding switch is weighted twice by the probability of the original funding decision, once in the switch probability and again in the amount moved.",
+  "evidence": [
+    {
+      "cell": "VOI!A14",
+      "value": "Probability that we fund this program in the absence of study"
+    },
+    {
+      "cell": "VOI!B14",
+      "formula": "=B34*0.8"
+    },
+    {
+      "cell": "VOI!A27",
+      "value": "Assuming we fund this program in future, how much would fund per year? (millions)"
+    },
+    {
+      "cell": "VOI!B27",
+      "formula": "=B24*B25"
+    },
+    {
+      "cell": "VOI!B28",
+      "formula": "=B27*B14"
+    },
+    {
+      "cell": "VOI!F28",
+      "value": "Key parameter. For RCTs, this is the change in funding as a result of learning this is below the bar (in which case we move less to the program), conditional on updating toward believing this is below our bar."
+    },
+    {
+      "cell": "VOI!B29",
+      "formula": "=B27-B28"
+    },
+    {
+      "cell": "VOI!B39",
+      "formula": "=(1-B14)*B35"
+    },
+    {
+      "cell": "VOI!B40",
+      "formula": "=B14*B37"
+    },
+    {
+      "cell": "VOI!B41",
+      "formula": "=(B14*B35)+((1-B14)*B37)+B33"
+    },
+    {
+      "cell": "VOI!B44",
+      "formula": "=B29"
+    },
+    {
+      "cell": "VOI!B49",
+      "formula": "=(B47-B$8)*B$10*B44*10^6"
+    },
+    {
+      "cell": "VOI!B50",
+      "formula": "=B49*B39"
+    },
+    {
+      "cell": "VOI!B54",
+      "formula": "=B28"
+    },
+    {
+      "cell": "VOI!B57",
+      "formula": "=ABS(B55-B$8)*B$10*B54*10^6"
+    },
+    {
+      "cell": "VOI!B58",
+      "formula": "=B57*B40"
+    },
+    {
+      "cell": "Simple VOI!B7",
+      "formula": "=VOI!B14"
+    },
+    {
+      "cell": "Simple VOI!B9",
+      "formula": "=VOI!$B$27*1000000"
+    },
+    {
+      "cell": "Simple VOI!B11",
+      "formula": "=VOI!B39"
+    },
+    {
+      "cell": "Simple VOI!B12",
+      "formula": "=(1-B7)*B9"
+    },
+    {
+      "cell": "Simple VOI!B14",
+      "formula": "=PV(B6,B8,-((B13-B5)*0.00335*B12*B11))"
+    },
+    {
+      "cell": "Simple VOI!B16",
+      "formula": "=VOI!B40"
+    },
+    {
+      "cell": "Simple VOI!B17",
+      "formula": "=B7*B9"
+    },
+    {
+      "cell": "Simple VOI!B19",
+      "formula": "=PV(B6,B8,-((B5-B18)*0.00335*B17*B16))"
+    }
+  ],
+  "expected": "Use the full annual amount in row 27 conditional on a switch in either direction, keeping rows 39–41 as the event probabilities. Use the corresponding dollar amount in Simple VOI row 9.",
+  "proposed_fix": [
+    {
+      "cell": "VOI!B44:D44",
+      "formula": "=B27"
+    },
+    {
+      "cell": "VOI!B54:D54",
+      "formula": "=B27"
+    },
+    {
+      "cell": "Simple VOI!B12:D12",
+      "formula": "=B9"
+    },
+    {
+      "cell": "Simple VOI!B17:D17",
+      "formula": "=B9"
+    }
+  ],
+  "explanation": "Row 14 is the probability p of funding without a trial. Row 27 is the annual budget if funded. F28–29 describe expected amounts conditional on learning the result. They already average over the original decision, giving p times the budget below the bar and (1−p) times the budget above it. But the probabilities used in rows 50 and 58 are those of actual switches. Row 40 already requires original funding (p) and a below-bar result, while row 39 requires original nonfunding (1−p) and an above-bar result. Row 41 explicitly assigns unchanged decisions to a separate zero-value branch. Thus p or its complement enters squared. At the 8x bar the chance of switching away is 16.875%, already including a 50% original funding chance, but the model then values switching away at only half the $27.98m budget. No second independent partial funding decision is described. Simple VOI carries the same factors into both the amount and the probability.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py setting rows 44 and 54 to row 27 and Simple VOI rows 12 and 17 to row 9 raises VOI B69 from 347245.4514 to 779489.7546 and both VOI B89 and Simple VOI B30 from 20.01515326 to 34.95348148 (+74.6%). As a cross-check, retaining the expected amounts but applying only the study result probabilities in rows 50 and 58 (=B49*B35 and =B57*B37 filled across) gives exactly the same B69 and B89. Use one correction only."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
