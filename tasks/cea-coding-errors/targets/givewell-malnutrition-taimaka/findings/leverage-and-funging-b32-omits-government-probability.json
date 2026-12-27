@@ -1,0 +1,61 @@
+{
+  "id": "leverage-and-funging-b32-omits-government-probability",
+  "snapshot": "c58902d6af6b",
+  "unit": "leverage-and-funging-r0001-r0059",
+  "category": "logic-slip",
+  "cells": [
+    "Leverage and funging!B32"
+  ],
+  "claim": "The unfunded probability in B32 subtracts only philanthropic replacement from 100%, so any positive probability of government replacement makes B87 weight more than 100% of outcomes.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!A29",
+      "value": "Probability of scenarios in absence of Taimaka's spending"
+    },
+    {
+      "cell": "Leverage and funging!A30",
+      "value": "Scenario 1: Government costs would replace Taimaka's costs"
+    },
+    {
+      "cell": "Leverage and funging!B30",
+      "value": 0
+    },
+    {
+      "cell": "Leverage and funging!A31",
+      "value": "Scenario 2: Other philanthropic funders would replace Taimaka's costs"
+    },
+    {
+      "cell": "Leverage and funging!B31",
+      "value": 0.1
+    },
+    {
+      "cell": "Leverage and funging!A32",
+      "value": "Scenario 3: Distributions would go unfunded"
+    },
+    {
+      "cell": "Leverage and funging!B32",
+      "formula": "=1-B31"
+    },
+    {
+      "cell": "Leverage and funging!B87",
+      "formula": "=sumproduct(B30:B32,B84:B86)"
+    }
+  ],
+  "expected": "Compute the probability of no replacement as one minus both replacement probabilities.",
+  "proposed_fix": [
+    {
+      "cell": "Leverage and funging!B32",
+      "formula": "=1-SUM(B30:B31)"
+    }
+  ],
+  "explanation": "I found this while reviewing leverage-and-funging-b14-divides-by-taimaka-cost. The tab presents three mutually exclusive outcomes. Either government replaces the grant, other donors replace it, or the program goes unfunded. B87 applies SUMPRODUCT to all three probabilities without normalization. B30 is an entered judgment described as unlikely in A30's note, and the model explicitly values the government outcome in B84. Setting B30 to any positive probability leaves the other two weights summing to 100%. The older ALIMA template also assumes zero government replacement and omits it in the residual, which explains how this could go unnoticed.",
+  "impact": {
+    "size": "latent",
+    "basis": "With the default 0% in B30, recalc.py leaves Main CEA B63 at 8.737793073, Simple CEA F41 at 8.769484676 and Optionality B32 at 12.74588824. With a 5% government chance, weights are 5%, 10%, 90% and outputs are 8.746982337, 8.778707269 and 12.75461804. With the same 5% chance and corrected formula, B32 falls to 85% and outputs are 8.263512434, 8.293483841 and 12.29532163. All other formulas held fixed."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
