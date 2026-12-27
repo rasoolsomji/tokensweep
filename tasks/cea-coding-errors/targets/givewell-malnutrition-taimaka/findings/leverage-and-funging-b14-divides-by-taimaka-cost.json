@@ -1,0 +1,94 @@
+{
+  "id": "leverage-and-funging-b14-divides-by-taimaka-cost",
+  "snapshot": "c58902d6af6b",
+  "unit": "leverage-and-funging-r0001-r0059",
+  "category": "wrong-reference",
+  "cells": [
+    "Leverage and funging!B14"
+  ],
+  "claim": "Value per dollar spent on the programme (B14) divides the programme's total value by Taimaka's own annual cost (B16) instead of by total annual expenditure of all actors (B19), while rows 84 to 86 credit Taimaka with only its B16/B19 share of that value; the two halves of the adjustment use different bases.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!A14",
+      "value": "Units of value generated per dollar spent, before accounting for leverage/funging"
+    },
+    {
+      "cell": "Leverage and funging!B14",
+      "formula": "='Main CEA'!B51/B16"
+    },
+    {
+      "cell": "Leverage and funging!A16",
+      "value": "Taimaka, annual"
+    },
+    {
+      "cell": "Leverage and funging!A19",
+      "value": "Total expenditure, annual"
+    },
+    {
+      "cell": "Leverage and funging!B19",
+      "formula": "=sum(B16:B18)"
+    },
+    {
+      "cell": "Leverage and funging!B84",
+      "formula": "=(B$16/B$19)*'Main CEA'!B51-B79"
+    },
+    {
+      "cell": "Leverage and funging!B84",
+      "value": 982.6233672
+    },
+    {
+      "cell": "Leverage and funging!B67",
+      "value": -8093.352519
+    },
+    {
+      "cell": "Leverage and funging!B85",
+      "value": 1889.20488
+    },
+    {
+      "cell": "Leverage and funging!B72",
+      "value": -8999.934032
+    },
+    {
+      "source": "1sdCMECxGX",
+      "cell": "Leverage and funging!B14",
+      "formula": "='Main CEA'!B88/B20"
+    },
+    {
+      "source": "1sdCMECxGX",
+      "cell": "Leverage and funging!A20",
+      "value": "Total expenditure, annual"
+    },
+    {
+      "source": "1sdCMECxGX",
+      "cell": "Leverage and funging!B95",
+      "formula": "=(B$16/B$20)*'Main CEA'!B88-B90"
+    },
+    {
+      "source": "1tytvmV_32",
+      "cell": "Malaria Consortium!B160",
+      "formula": "=B159/B14"
+    },
+    {
+      "source": "1tytvmV_32",
+      "cell": "Malaria Consortium!A14",
+      "value": "Total amount spent on the program by all contributors"
+    }
+  ],
+  "expected": "B14 should be the programme's total annual value divided by total annual expenditure by all actors, ='Main CEA'!B51/B19 (0.02803 in place of 0.03249), as in the ALIMA model this tab was built from and in GiveWell's 2022 CEA.",
+  "proposed_fix": [
+    {
+      "cell": "Leverage and funging!B14",
+      "formula": "='Main CEA'!B51/B19"
+    }
+  ],
+  "explanation": "The tab values changes in other actors' spending at B14 units per dollar (rows 54 to 63), then in rows 84 to 86 gives Taimaka its share of total value, (B16/B19) x 'Main CEA'!B51, less those changes. That structure works only if B14 is value per dollar of total programme spending, because 'Main CEA'!B51 is the value produced by everything spent on the programme (Taimaka's $1,595,995 a year plus the government's $253,638 in B17). B14 instead divides by B16, Taimaka's cost alone, so it is 15.9% too high (B19/B16) for the use made of it. Three things show this is a slip and not a choice. (1) The earlier ALIMA model built on the same template (sources/1sdCMECxGX, the same tab) has ='Main CEA'!B88/B20 in B14, where row 20 is 'Total expenditure, annual', and otherwise the same formulas, including (B$16/B$20)*'Main CEA'!B88 in the net rows. (2) The GiveWell CEA the notes cite for the counterfactual values (sources/1tytvmV_32) computes value per dollar as total value over 'Total amount spent on the program by all contributors'. (3) An identity that holds in both of those models fails here. If another funder would replace Taimaka's spending in full (scenarios 1 and 2), the programme happens anyway, so the value of Taimaka's spending is just what the replacing funder would have done with the money: B16 times the counterfactual value per dollar, which is 8,093.35 for scenario 1 (the size of B67) and 8,999.93 for scenario 2 (the size of B72). The tab gives 982.62 and 1,889.20. In scenario 2 it values the replacing funder's $1,595,995 at 51,854, the whole programme's value including the government-funded part, while crediting Taimaka's identical $1,595,995 with 44,744. In scenario 3 (programme would not happen) the tab gives 51,698, more than the programme's whole value of 51,854 less the 1,286 the government would have produced elsewhere (50,568). With B14 divided by B19, recalc.py gives exactly 8,093.35, 8,999.93 and 50,568.20 for the three scenarios. The errors partly offset in the weighted total because scenario 3 has 90% of the weight.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with 'Leverage and funging'!B14 set to ='Main CEA'!B51/B19: B87 46717.34004 -> 46411.37038, 'Main CEA'!B63 8.737793073 -> 8.680565937 (-0.655%), 'Simple CEA'!F41 8.769484676 -> 8.712049979 (-0.655%), Optionality!B32 12.74588824 -> 12.69152246 (-0.427%). The leverage and funging adjustment in 'Main CEA'!B53 moves from 0.9009 to 0.8950."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

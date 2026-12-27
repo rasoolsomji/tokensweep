@@ -1,0 +1,64 @@
+{
+  "id": "leverage-and-funging-a3-years-2023-2025",
+  "snapshot": "c58902d6af6b",
+  "unit": "leverage-and-funging-r0001-r0059",
+  "category": "label-mismatch",
+  "cells": [
+    "Leverage and funging!A3:A6",
+    "Treatment change!A3:A4",
+    "Treatment change!A6:A7",
+    "Treatment change!A14:A17"
+  ],
+  "claim": "The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!A4",
+      "value": "Number of children with SAM who change from no treatment to Taimaka, 2023-2025"
+    },
+    {
+      "cell": "Leverage and funging!B4",
+      "formula": "='Treatment change'!B15"
+    },
+    {
+      "cell": "Treatment change!A4",
+      "value": "Number of severe acute malnutrition (SAM) cases treated, 2023-2025"
+    },
+    {
+      "cell": "Treatment change!B4",
+      "formula": "=B55"
+    },
+    {
+      "cell": "Treatment change!A55",
+      "value": "Total, 2025-2027"
+    },
+    {
+      "cell": "Treatment change!B55",
+      "formula": "=SUM(B51:B53)"
+    },
+    {
+      "cell": "Treatment change!A51",
+      "value": "2025, Total patients"
+    },
+    {
+      "cell": "Treatment change!A53",
+      "value": "2027, Total patients"
+    },
+    {
+      "source": "1sdCMECxGX",
+      "cell": "Treatment change!A4",
+      "value": "Number of SAM cases treated, 2023-2025"
+    }
+  ],
+  "expected": "The labels should say 2025-2027, the three grant years the counts cover.",
+  "proposed_fix": [],
+  "explanation": "'Treatment change'!B4, labelled 'Number of severe acute malnutrition (SAM) cases treated, 2023-2025', is =B55, and row 55 is 'Total, 2025-2027', the sum of the rows '2025, Total patients' (14,120), '2026, Total patients' (19,160) and '2027, Total patients' (20,160). Rows 7 and 14 to 17 of that tab derive from B4, and 'Leverage and funging' rows 3 to 6 copy rows 14 to 17 with the same labels. So every one of these rows holds a 2025 to 2027 figure under a 2023-2025 label. The grant is for 2025 to 2027, and the costs the counts are set against ('Costs'!B1, divided by 3 in 'Leverage and funging'!B16 with the note 'We average costs over the projected 3-year span of this grant') are for the same three years. The years in the labels are those of the earlier ALIMA model this workbook was built from (sources/1sdCMECxGX, where the same rows read '2023-2025' and the period was right); they were not updated when the Taimaka projections were put in. The numbers are for the right period and the division by 3 is right, so nothing changes in the result.",
+  "impact": {
+    "size": "none",
+    "basis": "Only label text is wrong. The values under the labels are the 2025 to 2027 projections that the model intends to use, and 'Main CEA'!B63 does not depend on label cells."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
