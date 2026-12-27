@@ -1,0 +1,29 @@
+{
+  "finding": "burkina-faso-b60-omits-usaid",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read the labels of rows 26 to 36 and 59 to 75 of the Burkina Faso tab and the formulas the finding quotes. Five budget lines feed C36: rows 27, 28 and 30 are labelled 'World Bank ... budget', rows 32 and 34 'World Bank/USAID ... budget' (their source cells, 'Budgets of other organizations'!E48 and E49, carry the note 'Includes World Bank and USAID spending'), and the total in row 36 is labelled 'Estimate of World Bank/USAID spending for all campaign rounds'. Row 64 divides that whole total, after the allocation in row 60, by children covered, and is labelled 'The World Bank's total cost per child covered per supplementation round'; row 60 is 'Proportion of the World Bank's costs to attribute to Helen Keller-supported areas', and its note speaks only of the World Bank. So the labels of the inputs were brought up to date when USAID money entered the last two rounds, and the labels of the two rows that use the total were not. A reader of row 64 takes 0.1086 dollars per child as the World Bank's contribution when it is the World Bank's and USAID's together. The calculation itself is what the authors meant, since row 73 reports the result under 'other philanthropic actors' without naming either funder. I weighed whether this is only an imprecise label. It names one funder for an amount the workbook elsewhere attributes to two, in a table whose purpose is to say who pays what, so I count it as a mismatch, though a slight one: the combined figure is still mostly World Bank money, and no number changes. Hence medium confidence. Category and impact (none) are right.",
+  "impact_check": "recalc.py --watch: Burkina Faso!C36 1457886, C64 0.108645196, C73 0.07540756498. Relabelling rows 60 and 64 changes none of them, nor the shares the vitamin A model copies from Summary.",
+  "evidence": [
+    {
+      "cell": "Burkina Faso!B36",
+      "value": "Estimate of World Bank/USAID spending for all campaign rounds, 2022-mid-2024"
+    },
+    {
+      "cell": "Burkina Faso!B64",
+      "value": "The World Bank's total cost per child covered per supplementation round"
+    },
+    {
+      "cell": "Burkina Faso!C64",
+      "formula": "=C36*C60/C41"
+    },
+    {
+      "cell": "Burkina Faso!B32",
+      "value": "World Bank/USAID 2023 budget, second vitamin A supplementation round"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

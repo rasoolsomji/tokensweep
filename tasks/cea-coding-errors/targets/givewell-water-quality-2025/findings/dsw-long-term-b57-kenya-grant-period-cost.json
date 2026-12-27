@@ -1,0 +1,70 @@
+{
+  "id": "dsw-long-term-b57-kenya-grant-period-cost",
+  "snapshot": "fee8660dd59e",
+  "unit": "dsw-long-term-r0041-r0089",
+  "category": "wrong-reference",
+  "cells": [
+    "DSW_long term!B57"
+  ],
+  "claim": "In the long-term tab, the cost per person for Kenya (B57) imports the grant-period cost (Costs!D37 of the cost workbook, $1.568) while Uganda and Malawi (C57, D57) import the long-term cost from row 68 of the same tab; the long-term figure for Kenya is in Costs!D68 ($1.502).",
+  "evidence": [
+    {
+      "cell": "DSW_long term!B57",
+      "value": 1.567857219
+    },
+    {
+      "cell": "DSW_long term!C57",
+      "value": 1.138558651
+    },
+    {
+      "cell": "DSW_long term!D57",
+      "value": 1.855471782
+    },
+    {
+      "cell": "DSW!B57",
+      "value": 1.567857219
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!D37",
+      "value": 1.567857219
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!D68",
+      "value": 1.501611408
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!C68",
+      "value": 1.138558651
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!B68",
+      "value": 1.855471782
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!D38",
+      "formula": "=D37/D68"
+    }
+  ],
+  "expected": "B57 should import Costs!D68, the long-term average cost per person for Kenya, as C57 and D57 import C68 and B68.",
+  "proposed_fix": [
+    {
+      "cell": "DSW_long term!B57",
+      "value": 1.501611408
+    }
+  ],
+  "explanation": "The three cells of row 57 are IMPORTRANGE formulas into GiveWell's cost workbook (sources/1WrgeAdKHt). As recovered in the snapshot, C57 asks for \"Costs!c68\" and D57 for \"Costs!b68\"; B57 asks for \"Costs!d37\". In that tab columns B, C and D are Malawi, Uganda and Kenya; row 37 is 'Average cost per person, per year' in the block headed 'Cost per dispenser per year, during grant', and row 68 is 'Average cost per person, per year' at the end of the long-term block, where start-up and exit costs are spread over ten maintenance years. Row 68 has a Kenya value, D68 = 1.501611408, and the workbook itself compares the two for Kenya in D38 (=D37/D68, 104%). So the long-term tab uses the long-term cost for two countries and the grant-period cost for the third. The grant-period tab, DSW, imports d37, c37 and b37, all from one row, and B57 here is the same formula as DSW!B57: it was not changed when C57 and D57 were repointed. The 2022 public model (sources/1dxRfhPnTB) took all three long-term costs from a single row (its DSW!B74:D74 import Costs!d61, c61 and b61 of the earlier cost workbook, with a Kenya figure different from its short-term one). I looked for a reason to treat Kenya differently: the note on A57 is the same generic citation as in DSW, and the note on Results summary!A4 says the long-term estimate 'amortizes start-up costs over a longer period (13 years in total)' without excepting Kenya. Kenya has no new dispensers, but its long-term cost still differs from the grant-period one (four budgeted maintenance years against ten plus an exit phase), which is why the cost workbook computes it. The proposed fix is given as the value to import; in the live sheet it is the reference \"Costs!d68\".",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'DSW_long term!B57=1.501611408': DSW_long term!B128 and Results summary!B4 (long-term cost-effectiveness, Kenya) 4.27485017 -> 4.404652395 (+3.04%); Results summary!E4 (overall, long term) 5.85702974 -> 5.873329692 (+0.278%); C4, D4 and rows 3 and 7 unchanged. The change is smaller than the 4.4% difference in cost because the funging deduction in rows 120 to 123 also scales with row 57."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

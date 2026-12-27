@@ -1,0 +1,33 @@
+{
+  "finding": "summary-e28-runouts-versus-sessions",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Followed the cell and recounted the extract. Summary row 28 is labelled '% of disbursement sessions with runouts of any vaccine'. Its later columns F to J average source row 33, '% disbursements days with ANY runouts', a share of days. The trial-period cell E28 is ='Mid 2020 results '!C69, which is C63/C65*100 with C63 = SUM of the 'Ranouts' column of 'Source vaccine supply (12)', labelled there, correctly, 'Runouts per 100 disbursement days'. That is events per 100 days, not the share of days with at least one. From snapshot/cells I counted the extract (rows 7 to 1837): 1,831 clinic-day rows, all distinct clinic and date pairs; the runout column sums to 515, 362 rows have a runout and 88 have more than one. So 515/24,685 = 2.086 per 100 days is what E28 shows, and 362/24,685 = 1.466% is the share of days the label promises and the later columns report. The same extract confirms that the workbook itself treats the two measures as different for stockouts: the stockout column sums to 2,017 (Summary E21, per 100 sessions, via C60) and has 1,597 non-zero rows, which is the number of sessions with a stockout that 'Mid 2020 results '!C71 takes from the monthly table for Summary E24. For runouts only the event rate was carried into the summary, under the share label. I see no innocent reading: the comparison across row 28 sets an event rate beside shares. unit-mismatch with impact latent is right, and the proposed COUNTIF reproduces 1.466.",
+  "impact_check": "By hand from the extract: 362/24685*100 = 1.466477618 against the stored 515/24685*100 = 2.086287219 in Summary through Dec 2023!E28, a fall of 0.62 points (30%). trace.py earlier showed nothing reads the supply-side rows of the summary; the model's inputs come from Summary through Dec 2023!I34 and Source Indicators through Dec 2!X37, which do not depend on it.",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!E28",
+      "formula": "='Mid 2020 results '!C69"
+    },
+    {
+      "cell": "Mid 2020 results !C69",
+      "formula": "=C63/$C$65*100"
+    },
+    {
+      "cell": "Mid 2020 results !C63",
+      "formula": "=SUM('Source vaccine supply (12)'!D7:D1837)"
+    },
+    {
+      "cell": "Mid 2020 results !C71",
+      "formula": "=SUM('Source vaccine supply (22)'!B40:B68)"
+    },
+    {
+      "cell": "Source vaccine supply (12)!D1836",
+      "value": 3
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
