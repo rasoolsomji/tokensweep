@@ -1,0 +1,48 @@
+{
+  "unit": "vaccine-efficacy-r0043-r0087",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read every row 43:87; unit.py shows one formula pattern across I:AK in each formula row. Identified each input the formulas read by following rows 23 to 41 of the tab back to Inputs rows 117 to 138 and reading their labels: H25:H30 are the RTS,S efficacies for 0-6, 6-18 and over 18 months at high and at low/moderate transmission; H31:H32 the R21 efficacies at 1-3 and 4-6 months; H33:H36 the RTS,S three- and four-dose efficacies at 19-30 and 31-46 months; H37:H41 the two-dose factor and the four weights. With those, checked rows 55 to 59 (three doses), 47 to 51 (four doses: the first year equals three doses, later years apply the four-dose to three-dose risk ratio for the matching window) and 63 (two doses) term by term, and reproduced the Angola values by hand (0.71, 0.4407, 0.2552, 0.1370, 0.0736; 0.4443, 0.2206, 0.1184; 0.284). Rows 71 to 77 and 84 to 87 against the labels of Malaria mortality rows 65 to 70 (the 6-18 month share is split evenly into rows 72 and 73); row 80 against Inputs row 144; row 82 against its note. Checked that rows 90 to 92 pair the six efficacy periods with the six age rows 82 to 87 in order, and that row 101 weights the periods 6, 6, 12, 12, 12, 12 months. Row 44 is 'Medium' in all 29 columns.",
+  "not_checked": "The trial figures in Inputs rows 117 to 133 were not checked against the papers (not in sources/). I did not audit rows 88 to 110 beyond how they read my rows.",
+  "findings": [
+    "vaccine-efficacy-i104-first-year-omits-months-7-12"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine efficacy!I56:AK58",
+      "suspicion": "For 'Medium' transmission the formulas average the high-transmission ratio with the ratio that Inputs labels 'low/moderate transmission', although moderate is already part of the second group; every one of the 29 columns is 'Medium', so this branch decides the whole model.",
+      "why_dismissed": "The three-way IFS is written out deliberately and the category is a GiveWell judgement (Inputs!AM114 'GW guesstimate'); treating medium as halfway is a modelling choice I cannot show to be unintended. A person may still want to look, since the 'High' and 'Low' branches are never used."
+    },
+    {
+      "cells": "Vaccine efficacy!I55:AK55",
+      "suspicion": "First-half-year efficacy averages the high and low/moderate RTS,S figures for every country, without the transmission switch used in the later rows.",
+      "why_dismissed": "With every column 'Medium' the switch would give the same average; no number would differ."
+    },
+    {
+      "cells": "Vaccine efficacy!I51:AK51",
+      "suspicion": "The label of Inputs row 138 speaks of the 'year-2 dose-4 increment' while the formula uses the 31-46 month window (H36 and H34), which is the third year after the primary series.",
+      "why_dismissed": "Counted from the fourth dose at month 12, months 25 to 36 are the second year, and row 50 uses the same window; the wording is ambiguous, the formula consistent."
+    },
+    {
+      "cells": "Vaccine efficacy!I71:AK71, Vaccine efficacy!I74:AK77, Vaccine efficacy!I81:AK81",
+      "suspicion": "Nothing reads these rows.",
+      "why_dismissed": "Rows 84 to 87 read Malaria mortality directly and row 81 is a stated zero (note on E81); display rows."
+    },
+    {
+      "cells": "Inputs!AD144",
+      "suspicion": "Vaccine efficacy!AD80 reads Inputs!AD144, which is a typed 0.25 where the other country columns of that row are =$H144.",
+      "why_dismissed": "The README says the 'Other eligible countries' column is typed in many Inputs rows; the value equals the others today. It would not follow a change to Inputs!H144, which belongs to whoever audits that Inputs row."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vaccine efficacy!I104:AK108",
+      "note": "I filed row 104. Rows 105 to 108 read the matching periods; I did not check anything else in rows 88 to 110."
+    }
+  ],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

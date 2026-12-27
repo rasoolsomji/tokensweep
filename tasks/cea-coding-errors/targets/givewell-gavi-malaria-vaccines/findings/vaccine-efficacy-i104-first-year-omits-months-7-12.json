@@ -1,0 +1,57 @@
+{
+  "id": "vaccine-efficacy-i104-first-year-omits-months-7-12",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "vaccine-efficacy-r0043-r0087",
+  "category": "range-error",
+  "cells": [
+    "Vaccine efficacy!I104:AK104"
+  ],
+  "claim": "The illustrative row 'Estimated vaccine efficacy, months 0-12 after primary series' (I104:AK104) is built only from the months 0-6 rows (47, 55 and 63) and leaves out the months 7-12 rows (48, 56 and 64), so it shows first-half-year efficacy under a first-year label, about 22 to 24% above the first-year average.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!E104",
+      "value": "Estimated vaccine efficacy, months 0-12 after primary series"
+    },
+    {
+      "cell": "Vaccine efficacy!I104",
+      "formula": "=I47*I$15+I55*I$16+I63*I$17"
+    },
+    {
+      "cell": "Vaccine efficacy!E47",
+      "value": "Estimated vaccine efficacy, months 0-6 after primary series"
+    },
+    {
+      "cell": "Vaccine efficacy!E48",
+      "value": "Estimated vaccine efficacy, months 7-12 after primary series"
+    },
+    {
+      "cell": "Vaccine efficacy!I48",
+      "formula": "=I56"
+    },
+    {
+      "cell": "Vaccine efficacy!I105",
+      "formula": "=I49*I$15+I57*I$16+I65*I$17"
+    },
+    {
+      "cell": "Vaccine efficacy!I101",
+      "formula": "=(SUMPRODUCT(I47:I52,{6;6;12;12;12;12})*I15 + SUMPRODUCT(I55:I60,{6;6;12;12;12;12})*I16 + SUMPRODUCT(I63:I68,{6;6;12;12;12;12})*I17)/60*(1+$H97)*(1+$H98)"
+    }
+  ],
+  "expected": "Row 104 should average the months 0-6 and months 7-12 efficacy of each dose group before weighting by the share of children in that group, as row 101 does when it gives the two half-years six months each.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine efficacy!I104:AK104",
+      "formula": "=AVERAGE(I47,I48)*I$15+AVERAGE(I55,I56)*I$16+AVERAGE(I63,I64)*I$17"
+    }
+  ],
+  "explanation": "Came across this just below my unit (rows 43 to 87) while checking what reads the efficacy rows. Each dose group has six efficacy rows: months 0-6, 7-12, 13-24, 25-36, 37-48 and 49-60 after the primary series (rows 47 to 52 for four doses, 55 to 60 for three, 63 to 68 for two). The illustrative block in rows 104 to 108 collapses the three groups into one series, weighting by the share of children in each group (rows 15 to 17), and has five rows labelled months 0-12, 13-24, 25-36, 37-48 and 49-60. Rows 105 to 108 each read the matching period: 49/57/65, 50/58/66, 51/59/67 and 52/60/68. Row 104, the 0-12 month row, reads 47/55/63, which are the months 0-6 rows; the months 7-12 rows 48, 56 and 64 are read by no row of the block. Efficacy falls sharply between the two half-years (0.71 to 0.44 for three or four doses, 0.284 to 0 for two), so the row overstates first-year efficacy. The likely history is that the first year was once a single row and was later split in two (the weight for months 7-12, Inputs row 135, is a separate input) without this row being updated. The main calculations handle the split correctly: rows 90 to 92 pair the six periods with six age groups, and row 101 weights the two half-years by six months each. If instead the label is the stale side and the row is meant to show months 0-6, the block skips months 7-12 altogether; either way the row does not show what it says.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with the proposed formula across I104:AK104: Vaccine efficacy!I104 0.3865915097 -> 0.2924255255 (-24.4%), J104 0.4289448204 -> 0.3296001966 (-23.2%), K104 0.4768451321 -> 0.3710380564 (-22.2%). trace.py shows no cell reads row 104, and CEA!H5, I5 and J5 are unchanged (10.38130652, 7.422440055, 13.27960498). The displayed illustrative figures are wrong today; no result is affected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
