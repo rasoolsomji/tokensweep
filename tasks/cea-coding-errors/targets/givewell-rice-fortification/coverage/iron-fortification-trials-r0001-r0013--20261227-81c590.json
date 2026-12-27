@@ -1,0 +1,26 @@
+{
+  "unit": "iron-fortification-trials-r0001-r0013",
+  "snapshot": "fe3176cec114",
+  "completed": true,
+  "checked": "Every row. Lookups: with a read-only script over snapshot/cells/09-gbd-2021-estimates.tsv I redid each lookup by hand, including the QUERY cells that recalc.py cannot recompute. M3:M7 and M11:M12 (FILTER on the table at AU:BE by location, year, age group, unit and cause): each of the 14 filters matches exactly one row, the table holds only anaemia YLDs for both sexes so the conditions left out of the filter cannot pick up a second row, and the seven ratios equal the stored values to ten digits. N3:N7 (QUERY on N4:X1000): one matching row each for numerator and denominator, table ends at row 723 so the range covers it, ratios equal the stored values. P3:P7 (QUERY on AJ4:AS1000, no condition on measure, metric or year): the table has a single measure, metric and year, so each query returns one row; the five ratios equal the stored values. Weights: H3:H7 sum to 1.000 and I3:I7 with I11:I12 sum to 100.000003%. Recomputed M8 (0.691437) and M13 (0.652493) by hand; M13's two arrays line up row for row. Years in J4, J5, J6 and J12 agree with the quotations in their notes. Compared the whole tab with the copy in targets/givewell-iron-folic-acid: all 145 cells are identical. trace.py: only M13 is read (Iron fortification CEA!E33:F33). No finding.",
+  "not_checked": "The typed study details against Field et al. 2021 and Tetanye et al. 2020, and the inflammation ratings in columns O and R against Petry et al. 2016: none of these is in the snapshot. That covers the years in J3, J7 and J11, which have no note, the Field weights in column H and the meta-analysis weights in column I (from R code the note links to). Whether each trial's population is best matched by the GBD age group typed in column K is judgement.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Iron fortification trials!P3:P7, Q3:Q7",
+      "suspicion": "The adjustment for children aged 5 to 14 relative to under-5s is applied to every trial, including Dad et al. (adolescent girls) and Nestel et al. (all ages, including women).",
+      "why_dismissed": "The header of Q says it is the rating for children under 15 and the note on P1 explains the purpose; R holds the women's rating beside it. Nothing reads these columns or their averages."
+    },
+    {
+      "cells": "Iron fortification trials!J1",
+      "suspicion": "The note on the header says the year is used for 'the proportion of anemia caused by iron deficiency (column K)', but that proportion is in columns M and N; K is the age group.",
+      "why_dismissed": "A stale column letter inside a note; the meaning is clear and no number is involved. Not worth a finding."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. This tab is cell-for-cell identical to 'Iron fortification trials' in targets/givewell-iron-folic-acid; the picker could offer such twin units as one, or carry coverage across.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
