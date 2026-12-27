@@ -1,0 +1,129 @@
+{
+  "id": "intermediate-import-numbers-d10-figures-pasted-one-row-too-high",
+  "snapshot": "373229c34bfd",
+  "unit": "intermediate-import-numbers-r0001-r0018",
+  "category": "transcription-error",
+  "cells": [
+    "Intermediate - Import Numbers!D9:D11"
+  ],
+  "claim": "In the column of imports from non-agreement countries, two figures were copied one row too high. The FAO Aggregate tab gives 0 tonnes for dried milk and 837 tonnes for non-chicken birds (and no row at all for condensed milk). Import Numbers shows 0 against condensed milk, 837 against dried milk, and nothing against non-chicken birds. The 837 tonnes of poultry are therefore counted as dried milk.",
+  "evidence": [
+    {
+      "cell": "Intermediate - Import Numbers!A9",
+      "value": "Milk (condensed)"
+    },
+    {
+      "cell": "Intermediate - Import Numbers!D9",
+      "value": 0
+    },
+    {
+      "cell": "Intermediate - Import Numbers!A10",
+      "value": "Milk (dried)"
+    },
+    {
+      "cell": "Intermediate - Import Numbers!D10",
+      "value": 837
+    },
+    {
+      "cell": "Intermediate - Import Numbers!A11",
+      "value": "Non-chicken birds"
+    },
+    {
+      "cell": "Intermediate - Import Numbers!E10",
+      "value": 0
+    },
+    {
+      "cell": "Intermediate - Import Numbers!E11",
+      "value": 43
+    },
+    {
+      "cell": "Intermediate - Import Numbers!B18",
+      "value": "Columns B to E copied and pasted from \"Intermediate - FAO Aggregate\""
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!B34",
+      "value": "Milk (dried)"
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!C34",
+      "value": 0
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!D34",
+      "value": "nonsigned"
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!B35",
+      "value": "Non-chicken birds"
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!C35",
+      "value": 837
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!D35",
+      "value": "nonsigned"
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!B45",
+      "value": "Milk (dried)"
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!C45",
+      "value": 0
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!B46",
+      "value": "Non-chicken birds"
+    },
+    {
+      "cell": "Intermediate - FAO Aggregate!C46",
+      "value": 43
+    },
+    {
+      "cell": "Intermediate - Import Numbers!K10",
+      "formula": "=D10*$H10"
+    },
+    {
+      "cell": "Main - Effectiveness!I15",
+      "formula": "='Intermediate - Import Numbers'!K10"
+    },
+    {
+      "cell": "Main - Effectiveness!I37",
+      "formula": "=I15*$C$24"
+    },
+    {
+      "cell": "Main - Effectiveness!I37",
+      "value": 8707.311
+    },
+    {
+      "cell": "Main - Effectiveness!I41",
+      "value": 24474.161
+    },
+    {
+      "cell": "Main - Effectiveness!I45",
+      "value": 2897.722117
+    }
+  ],
+  "expected": "D10 (dried milk) 0 and D11 (non-chicken birds) 837, as in the FAO Aggregate tab; D9 (condensed milk) blank. Dried milk then adds nothing to scenario 3, and the dairy cows needed for that scenario are 1,867, not 2,898.",
+  "proposed_fix": [
+    {
+      "cell": "Intermediate - Import Numbers!D10",
+      "value": 0
+    },
+    {
+      "cell": "Intermediate - Import Numbers!D11",
+      "value": 837
+    }
+  ],
+  "explanation": "The note in B18 says columns B to E were copied and pasted from the FAO Aggregate tab. I compared all 56 cells with that tab: 53 agree, and the three that do not are these, in consecutive rows of one column. The aggregate has no line for condensed milk in this scenario, so the list is one row shorter there, and the values below the gap were pasted without leaving the gap. The neighbouring column confirms the reading: for countries that are both lower-welfare and non-agreement the aggregate gives 0 for dried milk and 43 for non-chicken birds, and Import Numbers has those in the right rows (E10 and E11), and 43 tonnes of a subset cannot belong to a product whose wider total is blank. Dried milk is multiplied by 10.4 to get milk equivalent, so the misplaced 837 tonnes become 8,707 tonnes of milk, 36% of scenario 3's dairy. Non-chicken birds are switched off by the correction factor in H11, so the missing 837 there changes nothing.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with D10 = 0 and D11 = 837: Main - Effectiveness!I41 24474.161 -> 15766.85 and I45 2897.722117 -> 1866.783093 (-35.6%); the share of dairy cows in scenario 3, Main - Key Outputs!E14, 0.0001569299774 -> 0.0001011037545; the result Main - Key Outputs!E24 1.474602503 -> 1.474520173 (-0.006%), because dairy cows are a very small part of the total. Other scenarios unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
