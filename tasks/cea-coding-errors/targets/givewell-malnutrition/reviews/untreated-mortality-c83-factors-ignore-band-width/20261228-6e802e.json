@@ -1,0 +1,49 @@
+{
+  "finding": "untreated-mortality-c83-factors-ignore-band-width",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A check with one ninth of admissions in the six-month band and two ninths apiece in each year-long band isolates the normalization. That matches the uniform monthly exposure implicit in B11's 60/54 conversion. B27 should then recover B11, yet it gives 0.03330630745 against 0.03631015933. Weighting the denominator by band length restores 0.03631015933 exactly. Annualizing the youngest rate in B74 changes its units but does not double the exposed population. Taimaka repeats the arithmetic, so deliberate approximation is possible. The cited ceiling workbook also permits a more specific impact test than leaving the whole adjustment uncertain.",
+  "impact_check": "recalc.py with B83/((B$83+2*SUM(B$84:B$87))/9) filled down raises B27 from 0.04562879733 to 0.0497439983 with actual admissions. Main CEA B99/C99 move from 10.85888834/17.96206413 to 11.61131244/19.64005896 and Simple CEA F35 from 6489.398518 to 6063.45012. I also transferred corrected B43,D43,B44,D44 into source 1CyRG_r3ZK, MR ceiling analysis (combined p B20:C21, which explicitly cites the model. B31 goes from 0.4120412546 to 0.3937457492, holding the standard protocol's unpublished inputs fixed. Using 0.39 at the original precision in Main CEA B6 and 0.39*0.9 in C6 with the corrected factors gives 11.16153948/18.64081365 (+2.79%/+3.78%) and F35 6307.683789. Updating both protocols could change that offset.",
+  "evidence": [
+    {
+      "cell": "Untreated mortality!B11",
+      "formula": "=(60/54)*B10*B9"
+    },
+    {
+      "cell": "Untreated mortality!B17",
+      "formula": "=B$11*B12"
+    },
+    {
+      "cell": "Untreated mortality!B27",
+      "formula": "=SUMPRODUCT(B17:B21,B22:B26)"
+    },
+    {
+      "cell": "Untreated mortality!A74",
+      "value": "6-11 (annualized)"
+    },
+    {
+      "cell": "Untreated mortality!B74",
+      "formula": "=B73*2"
+    },
+    {
+      "cell": "Untreated mortality!C83",
+      "formula": "=B83/AVERAGE(B$83:B$87)"
+    },
+    {
+      "cell": "Untreated mortality!C87",
+      "formula": "=B87/AVERAGE(B$83:B$87)"
+    },
+    {
+      "cell": "Main CEA!B6",
+      "value": 0.41
+    },
+    {
+      "cell": "Main CEA!C6",
+      "formula": "=0.41*0.9"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
