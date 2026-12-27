@@ -1,0 +1,45 @@
+{
+  "finding": "exit-date-k26-discount-starts-a-year-early",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently rebuilding all 13 time series. Each grant has three years at the same per-child value, then an exponent of two in the first year after the grant. For the later grants the shifted year reference B26 in CE27 still gives 2027 minus 2025. Discounting from the midpoint might make sense if applied throughout, but it does not implement the stated first year after the end of the grant and would also discount the final grant year. I preserved the three flat years and counted from the final one.",
+  "impact_check": "I reset each existing-state exponent to current year less B25 and each prospective one to current year less B26. Recalc moved K26 from 7.153434431 to 7.189201603 and CE27 from 3.382094503 to 3.399004975. Kano and Katsina exited in 2034 and 2038 instead of 2033 and 2037. BOTEC I4 went from 0.08381382087 to 0.07916439537 and J4 from 0.05695775338 to 0.05532025255. N4:Q4 did not move. The affected states do not supply those four model inputs.",
+  "evidence": [
+    {
+      "cell": "Exit Date!K25",
+      "formula": "=K24"
+    },
+    {
+      "cell": "Exit Date!K26",
+      "formula": "=K$23*(1/((1+$J$8)^($B26-$B$24)))"
+    },
+    {
+      "cell": "Exit Date!B24",
+      "value": 2025
+    },
+    {
+      "cell": "Exit Date!B25",
+      "value": 2026
+    },
+    {
+      "cell": "Exit Date!B26",
+      "value": 2027
+    },
+    {
+      "cell": "Exit Date!CE26",
+      "formula": "=CE25"
+    },
+    {
+      "cell": "Exit Date!CE27",
+      "formula": "=CE$24*(1/((1+$J$8)^($B26-$B$24)))"
+    },
+    {
+      "cell": "Exit Date!B27",
+      "value": 2028
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

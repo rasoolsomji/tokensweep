@@ -1,0 +1,44 @@
+{
+  "unit": "exit-date-r0001-r0049",
+  "snapshot": "29c81d121ad3",
+  "completed": true,
+  "checked": "Checked all 2544 formulas by pattern and year and reconstructed 347 state-years from the coverage, cost, effect and value inputs. Reconciled all thirteen midpoint values, first below-threshold years, enrollments, incremental vaccinations and period returns to rows 14–18. Checked the nine embedded state lookups. Ran whence and checked the four prospective states against 1QMxEUilbd, zeroing the four row 226 adjustments in that source before dividing row 239 by 36. Compared projected exits and cohort sizes with the downstream BOTEC, repeated the discount, reference and Kebbi findings independently and tested two additional input changes.",
+  "not_checked": "Did not audit the entire embedded CEA or re-estimate the policy threshold, discount rate or counterfactual decline.",
+  "findings": [
+    "post-program-botec-e8-fixed-grant-amount",
+    "post-program-botec-e19-windows-exceed-duration"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Exit Date!CA25:DC25",
+      "suspicion": "The prospective input precision varies.",
+      "why_dismissed": "The cited source rates are 0.612139, 0.558814, 0.737746 and 0.632566. With post-program effects set to zero its values per child are 3.41481, 3.34485, 5.52740 and 5.23127. The entered rates reflect rounding and all value differences are below 0.1%."
+    },
+    {
+      "cells": "Exit Date!CC24:DA49",
+      "suspicion": "The four target population series use the preceding row of D.",
+      "why_dismissed": "D is the same grant divided by the same cost every year. C22 explicitly fixes cost over time, and the shifted blocks begin one year later. No supported change to the shared inputs separates these rows."
+    },
+    {
+      "cells": "Exit Date!X18",
+      "suspicion": "The Taraba lower bound says 2024.",
+      "why_dismissed": "The actual summed and criteria ranges start in B24, which is 2025. The lower bound therefore includes precisely the same years as the other prospective blocks. V17 includes an extra row but filters it out."
+    },
+    {
+      "cells": "Exit Date!J15:Y15",
+      "suspicion": "Rounding could shift the first year below 8.",
+      "why_dismissed": "Full precision puts Jigawa below 8 in 2039 at 7.96276 and Kebbi in 2044 at 7.95313. Rounding to one decimal delays both by one year. Every series explicitly rounds to that precision and both tabs apply the threshold to the rounded estimates. A different precision is a modeling choice absent stronger evidence."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Post-Program BOTEC!E7",
+      "note": "Bauchi alone floors the calculated duration at ten years. It does not bind at 16 years. The notes describe a common 8x exit rule and several other states run for less than ten years. I could not tell if this is an intentional state-specific minimum."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

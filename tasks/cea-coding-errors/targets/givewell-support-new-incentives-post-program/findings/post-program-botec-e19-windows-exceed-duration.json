@@ -1,0 +1,74 @@
+{
+  "id": "post-program-botec-e19-windows-exceed-duration",
+  "snapshot": "29c81d121ad3",
+  "unit": "exit-date-r0001-r0049",
+  "category": "hardcoded-value",
+  "cells": [
+    "Post-Program BOTEC!E19:M19",
+    "Post-Program BOTEC!E31:M31"
+  ],
+  "claim": "The existing-state sibling calculations use fixed enrollment windows of five and 2.5 years even when a change in costs makes the modeled implementation period shorter than the window.",
+  "evidence": [
+    {
+      "cell": "Post-Program BOTEC!H7",
+      "formula": "=COUNTIFS('Exit Date'!AD23:AD49,\">=8\")"
+    },
+    {
+      "cell": "Post-Program BOTEC!H19",
+      "value": 5
+    },
+    {
+      "cell": "Post-Program BOTEC!H20",
+      "value": 0.2
+    },
+    {
+      "cell": "Post-Program BOTEC!H21",
+      "formula": "=(H19/H7)*H8*(1-H20)"
+    },
+    {
+      "cell": "Post-Program BOTEC!H22",
+      "formula": "=H21/H8"
+    },
+    {
+      "cell": "Post-Program BOTEC!H31",
+      "value": 2.5
+    },
+    {
+      "cell": "Post-Program BOTEC!H33",
+      "formula": "=(H31/H$7)*(1-H32)*H$8"
+    },
+    {
+      "cell": "Post-Program BOTEC!P19",
+      "formula": "=MIN(P7, 5)"
+    },
+    {
+      "cell": "Post-Program BOTEC!P31",
+      "formula": "=MIN(P7, 2.5)"
+    },
+    {
+      "cell": "Inputs!H11",
+      "value": 16.26
+    }
+  ],
+  "expected": "Limit each enrollment window to the years actually funded, using the MIN formulas already in N:Q. Keep the assumed birth spacing.",
+  "proposed_fix": [
+    {
+      "cell": "Post-Program BOTEC!E19:M19",
+      "formula": "=MIN(E7,5)"
+    },
+    {
+      "cell": "Post-Program BOTEC!E31:M31",
+      "formula": "=MIN(E7,2.5)"
+    }
+  ],
+  "explanation": "Following the exit years into the sibling estimates, I found that the fraction of enrolled children in the last five years is H19/H7. Kaduna has exactly five years today. If it exits a year sooner the fraction becomes five fourths even before the adjustment for siblings enrolled during implementation. The same issue arises with the second sibling window below 2.5 years. The notes explain the five and 2.5 year limits, and B20 explicitly discusses periods shorter than five years. These are windows within the program. There can be no enrollments before the assumed start in 2024. The prospective blocks already cap both windows, including in states whose current durations exceed the caps.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with both caps leaves all thirteen adjustments unchanged today. Changing Inputs H11 from 16.26 to 17.10 brings Exit Date N15 from 2029 to 2028, so H7 falls to 4. Without the cap H19 stays 5, H21 equals all 208839.5322 enrollees despite the 20% deduction, H22 is 100% and H4 is 0.1456586707. With the cap H19 is 4, H21 is 167071.6257, H22 is 80% and H4 is 0.1229217075. The model uses N4:Q4, which agree between the two runs at the revised cost."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
