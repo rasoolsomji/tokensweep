@@ -1,0 +1,99 @@
+{
+  "id": "voi-b25-government-cost-counted-twice",
+  "snapshot": "329b917a40e0",
+  "unit": "cea-r0105-r0165",
+  "category": "double-count",
+  "cells": [
+    "VOI!B25:D25",
+    "VOI_Priors_CEA!B30:AO30",
+    "VOI_Priors_Bauchi!B30:AO30"
+  ],
+  "claim": "The two prior models take total support cost as the NGO cost, then add government costs again when the at-scale government share is nonzero.",
+  "evidence": [
+    {
+      "cell": "CEA!A29",
+      "value": "Cost to NGO"
+    },
+    {
+      "cell": "CEA!C29",
+      "formula": "=57741+370803+949540+206713+1293214+100000"
+    },
+    {
+      "cell": "CEA!A30",
+      "value": "Additional costs paid by government to scale up ORS/Zinc, as a % of core charity's costs"
+    },
+    {
+      "cell": "CEA!C30",
+      "value": 0
+    },
+    {
+      "cell": "CEA!C31",
+      "formula": "=C29*C30"
+    },
+    {
+      "cell": "CEA!A32",
+      "value": "Total cost of all support"
+    },
+    {
+      "cell": "CEA!C32",
+      "formula": "=C31+C29"
+    },
+    {
+      "cell": "VOI!B25",
+      "formula": "=CEA!$C$32/CEA!$C$4"
+    },
+    {
+      "cell": "VOI!B27",
+      "formula": "=B24*B25"
+    },
+    {
+      "cell": "VOI_Priors_CEA!A30",
+      "value": "Cost to NGO"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B30",
+      "formula": "=VOI!$B$25*B4"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B32",
+      "formula": "=B30*B31"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B33",
+      "formula": "=B32+B30"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B30",
+      "formula": "=CEA!$C$32"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B32",
+      "formula": "=B30*B31"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B33",
+      "formula": "=B32+B30"
+    }
+  ],
+  "expected": "Use the at-scale NGO cost CEA C29 for the NGO funding per child in VOI row 25 and the NGO numerator in VOI_Priors_Bauchi row 30. Retain the separate government calculations.",
+  "proposed_fix": [
+    {
+      "cell": "VOI!B25:D25",
+      "formula": "=CEA!$C$29/CEA!$C$4"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B30:AO30",
+      "formula": "=CEA!$C$29"
+    }
+  ],
+  "explanation": "CEA C32 includes C29 and C31. The VOI cost per child divides C32 by the under-five population and uses it to project how much we would fund in row 27. VOI_Priors_CEA then scales that cost by population and calls it Cost to NGO. The Bauchi-only copy imports C32 directly under the same label. Both sheets apply the government share to this amount in row 32 and add it again in row 33. Even if a total-cost estimate were useful in VOI, it cannot serve as the NGO-only base in those calculations. CEA D30 explains why the government share is currently zero. It does not change the definition of cost to NGO.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py gives CEA B158:C158 = 15.72488529 and 21.30567703, VOI B89 = 20.01515326 with or without the fix today. Test a 5% government contribution at scale in CEA C30 and both comparison copies, and B31:AO31 on both prior tabs. The uncorrected Bauchi total B33 grows from 2978011 to 3283257.127 (1.05 squared), while the fix gives 3126911.55, agreeing with CEA C32. VOI_Priors_CEA B33 is 123397954.2 vs 117521861.2 fixed. CEA C158 is 21.21945945 in both runs. VOI B89 is 17.81094799 without the fix and 19.81849444 with it."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

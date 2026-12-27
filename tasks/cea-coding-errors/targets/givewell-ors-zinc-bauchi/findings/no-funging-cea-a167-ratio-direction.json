@@ -1,0 +1,64 @@
+{
+  "id": "no-funging-cea-a167-ratio-direction",
+  "snapshot": "329b917a40e0",
+  "unit": "cea-r0105-r0165",
+  "category": "label-mismatch",
+  "cells": [
+    "No_funging_CEA!A167"
+  ],
+  "claim": "The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.",
+  "evidence": [
+    {
+      "cell": "No_funging_CEA!A167",
+      "value": "Change in cost-effectiveness from removing funging"
+    },
+    {
+      "cell": "No_funging_CEA!B167",
+      "formula": "=CEA!B158/B158"
+    },
+    {
+      "cell": "No_funging_CEA!C167",
+      "formula": "=CEA!C158/C158"
+    },
+    {
+      "cell": "No_funging_CEA!B158",
+      "value": 16.95403173
+    },
+    {
+      "cell": "No_funging_CEA!C158",
+      "value": 23.0867699
+    },
+    {
+      "cell": "Simple CEA!B22",
+      "formula": "=No_funging_CEA!B167"
+    },
+    {
+      "cell": "Simple CEA!B23",
+      "formula": "=1/B16*B20*B21*B22"
+    },
+    {
+      "cell": "CEA!B158",
+      "value": 15.72488529
+    },
+    {
+      "cell": "CEA!C158",
+      "value": 21.30567703
+    },
+    {
+      "cell": "CEA!B159",
+      "formula": "=B158/B96-1"
+    }
+  ],
+  "expected": "Label the multiplier as cost-effectiveness with funging divided by cost-effectiveness without funging.",
+  "proposed_fix": [],
+  "explanation": "The denominator is the copy that sets both replacement probabilities to zero. The numerator is the main result, which includes both. Removing funging raises cost-effectiveness in both columns, while both displayed factors are below one. Their direction is appropriate for Simple CEA row 23, which multiplies them into the baseline result. The companion No_leverage_CEA row 167 describes adding its adjustment. Relabel this comparison and keep the ratios.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py gives 15.72488529 and 21.30567703 with funging versus 16.95403173 and 23.0867699 without. B167 and C167 are 0.9275012305 and 0.9228522275, matching one plus CEA row 159. Relabelling leaves Simple CEA B24:C24 equal to CEA B158:C158 and VOI B89 at 20.01515326."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
