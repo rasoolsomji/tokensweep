@@ -1,0 +1,26 @@
+{
+  "unit": "inputs-r0040-r0066",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read every row 40:66. This block restates rows 40 to 66 of New CEA for the country named in E2, so each of the 25 cells in column E was compared with New CEA column B (Kenya) on the same row. The fourteen INDEX/MATCH lookups (rows 41, 43, 44, 45, 48, 49, 52, 54, 59 to 64) each read the same-numbered row of New CEA and match on the header row; the eleven calculated cells (rows 42, 46, 47, 50, 51, 53, 55, 56, 57, 65, 66) have the same formula as New CEA after adjusting the column, except row 42, which reads Inputs!E9 where New CEA reads its row 12, both labelled 'Number of people reached'. All 25 stored values equal New CEA's Kenya column to within 1e-9, and E66 equals New CEA!B66. Row labels were compared with New CEA (shortened wording only) and with Sims (identical). The uncertainty cells: D49 and F49 are E49 minus and plus E49 times the half-width in H49; I read the draw they feed (Sims!G49, a uniform draw from E49-2(E49-D49) to E49+2(F49-E49)) and confirmed that D49 and F49 are its 25th and 75th percentiles; D55 and F55 take the 25th and 75th percentiles of Sims row 55 and C66, D66, F66, G66 the 5th, 25th, 75th and 95th of Sims row 66, each over the 500 simulated columns G:SL and each on the row with the same label.",
+  "not_checked": "The simulated percentiles depend on the stored random draw and were not recomputed (the README says recalc.py cannot redraw). I did not audit the Sims rows themselves beyond the formulas of rows 49, 55 and 66.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!H49",
+      "suspicion": "The half-width of the internal validity range (50%) is a typed number in an unlabelled column.",
+      "why_dismissed": "It is the spread parameter for the row's uniform draw, used by D49 and F49 as the README describes; a judgement value."
+    },
+    {
+      "cells": "Inputs!G49, Inputs!C49",
+      "suspicion": "No 5th or 95th percentile is given for the one drawn parameter in this block.",
+      "why_dismissed": "The draw is defined by the 25th and 75th percentiles alone; the p5 and p95 columns are filled only for results."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
