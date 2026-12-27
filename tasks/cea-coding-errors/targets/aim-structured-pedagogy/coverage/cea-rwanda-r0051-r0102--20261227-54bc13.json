@@ -1,0 +1,37 @@
+{
+  "unit": "cea-rwanda-r0051-r0102",
+  "snapshot": "b41a9a687dbf",
+  "completed": true,
+  "checked": "All 291 formulas. B51: pilot = 125,000 + 0.16 x 25,125 children + 25 x 431 teachers = 139,786. B52: a year at scale = 225,000 x 8 + 0.16 x 1,256,233 + 25 x 21,533 = 2,539,321. B56: teacher attendance = 1 - 8.5% x 1.5/5 x the under-reporting multiplier 9.62 = 75.5%. Method 1: row 74 is baseline income x 10% x 0.255 SD from year 9 to 38 (8 years of school, then 30 of income); B77 discounts it at 1% to 499.34, which I reproduced as an annuity; B78 divides by the 8 years. Row 82, the cost timeline: every cell read one by one (three findings). Row 83, children reached: years 2 to 9 read rows 36 to 43 in order, with no repeat, and full scale after; each is multiplied by the chance of success, teacher attendance and usage. Row 84 multiplies by B78. B87 discounts costs at 4%; B88 sums the benefits (finding); B89 is their ratio. Method 2: B93 = 0.8 x 0.755 x 0.8 = 48.3%; B94 = population x income; row 100 is the share of schools reached, lagged one year like row 83; row 101 compounds national income by growth x effect x the share reached four columns earlier (the four-year delay is built into the column offset, and the first four years fall back to the base through IFERROR); row 102 subtracts the base. The horizon of the reach row runs past that of the cost row (finding).",
+  "not_checked": "The typed inputs in rows 54 to 70 against their sources. Whether a one-year lag between cost and reach is intended. B55 (children's attendance) is not used, as its note says.",
+  "findings": [
+    "cea-rwanda-j82-children-term-reads-b234",
+    "cea-rwanda-h82-year-6-schools-used-twice",
+    "cea-rwanda-c82-staff-costs-do-not-grow-during-scale-up",
+    "cea-rwanda-b88-benefits-of-later-years-not-discounted",
+    "cea-rwanda-ag83-children-reached-after-costs-end"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA (Rwanda)!B101:E101",
+      "suspicion": "#REF! and a reference to a text cell inside IFERROR.",
+      "why_dismissed": "The fallback is the base income, which is the right value for the four years before any effect; untidy but correct. It does mean the delay in B95 is not read by anything: changing it changes nothing."
+    },
+    {
+      "cells": "CEA (Rwanda)!C83",
+      "suspicion": "The pilot's children are multiplied by the chance of success after the pilot, although the pilot happens regardless.",
+      "why_dismissed": "12,000 of several million child-years; below 0.1% of the benefit."
+    },
+    {
+      "cells": "CEA (Rwanda)!AF100:AL100",
+      "suspicion": "The share of schools reached stays at 50% after the charity's costs end, in the growth method too.",
+      "why_dismissed": "With the four-year delay only three of those years reach the result, and growth already achieved persists in any case; much smaller than the same issue in method 1, which is filed."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "cea-rwanda-h82-year-6-schools-used-twice",
+  "snapshot": "b41a9a687dbf",
+  "unit": "cea-rwanda-r0051-r0102",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA (Rwanda)!H82:J82"
+  ],
+  "claim": "The scale-up costs step through the yearly numbers of schools in rows 28 to 34, one row per year, but the step is missed once: G82 (year 6) and H82 (year 7) both read row 32. From there on each year is costed with the schools of the year before: year 7 with year 6's, year 8 with year 7's, year 9 with year 8's, and the jump to full scale in year 10 is correspondingly larger.",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!F82",
+      "formula": "=($B$11+($B$12*$B31*$B$22)+($B$13*$B31*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!G82",
+      "formula": "=($B$11+($B$12*$B32*$B$22)+($B$13*$B32*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!H82",
+      "formula": "=($B$11+($B$12*$B32*$B$22)+($B$13*$B32*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!I82",
+      "formula": "=($B$11+($B$12*$B33*$B$22)+($B$13*$B33*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!G82",
+      "value": 554096.4434
+    },
+    {
+      "cell": "CEA (Rwanda)!H82",
+      "value": 554096.4434
+    },
+    {
+      "cell": "CEA (Rwanda)!A32",
+      "value": "Number of schools worked with in year 6"
+    },
+    {
+      "cell": "CEA (Rwanda)!A33",
+      "value": "Number of schools worked with in year 7"
+    },
+    {
+      "cell": "CEA (Rwanda)!A34",
+      "value": "Number of schools worked with in year 8"
+    },
+    {
+      "cell": "CEA (Rwanda)!A35",
+      "value": "Number of schools worked with at scale"
+    },
+    {
+      "cell": "CEA (Rwanda)!K82",
+      "formula": "=$B$52*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!K82",
+      "value": 2031456.828
+    },
+    {
+      "cell": "CEA (Rwanda)!C11",
+      "value": "Costs roughly based on 4 staff members plus additional buffer. These costs will increase each year during scale up ie. Staff costs will be $225,000 in year 2, $550,000 in year 3, and so on until scale is reached in year 9."
+    }
+  ],
+  "expected": "No row used twice. If columns C to G are right (year 2 reads row 28, 'schools worked with in year 2'), then H82 should read row 33, I82 row 34 and J82 the schools at scale (row 35), which is what the note on staff costs says: scale is reached in year 9.",
+  "proposed_fix": [
+    {
+      "cell": "CEA (Rwanda)!H82",
+      "formula": "=($B$11+($B$12*$B33*$B$22)+($B$13*$B33*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!I82",
+      "formula": "=($B$11+($B$12*$B34*$B$22)+($B$13*$B34*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!J82",
+      "formula": "=($B$11+($B$12*$B35*$B$22)+($B$13*$B35*$B$24))*$B$54"
+    }
+  ],
+  "explanation": "Columns C to G read rows 28, 29, 30, 31, 32; H repeats 32; I and J continue with 33 and 34. Eight columns (years 2 to 9) are served by seven rows plus the at-scale row, so one of the eight must read row 35 or the sequence must start one row higher; as written it does neither. The SSA tab has the same eight columns reading eight different rows (its pilot row and its seven yearly rows), so its sequence starts a year earlier than Rwanda's and never repeats. Whichever of the two alignments is intended, the Rwanda row is inconsistent with itself. The effect is small because the at-scale years dominate the total. (J82 also has a mistyped reference, filed separately as cea-rwanda-j82-children-term-reads-b234.)",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with H82, I82 and J82 reading rows 33, 34 and 35: B87 23155995.14 -> 23414034.7 (+1.11%), Summary!B4 25.18879301 -> 24.91119433 (-1.1%). Of this, 0.43 points are the mistyped J82 on its own. If instead C82:G82 are moved back a year to match the SSA tab's alignment, costs fall slightly."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
