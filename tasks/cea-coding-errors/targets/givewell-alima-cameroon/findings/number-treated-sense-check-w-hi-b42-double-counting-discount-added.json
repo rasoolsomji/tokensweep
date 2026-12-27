@@ -1,0 +1,73 @@
+{
+  "id": "number-treated-sense-check-w-hi-b42-double-counting-discount-added",
+  "snapshot": "f33d0d057335",
+  "unit": "number-treated-sense-check-w-hi-r0001-r0052",
+  "category": "sign-error",
+  "cells": [
+    "Number treated sense check w hi!B42"
+  ],
+  "claim": "The 'discount for double counting' is a positive 28.4%, and the estimate of unique patients multiplies consultations by (100% + discount), so it comes out larger than the number of consultations (35,956 from 28,000) instead of smaller (20,044).",
+  "evidence": [
+    {
+      "cell": "Number treated sense check w hi!A41",
+      "value": "Discount for double counting"
+    },
+    {
+      "cell": "Number treated sense check w hi!B41",
+      "formula": "=(100%-'Number treated estimate'!B16)"
+    },
+    {
+      "cell": "Number treated sense check w hi!B41",
+      "value": 0.2841548962
+    },
+    {
+      "cell": "Number treated sense check w hi!A42",
+      "value": "Estimated unique patients"
+    },
+    {
+      "cell": "Number treated sense check w hi!B42",
+      "formula": "=B40*(100%+B41)"
+    },
+    {
+      "cell": "Number treated sense check w hi!B42",
+      "value": 35956.33709
+    },
+    {
+      "cell": "Number treated sense check w hi!B40",
+      "value": 28000
+    },
+    {
+      "cell": "Number treated estimate!A16",
+      "value": "Percent consutlations that represent unique beneficiaries"
+    },
+    {
+      "cell": "Number treated sense check w hi!B51",
+      "formula": "=B49/B42"
+    },
+    {
+      "cell": "Number treated sense check w hi!B51",
+      "value": 21.136747
+    },
+    {
+      "cell": "Number treated sense check w hi!B52",
+      "value": 36.61094276
+    }
+  ],
+  "expected": "B42 should be consultations less the discount: =B40*(100%-B41), which is B40 times the share of consultations that are unique beneficiaries, 28,000 x 0.716 = 20,044.",
+  "proposed_fix": [
+    {
+      "cell": "Number treated sense check w hi!B42",
+      "formula": "=B40*(100%-B41)"
+    }
+  ],
+  "explanation": "'Number treated estimate'!B16 says 71.6% of consultations represent unique beneficiaries. B41 turns that into a discount of 28.4%, stored as a positive number. Elsewhere in the workbook discounts are stored as negative numbers and applied as (100% + x); B42 uses that form with a positive discount, so the 28.4% is added. Unique patients cannot exceed consultations. The error decides what the check shows: its purpose is to compare the cost per person implied by Mokolo's 2024 records (row 51) with the cost per person from the grant's projected numbers (row 52, 36.61 dollars). As written the historical figure is 21.14 dollars, which looks 42% cheaper than the projection; with the discount subtracted it is 37.92 dollars, within 4% of it.",
+  "impact": {
+    "size": "latent",
+    "basis": "The README says nothing reads this tab. Within it, recalc.py with B42 set to =B40*(100%-B41) gives B42 35956.33709 -> 20043.66291 and B51 21.136747 -> 37.91722119, against 36.61094276 in B52. None of the four result cells changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
