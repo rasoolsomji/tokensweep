@@ -1,0 +1,61 @@
+{
+  "id": "sheet2-b154-chronic-stress-line-reads-victim-risk",
+  "snapshot": "a068cfdd006c",
+  "unit": "sheet2-r0129-r0161",
+  "category": "wrong-reference",
+  "cells": [
+    "Sheet2!B154:D154"
+  ],
+  "claim": "The line 'Impact through longterm effects chronic stress' reads row 89, the child's later risk of becoming a victim, where the long-term wellbeing effect is in row 73. Row 89 is already counted in the line above it, so the split of the children's burden counts the victim risk twice and leaves out the long-term effect, the largest item for children.",
+  "evidence": [
+    {
+      "cell": "Sheet2!A154",
+      "value": "Impact through longterm effects chronic stress"
+    },
+    {
+      "cell": "Sheet2!B154",
+      "formula": "=B89"
+    },
+    {
+      "cell": "Sheet2!A89",
+      "value": "Impact for all children, through increased risk of being a victim of IPV in adulthood due to one year of IPV exposure"
+    },
+    {
+      "cell": "Sheet2!A73",
+      "value": "Total impact through longterm effects upon wellbeing for all children"
+    },
+    {
+      "cell": "Sheet2!B153",
+      "formula": "=B106+B89"
+    },
+    {
+      "cell": "Sheet2!C73",
+      "value": 0.290290639
+    },
+    {
+      "cell": "Sheet2!C154",
+      "value": 0.002394628344
+    },
+    {
+      "cell": "Sheet1!B124",
+      "formula": "=B75"
+    }
+  ],
+  "expected": "Row 154 should read row 73: =B73 across the columns (0.0043, 0.2903 and 3.4681).",
+  "proposed_fix": [
+    {
+      "cell": "Sheet2!B154:D154",
+      "formula": "=B73"
+    }
+  ],
+  "explanation": "In Sheet1 the same line reads the long-term wellbeing total (=B75, the row labelled 'Total impact through longterm effects upon wellbeing for all children'). Sheet2 gained two blocks above it, which moved that total to row 73 and put the victim-risk result in row 89. The new line for those blocks, row 153, correctly adds rows 106 and 89, but the chronic-stress line now points at row 89 as well. As a result the best-guess split shows chronic stress as 0.8% of the children's burden where it is about half, and the direct-experience share as 62% where it is about a third.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with C154 set to =C73 and the typed IQ figure in C152 linked as proposed in sheet1-b123-iq-impact-typed-not-linked: C159 0.008193741146 -> 0.5191556862 and C160 0.6159091076 -> 0.3219119426. Nothing reads the block; Sheet2!C127 is unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "sheet2-c131-economic-impact-not-converted",
+  "snapshot": "a068cfdd006c",
+  "unit": "sheet2-r0129-r0161",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Sheet2!C131"
+  ],
+  "claim": "In the best-guess column the victim's economic impact is copied in income doublings (=C49) without the conversion to WELLBYs that the low and upper columns apply (=B49*1.9). The victim's subtotal is therefore too low and the checksum in C140 does not equal the total in C127 (1.237 against 1.253).",
+  "evidence": [
+    {
+      "cell": "Sheet2!B131",
+      "formula": "=B49*1.9"
+    },
+    {
+      "cell": "Sheet2!C131",
+      "formula": "=C49"
+    },
+    {
+      "cell": "Sheet2!D131",
+      "formula": "=D49*1.9"
+    },
+    {
+      "cell": "Sheet2!A140",
+      "value": "Checksum"
+    },
+    {
+      "cell": "Sheet2!C140",
+      "value": 1.237385837
+    },
+    {
+      "cell": "Sheet2!C127",
+      "value": 1.253031991
+    },
+    {
+      "cell": "Sheet2!B140",
+      "value": 0.1482860091
+    },
+    {
+      "cell": "Sheet2!B127",
+      "value": 0.1482860091
+    }
+  ],
+  "expected": "C131 should be =C49*1.9 (0.0330, not 0.0174), which makes the checksum in C140 equal the total, 1.253031991, as it does in columns B and D.",
+  "proposed_fix": [
+    {
+      "cell": "Sheet2!C131",
+      "formula": "=C49*1.9"
+    }
+  ],
+  "explanation": "Rows 131 to 140 rebuild the sheet's total by person and end in a row labelled Checksum, which should reproduce row 127. It does in the low and upper columns. In the best-guess column the economic line drops the factor of 1.9 that turns income doublings into WELLBYs, so that line is in a different unit from the two it is added to, the victim's subtotal in C134 is 0.678 where it should be 0.694, and the checksum falls short of the total by 0.0156, which is exactly C49 x 0.9. The share of the burden falling on the victim in C149 is understated in the same way (54.1% against 55.4%). Sheet1 has =C51*1.9 in the corresponding cell.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with C131 set to =C49*1.9: C134 0.678226713 -> 0.6938728668, the checksum C140 1.237385837 -> 1.253031991 (equal to C127) and C149 0.5412684733 -> 0.5537551089. The total in Sheet2!C127 is unchanged, and Sheet1, the version the report quotes, is not affected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
