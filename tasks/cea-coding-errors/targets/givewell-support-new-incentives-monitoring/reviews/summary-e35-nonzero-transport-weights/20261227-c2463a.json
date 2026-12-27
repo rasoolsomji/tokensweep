@@ -1,0 +1,17 @@
+{
+  "finding": "summary-e35-nonzero-transport-weights",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The arithmetic is right. Source row 23 is, by its label, the average fare among disbursements with a non-zero fare recorded, month by month; source row 22 is the share of disbursements with a zero fare; source row 7 (Summary row 4) is all disbursements. Summary row 35 is labelled as the average fare across disbursements where a non-zero fare is recorded, and it averages the monthly conditional means with all disbursements as weights. A mean over a subset, pooled across months, is the sum of monthly subset totals over the subset count, so each month's weight has to be the number of disbursements with a fare, which is row 4 times one minus row 22; all three series are on the sheet. I redid 2023 by hand from snapshot/cells (source columns AP to BA): 5,309,787 disbursements, of which 1,713,897 carry a fare; weighting by all disbursements gives 148.999, weighting by those with a fare gives 147.722. The two differ because the zero-fare share moves between 63% and 71% across the year while the fare moves between 114 and 177 naira. recalc.py with the proposed formula for I35 gives the same 147.7219. The figure matters a little: the note on Inputs!E255 of the New Incentives model quotes 149 naira 'for caregivers who reported a non-zero transportation cost', doubles it and types 298, and that is the conditional mean this row is meant to supply. Why medium and not high: Summary applies one weighting, disbursements, to every indicator (row 1 is headed 'Monthly numbers for weighted averages'), so the authors may see this as their standard approximation and a difference under 1% as within its tolerance. I do not think that makes the result what the label says it is, since the correct weights are available two rows away and row 34 already uses the zero share, but I cannot rule out that they would decline to call it a slip. I did not re-derive columns E to H and J; they have the same construction and the finding's figures for them are plausible in size. Category (logic-slip) and impact (small) are right.",
+  "impact_check": "recalc.py with the proposed formula in Summary through Dec 2023!I35: 148.999491 -> 147.7219114 (-0.857%); I34 stays 0.6772192557. Model step: 147.72 rounds to 148, doubled 296; recalc.py on targets/givewell-new-incentives --set 'Inputs!H255=296': Main CEA!AA242 1.081805798 -> 1.082109166 (+0.028%), R242 1.694686289 -> 1.694989657 (+0.0179%), I242 20.03960646 -> 20.03995285 (+0.00173%).",
+  "evidence": [
+    {"cell": "Summary through Dec 2023!I35", "formula": "=sumproduct( 'Source Indicators through Dec 2'!AP23:BA23,$AK4:$AV4)/sum($AK4:$AV4)"},
+    {"cell": "Source Indicators through Dec 2!B23", "value": "Average transportation cost across disbursements, where non-zero Transportation cost is recorded"},
+    {"cell": "Source Indicators through Dec 2!AP22", "value": 0.63223542643934},
+    {"cell": "Source Indicators through Dec 2!BA22", "value": 0.705214138634281}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

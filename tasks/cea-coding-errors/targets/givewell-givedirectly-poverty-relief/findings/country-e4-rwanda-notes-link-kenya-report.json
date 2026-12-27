@@ -1,0 +1,31 @@
+{
+  "id": "country-e4-rwanda-notes-link-kenya-report",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "country-r0001-r0034",
+  "category": "label-mismatch",
+  "cells": [
+    "Country!E4:E6"
+  ],
+  "claim": "The source notes on the three Rwanda demographic inputs (E4, E5, E6) name the 2019/20 Rwanda DHS but give the same file link as the Kenya notes on B4, B5 and B6 (dhsprogram.com/pubs/pdf/FR380/FR380bis.pdf), so the Rwanda notes point at another country's report.",
+  "evidence": [
+    {"cell": "Country!E1", "value": "Rwanda"},
+    {"cell": "Country!B1", "value": "Kenya"},
+    {"cell": "Country!E4", "value": 4.3},
+    {"cell": "Country!E5", "value": 4.3},
+    {"cell": "Country!E6", "value": 0.149},
+    {"cell": "Country!B4", "value": 4.2},
+    {"cell": "Country!B5", "value": 3.9}
+  ],
+  "expected": "The notes on E4, E5 and E6 should link the 2019/20 Rwanda DHS final report, the document whose tables and pages they cite.",
+  "proposed_fix": [],
+  "explanation": "The notes in snapshot/notes read: B4 and B6, 'From the 2021/22 Kenya DHS Survey. Table 2.7 p33 ... https://dhsprogram.com/pubs/pdf/FR380/FR380bis.pdf'; B5, the same survey, 'Table 5.2 p160', same link. E4, 'From the 2019/20 Rwanda DHS Survey. Table 2.8 p29', E5, 'Table 5.2 p79', and E6, 'Table 2.7 p28', each end with that identical link. Two different survey reports cannot be the same file, and the table and page numbers differ between the two sets of notes (the fertility table is on p160 in one and p79 in the other), so the notes do describe two documents and one set carries the wrong link. The other countries show the pattern that was intended: Malawi's notes link a Malawi report and Uganda's link FR333. The link was evidently copied from the Kenya column when the Rwanda notes were written. Which side is wrong cannot be proved from the snapshot; the Kenya notes are the ones whose survey year (2021/22) fits a report numbered later than Uganda's 2016 report and Mozambique's FR389 (note on D4), and from memory FR380 is the Kenya 2022 report, so I name the Rwanda notes. The typed values themselves look right for Rwanda (4.3 people per rural household, 4.3 births per woman, 14.9% under five) and I do not question them. E4 feeds rows 30, 31, 33 and 34 of this tab; nothing depends on the note.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the link text in three cell notes is wrong. No formula reads a note, so no number in the workbook can change: recalc.py --watch 'Country!E30:E34' gives 4.3, 3.279069767, 0.52, 1705116.279 and 0.07060691489 before and after any rewording."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
