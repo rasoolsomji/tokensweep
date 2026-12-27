@@ -1,0 +1,38 @@
+{
+  "unit": "country-r0001-r0034",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Every row. Formula rows 9, 13, 14, 19, 30, 31, 33 and 34: read each formula against its note and recomputed it. Row 9: the constants and steps match the notes (household figure divided by household size and by the stated PPP multiplier for Kenya and Uganda, monthly figures times 12). Rows 13, 14 and 19: every divisor typed in a formula equals the exchange rate or PPP factor stated in that cell's note (109.7, 685, 1708; 46.41, 306.03, 265.95, 835.65; 46.26, 357.89, 326.27, 1221.99); Malawi's 744 has no stated rate to compare with. B12 equals 12 times the 3,398 shillings a month in the note on B13. Rows 17 and 18: the implied exchange rates (135.5 shillings, 1,362 kwacha, 1,184 Rwandan francs and 3,719 Ugandan shillings per dollar) are in line with 2023 rates, so local and dollar figures agree. Rows 30 to 34 recomputed by hand for Kenya and Rwanda. trace.py for the readers of rows 4, 12, 17, 28 and 32: outside this tab only RFMF row 7 reads the unit (row 28). One finding, on note links.",
+  "not_checked": "The typed inputs against their sources: DHS reports, national poverty reports, trial papers, GiveDirectly's own data and the World Bank. None is in the snapshot (sources/ holds only GiveWell's 2023 model, which these rows do not cite). Mozambique's empty cells are explained in the README.",
+  "findings": [
+    "country-e4-rwanda-notes-link-kenya-report"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Country!F13",
+      "suspicion": "The formula divides by 1708 Ugandan shillings per dollar, which its note calls the average 2010 rate. From memory the 2010 average was nearer 2,200 and about 1,700 was the rate of 2007 to 2008. If so, F13 is overstated by roughly a quarter.",
+      "why_dismissed": "The typed rate matches its own note, the cited website is not in the snapshot and the task forbids using the network for the audit, so I cannot demonstrate it. Nothing reads F13. A person with access to the cited page could settle it quickly."
+    },
+    {
+      "cells": "Country!C34, Country!E34, Country!B28:F28",
+      "suspicion": "Row 34 divides 'recipients paid' by households in extreme poverty and calls the result households. The notes on C22 and E22 say Malawi and Rwanda pay $550 per adult and assume two per household, so if recipients are counted as individuals there, rows 34 and RFMF row 7 overstate households reached in those two countries by up to a factor of two.",
+      "why_dismissed": "Whether GiveDirectly's count is of people or households is not stated anywhere in the workbook (the note on A26 says only 'GD recipient database'). Cannot be settled here."
+    },
+    {
+      "cells": "Country!B31:F33",
+      "suspicion": "Households are estimated as the whole population divided by the rural household size, and the national poverty rate is applied to them.",
+      "why_dismissed": "A rough approximation the authors chose; the labels say what is done."
+    },
+    {
+      "cells": "Country!B4, Country!B6",
+      "suspicion": "One note serves both cells and gives 'Table 2.7 p33' for household size and for the share under five, where the other countries cite two different tables.",
+      "why_dismissed": "Possibly both are on the same page of the Kenya report; cannot be checked without the report, and no number is involved."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The evidence field cannot quote a cell note, so a finding about a note has to carry the quotation in its explanation, where the validator does not check it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
