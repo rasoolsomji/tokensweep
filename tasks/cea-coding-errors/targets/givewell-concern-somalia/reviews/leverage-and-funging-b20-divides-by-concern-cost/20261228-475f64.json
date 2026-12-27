@@ -1,0 +1,45 @@
+{
+  "finding": "leverage-and-funging-b20-divides-by-concern-cost",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently after tracing negative values in both full-replacement scenarios. I set the three alternative returns in B34:B36 to zero to isolate program value. A donor swap with no change in program size must then net to zero, and loss of the program should cost exactly Simple CEA B62. The current sheet fails both tests. Row 20 prices replacement spending using Concern dollars alone while rows 102–104 credit identical dollars at a share of all costs. The IRC and ALIMA versions use the total. Taimaka repeats the discrepancy but it too would fail the donor swap test. The scenario notes specify allocation by total cost.",
+  "impact_check": "With B34:B36 zero, recalc.py gives −14751.9318, −14751.9318 and 82133.4038 in B102:B104. Dividing by B27 in B20 gives 0, 0, 78732.04218. With actual opportunity costs, that change makes B105 70269.22691 instead of 72762.92386, B114 0.8925111678 instead of 0.9241843834 and Simple CEA B71 10.10649702 instead of 10.46515388 (−3.43%). RUTF gap BOTEC B24 and B25 stay 11.33294142 and 9.541011755.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!B20",
+      "formula": "='Simple CEA'!B62/B22"
+    },
+    {
+      "cell": "Leverage and funging!B24",
+      "formula": "=sum(B22:B23)"
+    },
+    {
+      "cell": "Leverage and funging!B27",
+      "formula": "=sum(B24:B26)"
+    },
+    {
+      "cell": "Leverage and funging!B57",
+      "formula": "=B30"
+    },
+    {
+      "cell": "Leverage and funging!B73",
+      "formula": "=B57*B20"
+    },
+    {
+      "cell": "Leverage and funging!B89",
+      "formula": "=-B57*B36"
+    },
+    {
+      "cell": "Leverage and funging!B103",
+      "formula": "=(B$24/B$27)*'Simple CEA'!B62-B98"
+    },
+    {
+      "cell": "Leverage and funging!B104",
+      "formula": "=(B$24/B$27)*'Simple CEA'!B62-B99"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
