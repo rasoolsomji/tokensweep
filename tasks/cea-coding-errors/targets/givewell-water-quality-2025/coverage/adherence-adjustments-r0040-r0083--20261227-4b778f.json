@@ -1,0 +1,77 @@
+{
+  "unit": "adherence-adjustments-r0040-r0083",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Read the whole Adherence adjustments tab (rows 1 to 125) with its notes for context, then traced every formula row of the unit reference by reference with trace.py --brief: rows 42, 46, 47, 55, 56, 61, 62, 63, 64, 66, 67, 68, 74, 82 and 83, all three country columns, including $ anchoring ($B3 in row 47, $B$125 in row 62, B$29 in row 63) and the weighted averages in rows 46 and 74 (numerator terms paired with the right weights, denominators covering the same weights; recomputed B74 by hand). Checked what reads the unit's results: row 47 is read by External validity adjustment rows 10 and 26 with the right country in each block; row 74 by row 33 and H6; rows 55, 62 and 82 by the trial table in rows 107 to 110; row 83 by row 102. Ran whence.py on every typed value and compared the typed constants inside formulas with the cited source by reading it: B78 29.4%, C52/C78 8.72%, D52/D78 0 (0 of 117 households), B80 0.1052+0.0023+0.0008, C53/C80 0.0256+0.0051 (PUR is 0 for Uganda), B81 9.8% and C54/C81 1.54% all match 'Baseline Data Analysis' rows 22, 29 to 31 and 60 of sources/13c2BTHCaW, with consistent denominators; B58 0.628 matches Sheet1!I16 (0.6284) of sources/1a0yk4NTwq. Checked B53, B54, B63, B66 and B67 against the figures quoted in their own notes (5.6%, 3.5%, 1M/(48M*75%), 17.3% less 10%, 0.219/0.85). Compared the block with the DSW block below it (rows 76 to 102) and with the Adherence adjustments tab of the 2022 public model in sources/1dxRfhPnTB.",
+  "not_checked": "Values whose sources are not in sources/ could only be checked against their notes or not at all: B41:D41 (68% FCR) and B52 (10.3%), from the ILC Kenya pilot report, a document; C58 (37.7%, 45.3%, 31.1%), D58 (32.7%) and rows 59 and 60, from DHS reports and StatCompiler; B66 and B67, from a confidential study. The weights in rows 44, 45, 71 to 73 and the 0.9 in B79 are judgement values and were only read. I did not audit rows 84 onward beyond what the two findings and the handoffs needed.",
+  "findings": [
+    "adherence-adjustments-b91-omits-dsw-overlap",
+    "adherence-adjustments-b64-note-names-dsw-bias"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Adherence adjustments!B60:C60",
+      "suspicion": "Kenya's and Uganda's rural water treatment rates are both typed as 0.442, although the country totals differ (0.445 and 0.518). One may have been copied from the other; for Kenya the result is a rural adjustment of 0.993.",
+      "why_dismissed": "Not settled, and worth a person's look at the two DHS tables. The 2022 public model (sources/1dxRfhPnTB, Adherence adjustments!B34:C34) already has 0.442 for both, with separate citations (Kenya DHS 2014 Table 2.1 p. 12; Uganda DHS 2016 Table 2.1 p. 21), and neither report is in sources/, so I cannot show which, if either, is wrong. The same values sit in B87:C87."
+    },
+    {
+      "cells": "Adherence adjustments!C59:C61",
+      "suspicion": "Row 61 may divide a population-based rural rate by a household-based national rate. The note on A59 describes row 59 as 'Percentage of households using an appropriate treatment method'; the note on A60 describes row 60 as 'Percentage of the de jure population living in households using' one. The 2022 public model gives the Uganda national rate on the population basis as 0.498 (sources/1dxRfhPnTB, Adherence adjustments!B35, '% of people treating water, Uganda mean'), not the 0.518 typed in C59.",
+      "why_dismissed": "Cannot be shown from the workbook: the DHS tables are not in sources/, and the notes on the twin rows 86 and 87 describe both rows as population-based, so the notes disagree with each other about the same 0.518. If C59 were 0.498, recalc.py gives C61 0.853 -> 0.888, C74 0.1251 -> 0.1293 and the ILC adjustment C47 1.206 -> 1.197; the same change in C86 gives Results summary!C3 5.4529 -> 5.4334 (-0.36%). A person with the DHS reports could settle it in a minute."
+    },
+    {
+      "cells": "Adherence adjustments!C58",
+      "suspicion": "=average(average(37.7%,45.3%),31.1%) gives the third region twice the weight of the other two (36.3% against a plain three-region mean of 38.0%), which could be a leftover from adding a region to an existing average.",
+      "why_dismissed": "The note names three regions and says the programme plans to expand in Busoga, so weighting one region as half may be deliberate; C85 holds the identical formula, and the regional figures are from StatCompiler, not in sources/. Cannot be shown to be unintended."
+    },
+    {
+      "cells": "Adherence adjustments!C62:D62",
+      "suspicion": "=average($B$125) is an average of one cell, while B62 is =$B$125: a formula pattern break in a row that should be uniform, and a sign that a second term was removed.",
+      "why_dismissed": "Same value in all three columns today and under any change to B125. The note on A62 says only the Humphrey figure is used, so removing the other term was deliberate. Untidy, not an error."
+    },
+    {
+      "cells": "Adherence adjustments!A46",
+      "suspicion": "The label of the ILC best-guess row reads 'Increase in water treatment as a result of dispensers (pp)' and carries the note written for the DSW row 29, in a block about in-line chlorination.",
+      "why_dismissed": "The formula correctly averages the two ILC estimates in rows 39 and 42, the block heading and row 47 say ILC, and the workbook elsewhere calls ILC devices dispensers (note on A37). An imprecise label rather than one that misleads about the number."
+    },
+    {
+      "cells": "Adherence adjustments!A72",
+      "suspicion": "The note on the DHS weight ends 'We weight them equally', but Kenya's weights are 10 (ILC baseline), 1 (DHS) and 2 (Kremer follow-up).",
+      "why_dismissed": "True for Uganda and Malawi (1 and 1); the note on A71 says the weights are uncertain judgements. The sentence is inherited from the 2022 model and is loose for Kenya only. Weights are judgement values; not filed."
+    },
+    {
+      "cells": "Adherence adjustments!B80",
+      "suspicion": "The self-reported chlorination share for Kenya sums WaterGuard, Aquatabs and PUR (10.83%) and leaves out the source's 'Other Chlorine' line (2.33%, Baseline Data Analysis!D35), which raises the self-report adjustment in B82 from about 0.74 to 0.90.",
+      "why_dismissed": "The note on the cell says exactly which three products are summed, and the 2019 monitoring row 18 is built the same way. A documented choice."
+    },
+    {
+      "cells": "Adherence adjustments!D52:D56",
+      "suspicion": "Malawi's self-reported treatment rate is 0 while D53 and D54 say '(no data)', so the 0 might stand for missing data and pull the weighted average in D74 down.",
+      "why_dismissed": "The source has a real zero: 0 of 117 households answered yes (sources/13c2BTHCaW, Baseline Data Analysis!G22:H22). The '(no data)' refers to treatment types, which the source says are missing for Malawi. The source does record 1 TCR-positive household of 117 for Malawi (G60), so D54's '(no data)' is not quite right, but D56 is 0 whatever D55 holds."
+    },
+    {
+      "cells": "Adherence adjustments!D58",
+      "suspicion": "Could not trace 0.327. The Malawi tab of the cited prioritization workbook (sources/12rMNOOl0U) lists '% of HHs using no water treatment method' by district, and one minus the plain mean of its Southern districts is about 0.233.",
+      "why_dismissed": "The note cites the DHS report's district table of 'appropriate' treatment and the highlighted districts of the workbook; highlighting is not in the snapshot and 'no treatment' is not the complement of 'appropriate treatment'. Nothing to show a slip."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Adherence adjustments!A89:D89",
+      "note": "The note on A89 says the DHS self-report adjustment averages two estimates, one from EvAc data and one from Humphrey 2019, but B89:D89 are =$B$125, the Humphrey ratio alone. The twin row 62 has a reworded note ('We therefore use data from Humphrey 2019') and a fossil =average($B$125) in C62:D62, which suggests the EvAc term was removed on purpose and the A89 note is the stale side; I could not settle it. For scale: =average($B$125,$C$109) in B89:D89 moves Results summary!B3:D3 by about -0.5% each (recalc.py). See also finding adherence-adjustments-b64-note-names-dsw-bias for the stale note on B91."
+    },
+    {
+      "cells": "Adherence adjustments!B86:C87",
+      "note": "Same typed values as B59:C60 in my unit, with the same two open questions (see leads_dismissed): Kenya and Uganda rural rates are both 0.442, and Uganda's national 0.518 may be household-based while the rural 0.442 is population-based (the 2022 model has 0.498 as the population-based Uganda mean). Here the notes on A86 and A87 call both rows population-based. These rows feed the DSW results; C86 = 0.498 would move Results summary!C3 by -0.36%."
+    },
+    {
+      "cells": "Adherence adjustments!B90:B91",
+      "note": "Filed as adherence-adjustments-b91-omits-dsw-overlap: B90 is read by nothing, and subtracting it in B91 as B64 does would be circular. Whoever audits these rows may want to judge independently whether the omission is deliberate."
+    }
+  ],
+  "feedback": "TASK.md says whence.py also searches for a number typed inside a formula, but for 'Adherence adjustments'!B53 (=5.6%), C53 and C80 (=0.0256+0.0051) and B78 (=29.4%) it answered 'no entered numbers in the cells given', and in a mixed range it skipped those cells without a line; for B80 (=0.1052+0.0023+0.0008) it reported only the first constant. I checked those constants by reading the cited source tab instead. The unit was assigned to me by a coordinator, so I did not run the picker to choose one.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
