@@ -1,0 +1,38 @@
+{
+  "id": "model-a28-survival-labelled-mortality",
+  "snapshot": "edaeb9891059",
+  "unit": "smc-cea-w-reduced-resources-r0001-r0049",
+  "category": "label-mismatch",
+  "cells": [
+    "Model!A28"
+  ],
+  "claim": "Model row 28 is labelled 'Annual under-20 mortality rate in low-income countries' but B28 holds 0.9002, the share of children who survive to age 20 (one minus twenty years of the annual rate); the label is repeated by formula beside the same number in Uncertainty analysis!A30 and SMC CEA w reduced resources!A33.",
+  "evidence": [
+    {"cell": "Model!A28", "value": "Annual under-20 mortality rate in low-income countries"},
+    {"cell": "Model!B28", "formula": "=(1-(20*(499/100000)))"},
+    {"cell": "Model!B28", "value": 0.9002},
+    {"cell": "Model!B30", "formula": "=(B27-'Pregnancies averted'!C24)*B28"},
+    {"cell": "Heterogeneity across locations!A14", "value": "Under-20 mortality rate"},
+    {"cell": "Heterogeneity across locations!B14", "formula": "=20*499/100000"},
+    {"cell": "Heterogeneity across locations!B14", "value": 0.0998},
+    {"cell": "Heterogeneity across locations!B41", "formula": "=(B15-(B28*'Pregnancies averted'!$C$15))*(1-B14)"},
+    {"cell": "Uncertainty analysis!A30", "formula": "=Model!A28"},
+    {"cell": "Uncertainty analysis!B30", "formula": "=(1-(20*(499/100000)))"},
+    {"cell": "SMC CEA w reduced resources!A33", "formula": "=Model!A28"},
+    {"cell": "SMC CEA w reduced resources!C33", "formula": "=Model!B28"}
+  ],
+  "expected": "The label of row 28 should describe what the cell holds, for example 'Share of children surviving to age 20 in low-income countries'. The number and the formulas that use it are right and should stay as they are.",
+  "proposed_fix": [
+    {"cell": "Model!A28", "value": "Share of children surviving to age 20 in low-income countries"}
+  ],
+  "explanation": "I came to this row from SMC CEA w reduced resources!C33, which copies Model!B28 under the label copied from Model!A28 and shows 0.9 as an 'annual under-20 mortality rate'. B28 is =(1-(20*(499/100000))): the annual rate is 499 per 100,000, twenty years of it is 9.98%, and the cell holds one minus that, 0.9002. So the cell is neither annual nor a mortality rate; it is the proportion surviving to 20. The formula that uses it treats it as such: B30, 'Number of children surviving to adulthood', multiplies the number of children by B28 directly, and its note says it accounts for 'children who pass away before the age of 20 (using estimate of annual mortality rate under 20 in low SDI from IHME)'. The calculation is therefore right and only the label is off. The parallel tab shows what a row with this name is meant to hold: Heterogeneity across locations row 14, 'Under-20 mortality rate', is =20*499/100000 = 0.0998, and its row 41 multiplies by (1-B14). In Model the '1 minus' was folded into the input cell and the label was not changed to match. A reader of Model, of Uncertainty analysis row 30 or of this unit's row 33 sees a 90% 'annual mortality rate', and someone updating the input from the label would enter a rate (0.00499 or 0.0998) where the formula in B30 needs a survival share. No note on the row explains the label (C28 says only 'Source: IHME GBD 2021'). This is outside the unit I was auditing; I did not audit the rest of Model.",
+  "impact": {
+    "size": "none",
+    "basis": "A wrong label over correct formulas: Model!B30 uses B28 as a survival share, which is what it holds, so no number changes and none can unless someone retypes B28 from its label. No recalc.py run was made for this finding."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
