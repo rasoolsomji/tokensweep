@@ -1,0 +1,48 @@
+{
+  "id": "main-a27-narrows-pneumonia-denominator",
+  "snapshot": "72c830836263",
+  "unit": "wuenic-pcv3-coverage-2010-2022-r0001-r0009",
+  "category": "label-mismatch",
+  "cells": [
+    "Main!A27"
+  ],
+  "claim": "The CHAMPS explainer in A27 describes the share of pneumococcal LRTI deaths due to S. pneumoniae, but C32:C37 divide S. pneumoniae deaths by all pneumonia deaths.",
+  "evidence": [
+    {
+      "cell": "Main!A27",
+      "value": "To calculate the % of pneumococcal LRTI deaths due to SP, we relied on data from Mahtab et al. 2024, which was a study that analyzed post-mortem pneumonia deaths for children aged 1–59 months in sub-Saharan Africa and South Asia from 2016 to 2022"
+    },
+    {
+      "cell": "Main!A5",
+      "value": "This section calculates % of under 5 deaths from lower respiratory infection (LRTI) that are due to S. pneumoniae (SP)"
+    },
+    {
+      "cell": "Main!B31",
+      "value": "Total pneumonia deaths"
+    },
+    {
+      "cell": "Main!C31",
+      "value": "Share of pneumonia deaths due to SP"
+    },
+    {
+      "cell": "Main!C32",
+      "formula": "=9/B32"
+    },
+    {
+      "cell": "Main!B32",
+      "value": 20
+    }
+  ],
+  "expected": "Describe the percentage of all pneumonia deaths attributable to S. pneumoniae. Remove 'pneumococcal' from the denominator in A27.",
+  "proposed_fix": [],
+  "explanation": "While following the coverage averages to Main E32:E37, I checked what the similarity weights average. A5 defines SP, B31 supplies the total pneumonia denominator and C32 gives 9 of 20, or 45%, for Ethiopia. A27 already restricts the denominator to the pathogen of interest. The correctly labeled model input H156 and the table agree with A5.",
+  "impact": {
+    "size": "none",
+    "basis": "A27 is text without dependents. recalc.py gives F38 = 0.3951260017 and the label clarification leaves that result unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

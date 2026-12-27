@@ -1,0 +1,25 @@
+{
+  "finding": "main-a46-misidentifies-meningitis-denominator",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently reading the two pathogen explainers. B51 is the View-Hub Hib meningitis rate and B60 is the IHME Hib meningitis rate after excluding the neonatal fraction. B63 divides those two, matching the Hib alignment description on New Incentives Inputs E168. The pneumococcal rate is in B20 and never enters B63. A46 misidentifies both the pathogen and comparison.",
+  "impact_check": "recalc.py gives 2.71/24.0656 = 0.1126088691 in B63, matching H168 rounded to 0.11261. The explainer is text. Correcting its terms leaves F38 at 0.3951260017 and B22 at 1.000854527.",
+  "evidence": [
+    {
+      "cell": "Main!B63",
+      "formula": "=B51/B60"
+    },
+    {
+      "cell": "Main!B51",
+      "value": 2.71
+    },
+    {
+      "cell": "Main!B60",
+      "formula": "=B58*(1-B59)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
