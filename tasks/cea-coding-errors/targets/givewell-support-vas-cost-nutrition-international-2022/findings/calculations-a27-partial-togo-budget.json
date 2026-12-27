@@ -1,0 +1,102 @@
+{
+  "id": "calculations-a27-partial-togo-budget",
+  "snapshot": "be0393a309c5",
+  "unit": "calculations-r0001-r0035",
+  "category": "label-mismatch",
+  "cells": [
+    "Calculations!A27",
+    "Calculations!A32"
+  ],
+  "claim": "A27 and A32 describe the three-year NI budget and the four-country total without disclosing that only 45% of Togo’s three-year budget is included.",
+  "evidence": [
+    {
+      "cell": "Calculations!A9",
+      "value": "NI budget, Y1-Y3"
+    },
+    {
+      "cell": "Calculations!B9",
+      "formula": "='Source Updated NI budget'!R16"
+    },
+    {
+      "cell": "Calculations!B15",
+      "formula": "='Source Updated NI budget'!X16"
+    },
+    {
+      "cell": "Calculations!B21",
+      "formula": "='Source Updated NI budget'!G16"
+    },
+    {
+      "cell": "Calculations!A27",
+      "value": "NI budget, Y1-Y3"
+    },
+    {
+      "cell": "Calculations!B27",
+      "formula": "='Source Updated NI budget'!AD16*0.45"
+    },
+    {
+      "cell": "Calculations!B27",
+      "value": 3660720.022
+    },
+    {
+      "cell": "Calculations!A32",
+      "value": "Total budget for Angola, Chad, Togo, and Uganda, Y1-Y3"
+    },
+    {
+      "cell": "Calculations!B32",
+      "formula": "=B9+B15+B21+B27"
+    },
+    {
+      "cell": "Calculations!B32",
+      "value": 44329425.05
+    },
+    {
+      "cell": "Calculations!B34",
+      "formula": "=B32-B33"
+    },
+    {
+      "cell": "Source Updated NI budget!AA2",
+      "value": "Togo"
+    },
+    {
+      "cell": "Source Updated NI budget!AD3",
+      "value": "Total"
+    },
+    {
+      "cell": "Source Updated NI budget!B16",
+      "value": "Grand Total"
+    },
+    {
+      "cell": "Source Updated NI budget!AD16",
+      "formula": "=SUM(AD14:AD15)"
+    },
+    {
+      "cell": "Source Updated NI budget!AD16",
+      "value": 8134933.382
+    },
+    {
+      "cell": "Source Updated NI budget!AD6",
+      "value": 4320000
+    }
+  ],
+  "expected": "Identify the Togo figure as 45% of the NI budget and describe the combined figure as including that partial amount. Leave the allocation unchanged.",
+  "proposed_fix": [
+    {
+      "cell": "Calculations!A27",
+      "value": "45% of the NI budget for Togo, Y1-Y3"
+    },
+    {
+      "cell": "Calculations!A32",
+      "value": "Combined budgets for Angola, Chad and Uganda plus 45% of Togo, Y1-Y3"
+    }
+  ],
+  "explanation": "All four country sections use the same budget label. The other three take the full three-year grand totals. Summing Togo's AA16:AC16 gives 8,134,933.382, agreeing with AD16. B27 reports 3,660,720.022, less than Togo's campaign line alone (4,320,000). B32 is explicitly labeled total budget and gives 44,329,425.05, while all four source totals sum to 48,803,638.41. The shortfall is exactly the other 55% of Togo, before B34 deducts the separate Chad grant. Neither a note nor the headings identify this difference in scope. Even if the share is an intentional allocation, the combined amount is an adjusted budget. The claim concerns what the labels tell a reader. There is insufficient evidence to change the multiplier.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing only A27 and A32 in recalc.py preserves B27 at 3660720.022, B29 at 1.089500007, B32 at 44329425.05 and B34 at 35377825.05. Keeping givewell-vas Inputs!AN18 at 1.0895 leaves Main CEA!AN153 at 4.658564093 and AN174 at 14320.21344."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
