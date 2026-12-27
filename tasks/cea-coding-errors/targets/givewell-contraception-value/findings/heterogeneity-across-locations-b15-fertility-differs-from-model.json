@@ -1,0 +1,38 @@
+{
+  "id": "heterogeneity-across-locations-b15-fertility-differs-from-model",
+  "snapshot": "edaeb9891059",
+  "unit": "heterogeneity-across-locations-r0128-r0158",
+  "category": "hardcoded-value",
+  "cells": ["Heterogeneity across locations!B15"],
+  "claim": "B15, the total fertility rate of the low-income-countries column, is typed as 4.5 while Model uses 4.5506313036392 (Model!B27); the scenario columns K:R are built from B15 but are compared with results taken from Model (B108, B112), so every scenario difference in K112:R112 and every '10% effect' in B119:B126 carries a constant -0.002572825924 that has nothing to do with the parameter varied, and the driver tables in rows 129 to 149 inherit it.",
+  "evidence": [
+    {"cell": "Heterogeneity across locations!B15", "value": 4.5},
+    {"cell": "Model!B27", "value": 4.5506313036392},
+    {"cell": "Heterogeneity across locations!K15", "formula": "=$B15"},
+    {"cell": "Heterogeneity across locations!B41", "formula": "=(B15-(B28*'Pregnancies averted'!$C$15))*(1-B14)"},
+    {"cell": "Heterogeneity across locations!B43", "value": 0.1882770056},
+    {"cell": "Heterogeneity across locations!M43", "value": 0.1882770056},
+    {"cell": "Model!B32", "value": 0.1908498315},
+    {"cell": "Heterogeneity across locations!B112", "formula": "=Model!B113"},
+    {"cell": "Heterogeneity across locations!M112", "formula": "=sum(M43)-$B112"},
+    {"cell": "Heterogeneity across locations!M112", "value": -0.002572825924},
+    {"cell": "Heterogeneity across locations!N112", "value": -0.002572825924},
+    {"cell": "Heterogeneity across locations!O112", "value": -0.002572825924},
+    {"cell": "Heterogeneity across locations!R112", "value": -0.002572825924},
+    {"cell": "Heterogeneity across locations!B108", "formula": "=Model!B106"},
+    {"cell": "Heterogeneity across locations!B121", "formula": "=M108-$B108"},
+    {"cell": "Heterogeneity across locations!B126", "formula": "=R108-$B108"}
+  ],
+  "expected": "The low-income-countries column should carry the same total fertility rate as Model (=Model!B27), so that a scenario column with no parameter changed reproduces Model's result and each scenario difference measures only the parameter that was raised.",
+  "proposed_fix": [{"cell": "Heterogeneity across locations!B15", "formula": "=Model!B27"}],
+  "explanation": "Column B of this tab stands for Model: B108 is =Model!B106 and B111:B114 read Model's breakdown. The scenario columns K to R copy column B's parameters (K15 =$B15 and so on), raise one of them by 10%, and recompute the result with the tab's own formulas; rows 111 to 114 (K:R) and rows 119 to 126 then subtract Model's figure. That only measures the parameter if the tab's formulas, fed column B's parameters, return Model's figure. They do for every benefit except 'more resources for existing children' (row 43): with column B's parameters row 43 gives 0.1882770056, while Model!B32 is 0.1908498315. The gap is -0.002572825924 and it comes from B15 alone: Model!B30 uses the fertility rate in Model!B27 (4.5506313036392), and this tab's B41 uses the typed 4.5. With B15 set to =Model!B27, recalc.py returns B41 = 3.380955821, equal to Model!B30, and B43 = 0.1908498315, equal to Model!B32. The sheet shows the symptom directly: M112, N112, O112 and R112 say that raising the maternal mortality ratio, neonatal mortality, under-5 mortality or household size by 10% lowers the value of 'increased resources for existing children' by the identical amount 0.002572825924, although none of those four parameters appears in row 43 or in anything it reads (rows 28 and 38 to 42, and through them rows 2, 4, 14, 15, 22 and 24). With the fix all four become exactly 0. The same constant sits inside each of B119:B126, where it is large against the small effects: the maternal mortality effect B121 is shown as 0.0033 where the like-for-like figure is 0.0059. I checked that no other typed column-B parameter causes a gap: the under-20 rate B14 (=20*499/100000) agrees with Model!B28, and after the single change to B15 the four differences above are exactly zero. I found no note on B15 or on rows 110 to 126 explaining a deliberate difference; the row's note only gives the source of the country figures, and whence.py lists 347 cells equal to 4.5 across the workbook and its sources, so the value cannot be traced to one of them. The country columns are typed to one decimal, so 4.5 looks like the same figure read at one decimal from a slightly different vintage; the point here is not which fertility rate is right but that the comparison column and Model use different ones. An equivalent repair would be to subtract the tab's own baseline (the sum of rows 43, 52, 61, 67, 80, 92, 96, 100, 105 in column B) in place of Model's figure in rows 111 to 126; linking B15 is the smaller change.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline output changes: recalc.py with --set 'Heterogeneity across locations!B15==Model!B27' leaves Model!B106 at 0.699701628, Model!B120 at 7.0040203, Model!B121 at 3.50201015 and Heterogeneity across locations!B154:J154 unchanged (B108 reads Model, and the country columns have their own fertility rates). Numbers shown in the tab are wrong today. Same run: B43 0.1882770056 -> 0.1908498315; M112, N112, O112, R112 -0.002572825924 -> 0; B119 0.06152399199 -> 0.06435410051 (+4.6%); B120 -0.02240771523 -> -0.02002916392; B121 0.003288166621 -> 0.005860992545 (+78.2%); B123 0.01173504065 -> 0.01430786658 (+21.9%); B124 -0.004660144871 -> -0.002115842389; B125 0.02029389057 -> 0.02312399909 (+13.9%); B126 0.003666355277 -> 0.006239181202 (+70.2%). In the DRC driver table: B131 0.01232832 -> 0.02197461381, B134 0.006910836081 -> 0.003137722179, B136 0.005125012753 -> 0.008721436088, interactions B137 0.05828209007 -> 0.03655347408. In the Indonesia table: B142 -0.0178476024 -> -0.03181245864, B147 -0.005125012753 -> -0.008721436088. The size is given as small because the headline effect is zero while numbers shown in the workbook change."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

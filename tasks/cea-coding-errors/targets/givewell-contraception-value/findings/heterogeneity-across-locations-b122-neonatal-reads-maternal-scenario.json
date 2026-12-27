@@ -1,0 +1,34 @@
+{
+  "id": "heterogeneity-across-locations-b122-neonatal-reads-maternal-scenario",
+  "snapshot": "edaeb9891059",
+  "unit": "heterogeneity-across-locations-r0128-r0158",
+  "category": "wrong-reference",
+  "cells": ["Heterogeneity across locations!B122"],
+  "claim": "B122, the effect of a 10% higher neonatal mortality rate, is =M108-$B108, the same formula as B121: it reads the '10% higher Maternal mortality ratio' scenario in column M where it should read the '10% higher neonatal mortality' scenario in column N, so the neonatal lines of both driver tables (B132, B143) are built from the maternal-mortality effect.",
+  "evidence": [
+    {"cell": "Heterogeneity across locations!A122", "value": "Neonatal mortality rate"},
+    {"cell": "Heterogeneity across locations!B122", "formula": "=M108-$B108"},
+    {"cell": "Heterogeneity across locations!B121", "formula": "=M108-$B108"},
+    {"cell": "Heterogeneity across locations!B123", "formula": "=O108-$B108"},
+    {"cell": "Heterogeneity across locations!M1", "value": "10%  higher Maternal mortality ratio"},
+    {"cell": "Heterogeneity across locations!N1", "value": "10%  higher neonatal mortality"},
+    {"cell": "Heterogeneity across locations!N8", "formula": "=$B8*1.1"},
+    {"cell": "Heterogeneity across locations!M8", "formula": "=$B8"},
+    {"cell": "Heterogeneity across locations!M108", "value": 0.7029897946},
+    {"cell": "Heterogeneity across locations!N108", "value": 0.6944185543},
+    {"cell": "Heterogeneity across locations!B132", "formula": "=B122*(($H8/$B8-1)/0.1)"},
+    {"cell": "Heterogeneity across locations!B143", "formula": "=(B122*(($E8/$B8-1)/0.1))"}
+  ],
+  "expected": "B122 should be the result of the neonatal scenario less the low-income-countries result, =N108-$B108, as every other row of the block reads its own scenario column.",
+  "proposed_fix": [{"cell": "Heterogeneity across locations!B122", "formula": "=N108-$B108"}],
+  "explanation": "Rows 119 to 126 give the effect on units of value of raising each of eight parameters by 10%, one row per scenario column K to R. Seven rows read their own column in order: B119 reads K108, B120 L108, B121 M108, B123 O108, B124 P108, B125 Q108, B126 R108. B122 breaks the sequence: it repeats M108, so column N is the only scenario that no row reads, and B121 and B122 hold the same number (0.003288166621). Column N is the scenario that matches the label: its header is '10% higher neonatal mortality' and it is the only column in which row 8 is raised (N8 =$B8*1.1), while in column M row 8 is left at the base value (M8 =$B8). The two readers of B122 confirm what the row is for: B132 and B143 multiply it by the relative difference in row 8 between the country and the low-income column, so they need the effect of a change in row 8, which is column N. (Row 8 is labelled 'Infant mortality rate' and the scenario 'neonatal mortality'; that difference in wording is the sheet's own and does not affect the point, since row 8 is the row the scenario moves and the row the driver tables scale by.) I looked for a note on rows 118 to 126 and on column N and found none. The right value has the opposite sign from the one shown: in the model a higher infant mortality rate with under-5 mortality unchanged moves deaths from the under-5 weight to the lower infant weight, so N108 is below the base result.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline output changes: recalc.py with --set 'Heterogeneity across locations!B122==N108-$B108' leaves Model!B106 at 0.699701628, Model!B120 at 7.0040203, Model!B121 at 3.50201015 and Heterogeneity across locations!B154:J154 unchanged. The published sensitivity and driver tables are wrong today: B122 0.003288166621 -> -0.005283073724; DRC table B132 0.00187286586 -> -0.003009120144, C132 0.005347650511 -> -0.008592031719, interactions B137 0.05828209007 -> 0.06316407607; Indonesia table B143 -0.01974361562 -> 0.03172192559, C143 0.05574449512 -> -0.08956428046, interactions B148 0.0660176184 -> 0.01455207719. The size is given as small because the headline effect is zero while numbers shown in the workbook change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
