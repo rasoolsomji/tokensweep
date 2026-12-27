@@ -1,0 +1,101 @@
+{
+  "id": "sheet12-n4-typed-sd-does-not-match-its-quartiles",
+  "snapshot": "2dd3be0e379f",
+  "unit": "sheet12-r0001-r0004",
+  "category": "stale-value",
+  "cells": [
+    "Sheet12!N4"
+  ],
+  "claim": "The standard deviation typed for SH's prior on life satisfaction, 0.17, is not the one that follows from SH's quartiles by the method in the column's note. The note solves 0.5(1+erf((K-G)/(s*sqrt(2)))) = 0.75 for s, which is s = (K - G) / 0.6745. For life satisfaction K4 - G4 = 0.215 - 0.09 = 0.125, so s = 0.185, the value typed for depression in N2, where the gap is the same 0.125. The other five typed standard deviations all match their quartiles.",
+  "evidence": [
+    {
+      "cell": "Sheet12!N4",
+      "value": 0.17
+    },
+    {
+      "cell": "Sheet12!G4",
+      "value": 0.09
+    },
+    {
+      "cell": "Sheet12!K4",
+      "formula": "=G4+(I4-H4)/2"
+    },
+    {
+      "cell": "Sheet12!K4",
+      "value": 0.215
+    },
+    {
+      "cell": "Sheet12!H4",
+      "value": 0.05
+    },
+    {
+      "cell": "Sheet12!I4",
+      "value": 0.3
+    },
+    {
+      "cell": "Sheet12!N2",
+      "value": 0.185
+    },
+    {
+      "cell": "Sheet12!G2",
+      "value": -0.09
+    },
+    {
+      "cell": "Sheet12!K2",
+      "value": 0.035
+    },
+    {
+      "cell": "Sheet12!N3",
+      "value": 0.193
+    },
+    {
+      "cell": "Sheet12!G3",
+      "value": 0.1
+    },
+    {
+      "cell": "Sheet12!K3",
+      "value": 0.23
+    },
+    {
+      "cell": "Sheet12!M4",
+      "value": 0.104
+    },
+    {
+      "cell": "Sheet12!F4",
+      "value": 0.167
+    },
+    {
+      "cell": "Sheet12!B4",
+      "value": 0.097
+    },
+    {
+      "cell": "Hyperparameters of prior!E25",
+      "formula": "=Sheet12!N4"
+    },
+    {
+      "cell": "Hyperparameters of prior!F22",
+      "formula": "=median(E22:E25)"
+    },
+    {
+      "cell": "Hyperparameters of prior!F22",
+      "value": 0.08988982108
+    }
+  ],
+  "expected": "0.125 / 0.6745 = 0.185. (0.17 is what a gap of 0.115 would give, for example an upper quartile guess of 0.28 instead of 0.3, so the quartile was probably revised after the value was solved.)",
+  "proposed_fix": [
+    {
+      "cell": "Sheet12!N4",
+      "value": 0.185
+    }
+  ],
+  "explanation": "The README says the standard deviations in M2:N4 were solved outside the sheet and typed in. Recomputing them from the quartile cells: M2, M3 and M4 have a gap of 0.07 and give 0.104, as typed; N2 has 0.125 and gives 0.185, as typed; N3 has 0.13 and gives 0.193, as typed; N4 has 0.125 and should also be 0.185, but holds 0.17. The value feeds 'Hyperparameters of prior'!E25, one of four standard deviations whose median becomes the prior's spread for life satisfaction (F22). It is the largest of the four either way, and the median of four values does not depend on how large the largest is, so the prior and every result are unchanged today. It would matter if the prior were taken as a mean of the four, or if another of the four rose above it.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with N4 set to 0.185: 'Hyperparameters of prior'!F22 stays 0.08988982108 and Main CEA!B38:E41 do not change. Only Sheet12!O4, which nothing reads, moves from 0.137 to 0.1445."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
