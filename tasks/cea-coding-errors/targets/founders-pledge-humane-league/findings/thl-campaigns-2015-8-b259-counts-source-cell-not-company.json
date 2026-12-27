@@ -1,0 +1,53 @@
+{
+  "id": "thl-campaigns-2015-8-b259-counts-source-cell-not-company",
+  "snapshot": "f2564d14304d",
+  "unit": "thl-campaigns-2015-8-r0235-r0320",
+  "category": "wrong-reference",
+  "cells": [
+    "THL campaigns 2015-8!B259"
+  ],
+  "claim": "The count of 'other' cage-free campaigns reads B198, the cell that holds the source for the 2016 entry, instead of A198, which holds the company (Grupo Bimbo). The other two terms of the same formula, and every other campaign count in the tab, read the company columns.",
+  "evidence": [
+    {
+      "cell": "THL campaigns 2015-8!B259",
+      "formula": "=countif(B198, \"*\")+countif(D198, \"*\")+countif(G198:G202, \"*\")"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B259",
+      "value": 7
+    },
+    {
+      "cell": "THL campaigns 2015-8!A198",
+      "value": "Grupo Bimbo (2015)"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B198",
+      "value": "Email conversation with Michelle Kucerack, September 2018"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D198",
+      "value": "Carrefour (Europe)"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B247",
+      "formula": "=countif(A190:A192, \"*\")+countif(D190:D193, \"*\")+COUNTIF(G190:G195, \"*\")"
+    }
+  ],
+  "expected": "=countif(A198, \"*\")+countif(D198, \"*\")+countif(G198:G202, \"*\"), which also gives 7 today.",
+  "proposed_fix": [
+    {
+      "cell": "THL campaigns 2015-8!B259",
+      "formula": "=countif(A198, \"*\")+countif(D198, \"*\")+countif(G198:G202, \"*\")"
+    }
+  ],
+  "explanation": "Each list has a company column and a source column beside it (A and B for 2016, D and E for 2017, G and H for 2018). B259 picks up column B for 2016. Because the source cell happens to hold text, the count is still 1 for that entry and the total is 7, the right number. The count would become wrong as soon as that source cell was cleared, or stay at 1 if the company itself were removed.",
+  "impact": {
+    "size": "latent",
+    "basis": "A198 and B198 are both non-empty text, so B259 is 7 either way and B261 and Summary sheet!B37 are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

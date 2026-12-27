@@ -1,0 +1,103 @@
+{
+  "id": "thl-campaigns-2015-8-b309-meat-divided-by-live-weight",
+  "snapshot": "f2564d14304d",
+  "unit": "thl-campaigns-2015-8-r0235-r0320",
+  "category": "inconsistent-formula",
+  "cells": [
+    "THL campaigns 2015-8!B309",
+    "THL campaigns 2015-8!B315",
+    "THL campaigns 2015-8!B320"
+  ],
+  "claim": "Three case studies turn pounds of chicken meat into a number of birds by dividing by the live market weight of a broiler, 6.16 lb (B299). The Chipotle case study, which does the same conversion, divides by the 'ready-to-cook' meat per bird, 4.592 lb (B300), a figure the sheet works out for exactly this purpose. Campbell's, Carnival and PCC are therefore each credited with 25% fewer birds than the same method gives Chipotle.",
+  "evidence": [
+    {
+      "cell": "THL campaigns 2015-8!A299",
+      "value": "Broiler chicken, average market weight, lb"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B299",
+      "value": 6.16
+    },
+    {
+      "cell": "THL campaigns 2015-8!A300",
+      "value": "Broiler chicken, average 'ready-to-cook' meat sold, lb"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B300",
+      "formula": "=B299*(41/55)"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B300",
+      "value": 4.592
+    },
+    {
+      "cell": "THL campaigns 2015-8!D300",
+      "value": "\"In 2017, almost 9 billion broiler chickens, weighing over 55 billion pounds, liveweight, were produced. More than 41 billion pounds of chicken product was marketed, measured on a ready-to-cook basis\""
+    },
+    {
+      "cell": "THL campaigns 2015-8!B301",
+      "formula": "=B298/B300"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D298",
+      "value": "\"Chipotle purchasing roughly 140 million pounds of chicken annually\""
+    },
+    {
+      "cell": "THL campaigns 2015-8!B309",
+      "formula": "=B308/B299"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B309",
+      "value": 6493506.494
+    },
+    {
+      "cell": "THL campaigns 2015-8!D308",
+      "value": "\"We source about 40 million pounds of chicken every year\" "
+    },
+    {
+      "cell": "THL campaigns 2015-8!B315",
+      "formula": "=B314/B299"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B315",
+      "value": 6525568.933
+    },
+    {
+      "cell": "THL campaigns 2015-8!B320",
+      "formula": "=B319/B299"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B320",
+      "value": 2334935.065
+    },
+    {
+      "cell": "THL campaigns 2015-8!E352",
+      "value": "Assumes slughter weight and ratio to 'ready to cook' meat is roughly the same for US and EU"
+    }
+  ],
+  "expected": "Meat bought divided by meat per bird: Campbell's 40,000,000 / 4.592 = 8,710,801 birds (not 6,493,506), Carnival 8,753,812 (not 6,525,569), PCC 3,132,230 (not 2,334,935).",
+  "proposed_fix": [
+    {
+      "cell": "THL campaigns 2015-8!B309",
+      "formula": "=B308/B300"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B315",
+      "formula": "=B314/B300"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B320",
+      "formula": "=B319/B300"
+    }
+  ],
+  "explanation": "B300 scales the live weight by 41/55, the ratio of ready-to-cook chicken marketed to liveweight produced in the quotation beside it, because a company that buys a pound of chicken buys meat, not a live bird. Chipotle's 140 million pounds are divided by B300. The other three quantities are of the same kind: Campbell's 'source about 40 million pounds of chicken', the pounds of chicken loaded onto cruise ships, and pounds of chicken eaten per person. The note on the Nestle row further down (E352) also speaks of the ratio to ready-to-cook meat, so the intention is the same throughout; only these three formulas point one row too high. Dividing by the larger live weight understates the birds by 1 - 41/55 = 25%.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B300 in the three formulas: case-study total B324 256046190.1 -> 261289022.9 (+2.05%), US broiler estimate B328 1047461687 -> 1068909639, Summary sheet!B17 +1.51%, result Summary sheet!B37 11.97558619 -> 12.02012189 (+0.372%); the broiler-only figure Summary sheet!B48 12.94887953 -> 13.14429125 (+1.51%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
