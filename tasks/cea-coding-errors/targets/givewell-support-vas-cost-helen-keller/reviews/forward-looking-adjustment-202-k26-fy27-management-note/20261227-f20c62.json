@@ -1,0 +1,29 @@
+{
+  "finding": "forward-looking-adjustment-202-k26-fy27-management-note",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The finding makes two points and I checked them separately. (1) One note is shared by the projected state budgets for all three years (K8:T8, K16:T16 and K26:T26): 'We combine the projected state forecasted budget with a percentage of national support costs, and a percentage of Nigeria's share of the regional management costs.' For FY25 and FY26 the cells it sits on read rows of 'Helen Keller spending' that do add three parts (D184 = D180+D182+D183 and D190 = D186+D188+D189, the last term being the regional management share). For FY27, K26 reads D195 = D192+D194: the state forecast plus national support, with no regional management term. So on the FY27 row the note describes a component the formula does not include. This part is certain. (2) The notes on B26 and on 'Helen Keller spending'!I175 explain the omission by saying there is no data on FY27 regional management costs. Yet the budget table on the spending tab has a figure in the 'Management' column for the row 'Total forecasted budget, FY 27' (L153 = 2,787,399), beside the FY25 and FY26 figures in L151 and L152 that are used as the regional management costs for those years (D165 = L151, E165 = L152). I cannot tell from the workbook whether L153 is a real forecast that was overlooked or a placeholder the authors chose not to rely on, so on this part I agree only that the notes and the table sit uneasily together and should say which it is. Taken together the notes on the FY27 row do misdescribe it, which is enough to confirm a label-mismatch. Impact none is right, and doubly so: the note on B21 says FY27 is not used in the forward-looking adjustment at all. Medium confidence because part 2 cannot be settled here and the whole concerns a row the model does not use.",
+  "impact_check": "No number depends on the notes. The FY27 budgets in row 26 are not used in the adjustment (note on B21), and I did not rerun the finding's dependency test on L153; trace of the formulas above is sufficient to see that D195 has no term from the management column.",
+  "evidence": [
+    {
+      "cell": "Forward-looking adjustment (202!K26",
+      "formula": "='Helen Keller spending'!D195"
+    },
+    {
+      "cell": "Helen Keller spending!D195",
+      "formula": "=D192+D194"
+    },
+    {
+      "cell": "Helen Keller spending!D190",
+      "formula": "=D186+D188+D189"
+    },
+    {
+      "cell": "Helen Keller spending!L153",
+      "value": 2787399
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

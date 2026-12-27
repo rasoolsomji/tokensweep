@@ -1,0 +1,29 @@
+{
+  "finding": "sheet17-d10-unnormalized-monthly-ratio",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Worked the algebra and then tested it on Sheet17. The block splits post-neonatal deaths P (row 7, ages 28 to 364 days, eleven months) between ages 1 to 5 months and 6 to 11 months. Row 8 is the assumption, labelled 'Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds', set to 1. Row 9 is P/11 and row 10, deaths at 1 to 5 months, is 5 x (P/11) x r. If r is the ratio of the monthly rate in the first five months to the monthly rate in the last six, as its label says, then with a later monthly figure m the total is 5rm + 6m, so deaths at 1 to 5 months are P x 5r/(5r+6). The formula in the sheet gives P x 5r/11, which equals this only at r = 1. It treats r as a multiple of the average month, which is not what the label says and cannot be right in general: the two groups it produces do not stand in the ratio r, and above r = 2.2 the first group is larger than the whole. I confirmed both on the sheet: with D8 = 1.5, D10 becomes 3.016 where the normalised split gives 2.457 (and the remainder in D11 14.84 against 15.40); with D8 = 2.5, D10 is 5.03 although all post-neonatal deaths in D7 number 4.42. The assumption is exactly the kind of input the sheet invites the reader to change: the note on the result rows says 'This calculation is based on an arbitrary assumption ... We recommend trying different values.' So the formula is right only at the default and wrong for any other value a reader tries. I checked the pattern only on Sheet17 column D and the quoted cells of the other tabs; the finding lists the same construction in four tabs and the evidence formulas match. logic-slip with impact latent is right, and the proposed formula is the correct normalisation.",
+  "impact_check": "recalc.py on Sheet17: --set D8=1.5 gives D10 2.010617422 -> 3.015926132 and D11 15.84908005 -> 14.84377134; with D10 set to =5*D7*D8/(5*D8+6) as well, D10 -> 2.457421293 and D11 -> 15.40227618. --set D8=2.5 gives D10 = 5.026543554 against D7 = 4.423358327. At the default r = 1 the two formulas agree, so no current number changes.",
+  "evidence": [
+    {
+      "cell": "Sheet17!C8",
+      "value": "Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds"
+    },
+    {
+      "cell": "Sheet17!D9",
+      "formula": "=D7/11"
+    },
+    {
+      "cell": "Sheet17!D10",
+      "formula": "=5*D9*D8"
+    },
+    {
+      "cell": "Sheet17!D11",
+      "formula": "=D4-sum(D5:D6,D10)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
