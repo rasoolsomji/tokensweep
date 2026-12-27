@@ -1,0 +1,55 @@
+{
+  "unit": "baseline-r0001-r0049",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read every row 1:49 and each cell note. Formula rows traced reference by reference: 9 (Equivalence!B90, E90, F90, same country order), 10, 14, 16, 18 and 19 (INDEX/MATCH on country name and on the year 2017 into WB rows 3 to 8 and 12 to 17; checked the WB headers and that the match is by name), 20 to 22 (including D22, which is the same ratio written as D18/D19), 25, 27 to 30, 33, 34, 36, 37, 40, 48 and 49. Typed constants inside formulas checked against the notes of their own cells: B7 (3398, 32088, 41428), F7 (36758 is the mean of 32088 and 41428), D10, C25, E25, B27, F27. Checked what reads each result with trace.py and measured how New CEA responds to the best-guess row. Read rows 50 to 62 to see how rows 21, 29 and 36 are used, which is where the GDP finding was made.",
+  "not_checked": "None of the survey reports or trial papers cited in the notes is in sources/ (it holds only GiveWell's 2023 CEA), so the entered values in rows 4, 7, 10, 11, 12, 25, 26 and 27 could be checked only against the quotations in their notes. Rows 15, 35, 39, 45 and 46 are judgement values or benchmarks taken as given.",
+  "findings": [
+    "baseline-c54-gdp-countries-swapped",
+    "baseline-b21-price-year-not-2017",
+    "baseline-f27-transfer-as-consumption"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Baseline!D10",
+      "suspicion": "Mozambique's figure, =224*12 meticais a year, comes to 125 dollars a year at PPP (34 cents a day), far below the other countries, and is then multiplied by an ad hoc 3.6.",
+      "why_dismissed": "The note points to a chart in the survey report that I cannot open, and the authors visibly distrusted the number (hence the 3.6). It may be a monthly figure for something narrower than total consumption, but I cannot show it. A person with the report could settle it quickly."
+    },
+    {
+      "cells": "Baseline!B46:F46",
+      "suspicion": "The calorific-needs benchmark is entered but nothing reads it.",
+      "why_dismissed": "It is a reference line for the reader beside the poverty line; row 49 is defined against the poverty line only, as its label says."
+    },
+    {
+      "cells": "Baseline!E4",
+      "suspicion": "The note for Rwanda's household size gives the same report link (FR380bis.pdf) as the note for Kenya's.",
+      "why_dismissed": "A duplicated link in a note, not a value I can show to be wrong; 4.3 is plausible for rural Rwanda."
+    },
+    {
+      "cells": "Baseline!B27",
+      "suspicion": "The 2014 trial's household expenditure is divided by the household size from the 2021/22 DHS.",
+      "why_dismissed": "The note says this is what was done; a choice of source, not a slip."
+    },
+    {
+      "cells": "Baseline!D34",
+      "suspicion": "Reads the empty D29.",
+      "why_dismissed": "Mozambique has no trial data, as the README says; the cell shows blank."
+    },
+    {
+      "cells": "Baseline!B37:F37",
+      "suspicion": "A row of formulas with no label.",
+      "why_dismissed": "It is the best guess converted back to nominal dollars (B36/B22); nothing reads it. Untidy, not wrong."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Baseline!B53:K56",
+      "note": "I filed the swap in C54 and D54. I checked the country order of the other three rows of this table (53, 55, 56) and found them right, but did not check the values or the year columns they read in WB (column S for row 53, column BP for row 54)."
+    }
+  ],
+  "feedback": "Two of the three findings change numbers in the workbook today without reaching a headline output through any formula. The size scale has no clean value for that: 'none' and 'latent' are defined as no number changing today, so I used 'small' for the swap and said so in the basis. A value such as 'display-only' would be clearer.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

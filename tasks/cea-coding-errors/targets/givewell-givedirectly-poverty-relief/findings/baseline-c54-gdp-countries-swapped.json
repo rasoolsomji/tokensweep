@@ -1,0 +1,73 @@
+{
+  "id": "baseline-c54-gdp-countries-swapped",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "baseline-r0001-r0049",
+  "category": "wrong-reference",
+  "cells": [
+    "Baseline!C54:D54"
+  ],
+  "claim": "In the GDP per capita row of the country comparison, the Malawi column (C54) reads Mozambique's figure (WB!BP23) and the Mozambique column (D54) reads Malawi's (WB!BP24), because the WB table lists Mozambique before Malawi while Baseline lists Malawi first.",
+  "evidence": [
+    {
+      "cell": "Baseline!C51",
+      "value": "Malawi"
+    },
+    {
+      "cell": "Baseline!D51",
+      "value": "Mozambique"
+    },
+    {
+      "cell": "Baseline!C54",
+      "formula": "=WB!BP23"
+    },
+    {
+      "cell": "Baseline!D54",
+      "formula": "=WB!BP24"
+    },
+    {
+      "cell": "WB!A23",
+      "value": "Mozambique"
+    },
+    {
+      "cell": "WB!A24",
+      "value": "Malawi"
+    },
+    {
+      "cell": "WB!BP23",
+      "value": 1493.66314
+    },
+    {
+      "cell": "WB!BP24",
+      "value": 1683.45859
+    },
+    {
+      "cell": "Baseline!C53",
+      "formula": "=WB!S96"
+    },
+    {
+      "cell": "Baseline!D53",
+      "formula": "=WB!S93"
+    }
+  ],
+  "expected": "C54 (Malawi) should read WB!BP24 and D54 (Mozambique) should read WB!BP23.",
+  "proposed_fix": [
+    {
+      "cell": "Baseline!C54",
+      "formula": "=WB!BP24"
+    },
+    {
+      "cell": "Baseline!D54",
+      "formula": "=WB!BP23"
+    }
+  ],
+  "explanation": "Came across this just below my unit (rows 1 to 49) while reading what uses the best-guess row. Rows 52 to 56 compare the five countries on several measures, with Kenya, Malawi, Mozambique, Rwanda, Uganda in columns B to F (row 51) and each as a share of Kenya in G to K. Row 54 takes GDP per capita from the WB tab by counting down its rows: B54 =WB!BP22, C54 =WB!BP23, D54 =WB!BP24, E54 =WB!BP25, F54 =WB!BP26. That WB block (rows 22 to 26, 'GDP per capita, PPP (constant 2021 international $)') is in the order Kenya, Mozambique, Malawi, Rwanda, Uganda, so rows 23 and 24 are the other way round from Baseline's columns. The neighbouring rows get the two countries right: row 53 reads WB!S96 (Malawi) for C and WB!S93 (Mozambique) for D, and rows 55 and 56 read WB blocks that are in Baseline's own order (WB!A33 Malawi, A34 Mozambique; A42 Malawi, A43 Mozambique). The formulas in rows 18 and 19 of the same tab avoid the problem by matching on the country name. No note mentions an intended swap.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with the two references exchanged: Baseline!C54 1493.66314 -> 1683.45859, D54 1683.45859 -> 1493.66314, H54 (Malawi as a share of Kenya) 0.2620543856 -> 0.2953528776, I54 (Mozambique) 0.2953528776 -> 0.2620543856. Only H54 and I54 read these cells; New CEA!B66:F66 and B68 are unchanged (2.598077218, 3.810393934, 3.668493676, 3.28465406, 2.748384361; 3.259245046). Four displayed numbers in the comparison table are wrong today, with no effect on the headline results."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
