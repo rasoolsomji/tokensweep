@@ -1,0 +1,70 @@
+{
+  "id": "untreated-mortality-c129-2015-average-one-reading",
+  "snapshot": "8163c9b56d62",
+  "unit": "untreated-mortality-r0089-r0157",
+  "category": "range-error",
+  "cells": [
+    "Untreated mortality!C129",
+    "Untreated mortality!E129"
+  ],
+  "claim": "The 2015 yearly average of the food insecurity score reads only the second of the year's two readings (row 110); every other year averages both of its readings.",
+  "evidence": [
+    {
+      "cell": "Untreated mortality!A129",
+      "value": 2015
+    },
+    {
+      "cell": "Untreated mortality!C129",
+      "formula": "=AVERAGE(C110:D110)"
+    },
+    {
+      "cell": "Untreated mortality!E129",
+      "formula": "=E110"
+    },
+    {
+      "cell": "Untreated mortality!C130",
+      "formula": "=average(C111:D112)"
+    },
+    {
+      "cell": "Untreated mortality!E130",
+      "formula": "=AVERAGE(E111:E112)"
+    },
+    {
+      "cell": "Untreated mortality!A110",
+      "value": "July-Sept 2015"
+    },
+    {
+      "cell": "Untreated mortality!C109",
+      "value": 1
+    },
+    {
+      "cell": "Untreated mortality!C110",
+      "value": 1
+    },
+    {
+      "cell": "Untreated mortality!E109",
+      "value": 1
+    }
+  ],
+  "expected": "C129 should average both 2015 rows for the two Niger departments, C109:D110, and E129 should average E109:E110, like the formulas for 2016 to 2022.",
+  "proposed_fix": [
+    {
+      "cell": "Untreated mortality!C129",
+      "formula": "=AVERAGE(C109:D110)"
+    },
+    {
+      "cell": "Untreated mortality!E129",
+      "formula": "=AVERAGE(E109:E110)"
+    }
+  ],
+  "explanation": "The block holds two readings a year for each place (the note on A106: 'We drew data twice yearly for each location'): rows 109 and 110 for 2015, 111 and 112 for 2016, and so on to 123 and 124 for 2022. The yearly averages in rows 130 to 136 each take both rows of their year (for example C130 = average(C111:D112), E130 = AVERAGE(E111:E112)). The 2015 formulas start one row late: C129 is AVERAGE(C110:D110) and E129 is just =E110, so the first reading of 2015 in row 109 is left out. Both 2015 readings are 1 in all three columns, so the average is 1 either way and nothing downstream changes today; the formulas would give a wrong 2015 average, and so a wrong 2015-2020 baseline for the adjustment in rows 137 and 138, if the first-half reading were ever different.",
+  "impact": {
+    "size": "latent",
+    "basis": "Rows 109 and 110 hold 1 in columns C, D and E, so AVERAGE(C109:D110) = AVERAGE(C110:D110) = 1 and AVERAGE(E109:E110) = E110 = 1. C137, E137, C138 and E138 (1.2857 and 1.5667, read by rows 4) are unchanged, as is 'Main CEA'!B99:C99."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
