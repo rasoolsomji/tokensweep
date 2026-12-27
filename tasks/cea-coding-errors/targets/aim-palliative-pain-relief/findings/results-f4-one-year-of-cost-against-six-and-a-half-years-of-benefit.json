@@ -1,0 +1,102 @@
+{
+  "id": "results-f4-one-year-of-cost-against-six-and-a-half-years-of-benefit",
+  "snapshot": "c21a62226f19",
+  "unit": "results-r0001-r0011",
+  "category": "unit-mismatch",
+  "cells": [
+    "Results!F4:P4",
+    "Effects!F33"
+  ],
+  "claim": "The result divides one year of costs by six and a half years of benefits. Costing row 31 is the cost of running the programme for a single year at scale: one year of fixed costs, one fifth of the set-up costs, and one year of training and opioids for that year's patients. Effects row 32 is the benefit to the patients of 6.5 years: it multiplies one year's patients by the DALYs each gains and then adds up 6.5 yearly instalments with FV. The patients of the other 5.5 years are in the benefits, but their opioids and the training and staff needed to treat them are not in the costs.",
+  "evidence": [
+    {
+      "cell": "Results!F4",
+      "formula": "=F6/F7"
+    },
+    {
+      "cell": "Results!F6",
+      "formula": "=Costing!F31"
+    },
+    {
+      "cell": "Results!F7",
+      "formula": "=Effects!F32"
+    },
+    {
+      "cell": "Results!F4",
+      "value": 58.23493163
+    },
+    {
+      "cell": "Results!F10",
+      "value": 150.5204608
+    },
+    {
+      "cell": "Costing!F31",
+      "formula": "=SUM(F32,F34)"
+    },
+    {
+      "cell": "Costing!G32",
+      "formula": "=(G8+G33)*(1-'Assumptions & Guidance'!$B$13)^'Tractability & Counterfactuals'!$F$9"
+    },
+    {
+      "cell": "Costing!G33",
+      "formula": "=(G5+G4)/'Tractability & Counterfactuals'!$F$9"
+    },
+    {
+      "cell": "Costing!G34",
+      "formula": "=G16* (1-'Assumptions & Guidance'!$B$13)^'Tractability & Counterfactuals'!$F$9"
+    },
+    {
+      "cell": "Costing!G16",
+      "formula": "=sum(G24,G19)"
+    },
+    {
+      "cell": "Costing!G24",
+      "formula": "=$F$25*Reach!G11"
+    },
+    {
+      "cell": "Costing!B34",
+      "value": " = variable cost * reach (from reach) * (1-discount rate)^delay in reaching scale (from tractability and counterfactuals)"
+    },
+    {
+      "cell": "Effects!G32",
+      "formula": "=FV(-'Assumptions & Guidance'!$B$10, $F$33, -G25*G29)*\n(1-'Assumptions & Guidance'!$B$10)^$F$34"
+    },
+    {
+      "cell": "Effects!F33",
+      "formula": "=AVERAGE(5,8)"
+    },
+    {
+      "cell": "Effects!F33",
+      "value": 6.5
+    },
+    {
+      "cell": "Effects!B33",
+      "value": "Pallium estimate that their advocacy sped up the process by 5-8 years. HLI think that this is an underestimate. We factor 6.5 years of benefits to account for how policy change would impact future patients at scale. "
+    },
+    {
+      "cell": "Effects!G29",
+      "formula": "=Reach!G11"
+    },
+    {
+      "cell": "Effects!B4",
+      "value": "Multiplied daily DALY by 14 (chosen avg PC treatment length)"
+    }
+  ],
+  "expected": "Costs and benefits over the same period. With one year of each (Effects!F33 = 1) the average result is 941 dollars per DALY, not 151. With 6.5 years of each (recurring costs summed with FV at the cost discount rate, set-up counted once) it is 858 dollars.",
+  "proposed_fix": [
+    {
+      "cell": "Effects!F33",
+      "value": 1
+    }
+  ],
+  "explanation": "Each patient is treated for 14 days and gains 14 days' worth of relief (Effects!F4), so nothing about one patient's benefit lasts for years. The template's row 'Number of years that impact spread over' is meant for benefits that outlast the year of treatment; here it has been used, as its note says, to credit the 6.5 years by which advocacy is thought to bring the policy forward, so that the patients of all those years are counted. That is a reasonable thing to model, but those patients have to be treated: the costing tab describes the opioid line as a total annual, recurring cost (its note on B24) and builds training on every year's patients, yet only one year of each reaches Results!F6. FV(-1.4%, 6.5, .) multiplies the yearly benefit by 6.25, and the costs are multiplied by 1. Either repair gives roughly the same answer, because cost and benefit both scale with the number of patient-years: the result is about six times less favourable than shown. The fix given is the smaller change (one year against one year); the alternative keeps F33 at 6.5 and sums the recurring rows of Costing over the same 6.5 years.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with Effects!F33 set to 1: Effects!F32 145584.5089 -> 23275.11985, Results!F4 58.23493163 -> 364.2560803, Results!F10 150.5204608 -> 941.4966501 (+525%), and every country by the same factor (India G10 146.8091804 -> 918.282809). With the alternative (Costing rows 32 and 34 summed over 6.5 years with FV at 4%, set-up in full): Results!F6 8478103.925 -> 48321398.67 and F10 -> 857.8992732 (+470%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
