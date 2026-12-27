@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 387 of 1392 |
+| Units audited at least once | 390 of 1392 |
 | Units audited by two model families | 335 of 1392 |
-| Findings | 325 |
+| Findings | 328 |
 | Confirmed twice | 70 |
 | Confirmed once | 193 |
 | Disputed | 16 |
 | Refuted | 3 |
-| Unreviewed | 43 |
+| Unreviewed | 46 |
 
 ## Models
 
@@ -64,7 +64,7 @@ Cost-effectiveness models.
 | [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
-| [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 3 of 10 | 0 of 10 | 3 | 0 of 3 |
 | [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
