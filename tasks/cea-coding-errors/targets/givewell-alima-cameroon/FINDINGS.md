@@ -8,11 +8,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | small | `Development effects estimate!E23` | [The weighted development benefit for the ANC column is a typed 0.04, while the other four columns of the row are weight times ratio; the ANC weight times its ratio is 0.2117 x 0.15 = 0.0318.](#development-effects-estimate-e23-typed-weighted-term) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Development effects estimate!B24` | [The total of the five weighted development benefits in row 23 also adds cell F2, an empty cell in the unrelated table at the top of the tab.](#development-effects-estimate-b24-stray-f2-in-total) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `People treated BOTEC!B29` | [The adjusted number of over-5 deaths averted adds the second adjustment factor instead of multiplying by it: B25*(100%+B26)+(100%+B27) gives 118.44 + 0.80 = 119.24, where the under-5 block's parallel formula multiplies b](#people-treated-botec-b29-plus-instead-of-times) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Simple CEA for CA!D13, Simple CEA for CA!D25, Simple CEA for` | [Three averages take rows from the wrong age group of the Consultation type BOTEC table: the under-5 treatment effect averages all thirteen rows (3 to 15) instead of the eight under-5 rows, and the over-5 mortality rate a](#simple-cea-for-ca-d13-averages-cross-age-groups) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Development effects estimate!E23` | [The weighted development benefit for the ANC column is a typed 0.04, while the other four columns of the row are weight times ratio; the ANC weight times its ratio is 0.2117 x 0.15 = 0.0318.](#development-effects-estimate-e23-typed-weighted-term) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Consultation type BOTEC!B37` | [The uplift for development effects, which is defined as a proportion of under-5 mortality benefit, is applied to over-5 deaths averted as well; the other two places that use it (Population level BOTEC and Simple CEA for ](#consultation-type-botec-b37-development-effects-on-over-5-deaths) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Development effects estimate!B24` | [The total of the five weighted development benefits in row 23 also adds cell F2, an empty cell in the unrelated table at the top of the tab.](#development-effects-estimate-b24-stray-f2-in-total) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Number treated sense check w hi!B40` | [The total labelled 'exc psycosocial and health education' sums rows 25 to 38, and row 38 is psychosocial care; the 724 psychosocial sessions are included in the total the label says excludes them.](#number-treated-sense-check-w-hi-b40-total-includes-psychosocial) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Number treated sense check w hi!B42` | [The 'discount for double counting' is a positive 28.4%, and the estimate of unique patients multiplies consultations by (100% + discount), so it comes out larger than the number of consultations (35,956 from 28,000) inst](#number-treated-sense-check-w-hi-b42-double-counting-discount-added) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Consultation type BOTEC!H16` | ['Malaria as % total benefit' divides only the under-5 malaria row (H3) by all deaths averted, leaving out over-5 malaria (H11); the Simple CEA tab computes the same share with both rows and shows 10.6% where this cell sh](#consultation-type-botec-h16-malaria-share-under-5-only) | 0 confirm, 0 refute, 0 unclear |
@@ -21,6 +21,57 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `People treated BOTEC!A25:A26, People treated BOTEC!A28, Peop` | [In the over-5 block, rows 25 and 26 are labelled as being about under-5s, the notes in column D for rows 27 and 28 each describe the row above, and row 28's 'sense check' on under-5s sits among the over-5 steps and uses ](#people-treated-botec-a25-over-5-rows-labelled-under-5) | 0 confirm, 0 refute, 0 unclear |
 
 ---
+
+### development-effects-estimate-e23-typed-weighted-term
+
+**Confirmed once** · category `hardcoded-value` · impact `small` · author confidence `high` · cells `Development effects estimate!E23`
+
+**Claim.** The weighted development benefit for the ANC column is a typed 0.04, while the other four columns of the row are weight times ratio; the ANC weight times its ratio is 0.2117 x 0.15 = 0.0318.
+
+**Evidence.**
+
+- `Development effects estimate!A23`: `value 'Weighted development benefits (as a proportion of under-5 mortality benefit)'`
+- `Development effects estimate!E23`: `value 0.04`
+- `Development effects estimate!B23`: `=B22*B20`
+- `Development effects estimate!F23`: `=F22*F20`
+- `Development effects estimate!E22`: `=E21/SUM(B21:F21)`
+- `Development effects estimate!E22`: `value 0.211702893`
+- `Development effects estimate!E20`: `value 0.15`
+- `Development effects estimate!B24`: `value 0.189666418`
+
+**Expected.** E23 should be =E22*E20 = 0.0318, like the SMC, ORS/Z, azithromycin and CMAM columns.
+
+**Explanation.** Row 23 turns each comparison programme's development benefit (row 20, as a proportion of under-5 mortality benefit) into its contribution to the total by multiplying by the programme's weight in row 22. Four of the five cells are that formula. The ANC cell holds the number 0.04. With the ANC weight now at 21.2% and its ratio at 15%, the product is 3.18%, so the typed figure is a quarter too high; it would be right for a weight of about 27%, which suggests it was typed when the weights were different and not updated when the beneficiary numbers behind row 21 changed. The total in B24 feeds the development-effects uplift in the population-level and consultation-type estimates and the simple CEA.
+
+**Impact basis.** recalc.py with E23 set to =E22*E20: B24 0.189666418 -> 0.181421852; 'Population level BOTEC'!B27 9.566708003 -> 9.514502866 (-0.55%), 'Consultation type BOTEC'!B45 8.439004652 -> 8.380521089 (-0.69%), 'Simple CEA for CA'!D40 7.956198039 -> 7.907154593 (-0.62%). 'People treated BOTEC'!B37 does not use development effects.
+
+**Proposed fix.** `Development effects estimate!E23` → `=E22*E20`
+
+> **Review (gpt-6): confirmed, high confidence.** Found independently tracing the five contributions to B24. ANC has its own normalized weight E22 but no formula consumes it. The ratio of 0.12 to 0.8 agrees with E20's 15%, giving a contribution of 3.1755% at the present weight. Even rounding to whole percentage points would give 3%. The unpublished source concerns the relative benefit, whereas this weight comes from local beneficiary counts. No explanation for overriding their product appears here.
+
+### development-effects-estimate-b24-stray-f2-in-total
+
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Development effects estimate!B24`
+
+**Claim.** The total of the five weighted development benefits in row 23 also adds cell F2, an empty cell in the unrelated table at the top of the tab.
+
+**Evidence.**
+
+- `Development effects estimate!A24`: `value 'Total development benefits (as a proportion of under-5 mortality benefit)'`
+- `Development effects estimate!B24`: `=B23+C23+D23+E23+F2+F23`
+- `Development effects estimate!B24`: `value 0.189666418`
+- `Development effects estimate!C1`: `value 'Proportion, all under-5 conditions'`
+- `Development effects estimate!A2`: `value 'Under-5 Malaria'`
+
+**Expected.** B24 should be the sum of row 23 only, =SUM(B23:F23).
+
+**Explanation.** B24 adds B23, C23, D23, E23 and F23, the five weighted benefits, and between the last two it also adds F2. Row 2 belongs to the table of beneficiaries by condition at the top of the tab, which uses columns A to D; F2 is empty, so it adds nothing today (0.0729 + 0.0171 + 0.0573 + 0.04 + 0.0023 = 0.1897, the stored value). The reference looks like a slip of the hand while typing F23. If anything were ever entered in F2, for example a note column or a sixth comparison programme laid out above, it would be added to the development-effects share that three of the result tabs use.
+
+**Impact basis.** F2 has no value, so B24 is unchanged by removing the reference (0.189666418) and no result moves.
+
+**Proposed fix.** `Development effects estimate!B24` → `=SUM(B23:F23)`
+
+> **Review (gpt-6): confirmed, high confidence.** The five columns B:F are the five comparison programs. Their weighted contributions add to 0.189666418 without F2. F2 has neither a value nor an assigned role in this calculation. The only other F-column contribution is already included at F23. I find no interpretation under which a new entry alongside the malaria beneficiary count in row 2 should affect this sum.
 
 ### people-treated-botec-b29-plus-instead-of-times
 
@@ -77,31 +128,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 **Proposed fix.** `Simple CEA for CA!D13` → `=AVERAGE('Consultation type BOTEC'!E3:E10)`; `Simple CEA for CA!D25` → `=AVERAGE('Consultation type BOTEC'!D11:D15)`; `Simple CEA for CA!D26` → `=average('Consultation type BOTEC'!E11:E15)`
 
-### development-effects-estimate-e23-typed-weighted-term
-
-**Unreviewed** · category `hardcoded-value` · impact `small` · author confidence `high` · cells `Development effects estimate!E23`
-
-**Claim.** The weighted development benefit for the ANC column is a typed 0.04, while the other four columns of the row are weight times ratio; the ANC weight times its ratio is 0.2117 x 0.15 = 0.0318.
-
-**Evidence.**
-
-- `Development effects estimate!A23`: `value 'Weighted development benefits (as a proportion of under-5 mortality benefit)'`
-- `Development effects estimate!E23`: `value 0.04`
-- `Development effects estimate!B23`: `=B22*B20`
-- `Development effects estimate!F23`: `=F22*F20`
-- `Development effects estimate!E22`: `=E21/SUM(B21:F21)`
-- `Development effects estimate!E22`: `value 0.211702893`
-- `Development effects estimate!E20`: `value 0.15`
-- `Development effects estimate!B24`: `value 0.189666418`
-
-**Expected.** E23 should be =E22*E20 = 0.0318, like the SMC, ORS/Z, azithromycin and CMAM columns.
-
-**Explanation.** Row 23 turns each comparison programme's development benefit (row 20, as a proportion of under-5 mortality benefit) into its contribution to the total by multiplying by the programme's weight in row 22. Four of the five cells are that formula. The ANC cell holds the number 0.04. With the ANC weight now at 21.2% and its ratio at 15%, the product is 3.18%, so the typed figure is a quarter too high; it would be right for a weight of about 27%, which suggests it was typed when the weights were different and not updated when the beneficiary numbers behind row 21 changed. The total in B24 feeds the development-effects uplift in the population-level and consultation-type estimates and the simple CEA.
-
-**Impact basis.** recalc.py with E23 set to =E22*E20: B24 0.189666418 -> 0.181421852; 'Population level BOTEC'!B27 9.566708003 -> 9.514502866 (-0.55%), 'Consultation type BOTEC'!B45 8.439004652 -> 8.380521089 (-0.69%), 'Simple CEA for CA'!D40 7.956198039 -> 7.907154593 (-0.62%). 'People treated BOTEC'!B37 does not use development effects.
-
-**Proposed fix.** `Development effects estimate!E23` → `=E22*E20`
-
 ### consultation-type-botec-b37-development-effects-on-over-5-deaths
 
 **Unreviewed** · category `logic-slip` · impact `small` · author confidence `medium` · cells `Consultation type BOTEC!B37`
@@ -128,28 +154,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with the (100%+B32) term removed from B37: B37 30.26270473 -> 25.43797511, B39 48102.32652 -> 47750.12126, 'Consultation type BOTEC'!B45 8.439004652 -> 8.377214256 (-0.73%). 'Simple CEA for CA'!D40 does not change.
 
 **Proposed fix.** `Consultation type BOTEC!B37` → `=B21*(100%+B28)*(100%+B29)*(100%+B30)*(100%+B31)*(100%+B33)`
-
-### development-effects-estimate-b24-stray-f2-in-total
-
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Development effects estimate!B24`
-
-**Claim.** The total of the five weighted development benefits in row 23 also adds cell F2, an empty cell in the unrelated table at the top of the tab.
-
-**Evidence.**
-
-- `Development effects estimate!A24`: `value 'Total development benefits (as a proportion of under-5 mortality benefit)'`
-- `Development effects estimate!B24`: `=B23+C23+D23+E23+F2+F23`
-- `Development effects estimate!B24`: `value 0.189666418`
-- `Development effects estimate!C1`: `value 'Proportion, all under-5 conditions'`
-- `Development effects estimate!A2`: `value 'Under-5 Malaria'`
-
-**Expected.** B24 should be the sum of row 23 only, =SUM(B23:F23).
-
-**Explanation.** B24 adds B23, C23, D23, E23 and F23, the five weighted benefits, and between the last two it also adds F2. Row 2 belongs to the table of beneficiaries by condition at the top of the tab, which uses columns A to D; F2 is empty, so it adds nothing today (0.0729 + 0.0171 + 0.0573 + 0.04 + 0.0023 = 0.1897, the stored value). The reference looks like a slip of the hand while typing F23. If anything were ever entered in F2, for example a note column or a sixth comparison programme laid out above, it would be added to the development-effects share that three of the result tabs use.
-
-**Impact basis.** F2 has no value, so B24 is unchanged by removing the reference (0.189666418) and no result moves.
-
-**Proposed fix.** `Development effects estimate!B24` → `=SUM(B23:F23)`
 
 ### number-treated-sense-check-w-hi-b40-total-includes-psychosocial
 

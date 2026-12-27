@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 665 of 1392 |
-| Units audited by two model families | 336 of 1392 |
-| Findings | 468 |
+| Units audited by two model families | 337 of 1392 |
+| Findings | 473 |
 | Confirmed twice | 70 |
-| Confirmed once | 235 |
+| Confirmed once | 239 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 143 |
+| Unreviewed | 144 |
 
 ## Models
 
@@ -40,7 +40,7 @@ Cost-effectiveness models.
 | [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 5 of 5 | 0 of 5 | 3 | 0 of 3 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
 | [`givewell-new-incentives-ors`](givewell-new-incentives-ors/README.md) | GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public) | 1 | 2 of 20 | 0 of 20 | 1 | 0 of 1 |
-| [`givewell-ors-zinc-bauchi`](givewell-ors-zinc-bauchi/README.md) | CHAI ORS/Zinc CEA - updated costs January 2024 (public) | 1 | 7 of 25 | 0 of 25 | 2 | 0 of 2 |
+| [`givewell-ors-zinc-bauchi`](givewell-ors-zinc-bauchi/README.md) | CHAI ORS/Zinc CEA - updated costs January 2024 (public) | 1 | 7 of 25 | 1 of 25 | 7 | 0 of 7 |
 | [`givewell-rice-fortification`](givewell-rice-fortification/README.md) | GiveWell, CEA of Nutrition International's rice fortification program, 2024 (public) | 1 | 6 of 19 | 0 of 19 | 6 | 0 of 6 |
 | [`givewell-smc`](givewell-smc/README.md) | GiveWell, seasonal malaria chemoprevention (SMC) CEA | 1 | 12 of 12 | 12 of 12 | 20 | 13 of 20 |
 | [`givewell-tb-household-contacts`](givewell-tb-household-contacts/README.md) | Community-based TB household contact management in India (public) | 1 | 2 of 14 | 0 of 14 | 0 | 0 of 0 |
