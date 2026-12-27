@@ -1,0 +1,61 @@
+{
+  "id": "voi-b55-conditional-means-fixed-ranges",
+  "snapshot": "329b917a40e0",
+  "unit": "voi-r0053-r0089",
+  "category": "range-error",
+  "cells": [
+    "VOI!B55:D55",
+    "VOI!B45:D45"
+  ],
+  "claim": "The expected cost-effectiveness given that the programme ends up below a funding bar (row 55) or above it (row 45) is averaged over column ranges of VOI_Priors typed by hand for each bar (B:J, B:M, B:O and K:AO, N:AO, P:AO), while the probabilities of being above or below the bar (rows 34 and 36) are computed from the flags in VOI_Priors rows 11 to 13; the two agree today, but a change that moves any column across a bar updates the probabilities and not the averages.",
+  "evidence": [
+    {
+      "cell": "VOI!B55",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"AVERAGE.WEIGHTED(VOI_Priors!$B10:J10,VOI_Priors!$B8:J8)\"),4.948628761682244)"
+    },
+    {
+      "cell": "VOI!C55",
+      "value": 6.458033386
+    },
+    {
+      "cell": "VOI!C45",
+      "value": 13.25983713
+    },
+    {
+      "cell": "VOI!C34",
+      "formula": "=SUMIFS(VOI_Priors!$B$8:$AO$8,VOI_Priors!$B$12:$AO$12,1)"
+    },
+    {
+      "cell": "VOI!C36",
+      "formula": "=SUMIFS(VOI_Priors!$B$8:$AO$8,VOI_Priors!$B$12:$AO$12,0)"
+    },
+    {
+      "cell": "VOI_Priors!M12",
+      "formula": "=IF(M$10>=10,1,0)"
+    },
+    {
+      "cell": "VOI_Priors!M10",
+      "formula": "=VOI_Priors_CEA!M159"
+    },
+    {
+      "cell": "VOI_Priors!M10",
+      "value": 9.906954493
+    },
+    {
+      "cell": "VOI_Priors!N10",
+      "value": 10.74262737
+    }
+  ],
+  "expected": "Rows 45 and 55 should take their conditional averages over the columns that the flags in VOI_Priors rows 11, 12 and 13 mark as above or below the bar (for example by weighting each column's probability by the flag), so that they always describe the same set of columns as rows 34 and 36.",
+  "proposed_fix": [],
+  "explanation": "VOI_Priors gives a probability to each of 40 possible effect sizes (row 8) and the cost-effectiveness the programme would have at each (row 10, read from VOI_Priors_CEA row 159); rows 11 to 13 flag whether each column clears the 8x, 10x and 12x bars. The VOI tab needs two things for each bar: the probability of ending up above or below it, and the average cost-effectiveness in each case. The probabilities (rows 34 and 36) are SUMIFS over the flags, so they follow the model. The averages are AVERAGE.WEIGHTED over fixed ranges: row 55 uses B:J for the 8x bar, B:M for 10x and B:O for 12x, and row 45 uses K:AO, N:AO and P:AO. I checked the ranges against the flags as they stand: J, M and O are the last columns below each bar (7.40, 9.91 and 11.58) and K, N and P the first above (8.24, 10.74, 12.41), so every number is right today. But the boundaries are typed, and column M sits 0.93% under the 10x bar. Row 10 moves with every input of the cost-effectiveness model, so a small revision is enough to carry a column across. When that happens, rows 34 and 36 move the column's probability to the other side while rows 45 and 55 go on averaging it with the side it has left: the 'below the bar' average then contains a column that is above the bar, and the model steps by several percent for no reason. The proposed alternative is in words because the natural formula (a SUMPRODUCT over the flag row divided by the SUMIFS already used in row 36) is not one I could test with recalc.py. Row 45 lies just above my unit; it is the same construction and is included as one cause.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today. recalc.py with VOI_Priors!M10 set to 10.05 in place of 9.906954493 (a 1.4% rise, which flips the flag M12 from 0 to 1): as the workbook stands, VOI!C34 0.41 -> 0.485 and C36 0.59 -> 0.515, while C45 stays at 13.25983713 and C55 moves only to 6.476217137 because column M is still averaged with the below-bar columns; the 10x-bar result C80 goes 24.22040715 -> 25.31386608 (+4.51%) and VOI!B89 20.01515326 -> 20.51207701 (+2.48%). With the two ranges moved by hand to match the flags (C55 over B:L, C45 over M:AO): C45 -> 12.76347056, C55 -> 5.955763322, C80 -> 24.24183145 (+0.09%) and B89 -> 20.02966143 (+0.07%). So a 1.4% change in one column's cost-effectiveness moves the headline by 2.5% as written and by 0.07% when the averages follow the flags."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
