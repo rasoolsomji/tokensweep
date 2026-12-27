@@ -1,0 +1,29 @@
+{
+  "finding": "program-reach-i243-halves-every-scenario",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently. While auditing unit program-reach-r0339-r0399, whose rows 340:365 copy rows 210:235, I listed the column I formulas of rows 210:261 from the cells file to see what was being copied, and noticed the difference between the SVS and MVS rows of the six adjustment group 1 states before looking at any filed finding; pick.py --existing then showed this record. What I checked myself: (1) In the SVS rows 217:220, 231 and 233 only the second term (the one multiplied by row 196 and $H$207, Scenario 2) divides the population by 2. In the MVS rows 243:246, 257 and 259 all four terms contain /2. I read every cell I:T of rows 243, 244, 257 and 259 and column I of rows 245 and 246: the pattern is the same throughout. (2) The twenty group 2 rows have no /2 in either block (column I of rows 210:216, 221:230, 232, 234:235 and of rows 236:242, 247:256, 258, 260:261). (3) The note on Inputs!E86 gives the reason for a halving and limits it to Scenario 2: three of the six states scale to 40% and three to 7.5%, the two rates are added to 47.5% and 'then divide by 2 in our program reach estimates'. The Scenario 3 and 4 notes (Inputs!E95, E104) give a single rate for group 1 (40%, 50%) and no halving, and Inputs!R94, R103 and R112 end at 0.475, 0.4 and 0.5, which agrees with the notes. (4) The /2 is not the MVS discount: that is $H$204 (=Inputs!H117, 0.5), which appears in every term of all 26 MVS rows, and the description in Program reach!I136 lists no further adjustment for MVS sites in group 1 states. (5) The first term is multiplied by $H$193 = 0, so only the Scenario 3 and 4 terms are affected. I could find no reading under which halving Scenarios 3 and 4 at MVS sites but not at SVS sites is intended. The proposed formulas are the SVS construction with $H$204 added, which is what I would have proposed. One remark on the impact label: the total (Main CEA!H6) moves by 0.32%, but the benefit stream concerned (Main CEA!H4, one of the output cells) moves by 1.01%, so the size is at the boundary between small and moderate.",
+  "impact_check": "My own recalc.py runs. Step 1, the six rows set to the proposed formulas: Program reach!H243 3516842.766 -> 5149812.672, H244 532412.0864 -> 779733.9481, H245 1289547.959 -> 1888582.823, H246 1452976.008 -> 2127928.25, H257 1643728.04 -> 2407290.493, H259 23377.42887 -> 34235.55205; Program reach!H262 130350402 -> 134279101.5 (+3.01%); H268 0.9546883172 -> 0.9547558231; H269 0.7444007197 -> 0.7449220883. Without setting the TRANSPOSE receivers Main CEA!H4 moves only 6.880379686 -> 6.885685467 (through H67 and H68). Step 2, with Main CEA!R66, S66, T66, U66, AF66 and AH66 also set to the six new values: Main CEA!H66 34151267.89 -> 38079967.34 (+11.5%); H70 60213534.94 -> 62076175.34 (+3.09%); H76 773896.3617 -> 783010.1694 (+1.18%); H4 6.880379686 -> 6.950144908 (+1.01%); H6 21.63925431 -> 21.70901953 (+0.322%); Simple CEA!H33 21.63925431 -> 21.70901953; Main CEA!H2, H3 and H5 unchanged. These match the figures in the finding.",
+  "evidence": [
+    {
+      "cell": "Program reach!I259",
+      "formula": "=(product(I188/2*$H$204,$H$193,$H$206)+product(I188/2*$H$204,I$196,$H$207)+product(I188/2*$H$204,I$200,$H$208)+product(I188/2*$H$204,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I233",
+      "formula": "=(product(I162,$H$193,$H$206)+product(I162/2,I$196,$H$207)+product(I162,I$200,$H$208)+product(I162,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!H204",
+      "formula": "=Inputs!H117"
+    },
+    {
+      "cell": "Program reach!H193",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
