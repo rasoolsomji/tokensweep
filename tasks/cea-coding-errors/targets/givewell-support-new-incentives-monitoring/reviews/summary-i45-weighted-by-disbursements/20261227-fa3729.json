@@ -1,0 +1,41 @@
+{
+  "finding": "summary-i45-weighted-by-disbursements",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while matching each weight range to the monthly denominator. Source row 49 describes sessions. For example, AP49 × AP41 gives 265 sessions, and BA49 × BA41 gives 281. In 2023 row 5 totals 303,277 sessions, while row 4 totals 5,309,787 payments. The distinction matters because payments per session vary. I45 alone switches bases, even though J45 uses the same 2023 observations with session weights. No note indicates a change of measure.",
+  "impact_check": "Replacing both weight references in I45 with AK5:AV5 in recalc.py gives 0.01252700919 to 0.01246385318. This is a summary-only change. I34 stays 0.6772192557 and source X37 stays 0.8509.",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!B4",
+      "value": "Number of incentives disbursed"
+    },
+    {
+      "cell": "Summary through Dec 2023!B5",
+      "value": "Number of disbursement sessions"
+    },
+    {
+      "cell": "Summary through Dec 2023!I45",
+      "formula": "=sumproduct('Source Indicators through Dec 2'!AP49:BA49,$AK$4:$AV$4)/sum($AK$4:$AV$4)"
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AP41",
+      "value": 17813
+    },
+    {
+      "cell": "Source Indicators through Dec 2!AP49",
+      "value": 0.014876775388761
+    },
+    {
+      "cell": "Source Indicators through Dec 2!BA41",
+      "value": 36539
+    },
+    {
+      "cell": "Source Indicators through Dec 2!BA49",
+      "value": 0.00769041298338761
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

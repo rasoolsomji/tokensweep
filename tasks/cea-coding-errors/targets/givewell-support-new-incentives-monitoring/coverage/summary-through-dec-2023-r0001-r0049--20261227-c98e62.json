@@ -1,0 +1,61 @@
+{
+  "unit": "summary-through-dec-2023-r0001-r0049",
+  "snapshot": "4fabe352e024",
+  "completed": true,
+  "checked": "Read all 49 rows and their notes. Matched the 46 month headers and 138 weights to source dates, enrollments, payments and sessions. Checked period starts and endpoints, SUMPRODUCT and ratio denominators, stockout units, annual enrollment totals, CPI and cash transfer notes and whence matches. Followed the E references to the earlier trial table. Recomputed I34 as 0.6772192557 and tested nonzero transport weighting against the model's doubled fare. Checked both model outputs in all 40 columns. Independently reproduced I45 and the J14/J16 truncations. The latter were already reviewed in this session in PR 1093. Recalc with BA and AV endpoints gives 0.8812314088 and 0.9920414844. The rotavirus, indirect-only sessions and runout issues were filed in PR 1123.",
+  "not_checked": "The underlying dashboard exports, unpublished program updates and World Bank data beyond the snapshots were unavailable. No individual records are available to separate nonresponses from reported zero transportation costs. I did not reconstruct trial raw data already checked in the earlier audit.",
+  "findings": [
+    "summary-h49-misaligned-clinic-months",
+    "summary-e35-nonzero-transport-weights",
+    "summary-i18-missing-december-as-zero",
+    "summary-e8-post-trial-comparators"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Summary through Dec 2023!F18:G18",
+      "suspicion": "F18 links to empty Q15 and G18 is blank.",
+      "why_dismissed": "The displayed F18 result is empty, consistent with the January 2022 start note. Neither cell feeds a calculation."
+    },
+    {
+      "cells": "Summary through Dec 2023!H18:J18",
+      "suspicion": "An enrollment rate uses payment weights.",
+      "why_dismissed": "I isolated the blank endpoint separately. Changing to enrollment weights as well gives 0.0471262, 0.0345682 and 0.0385442. The series uses the same proxy throughout the repeat-enrollment block and the source rates times row 6 do not reconstruct integer flagged counts. The intended biometric review population is unclear."
+    },
+    {
+      "cells": "Summary through Dec 2023!F11:J17",
+      "suspicion": "Payments need not track vaccine eligibility or return visits.",
+      "why_dismissed": "The source gives monthly rates but omits the monthly numbers eligible for each dose and checked for scarring. The consistent use of payments looks like a proxy. The later starts for the second measles dose and scar data agree with source availability."
+    },
+    {
+      "cells": "Summary through Dec 2023!F19:J20",
+      "suspicion": "Supply percentages multiplied by 100 and values over 100 in row 20.",
+      "why_dismissed": "These cells display percentage points and the source itself has more clinic reports than sessions in some months. The aggregation preserves those values."
+    },
+    {
+      "cells": "Summary through Dec 2023!E31:J33",
+      "suspicion": "Use of 6000 for the whole of 2023 and 0.83 for 2020.",
+      "why_dismissed": "I32 explicitly explains the two changes and 6000 is the final schedule. The workbook does not request a time-weighted schedule within each year. J33 documents the ten-month weight and the real-value ratios use a fixed 2019 base."
+    },
+    {
+      "cells": "Summary through Dec 2023!E34:F35",
+      "suspicion": "The two columns repeat March–December 2020.",
+      "why_dismissed": "The E34 and E35 notes explicitly select this period as the proxy. The weighting issue is separate."
+    },
+    {
+      "cells": "Summary through Dec 2023!F40:J44",
+      "suspicion": "Visit rates are weighted by payments and F44 starts in July.",
+      "why_dismissed": "The source lacks counts of visits with eligible review submissions. All these rows use payments. F44 starts with F43, after the initial June zeros. I could not establish an alternative start or weight independently."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Source Indicators through Dec 2!L42:Q42",
+      "note": "The session audit series reports zero throughout July–December 2020 while L47:Q47 reports nonzero percentages of audit visits with protocol issues. The underlying dashboard might cover different visit types or periods. The pasted data do not identify which series would need adjustment."
+    }
+  ],
+  "feedback": "The doubled 2023 transport cost is another path into the model. Inputs E255 in givewell-new-incentives explicitly cites this sheet and describes doubling 149 naira, the rounded I35. The README's direct value matching misses H255 = 298.",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
