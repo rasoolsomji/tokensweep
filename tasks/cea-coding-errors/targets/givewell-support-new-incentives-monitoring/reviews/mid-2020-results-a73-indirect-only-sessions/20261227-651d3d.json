@@ -1,0 +1,20 @@
+{
+  "finding": "mid-2020-results-a73-indirect-only-sessions",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the snapshot. (1) With a read-only script over snapshot/cells I compared column G (Indirect_Stockout_Sessions) of 'Source vaccine supply (22)' with B minus D (Stockout_Sessions less Direct_Stockout_Sessions) in every month: they are equal in all 29 trial months (rows 40 to 68) and in all 34 later months (rows 6 to 39). So G is a residual, sessions with a stockout but no stockout of a directly incentivized vaccine, and C73 = SUM(G40:G68) = 110 = 1597 - 1487 is the same residual. (2) The residual is not the count the labels describe. In four trial months (rows 51, 52, 56 and 60) H, the number of indirect vaccine stockouts, is positive (7, 11, 1 and 2) while G is 0, because every session with a stockout also had a direct one. Those months had sessions with an indirect stockout and the count records none. (3) A check the finding did not use, which carries the point over to the later columns of Summary row 26: in December 2022 (row 6) 753 sessions had a rotavirus vaccine stockout but G is only 745. Rotavirus vaccine is not one of the directly incentivized vaccines ('Source Indicators through Dec 2'!D27 lists BCG, PENTA, PCV and Measles), so sessions with a stockout of any indirectly incentivized vaccine cannot be fewer than 753. Summary F26:J26 compute the same residual openly as row 24 minus row 25, under the label '% of disbursement sessions with stockout of any indirectly incentivized vaccine'. Innocent explanations I looked for: no note on A73, A76 or D26 defines the measure; the methods tabs do not mention indirect stockouts; the pasted indicators have no row for it (rows 26 and 27 give 'ANY' and 'Directly incentivized' only), so row 26 of the summary is GiveWell's own construction and its label is GiveWell's. In the label's favour, A73 follows New Incentives' column name, and anyone who opens F26 sees the subtraction. I still read this as a mismatch and not mere imprecision, because the word 'any' in D26 asserts the inclusive count and the two can differ a good deal: the trial period has 332 indirect vaccine stockouts against 110 residual sessions. The category (label-mismatch) and impact (none) are right, and I agree no replacement number can be proposed from this workbook. Confidence is medium only because the authors might regard the residual as the intended, known approximation and decline to call the label wrong.",
+  "impact_check": "recalc.py --set 'Mid 2020 results !C73=114': 'Mid 2020 results '!C76 and Summary through Dec 2023!E26 0.4456147458 -> 0.4618189184 (+3.64%); the two cells a model copies, Summary through Dec 2023!I34 (0.6772192557) and Source Indicators through Dec 2!X37 (0.8509), do not change. 114 is only the lower bound implied by the four months above, not an estimate. No number changes if the labels are reworded.",
+  "evidence": [
+    {"cell": "Source vaccine supply (22)!G5", "value": "Indirect_Stockout_Sessions"},
+    {"cell": "Source vaccine supply (22)!B6", "value": 1020},
+    {"cell": "Source vaccine supply (22)!C6", "value": 753},
+    {"cell": "Source vaccine supply (22)!D6", "value": 275},
+    {"cell": "Source vaccine supply (22)!G6", "value": 745},
+    {"cell": "Source Indicators through Dec 2!D27", "value": "Stockouts of BCG, PENTA, PCV, Measles"},
+    {"cell": "Summary through Dec 2023!F26", "formula": "=F24-F25"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
