@@ -1,0 +1,26 @@
+{
+  "unit": "dsw-long-term-r0091-r0134",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Every row. With a read-only script I compared columns A to E of this tab with the DSW tab cell by cell, formulas and typed values, for rows 1 to 129. In rows 91 to 126 they are identical, so the row-by-row checks recorded in my coverage of dsw-r0091-r0138 apply here unchanged: units of each term, the typed government costs against Costs!B65:D65 of sources/1cCwtsgnz-, the imported funging probabilities against Funging!B17:D17, the scenario probabilities summing to 1, and 117/20005 against the cited 2021 model. The differences are confined to the benchmark (rows 16, 62 and 127 typed here, imported in DSW), the long-term cost per person in C57 and D57, three row labels, and the layout after row 126 (no 'implied adjustment' row and no deaths row). Row 128 divides row 126 by row 127 correctly; rows 131 to 134 use the same numerators and denominator as DSW rows 132 to 135 and sum to 1. The unit-mismatch in rows 120 to 123 is present here exactly as in DSW; I filed it as dsw-b120-funging-mixes-cost-bases in the cycle for dsw-r0091-r0138, with these cells among its cells, so it is not filed again and is not listed under findings here (that finding is in a pull request or branch of its own and may not yet be on main).",
+  "not_checked": "Column E (Nigeria), which no result uses. The stored results of the IMPORTRANGE cells in row 104 beyond comparing them with the published cost workbooks.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "DSW_long term!B127:E127, DSW_long term!B62:D62, DSW_long term!B16:D16",
+      "suspicion": "This tab types GiveDirectly's value as 33.5 units per $10,000 (0.00335 in row 16) where DSW and 'DSW 2022 to 2023 estimates' import 33.54557974. Results summary sets the two side by side, so the long-term row is measured against a slightly different benchmark: for Kenya, where the cost per person and row 126 are identical in both tabs (143.2074807), row 3 shows 4.269041758 and row 4 shows 4.27485017. Setting B127:D127 to 33.54557974 lowers Results summary!B4:E4 by 0.136% (to 4.269041758, 6.138818197, 6.011474337, 5.849071556).",
+      "why_dismissed": "33.5 is the imported figure rounded, and the task excludes rounding of an entered value. Recorded here because the effect is just above the 0.1% the task treats as negligible and because the inconsistency between two rows of the results table is easy to remove by importing the value in this tab too."
+    },
+    {
+      "cells": "DSW_long term!B98:E98, DSW_long term!B122:E122, DSW_long term!C95:D95",
+      "suspicion": "The same three leads as in DSW: an input no formula reads (row 98), other donors' upstream costs valued at the government rate (row 122), and government costs typed from the 2021 cost workbook while costs per person come from the 2025 one (row 95).",
+      "why_dismissed": "For the reasons given in the coverage record of dsw-r0091-r0138: none can be shown to be unintended from the workbook."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. Three tabs of this workbook (DSW, DSW_long term, DSW 2022 to 2023 estimates) share rows 1 to 126 almost cell for cell; a tool that prints the differences between two tabs would let an auditor of the second and third concentrate on what differs. pick.py --existing does not see findings that are still on unmerged branches, so the note above about the finding filed earlier is the only link to it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
