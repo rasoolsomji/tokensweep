@@ -1,0 +1,69 @@
+{
+  "id": "post-program-botec-e8-fixed-grant-amount",
+  "snapshot": "29c81d121ad3",
+  "unit": "exit-date-r0001-r0049",
+  "category": "hardcoded-value",
+  "cells": [
+    "Post-Program BOTEC!E8:Q8"
+  ],
+  "claim": "The enrollment numerator uses a fixed $1 million annual grant while the counterfactually vaccinated denominator follows Exit Date!J6, so changing that one grant assumption changes the percentage lost even at unchanged uptake and exit dates.",
+  "evidence": [
+    {
+      "cell": "Exit Date!F6",
+      "value": "Grant amount each year:"
+    },
+    {
+      "cell": "Exit Date!J6",
+      "value": 1000000
+    },
+    {
+      "cell": "Exit Date!D24",
+      "formula": "=$J$6/C24"
+    },
+    {
+      "cell": "Exit Date!X16",
+      "formula": "=(X15-$B$24)*$J$6/$J5"
+    },
+    {
+      "cell": "Exit Date!X17",
+      "formula": "=SUMIFS(CT$24:CT49,$B24:$B49,\">=2025\",$B24:$B49,\"<\"&X15)"
+    },
+    {
+      "cell": "Post-Program BOTEC!P8",
+      "formula": "=P7*1000000/'Main CEA'!$H$16"
+    },
+    {
+      "cell": "Post-Program BOTEC!P9",
+      "formula": "=SUMIFS('Exit Date'!$CT22:$CT54,'Exit Date'!$B22:$B54,\">=2025\",'Exit Date'!$B22:$B54,\"<\"&P13)"
+    },
+    {
+      "cell": "Post-Program BOTEC!P21",
+      "formula": "=(P19/P7)*P8*(1-P20)"
+    },
+    {
+      "cell": "Post-Program BOTEC!P48",
+      "formula": "=SUM(P46:P47)"
+    },
+    {
+      "cell": "Post-Program BOTEC!P52",
+      "formula": "=P48/P9"
+    }
+  ],
+  "expected": "Reference the annual grant input in Exit Date!$J$6 across row 8 so both populations in the loss ratio use the same grant. Keep the $1 million default.",
+  "proposed_fix": [
+    {
+      "cell": "Post-Program BOTEC!E8:Q8",
+      "formula": "=E7*'Exit Date'!$J$6/'Main CEA'!$H$16"
+    }
+  ],
+  "explanation": "I followed the annual enrollment and vaccination totals from Exit Date to the post-program calculation. The B8 note and J6 note specify the same hypothetical grant. They explain why both are $1 million now. Row 9 sums vaccinations for that grant from Exit Date. Row 8 independently multiplies program duration by a literal 1000000 to calculate enrollment. The withdrawal loss in row 48 scales with row 8, and row 52 divides by row 9. Nothing in the notes calls for a comparison of cohorts funded at two different amounts. Scaling the hypothetical grant should scale both counts together because unit cost and all rates are held fixed.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc at the default leaves E4:Q4 unchanged. With J6 at 1200000 Taraba's X16 increases to 131776.9742 but P8 remains 109814.1451. P9 increases to 12716.57055 and P48 stays at 3148.831115. Linking row 8 gives P8 of 131776.9742 and P48 of 3778.597338. N4:Q4 without the link are 0.122696, 0.087740, 0.247616 and 0.089796 versus 0.147235, 0.105288, 0.297140 and 0.107755 with it. For this scenario only, carrying the unlinked rounded negatives into givewell-new-incentives Inputs AL313, AM313, AU313 and AV313 gives AU242 of 6.677318986 vs 6.395027811 and AU264 of 9181.480073 vs 9695.897255. No present model change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
