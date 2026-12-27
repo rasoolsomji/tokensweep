@@ -1,0 +1,25 @@
+{
+  "finding": "helen-keller-spending-k150-budget-used-in-allocation",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read the note and traced the cell. The note shared by K150 and K156 says of the Nigeria column: 'this is the budget and target population for Nigeria not including expansion states. We include this only for comparison purposes, since we model costs for Nigeria at the state level.' trace.py shows the budget in K151 is read by two formulas: the total in M151, and L168, =K151/($M$151-$L$151), 'Share of total forecasted budget, FY25'. L168 times the regional management cost gives L169, which I177 takes as Nigeria's share of regional management costs and row 183 distributes to the states; the note on I175 describes exactly that allocation. So the figure is not there only for comparison: it sets how much regional management cost Nigeria's states carry, and it also sits in the denominator of every other country's share. The dependency test confirms it: changing K151 from 9,916,733 to 10,000,000 moves I177 from 655,843 to 659,944 and even Burkina Faso's cost per supplement in Summary!C13, slightly. The statement is accurate for the population in K156 and for the state-level modelling of programme costs, which is presumably what its author had in mind, but as written it tells the reader that K151 can be ignored. Category (label-mismatch on the note) and impact (none, since the note is the side to change) are right. The test is a demonstration of dependence, not a proposed change, as the finding says.",
+  "impact_check": "recalc.py --set 'Helen Keller spending!K151=10000000': Helen Keller spending!I177 655843.0983 -> 659943.7491 (+0.625%), Summary!C13 1.541092847 -> 1.541032106. Rewording the note changes nothing.",
+  "evidence": [
+    {
+      "cell": "Helen Keller spending!K151",
+      "value": 9916733
+    },
+    {
+      "cell": "Helen Keller spending!L168",
+      "formula": "=K151/($M$151-$L$151)"
+    },
+    {
+      "cell": "Helen Keller spending!I177",
+      "formula": "=L169"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

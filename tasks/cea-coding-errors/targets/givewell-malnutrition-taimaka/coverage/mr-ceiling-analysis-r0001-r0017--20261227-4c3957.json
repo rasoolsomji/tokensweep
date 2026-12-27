@@ -1,0 +1,31 @@
+{
+  "unit": "mr-ceiling-analysis-r0001-r0017",
+  "snapshot": "c58902d6af6b",
+  "completed": true,
+  "checked": "Every row. Traced each imported cell with trace.py to its row and column: B2 is the annualised mortality rate of children 6 to 59 months (Untreated mortality!B13), B4 the GAM incidence correction factor (the weighted average in 'Incidence correction factor (IC'!F4), B6 and B7 the untreated MAM and SAM prevalence (Untreated mortality!H61 and I61, read under their own column headings), B9 and B10 the unadjusted MAM and SAM mortality rates (Main CEA!B4 and B5). Worked through the logic with units: row 5 splits a year's deaths among malnourished children between those malnourished at the survey and those who become so later, using 1 + ICF, which is consistent with row 17 using the ICF alone for children who become malnourished; row 8 divides deaths by prevalence to get a rate; row 11 weights MAM and SAM rates by the matching prevalences in the same order; row 13 equals row 8 over row 11. Recomputed rows 5, 8, 11, 12, 13, 15 and 17 by hand; row 16 returns row 2 exactly, as its label intends. Followed row 13 to Main CEA!B6 and on to B8 and B9. No finding.",
+  "not_checked": "The inputs behind the imported cells (the Untreated mortality and Incidence correction factor tabs) belong to other units. The 90% in B3 is a stated subjective cap.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "MR ceiling analysis!B13, Main CEA!B6, Main CEA!B8:B9",
+      "suspicion": "The tab computes a ceiling (row 3: 'a plausibility cap rather than a best guess'), but row 13 passes on the ratio of the ceiling to the modelled rate whatever its size, and Main CEA multiplies by it without a limit of 1. If the modelled mortality rate were below the ceiling, the adjustment would exceed 1 and raise mortality up to the cap.",
+      "why_dismissed": "The ratio is 0.33 today and would need the inputs to move about threefold before it passed 1 (for instance an incidence correction factor near 1 instead of 5.2), which is not a change the authors are likely to make; and they may intend the ceiling value itself to be used whenever it binds, as it does now. A MIN(1, ...) in row 13 would make the tab safe against that case. Not filed."
+    },
+    {
+      "cells": "MR ceiling analysis!A16",
+      "suspicion": "Label reads 'Sense chec - okay'.",
+      "why_dismissed": "Spelling."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Incidence correction factor (IC!F4",
+      "note": "F4 sits on the row labelled 'Severe Acute Malnutrition (SAM)' but is the GAM factor (a weighted average of the SAM and MAM factors in B4 and B5 with the prevalences in C4 and C5). The column heading says so, and MR ceiling analysis uses it as GAM, so I saw no error; whoever audits that tab should confirm the weights C4 and C5 pair with B4 and B5 as intended."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
