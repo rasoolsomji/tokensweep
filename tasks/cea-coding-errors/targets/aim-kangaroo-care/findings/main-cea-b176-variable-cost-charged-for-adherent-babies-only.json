@@ -1,0 +1,106 @@
+{
+  "id": "main-cea-b176-variable-cost-charged-for-adherent-babies-only",
+  "snapshot": "4e78984d8d78",
+  "unit": "main-cea-r0172-r0223",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Main CEA!B176",
+    "Main CEA!B167"
+  ],
+  "claim": "The cost per baby (57.25 dollars) is a hospital's yearly cost divided by the 1,200 babies it reaches. In the timing section that feeds the final result it is multiplied by 12,600, the babies who keep up more than 8 hours of contact (70% of those reached), not by the 18,000 babies in the 15 hospitals. The hospitals' costs do not fall when adherence is lower, and the interim result R1 multiplies by the 18,000. The final result therefore includes only 70% of the variable cost: 721,350 dollars a year at scale instead of 1,030,500.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B25",
+      "formula": "=SUM(B22:B24)/B19"
+    },
+    {
+      "cell": "Main CEA!B25",
+      "value": 57.25
+    },
+    {
+      "cell": "Main CEA!B19",
+      "value": 1200
+    },
+    {
+      "cell": "Main CEA!B83",
+      "value": 15
+    },
+    {
+      "cell": "Main CEA!B84",
+      "formula": "=B82*B83"
+    },
+    {
+      "cell": "Main CEA!B84",
+      "value": 18000
+    },
+    {
+      "cell": "Main CEA!B88",
+      "value": 0.7
+    },
+    {
+      "cell": "Main CEA!B91",
+      "formula": "=B84*B86*B87*B88"
+    },
+    {
+      "cell": "Main CEA!B91",
+      "value": 12600
+    },
+    {
+      "cell": "Main CEA!B96",
+      "formula": "=B$30+B$31*B84"
+    },
+    {
+      "cell": "Main CEA!B96",
+      "value": 1310500
+    },
+    {
+      "cell": "Main CEA!B175",
+      "formula": "=B$91"
+    },
+    {
+      "cell": "Main CEA!B176",
+      "formula": "=B$31*B175"
+    },
+    {
+      "cell": "Main CEA!B176",
+      "value": 721350
+    },
+    {
+      "cell": "Main CEA!B165",
+      "formula": "=B$91"
+    },
+    {
+      "cell": "Main CEA!B166",
+      "formula": "=(B165-B161)/(B162-B160)"
+    },
+    {
+      "cell": "Main CEA!B167",
+      "formula": "=B$31*B166"
+    },
+    {
+      "cell": "Main CEA!B280",
+      "value": 50.19168458
+    }
+  ],
+  "expected": "15 hospitals x (1,500 + 60,000 + 7,200) = 1,030,500 dollars a year at scale, which is 57.25 x 18,000 as in B96. The cost of a successful charity is then 13,510,604 dollars, not 10,397,976, and the result 64.7 dollars per DALY, not 50.2.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B176",
+      "formula": "=B$31*B84"
+    },
+    {
+      "cell": "Main CEA!B167",
+      "formula": "=B$31*B166*B84/B91"
+    }
+  ],
+  "explanation": "Rows 82 to 91 keep two counts apart: babies reached (B84) and babies who receive the effective dose (B91 = B84 x 70%). Impact rightly uses the second. Cost belongs to the first, because B25 divides the hospital's set-up, staffing and monitoring by all 1,200 babies, and R1 in B96 does use B84. The timing section was left on the template's single reach figure: B175 and B165 read B91, and B176 and B167 multiply the cost per baby by it. Everything after that (the timeline rows 249 to 254 and results R3 and R4) inherits the lower cost, so the headline is more favourable than the model's own interim result implies.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with B176 set to =B$31*B84 and B167 scaled by B84/B91: B176 721350 -> 1030500, B254 10397976.36 -> 13510603.57 (+29.9%), B278 10754793.82 -> 13867421.03, B280 50.19168458 -> 64.71804425 (+28.9%), B281 19.92361899 -> 15.45164122. Combined with the separate finding on B158 the result would be 38.1 dollars per DALY."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
