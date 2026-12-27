@@ -1,0 +1,93 @@
+{
+  "id": "main-cea-b158-counterfactual-share-added-to-yearly-discount-rate",
+  "snapshot": "4e78984d8d78",
+  "unit": "main-cea-r0117-r0171",
+  "category": "unit-mismatch",
+  "cells": [
+    "Main CEA!B158"
+  ],
+  "claim": "The share of babies who would get kangaroo care anyway (B115, 7.7%, a fixed share of those reached) is added to the yearly discount rate for impacts, alongside the 1.4% health discount rate. A one-off share is thereby applied as a rate that compounds every year: impact is not reduced at all in year 1 and is reduced by 76% by year 16, where a 7.7% counterfactual share should reduce every year by 7.7%.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A158",
+      "value": "Effective discount rate, for reach of impacts over time"
+    },
+    {
+      "cell": "Main CEA!B158",
+      "formula": "=B$37+B$109+B$115-(B155+B156)"
+    },
+    {
+      "cell": "Main CEA!B158",
+      "value": 0.091
+    },
+    {
+      "cell": "Main CEA!A115",
+      "value": "Percent reached who would receive treatment if no new charity"
+    },
+    {
+      "cell": "Main CEA!B115",
+      "formula": "=B114*B88"
+    },
+    {
+      "cell": "Main CEA!B115",
+      "value": 0.077
+    },
+    {
+      "cell": "Main CEA!B37",
+      "value": 0.014
+    },
+    {
+      "cell": "Main CEA!A109",
+      "value": "Probability change happens anyway, per year [suggest: 0% for direct, suggest 1%-7% for policy]"
+    },
+    {
+      "cell": "Main CEA!B109",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!B118",
+      "formula": "=B$98*1/(B$105*(1-B$111-B115))"
+    },
+    {
+      "cell": "Main CEA!E115",
+      "value": "<- Have I accounted for this correctly in the results below interim results 2?"
+    },
+    {
+      "cell": "Main CEA!F115",
+      "value": "I think this seems fine - get a second check on this from Filip "
+    },
+    {
+      "cell": "Main CEA!D265",
+      "formula": "=D264*(1-$B$158)^(D$243-1)"
+    },
+    {
+      "cell": "Main CEA!B266",
+      "formula": "=SUM(B265:AC265)"
+    },
+    {
+      "cell": "Main CEA!B266",
+      "value": 214274.4144
+    }
+  ],
+  "expected": "An effective rate of 1.4% (B37 + B109, less growth), with the 7.7% taken off the impact once: total impact 393,835 x (1 - 0.077) = 363,510 DALYs instead of 214,274, and 29.6 dollars per DALY instead of 50.2.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B158",
+      "formula": "=B$37+B$109-(B155+B156)"
+    },
+    {
+      "cell": "Main CEA!B279",
+      "formula": "=B$266*(1-B115)"
+    }
+  ],
+  "explanation": "The template adds the yearly chance that the change would happen anyway (B109) to the discount rate, which is right for a probability per year. B115 is a different kind of number: the label calls it the percent reached who would receive treatment with no new charity, and the interim result in B118 treats it that way, as a share subtracted once (1 - B111 - B115). In B158 it has been added as if it were a rate per year, so the effective rate becomes 9.1% and the discount factor reaches 0.909^15 = 0.24 in the last year, against 0.81 at 1.4%. The note beside B115 asks whether this has been accounted for correctly in the results below, and the reply says it seems fine but should get a second check. Other models on the same template leave this row out of the effective rate. The error works against the intervention: the published figure is too pessimistic.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with B158 set to =B$37+B$109-(B155+B156) and B279 to =B$266*(1-B115): B158 0.091 -> 0.014, B266 214274.4144 -> 393835.1661, B279 -> 363509.8583 (+69.6%), B280 50.19168458 -> 29.58597566 (-41.1%), B281 19.92361899 -> 33.79979796."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
