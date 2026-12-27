@@ -1,0 +1,15 @@
+# Source workbooks
+
+Snapshots of the public spreadsheets this target cites. Each folder has the same layout as the target's own `snapshot/`, so the tools work on it: for example `python3 tools/trace.py $T/sources/<folder> 'Tab!A1'`, or `grep` its `snapshot/cells/*.tsv`. They are here so that an entered value can be compared with the sheet it was taken from. They are not themselves being audited in this target. Each was downloaded on the date in its `snapshot/meta.json` (`fetched`), which may be later than the date the value was copied from it.
+
+| Folder | Workbook | Tabs (cells), and the tab each cited link points at | Cited from |
+|---|---|---|---|
+| `1De3ZnT2Co` | [GiveWell's CEA of seasonal malaria chemoprevention (SMC) — 2025 version 2 (public)](https://docs.google.com/spreadsheets/d/1De3ZnT2Co5ts6Ccm9guWl8Ew31grzrZZwGfPtp-_t50) | Key (96), Main CEA (3242), Counterfactual malaria (719), LeverageFunging (1652), Inputs (1857), GBD estimates (26191), Simple CEA (601), Confidence intervals (1242), Sensitivity analysis (1846). Links: gid 1266854728 is "Main CEA" | Development effects estimate!B16 |
+| `1GAcGQSyBQ` | https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc | GiveWells moral weights and dis (108), Comparison to conventional valu (134). Links: gid 1087538420 is "GiveWells moral weights and dis" | Consultation type BOTEC!C22, Consultation type BOTEC!C23, Consultation type BOTEC!C24, People treated BOTEC!C13, People treated BOTEC!C31, Population level BOTEC!E11 |
+| `1GmgRFJZY_` | [ GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public)](https://docs.google.com/spreadsheets/d/1GmgRFJZY_eYGR8ymB4CZY6qguGEBuYCzofE0rf_IqxQ) | ORS Simple CEA (861), ORS Main CEA (5779), ORS Inputs (2945), MICS2021 ORS (353), ORS Moral weights (95). Links: gid 1505533692 is "ORS Simple CEA". Left out as too large: GBD estimates_ORS (46435 cells) | Development effects estimate!C16 |
+| `1QEV70C-r6` | [CHAI ORS/Zinc CEA - public version](https://docs.google.com/spreadsheets/d/1QEV70C-r6k_UoQGlmMd71RVocYRaH2McT4fMbbsIO0o) | Simple CEA (81), CEA (406), Supplementary (99), Simple VOI (117), VOI (297), VOI_Priors (597), Comparison of 2017 and 2019 GBD (1279), VOI3 (301), VOI_Priors_CEA (4291), VOI_assumptions (110), VOI_Priors_Bauchi (4290), Moral weights (77), Adjustments for excluded effect (79), Development effects (120), No_leverage_CEA (408), No_funging_CEA (408). Links: gid 1588179963 is "Simple CEA" | Consultation type BOTEC!D4, Consultation type BOTEC!E4 |
+| `1q4XLGooV7` | [Phase II R4D CEA [December 2018] - Amoxicillin procurement (Best guess counterfactual) (External)](https://docs.google.com/spreadsheets/d/1q4XLGooV74W-3Or50vtmip-9cmrPzDtB_r5QLZSbYA0) | Notes (17), Parameters (43), Moral weights (111), Amoxicillin procurement P2 (1022), Leverage P2 (335), Results P2 (794), Spreadsheet settings (124). Links: gid 2049083292 is "Amoxicillin procurement P2" | Consultation type BOTEC!E5 |
+
+Not included:
+
+- https://docs.google.com/spreadsheets/d/1nHXBgFtiW_Od90nM7O_j-mTfYADw_xLLlQ3LovotFYg: could not be downloaded (HTTP Error 401: Unauthorized)

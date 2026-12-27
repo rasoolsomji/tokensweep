@@ -1,0 +1,362 @@
+cell	type	value	format	formula	link
+B1	s	High coverage districts		='CEA Main'!B1	
+C1	s	Low coverage districts		='CEA Main'!C1	
+D1	s	Source			
+A2	s	Inputs			
+A3	s	Discount rate for future averted deaths			
+B3	n	0.005	0.0%		
+C3	n	0.005	0.0%	=$B3	
+A4	s	Percent vaccinated at time of IHME data in Sindh			
+B4	n	0.7672404074	0.0%	='CEA Main'!B17	
+C4	n	0.7672404074	0.0%	='CEA Main'!C17	
+D4	s	See CEA Main			
+A5	s	Probability of death from vaccine-preventable diseases for unvaccinated children under 5			
+B5	n	0.0114200575	0.0%	='CEA Main'!B18	
+C5	n	0.0114200575	0.0%	='CEA Main'!C18	
+D5	s	See CEA Main			
+A6	s	Adjustment for lower vaccine efficacy in Pakistan (includes "biomarkers adjustment")			
+B6	n	0.8951427519	#,##0.00	='CEA Main'!B11	
+C6	n	0.8951427519	#,##0.00	='CEA Main'!C11	
+D6	s	See CEA Main			
+A7	s	Adjustment for coverage in trials			
+B7	n	0.95	#,##0.00	='CEA Main'!B12	
+C7	n	0.95	#,##0.00	='CEA Main'!C12	
+D7	s	See CEA Main			
+A8	s	Adjustment for higher/lower child mortality in Sindh/targeted area among unvaccinated			
+B8	n	0.8166172481	#,##0.00	='CEA Main'!B19	
+C8	n	1.2	#,##0.00	='CEA Main'!C19	
+D8	s	See CEA Main			
+A9	s	Indirect deaths averted for every direct death averted			
+B9	n	0.75	#,##0.00	='CEA Main'!B20	
+C9	n	0.75	0.00	='CEA Main'!C20	
+D9	s	See CEA Main			
+A11	s	Individuals 5-14 years old			
+A12	s	Probability of death from vaccine-preventable diseases among vaccinated and unvaccinated children 5-14 years old, adjusted for lower baseline probability of death in the future and higher/lower child mortality in Sindh/targeted area			
+B12	n	0.000809181013	0.00%	=D63*B8	
+C12	n	0.001189072626	0.00%	=D63*C8	
+A13	s	Vaccine efficacy weighted by probability of death, adjusted for lower effectiveness over time			
+B13	n	0.5011398821	0%	=C87	
+C13	n	0.5011398821	0%	=$B13	
+A14	s	Vaccine efficacy weighted by probability of death, adjusted for trial coverage and lower efficacy in Pakistan			
+B14	n	0.4722018243	0%	=B13*$B$6/$B$7	
+C14	n	0.4722018243	0%	=C13*$B$6/$B$7	
+A15	s	Percent vaccinated in Pakistan during time of IHME data			
+B15	n	0.3836202037	0.0%	='CEA Main'!B$17*0.5	
+C15	n	0.3836202037	0.0%	='CEA Main'!C$17*0.5	
+A16	s	Probability of death from vaccine-preventable diseases for unvaccinated in Pakistan (for individuals 5-14 years old)			
+B16	n	0.0009881873584	0.00%	=B12/((B15*(1-B14))+(1-B15))	
+C16	n	0.001452118276	0.00%	=C12/((C15*(1-C14))+(1-C15))	
+A17	s	Probability of death from vaccine-preventable diseases for unvaccinated in Pakistan (for individuals 5-14 years old), including mortalities indirectly attributable to vaccine-preventable disease			
+B17	n	0.001729327877	0.00%	=B16*(1+$B$9)	
+C17	n	0.002541206982	0.00%	=C16*(1+$C$9)	
+A18	s	Deaths averted in cohort			
+B18	n	0.01324833867	#,##0.00	='CEA Main'!B$7*'CEA Main'!B$26*B14*B17	
+C18	n	0.07833576705	#,##0.00	='CEA Main'!C$7*'CEA Main'!C$26*C14*C17	
+A19	s	Discounted deaths averted in cohort			
+B19	n	0.01260377971	#,##0.00	=B18*(1/(1+B3))^average(5,15)	
+C19	n	0.07452457066	#,##0.00	=C18*(1/(1+C3))^average(5,15)	
+A20	s	Value assigned to averting the death of an individual 5-14 years old from vaccine-preventable diseases			
+B20	n	134		='Moral weights'!B3	
+C20	n	134		=$B20	
+A21	s	Units of value from mortality reduction individuals 5-14 years old			
+B21	n	1.688906481	0	=B19*B20	
+C21	n	9.986292469	0	=C19*C20	
+A23	s	Individuals 15-49 years old			
+A24	s	Probability of death from vaccine-preventable diseases among vaccinated and unvaccinated children 15-49 years old, adjusted for lower baseline probability of death in the future and higher/lower child mortality in Sindh/targeted area			
+B24	n	0.005055560525	0.00%	=F63*B8	
+C24	n	0.007429028279	0.00%	=F63*C8	
+A25	s	Vaccine efficacy weighted by probability of death, adjusted for lower effectiveness over time			
+B25	n	0.1877291898	0%	=D87	
+C25	n	0.1877291898	0%	=$B25	
+A26	s	Vaccine efficacy weighted by probability of death, adjusted for trial coverage and lower efficacy in Pakistan			
+B26	n	0.1768888669	0%	=B25*$B$6/$B$7	
+C26	n	0.1768888669	0%	=C25*$B$6/$B$7	
+A27	s	Percent vaccinated in Pakistan during time of IHME data			
+B27	n	0.1534480815	0.0%	=B4*0.2	
+C27	n	0.1534480815	0.0%	=C4*0.2	
+A28	s	Probability of death from vaccine-preventable diseases for unvaccinated in Pakistan (for individuals 15-49 years old)			
+B28	n	0.005196613543	0.00%	=B24/((B27*(1-B26))+(1-B27))	
+C28	n	0.0076363024	0.00%	=C24/((C27*(1-C26))+(1-C27))	
+A29	s	Probability of death from vaccine-preventable diseases for unvaccinated in Pakistan (for individuals 15-49 years old), including mortalities indirectly attributable to vaccine-preventable disease			
+B29	n	0.0090940737	0.00%	=B28*(1+$B$9)	
+C29	n	0.0133635292	0.00%	=C28*(1+$B$9)	
+A30	s	Deaths averted in cohort			
+B30	n	0.02609849042	0.00	='CEA Main'!B$7*'CEA Main'!B$26*B29*B26	
+C30	n	0.1543171047	0.00	='CEA Main'!C$7*'CEA Main'!C$26*C29*C26	
+A31	s	Discounted deaths averted in cohort			
+B31	n	0.02219312098	0.00	=B30*(1/(1+B3))^average(15,50)	
+C31	n	0.1312251444	0.00	=C30*(1/(1+C3))^average(15,50)	
+A32	s	Value assigned to averting the death of an individual 15-49 years old from vaccine-preventable diseases			
+B32	n	104		='Moral weights'!B4	
+C32	n	104		=$B32	
+A33	s	Units of value from mortality reduction individuals 15-49 years old			
+B33	n	2.308084582	0	=B31*B32	
+C33	n	13.64741502	0	=C31*C32	
+A35	s	Individuals 50-74 years old			
+A36	s	Probability of death from vaccine-preventable diseases among vaccinated and unvaccinated children 50-74 years old, adjusted for lower baseline probability of death in the future and higher/lower child mortality in Sindh/targeted area			
+B36	n	0.007870693629	0.00%	=H63*B8	
+C36	n	0.01156580072	0.00%	=H63*C8	
+A37	s	Vaccine efficacy weighted by probability of death, adjusted for lower effectiveness over time			
+B37	n	0.09267627403	0%	=E87	
+C37	n	0.09267627403	0%	=$B37	
+A38	s	Vaccine efficacy weighted by probability of death, adjusted for trial coverage and lower efficacy in Pakistan			
+B38	n	0.08732473154	0%	=B37*$B$6/$B$7	
+C38	n	0.08732473154	0%	=C37*$B$6/$B$7	
+A39	s	Percent vaccinated in Pakistan during time of IHME data			
+B39	n	0.07672404074	0.0%	=B4*0.1	
+C39	n	0.07672404074	0.0%	=$B39	
+A40	s	Probability of death from vaccine-preventable diseases for unvaccinated in Pakistan (for individuals 50-74 years old)			
+B40	n	0.007923782228	0.0%	=B36/((B39*(1-B38))+(1-B39))	
+C40	n	0.01164381318	0.0%	=C36/((C39*(1-C38))+(1-C39))	
+A41	s	Probability of death from vaccine-preventable diseases for unvaccinated in Pakistan (for individuals 50-74 years old), including mortalities indirectly attributable to vaccine-preventable disease			
+B41	n	0.0138666189	0.0%	=B40*(1+$B$9)	
+C41	n	0.02037667306	0.0%	=C40*(1+$B$9)	
+A42	s	Deaths averted in cohort			
+B42	n	0.01964555296	#,##0.00	='CEA Main'!B$7*'CEA Main'!B$26*B41*B38	
+C42	n	0.1161616939	#,##0.00	='CEA Main'!C$7*'CEA Main'!C$26*C41*C38	
+A43	s	Discounted deaths averted in cohort			
+B43	n	0.01438418956	#,##0.00	=B42*(1/(1+B3))^average(50,75)	
+C43	n	0.08505191107	#,##0.00	=C42*(1/(1+C3))^average(50,75)	
+A44	s	Value assigned to averting the death of an individual 50-74 years old from vaccine-preventable diseases			
+B44	n	42		='Moral weights'!B5	
+C44	n	42		=$B44	
+A45	s	Units of value from mortality reduction individuals 50-74 years old			
+B45	n	0.6041359614	0.0	=B43*B44	
+C45	n	3.572180265	0.0	=C43*C44	
+A46	s	Total units of value from mortality reduction in individuals over 5			
+B46	n	4.601127025	0.0	=sum(B21,B33,B45)	
+C46	n	27.20588776	0.0	=sum(C21,C33,C45)	
+A48	s	Discounted deaths averted in cohort in all older age groups			
+B48	n	0.04918109025	#,##0.00	=SUM(B43,B31,B19)	
+C48	n	0.2908016262	#,##0.00	=SUM(C43,C31,C19)	
+A50	s	Disease-specific probability of death by age group			
+A51	s	Adjustment for lower probability of death over time			
+D51	n	-0.2	0%		
+F51	n	-0.4	0%		
+H51	n	-0.7	0%		
+A52	s	Disease			
+B52	s	Under 5, adjusted for etiological fraction and % after recommended age of vaccination		='Probability of death'!H1	
+C52	s	5-14 years		='Probability of death'!I1	
+D52	s	5-14 years, adjusted for lower probability of death over time			
+E52	s	15-49 years		='Probability of death'!J1	
+F52	s	15-49 years, adjusted for lower probability of death over time			
+G52	s	50-74 years		='Probability of death'!K1	
+H52	s	50-74 years, adjusted for lower probability of death over time			
+A53	s	Lower respiratory infections (S.Pneumoniae)			
+B53	n	0.001888742942	0.00%	='Probability of death'!H5	
+C53	n	0.000231	0.00%	='Probability of death'!I5	
+D53	n	0.0001848	0.00%	=C53*(1+D$51)	
+E53	n	0.000504	0.00%	='Probability of death'!J5	
+F53	n	0.0003024	0.00%	=E53*(1+F$51)	
+G53	n	0.00357	0.00%	='Probability of death'!K5	
+H53	n	0.001071	0.00%	=G53*(1+H$51)	
+A54	s	Lower respiratory infections (HiB)			
+B54	n	0	0.00%	='Probability of death'!H7	
+C54	n	0	0.00%	='Probability of death'!I7	
+D54	n	0	0.00%	=C54*(1+D$51)	
+E54	n	0	0.00%	='Probability of death'!J7	
+F54	n	0	0.00%	=E54*(1+F$51)	
+G54	n	0	0.00%	='Probability of death'!K7	
+H54	n	0	0.00%	=G54*(1+H$51)	
+A55	s	Pneumococcal meningitis			
+B55	n	7.648288412e-05	0.00%	='Probability of death'!H8	
+C55	n	1.481907088e-05	0.00%	='Probability of death'!I8	
+D55	n	1.18552567e-05	0.00%	=C55*(1+D$51)	
+E55	n	4.391915371e-05	0.00%	='Probability of death'!J8	
+F55	n	2.635149222e-05	0.00%	=E55*(1+F$51)	
+G55	n	0.0001100145104	0.00%	='Probability of death'!K8	
+H55	n	3.300435311e-05	0.00%	=G55*(1+H$51)	
+A56	s	Whooping cough			
+B56	n	0.0008270198171	0.00%	='Probability of death'!H9	
+C56	n	9.6e-05	0.00%	='Probability of death'!I9	
+D56	n	7.68e-05	0.00%	=C56*(1+D$51)	
+E56	n	2.7e-05	0.00%	='Probability of death'!J9	
+F56	n	1.62e-05	0.00%	=E56*(1+F$51)	
+G56	n	6.5e-06	0.00%	='Probability of death'!K9	
+H56	n	1.95e-06	0.00%	=G56*(1+H$51)	
+A57	s	Diphtheria			
+B57	n	5.940883072e-06	0.00%	='Probability of death'!H10	
+C57	n	3.5e-06	0.00%	='Probability of death'!I10	
+D57	n	2.8e-06	0.00%	=C57*(1+D$51)	
+E57	n	2.9e-06	0.00%	='Probability of death'!J10	
+F57	n	1.74e-06	0.00%	=E57*(1+F$51)	
+G57	n	1.5e-06	0.00%	='Probability of death'!K10	
+H57	n	4.5e-07	0.00%	=G57*(1+H$51)	
+A58	s	Tetanus			
+B58	n	4.180767303e-05	0.00%	='Probability of death'!H11	
+C58	n	3e-05	0.00%	='Probability of death'!I11	
+D58	n	2.4e-05	0.00%	=C58*(1+D$51)	
+E58	n	0.00018	0.00%	='Probability of death'!J11	
+F58	n	0.000108	0.00%	=E58*(1+F$51)	
+G58	n	0.00051	0.00%	='Probability of death'!K11	
+H58	n	0.000153	0.00%	=G58*(1+H$51)	
+A59	s	H influenzae type B meningitis			
+B59	n	8.445421544e-06	0.00%	='Probability of death'!H12	
+C59	n	1.998247837e-06	0.00%	='Probability of death'!I12	
+D59	n	1.598598269e-06	0.00%	=C59*(1+D$51)	
+E59	n	4.275678316e-06	0.00%	='Probability of death'!J12	
+F59	n	2.56540699e-06	0.00%	=E59*(1+F$51)	
+G59	n	8.249708644e-06	0.00%	='Probability of death'!K12	
+H59	n	2.474912593e-06	0.00%	=G59*(1+H$51)	
+A60	s	Measles			
+B60	n	0.0002929019008	0.00%	='Probability of death'!H13	
+C60	n	7.9e-05	0.00%	='Probability of death'!I13	
+D60	n	6.32e-05	0.00%	=C60*(1+D$51)	
+E60	n	1.6e-05	0.00%	='Probability of death'!J13	
+F60	n	9.6e-06	0.00%	=E60*(1+F$51)	
+G60	n	9.6e-07	0.00%	='Probability of death'!K13	
+H60	n	2.88e-07	0.00%	=G60*(1+H$51)	
+A61	s	Tuberculosis			
+B61	n	0.00076	0.00%	='Probability of death'!H14	
+C61	n	0.00049	0.00%	='Probability of death'!I14	
+D61	n	0.000392	0.00%	=C61*(1+D$51)	
+E61	n	0.0088	0.00%	='Probability of death'!J14	
+F61	n	0.00528	0.00%	=E61*(1+F$51)	
+G61	n	0.022	0.00%	='Probability of death'!K14	
+H61	n	0.0066	0.00%	=G61*(1+H$51)	
+A62	s	Rotavirus			
+B62	n	0.001651581149	0.00%	='Probability of death'!H17	
+C62	n	0.0002923	0.00%	='Probability of death'!I17	
+D62	n	0.00023384	0.00%	=C62*(1+D$51)	
+E62	n	0.00074	0.00%	='Probability of death'!J17	
+F62	n	0.000444	0.00%	=E62*(1+F$51)	
+G62	n	0.00592	0.00%	='Probability of death'!K17	
+H62	n	0.001776	0.00%	=G62*(1+H$51)	
+A63	s	Total			
+B63	n	0.00555292267	0.00%	=sum(B53:B62)	
+C63	n	0.001238617319	0.000%	=sum(C53:C62)	
+D63	n	0.000990893855	0.00%	=sum(D53:D62)	
+E63	n	0.01031809483	0.00%	=sum(E53:E62)	
+F63	n	0.006190856899	0.00%	=sum(F53:F62)	
+G63	n	0.03212722422	0.00%	=sum(G53:G62)	
+H63	n	0.009638167266	0.00%	=sum(H53:H62)	
+A65	s	Disease-specific probability of death by vaccine and age group, adjusted for lower probability of death over time			
+B65	s	Under 5, adjusted			
+C65	s	5-14 years			
+D65	s	15-49 years			
+E65	s	50 to 74 years			
+F65	s	Under 5, adjusted			
+G65	s	5-14 years			
+H65	s	15-49 years			
+I65	s	50 to 74 years			
+A66	s	Vaccine			
+B66	s	Probability of death from diseases prevented by vaccine			
+C66	s	Probability of death from diseases prevented by vaccine			
+D66	s	Probability of death from diseases prevented by vaccine			
+E66	s	Probability of death from diseases prevented by vaccine			
+F66	s	Percent of all vaccine-preventable deaths from diseases targeted by vaccine			
+G66	s	Percent of all vaccine-preventable deaths from diseases targeted by vaccine			
+H66	s	Percent of all vaccine-preventable deaths from diseases targeted by vaccine			
+I66	s	Percent of all vaccine-preventable deaths from diseases targeted by vaccine			
+A67	s	PCV vaccine (3 doses)			
+B67	n	0.001965225826	0.00%	=B53+B55	
+C67	n	0.0001966552567	0.00%	=D53+D55	
+D67	n	0.0003287514922	0.00%	=F53+F55	
+E67	n	0.001104004353	0.00%	=H53+H55	
+F67	n	0.3539083727	0%	=B67/B$63	
+G67	n	0.1984624849	0%	=C67/D$63	
+H67	n	0.05310274451	0%	=D67/F$63	
+I67	n	0.1145450502	0%	=E67/H$63	
+A68	s	DTP vaccine (3 doses)			
+B68	n	0.0008747683732	0.00%	=B56+B57+B58	
+C68	n	0.0001036	0.00%	=D56+D57+D58	
+D68	n	0.00012594	0.00%	=F56+F57+F58	
+E68	n	0.0001554	0.00%	=H56+H57+H58	
+F68	n	0.1575329651	0%	=B68/B$63	
+G68	n	0.1045520663	0%	=C68/D$63	
+H68	n	0.02034290278	0%	=D68/F$63	
+I68	n	0.01612339729	0%	=E68/H$63	
+A69	s	HiB vaccine (3 doses)			
+B69	n	8.445421544e-06	0.00%	=B54+B59	
+C69	n	1.598598269e-06	0.00%	=D54+D59	
+D69	n	2.56540699e-06	0.00%	=F54+F59	
+E69	n	2.474912593e-06	0.00%	=H54+H59	
+F69	n	0.00152089666	0%	=B69/B$63	
+G69	n	0.001613289114	0%	=C69/D$63	
+H69	n	0.0004143864139	0%	=D69/F$63	
+I69	n	0.0002567824904	0%	=E69/H$63	
+A70	s	Measles vaccine			
+B70	n	0.0002929019008	0.00%	=B60	
+C70	n	6.32e-05	0.00%	=D60	
+D70	n	9.6e-06	0.00%	=F60	
+E70	n	2.88e-07	0.00%	=H60	
+F70	n	0.05274734013	0%	=B70/B$63	
+G70	n	0.06378079719	0%	=C70/D$63	
+H70	n	0.001550673866	0%	=D70/F$63	
+I70	n	2.988119962e-05	0%	=E70/H$63	
+A71	s	BCG vaccine			
+B71	n	0.00076	0.00%	=B61	
+C71	n	0.000392	0.00%	=D61	
+D71	n	0.00528	0.00%	=F61	
+E71	n	0.0066	0.00%	=H61	
+F71	n	0.1368648629	0%	=B71/B$63	
+G71	n	0.3956024129	0%	=C71/D$63	
+H71	n	0.8528706261	0%	=D71/F$63	
+I71	n	0.6847774912	0%	=E71/H$63	
+A72	s	Rotavirus vaccine			
+B72	n	0.001651581149	0.00%	=B62	
+C72	n	0.00023384	0.00%	=D62	
+D72	n	0.000444	0.00%	=F62	
+E72	n	0.001776	0.00%	=H62	
+F72	n	0.2974255625	0%	=B72/B$63	
+G72	n	0.2359889496	0%	=C72/D$63	
+H72	n	0.07171866629	0%	=D72/F$63	
+I72	n	0.1842673976	0%	=E72/H$63	
+A74	s	Weighted vaccine efficacy by age group			
+A75	s	Non-BCG Adjustment for lower vaccine efficacy over time			
+C75	n	-0.3	0%		
+D75	n	-0.5	0%		
+E75	n	-0.8	0%		
+A76	s	BCG Adjustment for lower vaccine efficacy over time			
+C76	n	-0.3	0%		
+D76	n	-0.8	0%		
+E76	n	-0.9	0%		
+B77	s	Under 5			
+C77	s	5-14 years			
+D77	s	15-49 years			
+E77	s	50 to 74 years			
+A78	s	Vaccine			
+B78	s	Vaccine efficacy (VE)			
+C78	s	Vaccine efficacy (VE), adjusted for lower efficacy over time			
+D78	s	Vaccine efficacy (VE), adjusted for lower efficacy over time			
+E78	s	Vaccine efficacy (VE), adjusted for lower efficacy over time			
+A79	s	PCV vaccine (3 doses)			
+B79	n	0.58		='Vaccine efficacy and deaths amo'!B47	
+C79	n	0.406	0.00	=B79*(1+C$75)	
+D79	n	0.29	0.00	=B79*(1+D$75)	
+E79	n	0.116	0.00	=B79*(1+E$75)	
+A80	s	DTP vaccine (3 doses)			
+B80	n	0.84		='Vaccine efficacy and deaths amo'!B48	
+C80	n	0.588	0.00	=B80*(1+C$75)	
+D80	n	0.42	0.00	=B80*(1+D$75)	
+E80	n	0.168	0.00	=B80*(1+E$75)	
+A81	s	HiB vaccine (3 doses)			
+B81	n	0.82		='Vaccine efficacy and deaths amo'!B49	
+C81	n	0.574	0.00	=B81*(1+C$75)	
+D81	n	0.41	0.00	=B81*(1+D$75)	
+E81	n	0.164	0.00	=B81*(1+E$75)	
+A82	s	Measles vaccine			
+B82	n	0.9	0.00	='Vaccine efficacy and deaths amo'!B51	
+C82	n	0.63	0.00	=B82*(1+C$75)	
+D82	n	0.45	0.00	=B82*(1+D$75)	
+E82	n	0.18	0.00	=B82*(1+E$75)	
+A83	s	BCG vaccine			
+B83	n	0.85		='Vaccine efficacy and deaths amo'!B46	
+C83	n	0.595	0.00	=B83*(1+C$75)	
+D83	n	0.17	0.00	=B83*(1+D76)	
+E83	n	0.085	0.00	=B83*(1+E76)	
+A84	s	Rotavirus vaccine			
+B84	n	0.5	0.00	='Vaccine efficacy and deaths amo'!B50	
+C84	n	0.35	0.00	=B84*(1+C$75)	
+D84	n	0.25	0.00	=B84*(1+D$75)	
+E84	n	0.1	0.00	=B84*(1+E$75)	
+B86	s	Under 5, adjusted			
+C86	s	5-14 years			
+D86	s	15-49 years			
+E86	s	50 to 74 years			
+A87	s	Weighted VE, adjusted for lower probability of death and efficacy over time			
+B87	n	0.651362202953976	0.00		
+C87	n	0.5011398821	0.00	=SUMPRODUCT(C79:C84,G67:G72)	
+D87	n	0.1877291898	0.00	=sumproduct(D79:D84,H67:H72)	
+E87	n	0.09267627403	0.00	=SUMPRODUCT(E79:E84,I67:I72)	
+A89	s	Note: These do not match up with weighted VE for under-5 because we're not weighting by probability of death among unvaccinated. These tab is intended to give a rough estimate for effects at older age groups.			

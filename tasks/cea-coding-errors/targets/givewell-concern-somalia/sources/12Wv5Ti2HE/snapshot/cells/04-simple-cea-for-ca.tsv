@@ -1,0 +1,83 @@
+cell	type	value	format	formula	link
+A4	s	Simple CEA			
+D4	s	Best guess			
+E4	s	25th - 75th percentile			
+F4	s	CE over this range			
+B5	s	Grant			
+C6	s	Total cost			
+D6	n	1900000	"$"#,##0		
+C7	s	Cost per person reached			
+D7	n	29.28875421	"$"#,##0	=D6/SUM('Consultation type BOTEC'!B3:B15)	
+B9	s	Benefits to children under 5			
+C10	s	Mortality effects			
+C11	s	Number of children under 5 treated			
+D11	n	33304.63963	#,##0	=sum('Consultation type BOTEC'!B3:B10)	
+E11	s	15000 - 41000 			
+F11	s	4x - 9x			
+C12	s	Average mortality rate, across conditions (including direct + indirect effects from conditions treated by ALIMA)			
+D12	n	0.0280625	0%	=average('Consultation type BOTEC'!D3:D10)	
+E12	s	1% - 7%			
+F12	s	4x - 22x			
+C13	s	Average reduction in mortality reduction from treatment			
+D13	n	0.4630769231	0%	=AVERAGE('Consultation type BOTEC'!E3:E15)	
+E13	s	25% - 65%			
+F13	s	5x - 11x			
+C14	s	Estimated deaths of children under 5 averted			
+D14	n	432.7969943	#,##0	=D11*D12*D13	
+C15	s	Moral value of averting the death of a child under 5			
+D15	n	119	#,##0		
+C16	s	Units of value from mortality effect for children under 5			
+D16	n	51502.84232	#,##0	=D15*D14	
+C18	s	Developmental effects			
+C19	s	Size of the developmental effect, as a proportion of the mortality effect			
+D19	n	0.189666418	0%	='Consultation type BOTEC'!B32	
+C20	s	Units of value from under 5 mortality and developmental effects			
+D20	n	61271.20194	#,##0	=D16*(100%+D19)	
+B22	s	Benefits to people over 5			
+C23	s	Mortality effects			
+C24	s	People over 5 treated			
+D24	n	31566.67538	#,##0	=sum('Consultation type BOTEC'!B11:B15)	
+E24	s	16000 - 43000			
+F24	s	7x - 8x			
+C25	s	Average mortality rate across conditions (including direct + indirect effects from conditions treated by ALIMA)			
+D25	n	0.007866666667	0%	=AVERAGE('Consultation type BOTEC'!D10:D15)	
+E25	s	0.4% - 1.5%			
+F25	s	7x - 9x			
+C26	s	Average reduction in mortality from treatment			
+D26	n	0.42	0%	=average('Consultation type BOTEC'!E10:E15)	
+E26	s	20% - 65%			
+F26	s	7x - 8x			
+C27	s	Estimated deaths of people over 5 averted			
+D27	n	104.2962954	#,##0	=D24*D25*D26	
+C28	s	Moral value of averting the death of a person over 5			
+D28	n	73	#,##0		
+C29	s	Units of value from mortality effect for people over 5			
+D29	n	7613.629567	#,##0	=D27*D28	
+B31	s	Adjustments			
+C32	s	Discount: Counterfactual healthcare coverage			
+D32	n	-0.3	0%		
+E32	s	-55% , -20%			
+F32	s	5x - 9x			
+C33	s	Discount: Saving same lives each year			
+D33	n	-0.1	0%		
+C34	s	Discount: Risk of implementation issues			
+D34	n	-0.2	0%		
+E34	s	-30%, 0%			
+F34	s	7x - 10x			
+C35	s	Discount: Some consultations won't result in treatment			
+D35	n	-0.05	0%		
+C36	s	Adjustment: Some children benefit from multiple treatment			
+D36	n	0.25	0%	=0.25	
+E36	s	35%, 0%			
+F36	s	6x - 8x			
+C37	s	Adjustment: Health sensitisation, vaccine catch up			
+D37	n	0.1	0%		
+B39	s	Final cost-effectiveness estimate			
+C40	s	Final cost-effectiveness estimate in multiples of GiveWell's benchmark			
+D40	n	7.956198039	#,##0	=((D20+D29)*(100%+D32)*(100%+D33)*(100%+D34)*(100%+D35)*(100%+D36)*(100%+D37)/D6)/0.003	
+C41	s	% mortality coming through under-5's			
+D41	n	0.9279999663	0%	=('Consultation type BOTEC'!B35+'Consultation type BOTEC'!B36)/sum('Consultation type BOTEC'!B35:B37)	
+C42	s	% mortality effect through malaria			
+D42	n	0.1059730607	0%	=('Consultation type BOTEC'!H3+'Consultation type BOTEC'!H11)/SUM('Consultation type BOTEC'!H3:H15)	
+C43	s	% mortality effect through CMAM			
+D43	n	0.7162991203	0%	='Consultation type BOTEC'!H7/SUM('Consultation type BOTEC'!H3:H15)	

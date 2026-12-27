@@ -1,0 +1,9 @@
+# Notes: Internal validity adjustment
+
+- **E4**: This is a general internal validity adjustment for limitations of the trials included in the Clasen et al. 2015 meta-analysis, which is the basis for our mortality reduction estimate. We correct for self-report bias separately, so this reflects our rough guess of the degree to which the effect size estimate is overestimated for other reasons. We have not put much thought into this adjustment because morbidity only makes up a small share of total benefits. See Clasen et al. 2015 here: https://doi.org/10.1002/14651858.CD004794.pub3
+- **E9**: See this cell of our water quality cost-effectiveness analysis: https://docs.google.com/spreadsheets/d/1sppKf7uwBLR2FsH6jCjmTynmlKd2q-p4rt5N7MYssKk/edit#gid=1674952052&range=A46:B46
+- **C12**: For a discussion of the Mills-Reincke effect, see this section of our water quality interventions report: https://www.givewell.org/international/technical/programs/water-quality-interventions#Studies_of_historical_water_quality_improvements
+- **E13**: GBD Results Tool http://ghdx.healthdata.org/gbd-results-tool?params=gbd-api-2019-permalink/60082050eb09388c9c378d403482e413
+- **E14**: See here: https://docs.google.com/spreadsheets/d/1aRjyAdYGdZ6N1_AvEU50sj_-LpVTjoGoN_5JasR-uYI/edit#gid=359108270&range=D34:AI34
+- **E17**: See here: https://docs.google.com/spreadsheets/d/1aRjyAdYGdZ6N1_AvEU50sj_-LpVTjoGoN_5JasR-uYI/edit#gid=359108270&range=D11:AI11
+- **E21**: We assume that Mills-Reincke has an impact half as large in over-5s as in under-5s. This is a very uncertain guess. We identified one piece of evidence suggesting that the Mills-Reincke phenomenon operates in infants but not adults (below). However, our CEA divides beneficiaries into under-5s and over-5s, and children over 5 may still be susceptible to some degree. https://dx.doi.org/10.4269%2Fajtmh.19-0405

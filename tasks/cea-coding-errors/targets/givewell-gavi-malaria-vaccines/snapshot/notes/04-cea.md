@@ -1,0 +1,8 @@
+# Notes: CEA
+
+- **E25**: We include research costs and overhead (i.e., assume that M&E costs scale with the likelihood of taking up grant funding, in addition to vaccine costs). In practice, we expect that M&E costs wouldn't scale 1:1 with grant size.
+- **E31**: Our model uses estimates of malaria mortality rates for children under five and makes three adjustments: - We impose a mortality floor in countries where our data indicates that fewer than 50% of the population lives in high and moderate transmission areas. In these countries, we think that national malaria burden is an underestimate of what the burden would be in places where vaccines would be used. - We add a rough downward adjustment in countries that have already begun rolling out the malaria vaccine, because we think the highest-burden areas in those countries have likely already been reached. - We add another rough downward adjustment in all countries, because we expect other GiveWell-funded malaria interventions to scale up over the grant period, which we expect would lower malaria burden.
+- **E34**: Source: GiveWell's moral weights. For more, see here: https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit#gid=1087538420
+- **E40**: See this spreadsheet for how we determine this value: https://docs.google.com/spreadsheets/d/1o0l0xucYBa8rjVKwDHh_K5PZTN6GeoenaKz77bTMXa4/edit?gid=1110574950#gid=1110574950
+- **E45**: See derivation on income increases tab here: https://docs.google.com/spreadsheets/d/1JHrn7T3cqMdYXHnnvRWv3e_5AVzNUIRM-c0I6J8K1W8/edit?gid=816451380#gid=816451380
+- **E60**: We adjust for grantee-level factors elsewhere in the model, so this is currently 0%

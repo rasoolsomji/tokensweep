@@ -1,0 +1,281 @@
+# Notes: Results analysis (2013-22)
+
+- **C1**: "Child VAS and deworming campaigns are conducted twice-yearly in most countries, generally in MayJune (round 1) and November-December (round 2)." Janmohamed and Doledec 2017, Pg 4.
+- **F1**: This column reports the reasons stated in HKI analysis of PECS data March 2017. We have not seen more detailed explanations of these reasons.
+- **G2** [also H2 G3 H3]: HKI VAS project year 1 report 2014, Pg 22, Table 11.
+- **J2**: HKI VAS project year 1 report 2014, Pg 24, Table 12. Janmohamed and Dolodec 2017, Pg 10, Table 1.
+- **O2** [also O4 O167]: Unpublished source
+- **J3**: HKI VAS project year 1 report 2014, Pg 24, Table 12. Janmohamed and Dolodec 2017, Pg 10, Table 1. HKI analysis of PECS data March 2017
+- **G4** [also H4 G5 H5]: HKI VAS project year 2 report 2015, Pg 33, Table 19.
+- **J4** [also J5]: HKI VAS project year 2 report 2015, Pg 33, Table 20. Janmohamed and Dolodec 2017, Pg 10, Table 1.
+- **I6** [also I7]: Janmohamed and Doledec 2017, Pg 10, Table 1.
+- **J6** [also J7]: Janmohamed and Dolodec 2017, Pg 10, Table 1.
+- **D8**: HKI post-event coverage survey report, Burkina Faso round 1 2018 According to Table 8, Pg 27, 93% of children received VAS via door-to-door.
+- **I8** [also I9]: HKI post-event coverage survey report, Burkina Faso round 1 2018 Graph 2, Pg 30.
+- **J8** [also J9]: HKI post-event coverage survey report, Burkina Faso round 1 2018 Table 5, Pg 24.
+- **L8**: Using the national coverage rate reported in Table 5 of HKI post-event coverage survey report, Burkina Faso round 1 2018
+- **D9**: HKI post-event coverage survey report, Burkina Faso round 1 2018 According to Table 8, Pg 27, 78% of children received VAS via door-to-door.
+- **I13** [also I14 I15]: HKI, annual report, Burkina Faso, 2019, pg. 4.
+- **H16**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell D34.
+- **I16**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell R34.
+- **H17**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell D35.
+- **I17**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell R35.
+- **H18**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell D37.
+- **I18**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell R37.
+- **H19**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell D39.
+- **I19**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell R39.
+- **H20**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell D41.
+- **I20**: HKI, GiveWell Data Report April 2021, "Burkina Faso" sheet, cell R41.
+- **G21**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell V17.
+- **H21**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D17.
+- **I21** [also I22 I23 I24 I25 I26 I27 I28 I29 I30 I31 I32 I33 I34 I35 I36 I37 I38 I39 I40]: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, column T "Admin Coverage of VAS in each region of the country"
+- **G22**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell V18 .
+- **H22**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D18 .
+- **G23**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell V19
+- **H23**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D19
+- **G24**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell V20.
+- **H24**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D20.
+- **G25**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell V21.
+- **H25**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D21.
+- **G26**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell V22.
+- **H26**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D22.
+- **G27**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell V23.
+- **H27**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D23.
+- **G28** [also G29 G30 G31 G32 G33 G34 G35 G36 G37 G38 G39 G40]: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, column V "Children reached"
+- **H28**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D32.
+- **H29**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D33.
+- **H30**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D34.
+- **H31**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D35.
+- **H32**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D36.
+- **H33**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D37.
+- **F34**: "A coverage survey was conducted in two districts during the second round of campaign as part of the cost effectiveness study." HKI, Annual narrative report, 2021, Pg. 7
+- **H34**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D38.
+- **J34**: This is the coverage rate for eligible children ages 6-49 months only in Kombissiri health district. "Vitamin A coverage rates in the two districts: -Kombissiri 86.8% [84.6,88.7] -Yako 88.6% [86.5,90.4]" HKI, Burkina Faso PECS full report 2021 (translation). Pg. 35 Including non-eligible children, the coverage rate for Kombisirri was 86.1%. "Note : Taking into account the overall number of 2,377 children surveyed, i.e. including the so-called "non-target" children, the coverage of vitamin A supplementation is 87.7%, of which 88.7% in rural areas and 73.7% in urban areas. Coverage is 86.1% in Kombissiri (urban=75.6% and rural=87.6%) and 88.2% in Yako (urban=72.1% and rural=89.16%)". HKI, Burkina Faso PECS full report 2021 (translation). Pg. 35
+- **H35**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D39.
+- **H36**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D40.
+- **H37**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D41.
+- **H38**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D42.
+- **H39**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D43.
+- **H40**: HKI, GiveWell Data Report June 2022, "Burkina Faso" sheet, cell D44.
+- **G41** [also H41 G42 H42]: HKI VAS project year 1 report 2014, Pg 30, Table 18.
+- **J41**: HKI VAS project year 1 report 2014, Pg 31, Table 19. HKI analysis of PECS data March 2017 Janmohamed and Dolodec 2017, Pg 10, Table 1.
+- **J42**: HKI VAS project year 1 report 2014, Pg 31, Table 19. HKI VAS summary table, "PECS up to mid 2015" sheet, row 15. Janmohamed and Dolodec 2017, Pg 10, Table 1.
+- **G43** [also H43]: HKI VAS project year 2 report 2015, Pg 35, Table 22.
+- **J43**: Calculated from HKI VAS project year 2 report 2015, Pg 36, Table 23. Janmohamed and Dolodec 2017, Pg 10, Table 1.
+- **C44**: HKI did not support a round 1 in Cameroon in 2021.
+- **G44** [also G45 G46 G47 G48 G49 G50]: HKI, GiveWell Data Report June 2022, "Cameroon" sheet, column V, "Number of children suplemented [sic] children 6-59 M" .
+- **D45** [also D46 D47 D48 D49 D50]: "Porte à porte, Fixe, Fixe-temporaire, special" "Door to door, Fixed, Fixed-temporary, special" (translation) HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell F28.
+- **H45**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell D29.
+- **I45**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell T29.
+- **H46**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell D30
+- **I46**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell T30.
+- **H47**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell D31
+- **I47**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell T31.
+- **H48**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell D32
+- **I48**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell T32.
+- **H49**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell D33
+- **I49**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell T33.
+- **H50**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell D34
+- **I50**: HKI, GiveWell Data Report June 2022, "Cameroun" sheet, cell T34.
+- **D51** [also G51 H51 I51]: As of November 2022, we have received a coverage survey about the first round of campaigns in Cameroon in 2022. We have not yet received a year-end data report which includes distribution methods and administrative estimates of target populations and coverage.
+- **J51**: "In the target regions of the study, nearly two out of three children (67.7%; CI = [64.8 - 70.5]) received a dose of vitamin A during the last campaign in the first half of 2022." HKI, Cameroon Final PECS ROUND 1 2022 (translation), Pg. 60
+- **D52**: HKI post-event coverage survey report, Côte d'Ivoire round 2 2018 According to Graph 6 Pg 35, about 85% of children received VAS at home.
+- **E52**: HKI post-event coverage survey report, Côte d'Ivoire round 2 2018 "Stratum 1: 18 districts covered by HKI", pg 10.
+- **I52**: HKI post-event coverage survey report, Côte d'Ivoire round 2 2018 Table 13, Pg 32. Breakdown by stratum not available.
+- **J52**: HKI post-event coverage survey report, Côte d'Ivoire round 2 2018. Table 11, Pg 30.
+- **I53** [also I54]: HKI, annual report, Côte d'Ivoire, 2019, pg. 5.
+- **H55**: HKI, GiveWell Data Report April 2021, "Côte d'Ivoire" sheet, cell K4.
+- **I55**: This figure includes HKI-supported districts only. HKI, post-event coverage survey report, Cote d'Ivoire round 2 2020. Tableau 17: Comparaison des résultats administratifs et ceux de l’enquête. Pg. 62.
+- **D56**: "Campagne: porte à porte Routine: stratégies fixes, avancées et mobiles" "Campaign: door-to-door, Routine: Routine: fixed, advanced and mobile strategies" HKI, GiveWell Data Report June 2022, "Cote d'Ivoire" sheet, cell G3
+- **E56**: Abobo-Est Abobo-Ouest Adzopé Agboville Akoupé Alépé Bangolo Béoumi Biankouma Bondoukou Botro Bouaké Nord-Est Bouaké Nord-Ouest Bouaké Sud Dabou Danané Duékoué Grand-Lahou Kani Koumassi Koun Fao Madinani Man Odienné Port-Bouet-Vridi Sakassou Sandegue Séguéla Sikensi Tanda Tiassalé Transua Treichville-Marcory Yakassé Attobrou Yopougon-Est Yopougon-Ouest Songon HKI, GiveWell Data Report June 2022, "Cote d'Ivoire" sheet, cells C11-46
+- **G56** [also G57 G62 G63 G64 G65 G66 G67 G89 G90 G91 G92 G112 G113 G114 G115 G116 G117 G118 G119 G120 G121 G122 G123 G124 G125 G126 G127 G128 G129 G130 G131 G132 G133 G145 G146 G147 G148 G149 G150 G158 G159 G160 G161 G162 G163 G170 G171 G172 G173 G174 G175 G176]: Estimated based on administrative coverage rate and government estimate of target population.
+- **H56**: HKI, GiveWell Data Report June 2022, "Cote d'Ivoire" sheet, cell D47
+- **I56**: HKI, GiveWell Data Report June 2022, "Cote d'Ivoire" sheet, cell R47
+- **D57**: "Campagne: porte à porte Routine: stratégies fixes, avancées et mobiles" "Campaign: door-to-door, Routine: Routine: fixed, advanced and mobile strategies" HKI, GiveWell Data Report June 2022, "Cote d'Ivoire" sheet, cell G4
+- **E57**: Abobo-Est Abobo-Ouest Adzopé Agboville Akoupé Alépé Bangolo Béoumi Biankouma Bondoukou Botro Bouaké Nord-Est Bouaké Nord-Ouest Bouaké Sud Dabou Danané Duékoué Grand-Lahou Kani Koumassi Koun Fao Madinani Man Odienné Port-Bouet-Vridi Sakassou Sandegue Séguéla Sikensi Tanda Tiassalé Transua Treichville-Marcory Yakassé Attobrou Yopougon-Est Yopougon-Ouest Songon HKI, GiveWell Data Report June 2022, "Cote d'Ivoire" sheet, cells C143-178
+- **H57**: HKI, GiveWell Data Report June 2022, "Cote d'Ivoire" sheet, cell D179
+- **I57**: HKI, GiveWell Data Report June 2022, "Cote d'Ivoire" sheet, cell R179
+- **J57**: "Overall, more than three-quarters (80.0%) of children have been supplemented with Vitamin A. In urban (81.1%) and rural (87.1%) areas, the Vitamin A coverage rate is higher 80%, while in Abidjan (70.9%) it is below 80%." HKI, CIV PECS report summary 2021 (translation). Pg. 3
+- **G58** [also H58]: HKI VAS project year 1 report 2014, Pg 46, Table 32.
+- **J58**: HKI VAS project year 1 report 2014, Pg 48, Table 33. Janmohamed and Dolodec 2017, Pg 10, Table 1.
+- **G59** [also H59]: HKI VAS project year 2 report 2015, Pg 43, Table 26.
+- **J59** [also J168]: HKI analysis of PECS data March 2017
+- **G60** [also H60 G61 H61 G167 H167 G168]: Not reported in HKI VAS project year 3 report 2016
+- **J60** [also J61]: HKI DRC PECS report 2015, Pg 26, Table 12
+- **N60** [also N61]: This spreadsheet reports that the area covered by this survey is "Two health zones" which appears to be an error.
+- **D62** [also D63 D64 D65 D66 D67]: "Routinisation intensive, à base communautaire" HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cell F19
+- **H62**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells D19
+- **I62**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells X19
+- **H63**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells D20
+- **I63**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells X20
+- **H64**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells D21
+- **I64**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells X21
+- **H65**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells D44
+- **I65**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells X44
+- **H66**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells D42
+- **I66**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells X42
+- **H67**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells D43
+- **I67**: HKI, GiveWell Data Report June 2022, "Democratic Republic of the Congo" sheet, cells X43
+- **D68** [also D69 D70]: "The second intensive, community-based routine for vitamin A supplementation, coupled with deworming, was organized in November-December 2021, in the provinces of Kinshasa and Kongo Central, and in December 2021-January 2022, in the province of Kasai Oriental, in a health context marked by COVID-19." HKI, DRC PECS 2022 (translation), Pg. ix
+- **I68**: "Examination of this graph shows that 91.1% of children were supplemented with vitaminA according to PECS data compared to 98.7% compared to administrative data in the first round of the year 2022, i.e. a difference of 7.6% points."
+- **J68**: "Examination of this graph shows that 91.1% of children were supplemented with vitaminA according to PECS data compared to 98.7% compared to administrative data in the first round of the year 2022, i.e. a difference of 7.6% points. " HKI, DRC PECS 2022 (translation), Pg. ix
+- **G71** [also H71 G72 H72 G73 H73]: HKI VAS project year 1 report 2014, Pg 54, Table 40.
+- **J71** [also J72 J73]: HKI VAS project year 1 report 2014, Pg 55, Table 41. Janmohamed and Dolodec 2017, Pg 11, Table 1.
+- **E74**: HKI post-event coverage survey report, Guinea round 1 2018 "Three strata were formed, which were the Conakry zone, the HKI zone composed of the administrative regions of Kankan and Faranah, and the non-HKI zone which contains the administrative regions of Boké, Kindia, Labé, Mamou, and Nzérékoré", Pg 2.
+- **G74** [also H74]: HKI post-event coverage survey report, Guinea round 1 2018, Table 3, Pg 17.
+- **J74**: HKI post-event coverage survey report, Guinea round 1 2018 "coverage was lowest in Conakry, at 43.1% (95% CI: 39.8 - 46.3), and highest in the HKI zone, at 70.2% (95% CI: 67.1 – 73.1). In the non HKI zone, 61.4% (95% CI: 58.1 – 64.4) of elegible children took vitamin A", Pg 25. HKI annual report Guinea 2018 reports that coverage in HKI areas was 67.7%; we don't know the reason for the discrepancy.
+- **I75** [also I76 I77 I78 I79 I80 I81]: HKI, annual report, Guinea, 2019, pg. 6.
+- **J76** [also J77 J78]: Note that this is the reported coverage rate for seven non-Conakry regions: Boké, Kindia, Mamou, Faranah, Kankan, Labé and Nzérékoré. The HKI-supported regions were Kindia, Labé, and Mamou.
+- **J80**: Note that this is the reported coverage rate for five non-Conakry regions: Boké, Kindia, Faranah, Kankan, and Nzérékoré. The only HKI-supported region in the coverage survey was Kindia.
+- **H82**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell D14.
+- **I82**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell R14.
+- **H83**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell D15.
+- **I83**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell R15.
+- **H84**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell D16.
+- **I84**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell R16.
+- **H85**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell D17.
+- **I85**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell R17.
+- **H86** [also I86]: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell D29.
+- **H87**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell D30.
+- **I87**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell R30.
+- **H88**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell D31.
+- **I88**: HKI, GiveWell Data Report April 2021, "Guinea" sheet, cell R31.
+- **H89**: HKI, GiveWell Data Report June 2022, "Guinea" sheet, cell D16
+- **I89**: HKI, GiveWell Data Report June 2022, "Guinea" sheet, cell T16
+- **H90**: HKI, GiveWell Data Report June 2022, "Guinea" sheet, cell D17
+- **I90**: HKI, GiveWell Data Report June 2022, "Guinea" sheet, cell T17
+- **H91**: HKI, GiveWell Data Report June 2022, "Guinea" sheet, cell D30
+- **I91**: HKI, GiveWell Data Report June 2022, "Guinea" sheet, cell T30
+- **H92**: HKI, GiveWell Data Report June 2022, "Guinea" sheet, cell D31
+- **I92**: HKI, GiveWell Data Report June 2022, "Guinea" sheet, cell T31
+- **G93** [also H93]: HKI VAS project year 1 report 2014, Pg 67, Table 49.
+- **J93**: HKI VAS project year 1 report 2014, Pg 67, Table 49. HKI VAS summary table, "PECS up to mid 2015" sheet, Row 28 Janmohamed and Dolodec 2017, Pg 11, Table 1.
+- **I94** [also I95 I96 I97 I98 I99 I100 I101 I102 I103 I104 I105 I106 I107 I108 I109]: HKI, annual report, Kenya, 2019, pg. 4.
+- **J102**: Result is from Kinango sub-county only HKI, Final Evaluation of Every Child Thrives (ECT) Project in Kenya, 2020, pg. 18, Figure 4.
+- **J103**: Result is from Alego Usonga sub-county only HKI, Final Evaluation of Every Child Thrives (ECT) Project in Kenya, 2020, pg. 18, Figure 4.
+- **J104**: Result is from Kaloleni sub-county only HKI, Final Evaluation of Every Child Thrives (ECT) Project in Kenya, 2020, pg. 18, Figure 4.
+- **H110**: HKI, GiveWell data report, 2021, "Kenya" sheet, cell D68
+- **I110** [also I111]: HKI, post-event coverage survey report, Kenya round 2 2020, Pg. 18.
+- **J110** [also J111]: HKI, post-event coverage survey report, Kenya round 2 2020, pg. 18.
+- **H111**: HKI, GiveWell data report, 2021, "Kenya" sheet, cell D72
+- **D112** [also D113 D114 D115 D116 D117 D118 D119 D120 D121 D122 D123 D124 D125 D126 D127 D128 D129 D130 D131 D132 D133]: "Routine health facilities, Schools and Door to Door" HKI, GiveWell Data Report June 2022, "Summary" sheet, column F "distribution method"
+- **H112** [also H145 H148]: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D10
+- **I112**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R10
+- **H113** [also H146]: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D11
+- **I113**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R11
+- **H114**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D12
+- **I114**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R12
+- **H115**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D13
+- **I115**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R13
+- **H116**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D14
+- **I116**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R14
+- **H117**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D15
+- **I117**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R15
+- **H118**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D16
+- **I118**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R16
+- **H119**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D17
+- **I119**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R17
+- **H120**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D18
+- **I120**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R18
+- **H121**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D19
+- **I121**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R19
+- **H122**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D20
+- **I122**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R20
+- **H123**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D68
+- **I123**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R68
+- **H124**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D69
+- **I124**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R69
+- **H125**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D70
+- **I125**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R70
+- **H126**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D71
+- **I126**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R71
+- **H127**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D72
+- **I127**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R72
+- **H128**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D73
+- **I128**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R73
+- **H129**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D74
+- **I129**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R74
+- **H130**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D75
+- **I130**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R75
+- **H131**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D76
+- **I131** [also I132]: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R76
+- **H132**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D77
+- **H133**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D78
+- **I133**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell R77
+- **D134**: "Throughout the year, children can receive VAS and deworming when attending health facilities. However, as beyond one-year, healthy children usually do not attend facilities, twice a year catch up events called Malezi Bora are organized using multiple platforms: facilities, outreach points, ECDs, and community door to door distributions. Before and during these events, various social mobilization activities are carried out at the community level to create awareness and mobilize caregivers of eligible children.” HKI, Kenya PECS 2022, Pg. 12
+- **G134**: As of November 2022, we have received a coverage survey, but we have not yet received a year-end data report which includes distribution methods and administrative estimates of target populations and coverage.
+- **H134**: As of November 2022, we have received a coverage survey, but we have not yet received a year-end data report which includes administrative estimates of target populations and coverage.
+- **I134** [also J134 L134]: The results from the survey were indicative of a satisfactory Vitamin A coverage in Taita Taveta which was recorded at 90.0% above the national target of 80% while the administrative coverage (KHIS) was 119.0%" HKI, Kenya PECS, 2022, Pg. 9
+- **G135** [also H135]: HKI VAS project year 2 report 2015, Pg 54, Table 30.
+- **J135**: HKI VAS summary table, "PECS up to mid 2015" sheet, row 29.
+- **G136**: HKI post-event coverage survey report, Mali round 1 2018, Pg 15, Table 2, "Number of children who received VAS" columns 71,965 + 685,707 = 757,672
+- **H136**: HKI post-event coverage survey report, Mali round 1 2018, Pg 15, Table 2, "Number of children targeted" columns 61,418 + 552,761 = 614,179
+- **J136** [also J137 J138]: HKI post-event coverage survey report, Mali round 1 2018, Pg 22, Table 11.
+- **G137**: HKI post-event coverage survey report, Mali round 1 2018, Pg 15, Table 2, "Number of children who received VAS" columns 61,284 + 477,029 = 538,313
+- **H137**: HKI post-event coverage survey report, Mali round 1 2018, Pg 15, Table 2, "Number of children targeted" columns 63,058 + 451,568 = 514,626
+- **G138**: HKI post-event coverage survey report, Mali round 1 2018, Pg 15, Table 2, "Number of children who received VAS" columns 552,893 + 4,973,687 = 5,526,580
+- **H138**: HKI post-event coverage survey report, Mali round 1 2018, Pg 15, Table 2, "Number of children targeted" columns 490,347 + 4,292,845 = 4,783,192
+- **J139** [also J140]: HKI post-event coverage survey report, Mali round 2 2018 Table 9, Pg 15.
+- **J141** [also J142]: HKI, annual report, Mali, 2019, p. 4. Note that 74.1% is the overall coverage rate for the Kayes and Ségou regions combined.
+- **J143**: HKI, annual report, Mali, 2019, p. 4. Note that 73.7% is the overall coverage rate for Sikasso, Koulikoro, and the District of BKO.
+- **H144**: GiveWell Data Report April 2021, "Mali" sheet, cell K4.
+- **I144**: GiveWell Data Report April 2021, "Mozambique" sheet, cell P24.
+- **J144**: HKI, post-event coverage survey report, Mali round 2 2020, pg. 33.
+- **I145** [also I148]: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell X10
+- **J145**: HKI, GiveWell Data Report June 2022, "Mali" sheet, cell Y10
+- **I146**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell X11
+- **J146** [also J147]: HKI, GiveWell Data Report June 2022, "Mali" sheet, cell Y11
+- **H147**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D27
+- **I147**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell X27
+- **H149**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D28
+- **I149**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell X28
+- **H150**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell D30
+- **I150**: HKI, GiveWell Data Report June 2022, "Kenya" sheet, cell X30
+- **G151** [also H151]: HKI VAS project year 1 report 2014, Pg 82, Table 61.
+- **J151**: HKI VAS project year 1 report 2014, Pg 83, Table 62. HKI VAS summary table, "PECS up to mid 2015" sheet, row 32.
+- **G152** [also H152]: Calculated from figures reported in HKI VAS project year 2 report 2015, Pg 56, Table 31.
+- **J152**: HKI VAS summary table, "PECS up to mid 2015", row 33. Janmohamed and Dolodec 2017, Pg 11, Table 2.
+- **J153**: HKI VAS summary table, "PECS up to mid 2015" sheet, row 36.
+- **I154** [also I155 I156 I157]: HKI, annual report, Niger, 2019, pg. 4.
+- **J155** [also J156]: HKI post-event coverage survey report, Niger round 2 2019, p. 15. Note that 87.7% is the coverage rate for the Dosso and Zinder regions combined.
+- **H158**: HKI, GiveWell Data Report June 2022, "Niger" sheet, cell D15
+- **H159**: HKI, GiveWell Data Report June 2022, "Niger" sheet, cell D17
+- **H160**: HKI, GiveWell Data Report June 2022, "Niger" sheet, cell D27
+- **H161**: HKI, GiveWell Data Report June 2022, "Niger" sheet, cell D30
+- **J161** [also J162 J163]: The Niger coverage survey was a national-level survey, and this is the coverage result for the HKI-supported areas in general. HKI, GiveWell Data Report June 2022, "Niger" sheet, cell U30
+- **H162**: HKI, GiveWell Data Report June 2022, "Niger" sheet, cell D29
+- **H163**: HKI, GiveWell Data Report June 2022, "Niger" sheet, cell D32
+- **G164** [also H164 G165 H165]: HKI VAS project year 1 2014, Pg 99, Table 74.
+- **J164** [also J165]: HKI VAS project year 1 2014, Pg 100, Table 75.
+- **G166** [also H166]: HKI VAS project year 2 report 2015, Pg 63, Table 35.
+- **J166**: HKI VAS summary table, "PECS up to mid 2015" sheet, row 38.
+- **D169**: In 2020, HKI described how they deviated from the usual health facility-based MNCHW campaign: "The usual health facility-based MNCHW delivery model was modified and instead, a Vitamin A and Deworming Intervention (VADI) event that delivered Vitamin A and deworming to eligible children via a mainly door-to-door approach was implemented." HKI, PECS Nigeria 2020, Pg. 9
+- **H169**: HKI, GiveWell Data Report April 2021, sheet "Nigeria," cell D10.
+- **I169** [also J169]: HKI, post-event coverage survey report, Nigeria round 1 2020, Pg. 17.
+- **D170** [also D171 D172 D173 D174 D175 D176]: Maternal Newborn and Child Health Week is a health-facility based distribution approach. In 2020, HKI described how they deviated from the usual MNCHW campaign, which shows that the usual is health facility-based: "The usual health facility-based MNCHW delivery model was modified ..." HKI, PECS Nigeria 2020, Pg. 9
+- **H170**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell D13
+- **I170**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell T13
+- **H171**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell D12
+- **I171**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell T12
+- **H172**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell D53
+- **I172**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell T53
+- **H173**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell D54
+- **I173**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell T54
+- **J173**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell U54
+- **H174**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell D55
+- **I174**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell T55
+- **J174**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell U55
+- **H175**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell D56
+- **I175**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell T56
+- **J175**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell U56
+- **H176**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell D57
+- **I176**: HKI, GiveWell Data Report June 2022, "Nigeria" sheet, cell T57
+- **G177** [also H177 J177]: HKI VAS project year 1 2014, Pg 111, Table 81.
+- **I178** [also J178 I181]: Janmohamed and Dolodec 2017, Pg 12, Table 1.
+- **G179** [also H179]: HKI VAS project year 1 2014, Pg 127, Table 92.
+- **J179**: HKI VAS project year 1 2014, Pg 128, Table 93. HKI VAS summary table, "PECS up to mid 2015", row 46.
+- **G180** [also H180]: HKI VAS project year 2 2015, Pg 76, Table 41.
+- **J180**: HKI VAS summary table, "PECS up to mid 2015", row 47.
+- **G181**: Not reported in HKI VAS project year 3 report 2016. Here, we assume that the number of VAS doses delivered according to administrative data is the same as it was in 2013.
+- **J181**: HKI VAS summary table, "PECS up to mid 2015", row 48. Janmohamed and Dolodec 2017, Pg 12, Table 1.
+- **A183**: For 2021, see HKI spending of GiveWell's funds on VAS campaigns here: https://docs.google.com/spreadsheets/d/1xwRF6bBs66yPOX02nRaWaA0EvbtfjVEMRojAxd2E9sk/edit#gid=1238294599&range=B4 For 2022, see a list of countries that GiveWell supported HKI's VAS campaigns here: https://www.givewell.org/research/grants/Helen-Keller-International-vitamin-A-supplementation-January-2022#Planned_activities_and_budget

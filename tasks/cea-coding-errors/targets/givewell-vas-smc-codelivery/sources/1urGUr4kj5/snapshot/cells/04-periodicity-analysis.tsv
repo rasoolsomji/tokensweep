@@ -1,0 +1,43 @@
+cell	type	value	format	formula	link
+A1	s	Parameter			
+B1	s	Value			
+C1	s	Source			
+D1	s	Notes			
+A2	s	Impact of each round of VAS on mortality			
+A3	s	Reduction in mortality for children receiving two doses of VAS			
+B3	n	0.24	0%		
+C3	s	Imdad et. al 2017: https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD008524.pub3/full			https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD008524.pub3/full
+A4	s	Reduction in mortality for children receiving one dose only			
+B4	n	0.1366566854	0%	='Effect of 1 round of VAS'!B11	
+C4	s	GiveWell analysis of VAS 1 round effect size in 'Effect of 1 round of VAS' sheet			
+A5	s	Implied dose 2 effect size			
+B5	n	0.1033433146	0%	=sum(B3-B4)	
+C5	s	Calculation			
+A6	s	Effectiveness of dose 2 from change to periodicity			
+B6	n	-0.2	0%		
+C6	s	Rough guess			
+A7	s	Implied effect size for receiving dose 2 with change to periodicity			
+B7	n	0.08267465167	0%	=sum(B5*(1+B6))	
+C7	s	Calculation			
+A8	s	Implied effect size for receiving both doses with change to periodicity			
+B8	n	0.2193313371	0%	=sum(B4+B7)	
+C8	s	Calculation			
+A9	s	Overall impact on effect size			
+A10	s	Proportion of children who receive dose 1 who will also receive dose 2			
+B10	n	0.5	0%		
+C10	s	Rough guess			
+A11	s	Overall reduction in mortality with regular schedule			
+B11	n	0.1883283427	0.0%	=IFERROR(__xludf.DUMMYFUNCTION("average.weighted(B3, B10, B4, B10)"),0.18832834270609888)	
+C11	s	Calculation			
+A12	s	Overall reduction in mortality with periodicity change			
+B12	n	0.1779940112	0.0%	=IFERROR(__xludf.DUMMYFUNCTION("average.weighted(B8, B10, B4, B10)"),0.17799401124731865)	
+C12	s	Calculation			
+A13	s	Mortality of updated schedule relative to regular schedule			
+B13	n	0.9451259895	0%	=sum(B12/B11)	
+C13	s	Calculation			
+A14	s	Implied reduction in effectiveness			
+B14	n	0.05487401052	0%	=sum(1-B13)	
+C14	s	Calculation			
+A15	s	Round 1 effect size, accounting for reduced effectiveness because of change to periodicity			
+B15	n	0.126322354	0%	=sum(B4-(B11-B12))	
+C15	s	Calculation			

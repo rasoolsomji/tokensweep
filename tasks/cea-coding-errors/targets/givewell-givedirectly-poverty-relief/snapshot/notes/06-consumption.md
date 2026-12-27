@@ -1,0 +1,11 @@
+# Notes: Consumption
+
+- **A4**: "Households invest part of the transfers: the value of nonland assets increased by $302 PPP on average; this represents 61% of the control group mean of $495 PPP and 43% of the average transfer", Haushofer and Shapiro (2016)" "The pattern of expenditure effects by category is broadly consistent with earlier work (Haushofer and Shapiro (2016)).", Egger er al. (2022)
+- **B89**: "We thus augment the analysis by making use of data collected as part of the closely related Haushofer and Shapiro study... The MPC of non-durable goods among recipients in the first three quarters following the transfer there was 0.35" "The total transfer is large, corresponding to 75 percent of mean annual household expenditure in recipient households" Egger er al. (2022)
+- **C89**: "As expected, recipient households report significantly higher total expenditure: USD PPP 294 more expenditure than eligible households in control villages (Table I, column 1), an 11.6% increase over the control village in low-saturation area mean of USD PPP 2536" "The median survey was conducted 19 months after the experimental start month
+- **B90**: "Household consumption of nondurable goods is significantly higher in the treatment group than in the control group ($36 PPP a month, or 23% of the control group consumption)", "Nine months after the start of the program, we observe an increase in monthly nondurable expenditure of $36 PPP relative to the spillover group mean of $158 PPP Haushofer and Shapiro, 2016
+- **D90**: See column 3, table 5. Note this is an across-village ITT -- we think this is the fairer comparison, even if it means it's not really comparable with HS16
+- **E91**: "Four years after the grants, YOP recipients reported 17 percent greater work hours, 38 percent greater earnings, and 11 percent greater consumption than controls"
+- **J91**: "After nine years, work hours are nearly identical, earnings are less than 5 percent greater, and consumption is less than 2 percent greater than controls"
+- **B92**: "Income increases 0.16 standard deviations after one year (including a one third increase in reported earnings and a nearly 10% increase in consumption), but there is virtually no income effect after 5 years"
+- **F92**: "In any case, we see no sustained effect of cash on income or consumption"

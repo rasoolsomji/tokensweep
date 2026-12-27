@@ -1,0 +1,94 @@
+cell	type	value	format	formula	link
+A1	s	 			
+B1	s	BOTEC			
+A2	s	Population			
+A3	s	Population targeted (arbitrary)			
+B3	n	1000000	#,##0		
+A5	s	Costs			
+A6	s	Cost per person			
+B6	n	6.519822751	"$"#,##0.00	=Costs!$H$14	
+A7	s	Total costs			
+B7	n	6519822.751	"$"#,##0.00	=B3*B6	
+A9	s	Mortality Averted 			
+A10	s	Deaths averted per million population over 20 years, Shrestha et al. 2021			
+B10	n	1380	#,##0		
+A11	s	Internal validity adjustment			
+B11	n	0.7	#,##0.00		
+A12	s	Immigration adjustment			
+B12	n	0.75	#,##0.00		
+A13	s	Total validity adjustment			
+B13	n	0.525	#,##0.00	=B11*B12	
+A14	s	Discount rate			
+B14	n	0.014	0.00%		
+A15	s	Total direct deaths averted per million population over 20 years, discounted			
+B15	n	628.1083249	#,##0	=PV(B14,20,-((B10*B13)/20))	
+A17	s	Sequelae-induced deaths averted per death averted 			
+B17	n	0.74	#,##0.00		
+A18	s	Total sequelae-induced deaths averted			
+B18	n	464.8001604	#,##0	=B15*B$17	
+A20	s	Total deaths averted			
+B20	n	1092.908485	#,##0	=B15+B18	
+A21	s	Moral weight for each death averted based on age distribution of tuberculosis mortality			
+B21	n	54.65706893	#,##0	='Moral weights'!$B9	
+A22	s	Total units of value from mortality averted			
+B22	n	59735.17442	#,##0	=B21*B20	
+A24	s	Morbidity Averted			
+A25	s	Cases of active TB successfully treated/averted per million population over 20 years 			
+B25	n	10100	#,##0		
+A26	s	Total validity adjustment			
+B26	n	0.525	#,##0.00	=B13	
+A27	s	Discount rate			
+B27	n	0.014	0.00%	=B14	
+A28	s	Cases of active TB successfully treated/averted per million population over 20 years, discounted			
+B28	n	4597.024697	#,##0	=PV(B27,20,-((B25*B26)/20))	
+A30	s	Disability weight per TB case			
+B30	n	0.333			
+A31	s	Length of illness (years)			
+B31	n	2			
+A32	s	Direct years of healthy life lost due to disability (YLDs) averted			
+B32	n	3061.618448	#,##0	=B28*B$30*B$31	
+A34	s	Sequelae-induced YLDs averted per YLD averted 			
+B34	n	3.97	#,##0.00		
+A35	s	Total sequelae-induced YLDs averted			
+B35	n	12154.62524	#,##0	=B32*B$34	
+A37	s	Total years of healthy life lost due to disability (YLDs) averted			
+B37	n	15216.24369	#,##0	=B32+B35	
+A38	s	Moral value of a YLD averted			
+B38	n	2.3			
+A39	s	Total units of value from morbidity averted			
+B39	n	34997.36048	#,##0	=B37*B$38	
+A41	s	Cost of illness averted			
+A42	s	Mean age at death from TB - India			
+B42	n	56.86483384	#,##0.0	='Moral weights'!$B$10	
+A43	s	Mean life expectancy at 60 - India			
+B43	n	18.82	0		
+A44	s	Mean life expectancy at 57 - India			
+B44	n	21.32813293	0	=B43+(60-B42)*0.8	
+A45	s	Years of life lost from TB averted			
+B45	n	23309.69745	#,##0	=B20*B44	
+A46	s	Years of healthy life lost due to disability (YLDs) from TB averted			
+B46	n	15216.24369	#,##0	=B37	
+A47	s	DALYs averted	#,##0.0000		
+B47	n	38525.94114	#,##0	=B45+B46	
+A49	s	Units of value (costs averted) per malaria DALY averted			
+B49	n	0.43	#,##0.00		
+A50	s	Subjective adjustment for units of value (costs averted) compared with malaria interventions	#,##0.0000		
+B50	n	1	#,##0.00		
+A51	s	Units of value from costs averted	#,##0.0000		
+B51	n	16566.15469	#,##0	=B47*B49*B50	
+A53	s	Initial results			
+A54	s	Total costs			
+B54	n	6519822.751	"$"#,##0	=B7	
+A55	s	Total units of value			
+B55	n	111298.6896	#,##0	=B22+B39+B51	
+A56	s	Units of value per dollar spent			
+B56	n	0.01707081524	0.000	=B55/B54	
+A57	s	Multiples of cash			
+B57	n	5.095765744	0.00	=B56/(335/100000)	
+A59	s	Share of benefits attributable to different benefits			
+A60	s	Share of benefits attributable to mortality averted			
+B60	n	0.5367104917	0%	=B22/$B$55	
+A61	s	Share of benefits attributable to morbidity averted			
+B61	n	0.3144453956	0%	=B39/$B$55	
+A62	s	Share of benefits attributable to costs of illness averted			
+B62	n	0.1488441126	0%	=B51/$B$55	

@@ -1,0 +1,177 @@
+cell	type	value	format	formula	link
+A1	s	What is this? This tab specifies inputs for Monte Carlo simulations of our GiveDirectly model			
+B2	s	Distribution			
+C2	s	p5			
+D2	s	p25			
+E2	s	Kenya			
+F2	s	p75			
+G2	s	p95			
+A3	s	Program reach			
+A4	s	Arbitrary donation (nominal USD)			
+E4	n	1000000	"$"#,##0	=INDEX('New CEA'!$B4:$F4,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A5	s	Transfers as a percentage of total cost			
+D5	n	0.7896	0%	=$E5-($E5*$H5)	
+E5	n	0.84	0%	=INDEX('New CEA'!$B6:$F6,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+F5	n	0.8904	0%	=$E5+($E5*$H5)	
+H5	n	0.06	0%		
+A6	s	Total size of transfer per household (nominal USD)	"$"#,##0		
+E6	n	865	"$"#,##0	=INDEX('New CEA'!$B5:$F5,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A7	s	Number of households receiving transfer			
+E7	n	971.0982659	#,##0	=(E4*E5)/E6	
+A8	s	Average household size			
+E8	n	4.2	#,##0.0	=INDEX('New CEA'!$B10:$F10,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A9	s	Number of people reached			
+E9	n	4078.612717	#,##0	=E8*E7	
+A10	s	Consumption gains to recipients			
+A11	s	Baseline annual consumption per capita (PPP 2017)			
+B11	s	Uniform			
+D11	n	554.1711305	"$"#,##0	=$E11-($E11*$H11)	
+E11	n	651.9660358	"$"#,##0	=INDEX('New CEA'!$B14:$F14,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+F11	n	749.7609412	"$"#,##0	=$E11+($E11*$H11)	
+H11	n	0.15	0%		
+A12	s	PPP adjustment (2017)			
+E12	n	2.368992384	#,##0.0	=INDEX('New CEA'!$B8:$F8,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A13	s	Total size of transfer per household (PPP 2017)			
+E13	n	2049.178413	"$"#,##0	=E12*E6	
+A14	s	Size of transfer per person (PPP 2017)			
+E14	n	487.899622	"$"#,##0	=E13/E8	
+A15	s	Percentage of transfers invested			
+E15	n	0.43	0%	=INDEX('New CEA'!$B15:$F15,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A16	s	Percentage of transfers consumed in year 1			
+E16	n	0.57	0%	=1-E15	
+A17	s	Implied increase in consumption per person in year 1			
+E17	n	278.1027846	"$"#,##0	=E16*E14	
+A18	s	Percentage increase in consumption over baseline			
+D18	n	0.3625761986	0%	=$E18-($E18*$H18)	
+E18	n	0.4265602336	0%	=((E17+E11)/E11)-1	
+F18	n	0.4905442687	0%	=$E18+($E18*$H18)	
+H18	n	0.15	0%		
+A19	s	Immediate increase in ln(consumption) per person			
+E19	n	0.3552661155	#,##0.00	=ln(1+E18)-ln(1)	
+A20	s	Value assigned to increasing ln(consumption) by one unit for one person for one year	#,##0.0		
+B20	s	Uniform			
+D20	n	1.082021281	#,##0.00	=$E20-($E20*$H20)	
+E20	n	1.442695041	#,##0.00	=INDEX('New CEA'!$B20:$F20,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+F20	n	1.803368801	#,##0.00	=$E20+($E20*$H20)	
+H20	n	0.25	0%		
+A21	s	Units of value from year 1 consumption gains per person			
+E21	n	0.5125406631	0.00	=E19*E20	
+A22	s	Units of value from year 1 consumption gains given program reach			
+E22	n	2090.454866	#,##0	=E21*E9	
+A23	s	Value of year 2-10 consumption returns as % of year 1 consumption returns			
+B23	s	Uniform			
+D23	n	0.7382716495	0%	=$E23-($E23*$H23)	
+E23	n	1.230452749	0%	=INDEX('New CEA'!$B23:$F23,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+F23	n	1.722633849	0%	=$E23+($E23*$H23)	
+H23	n	0.4	0%		
+A24	s	Units of value from year 1-10 consumption gains			
+E24	n	4662.660804	#,##0	=E22+(E22*E23)	
+A25	s	Distributional adjustment (accounting for consumption gains accruing to richer recipients)			
+E25	n	0.9	0%	=INDEX('New CEA'!$B25:$F25,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A26	s	Units of value from year 1-10 consumption gains post adjustments			
+D26	n	2904.120073	#,##0	=PERCENTILE(Sims!$G26:$SL26,0.25)	
+E26	n	4196.394723	#,##0	=E24*E25	
+F26	n	5303.199933	#,##0	=PERCENTILE(Sims!$G26:$SL26,0.75)	
+A27	s	Units of value from recipient consumption gains per $ donated			
+E27	n	0.004196394723	#,##0.000	=E26/E4	
+A28	s	Previous GiveDirectly cost-effectiveness estimate (units of value per $)			
+E28	n	0.003355	#,##0.000000	=INDEX('New CEA'!$B28:$F28,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A29	s	Initial CE from recipient consumption gains (x previous benchmark)			
+D29	n	0.8656095597	#,##0.0	=PERCENTILE(Sims!$G$29:$SL$29,0.25)	
+E29	n	1.250788293	#,##0.0	=E27/E28	
+F29	n	1.580685524	#,##0.0	=PERCENTILE(Sims!$G$29:$SL$29,0.75)	
+A30	s	Spillovers to non-recipients/general equilibrium effects			
+A31	s	Egger et al. economic multiplier			
+E31	n	2.5	#,##0.0	=INDEX('New CEA'!$B31:$F31,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A32	s	Double-counting adjustment (stripping out recipient consumption gains)			
+E32	n	0.7032	0%	=INDEX('New CEA'!$B32:$F32,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A33	s	IV adjustment (regressing Egger et al. towards prior)			
+B33	s	Uniform	0%		
+D33	n	0.27	0%	=$E33-($E33*$H33)	
+E33	n	0.6	0%	=INDEX('New CEA'!$B33:$F33,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+F33	n	0.93	0%	=$E33+($E33*$H33)	
+H33	n	0.55	0%		
+A34	s	EV adjustment (generalizing the multiplier to current program conditions)			
+B34	s	Uniform	0%		
+D34	n	0.32	0%	=$E34-($E34*$H34)	
+E34	n	0.8	0%	=INDEX('New CEA'!$B34:$F34,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+F34	n	1.28	0%	=$E34+($E34*$H34)	
+H34	n	0.6	0%		
+A35	s	Distributional adjustment (accounting for consumption spillovers accruing to richer non-recipients)			
+B35	s	Uniform	0%		
+D35	n	0.6	0%	=$E35-($E35*$H35)	
+E35	n	0.8	0%	=INDEX('New CEA'!$B35:$F35,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+F35	n	1	0%	=$E35+($E35*$H35)	
+H35	n	0.25	0%		
+A36	s	Spillover/general equilibrium benefits (as % of recipient consumption benefits), post adjustments			
+E36	n	0.675072	0%	=E31*E35*E32*E33*E34	
+A37	s	Units of value from non-recipient spillovers			
+D37	n	402.7256601	#,##0	=PERCENTILE(Sims!$G37:$SL37,0.25)	
+E37	n	2832.868579	#,##0	=E26*E36	
+F37	n	3571.933532	#,##0	=PERCENTILE(Sims!$G37:$SL37,0.75)	
+A38	s	Units of value from consumption gains and non-recipient spillovers			
+E38	n	7029.263302	#,##0	=E26+E37	
+A39	s	Initial CE from consumption gains and spillovers (x previous benchmark)			
+E39	n	2.095160448	#,##0.0	=(E38/E4)/E28	
+A40	s	Mortality benefits			
+A41	s	Share of u5s in targeted population			
+E41	n	0.1287912678	0%	=INDEX('New CEA'!$B41:$F41,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A42	s	Number of u5 children reached			
+E42	n	525.2897026	0	=E41*E9	
+A43	s	Average u5 mortality rate in each country (%)			
+E43	n	0.0410984	0.0%	=INDEX('New CEA'!$B43:$F43,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A44	s	u5 mortality rate in Egger et al. (2015-2017)			
+E44	n	0.057	0.0%	=INDEX('New CEA'!$B44:$F44,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A45	s	u5 mortality rate in UNICEF data (2016)			
+E45	n	0.0462512	0.0%	=INDEX('New CEA'!$B45:$F45,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A46	s	Adjustment for GD u5 population being at higher risk			
+E46	n	1.232400457	0%	=E44/E45	
+A47	s	u5 morality rate in GD target population			
+E47	n	0.05064968693	0.0%	=E43*E46	
+A48	s	% reduction in under 5 mortality due to transfer, unadjusted			
+E48	n	0.45	0%	=INDEX('New CEA'!$B48:$F48,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A49	s	IV adjustment			
+B49	s	Uniform	0%		
+D49	n	0.25	0%	=$E49-($E49*$H49)	
+E49	n	0.5	0%	=INDEX('New CEA'!$B49:$F49,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+F49	n	0.75	0%	=$E49+($E49*$H49)	
+H49	n	0.5	0%		
+A50	s	% reduction in under 5 mortality among recipient households, adjusted			
+E50	n	0.225	0%	=E48*E49	
+A51	s	u5 deaths averted among recipient households			
+E51	n	5.986295771	0.0	=E42*E47*E50	
+A52	s	Value assigned to averting an under-5 death			
+E52	n	116	#,##0	=INDEX('New CEA'!$B52:$F52,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A53	s	Units of value from child mortality benefits			
+E53	n	694.4103094	0	=E51*E52	
+A54	s	Adult mortality benefits (as % of child mortality benefits)			
+E54	n	0.5	0%	=INDEX('New CEA'!$B54:$F54,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A55	s	Units of value from child and adult mortality benefits			
+D55	n	546.4069449	#,##0	=PERCENTILE(Sims!$G55:$SL55,0.25)	
+E55	n	1041.615464	#,##0	=E53+(E53*E54)	
+F55	n	1530.474965	#,##0	=PERCENTILE(Sims!$G55:$SL55,0.75)	
+A56	s	Units of value from consumption and mortality benefits			
+E56	n	8070.878766	#,##0	=E55+E38	
+A57	s	Initial CE from consumption and child mortality (x previous benchmark)			
+E57	n	2.405627054	#,##0.0	=(E56/E4)/E28	
+A58	s	Supplementary adjustments			
+A59	s	Reduced morbidity			
+E59	n	0.1	0%	=INDEX('New CEA'!$B59:$F59,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A60	s	Developmental effects			
+E60	n	0.05	0%	=INDEX('New CEA'!$B60:$F60,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A61	s	Leverage & funging			
+E61	n	0.02	0%	=INDEX('New CEA'!$B61:$F61,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A62	s	Risk of wastage/fraud			
+E62	n	-0.02	0%	=INDEX('New CEA'!$B62:$F62,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A63	s	Within-org fungibility			
+E63	n	-0.05	0%	=INDEX('New CEA'!$B63:$F63,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A64	s	Psychological spillovers			
+E64	n	-0.02	0%	=INDEX('New CEA'!$B64:$F64,MATCH($E$2,'New CEA'!B$2:F$2,0))	
+A65	s	Total adjustment factor			
+E65	n	1.08	0%	=1+SUM(E59:E64)	
+A66	s	Disaggregated cost-effectiveness estimate (x cash)			
+C66	n	1.035843359	0.0	=PERCENTILE(Sims!$G$66:$SL$66,0.05)	
+D66	n	1.613672532	0.0	=PERCENTILE(Sims!$G$66:$SL$66,0.25)	
+E66	n	2.598077218	0.0	=E57*E65	
+F66	n	3.143558649	0.0	=PERCENTILE(Sims!$G$66:$SL$66,0.75)	
+G66	n	5.457392324	0.0	=PERCENTILE(Sims!$G$66:$SL$66,0.95)	

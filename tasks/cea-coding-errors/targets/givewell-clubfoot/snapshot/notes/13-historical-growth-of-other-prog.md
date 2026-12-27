@@ -1,0 +1,4 @@
+# Notes: Historical growth of other prog
+
+- **A3**: We compared the projected average year-on-year growth in absolute numbers of clubfoot patients treated in grant countries (see "Children treated by country" sheet) to the historical growth in number of clubfoot patients treated in comparator countries. Comparator countries were chosen for having similar estimated numbers of annual clubfoot births to those of grant countries. The targets for year-on-year growth in the grant countries were substantially higher than the actual historicals. Once grant targets are adjusted downward 25% (as in the CEA), they are more in line with historicals.
+- **F5** [also L5 M5]: See MiracleFeet Budget, column "Estimated new cases born/year (2027)": https://docs.google.com/spreadsheets/d/1oCY-5TMbHhePRyWj6U445jS4MDUvCGk1/edit#gid=1173077197

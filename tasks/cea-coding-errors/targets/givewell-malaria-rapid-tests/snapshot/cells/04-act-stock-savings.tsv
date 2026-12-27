@@ -1,0 +1,127 @@
+cell	type	value	format	formula	link
+A1	s	Approach #1 for calculating value of ACT stocks preserved			
+C2	s	Nigeria			
+D2	s	Notes			
+A3	s	Cost			
+C3	n	842000	_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"??_);_(@_)	=Main!C4	
+D3	s	From Main CEA			
+A5	s	Total ACTs used (no mRDTs)			
+C5	n	1825219.869	#,##0	=Main!C10*Main!C37	
+D5	s	Calculation			
+A6	s	Total ACTs used (w mRDTs)			
+C6	n	1074167.426	#,##0	=(Main!C29+Main!C30)*Main!C48+(Main!C33+Main!C34)*Main!C49	
+D6	s	Calculation			
+A8	s	ACTs saved			
+C8	n	751052.4431	#,##0	=C5-C6	
+D8	s	Calculation			
+A9	s	Percent of those ACTs that are not lost to e.g. waste, expiration			
+C9	n	0.85	0%		
+D9	s	GiveWell guesstimate			
+A10	s	Percent of non-lost ACTs used for people who actually have malaria			
+C10	n	0.4	0%		
+D10	s	GiveWell guesstimate			
+A11	s	Proportion of ACTs used on people with malaria, who otherwise would not have treatment			
+C11	n	0.35	0%		
+D11	s	GiveWell guesstimate			
+A12	s	Number of ACTs used on people with malaria, who counterfactually would not recieve ACT treatment			
+C12	n	89375.24073	#,##0	=C8*C9*C10*C11	
+D12	s	Calculation			
+A14	s	CFR for untreated malaria			
+C14	n	0.005795701939	0.0%	='Simple BOTEC'!D10	
+D14	s	Calculation			
+A15	s	Efficacy of treatment			
+C15	n	0.84	0%	='Simple BOTEC'!D9	
+D15	s	Calculation			
+A16	s	Deaths averted			
+C16	n	82.87876095	0	=C12*C14*(100%-C15)	
+D16	s	Calculation			
+A18	s	Cost per death averted			
+C18	n	10159.41829	0	=C3/C16	
+D18	s	Calculation			
+A19	s	Average units of value per death averted			
+C19	n	83.9595935	0	='Simple BOTEC'!C16	
+D19	s	From Simple CEA			
+A20	s	Total units of value generated			
+C20	n	6958.467079	0	=C16*C19	
+D20	s	Calculation			
+A21	s	Initial cost-effectiveness estimate			
+C21	n	2.463619819	#,##0.00	=C16*C19/C3/0.0033545	
+D21	s	Calculation			
+A22	s	Adjustments			
+C22	n	0.01075477622	0.00%	='Simple BOTEC'!C18	
+D22	s	From Simple CEA			
+A23	s	Final cost-effectiveness estimate			
+C23	n	2.490115499	0.00	=C21*(100%+C22)	
+D23	s	Calculation			
+A24	s	Implied adjustment for ACT stocks preserved			
+C24	n	0.1496460531	0%	=C20/sum(Main!C118:C119)	
+D24	s	Calculation			
+A26	s	Approach #2 for calculating value of ACT stocks preserved			
+C26	s	Nigeria			
+A27	s	Baseline probability of a one-week stockout during a two-month period			
+C27	n	0.15	0%		
+D27	s	GiveWell guesstimate			
+A28	s	Two months of RDT procurement reduces risk of a one-week stockout by x %			
+C28	n	0.4114860111	0%	=C8/C5	
+D28	s	RDTs reduce ACT consumption by 42%, so we reason that they could reduce stockout risk proportionally			
+A30	s	Number of true malaria patients who attend facilities in average week			
+C30	n	103467.0708	#,##0	=sum(Main!C29:C30)/8	
+D30	s	From Main CEA			
+A31	s	...under 5			
+C31	n	17257.05048	#,##0	=Main!C29/8	
+D31	s	From Main CEA			
+A32	s	...over 5			
+C32	n	86210.02032	#,##0	=Main!C30/8	
+D32	s	From Main CEA			
+A34	s	Untreated CFR malaria			
+A35	s	...under 5			
+C35	n	0.009982785533	0.00%	=Main!C78	
+D35	s	From Main CEA			
+A36	s	...over 5			
+C36	n	0.004957554439	0.00%	=Main!C79	
+D36	s	From Main CEA			
+A38	s	Share of true malaria cases who receive ACTs when they are in stock			
+C38	n	0.8054166667	0%	=Main!C48	
+D38	s	From Main CEA			
+A39	s	ACT effectiveness			
+C39	n	0.84	0%	=Main!C40	
+D39	s	From Main CEA			
+A41	s	Deaths averted by preventing a stock out			
+A42	s	...under 5			
+C42	n	116.5515917	0	=C31*C35*C38*C39	
+D42	s	Calculation			
+A43	s	...over 5			
+C43	n	289.1512924	0	=C32*C36*C38*C39	
+D43	s	Calculation			
+A45	s	Expected deaths averted by RDT use			
+A46	s	...under 5			
+C46	n	7.193902434	#,##0	=C27*C28*C42	
+D46	s	Calculation			
+A47	s	...over 5			
+C47	n	17.84725678	#,##0	=C27*C28*C43	
+D47	s	Calculation			
+A49	s	Moral weight for averting the death of 			
+A50	s	... children under 5			
+C50	n	116.2526158	0	=Main!C116	
+D50	s	From Main CEA			
+A51	s	... people over the age of 5			
+C51	n	73.19140463	0	=Main!C117	
+D51	s	From Main CEA			
+A52	s	Total units of value for under 5 deaths averted			
+C52	n	836.3099757	#,##0	=C50*C46	
+D52	s	Calculation			
+A53	s	Total units of value for over 5 deaths averted			
+C53	n	1306.265793	#,##0	=C51*C47	
+D53	s	Calculation			
+A54	s	Units of value generated per dollar spent			
+C54	n	0.002544626803	0.0000	=SUM(C52,C53)/Main!C4	
+D54	s	Calculation			
+A55	s	Value generated per dollar donated to GiveDirectly's unconditional cash transfer program			
+C55	n	0.0033545	0.000		
+D55	s	From Main CEA			
+A56	s	Initial cost-effectiveness			
+C56	n	0.7585711145	0.00	=C54/C55	
+D56	s	Calculation			
+A57	s	Implied adjustment for ACT stocks preserved			
+C57	n	0.04607739083	0%	=sum(C52:C53)/sum(Main!C118:C119)	
+D57	s	Calculation			

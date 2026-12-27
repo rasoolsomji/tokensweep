@@ -1,0 +1,11 @@
+# Notes: Simple CEA
+
+- **C1** [also D1]: These are rough guesses.
+- **E1** [also F1]: In this column, we recorded the resulting cost effectiveness when we changed only the given parameter in our best guess.
+- **B4**: This calculates the number of children treated by dividing the grant amount by the average cost for MiracleFeet per child treated; thus this only accounts for NGO costs (government costs are accounted for later).
+- **B6**: This is by assumption. We assume all children who are treated by MiracleFeet have clubfoot.
+- **B7**: Here we multiply the ~80% initial effectiveness of treatment ('Cost-effectiveness analysis (CEA)'!E30) by the ~50% of children that don't relapse (1 - 'Cost-effectiveness analysis (CEA)'!E31), then add a small upward adjustment of ~15% to account for the benefit that some children may receive even if they do relapse (this is the sum of 'Cost-effectiveness analysis (CEA)'!B44 and 'Cost-effectiveness analysis (CEA)'!B45, divided by the sum of 'Cost-effectiveness analysis (CEA)'!B42 and 'Cost-effectiveness analysis (CEA)'!B43). We've rounded up the result here due to lack of precision.
+- **B10**: This is the average disability weight for unilateral and bilateral clubfoot multiplied by our units of value per DALY (2.3).
+- **B19**: Our main CEA incorporates downstream costs incurred by governments as a result of MiracleFeet's program. This parameter is estimated by removing any downstream costs to government and estimating how much lower cost-effectiveness is in our main CEA, compared to when these downstream costs are removed. This adjustment is a rough approximation. See the "No leveraging_Cost-effectiveness analysis (CEA)" tab for calculations.
+- **B20**: Our main CEA incorporates the probability that other funders fund MiracleFeet's program, or programs like it, without our funding. This parameter is estimated by removing that possibility and estimating how much lower cost-effectiveness is in our main CEA, compared to when the possibility of funging is removed. This adjustment is a rough approximation. See the "No funging_Cost-effectiveness analysis (CEA)" tab for calculations.
+- **B22**: Due to rounding in rows 2, 4, 7 and 8, as well as the rough approximations used in rows 19 and 20, there is a small difference between the final cost-effectiveness noted on this tab, and our main CEA tab.

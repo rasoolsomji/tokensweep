@@ -1,0 +1,3 @@
+# Notes: Simple CEA
+
+- **R2**: GiveWell has not previously supported net campaigns in South Sudan, and so we think the other locations in our analysis are a better reflection of the cost-effectiveness of GiveWell grants to net campaigns. AMF's program in South Sudan appears in our cost-effectiveness analysis because GiveWell previously made a grant to AMF's South Sudan program contingent on receiving updated cost-effectiveness information. After analyzing this data, we estimated the campaign would be under our cost-effectiveness bar, so AMF agreed to save the grant funding for other opportunities.

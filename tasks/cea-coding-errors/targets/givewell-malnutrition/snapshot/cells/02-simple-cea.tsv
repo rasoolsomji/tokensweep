@@ -1,0 +1,74 @@
+cell	type	value	format	formula	link
+F1	s	Niger, Dakoro and Mirriah departments		='Main CEA'!B1	
+G1	s	25th-75th percentile			
+H1	s	Cost-effectiveness over this range			
+C3	s	Grant			
+E4	s	Grant size to charity			
+F4	n	7866164.92	"$"#,##0	=Costs!B10	
+E5	s	Total program cost (includes contributions from government and other philanthropic funders)			
+F5	n	13622610.84	"$"#,##0	='Leverage and funging'!B20*3	
+C7	s	Benefits from reducing mortality among malnourished children			
+E8	s	Cost per malnourished child reached			
+F8	n	67.40329	"$"#,##0	=F5/sum('Treatment change'!B6:B7)	
+E9	s	Number of malnourished children reached			
+F9	n	202106.0224	#,##0	=F5/F8	
+G9	s	150,000 - 250,000	#,##0		
+H9	s	8x - 13x	@		
+E10	s	Proportion of children reached who would have received government treatment in the absence of the charity's program			
+F10	n	0.6487337181	0%	=sum('Treatment change'!B24:B25)/F9	
+G10	s	80% - 40%			
+H10	s	7x - 17x	@		
+E11	s	Number of additional children receiving treatment as a result of the program			
+F11	n	70993.03102	#,##0	=F9*(1-F10)	
+E12	s	Annual mortality rate from all causes among children 6-59 months with untreated malnutrition			
+F12	n	0.05878396968	0.0%	=sumproduct('Main CEA'!B8:B9,'Treatment change'!B6:B7)/sum('Treatment change'!B6:B7)	
+G12	s	3% - 9%			
+H12	s	6x - 17x	@		
+E13	s	Reduction in all-cause mortality from receiving NGO-supported malnutrition treatment, instead of no treatment			
+F13	n	0.4455618871	0%	=(sumproduct('Main CEA'!B24:B25,'Main CEA'!B20:B21)*'Main CEA'!B32*3)/(F11*F12)	
+G13	s	25% -70% 			
+H13	s	7x - 16x	@		
+E14	s	Increased reduction in all-cause mortality from receiving NGO-supported malnutrition treatment, instead of standard treatment			
+F14	n	0.02430434721	0%	=((sumproduct('Main CEA'!B26:B27,'Main CEA'!B20:B21)-sumproduct('Main CEA'!B26:B27,'Main CEA'!B14:B15))*'Main CEA'!B32*3)/(F9*F10*F12)	
+G14	s	0% - 15%			
+H14	s	10x - 16x	@		
+E15	s	Total number of deaths averted among malnourished children			
+F15	n	2046.764037	#,##0	=(F11*F12*F13)+(F9*F10*F12*F14)	
+C17	s	Initial cost-effectiveness estimate (malnutrition-related mortality benefits only)			
+E18	s	Cost per under-five death averted due to malnutrition treatment			
+F18	n	6655.682135	"$"#,##0	=F5/F15	
+E19	s	Moral value of averting the death of a person under age five			
+F19	n	118.6417	#,##0	='Main CEA'!B37	
+E20	s	Initial cost-effectiveness in terms of multiples of GiveDirectly's unconditional cash transfer program (malnutrition-related mortality benefits only)			
+F20	n	9.215041258	#,##0	=((F15*F19)/F4)/('Main CEA'!B98/10000)	
+C22	s	Percentage of program impact coming from different benefits			
+E23	s	Reduced mortality among malnourished children 			
+F23	n	0.6602121143	0%	=1-sum(F24:F26)	
+E24	s	Income increases in later life			
+F24	n	0.01105206114	0%	='Main CEA'!B103	
+G24	s	0% - 2%			
+H24	s	11x	@		
+E25	s	Vaccines provided to children under age two			
+F25	n	0.2642486779	0%	='Main CEA'!B104	
+G25	s	15% - 35%			
+H25	s	9x - 12x	@		
+E26	s	Reduced mortality among children receiving malaria treatment			
+F26	n	0.06448714669	0%	='Main CEA'!B105	
+G26	s	1% - 10%			
+H26	s	10x - 11x	@		
+C28	s	Supplemental adjustments			
+E29	s	Adjustment for additional program benefits and downsides			
+F29	n	0.1341749203	"+"0%;"-"0%;	=product('Main CEA'!B86:B87)-1	
+G29	s	-5% - +25%	"+"0%;"-"0%;		
+H29	s	9x - 12x	@		
+E30	s	Adjustment for leverage/funging			
+F30	n	-0.3140514651	"+"0%;"-"0%;	='Main CEA'!B89/'Main CEA'!B88-1	
+G30	s	-45% - -25%	#,##0.0		
+H30	s	9x - 12x	@		
+C32	s	Final cost-effectiveness estimate			
+E33	s	Final cost-effectiveness in terms of multiples of GiveDirectly's unconditional cash transfer program			
+F33	n	10.85888834	#,##0	=F20/F23*(1+F29)*(1+F30)	
+E34	s	Total number of deaths averted in expectation			
+F34	n	2099.210088	#,##0	=(((F15/F23*sum(F25:F26))+F15)*'Main CEA'!B86*SUM(1,'Excluded effects'!B5,'Excluded effects'!B9,'Excluded effects'!B10,'Excluded effects'!B11)*(1+F30))	
+E35	s	Final cost per life saved			
+F35	n	6489.398518	"$"#,##0	=F5/F34	

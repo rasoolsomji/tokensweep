@@ -1,0 +1,36 @@
+# Notes: Baseline
+
+- **B4**: From the 2021/22 Kenya DHS Survey. Table 2.7 p33. Specific to rural households. https://dhsprogram.com/pubs/pdf/FR380/FR380bis.pdf
+- **C4**: From the 2015/16 DHS report. Table 2.9 p23. Specific to rural households. http://www.nsomalawi.mw/images/stories/data_on_line/demography/mdhs2015_16/MDHS%202015-16%20Final%20Report.pdf
+- **D4**: "Nationally, the average household size is 4.4 people per household." https://hub.arcgis.com/maps/28dc47d0e37a4bea9592f808de511861/about
+- **E4**: From the 2019/20 Rwanda DHS Survey. Table 2.8 p29. Specific to rural households. https://dhsprogram.com/pubs/pdf/FR380/FR380bis.pdf
+- **F4**: From the 2016 DHS survey. Table 2.9 p27. Specific to rural households. https://dhsprogram.com/pubs/pdf/FR333/FR333.pdf
+- **A6**: Note: we expect there's some variability in definitions of consumption across these sources (e.g. some may include durables, others may not), which could make cross-country comparisons less reliable.
+- **B7**: We think the figure cited by GiveDirectly to estimate this (3398 ksh/month/adult equivalent) is the threshold for the bottom quintile, not the average for the quintile. We therefore think it is not comparable to other countries' estimates. (See table 3.3 here: https://www.knbs.or.ke/download/the-kenya-poverty-report-2021/) We roughly adjust this figure to estimate the quintile mean. We multiply by the ratio between the first and second consumption decile in the Uganda National Household Survey 2019/20 (which is the only survey from the list we see with consumption broken down by decile). This conversion assumes (i) the distribution of consumption within the bottom quintile is the same in Kenya and Uganda and (ii) the ratio between the ~5th and ~15th percentile is the same as between the ~10th and ~20th percentile. Both of these assumptions are probably wrong, but we would guess that they're unlikely to be meaningfully wrong.
+- **C7** [also D7]: Doesn't report in adult equivalents
+- **E7**: “The principal indicator of welfare used in this report is annual consumption per adult equivalent (“real consumption”), expressed in the prices of January 2014” (pg. 13). https://ccoaib.rw/documents/EICV5_Rwanda_Poverty_Profile-1.pdf
+- **F7**: We think the 366,372 figure cited by GiveDirectly is an error. This refers to consumption for the lowest rural consumption decile in the survey cited, not the lowest overall consumption quintile. (We think we should use this for comparability). We've roughly estimated this by taking the mean of overall deciles 1 and 2 (32,088 and 41,428 Uganda shillings per month respectively), and multiplying by 12 to get annual consumption. See page 116 https://www.ubos.org/wp-content/uploads/publications/09_2021Uganda-National-Survey-Report-2019-2020.pdf
+- **C10**: This is adjusted for inflation over the 1-year survey period: "At the end of this exercise, consumption in IHS5 is adjusted to prices of April/May 2019." http://www.nsomalawi.mw/images/stories/data_on_line/economics/ihs/IHS5/Malawi_Poverty_Report_Final.pdf p.6
+- **D10**: See Grafico 4.4 here: https://mozdata.ine.gov.mz/index.php/catalog/88/related-materials
+- **B11**: "This report provides the latest information on household demographic characteristics, education, consumption expenditure, labour force, housing conditions and amenities based on data collected in 2021 on a monthly basis."
+- **C11**: "The estimates have been generated from the results of the Fifth Integrated Household Survey (IHS5) conducted by the National Statistical Office (NSO) over a period of one year, from April 2019 to April 2020"
+- **E11**: "The Fifth Integrated Household Living Conditions Survey was conducted from October 2016 to October 2017"
+- **F11**: "These field trips were conducted in the period of June 2019 to November 2020."
+- **B12**: Assumption; we don't find explicit mention of this in the report
+- **C12**: "At the end of this exercise, consumption in IHS5 is adjusted to prices of April/May 2019."
+- **D12**: Grafico 4.4 is expressed in current prices
+- **E12**: "This measure is then adjusted for regional and monthly differences in prices, and expressed in the prices of January 2014"
+- **F12**: "Both per adult consumption expenditure and poverty lines are expressed in 2009/2010 prices"
+- **A15**: This is generally lower than the GDP growth rates in some of these countries (e.g. Kenyan GDP growth was 5% in 2022). In general, we’d expect consumption in the lowest quintile to grow more slowly than aggregate GDP, because we’d expect gains from economic growth in low-income countries to be disproportionately captured by richer households (e.g. city dwellers, factory workers). This is based on Simon Kuznets’ inverted U-shaped hypothesis on the relationship between economic growth and inequality.
+- **G18**: "Official exchange rate refers to the exchange rate determined by national authorities or to the rate determined in the legally sanctioned exchange market. An alternative exchange rate - the purchasing power parity (PPP) conversion factor - is preferred because it reflects differences in price levels for both tradable and nontradable goods and services and therefore provides a more meaningful comparison of real output"
+- **C25**: USAID Benchmarking Study (2020) - https://dshpark.com/files/dynamic_effects.pdf Table 1, column 4. Added up food and non-food expenditures and divided this by average HH size, as authors do not provide a single HH expenditure. Authors do not specify if this value is nominal or PPP, so assuming it is nominal. AS note: not clear whether this reports individual consumption or household consumption. May follow up with authors
+- **E25**: Gikuriro Benchmarking Study (2018) - https://pdf.usaid.gov/pdf_docs/PA00T9T3.pdf Table 4 Panel A. Multiplied by 12 to get annual consumption. Authors do not specify if this is nominal or PPP. Assuming it's probably nominal.
+- **B26**: "We conducted a total of 7,848 baseline household surveys between September 2014 and August 2015"
+- **C26**: "The NGO GiveDirectly (henceforth, GD) implemented the cash transfer program in Liberia and Malawi in 2019-2021"
+- **E26**: "The study timeline was 13 months long, from Aug. 2016-Sept. 2017"
+- **F26**: "This is the core question that, in 2016, motivated a partnership between Benckiser Stiftung Zukunft (BSZ) and GiveDirectly in Eastern Uganda "
+- **B27**: Baseline household expenditure = 2536 USD PPP Table 1, Column 4. in PPP. Since this was at the HH level, divided by average HH size in Kenya.
+- **F27**: "All eligible households received a transfer of 3,400,000 UGX, the equivalent of approximately $1,000 in nominal terms ($2,828 PPP)"
+- **A35**: See "GiveWell estimates" in our Methodology section here https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#GiveWell_estimates
+- **A45**: Based on the World Bank. Source: https://www.worldbank.org/en/news/factsheet/2022/05/02/fact-sheet-an-adjustment-to-global-poverty-lines
+- **A46**: Source: https://www.nationalacademies.org/documents/embed/link/LF2255DA3DD1C41C0A42D3BEF0989ACAECE3053A6A9B/file/D5E77E093D96605015845463F8FBB30DDF15001F15B0?noSaveAs=1

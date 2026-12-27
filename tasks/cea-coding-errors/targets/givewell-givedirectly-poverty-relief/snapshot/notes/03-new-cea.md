@@ -1,0 +1,22 @@
+# Notes: New CEA
+
+- **B5**: The Kenya transfer size has always been 110,000 Ksh. This has historically been ~$1,000, but is currently closer to ~$865 due to exchange rate fluctuations.
+- **C5**: "MW [Malawi] is ~$550 per [adult] person.” GiveDirectly, comments on a draft of the associated write-up, October 2, 2024. For a two-person household this figure would then be ~$1,100. We deflate this to $1,000 to account for single person households.
+- **D5** [also A6]: Source: GiveDirectly, GiveWell Questions for GiveDirectly, 2024 (unpublished)
+- **E5**: "RW [Rwanda] transfer design is ~$1,100 per household even if it's a single-headed HH." GiveDirectly, comments on a draft of the associated write-up, October 2, 2024.
+- **A15**: “Households invest part of the transfers: the value of nonland assets increased by $302 PPP on average; this represents 61% of the control group mean of $495 PPP and 43% of the average transfer.” Haushofer and Shapiro (2016), page 26. https://academic.oup.com/qje/article-abstract/131/4/1973/2468874
+- **A20**: See https://docs.google.com/spreadsheets/d/18ROI6dRdKsNfXg5gIyBa1_7eYOjowfbw5n65zkrLnvc/edit?gid=1362437801#gid=1362437801&range=A22:B22
+- **A25**: See https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#Do_richer_households_see_larger_consumption_gains
+- **A28**: See https://docs.google.com/spreadsheets/d/18ROI6dRdKsNfXg5gIyBa1_7eYOjowfbw5n65zkrLnvc/edit?gid=1680005064#gid=1680005064&range=A87:B87
+- **A31**: “We estimate a local transfer multiplier of 2.5." Egger et al. (2022), page 1 https://www.econometricsociety.org/publications/econometrica/2022/11/01/General-Equilibrium-Effects-of-Cash-Transfers-Experimental-Evidence-From-Kenya
+- **A33**: See https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#spillover_IV_adjustment
+- **A34**: See https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#spillovers_EV_adjustment
+- **A35**: See https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#Distributional_adjustment
+- **A44**: Preliminary results shared with GiveWell (unpublished)
+- **A45**: See "UNICEF" tab. We use UNICEF's Kenya under-5 mortality rate as our comparison figure because the Egger et al. study was conducted in Kenya.
+- **A48**: “For U5MR, we estimate a decline of 26.7 deaths per 1000 births during 2015-17, representing a substantial 46% fall in U5MR relative to the control mean.” Egger et al. (2024), preliminary mortality results, page 8
+- **A49**: See https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#Internal_validity_adjustment
+- **A52**: See https://docs.google.com/spreadsheets/d/18ROI6dRdKsNfXg5gIyBa1_7eYOjowfbw5n65zkrLnvc/edit?gid=1362437801#gid=1362437801&range=A11:C11
+- **A54**: See https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#Adult_mortality
+- **A58**: See https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#Additional_benefits_and_downsides
+- **A67**: See https://www.givewell.org/international/technical/programs/givedirectly-cash-for-poverty-relief-program#How_are_donations_allocated_across_countries

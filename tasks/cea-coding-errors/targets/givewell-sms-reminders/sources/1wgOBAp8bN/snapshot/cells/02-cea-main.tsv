@@ -1,0 +1,245 @@
+cell	type	value	format	formula	link
+A1	s	Main calculations			
+B1	s	High coverage districts			
+C1	s	Low coverage districts			
+D1	s	Notes			
+A3	s	Cohort size and incentive amounts			
+A4	s	Full cohort of those eligible for the program			
+B4	n	1000	#,##0		
+C4	n	1000	#,##0	=$B4	
+D4	s	Arbitrary			
+A5	s	Percent of cohort in each group			
+B5	n	0.5216718776	0%	=1-C5	
+C5	n	0.4783281224	0%	=('Baseline vaccination coverage i'!C37*Costs!C25)/(((1-'Baseline vaccination coverage i'!C37)*Costs!B25)+('Baseline vaccination coverage i'!C37*Costs!C25))	
+D5	s	We calculate the proportion of infants eligible for IRD's mCCT program that resides in districts with high baseline vaccination coverage vs. low baseline coverage. IRD plans to provide incentives for vaccination in "high risk" districts (which have lower baseline vaccination coverage rates) and not in "low risk" districts (which have higher baseline vaccination rates). 			
+A6	s	Incentive amount per visit (USD, grant period)			
+B6	n	0	"$"#,##0.00		
+C6	n	0.9060955519	"$"#,##0.00	=275/303.5	
+D6	s	In March 2023, IRD started disbursing 275 PKR at each visit. Based on our discussions with IRD, it doesn't plan to change the amount through year 6 of the program. The estimated average exchange rate over the course of the grant period Oct 2025 - Sep 2027 would be around 303.5 (PKR per USD)			
+A7	s	Cohort in each group			
+B7	n	521.6718776	#,##0	=B4*B5	
+C7	n	478.3281224	#,##0	=C4*C5	
+D7	s	Calculation			
+A9	s	Vaccine efficacy			
+A10	s	Vaccine efficacy for vaccine-preventable disease from meta-analyses			
+B10	n	0.7106530371	#,##0.00	='Vaccine efficacy and deaths amo'!B52	
+C10	n	0.7106530371	#,##0.00	=$B10	
+D10	s	Calculated based on weighted average of RR for each vaccine in schedule and that vaccine's contributions to all vaccine-preventable disease deaths. See "Vaccine efficacy and deaths among unvaccinated" tab for details.			
+A11	s	Adjustment for lower vaccine efficacy in Pakistan (includes "biomarkers adjustment")			
+B11	n	0.8951427519	#,##0.00	=Biomarkers!B14*0.95	
+C11	n	0.8951427519	#,##0.00	=$B$11	
+D11	s	IRD shared unpublished data it collects on cold chain functionality, indicating fridges were found not to be functional in roughly 27% of data collected. We believe cold chain to be one of the main drivers of vaccine efficacy. We judge this data to provide some evidence of cold chain malfunction in the intervention areas, and therefore apply an additional 5% downward adjustment to the 94% efficacy adjusment calculated on the Biomarkers tab.			
+A12	s	Adjustment for coverage in trials			
+B12	n	0.95	#,##0.00		
+C12	n	0.95	#,##0.00	=$B12	
+D12	s	Rough guess.			
+A13	s	Vaccine efficacy for vaccine-preventable disease from meta-analysis, adjusted			
+B13	n	0.669616753	#,##0.00	=B10*B11/B12	
+C13	n	0.669616753	#,##0.00	=C10*C11/C12	
+D13	s	Calculation			
+A15	s	Deaths from vaccine-preventable disease			
+A16	s	Unadjusted probability of death from vaccine-preventable diseases among vaccinated and unvaccinated children in Sindh			
+B16	n	0.00555292267	0.0%	='Probability of death'!H19	
+C16	n	0.00555292267	0.0%	=$B16	
+D16	s	Calculated based primarily on IHME GBD data. Takes probability of death for children under 5 from vaccine-preventable diseases, accounting for deaths before vaccination and etiological fraction of certain pathogens. We assume this value from IHME includes both vaccinated and unvaccinated children. See "Probability of death" tab for details. Assume Sindh is in line with Pakistan average.			
+A17	s	Percent vaccinated at time of IHME data in Sindh			
+B17	n	0.7672404074	0.0%	='Vaccine efficacy and deaths amo'!B53	
+C17	n	0.7672404074	0.0%	=$B17	
+D17	s	Calculated based on coverage of different vaccines (BCG, DTP1, etc.), weighted by their contribution to deaths from vaccine-preventable diseases. We use Sindh-wide estimates because the probability of death data we use are assumed to be the same as Sindh-wide average. See "Vaccine efficacy and deaths among unvaccinated" tab for details.			
+A18	s	Probability of death from vaccine-preventable diseases for unvaccinated			
+B18	n	0.0114200575	0.0%	=B16/((B17*(1-B13))+(1-B17))	
+C18	n	0.0114200575	0.0%	=C16/((C17*(1-C13))+(1-C17))	
+D18	s	Calculation (see cell note for explanation of formula)			
+A19	s	Adjustment for higher/lower child mortality in Sindh/targeted area among unvaccinated			
+B19	n	0.8166172481	#,##0.00	=(1-C19*C5)/(1-C5)	
+C19	n	1.2	#,##0.00		
+D19	s	Rough guess. We assume the child mortality rate is higher in low-coverage districts, which may have lower overall health beyond vaccine access. For low-coverage districts, we use an adjustment similar to the adjustment we used for child mortality rates in North West Nigeria in the previous version of our New Incentives CEA. These values are set so that average (weighted by population) is 1 across districts.			https://docs.google.com/spreadsheets/d/11HsJLpq0Suf3SK_PmzzWpK1tr_BTd364j0l3xVvSCQw/edit
+A20	s	Adjustment for all-cause mortality effect			
+B20	n	0.75	#,##0.00		
+C20	n	0.75	0.00	=$B$20	
+D20	s	We assume that .75 deaths from non-vaccine-preventable disease are averted for every death averted from vaccine-preventable disease. (This is similar to what we assume in our CEA for New Incentives here.) This is based on evidence that reductions in all-cause mortality from some vaccines are larger than what would be expected based on reductions in deaths due to vaccine-preventable diseases alone.			https://docs.google.com/spreadsheets/d/11WUg59i_kWye42fO45cpMmD-O0wFX_CioJl0D19Suyg/edit?gid=0
+A21	s	Adjusted probability of death from vaccine-preventable diseases for unvaccinated			
+B21	n	0.01632017787	0.0%	=B18*B19*(1+B20)	
+C21	n	0.02398212074	0.0%	=C18*C19*(1+C20)	
+D21	s	Calculation			
+A23	s	Effect of program on vaccination rates			
+A24	s	Increase in vaccination rates from ZM, excluding mCCTs (percentage points), weighted by vaccines' contributions to deaths			
+B24	n	0.03109990004	0.0%	='Effect size - ZM'!B2	
+C24	n	0.03945898105	0.0%	='Effect size - ZM'!C2	
+D24	s	Effect size based on the Chandir et al. 2022 trial. See "Effect size - ZM" tab for details.			
+A25	s	Increase in vaccination rates due to mCCTs (percentage points), weighted by vaccines' contribution to deaths			
+B25	n	0	0.0%	='Effect size - mCCTs'!B3	
+C25	n	0.09702022412	0.0%	='Effect size - mCCTs'!C3	
+D25	s	Effect size estimate comes from (1) effect size observed in Korangi trial plus some adjustments for how this would look at scale, (2) effect size we would expect based on New Incentives, and (3) preliminary results of the UChicago evaluation. We have high uncertainty about this parameter. See "Effect size - mCCTs" tab for details.			
+A26	s	Total increase in vaccination rates due to ZM and mCCTs (percentage points), weighted by vaccines' contribution to deaths			
+B26	n	0.03109990004	0.000	=B24+B25	
+C26	n	0.1364792052	0.000	=C24+C25	
+D26	s	Calculation			
+A28	s	Benefits from child deaths averted			
+A29	s	Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease			
+B29	n	1	0%		
+C29	n	1	0%	=$B29	
+D29	s	Assumption			
+A30	s	Child deaths averted in cohort			
+B30	n	0.1772995432	#,##0.00	=B7*B26*B13*B21*B29	
+C30	n	1.04834999	#,##0.00	=C7*C26*C13*C21*C29	
+D30	s	Calculation			
+A31	s	Units of value from child deaths averted in the cohort			
+B31	n	20.56674701	0.0	=B30*'Moral weights'!$B2	
+C31	n	121.6085989	0.0	=C30*'Moral weights'!$B2	
+D31	s	Calculation			
+A33	s	Additional benefits			
+A34	s	Units of value from deaths averted for individuals older than 5			
+B34	n	4.601127025	#,##0.0	='Deaths at older age groups'!B46	
+C34	n	27.20588776	#,##0.0	='Deaths at older age groups'!C46	
+D34	s	See "Deaths at older age groups" tab.			
+A35	s	Units of value from development benefits per counterfactually vaccinated infant			
+B35	n	0.3361116397	#,##0.00	='Development benefits'!B6	
+C35	n	0.4939082154	#,##0.00	='Development benefits'!C6	
+D35	s	We benchmark development benefits based on New Incentives. See "Development benefits" tab.			
+A36	s	Units of value from development benefits			
+B36	n	5.453056167	#,##0.0	=B35*B7*B26	
+C36	n	32.24323806	#,##0.0	=C35*C7*C26	
+D36	s	Calculation			
+A37	s	Units of value from consumption benefits per vaccination paid by mCCTs			
+B37	n	0	#,##0.00	='Consumption benefits'!B13	
+C37	n	0.02017998534	#,##0.00	='Consumption benefits'!C13	
+D37	s	We benchmark consumption benefits based on New Incentives. See "Consumption benefits" tab.			
+A38	s	Units of value from consumption benefits			
+B38	n	0	0.00	=B37*B7*Costs!B13	
+C38	n	5.136532416	0.00	=C37*C7*Costs!C13	
+D38	s	Calculation			
+A39	s	Units of value from additional benefits			
+B39	n	10.05418319	0.0	=B34+B36+B38	
+C39	n	64.58565823	0.0	=C34+C36+C38	
+D39	s	Calculation			
+A41	s	Benefits from inclusion/exclusion and downside adjustments			
+A42	s	Total adjustment for additional benefits and negative or offsetting impacts			
+B42	n	0.223	0%	=InclusionExclusion!$M39-1	
+C42	n	0.223	0%	=InclusionExclusion!$M39-1	
+D42	s	This captures additional benefits and negative or offsetting impacts we haven't included in the model elsewhere. We assume similar values as we do for New Incentives. We may revise these with further work. See "Inclusion/exclusion" tab for details.			
+A43	s	Downside adjustments for organizational quality, risk of wastage, quality of monitoring and evaluation, confidence in funds being used for intended purpose			
+B43	n	-0.07	0%		
+C43	n	-0.07	0%	=$B43	
+D43	s	We assume similar values as we do for New Incentives. We may revise these with further work.			
+A45	s	Total units of value			
+B45	n	34.82793981	#,##0	=(B31+B39)*(1+B42)*(1+B43)	
+C45	n	211.7754861	#,##0	=(C31+C39)*(1+C42)*(1+C43)	
+D45	s	Calculation			
+A47	s	Costs			
+A48	s	Unweighted increase in vaccination rate from ZM and mCCTs			
+B48	n	0.04260350952	#,##0.00	=average('Effect size - mCCTs'!B58:B63)+average('Effect size - ZM'!B20:B25)	
+C48	n	0.1313192323	#,##0.00	=average('Effect size - mCCTs'!C58:C63)+average('Effect size - ZM'!C20:C25)	
+D48	s	Calculation. We use unweighted for costs, since the cost is the same for each vaccine in the sequence.			
+A49	s	Number of infants counterfactually vaccinated			
+B49	n	22.2250528	#,##0	=B7*B48	
+C49	n	62.81368183	#,##0	=C7*C48	
+D49	s	Calculation			
+A50	s	Cost of the program per eligible infant (current USD), mCCTs			
+B50	n	2.824339887	"$"#,##0.00	=Costs!B31	
+C50	n	11.16482418	"$"#,##0.00	=Costs!C31	
+D50	s	We include incentive costs plus other costs to add mCCTs on top of ZM platform and cost of ZM platform itself, based on conversation with IRD. See "Costs" tab.			
+A51	s	Government cost for additional full immunization			
+B51	n	16.28676148	"$"#,##0.00	=Costs!B53	
+C51	n	16.28676148	"$"#,##0.00	=$B51	
+D51	s	See "Costs" tab.			
+A52	s	Gavi cost per additional full immunization			
+B52	n	19.90604181	"$"#,##0.00	=Costs!B54	
+C52	n	19.90604181	"$"#,##0.00	=$B52	
+D52	s	See "Costs" tab.			
+A53	s	Total costs to IRD per cohort			
+B53	n	1473.378692	"$"#,##0	=B50*B7	
+C53	n	5340.449389	"$"#,##0	=C50*C7	
+D53	s	Calculation			
+A54	s	Total marginal costs to government per cohort (i.e., from additional infants induced to vaccinate)			
+B54	n	361.9741338	"$"#,##0	=B51*B49	
+C54	n	1023.031453	"$"#,##0	=C51*C49	
+D54	s	Calculation			
+A55	s	Total marginal costs to Gavi per cohort (i.e., from additional infants induced to vaccinate)			
+B55	n	442.4128302	"$"#,##0	=B52*B49	
+C55	n	1250.371776	"$"#,##0	=C52*C49	
+D55	s	Calculation			
+A56	s	Total costs per cohort			
+B56	n	2277.765656	"$"#,##0	=B53+B54+B55	
+C56	n	7613.852619	"$"#,##0	=C53+C54+C55	
+D56	s	Calculation			
+A58	s	Costs to IRD of SMS program			
+B58	n	16.34242563	"$"#,##0.00	=IFERROR(__xludf.DUMMYFUNCTION("IMPORTRANGE(""https://docs.google.com/spreadsheets/d/1BifLaK0cHs-ku-85By14thRnaeBWZyLMxC_pzdhY1kA/edit#gid=125846822"",""BOTEC!C52"")"),16.342425632821)	
+C58	n	7.804738896	"$"#,##0.00	=IFERROR(__xludf.DUMMYFUNCTION("IMPORTRANGE(""https://docs.google.com/spreadsheets/d/1BifLaK0cHs-ku-85By14thRnaeBWZyLMxC_pzdhY1kA/edit#gid=125846822"",""BOTEC!d52"")"),7.804738895530911)	
+D58	s	These are rough, internal calculations that have not yet been vetted. They are based on our estimations of the effects of SMS reminders for perinatal health, which are still a work in progress.  			
+A59	s	Total costs to IRD per cohort, with SMS			
+B59	n	1489.721118	"$"#,##0	=B58+B53	
+C59	n	5348.254128	"$"#,##0	=C58+C53	
+D59	s	Calculation			
+A61	s	Cost effectiveness			
+A62	s	Units of value generated per dollar spent, before accounting for leverage/funging			
+B62	n	0.02363814544	#,##0.0000	=B45/B53	
+C62	n	0.03965499355	#,##0.0000	=C45/C53	
+D62	s	Calculation			
+A63	s	Units of value generated per dollar spent on GiveDirectly's cash transfer program			
+B63	n	0.00335	#,##0.00000		
+C63	n	0.00335	#,##0.00000		
+D63	s	From our 2023 cost-effectiveness analysis			https://docs.google.com/spreadsheets/d/1OnKTKE8x2KgJJqJBrZdTVBnX8kkobhR8FCw6RlBN_xM/edit
+A64	s	Cost effectiveness (in multiples of cash transfers), before leverage/funging, by group 			
+B64	n	7.056162817	#,##0.0	=B62/B63	
+C64	n	11.83731151	#,##0.0	=C62/C63	
+D64	s	Calculation			
+A65	s	Cost effectiveness (in multiples of cash transfers), before leverage/funging - overall			
+C65	n	10.80346643	#,##0.0	=sum(B45:C45)/sum(B53:C53)/C63	
+D65	s	Calculation			
+A66	s	Total units of value generated, after accounting for leverage/funging			
+B66	n	26.53196946	#,##0.0	=LeverageFunging!B118	
+C66	n	184.9492121	#,##0.0	=LeverageFunging!C118	
+D66	s	Calculation			
+A67	s	Cost effectiveness (in multiples of cash transfers), after accounting for leverage/funging, by group			
+B67	n	5.375393934	#,##0.0	=LeverageFunging!B121	
+C67	n	10.33784163	#,##0.0	=LeverageFunging!C121	
+D67	s	Calculation			
+A68	s	Cost effectiveness (in multiples of cash transfers), after leverage/funging - overall			
+C68	n	9.264793619	#,##0.0	=LeverageFunging!B123	
+D68	s	Calculation			
+A69	s	% change in cost-effectiveness due to leverage/funging			
+C69	n	-0.1424239918	0%	=(C68-C65)/C65	
+D69	s	Calculation			
+A71	s	Total units of value generated by SMS program, after leverage/funging			
+B71	n	11.70854658	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("IMPORTRANGE(""https://docs.google.com/spreadsheets/d/1BifLaK0cHs-ku-85By14thRnaeBWZyLMxC_pzdhY1kA/edit#gid=125846822"",""BOTEC!C283"")"),11.708546582607719)	
+C71	n	5.591712698	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("IMPORTRANGE(""https://docs.google.com/spreadsheets/d/1BifLaK0cHs-ku-85By14thRnaeBWZyLMxC_pzdhY1kA/edit#gid=125846822"",""BOTEC!d283"")"),5.591712697770422)	
+D71	s	These are rough, internal calculations that have not yet been vetted. They are based on our estimations of the effects of SMS reminders for perinatal health, which are still a work in progress.  			
+A72	s	Total units of value generated after leverage/funging, IRD program with SMS			
+B72	n	38.24051604	#,##0	=sum(B66,B71)	
+C72	n	190.5409248	#,##0	=sum(C66,C71)	
+D72	s	Calculation	0.00%		
+A73	s	Adjustment for benefits from additional programs layered onto ZM platform			
+B73	n	1.2	0%		
+C73	n	1.2	0%		
+D73	s	Subjective guess			
+A74	s	Total units of value generated after leverage/funging, IRD program with full components			
+B74	n	45.88861925	#,##0	=B72*B73	
+C74	n	228.6491098	#,##0	=C72*C73	
+D74	s	Calculation	0.00%		
+A75	s	Cost effectiveness (in multiples of cash transfers) of IRD program with full components, by group			
+B75	n	9.195073586	#,##0.0	=B74/B59/B63	
+C75	n	12.7618217	#,##0.0	=C74/C59/C63	
+D75	s	Calculation	0%		
+A77	s	Cost effectiveness (in multiples of cash transfers) of IRD program with full components			
+C77	n	11.98477005	#,##0.0	=sum(B74:C74)/sum(B59:C59)/C63	
+D77	s	Calculation			
+A79	s	Additional Calculations			
+A80	s	Breakdown of benefits by program component			
+A81	s	Value from mCCTs + ZM immunization reminders			
+B81	n	0.7703173707	0%	=(B66+C66)/(B72+C72)/B73	
+A82	s	Value from SMS reminders for antenatal cara (ANC), postnatal care (PNC) and breastfeeding			
+B82	n	0.06301596265	0%	=(B71+C71)/(B72+C72)/B73	
+A83	s	Value from additional programs to be layered onto ZM platform			
+B83	n	0.1666666667	0%	=sum(B81:B82)*0.2	
+B84	n	1	0.0%	=sum(B81:B83)	
+A85	s	For reference only - vaccinations can be effective at preventing child deaths in Sindh			
+B85	n	0.01092826451	0.00%	=(B13*B21)	
+C85	n	0.01605882982	0.00%	=(C13*C21)	
+A86	s	For reference only - organization cost per additional child vaccinated			
+B86	n	66.29359692	"$"#,##0	=B53/B49	
+C86	n	85.02048015	"$"#,##0	=C53/C49	
+A87	s	For reference only - cost per under 5 life saved mCCTs + ZM immunization reminders			
+C87	n	5699.579809	"$"#,##0	=SUM(B53:C53)/(SUM(B30:C30)*(1+C42)*(1+C43)*(1+C69))	
+A88	s	For reference only - cost per life saved mCCTs + ZM immunization reminders			
+C88	n	4461.8954	"$"#,##0	=SUM(B53:C53)/( SUM(B30:C30,'Deaths at older age groups'!B48:C48)*(1+C42)*(1+C43)*(1+C69))	

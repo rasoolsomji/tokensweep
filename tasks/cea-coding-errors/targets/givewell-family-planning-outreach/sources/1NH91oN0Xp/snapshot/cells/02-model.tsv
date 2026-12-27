@@ -1,0 +1,372 @@
+cell	type	value	format	formula	link
+B1	s	Best guess			
+C1	s	Notes			
+A3	s	Unintended pregnancies averted			
+A4	s	Unintended pregnancies averted per year of modern contraception			
+B4	n	0.3008880645	0.00	='Pregnancies averted'!B5	
+C4	s	See "Pregnancies averted" tab			
+A5	s	Breakdown of unintended pregnancies:			
+C5	s	Source: Sedgh, Singh, and Hussain 2014, Pg 310, Table 4. Unintended pregnancies lead to the following outcomes in Africa: about 33% abortions, about 14% miscarriages, about 53% unplanned births (of which roughly 2/3rds are "mistimed" births and 1/3rd is an "unwanted" birth). We have not vetted the estimates of Sedgh, Singh, and Hussain 2014.			https://doi.org/10.1111/j.1728-4465.2014.00393.x
+A6	s	   % of unintended pregnancies that result in abortion			
+B6	n	0.37	0%		
+C6	s	Source: Bearak et al, 2020 estimates that 37% of unintended pregnancies in sub-Saharan Africa end in abortion			https://doi.org/10.1016/S2214-109X(20)30315-6
+A7	s	   % of unintended pregnancies that result in miscarriage			
+B7	n	0.14	0%		
+C7	s	Source: Sedgh, Singh, and Hussain, 2014, “Miscarriages are estimated to equal approximately the sum of 20 percent of live births and 10 percent of induced abortions. The miscarriages that represent 10 percent of all abortions and 20 percent of unplanned births are classified as unintended pregnancies.”			https://doi.org/10.1111/j.1728-4465.2014.00393.x
+A8	s	   % of unintended pregnancies that result in unwanted or mistimed birth			
+B8	n	0.49	0%	=1-B6-B7	
+C8	s	Source: Sedgh, Singh, and Hussain, 2014. These rates of unintended pregnancies are based on “nationally representative Demographic and Health Surveys conducted among women in 64 countries by Macro International, Reproductive Health Surveys conducted in six countries by the Centers for Disease Control, and similar surveys conducted in Brazil and Mexico. Most of these surveys asked women about the intention status of current pregnancies and recent births at the time of conception. For the majority of countries, we calculate the proportion of births that were unplanned among all births in the three years prior to the survey.” 			https://doi.org/10.1111/j.1728-4465.2014.00393.x
+A9	s	      of those, % that are unwanted			
+B9	n	0.3333333333	0%	=1/3	
+C9	s	Source: Sedgh, Singh, and Hussain 2014, Pg 310, Table 4. Unintended pregnancies lead to the following outcomes in Africa: about 33% abortions, about 14% miscarriages, about 53% unplanned births (of which roughly 2/3rds are "mistimed" births and 1/3rd is an "unwanted" birth). We have not vetted the estimates of Sedgh, Singh, and Hussain 2014.			https://doi.org/10.1111/j.1728-4465.2014.00393.x
+A10	s	Number of abortions averted per year of modern contraception			
+B10	n	0.1113285839	#,##0.000	=B6*B4	
+C10	s	Calculation			
+A11	s	Number of miscarriages averted per year of modern contraception			
+B11	n	0.04212432903	#,##0.000	=B7*B4	
+C11	s	Calculation			
+A12	s	Number of mistimed births averted per year of modern contraception			
+B12	n	0.09829010107	0.000	=B4*B8*(1-B9)	
+C12	s	Calculation			
+A13	s	Number of unwanted births averted per year of modern contraception			
+B13	n	0.04914505053	0.000	=B4*B8*B9	
+C13	s	Calculation			
+A15	s	More resources for existing children due to fewer unwanted births			
+A16	s	Number of unwanted births averted per year of modern contraception			
+B16	n	0.04914505053	0.000	=B13	
+C16	s	Calculation. See above			
+A17	s	Effect of averting an unwanted birth on years of schooling for existing children			
+B17	n	0.534	0.00	='Benefits for existing childrenf'!B7	
+C17	s	See 'Benefits for existing children' sheet for the derivation of this figure			
+A18	s	Effect of years of schooling on income 			
+B18	n	0.04824031141	0.0%	=GEOMEAN('Income effects'!B29,'Income effects'!B30)	
+C18	s	See "Income effects" sheet. We take a geometric mean of the estimate of returns to education for women and men.			
+A19	s	Effect of averting an unwanted birth on income for existing children			
+B19	n	0.02576032629	0.0%	=B17*B18	
+C19	s	Calculation			
+A20	s	Duration of benefit			
+B20	n	40	#,##0.00	=40	
+C20	s	GiveWell guesstimate. Our best guess is that individuals work for ~40 years			
+A21	s	Average number of years between intervention and the beginning of long-term benefits			
+B21	n	13	#,##0.00		
+C21	s	GiveWell guesstimate. Our best guess is that child begins working full-time around 13 years after averted birth on average. This is based on adding 5 to the 8 years estimate from the deworming CEA since children could be under 5 in this setting.			https://docs.google.com/document/d/1NxN6SO8GNv1AhpHMy1-IGu-tStT7py29W8AFU0u_bLw/edit?tab=t.0
+A22	s	Discount rate			
+B22	n	0.04	#,##0.00		
+C22	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A23	s	Benefit on one year's income (discounted back because of delay between intervention and working for income)			
+B23	n	0.01547098442	#,##0.00	=(B18*B17)/(1+B22)^B21	
+C23	s	Calculation			
+A24	s	Present value of income per affected child in terms of ln(consumption) 			
+B24	n	0.3184622443	#,##0.00	=pv(B22,B20,-B23,,1)	
+C24	s	Calculation			
+A25	s	Multiplier for resource sharing within households			
+B25	n	2	#,##0.00		
+C25	s	Source: Based on our Deworming CEA			https://docs.google.com/spreadsheets/d/1atCGTSCiXKppDipfviWTLvQmISFzcrMUpYc4EjvFIkI/edit?gid=472531943
+A26	s	Value assigned to increasing ln(consumption) by one unit for one person for one year			
+B26	n	1.442695041	#,##0.00	=1/ln(2)	
+C26	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A27	s	Total fertility rate in low-income countries			
+B27	n	4.5506313036392	#,##0.00		
+C27	s	Source: World Bank. ( 1 ) United Nations Population Division. World Population Prospects: 2022 Revision; ( 2 ) Statistical databases and publications from national statistical offices; ( 3 ) Eurostat: Demographic Statistics.			https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=XM
+A28	s	Annual under-20 mortality rate in low-income countries			
+B28	n	0.9002	#,##0.00	=(1-(20*(499/100000)))	
+C28	s	Source: IHME GBD 2021			https://ghdx.healthdata.org/
+A29	s	Averted unwanted birth (lifetime)			
+B29	n	0.7948483431	#,##0.00	='Pregnancies averted'!C24	
+C29	s	See "Pregnancies averted" sheet			
+A30	s	Number of children surviving to adulthood (with contraception)			
+B30	n	3.380955821	#,##0.00	=(B27-'Pregnancies averted'!C24)*B28	
+C30	s	Calculation. Estimate based on total fertility rate in low-income countries, subtracting averted unwanted births, and children who pass away before the age of 20 (using estimate of annual mortality rate under 20 in low SDI from IHME)			
+A31	s	Additional benefits for existing children			
+B31	n	0.25	0%		
+C31	s	GiveWell guesstimate. Intended to capture children having greater consumption due to more resources and the limited evidence of contraception resulting in better physical/cognitive development for children (Maggio, Karra, and Canning, 2023)			https://read.dukeupress.edu/demography/article/61/5/1667/391171/Family-Planning-and-Children-s-Human-Capital
+A32	s	Units of value from more resources for existing children due to fewer unwanted births			
+B32	n	0.1908498315	0.00	=B16*B30*B24*B25*B26*(1+B31)	
+C32	s	Calculation			
+A34	s	Increases in household income through increased economic activity for women			
+A35	s	Percentage annual increase in income per year of modern contraception			
+B35	n	0.001677507064	0.00%	='Income effects'!B6	
+C35	s	See "Income effects" tab			
+A36	s	Share of household income from user of contraception			
+B36	n	0.5	0%		
+C36	s	GiveWell guesstimate. We assume there are two main income-earners per household and each account for roughly half of household income. 			
+A37	s	Household size with contraception			
+B37	n	3.855151657	0.0	='Household size'!B20-'Pregnancies averted'!C24	
+C37	s	Calculation. Subtracting projected lifetime unintended pregnancies averted from counterfactual household size.			
+A38	s	Duration of benefits			
+B38	n	15			
+C38	s	GiveWell guesstimate. We guess that the duration of benefits lasts 15 years. This estimate likely depends on the age profile of workers. Younger users who receive more education due to modern contraception might receive lifelong economic benefits. In contrast, older users may only receive temporary benefits because they have fewer years left in their career and are less likely to be making long-term investments in their human capital.			
+A39	s	Units of value per increase in ln(consumption)			
+B39	n	1.44			
+C39	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A40	s	Discount rate			
+B40	n	0.04	0%		
+C40	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A41	s	Units of value from increases in income per year of modern contraception			
+B41	n	0.05172685967	0.00	=pv(B40,B38,-ln(1+B35)*B36*B37*B39)	
+C41	s	Calculation			
+A43	s	Reduction in maternal mortality due to fewer unwanted births, miscarriages, and abortions			
+A44	s	Number of unwanted births averted per year of modern contraception			
+B44	n	0.04914505053	0.000	=B13	
+C44	s	Calculation. See above			
+A45	s	Number of abortions averted per year of modern contraception			
+B45	n	0.1113285839	#,##0.00	=B10	
+C45	s	Calculation. See above			
+A46	s	Number of miscarriages averted per year of modern contraception			
+B46	n	0.04212432903	#,##0.000	=B11	
+C46	s	Calculation. See above			
+A47	s	Maternal mortality ratio (Ratio of maternal deaths to live births)			
+B47	n	0.00347745	#,##0.0000	='Heterogeneity across locations'!B5	
+C47	s	See  'Heterogeneity across locations' sheet. Source: IHME GBD 2021 and UN IGME 2022. Note that this is maternal deaths from "any cause related to or aggravated by pregnancy or its management (excluding accidental or incidental causes) during pregnancy and childbirth or within 42 days of termination of pregnancy". We cannot apply this directly to the number of live births averted because this ratio applies to all pregnancies. We must recalculate it for unintended pregnancies which  is likely to have a different rate of live births, abortions, etc. per pregnancy.			
+A48	s	Maternal deaths per birth			
+B48	n	0.0030949305	#,##0.0000	='Maternal mortality calculations'!B38	
+C48	s	See "Maternal mortality calculations" sheet			
+A49	s	Maternal deaths per abortion			
+B49	n	0.001139507676	#,##0.0000	='Maternal mortality calculations'!B28	
+C49	s	See "Maternal mortality calculations" sheet			
+A50	s	Maternal deaths per miscarriage			
+B50	n	0.000704058291	0.0000	='Maternal mortality calculations'!B33	
+C50	s	See "Maternal mortality calculations" sheet			
+A51	s	Maternal deaths averted per year of modern contraception			
+B51	n	0.0003086182748	0.0000	=B13*B48+B49*B10+B50*B11	
+C51	s	Calculation			
+A52	s	Units of value per maternal death averted			
+B52	n	125			
+C52	s	Source: GiveWell's Facility-based MNH BOTEC			https://docs.google.com/spreadsheets/d/1uUsn9jXnrq2XP0u40mIHo41KCtlo06uo49_apW4L14k/edit?gid=471914976
+A53	s	Units of value from less maternal mortality due to fewer unwanted births and abortions per year of modern contraception	0.00		
+B53	n	0.03857728435	0.00	=B52*B51	
+C53	s	Calculation	0.00		
+A55	s	Reduction in maternal mortality due to fewer mistimed births			
+A56	s	Number of mistimed births averted per year of modern contraception			
+B56	n	0.09829010107	#,##0.000	=B12	
+C56	s	Calculation. See above			
+A57	s	Maternal deaths per birth			
+B57	n	0.0030949305	#,##0.0000	=B48	
+C57	s	See "Maternal mortality calculations" sheet			
+A58	s	Reduction in maternal mortality due to improved birth timing			
+B58	n	0.2699351842	0%	='Mortality benefits due to impro'!B43	
+C58	s	See "Mortality benefits from improved spacing"			
+A59	s	Maternal deaths averted per year of modern contraception			
+B59	n	8.21145615e-05	0.00000	=B58*B12*B57	
+C59	s	Calculation			
+A60	s	Units of value per maternal death averted			
+B60	n	125			
+C60	s	Source: GiveWell's Facility-based MNH BOTEC			https://docs.google.com/spreadsheets/d/1uUsn9jXnrq2XP0u40mIHo41KCtlo06uo49_apW4L14k/edit?gid=471914976
+A61	s	Units of value from less maternal mortality due to fewer mistimed births per year of modern contraception			
+B61	n	0.01026432019	0.00	=B60*B59	
+C61	s	Calculation. Note: in general, we are not discounting for the time between a potential mistimed birth and the later intended birth. That's because we do not think it would make a large difference. We would only be discounting for temporal uncertainty (1.4% discount rate) and the gap between these potential births is likely <10 years.			
+A63	s	Reduction in maternal morbidity due to fewer unintended pregnancies			
+A64	s	Units of value per DALY			
+B64	n	2.3			
+C64	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A65	s	Number of unwanted births averted per year of modern contraception			
+B65	n	0.04914505053	0.000	=B13	
+C65	s	Calculation. See above.			
+A66	s	DALY loss from unwanted births			
+B66	n	0.1055095911	0.00	='Maternal morbidity'!B10	
+C66	s	GiveWell guesstimate. We based this on our Maternal Health Initiatives CEA which estimated the DALYs lost based on the prevalence and duration of common health conditions brought about by pregnancy. Also evidence that maternal morbidity being associated with high fertility rates - bone density loss, tooth loss, etc. See Conde-Agudelo et al. 2006 and Conde-Agudelo et al. 2012.			https://docs.google.com/spreadsheets/d/189oyl7aOwNvRs_3r6JwEiZxqROtDt984ffY2sKQfAi4/edit?gid=979139552
+A67	s	Units of value from lower maternal morbidity due to fewer unwanted pregnancies			
+B67	n	0.01192613062	#,##0.00	=B66*B13*B64	
+C67	s	Calculation			
+A68	s	Number of mistimed births averted per year of modern contraception			
+B68	n	0.09829010107	#,##0.000	=B12	
+C68	s	Calculation. See above.			
+A69	s	DALY loss from mistimed births			
+B69	n	0.01899172639	#,##0.00	=B66*(0.3*0.6)	
+C69	s	GiveWell guesstimate. We use short-spaced pregnacies as a proxy for benefits of better-timed births. Bauserman et al (2020) Table 4 shows that short-spaced pregnancies are associated with ~30% higher rates of adverse delivery outcomes. We adjust this estimate downward by 40% to account for confounding factors since Bauserman et al (2020) is observational and that not all mistimed pregnancies are short-spaced. We also subjectively consider additional evidence on maternal morbidity being associated with short interpregnancy intervals - anemia, bone density loss, tooth loss, etc. See also Conde-Agudelo et al. 2006 and Conde-Agudelo et al. 2012.			https://doi.org/10.1016/j.ajog.2006.05.055
+A70	s	Units of value from lower maternal morbidity due to fewer mistimed pregnancies			
+B70	n	0.004293407025	0.000	=B12*B69*B64	
+C70	s	Calculation			
+A71	s	Number of abortions averted per year of modern contraception			
+B71	n	0.1113285839	#,##0.00	=B10	
+C71	s	Calculation. See above.			
+A72	s	DALY loss per abortion			
+B72	n	0.05445	#,##0.00	=0.121*0.45	
+C72	s	Source: We adjust the value of .121 DALYs lost per abortion from Higashi et al. (2014) Table 1 downwards by 55% to avoid double-counting DALYs from maternal deaths based on the deaths and DALYs burdens reported in Table 2. In Table 2, they estimate 34 deaths due to abortion in LMICs and 2128 DALYs lost. Assuming each maternal death loses 35 DALYs, this implies that 45% of the burden of abortion is attributable to morbidity rather than mortality. 			https://doi.org/10.1111/1471-0528.13198
+A73	s	Units of value from lower maternal morbidity due to fewer abortions			
+B73	n	0.0139422352	0.00	=B10*B72*B64	
+C73	s	Calculation			
+A74	s	Number of miscarriages averted per year of modern contraception			
+B74	n	0.04212432903	#,##0.000	=B11	
+C74	s	Calculation. See above.			
+A75	s	DALY loss per miscarriage			
+B75	n	0.0363	#,##0.00	=B72*2/3	
+C75	s	GiveWell guesstimate. We assume the burden of miscarriage (also known as ‘spontaneous abortion’) is low. For instance, a WHO paper reports that “Spontaneous abortions seldom have severe complications and are rarely fatal. No attempt has been made to quantify the burden of disability and deaths due to spontaneous abortion for the GBD 2000" (source). Any increase in risk of maternal mortality from miscarriages are already incorporated into the maternal mortality estimates. We assume it has disability weight ~2/3 of disability from abortion, which includes unsafe abortions.			https://www.who.int/healthinfo/statistics/bod_abortions.pdf
+A76	s	Units of value from lower maternal morbidity due to fewer miscarriages			
+B76	n	0.003516960231	0.000	=B11*B75*B64	
+C76	s	Calculation			
+A77	s	Additional morbidity benefits			
+B77	n	0.3	0%		
+C77	s	GiveWell guesstimate. Includes severe maternal "near miss" mortalities and disability associated with being pregnant.			
+A78	s	Units of value from lower morbidity due to fewer unintended pregnancies per year of modern contraception			
+B78	n	0.043782353	0.00	=(B73+B76+B70+B67)*(1+B77)	
+C78	s	Calculation			
+A80	s	Reduction in child mortality due to fewer mistimed births			
+A81	s	Number of mistimed births averted per year of modern contraception			
+B81	n	0.09829010107	0.000	=B12	
+C81	s	Calculation. See above.			
+A82	s	Infant mortality rate			
+B82	n	0.04714965242	0.0%	='Heterogeneity across locations'!B8	
+C82	s	See "Heterogeneity across locations" sheet. Source: IHME GBD 2021 and UN IGME 2022			
+A83	s	Reduction in infant mortality due to improved birth timing			
+B83	n	0.1138664309	0%	='Mortality benefits due to impro'!B14	
+C83	s	See "Mortality benefits from improved birth timing" sheet			
+A84	s	Infant deaths averted due to fewer mistimed births			
+B84	n	0.0005276962226	#,##0.00000	=B82*B83*B81	
+C84	s	Calculation			
+A85	s	Units of value per infant death 			
+B85	n	84	0		
+C85	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A86	s	Under-5 mortality rate			
+B86	n	0.06930822761	0.0%	='Heterogeneity across locations'!B11	
+C86	s	See "Heterogeneity across locations" sheet. Source: IHME GBD 2021 and UN IGME 2022			
+A87	s	Reduction in under-5 mortality due to improved birth timing			
+B87	n	0.1128099174	0%	='Mortality benefits due to impro'!B15	
+C87	s	See "Mortality benefits from improved spacing" sheet			
+A88	s	Under-5 deaths averted due to fewer mistimed births (excluding infant deaths)			
+B88	n	0.0002408002097	#,##0.00000	=B87*B86*B81-B84	
+C88	s	Calculation. Note that we subtract out the neonatal deaths from the under-5 deaths averted to avoid double-counting. 			
+A89	s	Units of value per under-5 death			
+B89	n	116	#,##0		
+C89	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A90	s	Additional benefits from long-term income increases ("development effects")			
+B90	n	0.25	0%		
+C90	s	GiveWell guesstimate. We intended this to be consistent with long-term income increase benefits from our top charities.  This is based on the .25 ratio of value from projected income effects to value of lives averted used in the vitamin A supplementation CEA.			https://docs.google.com/spreadsheets/d/1NcR1RR3WyCqSjbqgPHuafNXtm4hSeIz66eZlX69k_80/edit?gid=1266854728
+A91	s	Units of value from fewer child deaths due to improved timing per year of modern contraception			
+B91	n	0.09032413378	0.00	=(1+B90)*(B84*B85+B88*B89)	
+C91	s	Calculation.			
+A93	s	Reduction in child morbidity due to fewer mistimed births			
+A94	s	Additional benefit from reduced child morbidity (as % of mortality effects)			
+B94	n	0.07	0%		
+C94	s	GiveWell guesstimate. We intended this to be consistent with development benefits from our top charities. Seasonal malaria chemoprevention applies a 9% adjustment for child morbidity, New Incentives applies a 6% adjustment, and Vitamin A supplementation applies a 6% adjustment for morbidity. 			https://www.givewell.org/international/technical/programs/seasonal-malaria-chemoprevention
+A95	s	Units of value from lower child morbidity due to fewer mistimed births per year of modern contraception			
+B95	n	0.006322689365	0.000	=B91*(B94)	
+C95	s	Calculation			
+A97	s	Reduction in healthcare spending due to improved woman and child health			
+A98	s	Units of value from improved woman and child health			
+B98	n	0.1892707807	#,##0.00	=sum(B53,B61,B78,B91,B95)	
+C98	s	Calculation			
+A99	s	Additional benefit from medical costs averted (as % of health effects)			
+B99	n	0.2	0%		
+C99	s	GiveWell guesstimate. We're setting this to be consistent with medical costs averted from our top charities (see our figure for seasonal malaria chemoprevention).			https://docs.google.com/spreadsheets/d/1fUZFe-pDvRqXdZVnyvCUdKYs7BgX9S7a5qBEVwwqrzQ/edit?gid=1266854728
+A100	s	Units of value from medical costs averted per year of modern contraception			
+B100	n	0.03785415614	0.00	=B98*B99	
+C100	s	Calculation			
+A102	s	Improvements in subjective well-being not captured by improvements in health or economic outcomes			
+A103	s	DALY improvement per year of modern contraception			
+B103	n	0.1	0.00	=AVERAGE(0.05,0.15)	
+C103	s	GiveWell guesstimate. This is a rough subjective guess. It is slighly higher than the average of the disability weights for moderate and mild anxiety from GBD 2021and equal to the average of the disability weights for moderate and mild anxiety from GBD 2019.			
+A104	s	Units of value per DALY			
+B104	n	2.3			
+C104	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A105	s	Units of value from improvements in subjective well-being not captured by improvements in health or economic outcomes per year of modern contraception			
+B105	n	0.23	0.00	=B103*B104	
+C105	s	Calculation			
+A106	s	Units of value per year of modern contraception			
+B106	n	0.699701628	0.00	=sum(B32,B41,B53,B61, B78,B91,B95,B100, B105)	
+C106	s	Calculation			
+A107	s	Units of value per unintended pregnancy averted			
+B107	n	2.325454913	0.0	=B106/B4	
+C107	s	Calculation			
+A110	s	Breakdown of units of value per benefit:			
+B110	s	Units of value			
+C110	s	%			
+A111	s	  Improved health for women and children			
+B111	n	0.2271249368	0.00	=sum(B53,B61,B78,B91,B95,B100)	
+C111	n	0.3246025559	0%	=B111/$B$106	
+A112	s	  Increased earnings for women			
+B112	n	0.05172685967	0.00	=B41	
+C112	n	0.0739270249	0%	=B112/$B$106	
+A113	s	  Increased resources for existing children			
+B113	n	0.1908498315	0.00	=B32	
+C113	n	0.2727588787	0%	=B113/$B$106	
+A114	s	  Improved subjective well-being benefits for women			
+B114	n	0.23	0.00	=B105	
+C114	n	0.3287115405	0%	=B114/$B$106	
+A115	s	Units of value per year of modern contraception			
+B115	n	0.699701628	0.00	=SUM(B111:B114)	
+C115	n	1	0%	=SUM(C111:C114)	
+A117	s	Cost-effectiveness of modern contraception (in terms of our benchmark)			
+B117	s	Units of value	0.0		
+C117	s	Source			
+A118	s	Value generated per dollar donated, our benchmark			
+B118	n	0.00333	0.00000		
+C118	s	GiveWell, Cost-effectiveness benchmark			https://docs.google.com/spreadsheets/d/1o0l0xucYBa8rjVKwDHh_K5PZTN6GeoenaKz77bTMXa4/edit?gid=1110574950
+B119	s	x benchmark			
+A120	s	If 1 year of modern contraception costs $30			
+B120	n	7.0040203	0.0	=B106/30/B118	
+C120	s	Calculation			
+A121	s	If 1 year of modern contraception costs $60			
+B121	n	3.50201015	0.0	=B106/60/B118	
+C121	s	Calculation			
+B122	s	cost per year of modern contraception			
+C122	s	25th percentile			
+D122	s	75th percentile			
+A123	s	If 10x our benchmark			
+B123	n	21.0120609	"$"#,##0.00	=B106/(10*B118)	
+C123	n	9.009009009	"$"#,##0.00	=C137/(10*B118)	
+D123	n	60.06006006	"$"#,##0.00	=2/(10*B118)	
+A125	s	Uncertainty analysis			
+B125	s	Best guess			
+C125	s	25th percentile			
+D125	s	75th percentile			
+E125	s	Notes			
+A126	s	Unintended pregnancies averted per year of modern contraception		=A4	
+B126	n	0.3008880645	0.00	=B4	
+C126	n	0.2			
+D126	n	0.4			
+E126	s	GiveWell guesstimate. The 25th percentile estimate is based on a scenario where many of the "adopters" of modern contraception were already using traditional methods/did not need modern contraception to avoid pregnancy. The 75th percentile estimate is based on a scenario where most of the women who adopt were previously sexually active and not using any method.			
+A127	s	Effect of averting an unwanted birth on income for existing children		=A19	
+B127	n	0.02576032629	0.0%	=B19	
+C127	n	0.009760326292	0%	=B127-1.6%	
+D127	n	0.04176032629	0.0%	=B127+1.6%	
+E127	s	GiveWell guesstimate. Relatively wide confidence interval reflects that the evidence here is fairly weak (natural experiments of the effect of additional children in one's family on educational attainment).			
+A128	s	Percentage annual increase in income per year of modern contraception		=A35	
+B128	n	0.001677507064	0.00%	=B35	
+C128	n	0.0001	0.00%		
+D128	n	0.007	0.0%		
+E128	s	GiveWell guesstimate. Relatively wide confidence interval reflects that the evidence here is fairly weak (Mostly natural experiments of the effect of family planning programs on educational attainment).			
+A129	s	Duration of benefits		=A38	
+B129	n	15		=B38	
+C129	n	10			
+D129	n	20			
+E129	s	GiveWell guesstimate. We did not identify strong empirical evidence on this parameter so have a relatively wide confidence interval here.			
+A130	s	Reduction in under-5 mortality due to improved birth timing		=A87	
+B130	n	0.1128099174	0%	=B87	
+C130	n	0.01280991736	0%	=B130-10%	
+D130	n	0.2128099174	0%	=B130+10%	
+E130	s	GiveWell guesstimate. Relatively wide confidence interval reflects that the evidence here is fairly weak. We rely on observational estimates of the improvements in under-5 mortality due to improved birth spacing as a proxy for the child health benefits of having a well-timed vs. a mistimed birth.			
+A131	s	DALY improvement per year of modern contraception		=A103	
+B131	n	0.1	0.00	=B103	
+C131	n	0.05			
+D131	n	0.15			
+E131	s	GiveWell guesstimate. Relatively wide confidence interval reflects that we do not have reliable empirical evidence on the effects on well-being independent of the health and economic benefits. 25th percentile represents mild anxiety and 75th percentile represents moderate anxiety.			
+A132	s	Breakdown of units of value per benefit:			
+B132	s	Units of value			
+C132	s	25th percentile			
+D132	s	75th percentile			
+A133	s	  Improved health for women and children			
+B133	n	0.2271249368	0.0	=B111	
+C133	n	0.058274725	0.00	='Uncertainty analysis'!J109-0.04	
+D133	n	0.3817914696	0.0	='Uncertainty analysis'!K109+0.04	
+E133	s	GiveWell guesstimate			
+A134	s	  Increased earnings for women			
+B134	n	0.05172685967	0.0	=B112	
+C134	n	0.003085986724	0.000	='Uncertainty analysis'!F111	
+D134	n	0.235277277	0.0	='Uncertainty analysis'!G111+0.02	
+E134	s	GiveWell guesstimate			
+A135	s	  Increased resources for existing children			
+B135	n	0.1908498315	0.0	=B113	
+C135	n	0.04231106497	0.00	='Uncertainty analysis'!D110-0.03	
+D135	n	0.339388598	0.0	='Uncertainty analysis'!E110+0.03	
+E135	s	GiveWell guesstimate			
+A136	s	  Improved subjective well-being benefits for women			
+B136	n	0.23	0.0	=B114	
+C136	n	0.075	0.0	='Uncertainty analysis'!L112-0.04	
+D136	n	0.385	0.0	='Uncertainty analysis'!M112+0.04	
+E136	s	GiveWell guesstimate			
+A137	s	Units of value per year of modern contraception		=A106	
+B137	n	0.699701628	0.0	=B106	
+C137	n	0.3	0.0		
+D137	n	1.1	0.0		
+E137	s	GiveWell guesstimate. This guesstimate is partially based on the "Uncertainty analysis" sheet. In that sheet, we show the effect of changing one of the parameters on the 25th or 75th percentile outcome and of changing all of the parameters which we investigated on the 25th or 75th percentile outcome. If the parameters were uncorrelated, changing one parameter to the 25th/75th percentile would roughly reflect the overall 25th and 75th percentile. If the parameters were perefectly correlated, then changng all the parameters to the 25th/75th percenile would reflect the overall 25th and 75th percentile. Since we think that the parameters are likely to be somewhat positively correlated, our 25th/75th percentile guesstimates are in between these two extreme assumptions.			

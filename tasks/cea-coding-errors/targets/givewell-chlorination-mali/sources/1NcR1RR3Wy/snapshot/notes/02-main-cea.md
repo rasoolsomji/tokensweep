@@ -1,0 +1,5 @@
+# Notes: Main CEA
+
+- **E28**: Upstream costs cause downstream costs. Assumes government financial costs and philanthropic actors are "upstream." The implication of government financial costs being "upstream" is they are not leveraged. We're uncertain whether this assumption is true for government financial costs, but because government financial costs are a small percentage of total costs it doesn't make much difference.
+- **E29**: Upstream costs cause downstream costs. Assumes government staff costs and procured vitamin A capsules are "downstream." The implication of these costs being "downstream" is if the program shrinks (i.e., we make a smaller donation), less of these costs will go to the intervention. So they are leveraged
+- **E170**: This value represents the average amount of grantee spending that we expect would save the life of a person who would otherwise have died in the absence of that spending. This value includes lives saved across all age groups and incorporates our best guesses about the impact of a grantee's spending on the spending decisions of other funders (see the "Leverage/Funging" sheet for more detail).

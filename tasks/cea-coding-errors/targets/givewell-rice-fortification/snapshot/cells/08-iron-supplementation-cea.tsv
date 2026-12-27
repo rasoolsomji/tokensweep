@@ -1,0 +1,105 @@
+cell	type	value	format	formula	link
+A1	s	Main calculations			
+C1	s	type			
+D1	s	India			
+E1	s	Source			
+A2	s	Costs			
+A3	s	GiveWell costs			
+B4	s	Grant size			
+C4	s	input			
+D4	n	1000000	"$"#,##0		
+E4	s	Arbitrary value			
+A5	s	Cost breakdown			
+B6	s	Percentage of total costs covered by the grantee			
+C6	s	input			
+D6	n	1	0%		
+E6	s	GW assumption			
+A7	s	Cost per person covered			
+B8	s	Annual cost per person consuming IFA supplements			
+C8	s	input			
+D8	n	0.42	"$"#,##0.00		
+E8	s	Evidence Action IFA CEA (shared Feb 2022, unpublished)			
+A9	s	Outputs			
+A10	s	Number of individuals covered by iron supplementation program			
+B11	s	Number of individuals consuming IFA supplements per year			
+C11	s	calc			
+D11	n	2380952.381	#,##0	=D4/(D6*D8)	
+A12	s	Outcomes			
+A13	s	Anemia morbidity averted			
+B14	s	Annual anemia years lived with disability (YLDs) per 100,000 people, <20 year-olds			
+C14	s	supp			
+D14	n	1414.424	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""All causes"", 'GBD 2021 estimates'!E4:E=""Under 20"",'GBD 2021 estimates'!F4:F=D1,'GBD 2021 estimates'!G4:G=""YLDs"",'GBD 2021 estimates'!H4:H=""Rate (per 100,000)"")\n"),1414.424)	
+E14	s	"GBD 2021 estimates" sheet	0		
+B15	s	Risk ratio for anemia, supplementation with iron, Low et al. 2013			
+C15	s	input			
+D15	n	0.5			
+E15	s	Low et al. 2013			https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3832580/
+B16	s	Reduction in anemia prevalence			
+C16	s	calc			
+D16	n	0.5	0%	=1-D15	
+A17	s	Internal and external validity adjustments			
+B18	s	Proportion of anemia YLDs attributed to dietary iron deficiency, <20 year-olds			
+C18	s	supp			
+D18	n	0.6982196868	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""Dietary iron deficiency"", 'GBD 2021 estimates'!E4:E=""Under 20"",'GBD 2021 estimates'!F4:F=D1,'GBD 2021 estimates'!G4:G=""YLDs"",'GBD 2021 estimates'!H4:H=""Number"")/\nfilter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""All causes"", 'GBD 2021 estimates'!E4:E=""Under 20"",'GBD 2021 estimates'!F4:F=D1,'GBD 2021 estimates'!G4:G=""YLDs"",'GBD 2021 estimates'!H4:H=""Number"")\n"),0.698219686831544)	
+E18	s	"GBD 2021 estimates" sheet	0		
+B19	s	Proportion of anemia YLDs attributed to dietary iron deficiency, trials included in Low et al. 2013			
+C19	s	supp			
+D19	n	0.5792468138	0%	='Iron supplementation trials'!K10	
+E19	s	"GBD 2021 estimates" sheet	0		
+B20	s	Adjustment for differences in proportion of anemia YLDs attributed to dietary iron deficiency			
+C20	s	calc			
+D20	n	0.205392365	0%	=D18/D19-1	
+B21	s	% of program beneficiaries that are children <15			
+C21	s	supp			
+D21	n	0.7368191069	0%	=IFERROR(__xludf.DUMMYFUNCTION("(QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = '5-14 years'"")+QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = 'Under 5'"")) / \nQUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AN"&"D AB = '<20 years'"")"),0.7368191068716248)	
+E21	s	"GBD 2021 estimates" sheet	0		
+B22	s	% of program beneficiaries that are adults > 15			
+C22	s	calc			
+D22	n	0.2631808931	0%	=1-D21	
+B23	s	Assumed effect of inflammation on iron absorption			
+C23	s	input			
+D23	n	0.2	0%		
+E23	s	GW estimate			
+B24	s	Inflammation exposure index rating (as a % of max score) in program population			
+C24	s	input			
+D24	n	0.222222222222222	0%		
+E24	s	GW inflammation index analysis			https://docs.google.com/spreadsheets/d/1cP3p100N3g4mkLtKYwjYnGAqyNeCEHKGnJv8Iphip4k/edit?usp=sharing
+B25	s	Inflammation exposure index rating (as a % of max score) in study population			
+C25	s	input			
+D25	n	0.511	0%		
+E25	s	GW inflammation index analysis			https://docs.google.com/spreadsheets/d/1cP3p100N3g4mkLtKYwjYnGAqyNeCEHKGnJv8Iphip4k/edit?usp=sharing
+B26	s	Adjustment for inflammation in program compared to study population			
+C26	s	calc			
+D26	n	0.2599	0%	=((D25/D24-1)*D23)	
+B27	s	Bioavailability-adjusted iron intake (relative to trial settings)			
+C27	s	input			
+D27	n	-0.2	0%		
+E27	s	https://docs.google.com/spreadsheets/d/145-2SzApMbKGpeCSWCAcMKPBrMJ2KXRJsthBaM08xjk/edit?gid=1239383184#gid=1239383184&range=E89:F89			
+B28	s	Assumed effect of increased iron intake on anemia prevalence			
+C28	s	input			
+D28	n	0.5	0%		
+E28	s	GW estimate			
+B29	s	Adjustment for weekly iron doseage, relative to trials			
+C29	s	calc			
+D29	n	-0.1	0%	=D27*D28	
+B30	s	Internal validity adjustment			
+C30	s	input			
+D30	n	-0.1	0%		
+E30	s	GW iron supplementation and fortification intervention report			
+B31	s	External validity adjustment			
+C31	s	calc			
+D31	n	0.3668064566	0%	=(1+D20)*(1+D26)*(1+D29)-1	
+A32	s	Adjusted anemia morbidity averted			
+B33	s	Adjusted reduction in anemia from iron supplementation			
+C33	s	calc			
+D33	n	0.6150629055	0%	=D16*(1+D30)*(1+D31)	
+B34	s	Annual anemia YLDs (all ages) averted by iron fortification			
+C34	s	calc			
+D34	n	20713.32702	#,##0	=D14*(D11/100000)*D33	
+B35	s	Units of value assigned to 1 YLD averted			
+C35	s	input			
+D35	n	2.3			
+E35	s	GW moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+B36	s	Units of value from anemia YLDs averted			
+C36	s	calc			
+D36	n	47640.65215	#,##0	=D34*D35	

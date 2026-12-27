@@ -1,0 +1,379 @@
+cell	type	value	format	formula	link
+A1	s	Study name			
+B1	s	Country			
+C1	s	Age group reported in trial			
+D1	s	Closest GBD 2021 age group			
+E1	s	Year of trial			
+F1	s	Closest year in GBD estimates			
+G1	s	Closest year in WHO data			
+H1	s	Malaria prevalence rate (GBD)			
+I1	s	Proportion of population using safely managed drinking-water services (%) (WHO)			
+J1	s	Proportion of population using improved sanitation facilities (WHO)			
+K1	s	Schistosomiasis prevalence rate (GBD)			
+L1	s	Inflammation index rating			
+M1	s	Total possible score			
+N1	s	Inflammation index rating, as % of total possible score			
+O1	s	Weight in meta-analysis			
+A2	s	Berger et al. 1997			https://doi.org/10.1038/sj.ejcn.1600418
+B2	s	Bolivia			
+C2	s	3.3–8.3 y old children			
+D2	s	5 to 9			
+E2	n	1997			
+F2	n	1997		=if(E2<1990,1990,E2)	
+G2	n	2000		=if(E2<2000,2000,E2)	
+H2	n	0.012587536	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D2,'GBD data'!$D$2:$D=B2,'GBD data'!$H$2:$H=F2)/100000"),0.012587536)	
+I2	n	0.7256838196	0%	='WHO Water'!V508/100	
+J2	n	0.5144396644	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=""Bolivia (Plurinational state of)"",'WHO Sanitation'!$C$4:$C=G2),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=""Bolivia (Plurinational state of)"",'WHO Sanitation'!$C$4:$C=G2),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=""Bolivia (Plurinational state of)"",'WHO Sanitation'!$C$4:$C=G2))/100"),0.5144396644309414)	
+K2	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D2,'GBD data'!$D$2:$D=B2,'GBD data'!$H$2:$H=F2)/100000,0)"),0.0)	
+L2	n	2		=(IFS(H2<0.05, 0, AND(H2>=0.05,H2<0.15), 1, AND(H2>=0.15,H2<0.25), 2, H2>=0.25, 3) + \naverage(IFS(I2>=0.9, 0, AND(I2>=0.76,I2<0.9), 1, AND(I2>=0.5,I2<0.76), 2, I2< 0.5, 3), \nIFS(J2>=0.9, 0, AND(J2>=0.76,J2<0.9), 1, AND(J2>=0.5,J2<0.76), 2, J2<0.5, 3))+\nIFS(K2=0, 0, AND(K2>0,K2<0.1), 1, AND(K2>=0.1,K2<0.5), 2, K2>=0.5, 3))\n	
+M2	n	9			
+N2	n	0.2222222222	0%	=L2/M2	
+O2	n	0.038	0.00%		
+A3	s	Berger et al. 2000			https://doi.org/10.1038/sj.ejcn.1600888
+B3	s	Togo			
+C3	s	6–36-month-old children			
+D3	s	1 to 4			
+E3	n	2000			
+F3	n	2000		=if(E3<1990,1990,E3)	
+G3	n	2000		=if(E3<2000,2000,E3)	
+H3	n	0.43326423	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D3,'GBD data'!$D$2:$D=B3,'GBD data'!$H$2:$H=F3)/100000"),0.43326422999999903)	
+I3	n	0.09960937284	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$U$4:$U,'WHO Water'!$A$4:$A=B3,'WHO Water'!$C$4:$C=G3)/100"),0.09960937283950207)	
+J3	n	0.2774836652	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B3,'WHO Sanitation'!$C$4:$C=G3),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B3,'WHO Sanitation'!$C$4:$C=G3),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B3,'WHO Sanitation'!$C$4:$C=G3))/100"),0.27748366515392014)	
+K3	n	0.0030292054	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D3,'GBD data'!$D$2:$D=B3,'GBD data'!$H$2:$H=F3)/100000,0)"),0.00302920539999999)	
+L3	n	7		=(IFS(H3<0.05, 0, AND(H3>=0.05,H3<0.15), 1, AND(H3>=0.15,H3<0.25), 2, H3>=0.25, 3) + \naverage(IFS(I3>=0.9, 0, AND(I3>=0.76,I3<0.9), 1, AND(I3>=0.5,I3<0.76), 2, I3< 0.5, 3), \nIFS(J3>=0.9, 0, AND(J3>=0.76,J3<0.9), 1, AND(J3>=0.5,J3<0.76), 2, J3<0.5, 3))+\nIFS(K3=0, 0, AND(K3>0,K3<0.1), 1, AND(K3>=0.1,K3<0.5), 2, K3>=0.5, 3))\n	
+M3	n	9			
+N3	n	0.7777777778	0%	=L3/M3	
+O3	n	0.046	0.00%		
+A4	s	de Silva et al. 2003			https://doi.org/10.1093/ajcn/77.1.234
+B4	s	Sri Lanka			
+C4	s	 5–10 year-old children			
+D4	s	5 to 9			
+E4	n	2003			
+F4	n	2003		=if(E4<1990,1990,E4)	
+G4	n	2003		=if(E4<2000,2000,E4)	
+H4	n	0	0%		
+I4	n	0.6167653538	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B4,'WHO Water'!$C$4:$C=G4)/100"),0.6167653537651616)	
+J4	n	0.8982903345	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B4,'WHO Sanitation'!$C$4:$C=G4),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B4,'WHO Sanitation'!$C$4:$C=G4),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B4,'WHO Sanitation'!$C$4:$C=G4))/100"),0.8982903345146818)	
+K4	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D4,'GBD data'!$D$2:$D=B4,'GBD data'!$H$2:$H=F4)/100000,0)"),0.0)	
+L4	n	1.5		=(IFS(H4<0.05, 0, AND(H4>=0.05,H4<0.15), 1, AND(H4>=0.15,H4<0.25), 2, H4>=0.25, 3) + \naverage(IFS(I4>=0.9, 0, AND(I4>=0.76,I4<0.9), 1, AND(I4>=0.5,I4<0.76), 2, I4< 0.5, 3), \nIFS(J4>=0.9, 0, AND(J4>=0.76,J4<0.9), 1, AND(J4>=0.5,J4<0.76), 2, J4<0.5, 3))+\nIFS(K4=0, 0, AND(K4>0,K4<0.1), 1, AND(K4>=0.1,K4<0.5), 2, K4>=0.5, 3))\n	
+M4	n	9			
+N4	n	0.1666666667	0%	=L4/M4	
+O4	n	0.045	0.00%		
+A5	s	Desai et al. 2003			https://doi.org/10.1086/367986
+B5	s	Kenya			
+C5	s	children aged 2–36 months			
+D5	s	Under 5			
+E5	n	2003			
+F5	n	2003		=if(E5<1990,1990,E5)	
+G5	n	2003		=if(E5<2000,2000,E5)	
+H5	n	0.14622156	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D5,'GBD data'!$D$2:$D=B5,'GBD data'!$H$2:$H=F5)/100000"),0.14622156)	
+I5	n	0.2478990587	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B5,'WHO Water'!$C$4:$C=G5)/100"),0.2478990587222698)	
+J5	n	0.4899650372	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B5,'WHO Sanitation'!$C$4:$C=G5),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B5,'WHO Sanitation'!$C$4:$C=G5),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B5,'WHO Sanitation'!$C$4:$C=G5))/100"),0.48996503719962603)	
+K5	n	0.001348753	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D5,'GBD data'!$D$2:$D=B5,'GBD data'!$H$2:$H=F5)/100000,0)"),0.001348753)	
+L5	n	5		=(IFS(H5<0.05, 0, AND(H5>=0.05,H5<0.15), 1, AND(H5>=0.15,H5<0.25), 2, H5>=0.25, 3) + \naverage(IFS(I5>=0.9, 0, AND(I5>=0.76,I5<0.9), 1, AND(I5>=0.5,I5<0.76), 2, I5< 0.5, 3), \nIFS(J5>=0.9, 0, AND(J5>=0.76,J5<0.9), 1, AND(J5>=0.5,J5<0.76), 2, J5<0.5, 3))+\nIFS(K5=0, 0, AND(K5>0,K5<0.1), 1, AND(K5>=0.1,K5<0.5), 2, K5>=0.5, 3))\n	
+M5	n	9			
+N5	n	0.5555555556	0%	=L5/M5	
+O5	n	0.044	0.00%		
+A6	s	Gebresellasie 1996			https://escholarship.mcgill.ca/concern/theses/d504rm84v
+B6	s	Ethiopia			
+C6	s	5-14 year-olds			
+D6	s	5 to 14			
+E6	n	1996			
+F6	n	1996		=if(E6<1990,1990,E6)	
+G6	n	2000		=if(E6<2000,2000,E6)	
+H6	n	0.01447495	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D6,'GBD data'!$D$2:$D=B6,'GBD data'!$H$2:$H=F6)/100000"),0.014474949999999999)	
+I6	n	0.04975609066	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$U$4:$U,'WHO Water'!$A$4:$A=B6,'WHO Water'!$C$4:$C=G6)/100"),0.04975609066446182)	
+J6	n	0.05032395979	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B6,'WHO Sanitation'!$C$4:$C=G6),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B6,'WHO Sanitation'!$C$4:$C=G6),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B6,'WHO Sanitation'!$C$4:$C=G6))/100"),0.0503239597927964)	
+K6	n	0.21472403	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D6,'GBD data'!$D$2:$D=B6,'GBD data'!$H$2:$H=F6)/100000,0)"),0.21472402999999998)	
+L6	n	5		=(IFS(H6<0.05, 0, AND(H6>=0.05,H6<0.15), 1, AND(H6>=0.15,H6<0.25), 2, H6>=0.25, 3) + \naverage(IFS(I6>=0.9, 0, AND(I6>=0.76,I6<0.9), 1, AND(I6>=0.5,I6<0.76), 2, I6< 0.5, 3), \nIFS(J6>=0.9, 0, AND(J6>=0.76,J6<0.9), 1, AND(J6>=0.5,J6<0.76), 2, J6<0.5, 3))+\nIFS(K6=0, 0, AND(K6>0,K6<0.1), 1, AND(K6>=0.1,K6<0.5), 2, K6>=0.5, 3))\n	
+M6	n	9			
+N6	n	0.5555555556	0%	=L6/M6	
+O6	n	0.05	0.00%		
+A7	s	Gopaldas and Kale 1985			https://pubmed.ncbi.nlm.nih.gov/3836201/
+B7	s	India			
+C7	s	Not available			
+D7	s	N/A			
+E7	n	1985			
+F7	n	1990		=if(E7<1990,1990,E7)	
+G7	n	2000		=if(E7<2000,2000,E7)	
+H7	n	0.019215396	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=""Under 5"",'GBD data'!$D$2:$D=B7,'GBD data'!$H$2:$H=F7)/100000"),0.019215395999999902)	
+I7	n	0.4000244074	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B7,'WHO Water'!$C$4:$C=G7)/100"),0.4000244073936308)	
+J7	n	0.2016344535	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B7,'WHO Sanitation'!$C$4:$C=G7),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B7,'WHO Sanitation'!$C$4:$C=G7),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B7,'WHO Sanitation'!$C$4:$C=G7))/100"),0.20163445348362033)	
+K7	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D7,'GBD data'!$D$2:$D=B7,'GBD data'!$H$2:$H=F7)/100000,0)"),0.0)	
+L7	n	3		=(IFS(H7<0.05, 0, AND(H7>=0.05,H7<0.15), 1, AND(H7>=0.15,H7<0.25), 2, H7>=0.25, 3) + \naverage(IFS(I7>=0.9, 0, AND(I7>=0.76,I7<0.9), 1, AND(I7>=0.5,I7<0.76), 2, I7< 0.5, 3), \nIFS(J7>=0.9, 0, AND(J7>=0.76,J7<0.9), 1, AND(J7>=0.5,J7<0.76), 2, J7<0.5, 3))+\nIFS(K7=0, 0, AND(K7>0,K7<0.1), 1, AND(K7>=0.1,K7<0.5), 2, K7>=0.5, 3))\n	
+M7	n	9			
+N7	n	0.3333333333	0%	=L7/M7	
+O7	n	0.049	0.00%		
+A8	s	Hettiarachchi et al. 2008			https://doi.org/10.1038/sj.ejcn.1602791
+B8	s	Sri Lanka			
+C8	s	12-16 year-olds			
+D8	s	10 to 14			
+E8	n	2008			
+F8	n	2008		=if(E8<1990,1990,E8)	
+G8	n	2008		=if(E8<2000,2000,E8)	
+H8	n	0	0%		
+I8	n	0.6598770354	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B8,'WHO Water'!$C$4:$C=G8)/100"),0.6598770353562061)	
+J8	n	0.9242716529	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B8,'WHO Sanitation'!$C$4:$C=G8),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B8,'WHO Sanitation'!$C$4:$C=G8),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B8,'WHO Sanitation'!$C$4:$C=G8))/100"),0.9242716529475326)	
+K8	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D8,'GBD data'!$D$2:$D=B8,'GBD data'!$H$2:$H=F8)/100000,0)"),0.0)	
+L8	n	1		=(IFS(H8<0.05, 0, AND(H8>=0.05,H8<0.15), 1, AND(H8>=0.15,H8<0.25), 2, H8>=0.25, 3) + \naverage(IFS(I8>=0.9, 0, AND(I8>=0.76,I8<0.9), 1, AND(I8>=0.5,I8<0.76), 2, I8< 0.5, 3), \nIFS(J8>=0.9, 0, AND(J8>=0.76,J8<0.9), 1, AND(J8>=0.5,J8<0.76), 2, J8<0.5, 3))+\nIFS(K8=0, 0, AND(K8>0,K8<0.1), 1, AND(K8>=0.1,K8<0.5), 2, K8>=0.5, 3))\n	
+M8	n	9			
+N8	n	0.1111111111	0%	=L8/M8	
+O8	n	0.046	0.00%		
+A9	s	Hieu et al. 2012			https://doi.org/10.1017/s0007114511006945
+B9	s	Vietnam			
+C9	s	6-9 year-old children			
+D9	s	5 to 9			
+E9	n	2012			
+F9	n	2012		=if(E9<1990,1990,E9)	
+G9	n	2012		=if(E9<2000,2000,E9)	
+H9	n	0.0018243134	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D9,'GBD data'!$D$2:$D=B9,'GBD data'!$H$2:$H=F9)/100000"),0.0018243134)	
+I9	n	0.8895540117	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=""Viet Nam"",'WHO Water'!$C$4:$C=G9)/100"),0.8895540117122035)	
+J9	n	0.7894281308	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=""Viet Nam"",'WHO Sanitation'!$C$4:$C=G9),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=""Viet Nam"",'WHO Sanitation'!$C$4:$C=G9),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=""Viet Nam"",'WHO Sanitation'!$C$4:$C=G9))/100"),0.7894281308461667)	
+K9	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D9,'GBD data'!$D$2:$D=B9,'GBD data'!$H$2:$H=F9)/100000,0)"),0.0)	
+L9	n	1		=(IFS(H9<0.05, 0, AND(H9>=0.05,H9<0.15), 1, AND(H9>=0.15,H9<0.25), 2, H9>=0.25, 3) + \naverage(IFS(I9>=0.9, 0, AND(I9>=0.76,I9<0.9), 1, AND(I9>=0.5,I9<0.76), 2, I9< 0.5, 3), \nIFS(J9>=0.9, 0, AND(J9>=0.76,J9<0.9), 1, AND(J9>=0.5,J9<0.76), 2, J9<0.5, 3))+\nIFS(K9=0, 0, AND(K9>0,K9<0.1), 1, AND(K9>=0.1,K9<0.5), 2, K9>=0.5, 3))\n	
+M9	n	9			
+N9	n	0.1111111111	0%	=L9/M9	
+O9	n	0.019	0.00%		
+A10	s	Hop and Berger 2005			https://doi.org/10.1093/jn/135.3.660s
+B10	s	Vietnam			
+C10	s	6-12 month-old children			
+D10	s	6-11 months			
+E10	n	2005			
+F10	n	2005		=if(E10<1990,1990,E10)	
+G10	n	2005		=if(E10<2000,2000,E10)	
+H10	n	0.0018594853	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D10,'GBD data'!$D$2:$D=B10,'GBD data'!$H$2:$H=F10)/100000"),0.0018594853)	
+I10	n	0.7478535858	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=""Viet Nam"",'WHO Water'!$C$4:$C=G10)/100"),0.7478535857507037)	
+J10	n	0.6529522406	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=""Viet Nam"",'WHO Sanitation'!$C$4:$C=G10),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=""Viet Nam"",'WHO Sanitation'!$C$4:$C=G10),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=""Viet Nam"",'WHO Sanitation'!$C$4:$C=G10))/100"),0.6529522406114241)	
+K10	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D10,'GBD data'!$D$2:$D=B10,'GBD data'!$H$2:$H=F10)/100000,0)"),0.0)	
+L10	n	2		=(IFS(H10<0.05, 0, AND(H10>=0.05,H10<0.15), 1, AND(H10>=0.15,H10<0.25), 2, H10>=0.25, 3) + \naverage(IFS(I10>=0.9, 0, AND(I10>=0.76,I10<0.9), 1, AND(I10>=0.5,I10<0.76), 2, I10< 0.5, 3), \nIFS(J10>=0.9, 0, AND(J10>=0.76,J10<0.9), 1, AND(J10>=0.5,J10<0.76), 2, J10<0.5, 3))+\nIFS(K10=0, 0, AND(K10>0,K10<0.1), 1, AND(K10>=0.1,K10<0.5), 2, K10>=0.5, 3))\n	
+M10	n	9			
+N10	n	0.2222222222	0%	=L10/M10	
+O10	n	0.037	0.00%		
+A11	s	Kashyap and Gopaldas 1987			https://doi.org/10.1016/S0271-5317(87)80038-6
+B11	s	India			
+C11	s	8-15 year-olds			
+D11	s	5 to 14			
+E11	n	1987			
+F11	n	1990		=if(E11<1990,1990,E11)	
+G11	n	2000		=if(E11<2000,2000,E11)	
+H11	n	0.020062376	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D11,'GBD data'!$D$2:$D=B11,'GBD data'!$H$2:$H=F11)/100000"),0.020062376)	
+I11	n	0.4000244074	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B11,'WHO Water'!$C$4:$C=G11)/100"),0.4000244073936308)	
+J11	n	0.06582622414	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Sanitation'!$X$4:$X,'WHO Sanitation'!$A$4:$A=B11,'WHO Sanitation'!$C$4:$C=G11)/100"),0.06582622413936268)	
+K11	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D11,'GBD data'!$D$2:$D=B11,'GBD data'!$H$2:$H=F11)/100000,0)"),0.0)	
+L11	n	3		=(IFS(H11<0.05, 0, AND(H11>=0.05,H11<0.15), 1, AND(H11>=0.15,H11<0.25), 2, H11>=0.25, 3) + \naverage(IFS(I11>=0.9, 0, AND(I11>=0.76,I11<0.9), 1, AND(I11>=0.5,I11<0.76), 2, I11< 0.5, 3), \nIFS(J11>=0.9, 0, AND(J11>=0.76,J11<0.9), 1, AND(J11>=0.5,J11<0.76), 2, J11<0.5, 3))+\nIFS(K11=0, 0, AND(K11>0,K11<0.1), 1, AND(K11>=0.1,K11<0.5), 2, K11>=0.5, 3))\n	
+M11	n	9			
+N11	n	0.3333333333	0%	=L11/M11	
+O11	n	0.043	0.00%		
+A12	s	Leenstra et al. 2009			https://doi.org/10.1038/sj.ejcn.1602919
+B12	s	Kenya			
+C12	s	12-18 year-olds			
+D12	s	10 to 19			
+E12	n	2009			
+F12	n	2009		=if(E12<1990,1990,E12)	
+G12	n	2009		=if(E12<2000,2000,E12)	
+H12	n	0.046798874	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D12,'GBD data'!$D$2:$D=B12,'GBD data'!$H$2:$H=F12)/100000"),0.046798874)	
+I12	n	0.2767666338	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B12,'WHO Water'!$C$4:$C=G12)/100"),0.2767666338207523)	
+J12	n	0.5205660601	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B12,'WHO Sanitation'!$C$4:$C=G12),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B12,'WHO Sanitation'!$C$4:$C=G12),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B12,'WHO Sanitation'!$C$4:$C=G12))/100"),0.5205660600936782)	
+K12	n	0.23561874	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D12,'GBD data'!$D$2:$D=B12,'GBD data'!$H$2:$H=F12)/100000,0)"),0.23561874)	
+L12	n	4.5		=(IFS(H12<0.05, 0, AND(H12>=0.05,H12<0.15), 1, AND(H12>=0.15,H12<0.25), 2, H12>=0.25, 3) + \naverage(IFS(I12>=0.9, 0, AND(I12>=0.76,I12<0.9), 1, AND(I12>=0.5,I12<0.76), 2, I12< 0.5, 3), \nIFS(J12>=0.9, 0, AND(J12>=0.76,J12<0.9), 1, AND(J12>=0.5,J12<0.76), 2, J12<0.5, 3))+\nIFS(K12=0, 0, AND(K12>0,K12<0.1), 1, AND(K12>=0.1,K12<0.5), 2, K12>=0.5, 3))\n	
+M12	n	9			
+N12	n	0.5	0%	=L12/M12	
+O12	n	0.049	0.00%		
+A13	s	Lind et al. 2003			https://doi.org/10.1093/ajcn/77.4.883
+B13	s	Indonesia			
+C13	s	6-12 month-old children			
+D13	s	6-11 months			
+E13	n	2003			
+F13	n	2003		=if(E13<1990,1990,E13)	
+G13	n	2003		=if(E13<2000,2000,E13)	
+H13	n	0.006557301	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D13,'GBD data'!$D$2:$D=B13,'GBD data'!$H$2:$H=F13)/100000"),0.006557301)	
+I13	n	0.5989071944	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B13,'WHO Water'!$C$4:$C=G13)/100"),0.5989071943957023)	
+J13	n	0.5936606252	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B13,'WHO Sanitation'!$C$4:$C=G13),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B13,'WHO Sanitation'!$C$4:$C=G13),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B13,'WHO Sanitation'!$C$4:$C=G13))/100"),0.5936606251753906)	
+K13	n	4.560515e-09	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D13,'GBD data'!$D$2:$D=B13,'GBD data'!$H$2:$H=F13)/100000,0)"),4.560515E-9)	
+L13	n	3		=(IFS(H13<0.05, 0, AND(H13>=0.05,H13<0.15), 1, AND(H13>=0.15,H13<0.25), 2, H13>=0.25, 3) + \naverage(IFS(I13>=0.9, 0, AND(I13>=0.76,I13<0.9), 1, AND(I13>=0.5,I13<0.76), 2, I13< 0.5, 3), \nIFS(J13>=0.9, 0, AND(J13>=0.76,J13<0.9), 1, AND(J13>=0.5,J13<0.76), 2, J13<0.5, 3))+\nIFS(K13=0, 0, AND(K13>0,K13<0.1), 1, AND(K13>=0.1,K13<0.5), 2, K13>=0.5, 3))\n	
+M13	n	9			
+N13	n	0.3333333333	0%	=L13/M13	
+O13	n	0.047	0.00%		
+A14	s	López de Romaña et al. 2005			https://doi.org/10.1093/jn/135.3.646s
+B14	s	Peru			
+C14	s	6-12 month-old children			
+D14	s	6-11 months			
+E14	n	2005			
+F14	n	2005		=if(E14<1990,1990,E14)	
+G14	n	2005		=if(E14<2000,2000,E14)	
+H14	n	0.008226498	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D14,'GBD data'!$D$2:$D=B14,'GBD data'!$H$2:$H=F14)/100000"),0.008226498)	
+I14	n	0.4689492675	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$U$4:$U,'WHO Water'!$A$4:$A=B14,'WHO Water'!$C$4:$C=G14)/100"),0.4689492674654376)	
+J14	n	0.7578719167	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B14,'WHO Sanitation'!$C$4:$C=G14),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B14,'WHO Sanitation'!$C$4:$C=G14),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B14,'WHO Sanitation'!$C$4:$C=G14))/100"),0.7578719166887931)	
+K14	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D14,'GBD data'!$D$2:$D=B14,'GBD data'!$H$2:$H=F14)/100000,0)"),0.0)	
+L14	n	2.5		=(IFS(H14<0.05, 0, AND(H14>=0.05,H14<0.15), 1, AND(H14>=0.15,H14<0.25), 2, H14>=0.25, 3) + \naverage(IFS(I14>=0.9, 0, AND(I14>=0.76,I14<0.9), 1, AND(I14>=0.5,I14<0.76), 2, I14< 0.5, 3), \nIFS(J14>=0.9, 0, AND(J14>=0.76,J14<0.9), 1, AND(J14>=0.5,J14<0.76), 2, J14<0.5, 3))+\nIFS(K14=0, 0, AND(K14>0,K14<0.1), 1, AND(K14>=0.1,K14<0.5), 2, K14>=0.5, 3))\n	
+M14	n	9			
+N14	n	0.2777777778	0%	=L14/M14	
+O14	n	0.035	0.00%		
+A15	s	Mwanri et al. 2000			https://doi.org/10.1093/jn/130.11.2691
+B15	s	Tanzania			
+C15	s	9-12 year-olds			
+D15	s	10 to 14			
+E15	n	2000			
+F15	n	2000		=if(E15<1990,1990,E15)	
+G15	n	2000		=if(E15<2000,2000,E15)	
+H15	n	0.31740433	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D15,'GBD data'!$D$2:$D=B15,'GBD data'!$H$2:$H=F15)/100000"),0.31740433)	
+I15	n	0	0%		
+J15	n	0.07728555285	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=""United Republic of Tanzania"",'WHO Sanitation'!$C$4:$C=G15),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=""United Republic of Tanzania"",'WHO Sanitation'!$C$4:$C=G15),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=""United Republic of Tanzania"",'WHO Sanitation'!$C$4:$C=G15))/100"),0.07728555285450324)	
+K15	n	0.3772802	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D15,'GBD data'!$D$2:$D=B15,'GBD data'!$H$2:$H=F15)/100000,0)"),0.37728019999999995)	
+L15	n	8		=(IFS(H15<0.05, 0, AND(H15>=0.05,H15<0.15), 1, AND(H15>=0.15,H15<0.25), 2, H15>=0.25, 3) + \naverage(IFS(I15>=0.9, 0, AND(I15>=0.76,I15<0.9), 1, AND(I15>=0.5,I15<0.76), 2, I15< 0.5, 3), \nIFS(J15>=0.9, 0, AND(J15>=0.76,J15<0.9), 1, AND(J15>=0.5,J15<0.76), 2, J15<0.5, 3))+\nIFS(K15=0, 0, AND(K15>0,K15<0.1), 1, AND(K15>=0.1,K15<0.5), 2, K15>=0.5, 3))\n	
+M15	n	9			
+N15	n	0.8888888889	0%	=L15/M15	
+O15	n	0.031	0.00%		
+A16	s	Paganini et al. 2017			https://doi.org/10.1136/gutjnl-2017-314418
+B16	s	Kenya			
+C16	s	6.5–9.5 months			
+D16	s	6-11 months			
+E16	n	2017			
+F16	n	2017		=if(E16<1990,1990,E16)	
+G16	n	2017		=if(E16<2000,2000,E16)	
+H16	n	0.03843342	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D16,'GBD data'!$D$2:$D=B16,'GBD data'!$H$2:$H=F16)/100000"),0.03843342)	
+I16	n	0.3162764588	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B16,'WHO Water'!$C$4:$C=G16)/100"),0.3162764588048196)	
+J16	n	0.5642288161	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B16,'WHO Sanitation'!$C$4:$C=G16),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B16,'WHO Sanitation'!$C$4:$C=G16),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B16,'WHO Sanitation'!$C$4:$C=G16))/100"),0.5642288160947132)	
+K16	n	9.642263e-06	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D16,'GBD data'!$D$2:$D=B16,'GBD data'!$H$2:$H=F16)/100000,0)"),9.642263E-6)	
+L16	n	3.5		=(IFS(H16<0.05, 0, AND(H16>=0.05,H16<0.15), 1, AND(H16>=0.15,H16<0.25), 2, H16>=0.25, 3) + \naverage(IFS(I16>=0.9, 0, AND(I16>=0.76,I16<0.9), 1, AND(I16>=0.5,I16<0.76), 2, I16< 0.5, 3), \nIFS(J16>=0.9, 0, AND(J16>=0.76,J16<0.9), 1, AND(J16>=0.5,J16<0.76), 2, J16<0.5, 3))+\nIFS(K16=0, 0, AND(K16>0,K16<0.1), 1, AND(K16>=0.1,K16<0.5), 2, K16>=0.5, 3))\n	
+M16	n	9			
+N16	n	0.3888888889	0%	=L16/M16	
+O16	n	0.039	0.00%		
+A17	s	Palupi et al. 1997			https://doi.org/10.1093/ajcn/65.4.1057
+B17	s	Indonesia			
+C17	s	Preschool-aged children			
+D17	s	1 to 4			
+E17	n	1997			
+F17	n	1997		=if(E17<1990,1990,E17)	
+G17	n	2000		=if(E17<2000,2000,E17)	
+H17	n	0.009793975	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D17,'GBD data'!$D$2:$D=B17,'GBD data'!$H$2:$H=F17)/100000"),0.009793975)	
+I17	n	0.5803877334	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B17,'WHO Water'!$C$4:$C=G17)/100"),0.5803877333964632)	
+J17	n	0.5268868673	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B17,'WHO Sanitation'!$C$4:$C=G17),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B17,'WHO Sanitation'!$C$4:$C=G17),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B17,'WHO Sanitation'!$C$4:$C=G17))/100"),0.5268868673028707)	
+K17	n	2.1139316e-07	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D17,'GBD data'!$D$2:$D=B17,'GBD data'!$H$2:$H=F17)/100000,0)"),2.1139316E-7)	
+L17	n	3		=(IFS(H17<0.05, 0, AND(H17>=0.05,H17<0.15), 1, AND(H17>=0.15,H17<0.25), 2, H17>=0.25, 3) + \naverage(IFS(I17>=0.9, 0, AND(I17>=0.76,I17<0.9), 1, AND(I17>=0.5,I17<0.76), 2, I17< 0.5, 3), \nIFS(J17>=0.9, 0, AND(J17>=0.76,J17<0.9), 1, AND(J17>=0.5,J17<0.76), 2, J17<0.5, 3))+\nIFS(K17=0, 0, AND(K17>0,K17<0.1), 1, AND(K17>=0.1,K17<0.5), 2, K17>=0.5, 3))\n	
+M17	n	9			
+N17	n	0.3333333333	0%	=L17/M17	
+O17	n	0.032	0.00%		
+A18	s	Roschnik et al. 2004			https://doi.org/10.1111/j.1365-3156.2004.01279.x
+B18	s	Philippines			
+C18	s	7-12 year-olds			
+D18	s	5 to 14			
+E18	n	2004			
+F18	n	2004		=if(E18<1990,1990,E18)	
+G18	n	2004		=if(E18<2000,2000,E18)	
+H18	n	0.001181983	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D18,'GBD data'!$D$2:$D=B18,'GBD data'!$H$2:$H=F18)/100000"),0.00118198299999999)	
+I18	n	0.4264556247	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$U$4:$U,'WHO Water'!$A$4:$A=B18,'WHO Water'!$C$4:$C=G18)/100"),0.42645562465138714)	
+J18	n	0.8399432689	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B18,'WHO Sanitation'!$C$4:$C=G18),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B18,'WHO Sanitation'!$C$4:$C=G18),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B18,'WHO Sanitation'!$C$4:$C=G18))/100"),0.8399432688748989)	
+K18	n	0.005465916	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D18,'GBD data'!$D$2:$D=B18,'GBD data'!$H$2:$H=F18)/100000,0)"),0.0054659159999999995)	
+L18	n	3		=(IFS(H18<0.05, 0, AND(H18>=0.05,H18<0.15), 1, AND(H18>=0.15,H18<0.25), 2, H18>=0.25, 3) + \naverage(IFS(I18>=0.9, 0, AND(I18>=0.76,I18<0.9), 1, AND(I18>=0.5,I18<0.76), 2, I18< 0.5, 3), \nIFS(J18>=0.9, 0, AND(J18>=0.76,J18<0.9), 1, AND(J18>=0.5,J18<0.76), 2, J18<0.5, 3))+\nIFS(K18=0, 0, AND(K18>0,K18<0.1), 1, AND(K18>=0.1,K18<0.5), 2, K18>=0.5, 3))\n	
+M18	n	9			
+N18	n	0.3333333333	0%	=L18/M18	
+O18	n	0.048	0.00%		
+A19	s	Seshadri and Gopaldas 1989			https://doi.org/10.1093/ajcn/50.3.675
+B19	s	India			
+C19	s	5-8 year-olds			
+D19	s	5 to 9			
+E19	n	1989			
+F19	n	1990		=if(E19<1990,1990,E19)	
+G19	n	2000		=if(E19<2000,2000,E19)	
+H19	n	0.020710625	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D19,'GBD data'!$D$2:$D=B19,'GBD data'!$H$2:$H=F19)/100000"),0.020710625)	
+I19	n	0.4000244074	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B19,'WHO Water'!$C$4:$C=G19)/100"),0.4000244073936308)	
+J19	n	0.2016344535	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B19,'WHO Sanitation'!$C$4:$C=G19),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B19,'WHO Sanitation'!$C$4:$C=G19),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B19,'WHO Sanitation'!$C$4:$C=G19))/100"),0.20163445348362033)	
+K19	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D19,'GBD data'!$D$2:$D=B19,'GBD data'!$H$2:$H=F19)/100000,0)"),0.0)	
+L19	n	3		=(IFS(H19<0.05, 0, AND(H19>=0.05,H19<0.15), 1, AND(H19>=0.15,H19<0.25), 2, H19>=0.25, 3) + \naverage(IFS(I19>=0.9, 0, AND(I19>=0.76,I19<0.9), 1, AND(I19>=0.5,I19<0.76), 2, I19< 0.5, 3), \nIFS(J19>=0.9, 0, AND(J19>=0.76,J19<0.9), 1, AND(J19>=0.5,J19<0.76), 2, J19<0.5, 3))+\nIFS(K19=0, 0, AND(K19>0,K19<0.1), 1, AND(K19>=0.1,K19<0.5), 2, K19>=0.5, 3))\n	
+M19	n	9			
+N19	n	0.3333333333	0%	=L19/M19	
+O19	n	0.04	0.00%		
+A20	s	Stoltzfus et al. 2004			https://doi.org/10.1093/jn/134.2.348
+B20	s	Tanzania			
+C20	s	6-71 month-olds			
+D20	s	Under 5			
+E20	n	2004			
+F20	n	2004		=if(E20<1990,1990,E20)	
+G20	n	2004		=if(E20<2000,2000,E20)	
+H20	n	0.22178423	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D20,'GBD data'!$D$2:$D=B20,'GBD data'!$H$2:$H=F20)/100000"),0.22178423)	
+I20	n	0.01720732719	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=""United Republic of Tanzania"",'WHO Water'!$C$4:$C=G20)/100"),0.01720732718552852)	
+J20	n	0.1551152761	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=""United Republic of Tanzania"",'WHO Sanitation'!$C$4:$C=G20),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=""United Republic of Tanzania"",'WHO Sanitation'!$C$4:$C=G20),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=""United Republic of Tanzania"",'WHO Sanitation'!$C$4:$C=G20))/100"),0.1551152761195757)	
+K20	n	0.009025934	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D20,'GBD data'!$D$2:$D=B20,'GBD data'!$H$2:$H=F20)/100000,0)"),0.009025934)	
+L20	n	6		=(IFS(H20<0.05, 0, AND(H20>=0.05,H20<0.15), 1, AND(H20>=0.15,H20<0.25), 2, H20>=0.25, 3) + \naverage(IFS(I20>=0.9, 0, AND(I20>=0.76,I20<0.9), 1, AND(I20>=0.5,I20<0.76), 2, I20< 0.5, 3), \nIFS(J20>=0.9, 0, AND(J20>=0.76,J20<0.9), 1, AND(J20>=0.5,J20<0.76), 2, J20<0.5, 3))+\nIFS(K20=0, 0, AND(K20>0,K20<0.1), 1, AND(K20>=0.1,K20<0.5), 2, K20>=0.5, 3))\n	
+M20	n	9			
+N20	n	0.6666666667	0%	=L20/M20	
+O20	n	0.051	0.00%		
+A21	s	Teshome et al. 2017			https://doi.org/10.1186/s12916-017-0839-z
+B21	s	Kenya			
+C21	s	12-36 months			
+D21	s	1 to 4			
+E21	n	2017			
+F21	n	2017		=if(E21<1990,1990,E21)	
+G21	n	2017		=if(E21<2000,2000,E21)	
+H21	n	0.0445282	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D21,'GBD data'!$D$2:$D=B21,'GBD data'!$H$2:$H=F21)/100000"),0.0445282)	
+I21	n	0.3162764588	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B21,'WHO Water'!$C$4:$C=G21)/100"),0.3162764588048196)	
+J21	n	0.5642288161	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B21,'WHO Sanitation'!$C$4:$C=G21),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B21,'WHO Sanitation'!$C$4:$C=G21),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B21,'WHO Sanitation'!$C$4:$C=G21))/100"),0.5642288160947132)	
+K21	n	0.001214239	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D21,'GBD data'!$D$2:$D=B21,'GBD data'!$H$2:$H=F21)/100000,0)"),0.001214239)	
+L21	n	3.5		=(IFS(H21<0.05, 0, AND(H21>=0.05,H21<0.15), 1, AND(H21>=0.15,H21<0.25), 2, H21>=0.25, 3) + \naverage(IFS(I21>=0.9, 0, AND(I21>=0.76,I21<0.9), 1, AND(I21>=0.5,I21<0.76), 2, I21< 0.5, 3), \nIFS(J21>=0.9, 0, AND(J21>=0.76,J21<0.9), 1, AND(J21>=0.5,J21<0.76), 2, J21<0.5, 3))+\nIFS(K21=0, 0, AND(K21>0,K21<0.1), 1, AND(K21>=0.1,K21<0.5), 2, K21>=0.5, 3))\n	
+M21	n	9			
+N21	n	0.3888888889	0%	=L21/M21	
+O21	n	0.047	0.00%		
+A22	s	Untoro et al. 2005			https://doi.org/10.1093/jn/135.3.639s
+B22	s	Indonesia			
+C22	s	6-12 months			
+D22	s	6-11 months			
+E22	n	2005			
+F22	n	2005		=if(E22<1990,1990,E22)	
+G22	n	2005		=if(E22<2000,2000,E22)	
+H22	n	0.0061097327	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D22,'GBD data'!$D$2:$D=B22,'GBD data'!$H$2:$H=F22)/100000"),0.0061097326999999995)	
+I22	n	0.6088926366	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B22,'WHO Water'!$C$4:$C=G22)/100"),0.6088926366103917)	
+J22	n	0.6368979441	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B22,'WHO Sanitation'!$C$4:$C=G22),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B22,'WHO Sanitation'!$C$4:$C=G22),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B22,'WHO Sanitation'!$C$4:$C=G22))/100"),0.6368979441414515)	
+K22	n	4.583479e-09	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D22,'GBD data'!$D$2:$D=B22,'GBD data'!$H$2:$H=F22)/100000,0)"),4.583479E-9)	
+L22	n	3		=(IFS(H22<0.05, 0, AND(H22>=0.05,H22<0.15), 1, AND(H22>=0.15,H22<0.25), 2, H22>=0.25, 3) + \naverage(IFS(I22>=0.9, 0, AND(I22>=0.76,I22<0.9), 1, AND(I22>=0.5,I22<0.76), 2, I22< 0.5, 3), \nIFS(J22>=0.9, 0, AND(J22>=0.76,J22<0.9), 1, AND(J22>=0.5,J22<0.76), 2, J22<0.5, 3))+\nIFS(K22=0, 0, AND(K22>0,K22<0.1), 1, AND(K22>=0.1,K22<0.5), 2, K22>=0.5, 3))\n	
+M22	n	9			
+N22	n	0.3333333333	0%	=L22/M22	
+O22	n	0.038	0.00%		
+A23	s	Zavaleta, Respicio, and Garcia 2000			https://doi.org/10.1093/jn/130.2.462S
+B23	s	Peru			
+C23	s	12-18 year-olds			
+D23	s	10 to 19			
+E23	n	2000			
+F23	n	2000		=if(E23<1990,1990,E23)	
+G23	n	2000		=if(E23<2000,2000,E23)	
+H23	n	0.0075660986	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D23,'GBD data'!$D$2:$D=B23,'GBD data'!$H$2:$H=F23)/100000"),0.00756609859999999)	
+I23	n	0.449972141	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$U$4:$U,'WHO Water'!$A$4:$A=B23,'WHO Water'!$C$4:$C=G23)/100"),0.44997214103195554)	
+J23	n	0.7113396575	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B23,'WHO Sanitation'!$C$4:$C=G23),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B23,'WHO Sanitation'!$C$4:$C=G23),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B23,'WHO Sanitation'!$C$4:$C=G23))/100"),0.7113396574918373)	
+K23	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D23,'GBD data'!$D$2:$D=B23,'GBD data'!$H$2:$H=F23)/100000,0)"),0.0)	
+L23	n	2.5		=(IFS(H23<0.05, 0, AND(H23>=0.05,H23<0.15), 1, AND(H23>=0.15,H23<0.25), 2, H23>=0.25, 3) + \naverage(IFS(I23>=0.9, 0, AND(I23>=0.76,I23<0.9), 1, AND(I23>=0.5,I23<0.76), 2, I23< 0.5, 3), \nIFS(J23>=0.9, 0, AND(J23>=0.76,J23<0.9), 1, AND(J23>=0.5,J23<0.76), 2, J23<0.5, 3))+\nIFS(K23=0, 0, AND(K23>0,K23<0.1), 1, AND(K23>=0.1,K23<0.5), 2, K23>=0.5, 3))\n	
+M23	n	9			
+N23	n	0.2777777778	0%	=L23/M23	
+O23	n	0.034	0.00%		
+A24	s	Zhao et al. 2004			
+B24	s	China			
+C24	s	Unclear			
+D24	s	N/A			
+E24	n	2004			
+F24	n	2004		=if(E24<1990,1990,E24)	
+G24	n	2004		=if(E24<2000,2000,E24)	
+H24	n	0	0%		
+I24	n	0.7343240511	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$V$4:$V,'WHO Water'!$A$4:$A=B24,'WHO Water'!$C$4:$C=G24)/100"),0.7343240510601823)	
+J24	n	0.6765222101	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B24,'WHO Sanitation'!$C$4:$C=G24),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B24,'WHO Sanitation'!$C$4:$C=G24),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B24,'WHO Sanitation'!$C$4:$C=G24))/100"),0.6765222101271177)	
+K24	n	0	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D24,'GBD data'!$D$2:$D=B24,'GBD data'!$H$2:$H=F24)/100000,0)"),0.0)	
+L24	n	2		=(IFS(H24<0.05, 0, AND(H24>=0.05,H24<0.15), 1, AND(H24>=0.15,H24<0.25), 2, H24>=0.25, 3) + \naverage(IFS(I24>=0.9, 0, AND(I24>=0.76,I24<0.9), 1, AND(I24>=0.5,I24<0.76), 2, I24< 0.5, 3), \nIFS(J24>=0.9, 0, AND(J24>=0.76,J24<0.9), 1, AND(J24>=0.5,J24<0.76), 2, J24<0.5, 3))+\nIFS(K24=0, 0, AND(K24>0,K24<0.1), 1, AND(K24>=0.1,K24<0.5), 2, K24>=0.5, 3))\n	
+M24	n	9			
+N24	n	0.2222222222	0%	=L24/M24	
+O24	n	0.04	0.00%		
+A25	s	Zlotkin et al. 2013			https://doi.org/10.1001/jama.2013.277129
+B25	s	Ghana			
+C25	s	6-35 months			
+D25	s	1 to 4			
+E25	n	2013			
+F25	n	2013		=if(E25<1990,1990,E25)	
+G25	n	2013		=if(E25<2000,2000,E25)	
+H25	n	0.34048733	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Malaria"",'GBD data'!$C$2:$C=D25,'GBD data'!$D$2:$D=B25,'GBD data'!$H$2:$H=F25)/100000"),0.34048733)	
+I25	n	0.2992900722	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('WHO Water'!$U$4:$U,'WHO Water'!$A$4:$A=B25,'WHO Water'!$C$4:$C=G25)/100"),0.2992900722489253)	
+J25	n	0.6669977974	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('WHO Sanitation'!$AC$4:$AC,'WHO Sanitation'!$A$4:$A=B25,'WHO Sanitation'!$C$4:$C=G25),\nfilter('WHO Sanitation'!$AD$4:$AD,'WHO Sanitation'!$A$4:$A=B25,'WHO Sanitation'!$C$4:$C=G25),\nfilter('WHO Sanitation'!$AE$4:$AE,'WHO Sanitation'!$A$4:$A=B25,'WHO Sanitation'!$C$4:$C=G25))/100"),0.6669977973811443)	
+K25	n	0.0073824446	0%	=IFERROR(__xludf.DUMMYFUNCTION("iferror(filter('GBD data'!$I$2:$I,'GBD data'!$A$2:$A=""Schistosomiasis"",'GBD data'!$C$2:$C=D25,'GBD data'!$D$2:$D=B25,'GBD data'!$H$2:$H=F25)/100000,0)"),0.0073824446)	
+L25	n	6.5		=(IFS(H25<0.05, 0, AND(H25>=0.05,H25<0.15), 1, AND(H25>=0.15,H25<0.25), 2, H25>=0.25, 3) + \naverage(IFS(I25>=0.9, 0, AND(I25>=0.76,I25<0.9), 1, AND(I25>=0.5,I25<0.76), 2, I25< 0.5, 3), \nIFS(J25>=0.9, 0, AND(J25>=0.76,J25<0.9), 1, AND(J25>=0.5,J25<0.76), 2, J25<0.5, 3))+\nIFS(K25=0, 0, AND(K25>0,K25<0.1), 1, AND(K25>=0.1,K25<0.5), 2, K25>=0.5, 3))\n	
+M25	n	9			
+N25	n	0.7222222222	0%	=L25/M25	
+O25	n	0.052	0.00%		
+A26	s	Weighted average			
+N26	n	0.4035	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(N2:N25,O2:O25)"),0.40349999999999997)	
+I28	s	No data on "Proportion of population using safely managed drinking-water services (%)." Using "Proportion of population using improved water supplies accessible on premises" as proxy indicator.			

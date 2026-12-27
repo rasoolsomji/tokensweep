@@ -1,0 +1,7 @@
+# Notes: Calculation Nigeria 2021 post-c
+
+- **A1**: Tables 15 and 16, Pgs. 37-38
+- **B4**: These figures are from Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda, Table 8: Administrative coverage by Nigerian state, cycle and age group (tally sheet method), Pg. 31
+- **B6**: This is using the target population from Nasarawa[2] row. "The target population for Nasarawa was overestimated in 2021. The target population for Nasarawa was revised downwards after cycle 2 and administrative coverage re-estimated." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 31 If we changed this to the 952,480 target population, which was the original estimate, then the total target population for Nigeria would match that reported in Table 1, Pg. 11 (8,399,151): 8,041,804 + (952,480 - 595,133) = 8,399,151 We are using the updated figure, because it is more accurate.
+- **D10**: "In Burkina Faso and Nigeria, surveys took place following every cycle of SMC (i.e. three EoC surveys following cycles 2, 3, and 4 in areas with four cycles and cycles 1, 2, 3, and 4 in areas with five cycles) except for in the state of Borno where no survey was conducted following cycle 1." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda, Pg. 15
+- **D13**: Note that this weighted average of post-cycle coverage excludes Borno, due to a lack of data. See additional details in cell note above.

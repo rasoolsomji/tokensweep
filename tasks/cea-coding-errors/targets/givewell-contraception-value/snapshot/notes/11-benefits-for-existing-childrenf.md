@@ -1,0 +1,3 @@
+# Notes: Benefits for existing childrenf
+
+- **A10**: We performed the below analysis as a comparison point to our primary method for calculating the benefits for existing children above. The below is a quick calculation of the units of value from more resources for existing children due to fewer unwanted births based on consumption effects over a lifetime from a prior GiveWell analysis. Key simplifying assumption include grouping several age ranges together and assuming a net of 0 effect on several transitional stages from negative to positive value. We have not dedicated much time to ensuring the accuracy of this analysis as it is only used as an alternative method and point of comparison.

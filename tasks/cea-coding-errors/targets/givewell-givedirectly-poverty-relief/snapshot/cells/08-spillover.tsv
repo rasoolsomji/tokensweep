@@ -1,0 +1,78 @@
+cell	type	value	format	formula	link
+A1	s	What is this? This tab tries to reconstruct the Egger et al. multiplier from the bottom-up, given population census estimates and treatment effects estimated on recipients and non-recipients (Table 1)			
+A2	s	Transfer amount			
+B2	s	BOTEC			
+D2	s	Notes			
+E2	s	Source			
+A3	s	Recipient households			
+B3	n	10500	#,##0		
+E3	s	"We provided one-time cash transfers of about USD 1000 to over 10,500 poor households across 653 randomized villages in rural Kenya", Egger et al. (2022)			
+A4	s	Size of transfer (PPP)			
+B4	n	1871	"$"#,##0		
+E4	s	"These households received a series of three transfers totaling KES 87,000, or USD 1871 PPP (USD 1000 nominal)"			
+A5	s	Total amount transferred			
+B5	n	19645500	"$"#,##0	=B3*B4	
+D5	s	Denominator of the multiplier			
+A6	s	Consumption multiplier			
+A7	s	Recipients			
+A8	s	Average effect on annual consumption, recipients (PPP)			
+B8	n	338	"$"#,##0		
+E8	s	Table 1, column 2			
+A9	s	Median timing of follow-up (months)			
+B9	n	19			
+E9	s	"The 5th/95th percentiles of timing ranged from 12 to 27 months, and the median survey was conducted 19 months after the experimental start month"			
+A10	s	Timing of follow-up (years, rounded)			
+B10	n	2			
+A11	s	Average increase in consumption, recipient households			
+B11	n	676	"$"#,##0	=B10*B8	
+E11	s	"The increase in GDP is fairly stable over time; in fact, we cannot reject that the expenditure response is constant across all quarters (p-value of 0.53)", Egger et al. (2022), page 29			https://givewell.app.box.com/file/1545743635074
+A12	s	Total increase in consumption, recipients			
+B12	n	7098000	"$"#,##0	=B11*B3	
+D12	s	Note: doesn't include asset expenditure			
+A13	s	Non-recipients			
+A14	s	Number of households in sampling frame			
+B14	n	65000	#,##0		
+E14	s	"Our household and enterprise censuses of the study area count 65,383 households and 12,095 non-farm enterprises"			
+A15	s	% of households defined as nearby non-recipients			
+B15	n	0.67	0%		
+E15	s	"We find that nonrecipient households account for 82% of the household contribution to the expenditure multiplier and 85% of the contribution to the income multiplier, both of which are somewhat higher than their share in the local population of 67%"			
+A16	s	Implied number of non-recipient households that were nearby recipient households			
+B16	n	43550	#,##0	=B14*B15	
+A17	s	Implied number of households that i) didn't receive transfers; ii) weren't nearby those that did (i.e. 'pure' controls)			
+B17	n	10950	#,##0	=B14-B3-B16	
+A18	s	Average effect on annual consumption, non-recipients (PPP)			
+B18	n	334	"$"#,##0		
+E18	s	Table 1, column 3			
+A19	s	Average increase in consumption, non-recipient households			
+B19	n	668	"$"#,##0	=B18*B10	
+D19	s	Assume same 2 year follow-up			
+A20	s	Total increase in consumption, non-recipients			
+B20	n	29091400	"$"#,##0	=B19*B16	
+A22	s	Total increase in consumption among recipients + nearby non-recipients			
+B22	n	36189400	"$"#,##0	=B20+B12	
+A23	s	Implied consumption multiplier			
+B23	n	1.842121605	0.00	=B22/B5	
+D23	s	Consumption multiplier in Egger et al. = 2.0. Roughly checks out			
+A25	s	Transfer amount that still needs to be 'explained'			
+B25	n	12547500	"$"#,##0	=B5-B12	
+D25	s	Remainder of the cash transfer that isn't yet accounted for			
+A26	s	Total increase in economic activity if we include this as investment expenditure (metal roofs, farming equipment, radios etc.)			
+B26	n	48736900	"$"#,##0	=B25+B22	
+D26	s	Assume all the transfer which isn't consumed goes towards investment			
+A27	s	Implied total economic multiplier			
+B27	n	2.48081749	0.0	=B26/B5	
+D27	s	Checks out			
+A29	s	Sense checks			
+B31	s	Bottom-up model			
+C31	s	Egger et al.			
+A32	s	Consumption gains to recipients			
+B32	n	0.1456391358	0%	=B12/$B$26	
+C32	n	0.144	0%	=0.8*0.18	
+E32	s	"We find that nonrecipient households account for 82% of the household contribution to the expenditure multiplier and 85% of the contribution to the income multiplier, both of which are somewhat higher than their share in the local population of 67%"\nSee Table 5 - consumption contributes ~2.0 of the 2.5 multiplier, implying a ~80% contribution			
+A33	s	Asset/investment gains to recipients			
+B33	n	0.2574537978	0%	=B25/$B$26	
+C33	n	0.2	0%		
+A34	s	Consumption gains to non-recipients			
+B34	n	0.5969070663	0%	=B20/$B$26	
+C34	n	0.656	0%	=0.8*0.82	
+E34	s	"We find that nonrecipient households account for 82% of the household contribution to the expenditure multiplier and 85% of the contribution to the income multiplier, both of which are somewhat higher than their share in the local population of 67%"\nSee Table 5 - consumption contributes ~2.0 of the 2.5 multiplier, implying a ~80% contribution			

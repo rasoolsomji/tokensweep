@@ -1,0 +1,36 @@
+# Notes: Treatments by location
+
+- **A1**: SCI's planned and past treatment numbers come from http://givewell.org/files/DWDA%202009/SCI/SCI_GLO_Treatment_numbers_2010-2017_and_Targets_17-18_all_countries_updated_030717.xlsx
+- **E18**: To be determined
+- **E25**: See https://docs.google.com/spreadsheets/d/1HZ1rAVk0HKOnSXCMFdWZQucEHJ6vSz5Hkj50kpJ-jTY/edit#gid=1201074212
+- **H25**: These estimates are based on cost data from 2014-2015. See the supplementary calculations below.
+- **B26**: From GiveWell's October 2016 analysis of Deworm the World's cost per treatment, Summary tab, cell K16. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **C26**: From Bihar 2015 Program Report. Treatments occurred in February 2015. (Link: http://files.givewell.org/files/DWDA%202009/DtWI/DtWI_Bihar_2015_Program_report.pdf)
+- **D26**: From the unpublished External Bihar 2016 Costing Model Treatments occurred in March 2016.
+- **B27**: From GiveWell's October 2016 analysis of Deworm the World's cost per treatment, Summary tab, cell I16. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **C27**: From GiveWell's October 2016 analysis of Deworm the World's cost per treatment, Summary tab, cell D18. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **D27**: From the unpublished External Rajasthan 2016 Costing Model Treatments occurred in February 2016.
+- **B28**: From GiveWell's October 2016 analysis of Deworm the World's cost per treatment, Summary tab, cell J16. Note that some treatments included in this figure may have occurred in late 2012. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **C28**: From DtWI's Delhi 2015 Program Report. Treatments occurred in April 2015. (Link: http://files.givewell.org/files/DWDA%202009/DtWI/DtWI_Delhi_2015_program_report.pdf)
+- **H28**: We don't have 2014-2015 cost data from Delhi, so instead use the portion of costs paid for by DtWI across all of DtWI's programs in India that we have 2014-2015 cost data for.
+- **C29**: From GiveWell's October 2016 analysis of Deworm the World's cost per treatment, Summary tab, cell E18. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **D29**: From the unpublished External Madhya Pradesh 2016 Costing Model Treatments occurred in February 2016.
+- **D30**: From the unpublished External Chhattisgarh 2016 Costing Model We use the average of the number of treatments in February 2016 and August 2016 to approximate the total number of children treated. This approximation is likely an underestimate of the total number of children treated.
+- **H30**: We don't have 2014-2015 cost data from Chhattisgarh, so instead use the portion of costs paid for by DtWI across all of DtWI's programs in India that we have 2014-2015 cost data for.
+- **D31**: From the unpublished External Uttar Pradesh 2016 Costing Model We use the average of the number of treatments in February 2016 and August 2016 to approximate the total number of children treated. This approximation is likely an underestimate of the total number of children treated.
+- **H31**: We don't have 2014-2015 cost data from Uttar Pradesh, so instead use the portion of costs paid for by DtWI across all of DtWI's programs in India that we have 2014-2015 cost data for.
+- **A32**: Note: Kenyan treatment numbers are collected by government, and we have not yet tried to check what Deworm the World monitors when they attempt to validate coverage; we find it plausible that schools inflate their reports to some extent. We have done some analysis on verifying the coverage rate of Deworm the World's India programs (see footnote 39 in http://www.givewell.org/international/top-charities/deworm-world-initiative) and have found that it is likely that the number of treatments is over-reported.
+- **B32**: From GiveWell's October 2016 analysis of Deworm the World's cost per treatment, Summary tab, cell Z18. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx) Covers April 2013 - March 2014
+- **C32**: From GiveWell's October 2016 analysis of Deworm the World's cost per treatment, Summary tab, cell X18. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx) Covers mid-2014 to mid-2015.
+- **D32**: From the unpublished External Kenya 2016 Costing Model Treatments occurred in March 2016.
+- **A39**: All cost per treatment information from GiveWell's October 2016 analysis of Deworm the World's cost per treatment. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **C40**: The figures in this column include Deworm the World's costs and costs borne by other funders. The value of government staff time is excluded.
+- **D40**: These estimates are based on cost data from 2014-2015.
+- **A41**: See cells G41 and G45 of the "Summary" tab in GiveWell's October 2016 analysis of Deworm the World's cost per treatment. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **A42**: See cells F41 and F45 of the "Summary" tab in GiveWell's October 2016 analysis of Deworm the World's cost per treatment. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **A43**: See cells D41 and D45 of the "Summary" tab in GiveWell's October 2016 analysis of Deworm the World's cost per treatment. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **A44**: See cells E41 and E45 of the "Summary" tab in GiveWell's October 2016 analysis of Deworm the World's cost per treatment. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **A45**: See cells X41 and X45 of the "Summary" tab in GiveWell's October 2016 analysis of Deworm the World's cost per treatment. (Link: http://www.givewell.org/files/DWDA%202009/DtWI/GiveWell_analysis_of_Deworm_the_World_cost_per_treatment_October_2016.xlsx)
+- **A47**: Treatment numbers come from http://givewell.org/files/DWDA%202009/Sightsavers/Sightsavers_Consolidated_Treatment_Targets_2017-2019.xlsx. When we have separate figures for the number of STH treatments and the number of Schistosomiasis treatments in a single area, we use the larger of the two figures to estimate the total number of treatments.
+- **A55**: Treatment numbers come from the unpublished External Chhattisgarh 2016 Costing Model.
+- **A56**: Treatment numbers come from the unpublished External Uttar Pradesh 2016 Costing Model.

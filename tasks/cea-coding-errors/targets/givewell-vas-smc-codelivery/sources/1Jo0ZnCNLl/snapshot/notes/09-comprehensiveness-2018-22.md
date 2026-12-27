@@ -1,0 +1,23 @@
+# Notes: Comprehensiveness (2018-22)
+
+- **B18** [also B19 B104]: Excluded below due to insignificant spending.
+- **C21** [also C63 C108]: We assume HKI spent the same amount on each round.
+- **B46** [also B59]: HKI told us that its spending in Sierra Leone went exclusively to the country's routine delivery program, rather than VAS campaigns. "It should be noted that not all the funds described below are exclusively supporting VAS campaigns...Some funds from small donations supported operations research efforts in Sierra Leone focusing on integrating gender equity components within the country’s routine delivery system." Pg. 2, HKI VAS 2019 Annual Report. Dr. Rolf Klemm, Vice President of Nutrition, and David Doledec, Regional Vitamin A Supplementation Program Manager, Helen Keller International, conversation with GiveWell, March 30, 2020.
+- **C68**: HKI only supported one campaign in Mali in 2019. See: https://docs.google.com/spreadsheets/d/1RaQvinJik4f9J7AwmWlPHbr8o5sTHA5qEoaaisx7OlM/edit#gid=0.
+- **D74**: HKI has shared a report from an endline evaluation it conducted in Kenya: HKI, Final Evaluation of Every Child Thrives (ECT) Project in Kenya, 2020. This evaluation included a limited coverage survey that assessed VAS coverage in three sub-counties within the eight counties supported by HKI. We have low confidence in the representativeness of these results and thus have not reviewed this report in depth.
+- **A77**: This and the following two rows exclude Sierra Leone, as HKI's spending there went exclusively to routine delivery. See cell note in cells B46 or B59.
+- **A123**: This and the following two rows exclude DRC, due to insignificant spending.
+- **B129**: This does not include non-VAS campaign expenditures
+- **B139** [also B140]: Excluded below because there was no expenditure
+- **C157**: We use the rough assumption that HKI spent the same amount on each round.
+- **D163**: The first rounds of campaigns in Mali in 2021 occurred between July 14 and August 8 for the regions of Segou, Koulikoro and Kayes. See HKI, GiveWell Data Report June 2022, "summary" sheet, Mali The report we saw was about the first round: "Helen Keller INTL has undertaken to conduct a fifth post-campaign coverage survey (PECS) after the SVA campaign held from July 14 to 17, 2021 in Ségou, from August 3 to 6, 2021 in Koulikoro and from August 5 to 8, 2021 in Kayes 2021" HKI, Mali PECS report 2021 (translation) Pg. 10.
+- **D167**: This report is not representative of all HKI-supported Burkina Faso distributions, just the one in Kombissiri. "This study was conducted in two health districts. These are the health district of Kombissiri which is in the health region of the Center South and the health district of Yako which is in the health region of the North. The health district of Kombissiri falls under the HKI intervention zone and that of Yako falls under the UNICEF intervention zone." HKI, Burkina Faso PECS report 2021 (translation), p. 1.
+- **C168**: HKI did not support a round 1 campaign in Cameroon in 2021.
+- **D169**: "The study took place in Côte d'Ivoire in the 72 health districts (DS) for vitamin A and 42 DS for deworming. These different DS are those covered by the SVAD campaign from November 26 to 29, 2021." HKI, Côte d'Ivoire PECS summary report 2021 (translation), p. 2.
+- **D171**: The Guinea PECS was funded by Nutrition International. "This evaluation, entirely funded by NI, places particular emphasis on the analysis of the determinants whose control is essential to solving the problem of low coverage of vitamin A supplementation" Nutrition International, Guinea PECS report 2021 (translation), Pg. 1
+- **D174**: This was a national-level survey. "This study took place in all the regions of the country with the exception of the Diffa region and certain health districts of the Tillabéri region which were excluded for reasons of security and accessibility." HKI, Niger PECS report 2021 (translation) Pg. 13
+- **D175**: This survey was for Akwa Ibom, Benue and Nasarawa states, and did not include Adamawa and Taraba. "Post event Coverage Survey of theHealthcare Integrated Vitamin A Supplementation Delivery (VASD) Exercise in Akwa Ibom, Benue and Nasarawa states, Nigeria." HKI, Nigeria PECS 2021 Report, Pg. 1
+- **C189**: We expect to receive spending information for 2022 after year-end.
+- **D190**: See HKI, post-event coverage survey report, Cameroon, 2022 (translation)
+- **D191**: See HKI, post-event coverage survey report, DRC, 2022 (translation)
+- **D192**: See HKI, post-event coverage survey report, Kenya, 2022

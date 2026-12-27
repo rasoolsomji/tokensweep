@@ -1,0 +1,74 @@
+cell	type	value	format	formula	link
+C1	s	Bihar & UP best guess			
+D1	s	25th-75th percentile range			
+E1	s	Cost-effectiveness over that range			
+B2	s	Number of under-5 household contacts in target population over 2-year implementation period			
+C2	n	420728	#,##0	=sum('Full CEA'!B60:B61)	
+B3	s	Share of contacts reached			
+C3	n	0.6002488544	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED('Full CEA'!B63:B64,'Full CEA'!B60:B61)"),0.6002488543667168)	
+D3	s	45-75%			
+E3	s	6x - 9x			
+B4	s	Cost per under-5 child reached			
+C4	n	34.69194025	"$"#,##0	='Full CEA'!B46	
+D4	s	$25-$45			
+E4	s	6x - 11x			
+B5	s	Total grant amount			
+C5	n	8761154.628	"$"#,##0	=C2*C3*C4	
+B6	s	Among under-5 contacts reached, increase in TPT initiation rate (percentage points)			
+C6	n	0.3629434507	0%	='Full CEA'!B108-'Full CEA'!B102	
+D6	s	15-55pp			
+E6	s	4x - 10x			
+B7	s	Population-level increase in TPT initiation for under-5 child contacts (percentage points)			
+C7	n	0.2178563905	0%	=C3*C6	
+B8	s	Prevalence of TB infection			
+C8	n	0.3	0%	='Full CEA'!B78	
+B9	s	Risk of progression from infection to disease in absence of TPT			
+C9	n	0.19	0%	='Full CEA'!B82	
+B10	s	Effectiveness of TPT in preventing progression from infection to disease			
+C10	n	0.5572314	0%	='Full CEA'!B166*'Full CEA'!B167*'Full CEA'!B168*'Full CEA'!B169	
+D10	s	35-75%			
+E10	s	5x - 10x			
+B11	s	Cases of TB disease averted			
+C11	n	2911.267796	0	=C2*C7*C8*C9*C10	
+B12	s	Case fatality ratio for TB disease in absence of TB treatment			
+C12	n	0.3480207787	0%	='Full CEA'!B164	
+D12	s	25-50%			
+E12	s	6x - 11x			
+B13	s	Overall case fatality ratio, accounting for TB treatment rate			
+C13	n	0.2570290458	0%	=C12*(1-'Full CEA'!B99)+C12*(1-'Full CEA'!B171)*('Full CEA'!B99)	
+B14	s	Deaths averted via prevention of disease progression			
+C14	n	748.2803835	0	=C11*C13	
+B15	s	Adjustment for deaths averted via increased treatment of TB disease			
+C15	n	0.303089266	0%	='Full CEA'!B192	
+A16	n	0.15	0%		
+B16	s	Total number of under-5 deaths directly averted			
+C16	n	975.0761356	0	=C14*(1+C15)	
+A17	s	5x			
+B17	s	Moral weight for averted deaths			
+C17	n	114	#,##0	='Full CEA'!B200	
+B18	s	Initial cost-effectiveness estimate (multiples of cash)			
+C18	n	3.787365567	0.0	=C16*C17/C5/0.00335	
+B19	s	Benefit streams (% of total)			
+B20	s	Direct mortality benefits			
+C20	n	0.47858061	0%	=C16*C17/'Full CEA'!B240	
+B21	s	Morbidity benefits from averted TB disease			
+C21	n	0.01431445239	0%	='Full CEA'!B216/'Full CEA'!B240	
+B22	s	Benefits from averted post-TB sequelae			
+C22	n	0.1703293294	0%	='Full CEA'!B225/'Full CEA'!B240	
+D22	s	3-30%			
+E22	s	6x - 9x			
+B23	s	Long-term increases in income			
+C23	n	0.1476945435	0%	='Full CEA'!B208/'Full CEA'!B240	
+D23	s	4-23%			
+E23	s	7x - 9x			
+B24	s	Cost of illness averted			
+C24	n	0.124825711	0%	='Full CEA'!B231/'Full CEA'!B240	
+B25	s	Benefits for over-5 household contacts			
+C25	n	0.06640195222	0%	='Full CEA'!B236/'Full CEA'!B240	
+B26	s	Additional adjustments			
+B27	s	Adjustment for downstream costs to others and risk of replacing funding from other funders			
+C27	n	-0.04302753281	0%	='Full CEA'!B274/'Full CEA'!B240-1	
+D27	s	-2 - -22%			
+E27	s	6x - 8x			
+B28	s	Final cost-effectiveness (multiples of cash)			
+C28	n	7.573237391	0.0	=C18/C20*(1+C27)	

@@ -1,0 +1,5 @@
+# Notes: Moral weights
+
+- **A2**: GiveWell uses moral weights to make cost-effectiveness comparisons between interventions achieving different types of outcomes (e.g., averting the death of a child from malaria vs. doubling consumption for a year for a very poor household). See this page for a discussion of how GiveWell uses moral weights: https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/comparing-moral-weights In March 2019, GiveWell made an Incubation Grant to IDinsight to support a scaled-up study surveying potential program participants of our top charities about the relative value they place on different good outcomes. (https://www.givewell.org/research/incubation-grants/IDinsight-beneficiary-preferences-march-2019) We discuss the results of the survey on this page: https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/2019-moral-weights-research Additional information on our moral weights in 2020 is available in this document: https://docs.google.com/document/d/1hOQf6Ug1WpoicMyFDGoqH7tmf3Njjc15Z1DGERaTbnI/edit#heading=h.4ezmgjboichq
+- **A3**: Midpoint of IHME age brackets
+- **X3**: Guess

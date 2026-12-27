@@ -1,0 +1,452 @@
+cell	type	value	format	formula	link
+O1	s	Key			
+O2	s	Came from GW CEA			
+A3	s	Untreated mortality			
+C3	s	Gombe			
+E3	s	Used on other sheet?			
+F3	s	Notes			
+G3	s	All values from this sheet used in other sheets are copy/pasted, not linked.  You will need to change the numbers manually!			
+O3	s	Came from Taimaka program data			
+A4	s	Mortality rate in children 6-59 months with age structure of CMAM admissions	#,##0		
+O4	s	Came from Taimaka research			
+A5	s	U5 mortality rate (2019)			
+C5	n	0.0336	0.00%		
+E5	b	FALSE			
+F5	s	This is the rate GW uses for Katsina. Checked 2018 DHS, Gombe 10 year U5 deaths per 1k live births is 1 death higher than Katsina (i.e. basically the same), so presumably this rate is very similar.			
+O5	s	Calculation			
+A6	s	External validity adjustment for current food insecurity situation	#,##0		
+C6	n	1.578947368	0.00	=C130	
+E6	b	FALSE			
+A7	s	Adjusted U5 mortality rate			
+C7	n	0.05305263158	0.00%	=C5*C6	
+E7	b	FALSE			
+F7	s	Calculation from GW			
+A8	s	Proportion of under-5 deaths that occur in children 6-59 months			
+C8	n	0.63	0%		
+E8	b	FALSE			
+A9	s	Annualized mortality rate of children 6-59 months, 2019			
+C9	n	0.03713684211	0.00%	=(60/54)*C8*C7	
+E9	b	TRUE			
+F9	s	This is a calculation from GW that I don't fully understand - why is there a 60/54 adjustment? Used in ceiling analysis scratch.			
+A11	s	Mortality age weighting factor for deaths occurring 6-11 months	#,##0		
+C11	n	1.74454828660436	#,##0.00		
+E11	b	FALSE			
+F11	s	GW adjustment based on microdata from several different countries (including Nigeria) averaged together. Not entirely sure why not just using Nigeria data, but matching GW here for simplicity.			
+A12	s	Mortality age weighting factor for deaths occurring 12-23 months	#,##0		
+C12	n	1.05919003115265	#,##0.00		
+E12	b	FALSE			
+A13	s	Mortality age weighting factor for deaths occurring 24-35 months	#,##0		
+C13	n	1.04361370716511	#,##0.00		
+E13	b	FALSE			
+A14	s	Mortality age weighting factor for deaths occurring 36-47 months	#,##0		
+C14	n	0.623052959501558	#,##0.00		
+E14	b	FALSE			
+A15	s	Mortality age weighting factor for deaths occurring 48-59 months	#,##0		
+C15	n	0.529595015576324	#,##0.00		
+E15	b	FALSE			
+A16	s	Estimated annual mortality rate for children 6-11 months	#,##0		
+C16	n	0.06478701426	0.00%	=C$9*C11	
+E16	b	FALSE			
+F16	s	Calculation from GW			
+A17	s	Estimated annual mortality rate for children 12-23 months	#,##0		
+C17	n	0.03933497295	0.00%	=C$9*C12	
+E17	b	FALSE			
+A18	s	Estimated annual mortality rate for children 24-35 months	#,##0		
+C18	n	0.03875651746	0.00%	=C$9*C13	
+E18	b	FALSE			
+A19	s	Estimated annual mortality rate for children 36-47 months	#,##0		
+C19	n	0.02313821938	0.00%	=C$9*C14	
+E19	b	FALSE			
+A20	s	Estimated annual mortality rate for children 48-59 months	#,##0		
+C20	n	0.01966748647	0.00%	=C$9*C15	
+E20	b	FALSE			
+A21	s	Age breakdown at admission - 6-11 months			
+C21	n	0.3649	0.00%	=Main!B17	
+E21	b	FALSE			
+F21	s	From inputs, main sheet			
+A22	s	Age breakdown at admission - 12-23 months			
+C22	n	0.4766	0.00%	=Main!B18	
+E22	b	FALSE			
+F22	s	From inputs, main sheet			
+A23	s	Age breakdown at admission - 24-35 months			
+C23	n	0.1283	0.00%	=Main!B19	
+E23	b	FALSE			
+F23	s	From inputs, main sheet			
+A24	s	Age breakdown at admission - 36-47 months			
+C24	n	0.0204	0.00%	=Main!B20	
+E24	b	FALSE			
+F24	s	From inputs, main sheet			
+A25	s	Age breakdown at admission - 48-59 months			
+C25	n	0.0098	0.00%	=Main!B21	
+E25	b	FALSE			
+F25	s	From inputs, main sheet			
+A26	s	Avg. mortality rate in children 6-59 months w/ CMAM admissions age distribution			
+C26	n	0.04802505184	0.00%	=sumproduct(C16:C20,C21:C25)	
+E26	b	FALSE			
+F26	s	Calculation from GW			
+A28	s	Prevalence of MAM and SAM			
+F28	s	This calculation could be simplified b/c GW doesn't use the external validity adjustment they provision for in their sheet (and which we remove as a result here). Could skip complicated weighting on line 29 and just go straight to calculations on lines 31+32.			
+A29	s	Prevalence of untreated acute malnutrition (MAM and SAM) in children 6-59 months	#,##0		
+C29	n	0.06052987676	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("(C144+C145)*(1-(average.weighted(C161,C144,C162,C145)))"),0.0605298767596844)	
+E29	b	FALSE			
+F29	s	Calculation from GW, based on Taimaka program data - see below.			
+A30	s	Prevalence of non-malnourished and treated malnourished children 6-59 months			
+C30	n	0.9394701232	0.00%	=1-C29	
+E30	b	FALSE			
+F30	s	Calculation from GW			
+A31	s	Prevalence of untreated SAM in children 6-59 months			
+C31	n	0.01505045229	0.00%	=C144*(1-C161)	
+E31	b	TRUE			
+F31	s	Calculation from GW. Used in ceiling analysis scratch.			
+A32	s	Prevalence of untreated MAM in children 6-59 months			
+C32	n	0.04547942447	0.00%	=C29-C31	
+E32	b	TRUE			
+F32	s	Calculation from GW. Used in ceiling analysis scratch.			
+E33	b	FALSE			
+A34	s	Mortality rate of untreated children by nutritional status	#,##0		
+E34	b	FALSE			
+A35	s	Mortality ratio for children 6-59 months with untreated SAM compared to non-malnourished and treated malnourished children			
+C35	n	6.39	0.00		
+E35	b	FALSE			
+A36	s	Mortality ratio for children 6-59 months with untreated MAM compared to non-malnourished and treated malnourished children 			
+C36	n	2.44	0.00		
+E36	b	FALSE			
+A37	s	Mortality ratio for children 6-59 months with untreated acute malnutrition (MAM and SAM) compared to non-malnourished and treated malnourished children			
+C37	n	3.42214782	0.00	=IFERROR(__xludf.DUMMYFUNCTION("average.weighted(C35:C36,C31:C32)"),3.4221478203735995)	
+E37	b	FALSE			
+F37	s	Calculation from GW. Higher overall mortality ratio than appears in original GW sheet because higher ratio of untreated SAM:MAM in our prevalence/coverage data.			
+A38	s	Annual all-cause mortality rate of non-malnourished and treated malnourished children 6-59 months 			
+C38	n	0.04188429818	0.00%	=C26/(C29*C37+C30)	
+E38	b	FALSE			
+F38	s	Calculation from GW.			
+A39	s	Annual all-cause mortality rate of children 6-59 months with untreated SAM	#,##0		
+C39	n	0.2676406653	0.00%	=C38*C35	
+E39	b	TRUE			
+F39	s	Calculation from GW. Higher than rate in GW CEA, but not crazily so. Is higher b/c baseline mortality rate for non-malnourished is higher, b/c mortality rate is same but prevalence is lower (again, not all that confident in our prevalence data). Used on main sheet and in ceiling analysis scratch.			
+A40	s	Annual all-cause mortality rate of children 6-59 months with untreated MAM			
+C40	n	0.1021976875	0.00%	=C38*C36	
+E40	b	TRUE			
+F40	s	Calculation from GW. Higher than rate in GW CEA, but not crazily so. Is higher b/c baseline mortality rate for non-malnourished is higher, b/c mortality rate is same but prevalence is lower (again, not all that confident in our prevalence data). Used on main sheet and in ceiling analysis scratch.			
+A42	s	Percent of total mortality occurring in non-malnourished children 6-59 months 			
+C42	n	0.819344181	0.00%	=(C38*C30)/((C38*C30)+(C40*C32)+(C39*C31))	
+E42	b	FALSE			
+F42	s	Calculation from GW. End up seeing a lot higher % of mortality coming from non-malnourished kids, I think b/c our prevalence is way lower.			
+A43	s	Percent of total mortality occurring in SAM children 6-59 months 			
+C43	n	0.08387524654	0.00%	=(C39*C31)/((C38*C30)+(C40*C32)+(C39*C31))	
+E43	b	FALSE			
+F43	s	Calculation from GW			
+A44	s	Percent of total mortality occurring in MAM children 6-59 months 			
+C44	n	0.09678057251	0.00%	=(C40*C32)/((C38*C30)+(C40*C32)+(C39*C31))	
+E44	b	FALSE			
+F44	s	Calculation from GW			
+A48	s	Treatment Effect			
+F48	s	GW gets treatment effect estimates from Table 10 of Roodman's paper. Unfortunately, these estimates are way too small of a change in WHZ relative to our program to be realistic estimates of risk ratios. We want to estimate much larger changes, so we need to try a difference approach.			https://files.givewell.org/files/DWDA%202009/Interventions/Nutrition/Roodman_associationbetweenanthropometryandmortalityinchildren_2022.pdf
+F49	s	The problem is that Roodman's underlying statistical processes aren't things we can recreate, so we have to very roughly try to proxy treatment effect using the data he does make available. We attempt to do this using risk ratios from Table 9, was the 'wfh low' and 'wfh high' values are roughly analogous to our program changes (more so for SAM than MAM admittedly). We make crude adjustments from here - this may underestimate or overestimate treatment effect (I am not sure) b/c I do not expect risk ratios to be linearly distributed and thus this method of estimation is not producing correct results.			
+F50	s	Notably this also assumes that the numbers from table 9 and table 10 are otherwise interchangeable (in terms of statistical processes by which they are generated) - this appears to be true, but not something I am sure of.			
+A51	s	Average SAM WHZ on admission, all non-excluded patients			
+C51	n	-3.527			
+E51	b	FALSE			
+F51	s	As of 3/22/24. Includes defaulters, deaths, etc.			
+A52	s	Average SAM WHZ on exit, all non-excluded patients			
+C52	n	-0.325			
+E52	b	FALSE			
+F52	s	As of 3/22/24. Includes defaulters, deaths, etc.			
+A53	s	Average gain			
+C53	n	3.202		=abs(C51-C52)	
+E53	b	FALSE			
+A54	s	Roodman, Table 9 estimated risk ratio, SAM			
+C54	n	6.39			
+E54	b	FALSE			
+A55	s	Roodman, WHZ-low, Table 9, SAM			
+C55	n	-3.57			
+E55	b	FALSE			
+A56	s	Roodman, WHZ-high, Table 9, SAM			
+C56	n	-0.16			
+E56	b	FALSE			
+A57	s	Average gain			
+C57	n	3.41		=abs(C55-C56)	
+E57	b	FALSE			
+A58	s	Adjusted estimated risk ratio, SAM			
+C58	n	6.000228739	0.00	=C54*C53/C57	
+E58	b	TRUE			
+F58	s	Adjusted based on ratio between our observed average gain and Roodman's average gain. Used in main sheet.			
+A60	s	Average MAM WHZ on admission, all non-excluded patients			
+C60	n	-2.129			
+E60	b	FALSE			
+F60	s	As of 3/22/24. Includes defaulters, deaths, etc.			
+A61	s	Average MAM WHZ on exit, all non-excluded patients			
+C61	n	-0.617			
+E61	b	FALSE			
+F61	s	As of 3/22/24. Includes defaulters, deaths, etc.			
+A62	s	Average gain			
+C62	n	1.512		=abs(C60-C61)	
+E62	b	FALSE			
+A63	s	Roodman, Table 9 estimated risk ratio, MAM			
+C63	n	2.44			
+E63	b	FALSE			
+A64	s	Roodman, WHZ-low, Table 9, MAM			
+C64	n	-2.39			
+E64	b	FALSE			
+A65	s	Roodman, WHZ-high, Table 9, MAM			
+C65	n	-0.16			
+E65	b	FALSE			
+A66	s	Average gain			
+C66	n	2.23		=abs(C64-C65)	
+E66	b	FALSE			
+A67	s	Adjusted estimated risk ratio, MAM			
+C67	n	1.65438565	0.00	=C63*C62/C66	
+E67	b	TRUE			
+F67	s	Used in main sheet. Notably, this is actually slightly less than the benefit estimated in Table 10 for Roodman for normal MAM treatment (going from -2.39 -> -1.61, a much smaller change), which to me implies that this esimation method is probably overly downward adjusting the risk ratios			
+A69	s	Caseload/Treatment Change			
+A70	s	Projected number of cases treated by Taimaka			
+B70	s	Average			
+C70	n	2025			
+D70	n	2026			
+E70	n	2027			
+A71	s	Total caseload per year			
+B71	n	25000	0	=AVERAGE(C71:E71)	
+C71	n	15000			
+D71	n	25000			
+E71	n	35000			
+A72	s	Number of MAM cases treated, avg. 2023-2025			
+B72	n	0			
+C72	n	0			
+D72	n	0			
+E72	n	0			
+A73	s	Number of SAM cases treated, avg. 2023-2025			
+B73	n	25000		=average(C73:E73)	
+C73	n	15000		=C71	
+D73	n	25000		=D71	
+E73	n	35000		=E71	
+A75	s	Estimated counterfactual number treated by government in absence of Taimaka			
+B75	s	Average			
+C75	n	2023			
+D75	n	2024			
+E75	n	2025			
+F75	s	These are really guesstimates based on observations of government programming, not much else. Came up with a # of kids I thought would be realistic for gov to treat, held that steady and divided by our caseload to come up with %.			
+A76	s	Percentage of cases that Taimaka treats that would be treated without Taimaka (MAM)			
+A77	s	Percentage of cases that Taimaka treats that would be treated without Taimaka (SAM)			
+B77	n	0.02253968254	0.00%	=average(C77:E77)	
+C77	n	0.03333333333	0.00%	=500/C73	
+D77	n	0.02	0.00%	=500/D73	
+E77	n	0.01428571429	0.00%	=500/E73	
+A79	s	Cases treated w/ Taimaka			
+F79	s	This matches GW's methodology, just simplifies the steps in the calculation. (see 'Treatment Change' sheet in their main model)			
+A80	s	MAM cases who would have received no treatment			
+B80	n	0	0	=B72*(1-B76)	
+E80	b	TRUE			
+F80	s	Used in main model.			
+A81	s	SAM cases who would have received no treatment			
+B81	n	24436.50794	0	=B73*(1-B77)	
+E81	b	TRUE			
+F81	s	Used in main model.			
+A82	s	MAM cases who would have received gov treatment			
+B82	n	0	0	=B72*B76	
+E82	b	TRUE			
+F82	s	Used in main model.			
+A83	s	SAM cases who would have received gov treatment			
+B83	n	563.4920635	0	=B73*B77	
+E83	b	TRUE			
+F83	s	Used in main model.			
+A85	s	Children treated w/ Taimaka			
+A86	s	Ratio of children treated to total cases treated			
+B86	n	0.95	0%		
+E86	b	FALSE			
+F86	s	i.e., 95% of cases treated are unique children, not repeat cases, in a given year. This is what GiveWell uses for Nigeria - strikes me as very optimistic.			
+A87	s	MAM children who would have received no treatment			
+B87	n	0	0	=B$86*B80	
+E87	b	TRUE			
+F87	s	Used in main model.			
+A88	s	SAM children who would have received no treatment			
+B88	n	23214.68254	0	=B$86*B81	
+E88	b	TRUE			
+F88	s	Used in main model.			
+A89	s	MAM children who would have received gov treatment			
+B89	n	0	0	=B$86*B82	
+E89	b	TRUE			
+F89	s	Used in main model.			
+A90	s	SAM children who would have received gov treatment			
+B90	n	535.3174603	0	=B$86*B83	
+E90	b	TRUE			
+F90	s	Used in main model.			
+A97	s	Supplementary Calculations			
+A98	s	Food Insecurity Adjustment			
+C98	s	Gombe IPC Classification			
+F98	s	From FEWS net data for Nigeria. Mirrors research + calculation GW did.			
+A99	n	42005	mmm yyyy		
+C99	n	1			
+E99	b	FALSE			
+A100	n	42095	mmm yyyy		
+C100	n	1			
+E100	b	FALSE			
+A101	n	42186	mmm yyyy		
+C101	n	1			
+E101	b	FALSE			
+A102	n	42278	mmm yyyy		
+C102	n	1			
+E102	b	FALSE			
+A103	n	42401	mmm yyyy		
+C103	n	1			
+E103	b	FALSE			
+A104	n	42522	mmmm yyyy		
+C104	n	1			
+E104	b	FALSE			
+A105	n	42644	mmm yyyy		
+C105	n	1			
+E105	b	FALSE			
+A106	n	42767	mmm yyyy		
+C106	n	1			
+E106	b	FALSE			
+A107	n	42887	mmm yyyy		
+C107	n	2			
+E107	b	FALSE			
+A108	n	43009	mmm yyyy		
+C108	n	1			
+E108	b	FALSE			
+A109	n	43132	mmm yyyy		
+C109	n	1			
+E109	b	FALSE			
+A110	n	43252	mmm yyyy		
+C110	n	1			
+E110	b	FALSE			
+A111	n	43617	mmm yyyy		
+C111	n	1			
+E111	b	FALSE			
+A112	n	43862	mmm yyyy		
+C112	n	1			
+E112	b	FALSE			
+A113	n	44105	mmm yyyy		
+C113	n	1			
+E113	b	FALSE			
+A114	n	44228	mmm yyyy		
+C114	n	1			
+E114	b	FALSE			
+A115	n	44348	mmm yyyy		
+C115	n	2			
+E115	b	FALSE			
+F115	s	In some of these, only part of the state was coded as 'stressed' - I chose the score based on the score of the LGAs we are implementing in			
+A116	n	44470	mmm yyyy		
+C116	n	1			
+E116	b	FALSE			
+A117	n	44593	mmm yyyy		
+C117	n	2			
+E117	b	FALSE			
+A118	n	44713	mmm yyyy		
+C118	n	2			
+E118	b	FALSE			
+A119	n	44835	mmm yyyy		
+C119	n	1			
+E119	b	FALSE			
+A121	s	Annual averages			
+A122	n	2015			
+C122	n	1		=AVERAGE(C99:C102)	
+E122	b	FALSE			
+A123	n	2016			
+C123	n	1		=average(C103:C105)	
+E123	b	FALSE			
+A124	n	2017			
+C124	n	1.333333333	0.0	=average(C106:C108)	
+E124	b	FALSE			
+A125	n	2018			
+C125	n	1		=average(C109:C110)	
+E125	b	FALSE			
+A126	n	2019			
+C126	n	1		=C111	
+E126	b	FALSE			
+A127	n	2020			
+C127	n	1		=average(C112:C113)	
+E127	b	FALSE			
+A128	s	2015-2020			
+C128	n	1.055555556	0.00	=average(C122:C127)	
+E128	b	FALSE			
+A129	n	2022			
+C129	n	1.666666667	0.00	=average(C117:C119)	
+E129	b	FALSE			
+A130	s	Ratio of 2022 to 2015-2020 average			
+C130	n	1.578947368	0.00	=C129/C128	
+E130	b	FALSE			
+A132	s	GAM Prevalence			
+F132	s	From our mass MUAC screenings. Undercounts prevalence in terms of how we admit cases, b/c we also use WFH. 			
+A133	s	SAM children 6-59 months, MUAC, February screening			
+C133	n	208			
+E133	b	FALSE			
+A134	s	MAM children 6-59 months, MUAC, February screening			
+C134	n	698			
+E134	b	FALSE			
+A135	s	Healthy children 6-59 months, MUAC, February screening			
+C135	n	9039			
+E135	b	FALSE			
+A136	s	Proxy SAM prevalence - February 2024			
+C136	n	0.02091503268	0.00%	=C133/sum(C133:C135)	
+E136	b	FALSE			
+A137	s	Proxy MAM prevalence - February 2024			
+C137	n	0.07018602313	0.00%	=C134/sum(C133:C135)	
+E137	b	FALSE			
+A138	s	SAM children 6-59 months, MUAC, October screening			
+C138	n	825			
+E138	b	FALSE			
+A139	s	MAM children 6-59 months, MUAC, October screening			
+C139	n	1891			
+E139	b	FALSE			
+A140	s	Healthy children 6-59 months, MUAC, October screening			
+C140	n	17406			
+E140	b	FALSE			
+A141	s	Proxy SAM prevalence - October 2023			
+C141	n	0.04099990061	0.00%	=C138/sum(C138:C140)	
+E141	b	FALSE			
+A142	s	Proxy MAM prevalence - October 2023			
+C142	n	0.09397674187	0.00%	=C139/sum(C138:C140)	
+E142	b	FALSE			
+A144	s	Best SAM prevalence estimate			
+C144	n	0.03095746664	0.00%	=AVERAGE(C136,C141)	
+E144	b	FALSE			
+A145	s	Best MAM prevalence estimate			
+C145	n	0.0820813825	0.00%	=average(C137,C142)	
+E145	b	FALSE			
+A147	s	Coverage			
+F147	s	Generally skeptical of this way of calculating coverage. Point in time nature feels off.			
+A148	s	Ever-enrolled SAM children 6-59 months, MUAC, February screening			
+C148	n	124			
+E148	b	FALSE			
+F148	s	From our mass MUAC screenings. No WFH included, which probably skews this coverage estimate higher than reality, as my guess is we have better coverage for MUAC cases than WFH cases b/c that is what CMs screen for. Also probably not enough data points over the course of a full year for an accurate estimate (e.g., I expect coverage to be lower in like August but we don't have data for that). Feb is probably lowest caseload (and thus best coverage) and so worry that data point is disproportionately dragging up coverage.			
+A149	s	Never-enrolled SAM children 6-59 months, MUAC, February screening			
+C149	n	84			
+E149	b	FALSE			
+A150	s	Ever-enrolled MAM children 6-59 months, MUAC, February screening			
+C150	n	325			
+E150	b	FALSE			
+A151	s	Never-enrolled MAM children 6-59 months, MUAC, February screening			
+C151	n	373			
+E151	b	FALSE			
+A152	s	Proxy SAM coverage - February 2024			
+C152	n	0.5961538462	0.00%	=C148/(C148+C149)	
+E152	b	FALSE			
+A153	s	Proxy MAM coverage - February 2024			
+C153	n	0.4656160458	0.00%	=C150/(C150+C151)	
+E153	b	FALSE			
+A154	s	Ever-enrolled SAM children 6-59 months, MUAC, October screening			
+C154	n	356			
+E154	b	FALSE			
+A155	s	Never-enrolled SAM children 6-59 months, MUAC, October screening			
+C155	n	469			
+E155	b	FALSE			
+A156	s	Ever-enrolled MAM children 6-59 months, MUAC, October screening			
+C156	n	806			
+E156	b	FALSE			
+A157	s	Never-enrolled MAM children 6-59 months, MUAC, October screening			
+C157	n	1085			
+E157	b	FALSE			
+A158	s	Proxy SAM coverage - October 2023			
+C158	n	0.4315151515	0.00%	=C154/(C154+C155)	
+E158	b	FALSE			
+A159	s	Proxy MAM coverage - October 2023			
+C159	n	0.4262295082	0.00%	=C156/(C156+C157)	
+E159	b	FALSE			
+A161	s	Best SAM coverage estimate			
+C161	n	0.5138344988	0.00%	=average(C152,C158)	
+E161	b	TRUE			
+F161	s	Used in mortality ceiling analysis scratch.			
+A162	s	Best MAM coverage estimate			
+C162	n	0.445922777	0.00%	=average(C153,C159)	
+E162	b	TRUE			
+F162	s	Used in mortality ceiling analysis scratch.			

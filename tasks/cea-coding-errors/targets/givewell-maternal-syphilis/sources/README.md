@@ -1,0 +1,9 @@
+# Source workbooks
+
+Snapshots of the public spreadsheets this target cites. Each folder has the same layout as the target's own `snapshot/`, so the tools work on it: for example `python3 tools/trace.py $T/sources/<folder> 'Tab!A1'`, or `grep` its `snapshot/cells/*.tsv`. They are here so that an entered value can be compared with the sheet it was taken from. They are not themselves being audited in this target. Each was downloaded on the date in its `snapshot/meta.json` (`fetched`), which may be later than the date the value was copied from it.
+
+| Folder | Workbook | Tabs (cells), and the tab each cited link points at | Cited from |
+|---|---|---|---|
+| `17ivGP0KAT` | [GiveWell CEA of Evidence Action technical assistance to Liberia for syphilis screening and treatment (public)](https://docs.google.com/spreadsheets/d/17ivGP0KATv32vfrUCLzXUuoerXAkMXKkciLv-B_WwE8) | Assumptions (211), Treatment effects (66), Benefits (372), Results (70), Benefits - pessimistic (327), Benefits - optimistic (327), Costs (435), Costs - pessimistic (410), Costs - optimistic (410). Links: gid 0 is "Assumptions" | Main CEA!A82 |
+| `1KlSzolcr1` | [GiveWell, EA maternal syphilis IV/EV adjustments (public)](https://docs.google.com/spreadsheets/d/1KlSzolcr1_6UO_n41qI9ugM-MnSWktafqhflBoo57Rg) | IV adjustments (47), Congenital syphilis results (25), EV adjustments (39) | Treatment effects!D18 |
+| `1Kq6iHSQFr` | [2022 GiveWell cost-effectiveness analysis — version 4](https://docs.google.com/spreadsheets/d/1Kq6iHSQFr3eRz1p9KclHuJTQiaJYkpViOyneSd9KCJc) | Start here (37), Moral weights and discount rate (125), AMF (1034), GiveDirectly (124), Deworm the World (1083), END Fund (719), SCI Foundation (1890), Sightsavers (2859), Malaria Consortium (1381), Helen Keller International (1623), New Incentives (547), Value of counterfactual spendin (119), Supplemental intervention-level (1060) | Main CEA!E109, Main CEA!E110, Main CEA!E116 |

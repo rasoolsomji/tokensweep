@@ -1,0 +1,117 @@
+cell	type	value	format	formula	link
+A1	s	Program costs			
+C1	s	Notes			
+A2	s	Voucher distribution cost per HH			
+A3	s	Calendar/vouchers production cost			
+B3	n	2	"$"#,##0		
+C3	s	Guess, assuming single-paged calendar similar to Dupas et al. 2023			
+A4	s	Cost per household (HH)			
+B4	n	0.1	"$"#,##0.00		
+C4	s	Guess. Assuming vouchers are distributed as part of water treatment supply chain cost (see below) at minimal additional cost			
+A5	s	Total cost per HH calendar/vouchers distribution (annualized)			
+B5	n	1.4	"$"#,##0.00	=(B3+B4)*(12/18)	
+C5	s	Assumes 18-month calendar			
+A6	s	Calendar/vouchers production cost as % of total cost			
+B6	n	0.9523809524	0%	=(B3*12/18)/B5	
+C6	s	Not used in calcs, for interpretation purposes only			
+A7	s	Water treatment redemption cost per HH			
+A8	s	Per-clinic supply chain costs (monthly)			
+B8	n	33.33333333	"$"#,##0	=100/3	
+C8	s	Guess, based on a rough assumption of quarterly $100 additional marginal cost of including WaterGuard bottles in overall MoH supply chain logistics and/or separate delivery by NGO.			
+A9	s	Eligible HH covered per clinic			
+B9	n	1621.251064	#,##0	=50227709/Vouchers!B3/(2943+1012)*0.6	
+C9	s	Rough estimate based on dividing Kenya  population (50M) by household size (4.7) by total number of health centres and medical clinics (3955), multiplied by a guess that 60% of households have U5s. We assume this intervention would be targeted to contexts where a high percentage of houeholds regularly use health clinic services.			
+A10	s	Voucher redemption rate (%)			
+B10	n	0.4392522936	0%	=average(419/872,39.8%)	
+C10	s	Guess, simple mean average of Dupas et al. 2023 and Dupas et al. 2016			
+A11	s	Distribution cost per redeeming HH (monthly)			
+B11	n	0.04680739086	"$"#,##0.00	=B8/(B9*B10)	
+C11	s	Calc			
+A12	s	Cost per bottle (month-long treatment)			
+B12	n	0.2634996706	"$"#,##0.00	=B35	
+C12	s	Guess, see estimate below			
+A13	s	HH transport / opportunity cost to redeem voucher (monthly)			
+B13	n	0.5	"$"#,##0.00	=1/2	
+C13	s	Guess, based on Kenya average clinic distance of 4km from HH (assume $1 transport / opportunity cost), divided by 2 to account for 50% of visits otherwise occuring due to antenatal care check-up, sick child, etc.			
+A14	s	Water treatment cost per redeeming HH (annualized)			
+B14	n	9.723684738	"$"#,##0.00	=(B11+B12+B13)*12	
+C14	s	Calc			
+A15	s	WaterGuard treatment cost as % of total cost			
+B15	n	0.3251849615	0%	=(B12*12)/B14	
+C15	s	Not used in calcs, for interpretation purposes only			
+A16	s	Intervention cost per person served (i.e., person's HH offered voucher)			
+A17	s	Average HH size			
+B17	n	4.7	#,##0.0		
+C17	s	Standard GW input			https://docs.google.com/spreadsheets/d/1OnKTKE8x2KgJJqJBrZdTVBnX8kkobhR8FCw6RlBN_xM/edit
+A18	s	Voucher distribution cost per person (annualized)			
+B18	n	0.2978723404	"$"#,##0.00	=B5/B17	
+C18	s	Calc			
+A19	s	Water treatment cost per person (annualized)			
+B19	n	0.9087554943	"$"#,##0.00	=B14*B10/B17	
+C19	s	Calc			
+A20	s	Annual cost per person served (i.e., person's HH offered voucher)			
+B20	n	1.206627835	"$"#,##0.00	=sum(B18:B19)	
+C20	s	Calc			
+A21	s	Government cost per person served (i.e., person's HH offered voucher)			
+A22	s	Storage/Staff time per HH calendar/vouchers distribution (annualized)			
+B22	n	0.06666666667	"$"#,##0.00	=0.1*(12/18)	
+C22	s	Rough guess based on $0.10 per distribution every 18 months			
+A23	s	Storage/Staff time per water treatment distributed (annualized)			
+B23	n	1.2	"$"#,##0.00	=0.1*12	
+C23	s	Rough guess based on $0.10 per monthly treatment distributed			
+A24	s	Annual govt. cost per person served (i.e., person's HH offered voucher)			
+B24	n	0.593769419	"$"#,##0.00	=B22+B23*B10	
+C24	s	Calc			
+A25	s	Estimated cost per 150mL WaterGuard bottle			
+A26	s	Source			
+B26	s	Price (unadjusted)			
+C26	s	Year			
+D26	s	Country			
+E26	s	Weight (see cell note)			
+F26	s	Notes			
+A27	s	Kremer et al. 2011			https://www.poverty-action.org/sites/default/files/publications/chlorinedispensers.pdf
+B27	n	0.3	"$"#,##0.00		
+C27	s	2004-2010			
+D27	s	Kenya			
+E27	n	2			
+F27	s	Market price			
+A28	s	Albert et al. 2010			https://pubs.acs.org/doi/pdf/10.1021/es1000566
+B28	n	0.1333333333	"$"#,##0.00	=0.8/6	
+C28	s	2008-2009			
+D28	s	Kenya			
+E28	n	2			
+F28	s	Estimated market price			
+A29	s	Blum et al. 2014			https://doi.org/10.3390/w6071873
+B29	n	0.21	"$"#,##0.00		
+C29	n	2011			
+D29	s	Kenya			
+E29	n	2			
+F29	s	Market price			
+A30	s	Kenya, Wholesale price list, 2022			https://files.givewell.org/files/DWDA%202009/Interventions/Water/Wholesale_pricelist_year_2022.pdf
+B30	n	0.266	"$"#,##0.00		
+C30	n	2022			
+D30	s	Kenya			
+E30	n	5			
+F30	s	Wholesale price			
+A31	s	Luoto et al. 2012			http://faculty.haas.berkeley.edu/levine/Papers/Learning%20to%20dislike%20POU.pdf
+B31	n	0.115942029	"$"#,##0.00	=8/69	
+C31	n	2009			
+D31	s	Bangladesh	"$"#,##0.00		
+E31	n	3			
+F31	s	Market price			
+A32	s	Dupas et al. 2016			https://science.sciencemag.org/content/353/6302/889
+B32	n	0.1941666667	"$"#,##0.00	=2.33/12	
+C32	s	2007-2008			
+D32	s	Kenya			
+E32	n	3			
+F32	s	Unclear market/wholesale price, assuming wholesale based on Dupas et al. 2023			
+A33	s	Dupas et al. 2023			https://web.stanford.edu/~pdupas/Malawi_Safe_Water.pdf
+B33	n	0.45	"$"#,##0.00		
+C33	s	2018-2019			
+D33	s	Malawi			
+E33	n	5			
+F33	s	Wholesale price			
+A34	s	Averaged:			
+B34	n	0.2384917184	"$"#,##0.00	=average(B27:B33)	
+A35	s	Weighted averaged:			
+B35	n	0.2634996706	"$"#,##0.00	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B27:B33,E27:E33)"),0.26349967061923585)	

@@ -1,0 +1,31 @@
+# Notes: CEA
+
+- **B5**: CHAI, Responses to GiveWell questions, 2026 (unpublished)
+- **C5**: https://data.humdata.org/dataset/cod-ab-lao
+- **D5**: https://data.humdata.org/dataset/cod-ab-cog
+- **E5**: https://data.humdata.org/dataset/cod-ab-sle
+- **F5**: https://data.humdata.org/dataset/cod-ab-lbr
+- **G5**: https://data.humdata.org/dataset/cod-ab-ssd Download dataset to see list of regions
+- **H5**: https://data.humdata.org/dataset/cod-ab-gin
+- **I5**: https://data.humdata.org/dataset/cod-ab-ago
+- **J5**: https://data.humdata.org/dataset/cod-ab-ner
+- **K5**: https://data.humdata.org/dataset/cod-ab-som
+- **L5**: https://data.humdata.org/dataset/cod-ab-tcd
+- **M5**: https://data.humdata.org/dataset/cod-ab-afg
+- **N5**: https://data.humdata.org/dataset/cod-ab-mmr
+- **O5**: https://data.humdata.org/dataset/cod-ab-nga
+- **P5**: https://data.humdata.org/dataset/cod-ab-png
+- **A7**: We believe the majority of costs come from the administrative level targeted. We apply this multiplier so that places with higher populations / region have higher estimated costs, but at a smaller than 1:1 relationship. The magnitude of this multiplier is a guess.
+- **A11**: IHME GBD2023 estimate
+- **B12**: "In 2021, there were a total of 1,269 health facilities including eight central hospitals, 29 army and 5 police hospitals, 17 provincial hospitals, 135 district hospitals and 1,075 health centers." https://www.jointlearningnetwork.org/wp-content/uploads/2021/12/LAO-PDR-JLN-Gov-Spending.pdf This was the most recent published estimate we could find. This estimate assumes uniformity in catchment areas, which we haven't validated. We think there are reasons this could be higher or lower.
+- **C12** [also D12 E12 F12 G12 H12 I12 J12 K12 L12 M12 N12 O12 P12]: Set to 100% because this column represents a theoretical national-scale program. This is somewhat arbitrary, as costs would scale with program scope.
+- **A15**: Average of Mozambique, Tanzania and Ethiopia "base" estimates. See Table 3: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0258354#sec010
+- **A16**: The ‘Mortality reduction from non-vaccine commodities’ effect size is based on a modelling study rather than direct evidence. We apply a smaller downward adjustment to the national-level BOTECs because we assume that this RCT could provide additional evidence that would make us more confident in the outcome. This is a subjective adjustment that we may update in future.
+- **A17**: The modelling study is based on three countries in SSA, but we aren't sure how these may compare to other countries (particularly with different disease burdens). This is a subjective adjustment that we may update in future.
+- **A19**: This estimate implicitly assumes no counterfactual growth in population, or decrease in mortality over the time period. We assume these are roughly offsetting, but we would refine this estimate if considering specific locations in future.
+- **A20**: This is a guess, intended to capture the slower implementation rollout that may happen in some countries, but also the fact that even with domestic support for eLMIS, additional support may be needed in some contexts to ensure high fidelity.
+- **A21**: Discount for temporal uncertainty. See GiveWell's moral weights and discount rate: https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420#gid=1087538420&range=34:34
+- **A27**: https://docs.google.com/spreadsheets/d/1o0l0xucYBa8rjVKwDHh_K5PZTN6GeoenaKz77bTMXa4/edit?gid=1110574950#gid=1110574950&range=B11
+- **A30**: We don't apply a downside adjustment to the RCT itself, because we think there is a negligible chance of funds not being used for their intended purpose, or poor quality monitoring and evaluation. For our best guess for the cost-effectiveness of the program at scale, we apply a placeholder downside adjustment that averages the downside adjustments used by GiveWell's Top Charities: * https://docs.google.com/spreadsheets/d/1De3ZnT2Co5ts6Ccm9guWl8Ew31grzrZZwGfPtp-_t50/edit?gid=1266854728#gid=1266854728&range=H163 * https://docs.google.com/spreadsheets/d/1VEtie59TgRvZSEVjfG7qcKBKcQyJn8zO91Lau9YNqXc/edit?gid=1266854728#gid=1266854728&range=H172 * https://docs.google.com/spreadsheets/d/1L6D1mf8AMKoUHrN0gBGiJjtstic4RvqLZCxXZ99kdnA/edit?gid=1266854728#gid=1266854728&range=P124:AA124 * https://docs.google.com/spreadsheets/d/1mTKQuZRyVMie-K_KUppeCq7eBbXX15Of3jV7uo3z-PM/edit?gid=1266854728#gid=1266854728&range=H208 Note that for the Vitamin A Supplementation adjustment, we use the adjustment from Nigeria because in the non-Nigeria countries we include a 10% adjustment for "Coverage benefits outside of areas supported by Helen Keller", which isn't applicable to this program.
+- **A32** [also A33 A35]: Subjective guess
+- **A40**: See "L/F" tab.

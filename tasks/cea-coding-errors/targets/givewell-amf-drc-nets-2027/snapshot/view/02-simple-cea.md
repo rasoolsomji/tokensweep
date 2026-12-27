@@ -1,0 +1,89 @@
+# Simple CEA
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] I="Against Malaria Foundation" | V="Malaria Consortium"
+[2] I="Chad" | J="Cote d'Ivoire" | K:M="DRC" | N="Ghana" | O="Guinea" | P:Q="Nigeria" | R="South Sudan" [note] | S="Togo" | T="Uganda" | U="Zambia" | V:AH="Nigeria"
+[3] F="unit" | G="type" | H="All locations" | L="Ituri" | M="Kasai Oriental" | P="GF states" | Q="PMI states" | V="Abia" | W="Anambra" | X="Bayelsa" | Y="Borno" | Z="Edo" | AA="Ekiti" | AB="Enugu" | AC="FCT" | AD="Imo" | AE="Kogi" | AF="Lagos" | AG="Ondo" | AH="Rivers"
+[4] A="Simple CEA"
+[6] C="Grant"
+[7] E="Grant size" | F="$" | G="input"
+    H  entered values: H=276000000  fmt "$"#,##0
+    I:AH  =Inputs!I8   <- as written in I7  fmt "$"#,##0
+        values: I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-
+[9] C="Under-five mortality benefits"
+[10] E="Cost per person under age five reached" | F="$" | G="input" | H="-"
+    I:AH  ='Main CEA'!I29/'Main CEA'!I39/'Main CEA'!I40/('Main CEA'!I50*(1+'Main CEA'!I43))   <- as written in I10  fmt "$"#,##0.00
+        values: I=17.2067371, J=22.8137162, K=19.29397307, L=23.4293961, M=17.26235647, N=24.27934844, O=17.80801136, P=16.88077816, Q=20.20077095, R=22.32602019, S=20.40901769, T=18.511403, U=17.59826351, V=30.7177703, W=44.06675067, X=20.7856654, Y=15.92163785, Z=36.85041887, AA=30.40706078, AB=40.16092129, AC=24.82764335, AD=58.32301263, AE=25.16671578, AF=39.08424456, AG=36.15709569, AH=33.38261883
+[11] E="Number of people under age five reached" | F="#" | G="calc" | H="-"
+    I:AH  =IF(I7="-",$H7/I10,I7/I10)   <- as written in I11  fmt #,##0
+        values: I=16040228.8, J=12097985.16, K=14304985.24, L=11780073.16, M=15988547.13, N=11367685.61, O=15498642.4, P=16349957.17, Q=13662844.88, R=12362257.03, S=13523433.82, T=14909728.88, U=15683365.57, V=8985027.147, W=6263225.579, X=13278381.74, Y=17334900, Z=7489738.474, AA=9076839.159, AB=6872352.305, AC=11116641.08, AD=4732265.834, AE=10966866.02, AF=7061669.045, AG=7633356.462, AH=8267775.556
+[12] E="Proportion of reached children who would have slept under ITNs in the absence of the program" | F="%" | G="input" | H="-"
+    I:AH  =Coverage!I71/(SUMPRODUCT({Coverage!I26,Coverage!I33,Coverage!I40},{Coverage!I25,Coverage!I32,Coverage!I39})/SUM(Coverage!I25,Coverage!I32,Coverage!I39))   <- as written in I12  fmt 0%
+        values: I=0.258836369, J=0.2524344162, K=0.2526687174, L=0.2315693515, M=0.2611724141, N=0.4208121224, O=0.2154796128, P=0.2374903097, Q=0.2092467739, R=0.2634499231, S=0.2563481432, T=0.2682244738, U=0.2654086544, V=0.2480857505, W=0.2061598855, X=0.2247078064, Y=0.4517578334, Z=0.1603883828, AA=0.1844440402, AB=0.1789627504, AC=0.3222525317, AD=0.1077742118, AE=0.2275909417, AF=0.228732538, AG=0.213119326, AH=0.2029244444
+[13] E="Additional children sleeping under ITNs as a result of the program" | F="#" | G="calc" | H="-"
+    I:AH  =I11*(1-I12)   <- as written in I13  fmt #,##0
+        values: I=11888434.22, J=9044037.339, K=10690562.96, L=9052169.255, M=11812779.68, N=6584025.704, O=12159000.94, P=12467000.78, Q=10803938.67, R=9105421.363, S=10056726.67, T=10910574.7, U=11520864.62, V=6755969.944, W=4971999.711, X=10294625.71, Y=9503723.133, Z=6288471.432, AA=7402670.273, AB=5642457.235, AC=7534275.349, AD=4222249.614, AE=8470906.653, AF=5446435.562, AG=6006540.678, AH=6590041.795
+[14] E="Years of coverage provided by ITNs" | F="#" | G="input" | H="-"
+    I:AH  =SUM(Coverage!I27/Coverage!I23,Coverage!I34/Coverage!I30,Coverage!I41/Coverage!I37)*(1+'Main CEA'!I63)   <- as written in I14  fmt 0.0
+        values: I=1.468875228, J=1.550960241, K=1.358266151, L=1.454894594, M=1.454894594, N=1.550960241, O=1.547751804, P=1.764825608, Q=1.170667594, R=1.550960241, S=1.596050009, T=1.556172249, U=1.550960241, V=1.764825608, W=1.764782548, X=1.764782548, Y=1.764782548, Z=1.764782548, AA=1.764782548, AB=1.764782548, AC=1.764782548, AD=1.764782548, AE=1.764782548, AF=1.764782548, AG=1.764782548, AH=1.764782548
+[15] E="Malaria-attributable mortality rate among people under age five" | F="%" | G="input"
+    H:AH  ='Main CEA'!H$107   <- as written in H15
+        values: H=-, I=0.004743522627, J=0.004906636575, K=0.008762998972, L=0.01319330412, M=0.006907248559, N=0.002899895237, O=0.007902057005, P=0.008261006579, Q=0.007359313035, R=0.007654428116, S=0.005009089923, T=0.01249474026, U=0.002531076901, V=0.0083137624, W=0.005138275919, X=0.004189790615, Y=0.008365132365, Z=0.004965131668, AA=0.007239816828, AB=0.00569802287, AC=0.005496790799, AD=0.008226108906, AE=0.007121064299, AF=0.00348449935, AG=0.006052679047, AH=0.007289560735
+[16] E="Effect of ITN distributions on deaths related to malaria" | F="%" | G="input" | H="-"
+    I:AH  =('Main CEA'!$H84*(1+(SUMPRODUCT({'Main CEA'!I87,'Main CEA'!I91,'Main CEA'!I95},{'Main CEA'!I86,'Main CEA'!I90,'Main CEA'!I94})/SUM('Main CEA'!I86,'Main CEA'!I90,'Main CEA'!I94)))*(1+'Main CEA'!I62))   <- as written in I16  fmt 0%
+        values: I=0.5646918944, J=0.5460457102, K=0.5060900643, L=0.4794626727, M=0.4797116265, N=0.5460457102, O=0.4444606555, P=0.6350177567, Q=0.5479674419, R=0.5171981026, S=0.5173661613, T=0.6067726868, U=0.5067043415, V=0.5781660461, W=0.4955910866, X=0.5433925705, Y=0.5781660461, Z=0.5079831122, AA=0.5036789872, AB=0.4983534355, AC=0.610286382, AD=0.5031457896, AE=0.610286382, AF=0.4976275159, AG=0.5113043549, AH=0.5078353586
+[17] E="Number of deaths averted among people under age five" | F="#" | G="calc" | H="-"
+    I:AH  =I13*I14*I15*I16   <- as written in I17  fmt #,##0
+        values: I=46775.89394, J=37581.65512, K=64397.05782, L=83309.12467, M=56946.75256, N=16169.7569, O=66095.62165, P=115420.4122, Q=51004.4112, R=55907.54018, S=41596.80649, T=128723.7102, U=22916.36357, V=57311.22581, W=22344.11734, X=41362.59498, Y=81116.71912, Z=27990.86611, AA=47638.82238, AB=28276.20496, AC=44604.18166, AD=30840.64147, AE=64968.02769, AF=16666.65111, AG=32805.2053, AH=43053.02426
+[19] C="Initial cost-effectiveness estimate"
+[20] E="Cost per under-five death averted (before adjustments)" | F="$" | G="calc" | H="-"
+    I:AH  =IF(I7="-",$H7/I17,I7/I17)   <- as written in I20  fmt "$"#,##0
+        values: I=5900.475154, J=7344.008643, K=4285.910092, L=3312.962429, M=4846.632821, N=17068.90225, O=4175.768275, P=2391.258138, Q=5411.296661, R=4936.722294, S=6635.124744, T=2144.127135, U=12043.79566, V=4815.810447, W=12352.24448, X=6672.695466, Y=3402.504478, Z=9860.359408, AA=5793.594094, AB=9760.857245, AC=6187.760647, AD=8949.2302, AE=4248.243479, AF=16560.01546, AG=8413.298972, AH=6410.699475
+[21] E="Moral value of averting the death of a person under age five" | F="UoV" | G="input"
+    H:AH  ='Main CEA'!H$148   <- as written in H21  fmt 0
+        values: H=116.25262, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-
+[22] E="Initial cost-effectiveness in terms of multiples of our benchmark" | F="xbenchmark" | G="calc" | H="-"
+    I:AH  =IF(I7="-",((I17*$H21)/$H7)/'Main CEA'!$H$180,((I17*$H21)/I7)/'Main CEA'!$H$180)   <- as written in I22  fmt #,##0.0
+        values: I=5.916590746, J=4.753629577, K=8.145457078, L=10.53760719, M=7.203082632, N=2.04528072, O=8.360305074, P=14.59930073, Q=6.451447571, R=7.071634704, S=5.26149817, T=16.28200872, U=2.898645717, V=7.249184136, W=2.826263418, X=5.231873217, Y=10.26029412, Z=3.540509555, AA=6.025740867, AB=3.576601503, AC=5.641895136, AD=3.90097203, AE=8.217677934, AF=2.10813189, AG=4.149465841, AH=5.445692289
+[24] C="Adjustments for other benefits"
+[25] E="Adjustment to account for mortalities averted among people age 5 and older" | F="%" | G="input" | H="-"
+    I:AH  ='Main CEA'!I173/'Main CEA'!I172   <- as written in I25  fmt 0%
+        values: I=0.3363293046, J=0.4605230778, K=0.2246280445, L=0.2246280445, M=0.2246280445, N=0.5126653064, O=0.2842941951, P=0.3471584341, Q=0.3916673209, R=0.2631956146, S=0.6337436364, T=0.2646904282, U=0.4723815959, V=0.3882149692, W=0.5214455227, X=0.3969591141, Y=0.3282436049, Z=0.486120143, AA=0.4319365578, AB=0.5165095967, AC=0.4624819279, AD=0.5054487288, AE=0.5633118682, AF=0.59378861, AG=0.4380052527, AH=0.4642273518
+[26] E="Adjustment to account for developmental benefits (long-term income increases)" | F="%" | G="input" | H="-"
+    I:AH  ='Main CEA'!I174/SUM('Main CEA'!I172:I173)   <- as written in I26  fmt 0%
+        values: I=0.2358946358, J=0.5022106863, K=0.322308664, L=0.2202656657, M=0.4207220703, N=0.4810539448, O=0.4254101939, P=0.3707926108, Q=0.3975299342, R=0.3374081449, S=0.439092873, T=0.2132218973, U=0.6446809977, V=0.3315718337, W=0.3647403695, X=0.5508768293, Y=0.3269839349, Z=0.4467121557, AA=0.3664158605, AB=0.3513165589, AC=0.4082407034, AD=0.3052443377, AE=0.3305195421, AF=0.2981897941, AG=0.4743771216, AH=0.3150959446
+[28] C="Percentage of program impact coming from different benefits"
+[29] E="Mortalities averted for people under age five" | F="%" | G="calc" | H="-"
+    I:AH  =1-SUM(I30:I31)   <- as written in I29  fmt 0%
+        values: I=0.605487331, J=0.4557857356, K=0.6175369603, L=0.6691776192, M=0.57476018, N=0.4463610356, O=0.5462552451, P=0.5415138526, Q=0.5141661147, R=0.5919232883, S=0.4253312267, T=0.6517417286, U=0.4129504512, V=0.5409768451, W=0.4816078478, X=0.4615715125, Y=0.5673572401, Z=0.4651188587, AA=0.5110852281, AB=0.4879751862, AC=0.4855484801, AD=0.508911439, AE=0.4807653035, AF=0.4833159089, AG=0.471662061, AH=0.5193188016
+[30] E="Mortalities averted for people age five and older" | F="%" | G="calc" | H="-"
+    I:AH  =I25/((1+I25)*(1+I26))   <- as written in I30  fmt 0%
+        values: I=0.2036431329, J=0.2098998498, K=0.1387161198, L=0.15031606, M=0.1291072553, N=0.2288338171, O=0.1552971952, P=0.1879911011, Q=0.2013820646, R=0.1557916137, S=0.2695509583, T=0.1725097972, U=0.1950701932, V=0.2100153092, W=0.2511322559, X=0.1832250187, Y=0.1862313857, Z=0.2261036461, AA=0.2207563941, AB=0.2520438666, AC=0.2245573971, AD=0.2572286399, AE=0.2708208013, AF=0.2869874817, AG=0.2065904602, AH=0.241081992
+[31] E="Developmental benefits (long-term income increases)" | F="%" | G="calc" | H="-"
+    I:AH  =I26/(1+I26)   <- as written in I31  fmt 0%
+        values: I=0.1908695361, J=0.3343144147, K=0.2437469199, L=0.1805063208, M=0.2961325646, N=0.3248051474, O=0.2984475597, P=0.2704950463, Q=0.2844518206, R=0.252285098, S=0.305117815, T=0.1757484742, U=0.3919793556, V=0.2490078457, W=0.2672598962, X=0.3552034687, Y=0.2464113742, Z=0.3087774952, AA=0.2681583778, AB=0.2599809471, AC=0.2898941228, AD=0.233859921, AE=0.2484138952, AF=0.2296966094, AG=0.3217474788, AH=0.2395992063
+[33] C="Additional adjustments"
+[34] E="Adjustment for additional program benefits and downsides" | F="%" | G="input" | H="-"
+    I:AH  ='Main CEA'!I225   <- as written in I34  fmt 0%
+        values: I=0.505, J=0.505, K=0.505, L=0.505, M=0.505, N=0.505, O=0.355, P=0.455, Q=0.505, R=0.355, S=0.355, T=0.355, U=0.505, V=0.505, W=0.505, X=0.505, Y=0.505, Z=0.505, AA=0.505, AB=0.505, AC=0.505, AD=0.505, AE=0.505, AF=0.505, AG=0.505, AH=0.505
+[35] E="Adjustment for grantee-level factors" | F="%" | G="input" | H="-"
+    I:AH  ='Main CEA'!I208   <- as written in I35  fmt 0%
+        values: I=-0.04, J=-0.04, K=-0.12, L=-0.25, M=-0.2, N=-0.04, O=-0.04, P=-0.04, Q=-0.04, R=-0.04, S=-0.04, T=-0.04, U=-0.04, V=-0.04, W=-0.04, X=-0.04, Y=-0.19, Z=-0.04, AA=-0.04, AB=-0.04, AC=-0.04, AD=-0.04, AE=-0.19, AF=-0.04, AG=-0.04, AH=-0.04
+[36] E="Adjustment for leverage" | F="%" | G="input" | H="-"
+    I:AH  =LeverageFunging!I111   <- as written in I36  fmt 0%
+        values: I=-0.003589384731, J=-0.004594672335, K=-0.0041736987, L=-0.004816685417, M=-0.005076726331, N=-0.008913320452, O=-0.003487048133, P=-0.001054168581, Q=-0.002690680491, R=-0.005603872943, S=-0.001590350061, T=-0.001310986296, U=-0.005420136302, V=-0.002941503167, W=-0.006984423362, X=-0.003616024998, Y=-0.00254438862, Z=-0.005384530192, AA=-0.003476422211, AB=-0.005592124376, AC=-0.003489722501, AD=-0.005347108725, AE=-0.002834774563, AF=-0.009396864209, AG=-0.004658953641, AH=-0.003908684234
+[37] E="Adjustment for funging" | F="%" | G="input"
+    H  ='Main CEA'!H$231   <- as written in H37  (pattern 1 of 2 in this row)  fmt 0%
+        values: H=-
+    I:AH  =LeverageFunging!I112   <- as written in I37  (pattern 2 of 2 in this row)  fmt 0%
+        values: I=-0.167932363, J=0, K=-0.1102052569, L=-0.03696299699, M=-0.1039277767, N=-0.04499185159, O=0, P=-0.3069257765, Q=-0.1488701328, R=-0.105266543, S=-0.4271916634, T=-0.3429542715, U=-0.1357539468, V=-0.1149747262, W=-0.09569054907, X=-0.1122370687, Y=-0.1168048037, Z=-0.1035496741, AA=-0.1129228369, AB=-0.1025299131, AC=-0.1126723192, AD=-0.1037334988, AE=-0.1160394327, AF=-0.08383996148, AG=-0.10711391, AH=-0.1107994443
+[39] C="Final cost-effectiveness estimate"
+[40] E="Final cost-effectiveness in terms of multiples of our benchmark" | F="xbenchmark" | G="calc" | H="-"
+    I:AH  =I22/I29*(1+I34)*(1+I35)*(1+SUM(I36:I37))   <- as written in I40  fmt #,##0.0
+        values: I=11.69648357, J=14.99934524, K=15.47104338, L=17.03192501, M=13.4441615, N=6.263384155, O=19.83900932, P=26.06005878, Q=15.38091501, R=13.81751614, S=9.191672825, T=21.30939782, U=8.709837798, V=17.07764648, W=7.608106722, X=14.47939377, Y=19.41460083, Z=9.799847742, AA=15.05153964, AB=9.444652476, AC=14.83791207, AD=9.866810079, AE=18.36011648, AF=5.714369176, AG=11.28997602, AH=13.4126089
+[41] E="Final cost per life saved" | F="$" | G="calc" | H="-"
+    I:AH  =I20*('Main CEA'!I110/SUM('Main CEA'!I110,'Main CEA'!I115))/(1+'Main CEA'!I252)   <- as written in I41  fmt "$"#,##0
+        values: I=4884.456447, J=4483.4553, K=4094.173153, L=3431.971099, M=5062.072636, N=10463.06446, O=3579.88782, P=2468.218528, Q=4137.105897, R=4855.496024, S=7178.541277, T=2854.669022, U=8430.221945, V=3553.417058, W=7922.43219, X=4870.217249, Y=3166.958181, Z=6570.263078, AA=4091.780355, AB=6325.73988, AC=4246.790022, AD=5862.566077, AE=3173.248844, AF=9889.108093, AG=5877.42144, AH=4385.56253
+```

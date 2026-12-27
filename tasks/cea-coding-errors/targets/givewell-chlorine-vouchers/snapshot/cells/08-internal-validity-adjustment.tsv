@@ -1,0 +1,96 @@
+cell	type	value	format	formula	link
+A2	s	Mortality internal validity adjustment			
+D2	s	Morbidity internal validity adjustment			
+A3	s	Adjustment for bundled interventions in Kremer et al.			
+B3	n	0.7509372997	#,##0.00	=B42	
+D3	s	Internal validity adjustment for morbidity			
+E3	n	0.9			
+A4	s	Adjustment for smaller Mills-Reincke effect in over-5s			
+B4	n	0.7037310606	0.00	=B27	
+A6	s	Internal validity adjustment for under-5 mortality			
+B6	n	0.7509372997	0.00	=B3	
+A7	s	Internal validity adjustment for over-5 mortality			
+B7	n	0.5284579023	0.00	=B3*B4	
+A10	s	Plausibility limit			
+A11	s	Maximum plausible under-5 mortality effect size, vouchers			
+B11	n	0.084019675	0.0%	=IFERROR(__xludf.DUMMYFUNCTION("importrange(""https://docs.google.com/spreadsheets/d/16BHcu3CdiPj_FhC4fsyfcLU7MCmIN7PEZocCXc4Ih0Y/edit#gid=1824708218"",""Vouchers low SDI!F15"")"),0.084019675)	
+A18	s	Mills-Reincke adjustment			
+A19	s	Percent of all-cause mortality caused by enteric infections, Kenya 2019			
+B19	n	0.1735	0.00%		
+A20	s	Reduction in diarrhea morbidity caused by in-line chlorination in Kenya			
+B20	n	0.31	0.00%		
+A21	s	Reduction in all-cause mortality implied by enteric infection mortality data, ILC Kenya			
+B21	n	0.053785	0.0%	=B19*B20	
+A22	s	Reduction in all-cause mortality implied by our CEA, ILC Kenya			
+B22	n	0.132	0.00%		
+A23	s	Percent of all-cause mortality reduction not directly attributable to enteric mortality reduction			
+B23	n	0.5925378788	0%	=1-B21/B22	
+A24	s	All-cause mortality reduction is X fold greater than expected			
+B24	n	2.454215859	#,##0.00	=B22/B21	
+A25	s	Estimated non-enteric deaths averted per enteric death averted, for illustration only			
+B25	n	1.454215859	#,##0.00	=B24-1	
+A26	s	Impact of Mills-Reincke effect in over-5s relative to under-5s			
+B26	n	0.5			
+A27	s	Adjustment for smaller Mills-Reincke effect in over-5s			
+B27	n	0.7037310606	0.00	=1-B23*B26	
+A31	s	Bundled intervention adjustment			
+A33	s	Trial			
+B33	s	Water treatment			
+C33	s	Additional interventions?			
+D33	s	Type			
+E33	s	Proportion of intervention groups with relevant bundled treatments			
+F33	s	Contribution of additional intervention to effect size in groups that include it			
+G33	s	Overall contribution of additional mechanism to effect size			
+H33	s	Original mortality RR			
+I33	s	Adjusted mortality RR			
+J33	s	Study weight			
+A34	s	Reller 2003			https://doi.org/10.4269/ajtmh.2003.69.411
+B34	s	Chlorination			
+C34	s	yes			
+D34	s	Safe storage vessel			
+E34	n	0.5	0.00		
+F34	n	0.2	0.00		
+G34	n	0.1	0%	=E34*F34	
+H34	n	0.3795669824	0.00	='Mortality effect size'!K5	
+I34	n	0.4416102842	0.00	=1-((1-H34)*(1-G34))	
+J34	n	0.02053813472	0%	='Mortality effect size'!Q5	
+A35	s	Boisson 2013			https://doi.org/10.1371/journal.pmed.1001497
+B35	s	Chlorination			
+C35	s	no			
+G35	n	0	0%	=E35*F35	
+H35	n	1.96947578	0.00	='Mortality effect size'!K6	
+I35	n	1.96947578	0.00	=1-((1-H35)*(1-G35))	
+J35	n	0.0129467747	0%	='Mortality effect size'!Q6	
+A36	s	Luby 2018			https://doi.org/10.1016/S2214-109X(17)30490-4
+B36	s	Chlorination			
+C36	s	yes			
+D36	s	Safe storage vessel			
+E36	n	1	0.00		
+F36	n	0.2	0.00		
+G36	n	0.2	0%	=E36*F36	
+H36	n	0.8669846577	0.00	='Mortality effect size'!K7	
+I36	n	0.8935877262	0.00	=1-((1-H36)*(1-G36))	
+J36	n	0.2860315298	0%	='Mortality effect size'!Q7	
+A37	s	Null 2018			https://doi.org/10.1016/S2214-109X(18)30005-6
+B37	s	Chlorination			
+C37	s	no			
+G37	n	0	0%	=E37*F37	
+H37	n	0.8769900037	0.00	='Mortality effect size'!K8	
+I37	n	0.8769900037	0.00	=1-((1-H37)*(1-G37))	
+J37	n	0.4275814251	0%	='Mortality effect size'!Q8	
+A38	s	Humphrey 2019			https://doi.org/10.1016/S2214-109X(18)30374-7
+B38	s	Chlorination			
+C38	s	yes			
+D38	s	Handwashing, infant play space and education to prevent geophagia, education on hygienic prep of complementary food, education on safe disposal of feces			
+E38	n	1	0.00		
+F38	n	0.67	0.00		
+G38	n	0.67	0%	=E38*F38	
+H38	n	0.9445427136	0.00	='Mortality effect size'!K9	
+I38	n	0.9816990955	0.00	=1-((1-H38)*(1-G38))	
+J38	n	0.2529021356	0%	='Mortality effect size'!Q9	
+A40	s	Pooled effect size estimate, adjusted for bundled treatments			
+B40	n	0.9134209085	0.00	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(I34:I38,J34:J38)"),0.9134209084599526)	
+A41	s	Pooled effect size, original			
+B41	n	0.8847052989	0.00	='Mortality effect size'!B12	
+A42	s	Adjustment for bundled treatments			
+B42	n	0.7509372997	0.00	=(1-B40)/(1-B41)	

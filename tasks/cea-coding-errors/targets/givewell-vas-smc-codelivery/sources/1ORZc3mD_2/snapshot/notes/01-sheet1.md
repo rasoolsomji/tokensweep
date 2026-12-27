@@ -1,0 +1,6 @@
+# Notes: Sheet1
+
+- **B1**: These are the regions Helen Keller International proposes supporting in its 2022 scoping report for Madagascar. See the color key on page 6 of the scoping report, indicating that regions targeted by Helen Keller International are highlighted in purple, whereas UNICEF-targeted regions are highlighted in blue. https://files.givewell.org/files/DWDA%202009/Helen_Keller_International/Madagascar_HKI_VAS_scoping_visit_program_report_October_2022.pdf
+- **C1** [also C13]: Source: 2021 Madagascar Demographic and Health Survey, p. 238, Tableau 11.9, column "Pourcentage à qui on a donné des suppléments de vitamine A dans les 6 derniers" https://dhsprogram.com/pubs/pdf/FR376/FR376.pdf
+- **D1** [also D13]: Source: Helen Keller International, Madagascar scoping report, 2022, p. 5 https://files.givewell.org/files/DWDA%202009/Helen_Keller_International/Madagascar_HKI_VAS_scoping_visit_program_report_October_2022.pdf
+- **B13**: Source: Helen Keller International, Madagascar scoping report, 2022 See the color key on page 6 of the scoping report, indicating that regions targeted by Helen Keller International are highlighted in purple, whereas UNICEF-targeted regions are highlighted in blue. https://files.givewell.org/files/DWDA%202009/Helen_Keller_International/Madagascar_HKI_VAS_scoping_visit_program_report_October_2022.pdf

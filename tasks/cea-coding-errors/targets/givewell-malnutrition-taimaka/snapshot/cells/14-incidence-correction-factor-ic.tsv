@@ -1,0 +1,52 @@
+cell	type	value	format	formula	link
+A2	s	ICF estimate based on ALIMA's best guess and estimates from the literature			
+B3	s	Incidence Conversion Factor (ICF) 			
+C3	s	Prevalence			
+F3	s	Nigeria, Global Acute Malnutrition (GAM) ICF, best guess			
+A4	s	Severe Acute Malnutrition (SAM)			
+B4	n	8	0.0	=C10	
+C4	n	0.03487171526	0.0%	='MR ceiling analysis'!B7	
+F4	n	5.221826643	0.00	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B4,C4,B5,C5)"),5.221826643392621)	
+A5	s	Moderate Acute Malnutrition (MAM)			
+B5	n	4.181130157	0.0	=F11	
+C5	n	0.09309118608	0.0%	='MR ceiling analysis'!B6	
+B7	s	SAM ICF	0.0		
+C7	s	Weights			
+F7	s	MAM ICF			
+G7	s	Weights			
+A8	s	ALIMA, best guess			
+B8	n	8	0.00	=9-1	
+C8	n	1	0%		
+E8	s	ALIMA, best guess			
+F8	n	2.6			
+G8	n	0.33	0%		
+A9	s	ALIMA, calculation on program data			
+B9	n	23.53407057	0.00	=B21	
+C9	n	0	0%		
+E9	s	Best guess based on averaged studies			
+F9	n	4.13		=average(4.7,5.1,2.59)	
+G9	n	0.33	0%		
+C10	n	8	0.0	=SUMPRODUCT(B8:B9,C8:C9)	
+E10	s	Best guess based on SAM ICF			
+F10	n	5.940091386	0.0	=average(4.7/9.4, 5.1/5.7, 2.59/3.11)*C10	
+G10	n	0.33	0%		
+E11	s	Weighted average, calculated			
+F11	n	4.181130157	0.0	=SUMPRODUCT(F8:F10,G8:G10)	
+A12	s	ICF in Katsina LGA based on ALIMA program data			
+B13	s	Population			
+C13	s	Prevalence			
+D13	s	Coverage			
+E13	s	SAM caseload if ICF were 1			
+B14	n	77953	#,##0		
+C14	n	0.051	0.00%	=5.1%	
+D14	n	0.167	0%	=average(16.7)%	
+E14	n	663.925701	0	=B14*C14*D14	
+B17	s	Caseload			
+A18	s	ALIMA SAM caseload in Kaita, 2023			
+B18	n	20361	#,##0		
+A19	s	Out of catchment (OOC) SAM caseload adjustment, best guess			
+B19	n	0.2	0%		
+A20	s	Caseload, best guess			
+B20	n	16288.8	#,##0	=B18*(1-B19)	
+A21	s	SAM ICF, estimate based on ALIMA program data			
+B21	n	23.53407057	0.00	=B20/E14-1	

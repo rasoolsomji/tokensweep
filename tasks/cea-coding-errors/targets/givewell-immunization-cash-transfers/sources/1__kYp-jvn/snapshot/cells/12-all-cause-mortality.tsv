@@ -1,0 +1,46 @@
+cell	type	value	format	formula	link
+A1	s	Calculations for all-cause mortality			
+B1	s	Base case			
+C1	s	Adjustment that leads to 0.5 indirect deaths averted for each death directly averted			
+A2	s	Under 5 mortality rate			
+B2	n	0.0582	0.00%	=0.0582*'CEA Main'!B18	
+C2	n	0.0582	0.00%	=0.0582*'CEA Main'!B18	
+A3	s	Prob. death vaccine-preventable disease			
+B3	n	0.007535264656	0.00%	='Probability of death'!$H$19*'CEA Main'!B18	
+C3	n	0.007535264656	0.00%	='Probability of death'!$H$19*'CEA Main'!B18	
+A4	s	Adjustment factor			
+B4	n	1			
+C4	n	1.1375	0.00		
+A5	s	RR vaccine-preventable disease with adjustments from main CEA			
+B5	n	0.2221019907	0.00	=(1-((1-'CEA Main'!B7)*'CEA Main'!B9/'CEA Main'!B11))	
+C5	n	0.2221019907	0.00	=B5	
+A6	s	RR vaccine-preventable disease with adjustment factor above			
+B6	n	0.2221019907	0.00	=(1-((1-B5)*B4))	
+C6	n	0.1151410144	0.00	=(1-((1-C5)*C4))	
+A7	s	Percent vaccinated			
+B7	n	0.818967665	0.00	='CEA Main'!B16	
+C7	n	0.818967665	0.00	='CEA Main'!B16	
+A8	s	Prob. death vaccine-preventable disease among unprotected			
+B8	n	0.02076249831	0.00%	=B3/((B7*B6)+(1-B7))	
+C8	n	0.02736820984	0.00%	=C3/((C7*C6)+(1-C7))	
+A9	s	Prob. death among unprotected			
+B9	n	0.07142723365	0.00%	=B8+B2-B3	
+C9	n	0.07803294518	0.00%	=C8+C2-C3	
+A10	s	Prob. death among protected			
+B10	n	0.05527612755	0.00%	=(B8*B6)+B2-B3	
+C10	n	0.05381593879	0.00%	=(C8*C6)+C2-C3	
+A11	s	RR			
+B11	n	0.7738802796	#,##0.00	=B10/B9	
+C11	n	0.68965664	#,##0.00	=C10/C9	
+A13	s	Total deaths prevented per 1,000 vaccinated			
+B13	n	16.1511061	0.00	=(1-B6)*B8*1000	
+C13	n	24.21700639	0.00	=(1-C6)*C8*1000	
+A14	s	Directly prevented deaths per 1,000 vaccinated			
+B14	n	16.1511061	0.00	=B13-B15	
+C14	n	16.1511061	0.00	=$B$13	
+A15	s	Indirectly prevented deaths per 1,000 vaccinated			
+B15	n	0	0.00	=(1-B6)*B8*1000*(B4-1)	
+C15	n	8.065900291	0.00	=C13-C14	
+A16	s	For every directly prevented death, this implies how many indirectly prevented deaths?			
+B16	n	0		=B15/B14	
+C16	n	0.4994023467	0.00	=C15/C14	

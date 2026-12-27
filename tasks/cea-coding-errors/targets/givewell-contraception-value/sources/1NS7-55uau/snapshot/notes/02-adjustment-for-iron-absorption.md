@@ -1,0 +1,22 @@
+# Notes: Adjustment for iron absorption
+
+- **I1**: Different studies provide different quantities of iron per day for a different number of days per week and a different number of months per year. To compare to one another and to FH's program, we need to aggregate iron intake to a comparable length of time. In this column, I aggregate annually. This implicitly assumes that consuming fortified foods increases iron levels in the blood continuously over the first year, before plateauing. I.e. for this calculation, if fortification occurred for over one year then I assume that individuals consumed the fortified product for 52 weeks during the year.
+- **J1**: Different studies provide different quantities of iron per day for a different number of days per week and a different number of months per year. To compare to one another and to FH's program, we need to aggregate iron intake to a comparable length of time. In this column, I aggregate over one week. The shortest duration of a fortification across the studies is 5.5 months. So assuming that consuming fortified foods continuously increases iron levels in the blood at most 5.5 months, after which iron levels plateau (e.g. have returned to 'normal'), then this is the correct way to aggregate. Only if effects of fortification accumulate over a period longer than 5.5 months would this calculation not provide a comparable estimate across the studies.
+- **C2** [also D2 G4 G5 G6 C7 D7]: Pg 86
+- **E2**: "Participants were randomly assigned to 1 of 2 groups: group 1 (n = 88) were given rolls with fortified wheat flour (4 mg iron/day); group 2 (n = 85) were provided with unfortified rolls." Pg 81.
+- **F2** [also G2 H2 C4 H4 C5 H5 C6 H6]: Pg 81.
+- **C3** [also G3 H3]: Pg 82
+- **D3** [also C8 D8 C9 D9]: Pg 87
+- **E3**: "The chapathi preparation was standardized such that each child received 3 standard-sized chapathis made from 100 g of wheat flour daily." Muthayya 2012, Pg 1998.
+- **F3**: "The meals were then transported to the school and individual portions of the lunch meal were served in color-coded plates, 6 d/wk (except on school holidays)." Muthayya 2012, Pg 1998.
+- **D4** [also D5 D6]: Pg 86.
+- **E4** [also E5 E6]: Calbada 2009, Pg 594, Table 2.
+- **F4** [also F5 F6]: "Each participant received a 60 g pandesal during the midmorning and mid-afternoon snack time every day for 8 months." Calbada 2009, Pg 593.
+- **F7**: Participants were instructed to consume wheat flour daily: "One kg of the composite wheat flour based on 143g small bags was given to each individual of the study group for 7 days. Similarly one kg of non-fortified wheat flour based on 143 g small bags was provided to each individual of control group as a placebo. The both groups were instructed to consume one bag per day through preparing bread without sharing to other family members and was provided on weekly basis to both groups for 3 months to see the effect of iron fortified wheat flour consumption on the hemoglobin status of the adolescent girls." Dad 2017, Pg 3.
+- **G7**: Pg 86-87
+- **H7** [also G8 H8 G9 H9]: Pg 82.
+- **F8** [also F9]: Not clearly stated in Field et al. 2021. The trial provided wheat flour to households (Pg 82), presumably for baking at home, so we assume that consumption occurred every day.
+- **G17**: I assume that FH will provide fortified atta for the whole year.
+- **B18**: Fortify Health told us that they are fortifying atta with the maximum permitted level of NaFeEDTA under the current standards. The current Indian government standards are to provide 14mg-21.25mg of Fe per kg of flour, i.e. 92mg-140mg of NaFeEDTA per kg of flour.
+- **C18**: This is an assumption that Fortify Health made. They have state-level data from the 2011 Indian national sample survey, which says that in Maharashtra individuals consumed 127g of atta per day. In the areas that they are working in, atta is relatively more important (compared to rice) than in the rest of the state and so they adjusted this figure upwards.
+- **E18** [also F18]: GiveWell assumption

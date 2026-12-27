@@ -1,0 +1,154 @@
+# Notes: India - No. of children deworme
+
+- **C4** [also C5]: DtWI Bihar 2015 Program report, Pg 4, Key Achievements table
+- **D4** [also D5 D7]: DtWI Bihar Feb 2016 Program report, Pg 4, Table 1.
+- **E4** [also E5 E7 E8]: DtWI Bihar Feb 2017 Program report, Pg 4, Table 1
+- **F4** [also F5 R5 F7 R7 F8 R8]: DtWI Bihar Aug 2017 Program report, Pg 4, Table 1
+- **I4**: DtWI Chhattisgarh Feb 2016 Program report, Pg 3, Table 1
+- **J4** [also J5 J7 J8 J13 J14 J16 J17]: DtWI Chhattisgarh Aug 2016 Program report, Pg 1, Table 1
+- **K4** [also K5 K7 K8]: DtWI Chhattisgarh Feb 2017 Program report, Pg 7, Table 1
+- **L4** [also L5 L7 L8]: DtWI Chhattisgarh Aug 2017 Program report, Pg 3, Table 1
+- **Q4** [also Q7 Q8]: DtWI Jharkand Feb 2017 Program report, Pg 4, Table 1
+- **R4**: DtWI Jharkand Aug 2017 Program report, Pg 4, Table 1
+- **W4** [also W5 W9]: DtWI Madhya Pradesh 2015 program report, Pg 5, Table 1
+- **X4** [also X5 X7 X8]: DtWI Madhya Pradesh Feb 2016 Program report, Pg 5, Table 1.
+- **Y4** [also Y5 Y7 Y8]: DtWI Madhya Pradesh Feb 2017 Program report, Pg 1, Table 1.
+- **AA4** [also AA5 AA7 AA14 AA19]: DtWI Rajasthan 2015 program report, Pg 4, Table 1.
+- **AB4** [also AB5 AB7 AB8]: DtWI Rajasthan Feb 2016 Program report, Pg 5, Table 1.
+- **AC4** [also AC5 AC7 AC8]: DtWI Rajasthan Feb 2017 Program report, Pg 1, Table 1.
+- **AE4** [also AE5 AE7 AE8]: DtWI Telangana Feb 2016 Program report, Pg 3, Table 1.
+- **AF4** [also AF5 AF7 AF8]: DtWI Telangana Aug 2016 Program report, Pg 1, Table 1.
+- **AG4** [also AG5 AG7 AG8]: DtWI Telangana 2017 Program report, Pg 1, Table 1.
+- **AH4** [also AH5 AH7 AH8]: DtWI Telangana Aug 2017 Program report, Pg 4, Table 1
+- **AK4** [also AK5 AK7 AK8 AK19]: DtWI Tripura Aug 2016 Program report, Pg 1, Table 1.
+- **AL4** [also AL5 AL7 AL8]: DtWI Tripura 2017 Program report, Pg 4, Table 1
+- **AM4** [also AM5 AM7 AM8]: DtWI Tripura Aug 2017 Program report, Pg 4, Table 1
+- **AP4** [also AP5 AP7 AP8]: DtWI Uttar Pradesh Feb 2016 Program report, Pg 3, Table 1.
+- **AQ4** [also AQ5 AQ9 AQ13 AQ14 AQ18]: DtWI Uttar Pradesh Sept 2016 Program Report, Pg 4, Table 1.
+- **AR4** [also AR5 AR7 AR8]: DtWI Uttar Pradesh Feb 2017 Program report, Pg 4, Table 1.
+- **AS4** [also AS5 AS7 AS8]: DtWI Uttar Pradesh Aug 2017 Program report, Pg 4, Table 1
+- **I5** [also I14]: DtWI Chhattisgarh 2016 Program report, Pg 3, Table 1
+- **Q5**: DtWI Jharkhand Feb 2017 Program report, Pg 4, Table 1
+- **D8** [also D19]: DtWI Bihar 2016 Program report, Pg 4, Table 1.
+- **C13**: "The target for Round 4 included 20,438,215 school-enrolled children in the age group of 6-19 years." DtWI Bihar 2015 Program report, Pg 7.
+- **D13**: Calculated from DtWI Bihar Feb 2016 Program report, Pg 4, Table 1.
+- **E13** [also E14 E18]: DtWI Bihar Feb 2017 Program report, Pg 4, Table 1. Census target.
+- **F13**: DtWI Bihar Aug 2017 Program report, Pg 4, Table 1. Coverage report target. We have used the coverage report target because the census target for enrolled school-aged children is smaller than the number of enrolled school-aged children reported dewormed. We think the coverage report target is more likely to be accurate in this case.
+- **I13**: Calculated from DtWI Chhattisgarh 2016 Program report, Pg 3, Table 1
+- **K13**: DtWI Chhattisgarh Feb 2017 Program report, Pg 7, Table 1. Coverage report target. We have used the coverage report target because the census target for enrolled school-aged children is smaller than the number of enrolled school-aged children reported dewormed. We think the coverage report target is more likely to be accurate in this case.
+- **L13** [also L14 L16 L17]: DtWI Chhattisgarh Aug 2017 Program report, Pg 3, Table 1, Census target.
+- **Q13** [also Q14 Q18]: DtWI Jharkand Feb 2017 Program report, Pg 4, Table 1. Census target.
+- **R13** [also R16 R17]: DtWI Jharkand Aug 2017 Program report, Pg 4, Table 1. Coverage report target; no census target available.
+- **W13** [also W14 W18]: Calculated from DtWI Madhya Pradesh 2015 program report, Pg 5, Table 1
+- **X13** [also X14 X16 X17]: Calculated from DtWI Madhya Pradesh Feb 2016 Program report, Pg 5, Table 1.
+- **Y13** [also Y14 Y16 Y17]: DtWI Madhya Pradesh Feb 2017 Program report, Pg 1, Table 1. Census target.
+- **AA13** [also AA16]: Calculated from DtWI Rajasthan 2015 program report, Pg 4, Table 1.
+- **AB13** [also AB14 AB16 AB17]: Calculated from DtWI Rajasthan Feb 2016 Program report, Pg 5, Table 1.
+- **AC13** [also AC14 AC16 AC17]: DtWI Rajasthan Feb 2017 Program report, Pg 1, Table 1. Census target.
+- **AE13** [also AE14 AE16 AE17]: Calculated from DtWI Telangana Feb 2016 Program report, Pg 3, Table 1.
+- **AF13** [also AF14 AF16 AF17]: DtWI Telangana Aug 2016 Program report, Pg 14, Annexure B.
+- **AG13** [also AG14 AG16 AG17]: DtWI Telangana 2017 Program report, Pg 1, Table 1. Census target.
+- **AH13** [also AH14 AH16 AH17]: DtWI Telangana Aug 2017 Program report, Pg 1, Table 1. Census target.
+- **AK13** [also AK14 AK16 AK17]: DtWI Tripura Aug 2016 Program report includes a single population target for all children, but does not disaggregate the target into school-aged and preschool-aged children or other categories. We have assumed that the targets for subcategories of children in Aug 2016 are proportional to the figures reported for Feb 2017 (see cell formula).
+- **AL13** [also AL14 AL17]: DtWI Tripura 2017 Program report, Pg 4, Table 1. Census target.
+- **AM13** [also AM14 AM17]: DtWI Tripura Aug 2017 Program report, Pg 4, Table 1. Census target.
+- **AP13** [also AP14 AP16 AP17 AP19]: DtWI Uttar Pradesh Feb 2016 Program report, Pg 45, Annexure A, "Coverage Details."
+- **AR13** [also AR14 AR18]: DtWI Uttar Pradesh Feb 2017 Program report, Pg 4, Table 1. Targets finalized for NDD. We have not used census targets for this distribution because census targets specific to enrolled school-aged children were not available.
+- **AS13** [also AS14]: DtWI Uttar Pradesh Aug 2017 Program report, Pg 4. "Finalized before NDD" target. We have not used census targets for this distribution because census targets specific to enrolled school-aged children were not available.
+- **C14**: "The round also covered out-of-school children through the platform of government, government-aided schools, [sic] but no target was defined for this group as the data for this population segment is currently undetermined." DtWI Bihar 2015 Program report, Pg 7
+- **D14** [also D16 D17]: Calculated from DtWI Bihar 2016 Program report, Pg 4, Table 1.
+- **F14** [also F17]: DtWI Bihar Aug 2017 Program report, Pg 4, Table 1. Census target.
+- **K14** [also K16 K17 K19]: DtWI Chhattisgarh Feb 2017 Program report, Pg 7, Table 1. Census target.
+- **R14**: DtWI Jharkhand Aug 2017 Program report, Pg 4, Table 1. Coverage report target; no census target available.
+- **F16**: DtWI Bihar Aug 2017 Program report, Pg 4, Table 1. Coverage report target. We have used the coverage report target because the census target for registered preschool-aged children is smaller than the number of registered preschool-aged children reported dewormed. We think the coverage report target is more likely to be accurate in this case.
+- **AL16**: DtWI Tripura 2017 Program report, Pg 4, Table 1. Coverage report target. We have used the coverage report target because the census target for registered preschool-aged children is smaller than the number of registered preschool-aged children reported dewormed. We think the coverage report target is more likely to be accurate in this case.
+- **AM16**: DtWI Tripura Aug 2017 Program report, Pg 4, Table 1. Coverage report target. We have used the coverage report target because the census target for registered preschool-aged children is smaller than the number of registered preschool-aged children reported dewormed. We think the coverage report target is more likely to be accurate in this case.
+- **AS16** [also AS17]: DtWI Uttar Pradesh Aug 2017 Program report, Pg 4. "Target (in figures)" target. We have not used census targets for this distribution because census targets specific to enrolled school-aged children were not available.
+- **I19**: Calculated as a sum of cells I15 and I18. Note that while DtWI Chhattisgarh Feb 2016 Program report, Pg 3, Table 1 presents a figure of 2,514,424 for total children targeted, we prefer our calculation because it is implied by DtWI's reported results and % coverage.
+- **J19**: Calculated as a sum of cells J15 and J18. Note that while DtWI Chhattisgarh Aug 2016 Program report, Pg 1, Table 1 presents a figure of 6,425,787 for total children targeted, we prefer our calculation because it is implied by DtWI's reported results and % coverage.
+- **L19**: DtWI Chhattisgarh Aug 2017 Program report, Pg 3, Table 1, Program target as per census target.
+- **W19**: Calculated as a sum of cells W15 and W18. Note that while DtWI Madhya Pradesh Feb 2015 program report, Pg 15 presents a figure of 20,851,407 for total children targeted, we prefer our calculation because it is implied by DtWI's reported results and % coverage.
+- **X19**: Calculated as a sum of cells X15 and X18. Note that while DtWI Madhya Pradesh Feb 2016 Program report, Pg 5, Table 1 presents a figure of 15,271,305 for total children targeted, we prefer our calculation because it is implied by DtWI's reported results and % coverage.
+- **AB19**: Calculated as a sum of cells AB15 and AB18. Note that while DtWI Rajasthan Feb 2016 Program report, Pg 5, Table 1 presents a figure of 20,033,299 for total children targeted, we prefer our calculation because it is implied by DtWI's reported results and % coverage.
+- **AE19**: Calculated as a sum of cells AE15 and AE18. Note that while DtWI Telangana Feb 2016 Program report, Pg 3, Table 1 presents a figure of 9,968,994 for total children targeted, we prefer our calculation because it is implied by DtWI's reported results and % coverage.
+- **C22**: DtWI Bihar independent monitoring tables 2015, Pg 10, Table 11. Aggregate level Analysis (DD, MUD & CV).
+- **D22**: DtWI Bihar 2016 Program report, Pg 73, Table 1. Data collected during coverage validation.
+- **E22**: DtWI Bihar Feb 2017 PMCV report, Pg 22, Table CV1. Coverage validation data.
+- **F22**: DtWI Bihar Aug 2017 PMCV report annex, Pg 7, Table CV1. Coverage validation data.
+- **I22**: DtWI Chhattisgarh Feb 2016 independent monitoring report, Pg 21, Table 1.
+- **J22**: DtWI Chhattisgarh Aug 2016 PMCV report, Pg 16, Table CV1.
+- **K22**: DtWI Chhattisgarh Feb 2017 PMCV report, Pg 22, Table CV1.
+- **L22**: "The coverage validation data shows that around 94% of schools and 99% of anganwadis dewormed children during the August 2017 round on NDD or mop -up day (Annex - Table CV1)." DtWI Chhattisgarh Aug 2017 PMCV report, Pg 4.
+- **Q22**: DtWI Jharkand Feb 2017 PMCV report, Pg 23, Table CV 1. Coverage validation data.
+- **R22**: DtWI Jharkand Aug 2017 PMCV report annex, Pg 6, Table CV1.
+- **W22**: DtWI Madhya Pradesh 2015 independent monitoring tables, Pg 12, Table 12. Aggregate analysis of deworming day, mop-up day, and coverage validation data.
+- **X22**: DtWI Madhya Pradesh Feb 2016 IMCV report, Pg 21, Table 1.
+- **Y22**: DtWI Madhya Pradesh Feb 2017 PMCV report, Pg 23, Table CV1.
+- **AA22**: DtWI Rajasthan 2015 independent monitoring tables, Pg 10, Table 12. Aggregate analysis of deworming day, mop-up day, and coverage validation data.
+- **AB22**: DtWI Rajasthan Feb 2016 IMCV report, Pg 25, Table 1.
+- **AC22**: DtWI Rajasthan Feb 2017 PMCV report, Pg 22, Table CV1.
+- **AE22**: "Three children were interviewed from all those schools (301) who reported to observe deworming during NDD and mop-up day out of a total of 320 schools visited during coverage validation." DtWI Telangana Feb 2016 Program report, Pg 24.
+- **AF22**: DtWI Telangana Aug 2016 PMCV report, Pg 16, Table CV1.
+- **AG22**: DtWI Telangana Feb 2017 PMCV report, Pg 24, Table CV1.
+- **AH22**: DtWI Telangana Aug 2017 PMCV report annex, Pg 8, Table CV1.
+- **AK22**: DtWI Tripura Aug 2016 PMCV report, Pg 16, Table CV1.
+- **AL22**: DtWI Tripura Feb 2017 PMCV report, Pg 23, Table CV1.
+- **AM22**: DtWI Tripura Aug 2017 PMCV report annex, Pg 9, Table CV1.
+- **AP22**: DtWI Uttar Pradesh Feb 2016 IMCV report, Pg 23-24, Table 1.
+- **AQ22**: DtWI Uttar Pradesh Aug 2016 PMCV report, Pg 14, Table CV1.
+- **AR22**: DtWI Uttar Pradesh Feb 2017 PMCV report, Pg 24, Table CV1.
+- **AS22**: DtWI Uttar Pradesh Aug 2017 PMCV report annex, Pg 6, Table CV1.
+- **C23**: DtWI Bihar independent monitoring tables 2015, Pg 10, Table 12 Based on deworming day, mop-up day, and coverage validation data, comparing enrollment registers to attendance. Based on two classes per school.
+- **D23**: DtWI Bihar 2016 Program report, Pg 74, Table 2. "Maximum attendance of children on Deworming Day and Mop-up Day, according to the CV data."
+- **E23**: DtWI Bihar Feb 2017 PMCV report, Pg 24, Table CV2. Coverage validation data.
+- **F23**: DtWI Bihar Aug 2017 PMCV report annex, Pg 9, Table CV3. Coverage validation data.
+- **I23**: "Maximum attendance of children on Deworming Day and Mop-Up Day according to the CV data." DtWI Chhattisgarh Feb 2016 independent monitoring report, Pg 22, Table 2.
+- **J23**: "Maximum average attendance of children on NDD and Mop-up Day" DtWI Chhattisgarh Aug 2016 PMCV report, Pg 17, Table CV2.
+- **K23**: DtWI Chhattisgarh Feb 2017 PMCV report, Pg 23, Table CV2.
+- **L23**: "The NDD treatment coverage in schools was es timated considering the maximum attendance of children on NDD dates. Coverage validation data showed that 94% of schools conducted deworming on either NDD or mop -up day (Annex -Table CV1), a maximum of 93% of children were in attendance (Annex -Table CV3), 98% of children received an albendazole tablet, and 94% of children reported to consume the tablet under supervision (Annex -Table CV4)." DtWI Chhattisgarh Aug 2017 PMCV report, Pg 5.
+- **Q23**: DtWI Jharkand Feb 2017 PMCV report, Pg 25, Table CV2. Coverage validation data.
+- **R23**: DtWI Jharkand Aug 2017 PMCV report annex, Pg 9, Table CV4.
+- **W23**: DtWI Madhya Pradesh 2015 independent monitoring tables, Pg 6, Table 8.
+- **X23**: DtWI Madhya Pradesh Feb 2016 Program report, Pg 44, Table 2. "Maximum attendance of children on Deworming Day and Mop-Up Day according to the CV data."
+- **Y23**: DtWI Madhya Pradesh Feb 2017 PMCV report, Pg 24, Table CV2.
+- **AA23**: DtWI Rajasthan 2015 independent monitoring tables, Pg 6, Table 8.
+- **AB23**: DtWI Rajasthan Feb 2016 Program report, Pg 42, Table 2. "Maximum attendance of children on Deworming Day and Mop-Up Day according to the CV data."
+- **AC23**: DtWI Rajasthan Feb 2017 PMCV report, Pg 24, Table CV2.
+- **AE23**: DtWI Telangana Feb 2016 Program report, Pg 31, Table 2. "Maximum attendance of children on Deworming Day and Mop-Up."
+- **AF23**: DtWI Telangana Aug 2016 PMCV report, Pg 17, Table CV2.
+- **AG23**: DtWI Telangana Feb 2017 PMCV report, Pg 25, Table CV2.
+- **AH23**: DtWI Telangana Aug 2017 PMCV report annex, Pg 10, Table CV3.
+- **AK23**: DtWI Tripura Aug 2016 PMCV report, Pg 18, Table CV2.
+- **AL23**: DtWI Tripura Feb 2017 PMCV report, Pg 25, Table CV2.
+- **AM23**: DtWI Tripura Aug 2017 PMCV report annex, Pg 11, Table CV3.
+- **AP23**: DtWI Uttar Pradesh Feb 2016 Program report, Pg 41, Table 2. "Maximum attendance of children on Deworming Day and Mop-Up Day according to the CV data."
+- **AQ23**: DtWI Uttar Pradesh Aug 2016 PMCV report, Pg 15, Table CV2.
+- **AR23**: DtWI Uttar Pradesh Feb 2017 PMCV report, Pg 26, Table CV2.
+- **AS23**: DtWI Uttar Pradesh Aug 2017 PMCV report annex, Pg 9, Table CV3.
+- **C24**: "Children who were present on Deworming Day or Mop-­‐Up Day received deworming tablet, according to the responses from the children interviewed)." DtWI Bihar independent monitoring tables 2015, Pg 6, Table 7.
+- **D24**: DtWI Bihar 2016 Program report, Pg 75, Table 3. "Children consumed tablet"
+- **E24**: DtWI Bihar Feb 2017 PMCV report, Pg 24, Table CV3. Coverage validation data.
+- **F24**: DtWI Bihar Aug 2017 PMCV report annex, Pg 10, Table CV4. Coverage validation data.
+- **I24**: DtWI Chhattisgarh Feb 2016 independent monitoring report, Pg 22-23, Table 3.
+- **J24**: DtWI Chhattisgarh Aug 2016 PMCV report, Pg 18, Table CV3.
+- **K24**: DtWI Chhattisgarh Feb 2017 PMCV report, Pg 24, Table CV3.
+- **L24**: DtWI Chhattisgarh Aug 2017 PMCV report annex, Pgs 10-11, Table CV4
+- **Q24**: DtWI Jharkand Feb 2017 PMCV report, Pg 26, Table CV3. Coverage validation data.
+- **R24**: DtWI Jharkhand Aug 2017 PMCV report annex, Pg 9, Table CV5.
+- **W24**: "Children received deworming tablet." DtWI Madhya Pradesh 2015 independent monitoring tables, Pg 6, Table 8. We have used this value because the percentage of children who reported consuming deworming tablets was not available.
+- **X24**: DtWI Madhya Pradesh Feb 2016 Program report, Pg 45, Table 3. "Children consumed tablet."
+- **Y24**: DtWI Madhya Pradesh Feb 2017 PMCV report, Pg 25, Table CV3.
+- **AA24**: "...received deworming tablet.." DtWI Rajasthan 2015 independent monitoring tables, Pg 6, Table 8.
+- **AB24**: DtWI Rajasthan Feb 2016 Program report, Pg 42, Table 3. "Children consumed tablet."
+- **AC24**: DtWI Rajasthan Feb 2017 PMCV report, Pg 24, Table CV3.
+- **AE24**: DtWI Telangana Feb 2016 Program report, Pg 31, Table 3.
+- **AF24**: DtWI Telangana Aug 2016 PMCV report, Pg 18, Table CV3.
+- **AG24**: DtWI Telangana Feb 2017 PMCV report, Pg 26, Table CV3.
+- **AH24**: DtWI Telangana Aug 2017 PMCV report annex, Pg 10-11, Table CV4.
+- **AK24**: DtWI Tripura Aug 2016 PMCV report, Pg 18, Table CV3.
+- **AL24**: DtWI Tripura Feb 2017 PMCV report, Pg 25, Table CV3.
+- **AM24**: DtWI Tripura Aug 2017 PMCV report annex, Pg 12, Table CV4.
+- **AP24**: DtWI Uttar Pradesh Feb 2016 Program report, Pg 41, Table 3. We multiply together 97% ("Children received tablet") and 99% ("Children consumed tablet") under the assumption that the 99% reported figure for "Children consumed tablet" means that 99% of children consumed tablets, given that they had received tablets.
+- **AQ24**: DtWI Uttar Pradesh Aug 2016 PMCV report, Pg 15, Table CV3.
+- **AR24**: DtWI Uttar Pradesh Feb 2017 PMCV report, Pg 26, Table CV3.
+- **AS24**: DtWI Uttar Pradesh Aug 2017 PMCV report annex, Pg 11, Table CV4.

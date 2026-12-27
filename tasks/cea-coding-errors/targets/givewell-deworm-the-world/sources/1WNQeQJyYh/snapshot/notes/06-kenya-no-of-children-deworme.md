@@ -1,0 +1,15 @@
+# Notes: Kenya - No. of children deworme
+
+- **I2**: In the 2020-21 deworming campaign, no children were treated for schistosomiasis because of a lack of medicine. We have not adjusted the treatment figures to account for this. This is because the number of children treated for schistosomiasis is likely to have been small (in 2018-2019, we estimate it was 7.41% of all children treated) and we do not expect this situation to persist in the future. Source that 7.41% of children were treated for schistosomiasis in 2018-19: 'Kenya targets and treatment numbers' sheet, cells AY49 and AV49. 454,814 children were treated for schistosomiasis of 6,134,128 children treated for soil-transmitted helminths = 7.41%. This calculation assumes that all children treated for schistosomiasis were also treated for soil-transmitted helminths. Source that no children were treated for schistosomiasis in 2021: Deworm the World, Cost per Child Analysis Guide 2021: Deworm the World Initiative, p. 18. "Procurement of PZQ was still delayed in 2021 and thus schistosomiasis was not treated."
+- **H3**: Source: Cost per Child Analysis Guide 2020: Deworm the World Initiative, p. 14 (unpublished).
+- **C4**: Deworm the World, Kenya 2014-15 treatment report. Total number of children dewormed, STH. We assume that all children treated for schistosomiasis were also treated for STH.
+- **D4**: Deworm the World, Kenya 2015-16 treatment report. Total number of children dewormed, STH. We assume that all children treated for schistosomiasis were also treated for STH.
+- **E4**: "The final treatment data indicate that across all program counties, we reached 5,973,386 children for soil -transmitted helminths (STH) treatment under NSBDP in 2017, which is 80% of the target population." Deworm the World, Kenya, 2016-17 program report, Pg 3.
+- **F4**: Deworm the World target and treatment figures 2018, "Kenya" sheet
+- **C7**: Deworm the World, Kenya 2014-15 treatment report. Total number of children targeted, STH. We assume that all children targeted for schistosomiasis were also treated for STH.
+- **D7**: Deworm the World, Kenya 2015-16 treatment report. Total number of children targeted, STH. We assume that all children targeted for schistosomiasis were also treated for STH.
+- **E7**: See "Kenya targets and treatment numbers" sheet
+- **F7**: Deworm the World target and treatment figures 2018, "Kenya" sheet.
+- **C10** [also D10 C11 D11 E11]: Grace Morgan, Cost-Benefit Analyst, Evidence Action, email to GiveWell, September 12, 2018
+- **E10** [also F10 I10]: From 2016-17 onwards, Deworm the World changed its coverage validation survey methodology so that students attending schools where deworming was not implemented were still eligible to be interviewed. With this methodology, interviewed students should be representative of the full targeted population. We therefore do not apply any additional adjustment here. Source: Grace Morgan, Cost-Benefit Analyst, Evidence Action, email to GiveWell, September 12, 2018
+- **F11**: Deworm the World, Kenya Year 6 PMCV report, Pg 19.

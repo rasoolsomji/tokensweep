@@ -1,0 +1,60 @@
+# External validity adjustments
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] A="External validity adjustments"
+[2] A="Mortality"
+[3] A="Mali"
+[4] A="Adjustment for proportion of deaths linked to water quality in Kremer et al. vs program contexts" [note]
+    B  ='Water-linked mortality'!B14   <- as written in B4  fmt #,##0.00
+        values: B=0.9844949632
+[5] A="Adherence adjustment" [note]
+    B  ='Adherence adjustments'!B20   <- as written in B5  fmt #,##0.00
+        values: B=1.047973509
+[6] A="External validity adjustment (mortality)"
+    B  =product(B4:B5)   <- as written in B6  fmt 0.00
+        values: B=1.031724642
+[8] A="Burkina Faso"
+[9] A="Adjustment for proportion of deaths linked to water quality in Kremer et al. vs program contexts" [note]
+    B  ='Water-linked mortality'!C14   <- as written in B9  fmt #,##0.00
+        values: B=1.103969408
+[10] A="Adherence adjustment" [note]
+    B  ='Adherence adjustments'!C$20   <- as written in B10  fmt #,##0.00
+        values: B=1.202974708
+[11] A="External validity adjustment (mortality)"
+    B  =product(B9:B10)   <- as written in B11  fmt 0.00
+        values: B=1.328047277
+[13] A="Cote d'Ivoire"
+[14] A="Adjustment for proportion of deaths linked to water quality in Kremer et al. vs program contexts" [note]
+    B  ='Water-linked mortality'!D14   <- as written in B14  fmt #,##0.00
+        values: B=0.8843533633
+[15] A="Adherence adjustment" [note]
+    B  ='Adherence adjustments'!D$20   <- as written in B15  fmt #,##0.00
+        values: B=1.130782369
+[16] A="External validity adjustment (mortality)"
+    B  =product(B14:B15)   <- as written in B16  fmt 0.00
+        values: B=1.000011191
+[18] A="Morbidity"
+[19] A="Mali"
+[20] A="Adherence adjustment" [note]
+    B  ='Adherence adjustments'!B$20   <- as written in B20  fmt #,##0.00
+        values: B=1.047973509
+[21] A="External validity adjustment (morbidity)"
+    B  =product(B19:B20)   <- as written in B21  fmt 0.00
+        values: B=1.047973509
+[23] A="Burkina Faso"
+[24] A="Adherence adjustment" [note]
+    B  ='Adherence adjustments'!C$20   <- as written in B24  fmt #,##0.00
+        values: B=1.202974708
+[25] A="External validity adjustment (morbidity)"
+    B  =product(B23:B24)   <- as written in B25  fmt 0.00
+        values: B=1.202974708
+[27] A="Cote d'Ivoire"
+[28] A="Adherence adjustment" [note]
+    B  ='Adherence adjustments'!D$20   <- as written in B28  fmt #,##0.00
+        values: B=1.130782369
+[29] A="External validity adjustment (morbidity)"
+    B  =product(B27:B28)   <- as written in B29  fmt 0.00
+        values: B=1.130782369
+```

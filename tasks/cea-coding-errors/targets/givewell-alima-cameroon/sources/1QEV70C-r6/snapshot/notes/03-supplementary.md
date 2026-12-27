@@ -1,0 +1,12 @@
+# Notes: Supplementary
+
+- **B2**: Source: Institute for Health Metrics and Evaluation (IHME). Used with permission. All rights reserved. Commercial organizations wishing to acquire a license to access and download IHME data should contact services@healthdata.org.
+- **C2**: Baseline burden estimates (and associated child population estimates) have fluctuated between various IHME data releases (including the currently unpublished estimates from GBD2021). We have applied this adjustment to attempt to smooth over these fluctuations.
+- **B3**: Available at GeoPoDe: https://geopode.world/NGA/population
+- **B11**: "On average, the mean duration of diarrhoea in children given zinc was around 13 hours shorter than those given placebo (mean difference (MD) −13.42 hours, 95% confidence interval (CI) −20.52 to −6.31; 5096 children, 20 trials, 24 comparisons; Analysis 1.1; Figure 4), but there was substantial statistical heterogeneity between trials (I2 statistic = 84%)." Lazzerini and Wanzira 2016, https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD005436.pub5/full, p. 17. We compare this reduction to the average mean duration of diarrhea in children in the study control groups (note that we are only using a simple average here).
+- **B12**: Value for a moderate case of diarrhea from the Global Burden of Disease Study 2019 (see row "Moderate diarrheal diseases", GBD 2019 Disability Weights [XLSX] spreadsheet, https://ghdx.healthdata.org/record/ihme-data/gbd-2019-disability-weights)
+- **B13**: This rate is taken from a systematic analysis of diarrhea morbidity in low- and middle-income countries (Fischer Walker et al. 2012 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3323412/). The value of 3.3 that we use is the estimated number of diarrhea episodes per child year for the 0-59 month age group for the Africa region in Table 2.
+- **A14**: This value assumes that each case of diarrhea/otitis media/pneumonia lasts approximately one week and is calculated as 7/365.
+- **B14**: Simple average of duration of diarrhea in control groups found in studies included in Lazzerini and Wanzira 2016, Figure 4. https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD005436.pub5/full Note: data also copied on this page below.
+- **A18**: See 2020 GiveWell Moral Weights, p. 8. https://docs.google.com/document/d/1hOQf6Ug1WpoicMyFDGoqH7tmf3Njjc15Z1DGERaTbnI/edit
+- **A23**: See Figure 4

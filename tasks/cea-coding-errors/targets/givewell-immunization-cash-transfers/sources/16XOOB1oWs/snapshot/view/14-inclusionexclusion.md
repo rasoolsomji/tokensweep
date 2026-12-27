@@ -1,0 +1,664 @@
+# InclusionExclusion
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] A="Charity/Intervention" | C="Items considered for inclusion" | D="Included?" [note] | E="Rough best guess of effect size" [note] | F="Can it be objectively justified?" | G="Ease of modeling" | H="Consistency" | I="Notes"
+[2] K="3-criteria score" [note] | L="Weighting of best guess of effect"
+[3]
+    K  entered values: K=1
+    L  entered values: L=0.1  fmt 0%
+[4]
+    K  entered values: K=2
+    L  =L3+10%   <- as written in L4  fmt 0%
+        values: L=0.2
+[5]
+    K  entered values: K=3
+    L  =L4+10%   <- as written in L5  fmt 0%
+        values: L=0.3
+[6]
+    K  entered values: K=4
+    L  =L5+10%   <- as written in L6  fmt 0%
+        values: L=0.4
+[7]
+    K  entered values: K=5
+    L  =L6+10%   <- as written in L7  fmt 0%
+        values: L=0.5
+[8]
+    K  entered values: K=6
+    L  =L7+10%   <- as written in L8  fmt 0%
+        values: L=0.6
+[9]
+    K  entered values: K=7
+    L  =L8+10%   <- as written in L9  fmt 0%
+        values: L=0.7
+[10]
+    K  entered values: K=8
+    L  =L9+10%   <- as written in L10  fmt 0%
+        values: L=0.8
+[11]
+    K  entered values: K=9
+    L  =L10+10%   <- as written in L11  fmt 0%
+        values: L=0.9
+[13] D="Color code" | E="<15% = very low" | F="0 = Not really" | G="0 = It is impossible to model the effect with any reasonable degree of accuracy"
+[14] E="15-25% = medium" | F="1 = Quantifying the effect is a guess - but some answers are more likely than others; the evidence relies on non-experimental studies; or the evidence is very contradictory." | G="1 = It's unclear how we would model this effect, and it would add a lot of complexity to the model" | H="1 = The effect would be equally relevant to other CEAs, and has not been included"
+[15] E="25-50% = high" | F="2 = Quantifying the effect requires an extrapolation from direct evidence, the evidence is mixed, or the evidence relies on quasi-experimental studies." | G="2 = The methodology is clear, but adds substantial complexity to the model" | H="2 = The effect is included in other CEAs, but is less (half as) relevant here OR the effect is not included in other CEAs, but is more (twice as) relevant here"
+[16] E=">50% = very high" | F="3 = There is strong direct evidence of this effect (e.g. an RCT in a similar setting); or the effect is obvious" | G="3 = The methodology is clear and simple" | H="3 = The effect is included in other CEAs"
+[18] C="AMF" | K="3 criteria score" | L="Weighting of best guess of effect" | M="Weighted best guess of effect (if excluded)" | N="Impacts cost per life saved estimates? (if excluded)"
+[19] A="AMF" | C="Malaria child mortality" | D="Included" | I="Main effect of intervention; Meta-analysis of RCTs; simple modeling; consistent with SMC" | N="-"
+    F:H  entered values: F=3, G=3, H=3
+    K  =sum(F19:H19)   <- as written in K19  (pattern 1 of 3 in this row)
+        values: K=9
+    L  =index($L$3:$L$11,MATCH(K19,$K$3:$K$11,0))   <- as written in L19  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.9
+    M  =iferror(if(D19="Excluded",L19*E19,0),"Not specified")   <- as written in M19  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[20] A="AMF" | C="Malaria adult mortality" | D="Included" | I="Large effect; extrapolation from effect on child mortality; simple modeling; consistent with SMC (but more important for nets)" | N="-"
+    F:H  entered values: F=2, G=3, H=3
+    K  =sum(F20:H20)   <- as written in K20  (pattern 1 of 3 in this row)
+        values: K=8
+    L  =index($L$3:$L$11,MATCH(K20,$K$3:$K$11,0))   <- as written in L20  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.8
+    M  =iferror(if(D20="Excluded",L20*E20,0),"Not specified")   <- as written in M20  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[21] A="AMF" | C="Developmental effects" | D="Included" | I="Smallish effect; Quasi-experimental evidence; hard to model; consistency with deworming (but less important here)" | N="-"
+    F:H  entered values: F=2, G=1, H=3
+    K  =sum(F21:H21)   <- as written in K21  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K21,$K$3:$K$11,0))   <- as written in L21  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D21="Excluded",L21*E21,0),"Not specified")   <- as written in M21  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[22] A="AMF" | C="Malaria morbidity" | D="Excluded" | I="Likely small effect, see here: https://docs.google.com/spreadsheets/d/1_rKbwvqAJ_ixg_wSy6qLSy3hn-XPsFipbpARpv3nLZo/edit?usp=sharing. Clearly a relevant effect but tricky to model because depends on severity of episodes; none of our CEAs include morbidity." | N="-"
+    E  entered values: E=0.15  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F22:H22)   <- as written in K22  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K22,$K$3:$K$11,0))   <- as written in L22  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D22="Excluded",L22*E22,0),"Not specified")   <- as written in M22  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.09
+    J  EMPTY (no value, no formula)
+[23] A="AMF" | C="Short-term anemia effects" | D="Excluded" | I="We have not done a detailed calculation of how much this could matter. It is currently excluded from our core CEA for similar reasons to why we exclude other kinds of morbidity: we do not expect short-term anemia effects to be the dominant effects of the relevant interventions, and they may apply to some extent to each of AMF, SMC, deworming, and vitamin A supplementation, so we have excluded the …" | N="-"
+    E  entered values: E=0.15  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F23:H23)   <- as written in K23  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K23,$K$3:$K$11,0))   <- as written in L23  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D23="Excluded",L23*E23,0),"Not specified")   <- as written in M23  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.09
+    J  EMPTY (no value, no formula)
+[24] A="AMF" | C="Prevention of diseases other than malaria (e.g. dengue, yellow fever, zika, encephalitis)" | D="Excluded" | I="Don't know if there's evidence for this; small effect because original RCTs included all-cause mortality; complicated to model and other CEAs don't include non-main disease effects" | N="-"
+    E  entered values: E=0.05  fmt 0%
+    F:H  entered values: F=2, G=1, H=1
+    K  =sum(F24:H24)   <- as written in K24  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K24,$K$3:$K$11,0))   <- as written in L24  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D24="Excluded",L24*E24,0),"Not specified")   <- as written in M24  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.02
+    J  EMPTY (no value, no formula)
+[25] A="AMF" | C="Prevention of stillbirths" | D="Excluded" | I="We roughly estimate ~10% ; essentially a mortality effect so consistent" | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=3, G=3, H=3
+    K  =sum(F25:H25)   <- as written in K25  (pattern 1 of 3 in this row)
+        values: K=9
+    L  =index($L$3:$L$11,MATCH(K25,$K$3:$K$11,0))   <- as written in L25  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.9
+    M  =iferror(if(D25="Excluded",L25*E25,0),"Not specified")   <- as written in M25  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.09
+    J  EMPTY (no value, no formula)
+[26] A="AMF" | C="Investment of income increases" | D="Excluded" | I="Guess would double income effect; the evidence is likely to be speculative; consistency with GD but inconsistency with SMC/Deworming/VAS" | N="-"
+    E  entered values: E=0.05  fmt 0%
+    F:H  entered values: F=1, G=2, H=2
+    K  =sum(F26:H26)   <- as written in K26  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K26,$K$3:$K$11,0))   <- as written in L26  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D26="Excluded",L26*E26,0),"Not specified")   <- as written in M26  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.025
+    J  EMPTY (no value, no formula)
+[27] A="AMF" | C="Rebound effects / decreased immunity development" | D="Excluded" | I="Guess would have ~10% effect, uncertain if it can be justified; seems difficult to model; haven't included for SMC" | N="Yes"
+    E  entered values: E=-0.1  fmt 0%
+    F:H  entered values: F=2, G=1, H=1
+    K  =sum(F27:H27)   <- as written in K27  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K27,$K$3:$K$11,0))   <- as written in L27  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D27="Excluded",L27*E27,0),"Not specified")   <- as written in M27  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.04
+    J  EMPTY (no value, no formula)
+[28] A="AMF" | C="Effect on fertility" | D="Excluded" | E="?" | I="Excluded because very difficult to model as depends on population dynamics and controversial population ethics; evidence is contradictory and non-experimental; don't include anywhere else. Individuals who place weight on this should do so through subjective moral weights." | N="-"
+    F:H  entered values: F=1, G=1, H=1
+    K  =sum(F28:H28)   <- as written in K28  (pattern 1 of 3 in this row)
+        values: K=3
+    L  =index($L$3:$L$11,MATCH(K28,$K$3:$K$11,0))   <- as written in L28  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.3
+    M  =iferror(if(D28="Excluded",L28*E28,0),"Not specified")   <- as written in M28  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=Not specified
+    J  EMPTY (no value, no formula)
+[29] A="AMF" | C="Treatment costs averted from prevention" | D="Excluded" | I="Excluded for now but obviously a relevant effect which is feasible to model and could affect our judgment on the value of treatment vs. prevention. Seems particularly important for interventions like antiretroviral therapy" | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F29:H29)   <- as written in K29  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K29,$K$3:$K$11,0))   <- as written in L29  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D29="Excluded",L29*E29,0),"Not specified")   <- as written in M29  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.06
+    J  EMPTY (no value, no formula)
+[30] A="AMF" | C="Subnational adjustments" | D="Excluded" | I="Excluded because such a small effect and would involve annual updating. An internal-only email thread discussing possible subnational adjustments is at https://givewell.box.com/s/xmkmr616eomejjy3bntnfl2d2num8foq." | N="Yes"
+    E  entered values: E=0.03  fmt 0%
+    F:H  entered values: F=3, G=3, H=2
+    K  =sum(F30:H30)   <- as written in K30  (pattern 1 of 3 in this row)
+        values: K=8
+    L  =index($L$3:$L$11,MATCH(K30,$K$3:$K$11,0))   <- as written in L30  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.8
+    M  =iferror(if(D30="Excluded",L30*E30,0),"Not specified")   <- as written in M30  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.024
+    J  EMPTY (no value, no formula)
+[31] A="AMF" | C="Marginal funding goes to lower priority areas" | D="Excluded" | I="When a country program is already receiving substantial funds, it is likely that additional funds will be used to cover lower priority areas. Excluded because we often have relatively little data on which distributions are being funded with marginal funds. Funding gaps in countries AMF serves are small, but we have limited information about which distributions would be funded on the margin. Distri…" | N="Yes"
+    E  entered values: E=-0.3  fmt 0%
+    F:H  entered values: F=2, G=1, H=2
+    K  =sum(F31:H31)   <- as written in K31  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K31,$K$3:$K$11,0))   <- as written in L31  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D31="Excluded",L31*E31,0),"Not specified")   <- as written in M31  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.15
+    J  EMPTY (no value, no formula)
+[32] A="AMF" | C="Mosquito insecticide resistance in trials underlying our estimates" | D="Excluded" | I="Our cost-effectiveness analysis assumes that the trials underlying our estimates were conducted in contexts without mosquito insecticide resistance (our data come from Lengeler 2004 and Pryce et al. 2018: http://doi.org/10.1002/14651858.CD000363.pub2, https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD000363.pub3/epdf/full). Our insecticide resistance adjustment calculation also assumes t…" | N="Yes"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=2, G=2, H=1
+    K  =sum(F32:H32)   <- as written in K32  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K32,$K$3:$K$11,0))   <- as written in L32  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D32="Excluded",L32*E32,0),"Not specified")   <- as written in M32  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.05
+    J  EMPTY (no value, no formula)
+[33] A="AMF" | C="Differences in mosquito species" | D="Excluded" | I="Our insecticide resistance adjustment model is based on resistance data from specific mosquito species in specific regions. The model assumes that the species represented in the resistance data we use are the same species that are prevalent in our locations of interest. This assumption matters because some evidence suggests that mosquito species differ in their resistance levels to the insecticide…" | N="Yes"
+    E  entered values: E=-0.05  fmt 0%
+    F:H  entered values: F=1, G=2, H=1
+    K  =sum(F33:H33)   <- as written in K33  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K33,$K$3:$K$11,0))   <- as written in L33  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D33="Excluded",L33*E33,0),"Not specified")   <- as written in M33  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.02
+    J  EMPTY (no value, no formula)
+[34] K="AMF adjustment factor"
+    M  =1+sum(iferror(M19:M33,0))   <- as written in M34  fmt 0.00%
+        values: M=1.239
+[35] C="Deworming"
+[36] A="Deworming" | B="SCIDTWI" | C="Developmental effects" | D="Included" | I="Very large effect; complex and contradictory evidence base; difficult to model (because involves large replicability adjustment); not modeling for Vit A" | N="-"
+    F:H  entered values: F=2, G=1, H=3
+    K  =sum(F36:H36)   <- as written in K36  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K36,$K$3:$K$11,0))   <- as written in L36  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D36="Excluded",L36*E36,0),"Not specified")   <- as written in M36  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[37] A="Deworming" | B="SCIDTWI" | C="Direct health effects" | D="Excluded" | I="Unclear what benefits are at typical levels of worm prevalence and instensity seen in today's programs. Difficult to model in a satisfying way." | N="-"
+    E  entered values: E=0.02  fmt 0%
+    F:H  entered values: F=2, G=1, H=1
+    K  =sum(F37:H37)   <- as written in K37  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K37,$K$3:$K$11,0))   <- as written in L37  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D37="Excluded",L37*E37,0),"Not specified")   <- as written in M37  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.008
+    J  EMPTY (no value, no formula)
+[38] A="Deworming" | B="SCIDTWI" | C="HIV reduction" | D="Excluded" | I="We have not seen strong evidence for these effects; fairly easy to model; consistency not obvious: on the one hand it's mortality, on the other it's side effects which we don't include for e.g. malaria" | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=2, G=2, H=2
+    K  =sum(F38:H38)   <- as written in K38  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K38,$K$3:$K$11,0))   <- as written in L38  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D38="Excluded",L38*E38,0),"Not specified")   <- as written in M38  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.06
+    J  EMPTY (no value, no formula)
+[39] A="Deworming" | B="SCIDTWI" | C="Possible increases in diseases of affluence (harms of deworming)" | D="Excluded" | I="Initial evidence scan suggests this is a small effect; hard to model and a kind of long-run, speculative effect." | N="-"
+    E  entered values: E=-0.05  fmt 0%
+    F:H  entered values: F=2, G=1, H=2
+    K  =sum(F39:H39)   <- as written in K39  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K39,$K$3:$K$11,0))   <- as written in L39  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D39="Excluded",L39*E39,0),"Not specified")   <- as written in M39  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.025
+    J  EMPTY (no value, no formula)
+[40] A="Deworming" | B="SCIDTWI" | C="Averted mortality" | D="Excluded" | I="Our understanding is that mortality is rare enough that it would have only a very small effect on CEA" | N="-"
+    E  entered values: E=0.05  fmt 0%
+    F:H  entered values: F=1, G=3, H=3
+    K  =sum(F40:H40)   <- as written in K40  (pattern 1 of 3 in this row)
+        values: K=7
+    L  =index($L$3:$L$11,MATCH(K40,$K$3:$K$11,0))   <- as written in L40  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.7
+    M  =iferror(if(D40="Excluded",L40*E40,0),"Not specified")   <- as written in M40  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.035
+    J  EMPTY (no value, no formula)
+[41] A="Deworming" | B="SCIDTWI" | C="Short-term anemia effects" | D="Excluded" | I="We have not done a detailed calculation of how much this could matter. It is currently excluded from our core CEA for similar reasons to why we exclude other kinds of morbidity: we do not expect short-term anemia effects to be the dominant effects of the relevant interventions, and they may apply to some extent to each of AMF, SMC, deworming, and vitamin A supplementation, so we have excluded the …" | N="-"
+    E  entered values: E=0.15  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F41:H41)   <- as written in K41  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K41,$K$3:$K$11,0))   <- as written in L41  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D41="Excluded",L41*E41,0),"Not specified")   <- as written in M41  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.09
+    J  EMPTY (no value, no formula)
+[42] A="Deworming" | B="SCIDTWI" | C="Investment of income increases" | D="Excluded" | I="Evidence likely to be speculative, income earned in future so won't compound that much; relatively easy to model and consistent with GiveDirectly" | N="-"
+    E  entered values: E=0.2  fmt 0%
+    F:H  entered values: F=1, G=2, H=2
+    K  =sum(F42:H42)   <- as written in K42  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K42,$K$3:$K$11,0))   <- as written in L42  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D42="Excluded",L42*E42,0),"Not specified")   <- as written in M42  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.1
+    J  EMPTY (no value, no formula)
+[43] A="Deworming" | B="SCIDTWI" | C="Non-income long-run benefits of deworming" | D="Excluded" | I="Doubt there'll be any evidence and seems very difficult to model; we don't do this for anything else" | N="-"
+    E  entered values: E=0.4  fmt 0%
+    F:H  entered values: F=0, G=0, H=1
+    K  =sum(F43:H43)   <- as written in K43  (pattern 1 of 3 in this row)
+        values: K=1
+    L  =index($L$3:$L$11,MATCH(K43,$K$3:$K$11,0))   <- as written in L43  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.1
+    M  =iferror(if(D43="Excluded",L43*E43,0),"Not specified")   <- as written in M43  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.04
+    J  EMPTY (no value, no formula)
+[44] A="Deworming" | C="Other NTD prevention (relevant to Sightsavers and END Fund)" | D="Excluded" | I="Guess ~20% effect; likely to be decent evidence but hard to model because involves doing CEAs of everything else; most relevant for Sightsavers and END Fund." | N="-"
+    E  entered values: E=0.2  fmt 0%
+    F:H  entered values: F=3, G=2, H=2
+    K  =sum(F44:H44)   <- as written in K44  (pattern 1 of 3 in this row)
+        values: K=7
+    L  =index($L$3:$L$11,MATCH(K44,$K$3:$K$11,0))   <- as written in L44  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.7
+    M  =iferror(if(D44="Excluded",L44*E44,0),"Not specified")   <- as written in M44  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.14
+    J  EMPTY (no value, no formula)
+[45] A="Deworming" | B="SCIDTWI" | C="Drug resistance" | D="Excluded" | I="Have not seen evidence on this in the past, so would be a speculative input; consistent with AMF to include" | N="-"
+    E  entered values: E=-0.1  fmt 0%
+    F:H  entered values: F=1, G=1, H=2
+    K  =sum(F45:H45)   <- as written in K45  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K45,$K$3:$K$11,0))   <- as written in L45  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D45="Excluded",L45*E45,0),"Not specified")   <- as written in M45  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.04
+    J  EMPTY (no value, no formula)
+[46] A="Deworming" | B="SCIDTWI" | C="Unprogrammed deworming" | D="Excluded" | I="Deworming separate from national MDAs may be common, but we have little sense of how common it is. Harris et al. 2015, Hafiz et al. 2013, and Addiss 2015 all found relatively high rates of unprogrammed deworming in the studied populations." | N="-"
+    E  entered values: E=-0.35  fmt 0%
+    F:H  entered values: F=1, G=1, H=2
+    K  =sum(F46:H46)   <- as written in K46  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K46,$K$3:$K$11,0))   <- as written in L46  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D46="Excluded",L46*E46,0),"Not specified")   <- as written in M46  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.14
+    J  EMPTY (no value, no formula)
+[47] A="Deworming" | B="SCIDTWI" | C="Marginal funding goes to lower priority areas" | D="Excluded" | I="When a country program is already receiving substantial funds, it is likely that additional funds will be used to cover lower priority areas" | N="-"
+    E  entered values: E=-0.05  fmt 0%
+    F:H  entered values: F=2, G=1, H=2
+    K  =sum(F47:H47)   <- as written in K47  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K47,$K$3:$K$11,0))   <- as written in L47  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D47="Excluded",L47*E47,0),"Not specified")   <- as written in M47  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.025
+    J  EMPTY (no value, no formula)
+[48] A="Deworming" | B="SCIDTWI" | C="General equilibrium effects" | D="Excluded" | I="We cannot directly measure the "general equilibrium" effects of deworming. For example, the randomised evaluations we rely on likely overestimate the effect because they do not account for the fact that recipients and non-recipients interact in a competitive labor market. On the other hand, people may benefit from others' higher productivity, for example through lower prices. We believe the overal…" | N="-"
+    E  entered values: E=-0.1  fmt 0%
+    F:H  entered values: F=1, G=1, H=1
+    K  =sum(F48:H48)   <- as written in K48  (pattern 1 of 3 in this row)
+        values: K=3
+    L  =index($L$3:$L$11,MATCH(K48,$K$3:$K$11,0))   <- as written in L48  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.3
+    M  =iferror(if(D48="Excluded",L48*E48,0),"Not specified")   <- as written in M48  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.03
+    J  EMPTY (no value, no formula)
+[49] K="Deworming adjustment factor"
+    M  =1+sum(iferror(M36:M48,0))   <- as written in M49  fmt 0.00%
+        values: M=1.213
+[50] C="SMC"
+[51] A="SMC" | C="Malaria child mortality" | D="Included" | I="Main effect of intervention; Meta-analysis of RCTs; simple modeling; consistent with AMF" | N="-"
+    F:H  entered values: F=3, G=3, H=3
+    K  =sum(F51:H51)   <- as written in K51  (pattern 1 of 3 in this row)
+        values: K=9
+    L  =index($L$3:$L$11,MATCH(K51,$K$3:$K$11,0))   <- as written in L51  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.9
+    M  =iferror(if(D51="Excluded",L51*E51,0),"Not specified")   <- as written in M51  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[52] A="SMC" | C="Developmental effects" | D="Included" | I="Smallish effect; Quasi-experimental evidence; hard to model; consistency with deworming (but less important here)" | N="-"
+    F:H  entered values: F=2, G=1, H=3
+    K  =sum(F52:H52)   <- as written in K52  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K52,$K$3:$K$11,0))   <- as written in L52  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D52="Excluded",L52*E52,0),"Not specified")   <- as written in M52  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[53] A="SMC" | C="Malaria adult mortality" | D="Included" | I="Medium effect (less than nets), one recent cluster RCT showing reduction; easy to model and consistent with AMF" | N="-"
+    F:H  entered values: F=3, G=3, H=3
+    K  =sum(F53:H53)   <- as written in K53  (pattern 1 of 3 in this row)
+        values: K=9
+    L  =index($L$3:$L$11,MATCH(K53,$K$3:$K$11,0))   <- as written in L53  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.9
+    M  =iferror(if(D53="Excluded",L53*E53,0),"Not specified")   <- as written in M53  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[54] A="SMC" | C="Malaria morbidity" | D="Excluded" | I="Likely small effect, see here: https://docs.google.com/spreadsheets/d/1_rKbwvqAJ_ixg_wSy6qLSy3hn-XPsFipbpARpv3nLZo/edit?usp=sharing. Clearly a relevant effect but tricky to model because depends on severity of episodes; none of our CEAs include morbidity." | N="-"
+    E  entered values: E=0.15  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F54:H54)   <- as written in K54  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K54,$K$3:$K$11,0))   <- as written in L54  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D54="Excluded",L54*E54,0),"Not specified")   <- as written in M54  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.09
+    J  EMPTY (no value, no formula)
+[55] A="SMC" | C="Short-term anemia effects" | D="Excluded" | I="We have not done a detailed calculation of how much this could matter. It is currently excluded from our core CEA for similar reasons to why we exclude other kinds of morbidity: we do not expect short-term anemia effects to be the dominant effects of the relevant interventions, and they may apply to some extent to each of AMF, SMC, deworming, and vitamin A supplementation, so we have excluded the …" | N="-"
+    E  entered values: E=0.15  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F55:H55)   <- as written in K55  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K55,$K$3:$K$11,0))   <- as written in L55  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D55="Excluded",L55*E55,0),"Not specified")   <- as written in M55  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.09
+    J  EMPTY (no value, no formula)
+[56] A="SMC" | C="Investment of income increases" | D="Excluded" | I="Guess would double income effect; evidence likely to be speculative; consistency with GD" | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=1, G=2, H=2
+    K  =sum(F56:H56)   <- as written in K56  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K56,$K$3:$K$11,0))   <- as written in L56  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D56="Excluded",L56*E56,0),"Not specified")   <- as written in M56  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.05
+    J  EMPTY (no value, no formula)
+[57] A="SMC" | C="Rebound effects / decreased immunity development" | D="Excluded" | I="Guess would have ~10% effect, evidence that this isn't happening in short term but may happen in long term; seems difficult to model; haven't included for AMF" | N="Yes"
+    E  entered values: E=-0.1  fmt 0%
+    F:H  entered values: F=2, G=1, H=1
+    K  =sum(F57:H57)   <- as written in K57  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K57,$K$3:$K$11,0))   <- as written in L57  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D57="Excluded",L57*E57,0),"Not specified")   <- as written in M57  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.04
+    J  EMPTY (no value, no formula)
+[58] A="SMC" | C="Drug resistance" | D="Excluded" | I="Did some initial work looking into this and doesn't appear to be happening yet (although there will be a long term effect)" | N="Yes"
+    E  entered values: E=-0.1  fmt 0%
+    F:H  entered values: F=1, G=1, H=2
+    K  =sum(F58:H58)   <- as written in K58  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K58,$K$3:$K$11,0))   <- as written in L58  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D58="Excluded",L58*E58,0),"Not specified")   <- as written in M58  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.04
+    J  EMPTY (no value, no formula)
+[59] A="SMC" | C="Effect on fertility" | D="Excluded" | E="?" | I="Excluded because very difficult to model as depends on population dynamics and controversial population ethics; evidence is contradictory and non-experimental; don't include anywhere else. Individuals who place weight on this should do so through subjective moral weights." | N="-"
+    F:H  entered values: F=1, G=1, H=1
+    K  =sum(F59:H59)   <- as written in K59  (pattern 1 of 3 in this row)
+        values: K=3
+    L  =index($L$3:$L$11,MATCH(K59,$K$3:$K$11,0))   <- as written in L59  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.3
+    M  =iferror(if(D59="Excluded",L59*E59,0),"Not specified")   <- as written in M59  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=Not specified
+    J  EMPTY (no value, no formula)
+[60] A="SMC" | C="Treatment costs averted from prevention" | D="Excluded" | I="Excluded for now but obviously a relevant effect which is feasible to model and could affect our judgement on the value of treatment vs. prevention. Seems particularly important for ART" | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F60:H60)   <- as written in K60  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K60,$K$3:$K$11,0))   <- as written in L60  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D60="Excluded",L60*E60,0),"Not specified")   <- as written in M60  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.06
+    J  EMPTY (no value, no formula)
+[61] A="SMC" | C="Subnational adjustments" | D="Excluded" | I="Excluded because such a small effect and would involve annual updating. An internal-only email thread discussing possible subnational adjustments is at https://givewell.box.com/s/xmkmr616eomejjy3bntnfl2d2num8foq." | N="Yes"
+    E  entered values: E=0.04  fmt 0%
+    F:H  entered values: F=3, G=3, H=2
+    K  =sum(F61:H61)   <- as written in K61  (pattern 1 of 3 in this row)
+        values: K=8
+    L  =index($L$3:$L$11,MATCH(K61,$K$3:$K$11,0))   <- as written in L61  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.8
+    M  =iferror(if(D61="Excluded",L61*E61,0),"Not specified")   <- as written in M61  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.032
+    J  EMPTY (no value, no formula)
+[62] A="SMC" | C="Marginal funding goes to lower priority areas" | D="Excluded" | I="When a country program is already receiving substantial funds, it is likely that additional funds will be used to cover lower priority areas. Excluded because we often have relatively little data on which distributions are being funded with marginal funds. Funding gaps in countries Malaria Consortium serves are reasonably large; uncovered but eligible areas in Niger appear to have incidence roughl…" | N="Yes"
+    E  entered values: E=-0.05  fmt 0%
+    F:H  entered values: F=2, G=1, H=2
+    K  =sum(F62:H62)   <- as written in K62  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K62,$K$3:$K$11,0))   <- as written in L62  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D62="Excluded",L62*E62,0),"Not specified")   <- as written in M62  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.025
+    J  EMPTY (no value, no formula)
+[63] A="SMC" | C="Counterfactual mortality rates" | D="Excluded" | I="Mortality rates in areas receiving SMC programs might be even higher in absence of SMC. We don't currently make adjustments to account for this possibility. At the moment (November 2018), we don't expect this omission has a large effect on our bottom line estimates. Large-scale SMC programs only began recently. The mortality estimates we rely on are a few years old and are drawn from models that m…" | N="Yes"
+    E  entered values: E=-0.02  fmt 0%
+    F:H  entered values: F=2, G=3, H=3
+    K  =sum(F63:H63)   <- as written in K63  (pattern 1 of 3 in this row)
+        values: K=8
+    L  =index($L$3:$L$11,MATCH(K63,$K$3:$K$11,0))   <- as written in L63  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.8
+    M  =iferror(if(D63="Excluded",L63*E63,0),"Not specified")   <- as written in M63  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.016
+    J  EMPTY (no value, no formula)
+[64] A="SMC" | C="Serious adverse events due to side effects of treatment" | D="Excluded" | I="For more details, see this document: https://docs.google.com/document/d/1r7WhAkJTGrhwjU2xF-SvQxOy-CVhFunessPfchI3T_U/edit?usp=sharing. For minor adverse events, see discussion here under "Side effects of SMC drugs": https://www.givewell.org/charities/malaria-consortium#Are_there_any_negative_or_offsetting_impacts" | N="-"
+    E  entered values: E=-0.01  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F64:H64)   <- as written in K64  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K64,$K$3:$K$11,0))   <- as written in L64  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D64="Excluded",L64*E64,0),"Not specified")   <- as written in M64  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.006
+    J  EMPTY (no value, no formula)
+[65] A="SMC" | C="Failure to ingest first day of treatment of SMC" | D="Excluded" | I="Our understanding is that Malaria Consortium's coverage surveys are designed to assess whether children received the first day of SMC treatment, but that they are not designed to measure the degree to which those treatments are fully ingested by program participants. (Some children may vomit the treatments back up.) We would guess that some relatively small portion of children may be counted as ha…"
+    E  entered values: E=-0.05  fmt 0%
+    F:H  entered values: F=3, G=2, H=2
+    K  =sum(F65:H65)   <- as written in K65  (pattern 1 of 3 in this row)
+        values: K=7
+    L  =index($L$3:$L$11,MATCH(K65,$K$3:$K$11,0))   <- as written in L65  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.7
+    M  =iferror(if(D65="Excluded",L65*E65,0),"Not specified")   <- as written in M65  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.035
+    J  EMPTY (no value, no formula)
+[66] K="SMC adjustment factor"
+    M  =1+sum(iferror(M52:M65,0))   <- as written in M66  fmt 0.00%
+        values: M=1.16
+[67] C="HKI"
+[68] A="HKI" | C="Mortality effects" | D="Included" | I="Main effect; strong evidence" | N="-"
+    F:H  entered values: F=3, G=3, H=3
+    K  =sum(F68:H68)   <- as written in K68  (pattern 1 of 3 in this row)
+        values: K=9
+    L  =index($L$3:$L$11,MATCH(K68,$K$3:$K$11,0))   <- as written in L68  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.9
+    M  =iferror(if(D68="Excluded",L68*E68,0),"Not specified")   <- as written in M68  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[69] A="HKI" | C="Development effects" | D="Included" | I="Don't know about evidence; difficult to model; would be consistent with deworming to include" | N="-"
+    F:H  entered values: F=1, G=1, H=3
+    K  =sum(F69:H69)   <- as written in K69  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K69,$K$3:$K$11,0))   <- as written in L69  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D69="Excluded",L69*E69,0),"Not specified")   <- as written in M69  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[70] A="HKI" | C="Short-term consequences of reduced infectious disease morbidity" | D="Excluded" | I="Don't know about evidence; quite difficult to model; inconsistent to include" | N="-"
+    E  entered values: E=0.15  fmt 0%
+    F:H  entered values: F=2, G=1, H=1
+    K  =sum(F70:H70)   <- as written in K70  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K70,$K$3:$K$11,0))   <- as written in L70  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D70="Excluded",L70*E70,0),"Not specified")   <- as written in M70  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.06
+    J  EMPTY (no value, no formula)
+[71] A="HKI" | C="Short-term anemia effects" | D="Excluded" | I="We have not done a detailed calculation of how much this could matter. It is currently excluded from our core CEA for similar reasons to why we exclude other kinds of morbidity: we do not expect short-term anemia effects to be the dominant effects of the relevant interventions, and they may apply to some extent to each of AMF, SMC, deworming, and vitamin A supplementation, so we have excluded the …" | N="-"
+    E  entered values: E=0.15  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F71:H71)   <- as written in K71  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K71,$K$3:$K$11,0))   <- as written in L71  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D71="Excluded",L71*E71,0),"Not specified")   <- as written in M71  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.09
+    J  EMPTY (no value, no formula)
+[72] A="HKI" | C="Investment of income increases" | D="Excluded" | I="Guess would double income effect; evidence likely to be speculative; consistency with GD" | N="-"
+    E  entered values: E=0.05  fmt 0%
+    F:H  entered values: F=1, G=2, H=3
+    K  =sum(F72:H72)   <- as written in K72  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K72,$K$3:$K$11,0))   <- as written in L72  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D72="Excluded",L72*E72,0),"Not specified")   <- as written in M72  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.03
+    J  EMPTY (no value, no formula)
+[73] A="HKI" | C="Vision benefits" | D="Excluded" | I="There seems to be strong evidence that VAS reduces the risk of night blindness and Bitot's spots. It is much less clear how often VAS progams may be expected to avert cases of total blindness. Additional rough notes on this topic here: https://docs.google.com/document/d/1wuZC00Llw3SpvNFGCadCHNFBSqwo4wU3Elu80n6Cl6k/edit?usp=sharing" | N="-"
+    E  entered values: E=0.15  fmt 0%
+    F:H  entered values: F=2, G=2, H=2
+    K  =sum(F73:H73)   <- as written in K73  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K73,$K$3:$K$11,0))   <- as written in L73  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D73="Excluded",L73*E73,0),"Not specified")   <- as written in M73  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.09
+    J  EMPTY (no value, no formula)
+[74] A="HKI" | C="Benefits from other programs supported by our funding (e.g. deworming, immunizations)" | D="Excluded" | I="Seems to be happening; don't have a good sense of how much yet. At least in Guinea, Burkina Faso, and Mali (countries where HKI supported VAS programs in 2018), worm burdens among preschool-aged children may be low enough that including the impacts of deworming does not make much difference in HKI's overall cost-effectiveness. See this rough copy of our cost-effectiveness analysis that incorporate…" | N="-"
+    E  entered values: E=0.3  fmt 0%
+    F:H  entered values: F=2, G=2, H=2
+    K  =sum(F74:H74)   <- as written in K74  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K74,$K$3:$K$11,0))   <- as written in L74  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D74="Excluded",L74*E74,0),"Not specified")   <- as written in M74  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.18
+    J  EMPTY (no value, no formula)
+[75] A="HKI" | C="Interaction between VAS and vaccines" | D="Excluded" | I="Our write-up on the biological plausibility of an interaction between VAS and vaccines is here: https://docs.google.com/document/d/15N-fwdm08kIe0RdFYz8iXTYXwfezChwXvnMcIbr7xBM/edit?usp=sharing. Our best guess is that there would be a small positive effect size for this item. From our write-up: "...it is fairly plausible that VAS can enhance the beneficial nonspecific effects of vaccines in charity…" | N="Yes"
+    E  entered values: E=0.05  fmt 0%
+    F:H  entered values: F=1, G=1, H=1
+    K  =sum(F75:H75)   <- as written in K75  (pattern 1 of 3 in this row)
+        values: K=3
+    L  =index($L$3:$L$11,MATCH(K75,$K$3:$K$11,0))   <- as written in L75  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.3
+    M  =iferror(if(D75="Excluded",L75*E75,0),"Not specified")   <- as written in M75  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.015
+    J  EMPTY (no value, no formula)
+[76] A="HKI" | C="Effect on fertility" | D="Excluded" | E="?" | I="Excluded because very difficult to model as depends on population dynamics and controversial population ethics; evidence is contradictory and non-experimental; don't include anywhere else. Individuals who place weight on this should do so through subjective moral weights." | N="-"
+    F:H  entered values: F=1, G=1, H=1
+    K  =sum(F76:H76)   <- as written in K76  (pattern 1 of 3 in this row)
+        values: K=3
+    L  =index($L$3:$L$11,MATCH(K76,$K$3:$K$11,0))   <- as written in L76  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.3
+    M  =iferror(if(D76="Excluded",L76*E76,0),"Not specified")   <- as written in M76  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=Not specified
+    J  EMPTY (no value, no formula)
+[77] A="HKI" | C="Treatment costs averted from prevention" | D="Excluded" | I="Excluded for now but obviously a relevant effect which is feasible to model and could affect our judgement on the value of treatment vs. prevention. Seems particularly important for ART" | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=3, G=2, H=1
+    K  =sum(F77:H77)   <- as written in K77  (pattern 1 of 3 in this row)
+        values: K=6
+    L  =index($L$3:$L$11,MATCH(K77,$K$3:$K$11,0))   <- as written in L77  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.6
+    M  =iferror(if(D77="Excluded",L77*E77,0),"Not specified")   <- as written in M77  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.06
+    J  EMPTY (no value, no formula)
+[78] A="HKI" | C="Marginal funding goes to lower priority areas" | D="Excluded" | I="When a country program is already receiving substantial funds, it is likely that additional funds will be used to cover lower priority areas. Even though HKI and UNICEF are officially supporting different regions, it makes the most sense to think of the impact of our funding to HKI as enabling an additional VAS campaign to occur *in the whole country* each year. In 2017, at least one VAS campaign …" | N="Yes"
+    E  entered values: E=0  fmt 0%
+    F:H  entered values: F=2, G=1, H=2
+    K  =sum(F78:H78)   <- as written in K78  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K78,$K$3:$K$11,0))   <- as written in L78  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D78="Excluded",L78*E78,0),"Not specified")   <- as written in M78  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[79] K="HKI adjustment factor"
+    M  =1+sum(iferror(M68:M78,0))   <- as written in M79  fmt 0.00%
+        values: M=1.525
+[80] C="Cash"
+[81] A="Cash" | C="Immediate consumption benefit" | D="Included" | I="Main effect; strong evidence" | N="-"
+    F:H  entered values: F=3, G=3, H=3
+    K  =sum(F81:H81)   <- as written in K81  (pattern 1 of 3 in this row)
+        values: K=9
+    L  =index($L$3:$L$11,MATCH(K81,$K$3:$K$11,0))   <- as written in L81  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.9
+    M  =iferror(if(D81="Excluded",L81*E81,0),"Not specified")   <- as written in M81  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[82] A="Cash" | C="Investment of income increases" | D="Included" | I="Big effect; relies on guesses of ROI" | N="-"
+    F:H  entered values: F=2, G=2, H=1
+    K  =sum(F82:H82)   <- as written in K82  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K82,$K$3:$K$11,0))   <- as written in L82  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D82="Excluded",L82*E82,0),"Not specified")   <- as written in M82  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0
+    J  EMPTY (no value, no formula)
+[83] A="Cash" | C="Changes in PPP and exchange rates" | D="Excluded" | I="Unlikely to have large effect" | N="-"
+    E  entered values: E=-0.1  fmt 0%
+    F:H  entered values: F=3, G=2, H=2
+    K  =sum(F83:H83)   <- as written in K83  (pattern 1 of 3 in this row)
+        values: K=7
+    L  =index($L$3:$L$11,MATCH(K83,$K$3:$K$11,0))   <- as written in L83  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.7
+    M  =iferror(if(D83="Excluded",L83*E83,0),"Not specified")   <- as written in M83  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=-0.07
+    J  EMPTY (no value, no formula)
+[84] A="Cash" | C="Developmental effects" | D="Excluded" | I="No strong evidence on this specifically" | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=1, G=2, H=2
+    K  =sum(F84:H84)   <- as written in K84  (pattern 1 of 3 in this row)
+        values: K=5
+    L  =index($L$3:$L$11,MATCH(K84,$K$3:$K$11,0))   <- as written in L84  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.5
+    M  =iferror(if(D84="Excluded",L84*E84,0),"Not specified")   <- as written in M84  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.05
+    J  EMPTY (no value, no formula)
+[85] A="Cash" | C="Reduced morbidity" | D="Excluded" | I="Do children in households that receive cash transfers have better access to health care and experience less morbidity? No strong evidence on this suggesting large effects that we're aware of." | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=1, G=2, H=1
+    K  =sum(F85:H85)   <- as written in K85  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K85,$K$3:$K$11,0))   <- as written in L85  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D85="Excluded",L85*E85,0),"Not specified")   <- as written in M85  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.04
+    J  EMPTY (no value, no formula)
+[86] A="Cash" | C="Child mortality effects" | D="Excluded" | I="No strong evidence on this specifically" | N="-"
+    E  entered values: E=0.1  fmt 0%
+    F:H  entered values: F=1, G=2, H=1
+    K  =sum(F86:H86)   <- as written in K86  (pattern 1 of 3 in this row)
+        values: K=4
+    L  =index($L$3:$L$11,MATCH(K86,$K$3:$K$11,0))   <- as written in L86  (pattern 2 of 3 in this row)  fmt 0%
+        values: L=0.4
+    M  =iferror(if(D86="Excluded",L86*E86,0),"Not specified")   <- as written in M86  (pattern 3 of 3 in this row)  fmt 0.00%
+        values: M=0.04
+    J  EMPTY (no value, no formula)
+[87] K="Cash adjustment factor"
+    M  =1+sum(iferror(M81:M86,0))   <- as written in M87  fmt 0.00%
+        values: M=1.06
+[88] C="Cross-cutting / Structural"
+[89] C="Leverage/Funging" | D="Included" | I="Very big effect but difficult to model well"
+    F:H  entered values: F=1, G=2, H=3
+[90] C="Long-term funging (does it displace government funding in the long term?)" | D="Excluded" | E="?" | I="Very difficult to model well; have not seen strong evidence on this"
+    F:H  entered values: F=0, G=0, H=1
+[91] C="Long-term funging (does it deter private actors, e.g., bednet manufacturers from creating local businesses)" | D="Excluded" | E="?" | I="Very difficult to model well; have not seen strong evidence on this"
+    F:H  entered values: F=0, G=0, H=1
+[92] C="Other flow-through effects" | D="Excluded" | E="?" | I="Extremely difficult to model well; read more at https://blog.givewell.org/2013/05/15/flow-through-effects/"
+    F:H  entered values: F=1, G=0, H=1
+[93] C="Subjective reported well-being" | D="Excluded" | E="?" | I="Ultimately, we care about increasing the well-being of beneficiaries. In our current cost-effectiveness analysis, we use improvements in health and consumption as proxies for well-being because (i) Most studies we rely on do not collect subjective reported well-being data, (ii) We have not yet addressed the difficult conceptual question of how to incorporate subjective reported well-being into our…"
+    F:H  entered values: F=1, G=2, H=1
+```

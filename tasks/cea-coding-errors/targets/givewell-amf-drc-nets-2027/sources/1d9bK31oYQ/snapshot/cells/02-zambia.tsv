@@ -1,0 +1,56 @@
+cell	type	value	format	formula	link
+A1	s	Zambia			
+B1	s	Colour key:			
+C1	s	Original/raw data			
+C2	s	GiveWell calculation			
+C3	s	GiveWell input			
+C4	s	Imputed data			
+A5	s	National 'Annual malaria mortality rate among 1-59-month-olds' from CEA			
+B5	n	0.001	0.00%		
+B7	s	Zambia			
+C7	s	Eastern			
+D7	s	Central			
+E7	s	Net-recipient areas			
+A8	s	Population			
+B8	n	23423903	#,##0		
+C8	n	3081901	#,##0		
+D8	n	3215691	#,##0		
+E8	n	6297592	#,##0	=sum(C8:D8)	
+A10	s	All-ages malaria mortality rate per 100,000 people per year - GBD			
+B10	n	33.54222506	0.00	='GBD data'!H9	
+A11	s	All-ages malaria mortality rate per 100,000 people per year - MAP			
+B11	n	34.20216248	0.00	='MAP data - National'!G4	
+C11	n	27.4338	0.00	='MAP data - Subnational'!H306	
+D11	n	29.0854	0.00	='MAP data - Subnational'!H304	
+A12	s	Under-5 malaria mortality rate per 100,000 people per year - GBD			
+B12	n	110.5861313	0.00	='GBD data'!H8	
+A15	s	Ratio of GBD U5 malaria mortality to GBD all ages malaria mortality rates			
+B15	n	3.296922941	0.00	=B12/B10	
+A16	s	Ratio of MAP all ages malaria mortality to GBD all ages malaria mortality rates			
+B16	n	1.019674825	0.00	=B11/B10	
+A18	s	Under-5 malaria mortality rate per 100,000 people per year - MAP imputed			
+B18	n	112.7618941	0.00	=B11*B15	
+C18	n	90.44712457	0.00	=$B$18/$B$11*C11	
+D18	n	95.8923225	0.00	=$B$18/$B$11*D11	
+E18	n	93.22756414	0.00	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C18:D18,C8:D8)"),93.22756414182037)	
+A19	s	Under-5 mortality rate, deaths per 1,000 live births - UN IGME			
+B19	n	57.16		='UN IGME data'!B23	
+C19	n	59.59		='UN IGME data'!B24	
+D19	n	45.31		='UN IGME data'!B25	
+E19	n	52.29831336		=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C19:D19,C8:D8)"),52.298313355326925)	
+A21	s	Adjustment factor: Under-5 malaria mortality rate			
+B21	n	0.8267647939	0.000	=E18/B18	
+A22	s	Adjustment factor: Under-5 all-cause death rate			
+B22	n	0.9149459999	0.000	=E19/B19	
+A24	s	Weight on U5 malaria mortality adjustment			
+B24	n	0.75			
+A25	s	Weight on U5 ACM adjustment			
+B25	n	0.25			
+A27	s	Overall adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting			
+B27	n	0.8488100954	0.000	=B21*B24+B22*B25	
+C27	n	-0.1511899046	0.00%	=B27-1	
+A28	s	Adjustment to national malaria mortality rate among 1-59 month olds for subnational targetting - With 50% haircut			
+B28	n	0.9244050477	#,##0.00	=((B27-1)*0.5)+1	
+C28	n	-0.07559495231	0.00%	=B28-1	
+A29	s	Malaria mortality rate among 1-59 month olds - Adjusted for subnational targetting			
+B29	n	0.0009244050477	0.000%	=B28*B5	

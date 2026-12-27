@@ -1,0 +1,4 @@
+# Notes: MR ceiling analysis
+
+- **B2**: Note that we use the mortality rate for all children 6-59 months rather than mortality rates adjusted for the age distribution of CMAM admissions. This is to match prevalence rates, which are for children 6-59 months old, since (1) the adjustment we are calculating is highly sensitive to prevalence; (2) we do not know prevalence rates in children 6-59 months with age distribution of CMAM admissions, (3) we expect prevalence for those ages to be higher, since we would guess this is what explains higher admissions. For reference, increasing both mortality rates and prevalence by the same factor leaves the adjustment unchanged.
+- **A4**: GAM: Global Acute Malnutrition SAM: Severe Acute Malnutrition MAM: Moderate Acute Malnutrition ICF: Incidence correction factor

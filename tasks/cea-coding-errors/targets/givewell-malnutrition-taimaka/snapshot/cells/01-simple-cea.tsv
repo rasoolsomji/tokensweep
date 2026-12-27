@@ -1,0 +1,64 @@
+cell	type	value	format	formula	link
+F1	s	Nigeria, Gombe state (Taimaka)		='Main CEA'!B1	
+G1	s	25th-75th percentile			
+H1	s	Cost-effectiveness over this range			
+C3	s	Grant			
+E4	s	Grant size to charity			
+F4	n	4787985.2	"$"#,##0	=Costs!B1	
+E5	s	Cost per child (illustrative only)			
+F5	n	105.4065076	"$"#,##0	=F4/F9	
+C7	s	Benefits from reducing mortality among malnourished children			
+C8	s	Number of additional children receiving treatment as a result of the program			
+E9	s	Number of severely malnourished children treated			
+F9	n	45424	#,##0	='Treatment change'!B7	
+G9	s	20,000- 70,000	#,##0		
+H9	s	4-13x	@		
+E10	s	Proportion of children reached who would have received government treatment in the absence of Taimaka			
+F10	n	0.0465520683	0%	='Treatment change'!B11	
+E11	s	Number of additional children receiving treatment as a result of the program			
+F11	n	43309.41885	#,##0	=F9*(1-F10)	
+C12	s	Annual mortality rate from all causes among children 6-59 months with untreated malnutrition			
+E13	s	Annual mortality rate from all causes among children 6-59 months with untreated malnutrition - initial estimate			
+F13	n	0.1321771	0.0%	='Main CEA'!B5	
+E14	s	Annual mortality rate from all causes among children 6-59 months with untreated malnutrition - plausibility discount			
+F14	n	0.3286322691	0%	='Main CEA'!B6	
+E15	s	Annual mortality rate from all causes among children 6-59 months with untreated malnutrition - best guess			
+F15	n	0.04343766029	0.0%	=F13*F14	
+G15	s	3%-8%			
+H15	s	6-16x	@		
+E17	s	Sensitivity checks on plausibility discount - illustrative only; change input in source sheets to test effect on CEA			
+E18	s	Prevalence of untreated severe acute malnutrition			
+F18	n	0.03487171526	0%	='Untreated mortality'!G61*(1-'Untreated mortality'!E61)	
+E19	s	Prevalence of untreated moderate acute malnutrition			
+F19	n	0.09235959574	0%	='Untreated mortality'!H61*(1-'Untreated mortality'!D61)	
+E20	s	ICF - severe acute malnutrition			
+F20	n	8	#,##0.00	='Incidence correction factor (IC'!C10	
+E21	s	ICF - moderate acute malnutrition			
+F21	n	4.181130157	#,##0.00	='Incidence correction factor (IC'!F11	
+C23	s	Malnutrition treatment's effect on mortality			
+E24	s	Reduction in all-cause mortality from receiving NGO-supported malnutrition treatment, instead of no treatment			
+F24	n	0.5949166667	0%	=(1-'Main CEA'!B19)*'Main CEA'!B32	
+G24	s	15%-70%			
+H24	s	2-10x	@		
+E25	s	Increased reduction in all-cause mortality from receiving NGO-supported malnutrition treatment, instead of standard treatment			
+F25	n	0.09697699304	0%	='Main CEA'!B21/'Main CEA'!B15-1	
+E26	s	Total number of deaths averted among malnourished children			
+F26	n	1128.100398	#,##0	=(F11*F15*F24)+(F9*F10*F15*F25)	
+C28	s	Malnutrition treatment's effect on income increases			
+E29	s	Ratio of value generated from income increases to value generated from mortalities averted			
+F29	n	0.2015	#,##0.00	='Main CEA'!B43	
+C31	s	Percentage of program impact coming from different benefits			
+E32	s	Reduced mortality among malnourished children 			
+F32	n	0.8322929671	0%	=1/(1+F29)	
+E33	s	Income increases in later life			
+F33	n	0.1677070329	0%	=1-F32	
+C35	s	Supplemental adjustments			
+E36	s	Adjustment for additional program benefits and downsides			
+F36	n	-0.02045637367	"+"0%;"-"0%;	=product('Main CEA'!B49:B50)-1	
+E37	s	Adjustment for leverage/funging			
+F37	n	-0.09906706939	"+"0%;"-"0%;	='Main CEA'!B52/'Main CEA'!B51-1	
+C39	s	Final cost-effectiveness estimate			
+E40	s	Moral value of averting the death of a person under age five			
+F40	n	117.59366	#,##0	='Main CEA'!B37	
+E41	s	Final cost-effectiveness in terms of multiples of GiveDirectly's unconditional cash transfer program			
+F41	n	8.769484676	#,##0.0	=((F26*F40)/F4/('Main CEA'!B62/10000))/F32*(1+F36)*(1+F37)	

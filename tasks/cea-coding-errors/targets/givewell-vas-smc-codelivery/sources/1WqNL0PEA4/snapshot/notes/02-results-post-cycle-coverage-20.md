@@ -1,0 +1,56 @@
+# Notes: Results post-cycle coverage (20
+
+- **A1**: Source: Malaria Consortium, End-of-cycle questionnaire, 2019
+- **A10**: Note that these figures exclude SMC cycles received per child in Mangodara health district. See tab "Source: 2019 post-cycle coverage."
+- **D10**: Sample size: 2,070 (91.8%–94.0%)
+- **E10**: Sample size: 2,245 (92.9%–94.9%)
+- **F10**: Sample size: 2,357 (93.8%–95.6%)
+- **J10** [also J11 J12]: https://docs.google.com/spreadsheets/d/16VCq4IRtIL-TlwkA6LXVHatZagyJNQkKWDbq_1oKzUo/edit#gid=216021353
+- **D11**: Sample size: 1,740 (93.2%–95.4%)
+- **F11**: Sample size: 1,801 (97.6%–98.8%)
+- **D12**: Sample size: 14,077 See confidence intervals for state-level results on sheet "Source: 2019 post-cycle coverage."
+- **E12**: Sample size: 12,385 See confidence intervals for state-level results on sheet "Source: 2019 post-cycle coverage."
+- **F12**: Sample size: 14,444 See confidence intervals for state-level results on sheet "Source: 2019 post-cycle coverage."
+- **A14** [also A27]: Sources: Malaria Consortium, 2020 SMC coverage report, Burkina Faso, Chad, Nigeria, Togo, pg. 33-34, tables 14-15 Malaria Consortium, Nigeria EoC Questionnaire, 2020
+- **J21**: https://docs.google.com/spreadsheets/d/1QJDh8UEM99h52c75U4DVarLAkStbZJnK_CIbzdaaVAE/edit#gid=347793029
+- **A23**: "In Burkina Faso, a combination of COVID-19 restrictions, insecurity, and a theft-related incident meant that planned EoC surveys following cycles one and two did not go ahead; an EoC survey took place after cycle three." Malaria Consortium, 2020 SMC coverage report, Burkina Faso, Chad, Nigeria, Togo, pg. 14
+- **F23**: Sample size: 1,526 (96.9–98.4)
+- **A24**: "In Chad, the EoC survey following cycle one was cancelled due to COVID-19 restrictions; EoC surveys were conducted after cycles two and three." Malaria Consortium, 2020 SMC coverage report, Burkina Faso, Chad, Nigeria, Togo, pg. 14
+- **E24**: sample size: 2,608 (93.2–95.0)
+- **F24**: Sample size: 2,433 (93.6–95.4)
+- **D25**: Sample size: 45,894 See confidence intervals for state-level results on sheet "Source: 2020 post-cycle coverage."
+- **E25**: Sample size: 45,658 See confidence intervals for state-level results on sheet "Source: 2020 post-cycle coverage."
+- **F25**: Sample size: 47,133 See confidence intervals for state-level results on sheet "Source: 2020 post-cycle coverage."
+- **A28**: Source: Malaria Consortium, Nigeria EoC Questionnaire, 2020 2021 questionnaires were based on the 2020 questionnaires: "Survey forms were based on those used in 2020 in all cases." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 13
+- **B29**: This is the wording of the question in the Nigeria post-cycle questionnaire from 2020 that we reviewed.
+- **J34**: Listed here are what we consider to be the highest risks of bias in the post-cycle survey conducted for each respective country. Our full analysis of risk of bias for each country is available on the individual post-round "Methods" tabs.
+- **K34** [also I46]: https://docs.google.com/spreadsheets/d/1Uy0eDoA0DNSyAk8VtCnJGsR_I4OM4okWwZVF8fwToiQ/edit#gid=201987454&range=A26:J26
+- **D35**: "For the purposes of this report, in countries with five cycles, this additional is referred to as ‘cycle 1,’ while the final cycle in areas with five cycles is referred to as ‘cycle 5’; in areas in Burkina Faso and Nigeria with four cycles, the first cycle of the SMC round is referred to as ‘cycle 2’." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 11
+- **G35**: For areas with 5 cycles, we would expect a post-cycle survey after cycle 4. For areas with 4 cycles, we would not.
+- **A36**: "In Burkina Faso and Nigeria, surveys took place following every cycle of SMC (i.e. three EoC surveys following cycles 2, 3, and 4 in areas with four cycles and cycles 1, 2, 3, and 4 in areas with five cycles)." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 15 However, results were not reported separated out for 4 and 5 cycles areas, as they were in Nigeria.
+- **D36**: This is representative of areas with five cycles: Cascades and Hauts Bassins regions; Pô district, Centre-Sud region. It is not comparable to the results from the other cycles, which were done in all areas where SMC was delivered, not just 5-cycle areas. Sample size: 2,108 CI: 98.3-99.2
+- **E36** [also F36 E37]: Sample size: 2,202 CI: 98.5-99.3
+- **G36**: Sample size: 2,228 CI: 98.6-99.4
+- **A37**: "SMC was delivered in four cycles in Chad, Togo, and Mozambique." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 11
+- **F37**: Sample size: 3,489 CI: 93.9-95.4
+- **G37** [also G38 G41]: We do not expect a post-cycle survey after cycle 4 for areas with only 4 cycles
+- **K37**: This is the amount spent on Chad overall times 2/3, because we have results for cycles 2 and 3 only.
+- **A38**: Malema and Mecubúri districts, Nampula region "SMC was delivered in four cycles in Chad, Togo, and Mozambique." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 11 "Between November 2020 and February 2021, we delivered SMC to a target population of around 72,000 children under five in the districts of Malema and Mecubúri. As part of the sixth objective of the project, we conducted an end-of-round (EoR) coverage survey in these two districts between 15th and 29th March 2021 after the final cycle of the annual SMC round." Malaria Consortium, Mozambique end of round survey report, 2021, Pg. 4.
+- **E38**: Sample size: 925 CI: 82.7-87.3
+- **K38**: This is the amount spent on Mozambique overall times 1/3. The amount that was spent on programs for which we did not review post-cycle results is lower, because we have results for cycle 2 only, but would expect results for three cycles.
+- **E39**: This is the first cycle for 4-cycle Nigerian states. "In areas in Burkina Faso and Nigeria with four cycles, the first cycle of the SMC round is referred to as ‘cycle 2’." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 11 Note that this weighted average of post-cycle coverage excludes Borno state, due to a lack of data: "In Burkina Faso and Nigeria, surveys took place following every cycle of SMC (i.e. three EoC surveys following cycles 2, 3, and 4 in areas with four cycles and cycles 1, 2, 3, and 4 in areas with five cycles) except for in the state of Borno where no survey was conducted following cycle 1." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda, Pg. 15
+- **D40**: "In Burkina Faso and Nigeria, surveys took place following every cycle of SMC (i.e. three EoC surveys following cycles 2, 3 ,and 4 in areas with four cycles and cycles 1, 2, 3, and 4 in areas with five cycles) except for in the state of Borno where no survey was conducted following cycle 1." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 15
+- **A41**: “As 2021 was the first year that EoC LQAS surveys were introduced, EoC surveys were conducted in a limited area ahead of anticipated scale-up to all regions with SMC delivery in 2022. SAs comprised each of the six health facilities of Mô district in the Centrale region (Agbamassomou, Boulohou, Djarkpanga Kagnigbara, Saïboude, and Tindjassi).” Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 21 "SMC was delivered in four cycles in Chad, Togo, and Mozambique." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 11
+- **D41**: Sample size: 150 CI: 83.1-94.4
+- **E41**: Sample size: 150 CI: 88.8-99.7
+- **F41**: Sample size: 150 CI: 69.3-93.4
+- **K41** [also I48]: Here, we roughly estimate that amount spent on Mo district as 1/19 of the amount spent on Togo overall (3%), since Mo was one of 19 health districts.
+- **A42**: Kotido and Moroto districts, Karamoja region "In Uganda, all SMC was delivered in five cycles in all areas receiving SMC (Kotido and Moroto districts)." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda. Pg. 11
+- **E42**: Sample size: 820 CI: 94.5-97.2
+- **K42**: This is the percentage of total spending on Uganda (3%) times 1/4, because there were only post-cycle surveys for 1 of 4 cycles.
+- **C47**: "Malaria Consortium was unable to support EoC LQAS surveys in Togo during 2020." Malaria Consortium, 2020 SMC coverage report, Burkina Faso, Chad, Nigeria, Togo, Pg. 14 "This was achieved in Togo despite the country’s national malaria control program not having the capacity to train SMC personnel in country in 2020 due to funding constraints, and Malaria Consortium’s inability to support the program due to delays and constraints related to COVID-19." Malaria Consortium, 2020 SMC coverage report, Burkina Faso, Chad, Nigeria, Togo, Pg. 44
+- **C48**: "Togo (Mô district, cycles 1, 2, and 3). As 2021 was the first year that EoC LQAS surveys were introduced, EoC surveys were conducted in a limited area ahead of anticipated scale-up to all regions with SMC delivery in 2022. SAs comprised each of the six health facilities of Mô district in the Centrale region (Agbamassomou, Boulohou, Djarkpanga Kagnigbara, Saïboude, and Tindjassi)" Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda, Pg. 21
+- **C49** [also C50 C51]: "EoC surveys were conducted after cycles 2 and 3 in Chad, and after cycle 2 only in both Mozambique and Uganda." Malaria Consortium, 2021 SMC coverage report, Burkina Faso, Chad, Mozambique, Nigeria, Togo, and Uganda, Pg. 15
+- **I49**: This is the amount spent on Chad overall times 1/3, because we have results for cycles 2 and 3 only.
+- **I50**: This is the amount spent on Uganda overall, times 3/4, because we have results for cycle 2 only.
+- **I51**: This is the amount spent on Mozambique overall times 2/3, because we have results for cycle 2 only, but would expect results for three cycles.

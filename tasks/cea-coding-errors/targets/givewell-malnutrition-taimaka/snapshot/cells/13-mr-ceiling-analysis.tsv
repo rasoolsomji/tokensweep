@@ -1,0 +1,44 @@
+cell	type	value	format	formula	link
+C1	s	Sources			
+A2	s	Annual all-cause mortality rate in children 6-59 months			
+B2	n	0.02114594906	0.00%	='Untreated mortality'!B13	
+C2	s	From "Untreated mortality" tab			
+A3	s	Maximum plausible percentage of all annual deaths among children 6-59 months that occur among untreated malnourished children			
+B3	n	0.9	0%		
+C3	s	Subjective guess. Set to be a plausibility cap rather than a best guess.	0.00%		
+A4	s	GAM ICF			
+B4	n	5.221826643	0.00	='Incidence correction factor (IC'!F4	
+C4	s	From "Incidence correction factor" tab			
+A5	s	Maximum plausible percentage of all annual deaths among children 6-59 months that occur among untreated malnourished at the time of the survey			
+B5	n	0.1446520534	0%	=B3/(1+B4)	
+C5	s	Calc	0.00%		
+A6	s	Prevalence of untreated MAM in children 6-59 months			
+B6	n	0.09309118608	0%	='Untreated mortality'!H61	
+C6	s	From "Untreated mortality" tab			
+A7	s	Prevalence of untreated SAM in children 6-59 months			
+B7	n	0.03487171526	0%	='Untreated mortality'!I61	
+C7	s	From "Untreated mortality" tab			
+A8	s	Maximum annual all-cause mortality rate in children 6-59 months with untreated GAM			
+B8	n	0.02390384183	0.0%	=B2*B5/sum(B6:B7)	
+C8	s	Calc	0.00%		
+A9	s	MAM mortality from main model			
+B9	n	0.0504713809	0.0%	='Main CEA'!B4	
+C9	s	From "Main CEA" tab			
+A10	s	SAM mortality from main model			
+B10	n	0.1321771	0.0%	='Main CEA'!B5	
+C10	s	From "Main CEA" tab			
+A11	s	GAM mortality			
+B11	n	0.0727373544	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("average.weighted(B9:B10,B6:B7)"),0.07273735439970759)	
+C11	s	Calc			
+A12	s	% change in untreated GAM mortality rate in children 6-59 months compared to main model			
+B12	n	-0.6713677309	0%	=(B8-B11)/B11	
+C12	s	Calc	0.00%		
+A13	s	Plausibility adjustment			
+B13	n	0.3286322691	0%	=1+B12	
+C13	s	Calc			
+A15	s	Mortality rates, non GAM			
+B15	n	0.02074125532	0.00%	=(B2-B8*(B6+B7))/(1-(B6+B7))	
+A16	s	Sense chec - okay			
+B16	n	0.02114594906	0.00%	=B15*(1-(B6+B7))+B8*(B6+B7)	
+A17	s	Implied % of children who become malnourished			
+B17	n	0.6682000876	0.00%	=B4*(B6+B7)	

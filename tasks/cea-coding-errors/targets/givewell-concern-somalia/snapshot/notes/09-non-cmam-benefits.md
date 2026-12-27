@@ -1,0 +1,4 @@
+# Notes: Non-CMAM benefits
+
+- **B23**: Corrected 2026-10-13: B23 and B24 had the two rates the wrong way round relative to the source. The public ALIMA North Cameroon BOTEC gives 0.0317 for neonatal care, from IGME neonatal mortality for Logone-et-Chari and Mayo-Tsanaga (33.85 and 29.6 per 1,000 live births), and 0.03 for deliveries, from a published estimate of perinatal mortality in sub-Saharan Africa. B31 and B32 were pairing each rate with the other row's reduction for the same reason, which changed nothing because both reductions are 15%. The correction raises deaths averted among children under 6 months by about 0.7% and the cost-effectiveness estimate by about 0.004%.
+- **B36**: Sums the additional children treated for each illness (B11:B14) times the mortality reduction per treatment (B27:B30), then multiplies by (1 - B33) to remove the 20% who would be treated anyway.

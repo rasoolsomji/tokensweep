@@ -1,0 +1,75 @@
+cell	type	value	format	formula	link
+A1	s	SMC Coverage in trials			
+B1	s	GBD 2019 (Using data in other tab)			
+C1	s	GBD 2021			https://vizhub.healthdata.org/gbd-results?params=gbd-api-2021-permalink/12b9635429053c099f72ae7dc00e9179
+D1	s	Source			
+A2	s	Share of eligible population covered with SMC in one trial (Cisse et al 2016) that measured the impact of SMC on the untreated population			
+B2	n	0.8	0%		
+C2	n	0.8	0%		
+D2	s	"Coverage exceeded 80% each month." Cisse et al 2016			https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002175
+A3	s	Population of children under 10 years of age, Senegal (where Cisse et al 2016 took place)			
+B3	n	4194954.519	#,##0	=SUMIFS('Population data'!L:L,'Population data'!B:B,"Senegal",'Population data'!F:F,"<10",'Population data'!D:D,"Both")+SUMIFS('Population data'!L:L,'Population data'!B:B,"Senegal",'Population data'!F:F,"<1 year",'Population data'!D:D,"Both")	
+C3	n	4381151.63	#,##0	=6360568.65-1979417.02	
+D3	s	GBD 2019			
+A4	s	Total population, Senegal			
+B4	n	15134067.15	#,##0	=SUMIFS('Population data'!L:L,'Population data'!B:B,"Senegal",'Population data'!D:D,"Both")	
+C4	n	15859552.13	#,##0		
+D4	s	GBD 2019			
+A5	s	Estimated population coverage in areas where trial was conducted			
+B5	n	0.2217489577	0%	=B2*B3/B4	
+C5	n	0.2209974957	0%	=C2*C3/C4	
+D5	s	calculation			
+A7	s	Malaria vaccination coverage (estimated)			
+A8	s	Share of eligible population covered during year 1 of vaccine introduction			
+B8	n	0.16	0%		
+C8	n	0.16	0%		
+D8	s	Using the average estimates across all countries we support, see here			https://docs.google.com/spreadsheets/d/1S3xF95DNe0Y_6hRFtcA8aEPVFrVdjT9Q8pFt00QfD34/edit?gid=1499825091
+A9	s	Share of eligible population covered during year 2 of vaccine introduction			
+B9	n	0.48	0%		
+C9	n	0.48	0%		
+D9	s	Using the average estimates across all countries we support, see here			https://docs.google.com/spreadsheets/d/1S3xF95DNe0Y_6hRFtcA8aEPVFrVdjT9Q8pFt00QfD34/edit?gid=1499825091
+A10	s	Share of eligible population covered during year 3 of vaccine introduction			
+B10	n	0.52	0%		
+C10	n	0.52	0%		
+D10	s	Using the average estimates across all countries we support, see here			https://docs.google.com/spreadsheets/d/1S3xF95DNe0Y_6hRFtcA8aEPVFrVdjT9Q8pFt00QfD34/edit?gid=1499825091
+A11	s	Share of eligible population covered during year 4 of vaccine introduction			
+B11	n	0.57	0%		
+C11	n	0.57	0%		
+D11	s	Using the average estimates across all countries we support, see here			https://docs.google.com/spreadsheets/d/1S3xF95DNe0Y_6hRFtcA8aEPVFrVdjT9Q8pFt00QfD34/edit?gid=1499825091
+A12	s	Share of population under 5 covered by malaria vaccines			
+B12	n	0.4325	0%	=sum(B8:B11)/4	
+C12	n	0.4325	0%	=sum(C8:C11)/4	
+D12	s	This calculation assumes that (a) protection lasts 4 years and (b) all age groups (0-1 year, 1-2 years, ..4-5 years) are roughly of equal size.			
+A13	s	Population of children under 10 years of age, Uganda			
+B13	n	13404105.51	#,##0	=SUMIFS('Population data'!L:L,'Population data'!B:B,"Uganda",'Population data'!F:F,"<10",'Population data'!D:D,"Both")+SUMIFS('Population data'!L:L,'Population data'!B:B,"Uganda",'Population data'!F:F,"<1 year",'Population data'!D:D,"Both")	
+C13	n	13912860.01	#,##0	=19835705.25-5922845.24\n	
+D13	s	GBD 2019. We use Uganda to get the ratio (population under 5) to (total population), but we expect this to be very similar for other countries we fund.			
+A14	s	Total population, Uganda			
+B14	n	41117856.24	#,##0	=SUMIFS('Population data'!L:L,'Population data'!B:B,"Uganda",'Population data'!D:D,"Both")	
+C14	n	43315053	#,##0		
+D14	s	GBD 2019			
+A15	s	Estimated population coverage			
+B15	n	0.1409916801	0.0%	=B12*B13/B14	
+C15	n	0.1389196489	0.0%	=C12*C13/C14	
+D15	s	calc			
+A17	s	Comparing malaria vaccines to Cisse et al 2016			
+A18	s	Population coverage, malaria vaccines, relative to SMC population coverage in Cisse et al 2016			
+B18	n	0.635816653	0%	=B15/B5	
+C18	n	0.6286028194	0%	=C15/C5	
+D18	s	calc			
+A19	s	Effect size relative to Cisse et al. 2016 due to a lower proportion of the population covered			
+B19	n	0.4878523868	0%	=B18^log(3,2)	
+C19	n	0.4791086758	0%	=C18^log(3,2)	
+D19	s	Based on the heuristic that ~doubling the proportion of the population covered increases the indirect effects by ~3x, we assume that the indirect effects scale according to raising the proportion of the population covered to the power of log, base 2 (3). This builds on unpublished results of a modelling study shared with us by Professor Matthew Cairns, a researcher at London School of Hygiene and Tropical Medicine. Results were inferred from the Imperial College malaria model (https://www.imperial.ac.uk/malaria-modelling/tools-and-data/) .			
+A20	s	Adjustment to account for higher transmission rates in areas where we support malaria vaccines than Cisse et al. 2016			
+B20	n	0.65	0%		
+C20	n	0.65	0%		
+D20	s	See SMC indirect effects model here.			https://docs.google.com/spreadsheets/d/1lWE_IQzlX8QfAeUgK1OpcHTxJ7H6uOxRciSK215k9sI/edit?gid=0
+A21	s	Effect size relative to Cisse et al. 2016			
+B21	n	0.3171040514	0%	=B20*B19	
+C21	n	0.3114206392	0%	=C20*C19	
+D21	s	calc			
+A22	s	Overall adjustment for differences in program coverage and transmission intensity			
+B22	n	-0.6828959486	0%	=B21-1	
+C22	n	-0.6885793608	0%	=C21-1	
+D22	s	calc			

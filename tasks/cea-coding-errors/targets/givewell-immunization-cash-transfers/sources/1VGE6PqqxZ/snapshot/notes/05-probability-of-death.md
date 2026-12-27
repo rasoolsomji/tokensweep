@@ -1,0 +1,39 @@
+# Notes: Probability of death
+
+- **E1**: We adjust the probability of death from specific diseases to account for the etiological fraction of different pathogens (i.e., the share of lLRTI deaths due to the S. pneumoniae and HiB, and the share of diarrhea deaths due to rotavirus). This adjustment is based on our best guess of percent of deaths for children under 5 due to specific etiologies. We apply this same adjustment for deaths over 5 but have not investigated how accurate this assumption is and as a result are highly uncertain about it. Details for specific adjustments are described in cell notes below.
+- **F1**: Some deaths from vaccine-preventable diseases occur before vaccine is administered. We need to exclude these from probability of death. See 'Deaths before vaccine administered' tab for calculations
+- **G3**: http://ihmeuw.org/5ino
+- **I3**: http://ihmeuw.org/5iqi
+- **J3**: http://ihmeuw.org/5iqj
+- **K3**: http://ihmeuw.org/5iqk
+- **C4**: The contribution of different pathogens varies by pneumonia severity strata, with viral etiologies becoming relatively less important and most deaths in 2010 caused by the main bacterial agents - SP (33%) and Hib (16%), accounting for vaccine use against these two pathogens. https://www.ncbi.nlm.nih.gov/pubmed/23826505
+- **E4**: Percent of lower respiratory infections due to S. pneumoniae is based on data from View-Hub. For more explanation on why we use this source and discussion of alternative sources, see this write-up: https://docs.google.com/document/d/18FkjYLTVMRLHRXPwxh7lhiBsACKTWTGPozXCiZYKKwA/edit Calculations are here: https://docs.google.com/spreadsheets/d/1t6DjhT83o6b4wl1yc57f0stHZlOsL32m3R_HaT45tcU/edit#gid=0
+- **E6**: Percent of lower respiratory infections due to HiB is based on data from View-Hub. For more explanation on why we use this source and discussion of alternative sources, see this write-up: https://docs.google.com/document/d/18FkjYLTVMRLHRXPwxh7lhiBsACKTWTGPozXCiZYKKwA/edit Calculations are here: https://docs.google.com/spreadsheets/d/1t6DjhT83o6b4wl1yc57f0stHZlOsL32m3R_HaT45tcU/edit#gid=0
+- **D8**: IHME https://gbd2017.healthdata.org/gbd-search?params=gbd-api-2017-permalink/3de58a499d66dd2a4bc4027ae011b47d Here we use data from IHME's GBD Results tool for 2017 because the GBD Compare tool from which we're gathering data for 2019 doesn't include probability of death estimates for pneumococcal meningitis.
+- **E8** [also E12]: We compare deaths due to pneumococcal meningitis in IHME vs. View-Hub, which may be a more reliable source for deaths due to S. pneumoniae and HiB. We apply an adjustment to bring IHME data in line with data from View-Hub. For more explanation on why we use this source and discussion of alternative sources, see this write-up: https://docs.google.com/document/d/18FkjYLTVMRLHRXPwxh7lhiBsACKTWTGPozXCiZYKKwA/edit Calculations are here: https://docs.google.com/spreadsheets/d/1t6DjhT83o6b4wl1yc57f0stHZlOsL32m3R_HaT45tcU/edit#gid=0
+- **G9**: http://ihmeuw.org/5inp
+- **I9**: http://ihmeuw.org/5iqm
+- **J9**: http://ihmeuw.org/5iqn
+- **K9**: http://ihmeuw.org/5iqo
+- **G10**: http://ihmeuw.org/5iqp
+- **I10**: http://ihmeuw.org/5iqq
+- **J10**: http://ihmeuw.org/5iqr
+- **K10**: http://ihmeuw.org/5iqs
+- **G11**: http://ihmeuw.org/5iqt
+- **I11**: http://ihmeuw.org/5iqu
+- **J11**: http://ihmeuw.org/5iqv
+- **K11**: http://ihmeuw.org/5iqw
+- **D12**: IHME https://gbd2017.healthdata.org/gbd-search?params=gbd-api-2017-permalink/3de58a499d66dd2a4bc4027ae011b47d Here we use data from IHME's GBD Results tool for 2017 because the GBD Compare tool from which we're gathering data for 2019 doesn't include probability of death estimates for H influenzae type B meningitis.
+- **G13**: http://ihmeuw.org/5iqx
+- **I13**: http://ihmeuw.org/5iqy
+- **J13**: http://ihmeuw.org/5iqz
+- **K13**: http://ihmeuw.org/5ir0
+- **G14**: http://ihmeuw.org/5ir1
+- **I14**: http://ihmeuw.org/5ir2
+- **J14**: http://ihmeuw.org/5ir3
+- **K14**: http://ihmeuw.org/5ir4
+- **G15**: http://ihmeuw.org/5ir5
+- **I15**: http://ihmeuw.org/5ir6
+- **J15**: http://ihmeuw.org/5ir7
+- **K15**: http://ihmeuw.org/5ir8
+- **E16**: The meta-analysis we use to estimate the effect of rotavirus vaccine on severe diarrhea suggests an etiological fraction of 37%. In that meta-analysis, for Southern Asia, the effect on severe rotavirus diarrhea is 0.50, and effect on all severe diarrhea is 0.186, which implies 37%. Meta-analysis of rotavirus: Lamberti et al. 2016 (https://journals.lww.com/pidj/Fulltext/2016/09000/A_Systematic_Review_of_the_Effect_of_Rotavirus.16.aspx), Table 1

@@ -1,0 +1,63 @@
+# Notes: Supplements delivered in HKI-su
+
+- **H1**: We use coverage survey results to adjust administrative data. We generally believe that these coverage surveys provide more reliable information on the proportion of preschool-aged children that received and ingested vitamin A supplements than "administrative coverage" figures calculated by governments of countries with HKI-supported programs. See this section of our review of HKI for more details: https://www.givewell.org/charities/helen-keller-international#Mass_distribution_campaigns Our adjustment factor calculations are equivalent to assuming that the coverage survey results represent the true coverage for the targeted population size.
+- **D2** [also E2 D3 E3 D4 E4 D5 E5 D6 E6 D7 E7]: HKI VAS annual report Burkina Faso 2018, Pg 3.
+- **F2** [also F3 F4 F5 F6 F7]: HKI VAS annual report Burkina Faso 2018, Pg 4.
+- **H2** [also H3 H4]: Note that this is a national-level coverage survey result, not specific to HKI's geographic areas. HKI post-event coverage survey report, Burkina Faso round 1 2018. National coverage, children 6-59 months of age, Pg 25, Table 5.
+- **H5** [also H6 H7 H11 H12 H13 H16 H37]: We have not seen a coverage survey from this supplementation round. See HKI's coverage surveys, methods and results [2020], "Comprehensiveness 2018-19" sheet. https://docs.google.com/spreadsheets/d/137nu-MF0hAhPhalAvMJmDx-3Z2xU41eHsZKz3apnmGE/edit?usp=sharing Because we have not seen a coverage estimate, we use the median coverage rate from HKI's coverage surveys of GiveWell-supported campaigns in this country as a rough assumption.
+- **D8** [also D9 D10]: HKI campaign supervision report Burkina Faso July 2019, Pg 2.
+- **E8** [also E11]: HKI VAS 2019 Annual Report, Table 4, Page 5
+- **F8**: "In Burkina Faso, health personnel engaged in a strike starting May 2019 that only ended in February 2020 and resulted in the holding of all types of health information. Helen Keller could not access administrative data during this period because no report was produced by health facilities; however, based on Helen Keller’s PECS, VAS coverage exceeded 80% in its target areas. The strike did not prevent campaigns from taking place as usual." HKI VAS 2019 Annual Report, Pg 6.
+- **H8** [also H9 H10]: HKI post-event coverage survey report, Burkina Faso round 1 2019, Pg 11
+- **I8** [also I9 I10 I11 I12 I13]: We have not seen region-specific population targets for this supplementation round. We assume that population targets are proportional to values from these regions in 2018 supplementation round 2 (see cell formula).
+- **D11** [also D12 D13]: HKI campaign supervision report Burkina Faso December 2019, Pg 2.
+- **F11** [also F12 F13]: HKI VAS Burkina Faso annual report 2019, Pg 4, Table 1.
+- **D15** [also E16]: HKI annual report Guinea 2018, Pg 3.
+- **E15**: HKI post-event coverage survey report, Guinea round 1 2018, Table 3, Pg 17. We note that HKI annual report Guinea 2018 includes a different targeted population size. HKI confirmed over email that the targeted population estimate from the post-event coverage survey report was correct. David Doledec, HKI VAS Program Manager, email to GiveWell, September 29, 2020.
+- **G15**: HKI post-event coverage survey report, Guinea round 1 2018, Table 3, Pg 17. We note that HKI annual report Guinea 2018 includes a different targeted population size. HKI confirmed over email that the targeted population estimate from the post-event coverage survey report was correct. David Doledec, HKI VAS Program Manager, email to GiveWell, September 29, 2020. We assume that the administrative data coverage estimate from the post-event coverage survey report is correct also (rather than the administrative coverage data reported in the annual report).
+- **H15**: HKI post-event coverage survey report, Guinea round 1 2018 "coverage was lowest in Conakry, at 43.1% (95% CI: 39.8 - 46.3), and highest in the HKI zone, at 70.2% (95% CI: 67.1 – 73.1). In the non HKI zone, 61.4% (95% CI: 58.1 – 64.4) of elegible children took vitamin A", Pg 25.
+- **D16**: See HKI annual report Guinea 2018, Pg 3, for a complete listing.
+- **G16**: Calculated using data from HKI annual report Guinea 2018, Pg 3 and Pg 6. https://files.givewell.org/files/DWDA%202009/Helen_Keller_International/HKI_annual_report_Guinea_2018.pdf
+- **D17** [also E17 D18 E18 D19 E19 D20 E20 D21 E21]: HKI, annual report, Guinea, 2019, Pg 3, Table 1.
+- **F17** [also F18 F19 F20 F21]: HKI, annual report, Guinea, 2019, Pg 6, Table 1.
+- **H17**: HKI post-event coverage survey report, Guinea round 1 2019, Pg 32.
+- **H18** [also H19 H20 H21]: Note that this is the reported coverage rate for seven non-Conakry regions: Boké, Kindia, Mamou, Faranah, Kankan, Labé and Nzérékoré. The HKI-supported regions were Kindia, Labé, Mamou, and Nzérékoré (Yomou district). HKI post-event coverage survey report, Guinea round 1 2019, Pgs. 13 and 32.
+- **D22** [also D23 D24]: HKI annual report Guinea, 2019, Pg 3, Table 1.
+- **E22** [also E23]: HKI annual report, Guinea, 2019, Pg 3, Table 1.
+- **F22** [also F23 F24]: HKI annual report, Guinea, 2019, Pg 6, Table 1.
+- **H22**: HKI post-event coverage survey report, Guinea round 2 2019, Pg 32.
+- **H23** [also H24]: Note that this result is for all regions other than Conakry, not only for this geographic area specifically. HKI post-event coverage survey report, Guinea round 2 2019, Pg 32.
+- **E24**: HKI annual report Guinea, 2019, Pg 3, Table 1. Original source shows "227 2664", but we believe this was a mistake.
+- **D26** [also D27 D28 D29]: HKI VAS annual report Mali 2018, Pg 3.
+- **E26** [also E27]: HKI post-event coverage survey report, Mali round 1 2018, Pg 15, Table 2, "Number of children targeted" columns. We note that HKI annual report Mali 2018 includes a different targeted population size. HKI confirmed over email that the targeted population estimate from the post-event coverage survey report was correct. David Doledec, HKI VAS Program Manager, email to GiveWell, September 29, 2020.
+- **G26** [also G27]: HKI post-event coverage survey report, Mali round 1 2018, Pg 15, Table 2, "Number of children who received VAS" columns
+- **H26** [also H27]: HKI post-event coverage survey report, Mali round 1 2018, Pg 22, Table 11.
+- **E28** [also E29]: We have not seen targeted population sizes for the second supplementation round in 2018 in Mali. We assume the same targeted population sizes as in 2018 round 1.
+- **F28** [also F29]: HKI VAS annual report Mali 2018, Pg 4.
+- **H28** [also H29]: HKI post-event coverage survey report, Mali round 2 2018 Table 9, Pg 15.
+- **D30** [also D31 D32]: "HKI supported the implementation of the SIAN campaign for vitamin A supplementation and screening for acute malnutrition in the regions of Kayes, Sikasso and Ségou from June 14 to 17, 2019." HKI post-event coverage survey report, Mali, round 1 2019, Pg 10. (Translated from French using Google Translate).
+- **E30**: HKI VAS annual report Mali 2019, Pg 3, Table 1.
+- **F30** [also F31]: HKI VAS annual report Mali 2019, Pg 4, Table 1.
+- **G30** [also I30 G31 I31 I32]: We have not seen region-specific targeted population sizes for the first supplementation round in 2019 in Mali. We assume that targeted population sizes in Kayes and Ségou are the same as they were in 2018 (see cell formula).
+- **H30** [also H31 H32]: ""The coverage rate for vitamin A supplementation (VAS) in the study area was 73.90% (95% CI: [71.92-75.70]). Analysis of the SVA coverage in the different regions shows a slight difference between the HKI regions (stratum 1) and the other regions (stratum 2). In fact, in the HKI regions, the coverage rate in VAS is a little higher, 74.10% (95% CI: [71.29-76.68]) against 73.70% (95% CI : [71,05-76,20]) in the other regions." HKI post-event coverage survey report, Mali round 1 2019, Pg 25. (Translated from French by Google Translate.) Stratum 1 is listed as Ségou and Kayes, and Stratum 2 is listed as Bamako, Sikasso and Koulikro. HKI post-event coverage survey report, Mali round 1 2019, Pg 12.
+- **F32**: Not reported in HKI VAS annual report Mali 2019.
+- **D33**: A second campaign was not conducted in Mali in 2019: "The second campaign round did not take place at all for several reasons. First, planning was made difficult by the government’s and WHO’s refusal to combine the polio campaign with the VAS campaign in the north part of the country. When the parties finally agreed to combine the campaigns, it was too late to implement them. Furthermore, the entire stock of deworming tablets was stolen by the personnel in charge of managing the warehouse. This created confusion and embarrassment at the highest level of the government because the deworming tablets were a donation from UNICEF and World Vision International." Pgs. 6-7, HKI 2019 Annual Report.
+- **D35**: "To avoid the cancellation of the first campaign round of 2018, HKI supported its implementation with $141,825 received from GiveWell’s leveraged support." HKI room for more funding report July 2019, Pg 10. HKI did not support specific geographic regions for this supplementation round. HKI VAS annual report Côte d'Ivoire 2018, Pg 3.
+- **D36** [also E36]: HKI VAS annual report Côte d'Ivoire 2018, Pg 3, Table 1.
+- **F36**: HKI VAS annual report Côte d'Ivoire 2018, Pg 4, Table 1.
+- **H36**: HKI post-event coverage survey report, Côte d'Ivoire round 2 2018. Table 11, Pg 30.
+- **D37** [also E37 D38 E38]: HKI VAS annual report Côte d'Ivoire 2019, Pg 3, Table 1.
+- **F37** [also F38]: HKI VAS annual report Côte d'Ivoire 2019, Pg 5, Table 1.
+- **H38**: HKI post-event coverage survey report, Côte d'Ivoire round 2 2019, Pg 24. Stratum 1 consists of the 46 HKI-supported districts. HKI post-event coverage survey report, Côte d'Ivoire round 2 2019, Pg 11.
+- **D40**: David Doledec, HKI VAS Program Manager, conversation with GiveWell, September 24, 2020.
+- **E40**: "First half 2019 HKI (R1) supported: • All 8 regions in Niger at central level with WHO and UNICEF (Population 5,170,238) • 2 regions at operational level (Maradi and Zinder) among these 8 regions (population 2,080,867)" HKI's reponses to GiveWell's questions, October 10, 2020, Pg 1
+- **F40** [also D41 F41 D42 F42 F43]: HKI VAS annual report Niger 2019, Pg 5, Table 1.
+- **H40**: HKI post-event coverage survey report, Niger round 1 2019, Pg 18. Stratum 1 is composed of Zinder and Maradi regions. See HKI post-event coverage survey report, Niger round 1 2019, Pg 7.
+- **E41** [also E42 E43]: Niger population targets October 2019, "HKI CIBLES" sheet.
+- **H41** [also H42]: HKI post-event coverage survey report, Niger round 2 2019, Pg 16.
+- **D43**: HKI VAS annual report Niger 2019, Pg 5, Table 1. The two HKI-supported districts are shown in the Niger population targets October 2019, "HKI CIBLES" sheet.
+- **H43**: The coverage survey for this supplementation round did not cover the Maradi region. See HKI post-event coverage survey report, Niger round 2 2019, Pg 7. Because we have not seen a coverage estimate, we use the median coverage rate from HKI's coverage surveys of GiveWell-supported campaigns in this country as a rough assumption.
+- **D45** [also D46]: County names are listed in HKI VAS annual report Kenya 2019, Pg 4, Table 1.
+- **E45** [also E46]: HKI VAS annual report Kenya 2019, Pg 3, Table 1.
+- **F45** [also F46]: County-level administrative coverage estimates are listed in HKI VAS annual report Kenya 2019, Pg 4, Table 1. We have not seen aggregated administrative coverage estimates across all eight counties (or estimates of the size of targeted populations by county).
+- **H45** [also H46]: This estimate is the average of coverage survey results from three sub-counties out of the eight counties HKI supported. See "Results analysis (2013-2019)" sheet here for more details: https://docs.google.com/spreadsheets/d/137nu-MF0hAhPhalAvMJmDx-3Z2xU41eHsZKz3apnmGE/edit?usp=sharing We are uncertain about the extent to which the results of these coverage surveys apply to HKI's support of VAS campaigns across all eight counties of Kenya.

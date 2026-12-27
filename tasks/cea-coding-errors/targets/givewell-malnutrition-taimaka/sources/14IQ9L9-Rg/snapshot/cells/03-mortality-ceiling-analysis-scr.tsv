@@ -1,0 +1,154 @@
+cell	type	value	format	formula	link
+A1	s	Model GW spreadsheet can be found here.			https://docs.google.com/spreadsheets/d/1CyRG_r3ZKQXDI8qsgVq6huCpcwmH8ggj3Qtqag-NHnw/edit
+B1	s	I have not stopped to really think about any of these calculations, just implementing what GW did. I have no opinion currently on whether GW did this correctly or not. (My guess is not b/c I'm skeptical of the way they use prevalence data a lot of the time).			
+N1	s	Key			
+N2	s	Came from GW CEA			
+A3	s	Ceiling Analysis			
+D3	s	Notes			
+N3	s	Came from Taimaka program data			
+A4	s	Annual target cohort, children 6-59 months old			
+B4	n	148693.0616	#,##0.00	=B40	
+D4	s	GW calculation, but with input data adjusted for Gombe.			
+N4	s	Came from Taimaka research			
+A5	s	Annual all-cause mortality rate in children 6-59 months			
+B5	n	0.0371	0.00%		
+D5	s	From malnutrition model (see mortality + treatment scratch), not adjusted for age breakdown. See their ceiling analysis for details as to why. This is same # as GW analysis, b/c we pull this number from them.			
+N5	s	Calculation			
+O5	s	"GW calculation" means the formula being used is the same as GW, not that the inputs are the same.			
+A6	s	Annual number of deaths in cohort			
+B6	n	5516.512584	0.00	=B5*B4	
+D6	s	GW calculation			
+N6	s	Used on another sheet			
+A7	s	Maximum plausible percentage of deaths in cohort that occur in untreated malnourished children during the year			
+B7	n	0.9	0%		
+D7	s	GW subjective estimate			
+A8	s	Maximum plausible percentage of deaths in cohort without intervention, among children who are untreated malnourished at the time of the survey			
+B8	n	0.1707321394	0.00%	=B7/E47	
+D8	s	GW calculation, with a different ICF estimate b/c our prevalance data is different.			
+A9	s	Maximum plausible number of deaths in cohort who are untreated malnourished children at the time of the survey			
+B9	n	941.8459954	0.00	=B6*B8	
+D9	s	GW calculation			
+A11	s	Prevalence of untreated SAM, children 6-59 months			
+B11	n	0.0150504522853181	0.00%		
+D11	s	Taimaka program data inputted into a GW calculation. See mortality+treatment scratch			
+A12	s	Prevalence of untreated MAM, children 6-59 months			
+B12	n	0.0454794244743663	0.00%		
+D12	s	Taimaka program data inputted into a GW calculation. See mortality+treatment scratch			
+A13	s	Number of children with untreated malnutrition (MAM and SAM), at the time of the survey	0		
+B13	n	9000.372691	0.00	=B4*(B11+B12)	
+D13	s	GW calculation			
+A14	s	Percentage of children 6-59 months with untreated malnutrition (MAM and SAM), at the time of the survey	0		
+B14	n	0.06052987676	0.00%	=B13/B4	
+D14	s	GW calculation. Much lower than in GW ceiling analysis b/c prevalence is lower.			
+A15	s	Maximum annual all-cause mortality rate in children 6-59 months with untreated GAM	0		
+B15	n	0.1046452217	0.00%	=B9/B13	
+D15	s	GW calculation. Higher than in GW ceiling analysis b/c prevalence is lower (not sure that makes intuitive sense to me (also not sure if it needs to)).			
+A17	s	Mortality ratio for children 6-59 months with untreated SAM compared to non-malnourished/treated malnourished children	0		
+B17	n	6.39	0.00		
+D17	s	From Roodman.			
+A18	s	Mortality ratio for children 6-59 months with untreated MAM compared to non-malnourished/treated malnourished children	0		
+B18	n	2.44			
+D18	s	From Roodman.			
+A20	s	Annual all-cause mortality rate of children 6-59 months with untreated SAM (from main malnutrition model)	0		
+B20	n	0.267640665342321	0.00%		
+D20	s	See mortality + treatment scratch.			
+A21	s	Annual all-cause mortality rate of children 6-59 months with untreated MAM (from main malnutrition model)	0		
+B21	n	0.102197687548555	0.00%		
+D21	s	See mortality + treatment scratch.			
+A22	s	Annual all-cause mortality rate of children 6-59 months with untreated GAM	0		
+B22	n	0.1433342597	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("average.weighted(B20:B21,B11:B12)"),0.14333425970963445)	
+D22	s	GW calculation.			
+A24	s	Maximum annual all-cause mortality rate of children 6-59 months with untreated SAM	0		
+B24	n	0.1953986214	0.00%	=B25*(B17/B18)	
+D24	s	GW calculation. I have not thought through the logic of these calculations, just copied them by rote.			
+A25	s	Maximum annual all-cause mortality rate of children 6-59 months with untreated MAM	0		
+B25	n	0.07461230615	0.00%	=B15/(B12/(B11+B12)+((B11/(B11+B12))*(B17/B18)))	
+D25	s	GW calculation. I have not thought through the logic of these calculations, just copied them by rote.			
+A26	s	Mortality rates for non-malnourished children			
+B26	n	0.03274807455	0.00%	=(B5-B15*B14)/(1-B14)	
+D26	s	GW calculation. I have not thought through the logic of these calculations, just copied them by rote.			
+A28	s	% change in untreated SAM mortality rate in children 6-59 months compared to main model			
+B28	n	-0.2699217767	0%	=(B24-B20)/B20	
+D28	s	GW calculation. I have not thought through the logic of these calculations, just copied them by rote.			
+A29	s	% change in untreated MAM mortality rate in children 6-59 months compared to main model			
+B29	n	-0.2699217767	0%	=(B25-B21)/B21	
+D29	s	GW calculation. I have not thought through the logic of these calculations, just copied them by rote.			
+A31	s	Adjustment for CEA			
+B31	n	0.4770156447	0%	=1+average(B28:B29,B63:C66)	
+D31	s	Used on main sheet. Essentially a GW calculation (from ceiling analysis spreadsheet), but adding in our results to the average they use. They average together results across geographic areas and protocols b/c they are skeptical of their input data. Following that logic (b/c I am also skeptical of my input data), I average in our results with theirs on the thought that more data is perhaps helpful. Somewhat worried about garbage in/garbage out though, especially with our prevelence/caseload data, which I'm expecting this sheet to be pretty sensitive to.			
+A33	s	Supplementary calculations			
+A34	s	Population Estimates			
+A35	s	Funakaye LGA, 2020 estimate			
+B35	n	400032	#,##0.00		
+D35	s	Sourced from UNFPA, projections from 2006 census.			https://data.humdata.org/dataset/cod-ps-nga?
+A36	s	Yamaltu/Deba 2020 estimate			
+B36	n	257083	#,##0.00		
+D36	s	Sourced from UNFPA, projections from 2006 census.			https://data.humdata.org/dataset/cod-ps-nga?
+A37	s	Total population in LGAs serviced by us			
+B37	n	657115	#,##0.00	=B35+B36	
+A38	s	Total population 6-59 months			
+B38	n	131423	#,##0.00	=0.2*B37	
+D38	s	ALIMA + GW use 20% as calculation in source spreadsheet. Seems high to me (e.g., 2018 DHS estimates 18% U5 in rural households) but matching for simplicity.			
+A39	s	Adjustment for population growth			
+D39	s	GW in their spreadsheet takes source data from 2022 and adjusts it for three years of growth at a 2.5% growth rate (see Caseload sheet of their model, lines 33 and 34, and line 38 of their ceiling analysis)			
+A40	s	Adjusted total population 6-59 months			
+B40	n	148693.0616	#,##0.00	=B38*(1+2.5%)^5	
+D40	s	In our case, we need to do 5 years of growth, from 2020 data			
+A42	s	ICF Estimates			
+A43	s	Nigeria SAM ICF, best guess			
+B43	n	7.2	0.0		
+D43	s	From GW, which they estimated based on an internal analysis of ALIMA data and published research. See their ceiling analysis for details.			
+A44	s	Nigeria MAM ICF, best guess			
+B44	n	3.6	0.0		
+D44	s	From GW, which they estimated based on an internal analysis of ALIMA data and published research. See their ceiling analysis for details.			
+A45	s	GAM ICF, weighted by SAM and MAM mortality ratios and prevalence rates			
+B46	s	Mortality Ratio			
+C46	s	Prevalence			
+D46	s	Overall weight			
+E46	s	Nigeria GAM ICF, best guess			
+A47	s	SAM			
+B47	n	6.39			
+C47	n	0.01505045229	0.00%	=B11	
+D47	n	0.0961723901	0.00%	=B47*C47	
+E47	n	5.271415231	0.00	=IFERROR(__xludf.DUMMYFUNCTION("average.weighted(B43,D47,B44,D48)"),5.271415231039655)	
+A48	s	MAM			
+B48	n	2.44			
+C48	n	0.04547942447	0.00%	=B12	
+D48	n	0.1109697957	0.00%	=B48*C48	
+A50	s	Effect-size sense check			
+D50	s	This is currently unused and left unfinished - was trying to sense check 90% adjustment GW applies to Nigeria program, but requires further progress on main CEA to check (and is notably calculated in a weird recursive way)			
+A51	s	Annual all-cause mortality rate in children 6-59 months			
+B51	n	0.0371	0.00%	=B5	
+A52	s	SAM coverage with ALIMA, average over 5-year period			
+B52	n	0.513834498834499	0.00%		
+D52	s	GW uses a calculation to estimate changes in coverage over time with ALIMA program. We're not operating at sufficient scale to meaningfully affect that I don't think, so just use current coverage. Probably flawed + should be revisited.			
+A53	s	MAM coverage with ALIMA, average over 5-year period			
+B53	n	0.445922777020997	0.00%		
+D53	s	GW uses a calculation to estimate changes in coverage over time with ALIMA program. We're not operating at sufficient scale to meaningfully affect that I don't think, so just use current coverage. Probably flawed + should be revisited.			
+A54	s	Mortality ratio for children 6-59 months with untreated SAM compared to non-malnourished/treated malnourished children			
+B54	n	6.39	0.00	=B17	
+D54	s	From Roodman.			
+A55	s	Mortality ratio for children 6-59 months with untreated MAM compared to non-malnourished/treated malnourished children			
+B55	n	2.44		=B18	
+D55	s	From Roodman.			
+A56	s	Annual number of MAM deaths averted			
+A57	s	Annual number of SAM deaths averted			
+A58	s	Out of catchment (OOC) caseload adjustment			
+B58	n	0.8	0%		
+A59	s	Program averts what % of total mortality in the covered area in the 6-59 month age bracket?			
+A61	s	Other calculated % changes used for averaging to get final adjustment			
+D61	s	These are just from the original ceiling analysis			
+B62	s	SAM			
+C62	s	MAM			
+A63	s	Combined protocol, Niger			
+B63	n	-0.55	0%		
+C63	n	-0.55	0%		
+A64	s	Combined protocol, Nigeria (Kaita)			
+B64	n	-0.56	0%		
+C64	n	-0.56	0%		
+A65	s	Standard protocol, Niger			
+B65	n	-0.82	0%		
+C65	n	-0.53	0%		
+A66	s	Standard protocol, Nigeria (Kaita)			
+B66	n	-0.56	0%		
+C66	n	-0.56	0%		

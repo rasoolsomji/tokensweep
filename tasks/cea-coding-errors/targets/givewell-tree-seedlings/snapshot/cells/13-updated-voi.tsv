@@ -1,0 +1,100 @@
+cell	type	value	format	formula	link
+A1	s	What this is: Rough BOTEC to estimate value of M&E grant. Note that this does not include the direct benefits of programming provided during the RCT (i.e. consumption gains due to trees given out during the RCT period), but does include the costs of that programming. Including those benefits would increase cost-effectiveness.			
+B3	s	Value			
+C3	s	Notes			
+A4	s	Study cost			
+B4	n	1652649	"$"#,##0		
+C4	s	*For the high-level budget breakdown, see p. 39 table 12.1 "Consolidated budget," Laterite, "Evaluation of the One Acre Fund Rwanda tree program impact: Technical proposal prepared for One Acre Fund," 2022.\n*Note that the $5,000 “COVID Contingency” line item in table 12.2  (p.41) "Indicative Laterite budget" was removed from the budget.			https://docs.google.com/document/d/1jy_YA0ML4Mx48V8jMBFCbMlbRs1ODg_F/edit
+A6	s	Basic parameters			
+A7	s	How many years would we fund 1AF's programs if they met our bar for cost-effectiveness?			
+B7	n	10	#,##0		
+C7	s	Typical parameter			
+A8	s	Cost-effectiveness of counterfactual program instead of 1AF's program over this time period (x cash)			
+B8	n	10	#,##0.0		
+C8	s	Guess			
+A9	s	Discount rate			
+B9	n	0.05	0%		
+C9	s	This assumes that cost effectiveness of opportunities decays over 10-year period. Using similar value to other value of information BOTECs. The value here is subjective. This could also incorporate probability of fundamental changes that render the program ineffective (i.e., temporal uncertainty).	#,##0		
+A10	s	Units of value per dollar on unconditional cash transfers			
+B10	n	0.00335			
+C10	s	From GiveDirectly tab of GiveWell's cost-effectiveness model			
+A12	s	Scenario 0: No evaluation			
+A13	s	Annual funding to 1AF in this scenario (millions)			
+B13	n	5017977.044	"$"#,##0	= sum('Program costs and room for more'!C5,'Program costs and room for more'!C4)*1000000	
+C13	s	Assumption. If we didn't fund the evaluation, we would fund the gap that we currently believe would be over 10x at scale. (Rwanda and Burundi)			
+A14	s	Cost-effectiveness of funding to 1AF in this scenario (x cash)			
+B14	n	10.2920673	0.0	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED('Program costs and room for more'!B4:B5,'Program costs and room for more'!C4:C5)"),10.292067304997516)	
+C14	s	This is our current best guess of the cost-effectiveness of 1AF gaps above 10x at scale 			
+A16	s	Scenario 1: Evaluation results provide a negative update on cost-effectiveness			
+A17	s	Probability of this scenario			
+B17	n	0.3333333333	0%	=1/3	
+C17	s	Guess - I subjectively assume a positive / negative / no update are equally likely. 			
+A18	s	Annual funding to 1AF in this scenario (millions)			
+B18	n	0	"$"#,##0		
+C18	s	Assume that with a negative update to our estimate of cost-effectiveness, no program would be above our bar 			
+A19	s	Cost-effectiveness of funding we allocate away from 1AF in this scenario (x cash)			
+B19	n	8.204989435	0.0	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED('Program costs and room for more'!B3:B5,'Program costs and room for more'!C3:C5)*(1-0.15)"),8.204989434547342)	
+C19	s	Guess - Assume that with a positive update, CE is 15% lower than the weighted average of our best guess at scale			
+A20	s	Increase in units of value per year from evaluation in this scenario			
+B20	n	30174.52807	#,##0	=(B13-B18)*(B8-B19)*B10	
+C20	s	The increase in units of value for this scenario comes from reallocating funding away from 1AF’s program and toward counterfactual funding opportunities. 			
+A22	s	Scenario 2: Evaluation results provide a positive update on cost-effectiveness			
+A23	s	Probability of this scenario			
+B23	n	0.3333333333	0%	=1/3	
+C23	s	Guess - I subjectively assume a positive / negative / no update are equally likely. 			
+A24	s	Annual funding to 1AF in this scenario (millions)			
+B24	n	10708077.15	"$"#,##0	=sum('Program costs and room for more'!C3:C5)*1000000	
+C24	s	Guess - Assume that Kenya, Burundi and Rwanda are all above 10x and we fund them at scale with a positive update			
+A25	s	Cost-effectiveness of funding to 1AF in this scenario (x cash)			
+B25	n	11.10086806	#,##0.0	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED('Program costs and room for more'!B3:B5,'Program costs and room for more'!C3:C5)*1.15"),11.100868058505228)	
+C25	s	Guess - Assume that with a positive update, CE is 15% higher than the weighted average of our best guess at scale			
+A26	s	Increase in units of value per year from evaluation in this scenario			
+B26	n	20984.56568	#,##0	=(B24-B13)*(B25-B8)*B10	
+C26	s	The increase in units of value from this scenario comes from reallocating funding toward 1AF’s program and away from counterfactual funding opportunities. 			
+A28	s	Scenario 3: Evaluation results do not provide an update on CE			
+A29	s	Probability of this scenario			
+B29	n	0.3333333333	0%	=1-sum(B23,B17)	
+C29	s	Calculation			
+A30	s	Annual funding to 1AF in this scenario (millions)			
+B30	n	5017977.044	"$"#,##0	=sum('Program costs and room for more'!C4:C5)*1000000	
+C30	s	If the evaluation provides no update on cost-effectiveness, we would not change the amount we recommend to 1AF since there would be no change in the gaps that are above the bar. 			
+A31	s	Cost-effectiveness of funding to 1AF in this scenario (x cash)			
+B31	n	10.2920673	#,##0.0	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED('Program costs and room for more'!B4:B5,'Program costs and room for more'!C4:C5)"),10.292067304997516)	
+C31	s	This is the cost-effectiveness we would expect for 1AF gaps we would recommend funding, conditional on getting no update. 			
+A32	s	Increase in units of value per year from evaluation in this scenario			
+B32	n	0	#,##0	=(B30-B13)*(B31-B8)*B10	
+C32	s	In this scenario, the increase in units of value comes purely from the benefit of the evaluation increasing cost-effectiveness. 			
+A34	s	Expected increase in units of value per year from evaluation			
+B34	n	17053.03125	#,##0	=B17*B20+B23*B26+B29*B32	
+C34	s	Calculation			
+A35	s	Present value units of value total from evaluation			
+B35	n	131678.987	#,##0	=pv(B9,B7,-B34)	
+C35	s	Calculation			
+A37	s	Risk that we learn this is above/below our bar and are wrong			
+B37	n	-0.2	0%		
+C37	s	Subjective guess to address a concern that could arise as in the following scenario: \n* Suppose we could fund a study of VAS that leads us to conclude it’s 50% as effective and causes us to not recommend a few countries where our best guess falls below 10x (or whatever our bar is).\n* But it’s possible the study is wrong (statistical noise, whatever), and it’s actually only 25% less effective and we’ve updated too much. Then we lose value relative to the case where we’re able to update perfectly.\n* And the case where we’re able to update perfectly is what we’re assuming now.\n\nWe typically begin with a 20% adjustment. 			
+A38	s	Risk that pilot/study is funded without us in a few years			
+B38	n	-0.05	0%		
+C38	s	We typically begin with an adjustment of 10%. I adjust this downward because I think GiveWell is the most likely consumer of the particular information we're seeking. 			
+A39	s	Benefit from influencing other funders/value to broader research community			
+B39	n	0	0%		
+C39	s	While we typically adjust for this factor, we think the value of the particular evidence we're funding to the external community is likley to be minimal. 			
+A40	s	Downside adjustment			
+B40	n	-0.25	0%	=sum(B37:B39)	
+C40	s	Calculation			
+A42	s	Total units of value			
+B42	n	98759.24029	#,##0	=B35*(1+B40)	
+A43	s	Units of value per dollar spent			
+B43	n	0.05975814603	#,##0.0	=B42/B4	
+A44	s	CE of RCT			
+B44	n	17.83825255	0.0	=B43/B10	
+A46	s	Illustrative intraorg funging adjustment			
+A47	s	Chance that 1AF would fund this without us			
+B47	n	0.5	0%		
+A48	s	CE of counterfactual 1AF programming			
+B48	n	2			
+C48	s	Guess			
+A50	s	Units of value with funging			
+B50	n	54915.99429	#,##0.0	=(B47*B42)+(B48*B4)*B10*B47	
+A51	s	CE of grant with funging, multiples of cash			
+B51	n	9.919126274	#,##0	=B50/B4/B10	

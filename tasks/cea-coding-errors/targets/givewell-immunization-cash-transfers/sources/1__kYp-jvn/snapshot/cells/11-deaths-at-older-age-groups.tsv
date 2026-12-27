@@ -1,0 +1,274 @@
+cell	type	value	format	formula	link
+A1	s	Effect across age groups			
+B1	s	Factors affecting weighting of older vs. younger age groups highlighted in peach			
+B2	s	Under 5, adjusted			
+C2	s	5-14 years			
+D2	s	15-49 years			
+E2	s	50 to 74 years			
+A3	s	Probability of death from vaccine-preventable disease			
+B3	n	0.007535264656	0.00%	=B38	
+C3	n	0.00118522687	0.00%	=C38	
+D3	n	0.001506724954	0.00%	=D38	
+E3	n	0.008492954913	0.00%	=E38	
+A4	s	Percent vaccinated in Nigeria during time of IHME data			
+B4	n	0.818967665	0.0%	='Baseline vaccination coverage'!B26	
+C4	n	0.4094838325	0%	=B4*0.5	
+D4	n	0.163793533	0%	=B4*0.2	
+E4	n	0.0818967665	0%	=B4*0.1	
+A5	s	Mortality from vaccine-preventable diseases for unvaccinated in Nigeria			
+B5	n	0.02331244598	0.00%	=B3/((B4*B11)+(1-B4))	
+C5	n	0.001840121709	0.00%	=C3/((C4*C11)+(1-C4))	
+D5	n	0.001707244171	0.00%	=D3/((D4*D11)+(1-D4))	
+E5	n	0.008981788396	0.00%	=E3/((E4*E11)+(1-E4))	
+A6	s	Adjustment for higher child mortality in North West Nigeria, due to factors other than vaccination rates			
+B6	n	1	#,##0.00	='CEA Main'!B18	
+C6	n	1	#,##0.00	=B6	
+D6	n	1	#,##0.00	=B6	
+E6	n	1	#,##0.00	=B6	
+A7	s	Adjustment for lower probability of death in the future			
+B7	n	1	#,##0.0		
+C7	n	0.9	#,##0.0		
+D7	n	0.7	#,##0.0		
+E7	n	0.4	#,##0.0		
+A8	s	Mortality from vaccine-preventable diseases for unvaccinated once they reach this age group			
+B8	n	0.02331244598	0.00%	=B6*B5*B7	
+C8	n	0.001656109538	0.00%	=C6*C5*C7	
+D8	n	0.00119507092	0.00%	=D6*D5*D7	
+E8	n	0.003592715358	0.00%	=E6*E5*E7	
+A9	s	Vaccine efficacy weighted by probability of death			
+B9	n	0.6901556043	0.00	=B50	
+C9	n	0.7258726942	0.00	=C50	
+D9	n	0.5988744869	0.00	=D50	
+E9	n	0.5550135306	0.00	=E50	
+A10	s	Adjustments for biomarkers, all-cause mortality, etc.			
+B10	n	1.197368421	0.00	='CEA Main'!B9*'CEA Main'!B10/'CEA Main'!B11	
+C10	n	1.197368421	0.00	=B10	
+D10	n	1.197368421	0.00	=B10	
+E10	n	1.197368421	0.00	=B10	
+A11	s	Vaccine RR weighted by probability of death, with adjustments for biomarkers-cause mortality, etc.			
+B11	n	0.1736294738	0.00	=1-(B10*B9)	
+C11	n	0.1308629583	0.00	=1-(C10*C9)	
+D11	n	0.2829266013	0.00	=1-(D10*D9)	
+E11	n	0.3354443252	0.00	=1-(E10*E9)	
+A12	s	Adjustment for long-term vaccine effectiveness			
+B12	n	1			
+C12	n	0.9			
+D12	n	0.6			
+E12	n	0.3			
+A13	s	Vaccine efficacy weighted by probability of death, adjusted			
+B13	n	0.8263705262	0.00	=B9*B12*B10	
+C13	n	0.7822233376	0.00	=C9*C12*C10	
+D13	n	0.4302440392	0.00	=D9*D12*D10	
+E13	n	0.1993667025	0.00	=E9*E12*E10	
+A14	s	Vaccine RR weighted by probability of death, adjusted			
+B14	n	0.1736294738	0.00	=1-B13	
+C14	n	0.2177766624	0.00	=1-C13	
+D14	n	0.5697559608	0.00	=1-D13	
+E14	n	0.8006332975	0.00	=1-E13	
+A15	s	NI effect size			
+B15	n	0.07077168924	0.00	='CEA Main'!B23	
+C15	n	0.07077168924	0.00	=B15	
+D15	n	0.07077168924	0.00	=B15	
+E15	n	0.07077168924	0.00	=B15	
+A16	s	Cohort			
+B16	n	1000		='CEA Main'!B5	
+C16	n	1000		=B16	
+D16	n	1000		=B16	
+E16	n	1000		=B16	
+A17	s	Deaths averted in cohort			
+B17	n	1.363396654	0.00	=B16*B8*(1-B14)*B15	
+C17	n	0.09168101005	0.00	=C16*C8*(1-C14)*C15	
+D17	n	0.03638883089	0.00	=D16*D8*(1-D14)*D15	
+E17	n	0.05069148314	0.00	=E16*E8*(1-E14)*E15	
+A18	s	Discount factor (with discount rate of 0.5%)			
+B18	n	1	#,##0.0	=1	
+C18	n	0.953723345	#,##0.0	=(1/(1+0.005))^average(5,14)	
+D18	n	0.8524835823	#,##0.0	=(1/(1+0.005))^average(15,49)	
+E18	n	0.7340137088	#,##0.0	=(1/(1+0.005))^average(50,74)	
+A19	s	Value of averting the death of an individual in this age group			
+B19	n	117	0.0	='Moral weights'!B2	
+C19	n	134	0.0	='Moral weights'!B3	
+D19	n	104	0.0	='Moral weights'!B4	
+E19	n	42	0.0	='Moral weights'!B5	
+A20	s	Adjustment for moral weights for older age groups			
+B20	n	1	0.0		
+C20	n	1	0.0		
+D20	n	1	0.0		
+E20	n	1	0.0		
+A21	s	Total adjustment			
+B21	n	1	0.00	=B18*B20	
+C21	n	0.953723345	0.00	=C18*C20	
+D21	n	0.8524835823	0.00	=D18*D20	
+E21	n	0.7340137088	0.00	=E18*E20	
+A22	s	Total discounted deaths averted in cohort			
+B22	n	1.363396654	0.00	=B21*B17	
+C22	n	0.08743831957	0.00	=C21*C17	
+D22	n	0.03102088091	0.00	=D21*D17	
+E22	n	0.03720824354	0.00	=E21*E17	
+A23	s	Share of total			
+B23	n	0.8975241109	0%	=B22/sum($B$22:$E$22)	
+C23	n	0.05756065179	0%	=C22/sum($B$22:$E$22)	
+D23	n	0.02042104804	0%	=D22/sum($B$22:$E$22)	
+E23	n	0.02449418929	0%	=E22/sum($B$22:$E$22)	
+A24	s	Have not updated this with Pakistan-specific estimates.			
+A26	s	Probability of death from vaccine-preventable diseases and etiologies (from "Probability of death" tab)			
+A27	s	Disease			
+B27	s	Under 5, adjusted for etiological fraction and % after recommended age of vaccination		='Probability of death'!H1	
+C27	s	5-14 years		='Probability of death'!I1	
+D27	s	15-49 years		='Probability of death'!J1	
+E27	s	50 to 74 years		='Probability of death'!K1	
+A28	s	Lower respiratory infections (S.Pneumoniae)			
+B28	n	0.00242772656	0.00%	='Probability of death'!H5	
+C28	n	0.00028043941	0.00%	='Probability of death'!I5	
+D28	n	0.0005250302121	0.00%	='Probability of death'!J5	
+E28	n	0.003797623092	0.00%	='Probability of death'!K5	
+A29	s	Lower respiratory infections (HiB)			
+B29	n	0.0001374184845	0.00%	='Probability of death'!H7	
+C29	n	1.587392887e-05	0.00%	='Probability of death'!I7	
+D29	n	2.971869125e-05	0.00%	='Probability of death'!J7	
+E29	n	0.0002149597977	0.00%	='Probability of death'!K7	
+A30	s	Pneumococcal meningitis			
+B30	n	0.0001393557104	0.00%	='Probability of death'!H8	
+C30	n	2.744272385e-05	0.00%	='Probability of death'!I8	
+D30	n	8.133176612e-05	0.00%	='Probability of death'!J8	
+E30	n	0.0007171001634	0.00%	='Probability of death'!K8	
+A31	s	Whooping cough			
+B31	n	0.0007471119274	0.00%	='Probability of death'!H9	
+C31	n	9.057322586e-05	0.00%	='Probability of death'!I9	
+D31	n	2.437594259e-05	0.00%	='Probability of death'!J9	
+E31	n	4.82083297e-06	0.00%	='Probability of death'!K9	
+A32	s	Diphtheria			
+B32	n	5.222325314e-06	0.00%	='Probability of death'!H10	
+C32	n	3.130924888e-06	0.00%	='Probability of death'!I10	
+D32	n	2.196109531e-06	0.00%	='Probability of death'!J10	
+E32	n	1.112685586e-06	0.00%	='Probability of death'!K10	
+A33	s	Tetanus			
+B33	n	3.939280081e-05	0.00%	='Probability of death'!H11	
+C33	n	3.067422887e-05	0.00%	='Probability of death'!I11	
+D33	n	0.0001606828209	0.00%	='Probability of death'!J11	
+E33	n	0.0003936631526	0.00%	='Probability of death'!K11	
+A34	s	H influenzae type B meningitis			
+B34	n	9.339562126e-05	0.00%	='Probability of death'!H12	
+C34	n	2.198072621e-05	0.00%	='Probability of death'!I12	
+D34	n	4.703246148e-05	0.00%	='Probability of death'!J12	
+E34	n	9.074679508e-05	0.00%	='Probability of death'!K12	
+A35	s	Measles			
+B35	n	0.00212867806	0.00%	='Probability of death'!H13	
+C35	n	0.0004329899324	0.00%	='Probability of death'!I13	
+D35	n	7.24e-05	0.00%	='Probability of death'!J13	
+E35	n	6.85e-06	0.00%	='Probability of death'!K13	
+A36	s	Tuberculosis			
+B36	n	0.0002709379832	0.00%	='Probability of death'!H14	
+C36	n	6.863224309e-05	0.00%	='Probability of death'!I14	
+D36	n	1.497166833e-05	0.00%	='Probability of death'!J14	
+E36	n	6.762377086e-07	0.00%	='Probability of death'!K14	
+A37	s	Rotavirus			
+B37	n	0.001546025184	0.00%	='Probability of death'!H17	
+C37	n	0.0002134895261	0.00%	='Probability of death'!I17	
+D37	n	0.0005489852813	0.00%	='Probability of death'!J17	
+E37	n	0.003265402156	0.00%	='Probability of death'!K17	
+A38	s	Total			
+B38	n	0.007535264656	0.00%	=sum(B28:B37)	
+C38	n	0.00118522687	0.00%	=sum(C28:C37)	
+D38	n	0.001506724954	0.00%	=sum(D28:D37)	
+E38	n	0.008492954913	0.00%	=sum(E28:E37)	
+A40	s	Weighted vaccine efficacy, risk reduction, and New Incentives effect size			
+D41	s	Under 5, adjusted			
+E41	s	5-14 years			
+F41	s	15-49 years			
+G41	s	50 to 74 years			
+H41	s	Under 5, adjusted			
+I41	s	5-14 years			
+J41	s	15-49 years			
+K41	s	50 to 74 years			
+A42	s	Vaccine			
+B42	s	Vaccine efficacy (VE)			
+C42	s	Risk reduction (RR, equals 1 - VE)			
+D42	s	Probability of death from diseases prevented by vaccine			
+E42	s	Probability of death from diseases prevented by vaccine			
+F42	s	Probability of death from diseases prevented by vaccine			
+G42	s	Probability of death from diseases prevented by vaccine			
+H42	s	Percent of all vaccine-preventable deaths from diseases targeted by vaccine			
+I42	s	Percent of all vaccine-preventable deaths from diseases targeted by vaccine			
+J42	s	Percent of all vaccine-preventable deaths from diseases targeted by vaccine			
+K42	s	Percent of all vaccine-preventable deaths from diseases targeted by vaccine			
+A43	s	PCV vaccine (3 doses)			
+B43	n	0.58		='Vaccine efficacy data'!B17	
+C43	n	0.42		=1-B43	
+D43	n	0.00256708227	0.00%	=B28+B30	
+E43	n	0.0003078821338	0.00%	=C28+C30	
+F43	n	0.0006063619782	0.00%	=D28+D30	
+G43	n	0.004514723256	0.00%	=E28+E30	
+H43	n	0.3406757941	0%	=D43/B$38	
+I43	n	0.259766414	0%	=E43/C$38	
+J43	n	0.4024370717	0%	=F43/D$38	
+K43	n	0.5315845076	0%	=G43/E$38	
+A44	s	DTP vaccine (3 doses)			
+B44	n	0.84		='Vaccine efficacy data'!B18	
+C44	n	0.16		=1-B44	
+D44	n	0.0007917270536	0.00%	=B31+B32+B33	
+E44	n	0.0001243783796	0.00%	=C31+C32+C33	
+F44	n	0.000187254873	0.00%	=D31+D32+D33	
+G44	n	0.0003995966712	0.00%	=E31+E32+E33	
+H44	n	0.1050695748	0%	=D44/B$38	
+I44	n	0.1049405669	0%	=E44/C$38	
+J44	n	0.1242793999	0%	=F44/D$38	
+K44	n	0.04705037001	0%	=G44/E$38	
+A45	s	HiB vaccine (3 doses)			
+B45	n	0.82		='Vaccine efficacy data'!B19	
+C45	n	0.18		=1-B45	
+D45	n	0.0002308141058	0.00%	=B29+B34	
+E45	n	3.785465507e-05	0.00%	=C29+C34	
+F45	n	7.675115273e-05	0.00%	=D29+D34	
+G45	n	0.0003057065928	0.00%	=E29+E34	
+H45	n	0.03063118766	0%	=D45/B$38	
+I45	n	0.03193874188	0%	=E45/C$38	
+J45	n	0.05093905994	0%	=F45/D$38	
+K45	n	0.03599531563	0%	=G45/E$38	
+A46	s	Measles vaccine			
+B46	n	0.9		='Vaccine efficacy data'!B20	
+C46	n	0.1		=1-B46	
+D46	n	0.00212867806	0.00%	=B35	
+E46	n	0.0004329899324	0.00%	=C35	
+F46	n	7.24e-05	0.00%	=D35	
+G46	n	6.85e-06	0.00%	=E35	
+H46	n	0.2824954606	0%	=D46/B$38	
+I46	n	0.3653224065	0%	=E46/C$38	
+J46	n	0.04805123843	0%	=F46/D$38	
+K46	n	0.0008065508495	0%	=G46/E$38	
+A47	s	BCG vaccine			
+B47	n	0.85		='Vaccine efficacy data'!B21	
+C47	n	0.15		=1-B47	
+D47	n	0.0002709379832	0.00%	=B36	
+E47	n	6.863224309e-05	0.00%	=C36	
+F47	n	1.497166833e-05	0.00%	=D36	
+G47	n	6.762377086e-07	0.00%	=E36	
+H47	n	0.03595600095	0%	=D47/B$38	
+I47	n	0.05790641844	0%	=E47/C$38	
+J47	n	0.009936563598	0%	=F47/D$38	
+K47	n	7.962337201e-05	0%	=G47/E$38	
+A48	s	Rotavirus vaccine			
+B48	n	0.46	0.00	='Vaccine efficacy data'!B22	
+C48	n	0.54	0.00	=1-B48	
+D48	n	0.001546025184	0.00%	=B37	
+E48	n	0.0002134895261	0.00%	=C37	
+F48	n	0.0005489852813	0.00%	=D37	
+G48	n	0.003265402156	0.00%	=E37	
+H48	n	0.2051719819	0%	=D48/B$38	
+I48	n	0.1801254524	0%	=E48/C$38	
+J48	n	0.3643566664	0%	=F48/D$38	
+K48	n	0.3844836325	0%	=G48/E$38	
+B49	s	Under 5, adjusted			
+C49	s	5-14 years			
+D49	s	15-49 years			
+E49	s	50 to 74 years			
+A50	s	Weighted VE			
+B50	n	0.6901556043	0.00	=sumproduct($B43:$B48,H43:H48)	
+C50	n	0.7258726942	0.00	=sumproduct($B43:$B48,I43:I48)	
+D50	n	0.5988744869	0.00	=sumproduct($B43:$B48,J43:J48)	
+E50	n	0.5550135306	0.00	=sumproduct($B43:$B48,K43:K48)	
+A51	s	Weighted RR			
+B51	n	0.3098443957	0.00	=sumproduct($C43:$C48,H43:H48)	
+C51	n	0.2741273058	0.00	=sumproduct($C43:$C48,I43:I48)	
+D51	n	0.4011255131	0.00	=sumproduct($C43:$C48,J43:J48)	
+E51	n	0.4449864694	0.00	=sumproduct($C43:$C48,K43:K48)	

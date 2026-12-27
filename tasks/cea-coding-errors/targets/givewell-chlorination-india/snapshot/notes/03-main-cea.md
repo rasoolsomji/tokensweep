@@ -1,0 +1,5 @@
+# Notes: Main CEA
+
+- **H5**: Note that for the final benefit stream, the "Overall" column refers specifically to Rajasthan, Bihar, and Uttar Pradesh—the three states where we expect future funding opportunities enabled by this grant to be above our cost-effectiveness funding threshold.
+- **C77** [also C103]: This estimate assumes that government costs per person-year of effective ILC coverage provided in states beyond Andhra Pradesh and Madhya Pradesh would be similar to the equivalent costs in Andhra Pradesh and Madhya Pradesh. This is a rough assumption. We calculate this cost estimate using unpublished estimates of the government budget for the initial and follow-up grants in Andhra Pradesh and Madhya Pradesh.
+- **C86**: We expect that Rajasthan, Bihar, and Uttar Pradesh could offer funding opportunities whose cost-effectiveness exceeds other programs we would expect to fund in the future. See this range below for calculations: https://docs.google.com/spreadsheets/d/1aRjyAdYGdZ6N1_AvEU50sj_-LpVTjoGoN_5JasR-uYI/edit#gid=347058504&range=K102:AJ108

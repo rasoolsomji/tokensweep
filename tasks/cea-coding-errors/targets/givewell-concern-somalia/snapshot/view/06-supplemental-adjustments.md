@@ -1,0 +1,62 @@
+# Supplemental adjustments
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] B="Somalia Banadir, Gedo, Lower Shabelle"
+[2] A="Adjustments for downsides"
+[3] A="Risk of wastage"
+[4] A="Double treatment" [note]
+    B  entered values: B=0.05  fmt 0%
+[5] A="Ineffective goods" [note]
+    B  entered values: B=0  fmt 0%
+[6] A="Goods purchased and left in storage until they expire / Cash doesn't reach recipients or is taken back from them inappropriately" [note]
+    B  entered values: B=0  fmt 0%
+[7] A="Total adjustment for risk of wastage"
+    B  =sum(B4:B6)   <- as written in B7  fmt 0%
+        values: B=0.05
+[9] A="Quality of monitoring and evaluation"
+[10] A="Misappropriation without monitoring results" [note]
+    B  entered values: B=0.025  fmt 0%
+[11] A="False monitoring results" [note]
+    B  entered values: B=0.025  fmt 0%
+[12] A="Total adjustment for quality of monitoring and evaluation"
+    B  =sum(B10:B11)   <- as written in B12  fmt 0%
+        values: B=0.05
+[14] A="Confidence in funds being used for intended purpose"
+[15] A="Change of priorities" [note]
+    B  entered values: B=0  fmt 0%
+[16] A="Non-funding bottlenecks" [note]
+    B  entered values: B=0.05  fmt 0%
+[17] A="Within-org fungibility" [note]
+    B  entered values: B=0.05  fmt 0%
+[18] A="Total adjustment for confidence in funds being used for intended purpose"
+    B  =sum(B15:B17)   <- as written in B18  fmt 0%
+        values: B=0.1
+[20] A="Total downside adjustment factor"
+    B  =1-sum(B7,B12,B18)   <- as written in B20  fmt 0%
+        values: B=0.8
+[21] B="GiveWell, "Malnutrition treatment CEA, ALIMA Chad (Ngouri), 2025 renewal" (internal GiveWell spreadsheet, unpublished)" [note]
+[22] A="Adjustments for excluded effects"
+[23] A="Treatment costs averted from lower risk among complicated SAM cases" [note]
+    B  entered values: B=0.03  fmt 0%
+[24] A="Malnutrition morbidity" [note]
+    B  entered values: B=0.09  fmt 0%
+[25] A="Investment of income increases" [note]
+    B  entered values: B=0.05  fmt 0%
+[26] A="Drug resistance" [note]
+    B  entered values: B=-0.04  fmt 0%
+[27] A="Marginal funding goes to lower priority areas" [note]
+    B  entered values: B=0  fmt 0%
+[28] A="Morbidity due to increased risk of overweight and obesity from antibiotic and RUTF exposure" [note]
+    B  entered values: B=-0.02  fmt 0%
+[29] A="Averted long-term SAM morbidity due to MAM treatment preventing SAM" [note]
+    B  entered values: B=0  fmt 0%
+[30] A="Benefits for other pediatric care support (vaccinations and ICCM)" [note]
+    B  entered values: B=0  fmt 0.0%
+[31] A="Benefits for consultations of common adult and child illnesses"
+[32] A="Total adjustment factor for excluded effects"
+    B  =sum(1,B23:B31)   <- as written in B32  fmt 0%
+        values: B=1.11
+[33] B="GiveWell, "Malnutrition treatment CEA, ALIMA Chad (Ngouri), 2025 renewal" (internal GiveWell spreadsheet, unpublished)" [note]
+```

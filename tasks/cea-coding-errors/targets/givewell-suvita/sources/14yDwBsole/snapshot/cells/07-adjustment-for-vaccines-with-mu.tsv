@@ -1,0 +1,100 @@
+cell	type	value	format	formula	link
+A1	s	3 doses			
+B2	s	Parameter			
+C2	s	Notes			
+A3	s	pp increase in probability receiving 1, 2 or 3 (any penta)			
+B3	n	0.21	#,##0.00		
+C3	s	Comes from moving from either (i) 0 to 1 doses, (ii) 0 to 2 doses, (iii) 0 to 3 doses			
+A4	s	pp increase in probability receiving penta 2			
+B4	n	0.27	#,##0.00		
+C4	s	Comes from moving from either (ii) 0 to 2 doses, (iv) 1 to 2 doses, (v) 1 to 3 doses, or (iii) 0 to 3 doses			
+A5	s	pp increase in probability receiving penta 3			
+B5	n	0.27	#,##0.00		
+C5	s	Comes from moving from either (iii) 0 to 3 doses, (v) 1 to 3 doses, or (vi) 2 to 3 doses			
+A6	s	pp increase from 0 to 1 doses			
+B6	n	0.12			
+C6	s	Guess			
+A7	s	pp increase from 0 to 2 doses			
+B7	n	0.06			
+C7	s	Guess			
+A8	s	pp increase from 0 to 3 doses			
+B8	n	0.03	0.00	=B3-B7-B6	
+C8	s	Calculation			
+A9	s	pp increase from 1 to 3 doses			
+B9	n	0.06	0.00		
+C9	s	Guess			
+A10	s	pp increase from 2 to 3 doses			
+B10	n	0.18	0.00	=B5-B8-B9	
+C10	s	Calculation			
+A11	s	pp increase from 1 to 2 doses			
+B11	n	0.12	0.00	=B4-B7-B9-B8	
+C11	s	Calculation			
+A12	s	% of efficacy from moving from 0 to 1 doses			
+B12	n	0.4	0%		
+C12	s	Speculative			
+A13	s	% of efficacy from moving from 0 to 2 doses			
+B13	n	0.95	0%		
+C13	s	Speculative			
+A14	s	% of efficacy from moving from 0 to 3 doses			
+B14	n	1	0%		
+C14	s	Given			
+A15	s	% of efficacy from moving from 1 to 3 doses			
+B15	n	0.6	0%	=B14-B12	
+C15	s	Calculation			
+A16	s	% of efficacy from moving from 2 to 3 doses			
+B16	n	0.05	0%	=B14-B13	
+C16	s	Calculation			
+A17	s	% of efficacy from moving from 1 to 2 doses			
+B17	n	0.55	0%	=B14-B12-B16	
+C17	s	Calculation			
+A18	s	Weighted average			
+B18	n	0.246	0.00	=sumproduct(B6:B11,B12:B17)	
+C18	s	Calculation			
+A19	s	Adjustment relative to "any" effect			
+B19	n	1.171428571	0.00	=B18/B3	
+C19	s	Calculation			
+A21	s	Checks			
+A22	s	pp increase in probability receiving 1, 2 or 3 (any penta)			
+B22	s	All good		=if(B3=B6+B7+B8,"All good", "Error")	
+A23	s	pp increase in probability receiving penta 2			
+B23	s	All good		=if(B4=B7+B11+B9+B8,"All good", "Error")	
+A24	s	pp increase in probability receiving penta 3			
+B24	s	All good		=if(B5=B8+B9+B10,"All good", "Error")	
+A27	s	2 doses			
+B28	s	Parameter			
+C28	s	Notes			
+A29	s	pp increase in probability receiving 1, 2 or 3 (any penta)			
+B29	n	0.21	#,##0.00		
+C29	s	Comes from moving from either (i) 0 or 1 doses or (ii) 0 to 2 doses			
+A30	s	pp increase in probability receiving penta 2			
+B30	n	0.27	#,##0.00		
+C30	s	Comes from moving from either (ii) 0 to 2 doses or (iii) 1 to 2 doses			
+A31	s	pp increase from 0 to 1 doses			
+B31	n	0.12	0.00	=B6	
+C31	s	Guess (use same as above)			
+A32	s	pp increase from 0 to 2 doses			
+B32	n	0.09	#,##0.00	=B29-B31	
+C32	s	Calculation			
+A33	s	pp increase from 1 to 2 doses			
+B33	n	0.18	#,##0.00	=B30-B32	
+C33	s	Calculation			
+A34	s	% of efficacy from moving from 0 to 1 doses			
+B34	n	0.675	0%	=average(B12:B13)	
+C34	s	Speculative			
+A35	s	% of efficacy from moving from 0 to 2 doses			
+B35	n	1	0%		
+C35	s	Guess			
+A36	s	% of efficacy from moving from 1 to 2 doses			
+B36	n	0.325	0%	=B35-B34	
+C36	s	Guess			
+A37	s	Weighted average			
+B37	n	0.2295	0.00	=sumproduct(B31:B33,B34:B36)	
+C37	s	Calculation			
+A38	s	Adjustment relative to "any" effect			
+B38	n	1.092857143	0.00	=B37/B29	
+C38	s	Calculation			
+A40	s	Check			
+A41	s	pp increase in probability receiving 1, 2 or 3 (any penta)			
+B41	s	All good		=if(B29=B31+B32,"All good","Error")	
+A42	s	pp increase in probability receiving penta 2			
+B42	s	All good		=if(B30=B32+B33,"All good","Error")	

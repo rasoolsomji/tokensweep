@@ -1,0 +1,81 @@
+cell	type	value	format	formula	link
+A1	s	Family planning method use history:			
+C1	s	Never used			
+D1	s	Didn't use in the past 3 months but have used before			
+E1	s	Used in the past 3 months			
+F1	s	All users			
+A2	s	Nigeria			
+A3	s	% (based on client exit interviews)			
+C3	n	0.48	0%		
+D3	n	0.29	0%	=1-E3-C3	
+E3	n	0.23	0%	=1-0.77	
+A4	s	% who report knowing of another provider offering the method/service they obtained through the program			
+C4	n	0.23	0%		
+D4	n	0.35	0%		
+E4	n	0.45	0%		
+F4	n	0.3154	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C4:E4,C$3:E$3)"),0.3154)	
+A5	s	% who know of another provider offering any FP method/service they would accept			
+C5	n	0.615	0%	=C4+(1-C4)*0.5	
+D5	n	0.675	0%	=D4+(1-D4)*0.5	
+E5	n	0.725	0%	=E4+(1-E4)*0.5	
+F5	n	0.6577	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C5:E5,C$3:E$3)"),0.6577000000000001)	
+A6	s	Counterfactual: what % of this group would have used a method in the absence of the program?			
+C6	n	0.3075	0%	=C5*0.5	
+D6	n	0.43875	0%	=D5*0.65	
+E6	n	0.58	0%	=E5*0.8	
+F6	n	0.4082375	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C6:E6,C$3:E$3)"),0.40823750000000003)	
+A8	s	Product/service received			
+B8	s	% of client visits			
+D8	s	Years of contraception taken up per client visit			
+A9	s	Injectable			
+B9	n	0.115	0%		
+C9	s	2024 client exit interviews from an implementer for NG outreach (unpublished)			
+D9	n	0.25			
+A10	s	Implant			
+B10	n	0.745	0%		
+C10	s	2024 client exit interviews from an implementer for NG outreach (unpublished)			
+D10	n	3.15		=average(2.5,3.8)	
+A11	s	IUD			
+B11	n	0.115	0%		
+C11	s	2024 client exit interviews from an implementer for NG outreach (unpublished)			
+D11	n	4.6			
+A12	s	Sterilization			
+B12	n	0	0%		
+C12	s	Residual			
+D12	n	10			
+A13	s	Oral pills			
+B13	n	0.005	0%		
+C13	s	2024 client exit interviews from an implementer for NG outreach (unpublished)			
+D13	n	0.225		=0.25*0.9	
+A14	s	Emergency contraception			
+B14	n	0	0%		
+C14	s	Informed guess			
+D14	n	0.25			
+A15	s	Condoms only			
+B15	n	0.005	0.0%		
+C15	s	Informed guess			
+D15	n	0.1875		=0.25*0.75	
+A16	s	Removal only			
+B16	n	0.01	0%		
+C16	s	Informed guess - 5% had a removal but some of these might have received a replacement			
+D16	n	-1.9375	0.00	=average(D10,D11)*0.5*-1	
+A17	s	No method, no removal			
+B17	n	0.005	0.0%		
+C17	s	An implementer told us that "across both Sierra Leone and Nigeria, roughly 1% of clients receive FP counselling but choose not to receive a FP method". We assume that half of these clients did receive a removal. 			
+D17	n	0			
+A18	s	Check: Total			
+B18	n	1	0%	=SUM(B9:B17)	
+A19	s	Weighted average years of contraception taken up per client visit			
+D19	n	2.8871875	0.0	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(D9:D17,B9:B17)"),2.8871875)	
+A21	s	For client visits that are counterfactually additional, % of years of contraception usage that is counterfactually additional			
+B21	n	0.8	0%		
+C21	s	Assumption - some of it may not be counterfactually additional because in the absence of the program, the client may have gotten it at a later date, rather than never at all			
+A22	s	For client visits that are not counterfactually additional, % of years of contraception usage that is counterfactually additional			
+B22	n	0.2	0%		
+C22	s	Assumption - some of it may be counterfactually additional because even though in the absence of the program the client would have used some form of contraception, it may have been a shorter duration of use than with the program			
+A23	s	All client visits, % of years of contraception that is counterfactually additional			
+B23	n	0.5550575	0%	=B21*(1-F6)+B22*F6	
+C23	s	Calc			
+A25	s	Number of years of counterfactually additional protection per client visit, based on exit interviews			
+B25	n	1.602555076	0.0	=B23*D19	
+C25	s	Calc			

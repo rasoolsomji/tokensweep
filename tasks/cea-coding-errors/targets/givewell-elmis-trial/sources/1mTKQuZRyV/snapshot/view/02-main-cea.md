@@ -1,0 +1,602 @@
+# Main CEA
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] I="New Incentives – current states of operation" | R="New Incentives – prospective states" | AF="New Incentives – prospective states"
+[2] I:AV="Nigeria"
+[3] A="Main calculations" | F="unit" | G="type" | H="Overall" | I="Bauchi" | J="Gombe" | K="Jigawa" | L="Kaduna - cohort 17" | M="Kano" | N="Katsina" | O="Kebbi" | P="Sokoto" | Q="Zamfara" | R="Abia" | S="Adamawa" | T="Akwa Ibom" | U="Anambra" | V="Bayelsa" | W="Benue" | X="Borno" | Y="Cross River" | Z="Delta" | AA="Ebonyi" | AB="Edo" | AC="Ekiti" | AD="Enugu" | AE="FCT" | AF="Imo" | AG="Kaduna" | AH="Kogi" | AI="Kwara" | AJ="Lagos" | AK="Nasarawa" | AL="Niger" | AM="Niger - cohorts 32 & 36" | AN="Niger - cohort 34" | AO="Ogun" | AP="Ondo" | AQ="Osun" | AR="Oyo" | AS="Plateau" | AT="Rivers" | AU="Taraba" | AV="Yobe"
+[4] E="Final cost-effectiveness estimate (pulled from below for visibility)" | G="feed"
+    F,H:AV  =F242   <- as written in F4
+        values: F=xbenchmark, H=-, I=20.03960646, J=10.02083846, K=18.1775049, L=9.002767152, M=12.61282684, N=16.80973361, O=29.03701301, P=38.57993882, Q=31.32991169, R=1.694686289, S=3.935219868, T=1.609054963, U=1.790338065, V=2.664778133, W=2.997034537, X=5.069321927, Y=1.476570392, Z=2.079573564, AA=1.081805798, AB=1.530220442, AC=1.220357858, AD=1.083937019, AE=1.430095056, AF=1.168377171, AG=5.190946506, AH=2.260662053, AI=1.992350509, AJ=1.120746184, AK=3.261541663, AL=7.304670065, AM=8.772466493, AN=5.309486223, AO=2.397980114, AP=2.149756328, AQ=1.159477323, AR=1.730630738, AS=2.193617991, AT=1.550050732, AU=6.395027811, AV=11.47196265
+[5] A="Grantee costs"
+[7] C="GiveWell costs"
+[8] E="Grant size"
+    F:AV  =Inputs!F8   <- as written in F8
+        values: F=$, G=input, H=1000000, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[10] C="Spending attributable to grantee"
+[11] E="Total spending contributed by grantee" | F="$" | G="calc" | H="-"
+    I:AV  =IF(I8="-",$H8,I8)   <- as written in I11  fmt "$"#,##0
+        values: I=1000000, J=1000000, K=1000000, L=1000000, M=1000000, N=1000000, O=1000000, P=1000000, Q=1000000, R=1000000, S=1000000, T=1000000, U=1000000, V=1000000, W=1000000, X=1000000, Y=1000000, Z=1000000, AA=1000000, AB=1000000, AC=1000000, AD=1000000, AE=1000000, AF=1000000, AG=1000000, AH=1000000, AI=1000000, AJ=1000000, AK=1000000, AL=1000000, AM=1000000, AN=1000000, AO=1000000, AP=1000000, AQ=1000000, AR=1000000, AS=1000000, AT=1000000, AU=1000000, AV=1000000
+[13] C="Cost per child enrolled"
+[14] E="Cost per infant enrolled in the program" | F="$" | G="input"
+    H  =Inputs!H11   <- as written in H14  fmt "$"#,##0.00
+        values: H=16.26
+[15] E="Adjustment for repeat enrollments" | F="%" | G="input"
+    H  =Inputs!H12   <- as written in H15  fmt 0.00%
+        values: H=0.107211
+[16] E="Adjusted cost per infant enrolled in the program" | F="$" | G="calc"
+    H  =H14/(1-H15)   <- as written in H16  (pattern 1 of 2 in this row)  fmt "$"#,##0.00
+        values: H=18.21258998
+    I:AV  =Inputs!I11   <- as written in I16  (pattern 2 of 2 in this row)  fmt "$"#,##0.00
+        values: I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[18] A="Outputs"
+[20] C="Total children enrolled"
+[21] E="Total children enrolled in the program" | F="#" | G="calc" | H="-"
+    I:AV  =I11/$H16   <- as written in I21  fmt #,##0
+        values: I=54907.07257, J=54907.07257, K=54907.07257, L=54907.07257, M=54907.07257, N=54907.07257, O=54907.07257, P=54907.07257, Q=54907.07257, R=54907.07257, S=54907.07257, T=54907.07257, U=54907.07257, V=54907.07257, W=54907.07257, X=54907.07257, Y=54907.07257, Z=54907.07257, AA=54907.07257, AB=54907.07257, AC=54907.07257, AD=54907.07257, AE=54907.07257, AF=54907.07257, AG=54907.07257, AH=54907.07257, AI=54907.07257, AJ=54907.07257, AK=54907.07257, AL=54907.07257, AM=54907.07257, AN=54907.07257, AO=54907.07257, AP=54907.07257, AQ=54907.07257, AR=54907.07257, AS=54907.07257, AT=54907.07257, AU=54907.07257, AV=54907.07257
+[23] C="Counterfactual vaccination coverage"
+[24] E="Proportion of children in the target population who would be vaccinated in the absence of the program, aggregated across vaccines" | G="supp"
+    F,H  ='Aggregation across vaccines'!F36   <- as written in F24  (pattern 1 of 2 in this row)
+        values: F=%, H=-
+    I:AV  ='Aggregation across vaccines'!I42   <- as written in I24  (pattern 2 of 2 in this row)  fmt 0%
+        values: I=0.5631563197, J=0.6825510245, K=0.6386904092, L=0.6102268381, M=0.5925868042, N=0.5562042498, O=0.4289273271, P=0.3888949932, Q=0.5310077321, R=0.8871735011, S=0.8402509642, T=0.8589996377, U=0.8308621699, V=0.8078422776, W=0.8071893272, X=0.602279982, Y=0.9217352019, Z=0.8204713134, AA=0.9887860482, AB=0.9078334504, AC=0.9470950383, AD=0.9675898761, AE=0.9126306174, AF=0.9349635007, AG=0.7306201002, AH=0.8284045883, AI=0.7176475049, AJ=0.9226348079, AK=0.7434380145, AL=0.6071062439, AM=0.5562654635, AN=0.7054392183, AO=0.6921202511, AP=0.7613546112, AQ=0.8987008902, AR=0.7541764891, AS=0.8136233902, AT=0.898871934, AU=0.72750359, AV=0.6203587223
+[25] E="Corresponding proportion of children who would not be vaccinated in the absence of the program, aggregated across incentivized vaccines" | F="%" | G="calc" | H="-"
+    I:AV  =1-I24   <- as written in I25  fmt 0%
+        values: I=0.4368436803, J=0.3174489755, K=0.3613095908, L=0.3897731619, M=0.4074131958, N=0.4437957502, O=0.5710726729, P=0.6111050068, Q=0.4689922679, R=0.1128264989, S=0.1597490358, T=0.1410003623, U=0.1691378301, V=0.1921577224, W=0.1928106728, X=0.397720018, Y=0.0782647981, Z=0.1795286866, AA=0.01121395184, AB=0.09216654962, AC=0.05290496167, AD=0.03241012394, AE=0.08736938262, AF=0.06503649928, AG=0.2693798998, AH=0.1715954117, AI=0.2823524951, AJ=0.07736519205, AK=0.2565619855, AL=0.3928937561, AM=0.4437345365, AN=0.2945607817, AO=0.3078797489, AP=0.2386453888, AQ=0.1012991098, AR=0.2458235109, AS=0.1863766098, AT=0.101128066, AU=0.27249641, AV=0.3796412777
+[27] C="Effect of the program on vaccination coverage"
+[28] E="Reduction in the proportion of children who are unvaccinated as a result of New Incentives' program, based on GW's analysis of the New Incentives RCT, aggregated across vaccines" | G="supp"
+    F,I:AV  ='Treatment effect'!F71   <- as written in F28  (pattern 1 of 2 in this row)
+        values: F=%, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+    H  ='Treatment effect'!H84   <- as written in H28  (pattern 2 of 2 in this row)  fmt 0%
+        values: H=0.3330302641
+[29] E="Internal validity adjustment"
+    F:AV  =Inputs!F236   <- as written in F29
+        values: F=%, G=input, H=-0.12, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[30] E="Reduction in the proportion of children who are unvaccinated as a result of New Incentives' program" | F="%" | G="calc" | I:P="-" | R:AV="-"
+    H  =H28*(1+H29)   <- as written in H30  fmt 0%
+        values: H=0.2930666324
+[31] E="Corresponding increase in the proportion of children who are vaccinated as a result of New Incentives' program" | F="ppt" | G="calc" | H="-"
+    I:AV  =I25*$H30   <- as written in I31  fmt 0%
+        values: I=0.1280243063, J=0.09303370223, K=0.1058877851, L=0.114229508, M=0.1193992133, N=0.130061726, O=0.1673623451, P=0.1790944864, Q=0.1374459846, R=0.03306568207, S=0.04681711196, T=0.04132250135, U=0.04956865429, V=0.05631501659, W=0.05650637457, X=0.1165584663, Y=0.02293680082, Z=0.0526138676, AA=0.003286435101, AB=0.02701094032, AC=0.01550467896, AD=0.00949832588, AE=0.02560505074, AF=0.01906002783, AG=0.07894626007, AH=0.05028888945, AI=0.0827480949, AJ=0.0226731563, AK=0.07518975709, AL=0.11514405, AM=0.1300437863, AN=0.08632593635, AO=0.09022928122, AP=0.06993900044, AQ=0.02968738898, AR=0.07204266852, AS=0.05462076539, AT=0.02963726176, AU=0.07985960524, AV=0.1112601908
+[32] E="Total proportion of children in the target population who are vaccinated" | F="%" | G="calc" | H="-"
+    I:AV  =I24+I31   <- as written in I32  fmt 0%
+        values: I=0.691180626, J=0.7755847267, K=0.7445781942, L=0.7244563461, M=0.7119860175, N=0.6862659758, O=0.5962896723, P=0.5679894796, Q=0.6684537167, R=0.9202391832, S=0.8870680762, T=0.9003221391, U=0.8804308242, V=0.8641572942, W=0.8636957018, X=0.7188384483, Y=0.9446720027, Z=0.873085181, AA=0.9920724833, AB=0.9348443907, AC=0.9625997173, AD=0.9770882019, AE=0.9382356681, AF=0.9540235285, AG=0.8095663603, AH=0.8786934778, AI=0.8003955998, AJ=0.9453079643, AK=0.8186277716, AL=0.7222502939, AM=0.6863092498, AN=0.7917651546, AO=0.7823495323, AP=0.8312936117, AQ=0.9283882792, AR=0.8262191576, AS=0.8682441556, AT=0.9285091957, AU=0.8073631952, AV=0.7316189131
+[34] C="Number of children vaccinated as a result of New Incentives' program"
+[35] E="Children in the target population" | F="#" | G="calc" | H="-"
+    I:AV  =I21/I32   <- as written in I35  fmt #,##0
+        values: I=79439.54229, J=70794.42217, K=73742.52026, L=75790.7262, M=77118.18943, N=80008.44353, O=92081.20671, P=96669.17178, Q=82140.42528, R=59666.08853, S=61897.24785, T=60986.02954, U=62363.86899, V=63538.28514, W=63572.24247, X=76383.04921, Y=58122.896, Z=62888.56318, AA=55345.82754, AB=58733.9167, AC=57040.39964, AD=56194.59171, AE=58521.62142, AF=57553.16397, AG=67822.81881, AH=62487.17438, AI=68599.91807, AJ=58083.79348, AK=67072.08633, AL=76022.22253, AM=80003.39874, AN=69347.67494, AO=70182.27826, AP=66050.15581, AQ=59142.35865, AR=66455.82115, AS=63239.20779, AT=59134.65674, AU=68007.89644, AV=75048.73314
+[36] E="Children counterfactually vaccinated" | F="#" | G="calc" | H="-"
+    I:AV  =I35*I31   <- as written in I36  fmt #,##0
+        values: I=10170.19229, J=6586.267192, K=7808.432134, L=8657.537363, M=9207.851148, N=10406.03626, O=15410.9267, P=17312.91567, Q=11289.87163, R=1972.899914, S=2897.850382, T=2520.095288, U=3091.293062, V=3578.159582, W=3592.236945, X=8903.09107, Y=1333.153289, Z=3308.810537, AA=181.8904703, AB=1586.458319, AC=884.393084, AD=533.7545447, AE=1498.449086, AF=1096.964907, AG=5354.357893, AH=3142.410604, AI=5676.51253, AJ=1316.942928, AK=5043.133879, AL=8753.506592, AM=10403.94489, AN=5986.502973, AO=6332.496522, AP=4619.481876, AQ=1755.782206, AR=4787.654694, AS=3454.173932, AT=1752.589301, AU=5431.083763, AV=8349.936367
+[38] A="Outcomes"
+[40] C="Mortality reduction among people under age 5"
+[41] E="Probability that a person will die of a vaccine-preventable cause before reaching age 5, adjusted for deaths occurring before the age of vaccination" | G="supp"
+    F,H:AV  ='Disease burden'!F184   <- as written in F41
+        values: F=%, H=-, I=0.02762556506, J=0.01953192006, K=0.02723665192, L=0.01166047476, M=0.01868070066, N=0.02022672922, O=0.02198275926, P=0.03333100521, Q=0.03721284765, R=0.006620076343, S=0.01618703453, T=0.003920765083, U=0.004000121039, V=0.007013897926, W=0.00885094923, X=0.007861100888, Y=0.00469320244, Z=0.005234325046, AA=0.007253192913, AB=0.005110519974, AC=0.004114394543, AD=0.002754326543, AE=0.004560186841, AF=0.002892191116, AG=0.01166047476, AH=0.004711806433, AI=0.003064535902, AJ=0.002220030263, AK=0.006925226621, AL=0.01133109145, AM=0.01133109145, AN=0.01133109145, AO=0.004049511014, AP=0.004465902474, AQ=0.002049406759, AR=0.002876543184, AS=0.005381724508, AT=0.004884680718, AU=0.01784469622, AV=0.01462988104
+[42] E="Proportion of people under age 5 represented in GBD 2021 disease burden estimates who were vaccinated, aggregated across vaccines" | G="supp"
+    F,H:AV  ='Aggregation across vaccines'!F74   <- as written in F42
+        values: F=%, H=-, I=0.2772353563, J=0.3527218413, K=0.4472928066, L=0.5195760934, M=0.3551140547, N=0.3552850322, O=0.4456653914, P=0.1565694376, Q=0.2986651924, R=0.591359121, S=0.49943618, T=0.6413970852, U=0.6432451061, V=0.5440210447, W=0.5051084783, X=0.3176356918, Y=0.7173879226, Z=0.5977112673, AA=0.7757721136, AB=0.7133102472, AC=0.7409760481, AD=0.784582459, AE=0.7042659714, AF=0.7389015827, AG=0.5195760934, AH=0.6534027952, AI=0.5010664963, AJ=0.7068565113, AK=0.5091840706, AL=0.3893981282, AM=0.3893981282, AN=0.3893981282, AO=0.4552355941, AP=0.5350050941, AQ=0.6854779353, AR=0.5426444319, AS=0.561374935, AT=0.6877817399, AU=0.4625823818, AV=0.551888086
+[43] E="Proportion of vaccine-preventable disease incidence averted by full vaccination among people under age 5, aggregated across vaccines" | G="supp"
+    F,H:AV  ='Aggregation across vaccines'!F63   <- as written in F43
+        values: F=%, H=-, I=0.5225560494, J=0.5273839374, K=0.5508425012, L=0.5437120524, M=0.5159530939, N=0.5458220838, O=0.5582439524, P=0.5300120224, Q=0.5446171515, R=0.4905600146, S=0.5145132201, T=0.545829098, U=0.5514356642, V=0.5509335823, W=0.5188159331, X=0.5415841491, Y=0.5600280829, Z=0.5362105808, AA=0.5507531884, AB=0.536805029, AC=0.5371884011, AD=0.5711738554, AE=0.5365909677, AF=0.5378547429, AG=0.5437120524, AH=0.614032267, AI=0.5589257131, AJ=0.540212726, AK=0.5420717683, AL=0.530293488, AM=0.530293488, AN=0.530293488, AO=0.5368260467, AP=0.5215816456, AQ=0.5565284495, AR=0.5643685212, AS=0.5313482802, AT=0.5380968799, AU=0.5163326919, AV=0.5721852444
+[44] E="Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 5, adjusted for deaths occurring before the age of vaccination" | G="calc"
+    F,H  ='Disease burden'!F209   <- as written in F44  (pattern 1 of 2 in this row)
+        values: F=%, H=-
+    I:AV  =I41/((1-I42)+(I42*(1-I43)))   <- as written in I44  (pattern 2 of 2 in this row)  fmt 0.0%
+        values: I=0.03230572869, J=0.02399557246, K=0.03614147318, L=0.01625152788, M=0.02287121485, N=0.02509278218, O=0.02926313487, P=0.03634723248, Q=0.04444164503, R=0.009325327037, S=0.02178506744, T=0.006032811223, U=0.006198934515, V=0.01001584016, W=0.01199410407, X=0.009494386558, Y=0.007844981796, Z=0.007703190814, AA=0.01266400078, AB=0.008281624695, AC=0.006835039032, AD=0.004990924412, AE=0.007330344102, AF=0.00479969361, AG=0.01625152788, AH=0.00786888488, AI=0.004256648369, AJ=0.003591427026, AK=0.009565419196, AL=0.01427980368, AM=0.01427980368, AN=0.01427980368, AO=0.005359206308, AP=0.006194459078, AQ=0.003313446898, AR=0.004146377134, AS=0.007669394495, AT=0.007754608748, AU=0.02344427769, AV=0.02138190712
+[45] E="Mortalities indirectly attributable to vaccine-preventable disease per mortality directly caused by vaccine-preventable disease"
+    F:AV  =Inputs!F241   <- as written in F45
+        values: F=%, G=input, H=0.75, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[46] E="Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 5, including mortalities indirectly attributable to vaccine-preventable disease" | F="%" | G="calc" | H="-"
+    I:AV  =I44*(1+$H45)   <- as written in I46  fmt 0.0%
+        values: I=0.0565350252, J=0.0419922518, K=0.06324757807, L=0.02844017379, M=0.04002462599, N=0.04391236882, O=0.05121048602, P=0.06360765684, Q=0.0777728788, R=0.01631932231, S=0.03812386802, T=0.01055741964, U=0.0108481354, V=0.01752772028, W=0.02098968212, X=0.01661517648, Y=0.01372871814, Z=0.01348058392, AA=0.02216200136, AB=0.01449284322, AC=0.01196131831, AD=0.008734117721, AE=0.01282810218, AF=0.008399463817, AG=0.02844017379, AH=0.01377054854, AI=0.007449134646, AJ=0.006284997296, AK=0.01673948359, AL=0.02498965644, AM=0.02498965644, AN=0.02498965644, AO=0.009378611039, AP=0.01084030339, AQ=0.005798532072, AR=0.007256159985, AS=0.01342144037, AT=0.01357056531, AU=0.04102748597, AV=0.03741833747
+[47] E="Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence"
+    F:AV  =Inputs!F242   <- as written in F47
+        values: F=%, G=input, H=1, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[48] E="Total deaths averted among people under age 5" | F="#" | G="calc" | H="-"
+    I:AV  =I36*I43*I46*$H47   <- as written in I48  fmt #,##0
+        values: I=300.4551374, J=145.8597307, K=272.0415129, L=133.8737968, M=190.1497651, N=249.4154219, O=440.5667112, P=583.6672589, Q=478.1988121, R=15.79426135, S=56.84201363, T=14.52216714, U=18.4922658, V=34.55289062, W=39.11867548, X=80.11460936, Y=10.249906, Z=23.91751109, AA=2.220117414, AB=12.3423778, AC=5.682651361, AD=2.662741133, AE=10.31449001, AF=4.955748984, AG=82.79585641, AH=26.57084498, AI=23.63423311, AJ=4.471331411, AK=45.76140424, AL=116.0001745, AM=137.8715387, AN=79.33225184, AO=31.88211061, AP=26.11902763, AQ=5.665993568, AR=19.60615589, AS=24.63330067, AT=12.79789579, AU=115.0511675, AV=178.7739794
+[50] C="Mortality reduction among people age 5 through age 14"
+[51] E="Probability that a 5-year-old will die of a vaccine-preventable cause before reaching age 15" [note] | G="supp"
+    F,H:AV  ='Disease burden'!F229   <- as written in F51
+        values: F=%, H=-, I=0.002262798841, J=0.001576975366, K=0.002264656206, L=0.001009607942, M=0.001529946381, N=0.001833709132, O=0.002046481695, P=0.002772996731, Q=0.002926486889, R=0.0005341020451, S=0.001299236996, T=0.0004267022671, U=0.0004633926353, V=0.0006518589547, W=0.0009775805391, X=0.000915901445, Y=0.0006089016706, Z=0.0005636333604, AA=0.0008004917908, AB=0.0004409610208, AC=0.000411842538, AD=0.0003948682203, AE=0.0005167270644, AF=0.0003651533803, AG=0.001009607942, AH=0.0006033967097, AI=0.0004486643529, AJ=0.000337930524, AK=0.0008090491081, AL=0.001103169939, AM=0.001103169939, AN=0.001103169939, AO=0.0005051961426, AP=0.0005356474121, AQ=0.0002828254262, AR=0.000348850973, AS=0.0007439657918, AT=0.0004693068617, AU=0.001444358991, AV=0.001623179117
+[52] E="Proportion of 5-14-year-olds represented in GBD 2021 disease burden estimates who were vaccinated, aggregated across vaccines" [note] | G="supp"
+    F,H:AV  ='Aggregation across vaccines'!F107   <- as written in F52
+        values: F=%, H=-, I=0.1609518173, J=0.2046725697, K=0.25310031, L=0.2964191435, M=0.2151518893, N=0.2046453996, O=0.2529899339, P=0.0964152698, Q=0.1808887525, R=0.3449382544, S=0.2900771305, T=0.3547996771, U=0.3474128625, V=0.2940325519, W=0.290174465, X=0.1885894997, Y=0.3756039442, Z=0.3384152524, AA=0.4169104005, AB=0.3852795678, AC=0.4070359399, AD=0.4066390795, AE=0.3963266279, AF=0.4000099899, AG=0.2964191435, AH=0.3430187329, AI=0.274489978, AJ=0.4058024214, AK=0.2829236079, AL=0.2282006916, AM=0.2282006916, AN=0.2282006916, AO=0.2639796827, AP=0.2949380692, AQ=0.3758801877, AR=0.2876559038, AS=0.3120011968, AT=0.3845810603, AU=0.2693850584, AV=0.2955256212
+[53] E="Proportion of vaccine-preventable disease incidence averted by full vaccination among 5-14-year-olds, aggregated across vaccines" [note] | G="supp"
+    F,H:AV  ='Aggregation across vaccines'!F95   <- as written in F53
+        values: F=%, H=-, I=0.5100222093, J=0.5114552469, K=0.5328850853, L=0.5286106585, M=0.4996940011, N=0.5290724102, O=0.5378847386, P=0.5304075759, Q=0.5330421478, R=0.4758979794, S=0.4865149562, T=0.5014854002, U=0.5175544627, V=0.5125955058, W=0.4743793104, X=0.5039030044, Y=0.4802100278, Z=0.5008143061, AA=0.4861039399, AB=0.4905495309, AC=0.4863741312, AD=0.4896138576, AE=0.484995416, AF=0.4805301337, AG=0.5286106585, AH=0.5683421628, AI=0.5189632875, AJ=0.4802637967, AK=0.5000472994, AL=0.5050121932, AM=0.5050121932, AN=0.5050121932, AO=0.4977330866, AP=0.4836434751, AQ=0.491358376, AR=0.5212693861, AS=0.4844202317, AT=0.4944831891, AU=0.4914919561, AV=0.5210026016
+[54] E="Probability that an unvaccinated 5-year-old will die of a vaccine-preventable cause before reaching age 15" | G="calc"
+    F,H  ='Disease burden'!F255   <- as written in F54  (pattern 1 of 2 in this row)
+        values: F=%, H=-
+    I:AV  =I51/((1-I52)+(I52*(1-I53)))   <- as written in I54  (pattern 2 of 2 in this row)  fmt 0.00%
+        values: I=0.002465161486, J=0.001761355583, K=0.002617716475, L=0.001197197143, M=0.001714245052, N=0.002056355318, O=0.002368830832, P=0.002922448988, Q=0.00323877376, R=0.0006389968384, S=0.001512722821, T=0.0005190563289, U=0.0005649786685, V=0.0007675428293, W=0.001133627496, X=0.001012080257, Y=0.0007428971177, Z=0.0006786537735, AA=0.001003955134, AB=0.0005437241925, AC=0.0005135012873, AD=0.0004930282326, AE=0.0006396851718, AF=0.0004520438214, AG=0.001197197143, AH=0.0007495164463, AI=0.0005231933634, AJ=0.0004197332691, AK=0.0009423712571, AL=0.001246863659, AM=0.001246863659, AN=0.001246863659, AO=0.0005816154199, AP=0.0006247672581, AQ=0.000346893915, AR=0.0004103869422, AS=0.0008764290011, AT=0.0005795120042, AU=0.001664776362, AV=0.001918582536
+[55] E="Mortalities indirectly attributable to vaccine-preventable disease per mortality directly caused by vaccine-preventable disease"
+    F:AV  =Inputs!F241   <- as written in F55
+        values: F=%, G=input, H=0.75, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[56] E="Probability that an unvaccinated 5-year-old will die of a vaccine-preventable cause before reaching age 15, including mortalities indirectly attributable to vaccine-preventable disease" | F="%" | G="calc" | H="-"
+    I:AV  =I54*(1+$H55)   <- as written in I56  fmt 0.00%
+        values: I=0.0043140326, J=0.003082372269, K=0.004581003832, L=0.002095095001, M=0.002999928841, N=0.003598621806, O=0.004145453956, P=0.005114285729, Q=0.00566785408, R=0.001118244467, S=0.002647264937, T=0.0009083485756, U=0.0009887126699, V=0.001343199951, W=0.001983848117, X=0.00177114045, Y=0.001300069956, Z=0.001187644104, AA=0.001756921484, AB=0.0009515173368, AC=0.0008986272528, AD=0.0008627994071, AE=0.001119449051, AF=0.0007910766875, AG=0.002095095001, AH=0.001311653781, AI=0.0009155883859, AJ=0.000734533221, AK=0.0016491497, AL=0.002182011403, AM=0.002182011403, AN=0.002182011403, AO=0.001017826985, AP=0.001093342702, AQ=0.0006070643512, AR=0.0007181771489, AS=0.001533750752, AT=0.001014146007, AU=0.002913358634, AV=0.003357519438
+[57] E="Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence"
+    F:AV  =Inputs!F242   <- as written in F57
+        values: F=%, G=input, H=1, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[58] E="Deaths averted among people age 5 through 14" | F="#" | G="calc" | H="-"
+    I:AV  =I$36*I53*I56*$H57   <- as written in I58  fmt #,##0
+        values: I=22.37699039, J=10.38322039, K=19.06154331, L=9.588132141, M=13.80299653, N=19.81238035, O=34.36292092, P=46.96398277, Q=34.10901788, R=1.049918704, S=3.732239991, T=1.147962749, U=1.581853779, V=2.463628204, W=3.380641623, X=7.945857374, Y=0.8322964365, Z=1.968044632, AA=0.1553429114, AB=0.7405054115, AC=0.3865408444, AD=0.2254784938, AE=0.8135494529, AF=0.4169960564, AG=5.929895403, AH=2.342567009, AI=2.697233295, AJ=0.4645775795, AK=4.158834744, AL=9.645859748, AM=11.46454763, AN=6.596781238, AO=3.208081789, AP=2.442726877, AQ=0.523725521, AR=1.79232442, AS=2.566381784, AT=0.8788852438, AU=7.776727205, AV=14.60634631
+[59] E="Discount rate for deaths averted in the future"
+    F:AV  =Inputs!F$245   <- as written in F59
+        values: F=%, G=input, H=0.005, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[60] E="Average years between vaccination and a mortality occuring among 5-15-year-olds"
+    F:AW  =Inputs!F246   <- as written in F60
+        values: F=#, G=input, H=10, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-, AW=
+[61] E="Discounted deaths averted among people age 5 through age 14" | F="#" | G="calc" | H="-"
+    I:AV  =I58*((1/(1+$H59))^$H60)   <- as written in I61  fmt #,##0
+        values: I=21.28830372, J=9.878055339, K=18.13415998, L=9.121649768, M=13.13145233, N=18.84846725, O=32.69109405, P=44.67908829, Q=32.44954392, R=0.9988379973, S=3.55065883, T=1.092111997, U=1.504893335, V=2.343767619, W=3.216166446, X=7.55927505, Y=0.7918035009, Z=1.872295208, AA=0.1477851589, AB=0.7044782984, AC=0.3677348363, AD=0.2145085008, AE=0.7739685967, AF=0.3967083395, AG=5.64139378, AH=2.2285963, AI=2.566007341, AJ=0.4419749236, AK=3.95649887, AL=9.176568808, AM=10.90677378, AN=6.275834246, AO=3.052002004, AP=2.323883184, AQ=0.4982451959, AR=1.705124146, AS=2.441522025, AT=0.8361256668, AU=7.398373412, AV=13.89571749
+[63] C="Mortality reduction among people age 15 through age 49"
+[64] E="Probability that a 15-year-old will die of a vaccine-preventable cause before reaching age 50" [note] | G="supp"
+    F,H:AV  ='Disease burden'!F273   <- as written in F64
+        values: F=%, H=-, I=0.007677001911, J=0.004556396435, K=0.008731731865, L=0.003325607734, M=0.004272082517, N=0.007174878886, O=0.007686464078, P=0.01045650557, Q=0.009156641603, R=0.00218946409, S=0.004086524751, T=0.002406970637, U=0.002333748024, V=0.003036260094, W=0.00413826584, X=0.003576822392, Y=0.003311570666, Z=0.0026361274, AA=0.003425648795, AB=0.002476754864, AC=0.002261760375, AD=0.002403936482, AE=0.002162527672, AF=0.002071154145, AG=0.003325607734, AH=0.002619384069, AI=0.002957077651, AJ=0.001579520156, AK=0.003767722832, AL=0.004751714393, AM=0.004751714393, AN=0.004751714393, AO=0.00284672127, AP=0.002611543181, AQ=0.001661879218, AR=0.001997071148, AS=0.003879280068, AT=0.002325003178, AU=0.005221766019, AV=0.007205425932
+[65] E="Proportion of 15-49-year-olds represented in GBD 2021 disease burden estimates who were vaccinated, aggregated across vaccines" [note] | G="supp"
+    F,H:AV  ='Aggregation across vaccines'!F138   <- as written in F65
+        values: F=%, H=-, I=0.06341293566, J=0.07936460651, K=0.09519096544, L=0.1152130721, M=0.08417030212, N=0.07821502982, O=0.09079253098, P=0.04101366976, Q=0.06869817306, R=0.1396563565, S=0.1108794284, T=0.1349840683, U=0.1343552853, V=0.1093146474, W=0.1095647386, X=0.07693125395, Y=0.1427249168, Z=0.1293273974, AA=0.1518675724, AB=0.146816972, AC=0.1533003426, AD=0.1544231861, AE=0.1518439537, AF=0.1550943079, AG=0.1152130721, AH=0.1280512664, AI=0.1042349786, AJ=0.1562043435, AK=0.1099011081, AL=0.08704944717, AM=0.08704944717, AN=0.08704944717, AO=0.1050396801, AP=0.1118477864, AQ=0.142802694, AR=0.1112386121, AS=0.1180996188, AT=0.145406689, AU=0.09647296837, AV=0.1062263463
+[66] E="Proportion of vaccine-preventable disease incidence averted by full vaccination among 15-49-year-olds, aggregated across vaccines" [note] | G="supp"
+    F,H:AV  ='Aggregation across vaccines'!F126   <- as written in F66
+        values: F=%, H=-, I=0.1729772236, J=0.1802257242, K=0.1685454603, L=0.1846262795, M=0.1782057583, N=0.1712797061, O=0.1727655273, P=0.1721087821, Q=0.1725203549, R=0.1899762288, S=0.1876138362, T=0.187269773, U=0.1876616998, V=0.1954181956, W=0.1870045382, X=0.1848097184, Y=0.2024752947, Z=0.1867607968, AA=0.1861562307, AB=0.1866560811, AC=0.1871991341, AD=0.1879855324, AE=0.1877310467, AF=0.1874048427, AG=0.1846262795, AH=0.1938532271, AI=0.1865655408, AJ=0.1920689714, AK=0.1848820261, AL=0.1847152811, AM=0.1847152811, AN=0.1847152811, AO=0.1857638818, AP=0.1872981521, AQ=0.1899051901, AR=0.1964418608, AS=0.1861101782, AT=0.1886783234, AU=0.1848010526, AV=0.1740226967
+[67] E="Probability that an unvaccinated 15-year-old will die of a vaccine-preventable cause before reaching age 50" | G="calc"
+    F,H  ='Disease burden'!F300   <- as written in F67  (pattern 1 of 2 in this row)
+        values: F=%, H=-
+    I:AV  =I64/((1-I65)+(I65*(1-I66)))   <- as written in I67  (pattern 2 of 2 in this row)  fmt 0.0%
+        values: I=0.007762144828, J=0.004622514778, K=0.0088741081, L=0.00339788538, M=0.004337137994, N=0.00727230337, O=0.00780895392, P=0.0105308408, Q=0.009266466215, R=0.002249136812, S=0.004173340734, T=0.00246939303, U=0.002394111577, V=0.003102536704, W=0.004224828793, X=0.003628409829, Y=0.003410117151, Z=0.002701374475, AA=0.00352531326, AB=0.002546540988, AC=0.0023285854, AD=0.002475807503, AE=0.002225981098, AF=0.002133155206, AG=0.00339788538, AH=0.002686060556, AI=0.003015723384, AJ=0.001628374665, AK=0.003845865981, AL=0.004829367547, AM=0.004829367547, AN=0.004829367547, AO=0.002903373575, AP=0.002667422709, AQ=0.001708203955, AR=0.002041685905, AS=0.003966461062, AT=0.002390589209, AU=0.00531655112, AV=0.007341132606
+[68] E="Mortalities indirectly attributable to vaccine-preventable disease per mortality directly caused by vaccine-preventable disease"
+    F:AV  =Inputs!F241   <- as written in F68
+        values: F=%, G=input, H=0.75, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[69] E="Probability that an unvaccinated 15-year-old will die of a vaccine-preventable cause before reaching age 50, including mortalities indirectly attributable to vaccine-preventable disease" | F="%" | G="calc" | H="-"
+    I:AV  =I67*(1+$H68)   <- as written in I69  fmt 0.0%
+        values: I=0.01358375345, J=0.008089400861, K=0.01552968918, L=0.005946299416, M=0.007589991489, N=0.0127265309, O=0.01366566936, P=0.01842897141, Q=0.01621631588, R=0.00393598942, S=0.007303346285, T=0.004321437802, U=0.004189695259, V=0.005429439232, W=0.007393450389, X=0.0063497172, Y=0.005967705014, Z=0.004727405331, AA=0.006169298206, AB=0.004456446728, AC=0.00407502445, AD=0.00433266313, AE=0.003895466921, AF=0.00373302161, AG=0.005946299416, AH=0.004700605974, AI=0.005277515921, AJ=0.002849655664, AK=0.006730265467, AL=0.008451393207, AM=0.008451393207, AN=0.008451393207, AO=0.005080903757, AP=0.004667989741, AQ=0.00298935692, AR=0.003572950334, AS=0.006941306859, AT=0.004183531115, AU=0.00930396446, AV=0.01284698206
+[70] E="Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence"
+    F:AV  =Inputs!F242   <- as written in F70
+        values: F=%, G=input, H=1, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[71] E="Deaths averted among people age 15 through 49" | F="#" | G="calc" | H="-"
+    I:AV  =I$36*I66*I69*$H70   <- as written in I71  fmt #,##0
+        values: I=23.89669699, J=9.602238336, K=20.43824792, L=9.504617987, M=12.45435705, N=22.68304112, O=36.38452867, P=54.91289513, Q=31.58504805, R=1.475224915, S=3.970660133, T=2.039449298, U=2.430514746, V=3.796467456, W=4.966658324, X=10.44768342, Y=1.610866225, Z=2.921328926, AA=0.2088927108, AB=1.319652331, AC=0.6746513474, AD=0.4347313262, AE=1.09581594, AF=0.7674216508, AG=5.878245072, AH=2.863451391, AI=5.589109064, AJ=0.7208029419, AK=6.275197283, AL=13.66511202, AM=16.24161368, AN=9.345538601, AO=5.97691674, AP=4.038840041, AQ=0.9967477159, AR=3.360344772, AS=4.46226719, AT=1.383391708, AU=9.338109976, AV=18.6676727
+[72] E="Discount rate for deaths averted in the future"
+    F:AV  =Inputs!F$245   <- as written in F72
+        values: F=%, G=input, H=0.005, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[73] E="Average years between vaccination and a mortality occuring among 15-49-year-olds"
+    F:AV  =Inputs!F247   <- as written in F73
+        values: F=#, G=input, H=32.5, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[74] E="Discounted deaths averted among people age 15 through age 49" | F="#" | G="calc" | H="-"
+    I:AV  =I71*((1/(1+$H72))^$H73)   <- as written in I74  fmt #,##0
+        values: I=20.32080319, J=8.165362582, K=17.37987529, L=8.082350109, M=10.5906912, N=19.28875838, O=30.93995989, P=46.69574775, Q=26.85867195, R=1.254472749, S=3.37649187, T=1.734266782, U=2.066813327, V=3.228365327, W=4.223449223, X=8.884295544, Y=1.369816738, Z=2.484182236, AA=0.177634075, AB=1.122179994, AC=0.5736967439, AD=0.369678275, AE=0.9318384067, AF=0.6525849299, AG=4.998626432, AH=2.434965476, AI=4.752756641, AJ=0.6129422291, AK=5.336178846, AL=11.6202692, AM=13.81122401, AN=7.947075309, AO=5.082532904, AP=3.434469359, AQ=0.8475947188, AR=2.857503896, AS=3.79453501, AT=1.176381432, AU=7.940758301, AV=15.87424836
+[76] C="Mortality reduction among people age 50 through age 74"
+[77] E="Probability that a 50-year-old will die of a vaccine-preventable cause before reaching age 75" [note] | G="supp"
+    F,H:AV  ='Disease burden'!F318   <- as written in F77
+        values: F=%, H=-, I=0.03045312196, J=0.02107026648, K=0.02997136931, L=0.01185791164, M=0.01592861064, N=0.02588760671, O=0.03208328512, P=0.03296218009, Q=0.03880502703, R=0.008954992016, S=0.01665938975, T=0.009642107813, U=0.00879336749, V=0.01181043161, W=0.01550981105, X=0.01577844562, Y=0.01354162916, Z=0.008695348275, AA=0.01291885202, AB=0.007875733113, AC=0.0088062409, AD=0.009933059561, AE=0.006680492461, AF=0.008123967121, AG=0.01185791164, AH=0.01130124414, AI=0.0101537196, AJ=0.005532758249, AK=0.01080023293, AL=0.0170648067, AM=0.0170648067, AN=0.0170648067, AO=0.01100330173, AP=0.01046826747, AQ=0.008253537673, AR=0.007293591133, AS=0.01102708474, AT=0.00856662091, AU=0.01476967085, AV=0.02694321641
+[78] E="Proportion of 50-74-year-olds represented in GBD 2021 disease burden estimates who were vaccinated, aggregated across vaccines" [note] | G="supp"
+    F,H:AV  ='Aggregation across vaccines'!F169   <- as written in F78
+        values: F=%, H=-, I=0.03077732535, J=0.0370015064, K=0.04594883691, L=0.05635984666, M=0.04088924151, N=0.03772638276, O=0.04293308409, P=0.01995272895, Q=0.03289826689, R=0.07140064738, S=0.05462833046, T=0.06698531084, U=0.06735906622, V=0.05512203534, W=0.05442065788, X=0.03761490214, Y=0.07260820592, Z=0.06423460155, AA=0.07487954373, AB=0.07324247543, AC=0.07660036338, AD=0.07762103838, AE=0.07606460305, AF=0.07787584654, AG=0.05635984666, AH=0.06394578421, AI=0.05186504472, AJ=0.07855489969, AK=0.05420805652, AL=0.04231672445, AM=0.04231672445, AN=0.04231672445, AO=0.05228710385, AP=0.0555600858, AQ=0.0724011807, AR=0.05498916218, AS=0.05806261015, AT=0.07269240961, AU=0.04649093507, AV=0.0507948186
+[79] E="Proportion of vaccine-preventable disease incidence averted by full vaccination among 50-74-year-olds, aggregated across vaccines" [note] | G="supp"
+    F,H:AV  ='Aggregation across vaccines'!F157   <- as written in F79
+        values: F=%, H=-, I=0.08492118175, J=0.09081765035, K=0.08175287359, L=0.09051923743, M=0.08790061796, N=0.08386920842, O=0.08449653498, P=0.08329012483, Q=0.08357958628, R=0.09242131797, S=0.09237874831, T=0.09392061587, U=0.09257746766, V=0.0965886564, W=0.09285318174, X=0.09131817458, Y=0.1021922465, Z=0.09334235933, AA=0.09256905051, AB=0.09308607297, AC=0.0934624417, AD=0.09308617245, AE=0.09077881274, AF=0.09188094763, AG=0.09051923743, AH=0.094342899, AI=0.09309947958, AJ=0.09478651607, AK=0.09131151831, AL=0.09024755298, AM=0.09024755298, AN=0.09024755298, AO=0.09134675357, AP=0.09367248978, AQ=0.09243593063, AR=0.09911142121, AS=0.09225891845, AT=0.09313314033, AU=0.09132990729, AV=0.08494774973
+[80] E="Probability that an unvaccinated 50-year-old will die of a vaccine-preventable cause before reaching age 75" | G="calc"
+    F,H  ='Disease burden'!F345   <- as written in F80  (pattern 1 of 2 in this row)
+        values: F=%, H=-
+    I:AV  =I77/((1-I78)+(I78*(1-I79)))   <- as written in I80  (pattern 2 of 2 in this row)  fmt 0.0%
+        values: I=0.03053292424, J=0.02114130952, K=0.03008437976, L=0.01191871677, M=0.0159860676, N=0.02596977721, O=0.03220009731, P=0.03301704998, Q=0.03891202044, R=0.009014478033, S=0.01674388772, T=0.009703153277, U=0.008848546421, V=0.01187364886, W=0.0155885822, X=0.01583283019, Y=0.01364285911, Z=0.008747798405, AA=0.01300902444, AB=0.007929797317, AC=0.00886974166, AD=0.01000535269, AE=0.006726942364, AF=0.008182515528, AG=0.01191871677, AH=0.01136983643, AI=0.01020298583, AJ=0.005574263913, AK=0.01085395806, AL=0.01713022671, AM=0.01713022671, AN=0.01713022671, AO=0.01105610855, AP=0.01052303409, AQ=0.00830914639, AR=0.007333559428, AS=0.01108647269, AT=0.008625012871, AU=0.01483265048, AV=0.02705997766
+[81] E="Mortalities indirectly attributable to vaccine-preventable disease per mortality directly caused by vaccine-preventable disease"
+    F:AV  =Inputs!F241   <- as written in F81
+        values: F=%, G=input, H=0.75, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[82] E="Probability that an unvaccinated 50-year-old will die of a vaccine-preventable cause before reaching age 75, including mortalities indirectly attributable to vaccine-preventable disease" | F="%" | G="calc" | H="-"
+    I:AV  =I80*(1+$H81)   <- as written in I82  fmt 0.0%
+        values: I=0.05343261742, J=0.03699729166, K=0.05264766459, L=0.02085775434, M=0.02797561829, N=0.04544711012, O=0.0563501703, P=0.05777983747, Q=0.06809603576, R=0.01577533656, S=0.02930180352, T=0.01698051823, U=0.01548495624, V=0.0207788855, W=0.02728001885, X=0.02770745283, Y=0.02387500345, Z=0.01530864721, AA=0.02276579276, AB=0.0138771453, AC=0.0155220479, AD=0.01750936721, AE=0.01177214914, AF=0.01431940217, AG=0.02085775434, AH=0.01989721376, AI=0.0178552252, AJ=0.009754961847, AK=0.01899442661, AL=0.02997789674, AM=0.02997789674, AN=0.02997789674, AO=0.01934818996, AP=0.01841530966, AQ=0.01454100618, AR=0.012833729, AS=0.01940132721, AT=0.01509377252, AU=0.02595713833, AV=0.0473549609
+[83] E="Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence"
+    F:AV  =Inputs!F242   <- as written in F83
+        values: F=%, G=input, H=1, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[84] E="Deaths averted among people age 50 through 74" | F="#" | G="calc" | H="-"
+    I:AV  =I$36*I79*I82*$H83   <- as written in I84  fmt #,##0
+        values: I=46.14786807, J=22.12990452, K=33.6082561, L=16.3456731, M=22.6427886, N=39.66378466, O=73.377496, P=83.31823138, Q=64.25561, R=2.876443479, S=7.84408668, T=4.019100208, U=4.431548008, V=7.181382854, W=9.099267471, X=22.52654774, Y=3.252681037, Z=4.728109095, AA=0.3833173996, AB=2.049337613, AC=1.28301425, AD=0.8699558443, AE=1.601335181, AF=1.443255054, AG=10.10917772, AH=5.898810092, AI=9.436135884, AJ=1.217696592, AK=8.746861495, AL=23.68201531, AM=28.14716361, AN=16.19607566, AO=11.19201851, AP=7.968642759, AQ=2.359966947, AR=6.089748932, AS=6.182782965, AT=2.46366812, AU=12.87526953, AV=33.58926704
+[85] E="Discount rate for deaths averted in the future"
+    F:AV  =Inputs!F$245   <- as written in F85
+        values: F=%, G=input, H=0.005, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[86] E="Average years between vaccination and a mortality occuring among 50-74-year-olds"
+    F:AV  =Inputs!F248   <- as written in F86
+        values: F=#, G=input, H=62.5, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[87] E="Discounted deaths averted among people age 50 through age 74" | F="#" | G="calc" | H="-"
+    I:AV  =I84*((1/(1+$H85))^$H86)   <- as written in I87  fmt #,##0
+        values: I=33.78880112, J=16.20319581, K=24.60747872, L=11.96806528, M=16.57872211, N=29.04124909, O=53.7259406, P=61.00440319, Q=47.04702769, R=2.106090286, S=5.743326742, T=2.942727005, U=3.244715316, V=5.258104592, W=6.662351952, X=16.49361224, Y=2.381565981, Z=3.461853051, AA=0.2806594524, AB=1.500495341, AC=0.9394044651, AD=0.6369690786, AE=1.172474444, AF=1.056730463, AG=7.401793617, AH=4.319023378, AI=6.909002129, AJ=0.8915798212, AK=6.404325397, AL=17.33962887, AM=20.60894583, AN=11.8585322, AO=8.194633978, AP=5.834524901, AQ=1.727933644, AR=4.458826033, AS=4.526944206, AT=1.803862142, AU=9.427086011, AV=24.5935752
+[89] C="Long-term income increases"
+[90] E="Ratio of value generated from income increases to value generated from mortalities averted among people under age 15 by seasonal malaria chemoprevention (SMC)"
+    F:AV  =Inputs!F251   <- as written in F90
+        values: F=#, G=input, H=0.30647, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[91] E="Adjustment for income increases generated by New Incentives' program compared to SMC"
+    F:AV  =Inputs!F252   <- as written in F91
+        values: F=%, G=input, H=0, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[92] E="Ratio of value generated from income increases to value generated from mortalities averted among people under age 15 by New Incentives' program" | F="#" | G="calc" | I:AV="-"
+    H  =H90*(1+H91)   <- as written in H92  fmt #,##0.00
+        values: H=0.30647
+[93] E="Value assigned to averting a death from vaccine-preventable disease of a person under age 5"
+    F:AV  =Inputs!F272   <- as written in F93  fmt #,##0
+        values: F=UoV, G=input, H=116.25262, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[94] E="Value assigned to averting a death from vaccine-preventable disease of a person age 5-14"
+    F:AV  =Inputs!F273   <- as written in F94  fmt #,##0
+        values: F=UoV, G=input, H=133.7, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[95] E="Units of value generated from deaths averted among people under age 15" | F="UoV" | G="calc" | H="-"
+    I:AV  =(I48*$H93)+(I61*$H94)   <- as written in I95  fmt #,##0
+        values: I=37774.94312, J=18277.27185, K=34050.07581, L=16782.7442, M=23861.08356, N=31515.23634, O=55587.83374, P=73826.44216, Q=59930.36881, R=1969.668903, S=7082.756096, T=1834.255352, U=2350.978588, V=4330.225793, W=4977.64997, X=10324.20831, Y=1297.442555, Z=3030.799198, AA=277.8533418, AB=1529.022505, AC=709.7892569, AD=338.2304196, AE=1302.566089, AF=629.1587084, AG=10379.48958, AH=3386.89367, AI=3090.616702, AJ=578.8960387, AK=5848.867037, AL=14712.23146, AM=17486.16325, AN=10061.66117, AO=4114.431557, AP=3347.108575, AQ=725.3019798, AR=2507.242088, AS=3190.117237, AT=1599.578918, AU=14364.16218, AV=22640.80092
+[96] E="Units of value generated from long-term income increases" | F="UoV" | G="calc" | H="-"
+    I:AV  =I95*$H92   <- as written in I96  fmt #,##0
+        values: I=11576.88682, J=5601.435503, K=10435.32673, L=5143.407614, M=7312.70628, N=9658.47448, O=17036.00341, P=22625.58973, Q=18366.86013, R=603.6444286, S=2170.652261, T=562.1442377, U=720.5044078, V=1327.084299, W=1525.500386, X=3164.060121, Y=397.62722, Z=928.8490301, AA=85.15371367, AB=468.5995272, AC=217.5291136, AD=103.6574767, AE=399.1974294, AF=192.8182694, AG=3181.002172, AH=1037.981303, AI=947.1813008, AJ=177.414269, AK=1792.502281, AL=4508.857574, AM=5358.984452, AN=3083.597297, AO=1260.949839, AP=1025.788365, AQ=222.2832978, AR=768.3944828, AS=977.6752295, AT=490.2229509, AU=4402.184783, AV=6938.726257
+[98] C="Consumption increases"
+[99] E="Travel cost of bringing a child to a health clinic for vaccination (when travel is not free)"
+    F:AV  =Inputs!F255   <- as written in F99
+        values: F=₦, G=input, H=298, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[100] E="Percentage of disbursements where a caregiver reported no transportation cost"
+    F:H  =Inputs!F256   <- as written in F100
+        values: F=%, G=input, H=0.6772
+[101] E="Number of routine vaccination visits incentivized by New Incentives' program"
+    F:AV  =Inputs!F257   <- as written in F101
+        values: F=#, G=input, H=6, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[102] E="Total travel costs of bringing a child to all incentivized vaccination visits" | G="calc"
+    F,I:AV  =Inputs!F258   <- as written in F102  (pattern 1 of 2 in this row)
+        values: F=₦, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+    H  =(H99*H101)*(1-H100)   <- as written in H102  (pattern 2 of 2 in this row)  fmt [$₦]#,##0
+        values: H=577.1664
+[103] E="Size of cash transfer disbursed for the routine vaccination visit at birth"
+    F:K,M:AV  =Inputs!F258   <- as written in F103  (pattern 1 of 2 in this row)
+        values: F=₦, G=input, H=1000, I=-, J=-, K=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+    L  =Inputs!L259   <- as written in L103  (pattern 2 of 2 in this row)
+        values: L=-
+[104] E="Size of cash transfer disbursed for the routine vaccination visit at 6 weeks"
+    F:K,M:AV  =Inputs!F259   <- as written in F104  (pattern 1 of 2 in this row)
+        values: F=₦, G=input, H=1000, I=-, J=-, K=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+    L  =Inputs!L260   <- as written in L104  (pattern 2 of 2 in this row)
+        values: L=-
+[105] E="Size of cash transfer disbursed for the routine vaccination visit at 10 weeks"
+    F:K,M:AV  =Inputs!F260   <- as written in F105  (pattern 1 of 2 in this row)
+        values: F=₦, G=input, H=1000, I=-, J=-, K=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+    L  =Inputs!L261   <- as written in L105  (pattern 2 of 2 in this row)
+        values: L=-
+[106] E="Size of cash transfer disbursed for the routine vaccination visit at 14 weeks"
+    F:K,M:AV  =Inputs!F261   <- as written in F106  (pattern 1 of 2 in this row)
+        values: F=₦, G=input, H=1000, I=-, J=-, K=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+    L  =Inputs!L262   <- as written in L106  (pattern 2 of 2 in this row)
+        values: L=-
+[107] E="Size of cash transfer disbursed for the routine vaccination visit at 9 months"
+    F:K,M:AV  =Inputs!F262   <- as written in F107  (pattern 1 of 2 in this row)
+        values: F=₦, G=input, H=1000, I=-, J=-, K=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+    L  =Inputs!L265   <- as written in L107  (pattern 2 of 2 in this row)
+        values: L=-
+[108] E="Size of cash transfer disbursed for the routine vaccination visit at 15 months"
+    F:H  =Inputs!F263   <- as written in F108
+        values: F=₦, G=input, H=1000
+[109] E="Size of cash transfer for completion of the full routine immunization schedule"
+    F:H  =Inputs!F264   <- as written in F109
+        values: F=₦, G=input, H=5000
+[110] E="Total cash transfer disbursed across the full routine immunization schedule" | F="₦" | G="calc" | I:AV="-"
+    H  =SUM(H103:H109)   <- as written in H110  fmt [$₦]#,##0
+        values: H=11000
+[111] E="Nigerian naira per U.S. dollar"
+    F:AV  =Inputs!F265   <- as written in F111
+        values: F=₦, G=input, H=1165, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[112] E="Total travel costs of bringing a child to all incentivized vaccination visits (in U.S. dollars)" | F="$" | G="calc" | I:AK="-" | AO:AV="-"
+    H  =H102/H111   <- as written in H112  (pattern 1 of 2 in this row)  fmt "$"#,##0.00
+        values: H=0.4954218026
+    AL:AN  =Inputs!AL266   <- as written in AL112  (pattern 2 of 2 in this row)
+        values: AL=-, AM=-, AN=-
+[113] E="Total cash transfer disbursed across the full routine immunization schedule (in U.S. dollars)" | F="$" | G="calc" | I:AK="-" | AO:AV="-"
+    H  =H110/H111   <- as written in H113  (pattern 1 of 2 in this row)  fmt "$"#,##0.00
+        values: H=9.442060086
+    AL:AN  =Inputs!AL267   <- as written in AL113  (pattern 2 of 2 in this row)
+        values: AL=-, AM=-, AN=-
+[114] E="Net increase in household consumption from bringing a child to all incentivized vaccination visits" | F="$" | G="calc" | I:AV="-"
+    H  =H113-H112   <- as written in H114  fmt "$"#,##0.00
+        values: H=8.946638283
+[115] E="Average number of people per household"
+    F:AV  =Inputs!F266   <- as written in F115
+        values: F=#, G=input, H=6.7, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[116] E="Increase in consumption per person" | F="$" | G="calc" | I:AV="-"
+    H  =H114/H115   <- as written in H116  fmt "$"#,##0.00
+        values: H=1.335319147
+[117] E="Baseline annual consumption per capita"
+    F:AV  =Inputs!F267   <- as written in F117  fmt @
+        values: F=$, G=input, H=285.92, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[118] E="Increase in ln(consumption) per person" | F="ln($)" | G="calc" | I:AL="-" | AO:AV="-"
+    H  =LN(SUM(H116:H117))-LN(H117)   <- as written in H118  (pattern 1 of 2 in this row)  fmt 0.000
+        values: H=0.004659382628
+    AM:AN  =Inputs!AM272   <- as written in AM118  (pattern 2 of 2 in this row)
+        values: AM=-, AN=-
+[119] E="Total units of increase in ln(consumption)" | F="ln($)" | G="calc" | H="-"
+    I:AV  =I21*$H115*$H118   <- as written in I119  fmt #,##0
+        values: I=1714.081503, J=1714.081503, K=1714.081503, L=1714.081503, M=1714.081503, N=1714.081503, O=1714.081503, P=1714.081503, Q=1714.081503, R=1714.081503, S=1714.081503, T=1714.081503, U=1714.081503, V=1714.081503, W=1714.081503, X=1714.081503, Y=1714.081503, Z=1714.081503, AA=1714.081503, AB=1714.081503, AC=1714.081503, AD=1714.081503, AE=1714.081503, AF=1714.081503, AG=1714.081503, AH=1714.081503, AI=1714.081503, AJ=1714.081503, AK=1714.081503, AL=1714.081503, AM=1714.081503, AN=1714.081503, AO=1714.081503, AP=1714.081503, AQ=1714.081503, AR=1714.081503, AS=1714.081503, AT=1714.081503, AU=1714.081503, AV=1714.081503
+[121] A="Value of outcomes"
+[123] C="Units of value from mortality reduction among people under age 5"
+[124] E="Value assigned to averting a death from vaccine-preventable disease of a person under age 5"
+    F:AV  =Inputs!F272   <- as written in F124
+        values: F=UoV, G=input, H=116.25262, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[125] E="Units of value from under-5 deaths averted (before accounting for leverage and funging)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I48*$H124   <- as written in I125  fmt #,##0
+        values: I=34928.69692, J=16956.57585, K=31625.53862, L=15563.17962, M=22105.40839, N=28995.19627, O=51217.03447, P=67852.84805, Q=55591.86479, R=1836.124262, S=6608.03301, T=1688.239978, U=2149.774349, V=4016.864063, W=4547.648516, X=9313.533238, Y=1191.578427, Z=2780.473328, AA=258.0944661, AB=1434.833757, AC=660.6231093, AD=309.5506331, AE=1199.086488, AF=576.1188034, AG=9625.235233, AH=3088.930345, AI=2747.541521, AJ=519.8039914, AK=5319.883138, AL=13485.32421, AM=16027.9276, AN=9222.582127, AO=3706.378889, AP=3036.405394, AQ=658.6865971, AR=2279.26699, AS=2863.685742, AT=1487.788916, AU=13374.99965, AV=20782.94349
+[127] C="Units of value from mortality reduction among people age 5 through 14"
+[128] E="Value assigned to averting a death from vaccine-preventable disease of a person age 5-14"
+    F:AV  =Inputs!F273   <- as written in F128
+        values: F=UoV, G=input, H=133.7, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[129] E="Units of value from 5-14 deaths averted (before accounting for leverage and funging)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I61*$H128   <- as written in I129  fmt #,##0
+        values: I=2846.246208, J=1320.695999, K=2424.537189, L=1219.564574, M=1755.675176, N=2520.040071, O=4370.799275, P=5973.594105, Q=4338.504022, R=133.5446402, S=474.7230855, T=146.0153741, U=201.2042389, V=313.3617306, W=430.0014538, X=1010.675074, Y=105.8641281, Z=250.3258693, AA=19.75887575, AB=94.18874849, AC=49.16614762, AD=28.67978655, AE=103.4796014, AF=53.03990499, AG=754.2543484, AH=297.9633254, AI=343.0751814, AJ=59.09204728, AK=528.9838989, AL=1226.90725, AM=1458.235654, AN=839.0790387, AO=408.0526679, AP=310.7031817, AQ=66.61538269, AR=227.9750983, AS=326.4314948, AT=111.7900016, AU=989.1625251, AV=1857.857428
+[131] C="Units of value from mortality reduction among people age 15 through 49"
+[132] E="Value assigned to averting a death from vaccine-preventable disease of a person age 15-49"
+    F:AV  =Inputs!F274   <- as written in F132
+        values: F=UoV, G=input, H=103.58571, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[133] E="Units of value from 15-49 deaths averted (before accounting for leverage and funging)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I74*$H132   <- as written in I133  fmt #,##0
+        values: I=2104.944826, J=845.8148804, K=1800.306722, L=837.2159745, M=1097.044267, N=1998.039732, O=3204.937712, P=4837.012184, Q=2782.174604, R=129.9454504, S=349.7563077, T=179.645256, U=214.0923259, V=334.4125146, W=437.4889864, X=920.2860617, Y=141.8934394, Z=257.3257807, AA=18.40035178, AB=116.2418115, AC=59.42678454, AD=38.29338659, AE=96.52514297, AF=67.5984733, AG=517.786268, AH=252.2276277, AI=492.3176711, AJ=63.49205599, AK=552.7518745, AL=1203.693836, AM=1430.645445, AN=823.2034384, AO=526.4777795, AP=355.761947, AQ=87.79870074, AR=295.9965699, AS=393.0596031, AT=121.8563059, AU=822.5490865, AV=1644.345287
+[135] C="Units of value from mortality reduction among people age 50 through 74"
+[136] E="Value assigned to averting a death from vaccine-preventable disease of a person age 50-74"
+    F:AV  =Inputs!F275   <- as written in F136
+        values: F=UoV, G=input, H=42.44, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[137] E="Units of value from 50-74 deaths averted (before accounting for leverage and funging)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I87*$H136   <- as written in I137  fmt #,##0
+        values: I=1433.99672, J=687.6636301, K=1044.341397, L=507.9246905, M=703.6009666, N=1232.510611, O=2280.128919, P=2589.026871, Q=1996.675855, R=89.38247173, S=243.746787, T=124.8893341, U=137.705718, V=223.1539589, W=282.7502168, X=699.9889034, Y=101.0736602, Z=146.9210435, AA=11.91118716, AB=63.68102227, AC=39.8683255, AD=27.0329677, AE=49.75981539, AF=44.84764083, AG=314.1321211, AH=183.2993522, AI=293.2180503, AJ=37.83864761, AK=271.7995698, AL=735.8938493, AM=874.6436611, AN=503.2761065, AO=347.780266, AP=247.6172368, AQ=73.33350384, AR=189.2325768, AS=192.1235121, AT=76.55590929, AU=400.0855303, AV=1043.751332
+[139] C="Units of value from long-term income increases for people under age 15"
+[140] E="Units of value generated from long-term income increases per infant counterfactually vaccinated" | F="UoV" | G="calc" | H="-"
+    I:AV  =I96/I36   <- as written in I140  fmt #,##0.00
+        values: I=1.138315431, J=0.8504719502, K=1.336417677, L=0.5940959188, M=0.794181635, N=0.9281607558, O=1.105449642, P=1.306861892, Q=1.626844019, R=0.3059680952, S=0.7490560154, T=0.2230646755, U=0.2330754132, V=0.3708846038, W=0.4246658585, X=0.3553889426, Y=0.2982606902, Z=0.2807199203, AA=0.4681592912, AB=0.2953746226, AC=0.2459642861, AD=0.1942043917, AE=0.2664070692, AF=0.175774328, AG=0.5940959188, AH=0.3303137094, AI=0.1668597217, AJ=0.1347167483, AK=0.355434205, AL=0.5150915838, AM=0.5150915838, AN=0.5150915838, AO=0.1991236529, AP=0.2220570169, AQ=0.1266007236, AR=0.1604949671, AS=0.2830416906, AT=0.2797135362, AU=0.8105536529, AV=0.8309915132
+[141] E="Units of value from long-term income increases (before accounting for leverage and funging)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I36*I140   <- as written in I141  fmt #,##0
+        values: I=11576.88682, J=5601.435503, K=10435.32673, L=5143.407614, M=7312.70628, N=9658.47448, O=17036.00341, P=22625.58973, Q=18366.86013, R=603.6444286, S=2170.652261, T=562.1442377, U=720.5044078, V=1327.084299, W=1525.500386, X=3164.060121, Y=397.62722, Z=928.8490301, AA=85.15371367, AB=468.5995272, AC=217.5291136, AD=103.6574767, AE=399.1974294, AF=192.8182694, AG=3181.002172, AH=1037.981303, AI=947.1813008, AJ=177.414269, AK=1792.502281, AL=4508.857574, AM=5358.984452, AN=3083.597297, AO=1260.949839, AP=1025.788365, AQ=222.2832978, AR=768.3944828, AS=977.6752295, AT=490.2229509, AU=4402.184783, AV=6938.726257
+[143] C="Units of value from consumption increases"
+[144] E="Value assigned to increasing ln(consumption) by one unit for one person for one year"
+    F:AV  =Inputs!F277   <- as written in F144
+        values: F=UoV, G=input, H=1.442695041, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[145] E="Units of value from consumption increases (before accounting for leverage and funging)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I119*$H144   <- as written in I145  fmt #,##0
+        values: I=2472.896884, J=2472.896884, K=2472.896884, L=2472.896884, M=2472.896884, N=2472.896884, O=2472.896884, P=2472.896884, Q=2472.896884, R=2472.896884, S=2472.896884, T=2472.896884, U=2472.896884, V=2472.896884, W=2472.896884, X=2472.896884, Y=2472.896884, Z=2472.896884, AA=2472.896884, AB=2472.896884, AC=2472.896884, AD=2472.896884, AE=2472.896884, AF=2472.896884, AG=2472.896884, AH=2472.896884, AI=2472.896884, AJ=2472.896884, AK=2472.896884, AL=2472.896884, AM=2472.896884, AN=2472.896884, AO=2472.896884, AP=2472.896884, AQ=2472.896884, AR=2472.896884, AS=2472.896884, AT=2472.896884, AU=2472.896884, AV=2472.896884
+[147] A="Summary of outcomes and initial cost-effectiveness (before final adjustments)"
+[149] C="Summary of outcomes"
+[150] E="Total deaths averted among people under age 5" | G="feed"
+    F,H:AV  =F48   <- as written in F150
+        values: F=#, H=-, I=300.4551374, J=145.8597307, K=272.0415129, L=133.8737968, M=190.1497651, N=249.4154219, O=440.5667112, P=583.6672589, Q=478.1988121, R=15.79426135, S=56.84201363, T=14.52216714, U=18.4922658, V=34.55289062, W=39.11867548, X=80.11460936, Y=10.249906, Z=23.91751109, AA=2.220117414, AB=12.3423778, AC=5.682651361, AD=2.662741133, AE=10.31449001, AF=4.955748984, AG=82.79585641, AH=26.57084498, AI=23.63423311, AJ=4.471331411, AK=45.76140424, AL=116.0001745, AM=137.8715387, AN=79.33225184, AO=31.88211061, AP=26.11902763, AQ=5.665993568, AR=19.60615589, AS=24.63330067, AT=12.79789579, AU=115.0511675, AV=178.7739794
+[151] E="Discounted deaths averted among people age 5 through age 14" | G="feed"
+    F,H:AV  =F61   <- as written in F151
+        values: F=#, H=-, I=21.28830372, J=9.878055339, K=18.13415998, L=9.121649768, M=13.13145233, N=18.84846725, O=32.69109405, P=44.67908829, Q=32.44954392, R=0.9988379973, S=3.55065883, T=1.092111997, U=1.504893335, V=2.343767619, W=3.216166446, X=7.55927505, Y=0.7918035009, Z=1.872295208, AA=0.1477851589, AB=0.7044782984, AC=0.3677348363, AD=0.2145085008, AE=0.7739685967, AF=0.3967083395, AG=5.64139378, AH=2.2285963, AI=2.566007341, AJ=0.4419749236, AK=3.95649887, AL=9.176568808, AM=10.90677378, AN=6.275834246, AO=3.052002004, AP=2.323883184, AQ=0.4982451959, AR=1.705124146, AS=2.441522025, AT=0.8361256668, AU=7.398373412, AV=13.89571749
+[152] E="Discounted deaths averted among people age 15 through age 49" | G="feed"
+    F,H:AV  =F74   <- as written in F152
+        values: F=#, H=-, I=20.32080319, J=8.165362582, K=17.37987529, L=8.082350109, M=10.5906912, N=19.28875838, O=30.93995989, P=46.69574775, Q=26.85867195, R=1.254472749, S=3.37649187, T=1.734266782, U=2.066813327, V=3.228365327, W=4.223449223, X=8.884295544, Y=1.369816738, Z=2.484182236, AA=0.177634075, AB=1.122179994, AC=0.5736967439, AD=0.369678275, AE=0.9318384067, AF=0.6525849299, AG=4.998626432, AH=2.434965476, AI=4.752756641, AJ=0.6129422291, AK=5.336178846, AL=11.6202692, AM=13.81122401, AN=7.947075309, AO=5.082532904, AP=3.434469359, AQ=0.8475947188, AR=2.857503896, AS=3.79453501, AT=1.176381432, AU=7.940758301, AV=15.87424836
+[153] E="Discounted deaths averted among people age 50 through age 74" | G="feed"
+    F,H:AV  =F87   <- as written in F153
+        values: F=#, H=-, I=33.78880112, J=16.20319581, K=24.60747872, L=11.96806528, M=16.57872211, N=29.04124909, O=53.7259406, P=61.00440319, Q=47.04702769, R=2.106090286, S=5.743326742, T=2.942727005, U=3.244715316, V=5.258104592, W=6.662351952, X=16.49361224, Y=2.381565981, Z=3.461853051, AA=0.2806594524, AB=1.500495341, AC=0.9394044651, AD=0.6369690786, AE=1.172474444, AF=1.056730463, AG=7.401793617, AH=4.319023378, AI=6.909002129, AJ=0.8915798212, AK=6.404325397, AL=17.33962887, AM=20.60894583, AN=11.8585322, AO=8.194633978, AP=5.834524901, AQ=1.727933644, AR=4.458826033, AS=4.526944206, AT=1.803862142, AU=9.427086011, AV=24.5935752
+[154] E="Children counterfactually vaccinated" | G="feed"
+    F,H:AV  =F36   <- as written in F154
+        values: F=#, H=-, I=10170.19229, J=6586.267192, K=7808.432134, L=8657.537363, M=9207.851148, N=10406.03626, O=15410.9267, P=17312.91567, Q=11289.87163, R=1972.899914, S=2897.850382, T=2520.095288, U=3091.293062, V=3578.159582, W=3592.236945, X=8903.09107, Y=1333.153289, Z=3308.810537, AA=181.8904703, AB=1586.458319, AC=884.393084, AD=533.7545447, AE=1498.449086, AF=1096.964907, AG=5354.357893, AH=3142.410604, AI=5676.51253, AJ=1316.942928, AK=5043.133879, AL=8753.506592, AM=10403.94489, AN=5986.502973, AO=6332.496522, AP=4619.481876, AQ=1755.782206, AR=4787.654694, AS=3454.173932, AT=1752.589301, AU=5431.083763, AV=8349.936367
+[155] E="People benefiting from consumption increases" | F="#" | G="calc" | H="-"
+    I:AV  =I21*$H115   <- as written in I155  fmt #,##0
+        values: I=367877.3862, J=367877.3862, K=367877.3862, L=367877.3862, M=367877.3862, N=367877.3862, O=367877.3862, P=367877.3862, Q=367877.3862, R=367877.3862, S=367877.3862, T=367877.3862, U=367877.3862, V=367877.3862, W=367877.3862, X=367877.3862, Y=367877.3862, Z=367877.3862, AA=367877.3862, AB=367877.3862, AC=367877.3862, AD=367877.3862, AE=367877.3862, AF=367877.3862, AG=367877.3862, AH=367877.3862, AI=367877.3862, AJ=367877.3862, AK=367877.3862, AL=367877.3862, AM=367877.3862, AN=367877.3862, AO=367877.3862, AP=367877.3862, AQ=367877.3862, AR=367877.3862, AS=367877.3862, AT=367877.3862, AU=367877.3862, AV=367877.3862
+[157] C="Value of individual outcomes"
+[158] E="Value assigned to averting a death from vaccine-preventable disease of a person under age 5" | F="UoV" | G="feed"
+    H:AV  =H124   <- as written in H158  fmt 0
+        values: H=116.25262, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[159] E="Value assigned to averting a death from vaccine-preventable disease of a person age 5-14"
+    F:AV  =Inputs!F273   <- as written in F159
+        values: F=UoV, G=input, H=133.7, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[160] E="Value assigned to averting a death from vaccine-preventable disease of a person age 15-49"
+    F:AV  =Inputs!F274   <- as written in F160
+        values: F=UoV, G=input, H=103.58571, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[161] E="Value assigned to averting a death from vaccine-preventable disease of a person age 50-74"
+    F:AV  =Inputs!F275   <- as written in F161
+        values: F=UoV, G=input, H=42.44, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[162] E="Units of value generated from long-term income increases per infant counterfactually vaccinated" | G="feed"
+    F,H:AV  =F140   <- as written in F162
+        values: F=UoV, H=-, I=1.138315431, J=0.8504719502, K=1.336417677, L=0.5940959188, M=0.794181635, N=0.9281607558, O=1.105449642, P=1.306861892, Q=1.626844019, R=0.3059680952, S=0.7490560154, T=0.2230646755, U=0.2330754132, V=0.3708846038, W=0.4246658585, X=0.3553889426, Y=0.2982606902, Z=0.2807199203, AA=0.4681592912, AB=0.2953746226, AC=0.2459642861, AD=0.1942043917, AE=0.2664070692, AF=0.175774328, AG=0.5940959188, AH=0.3303137094, AI=0.1668597217, AJ=0.1347167483, AK=0.355434205, AL=0.5150915838, AM=0.5150915838, AN=0.5150915838, AO=0.1991236529, AP=0.2220570169, AQ=0.1266007236, AR=0.1604949671, AS=0.2830416906, AT=0.2797135362, AU=0.8105536529, AV=0.8309915132
+[163] E="Value generated per person benefiting from consumption increases" | F="UoV" | G="calc" | I:AV="-"
+    H  =H118*H144   <- as written in H163  fmt 0.00
+        values: H=0.006722068212
+[165] C="Total value of outcomes"
+[166] E="Units of value from under-5 deaths averted (before final adjustments)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I150*$H158   <- as written in I166  fmt #,##0
+        values: I=34928.69692, J=16956.57585, K=31625.53862, L=15563.17962, M=22105.40839, N=28995.19627, O=51217.03447, P=67852.84805, Q=55591.86479, R=1836.124262, S=6608.03301, T=1688.239978, U=2149.774349, V=4016.864063, W=4547.648516, X=9313.533238, Y=1191.578427, Z=2780.473328, AA=258.0944661, AB=1434.833757, AC=660.6231093, AD=309.5506331, AE=1199.086488, AF=576.1188034, AG=9625.235233, AH=3088.930345, AI=2747.541521, AJ=519.8039914, AK=5319.883138, AL=13485.32421, AM=16027.9276, AN=9222.582127, AO=3706.378889, AP=3036.405394, AQ=658.6865971, AR=2279.26699, AS=2863.685742, AT=1487.788916, AU=13374.99965, AV=20782.94349
+[167] E="Units of value from 5-14 deaths averted (before final adjustments)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I151*$H159   <- as written in I167  fmt #,##0
+        values: I=2846.246208, J=1320.695999, K=2424.537189, L=1219.564574, M=1755.675176, N=2520.040071, O=4370.799275, P=5973.594105, Q=4338.504022, R=133.5446402, S=474.7230855, T=146.0153741, U=201.2042389, V=313.3617306, W=430.0014538, X=1010.675074, Y=105.8641281, Z=250.3258693, AA=19.75887575, AB=94.18874849, AC=49.16614762, AD=28.67978655, AE=103.4796014, AF=53.03990499, AG=754.2543484, AH=297.9633254, AI=343.0751814, AJ=59.09204728, AK=528.9838989, AL=1226.90725, AM=1458.235654, AN=839.0790387, AO=408.0526679, AP=310.7031817, AQ=66.61538269, AR=227.9750983, AS=326.4314948, AT=111.7900016, AU=989.1625251, AV=1857.857428
+[168] E="Units of value from 15-49 deaths averted (before final adjustments)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I152*$H160   <- as written in I168  fmt #,##0
+        values: I=2104.944826, J=845.8148804, K=1800.306722, L=837.2159745, M=1097.044267, N=1998.039732, O=3204.937712, P=4837.012184, Q=2782.174604, R=129.9454504, S=349.7563077, T=179.645256, U=214.0923259, V=334.4125146, W=437.4889864, X=920.2860617, Y=141.8934394, Z=257.3257807, AA=18.40035178, AB=116.2418115, AC=59.42678454, AD=38.29338659, AE=96.52514297, AF=67.5984733, AG=517.786268, AH=252.2276277, AI=492.3176711, AJ=63.49205599, AK=552.7518745, AL=1203.693836, AM=1430.645445, AN=823.2034384, AO=526.4777795, AP=355.761947, AQ=87.79870074, AR=295.9965699, AS=393.0596031, AT=121.8563059, AU=822.5490865, AV=1644.345287
+[169] E="Units of value from 50-74 deaths averted (before final adjustments)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I153*$H161   <- as written in I169  fmt #,##0
+        values: I=1433.99672, J=687.6636301, K=1044.341397, L=507.9246905, M=703.6009666, N=1232.510611, O=2280.128919, P=2589.026871, Q=1996.675855, R=89.38247173, S=243.746787, T=124.8893341, U=137.705718, V=223.1539589, W=282.7502168, X=699.9889034, Y=101.0736602, Z=146.9210435, AA=11.91118716, AB=63.68102227, AC=39.8683255, AD=27.0329677, AE=49.75981539, AF=44.84764083, AG=314.1321211, AH=183.2993522, AI=293.2180503, AJ=37.83864761, AK=271.7995698, AL=735.8938493, AM=874.6436611, AN=503.2761065, AO=347.780266, AP=247.6172368, AQ=73.33350384, AR=189.2325768, AS=192.1235121, AT=76.55590929, AU=400.0855303, AV=1043.751332
+[170] E="Units of value from long-term income increases (before final adjustments)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I154*I162   <- as written in I170  fmt #,##0
+        values: I=11576.88682, J=5601.435503, K=10435.32673, L=5143.407614, M=7312.70628, N=9658.47448, O=17036.00341, P=22625.58973, Q=18366.86013, R=603.6444286, S=2170.652261, T=562.1442377, U=720.5044078, V=1327.084299, W=1525.500386, X=3164.060121, Y=397.62722, Z=928.8490301, AA=85.15371367, AB=468.5995272, AC=217.5291136, AD=103.6574767, AE=399.1974294, AF=192.8182694, AG=3181.002172, AH=1037.981303, AI=947.1813008, AJ=177.414269, AK=1792.502281, AL=4508.857574, AM=5358.984452, AN=3083.597297, AO=1260.949839, AP=1025.788365, AQ=222.2832978, AR=768.3944828, AS=977.6752295, AT=490.2229509, AU=4402.184783, AV=6938.726257
+[171] E="Units of value from consumption increases (before final adjustments)" | F="UoV" | G="calc"
+    I:AV  =I155*$H163   <- as written in I171  fmt #,##0
+        values: I=2472.896884, J=2472.896884, K=2472.896884, L=2472.896884, M=2472.896884, N=2472.896884, O=2472.896884, P=2472.896884, Q=2472.896884, R=2472.896884, S=2472.896884, T=2472.896884, U=2472.896884, V=2472.896884, W=2472.896884, X=2472.896884, Y=2472.896884, Z=2472.896884, AA=2472.896884, AB=2472.896884, AC=2472.896884, AD=2472.896884, AE=2472.896884, AF=2472.896884, AG=2472.896884, AH=2472.896884, AI=2472.896884, AJ=2472.896884, AK=2472.896884, AL=2472.896884, AM=2472.896884, AN=2472.896884, AO=2472.896884, AP=2472.896884, AQ=2472.896884, AR=2472.896884, AS=2472.896884, AT=2472.896884, AU=2472.896884, AV=2472.896884
+[173] C="Initial cost-effectiveness (before final adjustments)"
+[174] E="Total spending contributed by grantee" | G="feed"
+    F,H:AV  =F11   <- as written in F174
+        values: F=$, H=-, I=1000000, J=1000000, K=1000000, L=1000000, M=1000000, N=1000000, O=1000000, P=1000000, Q=1000000, R=1000000, S=1000000, T=1000000, U=1000000, V=1000000, W=1000000, X=1000000, Y=1000000, Z=1000000, AA=1000000, AB=1000000, AC=1000000, AD=1000000, AE=1000000, AF=1000000, AG=1000000, AH=1000000, AI=1000000, AJ=1000000, AK=1000000, AL=1000000, AM=1000000, AN=1000000, AO=1000000, AP=1000000, AQ=1000000, AR=1000000, AS=1000000, AT=1000000, AU=1000000, AV=1000000
+[175] E="Total units of value from all outcomes (before final adjustments)" | F="UoV" | G="calc" | H="-"
+    I:AV  =SUM(I166:I171)   <- as written in I175  fmt #,##0
+        values: I=55363.66837, J=27885.08275, K=49802.94755, L=25744.18936, M=35447.33196, N=46877.15804, O=80581.80066, P=106350.9678, Q=85548.97629, R=5265.538137, S=12319.80833, T=5173.831063, U=5896.177923, V=8687.773449, W=9696.286443, X=17581.44028, Y=4410.933759, Z=6836.791936, AA=2866.215478, AB=4650.44175, AC=3499.510364, AD=2980.111134, AE=4320.945361, AF=3407.319976, AG=16865.30703, AH=7333.298837, AI=7296.230608, AJ=3330.537895, AK=10938.81765, AL=23633.5736, AM=27623.33369, AN=16944.63489, AO=8722.536325, AP=7449.173008, AQ=3581.614366, AR=6233.762602, AS=7225.872465, AT=4761.110967, AU=22461.87846, AV=34740.52068
+[176] E="Units of value generated per dollar (before final adjustments)" | F="UoV" | G="calc" | H="-"
+    I:AV  =I175/I174   <- as written in I176  fmt #,##0.000
+        values: I=0.05536366837, J=0.02788508275, K=0.04980294755, L=0.02574418936, M=0.03544733196, N=0.04687715804, O=0.08058180066, P=0.1063509678, Q=0.08554897629, R=0.005265538137, S=0.01231980833, T=0.005173831063, U=0.005896177923, V=0.008687773449, W=0.009696286443, X=0.01758144028, Y=0.004410933759, Z=0.006836791936, AA=0.002866215478, AB=0.00465044175, AC=0.003499510364, AD=0.002980111134, AE=0.004320945361, AF=0.003407319976, AG=0.01686530703, AH=0.007333298837, AI=0.007296230608, AJ=0.003330537895, AK=0.01093881765, AL=0.0236335736, AM=0.02762333369, AN=0.01694463489, AO=0.008722536325, AP=0.007449173008, AQ=0.003581614366, AR=0.006233762602, AS=0.007225872465, AT=0.004761110967, AU=0.02246187846, AV=0.03474052068
+[177] E="Units of value per dollar spent, benchmark" | F="UoV" | G="input"
+    H:AV  =Inputs!H282   <- as written in H177  fmt 0.000
+        values: H=0.00333, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[178] E="Cost-effectiveness in terms of multiples of our benchmark (before final adjustments)" | F="xbenchmark" | G="calc" | H="-"
+    I:AV  =I176/$H177   <- as written in I178  fmt 0.0
+        values: I=16.62572624, J=8.373898723, K=14.95584011, L=7.730987795, M=10.64484443, N=14.07722464, O=24.19873894, P=31.93722757, Q=25.69038327, R=1.581242684, S=3.699642143, T=1.553703022, U=1.770624001, V=2.608940976, W=2.911797731, X=5.279711797, Y=1.324604732, Z=2.053090671, AA=0.8607253688, AB=1.396529054, AC=1.050904013, AD=0.8949282686, AE=1.297581189, AF=1.023219212, AG=5.064656765, AH=2.202191843, AI=2.191060243, AJ=1.00016153, AK=3.284930224, AL=7.097169249, AM=8.295295403, AN=5.088478946, AO=2.619380278, AP=2.236988891, AQ=1.07555987, AR=1.872000781, AS=2.169931671, AT=1.429763053, AU=6.745308848, AV=10.43258879
+[180] C="Proportion of impact attributed to different outcomes"
+[181] E="Proportion of total units of value attributed to mortality reduction among people under age 5" | F="%" | G="calc" | H="-"
+    I:AV  =I166/I$175   <- as written in I181  fmt 0%
+        values: I=0.6308956387, J=0.6080877007, K=0.6350133914, L=0.6045317413, M=0.6236127563, N=0.6185357107, O=0.635590593, P=0.6380087501, Q=0.6498250149, R=0.348705909, S=0.5363746603, T=0.3263036534, U=0.3646047282, V=0.4623582885, W=0.4690092999, X=0.5297366478, Y=0.2701419909, Z=0.4066926937, AA=0.09004712592, AB=0.3085370883, AC=0.1887758688, AD=0.1038721776, AE=0.2775055891, AF=0.169082683, AG=0.5707121263, AH=0.4212197557, AI=0.3765699946, AJ=0.1560720844, AK=0.486330727, AL=0.5706003009, AM=0.580231473, AN=0.544277418, AO=0.4249198571, AP=0.4076164415, AQ=0.1839077382, AR=0.365632626, AS=0.3963100312, AT=0.3124877631, AU=0.5954533, AV=0.5982335061
+[182] E="Proportion of total units of value attributed to mortality reduction among 5-14-year-olds" | F="%" | G="calc" | H="-"
+    I:AV  =I167/I$175   <- as written in I182  fmt 0%
+        values: I=0.0514100003, J=0.04736209718, K=0.04868260431, L=0.0473724209, M=0.0495291205, N=0.05375837991, O=0.05424052626, P=0.05616868588, Q=0.05071368718, R=0.02536201178, S=0.03853331745, T=0.02822190603, U=0.03412451956, V=0.03606927971, W=0.04434702464, X=0.0574853401, Y=0.02400038945, Z=0.03661452208, AA=0.006893716085, AB=0.02025372073, AC=0.01404943621, AD=0.009623730546, AE=0.02394837072, AF=0.0155664585, AG=0.04472224237, AH=0.04063155368, AI=0.04702087967, AJ=0.0177424936, AK=0.04835841642, AL=0.05191374231, AM=0.05278999524, AN=0.04951886211, AO=0.04678142374, AP=0.04170975508, AQ=0.01859926164, AR=0.03657102667, AS=0.04517537451, AT=0.02347981436, AU=0.04403739103, AV=0.0534781112
+[183] E="Proportion of total units of value attributed to mortality reduction among 15-49-year-olds" | F="%" | G="calc" | H="-"
+    I:AV  =I168/I$175   <- as written in I183  fmt 0%
+        values: I=0.03802032792, J=0.03033216319, K=0.03614859783, L=0.03252058019, M=0.03094857091, N=0.04262288534, O=0.03977247574, P=0.04548160006, Q=0.03252142486, R=0.02467847483, S=0.02838975235, T=0.03472190216, U=0.0363103571, V=0.03849231527, W=0.04511923085, X=0.05234417926, Y=0.03216857181, Z=0.03763838114, AA=0.006419737775, AB=0.02499586442, AC=0.01698145693, AD=0.01284965052, AE=0.0223388946, AF=0.01983919144, AG=0.03070126546, AH=0.0343948383, AI=0.06747561823, AJ=0.01906360414, AK=0.05053122672, AL=0.05093152039, AM=0.05179119438, AN=0.04858195196, AO=0.06035833613, AP=0.04775858295, AQ=0.02451372252, AR=0.04748281076, AS=0.05439614455, AT=0.02559409068, AU=0.03661978173, AV=0.0473322004
+[184] E="Proportion of total units of value attributed to mortality reduction among 50-74-year-olds" | F="%" | G="calc" | H="-"
+    I:AV  =I169/I$175   <- as written in I184  fmt 0%
+        values: I=0.02590140361, J=0.0246606272, K=0.02096946964, L=0.01972968282, M=0.01984919393, N=0.02629234925, O=0.02829582983, P=0.02434417781, Q=0.02333956456, R=0.01697499276, S=0.0197849496, T=0.02413865713, U=0.02335508185, V=0.02568597814, W=0.02916067079, X=0.0398140819, Y=0.02291434552, Z=0.02148976375, AA=0.004155719362, AB=0.01369354261, AC=0.01139254391, AD=0.009071127377, AE=0.01151595571, AF=0.01316214537, AG=0.01862593552, AH=0.02499548379, AI=0.04018760728, AJ=0.01136112208, AK=0.02484725303, AL=0.03113764604, AM=0.03166321889, AN=0.02970120689, AO=0.0398714609, AP=0.03324090292, AQ=0.02047498596, AR=0.03035607689, AS=0.02658827886, AT=0.01607942134, AU=0.01781175742, AV=0.03004420519
+[185] E="Proportion of total units of value attributed to long-term income increases" | F="%" | G="calc" | H="-"
+    I:AV  =I170/I$175   <- as written in I185  fmt 0%
+        values: I=0.2091062092, J=0.2008756995, K=0.2095323118, L=0.1997890686, M=0.206297791, N=0.2060379699, O=0.2114125431, P=0.2127445588, Q=0.214694096, R=0.1146405957, S=0.1761920479, T=0.1086514482, U=0.1221985525, V=0.1527530968, W=0.1573283128, X=0.1799659226, Y=0.09014581531, Z=0.1358603624, AA=0.02970945985, AB=0.1007645192, AC=0.06215987122, AD=0.03478309097, AE=0.09238659507, AF=0.0565894224, AG=0.188612171, AH=0.1415435708, AI=0.1298178952, AJ=0.05326895372, AK=0.1638661818, AL=0.1907818788, AM=0.1940020894, AN=0.1819807459, AO=0.1445622915, AP=0.1377049995, AQ=0.06206232024, AR=0.1232633534, AS=0.1353020323, AT=0.1029639835, AU=0.1959847121, AV=0.1997300594
+[186] E="Proportion of total units of value attributed to consumption increases" | F="%" | G="calc" | H="-"
+    I:AV  =I171/I$175   <- as written in I186  fmt 0%
+        values: I=0.04466642035, J=0.08868171223, K=0.04965362504, L=0.09605650616, M=0.06976256736, N=0.05275270488, O=0.03068803208, P=0.02325222736, Q=0.02890621245, R=0.469638016, S=0.2007252724, T=0.4779624331, U=0.4194067608, V=0.2846410416, W=0.2550354611, X=0.1406538284, Y=0.560628887, Z=0.361704277, AA=0.862774241, AB=0.5317552647, AC=0.706640823, AD=0.829800223, AE=0.5723045948, AF=0.7257600993, AG=0.1466262595, AH=0.3372147977, AI=0.3389280049, AJ=0.7424917421, AK=0.2260661951, AL=0.1046349116, AM=0.08952202914, AN=0.1459398151, AO=0.2835066306, AP=0.3319693181, AQ=0.6904419714, AR=0.3966941062, AS=0.3422281386, AT=0.5193949271, AU=0.1100930578, AV=0.0711819177
+[188] C="Cost per life saved (before final adjustments)"
+[189] E="Total spending contributed by grantee" | F="$" | G="feed"
+    H:AV  =H11   <- as written in H189
+        values: H=-, I=1000000, J=1000000, K=1000000, L=1000000, M=1000000, N=1000000, O=1000000, P=1000000, Q=1000000, R=1000000, S=1000000, T=1000000, U=1000000, V=1000000, W=1000000, X=1000000, Y=1000000, Z=1000000, AA=1000000, AB=1000000, AC=1000000, AD=1000000, AE=1000000, AF=1000000, AG=1000000, AH=1000000, AI=1000000, AJ=1000000, AK=1000000, AL=1000000, AM=1000000, AN=1000000, AO=1000000, AP=1000000, AQ=1000000, AR=1000000, AS=1000000, AT=1000000, AU=1000000, AV=1000000
+[190] E="Total lives saved (before final adjustments)" | F="#" | G="calc" | H="-"
+    I:AV  =SUM(I150:I153)   <- as written in I190  fmt #,##0
+        values: I=375.8530454, J=180.1063445, K=332.1630269, L=163.0458619, M=230.4506308, N=316.5938966, O=557.9237058, P=736.0464981, Q=584.5540557, R=20.15366238, S=69.51249107, T=20.29127292, U=25.30868778, V=45.38312815, W=53.2206431, X=113.0517922, Y=14.79309222, Z=31.73584159, AA=2.8261961, AB=15.66953144, AC=7.563487406, AD=3.883896987, AE=13.19277146, AF=7.061772716, AG=100.8376702, AH=35.55343014, AI=37.86199922, AJ=6.417828385, AK=61.45840735, AL=154.1366414, AM=183.1984823, AN=105.4136936, AO=48.21127949, AP=37.71190507, AQ=8.739767126, AR=28.62760996, AS=35.39630191, AT=16.61426503, AU=139.8173852, AV=233.1375204
+[191] E="Cost per life saved (before final adjustments)" | F="$" | G="calc" | H="-"
+    I:AV  =I189/I190   <- as written in I191  fmt "$"#,##0
+        values: I=2660.614333, J=5552.275257, K=3010.569868, L=6133.243667, M=4339.324204, N=3158.620588, O=1792.359761, P=1358.60982, Q=1710.705777, R=49618.77307, S=14385.90366, T=49282.27045, U=39512.12362, V=22034.62037, W=18789.70155, X=8845.503292, Y=67599.1189, Z=31510.11443, AA=353832.4888, AB=63818.1176, AC=132214.1423, AD=257473.3582, AE=75799.0846, AF=141607.5029, AG=9916.928839, AH=28126.68134, AI=26411.70621, AJ=155815.9458, AK=16271.16684, AL=6487.750032, AM=5458.560504, AN=9486.433554, AO=20742.03403, AP=26516.82534, AQ=114419.5246, AR=34931.31286, AS=28251.53889, AT=60189.24089, AU=7152.186393, AV=4289.31387
+[193] A="Adjustments"
+[195] C="Supplemental grantee-level adjustments"
+[196] D="Risk of wastage"
+[197] E="Double treatment" | F="%" | G="input"
+    H:AV  =Inputs!H288   <- as written in H197  fmt 0%
+        values: H=0, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[198] E="Ineffective goods" | F="%" | G="input"
+    H:AV  =Inputs!H289   <- as written in H198  fmt 0%
+        values: H=0, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[199] E="Goods purchased and left in storage until they expire / recipients don't receive cash or it is taken back from them inappropriately" | F="%" | G="input"
+    H:AV  =Inputs!H290   <- as written in H199  fmt 0%
+        values: H=0, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[200] D="Quality of monitoring and evaluation"
+[201] E="Incomplete or unrepresentative monitoring results" | F="%" | G="input"
+    H:AV  =Inputs!H292   <- as written in H201  fmt 0%
+        values: H=0, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[202] E="Biased monitoring results" | F="%" | G="input"
+    H:AV  =Inputs!H293   <- as written in H202  fmt 0%
+        values: H=-0.02, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[203] D="Confidence in funds being used for intended purpose"
+[204] E="Change of priorities" | F="%" | G="input"
+    H:AV  =Inputs!H295   <- as written in H204  fmt 0%
+        values: H=0, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[205] E="Non-funding bottlenecks" | F="%" | G="input"
+    H:AV  =Inputs!H296   <- as written in H205  fmt 0%
+        values: H=-0.05, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[206] E="Within-org fungibility" | F="%" | G="input"
+    H:AV  =Inputs!H297   <- as written in H206  fmt 0%
+        values: H=0, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[208] D="Total supplemental grantee-level adjustment" | F="%" | G="calc" | I:AV="-"
+    H  =SUM(H197:H206)   <- as written in H208  fmt 0%
+        values: H=-0.07
+[210] C="Supplemental intervention-level adjustments"
+[211] D="Adjustments not affecting cost per life saved"
+[212] E="Morbidity effects from directly incentivized vaccines and rotavirus"
+    F:AV  =Inputs!F300   <- as written in F212
+        values: F=%, G=input, H=0.06, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[213] E="Morbidity effects of indirectly incentivized vaccines besides rotavirus (i.e., polio, yellow fever, rubella, mumps, varicella meningitis A)"
+    F:AV  =Inputs!F301   <- as written in F213
+        values: F=%, G=input, H=0.007, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[214] E="Inflation"
+    F:AV  =Inputs!F302   <- as written in F214
+        values: F=%, G=input, H=-0.05, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[215] E="Treatment costs averted from prevention"
+    F:AV  =Inputs!F303   <- as written in F215
+        values: F=%, G=input, H=0.2, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[216] E="Investment of income increases"
+    F:AV  =Inputs!F304   <- as written in F216
+        values: F=%, G=input, H=0.05, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[217] E="Increased clinic utilization"
+    F:AV  =Inputs!F305   <- as written in F217
+        values: F=%, G=input, H=0, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[218] D="Adjustments affecting cost per life saved"
+[219] E="Lower likelihood of infecting others"
+    F:AV  =Inputs!F306   <- as written in F219
+        values: F=%, G=input, H=0.06, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[220] E="Herd immunity"
+    F:AV  =Inputs!F307   <- as written in F220
+        values: F=%, G=input, H=0.125, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[221] E="Mortality effects of indirectly incentivized vaccines besides rotavirus (i.e., polio, yellow fever, rubella, mumps, varicella meningitis A)"
+    F:AV  =Inputs!F308   <- as written in F221
+        values: F=%, G=input, H=0.036, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[222] E="Effects during outbreaks"
+    F:AV  =Inputs!F309   <- as written in F222
+        values: F=%, G=input, H=0.04, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[223] E="Vaccine-derived polio outbreaks"
+    F:AV  =Inputs!F310   <- as written in F223
+        values: F=%, G=input, H=-0.02, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[224] E="Serotype replacement"
+    F:AV  =Inputs!F311   <- as written in F224
+        values: F=%, G=input, H=-0.04, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[225] E="Increased timeliness of vaccination"
+    F:AW  =Inputs!F312   <- as written in F225
+        values: F=%, G=input, H=0.035, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-, AW=
+[226] E="Post-program effects" [note]
+    F:AV  =Inputs!F313   <- as written in F226
+        values: F=%, G=input, H=-, I=0, J=0, K=0, L=0, M=0, N=0, O=0, P=0, Q=0, R=-0.1866666667, S=-0.1866666667, T=-0.1866666667, U=-0.1866666667, V=-0.1866666667, W=-0.1866666667, X=-0.1866666667, Y=-0.1866666667, Z=-0.1866666667, AA=-0.1866666667, AB=-0.1866666667, AC=-0.1866666667, AD=-0.1866666667, AE=-0.1866666667, AF=-0.1866666667, AG=-0.1866666667, AH=-0.1866666667, AI=-0.1866666667, AJ=-0.1866666667, AK=-0.1866666667, AL=-0.15, AM=-0.11, AN=-0.15, AO=-0.1866666667, AP=-0.1866666667, AQ=-0.1866666667, AR=-0.1866666667, AS=-0.1866666667, AT=-0.1866666667, AU=-0.3, AV=-0.11
+[228] D="Total supplemental intervention-level adjustment" | F="%" | G="calc" | H="-"
+    I:AV  =SUM($H$212:$H$225,I226)   <- as written in I228  fmt 0%
+        values: I=0.503, J=0.503, K=0.503, L=0.503, M=0.503, N=0.503, O=0.503, P=0.503, Q=0.503, R=0.3163333333, S=0.3163333333, T=0.3163333333, U=0.3163333333, V=0.3163333333, W=0.3163333333, X=0.3163333333, Y=0.3163333333, Z=0.3163333333, AA=0.3163333333, AB=0.3163333333, AC=0.3163333333, AD=0.3163333333, AE=0.3163333333, AF=0.3163333333, AG=0.3163333333, AH=0.3163333333, AI=0.3163333333, AJ=0.3163333333, AK=0.3163333333, AL=0.353, AM=0.393, AN=0.353, AO=0.3163333333, AP=0.3163333333, AQ=0.3163333333, AR=0.3163333333, AS=0.3163333333, AT=0.3163333333, AU=0.203, AV=0.393
+[230] C="Leverage and funging adjustment"
+[231] E="Adjustment for the possibility of crowding funding into the program (leverage)" | F="%" | G="supp"
+    H:AV  =LeverageFunging!H95   <- as written in H231
+        values: H=-, I=-0.04421833055, J=-0.05685457843, K=-0.0377404287, L=-0.08094931709, M=-0.062527746, N=-0.05343454263, O=-0.04603517759, P=-0.03918562727, Q=-0.03176670886, R=-0.1029801284, S=-0.06464919851, T=-0.1338738817, U=-0.1440989235, V=-0.1131989389, W=-0.1018241225, X=-0.1391802151, Y=-0.08306932664, Z=-0.1330180799, AA=-0.01744183793, AB=-0.09376172634, AC=-0.06945910631, AD=-0.0492266479, AE=-0.09531348608, AF=-0.08848526431, AG=-0.0872578047, AH=-0.1177754266, AI=-0.2138327328, AJ=-0.1086785193, AK=-0.1267130231, AL=-0.09904028638, AM=-0.09782004392, AN=-0.0944713686, AO=-0.1995369413, AP=-0.1704418911, AQ=-0.1347357852, AR=-0.2110880744, AS=-0.1313847769, AT=-0.1011726184, AU=-0.07271630744, AV=-0.06242416514
+[232] E="Adjustment for the possibility of crowding funding out of the program (funging)" | F="%" | G="supp"
+    H:AV  =LeverageFunging!H96   <- as written in H232
+        values: H=-, I=-0.0934652923, J=-0.08702584485, K=-0.0927356631, L=-0.08594691079, M=-0.08979372015, N=-0.092282267, O=-0.09551033376, P=-0.09659819372, Q=-0.09577101439, R=-0.02154847982, S=-0.06646948879, T=-0.02015791271, U=-0.02993944946, V=-0.05245162943, W=-0.05739714644, X=-0.07650423033, Y=-0.006348747455, Z=-0.0395784638, AA=0.04412366221, AB=-0.0111719932, AC=0.01804207687, AD=0.03861545855, AE=-0.004398358018, AF=0.02123589048, AG=-0.07550655492, AH=-0.04366935255, AI=-0.04338316679, AJ=0.0240308576, AK=-0.06223636916, AL=-0.08299475815, AM=-0.08586867779, AN=-0.07628189469, AO=-0.05264112914, AP=-0.04454559305, AQ=0.01533611082, AR=-0.03373352535, AS=-0.04283189007, AT=-0.01323674784, AU=-0.07987674156, AV=-0.08876371968
+[234] D="Overall adjustment for leverage and funging" | F="%" | G="supp"
+    H:AV  =LeverageFunging!H97   <- as written in H234
+        values: H=-, I=-0.1376836229, J=-0.1438804233, K=-0.1304760918, L=-0.1668962279, M=-0.1523214662, N=-0.1457168096, O=-0.1415455114, P=-0.135783821, Q=-0.1275377233, R=-0.1245286082, S=-0.1311186873, T=-0.1540317944, U=-0.174038373, V=-0.1656505683, W=-0.1592212689, X=-0.2156844455, Y=-0.08941807409, Z=-0.1725965437, AA=0.02668182429, AB=-0.1049337195, AC=-0.05141702944, AD=-0.01061118935, AE=-0.0997118441, AF=-0.06724937383, AG=-0.1627643596, AH=-0.1614447792, AI=-0.2572158996, AJ=-0.08464766168, AK=-0.1889493923, AL=-0.1820350445, AM=-0.1836887217, AN=-0.1707532633, AO=-0.2521780705, AP=-0.2149874842, AQ=-0.1193996744, AR=-0.2448215997, AS=-0.1742166669, AT=-0.1144093663, AU=-0.152593049, AV=-0.1511878848
+[236] A="Cost-effectiveness (after final adustments)"
+[238] C="Cost-effectiveness after all adjustments"
+[239] E="Total value generated by grantee spending after adjusting for leverage and funging" | F="UoV" | G="supp"
+    H  =LeverageFunging!H92   <- as written in H239  (pattern 1 of 2 in this row)  fmt 0
+        values: H=-
+    I:AV  =I175*(1+$H208)*(1+I228)*(1+I234)   <- as written in I239  (pattern 2 of 2 in this row)  fmt #,##0
+        values: I=66731.88951, J=33369.39208, K=60531.0913, L=29979.21462, M=42000.71339, N=55976.41291, O=96693.25334, P=128471.1963, Q=104328.6059, R=5643.305341, S=13104.28216, T=5358.153025, U=5961.825757, V=8873.711181, W=9980.12501, X=16880.84202, Y=4916.979404, Z=6924.979969, AA=3602.413307, AB=5095.634072, AC=4063.791666, AD=3609.510272, AE=4762.216537, AF=3890.695979, AG=17285.85187, AH=7528.004637, AI=6634.527194, AJ=3732.084793, AK=10860.93374, AL=24324.55132, AM=29212.31342, AN=17680.58912, AO=7985.273781, AP=7158.688571, AQ=3861.059485, AR=5763.000356, AS=7304.74791, AT=5161.668936, AU=21295.44261, AV=38201.63562
+[240] F="$" | G="feed"
+    E,H:AV  =E11   <- as written in E240
+        values: E=Total spending contributed by grantee, H=-, I=1000000, J=1000000, K=1000000, L=1000000, M=1000000, N=1000000, O=1000000, P=1000000, Q=1000000, R=1000000, S=1000000, T=1000000, U=1000000, V=1000000, W=1000000, X=1000000, Y=1000000, Z=1000000, AA=1000000, AB=1000000, AC=1000000, AD=1000000, AE=1000000, AF=1000000, AG=1000000, AH=1000000, AI=1000000, AJ=1000000, AK=1000000, AL=1000000, AM=1000000, AN=1000000, AO=1000000, AP=1000000, AQ=1000000, AR=1000000, AS=1000000, AT=1000000, AU=1000000, AV=1000000
+[241] E="Units of value generated per dollar spent by the grantee, after accounting for all adjustments" | F="UoV" | G="calc" | H="-"
+    I:AV  =I239/I240   <- as written in I241  fmt #,##0.000
+        values: I=0.06673188951, J=0.03336939208, K=0.0605310913, L=0.02997921462, M=0.04200071339, N=0.05597641291, O=0.09669325334, P=0.1284711963, Q=0.1043286059, R=0.005643305341, S=0.01310428216, T=0.005358153025, U=0.005961825757, V=0.008873711181, W=0.00998012501, X=0.01688084202, Y=0.004916979404, Z=0.006924979969, AA=0.003602413307, AB=0.005095634072, AC=0.004063791666, AD=0.003609510272, AE=0.004762216537, AF=0.003890695979, AG=0.01728585187, AH=0.007528004637, AI=0.006634527194, AJ=0.003732084793, AK=0.01086093374, AL=0.02432455132, AM=0.02921231342, AN=0.01768058912, AO=0.007985273781, AP=0.007158688571, AQ=0.003861059485, AR=0.005763000356, AS=0.00730474791, AT=0.005161668936, AU=0.02129544261, AV=0.03820163562
+[242] E="Cost-effectiveness in terms of multiples of our benchmark, after all adjustments" | F="xbenchmark" | G="calc" | H="-"
+    I:AV  =I241/$H177   <- as written in I242  fmt #,##0.0
+        values: I=20.03960646, J=10.02083846, K=18.1775049, L=9.002767152, M=12.61282684, N=16.80973361, O=29.03701301, P=38.57993882, Q=31.32991169, R=1.694686289, S=3.935219868, T=1.609054963, U=1.790338065, V=2.664778133, W=2.997034537, X=5.069321927, Y=1.476570392, Z=2.079573564, AA=1.081805798, AB=1.530220442, AC=1.220357858, AD=1.083937019, AE=1.430095056, AF=1.168377171, AG=5.190946506, AH=2.260662053, AI=1.992350509, AJ=1.120746184, AK=3.261541663, AL=7.304670065, AM=8.772466493, AN=5.309486223, AO=2.397980114, AP=2.149756328, AQ=1.159477323, AR=1.730630738, AS=2.193617991, AT=1.550050732, AU=6.395027811, AV=11.47196265
+[244] A="Counterfactual impact"
+[246] C="Adjustments affecting program outputs (people counterfactually vaccinated)"
+[247] E="Total supplemental grantee-level adjustment" | F="%" | G="feed"
+    H:AV  =H208   <- as written in H247  fmt 0%
+        values: H=-0.07, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[248] E="Leverage and funging adjustment for counterfactual impact estimates" | F="%" | G="supp"
+    H:AV  =LeverageFunging!H100   <- as written in H248
+        values: H=-, I=-0.1376836229, J=-0.1438804233, K=-0.1304760918, L=-0.1668962279, M=-0.1523214662, N=-0.1457168096, O=-0.1415455114, P=-0.135783821, Q=-0.1275377233, R=-0.1245286082, S=-0.1311186873, T=-0.1540317944, U=-0.174038373, V=-0.1656505683, W=-0.1592212689, X=-0.2156844455, Y=-0.08941807409, Z=-0.1725965437, AA=-0.01744183793, AB=-0.1049337195, AC=-0.06945910631, AD=-0.0492266479, AE=-0.0997118441, AF=-0.08848526431, AG=-0.1627643596, AH=-0.1614447792, AI=-0.2572158996, AJ=-0.1086785193, AK=-0.1889493923, AL=-0.1820350445, AM=-0.1836887217, AN=-0.1707532633, AO=-0.2521780705, AP=-0.2149874842, AQ=-0.1347357852, AR=-0.2448215997, AS=-0.1742166669, AT=-0.1144093663, AU=-0.152593049, AV=-0.1511878848
+[249] D="Overall adjustment for program outputs" | F="%" | G="calc" | H="-"
+    I:AV  =((1+$H247)*(1+I248))-1   <- as written in I249  fmt 0%
+        values: I=-0.1980457693, J=-0.2038087937, K=-0.1913427654, L=-0.2252134919, M=-0.2116589635, N=-0.205516633, O=-0.2016373256, P=-0.1962789535, Q=-0.1886100826, R=-0.1858116056, S=-0.1919403792, T=-0.2132495688, U=-0.2318556869, V=-0.2240550286, W=-0.2180757801, X=-0.2705865343, Y=-0.1531588089, Z=-0.2305147856, AA=-0.08622090927, AB=-0.1675883592, AC=-0.1345969689, AD=-0.1157807825, AE=-0.162732015, AF=-0.1522912958, AG=-0.2213708544, AH=-0.2201436446, AI=-0.3092107866, AJ=-0.1710710229, AK=-0.2457229348, AL=-0.2392925914, AM=-0.2408305112, AN=-0.2288005349, AO=-0.3045256055, AP=-0.2699383603, AQ=-0.1953042802, AR=-0.2976840878, AS=-0.2320215003, AT=-0.1764007106, AU=-0.2119115356, AV=-0.2106047329
+[251] C="Adjustments affecting program outcomes (lives saved)"
+[252] E="Total supplemental grantee-level adjustment" | F="%" | G="feed"
+    H:AV  =H208   <- as written in H252  fmt 0%
+        values: H=-0.07, I=-, J=-, K=-, L=-, M=-, N=-, O=-, P=-, Q=-, R=-, S=-, T=-, U=-, V=-, W=-, X=-, Y=-, Z=-, AA=-, AB=-, AC=-, AD=-, AE=-, AF=-, AG=-, AH=-, AI=-, AJ=-, AK=-, AL=-, AM=-, AN=-, AO=-, AP=-, AQ=-, AR=-, AS=-, AT=-, AU=-, AV=-
+[253] E="Total supplemental intervention-level adjustment affecting lives saved" | F="%" | G="calc" | H="-"
+    I:AV  =SUM($H219:$H227,I219:I227)   <- as written in I253  fmt 0%
+        values: I=0.236, J=0.236, K=0.236, L=0.236, M=0.236, N=0.236, O=0.236, P=0.236, Q=0.236, R=0.04933333333, S=0.04933333333, T=0.04933333333, U=0.04933333333, V=0.04933333333, W=0.04933333333, X=0.04933333333, Y=0.04933333333, Z=0.04933333333, AA=0.04933333333, AB=0.04933333333, AC=0.04933333333, AD=0.04933333333, AE=0.04933333333, AF=0.04933333333, AG=0.04933333333, AH=0.04933333333, AI=0.04933333333, AJ=0.04933333333, AK=0.04933333333, AL=0.086, AM=0.126, AN=0.086, AO=0.04933333333, AP=0.04933333333, AQ=0.04933333333, AR=0.04933333333, AS=0.04933333333, AT=0.04933333333, AU=-0.064, AV=0.126
+[254] E="Leverage and funging adjustment for counterfactual impact estimates" | G="supp"
+    F,H:AV  =LeverageFunging!F100   <- as written in F254
+        values: F=%, H=-, I=-0.1376836229, J=-0.1438804233, K=-0.1304760918, L=-0.1668962279, M=-0.1523214662, N=-0.1457168096, O=-0.1415455114, P=-0.135783821, Q=-0.1275377233, R=-0.1245286082, S=-0.1311186873, T=-0.1540317944, U=-0.174038373, V=-0.1656505683, W=-0.1592212689, X=-0.2156844455, Y=-0.08941807409, Z=-0.1725965437, AA=-0.01744183793, AB=-0.1049337195, AC=-0.06945910631, AD=-0.0492266479, AE=-0.0997118441, AF=-0.08848526431, AG=-0.1627643596, AH=-0.1614447792, AI=-0.2572158996, AJ=-0.1086785193, AK=-0.1889493923, AL=-0.1820350445, AM=-0.1836887217, AN=-0.1707532633, AO=-0.2521780705, AP=-0.2149874842, AQ=-0.1347357852, AR=-0.2448215997, AS=-0.1742166669, AT=-0.1144093663, AU=-0.152593049, AV=-0.1511878848
+[256] D="Overall adjustment for program outcomes" | F="%" | G="calc" | H="-"
+    I:AV  =((1+$H252)*(1+I253)*(1+I254))-1   <- as written in I256  fmt 0%
+        values: I=-0.008784570796, J=-0.01590766896, K=-0.0004996580029, L=-0.04236387602, M=-0.02561047892, N=-0.01801855833, O=-0.01322373439, P=-0.006600786555, Q=0.002877937878, R=-0.1456449781, S=-0.1520761046, T=-0.1744365475, U=-0.1939605674, V=-0.1857750766, W=-0.1795008519, X=-0.2346021367, Y=-0.1113813101, Z=-0.192553515, AA=-0.04114114079, AB=-0.1265227182, AC=-0.09190375266, AD=-0.07215930115, AE=-0.1214267944, AF=-0.1104709997, AG=-0.1829584833, AH=-0.1816707311, AI=-0.2751318521, AJ=-0.1301771934, AK=-0.2085119329, AL=-0.1738717543, AM=-0.1451751556, AN=-0.1624773809, AO=-0.2702155354, AP=-0.233921986, AQ=-0.155605958, AR=-0.2630365027, AS=-0.1941345609, AT=-0.1357698124, AU=-0.2623491973, AV=-0.1111409292
+[258] C="Counterfactual program outputs"
+[259] E="Total people vaccinated who wouldn't have been vaccinated otherwise" | F="#" | G="calc" | H="-"
+    I:AV  =I36*(1+I$249)   <- as written in I259  fmt #,##0
+        values: I=8156.028738, J=5243.928021, K=6314.345137, L=6707.743142, M=7258.926918, N=8267.422726, O=12303.50865, P=13914.7547, Q=9160.488007, R=1606.312213, S=2341.635881, T=1982.686055, U=2374.559186, V=2776.454935, W=2808.857071, X=6494.034513, Y=1128.969119, Z=2546.080785, AA=166.2077086, AB=1320.586372, AC=765.3564556, AD=471.9560259, AE=1254.603447, AF=929.9066999, AG=4169.059111, AH=2450.628881, AI=3921.273626, AJ=1091.652154, AK=3803.920221, AL=6658.857316, AM=7898.357525, AN=4616.78789, AO=4404.089184, AP=3372.506513, AQ=1412.870426, AR=3362.446074, AS=2652.731315, AT=1443.431303, AU=4280.174463, AV=6591.400249
+[260] E="Cost per person counterfactually vaccinated" | F="$" | G="calc" | H="-"
+    I:AV  =I11/I259   <- as written in I260  fmt "$"#,##0
+        values: I=122.6086901, J=190.6967441, K=158.3695503, L=149.081439, M=137.761409, N=120.9566794, O=81.27762805, P=71.86616088, Q=109.1644898, R=622.5439811, S=427.0518777, T=504.3662852, U=421.1307959, V=360.1715221, W=356.016691, X=153.9874785, Y=885.7638206, Z=392.7605148, AA=6016.568115, AB=757.2393757, AC=1306.580735, AD=2118.841471, AE=797.0646044, AF=1075.376702, AG=239.8622743, AH=408.0585224, AI=255.0191839, AJ=916.042712, AK=262.8866911, AL=150.1759165, AM=126.6086015, AN=216.6008107, AO=227.0617052, AP=296.5153651, AQ=707.7789877, AR=297.4025391, AS=376.9699534, AT=692.7936217, AU=233.6353363, AV=151.7128322
+[262] C="Counterfactual program outcomes"
+[263] E="Total deaths averted that wouldn't have been averted otherwise" | F="#" | G="calc" | H="-"
+    I:AV  =I190*(1+I$256)   <- as written in I263  fmt #,##0
+        values: I=372.5513378, J=177.2412724, K=331.997059, L=156.1386072, M=224.5486797, N=310.889331, O=550.5458709, P=731.1880123, Q=586.236366, R=17.21838266, S=58.94130221, T=16.75173333, U=20.39980033, V=36.95207404, W=43.66749233, X=86.52960019, Y=13.14541823, Z=25.62499374, AA=2.709923168, AB=13.68697973, AC=6.868374531, AD=3.603637695, AE=11.59081551, AF=6.281651624, AG=82.38856304, AH=29.09441249, AI=27.44495725, AJ=5.582373498, AK=48.64359604, AL=127.3366331, AM=156.6026141, AN=88.28635275, AO=35.18384279, AP=28.89026134, AQ=7.379807289, AR=21.09750356, AS=28.52465638, AT=14.35854938, AU=103.1364064, AV=207.2263998
+[264] E="Cost per death counterfactually averted" [note] | F="$" | G="calc" | H="-"
+    I:AV  =I11/I263   <- as written in I264  fmt "$"#,##0
+        values: I=2684.193824, J=5642.026751, K=3012.074875, L=6404.565903, M=4453.377331, N=3216.578699, O=1816.379076, P=1367.637302, Q=1705.7966, R=58077.46405, S=16966.03167, T=59695.31512, U=49020.08763, V=27062.08043, W=22900.33035, X=11556.73894, Y=76072.13271, Z=39024.39978, AA=369014.152, AB=73062.13788, AC=145594.8559, AD=277497.3748, AE=86275.20635, AF=159193.8012, AG=12137.60701, AH=34370.86074, AI=36436.56614, AJ=179135.2729, AK=20557.69066, AL=7853.199628, AM=6385.589445, AN=11326.77893, AO=28422.137, AP=34613.74019, AQ=135504.8934, AR=47398.97293, AS=35057.38989, AT=69644.91839, AU=9695.897255, AV=4825.639982
+```

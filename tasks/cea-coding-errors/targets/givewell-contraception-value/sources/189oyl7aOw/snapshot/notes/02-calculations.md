@@ -1,0 +1,28 @@
+# Notes: Calculations
+
+- **C13**: Estimate
+- **B17**: 50% on POC 2 (25% CWC, 25% PNC), 50% time on Pilot (25% CWC, 25% PNC).
+- **B45** [also B93]: World Bank, 2020 (https://data.worldbank.org/indicator/SH.DYN.NMRT?locations=GH)
+- **B46**: Conservative estimate. Based on Kozuki 2013 (DHS data from 47 countries, matched short- and long-interval births from the same mother). Used conservative, Table 3 numbers. Compared against systematic reviews and meta-analyses; roughly in line.
+- **B47**: Based on Kozuki 2013 (DHS data from 47 countries, matched short- and long-interval births from the same mother). Used conservative, Table 3 numbers. Compared against systematic reviews and meta-analyses; roughly in line.
+- **B48**: Discount based on level of confidence in data: fairly robust, with indications from certain studies that the effects could be significantly larger than estimated here. Therefore, a smaller discount than we'd otherwise include
+- **A50**: We have separated out neonatal from the rest of under-5 deaths, as some may apply different moral weights. All numbers that refer to "under-5 deaths" in this model exclude neonatal deaths, which are separately captured.
+- **B51** [also B99]: World Bank, 2020 (https://data.worldbank.org/indicator/SH.STA.MMRT?locations=GH)
+- **B53**: Conservative number. Based on Kozuki 2013 (DHS data from 47 countries, matched short- and long-interval births from the same mother). Used conservative, Table 3 numbers. Compared against systematic reviews and meta-analyses; roughly in line.
+- **B55**: Discount based on level of confidence in data: fairly robust, with indications from certain studies that the effects could be significantly larger than estimated here. Therefore, a smaller discount than we'd otherwise include.
+- **B58** [also B106]: World Bank, 2017: https://data.worldbank.org/indicator/SH.STA.MMRT?locations=GH
+- **B59**: This is an area where it is challenging to get robust data, as it is difficult to get sufficiently statistically-powered results due to the low incidence of maternal deaths. However, there is suggestive data in this diection. This number is an average of the studies presented in Conde-Agudelo 2007: https://pubmed.ncbi.nlm.nih.gov/17403398/, adjusted to account for heterogeneity in birth interval lengths.
+- **B61**: Discount here based on the data being less robust.
+- **B69**: Guttmacher, 2020
+- **A75**: Taken direct from CE CEA
+- **A78**: Unsafe abortion is defined as an abortion taking place outside of health facilities (or any other place recognized by law) and/or provided by an unskilled person (https://www.who.int/healthinfo/statistics/bod_abortions.pdf). From the linked table, we counted abortions considered less and least safe to be unsafe in the respective regions.
+- **B78**: The global average also applies to Ghana according to the International Federation of Gynecology and Obstetrics (FIGO) "Ghana, where safe abortions are legally permitted, but 45% of abortions remain unsafe." https://www.figo.org/media-statement-timely-access-safe-abortion-care-during-covid19
+- **A84**: p.3 'A 10-point rise in the percentage using contraception is accompanied by a TFR decline of over half a birth (0.58)'
+- **A85**: Increase of 15% in contraceptive use rate equates to a one child reduction in total fertility rate
+- **A86**: p. 6, An increase of 10 percentage points in contraceptive prevalence, on average, is associated with a decrease of 0.7 points in the TFR
+- **A90**: Program impact on TFR/ TFR)
+- **A95**: There is an argument that newborn/under 5 deaths that are averted due to preventing the conception of that fetus from ever occurring should not be "counted" as contributing to the benefit of that intervention. We are uncertain on that point, though we have some sense that averting a death has some value that is substantially smaller than the value of averting a death that would have prevented a full life. We have discounted heavily and left this in to allow the user to adjust per their preferences. At the very least, it is likely that averting a death from a life that did not occur has benefits to the mother and family who do not have to experience that death
+- **A102**: As above with neonatal deaths, there is complicated moral ground about the value of preventing a death by averting that person's birth.
+- **A111**: Copied from CE CEA
+- **D115**: Discounting this here by the fertility rate as this is not per birth but per woman and is much more common for women's first birth. So we should not expect postpartum family planning to have huge impact on this particular outcome.
+- **E115** [also E117]: Rough estimate of the duration. This condition if for life so we calculated the average age at pregnancy - life expectancy

@@ -1,0 +1,140 @@
+cell	type	value	format	formula	link
+B2	s	Standard Protocol			
+B3	s	ALIMA Niger, Dakoro and Mirriah			
+C3	s	ALIMA Nigeria, Kaita			
+D3	s	Notes			
+A4	s	Annual target cohort, children 6-59 months old			
+B4	n	284513.6	#,##0	=B36	
+C4	n	77708.0304	#,##0	=C36	
+D4	s	From ALIMA data	#,##0		
+A5	s	Annual all-cause mortality rate in children 6-59 months, 2019			
+B5	n	0.036310159333	0.00%		
+C5	n	0.0371019185	0.00%		
+D5	s	From main malnutrition CEA model. \n\nNote that we use the mortality rate for all children 6-59 months rather than mortality rates adjusted for the age distribution of CMAM admissions. This is to match prevalence rates, which are for children 6-59 months old, since (1) the adjustment we are calculating is highly sensitive to prevalence; (2) we do not know prevalence rates in children 6-59 months with age distribution of CMAM admissions, (3) we expect prevalence for those ages to be higher, since we would guess this is what explains higher admissions. For reference, increasing both mortality rates and prevalence by the same factor leaves the adjustment unchanged.			
+A6	s	Annual number of deaths in cohort 	0		
+B6	n	10330.73415	#,##0	=B4*B5	
+C6	n	2883.117011	#,##0	=C4*C5	
+D6	s	Calc			
+A7	s	Maximum plausible percentage of deaths in cohort that occur in untreated malnourished children during the year			
+B7	n	0.9	0%		
+C7	n	0.9	0%		
+D7	s	Subjective guess. Set to be a plausibility cap rather than a best guess.			
+A8	s	Maximum plausible percentage of deaths in cohort without intervention, among children who are untreated malnourished at the time of the survey			
+B8	n	0.1700092035	0%	=B7/'Incidence correction factor (IC'!$E$23	
+C8	n	0.1972151103	0%	=C7/'Incidence correction factor (IC'!E9	
+D8	s	Calc. In order to translate annual mortality figures to point-in-time figures, we divide row 7 by the GAM incidence correction factor, adjusted to account for the fact that SAM cases have a higher mortality rate than MAM cases. See "Incidence correction factor (ICF) estimates" tab for details.			
+A9	s	Maximum plausible number of deaths in cohort who are untreated malnourished children at the time of the survey			
+B9	n	1756.319884	#,##0	=B6*B8	
+C9	n	568.5942392	#,##0	=C6*C8	
+D9	s	Calc			
+A11	s	Prevalence of untreated MAM in children 6-59 months	0		
+B11	n	0.1202624	0.00%		
+C11	n	0.14044443776	0.00%		
+D11	s	These estimates come from our internal, unpublished analsysis of ALIMA's data from November 2022			
+A12	s	Prevalence of untreated SAM in children 6-59 months	0		
+B12	n	0.03799489434	0.00%		
+C12	n	0.0196	0.00%		
+D12	s	These estimates come from our internal, unpublished analsysis of ALIMA's data from November 2022			
+A13	s	Number of children with untreated malnutrition (MAM and SAM), at the time of the survey	0		
+B13	n	45026.35254	#,##0	=B4*(B11+B12)	
+C13	n	12436.73803	#,##0	=C4*(C11+C12)	
+D13	s	Calc	0		
+A14	s	Percentage of children 6-59 months with untreated malnutrition (MAM and SAM), at the time of the survey	0		
+B14	n	0.1582572943	0.00%	=B13/B4	
+C14	n	0.1600444378	0.00%	=C13/C4	
+D14	s	Calc	0		
+A15	s	Maximum annual all-cause mortality rate in children 6-59 months with untreated GAM	0		
+B15	n	0.03900648809	0.00%	=B9/B13	
+C15	n	0.04571892064	0.00%	=C9/C13	
+D15	s	Calc	0		
+A17	s	Mortality ratio for children 6-59 months with untreated MAM compared to non-malnourished/treated malnourished children	0		
+B17	n	6.6			
+C17	n	2.44			
+D17	s	From analyses of historical cohorts conducted by David Roodman for Nigeria.\nSubjective guess for Niger. 			
+A18	s	Mortality ratio for children 6-59 months with untreated SAM compared to non-malnourished/treated malnourished children	0		
+B18	n	6.9	0.00		
+C18	n	6.39	0.00		
+D18	s	From analyses of historical cohorts conducted by David Roodman			
+A20	s	Annual all-cause mortality rate of children 6-59 months with untreated MAM (from main malnutrition model)	0		
+B20	n	0.082233071	0.00%		
+C20	n	0.086981689	0.00%		
+D20	s	These estimates come from our internal, unpublished analsysis of ALIMA's data from November 2022			
+A21	s	Annual all-cause mortality rate of children 6-59 months with untreated SAM (from main malnutrition model)	0		
+B21	n	0.2233890515	0.00%		
+C21	n	0.2277922102	0.00%		
+D21	s	These estimates come from our internal, unpublished analsysis of ALIMA's data from November 2022			
+A22	s	Annual all-cause mortality rate of children 6-59 months with untreated GAM (from main malnutrition model)	0		
+B22	n	0.1161222297	0.0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B20:B21,B11:B12)"),0.11612222970780835)	
+C22	n	0.1042261884	0.0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(C20:C21,C11:C12)"),0.10422618842870666)	
+D22	s	Calc			
+A24	s	Maximum annual all-cause mortality rate of children 6-59 months with untreated MAM	0		
+B24	n	0.03858541067	0.0%	=B15/(B11/(B11+B12)+((B12/(B11+B12))*(B18/B17)))	
+C24	n	0.03815460391	0.0%	=C15/(C11/(C11+C12)+((C12/(C11+C12))*(C18/C17)))	
+D24	s	Calc	0		
+A25	s	Maximum annual all-cause mortality rate of children 6-59 months with untreated SAM	0		
+B25	n	0.04033929297	0.0%	=B24*(B18/B17)	
+C25	n	0.09992127828	0.0%	=C24*(C18/C17)	
+D25	s	Calc	0		
+A26	s	Mortality rates for non-malnourished children			
+B26	n	0.03580321857	0.0%	=(B5-B15*B14)/(1-B14)	
+C26	n	0.03546004204	0.0%	=(C5-C15*C14)/(1-C14)	
+D26	s	Calc	0		
+A28	s	% change in untreated SAM mortality rate in children 6-59 months compared to main model			
+B28	n	-0.8194213517	0%	=(B25-B21)/B21	
+C28	n	-0.561349011	0%	=(C25-C21)/C21	
+D28	s	Calc	0		
+A29	s	% change in untreated MAM mortality rate in children 6-59 months compared to main model			
+B29	n	-0.5307798894	0%	=(B24-B20)/B20	
+C29	n	-0.5613490109	0%	=(C24-C20)/C20	
+D29	s	Calc	0		
+A31	s	Supplementary calculations			
+A32	s	Population estimates			
+A33	s	Baseline target population, 6-59 months old, district 1			
+B33	n	132686	#,##0		
+C33	n	72072	#,##0		
+D33	s	ALIMA data			
+A34	s	Baseline target population, 6-59 months old, district 2			
+B34	n	121344	#,##0		
+C34	s	N/A	#,##0		
+D34	s	ALIMA data			
+A35	s	Adjustment for growth rate			
+B35	n	1.12	0.00%	=112%	
+C35	n	1.0782	0.00%		
+D35	s	From main malnutrition CEA model			
+A36	s	Average annual target population, 6-59 months old, adjusted for population growth			
+B36	n	284513.6	#,##0	=sum(B33:B34)*B35	
+C36	n	77708.0304	#,##0	=sum(C33:C34)*C35	
+D36	s	Calc			
+A38	s	% of children who become malnourished during a year			
+A39	s	Estimate of untreated SAM yearly cases among 6-59 months old in target areas			
+B39	n	97290.57753	#,##0	=B4*B12*('Incidence correction factor (IC'!$D$14+1)	
+C39	n	12489.23465	#,##0	=C4*C12*('Incidence correction factor (IC'!$D$4+1)	
+D39	s	Calc			
+A40	s	Estimate of untreated MAM yearly cases among 6-59 months old in target areas			
+B40	n	184767.9572	#,##0	=B4*B11*('Incidence correction factor (IC'!$D$15+1)	
+C40	n	50202.83894	#,##0	=C4*C11*('Incidence correction factor (IC'!$D$5+1)	
+D40	s	Calc			
+A41	s	Number of children treated as a percent of number of cases treated			
+B41	n	0.95	0.00%		
+C41	n	0.95	0.00%	=95%	
+D41	s	From main malnutrition CEA model			
+A42	s	Untreated malnourished children a year	0		
+B42	n	267955.608	#,##0	=(B39+B40)*B41	
+C42	n	59557.46991	#,##0	=(C39+C40)*C41	
+D42	s	Calc			
+A44	s	Children who suffer MAM during the year as a % of population	0		
+B44	n	0.616946112	0.00%	=B46*(B40/sum(B39:B40))	
+C44	n	0.613742193	0.00%	=C46*(C40/sum(C39:C40))	
+D44	s	Calc			
+A45	s	Children who suffer SAM during the year as a % of population	0		
+B45	n	0.3248563466	0.00%	=B46-B44	
+C45	n	0.152684	0.00%	=C46-C44	
+D45	s	Calc			
+A46	s	Children who become malnourished untreated during the year as a % of population	0		
+B46	n	0.9418024586	0.00%	=B42/B4	
+C46	n	0.766426193	0.00%	=C42/C4	
+D46	s	Calc			
+A48	s	Check - population mortality			
+B48	n	0.03631015933	0.0%	=B15*B14+B26*(1-B14)	
+C48	n	0.0371019185	0.0%	=C15*C14+C26*(1-C14)	
+D48	s	Calc			

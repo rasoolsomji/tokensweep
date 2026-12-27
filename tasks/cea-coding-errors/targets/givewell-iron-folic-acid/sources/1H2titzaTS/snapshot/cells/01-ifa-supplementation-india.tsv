@@ -1,0 +1,158 @@
+cell	type	value	format	formula	link
+A1	s	NOTE: This CEA was modeled based on our CEA for Fortify Health's iron fortification program. We have not yet adjusted the cell descriptions and notes in column A to refer specifically to Evidence Action's IFA supplementation program. \nWe have specifically highlighted inputs in red where we've made updates to our previous inputs to account for differences between Evidence Action's IFA supplementation program and Fortify Health's iron fortification program (explanations in "Notes" column).			https://docs.google.com/spreadsheets/d/15h60n8jDSQMFpmA_y4ilYOUE0mP-C9SRosEMHuWDnug/edit
+B3	s	Evidence Action's IFA supplementation program\nIndia\n(10 year timeline)			
+C3	s	Notes			
+A4	s	Anemia morbidity averted			
+A5	s	Annual YLDs per person attributed to dietary iron deficiency in India	#,##0		
+B5	n	0.01366588024	0.0000	='Counterfactual burden'!B49/100000	
+C5	s	See "Counterfactual burden" tab. This input includes upward adjustments to account for: 1) higher burden among children not receiving supplementation (since we model the benefits of Evidence Action's program as coming from an increase in the number of children receiving supplementation who would not have received it otherwise), and 2) higher burden in the 5 Indian states where EvAc is working relative to the national average.			
+A6	s	Relative risk of iron deficiency with iron fortification from academic literature			
+B6	n	0.21	0%		
+C6	s	See results for the effect of iron supplementation on iron deficiency among children 5-12 years on Table 3 of the Low et al. 2013 meta-analysis (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3832580/).			
+A7	s	Internal validity adjustment for iron deficiency	0.00		
+B7	n	0.9	0%		
+A8	s	External validity adjustment for iron deficiency	0.00		
+B8	n	0.8	0%	=1-(0.1+0.1)	
+C8	s	Adding 20% discount to account for weekly/biweekly vs daily supplementation and time children spend out of school/AWCs.			
+A9	s	Discount for partial supplementation	0.00		
+B9	n	0.85	0%		
+C9	s	We roughly assume that trials included in Low et al. 2013 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3832580/) measure the effect of moving from no supplementation to full coverage (i.e. that treatment groups received full coverage and control groups received no coverage). The discount here accounts for our best guess that some of the increase in coverage from IFA will come from going from partial coverage to full coverage, rather than no coverage to full coverage.\n\nBased on Evidence Action's coverage survey results in Uttarakhand, Jharkhand, and Haryana, we calculate ~50% of children have received any IFA supplementation, and of those ~30% with partial coverage and ~70% with full coverage. Very roughly guessing that partial coverage provides about half the effect on dietary iron deficiency as full coverage, we calculate an ~85% discount. This is a very rough guess. See calculations here.			https://docs.google.com/spreadsheets/d/1P4T0HJBLh3sE8bOFi0cBDSMjnveOSWuhu522pA24ndg/edit#gid=1947072718%20https://docs.google.com/spreadsheets/d/1P4T0HJBLh3sE8bOFi0cBDSMjnveOSWuhu522pA24ndg/edit#gid=1947072718
+A10	s	Anemia YLDs per person 0-14 years averted by iron fortification			
+B10	n	0.00660717978	0.0000	=B5*(1-B6)*B7*B8*B9	
+C10	s	Calc. We assume the effect size reported in Low et al. 2013 for children 5-12 years is equivalent to the effect size for children 0-14 years.			
+A11	s	Value assigned to 1 YLD averted	0.0		
+B11	n	2.3	0.0		
+A12	s	Units of value per beneficiary			
+B12	n	0.01519651349	0.0000	=B10*B11	
+C12	s	Calc			
+A14	s	Cognitive benefits in children			
+A15	s	Percent of population that's 0-14 years old			
+B15	n	0.8343802395	0.0%	='Source Targeted children'!C17	
+C15	s	Adjusted for program-specific age structure (6 months to 19 years)			
+A16	s	Proportion of children 0-14 with dietary iron deficiency			
+B16	n	0.3470796844	0.0%	='Counterfactual burden'!B100	
+C16	s	See "Counterfactual burden" tab. This input includes upward adjustments to account for: 1) higher burden among children not receiving supplementation (since we model the benefits of Evidence Action's program as coming from an increase in the number of children receiving supplementation who would not have received it otherwise), and 2) higher burden in the 5 Indian states where EvAc is working relative to the national average.			
+A17	s	Increase in IQ from iron supplementation in children with anemia (standard deviations)			
+B17	n	0.3			
+A18	s	Internal validity adjustment for IQ in children			
+B18	n	0.7	0%		
+A19	s	External validity adjustment for IQ in children			
+B19	n	0.2871792276	0.0%	=70%-(0.1+0.1+'Source Targeted children'!C26)	
+C19	s	Adding 40% discount to account for weekly/biweekly vs daily supplementation and time children spend out of school/AWCs, and children under 3 likely not benefitting from cognitive improvements.			
+A20	s	IQ points per standard deviation			
+B20	n	15			
+A21	s	Increase in IQ from iron fortification in children with iron deficiency (points)			
+B21	n	0.7689223819	0.00	=B17*B20*B18*B19*B9	
+C21	s	Calc			
+A22	s	Percentage increase in wages/consumption for every 1 point increase in IQ			
+B22	n	0.0067	0.0%		
+A23	s	Adjustment to amortize benefits			
+B23	n	0.1	0.0%		
+A24	s	Percent of cognitive benefit that is retained into adulthood			
+B24	n	0.33	0%		
+A25	s	Multiplier for resource sharing			
+B25	n	2			
+A26	s	Percent increase in consumption from one year of iron fortification (cohort mean)			
+B26	n	9.846784762e-05	0.000%	=B21*B22*B23*B24*B25*B15*B16	
+C26	s	Calc			
+A27	s	Mean increase in annual ln(consumption)			
+B27	n	9.846299998e-05	0.00000	=LN(1+B26)-LN(1)	
+C27	s	Calc			
+A28	s	Mean number of years between supplementation and initial consumption benefits			
+B28	n	11			
+A29	s	Median duration of consumption benefits			
+B29	n	40			
+A30	s	Discount rate			
+B30	n	0.04	0%		
+A31	s	Present value of lifetime benefits			
+B31	n	0.001265939627	#,##0.0000	=PV(B30,B28+B29,-B27)-PV(B30,B28,-B27)	
+C31	s	Calc			
+A32	s	Value assigned to increasing ln(consumption) by one unit for one person for one year	0.0		
+B32	n	1.44	0.00		
+A33	s	Units of value per beneficiary			
+B33	n	0.001822953063	0.00000	=B31*B32	
+C33	s	Calc			
+A35	s	Cognitive benefits in adults			
+A36	s	Proportion of cohort of income-earning age			
+B36	n	0.1656197605	0%	=1-B15	
+C36	s	Adjusted for program-specific age structure (6 months to 19 years)			
+A37	s	Proportion of working-age adults that have dietary iron deficiency 			
+B37	n	0.3032632042	0.0%	='Counterfactual burden'!B101	
+C37	s	See "Counterfactual burden" tab. This input includes upward adjustments to account for: 1) higher burden among children not receiving supplementation (which we assume to be the primary IFA program beneficiaries), and 2) higher burden in the 5 Indian states where EvAc is working.			
+A38	s	Increase in IQ from iron supplementation in adults with anemia (standard deviations)			
+B38	n	0.35			
+A39	s	Internal validity adjustment for IQ in adults			
+B39	n	0.85	0%		
+A40	s	External validity adjustment for IQ in adults			
+B40	n	0.4	0.0%	=60%-(0.1+0.1)	
+C40	s	Adding 20% discount to account for weekly/biweekly vs daily supplementation and time children spend out of school/AWCs.			
+A41	s	IQ points per standard deviation			
+B41	n	15			
+A42	s	Increase in IQ from iron fortification in average adult (points)			
+B42	n	0.0762059739	0.00	=B36*B37*B38*B39*B40*B41*B9	
+C42	s	Calc			
+A43	s	Percentage increase in wages/consumption for every 1 point increase in IQ			
+B43	n	0.0067	0.0%		
+A44	s	Multiplier for resource sharing			
+B44	n	2			
+A45	s	Percentage increase in consumption from iron fortification in average adult			
+B45	n	0.00102116005	0.00%	=B42*B43*B44	
+C45	s	Calc			
+A46	s	Increase in annual ln(consumption) 			
+B46	n	0.001020639021	0.0000	=LN(1+B45)-LN(1)	
+C46	s	Calc			
+A47	s	Value assigned to increasing ln(consumption) by one unit for one person for one year	0.0		
+B47	n	1.44	0.00		
+A48	s	Units of value per beneficiary			
+B48	n	0.00146972019	0.000	=B46*B47	
+C48	s	Calc			
+A50	s	Intervention cost			
+A51	s	Annual cost per person (nominal USD), with adjustment			
+B51	n	0.8119439999	"$"#,##0.00	='Cost and RFMF'!B4+'Cost and RFMF'!B5	
+C51	s	Calc			
+A53	s	Downside adjustments			
+A54	s	Total downside adjustment factor			
+B54	n	-0.1	0%		
+C54	s	This is a rough guess. It is intended to capture risk of wastage, quality of monitoring and evaluation, and confidence in funds being used for the intended purpose.	#,##0		
+A56	s	Inclusion/exclusion			
+A57	s	Concern that the supplementation is less effective against severe anemia			
+B57	n	-0.15	0%		
+C57	s	Based on our conversation with an expert in iron interventions, our understanding is that supplementation and fortification are relatively less effective against severe anemia. In India, we estimate roughly 20% of anemia burden is due to severe anemia (calculations are internal). Because we're unsure about how important this adjustment is, we apply a lower adjustment.	#,##0		
+A58	s	Effect being smaller when we model using anemia rather than iron deficiency			
+B58	n	-0.05	0%		
+C58	s	We've also tried modeling supplementation programs as reduction in anemia (as opposed to iron deficiency). We find results are slightly lower using this approach so apply a small downward adjustment.	#,##0		
+A59	s	Benefits from folic acid			
+B59	n	0.1	0%		
+C59	s	In addition to iron, supplements also provide folic acid. We have not modeled additional benefits of folic acid but apply a small upward adjustment.	#,##0		
+A60	s	Increased beneficiaries due to private school participation			
+B60	n	0.1	0%		
+C60	s	The target population only includes children in private schools; however, states might decide to scale the program to all private schools, depending on the result of the pilot (see associated grant page for more information). We’d guess this would increase the target population by ~30% (see "Source: Targeted children" tab). We guess this is fairly unlikely (<50% chance) so the positive adjustment is less than 30%.	#,##0		
+A61	s	Total adjustment for additional benefits and negative or offsetting impacts			
+B61	n	0	0%	=sum(B57:B60)	
+C61	s	Calc	#,##0		
+A63	s	Results			
+A64	s	Units of value per dollar donated, initial			
+B64	n	0.02277150487	#,##0.00	=(B12+B33+B48)/B51	
+C64	s	Calc			
+A65	s	Cost-effectiveness, multiples of cash transfers from GiveDirectly, initial			
+B65	n	6.79746414	#,##0.0	=B64/0.00335	
+C65	s	Calc			
+A67	s	Units of value per dollar donated, after downside adjustments and inclusion/exclusion			
+B67	n	0.02049435438	#,##0.00	=B64*(1+B54)*(1+B61)	
+C67	s	Calc	#,##0.00		
+A68	s	Cost-effectiveness, multiples of cash transfers from GiveDirectly, after downside adjustments and inclusion/exclusion			
+B68	n	6.117717726	#,##0.0	=B67/0.00335	
+C68	s	Calc	#,##0		
+A70	s	Cost-effectiveness, multiples of cash transfers from GiveDirectly, after accounting for leverage/funging			
+B70	n	11.48630668	#,##0.0	='Leverage and funging'!B65	
+C70	s	Calc. We add a leverage/funging adjustment since this IFA is a technical assistance intervention.			
+A72	s	Contribution of each outcome to overall cost-effectiveness			
+A73	s	Percent of value coming from anemia morbidity averted			
+B73	n	0.8219135704	0%	=B12/(B12+B33+B48)	
+C73	s	Calc			
+A74	s	Percent of value coming from cognitive benefits in children 			
+B74	n	0.09859563259	0%	=B33/(B12+B33+B48)	
+C74	s	Calc			
+A75	s	Percent of value coming from cognitive benefits in adults 			
+B75	n	0.07949079699	0%	=B48/(B12+B33+B48)	
+C75	s	Calc			

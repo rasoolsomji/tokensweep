@@ -1,0 +1,10 @@
+# Notes: Children vaccinated
+
+- **C7**: This uses the 2024 target population of children in medium- to high-transmission areas that has been communicated to us by PATH. Our understanding as of December 2024 is that these target populations are still being revised, but these estimates reflect our understanding at the time of the grant in March 2024. PATH, feedback on a draft of this CEA, December 16, 2024 (unpublished).
+- **E11** [also E12 E13]: Coverage rates are set so that overall cost-effectiveness per country is exactly 10x.
+- **I11**: BF will be the only country to roll out RTS,S and starts earlier than the other countries, hence we expect coverage rates to be higher initially.
+- **P11** [also P12 P13 P14 P15 P16 P19 P20 P21 P22 P23 P24]: This is a rough document that provides an account of how we think about coverage rates in general, which is a relatively imprecise process that focuses on qualitative factors and subjective judgment rather than precise modeling. For this reason, the coverage estimates specified in this analysis may not exactly align with the coverage rates we settled on at the time of recommending this grant.
+- **E14** [also E15 E16]: Set equal to counterfactual coverage rate for this threshold analysis (grant activities will end in 2026).
+- **E19**: Since the rollout will take place throughout 2024, we expect coverage rates to be much lower than in subsequent years.
+- **E23** [also E24]: The model we're using here is one where coverage increases faster in the intervention compared to the counterfactual, until at some point (here after 4 years) the counterfactual "catches up (2028 coverage is same as 2027 intervention coverage). In the next years, we think coverage in both scenarios will be the same, so no further additional children will be reached.
+- **E34**: We estimate that the grant will meet our cost-effectiveness threshold (10 times the value of unconditional cash transfers) if it achieves at least this level of coverage over the counterfactual.

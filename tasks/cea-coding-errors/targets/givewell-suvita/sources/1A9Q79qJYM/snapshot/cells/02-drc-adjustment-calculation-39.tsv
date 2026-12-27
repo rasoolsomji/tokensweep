@@ -1,0 +1,57 @@
+cell	type	value	format	formula	link
+A1	s	DRC: Adjustment for program impact being to move distributions closer together			
+A3	s	Assumptions			
+A5	s	Cost per net in a counterfactual distribution			
+B5	n	5	"$"#,##0.00		
+C5	s	< arbitrary base value; this doesn't matter for the model			
+A6	s	Optional (if different): Cost per net for an AMF distribution			
+B6	n	5	"$"#,##0.00		
+A8	s	Scenario 1: Counterfactual interval between distributions without GiveWell funding			
+B8	s	39 mos	"$"#,##0.00		
+A9	s	Scenario 2: Interval between distributions with GiveWell funding			
+B9	s	30 mos			
+A10	s	Scenario 3: interval between distributions modeled in GiveWell's standard CEA model			
+B10	s	36 mos			
+A12	s	Simplifying model assumptions: 			
+A13	s	Everyone immediately uses any new distributed nets			
+A14	s	When a net wears out, it isn't replaced until a new net distribution happens			
+A15	s	Any remaining nets when a new distribution happens are thrown away (we don't think this is realistic, but account for it separately with the pre-existing net adjustment)			
+A16	s	Both spacing scenarios share the same initial population coverage rate and net decay function			
+A17	s	Linear net decay within each year post-distribution (see net decay sheets)			
+A19	s	Question: How much less cost-effective is it to do the thing AMF is doing in DRC (moving up distributions by 9 months to 30-month intervals) than it is to do the thing modeled in our CEA?			
+A22	s	Scenario 1: New nets are delivered every 3.25 years (39 months)			
+A23	s	Distribution spacing (years)			
+B23	n	3.25			
+A24	s	Average coverage years per year			
+B24	n	0.5524847526	#,##0.00	=average('DRC net decay'!B10:B23)	
+A25	s	Net cost per year			
+B25	n	1.538461538	"$"#,##0.00	=B5/B23	
+A26	s	Cost per net coverage year			
+B26	n	2.784622619	"$"#,##0.00	=B25/B24	
+A28	s	Scenario 2: New nets are delivered every 2.5 years (30 months)			
+A29	s	Distribution spacing (years)			
+B29	n	2.5			
+A30	s	Average coverage years per year			
+B30	n	0.6486171602	#,##0.00	=average('DRC net decay'!B10:B20)	
+A31	s	Net cost per year			
+B31	n	2	"$"#,##0.00	=B6/B29	
+A32	s	Cost per net coverage year			
+B32	n	3.08348302	"$"#,##0.00	=B31/B30	
+A34	s	Incrememental cost-effectiveness (i.e. what is cost-effectiveness relative to distributions every 39 months?)			
+A35	s	Average incremental coverage years per year during the distribution			
+B35	n	0.09613240767	#,##0.00	=B30-B24	
+A36	s	Incremental net cost per year			
+B36	n	0.4615384615	"$"#,##0.00	=B31-B25	
+A37	s	Cost per incremental net coverage year			
+B37	n	4.801070448	"$"#,##0.00	=B36/B35	
+A39	s	Scenario 3: New nets are delivered every 3 years (36 months)—this is what is modeled in our CEA			
+A40	s	Distribution spacing (years)			
+B40	n	3			
+A41	s	Average coverage years per year			
+B41	n	0.5844785235	#,##0.00	=average('DRC net decay'!B10:B22)	
+A42	s	Cost per year			
+B42	n	1.666666667	"$"#,##0.00	=B6/B40	
+A43	s	Cost per net coverage year			
+B43	n	2.851544753	"$"#,##0.00	=B42/B41	
+A45	s	How much less cost-effective is moving from every 3.25 years to every 2.5 years, versus moving from no intervention to every 3 years?			
+B45	n	-0.4060606309	0.0%	=B43/B37-1	

@@ -1,0 +1,8 @@
+# Notes: Plausibility adjustment
+
+- **E35** [also E39]: Assumption: Only enteric diseases are affected. X% reduction in mortality.
+- **E36** [also E40]: Assumption: Only enteric and respiratory diseases are affected. X% reduction in mortality.
+- **E37**: Assumption: Enteric and respiratory diseases are affected; X% reduction in mortality. All other conditions are affected X/2% as much, except "other neonatal disorders" (X/4% reduction; this is under the very rough assumption that half of this category is due to infectious diseases).
+- **E38**: Assumption: All infectious diseases and nutritional deficiencies are affected. X% reduction in mortality. Half of "other neonatal disorders" are directly or indirectly related to infection (very rough assumption), so these are reduced by X/2%. We estimate that the mortality reduction from water chlorination under this assumption is the maximum plausible mortality reduction from water chlorination overall. See our intervention report on water chlorination for more details: https://www.givewell.org/international/technical/programs/water-quality-interventions#Mortality_reduction
+- **E41**: Assumption: Enteric and respiratory diseases are affected; X% reduction in mortality. All other conditions are affected X/2% as much.
+- **E42**: Assumption: All infectious diseases and nutritional deficiencies are affected. X% reduction in mortality. We estimate that the mortality reduction from water chlorination under this assumption is the maximum plausible mortality reduction from water chlorination overall. See our intervention report on water chlorination for more details: https://www.givewell.org/international/technical/programs/water-quality-interventions#Mortality_reduction

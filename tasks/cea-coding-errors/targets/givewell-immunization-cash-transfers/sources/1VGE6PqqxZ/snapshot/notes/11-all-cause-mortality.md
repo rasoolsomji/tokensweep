@@ -1,0 +1,3 @@
+# Notes: All-cause mortality
+
+- **A7**: In the row below, we back out vaccine efficacy with non-specific effects included. This row is a “helper” to break up those calculations. The adjustment factor is calculated using: Probability of death among unvaccinated x VE with adjustment for non-specific deaths / Probability of death among unvaccinated x VE without adjustments for non-specific deaths = 1.5 where Probability of death among unvaccinated = Probability of death among vaccinated and unvaccinated / (Vaccination coverage * (1 - VE) + (1 - Vaccination coverage)) Based on this, we estimate VE with adjustments = X / (1 + X*percent vaccinated) where X = 1.5 x VE without adjustment / (percent vaccinated x (1 - VE without adjustment) + % unvaccinated)

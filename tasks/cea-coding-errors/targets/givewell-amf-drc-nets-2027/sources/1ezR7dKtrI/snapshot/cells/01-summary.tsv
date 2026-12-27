@@ -1,0 +1,77 @@
+cell	type	value	format	formula	link
+A1	s	Main evidence: PBO effects on prevalence in randomized trials (Protopopoff et al 2018, Protopopoff et al 2023 ; Staedke et al 2020, Maiteki-Sebuguzi et al 2023; Mosha et al 2022, Mosha et al 2024)			https://pubmed.ncbi.nlm.nih.gov/29655496/
+A3	s	Summary Results			
+A4	s	Reduction in average PBO relative risk reduction in year two relative to year one, ITT			
+B4	n	-0.3168750949	0%	='RCT evidence on net effectivene'!C30-1	
+A5	s	Reduction in average PBO relative risk reduction in year three relative to year one, ITT			
+B5	n	-0.5110761172	0%	='RCT evidence on net effectivene'!C31-1	
+A6	s	Reduction in average PBO relative risk reduction in year two relative to year one, TOT			
+B6	n	-0.1397596223	0%	='RCT evidence on net effectivene'!C36-1	
+C6	s			='RCT evidence on net effectivene'!D32	
+D6	s			='RCT evidence on net effectivene'!E32	
+E6	s			='RCT evidence on net effectivene'!F32	
+A7	s	Reduction in average PBO relative risk reduction in year three relative to year one, TOT			
+B7	n	-0.09429231862	0%	='RCT evidence on net effectivene'!C37-1	
+A8	s	Average of ITT and TOT estimates, year two versus year one comparison			
+B8	n	-0.2283173586	0%	=average(B4,B6)	
+A9	s	Average of ITT and TOT estimates, year three versus year one comparison			
+B9	n	-0.3026842179	0%	=average(B5,B7)	
+A11	s	Supporting evidence 1: Cochrane review evidence on washed vs. unwashed PBO nets			https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD012776.pub3/epdf/full
+B12	s	High resistance			
+C12	s	Medium Resistance			
+A13	s	Relative risk of mosquito mortality, PBO vs. standard, unwashed			
+B13	n	1.84			
+C13	n	1.68			
+A14	s	Relative risk of mosquito mortality, PBO vs. standard, washed			
+B14	n	1.2			
+C14	n	1.07			
+A15	s	Reduction in RR after washing			
+B15	n	-0.7619047619	0%	=-((B13-1)-(B14-1))/(B13-1)	
+C15	n	-0.8970588235	0%	=-((C13-1)-(C14-1))/(C13-1)	
+A16	s	Subjective weighting in terms of relevance to typical CEA countries and informativeness of RR reduction			
+B16	n	0.5	0%		
+C16	n	0.5	0%		
+A17	s	Weighted average reduction in relative risk of mosquito mortality, PBO vs. standard, after washing			
+B17	n	-0.8294817927	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B15:C15,B16:C16)"),-0.8294817927170868)	
+A19	s	Relative risk of blood feeding, PBO vs. standard, unwashed			
+B19	n	0.6			
+C19	n	0.9			
+A20	s	Relative risk of blood feeding, PBO vs. standard, washed			
+B20	n	0.81			
+C20	n	0.91			
+A21	s	Reduction in RR after washing			
+B21	n	-0.525	0%	=-((1-B19)-(1-B20))/(1-B19)	
+C21	n	-0.1	0%	=-((1-C19)-(1-C20))/(1-C19)	
+A22	s	Subjective weighting in terms of relevance to typical CEA countries and informativeness of RR reduction			
+B22	n	1	0%		
+C22	n	0	0%		
+A23	s	Weighted average reduction in relative risk of blood feeding, PBO vs. standard, after washing			
+B23	n	-0.525	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B21:C21,B22:C22)"),-0.5250000000000001)	
+A25	s	Supporting evidence 2: Chemical content over time (Lukole et al, 2022, Mechan et al 2022, Mosha et al 2024)			https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0000453
+A27	s	Summary results			
+B27	s	Year 1			
+C27	s	Year 2			
+D27	s	Year 3			
+A28	s	PBO content of PBO net, % target/initial concentration, end of year			
+B28	n	0.447662905	0%	='Evidence on chemical content'!C21	
+C28	n	0.2869445456	0%	='Evidence on chemical content'!D21	
+D28	n	0.05645833333	0%	='Evidence on chemical content'!E21	
+A29	s	linear interpolation of PBO content at midpoint of year			
+B29	n	0.7238314525	0%	=(1+B28)/2	
+C29	n	0.3673037253	0%	=(B28+C28)/2	
+D29	n	0.1717014394	0%	=(C28+D28)/2	
+A30	s	constant within-year rate of decay interpolation of PBO content at midpoint of year			
+B30	n	0.6690761578	0%	=B28^0.5	
+C30	n	0.3584053973	0%	=B28*(C28/B28)^0.5	
+D30	n	0.1272808344	0%	=C28*(D28/C28)^0.5	
+A32	s	Final adjustment			
+A33	s	Decline in relative efficacy during year one			
+B33	n	0	0%	=min('RCT evidence on net effectivene'!D29-1,0)	
+A34	s	Approximate average decline in years two and three			
+B34	n	-0.3	0%	=round(average(B8,B9),1)	
+A35	s	Adjustment for assumed higher efficacy in year two and lower in year three			
+B35	n	0.1	0%		
+A36	s	Decline in relative efficacy during year two			
+B36	n	-0.2	0%	=B34+B35	
+A37	s	Decline in relative efficacy during year three			
+B37	n	-0.4	0%	=B34-B35	

@@ -1,0 +1,4 @@
+# Notes: 2020-21 Kenya Costs
+
+- **G15**: In December 2022, Deworm the World shared updated figures for the costs in the "DtWI" column. Those updated costs are not reflected in the figures in this column, which remain identical to those shared with GiveWell prior to the December 2022 update. Consequently we calculate total costs by program area in a separate column, "Total costs by program area," to account for the total costs given the updated DtWI costs.
+- **I15**: We have summed each partner organization's costs here to calculate the overall cost by program area. We have added this to Deworm the World's spreadsheet because the individual organization totals do not sum to the same as the figure given in the 'Total' column of this table. The latter figures are identical to an earlier version of this spreadsheet that GiveWell has seen. We assume that those figures are a typo and use the summed figures instead.

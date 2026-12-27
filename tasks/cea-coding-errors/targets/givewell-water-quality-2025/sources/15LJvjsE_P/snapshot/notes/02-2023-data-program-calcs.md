@@ -1,0 +1,5 @@
+# Notes: 2023 data Program_calcs
+
+- **K3** [also K4 K5 K6 K7 K8]: https://docs.google.com/spreadsheets/d/1ho0S4DT1Ss89k2xB5vUW4ncpm6dTBuHF97lxD9NT0i8/edit#gid=595594318
+- **A4**: Note: data reflects the average number of households per water point for 2023, and the average number of households per dispenser in 2019. We requested and agreed this change with EvAC at the time of the 2022 grant decision, since we'd expect the households per water point metric to more closely correspond to what we estimate in the CEA. More discussion here: https://docs.google.com/document/d/1Pr1umfSn5Sw7TFDLZvmZjZfycedz2l9wXXuRwgcdo4E/edit#heading=h.tpitf6x2203y
+- **A7**: Note: estimates are based on FCR confirmed chlorination I changed this from the previous estimates from 2019 for (i) comparability (the 2023 data reports FCR only, the 2019 data reports both FCR and TCR), and (ii) because we use FCR in the CEA (here: https://docs.google.com/spreadsheets/d/1dxRfhPnTBJ_UYAeoAyVd8u6Orxh4pR9hB3wvdfZcXFs/edit#gid=864135715&range=A7:D7) Old version here: https://docs.google.com/spreadsheets/d/1LmUUtZbCH6-cmxAA1RKH3FPTUtwVHLXQj94KbIiqnXo/edit#gid=0

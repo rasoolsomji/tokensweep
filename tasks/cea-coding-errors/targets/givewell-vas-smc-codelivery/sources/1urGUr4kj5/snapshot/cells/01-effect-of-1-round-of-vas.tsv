@@ -1,0 +1,38 @@
+cell	type	value	format	formula	link
+A1	s	Parameter			
+B1	s	Value			
+C1	s	Notes			
+A2	s	Sources of evidence			
+A3	s	Impact of 2 annual rounds of VAS on mortality, from Imdad et. al. 2017			
+B3	n	0.24	0%		
+C3	s	See cell note			
+A4	s	Prior estimate of the impact of relative impact of 1 round of VAS on mortality relative to 2 rounds			
+B4	n	0.55	0%		
+C4	s	Reasoning in cell note			
+A5	s	Implied estimate of the impact of 1 round of VAS on mortality			
+B5	n	0.132	0%	=sum(B3*B4)	
+C5	s	Calculation			
+A6	s	Impact of 1 round of VAS on mortality in trials with 12 month follow-ups in Imdad et. al. 2017			
+B6	n	0.1785668541	0%	=sum(1-('Trial effects'!D36))	
+C6	s	We have identified 2 trials in Imdad et. al. 2017 which measured the impact of 1 round of VAS on mortality, and had 12 month follow ups (Fisker et. al. 2014, Venkataro et al. 1996). We interpret these as the most direct evidence on this question. 			
+A7	s	Weight assigned to each source			
+A8	s	Weight assigned to prior			
+B8	n	0.9	0%		
+C8	s	Assigned most of the weight because we only have data from 2 relevant trials, comprising <10% of the total random-effects meta-analysis weight. We would expect these estimates to be very noisy. In Fisker et. al., some children (in both treatment and control groups) also received more than 1 round of VAS over the course of the year, which causes us to downweight this trial (details in cell note). 			
+A9	s	Weight assigned to VAS trials			
+B9	n	0.1	0%		
+C9	s	Assigned a small amount of weight because these trials directly investigate the impact of 1 round of VAS on mortality over a year (and are therefore comparable to Malaria Consortium's program)			
+A10	s	Output			
+A11	s	Final estimate of the impact of 1 round of VAS on mortality			
+B11	n	0.1366566854	0%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B5, B8, B6, B9)"),0.13665668541219775)	
+C11	s	Calculation			
+A12	s	Final estimate of the impact of 1 round of VAS on mortality, relative to 2 rounds			
+B12	n	0.5694028559	0%	=sum(B11/B3)	
+C12	s	Calculation			
+A13	s	Adjustment for periodicity			
+A14	s	Final estimate of the impact of 1 round of VAS on mortality, accounting for periodicity change			
+B14	n	0.126322354	0%	='Periodicity analysis'!B15	
+C14	s	This adjustment accounts for possible reduced effectiveness from Malaria Consortium's program changing the dosing schedule for VAS in locations where it operates. See the 'Periodicty analysis' sheet for more details. 			
+A15	s	Final estimate of the impact of 1 round of VAS on mortality, relative to 2 rounds, accounting for periodicity change			
+B15	n	0.5263431415	0%	=sum(B14/B3)	
+C15	s	Calculation			

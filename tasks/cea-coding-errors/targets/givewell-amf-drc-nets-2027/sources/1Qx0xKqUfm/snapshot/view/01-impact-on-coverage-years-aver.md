@@ -1,0 +1,64 @@
+# Impact on coverage years - aver
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] A="Impact of pre-existing nets: 3-year vs. 4-year distribution spacing"
+[3] A="Rough inputs for residual nets"
+[4] A="Serviceable coverage years remaining at end of year 3" [note]
+    B  ='Remaining coverage yrs'!B6   <- as written in B4  fmt 0.00
+        values: B=0.3
+[5] A="Serviceable coverage years remaining at end of year 4" [note]
+    B  ='Remaining coverage yrs'!B9   <- as written in B5  fmt 0.00
+        values: B=0.08
+[8] A="Key assumptions: residual net retention and discard rate"
+[9] A="Proportion of residual nets that is retained at start of a new distribution"
+    B  entered values: B=0.5  fmt 0%
+[10] A="Proportion of residual nets that is discarded at start of a new distribution"
+    B  =1-B9   <- as written in B10  fmt 0%
+        values: B=0.5
+[11] A="What proportion of net durability studies already captures contributions from residual nets?" [note]
+    B  entered values: B=0.5
+[13] A="With AMF: distributions with 3-year spacing"
+[14] A="Added future coverage years from residual nets"
+    B  =$B$4*B9*B11   <- as written in B14
+        values: B=0.075
+[15] A="Coverage years lost to discard"
+    B  =$B$4*B10   <- as written in B15
+        values: B=0.15
+[16] A="Net change in coverage years due to residual nets, 3-year spacing"
+    B  =B14-B15   <- as written in B16
+        values: B=-0.075
+[18] A="Counterfactual: distributions with 4-year spacing"
+[19] A="Added future coverage years from residual nets"
+    B  =$B$5*B9*B11   <- as written in B19
+        values: B=0.02
+[20] A="Coverage years lost to discard"
+    B  =$B$5*B10   <- as written in B20
+        values: B=0.04
+[21] A="Net change in coverage due to residual nets, 4-year spacing"
+    B  =B19-B20   <- as written in B21
+        values: B=-0.02
+[23] A="Net change in coverage years due to residual nets relative to counterfactual"
+    B  =B16-B21   <- as written in B23
+        values: B=-0.055
+[25] A="Implied adjustment to equivalent coverage years in CEA"
+[26] A="Coverage years per distribution round, 3-year spacing"
+    B  ='Remaining coverage yrs'!$B$5   <- as written in B26  fmt 0.00
+        values: B=2.27
+[27] A="Coverage years after adjustment for pre-existing nets, current 3-year CEA"
+    B  =B26+B16   <- as written in B27  fmt 0.00
+        values: B=2.195
+[28] A="Percent adjustment factor (relative to coverage years in current 3-year CEA)"
+    B  =B27/B26   <- as written in B28  fmt 0%
+        values: B=0.9669603524
+[30] A="Coverage years after adjustment for pre-existing nets, 4 to 3 year counterfactual"
+    B  =B26+B23   <- as written in B30  fmt 0.00
+        values: B=2.215
+[31] A="Percent adjustment factor, 4 to 3 year counterfactual"
+    B  =B30/B26   <- as written in B31  fmt 0%
+        values: B=0.9757709251
+[32] A="Difference in adjustment factors, 4 to 3 year counterfactual vs. current 3-year CEA"
+    B  =B31-B28   <- as written in B32  fmt 0%
+        values: B=0.008810572687
+```

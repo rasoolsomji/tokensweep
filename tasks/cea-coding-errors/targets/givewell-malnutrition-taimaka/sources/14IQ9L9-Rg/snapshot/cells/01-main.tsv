@@ -1,0 +1,342 @@
+cell	type	value	format	formula	link
+A1	s	This document is based on GW's modeling of ALIMA's combined protocol CMAM program in Niger and Nigeria. The original model is available here, and our internal working copy is here.			https://docs.google.com/spreadsheets/d/1sdCMECxGXmImnyXNQw8ZILrMnxkXU27IhO2sWJ30Twc/edit
+A2	s	Where possible, I have taken inputs from GW's model and applied them here. I chose to do so by copying/pasting numbers, rather than formulas, in order to avoid unpredictable cascading changes we do not understand and get a better feel for the model ourselves.			
+A3	s	GW only models 6-59 months patients. To match them, I have essentially ignored <6 months patients in our program (excluding them from age %s, etc.). This is on the logic that we could stop treating them if we later discovered they were dragging down CE (though my expectation is that they would probably improve CE).			
+A4	s	Things I am most concerned about currently (see comment)			
+A6	s	Updates since Q1 2024 v2 model:			
+A7	s	(1) Changed costing to remove overhead vs. non-overhead distinction			
+A9	s	General Inputs			
+D9	s	Used on another sheet?			
+E9	s	Notes			
+F9	s	Unfortunately inputs section is currently non-exhaustive. There are model inputs that are not listed here (e.g., program data on other sheets).			
+A10	s	Key			
+A11	s	Came from GW CEA			
+L11	s	Overall Cost Effectiveness			
+A12	s	Came from Taimaka program data			
+L12	n	18.21639685	0.0	=B169	
+A13	s	Came from Taimaka research			
+A14	s	Calculation			
+L15	s	In multiples of GiveDirectly			
+A16	s	Age at admission breakdown			
+E16	s	I'm excluding U6 months cases b/c GW does. For simplicity, just excluding them from modeling for now.			
+A17	s	6-11 months			
+B17	n	0.3649	0.00%		
+D17	b	TRUE			
+E17	s	Mortality + treatment sheet			
+A18	s	12-23 months			
+B18	n	0.4766	0.00%		
+D18	b	TRUE			
+E18	s	Mortality + treatment sheet			
+A19	s	24-35 months			
+B19	n	0.1283	0.00%		
+D19	b	TRUE			
+E19	s	Mortality + treatment sheet			
+A20	s	36-47 months			
+B20	n	0.0204	0.00%		
+D20	b	TRUE			
+E20	s	Mortality + treatment sheet			
+A21	s	48-59 months			
+B21	n	0.0098	0.00%		
+D21	b	TRUE			
+E21	s	Mortality + treatment sheet			
+A23	s	Moral Weights			
+A24	s	Value of saving a life - post-neonatal (1 - 11 months)			
+B24	n	101			
+D24	b	FALSE			
+A25	s	Value of saving a life - 12-59 months			
+B25	n	127			
+D25	b	FALSE			
+E25	s	GW calls this category 1 to 4 years, but then lumps in kids up to 59 months in it. I guess they count first year of life as "0 years" and so 4 is really 5? 			
+A26	s	Avg. value of saving a life for a child receiving treatment			
+B26	n	117.5126	0.0	=B24*B17+(1-B17)*B25	
+D26	b	FALSE			
+E26	s	GW calculation.			
+A28	s	Units of value treated from development effects per treatment-year from SMC			
+B28	n	0.08			
+D28	b	FALSE			
+A29	s	Development effects of malnutrition treatment as a percentage of development effects for SMC			
+B29	n	1.71	0%		
+D29	b	FALSE			
+A30	s	Units of value from development effects of malnutrition treatment			
+B30	n	0.1368	0.00	=B28*B29	
+D30	b	FALSE			
+E30	s	GW calculation.			
+A32	s	Costs			
+A33	s	Cost per child treated, all inclusive			
+B33	n	87.86	"$"#,##0.00		
+C33	s	w/o RUTF is... (illustrative only)			
+D33	n	59.67	"$"#,##0.00	=B33-28.19	
+E33	s	Based on proposal bugdet for GiveWell, which is in turn based on our 2023 + 2024 costing			https://docs.google.com/spreadsheets/d/1Sqc4IfL4_bdBu8PlfuVDf_IJAOXHXpdUIdd_JiQUTgo/edit?gid=0
+A35	s	Subjective Inputs			
+A36	s	Which ceiling analysis values should be used?			
+B36	s	GiveWell			
+E36	s	Incorporating our data into the ceiling analysis reduces the downward adjustment from the analysis relative to the value used by GW in their analysis of ALIMA. But our coverage/prevalence data, which factors into the ceiling analysis, is somewhat crude.			
+A37	s	Should treatment effects be estimated according to Taimaka program data, or GiveWell's estimates?			
+B37	s	GiveWell			
+E37	s	Our WHZ improvements are substantially higher than what GW models for, but our method of turning those improvements into risk ratio estimates is also somewhat crude.			
+A38	s	Should government treatment quality be estimated based on Taimaka's knowledge of Gombe, or using GiveWell estimates?			
+B38	s	GiveWell			
+A40	s	Mortality Reductions			
+A41	s	Without treatment			
+A42	s	Annual all-cause mortality rate, children 6-59 months, untreated MAM, initial estimate			
+B42	n	0.102197687548555	0.00%		
+E42	s	See calculations in 'Mortality + Treatment (Scratch)' sheet.			
+A43	s	Annual all-cause mortality rate, children 6-59 months, untreated SAM, initial estimate			
+B43	n	0.267640665342321	0.00%		
+E43	s	See calculations in 'Mortality + Treatment (Scratch)' sheet.			
+A44	s	Plausibility adjustment from ceiling analysis			
+B44	n	0.369	0.00%	=if(B36 = "Taimaka", 48%*90%, 41%*90%)	
+E44	s	See calculations from 'Mortality Ceiling Analysis (Scratch)' sheet. I then add in the same 90% discount for Nigeria that GW does in their sheet. I am unsure of this is warranted in our case, need to finish effect size check.			
+A46	s	Annual all-cause mortality rate, children 6-59 months, untreated MAM,adjusted			
+B46	n	0.03771094671	0.00%	=B42*B$44	
+A47	s	Annual all-cause mortality rate, children 6-59 months, untreated SAM, adjusted			
+B47	n	0.09875940551	0.00%	=B43*B$44	
+A49	s	Mortality risk reduction from government malnutrition treatment			
+A50	s	Relative risk of mortality with MAM treatment			
+B50	n	0.5988023952	0.00	=1/1.67	
+E50	s	From Roodman's constructed risk ratios, see table 10 of his paper.			
+A51	s	Relative risk of mortality with SAM treatment			
+B51	n	0.3597122302	0.00	=1/2.78	
+E51	s	From Roodman's constructed risk ratios, see table 10 of his paper.			
+A52	s	Percentage point reduction in annual mortality among all treated children with MAM, initial estimate			
+B52	n	0.01512954149	0.00%	=B46*(1-B50)	
+E52	s	Calculation from GW.			
+A53	s	Percentage point reduction in annual mortality among all treated children with SAM, initial estimate			
+B53	n	0.0632344395	0.00%	=B47*(1-B51)	
+E53	s	Calculation from GW.			
+A54	s	Adjustment for Gombe state government treatment quality, SAM			
+B54	n	1	0.00	=if(B38 = "Taimaka", 0.28/0.7, 1)	
+A55	s	Adjustment for Gombe state government treatment quality, MAM			
+B55	n	1	0.00	=if(B38 = "Taimaka", (0.82/0.7)*B54, 1)	
+A56	s	Percentage point reduction in annual mortality among all treated children with MAM, adjusted			
+B56	n	0.01512954149	0.00%	=B52*B55	
+A57	s	Percentage point reduction in annual mortality among all treated children with SAM, adjusted			
+B57	n	0.0632344395	0.00%	=B53*B54	
+A59	s	Mortality risk reduction from Taimaka malnutrition treatment	#,##0		
+A60	s	Relative risk of mortality with MAM treatment			
+B60	n	0.5952380952	0.00	=if(B37 = "Taimaka", 1/1.65, 1/1.68)	
+E60	s	See 'Mortality + Treatment (Scratch)' sheet.			
+A61	s	Relative risk of mortality with SAM treatment			
+B61	n	0.2976190476	0.00	=if(B37 = "Taimaka", 1/6, 1/3.36)	
+E61	s	See 'Mortality + Treatment (Scratch)' sheet.			
+A62	s	Percentage point reduction in annual mortality among all treated children with MAM			
+B62	n	0.01526395462	0.00%	=B46*(1-B60)	
+E62	s	I don't make an adjustment here for treatment quality b/c the avg. recovery rate found in GW's estimation spreadsheet is roughly comparable to us. Actually we're way better for MAM, but for simplicity I don't make an adjustment (seems like it would end up being fairly minor in the scheme of things, though our MAM recovery rate is like 10 pp higher).			
+A63	s	Percentage point reduction in annual mortality among all treated children with SAM			
+B63	n	0.0693667253	0.00%	=B47*(1-B61)	
+A65	s	Number of cases receiving treatment b/c of Taimaka's program			
+A66	s	MAM cases who would have received no treatment			
+B66	n	0	0		
+E66	s	See 'Mortality and Treatment (scratch)' sheet.			
+A67	s	SAM cases who would have received no treatment			
+B67	n	24436.5079365079	0		
+E67	s	See 'Mortality and Treatment (scratch)' sheet.			
+A68	s	MAM cases who would have received gov treatment			
+B68	n	0	0		
+E68	s	See 'Mortality and Treatment (scratch)' sheet.			
+A69	s	SAM cases who would have received gov treatment			
+B69	n	563.492063492063	0		
+E69	s	See 'Mortality and Treatment (scratch)' sheet.			
+A71	s	Number of children receiving treatment b/c of Taimaka's program			
+A72	s	MAM children who would have received no treatment			
+B72	n	0	0		
+E72	s	See 'Mortality and Treatment (scratch)' sheet.			
+A73	s	SAM children who would have received no treatment			
+B73	n	23214.6825396825	0		
+E73	s	See 'Mortality and Treatment (scratch)' sheet.			
+A74	s	MAM children who would have received gov treatment			
+B74	n	0	0		
+E74	s	See 'Mortality and Treatment (scratch)' sheet.			
+A75	s	SAM children who would have received gov treatment			
+B75	n	535.31746031746	0		
+E75	s	See 'Mortality and Treatment (scratch)' sheet.			
+A77	s	Deaths averted			
+A78	s	Annual number of MAM deaths averted			
+B78	n	0	0	=(B72*B62)+(B74*(B62-B56))	
+E78	s	Calculation from GW.			
+A79	s	Annual number of SAM deaths averted			
+B79	n	1613.609226	0	=(B73*B63)+(B75*(B63-B57))	
+E79	s	Calculation from GW.			
+A80	s	IV/EV adjustment - socioeconomic confounding			
+B80	n	0.8	0%		
+A81	s	IV/EV adjustment - treatment in historical cohorts			
+B81	n	1.1	0%		
+A82	s	IV/EV adjustment - rough categories			
+B82	n	1.1	0%		
+A83	s	IV/EV adjustment - lower SAM recovery rates			
+B83	n	0.93	0%		
+A84	s	Total - Internal and external validity adjustments			
+B84	n	0.90024	0.00%	=product(B80:B83)	
+E84	s	Calculation from GW.			
+A85	s	Annual number of MAM deaths averted, adjusted			
+B85	n	0	0	=B$84*B78	
+A86	s	Annual number of SAM deaths averted, adjusted			
+B86	n	1452.63557	0	=B$84*B79	
+A88	s	Units of value			
+A89	s	Annual units of value from mortality reduction			
+B89	n	170702.9827	#,##0.00	=B26*sum(B85:B86)	
+E89	s	For reference, quick + dirty model has 37,045 units of value (when adjusted for change in # of patients from modeling caseload over 3 years rather than 1 year).			
+A91	s	Development Effects			
+E91	s	Notably, effects of deworming are not included at all, which seems wrong.			
+A92	s	Adjustment for children changing from government treatment to Taimaka treatment			
+B92	n	0.08840385319	0%	=(B63-B57)/B63	
+E92	s	GW calculation.			
+A93	s	Units of value per child going from no treatment to Taimaka treatment, developmental effects			
+B93	n	0.1368	0.00	=B30	
+E93	s	See moral weights inputs.			
+A94	s	Units of value per child going from gov treatment to Taimaka treatment, developmental effects			
+B94	n	0.01209364712	0.00	=B93*B92	
+E94	s	Calculation from GW.			
+A95	s	Total units of value from development effects			
+B95	n	3182.242512	0.00	=B93*(B72+B73)+B94*(B74+B75)	
+E95	s	Calculation from GW.			
+A96	s	Internal and external validity adjustment			
+B96	n	0.33218856	0.00%	=B44*B84	
+E96	s	Calculation from GW. Less of an adjustment b/c our ceiling analysis is different b/c includes our data.			
+A97	s	Adjusted total units of value from development effects			
+B97	n	1057.104558	0.00	=B95*B96	
+A99	s	Vaccination Benefits			
+E99	s	GW models two kinds of vaccination benefits - (1) kids getting vaccinated who otherwise would not have, and (2) kids getting vaccinated earlier than they otherwise would have (but who would have been vaccinated anyway). Our data on our impact on vaccinations unfortunately isn't great, so I don't feel comfortable modeling both of these. Instead, I model just pathway (1), b/c I think it is very reasonable to extrapolate some benefit from our vaccination work in this area from anecdotal evidence + evidence from other NGOs (b/c we do the same things they do).			
+A100	s	Benefits in children who would not have been vaccinated in the absence of Taimaka's program			
+A101	s	Percentage of total cases who are <24 months old			
+B101	n	0.8415	0.00%	=B17+B18	
+E101	s	See inputs.			
+A102	s	Percentage point increase in ultimate vaccination rate of cohort (ALIMA 1000 days Niger)			
+B102	n	0.0491	0.00%		
+E102	s	This is the vaccination benefits ALIMA saw in its 1000 days program in Niger. GW scales this to a higher effect size in Nigeria b/c baseline vaccination coverage in Nigeria is lower, but I don't see a principled reason why effect size would be larger as a result, so I don't do this.			
+A103	s	Discount on effect size b/c Taimaka does not implement 1k days-style continuum of care			
+B103	n	0.5	0%		
+E103	s	This effect size is not from ALIMA's pure malnutrition treatment program. It is instead for a focused first 1000 days program, with care beyond just acute malnutrition. They will see the child at more points over the course of first two years of life, in my expectation. Also discounting b/c I think our TOs are not always great about checking vaccinations on follow-ups. Highly uncertain about what the correct size of this discount is.			
+A104	s	Adjusted effect size, vaccination rate increase			
+B104	n	0.02455	0.00%	=B102*B103	
+A105	s	Number of additional children vaccinated (fully vaccinated equivalents)			
+B105	n	490.6470938	0.00	=B104*B101*sum(B72:B75)	
+E105	s	GW models all 0-23 months children in Kaita LGA (catchment area) b/c of general ALIMA programming. We provide more targeted services, so I only model kids who receive treatment as potential beneficiaries. Notably I don't make any adjustments for kids who would otherwise receive government treatment. I think this is probably mostly reasonable b/c I'm not sure gov treatment is doing care linkages, but probably not wholly justified, so an overestimate of effect here most likely.			
+A106	s	Number of additional children vaccinated (fully vaccinated equivalents), annualized			
+B106	n	327.0980625	0.00	=B105/1.5	
+E106	s	GW divides by 2, on the logic that cohort they are analyzing are 0-2 years, and so annual effect is half of that. Maybe makes sense when they are modeling entire catchment area. In our case, only modeling program beneficiaries, and not all 2 year olds are going to be repeat cases of kids we would have gotten as 1 year olds the year before, so dividing by 2 doesn't make sense I don't think. Assume that 50% of 2 year olds are repeats (I think that is too high of an assumption but is conservative at least), and so divide by 1.5.			
+A107	s	Units of value per child fully vaccinated equivalent, New Incentives			
+B107	n	4.08			
+A108	s	Double-counting adjustment for vaccination benefits			
+B108	n	0.76825	0.00%		
+E108	s	See 'Vaccination Benefits (Scratch)' sheet.			
+A109	s	Units of value from additional vaccination			
+B109	n	1025.275793	0.00	=B108*B107*B106	
+E109	s	Calculation from GW.			
+A110	s	Adjustment for New Incentives presence in Gombe			
+B110	n	0.5	0%		
+E110	s	New Incentives operates in Gombe, and so thus should be getting some credit for these vaccinations as well. Unclear to me how much. Highly uncertain about size of this discount. Could see an argument for putting the discount positive as well, b/c we're linking kids to their program that they wouldn't otherwise receive. Not clear.			
+A111	s	Adjusted total units of value from additional vaccination			
+B111	n	512.6378965	0.00	=B109*B110	
+A113	s	Malaria Treatment Benefits			
+E113	s	This section is pretty rough, in GW's own words. They did not prioritize improving b/c accounts for a small portion of total benefits, and so I have not either.			
+A114	s	Annual malaria mortality rate in children under 5, 2019			
+B114	n	0.00279	0.00%		
+E114	s	From IHME source GW used, but for Gombe			http://ihmeuw.org/5w1p
+A115	s	Annual expected deaths due to malaria in cohort treated for malnutrition			
+B115	n	66.2625	0.00	=B114*sum(B72:B75)	
+E115	s	Calculation from GW.			
+A116	s	Percent reduction in probability of malaria death due to test-and-treat for malaria			
+B116	n	0.25	0%		
+A117	s	Annual number of malaria deaths averted			
+B117	n	16.565625	0.00	=B115*B116	
+E117	s	Calculation from GW.			
+A118	s	Annual units of value from malaria testing and treatment			
+B118	n	1946.669664	0.00	=B117*B26	
+E118	s	Calculation from GW.			
+A120	s	Downside and Excluded Effects Adjustments			
+A121	s	Total units of value			
+B121	n	174219.3948	#,##0.00	=B89+B97+B111+B118	
+E121	s	Calculation from GW.			
+A122	s	Downside adjustments			
+B122	n	0.8	0%		
+E122	s	Same as used by GW for ALIMA, have no reason to expect they would analyze us differently. See 'Downside adjustment' sheet of main GW model for details on calculation.			
+A123	s	Excluded effects			
+B123	n	1.2	0%		
+E123	s	Same as used by GW for ALIMA in Nigeria, our programs are substantially similar enough that I would expect these to be the same. They do include a small 0.1% adjustment upwards for mortality averted in <6 months cases. Say this is from an unpublished analysis - would be very interested to see what they were analyzing and why it is so low. See 'Excluded effects' sheet of main GW model for details on calculation.			
+A124	s	Total units of value after downside / excluded effects			
+B124	n	167250.619	#,##0.00	=B121*B122*B123	
+A126	s	Costs			
+A127	s	Total program costs			
+B127	n	2196500	"$"#,##0.00	=B33*sum(B66:B69)	
+A129	s	Leverage and Funging Adjustments			
+E129	s	These are adjustments to account for the counterfactual value of spending that is caused by the presence of the treatment program - both where that money would go if the treatment program did not exist and the value of the spending on the program caused by the program existing			
+A130	s	Government cost - per child going from no treatment to Taimaka treatment			
+B130	n	13.61	"$"#,##0.00		
+E130	s	GW estimates this number as 33% of ALIMA's cost per child treated (excluding RUTF, etc.). In our case, I think this is probably quite high -> I don't think the Gombe state government is paying this amount for every child that we treat, but using this estimate for the sake of having an estimate and for mirroring GW. I just take the cost from the ALIMA CEA, instead of doing 33% of our costs, because our costs include RUTF, etc., and I don't think GSG would be paying more than Katsina state gov (in fact I think KSG is probably spending way more, so this is probably a large overesetimate).			
+A131	s	Government cost - additional cost per child going from gov treatment to Taimaka treatment			
+B131	n	12.94848751	"$"#,##0.00	=average(B57/B63,B56/B62)*B130	
+E131	s	GW estimates this number with the ratio between treatment effect for gov vs. NGO, but using Roodman's direct statistics. To stay true to their methodology, I estimate it using the difference between corrected mortality reduction %s, accounting for the adjustments I make for GSG treatment program quality.			
+A132	s	Total government spending caused by Taimaka treatment program existing			
+B132	n	322883.3808	"$"#,##0.00	=B130*sum(B72:B73)+B131*sum(B74:B75)	
+E132	s	GW calculation. Again, this strikes me as high for Gombe, but not sure I have a better estimate that I could support to GW, just my gut here.			
+A134	s	Total expenditure attributable to different actors:			
+A135	s	Taimaka			
+B135	n	2196500	"$"#,##0.00	=B127	
+E135	s	In reality, this is funding from a notional funder like GW, channeled through Taimaka.			
+A136	s	Government			
+B136	n	322883.3808	"$"#,##0.00	=B132	
+E136	s	Causally downstream of Taimaka's spending - i.e., is spent b/c Taimaka is spending money on treatment program.			
+A137	s	Total expenditures			
+B137	n	2519383.381	"$"#,##0.00	=B135+B136	
+E137	s	No funding from UNICEF or other philanthropic funders, as in GW model, b/c we would be getting our RUTF using unrestricted funding, just part of our normal costs.			
+A139	s	Units of value generated per dollar spent, before accounting for leverage/funging			
+B139	n	0.06638553714	#,##0.00	=B124/B137	
+E139	s	Calculation from GW.			
+A141	s	Counterfactual value of actor spending (in units of value/$)			
+A142	s	Government			
+B142	n	0.00507103855650081	0.00000		
+A143	s	Other philanthropic funders			
+B143	n	0.0179035899768155	0.00000		
+A145	s	If Taimaka did not run its treatment program, what is the probably of other scenarios obtaining?			
+E145	s	GW also adds a third scenario, "government would run the treatment program themselves," but put a 0% probability on it, so I don't bother to model it here.			
+A146	s	Scenario 1: Some other NGO/philanthropic funder would run/fund the treatment program			
+B146	n	0.25	0%		
+A147	s	Scenario 2: Treatment program does not take place			
+B147	n	0.75	0%		
+A149	s	Scenario 1 - some other org/funder does treatment program			
+E149	s	Assumes they do it just as well w/ same costs			
+A150	s	Change in this org/funder's spending (that is spent on treatment program)			
+B150	n	2196500	#,##0.00	=B135	
+E150	s	Calculation from GW. Assumption is that they just take over Taimaka's costs.			
+A151	s	Upside (units of value) - this org/funder will spend money on this treatment program			
+B151	n	145815.8323	#,##0.00	=B139*B150	
+E151	s	Calculation from GW.			
+A152	s	Downside (units of value) - this org/funder will not spend money on whatever they otherwise would have spent money on			
+B152	n	-39325.23538	#,##0.00	=-B150*B143	
+E152	s	Calculation from GW.			
+A153	s	Net change in units of value from other spending in this scenario			
+B153	n	106490.5969	#,##0.00	=B151+B152	
+E153	s	Calculation from GW (though structured differently to make clearer to understand). Positive, b/c this program is more valuable than the counterfactual this other org/funder would spend money on			
+A154	s	Net units of value in this scenario			
+B154	n	39325.23538	#,##0.00	=(B135/B137)*B124-B153	
+A156	s	Scenario 2 - treatment program does not take place			
+A157	s	Change in government's spending (that is not spent on treatment program)			
+B157	n	322883.3808	"$"#,##0.00	=B136	
+E157	s	Calculation from GW. Because treatment program doesn't happen, government spends this money on something else.			
+A158	s	Upside (units of value) - government will spend this money on some other program			
+B158	n	1637.354073	#,##0.00	=B157*B142	
+E158	s	Calculation from GW.			
+A159	s	Downside (units of value) - government will not spend money on this treatment program			
+B159	n	-21434.78667	#,##0.00	=-B157*B139	
+E159	s	Calculation from GW.			
+A160	s	Net change in units of value from other spending in this scenario			
+B160	n	-19797.4326	#,##0.00	=B158+B159	
+E160	s	Calculation from GW (though structured differently to make clearer to understand). Negative, b/c this program is more valuable than the counterfactual government would spend money on			
+A161	s	Net units of value in this scenario			
+B161	n	165613.2649	#,##0.00	=(B135/B137)*B124-B160	
+A163	s	Overall units of value, weighted by probability of each scenario			
+B163	n	134041.2575	#,##0.00	=B154*B146+B147*B161	
+E163	s	Units of value, adjusted for leverage and funging.			
+A165	s	Results			
+A166	s	Units of value per dollar donated			
+B166	n	0.06102492945	#,##0.00	=B163/B127	
+E166	s	Calculation from GW.			
+A167	s	Total units of value per $10,000 donated			
+B167	n	610.2492945	0.00	=10000*B166	
+E167	s	Calculation from GW.			
+A168	s	Units of value per $10,000 donated, GiveDirectly			
+B168	n	33.5			
+A169	s	Cost-effectiveness in multiples of GiveDirectly			
+B169	n	18.21639685	0.0	=B167/B168	
+E169	s	Calculation from GW.			

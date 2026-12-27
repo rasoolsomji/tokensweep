@@ -1,0 +1,114 @@
+cell	type	value	format	formula	link
+A1	s	Calculating the benefits for existing children of fewer unintended births			
+A3	s	Estimates of effect on years of schooling for existing children			
+B3	s	Bougma et al (2023)			https://doi.org/10.1007/s13524-014-0355-0
+C3	s	Kugler and Kumar (2017)			https://doi.org/10.1007/s13524-017-0575-1
+D3	s	Notes Bougma			
+E3	s	Notes Kugler and Kumar			
+A4	s	Effect of number of children on years of schools (unadjusted)			
+B4	n	0.99		=0.99	
+C4	n	0.79			
+D4	s	Refer to Table 4 of Bougma et al (2023), Number of siblings, Instrumented			
+E4	s	Refer to Table 4; Column 4 of Kugler and Kumar (2017)			
+A5	s	Adjustment for internal validity			
+B5	n	0.6			
+C5	n	0.6			
+D5	s	GiveWell guesstimate. The instrumental variables (IVs) have issues (there may be violations of the exclusion restriction where subfecundity or child gender is correlated with the outcome). IV-type studies are also more prone to publication bias since they are not pre-registered, which is why we make a downward adjustment.			
+E5	s	GiveWell guesstimate. The instrumental variables (IVs) have issues (there may be violations of the exclusion restriction where subfecundity or child gender is correlated with the outcome). IV-type studies are also more prone to publication bias since they are not pre-registered, which is why we make a downward adjustment.			
+A6	s	Effect of number of children on years of schools (adjusted)			
+B6	n	0.594	0.00	=B4*B5	
+C6	n	0.474	0.00	=C4*C5	
+D6	s	Calculation			
+E6	s	Calculation			
+A7	s	Average effect of number of children on years of schools (adjusted)			
+B7	n	0.534	0.00	=average(B6,C6)	
+D7	s	Calculation			
+E7	s	Calculation			
+A10	s	Alternative method			
+C10	s	Notes			
+A11	s	Increases in household resources for existing household members due to fewer unwanted births			
+A12	s	Number of unwanted births averted per year of modern contraception			
+B12	n	0.04914505053	0.000	=Model!B13	
+C12	s	Refer to "Model" sheet			
+A13	s	Household size counterfactually (without use of contraception)			
+B13	n	4.65	0.0	='Household size'!B20	
+C13	s	Calculation: Refer to "Household size" sheet. Using median of household sizes across 14 LMICs. This might be too low if contraceptive users live in larger than average households.			
+A14	s	Household size with contraception			
+B14	n	3.855151657	0.0	='Household size'!B20-'Pregnancies averted'!C24	
+C14	s	Calculation: Subtract the number of births averted by contraception from typical household size			
+A16	s	Effect from year 0-13 of averted unwanted birth			
+A17	s	Number of years this persists			
+B17	n	13			
+C17	s	GiveWell guesstimate. This is a rough guess. \nWe assume at some point children start contributing to the household and that benefits in terms of increased consumption are concentrated at younger ages. We assume that having an additional child does not increase overall household resources for the first 13 years of the child’s life. \nOur logic is that children are unlikely to substantially contribute to household resources before the age of 13. We think that older children may start contributing by e.g., taking care of younger children or helping with family business/farm, so that they are net neutral from 13-20. We’re highly uncertain about this estimate since we did not look into it in-depth. 			
+A18	s	Effect on ln(consumption)	#,##0.00		
+B18	n	0.187456873	#,##0.00	=ln(1/B14)-ln(1/B13)	
+C18	s	Calculation			
+A19	s	Discount rate			
+B19	n	0.04	0%		
+C19	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A20	s	Units of value per increase in ln(consumption)			
+B20	n	1.442695041	0.00	=1/ln(2)	
+C20	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A21	s	Units of value per household member per averted unwanted birth			
+B21	n	2.70054957	#,##0.0	=pv(B19,B17,-B18*B20)	
+C21	s	Calculation			
+A22	s	Units of value per averted unwanted birth			
+B22	n	10.41102815	#,##0.0	=B21*B14	
+C22	s	Calculation			
+A24	s	Effect from year 20-54 of averted unwanted birth			
+A25	s	Number of years this persists			
+B25	n	34	#,##0	=54-20	
+C25	s	Calculation			
+A26	s	Effect on ln(consumption)	#,##0.00		
+B26	n	-0.1310282624	#,##0.00	=-ln(1.14)	
+C26	s	Based on James Snowden moral weights calculations. Note: While this spreadsheet is considered out of date, we continue to rely on certain calculation which we have not yet updated.			https://docs.google.com/spreadsheets/d/1FWqr1sp5asEwLQVpgicT2us-HZv44AuOEzLO86ZHXYE/edit?gid=1266107896
+A27	s	Average number of years between intervention and the beginning of this phase\n			
+B27	n	20	#,##0		
+C27	s	GiveWell guesstimate that household members become net contributors to resources by age 20.			
+A28	s	Discount rate			
+B28	n	0.04	0%	=B19	
+C28	s	Source: GiveWell's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit?gid=1087538420
+A29	s	Benefit on one year's income (discounted back because of delay)			
+B29	n	-0.05979958855	#,##0.00	=(B26)/(1+B28)^B27	
+C29	s	Calculation			
+A30	s	Present value of income in terms of ln(consumption) 			
+B30	n	-1.145021333	#,##0.00	=pv(B28,B25,-B29,,1)	
+C30	s	Calculation			
+A31	s	Household size			
+B31	n	3.855151657	#,##0.0	=B14	
+C31	s	See above			
+A32	s	Units of value per unwanted birth			
+B32	n	-6.368389012	#,##0.00	=B30*B31*B20	
+C32	s	Calculation			
+A34	s	Effect from year 65-85 of averted unwanted birth			
+A35	s	Number of years this persists			
+B35	n	20	#,##0	=85-65	
+C35	s	Calculation			
+A36	s	Effect on ln(consumption)	#,##0.00		
+B36	n	0.1570037488	#,##0.00	=ln(1.17)	
+C36	s	Based on James Snowden moral weights calculations. Note: While this spreadsheet is considered out of date, we continue to rely on certain calculation which we have not yet updated.			https://docs.google.com/spreadsheets/d/1FWqr1sp5asEwLQVpgicT2us-HZv44AuOEzLO86ZHXYE/edit?gid=1266107896
+A37	s	Average number of years between intervention and the beginning of this phase			
+B37	n	65	#,##0	=65	
+C37	s	GiveWell guesstimate that household members become a net drain on household resources by age 65.			
+A38	s	Discount rate			
+B38	n	0.04	0%	=B28	
+C38	s	See above.			
+A39	s	Benefit on one year's income (discounted back because of delay between intervention and working for income)\n			
+B39	n	0.01226713	#,##0.00	=(B36)/(1+B38)^B37	
+C39	s	Calculation			
+A40	s	Present value of income per affected child in terms of ln(consumption) 			
+B40	n	0.1733828721	#,##0.00	=pv(B38,B35,-B39,,1)	
+C40	s	Calculation			
+A41	s	Household size			
+B41	n	3.855151657	#,##0.0	=B31	
+C41	s	See above			
+A42	s	Units of value per unwanted birth			
+B42	n	0.9643222757	#,##0.00	=B40*B41*B20	
+C42	s	Calculation			
+A44	s	Effect from years 0-85 of averted unwanted birth			
+A45	s	Total units of value per unwanted birth			
+B45	n	5.006961414	#,##0.00	=B22+B32+B42	
+C45	s	Calculation			
+A46	s	Units of value from more resources for existing children due to fewer unwanted births			
+B46	n	0.2460673717	0.00	=B45*B12	
+C46	s	Calculation			

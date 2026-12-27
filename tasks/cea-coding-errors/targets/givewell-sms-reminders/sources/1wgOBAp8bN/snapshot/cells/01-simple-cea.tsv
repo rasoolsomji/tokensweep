@@ -1,0 +1,274 @@
+cell	type	value	format	formula	link
+G1	s	High coverage districts			
+H1	s	Low coverage districts			
+D2	s	unit			
+E2	s	type			
+F2	s	Overall			
+G2	s	ZM			
+H2	s	ZM + mCCTs			
+A3	s	Simple CEA			
+B5	s	Population			
+C6	s	Full cohort of those eligible for the program			
+D6	s	number			
+E6	s	input	0		
+F6	n	1000	#,##0	='CEA Main'!B4	
+C7	s	Percent of cohort in each group			
+D7	s	%			
+E7	s	calc			
+G7	n	0.5216718776	0%	='CEA Main'!B5	
+H7	n	0.4783281224	0%	='CEA Main'!C5	
+C8	s	Cohort in each group			
+D8	s	number			
+E8	s	calc			
+G8	n	521.6718776	#,##0	=G7*F6	
+H8	n	478.3281224	#,##0	=H7*F6	
+B9	s	Cost			
+C10	s	Cost per child reached for org			
+D10	s	$			
+E10	s	input			
+G10	n	2.824339887	"$"#,##0.00	='CEA Main'!B50	
+H10	n	11.16482418	"$"#,##0.00	='CEA Main'!C50	
+C11	s	Cost per cohort for org			
+D11	s	$			
+E11	s	calc			
+F11	n	6813.828081	"$"#,##0	=SUM(G11:H11)	
+G11	n	1473.378692	"$"#,##0	=G10*G8	
+H11	n	5340.449389	"$"#,##0	=H10*H8	
+B12	s	Under-five mortality benefits			
+C13	s	Total increase in vaccination rates due to SMS reminders, weighted by vaccines' contribution to deaths (percentage points)			
+D13	s	%			
+E13	s	input			
+F13	s	-			
+G13	n	0.03109990004	0.0%	='CEA Main'!B26	
+H13	n	0.03945898105	0.0%	='CEA Main'!C24	
+C14	s	Total increase in vaccination rates due to mCCTs, weighted by vaccines' contribution to deaths  (percentage points)			
+D14	s	%			
+E14	s	input			
+F14	s	-			
+G14	s		0.0%	='CEA Main'!B27	
+H14	n	0.09702022412	0.0%	='CEA Main'!C25	
+C15	s	Number of additional children vaccinated as a result of the program			
+D15	s	%			
+E15	s	calc			
+F15	n	81.5057852	#,##0	=SUM(G15:H15)	
+G15	n	16.22394324	#,##0	=G13*G8	
+H15	n	65.28184196	#,##0	=(H13+H14)*H8	
+C16	s	Probability that an unvaccinated child will die of vaccine-preventable causes before age 5			
+D16	s	%			
+E16	s	input			
+G16	n	0.01632017787	0.0%	='CEA Main'!B21	
+H16	n	0.02398212074	0.0%	='CEA Main'!C21	
+C17	s	Effect of vaccination on under-five deaths attributable to vaccine-preventable disease			
+D17	s	%			
+E17	s	input			
+G17	n	0.669616753	0%	='CEA Main'!B13	
+H17	n	0.669616753	0%	='CEA Main'!C13	
+C18	s	Number of deaths averted before age five			
+D18	s	#			
+E18	s	calc			
+F18	n	1.225649534	#,##0.0	=SUM(G18:H18)	
+G18	n	0.1772995432	#,##0.0	=G15*G16*G17	
+H18	n	1.04834999	#,##0.0	=H15*H16*H17	
+B19	s	Initial cost-effectiveness estimate			
+C20	s	Cost per under-five death averted			
+D20	s	$			
+E20	s	calc			
+G20	n	8310.109915	"$"#,##0	=G10*G8/G18	
+H20	n	5094.147411	"$"#,##0	=H10*H8/H18	
+C21	s	Moral value of averting the death of a person under age five			
+D21	s	UoV			
+E21	s	input			
+F21	n	116	0	='Moral weights'!B2	
+G21	n	116	0	=F21	
+H21	n	116	0	=F21	
+C22	s	Initial cost-effectiveness in terms of multiples of GiveDirectly's unconditional cash transfer program			
+D22	s	xcash			
+E22	s	calc			
+F22	n	6.228569499	0.0	=(G22*G11+H22*H11)/F11	
+G22	n	4.166836062	#,##0.0	=(G18*$F21)/G11/'CEA Main'!B63	
+H22	n	6.797381952	#,##0.0	=(H18*$F21)/H11/'CEA Main'!C63	
+B23	s	Adjustments for other benefits (as a % of under 5 deaths)			
+C24	s	Adjustment to account for mortalities averted after age 5			
+D24	s	%			
+E24	s	input			
+G24	n	0.2237168096	0%	='CEA Main'!B34/'CEA Main'!B31	
+H24	n	0.2237168096	0%	='CEA Main'!C34/'CEA Main'!C31	
+C25	s	Adjustment to account for developmental benefits (long-term income increases)			
+D25	s	%			
+E25	s	input			
+G25	n	0.2651394585	0%	='CEA Main'!B36/'CEA Main'!B31	
+H25	n	0.2651394585	0%	='CEA Main'!C36/'CEA Main'!C31	
+C26	s	Adjustment to account for consumption benefits			
+D26	s	%			
+E26	s	input			
+G26	n	0	0%	='CEA Main'!B38/'CEA Main'!B31	
+H26	n	0.04223823367	0%	='CEA Main'!C38/'CEA Main'!C31	
+B27	s	Percentage of program impact coming from different benefits			
+C28	s	Mortalities averted before age five			
+D28	s	%			
+E28	s	input			
+G28	n	0.6716565067	0%	=1-SUM(G29:G31)	
+H28	n	0.6531275495	0%	=1-SUM(H29:H31)	
+C29	s	Mortalities averted after age five			
+D29	s	%			
+E29	s	input			
+G29	n	0.1502608508	0%	=(G24)/(1+G24+G25+G26)	
+H29	n	0.1461156116	0%	=(H24)/(1+H24+H25+H26)	
+C30	s	Developmental benefits (long-term income increases)			
+D30	s	%			
+E30	s	input			
+G30	n	0.1780826425	0%	=G25/(1+G24+G25+G26)	
+H30	n	0.1731698848	0%	=H25/(1+H24+H25+H26)	
+C31	s	Consumption benefits			
+D31	s	%			
+E31	s	input			
+G31	n	0	0%	=G26/(1+G24+G25+G26)	
+H31	n	0.02758695406	0%	=H26/(1+H24+H25+H26)	
+B32	s	Additional adjustments			
+C33	s	Adjustment for additional program benefits and downsides			
+D33	s	%			
+E33	s	input			
+F33	n	0.223	0%	='CEA Main'!B42	
+G33	n	0.223	0%	=F33	
+H33	n	0.223	0%	=F33	
+C34	s	Adjustment for grantee-level factors			
+D34	s	%			
+E34	s	input			
+F34	n	-0.07	0%	='CEA Main'!B43	
+G34	n	-0.07	0%	=F34	
+H34	n	-0.07	0%	=F34	
+C35	s	Adjustment for leverage			
+D35	s	%			
+E35	s	input			
+G35	n	-0.120371285	0%	=LeverageFunging!B115/LeverageFunging!B111	
+H35	n	-0.05594824187	0%	=LeverageFunging!C115/LeverageFunging!C111	
+C36	s	Adjustment for funging			
+D36	s	%			
+E36	s	input			
+G36	n	-0.1178274253	0%	=SUM(LeverageFunging!B112:B113)/LeverageFunging!B111	
+H36	n	-0.07072493664	0%	=SUM(LeverageFunging!C112:C113)/LeverageFunging!C111	
+B37	s	Final cost-effectiveness estimate			
+C38	s	Final cost-effectiveness in terms of multiples of GiveDirectly's unconditional cash transfer program			
+D38	s	xcash			
+E38	s	calc			
+F38	n	9.264793619	0.0	=((G38*G11)+(H11*H38))/F11	
+G38	n	5.375393934	#,##0.0	=G22/G28*(1+$F33)*(1+$F34)*(1+SUM(G35:G36))	
+H38	n	10.33784163	#,##0.0	=H22/H28*(1+$F33)*(1+$F34)*(1+SUM(H35:H36))	
+C39	s	Final cost per under 5 life saved			
+D39	s	$			
+E39	s	calc			
+G39	n	7837.449097	"$"#,##0	=G11/(G18*(1+G24)*(1+G33)*(1+G34)*(1+SUM(G35:G36)))	
+H39	n	4190.871825	"$"#,##0	=H11/(H18*(1+H24)*(1+H33)*(1+H34)*(1+SUM(H35:H36)))	
+C40	s	Difference compared to final estimates from main CEA			
+F42	s	Best Guess for 25th / 75th percentiles for key inputs			
+N42	s	Implied overall CE from 25/75th			
+F43	s	25th			
+G43	s	Best Guess			
+H43	s	75th			
+J43	s	25th			
+K43	s	Best Guess			
+L43	s	75th			
+N43	s	25th			
+O43	s	Best Guess			
+P43	s	75th			
+R43	s	25th			
+S43	s	Best Guess			
+T43	s	75th			
+F44	s	High coverage districts			
+G44	s	High coverage districts			
+H44	s	High coverage districts			
+J44	s	Low coverage districts			
+K44	s	Low coverage districts			
+L44	s	Low coverage districts			
+N44	s	High coverage districts			
+O44	s	High coverage districts			
+P44	s	High coverage districts			
+R44	s	Low coverage districts			
+S44	s	Low coverage districts			
+T44	s	Low coverage districts			
+D45	s	unit			
+E45	s	type			
+F45	s	ZM only			
+G45	s	ZM only			
+H45	s	ZM only			
+J45	s	ZM + mCCTs			
+K45	s	ZM + mCCTs			
+L45	s	ZM + mCCTs			
+N45	s	ZM only			
+O45	s	ZM only			
+P45	s	ZM only			
+R45	s	ZM + mCCTs			
+S45	s	ZM + mCCTs			
+T45	s	ZM + mCCTs			
+B46	s	Cost			
+C47	s	Cost per child reached for org			
+D47	s	$			
+E47	s	input			
+F47	n	3.8	"$"#,##0.00		
+G47	n	2.824339887	"$"#,##0.00	=G10	
+H47	n	1.8	"$"#,##0.00		
+J47	n	14	"$"#,##0.00		
+K47	n	11.16482418	"$"#,##0.00	=H10	
+L47	n	8	"$"#,##0.00		
+N47	n	8.54697162060652	#,##0.0		
+O47	n	9.264793619	#,##0.0	=$F$38	
+P47	n	9.96732513787113	#,##0.0		
+R47	n	7.65951510112723	#,##0.0		
+S47	n	9.264793619	#,##0.0	=$F$38	
+T47	n	11.8071668670553	#,##0.0		
+B48	s	Under-five mortality benefits			
+C49	s	Total increase in vaccination rates due to SMS reminders, weighted by vaccines' contribution to deaths (percentage points)			
+D49	s	%			
+E49	s	input			
+F49	n	0.015	0.0%		
+G49	n	0.03109990004	0.0%	=G13	
+H49	n	0.045	0.0%		
+J49	n	0.02	0.0%		
+K49	n	0.03945898105	0.0%	=H13	
+L49	n	0.06	0.0%		
+N49	n	8.58692501781852	#,##0.0		
+O49	n	9.264793619	#,##0.0	=$F$38	
+P49	n	9.70231592509258	#,##0.0		
+R49	n	8.03783787141043	#,##0.0		
+S49	n	9.264793619	#,##0.0	=$F$38	
+T49	n	10.3970087801867	#,##0.0		
+C50	s	Total increase in vaccination rates due to mCCTs, weighted by vaccines' contribution to deaths  (percentage points)			
+D50	s	%			
+E50	s	input			
+J50	n	0.07	0.0%		
+K50	n	0.09702022412	0.0%	=H14	
+L50	n	0.12	0.0%		
+O50	n	9.264793619	#,##0.0	=$F$38	
+R50	n	7.64914261615201	0.0		
+S50	n	9.264793619	#,##0.0	=$F$38	
+T50	n	10.561059587975	#,##0.0		
+C51	s	Probability that an unvaccinated child will die of vaccine-preventable causes before age 5			
+D51	s	%			
+E51	s	input			
+F51	n	0.006	0.0%		
+G51	n	0.01632017787	0.0%	=G16	
+H51	n	0.026	0.0%		
+J51	n	0.012	0.0%		
+K51	n	0.02398212074	0.0%	=H16	
+L51	n	0.036	0.0%		
+N51	n	8.4543296579858	#,##0.0		
+O51	n	9.264793619	#,##0.0	=$F$38	
+P51	n	9.87132997066687	#,##0.0		
+R51	n	5.17389263300438	#,##0.0		
+S51	n	9.264793619	#,##0.0	=$F$38	
+T51	n	13.2091081845262	#,##0.0		
+C52	s	Effect of vaccination on under-five deaths attributable to vaccine-preventable disease			
+D52	s	%			
+E52	s	input			
+F52	n	0.55	0%		
+G52	n	0.669616753	0%	=G17	
+H52	n	0.79	0%		
+J52	n	0.55	0%	=F52	
+K52	n	0.669616753	0%	=H17	
+L52	n	0.79	0%	=H52	
+N52	n	8.97896188297183	#,##0.0		
+O52	n	9.264793619	#,##0.0	=$F$38	
+P52	n	9.39339053117126	#,##0.0		
+R52	n	7.75121582457373	#,##0.0		
+S52	n	9.264793619	#,##0.0	=$F$38	
+T52	n	10.6290038830451	#,##0.0		

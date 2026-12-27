@@ -1,0 +1,29 @@
+# Notes: Consultation type BOTEC
+
+- **B2**: This data is already adjusted for double counting, see 'number treated estimate' page. It comes from ALIMA's lifeboat data, but is sense checked via their 2024 records.
+- **C2**: ACT - Artemisinin-based combination therapies, a common treatment for malaria These figures are based on an uncertain internal analysis.
+- **H2**: Assumes only people who actually have the condition in question stand to benefit
+- **D3**: Guess, based on a number of sources: 1. An internal analysis estimated 0.64% untreated CFR for malaria across all age groups, and our best estimate is that this is ~1.3x higher for under-5's (0.9%). But this is for the population with malaria as a whole, not just people seeking care (who we assume are generally more ill). 2. Our SMC IR reports that 0.67% of children die from malaria annually. If we assume that ~20% of children in SMC countries would otherwise get malaria each year, I think this implies CFR of ~3.35% (0.67% x (100%/20%)). We are unsure why this is so much higher than our internal analysis. https://www.givewell.org/international/technical/programs/seasonal-malaria-chemoprevention#How_GiveWell_estimates_cost-effectiveness 3. A separate internal analysis suggests 2.5%. 0.05% of under 5 malaria cases progressing to severe malaria, and 50% of those proving fatal (this could be a lower bound since it's for all malaria rather than people seeking treatment) 4. Literature estimate: 'experts estimate mortality in untreated children <2 years old with uncomplicated P. falciparum malaria to be 5%, and in untreated 2-5 year olds to be 2%' https://pmc.ncbi.nlm.nih.gov/articles/PMC3231887/#:~:text=They%20found%20that%20experts%20estimated,year%20olds%20to%20be%202%25. 5. Comparison to other sources: it would be surprising to me if the CFR is significantly lower than for diarrhea.
+- **F3**: We assume that if the system were to lose their pediatric department (ALIMA) and 2/3s of their overall staff capacity, they would shift some of the existing capacity away from adult care to ensure some pediatric service is still offered.
+- **D4**: Our CHAI ORS CEA estimates a mortality rate of 1.3% among children who do not use ORS. https://docs.google.com/spreadsheets/d/1QEV70C-r6k_UoQGlmMd71RVocYRaH2McT4fMbbsIO0o/edit?gid=1588179963#gid=1588179963&range=B9
+- **E4**: From our CHAI ORS CEA https://docs.google.com/spreadsheets/d/1QEV70C-r6k_UoQGlmMd71RVocYRaH2McT4fMbbsIO0o/edit?gid=1588179963#gid=1588179963&range=B10
+- **D5**: Estimate, I assume it's similar to diarrhea but slightly higher. I couldn't find any sources for an untreated case fatality rate.
+- **E5**: Efficacy of amoxicillin, used our CEA for R4D https://docs.google.com/spreadsheets/d/1q4XLGooV74W-3Or50vtmip-9cmrPzDtB_r5QLZSbYA0/edit?gid=2049083292#gid=2049083292&range=D117
+- **D6**: Very rough estimate. This would include children seeking care for things like TB, fever, anemia, meningitis, UTIs, skin infections
+- **E6**: Guesstimate
+- **F7**: The malnutrition service for both districts is entirely run and staffed by ALIMA, we assume counterfactual access will be very low, and restricted to only those that can buy RUTF on market or very severe inpatient cases.
+- **D8**: IGME data from these regions (Lagone and Chari, Mayo-Tsanaga) gives NMR of 33.85 and 29,6 per 1000 live births https://childmortality.org/all-cause-mortality/analysis?indicator=MRM0&al_indicator=MRM0
+- **E8**: Based on an internal analysis, our KMC estimate is 28% reduction in mortality. We downgraded a bit because this treatment isn't as intense.
+- **F8**: Neonatology service for the region (Mokolo is a tertiary hospital) is run by ALIMA and hospital has no plan/staff to keep it running without them
+- **A9**: The ANC/ deliveries components are split out by under-5s versus over-5s, so I can total the benefits to the mother and child separately. So this row (for under-5) has the mortality benefits for under-5's.
+- **D9**: Estimate, we could not find measures of perinatal mortality for Cameroon. This paper estimates SSA value at around 3%. https://annalsofglobalhealth.org/articles/10.5334/aogh.2348
+- **E9**: Guesstimate. We assume that getting medical care for a delivery reduces risk of newborn death by ~20%
+- **D10**: Estimate, assumed similar to delivery/ neonatal care.
+- **E10**: Subjective estimate, we assume that if there's an effect it's small
+- **F16**: On average we expect the service to lose 2/3s of it's capacity if ALIMA were to close, so approx 1/3rd of patients would be seen
+- **B28**: Perhaps the children who are saved are especially vulnerable for next few years. See our write up . https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/repetitive-saving
+- **B29**: We assume that ALIMA might not reach all children due to unforeseen issues
+- **B30**: Guesstimate, bearing in mind we're already assuming that some children don't have the condition at hand (so aren't receiving benefit).
+- **B31**: The data above is adjusted for double counting, but many children will receive multiple treatments (e.g. CMAM plus ACTs). This is an attempt to adjust for that.
+- **B32**: Guesstimate based on other programs that we've assessed
+- **B33**: Uncertain. ALIMA leads several activities that aren't modelled out here, but are still direct effects. E.g. catching kids up with vaccines, CHWs doing nutrition/ health sensitisation work (I'm skeptical that this has a big effect), WASH, etc. This is an attempt to try and capture this.

@@ -1,0 +1,10 @@
+# Notes: Cost-effectiveness by funding g
+
+- **B2**: You need to specify the exact name of the sheet from which cost-effectiveness estimates are to be pulled in.
+- **C2**: You need to specify the exact name of the sheet from which RFMF estimates are to be pulled in.
+- **D2**: This is necessary to distinguish different funding gaps that have exactly the same name. For each charity, if it has N funding gaps, make sure every integer from 1 to N is included in this column.
+- **E2**: You need to specify the exact name of the column (i.e. country or region or 'overall') from which cost-effectiveness estimates are to be pulled in for a particular funding gap.
+- **G2**: This list reflects our prioritization of funding gaps at the time this model was published. We update our prioritization as donations are made and we learn new information about our top charities' needs and plans. Cost-effectiveness is one factor we use to assess which opportunities are the highest-priority to support. We also consider other factors such as urgency, quality of implementation, and more. If you're a donor interested in supporting the top charity we believe will do the most good at the time your donation is granted, please consider supporting the Maximum Impact Fund: https://www.givewell.org/maximum-impact-fund
+- **Q2**: How much more cost-effective do we estimate this funding gap to be relative to GiveDirectly cash transfers?
+- **R2**: This column displays our current ranking of how we would prioritize allocating additional funding to our top charities' funding gaps, as of the date of the publication of this CEA. (See the "Start here" sheet for this CEA's publication date.) Our views on these funding gaps may change over time. If you're a donor interested in supporting the top charity we believe will do the most good at the time your donation is granted, please consider supporting the Maximum Impact Fund: https://www.givewell.org/maximum-impact-fund
+- **G35**: GiveWell did not assess the END Fund's room for more funding in 2020. See here: https://www.givewell.org/charities/end-fund/November-2020-version#funding

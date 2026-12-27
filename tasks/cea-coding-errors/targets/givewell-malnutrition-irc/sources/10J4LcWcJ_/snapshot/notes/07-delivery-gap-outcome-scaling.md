@@ -1,0 +1,26 @@
+# Notes: Delivery Gap + Outcome Scaling 
+
+- **B4**: 2018 Data, UNICEF / WHO dataset -Rukmini Giridharadas
+- **E4**: 2014-2015 data, UNICEF/WHO Dataset -Rukmini Giridharadas
+- **H4**: 2019 data for all of Ethiopia, UNICEF / WHO Dataset -Rukmini Giridharadas Original number for all-Ethiopia was 16,560,830. -Caitlin Tulloch Am suggesting to replace this with Tigray-specific number of 690,424 which was an estimate for 2019 from this UNICEF report: https://www.unicef.org/ethiopia/media/2351/file/Tigray%20region%20.pdf -Caitlin Tulloch
+- **K4**: 2014 data for all of Kenya, UNICEF/WHO Dataset -Rukmini Giridharadas Replaced with Turkana-specific number. -Caitlin Tulloch
+- **N4**: 2018 data, UNICEF/WHO Dataset -Rukmini Giridharadas 2017 SMART survey (from which prevalence data is drawn) estimates the # of under fives at 3.717 million which is close enough. -Caitlin Tulloch
+- **Q4**: 2018 data, UNICEF/WHO dataset -Rukmini Giridharadas Removed, ReliefWeb has direct estimates of children in need of treatment. -Caitlin Tulloch
+- **T4**: 2009 data, UNICEF/WHO dataset -Rukmini Giridharadas
+- **W4**: 2010 data, UNICEF/WHO dataset -Rukmini Giridharadas
+- **B5**: 2019 SMART -Caitlin Tulloch https://acutemalnutrition.org/en/resource-library/5VSOwJcZLGCksSO0EkQcgM -Caitlin Tulloch
+- **E5**: 2015 DHS -Caitlin Tulloch Replaced with 2019 SMART Survey from OCHA: https://reports.unocha.org/en/country/chad/card/6Mazygf9HC/ -Caitlin Tulloch
+- **H5**: 2019 DHS -Caitlin Tulloch Replacing with Tigray specific number from https://reliefweb.int/sites/reliefweb.int/files/resources/Situation%20Report%20-%20Ethiopia%20-%20Tigray%20Region%20Humanitarian%20Update%20-%2019%20Feb%202021.pdf -Caitlin Tulloch
+- **K5**: 2013 DHS -Caitlin Tulloch Better data for Turkana: http://www.nutritionhealth.or.ke/wp-content/uploads/SMART%20Survey%20Reports/Turkana%20County%20SMART%20Survey%20Report%20-%20June%202019.pdf -Caitlin Tulloch
+- **N5**: 2018 DHS -Caitlin Tulloch Replaced with 2017 SMART https://data.humdata.org/dataset/2016-nutrition-smart-survey-results-and-2017-trends -Caitlin Tulloch
+- **T5**: 2019 -Caitlin Tulloch Take from Figure 1 in this doc, averaging the Der and Gu figures for most recent year: http://files.unicef.org/transparency/documents/Somalia%202.%20Nutrition.pdf -Caitlin Tulloch
+- **W5**: 2010 MICS -Caitlin Tulloch Replaced with compilation of 2019 SMART Surveys: https://www.humanitarianresponse.info/en/operations/south-sudan/document/smart-survey-database-2018-and-2019 -Caitlin Tulloch
+- **B6** [also B7]: https://acutemalnutrition.org/en/resource-library/5VSOwJcZLGCksSO0EkQcgM -Caitlin Tulloch
+- **H6** [also H7]: https://reliefweb.int/sites/reliefweb.int/files/resources/Situation%20Report%20-%20Ethiopia%20-%20Tigray%20Region%20Humanitarian%20Update%20-%2019%20Feb%202021.pdf -Caitlin Tulloch
+- **T6**: Take from Figure 1 in this doc, averaging the Der and Gu figures for most recent year: http://files.unicef.org/transparency/documents/Somalia%202.%20Nutrition.pdf -Caitlin Tulloch
+- **Q8** [also Q10 Q16]: https://reliefweb.int/sites/reliefweb.int/files/resources/northeast_nigeria_ipc_acute_malnutrition_analysis_27feb2020.pdf page 6 -Caitlin Tulloch
+- **B11**: 2014 SQUEAC -Caitlin Tulloch https://acutemalnutrition.org/en/resource-library/5VSOwJcZLGCksSO0EkQcgM -Caitlin Tulloch
+- **E11**: 2014 SQUEAC -Caitlin Tulloch
+- **N11**: 2020 SQUEAC -Caitlin Tulloch
+- **B22**: We can find district-specific coverage estimates from SQUEAC surveys, however our resident epidemiologist advises us that these data often have problems and cannot be easily generalized to the country level. It's better to impose a cross-cutting assumption of 20% coverage, which is probably a slight under-estimate of coverage for SAM in some contexts and also an over-estimate of coverage for MAM which is almost never treated. -Caitlin Tulloch
+- **B29**: No prior malnutrition work in Burkina Faso. -Caitlin Tulloch

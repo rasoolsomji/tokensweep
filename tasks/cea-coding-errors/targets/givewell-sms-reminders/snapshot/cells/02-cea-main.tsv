@@ -1,0 +1,385 @@
+cell	type	value	format	formula	link
+A1	s	SMS reminders for vaccination			
+B1	s	Nigeria			
+B2	s	SMS reminders			
+A3	s	Final cost-effectiveness estimate (pulled from below for visibility)			
+B3	n	11.73348996	#,##0.0	=B264	
+A5	s	Donation to grantee (arbitrary size)			
+B5	n	100000	"$"#,##0		
+A6	s	Cost of the program per caregiver-infant pair			
+B6	n	2.92	"$"#,##0.00	=2.82+0.01*2*5	
+A8	s	Number of vaccinations supported with a hypothetical donation			
+A10	s	Size of cohort of infants reached (based on size of donation to grantee)	"$"#,##0.00		
+B10	n	34246.57534	#,##0	=B5/B6	
+A12	s	Increase in vaccination rates due to SMS reminders			
+A14	s	Aggregate baseline vaccination coverage (i.e. vaccination rates in the absence of the grantee's program)			
+B14	n	0.6465920114	0%	='Aggregate coverage estimates'!$D$33	
+A15	s	Percent of infants who would be unvaccinated in the absence of an SMS reminders program			
+B15	n	0.3534079886	0%	=1-B14	
+A16	s	Estimated reduction in the number unvaccinated infants as a result of an SMS reminders program			
+B16	n	0.1517272449	0%	=Uptake!B30	
+A17	s	Increase in vaccination rates due to grantee program (in percentage points) (for illustrative purposes only)			
+B17	n	0.05362162044	0%	=B15*B16	
+A18	s	Total proportion of children in the target population who are vaccinated  (for illustrative purposes only)			
+B18	n	0.7002136318	0%	=B14+B17	
+A20	s	Number of infants who would be unvaccinated in the absence of an SMS reminders program	"$"#,##0.00		
+B20	n	12103.01331	#,##0	=B10*B15	
+A21	s	Number of infants in cohort counterfactually vaccinated	"$"#,##0.00		
+B21	n	1836.356865	#,##0	=B20*B16	
+A23	s	Effect of vaccination on disease incidence			
+A25	s	Percent of all under 5 vaccine-preventable deaths from diseases targeted by: 			
+A26	s	PCV vaccine (three doses)			
+B26	n	0.4599598503	0%	='Vaccine efficacy data'!$B50	
+A27	s	DTP vaccine (three doses)			
+B27	n	0.1379861057	0%	='Vaccine efficacy data'!$B51	
+A28	s	HiB vaccine (three doses)			
+B28	n	0.03580347646	0%	='Vaccine efficacy data'!$B52	
+A29	s	Measles vaccine (two doses)			
+B29	n	0.06031382843	0%	='Vaccine efficacy data'!$B53	
+A30	s	Rotavirus vaccine (two doses)			
+B30	n	0.3059367392	0%	='Vaccine efficacy data'!$B55	
+A32	s	Vaccine efficacy	#,##0.00		
+A33	s	PCV vaccine (three doses)			
+B33	n	0.58	0%	='Vaccine efficacy data'!B15	
+A34	s	DTP vaccine (three doses)			
+B34	n	0.84	0%	='Vaccine efficacy data'!B16	
+A35	s	HiB vaccine (three doses)			
+B35	n	0.82	0%	='Vaccine efficacy data'!B17	
+A36	s	Measles vaccine (two doses)			
+B36	n	0.9	0%	='Vaccine efficacy data'!B18	
+A37	s	Rotavirus vaccine (two doses)			
+B37	n	0.46	0%	='Vaccine efficacy data'!B20	
+A38	s	Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease			
+B38	n	1	0%		
+A39	s	Overall unadjusted vaccine efficacy for vaccine-preventable disease from meta-analyses			
+B39	n	0.6070572382	0%	=SUMPRODUCT(B33:B37*B38,B26:B30)	
+A41	s	Adjustment for trial coverage			
+A42	s	Adjustment for coverage in trials			
+B42	n	0.95	#,##0.00	=0.95	
+A44	s	Adjustment for lower vaccine efficacy in Nigeria			
+A45	s	Overall adjustment for lower vaccine efficacy in Nigeria			
+B45	n	0.1856913453	0%	=1-0.814308654691176	
+A47	s	Mortality reduction for children under 5			
+A49	s	Proportion of vaccine-preventable disease incidence averted by full vaccination among people under age 5, aggregated across vaccines			
+B49	n	0.5203494347	0%	=((B39*(1-B45)/B42))	
+A51	s	Adjustment for all-cause mortality effect			
+A52	s	Probability of death from vaccine-preventable diseases among vaccinated and unvaccinated children under 5	0.00%		
+B52	n	0.01244451527	0.0%	='Probability of death'!$B$91	
+A53	s	Percent vaccinated during time of IHME data	0.00%		
+B53	n	0.3880029571	0.0%	='Vaccination coverage at time of'!$C$146	
+A54	s	Probability of death from vaccine-preventable diseases among unvaccinated children under 5 (direct only)			
+B54	n	0.01559262041	0.0%	=B52/((B53*(1-B49))+(1-B53))	
+A55	s	Indirect deaths averted per direct death averted from vaccination			
+B55	n	0.75	#,##0.00		
+A56	s	Probability of death from vaccine-preventable diseases among unvaccinated children under 5 (direct and indirect)			
+B56	n	0.02728708573	0.0%	=B54*(1+B55)	
+A58	s	Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease			
+B58	n	1	0%	=B38	
+A59	s	Number of deaths of children under five averted in cohort			
+B59	n	26.0740999	0	=B21*B49*B56	
+A60	s	Value assigned to averting the death of an individual under 5 from vaccine-preventable diseases			
+B60	n	116			
+A61	s	Units of value from mortality reduction among children under 5			
+B61	n	3024.595588	#,##0	=B59*B60	
+A63	s	Mortality reduction for individuals older than 5			
+A65	s	Discount rate for future averted deaths			
+B65	n	0.005	0.0%		
+A67	s	Individuals 5-14 years old			
+A68	s	Vaccine efficacy weighted by probability of death for 5-14-year-olds, adjusted for trial coverage and lower efficacy in Nigeria			
+B68	n	0.5457608987	0%	='Vaccine efficacy in older age g'!$B$60/B$42*(1-B$45)	
+A69	s	Adjustment for reduction in vaccine efficacy over time for 5-14-year-olds			
+B69	n	-0.1	0%		
+A70	s	Proportion of vaccine-preventable disease incidence averted by full vaccination among 5-14-year-olds aggregated across vaccines			
+B70	n	0.4911848088	0%	=B68*(1+B69)	
+A71	s	Probability of death from vaccine-preventable diseases among vaccinated and unvaccinated children 5-14 years old			
+B71	n	0.001120014896	0.00%	='Probability of death'!$B$92	
+A72	s	Percent vaccinated during time of IHME data			
+B72	n	0.1940014786	0.0%	=B53*0.5	
+A73	s	Probability of death from vaccine-preventable diseases among unvaccinated children 5-14 years old			
+B73	n	0.001237983015	0.00%	=B71/((B72*(1-B70)+(1-B72)))	
+A74	s	Adjustment for lower baseline probability of death in the future			
+B74	n	-0.1	0%		
+A75	s	Adjusted probability of death from vaccine-preventable diseases for unvaccinated individuals once they reach this age group (direct and indirect)			
+B75	n	0.001949823248	0.00%	=B73*(1+B74)*(1+B$55)	
+A76	s	Deaths averted in cohort			
+B76	n	1.758722232	0.0	=B$21*B75*B70	
+A77	s	Discounted deaths averted in cohort			
+B77	n	1.673156774	0.0	=B76*(1/(1+B65))^average(5,15)	
+A78	s	Value assigned to averting the death of an individual 5-14 years old from vaccine-preventable diseases			
+B78	n	134	0		
+A79	s	Units of value from mortality reduction individuals 5-14 years old			
+B79	n	224.2030077	0	=B77*B78	
+A81	s	Individuals 15-49 years old			
+A82	s	Vaccine efficacy weighted by probability of death for 15-49-year-olds, adjusted for trial coverage and lower efficacy in Nigeria			
+B82	n	0.4807581995	0%	='Vaccine efficacy in older age g'!$B$61/B$42*(1-B$45)	
+A83	s	Adjustment for long-term vaccine effectiveness			
+B83	n	-0.4	0%		
+A84	s	Proportion of vaccine-preventable disease incidence averted by full vaccination among 15-49-year-olds aggregated across vaccines			
+B84	n	0.2884549197	0%	=B82*(1+B83)	
+A85	s	Probability of death from vaccine-preventable diseases among vaccinated and unvaccinated individuals 15-49 years old			
+B85	n	0.00248297183	0.00%	='Probability of death'!$B$93	
+A86	s	Percent vaccinated during time of IHME data			
+B86	n	0.07760059143	0%	=B53*0.2	
+A87	s	Probability of death from vaccine-preventable diseases for unvaccinated (for individuals 15-49 years old)			
+B87	n	0.002539823941	0.00%	=B85/((B86*(1-B84)+(1-B86)))	
+A88	s	Adjustment for lower baseline probability of death in the future			
+B88	n	-0.3	0%		
+A89	s	Adjusted probability of death from vaccine-preventable diseases for unvaccinated individuals once they reach this age group (direct and indirect)			
+B89	n	0.003111284327	0.00%	=B87*(1+B88)*(1+B55)	
+A90	s	Deaths averted in cohort			
+B90	n	1.648066511	0.0	=B$21*B89*(B84)	
+A91	s	Discounted deaths averted in cohort			
+B91	n	1.401450385	0.0	=B90*(1/(1+B65))^average(15,50)	
+A92	s	Value assigned to averting the death of an individual 15-49 years old from vaccine-preventable diseases			
+B92	n	104	0		
+A93	s	Units of value from mortality reduction individuals 15-49 years old			
+B93	n	145.7508401	0	=B91*B92	
+A95	s	Individuals 50-74 years old			
+A96	s	Vaccine efficacy weighted by probability of death for 50-74-year-olds, adjusted for trial coverage and lower efficacy in Nigeria			
+B96	n	0.4732560004	0%	='Vaccine efficacy in older age g'!$B$62/B$42*(1-B$45)	
+A97	s	Adjustment for long-term vaccine effectiveness			
+B97	n	-0.7	0%		
+A98	s	Proportion of vaccine-preventable disease incidence averted by full vaccination among 50-74-year-olds aggregated across vaccines			
+B98	n	0.1419768001	0%	=B96*(1+B97)	
+A99	s	Probability of death from vaccine-preventable diseases among vaccinated and unvaccinated individuals 50-74 years old			
+B99	n	0.01619244236	0.00%	='Probability of death'!$B$94	
+A100	s	Percent vaccinated during time of IHME data			
+B100	n	0.03880029571	0.0%	=B53*0.1	
+A101	s	Probability of death from vaccine-preventable diseases for unvaccinated (for individuals 50-74 years old)			
+B101	n	0.01628213644	0.00%	=B99/((B100*(1-B98)+(1-B100)))	
+A102	s	Adjustment for lower baseline probability of death in the future			
+B102	n	-0.6	0%		
+A103	s	Adjusted probability of death from vaccine-preventable diseases for unvaccinated individuals once they reach this age group (direct and indirect)			
+B103	n	0.01139749551	0.00%	=B101*(1+B102)*(1+B55)	
+A104	s	Deaths averted in cohort			
+B104	n	2.971555844	0.0	=B$21*B103*B98	
+A105	s	Discounted deaths averted in cohort			
+B105	n	2.175730183	0.0	=B104*(1/(1+B65))^average(50,75)	
+A106	s	Value assigned to averting the death of an individual 50-74 years old from vaccine-preventable diseases			
+B106	n	42	0		
+A107	s	Units of value from mortality reduction individuals 50-74 years old			
+B107	n	91.38066768	0	=B105*B106	
+A109	s	Development benefits			
+A110	s	Ratio of value generated from income increases to value generated from mortalities averted among people under age 15 by seasonal malaria chemoprevention (SMC)			
+B110	n	0.31			
+A111	s	Adjustment for income increases generated by an SMS reminders' program compared to SMC			
+B111	n	0	0%		
+A112	s	Ratio of value generated from income increases to value generated from mortalities averted among people under age 15 by an SMS reminders' program			
+B112	n	0.31	#,##0.00	=B110*(1+B13)	
+A113	s	Units of value generated from deaths averted among people under age 15			
+B113	n	3248.798596	#,##0	=B79+B61	
+A114	s	Units of value generated from long-term income increases			
+B114	n	1007.127565	#,##0	=B112*B113	
+A116	s	Initial results			
+A118	s	Summary of deaths averted	0		
+A119	s	Total deaths averted among people under age 5	0		
+B119	n	26.0740999	#,##0	=B59	
+A120	s	Discounted deaths averted among people age 5 through age 14			
+B120	n	1.673156774	#,##0	=B77	
+A121	s	Discounted deaths averted among people age 15 through age 49			
+B121	n	1.401450385	#,##0	=B91	
+A122	s	Discounted deaths averted among people age 50 through age 74			
+B122	n	2.175730183	#,##0	=B105	
+A124	s	Summary of value generated	0		
+A125	s	Units of value from under-5 deaths averted	0		
+B125	n	3024.595588	#,##0	=B61	
+A126	s	Units of value from 5-14 deaths averted			
+B126	n	224.2030077	#,##0	=B79	
+A127	s	Units of value from 15-49 deaths averted			
+B127	n	145.7508401	#,##0	=B93	
+A128	s	Units of value from 50-74 deaths averted			
+B128	n	91.38066768	#,##0	=B107	
+A129	s	Units of value generated from long-term income increases per infant counterfactually vaccinated			
+B129	n	1007.127565	#,##0	=B114	
+A131	s	Total spending contributed by grantee			
+B131	n	100000	"$"#,##0	=B5	
+A132	s	Initial cost per life saved estimate			
+B132	n	3192.39574	"$"#,##0	=B131/SUM(B119,B120,B121,B122)	
+A133	s	Total units of value generated 			
+B133	n	4493.057669	#,##0	=sum(B125:B129)	
+A134	s	Units of value generated per dollar spent	#,##0.000		
+B134	n	0.04493057669	#,##0.000	=B133/B131	
+A136	s	Value generated per dollar donated to GiveDirectly's unconditional cash transfer program	0		
+B136	n	0.0033545	#,##0.000		
+A137	s	Initial cost-effectiveness estimate in multiples of cash transfers	#,##0.0		
+B137	n	13.39412034	#,##0.0	=B134/B136	
+A139	s	Percent of total units of value generated from mortality reduction for children under 5			
+B139	n	0.6731708808	0%	=B61/B133	
+A140	s	Percent of total units of value generated from mortality reduction for individuals older than 5			
+B140	n	0.1026771855	0%	=sum(B79,B93,B107)/B133	
+A141	s	Percent of total units of value generated from development benefits			
+B141	n	0.2241519337	0%	=B114/B133	
+A143	s	Supplemental grantee-level adjustments — Based on New Incentives CEA			
+A145	s	Risk of wastage			
+A146	s	Double treatment			
+B146	n	0	0%		
+A147	s	Ineffective goods			
+B147	n	0	0%		
+A148	s	Goods purchased and left in storage until they expire / Cash doesn't reach recipients or is taken back from them inappropriately			
+B148	n	0	0%		
+A149	s	Total adjustment for risk of wastage			
+B149	n	0	0%	=SUM(B146:B148)	
+A151	s	Quality of monitoring and evaluation			
+A152	s	Misappropriation without monitoring results			
+B152	n	0	0%		
+A153	s	False monitoring results			
+B153	n	-0.02	0%		
+A154	s	Total adjustment for quality of monitoring and evaluation			
+B154	n	-0.02	0%	=sum(B152:B153)	
+A156	s	Confidence in funds being used for intended purpose			
+A157	s	Change of priorities			
+B157	n	0	0%		
+A158	s	Non-funding bottlenecks			
+B158	n	-0.05	0%		
+A159	s	Within-org fungibility			
+B159	n	0	0%		
+A160	s	Total adjustment for confidence in funds being used for intended purpose			
+B160	n	-0.05	0%	=sum(B157:B159)	
+A162	s	Total adjustment factor			
+B162	n	-0.07	0%	=sum(B149,B154,B160)	
+A164	s	Results after supplemental grantee-level adjustments			
+A165	s	Expected deaths averted in cohort due to program			
+B165	n	29.13172664	0	=sum(B119,B120,B121,B122)*(1+B162)	
+A166	s	Cost per death averted, after supplemental grantee-level adjustments (but prior to final adjustments)			
+B166	n	3432.683591	"$"#,##0	=B131/B165	
+A168	s	Total units of value generated			
+B168	n	4178.543632	#,##0	=B133*(1+B162)	
+A169	s	Units of value generated per dollar spent	#,##0.000		
+B169	n	0.04178543632	#,##0.000	=B168/B131	
+A170	s	Cost-effectiveness in multiples of cash transfers, after supplemental grantee-level adjustments			
+B170	n	12.45653192	0.0	=B169/B136	
+A172	s	Supplemental intervention-level adjustments			
+A173	s	Lower likelihood of infecting others			
+B173	n	0.06	0%		
+A174	s	Herd immunity			
+B174	n	0	0%		
+A175	s	Morbidity effects from vaccines modeled in CEA			
+B175	n	0.06	0%		
+A176	s	Mortality effects of vaccines not modeled (i.e., polio, yellow fever, rubella, mumps, varicella meningitis A)			
+B176	n	0.036	0%		
+A177	s	Morbidity effects of vaccines not modeled (i.e., polio, yellow fever, rubella, mumps, varicella meningitis A)			
+B177	n	0.007	0%		
+A178	s	Effects during outbreaks			
+B178	n	0.04	0%		
+A179	s	Increasing vaccination rates independent of an SMS reminders program			
+B179	n	-0.18	0%		
+A180	s	Vaccine-derived polio outbreaks			
+B180	n	-0.02	0%		
+A181	s	Serotype replacement			
+B181	n	-0.04	0%		
+A182	s	Treatment costs/economic losses averted from prevention			
+B182	n	0.2	0%		
+A183	s	Increased timeliness of vaccination			
+B183	n	0.035	0%		
+A184	s	Increased clinic utilization			
+B184	n	0	0%		
+A186	s	Total adjustment factor			
+B186	n	0.198	0%	=sum(B173:B184)	
+A188	s	Results after supplemental intervention-level adjustments			
+A190	s	Total units of value generated (before accounting for leverage / funging)			
+B190	n	5005.895271	#,##0	=B168*(1+B186)	
+A191	s	Units of value generated per dollar spent, before accounting for leverage/funging	#,##0.000		
+B191	n	0.05005895271	#,##0.000	=B190/B131	
+A193	s	Cost-effectiveness in multiples of cash transfers, after supplemental intervention-level adjustments			
+B193	n	14.92292524	0.0	=B191/B136	
+A195	s	Leverage/Funging adjustment			
+A197	s	Government cost per additional (counterfactual) full immunization			
+B197	n	34.28597592	"$"#,##0.00	='Government and Gavi costs'!C36	
+A198	s	Gavi cost per additional (counterfactual) full immunization			
+B198	n	28.63798473	"$"#,##0.00	='Government and Gavi costs'!C37	
+A200	s	Total expenditure attributable to different actors:	#,##0.00		
+A201	s	Philanthropic funds	"$"#,##0.00		
+B201	n	100000	"$"#,##0	=B5	
+A202	s	Domestic government	#,##0.00		
+B202	n	62961.28723	"$"#,##0	=B197*B21	
+A203	s	Gavi	"$"#,##0.00		
+B203	n	52589.55984	"$"#,##0	=B198*B21	
+A204	s	Total expenditure	#,##0.00		
+B204	n	215550.8471	"$"#,##0	=sum(B201:B203)	
+A206	s	Upstream / downstream expenditure	#,##0.0000		
+A207	s	Expenditure causally upstream of our donation	#,##0.0000		
+B207	n	100000	"$"#,##0	=B201	
+A208	s	Expenditure causally downstream of our donation	#,##0.0000		
+B208	n	115550.8471	"$"#,##0	=sum(B202:B203)	
+A210	s	Counterfactual value of spending from non-philanthropic actors (units of value per dollar)	#,##0.00		
+A211	s	Domestic government	#,##0.00		
+B211	n	0.0051	0.00000		
+C211	s	GW's analysis of the counterfactual value of other actors' spending			https://docs.google.com/spreadsheets/d/1zl2r2tHhzkWBSTZJwfinBWaEBnfBn5EsKAIK_gsDMmg/edit?usp=sharing
+A212	s	Gavi	#,##0.00		
+B212	n	0.007	0.00000		
+C212	s	GW's analysis of the counterfactual value of other actors' spending			https://docs.google.com/spreadsheets/d/1zl2r2tHhzkWBSTZJwfinBWaEBnfBn5EsKAIK_gsDMmg/edit?usp=sharing
+A214	s	Probability of scenarios in absence of grantee's spending	#,##0.00		
+A215	s	Scenario 1: Government costs would replace grantee's costs	#,##0.00		
+B215	n	0.1	0%		
+A216	s	Scenario 2: Distributions would go unfunded	#,##0.00		
+B216	n	0.9	0%		
+A218	s	What fraction of the program would still happen?	#,##0.00		
+A219	s	Scenario 1: Government costs would replace grantee's costs	#,##0.00		
+B219	n	1	0%		
+A220	s	Scenario 2: Distributions would go unfunded	#,##0.00		
+B220	n	0	0%		
+A222	s	Expected change in amount of funding spent on the program by other actors in absence of grantee's spending	#,##0.00		
+A223	s	Scenario 1: Government costs would replace grantee's costs	#,##0.00		
+A224	s	        Government spending	#,##0.00		
+B224	n	100000	"$"#,##0	=B207	
+A225	s	        Gavi spending	#,##0.00		
+B225	n	0	"$"#,##0		
+A227	s	Scenario 2: Distributions would go unfunded	#,##0.00		
+A228	s	        Government spending	#,##0.00		
+B228	n	62961.28723	"$"#,##0	=B202	
+A229	s	        Gavi spending	#,##0.00		
+B229	n	52589.55984	"$"#,##0	=B203	
+A231	s	Units of value generated by changes in amount of funding spent on the program by other actors in absence of grantee's spending	#,##0.00		
+A232	s	Scenario 1: Government costs would replace grantee's costs	#,##0.00		
+A233	s	        Government spending	#,##0.00		
+B233	n	5005.895271	#,##0	=B224*B$191	
+A234	s	        Gavi spending	#,##0.00		
+B234	n	0	#,##0	=B225*B$191	
+A236	s	Scenario 2: Distributions would go unfunded	#,##0.00		
+A237	s	        Government spending	#,##0.00		
+B237	n	0	#,##0		
+A238	s	        Gavi spending	#,##0.00		
+B238	n	0	#,##0		
+A240	s	Units of value generated by changes in amount of funding spent on counterfactual programs by other actors in absence of grantee's spending	#,##0.00		
+A241	s	Scenario 1: Government costs would replace grantee's costs	#,##0.00		
+A242	s	        Government spending	#,##0.00		
+B242	n	-510	#,##0	=-B224*B211	
+A243	s	        Gavi spending	#,##0.00		
+B243	n	0	#,##0	=-B225*B212	
+A245	s	Scenario 2: Distributions would go unfunded	#,##0.00		
+A246	s	        Government spending	#,##0.00		
+B246	n	321.1025649	#,##0	=B228*B211	
+A247	s	        Gavi spending	#,##0.00		
+B247	n	368.1269189	#,##0	=B229*B212	
+A249	s	Net units of value created by changes in spending by other actors in absence of grantee's spending	#,##0.00		
+A250	s	Scenario 1: Government costs would replace grantee's costs	#,##0.00		
+B250	n	-4495.895271	#,##0	=-sum(B233:B234,B242:B243)	
+A251	s	Scenario 2: Distributions would go unfunded	#,##0.00		
+B251	n	-689.2294838	#,##0	=-sum(B237:B238,B246:B247)	
+A253	s	Net units of value created by grantee's spending	#,##0.00		
+A254	s	Total units of value generated (before accounting for leverage / funging)			
+B254	n	5005.895271	#,##0	=B190	
+A255	s	Scenario 1: Government costs would replace grantee's costs	#,##0.00		
+B255	n	-449.5895271	#,##0	=B250*B215	
+A256	s	Scenario 2: Distributions would go unfunded	#,##0.00		
+B256	n	-620.3065354	#,##0	=B251*B216	
+A257	s	Overall	#,##0.00		
+B257	n	3935.999209	#,##0	=sum(B254:B256)	
+A259	s	Results after leverage / funging adjustment			
+A261	s	Total units of value generated, after accounting for leverage/funging	#,##0.00		
+B261	n	3935.999209	#,##0	=B257	
+A262	s	Units of value generated per dollar spent by New Incentives	#,##0.000		
+B262	n	0.03935999209	#,##0.000	=B261/B201	
+A264	s	Cost-effectiveness in multiples of cash transfers, after all adjustments	#,##0.00		
+B264	n	11.73348996	#,##0.0	=B262/B136	
+A265	s	% change in cost-effectiveness from leverage and funging	#,##0.00		
+B265	n	-0.2137272165	0%	=(B264-B193)/B193	
+A267	s	Cost per life saved estimates			
+A268	s	Number of deaths averted, after supplemental grantee-level adjustments	#,##0.0		
+B268	n	29.13172664	#,##0	=B165	
+A269	s	Supplemental intervention-level adjustments that impact cost per life saved	#,##0.0		
+B269	n	-0.069	0%	=SUM(B173:B174, B176, B178:B181,B183)	
+A270	s	Funging adjustment	#,##0.0		
+B270	n	-0.2137272165	0%	=if(B265<0,B265,0)	
+A271	s	NGO cost per life saved, after all adjustments	#,##0.0		
+B271	n	4689.330581	"$"#,##0	=B5/(B268*(1+B269)*(1+B270))	

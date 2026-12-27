@@ -1,0 +1,75 @@
+cell	type	value	format	formula	link
+A1	s	Calculating the maternal moratlity rate for unintended pregnancies			
+C2	s	Source			
+A3	s	We calculate the maternal mortality rate for unintended pregnancies because, as Askew et al 2017; pg. 63  explains, "Applying the national [maternal mortality rate] MMR to the number of births averted would not be correct, however, because the national MMR reflects the risk of dying related to the national distribution of all pregnancies and their outcomes (live births, miscarriages, abortions)...As the distribution of outcomes of unintended pregnancies is different from that of all pregnancies, the MMR does not represent the risk of dying associated with an unintended pregnancy. Rather, a new MMR must be constructed to represent the risk of dying associated with an unintended pregnancy to account for the risk associated with each pregnancy outcome: live birth, miscarriage, and abortion."			https://doi.org/10.9745/GHSP-D-17-00121
+A5	s	Pregnancy outcome parameters			
+A6	s	Abortion rate per 1000 women			
+B6	n	33	#,##0		
+C6	s	Source: Bearak et al 2020: Table 1 Sub-Saharan Africa 2015-2019			https://doi.org/10.1016/S2214-109X(20)30315-6
+A7	s	Unintended pregnancy rate per 1000 women			
+B7	n	91			
+C7	s	Source: Bearak et al 2020: Table 1 Sub-Saharan Africa 2015-2019			https://doi.org/10.1016/S2214-109X(20)30315-6
+A8	s	Pregnancy rate per 1000 women			
+B8	n	218			
+C8	s	Source: Bankole et al 2020: Executive summary, Unintended pregnancy and abortion section			https://www.guttmacher.org/report/from-unsafe-to-safe-abortion-in-subsaharan-africa
+A10	s	Maternal mortality parameters			
+A11	s	Maternal mortality ratio (Ratio of maternal deaths to live births)			
+B11	n	0.00347745	#,##0.0000	=Model!B47	
+C11	s	Source: World Bank. Note that this is maternal deaths from "any cause related to or aggravated by pregnancy or its management (excluding accidental or incidental causes) during pregnancy and childbirth or within 42 days of termination of pregnancy". We cannot apply this directly to the number of live births averted because this ratio applies to all pregnancies. We must recalculate it for unintended pregnancies which  is likely to have a different rate of live births, abortions, etc. per pregnancy.			https://data.worldbank.org/indicator/SH.STA.MMRT?end=2018&locations=XM&start=1985&view=chart
+A12	s	% of maternal deaths attributable to abortion 			
+B12	n	0.07	0.0%	=0.07	
+C12	s	Source: Adding it up 2020 methodology report  Table MA3.4: The % of maternal deaths attributable to abortion in sub-Saharan Africa.			https://www.guttmacher.org/sites/default/files/report_pdf/adding-it-up-investing-in-sexual-reproductive-health-2019-methodology.pdf
+A13	s	% of maternal deaths attributable to miscarriages/ectopic pregnancies			
+B13	n	0.04	0.0%		
+C13	s	Source: Adding it up 2020 methodology report  Table MA3.4: The % of maternal deaths attributable to miscarriages and ectopic pregnancies in sub-Saharan Africa			https://www.guttmacher.org/sites/default/files/report_pdf/adding-it-up-investing-in-sexual-reproductive-health-2019-methodology.pdf
+A15	s	Breakdown of unintended pregnancies:			
+A16	s	   % of unintended pregnancies that result in abortion			
+B16	n	0.37	0%	=Model!B6	
+C16	s	Refer to "Model" sheet			
+A17	s	   % of unintended pregnancies that result in miscarriage			
+B17	n	0.14	0%	=Model!B7	
+C17	s	Refer to "Model" sheet			
+A18	s	   % of unintended pregnancies that result in live birth			
+B18	n	0.49	0%	=Model!B8	
+C18	s	Refer to "Model" sheet			
+A20	s	Breakdown of all pregnancies:			
+A21	s	Breakdown of all pregnancies:			
+A22	s	   % of pregnancies that result in abortion			
+B22	n	0.1513761468	0%	=B6/B8	
+C22	s	Calculation. Source: Bearak et al 2020 Assumes no abortions for intended pregnancies following.			https://doi.org/10.1016/S2214-109X(20)30315-6
+A23	s	   % of pregnancies that result in miscarriage			
+B23	n	0.14	0%	=B17	
+C23	s	See above. We assume the same rate for intended pregnancies as for unintended pregnancies			
+A24	s	   % of pregnancies that result in live birth			
+B24	n	0.7086238532	0%	=1-B23-B22	
+C24	s	Calculation			
+A25	s	Maternal deaths per abortion calculations			
+A26	s	Ratio of abortions to live births			
+B26	n	0.2136198861	#,##0.00	=B22/B24	
+C26	s	Calculation			
+A27	s	Ratio of maternal deaths attributed to abortion to live birth			
+B27	n	0.0002434215	#,##0.00000	=B12*B11	
+C27	s	Calculation			
+A28	s	Maternal deaths per abortion			
+B28	n	0.001139507676	#,##0.0000	=B27/B26	
+C28	s	Calculation. Similar to estimate from Bankole et al 2020: "As of 2019, Sub-Saharan Africa has the highest abortion case-fatality rate of any world region, at roughly 185 deaths per 100,000 abortions, for a total of 15,000 preventable deaths every year. Ongoing efforts to both improve the safety of abortion and expand access to quality postabortion care have likely contributed to a two-fifths decline in this rate since 2000, when an estimated 315 women died per every 100,000 abortions."			https://www.guttmacher.org/report/from-unsafe-to-safe-abortion-in-subsaharan-africa
+A30	s	Maternal deaths per miscarriage calculations			
+A31	s	Ratio of miscarriages to live births			
+B31	n	0.197566028	#,##0.00	=B23/B24	
+C31	s	Calculation			
+A32	s	Ratio of maternal deaths attributed to miscarriage to live birth			
+B32	n	0.000139098	#,##0.00000	=B13*B11	
+C32	s	Calculation			
+A33	s	Maternal deaths per miscarriage			
+B33	n	0.000704058291	#,##0.0000	=B32/B31	
+C33	s	Calculation			
+A35	s	Maternal deaths per live birth calculations			
+A36	s	Ratio of births to live births			
+B36	n	1	#,##0.00	=1	
+C36	s	Calculation			
+A37	s	Maternal deaths attributed to births to live birth ratio			
+B37	n	0.0030949305	#,##0.0000	=(1-B12-B13)*B11	
+C37	s	Calculation			
+A38	s	Maternal deaths per birth			
+B38	n	0.0030949305	#,##0.0000	=B37/B36	
+C38	s	Calculation			

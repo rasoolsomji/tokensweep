@@ -1,0 +1,553 @@
+cell	type	value	format	formula	link
+A1	s	Main calculations			
+C1	s	type			
+D1	s	Overall			
+E1	s	West Bengal			
+F1	s	Madya Pradesh			
+G1	s	Source			
+E2	n	10.85196934	0.0	=E144	
+F2	n	10.83129202	0.0	=F144	
+A3	s	Costs			
+A4	s	GiveWell costs			
+B5	s	Program cost			
+C5	s	input			
+E5	n	2430969.421	"$"#,##0	=('NI Cost'!B55-'NI Cost'!B45*1.15)*('NI Cost'!B42/sum('NI Cost'!B42:B43))	
+F5	n	1637163.679	"$"#,##0	='NI Cost'!E35-'NI Cost'!E25*1.15-E5	
+G5	s	NI Budget			
+A6	s	Cost breakdown			
+B7	s	Percentage of total costs covered by the grantee			
+C7	s	input			
+E7	n	1	0%		
+F7	n	1	0%		
+G7	s	GW assumption			
+A8	s	Cost per person covered			
+B9	s	Annual cost per person consuming iron-fortified rice (NaFeEDTA)			
+C9	s	input			
+E9	n	0.01425490534	"$"#,##0.0000	=E5/E12	
+F9	n	0.01344017671	"$"#,##0.00000	=F5/F12	
+A10	s	Outputs			
+A11	s	Number of individuals covered by iron fortification program			
+B12	s	Number of people-years of support			
+C12	s	calc			
+E12	n	170535641	#,##0	='Effect on iron intake'!B23*'Effect on iron intake'!B25	
+F12	n	121811172.2	#,##0	='Effect on iron intake'!B24*'Effect on iron intake'!B25	
+A13	s	Program impact on iron intake			
+B14	s	Increase in coverage of rice fortified above minimum standard over the counterfactual thanks to Nutrition International support, average over 3 years			
+D14	n	0.076	0%	='Effect on iron intake'!B36*'Effect on iron intake'!B37*'Effect on iron intake'!B45	
+B15	s	Average iron content in rice fortified above minimum standard (mg/kg of rice)			
+D15	n	37.85714286	#,##0.00	='Effect on iron intake'!B32	
+B16	s	Average iron content in rice fortified below minimum standard (mg/kg of rice)			
+D16	n	18.2	#,##0.00	='Effect on iron intake'!B33	
+B17	s	Increase in iron (ferric pyrophosphate) in adequately fortified rice (mg/kg of rice) over the counterfactual thanks to Nutrition International support, average over 3 years			
+D17	n	1.493942857	#,##0.00	=(((D15*D14)-(D16*D14)))	
+B18	s	Estimated fortified rice consumption, per person, per day (kg)			
+D18	n	0.1336	#,##0.00	='Effect on iron intake'!B22/1000	
+B19	s	Increase in iron intake (ferric pyrophosphate)per week (mg)			
+D19	n	1.39713536	#,##0.00	=$D$17*$D$18*7	
+B20	s	Adjustment for difference in absorption between ferric pytophosphate and NaFeEDTA			
+D20	n	0.2173913043	#,##0.00	='Effect on iron intake'!J4	
+B21	s	Total additional iron intake per individual per week, NaFeEDTA-equivalent (mg)			
+E21	n	0.3037250783	#,##0.00	=$D$19*$D$20	
+F21	n	0.3037250783	#,##0.00	=$D$19*$D$20	
+A22	s	Outcomes			
+A23	s	Anemia morbidity averted			
+B24	s	Annual anemia years lived with disability (YLDs) per 100,000 people, all ages, GBD 2021, India			
+C24	s	supp			
+E24	n	1272.0174	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""All causes"", 'GBD 2021 estimates'!E4:E=""All ages"",'GBD 2021 estimates'!F4:F=""India"",'GBD 2021 estimates'!G4:G=""YLDs"",'GBD 2021 estimates'!H4:H=""Rate (per 100,000)"")"),1272.0174)	
+F24	n	1272.0174	#,##0	=E24	
+G24	s	"GBD 2021 estimates" sheet	0		
+B25	s	Adjustment for future anemia trends			
+E25	n	-0.2	0%		
+F25	n	-0.25	0%		
+B26	s	Adjustment for socioeconomic status of beneficiaries			
+E26	n	0	0%		
+F26	n	0	0%		
+G26	s	We set this to zero since our understanding is that the programs reach the majority of population in the states (88m of 91m in WB and 54 of 72m in MP, based on conversations with NI.)			
+B27	s	Adjustment for state-level anemia burden			
+E27	n	0.2349398786	0%	='GBD 2021 State-level Data'!I180/'GBD 2021 Anemia YLD Data'!P11-1	
+F27	n	0.1323434824	0%	='GBD 2021 State-level Data'!I135/'GBD 2021 Anemia YLD Data'!P11-1	
+G27	s	Calc			
+B28	s	Annual anemia years lived with disability (YLDs) per 100,000 people, all ages, GBD 2021, adjusted			
+E28	n	1256.692011	#,##0	=E24*(1+E25)*(1+E26)*(1+E27)	
+F28	n	1080.270459	#,##0	=F24*(1+F25)*(1+F26)*(1+F27)	
+G28	s	Calc			
+B29	s	Risk ratio for anemia, rice fortification with iron, GiveWell's meta-analysis			
+C29	s	input			
+E29	n	0.71			
+F29	n	0.71			
+G29	s	https://www.google.com/url?q=https://docs.google.com/document/d/1InuhgERhIBF2izj-j8_HN3ClkGGi5uG9fT30rSO45YM/edit?usp%3Dsharing&sa=D&source=editors&ust=1728656840395808&usg=AOvVaw1p7SYm85YgkrRUMLnrDH9d			https://www.google.com/url?q=https://docs.google.com/document/d/1InuhgERhIBF2izj-j8_HN3ClkGGi5uG9fT30rSO45YM/edit?usp%3Dsharing&sa=D&source=editors&ust=1728656840395808&usg=AOvVaw1p7SYm85YgkrRUMLnrDH9d
+B30	s	Reduction in anemia prevalence from iron fortification			
+C30	s	calc			
+E30	n	0.29	0%	=1-E29	
+F30	n	0.29	0%	=1-F29	
+A31	s	External validity adjustments			
+B32	s	Proportion of anemia YLDs attributed to dietary iron deficiency, all ages			
+C32	s	supp			
+E32	n	0.6922853712	0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=""Dietary iron deficiency"",'GBD 2021 estimates'!AX4:AX=""All ages"",'GBD 2021 estimates'!AY4:AY=""India"",'GBD 2021 estimates'!BB4:BB=2021)\n/filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=""All causes"",'GBD 2021 estimates'!AX4:AX=""All ages"",'GBD 2021 estimates'!AY4:AY=""India"",'GBD 2021 estimates'!BB4:BB=2021)"),0.6922853711927033)	
+F32	n	0.6922853712	0%	=E32	
+G32	s	"GBD 2021 estimates" sheet	0		
+B33	s	Proportion of anemia YLDs attributed to dietary iron deficiency, trials included in GiveWell's meta-analysis			
+C33	s	supp			
+E33	n	0.6524914818	0%	='Iron fortification trials'!$M$13	
+F33	n	0.6524914818	0%	='Iron fortification trials'!$M$13	
+G33	s	"GBD 2021 estimates" sheet	0		
+B34	s	Adjustment for differences in proportion of anemia YLDs attributed to dietary iron deficiency			
+C34	s	calc			
+E34	n	0.06098759988	0.0%	=E32/E33-1	
+F34	n	0.06098759988	0.0%	=F32/F33-1	
+B35	s	Assumed effect of inflammation on iron absorption			
+C35	s	input			
+E35	n	0.2	0%		
+F35	n	0.2	0%		
+G35	s	GW estimate			
+B36	s	Inflammation exposure index rating (as a % of max score) in program population			
+C36	s	input			
+E36	n	0.1453312185	0%	='NI EV'!$B$39	
+F36	n	0.1453312185	0%	='NI EV'!$B$39	
+B37	s	Inflammation exposure index rating (as a % of max score) in study population			
+C37	s	supp			
+E37	n	0.1438068128	0%	='NI EV'!$B$40	
+F37	n	0.1438068128	0%	='NI EV'!$B$40	
+B38	s	Adjustment for inflammation in program compared to study population			
+C38	s	calc			
+E38	n	-0.002097836435	0.0%	=((E37/E36-1)*E35)	
+F38	n	-0.002097836435	0.0%	=((F37/F36-1)*F35)	
+B39	s	Adjustment for fortification implemented at scale			
+C39	s	input			
+E39	n	-0.2	0%		
+F39	n	-0.2	0%		
+G39	s	GW estimate			
+B40	s	Dose adjustment for program settings relative to trial settings			
+C40	s	input			
+E40	n	-0.9785975532	0%	=($E$21/'Effect on iron intake'!$L$15)-1	
+F40	n	-0.9785975532	0%	=($F$21/'Effect on iron intake'!$L$15)-1	
+B41	s	Fortification duration adjustment (relative to trial settings)			
+E41	n	1.5	0%	=1/0.4-1	
+F41	n	1.5	0%	=1/0.4-1	
+B42	s	Assumed effect of increased iron intake on anemia prevalence			
+C42	s	input			
+E42	n	1	0%		
+F42	n	1	0%		
+G42	s	We intend to do future research on this parameter.			
+B43	s	Adjustment for cooking methods			
+E43	n	-0.1625	0%	=average(average(0.8,1), average(0.55,1))-1	
+F43	n	-0.1625	0%	=average(average(0.8,1), average(0.55,1))-1	
+B44	s	Adjustment for tea and phytic acid consumption			
+E44	n	-0.2504875864	0%	=('NI EV'!$B$35-1)*2	
+F44	n	-0.2504875864	0%	=('NI EV'!$B$35-1)*2	
+A45	s	Final adjustments			
+B46	s	Internal validity adjustment			
+C46	s	input			
+E46	n	-0.25	0%		
+F46	n	-0.25	0%		
+G46	s	We use a -25% downwards adjustments for internal validity, to account for risk of bias. This is in line with Peña‐Rosas et al. 2019’s assessment, which flags the level of certainty as “low”, due to risk of bias (the baseline characteristics were not similar in all groups and the method of randomisation was unclear in half of the studies) and indirectness (studies used different cut‐off levels of hemoglobin to define anemia). However, we remain uncertain about the size of the adjustment.			
+B47	s	External validity adjustment			
+C47	s	calc			
+E47	n	-0.9715517641	0%	=(1+E34)*(1+E38)*(1+E39)*(1+(E40*E42))*(1+(E41*E42))*(1+E43)*(1+E44)-1	
+F47	n	-0.9715517641	0%	=(1+F34)*(1+F38)*(1+F39)*(1+(F40*F42))*(1+(F41*F42))*(1+F43)*(1+F44)-1	
+A48	s	Adjusted anemia morbidity averted			
+B49	s	Adjusted reduction in anemia from iron fortification			
+C49	s	calc			
+E49	n	0.006187491307	0.0%	=E30*(1+E46)*(1+E47)	
+F49	n	0.006187491307	0.0%	=F30*(1+F46)*(1+F47)	
+B50	s	Annual anemia YLDs (all ages) averted by iron fortification			
+C50	s	calc			
+E50	n	13260.46074	#,##0	=E28*(E12/100000)*E49	
+F50	n	8142.058611	#,##0	=F28*(F12/100000)*F49	
+B51	s	Units of value assigned to 1 YLD averted			
+C51	s	input			
+E51	n	2.3			
+F51	n	2.3			
+G51	s	GW moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+B52	s	Units of value from anemia YLDs averted			
+C52	s	calc			
+E52	n	30499.0597	#,##0	=E50*E51	
+F52	n	18726.7348	#,##0	=F50*F51	
+A53	s	Development benefits			
+A54	s	Estimates from Niemesh 2015 on the introduction of iron fortification in the United States			
+B55	s	Estimate of increase in income as an adult from exposure to iron fortification through ages 0 to 19 at a one standard deviation difference in baseline iron consumption, Niemesh 2015			
+C55	s	input			
+E55	n	0.019	0.0%		
+F55	n	0.019	0.0%		
+G55	s	Niemesh 2015	0		https://jhr.uwpress.org/content/50/4/910
+B56	s	Proportion of population consuming less than 75% of RDA of iron, United States, pre-fortification			
+C56	s	input			
+E56	n	0.4	0%		https://jhr.uwpress.org/content/50/4/910
+F56	n	0.4	0%		https://jhr.uwpress.org/content/50/4/910
+G56	s	Niemesh 2015	0		https://jhr.uwpress.org/content/50/4/910
+B57	s	Estimate of annual income increase among iron deficient population			
+C57	s	calc			
+E57	n	0.0475	0%	=E55/E56	
+F57	n	0.0475	0%	=F55/F56	
+G57	s	Niemesh 2015	0		https://jhr.uwpress.org/content/50/4/910
+B58	s	Number of years of exposure to iron fortification for estimate			
+C58	s	input			
+E58	n	15	#,##0		
+F58	n	15	#,##0		
+B59	s	Estimate of income increase among iron deficient population, one year of fortification			
+C59	s	calc			
+E59	n	0.003166666667	0.00%	=E57/E58	
+F59	n	0.003166666667	0.00%	=F57/F58	
+A60	s	Adjustments to Niemesh 2015 estimate for current program settings			
+B61	s	Increase in iron consumption per day following fortification, Niemesh 2015 (mg)			
+C61	s	input			
+E61	n	3.5	#,##0.0	=14-10.5	
+F61	n	3.5	#,##0.0	=14-10.5	
+G61	s	Niemesh 2015	0		https://jhr.uwpress.org/content/50/4/910
+B62	s	Absorption adjustment factor for electrolytic iron in wheat, relative to NaFeEDTA			
+C62	s	input			
+E62	n	0.3333333333	#,##0.0	='Bioavailability-adjusted iron a'!C5	
+F62	n	0.3333333333	#,##0.0	='Bioavailability-adjusted iron a'!C5	
+B63	s	NaFeEDTA-equivalent increase in iron consumption per day (mg), Niemesh 2015			
+C63	s	calc			
+E63	n	1.166666667	#,##0.0	=E61*E62	
+F63	n	1.166666667	#,##0.0	=F61*F62	
+B64	s	NaFeEDTA-equivalent increase in iron consumption per day, current program			
+C64	s	input			
+E64	n	0.04338929689	#,##0.00	=E21/7	
+F64	n	0.04338929689	#,##0.00	=F21/7	
+B65	s	Assumed effect of increased iron intake on anemia prevalence			
+C65	s	feed			
+E65	n	1	0%	=E42	
+F65	n	1	0%	=F42	
+B66	s	Adjustment for differences in iron increase between study and program settings			
+C66	s	calc			
+E66	n	-0.9628091741	0%	=(E64/E63-1)*E65	
+F66	n	-0.9628091741	0%	=(F64/F63-1)*F65	
+B67	s	Replicability adjustment			
+C67	s	input			
+E67	n	-0.6	0%		
+F67	n	-0.6	0%		
+B68	s	Estimate of income increase per year of iron fortification among iron-deficient population, program settings			
+C68	s	calc			
+E68	n	4.710837949e-05	0.000%	=E59*(1+E66)*(1+E67)	
+F68	n	4.710837949e-05	0.00%	=F59*(1+F66)*(1+F67)	
+B69	s	Adjusted increase in ln(income) per anemia case averted among people under age 15			
+C69	s	calc			
+E69	n	4.710726992e-05	#,##0.000	=ln(1+E68)-ln(1)	
+F69	n	4.710726992e-05	#,##0.000	=ln(1+F68)-ln(1)	
+B70	s	Average number of years between receiving iron and the beginning of long-term benefits			
+C70	s	input			
+E70	n	10	#,##0	=17-average(0,14)	
+F70	n	10	#,##0	=17-average(0,14)	
+B71	s	Discount rate for future benefits			
+C71	s	input			
+E71	n	0.04	0%		
+F71	n	0.04	0%		
+G71	s	GW's moral weights and discount rate	0		https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+B72	s	Discounted increase in ln(income) per person with dietary iron deficiency among people under age 15			
+C72	s	calc			
+E72	n	3.182398365e-05	#,##0.000	=E69/(1+E71)^E70	
+F72	n	3.182398365e-05	#,##0.000	=F69/(1+F71)^F70	
+B73	s	Expected number of years the long-term benefits of iron interventions last			
+C73	s	input			
+E73	n	40	#,##0		
+F73	n	40	#,##0		
+B74	s	Present value of individual lifetime benefits per person with dietary iron deficiency among people under age 15			
+C74	s	calc			
+E74	n	0.0006550803089	#,##0.000	=pv(E71,E73,-E72,,1)	
+F74	n	0.0006550803089	#,##0.000	=pv(F71,F73,-F72,,1)	
+B75	s	Multiplier for resource sharing within households			
+C75	s	input			
+E75	n	2	#,##0		
+F75	n	2	#,##0		
+G75	s	GW's analysis on estimating multiplier for benefits experienced by other household members			https://docs.google.com/spreadsheets/d/112uuyYt6QLRZuJojwz6fHv4JQ-GHNeIpiT-SauY3kmM/edit
+A76	s	Adjusted estimates of income increases in program settings			
+B77	s	Present value of total lifetime benefits per person with dietary iron deficiency among people under age 15			
+C77	s	calc			
+E77	n	0.001310160618	#,##0.000	=E74*E75	
+F77	n	0.001310160618	#,##0.000	=F74*F75	
+B78	s	Proportion of children 0 to 14 with dietary iron deficiency, program settings			
+C78	s	supp			
+E78	n	0.34905005	0.0%	=IFERROR(__xludf.DUMMYFUNCTION("filter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""Dietary iron deficiency"",'GBD 2021 estimates'!E4:E=""0 to 14"",'GBD 2021 estimates'!F4:F=""India"",'GBD 2021 estimates'!G4:G=""Prevalence"",'GBD 2021 estimates'!H4:H=""Rate (per 100,000)"")/100000"),0.34905005)	
+F78	n	0.34905005	0.0%	=E78	
+G78	s	"GBD 2021 estimates" sheet	0		
+B79	s	Proportion of population that is 0 to 14 years old, program settings			
+C79	s	feed			
+E79	n	0.2704749426	0%	=IFERROR(__xludf.DUMMYFUNCTION("QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = 'Under 5'"")/QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = 'All Ages'"")+QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = "&"'5-14 years'"")/QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = 'All Ages'"")"),0.270474942571508)	
+F79	n	0.2704749426	0%	=E79	
+B80	s	Number of children 0 to 14 years old consuming iron-fortified wheat flour per year			
+C80	s	calc			
+E80	n	16100149.17	#,##0	=E12*E78*E79	
+F80	n	11500106.55	#,##0	=F12*F78*F79	
+B81	s	Total present value of units of increase in units of annual ln(income) among people under age 15			
+C81	s	calc			
+E81	n	21093.78139	#,##0	=E77*E80	
+F81	n	15066.9867	#,##0	=F77*F80	
+B82	s	Value assigned to increasing ln(consumption) by one unit for one person for one year			
+C82	s	input			
+E82	n	1.442695041	#,##0.0	=1/ln(2)	
+F82	n	1.442695041	#,##0.0	=1/ln(2)	
+G82	s	GW's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+B83	s	Total units of value from development benefits in 0 to 14 year-olds			
+C83	s	calc			
+E83	n	30431.8938	#,##0	=E81*E82	
+F83	n	21737.067	#,##0	=F81*F82	
+A84	s	Neonatal deaths averted			
+B85	s	Annual birth rate, per 1000			
+C85	s	input			
+E85	n	16			
+F85	n	16			
+G85	s	World Bank estimate			https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=IN
+B86	s	Neonatal mortality rate (first 28 days)			
+C86	s	input			
+E86	n	0.02142978082	0.00%	=(27935.25/365*28)/100000	
+F86	n	0.02142978082	0.00%	=(27935.25/365*28)/100000	
+G86	s	GBD 2021 Results Tool			https://vizhub.healthdata.org/gbd-results?params=gbd-api-2021-permalink/92f448f819c997f5957dd366f84cd1f6
+B87	s	Impact of iron supplementation on neonatal mortality, % reduction			
+C87	s	input			
+E87	n	0.26	0%		
+F87	n	0.26	0%		
+G87	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B88	s	Adjustment for proportion of reproductive-aged women with dietary iron deficiency, relative to trial settings			
+C88	s	supp			
+E88	n	-0.0001956845487	0%	='Neonatal mortality supplemental'!$B$9*(1+E25)*E42/'Neonatal mortality supplemental'!$B$8-1	
+F88	n	-0.06268345426	0%	='Neonatal mortality supplemental'!$B$9*(1+F25)*F42/'Neonatal mortality supplemental'!$B$8-1	
+G88	s	"Neonatal mortality supplemental" sheet			
+B89	s	Percentage of women who take iron and folic acid supplements during pregnancy for at least 100 days			
+C89	s	input			
+E89	n	0.44	0%		
+F89	n	0.44	0%		
+G89	s	NFHS-5 survey			https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf
+B90	s	Adjustment for self-report and social desirability bias			
+C90	s	input			
+E90	n	-0.25	0%		
+F90	n	-0.25	0%		
+G90	s	Assumption.			
+B91	s	Percentage of women who take iron and folic acid supplements during pregnancy for at least 100 days, after adjustment			
+C91	s	calc			
+E91	n	0.33	0%	=E89*(1+E90)	
+F91	n	0.33	0%	=F89*(1+F90)	
+B92	s	Internal validity adjustment for use of post-hoc subgroup			
+C92	s	input			
+E92	n	-0.3	0%		
+F92	n	-0.3	0%		
+G92	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B93	s	Internal validity adjustment for lack of clear causal mechanism			
+C93	s	input			
+E93	n	-0.3	0%		
+F93	n	-0.3	0%		
+G93	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B94	s	External validity adjustment accounting for iron supplementation in the control group of Huda et al. 2022			
+C94	s	input			
+E94	n	0.17	0%		
+F94	n	0.17	0%		
+G94	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B95	s	Overall internal validity adjustment for neonatal mortality			
+C95	s	calc			
+E95	n	-0.51	0%	=(1+E92)*(1+E93)-1	
+F95	n	-0.51	0%	=(1+F92)*(1+F93)-1	
+B96	s	Overall external validity adjustment for neonatal mortality			
+C96	s	calc			
+E96	n	0.1697710491	0%	=(1+E94)*(1+E88)-1	
+F96	n	0.09666035851	0%	=(1+F94)*(1+F88)-1	
+B97	s	% reduction after internal and external validity adjustments			
+C97	s	calc			
+E97	n	0.09984931721	0%	=E87*(1-E91)*(1+E95)*(1+E96)	
+F97	n	0.09360873488	0%	=F87*(1-F91)*(1+F95)*(1+F96)	
+B98	s	Adjustment for lower effectiveness of iron fortification vs. supplementation	0.00		
+C98	s	calc			
+E98	n	0.009053939242	0.00%	=E49/('Iron supplementation CEA'!$D$33/(1+'Iron supplementation CEA'!$D$29))	
+F98	n	0.009053939242	0.00%	=F49/('Iron supplementation CEA'!$D$33/(1+'Iron supplementation CEA'!$D$29))	
+B99	s	% reduction in neonatal mortality, iron fortification	0.00		
+C99	s	calc			
+E99	n	0.0009040296513	0.0%	=E97*E98	
+F99	n	0.0008475277981	0.0%	=F97*F98	
+B100	s	Deaths averted per 100,000 beneficiaries (general population)			
+C100	s	calc			
+E100	n	0.03099705166	0.0	=E85*E86*E99*100	
+F100	n	0.02905973593	0.0	=F85*F86*F99*100	
+B101	s	Deaths averted per beneficiary-year			
+C101	s	calc			
+E101	n	3.099705166e-07	0.00000000	=E100/100000	
+F101	n	2.905973593e-07	0.00000000	=F100/100000	
+B102	s	Units of value from averting one neonatal death			
+C102	s	input			
+E102	n	84			
+F102	n	84			
+G102	s	GW's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+B103	s	Units of value per beneficiary			
+C103	s	calc			
+E103	n	2.603752339e-05	0.000000	=E101*E102	
+F103	n	2.441017818e-05	0.000000	=F101*F102	
+B104	s	Units of value from averting neonatal deaths			
+C104	s	calc			
+E104	n	4440.325743	#,##0	=E103*E12	
+F104	n	2973.432417	#,##0	=F103*F12	
+A105	s	Increased physical work capacity			
+B106	s	Increase in productivity from iron supplementation in people with anemia working manual labor jobs			
+C106	s	supp			
+E106	n	0.07338383838	0%	='Work capacity supplementary cal'!B11	
+F106	n	0.07338383838	0%	=E106	
+G106	s	"Work capacity supplemental calcs" sheet			
+B107	s	Adjustment for lower effectiveness of iron fortification vs. supplementation	0.00		
+C107	s	feed			
+E107	n	0.009053939242	0.00%	=E98	
+F107	n	0.009053939242	0.00%	=F98	
+B108	s	Increase in productivity from iron fortification in people with anemia working manual labor jobs			
+C108	s	calc			
+E108	n	0.0006644128141	0.0%	=E106*E107	
+F108	n	0.0006644128141	0.0%	=F106*F107	
+B109	s	Percentage of beneficiaries who are 15-64 years old (working age)			
+C109	s	supp			
+E109	n	0.6625343689	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = '15-49 years'""),QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = '50 to 54'""),QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' A"&"ND AB = '55 to 59'""),QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = '60 to 64'""))/QUERY('GBD 2021 estimates'!Z4:AH500, ""SELECT AF WHERE Z = 'India' AND AB = 'All Ages'"")"),0.6625343689224976)	
+F109	n	0.6625343689	0%	=E109	
+G109	s	"GBD 2021 estimates" sheet			
+B110	s	Percentage of beneficiaries 15-64 years old that have anemia			
+C110	s	supp			
+E110	n	0.4034776464	0%	=IFERROR(__xludf.DUMMYFUNCTION("sum(filter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""All causes"",'GBD 2021 estimates'!E4:E=""15 to 49"",'GBD 2021 estimates'!F4:F=""India"",'GBD 2021 estimates'!G4:G=""Prevalence"",'GBD 2021 estimates'!H4:H=""Number""),filter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""All causes"",'GBD 2021 estimates'!E4:E=""50 to 54"",'GBD 2021 estimates'!F4:F=""India"",'GBD 2021 estimates'!G4:G=""Prevalence"",'GBD 2021 estimates'!H4:H=""Number""),filter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""All causes"",'GBD 2021 estimates'!E4:E=""55 to 59"",'GBD 2021 estimates'!F4:F=""India"",'GBD 2021 estimates'!G4:G=""Prevalence"",'GBD 2021 estimates'!H4:H=""Number""),filter('GBD 2021 estimates'!J4:J,'GBD 2021 estimates'!C4:C=""All causes"",'GBD 2021 estimates'!E4:E=""60 to 64"",'GBD 2021 estimates'!F4:F=""India"",'GBD 2021 estimates'!G4:G=""Prevalence"",'GBD 2021 estimates'!H4:H=""Number"")) / \nsum(filter('GBD 2021 estimates'!AF4:AF,'GBD 2021 estimates'!Z4:Z=""India"",'GBD 2021 estimates'!AB4:AB=""15-49 years""),filter('GBD 2021 estimates'!AF4:AF,'GBD 2021 estimates'!Z4:Z=""India"",'GBD 2021 estimates'!AB4:AB=""50 to 54""),filter('GBD 2021 estimates'!AF4:AF,'GBD 2021 estimates'!Z4:Z=""India"",'GBD 2021 estimates'!AB4:AB=""55 to 59""),filter('GBD 2021 estimates'!AF4:AF,'GBD 2021 estimates'!Z4:Z=""India"",'GBD 2021 estimates'!AB4:AB=""60 to 64""))"),0.40347764637569994)	
+F110	n	0.4034776464	0%	=E110	
+G110	s	"GBD 2021 estimates" sheet			
+B111	s	Percentage of beneficiaries that are working age and have anemia			
+C111	s	calc			
+E111	n	0.2673178078	0%	=E109*E110	
+F111	n	0.2673178078	0%	=F109*F110	
+B112	s	Percentage of beneficiaries that are working age and have anemia, adjusted for future trends			
+E112	n	0.2138542463	0%	=E111*(1+E25)*E42	
+F112	n	0.2004883559	0%	=F111*(1+F25)*F42	
+B113	s	Percentage of working-age beneficiaries who are employed and have physically demanding jobs			
+C113	s	supp			
+E113	n	0.325772	0%	='Work capacity supplementary cal'!B35	
+F113	n	0.325772	0%	=E113	
+G113	s	"Work capacity supplemental calcs" sheet			
+B114	s	Percentage of beneficiaries who have anemia, are working-age, are employed, and have physically demanding jobs			
+C114	s	calc			
+E114	n	0.06966772551	0%	=E112*E113	
+F114	n	0.06531349267	0%	=F112*F113	
+B115	s	Degree to which increased productivity would flow through to higher income			
+C115	s	input			
+E115	n	0.3	0%		
+F115	n	0.3	0%		
+G115	s	GW analysis of eyeglasses for rural Indian tea pickers RCT [unpublished]			
+B116	s	Internal validity adjustment			
+C116	s	input			
+E116	n	-0.2	0%		
+F116	n	-0.2	0%		
+G116	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B117	s	External validity adjustment			
+C117	s	input			
+E117	n	0.155	0%	=1.1*1.05-1	
+F117	n	0.155	0%	=1.1*1.05-1	
+G117	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B118	s	Double counting adjustment			
+C118	s	input			
+E118	n	-0.5	0%		
+F118	n	-0.5	0%		
+G118	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B119	s	Average increase in income per beneficiary			
+C119	s	calc			
+E119	n	6.415534756e-06	0.000%	=E108*E114*E115*(1+E116)*(1+E117)*(1+E118)	
+F119	n	6.014563834e-06	0.000%	=F108*F114*F115*(1+F116)*(1+F117)*(1+F118)	
+B120	s	Average increase in income per working-age beneficiary with anemia and physically demanding jobs			
+C120	s	calc			
+E120	n	9.208761603e-05	0.000%	=E108*E115*(1+E116)*(1+E117)*(1+E118)	
+F120	n	9.208761603e-05	0.000%	=F108*F115*(1+F116)*(1+F117)*(1+F118)	
+B121	s	Average increase in productivity per working-age beneficiary with anemia and physically demanding jobs			
+C121	s	calc			
+E121	n	0.0003069587201	0.000%	=E108*(1+E116)*(1+E117)*(1+E118)	
+F121	n	0.0003069587201	0.000%	=F108*(1+F116)*(1+F117)*(1+F118)	
+B122	s	Average household size			
+C122	s	input			
+E122	n	4.4			
+F122	n	4.4			
+G122	s	2019-21 India National Family Health Survey (NFHS-5)			https://www.dhsprogram.com/pubs/pdf/FR375/FR375.pdf
+B123	s	Proportion of household income coming from adults who consume iron-fortified foods			
+C123	s	input			
+E123	n	0.5	0%		
+F123	n	0.5	0%		
+G123	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B124	s	Multiplier for resource sharing			
+C124	s	calc			
+E124	n	2.2		=E122*E123	
+F124	n	2.2		=F122*F123	
+B125	s	Increase in annual ln(consumption) 			
+C125	s	calc			
+E125	n	1.411407686e-05	0.000	=ln(1+(E119*E124))-ln(1)	
+F125	n	1.323195289e-05	0.000	=ln(1+(F119*F124))-ln(1)	
+B126	s	Value assigned to increasing ln(consumption) by one unit for one person for one year	0.0		
+C126	s	input			
+E126	n	1.44			
+F126	n	1.44			
+G126	s	GW's moral weights and discount rate			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+B127	s	Units of value per beneficiary per year			
+C127	s	calc			
+E127	n	2.032427068e-05	0.000	=E125*E126	
+F127	n	1.905401217e-05	0.000	=F125*F126	
+B128	s	Units of value from increased physical work capacity			
+C128	s	calc			
+E128	n	3466.012529	#,##0	=E127*E12	
+F128	n	2320.991557	#,##0	=F127*F12	
+A129	s	Additional adjustments			
+A130	s	Supplemental intervention-level adjustments			
+B131	s	Risk of wastage and ineffective fortification			
+C131	s	input			
+E131	n	-0.1	0%		
+F131	n	-0.1	0%		
+G131	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B132	s	Cognitive benefits in adults			
+C132	s	input			
+E132	n	0.1	0%		
+F132	n	0.1	0%		
+G132	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B133	s	Benefits of other micronutrients			
+C133	s	input			
+E133	n	0.05	0%		
+F133	n	0.05	0%		
+G133	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+B134	s	Medical costs averted			
+C134	s	input			
+E134	n	0.05	0%		
+F134	n	0.05	0%		
+G134	s	GW iron supplementation and fortification intervention report			https://docs.google.com/document/d/1FCigw6X-MMAjteyBPndMlPjI49r_hfqugvNwp-18kvg/edit
+A135	s	Summary of outcomes and cost-effectiveness estimates			
+B136	s	Total units of value			
+C136	s	calc			
+E136	n	75721.02094	#,##0	=sum(E52,E83,E104,E128)*(1+sum(E131:E134))	
+F136	n	50334.04836	#,##0	=sum(F52,F83,F104,F128)*(1+sum(F131:F134))	
+B137	s	Units of value per dollar			
+C137	s	calc			
+E137	n	0.03114848763	#,##0.00	=E136/E5	
+F137	n	0.03074466469	#,##0.00	=F136/F5	
+B138	s	Units of value per dollar, GiveDirectly			
+C138	s	input			
+E138	n	0.0033545	0.00000		
+F138	n	0.0033545	0.00000		
+G138	s	2023 GiveWell cost-effectiveness analysis – version 4 (public)			https://docs.google.com/spreadsheets/d/18ROI6dRdKsNfXg5gIyBa1_7eYOjowfbw5n65zkrLnvc/edit
+B139	s	Cost-effectiveness, multiples of cash transfers, before supplemental adjustments			
+C139	s	calc			
+E139	n	9.285582839	0.0	=E137/E138	
+F139	n	9.165200384	0.0	=F137/F138	
+B140	s	Adjustment for behavioural activities			
+E140	n	0.15	0%		
+F140	n	0.15	0%		
+G140	s	Rough guess.			
+B141	s	Adjustment for long term benefits			
+E141	n	0.15	0%		
+F141	n	0.15	0%		
+G141	s	Rough guess.			
+B142	s	Adjustment for funging			
+E142	n	-0.05	0%		
+F142	n	-0.03840828118	0%	=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1	
+B143	s	Adjustment for leverage			
+E143	n	-0.0697919292	0%	=(E5/2*0.005)/(E136*(1+E140))*-1	
+F143	n	-0.07070862751	0%	=(F5/2*0.005)/(F136*(1+F140))*-1	
+B144	s	Cost-effectiveness, multiples of cash transfers, after adjustments			
+E144	n	10.85196934	0.0	=E139*(1+E140)*(1+E141)*(1+E142)*(1+E143)	
+F144	n	10.83129202	0.0	=F139*(1+F140)*(1+F141)*(1+F142)*(1+F143)	
+A146	s	Proportion of units of value from each benefit			
+B147	s	Proportion of total benefits from anemia reduction			
+C147	s	calc			
+E147	n	0.4430601337	0%	=E52/sum(E52,E83,E104,E128)	
+F147	n	0.4092539535	0%	=F52/sum(F52,F83,F104,F128)	
+B148	s	Proportion of total benefits from development effects			
+C148	s	calc			
+E148	n	0.4420844141	0%	=E83/sum(E52,E83,E104,E128)	
+F148	n	0.4750417358	0%	=F83/sum(F52,F83,F104,F128)	
+B149	s	Proportion of total benefits from averted neonatal mortality			
+C149	s	calc			
+E149	n	0.0645046548	0%	=E104/sum(E52,E83,E104,E128)	
+F149	n	0.06498137475	0%	=F104/sum(F52,F83,F104,F128)	
+B150	s	Proportion of total benefits from increased physical work capacity and income			
+C150	s	calc			
+E150	n	0.05035079737	0%	=E128/sum(E52,E83,E104,E128)	
+F150	n	0.05072293598	0%	=F128/sum(F52,F83,F104,F128)	

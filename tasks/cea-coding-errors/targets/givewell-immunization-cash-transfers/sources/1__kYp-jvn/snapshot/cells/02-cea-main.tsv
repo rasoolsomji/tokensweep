@@ -1,0 +1,319 @@
+cell	type	value	format	formula	link
+A1	s	This version is outdated. The most up-to-date version is here.			https://docs.google.com/spreadsheets/d/1LpDnQl7tuGMFm7lYAaCwqPriEdCZv28CK5ph4XwkV_U/edit
+A2	s	This is a BOTEC of IRD's mCCT program. I've taken the New Incentives CEA and adjusted key parameters. Changed parameters are in light blue. Notes specify how parameters differ from mCCTs.			https://docs.google.com/spreadsheets/d/1KcSf7UtHdVKrOs-7FMXmo6wAqzuGVacUxg5CBigVY3c/edit
+B3	s	High incentive			
+D3	s	Low incentive			
+B4	s	Govt. pays for ZM (we fund mCCTs only) - Sindh province			
+C4	s	Govt. doesn't pay for ZM (i.e., we fund ZM and mCCTs) - Sindh province			
+D4	s	Govt. pays for ZM (we fund mCCTs only) - Sindh province			
+E4	s	Govt. doesn't pay for ZM (i.e., we fund ZM and mCCTs) - Sindh province			
+F4	s	Notes			
+A5	s	Cohort			
+B5	n	1000			
+C5	n	1000		=$B5	
+D5	n	1000		=$B5	
+E5	n	1000		=$B5	
+F5	s	Arbitrary			
+A7	s	Relative risk for vaccine-preventable disease from meta-analyses			
+B7	n	0.2609968911	0.00	='Vaccine efficacy data'!$B$25	
+C7	n	0.2609968911	0.00	=$B7	
+D7	n	0.2609968911	0.00	=$B7	
+E7	n	0.2609968911	0.00	=$B7	
+F7	s	Calculated based on weighted average of RR for each vaccine in schedule and that vaccine's contributions to all vaccine-preventable disease deaths. Smaller relative risk (vs. New Incentives), due to slight increase in efficacy from adding second dose of measles, adding in rotavirus, and higher share of deaths from diseases with more effective vaccines (e.g., measles).			
+A8	s	Vaccine efficacy for vaccine-preventable disease from meta-analysis			
+B8	n	0.7390031089	#,##0.00	=1-B7	
+C8	n	0.7390031089	#,##0.00	=1-C7	
+D8	n	0.7390031089	#,##0.00	=1-D7	
+E8	n	0.7390031089	#,##0.00	=1-E7	
+F8	s	Calculation			
+A9	s	Adjustment for lower vaccine efficacy in Pakistan (includes "biomarkers adjustment")			
+B9	n	1	#,##0.00	='Biomarkers adjustment'!B23	
+C9	n	1	#,##0.00	=$B9	
+D9	n	1	#,##0.00	=$B9	
+E9	n	1	#,##0.00	=$B9	
+F9	s	Remove adjustment because do not have reason for concern about biomarkers and because mCCTs trial includes corroborating biomarkers evidence.			
+A10	s	Adjustment for all-cause mortality effect			
+B10	n	1.1375	#,##0.00	='All-cause mortality'!C4	
+C10	n	1.1375	#,##0.00	=$B10	
+D10	n	1.1375	#,##0.00	=$B10	
+E10	n	1.1375	#,##0.00	=$B10	
+F10	s	This is set so that each death averted from vaccine-preventable disease leads to 0.5 deaths due to non-vaccine preventable disease. (This is simialr to what we assume for SMC, for example.) Same value as for New Incentives.			
+A11	s	Adjustment for coverage in trials			
+B11	n	0.95	#,##0.00	=0.95	
+C11	n	0.95	#,##0.00	=$B11	
+D11	n	0.95	#,##0.00	=$B11	
+E11	n	0.95	#,##0.00	=$B11	
+F11	s	I have not vetted individual studies to determine coverage (i.e., % receiving all doses); this is a rough guess. Same value as for New Incentives.			
+A12	s	Vaccine efficacy for vaccine-preventable disease from meta-analysis, adjusted			
+B12	n	0.8848589856	#,##0.00	=B8*B9*B10/B11	
+C12	n	0.8848589856	#,##0.00	=C8*C9*C10/C11	
+D12	n	0.8848589856	#,##0.00	=D8*D9*D10/D11	
+E12	n	0.8848589856	#,##0.00	=E8*E9*E10/E11	
+F12	s	Calculation			
+A13	s	Relative risk for vaccine-preventable disease from meta-analyses, adjusted			
+B13	n	0.1151410144	#,##0.00	=1-B12	
+C13	n	0.1151410144	#,##0.00	=1-C12	
+D13	n	0.1151410144	#,##0.00	=1-D12	
+E13	n	0.1151410144	#,##0.00	=1-E12	
+F13	s	Calculation.			
+A15	s	Probability of death from vaccine-preventable diseases among vaccinated and unvaccinated children			
+B15	n	0.007535264656	0.0%	='Probability of death'!H19	
+C15	n	0.007535264656	0.0%	=$B15	
+D15	n	0.007535264656	0.0%	=$B15	
+E15	n	0.007535264656	0.0%	=$B15	
+F15	s	Calculated based primarily on IHME GBD data. Takes probability of death for children under 5 from vaccine-preventable diseases, accounting for deaths before vaccination and etiological fraction of certain pathogens. Lower (vs. New Incentives) due to fewer deaths from vaccine-preventable diseases.			
+A16	s	Percent vaccinated in Pakistan during time of IHME data			
+B16	n	0.818967665	0%	='Baseline vaccination coverage'!B26	
+C16	n	0.818967665	0%	=$B16	
+D16	n	0.818967665	0%	=$B16	
+E16	n	0.818967665	0%	=$B16	
+F16	s	Higher than New Incentives. We want to estimate probability of death among unvaccinated, so this higher vaccination rate offsets the lower probability of death from vaccine-preventable diseases.			
+A17	s	Probability of death from vaccine-preventable diseases for unvaccinated in Pakistan			
+B17	n	0.02736820984	0.0%	=B15/((B16*B13)+(1-B16))	
+C17	n	0.02736820984	0.0%	=C15/((C16*C13)+(1-C16))	
+D17	n	0.02736820984	0.0%	=D15/((D16*D13)+(1-D16))	
+E17	n	0.02736820984	0.0%	=E15/((E16*E13)+(1-E16))	
+F17	s	Calculation (see cell note for explanation of formula)			
+A18	s	Adjustment for higher/lower child mortality in Sindh			
+B18	n	1	#,##0.00		
+C18	n	1	#,##0.00		
+D18	n	1	#,##0.00		
+E18	n	1	#,##0.00		
+F18	s	Assume Sindh province has child mortality rates that are similar to Pakistan average. Lower than for New Incentives, where we estimate North West Nigeria has higher mortality than the average based on subnational data from GBD.			
+A19	s	Probabilty of death from vaccine-preventable diseases for unvaccinated in Sindh			
+B19	n	0.02736820984	0.0%	=B17*B18	
+C19	n	0.02736820984	0.0%	=C17*C18	
+D19	n	0.02736820984	0.0%	=D17*D18	
+E19	n	0.02736820984	0.0%	=E17*E18	
+F19	s	Calculation.			
+A21	s	Increase in vaccination rates due to mCCTs			
+B21	n	0.07077168924	0.00	='Effect size summary'!B10	
+C21	n	0.14	0.00		
+D21	n	0.03229022808	0.00	='Effect size summary'!C10	
+E21	n	0.06	0.00		
+F21	s	Effect size estimate comes from (1) effect size observed in trial plus some adjustments for how this would look at scale and (2) effect size we would expect based on New Incentives. Percentage point effect is lower for mCCTs (~0.10 in mCCTs [high incentive] vs. ~0.20 in New Incentives). This is driven by higher baseline vaccination rates (i.e., lower unvaccinated population left to incentivize). Calculations in this spreadsheet.			https://docs.google.com/spreadsheets/d/18pg0edRRBJSwEprmRQtgvtoJXTIe7Grgr4YCWNf9Hfw/edit
+A22	s	Increase in vaccination rates due to ZM			
+B22	n	0	0%		
+C22	n	0.2	0%		
+D22	n	0	0%		
+E22	n	0.2	0%		
+F22	s	Shot in the dark. I guess that going from no ZM to ZM+mCCTs has a 20% greater effect on vaccination rates than going from ZM to ZM+mCCTs.			
+A23	s	Increase in vaccination rates due to mCCTs, adjusted			
+B23	n	0.07077168924	0.00	=B21*(1+B22)	
+C23	n	0.168	0.00	=C21*(1+C22)	
+D23	n	0.03229022808	0.00	=D21*(1+D22)	
+E23	n	0.072	0.00	=E21*(1+E22)	
+F23	s	Calculation.			
+A25	s	Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease			
+B25	n	1	0%		
+C25	n	1	0%		
+D25	n	1	0%		
+E25	n	1	0%		
+F25	s	See cell note in column A			
+A26	s	Child deaths averted in cohort			
+B26	n	1.713878451	#,##0.00	=B5*(1-B13)*B19*B23	
+C26	n	4.068457074	#,##0.00	=C5*(1-C13)*C19*C23	
+D26	n	0.7819726599	#,##0.00	=D5*(1-D13)*D19*D23	
+E26	n	1.74362446	#,##0.00	=E5*(1-E13)*E19*E23	
+F26	s	Calculation			
+A27	s	Units of value from child deaths averted in the cohort			
+B27	n	200.5237788	0	=B26*'Moral weights'!$B2	
+C27	n	476.0094777	0	=C26*'Moral weights'!$B2	
+D27	n	91.49080121	0	=D26*'Moral weights'!$B2	
+E27	n	204.0040619	0	=E26*'Moral weights'!$B2	
+F27	s	Calculation			
+A28	s	Units of value from deaths averted for individuals older than 5			
+B28	n	18.21309095	#,##0	=B29*'Moral weights'!$B2	
+C28	n	43.23479222	#,##0	=C29*'Moral weights'!$B2	
+D28	n	8.309888702	#,##0	=D29*'Moral weights'!$B2	
+E28	n	18.52919667	#,##0	=E29*'Moral weights'!$B2	
+F28	s	Calculation			
+A29	s	Deaths averted in cohort for individuals older than 5 (in terms of under-5 death equivalents)			
+B29	n	0.155667444	0.00	=sum('Deaths at older age groups'!C22:E22)	
+C29	n	0.3695281387	0.00	=$B29*(C26/$B26)	
+D29	n	0.07102468976	0.00	=$B29*(D26/$B26)	
+E29	n	0.1583692023	0.00	=$B29*(E26/$B26)	
+F29	s	Calculation			
+A30	s	Units of value from development benefits per vaccinated infant			
+B30	n	0.5	#,##0.00		
+C30	n	0.5	#,##0.00		
+D30	n	0.5	#,##0.00		
+E30	n	0.5	#,##0.00		
+F30	s	Assume this is the same as New Incentives. I have not looked into this at all for mCCTs.			
+A31	s	Units of value from development benefits			
+B31	n	35.38584462	#,##0	=B30*B45	
+C31	n	84	#,##0	=C30*C45	
+D31	n	16.14511404	#,##0	=D30*D45	
+E31	n	36	#,##0	=E30*E45	
+F31	s	Calculation			
+A32	s	Deaths averted equivalent in cohort due to development benefits			
+B32	n	0.3024431164	#,##0.00	=B31/'Moral weights'!$B2	
+C32	n	0.7179487179	#,##0.00	=C31/'Moral weights'!$B2	
+D32	n	0.1379924277	#,##0.00	=D31/'Moral weights'!$B2	
+E32	n	0.3076923077	#,##0.00	=E31/'Moral weights'!$B2	
+F32	s	Calculation			
+A33	s	Units of value from consumption benefits per vaccination paid by mCCTs			
+B33	n	0.0416	#,##0.00		
+C33	n	0.0416	#,##0.00		
+D33	n	0.01386666667	#,##0.00	=B33/3	
+E33	n	0.01386666667	#,##0.00	=C33/3	
+F33	s	Assume this is the same as New Incentives. I have not looked into this at all for mCCTs.			
+A34	s	Units of value from consumption benefits			
+B34	n	37.01315714	0.00	=B33*B44	
+C34	n	37.01315714	0.00	=C33*C44	
+D34	n	11.80410945	0.00	=D33*D44	
+E34	n	11.80410945	0.00	=E33*E44	
+F34	s	Calculation			
+A35	s	Deaths averted equivalent in cohort due to consumption benefits			
+B35	n	0.3163517704	0.00	=B34/'Moral weights'!$B2	
+C35	n	0.3163517704	0.00	=C34/'Moral weights'!$B2	
+D35	n	0.1008898244	0.00	=D34/'Moral weights'!$B2	
+E35	n	0.1008898244	0.00	=E34/'Moral weights'!$B2	
+F35	s	Calculation			
+A36	s	Units of value from additional benefits			
+B36	n	90.61209271	0.0000	=B28+B31+B34	
+C36	n	164.2479494	0.0000	=C28+C31+C34	
+D36	n	36.25911219	0.0000	=D28+D31+D34	
+E36	n	66.33330612	0	=E28+E31+E34	
+F36	s	Calculation			
+A37	s	Additional benefits in terms of child deaths averted			
+B37	n	0.7744623309	0.00	=B36/'Moral weights'!$B2	
+C37	n	1.403828627	0.00	=C36/'Moral weights'!$B2	
+D37	n	0.3099069418	0.00	=D36/'Moral weights'!$B2	
+E37	n	0.5669513343	0.00	=E36/'Moral weights'!$B2	
+F37	s	Calculation			
+A39	s	Total units of value			
+B39	n	291.1358715	#,##0.0	=B27+B36	
+C39	n	640.257427	#,##0.0	=C27+C36	
+D39	n	127.7499134	#,##0.0	=D27+D36	
+E39	n	270.337368	#,##0.0	=E27+E36	
+F39	s	Calculation			
+A40	s	Total child death equivalents averted in cohort			
+B40	n	2.488340782	#,##0.00	=B26+B37	
+C40	n	5.472285701	#,##0.00	=C26+C37	
+D40	n	1.091879602	#,##0.00	=D26+D37	
+E40	n	2.310575795	#,##0.00	=E26+E37	
+F40	s	Calculation			
+A42	s	Percent of infants who would have been vaccinated without mCCTs			
+B42	n	0.818967665	#,##0.00	='Baseline vaccination coverage'!B26	
+C42	n	0.7217393543	#,##0.00	=B42-(C23-B23)	
+D42	n	0.818967665	#,##0.00	='Baseline vaccination coverage'!B26	
+E42	n	0.7792578931	#,##0.00	=D42-(E23-D23)	
+F42	s	Based on 2019 vaccine coverage from UNICEF. Higher than New Incentives (48%).			
+A43	s	Percent of those vaccinated who are enrolled in mCCTs			
+B43	n	1	#,##0.00		
+C43	n	1	#,##0.00		
+D43	n	1	#,##0.00		
+E43	n	1	#,##0.00		
+F43	s	Assume some share of those vaccinated got vaccinated outside of incentive program (e.g., mop-up campaigns). This is same value as New Incentives. I have not looked into this at all for mCCTs.			
+A44	s	Number of vaccinations paid for by mCCTs			
+B44	n	889.7393543	#,##0	=B5*(B42+B23)*B43	
+C44	n	889.7393543	#,##0	=C5*(C42+C23)*C43	
+D44	n	851.2578931	#,##0	=D5*(D42+D23)*D43	
+E44	n	851.2578931	#,##0	=E5*(E42+E23)*E43	
+F44	s	Calculation			
+A45	s	Number of infants counterfactually vaccinated			
+B45	n	70.77168924	#,##0	=B5*B23	
+C45	n	168	#,##0	=C5*C23	
+D45	n	32.29022808	#,##0	=D5*D23	
+E45	n	72	#,##0	=E5*E23	
+F45	s	Calculation			
+A46	s	Cost of the program per enrolled infant (nominal USD), mCCTs			
+B46	n	16.47058824	"$"#,##0.00	=Costs!B8	
+C46	n	18.24	"$"#,##0.00		
+D46	n	6.470588235	"$"#,##0.00	=Costs!D8	
+E46	n	8.24	"$"#,##0.00		
+F46	s	Includes costs of mCCTs per infant enrolled. Add cost of ZM per infant in second scenario. Costs from IRD.			
+A47	s	Government cost for additional full immunization			
+B47	n	20.04	"$"#,##0.00		
+C47	n	20.04	"$"#,##0.00		
+D47	n	20.04	"$"#,##0.00		
+E47	n	20.04	"$"#,##0.00		
+F47	s	Assume this is the same as New Incentives. I have not looked into this at all for mCCTs.			
+A48	s	Gavi cost per additional full immunization			
+B48	n	6.45	"$"#,##0.00		
+C48	n	6.45	"$"#,##0.00		
+D48	n	6.45	"$"#,##0.00		
+E48	n	6.45	"$"#,##0.00		
+F48	s	Assume this is the same as New Incentives. I have not looked into this at all for mCCTs.			
+A49	s	Total costs to mCCTs per cohort			
+B49	n	14654.53054	"$"#,##0	=B46*B44	
+C49	n	16228.84582	"$"#,##0	=C46*C44	
+D49	n	5508.139308	"$"#,##0	=D46*D44	
+E49	n	7014.365039	"$"#,##0	=E46*E44	
+F49	s	Calculation			
+A50	s	Total marginal costs to government per cohort (i.e., from additional infants induced to vaccinate)			
+B50	n	1418.264652	"$"#,##0	=B47*B45	
+C50	n	3366.72	"$"#,##0	=C47*C45	
+D50	n	647.0961707	"$"#,##0	=D47*D45	
+E50	n	1442.88	"$"#,##0	=E47*E45	
+F50	s	Calculation			
+A51	s	Total marginal costs to Gavi per cohort (i.e., from additional infants induced to vaccinate)			
+B51	n	456.4773956	"$"#,##0	=B48*B45	
+C51	n	1083.6	"$"#,##0	=C48*C45	
+D51	n	208.2719711	"$"#,##0	=D48*D45	
+E51	n	464.4	"$"#,##0	=E48*E45	
+F51	s	Calculation			
+A52	s	Total costs per cohort			
+B52	n	16529.27259	"$"#,##0	=B49+B50+B51	
+C52	n	20679.16582	"$"#,##0	=C49+C50+C51	
+D52	n	6363.50745	"$"#,##0	=D49+D50+D51	
+E52	n	8921.645039	"$"#,##0	=E49+E50+E51	
+F52	s	Calculation			
+A53	s	Leveraging and funging adjustment			
+B53	n	0.9901925075	#,##0.00	=Leveragefunging!B87	
+C53	n	1.097961691	#,##0.00	=Leveragefunging!C87	
+D53	n	1.007882987	#,##0.00	=Leveragefunging!D87	
+E53	n	1.095376174	#,##0.00	=Leveragefunging!E87	
+F53	s	Assume parameters for L/F adjustments are the same as New Incentives. I have not looked into this at all for mCCTs.			
+A54	s	Total costs per cohort, with leveraging and funging			
+B54	n	16692.98895	"$"#,##0	=B52/B53	
+C54	n	18834.14147	"$"#,##0	=C52/C53	
+D54	n	6313.736348	"$"#,##0	=D52/D53	
+E54	n	8144.822988	"$"#,##0	=E52/E53	
+F54	s	Calculation.			
+A56	s	Units of value per $100,000			
+B56	n	1744.060769	#,##0	=(B39/B54)*100000	
+C56	n	3399.451087	#,##0	=(C39/C54)*100000	
+D56	n	2023.364714	#,##0	=(D39/D54)*100000	
+E56	n	3319.131286	#,##0	=(E39/E54)*100000	
+F56	s	Calculation			
+A57	s	mCCTs vs. cash			
+B57	n	5.069944095	0.0	=B56/344	
+C57	n	9.882125254	0.0	=C56/344	
+D57	n	5.881874168	0.0	=D56/344	
+E57	n	9.648637459	0.0	=E56/344	
+F57	s	Calculation			
+A58	s	mCCTs vs. cash, including including additional benefits, negative or offsetting impacts, and downside adjustments			
+B58	n	5.721938906	0.0	='CEA Summary'!B18	
+C58	n	11.15296656	0.0	='CEA Summary'!C18	
+D58	n	6.638283186	0.0	='CEA Summary'!D18	
+E58	n	10.88945224	0.0	='CEA Summary'!E18	
+F58	s	See "CEA Summary"			
+A60	s	Overall			
+A61	s	% of effect from under-5 deaths			
+B61	n	0.6887635582	0%	=B27/B$39	
+C61	n	0.7434657648	0%	=C27/C$39	
+D61	n	0.7161711407	0%	=D27/D$39	
+E61	n	0.7546276839	0%	=E27/E$39	
+A62	s	% of effect from over 5 deaths			
+B62	n	0.06255873197	0%	=B28/B$39	
+C62	n	0.0675272014	0%	=C28/C$39	
+D62	n	0.06504809656	0%	=D28/D$39	
+E62	n	0.06854101157	0%	=E28/E$39	
+A63	s	% of effect from development benefits			
+B63	n	0.1215440902	0%	=B31/B$39	
+C63	n	0.1311972286	0%	=C31/C$39	
+D63	n	0.1263806261	0%	=D31/D$39	
+E63	n	0.1331669398	0%	=E31/E$39	
+A64	s	% of effect from consumption benefits			
+B64	n	0.1271336196	0%	=B34/B$39	
+C64	n	0.0578098052	0%	=C34/C$39	
+D64	n	0.09240013662	0%	=D34/D$39	
+E64	n	0.04366436479	0%	=E34/E$39	
+A66	s	ACM			
+A67	s	ACM effect			
+B67	n	0.4994023467	0.00	='All-cause mortality'!$C16	
+C67	n	0.4994023467	0.00	='All-cause mortality'!$C16	
+D67	n	0.4994023467	0.00	='All-cause mortality'!$C16	
+E67	n	0.4994023467	0.00	='All-cause mortality'!$C16	

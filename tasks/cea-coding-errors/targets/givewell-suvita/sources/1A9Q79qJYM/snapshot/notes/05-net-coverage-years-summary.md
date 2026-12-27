@@ -1,0 +1,6 @@
+# Notes: Net coverage years summary
+
+- **A4**: Source: https://docs.google.com/spreadsheets/d/1OzTick_Ua6KS8WM0ftLTRzGZd6tGePvUndCVX2tOx7M/edit#gid=0&range=A36:B38 We do not have field data for > 36 months post-distribution. We use our rough best guesses of net survival in years 4-6 and the relationship between net survival and equivalent coverage years in years 1-3 to extrapolate equivalent coverage year estimates for years 4-6.
+- **A8**: We've estimated penalties for years 1-3 based on AMF PDM data and a DRC field survey of net durability. See this spreadsheet for more details: https://docs.google.com/spreadsheets/d/1WKRStr770eb8XmWP69E7ZtmQw2vv5GFjXjLbEVaSOpo/edit#gid=389573169 We do not have any data from DRC for > 36 months post-distribution. We extrapolate from evidence of accelerated net loss across earlier periods to make rough guesses for these values.
+- **A15**: Source: https://docs.google.com/spreadsheets/d/1OzTick_Ua6KS8WM0ftLTRzGZd6tGePvUndCVX2tOx7M/edit#gid=1898050927&range=A5:B5 "Equivalent coverage years" refers to the duration for which we estimate an LLIN offers protection equivalent to conventionally-treated nets (CTNs) re-treated every 6 mos as used in trials.
+- **A16**: Source: https://docs.google.com/spreadsheets/d/1OzTick_Ua6KS8WM0ftLTRzGZd6tGePvUndCVX2tOx7M/edit#gid=1898050927&range=A11:B11

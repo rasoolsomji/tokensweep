@@ -1,0 +1,222 @@
+cell	type	value	format	formula	link
+B1	s	ALIMA	0		
+B2	s	Niger, Dakoro and Mirriah departments	0	='Treatment change'!B1	
+C2	s	Nigeria, Kaita local government area, Katsina state	0	='Treatment change'!C1	
+A3	s	Number of children with MAM who change from no treatment to ALIMA, 2023-2025			
+B3	n	54403.01912	#,##0	='Treatment change'!B22	
+C3	n	55075.72665	#,##0	='Treatment change'!C22	
+A4	s	Number of children with SAM who change from no treatment to ALIMA, 2023-2025			
+B4	n	16590.01191	#,##0	='Treatment change'!B23	
+C4	n	64218.93529	#,##0	='Treatment change'!C23	
+A5	s	Number of children with MAM who change from government treatment to ALIMA, 2023-2025			
+B5	n	85490.45861	#,##0	='Treatment change'!B24	
+C5	n	5969.397547	#,##0	='Treatment change'!C24	
+A6	s	Number of children with SAM who change from government treatment to ALIMA, 2023-2025			
+B6	n	45622.53274	#,##0	='Treatment change'!B25	
+C6	n	10223.41628	#,##0	='Treatment change'!C25	
+A8	s	Government costs			
+A9	s	Cost per child with GAM switching from no treatment to ALIMA			
+B9	n	12.84392416	"$"#,##0.00	='Main CEA'!B93*0.33	
+C9	n	13.61376104	"$"#,##0.00	='Main CEA'!C93*0.33	
+A10	s	Cost per child with GAM switching from government treatment to ALIMA			
+B10	n	0.8940378582	"$"#,##0.00	=B9*(average('Treatment effect'!$C$8/'Treatment effect'!$C$6,'Treatment effect'!$C$9/'Treatment effect'!$C$7)-1)	
+C10	n	1.460900304	"$"#,##0.00	=C9*(average('Treatment effect'!$B$8/'Treatment effect'!$B$6,'Treatment effect'!$B$9/'Treatment effect'!$B$7)-1)	
+A13	s	Leverage/Funging adjustment			
+A14	s	Units of value generated per dollar spent, before accounting for leverage/funging			
+B14	n	0.03062254906	#,##0.00	='Main CEA'!B88/B20	
+C14	n	0.04099181085	#,##0.00	='Main CEA'!C88/C20	
+A15	s	Total expenditure attributable to different actors:	#,##0.00		
+A16	s	ALIMA, annual	"$"#,##0.00		
+B16	n	2622054.973	"$"#,##0	=Costs!B10/3	
+C16	n	1863125.373	"$"#,##0	=Costs!C10/3	
+A17	s	Domestic government, annual	#,##0.00		
+B17	n	343016.3614	"$"#,##0	=(sum(B3:B4)*B9+sum(B5:B6)*B10)/3	
+C17	n	549235.036	"$"#,##0	=(sum(C3:C4)*C9+sum(C5:C6)*C10)/3	
+A18	s	UNICEF, annual	"$"#,##0.00		
+B18	n	885132.9439	"$"#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(Costs!B6/Costs!B5*(1+Costs!B8)-Costs!B6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!B10:B11,'Treatment change'!B22:B23))*1.1)"),885132.9439182853)	
+C18	n	999882.5511	"$"#,##0	=IFERROR(__xludf.DUMMYFUNCTION("(Costs!C6/Costs!C5*(1+Costs!C8)-Costs!C6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!C10:C11,'Treatment change'!C22:C23))*1.1)"),999882.5511061291)	
+A19	s	Other philanthropic funders	"$"#,##0.00		
+B19	n	690666	"$"#,##0	=Costs!B6	
+C19	n	711622.4	"$"#,##0	=Costs!C6	
+A20	s	Total expenditure, annual	"$"#,##0.00		
+B20	n	4540870.279	"$"#,##0	=sum(B16:B19)	
+C20	n	4123865.36	"$"#,##0	=sum(C16:C19)	
+A22	s	Upstream / downstream expenditure	#,##0.0000		
+A23	s	Expenditure causally upstream of our donation	#,##0.0000		
+B23	n	2622054.973	"$"#,##0	=B16	
+C23	n	1863125.373	"$"#,##0	=C16	
+A24	s	Expenditure causally downstream of our donation	#,##0.0000		
+B24	n	1918815.305	"$"#,##0	=sum(B17:B19)	
+C24	n	2260739.987	"$"#,##0	=sum(C17:C19)	
+A26	s	Counterfactual value of spending from non-philanthropic actors (units of value per dollar)	#,##0.00		
+A27	s	Domestic government	#,##0.00		
+B27	n	0.00507103855650081	0.00000		
+C27	n	0.00507103855650081	0.00000		
+A28	s	UNICEF	"$"#,##0.00		
+B28	n	0.01516	0.00000	=0.01516	
+C28	n	0.01516	0.00000	=0.01516	
+A29	s	Other philanthropic funders	"$"#,##0.00		
+B29	n	0.01790358998	0.00000	=average($B$14,$C$14)*0.5	
+C29	n	0.01790358998	0.00000	=average($B$14,$C$14)*0.5	
+A31	s	Probability of scenarios in absence of ALIMA's spending	#,##0.00		
+A32	s	Scenario 1: Government costs would replace ALIMA's costs	#,##0.00		
+B32	n	0	0%		
+C32	n	0	0%		
+A33	s	Scenario 2: Other philanthropic funders would replace ALIMA's costs	#,##0.00		
+B33	n	0.25	0%		
+C33	n	0.25	0%		
+A34	s	Scenario 3: Distributions would go unfunded	#,##0.00		
+B34	n	0.75	0%	=1-B33	
+C34	n	0.75	0%	=1-C33	
+A36	s	What fraction of the program would still happen?	#,##0.00		
+A37	s	Scenario 1: Government costs would replace ALIMA's costs	#,##0.00		
+B37	n	1	0%		
+C37	n	1	0%		
+A38	s	Scenario 2: Other philanthropic funders would replace ALIMA's costs	#,##0.00		
+B38	n	1	0%		
+C38	n	1	0%		
+A39	s	Scenario 3: Distributions would go unfunded	#,##0.00		
+B39	n	0	0%		
+C39	n	0	0%		
+A41	s	Expected change in amount of funding spent on the program by other actors in absence of ALIMA's spending	#,##0.00		
+A42	s	Scenario 1: Government costs would replace ALIMA's costs	#,##0.00		
+A43	s	Government spending	#,##0.00		
+B43	n	2622054.973	"$"#,##0	=B23	
+C43	n	1863125.373	"$"#,##0	=C23	
+A44	s	UNICEF	#,##0.00		
+B44	n	0	"$"#,##0		
+C44	n	0	"$"#,##0		
+A45	s	Other philanthropic funders spending 	#,##0.00		
+B45	n	0	"$"#,##0		
+C45	n	0	"$"#,##0		
+A47	s	Scenario 2: Other philanthropic funders would replace ALIMA's costs	#,##0.00		
+A48	s	Government spending	#,##0.00		
+B48	n	0	"$"#,##0		
+C48	n	0	"$"#,##0		
+A49	s	UNICEF	#,##0.00		
+B49	n	0	"$"#,##0		
+C49	n	0	"$"#,##0		
+A50	s	Other philanthropic funders spending 	#,##0.00		
+B50	n	2622054.973	"$"#,##0	=B23	
+C50	n	1863125.373	"$"#,##0	=C23	
+A52	s	Scenario 3: Distributions would go unfunded	#,##0.00		
+A53	s	Government spending	#,##0.00		
+B53	n	-343016.3614	"$"#,##0	=-B17	
+C53	n	-549235.036	"$"#,##0	=-C17	
+A54	s	UNICEF	#,##0.00		
+B54	n	-885132.9439	"$"#,##0	=-B18	
+C54	n	-999882.5511	"$"#,##0	=-C18	
+A55	s	Other philanthropic funders spending 	#,##0.00		
+B55	n	-690666	"$"#,##0	=-B19	
+C55	n	-711622.4	"$"#,##0	=-C19	
+A57	s	Units of value generated by changes in amount of funding spent on the program by other actors in absence of ALIMA's spending	#,##0.00		
+A58	s	Scenario 1: Government costs would replace philanthropic costs	#,##0.00		
+A59	s	Government spending	#,##0.00		
+B59	n	80294.00706	#,##0	=B43*B14	
+C59	n	76372.88289	#,##0	=C43*C14	
+A60	s	UNICEF	#,##0.00		
+B60	n	0	#,##0	=B44*B14	
+C60	n	0	#,##0	=C44*C14	
+A61	s	Other philanthropic funders spending 	#,##0.00		
+B61	n	0	#,##0	=B45*B14	
+C61	n	0	#,##0	=C45*C14	
+A63	s	Scenario 2: Other philanthropic funders costs would replace philanthropic costs	#,##0.00		
+A64	s	Government spending	#,##0.00		
+B64	n	0	#,##0	=B48*B14	
+C64	n	0	#,##0	=C48*C14	
+A65	s	UNICEF	#,##0.00		
+B65	n	0	#,##0	=B49*B14	
+C65	n	0	#,##0	=C49*C14	
+A66	s	Other philanthropic funders spending 	#,##0.00		
+B66	n	80294.00706	#,##0	=B50*B14	
+C66	n	76372.88289	#,##0	=C50*C14	
+A68	s	Scenario 3: Distributions would go unfunded	#,##0.00		
+A69	s	Government spending	#,##0.00		
+B69	n	-10504.03536	#,##0	=B53*B14	
+C69	n	-22514.13871	#,##0	=C53*C14	
+A70	s	UNICEF	#,##0.00		
+B70	n	-27105.027	#,##0	=B54*B14	
+C70	n	-40986.9964	#,##0	=C54*C14	
+A71	s	Other philanthropic funders spending 	#,##0.00		
+B71	n	-21149.95347	#,##0	=B55*B14	
+C71	n	-29170.69082	#,##0	=C55*C14	
+A73	s	Units of value generated by changes in amount of funding spent on counterfactual programs by other actors in absence of ALIMA's spending	#,##0.00		
+A74	s	Scenario 1: Government costs would replace philanthropic costs	#,##0.00		
+A75	s	Government spending	#,##0.00		
+B75	n	-13296.54187	#,##0	=-B43*B27	
+C75	n	-9447.980604	#,##0	=-C43*C27	
+A76	s	UNICEF	#,##0.00		
+B76	n	0	#,##0	=-B44*B28	
+C76	n	0	#,##0	=-C44*C28	
+A77	s	Other philanthropic funders spending 	#,##0.00		
+B77	n	0	#,##0	=-B45*B29	
+C77	n	0	#,##0	=-C45*C29	
+A79	s	Scenario 2: Other philanthropic funders costs would replace philanthropic costs	#,##0.00		
+A80	s	Government spending	#,##0.00		
+B80	n	0	#,##0	=-B48*B27	
+C80	n	0	#,##0	=-C48*C27	
+A81	s	UNICEF	#,##0.00		
+B81	n	0	#,##0	=-B49*B28	
+C81	n	0	#,##0	=-C49*C28	
+A82	s	Other philanthropic funders spending 	#,##0.00		
+B82	n	-46944.19714	#,##0	=-B50*B29	
+C82	n	-33356.63276	#,##0	=-C50*C29	
+A84	s	Scenario 3: Distributions would go unfunded	#,##0.00		
+A85	s	Government spending	#,##0.00		
+B85	n	1739.449194	#,##0	=-B53*B27	
+C85	n	2785.192044	#,##0	=-C53*C27	
+A86	s	UNICEF	#,##0.00		
+B86	n	13418.61543	#,##0	=-B54*B28	
+C86	n	15158.21947	#,##0	=-C54*C28	
+A87	s	Other philanthropic funders spending 	#,##0.00		
+B87	n	12365.40087	#,##0	=-B55*B29	
+C87	n	12740.59567	#,##0	=-C55*C29	
+A89	s	Net units of value created by changes in spending by other actors in absence of ALIMA's spending	#,##0.00		
+A90	s	Scenario 1: Government costs would replace philanthropic costs	#,##0.00		
+B90	n	66997.46519	#,##0	=sum(B59:B61,B75:B77)	
+C90	n	66924.90228	#,##0	=sum(C59:C61,C75:C77)	
+A91	s	Scenario 2: Government financial costs would stay the same	#,##0.00		
+B91	n	33349.80992	#,##0	=sum(B64:B66,B80:B82)	
+C91	n	43016.25013	#,##0	=sum(C64:C66,C80:C82)	
+A92	s	Scenario 3: Distributions would go unfunded	#,##0.00		
+B92	n	-31235.55033	#,##0	=sum(B69:B71,B85:B87)	
+C92	n	-61987.81874	#,##0	=sum(C69:C71,C85:C87)	
+A94	s	Net units of value created by ALIMA's spending	#,##0.00		
+A95	s	Scenario 1: Government costs would replace philanthropic costs	#,##0.00		
+B95	n	13296.54187	#,##0	=(B$16/B$20)*'Main CEA'!B88-B90	
+C95	n	9447.980604	#,##0	=(C$16/C$20)*'Main CEA'!C88-C90	
+A96	s	Scenario 2: Other philanthropic funders costs would replace philanthropic costs	#,##0.00		
+B96	n	46944.19714	#,##0	=(B$16/B$20)*'Main CEA'!B88-B91	
+C96	n	33356.63276	#,##0	=(C$16/C$20)*'Main CEA'!C88-C91	
+A97	s	Scenario 3: Distributions would go unfunded	#,##0.00		
+B97	n	111529.5574	#,##0	=(B$16/B$20)*'Main CEA'!B88-B92	
+C97	n	138360.7016	#,##0	=(C$16/C$20)*'Main CEA'!C88-C92	
+A98	s	Overall	#,##0.00		
+B98	n	95383.21732	#,##0	=sumproduct(B32:B34,B95:B97)	
+C98	n	112109.6844	#,##0	=sumproduct(C32:C34,C95:C97)	
+A100	s	Results after leverage / funging adjustment			
+A102	s	Total units of value generated, after accounting for leverage/funging	#,##0.00		
+B102	n	95383.21732	#,##0	=B98	
+C102	n	112109.6844	#,##0	=C98	
+A103	s	Units of value generated per dollar spent by ALIMA	#,##0.00		
+B103	n	0.03637727595	#,##0.0000	=B102/B16	
+C103	n	0.06017291483	#,##0.0000	=C102/C16	
+A105	s	Cost-effectiveness in multiples of cash transfers, after all adjustments	#,##0.00		
+B105	n	10.85888834	#,##0.0	=B103/(33.5/10000)	
+C105	n	17.96206413	#,##0.0	=C103/(33.5/10000)	
+A107	s	% costs shouldered by different actors			
+A108	s	ALIMA, annual			
+B108	n	0.5774344591	0.0%	=B16/B$20	
+C108	n	0.4517910287	0.0%	=C16/C$20	
+A109	s	Domestic government, annual			
+B109	n	0.07553978431	0.0%	=B17/B$20	
+C109	n	0.1331845218	0.0%	=C17/C$20	
+A110	s	UNICEF, annual			
+B110	n	0.1949258379	0.0%	=B18/B$20	
+C110	n	0.2424624627	0.0%	=C18/C$20	
+A111	s	Other philanthropic funders spending, annual	#,##0.00		
+B111	n	0.1520999187	0.0%	=B19/B$20	
+C111	n	0.1725619868	0.0%	=C19/C$20	
+A112	s	Total expenditure, annual			
+B112	n	1	0.0%	=sum(B108:B111)	
+C112	n	1	0.0%	=sum(C108:C111)	

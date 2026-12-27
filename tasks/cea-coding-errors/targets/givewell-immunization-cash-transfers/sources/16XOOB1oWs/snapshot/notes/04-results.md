@@ -1,0 +1,6 @@
+# Notes: Results
+
+- **A5**: Toggle the dropdown menu at the right to select which data is pulled.
+- **A16**: Downside adjustments: It's often difficult to account for different kinds of wastage directly in our cost-effectiveness analysis. These adjustments take into account our best guess of how different factors related to our top charities affect our best guess of true cost-effectiveness. It is separate from the inclusion/exclusion sheet because it reflects organization-level, rather than intervention-level factors. Adjustments for excluded effects: These adjustments account for our best guesses about the impact of intervention-level factors excluded from our core CEA model. See the "Inclusion/exclusion" sheet for more details. Leverage and funging adjustments: "Leverage" refers to our charities causing other entities to spend more on the program than they otherwise would have; "Funging" refers to our charities causing other entities to spend less on the program than they otherwise would have. For more discussion, see https://blog.givewell.org/2018/02/13/revisiting-leverage/
+- **A18**: These metrics compare the expected cost-effectiveness of each charity to GiveDirectly's expected cost-effectiveness.
+- **A29**: Note that "Cost per life saved" estimates can only be calculated for "core model only" and "include downside adjustments" adjustment options.

@@ -1,0 +1,15 @@
+# Notes: Mortality effect size
+
+- **O3**: This is a rough, subjective weight based on how similar a trial's intervention is to dispensers for safe water and in-line chlorination, which are chlorination-only interventions. We down-weight trials by 25% if they incorporate a safe storage vessel. This weight is intended to privilege trials whose mechanism of mortality reduction is most similar to simple chlorination. This weight does not take intervention adherence or the local burden of diarrheal disease into account. These are incorporated as part of the external validity adjustment. Please note that this adjustment is not applied to a study's effect size; it applies only to how much a study's effect size impacts the overall weighted average. We adjust effect size for additional interventions using an additional internal validity adjustment.
+- **D4**: "We randomly assigned 492 rural Guatemalan households to five different water treatment groups: flocculant-disinfectant, flocculant-disinfectant plus a customized vessel, bleach, bleach plus a vessel, and control." Reller et al. 2003, abstract. In this analysis, we only include the treatment groups that used bleach or bleach plus a safe storage vessel. Bleach is a means of chlorination that is safe at the appropriate dose.
+- **F4** [also I4]: Personal communication from Steven Luby; published here with permission.
+- **O4**: Downweighted because half the intervention group used safe storage vessels (12.5%). Safe storage vessels help reduce recontamination of water after it is collected.
+- **F5** [also I5]: Personal communication from Thomas Clasen; published here with permission.
+- **D6**: "The water intervention, which was modelled on a successful intervention from a previous trial, provided a 10 L vessel with a lid, tap, and regular supply of sodium dichloroisocyanurate tablets (Medentech, Wexford, Ireland) to the household of index children." Luby et al. 2018, Pg. e305.
+- **E6** [also F6 H6 I6]: Supplementary table S7, Luby et al. 2018. https://doi.org/10.1016/S2214-109X(17)30490-4
+- **O6**: Downweighted because the water purification intervention included safe storage vessels (25%). Safe storage vessels help reduce recontamination of water after it is collected.
+- **E7** [also F7 H7 I7]: Supplementary table S7, Null et al. 2018. https://doi.org/10.1016/S2214-109X(18)30005-6
+- **D8**: "The WASH intervention included a play space to minimise geophagia and ingestion of chicken faeces by children in addition to conventional WASH interventions (sanitation, water treatment, handwashing, and hygienic preparation of food)." Humphrey et al. 2019, Pg. e133.
+- **E8** [also F8 H8 I8]: Table 6, Humphrey et al. 2019. https://doi.org/10.1016/S2214-109X(18)30374-7
+- **O8**: This trial included several interventions in addition to chlorination, so we downweight it by 50%.
+- **B13** [also B14]: This bound assumes that the sampling distribution of ln(RR) is normally distributed and that the individual estimates are independent.

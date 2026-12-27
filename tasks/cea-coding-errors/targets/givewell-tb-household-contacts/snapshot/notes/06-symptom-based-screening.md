@@ -1,0 +1,5 @@
+# Notes: Symptom-based screening
+
+- **A9**: Out of all those who have the disease, what % screen positive
+- **C9**: Marais et al 2006 suggests a symptom-based diagnostic approach has sensitivity of between 50-80% amongst children (see quote below) for pulmonary TB. We assume that screening sensitivity in programs that would be implemented today is at the upper end of this range, given expected improvements in screening algorithms and concerns about under-diagnosing children with TB disease. "Combining a persistent nonremitting cough of 2 weeks’ duration, documented failure to thrive (in the preceding 3 months), and fatigue provided reasonable diagnostic accuracy in HIV-uninfected children (sensitivity: 62.6%; specificity: 89.8%; positive predictive value: 83.6%); the performance was better in the low-risk group (>3 years; sensitivity: 82.3%; specificity: 90.2%; positive predictive value: 82.3%) than in the high-risk group (<3 years; sensitivity: 51.8%; specificity: 92.5%; positive predictive value: 90.1%)." https://doi.org/10.1542/peds.2006-0519
+- **A10**: Out of all those who don't have the disease, what % screen negative

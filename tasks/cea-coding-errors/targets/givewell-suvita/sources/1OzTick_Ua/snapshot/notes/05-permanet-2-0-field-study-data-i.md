@@ -1,0 +1,62 @@
+# Notes: PermaNet 2.0 Field Study Data I
+
+- **C3**: NOTE: the paper doesn't explicitly mention the net brands evaluated, but the PMI database designated the polyester net studied as PermaNet 2.0.
+- **B5**: Pg 6, Table 3
+- **C5**: Nets were tagged 1 month post-distribution, and these intervals are counted starting from 1 month. So, technically follow up is at 6, 13, 19, and 25 mos. Article reports data for the 13- and 25-month follow-ups only. See pgs 5-6, Table 2 and Table 3.
+- **D5**: Pgs 289-290, Table 1 and Table 2
+- **E5**: Pgs 5-6, Table 1 and Table 2
+- **F5**: Page 8, Table 1
+- **G5**: Pgs 29, 31, Table 12 and Table 13
+- **H5**: Pgs 29-30, Table 12 and Table 13
+- **I5**: "The study was carried out in July, 2008 [...] Distribution of PermaNet® was carried out in 2005 and 2006" Methods section.
+- **J5**: Pgs 3-4, Table 2 and Figure 1
+- **K5**: Pgs 6, 9, Table 1 and Table 3
+- **L5**: Pg 6, Table 7
+- **B6**: "A total of 999 LLINs were included in the study; 449 PermaNet and 500 Olyset nets." Pg 5
+- **C6**: Table 1 https://malariajournal.biomedcentral.com/articles/10.1186/1475-2875-13-344/tables/1
+- **D6**: http://www.ajtmh.org/content/journals/10.4269/ajtmh.14-0023#html_fulltext
+- **E6**: "The number of campaign nets found in the sampled houses was 5,669 in total." Pg 6
+- **F6**: "The total nets reported as received from the campaign by selected households was 1,440 LLIN." https://www.pmi.gov/docs/default-source/default-document-library/pmi-reports/durability-monitoring-of-llin-in-madagascar-final-report-after-24-months-follow-up-2017.pdf?sfvrsn=4
+- **G6**: I don't know how the number of nets distributed to households during the campaign was measured. The number is not directly reported for PermaNet. Instead I take hald of 739, the number of PermaNet and Dawa Plus nets distributed to households (p. 29)
+- **H6**: My understanding is that this is the number of nets distributed to households during the campaign, but the document is difficult to read. I don't know how this was measured. Table 12, p 29. Unguja is the location were PermaNets were distributed.
+- **I6**: Table 1. Number of nets received in distribution (self-report)
+- **J6**: I do not understand the denominators used in Table 2. I do not understand why the n changes across time periods. If n is meant to be the number of nets (of any brand) still found at that date, I don't understand why n=8,269 at 10 months corresponds to attrition rates of less than 10%, because it should be 1-8269/10571 = 21% according to my reckoning. The text says: "A total of 3,393 households were randomised to which 10,571 nets were distributed (3,520 Olyset (33%), 3,513 PermaNet 2.0 (33%) and 3,538 NetProtect (33%))." Results section.
+- **K6**: "270 LLINs of each type were freely distributed in Zagnanado, at a rate of 30 LLINs per type per village."
+- **L6**: Table 2.
+- **K9**: "Each one of the selected households received one of the seven LLIN products: Aspirational®, DawaPlus® 2.0, OlysetNet®, PermaNet® 2.0, PermaNet® 3.0, Royal Sentry® and Yorkool®."
+- **A11**: This value is generally expressed as (number of nets found in the household at time X)/(number of nets originally distributed). Sometimes the number of nets distributed households is estimated by the number of nets found in households soon after distribution or nets reportedly received by households.
+- **F12**: Total of Nets Still in Cohort, Table 2, p. 12. https://www.pmi.gov/docs/default-source/default-document-library/pmi-reports/durability-monitoring-of-llin-in-madagascar-final-report-after-24-months-follow-up-2017.pdf?sfvrsn=4
+- **K12**: 'Survivorship', Table 1, https://link.springer.com/article/10.1186/s12936-020-3138-7/tables/1. May include households that moved or could not otherwise be located.
+- **B13**: This study didn't enroll nets until 12 mos after distribution, so no attrition is tracked up to this point.
+- **C13** [also C15]: Average of all cell results for the polyester net. Table 3, https://malariajournal.biomedcentral.com/articles/10.1186/1475-2875-13-344/tables/3
+- **D13**: 2009, Table 1, http://www.ajtmh.org/content/table/10.4269/ajtmh.14-0023.T1?fmt=ahah&fullscreen=true NOTE: results are for PermaNet and Olyset combined. The paper reports that there was not a significant difference in survival between brands.
+- **E13** [also E15 E17]: Average of results for Zamfara and Nasarawa states, which both received PermaNet 2.0 nets. 'Serviceable' nets are defined as the sum of nets in damaged but acceptable condition and those in good condition. Table 2, https://malariajournal.biomedcentral.com/articles/10.1186/s12936-015-0640-4/tables/2.
+- **F13** [also F15]: A large number of households were lost to follow-up in this study. The attrition numbers are adjusted for the missing households and should be interpreted as attrition rates among households with follow-up. Total of Nets Still in Cohort, Table 2, p. 12. https://www.pmi.gov/docs/default-source/default-document-library/pmi-reports/durability-monitoring-of-llin-in-madagascar-final-report-after-24-months-follow-up-2017.pdf?sfvrsn=4
+- **G13** [also G15 G17 G20 G21 G23]: Attrition, Table 12, p. 29
+- **H13** [also H15 H17 H20 H21 H23]: Attrition, Table 12, p. 29 (The Unguja location is where PermaNet nets were distributed).
+- **J13** [also J15 J17]: Table 2, Percentage attrition. Note that this value may not include nets given away.
+- **K13**: 'Survivorship', Table 1, https://link.springer.com/article/10.1186/s12936-020-3138-7/tables/1 May include households that moved or could not otherwise be located.
+- **B14** [also B15 B16]: NOTE: This attrition data is poor. Results are for PermaNet and Olyset nets combined, and they use 12 mos rather than at time of distribution as the basis. Source: Table 4, ratio of number of nets surviving in each time period to number enrolled at 12 mos.
+- **D15**: 2010, Table 1, http://www.ajtmh.org/content/table/10.4269/ajtmh.14-0023.T1?fmt=ahah&fullscreen=true NOTE: results are for PermaNet and Olyset combined. The paper reports that there was not a significant difference in survival between brands.
+- **I15**: Table 1
+- **L16**: A total of 246 LLINs were supplied to 130 selected holdings. After 30 months of distribution, 74.8% (n = 184) nets were physically present, whereas 25.2% (n = 62) nets were lost.
+- **D17**: 2011, Table 1, http://www.ajtmh.org/content/table/10.4269/ajtmh.14-0023.T1?fmt=ahah&fullscreen=true NOTE: results are for PermaNet and Olyset combined. The paper reports that there was not a significant difference in survival between brands.
+- **B22**: Sum of the % of nets given away, stolen, and used in another location among nets lost. Table 2, https://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1154-4/tables/2
+- **L22**: "After 30 months of distribution, 74.8% (n = 184) nets were physically present, whereas 25.2% (n = 62) nets were lost. The reasons for net losses were: disposal of nets due to wear and tear (19.1%), sold/stolen or given away (2.85%) and used for other purpose (3.25%). "
+- **A25**: These values are generally expressed as (number of nets meeting pHI condition category at time X)/(number of nets surviving at time X). The WHO proportionate hole index (pHI) rating system is as follows: Good: pHI<=64 Damaged: 64<pHI<=642 Too torn: 642<pHI
+- **A26**: Some studies collect some data on holes in nets, but don't present pHI values or share of nets meeting formal definitions of physical condition.
+- **F27** [also F28 F30 F31 F36 F37]: Average of all districts in Table 7, https://www.pmi.gov/docs/default-source/default-document-library/pmi-reports/durability-monitoring-of-llin-in-madagascar-final-report-after-24-months-follow-up-2017.pdf?sfvrsn=4.
+- **K27**: 'n (%) of nets in pHI > 642 ‘needs (‘replacement’ category)' divided by Tagged LLINs found at T6, Table 3, https://link.springer.com/article/10.1186/s12936-020-3138-7/tables/3
+- **B30** [also B31]: All inputs in this section are from Table 4, results for "all nets". https://malariajournal.biomedcentral.com/articles/10.1186/s12936-016-1154-4/tables/4 NOTE: pHI results are for PermaNet + Olyset nets in this study. There wasn't a statistically significant difference between net brands.
+- **C30** [also C36]: Average of "Replace" category across all cells for the polyester net. Table 4, https://malariajournal.biomedcentral.com/articles/10.1186/1475-2875-13-344/tables/4.
+- **E30** [also E31 E36 E37 E42 E43]: Average of results for Zamfara and Nasarawa states, which both received PermaNet 2.0 nets. Table 2, https://malariajournal.biomedcentral.com/articles/10.1186/s12936-015-0640-4/tables/2.
+- **G30** [also G31 G36 G37 G42 G43]: Physical condition (integrity) of surviving cohort nets, Table 13, p. 31
+- **H30** [also H31 H36 H37 H42 H43]: Physical condition (integrity) of surviving cohort nets, Table 13, p. 30. The Unguja location is where PermaNet nets were distributed.
+- **J30** [also J31 J36 J37 J42 J43]: This is an approximate figure, read off figure 1 (the relevant data are not provided in a table format).
+- **K30**: n (%) of nets in pHI > 642 ‘needs (‘replacement’ category)' divided by Tagged LLINs found at T6, Table 3, https://link.springer.com/article/10.1186/s12936-020-3138-7/tables/3
+- **C31** [also C37]: Average of "Serviceable" category across all cells for the polyester net. Table 4, https://malariajournal.biomedcentral.com/articles/10.1186/1475-2875-13-344/tables/4.
+- **L39** [also L40]: "Based on the pHI score, 74 (57%) nets were found ‘good’ (pHI is ≤ 64), 10 (8%) nets were in ‘serviceable’ condition (pHI is ≤ 642) and 45 (35%) nets were too torn and hence classified as having replaceable condition (pHI is > 642) (Table 6)."
+- **A45**: The calculations in this section differ from WHO durability monitoring protocols in that they include nets that households report are missing due to being given away in attrition. We adjust for the proportion of nets given away that we expect to have survived elsewhere on this sheet: https://docs.google.com/spreadsheets/d/1OzTick_Ua6KS8WM0ftLTRzGZd6tGePvUndCVX2tOx7M/edit#gid=175902001&range=A1.
+- **B54**: Table 1 and Abstract
+- **C54**: "After two years, an estimated 77% of the remaining LLINs in the peri-urban sites (Cyimo and Rusheshe) versus 49% of the LLINs in the rural sites (Bungwe, Bushenya, Rutabo, and Burima) fell into the ‘replace’ category. However, of greater interest than site specific differences in integrity, was the fact that after two years, an estimated 47% to as many as 90% of remaining LLINs fell into the ‘replacement’ category."
+- **F54**: "The tracking of the Permanet 2.0 brand for the three rounds of data collection was made possible due to tagging of selected nets as baseline."

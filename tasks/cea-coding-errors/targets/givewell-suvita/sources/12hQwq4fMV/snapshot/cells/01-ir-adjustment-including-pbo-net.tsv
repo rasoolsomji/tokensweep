@@ -1,0 +1,68 @@
+cell	type	value	format	formula	link
+A1	s	Insecticide resistance adjustment including PBO nets			
+B3	s	Uganda			
+C3	s	Togo			
+D3	s	Nigeria			
+A4	s	Synergist bioassay results (IR Mapper data), 2015-2019			
+A5	s	Number of synergist bioassays conducted (with matching bioassays with pyrethroid insecticide only)			
+B5	n	43		=IFERROR(__xludf.DUMMYFUNCTION("counta(filter('Matched standard and synergist '!$B$2:$B$262,'Matched standard and synergist '!$A$2:$A$262=B3,'Matched standard and synergist '!$I$2:$I$262<>""N/A"",'Matched standard and synergist '!$C$2:$C$262>2014))"),43.0)	
+C5	n	4		=IFERROR(__xludf.DUMMYFUNCTION("counta(filter('Matched standard and synergist '!$B$2:$B$262,'Matched standard and synergist '!$A$2:$A$262=C3,'Matched standard and synergist '!$I$2:$I$262<>""N/A""))"),4.0)	
+D5	n	203		=IFERROR(__xludf.DUMMYFUNCTION("counta(filter('Matched standard and synergist '!$B$2:$B$262,'Matched standard and synergist '!$A$2:$A$262=D3,'Matched standard and synergist '!$I$2:$I$262<>""N/A"",'Matched standard and synergist '!$C$2:$C$262>2014))"),203.0)	
+A6	s	Average mosquito mortality in bioassays with pyrethroid insecticide + PBO			
+B6	n	0.9541395349	0%	=IFERROR(__xludf.DUMMYFUNCTION("average(filter('Matched standard and synergist '!$H$2:$H$262,'Matched standard and synergist '!$A$2:$A$262=B3,'Matched standard and synergist '!$I$2:$I$262<>""N/A"",'Matched standard and synergist '!$C$2:$C$262>2014))/100"),0.954139534883721)	
+C6	n	0.928	0%	=IFERROR(__xludf.DUMMYFUNCTION("average(filter('Matched standard and synergist '!$H$2:$H$262,'Matched standard and synergist '!$A$2:$A$262=C3,'Matched standard and synergist '!$I$2:$I$262<>""N/A"")/100)"),0.9279999999999999)	
+D6	n	0.9255039409	0%	=IFERROR(__xludf.DUMMYFUNCTION("average(filter('Matched standard and synergist '!$H$2:$H$262,'Matched standard and synergist '!$A$2:$A$262=D3,'Matched standard and synergist '!$I$2:$I$262<>""N/A"",'Matched standard and synergist '!$C$2:$C$262>2014))/100"),0.9255039408866995)	
+A7	s	Average mosquito mortality in same bioassays with pyrethroid insecticide only			
+B7	n	0.5084116279	0%	=IFERROR(__xludf.DUMMYFUNCTION("average(filter('Matched standard and synergist '!$I$2:$I$262,'Matched standard and synergist '!$A$2:$A$262=B3,'Matched standard and synergist '!$I$2:$I$262<>""N/A"",'Matched standard and synergist '!$C$2:$C$262>2014))/100"),0.5084116279069767)	
+C7	n	0.1115	0%	=IFERROR(__xludf.DUMMYFUNCTION("average(filter('Matched standard and synergist '!$I$2:$I$262,'Matched standard and synergist '!$A$2:$A$262=C3,'Matched standard and synergist '!$I$2:$I$262<>""N/A""))/100"),0.1115)	
+D7	n	0.6911970443	0%	=IFERROR(__xludf.DUMMYFUNCTION("average(filter('Matched standard and synergist '!$I$2:$I$262,'Matched standard and synergist '!$A$2:$A$262=D3,'Matched standard and synergist '!$I$2:$I$262<>""N/A"",'Matched standard and synergist '!$C$2:$C$262>2014))/100"),0.6911970443349753)	
+A8	s	Initial proportion of resistance that remains when using PBO (tested areas)			
+B8	n	0.09329037813	0%	=(1-B6)/(1-B7)	
+C8	n	0.08103545301	0%	=(1-C6)/(1-C7)	
+D8	n	0.2412414057	0%	=(1-D6)/(1-D7)	
+A10	s	External validity adjustments for country representativeness			
+A11	s	Number of test sites with confirmed pyrethroid insecticide resistance (IR Mapper data, 2015-2019)			
+B11	n	75		=IFERROR(__xludf.DUMMYFUNCTION("countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mapper Phenotypic resistance'!$A$2:$A$800=B3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Confirmed resistance"")"),75.0)	
+C11	n	19		=IFERROR(__xludf.DUMMYFUNCTION("countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mapper Phenotypic resistance'!$A$2:$A$800=C3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Confirmed resistance"")"),19.0)	
+D11	n	243		=IFERROR(__xludf.DUMMYFUNCTION("countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mapper Phenotypic resistance'!$A$2:$A$800=D3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Confirmed resistance"")"),243.0)	
+A12	s	Number of test sites without confirmed pyrethroid insecticide resistance (IR Mapper data, 2015-2019)			
+B12	n	1		=IFERROR(__xludf.DUMMYFUNCTION("countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mapper Phenotypic resistance'!$A$2:$A$800=B3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Susceptibility"") +\n countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mappe"&"r Phenotypic resistance'!$A$2:$A$800=B3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Possible resistance"")\n"),1.0)	
+C12	n	0		=IFERROR(__xludf.DUMMYFUNCTION("countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mapper Phenotypic resistance'!$A$2:$A$800=C3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Susceptibility"") +\n countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mappe"&"r Phenotypic resistance'!$A$2:$A$800=C3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Possible resistance"")\n"),0.0)	
+D12	n	146		=IFERROR(__xludf.DUMMYFUNCTION("countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mapper Phenotypic resistance'!$A$2:$A$800=D3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Susceptibility"") +\n countif(filter('IR Mapper Phenotypic resistance'!$R$2:$R$800,'IR Mappe"&"r Phenotypic resistance'!$A$2:$A$800=D3,'IR Mapper Phenotypic resistance'!$G$2:$G$800>2014),""Possible resistance"")\n"),146.0)	
+A13	s	Proportion of test sites with confirmed pyrethroid insecticide resistance (IR Mapper data, 2015-2019)			
+B13	n	0.9868421053	0%	=B11/sum(B11:B12)	
+C13	n	1	0%	=C11/sum(C11:C12)	
+D13	n	0.6246786632	0%	=D11/sum(D11:D12)	
+A14	s	Proportion of sites detected to have relevant resistance mechanism (WHO Malaria Threat Map data, 2010-2017)			
+B14	n	0.833333333333333	0%		
+C14	n	0.7916666667	0%	=D14	
+D14	n	0.791666666666667	0%		
+A15	s	Estimated proportion of country where PBO nets are more effective than standard LLINs			
+B15	n	0.8223684211	0%	=B14*B13	
+C15	n	0.7916666667	0%	=C14*C13	
+D15	n	0.4945372751	0%	=D14*D13	
+A17	s	Estimated adjustment incorporating PBO net adjustment			
+A18	s	Reduction in effectiveness due to insecticide resistance without PBO nets			
+B18	n	0.4520968158	0%	='IR adjustment for standard nets'!B22	
+C18	n	0.6087637503	0%	='IR adjustment for standard nets'!C22	
+D18	n	0.2165682933	0%	='IR adjustment for standard nets'!D22	
+A19	s	Reduction in effectiveness due to insecticide resistance in areas where PBO nets are effective			
+B19	n	0.04217628289	0%	=B8*B18	
+C19	n	0.04933144628	0%	=C8*C18	
+D19	n	0.0522452395	0%	=D8*D18	
+A20	s	Reduction in effectiveness due to insecticide resistance in areas covered by PBO nets, untargeted			
+B20	n	0.1149911144	0%	=B15*B19+(1-B15)*B18	
+C20	n	0.1658798429	0%	=C15*C19+(1-C15)*C18	
+D20	n	0.135304418	0%	=D15*D19+(1-D15)*D18	
+A21	s	Proportion of PBO nets purchased			
+B21	n	1	0%		
+C21	n	0.5	0%		
+D21	n	1	0%		
+A22	s	Assumed scenario: perfect targeting of PBO nets			
+B22	n	0.1149911144	0%	=if(B21>B15,B20,B21*B19+(1-B21)*B18)	
+C22	n	0.3290475983	0%	=if(C21>C15,C20,C21*C19+(1-C21)*C18)	
+D22	n	0.135304418	0%	=if(D21>D15,D20,D21*D19+(1-D21)*D18)	
+A24	s	Final reduction in effectiveness due to insecticide resistance including PBO nets (entire country)			
+B24	n	0.1149911144	0%	=B22	
+C24	n	0.3290475983	0%	=C22	
+D24	n	0.135304418	0%	=D22	

@@ -1,0 +1,376 @@
+cell	type	value	format	formula	link
+B1	s	type			
+C1	s	Nigeria			
+D1	s	Comments			
+A2	s	Overall CE (pulled from below)			
+C2	n	13.54545547	0	=C155	
+A3	s	Costs per person reached			
+A4	s	Total grant budget			
+B4	s	input			
+C4	n	842000	_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"??_);_(@_)		
+D4	s	Includes 8% CHAI overhead on top of commodity costs.			
+A5	s	Budget for RDTs			
+B5	s	calc			
+C5	n	779629.6296	_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"??_);_(@_)	=C4/1.08	
+D5	s	$750,000 in test costs plus $30,000 for shipping and customs clearance = $780,000. Source: CHAI, Malaria case management commodity shortages and mitigation opportunities, July 7 (unpublished).			
+A6	s	Cost per mRDT, unadjusted			
+B6	s	input			
+C6	n	0.26	"$"#,##0.00_);[Red]\\("$"#,##0.00\\)		
+D6	s	CHAI plans to purchase 3 million RDTs with the $780,000 in commodity funding. Source: CHAI, Malaria case management commodity shortages and mitigation opportunities, July 7 (unpublished).			
+A7	s	Adjustment for wastage/inefficiencies			
+B7	s	input			
+C7	n	0.15	0%		
+D7	s	GiveWell guesstimate			
+A8	s	Cost per mRDT, adjusted			
+B8	s	calc			
+C8	n	0.299	"$"#,##0.00_);[Red]\\("$"#,##0.00\\)	=C6*(1+C7)	
+A9	s	Cost per ACT treatment			
+B9	s	input			
+C9	n	0.45	"$"#,##0.00_);[Red]\\("$"#,##0.00\\)		
+D9	s	GiveWell guesstimate. Rough average of AL treatment costs from Global Fund Antimalarial medicines Reference Price List			https://www.theglobalfund.org/media/0lpo24ux/ppm_act-reference-pricing_table_en.pdf
+A10	s	Total number of fever cases reached with mRDTs			
+B10	s	calc			
+C10	n	2607456.955	#,##0	=C5/C8	
+A12	s	Program composition			
+A13	s	Malaria prevalence			
+A14	s	... among children under 5			
+B14	s	input			
+C14	n	0.25212744	0%	=IFERROR(__xludf.DUMMYFUNCTION("FILTER('GBD 2021'!I:I, 'GBD 2021'!C:C=""Under 5"", 'GBD 2021'!E:E=""Prevalence"", 'GBD 2021'!D:D=C1, 'GBD 2021'!F:F=""Rate"")/100000"),0.25212744)	
+D14	s	Source: GBD 2021			
+A15	s	... among people over the age of 14			
+B15	s	input			
+C15	n	0.205041078	0%	=IFERROR(__xludf.DUMMYFUNCTION("(0.3* FILTER('GBD 2021'!I:I, 'GBD 2021'!C:C=""5 to 14"", 'GBD 2021'!E:E=""Prevalence"", 'GBD 2021'!D:D=C1, 'GBD 2021'!F:F=""Rate"") +\n0.1*FILTER('GBD 2021'!I:I, 'GBD 2021'!C:C=""15 to 19"", 'GBD 2021'!E:E=""Prevalence"", 'GBD 2021'!D:D=C1, 'GBD 2021'!F:F="&"""Rate"") +\n0.6*FILTER('GBD 2021'!I:I, 'GBD 2021'!C:C=""20 and above"", 'GBD 2021'!E:E=""Prevalence"", 'GBD 2021'!D:D=C1, 'GBD 2021'!F:F=""Rate""))/100000"),0.205041078)	
+D15	s	Source: GBD 2021. There's no data for the 5+ age group in the client portal, so I calculated their prevalence by giving 30% weight to the the 5-14 group, 10% to the 15-19 group and the remaining 60% to the 20+ group.			
+A16	s	Adjustment for higher malaria prevalence in treatment-seeking population			
+B16	s	input			
+C16	n	0.5	0%		
+D16	s	Source: GiveWell guesstimate. \nIt seems plausible that prevalence would be significantly higher in the treatment-seeking population than in the population at large, but the magnitude of the difference is highly uncertain. We looked at three sources to triangulate this:\n\n- , test positivity was 41% in the control and 48% in the treatment group, suggesting that true prevalence was close to 45% (see here), or about 64% higher than GBD estimates.\n- Looking at the 2021 Nigeria MIS estimates and giving some weight to a) microscopy findings (which tend to be lower) and estimates for other Northwest States (which tend to be higher), we estimate that overall prevalence is around 40% in Kaduna and 47% in Katsina (calculations here). These figures are 30% and 100% higher than GBD under 5  estimates)\n- a 2010 study (Okira and Snow 2010) looked at 6 national malaria indicator surveys and estimate that malaria prevalence was about 1.4x higher in the treatment-seeking population (1.5x for children, see figure 1, p.4)			
+A18	s	Program composition			
+A19	s	% of children under 5			
+B19	s	input			
+C19	n	0.14	0%		
+D19	s	Source: Results from implementer pilot (shared with GiveWell, unpublished). \nNote: This seems to be lower than the share of under 5s in the population at large (~19% according to city-facts.com - total population estimated at 8m, of which 1.5m are under 5.)			https://www.city-facts.com/kaduna/population
+A20	s	% of children aged 5-14			
+B20	s	input			
+C20	n	0.11	0%		
+D20	s	Results from Kaduna pilot. This seems to be lower than what the population at large looks like (~27%, according to city-facts.com)			https://www.city-facts.com/kaduna/population
+A21	s	% of people over the age of 14			
+B21	s	calc			
+C21	n	0.75	0%	=1-sum(C19:C20)	
+A23	s	Number of malaria cases seeking treatment in PMRs			
+A24	s	number of children under 5			
+B24	s	calc			
+C24	n	365043.9737	#,##0	=C19*C$10	
+A25	s	number of children aged 5-14			
+B25	s	calc			
+C25	n	286820.2651	#,##0	=C20*C$10	
+A26	s	number of people over the age of 14			
+B26	s	calc			
+C26	n	1955592.716	#,##0	=C21*C$10	
+A28	s	Number of true malaria cases seeking treatment at facilities			
+A29	s	... among children under 5			
+B29	s	calc			
+C29	n	138056.4039	#,##0	=C14*(1+C$16)*C24	
+A30	s	... among people over the age of 5			
+B30	s	calc			
+C30	n	689680.1626	#,##0	=C15*(1+C$16)*SUM(C25:C26)	
+A32	s	Number of true non-malaria cases			
+A33	s	... among children under 5			
+B33	s	calc			
+C33	n	226987.5699	#,##0	=C24-C29	
+A34	s	... among people over 5			
+B34	s	calc			
+C34	n	1552732.819	#,##0	=sum(C25:C26)-C30	
+A36	s	Counterfactual treatment scenario			
+A37	s	Rate of presumptive treatment of febrile cases with ACTs			
+B37	s	input			
+C37	n	0.7	0%		
+D37	s	GiveWell guesstimate informed by Bruxvoort et al. 2017 figure 2 left-hand panel (without mRDT interventions column). The rates of presumptive ACT treatment range from 20-100%. We guess that 70-90% of febrile cases are given presumptive malaria treatment in government facilities and that the highest rates of presumptive treatment occur in rural settings with limited healthcare access and higher perceived malaria risk. We also assume that the rate of presumptive ACT use is not correlated with truly having malaria (ie. we assume a uniform rate of ACT for all suspected malaria cases).			https://pmc.ncbi.nlm.nih.gov/articles/PMC5637593/
+A38	s	Rate of presumptive treatment of febrile cases with antibiotics			
+B38	s	input			
+C38	n	0.4	0%		
+D38	s	GiveWell guesstimate informed by Bruxvoort et al. 2017 figure 3 left-hand panel (without mRDT interventions column).			https://pmc.ncbi.nlm.nih.gov/articles/PMC5637593/
+A40	s	Estimated effectiveness of ACTs used in program, for malaria cases			
+B40	s	input			
+C40	n	0.84	0%		
+D40	s	Source: Our CEA of RDT/ACT subsidy programs			https://docs.google.com/spreadsheets/d/1lD2JslodYy6RP2dUc5HG44233M5VwHcW_OnDKlL1hWw/edit?gid=459128477
+A41	s	Estimated effectiveness of ACTs used in program, for non-malaria cases			
+B41	s	input			
+C41	n	0	0%		
+D41	s	GiveWell guesstimate			
+A43	s	Rate of non-malaria febrile illness treatment			
+B43	s	input			
+C43	n	0.4	0%	=C38	
+D43	s	We use the rate of antibiotic prescribing as a stand-in for the overall rate of non-malaria febrile treatment as we think that most of the time febrile patients treated for conditions other than malaria will receive antibiotics. This is a highly uncertain guess. There are other drugs beyond antibiotics that can and do get used for febrile cases (ex. antipyretics) but the results from Bruxvoort et al. 2017 suggest the rates of use of other medications is low (see section 'Prescription of other medicines'). We also find the 40% rate of antibiotic use quite high intuitively and suspect that drug availability would limit the options for non-antimalarial treatment in many settings, so we don't make any upwards adjustments to the antibiotic use rate.			https://www.ajtmh.org/view/journals/tpmd/97/4/article-p1170.xml
+A44	s	Efficacy of non-malaria febrile illness treatment (relative mortality reduction)			
+B44	s	input			
+C44	n	0.1	0%		
+D44	s	GiveWell guesstimate. There will be a lot of variation in how efficacious treaments are for the range of potential non-malaria conditions but this is meant to be a central estimate. We think most non-malarial patients who get some treatment will get empirical treatment that's partially effective rather than targeted treatment that's highly effective. There are real benefits for the minority who need antibiotics and accidentally get appropriate ones, but the benefits are diluted across the majority who either don't need antibiotics or get inappropriate ones. Hopkins et al. 2017 shows that a lot of the antibiotic dispensing that happens is poorly targeted: "In the studies we analysed, choice of antibacterial was inevitably untargeted as health workers in these settings do not have access to facilities to confirm diagnoses and identify pathogens nor to epidemiological data to help guide antibiotic choices—a health system weakness that is unfortunately typical across most malaria endemic areas. In the ACT Consortium studies, nearly all antibiotic prescriptions were for penicillins, trimethoprim-sulfamethoxazole, tetracyclines, and, in several sites, metronidazole. The fact that metronidazole prescribing was more common where rapid diagnostic tests for malaria were introduced, similar to the pattern for other antibiotic classes, suggests a relatively haphazard approach to empirical prescribing; few causes of malaria-like febrile illness can be effectively treated with metronidazole" p. 8			https://doi.org/10.1136/bmj.j1054
+A46	s	RDT use scenario			
+A48	s	Rate of ACT treatment for patients with positive mRDT			
+B48	s	input			
+C48	n	0.8054166667	0%	=AVERAGE(0.44,0.44,0.65,0.66,0.69,0.74,0.76,0.76,0.77,0.77,0.78,0.79,0.81,0.85,0.85,0.87,0.89,0.93,0.94,0.98,0.98,0.98,1,1)	
+D48	s	Simple average of panel B, figure 1 in Burchett et al. 2017 (Adherence to positive mRDT results (% of patients with a positive mRDT who did receive ACTs) based on 24 cases from 9 studies.			https://bmjopen.bmj.com/content/7/3/e012973
+A49	s	Rate of ACT treatment for patients with negative mRDT			
+B49	s	input			
+C49	n	0.2289655172	0%	=1-AVERAGE(0.27,0.47,0.49,0.5,0.54,0.56,0.57,0.65,0.65,0.7,0.76,0.77,0.77,0.77,0.81,0.82,0.85,0.87,0.9,0.9,0.92,0.95,0.96,0.97,0.97,0.99,0.99,0.99,1)	
+D49	s	Simple average of panel C, figure 1 in Burchett et al. 2017 (Adherence to negative mRDT results (% of patients with a negative mRDT who did NOT receive ACTs) based on 28 cases from 10 studies.			https://bmjopen.bmj.com/content/7/3/e012973
+A51	s	Rate of antibiotic prescribing to patients with positive mRDT			
+B51	s	input			
+C51	n	0.4	0%		
+D51	s	Hopkins et al. 2017 "Antibiotics were prescribed to 40% (35 505/89 719) of patients with a positive test result and to 69% (39 400/57 080) of those with a negative result."			https://www.bmj.com/content/356/bmj.j1054
+A52	s	Rate of antibiotic prescribing to patients with negative mRDT			
+B52	s	input			
+C52	n	0.69	0%		
+D52	s	Hopkins et al. 2017 "Antibiotics were prescribed to 40% (35 505/89 719) of patients with a positive test result and to 69% (39 400/57 080) of those with a negative result."			https://www.bmj.com/content/356/bmj.j1054
+A54	s	Estimated effectiveness of ACTs used in program, for treating malaria cases			
+B54	s	input			
+C54	n	0.84	0%		
+D54	s	Source: Our CEA of RDT/ACT subsidy programs			https://docs.google.com/spreadsheets/d/1lD2JslodYy6RP2dUc5HG44233M5VwHcW_OnDKlL1hWw/edit?gid=459128477
+A55	s	Estimated effectiveness of ACTs used in program, for non-malaria cases			
+B55	s	input			
+C55	n	0	0%		
+D55	s	GiveWell guesstimate.			
+A57	s	Rate of non-malaria febrile illness treatment			
+B57	s	input			
+C57	n	0.69	0%	=C52	
+D57	s	GiveWell guesstimate. We use the rate of antibiotic prescribing as a stand-in for the overall rate of non-malaria febrile treatment. This is a highly uncertain guess. There are other drugs beyond antibiotics that can and do get used for febrile cases (ex. antipyretics) but the results from Bruxvoort et al. 2017 suggest the rates of use of other medications is low (see section 'Prescription of other medicines'). We find the 69% rate of antibiotic use quite high intuitively and suspect that drug availability would limit the options for non-antimalarial treatment in many settings, so we don't make any upwards adjustments to the antibiotic use rate.			https://www.ajtmh.org/view/journals/tpmd/97/4/article-p1170.xml
+A58	s	Efficacy of non-malaria febrile illness treatment (relative mortality reduction)			
+B58	s	input			
+C58	n	0.1	0%		
+D58	s	GiveWell guesstimate. There will be a lot of variation in how efficacious treaments are for the range of potential non-malaria conditions but this is meant to be a central estimate. We think most non-malarial patients who get some treatment will get empirical treatment that's partially effective rather than targeted treatment that's highly effective. There are real benefits for the minority who need antibiotics and accidentally get appropriate ones, but the benefits are diluted across the majority who either don't need antibiotics or get inappropriate ones. Hopkins et al. 2017 shows that a lot of the antibiotic dispensing that happens is poorly targeted.			https://doi.org/10.1136/bmj.j1054
+A60	s	Burden and Outcomes			
+A61	s	Malaria burden			
+A62	s	Empirical case-fatality rate, IHME estimates			
+A63	s	... among children under 5			
+B63	s	input			
+C63	n	0.00416674549	0.00%	=CFRs!B79	
+D63	s	GBD 2021			
+A64	s	... among people over 5			
+B64	s	input			
+C64	n	0.00247017228	0.00%	=CFRs!B99	
+D64	s	GBD 2021			
+A65	s	Empirical case-fatality rate, WHO estimates			
+A66	s	... among children under 5			
+B66	s	input			
+C66	n	0.004548540376	0.00%	=CFRs!B80	
+D66	s	World Malaria Report 2024, West Africa			https://data.malariaatlas.org/trends?metricGroup=Malaria&metricSubcategory=Pf&metricType=count&metricName=incidence&year=2022&geographicLevel=admin1
+A67	s	... among people over 5			
+B67	s	input			
+C67	n	0.00132336417	0.00%	=CFRs!B100	
+D67	s	World Malaria Report 2024, West Africa			https://data.malariaatlas.org/trends?metricGroup=Malaria&metricSubcategory=Pf&metricType=count&metricName=incidence&year=2022&geographicLevel=admin1
+A68	s	Weight on IHME estimates			
+B68	s	input			
+C68	n	0.7	0%		
+D68	s	GiveWell guesstimate. We place more weight on IHME because it's state-specific, while WHO data is for all of West Africa			
+A69	s	Weight on WHO estimates			
+B69	s	input			
+C69	n	0.3	0%	=1-C68	
+D69	s	GiveWell guesstimate.			
+A70	s	Adjustment for indirect deaths			
+B70	s	input			
+C70	n	0.5			
+D70	s	GiveWell guesstimate. We think that malaria control interventions have a larger impact on all-cause mortality than on malaria-specific mortality. For example, malaria can increase the risk of mortality associated with malnutrition or other infectious diseases. We're very uncertain what the exact magnitude of this adjustment should be. For our ITN CEA we use 0.75 as our baseline (more on that here). For malaria treatment, like ACTs, we think this value should be less than 0.75 because 1) prevention stops infections before they can weaken health status, while treatment acts after someone is already compromised and 2) in more recent analyses, we've found that indirect death adjustments for ITNs/SMC tend to be lower than 0.75 when factoring in the share of deaths due to malaria.			https://www.givewell.org/international/technical/programs/insecticide-treated-nets
+A71	s	Case-fatality rate (at population level, incl indirect deaths)			
+A72	s	... among children under 5			
+B72	s	calc			
+C72	n	0.006421925933	0.00%	=(C63*C$68+C66*C$69)*(1+C$70)	
+D72	s	This calculation assumes that incidence and disease mortality are relatively stable and most deaths occur the same year that people get infected (which seems true for malaria). This number already accounts for the fact that some people with malaria already do receive effective treatment (which would be reflected in IHME's malaria mortality estimates), and therefore should not be confused with an untreated CFR.			
+A73	s	... among people over 5			
+B73	s	calc			
+C73	n	0.003189194771	0.00%	=(C64*C$68+C67*C$69)*(1+C$70)	
+D73	s	Note: IHME data suggests that CFRs are generally much higher for very old people (see here), but incidence is quite low for these older groups. This "average" CFR for the entire over 5 group thus implicitly assumes that older infected individuals are not disproportionally likely to seek care for their infection.			https://docs.google.com/spreadsheets/d/1hVu4R14yLSav9s_dsBP7zZbrmoB77IqIgG_oIV8suNA/edit?gid=42850293
+A74	s	Current treatment levels			
+A75	s	Average efficacy of real-world ACTs			
+B75	s	input			
+C75	n	0.75	0%		
+D75	s	GiveWell guesstimate based on Rathmes et al 2020, Fig 1			https://givewell.account.box.com/login?redirect_url=%2Ffile%2F1774204623637
+A76	s	Share of malaria cases with access to effective treatment			
+B76	s	input			
+C76	n	0.4756	0%		
+D76	s	Source: MAP data explorer. 			https://data.malariaatlas.org/trends?year=2022&metricGroup=Interventions&geographicLevel=admin1&metricSubcategory=Antimalarial&metricType=rate&metricName=EFT
+A77	s	Untreated case-fatality rate (incl. indirect deaths)			
+A78	s	... among children under 5			
+B78	s	calc			
+C78	n	0.009982785533	0.00%	=C72/(1-C$76*C$75)	
+D78	s	Calculation sense-checked with data here. \nNigeria (1.13% for under 5s) itself seems to be close to the average in SSA (1.19%). CFRs are a major source of uncertainty for this grant.			
+A79	s	... among people over 5			
+B79	s	calc			
+C79	n	0.004957554439	0.00%	=C73/(1-C$76*C$75)	
+A81	s	Malaria deaths averted (counterfactual scenario)			
+A82	s	... among children under 5			
+B82	s	calc			
+C82	n	810.3742332	#,##0	=C29*C78*C37*C40	
+A83	s	... among people over 5			
+B83	s	calc			
+C83	n	2010.446648	#,##0	=C30*C79*C37*C40	
+A85	s	Malaria deaths averted (RDT use scenario)			
+A86	s	... among children under 5			
+B86	s	calc			
+C86	n	932.4127338	#,##0	=C29*C78*C48*C54	
+A87	s	... among people over 5			
+B87	s	calc			
+C87	n	2313.210339	#,##0	=C30*C79*C48*C54	
+A89	s	Malaria deaths counterfactually averted			
+A90	s	... among children under 5			
+B90	s	calc			
+C90	n	122.0385006	#,##0	=C86-C82	
+A91	s	... among people over 5			
+B91	s	calc			
+C91	n	302.7636916	#,##0	=C87-C83	
+A93	s	Non-malaria disease burden			
+A94	s	CFR of non-malaria cases			
+A95	s	CFR among under 5s			
+B95	s	calc			
+C95	n	0.0025	0.00%		
+D95	s	GiveWell guesstimate. We are highly unsure what the precise CFR is for the relevant non-malaria febrile illnesses that patients may present with. We believe that the non-malaria illnesses likely have a lower CFR than malaria, but this is speculative. We also think that the under-5 and over-5 CFRs would be different but haven't attempted to estimate the differences here.			
+A96	s	CFR among over 5s			
+B96	s	calc			
+C96	n	0.0025	0.00%		
+D96	s	GiveWell guesstimate. We are highly unsure what the precise CFR is for the relevant non-malaria febrile illnesses that patients may present with. We believe that the non-malaria illnesses likely have a lower CFR than malaria, but this is speculative. We also think that the under-5 and over-5 CFRs would be different but haven't attempted to estimate the differences here.			
+A98	s	Non-malaria deaths averted (counterfactual)			
+A99	s	... among children under 5			
+B99	s	calc			
+C99	n	22.69875699	#,##0	=C33*C95*C43*C44	
+A100	s	... among people over 5			
+B100	s	calc			
+C100	n	155.2732819	#,##0	=C34*C96*C43*C44	
+A102	s	Non-malaria deaths averted (RDT use scenario)			
+A103	s	... among children under 5			
+B103	s	calc			
+C103	n	39.1553558	#,##0	=C33*C95*C57*C58	
+A104	s	... among people over 5			
+B104	s	calc			
+C104	n	267.8464113	#,##0	=C34*C96*C57*C58	
+A106	s	Non-malaria deaths counterfactually averted			
+A107	s	... among children under 5			
+C107	n	16.45659881	#,##0	=C103-C99	
+A108	s	... among people over 5			
+C108	n	112.5731294	#,##0	=C104-C100	
+A110	s	Net deaths averted by mRDTs (malaria and non-malaria)			
+A111	s	... among children under 5			
+B111	s	calc			
+C111	n	138.4950994	#,##0	=C107+C90	
+A112	s	... among people over 5			
+B112	s	calc			
+C112	n	415.3368209	#,##0	=C108+C91	
+A114	s	Moral weights			
+A115	s	Moral weight for averting the death of 			
+A116	s	... children under 5			
+B116	s	input			
+C116	n	116.252615789931	0		
+D116	s	Source: GiveWell's moral weights and discount rate. See more on how we derive these figures here.			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+A117	s	... people over the age of 5			
+B117	s	input			
+C117	n	73.1914046254006	0		
+D117	s	Source: GiveWell's moral weights and discount rate. See more on how we derive these figures here.			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+A118	s	Total units of value for under 5 deaths averted			
+B118	s	calc			
+C118	n	16100.41758	#,##0	=C116*C111	
+A119	s	Total units of value for over 5 deaths averted			
+B119	s	calc			
+C119	n	30399.08532	#,##0	=C117*C112	
+A120	s	Cost per death averted			
+B120	s	calc			
+C120	n	1520.316849	"$"#,##0	=C4/SUM(C111:C112)	
+A121	s	Units of value generated per dollar spent			
+B121	s	calc			
+C121	n	0.05522506282	0.0000	=SUM(C118,C119)/C4	
+A122	s	Value generated per dollar donated to GiveDirectly's unconditional cash transfer program			
+B122	s	input			
+C122	n	0.0033545	0.000		
+D122	s	Source: GiveWell standard input. See more on this parameter here.			https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/cost-effectiveness-models
+A123	s	Initial cost-effectiveness estimate			
+B123	s	calc			
+C123	n	16.46297893	0	=C121/C122	
+D123	s	Note: We measure cost-effectiveness in multiples of our benchmark. See on how we assess cost-effectiveness here.			https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/cost-effectiveness-models
+A125	s	% of units of value coming from			
+A126	s	...malaria deaths averted			
+B126	s	calc			
+C126	n	0.7816641579	0%	=(C90*C116+C91*C117)/(C118+C119)	
+A127	s	...non-malaria deaths averted			
+B127	s	calc			
+C127	n	0.2183358421	0%	=(C107*C116+C108*C117)/(C118+C119)	
+A129	s	Income effects			
+A130	s	Number of cases counterfactually treated among children under 5			
+B130	s	feed			
+C130	n	14553.44591	#,##0	=(C48-C37)*C29	
+A131	s	Number of cases counterfactually treated among children aged 5-14			
+B131	s	feed			
+C131	n	9299.321184	#,##0	=C25*C15*(1+C16)*(C48-C37)	
+A132	s	Increase in annual income per malaria case averted among people under age 15			
+B132	s	input			
+C132	n	0.0058088	0.00%		
+D132	s	Source: GiveWell's CEA of insecticide-treated net (ITN) distributions. See more on how we derived these estimates here.			https://docs.google.com/spreadsheets/d/1VEtie59TgRvZSEVjfG7qcKBKcQyJn8zO91Lau9YNqXc/edit?gid=1266854728
+A133	s	Adjusted increase in ln(income) per malaria case averted among people under age 15			
+B133	s	calc			
+C133	n	0.005791993972	0.000	=ln(1+C132)-ln(1)	
+A134	s	Average number of years between getting treated and the beginning of long-term benefits			
+B134	s	input			
+C134	n	10			
+D134	s	Source: GiveWell's CEA of insecticide-treated net (ITN) distributions. See more on how we derived these estimates here.			https://docs.google.com/spreadsheets/d/1VEtie59TgRvZSEVjfG7qcKBKcQyJn8zO91Lau9YNqXc/edit?gid=1266854728
+A135	s	Discount rate for future benefits			
+B135	s	input			
+C135	n	0.04	0%		
+D135	s	Source: GiveWell's CEA of insecticide-treated net (ITN) distributions. See more on how we derived these estimates here.			https://docs.google.com/spreadsheets/d/1VEtie59TgRvZSEVjfG7qcKBKcQyJn8zO91Lau9YNqXc/edit?gid=1266854728
+A136	s	Discounted increase in ln(income) per malaria case averted among people under age 15			
+B136	s	calc			
+C136	n	0.003912863593	0.000	=C133/(1+C135)^C134	
+A137	s	Expected number of years long-term benefits of receivign proper treatment will last			
+B137	s	input			
+C137	n	40			
+D137	s	Source: GiveWell's CEA of insecticide-treated net (ITN) distributions. See more on how we derived these estimates here.			https://docs.google.com/spreadsheets/d/1VEtie59TgRvZSEVjfG7qcKBKcQyJn8zO91Lau9YNqXc/edit?gid=1266854728
+A138	s	Present value of individual lifetime benefits per malaria case averted among people under age 15			
+B138	s	calc			
+C138	n	0.08054428131	#,##0.00	=pv(C135,C137,-C136,0,1)	
+A139	s	Multiplier for resource sharing within households			
+B139	s	input			
+C139	n	2			
+D139	s	Source: GiveWell's CEA of insecticide-treated net (ITN) distributions. See more on how we derived these estimates here.			https://docs.google.com/spreadsheets/d/1VEtie59TgRvZSEVjfG7qcKBKcQyJn8zO91Lau9YNqXc/edit?gid=1266854728
+A140	s	Present value of total lifetime benefits per malaria case averted among people under age 15			
+B140	s	calc			
+C140	n	0.1610885626	0.00	=C138*C139	
+A141	s	Present value of increase in units of annual ln(income) among people under age 5			
+B141	s	calc			
+C141	n	2344.393683	#,##0	=C130*C$140	
+A142	s	Present value of increase in units of annual ln(income) among people age 5 to 14			
+B142	s	calc			
+C142	n	1498.014283	#,##0	=C131*C$140	
+A143	s	Total present value of increase in units of annual ln(income) among people under age 15			
+B143	s	calc			
+C143	n	3842.407966	#,##0	=sum(C141:C142)	
+A144	s	Value assigned to increasing ln(consumption) by one unit for one person for one year			
+B144	s	input	0		
+C144	n	1.442695041	0.00	=1/ln(2)	
+D144	s	Source: GiveWell's moral weights and discount rate. See more on how we derive these figures here.			https://docs.google.com/spreadsheets/d/1GAcGQSyBQxcB6oGJFGGWCYqwY-jW7oahJJK-cTZOkMc/edit
+A145	s	Units of value for long-term income increases			
+B145	s	calc	0		
+C145	n	5543.422917	#,##0	=C144*C143	
+A147	s	Supplemental adjustments			
+A148	s	Adjustment for income effects			
+B148	s	calc			
+C148	n	0.1192146705	0%	=C145/SUM(C118:C119)	
+A149	s	Adjustment for additional program benefits and downsides			
+B149	s	supp			
+C149	n	0.3918541667	0%	='GW adjustments'!B26	
+D149	s	Source: GW adjustments. For this analysis, we've averaged the adjustments used in our cost-effectiveness models of other programs rather than attempting to model them directly.			
+A150	s	Adjustment for grantee-level factors			
+B150	s	supp			
+C150	n	-0.4	0%		
+D150	s	We use a -40% adjustment here because CHAI told us they believe there's a 60% chance they can make the delivery of RDT happen in time for the September resupply cycle, which implies a 40% probability that this doesn't happen in time. We think this probability of success captures the most relevant grantee-level factors.			
+A151	s	Adjustment for leverage			
+B151	s	supp			
+C151	n	-0.03002236165	0%	='GW adjustments'!B28	
+D151	s	Source: GW adjustments. For this analysis, we've averaged the adjustments used in our cost-effectiveness models of other programs rather than attempting to model them directly.			
+A152	s	Adjustment for funging			
+B152	s	supp			
+C152	n	-0.1681534213	0%	='GW adjustments'!B29	
+D152	s	Source: GW adjustments. For this analysis, we've averaged the adjustments used in our cost-effectiveness models of other programs rather than attempting to model them directly.			
+A153	s	Adjustment for preserving ACT stocks			
+B153	s	supp			
+C153	n	0.09786172196	0%	=average('ACT stock savings'!$C24,'ACT stock savings'!$C57)	
+D153	s	Source: ACT stock savings. We've taken two distinct approaches to estimate the value of preserving ACT stocks through RDT usage. Both are highly speculative and it's unclear which approach is more valid so we've taken the average of the adjustments the two approaches imply.			
+A155	s	Final CE estimate			
+B155	s	calc			
+C155	n	13.54545547	0	=C123*(1+C148)*(1+C149)*(1+C150)*(1+SUM(C151:C152))*(1+C153)	
+D155	s	Note: We measure cost-effectiveness in multiples of our benchmark. See on how we assess cost-effectiveness here.			https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/cost-effectiveness-models

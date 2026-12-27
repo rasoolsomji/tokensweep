@@ -1,0 +1,234 @@
+cell	type	value	format	formula	link
+B1	s	Nigeria, Gombe state			
+C1	s	Notes			
+A2	s	Mortality rate in children 6-59 months with age structure of CMAM admissions	#,##0		
+A3	s	Under-5 mortality rate, 2021, IHME GBD	#,##0		
+B3	n	0.02741403134	0.00%	=2741.40313420382/100000	
+C3	n	0.01825	0.00%	=0.5*365/10000	
+D3	s	6x			
+A4	s	Adjustment factor for all-cause mortality rate, based on non-GBD sources	#,##0		
+B4	n	1.177788618	#,##0.00	=E53	
+C4	n	0.01095	0.00%	=0.3*365/10000	
+D4	s	3.5x			
+A5	s	2021 Under-5 mortality rate with weight on other estimates	#,##0		
+B5	n	0.03228793409	0.00%	=B3*B4	
+A6	s	External validity adjustment for current food insecurity situation	#,##0		
+B6	n	1	#,##0.0		
+A7	s	Under-5 mortality rate, 2021, adjusted for external validity	#,##0		
+B7	n	0.03228793409	0.00%	=B5*B6	
+A8	s	Under-5 mortality rate, SMART surveys, 2020-2022	#,##0		
+B8	n	0	0%		
+A9	s	Weight to the IHME GBD adjusted estimate	#,##0		
+B9	n	1	0%		
+A10	s	Weight to the SMART survey estimate	#,##0		
+B10	n	0	0%		
+A11	s	Under-5 mortality rate, weighted best guess	#,##0		
+B11	n	0.03228793409	0.00%	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B7:B8,B9:B10)"),0.032287934085027566)	
+A12	s	Proportion of under-5 deaths that occur in children 6-59 months	#,##0		
+B12	n	0.5894261957	0%	=average(1-(sum('Population calc'!I6:I8)/'Population calc'!I5),D85)	
+A13	s	Annualized mortality rate of children 6-59 months, 2021	#,##0		
+B13	n	0.02114594906	0.00%	=(60/54)*B12*B11	
+A14	s	Mortality age weighting factor for deaths occurring 6-11 months	#,##0		
+B14	n	1.744548287	#,##0.00	=$C77	
+A15	s	Mortality age weighting factor for deaths occurring 12-23 months	#,##0		
+B15	n	1.059190031	#,##0.00	=$C78	
+A16	s	Mortality age weighting factor for deaths occurring 24-35 months	#,##0		
+B16	n	1.043613707	#,##0.00	=$C79	
+A17	s	Mortality age weighting factor for deaths occurring 36-47 months	#,##0		
+B17	n	0.6230529595	#,##0.00	=$C80	
+A18	s	Mortality age weighting factor for deaths occurring 48-59 months	#,##0		
+B18	n	0.5295950156	#,##0.00	=$C81	
+A19	s	Estimated annual mortality rate for children 6-11 months	#,##0		
+B19	n	0.0368901292	0.0%	=B$13*B14	
+A20	s	Estimated annual mortality rate for children 12-23 months	#,##0		
+B20	n	0.02239757845	0.0%	=B$13*B15	
+A21	s	Estimated annual mortality rate for children 24-35 months	#,##0		
+B21	n	0.02206820229	0.0%	=B$13*B16	
+A22	s	Estimated annual mortality rate for children 36-47 months	#,##0		
+B22	n	0.01317504614	0.0%	=B$13*B17	
+A23	s	Estimated annual mortality rate for children 48-59 months	#,##0		
+B23	n	0.01119878922	0.0%	=B$13*B18	
+A24	s	Proportion of 6-59 month admissions occurring 6-11 months	#,##0		
+B24	n	0.3649	0.0%		
+A25	s	Proportion of 6-59 month admissions occurring 12-23 months	#,##0		
+B25	n	0.4766	0.0%		
+A26	s	Proportion of 6-59 month admissions occurring 24-35 months	#,##0		
+B26	n	0.1283	0.0%		
+A27	s	Proportion of 6-59 month admissions occurring 36-47 months	#,##0		
+B27	n	0.0204	0.0%		
+A28	s	Proportion of 6-59 month admissions occurring 48-59 months	#,##0		
+B28	n	0.0098	0.0%		
+A29	s	Mortality rate in children 6-59 months with age distribution of CMAM admissions	#,##0		
+B29	n	0.02734576346	0.00%	=SUMPRODUCT(B19:B23,B24:B28)	
+A31	s	Prevalence of MAM and SAM	#,##0		
+A32	s	Prevalence of untreated acute malnutrition (MAM and SAM) in children 6-59 months	#,##0		
+B32	n	0.1279629013	0.00%	=sum(H61:I61)	
+A33	s	External validity adjustment for current food insecurity situation	#,##0		
+B33	n	1	0.0		
+C33	s	We don't add an adjustment here, because we are using recent prevalence/coverage data from Taimaka (see below).			
+A34	s	Adjusted prevalence of untreated acute malnutrition (MAM and SAM) in children 6-59 months	#,##0		
+B34	n	0.1279629013	0.0%	=B32*B33	
+A35	s	Adjusted prevalence of non-malnourished and treated malnourished children 6-59 months	#,##0		
+B35	n	0.8720370987	0.0%	=1-B34	
+A36	s	Prevalence of untreated SAM in children 6-59 months	#,##0		
+B36	n	0.03487171526	0.0%	=G61*(1-E61)	
+A37	s	Adjusted prevalence of untreated MAM in children 6-59 months	#,##0		
+B37	n	0.09309118608	0.0%	=B34-B38	
+A38	s	Adjusted prevalence of untreated SAM in children 6-59 months	#,##0		
+B38	n	0.03487171526	0.0%	=B36*B33	
+A40	s	Mortality rate of untreated children by nutritional status	#,##0		
+A41	s	Mortality ratio for children 6-59 months with untreated MAM compared to non-malnourished and treated malnourished children 			
+B41	n	2.44	0.00		
+A42	s	Mortality ratio for children 6-59 months with untreated SAM compared to non-malnourished and treated malnourished children			
+B42	n	6.39	0.00		
+A43	s	Mortality ratio for children 6-59 months with untreated acute malnutrition (MAM and SAM) compared to non-malnourished and treated malnourished children			
+B43	n	3.516431324	0.00	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B41:B42,B37:B38)"),3.5164313237000457)	
+A44	s	Annual all-cause mortality rate of non-malnourished and treated malnourished children 6-59 months 			
+B44	n	0.02068499217	0.00%	=B29/(B34*B43+B35)	
+A45	s	Annual all-cause mortality rate of children 6-59 months with untreated MAM			
+B45	n	0.0504713809	0.0%	=B44*B41	
+A46	s	Annual all-cause mortality rate of children 6-59 months with untreated SAM	#,##0		
+B46	n	0.1321771	0.0%	=B44*B42	
+A47	s	Percent of total mortality occurring in non-malnourished children 6-59 months 			
+B47	n	0.6596298027	0%	=(B44*B35)/((B44*B35)+(B45*B37)+(B46*B38))	
+A48	s	Percent of total mortality occurring in MAM children 6-59 months 			
+B48	n	0.1718160371	0%	=(B45*B37)/((B44*B35)+(B45*B37)+(B46*B38))	
+A49	s	Percent of total mortality occurring in SAM children 6-59 months 			
+B49	n	0.1685541601	0%	=(B46*B38)/((B44*B35)+(B45*B37)+(B46*B38))	
+A51	s	Mortality estimates			
+B52	s	Probability of death under 5, Gombe state, Nigeria			
+C52	s	Weights			
+D52	s	Probability of death under age 5, weighted estimate			
+E52	s	Adjustment factor, GBD 2021 to weighted estimate			
+A53	s	IHME GBD 2021			
+B53	n	12.3			
+C53	n	0.4	0%		
+D53	n	14.4868	0.0	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B53:B55,C53:C55)"),14.4868)	
+E53	n	1.177788618	0.00	=D53/B53	
+A54	s	UN IGME			
+B54	n	18.034	#,##0.0		
+C54	n	0.2	0%		
+A55	s	MICS 2021, with regression to zonal mean			
+B55	n	14.9			
+C55	n	0.4	0%		
+A57	s	Prevalence/coverage of MAM and SAM			
+A60	s	MAM prevalence, children 6-59 months, Taimaka best guess, mid 2023 to early 2024			
+B60	s	SAM prevalence, children 6-59 months, Taimaka best guess, mid 2023 to early 2024			
+C60	s	Proportion of admissions that are malnourished based on WHZ only, total guess			
+D60	s	MAM coverage without Taimaka, best guess 			
+E60	s	SAM coverage without Taimaka, best guess			
+F60	s	MAM prevalence, children 6-59 months, best guess, mid 2023 to early 2024			
+G60	s	SAM prevalence, children 6-59 months, best guess, mid 2023 to early 2024			
+H60	s	Untreated MAM prevalence, children 6-59 months, best guess, mid 2023 to early 2024			
+I60	s	Untreated SAM prevalence, children 6-59 months, best guess, mid 2023 to early 2024			
+A61	n	0.0821	0.00%		
+B61	n	0.031	0.00%		
+C61	n	0.125	0%	=average(0.15,0.1)	
+D61	n	0.007858857219	0.0%	='Treatment change'!B36/2	
+E61	n	0.01571771444	0.0%	='Treatment change'!B36	
+F61	n	0.09382857143	0.0%	=A61/(1-C61)	
+G61	n	0.03542857143	0.0%	=B61/(1-C61)	
+H61	n	0.09309118608	0.0%	=F61*(1-D61)	
+I61	n	0.03487171526	0.0%	=G61*(1-E61)	
+A63	s	Age structure supplementary calculations	#,##0		
+A65	s	Chad			
+D65	s	Ethiopia			
+G65	s	Mali			
+J65	s	Nigeria			
+A66	s	Age (months)			
+B66	s	Mortality rate			
+D66	s	Age (months)			
+E66	s	Mortality rate			
+G66	s	Age (months)			
+H66	s	Mortality rate			
+J66	s	Age (months)			
+K66	s	Mortality rate			
+A67	s	0-5	m-d		
+B67	n	0.05	0.0%		
+D67	s	0-5	m-d		
+E67	n	0.04	0.0%		
+G67	s	0-5	m-d		
+H67	n	0.044	0.0%		
+J67	s	0-5	m-d		
+K67	n	0.052	0.0%		
+A68	n	44723	m-d		
+B68	n	0.022	0.0%		
+D68	n	44723	m-d		
+E68	n	0.007	0.0%		
+G68	n	44723	m-d		
+H68	n	0.011	0.0%		
+J68	n	44723	m-d		
+K68	n	0.016	0.0%		
+A69	s	6-11 (annualized)			
+B69	n	0.044	0.0%	=B68*2	
+D69	s	6-11 (annualized)			
+E69	n	0.014	0.0%	=E68*2	
+G69	s	6-11 (annualized)			
+H69	n	0.022	0.0%	=H68*2	
+J69	s	6-11 (annualized)			
+K69	n	0.032	0.0%	=K68*2	
+L69	n	1.553398058	#,##0.00	=K69/average(K69:K73)	
+A70	n	44918	m-d		
+B70	n	0.024	0.0%		
+D70	n	44918	m-d		
+E70	n	0.002	0.0%		
+G70	n	44918	m-d		
+H70	n	0.015	0.0%		
+J70	n	44918	m-d		
+K70	n	0.027	0.0%		
+L70	n	1.521126761	#,##0.00	=K70/average(K70:K74)	
+A71	s	24-35			
+B71	n	0.02	0.0%		
+D71	s	24-35			
+E71	n	0.005	0.0%		
+G71	s	24-35			
+H71	n	0.017	0.0%		
+J71	s	24-35			
+K71	n	0.025	0.0%		
+L71	n	1.704545455	#,##0.00	=K71/average(K71:K75)	
+A72	s	36-47			
+B72	n	0.015	0.0%		
+D72	s	36-47			
+E72	n	0.004	0.0%		
+G72	s	36-47			
+H72	n	0.009	0.0%		
+J72	s	36-47			
+K72	n	0.012	0.0%		
+L72	n	1.263157895	#,##0.00	=K72/average(K72:K75)	
+A73	s	48-59			
+B73	n	0.014	0.0%		
+D73	s	48-59			
+E73	n	0.006	0.0%		
+G73	s	48-59			
+H73	n	0.007	0.0%		
+J73	s	48-59			
+K73	n	0.007	0.0%		
+L73	n	1	#,##0.00	=K73/average(K73:K76)	
+A75	s	Mean of four locations			
+A76	s	Age (months)			
+B76	s	Annual mortality rate			
+C76	s	Mortality age weighting factor			
+A77	n	44723	m-d		
+B77	n	0.028	0.0%	=(B69+E69+H69+K69)/4	
+C77	n	1.744548287	#,##0.00	=B77/AVERAGE(B$77:B$81)	
+A78	n	44918	m-d		
+B78	n	0.017	0.0%	=(B70+E70+H70+K70)/4	
+C78	n	1.059190031	#,##0.00	=B78/AVERAGE(B$77:B$81)	
+A79	s	24-35			
+B79	n	0.01675	0.0%	=(B71+E71+H71+K71)/4	
+C79	n	1.043613707	#,##0.00	=B79/AVERAGE(B$77:B$81)	
+A80	s	36-47			
+B80	n	0.01	0.0%	=(B72+E72+H72+K72)/4	
+C80	n	0.6230529595	#,##0.00	=B80/AVERAGE(B$77:B$81)	
+A81	s	48-59			
+B81	n	0.0085	0.0%	=(B73+E73+H73+K73)/4	
+C81	n	0.5295950156	#,##0.00	=B81/AVERAGE(B$77:B$81)	
+A83	s	Proportion of under-5 deaths that occur in children 6-59 months			
+A84	s	Chad			
+B84	s	Ethiopia			
+C84	s	Mali			
+D84	s	Nigeria			
+A85	n	0.6551724138	0%	=(B68+B70+B71+B72+B73)/(B68+B70+B71+B72+B73+B67)	
+B85	n	0.375	0%	=(E68+E70+E71+E72+E73)/(E68+E70+E71+E72+E73+E67)	
+C85	n	0.572815534	0%	=(H68+H70+H71+H72+H73)/(H68+H70+H71+H72+H73+H67)	
+D85	n	0.6258992806	0%	=(K68+K70+K71+K72+K73)/(K68+K70+K71+K72+K73+K67)	

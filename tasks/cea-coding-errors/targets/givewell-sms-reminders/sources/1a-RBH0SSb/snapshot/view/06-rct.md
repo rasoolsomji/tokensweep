@@ -1,0 +1,513 @@
+# RCT
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] B="What is this? This tab estimates the relationship between vaccine coverage and treatment effect size using data from the New Incentives RCT" [note]
+[3] B="Step 1: create estimates of baseline vaccine coverage in Jigawa, Katsina, and Zamfara based on the RCT data"
+[4] B="Sources:" | C="Endline coverage estimates for each vaccine dose come from IDinsight, Additional RCT data; Further data tables and information on the RCT methodology are available in IDInsight, Impact Evaluation of New Incentives, Final Report, 2020"
+[5] B="Notes:" | C="We use endline control group data to represent the RCT baseline" [note]
+[7] C="Unadjusted endline coverage estimates in the control group"
+[8] D="BCG" | E="Measles1" | F="PENTA1" | G="PENTA2" | H="PENTA3" | I="PCV1" | J="PCV2" | K="PCV3"
+[9] C="Jigawa"
+    D:K  entered values: D=0.7799, E=0.655, F=0.7121, G=0.56, H=0.4466, I=0.6639, J=0.5129, K=0.3938  fmt 0%
+[10] C="Katsina"
+    D:K  entered values: D=0.6043, E=0.6371, F=0.5312, G=0.3828, H=0.2821, I=0.4977, J=0.348, K=0.2612  fmt 0%
+[11] C="Zamfara"
+    D:K  entered values: D=0.4254, E=0.4227, F=0.2855, G=0.1532, H=0.0821, I=0.2248, J=0.1149, K=0.0693  fmt 0%
+[12] C="Weighted Average, IDinsight report" [note]
+    D:K  entered values: D=0.63, E=0.5894, F=0.5419, G=0.3961, H=0.2978, I=0.4954, J=0.3554, K=0.266  fmt 0%
+[14] C="Reporting bias adjustment" [note]
+[15] C="Percent of children reported to be vaccinated against BCG"
+    F  =D12   <- as written in F15  fmt 0%
+        values: F=0.63
+[16] C="Percent of children with BCG scars detected" [note]
+    F  entered values: F=0.41  fmt 0%
+[17] C="Percent of children who receive BCG vaccine who are expected to scar" [note]
+    F  entered values: F=0.9  fmt 0%
+[18] C="Percent of children we would expect to scar in RCT"
+    F  =F17*F15   <- as written in F18  fmt 0%
+        values: F=0.567
+[19] C="Implied adjustment due to reporting bias"
+    F  =F16/F18   <- as written in F19  fmt 0%
+        values: F=0.7231040564
+[23] C="Coverage estimates from the RCT, adjusted for reporting bias"
+[24] D="BCG" | E="Measles1" | F="PENTA1" | G="PENTA2" | H="PENTA3" | I="PCV1" | J="PCV2" | K="PCV3"
+[25] C="Jigawa"
+    D:K  =D9*$F$19   <- as written in D25  fmt 0%
+        values: D=0.5639488536, E=0.473633157, F=0.5149223986, G=0.4049382716, H=0.3229382716, I=0.4800687831, J=0.3708800705, K=0.2847583774
+[26] C="Katsina"
+    D:K  =D10*$F$19   <- as written in D26  fmt 0%
+        values: D=0.4369717813, E=0.4606895944, F=0.3841128748, G=0.2768042328, H=0.2039876543, I=0.3598888889, J=0.2516402116, K=0.1888747795
+[27] C="Zamfara"
+    D:K  =D11*$F$19   <- as written in D27  fmt 0%
+        values: D=0.3076084656, E=0.3056560847, F=0.2064462081, G=0.1107795414, H=0.05936684303, I=0.1625537919, J=0.08308465608, K=0.05011111111
+[28] C="Weighted Average"
+    D:K  =D12*$F$19   <- as written in D28  fmt 0%
+        values: D=0.4555555556, E=0.4261975309, F=0.3918500882, G=0.2864215168, H=0.215340388, I=0.3582257496, J=0.2569911817, K=0.192345679
+[30] C="Contribution of each vaccine dose to the primary program benefit (averting under 5 deaths)" [note]
+[31] D="BCG" | E="Measles1" | F="PENTA1" | G="PENTA2" | H="PENTA3" | I="PCV1" | J="PCV2" | K="PCV3"
+[32] C="Jigawa"
+    D  ='Aggregate coverage estimates'!V61   <- as written in D32  (pattern 1 of 8 in this row)  fmt 0%
+        values: D=0.2606549507
+    E  ='Aggregate coverage estimates'!V62   <- as written in E32  (pattern 2 of 8 in this row)  fmt 0%
+        values: E=0.07006125195
+    F  ='Aggregate coverage estimates'!V63   <- as written in F32  (pattern 3 of 8 in this row)  fmt 0%
+        values: F=0.05604464004
+    G  ='Aggregate coverage estimates'!V64   <- as written in G32  (pattern 4 of 8 in this row)  fmt 0%
+        values: G=0.08807014863
+    H  ='Aggregate coverage estimates'!V65   <- as written in H32  (pattern 5 of 8 in this row)  fmt 0%
+        values: H=0.0160127543
+    I  ='Aggregate coverage estimates'!V66   <- as written in I32  (pattern 6 of 8 in this row)  fmt 0%
+        values: I=0.1148173535
+    J  ='Aggregate coverage estimates'!V67   <- as written in J32  (pattern 7 of 8 in this row)  fmt 0%
+        values: J=0.1804272698
+    K  ='Aggregate coverage estimates'!V68   <- as written in K32  (pattern 8 of 8 in this row)  fmt 0%
+        values: K=0.03280495815
+[33] C="Katsina"
+    D  ='Aggregate coverage estimates'!Y61   <- as written in D33  (pattern 1 of 8 in this row)  fmt 0%
+        values: D=0.2234663985
+    E  ='Aggregate coverage estimates'!Y62   <- as written in E33  (pattern 2 of 8 in this row)  fmt 0%
+        values: E=0.0876299321
+    F  ='Aggregate coverage estimates'!Y63   <- as written in F33  (pattern 3 of 8 in this row)  fmt 0%
+        values: F=0.06230500006
+    G  ='Aggregate coverage estimates'!Y64   <- as written in G33  (pattern 4 of 8 in this row)  fmt 0%
+        values: G=0.09790785723
+    H  ='Aggregate coverage estimates'!Y65   <- as written in H33  (pattern 5 of 8 in this row)  fmt 0%
+        values: H=0.01780142859
+    I  ='Aggregate coverage estimates'!Y66   <- as written in I33  (pattern 6 of 8 in this row)  fmt 0%
+        values: I=0.1087314722
+    J  ='Aggregate coverage estimates'!Y67   <- as written in J33  (pattern 7 of 8 in this row)  fmt 0%
+        values: J=0.1708637421
+    K  ='Aggregate coverage estimates'!Y68   <- as written in K33  (pattern 8 of 8 in this row)  fmt 0%
+        values: K=0.03106613493
+[34] C="Zamfara"
+    D  ='Aggregate coverage estimates'!AO61   <- as written in D34  (pattern 1 of 8 in this row)  fmt 0%
+        values: D=0.2694450449
+    E  ='Aggregate coverage estimates'!AO62   <- as written in E34  (pattern 2 of 8 in this row)  fmt 0%
+        values: E=0.08112434132
+    F  ='Aggregate coverage estimates'!AO63   <- as written in F34  (pattern 3 of 8 in this row)  fmt 0%
+        values: F=0.06304599931
+    G  ='Aggregate coverage estimates'!AO64   <- as written in G34  (pattern 4 of 8 in this row)  fmt 0%
+        values: G=0.09907228464
+    H  ='Aggregate coverage estimates'!AO65   <- as written in H34  (pattern 5 of 8 in this row)  fmt 0%
+        values: H=0.01801314266
+    I  ='Aggregate coverage estimates'!AO66   <- as written in I34  (pattern 6 of 8 in this row)  fmt 0%
+        values: I=0.09618021332
+    J  ='Aggregate coverage estimates'!AO67   <- as written in J34  (pattern 7 of 8 in this row)  fmt 0%
+        values: J=0.1511403352
+    K  ='Aggregate coverage estimates'!AO68   <- as written in K34  (pattern 8 of 8 in this row)  fmt 0%
+        values: K=0.02748006095
+[35] C="Unweighted Average"
+    D:K  =AVERAGE(D32:D34)   <- as written in D35  fmt 0%
+        values: D=0.251188798, E=0.07960517512, F=0.06046521314, G=0.0950167635, H=0.01727577518, I=0.1065763464, J=0.1674771157, K=0.03045038468
+[37] C="Estimated increase in coverage since the RCT"
+[38] D="Aggregate coverage estimates from the RCT" [note] | E="Current aggregate coverage estimates" | F="Increase in coverage since the RCT" [note]
+[39] C="Jigawa"
+    D  =AVERAGE.WEIGHTED(D25:K25,D32:K32)   <- Google-only formula recovered from the export wrapper, as in D39; the stored result is all the export keeps  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.4655682466
+    E  ='Aggregate coverage estimates'!O105   <- as written in E39  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.529198977
+    F  =E39-D39   <- as written in F39  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.06363073046
+[40] C="Katsina"
+    D  =AVERAGE.WEIGHTED(D26:K26,D33:K33)   <- Google-only formula recovered from the export wrapper, as in D40; the stored result is all the export keeps  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.3509481453
+    E  ='Aggregate coverage estimates'!O108   <- as written in E40  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.4454829472
+    F  =E40-D40   <- as written in F40  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.09453480187
+[41] C="Zamfara"
+    D  =AVERAGE.WEIGHTED(D27:K27,D34:K34)   <- Google-only formula recovered from the export wrapper, as in D41; the stored result is all the export keeps  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.2015003966
+    E  ='Aggregate coverage estimates'!O124   <- as written in E41  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.4302526789
+    F  =E41-D41   <- as written in F41  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.2287522823
+[42] C="Unweighted Average"
+    D  =AVERAGE(D39:D41)   <- as written in D42  fmt 0%
+        values: D=0.3393389295
+[43] C="Weighted Average"
+    D  =AVERAGE.WEIGHTED(D28:K28,D35:K35)   <- Google-only formula recovered from the export wrapper, as in D43; the stored result is all the export keeps  fmt 0%
+        values: D=0.358962727
+[45] B="Step 2: estimate treatment effects in each of these states using data from the New Incentives RCT"
+[46] B="Source:" | C="IDinsight, Additional RCT data"
+[47] B="Notes:" | C="To derive aggregate treatment effects across vaccine doses, we weight each treatment effect by the contribution of each vaccine dose to the primary benefit of New Incentives' program (averting under 5 deaths from vaccine-preventable diseases). This means that, for example, an increase in coverage of the second PCV dose would count for more than an increase in Measles 1 coverage, since the former d…"
+[49] C="Unadjusted treatment effect of New Incentives' program (percentage point increase in vaccinations)" [note]
+[50] D="BCG" | E="Measles" | F="PENTA1" | G="PENTA2" | H="PENTA3" | I="PCV1" | J="PCV2" | K="PCV3"
+[51] C="Jigawa"
+    D:K  entered values: D=0.0582, E=0.1341, F=0.1005, G=0.1772, H=0.2104, I=0.1142, J=0.1852, K=0.1871  fmt 0%
+[52] C="Katsina"
+    D:K  entered values: D=0.2601, E=0.1459, F=0.2807, G=0.3395, H=0.332, I=0.2917, J=0.3461, K=0.3113  fmt 0%
+[53] C="Zamfara"
+    D:K  entered values: D=0.2515, E=0.1582, F=0.3327, G=0.3464, H=0.3288, I=0.3485, J=0.3509, K=0.2821  fmt 0%
+[54] C="Weighted Average, IDinsight" [note]
+    D:K  entered values: D=0.1642, E=0.1432, F=0.2093, G=0.2659, H=0.275, I=0.2227, J=0.2726, K=0.2471  fmt 0%
+[56] C="Contribution of each vaccine dose to under 5 mortality reduction" [note]
+[57] D="BCG" | E="Measles1" | F="PENTA1" | G="PENTA2" | H="PENTA3" | I="PCV1" | J="PCV2" | K="PCV3"
+[58] C="Jigawa"
+    D:K  =D32   <- as written in D58  fmt 0%
+        values: D=0.2606549507, E=0.07006125195, F=0.05604464004, G=0.08807014863, H=0.0160127543, I=0.1148173535, J=0.1804272698, K=0.03280495815
+[59] C="Katsina"
+    D:K  =D33   <- as written in D59  fmt 0%
+        values: D=0.2234663985, E=0.0876299321, F=0.06230500006, G=0.09790785723, H=0.01780142859, I=0.1087314722, J=0.1708637421, K=0.03106613493
+[60] C="Zamfara"
+    D:K  =D34   <- as written in D60  fmt 0%
+        values: D=0.2694450449, E=0.08112434132, F=0.06304599931, G=0.09907228464, H=0.01801314266, I=0.09618021332, J=0.1511403352, K=0.02748006095
+[61] C="Unweighted Average"
+    D:K  =AVERAGE(D58:D60)   <- as written in D61  fmt 0%
+        values: D=0.251188798, E=0.07960517512, F=0.06046521314, G=0.0950167635, H=0.01727577518, I=0.1065763464, J=0.1674771157, K=0.03045038468
+[63] D="Aggregate treatment effect (pp increase in vaccinations)" [note]
+[64] C="Jigawa"
+    D  =AVERAGE.WEIGHTED(D51:K51,D58:K58)   <- Google-only formula recovered from the export wrapper, as in D64; the stored result is all the export keeps  fmt 0%
+        values: D=0.1243605347
+[65] C="Katsina"
+    D  =AVERAGE.WEIGHTED(D52:K52,D59:K59)   <- Google-only formula recovered from the export wrapper, as in D65; the stored result is all the export keeps  fmt 0%
+        values: D=0.2851705634
+[66] C="Zamfara"
+    D  =AVERAGE.WEIGHTED(D53:K53,D60:K60)   <- Google-only formula recovered from the export wrapper, as in D66; the stored result is all the export keeps  fmt 0%
+        values: D=0.2931368349
+[67] C="Unweighted Average"
+    D  =AVERAGE(D64:D66)   <- as written in D67  fmt 0%
+        values: D=0.2342226443
+[68] C="Weighted Average"
+    D  =AVERAGE.WEIGHTED(D54:K54,D61:K61)   <- Google-only formula recovered from the export wrapper, as in D68; the stored result is all the export keeps  fmt 0%
+        values: D=0.2131399579
+[70] C="Summary of baseline coverage and treatment effect by state"
+[71] D="Baseline coverage" | E="Treatment effect" | F="Implied endline coverage" [note]
+[72] C="Jigawa"
+    D  =D39   <- as written in D72  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.4655682466
+    E  =D64   <- as written in E72  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.1243605347
+    F  =SUM(D72:E72)   <- as written in F72  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.5899287812
+[73] C="Katsina"
+    D  =D40   <- as written in D73  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.3509481453
+    E  =D65   <- as written in E73  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2851705634
+    F  =SUM(D73:E73)   <- as written in F73  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.6361187088
+[74] C="Zamfara"
+    D  =D41   <- as written in D74  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.2015003966
+    E  =D66   <- as written in E74  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2931368349
+    F  =SUM(D74:E74)   <- as written in F74  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.4946372315
+[75] C="Weighted Average"
+    D  =D43   <- as written in D75  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.358962727
+    E  =D68   <- as written in E75  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2131399579
+    F  =SUM(D75:E75)   <- as written in F75  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.5721026849
+[77] B="Step 3: calculate the implied reduction in the percentage of unvaccinated infants"
+[78] B="Note:" | C="We express the treatment effect in the RCT as a reduction in the share of unvaccinated infants as a way to scale the magnitude of the treatment effect in a given area based on baseline vaccine coverage in that area. In doing so, we are assuming a linear, downward sloping relationship between treatment effect and baseline coverage (i.e. the treatment effect decreases at higher rates of baseline cov…"
+[80] D="Baseline coverage" | E="Treatment effect (pp increase in vaccinations)" | F="% of infants unvaccinated" | G="Implied reduction in % unvaccinated"
+[81] C="Jigawa"
+    D:E  =D72   <- as written in D81  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.4655682466, E=0.1243605347
+    F  =1-D81   <- as written in F81  (pattern 2 of 3 in this row)  fmt 0%
+        values: F=0.5344317534
+    G  =E81/F81   <- as written in G81  (pattern 3 of 3 in this row)  fmt 0%
+        values: G=0.2326967548
+[82] C="Katsina"
+    D:E  =D73   <- as written in D82  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.3509481453, E=0.2851705634
+    F  =1-D82   <- as written in F82  (pattern 2 of 3 in this row)  fmt 0%
+        values: F=0.6490518547
+    G  =E82/F82   <- as written in G82  (pattern 3 of 3 in this row)  fmt 0%
+        values: G=0.4393648387
+[83] C="Zamfara"
+    D:E  =D74   <- as written in D83  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.2015003966, E=0.2931368349
+    F  =1-D83   <- as written in F83  (pattern 2 of 3 in this row)  fmt 0%
+        values: F=0.7984996034
+    G  =E83/F83   <- as written in G83  (pattern 3 of 3 in this row)  fmt 0%
+        values: G=0.367109556
+[84] C="Weighted Average"
+    D:E  =D75   <- as written in D84  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.358962727, E=0.2131399579
+    F  =1-D84   <- as written in F84  (pattern 2 of 3 in this row)  fmt 0%
+        values: F=0.641037273
+    G  =E84/F84   <- as written in G84  (pattern 3 of 3 in this row)  fmt 0%
+        values: G=0.332492301
+[86] B="Step 4: assume the reduction in the percentage of unvaccinated infants is the same in each state"
+[88] D="Aggregate baseline coverage" | E="% of infants unvaccinated" | F="Implied treatment effect (pp increase in vaccinations)" | I="Summary of treatment effect (TE) estimates"
+[89] C="Abia" | I="Minimum TE across all Nigerian states"
+    D  ='Aggregate coverage estimates'!O88   <- as written in D89  (pattern 1 of 4 in this row)  fmt 0%
+        values: D=0.8555069107
+    E  =1-D89   <- as written in E89  (pattern 2 of 4 in this row)  fmt 0%
+        values: E=0.1444930893
+    F  =E89*$G$84   <- as written in F89  (pattern 3 of 4 in this row)  fmt 0%
+        values: F=0.04804283975
+    K  =MIN(F89:F125)   <- as written in K89  (pattern 4 of 4 in this row)  fmt 0%
+        values: K=0.00638163154
+    G:H,J  EMPTY (no value, no formula)
+[90] C="Adamawa" | I="Maximum TE across all Nigerian states"
+    D  ='Aggregate coverage estimates'!O89   <- as written in D90  (pattern 1 of 4 in this row)  fmt 0%
+        values: D=0.7052281384
+    E  =1-D90   <- as written in E90  (pattern 2 of 4 in this row)  fmt 0%
+        values: E=0.2947718616
+    F  =E90*$G$84   <- as written in F90  (pattern 3 of 4 in this row)  fmt 0%
+        values: F=0.09800937452
+    K  =MAX(F89:F125)   <- as written in K90  (pattern 4 of 4 in this row)  fmt 0%
+        values: K=0.2569665029
+    G:H,J  EMPTY (no value, no formula)
+[91] C="Akwa Ibom" | I="Mean TE across all Nigerian states"
+    D  ='Aggregate coverage estimates'!O90   <- as written in D91  (pattern 1 of 4 in this row)  fmt 0%
+        values: D=0.815321324
+    E  =1-D91   <- as written in E91  (pattern 2 of 4 in this row)  fmt 0%
+        values: E=0.184678676
+    F  =E91*$G$84   <- as written in F91  (pattern 3 of 4 in this row)  fmt 0%
+        values: F=0.06140423792
+    K  =AVERAGE(F89:F125)   <- as written in K91  (pattern 4 of 4 in this row)  fmt 0%
+        values: K=0.09939246422
+    G:H,J  EMPTY (no value, no formula)
+[92] C="Anambra" | I="Mean TE across 11 states where New Incentives currently operates" [note]
+    D  ='Aggregate coverage estimates'!O91   <- as written in D92  (pattern 1 of 4 in this row)  fmt 0%
+        values: D=0.78040975
+    E  =1-D92   <- as written in E92  (pattern 2 of 4 in this row)  fmt 0%
+        values: E=0.21959025
+    F  =E92*$G$84   <- as written in F92  (pattern 3 of 4 in this row)  fmt 0%
+        values: F=0.07301206748
+    K  =AVERAGE(F90,F93,F104,F106,F107,F108,F109,F110,F122,F123,F125)   <- as written in K92  (pattern 4 of 4 in this row)  fmt 0%
+        values: K=0.1643077125
+    G:H,J  EMPTY (no value, no formula)
+[93] C="Bauchi" | I="Mean TE across RCT states"
+    D  ='Aggregate coverage estimates'!O92   <- as written in D93  (pattern 1 of 4 in this row)  fmt 0%
+        values: D=0.4558586028
+    E  =1-D93   <- as written in E93  (pattern 2 of 4 in this row)  fmt 0%
+        values: E=0.5441413972
+    F  =E93*$G$84   <- as written in F93  (pattern 3 of 4 in this row)  fmt 0%
+        values: F=0.1809228252
+    K  =AVERAGE(F106,F125,F109)   <- as written in K93  (pattern 4 of 4 in this row)  fmt 0%
+        values: K=0.1767823213
+    G:H,J  EMPTY (no value, no formula)
+[94] C="Bayelsa"
+    D  ='Aggregate coverage estimates'!O93   <- as written in D94  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.7492582786
+    E  =1-D94   <- as written in E94  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2507417214
+    F  =E94*$G$84   <- as written in F94  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.08336969191
+[95] C="Benue"
+    D  ='Aggregate coverage estimates'!O94   <- as written in D95  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.7483148732
+    E  =1-D95   <- as written in E95  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2516851268
+    F  =E95*$G$84   <- as written in F95  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.08368336694
+[96] C="Borno"
+    D  ='Aggregate coverage estimates'!O95   <- as written in D96  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.4899441591
+    E  =1-D96   <- as written in E96  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.5100558409
+    F  =E96*$G$84   <- as written in F96  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1695896402
+[97] C="Cross River"
+    D  ='Aggregate coverage estimates'!O96   <- as written in D97  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.8986962241
+    E  =1-D97   <- as written in E97  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.1013037759
+    F  =E97*$G$84   <- as written in F97  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.03368272555
+[98] C="Delta"
+    D  ='Aggregate coverage estimates'!O97   <- as written in D98  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.7658638041
+    E  =1-D98   <- as written in E98  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2341361959
+    F  =E98*$G$84   <- as written in F98  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.07784848253
+[99] C="Ebonyi"
+    D  ='Aggregate coverage estimates'!O98   <- as written in D99  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.9808066788
+    E  =1-D99   <- as written in E99  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.01919332123
+    F  =E99*$G$84   <- as written in F99  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.00638163154
+[100] C="Edo"
+    D  ='Aggregate coverage estimates'!O99   <- as written in D100  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.8741529149
+    E  =1-D100   <- as written in E100  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.1258470851
+    F  =E100*$G$84   <- as written in F100  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.04184318689
+[101] C="Ekiti"
+    D  ='Aggregate coverage estimates'!O100   <- as written in D101  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.9305731255
+    E  =1-D101   <- as written in E101  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.06942687447
+    F  =E101*$G$84   <- as written in F101  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.02308390124
+[102] C="Enugu"
+    D  ='Aggregate coverage estimates'!O101   <- as written in D102  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.9550536137
+    E  =1-D102   <- as written in E102  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.04494638635
+    F  =E102*$G$84   <- as written in F102  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.01494432742
+[103] C="FCT"
+    D  ='Aggregate coverage estimates'!O102   <- as written in D103  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.9046220703
+    E  =1-D103   <- as written in E103  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.09537792973
+    F  =E103*$G$84   <- as written in F103  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.03171242732
+[104] C="Gombe"
+    D  ='Aggregate coverage estimates'!O103   <- as written in D104  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.5809358639
+    E  =1-D104   <- as written in E104  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.4190641361
+    F  =E104*$G$84   <- as written in F104  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1393355989
+[105] C="Imo"
+    D  ='Aggregate coverage estimates'!O104   <- as written in D105  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.9126650923
+    E  =1-D105   <- as written in E105  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.08733490769
+    F  =E105*$G$84   <- as written in F105  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.02903818441
+[106] C="Jigawa"
+    D  ='Aggregate coverage estimates'!O105   <- as written in D106  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.529198977
+    E  =1-D106   <- as written in E106  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.470801023
+    F  =E106*$G$84   <- as written in F106  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1565377154
+[107] C="Kaduna"
+    D  ='Aggregate coverage estimates'!O106   <- as written in D107  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.6051988944
+    E  =1-D107   <- as written in E107  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.3948011056
+    F  =E107*$G$84   <- as written in F107  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.131268328
+[108] C="Kano"
+    D  ='Aggregate coverage estimates'!O107   <- as written in D108  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.4984540467
+    E  =1-D108   <- as written in E108  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.5015459533
+    F  =E108*$G$84   <- as written in F108  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1667601681
+[109] C="Katsina"
+    D  ='Aggregate coverage estimates'!O108   <- as written in D109  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.4454829472
+    E  =1-D109   <- as written in E109  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.5545170528
+    F  =E109*$G$84   <- as written in F109  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1843726508
+[110] C="Kebbi"
+    D  ='Aggregate coverage estimates'!O109   <- as written in D110  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.4257033106
+    E  =1-D110   <- as written in E110  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.5742966894
+    F  =E110*$G$84   <- as written in F110  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1909492277
+[111] C="Kogi"
+    D  ='Aggregate coverage estimates'!O110   <- as written in D111  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.7812986068
+    E  =1-D111   <- as written in E111  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2187013932
+    F  =E111*$G$84   <- as written in F111  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.07271652944
+[112] C="Kwara"
+    D  ='Aggregate coverage estimates'!O111   <- as written in D112  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.6329072623
+    E  =1-D112   <- as written in E112  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.3670927377
+    F  =E112*$G$84   <- as written in F112  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.122055509
+[113] C="Lagos"
+    D  ='Aggregate coverage estimates'!O112   <- as written in D113  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.8980508168
+    E  =1-D113   <- as written in E113  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.1019491832
+    F  =E113*$G$84   <- as written in F113  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.03389731849
+[114] C="Nasarawa"
+    D  ='Aggregate coverage estimates'!O113   <- as written in D114  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.6728358097
+    E  =1-D114   <- as written in E114  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.3271641903
+    F  =E114*$G$84   <- as written in F114  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1087795744
+[115] C="Niger"
+    D  ='Aggregate coverage estimates'!O114   <- as written in D115  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.54797963
+    E  =1-D115   <- as written in E115  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.45202037
+    F  =E115*$G$84   <- as written in F115  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1502932929
+[116] C="Ogun"
+    D  ='Aggregate coverage estimates'!O115   <- as written in D116  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.6059475566
+    E  =1-D116   <- as written in E116  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.3940524434
+    F  =E116*$G$84   <- as written in F116  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1310194036
+[117] C="Ondo"
+    D  ='Aggregate coverage estimates'!O116   <- as written in D117  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.6888697559
+    E  =1-D117   <- as written in E117  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.3111302441
+    F  =E117*$G$84   <- as written in F117  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1034484108
+[118] C="Osun"
+    D  ='Aggregate coverage estimates'!O117   <- as written in D118  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.8652257388
+    E  =1-D118   <- as written in E118  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.1347742612
+    F  =E118*$G$84   <- as written in F118  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.04481140421
+[119] C="Oyo"
+    D  ='Aggregate coverage estimates'!O118   <- as written in D119  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.6854333533
+    E  =1-D119   <- as written in E119  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.3145666467
+    F  =E119*$G$84   <- as written in F119  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1045909882
+[120] C="Plateau"
+    D  ='Aggregate coverage estimates'!O119   <- as written in D120  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.7596359298
+    E  =1-D120   <- as written in E120  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2403640702
+    F  =E120*$G$84   <- as written in F120  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.07991920277
+[121] C="Rivers"
+    D  ='Aggregate coverage estimates'!O120   <- as written in D121  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.8669164826
+    E  =1-D121   <- as written in E121  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.1330835174
+    F  =E121*$G$84   <- as written in F121  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.04424924492
+[122] C="Sokoto"
+    D  ='Aggregate coverage estimates'!O121   <- as written in D122  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.2271505171
+    E  =1-D122   <- as written in E122  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.7728494829
+    F  =E122*$G$84   <- as written in F122  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.2569665029
+[123] C="Taraba"
+    D  ='Aggregate coverage estimates'!O122   <- as written in D123  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.6606662843
+    E  =1-D123   <- as written in E123  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.3393337157
+    F  =E123*$G$84   <- as written in F123  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1128258479
+[124] C="Yobe"
+    D  ='Aggregate coverage estimates'!O123   <- as written in D124  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.7091098086
+    E  =1-D124   <- as written in E124  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.2908901914
+    F  =E124*$G$84   <- as written in F124  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.09671874906
+[125] C="Zamfara"
+    D  ='Aggregate coverage estimates'!O124   <- as written in D125  (pattern 1 of 3 in this row)  fmt 0%
+        values: D=0.4302526789
+    E  =1-D125   <- as written in E125  (pattern 2 of 3 in this row)  fmt 0%
+        values: E=0.5697473211
+    F  =E125*$G$84   <- as written in F125  (pattern 3 of 3 in this row)  fmt 0%
+        values: F=0.1894365978
+```
