@@ -1,0 +1,77 @@
+{
+  "id": "main-cea-b36-first-three-years-counted-at-full-scale-as-well",
+  "snapshot": "2dd3be0e379f",
+  "unit": "main-cea-r0001-r0041",
+  "category": "double-count",
+  "cells": [
+    "Main CEA!B36:E36"
+  ],
+  "claim": "The total of extra course participants counts the first three years twice. It adds the extra participants of 2020, 2021 and 2022 (956, 2,606 and 5,956, discounted for uncertainty), and then, for the full-scale figure of 8,156 a year 'from 2023', three more yearly terms that carry only the other-funder discount, exp(-B35), exp(-2*B35) and exp(-3*B35), before the tail that runs from the fourth year on. Those three terms are years 1 to 3 again, at full scale. With the other-funder discount set to 0 the formula returns exactly 3 x 8,156 more participants (times the planning discount) than the plain sum of each year's extra participants.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B36",
+      "formula": "=B33*(exp(-B34)*$C22+exp(-B34*2)*$C23+exp(-B34*3)*$C24+$C25*(exp(-B35)+exp(-B35*2)+exp(-B35*3)+exp(-(B34+B35)*3)/(exp(B34+B35)-1)))"
+    },
+    {
+      "cell": "Main CEA!C36",
+      "value": 20254.82971
+    },
+    {
+      "cell": "Main CEA!C22",
+      "value": 956
+    },
+    {
+      "cell": "Main CEA!C23",
+      "value": 2606
+    },
+    {
+      "cell": "Main CEA!C24",
+      "value": 5956
+    },
+    {
+      "cell": "Main CEA!C25",
+      "value": 8156
+    },
+    {
+      "cell": "Main CEA!A25",
+      "value": "Yearly extra course participants through scale-up funding from 2023"
+    },
+    {
+      "cell": "Main CEA!C33",
+      "value": 0.725
+    },
+    {
+      "cell": "Main CEA!C34",
+      "value": 0.125
+    },
+    {
+      "cell": "Main CEA!C35",
+      "value": 0.25
+    },
+    {
+      "cell": "Main CEA!B38",
+      "formula": "=$C$31/(B36*B$26*B$11)"
+    },
+    {
+      "cell": "Main CEA!C38",
+      "value": 2770.273922
+    }
+  ],
+  "expected": "With no other funder (row 35 = 0) the total should be the planning discount times the discounted extras of each year: in the best guess 0.725 x (843.7 + 2,029.6 + 4,093.5 + 8,156 x the sum of exp(-0.125 t) from t = 4 on) = 35,573. The formula gives 53,313; the difference, 17,739, is 0.725 x 3 x 8,156. A formula that passes this test, with the other-funder discount running from 2023 as the note on row 35 describes, gives 13,983 participants in the best guess instead of 20,255.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B36:E36",
+      "formula": "=B33*(exp(-B34)*$C22+exp(-B34*2)*$C23+exp(-B34*3)*$C24+$C25*(exp(-B34*3)/(exp(B34+B35)-1)))"
+    }
+  ],
+  "explanation": "The tail term exp(-(B34+B35)*3)/(exp(B34+B35)-1) is the sum of exp(-(B34+B35)*t) for t = 4, 5, ...: the 8,156 extra participants of every year from 2023, discounted for both uncertainty and the chance of another funder. Together with the three ramp-up terms it already covers every year once. The three terms exp(-B35), exp(-B35*2) and exp(-B35*3) add the full-scale 8,156 for three further years, with no uncertainty discount. They make up 54% of the best-guess total (15,151 of 27,937 before the planning discount). The note on row 35 says the other-funder discount is applied each year to the participants from 2023, because scaling up n years earlier gives n extra years at the new scale; the three terms look like the first three years of that series written without their uncertainty factors, while the tail was indexed from 2020. I cannot tell from the workbook which repair the authors would choose. The fix shown starts the other-funder discount in 2023 and the uncertainty discount in 2020: 8,156 x sum over k >= 1 of exp(-B35*k) x exp(-B34*(k+3)). The alternative is to delete the three terms and keep the tail as it is, which discounts for another funder from 2020; it lowers the total further.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with the formula shown: C36 20254.82971 -> 13982.92886 (-31%), cost per DALY-equivalent C38 2770.273922 -> 4012.852179 (+44.9%); conservative B38 30777.59688 -> 63175.92758 (+105%), optimistic D38 176.9991325 -> 206.8942849 (+16.9%), E38 372.6534336 -> 551.5379126 (+48%). Rows 39 to 41 move by the same percentages. With the alternative repair (the three terms deleted): C36 -> 9270.075694, C38 -> 6052.963147 (+118%). Test with 'Subjective CEA inputs'!J6:M6 set to 0: C36 = 53312.56888 against a plain sum of 35573.27."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
