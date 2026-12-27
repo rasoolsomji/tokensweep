@@ -1,0 +1,74 @@
+{
+  "id": "iron-fortification-cea-e88-prevalence-times-intake-effect",
+  "snapshot": "fe3176cec114",
+  "unit": "iron-fortification-cea-r0084-r0128",
+  "category": "logic-slip",
+  "cells": [
+    "Iron fortification CEA!E88:F88",
+    "Iron fortification CEA!E112:F112"
+  ],
+  "claim": "Rows 88 and 112 multiply a prevalence (iron deficiency among women of reproductive age; working-age beneficiaries with anaemia) by E42, 'Assumed effect of increased iron intake on anemia prevalence', as a plain factor; everywhere else that parameter scales a relative adjustment, so it has no meaning as a multiplier of a level, and it changes nothing today only because it is 100%.",
+  "evidence": [
+    {
+      "cell": "Iron fortification CEA!B42",
+      "value": "Assumed effect of increased iron intake on anemia prevalence"
+    },
+    {
+      "cell": "Iron fortification CEA!E42",
+      "value": 1
+    },
+    {
+      "cell": "Iron fortification CEA!G42",
+      "value": "We intend to do future research on this parameter."
+    },
+    {
+      "cell": "Iron fortification CEA!E47",
+      "formula": "=(1+E34)*(1+E38)*(1+E39)*(1+(E40*E42))*(1+(E41*E42))*(1+E43)*(1+E44)-1"
+    },
+    {
+      "cell": "Iron fortification CEA!E88",
+      "formula": "='Neonatal mortality supplemental'!$B$9*(1+E25)*E42/'Neonatal mortality supplemental'!$B$8-1"
+    },
+    {
+      "cell": "Iron fortification CEA!E112",
+      "formula": "=E111*(1+E25)*E42"
+    },
+    {
+      "cell": "Iron fortification CEA!B112",
+      "value": "Percentage of beneficiaries that are working age and have anemia, adjusted for future trends"
+    },
+    {
+      "cell": "Iron fortification CEA!E28",
+      "formula": "=E24*(1+E25)*(1+E26)*(1+E27)"
+    },
+    {
+      "cell": "Iron supplementation CEA!D28",
+      "value": 0.5
+    },
+    {
+      "cell": "Iron supplementation CEA!D29",
+      "formula": "=D27*D28"
+    }
+  ],
+  "expected": "Rows 88 and 112 should adjust the prevalence for future anaemia trends with (1+E25) alone, as row 28 does for the anaemia burden, or, if the trend itself is meant to be damped by the intake-effect parameter, with (1+E25*E42) in the form row 47 uses. Either gives today's numbers.",
+  "proposed_fix": [
+    {
+      "cell": "Iron fortification CEA!E88:F88",
+      "formula": "='Neonatal mortality supplemental'!$B$9*(1+E25)/'Neonatal mortality supplemental'!$B$8-1"
+    },
+    {
+      "cell": "Iron fortification CEA!E112:F112",
+      "formula": "=E111*(1+E25)"
+    }
+  ],
+  "explanation": "E42 is the model's assumption about how far a change in iron intake carries through to anaemia. Its other uses all multiply a relative adjustment before one is added: row 47 has (1+(E40*E42)) and (1+(E41*E42)) for the dose and duration adjustments, row 65 passes it to the development-effects dose adjustment, and the supplementation tab of the same workbook uses its own copy in the same way (D29 =D27*D28, with D28 = 50%). Rows 88 and 112 do something different. Row 112 is labelled 'Percentage of beneficiaries that are working age and have anemia, adjusted for future trends' and is =E111*(1+E25)*E42: the share with anaemia, times one plus the future-trend adjustment in row 25, times E42. Row 88 does the same to the prevalence of dietary iron deficiency among women in India before comparing it with the trial populations. In both, E42 multiplies the level itself. If the parameter were set to 50%, as its counterpart in the supplementation tab is, the model would say that half as many working-age beneficiaries have anaemia and that iron deficiency among Indian women is half its measured rate, which is not what a parameter about the response to iron intake can mean. The row label mentions only future trends, and row 28, which makes the same future-trend adjustment to the anaemia burden, uses (1+E25) with no E42. The sister model (target givewell-iron-folic-acid) has the row 88 comparison as a plain ratio of the two prevalences with no such factor. I could not find a note explaining E42's presence in these two rows. I cannot tell whether the authors meant (1+E25*E42) or no E42 at all, which is why this is medium; both give today's numbers, and the formulas as written give different ones as soon as E42 moves, which column G says is expected ('We intend to do future research on this parameter').",
+  "impact": {
+    "size": "latent",
+    "basis": "E42 and F42 are 1, so no number is wrong today. recalc.py with E42:F42 set to 0.5: as written, E88 -0.0001956845487 -> -0.5000978423, F88 -0.06268345426 -> -0.5313417271, E112 0.2138542462 -> 0.1069271231, F112 0.2004883559 -> 0.1002441779, and the results become E144 168.6064833 and F144 167.2964374 (from 10.85196934 and 10.83129203; nearly all of that jump comes from row 47, where the parameter is meant to act). With the proposed formulas in rows 88 and 112 the same input leaves E88, F88, E112 and F112 unchanged and gives E144 179.7962047 and F144 178.5585307, so the two readings differ by about 6% once the parameter is no longer 1."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
