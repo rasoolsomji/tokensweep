@@ -1,0 +1,65 @@
+{
+  "id": "cea-rwanda-j82-children-term-reads-b234",
+  "snapshot": "b41a9a687dbf",
+  "unit": "cea-rwanda-r0051-r0102",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA (Rwanda)!J82"
+  ],
+  "claim": "In the cost of year 9, the term for lesson plans per child multiplies by $B234, an empty cell far below the model, where the neighbouring cells read the number of schools in rows 28 to 34. The term is therefore zero: year 9 has no cost for children's lesson plans, and the year's total (557,903 dollars) is lower than the year before it (626,550).",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!J82",
+      "formula": "=($B$11+($B$12*$B234*$B$22)+($B$13*$B34*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!J82",
+      "value": 557903.3318
+    },
+    {
+      "cell": "CEA (Rwanda)!I82",
+      "formula": "=($B$11+($B$12*$B33*$B$22)+($B$13*$B33*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!I82",
+      "value": 626549.9048
+    },
+    {
+      "cell": "CEA (Rwanda)!G82",
+      "formula": "=($B$11+($B$12*$B32*$B$22)+($B$13*$B32*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!B34",
+      "value": 1299.13875
+    },
+    {
+      "cell": "CEA (Rwanda)!A34",
+      "value": "Number of schools worked with in year 8"
+    },
+    {
+      "cell": "CEA (Rwanda)!B12",
+      "value": 0.16
+    },
+    {
+      "cell": "CEA (Rwanda)!B22",
+      "value": 848.5190814
+    }
+  ],
+  "expected": "$B34 in both terms, as the teacher term of the same formula already has: (225,000 + 0.16 x 1,299.14 x 848.52 + 25 x 1,299.14 x 14.54) x 0.8 = 699,003 dollars.",
+  "proposed_fix": [
+    {
+      "cell": "CEA (Rwanda)!J82",
+      "formula": "=($B$11+($B$12*$B34*$B$22)+($B$13*$B34*$B$24))*$B$54"
+    }
+  ],
+  "explanation": "Each scale-up year's cost is staff + cost per child x schools x children per school + cost per teacher x schools x teachers per school. In J82 the first school reference has a stray digit, B234 for B34. Row 234 is empty, so 0.16 x 0 x 848.5 drops 176,400 dollars from the year (141,100 after the 80% chance of success).",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with $B34 in J82: total discounted costs B87 23155995.14 -> 23255130.15 (+0.428%), Summary!B4 25.18879301 -> 25.08141492 (-0.426%), Summary!B5 52.36729932 -> 52.59149322 (+0.428%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

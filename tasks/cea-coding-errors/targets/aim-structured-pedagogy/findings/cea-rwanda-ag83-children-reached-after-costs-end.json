@@ -1,0 +1,94 @@
+{
+  "id": "cea-rwanda-ag83-children-reached-after-costs-end",
+  "snapshot": "b41a9a687dbf",
+  "unit": "cea-rwanda-r0051-r0102",
+  "category": "range-error",
+  "cells": [
+    "CEA (Rwanda)!AG83:AL83",
+    "CEA (SSA)!AG85:AL85"
+  ],
+  "claim": "The charity's costs run for 30 years (columns B to AE; the cells after that are typed zeros, in line with 'Charity years operating' = 30), but the children reached at full scale run on to year 37 (column AL). Allowing for the one-year lag between a year's cost and its children, six further years of full-scale reach (years 32 to 37) are counted as benefits with no cost against them. The same holds in the SSA tab.",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!A15",
+      "value": "Charity years operating"
+    },
+    {
+      "cell": "CEA (Rwanda)!B15",
+      "value": 30
+    },
+    {
+      "cell": "CEA (Rwanda)!AE82",
+      "formula": "=$B$52*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!AE82",
+      "value": 2031456.828
+    },
+    {
+      "cell": "CEA (Rwanda)!AF82",
+      "value": 0
+    },
+    {
+      "cell": "CEA (Rwanda)!AL82",
+      "value": 0
+    },
+    {
+      "cell": "CEA (Rwanda)!AF83",
+      "formula": "=($B$44*$B$54*$B$56*$B$57)"
+    },
+    {
+      "cell": "CEA (Rwanda)!AL83",
+      "formula": "=($B$44*$B$54*$B$56*$B$57)"
+    },
+    {
+      "cell": "CEA (Rwanda)!AL83",
+      "value": 606660.1189
+    },
+    {
+      "cell": "CEA (Rwanda)!AL84",
+      "formula": "=AL83*$B$78"
+    },
+    {
+      "cell": "CEA (Rwanda)!AL84",
+      "value": 37866375.88
+    },
+    {
+      "cell": "CEA (Rwanda)!B88",
+      "formula": "=SUM(B84:AL84)"
+    },
+    {
+      "cell": "CEA (SSA)!AF84",
+      "value": 0
+    },
+    {
+      "cell": "CEA (SSA)!AL85",
+      "formula": "=($B$46*$B$56*$B$58*$B$59)"
+    },
+    {
+      "cell": "CEA (SSA)!B90",
+      "formula": "=SUM(B86:AL86)"
+    }
+  ],
+  "expected": "Children reached only in the years the programme is paid for: rows 83 (Rwanda) and 85 (SSA) empty from column AG. That removes 6 x 37,866,376 = 227 million dollars from Rwanda's 1,196 million of method 1 benefit.",
+  "proposed_fix": [
+    {
+      "cell": "CEA (Rwanda)!AG83:AL83",
+      "value": 0
+    },
+    {
+      "cell": "CEA (SSA)!AG85:AL85",
+      "value": 0
+    }
+  ],
+  "explanation": "The year headings run to 38 because one child's timeline needs 8 years of school and 30 of income (row 74). The programme timeline below reuses those headings. Its cost row was stopped by hand at year 30, but the reach row was filled across to the end. The reach row is lagged by one year (the pilot's children appear in year 2), so 30 years of costs pay for children in years 2 to 31; years 32 to 37 are unpaid. 'Charity years operating' (B15) is not read by any formula, so nothing ties the two rows together, and its note, that it 'has very little effect on the results', suggests the author did not expect the extra years to matter. They are 19% of the method's benefit.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with AG83:AL83 and SSA AG85:AL85 set to 0: Rwanda B88 1196198814 -> 969000558.7 (-19%); Summary!B4 25.18879301 -> 21.50942854 (-14.6%), C4 57.00521083 -> 48.75276384 (-14.5%), D4 -14.5%; Summary!B5 +17.1%, C5 +17%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

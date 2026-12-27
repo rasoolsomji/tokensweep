@@ -1,0 +1,117 @@
+{
+  "id": "cea-rwanda-c82-staff-costs-do-not-grow-during-scale-up",
+  "snapshot": "b41a9a687dbf",
+  "unit": "cea-rwanda-r0051-r0102",
+  "category": "inconsistent-formula",
+  "cells": [
+    "CEA (Rwanda)!C82:J82"
+  ],
+  "claim": "During the eight years of scale-up the Rwanda tab charges the same 225,000 dollars of staff cost every year. The note on that input says staff costs rise each year until scale is reached in year 9; the at-scale cost multiplies them by eight (B52: B11*B10 = 1,800,000); and the SSA tab's version of the same row multiplies them by the year number less one. In Rwanda the staff cost stays at 225,000 through year 9 and then jumps to 1,800,000 in year 10.",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!C11",
+      "value": "Costs roughly based on 4 staff members plus additional buffer. These costs will increase each year during scale up ie. Staff costs will be $225,000 in year 2, $550,000 in year 3, and so on until scale is reached in year 9."
+    },
+    {
+      "cell": "CEA (Rwanda)!B11",
+      "value": 225000
+    },
+    {
+      "cell": "CEA (Rwanda)!B10",
+      "value": 8
+    },
+    {
+      "cell": "CEA (Rwanda)!B52",
+      "formula": "=(B11*B10)+(B12*B44)+(B13*B46)"
+    },
+    {
+      "cell": "CEA (Rwanda)!C82",
+      "formula": "=($B$11+($B$12*$B28*$B$22)+($B$13*$B28*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!D82",
+      "formula": "=($B$11+($B$12*$B29*$B$22)+($B$13*$B29*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!I82",
+      "formula": "=($B$11+($B$12*$B33*$B$22)+($B$13*$B33*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!I82",
+      "value": 626549.9048
+    },
+    {
+      "cell": "CEA (Rwanda)!K82",
+      "formula": "=$B$52*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!K82",
+      "value": 2031456.828
+    },
+    {
+      "cell": "CEA (SSA)!D84",
+      "formula": "=(($B$11*(D83-1))+($B$12*$B30*$B$24)+($B$13*$B3))*B56"
+    },
+    {
+      "cell": "CEA (SSA)!E84",
+      "formula": "=(($B$11*(E83-1))+($B$12*$B31*$B$24)+($B$13*$B31))*B56"
+    },
+    {
+      "cell": "CEA (SSA)!J84",
+      "formula": "=(($B$11*(J83-1))+($B$12*$B36*$B$24)+($B$13*$B36))*$B$56"
+    },
+    {
+      "cell": "CEA (SSA)!J84",
+      "value": 1795490.343
+    },
+    {
+      "cell": "CEA (SSA)!K84",
+      "value": 2783534.347
+    }
+  ],
+  "expected": "Staff costs of 225,000 x (year - 1) in years 2 to 9, as in the SSA tab: 225,000, 450,000, ... 1,800,000. Total discounted costs for Rwanda are then about 26.8 to 27.3 million dollars instead of 23.2 million.",
+  "proposed_fix": [
+    {
+      "cell": "CEA (Rwanda)!C82",
+      "formula": "=(($B$11*(C81-1))+($B$12*$B28*$B$22)+($B$13*$B28*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!D82",
+      "formula": "=(($B$11*(D81-1))+($B$12*$B29*$B$22)+($B$13*$B29*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!E82",
+      "formula": "=(($B$11*(E81-1))+($B$12*$B30*$B$22)+($B$13*$B30*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!F82",
+      "formula": "=(($B$11*(F81-1))+($B$12*$B31*$B$22)+($B$13*$B31*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!G82",
+      "formula": "=(($B$11*(G81-1))+($B$12*$B32*$B$22)+($B$13*$B32*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!H82",
+      "formula": "=(($B$11*(H81-1))+($B$12*$B33*$B$22)+($B$13*$B33*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!I82",
+      "formula": "=(($B$11*(I81-1))+($B$12*$B34*$B$22)+($B$13*$B34*$B$24))*$B$54"
+    },
+    {
+      "cell": "CEA (Rwanda)!J82",
+      "formula": "=(($B$11*(J81-1))+($B$12*$B35*$B$22)+($B$13*$B35*$B$24))*$B$54"
+    }
+  ],
+  "explanation": "The two CEA tabs are the same model with different country inputs, and the README notes they line up row for row apart from a shift of two. Their cost rows differ in exactly this respect: SSA's D84 to J84 contain ($B$11*(D83-1)), where row 83 is the year, and Rwanda's C82 to J82 contain a bare $B$11. The SSA form is the one the note describes and the one that joins up with the at-scale cost: its year 9 is 1,795,490 dollars against 2,783,534 at scale, while Rwanda's year 9 is 557,903 against 2,031,457. The Rwanda tab looks like the earlier draft that was corrected only in the copy. Because costs are the denominator of every result, Rwanda's benefit-cost ratio is overstated by about a sixth.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with $B$11*(year-1) in C82:J82 and each column reading its own year's schools (year 9 at scale): B87 23155995.14 -> 27252981.39 (+17.7%), Summary!B4 25.18879301 -> 21.40211964 (-15%), Summary!B5 52.36729932 -> 61.63263662 (+17.7%), and the two-country averages D4 -4.61% and D5 +9.39%. With the schools lagged a year as in the SSA tab: B87 -> 26783932.67, Summary!B4 -> 21.77692035 (-13.5%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

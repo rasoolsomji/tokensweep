@@ -1,0 +1,86 @@
+{
+  "id": "cea-rwanda-b88-benefits-of-later-years-not-discounted",
+  "snapshot": "b41a9a687dbf",
+  "unit": "cea-rwanda-r0051-r0102",
+  "category": "logic-slip",
+  "cells": [
+    "CEA (Rwanda)!B88",
+    "CEA (SSA)!B90"
+  ],
+  "claim": "The cell labelled 'Total discounted benefit' for the income method is a plain SUM of 37 years of benefits. Each year's figure is the number of children reached that year times a present value per child counted from the year that child is reached, so a child reached in year 30 is valued as if reached in year 1. Costs, in the row above, are discounted year by year (NPV at 4%), and the growth method discounts its benefits year by year too. The same formula is in the SSA tab.",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!A88",
+      "value": "Total discounted benefit"
+    },
+    {
+      "cell": "CEA (Rwanda)!B88",
+      "formula": "=SUM(B84:AL84)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B88",
+      "value": 1196198814
+    },
+    {
+      "cell": "CEA (Rwanda)!B87",
+      "formula": "=NPV($B$58,82:82)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B106",
+      "formula": "=NPV($B$58,102:102)"
+    },
+    {
+      "cell": "CEA (Rwanda)!K84",
+      "formula": "=K83*$B$78"
+    },
+    {
+      "cell": "CEA (Rwanda)!B77",
+      "formula": "=NPV($B$59,$74:74)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B78",
+      "formula": "=B77/B17"
+    },
+    {
+      "cell": "CEA (Rwanda)!B59",
+      "value": 0.01
+    },
+    {
+      "cell": "CEA (Rwanda)!A59",
+      "value": "Discount rate (assuming income increase tracks growth)"
+    },
+    {
+      "cell": "CEA (SSA)!B90",
+      "formula": "=SUM(B86:AL86)"
+    },
+    {
+      "cell": "CEA (SSA)!B90",
+      "value": 3903304212
+    },
+    {
+      "cell": "CEA (SSA)!B89",
+      "formula": "=NPV($B$60,84:84)"
+    }
+  ],
+  "expected": "=NPV($B$59,84:84) in the Rwanda tab and =NPV($B$61,86:86) in the SSA tab, using the 1% rate that the note on row 59 reserves for the benefits of method 1: 968,800,260 dollars for Rwanda instead of 1,196,198,814.",
+  "proposed_fix": [
+    {
+      "cell": "CEA (Rwanda)!B88",
+      "formula": "=NPV($B$59,84:84)"
+    },
+    {
+      "cell": "CEA (SSA)!B90",
+      "formula": "=NPV($B$61,86:86)"
+    }
+  ],
+  "explanation": "B77 discounts one child's 30 years of extra income back to the year the child starts, at 1%, and B78 spreads it over the 8 years of schooling. Row 84 multiplies that by the children reached in each calendar year of the programme. Nothing then brings year 20's or year 37's children back to the start of the programme, although the costs they are divided by have been. The label calls the total discounted, and the two other totals in the tab are. Even at the low 1% rate the omission is worth 19% of the method's benefit, because most children are reached late; at the 4% used for costs it would be far more.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with NPV at 1% in both cells: Rwanda B88 1196198814 -> 968800260.4 (-19%), SSA B90 3903304212 -> 3161282299 (-19%); after weighting with the growth method, Summary!B4 25.18879301 -> 21.50618481 (-14.6%), C4 57.00521083 -> 48.74548848 (-14.5%), D4 -14.5%; Summary!B5 52.36729932 -> 61.35484439 (+17.2%), C5 +17%, D5 +17.1%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
