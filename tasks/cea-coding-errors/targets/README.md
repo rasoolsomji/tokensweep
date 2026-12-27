@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 406 of 1392 |
+| Units audited at least once | 412 of 1392 |
 | Units audited by two model families | 335 of 1392 |
-| Findings | 331 |
+| Findings | 333 |
 | Confirmed twice | 70 |
 | Confirmed once | 193 |
 | Disputed | 16 |
 | Refuted | 3 |
-| Unreviewed | 49 |
+| Unreviewed | 51 |
 
 ## Models
 
@@ -26,7 +26,7 @@ Cost-effectiveness models.
 | [`givewell-alima-cameroon`](givewell-alima-cameroon/README.md) | BOTEC of ALIMA's Primary Healthcare and Malnutrition Treatment Program in North Cameroon (June 2025) (public) | 1 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`givewell-amf-drc-nets-2027`](givewell-amf-drc-nets-2027/README.md) | GiveWell's CEA of insecticide-treated net (ITN) distributions [DRC 2027-29], 2026 (public) | 1 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
 | [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
-| [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 1 of 13 | 0 of 13 | 0 | 0 of 0 |
+| [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 2 of 13 | 0 of 13 | 0 | 0 of 0 |
 | [`givewell-contraception-value`](givewell-contraception-value/README.md) | GiveWell, Valuing Contraception BOTEC, 2026 (public) | 1 | 0 of 27 | 0 of 27 | 0 | 0 of 0 |
 | [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 0 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
@@ -66,15 +66,15 @@ Cost-effectiveness models.
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
 | [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 9 of 10 | 0 of 10 | 5 | 0 of 5 |
 | [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
-| [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 2 of 10 | 0 of 10 | 1 | 0 of 1 |
 | [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
-| [`aim-violence-against-women`](aim-violence-against-women/README.md) | Ambitious Impact, VAWG CEA (January 2023) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`aim-violence-against-women`](aim-violence-against-women/README.md) | Ambitious Impact, VAWG CEA (January 2023) | 2 | 1 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`aim-womens-groups`](aim-womens-groups/README.md) | Ambitious Impact, 2023 SDG+ - Participatory learning and action PLA-MLH - CEA | 2 | 0 of 42 | 0 of 42 | 0 | 0 of 0 |
 | [`founders-pledge-climate-impact`](founders-pledge-climate-impact/README.md) | Founders Pledge, Impact over time (climate philanthropy, January 2021) | 2 | 1 of 7 | 0 of 7 | 1 | 0 of 1 |
 | [`founders-pledge-education-income-effects`](founders-pledge-education-income-effects/README.md) | Founders Pledge, Income Effects of Education Interventions: Shared (November 2023) | 2 | 0 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`founders-pledge-growth-wellbeing`](founders-pledge-growth-wellbeing/README.md) | Founders Pledge, Easterlin Income Doubling Calculation (August 2024) | 2 | 0 of 3 | 0 of 3 | 0 | 0 of 0 |
-| [`founders-pledge-imagine-worldwide`](founders-pledge-imagine-worldwide/README.md) | Founders Pledge, Imagine Worldwide: Public (Malawi, 2023) | 2 | 0 of 9 | 0 of 9 | 0 | 0 of 0 |
+| [`founders-pledge-imagine-worldwide`](founders-pledge-imagine-worldwide/README.md) | Founders Pledge, Imagine Worldwide: Public (Malawi, 2023) | 2 | 2 of 9 | 0 of 9 | 1 | 0 of 1 |
 | [`founders-pledge-mass-media`](founders-pledge-mass-media/README.md) | Founders Pledge, Mass Media BOTECs (November 2022) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`founders-pledge-suvita`](founders-pledge-suvita/README.md) | Founders Pledge, Suvita example CEA (2022 figures) | 2 | 0 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
