@@ -1,0 +1,45 @@
+{
+  "finding": "voi-b55-conditional-means-fixed-ranges",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently. I split all forty outcomes at 8, 10 and 12 and confirmed today's J/K, M/N and O/P boundaries. Priors row 8 is a direct copy of row 5. I then implemented the dynamic calculation in recalc.py. For B45 use =IFERROR(SUMPRODUCT(VOI_Priors!$B8:$AO8,VOI_Priors!$B10:$AO10,VOI_Priors!$B11:$AO11)/B34,0). For B55 subtract that numerator from the all-bin weighted sum and divide by B36, again guarding zero probability. Use flag rows 12 and 13 for C and D. This reproduces all six present means and follows the same events as the probabilities.",
+  "impact_check": "With dynamic formulas VOI B89 stays 20.01515326. Reducing the internal validity input VOI_Priors_CEA B55:AO55 from 80% to 75% shifts each threshold by one bin. For example N10 drops from 10.74262737 to 9.946190059 and C34 from 0.41 to 0.33. The fixed ranges now give C45/C55 of 12.27147785/5.988270362 and B89 of 15.54214054. With the same input and the flag calculation, C45/C55 become 12.83518398/6.460857788 and B89 and Simple VOI B30 give 17.06197899.",
+  "evidence": [
+    {
+      "cell": "VOI!C34",
+      "formula": "=SUMIFS(VOI_Priors!$B$8:$AO$8,VOI_Priors!$B$12:$AO$12,1)"
+    },
+    {
+      "cell": "VOI!C36",
+      "formula": "=SUMIFS(VOI_Priors!$B$8:$AO$8,VOI_Priors!$B$12:$AO$12,0)"
+    },
+    {
+      "cell": "VOI!C45",
+      "value": 13.25983713
+    },
+    {
+      "cell": "VOI!C55",
+      "value": 6.458033386
+    },
+    {
+      "cell": "VOI_Priors!N12",
+      "formula": "=IF(N$10>=10,1,0)"
+    },
+    {
+      "cell": "VOI_Priors!N10",
+      "formula": "=VOI_Priors_CEA!N159"
+    },
+    {
+      "cell": "VOI_Priors!N8",
+      "formula": "=N5"
+    },
+    {
+      "cell": "VOI_Priors_CEA!N55",
+      "value": 0.8
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
