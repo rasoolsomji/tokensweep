@@ -1,0 +1,38 @@
+{
+  "id": "voi-priors-bauchi-b72-stale-smc-value",
+  "snapshot": "329b917a40e0",
+  "unit": "voi-priors-bauchi-r0053-r0104",
+  "category": "stale-value",
+  "cells": ["VOI_Priors_Bauchi!B72:AO72", "VOI_Priors_CEA!B72:AO72"],
+  "claim": "Row 72 of VOI_Priors_Bauchi and of VOI_Priors_CEA (\"Units of value from development effects per treatment-year of SMC, Nigeria\") holds a typed 0.09286 in all 40 columns, while the same input in CEA!B71:C71 (and in No_leverage_CEA and No_funging_CEA) is 0.092067, which is the value the cited sheet gives; the two VOI copies were not updated.",
+  "evidence": [
+    {"cell": "VOI_Priors_Bauchi!B72", "value": 0.09286},
+    {"cell": "VOI_Priors_Bauchi!AO72", "value": 0.09286},
+    {"cell": "VOI_Priors_CEA!B72", "value": 0.09286},
+    {"cell": "CEA!B71", "value": 0.092067},
+    {"cell": "CEA!C71", "value": 0.092067},
+    {"cell": "No_leverage_CEA!C71", "value": 0.092067},
+    {"cell": "No_funging_CEA!C71", "value": 0.092067},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!C117", "value": 0.04384419235},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!D117", "value": 0.05190364643},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!E117", "value": 0.1932408306},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!F117", "value": 0.06272054167},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!G117", "value": 0.09495206831},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!H117", "value": 0.06980108876},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!I117", "value": 0.1542533336},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!L117", "value": 0.02888986455},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!M117", "value": 0.1290007974}
+  ],
+  "expected": "The same value as the main model uses for this input, 0.092067 (the average of the nine Nigerian state columns in row 117 of the cited Malaria Consortium sheet), in every column of row 72 of both tabs.",
+  "proposed_fix": [
+    {"cell": "VOI_Priors_Bauchi!B72:AO72", "value": 0.092067},
+    {"cell": "VOI_Priors_CEA!B72:AO72", "value": 0.092067}
+  ],
+  "explanation": "VOI_Priors_Bauchi and VOI_Priors_CEA are copies of the CEA tab run once per effect size, one row lower than CEA below row 18. Row 72 in each is CEA row 71: same label, and the same note on the label (\"We use the average of modeled Nigerian states as our reference point for the units of value per treatment-year of SMC\", citing row 117 of the Malaria Consortium sheet of the 2023 top charities CEA). CEA, No_leverage_CEA and No_funging_CEA hold 0.092067; the two VOI copies hold 0.09286, about 0.86% higher. In the cited workbook (sources folder 1otZFJSMM8; the later version 18ROI6dRdK has the same figures) the nine columns headed with a Nigerian state (C to I, L and M) average 0.0920673737 in row 117, so the CEA value is the one that matches the source to all six digits typed. whence.py finds no source cell equal to 0.09286; the cells it lists within 0.1% are unrelated rows in other tabs. I also tried the other readings of the note: columns C to I alone (the range in the VOI tabs' link, A117:I117) average 0.0958, all thirteen columns 0.0903, and the Nigerian columns of the earlier 2023 version 1 and 2022 version 5 workbooks 0.0827; none gives 0.09286. A cell-by-cell comparison of CEA column C with column B of each VOI copy (shifting rows by one) shows row 72 is the only typed input that differs between them; every other difference is a formula deliberately re-pointed (rows 4, 7, 21, 30, 37, 77) or a small rewording of a label (rows 41 and 51), which shows the CEA tab was edited after the copies were made. Nothing in the workbook says the VOI tabs are meant to use a different SMC reference value, and the reference value does not depend on which places the copy models. The likeliest history is that the SMC figure was revised in CEA and its two sister copies but not in the two VOI copies. VOI_Priors_CEA row 72 lies outside the unit audited; it is included because it is the same cause and is the one that reaches the grant result.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py --set 'VOI_Priors_CEA!B72:AO72=0.092067': VOI!B89 20.01515326 -> 19.99748622 (-0.0883%); CEA!B158 15.72488529 and CEA!C158 21.30567703 unchanged; VOI_Priors!N10 10.74262737 -> 10.73806357 (-0.0425%); VOI_Priors_CEA!N74 219163.1717 -> 217291.5758 (-0.854%). recalc.py --set 'VOI_Priors_Bauchi!B72:AO72=0.092067': VOI!B89 and CEA!B158:C158 unchanged, because VOI_Priors_Bauchi feeds only VOI_Priors row 35, which nothing reads; VOI_Priors_Bauchi!N74 5266.61466 -> 5221.639154 (-0.854%), VOI_Priors_Bauchi!N159 and VOI_Priors!N35 20.87104244 -> 20.86692058 (-0.0197%)."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

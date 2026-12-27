@@ -1,0 +1,42 @@
+{
+  "unit": "voi-priors-bauchi-r0053-r0104",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "Read every row of the unit (54 to 104) as printed by unit.py; each formula row is a single pattern across B:AO, so every cell reads its own column or a $-fixed cell. For each formula row I said what the label claims, read the formula, and compared it with the matching row of CEA column C (one row higher): rows 57, 59, 60, 61, 65, 67, 68, 73, 74, 78, 79, 83, 86, 87, 88, 90, 95, 96, 97, 101, 103 and 104 are the CEA formulas with the one-row shift applied correctly to every reference at or below row 19 and no shift to row 4. Followed the cross-tab references with trace.py --brief: row 64 to 'Moral weights'!B7, row 71 to 'Development effects'!E10, row 77 to CEA!C76 (column C, in line with rows 4, 7, 30 and 37 of this tab), row 93 to the sum of column I of the excluded-effects tab (three rows, 0.00184 + 0.0015 + 0.00138 = 0.00472, no total row inside the column). Compared the whole tab cell by cell with VOI_Priors_CEA: the two differ only in rows 4, 7, 30, 37 and 77 (the re-pointed inputs) and a note in AP39. Compared every typed value of the tab, column B, with CEA column C: rows 54, 55, 56, 81 and 102 agree; row 72 does not (filed). Ran whence.py on B54:B56, B72 and B81, and on the row 72 input in the four other tabs (0.43 in row 81 is the rounded 'Malaria simple model'!J14, 0.4341, of the cost-of-illness workbook that CEA!D80 cites; 0.93 and 0.8 have only coincidental matches); recomputed the average of the Nigerian state columns of row 117 of the cited Malaria Consortium sheet in each of the five source versions that have it. Checked plausibility across the 40 columns (morbidity reduction 0.6% to 44%, deaths averted below deaths in absence of programme, cost-effectiveness rising linearly from 0.9 to 71 times cash). Looked at what reads the unit: rows 67, 68, 86, 90 and 104 are read by nothing, exactly as the matching CEA rows (the CEA notes on rows 66 and 67 say they are for interpretation only). Ran recalc.py for the finding and for the row 30 handoff.",
+  "not_checked": "The values behind the cross-tab references ('Moral weights'!B7, 'Development effects'!E10, CEA!C76, the excluded-effects scores) beyond a glance; they belong to other units. The typed values 0.93, 0.8 and 0.8 were checked only for agreement with CEA, not against the paper and the report their CEA notes cite. Rows 1 to 52 and 105 to 166 of the tab were read for context and compared with CEA mechanically, not audited.",
+  "findings": ["voi-priors-bauchi-b72-stale-smc-value"],
+  "leads_dismissed": [
+    {
+      "cells": "VOI_Priors_Bauchi!B103:AO103",
+      "suspicion": "Mechanical lead: 'Domestic government' reads row 32 ('Cost to government') while row 111 carries exactly the same label.",
+      "why_dismissed": "Row 103 is an expenditure in dollars and row 32 is the government's cost; row 111 is a value per dollar under a different heading. CEA row 102 does the same."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B78:AO79",
+      "suspicion": "Morbidity reduction is deaths averted over all deaths, then applied to a DALY rate that is mostly years of life lost, so medical costs averted scale with mortality.",
+      "why_dismissed": "Identical to CEA rows 77 and 78, whose note calls it a simplifying assumption. Method, not mechanics."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B77:AO77",
+      "suspicion": "The DALY rate is taken from CEA column C, which is not reduced for the wider rotavirus vaccination that column C applies to deaths.",
+      "why_dismissed": "CEA itself uses the same rate in both columns (Supplementary!D5); the tab copies the right cell. Whether the rate should fall with vaccination is a modelling choice."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!A72",
+      "suspicion": "The note's link gives the range A117:I117, which covers seven Nigerian states, while the CEA value is the average of nine (columns L and M as well). CEA!A71 links to A117 only.",
+      "why_dismissed": "A link range that is merely imprecise; the text of the note says 'the average of modeled Nigerian states' and the CEA value matches all nine. Mentioned in the finding."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "VOI_Priors_Bauchi!B30:AO30",
+      "note": "Row 30 is labelled 'Cost to NGO' but reads CEA!$C$32, 'Total cost of all support', not CEA!$C$29, 'Cost to NGO'. Equal today because the government share (CEA!C30) is 0. recalc.py --set 'CEA!C30=0.1': CEA!C29 stays 2978011, CEA!C32 2978011 -> 3275812.1, and VOI_Priors_Bauchi!N30, N33 and N101 (NGO expenditure) all become 3275812.1 with N103 (government) still 0, so government cost is treated as NGO cost; if this tab's own row 31 were raised as well it would be added a second time in row 33. Looks like a latent wrong-reference (rows 67, 68 and 101 of my unit read row 30); I did not file it because the cell is outside my unit and VOI!B3 also takes the programme cost from row 32, so the authors may regard row 32 as 'the cost'."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B1:AO1",
+      "note": "The header reads 'Weighted average' in every column, as in VOI_Priors_CEA, but this tab takes population, coverage, cost, deaths and DALYs from CEA column C, which is Bauchi alone. Probably a label left over from the copy."
+    }
+  ],
+  "feedback": "The size scale has no clean slot for a slip that changes numbers in the workbook today but cannot reach a headline output (here the Bauchi half of the finding): it is neither 'latent' nor 'none' as defined. I used the size for the half that does reach VOI!B89 and described the other half in the basis. rows.py prints every note on a 40-column tab once per column (rows 40 and 41 of this tab carry the same note in B to AO), which makes its output very long; collapsing identical notes as it collapses identical formulas would help.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
