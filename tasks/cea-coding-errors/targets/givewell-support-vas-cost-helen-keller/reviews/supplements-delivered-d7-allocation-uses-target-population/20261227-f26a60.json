@@ -1,0 +1,25 @@
+{
+  "finding": "supplements-delivered-d7-allocation-uses-target-population",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read the notes on D7, D19, D32, D45 and D59 and the rows they send the reader to. Each note says of the highlighted rows for areas Helen Keller does not support: 'we calculate the estimated number of children reached in these areas in order to estimate the share of other actors' national-level costs going to HKI districts vs. other districts', and links row 43 of the Burkina Faso tab. Row 43 there is headed 'Targeted populations'; rows 44 onward sum column E of 'Supplements delivered' (size of targeted populations), C59 and C60 take the ratio of those sums, and the notes on E59 and E60 say the contributions are allocated 'based on target population size'. Children reached is column J (target population times coverage), and trace.py shows J7 is read by nothing. I reran the finding's test: halving the survey coverage in H7 moves J7 from 276,007 to 168,092 and leaves C59 and C60 at 0.3139729441. So the five notes name one basis for the split and the workbook uses, and elsewhere states, another. The two give the same answer today only because every unsupported row takes the same 82.1% coverage. Is this more than loose wording? The sentence is accurate that the number reached is calculated for those rows; what is wrong is the purpose it gives, and the basis of an allocation (reached or targeted) is a point of method a reader may rely on, so I count it as a mismatch between note and calculation. It is slight, which is why my confidence is medium: the authors may regard the note as shorthand, and the Burkina Faso tab itself describes the method correctly. Category and impact (none, the notes being the side to change) are right.",
+  "impact_check": "recalc.py --set 'Supplements delivered!H7=0.5': Supplements delivered!J7 276007.064 -> 168092; Burkina Faso!C59:C60 unchanged at 0.3139729441; Summary!C13 unchanged at 1.541092847. Rewording the notes changes no number.",
+  "evidence": [
+    {
+      "cell": "Supplements delivered!J7",
+      "formula": "=E7*I7"
+    },
+    {
+      "cell": "Burkina Faso!C45",
+      "formula": "=SUM('Supplements delivered'!E7:E14)"
+    },
+    {
+      "cell": "Burkina Faso!C59",
+      "formula": "=sum(C44,C47,C50,C53,C56)/sum(C44:C57)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
