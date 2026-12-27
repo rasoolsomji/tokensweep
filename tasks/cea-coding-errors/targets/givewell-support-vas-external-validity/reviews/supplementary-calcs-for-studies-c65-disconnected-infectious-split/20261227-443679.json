@@ -1,0 +1,29 @@
+{
+  "finding": "supplementary-calcs-for-studies-c65-disconnected-infectious-split",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked the seven age-split blocks of the tab in snapshot/cells. Each has a row labelled 'Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds'. In rows 11, 20, 29, 38, 47 and 56 column C holds the typed assumption and columns D onward hold =$C$11, so one input drives all of them. In row 65, the block for infectious deaths, every cell from C to T is a typed 1 with no link. The infectious block is not an independent quantity: rows 61 to 64 define its deaths as the all-cause figure less the maternal/neonatal and nutritional figures, age group by age group, so its split between 1 to 5 months and 6 to 59 months has to move with the splits of its parent and of the two categories subtracted. I reran the test. With C11 = 1.5 the remaining deaths at 6 to 59 months fall in the three linked blocks (D41 9917.0 to 6740.2, D50 1035.2 to 613.7, D59 1310.1 to 903.3) while D68 stays at 7571.7, so infectious deaths at 6 to 59 months exceed all deaths at those ages. With row 65 set to =$C$11, D68 becomes 5223.2, which is 6740.2 less 613.7 and 903.3, the identity the block is built on. A separate assumption for infectious deaths cannot be what was meant, because the residual leaves it no freedom. The notes on these blocks invite the reader to try other values of the assumption, so this is a change the authors expect to be made. At the current value of 1 nothing changes, hence latent. I did not re-derive the finding's figures for the External validity tab or its interaction with the monthly-ratio formula (reviewed separately as sheet17-d10-unnormalized-monthly-ratio); the cell-level test is sufficient for the claim.",
+  "impact_check": "recalc.py --set 'Supplementary calcs for studies!C11=1.5': D41 9917.040925 -> 6740.205727, D50 1035.234472 -> 613.7016678, D59 1310.079647 -> 903.3352442, D68 unchanged at 7571.726807. Adding --set 'Supplementary calcs for studies!C65:T65==$C$11': D68 -> 5223.168815 (= 6740.205727 - 613.7016678 - 903.3352442).",
+  "evidence": [
+    {
+      "cell": "Supplementary calcs for studies!D56",
+      "formula": "=$C$11"
+    },
+    {
+      "cell": "Supplementary calcs for studies!D65",
+      "value": 1
+    },
+    {
+      "cell": "Supplementary calcs for studies!D61",
+      "formula": "=D34-(D43+D52)"
+    },
+    {
+      "cell": "Supplementary calcs for studies!D68",
+      "formula": "=D61-sum(D62:D63,D67)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
