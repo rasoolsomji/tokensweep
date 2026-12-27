@@ -8,8 +8,8 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 387 of 1049 |
-| Units audited by two model families | 309 of 1049 |
+| Units audited at least once | 387 of 1392 |
+| Units audited by two model families | 309 of 1392 |
 | Findings | 320 |
 | Confirmed twice | 70 |
 | Confirmed once | 192 |
@@ -48,6 +48,29 @@ Cost-effectiveness models.
 | [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 18 of 18 | 18 of 18 | 16 | 0 of 16 |
 | [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 0 of 19 | 0 of 19 | 0 | 0 of 0 |
 | [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 0 of 31 | 0 of 31 | 0 | 0 of 0 |
+| [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
+| [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 0 of 16 | 0 of 16 | 0 | 0 of 0 |
+| [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 0 of 15 | 0 of 15 | 0 | 0 of 0 |
+| [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 0 of 23 | 0 of 23 | 0 | 0 of 0 |
+| [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 0 of 21 | 0 of 21 | 0 | 0 of 0 |
+| [`aim-digital-self-help`](aim-digital-self-help/README.md) | Ambitious Impact, "Treating depression with guided digital self-help programs", S5 CEA (2025) | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
+| [`aim-education-information`](aim-education-information/README.md) | Ambitious Impact, "2024 SDG – CEA – #48 – Education information" | 2 | 0 of 2 | 0 of 2 | 0 | 0 of 0 |
+| [`aim-kangaroo-care`](aim-kangaroo-care/README.md) | Ambitious Impact, "2024 - Replication - #25 Kangaroo care (KC) - S5 CEA" | 2 | 0 of 11 | 0 of 11 | 0 | 0 of 0 |
+| [`aim-lead-paint`](aim-lead-paint/README.md) | Ambitious Impact, CEA - lead paint regulation (2020) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
+| [`aim-livelihoods-evaluator`](aim-livelihoods-evaluator/README.md) | Ambitious Impact, 2024 SDG – CEA – #26 Livelihoods evaluator (income and growth) new | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-low-welfare-imports`](aim-low-welfare-imports/README.md) | Ambitious Impact, CEA: Imports to Meet UK Welfare Standards (2022) | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-maternal-care-training`](aim-maternal-care-training/README.md) | Ambitious Impact, "2026 - HSS - #254: Simulation-based training for BEmONC - CEA" | 2 | 0 of 15 | 0 of 15 | 0 | 0 of 0 |
+| [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
+| [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
+| [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
+| [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
+| [`aim-violence-against-women`](aim-violence-against-women/README.md) | Ambitious Impact, VAWG CEA (January 2023) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`aim-womens-groups`](aim-womens-groups/README.md) | Ambitious Impact, 2023 SDG+ - Participatory learning and action PLA-MLH - CEA | 2 | 0 of 42 | 0 of 42 | 0 | 0 of 0 |
 | [`founders-pledge-climate-impact`](founders-pledge-climate-impact/README.md) | Founders Pledge, Impact over time (climate philanthropy, January 2021) | 2 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`founders-pledge-education-income-effects`](founders-pledge-education-income-effects/README.md) | Founders Pledge, Income Effects of Education Interventions: Shared (November 2023) | 2 | 0 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`founders-pledge-growth-wellbeing`](founders-pledge-growth-wellbeing/README.md) | Founders Pledge, Easterlin Income Doubling Calculation (August 2024) | 2 | 0 of 3 | 0 of 3 | 0 | 0 of 0 |
