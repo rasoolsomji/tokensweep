@@ -1,0 +1,71 @@
+{
+  "id": "adherence-adjustments-b64-note-names-dsw-bias",
+  "snapshot": "fee8660dd59e",
+  "unit": "adherence-adjustments-r0040-r0083",
+  "category": "label-mismatch",
+  "cells": [
+    "Adherence adjustments!B64",
+    "Adherence adjustments!B91"
+  ],
+  "claim": "The notes on B64 and B91 say the DHS-based counterfactual uses 'the self-report bias adjustment derived from DSW data', but both formulas multiply by the row 'Adjustment for self-report bias, DHS' (B62, B89), which is =$B$125, the ratio 0.58/0.87 taken from Humphrey 2019, not a figure derived from DSW data.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!B64",
+      "formula": "=B58*B62*B61-B63"
+    },
+    {
+      "cell": "Adherence adjustments!A62",
+      "value": "Adjustment for self-report bias, DHS"
+    },
+    {
+      "cell": "Adherence adjustments!B62",
+      "formula": "=$B$125"
+    },
+    {
+      "cell": "Adherence adjustments!B91",
+      "formula": "=B85*B89*B88"
+    },
+    {
+      "cell": "Adherence adjustments!B89",
+      "formula": "=$B$125"
+    },
+    {
+      "cell": "Adherence adjustments!B125",
+      "formula": "=0.58/(0.87)"
+    },
+    {
+      "cell": "Adherence adjustments!B125",
+      "value": 0.6666666667
+    },
+    {
+      "cell": "Adherence adjustments!A82",
+      "value": "Adjustment for self-report bias, DSW data"
+    },
+    {
+      "cell": "Adherence adjustments!B82",
+      "value": 0.9048938135
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Adherence adjustments!B38",
+      "formula": "=B34*B32*B37"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Adherence adjustments!B32",
+      "formula": "=B12"
+    }
+  ],
+  "expected": "The notes on B64 and B91 should say that the self-report bias adjustment applied to the DHS rate is the Humphrey 2019 ratio on row 125 (as the note on A62 already explains), or be removed.",
+  "proposed_fix": [],
+  "explanation": "B64 and B91 each carry the note 'We use the self-report bias adjustment derived from DSW data, since it cannot be derived from DHS data.' Neither formula does that. B64 reads B62 and B91 reads B89, the rows labelled 'Adjustment for self-report bias, DHS', and both are =$B$125 = 0.58/0.87 = 0.667, whose own note says it comes from Humphrey 2019 (58% of WASH-arm samples with free chlorine over 87% reporting ever treating water). The adjustments that are derived from DSW data are different rows with different values: row 82 'Adjustment for self-report bias, DSW data' (0.905 for Kenya) and row 21 (0.793). The note on A62 settles which side is out of date: 'We have been unable to find data to directly estimate how to adjust for self-report bias when this specific question is asked ... We therefore use data from Humphrey 2019 (see below).' So the formulas and the row's own note agree, and the cell notes on B64 and B91 are the stale side. The 2022 public model (sources/1dxRfhPnTB) shows where the sentence comes from: there the DHS estimate was =B34*B32*B37 with B32 = B12, the DSW monitoring-data adjustment, and B38:D38 carried this same note. When the dedicated DHS adjustment row was added, the note was left behind on the Kenya cell of each block. No number changes; a reader of the note would think the 0.905 or 0.793 figure is in the product when 0.667 is. Separately, the note on A89 (outside my unit, left as a handoff) describes an average of an EvAc-based and a Humphrey-based estimate while B89:D89 read only the Humphrey ratio; I have not included that here because it is less clear which side is stale.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of two cell notes is wrong. B64 and B91 already compute what the labelled row 62/89 and the note on A62 describe, so no value in the workbook changes; Results summary!B3:E4 and B7:E7 are unaffected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
