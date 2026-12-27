@@ -1,0 +1,31 @@
+{
+  "unit": "heterogeneity-across-locations-r0128-r0158",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py and ran trace.py --brief over A129:C149 and B152:R158, following each reference to its row label and column. Rows 129 to 136 (DRC) and 140 to 147 (Indonesia): confirmed each multiplies the matching '10% effect' row (119 to 126) by the relative difference, in the titled country's column (H for DRC, E for Indonesia), of the parameter row that the matching scenario column raises (rows 2, 4, 5, 8, 11, 14, 15, 16; checked against K2, L4, M5, N8, O11, P14, Q15, R16), divided by 0.1. Rows 137 and 148: country result less low-income result less the eight lines, right columns and ranges. Rows 138 and 149 and the % column: ranges and anchors. Rows 154, 155, 157, 158: compared with Model!B120, B121, B123; B154 and B155 equal Model's. Row 152: typed 0.00333 in all 17 columns, equal to Model!B118; whence.py finds the same benchmark figure in a cited workbook (1NcR1RR3Wy). Outside the unit, read rows 1 to 127 of the tab and Model rows 14 to 32 and 104 to 123 to see what feeds rows 119 to 126, which is where both findings lie. Ran recalc.py for each proposed correction, for the two together, and for the B10 handoff.",
+  "not_checked": "The stored results of the QUERY formulas in C2:J3 were taken as given. The typed country inputs in rows 5 to 16 were not checked against their sources, apart from B15 against Model!B27. Rows 18 to 105 were read to understand what the scenario columns change, not audited cell by cell. Colours (the orange marking of changed parameters) are not in the snapshot.",
+  "findings": [
+    "heterogeneity-across-locations-b122-neonatal-reads-maternal-scenario",
+    "heterogeneity-across-locations-b15-fertility-differs-from-model"
+  ],
+  "leads_dismissed": [
+    {"cells": "Heterogeneity across locations!B152:R152", "suspicion": "The benchmark is typed 17 times where Model!B118 holds it.", "why_dismissed": "All 17 equal Model!B118 (0.00333) today, and the benchmark is closer to a fixed constant than to an input the authors revise within this workbook. Nothing is wrong today; not filed."},
+    {"cells": "Heterogeneity across locations!K158:R158", "suspicion": "Row 158 (6x benchmark) stops at column J while row 157 (10x benchmark) runs to R.", "why_dismissed": "The missing cells are the '10% higher' scenario columns, for which a break-even cost has little meaning; nothing reads either row. Untidy, not an error."},
+    {"cells": "Heterogeneity across locations!C138", "suspicion": "C138 is =sum(C129:C137) while its counterpart C149 is =B149/$B$149.", "why_dismissed": "Both return 1 by construction; the two forms are equivalent."},
+    {"cells": "Heterogeneity across locations!B136, Heterogeneity across locations!B147", "suspicion": "The household-size lines of the two tables are equal and opposite (0.005125012753 and -0.005125012753), which could mean one table reads the other's column.", "why_dismissed": "B136 reads $H16 and B147 reads $E16 as they should; DRC's 5.3 and Indonesia's 4.0 happen to lie the same distance either side of the low-income 4.65."},
+    {"cells": "Heterogeneity across locations!A132, Heterogeneity across locations!A143", "suspicion": "The lines are labelled 'Neonatal mortality rate' but scale by row 8, 'Infant mortality rate (Best guess)'.", "why_dismissed": "Row 8 is the row the '10% higher neonatal mortality' scenario raises (N8), so the reference is the right one; the neonatal/infant wording differs across the tab but the calculation is consistent."},
+    {"cells": "Heterogeneity across locations!B130, Heterogeneity across locations!B141", "suspicion": "The abortion-share lines use row 4 (the average of country and low-income share), not the country's own share in row 3.", "why_dismissed": "Row 4 is what the model body reads (row 21) and what the scenario raises by 10% (L4), so the ratio is taken on the right row."},
+    {"cells": "Heterogeneity across locations!B129:B136, Heterogeneity across locations!B140:B147", "suspicion": "Each line extrapolates a 10% effect linearly to differences of up to 70%, leaving large 'interactions' lines.", "why_dismissed": "A choice of method, and the sheet shows the remainder openly as 'Interactions'."}
+  ],
+  "handoffs": [
+    {"cells": "Heterogeneity across locations!B10", "note": "B10, the low-income infant mortality rate (UN IGME), is =AVERAGE(C10:I10): it averages the country columns but leaves out J10 (Sierra Leone), the last of the eight. If the average of the country columns is what is meant, the range is one column short. recalc.py with B10 set to =AVERAGE(C10:J10): B10 0.04759714286 -> 0.049385, B8 0.04714965242 -> 0.048043581, Model!B106 0.699701628 -> 0.6991877816 (-0.0734%). I could not tell whether an average over these particular countries is intended at all (its neighbour B13 is a typed 65/1000), so I did not file it."},
+    {"cells": "Heterogeneity across locations!J9, Heterogeneity across locations!J12", "note": "Sierra Leone's IHME infant and under-5 rates are the round figures =0.07 and =0.1, where every other country column holds an IHME figure to many digits (for example I9 =0.0683308959, I12 =12771.92647/100000). They look like placeholders and feed J8, J11 and so J154. Not checked against a source."},
+    {"cells": "Heterogeneity across locations!J117", "note": "A lone unlabelled formula, =J113/J108 (0.094), sits in row 117 under Sierra Leone only. Nothing reads it; probably a leftover."},
+    {"cells": "Heterogeneity across locations!B119:B126", "note": "Both findings filed from this unit concern cells in other units (B122 in r0082-r0126, B15 in r0001-r0043). Whoever audits those rows should test them independently."}
+  ],
+  "feedback": "impact.size has no value that fits a number shown in the workbook being wrong today while no headline output moves: 'none' and 'latent' are defined as nothing changing today, and the other sizes are defined on headline outputs. I used 'small' for both findings and said so in the basis. The unit was assigned to me, so I did not use the picker to choose it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
