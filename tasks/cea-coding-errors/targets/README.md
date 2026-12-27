@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 576 of 1392 |
+| Units audited at least once | 580 of 1392 |
 | Units audited by two model families | 335 of 1392 |
-| Findings | 400 |
+| Findings | 403 |
 | Confirmed twice | 70 |
 | Confirmed once | 228 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 82 |
+| Unreviewed | 85 |
 
 ## Models
 
@@ -77,7 +77,7 @@ Cost-effectiveness models.
 | [`founders-pledge-imagine-worldwide`](founders-pledge-imagine-worldwide/README.md) | Founders Pledge, Imagine Worldwide: Public (Malawi, 2023) | 2 | 9 of 9 | 0 of 9 | 2 | 0 of 2 |
 | [`founders-pledge-mass-media`](founders-pledge-mass-media/README.md) | Founders Pledge, Mass Media BOTECs (November 2022) | 2 | 5 of 5 | 0 of 5 | 3 | 0 of 3 |
 | [`founders-pledge-suvita`](founders-pledge-suvita/README.md) | Founders Pledge, Suvita example CEA (2022 figures) | 2 | 0 of 2 | 0 of 2 | 0 | 0 of 0 |
-| [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 1 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 4 of 7 | 0 of 7 | 2 | 0 of 2 |
 | [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
 | [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
@@ -91,7 +91,7 @@ Cost-effectiveness models.
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 7 of 8 | 0 of 8 | 2 | 0 of 2 |
 | [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 4 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
-| [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 6 of 9 | 0 of 9 | 2 | 0 of 2 |
+| [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 7 of 9 | 0 of 9 | 3 | 0 of 3 |
 | [`founders-pledge-humane-league`](founders-pledge-humane-league/README.md) | Founders Pledge, THL_cost-effectiveness analysis (The Humane League, November 2018) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 10 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`founders-pledge-usona`](founders-pledge-usona/README.md) | Founders Pledge, Usona CEA (psilocybin-assisted therapy for depression, 2020) | 3 | 7 of 7 | 0 of 7 | 0 | 0 of 0 |
