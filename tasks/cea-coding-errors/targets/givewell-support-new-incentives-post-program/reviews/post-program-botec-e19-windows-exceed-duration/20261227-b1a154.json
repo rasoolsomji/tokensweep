@@ -1,0 +1,29 @@
+{
+  "finding": "post-program-botec-e19-windows-exceed-duration",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked rows 7, 19 to 22 and 31 to 33 and reran the test. Row 21 takes the share of enrolled children who fall in the last years of the programme as row 19 over row 7 (window over programme duration), and row 33 does the same with row 31. In the columns for states where the programme has not started (N to Q) both windows are formulas, =MIN(N7, 5) and =MIN(N7, 2.5), so the window can never be longer than the programme. In the columns for existing states (E to M) the windows are typed 5 and 2.5. Kaduna (column H) has a duration of exactly 5 today, so its share is 5/5. The duration is a result, not an input: it counts the years in which the state stays above the funding bar on the Exit Date tab, and it moves with costs. Raising the cost input Inputs!H11 from 16.26 to 17.10 brings Kaduna's duration to 4 while H19 stays 5, the share becomes 5/4, and H22, labelled as the percentage of children enrolled who will have a younger sibling needing vaccination after the programme, reaches 100% in spite of the 20% deduction in row 20; the loss in H4 rises from 12.4% to 14.6%. With the MIN formulas in E:M the same change leaves H22 at 80% and H4 at 12.3%. Applying the formulas alone changes none of E4:Q4 today. So the existing-state columns lack a guard that the newer columns have, and the note on B20 ('For periods less than 5 years, we would expect that a smaller share ...') shows the authors had the short-programme case in mind. No reading makes a window longer than the programme sensible: children cannot have been enrolled before it began. I would call this inconsistent-formula as readily as hardcoded-value; the substance and the latent rating are right.",
+  "impact_check": "recalc.py --set 'Inputs!H11=17.10': Post-Program BOTEC!H7 5 -> 4, H19 unchanged at 5, H22 0.8 -> 1, H4 0.1236685163 -> 0.1456586707. The same with E19:M19 = MIN(E7,5) and E31:M31 = MIN(E7,2.5): H19 -> 4, H22 stays 0.8, H4 -> 0.1229217075. The two formulas alone: all 13 cells of E4:Q4 unchanged.",
+  "evidence": [
+    {
+      "cell": "Post-Program BOTEC!H19",
+      "value": 5
+    },
+    {
+      "cell": "Post-Program BOTEC!P19",
+      "formula": "=MIN(P7, 5)"
+    },
+    {
+      "cell": "Post-Program BOTEC!H21",
+      "formula": "=(H19/H7)*H8*(1-H20)"
+    },
+    {
+      "cell": "Post-Program BOTEC!H22",
+      "formula": "=H21/H8"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
