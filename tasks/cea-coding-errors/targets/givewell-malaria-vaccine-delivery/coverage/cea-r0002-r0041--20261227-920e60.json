@@ -1,0 +1,36 @@
+{
+  "unit": "cea-r0002-r0041",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Every row of the unit in order. For each row that copies another tab (8, 11 to 14, 16, 22, 26, 34 to 36, 40) I used trace.py --brief to confirm the row copied and that each country column reads its own column, and read the rows behind them: Children vaccinated rows 42 to 50, Malaria mortality rows 19 and 36 to 39, Income increases rows 7 to 38, Inputs rows 137 to 179 with their notes. For the calculation rows (15, 17, 20, 21, 23, 27, 30, 31, 39, 41) I checked units, the $ anchoring on column H, and that numerator and denominator refer to the same cohort (row 27 divides value for the children reached by the grant by value for the same children). Compared rows 34 to 41 with rows 52 to 61 of the CEA tab in targets/givewell-gavi-malaria-vaccines, which is built on the same template. No finding.",
+  "not_checked": "The values behind the copied rows (vaccine efficacy, mortality, cost per child, leverage and funging) belong to other units and were only glanced at. Vaccine efficacy row 92 and LeverageFunging row 59 were checked for label and column only.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!I41:M41",
+      "suspicion": "'Final cost per life-saved equivalent' divides the initial cost per life saved by the whole supplemental adjustment in H34 (which includes morbidity, anaemia, treatment costs averted and investment of income) but not by the developmental benefits that row 39 brings in through row 30, so it is neither a cost per life saved with mortality-only adjustments (as the simple CEA tabs of the net and SMC models compute it) nor a cost per life-saved equivalent of all modelled benefits.",
+      "why_dismissed": "The Gavi malaria vaccine model has the identical construction (CEA!I61 = I38/((1+$H$53)*(1+$H$60)*(1+I55))), so it is the template's definition, and I cannot say which of the two readings the authors meant. Nothing reads the row."
+    },
+    {
+      "cells": "CEA!H40",
+      "suspicion": "Labelled 'Adjustment for grantee-level factors (only mortality-related factors)' but reads Inputs!H161, the same total as H35.",
+      "why_dismissed": "Inputs has no mortality-only subtotal, every grantee-level factor in rows 151 to 160 bears on mortality, all are 0 (note on Inputs!C149), and the Gavi model's row 60 reads the total in the same way."
+    },
+    {
+      "cells": "CEA!F11, CEA!F13:H13",
+      "suspicion": "The unit and type cells of rows 11 and 13 are copied from a different row than the values: F11 from Children vaccinated row 49 (values from row 44), F13:H13 from Malaria mortality row 19 (values from row 39).",
+      "why_dismissed": "They return the right tags ('$'; '%', 'calc', '-'). Malaria mortality!F39 is empty, which is probably why row 19 was used. Tag cells only; no number is involved."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Income increases!H18, Income increases!I11:M11, I17:M17, I21:M21, I23:M23",
+      "note": "trace.py shows that nothing reads these: the adjustment of -69% for spillover studies (from Inputs!H122), incidence among 5 to 14 year olds, the expected reduction in incidence, and the number of 5 to 14 year olds exposed to spillover. Row 36 values only the under-5 cases in row 24. This looks like the spillover block of the SMC template left in place with its inputs disconnected; CEA row 31 speaks of 'the vaccinated population' only, so the omission may be deliberate. Whoever audits Income increases should decide whether Inputs!H122 is an input wired to nothing."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "finding": "counterfactual-coverage-estimat-e3-cameroon-survey-quote",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read the note on E3 in snapshot/notes. Its English summary says the 2023 S1 survey in Cameroon 'indicated 8.3% outside-of-campaign coverage'; the French passage quoted directly after it as the source gives 8.2% ([7.3,9.2]) for coverage 'en dehors de la campagne'. The two figures are for the same survey and the same measure, so the note disagrees with its own quotation. That much is certain. Which side is the slip is less certain than the finding suggests: the survey report is a PDF outside the snapshot, and the quoted interval is centred on 8.25, so it fits either figure. Two things point to the summary being the slip, as the finding proposes: a verbatim quotation is the less likely place for a retyping error, and 8.3% is the figure for the same measure in the neighbouring Guinea column (the note on H5 quotes '8.3% of children received vitamin A outside the July 2024 supplementation campaign', and H5 is =8.3%*(1-82.5%)), which makes a carry-over between countries plausible. I looked for a reading under which both hold (a different survey round, a different age group, a rounded national figure) and the note offers none: one survey, one measure. The figure enters no formula: row 5 is '-' for Cameroon and the note says the survey was set aside because it covered 3 of 10 regions. This is at the small end of what is worth filing (a 0.1 point disagreement inside a note), but it is a real inconsistency that the authors can settle in a minute from the report. Category and impact (none) are right. Medium confidence because the direction of the fix cannot be verified here.",
+  "impact_check": "recalc.py --watch 'Counterfactual coverage estimat!E6:E7': 0.225 and 0.225, built from E3 = 0.15 and E4 = 0.3 only. No cell reads the survey figure, so correcting the note changes nothing, including the vitamin A model's Inputs!J161 (0.225).",
+  "evidence": [
+    {"cell": "Counterfactual coverage estimat!H5", "formula": "=8.3%*(1-82.5%)"},
+    {"cell": "Counterfactual coverage estimat!E3", "value": 0.15}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
