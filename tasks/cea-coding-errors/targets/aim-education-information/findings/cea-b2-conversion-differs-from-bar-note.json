@@ -1,0 +1,51 @@
+{
+  "id": "cea-b2-conversion-differs-from-bar-note",
+  "snapshot": "3bfad791b059",
+  "unit": "cea-r0001-r0045",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!B2",
+    "CEA!B50"
+  ],
+  "claim": "The conversion from a year of doubled consumption to DALY equivalents is entered as 1/2.5 = 0.4, so the bar in B50 shows $75 per DALY equivalent, while the note on the bar works it out with 0.435 and gets about $69. Ambitious Impact's lesson plans model, which this sheet cites, uses 1/2.3 = 0.435.",
+  "evidence": [
+    {
+      "cell": "CEA!B2",
+      "formula": "=1/2.5"
+    },
+    {
+      "cell": "CEA!B50",
+      "formula": "=30/B2"
+    },
+    {
+      "cell": "CEA!B50",
+      "value": 75
+    },
+    {
+      "cell": "CEA!F50",
+      "value": "For this \"income & growth\" round, we specified intended cost-effectiveness better than $30/consumption doubling. \n30/0.435 ~69"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!B66",
+      "formula": "=1/2.3"
+    }
+  ],
+  "expected": "B2 and the note should agree. If the note and the sibling model are right, B2 should be =1/2.3 and the bar in B50 $69 per DALY equivalent.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B2",
+      "formula": "=1/2.3"
+    }
+  ],
+  "explanation": "B50 divides the $30 bar by B2, and its own note does the same division with 0.435 and reports about 69. The cell shows 75 because B2 is 1/2.5. The lesson plans model in sources gives the conversion as 1/2.3 with GiveWell's moral weights as its source, which is where 0.435 comes from; 2.5 appears nowhere else. The number of students needed does not depend on which is used, because B2 multiplies the value per student in row 49 and divides the bar in row 50, and the two cancel in rows 52 to 54. What is affected is the bar as displayed and the DALY-equivalent values in row 49, which a reader comparing this sheet with others would take at face value.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with CEA!B2 set to =1/2.3: B50 75 -> 69 and row 49 rises 8.7%, while B52:C54 and B63:C65 are unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
