@@ -1,0 +1,35 @@
+{
+  "finding": "summary-b17-madagascar-weight-omitted",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read Summary rows 7 to 27 with rows.py. The six formulas in B17:B22 are AVERAGE.WEIGHTED over {C:G, I:J, AF} with weights {C27:G27, I27:J27, AF27}: column H is skipped in both arrays, and H is Madagascar (H7, H16, H25). In this version Madagascar has its own figures: H18:H22 read the Madagascar tab (C36 to C40), H26 reads Madagascar!C27 (2,249,765 supplements) and H27 = H18*H26 = 1,596,186, a positive weight of about 1.75% of the total. The column headed 'Weighted average' carries no note saying a country is left out. I then opened the earlier version of the workbook (sources/17STqrH5qj). There the averages skip column I, which was Madagascar, and Madagascar was a placeholder: I8:I13 and I26:I27 are dashes and I17:I22 are =B17 to =B22, so it took the average as its own estimate and had to be left out of the average to avoid a circular reference. That reason no longer applies in this version, since H17:H22 do not read column B. The one remaining link to the other countries is H11 (the forecast change, itself an average of the others), which feeds H17 through H10 and H12; that would not make including H circular, and H18:H22 are independent of it, so I agree with the finding that H11 should keep its exclusion and the row 17 to 22 averages need not. I reproduced the numbers by hand from the snapshot values: with H included B17 goes from 0.788589 to 0.789298 and B19 from 0.106623 to 0.106340, as the finding reports. I cannot exclude that the authors chose to keep Madagascar out because part of its cost is projected from the others, hence medium confidence; but nothing in the workbook says so and the gap sits exactly where the v1 placeholder was. trace.py shows B17 and B19 are read by no cell, and the README's table of values the vitamin A model takes from this workbook lists only per-location cells, none from column B. Latent is the right size, and range-error fits.",
+  "impact_check": "Hand recomputation from snapshot values of rows 17, 19 and 27 for C:J and AF: excluding H gives 0.7885892330 and 0.1066230877 (the stored B17 and B19); including H gives 0.7892975236 and 0.1063404933. Changes of +0.09% and -0.27% in cells that nothing reads (trace.py: read by 0 cells) and that the model does not copy.",
+  "evidence": [
+    {
+      "cell": "Summary!B17",
+      "value": 0.788589233
+    },
+    {
+      "cell": "Summary!H27",
+      "value": 1596185.787
+    },
+    {
+      "cell": "Summary!H18",
+      "formula": "=Madagascar!C36"
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Summary!I17",
+      "formula": "=B17"
+    },
+    {
+      "source": "17STqrH5qj",
+      "cell": "Summary!I27",
+      "value": "-"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

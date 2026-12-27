@@ -1,0 +1,33 @@
+{
+  "finding": "nigeria-2023-c20-outdated-death-calculation",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read the note on C20 of 'Nigeria 2023' and the note on C12 of 'GBD 2021 Nigeria w comparison' in snapshot/notes: they are word for word the same text, saying IHME has 1-11 month and 12-59 month mortality rates, so deaths in the 1-59 month window can be backed out 'using the mortality rates and population estimates'. Then read rows 5 to 12 of the 2021 tab and rows 6 to 20 of the 2023 tab with rows.py. On the 2021 tab the text describes what is done: rows 5 and 6 pull rates per 100,000 for the post-neonatal and 1 to 4 age groups, rows 9 and 10 derive populations, and E12 is =(E5*E9+E6*E10)/100000, rates times populations. On the 2023 tab nothing of the kind happens. Rows 14 to 17 filter column H of 'GBD 2023' by state and age group, and the rows they hit are death counts (for Benue, row 29 has Measure 'Deaths', Unit 'Number', value 750.42, which is E14). The age groups are 1 to 5 months, 6-11 months, Under 5 and Under 1, not 1-11 and 12-59 months. E18 is under-5 deaths less under-1 deaths, E19 adds the two infant bands, and population enters only as the denominator of E20, from separate population rows 6 to 11. No mortality rate is an input anywhere in the block. So the note was carried over from the 2021 tab and describes that tab's method, inputs and age bands, not the ones used here. The first clause (IHME gives no 1-59 month figure directly) still holds, which is why I call the note out of date in part and not wholly wrong; a reader reproducing the 2023 figure from the note would look for rates that the tab does not use. No number is touched. label-mismatch and impact none are right. Medium confidence because how much a carried-over method note matters is a matter of judgment; the mismatch itself is plain.",
+  "impact_check": "No recalculation needed: the note is on a label cell. Read from the snapshot: E14 = 750.4224448 equals 'GBD 2023'!H29 (Benue, Deaths, Number), E19 = 4184.622066, E11 = 1587785.786, E20 = 0.002635507953 = E19/E11. Rewording the note changes none of them.",
+  "evidence": [
+    {
+      "cell": "Nigeria 2023!E19",
+      "formula": "=E18+E14+E15"
+    },
+    {
+      "cell": "Nigeria 2023!E18",
+      "formula": "=E16-E17"
+    },
+    {
+      "cell": "GBD 2023!E29",
+      "value": "Deaths"
+    },
+    {
+      "cell": "GBD 2023!C29",
+      "value": "1 to 5 months"
+    },
+    {
+      "cell": "GBD 2021 Nigeria w comparison!E12",
+      "formula": "=(E5*E9+E6*E10)/100000"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
