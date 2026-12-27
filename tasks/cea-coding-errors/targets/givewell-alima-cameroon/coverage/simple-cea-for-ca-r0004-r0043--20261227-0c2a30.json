@@ -1,0 +1,33 @@
+{
+  "unit": "simple-cea-for-ca-r0004-r0043",
+  "snapshot": "f33d0d057335",
+  "completed": true,
+  "checked": "Every formula, each against the rows of 'Consultation type BOTEC' it summarises (under-5 conditions are rows 3 to 10 there, over-5 conditions rows 11 to 15). D7 divides the grant by all beneficiaries; D11 and D24 sum the right rows; D12 averages the under-5 mortality rates; D13, D25 and D26 take the wrong rows, which is the finding. D14 and D27 multiply people by mortality rate by treatment effect; D16 and D29 apply the moral weights (119 and 73); D19 reads the development-effects share and D20 applies it to under-5 value only. D40 adds under-5 and over-5 value, applies the six discounts and adjustments in rows 32 to 37 as (100% + x) factors, divides by the grant and by the benchmark of 0.003. D41 to D43 are shares read from the other tab's adjusted deaths and deaths-averted column (under-5 including neonatal 92.8%, malaria with both age rows 10.6%, malnutrition 71.6%). One finding.",
+  "not_checked": "The typed discounts and the typed ranges in columns E and F. Whether unweighted averages across conditions of very different size are a fair shortcut: the tab is presented as a simplified version, and its result (7.96) is not expected to equal the fuller estimate (8.44).",
+  "findings": [
+    "simple-cea-for-ca-d13-averages-cross-age-groups"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA for CA!D12, Simple CEA for CA!D14",
+      "suspicion": "Deaths averted use simple averages of rates across conditions and omit the share of patients who have the condition.",
+      "why_dismissed": "The tab's stated simplification; the counterfactual is handled by the separate 30% discount in D32."
+    },
+    {
+      "cells": "Simple CEA for CA!D15",
+      "suspicion": "One under-5 moral weight (119) is used for all under-5 rows including the neonatal ones, which the fuller tab values at 84.",
+      "why_dismissed": "A simplification within a tab that does not separate neonatal deaths; neonatal rows are a small part of under-5 deaths averted."
+    },
+    {
+      "cells": "Simple CEA for CA!D40",
+      "suspicion": "The benchmark 0.003 is typed inside the formula.",
+      "why_dismissed": "The README says so; it matches the value typed on the other three tabs."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review. A lead for 'sibling formulas over the same table use different row spans' would have flagged D13 against D12, and D25 against D24.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
