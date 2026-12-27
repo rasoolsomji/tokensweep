@@ -1,0 +1,71 @@
+{
+  "id": "sheet1-b112-economic-share-divided-by-mental-health",
+  "snapshot": "a068cfdd006c",
+  "unit": "sheet1-r0092-r0130",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Sheet1!B112",
+    "Sheet1!D112",
+    "Sheet2!B143:D143"
+  ],
+  "claim": "The economic share of the total burden is computed by dividing the economic burden by the mental health burden (the next row) and not by the total. In Sheet1 the best-guess column was corrected and the low and upper columns were not; in Sheet2 all three columns still have it.",
+  "evidence": [
+    {
+      "cell": "Sheet1!A112",
+      "value": "% total burden from economic"
+    },
+    {
+      "cell": "Sheet1!B112",
+      "formula": "=B93/B94*100%"
+    },
+    {
+      "cell": "Sheet1!C112",
+      "formula": "=C93/C96*100%"
+    },
+    {
+      "cell": "Sheet1!D112",
+      "formula": "=D93/D94*100%"
+    },
+    {
+      "cell": "Sheet1!B113",
+      "formula": "=B94/B96*100%"
+    },
+    {
+      "cell": "Sheet1!C115",
+      "formula": "=sum(C112:C114)"
+    },
+    {
+      "cell": "Sheet2!C143",
+      "formula": "=C124/C125*100%"
+    },
+    {
+      "cell": "Sheet2!C144",
+      "formula": "=C125/C127*100%"
+    }
+  ],
+  "expected": "Every column should divide by the total: Sheet1!B112 =B93/B96 (12.3%, not 15.0%) and D112 =D93/D96 (6.8%, not 8.8%); Sheet2!B143:D143 =B124/B127 (13.2%, 9.5% and 7.3%, not 16.2%, 11.6% and 8.6%).",
+  "proposed_fix": [
+    {
+      "cell": "Sheet1!B112",
+      "formula": "=B93/B96*100%"
+    },
+    {
+      "cell": "Sheet1!D112",
+      "formula": "=D93/D96*100%"
+    },
+    {
+      "cell": "Sheet2!B143:D143",
+      "formula": "=B124/B127*100%"
+    }
+  ],
+  "explanation": "Rows 112 to 114 of Sheet1 split the total in row 96 into its three parts. The mental and physical rows divide by row 96 in all columns. The economic row divides by row 96 only in column C; columns B and D divide by row 94, the mental health burden. The only checksum on the block (C115) is in column C, which is why the other two columns were not caught: with the formulas as they are, the three shares add to 102.7% in column B and 102.0% in column D. Sheet2 has the same block further down (rows 143 to 145), where the economic row divides by the mental health row (125) in all three columns and there is no checksum; its best-guess shares add to 102.2%.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with the corrected divisors: Sheet1!B112 0.1499573424 -> 0.1231570466 and D112 0.0879531629 -> 0.06798287493; Sheet2!B143:D143 0.1620385612, 0.1161493755, 0.08608874994 -> 0.1320041562, 0.09452509538, 0.07315119254. Nothing reads these cells; the totals in Sheet1!B96:D96 and Sheet2!B127:D127 are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
