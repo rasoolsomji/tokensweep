@@ -1,0 +1,73 @@
+{
+  "id": "summary-diarrhea-and-measles-mo-c42-age-check-drops-adjustment",
+  "snapshot": "5c54e75a141c",
+  "unit": "summary-diarrhea-and-measles-mo-r0001-r0047",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Summary Diarrhea and Measles Mo!C42:P42"
+  ],
+  "claim": "The under-five sensitivity in C42:P42 drops the IGME disease-category correction as well as changing age, so row 44 does not isolate the advertised age comparison.",
+  "evidence": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!A38",
+      "value": "Sensitivity check: u5 shares instead of 1-59mo"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!A44",
+      "value": "difference from using 1-59mo"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C42",
+      "formula": "=C39*$B11+C40*$B12+C41*$B13"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C43",
+      "formula": "=C42/C39 - 1"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C44",
+      "formula": "=(1+C43)/(1+C16)-1"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C16",
+      "formula": "=C15/C3 - 1"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C15",
+      "formula": "=C3*$B$11+C4*$B$12+C9*$B$13"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C9",
+      "formula": "=C5*(1-C8)*(1/0.9)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C8",
+      "formula": "=(C7-C3)/C7"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!A41",
+      "value": "Share of u5 deaths due to diarrhea, IGME 2021"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!G44",
+      "value": 0.5205260092
+    }
+  ],
+  "expected": "Apply the same definition of diarrhea on both sides of the age check, using the under-five GBD diarrhea/enteric ratio and the same 0.9 denominator for the under-five IGME share.",
+  "proposed_fix": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C42:P42",
+      "formula": "=C39*$B11+C40*$B12+C41*FILTER('GBD 2021 (2021)'!$I:$I,'GBD 2021 (2021)'!$E:$E=\"<5 years\",'GBD 2021 (2021)'!$F:$F=\"Diarrheal diseases\",'GBD 2021 (2021)'!$C:$C=C$1)/FILTER('GBD 2021 (2021)'!$I:$I,'GBD 2021 (2021)'!$E:$E=\"<5 years\",'GBD 2021 (2021)'!$F:$F=\"Enteric infections\",'GBD 2021 (2021)'!$C:$C=C$1)/0.9*$B13"
+    }
+  ],
+  "explanation": "A38 changes age and A44 explicitly compares against the 1–59 month result. Row 16 inherits an IGME term multiplied by the diarrhea fraction of enteric infections divided by 0.9 via rows 15, 9 and 8. The other side of the division, row 43, inherits raw IGME from row 41 via row 42. A9 says the correction reconciles disease definitions and discusses under-five deaths explicitly. Although there is no prepared adjusted under-five row, both counts needed for the same correction exist for all 14 countries on GBD 2021 (2021). No note says to drop it. An intentionally raw alternative would need a raw 1–59 month comparator too to isolate age. This is a separate comparison from the omission of GBD 2019 in row 46.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py filling the under-five adjustment across C42:P42 changes G44 (Guinea) from 0.5205260092 to 0.05940817733 and E44 from 0.1511387413 to -0.02232049688. The diagnostic ends at row 44. C33 stays -0.05864810903 and J33 stays -0.2938425678. No row 33 value copied into the vitamin A model changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
