@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 447 of 1392 |
+| Units audited at least once | 456 of 1392 |
 | Units audited by two model families | 335 of 1392 |
-| Findings | 350 |
+| Findings | 354 |
 | Confirmed twice | 70 |
-| Confirmed once | 199 |
+| Confirmed once | 201 |
 | Disputed | 16 |
 | Refuted | 3 |
-| Unreviewed | 62 |
+| Unreviewed | 64 |
 
 ## Models
 
@@ -23,7 +23,7 @@ Cost-effectiveness models.
 
 | Target | Workbook | Priority | Units audited | By two families | Findings | Settled |
 |---|---|---|---|---|---|---|
-| [`givewell-alima-cameroon`](givewell-alima-cameroon/README.md) | BOTEC of ALIMA's Primary Healthcare and Malnutrition Treatment Program in North Cameroon (June 2025) (public) | 1 | 1 of 10 | 0 of 10 | 3 | 0 of 3 |
+| [`givewell-alima-cameroon`](givewell-alima-cameroon/README.md) | BOTEC of ALIMA's Primary Healthcare and Malnutrition Treatment Program in North Cameroon (June 2025) (public) | 1 | 4 of 10 | 0 of 10 | 5 | 0 of 5 |
 | [`givewell-amf-drc-nets-2027`](givewell-amf-drc-nets-2027/README.md) | GiveWell's CEA of insecticide-treated net (ITN) distributions [DRC 2027-29], 2026 (public) | 1 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
 | [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
 | [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 3 of 13 | 0 of 13 | 0 | 0 of 0 |
@@ -32,11 +32,11 @@ Cost-effectiveness models.
 | [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`givewell-family-planning-outreach`](givewell-family-planning-outreach/README.md) | GiveWell, Family planning mobile outreach program BOTEC / CEA, 2026 (public) | 1 | 0 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-gavi-malaria-vaccines`](givewell-gavi-malaria-vaccines/README.md) | GiveWell, CEA of malaria vaccine procurement for 2026 malaria vaccine grant to Gavi, November 2026 (public) | 1 | 0 of 23 | 0 of 23 | 0 | 0 of 0 |
-| [`givewell-givedirectly-poverty-relief`](givewell-givedirectly-poverty-relief/README.md) | GiveWell, CEA of GiveDirectly's Cash for Poverty Relief program, 2024 (public) | 1 | 0 of 25 | 0 of 25 | 0 | 0 of 0 |
+| [`givewell-givedirectly-poverty-relief`](givewell-givedirectly-poverty-relief/README.md) | GiveWell, CEA of GiveDirectly's Cash for Poverty Relief program, 2024 (public) | 1 | 1 of 25 | 0 of 25 | 1 | 0 of 1 |
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 20 of 20 | 36 | 15 of 36 |
 | [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 1 of 17 | 0 of 17 | 0 | 0 of 0 |
 | [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
-| [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
+| [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 1 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
 | [`givewell-new-incentives-ors`](givewell-new-incentives-ors/README.md) | GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public) | 1 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
@@ -59,7 +59,7 @@ Cost-effectiveness models.
 | [`aim-kangaroo-care`](aim-kangaroo-care/README.md) | Ambitious Impact, "2024 - Replication - #25 Kangaroo care (KC) - S5 CEA" | 2 | 0 of 11 | 0 of 11 | 0 | 0 of 0 |
 | [`aim-lead-paint`](aim-lead-paint/README.md) | Ambitious Impact, CEA - lead paint regulation (2020) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`aim-livelihoods-evaluator`](aim-livelihoods-evaluator/README.md) | Ambitious Impact, 2024 SDG – CEA – #26 Livelihoods evaluator (income and growth) new | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
-| [`aim-low-welfare-imports`](aim-low-welfare-imports/README.md) | Ambitious Impact, CEA: Imports to Meet UK Welfare Standards (2022) | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-low-welfare-imports`](aim-low-welfare-imports/README.md) | Ambitious Impact, CEA: Imports to Meet UK Welfare Standards (2022) | 2 | 3 of 10 | 0 of 10 | 1 | 0 of 1 |
 | [`aim-maternal-care-training`](aim-maternal-care-training/README.md) | Ambitious Impact, "2026 - HSS - #254: Simulation-based training for BEmONC - CEA" | 2 | 0 of 15 | 0 of 15 | 0 | 0 of 0 |
 | [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 1 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
@@ -91,7 +91,7 @@ Cost-effectiveness models.
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 5 of 8 | 0 of 8 | 1 | 0 of 1 |
 | [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 3 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
-| [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 1 of 9 | 0 of 9 | 0 | 0 of 0 |
+| [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 2 of 9 | 0 of 9 | 0 | 0 of 0 |
 | [`founders-pledge-humane-league`](founders-pledge-humane-league/README.md) | Founders Pledge, THL_cost-effectiveness analysis (The Humane League, November 2018) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 5 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`founders-pledge-usona`](founders-pledge-usona/README.md) | Founders Pledge, Usona CEA (psilocybin-assisted therapy for depression, 2020) | 3 | 4 of 7 | 0 of 7 | 0 | 0 of 0 |
