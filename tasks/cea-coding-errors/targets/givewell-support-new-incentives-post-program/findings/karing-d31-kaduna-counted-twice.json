@@ -1,0 +1,97 @@
+{
+  "id": "karing-d31-kaduna-counted-twice",
+  "snapshot": "29c81d121ad3",
+  "unit": "karing-finetti-and-kuloszewsk-r0001-r0040",
+  "category": "double-count",
+  "cells": [
+    "Karing, Finetti, and Kuloszewsk!D31:D40"
+  ],
+  "claim": "The unweighted Nigeria averages in D31:D40 include both Kaduna and the extra Kaduna cohort 17 column, giving Kaduna twice the weight of each other state.",
+  "evidence": [
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D30",
+      "value": "Nigeria Average"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D31",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I20:AT20)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D40",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I29:AT29)"
+    },
+    {
+      "cell": "Aggregation across vaccines!L3",
+      "value": "Kaduna - cohort 17"
+    },
+    {
+      "cell": "Aggregation across vaccines!AG3",
+      "value": "Kaduna"
+    },
+    {
+      "cell": "Aggregation across vaccines!L20",
+      "value": 0.1426526892
+    },
+    {
+      "cell": "Aggregation across vaccines!AG20",
+      "value": 0.1426526892
+    },
+    {
+      "cell": "Disease burden!H153",
+      "value": 0.409996700186991
+    }
+  ],
+  "expected": "Average the 37 geographic entries including FCT once each. Keep Kaduna in AG and omit its additional cohort column L in every dose average.",
+  "proposed_fix": [
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D31",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I20:K20,'Aggregation across vaccines'!M20:AT20)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D32",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I21:K21,'Aggregation across vaccines'!M21:AT21)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D33",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I22:K22,'Aggregation across vaccines'!M22:AT22)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D34",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I23:K23,'Aggregation across vaccines'!M23:AT23)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D35",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I24:K24,'Aggregation across vaccines'!M24:AT24)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D36",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I25:K25,'Aggregation across vaccines'!M25:AT25)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D37",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I26:K26,'Aggregation across vaccines'!M26:AT26)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D38",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I27:K27,'Aggregation across vaccines'!M27:AT27)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D39",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I28:K28,'Aggregation across vaccines'!M28:AT28)"
+    },
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D40",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I29:K29,'Aggregation across vaccines'!M29:AT29)"
+    }
+  ],
+  "explanation": "D30 specifies an unweighted average across Nigeria in place of state-specific estimates. Aggregation across vaccines I:AT has 38 columns, with two for Kaduna. I compared L20:L29 with AG20:AG29 and all ten dose shares are identical. The extra cohort could matter for grant-level calculations, but these inputs describe state disease burden and the table is labeled Nigeria Average. Disease burden H153 explicitly explains using the previous version to avoid double counting Kaduna after cohort 17 was added. The earlier aggregation tab in source 11WUg59i_k indeed has only one Kaduna column. Here the duplicated shares give Kaduna 2/38 of the total and every other geography 1/38. The shares still sum to one, so checking only that total misses the duplication.",
+  "impact": {
+    "size": "latent",
+    "basis": "In recalc.py, excluding L from all ten means changes D31 from 0.1498531341 to 0.1500477407 and H10 from −0.09922329075 to −0.09920504657. Post-Program BOTEC N4:Q4 go from (0.1472351019, 0.1052878077, 0.2971396511, 0.1077546999) to (0.147222433, 0.1052787482, 0.2971140835, 0.1077454281). The negatives rounded to whole percentages remain −15%, −11%, −30%, −11%. Re-entering those in givewell-new-incentives Inputs AL313, AM313, AU313 and AV313 leaves Main CEA rows 242 and 264 unchanged. A sensitivity test changing the weight in Post-Program Effects Evidence C5 from 5% to 9% gives O4 of 0.1150075942 with the duplicate versus 0.1149985346 without it. At the model's precision these imply AM313 of −12% versus −11%. I get AM242 of 8.70303487 versus 8.772466493 and AM264 of 6447.58753 versus 6385.589445 in that scenario."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
