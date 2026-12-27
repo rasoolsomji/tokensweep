@@ -1,0 +1,45 @@
+{
+  "id": "smc-cea-w-reduced-resources-e22-reads-empty-column",
+  "snapshot": "edaeb9891059",
+  "unit": "smc-cea-w-reduced-resources-r0001-r0049",
+  "category": "wrong-reference",
+  "cells": [
+    "SMC CEA w reduced resources!E22:E32"
+  ],
+  "claim": "The eight formulas in the Notes column of rows 22 to 32 (E22, E23, E25, E26, E27, E30, E31, E32) read column E of Model, which is empty in those rows, so they show nothing; Model keeps its notes for those rows in column C.",
+  "evidence": [
+    {"cell": "SMC CEA w reduced resources!E1", "value": "Notes"},
+    {"cell": "SMC CEA w reduced resources!E22", "formula": "=Model!E17"},
+    {"cell": "SMC CEA w reduced resources!E23", "formula": "=Model!E18"},
+    {"cell": "SMC CEA w reduced resources!E25", "formula": "=Model!E20"},
+    {"cell": "SMC CEA w reduced resources!E32", "formula": "=Model!E27"},
+    {"cell": "SMC CEA w reduced resources!A22", "formula": "=Model!A17"},
+    {"cell": "SMC CEA w reduced resources!C22", "formula": "=Model!B17*-1"},
+    {"cell": "Model!C1", "value": "Notes"},
+    {"cell": "Model!E17", "value": ""},
+    {"cell": "Model!E20", "value": ""},
+    {"cell": "Model!C17", "value": "See 'Benefits for existing children' sheet for the derivation of this figure"},
+    {"cell": "Model!C20", "value": "GiveWell guesstimate. Our best guess is that individuals work for ~40 years"}
+  ],
+  "expected": "Each of these cells should bring across the note that Model gives for the parameter on its row, which is in Model column C: E22 =Model!C17, E23 =Model!C18, E25 =Model!C20, E26 =Model!C21, E27 =Model!C22, E30 =Model!C25, E31 =Model!C26, E32 =Model!C27.",
+  "proposed_fix": [
+    {"cell": "SMC CEA w reduced resources!E22", "formula": "=Model!C17"},
+    {"cell": "SMC CEA w reduced resources!E23", "formula": "=Model!C18"},
+    {"cell": "SMC CEA w reduced resources!E25", "formula": "=Model!C20"},
+    {"cell": "SMC CEA w reduced resources!E26", "formula": "=Model!C21"},
+    {"cell": "SMC CEA w reduced resources!E27", "formula": "=Model!C22"},
+    {"cell": "SMC CEA w reduced resources!E30", "formula": "=Model!C25"},
+    {"cell": "SMC CEA w reduced resources!E31", "formula": "=Model!C26"},
+    {"cell": "SMC CEA w reduced resources!E32", "formula": "=Model!C27"}
+  ],
+  "explanation": "Rows 22 to 35 of this tab repeat the 'More resources for existing children' block of Model: column A takes the label from Model column A, column C takes the value from Model column B, and column D says 'See 'Model' sheet'. Column E is headed 'Notes' (E1), and for the eight rows that hold a parameter taken straight from Model it has a formula of the same shape reading the same Model row, in Model's column E. In Model the header of column C is 'Notes' and the explanations of these parameters are there (C17, C18, C20, C21, C22, C25, C26, C27 all hold text); the snapshot has no cell at all in Model column E for rows 15 to 32, so all eight formulas return an empty string. A formula written to read a cell that has never held anything has no purpose, and the only text Model offers for these rows is one column pair to the left, so the intended reference is Model column C. Model does use column E for notes further down, in the percentile table of rows 125 to 137, which is probably how the column letter came about. The rows of this block without an E formula (24, 28, 29) are calculations, whose Model note is just 'Calculation'; rows 33 to 35 have no E formula either, which I leave alone. Only text is affected: no number reads these cells.",
+  "impact": {
+    "size": "none",
+    "basis": "The cells are text in a notes column and nothing reads them (trace.py lists no readers), so no number in the workbook can change. The effect is that a reader of this tab sees blank notes where Model's sources and reasoning for eight parameters were meant to appear. No recalc.py run is needed or was made for this finding."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

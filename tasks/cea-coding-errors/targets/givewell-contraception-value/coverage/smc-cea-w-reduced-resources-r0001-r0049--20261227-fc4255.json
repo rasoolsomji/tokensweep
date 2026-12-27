@@ -1,0 +1,59 @@
+{
+  "unit": "smc-cea-w-reduced-resources-r0001-r0049",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "Read the Key tab, the target README and the whole unit (rows 1 to 49, columns A to E; the tab has no cells beyond them). Traced every formula with trace.py --brief over A5:E49 and read each reference: rows 5, 10, 12, 14, 19, 42, 45, 46, 47 and 49 in both columns, and rows 22 to 36 in columns A, C and E. For rows 22 to 35 I read Model rows 1 to 36 with rows.py and checked that each label formula in column A and each value formula in column C reads the same Model row, that it is the row the block needs (Model rows 17 to 28, 30 and 31; row 29 is skipped because Model!B30 reads its source directly), and that C24, C28, C29 and C36 repeat the formulas of Model!B19, B23, B24 and B32 term for term, with the number of deaths averted in place of the number of unwanted births averted and the sign reversed in C22. Checked the sign through C28, C29 (PV with a negative payment), C36, C42 and C45. Checked every typed number in rows 3 to 18, 39 to 41 and 48 with whence.py and then against the cited workbook directly: I read rows 1 to 41 of the Simple CEA tab of the SMC model in sources (1fUZFe-pDv), which is the tab the Source column links to. The values are the Burkina Faso column (I) after rounding: I10 5.688830152 -> 5.69, I14 0.006730294518 -> 0.0067, I15 0.7, I16 0.7936949983 -> 0.79, I29 0.7961869933 -> 0.8, 1+I34 = 1.191 -> 1.19, 1+H35 = 0.92, 1+I36 = 0.9972 -> 0.997, 1+I37 = 0.5734 -> 0.57. The benchmark in row 48 equals Model!B118 (0.00333) and rounds the cited benchmark workbook's Main!B11 (0.003328414884). compare.py: B3:B19 against C3:C19, 17 pairs, none differ; B16:B18 against B39:B41, 3 pairs, none differ. Ran recalc.py for the C14 finding and for the two leads below that quote figures. Ran unit.py --leads at the end: no handoffs and no findings on these rows; pick.py --existing on the cells of all three findings found none.",
+  "not_checked": "The values behind the Model cells that column C copies (Model!B17, B18, B28, B30 and what feeds them) beyond reading their formulas: they belong to the Model units. The Google Doc that E11 links to as the original source of the value in row 11 is not in sources/ and I could not read it. I did not check the SMC model's own Main CEA behind the Simple CEA cells.",
+  "findings": [
+    "smc-cea-w-reduced-resources-c14-types-share",
+    "smc-cea-w-reduced-resources-e22-reads-empty-column",
+    "model-a28-survival-labelled-mortality"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "SMC CEA w reduced resources!B11:C11",
+      "suspicion": "The value of preventing an under-five death from malaria is typed as 116.9. The cited Simple CEA has 116.25262 (Simple CEA!H21, shown there as 116), as do the moral weights workbook this target cites elsewhere (1GAcGQSyBQ, H8 = 116.252615789931) and the 2023 CEA in sources; Model!B89 has 116. 116.9 is 0.56% above the source and is not a rounding of it, while the other nine values in the block are roundings of the same source column. whence.py finds 116.9 in no moral-weight cell of any source. It may be a typing slip for 116.3 or 116.2.",
+      "why_dismissed": "E11 says 'Original source: GiveWell moral weights' and links to a Google Doc that is not in sources/, so I cannot rule out that the figure was taken from that document as written. Not settled, so not filed. Effect if it is a slip, from recalc.py with B11 and C11 set to 116.25262: B19 and C19 59199.35767 -> 58871.5178 (-0.554%), C46 0.02233266284 -> 0.02245702751, B49 17.77758488 -> 17.67913448, C49 17.38056408 -> 17.28211367. Nothing outside the tab changes. A person with access to the linked document could settle this in a minute."
+    },
+    {
+      "cells": "SMC CEA w reduced resources!C36",
+      "suspicion": "C36 takes the number of deaths averted from column B (B10) while every other term is from column C; C10 holds the same formula and value.",
+      "why_dismissed": "Columns B and C are built to hold identical inputs in rows 3 to 10, and reading the 'Original' column's deaths averted is a defensible choice; unlike C14 no input is left unread (C10 is read by C12). recalc.py with C36 reading C10: C36 and C46 unchanged. It would matter only if rows 3 to 9 were changed in one column and not the other."
+    },
+    {
+      "cells": "SMC CEA w reduced resources!B39:C41",
+      "suspicion": "The three adjustments are typed a second time in rows 39 to 41 when rows 16 to 18 hold the same figures, so the two sets could drift apart.",
+      "why_dismissed": "They agree today (compare.py, none differ), each row cites its source, and the notes in E39:E41 present them as a deliberate second application. Repetition of a typed input, not a slip I can demonstrate."
+    },
+    {
+      "cells": "SMC CEA w reduced resources!B17:C19",
+      "suspicion": "Row 19 multiplies the leverage and funging factors (0.997 x 0.57 = 0.568), while the cited Simple CEA adds the two adjustments before applying them (I40 uses 1+SUM(I36:I37) = 0.5705). Together with the rounding of each input and the 116.9 above, B49 is 17.78 where the source's I40 is 18.0174674.",
+      "why_dismissed": "The difference between multiplying and adding is about 0.2% with unrounded inputs (my arithmetic, not a recalc.py run); the rest is rounding of entered values, which the task says not to report. The tab is a simplified re-creation whose purpose is the ratio in C46, in which these factors largely cancel."
+    },
+    {
+      "cells": "SMC CEA w reduced resources!A36, A42, C34",
+      "suspicion": "The labels of rows 36 and 42 still speak of 'fewer unwanted births' (and row 36 of 'more resources') although the rows hold the loss to siblings from averted deaths; C34 uses Model's 'number of children surviving to adulthood (with contraception)', which subtracts averted unwanted births, as the number of siblings of a child saved by SMC.",
+      "why_dismissed": "The section heading in row 21 and the note on C1 say what the block does, so the label wording is untidy, not misleading. Reusing Model!B30 as the sibling count is a modelling shortcut, not a mechanical slip."
+    },
+    {
+      "cells": "SMC CEA w reduced resources!C24, C32, C33, B36",
+      "suspicion": "Mechanical leads: C24, C32 and C33 are read by nothing; B36 is a typed 0 in a row whose other cell is a formula.",
+      "why_dismissed": "C24, C32 and C33 are shown for reference: the formulas that would use them (C28, C34) repeat Model's, where B23 does not read B19 and B30 is taken whole. B36 = 0 is the 'Original' column, which has no such adjustment by construction."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Heterogeneity across locations!B15",
+      "note": "Seen while checking the under-20 mortality label: column B (low-income countries) has the total fertility rate typed as 4.5, while Model!B27 has 4.550631304, so Heterogeneity across locations!B41 is 3.335377522 where Model!B30 is 3.380955821 for the same quantity. I did not look at the notes on that row or run whence.py; it may be a deliberate rounding."
+    },
+    {
+      "cells": "Model!B28, Uncertainty analysis!B30",
+      "note": "I filed the label of Model row 28 (model-a28-survival-labelled-mortality) from this unit. Whoever audits Model rows 1 to 41 and Uncertainty analysis row 30 should know it exists; if you reached the same conclusion yourself, review it instead of filing again. Uncertainty analysis!B30 retypes the formula instead of reading Model!B28."
+    }
+  ],
+  "feedback": "Two choices the instructions did not settle. (1) Impact size for a tab that nothing reads: the size definitions speak of the model's headline outputs, which this tab can never move. I used 'latent' for the C14 slip because the tab's own result (C46) would be wrong after a plausible input change, and 'none' for the two text-only findings. (2) A typed value that differs from its cited spreadsheet by more than 0.1% when the row also names a second source that is a document, not a spreadsheet (B11): I took the cautious course and recorded it as a lead. It would help if sources/README.md listed cited documents that are not spreadsheets as 'not available' in the way it lists the two private workbooks.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "smc-cea-w-reduced-resources-c14-types-share",
+  "snapshot": "edaeb9891059",
+  "unit": "smc-cea-w-reduced-resources-r0001-r0049",
+  "category": "inconsistent-formula",
+  "cells": [
+    "SMC CEA w reduced resources!C14"
+  ],
+  "claim": "C14 divides by a typed 0.8 where its neighbour B14 divides by the share entered in row 13, so the share entered for the sensitivity column in C13 is read by nothing and a change to row 13 reaches column B only.",
+  "evidence": [
+    {"cell": "SMC CEA w reduced resources!B14", "formula": "=B12/B13"},
+    {"cell": "SMC CEA w reduced resources!C14", "formula": "=C12/0.8"},
+    {"cell": "SMC CEA w reduced resources!B13", "value": 0.8},
+    {"cell": "SMC CEA w reduced resources!C13", "value": 0.8},
+    {"cell": "SMC CEA w reduced resources!A13", "value": "Percentage of primary benefits form reduced child mortality"},
+    {"cell": "SMC CEA w reduced resources!C46", "formula": "=1-C45/B45"}
+  ],
+  "expected": "C14 should divide by C13, as B14 divides by B13, so that both columns scale up the mortality benefit by the same entered share.",
+  "proposed_fix": [
+    {"cell": "SMC CEA w reduced resources!C14", "formula": "=C12/C13"}
+  ],
+  "explanation": "Row 14 ('Total units of value from hypothetical donation (adjusted for primary benefits)') scales the under-five mortality benefit in row 12 up to the whole programme by dividing by row 13, the share of benefits that comes from reduced child mortality. Columns B ('Original') and C ('Sensitivity check') hold the same inputs and the same formulas in rows 3 to 19; every other formula in those rows reads its own column (rows 5, 10, 12 and 19). Row 14 is the exception: B14 is =B12/B13 and C14 is =C12/0.8. C13 holds 0.8 and no formula reads it (trace.py shows nothing reading C13), so today the two columns agree and nothing changes. The slip matters because the tab's result, C46, is one minus the ratio of the two columns: if the share in row 13 is revised, column B moves and column C does not, and the difference between them is then reported as the effect of the reduced-resources adjustment. Nothing in the notes or the Source column gives a reason for the typed number: D14 says only 'Calculation'. The 0.8 is the rounded Burkina Faso share in the cited SMC Simple CEA (I29 = 0.796), the same figure as B13 and C13, so this is the entered share typed a second time, not a different quantity.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing reads this tab, so Model!B106 is unaffected in every case. recalc.py with the fix alone: C14 95150.74473 -> 95150.74473, C46 0.02233266284 -> 0.02233266284 (no change). With B13 and C13 both set to 0.75 and no fix: B14 95150.74473 -> 101494.1277, C14 stays 95150.74473, B19 59199.35767 -> 63145.98151, C19 stays 59199.35767, and C46 0.02233266284 -> 0.08343687141, about four times the true effect. The same change with C14 set to =C12/C13: C14 -> 101494.1277, C19 -> 63145.98151, C46 0.02233266284 -> 0.02093687141, C49 17.38056408 -> 18.5657364."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
