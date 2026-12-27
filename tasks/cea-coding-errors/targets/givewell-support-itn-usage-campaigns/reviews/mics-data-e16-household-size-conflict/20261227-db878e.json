@@ -1,0 +1,49 @@
+{
+  "finding": "mics-data-e16-household-size-conflict",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while checking Q19, the one MICS result below one person per used net. E16 is 4 and its own note quotes 8.0. N16 uses the entire household size and no division by two is implied. I checked the other household-size notes. Gambia has exactly that same quoted 8.0 and E8 actually holds 8. The older Zimbabwe observations are close to 4. Neither settles the 2019 value. whence.py skips the small integer, and the source folders lack this PDF. I confirm the inconsistency only and would verify the quote before changing the input.",
+  "impact_check": "If the note alone is wrong the effect is zero. In my recalc.py test of the other reading E16=8 doubled P16 and summary Q19 from 0.9628180039 to 1.925636008 and moved P17 from 1.573244122 to 1.642016836. Aggregated E36/F36/H36/L36 became 1.745066271/1.861723569/1.738368482/1.792091375. Conditional on matching the rounded figures to countries I passed these respectively to givewell-itn-2026 Inputs I25, K25 and M25, N25:O25 and Q25:AC25, and P25. Main CEA Q239 moved from 19.48647881 to 19.77273762 (+1.47%) and Q260 from 2992.520124 to 2949.196065. These are sensitivities.",
+  "evidence": [
+    {
+      "cell": "MICS data!A16",
+      "value": "Zimbabwe"
+    },
+    {
+      "cell": "MICS data!E16",
+      "value": 4
+    },
+    {
+      "cell": "MICS data!N16",
+      "formula": "=E16*(G16/100)"
+    },
+    {
+      "cell": "MICS data!O16",
+      "formula": "=(F16*(M16/100))"
+    },
+    {
+      "cell": "MICS data!P16",
+      "formula": "=N16/O16"
+    },
+    {
+      "cell": "MICS data!A8",
+      "value": "Gambia"
+    },
+    {
+      "cell": "MICS data!E8",
+      "value": 8
+    },
+    {
+      "cell": "GW summary of DHSMISMICS data!K19",
+      "value": "Zimbabwe"
+    },
+    {
+      "cell": "GW summary of DHSMISMICS data!Q19",
+      "value": 0.9628180039
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
