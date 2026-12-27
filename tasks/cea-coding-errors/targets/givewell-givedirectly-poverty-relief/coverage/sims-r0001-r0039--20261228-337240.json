@@ -1,0 +1,31 @@
+{
+  "unit": "sims-r0001-r0039",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "This unit is rows 1 to 39 of the simulation tab: a deterministic column B, three check columns C:E and 500 simulated columns G:SL (17,555 formula cells), so I checked it with a short read-only script over snapshot/cells and read the summary it printed for every row. For each row: the label equals the label of the same row of Inputs; the formula in column B was read against the Inputs formula on that row (rows 4, 5, 6 and 8 read Inputs column E, the rest look the value up in New CEA by the country named in B2, or repeat the Inputs calculation with B in place of E); and the 500 cells in G:SL were reduced to patterns after replacing each cell's own column letter. Every row has exactly one pattern across all 500 columns: a copy of $B for the fixed inputs (rows 4, 6, 8, 12, 15, 25, 28, 31, 32), the same calculation as column B for the computed rows (7, 9, 13, 14, 16 to 19, 21, 22, 24, 26, 27, 29, 36 to 39), and for the seven drawn inputs (rows 5, 11, 20, 23, 33, 34, 35) a uniform draw between E-2(E-D) and E+2(F-E) of the same row of Inputs. Row 3 is a run counter (1 in G, then previous plus 1). The check columns C:E hold the average and the 25th and 75th percentiles of G:SL on the seven drawn rows. For the stored draw I confirmed that all 500 values of each drawn row lie inside the bounds its formula defines and that the sample quartiles are close to Inputs D and F (for example row 5: 0.7795 and 0.8840 against 0.7896 and 0.8904).",
+  "not_checked": "recalc.py cannot redraw (README), so the draws were checked only as stored. I did not audit the spread parameters in Inputs column H, which belong to the Inputs unit, or rows 40 to 66 of this tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Sims!G33:SL34",
+      "suspicion": "The uniform ranges for the two spillover adjustments extend below zero and above one (internal validity -0.06 to 1.26, external validity -0.16 to 1.76), so some simulated runs have a negative spillover benefit or an adjustment that enlarges the multiplier.",
+      "why_dismissed": "That follows from the spreads entered in Inputs column H (55% and 60% of the central value) and the uniform-draw design described in the README; a modelling choice about uncertainty, not a formula slip. A person may want to know that the tails of Inputs!C66:G66 include such runs."
+    },
+    {
+      "cells": "Sims!G20:SL20",
+      "suspicion": "The value assigned to a unit of ln(consumption), a moral weight, is drawn at random with a 25% spread.",
+      "why_dismissed": "Deliberate: Inputs gives it a distribution."
+    },
+    {
+      "cells": "Sims!B4:B8",
+      "suspicion": "Four cells of column B read Inputs column E while the others look the value up in New CEA directly.",
+      "why_dismissed": "Inputs column E is itself the lookup of the same New CEA row for the same country (B2 is =Inputs!E2), so the two routes give the same value."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "As with the other wide data-like units, unit.py is not practical here (500 columns); a per-row pattern summary across columns, which is what I scripted, would make such units readable.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
