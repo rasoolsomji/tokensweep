@@ -1,0 +1,26 @@
+{
+  "id": "costs-to-all-actors-h32-grant-size-typed",
+  "snapshot": "16baacf0cc30",
+  "unit": "costs-to-all-actors-r0002-r0055",
+  "category": "hardcoded-value",
+  "cells": ["Costs to all actors!H32"],
+  "claim": "'Grant size' in Costs to all actors!H32 is a typed 1,000,000 tagged 'input', where every other copy of the grant size in the workbook reads Inputs!H20, so the children vaccinated in I35:M35 will not follow a change to the grant size.",
+  "evidence": [
+    {"cell": "Costs to all actors!H32", "value": 1000000},
+    {"cell": "Costs to all actors!G32", "value": "input"},
+    {"cell": "Inputs!H20", "value": 1000000},
+    {"cell": "Children vaccinated!H49", "formula": "=Inputs!H20"},
+    {"cell": "LeverageFunging!H8", "formula": "=Inputs!H20"},
+    {"cell": "CEA!H8", "formula": "=Inputs!H20"},
+    {"cell": "Costs to all actors!I35", "formula": "=$H32/I27"}
+  ],
+  "expected": "A reference to the grant size on the Inputs tab, as the 'input' tag in G32 says and as Children vaccinated!H49, LeverageFunging!H8 and CEA!H8 have.",
+  "proposed_fix": [{"cell": "Costs to all actors!H32", "formula": "=Inputs!H20"}],
+  "explanation": "The Key defines the type tag 'input' as 'A value pulled from the \"Inputs\" sheet'. Row 32 carries that tag, and the grant size is entered once, in Inputs!H20 (the target's own description of the model says so, and the three other tabs that show it all read that cell). Costs to all actors!H32 is the one copy that is typed. It is the only entered number in rows 2 to 55 of this tab; every other input row here (15, 16, 21 to 23, 39, 42 to 44) is a formula into Inputs. H32 feeds I35:M35, 'Total additional children vaccinated if we make the grant'. The two values agree today, so this is a slip that changes nothing until the grant size is edited. I ran whence.py on the cell: the only matches in the source workbooks are unrelated (an arbitrary cohort of 1,000,000 in the repetitive savings model), so the value was not taken from a cited analysis.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today (H32 equals Inputs!H20), and nothing reads I35:M35. recalc.py --set 'Inputs!H20=2000000': Children vaccinated!I50:M50 double (I50 70232.18455 -> 140464.3691) and LeverageFunging!H8 goes 1000000 -> 2000000, while Costs to all actors!H32 stays 1000000 and I35:M35 do not move (I35 71036.02897 -> 71036.02897). With H32 =Inputs!H20 they would double with the rest."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
