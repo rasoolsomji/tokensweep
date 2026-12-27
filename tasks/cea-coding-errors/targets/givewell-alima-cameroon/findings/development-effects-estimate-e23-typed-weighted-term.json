@@ -1,0 +1,61 @@
+{
+  "id": "development-effects-estimate-e23-typed-weighted-term",
+  "snapshot": "f33d0d057335",
+  "unit": "development-effects-estimate-r0001-r0058",
+  "category": "hardcoded-value",
+  "cells": [
+    "Development effects estimate!E23"
+  ],
+  "claim": "The weighted development benefit for the ANC column is a typed 0.04, while the other four columns of the row are weight times ratio; the ANC weight times its ratio is 0.2117 x 0.15 = 0.0318.",
+  "evidence": [
+    {
+      "cell": "Development effects estimate!A23",
+      "value": "Weighted development benefits (as a proportion of under-5 mortality benefit)"
+    },
+    {
+      "cell": "Development effects estimate!E23",
+      "value": 0.04
+    },
+    {
+      "cell": "Development effects estimate!B23",
+      "formula": "=B22*B20"
+    },
+    {
+      "cell": "Development effects estimate!F23",
+      "formula": "=F22*F20"
+    },
+    {
+      "cell": "Development effects estimate!E22",
+      "formula": "=E21/SUM(B21:F21)"
+    },
+    {
+      "cell": "Development effects estimate!E22",
+      "value": 0.211702893
+    },
+    {
+      "cell": "Development effects estimate!E20",
+      "value": 0.15
+    },
+    {
+      "cell": "Development effects estimate!B24",
+      "value": 0.189666418
+    }
+  ],
+  "expected": "E23 should be =E22*E20 = 0.0318, like the SMC, ORS/Z, azithromycin and CMAM columns.",
+  "proposed_fix": [
+    {
+      "cell": "Development effects estimate!E23",
+      "formula": "=E22*E20"
+    }
+  ],
+  "explanation": "Row 23 turns each comparison programme's development benefit (row 20, as a proportion of under-5 mortality benefit) into its contribution to the total by multiplying by the programme's weight in row 22. Four of the five cells are that formula. The ANC cell holds the number 0.04. With the ANC weight now at 21.2% and its ratio at 15%, the product is 3.18%, so the typed figure is a quarter too high; it would be right for a weight of about 27%, which suggests it was typed when the weights were different and not updated when the beneficiary numbers behind row 21 changed. The total in B24 feeds the development-effects uplift in the population-level and consultation-type estimates and the simple CEA.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with E23 set to =E22*E20: B24 0.189666418 -> 0.181421852; 'Population level BOTEC'!B27 9.566708003 -> 9.514502866 (-0.55%), 'Consultation type BOTEC'!B45 8.439004652 -> 8.380521089 (-0.69%), 'Simple CEA for CA'!D40 7.956198039 -> 7.907154593 (-0.62%). 'People treated BOTEC'!B37 does not use development effects."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
