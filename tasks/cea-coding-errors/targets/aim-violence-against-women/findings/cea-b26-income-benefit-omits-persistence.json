@@ -1,0 +1,61 @@
+{
+  "id": "cea-b26-income-benefit-omits-persistence",
+  "snapshot": "81c28eb13935",
+  "unit": "cea-r0001-r0048",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA!B26"
+  ],
+  "claim": "The income benefit of the programme multiplies the benefit per year free from violence by the first-year reduction only (B12), while the health benefit is counted on the total years free from violence, which include the persistence into a second year (B14). The income gained in the second year is left out.",
+  "evidence": [
+    {
+      "cell": "CEA!A14",
+      "value": "Total years free from IPV "
+    },
+    {
+      "cell": "CEA!B14",
+      "formula": "=B12*(1+B13)"
+    },
+    {
+      "cell": "CEA!A25",
+      "value": "Income benefit from each year free from IPV"
+    },
+    {
+      "cell": "CEA!A26",
+      "value": "Income benefit from program"
+    },
+    {
+      "cell": "CEA!B26",
+      "formula": "=B12*B25"
+    },
+    {
+      "cell": "CEA!B20",
+      "formula": "=B12*B19"
+    },
+    {
+      "cell": "CEA!B21",
+      "formula": "=(B14-B12)*B19"
+    },
+    {
+      "cell": "CEA!B31",
+      "formula": "=B4/B14"
+    }
+  ],
+  "expected": "B26 should use the total years free from violence, =B14*B25 (-0.00123 in place of -0.00085).",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B26",
+      "formula": "=B14*B25"
+    }
+  ],
+  "explanation": "Row 14 is the programme's total effect in years free from violence: the first-year reduction plus 45% of it retained the year after. The health side uses all of it (B20 for the first year, B21 for the rest, together B14 x B19), and so does the cost per year free from violence in B31. Row 25 is the income benefit 'from each year free from IPV', so the programme's income benefit is that figure times the same number of years. B26 multiplies it by B12 instead, the first-year reduction, so the second year's income benefit is missing while its health benefit is counted. Nothing on the sheet suggests income was meant to be treated more cautiously than health.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B26 set to =B14*B25: B29 -0.02732917854 -> -0.0277101587 and the per-participant result B30 -421.4733442 -> -415.6786109 dollars per DALY (1.37% closer to zero). B53 counts health only and is unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
