@@ -12,6 +12,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | unknown | `Summary!AE13, Summary!AE17:AE19` | [Two notes on the FCT (Abuja) column say the Nigeria-national cost per supplement is used for Abuja in the CEA, but the column computes Abuja's own estimate (0.613 against the national 0.704) and that is the figure the vi](#summary-ae13-fct-not-national-estimate) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Supplements delivered!G116` | [G116 (children receiving VAS by administrative data, Cote d'Ivoire 2022 routine delivery in round 2) multiplies its target population by the administrative coverage of row 114 (0.59, the round-1 routine row) instead of i](#supplements-delivered-g116-reads-row-114-coverage) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Supplements delivered!H296` | [The median for all surveyed locations starts at H5, excluding the first three Burkina Faso regions in H2:H4 if coverage estimates are entered for them.](#supplements-delivered-h296-skips-first-three-regions) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Nigeria (national)!C13, Nigeria (national)!C18` | [Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.](#nigeria-national-c13-grants-counted-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Summary!B17:B22` | [The country averages still skip Madagascar in both the value and weight arrays after its former placeholder was replaced with its own costs, funding shares and positive delivery weight.](#summary-b17-madagascar-weight-omitted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Burkina Faso!B4, Cameroon!B4, Cote dIvoire!B4, DRC!B4, Guine` | [B4 on the 17 location tabs dates the capsule price to 2022–23, although C4 uses the average price index from January 2022 through June 2024.](#burkina-faso-b4-capsule-price-period) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Burkina Faso!B60, Burkina Faso!E60, Burkina Faso!B64` | [Burkina Faso rows 60 and 64 attribute the allocation and cost per supplement solely to the World Bank even though the amount allocated in C64 includes USAID.](#burkina-faso-b60-omits-usaid) | 1 confirm, 0 refute, 0 unclear |
@@ -25,7 +26,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Supplements delivered!D7, Supplements delivered!D19, Supplem` | [The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.](#supplements-delivered-d7-allocation-uses-target-population) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!E15:E27` | [All 13 distinct population entries for Burkina Faso round 2 in 2022 cite the same three source cells D30–D32.](#supplements-delivered-e15-short-population-citation) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!E97:E102` | [The source notes for all three Mali regional populations cite one cell per round, K3 for the first and K4 for the second, although each round has three distinct counts.](#supplements-delivered-e97-mali-regional-source-cells) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Nigeria (national)!C13, Nigeria (national)!C18` | [Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.](#nigeria-national-c13-grants-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Madagascar!B17` | [Madagascar B17 describes grants in Kenya while C17 totals the Madagascar column of the spending table.](#madagascar-b17-grants-labelled-kenya) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -142,6 +142,43 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Supplements delivered!H296` → `=MEDIAN(H2:H291)`
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. The data rows of Supplements delivered run from row 2 to row 291, and three summary cells sit under them. H293 ('Average in all locations in which we have surveys') and H294 (the count of rows with no coverage survey) both take H2:H291. H296 ('Median in all locations in which we have surveys') takes H5:H291 in both places the range appears. Rows 2 to 4 are ordinary data rows: Centre-Est, Centre-Ouest and Centre-Sud, the first three of the thirteen regions of Burkina Faso's 2022 first round (rows 2 to 14); row 5, Haut-Bassins, is the fourth region of the same round and marks no boundary. Elsewhere on the tab the Burkina Faso median in column I is taken from row 2 (MEDIAN(H$2:H$66)). So H5 is a wrong first cell, and I can find no reading of the label under which three regions of one round are meant to be left out; there is no note on G296 or H296. It changes nothing today because H2:H14 all hold the text 'No coverage survey', which MEDIAN ignores: I computed the median of the 65 numeric entries of H2:H291 directly from the snapshot and it is 0.85 over either range. The finding is right and latent is the right label, with two remarks on its weight. First, it only bites if survey results are entered for rows 2 to 4, a 2022 round, which is possible but not likely. Second, H296 is read by nothing (trace.py shows no readers), and the medians that do feed the cost estimates are the per-country ones in column I, which are not affected. So this is a correct, small observation about a display statistic. A side note on the formula: the IF(NOT(ISTEXT(range)), ...) wrapper in H293 and H296 does not filter anything (the stored results show the functions already skip the text cells), so the proposed plain MEDIAN(H2:H291) is equivalent to the wrapper with the corrected range.
+
+### nigeria-national-c13-grants-counted-twice
+
+**Confirmed once** · category `double-count` · impact `latent` · author confidence `medium` · cells `Nigeria (national)!C13, Nigeria (national)!C18`
+
+**Claim.** Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.
+
+**Evidence.**
+
+- `Nigeria (national)!B13`: `value "Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Nigeria"`
+- `Nigeria (national)!C12`: `=SUM('Helen Keller spending'!$K$61:$K$67)`
+- `Nigeria (national)!C13`: `=SUM('Helen Keller spending'!K70)`
+- `Nigeria (national)!C15`: `=SUM(C12:C14)`
+- `Nigeria (national)!C17`: `=SUM('Helen Keller spending'!L16:L22)`
+- `Nigeria (national)!C18`: `='Helen Keller spending'!L25`
+- `Nigeria (national)!C20`: `=SUM(C17:C19)`
+- `Helen Keller spending!A61`: `value 'Sub Agreements'`
+- `Helen Keller spending!K67`: `value 0`
+- `Helen Keller spending!K68`: `value 6286130`
+- `Helen Keller spending!K69`: `value 827024`
+- `Helen Keller spending!K70`: `=7113154+300000`
+- `Helen Keller spending!A16`: `value 'Sub Agreements'`
+- `Helen Keller spending!L23`: `value 2728907`
+- `Helen Keller spending!L24`: `value 444539`
+- `Helen Keller spending!L25`: `value 3773446`
+- `Niger!C13`: `=SUM('Helen Keller spending'!$J$50:$J$60,'Helen Keller spending'!$J$69)`
+- `Niger!C18`: `=SUM('Helen Keller spending'!K5:K15,'Helen Keller spending'!K24)`
+
+**Expected.** Deduct C12 from the first period's country total and C17 from the second's, preserving the Abuja additions.
+
+**Explanation.** K70 is the first period's direct and indirect total plus $300,000 for Abuja. Likewise L25 includes the second period's direct and indirect spending and $600,000 for Abuja. The notes explain the need to keep these additions. The direct spending block includes the subagreement rows in each period. Neighboring Niger excludes them from other costs before adding them as grants. Nigeria adds the grant lines to the inclusive totals. Present zeros in K61:K67 and blanks in L16:L22 conceal the overlap. A revised breakdown separating some monitoring subagreements, as reported elsewhere (e.g. Guinea), should leave the overall budget unchanged.
+
+**Impact basis.** recalc.py leaves Summary M13 at 0.7041515304 with the fix today. Reclassify $100,000 and $50,000 from direct monitoring to monitoring subagreements at unchanged country totals (K60=1914205, K67=100000, L15=1061444, L22=50000 in Helen Keller spending). Unfixed C22 rises from 12491250.93 to 12641250.93, C33 from 0.700924698 to 0.7082774849, Summary M13 from 0.7041515304 to 0.7093983861. With both deductions all three stay at baseline. Shares still round to 70%, 10% and 20%. In givewell-vas, copying the hypothetical uncorrected M13 to Anambra Inputs S18 changes Main CEA S153 from 1.370433022 to 1.358750002 and S174 from 55005.779 to 55478.73843. No effect with the corrected figure.
+
+**Proposed fix.** `Nigeria (national)!C13` → `='Helen Keller spending'!K70-C12`; `Nigeria (national)!C18` → `='Helen Keller spending'!L25-C17`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Re-derived from the snapshot without reading other reviews. Nigeria (national)!C12 sums the Sub Agreements rows ('Helen Keller spending'!K61:K67, all 0) and C13, labelled 'other direct and indirect costs', reads the grand total K70; C15 adds the two. K70 is =7113154+300000, and 7113154 is K68+K69 (6286130+827024), where the typed K68 equals the sum of K50:K67 to within 1 (K50:K60 add to 6286129 and K61:K67 to 0), so the total C13 reads already contains whatever sits in the Sub Agreements rows. The second period is built the same way: C17 sums L16:L22 (blank) and C18 reads the total L25. I checked rows 12, 13, 17 and 18 in every other country tab: Burkina Faso, Cameroon, Cote dIvoire, DRC, Guinea, Mali and Niger (and Madagascar for the second period) all take 'other' costs as the direct rows above Sub Agreements plus the indirect row, for example Niger!C13 =SUM(J50:J60, J69), so that grants are added once. For Niger the same arithmetic holds (J50:J60 plus J61:J67 gives the typed J68 = 3009443), which confirms that the totals include sub agreements. Nigeria is the only country tab that pairs a live grants line with the inclusive total. The likely reason is the Abuja addition, which exists only in the total cells (notes on K70 and L25), and the proposed fix keeps it. Innocent explanations considered: the Nigerian state tabs (Adamawa to FCT) also read a single total in rows 13 and 18, but their grants cells in rows 12 and 17 are typed zeros that read nothing (for example Adamawa!C12 and C17), so nothing can be added twice there unless someone types a figure in; and no note on the Nigeria tab says grants are deliberately excluded or included. So the facts and the fix are right. Two qualifications. First, nothing is wrong today, and the trigger is a revision of pasted actuals for closed periods (or reuse of the layout for a later period in which Nigeria has sub agreements), which is less likely to be revised than an entered parameter; 'latent' is the right size but at the weak end of it. Second, 'wrong-reference' (C13 and C18 read a total that their label and the sister tabs say should exclude grants) describes it at least as well as 'double-count', since no amount is counted twice at present.
 
 ### summary-b17-madagascar-weight-omitted
 
@@ -486,41 +523,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Notes have no numeric dependents. Recalc.py reproduces Mali C25 of 9612303.062 and C27 of 8651072.756 and Summary I13 of 0.8722898502. Correcting the references in the notes leaves those amounts and VAS Inputs O18 unchanged.
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** Read the notes on rows 97 to 105 of 'Supplements delivered' in snapshot/notes and the values in snapshot/cells. For round 1 of 2022 the note on E97 (shared with E99) and the note on E98 all cite 'Mali_2022 tab, cell K3'; for round 2 the notes on E100 (shared with E102) and E101 all cite 'cell K4'. The three cells of each round hold three different typed numbers: Kayes 817,712, Koulikoro 1,035,973, Segou 981,775. One cell of the report cannot be the source of three different regional populations, so as citations these notes cannot be right for at least two of the three regions in each round, whatever the report contains. The neighbouring rows show what the notes should look like and what K3 probably is: the 2023 round 1 notes (E103 to E105) cite 'cells D9-D12' for the regional figures, and the notes on C103 and E104 refer to 'the total target population given in cell K3' of that year's tab. So in this report's layout column K carries the round total and column D the regional figures; the 2022 notes appear to point at the total (or were filled down from one note) where regional cells were meant. The Koulikoro notes add that the figure excludes Kolokani 'rather than the combined number given in cell D14' (D34 for round 2), which again places the regional figures in column D, not K. The October 2023 coverage report is not in the snapshot, so I could not open the Mali_2022 tab to name the right cells; that is the reason for medium confidence, and the finding rightly proposes no specific addresses. The numbers themselves are not questioned: the notes are on typed inputs and rewording them changes nothing. label-mismatch (a note that misdescribes where its cell's value comes from) and impact none are right.
-
-### nigeria-national-c13-grants-counted-twice
-
-**Unreviewed** · category `double-count` · impact `latent` · author confidence `medium` · cells `Nigeria (national)!C13, Nigeria (national)!C18`
-
-**Claim.** Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.
-
-**Evidence.**
-
-- `Nigeria (national)!B13`: `value "Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Nigeria"`
-- `Nigeria (national)!C12`: `=SUM('Helen Keller spending'!$K$61:$K$67)`
-- `Nigeria (national)!C13`: `=SUM('Helen Keller spending'!K70)`
-- `Nigeria (national)!C15`: `=SUM(C12:C14)`
-- `Nigeria (national)!C17`: `=SUM('Helen Keller spending'!L16:L22)`
-- `Nigeria (national)!C18`: `='Helen Keller spending'!L25`
-- `Nigeria (national)!C20`: `=SUM(C17:C19)`
-- `Helen Keller spending!A61`: `value 'Sub Agreements'`
-- `Helen Keller spending!K67`: `value 0`
-- `Helen Keller spending!K68`: `value 6286130`
-- `Helen Keller spending!K69`: `value 827024`
-- `Helen Keller spending!K70`: `=7113154+300000`
-- `Helen Keller spending!A16`: `value 'Sub Agreements'`
-- `Helen Keller spending!L23`: `value 2728907`
-- `Helen Keller spending!L24`: `value 444539`
-- `Helen Keller spending!L25`: `value 3773446`
-- `Niger!C13`: `=SUM('Helen Keller spending'!$J$50:$J$60,'Helen Keller spending'!$J$69)`
-- `Niger!C18`: `=SUM('Helen Keller spending'!K5:K15,'Helen Keller spending'!K24)`
-
-**Expected.** Deduct C12 from the first period's country total and C17 from the second's, preserving the Abuja additions.
-
-**Explanation.** K70 is the first period's direct and indirect total plus $300,000 for Abuja. Likewise L25 includes the second period's direct and indirect spending and $600,000 for Abuja. The notes explain the need to keep these additions. The direct spending block includes the subagreement rows in each period. Neighboring Niger excludes them from other costs before adding them as grants. Nigeria adds the grant lines to the inclusive totals. Present zeros in K61:K67 and blanks in L16:L22 conceal the overlap. A revised breakdown separating some monitoring subagreements, as reported elsewhere (e.g. Guinea), should leave the overall budget unchanged.
-
-**Impact basis.** recalc.py leaves Summary M13 at 0.7041515304 with the fix today. Reclassify $100,000 and $50,000 from direct monitoring to monitoring subagreements at unchanged country totals (K60=1914205, K67=100000, L15=1061444, L22=50000 in Helen Keller spending). Unfixed C22 rises from 12491250.93 to 12641250.93, C33 from 0.700924698 to 0.7082774849, Summary M13 from 0.7041515304 to 0.7093983861. With both deductions all three stay at baseline. Shares still round to 70%, 10% and 20%. In givewell-vas, copying the hypothetical uncorrected M13 to Anambra Inputs S18 changes Main CEA S153 from 1.370433022 to 1.358750002 and S174 from 55005.779 to 55478.73843. No effect with the corrected figure.
-
-**Proposed fix.** `Nigeria (national)!C13` → `='Helen Keller spending'!K70-C12`; `Nigeria (national)!C18` → `='Helen Keller spending'!L25-C17`
 
 ### madagascar-b17-grants-labelled-kenya
 
