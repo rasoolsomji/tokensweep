@@ -1,0 +1,49 @@
+{
+  "id": "development-effects-estimate-b24-stray-f2-in-total",
+  "snapshot": "f33d0d057335",
+  "unit": "development-effects-estimate-r0001-r0058",
+  "category": "wrong-reference",
+  "cells": [
+    "Development effects estimate!B24"
+  ],
+  "claim": "The total of the five weighted development benefits in row 23 also adds cell F2, an empty cell in the unrelated table at the top of the tab.",
+  "evidence": [
+    {
+      "cell": "Development effects estimate!A24",
+      "value": "Total development benefits (as a proportion of under-5 mortality benefit)"
+    },
+    {
+      "cell": "Development effects estimate!B24",
+      "formula": "=B23+C23+D23+E23+F2+F23"
+    },
+    {
+      "cell": "Development effects estimate!B24",
+      "value": 0.189666418
+    },
+    {
+      "cell": "Development effects estimate!C1",
+      "value": "Proportion, all under-5 conditions"
+    },
+    {
+      "cell": "Development effects estimate!A2",
+      "value": "Under-5 Malaria"
+    }
+  ],
+  "expected": "B24 should be the sum of row 23 only, =SUM(B23:F23).",
+  "proposed_fix": [
+    {
+      "cell": "Development effects estimate!B24",
+      "formula": "=SUM(B23:F23)"
+    }
+  ],
+  "explanation": "B24 adds B23, C23, D23, E23 and F23, the five weighted benefits, and between the last two it also adds F2. Row 2 belongs to the table of beneficiaries by condition at the top of the tab, which uses columns A to D; F2 is empty, so it adds nothing today (0.0729 + 0.0171 + 0.0573 + 0.04 + 0.0023 = 0.1897, the stored value). The reference looks like a slip of the hand while typing F23. If anything were ever entered in F2, for example a note column or a sixth comparison programme laid out above, it would be added to the development-effects share that three of the result tabs use.",
+  "impact": {
+    "size": "latent",
+    "basis": "F2 has no value, so B24 is unchanged by removing the reference (0.189666418) and no result moves."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
