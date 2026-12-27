@@ -10,12 +10,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | latent | `Summary through Dec 2023!I45` | [The 2023 average of '% disbursement days where a vaccine was reported as given but there was a stockout' (I45) weights the months by incentives disbursed (row 4); the 2020, 2021, 2022 and overall cells of the same row we](#summary-i45-weighted-by-disbursements) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Summary through Dec 2023!J14, Summary through Dec 2023!J16` | [Two of the 'Since March 2020' averages stop at December 2022: J14 (retention, measles 1) and J16 (infants with one BCG scar) read the source months through column AO and weights through AJ, while every other row of the c](#summary-j14-overall-average-stops-at-2022) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `Summary through Dec 2023!B19` | [The note on Summary through Dec 2023!B19 says all supply metrics exclude rotavirus even though the summary displays rotavirus stockouts and uses all-vaccine series that include rotavirus.](#summary-b19-rotavirus-exclusion-note) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Summary through Dec 2023!E35:J35` | [The average fare for disbursements with nonzero costs weights each monthly fare by all disbursements, giving free trips weight in a mean that excludes them.](#summary-e35-nonzero-transport-weights) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Summary through Dec 2023!E28` | [Summary through Dec 2023!E28 reports vaccine runouts per 100 sessions as the percentage of sessions with a runout, counting some affected sessions more than once.](#summary-e28-runouts-versus-sessions) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Summary through Dec 2023!H49` | [H49 divides the April–December 2022 average of paused clinics by the January–December average of operational clinics, overstating the share paused during the observed months.](#summary-h49-misaligned-clinic-months) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Summary through Dec 2023!I18:J18` | [I18 and J18 count December 2023's 608,998 disbursements in their denominators despite a missing duplicate-enrollment rate in BA15.](#summary-i18-missing-december-as-zero) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Mid 2020 results !A73, Mid 2020 results !A76, Summary throug` | [The trial labels in A73 and A76 and the summary label in D26 describe sessions with any indirect vaccine stockout, but the series counts only sessions without a simultaneous direct vaccine stockout.](#mid-2020-results-a73-indirect-only-sessions) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Summary through Dec 2023!B19` | [The note on Summary through Dec 2023!B19 says all supply metrics exclude rotavirus even though the summary displays rotavirus stockouts and uses all-vaccine series that include rotavirus.](#summary-b19-rotavirus-exclusion-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Summary through Dec 2023!E8` | [The heading calls column E results during the trial even though E16 and E17 come entirely from a June–October 2020 survey conducted after the endline.](#summary-e8-post-trial-comparators) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -71,6 +71,30 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): confirmed, high confidence (a later review by this model replaces it; not counted).** I matched the summary and source months by date. At row 14 the complete series contains 46 pairs, and at row 16 it contains 44 because H11 and I11 are empty. In both cases I includes all twelve months of 2023 but J stops immediately before those observations. The overall header has no such cutoff and the paired indicators J13 and J17 include the year.
 
 > **Review (gpt-6): confirmed, high confidence.** I independently found the J16 truncation comparing the overall scar result against the annual data used for cost per infant. I then verified J14 as well. J8 explicitly includes December 2023. The May 2020 start for scars is explained in the notes, but the last source and weight cells both have date 44896 (December 2022). I14 and I16 use the omitted 2023 records. Extending both ends to the December 2023 columns while retaining the two different start dates aligns them with J13 and J17.
+
+### summary-b19-rotavirus-exclusion-note
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Summary through Dec 2023!B19`
+
+**Claim.** The note on Summary through Dec 2023!B19 says all supply metrics exclude rotavirus even though the summary displays rotavirus stockouts and uses all-vaccine series that include rotavirus.
+
+**Evidence.**
+
+- `Summary through Dec 2023!B19`: `value 'Supply-side issues'`
+- `Summary through Dec 2023!D27`: `value '% of disbursement sessions with stockout of rota vaccine'`
+- `Summary through Dec 2023!I27`: `value 13.16057598`
+- `Summary through Dec 2023!I24`: `=sumproduct('Source Indicators through Dec 2'!AP26:BA26,$AK$5:$AV$5)/sum($AK$5:$AV$5)*100`
+- `Summary through Dec 2023!I28`: `=sumproduct('Source Indicators through Dec 2'!$AP33:$BA33,$AK$5:$AV$5)/sum($AK$5:$AV$5)*100`
+- `Source Indicators through Dec 2!D26`: `value 'Stockouts of BCG, Hep B, OPV, PENTA, PCV, IPV, Measles, YF, Rota'`
+- `Source Indicators through Dec 2!D33`: `value 'Runouts of BCG, Hep B, OPV, PENTA, PCV, IPV, Measles, YF, Rota'`
+
+**Expected.** Update the section note to identify the separate rotavirus measure and the inclusion of rotavirus in the all-vaccine session indicators following rollout. Distinguish these from the historical trial baseline.
+
+**Explanation.** While following the old supply series to the summary I checked the note's comparability claim against the actual later inputs. The note says rotavirus data are excluded from all metrics and their use will be considered in future reviews. Row 27 already reports these stockouts, and H27 and J27 document their start in September 2022. Even if the author meant only the other rows, I24 and I28 directly weight rows 26 and 33 of the source. Both source definitions expressly list Rota. The formulas contain no exclusion. The trial dates predate introduction, so the note misleads a reader comparing periods.
+
+**Impact basis.** The section note has no computational role. Correcting it leaves the 2023 figures of 28.24942215% for any stockout, 13.16057598% for rotavirus stockouts and 6.623647688% for any runout unchanged.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** The note on B19 says two things: rotavirus vaccine data are excluded from all metrics calculated here, and rotavirus stockout data will be considered in future monitoring reviews. I checked each against the workbook. (1) The second statement is out of date on its face: row 27 of the same section reports the share of sessions with a rotavirus vaccine stockout for 2022, 2023 and overall (H27, I27, J27), with notes on H27 and J27 giving the months covered. Source rows 31 and 32 supply it. (2) For the first statement I looked for anything in the workbook that removes rotavirus from the all-vaccine rows and found nothing: Summary rows 24 and 28 are plain weighted averages of 'Source Indicators through Dec 2' rows 26 and 33, whose specifications in column D list Rota among the vaccines counted, and rows 21 to 23 average source rows 28 to 30, which carry no specification. A search of both tabs and their notes for 'exclud' returns only the B19 note itself. So the reader is told the series exclude rotavirus while the only definition in the workbook says they include it. Limits of what I could establish: the numbers themselves do not show whether rotavirus stockouts are inside the 'ANY' series. I compared the monthly values around the vaccine's introduction (source columns AJ to AO, July to December 2022): the any-stockout share is 24.8%, 37.3%, 42.7%, 30.1%, 42.1%, 52.7% while the rotavirus share goes from nothing to 6.2%, 17.0%, 31.3%, 33.8%, and the rotavirus share never exceeds the any-stockout share, which is consistent with inclusion but does not prove it. It remains possible that New Incentives supplied series without rotavirus and that column D's wording is generic; in that case the stale side would be D26 and D33 and not the note. Either way the note and the definitions cannot both be right, and the sentence about future reviews is superseded by row 27, so I agree the note misleads as it stands. I would word the claim a little more cautiously than the finding does: the workbook's own definitions say the all-vaccine series include rotavirus; the workbook cannot show that they do. Category and impact (none) are right. Medium confidence for that reason.
 
 ### summary-e35-nonzero-transport-weights
 
@@ -208,28 +232,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** C73 sums G in the trial months. In all 29 months G equals all stockout sessions B minus direct stockout sessions D, and summary F26:J26 explicitly implement that same subtraction in the later periods. A session with both kinds is subtracted. This is not just a theoretical distinction. In March 2019 row 51 shows 80 affected sessions, all 80 with direct stockouts, and seven indirect stockouts, but G is zero. Rows 52, 56 and 60 also have positive H and zero G. Thus at least four distinct sessions with indirect stockouts are absent from the 110. The total of individual stockouts in H cannot substitute for a count of sessions. The consistent residual definition across years supports retaining that metric and correcting its labels.
 
 **Impact basis.** Changing these labels has no numerical effect. As a check on the distinction, setting C73 to the conservative lower bound of 114 for an inclusive count gives C76 and Summary E26 of 0.4618189184 instead of 0.4456147458 in recalc.py. This is not an estimate of the unknown total or a proposed value. Neither rate is used by the model.
-
-### summary-b19-rotavirus-exclusion-note
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Summary through Dec 2023!B19`
-
-**Claim.** The note on Summary through Dec 2023!B19 says all supply metrics exclude rotavirus even though the summary displays rotavirus stockouts and uses all-vaccine series that include rotavirus.
-
-**Evidence.**
-
-- `Summary through Dec 2023!B19`: `value 'Supply-side issues'`
-- `Summary through Dec 2023!D27`: `value '% of disbursement sessions with stockout of rota vaccine'`
-- `Summary through Dec 2023!I27`: `value 13.16057598`
-- `Summary through Dec 2023!I24`: `=sumproduct('Source Indicators through Dec 2'!AP26:BA26,$AK$5:$AV$5)/sum($AK$5:$AV$5)*100`
-- `Summary through Dec 2023!I28`: `=sumproduct('Source Indicators through Dec 2'!$AP33:$BA33,$AK$5:$AV$5)/sum($AK$5:$AV$5)*100`
-- `Source Indicators through Dec 2!D26`: `value 'Stockouts of BCG, Hep B, OPV, PENTA, PCV, IPV, Measles, YF, Rota'`
-- `Source Indicators through Dec 2!D33`: `value 'Runouts of BCG, Hep B, OPV, PENTA, PCV, IPV, Measles, YF, Rota'`
-
-**Expected.** Update the section note to identify the separate rotavirus measure and the inclusion of rotavirus in the all-vaccine session indicators following rollout. Distinguish these from the historical trial baseline.
-
-**Explanation.** While following the old supply series to the summary I checked the note's comparability claim against the actual later inputs. The note says rotavirus data are excluded from all metrics and their use will be considered in future reviews. Row 27 already reports these stockouts, and H27 and J27 document their start in September 2022. Even if the author meant only the other rows, I24 and I28 directly weight rows 26 and 33 of the source. Both source definitions expressly list Rota. The formulas contain no exclusion. The trial dates predate introduction, so the note misleads a reader comparing periods.
-
-**Impact basis.** The section note has no computational role. Correcting it leaves the 2023 figures of 28.24942215% for any stockout, 13.16057598% for rotavirus stockouts and 6.623647688% for any runout unchanged.
 
 ### summary-e8-post-trial-comparators
 
