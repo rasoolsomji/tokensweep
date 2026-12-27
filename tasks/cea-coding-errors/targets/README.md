@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 387 |
-| Units audited by two model families | 301 of 387 |
-| Findings | 317 |
+| Units audited by two model families | 303 of 387 |
+| Findings | 319 |
 | Confirmed twice | 70 |
 | Confirmed once | 192 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 35 |
+| Unreviewed | 37 |
 
 ## Models
 
@@ -56,7 +56,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-smc-cost-cote-divoire`](givewell-support-smc-cost-cote-divoire/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Côte d'Ivoire in 2025-2027, 2024 (public) | `givewell-smc` | 1 | 6 of 6 | 6 of 6 | 4 | 1 of 4 |
 | [`givewell-support-smc-cost-mozambique`](givewell-support-smc-cost-mozambique/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Mozambique in 2025/26-2026/27 (January 2025) (public) | `givewell-smc` | 1 | 8 of 8 | 7 of 8 | 7 | 5 of 7 |
 | [`givewell-support-smc-cost-south-sudan`](givewell-support-smc-cost-south-sudan/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in South Sudan in 2023-2025 (public) | `givewell-smc` | 1 | 5 of 5 | 5 of 5 | 4 | 0 of 4 |
-| [`givewell-support-smc-cost-uganda`](givewell-support-smc-cost-uganda/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Uganda in 2025-2026 (April 2025) (public) | `givewell-smc` | 1 | 9 of 9 | 8 of 9 | 7 | 1 of 7 |
+| [`givewell-support-smc-cost-uganda`](givewell-support-smc-cost-uganda/README.md) | GiveWell's projection of Malaria Consortium's cost per SMC cycle administered in Uganda in 2025-2026 (April 2025) (public) | `givewell-smc` | 1 | 9 of 9 | 9 of 9 | 7 | 1 of 7 |
 | [`givewell-support-smc-malaria-burden`](givewell-support-smc-malaria-burden/README.md) | GiveWell's analysis of malaria burden in SMC-eligible countries (June 2025) (public) | `givewell-smc` | 1 | 18 of 18 | 18 of 18 | 26 | 10 of 26 |
 | [`givewell-support-smc-vaccine-adjustment`](givewell-support-smc-vaccine-adjustment/README.md) | GiveWell, Malaria mortality adjustments due to vaccine rollout (public) | `givewell-smc` | 1 | 3 of 3 | 3 of 3 | 6 | 0 of 6 |
 | [`givewell-support-subnational-burden-2024`](givewell-support-subnational-burden-2024/README.md) | GiveWell, subnational analysis of malaria burden, Nov 2024 (public) | `givewell-itn-2026` | 1 | 7 of 7 | 7 of 7 | 2 | 1 of 2 |
@@ -66,7 +66,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-vas-baseline-coverage`](givewell-support-vas-baseline-coverage/README.md) | GiveWell, Analysis of baseline VAS coverage, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 1 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-codelivery-coverage`](givewell-support-vas-codelivery-coverage/README.md) | Counterfactual VAS coverage estimates for codelivery grant, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 1 of 1 | 2 | 0 of 2 |
 | [`givewell-support-vas-cost-chad`](givewell-support-vas-cost-chad/README.md) | GiveWell, Nutrition International cost per supplement estimates for Chad, 2024 (public) | `givewell-vas` | 1 | 5 of 5 | 5 of 5 | 2 | 0 of 2 |
-| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 33 of 33 | 26 of 33 | 15 | 0 of 15 |
+| [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 33 of 33 | 27 of 33 | 17 | 0 of 17 |
 | [`givewell-support-vas-cost-nutrition-international-2022`](givewell-support-vas-cost-nutrition-international-2022/README.md) | Nutrition International rough cost per supplement estimates [2022] (public) | `givewell-vas` | 1 | 3 of 3 | 3 of 3 | 1 | 0 of 1 |
 | [`givewell-support-vas-counterfactual-coverage`](givewell-support-vas-counterfactual-coverage/README.md) | GiveWell, Updates to counterfactual coverage of VAS, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 1 of 1 | 1 | 0 of 1 |
 | [`givewell-support-vas-deficiency-surveys`](givewell-support-vas-deficiency-surveys/README.md) | GiveWell's analysis of recent vitamin A deficiency surveys, 2024 v2 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
