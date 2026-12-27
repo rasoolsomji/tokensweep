@@ -1,0 +1,68 @@
+{
+  "id": "madagascar-b17-grants-labelled-kenya",
+  "snapshot": "f3ab467045d8",
+  "unit": "madagascar-r0001-r0041",
+  "category": "label-mismatch",
+  "cells": [
+    "Madagascar!B17"
+  ],
+  "claim": "Madagascar B17 describes grants in Kenya while C17 totals the Madagascar column of the spending table.",
+  "evidence": [
+    {
+      "cell": "Madagascar!B17",
+      "value": "Helen Keller's mid 2023-mid-2024 actual expenses on government grants for program implemenation in Kenya"
+    },
+    {
+      "cell": "Madagascar!C17",
+      "formula": "=SUM('Helen Keller spending'!$I$16:$I$22)"
+    },
+    {
+      "cell": "Madagascar!B18",
+      "value": "Helen Keller's mid 2023-mid-2024 actual expenses on other direct and indirect costs for Madagascar"
+    },
+    {
+      "cell": "Madagascar!B20",
+      "value": "Helen Keller's total mid 2023-mid 2024 spending in Madagascar"
+    },
+    {
+      "cell": "Madagascar!C20",
+      "formula": "=SUM(C17:C19)"
+    },
+    {
+      "cell": "Helen Keller spending!H4",
+      "value": "Kenya"
+    },
+    {
+      "cell": "Helen Keller spending!I4",
+      "value": "Madagascar"
+    },
+    {
+      "cell": "Helen Keller spending!I16",
+      "value": 3670
+    },
+    {
+      "cell": "Helen Keller spending!I18",
+      "value": 20548
+    },
+    {
+      "cell": "Helen Keller spending!I19",
+      "value": 304322
+    },
+    {
+      "cell": "Helen Keller spending!I22",
+      "value": 19368
+    }
+  ],
+  "expected": "Identify Madagascar as the country in B17. Keep C17 as written.",
+  "proposed_fix": [],
+  "explanation": "The July 2023 to June 2024 finance table separates Kenya (H4) from Madagascar (I4). The nonzero entries in I16:I22 sum to 347908, whereas H16:H22 sum to 2219. C18 and C19 use I for the rest of Madagascar spending, and C20 includes C17 in the Madagascar total. No other location template calls these Kenya grants, and no note indicates an intentional cross-country allocation.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the B17 text changes. recalc.py gives C17 = 347908, C20 = 1250302.597, C33 = 0.783306434 and Summary H13 = 0.8289748553. The formulas and the value copied to vitamin A Inputs N18 are unaffected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
