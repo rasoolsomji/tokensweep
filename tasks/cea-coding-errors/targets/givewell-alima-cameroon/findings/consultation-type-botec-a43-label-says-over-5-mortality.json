@@ -1,0 +1,49 @@
+{
+  "id": "consultation-type-botec-a43-label-says-over-5-mortality",
+  "snapshot": "f33d0d057335",
+  "unit": "consultation-type-botec-r0001-r0045",
+  "category": "label-mismatch",
+  "cells": [
+    "Consultation type BOTEC!A43"
+  ],
+  "claim": "Row 43 is labelled 'Units of value per dollar spent on ALIMA's program, from reductions in over-5 mortality', but the cell divides total adjusted value from neonatal, under-5 and over-5 deaths by the grant.",
+  "evidence": [
+    {
+      "cell": "Consultation type BOTEC!A43",
+      "value": "Units of value per dollar spent on ALIMA's program, from reductions in over-5 mortality"
+    },
+    {
+      "cell": "Consultation type BOTEC!B43",
+      "formula": "=B39/B42"
+    },
+    {
+      "cell": "Consultation type BOTEC!A39",
+      "value": "Total adjusted units of value from ALIMA's program"
+    },
+    {
+      "cell": "Consultation type BOTEC!B39",
+      "formula": "=(B35*B22)+(B36*B23)+(B37*B24)"
+    },
+    {
+      "cell": "Population level BOTEC!A25",
+      "value": "Units of value per dollar spent on ALIMA's program"
+    }
+  ],
+  "expected": "The label should read 'Units of value per dollar spent on ALIMA's program', as the same row does in 'Population level BOTEC'.",
+  "proposed_fix": [
+    {
+      "cell": "Consultation type BOTEC!A43",
+      "value": "Units of value per dollar spent on ALIMA's program"
+    }
+  ],
+  "explanation": "B43 is B39 over B42. B39 is the total adjusted value of the programme: neonatal, under-5 and over-5 deaths averted, each times its moral weight. Over-5 deaths are 2,209 of its 48,102 units, under 5%. The label says the figure is value per dollar 'from reductions in over-5 mortality', which would be about 0.0012 per dollar, not the 0.0253 shown; it reads like a label carried over from a row about over-5s. The value is the right one for the next row, which divides it by the benchmark to give the result.",
+  "impact": {
+    "size": "none",
+    "basis": "Label text only. B43 (0.02531701396) and B45 (8.439004652) are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

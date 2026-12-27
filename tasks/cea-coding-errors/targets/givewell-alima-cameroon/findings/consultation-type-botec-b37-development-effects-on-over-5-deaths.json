@@ -1,0 +1,69 @@
+{
+  "id": "consultation-type-botec-b37-development-effects-on-over-5-deaths",
+  "snapshot": "f33d0d057335",
+  "unit": "consultation-type-botec-r0001-r0045",
+  "category": "logic-slip",
+  "cells": [
+    "Consultation type BOTEC!B37"
+  ],
+  "claim": "The uplift for development effects, which is defined as a proportion of under-5 mortality benefit, is applied to over-5 deaths averted as well; the other two places that use it (Population level BOTEC and Simple CEA for CA) apply it to under-5 value only.",
+  "evidence": [
+    {
+      "cell": "Consultation type BOTEC!A37",
+      "value": "Over-5 deaths averted, after discounts + adjustments"
+    },
+    {
+      "cell": "Consultation type BOTEC!B37",
+      "formula": "=B21*(100%+B28)*(100%+B29)*(100%+B30)*(100%+B31)*(100%+B32)*(100%+B33)"
+    },
+    {
+      "cell": "Consultation type BOTEC!A32",
+      "value": "Adjustment: additional impact through dev effects"
+    },
+    {
+      "cell": "Consultation type BOTEC!B32",
+      "formula": "='Development effects estimate'!B24"
+    },
+    {
+      "cell": "Development effects estimate!A20",
+      "value": "Development benefits as a proportion of under-5 mortality benefit"
+    },
+    {
+      "cell": "Population level BOTEC!A13",
+      "value": "Units of value from development effects, as a proportion of value from under-5 mortality effects"
+    },
+    {
+      "cell": "Population level BOTEC!B14",
+      "formula": "=B12*(100%+B13)"
+    },
+    {
+      "cell": "Population level BOTEC!B25",
+      "formula": "=(B23+B14)/B3"
+    },
+    {
+      "cell": "Simple CEA for CA!D20",
+      "formula": "=D16*(100%+D19)"
+    },
+    {
+      "cell": "Consultation type BOTEC!B37",
+      "value": 30.26270473
+    }
+  ],
+  "expected": "B37 should leave out the (100%+B32) term: 27.05 x 0.9 x 0.8 x 0.95 x 1.25 x 1.1 = 25.44 over-5 deaths after adjustments, not 30.26.",
+  "proposed_fix": [
+    {
+      "cell": "Consultation type BOTEC!B37",
+      "formula": "=B21*(100%+B28)*(100%+B29)*(100%+B30)*(100%+B31)*(100%+B33)"
+    }
+  ],
+  "explanation": "B32 is 'Development effects estimate'!B24, 19%, built in that tab from rows headed 'Development benefits as a proportion of under-5 mortality benefit': it is later-life income gains for children whose health improves, expressed as a share of the value of under-5 deaths averted. Rows 35, 36 and 37 apply one formula to neonatal, under-5 and over-5 deaths alike, so over-5 deaths averted (mostly adults treated for malaria and infections, and mothers at delivery) are also raised by 19% for development effects. The workbook's other two estimates treat the same parameter differently: 'Population level BOTEC' multiplies under-5 value by (100% + development effects) in row 14 and adds over-5 value without it in row 25, and 'Simple CEA for CA', which restates this tab, applies it to under-5 value in D20 and not to over-5 value in D29. So the same number is used with two meanings within the workbook, and the one in B37 does not fit its definition.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with the (100%+B32) term removed from B37: B37 30.26270473 -> 25.43797511, B39 48102.32652 -> 47750.12126, 'Consultation type BOTEC'!B45 8.439004652 -> 8.377214256 (-0.73%). 'Simple CEA for CA'!D40 does not change."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
