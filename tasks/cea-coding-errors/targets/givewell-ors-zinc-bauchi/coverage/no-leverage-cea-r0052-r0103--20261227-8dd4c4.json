@@ -1,0 +1,36 @@
+{
+  "unit": "no-leverage-cea-r0052-r0103",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "Read every row 52:103 in both columns and said what each formula computes against its label: rows 56, 58, 59, 60 (with the definitions of B4, B25, B49 and B50 they read, which I read in rows 4 to 50), 63, 64, 66, 67, 70, 72, 73, 76, 77, 78, 82, 85, 86, 87, 89, 92, 94, 95, 96 and 100 to 103. Followed the cross-tab references: 'Moral weights'!$B$7, 'Development effects'!$E$10, Supplementary!$D$5 and SUM('Adjustments for excluded effect'!$I:$I); for the last I read the whole of that tab's column I and confirmed that only I17:I19 hold numbers and that they add to the stored 0.00472443837, so the whole-column sum picks up nothing extra. Typed values: B53 (0.93) against the quotation in D53; B71 (0.092067) against the cited source, where it equals the mean of the nine Nigerian state columns of row 117 of the Malaria Consortium tab in sources/1otZFJSMM8 (0.0920674); B80 (0.43) against 'Malaria simple model'!J14 in sources/1GgT3Ro61l (0.4341, rounded); the 335/100000 benchmark in rows 67, 89 and 96 against the README. Ran compare.py on A52:D103 of this tab against the same range of CEA (208 pairs, 0 differ) and on A1:D166 (664 pairs, the only differences are the heading in A1 and the wording of the label in A50), which matches the statement in A1 that this version is unchanged from the main CEA.",
+  "not_checked": "Did not audit rows outside 52:103 beyond reading what my rows reference. Did not check the values behind Supplementary!D5, 'Moral weights'!B7 or 'Development effects'!E10. B54, B55 and B81 are judgement values with no source to compare. Because the unit is cell-for-cell identical to CEA!A52:D103, this pass adds little that an audit of that CEA unit would not.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "No_leverage_CEA!A96",
+      "suspicion": "The label says 'after downside adjustments' but the only adjustment applied between rows 89 and 96 is the excluded-effects factor in row 92, which is positive.",
+      "why_dismissed": "Wording carried over from GiveWell's template; the formula is the intended one and the same label is in CEA. An imprecise label, not a misleading one."
+    },
+    {
+      "cells": "No_leverage_CEA!C76:C78",
+      "suspicion": "Column C lowers diarrhoea deaths for wider rotavirus vaccination (C45), but the DALY rate in C76 is the same as B76, so DALYs averted in C78 equal B78.",
+      "why_dismissed": "C77 is a ratio (C60/C58) that the vaccine adjustment cancels out of, and applying the unadjusted DALY rate in the at-scale scenario is a modelling simplification, not a mechanical slip I can demonstrate."
+    },
+    {
+      "cells": "No_leverage_CEA!B102:C102",
+      "suspicion": "Mechanical lead 3b: row 102 'Domestic government' reads row 31 'Cost to government' although row 110 carries the same label.",
+      "why_dismissed": "Row 102 is the government's expenditure in the cost breakdown and row 31 is that cost; row 110 belongs to a later block. The reference is right."
+    },
+    {
+      "cells": "No_leverage_CEA!B66:C67, No_leverage_CEA!B85:C85, No_leverage_CEA!B89:C89, No_leverage_CEA!B103:C103",
+      "suspicion": "Nothing reads these results.",
+      "why_dismissed": "Rows 66 and 67 say so in column D ('Not used in calculations, for interpretation only'); rows 85, 89 and 103 are display subtotals whose formulas are right."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "No problems with the instructions. The unit duplicates CEA rows 52:103 exactly; the picker could note when a unit is a verbatim copy of another so that the two audits are not counted as independent coverage of different formulas.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

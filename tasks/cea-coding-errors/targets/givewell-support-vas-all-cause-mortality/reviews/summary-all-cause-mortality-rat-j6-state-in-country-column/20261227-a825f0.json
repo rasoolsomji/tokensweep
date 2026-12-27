@@ -1,0 +1,33 @@
+{
+  "finding": "summary-all-cause-mortality-rat-j6-state-in-country-column",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the Summary tab. Row 6 ('DHS/MICS surveys, Nigerian states') holds one formula across C:AI and AK that looks the column header up in the list of Nigerian states by name only ('Estimated ACM in Nigeria'!$A$7:$A$43 = C$1). Two columns are headed 'Niger': J, which sits among the countries (C:J read the national GBD and IGME tables in rows 3 and 4 and the 'Country' rows of Other mortality estimates in rows 5 and 11), and AA, which sits among the Nigerian states (K:AE read 'Estimated ACM in Nigeria' and the 'State' rows). The name-only lookup therefore returns Niger State's survey estimate, 0.08097797798, in both J6 and AA6, while every other country column in row 6 shows a dash. The authors met the mirror image of this collision and handled it: AA5 is a typed dash whose note reads 'Inserting null value as identical names for Niger state and Niger the country is causing formula errors'. J6 is the same problem in the other direction and was not given the same treatment, so I am confident it is unintended, and the proposed fix (a dash in J6) matches what they did in AA5. I looked for a reason the value might belong in J6 and found none: row 6 is defined as Nigerian states, and the country Niger's own survey figure is already in J5 (0.11821 from Other mortality estimates row 12). On size: nothing changes today because J7 takes J5 first, and J11 is 0 for the country in any case. For a result to be affected, the national survey figure would have to be missing while the national survey weight was switched on, which the sheet's own logic makes unlikely (the weight is given only when a recent survey exists). 'Latent' is therefore right but remote; what is wrong today is only that J6 displays a state's figure in a country column.",
+  "impact_check": "recalc.py with J6 set to a dash: J7 0.11821 -> 0.11821, J13 0.1148511318 -> 0.1148511318, AA13 0.07882543655 -> 0.07882543655. Because recalc.py keeps stored values for the FILTER in J5, I simulated a missing national survey by setting J5 to a dash directly: J7 0.11821 -> 0.08097797798 (Niger State's figure) and J13 unchanged at 0.1148511318 because J11 is 0; with J6 also a dash, J7 -> 0. Only if J11 is also set to 0.4 does a result move without the fix: J13 0.1148511318 -> 0.03398468516.",
+  "evidence": [
+    {
+      "cell": "Summary All-cause Mortality Rat!J6",
+      "value": 0.08097797798
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!AA6",
+      "value": 0.08097797798
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!AA5",
+      "value": "-"
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!J7",
+      "formula": "=IF(ISNUMBER(J5),J5,IF(ISNUMBER(J6),J6,0))"
+    },
+    {
+      "cell": "Summary All-cause Mortality Rat!J11",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
