@@ -1,0 +1,37 @@
+{
+  "finding": "nigeria-national-c13-grants-counted-twice",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the snapshot without reading other reviews. Nigeria (national)!C12 sums the Sub Agreements rows ('Helen Keller spending'!K61:K67, all 0) and C13, labelled 'other direct and indirect costs', reads the grand total K70; C15 adds the two. K70 is =7113154+300000, and 7113154 is K68+K69 (6286130+827024), where the typed K68 equals the sum of K50:K67 to within 1 (K50:K60 add to 6286129 and K61:K67 to 0), so the total C13 reads already contains whatever sits in the Sub Agreements rows. The second period is built the same way: C17 sums L16:L22 (blank) and C18 reads the total L25. I checked rows 12, 13, 17 and 18 in every other country tab: Burkina Faso, Cameroon, Cote dIvoire, DRC, Guinea, Mali and Niger (and Madagascar for the second period) all take 'other' costs as the direct rows above Sub Agreements plus the indirect row, for example Niger!C13 =SUM(J50:J60, J69), so that grants are added once. For Niger the same arithmetic holds (J50:J60 plus J61:J67 gives the typed J68 = 3009443), which confirms that the totals include sub agreements. Nigeria is the only country tab that pairs a live grants line with the inclusive total. The likely reason is the Abuja addition, which exists only in the total cells (notes on K70 and L25), and the proposed fix keeps it. Innocent explanations considered: the Nigerian state tabs (Adamawa to FCT) also read a single total in rows 13 and 18, but their grants cells in rows 12 and 17 are typed zeros that read nothing (for example Adamawa!C12 and C17), so nothing can be added twice there unless someone types a figure in; and no note on the Nigeria tab says grants are deliberately excluded or included. So the facts and the fix are right. Two qualifications. First, nothing is wrong today, and the trigger is a revision of pasted actuals for closed periods (or reuse of the layout for a later period in which Nigeria has sub agreements), which is less likely to be revised than an entered parameter; 'latent' is the right size but at the weak end of it. Second, 'wrong-reference' (C13 and C18 read a total that their label and the sister tabs say should exclude grants) describes it at least as well as 'double-count', since no amount is counted twice at present.",
+  "impact_check": "Fix alone (C13 ='Helen Keller spending'!K70-C12, C18 ='Helen Keller spending'!L25-C17): Nigeria (national)!C22 12491250.93 -> 12491250.93, Summary!M13 0.7041515304 -> 0.7041515304. The author's test, moving 100000 from K60 to K67 and 50000 from L15 to L22 with the typed totals unchanged, without the fix: Nigeria (national)!C12 0 -> 100000, C15 8252923.451 -> 8352923.451, C17 0 -> 50000, C20 4238327.481 -> 4288327.481, C22 12491250.93 -> 12641250.93 (+1.2%), Summary!M13 0.7041515304 -> 0.7093983861 (+0.745%). The same test with the fix: C22 and Summary!M13 stay at 12491250.93 and 0.7041515304. I did not repeat the second step into the vitamin A model, since no number changes today.",
+  "evidence": [
+    {
+      "cell": "Nigeria (national)!C13",
+      "formula": "=SUM('Helen Keller spending'!K70)"
+    },
+    {
+      "cell": "Nigeria (national)!C12",
+      "formula": "=SUM('Helen Keller spending'!$K$61:$K$67)"
+    },
+    {
+      "cell": "Helen Keller spending!K70",
+      "formula": "=7113154+300000"
+    },
+    {
+      "cell": "Helen Keller spending!K68",
+      "value": 6286130
+    },
+    {
+      "cell": "Niger!C13",
+      "formula": "=SUM('Helen Keller spending'!$J$50:$J$60,'Helen Keller spending'!$J$69)"
+    },
+    {
+      "cell": "Cameroon!C13",
+      "formula": "=SUM('Helen Keller spending'!D50:D60,'Helen Keller spending'!D69)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
