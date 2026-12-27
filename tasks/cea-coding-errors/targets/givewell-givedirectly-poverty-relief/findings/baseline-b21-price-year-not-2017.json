@@ -1,0 +1,74 @@
+{
+  "id": "baseline-b21-price-year-not-2017",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "baseline-r0001-r0049",
+  "category": "unit-mismatch",
+  "cells": [
+    "Baseline!B16:F16",
+    "Baseline!B20:F21",
+    "Baseline!B12:F12"
+  ],
+  "claim": "Rows 20 and 21 divide local-currency consumption by the 2017 exchange rate and the 2017 PPP conversion factor and label the result '2017 PPP', but the local-currency amounts are in the prices of other years (row 12: 2021, 2019, 2019, 2014 and 2010) and no formula reads row 12, so no price adjustment to 2017 is ever made.",
+  "evidence": [
+    {
+      "cell": "Baseline!A12",
+      "value": "Year prices are expressed in"
+    },
+    {
+      "cell": "Baseline!B12",
+      "value": 2021
+    },
+    {
+      "cell": "Baseline!E12",
+      "value": 2014
+    },
+    {
+      "cell": "Baseline!F12",
+      "value": 2010
+    },
+    {
+      "cell": "Baseline!B14",
+      "formula": "=2024-B11"
+    },
+    {
+      "cell": "Baseline!B16",
+      "formula": "=B10*(1+B15)^B14"
+    },
+    {
+      "cell": "Baseline!B19",
+      "formula": "=INDEX(WB!$E$4:$BO$8,MATCH(B$2,WB!$A$4:$A$8,0),MATCH(2017,WB!$E$3:$BO$3,0))"
+    },
+    {
+      "cell": "Baseline!A21",
+      "value": "Bottom quintile annual consumption per capita (2017 PPP)"
+    },
+    {
+      "cell": "Baseline!B21",
+      "formula": "=B16/B19"
+    },
+    {
+      "cell": "Baseline!B35",
+      "value": 1
+    },
+    {
+      "cell": "WB!BC8",
+      "value": 835.645
+    },
+    {
+      "cell": "WB!BJ8",
+      "value": 1219.186
+    }
+  ],
+  "expected": "Before dividing by the 2017 conversion factors, each country's local-currency figure should be brought from the price year in row 12 to 2017 prices (with a consumer price index, which the workbook does not hold), so that rows 20, 21, 33 and 36 are in the units their labels state.",
+  "proposed_fix": [],
+  "explanation": "The tab takes bottom-quintile consumption from each government survey in local currency (row 10), grows it by 1 to 2% a year of real growth from the survey year to 2024 (rows 14 to 16), and converts it with the 2017 official exchange rate (row 18) and the 2017 PPP conversion factor for private consumption (row 19); the year 2017 is typed into both MATCH calls. Row 21 is labelled '(2017 PPP)', and New CEA!A14, which receives the result through rows 33 and 36, is labelled 'Baseline annual consumption per capita (PPP 2017)'. A figure in 2017 PPP dollars needs local currency at 2017 prices. The surveys are not in 2017 prices, and the workbook knows it: row 12, 'Year prices are expressed in', records 2021 for Kenya, 2019 for Malawi and Mozambique, January 2014 for Rwanda and 2009/10 for Uganda, each with a note quoting the survey report (for Uganda: 'Both per adult consumption expenditure and poverty lines are expressed in 2009/2010 prices'). Nothing reads row 12; the growth step uses row 11 (the collection year) and adds only real growth, so row 16 stays in the survey's price year although its label says 2024. The result is that Kenyan shillings at 2021 prices and Ugandan shillings at 2009/10 prices are both divided by 2017 factors: Kenya, Malawi and Mozambique are overstated by their inflation from 2017 to the price year, and Rwanda and Uganda are understated by theirs from the price year to 2017. The workbook's own PPP table shows the gap is not small for Uganda: the conversion factor is 835.645 shillings per international dollar in 2010 and 1219.186 in 2017 (WB!BC8, WB!BJ8), a 46% difference. I looked for signs that this was deliberate and found none: no note says prices were treated as comparable across years, the labels state 2017 units, and the row that would be needed for the correction was researched and entered but left unconnected. Rwanda and Uganda are then multiplied by an ad hoc 1.7 in row 35; their survey figures sit well below the trial figures in row 34, which is what an unadjusted price base would produce, though I cannot show that this is the reason for the factors. For Kenya the ad hoc factor is 1, so the mismatch passes straight into New CEA!B14. The same unadjusted conversion is used for the trial figures in rows 25 to 29 (C27 and E27 multiply nominal dollars of 2019 and 2016 by the 2017 ratio in row 22), which I mention for completeness.",
+  "impact": {
+    "size": "unknown",
+    "basis": "The size depends on a price index for each country that is not in the workbook, so I give the sensitivity instead. recalc.py with Kenya's local-currency figure lowered by one part in eleven (Baseline!B16 set to =B10*(1+B15)^B14/1.1, as if prices had risen 10% between 2017 and the survey's price year): Baseline!B21 and B36 651.9660358 -> 592.6963962 (-9.09%), B22 unchanged at 2.368992384, B49 (poverty gap) 0.1692054338 -> 0.2447322125, New CEA!B66 2.598077218 -> 2.801907905 (+7.85%), New CEA!B68 3.259245046 -> 3.292359945 (+1.02%), New CEA!B69 unchanged. Kenya's price year (2021, an assumption according to the note on B12) is four years after 2017; I expect Kenya's cumulative inflation over those years to exceed 10% (my recollection, not a figure in the workbook), in which case the correction would be larger than this illustration. For the other four countries the corrected survey figure would be multiplied by the judgement factors in row 35, which are judgement values, so the effect on their results cannot be read off mechanically."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
