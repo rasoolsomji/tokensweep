@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 1392 |
-| Units audited by two model families | 332 of 1392 |
-| Findings | 324 |
+| Units audited by two model families | 333 of 1392 |
+| Findings | 325 |
 | Confirmed twice | 70 |
 | Confirmed once | 192 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 42 |
+| Unreviewed | 43 |
 
 ## Models
 
@@ -149,7 +149,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-amf-mortality-2022`](givewell-support-amf-mortality-2022/README.md) | Copy of AMF mortality calculations supplemental spreadsheet [April 2022] | `givewell-smc`, `givewell-itn-2026` | 2 | 4 of 4 | 0 of 4 | 1 | 0 of 1 |
 | [`givewell-support-household-multiplier`](givewell-support-household-multiplier/README.md) | Estimating multiplier for benefits experienced by other household members (public) | `givewell-smc`, `givewell-itn-2026` | 2 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
 | [`givewell-support-net-usage-gbd-2021`](givewell-support-net-usage-gbd-2021/README.md) | GBD 2021 - Net usage estimates | `givewell-itn-2026` | 2 | 3 of 3 | 0 of 3 | 0 | 0 of 0 |
-| [`givewell-support-pbo-content-decline`](givewell-support-pbo-content-decline/README.md) | GW's Analysis of PBO content declines relative to standard nets, December 2024 | `givewell-itn-2026` | 2 | 3 of 3 | 0 of 3 | 2 | 0 of 2 |
+| [`givewell-support-pbo-content-decline`](givewell-support-pbo-content-decline/README.md) | GW's Analysis of PBO content declines relative to standard nets, December 2024 | `givewell-itn-2026` | 2 | 3 of 3 | 1 of 3 | 3 | 0 of 3 |
 | [`givewell-support-smc-coverage-in-trials`](givewell-support-smc-coverage-in-trials/README.md) | SMC coverage in RCTs | `givewell-smc` | 2 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
 | [`givewell-support-smc-coverage-surveys`](givewell-support-smc-coverage-surveys/README.md) | GiveWell's summary of Malaria Consortium SMC Coverage Surveys [2022] (public) | `givewell-smc` | 2 | 21 of 21 | 1 of 21 | 19 | 6 of 19 |
 | [`givewell-support-smc-indirect-effects`](givewell-support-smc-indirect-effects/README.md) | GW's analysis of the indirect effects of Malaria Consortium's SMC programs relative to Cisse et al. 2016 (public) | `givewell-smc` | 2 | 2 of 2 | 0 of 2 | 2 | 2 of 2 |
