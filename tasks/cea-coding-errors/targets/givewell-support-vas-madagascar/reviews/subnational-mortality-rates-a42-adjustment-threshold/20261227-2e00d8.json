@@ -1,0 +1,29 @@
+{
+  "finding": "subnational-mortality-rates-a42-adjustment-threshold",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read the notes on A31 and A42 and the two formulas. Row 31 is a ratio (C31 = C30/C29), and its note says values above 1 mean higher mortality in the targeted regions and values below 1 lower, which is right for a ratio. Row 42 is the same comparison expressed as a change, D42 = D41/D40 - 1, currently -0.069, and its note repeats the sentence from row 31: 'A value >1 implies that mortality is higher in HKI-targeted regions compared to the national average, whereas a value <1 implies mortality in HKI-targeted regions is lower.' For a quantity with 1 subtracted the dividing line is 0, not 1: mortality 20% above the national average gives +0.2, which the note would classify as lower. So the note states the wrong threshold for the cell it is on; it was copied from row 31 when the subtraction was added. The value itself and its use are not in question (the vitamin A model takes the adjustment as a negative percentage, in line with the formula). I looked for a reading in which the note refers to the ratio D41/D40 before the subtraction; it is attached to the row whose result is the shifted figure and says 'a value', so the reader will apply it to what the row shows. Category and impact (none) are right.",
+  "impact_check": "By hand: D41/D40 - 1 = 33.43428196/35.90909091 - 1 = -0.0689, the stored D42; at D41 = 1.2 x D40 the formula returns +0.2, below the note's threshold of 1 although mortality is higher. The note feeds nothing, so correcting it changes no number.",
+  "evidence": [
+    {
+      "cell": "Subnational mortality rates!D42",
+      "formula": "=D41/D40-1"
+    },
+    {
+      "cell": "Subnational mortality rates!C31",
+      "formula": "=C30/C29"
+    },
+    {
+      "cell": "Subnational mortality rates!D40",
+      "value": 35.90909091
+    },
+    {
+      "cell": "Subnational mortality rates!D41",
+      "value": 33.43428196
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
