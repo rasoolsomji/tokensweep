@@ -1,0 +1,77 @@
+{
+  "id": "1-b-alt-georgia-cea-b59-health-discount-rate-4-percent-not-1-4",
+  "snapshot": "a488a9577424",
+  "unit": "1-b-alt-georgia-cea-r0051-r0103",
+  "category": "stale-value",
+  "cells": [
+    "1.b ALT. Georgia CEA!B59"
+  ],
+  "claim": "The discount rate for health impacts, a row labelled '[fixed]' in both country tabs, is 1.4% in the Indonesia tab and 4% in the Georgia tab. It is a method setting, not a country figure, and no note explains the difference. Because the benefit is counted for ever, the rate decides most of the result: at 4% Georgia's benefits are worth about half of what they are at the 1.4% used for Indonesia.",
+  "evidence": [
+    {
+      "cell": "1.b ALT. Georgia CEA!A59",
+      "value": "Discount rate, for impacts per person [fixed]"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B59",
+      "value": 0.04
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!A59",
+      "value": "Discount rate, for impacts per person [fixed]"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B59",
+      "value": 0.014
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B101",
+      "formula": "=B59+B9-(B98+B99)"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B101",
+      "value": 0.05383573476
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B101",
+      "value": 0.02783573476
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B80",
+      "formula": "=IF(B78=\"ongoing\", B77/B$59, B77*((1-(1-B$59)^B78))/(B$59)) *(1-B$59)^(B79)"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B17",
+      "value": 0.04
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B17",
+      "value": 0.04
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B132",
+      "value": 17.06598755
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B132",
+      "value": 839.31945
+    }
+  ],
+  "expected": "The same health discount rate in both tabs. With the Indonesia tab's 1.4%, Georgia's effective rate in B101 is 2.78% instead of 5.38%, and its result is 35.8 DALYs per 1,000 dollars instead of 17.1.",
+  "proposed_fix": [
+    {
+      "cell": "1.b ALT. Georgia CEA!B59",
+      "value": 0.014
+    }
+  ],
+  "explanation": "The two tabs are the same model row for row, and the cells that differ are country inputs: wages, firms, DALY rates, GDP, population. Row 59 is not of that kind. Its label marks it as fixed, the cost discount rate above it (B17) is 4% in both tabs, and the rows that were deliberately left at Indonesia's values in the Georgia tab say so in their labels (rows 98 and 99). 4% is the value of the cost discount rate and looks like the template's starting value left in place when the Indonesia tab was set to 1.4%. The rate enters twice: in B80 for the one-year delay, and in B101, where it is added to the 2% yearly chance of the policy arriving anyway and netted against growth to give the rate at which the endless stream of people reached is valued (B110). Raising B101 from 2.78% to 5.38% roughly halves that stream. As it stands the alternative country is compared with the main one on a different discounting basis, which makes Georgia look about half as cost-effective as the model's own method for Indonesia would. I cannot tell from the workbook which of the two rates the authors intend, only that one model uses both; the fix shown assumes the main tab is right.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with Georgia B59 set to 0.014: B101 0.05383573476 -> 0.02783573476, B110 61997073.91 -> 126585910.9, cost per DALY B131 58.59608165 -> 27.93809912 (-52.3%), B132 17.06598755 -> 35.79341586 (+110%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
