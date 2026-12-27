@@ -1,0 +1,57 @@
+{
+  "id": "summary-e28-runouts-versus-sessions",
+  "snapshot": "4fabe352e024",
+  "unit": "mid-2020-results-r0001-r0093",
+  "category": "unit-mismatch",
+  "cells": [
+    "Summary through Dec 2023!E28"
+  ],
+  "claim": "Summary through Dec 2023!E28 reports vaccine runouts per 100 sessions as the percentage of sessions with a runout, counting some affected sessions more than once.",
+  "evidence": [
+    {
+      "cell": "Summary through Dec 2023!D28",
+      "value": "% of disbursement sessions with runouts of any vaccine"
+    },
+    {
+      "cell": "Summary through Dec 2023!E28",
+      "formula": "='Mid 2020 results '!C69"
+    },
+    {
+      "cell": "Mid 2020 results !C69",
+      "formula": "=C63/$C$65*100"
+    },
+    {
+      "cell": "Mid 2020 results !C63",
+      "formula": "=SUM('Source vaccine supply (12)'!D7:D1837)"
+    },
+    {
+      "cell": "Mid 2020 results !C65",
+      "value": 24685
+    },
+    {
+      "cell": "Source vaccine supply (12)!D1836",
+      "value": 3
+    },
+    {
+      "cell": "Source Indicators through Dec 2!B33",
+      "value": "% disbursements days with ANY runouts"
+    }
+  ],
+  "expected": "For E28 count each clinic session with a positive runout count once and divide by all 24,685 disbursement sessions, expressed as a percentage. Retain the event rate in Mid 2020 results C69.",
+  "proposed_fix": [
+    {
+      "cell": "Summary through Dec 2023!E28",
+      "formula": "=COUNTIF('Source vaccine supply (12)'!D7:D1837,\">0\")/'Mid 2020 results '!C65*100"
+    }
+  ],
+  "explanation": "I followed C69 to its summary consumer. C69 correctly answers its own question about runouts per 100 days. E28 instead compares the trial with later shares of days affected, sourced from indicator row 33. The 1,831 clinic and date pairs in the trial extract are unique. Of those, 362 have at least one runout and 88 have multiple runouts, giving 515 events. D1836, for example, records three on one clinic day. As a cross-check, counting positive stockout records in the adjacent column reproduces all 29 monthly session counts in Source vaccine supply (22) and their total of 1,597. Summing that column instead gives 2,017 events. Summary rows 21 and 24 expressly distinguish these two measures for stockouts.",
+  "impact": {
+    "size": "latent",
+    "basis": "With COUNTIF on the positive runout counts, recalc.py gives Summary through Dec 2023 E28 of 1.466477618 instead of 2.086287219, a decrease of 0.620 percentage points. E28 has no formula readers. Summary I34 and Source Indicators through Dec 2 X37 stay at 0.6772192557 and 0.8509. No model input takes this rate."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
