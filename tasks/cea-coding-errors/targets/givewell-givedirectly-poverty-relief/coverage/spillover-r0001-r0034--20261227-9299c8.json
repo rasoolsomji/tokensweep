@@ -1,0 +1,36 @@
+{
+  "unit": "spillover-r0001-r0034",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read every row 1:34 of this self-contained check (the README says nothing reads the tab, and trace.py confirms that nothing reads B23 or B27). All 17 formulas were read against their labels and recomputed by hand from the entered values: B5 (10500 x 1871 = 19,645,500); B11, B12 (338 x 2 = 676 per household, 7,098,000 in total); B16, B17 (65000 x 0.67 = 43,550; 65000 - 10500 - 43550 = 10,950); B19, B20 (334 x 2 = 668; 29,091,400); B22, B23 (36,189,400; 1.84); B25, B26, B27 (12,547,500; 48,736,900; 2.48); the shares in B32:B34 (each a component over B26; they add to 1) and the comparison column C32:C34 (0.8 x 0.18, 0.2 and 0.8 x 0.82, which also add to 1 and match the reasoning in column E). Entered values were compared with the quotations beside them in column E: 10,500 households, USD 1871 PPP, median follow-up 19 months, 65,383 households (entered as 65,000), a 67% non-recipient share and the 82%/18% split.",
+  "not_checked": "Egger et al. (2022) is not in sources/, so B8 (338) and B18 (334), cited as Table 1 columns 2 and 3 without a quotation, could not be checked.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Spillover!B10",
+      "suspicion": "The follow-up of 19 months (B9, read by nothing) is entered as 2 years, which is 26% more than 19/12, and every total in the tab scales with it.",
+      "why_dismissed": "The row is labelled 'Timing of follow-up (years, rounded)', so the rounding is stated; this is a back-of-envelope check and the choice is the authors'. With 19/12 the implied multipliers would be about 1.46 and 2.17 instead of 1.84 and 2.48 (my arithmetic, not a recalc.py run), which a reader of 'Roughly checks out' may want to know."
+    },
+    {
+      "cells": "Spillover!B15:B17",
+      "suspicion": "67% is quoted as non-recipients' share of the local population, but 10,500 recipients are only 16% of the 65,000 households, so the three groups in rows 3, 16 and 17 do not correspond to a 67/33 split.",
+      "why_dismissed": "The tab treats the remaining 17% as households far from any recipient (row 17's label says so). Whether the paper's 67% has the same denominator cannot be settled from the workbook; an approximation in a sense check, not a mechanical slip."
+    },
+    {
+      "cells": "Spillover!B14",
+      "suspicion": "65,383 in the quotation is entered as 65,000.",
+      "why_dismissed": "Rounding of an entered value (0.6%); the column is headed BOTEC."
+    },
+    {
+      "cells": "Spillover!C33",
+      "suspicion": "Typed 0.2 where its neighbours are formulas.",
+      "why_dismissed": "It is 1 minus the 0.8 used in C32 and C34; typing it is untidy, not wrong."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
