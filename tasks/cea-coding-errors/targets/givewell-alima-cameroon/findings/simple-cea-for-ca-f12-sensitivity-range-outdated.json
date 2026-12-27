@@ -1,0 +1,64 @@
+{
+  "id": "simple-cea-for-ca-f12-sensitivity-range-outdated",
+  "snapshot": "f33d0d057335",
+  "unit": "simple-cea-for-ca-r0004-r0043",
+  "category": "stale-value",
+  "cells": [
+    "Simple CEA for CA!F12"
+  ],
+  "claim": "F12 reports cost-effectiveness of 4–22 times the benchmark over the 1%–7% mortality range in E12, but the current D40 formula gives 3.40–18.53 times.",
+  "evidence": [
+    {
+      "cell": "Simple CEA for CA!E4",
+      "value": "25th - 75th percentile"
+    },
+    {
+      "cell": "Simple CEA for CA!F4",
+      "value": "CE over this range"
+    },
+    {
+      "cell": "Simple CEA for CA!C12",
+      "value": "Average mortality rate, across conditions (including direct + indirect effects from conditions treated by ALIMA)"
+    },
+    {
+      "cell": "Simple CEA for CA!D12",
+      "formula": "=average('Consultation type BOTEC'!D3:D10)"
+    },
+    {
+      "cell": "Simple CEA for CA!E12",
+      "value": "1% - 7%"
+    },
+    {
+      "cell": "Simple CEA for CA!F12",
+      "value": "4x - 22x"
+    },
+    {
+      "cell": "Simple CEA for CA!D14",
+      "formula": "=D11*D12*D13"
+    },
+    {
+      "cell": "Simple CEA for CA!D16",
+      "formula": "=D15*D14"
+    },
+    {
+      "cell": "Simple CEA for CA!D20",
+      "formula": "=D16*(100%+D19)"
+    },
+    {
+      "cell": "Simple CEA for CA!D40",
+      "formula": "=((D20+D29)*(100%+D32)*(100%+D33)*(100%+D34)*(100%+D35)*(100%+D36)*(100%+D37)/D6)/0.003"
+    }
+  ],
+  "expected": "Refresh the displayed sensitivity interval using the current model, about 3x–19x to whole multiples if the endpoints in E12 are intended. If the intended upper endpoint is 22x, reconcile the mortality assumption as well.",
+  "proposed_fix": [],
+  "explanation": "The column heading describes the cost-effectiveness over the adjacent interval. I substituted all nine rows' endpoints individually. For example the D13 endpoints give 4.70 and 10.81, matching 5x–11x, and the D34 endpoints give 6.96 and 9.95, matching 7x–10x. In row 12 even a mortality rate of 7.5%, allowing half a percentage point for rounding the input, yields only 19.79x. Reaching 22x requires roughly 8.375% with the remaining inputs fixed. There is no note describing a simultaneous change in other assumptions. F12 is text, with no numerical source for whence.py. This check uses the published formulas before any separate age-range fixes.",
+  "impact": {
+    "size": "none",
+    "basis": "Refreshing F12 leaves D40 at 7.956198039 and cannot affect any model formula. recalc.py setting D12 to 0.01, 0.07, 0.075 and 0.08375 separately gives D40 of 3.401182259, 18.53203053, 19.79293455 and 21.99951659 respectively. These runs test the display only."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "finding": "cea-ssa-c84-teacher-cost-multiplied-by-schools-not-teachers",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently comparing the scale-up costs between tabs. SSA B13 prices a teacher. The pilot and at-scale costs use teacher counts B47 and B48, computed from schools times teachers per school. In C84:J84 the school count is used alone and D84 even uses empty B3. There is no indication that only one teacher per school receives materials during scale-up. I retained the existing lag for school counts and matched D84 to the count used in its child term.",
+  "impact_check": "recalc.py restoring B26 in all eight teacher terms and B30 in D84 changes SSA B89 from 33688567.87 to 36277281.23. Summary C4 falls from 57.00521083 to 52.93737152, C5 rises from 46.30678643 to 49.8651151. D4 and D5 become 39.06308226 and 51.11620721 from 41.09700192 and 49.33704288.",
+  "evidence": [
+    {
+      "cell": "CEA (SSA)!A13",
+      "value": "Cost of lesson plans per teacher"
+    },
+    {
+      "cell": "CEA (SSA)!B26",
+      "formula": "=B24/B25"
+    },
+    {
+      "cell": "CEA (SSA)!B47",
+      "formula": "=B26*B29"
+    },
+    {
+      "cell": "CEA (SSA)!B48",
+      "formula": "=B26*B37"
+    },
+    {
+      "cell": "CEA (SSA)!B53",
+      "formula": "=B6+(B38*B12)+(B13*B47)"
+    },
+    {
+      "cell": "CEA (SSA)!B54",
+      "formula": "=(B11*B10)+(B12*B46)+(B13*B48)"
+    },
+    {
+      "cell": "CEA (SSA)!C84",
+      "formula": "=($B$11+($B$12*$B29*$B$24)+($B$13*$B29))*B56"
+    },
+    {
+      "cell": "CEA (SSA)!D84",
+      "formula": "=(($B$11*(D83-1))+($B$12*$B30*$B$24)+($B$13*$B3))*B56"
+    },
+    {
+      "cell": "CEA (SSA)!J84",
+      "formula": "=(($B$11*(J83-1))+($B$12*$B36*$B$24)+($B$13*$B36))*$B$56"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

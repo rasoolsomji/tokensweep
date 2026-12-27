@@ -1,0 +1,41 @@
+{
+  "finding": "people-treated-botec-b29-plus-instead-of-times",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently comparing adjustments with the Simple CEA. Even if the over-five treatment effect is zero the model reports 0.8 deaths averted because B29 adds a dimensionless factor directly to deaths. Under-fives in B11 and the check in B28 multiply both percentages. Changing the operator in B29 removes the spurious intercept and applies the second discount.",
+  "impact_check": "recalc.py setting B23 to zero yields B29 of 0.8 and B35 of 0.01024561404. At actual efficacy, replacing the plus between factors by multiplication changes B29 from 119.238166 to 94.75053281, B30 from 15934.49534 to 20052.65769 and B37 from 7.339714823 to 7.026101275 (−4.27%).",
+  "evidence": [
+    {
+      "cell": "People treated BOTEC!B11",
+      "formula": "=B8*(100%+B9)*(100%+B10)"
+    },
+    {
+      "cell": "People treated BOTEC!B23",
+      "value": 0.4
+    },
+    {
+      "cell": "People treated BOTEC!B25",
+      "formula": "=B24*B23"
+    },
+    {
+      "cell": "People treated BOTEC!B26",
+      "value": -0.33
+    },
+    {
+      "cell": "People treated BOTEC!B27",
+      "value": -0.2
+    },
+    {
+      "cell": "People treated BOTEC!B29",
+      "formula": "=B25*(100%+B26)+(100%+B27)"
+    },
+    {
+      "cell": "People treated BOTEC!B37",
+      "formula": "=B17+B35"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
