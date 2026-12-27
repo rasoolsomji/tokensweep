@@ -1,0 +1,57 @@
+{
+  "id": "number-treated-sense-check-w-hi-b40-total-includes-psychosocial",
+  "snapshot": "f33d0d057335",
+  "unit": "number-treated-sense-check-w-hi-r0001-r0052",
+  "category": "range-error",
+  "cells": [
+    "Number treated sense check w hi!B40"
+  ],
+  "claim": "The total labelled 'exc psycosocial and health education' sums rows 25 to 38, and row 38 is psychosocial care; the 724 psychosocial sessions are included in the total the label says excludes them.",
+  "evidence": [
+    {
+      "cell": "Number treated sense check w hi!A40",
+      "value": "Total number consultations, exc psycosocial and health education"
+    },
+    {
+      "cell": "Number treated sense check w hi!B40",
+      "formula": "=sum(B25:B38)"
+    },
+    {
+      "cell": "Number treated sense check w hi!B40",
+      "value": 28000
+    },
+    {
+      "cell": "Number treated sense check w hi!A38",
+      "value": "Psychosocial care"
+    },
+    {
+      "cell": "Number treated sense check w hi!B38",
+      "value": 724
+    },
+    {
+      "cell": "Number treated sense check w hi!A39",
+      "value": "Health education"
+    },
+    {
+      "cell": "Number treated sense check w hi!A24",
+      "value": "Proportion of total visits, exc psychosocial and health education"
+    }
+  ],
+  "expected": "B40 should stop at row 37, =sum(B25:B37) = 27,276, so that neither psychosocial care (row 38) nor health education (row 39) is in the total.",
+  "proposed_fix": [
+    {
+      "cell": "Number treated sense check w hi!B40",
+      "formula": "=sum(B25:B37)"
+    }
+  ],
+  "explanation": "Rows 25 to 39 list Mokolo's 2024 activity by type. The block heading, the total's label and the label of the cost-per-person row all say psychosocial care and health education are excluded. Health education (row 39) is outside the summed range, but psychosocial care (row 38) is inside it. The total is therefore 28,000 where the medical consultations alone come to 27,276, and every share in column C is taken over the larger figure (the column also shows a share for psychosocial care itself, 2.6%).",
+  "impact": {
+    "size": "latent",
+    "basis": "The README says nothing reads this tab. Within it, recalc.py with B40 set to =sum(B25:B37) gives B40 28000 -> 27276 (-2.59%), the shares in column C up 2.65% (C25 0.1669285714 -> 0.1713594369) and the cost per person in B51 21.136747 -> 21.69778985."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
