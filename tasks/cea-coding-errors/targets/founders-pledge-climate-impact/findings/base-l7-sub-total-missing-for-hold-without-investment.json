@@ -1,0 +1,118 @@
+{
+  "id": "base-l7-sub-total-missing-for-hold-without-investment",
+  "snapshot": "21746e6be6e3",
+  "unit": "base-r0001-r0088",
+  "category": "range-error",
+  "cells": [
+    "Base!L7:M7",
+    "Base!L17:M17"
+  ],
+  "claim": "The sub-total of the investment and behaviour variables (row 7) exists for the 'investing to give later' pair of columns (J and K) but is empty for the 'giving later with a low return' pair (L and M). Row 17 adds row 7 to the cause-area sub-total in all four columns, so for L and M it adds nothing: the low or negative return, the loss rate and the value drift entered in L4:M6 are read by no formula. The scenario 'Hold without investment' in Integrated view (columns G and H, which the main charts plot) is therefore the scenario without behavioural and financial variables under another name: its best guess is identical to column D in every year.",
+  "evidence": [
+    {
+      "cell": "Base!J7",
+      "formula": "=SUMPRODUCT($I4:$I6,J4:J6)"
+    },
+    {
+      "cell": "Base!K7",
+      "formula": "=SUMPRODUCT($I4:$I6,K4:K6)"
+    },
+    {
+      "cell": "Base!L4",
+      "value": 0
+    },
+    {
+      "cell": "Base!L5",
+      "value": 0.001
+    },
+    {
+      "cell": "Base!L6",
+      "value": 0.01
+    },
+    {
+      "cell": "Base!M4",
+      "value": -0.02
+    },
+    {
+      "cell": "Base!M5",
+      "value": 0.002
+    },
+    {
+      "cell": "Base!M6",
+      "value": 0.02
+    },
+    {
+      "cell": "Base!L15",
+      "formula": "=SUMPRODUCT($I10:$I14,L10:L14)"
+    },
+    {
+      "cell": "Base!L17",
+      "formula": "=L15+L7"
+    },
+    {
+      "cell": "Base!L17",
+      "value": 0.095
+    },
+    {
+      "cell": "Base!M17",
+      "formula": "=M15+M7"
+    },
+    {
+      "cell": "Base!M17",
+      "value": -0.0725
+    },
+    {
+      "cell": "Base!K15",
+      "value": -0.0725
+    },
+    {
+      "cell": "Integrated view!G5",
+      "formula": "=Base!L17"
+    },
+    {
+      "cell": "Integrated view!H5",
+      "formula": "=Base!M17"
+    },
+    {
+      "cell": "Integrated view!D5",
+      "formula": "=Base!K15"
+    },
+    {
+      "cell": "Integrated view!H5",
+      "value": -0.0725
+    },
+    {
+      "cell": "Integrated view!D5",
+      "value": -0.0725
+    },
+    {
+      "cell": "Integrated view!H44",
+      "value": 0.1424332297
+    },
+    {
+      "cell": "Integrated view!D44",
+      "value": 0.1424332297
+    }
+  ],
+  "expected": "L7 = 0 - 0.001 - 0.01 = -0.011 and M7 = -0.02 - 0.002 - 0.02 = -0.042, with the same SUMPRODUCT as J7 and K7. The yearly trend is then 8.4% instead of 9.5% (conservative) and -11.45% instead of -7.25% (best guess), and the best-guess value of giving in 2030 relative to 2021 is 0.094 instead of 0.142.",
+  "proposed_fix": [
+    {
+      "cell": "Base!L7",
+      "formula": "=SUMPRODUCT($I4:$I6,L4:L6)"
+    },
+    {
+      "cell": "Base!M7",
+      "formula": "=SUMPRODUCT($I4:$I6,M4:M6)"
+    }
+  ],
+  "explanation": "J7 is =SUMPRODUCT($I4:$I6,J4:J6), written with the direction column anchored so that it can be filled to the right, and K7 follows it. The fill stopped there. L17 and M17 are =L15+L7 and =M15+M7, like J17 and K17, and an empty cell counts as zero, so nothing looks wrong. The three inputs in each of L4:L6 and M4:M6 were plainly meant to be used: they are the only place where 'hold without investment' differs from 'investing to give' (a return of 0% or -2% in place of 7% or 5%, and faster value drift). Because the trend compounds, the gap grows each year. The conclusion the model is built to test, how fast the value of giving falls if money is held, is understated in the best guess.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with the two sub-totals filled in: Integrated view!H5 -0.0725 -> -0.1145 and G5 0.095 -> 0.084; best guess H36 0.4735196115 -> 0.452077214 (-4.53%), H40 0.2308159504 -> 0.1830792199 (-20.7%), H44 0.1424332297 -> 0.09386056136 (-34.1%); conservative G44 0.6346190873 -> 0.5794948723 (-8.69%). Columns C to F are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
