@@ -1,0 +1,69 @@
+{
+  "id": "iron-fortification-cea-e142-funging-typed-beside-formula",
+  "snapshot": "fe3176cec114",
+  "unit": "simple-iron-fortification-cea-r0041-r0066",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Iron fortification CEA!E142:F142"
+  ],
+  "claim": "In the row 'Adjustment for funging', E142 (West Bengal) is a typed -5% while F142 (Madhya Pradesh) is a formula that gives -3.84%; every reference in that formula is $-fixed and it averages the two states' costs, so it yields one figure for both states, and the row should hold the same thing in both columns.",
+  "evidence": [
+    {
+      "cell": "Iron fortification CEA!B142",
+      "value": "Adjustment for funging"
+    },
+    {
+      "cell": "Iron fortification CEA!E142",
+      "value": -0.05
+    },
+    {
+      "cell": "Iron fortification CEA!F142",
+      "formula": "=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1"
+    },
+    {
+      "cell": "Iron fortification CEA!F142",
+      "value": -0.03840828118
+    },
+    {
+      "cell": "NI Cost!A102",
+      "value": "NI \"light touch\" budget"
+    },
+    {
+      "cell": "NI Cost!B102",
+      "formula": "=5000000/16/3"
+    },
+    {
+      "cell": "Iron fortification CEA!E143",
+      "formula": "=(E5/2*0.005)/(E136*(1+E140))*-1"
+    },
+    {
+      "cell": "Iron fortification CEA!F143",
+      "formula": "=(F5/2*0.005)/(F136*(1+F140))*-1"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B64",
+      "formula": "=(135/670*0.25)*-1"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B64",
+      "value": -0.05037313433
+    }
+  ],
+  "expected": "Both columns of row 142 should hold the same construction: the formula now in F142 in both (it is written so that it can be filled across unchanged), or, if the typed -5% is the figure the authors mean to use, that figure in both.",
+  "proposed_fix": [
+    {
+      "cell": "Iron fortification CEA!E142",
+      "formula": "=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1"
+    }
+  ],
+  "explanation": "I came across this while auditing the short model, whose row 64 restates this row. Rows 140 to 143 are the four final adjustments. Rows 140 and 141 are typed and equal in both columns, and row 143 is one formula filled across. Row 142 is the exception: E142 is an entered -0.05 and F142 is a formula. The formula divides the 'NI \"light touch\" budget' (NI Cost!B102, 5,000,000/16/3 = 104,167 per state per year) by the average programme cost per state per year, ($E$5+$F$5)/2/3 = 678,022, and multiplies by 0.25. Nothing in it is specific to Madhya Pradesh: it reads both states' costs through fixed references, so the same formula in E142 would return the same -3.84%. That is what makes the row non-uniform by accident and not by design: a state-specific funging figure would read the state's own cost, and the only note on the row (on B142, a subjective guess based on conversations with other potential donors) draws no distinction between the states. NI Cost!B102 is read by F142 alone. The likely history is that -5% is the result of an earlier version of the same calculation, typed in: the short model still carries that arithmetic as 135/670*0.25 = 5.04% for both states, which rounds to the -5% in E142, and F142 is the later, linked version that was not copied to column E. I cannot prove that order from the workbook, and the opposite reading (the typed -5% is the intended figure and F142 is a leftover trial) cannot be excluded; under either reading one of the two cells is not what the row is meant to hold, and I give the effect of both. whence.py on E142 finds only unrelated -0.05 entries in other workbooks; the row cites confidential conversations, so the typed value cannot be checked against a source. I propose filling F142's formula into E142 because it is the version tied to the inputs and is anchored for filling.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with E142 set to F142's formula: E142 -0.05 -> -0.03840828118; Iron fortification CEA!E144 10.85196934 -> 10.984383 (+1.22%); F144 unchanged at 10.83129203. Under the opposite reading, recalc.py with F142 set to -0.05: F144 10.83129203 -> 10.70072383 (-1.21%); E144 unchanged. Simple iron fortification CEA!B66:C66 do not move in either run (10.84770698, 10.69652088) because that tab types its own funging figure (filed separately as simple-iron-fortification-cea-b64-funging-typed-not-linked)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
