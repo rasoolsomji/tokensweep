@@ -1,0 +1,33 @@
+{
+  "id": "main-cea-i99-chad-typed-over-input",
+  "snapshot": "9d5ea519462f",
+  "unit": "coverage-r0001-r0053",
+  "category": "hardcoded-value",
+  "cells": [
+    "Main CEA!I99",
+    "Inputs!I162"
+  ],
+  "claim": "Main CEA!I99 (Chad, 'Indirect malaria deaths per direct malaria death') holds a typed 0.5, while every other cell of row 99 reads Inputs row 162; Chad's entered input Inputs!I162 = 0.75401 is read by nothing. I99 should be =Inputs!I162.",
+  "evidence": [
+    {"cell": "Main CEA!I2", "value": "Chad"},
+    {"cell": "Main CEA!I99", "value": 0.5},
+    {"cell": "Main CEA!J99", "formula": "=Inputs!J162"},
+    {"cell": "Inputs!I162", "value": 0.75401},
+    {"cell": "Inputs!J162", "value": 0.65},
+    {"cell": "Main CEA!I100", "formula": "=I98*(1+I99)"}
+  ],
+  "expected": "Main CEA!I99 should pull Chad's value from the Inputs tab like the other 28 cells of the row (F99:H99 and J99:AH99 are all =Inputs!F162 filled across), so that the model uses the 0.75401 entered for Chad.",
+  "proposed_fix": [
+    {"cell": "Main CEA!I99", "formula": "=Inputs!I162"}
+  ],
+  "explanation": "Row 99 of Main CEA is the ratio of indirect to direct malaria deaths, tagged 'input', and feeds row 100 (=I98*(1+I99)), the total malaria-attributable mortality rate. rows.py shows one formula pattern for the row, =Inputs!F162, in F:H and J:AH, and a single entered value in I (Chad): 0.5. The Inputs tab has a value for Chad in the same row as every other location, Inputs!I162 = 0.75401, and trace.py reports that nothing reads it ('read by 0 cell(s)'), whereas Inputs!J162 is read by Main CEA!J99. So the Chad column runs on a number typed into the calculation tab that disagrees with the number entered for Chad on the Inputs tab. What I checked to rule out an innocent explanation: there is no cell note on Main CEA!I99, on Main CEA row 99 or on Inputs row 162 in snapshot/notes; 0.5 is not the value of any other location in Inputs row 162 (they run from 0.48128 to 0.75401); the sister general nets model (targets/givewell-itn-2026) has the whole of row 99, Chad included, as =Inputs!F162 filled across, so the typed cell is particular to this copy. whence.py finds no source cell for 0.75401 (the row cites an unpublished analysis) and 0.5 is too common a number to trace. A typed value of this kind is what a what-if test leaves behind. Row 99 is outside the unit I was auditing (it belongs to main-cea-r0059-r0110): I came across it while following Coverage!H18 into Main CEA row 78 and reading the rows around it.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py --set 'Main CEA!I99==Inputs!I162': Main CEA!I99 0.5 -> 0.75401; Main CEA!I100 0.003952922175 -> 0.004622310016; Main CEA!I239 (Chad, multiples of benchmark) 11.69648357 -> 13.30628094 (+13.8%); Main CEA!I260 (Chad, cost per life saved) 4884.456447 -> 4163.908158 (-14.8%). Main CEA!J239 unchanged at 14.99934524: only the Chad column is affected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

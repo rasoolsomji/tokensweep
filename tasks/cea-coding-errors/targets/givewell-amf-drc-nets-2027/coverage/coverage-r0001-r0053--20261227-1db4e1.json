@@ -1,0 +1,69 @@
+{
+  "unit": "coverage-r0001-r0053",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py and ran trace.py --brief on columns E:AH of every formula row (4, 8, 9, 12, 13, 16-18, 23-27, 30-34, 37-41, 46-53): every reference stays in its own column or is $-fixed to column H or K, and no reference lands under a different column header. Checked each row's label against what its formula computes: the three trial rows (16-18), the three year blocks (23-27, 30-34, 37-41: Main CEA row 44 times Inputs rows 102-104 times Durability rows 47-49, each block reading its own year's rows), and the routine-channel block (46-53: maximum overlap, independence, interpolation by the correlation in H50, union of ANC and EPI coverage, DRC fallback scaled by row 52). Recomputed rows 48, 51 and 53 by hand for columns I, J, N and V. Ran full trace.py on H16, H17, H18, K24, K26, K27, K53 to see what reads them, and read the formulas of Coverage rows 55-90, Main CEA rows 36-44 and 72-100 and Simple CEA rows 10-16, which feed or read the unit. Looked behind the pulled rows: Inputs rows 97-116 with their notes, Durability rows 5-49 with their notes. Ran whence.py on Inputs!H98 (matches the cited RCT summary, 0.7189411765), Inputs!J107:AH108 (most match the cited routine-coverage workbook, rows 17 and 30; see handoffs), Inputs!N40:O42, Main CEA!I99 and Inputs!I162. Compared the tab's formulas with the sister model targets/givewell-itn-2026 (same constructions in rows 4, 48, 51, 53, 61-62 and 67). The unit has no entered numbers of its own (only dashes and labels). Four findings: one in the unit (F4) and three reached by following references out of it (Main CEA!I99, Coverage row 61/62, Durability!E29).",
+  "not_checked": "The typed values behind the pulled rows were only glanced at, not audited: Inputs rows 102-104 and the durability inputs cite an unpublished analysis and cannot be checked against a source; Inputs!N107:N108 (Ghana) and J107:J108 (Côte d'Ivoire) have no column in the cited routine-coverage workbook. Did not audit Coverage rows 55-90, Durability, Main CEA or Simple CEA beyond the rows named above.",
+  "findings": [
+    "main-cea-i99-chad-typed-over-input",
+    "coverage-v62-funding-gap-row-unused",
+    "durability-e29-note-names-guinea",
+    "coverage-f4-unit-reads-empty-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Coverage!I48:AH48, Coverage!I51:AH51, Coverage!I53:AH53",
+      "suspicion": "Each row has two formula patterns: I:U wrap the calculation in IFERROR, and I53:U53 also multiply by (1 + row 52) and fall back to DRC's column K, while V:AH do neither.",
+      "why_dismissed": "Deliberate. Locations in I:U without their own ANC/EPI inputs (dashes in rows 46-47: Chad, both Nigeria groups, South Sudan, Togo, Uganda, Zambia) take DRC's routine coverage scaled by the row-52 adjustment, which is labelled 'relative to DRC' and exists only for I:U; the Nigerian states in V:AH all have their own inputs and row 52 is empty there. Where a location in I:U has its own inputs the adjustment is 0. The sister model has the same split."
+    },
+    {
+      "cells": "Coverage!P52:Q52",
+      "suspicion": "The routine-access adjustment is 0 for Nigeria GF states and -15% for Nigeria PMI states, although the note on Inputs!Q110 describes Nigeria as a whole, and in Coverage row 67 the two Nigeria groups carry the same -50%.",
+      "why_dismissed": "A judgement value with no stated source; nothing in the workbook says the two groups must share it. Cannot be shown to be a slip."
+    },
+    {
+      "cells": "Coverage!O46:O47",
+      "suspicion": "Guinea's ANC and EPI coverage (Inputs!O107 = 0.53093, O108 = 0.35401) are identical to DRC's.",
+      "why_dismissed": "The cited routine-coverage workbook has a dash for Guinea in rows 17 and 30, and the values typed for Guinea are DRC's figures from that workbook (J17, J30) after rounding: the same result the DRC fallback in row 53 would give with a zero adjustment."
+    },
+    {
+      "cells": "Coverage!V26:AH26, Coverage!V33:AH33, Coverage!V40:AH40",
+      "suspicion": "Abia (V) differs from the other Nigerian states in the sixth significant figure (0.8804502639 against 0.8804586441) and equals the Nigeria GF/PMI columns.",
+      "why_dismissed": "The Durability formulas are one pattern across I:AH; the difference comes from the typed durability inputs (for example Inputs!V41 = 0.067519 against W41:AH41 = 0.06753871808), a difference of about 0.03% in values that cite an unpublished analysis. Below the 0.1% threshold and not checkable."
+    },
+    {
+      "cells": "Coverage!K24, Coverage!K31, Coverage!K38, Coverage!K26, Coverage!K33, Coverage!K40",
+      "suspicion": "The DRC column's retention and durability figures look different in kind from its neighbours (Inputs!K102:K104 carry a different number format; Durability!K47:K49 come out as round numbers such as 0.8623).",
+      "why_dismissed": "The Coverage and Durability formulas are the same as in every other column; the roundness comes from three-decimal typed inputs for DRC (Inputs!K40:K48). The rows cite an unpublished analysis, so the values cannot be checked, and the target's README ties column K to this grant."
+    },
+    {
+      "cells": "Coverage!F17, Coverage!E4, Coverage!I49:AH49",
+      "suspicion": "F17 tags a coverage rate as 'ppt' where F16 says '%'; E4 names a 'Main calcs' sheet that is called Main CEA; row 49 has number format 0 so its fractions display as 0 or 1.",
+      "why_dismissed": "Imprecise unit tag, label wording and number formatting: not reportable under the task's rules. No formula is affected."
+    },
+    {
+      "cells": "Coverage!F23:AH23, Coverage!F30:AH30, Coverage!F37:AH37",
+      "suspicion": "All three year blocks start from the same Main CEA row 44 ('immediately following a distribution').",
+      "why_dismissed": "Intended: each year's block applies that year's own retention (Inputs rows 102, 103, 104) and durability (Durability rows 47, 48, 49) to the initial coverage; the labels say so."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!K116:M116",
+      "note": "The DRC cells of 'Adjustment for funding gaps for routine ITN distribution' hold a dash, but the workbook the row cites (sources/1-tQ7d5CMN, Routine coverage!J53) computes -24% for DRC, and the model takes DRC's ANC and EPI figures (Inputs!K107, K108) from rows 17 and 30 of that same workbook. Nothing reads the row at present (see finding coverage-v62-funding-gap-row-unused). I could not tell whether DRC's adjustment was left out on purpose. If it were entered and wired in, recalc.py gives Main CEA!K239 15.47104338 -> 16.23428303."
+    },
+    {
+      "cells": "Inputs!V107:V108, Inputs!Y107:Y108, Inputs!AC107:AC108, Inputs!AE107:AE108",
+      "note": "ANC and EPI coverage for Abia, Borno, FCT and Kogi (0.28/0.38, 0.28/0.2, 0.09/0.09, 0.07/0.04) do not match the cited routine-coverage workbook (Routine coverage!Q17 = 0.60224, U17 = 0.56256, Y17 = 0.59904, AA17 = 0.48704; row 30 is 0.3822 for every state), while the other nine states match it exactly. The same four states also carry their own round values in Inputs rows 113 and 114, which suggests a later, deliberate update for those states rather than a slip, but there is no note saying so."
+    },
+    {
+      "cells": "Coverage!P67, Coverage!R67:T67",
+      "note": "Typed numbers (-0.5, 0, 0, 0) sit in a row whose other cells are =Inputs!E115 filled across, and the Inputs cells they replace (Inputs!P115, R115:T115) hold dashes. The adjustment for Nigeria GF states, South Sudan, Togo and Uganda is therefore entered on the calculation tab and not on Inputs; P67 repeats the -0.5 that Inputs!Q115 gives for Nigeria PMI states. The sister model has the same typed cell for GF states; the three zeros are new in this copy."
+    }
+  ],
+  "feedback": "trace.py dies with a Python traceback (AttributeError in xlsx.split_ref) when given a reference it cannot parse, instead of a message; I hit it through a zsh quirk worth a line in TASK.md: in zsh, \"Coverage!E$r:AH$r\" applies the :A modifier to $r, so loop variables inside cell ranges need ${r}. A finding's evidence cannot quote a cell note or a cell of a sister target, so those had to go in the explanation as prose. Three of the four findings lie outside the unit's rows (reached by following its references); I filed them under this unit as TASK.md step 6 says.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
