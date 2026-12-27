@@ -1,0 +1,73 @@
+{
+  "id": "equivalence-b46-age-four-counted-twice",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "equivalence-r0001-r0041",
+  "category": "double-count",
+  "cells": [
+    "Equivalence!B46:F46"
+  ],
+  "claim": "The '1-3 years' bracket takes four fifths of the 0-4 population (=B20*(4/5)) while the '0-1' bracket takes one fifth and the '4-6' bracket takes another fifth, so one fifth of the under-fives (the four-year-olds) is counted twice and the age shares add to 102.6 to 103.3% instead of 100%.",
+  "evidence": [
+    {
+      "cell": "Equivalence!A44",
+      "value": "Note: assumes uniform distribution within age buckets"
+    },
+    {
+      "cell": "Equivalence!B45",
+      "formula": "=B20/5"
+    },
+    {
+      "cell": "Equivalence!A46",
+      "value": "1-3 years"
+    },
+    {
+      "cell": "Equivalence!B46",
+      "formula": "=B20*(4/5)"
+    },
+    {
+      "cell": "Equivalence!A47",
+      "value": "4-6 years"
+    },
+    {
+      "cell": "Equivalence!B47",
+      "formula": "=(B20/5)+B21*(2/5)"
+    },
+    {
+      "cell": "Equivalence!B48",
+      "formula": "=B21*(3/5)"
+    },
+    {
+      "cell": "Equivalence!B50",
+      "formula": "=B22*(2/5)+B23*(1/5)"
+    },
+    {
+      "cell": "Equivalence!B59",
+      "formula": "=B45/B$41"
+    },
+    {
+      "cell": "Equivalence!B88",
+      "formula": "=SUMPRODUCT(B4:B15,B76:B87)"
+    },
+    {
+      "cell": "Equivalence!B90",
+      "formula": "=B88/B74"
+    }
+  ],
+  "expected": "B46:F46 should take three fifths of the 0-4 group (ages 1, 2 and 3), so that the three brackets drawn from that group use 1/5 + 3/5 + 1/5 of it.",
+  "proposed_fix": [
+    {
+      "cell": "Equivalence!B46:F46",
+      "formula": "=B20*(3/5)"
+    }
+  ],
+  "explanation": "Found while checking how the rest of the tab uses my unit's rows (the scale in rows 4 to 15 and the population pyramids in rows 20 to 41). Rows 45 to 56 recut the five-year population groups into the age brackets of the adult-equivalence scale, assuming ages are spread evenly within each group (A44). Every other group is split so that its parts add to the whole: 5-9 goes 2/5 to '4-6' (ages 5 and 6) and 3/5 to '7-9'; 10-14 goes 3/5 to '10-12' and 2/5 to '13-15'; 15-19 goes 1/5 to '13-15' and 4/5 to '16-19'; the older groups are summed whole. The 0-4 group is split 1/5 to '0-1' (age 0), 4/5 to '1-3' and 1/5 to '4-6' (age 4), which is 6/5 of the group. Ages 1 to 3 are three of the five single years, so the middle term should be 3/5; with 4/5 the four-year-olds are in both '1-3' and '4-6'. The check is in the sheet itself: the shares in rows 59 to 70 should add to 1 and instead add to 1.0258 (Kenya), 1.0303 (Malawi), 1.0323 (Mozambique), 1.0275 (Rwanda) and 1.0333 (Uganda), the excess being exactly one fifth of the 0-4 group over the total; and the household members in rows 76 to 87 add to 4.31 for Kenya against the household size of 4.2 in row 74. The extra children carry the '1-3 years' weight (0.24 for Kenya, 0.56 for Rwanda and Uganda), so the adult equivalents per household in row 88 and the per-capita factor in row 90 are too high. Row 90 feeds Baseline row 9, which turns survey consumption per adult equivalent into consumption per person for Kenya, Rwanda and Uganda (Malawi and Mozambique surveys are already per person). I looked for a reading in which '1-3' is meant to include age 4: the next bracket is labelled '4-6' and explicitly adds a fifth of the 0-4 group, and no note describes an overlap.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Equivalence!B46:F46 set to =B20*(3/5): Equivalence!B88 3.566311865 -> 3.540347545, E88 3.979377391 -> 3.913243418, F88 4.421733941 -> 4.332203255; B90 0.8491218725 -> 0.8429398917 (-0.728%), E90 0.9254366026 -> 0.9100566088 (-1.66%), F90 0.9211945711 -> 0.9025423449 (-2.02%); Baseline!B36 651.9660358 -> 647.2194362, E36 532.6413912 -> 523.7893301, F36 625.5532756 -> 612.8871553 (C36 and D36 unchanged); New CEA!B66 2.598077218 -> 2.613140608 (+0.58%), E66 3.28465406 -> 3.328507521 (+1.34%), F66 2.748384361 -> 2.792043016 (+1.59%), C66 and D66 unchanged, New CEA!B68 3.259245046 -> 3.282843282 (+0.724%). The worst affected column (Uganda) moves by more than 1%, hence 'moderate'; the weighted headline moves by 0.7%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
