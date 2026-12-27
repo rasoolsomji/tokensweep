@@ -1,0 +1,36 @@
+{
+  "unit": "number-treated-estimate-r0001-r0064",
+  "snapshot": "f33d0d057335",
+  "completed": true,
+  "checked": "Every row. Rows 3 to 12 read the ten consultation counts from Data!B4:B13 in the same order as the labels (outpatient paediatric, outpatient non-paediatric, inpatient paediatric, the two SAM rows, antenatal, three delivery rows, neonatal care). Across each row the chain is the same: beneficiaries (consultations, x 1.95 for antenatal and deliveries), under-5 share, under-5 beneficiaries, unique share, unique under-5s, and the complement for over-5s with its own unique share; I recomputed three rows by hand (outpatient paediatric 30,949 x 0.5 = 15,474.5; antenatal 8,014 x 1.95 x 0.475 x 0.5 = 3,711.5 children and x 0.525 x 0.5 = 4,102.2 mothers; neonatal 3,889 x 0.3 = 1,166.7). B15, B17 and B18 total the unique under-5 and over-5 columns. Rows 22 to 40 split unique outpatient and inpatient paediatric beneficiaries and unique adult outpatients by typed condition shares, each set summing to 100%. Rows 43 to 54 regroup them by condition, and the total in B55 equals B15 (64,871.3), so no beneficiary is lost or counted twice in the regrouping. Rows 56 to 64 are side figures. No finding.",
+  "not_checked": "The typed shares (under-5 share, unique share, condition mix), which the notes describe as guesses informed by conversations with ALIMA.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Number treated estimate!B61",
+      "suspicion": "A -25% discount for implementation issues is applied to cost per person as x 1.25 (B59*(100%-B60)); if 25% fewer people were reached the cost per person would be 29.29 / 0.75 = 39.05, not 36.61.",
+      "why_dismissed": "The row is read only by the sense-check tab, which nothing reads, and the discount is a rough guess; a 6% difference in an illustrative cost per person. Not filed."
+    },
+    {
+      "cells": "Number treated estimate!D8:D11",
+      "suspicion": "The under-5 share for antenatal and delivery rows is 47.5%, where 0.95 children per 1.95 beneficiaries is 48.7%.",
+      "why_dismissed": "The note says 'a little less than half'; a rounded guess."
+    },
+    {
+      "cells": "Number treated estimate!B34",
+      "suspicion": "The inpatient 'Other' share is typed while the outpatient one is a formula (100% less the other three).",
+      "why_dismissed": "Same value (20%); the four inpatient shares sum to 100%."
+    },
+    {
+      "cells": "Number treated estimate!B64",
+      "suspicion": "Neonatal care is counted as outpatient in the outpatient share of paediatric care.",
+      "why_dismissed": "The label says it is included; the cell is read by nothing."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
