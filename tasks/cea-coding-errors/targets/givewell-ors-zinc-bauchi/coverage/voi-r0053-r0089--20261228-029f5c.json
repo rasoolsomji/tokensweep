@@ -1,0 +1,38 @@
+{
+  "unit": "voi-r0053-r0089",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "Read every row 53:89 in the three bar columns. Read rows 3 to 51 of the tab to identify each input the unit reads (the bar in row 8, the weights in row 9, the benchmark in row 10, the discount rate in row 11, the horizon in row 15, yearly funding in rows 27 to 29, the scenario probabilities in rows 39 to 41) and VOI_Priors rows 5 to 13. Scenario 2 (rows 54 to 59): funding withdrawn, the conditional average in row 55 (ranges checked column by column against the flags in VOI_Priors rows 11 to 13 and against the stored cost-effectiveness in row 10), the value per year (gap to the bar times the benchmark times funding in dollars), its probability (row 40) and the present value over the horizon. Scenario 3 (rows 62 to 67) is zero by construction. Totals: row 69 weights the three scenarios' present values by row 9; rows 70 and 71 divide by the trial cost in B4 and the benchmark; row 75 turns the programme's own cost-effectiveness (CEA!B158) into units of value on the programme cost in B5; rows 78 to 81 add the parts, divide by the whole grant in B3 and weight the three bars; rows 84 to 89 apply the three ad hoc adjustments (-20%, -10%, +20%). The weights in row 9 add to 100% and the three scenario probabilities add to 100% in each column.",
+  "not_checked": "I did not audit VOI_Priors_CEA, which produces row 10 of VOI_Priors, or rows 3 to 51 of this tab beyond what the unit reads. The ad hoc adjustments and the weights are stated assumptions.",
+  "findings": [
+    "voi-b55-conditional-means-fixed-ranges"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "VOI!B55:D55, VOI!B45:D45",
+      "suspicion": "Row 45 weights by VOI_Priors row 5 and row 55 by row 8.",
+      "why_dismissed": "Row 8 is =row 5 in every column, so the two are the same numbers; untidy only."
+    },
+    {
+      "cells": "VOI!B87",
+      "suspicion": "Labelled 'Total downside adjustment' but one of its three terms is a +20% benefit.",
+      "why_dismissed": "The section is headed 'Ad hoc adjustments' and the sum is what row 89 needs; an imprecise label."
+    },
+    {
+      "cells": "VOI!B57:D57",
+      "suspicion": "Uses ABS() of the gap to the bar where Scenario 1 (row 49) uses a signed difference.",
+      "why_dismissed": "In Scenario 2 the programme is below the bar by construction, so the gap is negative and its size is the gain from redirecting funds; ABS gives the intended sign."
+    },
+    {
+      "cells": "VOI!B71, VOI!B89",
+      "suspicion": "Nothing reads these results.",
+      "why_dismissed": "B89 is the tab's headline (Simple VOI restates it by its own route) and B71 an intermediate figure."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
