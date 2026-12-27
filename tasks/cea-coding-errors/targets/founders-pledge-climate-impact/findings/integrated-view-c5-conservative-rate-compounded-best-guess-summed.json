@@ -1,0 +1,81 @@
+{
+  "id": "integrated-view-c5-conservative-rate-compounded-best-guess-summed",
+  "snapshot": "21746e6be6e3",
+  "unit": "integrated-view-r0001-r0044",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Integrated view!C5:D5"
+  ],
+  "claim": "The two columns of the comparison 'without behavioural and financial variables' take their yearly rate from differently built cells. The conservative column (C5) reads the compounded rate in Base!J76, (1+a)(1+b)... - 1 = 9.416%. The best-guess column (D5) reads the simple sum of the same five rates in Base!K15, -7.25%, although Base holds the compounded best-guess rate as well (J19, -7.495%).",
+  "evidence": [
+    {
+      "cell": "Integrated view!C5",
+      "formula": "=Base!J76"
+    },
+    {
+      "cell": "Integrated view!C5",
+      "value": 0.09416275719
+    },
+    {
+      "cell": "Integrated view!D5",
+      "formula": "=Base!K15"
+    },
+    {
+      "cell": "Integrated view!D5",
+      "value": -0.0725
+    },
+    {
+      "cell": "Base!K76",
+      "formula": "=(1+E76)*(1+F76)*(1+G76)*(1+H76)*(1+I76)-1"
+    },
+    {
+      "cell": "Base!J76",
+      "formula": "=K76"
+    },
+    {
+      "cell": "Base!K15",
+      "formula": "=SUMPRODUCT($I10:$I14,K10:K14)"
+    },
+    {
+      "cell": "Base!J19",
+      "formula": "=(1+D19)*(1+E19)*(1+F19)*(1+G19)*(1+H19)-1"
+    },
+    {
+      "cell": "Base!J19",
+      "value": -0.07495151266
+    },
+    {
+      "cell": "Base!J15",
+      "formula": "=SUMPRODUCT($I10:$I14,J10:J14)"
+    },
+    {
+      "cell": "Base!J15",
+      "value": 0.095
+    },
+    {
+      "cell": "Integrated view!E5",
+      "formula": "=Base!J17"
+    },
+    {
+      "cell": "Integrated view!G5",
+      "formula": "=Base!L17"
+    }
+  ],
+  "expected": "Both columns on the same footing: either both compounded (D5 = Base!J19, -7.495%) or both summed (C5 = Base!J15, 9.5%).",
+  "proposed_fix": [
+    {
+      "cell": "Integrated view!D5",
+      "formula": "=Base!J19"
+    }
+  ],
+  "explanation": "Base works out each pair of rates twice: row 15 adds the signed rates, and rows 19 and 76 multiply the factors, which is what its own year-by-year tables use. Integrated view rebuilds the trajectory from a single rate in row 5. For this comparison it takes one member of the pair from each method. The other four columns (E to H) all use the summed rates of row 17, so the conservative column C is the only one of the six on the compounded basis. The two methods differ by 0.08 points for the conservative rates and 0.245 points for the best guess, and the difference compounds over the ten years. Which basis is preferable is a matter of taste; mixing them inside one pair is not, since the pair is meant to differ only in the guesses.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with D5 set to =Base!J19: best guess D41 0.2119143828 -> 0.2085757951 (-1.58%), D44 0.1424332297 -> 0.1390805929 (-2.35%). With C5 set to =Base!J15 instead: C44 0.6302653219 -> 0.6346190873 (+0.691%). Columns E to H are unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
