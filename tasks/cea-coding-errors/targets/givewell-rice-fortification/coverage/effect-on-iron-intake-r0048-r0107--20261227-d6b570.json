@@ -1,0 +1,53 @@
+{
+  "unit": "effect-on-iron-intake-r0048-r0107",
+  "snapshot": "fe3176cec114",
+  "completed": true,
+  "checked": "Read every row 48:107. B50, B51 and B52: traced L4:L7 and L15 and read rows 2 to 15 to confirm what each holds (programme rows 4 to 7, trial rows 9 to 14, weighted average in row 15); the three ratios do what their labels say and B52 equals average(L4,L5)/L15. Row 55 and 56: B55 against the note (50 to 60%), the yearly steps, and the averages over years 1 to 3 in F55 and F56, which feed B34 and B35. B60: recomputed by hand from columns G and C, which is the finding. B62: read by F11 only. Rows 66 to 104: all 39 formulas are the same test against 28; counted 14 values at or above 28, so B106 = 14/39, and summed the 25 values below 28 (455), so B107 = 18.2; also checked that the list of cells in B32 is exactly the 14 rows flagged 1. Checked what reads each result in the unit with trace.py.",
+  "not_checked": "The unpublished Nutrition International test results in A66:A104 and the email behind B55 cannot be checked. I did not audit rows 1 to 47 beyond the cells my unit reads and the duration column; in particular I did not verify the other trials' entries against their papers, only against the quotations in their notes.",
+  "findings": [
+    "effect-on-iron-intake-b60-averages-frequency",
+    "effect-on-iron-intake-h9-cycle-length-as-duration"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effect on iron intake!C56:E56",
+      "suspicion": "The 'with support' path types its yearly steps (0.1, 0.2, 0.3) while the 'without support' path reads the step from B58, so a change to B58 moves only one of the two paths.",
+      "why_dismissed": "The two paths have different steps by design (5 points a year without support, 10 with), and B58 is labelled as the step without support. Typing the other step is untidy but not a slip I can demonstrate."
+    },
+    {
+      "cells": "Effect on iron intake!B106",
+      "suspicion": "The measured share of adequately fortified samples (35.9%) is computed but not used; the model uses Nutrition International's guess of 50 to 60% in B55 instead.",
+      "why_dismissed": "A choice between two sources, stated in the note on B55; the samples are from one district."
+    },
+    {
+      "cells": "Effect on iron intake!B66:B104",
+      "suspicion": "The header says sufficient fortification is 28 to 42.5 mg/kg, but the test only checks the lower bound, so 50, 53 and 56 count as adequate.",
+      "why_dismissed": "The column is headed 'Above minimum?' and the note on B32 says over-fortified rice is treated as adequately fortified for simplicity."
+    },
+    {
+      "cells": "Effect on iron intake!B52",
+      "suspicion": "Nothing reads the programme-to-trial dose ratio.",
+      "why_dismissed": "Iron fortification CEA!E40:F40 compute the same ratio directly from row 21 and L15; B52 is a restatement and equals 1 plus E40."
+    },
+    {
+      "cells": "Effect on iron intake!B54:E54",
+      "suspicion": "Entered numbers nothing reads.",
+      "why_dismissed": "They are the year headings of the table."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Iron fortification CEA!E41:F41",
+      "note": "The duration adjustment is typed as =1/0.4-1 on the ground that 40% of impact is expressed at 5 to 6 months. The trials' weighted duration is not 5.55 months (that figure is days per week, see my finding on B60) but about 6.1 months as entered, or 7.0 with the first trial's duration corrected. Whoever audits these rows may want to look at whether 0.4 still fits; a move to 0.45 changes the result by about -6.5%."
+    },
+    {
+      "cells": "Effect on iron intake!H9:H14",
+      "note": "I filed H9. The other five durations agree with the quotations in their notes; I did not check them against the papers."
+    }
+  ],
+  "feedback": "As in an earlier cycle, the size scale lacks a value for a number that is wrong in the workbook today but reaches results only through a typed judgement; I used 'unknown' and explained.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

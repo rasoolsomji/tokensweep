@@ -1,0 +1,57 @@
+{
+  "id": "effect-on-iron-intake-h9-cycle-length-as-duration",
+  "snapshot": "fe3176cec114",
+  "unit": "effect-on-iron-intake-r0048-r0107",
+  "category": "transcription-error",
+  "cells": [
+    "Effect on iron intake!H9"
+  ],
+  "claim": "H9, the duration in months of the Angeles-Agdeppa 2008 trial, is =2/4.5 (two weeks expressed in months), but the notes in the same row say the rice was served for 120 feeding days over six months, and G9 in the same row is built on those 120 days in half a year; the 'two-week cycle' in the quotation is the menu cycle, not the length of the trial.",
+  "evidence": [
+    {
+      "cell": "Effect on iron intake!A9",
+      "value": "Angeles‐Agdeppa 2008"
+    },
+    {
+      "cell": "Effect on iron intake!H1",
+      "value": "Duration of fortification (months)"
+    },
+    {
+      "cell": "Effect on iron intake!H9",
+      "formula": "=2/4.5"
+    },
+    {
+      "cell": "Effect on iron intake!G9",
+      "formula": "=7*(120/(365/2))"
+    },
+    {
+      "cell": "Effect on iron intake!K9",
+      "formula": "=120/120*(60% + 56%)/2 + 99/120*(100% - (60% + 56%)/2)"
+    },
+    {
+      "cell": "Effect on iron intake!H10",
+      "value": 8
+    },
+    {
+      "cell": "Effect on iron intake!H13",
+      "value": 6
+    }
+  ],
+  "expected": "H9 should be 6, the length of the trial in months.",
+  "proposed_fix": [
+    {
+      "cell": "Effect on iron intake!H9",
+      "value": 6
+    }
+  ],
+  "explanation": "Came across this while following the references of my unit (rows 48 to 107) into the trial table. Column H gives each trial's duration in months: 8, 6, 4, 6 and 12 for the other five trials, each matching the quotation in its note (for example H13: 'Breakfast was distributed six days/week for six months'). For Angeles-Agdeppa 2008 the cell holds =2/4.5, about 0.44 months, and its note quotes 'Interventions were given as 2-week cycle with standard dishes during lunch, daily for 5 days/week as a supervised regimen'. The two weeks there describe the rotation of dishes. The note on K9 in the same row quotes the paper more fully: 'Rice was served during a two-week cycle with standard dishes during lunch, daily for 5 days a week for 120 days (6 months) under a supervised regimen', and both G9 (=7*(120/(365/2)), 120 feeding days in half a year) and K9 (which works with 120 and 99 feeding days) use the six-month length. So the same row treats the trial as six months long in two cells and as two weeks long in H9. A two-week iron trial measuring anaemia would also be out of line with every other trial in the table. No formula reads H9 today: the one cell that is labelled as the average duration, B60, reads column G by mistake (filed separately as effect-on-iron-intake-b60-averages-frequency).",
+  "impact": {
+    "size": "unknown",
+    "basis": "No formula reads H9, so correcting it alone changes no other cell. Together with the corrected reference in B60 it matters to the trials' weighted average duration: recalc.py with B60 set to =AVERAGE.WEIGHTED(H9:H14,C9:C14) gives 6.089820359 with H9 as entered and 7.037924152 with H9 set to 6. That average is the natural basis for the typed duration adjustment in Iron fortification CEA!E41:F41 (=1/0.4-1, justified in its note by '40% is expressed at 5-6 months'); the sensitivity of the result to that adjustment is given in the other finding. I cannot show from the workbook how E41 was chosen."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
