@@ -1,0 +1,77 @@
+{
+  "id": "summary-b17-madagascar-weight-omitted",
+  "snapshot": "f3ab467045d8",
+  "unit": "summary-r0001-r0029",
+  "category": "range-error",
+  "cells": [
+    "Summary!B17:B22"
+  ],
+  "claim": "The country averages still skip Madagascar in both the value and weight arrays after its former placeholder was replaced with its own costs, funding shares and positive delivery weight.",
+  "evidence": [
+    {
+      "cell": "Summary!B16",
+      "value": "Weighted average"
+    },
+    {
+      "cell": "Summary!B17",
+      "value": 0.788589233
+    },
+    {
+      "cell": "Summary!B19",
+      "value": 0.1066230877
+    },
+    {
+      "cell": "Summary!H16",
+      "value": "Madagascar"
+    },
+    {
+      "cell": "Summary!H17",
+      "formula": "=H13"
+    },
+    {
+      "cell": "Summary!H18",
+      "formula": "=Madagascar!C36"
+    },
+    {
+      "cell": "Summary!H19",
+      "formula": "=Madagascar!C37"
+    },
+    {
+      "cell": "Summary!H26",
+      "formula": "=Madagascar!C27"
+    },
+    {
+      "cell": "Summary!H27",
+      "formula": "=H18*H26"
+    },
+    {
+      "cell": "Madagascar!C22",
+      "formula": "=SUM(C15,C20)"
+    },
+    {
+      "cell": "Madagascar!C25",
+      "formula": "=SUM('Supplements delivered'!J276:J291)"
+    },
+    {
+      "cell": "Madagascar!C30",
+      "formula": "=C22/C27"
+    }
+  ],
+  "expected": "Combine C:J and AF using the corresponding row 27 weights, counting Nigeria once, as before. Keep H11 separate because that calculation estimates Madagascar from the other countries.",
+  "proposed_fix": [
+    {
+      "cell": "Summary!B17:B22",
+      "formula": "=AVERAGE.WEIGHTED({C17:J17,AF17},{$C$27:$J$27,$AF$27})"
+    }
+  ],
+  "explanation": "The recovered B17:B22 formulas join C:G, I:J and AF with the same gap in the weights. In v1 (17STqrH5qj) Madagascar was I, I17:I22 linked back to B17:B22 and I27 was a dash. Omitting it there prevented circularity. In v2 the old gap has moved with Madagascar to H even though H17:H22 are now independent of column B and H27 represents 1,596,186 effective supplements. I considered whether the lack of a Madagascar forecast explains the omission. H11 does need to exclude itself, but H18:H22 and H27 use actual historical inputs, independent of the projection, and the summary no longer documents an exclusion. The repeated gap appears to be a leftover from v1.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py including H in both arrays changes B17 from 0.788589233 to 0.7892975236, B18 from 0.6878192371 to 0.6881993031, B19 from 0.1066230877 to 0.1063404933, B20 from 0.001872328528 to 0.001839491281 and B21 from 0.003685346606 to 0.003620712309. B22 stays 0.2. The model uses individual location estimates, and none of the per-location costs changed (H13 stayed 0.8289748553). No B17:B22 value is transferred."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
