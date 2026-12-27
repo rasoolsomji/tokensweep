@@ -1,0 +1,53 @@
+{
+  "id": "irc-main-cea-f55-eleven-month-count-as-annual",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-main-cea-r0051-r0078",
+  "category": "unit-mismatch",
+  "cells": [
+    "IRC Main CEA!F55"
+  ],
+  "claim": "Chad's 'additional children fully vaccinated, a year' multiplies a count that its own row label dates to August 2022 to June 2023, eleven months, by the counterfactual share without scaling it to twelve months.",
+  "evidence": [
+    {
+      "cell": "IRC Main CEA!A52",
+      "value": "Total additional children in the vaccination registry, Aug 2022-June 2023, Guera"
+    },
+    {
+      "cell": "IRC Main CEA!F52",
+      "value": 1526
+    },
+    {
+      "cell": "IRC Main CEA!A55",
+      "value": "Total additional children fully vaccinated, a year"
+    },
+    {
+      "cell": "IRC Main CEA!F55",
+      "formula": "=F52*F54"
+    },
+    {
+      "cell": "IRC Main CEA!F55",
+      "value": 381.5
+    },
+    {
+      "cell": "IRC Treatment change!B32",
+      "formula": "=7132/11*12"
+    }
+  ],
+  "expected": "F55 should scale the eleven-month count to a year: F52 x F54 x 12/11 = 416 children, not 381.5.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Main CEA!F55",
+      "formula": "=F52*F54*12/11"
+    }
+  ],
+  "explanation": "Row 52 gives 1,526 children added to the vaccination registry in Guera between August 2022 and June 2023. The note says the figure was supplied in June 2023 as the Year 2 count to date, so it is a part-year figure, eleven months by the label. Row 55 is labelled 'a year' and feeds annual units of value that are added to annual mortality and development value in row 60. Where the model has part-year counts elsewhere it annualizes them (for example 'IRC Treatment change'!B32 = 7132/11*12 for an eleven-month caseload). Here the scaling is missing, so Chad's vaccination value is 8.3% short of a full year's. The effect is small because vaccination is 3.6% of Chad's value. A companion finding covers the Somalia column, where the count spans fifteen months.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with 'IRC Main CEA'!F55 set to =F52*F54*12/11, this change alone: F57 1555.215494 -> 1696.598721 (+9.09%), 'IRC Main CEA'!F74 (Chad) 8.162271839 -> 8.193952179 (+0.39%), 'Simple CEA'!F35 8.10997583 -> 8.118541557 (+0.11%). DRC's excluded-effects factor borrows Chad's vaccination share (B62 1.235502504 -> 1.238605405), so B74 rises too: 8.415863868 -> 8.437793206 (+0.26%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
