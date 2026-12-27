@@ -1,0 +1,33 @@
+{
+  "finding": "karing-d31-kaduna-counted-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Listed the header row of 'Aggregation across vaccines' for the averaged range I to AT from snapshot/cells: 38 columns, of which 37 are distinct places (36 states and the FCT) and one, column L, is 'Kaduna - cohort 17', a second column for a state that also has its own column, AG 'Kaduna'. The ten dose shares in L20:L29 are identical to AG20:AG29 (they read the matching Kaduna columns of Disease burden, row 386 onward), so the second column adds no information about the country; it exists because the grant model treats a later cohort in Kaduna as a separate funding unit. D31:D40 of the Karing tab take a plain AVERAGE across I:AT under the heading 'Nigeria Average', and the note on D30 calls it 'an unweighted average across Nigeria'. An unweighted average over places should count each place once; here Kaduna has weight 2/38. The authors themselves treat the extra column as a source of double counting elsewhere: the note on Disease burden!H153 says that value was taken from an earlier version 'before we added a column for Cohort 17 in Kaduna, to avoid double counting Kaduna inputs'. I recomputed row 20: the mean of all 38 is 0.1498531341, the stored D31; without column L it is 0.1500477407, the finding's figure. The effect is tiny because Kaduna is close to the national mean, and it leaves the rounded percentages that the New Incentives model copies unchanged, so latent is the right size. double-count fits. I did not rerun the finding's sensitivity test on the model at a different evidence weight; the direct recalculation is enough to confirm the slip.",
+  "impact_check": "By hand from the snapshot: AVERAGE of 'Aggregation across vaccines'!I20:AT20 = 0.1498531341 (38 columns); excluding L20 = 0.1500477407 (37 columns), a change of 0.13% in D31. I did not recompute the downstream Post-Program BOTEC figures; the finding reports changes in the fifth significant figure, which is consistent with this.",
+  "evidence": [
+    {
+      "cell": "Karing, Finetti, and Kuloszewsk!D31",
+      "formula": "=AVERAGE('Aggregation across vaccines'!I20:AT20)"
+    },
+    {
+      "cell": "Aggregation across vaccines!L3",
+      "value": "Kaduna - cohort 17"
+    },
+    {
+      "cell": "Aggregation across vaccines!AG3",
+      "value": "Kaduna"
+    },
+    {
+      "cell": "Aggregation across vaccines!L20",
+      "value": 0.1426526892
+    },
+    {
+      "cell": "Aggregation across vaccines!AG20",
+      "value": 0.1426526892
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
