@@ -1,0 +1,29 @@
+{
+  "finding": "sheet12-n4-typed-sd-does-not-match-its-quartiles",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "N1 specifies an upper quartile 0.67449 standard deviations above the center. Solving separately gives 0.103782 for each AG estimate, and 0.185325, 0.192738 and 0.185325 for SH. The entered 0.17 implies a cumulative probability of 0.76892 in row 4. No rounding to three decimals accounts for that. The matching half-widths in N2 and N4 check the result independently. The timing of any revision is unknown.",
+  "impact_check": "recalc.py with N4 = 0.185 changes O4 from 0.137 to 0.1445 and Hyperparameters E25 from 0.17 to 0.185. F22 stays 0.08988982108, so B38:E41 do not move. Testing a wider AG interval (D4 = 0.30, recalculated M4 = 0.193), F22 is 0.1228898211 without and 0.1303898211 with the N4 fix. Main CEA C40 is 155.776539 vs 149.1694114 due to the separate swapped-outcomes issue.",
+  "evidence": [
+    {
+      "cell": "Sheet12!K4",
+      "formula": "=G4+(I4-H4)/2"
+    },
+    {
+      "cell": "Sheet12!N4",
+      "value": 0.17
+    },
+    {
+      "cell": "Sheet12!N2",
+      "value": 0.185
+    },
+    {
+      "cell": "Hyperparameters of prior!F22",
+      "formula": "=median(E22:E25)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

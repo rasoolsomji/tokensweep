@@ -1,0 +1,109 @@
+{
+  "id": "cea-b127-downstream-cost-fixed",
+  "snapshot": "329b917a40e0",
+  "unit": "cea-r0105-r0165",
+  "category": "hardcoded-value",
+  "cells": [
+    "CEA!B127:C127",
+    "No_leverage_CEA!B127:C127",
+    "No_funging_CEA!B127:C127",
+    "VOI_Priors_CEA!B128:AO128",
+    "VOI_Priors_Bauchi!B128:AO128"
+  ],
+  "claim": "Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.",
+  "evidence": [
+    {
+      "cell": "CEA!A107",
+      "value": "Expenditure causally downstream of our donation"
+    },
+    {
+      "cell": "CEA!B30",
+      "value": 0
+    },
+    {
+      "cell": "CEA!B31",
+      "formula": "=B29*B30"
+    },
+    {
+      "cell": "CEA!B102",
+      "formula": "=B31"
+    },
+    {
+      "cell": "CEA!B107",
+      "formula": "=sum(B102)"
+    },
+    {
+      "cell": "CEA!B119",
+      "value": 0.8
+    },
+    {
+      "cell": "CEA!B126",
+      "formula": "=-sum(B100)*B119"
+    },
+    {
+      "cell": "CEA!A127",
+      "value": "     Government in-kind costs"
+    },
+    {
+      "cell": "CEA!B127",
+      "value": 0
+    },
+    {
+      "cell": "CEA!B137",
+      "formula": "=B102"
+    },
+    {
+      "cell": "CEA!B142",
+      "formula": "=(B$114*B127)+(B$115*B132)+(B$116*B137)"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B120",
+      "value": 0.8
+    },
+    {
+      "cell": "VOI_Priors_CEA!B128",
+      "value": 0
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B120",
+      "value": 0.8
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B128",
+      "value": 0
+    }
+  ],
+  "expected": "In the partial replacement case count the fraction of downstream government cost lost when the program shrinks, using the same positive sign as in the unfunded case.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B127:C127",
+      "formula": "=B102*(1-B119)"
+    },
+    {
+      "cell": "No_leverage_CEA!B127:C127",
+      "formula": "=B102*(1-B119)"
+    },
+    {
+      "cell": "No_funging_CEA!B127:C127",
+      "formula": "=B102*(1-B119)"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B128:AO128",
+      "formula": "=B103*(1-B120)"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B128:AO128",
+      "formula": "=B103*(1-B120)"
+    }
+  ],
+  "explanation": "The A107 note explicitly says less government spending follows a smaller program. Row 137 counts the full government contribution as leveraged when none of the program continues. Row 126 already scales cash replacement by row 119, yet row 127 treats the downstream contribution as entirely preserved. A zero is right at the current zero government cost or with full replacement. At a positive cost and 80% replacement the remaining 20% is attributable to the donation. The partial-program case in the cited 2023 CEA's Deworm the World B162 also scales in-kind costs by the lost fraction, with the opposite reporting sign.",
+  "impact": {
+    "size": "latent",
+    "basis": "Current CEA B158:C158 (15.72488529 and 21.30567703) and VOI B89 (20.01515326) are unchanged. I tested only the trial-period share, setting B30 to 5% in CEA and both comparison tabs and leaving the scale assumptions alone. recalc.py gives B127 = 0 and B142 = 198096.75 vs 44021.50 and 200297.825 with the formula. CEA B158 is 15.64158806 vs 15.64882559 fixed, C158 remains 21.30567703 and VOI B89 is 19.81037399 vs 19.81414048 fixed."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

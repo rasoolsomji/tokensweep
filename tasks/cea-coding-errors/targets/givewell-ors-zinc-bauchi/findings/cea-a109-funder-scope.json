@@ -1,0 +1,76 @@
+{
+  "id": "cea-a109-funder-scope",
+  "snapshot": "329b917a40e0",
+  "unit": "cea-r0105-r0165",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!A109",
+    "No_leverage_CEA!A109",
+    "No_funging_CEA!A109",
+    "VOI_Priors_CEA!A110",
+    "VOI_Priors_Bauchi!A110"
+  ],
+  "claim": "The heading restricts counterfactual spending to non-philanthropic actors, but the section includes a rate for other philanthropic actors that is applied to the second replacement scenario.",
+  "evidence": [
+    {
+      "cell": "CEA!A109",
+      "value": "Counterfactual value of spending from non-philanthropic actors (units of value per dollar)"
+    },
+    {
+      "cell": "CEA!A110",
+      "value": "Domestic government"
+    },
+    {
+      "cell": "CEA!A111",
+      "value": "Other philanthropic actors"
+    },
+    {
+      "cell": "CEA!B111",
+      "value": 0.0154
+    },
+    {
+      "cell": "CEA!A115",
+      "value": "Scenario 2: Other philanthropic actors would replace philanthropic costs"
+    },
+    {
+      "cell": "CEA!B115",
+      "value": 0.05
+    },
+    {
+      "cell": "CEA!A140",
+      "value": "Other philanthropic actors"
+    },
+    {
+      "cell": "CEA!B140",
+      "formula": "=(B$114*B125)+(B$115*B130)+(B$116*B135)"
+    },
+    {
+      "cell": "CEA!B146",
+      "formula": "=B111"
+    },
+    {
+      "cell": "CEA!B150",
+      "formula": "=(PRODUCT(B143,B95)-(SUMPRODUCT(B146:B148,B140:B142)))"
+    },
+    {
+      "cell": "VOI_Priors_CEA!A110",
+      "value": "Counterfactual value of spending from non-philanthropic actors (units of value per dollar)"
+    },
+    {
+      "cell": "VOI_Priors_CEA!A112",
+      "value": "Other philanthropic actors"
+    }
+  ],
+  "expected": "Name both the government and other potential funders in the heading, consistent with the actor labels below it.",
+  "proposed_fix": [],
+  "explanation": "The second input is explicitly for other philanthropic actors. The note says the Global Fund value serves as a proxy. That is a source for the rate, while rows 115, 130, 140 and 146 identify who it applies to. The 5% replacement scenario produces an expected change of -220107.50 for those actors in B140. Their rate is included in the opportunity-cost term in B150. The umbrella description leaves out this category.",
+  "impact": {
+    "size": "none",
+    "basis": "The heading is text, so CEA B158:C158 remain 15.72488529 and 21.30567703 and VOI B89 remains 20.01515326. To verify the category is active, setting the second probability to 0 and the third to 95% in CEA alone in recalc.py moves B140 to zero and B158 to 16.34273613. That diagnostic is not a proposed input change."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
