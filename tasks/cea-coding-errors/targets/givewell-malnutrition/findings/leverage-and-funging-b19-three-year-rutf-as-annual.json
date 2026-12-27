@@ -1,0 +1,77 @@
+{
+  "id": "leverage-and-funging-b19-three-year-rutf-as-annual",
+  "snapshot": "8163c9b56d62",
+  "unit": "leverage-and-funging-r0001-r0050",
+  "category": "unit-mismatch",
+  "cells": [
+    "Leverage and funging!B19:C19"
+  ],
+  "claim": "The 'Other philanthropic funders' line of annual expenditure reads Costs row 6, the three-year RUTF budget, without dividing by 3, while the other three lines of the block (ALIMA, government, UNICEF) are annual; the total annual expenditure in row 20 is overstated by two thirds of that budget.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!A19",
+      "value": "Other philanthropic funders"
+    },
+    {
+      "cell": "Leverage and funging!B19",
+      "formula": "=Costs!B6"
+    },
+    {
+      "cell": "Leverage and funging!B19",
+      "value": 690666
+    },
+    {
+      "cell": "Costs!A6",
+      "value": "Three-year RUTF budget needed by ALIMA, $"
+    },
+    {
+      "cell": "Leverage and funging!A16",
+      "value": "ALIMA, annual"
+    },
+    {
+      "cell": "Leverage and funging!B16",
+      "formula": "=Costs!B10/3"
+    },
+    {
+      "cell": "Leverage and funging!A20",
+      "value": "Total expenditure, annual"
+    },
+    {
+      "cell": "Leverage and funging!B20",
+      "formula": "=sum(B16:B19)"
+    },
+    {
+      "cell": "Leverage and funging!A111",
+      "value": "Other philanthropic funders spending, annual"
+    },
+    {
+      "cell": "Leverage and funging!B111",
+      "formula": "=B19/B$20"
+    },
+    {
+      "cell": "Leverage and funging!B55",
+      "formula": "=-B19"
+    }
+  ],
+  "expected": "Row 19 should be the annual amount, a third of Costs row 6: 230,222 for Niger and 237,207 for Nigeria (or those amounts with the 7% indirect rate added, if the line is meant to mirror what Costs row 10 removes from ALIMA's budget).",
+  "proposed_fix": [
+    {
+      "cell": "Leverage and funging!B19",
+      "formula": "=Costs!B6/3"
+    },
+    {
+      "cell": "Leverage and funging!C19",
+      "formula": "=Costs!C6/3"
+    }
+  ],
+  "explanation": "Rows 16 to 19 list 'Total expenditure attributable to different actors' and row 20 adds them as 'Total expenditure, annual'. ALIMA's line is Costs!B10/3, the government line ends in /3 and the UNICEF line contains /3: each turns a three-year figure into a year's spending, as the README says this tab must ('Treatment change and Costs hold three-year totals'). Row 19 is =Costs!B6 with no division. Costs row 6 is labelled 'Three-year RUTF budget needed by ALIMA, $', and for Niger it is the sum of twelve budget lines covering two departments and all three years (its note says so). So $690,666 (Niger) and $711,622 (Nigeria) of three-year spending sit in a column of annual amounts, and the tab itself later calls the row 'Other philanthropic funders spending, annual' (row 111). The effect runs through the adjustment: total annual expenditure is too high by $460,444 and $474,415, so value per dollar (B14) and ALIMA's share of total value (B16/B20, 57.7% where it should be 64.3% for Niger) are too low, and scenario 3 removes three years of this spending (row 55) against one year of everyone else's. The proposed fix only restores the annual basis. Whether the 7% indirect rate should also be applied, to match the amount Costs row 10 takes out of ALIMA's own budget, is a separate and smaller question that I leave open.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B19 and C19 set to =Costs!B6/3 and =Costs!C6/3: 'Main CEA'!B99 10.85888834 -> 11.68347444 (+7.59%), C99 17.96206413 -> 19.08399442 (+6.25%), 'Simple CEA'!F33 10.85888834 -> 11.68347444, F35 (cost per life saved) 6489.398518 -> 5419.812229. B20 4540870.279 -> 4080426.279 and C20 4123865.36 -> 3649450.427."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
