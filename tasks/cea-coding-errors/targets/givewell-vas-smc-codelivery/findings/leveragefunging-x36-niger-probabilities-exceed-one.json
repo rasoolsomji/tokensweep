@@ -1,0 +1,63 @@
+{
+  "id": "leveragefunging-x36-niger-probabilities-exceed-one",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "leveragefunging-r0058-r0132",
+  "category": "transcription-error",
+  "cells": [
+    "LeverageFunging!X34:X37"
+  ],
+  "claim": "The four counterfactual scenario probabilities for Niger State are typed as 5%, 0%, 0.05% and 95%, which add to 100.05%; in every other column the fourth is computed as one minus the other three.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!X34",
+      "value": 0.05
+    },
+    {
+      "cell": "LeverageFunging!X35",
+      "value": 0
+    },
+    {
+      "cell": "LeverageFunging!X36",
+      "value": 0.0005
+    },
+    {
+      "cell": "LeverageFunging!X37",
+      "value": 0.95
+    },
+    {
+      "cell": "LeverageFunging!W37",
+      "formula": "=1-SUM(W34:W36)"
+    },
+    {
+      "cell": "LeverageFunging!X114",
+      "formula": "=X37"
+    },
+    {
+      "source": "1FMx18d6pM",
+      "cell": "LeverageFunging!X37",
+      "formula": "=1-SUM(X34:X36)"
+    },
+    {
+      "source": "1FMx18d6pM",
+      "cell": "LeverageFunging!X36",
+      "formula": "=Inputs!X258"
+    }
+  ],
+  "expected": "The four probabilities should add to 100%: either X36 should be 0 (if 0.0005 is a stray entry), or X37 should again be =1-SUM(X34:X36), giving 94.95%.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!X37",
+      "formula": "=1-SUM(X34:X36)"
+    }
+  ],
+  "explanation": "Rows 34 to 37 give the probability of each of four mutually exclusive scenarios for what other funders would do without the grant; rows 67, 77, 93 and 114 of my unit read them as weights, so they must add to one. In all the other columns the first three are inputs and the fourth is =1-SUM of them. For Niger State the 2025 update (the README lists X35:X37 among the five cells it changed) replaced the three formulas with typed numbers: X35 = 0, X36 = 0.0005 and X37 = 0.95, beside the unchanged X34 = 0.05. In the October 2023 version in sources/1FMx18d6pM the same cells are =Inputs!X257, =Inputs!X258 and =1-SUM(X34:X36). The typed values add to 1.0005. The 0.0005 in Scenario 3 has no explanation in the workbook (no cell note on X34:X37) and looks like a leftover or a mistyped zero; whichever cell is the wrong one, a set of probabilities exceeding 100% is not intended. The same hard-coding also means X37 no longer follows X34:X36 if they are revised.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with X37 restored to =1-SUM(X34:X36): X37 0.95 -> 0.9495, the adjustment X129 -0.05784917833 -> -0.05784133699 and Main CEA!X3 10.09075407 -> 10.09083806 (+0.0008%). Setting X36 to 0 instead gives the same X129 and X3, because with no upstream spending by other actors Scenario 3 and Scenario 4 shift the same amount in this column. A negligible effect on the result, on a number that is wrong today."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
