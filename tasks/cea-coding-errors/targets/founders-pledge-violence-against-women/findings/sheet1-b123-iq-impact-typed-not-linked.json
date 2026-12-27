@@ -1,0 +1,78 @@
+{
+  "id": "sheet1-b123-iq-impact-typed-not-linked",
+  "snapshot": "a068cfdd006c",
+  "unit": "sheet1-r0092-r0130",
+  "category": "stale-value",
+  "cells": [
+    "Sheet1!B123:D123",
+    "Sheet2!B152:D152"
+  ],
+  "claim": "In the split of the burden on children, the impact through IQ loss is a typed 0.056 income doublings times 1.9 in all three columns, where the model's own figure is in row 90 (0.0005, 0.031 and 0.302 for the three columns). The other two lines of the split are linked. The percentages below are therefore wrong in every column, although their checksum still shows 100%.",
+  "evidence": [
+    {
+      "cell": "Sheet1!A123",
+      "value": "Impact through IQ loss"
+    },
+    {
+      "cell": "Sheet1!B123",
+      "formula": "=0.056*1.9"
+    },
+    {
+      "cell": "Sheet1!C123",
+      "formula": "=0.056*1.9"
+    },
+    {
+      "cell": "Sheet1!D123",
+      "formula": "=0.056*1.9"
+    },
+    {
+      "cell": "Sheet1!C90",
+      "value": 0.03065031074
+    },
+    {
+      "cell": "Sheet1!C106",
+      "formula": "=C90*1.9"
+    },
+    {
+      "cell": "Sheet1!C124",
+      "formula": "=C75"
+    },
+    {
+      "cell": "Sheet1!C125",
+      "formula": "=C62"
+    },
+    {
+      "cell": "Sheet1!B127",
+      "value": 0.98215177
+    },
+    {
+      "cell": "Sheet2!C152",
+      "formula": "=0.056*1.9"
+    },
+    {
+      "cell": "Sheet2!C121",
+      "value": 0.04495378908
+    }
+  ],
+  "expected": "Row 123 should read row 90, as row 106 does: =B90*1.9 across the columns (0.0010, 0.0582 and 0.5744), and Sheet2 row 152 should read its row 121 (=B121*1.9).",
+  "proposed_fix": [
+    {
+      "cell": "Sheet1!B123:D123",
+      "formula": "=B90*1.9"
+    },
+    {
+      "cell": "Sheet2!B152:D152",
+      "formula": "=B121*1.9"
+    }
+  ],
+  "explanation": "Rows 123 to 125 list the three routes by which children are affected, and rows 127 to 129 give each as a share. Two of the three are links (row 124 to row 75, row 125 to row 62). The IQ line is a number typed into the formula, the same in the low, best and upper columns, and it matches none of the current values of row 90; it looks like the best-guess result of an earlier version. The effect is plain in the low column, where IQ loss is shown as 98% of the children's burden: the typed 0.106 is being compared with linked figures of 0.001 and 0.0005. With the link in place the shares become 34.5%, 15.4% and 8.3% for IQ loss in the three columns, in place of 98.2%, 24.9% and 1.7%. The checksum in row 130 cannot catch this because it only adds the three shares. Sheet2 has the same typed figure in row 152.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with row 123 linked to row 90: Sheet1!B127:D127 0.98215177, 0.2491495731, 0.01652691468 -> 0.3452706746, 0.1537012111, 0.08317379517, with rows 128 and 129 moving to match. Nothing reads the block; Sheet1!B96:D96 are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
