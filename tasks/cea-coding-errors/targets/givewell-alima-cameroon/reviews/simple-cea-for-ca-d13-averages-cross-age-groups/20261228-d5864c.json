@@ -1,0 +1,41 @@
+{
+  "finding": "simple-cea-for-ca-d13-averages-cross-age-groups",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I checked whether antenatal care justified sharing row 10 between age groups. The mother's count is already included in row 14 via K8, while row 10 uses G8 and is included in neonatal deaths in B19. The source totals put over-fives in H11:H15. Changing just the under-five D10 from 3% to 2% nevertheless changes the over-five D25 from 0.00786667 to 0.0062. D13 similarly includes the five older rows even though the count and mortality factor multiplying it stop at row 10. The proposed boundaries align all three factors for each age group.",
+  "impact_check": "recalc.py using E3:E10, D11:D15 and E11:E15 gives D13 0.4630769231 → 0.44, D25 0.007866666667 → 0.00344, D26 0.42 → 0.5. D14 falls from 432.7969943 to 411.2290378 and D27 from 104.2962954 to 54.29468164. D40 falls from 7.956198039 to 7.181943794 (−9.73%). Consultation type BOTEC B45 stays 8.439004652.",
+  "evidence": [
+    {
+      "cell": "Simple CEA for CA!D13",
+      "formula": "=AVERAGE('Consultation type BOTEC'!E3:E15)"
+    },
+    {
+      "cell": "Simple CEA for CA!D25",
+      "formula": "=AVERAGE('Consultation type BOTEC'!D10:D15)"
+    },
+    {
+      "cell": "Simple CEA for CA!D26",
+      "formula": "=average('Consultation type BOTEC'!E10:E15)"
+    },
+    {
+      "cell": "Consultation type BOTEC!B10",
+      "formula": "='Number treated estimate'!G8"
+    },
+    {
+      "cell": "Consultation type BOTEC!B14",
+      "formula": "='Number treated estimate'!K8"
+    },
+    {
+      "cell": "Consultation type BOTEC!B19",
+      "formula": "=H8+H9+H10"
+    },
+    {
+      "cell": "Consultation type BOTEC!B21",
+      "formula": "=sum(H11:H15)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
