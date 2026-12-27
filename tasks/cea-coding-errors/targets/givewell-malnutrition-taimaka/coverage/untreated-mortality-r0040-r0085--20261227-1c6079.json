@@ -1,0 +1,38 @@
+{
+  "unit": "untreated-mortality-r0040-r0085",
+  "snapshot": "c58902d6af6b",
+  "completed": true,
+  "checked": "Every row. Rows 41 to 49: B43 weights the two mortality ratios by the untreated MAM and SAM prevalences in B37:B38; B44 solves for the rate among other children so that the three groups reproduce B29 (checked by hand: 0.02068 x (0.128 x 3.516 + 0.872) = 0.02735); B45 and B46 apply the ratios; B47:B49 share one denominator and sum to 1. Rows 53 to 55: the weighted estimate is 0.4 x 12.3 + 0.2 x 18.034 + 0.4 x 14.9 = 14.4868 and E53 is its ratio to the IHME figure, 1.178; the weights sum to 1. Row 61: the typed prevalences match Taimaka's model (sources/14IQ9L9-Rg, 'Mortality + Treatment (Scratch)'!C145 = 0.0821 and C144 = 0.0310), F61 and G61 divide by 1 minus the WHZ-only share, D61 and E61 read 'Treatment change'!B36 (halved for MAM, as the note says), and H61 and I61 each remove their own coverage. Rows 65 to 85: the annualized 6-11 month rates double the half-year figures in row 68; B77:B81 average the four countries band by band; A85:D85 use the un-annualized row 68 and the right country columns. One finding, on C77:C81.",
+  "not_checked": "The typed DHS mortality rates in rows 67 to 73 (unpublished microdata), the mortality ratios 2.44 and 6.39 (the cited report is not in the snapshot) and the three under-5 mortality estimates in B53:B55 (external sources).",
+  "findings": [
+    "untreated-mortality-c77-factors-ignore-band-width"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Untreated mortality!L69:L73",
+      "suspicion": "Formulas with ranges that slide down the column (K69:K73, K70:K74, K71:K75, ...), ending in a factor of exactly 1.",
+      "why_dismissed": "Unlabelled side calculations that nothing reads; the README lists them as such. The model uses C77:C81."
+    },
+    {
+      "cells": "Untreated mortality!A68, Untreated mortality!A70, Untreated mortality!A77:A78",
+      "suspicion": "The age labels '6-11' and '12-23' are stored as date serials (44723, 44918) with a month-day format.",
+      "why_dismissed": "They display as 6-11 and 12-23 in the sheet; nothing reads them."
+    },
+    {
+      "cells": "Untreated mortality!F61:G61",
+      "suspicion": "The note says the survey catches 87% of malnourished children, while the formula divides by 1 - 0.125 = 87.5%.",
+      "why_dismissed": "The note rounds the same figure."
+    },
+    {
+      "cells": "Untreated mortality!C52",
+      "suspicion": "The note says UN IGME was given less weight because it was 'somewhat lower' than the other sources, but its figure here (18.0) is the highest of the three.",
+      "why_dismissed": "The note speaks of UN IGME's historical estimates for the state, not the figure in B54; not contradicted by anything in the workbook."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
