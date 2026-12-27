@@ -1,0 +1,53 @@
+{
+  "id": "easterlin-regressions-b25-divides-by-ln2",
+  "snapshot": "27aef34d7cee",
+  "unit": "easterlin-regressions-r0001-r0044",
+  "category": "logic-slip",
+  "cells": [
+    "Easterlin Regressions!B25"
+  ],
+  "claim": "The effect of an income doubling is obtained by dividing the coefficient of a regression on ln(income) by ln(2). A doubling raises ln(income) by ln(2), so the coefficient should be multiplied by it: 0.342 x 0.693 = 0.24 per doubling, not 0.49.",
+  "evidence": [
+    {
+      "cell": "Easterlin Regressions!A24",
+      "value": "Regression on ln(income)"
+    },
+    {
+      "cell": "Easterlin Regressions!B24",
+      "value": 0.342
+    },
+    {
+      "cell": "Easterlin Regressions!A25",
+      "value": "Increase in Cantril score per income doubling"
+    },
+    {
+      "cell": "Easterlin Regressions!B25",
+      "formula": "=B24/ln(2)"
+    },
+    {
+      "cell": "Easterlin Regressions!B25",
+      "value": 0.493401704
+    },
+    {
+      "cell": "Impacts at the country level!B58",
+      "formula": "=B10*B57/ln(2)"
+    }
+  ],
+  "expected": "B25 should be =B24*ln(2), 0.237.",
+  "proposed_fix": [
+    {
+      "cell": "Easterlin Regressions!B25",
+      "formula": "=B24*ln(2)"
+    }
+  ],
+  "explanation": "If satisfaction = a + 0.342 x ln(income), then doubling income adds 0.342 x (ln(2 x income) - ln(income)) = 0.342 x ln(2) = 0.237. Dividing by ln(2) answers a different question, how many ln units go into one doubling's worth, and is the right step only when converting an amount measured in ln units into a number of doublings, which is what the workbook does, correctly, in 'Impacts at the country level'!B58. Here the quantity is a slope per ln unit, and the conversion goes the other way. The result, 0.49, happens to land next to the 0.475 read off a different graph in B19, which may be why it was not noticed; corrected, the two cross-sectional readings differ by a factor of two. Nothing reads B25, so the workbook's outputs do not change, but the row is one of the comparisons shown against the main estimates in B5:C5 (0.07 and 0.17).",
+  "impact": {
+    "size": "latent",
+    "basis": "trace.py: nothing reads 'Easterlin Regressions'!B25. 'Impacts at the country level'!B57:B59 are unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
