@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 537 of 1392 |
+| Units audited at least once | 543 of 1392 |
 | Units audited by two model families | 335 of 1392 |
 | Findings | 392 |
 | Confirmed twice | 70 |
-| Confirmed once | 224 |
+| Confirmed once | 226 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 78 |
+| Unreviewed | 76 |
 
 ## Models
 
@@ -36,7 +36,7 @@ Cost-effectiveness models.
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 20 of 20 | 36 | 15 of 36 |
 | [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 1 of 17 | 0 of 17 | 0 | 0 of 0 |
 | [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 11 of 12 | 0 of 12 | 10 | 0 of 10 |
-| [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 8 of 14 | 0 of 14 | 3 | 0 of 3 |
+| [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 9 of 14 | 0 of 14 | 3 | 0 of 3 |
 | [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 3 of 5 | 0 of 5 | 3 | 0 of 3 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
 | [`givewell-new-incentives-ors`](givewell-new-incentives-ors/README.md) | GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public) | 1 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
@@ -74,7 +74,7 @@ Cost-effectiveness models.
 | [`founders-pledge-climate-impact`](founders-pledge-climate-impact/README.md) | Founders Pledge, Impact over time (climate philanthropy, January 2021) | 2 | 4 of 7 | 0 of 7 | 2 | 0 of 2 |
 | [`founders-pledge-education-income-effects`](founders-pledge-education-income-effects/README.md) | Founders Pledge, Income Effects of Education Interventions: Shared (November 2023) | 2 | 1 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`founders-pledge-growth-wellbeing`](founders-pledge-growth-wellbeing/README.md) | Founders Pledge, Easterlin Income Doubling Calculation (August 2024) | 2 | 3 of 3 | 0 of 3 | 1 | 0 of 1 |
-| [`founders-pledge-imagine-worldwide`](founders-pledge-imagine-worldwide/README.md) | Founders Pledge, Imagine Worldwide: Public (Malawi, 2023) | 2 | 6 of 9 | 0 of 9 | 2 | 0 of 2 |
+| [`founders-pledge-imagine-worldwide`](founders-pledge-imagine-worldwide/README.md) | Founders Pledge, Imagine Worldwide: Public (Malawi, 2023) | 2 | 7 of 9 | 0 of 9 | 2 | 0 of 2 |
 | [`founders-pledge-mass-media`](founders-pledge-mass-media/README.md) | Founders Pledge, Mass Media BOTECs (November 2022) | 2 | 5 of 5 | 0 of 5 | 3 | 0 of 3 |
 | [`founders-pledge-suvita`](founders-pledge-suvita/README.md) | Founders Pledge, Suvita example CEA (2022 figures) | 2 | 0 of 2 | 0 of 2 | 0 | 0 of 0 |
 | [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
@@ -89,13 +89,13 @@ Cost-effectiveness models.
 | [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 0 of 30 | 0 of 30 | 0 | 0 of 0 |
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 5 of 8 | 0 of 8 | 1 | 0 of 1 |
-| [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 3 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 4 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
 | [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 5 of 9 | 0 of 9 | 2 | 0 of 2 |
 | [`founders-pledge-humane-league`](founders-pledge-humane-league/README.md) | Founders Pledge, THL_cost-effectiveness analysis (The Humane League, November 2018) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
-| [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 8 of 10 | 0 of 10 | 0 | 0 of 0 |
-| [`founders-pledge-usona`](founders-pledge-usona/README.md) | Founders Pledge, Usona CEA (psilocybin-assisted therapy for depression, 2020) | 3 | 5 of 7 | 0 of 7 | 0 | 0 of 0 |
-| [`founders-pledge-womens-empowerment`](founders-pledge-womens-empowerment/README.md) | Founders Pledge cause area report on Women's Empowerment: cost-effectiveness analyses (2018 to 2019) | 3 | 1 of 4 | 0 of 4 | 0 | 0 of 0 |
+| [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 9 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`founders-pledge-usona`](founders-pledge-usona/README.md) | Founders Pledge, Usona CEA (psilocybin-assisted therapy for depression, 2020) | 3 | 6 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`founders-pledge-womens-empowerment`](founders-pledge-womens-empowerment/README.md) | Founders Pledge cause area report on Women's Empowerment: cost-effectiveness analyses (2018 to 2019) | 3 | 2 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-maternal-newborn-care`](givewell-maternal-newborn-care/README.md) | Facility-based MNH BOTEC (public) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`givewell-path-vaccine-threshold`](givewell-path-vaccine-threshold/README.md) | Threshold CEA: PATH Accelerator Grant for Malaria Vaccines [January 2025] (public) | 3 | 0 of 9 | 0 of 9 | 0 | 0 of 0 |
 

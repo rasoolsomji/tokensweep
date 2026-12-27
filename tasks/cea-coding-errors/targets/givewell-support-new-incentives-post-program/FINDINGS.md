@@ -10,12 +10,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | latent | `Karing, Finetti, and Kuloszewsk!D31:D40` | [The unweighted Nigeria averages in D31:D40 include both Kaduna and the extra Kaduna cohort 17 column, giving Kaduna twice the weight of each other state.](#karing-d31-kaduna-counted-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Karing, Finetti, and Kuloszewsk!E19, Karing, Finetti, and Ku` | [In the 'overall completion' block, three of the weighted averages (E19, G19, I19) take their weights from $D32:$D36, which are the mortality shares of five individual vaccine doses (Penta 1-3, PCV 1-2), not the five visi](#karing-e19-weights-shifted-nine-rows) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | latent | `Post-Program BOTEC!E19:M19, Post-Program BOTEC!E31:M31` | [The existing-state sibling calculations use fixed enrollment windows of five and 2.5 years even when a change in costs makes the modeled implementation period shorter than the window.](#post-program-botec-e19-windows-exceed-duration) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Post-Program BOTEC!E8:Q8` | [The enrollment numerator uses a fixed $1 million annual grant while the counterfactually vaccinated denominator follows Exit Date!J6, so changing that one grant assumption changes the percentage lost even at unchanged up](#post-program-botec-e8-fixed-grant-amount) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Exit Date!K26:K49, Exit Date!AQ26:AQ49, Exit Date!AY26:AY49` | [The value per counterfactually vaccinated child is held undiscounted through 2026 and then discounted by (year - 2025) years, so 2027 takes two years of discount at once; the row's note says the value is discounted 0.5% ](#exit-date-k26-discount-starts-a-year-early) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Post-Program BOTEC!K7` | [Kebbi's hypothetical implementation duration is a typed 10 where every other state counts the years in which projected cost-effectiveness stays at or above 8x; the count for Kebbi is 21, so Kebbi's enrolment, exit year, ](#post-program-botec-k7-kebbi-duration-typed) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | none | `Exit Date!K22, Exit Date!S22, Exit Date!AA22, Exit Date!AI22` | [The nine existing-state notes on Exit Date row 22 tell readers to divide Main CEA row 239 by row 36 to reproduce value per child, but row 239 holds dollars spent and the formulas correctly use value generated in row 238.](#exit-date-k22-cites-spending-row) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Post-Program BOTEC!B20, Post-Program BOTEC!B32` | [The repeat-enrollment notes call the later infant an older sibling of a previously enrolled child, reversing the birth order assumed by the sibling calculations.](#post-program-botec-b20-sibling-order-reversed) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Post-Program BOTEC!E19:M19, Post-Program BOTEC!E31:M31` | [The existing-state sibling calculations use fixed enrollment windows of five and 2.5 years even when a change in costs makes the modeled implementation period shorter than the window.](#post-program-botec-e19-windows-exceed-duration) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -72,6 +72,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): confirmed, high confidence (a later review by this model replaces it; not counted).** The row 14 to 18 sequence starts with BCG and ends with measles. The first and last weights should therefore come from D31 and D40 via D23 and D27. With D32:D36 neither endpoint is represented. Even if the absolute reward effects were meant to have different weights from the percentage effects, assigning PCV dose 2 to the measles visit makes no sense. The nine-row offset matches copying the relative references from the timely block.
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently. I recomputed the visit vector from the ten vaccine-dose shares. It sums to one and reproduces all seven averages in row 10 as well as D/F/H/J in row 19. Only the three raw treatment effects in row 19 diverge. The change of nine rows from the timely to the overall block explains exactly how the relative rows in $D23:$D27 moved to $D32:$D36. This would give Visit 1 (BCG) the weight of Penta 1 and Visit 5 (measles) that of PCV 2. The row definitions, treatment labels and D30 note provide no rationale for such a substitution.
+
+### post-program-botec-e19-windows-exceed-duration
+
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Post-Program BOTEC!E19:M19, Post-Program BOTEC!E31:M31`
+
+**Claim.** The existing-state sibling calculations use fixed enrollment windows of five and 2.5 years even when a change in costs makes the modeled implementation period shorter than the window.
+
+**Evidence.**
+
+- `Post-Program BOTEC!H7`: `=COUNTIFS('Exit Date'!AD23:AD49,">=8")`
+- `Post-Program BOTEC!H19`: `value 5`
+- `Post-Program BOTEC!H20`: `value 0.2`
+- `Post-Program BOTEC!H21`: `=(H19/H7)*H8*(1-H20)`
+- `Post-Program BOTEC!H22`: `=H21/H8`
+- `Post-Program BOTEC!H31`: `value 2.5`
+- `Post-Program BOTEC!H33`: `=(H31/H$7)*(1-H32)*H$8`
+- `Post-Program BOTEC!P19`: `=MIN(P7, 5)`
+- `Post-Program BOTEC!P31`: `=MIN(P7, 2.5)`
+- `Inputs!H11`: `value 16.26`
+
+**Expected.** Limit each enrollment window to the years actually funded, using the MIN formulas already in N:Q. Keep the assumed birth spacing.
+
+**Explanation.** Following the exit years into the sibling estimates, I found that the fraction of enrolled children in the last five years is H19/H7. Kaduna has exactly five years today. If it exits a year sooner the fraction becomes five fourths even before the adjustment for siblings enrolled during implementation. The same issue arises with the second sibling window below 2.5 years. The notes explain the five and 2.5 year limits, and B20 explicitly discusses periods shorter than five years. These are windows within the program. There can be no enrollments before the assumed start in 2024. The prospective blocks already cap both windows, including in states whose current durations exceed the caps.
+
+**Impact basis.** Recalc with both caps leaves all thirteen adjustments unchanged today. Changing Inputs H11 from 16.26 to 17.10 brings Exit Date N15 from 2029 to 2028, so H7 falls to 4. Without the cap H19 stays 5, H21 equals all 208839.5322 enrollees despite the 20% deduction, H22 is 100% and H4 is 0.1456586707. With the cap H19 is 4, H21 is 167071.6257, H22 is 80% and H4 is 0.1229217075. The model uses N4:Q4, which agree between the two runs at the revised cost.
+
+**Proposed fix.** `Post-Program BOTEC!E19:M19` → `=MIN(E7,5)`; `Post-Program BOTEC!E31:M31` → `=MIN(E7,2.5)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Checked rows 7, 19 to 22 and 31 to 33 and reran the test. Row 21 takes the share of enrolled children who fall in the last years of the programme as row 19 over row 7 (window over programme duration), and row 33 does the same with row 31. In the columns for states where the programme has not started (N to Q) both windows are formulas, =MIN(N7, 5) and =MIN(N7, 2.5), so the window can never be longer than the programme. In the columns for existing states (E to M) the windows are typed 5 and 2.5. Kaduna (column H) has a duration of exactly 5 today, so its share is 5/5. The duration is a result, not an input: it counts the years in which the state stays above the funding bar on the Exit Date tab, and it moves with costs. Raising the cost input Inputs!H11 from 16.26 to 17.10 brings Kaduna's duration to 4 while H19 stays 5, the share becomes 5/4, and H22, labelled as the percentage of children enrolled who will have a younger sibling needing vaccination after the programme, reaches 100% in spite of the 20% deduction in row 20; the loss in H4 rises from 12.4% to 14.6%. With the MIN formulas in E:M the same change leaves H22 at 80% and H4 at 12.3%. Applying the formulas alone changes none of E4:Q4 today. So the existing-state columns lack a guard that the newer columns have, and the note on B20 ('For periods less than 5 years, we would expect that a smaller share ...') shows the authors had the short-programme case in mind. No reading makes a window longer than the programme sensible: children cannot have been enrolled before it began. I would call this inconsistent-formula as readily as hardcoded-value; the substance and the latent rating are right.
 
 ### post-program-botec-e8-fixed-grant-amount
 
@@ -210,31 +239,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** A note correction has no numeric effect. In recalc.py using neutral repeat-enrollment labels on B20 and B32 and the equivalent nine-state average on I54 left Post-Program BOTEC N4:Q4 at 0.1472351019, 0.1052878077, 0.2971396511 and 0.1077546999. No model input changes.
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** I read the four notes (B19, B20, B31, B32) and rows 19 to 33. The finding makes two points and both check out. (1) Birth order. The notes on B19 and B31 set up the model: a caregiver's first enrolled child is followed by two more, born 2.5 and 5 years later. The notes on B20 and B32 then explain the repeat-enrolment adjustment by saying that some infants enrolled 'are older siblings of earlier children enrolled' and that the percentage is the share of children enrolled in the window who 'are older siblings of children who were previously enrolled during the same period'. An infant enrolled after a sibling who was also enrolled as an infant is the younger of the two; an older sibling of a previously enrolled child would have been enrolled before that child, not after. The row labels themselves say only 'siblings of previously enrolled children', which is right, so the slip is the word 'older' in the two notes. The formulas (row 21 multiplies by one minus row 20, row 33 by one minus row 32) do not depend on which sibling is which. (2) Window. The label of B32 and the value in row 31 (2.5, or MIN(N7, 2.5)) define the second window as the last 2.5 years, while the note on B32 calls the 10% 'a very rough guess that 10% of the children enrolled in the last 3 years' are such siblings. That is a note disagreeing with its own label and with the number the formula applies it to. I looked for a reading that rescues either statement and found none: 'older' cannot mean 'born earlier in the programme' because the sentence names the other child as the one enrolled earlier, and nothing else in the tab uses a 3-year window. Both are wording slips in explanatory notes with no effect on any number, which puts this at the low end of what is worth filing; I confirm it because a reader working through the sibling logic is given the relationship backwards and a window that does not match the row. Category and impact (none) are right. Medium confidence: the authors may regard the first point as too minor to count.
-
-### post-program-botec-e19-windows-exceed-duration
-
-**Unreviewed** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Post-Program BOTEC!E19:M19, Post-Program BOTEC!E31:M31`
-
-**Claim.** The existing-state sibling calculations use fixed enrollment windows of five and 2.5 years even when a change in costs makes the modeled implementation period shorter than the window.
-
-**Evidence.**
-
-- `Post-Program BOTEC!H7`: `=COUNTIFS('Exit Date'!AD23:AD49,">=8")`
-- `Post-Program BOTEC!H19`: `value 5`
-- `Post-Program BOTEC!H20`: `value 0.2`
-- `Post-Program BOTEC!H21`: `=(H19/H7)*H8*(1-H20)`
-- `Post-Program BOTEC!H22`: `=H21/H8`
-- `Post-Program BOTEC!H31`: `value 2.5`
-- `Post-Program BOTEC!H33`: `=(H31/H$7)*(1-H32)*H$8`
-- `Post-Program BOTEC!P19`: `=MIN(P7, 5)`
-- `Post-Program BOTEC!P31`: `=MIN(P7, 2.5)`
-- `Inputs!H11`: `value 16.26`
-
-**Expected.** Limit each enrollment window to the years actually funded, using the MIN formulas already in N:Q. Keep the assumed birth spacing.
-
-**Explanation.** Following the exit years into the sibling estimates, I found that the fraction of enrolled children in the last five years is H19/H7. Kaduna has exactly five years today. If it exits a year sooner the fraction becomes five fourths even before the adjustment for siblings enrolled during implementation. The same issue arises with the second sibling window below 2.5 years. The notes explain the five and 2.5 year limits, and B20 explicitly discusses periods shorter than five years. These are windows within the program. There can be no enrollments before the assumed start in 2024. The prospective blocks already cap both windows, including in states whose current durations exceed the caps.
-
-**Impact basis.** Recalc with both caps leaves all thirteen adjustments unchanged today. Changing Inputs H11 from 16.26 to 17.10 brings Exit Date N15 from 2029 to 2028, so H7 falls to 4. Without the cap H19 stays 5, H21 equals all 208839.5322 enrollees despite the 20% deduction, H22 is 100% and H4 is 0.1456586707. With the cap H19 is 4, H21 is 167071.6257, H22 is 80% and H4 is 0.1229217075. The model uses N4:Q4, which agree between the two runs at the revised cost.
-
-**Proposed fix.** `Post-Program BOTEC!E19:M19` → `=MIN(E7,5)`; `Post-Program BOTEC!E31:M31` → `=MIN(E7,2.5)`
 
