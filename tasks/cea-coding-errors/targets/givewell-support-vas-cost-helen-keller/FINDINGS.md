@@ -14,10 +14,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Supplements delivered!H296` | [The median for all surveyed locations starts at H5, excluding the first three Burkina Faso regions in H2:H4 if coverage estimates are entered for them.](#supplements-delivered-h296-skips-first-three-regions) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Burkina Faso!B4, Cameroon!B4, Cote dIvoire!B4, DRC!B4, Guine` | [B4 on the 17 location tabs dates the capsule price to 2022–23, although C4 uses the average price index from January 2022 through June 2024.](#burkina-faso-b4-capsule-price-period) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Cote dIvoire!B13` | [Row 13 is labelled 'In-kind government contributions, as a percentage of total costs' (the label of row 9), but the cell holds $2,514,872: Helen Keller's 2022-mid-2023 spending on other direct and indirect costs in Cote ](#cote-divoire-b13-label-copied-from-row-9) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `Forward-looking adjustment (202!K26:T26, Forward-looking adj` | [The FY27 state budget notes claim a regional management allocation that the formulas omit, while the explanatory notes describe missing data even though the spending sheet lists a management total.](#forward-looking-adjustment-202-k26-fy27-management-note) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | latent | `Nigeria (national)!C13, Nigeria (national)!C18` | [Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.](#nigeria-national-c13-grants-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Summary!B17:B22` | [The country averages still skip Madagascar in both the value and weight arrays after its former placeholder was replaced with its own costs, funding shares and positive delivery weight.](#summary-b17-madagascar-weight-omitted) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Burkina Faso!B60, Burkina Faso!E60, Burkina Faso!B64` | [Burkina Faso rows 60 and 64 attribute the allocation and cost per supplement solely to the World Bank even though the amount allocated in C64 includes USAID.](#burkina-faso-b60-omits-usaid) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Forward-looking adjustment (202!K26:T26, Forward-looking adj` | [The FY27 state budget notes claim a regional management allocation that the formulas omit, while the explanatory notes describe missing data even though the spending sheet lists a management total.](#forward-looking-adjustment-202-k26-fy27-management-note) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `Helen Keller spending!K150` | [The K150 note calls the Nigerian budget comparison-only, yet K151 and K152 set the regional management shares used in FY25 and FY26 cost estimates.](#helen-keller-spending-k150-budget-used-in-allocation) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Madagascar!B17` | [Madagascar B17 describes grants in Kenya while C17 totals the Madagascar column of the spending table.](#madagascar-b17-grants-labelled-kenya) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Summary!L10:L11, Summary!R10:R11, Summary!AE11, Summary!AF10` | [The Nigerian projection notes still describe a 2022–23 baseline, while the national change they apply uses expenses and supplements through mid-2024.](#summary-l10-nigeria-baseline-period) | 0 confirm, 0 refute, 0 unclear |
@@ -197,6 +197,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently comparing the caption with the source categories and units. E49 identifies the country, E50:E60 covers personnel through monitoring and E69 supplies indirect costs. Rebuilding those lines gives 2514872. The government share is already in C9 and feeds C32. The second period in C18 uses the corresponding expense lines and has the appropriate description, as do other countries in row 13. Adding C12 gives 4108859, within one dollar of the source total.
 
+### forward-looking-adjustment-202-k26-fy27-management-note
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Forward-looking adjustment (202!K26:T26, Forward-looking adjustment (202!B26, Helen Keller spending!I175`
+
+**Claim.** The FY27 state budget notes claim a regional management allocation that the formulas omit, while the explanatory notes describe missing data even though the spending sheet lists a management total.
+
+**Evidence.**
+
+- `Forward-looking adjustment (202!B26`: `value 'Projected budget, FY27'`
+- `Forward-looking adjustment (202!K26`: `='Helen Keller spending'!D195`
+- `Helen Keller spending!D195`: `=D192+D194`
+- `Helen Keller spending!D194`: `=D193*$F$177`
+- `Helen Keller spending!D190`: `=D186+D188+D189`
+- `Helen Keller spending!D189`: `=D187*$J$177`
+- `Helen Keller spending!L150`: `value 'Management'`
+- `Helen Keller spending!L153`: `value 2787399`
+- `Helen Keller spending!D165`: `=L151`
+- `Helen Keller spending!E165`: `=L152`
+
+**Expected.** Describe FY27 state budgets as including national support only on top of the state forecast. Distinguish the reported aggregate management amount from any unavailable regional allocation.
+
+**Explanation.** I checked the K8 note repeated at K26:T26. Its description of adding both national and regional shares fits FY25 and FY26. For FY27, D195:M195 add only national support and there is no counterpart to D189. B26 and I175 say regional management data are unavailable. L153 holds a management total under the same header as L151:L152 and matches the earlier workbook’s L108. If that total is unsuitable for allocation, the notes should say what is missing. B21 explicitly excludes FY27 from the adjustment. I would correct only the description of the displayed scenario.
+
+**Impact basis.** The note correction leaves all numbers alone. In a dependency test, setting L153 to 3,000,000 in recalc.py moved M153 from 42,826,580 to 43,039,181. K26 stayed at 1,248,316.231 and Summary C13 at 1.541092847. No model input changes.
+
+> **Review (gpt-6): confirmed, high confidence (same model as the finding; not counted).** Found independently. The note describing all three budget rows promises national support and regional management. For FY27 the state totals at D195:M195 stop at base plus the national share from F177. FY25 and FY26 add a separate regional line. The B26 caveat acknowledges the absence of that allocation, but the note attached to each state still says it is included. L153 is a management total under the same heading used for FY25–26. It may be unsuitable for allocating, so the evidence supports clarifying the notes only.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** The finding makes two points and I checked them separately. (1) One note is shared by the projected state budgets for all three years (K8:T8, K16:T16 and K26:T26): 'We combine the projected state forecasted budget with a percentage of national support costs, and a percentage of Nigeria's share of the regional management costs.' For FY25 and FY26 the cells it sits on read rows of 'Helen Keller spending' that do add three parts (D184 = D180+D182+D183 and D190 = D186+D188+D189, the last term being the regional management share). For FY27, K26 reads D195 = D192+D194: the state forecast plus national support, with no regional management term. So on the FY27 row the note describes a component the formula does not include. This part is certain. (2) The notes on B26 and on 'Helen Keller spending'!I175 explain the omission by saying there is no data on FY27 regional management costs. Yet the budget table on the spending tab has a figure in the 'Management' column for the row 'Total forecasted budget, FY 27' (L153 = 2,787,399), beside the FY25 and FY26 figures in L151 and L152 that are used as the regional management costs for those years (D165 = L151, E165 = L152). I cannot tell from the workbook whether L153 is a real forecast that was overlooked or a placeholder the authors chose not to rely on, so on this part I agree only that the notes and the table sit uneasily together and should say which it is. Taken together the notes on the FY27 row do misdescribe it, which is enough to confirm a label-mismatch. Impact none is right, and doubly so: the note on B21 says FY27 is not used in the forward-looking adjustment at all. Medium confidence because part 2 cannot be settled here and the whole concerns a row the model does not use.
+
 ### nigeria-national-c13-grants-counted-twice
 
 **Unreviewed** · category `double-count` · impact `latent` · author confidence `medium` · cells `Nigeria (national)!C13, Nigeria (national)!C18`
@@ -283,33 +312,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The first three contributions are labeled World Bank, but C36 also includes the two later rounds labeled World Bank/USAID. The note shared by E48 and E49 on Budgets of other organizations explicitly includes both funders. The entire $1,457,886 is multiplied by C60 and divided by adjusted deliveries. There is no subtraction of USAID before reporting the $0.108645196 per child as the World Bank's own contribution.
 
 **Impact basis.** The mixed budget already flows into the other funders share C73. Clarifying the labels and allocation description leaves C68, C71:C75 and all model inputs unchanged.
-
-### forward-looking-adjustment-202-k26-fy27-management-note
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Forward-looking adjustment (202!K26:T26, Forward-looking adjustment (202!B26, Helen Keller spending!I175`
-
-**Claim.** The FY27 state budget notes claim a regional management allocation that the formulas omit, while the explanatory notes describe missing data even though the spending sheet lists a management total.
-
-**Evidence.**
-
-- `Forward-looking adjustment (202!B26`: `value 'Projected budget, FY27'`
-- `Forward-looking adjustment (202!K26`: `='Helen Keller spending'!D195`
-- `Helen Keller spending!D195`: `=D192+D194`
-- `Helen Keller spending!D194`: `=D193*$F$177`
-- `Helen Keller spending!D190`: `=D186+D188+D189`
-- `Helen Keller spending!D189`: `=D187*$J$177`
-- `Helen Keller spending!L150`: `value 'Management'`
-- `Helen Keller spending!L153`: `value 2787399`
-- `Helen Keller spending!D165`: `=L151`
-- `Helen Keller spending!E165`: `=L152`
-
-**Expected.** Describe FY27 state budgets as including national support only on top of the state forecast. Distinguish the reported aggregate management amount from any unavailable regional allocation.
-
-**Explanation.** I checked the K8 note repeated at K26:T26. Its description of adding both national and regional shares fits FY25 and FY26. For FY27, D195:M195 add only national support and there is no counterpart to D189. B26 and I175 say regional management data are unavailable. L153 holds a management total under the same header as L151:L152 and matches the earlier workbook’s L108. If that total is unsuitable for allocation, the notes should say what is missing. B21 explicitly excludes FY27 from the adjustment. I would correct only the description of the displayed scenario.
-
-**Impact basis.** The note correction leaves all numbers alone. In a dependency test, setting L153 to 3,000,000 in recalc.py moved M153 from 42,826,580 to 43,039,181. K26 stayed at 1,248,316.231 and Summary C13 at 1.541092847. No model input changes.
-
-> **Review (gpt-6): confirmed, high confidence (same model as the finding; not counted).** Found independently. The note describing all three budget rows promises national support and regional management. For FY27 the state totals at D195:M195 stop at base plus the national share from F177. FY25 and FY26 add a separate regional line. The B26 caveat acknowledges the absence of that allocation, but the note attached to each state still says it is included. L153 is a management total under the same heading used for FY25–26. It may be unsuitable for allocating, so the evidence supports clarifying the notes only.
 
 ### helen-keller-spending-k150-budget-used-in-allocation
 

@@ -9,13 +9,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
 | Confirmed once | latent | `External validity!V4:AA4` | [For six Nigerian states (Adamawa, Akwa Ibom, Benue, Ekiti, Nasarawa, Taraba) the row labelled 'VAD prevalence among one- to four-year-old children' looks up the '28 to 364 days (post neonatal)' age group, the same lookup](#external-validity-v4-reads-post-neonatal-age-group) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | latent | `Sheet17!D10:R10, Sheet17!D19:R19, Sheet17!D28:R28, Sheet17!D` | [The age split multiplies the mean over all eleven months by the early-to-late monthly ratio, so the resulting groups do not have the specified ratio when the assumption is varied.](#sheet17-d10-unnormalized-monthly-ratio) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Supplementary calcs for studies!C43:T46, Supplementary calcs` | [The GBD lookups for each trial match on location, age group, cause and metric but not on year, although the data tab holds seven years for every location and row 5 sets a 'Year (for this analysis)' for each trial. Each l](#supplementary-calcs-for-studies-c43-lookup-ignores-year) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | latent | `Supplementary calcs for studies!C65:T65` | [All 18 infectious-disease age splits stay fixed at 1 when the component categories follow the shared assumption, allowing infectious deaths at 6–59 months to exceed the parent total.](#supplementary-calcs-for-studies-c65-disconnected-infectious-split) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Child mortality rates!C14:Z14` | [The population aged 6-59 months is estimated as 54/59 of the under-5 population; with the stated assumption of equal numbers in each monthly age bracket from 0 to 59 months there are 60 brackets, of which 54 are aged 6-5](#child-mortality-rates-c14-share-uses-59-months) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | latent | `Sheet17!D17, Sheet17!D26, Sheet17!D35, Sheet17!D44, Sheet17!` | [In the repeated cause blocks, the first location keeps a typed mortality ratio of 1 while all its peers follow the first block’s adjustable ratio.](#sheet17-d17-first-state-ratio) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Child mortality rates!B14` | [The note on B14 says row 14 uses under-five malaria mortality, but the counts and rates used to infer population are both for all causes.](#child-mortality-rates-b14-misidentifies-mortality-source) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `External validity!A2, External validity!B3:B4` | [A2 and the two prevalence labels specify GBD 2017, but all 30 Nigerian state estimates in L3:T4 and V3:AA4 are drawn from GBD 2019.](#external-validity-a2-misstates-state-data-vintage) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
-| Unreviewed | latent | `Sheet17!D10:R10, Sheet17!D19:R19, Sheet17!D28:R28, Sheet17!D` | [The age split multiplies the mean over all eleven months by the early-to-late monthly ratio, so the resulting groups do not have the specified ratio when the assumption is varied.](#sheet17-d10-unnormalized-monthly-ratio) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Supplementary calcs for studies!C65:T65` | [All 18 infectious-disease age splits stay fixed at 1 when the component categories follow the shared assumption, allowing infectious deaths at 6–59 months to exceed the parent total.](#supplementary-calcs-for-studies-c65-disconnected-infectious-split) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Sheet17!D17, Sheet17!D26, Sheet17!D35, Sheet17!D44, Sheet17!` | [In the repeated cause blocks, the first location keeps a typed mortality ratio of 1 while all its peers follow the first block’s adjustable ratio.](#sheet17-d17-first-state-ratio) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -45,6 +45,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): confirmed, high confidence (a later review by this model replaces it; not counted).** Verified each 1-to-4 prevalence rate directly in the embedded state table using the state name and metric. Duplicate records give the same rate for each state. Row 4 repeats the post-neonatal criterion from row 3 in V:AA only, even though the older age data exist. The note about the GBD release does not justify using the younger ages. V5 matches the separate state model E44, so the six lookup results are not inputs to that row.
 
 > **Review (gpt-6): confirmed, high confidence.** Independently spotted this comparing rows 3–5. L:T changes age as specified in B4. V:AA repeats the infant criterion in both rows. Checked each of the six state keys against the pasted table. Both copies of each age record agree and the older age group is available for all six. Adamawa's H1733 is 6595.465041 per 100,000 for infants and H1735 is 6129.464793 for ages 1–4. The note on GBD release dates does not explain this age substitution.
+
+### sheet17-d10-unnormalized-monthly-ratio
+
+**Confirmed once** · category `logic-slip` · impact `latent` · author confidence `high` · cells `Sheet17!D10:R10, Sheet17!D19:R19, Sheet17!D28:R28, Sheet17!D37:R37, Sheet17!D46:R46, Sheet17!D55:R55, Supplementary calculations for !C10:K10, Supplementary calculations for !C19:K19, Supplementary calculations for !C28:K28, Supplementary calculations for !C37:K37, Supplementary calculations for !C46:K46, Supplementary calculations for !C55:K55, Supplementary calcs for studies!C13:T13, Supplementary calcs for studies!C22:T22, Supplementary calcs for studies!C31:T31, Supplementary calcs for studies!C40:T40, Supplementary calcs for studies!C49:T49, Supplementary calcs for studies!C58:T58, Supplementary calcs for studies!C67:T67, Child mortality rates!C10:Z10`
+
+**Claim.** The age split multiplies the mean over all eleven months by the early-to-late monthly ratio, so the resulting groups do not have the specified ratio when the assumption is varied.
+
+**Evidence.**
+
+- `Sheet17!C8`: `value 'Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds'`
+- `Sheet17!D8`: `value 1`
+- `Sheet17!D9`: `=D7/11`
+- `Sheet17!D10`: `=5*D9*D8`
+- `Sheet17!D11`: `=D4-sum(D5:D6,D10)`
+- `Supplementary calculations for !C19`: `=5*C18*C17`
+- `Supplementary calcs for studies!C67`: `=5*C66*C65`
+- `Child mortality rates!C10`: `=5*C9*C8`
+
+**Expected.** For post-neonatal deaths P and monthly ratio r, assign P × 5r/(5r + 6) to ages 1–5 months, leaving P × 6/(5r + 6) for ages 6–11 months.
+
+**Explanation.** C8 compares months 1–5 directly with months 6–11. The calculation assumes equal monthly populations (also stated at Child mortality rates B15). Five months at r times the later rate and six months at that rate give 5r + 6 units. D10 instead assigns the fraction 5r/11, which would work for a multiplier relative to the overall mean. For r = 1.5 this implies an early-to-late ratio of (7.5/5)/(3.5/6) = 2.57. For r above 2.2 it assigns more deaths than the whole post-neonatal total. The uniform default is explicitly acknowledged and works, but C10 and its counterparts recommend trying other values. The same arithmetic and labels recur in all four tabs.
+
+**Impact basis.** With all ratios at 1, recalc.py leaves D11 at 15.84908005. Setting Sheet17 D8 to 1.5 gives D10 = 3.015926132 and D11 = 14.84377134. With the normalized split those become 2.457421293 and 15.40227618. External validity L8 is 0.005027174951 versus 0.005216325098. The copied VAD cells in External validity row 5 are unchanged, so there is no revised model input.
+
+**Proposed fix.** `Sheet17!D10:R10` → `=5*D7*D8/(5*D8+6)`; `Sheet17!D19:R19` → `=5*D16*D17/(5*D17+6)`; `Sheet17!D28:R28` → `=5*D25*D26/(5*D26+6)`; `Sheet17!D37:R37` → `=5*D34*D35/(5*D35+6)`; `Sheet17!D46:R46` → `=5*D43*D44/(5*D44+6)`; `Sheet17!D55:R55` → `=5*D52*D53/(5*D53+6)`; `Supplementary calculations for !C10:K10` → `=5*C7*C8/(5*C8+6)`; `Supplementary calculations for !C19:K19` → `=5*C16*C17/(5*C17+6)`; `Supplementary calculations for !C28:K28` → `=5*C25*C26/(5*C26+6)`; `Supplementary calculations for !C37:K37` → `=5*C34*C35/(5*C35+6)`; `Supplementary calculations for !C46:K46` → `=5*C43*C44/(5*C44+6)`; `Supplementary calculations for !C55:K55` → `=5*C52*C53/(5*C53+6)`; `Supplementary calcs for studies!C13:T13` → `=5*C10*C11/(5*C11+6)`; `Supplementary calcs for studies!C22:T22` → `=5*C19*C20/(5*C20+6)`; `Supplementary calcs for studies!C31:T31` → `=5*C28*C29/(5*C29+6)`; `Supplementary calcs for studies!C40:T40` → `=5*C37*C38/(5*C38+6)`; `Supplementary calcs for studies!C49:T49` → `=5*C46*C47/(5*C47+6)`; `Supplementary calcs for studies!C58:T58` → `=5*C55*C56/(5*C56+6)`; `Supplementary calcs for studies!C67:T67` → `=5*C64*C65/(5*C65+6)`; `Child mortality rates!C10:Z10` → `=5*C7*C8/(5*C8+6)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Worked the algebra and then tested it on Sheet17. The block splits post-neonatal deaths P (row 7, ages 28 to 364 days, eleven months) between ages 1 to 5 months and 6 to 11 months. Row 8 is the assumption, labelled 'Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds', set to 1. Row 9 is P/11 and row 10, deaths at 1 to 5 months, is 5 x (P/11) x r. If r is the ratio of the monthly rate in the first five months to the monthly rate in the last six, as its label says, then with a later monthly figure m the total is 5rm + 6m, so deaths at 1 to 5 months are P x 5r/(5r+6). The formula in the sheet gives P x 5r/11, which equals this only at r = 1. It treats r as a multiple of the average month, which is not what the label says and cannot be right in general: the two groups it produces do not stand in the ratio r, and above r = 2.2 the first group is larger than the whole. I confirmed both on the sheet: with D8 = 1.5, D10 becomes 3.016 where the normalised split gives 2.457 (and the remainder in D11 14.84 against 15.40); with D8 = 2.5, D10 is 5.03 although all post-neonatal deaths in D7 number 4.42. The assumption is exactly the kind of input the sheet invites the reader to change: the note on the result rows says 'This calculation is based on an arbitrary assumption ... We recommend trying different values.' So the formula is right only at the default and wrong for any other value a reader tries. I checked the pattern only on Sheet17 column D and the quoted cells of the other tabs; the finding lists the same construction in four tabs and the evidence formulas match. logic-slip with impact latent is right, and the proposed formula is the correct normalisation.
 
 ### supplementary-calcs-for-studies-c43-lookup-ignores-year
 
@@ -77,6 +104,34 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** While tracing External validity AG8:AG10 back to the study data I verified this independently against all 432 keys. I had seen the finding title during another overlap check. Each location/age/cause/metric combination has seven candidate years. All 432 stored results match the first candidate, which differs from the analysis year in 244 cases. The first-year and 1990 floor rules in the B5 note reproduce all 18 specified years. For example India F5 requests 1998, yet F7 takes H41 (1990) instead of H974 (1998). The note on External validity B8 expressly calls for trial-year estimates.
 
+### supplementary-calcs-for-studies-c65-disconnected-infectious-split
+
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Supplementary calcs for studies!C65:T65`
+
+**Claim.** All 18 infectious-disease age splits stay fixed at 1 when the component categories follow the shared assumption, allowing infectious deaths at 6–59 months to exceed the parent total.
+
+**Evidence.**
+
+- `Supplementary calcs for studies!D38`: `=$C$11`
+- `Supplementary calcs for studies!D47`: `=$C$11`
+- `Supplementary calcs for studies!D56`: `=$C$11`
+- `Supplementary calcs for studies!D61`: `=D34-(D43+D52)`
+- `Supplementary calcs for studies!D64`: `=D37-(D46+D55)`
+- `Supplementary calcs for studies!D65`: `value 1`
+- `Supplementary calcs for studies!T65`: `value 1`
+- `Supplementary calcs for studies!D67`: `=5*D66*D65`
+- `Supplementary calcs for studies!D68`: `=D61-sum(D62:D63,D67)`
+
+**Expected.** Use the shared input C11 in row 65 as in the component blocks, so the age split preserves the identity between infectious deaths and the parent less both exclusions.
+
+**Explanation.** Rows 61–64 define infectious deaths by subtracting maternal/neonatal and nutritional deaths from the broader total for each age group. Thus D68 should equal D41 minus D50 and D59. Since all three component blocks in D use the same ratio, even a distinct infectious-disease assumption cannot explain a different split of their residual. Notes invite sensitivity tests. With C11 at 1.5, D41 is 6740.206 and D50 and D59 are 613.702 and 903.335. D68 stays 7571.727, above its parent. This occurs in column D and persists after fixing both the previously reported first-column links and the monthly ratio calculation. Neither earlier repair links row 65.
+
+**Impact basis.** At the current 1 the proposed link leaves External validity AG10 at 0.7512943929. With C11=1.5 recalc.py gives D68 of 7571.726807 versus 5223.168815 with the link, and AG10 of 0.8619739752 versus 0.750328111. With the two earlier fixes applied first, linking row 65 still changes D68 from 7571.726807 to 6527.923255, exactly the residual, and AG10 from 0.7966078638 to 0.7509089301. The copied deficiency inputs on External validity row 5 do not move.
+
+**Proposed fix.** `Supplementary calcs for studies!C65:T65` → `=$C$11`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Checked the seven age-split blocks of the tab in snapshot/cells. Each has a row labelled 'Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds'. In rows 11, 20, 29, 38, 47 and 56 column C holds the typed assumption and columns D onward hold =$C$11, so one input drives all of them. In row 65, the block for infectious deaths, every cell from C to T is a typed 1 with no link. The infectious block is not an independent quantity: rows 61 to 64 define its deaths as the all-cause figure less the maternal/neonatal and nutritional figures, age group by age group, so its split between 1 to 5 months and 6 to 59 months has to move with the splits of its parent and of the two categories subtracted. I reran the test. With C11 = 1.5 the remaining deaths at 6 to 59 months fall in the three linked blocks (D41 9917.0 to 6740.2, D50 1035.2 to 613.7, D59 1310.1 to 903.3) while D68 stays at 7571.7, so infectious deaths at 6 to 59 months exceed all deaths at those ages. With row 65 set to =$C$11, D68 becomes 5223.2, which is 6740.2 less 613.7 and 903.3, the identity the block is built on. A separate assumption for infectious deaths cannot be what was meant, because the residual leaves it no freedom. The notes on these blocks invite the reader to try other values of the assumption, so this is a change the authors expect to be made. At the current value of 1 nothing changes, hence latent. I did not re-derive the finding's figures for the External validity tab or its interaction with the monthly-ratio formula (reviewed separately as sheet17-d10-unnormalized-monthly-ratio); the cell-level test is sufficient for the claim.
+
 ### child-mortality-rates-c14-share-uses-59-months
 
 **Confirmed once** · category `logic-slip` · impact `latent` · author confidence `medium` · cells `Child mortality rates!C14:Z14`
@@ -102,6 +157,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (gpt-6): confirmed, high confidence (a later review by this model replaces it; not counted).** Rows 4 and 13 select the entire under-five age band. Excluding the neonatal month from the denominator would require removing its population first, and that subtraction never happens. B14 expressly includes month zero. There are six excluded bins (0 through 5) plus 54 included bins (6 through 59), giving 54/60. The separate subtraction of deaths in row 11 does not change the population base.
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently. Both lookup tables supply deaths and rates for all under-fives, so their quotient after scaling includes month zero. The neonatal counts are subtracted only in the death numerator. B14 explicitly assumes equal population in months 0 through 59. Omitting 0 would give 59 months but would require a different population base. The 54 selected months therefore account for 90%.
+
+### sheet17-d17-first-state-ratio
+
+**Confirmed once** · category `inconsistent-formula` · impact `latent` · author confidence `medium` · cells `Sheet17!D17, Sheet17!D26, Sheet17!D35, Sheet17!D44, Sheet17!D53, Supplementary calculations for !C17, Supplementary calculations for !C26, Supplementary calculations for !C35, Supplementary calculations for !C44, Supplementary calculations for !C53, Supplementary calcs for studies!C20, Supplementary calcs for studies!C29, Supplementary calcs for studies!C38, Supplementary calcs for studies!C47, Supplementary calcs for studies!C56`
+
+**Claim.** In the repeated cause blocks, the first location keeps a typed mortality ratio of 1 while all its peers follow the first block’s adjustable ratio.
+
+**Evidence.**
+
+- `Sheet17!D8`: `value 1`
+- `Sheet17!E8`: `=$D$8`
+- `Sheet17!D17`: `value 1`
+- `Sheet17!E17`: `=$D$8`
+- `Sheet17!D19`: `=5*D18*D17`
+- `Sheet17!E19`: `=5*E18*E17`
+- `Supplementary calculations for !C17`: `value 1`
+- `Supplementary calculations for !D17`: `=$C$8`
+- `Supplementary calcs for studies!C20`: `value 1`
+- `Supplementary calcs for studies!D20`: `=$C$11`
+
+**Expected.** Apply the common sensitivity input consistently within each tab. If each cause should be varied separately, point the remaining columns at the first cell of their own row instead.
+
+**Explanation.** Each block carries the same assumption and invitation to vary it. In Sheet17 the first change to D8 reaches every state for measles but skips Anambra alone for the five other causes. Editing D17 instead changes only Anambra. The same exception always falls on the first location in the country and trial templates, even though these represent unrelated populations. I found no note singling them out. The proposed links follow the shared input already used by all other columns. I excluded trial row 65 where the entire row is entered independently.
+
+**Impact basis.** All ratios are 1 today and linking them leaves results unchanged. With Sheet17 D8 set to 1.5, recalc.py leaves D20 at 327.7209473 while E20 falls from 596.2403106 to 491.7650831. Changing only the links under the same scenario takes D20 to 256.0731763 and External validity L9 from 0.110990024 to 0.08672490485. This isolates the links using the existing allocation arithmetic. External validity row 5, the model input, is unchanged.
+
+**Proposed fix.** `Sheet17!D17` → `=$D$8`; `Sheet17!D26` → `=$D$8`; `Sheet17!D35` → `=$D$8`; `Sheet17!D44` → `=$D$8`; `Sheet17!D53` → `=$D$8`; `Supplementary calculations for !C17` → `=$C$8`; `Supplementary calculations for !C26` → `=$C$8`; `Supplementary calculations for !C35` → `=$C$8`; `Supplementary calculations for !C44` → `=$C$8`; `Supplementary calculations for !C53` → `=$C$8`; `Supplementary calcs for studies!C20` → `=$C$11`; `Supplementary calcs for studies!C29` → `=$C$11`; `Supplementary calcs for studies!C38` → `=$C$11`; `Supplementary calcs for studies!C47` → `=$C$11`; `Supplementary calcs for studies!C56` → `=$C$11`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Checked the pattern in two of the three tabs from snapshot/cells. In 'Supplementary calcs for studies' the first block has the assumption typed in C11 and =$C$11 in D11 onward. In each later block (rows 20, 29, 38, 47, 56) the first column again holds a typed 1 while every other column holds =$C$11. So the cells that are typed are the first column of every block, but only the one in the first block is the input the other columns follow; the first-column cells of the later blocks follow nothing. Sheet17 has the same shape (D8 typed, E8 = $D$8; D17 typed, E17 = $D$8). I ran the test on Sheet17: with D8 = 1.5 the first block changes in every column (D11 and E11 both move), but in the second block the first location's remaining deaths D20 stay at 327.72 while its neighbour E20 falls from 596.24 to 491.77. One location is left out of the sensitivity test for five of the six causes, and it is always the first column, whichever population that happens to be, which points to how the block was copied and not to a decision about that location. What the authors intended can be read two ways, as the finding says: one shared input for the whole tab (then the first-column cells of later blocks should read it), or one input per block (then the other columns of each later block should read their own block's first cell and not block one's). Under either reading the present wiring is wrong for some cells, which is why I confirm; I keep medium confidence because the proposed fix picks the first reading and the workbook does not say which was meant. Impact latent is right: every ratio is 1 today.
 
 ### child-mortality-rates-b14-misidentifies-mortality-source
 
@@ -155,82 +239,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. The heading A2 reads 'Changes in rates of vitamin A deficiency (GBD 2017)', the labels B3 and B4 both end 'GBD 2017 data', and the note on B3 and B4 says the authors are 'continuing to cite GBD 2017 data' because the 2019 release lowered the prevalence estimates sharply. That is true of the typed country values in C3:K4, whose notes carry gbd-api-2017 links. The 15 Nigerian state columns are different: L3:T3, V3:AA3, L4:T4 and V4:AA4 are INDEX/MATCH lookups into the pasted tab 'GBD 2019 state-level Nigeria da'. I checked that tab as a whole, not only the rows quoted: all 2,272 data rows have Year (column G) 2019 and Data Suite (column K) 'GBD 2019', so no lookup into it can return a 2017 figure. L3 and L4 reproduce H1809 and H1811 divided by 100,000. The values show the break the note describes: Anambra is 2.9% in L3 beside 23.5% for Nigeria as a whole in K3, a gap that comes from the release, not from the state. A reader who trusts the labels would compare the two as like for like. No note on any of the state cells in rows 3 and 4 says otherwise (the only notes on those rows are on C:K, AE and AF). So the labels misdescribe these 30 cells and the finding's facts are right. What limits its weight: nothing reads these cells. Row 5 for the states is typed, not computed from rows 3 and 4, and whence.py matches L5 and V5 to the separate state model (1o-9HAURCz, 'Final estimated state-level vitamin A deficiency rates', K44 and E44). The state lookups in rows 3 and 4 are display values only, so this is a label-mismatch with impact none, as filed. The category and the impact are right. The proposed wording (say that the state lookups are GBD 2019) is the cautious fix; I would not propose changing the values, since the workbook holds no 2017 state data to replace them with.
 
 > **Review (gpt-6): confirmed, high confidence (same model as the finding; not counted).** Independently noticed the 2017 caption while comparing the state age lookups with the embedded 2019 table. B3/B4 explain that an external link may lead to a later release. Here the source of the numbers is in the workbook itself. I checked the age and prevalence keys for all 15 states. Every matching record, including duplicate matches, lists year 2019 in G and GBD 2019 in K. Even Anambra, which has the intended age criteria, uses those records. The captions need a state exception.
-
-### sheet17-d10-unnormalized-monthly-ratio
-
-**Unreviewed** · category `logic-slip` · impact `latent` · author confidence `high` · cells `Sheet17!D10:R10, Sheet17!D19:R19, Sheet17!D28:R28, Sheet17!D37:R37, Sheet17!D46:R46, Sheet17!D55:R55, Supplementary calculations for !C10:K10, Supplementary calculations for !C19:K19, Supplementary calculations for !C28:K28, Supplementary calculations for !C37:K37, Supplementary calculations for !C46:K46, Supplementary calculations for !C55:K55, Supplementary calcs for studies!C13:T13, Supplementary calcs for studies!C22:T22, Supplementary calcs for studies!C31:T31, Supplementary calcs for studies!C40:T40, Supplementary calcs for studies!C49:T49, Supplementary calcs for studies!C58:T58, Supplementary calcs for studies!C67:T67, Child mortality rates!C10:Z10`
-
-**Claim.** The age split multiplies the mean over all eleven months by the early-to-late monthly ratio, so the resulting groups do not have the specified ratio when the assumption is varied.
-
-**Evidence.**
-
-- `Sheet17!C8`: `value 'Mortality rate in each month of life for 1-5 month olds compared to 6-11 month olds'`
-- `Sheet17!D8`: `value 1`
-- `Sheet17!D9`: `=D7/11`
-- `Sheet17!D10`: `=5*D9*D8`
-- `Sheet17!D11`: `=D4-sum(D5:D6,D10)`
-- `Supplementary calculations for !C19`: `=5*C18*C17`
-- `Supplementary calcs for studies!C67`: `=5*C66*C65`
-- `Child mortality rates!C10`: `=5*C9*C8`
-
-**Expected.** For post-neonatal deaths P and monthly ratio r, assign P × 5r/(5r + 6) to ages 1–5 months, leaving P × 6/(5r + 6) for ages 6–11 months.
-
-**Explanation.** C8 compares months 1–5 directly with months 6–11. The calculation assumes equal monthly populations (also stated at Child mortality rates B15). Five months at r times the later rate and six months at that rate give 5r + 6 units. D10 instead assigns the fraction 5r/11, which would work for a multiplier relative to the overall mean. For r = 1.5 this implies an early-to-late ratio of (7.5/5)/(3.5/6) = 2.57. For r above 2.2 it assigns more deaths than the whole post-neonatal total. The uniform default is explicitly acknowledged and works, but C10 and its counterparts recommend trying other values. The same arithmetic and labels recur in all four tabs.
-
-**Impact basis.** With all ratios at 1, recalc.py leaves D11 at 15.84908005. Setting Sheet17 D8 to 1.5 gives D10 = 3.015926132 and D11 = 14.84377134. With the normalized split those become 2.457421293 and 15.40227618. External validity L8 is 0.005027174951 versus 0.005216325098. The copied VAD cells in External validity row 5 are unchanged, so there is no revised model input.
-
-**Proposed fix.** `Sheet17!D10:R10` → `=5*D7*D8/(5*D8+6)`; `Sheet17!D19:R19` → `=5*D16*D17/(5*D17+6)`; `Sheet17!D28:R28` → `=5*D25*D26/(5*D26+6)`; `Sheet17!D37:R37` → `=5*D34*D35/(5*D35+6)`; `Sheet17!D46:R46` → `=5*D43*D44/(5*D44+6)`; `Sheet17!D55:R55` → `=5*D52*D53/(5*D53+6)`; `Supplementary calculations for !C10:K10` → `=5*C7*C8/(5*C8+6)`; `Supplementary calculations for !C19:K19` → `=5*C16*C17/(5*C17+6)`; `Supplementary calculations for !C28:K28` → `=5*C25*C26/(5*C26+6)`; `Supplementary calculations for !C37:K37` → `=5*C34*C35/(5*C35+6)`; `Supplementary calculations for !C46:K46` → `=5*C43*C44/(5*C44+6)`; `Supplementary calculations for !C55:K55` → `=5*C52*C53/(5*C53+6)`; `Supplementary calcs for studies!C13:T13` → `=5*C10*C11/(5*C11+6)`; `Supplementary calcs for studies!C22:T22` → `=5*C19*C20/(5*C20+6)`; `Supplementary calcs for studies!C31:T31` → `=5*C28*C29/(5*C29+6)`; `Supplementary calcs for studies!C40:T40` → `=5*C37*C38/(5*C38+6)`; `Supplementary calcs for studies!C49:T49` → `=5*C46*C47/(5*C47+6)`; `Supplementary calcs for studies!C58:T58` → `=5*C55*C56/(5*C56+6)`; `Supplementary calcs for studies!C67:T67` → `=5*C64*C65/(5*C65+6)`; `Child mortality rates!C10:Z10` → `=5*C7*C8/(5*C8+6)`
-
-### supplementary-calcs-for-studies-c65-disconnected-infectious-split
-
-**Unreviewed** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Supplementary calcs for studies!C65:T65`
-
-**Claim.** All 18 infectious-disease age splits stay fixed at 1 when the component categories follow the shared assumption, allowing infectious deaths at 6–59 months to exceed the parent total.
-
-**Evidence.**
-
-- `Supplementary calcs for studies!D38`: `=$C$11`
-- `Supplementary calcs for studies!D47`: `=$C$11`
-- `Supplementary calcs for studies!D56`: `=$C$11`
-- `Supplementary calcs for studies!D61`: `=D34-(D43+D52)`
-- `Supplementary calcs for studies!D64`: `=D37-(D46+D55)`
-- `Supplementary calcs for studies!D65`: `value 1`
-- `Supplementary calcs for studies!T65`: `value 1`
-- `Supplementary calcs for studies!D67`: `=5*D66*D65`
-- `Supplementary calcs for studies!D68`: `=D61-sum(D62:D63,D67)`
-
-**Expected.** Use the shared input C11 in row 65 as in the component blocks, so the age split preserves the identity between infectious deaths and the parent less both exclusions.
-
-**Explanation.** Rows 61–64 define infectious deaths by subtracting maternal/neonatal and nutritional deaths from the broader total for each age group. Thus D68 should equal D41 minus D50 and D59. Since all three component blocks in D use the same ratio, even a distinct infectious-disease assumption cannot explain a different split of their residual. Notes invite sensitivity tests. With C11 at 1.5, D41 is 6740.206 and D50 and D59 are 613.702 and 903.335. D68 stays 7571.727, above its parent. This occurs in column D and persists after fixing both the previously reported first-column links and the monthly ratio calculation. Neither earlier repair links row 65.
-
-**Impact basis.** At the current 1 the proposed link leaves External validity AG10 at 0.7512943929. With C11=1.5 recalc.py gives D68 of 7571.726807 versus 5223.168815 with the link, and AG10 of 0.8619739752 versus 0.750328111. With the two earlier fixes applied first, linking row 65 still changes D68 from 7571.726807 to 6527.923255, exactly the residual, and AG10 from 0.7966078638 to 0.7509089301. The copied deficiency inputs on External validity row 5 do not move.
-
-**Proposed fix.** `Supplementary calcs for studies!C65:T65` → `=$C$11`
-
-### sheet17-d17-first-state-ratio
-
-**Unreviewed** · category `inconsistent-formula` · impact `latent` · author confidence `medium` · cells `Sheet17!D17, Sheet17!D26, Sheet17!D35, Sheet17!D44, Sheet17!D53, Supplementary calculations for !C17, Supplementary calculations for !C26, Supplementary calculations for !C35, Supplementary calculations for !C44, Supplementary calculations for !C53, Supplementary calcs for studies!C20, Supplementary calcs for studies!C29, Supplementary calcs for studies!C38, Supplementary calcs for studies!C47, Supplementary calcs for studies!C56`
-
-**Claim.** In the repeated cause blocks, the first location keeps a typed mortality ratio of 1 while all its peers follow the first block’s adjustable ratio.
-
-**Evidence.**
-
-- `Sheet17!D8`: `value 1`
-- `Sheet17!E8`: `=$D$8`
-- `Sheet17!D17`: `value 1`
-- `Sheet17!E17`: `=$D$8`
-- `Sheet17!D19`: `=5*D18*D17`
-- `Sheet17!E19`: `=5*E18*E17`
-- `Supplementary calculations for !C17`: `value 1`
-- `Supplementary calculations for !D17`: `=$C$8`
-- `Supplementary calcs for studies!C20`: `value 1`
-- `Supplementary calcs for studies!D20`: `=$C$11`
-
-**Expected.** Apply the common sensitivity input consistently within each tab. If each cause should be varied separately, point the remaining columns at the first cell of their own row instead.
-
-**Explanation.** Each block carries the same assumption and invitation to vary it. In Sheet17 the first change to D8 reaches every state for measles but skips Anambra alone for the five other causes. Editing D17 instead changes only Anambra. The same exception always falls on the first location in the country and trial templates, even though these represent unrelated populations. I found no note singling them out. The proposed links follow the shared input already used by all other columns. I excluded trial row 65 where the entire row is entered independently.
-
-**Impact basis.** All ratios are 1 today and linking them leaves results unchanged. With Sheet17 D8 set to 1.5, recalc.py leaves D20 at 327.7209473 while E20 falls from 596.2403106 to 491.7650831. Changing only the links under the same scenario takes D20 to 256.0731763 and External validity L9 from 0.110990024 to 0.08672490485. This isolates the links using the existing allocation arithmetic. External validity row 5, the model input, is unchanged.
-
-**Proposed fix.** `Sheet17!D17` → `=$D$8`; `Sheet17!D26` → `=$D$8`; `Sheet17!D35` → `=$D$8`; `Sheet17!D44` → `=$D$8`; `Sheet17!D53` → `=$D$8`; `Supplementary calculations for !C17` → `=$C$8`; `Supplementary calculations for !C26` → `=$C$8`; `Supplementary calculations for !C35` → `=$C$8`; `Supplementary calculations for !C44` → `=$C$8`; `Supplementary calculations for !C53` → `=$C$8`; `Supplementary calcs for studies!C20` → `=$C$11`; `Supplementary calcs for studies!C29` → `=$C$11`; `Supplementary calcs for studies!C38` → `=$C$11`; `Supplementary calcs for studies!C47` → `=$C$11`; `Supplementary calcs for studies!C56` → `=$C$11`
 
