@@ -1,0 +1,33 @@
+{
+  "finding": "summary-diarrhea-and-measles-mo-c42-age-check-drops-adjustment",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the Summary tab. The main estimate (row 15, =C3*$B$11+C4*$B$12+C9*$B$13) gives the IGME weight to row 9, which is the IGME share (row 5) multiplied by GBD's diarrhea share of enteric deaths (1-C8) and divided by 0.9; the note on A9 says this reconciles what IGME and GBD count as diarrhea, and it speaks of under-5 deaths. The sensitivity block headed 'Sensitivity check: u5 shares instead of 1-59mo' rebuilds the same weighted average for under-fives in row 42 (=C39*$B11+C40*$B12+C41*$B13) but gives the IGME weight to the raw IGME share in row 41. Row 43 turns that into an adjustment to GBD 2021 and row 44, labelled 'difference from using 1-59mo', divides it by the main adjustment in row 16. So row 44 compares an unadjusted under-five figure with a category-adjusted 1-59 month figure: two things differ, and the heading and the label name only the age range. The effect is large exactly where the category adjustment is large: Guinea has C8-type share G8 = 48.8% and G44 = 52%, the biggest in the row. Innocent explanations considered: (1) the check might deliberately use raw IGME as a rougher alternative, but then the comparator in row 44 would need to be raw as well for the row to show what its label says, and no note says so; (2) the under-five adjustment might be unavailable, but the under-five diarrheal and enteric death counts are in the 'GBD 2021 (2021)' tab for the same countries, and row 39 already reads that tab; (3) the block may simply predate row 9. None of these makes the row do what it says. I rate it medium rather than high because this is a side diagnostic that nothing reads, and the authors may regard it as a rough check that was never meant to be exact. Category and size are right: no cell that a model copies changes (the check ends at row 44), but the numbers in rows 42 to 44 themselves are not the comparison they are labelled as, which is 'latent' under the rule for supporting workbooks.",
+  "impact_check": "recalc.py cannot evaluate the FILTER in the proposed formula, so I checked the author's figures by hand from the pasted GBD 2021 (2021) table. Under-five diarrheal deaths as a share of under-five enteric deaths: Guinea 0.5235, Cote d'Ivoire 0.6848. Guinea: adjusted IGME share 0.11147*0.5235/0.9 = 0.06484; row 42 becomes 0.0326825/3 + 0.0615072/6 + 0.06484/2 = 0.053565; row 43 becomes 0.053565/0.0326825-1 = 0.63895; G44 becomes 1.63895/(1+0.5470568)-1 = 0.0594, against the stored 0.5205260092. Cote d'Ivoire: 0.09435*0.6848/0.9 = 0.07179; row 42 becomes 0.063586; E44 becomes -0.0223 against the stored 0.1511387413. Both agree with the finding's 0.05940817733 and -0.02232049688. Rows 15, 16, 32 and 33 do not read rows 39 to 44, so C33:AK33 and everything copied into the vitamin A model are unchanged.",
+  "evidence": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C42",
+      "formula": "=C39*$B11+C40*$B12+C41*$B13"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C15",
+      "formula": "=C3*$B$11+C4*$B$12+C9*$B$13"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C9",
+      "formula": "=C5*(1-C8)*(1/0.9)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C44",
+      "formula": "=(1+C43)/(1+C16)-1"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!G44",
+      "value": 0.5205260092
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
