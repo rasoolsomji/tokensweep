@@ -1,0 +1,70 @@
+{
+  "id": "economic-impacts-b34-log-base-10",
+  "snapshot": "81c28eb13935",
+  "unit": "economic-impacts-r0001-r0050",
+  "category": "unit-mismatch",
+  "cells": [
+    "Economic impacts!B34",
+    "Economic impacts!B35"
+  ],
+  "claim": "The income loss is converted to log units with LOG, which with one argument is the base-10 logarithm, and then divided by a moral weight of 2 that is defined on natural-log units of income. The economic burden per year of violence comes out 2.3 times too small (0.040 DALYs where the same inputs give 0.092).",
+  "evidence": [
+    {
+      "cell": "Economic impacts!A33",
+      "value": "Converting income effect to DALY"
+    },
+    {
+      "cell": "Economic impacts!B34",
+      "formula": "=-log(B28)"
+    },
+    {
+      "cell": "Economic impacts!B34",
+      "value": 0.05394883684
+    },
+    {
+      "cell": "Economic impacts!B28",
+      "value": 0.88318394
+    },
+    {
+      "cell": "Economic impacts!B35",
+      "formula": "=-log(1-B30)"
+    },
+    {
+      "cell": "Economic impacts!A37",
+      "value": "Moral weight"
+    },
+    {
+      "cell": "Economic impacts!C37",
+      "value": "Open Philanthropy weightage"
+    },
+    {
+      "cell": "Economic impacts!B37",
+      "value": 2
+    },
+    {
+      "cell": "Economic impacts!B38",
+      "formula": "=B36/B37"
+    }
+  ],
+  "expected": "B34 and B35 should use the natural logarithm, =-ln(B28) and =-ln(1-B30): 0.1242 and 0.0602, a total of 0.1844 log units and 0.0922 DALYs in B38.",
+  "proposed_fix": [
+    {
+      "cell": "Economic impacts!B34",
+      "formula": "=-ln(B28)"
+    },
+    {
+      "cell": "Economic impacts!B35",
+      "formula": "=-ln(1-B30)"
+    }
+  ],
+  "explanation": "The tab says it converts the economic burden to DALYs 'using Open Philanthropy's updated methodology', and row 37 gives the weight as 2. In that framework a DALY is worth as much as two units of the natural logarithm of income for a year; the factor of 2 has no meaning for base-10 logarithms, one unit of which is a tenfold change in income. In a spreadsheet LOG(x) with no second argument is base 10: -log(0.88318) = 0.0539, the stored value, whereas the natural log of the same number is 0.1242. The stored figures are therefore smaller than intended by a factor of ln(10) = 2.30. Elsewhere Ambitious Impact's models that work in logs state the base explicitly (income doublings, base 2), so the bare LOG here looks like an oversight and not a convention.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with LN in B34 and B35: 'Economic impacts'!B38 0.04004304535 -> 0.09220251931, and the per-participant result CEA!B30 -421.4733442 -> -405.125556 dollars per DALY (3.88% closer to zero). CEA!B53, which counts health only, is unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
