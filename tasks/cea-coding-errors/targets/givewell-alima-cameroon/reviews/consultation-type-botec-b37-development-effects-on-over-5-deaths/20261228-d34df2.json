@@ -1,0 +1,37 @@
+{
+  "finding": "consultation-type-botec-b37-development-effects-on-over-5-deaths",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while following the age split from Simple CEA for CA back to Consultation type BOTEC rows 35–37. The common formula extends B32 to B21's over-five deaths as well. The source in Development effects estimate A24 defines the denominator as under-five mortality benefit, and both the population-level and simple estimates keep the older group outside that multiplier. No explanation extends the percentage to all ages in this approach. There is a secondary consequence for the descriptive mortality share in Simple CEA for CA D41. Its common development multiplier currently cancels. When updating B37, using the underlying B19:B21 counts there would preserve the mortality-only share.",
+  "impact_check": "With the B32 term removed from B37 only, recalc.py gives B37 30.26270473 → 25.43797511, Consultation type BOTEC B45 8.439004652 → 8.377214256 (−0.732%) and Simple CEA for CA D40 unchanged at 7.956198039. D41 moves from 0.9279999663 to 0.9387760245.",
+  "evidence": [
+    {
+      "cell": "Simple CEA for CA!D20",
+      "formula": "=D16*(100%+D19)"
+    },
+    {
+      "cell": "Simple CEA for CA!D29",
+      "formula": "=D27*D28"
+    },
+    {
+      "cell": "Simple CEA for CA!D41",
+      "formula": "=('Consultation type BOTEC'!B35+'Consultation type BOTEC'!B36)/sum('Consultation type BOTEC'!B35:B37)"
+    },
+    {
+      "cell": "Consultation type BOTEC!B32",
+      "formula": "='Development effects estimate'!B24"
+    },
+    {
+      "cell": "Consultation type BOTEC!B37",
+      "formula": "=B21*(100%+B28)*(100%+B29)*(100%+B30)*(100%+B31)*(100%+B32)*(100%+B33)"
+    },
+    {
+      "cell": "Development effects estimate!A24",
+      "value": "Total development benefits (as a proportion of under-5 mortality benefit)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

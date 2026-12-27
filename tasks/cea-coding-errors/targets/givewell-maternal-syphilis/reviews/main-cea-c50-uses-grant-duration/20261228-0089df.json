@@ -1,0 +1,41 @@
+{
+  "finding": "main-cea-c50-uses-grant-duration",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The intervention scale-up counts already use row 41 in both success and failure branches, and row 58 explicitly ties the counterfactual scale-up duration to it. Row 37 is separately defined as the later horizon. E41 even allows grant periods to differ by country. In the post-grant comparison, changing row 37 alone currently moves only the counterfactual via row 65. The headings describe the default five plus five years and give no reason to use different end dates in the two scenarios. Replacing the duration alone in row 50 resolves this asymmetry.",
+  "impact_check": "recalc.py with the row 37 reference leaves Main CEA B2:D2 at 29.04817878, 30.273944 and 27.9827803. Shortening C37:D37 to four years without the fix leaves C50:D50 at 1747689.71 and 1727865.312 and raises B2:D2 to 33.83903497, 34.51085713 and 33.25510725. With the same change and corrected reference, C50:D50 fall by 20% to 1398151.768 and 1382292.25 and B2:D2 become 26.74396327, 27.83919009 and 25.79202486. Summary CEA B52 tracks B2 in each run.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A37",
+      "value": "Number of years beyond grant period that we're modeling impact"
+    },
+    {
+      "cell": "Main CEA!E41",
+      "value": "Assume same as Liberia grant for now. Grant period may differ across countries. "
+    },
+    {
+      "cell": "Main CEA!C42",
+      "formula": "=C$18*C$20*C41"
+    },
+    {
+      "cell": "Main CEA!C50",
+      "formula": "=C$41*(C$33*C$35*C48 + (1-C$33)*C49)"
+    },
+    {
+      "cell": "Main CEA!C58",
+      "formula": "=C41"
+    },
+    {
+      "cell": "Main CEA!C65",
+      "formula": "=C37-C36"
+    },
+    {
+      "cell": "Main CEA!C68",
+      "formula": "=C$65*(C$34*C$35*C66 + (1-C$34)*C67)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
