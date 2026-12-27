@@ -1,0 +1,143 @@
+cell	type	value	format	formula	link
+A1	s	I spelled this out for myself so I could get a handle of the data before inputting it in to the real tabs			
+B1	s	This is no longer relevant - please ignore for current model			
+B2	s	Lesotho			
+C2	s	Source			
+A3	s	Population (2025)			
+B3	n	2400000	#,##0		
+A4	s	% of population who need palliative care each year			
+B4	n	0.01	0.00%		
+C4	s	https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(24)00146-3/fulltext#:~:text=Moreover%2C%20the%20persistent%20stagnation%20of,for%20palliative%20care%20when%20indicated.\n			https://www.thelancet.com/journals/langlo/article/PIIS2214-109X(24)00146-3/fulltext
+A5	s	No. People who need palliative care each year			
+B5	n	24000		=B3*B4	
+A6	s	HEURISTIC prior: % People whose need is met w/appropriate morphine equivalents			
+B6	n	0.01	0.00%		
+C6	s	https://mia.as.miami.edu/_assets/pdf/wallmap_0720.pdf			https://mia.as.miami.edu/_assets/pdf/wallmap_0720.pdf
+A7	s	HEURISTIC prior: Alternative % People whose need is met w/appropriate morphine equivalents			
+B7	n	0.05	0.00%		
+C7	s	https://www.thelancet.com/commissions-do/palliative-care			https://www.thelancet.com/commissions-do/palliative-care
+A8	s	HEURISTIC prior / alt baseline: No. People whose need is met w/appropriate morphine equivalents			
+B8	n	240		=B5*B6	
+C8	s	https://mia.as.miami.edu/_assets/pdf/wallmap_0720.pdf			https://mia.as.miami.edu/_assets/pdf/wallmap_0720.pdf
+A9	s	HEURISTIC alternative prior / alt baseline: No. People whose need is met w/appropriate morphine equivalents			
+B9	n	1200		=B5*B7	
+A10	s	Preferred baseline: Update to prior (when possible) Actual need met (2019-2021 average opioid consumption data)			
+B10	n	0			
+C10	s	https://www.thelancet.com/action/showFullTableHTML?isHtml=true&tableId=tbl1&pii=S2214-109X%2824%2900146-3			https://www.thelancet.com/action/showFullTableHTML?isHtml=true&tableId=tbl1&pii=S2214-109X%2824%2900146-3
+A11	s	Number of people treated with opioid analgesics pre-intervention baseline (palliative care)			
+B11	n	0		=B10*B5	
+A12	s	Discount to reach of all those in need (40 - 70%). Assume we reach 40% of people			
+B12	n	0.4	0.00%		
+C12	s	https://docs.google.com/document/d/1ir_1HFOoJ6WRLcwKBHsfZrQFcIMTbfwiovKrcJts2p8/edit?tab=t.0			https://docs.google.com/document/d/1ir_1HFOoJ6WRLcwKBHsfZrQFcIMTbfwiovKrcJts2p8/edit?tab=t.0
+A13	s	Number of people treated with opioid analgesics post-intervention (palliative care) if succeeds			
+B13	n	9600		=B12*B5	
+A14	s	P(success)			
+B14	n	0.5	0.00%		
+C14	s	Guess, HLI also uses 50%			
+A15	s	Expected reach			
+B15	n	4800		=B14*B13	
+A16	s	Additional patients treated			
+B16	n	4800		=B15-B11	
+A17	s	Average palliative care treatment length (days)			
+B17	n	14			
+C17	s	https://docs.google.com/document/d/1ir_1HFOoJ6WRLcwKBHsfZrQFcIMTbfwiovKrcJts2p8/edit?tab=t.0			https://docs.google.com/document/d/1ir_1HFOoJ6WRLcwKBHsfZrQFcIMTbfwiovKrcJts2p8/edit?tab=t.0
+A18	s	P(diversion)			
+B18	n	0.013	0.00%		
+C18	s	https://docs.google.com/document/d/1ir_1HFOoJ6WRLcwKBHsfZrQFcIMTbfwiovKrcJts2p8/edit?tab=t.0#heading=h.ewd152tsdupa			https://docs.google.com/document/d/1ir_1HFOoJ6WRLcwKBHsfZrQFcIMTbfwiovKrcJts2p8/edit?tab=t.0
+A19	s	Average DALY cost per year of having diseases at PC stage			
+B19	n	0.48			
+C19	s	Relevant GBD Weights 2023 tab - averaged all sequelae falling into relevant groups. n = 188 diseases (cancer, HIV/AIDS, COPD, neurological diseases etc.). Average DALY cost of these diseases for a year =  0.48 (0.33-0.62)			
+A20	s	Average daily DALY cost 			
+B20	n	0.001315068493		=B19/365	
+A21	s	Average DALY loss per person w/o PC OR DALY cost avoided per person treated (before diversion)			
+B21	n	0.0184109589		=B20*B17	
+A22	s	Total DALYs averted			
+B22	n	88.37260274		=B21*B15	
+A23	s	Spillover effect			
+B23	n	0.265	0.00%		
+C23	s	https://www.happierlivesinstitute.org/wp-content/uploads/2023/02/Pain-relief_-a-shallow-cause-exploration-MASTER-1.pdf			https://www.happierlivesinstitute.org/wp-content/uploads/2023/02/Pain-relief_-a-shallow-cause-exploration-MASTER-1.pdf
+A24	s	Average household size			
+B24	n	2			
+C24	s	https://www.happierlivesinstitute.org/wp-content/uploads/2023/02/Pain-relief_-a-shallow-cause-exploration-MASTER-1.pdf			https://www.happierlivesinstitute.org/wp-content/uploads/2023/02/Pain-relief_-a-shallow-cause-exploration-MASTER-1.pdf
+A25	s	Non-recipient of PC treatment per household			
+B25	n	2			
+A26	s	Total annual Benefit for lesotho (DALY)			
+B26	n	133.4523511		=((B21+(B21*B23*B25))*B16)*(1-B18)	
+B28	s	= inputs that can change. Model different sensitivities here.			
+A32	s	Costs			
+A33	s	Variable			
+A34	s	Opioids			
+A35	s	Opioid costs for 90 days of pain relief (USD, 2015)			
+B35	n	8			
+C35	s	HLI reference MSH, but the MSH reference = 404 error. https://www.happierlivesinstitute.org/wp-content/uploads/2023/02/Pain-relief_-a-shallow-cause-exploration-MASTER-1.pdf			https://www.happierlivesinstitute.org/wp-content/uploads/2023/02/Pain-relief_-a-shallow-cause-exploration-MASTER-1.pdf
+A36	s	Penalty for not bulk buying (challenge highlighted from expert interview)			
+B36	n	1.1	0.00%		
+C36	s	wild guess +10%			
+A37	s	Adjusted for penalty			
+B37	n	8.8	#,##0.000	=B35*B36	
+A38	s	Currency adjustment 2015 - 2025			
+B38	n	1.256	#,##0.000		
+C38	s	guidance tab			
+A39	s	Opioid cost per day, today's money			
+B39	n	0.1228088889		=(B37/90)*B38	
+A40	s	Opioid cost per patient for 14 days treatment, today's money			
+B40	n	1.719324444		=B39*14	
+A41	s	20% Overhead (reconstitution, transport, storage, some wastage)			
+B41	n	1.2	0%		
+A42	s	Total opioid cost per year			
+B42	n	9903.3088		=B40*B16*B41	
+A44	s	Healthcare worker cost per patient (travel, consultation, prescription, administration)			
+B44	n	20			
+C44	s	Guess			
+A45	s	Total healthcare worker cost per year			
+B45	n	96000		=B44*B16	
+A47	s	Total variable cost per year			
+B47	n	105903.3088		=sum(B45,B42)	
+A53	s	Fixed			
+A54	s	Staff			
+A55	s	2 x cofounders (2023 USD)			
+B55	n	72000		=36000*2	
+C55	s	https://docs.google.com/spreadsheets/d/1GbrTSvMpkzBao1gj5SiwN2hN6_CjCmoBzVPeYrb_r60/edit?gid=23421584#gid=23421584			https://docs.google.com/spreadsheets/d/1GbrTSvMpkzBao1gj5SiwN2hN6_CjCmoBzVPeYrb_r60/edit?gid=23421584
+A56	s	Currency adjustment 2015 - 2025			
+B56	n	1	#,##0.000		
+C56	s	guidance tab			
+A57	s	Cofounder cost todays money			
+B57	n	72000		=B56*B55	
+A58	s	(also consider hiring a local policy analyst for 6-12 months & why - local context)			
+A59	s	M&E (annual)			
+B59	n	26640	[$$]#,##0		
+C59	s	https://docs.google.com/spreadsheets/d/1GbrTSvMpkzBao1gj5SiwN2hN6_CjCmoBzVPeYrb_r60/edit?gid=23421584#gid=23421584			https://docs.google.com/spreadsheets/d/1GbrTSvMpkzBao1gj5SiwN2hN6_CjCmoBzVPeYrb_r60/edit?gid=23421584
+A61	s	Ongoing Education & Training			
+A62	s	Workshops (4 x year)			
+A64	s	One off costs			
+A65	s	initial set ups			
+B65	s	previous ARP fellows had training costs from Hospice Africa, but those sources no longer exist?? 			https://docs.google.com/spreadsheets/d/11tqiwSQGSxXtQm2v5-DQ0WIwYTi8tkgDRSl-8NpKyxI/edit?gid=724868774
+A66	s	Policy reform Total			
+B66	n	50000	#,##0		
+C66	s	This is a wild guess			
+A67	s	Staff & consultancy (assume 1x doctor, MoH, policy analyst FTE for 1 year)??			
+B67	n	25000	#,##0		
+C67	s	This is a wild guess			
+A68	s	Workshops & Advocacy Events			
+A69	s	Travel & coordination			
+A70	s	Materials & Comms			
+A72	s	Education & Training			
+A73	s	Curriculum design (one-off)			
+A75	s	Supply chain			
+A76	s	Lab Set up multiplier (cost of 1st batch vs subsequent batches of opioids) 1st 14 days x additional patients			
+B76	n	4			
+A87	s	ignore this now			
+A88	s	Palliative care package heuristic (staff, medicine, delivery)			
+A89	s	baseline cost per capita in LMIC (2017 USD)			
+B89	n	3.75			
+C89	s	https://pdf.sciencedirectassets.com/271074/1-s2.0-S0140673618X00166/1-s2.0-S0140673617325138/main.pdf			
+A90	s	Currency adjustment 2017 - 2025			
+B90	n	1.223			
+C90	s	guidance tab			
+A91	s	cost per capita, today's money			
+B91	n	4.58625		=B90*B89	
+A92	s	** purposely adding opioid cost as a seperate line item in addition to account for what's more likely cost. 			
+A93	s	cost per patient, today's money (adjust for % need for PC)			
+B93	n	458.625		=B91/B4	
+A94	s	Total healthcare worker cost per year - providing PC 			
+B94	n	2201400		=B93*B16	

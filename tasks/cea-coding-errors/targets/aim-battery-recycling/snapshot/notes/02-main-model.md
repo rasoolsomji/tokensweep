@@ -1,0 +1,22 @@
+# Notes: Main model
+
+- **A4**: Currently my view is that if you want to model multiple countries you should create a second tab with "country data" where all the data that varied between countries is kept and then have this box as a dropdown box and the relevant cells linked to this box.
+- **A74**: This corrects for likely parameter overestimation due to biases in the literature.
+- **A75**: Use this to account for uncertainty associated with moving to a new environment and/or scaling up. It can be both positive and negative.
+- **A116**: By success we mean likelihood that the charity is able to: • Demonstrate that it can deliver impact at a sufficient level in order to justify its continue running, and • Manage its operations and fundraising so as to continue to running
+- **A117**: If a charity is not successful it may run for a few years eating up resources before deciding to shut down. This is the last full year the charity will run in the unsuccessful case.
+- **A118**: If the charity fails before variable cost are spent (e.g. fails to form the necessary partnerships with the government) then this number should be 0% If the charity after before variable cost are spent (e.g. medicines are distribute but they fail to cure the disease) then this number should be 100% Or the number could be anywhere in between
+- **A121**: [Suggest 0% for most direct charities. Suggest 1%-7% for most policy charities] This is mostly for policy CEAs There is some chance that the change would happened anyway even without the new charity being set up. This is not to account for long-run trends, e.g. of mortality rate is gradually declining, but to account for acute changes, e.g.: • An existing international development actor delivers this intervention (with counterfactually clean funding). • A government implements a policy change change being for without the need for external advocated. (Note: This is added to discount rate for >effects< to account for lower counterfactual effectiveness.)
+- **A122**: This row does not really affect the CEA but it can be useful to see to help set the number in the box above on probability change happens any way
+- **A138**: Period inclusive of this year
+- **A146**: This formula assumes a linear increase in fixed costs during the scaling period. So costs increase at a steady rate each year. The formula for this is complicated. The hidden rows above break it down it steps for anyone who wants to understand it.
+- **A164**: Feel free to adjust this formula as you see fit. In particular • If the variable costs go higher or lower in line with the DALY burden then minus the "DALY rate change over time" • If the variable costs go higher or lower in line with the population size then minus the "impacted population growth rate"
+- **A169**: What does year 0 mean and why measure from year 0. • Year 0 is the year before the charity exists. • If you think the charity will have some impact in year 1 and we assume a steady increase as the charity scales then we can model this fairly simply by putting 0 impact in year 0. This is just a way to say that impact starts increasing from year 1
+- **A170**: If the row above is set to "0" then this box needs to be set to "0" too as the charity cannot have impact if it does not exist yet
+- **A178** [also A179 A180]: This formula assumes a linear increase in fixed costs during the scaling period. So costs increase at a steady rate each year.
+- **A205** [also A211]: Mostly we ignore these costs but if you think they are substantial you are welcome to model this!
+- **A212** [also A213 A214]: If savings to government etc then put a negative number.
+- **A223**: You may want to check that you are using the correct effective discount rate here. Currently this uses the "Effective discount rate, for reach of costs over time" which is about variable costs as spent by the charity – but this might not be appropriate for the variable costs as spent by other actors.
+- **A227**: If think this depends on the kind of cost then might want to add extra lines and adjust accordingly
+- **A233**: Note there is a sign change here so if saved money then this positive and if cost money then this is negative
+- **AG266**: Note that this is a different formula to the adjacent formulas to account for ongoing costs

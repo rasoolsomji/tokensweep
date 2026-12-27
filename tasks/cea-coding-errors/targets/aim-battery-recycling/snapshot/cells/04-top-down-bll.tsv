@@ -1,0 +1,176 @@
+cell	type	value	format	formula	link
+A1	s	This CEA is moddeled after LeRA, which is a Blood lead level top down approach. Especially sensitive to the estimate of line 8			
+C2	s	Bangladesh			
+D2	s	Argentina			
+E2	s	Thailand			
+F2	s	Units			
+G2	s	Description			
+H2	s	Source			
+A3	s	BLL in Country			
+C3	n	7.87	0.00		
+D3	n	2.96	0.00	=AVERAGE(D4:D6)	
+E3	n	5.12	0.00		
+F3	s	µg/dL			
+G3	s	This is 2019, just assume nothing changed, which is conservative probably. Note that Brazil was only 2.19 at the time			
+H3	s	https://ourworldindata.org/grapher/lead-concentrations-blood-children?tab=table			https://ourworldindata.org/grapher/lead-concentrations-blood-children?tab=table
+B4	s	Colombia			
+D4	n	3.06			
+B5	s	Brazil			
+D5	n	2.65			
+B6	s	Equador			
+D6	n	3.17			
+A8	s	Reduction in BLL thanks to policies introduced			
+C8	n	0.05	0.0%		
+F8	s	% change			
+G8	s	A guess. LeRA CEA had a higher number, (12.5%) but I consider that optimistic. Moddeled this loosely after the brazil model ( 20% due to ULAB, able to make that 25% better; which is a bit more optimistic than the brazil model sheet actually...) 			
+A9	s	Intermediate effect size - reduction in BLL			
+C9	n	0.3935	#,##0.00	=C3*$C$8	
+D9	n	0.148	#,##0.00	=D3*$C$8	
+E9	n	0.256	#,##0.00	=E3*$C$8	
+F9	s	μg/dL			
+A10	s	Internal validity effect [Suggest range 0% to -80%, e.g. -40%]			
+C10	n	0	0%		
+F10	s	% change	0%		
+G10	s	Not used (this is relevant when effect size is taken from a study)	0%		
+A11	s	External validity effect [Suggest range +40% to -80%, e.g. -10%]			
+C11	n	0	0%		
+F11	s	% change	0%		
+G11	s	Not used	0%		
+A12	s	Discounted effect size - reduction in BLL			
+C12	n	0.3935	#,##0.00	=C9*(1+$C$10)*(1+$C$11)	
+D12	n	0.148	#,##0.00	=D9*(1+$C$10)*(1+$C$11)	
+E12	n	0.256	#,##0.00	=E9*(1+$C$10)*(1+$C$11)	
+F12	s	μg/dL	0.000		
+A13	s	Estimated IQ point loss per 1 μg/dl increase in blood levels throughout childhood			
+C13	n	0.15	#,##0.00		
+F13	s	IQ points per μg/dL	0%		https://docs.google.com/document/d/1NH99fuXpXcCcz-vjaP1x3ZOVDNYd4gflWWb2B5y3TcQ/edit
+G13	s	Following GiveWell	0%		https://www.givewell.org/research/incubation-grants/Pure-Earth-lead-exposure-July-2021
+H13	s	https://docs.google.com/document/d/1NH99fuXpXcCcz-vjaP1x3ZOVDNYd4gflWWb2B5y3TcQ/edit#heading=h.cqwbetxdrmad			https://docs.google.com/document/d/1NH99fuXpXcCcz-vjaP1x3ZOVDNYd4gflWWb2B5y3TcQ/edit
+I13	s	Thijs: LEEP uses a higher number, and also I don't see the used number straight away in the Give well linked doc			
+A14	s	IQ points gained per person			
+C14	n	0.059025	#,##0.000	=C12*$C$13	
+D14	n	0.0222	#,##0.000	=D12*$C$13	
+E14	n	0.0384	#,##0.000	=E12*$C$13	
+F14	s	IQ points			
+A15	s	% increase in income (/consumption) for every 1 point increase in IQ			
+C15	n	0.0067	0.00%		
+F15	s	% change	0.000		https://docs.google.com/spreadsheets/d/15h60n8jDSQMFpmA_y4ilYOUE0mP-C9SRosEMHuWDnug/edit
+G15	s	From GiveWell	0.000		
+H15	s	https://docs.google.com/spreadsheets/d/15h60n8jDSQMFpmA_y4ilYOUE0mP-C9SRosEMHuWDnug/edit#gid=154585324			https://docs.google.com/spreadsheets/d/15h60n8jDSQMFpmA_y4ilYOUE0mP-C9SRosEMHuWDnug/edit
+A16	s	% increase in income per person (in each year of working life)			
+C16	n	0.0003954675	0.000%	=C14*$C$15	
+D16	n	0.00014874	0.000%	=D14*$C$15	
+E16	n	0.00025728	0.000%	=E14*$C$15	
+F16	s	% change	0%		
+A17	s	Multiplier for resource sharing			
+C17	n	2	0.0		
+F17	s	coefficient	0.000		
+G17	s	Following GiveWell's reasoning: Each working adult's income benefits multiple people; on average ~2	0.000		
+A18	s	Conversion to consumption doublings			
+C18	n	0.001140852432	#,##0.00000	=log(1+C16,2)*$C$17	
+D18	n	0.0004291410063	#,##0.00000	=log(1+D16,2)*$C$17	
+E18	n	0.0007422576803	#,##0.00000	=log(1+E16,2)*$C$17	
+F18	s	ratio			
+G18	s	Assuming all extra income is consumed			
+A19	s	One year of doubled consumption to DALYs [fixed]			
+C19	n	0.4347826087	#,##0.000	=1/2.3	
+F19	s	ratio	#,##0.000		
+G19	s	From GiveWell	0.000		
+A20	s	DALY equivlents per person per year of their working life			
+C20	n	0.0004960227965	#,##0.00000	=$C$19*C18	
+D20	n	0.0001865830462	#,##0.00000	=$C$19*D18	
+E20	n	0.0003227207306	#,##0.00000	=$C$19*E18	
+F20	s	DEs/person/year	0.000		
+A21	s	Number of years of working life			
+C21	n	45	#,##0	=65-20	
+F21	s	years			
+G21	s	Length of working life			
+A22	s	Discount rate for consumption impacts			
+C22	n	0.04	0%		
+A23	s	Total DALY-equivalent benefit over working life			
+C23	n	0.01027761204	#,##0.0000	=-PV($C$22,$C$21,C20)	
+D23	n	0.003866008126	#,##0.0000	=-PV($C$22,$C$21,D20)	
+E23	n	0.006686786351	#,##0.0000	=-PV($C$22,$C$21,E20)	
+F23	s	DEs/person	0.000		
+A24	s	Delay in benefits			
+C24	n	15	#,##0		
+F24	s	years	0.00%		
+G24	s	Age when people start working	0.00%		
+A25	s	Present value of consumption benefit			
+C25	n	0.005571353503	#,##0.0000	=C23*(1-$C$22)^$C$24	
+D25	n	0.00209571035	#,##0.0000	=D23*(1-$C$22)^$C$24	
+E25	n	0.003624815806	#,##0.0000	=E23*(1-$C$22)^$C$24	
+F25	s	DEs/person			
+A26	s	Health benefit as a % of consumption benefit			
+C26	n	0.1904761905	0.0%	=16/84	
+F26	s	%			https://leadelimination.org/how-cost-effective-are-leeps-paint-programs/
+G26	s	For simplicity, I'm following LEEP, who estimate that health benefits make up 16% of the total.			
+H26	s	https://leadelimination.org/how-cost-effective-are-leeps-paint-programs/			https://leadelimination.org/how-cost-effective-are-leeps-paint-programs/
+A27	s	Present value of health benefit			
+C27	n	0.001061210191	#,##0.00000	=$C$26*C25	
+D27	n	0.0003991829237	#,##0.00000	=$C$26*D25	
+E27	n	0.0006904411058	#,##0.00000	=$C$26*E25	
+F27	s	DALYs/person			
+A28	s	Total net impact per person per year			
+C28	n	0.006632563694	#,##0.00000	=C27+C25	
+D28	n	0.002494893273	#,##0.00000	=D27+D25	
+E28	n	0.004315256912	#,##0.00000	=E27+E25	
+F28	s	DEs/person			
+A29	s	Births per country per year			
+C29	n	3489953	#,##0		
+D29	n	503823	#,##0		
+E29	n	591200	#,##0		
+F29	s	Births, in 2023			
+A30	s	Total net impact per country per year			
+C30	n	23147.33556	#,##0	=C28*C29	
+D30	n	1256.984614	#,##0	=D28*D29	
+E30	n	2551.179886	#,##0	=E28*E29	
+F30	s	DEs/country			
+A32	s	Probability of succes (improved policies are adopted)			
+C32	n	0.05	0%		
+D32	n	0.4	0%		
+E32	n	0.35	0%		
+G32	s	Intuition			
+A33	s	Expected net impact per country per year			
+C33	n	1157.366778	#,##0	=C30*C32	
+D33	n	502.7938454	#,##0	=D30*D32	
+E33	n	892.9129601	#,##0	=E30*E32	
+F33	s	DEs/country			
+A35	s	Years of counterfactual impact			
+C35	n	7			
+D35	n	7		=C35	
+E35	n	7		=D35	
+F35	s	Years			
+G35	s	Intuition, also given LEAF things might move a bit quicker			
+A36	s	Discount for time discounting			
+C36	n	0.85	0%		
+D36	n	0.85	0%		
+E36	n	0.85	0%		
+F36	s	%			
+G36	s	Quick number to finish the calculation			
+A37	s	Total NPV Daly averted			
+C37	n	6886.33233	#,##0	=C33*C35*C36	
+D37	n	2991.62338	#,##0	=D33*D35*D36	
+E37	n	5312.832113	#,##0	=E33*E35*E36	
+F37	s	DEs			
+A39	s	Cost for the charity at scale			
+C39	s	#REF!	[$$]#,##0	='Main CEA - Top down GBD'!B14	
+D39	s	#REF!	[$$]#,##0	=C39	
+E39	s	#REF!	[$$]#,##0	=D39	
+F39	s	$			
+A40	s	Years needed for advocacy work			
+C40	n	3			
+D40	n	3		=C40	
+E40	n	3		=D40	
+F40	s	Amount			
+G40	s	Intuition, this might be optimistic?			
+A41	s	Total costs			
+C41	s	#REF!	[$$]#,##0	=C39*C40	
+D41	s	#REF!	[$$]#,##0	=D39*D40	
+E41	s	#REF!	[$$]#,##0	=E39*E40	
+F41	s	$			
+A43	s	Cost-effectiveness (Dollar per daly)			
+C43	s	#REF!		=C41/C37	
+D43	s	#REF!		=D41/D37	
+E43	s	#REF!		=E41/E37	
+F43	s	$/Daly-equivalent			

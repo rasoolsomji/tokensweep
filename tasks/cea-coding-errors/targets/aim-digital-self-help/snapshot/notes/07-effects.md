@@ -1,0 +1,4 @@
+# Notes: Effects
+
+- **B18**: Converting standardized effects (SDs) into SD-years lets us capture both how large the effect is and how long it lasts. An SD gives the size of the wellbeing change at a single point in time. HLI usually performs a meta-regression then models how that effect decays, producing an estimate of total SDs accumulated over the duration of the effect (SD-years). In this case, for simplicity, we found estimated the duration to be flat for 1 year, and then drop off to zero. HLI reported they think this is a reasonable assumption that ultimately is similar to their findings of total SD-Years from psychotherapy.
+- **A62** [also A63]: If you think this is zero it is good to justify. E.g. cite evidence of a lack of harms of intervention, or summary of an attempt to look for evidence of harms.

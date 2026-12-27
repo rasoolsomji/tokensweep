@@ -1,0 +1,59 @@
+cell	type	value	format	formula	link
+A1	s	This tab does a quick BOTEC to estimate the potential climate co-benefit of this idea			
+A2	s	Variable			
+B2	s	Value			
+C2	s	Unit			
+D2	s	Comment			
+E2	s	Source			
+A3	s	PM2.5 reduction per city (expected value)			
+B3	n	0.4641	#,##0.00	='ToC #2 Stronger local teams '!B48	
+C3	s	µg/m^3			
+A4	s	Assumed population of target cities			
+B4	n	1613307.549	#,##0	='ToC #1 More local groups'!B94	
+C4	s	people			
+A5	s	Density of cities in sub-Saharan Africa (SSA)			
+B5	n	1400	#,##0		
+C5	s	people/km^2			
+D5	s	"On average, across the 47 SSA countries, 55 percent of people live in cities that have an average density of 1,383 people per km2"			
+E5	s	https://blogs.worldbank.org/en/developmenttalk/when-place-urban-applying-new-method-defining-urbanization-africa?utm_source=chatgpt.com			https://blogs.worldbank.org/en/developmenttalk/when-place-urban-applying-new-method-defining-urbanization-africa?utm_source=chatgpt.com
+A6	s	Size of target cities			
+B6	n	1152.362535	#,##0	=B4/B5	
+C6	s	km^2			
+A7	s	Height that PM2.5 reaches			
+B7	n	0.3			
+C7	s	km			
+D7	s	Highly uncertain. In a study in Beijing, concentrations were very similar at 280 metres and at 8 metres above the ground, indicating a height of at least 280 metres.			
+E7	s	https://www.sciencedirect.com/science/article/abs/pii/S1352231013001775			https://www.sciencedirect.com/science/article/abs/pii/S1352231013001775
+A8	s	Volume of air above the city			
+B8	n	345.7087604	#,##0	=B6*B7	
+C8	s	km^3			
+A9	s	Mass of removed PM2.5 above the city at any one point			
+B9	n	160.4434357	#,##0	=B3*10^-9 * B8*10^9	
+C9	s	kg			
+A10	s	How long PM2.5 stays in the air			
+B10	n	4			
+C10	s	days			
+D10	s	"The preliminary results indicate that the mean residence time of submicron particles in the absence of precipitation is on the order of 10^2–10^3 h" 100 h ~= 4 days			
+E10	s	https://www.sciencedirect.com/science/article/abs/pii/0004698171901132			https://www.sciencedirect.com/science/article/abs/pii/0004698171901132
+A11	s	Total mass of PM2.5 removed over the course of a year, per city			
+B11	n	14640.46351	#,##0	=365/B10*B9	
+C11	s	kg/city/year			
+A12	s	Cities affected per year of charity's work at scale			
+B12	n	7.001	0.00	='ToC #1 More local groups'!B93*'ToC #1 More local groups'!B45*'ToC #1 More local groups'!B57*'ToC #1 More local groups'!B61 + 'ToC #2 Stronger local teams '!B95*'ToC #2 Stronger local teams '!B47*'ToC #2 Stronger local teams '!B59*'ToC #2 Stronger local teams '!B66	
+C12	s	cities			
+D12	s	Includes the attribution percentage to the charity and counterfactual duration of the effect			
+A13	s	Total mass of PM2.5 removed per year			
+B13	n	102.497885	#,##0.0	=B11*B12/1000	
+C13	s	tons/year			
+A14	s	Converted to kilotons of PM2.5			
+B14	n	0.102497885	#,##0.000	=B13/1000	
+C14	s	kt/year			
+A15	s	Associated Mt of CO2 emitted			
+B15	n	0.03142585155	#,##0.000	=0.3066*B14	
+C15	s	MtCO2/year			
+D15	s	Based on data from China. Figure 1. (I dropped the fixed term because of was driving most of my result)			
+E15	s	https://www.sciencedirect.com/science/article/pii/S1876610216315727			https://www.sciencedirect.com/science/article/pii/S1876610216315727
+A16	s	Coverted to tCO2			
+B16	n	31425.85155	#,##0	=B15*10^6	
+C16	s	tCO2/year			
+D16	s	Note that we are only modeling CO2, not other GHGs			

@@ -1,0 +1,10 @@
+# Source workbooks
+
+Snapshots of the public spreadsheets this target cites. Each folder has the same layout as the target's own `snapshot/`, so the tools work on it: for example `python3 tools/trace.py $T/sources/<folder> 'Tab!A1'`, or `grep` its `snapshot/cells/*.tsv`. They are here so that an entered value can be compared with the sheet it was taken from. They are not themselves being audited in this target. Each was downloaded on the date in its `snapshot/meta.json` (`fetched`), which may be later than the date the value was copied from it.
+
+| Folder | Workbook | Tabs (cells), and the tab each cited link points at | Cited from |
+|---|---|---|---|
+| `1Ek2Y6aFuS` | [Rough CEA for best education interventions](https://docs.google.com/spreadsheets/d/1Ek2Y6aFuSQqHA5HrKS5Ela4GIVKTFtU2_M4SlsX9T1E) | Parameters (142), DDK (2017) (370), Bettinger et al (2017) (292), DDK (2015) (121). Links: gid 1962364192 is "Bettinger et al (2017)" | Calculations!B131 |
+| `1KlNP-NDSO` | [Education Cost-Effectiveness Calculation (Public)](https://docs.google.com/spreadsheets/d/1KlNP-NDSOs51N4RLEUp76flx7wc6fQtLN1_ZlV8rSTU) | Summary (16), Conventional Education Charitie (157), Salt Iodization (103) | Calculations!B129, Calculations!B137, Calculations!F29 |
+| `1epyGHcuM9` | [Steady-state Fortify Health iron fortification CEA [June 2019]](https://docs.google.com/spreadsheets/d/1epyGHcuM9A7YjtddVpEPByBs_lxFY5fh1FQbVLlPneA) | Notes (17), User inputs (56), Moral weights (149), FH (India) Iron fortification (113), Counterfactual (601), Results - fortification (102), Annual cost per person (151), InclusionExclusion (95), Spreadsheet settings (58). Links: gid 171561146 is "Moral weights" | CEA (Rwanda)!C66, CEA (SSA)!C68 |
+| `1jJuNjPvTO` | [Education_cost_effectiveness_analysis_update](https://docs.google.com/spreadsheets/d/1jJuNjPvTOz-HwtlO7x7UTS5cVAPFURMvyd1VkRFAHys) | Main calculation (70), Founders Pledge with our inputs (83), EducationReturns (52) | Calculations!B130, Calculations!B138, Calculations!F21, Calculations!F22, Calculations!F30, Calculations!F5 |

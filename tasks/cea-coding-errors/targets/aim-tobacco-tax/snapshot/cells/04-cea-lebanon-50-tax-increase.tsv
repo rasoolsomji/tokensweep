@@ -1,0 +1,430 @@
+cell	type	value	format	formula	link
+B1	s	Lebanon			
+A2	s	Inputs			
+B2	s	Expected			
+C2	s	Description			
+A3	s	Fixed charity costs			
+B3	n	125000	"$"#,##0		
+C3	s	Fixed costs of starting the charity. $100k set up costs assumed.			
+A4	s	Ongoing charity costs			
+B4	n	225000	"$"#,##0		
+C4	s	Costs roughly based on 4 staff members plus additional buffer.			
+A5	s	Charity years operating			
+B5	n	7			
+C5	s	Implementation period - from WHO CEA guidelines: https://www.who.int/choice/publications/p_2003_generalised_cea.pdf			
+A6	s	Stopping point if charity is unsuccessful			
+B6	n	4			
+C6	s	If after 4 years it looks unlikely the charity will be successful, we assume they will end the operation. Costs after this point will therefore be incurred probabilistically.			
+A7	s	Per capita cost of regulation			
+B7	n	0.05	"$"#,##0.00		
+C7	s	WHO best buys - https://www.who.int/ncds/management/a_Assessment_of_need_and_intervention_coverage.pdf 			https://www.who.int/ncds/management/a_Assessment_of_need_and_intervention_coverage.pdf
+A8	s	Ongoing cost of regulation			
+B8	n	341272.1	"$"#,##0	=B7*B24	
+C8	s	Cost of regulation per person * number of people			
+A9	s	Time taken for campaign to be a success on average			
+B9	n	3			
+C9	s	Our best guess so that it is comparable with other CEAs			
+A10	s	Discount rate			
+B10	n	0.04	0%		
+C10	s	Discount rate for future costs and benefits			
+A11	s	% likelihood each year of government passing law without our intervention			
+B11	n	0.075	0%		
+C11	s	Our best guess so that it is comparable with other CEAs			
+A12	s	Total annual DALYs due to tobacco consumption			
+B12	n	224798.51	#,##0		
+C12	s	GBD compare 2019			
+A13	s	Adult daily smoking prevalence			
+B13	n	0.24	0%		
+C13	s	WHO 2019 report			https://www.who.int/publications/i/item/9789241516204
+A14	s	Trend in tobacco consumption			
+B14	n	0.0012	0.00%	=(0.431-0.425)/5	
+C14	s	WHO global report on trends in prevalence of tobacco use 2000-2025, third edition			https://www.who.int/publications/i/item/who-global-report-on-trends-in-prevalence-of-tobacco-use-2000-2025-third-edition
+A15	s	Price elasticity of tobacco			
+B15	n	-0.5	#,##0.00		
+C15	s	"Estimates for low- and middle-income countries (LMICs) are more variable and somewhat greater in absolute terms (further from zero), with estimates clustered around –0.5" - The Economics of Tobacco and Tobacco Control			https://cancercontrol.cancer.gov/sites/default/files/2020-06/m21_complete.pdf
+A16	s	Tobacco excise tax rate			
+B16	n	0.456	0.00%		
+C16	s	WHO 2019 report			https://www.who.int/publications/i/item/9789241516204
+A17	s	Tobacco excise tax rate increase			
+B17	n	0.5	0.00%		
+C17	s	We assume a 50% tax increase will be achieved			
+A18	s	Price increase			
+B18	n	0.1565934066	0.00%	=((1+B16*(1+B17))-(1+B16))/(1+B16)	
+C18	s	Calculation - ( (new price - old price) / old price)			
+G18	s	CORRECTED – cell was:			
+H18	n	0.228	0.00%	=B16*B17	
+I18	s	Calculation - excise tax rate * tax rate increase			
+A19	s	New counterfactual tobacco consumption level			
+B19	n	0.2223148352	0.00%	=(B13+B14)-((B13+B14)*B18*-B15)	
+C19	s	Calculation - (reduction by initial level + trend in tobacco consumption * price increase * elasticity)			
+A20	s	Probability of success			
+B20	n	0.2714471243	0.00%	=Calculations!$C$8	
+C20	s	See calculations tab			
+A21	s	DALYs averted			
+B21	n	4496.520148	#,##0	=(B12*((B13-B19)/B13))*B20	
+A22	s	Growth considerations			
+A23	s	Per capita income			
+B23	n	4891	"$"#,##0		
+C23	s	https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=LB			https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=LB
+A24	s	Country population			
+B24	n	6825442	#,##0		
+C24	s	https://data.worldbank.org/indicator/SP.POP.TOTL?locations=LB			https://data.worldbank.org/indicator/SP.POP.TOTL?locations=LB
+A25	s	Country growth rate			
+B25	n	0.025	0.00%		
+C25	s	https://tradingeconomics.com/lebanon/gdp-growth-annual?embed/forecast#:~:text=In%20the%20long%2Dterm%2C%20the,according%20to%20our%20econometric%20models.			https://tradingeconomics.com/lebanon/gdp-growth-annual?embed/forecast
+A26	s	Country GDP			
+B26	n	33383246860	"$"#,##0	=33383246.86*1000	
+C26	s	https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=LB			https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=LB
+A27	s	Tobacco economic impact (% of GDP)			
+B27	n	0.014	0.00%	=AVERAGE(0.011,0.017)	
+C27	s	"The estimated total economic costs of smoking in LMICs range from 1.1% to 1.7% of GDP" - Tobacconomics 			https://tobacconomics.org/files/research/523/UIC_Economic-Costs-of-Tobacco-Use-Policy-Brief_v1.3.pdf
+A28	s	Economic benefits			
+B28	n	34439313.03	"$"#,##0	=B27*B26*((B13-B19)/B13)	
+A29	s	Moral weight			
+B29	n	2.8			
+C29	s	GiveWell/CE moral weight - 1 DALY equal to 2.8 years of income. Each DALY is converted to a monetary amount based on this conversion factor: https://docs.google.com/spreadsheets/d/1epyGHcuM9A7YjtddVpEPByBs_lxFY5fh1FQbVLlPneA/edit#gid=171561146			
+A31	s	Calculations			
+A32	s	Year			
+B32	n	1			
+C32	n	2			
+D32	n	3			
+E32	n	4			
+F32	n	5			
+G32	n	6			
+H32	n	7			
+I32	n	8			
+J32	n	9			
+K32	n	10			
+L32	n	11			
+M32	n	12			
+N32	n	13			
+O32	n	14			
+P32	n	15			
+Q32	n	16			
+R32	n	17			
+S32	n	18			
+T32	n	19			
+U32	n	20			
+V32	n	21			
+W32	n	22			
+X32	n	23			
+Y32	n	24			
+Z32	n	25			
+AA32	n	26			
+AB32	n	27			
+AC32	n	28			
+AD32	n	29			
+AE32	n	30			
+AF32	n	31			
+AG32	n	32			
+AH32	n	33			
+AI32	n	34			
+AJ32	n	35			
+AK32	n	36			
+AL32	n	37			
+AM32	n	38			
+AN32	n	39			
+AO32	n	40			
+AP32	n	41			
+AQ32	n	42			
+AR32	n	43			
+AS32	n	44			
+AT32	n	45			
+AU32	n	46			
+AV32	n	47			
+AW32	n	48			
+AX32	n	49			
+AY32	n	50			
+A33	s	Charity costs			
+B33	n	125000	"$"#,##0	=$B$3	
+C33	n	225000	"$"#,##0	=$B$4	
+D33	n	225000	"$"#,##0	=$B$4	
+E33	n	225000	"$"#,##0	=$B$4	
+F33	n	61075.60297	"$"#,##0	=$B$4*$B$20	
+G33	n	61075.60297	"$"#,##0	=$B$4*$B$20	
+H33	n	61075.60297	"$"#,##0	=$B$4*$B$20	
+I33	n	0	[$$]#,##0.00		
+J33	n	0	[$$]#,##0.00		
+K33	n	0	[$$]#,##0.00		
+L33	n	0	[$$]#,##0.00		
+M33	n	0	[$$]#,##0.00		
+N33	n	0	[$$]#,##0.00		
+O33	n	0	[$$]#,##0.00		
+P33	n	0	[$$]#,##0.00		
+Q33	n	0	[$$]#,##0.00		
+R33	n	0	[$$]#,##0.00		
+S33	n	0	[$$]#,##0.00		
+T33	n	0	[$$]#,##0.00		
+U33	n	0	[$$]#,##0.00		
+V33	n	0	[$$]#,##0.00		
+W33	n	0	[$$]#,##0.00		
+X33	n	0	[$$]#,##0.00		
+Y33	n	0	[$$]#,##0.00		
+Z33	n	0	[$$]#,##0.00		
+AA33	n	0	[$$]#,##0.00		
+AB33	n	0	[$$]#,##0.00		
+AC33	n	0	[$$]#,##0.00		
+AD33	n	0	[$$]#,##0.00		
+AE33	n	0	[$$]#,##0.00		
+AF33	n	0	[$$]#,##0.00		
+AG33	n	0	[$$]#,##0.00		
+AH33	n	0	[$$]#,##0.00		
+AI33	n	0	[$$]#,##0.00		
+AJ33	n	0	[$$]#,##0.00		
+AK33	n	0	[$$]#,##0.00		
+AL33	n	0	[$$]#,##0.00		
+AM33	n	0	[$$]#,##0.00		
+AN33	n	0	[$$]#,##0.00		
+AO33	n	0	[$$]#,##0.00		
+AP33	n	0	[$$]#,##0.00		
+AQ33	n	0	[$$]#,##0.00		
+AR33	n	0	[$$]#,##0.00		
+AS33	n	0	[$$]#,##0.00		
+AT33	n	0	[$$]#,##0.00		
+AU33	n	0	[$$]#,##0.00		
+AV33	n	0	[$$]#,##0.00		
+AW33	n	0	[$$]#,##0.00		
+AX33	n	0	[$$]#,##0.00		
+AY33	n	0	[$$]#,##0.00		
+A34	s	Government costs			
+B34	n	0	[$$]#,##0.00		
+C34	n	0	[$$]#,##0.00		
+D34	n	0	[$$]#,##0.00		
+E34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+F34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+G34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+H34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+I34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+J34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+K34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+L34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+M34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+N34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+O34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+P34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+Q34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+R34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+S34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+T34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+U34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+V34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+W34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+X34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+Y34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+Z34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AA34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AB34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AC34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AD34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AE34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AF34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AG34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AH34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AI34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AJ34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AK34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AL34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AM34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AN34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AO34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AP34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AQ34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AR34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AS34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AT34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AU34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AV34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AW34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AX34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+AY34	n	92637.33015	[$$]#,##0.00	=$B$8*$B$20	
+A35	s	Health benefit (DALYs)	#,##0.00		
+B35	n	0	#,##0.00		
+C35	n	0	#,##0.00		
+D35	n	0	#,##0.00		
+E35	n	4496.520148	#,##0.00	=$B$21	
+F35	n	4496.520148	#,##0.00	=$B$21	
+G35	n	4496.520148	#,##0.00	=$B$21	
+H35	n	4496.520148	#,##0.00	=$B$21	
+I35	n	4496.520148	#,##0.00	=$B$21	
+J35	n	4496.520148	#,##0.00	=$B$21	
+K35	n	4496.520148	#,##0.00	=$B$21	
+L35	n	4496.520148	#,##0.00	=$B$21	
+M35	n	4496.520148	#,##0.00	=$B$21	
+N35	n	4496.520148	#,##0.00	=$B$21	
+O35	n	4496.520148	#,##0.00	=$B$21	
+P35	n	4496.520148	#,##0.00	=$B$21	
+Q35	n	4496.520148	#,##0.00	=$B$21	
+R35	n	4496.520148	#,##0.00	=$B$21	
+S35	n	4496.520148	#,##0.00	=$B$21	
+T35	n	4496.520148	#,##0.00	=$B$21	
+U35	n	4496.520148	#,##0.00	=$B$21	
+V35	n	4496.520148	#,##0.00	=$B$21	
+W35	n	4496.520148	#,##0.00	=$B$21	
+X35	n	4496.520148	#,##0.00	=$B$21	
+Y35	n	4496.520148	#,##0.00	=$B$21	
+Z35	n	4496.520148	#,##0.00	=$B$21	
+AA35	n	4496.520148	#,##0.00	=$B$21	
+AB35	n	4496.520148	#,##0.00	=$B$21	
+AC35	n	4496.520148	#,##0.00	=$B$21	
+AD35	n	4496.520148	#,##0.00	=$B$21	
+AE35	n	4496.520148	#,##0.00	=$B$21	
+AF35	n	4496.520148	#,##0.00	=$B$21	
+AG35	n	4496.520148	#,##0.00	=$B$21	
+AH35	n	4496.520148	#,##0.00	=$B$21	
+AI35	n	4496.520148	#,##0.00	=$B$21	
+AJ35	n	4496.520148	#,##0.00	=$B$21	
+AK35	n	4496.520148	#,##0.00	=$B$21	
+AL35	n	4496.520148	#,##0.00	=$B$21	
+AM35	n	4496.520148	#,##0.00	=$B$21	
+AN35	n	4496.520148	#,##0.00	=$B$21	
+AO35	n	4496.520148	#,##0.00	=$B$21	
+AP35	n	4496.520148	#,##0.00	=$B$21	
+AQ35	n	4496.520148	#,##0.00	=$B$21	
+AR35	n	4496.520148	#,##0.00	=$B$21	
+AS35	n	4496.520148	#,##0.00	=$B$21	
+AT35	n	4496.520148	#,##0.00	=$B$21	
+AU35	n	4496.520148	#,##0.00	=$B$21	
+AV35	n	4496.520148	#,##0.00	=$B$21	
+AW35	n	4496.520148	#,##0.00	=$B$21	
+AX35	n	4496.520148	#,##0.00	=$B$21	
+AY35	n	4496.520148	#,##0.00	=$B$21	
+A36	s	Health benefit			
+B36	n	0	[$$]#,##0.00		
+C36	n	0	[$$]#,##0.00		
+D36	n	0	[$$]#,##0.00		
+E36	n	67971632.32	[$$]#,##0.00	=if(isnumber(E32), E35*($B$23*$B$29*(1+$B$25)^E32), 0)	
+F36	n	69670923.13	[$$]#,##0.00	=if(isnumber(F32), F35*($B$23*$B$29*(1+$B$25)^F32), 0)	
+G36	n	71412696.21	[$$]#,##0.00	=if(isnumber(G32), G35*($B$23*$B$29*(1+$B$25)^G32), 0)	
+H36	n	73198013.61	[$$]#,##0.00	=if(isnumber(H32), H35*($B$23*$B$29*(1+$B$25)^H32), 0)	
+I36	n	75027963.95	[$$]#,##0.00	=if(isnumber(I32), I35*($B$23*$B$29*(1+$B$25)^I32), 0)	
+J36	n	76903663.05	[$$]#,##0.00	=if(isnumber(J32), J35*($B$23*$B$29*(1+$B$25)^J32), 0)	
+K36	n	78826254.63	[$$]#,##0.00	=if(isnumber(K32), K35*($B$23*$B$29*(1+$B$25)^K32), 0)	
+L36	n	80796910.99	[$$]#,##0.00	=if(isnumber(L32), L35*($B$23*$B$29*(1+$B$25)^L32), 0)	
+M36	n	82816833.77	[$$]#,##0.00	=if(isnumber(M32), M35*($B$23*$B$29*(1+$B$25)^M32), 0)	
+N36	n	84887254.61	[$$]#,##0.00	=if(isnumber(N32), N35*($B$23*$B$29*(1+$B$25)^N32), 0)	
+O36	n	87009435.98	[$$]#,##0.00	=if(isnumber(O32), O35*($B$23*$B$29*(1+$B$25)^O32), 0)	
+P36	n	89184671.87	[$$]#,##0.00	=if(isnumber(P32), P35*($B$23*$B$29*(1+$B$25)^P32), 0)	
+Q36	n	91414288.67	[$$]#,##0.00	=if(isnumber(Q32), Q35*($B$23*$B$29*(1+$B$25)^Q32), 0)	
+R36	n	93699645.89	[$$]#,##0.00	=if(isnumber(R32), R35*($B$23*$B$29*(1+$B$25)^R32), 0)	
+S36	n	96042137.04	[$$]#,##0.00	=if(isnumber(S32), S35*($B$23*$B$29*(1+$B$25)^S32), 0)	
+T36	n	98443190.46	[$$]#,##0.00	=if(isnumber(T32), T35*($B$23*$B$29*(1+$B$25)^T32), 0)	
+U36	n	100904270.2	[$$]#,##0.00	=if(isnumber(U32), U35*($B$23*$B$29*(1+$B$25)^U32), 0)	
+V36	n	103426877	[$$]#,##0.00	=if(isnumber(V32), V35*($B$23*$B$29*(1+$B$25)^V32), 0)	
+W36	n	106012548.9	[$$]#,##0.00	=if(isnumber(W32), W35*($B$23*$B$29*(1+$B$25)^W32), 0)	
+X36	n	108662862.6	[$$]#,##0.00	=if(isnumber(X32), X35*($B$23*$B$29*(1+$B$25)^X32), 0)	
+Y36	n	111379434.2	[$$]#,##0.00	=if(isnumber(Y32), Y35*($B$23*$B$29*(1+$B$25)^Y32), 0)	
+Z36	n	114163920	[$$]#,##0.00	=if(isnumber(Z32), Z35*($B$23*$B$29*(1+$B$25)^Z32), 0)	
+AA36	n	117018018	[$$]#,##0.00	=if(isnumber(AA32), AA35*($B$23*$B$29*(1+$B$25)^AA32), 0)	
+AB36	n	119943468.5	[$$]#,##0.00	=if(isnumber(AB32), AB35*($B$23*$B$29*(1+$B$25)^AB32), 0)	
+AC36	n	122942055.2	[$$]#,##0.00	=if(isnumber(AC32), AC35*($B$23*$B$29*(1+$B$25)^AC32), 0)	
+AD36	n	126015606.6	[$$]#,##0.00	=if(isnumber(AD32), AD35*($B$23*$B$29*(1+$B$25)^AD32), 0)	
+AE36	n	129165996.8	[$$]#,##0.00	=if(isnumber(AE32), AE35*($B$23*$B$29*(1+$B$25)^AE32), 0)	
+AF36	n	132395146.7	[$$]#,##0.00	=if(isnumber(AF32), AF35*($B$23*$B$29*(1+$B$25)^AF32), 0)	
+AG36	n	135705025.3	[$$]#,##0.00	=if(isnumber(AG32), AG35*($B$23*$B$29*(1+$B$25)^AG32), 0)	
+AH36	n	139097651	[$$]#,##0.00	=if(isnumber(AH32), AH35*($B$23*$B$29*(1+$B$25)^AH32), 0)	
+AI36	n	142575092.2	[$$]#,##0.00	=if(isnumber(AI32), AI35*($B$23*$B$29*(1+$B$25)^AI32), 0)	
+AJ36	n	146139469.6	[$$]#,##0.00	=if(isnumber(AJ32), AJ35*($B$23*$B$29*(1+$B$25)^AJ32), 0)	
+AK36	n	149792956.3	[$$]#,##0.00	=if(isnumber(AK32), AK35*($B$23*$B$29*(1+$B$25)^AK32), 0)	
+AL36	n	153537780.2	[$$]#,##0.00	=if(isnumber(AL32), AL35*($B$23*$B$29*(1+$B$25)^AL32), 0)	
+AM36	n	157376224.7	[$$]#,##0.00	=if(isnumber(AM32), AM35*($B$23*$B$29*(1+$B$25)^AM32), 0)	
+AN36	n	161310630.3	[$$]#,##0.00	=if(isnumber(AN32), AN35*($B$23*$B$29*(1+$B$25)^AN32), 0)	
+AO36	n	165343396.1	[$$]#,##0.00	=if(isnumber(AO32), AO35*($B$23*$B$29*(1+$B$25)^AO32), 0)	
+AP36	n	169476981	[$$]#,##0.00	=if(isnumber(AP32), AP35*($B$23*$B$29*(1+$B$25)^AP32), 0)	
+AQ36	n	173713905.5	[$$]#,##0.00	=if(isnumber(AQ32), AQ35*($B$23*$B$29*(1+$B$25)^AQ32), 0)	
+AR36	n	178056753.1	[$$]#,##0.00	=if(isnumber(AR32), AR35*($B$23*$B$29*(1+$B$25)^AR32), 0)	
+AS36	n	182508172	[$$]#,##0.00	=if(isnumber(AS32), AS35*($B$23*$B$29*(1+$B$25)^AS32), 0)	
+AT36	n	187070876.3	[$$]#,##0.00	=if(isnumber(AT32), AT35*($B$23*$B$29*(1+$B$25)^AT32), 0)	
+AU36	n	191747648.2	[$$]#,##0.00	=if(isnumber(AU32), AU35*($B$23*$B$29*(1+$B$25)^AU32), 0)	
+AV36	n	196541339.4	[$$]#,##0.00	=if(isnumber(AV32), AV35*($B$23*$B$29*(1+$B$25)^AV32), 0)	
+AW36	n	201454872.9	[$$]#,##0.00	=if(isnumber(AW32), AW35*($B$23*$B$29*(1+$B$25)^AW32), 0)	
+AX36	n	206491244.7	[$$]#,##0.00	=if(isnumber(AX32), AX35*($B$23*$B$29*(1+$B$25)^AX32), 0)	
+AY36	n	211653525.8	[$$]#,##0.00	=if(isnumber(AY32), AY35*($B$23*$B$29*(1+$B$25)^AY32), 0)	
+A37	s	Economic benefit			
+B37	n	0	[$$]#,##0.00	=if(isnumber(B32), if(B32<=round($B$8,0), 0, $B$26*((1+$B$22)^B32)*$B$16), 0)	
+C37	n	0	[$$]#,##0.00	=if(isnumber(C32), if(C32<=round($B$8,0), 0, $B$26*((1+$B$22)^C32)*$B$16), 0)	
+D37	n	0	[$$]#,##0.00	=if(isnumber(D32), if(D32<=round($B$8,0), 0, $B$26*((1+$B$22)^D32)*$B$16), 0)	
+E37	n	10318942.36	[$$]#,##0.00	=if(isnumber(E32), if(E32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^E32)*$B$20), 0)	
+F37	n	10576915.92	[$$]#,##0.00	=if(isnumber(F32), if(F32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^F32)*$B$20), 0)	
+G37	n	10841338.82	[$$]#,##0.00	=if(isnumber(G32), if(G32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^G32)*$B$20), 0)	
+H37	n	11112372.29	[$$]#,##0.00	=if(isnumber(H32), if(H32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^H32)*$B$20), 0)	
+I37	n	11390181.6	[$$]#,##0.00	=if(isnumber(I32), if(I32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^I32)*$B$20), 0)	
+J37	n	11674936.14	[$$]#,##0.00	=if(isnumber(J32), if(J32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^J32)*$B$20), 0)	
+K37	n	11966809.54	[$$]#,##0.00	=if(isnumber(K32), if(K32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^K32)*$B$20), 0)	
+L37	n	12265979.78	[$$]#,##0.00	=if(isnumber(L32), if(L32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^L32)*$B$20), 0)	
+M37	n	12572629.27	[$$]#,##0.00	=if(isnumber(M32), if(M32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^M32)*$B$20), 0)	
+N37	n	12886945	[$$]#,##0.00	=if(isnumber(N32), if(N32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^N32)*$B$20), 0)	
+O37	n	13209118.63	[$$]#,##0.00	=if(isnumber(O32), if(O32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^O32)*$B$20), 0)	
+P37	n	13539346.6	[$$]#,##0.00	=if(isnumber(P32), if(P32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^P32)*$B$20), 0)	
+Q37	n	13877830.26	[$$]#,##0.00	=if(isnumber(Q32), if(Q32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^Q32)*$B$20), 0)	
+R37	n	14224776.02	[$$]#,##0.00	=if(isnumber(R32), if(R32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^R32)*$B$20), 0)	
+S37	n	14580395.42	[$$]#,##0.00	=if(isnumber(S32), if(S32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^S32)*$B$20), 0)	
+T37	n	14944905.3	[$$]#,##0.00	=if(isnumber(T32), if(T32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^T32)*$B$20), 0)	
+U37	n	15318527.94	[$$]#,##0.00	=if(isnumber(U32), if(U32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^U32)*$B$20), 0)	
+V37	n	15701491.13	[$$]#,##0.00	=if(isnumber(V32), if(V32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^V32)*$B$20), 0)	
+W37	n	16094028.41	[$$]#,##0.00	=if(isnumber(W32), if(W32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^W32)*$B$20), 0)	
+X37	n	16496379.12	[$$]#,##0.00	=if(isnumber(X32), if(X32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^X32)*$B$20), 0)	
+Y37	n	16908788.6	[$$]#,##0.00	=if(isnumber(Y32), if(Y32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^Y32)*$B$20), 0)	
+Z37	n	17331508.32	[$$]#,##0.00	=if(isnumber(Z32), if(Z32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^Z32)*$B$20), 0)	
+AA37	n	17764796.02	[$$]#,##0.00	=if(isnumber(AA32), if(AA32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AA32)*$B$20), 0)	
+AB37	n	18208915.92	[$$]#,##0.00	=if(isnumber(AB32), if(AB32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AB32)*$B$20), 0)	
+AC37	n	18664138.82	[$$]#,##0.00	=if(isnumber(AC32), if(AC32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AC32)*$B$20), 0)	
+AD37	n	19130742.29	[$$]#,##0.00	=if(isnumber(AD32), if(AD32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AD32)*$B$20), 0)	
+AE37	n	19609010.85	[$$]#,##0.00	=if(isnumber(AE32), if(AE32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AE32)*$B$20), 0)	
+AF37	n	20099236.12	[$$]#,##0.00	=if(isnumber(AF32), if(AF32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AF32)*$B$20), 0)	
+AG37	n	20601717.02	[$$]#,##0.00	=if(isnumber(AG32), if(AG32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AG32)*$B$20), 0)	
+AH37	n	21116759.95	[$$]#,##0.00	=if(isnumber(AH32), if(AH32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AH32)*$B$20), 0)	
+AI37	n	21644678.95	[$$]#,##0.00	=if(isnumber(AI32), if(AI32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AI32)*$B$20), 0)	
+AJ37	n	22185795.92	[$$]#,##0.00	=if(isnumber(AJ32), if(AJ32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AJ32)*$B$20), 0)	
+AK37	n	22740440.82	[$$]#,##0.00	=if(isnumber(AK32), if(AK32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AK32)*$B$20), 0)	
+AL37	n	23308951.84	[$$]#,##0.00	=if(isnumber(AL32), if(AL32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AL32)*$B$20), 0)	
+AM37	n	23891675.64	[$$]#,##0.00	=if(isnumber(AM32), if(AM32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AM32)*$B$20), 0)	
+AN37	n	24488967.53	[$$]#,##0.00	=if(isnumber(AN32), if(AN32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AN32)*$B$20), 0)	
+AO37	n	25101191.72	[$$]#,##0.00	=if(isnumber(AO32), if(AO32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AO32)*$B$20), 0)	
+AP37	n	25728721.51	[$$]#,##0.00	=if(isnumber(AP32), if(AP32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AP32)*$B$20), 0)	
+AQ37	n	26371939.55	[$$]#,##0.00	=if(isnumber(AQ32), if(AQ32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AQ32)*$B$20), 0)	
+AR37	n	27031238.04	[$$]#,##0.00	=if(isnumber(AR32), if(AR32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AR32)*$B$20), 0)	
+AS37	n	27707018.99	[$$]#,##0.00	=if(isnumber(AS32), if(AS32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AS32)*$B$20), 0)	
+AT37	n	28399694.46	[$$]#,##0.00	=if(isnumber(AT32), if(AT32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AT32)*$B$20), 0)	
+AU37	n	29109686.82	[$$]#,##0.00	=if(isnumber(AU32), if(AU32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AU32)*$B$20), 0)	
+AV37	n	29837428.99	[$$]#,##0.00	=if(isnumber(AV32), if(AV32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AV32)*$B$20), 0)	
+AW37	n	30583364.72	[$$]#,##0.00	=if(isnumber(AW32), if(AW32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AW32)*$B$20), 0)	
+AX37	n	31347948.84	[$$]#,##0.00	=if(isnumber(AX32), if(AX32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AX32)*$B$20), 0)	
+AY37	n	32131647.56	[$$]#,##0.00	=if(isnumber(AY32), if(AY32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^AY32)*$B$20), 0)	
+A39	s	Outputs			
+A40	s	Charity – Discounted costs			
+B40	n	865453.6478	[$$]#,##0.00	=NPV($B$10,33:33)	
+A41	s	Government – discounted costs			
+B41	n	577630.8694	[$$]#,##0.00	=NPV($B$10+$B$11,34:34)	
+A42	s	Total (charity and gov) – Discounted costs			
+B42	n	1443084.517	[$$]#,##0.00	=NPV($B$10,33:33)+NPV($B$10+B11,34:34)	
+A44	s	Discounted health benefit (DALYS)			
+B44	n	28037.60469	#,##0	=NPV($B$10+$B$11,B35:AY35)	
+A45	s	Discounted health benefit			
+B45	n	534397564.6	[$$]#,##0.00	=NPV($B$10+$B$11,B36:AY36)	
+A46	s	Discounted income benefit			
+B46	n	81128221.87	[$$]#,##0.00	=NPV($B$10+B11,37:37)	
+A47	s	Total discounted benefit			
+B47	n	615525786.5	[$$]#,##0.00	=SUM(B45:B46)	
+A49	s	Total discounted benefits minus government costs			
+B49	n	614948155.6	[$$]#,##0.00	=B47-B41	
+A50	s	Total discounted benefits minus government and charity costs			
+B50	n	614082702	[$$]#,##0.00	=B47-B42	
+A52	s	Total DALYs averted (if campaign is successful)			
+B52	n	103289.3782	#,##0	=B44/B20	
+A53	s	Total DALYs averted (expected)			
+B53	n	28037.60469	#,##0	=B44	
+A55	s	+ economic benefits of			
+B55	n	81128221.87	[$$]#,##0	=B46	
+C55	s	or equivelent to			
+D55	n	4256.458421	#,##0	=B46/B45*B53	
+E55	s	DALYs			
+A57	s	Charity cost per life DALY averted (expected)			
+B57	n	30.86760289	"$"#,##0	=B40/B44	
+A58	s	Charity + gov cost per life DALY averted (expected)			
+B58	n	51.4696078	"$"#,##0	=B42/B44	
+A60	s	Gov cost per life DALY averted 			
+B60	n	20.6020049	[$$]#,##0.00	=B41/B44	
+A62	s	Charity – benefit-cost ratio			
+B62	n	710.5500765	#,##0.00	=B49/B40	
+A63	s	Total (charity and gov) – benefit-cost ratio			
+B63	n	426.5348143	0.00	=B47/B42	

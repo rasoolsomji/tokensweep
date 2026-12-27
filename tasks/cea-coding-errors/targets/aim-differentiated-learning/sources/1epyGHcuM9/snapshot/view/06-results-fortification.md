@@ -1,0 +1,107 @@
+# Results - fortification
+
+Each `[n]` block is spreadsheet row n. Text cells are shown as `COL="text"`. Cells in a row that hold the same formula (after adjusting for position) are grouped; a row with more than one pattern is flagged. `[note]` means the cell has a note in `notes/`.
+
+```
+[1] A="Results"
+    B:D  =B7   <- as written in B1
+        values: B=Active, C=, D=
+[2] A="Total units of value per $10,000 donated with iron fortification"
+    B  =IFERROR(INDEX('FH (India) Iron fortification'!$A$1:$ZM$86,MATCH("Total units of value per $10,000 donated",'FH (India) Iron fortification'!$A$1:$A$86,0),MATCH(B$1,'FH (India) Iron fortification'!$A$1:$ZM$1,0)),"n/a")   <- as written in B2  fmt 0.0
+        values: B=421.2305684
+[3] A="Total units of value per $10,000 donated with GiveDirectly (according to the linked CEA)"
+    B  =INDEX($A$1:$E$100,MATCH("Total units of value per $10,000 donated",$A$1:$A$100,0)+1, MATCH(B$1,$A$7:$E$7,0))   <- as written in B3  fmt 0
+        values: B=38.39882566
+[4] A="Iron fortification vs. Cash"
+    B  =B2/B3   <- as written in B4  fmt 0.0
+        values: B=10.96988153
+[6] A="Results from the linked CEA (see "Notes" tab):" [note]
+[7] B="Active"
+    A  =importrange(Notes!A9, "Results!A1:Z100")   <- Google-only formula recovered from the export wrapper, as in A7; the stored result is all the export keeps
+        values: A=Results
+[8] A="The results seen on this tab will change when different items are selected on the "Country selection" tab. Our allocation decisions at the end of 2018 were based on a different set of cost-effectiveness estimates that incorporate additional information. Hover over this cell for a note with more information." [note]
+[10] A="Toggle the dropdown menu at right to select which data is pulled from the "user inputs" tab" | B="Staff aggregate"
+[11] A="Toggle the dropdown menu at right to select which data is pulled from the "moral weights" tab" | B="Staff aggregate"
+[13] A="Charity vs. cash"
+[14] A="GiveDirectly vs Cash"
+    B  entered values: B=1  fmt 0.0
+[15] A="Deworm the World vs Cash"
+    B  entered values: B=19.27772301  fmt 0.0
+[16] A="Schistosomiasis Control Initiative vs Cash"
+    B  entered values: B=9.905881055  fmt 0.0
+[17] A="Sightsavers vs Cash"
+    B  entered values: B=10.3128441  fmt 0.0
+[18] A="Against Malaria Foundation vs Cash"
+    B  entered values: B=6.427079308  fmt 0.0
+[19] A="Malaria Consortium vs Cash"
+    B  entered values: B=8.543876723  fmt 0.0
+[20] A="Helen Keller International vs Cash"
+    B  entered values: B=5.851611796  fmt 0.0
+[21] A="The END Fund vs Cash"
+    B  entered values: B=5.80666528  fmt 0.0
+[23] A="Outcome metric" | B="Cost per outcome as good as: averting the death of an individual 5 or older" | C="← Select outcome"
+[24] A="GiveDirectly"
+    B  entered values: B=22223.61021  fmt "$"#,##0
+[25] A="Deworm the World"
+    B  entered values: B=1152.813027  fmt "$"#,##0
+[26] A="Schistosomiasis Control Initiative"
+    B  entered values: B=2243.476384  fmt "$"#,##0
+[27] A="Sightsavers"
+    B  entered values: B=2154.944842  fmt "$"#,##0
+[28] A="Against Malaria Foundation"
+    B  entered values: B=3457.808617  fmt "$"#,##0
+[29] A="Malaria Consortium"
+    B  entered values: B=2601.115504  fmt "$"#,##0
+[30] A="Helen Keller International"
+    B  entered values: B=3797.861339  fmt "$"#,##0
+[31] A="The END Fund"
+    B  entered values: B=3827.2587  fmt "$"#,##0
+[33] A="Total units of value per $10,000 donated"
+[34] A="GiveDirectly"
+    B  entered values: B=38.39882566  fmt 0
+[35] A="Deworm the World"
+    B  entered values: B=740.241925  fmt 0
+[36] A="Schistosomiasis Control Initiative"
+    B  entered values: B=380.3741997  fmt 0
+[37] A="Sightsavers"
+    B  entered values: B=396.0011029  fmt 0
+[38] A="Against Malaria Foundation"
+    B  entered values: B=246.7922979  fmt 0
+[39] A="Malaria Consortium"
+    B  entered values: B=328.0748328  fmt 0
+[40] A="Helen Keller International"
+    B  entered values: B=224.6950212  fmt 0
+[41] A="The END Fund"
+    B  entered values: B=222.9691278  fmt 0
+[43] A="Contribution of each outcome to overall cost-effectiveness"
+[44] A="Cash"
+[45] A="Percent of cash's modeled benefits coming from short-term consumption increases"
+    B  entered values: B=0.5211195159  fmt 0%
+[46] A="Percent of cash's modeled benefits coming from investment returns in the future"
+    B  entered values: B=0.4788804841  fmt 0%
+[48] A="Nets"
+[49] A="Percent of nets' modeled benefits coming from under 5 mortality reduction"
+    B  entered values: B=0.4129667902  fmt 0%
+[50] A="Percent of nets' modeled benefits coming from age 5 and over mortality reduction"
+    B  entered values: B=0.2240702308  fmt 0%
+[51] A="Percent of nets' modeled benefits coming from development effects"
+    B  entered values: B=0.362962979  fmt 0%
+[53] A="SMC"
+[54] A="Percent of SMC's modeled benefits coming from mortality reduction (ages 3- to 59-months)"
+    B  entered values: B=0.616297524  fmt 0%
+[55] A="Percent of SMC's modeled benefits coming from mortality reduction (ages >59-month)"
+    B  entered values: B=0.04949027648  fmt 0%
+[56] A="Percent of SMC's modeled benefits coming from development effects"
+    B  entered values: B=0.3342121995  fmt 0%
+[58] A="Intuition checks"
+[59] A="Aggregate adjustment to Lengeler 2004 summary effect"
+    B  entered values: B=0.3518618119  fmt 0%
+[60] A="Aggregate adjustment to Miguel and Kremer development effect — DtW"
+    B  entered values: B=0.00740025  fmt 0.0%
+[61] A="Aggregate adjustment to Miguel and Kremer development effect — SCI"
+    B  entered values: B=0.0056628  fmt 0.0%
+[62] A="Aggregate adjustment to Miguel and Kremer development effect — Sightsavers"
+    B  entered values: B=0.0055341  fmt 0.0%
+[63] A="Aggregate adjustment to Miguel and Kremer development effect — END Fund"
+    B  entered values: B=0.0045045  fmt 0.0%
+```

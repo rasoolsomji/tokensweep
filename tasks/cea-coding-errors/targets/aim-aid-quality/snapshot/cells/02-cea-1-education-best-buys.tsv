@@ -1,0 +1,1282 @@
+cell	type	value	format	formula	link
+B1	s	Value			
+C1	s	Units			
+D1	s	Description			
+E1	s	Source			
+F1	s	Reviewer notes			
+G1	s	Replies			
+H1	s	→			
+I1	s	Min (p05)			
+J1	s	Max (p95)			
+L1	s	Midpoint			
+M1	s	← Hidden optional uncertinaty modelling			
+A2	s	Description of intervention			
+A3	s	A policy organization lobbying for aid agencies to fund more education "best buys". In this specific example we would be lobbying them to fund a structured pedagogy intervention as we already have an in-house cost-effectiveness estimate of the impact of this and it is one of the World Bank's smart buys in education. This lobbying effort will also include funding trips to visit organizations working on structured pedagogy in Africa to encourage civil servants/those working in the agency to fund this intervention through seeing its impacts in real life.			https://thedocs.worldbank.org/en/doc/231d98251cf326922518be0cbe306fdc-0200022023/related/GEEAP-Report-Smart-Buys-2023-final.pdf
+I3	s	Welcome to AIM's new uncertainty modelling!!\nSteps 0-4 to filling this out:			
+A4	s	Geographic focus:			
+I4	s	 0. This is very optional.			
+A5	s	Beneficiary – this CEA models the costs effect and reach per:			
+B5	s	[person]			
+I5	s	 1. Add your best guess 90% confidence intervals.			
+A6	s	Impact – this CEA models the impact in terms of:			
+B6	s	[DALY]			
+I6	s	 2. Nice but not required if midpoint equals Column B.			
+I7	s	 3. Column K should match formulas in Column B.			
+I8	s	 4. Compare assumptions between spreadsheets.			
+A9	s	Costs of intervention			
+A11	s	1. FIXED COSTS			
+A12	s	Fixed costs in [first] year [Suggest: $130,000]			
+B12	n	145000	[$$]#,##0		
+C12	s	$			
+D12	s	Default value - Based on a rounded average seed grant in 2025	[$$]#,##0		
+I12	n	60000	[$$]#,##0		
+J12	n	230000	[$$]#,##0	=IF(I12="","", B12+(B12-I12))	
+K12	n	118048.7405	[$$]#,##0	=IF(($J12-$I12)=0,B12, NORMINV(rand(), AVERAGE($B12,(I12+J12)/2), (($J12-$I12)/(1.96*2))))	
+L12	n	145000	[$$]#,##0	=(I12+J12)/2	
+A13	s	Ongoing annual fixed costs when at scale [Suggest: $280,000]			
+B13	n	280000	[$$]#,##0		
+C13	s	$			
+D13	s	Default			
+I13	n	120000	[$$]#,##0		
+J13	n	440000	[$$]#,##0	=IF(I13="","", B13+(B13-I13))	
+K13	n	319977.8606	[$$]#,##0	=IF(($J13-$I13)=0,B13, NORMINV(rand(), AVERAGE($B13,(I13+J13)/2), (($J13-$I13)/(1.96*2))))	
+L13	n	280000	[$$]#,##0	=(I13+J13)/2	
+A14	s	Additional upfront fixed costs before reaching scale [Normally: $0]			
+B14	n	235187.5	[$$]#,##0	=AVERAGE(440750/2,250000)	
+C14	s	$			
+D14	s	Average grant amount from Open Philanthropy to Government Relations Group which organized study trips to Ghana, Zambia, and Ethiopia for Japanese and Korean policymakers			
+E14	s	Open Philanthropy, 2023\nOpen Philanthropy, 2024			https://www.openphilanthropy.org/grants/government-relations-group-global-health-aid-study-tours/
+I14	n	0	[$$]#,##0		
+J14	n	470375	[$$]#,##0	=IF(I14="","", B14+(B14-I14))	
+K14	n	235343.4251	[$$]#,##0	=IF(($J14-$I14)=0,B14, NORMINV(rand(), AVERAGE($B14,(I14+J14)/2), (($J14-$I14)/(1.96*2))))	
+L14	n	235187.5	[$$]#,##0	=(I14+J14)/2	
+A15	s	Additional upfront fixed costs before reaching scale [Normally: $0]			
+B15	n	349896.1476	[$$]#,##0	=50000+(5*'NEW median salaries'!F189)	
+D15	s	Policy costs: $50,000 + 5 x median local salary ($59,979)			
+E15	s	See NEW median salaries tab			
+A17	s	2. VARIABLE CHARITY COSTS			
+A18	s	Cost of intervention per [person]		="Cost of intervention per "&$B$5	
+C18	s	$/[person]		="$/"&$B$5	
+J18	s		[$$]#,##0	=IF(I18="","", B18+(B18-I18))	
+K18	s		[$$]#,##0	=IF(($J18-$I18)=0,B18, NORMINV(rand(), AVERAGE($B18,(I18+J18)/2), (($J18-$I18)/(1.96*2))))	
+L18	n	0	[$$]#,##0	=(I18+J18)/2	
+A19	s	Variable costs per [group] (for staff/training/set-up/etc)			
+C19	s	$			
+J19	s		[$$]#,##0	=IF(I19="","", B19+(B19-I19))	
+K19	s		[$$]#,##0	=IF(($J19-$I19)=0,B19, NORMINV(rand(), AVERAGE($B19,(I19+J19)/2), (($J19-$I19)/(1.96*2))))	
+L19	n	0	[$$]#,##0	=(I19+J19)/2	
+A20	s	Number of [person] reached [by/in] in each [group/etc]		="Number of "&$B$5&" reached [by/in] in each [group/etc]"	
+C20	s	$/[person]		="$/"&$B$5	
+J20	s		[$$]#,##0	=IF(I20="","", B20+(B20-I20))	
+K20	s		[$$]#,##0	=IF(($J20-$I20)=0,B20, NORMINV(rand(), AVERAGE($B20,(I20+J20)/2), (($J20-$I20)/(1.96*2))))	
+L20	n	0	[$$]#,##0	=(I20+J20)/2	
+A21	s	Total cost per [person]		="Total cost per "&$B$5	
+B21	n	0	[$$]#,##0	=B18+IF(B20="",0,B19/B20)	
+C21	s	$/[person]		="$/"&$B$5	
+K21	n	0	[$$]#,##0	=K18+IF(K20="",0,K19/K20)	
+L21	n	0		=(I21+J21)/2	
+A25	s	TOTAL CHARITY COSTS WHEN AT SCALE			
+A26	s	Total fixed costs			
+B26	n	730083.6476	[$$]#,##0	=B12+B14+B15	
+C26	s	$			
+K26	n	319977.8606	[$$]#,##0	=K13	
+L26	n	0		=(I26+J26)/2	
+A27	s	Total variable cost per [person]		="Total variable cost per "&$B$5	
+B27	n	0	[$$]#,##0	=B21	
+C27	s	$			
+K27	n	0	[$$]#,##0	=K21	
+L27	n	0		=(I27+J27)/2	
+A30	s	Effects per [person]		="Effects per "&$B$5	
+A31	s	Key assumptions / data			
+A32	s	One year of doubled consumption to DALYs [fixed]			
+B32	n	0.4347826087	#,##0.000	=1/2.3	
+C32	s	ratio	#,##0.000		
+I32	n	0.1	#,##0.000		
+J32	n	0.7695652174	#,##0.000	=IF(I32="","", B32+(B32-I32))	
+K32	n	0.5223206339	0.000	=IF(($J32-$I32)=0,B32, NORMINV(rand(), AVERAGE($B32,(I32+J32)/2), (($J32-$I32)/(1.96*2))))	
+L32	n	0.4347826087		=(I32+J32)/2	
+A33	s	Discount rate for impacts [1.5% for health, 4% for income/other]			
+B33	n	0.04	0.0%		
+C33	s	% discounted	#,##0		
+I33	n	0.01	0.0%		
+J33	n	0.07	0.0%	=IF(I33="","", B33+(B33-I33))	
+K33	n	0.01495051394	0.00%	=IF(($J33-$I33)=0,B33, NORMINV(rand(), AVERAGE($B33,(I33+J33)/2), (($J33-$I33)/(1.96*2))))	
+L33	n	0.04		=(I33+J33)/2	
+A35	s	Impact of structured pedagogy intervention			
+A36	s	Cost-effectiveness of structured pedagogy intervention			
+B36	n	18.755	#,##0.00	=AVERAGE(16.65,20.86)	
+C36	s	DALYs/$1000			
+D36	s	Average cost-effectiveness of structured pedagogy intervention in Rwanda and SSA			
+E36	s	https://docs.google.com/spreadsheets/d/1qp0I0djz4P3lFmQXKjkBtRi2ECpNEkLMX_0bfcx80gM/edit?gid=621551329#gid=621551329			https://docs.google.com/spreadsheets/d/1qp0I0djz4P3lFmQXKjkBtRi2ECpNEkLMX_0bfcx80gM/edit?gid=621551329
+J36	s		0%	=IF(I36="","", B36+(B36-I36))	
+K36	n	18.755	0%	=IF(($J36-$I36)=0,B36, NORMINV(rand(), AVERAGE($B36,(I36+J36)/2), (($J36-$I36)/(1.96*2))))	
+L36	n	0		=(I36+J36)/2	
+A37	s	Impact of new program funded - New Zealand			
+A38	s	Average aid funding			
+B38	n	2763125.378	[$$]#,##0.00	='NZ Education Funding'!B370	
+C38	s	$			
+D38	s	Average grant size to education projects in NZ			
+E38	s	See NZ education funding tab			
+J38	s		#,##0	=IF(I38="","", B38+(B38-I38))	
+K38	n	2763125.378	#,##0	=IF(($J38-$I38)=0,B38, NORMINV(rand(), AVERAGE($B38,(I38+J38)/2), (($J38-$I38)/(1.96*2))))	
+L38	n	0		=(I38+J38)/2	
+A39	s	Total DALYs from donated amount			
+B39	n	51822.41646	#,##0.00	=B36*(B38/1000)	
+C39	s	DALYs			
+J39	s		0.0%	=IF(I39="","", B39+(B39-I39))	
+K39	n	51822.41646	0.0%	=IF(($J39-$I39)=0,B39, NORMINV(rand(), AVERAGE($B39,(I39+J39)/2), (($J39-$I39)/(1.96*2))))	
+L39	n	0		=(I39+J39)/2	
+A40	s	Impact of new program funded - Sweden			
+A41	s	Average aid funding			
+B41	n	1712581.54	[$$]#,##0.00	='Sweden Education Funding'!B44	
+C41	s	$			
+D41	s	Average grant size to education projects in Sweden			
+E41	s	See Sweden education funding tab			
+J41	s		#,##0	=IF(I41="","", B41+(B41-I41))	
+K41	n	1712581.54	#,##0	=IF(($J41-$I41)=0,B41, NORMINV(rand(), AVERAGE($B41,(I41+J41)/2), (($J41-$I41)/(1.96*2))))	
+L41	n	0		=(I41+J41)/2	
+A42	s	Total DALYs from donated amount			
+B42	n	32119.46679	#,##0.00	=$B$36*(B41/1000)	
+C42	s	DALYs			
+J42	s		0.0%	=IF(I42="","", B42+(B42-I42))	
+K42	n	32119.46679	0.0%	=IF(($J42-$I42)=0,B42, NORMINV(rand(), AVERAGE($B42,(I42+J42)/2), (($J42-$I42)/(1.96*2))))	
+L42	n	0		=(I42+J42)/2	
+A43	s	Impact of new program funded - Australia			
+A44	s	Average aid funding			
+B44	n	3361829.99	[$$]#,##0.00	='Australia Education Funding'!B107	
+C44	s	$			
+D44	s	Average grant size to education projects in Australia			
+E44	s	See Australia education funding tab			
+J44	s		#,##0	=IF(I44="","", B44+(B44-I44))	
+K44	n	3361829.99	#,##0	=IF(($J44-$I44)=0,B44, NORMINV(rand(), AVERAGE($B44,(I44+J44)/2), (($J44-$I44)/(1.96*2))))	
+L44	n	0		=(I44+J44)/2	
+A45	s	Total DALYs from donated amount			
+B45	n	63051.12147	#,##0.00	=$B$36*(B44/1000)	
+C45	s	DALYs			
+J45	s		0.0%	=IF(I45="","", B45+(B45-I45))	
+K45	n	63051.12147	0.0%	=IF(($J45-$I45)=0,B45, NORMINV(rand(), AVERAGE($B45,(I45+J45)/2), (($J45-$I45)/(1.96*2))))	
+L45	n	0		=(I45+J45)/2	
+A46	s	  Internal validity effect [Suggest range 0% to -80%, e.g. -40%]			
+C46	s	% change			
+J46	s		0%	=IF(I46="","", B46+(B46-I46))	
+K46	s		0%	=IF(($J46-$I46)=0,B46, NORMINV(rand(), AVERAGE($B46,(I46+J46)/2), (($J46-$I46)/(1.96*2))))	
+L46	n	0		=(I46+J46)/2	
+A47	s	  External validity effect [Suggest range +40% to -80%, e.g. -10%]			
+C47	s	% change			
+J47	s		0%	=IF(I47="","", B47+(B47-I47))	
+K47	s		0%	=IF(($J47-$I47)=0,B47, NORMINV(rand(), AVERAGE($B47,(I47+J47)/2), (($J47-$I47)/(1.96*2))))	
+L47	n	0		=(I47+J47)/2	
+A48	s	[Discounted effect size]			
+B48	n	51822.41646	#,##0.00	=B39*(1+B46)*(1+B47)	
+C48	s	DALYs			
+K48	n	51822.41646	0.0%	=K39*(1+K46)*(1+K47)	
+L48	n	0		=(I48+J48)/2	
+A49	s	[calculation]			
+C49	s	count/year			
+L49	n	0		=(I49+J49)/2	
+A50	s	[Subheading]			
+A51	s	[informed input]			
+C51	s	count			
+J51	s		#,##0	=IF(I51="","", B51+(B51-I51))	
+K51	s		#,##0	=IF(($J51-$I51)=0,B51, NORMINV(rand(), AVERAGE($B51,(I51+J51)/2), (($J51-$I51)/(1.96*2))))	
+L51	n	0		=(I51+J51)/2	
+A52	s	[guess input]			
+C52	s	% reduction			
+J52	s		0%	=IF(I52="","", B52+(B52-I52))	
+K52	s		0%	=IF(($J52-$I52)=0,B52, NORMINV(rand(), AVERAGE($B52,(I52+J52)/2), (($J52-$I52)/(1.96*2))))	
+L52	n	0		=(I52+J52)/2	
+A53	s	[calculation]			
+C53	s	count/year			
+L53	n	0		=(I53+J53)/2	
+A54	s	Interim result			
+A55	s	Impact per [person] per year		="Impact per "&$B$5&" per year"	
+K55	n	2763125.378	#,##0	=K38	
+L55	n	0		=(I55+J55)/2	
+A56	s	Timing of effect			
+A57	s	Number of years that impact spread over [Suggest: 1-40; Min: 1]			
+B57	n	1			
+J57	s			=IF(I57="","", B57+(B57-I57))	
+K57	n	1		=IF(($J57-$I57)=0,B57, NORMINV(rand(), AVERAGE($B57,(I57+J57)/2), (($J57-$I57)/(1.96*2))))	
+L57	n	0		=(I57+J57)/2	
+A58	s	Delay on impact starting from intervention date [Suggest: 0]			
+B58	n	0			
+J58	s			=IF(I58="","", B58+(B58-I58))	
+K58	n	0		=IF(($J58-$I58)=0,B58, NORMINV(rand(), AVERAGE($B58,(I58+J58)/2), (($J58-$I58)/(1.96*2))))	
+L58	n	0		=(I58+J58)/2	
+A59	s	Value of impact in year of intervention (discounted), per [person]		="Value of impact in year of intervention (discounted), per "&$B$5	
+B59	n	0	#,##0	=IF(B57="ongoing", B55/B$33, B55*((1-(1-B$33)^B57))/(B$33)) *(1-B$33)^(B58)	
+K59	n	2763125.378	#,##0	=IF(K57="ongoing", K55/K$33, K55*((1-(1-K$33)^K57))/(K$33)) *(1-K$33)^(K58)	
+L59	n	0		=(I59+J59)/2	
+A61	s	[Effect 2]			
+A62	s	Value of impact in year of intervention (discounted), per [person]		="Value of impact in year of intervention (discounted), per "&$B$5	
+L62	n	0		=(I62+J62)/2	
+A64	s	↓ Some useful formulas for combining estimates: hide or delet this section below if not using it ↓			
+A65	s	Combining estimates			
+A66	s	Weight 1			
+B66	n	0.3	0%		
+A67	s	Weight 2			
+B67	n	0.4	0%		
+A68	s	Etc			
+B68	n	0.2	0%		
+A69	s	Value 1			
+B69	n	99999	#,##0		
+A70	s	Value 2			
+B70	n	999	#,##0		
+A71	s	Etc			
+B71	n	9	#,##0		
+A72	s	Weighted average			
+B72	n	33779	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B69:B71,B66:B68)"),33779.0)	
+A73	s	Weighted geometric average (alternative version)			
+B73	n	1628.76837	#,##0	=10^(( B66*LOG10(B69) + B67*LOG(B70) + B68*LOG(B71)) / SUM(B66,B67,B68))\n	
+A75	s	Costs/Disbenefits to beneficiaries			
+A76	s	Health disbenefits per [person] per year		="Health disbenefits per "&$B$5&" per year"	
+C76	s	DALY/[person]/year"		="DALY/"&$B$5&"/year"""	
+L76	n	0		=(I76+J76)/2	
+A78	s	Total impact per year			
+A79	s	Total net [health/consumption] impact per year - New Zealand			
+B79	n	51822.41646	#,##0	=B39	
+C79	s	DALYs			
+K79	n	2763125.378	#,##0	=K59+K62-K76	
+L79	n	0		=(I79+J79)/2	
+A82	s	Reach of intervention			
+A84	s	Number of [person]s can reach a year when at scale		="Number of "&$B$5&"s can reach a year when at scale"	
+A85	s	[Subheading]			
+A86	s	[informed input]			
+C86	s	count			
+J86	s		#,##0	=IF(I86="","", B86+(B86-I86))	
+K86	s		#,##0	=IF(($J86-$I86)=0,B86, NORMINV(rand(), AVERAGE($B86,(I86+J86)/2), (($J86-$I86)/(1.96*2))))	
+L86	n	0		=(I86+J86)/2	
+A87	s	[guess input]			
+C87	s	% reduction			
+J87	s		0%	=IF(I87="","", B87+(B87-I87))	
+K87	s		0%	=IF(($J87-$I87)=0,B87, NORMINV(rand(), AVERAGE($B87,(I87+J87)/2), (($J87-$I87)/(1.96*2))))	
+L87	n	0		=(I87+J87)/2	
+A88	s	[calculation]			
+B88	n	0	#,##0	=B86*B87	
+C88	s	[person]s/year"		=$B$5&"s/year"""	
+K88	n	0	#,##0	=K86*K87	
+L88	n	0		=(I88+J88)/2	
+A90	s	Total number of [person]s can reach a year when at scale		="Total number of "&$B$5&"s can reach a year when at scale"	
+A91	s	Number of [person]s reached per year, at scale		="Number of "&$B$5&"s reached per year, at scale"	
+B91	n	0	#,##0	=B88	
+C91	s	[person]s/year"		=$B$5&"s/year"""	
+K91	n	0	#,##0	=K88	
+L91	n	0		=(I91+J91)/2	
+A94	s	Interim Result 1 – Cost effectiveness, assumes success, ignoring counterfactuals			
+A95	s	R1: Cost per year, at scale, assume success, ignore counterfactuals (charity costs only)			
+B95	n	730083.6476	[$$]#,##0	=B$26+B$27*B96	
+C95	s	$/year			
+K95	n	319977.8606	[$$]#,##0	=K$26+K$27*K96	
+L95	n	0		=(I95+J95)/2	
+A96	s	R1: Number reached per year, at scale, assume success, ignore counterfactuals			
+B96	n	0	#,##0	=B91	
+C96	s	[person]s/year		=$B$5&"s/year"	
+K96	n	0	#,##0	=K91	
+L96	n	0		=(I96+J96)/2	
+A97	s	R1: Impact per year, at scale, assume success, ignore counterfactuals			
+B97	n	51822.41646	#,##0	=B$79	
+C97	s	[DALY]/year		=$B$6&"/year"	
+K97	n	0	#,##0	=K$79*K96	
+L97	n	0		=(I97+J97)/2	
+A98	s	R1: Cost effectiveness per year, at scale, assume success, ignore counterfactuals (Impact/$1000)			
+B98	n	70.98147812	#,##0	=B97/(B95/1000)	
+C98	s	[DALY]/$1000		=$B$6&"/$1000"	
+K98	n	0	[$$]#,##0	=K97/(K95/1000)	
+L98	n	0		=(I98+J98)/2	
+A99	s	R1: Cost effectiveness per year, at scale, assume success, ignore counterfactuals ($/Impact)			
+B99	n	14.08818225	[$$]#,##0	=B95/B97	
+C99	s	$/[DALY]		="$/"&$B$6	
+A103	s	Tractability & counterfactuals			
+A104	s	Probability of success etc			
+A105	s	Probability of success [suggest: 100% for direct, 25% for policy]			
+B105	n	0.15	0%		
+C105	s	%			
+D105	s	In our old analysis we estimated that the probability of success for a well-run policy advocacy campaign in this space was 20-30%. We use the lower end here given CEAP's shut down. [downward adjustment in 2026] 			
+E105	s	Hilton, 2022			https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/26c75f_9fabb713c4c245f4beab12d0b0ca491d.pdf
+A106	s	Last year charity runs if unsuccessful [suggest: 4]			
+B106	n	2			
+C106	s	years			
+A107	s	If charity fails, what % of variable costs are spent [Suggest: 40%]			
+B107	n	0	0%		
+A108	s	Counterfactuals due to change happening anyway			
+A109	s	Probability change happens anyway, per year [suggest: 0% for direct, suggest 1%-7% for policy]	#,##0.00		
+B109	n	0.02	0%		
+C109	s	% discounted	#,##0		
+D109	s	Best guess	#,##0		
+A110	s	   In case useful: Number yrs until 50%+ change happens anyway			
+B110	n	34.30961849	0.0	=IFERROR(LOG(0.5,(1-B109)),"never")	
+C110	s	years			
+A111	s	   In case useful: Total prob. change happens anyway within 2yrs	#,##0.00	="   In case useful: Total prob. change happens anyway within "&B106&"yrs"	
+B111	n	0.0396	0.0%	=1-(1-B109)^B106	
+C111	s	%	#,##0		
+A112	s	   In case useful: Total prob. change happens within 2yrs	#,##0.00	="   In case useful: Total prob. change happens within "&B106&"yrs"	
+B112	n	0.18366	0.0%	=1-(1-B105)*(1-B109)^B106	
+C112	s	%	#,##0		
+A113	s	Counterfactuals due to treating [person]s who would get treatment anyway		="Counterfactuals due to treating "&B5&"s who would get treatment anyway"	
+A114	s	Percent reached who would receive treatment if no new charity	#,##0.00		
+B114	n	0	0.0%		
+D114	s	← something like this should be in the CEA. Not sure where. This line has not been integrated into calculations yet.			
+A115	s	Counterfactuals of what they money would have funded otherwise - New Zealand			
+A116	s	We look at a random grant of similar size that was made by the New Zealand aid agency to determine the counterfactuals of this aid money.\n\nIn this case we use a grant for tertiary education scholarships in Indonesia which has a grant size of 2,672,672 USD.			https://d-portal.org/ctrack.html
+A117	s	Funded amount	#,##0.00		
+B117	n	2672672	#,##0.00		
+C117	s	$	#,##0		
+D117	s	Funding given to rural water supply access activities in Vanuatu	#,##0		
+E117	s	https://d-portal.org/ctrack.html#view=act&aid=NZ-1-ACT-0001168	#,##0		https://d-portal.org/ctrack.html
+A118	s	Cost-effectiveness ($/DALY)	#,##0.00		
+B118	n	2093.345203	#,##0.00	=BOTECs!CM7	
+C118	s	$/DALY	#,##0		
+D118	s	See BOTECs tab	#,##0		
+A119	s	DALYs averted by grant	#,##0.00		
+B119	n	1276.746901	#,##0.00	=B117/B118	
+C119	s	DALYs	#,##0		
+A120	s	Counterfactuals of what they money would have funded otherwise - Sweden			
+A121	s	We look at a random grant of similar size that was made by the Swedish aid agency to determine the counterfactuals of this aid money.\n\nIn this case we use a grant for UNICEF's teacher training program in Afghanistan which has a grant size of 1,886,241 USD.			https://openaid.se/en/contributions/SE-0-SE-6-15381
+A122	s	Funded amount	#,##0.00		
+B122	n	1886240.816	#,##0.00	='Sweden Education Funding'!B10	
+C122	s	$	#,##0		
+D122	s	Funding given to Unicef's teacher training program in Afghanistan	#,##0		
+E122	s	See Sweden education funding tab	#,##0		
+A123	s	Cost-effectiveness ($/DALY)	#,##0.00		
+B123	n	117.7758332	#,##0.00	=BOTECs!CM8	
+C123	s	$/DALY	#,##0		
+D123	s	See BOTECs tab	#,##0		
+A124	s	DALYs averted by grant	#,##0.00		
+B124	n	16015.51664	#,##0.00	=B122/B123	
+C124	s	DALYs	#,##0		
+A125	s	Counterfactuals of what they money would have funded otherwise - Australia			
+A126	s	We look at a random grant of similar size that was made by the Australian aid agency to determine the counterfactuals of this aid money.\n\nIn this case we use a grant for vocational education training in Tonga which has a grant size of 3,572,226 USD.			https://d-portal.org/ctrack.html
+A127	s	Funded amount	#,##0.00		
+B127	n	3572226	#,##0.00	='Australia Education Funding'!B32	
+C127	s	$	#,##0		
+D127	s	Funding given to Unicef's teacher training program in Afghanistan	#,##0		
+E127	s	See Sweden education funding tab	#,##0		
+A128	s	Cost-effectiveness ($/DALY)	#,##0.00		
+B128	n	5611.955741	#,##0.00	=BOTECs!CM9	
+C128	s	$/DALY	#,##0		
+D128	s	See BOTECs tab	#,##0		
+A129	s	DALYs averted by grant	#,##0.00		
+B129	n	636.5385196	#,##0.00	=B127/B128	
+C129	s	DALYs	#,##0		
+A131	s	Interim Result 2 – cost effectiveness incl. probability of success and counterfactuals			
+A132	s	New Zealand			
+A133	s	R2: Cost effectiveness per year, at scale (Impact/$1000)			
+B133	n	9.973664224	#,##0.00	=1000*(1/B134)	
+C133	s	[DALY]/$1000		=$B$6&"/$1000"	
+A134	s	R2: Cost effectiveness per year, at scale ($/Impact)			
+B134	n	100.2640532	[$$]#,##0.00	=B26/(B39-B119)*1/(B$105*(1-B$111))	
+C134	s	$/[DALY]		="$/"&$B$6	
+A135	s	Sweden			
+A136	s	R2: Cost effectiveness per year, at scale (Impact/$1000)			
+B136	n	3.17762912	#,##0.00	=1000*(1/B137)	
+C136	s	[DALY]/$1000		=$B$6&"/$1000"	
+A137	s	R2: Cost effectiveness per year, at scale ($/Impact)			
+B137	n	314.7000365	[$$]#,##0.00	=B95/(B42-B124)*1/(B$105*(1-B$111))	
+C137	s	$/[DALY]		="$/"&$B$6	
+A138	s	Australia			
+A139	s	R2: Cost effectiveness per year, at scale (Impact/$1000)			
+B139	n	12.3156365	#,##0.00	=1000*(1/B140)	
+C139	s	[DALY]/$1000		=$B$6&"/$1000"	
+A140	s	R2: Cost effectiveness per year, at scale ($/Impact)			
+B140	n	81.19758973	[$$]#,##0.00	=B26/(B45-B129)*1/(B$105*(1-B$111))	
+C140	s	$/[DALY]		="$/"&$B$6	
+A142	s	Timing to scale and discounting			
+A143	s	This section has not been completed as the cost-effectiveness estimate used for structured pedagogy already has discount rates applied and a timeline mapping of costs and impacts: Lesson plans CEA			https://docs.google.com/spreadsheets/d/1qp0I0djz4P3lFmQXKjkBtRi2ECpNEkLMX_0bfcx80gM/edit?gid=1647976699
+A145	s	Timing for fixed costs			
+A146	s	Discount rate, for fixed costs [keep fixed in all CEAs]			
+C146	s	% discounted	#,##0		
+A147	s	Period [1] – scaling costs			
+A148	s	Cost period begins in year __ [fixed]			
+C148	s	Year			
+A149	s	Cost period ends in year __ [suggest: 2-5; min: 2]			
+C149	s	Year			
+A150	s	Costs at period start			
+B150	n	145000	[$$]#,##0	=B$12	
+C150	s	$			
+E150	s	-			
+A151	s	Costs at period end			
+B151	n	280000	[$$]#,##0	=B$13	
+C151	s	$			
+A152	s	   Step1: Increase per year			
+B152	s	#DIV/0!	[$$]#,##0	=(B151-B150)/(B149-B148)	
+C152	s	$			
+A153	s	   Step2: Total length of period			
+B153	n	1	#,##0.00	=B149-B148+1	
+C153	s	years			
+A154	s	   Step3: Cumulative discount multiplier over period			
+B154	n	1	0.00%	=(1-B$146)^B153	
+C154	s	%			
+A155	s	   Step4: Total fixed costs of period at starting year of period			
+B155	s	#DIV/0!	[$$]#,##0	=((B150*((1-B154)) + B152*((1-B154)/(B$146)-1-(B153-1)*B154)) /(B$146))	
+C155	s	$			
+D155	s	Formula based on SUM (a+kb)r^k, where k is variable 0→year ("Step2:...") and a is base cost ("Cost at period start") and b is annual addition ("Step1: ...") and r is the discount rate			
+A156	s	   Step5: Discount to turn into a NPV if period not begin in yr1			
+B156	s	#DIV/0!	[$$]#,##0	=B155*(1-B$146)^(B148-1)	
+C156	s	$			
+D156	s	This should equal the line below			
+A157	s	NPV of fixed costs over period, if successful [assumes increasing]			
+B157	s	#DIV/0!	[$$]#,##0	=((B150*((1-(1-B$146)^(B149-B148+1))) + ((B151-B150)/(B149-B148))*((1-(1-B$146)^(B149-B148+1))/(B$146)-1-((B149-B148+1)-1)*(1-B$146)^(B149-B148+1))) /(B$146))     *(1-B$146)^(B148-1)	
+C157	s	$			
+A158	s	NPV of fixed costs over period, if not successful [assumes increasing]			
+B158	s	#DIV/0!	[$$]#,##0	=IF(B$106<B148,0, IF(B$106>B149,B157, ((B150*((1-(1-B$146)^(B$106-B148+1))) + B152*((1-(1-B$146)^(B$106-B148+1))/(B$146)-1-((B$106-B148+1)-1)*(1-B$146)^(B$106-B148+1))) /(B$146))  *(1-B$146)^(B148-1)  ))	
+C158	s	$			
+A159	s	Period [2] – ongoing costs			
+A160	s	Cost period begins in year ___ [previous period end +1]			
+C160	s	Year			
+A161	s	Cost period ends on year ___ OR "ongoing" [suggest: 16]			
+C161	s	Year			
+A162	s	Costs each year over period are			
+B162	n	280000	[$$]#,##0	=B$13	
+C162	s	$/year			
+A163	s	NPV of fixed costs over period, if successful [assumes steady]			
+B163	s	#DIV/0!	[$$]#,##0	=(IF(B161="ongoing", B162/B$146, B162*((1-(1-B$146)^B161))/(B$146)) - B162*((1-(1-B$146)^(B160-1)))/(B$146))	
+C163	s	$			
+A164	s	NPV of fixed costs over period, if not successful [assumes steady]			
+B164	s	#DIV/0!	[$$]#,##0	=IF(B$106<B160,0,IF(B$106>=B161,B163, ( B162*((1-(1-B$146)^B$106))/(B$146) - B162*((1-(1-B$146)^(B160-1)))/(B$146) )))	
+C164	s	$			
+A166	s	Fixed costs: Other – one off costs			
+B166	s		#,##0	=IF(B$14=0,"← You have $0 one-off costs so can ignore and hide this","")	
+A167	s	Costs are spread out starting in year __			
+C167	s	Year			
+A168	s	Costs are spread out ending in year __			
+C168	s	Year			
+A169	s	Costs each year over period are			
+B169	n	235187.5	[$$]#,##0	=B$14/(B168-B167+1)	
+A170	s	NPV of fixed costs over period, if successful [assumes steady]			
+B170	s	#DIV/0!	[$$]#,##0	=(IF(B168="ongoing", B169/B$146, B169*((1-(1-B$146)^B168))/(B$146)) - B169*((1-(1-B$146)^(B167-1)))/(B$146))	
+C170	s	$			
+A171	s	NPV of fixed costs over period, if not successful [assumes steady]			
+B171	s	#DIV/0!	[$$]#,##0	=IF(B$106<B167,0,IF(B$106>=B168,B170, ( #REF!*((1-(1-B$146)^B$106))/(B$146) - #REF!*((1-(1-B$146)^(B167-1)))/(B$146) )))	
+C171	s	$			
+A173	s	Timing for impacts and variable costs			
+A174	s	Impacted population growth rate [if relevant, e.g. +5% if intervention drives national policy change that affects the whole country and the country has a 5% population growth]			
+C174	s	%	[$$]#,##0		
+K174	s		0.00		
+L174	s		0.00		
+A175	s	DALY rate change over time [if relevant, e.g. -2.5% if infant mortality is decreasing by 2.5% per year]			
+C175	s	%	[$$]#,##0		
+K175	s		0.00		
+L175	s		0.00		
+A176	s	Effective discount rate, for reach of costs over time			
+B176	s		0.0%	=B$146	
+K176	s		0.00		
+L176	s		0.00		
+A177	s	Effective discount rate, for reach of impacts over time			
+K177	s		0.00		
+L177	s		0.00		
+A178	s	Period [1] – initial scaling [scale increases each year]			
+A179	s	Impact period begins in year __ [suggest: 0, suggest range 0-2]			
+C179	s	Year			
+A180	s	Number of people reached in first year of period 1 [suggest: 0]			
+C180	s	People			
+A181	s	Impact period ends (reaches end costs) in year __ [suggest: 2-8]			
+C181	s	Year			
+A182	s	Cost in first year of period			
+B182	n	0	[$$]#,##0	=B180*$B$21	
+A183	s	Impact in frist year of period			
+B183	n	0	#,##0	=B180*B$79	
+A184	s	Additional [person]s reached per year when at scale		="Additional "&$B$5&"s reached per year when at scale"	
+B184	n	0	#,##0	=B$91	
+C184	s	[person]/year		=$B$5&"/year"	
+A185	s	Additional [person]s reached each year when scaling		="Additional "&$B$5&"s reached each year when scaling"	
+B185	s	#DIV/0!	#,##0	=(B184-B180)/(B181-B179)	
+C185	s	[person]/year		=$B$5&"/year"	
+A186	s	Additional cost each year when scaling			
+B186	s	#DIV/0!	[$$]#,##0	=B$27*B185	
+C186	s	$/year			
+A187	s	Additional impact each year when scaling			
+B187	s	#DIV/0!	#,##0	=B$79*B185	
+C187	s	[DALY]/year		=$B$6&"/year"	
+A188	s	NPV of variable costs over period, if successful [assumes increasing]			
+B188	s	#DIV/0!	[$$]#,##0	=((B182*((1-(1-B$176)^(B181-B179+1))) + B186*((1-(1-B$176)^(B181-B179+1))/(B$176)-1-((B181-B179+1)-1)*(1-B$176)^(B181-B179+1))) /(B$176))     *(1-B$176)^(B179-1)	
+C188	s	$			
+A189	s	NPV of variable costs over period, if not successful [assumes increasing]			
+B189	s	#DIV/0!	[$$]#,##0	=B107* IF(B$106<B179,0, IF(B$106>B181,B188, ((B$27*B180*((1-(1-B$176)^(B$106-B179+1))) + B186*((1-(1-B$176)^(B$106-B179+1))/(B$176)-1-((B$106-B179+1)-1)*(1-B$176)^(B$106-B179+1))) /(B$176))  *(1-B$176)^(B179-1)  ))	
+C189	s	$			
+A190	s	NPV of impact over period [assumes increasing]			
+B190	s	#DIV/0!	#,##0	=((B183*((1-(1-B$177)^(B181-B179+1))) + B187*((1-(1-B$177)^(B181-B179+1))/(B$177)-1-((B181-B179+1)-1)*(1-B$177)^(B181-B179+1))) /(B$177))     *(1-B$177)^(B179-1)	
+C190	s	[DALY]		=$B$6	
+A191	s	Period [2] – running at scale [scale is now constant each year]			
+A192	s	Impact period begins on year ___ [previous period end +1]			
+C192	s	Year			
+A193	s	Impact period ends on year ___ OR "ongoing"			
+B193	s		#,##0	=B$161	
+C193	s	Year			
+A194	s	Annual number of people reached			
+B194	n	0	#,##0	=B$91	
+C194	s	[person]/year		=$B$5&"/year"	
+A195	s	Annual cost			
+B195	n	0	[$$]#,##0	=B$27*B194	
+C195	s	$/year			
+A196	s	Annual Impact			
+B196	n	0	#,##0	=B$79*B194	
+C196	s	[DALY]/year		=$B$6&"/year"	
+A197	s	NPV of variable costs over period [assumes steady]			
+B197	s	#DIV/0!	[$$]#,##0	=(IF(B193="ongoing", B195/B$176, B195*((1-(1-B$176)^B193))/(B$176)) - B195*((1-(1-B$176)^(B192-1)))/(B$176))	
+C197	s	$			
+A198	s	NPV of variable costs over period, if not successful [assumes steady]			
+B198	s	#DIV/0!	[$$]#,##0	=B$107* IF(B$106<B192,0,IF(B$106>=B193,B197, ( B195*((1-(1-B$176)^B$106))/(B$176) - B195*((1-(1-B$176)^(B192-1)))/(B$176) ) ))	
+C198	s	$			
+A199	s	NPV of impact over period [assumes steady]			
+B199	s	#DIV/0!	#,##0	=(IF(B193="ongoing", B196/B$177, B196*((1-(1-B$177)^B193))/(B$177)) - B196*((1-(1-B$177)^(B192-1)))/(B$177))	
+C199	s	[DALY]		=$B$6	
+A200	s	Total vairable costs			
+A201	s	Total NPV of variable costs over period			
+B201	s	#DIV/0!	[$$]#,##0	=B$188+B$197	
+A204	s	Total discounted costs accounting for chance of success			
+A205	s	NPV total costs, if charity successful			
+B205	s	#DIV/0!	[$$]#,##0	=B$157+B$170+B$163+B$188+B$197	
+C205	s	$			
+D205	s	Note: this is calculated here but should match the figure from the timeline below			
+A206	s	NPV total costs, if charity not successful			
+B206	s	#DIV/0!	[$$]#,##0	=B$158+B$171+B$164+B$189+B$198	
+C206	s	$			
+D206	s	Note: this is calculated here but should match the figure from the timeline below			
+A207	s	Total expected cost per successful charity			
+B207	s	#DIV/0!	[$$]#,##0	=B205+((1-B$105)/B$105)*B206	
+C207	s	$			
+A209	s	Total discounted costs and impact over time			
+A210	s	Total costs, NPV, incorporating chance of success			
+B210	s	#DIV/0!	#,##0	=B207	
+C210	s	$			
+A211	s	Total impact, NPV			
+B211	s	#DIV/0!	#,##0	=B$190+B$199	
+C211	s	[DALY]		=$B$6	
+A215	s	[OPTIONAL] Costs/savings to governments and other charities			
+A216	s	↓ Hidden by default but reveal if you want to use ↓			
+A217	s	1. KEY ASSUMPTIONS			
+A218	s	How much we value government money as a transfer to individuals			
+B218	n	0.33	0%		
+C218	s	%			
+D218	s	Should explain this			
+A219	s	Population [MILLIONS] of country (or state or where money spent)			
+C219	s	MN people 			
+A220	s	GDP [BILLIONS] in country (or state or where money spent)			
+C220	s	BN $			
+A221	s	Household consumption, percent of GDP in country (or state etc)			
+B221	n	0.57	0%		
+A223	s	2. NON-CHARITY COSTS 			
+A224	s	One off fixed costs//savings to government or other charities			
+B224	n	0	[$$]#,##0		
+C224	s	$			
+A225	s	Annual fixed costs/savings to government or other charities per year			
+B225	n	0	[$$]#,##0		
+C225	s	$/year			
+A226	s	Variable costs to government or othe charities per [person] per year		="Variable costs to government or othe charities per "&$B$5&" per year"	
+B226	n	0	[$$]#,##0		
+C226	s	$/year			
+A228	s	3. NON-CHARITY COSTS TIMING			
+A229	s	Timing of: one off fixed costs/savings to gov or other charities			
+B229	n	3			
+C229	s	year			
+A230	s	Total one-off fixed costs (discounted)			
+B230	n	0	[$$]#,##0	=B224*(1-B$146)^(B229-1)	
+C230	s	$			
+A231	s	Start timing of: annual fixed costs/savings to gov or others per year			
+B231	n	4			
+C231	s	year			
+A232	s	End timing of: annual fixed costs/savings to gov or others per year			
+B232	s		#,##0	=B193	
+C232	s	year			
+A233	s	Total annual fixed costs (discounted)			
+B233	s	#DIV/0!	[$$]#,##0	=(IF(B232="ongoing", B225/B$146, B225*((1-(1-B$146)^B232))/(B$146)) - B225*((1-(1-B$146)^(B231-1)))/(B$146))	
+C233	s	$			
+A234	s	Delay on variable costs to gov or others per [person] per year		="Delay on variable costs to gov or others per "&$B$5&" per year"	
+B234	n	3			
+C234	s	years			
+A235	s	Total variable costs (discounted)			
+B235	s	#DIV/0!	[$$]#,##0	=B226/B$27*B$201*(1-B$176)^B234	
+C235	s	$			
+A236	s	Total non-charity costs			
+B236	s	#DIV/0!	[$$]#,##0	=B235+B233+B230	
+A238	s	4. NON-CHARITY COSTS COUNTERFACTUALS			
+A239	s	Would this money have been spent anyway?			
+B239	s	Yes/no			
+A240	s	Probability change happens anyway, per year [suggest: 0% for direct, suggest 1%-7% for policy]	#,##0.00	=A109	
+B240	n	0.02	0%	=B109	
+A241	s	   In case useful: Number yrs until 50%+ change happens anyway		=A110	
+B241	n	34.30961849	0.0	=B110	
+A242	s	Total spending NPV			
+B242	n	100000	0%		
+A244	s	If charity fails, what % are spent [Suggest: 0% policy, 0-40% other]			
+B244	n	0	0%	=B107/2	
+C244	s	%			
+A245	s	Total non-charity costs, if charity not successful			
+B245	s	#DIV/0!	[$$]#,##0	=B244*B236	
+C245	s	$			
+A246	s	Total expected non-charity cost per successful charity			
+B246	s	#DIV/0!	[$$]#,##0	=B236+((1-B$105)/B$105)*B245	
+C246	s	$			
+A248	s	5. RESULTS			
+A249	s	Average consumption in country/location			
+B249	s	#DIV/0!	[$$]#,##0	=(B220*(10^9)*B221)/(B219*(10^6))	
+C249	s	$			
+A250	s	Decrease/increase in comsumption per person			
+B250	s	#DIV/0!	[$$]#,##0.00	=-B236*B218/(B219*(10^6))	
+C250	s	$			
+A251	s	Consumption doublings per person			
+B251	s	#DIV/0!	0.00000	=ln(1+(B250/B249))/ln(2)	
+C251	s	counsumption doublings per person			
+A252	s	Consumption doublings total cost/benefit			
+B252	s	#DIV/0!	0	=B251*(B219*10^6)	
+C252	s	counsumption doublings per person			
+A253	s	DALY equivalent total cost/benefits			
+B253	s	#DIV/0!	0	=B252*B$32	
+C253	s	DALYs			
+A254	s	[DALY] total cost/benefit		=$B$6&" total cost/benefit"	
+B254	s	#DIV/0!	0	=IF(C254="[DALY]",B253,IF(C254="[Consumption doublings]",B252,"please fill"))	
+C254	s	[DALY]		=$B$6	
+A255	s	↑ Hidden by default but reveal if you want to use ↑			
+A258	s	Results			
+A261	s	Timeline check			
+A262	s	Year			
+B262	n	0			
+C262	n	1			
+D262	n	2			
+E262	n	3			
+F262	n	4			
+G262	n	5			
+H262	n	6			
+M262	n	7			
+N262	n	8			
+O262	n	9			
+P262	n	10			
+Q262	n	11			
+R262	n	12			
+S262	n	13			
+T262	n	14			
+U262	n	15			
+V262	n	16			
+W262	n	17			
+X262	n	18			
+Y262	n	19			
+Z262	n	20			
+AA262	n	21			
+AB262	n	22			
+AC262	n	23			
+AD262	n	24			
+AE262	n	25			
+AF262	n	26			
+AG262	n	27			
+AH262	n	28			
+AI262	n	29			
+AJ262	n	30			
+AK262	n	31	##" +"		
+A264	s	Fixed costs: Period [1] – scaling costs			
+B264	n	0	[$$]#,##0		
+C264	n	0	[$$]#,##0	=IF(C$262=$B$148,$B$150,IF(C$262>$B$148,IF($B$149>=C$262,B264+$B$152,0),0))	
+D264	n	0	[$$]#,##0	=IF(D$262=$B$148,$B$150,IF(D$262>$B$148,IF($B$149>=D$262,C264+$B$152,0),0))	
+E264	n	0	[$$]#,##0	=IF(E$262=$B$148,$B$150,IF(E$262>$B$148,IF($B$149>=E$262,D264+$B$152,0),0))	
+F264	n	0	[$$]#,##0	=IF(F$262=$B$148,$B$150,IF(F$262>$B$148,IF($B$149>=F$262,E264+$B$152,0),0))	
+G264	n	0	[$$]#,##0	=IF(G$262=$B$148,$B$150,IF(G$262>$B$148,IF($B$149>=G$262,F264+$B$152,0),0))	
+H264	n	0	[$$]#,##0	=IF(H$262=$B$148,$B$150,IF(H$262>$B$148,IF($B$149>=H$262,G264+$B$152,0),0))	
+M264	n	0	[$$]#,##0	=IF(M$262=$B$148,$B$150,IF(M$262>$B$148,IF($B$149>=M$262,H264+$B$152,0),0))	
+N264	n	0	[$$]#,##0	=IF(N$262=$B$148,$B$150,IF(N$262>$B$148,IF($B$149>=N$262,M264+$B$152,0),0))	
+O264	n	0	[$$]#,##0	=IF(O$262=$B$148,$B$150,IF(O$262>$B$148,IF($B$149>=O$262,N264+$B$152,0),0))	
+P264	n	0	[$$]#,##0	=IF(P$262=$B$148,$B$150,IF(P$262>$B$148,IF($B$149>=P$262,O264+$B$152,0),0))	
+Q264	n	0	[$$]#,##0	=IF(Q$262=$B$148,$B$150,IF(Q$262>$B$148,IF($B$149>=Q$262,P264+$B$152,0),0))	
+R264	n	0	[$$]#,##0	=IF(R$262=$B$148,$B$150,IF(R$262>$B$148,IF($B$149>=R$262,Q264+$B$152,0),0))	
+S264	n	0	[$$]#,##0	=IF(S$262=$B$148,$B$150,IF(S$262>$B$148,IF($B$149>=S$262,R264+$B$152,0),0))	
+T264	n	0	[$$]#,##0	=IF(T$262=$B$148,$B$150,IF(T$262>$B$148,IF($B$149>=T$262,S264+$B$152,0),0))	
+U264	n	0	[$$]#,##0	=IF(U$262=$B$148,$B$150,IF(U$262>$B$148,IF($B$149>=U$262,T264+$B$152,0),0))	
+V264	n	0	[$$]#,##0	=IF(V$262=$B$148,$B$150,IF(V$262>$B$148,IF($B$149>=V$262,U264+$B$152,0),0))	
+W264	n	0	[$$]#,##0	=IF(W$262=$B$148,$B$150,IF(W$262>$B$148,IF($B$149>=W$262,V264+$B$152,0),0))	
+X264	n	0	[$$]#,##0	=IF(X$262=$B$148,$B$150,IF(X$262>$B$148,IF($B$149>=X$262,W264+$B$152,0),0))	
+Y264	n	0	[$$]#,##0	=IF(Y$262=$B$148,$B$150,IF(Y$262>$B$148,IF($B$149>=Y$262,X264+$B$152,0),0))	
+Z264	n	0	[$$]#,##0	=IF(Z$262=$B$148,$B$150,IF(Z$262>$B$148,IF($B$149>=Z$262,Y264+$B$152,0),0))	
+AA264	n	0	[$$]#,##0	=IF(AA$262=$B$148,$B$150,IF(AA$262>$B$148,IF($B$149>=AA$262,Z264+$B$152,0),0))	
+AB264	n	0	[$$]#,##0	=IF(AB$262=$B$148,$B$150,IF(AB$262>$B$148,IF($B$149>=AB$262,AA264+$B$152,0),0))	
+AC264	n	0	[$$]#,##0	=IF(AC$262=$B$148,$B$150,IF(AC$262>$B$148,IF($B$149>=AC$262,AB264+$B$152,0),0))	
+AD264	n	0	[$$]#,##0	=IF(AD$262=$B$148,$B$150,IF(AD$262>$B$148,IF($B$149>=AD$262,AC264+$B$152,0),0))	
+AE264	n	0	[$$]#,##0	=IF(AE$262=$B$148,$B$150,IF(AE$262>$B$148,IF($B$149>=AE$262,AD264+$B$152,0),0))	
+AF264	n	0	[$$]#,##0	=IF(AF$262=$B$148,$B$150,IF(AF$262>$B$148,IF($B$149>=AF$262,AE264+$B$152,0),0))	
+AG264	n	0	[$$]#,##0	=IF(AG$262=$B$148,$B$150,IF(AG$262>$B$148,IF($B$149>=AG$262,AF264+$B$152,0),0))	
+AH264	n	0	[$$]#,##0	=IF(AH$262=$B$148,$B$150,IF(AH$262>$B$148,IF($B$149>=AH$262,AG264+$B$152,0),0))	
+AI264	n	0	[$$]#,##0	=IF(AI$262=$B$148,$B$150,IF(AI$262>$B$148,IF($B$149>=AI$262,AH264+$B$152,0),0))	
+AJ264	n	0	[$$]#,##0	=IF(AJ$262=$B$148,$B$150,IF(AJ$262>$B$148,IF($B$149>=AJ$262,AI264+$B$152,0),0))	
+AK264	n	0	[$$]#,##0	=IF(AK$262=$B$148,$B$150,IF(AK$262>$B$148,IF($B$149>=AK$262,AI264+$B$152,0),0))	
+A265	s	Fixed costs: Period [2] – ongoing costs			
+B265	n	0	[$$]#,##0		
+C265	n	0	[$$]#,##0	=IF(C$262>=$B$160,IF(C$262<=$B$161,$B$162,0),0)	
+D265	n	0	[$$]#,##0	=IF(D$262>=$B$160,IF(D$262<=$B$161,$B$162,0),0)	
+E265	n	0	[$$]#,##0	=IF(E$262>=$B$160,IF(E$262<=$B$161,$B$162,0),0)	
+F265	n	0	[$$]#,##0	=IF(F$262>=$B$160,IF(F$262<=$B$161,$B$162,0),0)	
+G265	n	0	[$$]#,##0	=IF(G$262>=$B$160,IF(G$262<=$B$161,$B$162,0),0)	
+H265	n	0	[$$]#,##0	=IF(H$262>=$B$160,IF(H$262<=$B$161,$B$162,0),0)	
+M265	n	0	[$$]#,##0	=IF(M$262>=$B$160,IF(M$262<=$B$161,$B$162,0),0)	
+N265	n	0	[$$]#,##0	=IF(N$262>=$B$160,IF(N$262<=$B$161,$B$162,0),0)	
+O265	n	0	[$$]#,##0	=IF(O$262>=$B$160,IF(O$262<=$B$161,$B$162,0),0)	
+P265	n	0	[$$]#,##0	=IF(P$262>=$B$160,IF(P$262<=$B$161,$B$162,0),0)	
+Q265	n	0	[$$]#,##0	=IF(Q$262>=$B$160,IF(Q$262<=$B$161,$B$162,0),0)	
+R265	n	0	[$$]#,##0	=IF(R$262>=$B$160,IF(R$262<=$B$161,$B$162,0),0)	
+S265	n	0	[$$]#,##0	=IF(S$262>=$B$160,IF(S$262<=$B$161,$B$162,0),0)	
+T265	n	0	[$$]#,##0	=IF(T$262>=$B$160,IF(T$262<=$B$161,$B$162,0),0)	
+U265	n	0	[$$]#,##0	=IF(U$262>=$B$160,IF(U$262<=$B$161,$B$162,0),0)	
+V265	n	0	[$$]#,##0	=IF(V$262>=$B$160,IF(V$262<=$B$161,$B$162,0),0)	
+W265	n	0	[$$]#,##0	=IF(W$262>=$B$160,IF(W$262<=$B$161,$B$162,0),0)	
+X265	n	0	[$$]#,##0	=IF(X$262>=$B$160,IF(X$262<=$B$161,$B$162,0),0)	
+Y265	n	0	[$$]#,##0	=IF(Y$262>=$B$160,IF(Y$262<=$B$161,$B$162,0),0)	
+Z265	n	0	[$$]#,##0	=IF(Z$262>=$B$160,IF(Z$262<=$B$161,$B$162,0),0)	
+AA265	n	0	[$$]#,##0	=IF(AA$262>=$B$160,IF(AA$262<=$B$161,$B$162,0),0)	
+AB265	n	0	[$$]#,##0	=IF(AB$262>=$B$160,IF(AB$262<=$B$161,$B$162,0),0)	
+AC265	n	0	[$$]#,##0	=IF(AC$262>=$B$160,IF(AC$262<=$B$161,$B$162,0),0)	
+AD265	n	0	[$$]#,##0	=IF(AD$262>=$B$160,IF(AD$262<=$B$161,$B$162,0),0)	
+AE265	n	0	[$$]#,##0	=IF(AE$262>=$B$160,IF(AE$262<=$B$161,$B$162,0),0)	
+AF265	n	0	[$$]#,##0	=IF(AF$262>=$B$160,IF(AF$262<=$B$161,$B$162,0),0)	
+AG265	n	0	[$$]#,##0	=IF(AG$262>=$B$160,IF(AG$262<=$B$161,$B$162,0),0)	
+AH265	n	0	[$$]#,##0	=IF(AH$262>=$B$160,IF(AH$262<=$B$161,$B$162,0),0)	
+AI265	n	0	[$$]#,##0	=IF(AI$262>=$B$160,IF(AI$262<=$B$161,$B$162,0),0)	
+AJ265	n	0	[$$]#,##0	=IF(AJ$262>=$B$160,IF(AJ$262<=$B$161,$B$162,0),0)	
+AK265	n	0	[$$]#,##0	=IF(AK$262>=$B$160,IF(AK$262<=$B$161,$B$162,0),0)	
+A266	s	Fixed costs: Other – one off costs			
+B266	n	0	[$$]#,##0		
+C266	n	0	[$$]#,##0	=IF(C$262>=$B$167,IF(C$262<=$B$168,$B$169,0),0)	
+D266	n	0	[$$]#,##0	=IF(D$262>=$B$167,IF(D$262<=$B$168,$B$169,0),0)	
+E266	n	0	[$$]#,##0	=IF(E$262>=$B$167,IF(E$262<=$B$168,$B$169,0),0)	
+F266	n	0	[$$]#,##0	=IF(F$262>=$B$167,IF(F$262<=$B$168,$B$169,0),0)	
+G266	n	0	[$$]#,##0	=IF(G$262>=$B$167,IF(G$262<=$B$168,$B$169,0),0)	
+H266	n	0	[$$]#,##0	=IF(H$262>=$B$167,IF(H$262<=$B$168,$B$169,0),0)	
+M266	n	0	[$$]#,##0	=IF(M$262>=$B$167,IF(M$262<=$B$168,$B$169,0),0)	
+N266	n	0	[$$]#,##0	=IF(N$262>=$B$167,IF(N$262<=$B$168,$B$169,0),0)	
+O266	n	0	[$$]#,##0	=IF(O$262>=$B$167,IF(O$262<=$B$168,$B$169,0),0)	
+P266	n	0	[$$]#,##0	=IF(P$262>=$B$167,IF(P$262<=$B$168,$B$169,0),0)	
+Q266	n	0	[$$]#,##0	=IF(Q$262>=$B$167,IF(Q$262<=$B$168,$B$169,0),0)	
+R266	n	0	[$$]#,##0	=IF(R$262>=$B$167,IF(R$262<=$B$168,$B$169,0),0)	
+S266	n	0	[$$]#,##0	=IF(S$262>=$B$167,IF(S$262<=$B$168,$B$169,0),0)	
+T266	n	0	[$$]#,##0	=IF(T$262>=$B$167,IF(T$262<=$B$168,$B$169,0),0)	
+U266	n	0	[$$]#,##0	=IF(U$262>=$B$167,IF(U$262<=$B$168,$B$169,0),0)	
+V266	n	0	[$$]#,##0	=IF(V$262>=$B$167,IF(V$262<=$B$168,$B$169,0),0)	
+W266	n	0	[$$]#,##0	=IF(W$262>=$B$167,IF(W$262<=$B$168,$B$169,0),0)	
+X266	n	0	[$$]#,##0	=IF(X$262>=$B$167,IF(X$262<=$B$168,$B$169,0),0)	
+Y266	n	0	[$$]#,##0	=IF(Y$262>=$B$167,IF(Y$262<=$B$168,$B$169,0),0)	
+Z266	n	0	[$$]#,##0	=IF(Z$262>=$B$167,IF(Z$262<=$B$168,$B$169,0),0)	
+AA266	n	0	[$$]#,##0	=IF(AA$262>=$B$167,IF(AA$262<=$B$168,$B$169,0),0)	
+AB266	n	0	[$$]#,##0	=IF(AB$262>=$B$167,IF(AB$262<=$B$168,$B$169,0),0)	
+AC266	n	0	[$$]#,##0	=IF(AC$262>=$B$167,IF(AC$262<=$B$168,$B$169,0),0)	
+AD266	n	0	[$$]#,##0	=IF(AD$262>=$B$167,IF(AD$262<=$B$168,$B$169,0),0)	
+AE266	n	0	[$$]#,##0	=IF(AE$262>=$B$167,IF(AE$262<=$B$168,$B$169,0),0)	
+AF266	n	0	[$$]#,##0	=IF(AF$262>=$B$167,IF(AF$262<=$B$168,$B$169,0),0)	
+AG266	n	0	[$$]#,##0	=IF(AG$262>=$B$167,IF(AG$262<=$B$168,$B$169,0),0)	
+AH266	n	0	[$$]#,##0	=IF(AH$262>=$B$167,IF(AH$262<=$B$168,$B$169,0),0)	
+AI266	n	0	[$$]#,##0	=IF(AI$262>=$B$167,IF(AI$262<=$B$168,$B$169,0),0)	
+AJ266	n	0	[$$]#,##0	=IF(AJ$262>=$B$167,IF(AJ$262<=$B$168,$B$169,0),0)	
+AK266	n	0	[$$]#,##0	=IF(AK$262>=$B$167,IF(AK$262<=$B$168,$B$169,0),0)	
+A267	s	Total fixed costs			
+B267	n	0	[$$]#,##0	=SUM(B264:B266)	
+C267	n	0	[$$]#,##0	=SUM(C264:C266)	
+D267	n	0	[$$]#,##0	=SUM(D264:D266)	
+E267	n	0	[$$]#,##0	=SUM(E264:E266)	
+F267	n	0	[$$]#,##0	=SUM(F264:F266)	
+G267	n	0	[$$]#,##0	=SUM(G264:G266)	
+H267	n	0	[$$]#,##0	=SUM(H264:H266)	
+M267	n	0	[$$]#,##0	=SUM(M264:M266)	
+N267	n	0	[$$]#,##0	=SUM(N264:N266)	
+O267	n	0	[$$]#,##0	=SUM(O264:O266)	
+P267	n	0	[$$]#,##0	=SUM(P264:P266)	
+Q267	n	0	[$$]#,##0	=SUM(Q264:Q266)	
+R267	n	0	[$$]#,##0	=SUM(R264:R266)	
+S267	n	0	[$$]#,##0	=SUM(S264:S266)	
+T267	n	0	[$$]#,##0	=SUM(T264:T266)	
+U267	n	0	[$$]#,##0	=SUM(U264:U266)	
+V267	n	0	[$$]#,##0	=SUM(V264:V266)	
+W267	n	0	[$$]#,##0	=SUM(W264:W266)	
+X267	n	0	[$$]#,##0	=SUM(X264:X266)	
+Y267	n	0	[$$]#,##0	=SUM(Y264:Y266)	
+Z267	n	0	[$$]#,##0	=SUM(Z264:Z266)	
+AA267	n	0	[$$]#,##0	=SUM(AA264:AA266)	
+AB267	n	0	[$$]#,##0	=SUM(AB264:AB266)	
+AC267	n	0	[$$]#,##0	=SUM(AC264:AC266)	
+AD267	n	0	[$$]#,##0	=SUM(AD264:AD266)	
+AE267	n	0	[$$]#,##0	=SUM(AE264:AE266)	
+AF267	n	0	[$$]#,##0	=SUM(AF264:AF266)	
+AG267	n	0	[$$]#,##0	=SUM(AG264:AG266)	
+AH267	n	0	[$$]#,##0	=SUM(AH264:AH266)	
+AI267	n	0	[$$]#,##0	=SUM(AI264:AI266)	
+AJ267	n	0	[$$]#,##0	=SUM(AJ264:AJ266)	
+AK267	n	0	[$$]#,##0	=SUM(AK264:AK266)	
+A268	s	Variable costs: Period [1] – initial scaling			
+B268	n	0	[$$]#,##0		
+C268	n	0	[$$]#,##0	=IF(C$262=$B$179,$B$182,IF(C$262>$B$179,IF($B$181>=C$262,B268+$B$186,0),0))	
+D268	n	0	[$$]#,##0	=IF(D$262=$B$179,$B$182,IF(D$262>$B$179,IF($B$181>=D$262,C268+$B$186,0),0))	
+E268	n	0	[$$]#,##0	=IF(E$262=$B$179,$B$182,IF(E$262>$B$179,IF($B$181>=E$262,D268+$B$186,0),0))	
+F268	n	0	[$$]#,##0	=IF(F$262=$B$179,$B$182,IF(F$262>$B$179,IF($B$181>=F$262,E268+$B$186,0),0))	
+G268	n	0	[$$]#,##0	=IF(G$262=$B$179,$B$182,IF(G$262>$B$179,IF($B$181>=G$262,F268+$B$186,0),0))	
+H268	n	0	[$$]#,##0	=IF(H$262=$B$179,$B$182,IF(H$262>$B$179,IF($B$181>=H$262,G268+$B$186,0),0))	
+M268	n	0	[$$]#,##0	=IF(M$262=$B$179,$B$182,IF(M$262>$B$179,IF($B$181>=M$262,H268+$B$186,0),0))	
+N268	n	0	[$$]#,##0	=IF(N$262=$B$179,$B$182,IF(N$262>$B$179,IF($B$181>=N$262,M268+$B$186,0),0))	
+O268	n	0	[$$]#,##0	=IF(O$262=$B$179,$B$182,IF(O$262>$B$179,IF($B$181>=O$262,N268+$B$186,0),0))	
+P268	n	0	[$$]#,##0	=IF(P$262=$B$179,$B$182,IF(P$262>$B$179,IF($B$181>=P$262,O268+$B$186,0),0))	
+Q268	n	0	[$$]#,##0	=IF(Q$262=$B$179,$B$182,IF(Q$262>$B$179,IF($B$181>=Q$262,P268+$B$186,0),0))	
+R268	n	0	[$$]#,##0	=IF(R$262=$B$179,$B$182,IF(R$262>$B$179,IF($B$181>=R$262,Q268+$B$186,0),0))	
+S268	n	0	[$$]#,##0	=IF(S$262=$B$179,$B$182,IF(S$262>$B$179,IF($B$181>=S$262,R268+$B$186,0),0))	
+T268	n	0	[$$]#,##0	=IF(T$262=$B$179,$B$182,IF(T$262>$B$179,IF($B$181>=T$262,S268+$B$186,0),0))	
+U268	n	0	[$$]#,##0	=IF(U$262=$B$179,$B$182,IF(U$262>$B$179,IF($B$181>=U$262,T268+$B$186,0),0))	
+V268	n	0	[$$]#,##0	=IF(V$262=$B$179,$B$182,IF(V$262>$B$179,IF($B$181>=V$262,U268+$B$186,0),0))	
+W268	n	0	[$$]#,##0	=IF(W$262=$B$179,$B$182,IF(W$262>$B$179,IF($B$181>=W$262,V268+$B$186,0),0))	
+X268	n	0	[$$]#,##0	=IF(X$262=$B$179,$B$182,IF(X$262>$B$179,IF($B$181>=X$262,W268+$B$186,0),0))	
+Y268	n	0	[$$]#,##0	=IF(Y$262=$B$179,$B$182,IF(Y$262>$B$179,IF($B$181>=Y$262,X268+$B$186,0),0))	
+Z268	n	0	[$$]#,##0	=IF(Z$262=$B$179,$B$182,IF(Z$262>$B$179,IF($B$181>=Z$262,Y268+$B$186,0),0))	
+AA268	n	0	[$$]#,##0	=IF(AA$262=$B$179,$B$182,IF(AA$262>$B$179,IF($B$181>=AA$262,Z268+$B$186,0),0))	
+AB268	n	0	[$$]#,##0	=IF(AB$262=$B$179,$B$182,IF(AB$262>$B$179,IF($B$181>=AB$262,AA268+$B$186,0),0))	
+AC268	n	0	[$$]#,##0	=IF(AC$262=$B$179,$B$182,IF(AC$262>$B$179,IF($B$181>=AC$262,AB268+$B$186,0),0))	
+AD268	n	0	[$$]#,##0	=IF(AD$262=$B$179,$B$182,IF(AD$262>$B$179,IF($B$181>=AD$262,AC268+$B$186,0),0))	
+AE268	n	0	[$$]#,##0	=IF(AE$262=$B$179,$B$182,IF(AE$262>$B$179,IF($B$181>=AE$262,AD268+$B$186,0),0))	
+AF268	n	0	[$$]#,##0	=IF(AF$262=$B$179,$B$182,IF(AF$262>$B$179,IF($B$181>=AF$262,AE268+$B$186,0),0))	
+AG268	n	0	[$$]#,##0	=IF(AG$262=$B$179,$B$182,IF(AG$262>$B$179,IF($B$181>=AG$262,AF268+$B$186,0),0))	
+AH268	n	0	[$$]#,##0	=IF(AH$262=$B$179,$B$182,IF(AH$262>$B$179,IF($B$181>=AH$262,AG268+$B$186,0),0))	
+AI268	n	0	[$$]#,##0	=IF(AI$262=$B$179,$B$182,IF(AI$262>$B$179,IF($B$181>=AI$262,AH268+$B$186,0),0))	
+AJ268	n	0	[$$]#,##0	=IF(AJ$262=$B$179,$B$182,IF(AJ$262>$B$179,IF($B$181>=AJ$262,AI268+$B$186,0),0))	
+AK268	n	0	[$$]#,##0	=IF(AK$262=$B$179,$B$182,IF(AK$262>$B$179,IF($B$181>=AK$262,AI268+$B$186,0),0))	
+A269	s	Variable costs: Period [2] – running at scale			
+B269	n	0	[$$]#,##0		
+C269	n	0	[$$]#,##0	=IF(C$262>=$B$192,IF(C$262<=$B$193,$B$195,0),0)	
+D269	n	0	[$$]#,##0	=IF(D$262>=$B$192,IF(D$262<=$B$193,$B$195,0),0)	
+E269	n	0	[$$]#,##0	=IF(E$262>=$B$192,IF(E$262<=$B$193,$B$195,0),0)	
+F269	n	0	[$$]#,##0	=IF(F$262>=$B$192,IF(F$262<=$B$193,$B$195,0),0)	
+G269	n	0	[$$]#,##0	=IF(G$262>=$B$192,IF(G$262<=$B$193,$B$195,0),0)	
+H269	n	0	[$$]#,##0	=IF(H$262>=$B$192,IF(H$262<=$B$193,$B$195,0),0)	
+M269	n	0	[$$]#,##0	=IF(M$262>=$B$192,IF(M$262<=$B$193,$B$195,0),0)	
+N269	n	0	[$$]#,##0	=IF(N$262>=$B$192,IF(N$262<=$B$193,$B$195,0),0)	
+O269	n	0	[$$]#,##0	=IF(O$262>=$B$192,IF(O$262<=$B$193,$B$195,0),0)	
+P269	n	0	[$$]#,##0	=IF(P$262>=$B$192,IF(P$262<=$B$193,$B$195,0),0)	
+Q269	n	0	[$$]#,##0	=IF(Q$262>=$B$192,IF(Q$262<=$B$193,$B$195,0),0)	
+R269	n	0	[$$]#,##0	=IF(R$262>=$B$192,IF(R$262<=$B$193,$B$195,0),0)	
+S269	n	0	[$$]#,##0	=IF(S$262>=$B$192,IF(S$262<=$B$193,$B$195,0),0)	
+T269	n	0	[$$]#,##0	=IF(T$262>=$B$192,IF(T$262<=$B$193,$B$195,0),0)	
+U269	n	0	[$$]#,##0	=IF(U$262>=$B$192,IF(U$262<=$B$193,$B$195,0),0)	
+V269	n	0	[$$]#,##0	=IF(V$262>=$B$192,IF(V$262<=$B$193,$B$195,0),0)	
+W269	n	0	[$$]#,##0	=IF(W$262>=$B$192,IF(W$262<=$B$193,$B$195,0),0)	
+X269	n	0	[$$]#,##0	=IF(X$262>=$B$192,IF(X$262<=$B$193,$B$195,0),0)	
+Y269	n	0	[$$]#,##0	=IF(Y$262>=$B$192,IF(Y$262<=$B$193,$B$195,0),0)	
+Z269	n	0	[$$]#,##0	=IF(Z$262>=$B$192,IF(Z$262<=$B$193,$B$195,0),0)	
+AA269	n	0	[$$]#,##0	=IF(AA$262>=$B$192,IF(AA$262<=$B$193,$B$195,0),0)	
+AB269	n	0	[$$]#,##0	=IF(AB$262>=$B$192,IF(AB$262<=$B$193,$B$195,0),0)	
+AC269	n	0	[$$]#,##0	=IF(AC$262>=$B$192,IF(AC$262<=$B$193,$B$195,0),0)	
+AD269	n	0	[$$]#,##0	=IF(AD$262>=$B$192,IF(AD$262<=$B$193,$B$195,0),0)	
+AE269	n	0	[$$]#,##0	=IF(AE$262>=$B$192,IF(AE$262<=$B$193,$B$195,0),0)	
+AF269	n	0	[$$]#,##0	=IF(AF$262>=$B$192,IF(AF$262<=$B$193,$B$195,0),0)	
+AG269	n	0	[$$]#,##0	=IF(AG$262>=$B$192,IF(AG$262<=$B$193,$B$195,0),0)	
+AH269	n	0	[$$]#,##0	=IF(AH$262>=$B$192,IF(AH$262<=$B$193,$B$195,0),0)	
+AI269	n	0	[$$]#,##0	=IF(AI$262>=$B$192,IF(AI$262<=$B$193,$B$195,0),0)	
+AJ269	n	0	[$$]#,##0	=IF(AJ$262>=$B$192,IF(AJ$262<=$B$193,$B$195,0),0)	
+AK269	n	0	[$$]#,##0	=IF(AK$262>=$B$192,IF(AK$262<=$B$193,$B$195,0),0)	
+A270	s	Total Variable costs			
+B270	n	0	[$$]#,##0	=SUM(B268:B269)	
+C270	n	0	[$$]#,##0	=SUM(C268:C269)	
+D270	n	0	[$$]#,##0	=SUM(D268:D269)	
+E270	n	0	[$$]#,##0	=SUM(E268:E269)	
+F270	n	0	[$$]#,##0	=SUM(F268:F269)	
+G270	n	0	[$$]#,##0	=SUM(G268:G269)	
+H270	n	0	[$$]#,##0	=SUM(H268:H269)	
+M270	n	0	[$$]#,##0	=SUM(M268:M269)	
+N270	n	0	[$$]#,##0	=SUM(N268:N269)	
+O270	n	0	[$$]#,##0	=SUM(O268:O269)	
+P270	n	0	[$$]#,##0	=SUM(P268:P269)	
+Q270	n	0	[$$]#,##0	=SUM(Q268:Q269)	
+R270	n	0	[$$]#,##0	=SUM(R268:R269)	
+S270	n	0	[$$]#,##0	=SUM(S268:S269)	
+T270	n	0	[$$]#,##0	=SUM(T268:T269)	
+U270	n	0	[$$]#,##0	=SUM(U268:U269)	
+V270	n	0	[$$]#,##0	=SUM(V268:V269)	
+W270	n	0	[$$]#,##0	=SUM(W268:W269)	
+X270	n	0	[$$]#,##0	=SUM(X268:X269)	
+Y270	n	0	[$$]#,##0	=SUM(Y268:Y269)	
+Z270	n	0	[$$]#,##0	=SUM(Z268:Z269)	
+AA270	n	0	[$$]#,##0	=SUM(AA268:AA269)	
+AB270	n	0	[$$]#,##0	=SUM(AB268:AB269)	
+AC270	n	0	[$$]#,##0	=SUM(AC268:AC269)	
+AD270	n	0	[$$]#,##0	=SUM(AD268:AD269)	
+AE270	n	0	[$$]#,##0	=SUM(AE268:AE269)	
+AF270	n	0	[$$]#,##0	=SUM(AF268:AF269)	
+AG270	n	0	[$$]#,##0	=SUM(AG268:AG269)	
+AH270	n	0	[$$]#,##0	=SUM(AH268:AH269)	
+AI270	n	0	[$$]#,##0	=SUM(AI268:AI269)	
+AJ270	n	0	[$$]#,##0	=SUM(AJ268:AJ269)	
+AK270	n	0	[$$]#,##0	=SUM(AK268:AK269)	
+A271	s	Total costs			
+B271	n	0	[$$]#,##0	=B267+B270	
+C271	n	0	[$$]#,##0	=C267+C270	
+D271	n	0	[$$]#,##0	=D267+D270	
+E271	n	0	[$$]#,##0	=E267+E270	
+F271	n	0	[$$]#,##0	=F267+F270	
+G271	n	0	[$$]#,##0	=G267+G270	
+H271	n	0	[$$]#,##0	=H267+H270	
+M271	n	0	[$$]#,##0	=M267+M270	
+N271	n	0	[$$]#,##0	=N267+N270	
+O271	n	0	[$$]#,##0	=O267+O270	
+P271	n	0	[$$]#,##0	=P267+P270	
+Q271	n	0	[$$]#,##0	=Q267+Q270	
+R271	n	0	[$$]#,##0	=R267+R270	
+S271	n	0	[$$]#,##0	=S267+S270	
+T271	n	0	[$$]#,##0	=T267+T270	
+U271	n	0	[$$]#,##0	=U267+U270	
+V271	n	0	[$$]#,##0	=V267+V270	
+W271	n	0	[$$]#,##0	=W267+W270	
+X271	n	0	[$$]#,##0	=X267+X270	
+Y271	n	0	[$$]#,##0	=Y267+Y270	
+Z271	n	0	[$$]#,##0	=Z267+Z270	
+AA271	n	0	[$$]#,##0	=AA267+AA270	
+AB271	n	0	[$$]#,##0	=AB267+AB270	
+AC271	n	0	[$$]#,##0	=AC267+AC270	
+AD271	n	0	[$$]#,##0	=AD267+AD270	
+AE271	n	0	[$$]#,##0	=AE267+AE270	
+AF271	n	0	[$$]#,##0	=AF267+AF270	
+AG271	n	0	[$$]#,##0	=AG267+AG270	
+AH271	n	0	[$$]#,##0	=AH267+AH270	
+AI271	n	0	[$$]#,##0	=AI267+AI270	
+AJ271	n	0	[$$]#,##0	=AJ267+AJ270	
+AK271	n	0	[$$]#,##0	=AK267+AK270	
+A272	s	Total costs (if successful) discounted			
+B272	n	0	[$$]#,##0	=B267 + B270	
+C272	n	0	[$$]#,##0	=C267*(1-$B$146)^(C$262-1) + C270*(1-$B$176)^(C$262-1)	
+D272	n	0	[$$]#,##0	=D267*(1-$B$146)^(D$262-1) + D270*(1-$B$176)^(D$262-1)	
+E272	n	0	[$$]#,##0	=E267*(1-$B$146)^(E$262-1) + E270*(1-$B$176)^(E$262-1)	
+F272	n	0	[$$]#,##0	=F267*(1-$B$146)^(F$262-1) + F270*(1-$B$176)^(F$262-1)	
+G272	n	0	[$$]#,##0	=G267*(1-$B$146)^(G$262-1) + G270*(1-$B$176)^(G$262-1)	
+H272	n	0	[$$]#,##0	=H267*(1-$B$146)^(H$262-1) + H270*(1-$B$176)^(H$262-1)	
+M272	n	0	[$$]#,##0	=M267*(1-$B$146)^(M$262-1) + M270*(1-$B$176)^(M$262-1)	
+N272	n	0	[$$]#,##0	=N267*(1-$B$146)^(N$262-1) + N270*(1-$B$176)^(N$262-1)	
+O272	n	0	[$$]#,##0	=O267*(1-$B$146)^(O$262-1) + O270*(1-$B$176)^(O$262-1)	
+P272	n	0	[$$]#,##0	=P267*(1-$B$146)^(P$262-1) + P270*(1-$B$176)^(P$262-1)	
+Q272	n	0	[$$]#,##0	=Q267*(1-$B$146)^(Q$262-1) + Q270*(1-$B$176)^(Q$262-1)	
+R272	n	0	[$$]#,##0	=R267*(1-$B$146)^(R$262-1) + R270*(1-$B$176)^(R$262-1)	
+S272	n	0	[$$]#,##0	=S267*(1-$B$146)^(S$262-1) + S270*(1-$B$176)^(S$262-1)	
+T272	n	0	[$$]#,##0	=T267*(1-$B$146)^(T$262-1) + T270*(1-$B$176)^(T$262-1)	
+U272	n	0	[$$]#,##0	=U267*(1-$B$146)^(U$262-1) + U270*(1-$B$176)^(U$262-1)	
+V272	n	0	[$$]#,##0	=V267*(1-$B$146)^(V$262-1) + V270*(1-$B$176)^(V$262-1)	
+W272	n	0	[$$]#,##0	=W267*(1-$B$146)^(W$262-1) + W270*(1-$B$176)^(W$262-1)	
+X272	n	0	[$$]#,##0	=X267*(1-$B$146)^(X$262-1) + X270*(1-$B$176)^(X$262-1)	
+Y272	n	0	[$$]#,##0	=Y267*(1-$B$146)^(Y$262-1) + Y270*(1-$B$176)^(Y$262-1)	
+Z272	n	0	[$$]#,##0	=Z267*(1-$B$146)^(Z$262-1) + Z270*(1-$B$176)^(Z$262-1)	
+AA272	n	0	[$$]#,##0	=AA267*(1-$B$146)^(AA$262-1) + AA270*(1-$B$176)^(AA$262-1)	
+AB272	n	0	[$$]#,##0	=AB267*(1-$B$146)^(AB$262-1) + AB270*(1-$B$176)^(AB$262-1)	
+AC272	n	0	[$$]#,##0	=AC267*(1-$B$146)^(AC$262-1) + AC270*(1-$B$176)^(AC$262-1)	
+AD272	n	0	[$$]#,##0	=AD267*(1-$B$146)^(AD$262-1) + AD270*(1-$B$176)^(AD$262-1)	
+AE272	n	0	[$$]#,##0	=AE267*(1-$B$146)^(AE$262-1) + AE270*(1-$B$176)^(AE$262-1)	
+AF272	n	0	[$$]#,##0	=AF267*(1-$B$146)^(AF$262-1) + AF270*(1-$B$176)^(AF$262-1)	
+AG272	n	0	[$$]#,##0	=AG267*(1-$B$146)^(AG$262-1) + AG270*(1-$B$176)^(AG$262-1)	
+AH272	n	0	[$$]#,##0	=AH267*(1-$B$146)^(AH$262-1) + AH270*(1-$B$176)^(AH$262-1)	
+AI272	n	0	[$$]#,##0	=AI267*(1-$B$146)^(AI$262-1) + AI270*(1-$B$176)^(AI$262-1)	
+AJ272	n	0	[$$]#,##0	=AJ267*(1-$B$146)^(AJ$262-1) + AJ270*(1-$B$176)^(AJ$262-1)	
+AK272	s	#DIV/0!	[$$]#,##0	=AK267/$B$146*(1-$B$146)^(AK$262-1) + AK270/$B$146*(1-$B$176)^(AK$262-1)	
+A273	s	NPV total costs, if charity successful			
+B273	s	#DIV/0!	[$$]#,##0	=SUM(B272:AK272)	
+C273	s	#DIV/0!		=IF(ROUND(B273,0)=ROUND(B205,0),"$","ERROR please check formulas are corect")	
+A275	s	Total fixed costs (if unsuccessful)			
+B275	n	0	[$$]#,##0	=IF(B262>$B$106,0,B267)	
+C275	n	0	[$$]#,##0	=IF(C262>$B$106,0,C267)	
+D275	n	0	[$$]#,##0	=IF(D262>$B$106,0,D267)	
+E275	n	0	[$$]#,##0	=IF(E262>$B$106,0,E267)	
+F275	n	0	[$$]#,##0	=IF(F262>$B$106,0,F267)	
+G275	n	0	[$$]#,##0	=IF(G262>$B$106,0,G267)	
+H275	n	0	[$$]#,##0	=IF(H262>$B$106,0,H267)	
+M275	n	0	[$$]#,##0	=IF(M262>$B$106,0,M267)	
+N275	n	0	[$$]#,##0	=IF(N262>$B$106,0,N267)	
+O275	n	0	[$$]#,##0	=IF(O262>$B$106,0,O267)	
+P275	n	0	[$$]#,##0	=IF(P262>$B$106,0,P267)	
+Q275	n	0	[$$]#,##0	=IF(Q262>$B$106,0,Q267)	
+R275	n	0	[$$]#,##0	=IF(R262>$B$106,0,R267)	
+S275	n	0	[$$]#,##0	=IF(S262>$B$106,0,S267)	
+T275	n	0	[$$]#,##0	=IF(T262>$B$106,0,T267)	
+U275	n	0	[$$]#,##0	=IF(U262>$B$106,0,U267)	
+V275	n	0	[$$]#,##0	=IF(V262>$B$106,0,V267)	
+W275	n	0	[$$]#,##0	=IF(W262>$B$106,0,W267)	
+X275	n	0	[$$]#,##0	=IF(X262>$B$106,0,X267)	
+Y275	n	0	[$$]#,##0	=IF(Y262>$B$106,0,Y267)	
+Z275	n	0	[$$]#,##0	=IF(Z262>$B$106,0,Z267)	
+AA275	n	0	[$$]#,##0	=IF(AA262>$B$106,0,AA267)	
+AB275	n	0	[$$]#,##0	=IF(AB262>$B$106,0,AB267)	
+AC275	n	0	[$$]#,##0	=IF(AC262>$B$106,0,AC267)	
+AD275	n	0	[$$]#,##0	=IF(AD262>$B$106,0,AD267)	
+AE275	n	0	[$$]#,##0	=IF(AE262>$B$106,0,AE267)	
+AF275	n	0	[$$]#,##0	=IF(AF262>$B$106,0,AF267)	
+AG275	n	0	[$$]#,##0	=IF(AG262>$B$106,0,AG267)	
+A276	s	Total variable costs (if unsuccessful)			
+B276	n	0	[$$]#,##0	=IF(B$262>$B$106,0,$B$107*B270)	
+C276	n	0	[$$]#,##0	=IF(C$262>$B$106,0,$B$107*C270)	
+D276	n	0	[$$]#,##0	=IF(D$262>$B$106,0,$B$107*D270)	
+E276	n	0	[$$]#,##0	=IF(E$262>$B$106,0,$B$107*E270)	
+F276	n	0	[$$]#,##0	=IF(F$262>$B$106,0,$B$107*F270)	
+G276	n	0	[$$]#,##0	=IF(G$262>$B$106,0,$B$107*G270)	
+H276	n	0	[$$]#,##0	=IF(H$262>$B$106,0,$B$107*H270)	
+M276	n	0	[$$]#,##0	=IF(M$262>$B$106,0,$B$107*M270)	
+N276	n	0	[$$]#,##0	=IF(N$262>$B$106,0,$B$107*N270)	
+O276	n	0	[$$]#,##0	=IF(O$262>$B$106,0,$B$107*O270)	
+P276	n	0	[$$]#,##0	=IF(P$262>$B$106,0,$B$107*P270)	
+Q276	n	0	[$$]#,##0	=IF(Q$262>$B$106,0,$B$107*Q270)	
+R276	n	0	[$$]#,##0	=IF(R$262>$B$106,0,$B$107*R270)	
+S276	n	0	[$$]#,##0	=IF(S$262>$B$106,0,$B$107*S270)	
+T276	n	0	[$$]#,##0	=IF(T$262>$B$106,0,$B$107*T270)	
+U276	n	0	[$$]#,##0	=IF(U$262>$B$106,0,$B$107*U270)	
+V276	n	0	[$$]#,##0	=IF(V$262>$B$106,0,$B$107*V270)	
+W276	n	0	[$$]#,##0	=IF(W$262>$B$106,0,$B$107*W270)	
+X276	n	0	[$$]#,##0	=IF(X$262>$B$106,0,$B$107*X270)	
+Y276	n	0	[$$]#,##0	=IF(Y$262>$B$106,0,$B$107*Y270)	
+Z276	n	0	[$$]#,##0	=IF(Z$262>$B$106,0,$B$107*Z270)	
+AA276	n	0	[$$]#,##0	=IF(AA$262>$B$106,0,$B$107*AA270)	
+AB276	n	0	[$$]#,##0	=IF(AB$262>$B$106,0,$B$107*AB270)	
+AC276	n	0	[$$]#,##0	=IF(AC$262>$B$106,0,$B$107*AC270)	
+AD276	n	0	[$$]#,##0	=IF(AD$262>$B$106,0,$B$107*AD270)	
+AE276	n	0	[$$]#,##0	=IF(AE$262>$B$106,0,$B$107*AE270)	
+AF276	n	0	[$$]#,##0	=IF(AF$262>$B$106,0,$B$107*AF270)	
+AG276	n	0	[$$]#,##0	=IF(AG$262>$B$106,0,$B$107*AG270)	
+A277	s	Total costs (if unsuccessful)			
+B277	n	0	[$$]#,##0	=SUM(B275:B276)	
+C277	n	0	[$$]#,##0	=SUM(C275:C276)	
+D277	n	0	[$$]#,##0	=SUM(D275:D276)	
+E277	n	0	[$$]#,##0	=SUM(E275:E276)	
+F277	n	0	[$$]#,##0	=SUM(F275:F276)	
+G277	n	0	[$$]#,##0	=SUM(G275:G276)	
+H277	n	0	[$$]#,##0	=SUM(H275:H276)	
+M277	n	0	[$$]#,##0	=SUM(M275:M276)	
+N277	n	0	[$$]#,##0	=SUM(N275:N276)	
+O277	n	0	[$$]#,##0	=SUM(O275:O276)	
+P277	n	0	[$$]#,##0	=SUM(P275:P276)	
+Q277	n	0	[$$]#,##0	=SUM(Q275:Q276)	
+R277	n	0	[$$]#,##0	=SUM(R275:R276)	
+S277	n	0	[$$]#,##0	=SUM(S275:S276)	
+T277	n	0	[$$]#,##0	=SUM(T275:T276)	
+U277	n	0	[$$]#,##0	=SUM(U275:U276)	
+V277	n	0	[$$]#,##0	=SUM(V275:V276)	
+W277	n	0	[$$]#,##0	=SUM(W275:W276)	
+X277	n	0	[$$]#,##0	=SUM(X275:X276)	
+Y277	n	0	[$$]#,##0	=SUM(Y275:Y276)	
+Z277	n	0	[$$]#,##0	=SUM(Z275:Z276)	
+AA277	n	0	[$$]#,##0	=SUM(AA275:AA276)	
+AB277	n	0	[$$]#,##0	=SUM(AB275:AB276)	
+AC277	n	0	[$$]#,##0	=SUM(AC275:AC276)	
+AD277	n	0	[$$]#,##0	=SUM(AD275:AD276)	
+AE277	n	0	[$$]#,##0	=SUM(AE275:AE276)	
+AF277	n	0	[$$]#,##0	=SUM(AF275:AF276)	
+AG277	n	0	[$$]#,##0	=SUM(AG275:AG276)	
+AH277	n	0	[$$]#,##0	=SUM(AH275:AH276)	
+AI277	n	0	[$$]#,##0	=SUM(AI275:AI276)	
+AJ277	n	0	[$$]#,##0	=SUM(AJ275:AJ276)	
+AK277	n	0	[$$]#,##0	=SUM(AK275:AK276)	
+A278	s	Total costs (if unsuccessful) disocunted			
+B278	n	0	[$$]#,##0	=B275*(1-$B$146)^(B$262-1) + B276*(1-$B$176)^(B$262-1)	
+C278	n	0	[$$]#,##0	=C275*(1-$B$146)^(C$262-1) + C276*(1-$B$176)^(C$262-1)	
+D278	n	0	[$$]#,##0	=D275*(1-$B$146)^(D$262-1) + D276*(1-$B$176)^(D$262-1)	
+E278	n	0	[$$]#,##0	=E275*(1-$B$146)^(E$262-1) + E276*(1-$B$176)^(E$262-1)	
+F278	n	0	[$$]#,##0	=F275*(1-$B$146)^(F$262-1) + F276*(1-$B$176)^(F$262-1)	
+G278	n	0	[$$]#,##0	=G275*(1-$B$146)^(G$262-1) + G276*(1-$B$176)^(G$262-1)	
+H278	n	0	[$$]#,##0	=H275*(1-$B$146)^(H$262-1) + H276*(1-$B$176)^(H$262-1)	
+M278	n	0	[$$]#,##0	=M275*(1-$B$146)^(M$262-1) + M276*(1-$B$176)^(M$262-1)	
+N278	n	0	[$$]#,##0	=N275*(1-$B$146)^(N$262-1) + N276*(1-$B$176)^(N$262-1)	
+O278	n	0	[$$]#,##0	=O275*(1-$B$146)^(O$262-1) + O276*(1-$B$176)^(O$262-1)	
+P278	n	0	[$$]#,##0	=P275*(1-$B$146)^(P$262-1) + P276*(1-$B$176)^(P$262-1)	
+Q278	n	0	[$$]#,##0	=Q275*(1-$B$146)^(Q$262-1) + Q276*(1-$B$176)^(Q$262-1)	
+R278	n	0	[$$]#,##0	=R275*(1-$B$146)^(R$262-1) + R276*(1-$B$176)^(R$262-1)	
+S278	n	0	[$$]#,##0	=S275*(1-$B$146)^(S$262-1) + S276*(1-$B$176)^(S$262-1)	
+T278	n	0	[$$]#,##0	=T275*(1-$B$146)^(T$262-1) + T276*(1-$B$176)^(T$262-1)	
+U278	n	0	[$$]#,##0	=U275*(1-$B$146)^(U$262-1) + U276*(1-$B$176)^(U$262-1)	
+V278	n	0	[$$]#,##0	=V275*(1-$B$146)^(V$262-1) + V276*(1-$B$176)^(V$262-1)	
+W278	n	0	[$$]#,##0	=W275*(1-$B$146)^(W$262-1) + W276*(1-$B$176)^(W$262-1)	
+X278	n	0	[$$]#,##0	=X275*(1-$B$146)^(X$262-1) + X276*(1-$B$176)^(X$262-1)	
+Y278	n	0	[$$]#,##0	=Y275*(1-$B$146)^(Y$262-1) + Y276*(1-$B$176)^(Y$262-1)	
+Z278	n	0	[$$]#,##0	=Z275*(1-$B$146)^(Z$262-1) + Z276*(1-$B$176)^(Z$262-1)	
+AA278	n	0	[$$]#,##0	=AA275*(1-$B$146)^(AA$262-1) + AA276*(1-$B$176)^(AA$262-1)	
+AB278	n	0	[$$]#,##0	=AB275*(1-$B$146)^(AB$262-1) + AB276*(1-$B$176)^(AB$262-1)	
+AC278	n	0	[$$]#,##0	=AC275*(1-$B$146)^(AC$262-1) + AC276*(1-$B$176)^(AC$262-1)	
+AD278	n	0	[$$]#,##0	=AD275*(1-$B$146)^(AD$262-1) + AD276*(1-$B$176)^(AD$262-1)	
+AE278	n	0	[$$]#,##0	=AE275*(1-$B$146)^(AE$262-1) + AE276*(1-$B$176)^(AE$262-1)	
+AF278	n	0	[$$]#,##0	=AF275*(1-$B$146)^(AF$262-1) + AF276*(1-$B$176)^(AF$262-1)	
+AG278	n	0	[$$]#,##0	=AG275*(1-$B$146)^(AG$262-1) + AG276*(1-$B$176)^(AG$262-1)	
+AH278	n	0	[$$]#,##0	=AH275*(1-$B$146)^(AH$262-1) + AH276*(1-$B$176)^(AH$262-1)	
+AI278	n	0	[$$]#,##0	=AI275*(1-$B$146)^(AI$262-1) + AI276*(1-$B$176)^(AI$262-1)	
+AJ278	n	0	[$$]#,##0	=AJ275*(1-$B$146)^(AJ$262-1) + AJ276*(1-$B$176)^(AJ$262-1)	
+AK278	s	#DIV/0!	[$$]#,##0	=AK275/$B$146*(1-$B$146)^(AK$262-1) + AK276/$B$176*(1-$B$176)^(AK$262-1)	
+A279	s	NPV total costs, if charity unsuccessful			
+B279	n	0	[$$]#,##0	=SUM(B278:AG278)	
+C279	s	#DIV/0!		=IF(ROUND(B279,0)=ROUND(B206,0),"$","ERROR please check formulas are corect")	
+A281	s	Impact: Period [1] – initial scaling			
+B281	n	0			
+C281	n	0		=IF(C$262=$B$179,$B$183,IF(C$262>$B$179,IF($B$181>=C$262,B281+$B$187,0),0))	
+D281	n	0		=IF(D$262=$B$179,$B$183,IF(D$262>$B$179,IF($B$181>=D$262,C281+$B$187,0),0))	
+E281	n	0		=IF(E$262=$B$179,$B$183,IF(E$262>$B$179,IF($B$181>=E$262,D281+$B$187,0),0))	
+F281	n	0		=IF(F$262=$B$179,$B$183,IF(F$262>$B$179,IF($B$181>=F$262,E281+$B$187,0),0))	
+G281	n	0		=IF(G$262=$B$179,$B$183,IF(G$262>$B$179,IF($B$181>=G$262,F281+$B$187,0),0))	
+H281	n	0		=IF(H$262=$B$179,$B$183,IF(H$262>$B$179,IF($B$181>=H$262,G281+$B$187,0),0))	
+M281	n	0		=IF(M$262=$B$179,$B$183,IF(M$262>$B$179,IF($B$181>=M$262,H281+$B$187,0),0))	
+N281	n	0		=IF(N$262=$B$179,$B$183,IF(N$262>$B$179,IF($B$181>=N$262,M281+$B$187,0),0))	
+O281	n	0		=IF(O$262=$B$179,$B$183,IF(O$262>$B$179,IF($B$181>=O$262,N281+$B$187,0),0))	
+P281	n	0		=IF(P$262=$B$179,$B$183,IF(P$262>$B$179,IF($B$181>=P$262,O281+$B$187,0),0))	
+Q281	n	0		=IF(Q$262=$B$179,$B$183,IF(Q$262>$B$179,IF($B$181>=Q$262,P281+$B$187,0),0))	
+R281	n	0		=IF(R$262=$B$179,$B$183,IF(R$262>$B$179,IF($B$181>=R$262,Q281+$B$187,0),0))	
+S281	n	0		=IF(S$262=$B$179,$B$183,IF(S$262>$B$179,IF($B$181>=S$262,R281+$B$187,0),0))	
+T281	n	0		=IF(T$262=$B$179,$B$183,IF(T$262>$B$179,IF($B$181>=T$262,S281+$B$187,0),0))	
+U281	n	0		=IF(U$262=$B$179,$B$183,IF(U$262>$B$179,IF($B$181>=U$262,T281+$B$187,0),0))	
+V281	n	0		=IF(V$262=$B$179,$B$183,IF(V$262>$B$179,IF($B$181>=V$262,U281+$B$187,0),0))	
+W281	n	0		=IF(W$262=$B$179,$B$183,IF(W$262>$B$179,IF($B$181>=W$262,V281+$B$187,0),0))	
+X281	n	0		=IF(X$262=$B$179,$B$183,IF(X$262>$B$179,IF($B$181>=X$262,W281+$B$187,0),0))	
+Y281	n	0		=IF(Y$262=$B$179,$B$183,IF(Y$262>$B$179,IF($B$181>=Y$262,X281+$B$187,0),0))	
+Z281	n	0		=IF(Z$262=$B$179,$B$183,IF(Z$262>$B$179,IF($B$181>=Z$262,Y281+$B$187,0),0))	
+AA281	n	0		=IF(AA$262=$B$179,$B$183,IF(AA$262>$B$179,IF($B$181>=AA$262,Z281+$B$187,0),0))	
+AB281	n	0		=IF(AB$262=$B$179,$B$183,IF(AB$262>$B$179,IF($B$181>=AB$262,AA281+$B$187,0),0))	
+AC281	n	0		=IF(AC$262=$B$179,$B$183,IF(AC$262>$B$179,IF($B$181>=AC$262,AB281+$B$187,0),0))	
+AD281	n	0		=IF(AD$262=$B$179,$B$183,IF(AD$262>$B$179,IF($B$181>=AD$262,AC281+$B$187,0),0))	
+AE281	n	0		=IF(AE$262=$B$179,$B$183,IF(AE$262>$B$179,IF($B$181>=AE$262,AD281+$B$187,0),0))	
+AF281	n	0		=IF(AF$262=$B$179,$B$183,IF(AF$262>$B$179,IF($B$181>=AF$262,AE281+$B$187,0),0))	
+AG281	n	0		=IF(AG$262=$B$179,$B$183,IF(AG$262>$B$179,IF($B$181>=AG$262,AF281+$B$187,0),0))	
+AH281	n	0		=IF(AH$262=$B$179,$B$183,IF(AH$262>$B$179,IF($B$181>=AH$262,AG281+$B$187,0),0))	
+AI281	n	0		=IF(AI$262=$B$179,$B$183,IF(AI$262>$B$179,IF($B$181>=AI$262,AH281+$B$187,0),0))	
+AJ281	n	0		=IF(AJ$262=$B$179,$B$183,IF(AJ$262>$B$179,IF($B$181>=AJ$262,AI281+$B$187,0),0))	
+AK281	n	0		=IF(AK$262=$B$179,$B$183,IF(AK$262>$B$179,IF($B$181>=AK$262,AJ281+$B$187,0),0))	
+A282	s	Impact: Period [2] – running at scale			
+B282	n	0			
+C282	n	0		=IF(C$262>=$B$192,IF(C$262<=$B$193,$B$196,0),0)	
+D282	n	0		=IF(D$262>=$B$192,IF(D$262<=$B$193,$B$196,0),0)	
+E282	n	0		=IF(E$262>=$B$192,IF(E$262<=$B$193,$B$196,0),0)	
+F282	n	0		=IF(F$262>=$B$192,IF(F$262<=$B$193,$B$196,0),0)	
+G282	n	0		=IF(G$262>=$B$192,IF(G$262<=$B$193,$B$196,0),0)	
+H282	n	0		=IF(H$262>=$B$192,IF(H$262<=$B$193,$B$196,0),0)	
+M282	n	0		=IF(M$262>=$B$192,IF(M$262<=$B$193,$B$196,0),0)	
+N282	n	0		=IF(N$262>=$B$192,IF(N$262<=$B$193,$B$196,0),0)	
+O282	n	0		=IF(O$262>=$B$192,IF(O$262<=$B$193,$B$196,0),0)	
+P282	n	0		=IF(P$262>=$B$192,IF(P$262<=$B$193,$B$196,0),0)	
+Q282	n	0		=IF(Q$262>=$B$192,IF(Q$262<=$B$193,$B$196,0),0)	
+R282	n	0		=IF(R$262>=$B$192,IF(R$262<=$B$193,$B$196,0),0)	
+S282	n	0		=IF(S$262>=$B$192,IF(S$262<=$B$193,$B$196,0),0)	
+T282	n	0		=IF(T$262>=$B$192,IF(T$262<=$B$193,$B$196,0),0)	
+U282	n	0		=IF(U$262>=$B$192,IF(U$262<=$B$193,$B$196,0),0)	
+V282	n	0		=IF(V$262>=$B$192,IF(V$262<=$B$193,$B$196,0),0)	
+W282	n	0		=IF(W$262>=$B$192,IF(W$262<=$B$193,$B$196,0),0)	
+X282	n	0		=IF(X$262>=$B$192,IF(X$262<=$B$193,$B$196,0),0)	
+Y282	n	0		=IF(Y$262>=$B$192,IF(Y$262<=$B$193,$B$196,0),0)	
+Z282	n	0		=IF(Z$262>=$B$192,IF(Z$262<=$B$193,$B$196,0),0)	
+AA282	n	0		=IF(AA$262>=$B$192,IF(AA$262<=$B$193,$B$196,0),0)	
+AB282	n	0		=IF(AB$262>=$B$192,IF(AB$262<=$B$193,$B$196,0),0)	
+AC282	n	0		=IF(AC$262>=$B$192,IF(AC$262<=$B$193,$B$196,0),0)	
+AD282	n	0		=IF(AD$262>=$B$192,IF(AD$262<=$B$193,$B$196,0),0)	
+AE282	n	0		=IF(AE$262>=$B$192,IF(AE$262<=$B$193,$B$196,0),0)	
+AF282	n	0		=IF(AF$262>=$B$192,IF(AF$262<=$B$193,$B$196,0),0)	
+AG282	n	0		=IF(AG$262>=$B$192,IF(AG$262<=$B$193,$B$196,0),0)	
+AH282	n	0		=IF(AH$262>=$B$192,IF(AH$262<=$B$193,$B$196,0),0)	
+AI282	n	0		=IF(AI$262>=$B$192,IF(AI$262<=$B$193,$B$196,0),0)	
+AJ282	n	0		=IF(AJ$262>=$B$192,IF(AJ$262<=$B$193,$B$196,0),0)	
+AK282	n	0		=IF(AK$262>=$B$192,IF(AK$262<=$B$193,$B$196,0),0)	
+A283	s	Total impact			
+B283	n	0		=SUM(B281:B282)	
+C283	n	0		=SUM(C281:C282)	
+D283	n	0		=SUM(D281:D282)	
+E283	n	0		=SUM(E281:E282)	
+F283	n	0		=SUM(F281:F282)	
+G283	n	0		=SUM(G281:G282)	
+H283	n	0		=SUM(H281:H282)	
+M283	n	0		=SUM(M281:M282)	
+N283	n	0		=SUM(N281:N282)	
+O283	n	0		=SUM(O281:O282)	
+P283	n	0		=SUM(P281:P282)	
+Q283	n	0		=SUM(Q281:Q282)	
+R283	n	0		=SUM(R281:R282)	
+S283	n	0		=SUM(S281:S282)	
+T283	n	0		=SUM(T281:T282)	
+U283	n	0		=SUM(U281:U282)	
+V283	n	0		=SUM(V281:V282)	
+W283	n	0		=SUM(W281:W282)	
+X283	n	0		=SUM(X281:X282)	
+Y283	n	0		=SUM(Y281:Y282)	
+Z283	n	0		=SUM(Z281:Z282)	
+AA283	n	0		=SUM(AA281:AA282)	
+AB283	n	0		=SUM(AB281:AB282)	
+AC283	n	0		=SUM(AC281:AC282)	
+AD283	n	0		=SUM(AD281:AD282)	
+AE283	n	0		=SUM(AE281:AE282)	
+AF283	n	0		=SUM(AF281:AF282)	
+AG283	n	0		=SUM(AG281:AG282)	
+AH283	n	0		=SUM(AH281:AH282)	
+AI283	n	0		=SUM(AI281:AI282)	
+AJ283	n	0		=SUM(AJ281:AJ282)	
+AK283	n	0		=SUM(AK281:AK282)	
+A284	s	Total impact, discounted			
+B284	n	0			
+C284	n	0	#,##0	=C283*(1-$B$177)^(C$262-1)	
+D284	n	0	#,##0	=D283*(1-$B$177)^(D$262-1)	
+E284	n	0	#,##0	=E283*(1-$B$177)^(E$262-1)	
+F284	n	0	#,##0	=F283*(1-$B$177)^(F$262-1)	
+G284	n	0	#,##0	=G283*(1-$B$177)^(G$262-1)	
+H284	n	0	#,##0	=H283*(1-$B$177)^(H$262-1)	
+M284	n	0	#,##0	=M283*(1-$B$177)^(M$262-1)	
+N284	n	0	#,##0	=N283*(1-$B$177)^(N$262-1)	
+O284	n	0	#,##0	=O283*(1-$B$177)^(O$262-1)	
+P284	n	0	#,##0	=P283*(1-$B$177)^(P$262-1)	
+Q284	n	0	#,##0	=Q283*(1-$B$177)^(Q$262-1)	
+R284	n	0	#,##0	=R283*(1-$B$177)^(R$262-1)	
+S284	n	0	#,##0	=S283*(1-$B$177)^(S$262-1)	
+T284	n	0	#,##0	=T283*(1-$B$177)^(T$262-1)	
+U284	n	0	#,##0	=U283*(1-$B$177)^(U$262-1)	
+V284	n	0	#,##0	=V283*(1-$B$177)^(V$262-1)	
+W284	n	0	#,##0	=W283*(1-$B$177)^(W$262-1)	
+X284	n	0	#,##0	=X283*(1-$B$177)^(X$262-1)	
+Y284	n	0	#,##0	=Y283*(1-$B$177)^(Y$262-1)	
+Z284	n	0	#,##0	=Z283*(1-$B$177)^(Z$262-1)	
+AA284	n	0	#,##0	=AA283*(1-$B$177)^(AA$262-1)	
+AB284	n	0	#,##0	=AB283*(1-$B$177)^(AB$262-1)	
+AC284	n	0	#,##0	=AC283*(1-$B$177)^(AC$262-1)	
+AD284	n	0	#,##0	=AD283*(1-$B$177)^(AD$262-1)	
+AE284	n	0	#,##0	=AE283*(1-$B$177)^(AE$262-1)	
+AF284	n	0	#,##0	=AF283*(1-$B$177)^(AF$262-1)	
+AG284	n	0	#,##0	=AG283*(1-$B$177)^(AG$262-1)	
+AH284	n	0	#,##0	=AH283*(1-$B$177)^(AH$262-1)	
+AI284	n	0	#,##0	=AI283*(1-$B$177)^(AI$262-1)	
+AJ284	n	0	#,##0	=AJ283*(1-$B$177)^(AJ$262-1)	
+AK284	s	#DIV/0!	#,##0	=AK283/$B$177*(1-$B$177)^(AK$262-1) 	
+A285	s	Total impact, NPV			
+B285	n	0	#,##0	=SUM(B284:AG284)	
+C285	s	#DIV/0!		=IF(ROUND(B285,0)=ROUND(B211,0),$B$6,"ERROR please check formulas are corect")	
+A288	s	Result 3 – cost effectiveness, assume sucess			
+A289	s	R3: Total cost, assume success			
+B289	s	#DIV/0!	[$$]#,##0	=B$273	
+C289	s	$			
+A290	s	R3: Total reach of charity, assume success (not discounted)			
+B290	s	#DIV/0!	#,##0	=SUM(B$270:AG$270)/B$27	
+C290	s	[person] reached		=$B$5&" reached"	
+A291	s	R3: Total impact, assume success			
+B291	n	0	#,##0	=B$285	
+C291	s	[DALY]		=$B$6	
+A292	s	R3: Cost effectiveness per year, assume success (Impact/$1000)			
+B292	s	#DIV/0!	#,##0	=B291/(B289/1000)	
+C292	s	[DALY]/$1000		=$B$6&"/$1000"	
+A293	s	R3: Cost effectiveness per year, assume success ($/Impact)			
+B293	s	#DIV/0!	[$$]#,##0	=B289/B291	
+C293	s	$/[DALY]		="$/"&$B$6	
+A296	s	Cost effectiveness FINAL RESULT			
+A297	s	R4: Total cost (per successful charity)			
+B297	s	#DIV/0!	[$$]#,##0	=B$273+((1-B$105)/B$105)*B$279	
+C297	s	$			
+A298	s	R4: Total impact			
+B298	n	0	#,##0	=B$285	
+C298	s	[DALY]		=$B$6	
+A299	s	R4: Cost effectiveness per year (Impact/$1000)			
+B299	s	#DIV/0!	#,##0	=B298/(B297/1000)	
+C299	s	[DALY]/$1000		=$B$6&"/$1000"	
+A300	s	R4: Cost effectiveness per year ($/Impact)			
+B300	s	#DIV/0!	[$$]#,##0	=B297/B298	
+C300	s	$/[DALY]		="$/"&$B$6	
+A303	s	Result 5 – cost effectiveness, inc. costs to government and other actors			
+A304	s	DISBENEFITS MODEL (Preferred)			
+A305	s	R5: Total cost (per successful charity)			
+B305	s	#DIV/0!	[$$]#,##0	=B297	
+C305	s	$			
+A306	s	R5: Total impact, inc benefits/disbenefits of gov costs etc			
+B306	s	#DIV/0!	#,##0	=B298+B$254	
+C306	s	[DALY]		=$B$6	
+A307	s	R5: Cost effectiveness per year (Impact/$1000)			
+B307	s	#DIV/0!	#,##0	=B306/(B305/1000)	
+C307	s	[DALY]/$1000		=$B$6&"/$1000"	
+A308	s	R5: Cost effectiveness per year ($/Impact)			
+B308	s	#DIV/0!	[$$]#,##0	=B305/B306	
+C308	s	$/[DALY]		="$/"&$B$6	
+A310	s	NEGATIVE COSTS MODEL (Alternative)			
+A311	s	R6: Total cost, inc gov costs (reduced)			
+B311	s	#DIV/0!	[$$]#,##0	=B297+B218*B246	
+C311	s	$			
+A312	s	R6: Total impact			
+B312	n	0	#,##0	=B298	
+C312	s	[DALY]		=$B$6	
+A313	s	R6: Cost effectiveness per year (Impact/$1000)			
+B313	s	#DIV/0!	#,##0	=B312/(B311/1000)	
+C313	s	[DALY]/$1000		=$B$6&"/$1000"	
+A314	s	R6: Cost effectiveness per year ($/Impact)			
+B314	s	#DIV/0!	[$$]#,##0	=B311/B312	
+C314	s	$/[DALY]		="$/"&$B$6	

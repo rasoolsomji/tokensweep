@@ -1,0 +1,6 @@
+# Notes: Conversion DW PHQ-9
+
+- **B2**: Source: https://link.springer.com/article/10.1046/j.1525-1497.2001.016009606.x
+- **C2**: Depression severity on the PHQ-9 is classified as: none (0–4), mild (5–9), moderate (10–14), moderate-severe (15–19), and severe (20–27). The Global Burden of Disease (GBD) framework reports disability weights only for mild, moderate, and severe depression. To map PHQ-9 scores onto these GBD categories, the I divided the moderate-severe band (15–19). I assigned scores of 15–17 to the moderate group and 18–19 to the severe group, using 17.5 as the midpoint.
+- **D2**: We assigned each GBD disability weight (DW) to the midpoint of its corresponding PHQ-9 severity range. - For example, GBD defines moderate depression as DW = 0.40, so I mapped the midpoint of the PHQ-9 moderate range (scores 14–15) to 0.40. We then used each GBD category’s lower and upper DW values to anchor the lowest and highest PHQ-9 scores within that category. - For instance, mild depression begins at PHQ-9 = 5, which I aligned with the mild category’s lower DW of 0.10.
+- **B20**: For the purposes of this CEA, I'm counting this as the border between moderate and severe depression. Rationale: This line represents the midpoint of 'moderate-severe' depression.

@@ -1,0 +1,7 @@
+# Notes: Assumptions & Guidance
+
+- **D22**: 1 - Small positive or negative impact on overall CE. 2 - Medium positive or negative impact on overall CE. 3- Large positive or negative impact on overall CE.
+- **E22**: 0 = Not really 1 = Quantifying the effect is a guess - but some answers are more likely than others; the evidence relies on non-experimental studies; or the evidence is very contradictory. 2 = Quantifying the effect requires an extrapolation from direct evidence, the evidence is mixed, or the evidence relies on quasi-experimental studies. 3 = There is strong direct evidence of this effect (e.g. an RCT in a similar setting); or the effect is obvious (credit to GiveWell on rubric)
+- **F22**: 0 = It is impossible to model the effect with any reasonable degree of accuracy 1 = It's unclear how we would model this effect, and it would add a lot of complexity to the model 2 = The methodology is clear, but adds substantial complexity to the model 3 = The methodology is clear and simple (Credit to GiveWell on rubric)
+- **G22**: 1 = The effect would be equally relevant to other CEAs, and has not been included 2 = The effect is included in other CEAs, but is less (half as) relevant here OR the effect is not included in other CEAs, but is more (twice as) relevant here 3 = The effect is included in other CEAs (credit to GiveWell on rubric)
+- **A42**: Deferring to https://www.founderspledge.com/research/moral-weights

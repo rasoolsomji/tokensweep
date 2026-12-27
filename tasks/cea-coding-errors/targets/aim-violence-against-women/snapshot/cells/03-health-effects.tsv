@@ -1,0 +1,142 @@
+cell	type	value	format	formula	link
+A1	s	Phys			
+A2	s	 I used three approaches; I took the estimate of the buden of IPV per woman effected according to IHME, a landmark study from 2022, and my own derivation.			
+A3	s	I have take the average of the three			
+A5	s	Health burden of a year affected by IPV			
+B5	n	0.8638317414	0.00	=B12	
+A7	s	Method			
+B7	s	DALY burden/women affected	0.00		
+C7	s	Akhil's weights			
+D7	s	Sam's weights			
+E7	s	Avg weights			
+A8	s	Method 1- IHME			
+B8	n	0.04464285714	0.00	=B24	
+C8	n	0.4	0%		
+D8	n	0.222222222222222	0.00%		
+E8	n	0.3111111111	0%	=AVERAGE(C8:D8)	
+A9	s	Method 2- Ferrari et al 2022			https://journals.plos.org/plosmedicine/article/authors?id=10.1371/journal.pmed.1003827
+B9	n	1.6	0.00	=B32	
+C9	n	0.2	0%		
+D9	n	0.111111111111111	0.00%		
+E9	n	0.1555555556	0%	=AVERAGE(C9:D9)	
+A10	s	Method 3- Self-derivation			
+B10	n	1.126976182	0.00	=F49	
+C10	n	0.4	0%		
+D10	n	0.666666666666666	0.00%		
+E10	n	0.5333333333	0%	=AVERAGE(C10:D10)	
+A12	s	Average			
+B12	n	0.8638317414	0.00	=IFERROR(__xludf.DUMMYFUNCTION("AVERAGE.WEIGHTED(B8:B10,E8:E10)"),0.8638317414424602)	
+A15	s	Method 1- IHME			
+A16	s	What does data source include			
+B16	s	Looks at the relative risk of depression + anxiety, interpersonal violence and HIV/AIDS. No other health effects included due to lack of strong causal data.	0.00		
+A17	s	Limitation of data source			
+B17	s	Very limited conditions that are included, due to IHME having quite a high burden of causal relationship required for RR to be calculated.	0.00		
+A18	s	My calculation approach			
+B18	s	Take the data for yearly prevalence and total DALY burden to calculate DALY burden/person	0.00		
+A20	s	Calculation			
+A21	s	Yearly prevalence ( per 100 000)			
+B21	n	8500	0.00		
+C21	s	Global SDG			https://ghdx.healthdata.org/record/ihme-data/global-sustainable-development-goals-sdg-intimate-partner-violence-indicator-1990-2019
+A22	s	Total number affected yearly			
+B22	n	190400000	#,##0.00	=B21*0.64*3500000000/100000	
+C22	s	World Bank			https://data.worldbank.org/indicator/SP.POP.1564.FE.ZS
+A23	s	Total global DALY burden			
+B23	n	8500000	#,##0.00		
+C23	s	IHME Data source			https://www.healthdata.org/results/gbd_summaries/2019/intimate-partner-violence-level-2-risk
+E23	s	← I don’t get why this is not 85million. the DALY figure should include deaths			
+A24	s	DALY burden/person			
+B24	n	0.04464285714	0.00	=B23/B22	
+E24	s	            ↑ changed from "8500000+86500*30 = 11,095,000" to 8,500,000. Note the effect of this change on the final result was very minimal as this is effectively a zero weighting of the final result either way			
+A27	s	Method 2- Ferrari et al 2022			https://journals.plos.org/plosmedicine/article/authors?id=10.1371/journal.pmed.1003827
+B27	s	Ferrari et al 2022, supplementary material	0.00		https://journals.plos.org/plosmedicine/article/authors?id=10.1371/journal.pmed.1003827
+E27	s	§§			
+A28	s	What does data source include			
+B28	s	Uses IHME data and several other sources, tries to include some more health impact of VAWG in its estimate for the CEA it conducts	0.00		
+A29	s	Limitation of data source			
+B29	s	Slightly difficult to follow the exact methodology the used, which is in the supplementary material of their paper	0.00		
+A30	s	My calculation approach			
+B30	s	Take the estimate they use for DALY burden/person 	0.00		
+A32	s	DALY burden/person			
+B32	n	1.6	0.00		
+A34	s	Method 3- Self derivation			
+B36	s	Baseline Rate	0.00		
+C36	s	Relative risk			
+D36	s	Risk attributable to VAWG			
+E36	s	DALY Burden per person affected 			
+F36	s	Burden attributable to VAWG			
+G36	s	Sources			
+A37	s	Major depression			
+B37	n	0.05	#,##0.00		
+C37	n	1.54			
+D37	n	0.027		=(C37-1)*B37	
+E37	n	3		=23/115*15	
+F37	n	0.081		=D37*E37	
+G37	s	IHME meta analysis			https://www.healthdata.org/results/gbd_summaries/2019/intimate-partner-violence-level-2-risk
+A38	s	PTSD			
+B38	n	0.035	#,##0.00		
+C38	n	2.1			
+D38	n	0.0385		=(C38-1)*B38	
+E38	n	2.5			
+F38	n	0.09625		=D38*E38	
+A39	s	drug abuse disorder			
+B39	n	0.05	#,##0.00		
+C39	n	1.9			
+D39	n	0.045		=(C39-1)*B39	
+E39	n	6			
+F39	n	0.27		=D39*E39	
+A40	s	alcohol abuse disorder			
+B40	n	0.02	#,##0.00		
+C40	n	1.9			
+D40	n	0.018		=(C40-1)*B40	
+E40	n	0.65		=0.13*5	
+F40	n	0.0117		=D40*E40	
+A41	s	Anxiety- mild			
+B41	n	0.17	#,##0.00		
+C41	n	1.54			
+D41	n	0.0918		=(C41-1)*B41	
+E41	n	0.4707446809		=17.7/188*5	
+F41	n	0.0432143617		=D41*E41	
+G41	s	IHME meta analysis			https://www.healthdata.org/results/gbd_summaries/2019/intimate-partner-violence-level-2-risk
+A42	s	Interpersonal violence (i.e. physical effects)			
+B42	n	0.044448	#,##0.00	=4444.8/100000	
+C42	n	8			
+D42	n	0.311136		=(C42-1)*B42	
+E42	n	0.5996629213		=5.93/178*18	
+F42	n	0.1865767227		=D42*E42	
+G42	s	IHME meta analysis			https://www.healthdata.org/results/gbd_summaries/2019/intimate-partner-violence-level-2-risk
+A43	s	Abortion			
+B43	n	9e-05	#,##0.0000	=9/100000	
+C43	n	2.9			
+D43	n	0.000171		=(C43-1)*B43	
+E43	n	3.23782235		=1.13/0.349	
+F43	n	0.0005536676218		=D43*E43	
+G43	s	Goemans et al 2021			https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8920295/
+A44	s	Unwanted pregnancy and resultant complications			
+B44	n	0.064	#,##0.0000		
+C44	n	2.9			
+D44	n	0.1216		=(C44-1)*B44	
+E44	n	2.6			
+F44	n	0.31616		=D44*E44	
+G44	s	DHS, Silverman and Raj (2014)			https://dhsprogram.com/pubs/pdf/wp79/wp79.pdf
+A45	s	HIV			
+B45	n	0.004979	#,##0.0000	=497.9/100000	
+C45	n	1.6			
+D45	n	0.0029874		=(C45-1)*B45	
+E45	n	8.462686567		=24.3/20.1*7	
+F45	n	0.02528142985		=D45*E45	
+G45	s	IHME meta analysis			https://www.healthdata.org/results/gbd_summaries/2019/intimate-partner-violence-level-2-risk
+A46	s	Suicide			
+B46	n	0.0001142857143	#,##0.0000	=800000/7000000000	
+C46	n	2.82			
+D46	n	0.000208		=(C46-1)*B46	
+E46	n	30			
+F46	n	0.00624		=D46*E46	
+G46	s	Rosenberg et al 2021			https://journals.lww.com/ajnonline/Abstract/2022/09000/Intimate_Partner_Violence_Strongly_Associated_with.34.aspx
+A47	s	Chronic pain conditions			
+B47	n	0.1	#,##0.00		
+C47	n	1.3			
+D47	n	0.03		=(C47-1)*B47	
+E47	n	3			
+F47	n	0.09		=D47*E47	
+D49	s	Total			
+F49	n	1.126976182		=SUM(F37:F47)	

@@ -9,4 +9,4 @@ Snapshots of the public spreadsheets this target cites. Each folder has the same
 Not included:
 
 - https://docs.google.com/spreadsheets/d/1A64o26kMcmpp1mKbpda4JRB93j3FqAlmiUEMwnVmT2s: could not be downloaded (HTTP Error 401: Unauthorized)
-- https://docs.google.com/spreadsheets/d/1KFi1YrBzwXIgcs-Q_epufZKOWV2LgJ5PcrtBT0GyZHQ (Charity Entrepreneurship's "VAWG CEA"): public at that address, but no copy is kept here, because its publisher has not said that copies are allowed
+- https://docs.google.com/spreadsheets/d/1KFi1YrBzwXIgcs-Q_epufZKOWV2LgJ5PcrtBT0GyZHQ (Charity Entrepreneurship's "VAWG CEA"): not repeated here; its snapshot is in `targets/aim-violence-against-women`

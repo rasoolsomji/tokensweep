@@ -1,0 +1,114 @@
+cell	type	value	format	formula	link
+A1	s	Population-wide iron fortification			
+B1	s	Active		='User inputs'!B1	
+A2	s	Anemia morbidity averted			
+A3	s	Annual YLDs per person attributed to dietary iron deficiency in India	#,##0		
+B3	n	0.00544979194	0.0000	=Counterfactual!B212/100000	
+A4	s	Relative risk of iron deficiency with iron fortification from academic literature			
+B4	n	0.48	0%		
+A5	s	Implied discount factor for difference in effectiveness of FH's program compared to academic literature on fortification			
+B5	n	1.153846154	0%	=(1-B6)/(1-B4)	
+A6	s	Adjusted relative risk of iron deficiency with iron fortification in FH's program			
+B6	n	0.4	0.0%		
+A7	s	Internal validity adjustment for iron deficiency			
+B7	n	0.9	0%	=INDEX('User inputs'!$A$1:$AAR$83,MATCH($A7,'User inputs'!$A$1:$A$83,0),MATCH(B$1,'User inputs'!$A$1:$AAR$1,0))	
+A8	s	External validity adjustment for iron deficiency			
+B8	n	1	0%	=INDEX('User inputs'!$A$1:$AAR$83,MATCH($A8,'User inputs'!$A$1:$A$83,0),MATCH(B$1,'User inputs'!$A$1:$AAR$1,0))	
+A9	s	Anemia YLDs per person 0-14 years averted by iron fortification			
+B9	n	0.002942887647	0.0000	=B3*(1-B6)*B7*B8	
+A10	s	Value assigned to 1 YLD averted	0.0		
+B10	n	2.844535114	0.0	=INDEX('Moral weights'!$A$1:$AAR$78,MATCH($A10,'Moral weights'!$A$1:$A$78,0),MATCH(B$1,'Moral weights'!$A$1:$AAR$1,0))	
+A11	s	Units of value per beneficiary			
+B11	n	0.008371147249	0.0000	=B9*B10	
+A13	s	Cognitive benefits in children			
+A14	s	Percent of population that's 0-14 years old			
+B14	n	0.309	0.0%		
+A15	s	Proportion of children under 5 with dietary iron deficiency			
+B15	n	0.1991534378	0.0%	=Counterfactual!B203	
+A16	s	Proportion of children 5 to 14 with dietary iron deficiency 			
+B16	n	0.1901341589	0.0%	=Counterfactual!C203	
+A17	s	Proportion of children 0-14 with dietary iron deficiency			
+B17	n	0.1928670004	0.0%	=((B15*0.303)+(B16*0.697))	
+A18	s	Increase in IQ from iron supplementation in children with anemia (standard deviations)			
+B18	n	0.3			
+A19	s	Internal validity adjustment for IQ (children)			
+B19	n	0.8	0%		
+A20	s	External validity adjustment for IQ (children)			
+B20	n	1	0%	=INDEX('User inputs'!$A$1:$AAR$83,MATCH($A20,'User inputs'!$A$1:$A$83,0),MATCH(B$1,'User inputs'!$A$1:$AAR$1,0))	
+A21	s	Adjustment for lower effectiveness of iron fortification vs. supplementation			
+B21	n	0.7594936709	0.0%	=(1-B6)/(1-21%)	
+A22	s	IQ points per standard deviation			
+B22	n	15			
+A23	s	Increase in IQ from iron fortification in children with iron deficiency (points)			
+B23	n	2.734177215	0.00	=B18*B22*B19*B20*B21	
+A24	s	Percentage increase in wages/consumption for every 1 point increase in IQ			
+B24	n	0.01	0.0%		
+A25	s	Adjustment to amortize benefits			
+B25	n	0.1	0.0%		
+A26	s	Percent of cognitive benefit that is retained into adulthood			
+B26	n	0.33	0%	=INDEX('User inputs'!$A$1:$AAR$83,MATCH($A26,'User inputs'!$A$1:$A$83,0),MATCH(B$1,'User inputs'!$A$1:$AAR$1,0))	
+A27	s	Multiplier for resource sharing			
+B27	n	2		=INDEX('User inputs'!$A$1:$AAR$83,MATCH($A27,'User inputs'!$A$1:$A$83,0),MATCH(B$1,'User inputs'!$A$1:$AAR$1,0))	
+A28	s	Percent increase in consumption from one year of iron fortification (cohort mean)			
+B28	n	0.0001075442019	0.000%	=B23*B24*B25*B26*B27*B14*B17	
+A29	s	Mean increase in annual ln(consumption)			
+B29	n	0.0001075384194	0.00000	=LN(1+B28)-LN(1)	
+A30	s	Mean number of years between supplementation and initial consumption benefits			
+B30	n	11			
+A31	s	Median duration of consumption benefits			
+B31	n	30			
+A32	s	Discount rate			
+B32	n	0.04175	0%	=INDEX('User inputs'!$A$1:$AAR$83,MATCH($A32,'User inputs'!$A$1:$A$83,0),MATCH(B$1,'User inputs'!$A$1:$AAR$1,0))	
+A33	s	Present value of lifetime benefits			
+B33	n	0.001161004302	#,##0.0000	=PV(B32,B30+B31,-B29)-PV(B32,B30,-B29)	
+A34	s	Value assigned to increasing ln(consumption) by one unit for one person for one year	0.0		
+B34	n	1.442695041	0.0	=INDEX('Moral weights'!$A$1:$AAR$78,MATCH($A34,'Moral weights'!$A$1:$A$78,0),MATCH(B$1,'Moral weights'!$A$1:$AAR$1,0))	
+A35	s	Units of value per beneficiary			
+B35	n	0.001674975149	0.00000	=B33*B34	
+A37	s	Cognitive benefits in adults			
+A38	s	Proportion of cohort of income-earning age			
+B38	n	0.636	0%	=63.6%	
+A39	s	Proportion of working-age adults that have dietary iron deficiency 			
+B39	n	0.2383103438	0.0%	=Counterfactual!D203	
+A40	s	Increase in IQ from iron supplementation in adults with anemia (standard deviations)			
+B40	n	0.35			
+A41	s	Internal validity adjustment for IQ (adults)			
+B41	n	0.65	0%		
+A42	s	External validity adjustment for IQ (adults)			
+B42	n	1	0%	=INDEX('User inputs'!$A$1:$AAR$83,MATCH($A42,'User inputs'!$A$1:$A$83,0),MATCH(B$1,'User inputs'!$A$1:$AAR$1,0))	
+A43	s	Adjustment for lower effectiveness of iron fortification vs. supplementation			
+B43	n	0.7594936709	0.0%	=(1-B6)/(1-21%)	
+A44	s	IQ points per standard deviation			
+B44	n	15			
+A45	s	Increase in IQ from iron fortification in average adult (points)			
+B45	n	0.3928229276	0.00	=B38*B39*B40*B41*B42*B43*B44	
+A46	s	Percentage increase in wages/consumption for every 1 point increase in IQ			
+B46	n	0.01	0.0%		
+A47	s	Multiplier for resource sharing			
+B47	n	2		=INDEX('User inputs'!$A$1:$AAR$83,MATCH($A47,'User inputs'!$A$1:$A$83,0),MATCH(B$1,'User inputs'!$A$1:$AAR$1,0))	
+A48	s	Percentage increase in consumption from iron fortification in average adult			
+B48	n	0.007856458553	0.00%	=B45*B46*B47	
+A49	s	Increase in annual ln(consumption) 			
+B49	n	0.00782575728	0.0000	=LN(1+B48)-LN(1)	
+A50	s	Value assigned to increasing ln(consumption) by one unit for one person for one year	0.0		
+B50	n	1.442695041	0.0	=INDEX('Moral weights'!$A$1:$AAR$78,MATCH($A50,'Moral weights'!$A$1:$A$78,0),MATCH(B$1,'Moral weights'!$A$1:$AAR$1,0))	
+A51	s	Units of value per beneficiary			
+B51	n	0.01129018122	0.000	=B49*B50	
+A53	s	Intervention cost			
+A54	s	Annual cost per person (nominal USD) 			
+B54	n	0.5065231542	"$"#,##0.00	='Annual cost per person'!B46	
+A56	s	Results			
+A57	s	Units of value per dollar donated			
+B57	n	0.04212305684	#,##0.00	=(B11+B35+B51)/B54	
+A58	s	Total units of value per $10,000 donated			
+B58	n	421.2305684	#,##0.00	=B57*10000	
+A60	s	Outcome metric (select below)			
+A61	s	Cost per outcome as good as: averting the death of an individual under 5 — AMF	"$"#,##0		
+B61	n	1121.025996	"$"#,##0	=IFERROR((INDEX('Moral weights'!$A$1:$AAA$71,MATCH(CONCATENATE("Value assigned to ",MID($A61, 30,1000)),'Moral weights'!$A$1:$A$71,0),MATCH(B$1,'Moral weights'!$A$1:$AAA$1,0))/B58)*10000," ")	
+A63	s	Contribution of each outcome to overall cost-effectiveness			
+A64	s	Percent of value coming from anemia morbidity averted			
+B64	n	0.3923429006	0%	=B11/(B11+B35+B51)	
+A65	s	Percent of value coming from cognitive benefits in children 			
+B65	n	0.0785035299	0%	=B35/(B11+B35+B51)	
+A66	s	Percent of value coming from cognitive benefits in adults 			
+B66	n	0.5291535695	0%	=B51/(B11+B35+B51)	

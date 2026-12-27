@@ -1,0 +1,4 @@
+# Notes: Reach
+
+- **A7**: In lower-middle income countries, DOME meets less than 1% of total need, and in upper-middle-income countries, just more than 3%. Using 1% to be conservative (not to under estimate baseline)
+- **A10**: According to a WHO survey relating to noncommunicable diseases conducted among 194 Member States in 2019: funding for palliative care was available in 68% of countries and only 40% of countries reported that the services reached at least half of patients in need (1). Potenitally apply 50% discount to reach i.e. the per capita SHS burden used in the Geographical Assessment (i.e. using data from Knaul et al., (2025)) 40% discount also lies in the 30-60% interval used in HLI's new report based on coverage data from India (Kerala state's palliative care treatment dashboard): https://docs.google.com/document/d/1ir_1HFOoJ6WRLcwKBHsfZrQFcIMTbfwiovKrcJts2p8/edit?tab=t.0

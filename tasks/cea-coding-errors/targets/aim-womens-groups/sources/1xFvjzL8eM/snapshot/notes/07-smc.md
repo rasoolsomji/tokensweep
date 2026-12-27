@@ -1,0 +1,7 @@
+# Notes: SMC
+
+- **A2**: See https://docs.google.com/spreadsheets/d/1xSQZR0S4nTqrbrmkyMsw3WPbVBUv5oHSRQLs_7EAibc/edit#gid=619502708
+- **A4**: See https://docs.google.com/spreadsheets/d/1xSQZR0S4nTqrbrmkyMsw3WPbVBUv5oHSRQLs_7EAibc/edit#gid=1629453705 for coverage information
+- **A13**: See https://docs.google.com/spreadsheets/d/1xSQZR0S4nTqrbrmkyMsw3WPbVBUv5oHSRQLs_7EAibc/edit#gid=1629453705
+- **A26**: See https://docs.google.com/spreadsheets/d/1xSQZR0S4nTqrbrmkyMsw3WPbVBUv5oHSRQLs_7EAibc/edit#gid=2046152899
+- **A29**: Assumption; we have not done substantial research to inform this input. "SMC is recommended for deployment in areas...where more than 60% of the annual incidence of malaria occurs within 4 months" Pg. 7, World Health Organization, "Seasonal Malaria Chemoprevention: A Field Guide"; "In sites considered suitable for SMC, the median fraction of incidence occurring in the 4 consecutive months of peak transmission was 77% and the mean 75.7% (Supplementary Table S1,2). We therefore assumed that, on average, 75% of the annual burden occurred in the SMC period, but also explored the impact of SMC, if 60% and 90% of annual incidence occurred in the period when SMC was given." Pg. 9, Cairns et al. 2012. See Supplementary Tables S1 and S2 in Cairns et al. 2012 supplements. Note that we have not vetted the methodology of this study, and most of the data that it is relying on seems to be 10+ years old.

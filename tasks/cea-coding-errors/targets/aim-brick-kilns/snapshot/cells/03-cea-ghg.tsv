@@ -1,0 +1,1369 @@
+cell	type	value	format	formula	link
+B1	s	Value			
+C1	s	Units			
+D1	s	Description			
+E1	s	Source			
+F1	s	Reviewer notes			
+G1	s	Replies			
+H1	s	→			
+I1	s	Min (p05)			
+J1	s	Max (p95)			
+L1	s	Midpoint			
+M1	s	← Hidden optional uncertinaty modelling			
+A2	s	Description of intervention		='CEA-Health'!A2	
+A3	s	Training owners and operators of zigzag kilns to use them efficiently			
+I3	s	Welcome to AIM's new uncertainty modelling!!\nSteps 0-4 to filling this out:			
+A4	s	Geographic focus:			
+B4	s	IND-Uttar Pradesh			
+I4	s	 0. This is very optional.			
+A5	s	Beneficiary – this CEA models the costs effect and reach per:			
+B5	s	kiln			
+I5	s	 1. Add your best guess 90% confidence intervals.			
+A6	s	Impact – this CEA models the impact in terms of:			
+B6	s	CO2e			
+I6	s	 2. Nice but not required if midpoint equals Column B.			
+A7	s	Estimate: $/tCO2e in: IND-Uttar Pradesh		="Estimate: $/tCO2e in: " & B4	
+B7	n	2.158609867	[$$]#,##0.00	=B321	
+I7	s	 3. Column K should match formulas in Column B.			
+A9	s	Costs of intervention			
+A11	s	1. FIXED COSTS			
+A12	s	Fixed costs in [first] year [Suggest: $130,000]			
+B12	n	130000	[$$]#,##0	='CEA-Health'!B13	
+C12	s	$			
+D12	s	Estimate (from Joey) for 90% confidence interval for CE seed grant is $100k to $190k			
+I12	n	60000	[$$]#,##0		
+J12	n	200000	[$$]#,##0	=IF(I12="","", B12+(B12-I12))	
+K12	n	124461.6236	[$$]#,##0	=IF(($J12-$I12)=0,B12, NORMINV(rand(), AVERAGE($B12,(I12+J12)/2), (($J12-$I12)/(1.96*2))))	
+L12	n	130000	[$$]#,##0	=(I12+J12)/2	
+A13	s	Ongoing annual fixed costs when at scale [Suggest: $280,000]			
+B13	n	280000	[$$]#,##0	='CEA-Health'!B14	
+C13	s	$			
+D13	s	Standard estimate (from Joey)			
+I13	n	120000	[$$]#,##0		
+J13	n	440000	[$$]#,##0	=IF(I13="","", B13+(B13-I13))	
+K13	n	169390.1937	[$$]#,##0	=IF(($J13-$I13)=0,B13, NORMINV(rand(), AVERAGE($B13,(I13+J13)/2), (($J13-$I13)/(1.96*2))))	
+L13	n	280000	[$$]#,##0	=(I13+J13)/2	
+A14	s	Additional upfront fixed costs before reaching scale [Normally: $0]			
+B14	n	0	[$$]#,##0	='CEA-Health'!B15	
+C14	s	$			
+I14	n	0	[$$]#,##0		
+J14	n	0	[$$]#,##0	=IF(I14="","", B14+(B14-I14))	
+K14	n	0	[$$]#,##0	=IF(($J14-$I14)=0,B14, NORMINV(rand(), AVERAGE($B14,(I14+J14)/2), (($J14-$I14)/(1.96*2))))	
+L14	n	0	[$$]#,##0	=(I14+J14)/2	
+A16	s	2. VARIABLE CHARITY COSTS			
+A17	s	Training per kiln			
+A18	s	Cost of intervention per Kiln - Bangladesh		="Cost of intervention per Kiln - Bangladesh"	
+B18	n	486	[$$]#,##0		
+C18	s	$/Kiln		="$/Kiln"	
+D18	s	Estimate from Brooks 2025, adjusted for country (based on salary of mechanical engineer). \nIncludes training materials, venue costs, enginers, travel and food for participants, training sessions, staff time to provide ongoing support.\nOther factors that affect cost ratios include density of kilns/general transport costs 			
+E18	s	https://www.science.org/doi/10.1126/science.adr7394 p.5			https://www.science.org/doi/10.1126/science.adr7394
+J18	s		[$$]#,##0	=IF(I18="","", B18+(B18-I18))	
+K18	n	486	[$$]#,##0	=IF(($J18-$I18)=0,B18, NORMINV(rand(), AVERAGE($B18,(I18+J18)/2), (($J18-$I18)/(1.96*2))))	
+L18	n	0	[$$]#,##0	=(I18+J18)/2	
+A19	s	proportion of cost for engineers			
+B19	n	0.3	0%	='CEA-Health'!B20	
+E19	s	Guess			
+A20	s	Engineer cost per kiln - Bangladesh			
+B20	n	145.8	[$$]#,##0	=B19*B18	
+A21	s	non-engineer cost per kiln - Bangladesh			
+B21	n	340.2	[$$]#,##0	=B18-B20	
+A22	s	multiplication factor - engineer salary			
+B22	n	2.557377049	#,##0.00	=INDEX('Country data'!D:D,MATCH(B4,'Country data'!A:A,0))	
+D22	s	Engineer costs differ across contexts, so we adjust the engineer portion of the variable costs. The factor is based on median salaries for mechanical engineers found on payscale. See tab 'Data: engineer costs" for sources for each country			
+E22	s	See tab 'Data: engineer costs" for sources for each country			
+A23	s	Engineer cost per kiln:IND-Uttar Pradesh		="Engineer cost per kiln:" & B4	
+B23	n	372.8655738	[$$]#,##0	=B22*B20	
+A24	s	Total cost per kiln: IND-Uttar Pradesh		="Total cost per kiln: " & B4	
+B24	n	713.0655738	[$$]#,##0	=B23+B21	
+A26	s	Discount for AIM efficiency			
+B26	n	0.2	0%		
+D26	s	Subjective estimate from Filip and Morgan			
+A27	s	Total cost per kiln		="Total cost per "&$B$5	
+B27	n	570.452459	[$$]#,##0	=B24*(1-B26)	
+C27	s	$/kiln			
+K27	s	#REF!	[$$]#,##0	=K18+IF(#REF!="",0,#REF!/#REF!)	
+L27	n	0		=(I27+J27)/2	
+B28	s		[$$]#,##0	='CEA-Health'!B29	
+A29	s	Note: costs to government (or other charities) are captured in the section below (not here)			
+B29	s		[$$]#,##0	='CEA-Health'!B30	
+B30	s		[$$]#,##0	='CEA-Health'!B31	
+A31	s	TOTAL CHARITY COSTS WHEN AT SCALE			
+B31	s		[$$]#,##0	='CEA-Health'!B32	
+A32	s	Total fixed costs when at scale			
+B32	n	280000	[$$]#,##0	='CEA-Health'!B33	
+C32	s	$			
+K32	n	169390.1937	[$$]#,##0	=K13	
+L32	n	0		=(I32+J32)/2	
+A33	s	Total variable cost per kiln		="Total variable cost per "&$B$5	
+B33	n	570.452459	[$$]#,##0	=B27	
+C33	s	$			
+K33	s	#REF!	[$$]#,##0	=K27	
+L33	n	0		=(I33+J33)/2	
+A36	s	Effects per Kiln		="Effects per Kiln"	
+A37	s	GWP timeline used in effect size calculations			
+B37	s	GWP-100	#,##0.000		
+D37	s	We model two different ways of accounting for black carbon (BC) and sulfur dioxide (SO2) emissions:\n1. Accounting for CO2, BC, and SO2 under a 20-year timeframe (i.e. GWP-20)\n2. Accounting for CO2, BC, and SO2 under a 100-year timeframe (i.e. GWP-100).\nStandard reporting of the warming potential of GHGs is over a 100-year timeframe due to the long half-life of CO2 and its cumulative global-warming effect over time. However, BC and SO2 have very short lifetimes in the lower troposphere, meaning their temperature effects are highly concentrated and occur entirely within the first year or so. Because of this, using a GWP-100 by averaging its effect over a 100-year period, could be viewed as “diluting” their strong climate effects that are concentrated within the first year. For example, BC has a GWP-20 of 1600 versus a GWP-100 of 460 (ICCT, 2009).			https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf
+A39	s	Key assumptions / data			
+A40	s	CO2 Emissions of Poorly Operating Zigzag			
+B40	n	1903.12	#,##0		
+C40	s	tons	#,##0.000		
+D40	s	emissions by control kilns over the entire season  in Brooks et al 2025			
+E40	s	https://www.science.org/doi/10.1126/science.adr7394  \nSupplementary materials table S12			https://www.science.org/doi/10.1126/science.adr7394
+F40	n	23300			
+G40	s	t PM2.5			
+A41	s	PM2.5 emissions of poorly operating zigzag kiln			
+B41	n	5.02	#,##0.00		
+C41	s	tons	#,##0.000		
+D41	s	emissions by control kilns over the entire season  in Brooks et al 2025\n\nNote: Modal et al. 2024 has 1428 to 2856 tons per day. from 19579 kilns; that's 13 tons/season (for 200 days/season)\n\nI'd trust the actual measurement (our source) to the estimate, but if they are right then the pollution is greater and potential efficiency gains too. In other words our PM2.5 estimate is conservative\n\nMondal et al. https://arxiv.org/html/2406.10723v1			
+E41	s	https://www.science.org/doi/10.1126/science.adr7394  \nSupplementary materials table S13			https://www.science.org/doi/10.1126/science.adr7394
+F41	n	15500			
+G41	s	t SO2			
+A42	s	SO2 emissions of poorly operating zigzag kilns			
+B42	n	4.478841739	#,##0.00	=('CEA-Health'!B78/'CEA-Health'!B76)/1000	
+C42	s	tons	#,##0.000		
+F42	n	6000			
+G42	s	t BC			
+A43	s	Portion of PM 2.5 that is black carbon			
+B43	n	0.08	0%		
+C43	s	percent	#,##0.000		
+D43	s	What proportion of PM2.5 emissions are black carbon. This is a reasonable (I think) guess based on the percentages given in the cited factsheets for three types of kiln: \n- 11% for FCBTK\n- 4% for natural-draught zigzag\n- 8% for induced-draught zigzag\n\nBut note that this can vary hugely: "Measurements in South Asian kilns show that about two thirds of the particulate matter was black carbon on average and but it could range from 1% to nearly 100% for different kilns [47]." https://www.ccacoalition.org/sites/default/files/resources/BC_BrickKilns_GuidanceDocument_Final.pdf			https://www.ccacoalition.org/sites/default/files/resources/BC_BrickKilns_GuidanceDocument_Final.pdf
+E43	s	https://www.ccacoalition.org/sites/default/files/resources//Bricks-SEA.pdf			https://www.ccacoalition.org/sites/default/files/resources//Bricks-SEA.pdf
+F43	n	1800000			
+G43	s	tCO2			
+A45	s	Conversion factor (global warming potential, GWP) of black carbon to CO2			
+B45	n	460	#,##0		
+D45	s	1 ton of BC is equivalent to this many tons CO2 on a 100-year scale in terms of Global Warming Potential.			
+E45	s	IPCC, but page 7 of this: https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf			https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf
+A47	s	Reduction in CO2 emissions			
+B47	n	0.09	0.0%		
+C47	s	percent	#,##0.000		
+D47	s	percentage reduction in tons of  CO2 for the season from  brooks paper			
+E47	s	Brooks RCT p. 37 Table S12			https://www.nber.org/papers/w32794
+I47	n	0.04	0%		
+J47	n	0.14	0%		
+A48	s	Reduction in PM2.5 emissions			
+B48	n	0.09	0.0%		
+C48	s	percent	#,##0.000		
+D48	s	percentage reduction in tons of  CO2 for the season from  brooks paper			
+E48	s	Brooks RCT p. 38 Table S13			https://www.nber.org/papers/w32794
+I48	n	0.1	#,##0.000		
+J48	n	0.08	#,##0.000	=IF(I48="","", B48+(B48-I48))	
+K48	s	#NUM!	0.000	=IF(($J48-$I48)=0,B48, NORMINV(rand(), AVERAGE($B48,(I48+J48)/2), (($J48-$I48)/(1.96*2))))	
+L48	n	0.09		=(I48+J48)/2	
+A49	s	Discount rate for impacts [1.5% for health, 4% for icome/other]			
+B49	n	0.014	0.0%	='CEA-Health'!B39	
+C49	s	% discounted	#,##0		
+I49	n	0.01	0.0%		
+J49	n	0.018	0.0%	=IF(I49="","", B49+(B49-I49))	
+K49	n	0.01334912835	0.00%	=IF(($J49-$I49)=0,B49, NORMINV(rand(), AVERAGE($B49,(I49+J49)/2), (($J49-$I49)/(1.96*2))))	
+L49	n	0.014		=(I49+J49)/2	
+A51	s	GWP of black carbon			
+A52	s	GWP-20 of black carbon			
+B52	n	1600			
+E52	s	https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf (page 7), also IPCC			https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf
+A53	s	GWP-100 of black carbon			
+B53	n	460			
+E53	s	https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf (page 7), also IPCC			https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf
+A55	s	GWP of sulfur oxides			
+A56	s	GWP-20 of SO2 			
+B56	n	-140			
+E56	s	https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf (page 7), also IPCC			https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf
+A57	s	GWP-100 of SO2			
+B57	n	-40			
+E57	s	https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf (page 7), also IPCC			https://theicct.org/sites/default/files/BC_policy-relevant_summary_Final.pdf
+A59	s	Effect 1 - CO2			
+A60	s	Baseline emissions and reduction after training			
+A61	s	CO2 emissions of poorly operating zigzag			
+B61	n	1903.12	#,##0	=B40	
+C61	s	tCO2/kiln/year			
+J61	s		#,##0	=IF(I61="","", B61+(B61-I61))	
+K61	n	1903.12	#,##0	=IF(($J61-$I61)=0,B61, NORMINV(rand(), AVERAGE($B61,(I61+J61)/2), (($J61-$I61)/(1.96*2))))	
+L61	n	0		=(I61+J61)/2	
+A62	s	reduction in CO2 emissions after intervention			
+B62	n	0.09	0.0%	=B48	
+J62	s		0.0%	=IF(I62="","", B62+(B62-I62))	
+K62	n	0.09	0.0%	=IF(($J62-$I62)=0,B62, NORMINV(rand(), AVERAGE($B62,(I62+J62)/2), (($J62-$I62)/(1.96*2))))	
+L62	n	0		=(I62+J62)/2	
+A63	s	reduction in effect size from rebound effect 	#,##0.00		
+B63	n	-0.05	0.00%	='CEA-Health'!B102	
+C63	s	% change			
+D63	s	reduction in effect due to rebound. 			
+A64	s	  Internal validity effect [Suggest range 0% to -80%, e.g. -40%]			
+B64	n	-0.2	0.0%	='CEA-Health'!B103	
+C64	s	% change			
+D64	s	Estimate is based on one study - increased risk of it being an overestimate			
+J64	s		0%	=IF(I64="","", B64+(B64-I64))	
+K64	n	-0.2	0%	=IF(($J64-$I64)=0,B64, NORMINV(rand(), AVERAGE($B64,(I64+J64)/2), (($J64-$I64)/(1.96*2))))	
+L64	n	0		=(I64+J64)/2	
+A65	s	  External validity effect [Suggest range +40% to -80%, e.g. -10%]			
+B65	n	-0.2	0.0%	='CEA-Health'!B104	
+C65	s	% change			
+D65	s	The intervention may be less effective in other locations			
+J65	s		0%	=IF(I65="","", B65+(B65-I65))	
+K65	n	-0.2	0%	=IF(($J65-$I65)=0,B65, NORMINV(rand(), AVERAGE($B65,(I65+J65)/2), (($J65-$I65)/(1.96*2))))	
+L65	n	0		=(I65+J65)/2	
+A66	s	Discounted effect size			
+B66	n	0.05472	0.0%	=B62*(1+B63)*(1+B64)*(1+B65)	
+K66	n	0.0576	0.0%	=K62*(1+K64)*(1+K65)	
+L66	n	0		=(I66+J66)/2	
+A67	s	Interim result			
+A68	s	Impact per kiln per year		="Impact per "&$B$5&" per year"	
+B68	n	104.1387264	#,##0	=B61*B66	
+C68	s	tCO2/kiln/year			
+K68	n	1903.12	#,##0	=K61	
+L68	n	0		=(I68+J68)/2	
+A69	s	Timing of effect			
+A70	s	Number of years that impact lasts for [Suggest: 1-40; Min: 1]			
+B70	n	5			
+C70	s	years			
+D70	s	Either trained ones revert or they counterfactually change without us			
+J70	s			=IF(I70="","", B70+(B70-I70))	
+K70	n	5		=IF(($J70-$I70)=0,B70, NORMINV(rand(), AVERAGE($B70,(I70+J70)/2), (($J70-$I70)/(1.96*2))))	
+L70	n	0		=(I70+J70)/2	
+A71	s	Delay on impact starting from intervention date [Suggest: 0]			
+B71	n	0			
+C71	s	years			
+J71	s			=IF(I71="","", B71+(B71-I71))	
+K71	n	0		=IF(($J71-$I71)=0,B71, NORMINV(rand(), AVERAGE($B71,(I71+J71)/2), (($J71-$I71)/(1.96*2))))	
+L71	n	0		=(I71+J71)/2	
+A72	s	Value of impact in year of intervention (discounted), per kiln		="Value of impact in year of intervention (discounted), per "&$B$5	
+B72	n	506.3168974	#,##0	=IF(B70="ongoing", B68/B$49, B68*((1-(1-B$49)^B70))/(B$49)) *(1-B$49)^(B71)	
+C72	s	tCO2/kiln			
+K72	n	9264.918838	#,##0	=IF(K70="ongoing", K68/K$49, K68*((1-(1-K$49)^K70))/(K$49)) *(1-K$49)^(K71)	
+L72	n	0		=(I72+J72)/2	
+A74	s	Effect 2 : Black Carbon			
+A75	s	Baseline emissions and reduction after training			
+A76	s	PM2.5 emissions of poorly operating zigzag			
+B76	n	5.02	#,##0.00	=B41	
+C76	s	tons/kiln/year			
+A77	s	Black Carbon emissions of poorly operating zigzag			
+B77	n	0.4016	#,##0.00	=B76*B43	
+C77	s	tons/kiln/year			
+A78	s	Black carbon emissions of poorly operating zigzag, CO2 equivalent			
+B78	n	184.736	#,##0.00	=IF(B37="GWP-100", B77*B53, IF(B37="GWP-20", B77*B52, "error"))	
+C78	s	tCO2e/kiln/year			
+D78	s	Tons of CO2 that black carbon is equivalent to in terms of global warming potential on the specified time period (either a 20-year or 100-year time period)			
+A79	s	reduction in black carbon emissions after intervention			
+B79	n	0.09	0.0%	=B48	
+C79	s	% reduction			
+A80	s	reduction in effect size from rebound effect 	#,##0.00		
+B80	n	-0.05	0.00%	=B63	
+C80	s	% change			
+D80	s	reduction in effect due to rebound. 			
+A81	s	  Internal validity effect [Suggest range 0% to -80%, e.g. -40%]			
+B81	n	-0.2	0.0%	=B64	
+C81	s	% change			
+A82	s	  External validity effect [Suggest range +40% to -80%, e.g. -10%]			
+B82	n	-0.2	0.0%	=B65	
+C82	s	% change			
+A83	s	Discounted effect size			
+B83	n	0.05472	0.0%	=B79*(1+B80)*(1+B81)*(1+B82)	
+C83	s	% reduction			
+A84	s	Interim result			
+A85	s	Impact per kiln per year		="Impact per "&$B$5&" per year"	
+B85	n	10.10875392	#,##0.00	=B78*B83	
+C85	s	tCO2e/kiln/year			
+D85	s	equivalent tCO2 reduced by the intervention (due to reduction in black carbon)			
+A86	s	Timing of effect			
+A87	s	Number of years that impact lasts for [Suggest: 1-40; Min: 1]			
+B87	n	5			
+C87	s	years			
+A88	s	Delay on impact starting from intervention date [Suggest: 0]			
+B88	n	0			
+C88	s	years			
+A89	s	Value of impact in year of intervention (discounted), per kiln		="Value of impact in year of intervention (discounted), per "&$B$5	
+B89	n	49.14821891	#,##0	=IF(B87="ongoing", B85/B$49, B85*((1-(1-B$49)^B87))/(B$49)) *(1-B$49)^(B88)	
+C89	s	tCO2e/kiln			
+A91	s	Effect 3: SO2			
+A92	s	Estimate #1			
+A93	s	Sustained emissions decrease in East Asia			
+B93	n	20	#,##0		
+C93	s	Tg SO2/year			
+D93	s	NB 1 Tg = 1 million tons			
+E93	s	https://www.nature.com/articles/s43247-025-02527-3			https://www.nature.com/articles/s43247-025-02527-3
+A94	s	Associated temperature change			
+B94	n	0.07	#,##0.00		
+C94	s	degrees celcius			
+D94	s	SO2 is a very short-lasting pollutant (haf-life is ~1 day). As opposed to CO2, the effect of reducing it is >not< cumulative; instead, a >sustained< reduction in SO2 results in a fixed increase in global temperatures			
+E94	s	https://www.nature.com/articles/s43247-025-02527-3			https://www.nature.com/articles/s43247-025-02527-3
+A95	s	Annual SO2 emissions decrease due to intervention, per kiln per year			
+B95	n	0.5150668	#,##0.00	='CEA-Health'!B78/1000	
+C95	s	tSO2 per kiln per year			
+A96	s	Global temperature change due to training one kiln, pear year			
+B96	n	1.8027338e-09	0.00E+00	=B95/(B93*10^6)*B94	
+C96	s	degrees celcius/kiln			
+D96	s	Assuming a linear relationship between SO2 reduction and its warming effect			
+A97	s	Number of years that impact lasts for			
+B97	n	5			
+C97	s	years			
+D97	s	We assume that we counterfactually only reduce emissions for 5 years			
+A98	s	Global temperature change due to training one kiln, on a 20 or 100-year basis (depending on input in cell B39)			
+B98	n	0	0.00E+00	=IF(B37="GWP-100", B96*B97/100, IF(B37="GWP-20", B96*B97/20, "error"))	
+C98	s	degrees celcius/kiln			
+D98	s	We divide the expected counterfactuals years of impact of reduced SO2 emissions by the timeframe we are considering\nThe longer timeframe of 100 years spreads the impact of reduced SO2 emissions over a 100-year timeline, given that this is the standard GWP timeframe for GHGs. \nDue to SO2's very short half-life, most of its "cooling" effect occurs within the first few years, and therefore, its atmospheric reduction will have the reverse "warming" effect also within the first few years. We therefore also consider a 20-year timeframe to account for this and the fact that we value warming in the next 20 years higher than warming in the following 80 years.			
+A100	s	How many tons of CO2 would we need to achieve this warming?			
+A101	s	Total historical CO2 emissions			
+B101	n	1500000000000	0.00E+00	=1.5*10^12	
+C101	s	tCO2			
+E101	s	https://ourworldindata.org/contributed-most-global-co2			https://ourworldindata.org/contributed-most-global-co2
+A102	s	Total historical warming			
+B102	n	1.47	#,##0.00		
+C102	s	degrees Celcius			
+D102	s	Note that we can very roughly assume that this has been caused by only CO2, as CH4 roughly offsets SO2, and the rest is minor https://en.wikipedia.org/wiki/Radiative_forcing#/media/File:Physical_Drivers_of_climate_change.svg			
+E102	s	https://climate.nasa.gov/vital-signs/global-temperature/?intent=121			https://climate.nasa.gov/vital-signs/global-temperature/?intent=121
+A103	s	Degrees of warming per ton of CO2			
+B103	n	0	0.00E+00	=B102/B101	
+C103	s	degrees Celcius/tCO2			
+A104	s	Tons of CO2 needed to achieve the same warming as the SO2 reduction from one kiln			
+B104	n	91.97621429	#,##0	=B98/B103	
+C104	s	tCO2/kiln			
+D104	s	I.e., the SO2-reduction effect is equivalent to releasing this many tons of CO2			
+A106	s	SO2 effect expressed in tCO2e, expressed on a 20- or 100-year basis			
+B106	n	-91.97621429	#,##0	=-B104	
+C106	s	tCO2e/kiln			
+D106	s	Negative because it has a warming effect			
+A108	s	Estimate #2			
+A109	s	SO2 emissions of poorly operating zigzag			
+B109	n	4.478841739	#,##0.00	=B42	
+C109	s	tons/kiln/year			
+A110	s	SO2 emissions of poorly operating zigzag, CO2 equivalent			
+B110	n	-179.1536696	#,##0.00	=IF(B37="GWP-100", B109*B57, IF(B37="GWP-20", B109*B56, "error"))	
+C110	s	tCO2e/kiln/year			
+A111	s	reduction in SO2 emissions after intervention			
+B111	n	0.115	0.0%		
+C111	s	% reduction			
+D111	s	Assumign the SO2 reduction is proportional to the reduction in coal use			
+E111	s	https://www.nber.org/papers/w32794			https://www.nber.org/papers/w32794
+A112	s	reduction in effect size from rebound effect 	#,##0.00		
+B112	n	-0.05	0.00%	=B63	
+C112	s	% change			
+A113	s	  Internal validity effect [Suggest range 0% to -80%, e.g. -40%]			
+B113	n	-0.2	0.0%		
+C113	s	% change			
+A114	s	  External validity effect [Suggest range +40% to -80%, e.g. -10%]			
+B114	n	-0.2	0.0%		
+C114	s	% change			
+A115	s	Discounted effect size			
+B115	n	0.06992	0.0%	=B111*(1+B112)*(1+B113)*(1+B114)	
+C115	s	% reduction			
+A117	s	Impact per kiln per year		="Impact per "&$B$5&" per year"	
+B117	n	-12.52642458	#,##0.00	=B110*B115	
+C117	s	tCO2e/kiln/year			
+A119	s	Number of years that impact lasts for [Suggest: 1-40; Min: 1]			
+B119	n	5			
+C119	s	years			
+A120	s	Delay on impact starting from intervention date [Suggest: 0]			
+B120	n	0			
+C120	s	years			
+A121	s	SO2 effect expressed in tCO2e, expressed on a 20- or 100-year basis			
+B121	n	-60.90280385	#,##0	=IF(B119="ongoing", B117/B$49, B117*((1-(1-B$49)^B119))/(B$49)) *(1-B$49)^(B120)	
+C121	s	tCO2e/kiln			
+A123	s	Average			
+A124	s	SO2 effect expressed in tCO2e, expressed on a 20- or 100-year basis (average)			
+B124	n	-76.43950907	#,##0	=AVERAGE(B106,B121)	
+C124	s	tCO2e/kiln			
+A126	s	Total impact per person per year			
+A127	s	Total net GHG impact per kiln per year			
+B127	n	463.488902	#,##0	=B72+B89+B106	
+C127	s	tCO2e/kiln			
+K127	s	#REF!	#,##0	=K72+K75-#REF!	
+L127	n	0		=(I127+J127)/2	
+A130	s	Reach of intervention			
+A132	s	Number of kilns can reach a year when at scale		="Number of "&$B$5&"s can reach a year when at scale"	
+A133	s	number of kilns reached			
+B133	n	500	#,##0		
+C133	s	count			
+D133	s	Best guess of the number of kilns reached by our intervention. Brooks et al had ~ 200 and thought (in communication) that it was reasonable to scale up to 600			
+E133	s	Brooks RCT; guess			https://www.nber.org/papers/w32794
+J133	s		#,##0	=IF(I133="","", B133+(B133-I133))	
+K133	n	500	#,##0	=IF(($J133-$I133)=0,B133, NORMINV(rand(), AVERAGE($B133,(I133+J133)/2), (($J133-$I133)/(1.96*2))))	
+L133	n	0		=(I133+J133)/2	
+A135	s	Total number of kilns can reach a year when at scale		="Total number of "&$B$5&"s can reach a year when at scale"	
+A136	s	Number of kilns reached per year, at scale		="Number of "&$B$5&"s reached per year, at scale"	
+B136	n	500	#,##0	=B133	
+C136	s	kilns/year			
+K136	s	#REF!	#,##0	=#REF!	
+L136	n	0		=(I136+J136)/2	
+A139	s	Interim Result 1 – cost effectiveness, at scale, assume success, ignoring counterfactuals			
+A140	s	R1: Cost per year, at scale, assume success, ignore counterfactuals (charity costs only)			
+B140	n	565226.2295	[$$]#,##0	=B$32+B$33*B141	
+C140	s	$/year			
+K140	s	#REF!	[$$]#,##0	=K$32+K$33*K141	
+L140	n	0		=(I140+J140)/2	
+A141	s	R1: Number reached per year, at scale, assume success, ignore counterfactuals			
+B141	n	500	#,##0	=B136	
+C141	s	kilns/year"		=$B$5&"s/year"""	
+K141	s	#REF!	#,##0	=K136	
+L141	n	0		=(I141+J141)/2	
+A142	s	R1: Impact per year, at scale, assume success, ignore counterfactuals			
+B142	n	231744.451	#,##0	=B$127*B141	
+C142	s	CO2e/year		=$B$6&"/year"	
+K142	s	#REF!	#,##0	=K$127*K141	
+L142	n	0		=(I142+J142)/2	
+A143	s	R1: Cost effectiveness per year, at scale, assume success, ignore counterfactuals (Impact/$1000)			
+B143	n	410.0030022	#,##0	=B142/(B140/1000)	
+C143	s	CO2e/$1000		=$B$6&"/$1000"	
+K143	s	#REF!	[$$]#,##0	=K142/(K140/1000)	
+L143	n	0		=(I143+J143)/2	
+A144	s	R1: Cost effectiveness per year, at scale, assume success, ignore counterfactuals ($/Impact)			
+B144	n	2.439006531	[$$]#,##0	=B140/B142	
+C144	s	$/CO2e		="$/"&$B$6	
+A148	s	Tractability & counterfactuals			
+A149	s	Probability of success etc			
+A150	s	Probability of success [suggest: 100% for direct, 25% for policy]			
+B150	n	1	0%	='CEA-Health'!B140	
+C150	s	%			
+A151	s	Last year charity runs if unsuccessful [suggest: 4]			
+B151	n	4		='CEA-Health'!B141	
+C151	s	years			
+A152	s	If charity fails, what % of variable costs are spent [Suggest: 40%]			
+B152	n	0.4	0%	='CEA-Health'!B142	
+A153	s	Counterfactuals due to change happening anyway			
+A154	s	Probability change happens anyway, per year [suggest: 0% for direct, suggest 1%-7% for policy]	#,##0.00		
+B154	n	0	0%	='CEA-Health'!B144	
+C154	s	% discounted	#,##0		
+A155	s	   In case useful: Number yrs until 50%+ change happens anyway			
+B155	s	never	0%	='CEA-Health'!B145	
+C155	s	years			
+A156	s	   In case useful: Total prob. change happens anyway within 4yrs	#,##0.00	="   In case useful: Total prob. change happens anyway within "&B151&"yrs"	
+B156	n	0	0%	='CEA-Health'!B146	
+C156	s	%	#,##0		
+A157	s	   In case useful: Total prob. change happens within 4yrs	#,##0.00	="   In case useful: Total prob. change happens within "&B151&"yrs"	
+B157	n	1	0%	='CEA-Health'!B147	
+C157	s	%	#,##0		
+A159	s	Interim Result 2 – cost effectiveness, at scale			
+A160	s	R2: Cost effectiveness per year, at scale (Impact/$1000)			
+B160	n	410.0030022	#,##0	=1000*(1/B161)	
+C160	s	CO2e/$1000		=$B$6&"/$1000"	
+A161	s	R2: Cost effectiveness per year, at scale ($/Impact)			
+B161	n	2.439006531	[$$]#,##0.0	=B$144*1/(B$150*(1-B$156))	
+C161	s	$/CO2e		="$/"&$B$6	
+A165	s	Timing to scale and discounting			
+A166	s	This section provide a check on the timeline, below. The timeline is easier to read and understand and should give the same result. As such keep some of the calcualtions here hidden.			
+A168	s	Timing for fixed costs			
+A169	s	Discount rate, for fixed costs [keep fixed in all CEAs]			
+B169	n	0.04	0.0%	='CEA-Health'!B159	
+C169	s	% discounted	#,##0		
+A170	s	Period [1] – scaling costs			
+A171	s	Cost period begins in year __ [fixed]			
+B171	n	1	#,##0	='CEA-Health'!B161	
+C171	s	Year			
+A172	s	Cost period ends in year __ [suggest: 2-5; min: 2]			
+B172	n	2	#,##0	='CEA-Health'!B162	
+C172	s	Year			
+A173	s	Costs at period start			
+B173	n	130000	#,##0	='CEA-Health'!B163	
+C173	s	$			
+E173	s	-			
+A174	s	Costs at period end			
+B174	n	280000	#,##0	='CEA-Health'!B164	
+C174	s	$			
+A175	s	   Step1: Increase per year			
+B175	n	150000	#,##0	='CEA-Health'!B165	
+C175	s	$			
+A176	s	   Step2: Total length of period			
+B176	n	2	#,##0	='CEA-Health'!B166	
+C176	s	years			
+A177	s	   Step3: Cumulative discount multiplier over period			
+B177	n	0.9216	#,##0	='CEA-Health'!B167	
+C177	s	%			
+A178	s	   Step4: Total fixed costs of period at starting year of period			
+B178	n	398800	#,##0	='CEA-Health'!B168	
+C178	s	$			
+D178	s	Formula based on SUM (a+kb)r^k, where k is variable 0→year ("Step2:...") and a is base cost ("Cost at period start") and b is annual addition ("Step1: ...") and r is the discount rate			
+A179	s	   Step5: Discount to turn into a NPV if period not begin in yr1			
+B179	n	398800	#,##0	='CEA-Health'!B169	
+C179	s	$			
+D179	s	This should equal the line below			
+A180	s	NPV of fixed costs over period, if successful [assumes increasing]			
+B180	n	398800	#,##0	='CEA-Health'!B170	
+C180	s	$			
+A181	s	NPV of fixed costs over period, if not successful [assumes increasing]			
+B181	n	398800	#,##0	='CEA-Health'!B171	
+C181	s	$			
+A182	s	Period [2] – ongoing costs			
+B182	s		#,##0	='CEA-Health'!B172	
+A183	s	Cost period begins in year ___ [previous period end +1]			
+B183	n	3	#,##0	='CEA-Health'!B173	
+C183	s	Year			
+A184	s	Cost period ends on year ___ OR "ongoing" [suggest: 16]			
+B184	n	10	#,##0	='CEA-Health'!B174	
+C184	s	Year			
+A185	s	Costs each year over period are			
+B185	n	280000	#,##0	='CEA-Health'!B175	
+C185	s	$/year			
+A186	s	NPV of fixed costs over period, if successful [assumes steady]			
+B186	n	1797371.548	#,##0	='CEA-Health'!B176	
+C186	s	$			
+A187	s	NPV of fixed costs over period, if not successful [assumes steady]			
+B187	n	505774.08	#,##0	='CEA-Health'!B177	
+C187	s	$			
+B188	s		#,##0	='CEA-Health'!B178	
+A189	s	Fixed costs: Other – one off costs			
+B189	s	← You have $0 one-off costs so can ignore and hide this	#,##0	=IF(B$14=0,"← You have $0 one-off costs so can ignore and hide this","")	
+A190	s	Costs are spread out starting in year __			
+B190	n	2	#,##0	='CEA-Health'!B180	
+C190	s	Year			
+A191	s	Costs are spread out ending in year __			
+B191	n	2	#,##0	='CEA-Health'!B181	
+C191	s	Year			
+A192	s	Costs each year over period are			
+B192	n	0	[$$]#,##0	=B$14/(B191-B190+1)	
+A193	s	NPV of fixed costs over period, if successful [assumes steady]			
+B193	n	0	[$$]#,##0	=(IF(B191="ongoing", B192/B$169, B192*((1-(1-B$169)^B191))/(B$169)) - B192*((1-(1-B$169)^(B190-1)))/(B$169))	
+C193	s	$			
+A194	s	NPV of fixed costs over period, if not successful [assumes steady]			
+B194	n	0	[$$]#,##0	=IF(B$151<B190,0,IF(B$151>=B191,B193, ( #REF!*((1-(1-B$169)^B$151))/(B$169) - #REF!*((1-(1-B$169)^(B190-1)))/(B$169) )))	
+C194	s	$			
+A196	s	Timing for impacts and variable costs			
+A197	s	Impacted population growth rate [if relevant, e.g. +5% if intervention drives national policy change that affects the whole country and the country has a 5% population growth]			
+B197	n	0.01	0.00%	=INDEX('Country data'!H:H,MATCH(B4,'Country data'!A:A,0))/100	
+C197	s	%	[$$]#,##0		
+K197	s		0.00		
+L197	s		0.00		
+A198	s	DALY rate change over time [if relevant, e.g. -2.5% if infant mortality is decreasing by 2.5% per year]			
+B198	n	0	0%	='CEA-Health'!B188	
+C198	s	%	[$$]#,##0		
+K198	s		0.00		
+L198	s		0.00		
+A199	s	Effective discount rate, for costs over time			
+B199	n	0.04	0.0%	=B$169	
+K199	s		0.00		
+L199	s		0.00		
+A200	s	Effective discount rate, for impacts over time			
+B200	n	0.004	0.0%	=B$49+B$154-(B197+B198)	
+K200	s		0.00		
+L200	s		0.00		
+A201	s	Period [1] – initial scaling [scale increases each year]			
+A202	s	Impact period begins in year __ [suggest: 0, suggest range 0-2]			
+B202	n	1	#,##0	='CEA-Health'!B192	
+C202	s	Year			
+A203	s	Number of kilns reached in first year of period 1 [suggest: 0]			
+B203	n	0	#,##0	='CEA-Health'!B193	
+C203	s	People			
+A204	s	Impact period ends (reaches end costs) in year __ [suggest: 2-8]			
+B204	n	3	#,##0	='CEA-Health'!B194	
+C204	s	Year			
+A205	s	Cost in first year of period			
+B205	n	0	[$$]#,##0	=B203*$B$27	
+A206	s	Impact in frist year of period			
+B206	n	0	#,##0	=B203*B$127	
+A207	s	Additional kilns reached per year when at scale		="Additional "&$B$5&"s reached per year when at scale"	
+B207	n	500	#,##0	=B$136	
+C207	s	kiln/year		=$B$5&"/year"	
+A208	s	Additional kilns reached each year when scaling		="Additional "&$B$5&"s reached each year when scaling"	
+B208	n	250	#,##0	=(B207-B203)/(B204-B202)	
+C208	s	kiln/year		=$B$5&"/year"	
+A209	s	Additional cost each year when scaling			
+B209	n	142613.1148	[$$]#,##0	=B$33*B208	
+C209	s	$/year			
+A210	s	Additional impact each year when scaling			
+B210	n	115872.2255	#,##0	=B$127*B208	
+C210	s	CO2e/year		=$B$6&"/year"	
+A211	s	NPV of variable costs over period, if successful [assumes increasing]			
+B211	n	399773.0833	[$$]#,##0	=((B205*((1-(1-B$199)^(B204-B202+1))) + B209*((1-(1-B$199)^(B204-B202+1))/(B$199)-1-((B204-B202+1)-1)*(1-B$199)^(B204-B202+1))) /(B$199))     *(1-B$199)^(B202-1)	
+C211	s	$			
+A212	s	NPV of variable costs over period, if not successful [assumes increasing]			
+B212	n	159909.2333	[$$]#,##0	=B152* IF(B$151<B202,0, IF(B$151>B204,B211, ((B$33*B203*((1-(1-B$199)^(B$151-B202+1))) + B209*((1-(1-B$199)^(B$151-B202+1))/(B$199)-1-((B$151-B202+1)-1)*(1-B$199)^(B$151-B202+1))) /(B$199))  *(1-B$199)^(B202-1)  ))	
+C212	s	$			
+A213	s	NPV of impact over period [assumes increasing]			
+B213	n	345302.9399	#,##0	=((B206*((1-(1-B$200)^(B204-B202+1))) + B210*((1-(1-B$200)^(B204-B202+1))/(B$200)-1-((B204-B202+1)-1)*(1-B$200)^(B204-B202+1))) /(B$200))     *(1-B$200)^(B202-1)	
+C213	s	CO2e		=$B$6	
+A214	s	Period [2] – running at scale [scale is now constant each year]			
+A215	s	Impact period begins on year ___ [previous period end +1]			
+B215	n	4	#,##0	=B$204+1	
+C215	s	Year			
+A216	s	Impact period ends on year ___ OR "ongoing"			
+B216	n	10	#,##0	='CEA-Health'!B206	
+C216	s	Year			
+A217	s	Annual number of people reached			
+B217	n	500	#,##0	=B$136	
+C217	s	kiln/year		=$B$5&"/year"	
+A218	s	Annual cost			
+B218	n	285226.2295	[$$]#,##0	=B$33*B217	
+C218	s	$/year			
+A219	s	Annual Impact			
+B219	n	231744.451	#,##0	=B$127*B217	
+C219	s	CO2e/year		=$B$6&"/year"	
+A220	s	NPV of variable costs over period [assumes steady]			
+B220	n	1568055.184	[$$]#,##0	=(IF(B216="ongoing", B218/B$199, B218*((1-(1-B$199)^B216))/(B$199)) - B218*((1-(1-B$199)^(B215-1)))/(B$199))	
+C220	s	$			
+A221	s	NPV of variable costs over period, if not successful [assumes steady]			
+B221	n	100939.9654	[$$]#,##0	=B$152* IF(B$151<B215,0,IF(B$151>=B216,B220, ( B218*((1-(1-B$199)^B$151))/(B$199) - B218*((1-(1-B$199)^(B215-1)))/(B$199) ) ))	
+C221	s	$			
+A222	s	NPV of impact over period [assumes steady]			
+B222	n	1583716.231	#,##0	=(IF(B216="ongoing", B219/B$200, B219*((1-(1-B$200)^B216))/(B$200)) - B219*((1-(1-B$200)^(B215-1)))/(B$200))	
+C222	s	CO2e		=$B$6	
+A223	s	Total vairable costs			
+A224	s	Total NPV of variable costs over period			
+B224	n	1967828.268	[$$]#,##0	=B$211+B$220	
+A227	s	Total discounted costs accounting for chance of success			
+A228	s	NPV total costs, if charity successful			
+B228	n	4163999.816	[$$]#,##0	=B$180+B$193+B$186+B$211+B$220	
+C228	s	$			
+D228	s	Note: this is calculated here but should match the figure from the timeline below			
+A229	s	NPV total costs, if charity not successful			
+B229	n	1165423.279	[$$]#,##0	=B$181+B$194+B$187+B$212+B$221	
+C229	s	$			
+D229	s	Note: this is calculated here but should match the figure from the timeline below			
+A230	s	Total expected cost per successful charity			
+B230	n	4163999.816	[$$]#,##0	=B228+((1-B$150)/B$150)*B229	
+C230	s	$			
+A232	s	Total discounted costs and impact over time			
+A233	s	Total costs, NPV, incorporating chance of success			
+B233	n	4163999.816	#,##0	=B230	
+C233	s	$			
+A234	s	Total impact, NPV			
+B234	n	1929019.171	#,##0	=B$213+B$222	
+C234	s	CO2e		=$B$6	
+A237	s	[OPTIONAL] Costs/savings to governments and other charities			
+A238	s	↓ Hidden by default but reveal if you want to use ↓			
+A239	s	1. KEY ASSUMPTIONS			
+A240	s	How much we value government money as a transfer to individuals			
+B240	n	0.33	0%		
+C240	s	%			
+D240	s	Should explain this			
+A241	s	Population [MILLIONS] of country (or state or where money spent)			
+C241	s	MN people 			
+A242	s	GDP [BILLIONS] in country (or state or where money spent)			
+C242	s	BN $			
+A243	s	Household consumption, percent of GDP in country (or state etc)			
+B243	n	0.57	0%		
+A245	s	2. NON-CHARITY COSTS 			
+A246	s	One off fixed costs//savings to government or other charities			
+B246	n	0	[$$]#,##0		
+C246	s	$			
+A247	s	Annual fixed costs/savings to government or other charities per year			
+B247	n	0	[$$]#,##0		
+C247	s	$/year			
+A248	s	Variable costs to government or othe charities per kiln per year		="Variable costs to government or othe charities per "&$B$5&" per year"	
+B248	n	0	[$$]#,##0		
+C248	s	$/year			
+A250	s	3. NON-CHARITY COSTS TIMING			
+A251	s	Timing of: one off fixed costs/savings to gov or other charities			
+B251	n	3			
+C251	s	year			
+A252	s	Total one-off fixed costs (discounted)			
+B252	n	0	[$$]#,##0	=B246*(1-B$169)^(B251-1)	
+C252	s	$			
+A253	s	Start timing of: annual fixed costs/savings to gov or others per year			
+B253	n	4			
+C253	s	year			
+A254	s	End timing of: annual fixed costs/savings to gov or others per year			
+B254	n	10	#,##0	=B216	
+C254	s	year			
+A255	s	Total annual fixed costs (discounted)			
+B255	n	0	[$$]#,##0	=(IF(B254="ongoing", B247/B$169, B247*((1-(1-B$169)^B254))/(B$169)) - B247*((1-(1-B$169)^(B253-1)))/(B$169))	
+C255	s	$			
+A256	s	Delay on variable costs to gov or others per kiln per year		="Delay on variable costs to gov or others per "&$B$5&" per year"	
+B256	n	3			
+C256	s	years			
+A257	s	Total variable costs (discounted)			
+B257	n	0	[$$]#,##0	=B248/B$33*B$224*(1-B$199)^B256	
+C257	s	$			
+A258	s	Total non-charity costs			
+B258	n	0	[$$]#,##0	=B257+B255+B252	
+A260	s	4. NON-CHARITY COSTS COUNTERFACTUALS			
+A261	s	Would this money have been spent anyway?			
+B261	s	Yes/no			
+A262	s	Probability change happens anyway, per year [suggest: 0% for direct, suggest 1%-7% for policy]	#,##0.00	=A154	
+B262	n	0	0%	=B154	
+A263	s	   In case useful: Number yrs until 50%+ change happens anyway		=A155	
+B263	s	never	0%	=B155	
+A264	s	Total spending NPV			
+B264	n	100000	0%		
+A266	s	If charity fails, what % are spent [Suggest: 0% policy, 0-40% other]			
+B266	n	0.2	0%	=B152/2	
+C266	s	%			
+A267	s	Total non-charity costs, if charity not successful			
+B267	n	0	[$$]#,##0	=B266*B258	
+C267	s	$			
+A268	s	Total expected non-charity cost per successful charity			
+B268	n	0	[$$]#,##0	=B258+((1-B$150)/B$150)*B267	
+C268	s	$			
+A270	s	5. RESULTS			
+A271	s	Average consumption in country/location			
+B271	s	#DIV/0!	[$$]#,##0	=(B242*(10^9)*B243)/(B241*(10^6))	
+C271	s	$			
+A272	s	Decrease/increase in comsumption per person			
+B272	s	#DIV/0!	[$$]#,##0.00	=-B258*B240/(B241*(10^6))	
+C272	s	$			
+A273	s	Consumption doublings per person			
+B273	s	#DIV/0!	0.00000	=ln(1+(B272/B271))/ln(2)	
+C273	s	counsumption doublings per person			
+A274	s	Consumption doublings total cost/benefit			
+B274	s	#DIV/0!	0	=B273*(B241*10^6)	
+C274	s	counsumption doublings per person			
+A275	s	DALY equivalent total cost/benefits			
+B275	s	#DIV/0!	0	=B274*B$48	
+C275	s	DALYs			
+A276	s	CO2e total cost/benefit		=$B$6&" total cost/benefit"	
+B276	n	0	0		
+C276	s	CO2e		=$B$6	
+A277	s	↑ Hidden by default but reveal if you want to use ↑			
+A279	s	Results			
+A282	s	Timeline check			
+A283	s	Year			
+B283	n	0			
+C283	n	1			
+D283	n	2			
+E283	n	3			
+F283	n	4			
+G283	n	5			
+H283	n	6			
+M283	n	7			
+N283	n	8			
+O283	n	9			
+P283	n	10			
+Q283	n	11			
+R283	n	12			
+S283	n	13			
+T283	n	14			
+U283	n	15			
+V283	n	16			
+W283	n	17			
+X283	n	18			
+Y283	n	19			
+Z283	n	20			
+AA283	n	21			
+AB283	n	22			
+AC283	n	23			
+AD283	n	24			
+AE283	n	25			
+AF283	n	26			
+AG283	n	27			
+AH283	n	28			
+AI283	n	29			
+AJ283	n	30			
+AK283	n	31	##" +"		
+A285	s	Fixed costs: Period [1] – scaling costs			
+B285	n	0	[$$]#,##0		
+C285	n	130000	[$$]#,##0	=IF(C$283=$B$171,$B$173,IF(C$283>$B$171,IF($B$172>=C$283,B285+$B$175,0),0))	
+D285	n	280000	[$$]#,##0	=IF(D$283=$B$171,$B$173,IF(D$283>$B$171,IF($B$172>=D$283,C285+$B$175,0),0))	
+E285	n	0	[$$]#,##0	=IF(E$283=$B$171,$B$173,IF(E$283>$B$171,IF($B$172>=E$283,D285+$B$175,0),0))	
+F285	n	0	[$$]#,##0	=IF(F$283=$B$171,$B$173,IF(F$283>$B$171,IF($B$172>=F$283,E285+$B$175,0),0))	
+G285	n	0	[$$]#,##0	=IF(G$283=$B$171,$B$173,IF(G$283>$B$171,IF($B$172>=G$283,F285+$B$175,0),0))	
+H285	n	0	[$$]#,##0	=IF(H$283=$B$171,$B$173,IF(H$283>$B$171,IF($B$172>=H$283,G285+$B$175,0),0))	
+M285	n	0	[$$]#,##0	=IF(M$283=$B$171,$B$173,IF(M$283>$B$171,IF($B$172>=M$283,H285+$B$175,0),0))	
+N285	n	0	[$$]#,##0	=IF(N$283=$B$171,$B$173,IF(N$283>$B$171,IF($B$172>=N$283,M285+$B$175,0),0))	
+O285	n	0	[$$]#,##0	=IF(O$283=$B$171,$B$173,IF(O$283>$B$171,IF($B$172>=O$283,N285+$B$175,0),0))	
+P285	n	0	[$$]#,##0	=IF(P$283=$B$171,$B$173,IF(P$283>$B$171,IF($B$172>=P$283,O285+$B$175,0),0))	
+Q285	n	0	[$$]#,##0	=IF(Q$283=$B$171,$B$173,IF(Q$283>$B$171,IF($B$172>=Q$283,P285+$B$175,0),0))	
+R285	n	0	[$$]#,##0	=IF(R$283=$B$171,$B$173,IF(R$283>$B$171,IF($B$172>=R$283,Q285+$B$175,0),0))	
+S285	n	0	[$$]#,##0	=IF(S$283=$B$171,$B$173,IF(S$283>$B$171,IF($B$172>=S$283,R285+$B$175,0),0))	
+T285	n	0	[$$]#,##0	=IF(T$283=$B$171,$B$173,IF(T$283>$B$171,IF($B$172>=T$283,S285+$B$175,0),0))	
+U285	n	0	[$$]#,##0	=IF(U$283=$B$171,$B$173,IF(U$283>$B$171,IF($B$172>=U$283,T285+$B$175,0),0))	
+V285	n	0	[$$]#,##0	=IF(V$283=$B$171,$B$173,IF(V$283>$B$171,IF($B$172>=V$283,U285+$B$175,0),0))	
+W285	n	0	[$$]#,##0	=IF(W$283=$B$171,$B$173,IF(W$283>$B$171,IF($B$172>=W$283,V285+$B$175,0),0))	
+X285	n	0	[$$]#,##0	=IF(X$283=$B$171,$B$173,IF(X$283>$B$171,IF($B$172>=X$283,W285+$B$175,0),0))	
+Y285	n	0	[$$]#,##0	=IF(Y$283=$B$171,$B$173,IF(Y$283>$B$171,IF($B$172>=Y$283,X285+$B$175,0),0))	
+Z285	n	0	[$$]#,##0	=IF(Z$283=$B$171,$B$173,IF(Z$283>$B$171,IF($B$172>=Z$283,Y285+$B$175,0),0))	
+AA285	n	0	[$$]#,##0	=IF(AA$283=$B$171,$B$173,IF(AA$283>$B$171,IF($B$172>=AA$283,Z285+$B$175,0),0))	
+AB285	n	0	[$$]#,##0	=IF(AB$283=$B$171,$B$173,IF(AB$283>$B$171,IF($B$172>=AB$283,AA285+$B$175,0),0))	
+AC285	n	0	[$$]#,##0	=IF(AC$283=$B$171,$B$173,IF(AC$283>$B$171,IF($B$172>=AC$283,AB285+$B$175,0),0))	
+AD285	n	0	[$$]#,##0	=IF(AD$283=$B$171,$B$173,IF(AD$283>$B$171,IF($B$172>=AD$283,AC285+$B$175,0),0))	
+AE285	n	0	[$$]#,##0	=IF(AE$283=$B$171,$B$173,IF(AE$283>$B$171,IF($B$172>=AE$283,AD285+$B$175,0),0))	
+AF285	n	0	[$$]#,##0	=IF(AF$283=$B$171,$B$173,IF(AF$283>$B$171,IF($B$172>=AF$283,AE285+$B$175,0),0))	
+AG285	n	0	[$$]#,##0	=IF(AG$283=$B$171,$B$173,IF(AG$283>$B$171,IF($B$172>=AG$283,AF285+$B$175,0),0))	
+AH285	n	0	[$$]#,##0	=IF(AH$283=$B$171,$B$173,IF(AH$283>$B$171,IF($B$172>=AH$283,AG285+$B$175,0),0))	
+AI285	n	0	[$$]#,##0	=IF(AI$283=$B$171,$B$173,IF(AI$283>$B$171,IF($B$172>=AI$283,AH285+$B$175,0),0))	
+AJ285	n	0	[$$]#,##0	=IF(AJ$283=$B$171,$B$173,IF(AJ$283>$B$171,IF($B$172>=AJ$283,AI285+$B$175,0),0))	
+AK285	n	0	[$$]#,##0	=IF(AK$283=$B$171,$B$173,IF(AK$283>$B$171,IF($B$172>=AK$283,AI285+$B$175,0),0))	
+A286	s	Fixed costs: Period [2] – ongoing costs			
+B286	n	0	[$$]#,##0		
+C286	n	0	[$$]#,##0	=IF(C$283>=$B$183,IF(C$283<=$B$184,$B$185,0),0)	
+D286	n	0	[$$]#,##0	=IF(D$283>=$B$183,IF(D$283<=$B$184,$B$185,0),0)	
+E286	n	280000	[$$]#,##0	=IF(E$283>=$B$183,IF(E$283<=$B$184,$B$185,0),0)	
+F286	n	280000	[$$]#,##0	=IF(F$283>=$B$183,IF(F$283<=$B$184,$B$185,0),0)	
+G286	n	280000	[$$]#,##0	=IF(G$283>=$B$183,IF(G$283<=$B$184,$B$185,0),0)	
+H286	n	280000	[$$]#,##0	=IF(H$283>=$B$183,IF(H$283<=$B$184,$B$185,0),0)	
+M286	n	280000	[$$]#,##0	=IF(M$283>=$B$183,IF(M$283<=$B$184,$B$185,0),0)	
+N286	n	280000	[$$]#,##0	=IF(N$283>=$B$183,IF(N$283<=$B$184,$B$185,0),0)	
+O286	n	280000	[$$]#,##0	=IF(O$283>=$B$183,IF(O$283<=$B$184,$B$185,0),0)	
+P286	n	280000	[$$]#,##0	=IF(P$283>=$B$183,IF(P$283<=$B$184,$B$185,0),0)	
+Q286	n	0	[$$]#,##0	=IF(Q$283>=$B$183,IF(Q$283<=$B$184,$B$185,0),0)	
+R286	n	0	[$$]#,##0	=IF(R$283>=$B$183,IF(R$283<=$B$184,$B$185,0),0)	
+S286	n	0	[$$]#,##0	=IF(S$283>=$B$183,IF(S$283<=$B$184,$B$185,0),0)	
+T286	n	0	[$$]#,##0	=IF(T$283>=$B$183,IF(T$283<=$B$184,$B$185,0),0)	
+U286	n	0	[$$]#,##0	=IF(U$283>=$B$183,IF(U$283<=$B$184,$B$185,0),0)	
+V286	n	0	[$$]#,##0	=IF(V$283>=$B$183,IF(V$283<=$B$184,$B$185,0),0)	
+W286	n	0	[$$]#,##0	=IF(W$283>=$B$183,IF(W$283<=$B$184,$B$185,0),0)	
+X286	n	0	[$$]#,##0	=IF(X$283>=$B$183,IF(X$283<=$B$184,$B$185,0),0)	
+Y286	n	0	[$$]#,##0	=IF(Y$283>=$B$183,IF(Y$283<=$B$184,$B$185,0),0)	
+Z286	n	0	[$$]#,##0	=IF(Z$283>=$B$183,IF(Z$283<=$B$184,$B$185,0),0)	
+AA286	n	0	[$$]#,##0	=IF(AA$283>=$B$183,IF(AA$283<=$B$184,$B$185,0),0)	
+AB286	n	0	[$$]#,##0	=IF(AB$283>=$B$183,IF(AB$283<=$B$184,$B$185,0),0)	
+AC286	n	0	[$$]#,##0	=IF(AC$283>=$B$183,IF(AC$283<=$B$184,$B$185,0),0)	
+AD286	n	0	[$$]#,##0	=IF(AD$283>=$B$183,IF(AD$283<=$B$184,$B$185,0),0)	
+AE286	n	0	[$$]#,##0	=IF(AE$283>=$B$183,IF(AE$283<=$B$184,$B$185,0),0)	
+AF286	n	0	[$$]#,##0	=IF(AF$283>=$B$183,IF(AF$283<=$B$184,$B$185,0),0)	
+AG286	n	0	[$$]#,##0	=IF(AG$283>=$B$183,IF(AG$283<=$B$184,$B$185,0),0)	
+AH286	n	0	[$$]#,##0	=IF(AH$283>=$B$183,IF(AH$283<=$B$184,$B$185,0),0)	
+AI286	n	0	[$$]#,##0	=IF(AI$283>=$B$183,IF(AI$283<=$B$184,$B$185,0),0)	
+AJ286	n	0	[$$]#,##0	=IF(AJ$283>=$B$183,IF(AJ$283<=$B$184,$B$185,0),0)	
+AK286	n	0	[$$]#,##0	=IF(AK$283>=$B$183,IF(AK$283<=$B$184,$B$185,0),0)	
+A287	s	Fixed costs: Other – one off costs			
+B287	n	0	[$$]#,##0		
+C287	n	0	[$$]#,##0	=IF(C$283>=$B$190,IF(C$283<=$B$191,$B$192,0),0)	
+D287	n	0	[$$]#,##0	=IF(D$283>=$B$190,IF(D$283<=$B$191,$B$192,0),0)	
+E287	n	0	[$$]#,##0	=IF(E$283>=$B$190,IF(E$283<=$B$191,$B$192,0),0)	
+F287	n	0	[$$]#,##0	=IF(F$283>=$B$190,IF(F$283<=$B$191,$B$192,0),0)	
+G287	n	0	[$$]#,##0	=IF(G$283>=$B$190,IF(G$283<=$B$191,$B$192,0),0)	
+H287	n	0	[$$]#,##0	=IF(H$283>=$B$190,IF(H$283<=$B$191,$B$192,0),0)	
+M287	n	0	[$$]#,##0	=IF(M$283>=$B$190,IF(M$283<=$B$191,$B$192,0),0)	
+N287	n	0	[$$]#,##0	=IF(N$283>=$B$190,IF(N$283<=$B$191,$B$192,0),0)	
+O287	n	0	[$$]#,##0	=IF(O$283>=$B$190,IF(O$283<=$B$191,$B$192,0),0)	
+P287	n	0	[$$]#,##0	=IF(P$283>=$B$190,IF(P$283<=$B$191,$B$192,0),0)	
+Q287	n	0	[$$]#,##0	=IF(Q$283>=$B$190,IF(Q$283<=$B$191,$B$192,0),0)	
+R287	n	0	[$$]#,##0	=IF(R$283>=$B$190,IF(R$283<=$B$191,$B$192,0),0)	
+S287	n	0	[$$]#,##0	=IF(S$283>=$B$190,IF(S$283<=$B$191,$B$192,0),0)	
+T287	n	0	[$$]#,##0	=IF(T$283>=$B$190,IF(T$283<=$B$191,$B$192,0),0)	
+U287	n	0	[$$]#,##0	=IF(U$283>=$B$190,IF(U$283<=$B$191,$B$192,0),0)	
+V287	n	0	[$$]#,##0	=IF(V$283>=$B$190,IF(V$283<=$B$191,$B$192,0),0)	
+W287	n	0	[$$]#,##0	=IF(W$283>=$B$190,IF(W$283<=$B$191,$B$192,0),0)	
+X287	n	0	[$$]#,##0	=IF(X$283>=$B$190,IF(X$283<=$B$191,$B$192,0),0)	
+Y287	n	0	[$$]#,##0	=IF(Y$283>=$B$190,IF(Y$283<=$B$191,$B$192,0),0)	
+Z287	n	0	[$$]#,##0	=IF(Z$283>=$B$190,IF(Z$283<=$B$191,$B$192,0),0)	
+AA287	n	0	[$$]#,##0	=IF(AA$283>=$B$190,IF(AA$283<=$B$191,$B$192,0),0)	
+AB287	n	0	[$$]#,##0	=IF(AB$283>=$B$190,IF(AB$283<=$B$191,$B$192,0),0)	
+AC287	n	0	[$$]#,##0	=IF(AC$283>=$B$190,IF(AC$283<=$B$191,$B$192,0),0)	
+AD287	n	0	[$$]#,##0	=IF(AD$283>=$B$190,IF(AD$283<=$B$191,$B$192,0),0)	
+AE287	n	0	[$$]#,##0	=IF(AE$283>=$B$190,IF(AE$283<=$B$191,$B$192,0),0)	
+AF287	n	0	[$$]#,##0	=IF(AF$283>=$B$190,IF(AF$283<=$B$191,$B$192,0),0)	
+AG287	n	0	[$$]#,##0	=IF(AG$283>=$B$190,IF(AG$283<=$B$191,$B$192,0),0)	
+AH287	n	0	[$$]#,##0	=IF(AH$283>=$B$190,IF(AH$283<=$B$191,$B$192,0),0)	
+AI287	n	0	[$$]#,##0	=IF(AI$283>=$B$190,IF(AI$283<=$B$191,$B$192,0),0)	
+AJ287	n	0	[$$]#,##0	=IF(AJ$283>=$B$190,IF(AJ$283<=$B$191,$B$192,0),0)	
+AK287	n	0	[$$]#,##0	=IF(AK$283>=$B$190,IF(AK$283<=$B$191,$B$192,0),0)	
+A288	s	Total fixed costs			
+B288	n	0	[$$]#,##0	=SUM(B285:B287)	
+C288	n	130000	[$$]#,##0	=SUM(C285:C287)	
+D288	n	280000	[$$]#,##0	=SUM(D285:D287)	
+E288	n	280000	[$$]#,##0	=SUM(E285:E287)	
+F288	n	280000	[$$]#,##0	=SUM(F285:F287)	
+G288	n	280000	[$$]#,##0	=SUM(G285:G287)	
+H288	n	280000	[$$]#,##0	=SUM(H285:H287)	
+M288	n	280000	[$$]#,##0	=SUM(M285:M287)	
+N288	n	280000	[$$]#,##0	=SUM(N285:N287)	
+O288	n	280000	[$$]#,##0	=SUM(O285:O287)	
+P288	n	280000	[$$]#,##0	=SUM(P285:P287)	
+Q288	n	0	[$$]#,##0	=SUM(Q285:Q287)	
+R288	n	0	[$$]#,##0	=SUM(R285:R287)	
+S288	n	0	[$$]#,##0	=SUM(S285:S287)	
+T288	n	0	[$$]#,##0	=SUM(T285:T287)	
+U288	n	0	[$$]#,##0	=SUM(U285:U287)	
+V288	n	0	[$$]#,##0	=SUM(V285:V287)	
+W288	n	0	[$$]#,##0	=SUM(W285:W287)	
+X288	n	0	[$$]#,##0	=SUM(X285:X287)	
+Y288	n	0	[$$]#,##0	=SUM(Y285:Y287)	
+Z288	n	0	[$$]#,##0	=SUM(Z285:Z287)	
+AA288	n	0	[$$]#,##0	=SUM(AA285:AA287)	
+AB288	n	0	[$$]#,##0	=SUM(AB285:AB287)	
+AC288	n	0	[$$]#,##0	=SUM(AC285:AC287)	
+AD288	n	0	[$$]#,##0	=SUM(AD285:AD287)	
+AE288	n	0	[$$]#,##0	=SUM(AE285:AE287)	
+AF288	n	0	[$$]#,##0	=SUM(AF285:AF287)	
+AG288	n	0	[$$]#,##0	=SUM(AG285:AG287)	
+AH288	n	0	[$$]#,##0	=SUM(AH285:AH287)	
+AI288	n	0	[$$]#,##0	=SUM(AI285:AI287)	
+AJ288	n	0	[$$]#,##0	=SUM(AJ285:AJ287)	
+AK288	n	0	[$$]#,##0	=SUM(AK285:AK287)	
+A289	s	Variable costs: Period [1] – initial scaling			
+B289	n	0	[$$]#,##0		
+C289	n	0	[$$]#,##0	=IF(C$283=$B$202,$B$205,IF(C$283>$B$202,IF($B$204>=C$283,B289+$B$209,0),0))	
+D289	n	142613.1148	[$$]#,##0	=IF(D$283=$B$202,$B$205,IF(D$283>$B$202,IF($B$204>=D$283,C289+$B$209,0),0))	
+E289	n	285226.2295	[$$]#,##0	=IF(E$283=$B$202,$B$205,IF(E$283>$B$202,IF($B$204>=E$283,D289+$B$209,0),0))	
+F289	n	0	[$$]#,##0	=IF(F$283=$B$202,$B$205,IF(F$283>$B$202,IF($B$204>=F$283,E289+$B$209,0),0))	
+G289	n	0	[$$]#,##0	=IF(G$283=$B$202,$B$205,IF(G$283>$B$202,IF($B$204>=G$283,F289+$B$209,0),0))	
+H289	n	0	[$$]#,##0	=IF(H$283=$B$202,$B$205,IF(H$283>$B$202,IF($B$204>=H$283,G289+$B$209,0),0))	
+M289	n	0	[$$]#,##0	=IF(M$283=$B$202,$B$205,IF(M$283>$B$202,IF($B$204>=M$283,H289+$B$209,0),0))	
+N289	n	0	[$$]#,##0	=IF(N$283=$B$202,$B$205,IF(N$283>$B$202,IF($B$204>=N$283,M289+$B$209,0),0))	
+O289	n	0	[$$]#,##0	=IF(O$283=$B$202,$B$205,IF(O$283>$B$202,IF($B$204>=O$283,N289+$B$209,0),0))	
+P289	n	0	[$$]#,##0	=IF(P$283=$B$202,$B$205,IF(P$283>$B$202,IF($B$204>=P$283,O289+$B$209,0),0))	
+Q289	n	0	[$$]#,##0	=IF(Q$283=$B$202,$B$205,IF(Q$283>$B$202,IF($B$204>=Q$283,P289+$B$209,0),0))	
+R289	n	0	[$$]#,##0	=IF(R$283=$B$202,$B$205,IF(R$283>$B$202,IF($B$204>=R$283,Q289+$B$209,0),0))	
+S289	n	0	[$$]#,##0	=IF(S$283=$B$202,$B$205,IF(S$283>$B$202,IF($B$204>=S$283,R289+$B$209,0),0))	
+T289	n	0	[$$]#,##0	=IF(T$283=$B$202,$B$205,IF(T$283>$B$202,IF($B$204>=T$283,S289+$B$209,0),0))	
+U289	n	0	[$$]#,##0	=IF(U$283=$B$202,$B$205,IF(U$283>$B$202,IF($B$204>=U$283,T289+$B$209,0),0))	
+V289	n	0	[$$]#,##0	=IF(V$283=$B$202,$B$205,IF(V$283>$B$202,IF($B$204>=V$283,U289+$B$209,0),0))	
+W289	n	0	[$$]#,##0	=IF(W$283=$B$202,$B$205,IF(W$283>$B$202,IF($B$204>=W$283,V289+$B$209,0),0))	
+X289	n	0	[$$]#,##0	=IF(X$283=$B$202,$B$205,IF(X$283>$B$202,IF($B$204>=X$283,W289+$B$209,0),0))	
+Y289	n	0	[$$]#,##0	=IF(Y$283=$B$202,$B$205,IF(Y$283>$B$202,IF($B$204>=Y$283,X289+$B$209,0),0))	
+Z289	n	0	[$$]#,##0	=IF(Z$283=$B$202,$B$205,IF(Z$283>$B$202,IF($B$204>=Z$283,Y289+$B$209,0),0))	
+AA289	n	0	[$$]#,##0	=IF(AA$283=$B$202,$B$205,IF(AA$283>$B$202,IF($B$204>=AA$283,Z289+$B$209,0),0))	
+AB289	n	0	[$$]#,##0	=IF(AB$283=$B$202,$B$205,IF(AB$283>$B$202,IF($B$204>=AB$283,AA289+$B$209,0),0))	
+AC289	n	0	[$$]#,##0	=IF(AC$283=$B$202,$B$205,IF(AC$283>$B$202,IF($B$204>=AC$283,AB289+$B$209,0),0))	
+AD289	n	0	[$$]#,##0	=IF(AD$283=$B$202,$B$205,IF(AD$283>$B$202,IF($B$204>=AD$283,AC289+$B$209,0),0))	
+AE289	n	0	[$$]#,##0	=IF(AE$283=$B$202,$B$205,IF(AE$283>$B$202,IF($B$204>=AE$283,AD289+$B$209,0),0))	
+AF289	n	0	[$$]#,##0	=IF(AF$283=$B$202,$B$205,IF(AF$283>$B$202,IF($B$204>=AF$283,AE289+$B$209,0),0))	
+AG289	n	0	[$$]#,##0	=IF(AG$283=$B$202,$B$205,IF(AG$283>$B$202,IF($B$204>=AG$283,AF289+$B$209,0),0))	
+AH289	n	0	[$$]#,##0	=IF(AH$283=$B$202,$B$205,IF(AH$283>$B$202,IF($B$204>=AH$283,AG289+$B$209,0),0))	
+AI289	n	0	[$$]#,##0	=IF(AI$283=$B$202,$B$205,IF(AI$283>$B$202,IF($B$204>=AI$283,AH289+$B$209,0),0))	
+AJ289	n	0	[$$]#,##0	=IF(AJ$283=$B$202,$B$205,IF(AJ$283>$B$202,IF($B$204>=AJ$283,AI289+$B$209,0),0))	
+AK289	n	0	[$$]#,##0	=IF(AK$283=$B$202,$B$205,IF(AK$283>$B$202,IF($B$204>=AK$283,AI289+$B$209,0),0))	
+A290	s	Variable costs: Period [2] – running at scale			
+B290	n	0	[$$]#,##0		
+C290	n	0	[$$]#,##0	=IF(C$283>=$B$215,IF(C$283<=$B$216,$B$218,0),0)	
+D290	n	0	[$$]#,##0	=IF(D$283>=$B$215,IF(D$283<=$B$216,$B$218,0),0)	
+E290	n	0	[$$]#,##0	=IF(E$283>=$B$215,IF(E$283<=$B$216,$B$218,0),0)	
+F290	n	285226.2295	[$$]#,##0	=IF(F$283>=$B$215,IF(F$283<=$B$216,$B$218,0),0)	
+G290	n	285226.2295	[$$]#,##0	=IF(G$283>=$B$215,IF(G$283<=$B$216,$B$218,0),0)	
+H290	n	285226.2295	[$$]#,##0	=IF(H$283>=$B$215,IF(H$283<=$B$216,$B$218,0),0)	
+M290	n	285226.2295	[$$]#,##0	=IF(M$283>=$B$215,IF(M$283<=$B$216,$B$218,0),0)	
+N290	n	285226.2295	[$$]#,##0	=IF(N$283>=$B$215,IF(N$283<=$B$216,$B$218,0),0)	
+O290	n	285226.2295	[$$]#,##0	=IF(O$283>=$B$215,IF(O$283<=$B$216,$B$218,0),0)	
+P290	n	285226.2295	[$$]#,##0	=IF(P$283>=$B$215,IF(P$283<=$B$216,$B$218,0),0)	
+Q290	n	0	[$$]#,##0	=IF(Q$283>=$B$215,IF(Q$283<=$B$216,$B$218,0),0)	
+R290	n	0	[$$]#,##0	=IF(R$283>=$B$215,IF(R$283<=$B$216,$B$218,0),0)	
+S290	n	0	[$$]#,##0	=IF(S$283>=$B$215,IF(S$283<=$B$216,$B$218,0),0)	
+T290	n	0	[$$]#,##0	=IF(T$283>=$B$215,IF(T$283<=$B$216,$B$218,0),0)	
+U290	n	0	[$$]#,##0	=IF(U$283>=$B$215,IF(U$283<=$B$216,$B$218,0),0)	
+V290	n	0	[$$]#,##0	=IF(V$283>=$B$215,IF(V$283<=$B$216,$B$218,0),0)	
+W290	n	0	[$$]#,##0	=IF(W$283>=$B$215,IF(W$283<=$B$216,$B$218,0),0)	
+X290	n	0	[$$]#,##0	=IF(X$283>=$B$215,IF(X$283<=$B$216,$B$218,0),0)	
+Y290	n	0	[$$]#,##0	=IF(Y$283>=$B$215,IF(Y$283<=$B$216,$B$218,0),0)	
+Z290	n	0	[$$]#,##0	=IF(Z$283>=$B$215,IF(Z$283<=$B$216,$B$218,0),0)	
+AA290	n	0	[$$]#,##0	=IF(AA$283>=$B$215,IF(AA$283<=$B$216,$B$218,0),0)	
+AB290	n	0	[$$]#,##0	=IF(AB$283>=$B$215,IF(AB$283<=$B$216,$B$218,0),0)	
+AC290	n	0	[$$]#,##0	=IF(AC$283>=$B$215,IF(AC$283<=$B$216,$B$218,0),0)	
+AD290	n	0	[$$]#,##0	=IF(AD$283>=$B$215,IF(AD$283<=$B$216,$B$218,0),0)	
+AE290	n	0	[$$]#,##0	=IF(AE$283>=$B$215,IF(AE$283<=$B$216,$B$218,0),0)	
+AF290	n	0	[$$]#,##0	=IF(AF$283>=$B$215,IF(AF$283<=$B$216,$B$218,0),0)	
+AG290	n	0	[$$]#,##0	=IF(AG$283>=$B$215,IF(AG$283<=$B$216,$B$218,0),0)	
+AH290	n	0	[$$]#,##0	=IF(AH$283>=$B$215,IF(AH$283<=$B$216,$B$218,0),0)	
+AI290	n	0	[$$]#,##0	=IF(AI$283>=$B$215,IF(AI$283<=$B$216,$B$218,0),0)	
+AJ290	n	0	[$$]#,##0	=IF(AJ$283>=$B$215,IF(AJ$283<=$B$216,$B$218,0),0)	
+AK290	n	0	[$$]#,##0	=IF(AK$283>=$B$215,IF(AK$283<=$B$216,$B$218,0),0)	
+A291	s	Total Variable costs			
+B291	n	0	[$$]#,##0	=SUM(B289:B290)	
+C291	n	0	[$$]#,##0	=SUM(C289:C290)	
+D291	n	142613.1148	[$$]#,##0	=SUM(D289:D290)	
+E291	n	285226.2295	[$$]#,##0	=SUM(E289:E290)	
+F291	n	285226.2295	[$$]#,##0	=SUM(F289:F290)	
+G291	n	285226.2295	[$$]#,##0	=SUM(G289:G290)	
+H291	n	285226.2295	[$$]#,##0	=SUM(H289:H290)	
+M291	n	285226.2295	[$$]#,##0	=SUM(M289:M290)	
+N291	n	285226.2295	[$$]#,##0	=SUM(N289:N290)	
+O291	n	285226.2295	[$$]#,##0	=SUM(O289:O290)	
+P291	n	285226.2295	[$$]#,##0	=SUM(P289:P290)	
+Q291	n	0	[$$]#,##0	=SUM(Q289:Q290)	
+R291	n	0	[$$]#,##0	=SUM(R289:R290)	
+S291	n	0	[$$]#,##0	=SUM(S289:S290)	
+T291	n	0	[$$]#,##0	=SUM(T289:T290)	
+U291	n	0	[$$]#,##0	=SUM(U289:U290)	
+V291	n	0	[$$]#,##0	=SUM(V289:V290)	
+W291	n	0	[$$]#,##0	=SUM(W289:W290)	
+X291	n	0	[$$]#,##0	=SUM(X289:X290)	
+Y291	n	0	[$$]#,##0	=SUM(Y289:Y290)	
+Z291	n	0	[$$]#,##0	=SUM(Z289:Z290)	
+AA291	n	0	[$$]#,##0	=SUM(AA289:AA290)	
+AB291	n	0	[$$]#,##0	=SUM(AB289:AB290)	
+AC291	n	0	[$$]#,##0	=SUM(AC289:AC290)	
+AD291	n	0	[$$]#,##0	=SUM(AD289:AD290)	
+AE291	n	0	[$$]#,##0	=SUM(AE289:AE290)	
+AF291	n	0	[$$]#,##0	=SUM(AF289:AF290)	
+AG291	n	0	[$$]#,##0	=SUM(AG289:AG290)	
+AH291	n	0	[$$]#,##0	=SUM(AH289:AH290)	
+AI291	n	0	[$$]#,##0	=SUM(AI289:AI290)	
+AJ291	n	0	[$$]#,##0	=SUM(AJ289:AJ290)	
+AK291	n	0	[$$]#,##0	=SUM(AK289:AK290)	
+A292	s	Total costs			
+B292	n	0	[$$]#,##0	=B288+B291	
+C292	n	130000	[$$]#,##0	=C288+C291	
+D292	n	422613.1148	[$$]#,##0	=D288+D291	
+E292	n	565226.2295	[$$]#,##0	=E288+E291	
+F292	n	565226.2295	[$$]#,##0	=F288+F291	
+G292	n	565226.2295	[$$]#,##0	=G288+G291	
+H292	n	565226.2295	[$$]#,##0	=H288+H291	
+M292	n	565226.2295	[$$]#,##0	=M288+M291	
+N292	n	565226.2295	[$$]#,##0	=N288+N291	
+O292	n	565226.2295	[$$]#,##0	=O288+O291	
+P292	n	565226.2295	[$$]#,##0	=P288+P291	
+Q292	n	0	[$$]#,##0	=Q288+Q291	
+R292	n	0	[$$]#,##0	=R288+R291	
+S292	n	0	[$$]#,##0	=S288+S291	
+T292	n	0	[$$]#,##0	=T288+T291	
+U292	n	0	[$$]#,##0	=U288+U291	
+V292	n	0	[$$]#,##0	=V288+V291	
+W292	n	0	[$$]#,##0	=W288+W291	
+X292	n	0	[$$]#,##0	=X288+X291	
+Y292	n	0	[$$]#,##0	=Y288+Y291	
+Z292	n	0	[$$]#,##0	=Z288+Z291	
+AA292	n	0	[$$]#,##0	=AA288+AA291	
+AB292	n	0	[$$]#,##0	=AB288+AB291	
+AC292	n	0	[$$]#,##0	=AC288+AC291	
+AD292	n	0	[$$]#,##0	=AD288+AD291	
+AE292	n	0	[$$]#,##0	=AE288+AE291	
+AF292	n	0	[$$]#,##0	=AF288+AF291	
+AG292	n	0	[$$]#,##0	=AG288+AG291	
+AH292	n	0	[$$]#,##0	=AH288+AH291	
+AI292	n	0	[$$]#,##0	=AI288+AI291	
+AJ292	n	0	[$$]#,##0	=AJ288+AJ291	
+AK292	n	0	[$$]#,##0	=AK288+AK291	
+A293	s	Total costs (if successful) discounted			
+B293	n	0	[$$]#,##0	=B288 + B291	
+C293	n	130000	[$$]#,##0	=C288*(1-$B$169)^(C$283-1) + C291*(1-$B$199)^(C$283-1)	
+D293	n	405708.5902	[$$]#,##0	=D288*(1-$B$169)^(D$283-1) + D291*(1-$B$199)^(D$283-1)	
+E293	n	520912.4931	[$$]#,##0	=E288*(1-$B$169)^(E$283-1) + E291*(1-$B$199)^(E$283-1)	
+F293	n	500075.9934	[$$]#,##0	=F288*(1-$B$169)^(F$283-1) + F291*(1-$B$199)^(F$283-1)	
+G293	n	480072.9537	[$$]#,##0	=G288*(1-$B$169)^(G$283-1) + G291*(1-$B$199)^(G$283-1)	
+H293	n	460870.0355	[$$]#,##0	=H288*(1-$B$169)^(H$283-1) + H291*(1-$B$199)^(H$283-1)	
+M293	n	442435.2341	[$$]#,##0	=M288*(1-$B$169)^(M$283-1) + M291*(1-$B$199)^(M$283-1)	
+N293	n	424737.8247	[$$]#,##0	=N288*(1-$B$169)^(N$283-1) + N291*(1-$B$199)^(N$283-1)	
+O293	n	407748.3117	[$$]#,##0	=O288*(1-$B$169)^(O$283-1) + O291*(1-$B$199)^(O$283-1)	
+P293	n	391438.3793	[$$]#,##0	=P288*(1-$B$169)^(P$283-1) + P291*(1-$B$199)^(P$283-1)	
+Q293	n	0	[$$]#,##0	=Q288*(1-$B$169)^(Q$283-1) + Q291*(1-$B$199)^(Q$283-1)	
+R293	n	0	[$$]#,##0	=R288*(1-$B$169)^(R$283-1) + R291*(1-$B$199)^(R$283-1)	
+S293	n	0	[$$]#,##0	=S288*(1-$B$169)^(S$283-1) + S291*(1-$B$199)^(S$283-1)	
+T293	n	0	[$$]#,##0	=T288*(1-$B$169)^(T$283-1) + T291*(1-$B$199)^(T$283-1)	
+U293	n	0	[$$]#,##0	=U288*(1-$B$169)^(U$283-1) + U291*(1-$B$199)^(U$283-1)	
+V293	n	0	[$$]#,##0	=V288*(1-$B$169)^(V$283-1) + V291*(1-$B$199)^(V$283-1)	
+W293	n	0	[$$]#,##0	=W288*(1-$B$169)^(W$283-1) + W291*(1-$B$199)^(W$283-1)	
+X293	n	0	[$$]#,##0	=X288*(1-$B$169)^(X$283-1) + X291*(1-$B$199)^(X$283-1)	
+Y293	n	0	[$$]#,##0	=Y288*(1-$B$169)^(Y$283-1) + Y291*(1-$B$199)^(Y$283-1)	
+Z293	n	0	[$$]#,##0	=Z288*(1-$B$169)^(Z$283-1) + Z291*(1-$B$199)^(Z$283-1)	
+AA293	n	0	[$$]#,##0	=AA288*(1-$B$169)^(AA$283-1) + AA291*(1-$B$199)^(AA$283-1)	
+AB293	n	0	[$$]#,##0	=AB288*(1-$B$169)^(AB$283-1) + AB291*(1-$B$199)^(AB$283-1)	
+AC293	n	0	[$$]#,##0	=AC288*(1-$B$169)^(AC$283-1) + AC291*(1-$B$199)^(AC$283-1)	
+AD293	n	0	[$$]#,##0	=AD288*(1-$B$169)^(AD$283-1) + AD291*(1-$B$199)^(AD$283-1)	
+AE293	n	0	[$$]#,##0	=AE288*(1-$B$169)^(AE$283-1) + AE291*(1-$B$199)^(AE$283-1)	
+AF293	n	0	[$$]#,##0	=AF288*(1-$B$169)^(AF$283-1) + AF291*(1-$B$199)^(AF$283-1)	
+AG293	n	0	[$$]#,##0	=AG288*(1-$B$169)^(AG$283-1) + AG291*(1-$B$199)^(AG$283-1)	
+AH293	n	0	[$$]#,##0	=AH288*(1-$B$169)^(AH$283-1) + AH291*(1-$B$199)^(AH$283-1)	
+AI293	n	0	[$$]#,##0	=AI288*(1-$B$169)^(AI$283-1) + AI291*(1-$B$199)^(AI$283-1)	
+AJ293	n	0	[$$]#,##0	=AJ288*(1-$B$169)^(AJ$283-1) + AJ291*(1-$B$199)^(AJ$283-1)	
+AK293	n	0	[$$]#,##0	=AK288/$B$169*(1-$B$169)^(AK$283-1) + AK291/$B$169*(1-$B$199)^(AK$283-1)	
+A294	s	NPV total costs, if charity successful			
+B294	n	4163999.816	[$$]#,##0	=SUM(B293:AK293)	
+C294	s	$		=IF(ROUND(B294,0)=ROUND(B228,0),"$","ERROR please check formulas are corect")	
+A296	s	Total fixed costs (if unsuccessful)			
+B296	n	0	[$$]#,##0	=IF(B283>$B$151,0,B288)	
+C296	n	130000	[$$]#,##0	=IF(C283>$B$151,0,C288)	
+D296	n	280000	[$$]#,##0	=IF(D283>$B$151,0,D288)	
+E296	n	280000	[$$]#,##0	=IF(E283>$B$151,0,E288)	
+F296	n	280000	[$$]#,##0	=IF(F283>$B$151,0,F288)	
+G296	n	0	[$$]#,##0	=IF(G283>$B$151,0,G288)	
+H296	n	0	[$$]#,##0	=IF(H283>$B$151,0,H288)	
+M296	n	0	[$$]#,##0	=IF(M283>$B$151,0,M288)	
+N296	n	0	[$$]#,##0	=IF(N283>$B$151,0,N288)	
+O296	n	0	[$$]#,##0	=IF(O283>$B$151,0,O288)	
+P296	n	0	[$$]#,##0	=IF(P283>$B$151,0,P288)	
+Q296	n	0	[$$]#,##0	=IF(Q283>$B$151,0,Q288)	
+R296	n	0	[$$]#,##0	=IF(R283>$B$151,0,R288)	
+S296	n	0	[$$]#,##0	=IF(S283>$B$151,0,S288)	
+T296	n	0	[$$]#,##0	=IF(T283>$B$151,0,T288)	
+U296	n	0	[$$]#,##0	=IF(U283>$B$151,0,U288)	
+V296	n	0	[$$]#,##0	=IF(V283>$B$151,0,V288)	
+W296	n	0	[$$]#,##0	=IF(W283>$B$151,0,W288)	
+X296	n	0	[$$]#,##0	=IF(X283>$B$151,0,X288)	
+Y296	n	0	[$$]#,##0	=IF(Y283>$B$151,0,Y288)	
+Z296	n	0	[$$]#,##0	=IF(Z283>$B$151,0,Z288)	
+AA296	n	0	[$$]#,##0	=IF(AA283>$B$151,0,AA288)	
+AB296	n	0	[$$]#,##0	=IF(AB283>$B$151,0,AB288)	
+AC296	n	0	[$$]#,##0	=IF(AC283>$B$151,0,AC288)	
+AD296	n	0	[$$]#,##0	=IF(AD283>$B$151,0,AD288)	
+AE296	n	0	[$$]#,##0	=IF(AE283>$B$151,0,AE288)	
+AF296	n	0	[$$]#,##0	=IF(AF283>$B$151,0,AF288)	
+AG296	n	0	[$$]#,##0	=IF(AG283>$B$151,0,AG288)	
+A297	s	Total variable costs (if unsuccessful)			
+B297	n	0	[$$]#,##0	=IF(B$283>$B$151,0,$B$152*B291)	
+C297	n	0	[$$]#,##0	=IF(C$283>$B$151,0,$B$152*C291)	
+D297	n	57045.2459	[$$]#,##0	=IF(D$283>$B$151,0,$B$152*D291)	
+E297	n	114090.4918	[$$]#,##0	=IF(E$283>$B$151,0,$B$152*E291)	
+F297	n	114090.4918	[$$]#,##0	=IF(F$283>$B$151,0,$B$152*F291)	
+G297	n	0	[$$]#,##0	=IF(G$283>$B$151,0,$B$152*G291)	
+H297	n	0	[$$]#,##0	=IF(H$283>$B$151,0,$B$152*H291)	
+M297	n	0	[$$]#,##0	=IF(M$283>$B$151,0,$B$152*M291)	
+N297	n	0	[$$]#,##0	=IF(N$283>$B$151,0,$B$152*N291)	
+O297	n	0	[$$]#,##0	=IF(O$283>$B$151,0,$B$152*O291)	
+P297	n	0	[$$]#,##0	=IF(P$283>$B$151,0,$B$152*P291)	
+Q297	n	0	[$$]#,##0	=IF(Q$283>$B$151,0,$B$152*Q291)	
+R297	n	0	[$$]#,##0	=IF(R$283>$B$151,0,$B$152*R291)	
+S297	n	0	[$$]#,##0	=IF(S$283>$B$151,0,$B$152*S291)	
+T297	n	0	[$$]#,##0	=IF(T$283>$B$151,0,$B$152*T291)	
+U297	n	0	[$$]#,##0	=IF(U$283>$B$151,0,$B$152*U291)	
+V297	n	0	[$$]#,##0	=IF(V$283>$B$151,0,$B$152*V291)	
+W297	n	0	[$$]#,##0	=IF(W$283>$B$151,0,$B$152*W291)	
+X297	n	0	[$$]#,##0	=IF(X$283>$B$151,0,$B$152*X291)	
+Y297	n	0	[$$]#,##0	=IF(Y$283>$B$151,0,$B$152*Y291)	
+Z297	n	0	[$$]#,##0	=IF(Z$283>$B$151,0,$B$152*Z291)	
+AA297	n	0	[$$]#,##0	=IF(AA$283>$B$151,0,$B$152*AA291)	
+AB297	n	0	[$$]#,##0	=IF(AB$283>$B$151,0,$B$152*AB291)	
+AC297	n	0	[$$]#,##0	=IF(AC$283>$B$151,0,$B$152*AC291)	
+AD297	n	0	[$$]#,##0	=IF(AD$283>$B$151,0,$B$152*AD291)	
+AE297	n	0	[$$]#,##0	=IF(AE$283>$B$151,0,$B$152*AE291)	
+AF297	n	0	[$$]#,##0	=IF(AF$283>$B$151,0,$B$152*AF291)	
+AG297	n	0	[$$]#,##0	=IF(AG$283>$B$151,0,$B$152*AG291)	
+A298	s	Total costs (if unsuccessful)			
+B298	n	0	[$$]#,##0	=SUM(B296:B297)	
+C298	n	130000	[$$]#,##0	=SUM(C296:C297)	
+D298	n	337045.2459	[$$]#,##0	=SUM(D296:D297)	
+E298	n	394090.4918	[$$]#,##0	=SUM(E296:E297)	
+F298	n	394090.4918	[$$]#,##0	=SUM(F296:F297)	
+G298	n	0	[$$]#,##0	=SUM(G296:G297)	
+H298	n	0	[$$]#,##0	=SUM(H296:H297)	
+M298	n	0	[$$]#,##0	=SUM(M296:M297)	
+N298	n	0	[$$]#,##0	=SUM(N296:N297)	
+O298	n	0	[$$]#,##0	=SUM(O296:O297)	
+P298	n	0	[$$]#,##0	=SUM(P296:P297)	
+Q298	n	0	[$$]#,##0	=SUM(Q296:Q297)	
+R298	n	0	[$$]#,##0	=SUM(R296:R297)	
+S298	n	0	[$$]#,##0	=SUM(S296:S297)	
+T298	n	0	[$$]#,##0	=SUM(T296:T297)	
+U298	n	0	[$$]#,##0	=SUM(U296:U297)	
+V298	n	0	[$$]#,##0	=SUM(V296:V297)	
+W298	n	0	[$$]#,##0	=SUM(W296:W297)	
+X298	n	0	[$$]#,##0	=SUM(X296:X297)	
+Y298	n	0	[$$]#,##0	=SUM(Y296:Y297)	
+Z298	n	0	[$$]#,##0	=SUM(Z296:Z297)	
+AA298	n	0	[$$]#,##0	=SUM(AA296:AA297)	
+AB298	n	0	[$$]#,##0	=SUM(AB296:AB297)	
+AC298	n	0	[$$]#,##0	=SUM(AC296:AC297)	
+AD298	n	0	[$$]#,##0	=SUM(AD296:AD297)	
+AE298	n	0	[$$]#,##0	=SUM(AE296:AE297)	
+AF298	n	0	[$$]#,##0	=SUM(AF296:AF297)	
+AG298	n	0	[$$]#,##0	=SUM(AG296:AG297)	
+AH298	n	0	[$$]#,##0	=SUM(AH296:AH297)	
+AI298	n	0	[$$]#,##0	=SUM(AI296:AI297)	
+AJ298	n	0	[$$]#,##0	=SUM(AJ296:AJ297)	
+AK298	n	0	[$$]#,##0	=SUM(AK296:AK297)	
+A299	s	Total costs (if unsuccessful) disocunted			
+B299	n	0	[$$]#,##0	=B296*(1-$B$169)^(B$283-1) + B297*(1-$B$199)^(B$283-1)	
+C299	n	130000	[$$]#,##0	=C296*(1-$B$169)^(C$283-1) + C297*(1-$B$199)^(C$283-1)	
+D299	n	323563.4361	[$$]#,##0	=D296*(1-$B$169)^(D$283-1) + D297*(1-$B$199)^(D$283-1)	
+E299	n	363193.7972	[$$]#,##0	=E296*(1-$B$169)^(E$283-1) + E297*(1-$B$199)^(E$283-1)	
+F299	n	348666.0454	[$$]#,##0	=F296*(1-$B$169)^(F$283-1) + F297*(1-$B$199)^(F$283-1)	
+G299	n	0	[$$]#,##0	=G296*(1-$B$169)^(G$283-1) + G297*(1-$B$199)^(G$283-1)	
+H299	n	0	[$$]#,##0	=H296*(1-$B$169)^(H$283-1) + H297*(1-$B$199)^(H$283-1)	
+M299	n	0	[$$]#,##0	=M296*(1-$B$169)^(M$283-1) + M297*(1-$B$199)^(M$283-1)	
+N299	n	0	[$$]#,##0	=N296*(1-$B$169)^(N$283-1) + N297*(1-$B$199)^(N$283-1)	
+O299	n	0	[$$]#,##0	=O296*(1-$B$169)^(O$283-1) + O297*(1-$B$199)^(O$283-1)	
+P299	n	0	[$$]#,##0	=P296*(1-$B$169)^(P$283-1) + P297*(1-$B$199)^(P$283-1)	
+Q299	n	0	[$$]#,##0	=Q296*(1-$B$169)^(Q$283-1) + Q297*(1-$B$199)^(Q$283-1)	
+R299	n	0	[$$]#,##0	=R296*(1-$B$169)^(R$283-1) + R297*(1-$B$199)^(R$283-1)	
+S299	n	0	[$$]#,##0	=S296*(1-$B$169)^(S$283-1) + S297*(1-$B$199)^(S$283-1)	
+T299	n	0	[$$]#,##0	=T296*(1-$B$169)^(T$283-1) + T297*(1-$B$199)^(T$283-1)	
+U299	n	0	[$$]#,##0	=U296*(1-$B$169)^(U$283-1) + U297*(1-$B$199)^(U$283-1)	
+V299	n	0	[$$]#,##0	=V296*(1-$B$169)^(V$283-1) + V297*(1-$B$199)^(V$283-1)	
+W299	n	0	[$$]#,##0	=W296*(1-$B$169)^(W$283-1) + W297*(1-$B$199)^(W$283-1)	
+X299	n	0	[$$]#,##0	=X296*(1-$B$169)^(X$283-1) + X297*(1-$B$199)^(X$283-1)	
+Y299	n	0	[$$]#,##0	=Y296*(1-$B$169)^(Y$283-1) + Y297*(1-$B$199)^(Y$283-1)	
+Z299	n	0	[$$]#,##0	=Z296*(1-$B$169)^(Z$283-1) + Z297*(1-$B$199)^(Z$283-1)	
+AA299	n	0	[$$]#,##0	=AA296*(1-$B$169)^(AA$283-1) + AA297*(1-$B$199)^(AA$283-1)	
+AB299	n	0	[$$]#,##0	=AB296*(1-$B$169)^(AB$283-1) + AB297*(1-$B$199)^(AB$283-1)	
+AC299	n	0	[$$]#,##0	=AC296*(1-$B$169)^(AC$283-1) + AC297*(1-$B$199)^(AC$283-1)	
+AD299	n	0	[$$]#,##0	=AD296*(1-$B$169)^(AD$283-1) + AD297*(1-$B$199)^(AD$283-1)	
+AE299	n	0	[$$]#,##0	=AE296*(1-$B$169)^(AE$283-1) + AE297*(1-$B$199)^(AE$283-1)	
+AF299	n	0	[$$]#,##0	=AF296*(1-$B$169)^(AF$283-1) + AF297*(1-$B$199)^(AF$283-1)	
+AG299	n	0	[$$]#,##0	=AG296*(1-$B$169)^(AG$283-1) + AG297*(1-$B$199)^(AG$283-1)	
+AH299	n	0	[$$]#,##0	=AH296*(1-$B$169)^(AH$283-1) + AH297*(1-$B$199)^(AH$283-1)	
+AI299	n	0	[$$]#,##0	=AI296*(1-$B$169)^(AI$283-1) + AI297*(1-$B$199)^(AI$283-1)	
+AJ299	n	0	[$$]#,##0	=AJ296*(1-$B$169)^(AJ$283-1) + AJ297*(1-$B$199)^(AJ$283-1)	
+AK299	n	0	[$$]#,##0	=AK296/$B$169*(1-$B$169)^(AK$283-1) + AK297/$B$199*(1-$B$199)^(AK$283-1)	
+A300	s	NPV total costs, if charity unsuccessful			
+B300	n	1165423.279	[$$]#,##0	=SUM(B299:AK299)	
+C300	s	$		=IF(ROUND(B300,0)=ROUND(B229,0),"$","ERROR please check formulas are corect")	
+A302	s	Impact: Period [1] – initial scaling			
+B302	n	0			
+C302	n	0	#,##0	=IF(C$283=$B$202,$B$206,IF(C$283>$B$202,IF($B$204>=C$283,B302+$B$210,0),0))	
+D302	n	115872.2255	#,##0	=IF(D$283=$B$202,$B$206,IF(D$283>$B$202,IF($B$204>=D$283,C302+$B$210,0),0))	
+E302	n	231744.451	#,##0	=IF(E$283=$B$202,$B$206,IF(E$283>$B$202,IF($B$204>=E$283,D302+$B$210,0),0))	
+F302	n	0		=IF(F$283=$B$202,$B$206,IF(F$283>$B$202,IF($B$204>=F$283,E302+$B$210,0),0))	
+G302	n	0		=IF(G$283=$B$202,$B$206,IF(G$283>$B$202,IF($B$204>=G$283,F302+$B$210,0),0))	
+H302	n	0		=IF(H$283=$B$202,$B$206,IF(H$283>$B$202,IF($B$204>=H$283,G302+$B$210,0),0))	
+M302	n	0		=IF(M$283=$B$202,$B$206,IF(M$283>$B$202,IF($B$204>=M$283,H302+$B$210,0),0))	
+N302	n	0		=IF(N$283=$B$202,$B$206,IF(N$283>$B$202,IF($B$204>=N$283,M302+$B$210,0),0))	
+O302	n	0		=IF(O$283=$B$202,$B$206,IF(O$283>$B$202,IF($B$204>=O$283,N302+$B$210,0),0))	
+P302	n	0		=IF(P$283=$B$202,$B$206,IF(P$283>$B$202,IF($B$204>=P$283,O302+$B$210,0),0))	
+Q302	n	0		=IF(Q$283=$B$202,$B$206,IF(Q$283>$B$202,IF($B$204>=Q$283,P302+$B$210,0),0))	
+R302	n	0		=IF(R$283=$B$202,$B$206,IF(R$283>$B$202,IF($B$204>=R$283,Q302+$B$210,0),0))	
+S302	n	0		=IF(S$283=$B$202,$B$206,IF(S$283>$B$202,IF($B$204>=S$283,R302+$B$210,0),0))	
+T302	n	0		=IF(T$283=$B$202,$B$206,IF(T$283>$B$202,IF($B$204>=T$283,S302+$B$210,0),0))	
+U302	n	0		=IF(U$283=$B$202,$B$206,IF(U$283>$B$202,IF($B$204>=U$283,T302+$B$210,0),0))	
+V302	n	0		=IF(V$283=$B$202,$B$206,IF(V$283>$B$202,IF($B$204>=V$283,U302+$B$210,0),0))	
+W302	n	0		=IF(W$283=$B$202,$B$206,IF(W$283>$B$202,IF($B$204>=W$283,V302+$B$210,0),0))	
+X302	n	0		=IF(X$283=$B$202,$B$206,IF(X$283>$B$202,IF($B$204>=X$283,W302+$B$210,0),0))	
+Y302	n	0		=IF(Y$283=$B$202,$B$206,IF(Y$283>$B$202,IF($B$204>=Y$283,X302+$B$210,0),0))	
+Z302	n	0		=IF(Z$283=$B$202,$B$206,IF(Z$283>$B$202,IF($B$204>=Z$283,Y302+$B$210,0),0))	
+AA302	n	0		=IF(AA$283=$B$202,$B$206,IF(AA$283>$B$202,IF($B$204>=AA$283,Z302+$B$210,0),0))	
+AB302	n	0		=IF(AB$283=$B$202,$B$206,IF(AB$283>$B$202,IF($B$204>=AB$283,AA302+$B$210,0),0))	
+AC302	n	0		=IF(AC$283=$B$202,$B$206,IF(AC$283>$B$202,IF($B$204>=AC$283,AB302+$B$210,0),0))	
+AD302	n	0		=IF(AD$283=$B$202,$B$206,IF(AD$283>$B$202,IF($B$204>=AD$283,AC302+$B$210,0),0))	
+AE302	n	0		=IF(AE$283=$B$202,$B$206,IF(AE$283>$B$202,IF($B$204>=AE$283,AD302+$B$210,0),0))	
+AF302	n	0		=IF(AF$283=$B$202,$B$206,IF(AF$283>$B$202,IF($B$204>=AF$283,AE302+$B$210,0),0))	
+AG302	n	0		=IF(AG$283=$B$202,$B$206,IF(AG$283>$B$202,IF($B$204>=AG$283,AF302+$B$210,0),0))	
+AH302	n	0		=IF(AH$283=$B$202,$B$206,IF(AH$283>$B$202,IF($B$204>=AH$283,AG302+$B$210,0),0))	
+AI302	n	0		=IF(AI$283=$B$202,$B$206,IF(AI$283>$B$202,IF($B$204>=AI$283,AH302+$B$210,0),0))	
+AJ302	n	0		=IF(AJ$283=$B$202,$B$206,IF(AJ$283>$B$202,IF($B$204>=AJ$283,AI302+$B$210,0),0))	
+AK302	n	0		=IF(AK$283=$B$202,$B$206,IF(AK$283>$B$202,IF($B$204>=AK$283,AJ302+$B$210,0),0))	
+A303	s	Impact: Period [2] – running at scale			
+B303	n	0			
+C303	n	0		=IF(C$283>=$B$215,IF(C$283<=$B$216,$B$219,0),0)	
+D303	n	0		=IF(D$283>=$B$215,IF(D$283<=$B$216,$B$219,0),0)	
+E303	n	0		=IF(E$283>=$B$215,IF(E$283<=$B$216,$B$219,0),0)	
+F303	n	231744.451	#,##0	=IF(F$283>=$B$215,IF(F$283<=$B$216,$B$219,0),0)	
+G303	n	231744.451	#,##0	=IF(G$283>=$B$215,IF(G$283<=$B$216,$B$219,0),0)	
+H303	n	231744.451	#,##0	=IF(H$283>=$B$215,IF(H$283<=$B$216,$B$219,0),0)	
+M303	n	231744.451	#,##0	=IF(M$283>=$B$215,IF(M$283<=$B$216,$B$219,0),0)	
+N303	n	231744.451	#,##0	=IF(N$283>=$B$215,IF(N$283<=$B$216,$B$219,0),0)	
+O303	n	231744.451	#,##0	=IF(O$283>=$B$215,IF(O$283<=$B$216,$B$219,0),0)	
+P303	n	231744.451	#,##0	=IF(P$283>=$B$215,IF(P$283<=$B$216,$B$219,0),0)	
+Q303	n	0		=IF(Q$283>=$B$215,IF(Q$283<=$B$216,$B$219,0),0)	
+R303	n	0		=IF(R$283>=$B$215,IF(R$283<=$B$216,$B$219,0),0)	
+S303	n	0		=IF(S$283>=$B$215,IF(S$283<=$B$216,$B$219,0),0)	
+T303	n	0		=IF(T$283>=$B$215,IF(T$283<=$B$216,$B$219,0),0)	
+U303	n	0		=IF(U$283>=$B$215,IF(U$283<=$B$216,$B$219,0),0)	
+V303	n	0		=IF(V$283>=$B$215,IF(V$283<=$B$216,$B$219,0),0)	
+W303	n	0		=IF(W$283>=$B$215,IF(W$283<=$B$216,$B$219,0),0)	
+X303	n	0		=IF(X$283>=$B$215,IF(X$283<=$B$216,$B$219,0),0)	
+Y303	n	0		=IF(Y$283>=$B$215,IF(Y$283<=$B$216,$B$219,0),0)	
+Z303	n	0		=IF(Z$283>=$B$215,IF(Z$283<=$B$216,$B$219,0),0)	
+AA303	n	0		=IF(AA$283>=$B$215,IF(AA$283<=$B$216,$B$219,0),0)	
+AB303	n	0		=IF(AB$283>=$B$215,IF(AB$283<=$B$216,$B$219,0),0)	
+AC303	n	0		=IF(AC$283>=$B$215,IF(AC$283<=$B$216,$B$219,0),0)	
+AD303	n	0		=IF(AD$283>=$B$215,IF(AD$283<=$B$216,$B$219,0),0)	
+AE303	n	0		=IF(AE$283>=$B$215,IF(AE$283<=$B$216,$B$219,0),0)	
+AF303	n	0		=IF(AF$283>=$B$215,IF(AF$283<=$B$216,$B$219,0),0)	
+AG303	n	0		=IF(AG$283>=$B$215,IF(AG$283<=$B$216,$B$219,0),0)	
+AH303	n	0		=IF(AH$283>=$B$215,IF(AH$283<=$B$216,$B$219,0),0)	
+AI303	n	0		=IF(AI$283>=$B$215,IF(AI$283<=$B$216,$B$219,0),0)	
+AJ303	n	0		=IF(AJ$283>=$B$215,IF(AJ$283<=$B$216,$B$219,0),0)	
+AK303	n	0		=IF(AK$283>=$B$215,IF(AK$283<=$B$216,$B$219,0),0)	
+A304	s	Total impact			
+B304	n	0	#,##0	=SUM(B302:B303)	
+C304	n	0	#,##0	=SUM(C302:C303)	
+D304	n	115872.2255	#,##0	=SUM(D302:D303)	
+E304	n	231744.451	#,##0	=SUM(E302:E303)	
+F304	n	231744.451	#,##0	=SUM(F302:F303)	
+G304	n	231744.451	#,##0	=SUM(G302:G303)	
+H304	n	231744.451	#,##0	=SUM(H302:H303)	
+M304	n	231744.451	#,##0	=SUM(M302:M303)	
+N304	n	231744.451	#,##0	=SUM(N302:N303)	
+O304	n	231744.451	#,##0	=SUM(O302:O303)	
+P304	n	231744.451	#,##0	=SUM(P302:P303)	
+Q304	n	0	#,##0	=SUM(Q302:Q303)	
+R304	n	0	#,##0	=SUM(R302:R303)	
+S304	n	0	#,##0	=SUM(S302:S303)	
+T304	n	0	#,##0	=SUM(T302:T303)	
+U304	n	0	#,##0	=SUM(U302:U303)	
+V304	n	0	#,##0	=SUM(V302:V303)	
+W304	n	0	#,##0	=SUM(W302:W303)	
+X304	n	0	#,##0	=SUM(X302:X303)	
+Y304	n	0	#,##0	=SUM(Y302:Y303)	
+Z304	n	0	#,##0	=SUM(Z302:Z303)	
+AA304	n	0	#,##0	=SUM(AA302:AA303)	
+AB304	n	0	#,##0	=SUM(AB302:AB303)	
+AC304	n	0	#,##0	=SUM(AC302:AC303)	
+AD304	n	0	#,##0	=SUM(AD302:AD303)	
+AE304	n	0	#,##0	=SUM(AE302:AE303)	
+AF304	n	0	#,##0	=SUM(AF302:AF303)	
+AG304	n	0	#,##0	=SUM(AG302:AG303)	
+AH304	n	0	#,##0	=SUM(AH302:AH303)	
+AI304	n	0	#,##0	=SUM(AI302:AI303)	
+AJ304	n	0	#,##0	=SUM(AJ302:AJ303)	
+AK304	n	0	#,##0	=SUM(AK302:AK303)	
+A305	s	Total impact, discounted			
+B305	n	0			
+C305	n	0	#,##0	=C304*(1-$B$200)^(C$283-1)	
+D305	n	115408.7366	#,##0	=D304*(1-$B$200)^(D$283-1)	
+E305	n	229894.2033	#,##0	=E304*(1-$B$200)^(E$283-1)	
+F305	n	228974.6265	#,##0	=F304*(1-$B$200)^(F$283-1)	
+G305	n	228058.728	#,##0	=G304*(1-$B$200)^(G$283-1)	
+H305	n	227146.4931	#,##0	=H304*(1-$B$200)^(H$283-1)	
+M305	n	226237.9071	#,##0	=M304*(1-$B$200)^(M$283-1)	
+N305	n	225332.9555	#,##0	=N304*(1-$B$200)^(N$283-1)	
+O305	n	224431.6237	#,##0	=O304*(1-$B$200)^(O$283-1)	
+P305	n	223533.8972	#,##0	=P304*(1-$B$200)^(P$283-1)	
+Q305	n	0	#,##0	=Q304*(1-$B$200)^(Q$283-1)	
+R305	n	0	#,##0	=R304*(1-$B$200)^(R$283-1)	
+S305	n	0	#,##0	=S304*(1-$B$200)^(S$283-1)	
+T305	n	0	#,##0	=T304*(1-$B$200)^(T$283-1)	
+U305	n	0	#,##0	=U304*(1-$B$200)^(U$283-1)	
+V305	n	0	#,##0	=V304*(1-$B$200)^(V$283-1)	
+W305	n	0	#,##0	=W304*(1-$B$200)^(W$283-1)	
+X305	n	0	#,##0	=X304*(1-$B$200)^(X$283-1)	
+Y305	n	0	#,##0	=Y304*(1-$B$200)^(Y$283-1)	
+Z305	n	0	#,##0	=Z304*(1-$B$200)^(Z$283-1)	
+AA305	n	0	#,##0	=AA304*(1-$B$200)^(AA$283-1)	
+AB305	n	0	#,##0	=AB304*(1-$B$200)^(AB$283-1)	
+AC305	n	0	#,##0	=AC304*(1-$B$200)^(AC$283-1)	
+AD305	n	0	#,##0	=AD304*(1-$B$200)^(AD$283-1)	
+AE305	n	0	#,##0	=AE304*(1-$B$200)^(AE$283-1)	
+AF305	n	0	#,##0	=AF304*(1-$B$200)^(AF$283-1)	
+AG305	n	0	#,##0	=AG304*(1-$B$200)^(AG$283-1)	
+AH305	n	0	#,##0	=AH304*(1-$B$200)^(AH$283-1)	
+AI305	n	0	#,##0	=AI304*(1-$B$200)^(AI$283-1)	
+AJ305	n	0	#,##0	=AJ304*(1-$B$200)^(AJ$283-1)	
+AK305	n	0	#,##0	=AK304/$B$200*(1-$B$200)^(AK$283-1) 	
+A306	s	Total impact, NPV			
+B306	n	1929019.171	#,##0	=SUM(B305:AK305)	
+C306	s	CO2e		=IF(ROUND(B306,0)=ROUND(B234,0),$B$6,"ERROR please check formulas are corect")	
+E308	s	Average of the top 5 locations	#,##0		
+A309	s	Result 3 – cost effectiveness, assume sucess			
+F309	s	500 kilns			
+M309	s	1000 kilns			
+A310	s	R3: Total cost, assume success			
+B310	n	4163999.816	[$$]#,##0	=B$294	
+C310	s	$			
+F310	s	GWP-20			
+G310	s	GWP-100			
+M310	s	GWP-20			
+N310	s	GWP-100			
+A311	s	R3: Total reach of charity, assume success (not discounted)			
+B311	n	4250	#,##0	=SUM(B$291:AG$291)/B$33	
+C311	s	kiln reached		=$B$5&" reached"	
+E311	s	IND-Uttar Pradesh			
+F311	n	4.60237096521777	[$$]#,##0.00		
+G311	n	2.15860986672842	[$$]#,##0.00		
+M311	n	3.38868261088024	[$$]#,##0.00		
+N311	n	1.58936421560512	[$$]#,##0.00		
+A312	s	R3: Total impact, assume success			
+B312	n	1929019.171	#,##0	=B$306	
+C312	s	CO2e		=$B$6	
+E312	s	IND-Bihar			
+F312	n	4.50230753049262	[$$]#,##0.00		
+G312	n	2.11167798767546	[$$]#,##0.00		
+M312	n	3.31500684162985	[$$]#,##0.00		
+N312	n	1.55480871287737	[$$]#,##0.00		
+A313	s	R3: Cost effectiveness per year, assume success (Impact/$1000)			
+B313	n	463.2611086	#,##0	=B312/(B310/1000)	
+C313	s	CO2e/$1000		=$B$6&"/$1000"	
+E313	s	PAK-Punjab			
+F313	n	3.534638217305	[$$]#,##0.00		
+G313	n	1.65782049922803	[$$]#,##0.00		
+M313	n	2.41442410343281	[$$]#,##0.00		
+N313	n	1.13241625490969	[$$]#,##0.00		
+A314	s	R3: Cost effectiveness per year, assume success ($/Impact)			
+B314	n	2.158609867	[$$]#,##0.0	=B310/B312	
+C314	s	$/CO2e		="$/"&$B$6	
+E314	s	IND-Haryana			
+F314	n	4.5592254715636	[$$]#,##0.00		
+G314	n	2.13837371257861	[$$]#,##0.00		
+M314	n	3.35691498823776	[$$]#,##0.00		
+N314	n	1.57446452494637	[$$]#,##0.00		
+E315	s	IND-Punjab			
+F315	n	4.69230412934721	[$$]#,##0.00		
+G315	n	2.2007904334196	[$$]#,##0.00		
+M315	n	3.45489955682615	[$$]#,##0.00		
+N315	n	1.62042137156749	[$$]#,##0.00		
+A317	s	** Result 4 – cost effectiveness FINAL RESULT **			
+F317	n	4.378169263	[$$]#,##0.00	=AVERAGE(F311:F315)	
+G317	n	2.0534545	[$$]#,##0.00	=AVERAGE(G311:G315)	
+I317	s	#DIV/0!		=AVERAGE(I311:I315)	
+J317	s	#DIV/0!		=AVERAGE(J311:J315)	
+K317	s	#DIV/0!		=AVERAGE(K311:K315)	
+L317	s	#DIV/0!		=AVERAGE(L311:L315)	
+M317	n	3.18598562	[$$]#,##0.00	=AVERAGE(M311:M315)	
+N317	n	1.494295016	[$$]#,##0.00	=AVERAGE(N311:N315)	
+A318	s	R4: Total cost (per successful charity)			
+B318	n	4163999.816	[$$]#,##0	=B$294+((1-B$150)/B$150)*B$300	
+C318	s	$			
+A319	s	R4: Total impact			
+B319	n	1929019.171	#,##0	=B$306	
+C319	s	CO2e		=$B$6	
+A320	s	R4: Cost effectiveness per year (Impact/$1000)			
+B320	n	463.2611086	#,##0	=B319/(B318/1000)	
+C320	s	CO2e/$1000		=$B$6&"/$1000"	
+A321	s	R4: Cost effectiveness per year ($/Impact)			
+B321	n	2.158609867	[$$]#,##0.0	=B318/B319	
+C321	s	$/CO2e		="$/"&$B$6	

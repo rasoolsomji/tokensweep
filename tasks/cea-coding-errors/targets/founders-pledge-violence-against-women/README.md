@@ -25,4 +25,4 @@ The two tabs do not read each other, and most rows of Sheet2 sit two rows higher
 - The best guess total, 1.214, is typed into the formulas of `targets/founders-pledge-violence-prevention`, which compares interventions against VAWG. Nothing recalculates there when this workbook changes.
 - "CE" in the notes is Charity Entrepreneurship.
 - `recalc.py` reproduces all 419 formulas exactly.
-- The one spreadsheet this workbook cites, Charity Entrepreneurship's VAWG CEA (behind `Sheet1!G18` and `Sheet2!G16`), is public but **no copy of it is kept here**; `sources/README.md` has its address. A typed value whose row cites it cannot be checked against its source: do not call it stale or mistyped on the ground that `whence.py` finds nothing.
+- The one spreadsheet this workbook cites, Charity Entrepreneurship's VAWG CEA (behind `Sheet1!G18` and `Sheet2!G16`), is a target of its own, `targets/aim-violence-against-women`, so its snapshot is there and not in `sources/`. `whence.py` does not search it: compare values cited to it by hand.

@@ -1,0 +1,30 @@
+# Notes: Intensity of worms
+
+- **B4**: This approach may be preferred with many plausible assumptions, for example, if one believes all types of infections are ~equally impactful.
+- **H4**: This approach may be preferred in certain cases, for example, if one believed all of the effect was due to a single infection type but was uncertain which (so applied equal weights to get an expected value)
+- **G17**: Comes from GiveWell's unpublished analysis of M&K 2004 data
+- **A20**: Source: Miguel and Kremer 2004, Pg 168, Table 2. http://eml.berkeley.edu/~emiguel/pdfs/miguel_worms.pdf
+- **A24**: Sources: Cote d'Ivoire, Zambia, and Uganda from unpublished studies; Liberia, Malawi, Mozambique, [and formerly Tanzania, up in air now due to number update...] from SCI report to DFID (October 2013), Annex 1 (Pg 26). http://files.givewell.org/files/DWDA%202009/SCI/ICOSA%203rd%20Annual%20Report%202013_final.pdf
+- **K25**: S. haemotobium intensity was high here, 42.36 eggs/10 mL (heavy infection is > 49 epg).
+- **I26**: Reported as N/A but assumed to be 0 given prevalence
+- **K26**: S. haematobium is 4.27 eggs/10ml
+- **E27**: S. haematobium: 25.62%
+- **K27**: S. haematobium is 28.59 eggs/10mL
+- **E28**: S. haematobium: 10.17%
+- **K28**: S. haematobium is 1.85 eggs/10ml
+- **E29**: S. haematobium 9.7%
+- **K29**: S. haematobium is 5.96
+- **K30**: Relatively high haemotobium intensity here (19.7 eggs per 10ml)
+- **E31**: Ben R says: it's true that they didn't look for haemotobium b/c they didn't think they'd find any, but mansoni prevalence was 6.3%.
+- **K32**: S. haematobium of .024 eggs per 10 mL
+- **A33**: From MDG Baseline Impact Survey, p. 6
+- **E33**: 30.8% S. haematobium
+- **K33**: S. haematobium of 62.3 eggs/10mL
+- **K34**: S. haematobium of 5.1 epml
+- **M37**: SCI has told us that it would like to expand to Zimbabwe; we have excluded this expansion from SCI's funding gap because it is our understanding that the END Fund is already supporting deworming programs in Zimbabwe and would like to expand them. END Fund, conversation with GiveWell, October 17, 2016
+- **P39**: Treatment numbers pending
+- **N56**: We don't have data on all 2016 treatments. These numbers include February 2016 treatments in Bihar, Rajasthan, Chattisgarh, Uttar Pradesh, and Madhya Pradesh.
+- **E63**: S. Haematobium was only measured in one province where S. Haematobium was widespread, so to calculate overall prevalence of S Haematobium, the prevalence from this province is multiplied by the percentage of children dewormed overall that were located in this province. Percentage of children is calculated in the unpublished file 'GiveWell's edited Y1_District_Report to calculate percentage of treatments in Coast Province'. "Urine samples were obtained only from children in Coast Province (where Schistosoma haematobium is widespread)" P 3, Mwandawiro et al, 2013: 'Monitoring and evaluating the impact of national school-based deworming in Kenya: study design and baseline results'
+- **K63**: S. haematobium is listed as '16' under eggs per gram, but this presumably means eggs per 10 ML. However S. haematobium was only present in 16% of the population (see comment in E53). p 13, Mwandawiro et al, 2013: 'Monitoring and evaluating the impact of national school-based deworming in Kenya: study design and baseline results' (available online)
+- **A80**: Guinea is expected to receive a very small amount of funding relative to the amount of funding that will go to other countries.
+- **A81**: Cote d'Ivoire is expected to receive a very small amount of funding relative to the amount of funding that will go to other countries.

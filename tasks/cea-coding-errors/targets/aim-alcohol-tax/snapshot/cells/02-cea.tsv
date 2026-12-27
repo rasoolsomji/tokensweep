@@ -1,0 +1,623 @@
+cell	type	value	format	formula	link
+A1	s	Inputs			
+B1	s	Expected			
+C1	s	Minimum			
+D1	s	Maximum			
+E1	s	Randomized			
+F1	s	Description			
+A2	s	Fixed charity costs			
+B2	n	100000	"$"#,##0		
+C2	n	50000	"$"#,##0		
+D2	n	150000	"$"#,##0		
+E2	n	121254.8923	"$"#,##0	=NORMINV(rand(), $B2, (($D2-$C2)/(1.96*2)))	
+F2	s	Fixed costs of starting the charity. $100k set up costs assumed.			
+A3	s	Ongoing charity costs			
+B3	n	250000	"$"#,##0		
+C3	n	100000	"$"#,##0	=B3-150000	
+D3	n	400000	"$"#,##0	=B3+150000	
+E3	n	290909.928	"$"#,##0	=NORMINV(rand(), $B3, (($D3-$C3)/(1.96*2)))	
+F3	s	Costs roughly based on 4 staff members plus additional buffer.			
+A4	s	Reduced ongoing charity costs			
+B4	n	125000	"$"#,##0	=B3/2	
+C4	n	75000	"$"#,##0		
+D4	n	175000	"$"#,##0		
+E4	n	137332.4428	"$"#,##0	=NORMINV(rand(), $B4, (($D4-$C4)/(1.96*2)))	
+F4	s	Reduced costs at 50% of the normal ongoing costs, roughly aligned with point at which policy is introduced			
+A5	s	Charity years operating			
+B5	n	10			
+C5	n	5		=B5-5	
+D5	n	15		=B5+5	
+E5	n	10.74274582	#,##0	=NORMINV(rand(), $B5, (($D5-$C5)/(1.96*2)))	
+F5	s	Implementation period - from WHO CEA guidelines: https://www.who.int/choice/publications/p_2003_generalised_cea.pdf			
+A6	s	Stopping point if charity is unsuccessful			
+B6	n	5			
+C6	n	3			
+D6	n	7			
+E6	n	4.349386046	#,##0	=NORMINV(rand(), $B6, (($D6-$C6)/(1.96*2)))	
+F6	s	If after 5 years it looks unlikely the charity will be successful, we assume they will end the operation. Costs after this point will therefore be incurred probabilistically.			
+A7	s	Per capita cost of regulation			
+B7	n	0.1	"$"#,##0.00		
+C7	n	0.05	"$"#,##0.00	=B7-0.05	
+D7	n	0.15	"$"#,##0.00	=B7+0.05	
+E7	n	0.1414264111	"$"#,##0.00	=NORMINV(rand(), $B7, (($D7-$C7)/(1.96*2)))	
+F7	s	WHO best buys - https://www.ncbi.nlm.nih.gov/pubmed/30079865; https://www.who.int/nmh/publications/cost_of_inaction/en/			
+A8	s	Ongoing cost of regulation			
+B8	n	2343478.261	"$"#,##0	=B7*B24	
+E8	n	3334406.998	"$"#,##0	=E7*E24	
+F8	s	Cost of regulation per person * number of people			
+A9	s	Discount to government costs			
+B9	n	0.5	0%		
+C9	n	0.25	0%		
+D9	n	0.75	0%		
+E9	n	0.4567217175	0.00%	=NORMINV(rand(), $B9, (($D9-$C9)/(1.96*2)))	
+F9	s	Government expenditure is expected to have less counterfactual impact than philanthropic expenditure. We discount government costs at 50% in line with GiveWell's model on pesticides regulation: https://docs.google.com/spreadsheets/d/1bVbJGuzpSldE2RaPH_XieXjnIunXlwkzJ5Q9Ec8GMp4/edit#gid=2093722027			https://docs.google.com/spreadsheets/d/1bVbJGuzpSldE2RaPH_XieXjnIunXlwkzJ5Q9Ec8GMp4/edit
+A10	s	Time taken to introduce regulation			
+B10	n	7			
+C10	n	4			
+D10	n	10			
+E10	n	8.157755829	#,##0	=NORMINV(rand(), $B10, (($D10-$C10)/(1.96*2)))	
+F10	s	Assume this will take 7 years, see main report for full explanation			
+A11	s	Year at which regulation costs begin			
+B11	n	3.5	#,##0	=B10*0.5	
+E11	n	4.078877915	#,##0	=E10*0.5	
+F11	s	Assume regulatory costs will start half way between the time the charity starts and the time the regulation is eventually introduced			
+A12	s	Discount rate			
+B12	n	0.04	0.00%		
+C12	n	0.02	0.00%	=B12-0.02	
+D12	n	0.06	0.00%	=B12+0.02	
+E12	n	0.05651844566	0.00%	=NORMINV(rand(), $B12, (($D12-$C12)/(1.96*2)))	
+F12	s	Discount rate for future costs and benefits			
+A13	s	Time horizon			
+B13	n	20			
+C13	n	15			
+D13	n	25			
+E13	n	21.4533057	#,##0	=NORMINV(rand(), $B13, (($D13-$C13)/(1.96*2)))	
+F13	s	Impacts assumed to continue for 20 years after regulation introduced			
+A14	s	Counterfactual impact			
+B14	n	0.8	0.00%		
+C14	n	0.65	0.00%		
+D14	n	0.95	0.00%		
+E14	n	0.6523348694	0.00%	=NORMINV(rand(), $B14, (($D14-$C14)/(1.96*2)))	
+F14	s	This is the proportion of the impact which can be assigned to the charity which would not happen otherwise. It is quite high, as even though a lot of work has been done on this issue, it is not currently a centre stage issue and is quite difficult for organizations to get funding for it. I think it is likely that this intervention won't be introduced in many countries, so we could probably find a country where it would have large counterfactual value. However the actual figure is an intuitive assumption.			
+A15	s	Current level of alcohol consumption (litres pure alcohol per year, SSA)			
+B15	n	6.24	#,##0.00		
+C15	n	4.24	#,##0.00	=B15-2	
+D15	n	8.24	#,##0.00	=B15+2	
+E15	n	4.043975805	#,##0.00	=NORMINV(rand(), $B15, (($D15-$C15)/(1.96*2)))	
+F15	s	Our world in data: https://ourworldindata.org/alcohol-consumption			https://ourworldindata.org/alcohol-consumption
+A16	s	Trend in alcohol consumption			
+B16	n	0	0.00%		
+C16	n	-0.005	0.00%		
+D16	n	0.005	0.00%		
+E16	n	0.0004402537653	0.00%	=NORMINV(rand(), $B16, (($D16-$C16)/(1.96*2)))	
+F16	s	Chapter 3.1.6 - relatively stable in Africa: https://apps.who.int/iris/bitstream/handle/10665/274603/9789241565639-eng.pdf?ua=1. However various sources suggest that the market in Africa and other lower income areas is growing, so this may be a conservative assumption.			https://apps.who.int/iris/bitstream/handle/10665/274603/9789241565639-eng.pdf?ua=1.
+A17	s	Price elasticity of alcohol			
+B17	n	-0.5	#,##0.00		
+C17	n	-0.7	#,##0.00	=B17-0.2	
+D17	n	-0.3	#,##0.00	=B17+0.2	
+E17	n	-0.4091750613	#,##0.00	=NORMINV(rand(), $B17, (($D17-$C17)/(1.96*2)))	
+F17	s	A few sources consider 0.5 to be a good estimate, e.g. see https://davidroodman.com/david/The%20impacts%20of%20alcohol%20taxes%206.pdf			https://davidroodman.com/david/The%20impacts%20of%20alcohol%20taxes%206.pdf
+A18	s	Alcohol excise tax rate			
+B18	n	0.3670718954	0.00%	='Africa excise taxes'!E20/100	
+C18	n	0.1170718954	0.00%	=B18-0.25	
+D18	n	0.6170718954	0.00%	=B18+0.25	
+E18	n	0.4013531845	0.00%	=NORMINV(rand(), $B18, (($D18-$C18)/(1.96*2)))	
+F18	s	The average excise tax in the sub-Saharan African countries where data is available, taken from Bird and Wallace (2010)			
+A19	s	Alcohol excise tax rate increase			
+B19	n	0.5	0.00%		
+C19	n	0.3	0.00%		
+D19	n	0.7	0.00%		
+E19	n	0.529252471	0.00%	=NORMINV(rand(), $B19, (($D19-$C19)/(1.96*2)))	
+F19	s	We assume a 50% tax increase will be achieved			
+A20	s	Price increase			
+B20	n	0.1835359477	0.00%	=B18*B19	
+E20	n	0.2124171646	0.00%	=E18*E19	
+F20	s	Calculation - excise tax rate * tax rate increase			
+A21	s	New alcohol consumption level			
+B21	n	5.667367843	#,##0.00	=B15-(B15*B20*-B17)	
+E21	n	3.692490387	#,##0.00	=E15-(E15*E20*-E17)	
+F21	s	Calculation - reduction by initial level * price increase * elasticity			
+A22	s	Probability of success			
+B22	n	0.055	0.00%		
+C22	n	0.015	0.00%	=B22-0.04	
+D22	n	0.095	0.00%	=B22+0.04	
+E22	n	0.03815005267	0.00%	=NORMINV(rand(), $B22, (($D22-$C22)/(1.96*2)))	
+F22	s	The probability that the price increase will be implemented. Probability assumed low because it's difficult to get policy change passed, and there's likely to be industry resistance to this policy. See main report for further discussion.			
+A23	s	Population in SSA			
+B23	n	1078000000	#,##0		
+C23	n	970200000	#,##0	=B23-(B23/10)	
+D23	n	1185800000	#,##0	=B23+(B23/10)	
+E23	n	1084540863	#,##0	=NORMINV(rand(), $B23, (($D23-$C23)/(1.96*2)))	
+F23	s	https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZG			https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZG
+A24	s	Population affected			
+B24	n	23434782.61	#,##0	=B23/46	
+E24	n	23576975.28	#,##0	=E23/46	
+F24	s	Population of country X - average in sub Saharan Africa based on 46 countries			
+A25	s	Population growth rate			
+B25	n	0.0268	0.00%		
+C25	n	0.02144	0.00%	=B25-(B25/5)	
+D25	n	0.03216	0.00%	=B25+(B25/5)	
+E25	n	0.03016398598	0.00%	=NORMINV(rand(), $B25, (($D25-$C25)/(1.96*2)))	
+F25	s	https://data.worldbank.org/indicator/SP.POP.GROW?locations=ZG-ZF			https://data.worldbank.org/indicator/SP.POP.GROW?locations=ZG-ZF
+A26	s	Country income per capita			
+B26	n	3919	"$"#,##0		
+C26	n	3527.1	"$"#,##0	=B26-(B26/10)	
+D26	n	4310.9	"$"#,##0	=B26+(B26/10)	
+E26	n	3945.521522	"$"#,##0	=NORMINV(rand(), $B26, (($D26-$C26)/(1.96*2)))	
+F26	s	Per capita income country X in international dollars - https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD?locations=ZG			
+A27	s	Country growth rate			
+B27	n	0.026	0.00%		
+C27	n	0.0208	0.00%	=B27-(B27/5)	
+D27	n	0.0312	0.00%	=B27+(B27/5)	
+E27	n	0.02563962185	0.00%	=NORMINV(rand(), $B27, (($D27-$C27)/(1.96*2)))	
+F27	s	https://www.worldbank.org/en/region/afr/overview			https://www.worldbank.org/en/region/afr/overview
+A28	s	Years until benefits will be felt			
+B28	n	17.7419354	0	=B10*((DALYs!D50+'Economic impacts'!B53)/2)+(B10+15)*((DALYs!D51+'Economic impacts'!B54)/2)	
+E28	n	18.89969123	0	=E10*((DALYs!$D$50+'Economic impacts'!$B$53)/2)+(E10+15)*((DALYs!$D$51+'Economic impacts'!$B$54)/2)	
+F28	s	Average based on estimates of proportion of immediate vs. delayed health and economic benefits			
+A29	s	Total annual DALYs due to alcohol consumption in SSA			
+B29	n	12390193.68	#,##0	=DALYs!I48	
+C29	n	8260129.123	#,##0	=B29-(B29/3)	
+D29	n	16520258.25	#,##0	=B29+(B29/3)	
+E29	n	14025667.55	#,##0	=NORMINV(rand(), $B29, (($D29-$C29)/(1.96*2)))	
+F29	s	Total DALYs due to alcohol use in SSA - GBD 2017			
+A30	s	Total annual DALYs due to alcohol consumption in country X			
+B30	n	269352.0366	#,##0	=B29*(B24/B23)	
+E30	n	304905.8164	#,##0	=E29*(E24/E23)	
+F30	s	Calculation - proportion in Country X			
+A31	s	DALYs averted			
+B31	n	24717.89065	#,##0	=B30*((B15-B21)/B15)	
+E31	n	26501.13489	#,##0	=E30*((E15-E21)/E15)	
+F31	s	Calculation - based on the reduction in alcohol consumption and assuming a linear trend with health			
+A32	s	Country GDP			
+B32	n	91840913043	"$"#,##0	=B26*B24	
+E32	n	93023463404	"$"#,##0	=E26*E24	
+F32	s	Calculation - income * population			
+A33	s	Alcohol economic impact (% of GDP)			
+B33	n	0.009785539216	0.00%	='Economic impacts'!B52	
+C33	n	0.004892769608	0.00%	=B33-B33/2	
+D33	n	0.01467830882	0.00%	=B33+C33	
+E33	n	0.007664550022	0.00%	=NORMINV(rand(), $B33, (($D33-$C33)/(1.96*2)))	
+F33	s	Estimated from reviews by Baumberg (2009) and Thavorncharoensap et al. (2009), a study by Matzopoulos (2014) on South Africa. Includes direct and indirect costs.			
+A34	s	Economic benefits			
+B34	n	82473057.89	"$"#,##0	=B33*B32*((B15-B21)/B15)	
+E34	n	61969491.36	"$"#,##0	=E33*E32*((E15-E21)/E15)	
+F34	s	Calculation - based on the reduction in alcohol consumption and assuming a linear trend with economic impact			
+A35	s	Moral weight			
+B35	n	2.8			
+C35	n	1.8		=B35-1	
+D35	n	3.8		=B35+1	
+E35	n	3.137422619	#,##0.00	=NORMINV(rand(), $B35, (($D35-$C35)/(1.96*2)))	
+F35	s	GiveWell/CE moral weight - 1 DALY equal to 2.8 years of income. Each DALY is converted to a monetary amount based on this conversion factor: https://docs.google.com/spreadsheets/d/1epyGHcuM9A7YjtddVpEPByBs_lxFY5fh1FQbVLlPneA/edit#gid=171561146			
+A37	s	Calculations			
+A38	s	Year			
+B38	n	1			
+C38	n	2		=if(B38+1<=$E$13+$E$28, B38+1, "-")	
+D38	n	3		=if(C38+1<=$E$13+$E$28, C38+1, "-")	
+E38	n	4		=if(D38+1<=$E$13+$E$28, D38+1, "-")	
+F38	n	5		=if(E38+1<=$E$13+$E$28, E38+1, "-")	
+G38	n	6		=if(F38+1<=$E$13+$E$28, F38+1, "-")	
+H38	n	7		=if(G38+1<=$E$13+$E$28, G38+1, "-")	
+I38	n	8		=if(H38+1<=$E$13+$E$28, H38+1, "-")	
+J38	n	9		=if(I38+1<=$E$13+$E$28, I38+1, "-")	
+K38	n	10		=if(J38+1<=$E$13+$E$28, J38+1, "-")	
+L38	n	11		=if(K38+1<=$E$13+$E$28, K38+1, "-")	
+M38	n	12		=if(L38+1<=$E$13+$E$28, L38+1, "-")	
+N38	n	13		=if(M38+1<=$E$13+$E$28, M38+1, "-")	
+O38	n	14		=if(N38+1<=$E$13+$E$28, N38+1, "-")	
+P38	n	15		=if(O38+1<=$E$13+$E$28, O38+1, "-")	
+Q38	n	16		=if(P38+1<=$E$13+$E$28, P38+1, "-")	
+R38	n	17		=if(Q38+1<=$E$13+$E$28, Q38+1, "-")	
+S38	n	18		=if(R38+1<=$E$13+$E$28, R38+1, "-")	
+T38	n	19		=if(S38+1<=$E$13+$E$28, S38+1, "-")	
+U38	n	20		=if(T38+1<=$E$13+$E$28, T38+1, "-")	
+V38	n	21		=if(U38+1<=$E$13+$E$28, U38+1, "-")	
+W38	n	22		=if(V38+1<=$E$13+$E$28, V38+1, "-")	
+X38	n	23		=if(W38+1<=$E$13+$E$28, W38+1, "-")	
+Y38	n	24		=if(X38+1<=$E$13+$E$28, X38+1, "-")	
+Z38	n	25		=if(Y38+1<=$E$13+$E$28, Y38+1, "-")	
+AA38	n	26		=if(Z38+1<=$E$13+$E$28, Z38+1, "-")	
+AB38	n	27		=if(AA38+1<=$E$13+$E$28, AA38+1, "-")	
+AC38	n	28		=if(AB38+1<=$E$13+$E$28, AB38+1, "-")	
+AD38	n	29		=if(AC38+1<=$E$13+$E$28, AC38+1, "-")	
+AE38	n	30		=if(AD38+1<=$E$13+$E$28, AD38+1, "-")	
+AF38	n	31		=if(AE38+1<=$E$13+$E$28, AE38+1, "-")	
+AG38	n	32		=if(AF38+1<=$E$13+$E$28, AF38+1, "-")	
+AH38	n	33		=if(AG38+1<=$E$13+$E$28, AG38+1, "-")	
+AI38	n	34		=if(AH38+1<=$E$13+$E$28, AH38+1, "-")	
+AJ38	n	35		=if(AI38+1<=$E$13+$E$28, AI38+1, "-")	
+AK38	n	36		=if(AJ38+1<=$E$13+$E$28, AJ38+1, "-")	
+AL38	n	37		=if(AK38+1<=$E$13+$E$28, AK38+1, "-")	
+AM38	n	38		=if(AL38+1<=$E$13+$E$28, AL38+1, "-")	
+AN38	n	39		=if(AM38+1<=$E$13+$E$28, AM38+1, "-")	
+AO38	n	40		=if(AN38+1<=$E$13+$E$28, AN38+1, "-")	
+AP38	s	-		=if(AO38+1<=$E$13+$E$28, AO38+1, "-")	
+AQ38	s	#VALUE!		=if(AP38+1<=$E$13+$E$28, AP38+1, "-")	
+AR38	s	#VALUE!		=if(AQ38+1<=$E$13+$E$28, AQ38+1, "-")	
+AS38	s	#VALUE!		=if(AR38+1<=$E$13+$E$28, AR38+1, "-")	
+AT38	s	#VALUE!		=if(AS38+1<=$E$13+$E$28, AS38+1, "-")	
+AU38	s	#VALUE!		=if(AT38+1<=$E$13+$E$28, AT38+1, "-")	
+AV38	s	#VALUE!		=if(AU38+1<=$E$13+$E$28, AU38+1, "-")	
+AW38	s	#VALUE!		=if(AV38+1<=$E$13+$E$28, AV38+1, "-")	
+AX38	s	#VALUE!		=if(AW38+1<=$E$13+$E$28, AW38+1, "-")	
+AY38	s	#VALUE!		=if(AX38+1<=$E$13+$E$28, AX38+1, "-")	
+AZ38	s	#VALUE!		=if(AY38+1<=$E$13+$E$28, AY38+1, "-")	
+BA38	s	#VALUE!		=if(AZ38+1<=$E$13+$E$28, AZ38+1, "-")	
+BB38	s	#VALUE!		=if(BA38+1<=$E$13+$E$28, BA38+1, "-")	
+BC38	s	#VALUE!		=if(BB38+1<=$E$13+$E$28, BB38+1, "-")	
+BD38	s	#VALUE!		=if(BC38+1<=$E$13+$E$28, BC38+1, "-")	
+BE38	s	#VALUE!		=if(BD38+1<=$E$13+$E$28, BD38+1, "-")	
+BF38	s	#VALUE!		=if(BE38+1<=$E$13+$E$28, BE38+1, "-")	
+BG38	s	#VALUE!		=if(BF38+1<=$E$13+$E$28, BF38+1, "-")	
+BH38	s	#VALUE!		=if(BG38+1<=$E$13+$E$28, BG38+1, "-")	
+BI38	s	#VALUE!		=if(BH38+1<=$E$13+$E$28, BH38+1, "-")	
+BJ38	s	#VALUE!		=if(BI38+1<=$E$13+$E$28, BI38+1, "-")	
+BK38	s	#VALUE!		=if(BJ38+1<=$E$13+$E$28, BJ38+1, "-")	
+BL38	s	#VALUE!		=if(BK38+1<=$E$13+$E$28, BK38+1, "-")	
+BM38	s	#VALUE!		=if(BL38+1<=$E$13+$E$28, BL38+1, "-")	
+BN38	s	#VALUE!		=if(BM38+1<=$E$13+$E$28, BM38+1, "-")	
+A39	s	Charity costs			
+B39	n	121254.8923	"$"#,##0	=if(isnumber(B38), $E$2)	
+C39	n	290909.928	"$"#,##0	=if(isnumber(C38), if(C38<=round($E$6,0), $E$3, if(and(round(C38>=$E$6,0), round(C38<=$E$5,0)), $E$4*$E$14*$E$22, 0)))	
+D39	n	290909.928	"$"#,##0	=if(isnumber(D38), if(D38<=round($E$6,0), $E$3, if(and(D38>$E$6, D38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+E39	n	290909.928	"$"#,##0	=if(isnumber(E38), if(E38<=round($E$6,0), $E$3, if(and(E38>$E$6, E38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+F39	n	7239.761816	"$"#,##0	=if(isnumber(F38), if(F38<=round($E$6,0), $E$3, if(and(F38>$E$6, F38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+G39	n	7239.761816	"$"#,##0	=if(isnumber(G38), if(G38<=round($E$6,0), $E$3, if(and(G38>$E$6, G38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+H39	n	7239.761816	"$"#,##0	=if(isnumber(H38), if(H38<=round($E$6,0), $E$3, if(and(H38>$E$6, H38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+I39	n	7239.761816	"$"#,##0	=if(isnumber(I38), if(I38<=round($E$6,0), $E$3, if(and(I38>$E$6, I38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+J39	n	7239.761816	"$"#,##0	=if(isnumber(J38), if(J38<=round($E$6,0), $E$3, if(and(J38>$E$6, J38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+K39	n	7239.761816	"$"#,##0	=if(isnumber(K38), if(K38<=round($E$6,0), $E$3, if(and(K38>$E$6, K38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+L39	n	0	"$"#,##0	=if(isnumber(L38), if(L38<=round($E$6,0), $E$3, if(and(L38>$E$6, L38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+M39	n	0	"$"#,##0	=if(isnumber(M38), if(M38<=round($E$6,0), $E$3, if(and(M38>$E$6, M38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+N39	n	0	"$"#,##0	=if(isnumber(N38), if(N38<=round($E$6,0), $E$3, if(and(N38>$E$6, N38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+O39	n	0	"$"#,##0	=if(isnumber(O38), if(O38<=round($E$6,0), $E$3, if(and(O38>$E$6, O38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+P39	n	0	"$"#,##0	=if(isnumber(P38), if(P38<=round($E$6,0), $E$3, if(and(P38>$E$6, P38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+Q39	n	0	"$"#,##0	=if(isnumber(Q38), if(Q38<=round($E$6,0), $E$3, if(and(Q38>$E$6, Q38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+R39	n	0	"$"#,##0	=if(isnumber(R38), if(R38<=round($E$6,0), $E$3, if(and(R38>$E$6, R38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+S39	n	0	"$"#,##0	=if(isnumber(S38), if(S38<=round($E$6,0), $E$3, if(and(S38>$E$6, S38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+T39	n	0	"$"#,##0	=if(isnumber(T38), if(T38<=round($E$6,0), $E$3, if(and(T38>$E$6, T38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+U39	n	0	"$"#,##0	=if(isnumber(U38), if(U38<=round($E$6,0), $E$3, if(and(U38>$E$6, U38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+V39	n	0	"$"#,##0	=if(isnumber(V38), if(V38<=round($E$6,0), $E$3, if(and(V38>$E$6, V38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+W39	n	0	"$"#,##0	=if(isnumber(W38), if(W38<=round($E$6,0), $E$3, if(and(W38>$E$6, W38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+X39	n	0	"$"#,##0	=if(isnumber(X38), if(X38<=round($E$6,0), $E$3, if(and(X38>$E$6, X38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+Y39	n	0	"$"#,##0	=if(isnumber(Y38), if(Y38<=round($E$6,0), $E$3, if(and(Y38>$E$6, Y38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+Z39	n	0	"$"#,##0	=if(isnumber(Z38), if(Z38<=round($E$6,0), $E$3, if(and(Z38>$E$6, Z38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AA39	n	0	"$"#,##0	=if(isnumber(AA38), if(AA38<=round($E$6,0), $E$3, if(and(AA38>$E$6, AA38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AB39	n	0	"$"#,##0	=if(isnumber(AB38), if(AB38<=round($E$6,0), $E$3, if(and(AB38>$E$6, AB38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AC39	n	0	"$"#,##0	=if(isnumber(AC38), if(AC38<=round($E$6,0), $E$3, if(and(AC38>$E$6, AC38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AD39	n	0	"$"#,##0	=if(isnumber(AD38), if(AD38<=round($E$6,0), $E$3, if(and(AD38>$E$6, AD38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AE39	n	0	"$"#,##0	=if(isnumber(AE38), if(AE38<=round($E$6,0), $E$3, if(and(AE38>$E$6, AE38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AF39	n	0	"$"#,##0	=if(isnumber(AF38), if(AF38<=round($E$6,0), $E$3, if(and(AF38>$E$6, AF38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AG39	n	0	"$"#,##0	=if(isnumber(AG38), if(AG38<=round($E$6,0), $E$3, if(and(AG38>$E$6, AG38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AH39	n	0	"$"#,##0	=if(isnumber(AH38), if(AH38<=round($E$6,0), $E$3, if(and(AH38>$E$6, AH38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AI39	n	0	"$"#,##0	=if(isnumber(AI38), if(AI38<=round($E$6,0), $E$3, if(and(AI38>$E$6, AI38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AJ39	n	0	"$"#,##0	=if(isnumber(AJ38), if(AJ38<=round($E$6,0), $E$3, if(and(AJ38>$E$6, AJ38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AK39	n	0	"$"#,##0	=if(isnumber(AK38), if(AK38<=round($E$6,0), $E$3, if(and(AK38>$E$6, AK38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AL39	n	0	"$"#,##0	=if(isnumber(AL38), if(AL38<=round($E$6,0), $E$3, if(and(AL38>$E$6, AL38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AM39	n	0	"$"#,##0	=if(isnumber(AM38), if(AM38<=round($E$6,0), $E$3, if(and(AM38>$E$6, AM38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AN39	n	0	"$"#,##0	=if(isnumber(AN38), if(AN38<=round($E$6,0), $E$3, if(and(AN38>$E$6, AN38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AO39	n	0	"$"#,##0	=if(isnumber(AO38), if(AO38<=round($E$6,0), $E$3, if(and(AO38>$E$6, AO38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AP39	b	FALSE	"$"#,##0	=if(isnumber(AP38), if(AP38<=round($E$6,0), $E$3, if(and(AP38>$E$6, AP38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AQ39	b	FALSE	"$"#,##0	=if(isnumber(AQ38), if(AQ38<=round($E$6,0), $E$3, if(and(AQ38>$E$6, AQ38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AR39	b	FALSE	"$"#,##0	=if(isnumber(AR38), if(AR38<=round($E$6,0), $E$3, if(and(AR38>$E$6, AR38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AS39	b	FALSE	"$"#,##0	=if(isnumber(AS38), if(AS38<=round($E$6,0), $E$3, if(and(AS38>$E$6, AS38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AT39	b	FALSE	"$"#,##0	=if(isnumber(AT38), if(AT38<=round($E$6,0), $E$3, if(and(AT38>$E$6, AT38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AU39	b	FALSE	"$"#,##0	=if(isnumber(AU38), if(AU38<=round($E$6,0), $E$3, if(and(AU38>$E$6, AU38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AV39	b	FALSE	"$"#,##0	=if(isnumber(AV38), if(AV38<=round($E$6,0), $E$3, if(and(AV38>$E$6, AV38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AW39	b	FALSE	"$"#,##0	=if(isnumber(AW38), if(AW38<=round($E$6,0), $E$3, if(and(AW38>$E$6, AW38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AX39	b	FALSE	"$"#,##0	=if(isnumber(AX38), if(AX38<=round($E$6,0), $E$3, if(and(AX38>$E$6, AX38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AY39	b	FALSE	"$"#,##0	=if(isnumber(AY38), if(AY38<=round($E$6,0), $E$3, if(and(AY38>$E$6, AY38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+AZ39	b	FALSE	"$"#,##0	=if(isnumber(AZ38), if(AZ38<=round($E$6,0), $E$3, if(and(AZ38>$E$6, AZ38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BA39	b	FALSE	"$"#,##0	=if(isnumber(BA38), if(BA38<=round($E$6,0), $E$3, if(and(BA38>$E$6, BA38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BB39	b	FALSE	"$"#,##0	=if(isnumber(BB38), if(BB38<=round($E$6,0), $E$3, if(and(BB38>$E$6, BB38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BC39	b	FALSE	"$"#,##0	=if(isnumber(BC38), if(BC38<=round($E$6,0), $E$3, if(and(BC38>$E$6, BC38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BD39	b	FALSE	"$"#,##0	=if(isnumber(BD38), if(BD38<=round($E$6,0), $E$3, if(and(BD38>$E$6, BD38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BE39	b	FALSE	"$"#,##0	=if(isnumber(BE38), if(BE38<=round($E$6,0), $E$3, if(and(BE38>$E$6, BE38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BF39	b	FALSE	"$"#,##0	=if(isnumber(BF38), if(BF38<=round($E$6,0), $E$3, if(and(BF38>$E$6, BF38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BG39	b	FALSE	"$"#,##0	=if(isnumber(BG38), if(BG38<=round($E$6,0), $E$3, if(and(BG38>$E$6, BG38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BH39	b	FALSE	"$"#,##0	=if(isnumber(BH38), if(BH38<=round($E$6,0), $E$3, if(and(BH38>$E$6, BH38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BI39	b	FALSE	"$"#,##0	=if(isnumber(BI38), if(BI38<=round($E$6,0), $E$3, if(and(BI38>$E$6, BI38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BJ39	b	FALSE	"$"#,##0	=if(isnumber(BJ38), if(BJ38<=round($E$6,0), $E$3, if(and(BJ38>$E$6, BJ38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BK39	b	FALSE	"$"#,##0	=if(isnumber(BK38), if(BK38<=round($E$6,0), $E$3, if(and(BK38>$E$6, BK38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BL39	b	FALSE	"$"#,##0	=if(isnumber(BL38), if(BL38<=round($E$6,0), $E$3, if(and(BL38>$E$6, BL38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BM39	b	FALSE	"$"#,##0	=if(isnumber(BM38), if(BM38<=round($E$6,0), $E$3, if(and(BM38>$E$6, BM38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+BN39	b	FALSE	"$"#,##0	=if(isnumber(BN38), if(BN38<=round($E$6,0), $E$3, if(and(BN38>$E$6, BN38<=$E$5), $E$3*$E$14*$E$22, 0)))	
+A40	s	Government costs			
+B40	n	0	"$"#,##0	=if(isnumber(B38), if(and(B38>=round($E$11,0), B38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^B38, 0))	
+C40	n	0	"$"#,##0	=if(isnumber(C38), if(and(C38>=round($E$11,0), C38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^C38, 0))	
+D40	n	0	"$"#,##0	=if(isnumber(D38), if(and(D38>=round($E$11,0), D38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^D38, 0))	
+E40	n	42683.64112	"$"#,##0	=if(isnumber(E38), if(and(E38>=round($E$11,0), E38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^E38, 0))	
+F40	n	43971.14987	"$"#,##0	=if(isnumber(F38), if(and(F38>=round($E$11,0), F38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^F38, 0))	
+G40	n	45297.49502	"$"#,##0	=if(isnumber(G38), if(and(G38>=round($E$11,0), G38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^G38, 0))	
+H40	n	46663.84803	"$"#,##0	=if(isnumber(H38), if(and(H38>=round($E$11,0), H38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^H38, 0))	
+I40	n	48071.41568	"$"#,##0	=if(isnumber(I38), if(and(I38>=round($E$11,0), I38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^I38, 0))	
+J40	n	49521.44119	"$"#,##0	=if(isnumber(J38), if(and(J38>=round($E$11,0), J38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^J38, 0))	
+K40	n	51015.20525	"$"#,##0	=if(isnumber(K38), if(and(K38>=round($E$11,0), K38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^K38, 0))	
+L40	n	52554.02719	"$"#,##0	=if(isnumber(L38), if(and(L38>=round($E$11,0), L38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^L38, 0))	
+M40	n	54139.26612	"$"#,##0	=if(isnumber(M38), if(and(M38>=round($E$11,0), M38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^M38, 0))	
+N40	n	55772.32219	"$"#,##0	=if(isnumber(N38), if(and(N38>=round($E$11,0), N38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^N38, 0))	
+O40	n	57454.63773	"$"#,##0	=if(isnumber(O38), if(and(O38>=round($E$11,0), O38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^O38, 0))	
+P40	n	59187.69862	"$"#,##0	=if(isnumber(P38), if(and(P38>=round($E$11,0), P38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^P38, 0))	
+Q40	n	60973.03553	"$"#,##0	=if(isnumber(Q38), if(and(Q38>=round($E$11,0), Q38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^Q38, 0))	
+R40	n	62812.22532	"$"#,##0	=if(isnumber(R38), if(and(R38>=round($E$11,0), R38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^R38, 0))	
+S40	n	64706.89241	"$"#,##0	=if(isnumber(S38), if(and(S38>=round($E$11,0), S38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^S38, 0))	
+T40	n	66658.7102	"$"#,##0	=if(isnumber(T38), if(and(T38>=round($E$11,0), T38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^T38, 0))	
+U40	n	68669.4026	"$"#,##0	=if(isnumber(U38), if(and(U38>=round($E$11,0), U38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^U38, 0))	
+V40	n	70740.7455	"$"#,##0	=if(isnumber(V38), if(and(V38>=round($E$11,0), V38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^V38, 0))	
+W40	n	72874.56835	"$"#,##0	=if(isnumber(W38), if(and(W38>=round($E$11,0), W38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^W38, 0))	
+X40	n	75072.75581	"$"#,##0	=if(isnumber(X38), if(and(X38>=round($E$11,0), X38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^X38, 0))	
+Y40	n	77337.24936	"$"#,##0	=if(isnumber(Y38), if(and(Y38>=round($E$11,0), Y38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^Y38, 0))	
+Z40	n	79670.04907	"$"#,##0	=if(isnumber(Z38), if(and(Z38>=round($E$11,0), Z38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^Z38, 0))	
+AA40	n	82073.21531	"$"#,##0	=if(isnumber(AA38), if(and(AA38>=round($E$11,0), AA38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AA38, 0))	
+AB40	n	0	"$"#,##0	=if(isnumber(AB38), if(and(AB38>=round($E$11,0), AB38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AB38, 0))	
+AC40	n	0	"$"#,##0	=if(isnumber(AC38), if(and(AC38>=round($E$11,0), AC38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AC38, 0))	
+AD40	n	0	"$"#,##0	=if(isnumber(AD38), if(and(AD38>=round($E$11,0), AD38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AD38, 0))	
+AE40	n	0	"$"#,##0	=if(isnumber(AE38), if(and(AE38>=round($E$11,0), AE38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AE38, 0))	
+AF40	n	0	"$"#,##0	=if(isnumber(AF38), if(and(AF38>=round($E$11,0), AF38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AF38, 0))	
+AG40	n	0	"$"#,##0	=if(isnumber(AG38), if(and(AG38>=round($E$11,0), AG38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AG38, 0))	
+AH40	n	0	"$"#,##0	=if(isnumber(AH38), if(and(AH38>=round($E$11,0), AH38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AH38, 0))	
+AI40	n	0	"$"#,##0	=if(isnumber(AI38), if(and(AI38>=round($E$11,0), AI38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AI38, 0))	
+AJ40	n	0	"$"#,##0	=if(isnumber(AJ38), if(and(AJ38>=round($E$11,0), AJ38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AJ38, 0))	
+AK40	n	0	"$"#,##0	=if(isnumber(AK38), if(and(AK38>=round($E$11,0), AK38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AK38, 0))	
+AL40	n	0	"$"#,##0	=if(isnumber(AL38), if(and(AL38>=round($E$11,0), AL38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AL38, 0))	
+AM40	n	0	"$"#,##0	=if(isnumber(AM38), if(and(AM38>=round($E$11,0), AM38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AM38, 0))	
+AN40	n	0	"$"#,##0	=if(isnumber(AN38), if(and(AN38>=round($E$11,0), AN38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AN38, 0))	
+AO40	n	0	"$"#,##0	=if(isnumber(AO38), if(and(AO38>=round($E$11,0), AO38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AO38, 0))	
+AP40	b	FALSE	"$"#,##0	=if(isnumber(AP38), if(and(AP38>=round($E$11,0), AP38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AP38, 0))	
+AQ40	b	FALSE	"$"#,##0	=if(isnumber(AQ38), if(and(AQ38>=round($E$11,0), AQ38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AQ38, 0))	
+AR40	b	FALSE	"$"#,##0	=if(isnumber(AR38), if(and(AR38>=round($E$11,0), AR38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AR38, 0))	
+AS40	b	FALSE	"$"#,##0	=if(isnumber(AS38), if(and(AS38>=round($E$11,0), AS38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AS38, 0))	
+AT40	b	FALSE	"$"#,##0	=if(isnumber(AT38), if(and(AT38>=round($E$11,0), AT38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AT38, 0))	
+AU40	b	FALSE	"$"#,##0	=if(isnumber(AU38), if(and(AU38>=round($E$11,0), AU38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AU38, 0))	
+AV40	b	FALSE	"$"#,##0	=if(isnumber(AV38), if(and(AV38>=round($E$11,0), AV38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AV38, 0))	
+AW40	b	FALSE	"$"#,##0	=if(isnumber(AW38), if(and(AW38>=round($E$11,0), AW38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AW38, 0))	
+AX40	b	FALSE	"$"#,##0	=if(isnumber(AX38), if(and(AX38>=round($E$11,0), AX38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AX38, 0))	
+AY40	b	FALSE	"$"#,##0	=if(isnumber(AY38), if(and(AY38>=round($E$11,0), AY38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AY38, 0))	
+AZ40	b	FALSE	"$"#,##0	=if(isnumber(AZ38), if(and(AZ38>=round($E$11,0), AZ38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^AZ38, 0))	
+BA40	b	FALSE	"$"#,##0	=if(isnumber(BA38), if(and(BA38>=round($E$11,0), BA38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BA38, 0))	
+BB40	b	FALSE	"$"#,##0	=if(isnumber(BB38), if(and(BB38>=round($E$11,0), BB38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BB38, 0))	
+BC40	b	FALSE	"$"#,##0	=if(isnumber(BC38), if(and(BC38>=round($E$11,0), BC38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BC38, 0))	
+BD40	b	FALSE	"$"#,##0	=if(isnumber(BD38), if(and(BD38>=round($E$11,0), BD38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BD38, 0))	
+BE40	b	FALSE	"$"#,##0	=if(isnumber(BE38), if(and(BE38>=round($E$11,0), BE38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BE38, 0))	
+BF40	b	FALSE	"$"#,##0	=if(isnumber(BF38), if(and(BF38>=round($E$11,0), BF38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BF38, 0))	
+BG40	b	FALSE	"$"#,##0	=if(isnumber(BG38), if(and(BG38>=round($E$11,0), BG38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BG38, 0))	
+BH40	b	FALSE	"$"#,##0	=if(isnumber(BH38), if(and(BH38>=round($E$11,0), BH38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BH38, 0))	
+BI40	b	FALSE	"$"#,##0	=if(isnumber(BI38), if(and(BI38>=round($E$11,0), BI38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BI38, 0))	
+BJ40	b	FALSE	"$"#,##0	=if(isnumber(BJ38), if(and(BJ38>=round($E$11,0), BJ38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BJ38, 0))	
+BK40	b	FALSE	"$"#,##0	=if(isnumber(BK38), if(and(BK38>=round($E$11,0), BK38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BK38, 0))	
+BL40	b	FALSE	"$"#,##0	=if(isnumber(BL38), if(and(BL38>=round($E$11,0), BL38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BL38, 0))	
+BM40	b	FALSE	"$"#,##0	=if(isnumber(BM38), if(and(BM38>=round($E$11,0), BM38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BM38, 0))	
+BN40	b	FALSE	"$"#,##0	=if(isnumber(BN38), if(and(BN38>=round($E$11,0), BN38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^BN38, 0))	
+A41	s	Health benefit (DALYs)			
+B41	n	0	#,##0	=if(isnumber(B38), if(B38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^B38))))	
+C41	n	0	#,##0	=if(isnumber(C38), if(C38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^C38))))	
+D41	n	0	#,##0	=if(isnumber(D38), if(D38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^D38))))	
+E41	n	0	#,##0	=if(isnumber(E38), if(E38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^E38))))	
+F41	n	0	#,##0	=if(isnumber(F38), if(F38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^F38))))	
+G41	n	0	#,##0	=if(isnumber(G38), if(G38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^G38))))	
+H41	n	0	#,##0	=if(isnumber(H38), if(H38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^H38))))	
+I41	n	0	#,##0	=if(isnumber(I38), if(I38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^I38))))	
+J41	n	0	#,##0	=if(isnumber(J38), if(J38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^J38))))	
+K41	n	0	#,##0	=if(isnumber(K38), if(K38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^K38))))	
+L41	n	0	#,##0	=if(isnumber(L38), if(L38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^L38))))	
+M41	n	0	#,##0	=if(isnumber(M38), if(M38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^M38))))	
+N41	n	0	#,##0	=if(isnumber(N38), if(N38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^N38))))	
+O41	n	0	#,##0	=if(isnumber(O38), if(O38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^O38))))	
+P41	n	0	#,##0	=if(isnumber(P38), if(P38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^P38))))	
+Q41	n	0	#,##0	=if(isnumber(Q38), if(Q38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^Q38))))	
+R41	n	0	#,##0	=if(isnumber(R38), if(R38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^R38))))	
+S41	n	0	#,##0	=if(isnumber(S38), if(S38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^S38))))	
+T41	n	0	#,##0	=if(isnumber(T38), if(T38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^T38))))	
+U41	n	665.3549041	#,##0	=if(isnumber(U38), if(U38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^U38))))	
+V41	n	665.6478292	#,##0	=if(isnumber(V38), if(V38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^V38))))	
+W41	n	665.9408831	#,##0	=if(isnumber(W38), if(W38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^W38))))	
+X41	n	666.2340661	#,##0	=if(isnumber(X38), if(X38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^X38))))	
+Y41	n	666.5273782	#,##0	=if(isnumber(Y38), if(Y38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^Y38))))	
+Z41	n	666.8208193	#,##0	=if(isnumber(Z38), if(Z38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^Z38))))	
+AA41	n	667.1143897	#,##0	=if(isnumber(AA38), if(AA38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AA38))))	
+AB41	n	667.4080893	#,##0	=if(isnumber(AB38), if(AB38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AB38))))	
+AC41	n	667.7019183	#,##0	=if(isnumber(AC38), if(AC38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AC38))))	
+AD41	n	667.9958765	#,##0	=if(isnumber(AD38), if(AD38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AD38))))	
+AE41	n	668.2899642	#,##0	=if(isnumber(AE38), if(AE38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AE38))))	
+AF41	n	668.5841814	#,##0	=if(isnumber(AF38), if(AF38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AF38))))	
+AG41	n	668.8785281	#,##0	=if(isnumber(AG38), if(AG38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AG38))))	
+AH41	n	669.1730044	#,##0	=if(isnumber(AH38), if(AH38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AH38))))	
+AI41	n	669.4676103	#,##0	=if(isnumber(AI38), if(AI38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AI38))))	
+AJ41	n	669.762346	#,##0	=if(isnumber(AJ38), if(AJ38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AJ38))))	
+AK41	n	670.0572114	#,##0	=if(isnumber(AK38), if(AK38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AK38))))	
+AL41	n	670.3522066	#,##0	=if(isnumber(AL38), if(AL38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AL38))))	
+AM41	n	670.6473317	#,##0	=if(isnumber(AM38), if(AM38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AM38))))	
+AN41	n	670.9425867	#,##0	=if(isnumber(AN38), if(AN38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AN38))))	
+AO41	n	671.2379717	#,##0	=if(isnumber(AO38), if(AO38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AO38))))	
+AP41	b	FALSE	#,##0	=if(isnumber(AP38), if(AP38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AP38))))	
+AQ41	b	FALSE	#,##0	=if(isnumber(AQ38), if(AQ38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AQ38))))	
+AR41	b	FALSE	#,##0	=if(isnumber(AR38), if(AR38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AR38))))	
+AS41	b	FALSE	#,##0	=if(isnumber(AS38), if(AS38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AS38))))	
+AT41	b	FALSE	#,##0	=if(isnumber(AT38), if(AT38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AT38))))	
+AU41	b	FALSE	#,##0	=if(isnumber(AU38), if(AU38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AU38))))	
+AV41	b	FALSE	#,##0	=if(isnumber(AV38), if(AV38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AV38))))	
+AW41	b	FALSE	#,##0	=if(isnumber(AW38), if(AW38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AW38))))	
+AX41	b	FALSE	#,##0	=if(isnumber(AX38), if(AX38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AX38))))	
+AY41	b	FALSE	#,##0	=if(isnumber(AY38), if(AY38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AY38))))	
+AZ41	b	FALSE	#,##0	=if(isnumber(AZ38), if(AZ38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^AZ38))))	
+BA41	b	FALSE	#,##0	=if(isnumber(BA38), if(BA38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BA38))))	
+BB41	b	FALSE	#,##0	=if(isnumber(BB38), if(BB38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BB38))))	
+BC41	b	FALSE	#,##0	=if(isnumber(BC38), if(BC38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BC38))))	
+BD41	b	FALSE	#,##0	=if(isnumber(BD38), if(BD38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BD38))))	
+BE41	b	FALSE	#,##0	=if(isnumber(BE38), if(BE38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BE38))))	
+BF41	b	FALSE	#,##0	=if(isnumber(BF38), if(BF38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BF38))))	
+BG41	b	FALSE	#,##0	=if(isnumber(BG38), if(BG38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BG38))))	
+BH41	b	FALSE	#,##0	=if(isnumber(BH38), if(BH38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BH38))))	
+BI41	b	FALSE	#,##0	=if(isnumber(BI38), if(BI38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BI38))))	
+BJ41	b	FALSE	#,##0	=if(isnumber(BJ38), if(BJ38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BJ38))))	
+BK41	b	FALSE	#,##0	=if(isnumber(BK38), if(BK38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BK38))))	
+BL41	b	FALSE	#,##0	=if(isnumber(BL38), if(BL38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BL38))))	
+BM41	b	FALSE	#,##0	=if(isnumber(BM38), if(BM38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BM38))))	
+BN41	b	FALSE	#,##0	=if(isnumber(BN38), if(BN38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^BN38))))	
+A42	s	Health benefit			
+B42	n	0	"$"#,##0	=if(isnumber(B38), B41*($E$26*$E$35*(1+$E$27)^B38))	
+C42	n	0	"$"#,##0	=if(isnumber(C38), C41*($E$26*$E$35*(1+$E$27)^C38))	
+D42	n	0	"$"#,##0	=if(isnumber(D38), D41*($E$26*$E$35*(1+$E$27)^D38))	
+E42	n	0	"$"#,##0	=if(isnumber(E38), E41*($E$26*$E$35*(1+$E$27)^E38))	
+F42	n	0	"$"#,##0	=if(isnumber(F38), F41*($E$26*$E$35*(1+$E$27)^F38))	
+G42	n	0	"$"#,##0	=if(isnumber(G38), G41*($E$26*$E$35*(1+$E$27)^G38))	
+H42	n	0	"$"#,##0	=if(isnumber(H38), H41*($E$26*$E$35*(1+$E$27)^H38))	
+I42	n	0	"$"#,##0	=if(isnumber(I38), I41*($E$26*$E$35*(1+$E$27)^I38))	
+J42	n	0	"$"#,##0	=if(isnumber(J38), J41*($E$26*$E$35*(1+$E$27)^J38))	
+K42	n	0	"$"#,##0	=if(isnumber(K38), K41*($E$26*$E$35*(1+$E$27)^K38))	
+L42	n	0	"$"#,##0	=if(isnumber(L38), L41*($E$26*$E$35*(1+$E$27)^L38))	
+M42	n	0	"$"#,##0	=if(isnumber(M38), M41*($E$26*$E$35*(1+$E$27)^M38))	
+N42	n	0	"$"#,##0	=if(isnumber(N38), N41*($E$26*$E$35*(1+$E$27)^N38))	
+O42	n	0	"$"#,##0	=if(isnumber(O38), O41*($E$26*$E$35*(1+$E$27)^O38))	
+P42	n	0	"$"#,##0	=if(isnumber(P38), P41*($E$26*$E$35*(1+$E$27)^P38))	
+Q42	n	0	"$"#,##0	=if(isnumber(Q38), Q41*($E$26*$E$35*(1+$E$27)^Q38))	
+R42	n	0	"$"#,##0	=if(isnumber(R38), R41*($E$26*$E$35*(1+$E$27)^R38))	
+S42	n	0	"$"#,##0	=if(isnumber(S38), S41*($E$26*$E$35*(1+$E$27)^S38))	
+T42	n	0	"$"#,##0	=if(isnumber(T38), T41*($E$26*$E$35*(1+$E$27)^T38))	
+U42	n	13665533.78	"$"#,##0	=if(isnumber(U38), U41*($E$26*$E$35*(1+$E$27)^U38))	
+V42	n	14022083.45	"$"#,##0	=if(isnumber(V38), V41*($E$26*$E$35*(1+$E$27)^V38))	
+W42	n	14387935.93	"$"#,##0	=if(isnumber(W38), W41*($E$26*$E$35*(1+$E$27)^W38))	
+X42	n	14763333.92	"$"#,##0	=if(isnumber(X38), X41*($E$26*$E$35*(1+$E$27)^X38))	
+Y42	n	15148526.48	"$"#,##0	=if(isnumber(Y38), Y41*($E$26*$E$35*(1+$E$27)^Y38))	
+Z42	n	15543769.16	"$"#,##0	=if(isnumber(Z38), Z41*($E$26*$E$35*(1+$E$27)^Z38))	
+AA42	n	15949324.18	"$"#,##0	=if(isnumber(AA38), AA41*($E$26*$E$35*(1+$E$27)^AA38))	
+AB42	n	16365460.61	"$"#,##0	=if(isnumber(AB38), AB41*($E$26*$E$35*(1+$E$27)^AB38))	
+AC42	n	16792454.52	"$"#,##0	=if(isnumber(AC38), AC41*($E$26*$E$35*(1+$E$27)^AC38))	
+AD42	n	17230589.19	"$"#,##0	=if(isnumber(AD38), AD41*($E$26*$E$35*(1+$E$27)^AD38))	
+AE42	n	17680155.32	"$"#,##0	=if(isnumber(AE38), AE41*($E$26*$E$35*(1+$E$27)^AE38))	
+AF42	n	18141451.14	"$"#,##0	=if(isnumber(AF38), AF41*($E$26*$E$35*(1+$E$27)^AF38))	
+AG42	n	18614782.71	"$"#,##0	=if(isnumber(AG38), AG41*($E$26*$E$35*(1+$E$27)^AG38))	
+AH42	n	19100464.05	"$"#,##0	=if(isnumber(AH38), AH41*($E$26*$E$35*(1+$E$27)^AH38))	
+AI42	n	19598817.38	"$"#,##0	=if(isnumber(AI38), AI41*($E$26*$E$35*(1+$E$27)^AI38))	
+AJ42	n	20110173.33	"$"#,##0	=if(isnumber(AJ38), AJ41*($E$26*$E$35*(1+$E$27)^AJ38))	
+AK42	n	20634871.15	"$"#,##0	=if(isnumber(AK38), AK41*($E$26*$E$35*(1+$E$27)^AK38))	
+AL42	n	21173258.95	"$"#,##0	=if(isnumber(AL38), AL41*($E$26*$E$35*(1+$E$27)^AL38))	
+AM42	n	21725693.91	"$"#,##0	=if(isnumber(AM38), AM41*($E$26*$E$35*(1+$E$27)^AM38))	
+AN42	n	22292542.54	"$"#,##0	=if(isnumber(AN38), AN41*($E$26*$E$35*(1+$E$27)^AN38))	
+AO42	n	22874180.92	"$"#,##0	=if(isnumber(AO38), AO41*($E$26*$E$35*(1+$E$27)^AO38))	
+AP42	b	FALSE	"$"#,##0	=if(isnumber(AP38), AP41*($E$26*$E$35*(1+$E$27)^AP38))	
+AQ42	b	FALSE	"$"#,##0	=if(isnumber(AQ38), AQ41*($E$26*$E$35*(1+$E$27)^AQ38))	
+AR42	b	FALSE	"$"#,##0	=if(isnumber(AR38), AR41*($E$26*$E$35*(1+$E$27)^AR38))	
+AS42	b	FALSE	"$"#,##0	=if(isnumber(AS38), AS41*($E$26*$E$35*(1+$E$27)^AS38))	
+AT42	b	FALSE	"$"#,##0	=if(isnumber(AT38), AT41*($E$26*$E$35*(1+$E$27)^AT38))	
+AU42	b	FALSE	"$"#,##0	=if(isnumber(AU38), AU41*($E$26*$E$35*(1+$E$27)^AU38))	
+AV42	b	FALSE	"$"#,##0	=if(isnumber(AV38), AV41*($E$26*$E$35*(1+$E$27)^AV38))	
+AW42	b	FALSE	"$"#,##0	=if(isnumber(AW38), AW41*($E$26*$E$35*(1+$E$27)^AW38))	
+AX42	b	FALSE	"$"#,##0	=if(isnumber(AX38), AX41*($E$26*$E$35*(1+$E$27)^AX38))	
+AY42	b	FALSE	"$"#,##0	=if(isnumber(AY38), AY41*($E$26*$E$35*(1+$E$27)^AY38))	
+AZ42	b	FALSE	"$"#,##0	=if(isnumber(AZ38), AZ41*($E$26*$E$35*(1+$E$27)^AZ38))	
+BA42	b	FALSE	"$"#,##0	=if(isnumber(BA38), BA41*($E$26*$E$35*(1+$E$27)^BA38))	
+BB42	b	FALSE	"$"#,##0	=if(isnumber(BB38), BB41*($E$26*$E$35*(1+$E$27)^BB38))	
+BC42	b	FALSE	"$"#,##0	=if(isnumber(BC38), BC41*($E$26*$E$35*(1+$E$27)^BC38))	
+BD42	b	FALSE	"$"#,##0	=if(isnumber(BD38), BD41*($E$26*$E$35*(1+$E$27)^BD38))	
+BE42	b	FALSE	"$"#,##0	=if(isnumber(BE38), BE41*($E$26*$E$35*(1+$E$27)^BE38))	
+BF42	b	FALSE	"$"#,##0	=if(isnumber(BF38), BF41*($E$26*$E$35*(1+$E$27)^BF38))	
+BG42	b	FALSE	"$"#,##0	=if(isnumber(BG38), BG41*($E$26*$E$35*(1+$E$27)^BG38))	
+BH42	b	FALSE	"$"#,##0	=if(isnumber(BH38), BH41*($E$26*$E$35*(1+$E$27)^BH38))	
+BI42	b	FALSE	"$"#,##0	=if(isnumber(BI38), BI41*($E$26*$E$35*(1+$E$27)^BI38))	
+BJ42	b	FALSE	"$"#,##0	=if(isnumber(BJ38), BJ41*($E$26*$E$35*(1+$E$27)^BJ38))	
+BK42	b	FALSE	"$"#,##0	=if(isnumber(BK38), BK41*($E$26*$E$35*(1+$E$27)^BK38))	
+BL42	b	FALSE	"$"#,##0	=if(isnumber(BL38), BL41*($E$26*$E$35*(1+$E$27)^BL38))	
+BM42	b	FALSE	"$"#,##0	=if(isnumber(BM38), BM41*($E$26*$E$35*(1+$E$27)^BM38))	
+BN42	b	FALSE	"$"#,##0	=if(isnumber(BN38), BN41*($E$26*$E$35*(1+$E$27)^BN38))	
+A43	s	Economic benefit			
+B43	n	0	"$"#,##0	=if(isnumber(B38), if(B38<=round($E$28,0), 0, $E$34*((1+$E$16)^B38)*((1+$E$27)^B38)*$E$14*$E$22))	
+C43	n	0	"$"#,##0	=if(isnumber(C38), if(C38<=round($E$28,0), 0, $E$34*((1+$E$16)^C38)*((1+$E$27)^C38)*$E$14*$E$22))	
+D43	n	0	"$"#,##0	=if(isnumber(D38), if(D38<=round($E$28,0), 0, $E$34*((1+$E$16)^D38)*((1+$E$27)^D38)*$E$14*$E$22))	
+E43	n	0	"$"#,##0	=if(isnumber(E38), if(E38<=round($E$28,0), 0, $E$34*((1+$E$16)^E38)*((1+$E$27)^E38)*$E$14*$E$22))	
+F43	n	0	"$"#,##0	=if(isnumber(F38), if(F38<=round($E$28,0), 0, $E$34*((1+$E$16)^F38)*((1+$E$27)^F38)*$E$14*$E$22))	
+G43	n	0	"$"#,##0	=if(isnumber(G38), if(G38<=round($E$28,0), 0, $E$34*((1+$E$16)^G38)*((1+$E$27)^G38)*$E$14*$E$22))	
+H43	n	0	"$"#,##0	=if(isnumber(H38), if(H38<=round($E$28,0), 0, $E$34*((1+$E$16)^H38)*((1+$E$27)^H38)*$E$14*$E$22))	
+I43	n	0	"$"#,##0	=if(isnumber(I38), if(I38<=round($E$28,0), 0, $E$34*((1+$E$16)^I38)*((1+$E$27)^I38)*$E$14*$E$22))	
+J43	n	0	"$"#,##0	=if(isnumber(J38), if(J38<=round($E$28,0), 0, $E$34*((1+$E$16)^J38)*((1+$E$27)^J38)*$E$14*$E$22))	
+K43	n	0	"$"#,##0	=if(isnumber(K38), if(K38<=round($E$28,0), 0, $E$34*((1+$E$16)^K38)*((1+$E$27)^K38)*$E$14*$E$22))	
+L43	n	0	"$"#,##0	=if(isnumber(L38), if(L38<=round($E$28,0), 0, $E$34*((1+$E$16)^L38)*((1+$E$27)^L38)*$E$14*$E$22))	
+M43	n	0	"$"#,##0	=if(isnumber(M38), if(M38<=round($E$28,0), 0, $E$34*((1+$E$16)^M38)*((1+$E$27)^M38)*$E$14*$E$22))	
+N43	n	0	"$"#,##0	=if(isnumber(N38), if(N38<=round($E$28,0), 0, $E$34*((1+$E$16)^N38)*((1+$E$27)^N38)*$E$14*$E$22))	
+O43	n	0	"$"#,##0	=if(isnumber(O38), if(O38<=round($E$28,0), 0, $E$34*((1+$E$16)^O38)*((1+$E$27)^O38)*$E$14*$E$22))	
+P43	n	0	"$"#,##0	=if(isnumber(P38), if(P38<=round($E$28,0), 0, $E$34*((1+$E$16)^P38)*((1+$E$27)^P38)*$E$14*$E$22))	
+Q43	n	0	"$"#,##0	=if(isnumber(Q38), if(Q38<=round($E$28,0), 0, $E$34*((1+$E$16)^Q38)*((1+$E$27)^Q38)*$E$14*$E$22))	
+R43	n	0	"$"#,##0	=if(isnumber(R38), if(R38<=round($E$28,0), 0, $E$34*((1+$E$16)^R38)*((1+$E$27)^R38)*$E$14*$E$22))	
+S43	n	0	"$"#,##0	=if(isnumber(S38), if(S38<=round($E$28,0), 0, $E$34*((1+$E$16)^S38)*((1+$E$27)^S38)*$E$14*$E$22))	
+T43	n	0	"$"#,##0	=if(isnumber(T38), if(T38<=round($E$28,0), 0, $E$34*((1+$E$16)^T38)*((1+$E$27)^T38)*$E$14*$E$22))	
+U43	n	2581443.468	"$"#,##0	=if(isnumber(U38), if(U38<=round($E$28,0), 0, $E$34*((1+$E$16)^U38)*((1+$E$27)^U38)*$E$14*$E$22))	
+V43	n	2648796.332	"$"#,##0	=if(isnumber(V38), if(V38<=round($E$28,0), 0, $E$34*((1+$E$16)^V38)*((1+$E$27)^V38)*$E$14*$E$22))	
+W43	n	2717906.51	"$"#,##0	=if(isnumber(W38), if(W38<=round($E$28,0), 0, $E$34*((1+$E$16)^W38)*((1+$E$27)^W38)*$E$14*$E$22))	
+X43	n	2788819.854	"$"#,##0	=if(isnumber(X38), if(X38<=round($E$28,0), 0, $E$34*((1+$E$16)^X38)*((1+$E$27)^X38)*$E$14*$E$22))	
+Y43	n	2861583.409	"$"#,##0	=if(isnumber(Y38), if(Y38<=round($E$28,0), 0, $E$34*((1+$E$16)^Y38)*((1+$E$27)^Y38)*$E$14*$E$22))	
+Z43	n	2936245.449	"$"#,##0	=if(isnumber(Z38), if(Z38<=round($E$28,0), 0, $E$34*((1+$E$16)^Z38)*((1+$E$27)^Z38)*$E$14*$E$22))	
+AA43	n	3012855.51	"$"#,##0	=if(isnumber(AA38), if(AA38<=round($E$28,0), 0, $E$34*((1+$E$16)^AA38)*((1+$E$27)^AA38)*$E$14*$E$22))	
+AB43	n	3091464.415	"$"#,##0	=if(isnumber(AB38), if(AB38<=round($E$28,0), 0, $E$34*((1+$E$16)^AB38)*((1+$E$27)^AB38)*$E$14*$E$22))	
+AC43	n	3172124.319	"$"#,##0	=if(isnumber(AC38), if(AC38<=round($E$28,0), 0, $E$34*((1+$E$16)^AC38)*((1+$E$27)^AC38)*$E$14*$E$22))	
+AD43	n	3254888.734	"$"#,##0	=if(isnumber(AD38), if(AD38<=round($E$28,0), 0, $E$34*((1+$E$16)^AD38)*((1+$E$27)^AD38)*$E$14*$E$22))	
+AE43	n	3339812.568	"$"#,##0	=if(isnumber(AE38), if(AE38<=round($E$28,0), 0, $E$34*((1+$E$16)^AE38)*((1+$E$27)^AE38)*$E$14*$E$22))	
+AF43	n	3426952.164	"$"#,##0	=if(isnumber(AF38), if(AF38<=round($E$28,0), 0, $E$34*((1+$E$16)^AF38)*((1+$E$27)^AF38)*$E$14*$E$22))	
+AG43	n	3516365.333	"$"#,##0	=if(isnumber(AG38), if(AG38<=round($E$28,0), 0, $E$34*((1+$E$16)^AG38)*((1+$E$27)^AG38)*$E$14*$E$22))	
+AH43	n	3608111.396	"$"#,##0	=if(isnumber(AH38), if(AH38<=round($E$28,0), 0, $E$34*((1+$E$16)^AH38)*((1+$E$27)^AH38)*$E$14*$E$22))	
+AI43	n	3702251.221	"$"#,##0	=if(isnumber(AI38), if(AI38<=round($E$28,0), 0, $E$34*((1+$E$16)^AI38)*((1+$E$27)^AI38)*$E$14*$E$22))	
+AJ43	n	3798847.263	"$"#,##0	=if(isnumber(AJ38), if(AJ38<=round($E$28,0), 0, $E$34*((1+$E$16)^AJ38)*((1+$E$27)^AJ38)*$E$14*$E$22))	
+AK43	n	3897963.608	"$"#,##0	=if(isnumber(AK38), if(AK38<=round($E$28,0), 0, $E$34*((1+$E$16)^AK38)*((1+$E$27)^AK38)*$E$14*$E$22))	
+AL43	n	3999666.014	"$"#,##0	=if(isnumber(AL38), if(AL38<=round($E$28,0), 0, $E$34*((1+$E$16)^AL38)*((1+$E$27)^AL38)*$E$14*$E$22))	
+AM43	n	4104021.954	"$"#,##0	=if(isnumber(AM38), if(AM38<=round($E$28,0), 0, $E$34*((1+$E$16)^AM38)*((1+$E$27)^AM38)*$E$14*$E$22))	
+AN43	n	4211100.662	"$"#,##0	=if(isnumber(AN38), if(AN38<=round($E$28,0), 0, $E$34*((1+$E$16)^AN38)*((1+$E$27)^AN38)*$E$14*$E$22))	
+AO43	n	4320973.178	"$"#,##0	=if(isnumber(AO38), if(AO38<=round($E$28,0), 0, $E$34*((1+$E$16)^AO38)*((1+$E$27)^AO38)*$E$14*$E$22))	
+AP43	b	FALSE	"$"#,##0	=if(isnumber(AP38), if(AP38<=round($E$28,0), 0, $E$34*((1+$E$16)^AP38)*((1+$E$27)^AP38)*$E$14*$E$22))	
+AQ43	b	FALSE	"$"#,##0	=if(isnumber(AQ38), if(AQ38<=round($E$28,0), 0, $E$34*((1+$E$16)^AQ38)*((1+$E$27)^AQ38)*$E$14*$E$22))	
+AR43	b	FALSE	"$"#,##0	=if(isnumber(AR38), if(AR38<=round($E$28,0), 0, $E$34*((1+$E$16)^AR38)*((1+$E$27)^AR38)*$E$14*$E$22))	
+AS43	b	FALSE	"$"#,##0	=if(isnumber(AS38), if(AS38<=round($E$28,0), 0, $E$34*((1+$E$16)^AS38)*((1+$E$27)^AS38)*$E$14*$E$22))	
+AT43	b	FALSE	"$"#,##0	=if(isnumber(AT38), if(AT38<=round($E$28,0), 0, $E$34*((1+$E$16)^AT38)*((1+$E$27)^AT38)*$E$14*$E$22))	
+AU43	b	FALSE	"$"#,##0	=if(isnumber(AU38), if(AU38<=round($E$28,0), 0, $E$34*((1+$E$16)^AU38)*((1+$E$27)^AU38)*$E$14*$E$22))	
+AV43	b	FALSE	"$"#,##0	=if(isnumber(AV38), if(AV38<=round($E$28,0), 0, $E$34*((1+$E$16)^AV38)*((1+$E$27)^AV38)*$E$14*$E$22))	
+AW43	b	FALSE	"$"#,##0	=if(isnumber(AW38), if(AW38<=round($E$28,0), 0, $E$34*((1+$E$16)^AW38)*((1+$E$27)^AW38)*$E$14*$E$22))	
+AX43	b	FALSE	"$"#,##0	=if(isnumber(AX38), if(AX38<=round($E$28,0), 0, $E$34*((1+$E$16)^AX38)*((1+$E$27)^AX38)*$E$14*$E$22))	
+AY43	b	FALSE	"$"#,##0	=if(isnumber(AY38), if(AY38<=round($E$28,0), 0, $E$34*((1+$E$16)^AY38)*((1+$E$27)^AY38)*$E$14*$E$22))	
+AZ43	b	FALSE	"$"#,##0	=if(isnumber(AZ38), if(AZ38<=round($E$28,0), 0, $E$34*((1+$E$16)^AZ38)*((1+$E$27)^AZ38)*$E$14*$E$22))	
+BA43	b	FALSE	"$"#,##0	=if(isnumber(BA38), if(BA38<=round($E$28,0), 0, $E$34*((1+$E$16)^BA38)*((1+$E$27)^BA38)*$E$14*$E$22))	
+BB43	b	FALSE	"$"#,##0	=if(isnumber(BB38), if(BB38<=round($E$28,0), 0, $E$34*((1+$E$16)^BB38)*((1+$E$27)^BB38)*$E$14*$E$22))	
+BC43	b	FALSE	"$"#,##0	=if(isnumber(BC38), if(BC38<=round($E$28,0), 0, $E$34*((1+$E$16)^BC38)*((1+$E$27)^BC38)*$E$14*$E$22))	
+BD43	b	FALSE	"$"#,##0	=if(isnumber(BD38), if(BD38<=round($E$28,0), 0, $E$34*((1+$E$16)^BD38)*((1+$E$27)^BD38)*$E$14*$E$22))	
+BE43	b	FALSE	"$"#,##0	=if(isnumber(BE38), if(BE38<=round($E$28,0), 0, $E$34*((1+$E$16)^BE38)*((1+$E$27)^BE38)*$E$14*$E$22))	
+BF43	b	FALSE	"$"#,##0	=if(isnumber(BF38), if(BF38<=round($E$28,0), 0, $E$34*((1+$E$16)^BF38)*((1+$E$27)^BF38)*$E$14*$E$22))	
+BG43	b	FALSE	"$"#,##0	=if(isnumber(BG38), if(BG38<=round($E$28,0), 0, $E$34*((1+$E$16)^BG38)*((1+$E$27)^BG38)*$E$14*$E$22))	
+BH43	b	FALSE	"$"#,##0	=if(isnumber(BH38), if(BH38<=round($E$28,0), 0, $E$34*((1+$E$16)^BH38)*((1+$E$27)^BH38)*$E$14*$E$22))	
+BI43	b	FALSE	"$"#,##0	=if(isnumber(BI38), if(BI38<=round($E$28,0), 0, $E$34*((1+$E$16)^BI38)*((1+$E$27)^BI38)*$E$14*$E$22))	
+BJ43	b	FALSE	"$"#,##0	=if(isnumber(BJ38), if(BJ38<=round($E$28,0), 0, $E$34*((1+$E$16)^BJ38)*((1+$E$27)^BJ38)*$E$14*$E$22))	
+BK43	b	FALSE	"$"#,##0	=if(isnumber(BK38), if(BK38<=round($E$28,0), 0, $E$34*((1+$E$16)^BK38)*((1+$E$27)^BK38)*$E$14*$E$22))	
+BL43	b	FALSE	"$"#,##0	=if(isnumber(BL38), if(BL38<=round($E$28,0), 0, $E$34*((1+$E$16)^BL38)*((1+$E$27)^BL38)*$E$14*$E$22))	
+BM43	b	FALSE	"$"#,##0	=if(isnumber(BM38), if(BM38<=round($E$28,0), 0, $E$34*((1+$E$16)^BM38)*((1+$E$27)^BM38)*$E$14*$E$22))	
+BN43	b	FALSE	"$"#,##0	=if(isnumber(BN38), if(BN38<=round($E$28,0), 0, $E$34*((1+$E$16)^BN38)*((1+$E$27)^BN38)*$E$14*$E$22))	
+A45	s	Outputs			
+A46	s	Discounted health benefit			
+B46	n	375815402.6	"$"#,##0	=SUM(42:42)	
+A47	s	Discounted income benefit			
+B47	n	70992193.36	"$"#,##0	=SUM(43:43)	
+A48	s	Total discounted benefit			
+B48	n	446807596	"$"#,##0	=SUM(B46:B47)	
+A49	s	Discounted costs			
+B49	n	1037423.247	"$"#,##0	=SUM(B39:BN39)	
+A50	s	Net benefit			
+B50	n	445770172.7	"$"#,##0	=B48-B49	
+A51	s	Benefit-cost ratio			
+B51	n	430.6897856	#,##0.0	=B48/B49	
+A52	s	Credible interval upper			
+A53	s	Credible interval lower			
+A54	s	Cost per DALY equivalent			
+B54	n	25.47819885	"$"#,##0	=B49/(B48/(B26*B35))	
+A57	s	Discounted health benefit			
+B57	n	140641818	"$"#,##0	='Uncertainty analysis'!B1003	
+A58	s	Discounted income benefit			
+B58	n	58183271.96	"$"#,##0	='Uncertainty analysis'!C1003	
+A59	s	Total discounted benefit			
+B59	n	198825090	"$"#,##0	='Uncertainty analysis'!D1003	
+A60	s	Discounted costs			
+B60	n	2167314.727	"$"#,##0	='Uncertainty analysis'!E1003	
+A61	s	Net benefit			
+B61	n	196657775.3	"$"#,##0	=B59-B60	
+A62	s	Benefit-cost ratio			
+B62	n	91.73798688	#,##0.0	='Uncertainty analysis'!F1003	
+A63	s	Credible interval upper			
+B63	n	91.73798688	#,##0.0	='Uncertainty analysis'!F1005	
+A64	s	Credible interval lower			
+B64	n	91.73798688	#,##0.0	='Uncertainty analysis'!F1006	
+A65	s	Cost per DALY equivalent			
+B65	n	119.6145716	"$"#,##0	=B60/(B59/(B26*B35))	

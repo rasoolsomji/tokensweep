@@ -1,0 +1,1586 @@
+cell	type	value	format	formula	link
+A1	s	Inputs		=IFERROR(IF(K4*L4*SUM(I3:I)+COUNTA(I3:I)=0,"Inputs",1/0),"YOU HAVE EDITED ROWS J K or L – PLEASE DO NOT DO THIS")	
+B1	s	Expected			
+C1	s	UseCarlo			
+D1	s	p05			
+E1	s	p95			
+F1	s	Param1			
+G1	s	Param2			
+H1	s	Param3			
+I1	s	NO EDIT			
+J1	s	Units			
+K1	s	Distr. mean	0.00		
+L1	s	Distr. median	0.00		
+N1	s	Description			
+O1	s	Source			
+P1	s	SAM COMMENTS			
+A2	s	Description of intervention			
+I2	s	DO NOT\nEDIT COLUMN	0.00		
+K2	s	FORMULA DO NOT EDIT THIS COLUMN	0.00		
+A3	s	We are modelling training community health workers on how to facilitate 'participatory learning groups' on maternal and neonatal health. The facilitators will travel from area to area running groups with local women. The advantage of having them travel around is that it can be a full time job (e.g. 20 sessions in different areas per months rather than 1 session in their local area per month), which means you need to train fewer facilitators (which seems to be a big expense). The trade-off is that you're paying facilitators for a lot of travel time and travel costs, instead of just facilitation time. Depending on geographic distribution of villages and quality of transport, travel time could be so long that it would render this model less cost-effective than training a larger number of local facilitators -- you will need to look into this.  \n\nAn important note on how the effect size was calculated in the Prost et al. meta-analysis: The effect size was calculated at the population level, i.e. the effect on maternal/neonatal mortality for the entire population (which includes both pregnant women who DID attend the groups and receive the intervention, and pregnant women who DID NOT). As a result, the % of pregnant women in the population who attended is very important for the effect size. The meta-analysis calculated the effect for two different groups of interventions: Ones with <30% of pregnant women in the population participating, and ones with 30%+ of pregnant women in the population participating. We have used the effect size for the 30%+ case, because it will be a lot higher (of course) and the charity will aim to maximise pregnant woman participation rates. Ideally effects would have been calculated per pregnant woman treated, but alas. \n\nThe effect is conservatively assumed to apply only for as long as the intervention is run (i.e. there are no lasting benefits after the program ends). It also doesn't account for any increases in effect size for women who run through multiple intervention cycles.\n\nWe have modelled the intervention for Sierra Leone. The location you choose will impact the cost-effectiveness as follows:\n- Different baseline health burdens will change the benefit per pregnant woman reached (although presumably the effect size differs based on how good or bad the starting point is..)\n- Different countries have different labour costs\n- How costly it will be to get a sufficient number of pregnant women in the community to attend will presumably vary from country to country [difference between countries not modelled here]\n- Probability of success [difference between countries not modelled here]\n\n\n			
+K3	s		0.00		
+L3	s		0.00		
+K4	s		0.00	=SWITCH(C4:C343, \n"Normal", (D4:D343+E4:E343)/2, \n"Lognormal", EXP((LN(D4:D343)+LN(E4:E343))/2 + ((LN(E4:E343)-(LN(D4:D343)+LN(E4:E343))/2)/1.645)^2/2),\n"Beta", F4:F343/(F4:F343+G4:G343),\n"", "",\n"output", "")	
+L4	s		0.00	=SWITCH(C4:C343, "Normal", (D4:D343+E4:E343)/2, "Lognormal", EXP((LN(D4:D343)+LN(E4:E343))/2),\n"Beta", "Not Implemented",\n"", "",\n"output", "")	
+K5	s		0.00		
+L5	s		0.00		
+A6	s	Tractability & counterfactuals			
+K6	s		0.00		
+L6	s		0.00		
+A7	s	Probability of success etc			
+K7	s		0.00		
+L7	s		0.00		
+A8	s	Probability per year that change would happen anyway (even if no charity)	#,##0.00		
+B8	n	0	0%		
+J8	s	%	#,##0		
+K8	s		0.00		
+L8	s		0.00		
+A9	s	   In case useful: Number yrs until 50%+ change happens anyway			
+B9	s	never	0.0	=IFERROR(LOG(0.5,(1-B8)),"never")	
+K9	s		0.00		
+L9	s		0.00		
+A10	s	Probability of success (that the expected impact happens) [suggest: 90% for direct, 30% for policy]			
+B10	n	0.9	0%		
+C10	s	Normal	[$$]#,##0		
+D10	n	0.85	0%		
+E10	n	0.95	0%		
+J10	s	%			
+K10	n	0.9	0.00		
+L10	n	0.9	0.00		
+A11	s	Last year charity runs if unsuccessful [suggest: 4]			
+B11	n	2			
+C11	s	LogNormal	[$$]#,##0		
+D11	n	1			
+E11	n	4			
+J11	s	years			
+K11	n	2.18566878511299	0.00		
+L11	n	2	0.00		
+A12	s	   In case useful: Total prob. change happens in timeframe (2yrs)	#,##0.00	="   In case useful: Total prob. change happens in timeframe ("&B11&"yrs)"	
+B12	n	0.9	0.0%	=1-(1-B10)*(1-B8)^B11	
+K12	s		0.00		
+L12	s		0.00		
+K13	s		0.00		
+L13	s		0.00		
+A14	s	Reach of intervention			
+K14	s		0.00		
+L14	s		0.00		
+A15	s	Key assumptions / data			
+K15	s		0.00		
+L15	s		0.00		
+A16	s	Discount rate, for impacts per person [fixed]			
+B16	n	0.014	0.0%		
+J16	s	%			
+K16	s		0.00		
+L16	s		0.00		
+A17	s	Discount rate, for costs [keep fixed in all CEAs]			
+B17	n	0.04	0.0%		
+C17	s	LogNormal	[$$]#,##0		
+D17	n	0.03	0.0%		
+E17	n	0.05	0.0%		
+J17	s	%			
+K17	n	0.0391994996135185	0.00		
+L17	n	0.0387298334620742	0.00		
+A18	s	Population			
+B18	n	8420642	#,##0	=IFERROR(__xludf.DUMMYFUNCTION("filter('Other data tables'!D:D,'Other data tables'!A:A=""Sierra Leone"")"),8420642.0)	
+K18	s		0.00		
+L18	s		0.00		
+N18	n	2021			
+O18	s	Our World In Data			
+A19	s	Population growth rate [if relevant, e.g. +5% if intervention drives national policy change that affects the whole country and the country has a 5% population growth]			
+B19	n	0.0161566	0.00%		
+C19	s	Normal	[$$]#,##0		
+D19	n	0.005	0.00%		
+E19	n	0.027	0.00%		
+J19	s	%			
+K19	n	0.016	0.00		
+L19	n	0.016	0.00		
+N19	s	Used average growth rate over next 30 years			
+O19	s	https://ourworldindata.org/grapher/population-growth-rates?tab=table			https://ourworldindata.org/grapher/population-growth-rates?tab=table
+A20	s	Rural % of population			
+B20	n	0.56	0%		
+C20	s	Normal	[$$]#,##0		
+D20	n	0.46	0.0%		
+E20	n	0.66	0.00%		
+J20	s	%			
+K20	n	0.56	0.00		
+L20	n	0.56	0.00		
+N20	s	2022. Unclear what the definition of "rural" is and how appropriate a match that is for the population who needs this intervention			
+O20	s	https://data.worldbank.org/indicator/SP.RUR.TOTL.ZS?locations=SL			https://data.worldbank.org/indicator/SP.RUR.TOTL.ZS?locations=SL
+A21	s	Change in rural % of population			
+B21	n	-0.0045	0.00%		
+C21	s	Normal	[$$]#,##0		
+D21	n	-0.009	0.00%	=B21*2	
+E21	n	0	0.00%		
+J21	s	%			
+K21	n	-0.0045	0.00		
+L21	n	-0.0045	0.00		
+N21	s	2012-2022 CAGR			
+A22	s	DALY rate change over time [if relevant, e.g. -2.5% if infant mortality is decreasing by 2.5% per year]			
+B22	n	-0.02	0.0%		
+C22	s	Normal	[$$]#,##0		
+D22	n	-0.04	0.0%		
+E22	n	0	0.0%		
+J22	s	%			
+K22	n	-0.02	0.00		
+L22	n	-0.02	0.00		
+N22	s	Placeholder for now. This is a catch all for maternal, neonatal, child, and stillbirth			
+A23	s	Effective discount rate, for reach of costs over time			
+B23	n	0.0283434	0.0%	=B17-(B19+B21)	
+K23	s		0.00		
+L23	s		0.00		
+A24	s	Effective discount rate, for reach of impacts over time			
+B24	n	0.0223434	0.0%	=B16+B8-(B19+B22+B21)	
+K24	s		0.00		
+L24	s		0.00		
+K25	s		0.00		
+L25	s		0.00		
+A26	s	Number of people you can reach over time			
+K26	s		0.00		
+L26	s		0.00		
+A27	s	Period 1 – scaling			
+K27	s		#,##0		
+L27	s		#,##0		
+A28	s	Impact period 1 begins in year __ [suggest: 0, suggest range 0-2]			
+B28	n	0	#,##0		
+C28	s	LogNormal	[$$]#,##0		
+D28	n	0.5	#,##0.0		
+E28	n	2	#,##0		
+J28	s	Year			
+K28	n	1.09283439255649	0.00		
+L28	n	1	0.00		
+A29	s	Impact period 1 ends (reaches end costs) in year __			
+B29	n	10	#,##0		
+C29	s	LogNormal	[$$]#,##0		
+D29	n	4	#,##0.0		
+E29	n	20	#,##0		
+J29	s	Year			
+K29	n	10.0811481867108	0.00		
+L29	n	8.94427190999916	0.00		
+A30	s	Number of people reached in first year of period 1 [suggest: 0]			
+B30	n	0	#,##0		
+K30	s				
+L30	s				
+A31	s	% of rural population covered at scale			
+B31	n	0.1	0%		
+C31	s	LogNormal	[$$]#,##0		
+D31	n	0.02	0%		
+E31	n	0.35	0%		
+J31	s	People			
+K31	n	0.122150819134632	0.00		
+L31	n	0.0836660026534076	0.00		
+A32	s	Number of people reached per year when at scale			
+B32	n	471555.952	#,##0	=B18*B20*B31	
+K32	s		0.00		
+L32	s		0.00		
+N32	s	the number of people for whom PLA is available, but not the number attending PLA groups which is 10% of this number...			
+A33	s	Increase per year			
+B33	n	47155.5952	#,##0	=(B32-B30)/(B29-B28)	
+K33	s		0.00		
+L33	s		0.00		
+A34	s	Total people reached for a year over period 1, NPV, for costs			
+B34	n	2188084.209	#,##0	=((B30*((1-(1-B$23)^(B29-B28+1))) + B33*((1-(1-B$23)^(B29-B28+1))/(B$23)-1-((B29-B28+1)-1)*(1-B$23)^(B29-B28+1))) /(B$23))     *(1-B$23)^(B28-1)	
+K34	s		0.00		
+L34	s		0.00		
+A35	s	Total people reached for a year over period 1, NPV, for impacts			
+B35	n	2268224.903	#,##0	=((B30*((1-(1-B$24)^(B29-B28+1))) + B33*((1-(1-B$24)^(B29-B28+1))/(B$24)-1-((B29-B28+1)-1)*(1-B$24)^(B29-B28+1))) /(B$24))     *(1-B$24)^(B28-1)	
+K35	s		0.00		
+L35	s		0.00		
+A36	s	Period 2 – running at scale			
+K36	s		#,##0		
+L36	s		#,##0		
+A37	s	Impact period 2 begins on year ___ [previous period end +1]			
+B37	n	11	#,##0	=B29+1	
+J37	s	Year			
+K37	s		0.00		
+L37	s		0.00		
+A38	s	Impact period 2 ends on year ___ OR "ongoing" [suggest: 15]			
+B38	n	16			
+C38	s	LogNormal	[$$]#,##0		
+D38	n	8			
+E38	n	35			
+J38	s	Year			
+K38	n	18.5045655606634	0.00		
+L38	n	16.7332005306815	0.00		
+A39	s	Annual number of people reached in period 2			
+B39	n	471555.952	#,##0	=B32	
+J39	s	People			
+K39	s		0.00		
+L39	s		0.00		
+A40	s	Total people reached for a year over period 2, NPV, for costs			
+B40	n	1977506.926	#,##0	=IF(B38="ongoing", B39/B$23, B39*((1-(1-B$23)^B38))/(B$23)) - B39*((1-(1-B$23)^(B37-1)))/(B$23) 	
+J40	s	People			
+K40	s		0.00		
+L40	s		0.00		
+A41	s	Total people reached for a year over period 2, NPV, for impacts			
+B41	n	2134700.896	#,##0	=IF(B38="ongoing", B39/B$24, B39*((1-(1-B$24)^B38))/(B$24)) - B39*((1-(1-B$24)^(B37-1)))/(B$24) 	
+J41	s	People			
+K41	s		0.00		
+L41	s		0.00		
+K42	s		0.00		
+L42	s		0.00		
+A43	s	Total reach			
+K43	s		0.00		
+L43	s		0.00		
+A44	s	Total people reached, NPV, for costs			
+B44	n	4165591.135	#,##0	=B34+B40	
+J44	s	People			
+K44	s		0.00		
+L44	s		0.00		
+A45	s	Total people reached, NPV, for impacts			
+B45	n	4402925.8	#,##0	=B35+B41	
+J45	s	People			
+K45	s		0.00		
+L45	s		0.00		
+K46	s				
+L46	s				
+A47	s	Costs			
+K47	s		0.00		
+L47	s		0.00		
+A48	s	Key assumptions / data			
+K48	s		0.00		
+L48	s		0.00		
+A49	s	Participants in groups per 1000 in population			
+B49	n	100			
+C49	s	PERT	[$$]#,##0		
+D49	n	20	#,##0		
+E49	n	246	#,##0		
+F49	n	20			
+G49	n	100			
+H49	n	246			
+K49	e	#N/A	0.00		
+L49	e	#N/A	0.00		
+N49	s	This needs to be high enough to ensure that >30% of pregnant women in the population attend, but the more non pregnant people attend the higher the costs are without the benefits increasing			
+O49	s	Based on birth rate 31 people from 1000 would give birth each year. We'd want at least that many people to have any hope of reaching 30% of pregnant women, plus perhaps 2x more who are trying/thinking about getting pregnant			
+K50	s		0.00		
+L50	s		0.00		
+A51	s	1. FIXED CHARITY COSTS (e.g. HQ costs)			
+K51	s		0.00		
+L51	s		0.00		
+A52	s	Period 1 – initial scaling			
+K52	s		0.00		
+L52	s		0.00		
+N52	s	This section assumes a linear increase in fixed costs during the scaling period			
+A53	s	Cost period 1 begins in year __ [fixed]			
+B53	n	1	#,##0		
+C53	s		0.00		
+D53	s		0.00		
+E53	s		0.00		
+F53	s		0.00		
+G53	s		0.00		
+H53	s		0.00		
+J53	s	Year			
+K53	s		0.00		
+L53	s		0.00		
+A54	s	Cost period 1 ends in year __ [suggest: 2-5; min: 2]			
+B54	n	3	#,##0		
+C54	s	LogNormal	[$$]#,##0		
+D54	n	2	#,##0		
+E54	n	5	#,##0		
+J54	s	Year			
+K54	n	3.28733054110206	0.00		
+L54	n	3.16227766016838	0.00		
+N54	s	Period inclusive of this year			
+A55	s	Costs at period 1 start [fixed, based on CE grant sizes]			
+B55	n	130000	[$$]#,##0		
+C55	s	LogNormal	[$$]#,##0		
+D55	n	100000	[$$]#,##0		
+E55	n	170000	[$$]#,##0		
+J55	s	$			
+K55	n	132090.958734054	0		
+L55	n	130384.048104053	0		
+A56	s	Costs at period 1 end [default: $250,000]			
+B56	n	250000	[$$]#,##0		
+C56	s	LogNormal	[$$]#,##0		
+D56	n	175000	[$$]#,##0		
+E56	n	350000	[$$]#,##0		
+J56	s	$			
+K56	n	253041.431079501	0.00		
+L56	n	247487.373415292	0.00		
+N56	s	Low confidence. 2 co-founders, 1/2 ops people.. flights, software and other fixed costs (no office costs -- assuming the charity is fully remote / using the CE office)			
+A57	s	Total fixed costs over period 1, NPV			
+B57	n	542800	[$$]#,##0	=B61*(1-B$17)^(B53-1)	
+J57	s	$			
+K57	s		0.00		
+L57	s		0.00		
+A58	s	   Increase per year			
+B58	n	60000	[$$]#,##0	=(B56-B55)/(B54-B53)	
+J58	s	$			
+K58	s		0.00		
+L58	s		0.00		
+A59	s	   Total length of period			
+B59	n	3	#,##0.00	=B54-B53+1	
+J59	s	years			
+K59	s		0.00		
+L59	s		0.00		
+A60	s	   Cumulative discount multiplier over period			
+B60	n	0.884736	0.00%	=(1-B$17)^B59	
+J60	s	%			
+K60	s		0.00		
+L60	s		0.00		
+A61	s	   Total fixed costs of period at starting year of period			
+B61	n	542800	[$$]#,##0	=((B55*((1-B60)) + B58*((1-B60)/(B$17)-1-(B59-1)*B60)) /(B$17))	
+J61	s	$			
+K61	s		0.00		
+L61	s		0.00		
+N61	s	Formula based on SUM (a+kb)r^k, where k is variable 0→year (C10) and a is base cost (C19) and b is annual addition (C14) and r is the discount rate (C5)			
+A62	s	   Total fixed costs over period, NPV (single line formula version)			
+B62	n	542800	[$$]#,##0	=((B55*((1-(1-B$17)^(B54-B53+1))) + ((B56-B55)/(B54-B53))*((1-(1-B$17)^(B54-B53+1))/(B$17)-1-((B54-B53+1)-1)*(1-B$17)^(B54-B53+1))) /(B$17))     *(1-B$16)^(B53-1)	
+J62	s	$			
+K62	s		0.00		
+L62	s		0.00		
+A63	s	Total fixed costs over period 1, NPV, if not successful			
+B63	n	312400	[$$]#,##0	=IF(B$11<B53,0, IF(B$11>B54,B57, ((B55*((1-(1-B$17)^(B$11-B53+1))) + B58*((1-(1-B$17)^(B$11-B53+1))/(B$17)-1-((B$11-B53+1)-1)*(1-B$17)^(B$11-B53+1))) /(B$17))  *(1-B$17)^(B53-1)  ))	
+J63	s	$			
+K63	s		0.00		
+L63	s		0.00		
+A64	s	Period 2 – ongoing costs			
+K64	s		0.00		
+L64	s		0.00		
+A65	s	Cost period 2 begins in year ___ [previous period end +1]			
+B65	n	4	#,##0	=B54+1	
+J65	s	Year			
+K65	s		0.00		
+L65	s		0.00		
+A66	s	Cost period 2 ends on year ___ OR "ongoing" [suggest: 16]			
+B66	n	16		=B38	
+J66	s	Year			
+K66	s		0.00		
+L66	s		0.00		
+A67	s	Annual fixed costs in this period			
+B67	n	250000	[$$]#,##0	=B56	
+J67	s	$			
+K67	s		0.00		
+L67	s		0.00		
+O67	s	-			
+A68	s	Total fixed costs over period 2, NPV			
+B68	n	2014616.173	[$$]#,##0	=(IF(B66="ongoing", B67/B$17, B67*((1-(1-B$17)^B66))/(B$17)) - B67*((1-(1-B$17)^(B65-1)))/(B$17))     *(1-B$17)^(B65-1)	
+J68	s	$			
+K68	s		0.00		
+L68	s		0.00		
+A69	s	Total fixed costs over period 2, NPV, if not successful			
+B69	n	0	[$$]#,##0	=IF(B$11<B65,0,IF(B$11>B66,B68, B67*((1-(1-B$17)^B$11))/(B$17) - B67*((1-(1-B$17)^(B65-1)))/(B$17) )) *(1-B$17)^(B65-1)	
+J69	s	$			
+K69	s		0.00		
+L69	s		0.00		
+K70	s		0.00		
+L70	s		0.00		
+A71	s	2. CHARITY TRAINING COSTS FOR FACILITATORS AND SUPERVISORS			
+K71	s		0.00		
+L71	s		0.00		
+A72	s	Note: There are facilitators who run the PLA groups, supervisors who train and supervise the facilitators, and trainers who train the supervisors. Training happens away from home for supervisors and facilitators so travel stipends are needed for them. Once trained, the supervisors are managed by program managers (who are recruited by the co-founders)			
+K72	s		0.00		
+L72	s		0.00		
+A73	s	Sierra Leone currency conversion rate			
+B73	n	5.08165e-05			
+J73	s	$/SLL			
+K73	s		0.00		
+L73	s		0.00		
+N73	s	As of December 12, 2023			
+A74	s	Recruitment			
+K74	s				
+L74	s				
+A75	s	Recruitment costs per facilitator			
+B75	n	10	[$$]#,##0		
+C75	s	LogNormal	[$$]#,##0		
+D75	n	2	[$$]#,##0		
+E75	n	20	[$$]#,##0		
+J75	s	$/facilitator			
+K75	n	8.07967344846733	0.00		
+L75	n	6.32455532033676	0.00		
+N75	s	Complete guess for now, but not consequential to total costs			
+A76	s	Recruitment costs per supervisor			
+B76	n	10	[$$]#,##0		
+C76	s	LogNormal	[$$]#,##0		
+D76	n	2	[$$]#,##0		
+E76	n	20	[$$]#,##0		
+J76	s	$/supervisor			
+K76	n	8.07967344846733	0.00		
+L76	n	6.32455532033676	0.00		
+N76	s	Complete guess for now, but not consequential to total costs			
+A77	s	Facilitator to Supervisor ratio			
+B77	n	12			
+C77	s	LogNormal	[$$]#,##0		
+D77	n	6			
+E77	n	25			
+J77	s	facilitators/supervisor			
+K77	n	13.4556295828954	0.00		
+L77	n	12.2474487139159	0.00		
+O77	s	Women and Children First interview			
+A78	s	Total recruitment costs per facilitator			
+B78	n	10.83333333	[$$]#,##0.00	=B75+B76/B77	
+J78	s	$/facilitator			
+K78	s		0.00		
+L78	s		0.00		
+A79	s	Trainer costs (They train the supervisors, who train the facilitators)			
+K79	s				
+L79	s				
+A80	s	Days of training per supervisor			
+B80	n	11	#,##0		
+C80	s	LogNormal	[$$]#,##0		
+D80	n	7			
+E80	n	18			
+J80	s	trainer day/supervisor			
+K80	n	11.6971551203329	0.00		
+L80	n	11.2249721603218	0.00		
+O80	s	Women and Children First takes 10-12 days.			
+A81	s	Trainer salaries			
+B81	n	74879200			
+C81	s	LogNormal	[$$]#,##0		
+D81	n	59903360	0		
+E81	n	89855040	0		
+J81	s	SLL/yr			
+K81	n	73925616.5727293	0.00		
+L81	n	73366332.9391242	0.00		
+N81	s	Health educator' salary average (likely conservative)			
+O81	s	https://worldsalaries.com/average-health-educator-salary-in-sierra-leone/			https://worldsalaries.com/average-health-educator-salary-in-sierra-leone/
+A82	s	Daily cost of trainers			
+B82	n	15.1683065	[$$]#,##0.00	=B81*B$73/(365.25*5/7*50/52)	
+J82	s	$/trainer day			
+K82	s		0.00		
+L82	s		0.00		
+A83	s	Supervisor class size			
+B83	n	2	#,##0		
+C83	s	LogNormal	[$$]#,##0		
+D83	n	1			
+E83	n	4			
+J83	s	# supervisors that can be trained at once			
+K83	n	2.18566878511299	0.00		
+L83	n	2	0.00		
+N83	s	Conservative guess. Could do a lot more, but the charity will only need to hire a couple supervisors at a time			
+A84	s	Trainer labour cost per supervisor			
+B84	n	83.42568576	[$$]#,##0.00	=B80*B82/B83	
+J84	s	$/supervisor			
+K84	s		0.00		
+L84	s		0.00		
+A85	s	Trainer labour cost per facilitator			
+B85	n	6.95214048	[$$]#,##0.00	=B84/B77	
+J85	s	$/facilitator			
+K85	s		0.00		
+L85	s		0.00		
+A86	s	Stipend costs			
+K86	s				
+L86	s				
+A87	s	Daily food			
+B87	n	7.47333333333333	[$$]#,##0.00		
+C87	s	LogNormal	[$$]#,##0		
+D87	n	3.736666667	[$$]#,##0.00	=B87*0.5	
+E87	n	14.94666667	[$$]#,##0.00	=B87*2	
+J87	s	$/person at training/day			
+K87	n	8.16711569370554	0.00		
+L87	n	7.47333333333333	0.00		
+O87	s	Took MHI's pilot costs in Ghana: 150 GHC for 'the conference package' (which includes breakfast, lunch, snacks, stationary/flipcharts) when training CHWs. I then adjusted for PPP using the 'standard intputs/tools/resources' tab			
+A88	s	Daily accomodation			
+B88	n	11.21	[$$]#,##0.00		
+C88	s	LogNormal	[$$]#,##0		
+D88	n	5.605	[$$]#,##0.00	=B88*0.5	
+E88	n	22.42	[$$]#,##0.00	=B88*2	
+J88	s	$/person at training/day			
+K88	n	12.2506735405583	0.00		
+L88	n	11.21	0.00		
+N88	s	Note: Cost is for for the number of nights, i.e. #days - 1			
+O88	s	Took MHI's pilot costs in Ghana: 200 GHC for accomodation  when training CHWs. I then adjusted for PPP using the 'standard intputs/tools/resources' tab			
+A89	s	One-off transport (there and back)			
+B89	n	1.40740740740741	[$$]#,##0.00		
+C89	s	LogNormal	[$$]#,##0		
+D89	n	0.7037037037	[$$]#,##0.00	=B89*0.5	
+E89	n	2.814814815	[$$]#,##0.00	=B89*2	
+J89	s	$/person at training/day			
+K89	n	1.53806321915359	0.00		
+L89	n	1.40740740740741	0.00		
+O89	s	Took MHI's pilot costs in Ghana: 270 GHC for transport when training CHWs. I then adjusted for PPP using the 'standard intputs/tools/resources' tab. Lafiya's training costs in Nigeria averaged $20 USD per person, or $14.21 in Sierra Leone PPP. I used the Ghana value which is slightly higher, for conservatism.			
+A90	s	Days of training per facilitator			
+B90	n	8	#,##0		
+C90	s	LogNormal	[$$]#,##0		
+D90	n	4			
+E90	n	16			
+J90	s	days/facilitator trained			
+K90	n	8.74267514045196	0.00		
+L90	n	8	0.00		
+O90	s	Women and Children First takes 8 days. This seems like a lot compared to some other CE charities that do training (e.g. Lafiya and MHI both trains CHWs to give FP advice for 2 days, and Vida Plena trains people to be group counsellors for 6 days)			
+A91	s	Facilitator class size			
+B91	n	10	#,##0		
+C91	s	LogNormal	[$$]#,##0		
+D91	n	5			
+E91	n	12			
+J91	s	# facilitators that can be trained at once			
+K91	n	8.02512194763703	0.00		
+L91	n	7.74596669241483	0.00		
+O91	s	Conservative guess. Vida Plena has classes of 10-12 (max 15)			
+A92	s	People who need stipends per facilitator (during facilitator training)			
+B92	n	1.1	#,##0.0	=(1+1/B91)	
+J92	s	person at training/facilitator			
+K92	s		0.00		
+L92	s		0.00		
+A93	s	Stipend to train a facilitator			
+B93	n	153.6304815	[$$]#,##0.00	=(B87*B90+B88*if(B90>1,B90-1,B90)+B89)*B92	
+J93	s	$/facilitator			
+K93	s		0.00		
+L93	s		0.00		
+N93	s	We assume there is no additional stipend for their time, as this is essentially their first X days of salaries work			
+A94	s	People who need stipends per supervisor (during supervisor training)			
+B94	n	1	#,##0.0		
+J94	s	person at training/supervisor			
+K94	s		0.00		
+L94	s		0.00		
+N94	s	Trainers don't need stipends as the supervisors come to them			
+A95	s	Stipend to train a supervisor			
+B95	n	195.7140741	[$$]#,##0.00	=(B87*B80+B88*if(B80>1,B80-1,B80)+B89)*B94	
+J95	s	$/supervisor			
+K95	s		0.00		
+L95	s		0.00		
+A96	s	Total training stipends per facilitator			
+B96	n	169.9399877	[$$]#,##0.00	=B93+B95/B77	
+J96	s	$/facilitator			
+K96	s		0.00		
+L96	s		0.00		
+A97	s	Total			
+K97	s				
+L97	s				
+A98	s	Total recruitment and training costs per facilitator			
+B98	n	187.7254615	[$$]#,##0.00	=B78+B85+B96	
+J98	s	$/facilitator			
+K98	s		0.00		
+L98	s		0.00		
+N98	s	Sum different costs in $/facilitator, and there is 1 facilitator/group, therefore $/group cost is same as $/facilitator			
+K99	s				
+L99	s				
+A100	s	3. CHARITY OPERATING COSTS FOR GROUPS (e.g. facilitator, supervisor and program manager salaries; transport costs, participant recruitment costs)			
+K100	s		0.00		
+L100	s		0.00		
+A101	s	Running sessions			
+K101	s		0.00		
+L101	s		0.00		
+A102	s	Venue hire			
+B102	n	0	[$$]#,##0.00		
+D102	n	0.5	[$$]#,##0.00		
+E102	n	0	[$$]#,##0.00		
+J102	s	$/session			
+K102	s		0.00		
+L102	s		0.00		
+N102	s	Probably zero. Women and Children First pay zero			
+A103	s	Facilitator costs per session			
+K103	s				
+L103	s				
+A104	s	Facilitator salaries (SLL)			
+B104	n	21241100			
+C104	s	LogNormal	[$$]#,##0		
+D104	n	16992880	[$$]#,##0	=B104*0.8	
+E104	n	25489320	[$$]#,##0	=B104*1.2	
+J104	s	SLL/yr			
+K104	n	20970595.4949171	0.00		
+L104	n	20811942.6301727	0.00		
+N104	s	Average community health worker salary in Sierra Leone (SLL)			
+O104	s	https://worldsalaries.com/average-community-health-worker-salary-in-sierra-leone/			
+A105	s	Facilitator salaries (USD)			
+B105	n	1079.398358	[$$]#,##0	=B104*B73	
+J105	s	$/facilitator/yr			
+K105	s		0.00		
+L105	s		0.00		
+A106	s	Facilitator travel per day (hours)			
+B106	n	1.5			
+C106	s	LogNormal	[$$]#,##0		
+D106	n	0.75		=B106*0.5	
+E106	n	3		=B106*2	
+J106	s	hour/day			
+K106	n	1.63925158883474	0.00		
+L106	n	1.5	0.00		
+N106	s	WCF advised that the facilitator shouldn't live >1 hour from the group. Assuming they live 0.75 hours on average			
+A107	s	Facilitator travel cost per hour			
+B107	n	3.82	[$$]#,##0.00	=average(0.12*18,0.15*22,0.24*25)	
+C107	s	LogNormal	[$$]#,##0		
+D107	n	1.91	[$$]#,##0.00	=B107*0.5	
+E107	n	7.64	[$$]#,##0.00	=B107*2	
+J107	s	$/hour			
+K107	n	4.17462737956581	0.00		
+L107	n	3.82	0.00		
+N107	s	Sumproduct of Tables 5 and 6 (for motorcycle, which accounts for ~94% of rural transport)			
+O107	s	https://assets.publishing.service.gov.uk/media/5ac4d369ed915d0b7d4a39b4/Mustaphaetal-EcofinSwanseaUni-2018-RuralTransportDiagnosticStudySierraLeone-FinalReport-AfCAP-SLE2108A_180112.compressed.pdf			https://assets.publishing.service.gov.uk/media/5ac4d369ed915d0b7d4a39b4/Mustaphaetal-EcofinSwanseaUni-2018-RuralTransportDiagnosticStudySierraLeone-FinalReport-AfCAP-SLE2108A_180112.compressed.pdf
+A108	s	Facilitator travel fares			
+B108	n	5.73	[$$]#,##0.00	=B107*B106	
+C108	s		0.00		
+D108	s		0.00		
+E108	s		0.00		
+F108	s		0.00		
+G108	s		0.00		
+H108	s		0.00		
+J108	s	$/day			
+K108	s		0.00		
+L108	s		0.00		
+A109	s	Facilitator travel expense			
+B109	n	1437.419299	[$$]#,##0	=B108*365.25*5/7*50/52	
+D109	s		0.00		
+E109	s		0.00		
+F109	s		0.00		
+G109	s		0.00		
+H109	s		0.00		
+J109	s	$/facilitator/yr			
+K109	s		0.00		
+L109	s		0.00		
+N109	s	Assuming work 5 days a week, 50 weeks a year			
+A110	s	How many groups can each facilitator run simultaneously			
+B110	n	21	0	=round(365.25*5/7*50/52/B111,0)	
+J110	s	groups/facilitato			
+K110	s		0.00		
+L110	s		0.00		
+N110	s	Guess is 1 session a day, because of significant travel time (higher population density will increase this). Assume 5 working days a week, 50 working weeks a year = ~250 sessions a year. \nIf groups meet monthly, this is ~250/12 = ~21 groups.\n\nNote: In the meta-analysis, it says "In all trials, variants of a participatory learning and action cycle were tested. Women's group facilitators, all local women who were not health workers, coordinated between nine and 13 group meetings per month after receiving 7–11 days of basic training in maternal and newborn health and participatory facilitation techniques. In six of seven studies, women's groups had monthly meetings; in the urban trial, groups met fortnightly", however this is presumably with a non-salaried approach where they're not trying to get as many sessions per facilitator as possible. We have opted for the salaried approach to reduce the number of facilitators you need to train (because training is expensive). 			
+A111	s	Frequency of sessions needed for effect			
+B111	n	12			
+C111	s	LogNormal	[$$]#,##0		
+D111	n	6		=B111*0.5	
+E111	n	24		=B111*2	
+J111	s	sessions/group/yr			
+K111	n	13.1140127106779	0.00		
+L111	n	12	0.00		
+N111	s	20 run in Sinha et al. 			
+A112	s	Facilitator cost per session			
+B112	n	9.987371657	[$$]#,##0.00	=(B105+B109)/(B110*B111)	
+C112	s	`			
+J112	s	$/session			
+K112	e	#N/A	0.00		
+L112	e	#N/A	0.00		
+A113	s	Supervisor costs per session			
+K113	s				
+L113	s				
+A114	s	Supervisor salary in Sierra Leone (SLL)			
+B114	n	46560900	#,##0		
+C114	s	LogNormal	[$$]#,##0		
+D114	n	37248720	[$$]#,##0	=B114*0.8	
+E114	n	55873080	[$$]#,##0	=B114*1.2	
+J114	s	SLL/yr			
+K114	n	45967948.9188077	0.00		
+L114	n	45620178.7859013	0.00		
+O114	s	https://worldsalaries.com/average-program-coordinator-salary-in-sierra-leone/			https://worldsalaries.com/average-program-coordinator-salary-in-sierra-leone/
+A115	s	Supervisor salary			
+B115	n	2366.061975	[$$]#,##0	=B114*B$73	
+J115	s	$/supervisor/yr			
+K115	s		0.00		
+L115	s		0.00		
+A116	s	Supervisor travel expense			
+B116	n	1437.419299	[$$]#,##0	=B109	
+J116	s	$/supervisor/yr			
+K116	s		0.00		
+L116	s		0.00		
+N116	s	Assumes the same travel cost for supervisors as facilitators. Supervisors would likely travel further than facilitators to sit-in on sessions (because they cover a larger area that comprises the areas all their facilitators serve), but they'd travel to fewer sessions per month (some of the job could be done remotely).			
+A117	s	Facilitator to Supervisor ratio			
+B117	n	12		=B77	
+J117	s	facilitators/supervisor			
+K117	s		0.00		
+L117	s		0.00		
+A118	s	Supervisor cost per session			
+B118	n	1.257764972	[$$]#,##0.00	=(B115+B116)/(B110*B111)/B117	
+J118	s	$/session			
+K118	s		0.00		
+L118	s		0.00		
+A119	s	Program manager costs per session			
+K119	s				
+L119	s				
+A120	s	Program manager salary in high-income country (for conservatism)			
+B120	n	60000	[$$]#,##0		
+C120	s	LogNormal	[$$]#,##0		
+D120	n	44000	0		
+E120	n	82500	0		
+J120	s	$/program manager/yr			
+K120	n	61359.3252270945	0.00		
+L120	n	60249.4813255682	0.00		
+O120	s	Rough salary for program managers in high-income countries at a CE charity			
+A121	s	Supervisor to program manager ratio			
+B121	n	12			
+C121	s	LogNormal	[$$]#,##0		
+D121	n	6		=B121*0.5	
+E121	n	24		=B121*2	
+J121	s	supervisors/program manager			
+K121	n	13.1140127106779	0.00		
+L121	n	12	0.00		
+A122	s	Program manager cost per session			
+B122	n	1.653439153	[$$]#,##0.00	=B120/(B110*B111)/B117/B121	
+J122	s	$/session			
+K122	s		0.00		
+L122	s		0.00		
+N122	s	Note that in reality this cost would be 'lumpy', in that as you scale, you would need to hire an entire program manager even if there weren't yet 12 supervisors for them to manage. At first, the co-founders could likely perform this role, meaning that this cost estimate is conservative. The charity could also save a lot of money by hiring in-country program managers at local salaries.			
+A123	s	Total labour costs per session			
+K123	s				
+L123	s				
+A124	s	Total facilitation cost per session			
+B124	n	12.89857578	[$$]#,##0.00	=B112+B118+B122	
+J124	s	$/session			
+K124	s		0.00		
+L124	s		0.00		
+A125	s	Group size			
+B125	n	30	0	=average(29,37,24)	
+C125	s	LogNormal	[$$]#,##0		
+D125	n	15		=B125*0.5	
+E125	n	45			
+J125	s	participants/group			
+K125	n	27.4704038276086	0.00		
+L125	n	25.9807621135332	0.00		
+N125	s	Average of 3 groups in Malawi paper			
+A126	s	Annual cost of intervention per participant			
+B126	n	5.159430313	[$$]#,##0.00	=(B102+B124)*B111/B125	
+J126	s	$/participant/yr			
+K126	s		0.00		
+L126	s		0.00		
+K127	s		0.00		
+L127	s		0.00		
+A128	s	Group participant recruitment and retention			
+K128	s				
+L128	s				
+A129	s	Recruitment cost per group participant per year			
+B129	n	0.5	[$$]#,##0.00		
+C129	s	PERT	[$$]#,##0		
+F129	n	0.01	[$$]#,##0.00		
+G129	n	0.5	[$$]#,##0.00		
+H129	n	2	[$$]#,##0.00		
+J129	s	$/participant			
+K129	e	#N/A	0.00		
+L129	e	#N/A	0.00		
+N129	s	Guess. Probably involves door to door recruitment. In practice it's probably an upfront recruitment cost but because we don't know how long the program runs for, I'm modelling it as an annual cost per participant enrolled			
+K130	s				
+L130	s				
+A131	s	Operating costs for 1 participant for 1 year			
+K131	s		0.00		
+L131	s		0.00		
+A132	s	Operating costs for 1 participant for 1 year			
+B132	n	5.659430313	[$$]#,##0.00	=B129+B126	
+J132	s	$/participant/yr			
+K132	s		0.00		
+L132	s		0.00		
+K133	s				
+L133	s				
+A134	s	Total variable costs			
+K134	s				
+L134	s				
+A135	s	Facilitator turnover per year			
+B135	n	0.15	0%		
+C135	s	LogNormal	[$$]#,##0		
+D135	n	0.06	0.0%		
+E135	n	0.4	0.0%		
+J135	s	%/yr			
+K135	n	0.182939758463168	0.00		
+L135	n	0.154919333848297	0.000		
+A136	s	Number of facilitators needed at scale			
+B136	n	74.85015111	#,##0	=B32*B49/1000/B125/B110	
+K136	s		[$$]#,##0		
+L136	s		[$$]#,##0		
+A137	s	Number of facilitators to be trained each year during scaling (ignoring attrition)			
+B137	n	7.485015111	0.0	=(B136-B30)/(B29-B28)	
+K137	s		0.00		
+L137	s		0.00		
+A138	s	Number of facilitators trained NPV			
+B138	n	160.4441919	0	=NPV(B23,'Training timelines'!B5:DU5)	
+J138	s	facilitators			
+K138	s		0.00		
+L138	s		0.00		
+A139	s	Training costs, NPV			
+B139	n	30119.45997	[$$]#,##0	=B98*B138	
+J139	s	$			
+K139	s		0.00		
+L139	s		0.00		
+A140	s	Number of participants reached, NPV			
+B140	n	416559.1135	#,##0	=B44*B49/1000	
+J140	s	participants			
+K140	s		0.00		
+L140	s		0.00		
+A141	s	Operating costs of groups, NPV			
+B141	n	2357487.274	[$$]#,##0	=B132*B140	
+J141	s	$			
+K141	s		0.00		
+L141	s		0.00		
+A142	s	Total variable costs, NPV			
+B142	n	2387606.734	[$$]#,##0	=B141+B139	
+J142	s	$			
+K142	s		0.00		
+L142	s		0.00		
+A143	s	Total variable costs, NPV, if not successful [Suggest: $0]			
+B143	n	0	[$$]#,##0		
+J143	s	$			
+K143	s		0.00		
+L143	s		0.00		
+K144	s		0.00		
+L144	s		0.00		
+A145	s	Sense check: Number of program managers needed at scale			
+B145	n	1	#,##0	=roundup(B146/B121,0)	
+K145	s				
+L145	s				
+A146	s	Sense check: Number of supervisors needed at scale			
+B146	n	7	#,##0	=roundup(B147/B117,0)	
+K146	s				
+L146	s				
+A147	s	Sense check: Number of facilitators needed at scale			
+B147	n	75	#,##0	=roundup(B32*B49/1000/B125/B110,0)	
+K147	s				
+L147	s				
+A148	s	Sense check: Number of groups at scale			
+B148	n	1571.853173	#,##0	=B32*B49/1000/B125	
+K148	s				
+L148	s				
+A149	s	Sense check: Number of participants at scale			
+B149	n	47155.5952	#,##0	=B32*B49/1000	
+K149	s				
+L149	s				
+K150	s		0.00		
+L150	s		0.00		
+A151	s	4. TOTAL CHARITY COSTS			
+K151	s		0.00		
+L151	s		0.00		
+A152	s	Total costs if successful, NPV			
+B152	n	4945022.907	[$$]#,##0	=B142+B68+B57	
+J152	s	$			
+K152	s		0.00		
+L152	s		0.00		
+A153	s	Total costs if not successful, NPV			
+B153	n	312400	[$$]#,##0	=B143+B69+B63	
+J153	s	$			
+K153	s		0.00		
+L153	s		0.00		
+A154	s	Total expected cost per successful charity, NPV			
+B154	n	4979734.018	[$$]#,##0	=B152+((1-B10)/B10)*B153	
+J154	s	$			
+K154	s		0.00		
+L154	s		0.00		
+A155	s	Check: fixed cost % of total			
+B155	n	0.5135648137	0.00%	=(B57+B68)/B154	
+K155	s		0.00		
+L155	s		0.00		
+A156	s	Check: training cost % of total			
+B156	n	0.006048407376	0.00%	=B139/B154	
+K156	s		0.00		
+L156	s		0.00		
+A157	s	Check: operating cost % of total			
+B157	n	0.473416304	0.00%	=B141/B154	
+K157	s		0.00		
+L157	s		0.00		
+K158	s		0.00		
+L158	s		0.00		
+A159	s	5. NON-CHARITY COSTS			
+K159	s		0.00		
+L159	s		0.00		
+A160	s	Costs to government			
+B160	n	0	[$$]#,##0		
+J160	s	$/year			
+K160	s		0.00		
+L160	s		0.00		
+A161	s	Costs to other charities			
+B161	n	0	[$$]#,##0		
+J161	s	$/year			
+K161	s		0.00		
+L161	s		0.00		
+K162	s		0.00		
+L162	s		0.00		
+A163	s	Benefit per member of population covered			
+K163	s		0.00		
+L163	s		0.00		
+A164	s	Key assumptions / data			
+K164	s		0.00		
+L164	s		0.00		
+A165	s	Birth rate (national average)			
+B165	n	0.03136			
+J165	s	births/population/yr			
+K165	s		0.00		
+L165	s		0.00		
+A166	s	Birth rate adjustment for rural areas			
+B166	n	0.05	0%		
+C166	s	Normal	[$$]#,##0		
+D166	n	0	0.0%		
+E166	n	0.2	0.0%		
+K166	n	0.1			
+L166	n	0.1			
+A167	s	Birth rate (rural areas)			
+B167	n	0.032928		=B165*(1+B166)	
+C167	s		0.00		
+D167	s		0.00		
+E167	s		0.00		
+F167	s		0.00		
+G167	s		0.00		
+H167	s		0.00		
+J167	s	births/population/yr			
+K167	s		0.00		
+L167	s		0.00		
+A168	s	DALYs per maternal life saved			
+B168	n	32.7555	0.00	='Standard inputs  tools  resourc'!B30*0.55+'Standard inputs  tools  resourc'!B31*0.35+'Standard inputs  tools  resourc'!B32*0.1	
+J168	s	DALY/post-neonatal live saved			
+K168	s		0.00		
+L168	s		0.00		
+N168	s	Using average DALYs of saving a life of at 15,30 and 45 y.o, weighted 55%:35%:10% to reflect a guess of the distribution of ages that mothers give birth in rural Sierra Leone			
+O168	s	See standard inputs tab. Deferred to GiveWell: https://docs.google.com/spreadsheets/d/1xFvjzL8eM2Mg8yH9Jr3EJH1iE2ZedOEiNPKBCHgJJC4/edit#gid=324518670			https://docs.google.com/spreadsheets/d/1xFvjzL8eM2Mg8yH9Jr3EJH1iE2ZedOEiNPKBCHgJJC4/edit
+A169	s	DALYs per neonatal life saved			
+B169	n	33.07		='Standard inputs  tools  resourc'!B28	
+J169	s	DALY/neonatal live saved			
+K169	s		0.00		
+L169	s		0.00		
+O169	s	See standard inputs tab. Deferred to GiveWell: https://docs.google.com/spreadsheets/d/1xFvjzL8eM2Mg8yH9Jr3EJH1iE2ZedOEiNPKBCHgJJC4/edit#gid=324518670			https://docs.google.com/spreadsheets/d/1xFvjzL8eM2Mg8yH9Jr3EJH1iE2ZedOEiNPKBCHgJJC4/edit
+A170	s	DALYs per post-neonatal life saved			
+B170	n	34.8	0.00	=average('Standard inputs  tools  resourc'!B28:B29)	
+J170	s	DALY/post-neonatal live saved			
+K170	s		0.00		
+L170	s		0.00		
+O170	s	Used ratio of benefits of post-neonatal child life saved to maternal life saved from a GiveWell CEA			
+A171	s	DALYs per stillbirth averted			
+B171	n	14.52173913	0.00		
+J171	s	DALY/stillbirth averted saved			
+K171	s		0.00		
+L171	s		0.00		
+N171	s	Note that from a utilitarian perspective it's pretty hard to defend treating a death 5 minutes before birth as half as bad as a death 5 minutes after birth..			
+O171	s	Taken from Givewell moral weights, where they calculated based on donor survey. 			
+A172	s	Adjusting baseline rates for worse outcomes in rural areas			
+B172	n	1.07			
+C172	s	Normal	[$$]#,##0		
+D172	n	0.95			
+E172	n	1.19			
+J172	s	Multiplier			
+K172	n	1.07	0.00		
+L172	n	1.07	0.00		
+N172	s	Mortality figures reflect averages across urban and rural areas, but PLA groups are likely to be implemented in rural areas which have higher mortality. This adjustment accounts for this. 			
+O172	s	GiveWell's Urban Rural Mortality adjustment tab here https://docs.google.com/spreadsheets/d/1ubd3-ZmUGNbmquyiSzxRa31E-oP49YmAK4veS1_GFdA/edit#gid=2047751925&range=B7			
+K173	s		0.00		
+L173	s		0.00		
+A174	s	Benefits			
+K174	s		0.00		
+L174	s		0.00		
+A175	s	Benefits per birth			
+K175	s		0.00		
+L175	s		0.00		
+A176	s	Maternal benefits			
+K176	s				
+L176	s				
+A177	s	Raw baseline maternal mortality			
+B177	n	0.00443		=443/100000	
+J177	s	Deaths per birth			
+K177	s		0.00		
+L177	s		0.00		
+N177	s	2020 value			
+O177	s	https://ourworldindata.org/grapher/maternal-mortality			https://ourworldindata.org/grapher/maternal-mortality
+P177	s	Was: =1120/100000			
+A178	s	Adjusted baseline maternal mortality			
+B178	n	0.0047401	0.0000	=B177*B$172	
+J178	s	Deaths per birth			
+K178	s		0.00		
+L178	s		0.00		
+K179	s		0.00		
+L179	s		0.00		
+A180	s	Effect size: Reduction in maternal mortality			
+B180	n	0.49	0%		
+C180	s	Normal	[$$]#,##0		
+D180	n	0.11	0%		
+E180	n	0.71	0%		
+J180	s	% reduction			
+K180	n	0.41	0.00		
+L180	n	0.41	0.00		
+N180	s	Reduction for groups with >30% of the population's pregnant women attending			
+O180	s	Prost et al. 2013			https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(13)60685-6/fulltext
+A181	s	    Adjusting effect size for internal validity [Suggest range 0% to -80%, e.g. -40%]			
+B181	n	-0.1	0%		
+C181	s	PERT	[$$]#,##0		
+D181	n	-0.8	0%		
+E181	n	0	0%		
+F181	n	-0.8			
+G181	n	-0.1			
+H181	n	0			
+J181	s	% change			
+K181	e	#N/A	0.00		
+L181	e	#N/A	0.00		
+A182	s	    Adjusting effect size for external validity [Suggest range +40% to -80%, e.g. -10%]			
+B182	n	-0.2	0%		
+C182	s	PERT	[$$]#,##0		
+D182	n	-0.9	0%		
+E182	n	0.5	0%		
+F182	n	-0.9			
+G182	n	-0.2			
+H182	n	0.5			
+J182	s	% change			
+K182	e	#N/A	0.00		
+L182	e	#N/A	0.00		
+N182	s	Yes, we're looking at a different context to where the studies were done, and the effectiveness will depend heavily on access etc., but (a) you can target places with sufficient access, (b) training healthcare workers instead of volunteers, and opting for full-time vs. part-time facilitators should lead to a larger effect all else equal			
+O182	s	Best guess			
+A183	s	Discounted effect size (for internal & external validity)			
+B183	n	0.3528	0.0%	=B180*(1+B$181)*(1+B$182)	
+K183	s		0.00		
+L183	s		0.00		
+K184	s		0.00		
+L184	s		0.00		
+A185	s	Maternal lives saved per birth			
+B185	n	0.00167230728	#,##0.0000	=B178*B183	
+J185	s	Lives / birth			
+K185	s		0.00		
+L185	s		0.00		
+A186	s	Maternal lives saved per population			
+B186	n	5.506573412e-05	#,##0.0000	=B185*B$167	
+J186	s	Lives / member of population reached / yr			
+K186	s		0.00		
+L186	s		0.00		
+A187	s	Maternal lives saved per 1000 reached			
+B187	n	0.05506573412	0.00	=B186*1000	
+J187	s	Lives / 1000 member of population reached / yr			
+K187	s		0.00		
+L187	s		0.00		
+A188	s	DALY benefits 			
+B188	n	0.001803705654	0.0000	=B186*B168	
+J188	s	DALY per member of population reached / yr			
+K188	s		0.00		
+L188	s		0.00		
+K189	s				
+L189	s				
+A190	s	Neonate benefits			
+K190	s				
+L190	s				
+A191	s	Raw baseline neonatal mortality			
+B191	n	0.032			
+J191	s	Deaths per birth			
+K191	s		0.00		
+L191	s		0.00		
+N191	s	2020 value			
+O191	s	https://ourworldindata.org/grapher/neonatal-mortality-wdi?tab=table			https://ourworldindata.org/grapher/neonatal-mortality-wdi?tab=table
+A192	s	Adjusted baseline neonatal mortality			
+B192	n	0.03424	0.0000	=B191*B$172	
+J192	s	Deaths per birth			
+K192	s		0.00		
+L192	s		0.00		
+K193	s		0.00		
+L193	s		0.00		
+A194	s	Effect size: Reduction in neonatal mortality			
+B194	n	0.33	0%		
+C194	s	Normal	[$$]#,##0		
+D194	n	0.25	0%		
+E194	n	0.4	0%		
+J194	s	% reduction			
+K194	n	0.325	0.00		
+L194	n	0.325	0.00		
+N194	s	Reduction for groups with >30% of the population's pregnant women attending			
+O194	s	Prost et al. 2013			https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(13)60685-6/fulltext
+A195	s	    Adjusting effect size for internal validity [Suggest range 0% to -80%, e.g. -40%]			
+B195	n	-0.1	0%	=B181	
+K195	s				
+L195	s				
+N195	s	Same study. Same validity			
+A196	s	    Adjusting effect size for external validity [Suggest range +40% to -80%, e.g. -10%]			
+B196	n	-0.2	0%	=B182	
+K196	s				
+L196	s				
+N196	s	Same study. Same validity			
+A197	s	Discounted effect size (for internal & external validity)			
+B197	n	0.2376	0.0%	=B194*(1+B$195)*(1+B$196)	
+K197	s		0.00		
+L197	s		0.00		
+K198	s		0.00		
+L198	s		0.00		
+A199	s	Neonatal lives saved per birth			
+B199	n	0.008135424	#,##0.0000	=B192*B197	
+J199	s	Lives / birth			
+K199	s		0.00		
+L199	s		0.00		
+A200	s	Neonatal lives saved per population			
+B200	n	0.0002678832415	#,##0.0000	=B199*B$167	
+J200	s	Lives / member of population reached / yr			
+K200	s		0.00		
+L200	s		0.00		
+A201	s	Neonatal lives saved per 1000 reached			
+B201	n	0.2678832415	0.00	=B200*1000	
+J201	s	Lives / 1000 member of population reached / yr			
+K201	s		0.00		
+L201	s		0.00		
+A202	s	DALY benefits 			
+B202	n	0.008858898795	0.0000	=B200*B169	
+J202	s	DALY per member of population reached / yr			
+K202	s		0.00		
+L202	s		0.00		
+K203	s				
+L203	s				
+A204	s	Post-neonate benefits (i.e. first 5 year)			
+K204	s				
+L204	s				
+A205	s	Raw baseline post-neonatal mortality			
+B205	n	0.073		=0.105-B191	
+J205	s	Deaths per birth			
+K205	s		0.00		
+L205	s		0.00		
+N205	s	2021 value, adjusted to avoid double-counting neonatal deaths			
+O205	s	https://ourworldindata.org/grapher/child-mortality-igme?tab=table			https://ourworldindata.org/grapher/child-mortality-igme?tab=table
+A206	s	Adjusted baseline post-neonatal mortality			
+B206	n	0.07811	0.0000	=B205*B$172	
+J206	s	Deaths per birth			
+K206	s		0.00		
+L206	s		0.00		
+K207	s		0.00		
+L207	s		0.00		
+A208	s	Effect size: Reduction in post-neonatal mortality			
+B208	n	0.27	0%		
+C208	s	Normal	[$$]#,##0		
+D208	n	-0.27	0%		
+E208	n	0.68	0%		
+J208	s	% reduction			
+K208	n	0.205	0.00		
+L208	n	0.205	0.00		
+O208	s	Heys et al. 2018, Table 3			https://gh.bmj.com/content/bmjgh/3/6/e001024.full.pdf
+A209	s	    Adjusting effect size for internal validity [Suggest range 0% to -80%, e.g. -40%]			
+B209	n	-0.4	0%		
+C209	s	Normal	[$$]#,##0		
+D209	n	-0.8	0%		
+E209	n	0	0%		
+J209	s	% change			
+K209	n	-0.4	0.00		
+L209	n	-0.4	0.00		
+N209	s	Higher than the Prost meta study because high p-value			
+A210	s	    Adjusting effect size for external validity [Suggest range +40% to -80%, e.g. -10%]			
+B210	n	-0.4	0%		
+C210	s	Normal	[$$]#,##0		
+D210	n	-0.8	0%		
+E210	n	0	0%		
+J210	s	% change			
+K210	n	-0.4	0.00		
+L210	n	-0.4	0.00		
+N210	s	Higher than the Prost meta study because it's for a specific country (Nepal) vs. a meta-analysis that included at least one other sub-saharan african country			
+A211	s	Discounted effect size (for internal & external validity)			
+B211	n	0.0972	0.0%	=B208*(1+B$209)*(1+B$210)	
+K211	s		0.00		
+L211	s		0.00		
+K212	s		0.00		
+L212	s		0.00		
+A213	s	Post-neonatal lives saved per birth			
+B213	n	0.007592292	#,##0.0000	=B206*B211	
+J213	s	Lives / birth			
+K213	s		0.00		
+L213	s		0.00		
+A214	s	Post-neonatal lives saved per population			
+B214	n	0.000249998991	#,##0.0000	=B213*B$167	
+J214	s	Lives / member of population reached / yr			
+K214	s		0.00		
+L214	s		0.00		
+A215	s	Post-neonatal lives saved per 1000 reached			
+B215	n	0.249998991	0.00	=B214*1000	
+J215	s	Lives / 1000 member of population reached / yr			
+K215	s		0.00		
+L215	s		0.00		
+A216	s	DALY benefits 			
+B216	n	0.008699964886	0.0000	=B214*B170	
+J216	s	DALY per member of population reached / yr			
+K216	s		0.00		
+L216	s		0.00		
+K217	s				
+L217	s				
+A218	s	Prevented stillbirth benefits			
+K218	s				
+L218	s				
+A219	s	Raw baseline stillbirth rate			
+B219	n	0.0231			
+J219	s	Deaths per birth			
+K219	s		0.00		
+L219	s		0.00		
+N219	s	2021 value			
+O219	s	https://ourworldindata.org/grapher/stillbirth-rate?tab=table			https://ourworldindata.org/grapher/stillbirth-rate?tab=table
+P219	s	Was: 0.231			
+A220	s	Adjusted baseline stillbirth rate			
+B220	n	0.024717	0.0000	=B219*B$172	
+J220	s	Deaths per birth			
+K220	s		0.00		
+L220	s		0.00		
+K221	s		0.00		
+L221	s		0.00		
+A222	s	Effect size: Reduction in stillbirth rate			
+B222	n	0.07	0%		
+D222	n	-0.05	0%		
+E222	n	0.18	0%		
+J222	s	% reduction			
+K222	s		0.00		
+L222	s		0.00		
+N222	s	No result was given at the sub-group level, so this value is for all RCTs, including those with <30% participation rate of pregnant women. As such, this value is conservative			
+O222	s	Prost et al. 2013			https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(13)60685-6/fulltext
+A223	s	    Adjusting effect size for internal validity [Suggest range 0% to -80%, e.g. -40%]			
+B223	n	-0.2	0%	=-20%	
+C223	s	PERT	[$$]#,##0		
+D223	n	-0.8	0%		
+E223	n	0	0%		
+F223	n	-0.8			
+G223	n	-0.2			
+H223	n	0			
+K223	e	#N/A			
+L223	e	#N/A			
+N223	s	Bigger discount than for other effects in this study because p>0.05			
+A224	s	    Adjusting effect size for external validity [Suggest range +40% to -80%, e.g. -10%]			
+B224	n	-0.2	0%	=B182	
+K224	s				
+L224	s				
+N224	s	Same study. Same validity			
+A225	s	Discounted effect size (for internal & external validity)			
+B225	n	0.0672	0.0%	=B222*(1+B$223)*(1+B$224)*1.5	
+K225	s		0.00		
+L225	s		0.00		
+N225	s	Added a 50% upward adjustment to account for the fact that this result includes the <30% participation rate RCTs. This is still conservative given that the maternal and neonatal mortality reductions were 113% and 65% higher respectively for the >30% participation rate sub-group relative to the average for all RCTs			
+K226	s		0.00		
+L226	s		0.00		
+A227	s	Stillbirths averted per birth			
+B227	n	0.0016609824	#,##0.0000	=B220*B225	
+J227	s	Lives / birth			
+K227	s		0.00		
+L227	s		0.00		
+A228	s	Stillbirths averted per population			
+B228	n	5.469282847e-05	#,##0.0000	=B227*B$167	
+J228	s	Lives / member of population reached / yr			
+K228	s		0.00		
+L228	s		0.00		
+A229	s	Stillbirths averted per 1000 reached			
+B229	n	0.05469282847	0.00	=B228*1000	
+J229	s	Lives / 1000 member of population reached / yr			
+K229	s		0.00		
+L229	s		0.00		
+A230	s	DALY benefits 			
+B230	n	0.0007942349873	0.0000	=B228*B171	
+J230	s	DALY per member of population reached / yr			
+K230	s		0.00		
+L230	s		0.00		
+K231	s				
+L231	s				
+A232	s	Total			
+K232	s				
+L232	s				
+A233	s	Lives saved per population			
+B233	n	0.0005729479666	0.0000	=B186+B200+B214	
+J233	s	Lives / member of population reached / yr			
+K233	s		0.00		
+L233	s		0.00		
+A234	s	Lives saved per 1000 reached			
+B234	n	0.5729479666	0.0000	=B233*1000	
+J234	s	Lives / 1000 member of population reached / yr			
+K234	s		0.00		
+L234	s		0.00		
+A235	s	DALY benefits (excluding stillbirths)			
+B235	n	0.01936256934	0.0000	=B188+B202+B216	
+J235	s	DALY per member of population reached / yr			
+K235	s				
+L235	s				
+A236	s	DALY benefits (including stillbirths)			
+B236	n	0.02015680432	0.0000	=B235+B230	
+J236	s	DALY per member of population reached / yr			
+K236	s				
+L236	s				
+A237	s	DALY benefits per 1000 reached (including stillbirths) 			
+B237	n	20.15680432	0.00	=B236*1000	
+J237	s	DALY per 1000 member of population reached			
+K237	s				
+L237	s				
+K238	s				
+L238	s				
+A239	s	Total impact per person per year,  in year of intervention (discounted)			
+K239	s		0.00		
+L239	s		0.00		
+A240	s	Total net health impact per person per year			
+B240	n	0.02015680432	#,##0.0000	=B236	
+J240	s	DALY per member of population reached per year			
+K240	s		0.00		
+L240	s		0.00		
+K241	s		0.00		
+L241	s		0.00		
+A242	s	Results			
+K242	s		0.00		
+L242	s		0.00		
+A243	s	Total net health impact per person per year			
+B243	n	0.02015680432	#,##0.0000	=B240	
+J243	s	DALY per member of population reached per year			
+K243	s		0.00		
+L243	s		0.00		
+K244	s		0.00		
+L244	s		0.00		
+A245	s	Charity costs-effectiveness when at scale (steady state, non-discounted)			
+K245	s		0.00		
+L245	s		0.00		
+A246	s	Number of people reached per year when at scale			
+B246	n	471555.952	#,##0	=B39	
+J246	s	People/year			
+K246	s		0.00		
+L246	s		0.00		
+A247	s	Number of participants in groups per year when at scale			
+B247	n	47155.5952	#,##0	=B246*B$49/1000	
+J247	s	People/year			
+K247	s		0.00		
+L247	s		0.00		
+A248	s	DALY per year when at scale			
+B248	n	9505.061052	#,##0	=B246*B243	
+J248	s	DALY/year			
+K248	s		0.00		
+L248	s		0.00		
+A249	s	Cost per year when at scale (charity costs only)			
+B249	n	516873.8049	[$$]#,##0	=B247*B132+B67	
+J249	s	$/year			
+K249	s		0.00		
+L249	s		0.00		
+A250	s	Cost effectiveness per year when at scale			
+B250	n	54.37879905	[$$]#,##0.00	=B249/B248	
+J250	s	$/DALY			
+K250	s		0.00		
+L250	s		0.00		
+A251	s	Cost effectiveness per year when at scale			
+B251	n	18.38951977	0.0	=1000*(1/B250)	
+J251	s	DALY/$1000			
+K251	s		0.00		
+L251	s		0.00		
+A252	s	Cost to save a maternal life at scale			
+B252	n	19905.35184	[$$]#,##0	=B$249/(B$186*B$246)	
+J252	s	$/life			
+K252	s		0.00		
+L252	s		0.00		
+A253	s	Cost to save a child's life at scale			
+B253	n	2116.509784	[$$]#,##0	=B$249/((B$200+B$214)*B$246)	
+J253	s	$/life			
+K253	s		0.00		
+L253	s		0.00		
+A254	s	Cost to save a life at scale (not counting stillbirths)			
+B254	n	1913.093118	[$$]#,##0	=B$249/((B$186+B$200+B$214)*B$246)	
+J254	s	$/life			
+K254	s		0.00		
+L254	s		0.00		
+A255	s	Cost to prevent a stillbirth at scale			
+B255	n	20041.07015	[$$]#,##0	=B$249/(B$228*B$246)	
+J255	s	$/stillbirth			
+K255	s		0.00		
+L255	s		0.00		
+A256	s	Cost to save a life at scale (counting stillbirths)			
+B256	n	1746.385545	[$$]#,##0	=B$249/((B$186+B$200+B$214+B$228)*B$246)	
+J256	s	$/life			
+K256	s		0.00		
+L256	s		0.00		
+K257	s		0.00		
+L257	s		0.00		
+A258	s	Charity costs-effectiveness NPV			
+K258	s		0.00		
+L258	s		0.00		
+A259	s	Number of people reached total, NPV			
+B259	n	4402925.8	#,##0	=B$45	
+J259	s	People			
+K259	s		0.00		
+L259	s		0.00		
+A260	s	Number of participants in groups per year when at scale			
+B260	n	440292.58	#,##0	=B259*B$49/1000	
+J260	s	People/year			
+K260	s		0.00		
+L260	s		0.00		
+A261	s	DALY total, NPV			
+B261	n	88748.91379	#,##0	=B$243*B259	
+J261	s	DALY			
+K261	s		0.00		
+L261	s		0.00		
+A262	s	Cost total, NPV			
+B262	n	4979734.018	[$$]#,##0	=B$154	
+J262	s	$			
+K262	s		0.00		
+L262	s		0.00		
+A263	s	Cost effectiveness ($/DALY)			
+B263	n	56.11036581	[$$]#,##0.00	=B262/B261	
+J263	s	$/DALY			
+K263	s		0.00		
+L263	s		0.00		
+A264	s	Cost effectiveness (DALY/$1000)			
+B264	n	17.8220189	0.0	=1000*(1/B263)	
+C264	s	output	[$$]#,##0.00		
+J264	s	DALY/$1000			
+K264	s		0.00		
+L264	s		0.00		
+A265	s	Cost to save a maternal life 			
+B265	n	20539.19161	[$$]#,##0	=B$262/(B$186*B$259)	
+J265	s	$/life			
+K265	s		0.00		
+L265	s		0.00		
+A266	s	Cost to save a child's life			
+B266	n	2183.90513	[$$]#,##0	=B$262/((B$200+B$214)*B$259)	
+J266	s	$/life			
+K266	s		0.00		
+L266	s		0.00		
+A267	s	Cost to save a life (not counting stillbirths)			
+B267	n	1974.011132	[$$]#,##0	=B$262/((B$186+B$200+B$214)*B$259)	
+J267	s	$/life			
+K267	s		0.00		
+L267	s		0.00		
+A268	s	Cost to prevent a stillbirth			
+B268	n	20679.23155	[$$]#,##0	=B$262/(B$228*B$259)	
+J268	s	$/stillbirth			
+K268	s		0.00		
+L268	s		0.00		
+A269	s	Cost to save a life (counting stillbirths)			
+B269	n	1801.995143	[$$]#,##0	=B$262/((B$186+B$200+B$214+B$228)*B$259)	
+J269	s	$/life			
+K269	s		0.00		
+L269	s		0.00		
+B270	s	Use this box ''B263'' ↑ for Dagger		="Use this box ''B"&CELL("row",B263)&"'' ↑ for Dagger"	
+K270	s		0.00		
+L270	s		0.00		
+K271	s		0.00		
+L271	s		0.00		
+A272	s	Charity costs in case where charity is successful			
+K272	s		0.00		
+L272	s		0.00		
+A273	s	Number of people reached total, NPV			
+B273	n	4402925.8	#,##0	=B$45	
+J273	s	People			
+K273	s		0.00		
+L273	s		0.00		
+A274	s	Number of participants in groups per year when at scale			
+B274	n	440292.58	#,##0	=B273*B$49/1000	
+J274	s	People/year			
+K274	s		0.00		
+L274	s		0.00		
+A275	s	DALY total, NPV			
+B275	n	88748.91379	#,##0	=B$243*B273	
+J275	s	DALY			
+K275	s		0.00		
+L275	s		0.00		
+A276	s	Cost total of a single successful charity, NPV			
+B276	n	4945022.907	[$$]#,##0	=B$152	
+J276	s	$			
+K276	s		0.00		
+L276	s		0.00		
+A277	s	Cost effectiveness ($/DALY)			
+B277	n	55.71924992	[$$]#,##0.00	=B276/B275	
+J277	s	$/DALY			
+K277	s		0.00		
+L277	s		0.00		
+A278	s	Cost effectiveness (DALY/$1000)			
+B278	n	17.94711884	0.0	=1000*(1/B277)	
+J278	s	DALY/$1000			
+K278	s		0.00		
+L278	s		0.00		
+K279	s		0.00		
+L279	s		0.00		
+A280	s	Charity costs ignoring counterfactuals			
+K280	s		0.00		
+L280	s		0.00		
+A281	s	Number of people reached total, NPV			
+B281	n	4165591.135	#,##0	=B$44	
+J281	s	People			
+K281	s		0.00		
+L281	s		0.00		
+A282	s	Number of participants in groups per year when at scale			
+B282	n	416559.1135	#,##0	=B281*B$49/1000	
+J282	s	People/year			
+K282	s		0.00		
+L282	s		0.00		
+A283	s	[DALY/$/impact] total, NPV			
+B283	n	83965.00539	#,##0	=B$243*B281	
+J283	s	DALY			
+K283	s		0.00		
+L283	s		0.00		
+A284	s	Cost total of a single successful charity, NPV			
+B284	n	4979734.018	[$$]#,##0	=B$154	
+J284	s	$			
+K284	s		0.00		
+L284	s		0.00		
+A285	s	Cost effectiveness ($/DALY)			
+B285	n	59.30725539	[$$]#,##0.00	=B284/B283	
+J285	s	$/DALY			
+K285	s		0.00		
+L285	s		0.00		
+A286	s	Cost effectiveness (DALY/$1000)			
+B286	n	16.86134341	0.0	=1000*(1/B285)	
+J286	s	DALY/$1000			
+K286	s		0.00		
+L286	s		0.00		
+K287	s		0.00		
+L287	s		0.00		
+K288	s		0.00		
+L288	s		0.00		
+K289	s		0.00		
+L289	s		0.00		
+K290	s		0.00		
+L290	s		0.00		
+K291	s		0.00		
+L291	s		0.00		
+K292	s		0.00		
+L292	s		0.00		
+K293	s		0.00		
+L293	s		0.00		
+K294	s		0.00		
+L294	s		0.00		
+K295	s		0.00		
+L295	s		0.00		
+K296	s		0.00		
+L296	s		0.00		
+K297	s		0.00		
+L297	s		0.00		
+K298	s		0.00		
+L298	s		0.00		
+K299	s		0.00		
+L299	s		0.00		
+K300	s		0.00		
+L300	s		0.00		
+K301	s		0.00		
+L301	s		0.00		
+K302	s		0.00		
+L302	s		0.00		
+K303	s		0.00		
+L303	s		0.00		
+K304	s		0.00		
+L304	s		0.00		
+K305	s		0.00		
+L305	s		0.00		
+K306	s		0.00		
+L306	s		0.00		
+K307	s		0.00		
+L307	s		0.00		
+K308	s		0.00		
+L308	s		0.00		
+K309	s		0.00		
+L309	s		0.00		
+K310	s		0.00		
+L310	s		0.00		
+K311	s		0.00		
+L311	s		0.00		
+K312	s		0.00		
+L312	s		0.00		
+K313	s		0.00		
+L313	s		0.00		
+K314	s		0.00		
+L314	s		0.00		
+K315	s		0.00		
+L315	s		0.00		
+K316	s		0.00		
+L316	s		0.00		
+K317	s		0.00		
+L317	s		0.00		
+K318	s		0.00		
+L318	s		0.00		
+K319	s		0.00		
+L319	s		0.00		
+K320	s		0.00		
+L320	s		0.00		
+K321	s		0.00		
+L321	s		0.00		
+K322	s		0.00		
+L322	s		0.00		
+K323	s		0.00		
+L323	s		0.00		
+K324	s		0.00		
+L324	s		0.00		
+K325	s		0.00		
+L325	s		0.00		
+K326	s		0.00		
+L326	s		0.00		
+K327	s		0.00		
+L327	s		0.00		
+K328	s		0.00		
+L328	s		0.00		
+K329	s		0.00		
+L329	s		0.00		
+K330	s		0.00		
+L330	s		0.00		
+K331	s		0.00		
+L331	s		0.00		
+K332	s		0.00		
+L332	s		0.00		
+K333	s		0.00		
+L333	s		0.00		
+K334	s		0.00		
+L334	s		0.00		
+K335	s		0.00		
+L335	s		0.00		
+K336	s		0.00		
+L336	s		0.00		
+K337	s		0.00		
+L337	s		0.00		
+K338	s		0.00		
+L338	s		0.00		
+K339	s		0.00		
+L339	s		0.00		
+K340	s		0.00		
+L340	s		0.00		
+K341	s		0.00		
+L341	s		0.00		
+K342	s		0.00		
+L342	s		0.00		
+K343	s		0.00		
+L343	s		0.00		

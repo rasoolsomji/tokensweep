@@ -1,0 +1,3 @@
+# Notes: Tractability & Counterfactuals
+
+- **A7**: [Suggest 0% for most direct charities. Suggest 1%-7% for most policy charities] This is mostly for policy CEAs There is some chance that the change would happened anyway even without the new charity being set up. This is not to account for long-run trends, e.g. of mortality rate is gradually declining, but to account for acute changes, e.g.: • An existing international development actor delivers this intervention (with counterfactually clean funding). • A government implements a policy change change being for without the need for external advocated. (Note: This is added to discount rate for >effects< to account for lower counterfactual effectiveness.)
