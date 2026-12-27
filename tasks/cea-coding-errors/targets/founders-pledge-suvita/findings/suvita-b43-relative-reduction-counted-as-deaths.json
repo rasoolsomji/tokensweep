@@ -1,0 +1,57 @@
+{
+  "id": "suvita-b43-relative-reduction-counted-as-deaths",
+  "snapshot": "62fd955ba949",
+  "unit": "suvita-r0001-r0043",
+  "category": "logic-slip",
+  "cells": [
+    "Suvita!B43"
+  ],
+  "claim": "The sanity check multiplies the extra children vaccinated by a relative reduction in mortality (27%, halved) and calls the result children who would have died. A relative reduction has to be applied to the children's chance of dying first; as written the check says 13.5% of the extra vaccinated children are saved, about 317, and so cannot show what it is there to show, that the 37.4 lives in B34 are not an overestimate.",
+  "evidence": [
+    {
+      "cell": "Suvita!A37",
+      "value": "Sanity check of SMS reminders effect on mortality (this doesn't go into cost-effectiveness)"
+    },
+    {
+      "cell": "Suvita!A43",
+      "value": "Children who would have died without program"
+    },
+    {
+      "cell": "Suvita!B43",
+      "formula": "=(0.27/2)*B42"
+    },
+    {
+      "cell": "Suvita!B43",
+      "value": 316.7307692
+    },
+    {
+      "cell": "Suvita!B42",
+      "value": 2346.153846
+    },
+    {
+      "cell": "Suvita!B34",
+      "value": 37.448
+    },
+    {
+      "cell": "Suvita!B23",
+      "formula": "=23.2/10"
+    }
+  ],
+  "expected": "B43 should be the extra children vaccinated times their baseline chance of dying before age five times the relative reduction: =(0.27/2)*m*B42, with m the under-5 mortality rate. No under-5 rate is on the sheet; with the infant mortality rate for Maharashtra in B23 (2.32%) the check gives 7.3 deaths averted, and any rate below about 12% gives fewer than the 37.4 in B34.",
+  "proposed_fix": [
+    {
+      "cell": "Suvita!B43",
+      "formula": "=(0.27/2)*(B23/100)*B42"
+    }
+  ],
+  "explanation": "Column F says the row 'uses mortality reduction rate from previous evaluation, inc their discount of 50%', citing McGovern and Canning 2015, and row 38's note says the section is kept because it is 'reassuring to show that the somewhat confusing SMS/ Ambassador model ... isn't overestimating'. A mortality reduction rate of 27% is a relative fall in the risk of death among vaccinated children. Multiplying it straight into the number of extra children vaccinated (2,346) gives 317, which would mean that more than one in eight of those children would otherwise have died; under-5 mortality in the two states is a few percent. The step that is missing is the baseline risk. The antenatal part of the same sheet does this correctly, multiplying extra women by a mortality rate (B50 = B49 x B22/100). With a baseline risk in place the check falls from 317 to roughly 7 to 15 depending on the rate used, below the 37.4 lives the main model takes from the separate sheet, so the comparison the section draws reverses. Nothing reads B43, so no result changes; what changes is the reassurance the check is cited for.",
+  "impact": {
+    "size": "latent",
+    "basis": "trace.py: nothing reads Suvita!B43, and A37 says the section does not enter the cost-effectiveness. B57:B62 are unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
