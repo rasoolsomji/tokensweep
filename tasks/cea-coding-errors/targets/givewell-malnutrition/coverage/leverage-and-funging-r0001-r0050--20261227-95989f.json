@@ -1,0 +1,34 @@
+{
+  "unit": "leverage-and-funging-r0001-r0050",
+  "snapshot": "8163c9b56d62",
+  "completed": true,
+  "checked": "Every row, both columns. Rows 3 to 6 copy 'Treatment change' rows 22 to 25 (labels match). B9:C9 take a third of 'Main CEA' row 93 (cost per child treated). B10:C10 use the country's own columns of 'Treatment effect', which has Nigeria in B and Niger in C: the Niger formula reads column C and the Nigeria formula column B, as they should. B14:C14 divide total value by total expenditure in row 20. Rows 16 to 20 were checked for time basis (annual against three-year) and against the Costs tab; rows 23 and 24 for which lines are upstream and downstream; B27 matches the cited 2022 GiveWell CEA value exactly; rows 32 to 34 sum to 1; rows 43 to 50 put the replaced spending in the right actor's row for each scenario. Two findings, both in rows 18 and 19, each tested with recalc.py.",
+  "not_checked": "The typed judgments: a third for government cost share (B9), UNICEF at 0.01516 and other funders at half of ALIMA's value per dollar (rows 28 and 29), and the scenario probabilities. Rows 52 and below (the next unit).",
+  "findings": [
+    "leverage-and-funging-b19-three-year-rutf-as-annual",
+    "leverage-and-funging-b18-weights-are-untreated-children"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Leverage and funging!B18:C18",
+      "suspicion": "The full RUTF cost is grossed up by the 7% indirect rate but the part ALIMA shoulders is subtracted without it.",
+      "why_dismissed": "The note describes exactly these two steps in this order (full cost including indirect costs, less the portion ALIMA plans to shoulder). The amount at stake is 7% of row 19, under 1% of the UNICEF line."
+    },
+    {
+      "cells": "Leverage and funging!B29:C29",
+      "suspicion": "The counterfactual value of other funders' money is the average of the Niger and Nigeria values per dollar, the same in both columns, and depends on B14, which itself depends on total expenditure.",
+      "why_dismissed": "Stated as a subjective guess (half the value of this programme); no circular reference arises because B14 does not read row 29."
+    },
+    {
+      "cells": "Leverage and funging!B37:C39",
+      "suspicion": "Typed fractions that nothing reads.",
+      "why_dismissed": "They are 1, 1 and 0 and the scenario rows below are written to match."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review. A lead that flags a block labelled 'annual' in which some rows divide by 3 and one does not would have pointed straight at row 19.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

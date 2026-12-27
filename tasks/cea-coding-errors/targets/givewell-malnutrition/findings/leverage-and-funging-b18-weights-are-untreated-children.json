@@ -1,0 +1,73 @@
+{
+  "id": "leverage-and-funging-b18-weights-are-untreated-children",
+  "snapshot": "8163c9b56d62",
+  "unit": "leverage-and-funging-r0001-r0050",
+  "category": "wrong-reference",
+  "cells": [
+    "Leverage and funging!B18:C18"
+  ],
+  "claim": "The UNICEF line averages the MAM and SAM shares that would be treated without ALIMA using 'Treatment change' rows 22 and 23 as weights; those rows count children who move from no treatment to ALIMA, not the MAM and SAM caseload the note says the average is weighted by, so the share of untreated children it yields (36.0% for Niger) is not the actual share (35.1%).",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!B18",
+      "formula": "=(Costs!B6/Costs!B5*(1+Costs!B8)-Costs!B6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!B10:B11,'Treatment change'!B22:B23))*1.1)"
+    },
+    {
+      "cell": "Leverage and funging!B18",
+      "value": 885132.9439
+    },
+    {
+      "cell": "Treatment change!A22",
+      "value": "Number of children with MAM who change from no treatment to ALIMA, 2023-2025"
+    },
+    {
+      "cell": "Treatment change!A6",
+      "value": "Number of MAM children treated, 2023-2025"
+    },
+    {
+      "cell": "Treatment change!B6",
+      "value": 139893.4777
+    },
+    {
+      "cell": "Treatment change!B7",
+      "value": 62212.54465
+    },
+    {
+      "cell": "Treatment change!B10",
+      "value": 0.6111111111
+    },
+    {
+      "cell": "Treatment change!B11",
+      "value": 0.7333333333
+    },
+    {
+      "cell": "Treatment change!B22",
+      "value": 54403.01912
+    },
+    {
+      "cell": "Treatment change!B23",
+      "value": 16590.01191
+    }
+  ],
+  "expected": "The weights should be the MAM and SAM children (or cases) ALIMA treats, 'Treatment change' rows 6 and 7. One minus that average is then the share of treated children who would otherwise go untreated: (54,403 + 16,590) / (139,893 + 62,213) = 35.13% for Niger.",
+  "proposed_fix": [
+    {
+      "cell": "Leverage and funging!B18",
+      "formula": "=(Costs!B6/Costs!B5*(1+Costs!B8)-Costs!B6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!B10:B11,'Treatment change'!B6:B7))*1.1)"
+    },
+    {
+      "cell": "Leverage and funging!C18",
+      "formula": "=(Costs!C6/Costs!C5*(1+Costs!C8)-Costs!C6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!C10:C11,'Treatment change'!C6:C7))*1.1)"
+    }
+  ],
+  "explanation": "Step (c) of the note on A18 is 'multiplying by the percentage of MAM and SAM children we expect would not be treated without ALIMA (weighting by MAM and SAM caseload)'. The formula takes the two percentages that would be treated without ALIMA (61.1% of MAM, 73.3% of SAM in Niger), averages them, and subtracts from 1. For that to give the share of all treated children who would go untreated, each percentage has to be weighted by the number of children it applies to, rows 6 and 7 (139,893 MAM and 62,213 SAM). The weights used are rows 22 and 23, the children who change from no treatment to ALIMA: that is the group being solved for, and it is caseload times one minus the very percentages being averaged, so the group with the lower treated share gets extra weight. The result for Niger is 1 - 0.6397 = 36.03%. The share that follows directly from the tab's own counts is 70,993 untreated out of 202,106 treated = 35.13%, and that is exactly what caseload weights give. Nigeria has the same formula; the two percentages there are close (9.8% and 13.7%), so its figure hardly moves.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with the weights changed to 'Treatment change' rows 6 and 7 in B18 and C18: B18 885132.9439 -> 862874.6408 (-2.51%), C18 999882.5511 -> 999383.458 (-0.05%), 'Main CEA'!B99 10.85888834 -> 10.88830964 (+0.271%), C99 17.96206413 -> 17.96254935 (+0.003%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
