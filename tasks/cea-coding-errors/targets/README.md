@@ -9,7 +9,7 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 665 of 1392 |
-| Units audited by two model families | 335 of 1392 |
+| Units audited by two model families | 336 of 1392 |
 | Findings | 468 |
 | Confirmed twice | 70 |
 | Confirmed once | 235 |
@@ -146,7 +146,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-vas-madagascar`](givewell-support-vas-madagascar/README.md) | GiveWell, Madagascar subnational mortality rates and counterfactual coverage for VAS CEA, 2024 (public) | `givewell-vas` | 1 | 2 of 2 | 2 of 2 | 4 | 0 of 4 |
 | [`givewell-support-vas-trial-baseline-mortality`](givewell-support-vas-trial-baseline-mortality/README.md) | GiveWell, Analysis of baseline mortality for Imdad et al. 2017 trials for VAS CEA [GBD 2021 update] (public) | `givewell-vas` | 1 | 2 of 2 | 2 of 2 | 2 | 0 of 2 |
 | [`givewell-support-vas-trial-coverage`](givewell-support-vas-trial-coverage/README.md) | GiveWell, Coverage estimates from RCTs of vitamin A supplementation included in Imdad et al 2017 meta-analysis, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 1 of 1 | 1 | 0 of 1 |
-| [`givewell-support-amf-mortality-2022`](givewell-support-amf-mortality-2022/README.md) | Copy of AMF mortality calculations supplemental spreadsheet [April 2022] | `givewell-smc`, `givewell-itn-2026` | 2 | 4 of 4 | 0 of 4 | 1 | 0 of 1 |
+| [`givewell-support-amf-mortality-2022`](givewell-support-amf-mortality-2022/README.md) | Copy of AMF mortality calculations supplemental spreadsheet [April 2022] | `givewell-smc`, `givewell-itn-2026` | 2 | 4 of 4 | 1 of 4 | 1 | 0 of 1 |
 | [`givewell-support-household-multiplier`](givewell-support-household-multiplier/README.md) | Estimating multiplier for benefits experienced by other household members (public) | `givewell-smc`, `givewell-itn-2026` | 2 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
 | [`givewell-support-net-usage-gbd-2021`](givewell-support-net-usage-gbd-2021/README.md) | GBD 2021 - Net usage estimates | `givewell-itn-2026` | 2 | 3 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`givewell-support-pbo-content-decline`](givewell-support-pbo-content-decline/README.md) | GW's Analysis of PBO content declines relative to standard nets, December 2024 | `givewell-itn-2026` | 2 | 3 of 3 | 1 of 3 | 3 | 0 of 3 |
