@@ -1,0 +1,77 @@
+{
+  "id": "cea-b12-government-cost-read-from-the-older-budget",
+  "snapshot": "58126e00db86",
+  "unit": "cea-r0001-r0040",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA!B12"
+  ],
+  "claim": "The government's cost per student-year after takeover is read from the second budget that sits at the bottom of 'Budget inputs' (H49), not from the 'Budget' tab, which supplies the other two cost figures of the CEA (B4 and B5) and has a cell made for this purpose (Budget!B49). The two give the same number today, but the copy in 'Budget inputs' has the 10% contingency typed into its formula, so it does not follow the contingency input that the rest of the model uses.",
+  "evidence": [
+    {
+      "cell": "CEA!B12",
+      "formula": "='Budget inputs'!H49"
+    },
+    {
+      "cell": "CEA!B12",
+      "value": 10.43900842
+    },
+    {
+      "cell": "CEA!B4",
+      "formula": "=Budget!B45"
+    },
+    {
+      "cell": "CEA!B5",
+      "formula": "=Budget!B46"
+    },
+    {
+      "cell": "Budget!A49",
+      "value": "cost/student-year after government takeover"
+    },
+    {
+      "cell": "Budget!B49",
+      "formula": "=H42"
+    },
+    {
+      "cell": "Budget!B49",
+      "value": 10.43900842
+    },
+    {
+      "cell": "Budget!H37",
+      "formula": "=$B$21*sum(H31:H35)"
+    },
+    {
+      "cell": "Budget!B21",
+      "formula": "='Budget inputs'!B28"
+    },
+    {
+      "cell": "Budget inputs!H44",
+      "formula": "=0.1*(sum(H39:H42))"
+    },
+    {
+      "cell": "Budget inputs!H49",
+      "formula": "=H46/H48"
+    },
+    {
+      "cell": "Budget inputs!B28",
+      "value": 0.1
+    }
+  ],
+  "expected": "=Budget!B49, which is 10.43900842 today and moves with the inputs.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B12",
+      "formula": "=Budget!B49"
+    }
+  ],
+  "explanation": "'Budget inputs' rows 33 to 54 hold an earlier version of the budget in which most of the first year is typed and the contingency is written as 0.1 inside each formula (H44 is =0.1*(sum(H39:H42))). The 'Budget' tab rebuilds it from the inputs and takes the contingency from 'Budget inputs'!B28 (H37 is =$B$21*sum(H31:H35)). The CEA reads the philanthropic cost and the student-years from the 'Budget' tab but the government cost from the old copy. If the contingency is changed, the donors' cost moves and the government's cost does not, so the two phases are costed on different assumptions. The same would happen with any later correction made to the 'Budget' tab's takeover column only.",
+  "impact": {
+    "size": "latent",
+    "basis": "B12 is 10.43900842 from either cell today, so no result changes. Test with recalc.py, 'Budget inputs'!B28 set to 0.2: CEA!B4 174670784 -> 189368128 and Budget!B49 10.43900842 -> 11.38800919, but CEA!B12 stays 10.43900842."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
