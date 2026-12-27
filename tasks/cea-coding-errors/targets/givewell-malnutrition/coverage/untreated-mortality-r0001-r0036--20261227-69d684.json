@@ -1,0 +1,36 @@
+{
+  "unit": "untreated-mortality-r0001-r0036",
+  "snapshot": "8163c9b56d62",
+  "completed": true,
+  "checked": "Every row, columns B (Niger) and D (Nigeria). Row 4 reads the food-insecurity ratio of the right place: C138 is the Dakoro and Mirriah column of that block and E138 the Katsina column (1.286 and 1.567). Row 6 annualizes deaths per 10,000 per day (x 365 / 10,000) and the constants are those quoted in the notes (2.49 and 3.54 averaged for Niger, 1.52 for Nigeria). Row 9 weights the adjusted IHME rate 3 to 1 against the survey rate: (0.03293 x 3 + 0.11005) / 4 = 0.05221 for Niger. Row 10 uses the Nigeria DHS share for both countries, as the note on B10 says. Row 11 rescales to the 6-59 month population (60/54). Rows 12 to 21 and 22 to 27: weighting factors from C83:C87 in order, admission shares from B96:B100 in order for both columns (one shared estimate, per the note), and a SUMPRODUCT over matching rows. Rows 30 to 36: prevalence times one minus coverage, with the coverage weighted by each condition's prevalence; Niger GAM 10.7% less treated SAM (0.208 x 2.8%) and treated MAM (0.14 x 7.9%) = 9.01%, the stored B30; untreated SAM uses the same 20.8% (and 60% for Nigeria) as row 30; MAM is the remainder. No finding.",
+  "not_checked": "The coverage rates typed inside rows 30 and 34 (20.8% and 14% for Niger, 60% and 16.4% for Nigeria), which the notes attribute to an unpublished internal analysis. The typed IHME rate for Katsina in D3 and the survey rates. The age weighting factors, admission shares and food-insecurity block themselves, which are in later units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Untreated mortality!B10",
+      "suspicion": "Niger uses Nigeria's share of under-5 deaths at 6-59 months.",
+      "why_dismissed": "Stated in the cell's note as a shortcut."
+    },
+    {
+      "cells": "Untreated mortality!B5:D6",
+      "suspicion": "The food-insecurity adjustment is applied to the IHME rate but not to the SMART survey rate.",
+      "why_dismissed": "The surveys are from 2021-22, the period the adjustment brings the older data up to."
+    },
+    {
+      "cells": "Untreated mortality!B12:D16",
+      "suspicion": "The weighting factors average 0.917 over the age range when weighted by band width.",
+      "why_dismissed": "Same formulas as in the Taimaka model, where it is filed (untreated-mortality-c77-factors-ignore-band-width in givewell-malnutrition-taimaka). The cells are in rows 83 to 87 of this tab, a later unit; left for that unit's auditor, since here the plausibility adjustment is typed and does not offset it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Untreated mortality!C83:C87",
+      "note": "The age weighting factors divide each band's annual rate by the simple average of five bands although the 6-11 month band is half as wide; weighted by width they average 0.917. In this model the plausibility adjustment in 'Main CEA' row 6 is a typed 0.41, not a formula, so unlike in the Taimaka model a correction here would move the result (about +9% in untreated mortality rates before any re-run of the external ceiling analysis). Worth testing with recalc.py in the unit that holds rows 83 to 87."
+    }
+  ],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
