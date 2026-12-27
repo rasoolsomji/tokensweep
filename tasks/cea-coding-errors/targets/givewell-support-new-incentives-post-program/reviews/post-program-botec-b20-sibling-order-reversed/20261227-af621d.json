@@ -1,0 +1,16 @@
+{
+  "finding": "post-program-botec-b20-sibling-order-reversed",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read the four notes (B19, B20, B31, B32) and rows 19 to 33. The finding makes two points and both check out. (1) Birth order. The notes on B19 and B31 set up the model: a caregiver's first enrolled child is followed by two more, born 2.5 and 5 years later. The notes on B20 and B32 then explain the repeat-enrolment adjustment by saying that some infants enrolled 'are older siblings of earlier children enrolled' and that the percentage is the share of children enrolled in the window who 'are older siblings of children who were previously enrolled during the same period'. An infant enrolled after a sibling who was also enrolled as an infant is the younger of the two; an older sibling of a previously enrolled child would have been enrolled before that child, not after. The row labels themselves say only 'siblings of previously enrolled children', which is right, so the slip is the word 'older' in the two notes. The formulas (row 21 multiplies by one minus row 20, row 33 by one minus row 32) do not depend on which sibling is which. (2) Window. The label of B32 and the value in row 31 (2.5, or MIN(N7, 2.5)) define the second window as the last 2.5 years, while the note on B32 calls the 10% 'a very rough guess that 10% of the children enrolled in the last 3 years' are such siblings. That is a note disagreeing with its own label and with the number the formula applies it to. I looked for a reading that rescues either statement and found none: 'older' cannot mean 'born earlier in the programme' because the sentence names the other child as the one enrolled earlier, and nothing else in the tab uses a 3-year window. Both are wording slips in explanatory notes with no effect on any number, which puts this at the low end of what is worth filing; I confirm it because a reader working through the sibling logic is given the relationship backwards and a window that does not match the row. Category and impact (none) are right. Medium confidence: the authors may regard the first point as too minor to count.",
+  "impact_check": "No formula reads the notes. Rows 21 and 33 use only the percentages, so rewording changes nothing; the finding's quoted results in Post-Program BOTEC!N4:Q4 (0.1472351019, 0.1052878077, 0.2971396511, 0.1077546999) match the stored values I read from the tab.",
+  "evidence": [
+    {"cell": "Post-Program BOTEC!B32", "value": "% of children enrolled in the last 2.5 years who are siblings of previously enrolled children"},
+    {"cell": "Post-Program BOTEC!N31", "formula": "=MIN(N7, 2.5)"},
+    {"cell": "Post-Program BOTEC!E21", "formula": "=(E19/E7)*E8*(1-E20)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

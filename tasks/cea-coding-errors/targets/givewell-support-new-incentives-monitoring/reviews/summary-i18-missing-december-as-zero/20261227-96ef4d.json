@@ -1,0 +1,17 @@
+{
+  "finding": "summary-i18-missing-december-as-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I printed row 15 of 'Source Indicators through Dec 2' month by month from snapshot/cells, with its type column. AD15 to AZ15 (January 2022 to November 2023) are all numeric, including a numeric 0 in AZ15; BA15 (December 2023) does not exist in the snapshot, while rows 7, 14 and 16 all have a December value in column BA. I18 and J18 run SUMPRODUCT over ranges ending at BA15 and divide by weights ending at AV4, which is December's 608,998 disbursements. A blank contributes nothing to the SUMPRODUCT, so December enters the denominator with no rate in the numerator, and the average is pulled towards zero by one twelfth of the year's weight in I18. Setting BA15 to 0 leaves both results exactly unchanged, which confirms that the missing month is being treated as a rate of zero. This is not the workbook's convention for missing months: the same row handles the months before the metric existed by starting the range at AD (note on F18: data from January 2022), and G18 is a dash. So the December endpoint is a range that runs one month past the data, and range-error is the right category. Two remarks that do not change the verdict. First, the tail of the series looks incomplete in its own right: the rate is 4 to 5.5% in every month to September 2023, then 0.42% in October and exactly 0 in November. That pattern suggests the biometric matching for the latest months had not been run when the data were pulled, so the proposed fix (keep November's zero, drop December) is the minimum correction and may still understate the 2023 rate; that is a question about the data, not about the formula, and the authors are best placed to answer it. Second, the weights are disbursements where enrolments might be expected for a share of enrolments; another finding covers weighting and I did not go into it. Impact as latent is right for a supporting workbook: the two cells change but no model reads them.",
+  "impact_check": "recalc.py with the proposed formulas (ranges ending at AZ15 and AU4): Summary through Dec 2023!I18 0.02961088603 -> 0.03344704425 (+13%), J18 0.03449974183 -> 0.03762428342 (+9.06%); Summary through Dec 2023!I34, which the New Incentives model copies, stays 0.6772192557. recalc.py --set 'Source Indicators through Dec 2!BA15=0': I18 and J18 unchanged. trace.py: I18 is read by 0 cells.",
+  "evidence": [
+    {"cell": "Summary through Dec 2023!I18", "formula": "=sumproduct('Source Indicators through Dec 2'!$AP15:$BA15,$AK$4:$AV$4)/sum($AK$4:$AV$4)"},
+    {"cell": "Source Indicators through Dec 2!AZ15", "value": 0},
+    {"cell": "Source Indicators through Dec 2!BA7", "value": 608998},
+    {"cell": "Summary through Dec 2023!AV4", "formula": "='Source Indicators through Dec 2'!BA7"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
