@@ -1,0 +1,51 @@
+{
+  "id": "dsw-a21-note-describes-kremer-value",
+  "snapshot": "fee8660dd59e",
+  "unit": "dsw-r0001-r0039",
+  "category": "label-mismatch",
+  "cells": [
+    "DSW!A21",
+    "DSW_long term!A21",
+    "DSW 2022 to 2023 estimates!A21"
+  ],
+  "claim": "The note on row 21 (relative risk of all-cause mortality, over-5s) says the value is the publication bias-corrected odds ratio reported in the Kremer et al. meta-analysis, but row 21 copies row 5, which is GiveWell's own pooled relative risk from the 'Mortality effect size' tab, as the note on row 5 says.",
+  "evidence": [
+    {
+      "cell": "DSW!A21",
+      "value": "Relative risk of all-cause mortality"
+    },
+    {
+      "cell": "DSW!B21",
+      "formula": "=B5"
+    },
+    {
+      "cell": "DSW!B5",
+      "formula": "='Mortality effect size'!B11"
+    },
+    {
+      "cell": "DSW!B5",
+      "value": 0.8847052989
+    },
+    {
+      "cell": "Mortality effect size!A11",
+      "value": "Pooled relative risk"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "DSW!B18",
+      "formula": "=B5"
+    }
+  ],
+  "expected": "The note on A21 should describe the value the row holds: the pooled relative risk from GiveWell's meta-analysis of chlorination trials (the same figure as row 5), with no reference to a bias-corrected odds ratio from Kremer et al.",
+  "proposed_fix": [],
+  "explanation": "Row 5 and row 21 hold the same number in each tab: B21 is =B5 and B5 is 'Mortality effect size'!B11, the pooled relative risk (0.885) that GiveWell computes from five chlorination trials. The note on A5 describes it correctly: 'This figure is derived from our internal meta-analysis of chlorination RCTs (see the Mortality effect size tab for derivation). This implies a 12% reduction in all-cause mortality'. The note on A21 says of the same number: 'We use the publication bias-corrected value reported in the Kremer et al. meta-analysis. We treat this odds ratio as equivalent to relative risk because the two measures are similar for low-frequency outcomes such as mortality.' The value is not a figure reported by Kremer et al. and is not an odds ratio; it is a relative risk pooled on the Mortality effect size tab, whose own introduction explains that GiveWell started from the trials in that meta-analysis and excluded some. The 2022 public model (sources/1dxRfhPnTB) carries the same sentence on its over-5 row (A18, with B18 = B5), so the note is older than the current derivation; the note on row 5 was rewritten for the internal meta-analysis and the note on row 21 was left. The three current DSW tabs have identical notes on A21. No number is affected: the formula is right and only the description is out of date.",
+  "impact": {
+    "size": "none",
+    "basis": "The note is on a label cell and feeds nothing. Row 21 is =B5 in all three tabs and stays so; Results summary!B3:E4 cannot change from rewording a note."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

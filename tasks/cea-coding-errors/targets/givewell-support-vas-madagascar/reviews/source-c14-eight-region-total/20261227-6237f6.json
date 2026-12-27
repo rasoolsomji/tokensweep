@@ -1,0 +1,29 @@
+{
+  "finding": "source-c14-eight-region-total",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Listed the whole Source tab from snapshot/cells: it is one pasted table from an email, headed '8 Regions of intervention' and 'Children 6 to 59 Months', with every figure stored as text. I added the figures by hand. The first four regions (220,270 + 130,593 + 286,472 + 85,154) sum to 722,489, the subtotal shown in C4. The other four (175,073 + 180,047 + 75,234 + 61,701) sum to 492,055, the subtotal in C9. The two subtotals together are 1,214,544. The row labelled 'ALL Regions' shows 1,706,598, which is 492,054 more. There is no third group of regions in the table to account for the difference. The excess is the second subtotal to within one, so the stated total equals the first group plus twice the second, less 1; that looks like the second group added in twice with separate rounding somewhere upstream, though I cannot rule out that the sender meant some other quantity by the last row (the table gives no hint of one, and the country as a whole has far more children of this age than 1.7 million). So the total is inconsistent with the table it closes, and that is demonstrable from the workbook alone. What cannot be told here is whether the slip is in the email or in the copy, as the finding says; the email is unpublished. trace.py confirms nothing reads C14, and the two analysis tabs work from the eight regional figures, so nothing in the results is touched. I agree with transcription-error and with treating the size as latent (a wrong number that no formula uses), and with the proposed handling: show the eight-region sum or flag the discrepancy beside the pasted figure. Medium confidence because the origin and intended meaning of the last row cannot be checked.",
+  "impact_check": "By hand: 722,489 + 492,055 = 1,214,544 against 'ALL Regions' = 1,706,598 (difference 492,054). trace.py: Source!C14 is read by 0 cells; it is text, so no calculation could use it as it stands.",
+  "evidence": [
+    {
+      "cell": "Source!C4",
+      "value": "722 489"
+    },
+    {
+      "cell": "Source!C9",
+      "value": "492 055"
+    },
+    {
+      "cell": "Source!C14",
+      "value": "1 706 598"
+    },
+    {
+      "cell": "Source!B14",
+      "value": "ALL Regions"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
