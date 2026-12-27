@@ -1,0 +1,31 @@
+{
+  "unit": "leverage-r0002-r0045",
+  "snapshot": "21746e6be6e3",
+  "completed": true,
+  "checked": "All 221 formulas. Rows 3 to 5 copy the three heading rows of Politics (its rows 4 to 6), and rows 7 to 17 copy Politics rows 7 to 17, the same row and column each time (2021 to 2030 and one empty row); checked every cell against that pattern by script. Row 6, for 2020, is typed: a Republican presidency with obstruction. Row 20 reads the six values from Value!B19:G19. Rows 22 to 32, the special-moment factors, are typed. Rows 35 to 45: column L is the cycle factor for a first-term president plus the same factor times 0.7 (O45) for the share of cases with a second-term president, K x I + (1 - I) x K x 0.7; column I reads the chance of a first-term president from Politics column L for the right year (2021 from L7 to 2030 from L16); columns B to G all take the row's L. The side table in N36:S43 weights non-budget and budget windows two to one and normalises to 2021: 1, 0.714, 0.714, 0.333, which the typed cycle factors in column K round to 1, 0.71, 0.71, 0.33.",
+  "not_checked": "The typed factors (special moments, cycle factors, the 0.7 for a second term, the points in N36:P43).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Leverage!K35:K45",
+      "suspicion": "The cycle factors are typed, not linked to the normalised column S beside them.",
+      "why_dismissed": "Declared in the README; they agree to two decimals, and the pattern repeats correctly for 2025 to 2030, where the side table has no rows."
+    },
+    {
+      "cells": "Leverage!B35:G45",
+      "suspicion": "The same affectability is applied to all six kinds of government.",
+      "why_dismissed": "By design: the columns exist so the factor could vary, and all read the row's single value."
+    },
+    {
+      "cells": "Leverage!I35",
+      "suspicion": "2020 is typed as a first-term year, without a link to Politics.",
+      "why_dismissed": "Politics starts in 2021; 2020 was the fourth year of a first term, which is what the typed 1 and the year-4 factor say."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
