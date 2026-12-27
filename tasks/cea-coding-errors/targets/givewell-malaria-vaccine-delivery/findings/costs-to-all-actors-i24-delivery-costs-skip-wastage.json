@@ -1,0 +1,102 @@
+{
+  "id": "costs-to-all-actors-i24-delivery-costs-skip-wastage",
+  "snapshot": "16baacf0cc30",
+  "unit": "costs-to-all-actors-r0002-r0055",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Costs to all actors!I24:M24",
+    "Costs to all actors!I46:M46"
+  ],
+  "claim": "The delivery-cost terms in Costs to all actors (I24:M24, and again I46:M46) multiply injection supplies and recurring delivery costs by doses without the wastage divisor that Children vaccinated!I42:M42 applies to the same two inputs, so this tab's total cost per child (I27:M27) and 'Total additional children vaccinated if we make the grant' (I35:M35) differ by 1.1% from the figures of the same name that the CEA uses.",
+  "evidence": [
+    {
+      "cell": "Costs to all actors!I24",
+      "formula": "=(I21+$H$22+$H$23)*I$12"
+    },
+    {
+      "cell": "Costs to all actors!I46",
+      "formula": "=$H42*I$36+I21*I$36+I45"
+    },
+    {
+      "cell": "Children vaccinated!E42",
+      "value": "Total delivery costs, adjusted for wastage"
+    },
+    {
+      "cell": "Children vaccinated!I42",
+      "formula": "=(I36+$H$37)/(1-$H$32)*I26"
+    },
+    {
+      "cell": "Children vaccinated!I43",
+      "formula": "=$H$38*I26"
+    },
+    {
+      "cell": "Children vaccinated!I70",
+      "formula": "=I69*((I31+I36+$H37)/(1-$H32)+$H38)"
+    },
+    {
+      "cell": "Children vaccinated!I44",
+      "formula": "=SUM(I41:I43)"
+    },
+    {
+      "cell": "Children vaccinated!I44",
+      "value": 14.23848633
+    },
+    {
+      "cell": "Costs to all actors!I27",
+      "formula": "=I18+I24"
+    },
+    {
+      "cell": "Costs to all actors!I27",
+      "value": 14.07736348
+    },
+    {
+      "cell": "Costs to all actors!E35",
+      "formula": "='Children vaccinated'!E50"
+    },
+    {
+      "cell": "Costs to all actors!G35",
+      "value": "supp"
+    },
+    {
+      "cell": "Costs to all actors!I35",
+      "formula": "=$H32/I27"
+    },
+    {
+      "cell": "Costs to all actors!I35",
+      "value": 71036.02897
+    },
+    {
+      "cell": "Children vaccinated!I50",
+      "formula": "=$H49/I44"
+    },
+    {
+      "cell": "Children vaccinated!I50",
+      "value": 70232.18455
+    },
+    {
+      "cell": "CEA!I11",
+      "formula": "='Children vaccinated'!I44"
+    }
+  ],
+  "expected": "The same treatment of wastage as Children vaccinated row 42, so that rows 27 and 35 of this tab reproduce Children vaccinated rows 44 and 50. (For row 35 alone, a direct reference to 'Children vaccinated'!I50 would do the same and matches its 'supp' tag.)",
+  "proposed_fix": [
+    {
+      "cell": "Costs to all actors!I24:M24",
+      "formula": "=(I21+$H$22)/(1-$H$16)*I$12+$H$23*I$12"
+    },
+    {
+      "cell": "Costs to all actors!I46:M46",
+      "formula": "=($H42+I21)/(1-$H16)*I$36+I45"
+    }
+  ],
+  "explanation": "Rows 5 to 27 of this tab ('Costs of vaccination') repeat rows 21 to 44 of Children vaccinated: the same dose rows, the same five inputs from Inputs rows 24 and 27 to 30, and a total cost per child. The vaccine part agrees to the last digit (row 18 here = Children vaccinated row 41). The non-vaccine part does not. Children vaccinated row 42, labelled 'Total delivery costs, adjusted for wastage', divides injection supplies plus recurring delivery cost by (1 - wastage) before multiplying by doses, and row 43 adds the other costs of introduction without wastage. Row 24 here adds the three per-dose costs and multiplies by doses with no wastage at all. The totals therefore differ: 14.08 here against 14.24 in Children vaccinated for Burkina Faso, and the same 1.1% in every column. Row 35 then divides the grant by this tab's total and shows 71,036 children under a label and unit that are formulas into Children vaccinated row 50 and a 'supp' tag (a value pulled from a supplemental sheet), where Children vaccinated row 50, which CEA row 12 uses, has 70,232. Row 46 repeats the unadjusted delivery terms for the domestic governments' cost, while its co-financing term (row 45) and the vaccine total (row 47) are both divided by (1 - wastage). Children vaccinated is the version the model runs on, its label states the adjustment, its own check in row 70 ('Total costs of doses covered by grant (check)') repeats it, and the cited cost workbook lists a 10% wastage for injection supplies and safety boxes as well as for vaccine ('Cost breakdown'!A17), so I take this tab to be the one left behind; if the authors instead meant delivery costs to go without wastage, the slip is in Children vaccinated row 42 and the two tabs still should not disagree. With the first correction rows 27 and 35 equal Children vaccinated rows 44 and 50 exactly in all five columns; with the second, row 51 equals Children vaccinated rows 41 + 42. I looked for a note or label that explains the difference and found none; the only note in these rows is on E8.",
+  "impact": {
+    "size": "latent",
+    "basis": "The displayed figures are off today, but no formula outside the tab reads them (only labels of rows 51 to 53 are read, by LeverageFunging), so CEA!I39:M39 do not move. recalc.py --set 'Costs to all actors!I24:M24==(I21+$H$22)/(1-$H$16)*I$12+$H$23*I$12': I24 5.155931347 -> 5.317054201 (+3.13%), I27 14.07736348 -> 14.23848633 (+1.14%, now equal to Children vaccinated!I44), I35 71036.02897 -> 70232.18455 (-1.13%, now equal to Children vaccinated!I50); J:M likewise; CEA!I39:M39 unchanged. recalc.py --set 'Costs to all actors!I46:M46==($H42+I21)/(1-$H16)*I$36+I45': I46 2.046857005 -> 2.207979859 (+7.87%; L46 +3.52%), I51 10.37153782 -> 10.53266068, domestic governments' share I52 0.1973532796 -> 0.209631728 (L52 0.4408803222 -> 0.4494334278). The gap grows with the wastage input: with Inputs!H27=0.2, I27 is 15.1925425 against Children vaccinated!I44 15.55506892."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

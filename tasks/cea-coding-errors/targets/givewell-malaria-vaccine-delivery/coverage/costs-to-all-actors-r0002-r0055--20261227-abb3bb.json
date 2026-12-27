@@ -1,0 +1,70 @@
+{
+  "unit": "costs-to-all-actors-r0002-r0055",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Every row of the unit, in order. I traced all formula rows reference by reference with trace.py --brief (rows 4, 8 to 12, 15 to 18, 21 to 24, 27, 35, 36, 39, 42 to 48, 51 to 55), checked $ anchoring on column H and on the doses rows 12 and 36, and read what is behind each copied row: Children vaccinated rows 8 to 50 and 60 to 76, Inputs rows 20 to 30 with their notes, Vaccine efficacy H8:H11. I compared rows 5 to 27 line by line with the parallel block in Children vaccinated rows 21 to 44 (compare.py on rows 27 and 35 against Children vaccinated rows 44 and 50), and rows 29 to 55 with the Costs tab of targets/givewell-path-vaccine-threshold, which this tab was adapted from; the Gavi malaria vaccine model has no such tab. The one entered number, H32, went through whence.py; I also ran whence.py on Inputs!H20:M30 and read the two cited workbooks behind those inputs (the MVIP cost calculations, tabs 'Cost breakdown' and 'Government introductiondelivery', and the Gavi co-financing sheet): Inputs!I25:M26 agree with the co-financing sheet, Inputs!H30 equals 'Government introductiondelivery'!E21 after rounding. I looked at every reader of the tab: only LeverageFunging F18, H18, E19:F19, H19, E20:F20, H20, all label, unit or dash cells; no number leaves the tab. Each filed correction was run through recalc.py. Four findings.",
+  "not_checked": "The values behind the copied rows (dose retention in Children vaccinated rows 8 to 25, the cost inputs in Inputs rows 24 to 30) were checked for the right row and column and glanced at, not audited; they belong to other units. I did not check Inputs!H29 (0.50) against its source beyond seeing that 'Government introductiondelivery'!E11 is 0.498. Open pull requests were not searched for findings on these cells.",
+  "findings": [
+    "costs-to-all-actors-i54-divides-by-share",
+    "costs-to-all-actors-i24-delivery-costs-skip-wastage",
+    "costs-to-all-actors-h32-grant-size-typed",
+    "costs-to-all-actors-f24-unit-per-100k"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Costs to all actors!H8:H11",
+      "suspicion": "The Overall column of the four dose rows reads 'Vaccine efficacy'!H8:H11 while I:M read Children vaccinated rows 22 to 25 (mechanical lead 1).",
+      "why_dismissed": "All four cells return the dash used for 'not applicable', the Vaccine efficacy rows carry the same labels, and Children vaccinated!H22:H25 are built the same way. No number is involved."
+    },
+    {
+      "cells": "Costs to all actors!I16:M16",
+      "suspicion": "The country columns of 'Vaccine wastage' read empty cells Inputs!I27:M27 (mechanical lead 4).",
+      "why_dismissed": "Wastage is entered once in Inputs!H27 and every formula here uses $H16 or $H$16. The country cells on Inputs are blank where other rows have a dash; layout only."
+    },
+    {
+      "cells": "Costs to all actors!F18:G18",
+      "suspicion": "The unit and type cells of 'Total vaccine costs per child' read Inputs!F29:G29, the recurring delivery cost row (mechanical lead 3).",
+      "why_dismissed": "The unit returned, '$', is right. The type returned is 'input' on a calculated row, which is an imprecise type tag and excluded by the task. (Row 24, where the unit returned is wrong, is filed.)"
+    },
+    {
+      "cells": "Costs to all actors!I45:M45",
+      "suspicion": "The domestic governments' co-financing is divided by (1 - wastage), and L45 is flagged as a different formula from its neighbours.",
+      "why_dismissed": "L45 differs only by a space. Dividing by (1 - wastage) is consistent with row 47, from which row 45 is subtracted to give Gavi's cost, so the two rows are on the same basis (doses procured). The per-dose inputs (0.20 dollars; 35% of the price for Nigeria, with 0 in the other row) agree with the cited Gavi co-financing sheet (B3:D3, F3 = 0.2; E3 = '35% per dose')."
+    },
+    {
+      "cells": "Costs to all actors!I51:M51",
+      "suspicion": "'Total costs per child, all actors' (10.37 for Burkina Faso) is lower than 'Total costs of vaccination' in row 27 (14.08) by exactly row 23, the other costs of introduction, times doses: the per-actor section assigns that cost to nobody.",
+      "why_dismissed": "Not filed on its own because I cannot show which actor the authors meant to carry it, or that leaving it out of the split was unintended: the note on Children vaccinated!E44 speaks of non-recurring costs as outside what the grant covers. The observation is recorded as context in the finding on row 54, whose empty numerator row 49 is where such a cost would sit; with row 49 = $H23*I36 and row 51 including it, row 51 equals row 27 in every column."
+    },
+    {
+      "cells": "Costs to all actors!I35:M35",
+      "suspicion": "The row is tagged 'supp' and takes its label, unit and H cell from Children vaccinated row 50, but I:M are computed locally and nothing reads them (mechanical leads 1 and 8).",
+      "why_dismissed": "Not filed separately: the local computation would agree with Children vaccinated row 50 but for the two slips that are filed (the typed grant size in H32 and the missing wastage divisor in row 24)."
+    },
+    {
+      "cells": "Costs to all actors!A3",
+      "suspicion": "The tab's title says 'cost per child-year of the program', but every figure is per child vaccinated, not per year.",
+      "why_dismissed": "Template wording shared with the PATH model's Costs tab and with the Key's description of the sheet; a heading, not a mechanical slip that misstates a particular number."
+    },
+    {
+      "cells": "Costs to all actors!I4:M4, Costs to all actors!I55:M55",
+      "suspicion": "Calculated numbers that nothing reads (mechanical lead 8).",
+      "why_dismissed": "Row 4 is the copy of the headline result that every tab shows for visibility; row 55 is a checksum."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Children vaccinated!I44:M44",
+      "note": "The note on E44 says the grant is assumed to cover 'the costs of the vaccines, and the recurring non-vaccine costs incurred by the government; but no non-recurring costs and non-vaccine costs incurred by other actors'. I44 is =SUM(I41:I43), and row 43 is Inputs!H30 (1.38 per dose, 'Other costs of introduction') times doses. whence.py matches 1.38 to 'Government introductiondelivery'!E21 = 1.378683511 in the cited MVIP cost workbook, which is the average of row 16, 'Cost of delivery per dose, non-recurring financial cost', brought to current dollars. So the total the CEA uses includes a non-recurring cost that the note says is not covered. I think the note is the stale side, because row 43 sits under the heading 'Total costs of vaccination covered by grant' and the check in I70 also includes $H38, but I did not audit this tab and it matters: recalc.py with I44:M44 ==SUM(I41:I42) takes I44 from 14.23848633 to 10.53266068 and CEA!I39:M39 up by 35.2% (I39 12.19481623 -> 16.48545696). Whoever audits these rows should decide between a stale note (label-mismatch, no effect) and a sum that takes in one row too many. Related: Inputs!O30 gives the source of 1.38 as 'GW guesstimate' with no link, though the value is the cited workbook's figure."
+    },
+    {
+      "cells": "LeverageFunging!F18",
+      "note": "The unit cell of 'Percentage of total costs covered by grant' is ='Costs to all actors'!F51 and so shows '$' on a percentage row (I18:M18 are formatted 0% and rows 19 and 20 read F52 and F53, '%'). A unit tag only; H18 reads H51, a dash."
+    }
+  ],
+  "feedback": "trace.py --brief prints 'every cell reads its own column' for a row whose formula pattern is split by one differently spaced cell (row 45, L45) as three separate groups, which is correct but makes a cosmetic difference look like three patterns. The task's impact scale has no plain word for 'a displayed number is wrong today but nothing reads it'; following earlier records I used 'latent' and said so in the basis.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

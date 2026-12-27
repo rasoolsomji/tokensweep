@@ -1,0 +1,30 @@
+{
+  "id": "costs-to-all-actors-f24-unit-per-100k",
+  "snapshot": "16baacf0cc30",
+  "unit": "costs-to-all-actors-r0002-r0055",
+  "category": "label-mismatch",
+  "cells": ["Costs to all actors!F24:G24"],
+  "claim": "The unit and type cells of 'Total non-vaccine costs' (F24:G24) read Inputs row 41, a malaria mortality rate, so a calculated dollar cost per child is shown with the unit 'per 100k' and the type 'input'.",
+  "evidence": [
+    {"cell": "Costs to all actors!F24", "formula": "=Inputs!F41"},
+    {"cell": "Costs to all actors!F24", "value": "per 100k"},
+    {"cell": "Costs to all actors!G24", "formula": "=Inputs!G41"},
+    {"cell": "Costs to all actors!G24", "value": "input"},
+    {"cell": "Inputs!E41", "value": "Annual malaria mortality rate among people under age 5, GBD"},
+    {"cell": "Costs to all actors!I24", "formula": "=(I21+$H$22+$H$23)*I$12"},
+    {"cell": "Costs to all actors!I24", "value": 5.155931347},
+    {"cell": "Costs to all actors!F23", "formula": "=Inputs!F30"}
+  ],
+  "expected": "The unit '$' and the type 'calc', as on the total in row 27 (typed '$' and 'calc') and as the dollar format of I24:M24 shows.",
+  "proposed_fix": [
+    {"cell": "Costs to all actors!F24", "value": "$"},
+    {"cell": "Costs to all actors!G24", "value": "calc"}
+  ],
+  "explanation": "Row 24 is (injection supplies + recurring delivery cost + other costs of introduction) per dose, times doses per child: dollars per child, about 5 in every column, formatted as dollars. Its unit and type cells are not typed but are formulas into the Inputs tab, and they point at row 41, 'Annual malaria mortality rate among people under age 5, GBD', whose unit is 'per 100k'. The three rows above it read Inputs rows 28, 29 and 30; the reference in row 24 looks like the same fill carried on past the end of the cost inputs (Inputs row 31 is blank and rows 32 onward are malaria burden data). The Key defines 'per 100k' as 'Rate per 100,000' and 'input' as 'A value pulled from the \"Inputs\" sheet'; neither describes this row. This is more than an imprecise tag: the cell names a different unit from the one the number is in. Row 18 has the same construction (F18:G18 read Inputs!F29:G29) but there the unit returned, '$', is right and only the type tag ('input' on a calculated row) is off, which I am not filing. I came to row 24 from the mechanical lead on mismatched row labels and found no note on it.",
+  "impact": {
+    "size": "none",
+    "basis": "F24 and G24 are text cells that no formula reads (trace.py lists no reader); correcting them changes no number."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

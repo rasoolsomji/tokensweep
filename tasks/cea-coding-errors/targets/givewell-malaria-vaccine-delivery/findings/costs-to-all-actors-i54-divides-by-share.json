@@ -1,0 +1,30 @@
+{
+  "id": "costs-to-all-actors-i54-divides-by-share",
+  "snapshot": "16baacf0cc30",
+  "unit": "costs-to-all-actors-r0002-r0055",
+  "category": "wrong-reference",
+  "cells": ["Costs to all actors!I54:M54"],
+  "claim": "'Percentage of total costs borne by other actors' (I54:M54) divides row 49, which is empty, by row 52, the domestic governments' share, where the two shares above it divide a cost per child by row 51, the total cost per child.",
+  "evidence": [
+    {"cell": "Costs to all actors!I54", "formula": "=I49/I52"},
+    {"cell": "Costs to all actors!I54", "value": 0},
+    {"cell": "Costs to all actors!I49", "value": ""},
+    {"cell": "Costs to all actors!I52", "formula": "=I46/I51"},
+    {"cell": "Costs to all actors!I52", "value": 0.1973532796},
+    {"cell": "Costs to all actors!I53", "formula": "=I48/I51"},
+    {"cell": "Costs to all actors!I51", "formula": "=I48+I46"},
+    {"cell": "Costs to all actors!I55", "formula": "=sum(I52:I54)"}
+  ],
+  "expected": "A share of total costs: the other actors' cost per child divided by the total cost per child in row 51, as rows 52 and 53 do, with row 51 including that cost so that the checksum in row 55 still comes to 100%.",
+  "proposed_fix": [
+    {"cell": "Costs to all actors!I54:M54", "formula": "=I49/I51"},
+    {"cell": "Costs to all actors!I51:M51", "formula": "=I48+I46+I49"}
+  ],
+  "explanation": "Rows 52 to 54 are three shares of 'Total costs per child, all actors' (row 51), and row 55 checks that they add up to 100%. Row 52 is I46/I51 and row 53 is I48/I51. Row 54 is I49/I52: its denominator is row 52, a percentage (19.7% in four columns), not the dollar total in row 51, so whatever the numerator held, the result could not be a share of total costs. Its numerator, row 49, is an empty row between 'Cost per child vaccinated, Gavi' (row 48) and the summary; no cost per child for other actors exists in the tab, and row 51 adds only rows 48 and 46. The row shows 0% in every column only because 0 divided by anything is 0, and the checksum passes for the same reason. I looked for an innocent reading: there is no note on the row, no label in row 49, and the Costs tab of GiveWell's PATH malaria vaccine model (targets/givewell-path-vaccine-threshold), from which this section was adapted, has three shares that all divide by the total row (I15/I30, I25/I30, I27/I30). Only the labels of rows 51 to 53 are read from outside the tab (LeverageFunging F18, E19:F19, E20:F20), so no other number depends on this row. One further observation, offered as context and not as part of the claim: row 51 is lower than 'Total costs of vaccination' in row 27 by exactly row 23 ('Other costs of introduction, per dose') times the doses per child, so the cost that no actor is assigned in rows 45 to 48 is the introduction cost; with row 49 set to $H23*I36 and the two corrections above, row 51 equals row 27 in every column and the checksum is still 100%.",
+  "impact": {
+    "size": "latent",
+    "basis": "Row 49 is empty, so I54:M54 are 0 today and nothing changes: CEA!I39:M39 do not depend on this tab. With a cost in row 49 the row is wrong at once. recalc.py --set 'Costs to all actors!I49=1': I54 0 -> 5.067055394 (507%) and the checksum I55 1 -> 6.067055394. With the same input and I54:M54 ==I49/I51, I51:M51 ==I48+I46+I49: I51 10.37153782 -> 11.37153782, I52 0.1973532796 -> 0.1799982585, I53 0.8026467204 -> 0.7320628879, I54 0 -> 0.0879388536, I55 stays 1. (With only I54 corrected, I54 = 0.09641771711 and I55 = 1.096417717, because row 51 does not include row 49.)"
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
