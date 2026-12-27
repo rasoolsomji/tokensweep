@@ -1,0 +1,41 @@
+{
+  "finding": "netsirs-b37-used-share-as-loss",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently by checking the limiting cases for extra nets. Holding the share of households already covered fixed, the numerator should equal the initially unmet fraction plus the covered fraction times eventual use. With no eventual use only the first term remains, but B37 currently allows full benefit in that case. The cited 2020 AMF C50 has the same product. Its A49 note specifically describes the fraction of useful life recovered, which rules out reading B35 as wastage.",
+  "impact_check": "At 0.5 the complement correction leaves Overall C4 at 5.645130044. Raising B35 to 0.6 in recalc.py drops B37 to 0.7216494845 and C4 to 5.268788041 as written. Using (1-B34*(1-B35))/B36 instead raises B37 to 0.824742268 and C4 to 6.021472047. Overall C15 stays 0.015433 in both runs since C13 is typed. Neither parent gets a changed input.",
+  "evidence": [
+    {
+      "cell": "NetsIRS!A34",
+      "value": "Percent of recipients already owning enough nets (in absence of CD)"
+    },
+    {
+      "cell": "NetsIRS!A35",
+      "value": "Proportion of \"extra\" nets distributed that are eventually used, GiveWell CEA \"Overall\" value"
+    },
+    {
+      "cell": "NetsIRS!B34",
+      "value": 0.5
+    },
+    {
+      "cell": "NetsIRS!B35",
+      "value": 0.5
+    },
+    {
+      "cell": "NetsIRS!B36",
+      "value": 0.97
+    },
+    {
+      "cell": "NetsIRS!B37",
+      "formula": "=(1-B34*B35)/B36"
+    },
+    {
+      "cell": "NetsIRS!B38",
+      "formula": "=B29*B33*B37"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
