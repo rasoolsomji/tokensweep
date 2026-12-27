@@ -1,0 +1,57 @@
+{
+  "id": "suvita-b51-neonatal-deaths-use-infant-effect",
+  "snapshot": "62fd955ba949",
+  "unit": "suvita-r0045-r0062",
+  "category": "wrong-reference",
+  "cells": [
+    "Suvita!B51"
+  ],
+  "claim": "Neonatal deaths with the programme (B51) subtract the fall in infant mortality (B19, 0.49 percentage points) from the neonatal mortality rate, where the fall in neonatal mortality (B20, 0.27 points) belongs. B20 is entered for this purpose and is read by nothing.",
+  "evidence": [
+    {
+      "cell": "Suvita!A51",
+      "value": "No. of these neonates that die with program"
+    },
+    {
+      "cell": "Suvita!B51",
+      "formula": "=B49*((B22/100)-(B19/100))"
+    },
+    {
+      "cell": "Suvita!B53",
+      "formula": "=B49*((B23/100)-(B19/100))"
+    },
+    {
+      "cell": "Suvita!A19",
+      "value": "Percentage point decrease infant mortality through attending all 4 ANC appointments (with 66% discount)"
+    },
+    {
+      "cell": "Suvita!A20",
+      "value": "Percentage point decrease neonatal mortality through attending all 4 ANC appointments (with 66% discount)"
+    },
+    {
+      "cell": "Suvita!B19",
+      "formula": "=1.47*0.3333"
+    },
+    {
+      "cell": "Suvita!B20",
+      "formula": "=0.8*0.3333"
+    }
+  ],
+  "expected": "B51 should read the neonatal effect: =B49*((B22/100)-(B20/100)), giving 3.99 in place of 3.35, so that neonates saved are 0.77 and not 1.41.",
+  "proposed_fix": [
+    {
+      "cell": "Suvita!B51",
+      "formula": "=B49*((B22/100)-(B20/100))"
+    }
+  ],
+  "explanation": "Rows 50 to 53 treat neonates and infants in parallel: deaths without the programme use each group's own mortality rate (B22 for neonates, B23 for infants), and deaths with the programme subtract the effect of attending four antenatal visits. The inputs supply one effect for each group, B19 for infant mortality and B20 for neonatal mortality. The infant row uses B19, correctly. The neonatal row uses B19 as well, so the infant effect is counted twice and the neonatal effect, the smaller of the two, is never used: trace.py shows no cell reads B20. The formula in B51 looks copied from B53 with only the mortality rate changed.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B51 set to =B49*((B22/100)-(B20/100)): infants and neonates saved B54 2.826357721 -> 2.182255791 (-22.8%), under-5 deaths averted B57 51.58435772 -> 50.94025579, and the result B62 21.2157926 -> 20.95088414 (-1.25%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
