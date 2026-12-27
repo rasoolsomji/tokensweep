@@ -1,0 +1,84 @@
+{
+  "id": "simple-cea-f25-relative-gain-as-mortality-reduction",
+  "snapshot": "c58902d6af6b",
+  "unit": "simple-cea-r0001-r0041",
+  "category": "logic-slip",
+  "cells": [
+    "Simple CEA!F25"
+  ],
+  "claim": "F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it is stated on that base with the validity adjustment, so Simple CEA overstates deaths averted for children who move from government treatment and its result differs from Main CEA.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!E25",
+      "value": "Increased reduction in all-cause mortality from receiving NGO-supported malnutrition treatment, instead of standard treatment"
+    },
+    {
+      "cell": "Simple CEA!F25",
+      "formula": "='Main CEA'!B21/'Main CEA'!B15-1"
+    },
+    {
+      "cell": "Simple CEA!F25",
+      "value": 0.09697699304
+    },
+    {
+      "cell": "Simple CEA!F24",
+      "formula": "=(1-'Main CEA'!B19)*'Main CEA'!B32"
+    },
+    {
+      "cell": "Simple CEA!F26",
+      "formula": "=(F11*F15*F24)+(F9*F10*F15*F25)"
+    },
+    {
+      "cell": "Simple CEA!F26",
+      "value": 1128.100398
+    },
+    {
+      "cell": "Main CEA!B31",
+      "formula": "=(B25*B21)+(B27*(B21-B15))"
+    },
+    {
+      "cell": "Main CEA!B34",
+      "value": 374.6745376
+    },
+    {
+      "cell": "Simple CEA!F41",
+      "value": 8.769484676
+    },
+    {
+      "cell": "Main CEA!B63",
+      "value": 8.737793073
+    },
+    {
+      "source": "1sdCMECxGX",
+      "cell": "Simple CEA!F14",
+      "formula": "=((sumproduct('Main CEA'!B26:B27,'Main CEA'!B20:B21)-sumproduct('Main CEA'!B26:B27,'Main CEA'!B14:B15))*'Main CEA'!B32*3)/(F9*F10*F12)"
+    },
+    {
+      "source": "1sdCMECxGX",
+      "cell": "Simple CEA!F33",
+      "value": 10.85888834
+    },
+    {
+      "source": "1sdCMECxGX",
+      "cell": "Leverage and funging!B105",
+      "value": 10.85888834
+    }
+  ],
+  "expected": "F25 should be the extra reduction in mortality as a share of untreated mortality, with the same validity adjustment as F24: ('Main CEA'!B13 - 'Main CEA'!B19) * 'Main CEA'!B32 = 0.0526. Simple CEA then gives 1,124.02 deaths averted (three times Main CEA's annual 374.67) and 8.7378 times cash, the Main CEA result.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!F25",
+      "formula": "=('Main CEA'!B13-'Main CEA'!B19)*'Main CEA'!B32"
+    }
+  ],
+  "explanation": "F26 counts deaths averted in two groups, each as children x untreated mortality rate (F15) x a reduction factor. For children who would otherwise go untreated the factor is F24 = (1 - relative risk with Taimaka treatment) x the validity adjustment 'Main CEA'!B32 (0.847), which is right. For children who would otherwise get government treatment the factor is F25, and it has to be the difference between the two treatments' reductions, on the same base and with the same adjustment: (B13 - B19) x B32 = (0.3597 - 0.2976) x 0.847 = 0.0526. That is what Main CEA does in B31, which uses B21 - B15 for these children and then applies B32. F25 is instead B21/B15 - 1: the ratio of the two percentage point reductions less one, 9.7%. That says Taimaka's treatment averts 9.7% more deaths than the government's; it is not 9.7% of untreated mortality, and it leaves out B32. Multiplying it by F15 gives 8.9 deaths for the 2,115 children concerned where Main CEA's method gives 4.8. Two checks. First, the totals: F26 is 1,128.10 while Main CEA's annual adjusted figure times three is 1,124.02, and F41 is 8.7695 against 'Main CEA'!B63 = 8.7378, though the tab is a restatement of Main CEA. With F25 set to (B13 - B19)*B32, recalc.py gives F26 = 1,124.02 and F41 = 8.737793073, equal to B63 to every digit shown. Second, the ALIMA model this workbook was built from (sources/1sdCMECxGX) defines the same row as the difference between the two reductions times B32, divided by children times untreated mortality, and there the Simple CEA result equals the main result exactly (10.85888834 in both). The label ('Increased reduction') fits either reading, so the slip is in the formula, not the wording.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with 'Simple CEA'!F25 set to =('Main CEA'!B13-'Main CEA'!B19)*'Main CEA'!B32: F25 0.09697699304 -> 0.05259292566, F26 1128.100398 -> 1124.023613, 'Simple CEA'!F41 8.769484676 -> 8.737793073 (-0.361%). 'Main CEA'!B63 and Optionality!B32 do not read this tab and do not change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

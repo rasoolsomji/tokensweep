@@ -1,0 +1,34 @@
+{
+  "unit": "simple-cea-r0001-r0041",
+  "snapshot": "c58902d6af6b",
+  "completed": true,
+  "checked": "Every formula in column F, each against the Main CEA quantity it restates. The test for the tab as a whole was whether F41 reproduces 'Main CEA'!B63: it does not (8.7695 against 8.7378), and I traced the whole gap to F25; with F25 corrected, recalc.py gives F41 equal to B63 to ten digits, which also confirms F4, F9 to F15, F24, F26, F29, F32, F36, F37, F40 and F41 as they stand (cost, children, mortality rate and plausibility adjustment, treatment effect with the validity adjustment, development ratio and its share, the two supplemental adjustments, moral weight and the benchmark division). F5 (cost per child, 105.41) matches 'Main CEA'!B57. Rows 18 to 21 were traced to their source columns: F18, F20 and F21 read the right cells (untreated SAM prevalence, SAM ICF in 'Incidence correction factor (IC'!C10 = 8, MAM ICF in F11 = 4.18); F19 does not. I also compared rows with the Simple CEA of the ALIMA model (sources/1sdCMECxGX). Two findings.",
+  "not_checked": "The typed ranges in columns G and H (subjective 25th to 75th percentile intervals and the cost-effectiveness at each end); they come from sensitivity runs that are not in the workbook.",
+  "findings": [
+    "simple-cea-f25-relative-gain-as-mortality-reduction",
+    "simple-cea-f19-coverage-removed-twice"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA!F10",
+      "suspicion": "Label says 'children reached who would have received government treatment'; the source row is labelled as a percentage of cases.",
+      "why_dismissed": "Children are cases times a fixed 85%, so the share is the same for both. The value of the share itself is questioned separately in treatment-change-b11-moves-all-government-cases."
+    },
+    {
+      "cells": "Simple CEA!F14",
+      "suspicion": "The label calls the plausibility discount a mortality rate.",
+      "why_dismissed": "The label is a row in a three-part group (initial estimate, plausibility discount, best guess) under one heading; F15 multiplies the two, as 'Main CEA'!B9 does."
+    },
+    {
+      "cells": "Simple CEA!F40",
+      "suspicion": "Label says 'a person under age five'; the source row is the value of averting the death of a child via malnutrition treatment.",
+      "why_dismissed": "Same quantity, ='Main CEA'!B37, a weighted moral weight for the ages treated."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review. For a tab that restates another, 'does the restated result equal the original' is a one-line test that could be part of unit.py's leads.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
