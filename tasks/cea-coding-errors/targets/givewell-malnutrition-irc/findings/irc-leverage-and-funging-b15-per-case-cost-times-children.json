@@ -1,0 +1,69 @@
+{
+  "id": "irc-leverage-and-funging-b15-per-case-cost-times-children",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-leverage-and-funging-r0002-r0050",
+  "category": "unit-mismatch",
+  "cells": [
+    "IRC Leverage and funging!B15:F15"
+  ],
+  "claim": "The government 'cost per child' in row 15 is a third of 'IRC Main CEA' row 68, which is IRC's cost per case, and row 23 multiplies it by numbers of children; with children at 85% of cases, the government spending line is understated by 15%.",
+  "evidence": [
+    {
+      "cell": "IRC Leverage and funging!A15",
+      "value": "Cost per child with GAM switching from no treatment to IRC"
+    },
+    {
+      "cell": "IRC Leverage and funging!B15",
+      "formula": "='IRC Main CEA'!B68*0.33"
+    },
+    {
+      "cell": "IRC Main CEA!A68",
+      "value": "Cost per malnutrition case treated"
+    },
+    {
+      "cell": "IRC Main CEA!B68",
+      "formula": "=B67/(('IRC Treatment change'!B4+'IRC Treatment change'!B5))"
+    },
+    {
+      "cell": "IRC Treatment change!A5",
+      "value": "Number of SAM cases treated, annual"
+    },
+    {
+      "cell": "IRC Treatment change!A8",
+      "value": "Number of SAM children treated, annual"
+    },
+    {
+      "cell": "IRC Treatment change!B6",
+      "value": 0.85
+    },
+    {
+      "cell": "IRC Leverage and funging!A4",
+      "formula": "='IRC Treatment change'!A24"
+    },
+    {
+      "cell": "IRC Leverage and funging!B23",
+      "formula": "=(sum(B3:B4)*B15+sum(B5:B6)*B16)"
+    },
+    {
+      "cell": "IRC Leverage and funging!B23",
+      "value": 387406.3294
+    }
+  ],
+  "expected": "A per-child cost should multiply children: row 15 should be a third of IRC's cost per child, 'IRC Main CEA' row 68 divided by 'IRC Treatment change' row 6 (for DRC 131.70 / 0.85 x 0.33 = 51.13 dollars, not 43.46). Equivalently, the per-case cost could be kept and multiplied by cases.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Leverage and funging!B15",
+      "formula": "='IRC Main CEA'!B68/'IRC Treatment change'!B6*0.33"
+    }
+  ],
+  "explanation": "'IRC Main CEA' row 68 divides IRC's annual cost by MAM plus SAM cases treated (rows 4 and 5 of 'IRC Treatment change') and is labelled as a cost per case. 'IRC Treatment change' row 6 then says children are 85% of cases, because some children are treated twice. Row 15 of the leverage tab takes a third of that per-case figure, calls it a cost per child, and row 23 multiplies it (and row 16, which is proportional to it) by the children who change treatment in rows 3 to 6, which the labels and the source rows say are children. A cost per case times a count of children leaves out the repeat cases: for the same children the government would bear 1 / 0.85 = 1.176 times as many case-costs. The two sister models avoid this by dividing cost by children in the equivalent row (their 'Cost per child treated' rows read rows 6 and 7 of Treatment change, the children rows). The proposed fix shows column B; all five columns have the same formula. Row 16 follows row 15, so the whole government line in row 23 rises by 17.6% in every country.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with row 15 set to ='IRC Main CEA'!B68/'IRC Treatment change'!B6*0.33 in all five columns: row 23 rises 17.6% (DRC 387406.3294 -> 455772.1523); 'IRC Main CEA'!B74:F74 change by -0.84%, -0.23%, -0.54%, -0.10% and +0.08% (DRC 8.415863868 -> 8.345266945); 'Simple CEA'!F35 8.10997583 -> 8.085770168 (-0.30%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
