@@ -1,0 +1,97 @@
+{
+  "id": "irc-untreated-mortality-c69-factors-ignore-band-width",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-untreated-mortality-r0039-r0099",
+  "category": "logic-slip",
+  "cells": [
+    "IRC Untreated mortality!C69:C73"
+  ],
+  "claim": "The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; weighted by band width the factors average 0.918 instead of 1, so the age-specific rates built from them sit 8.2% below the overall rate in row 12 that they are scaled from.",
+  "evidence": [
+    {
+      "cell": "IRC Untreated mortality!C68",
+      "value": "Mortality age weighting factor"
+    },
+    {
+      "cell": "IRC Untreated mortality!C69",
+      "formula": "=B69/AVERAGE(B$69:B$73)"
+    },
+    {
+      "cell": "IRC Untreated mortality!C69",
+      "value": 1.735159817
+    },
+    {
+      "cell": "IRC Untreated mortality!B69",
+      "value": 0.038
+    },
+    {
+      "cell": "IRC Untreated mortality!B70",
+      "value": 0.0225
+    },
+    {
+      "cell": "IRC Untreated mortality!B71",
+      "value": 0.02
+    },
+    {
+      "cell": "IRC Untreated mortality!B72",
+      "value": 0.015
+    },
+    {
+      "cell": "IRC Untreated mortality!B73",
+      "value": 0.014
+    },
+    {
+      "cell": "IRC Untreated mortality!A60",
+      "value": "6-11 (annualized)"
+    },
+    {
+      "cell": "IRC Untreated mortality!B12",
+      "formula": "=(60/54)*B11*B10"
+    },
+    {
+      "cell": "IRC Untreated mortality!B13",
+      "formula": "=$C69"
+    },
+    {
+      "cell": "IRC Untreated mortality!B18",
+      "formula": "=B$12*B13"
+    },
+    {
+      "cell": "IRC Main CEA!C6",
+      "value": 1
+    }
+  ],
+  "expected": "Each factor should be the band's rate over the average rate for the whole 6-59 month range, with bands weighted by their width (6, 12, 12, 12 and 12 months out of 54): a denominator of 0.020111 in place of 0.0219, giving factors of 1.890, 1.119, 0.994, 0.746 and 0.696.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Untreated mortality!C69",
+      "formula": "=B69/((6*B$69+12*SUM(B$70:B$73))/54)"
+    },
+    {
+      "cell": "IRC Untreated mortality!C70",
+      "formula": "=B70/((6*B$69+12*SUM(B$70:B$73))/54)"
+    },
+    {
+      "cell": "IRC Untreated mortality!C71",
+      "formula": "=B71/((6*B$69+12*SUM(B$70:B$73))/54)"
+    },
+    {
+      "cell": "IRC Untreated mortality!C72",
+      "formula": "=B72/((6*B$69+12*SUM(B$70:B$73))/54)"
+    },
+    {
+      "cell": "IRC Untreated mortality!C73",
+      "formula": "=B73/((6*B$69+12*SUM(B$70:B$73))/54)"
+    }
+  ],
+  "explanation": "Row 12 is the annual mortality rate of all children 6-59 months. Rows 18 to 22 spread it over five age bands as row 12 times a factor, and row 28 re-weights the band rates by the ages of admitted children. For the spreading to be consistent, the band rates weighted by the share of children in each band must return row 12, so the factors must average 1 with those weights. The bands are not equally wide: 6-11 months is six months (its rate is annualized in row 60 for that reason) and the other four are twelve months each, so the youngest band holds about 6/54 of the children, not 1/5. C69:C73 divide by AVERAGE(B69:B73), which gives the youngest, highest-mortality band a weight of 1/5. The denominator is too high (0.0219 against a width-weighted 0.020111) and every factor too low by 8.2%: (6 x 1.7352 + 12 x (1.0274 + 0.9132 + 0.6849 + 0.6393)) / 54 = 0.918. All band rates, row 28 and the untreated MAM and SAM mortality rates in rows 44 and 45 are understated in proportion in all five countries. The same formulas are in the two sister models, where the finding is filed as untreated-mortality-c83-factors-ignore-band-width (givewell-malnutrition) and untreated-mortality-c77-factors-ignore-band-width (givewell-malnutrition-taimaka). I rate it medium because the authors might regard the simple average as an accepted rough method; the arithmetic is not in doubt.",
+  "impact": {
+    "size": "unknown",
+    "basis": "As the workbook stands, recalc.py with C69:C73 divided by the width-weighted mean gives row 28 up 8.9% and 'IRC Main CEA'!B74:F74 up 8.75%, 9.16%, 3.57%, 9.05% and 8.77% ('Simple CEA'!F35 8.10997583 -> 8.788071656). But the plausibility factors in 'IRC Main CEA' row 6 are typed values that their note derives from comparing these same mortality rates with ceiling rates in an external analysis; redone with higher rates, the factors below 1 would fall and offset the change. Burkina Faso's factor is capped at 1 (the ceiling is above the estimate there), so some of its increase could be real. The net effect cannot be settled from this workbook."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
