@@ -1,0 +1,53 @@
+{
+  "id": "caseload-j10-decline-years-2022-2026",
+  "snapshot": "8163c9b56d62",
+  "unit": "caseload-r0001-r0046",
+  "category": "label-mismatch",
+  "cells": [
+    "Caseload!J10",
+    "Caseload!C10:G10"
+  ],
+  "claim": "The source note for the SAM share of cases says the share declines linearly 'from 37% in 2022 to 25% in 2026', but the row puts 37% in the 2023 column and 25% in the 2027 column: note and cells are one year apart.",
+  "evidence": [
+    {
+      "cell": "Caseload!J10",
+      "value": "ALIMA estimates that the ratio of SAM cases (defined as MUAC <115mm or oedema) to all cases of MUAC <125mm or oedema will be approximately 35-37% in the first year of programming, and will decline to 25% given strong MAM coverage (i.e., fewer kids developing SAM because of higher levels of MAM treatment). Based on these estimates, we assume a linear decline in the ratio from 37% in 2022 to 25% in 2026."
+    },
+    {
+      "cell": "Caseload!A10",
+      "value": "SAM cases (defined as MUAC<115mm or oedema) as a % of total cases treated"
+    },
+    {
+      "cell": "Caseload!C3",
+      "value": 2023
+    },
+    {
+      "cell": "Caseload!G3",
+      "value": 2027
+    },
+    {
+      "cell": "Caseload!C10",
+      "value": 0.37
+    },
+    {
+      "cell": "Caseload!G10",
+      "value": 0.25
+    },
+    {
+      "cell": "Caseload!D10",
+      "value": 0.34
+    }
+  ],
+  "expected": "Note and row should give the same years. If the row is right (37% in the first programme year, 2023), the note should read 'from 37% in 2023 to 25% in 2027'. If the note is right, the row should read 34%, 31%, 28%, 25% for 2023 to 2026.",
+  "proposed_fix": [],
+  "explanation": "J10 quotes ALIMA: the SAM share of all cases 'will be approximately 35-37% in the first year of programming, and will decline to 25%', and then states GiveWell's assumption: 'a linear decline in the ratio from 37% in 2022 to 25% in 2026'. Row 10 has typed 0.37 under 2023 (C10) and typed 0.25 under 2027 (G10), with the three years between interpolated in steps of three points (34%, 31%, 28%). So the row's decline runs 2023 to 2027, a year later than the note says, though over the same span of four years. I think the row is the more likely to be right, since ALIMA's 37% is for the first year of the programme and the grant starts in 2023, in which case only the note's years need changing and no number moves. I cannot rule out the other reading from the workbook, and it matters: the row drives SAM cases in both Niger departments and, through row 42, in Kaita.",
+  "impact": {
+    "size": "unknown",
+    "basis": "None if the note's years are the slip. If the row is the slip, recalc.py with C10:G10 set to 0.34, 0.31, 0.28, 0.25, 0.25 gives Caseload!I11 11401.79423 -> 10529.26202 and 'Main CEA'!B99 10.85888834 -> 10.57449007 (-2.62%), C99 17.96206413 -> 18.01927729 (+0.32%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "caseload-d42-adjustment-discards-row-41",
+  "snapshot": "8163c9b56d62",
+  "unit": "caseload-r0001-r0046",
+  "category": "logic-slip",
+  "cells": [
+    "Caseload!D42:G42"
+  ],
+  "claim": "From 2024 on, the Kaita 'SAM cases treated, after adjustment' row does not adjust the 'before adjustment' row above it: it chains forward from the 2023 figure using the year-on-year change in Dakoro's SAM cases, so Kaita's own projected coverage increase and population growth (D41:G41, read by nothing) never reach the result, and Niger's population growth is brought in with the adjustment.",
+  "evidence": [
+    {
+      "cell": "Caseload!A41",
+      "value": "Total SAM cases treated, before adjustment for SAM caseload decreasing due to increased MAM coverage"
+    },
+    {
+      "cell": "Caseload!A42",
+      "value": "Total SAM cases treated, after adjustment for SAM caseload decreasing due to increased MAM coverage"
+    },
+    {
+      "cell": "Caseload!C42",
+      "formula": "=C41"
+    },
+    {
+      "cell": "Caseload!D42",
+      "formula": "=C42*(D11/C11)"
+    },
+    {
+      "cell": "Caseload!D41",
+      "formula": "=$B$31*D34*(D35/$B$35)"
+    },
+    {
+      "cell": "Caseload!G41",
+      "value": 37135.64607
+    },
+    {
+      "cell": "Caseload!G42",
+      "value": 22782.47623
+    },
+    {
+      "cell": "Caseload!C11",
+      "formula": "=C9*C10"
+    },
+    {
+      "cell": "Caseload!C9",
+      "formula": "=$B$8*$B$4*C6"
+    },
+    {
+      "cell": "Caseload!A10",
+      "value": "SAM cases (defined as MUAC<115mm or oedema) as a % of total cases treated"
+    },
+    {
+      "cell": "Caseload!G35",
+      "value": 0.75
+    }
+  ],
+  "expected": "Each year's adjusted figure should be that year's unadjusted figure times the fall in the SAM share since 2023, the part of the Niger benchmark that reflects MAM treatment: D42 = D41 x (D10/C10) and so on (27,463, 27,640, 27,417 and 25,092 for 2024 to 2027, against 27,785, 26,270, 24,606 and 22,782).",
+  "proposed_fix": [
+    {
+      "cell": "Caseload!D42",
+      "formula": "=D41*(D10/$C$10)"
+    },
+    {
+      "cell": "Caseload!E42",
+      "formula": "=E41*(E10/$C$10)"
+    },
+    {
+      "cell": "Caseload!F42",
+      "formula": "=F41*(F10/$C$10)"
+    },
+    {
+      "cell": "Caseload!G42",
+      "formula": "=G41*(G10/$C$10)"
+    }
+  ],
+  "explanation": "Row 41 projects Kaita's SAM cases for each year from the 2021-22 caseload, Nigeria's population growth (row 34) and the SAM coverage ALIMA expects (row 35: 65%, 65%, 70%, then 75% by assumption). Row 42 is meant to lower those for the effect of treating MAM, benchmarked on Niger (note in J42: 'fewer kids developing SAM because of higher levels of MAM treatment'). In 2023 it equals row 41. For 2024 to 2027 it is the previous year's adjusted figure times D11/C11, the change in Dakoro's SAM cases. Two things follow. First, row 41 for 2024 to 2027 is used by nothing (trace.py: D41 and G41 have no readers), so the coverage growth typed and assumed in row 35 has no effect on cases treated; yet the same coverage path is used in row 37 to work out what share of cases would be treated without ALIMA. The model takes the higher coverage as real for one purpose and not the other. Second, Dakoro's SAM cases are population x total caseload share x SAM share (C11 = C9 x C10, with C9 growing at Niger's 3.7%), so the ratio D11/C11 carries Niger's population growth as well as the falling SAM share. Only the falling share (row 10: 37% to 25%) is the effect of MAM treatment; population growth for Kaita is already in row 41 at Nigeria's 2.5%. The result is a row labelled as an adjustment of row 41 that replaces it. With the SAM-share ratio applied to row 41, the five-year average rises from 26,120 to 27,354 cases, and MAM cases under the capacity cap (row 45) fall correspondingly. I rate this medium: the authors may have meant to take the whole Niger trend as the benchmark, but then four cells of row 41 and the coverage assumptions behind them serve no purpose, and nothing in the notes says the Nigerian projection is to be set aside.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with D42:G42 set to row 41 times the SAM-share ratio (D10/$C$10 etc.): Caseload!I42 26120.12336 -> 27353.8726 (+4.72%), I45 21419.34182 -> 20185.59258 (-5.76%), 'Main CEA'!C99 17.96206413 -> 18.52255821 (+3.12%), B99 10.85888834 -> 10.86356438 (+0.04%, through the shared value in 'Leverage and funging' row 29)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
