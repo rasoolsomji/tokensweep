@@ -1,0 +1,57 @@
+{
+  "id": "post-program-botec-b20-sibling-order-reversed",
+  "snapshot": "29c81d121ad3",
+  "unit": "dhs18-birth-intervals-r0001-r0056",
+  "category": "label-mismatch",
+  "cells": [
+    "Post-Program BOTEC!B20",
+    "Post-Program BOTEC!B32"
+  ],
+  "claim": "The repeat-enrollment notes call the later infant an older sibling of a previously enrolled child, reversing the birth order assumed by the sibling calculations.",
+  "evidence": [
+    {
+      "cell": "Post-Program BOTEC!B19",
+      "value": "Program enrollment period where children are likely to have at least 1 younger sibling requiring vaccination after program withdrawal"
+    },
+    {
+      "cell": "Post-Program BOTEC!B20",
+      "value": "% of children enrolled in the last five years who are siblings of previously enrolled children"
+    },
+    {
+      "cell": "Post-Program BOTEC!B31",
+      "value": "Program enrollment period where children are likely to have at least 2 younger siblings requiring vaccination after program withdrawal"
+    },
+    {
+      "cell": "Post-Program BOTEC!B32",
+      "value": "% of children enrolled in the last 2.5 years who are siblings of previously enrolled children"
+    },
+    {
+      "cell": "Post-Program BOTEC!N21",
+      "formula": "=(N19/N7)*N8*(1-N20)"
+    },
+    {
+      "cell": "Post-Program BOTEC!N31",
+      "formula": "=MIN(N7, 2.5)"
+    },
+    {
+      "cell": "Post-Program BOTEC!N33",
+      "formula": "=(N31/N$7)*(1-N32)*N$8"
+    },
+    {
+      "cell": "DHS18_Birth Intervals!I54",
+      "formula": "=AVERAGE(I35,I34,I33,I32,I31,I30,I29,I26,I24)"
+    }
+  ],
+  "expected": "Describe the adjustment as excluding additional enrollments of siblings with the same caregiver. Under the assumed spacing the later infant is the younger sibling. Describe the second window as 2.5 years, capped by program duration where applicable.",
+  "proposed_fix": [],
+  "explanation": "While matching the DHS interval to B19 and B31 I checked which child qualifies as a repeat enrollment. Those notes start with an enrolled child, followed by births 2.5 and 5 years later. B20 and B32 both say that infants enrolled later are older siblings of previously enrolled children. A child born 2.5 years before a previously enrolled sibling could no longer be an infant when newly enrolled. Counting repeated caregivers makes sense and the formulas use one minus the sibling fraction, irrespective of birth order. It is the explanation that reverses the relationship. B32 also describes the guess in terms of three years, while the enrollment window in B31 and the B32 label is 2.5 years.",
+  "impact": {
+    "size": "none",
+    "basis": "A note correction has no numeric effect. In recalc.py using neutral repeat-enrollment labels on B20 and B32 and the equivalent nine-state average on I54 left Post-Program BOTEC N4:Q4 at 0.1472351019, 0.1052878077, 0.2971396511 and 0.1077546999. No model input changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
