@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 621 of 1392 |
+| Units audited at least once | 624 of 1392 |
 | Units audited by two model families | 335 of 1392 |
 | Findings | 422 |
 | Confirmed twice | 70 |
@@ -85,7 +85,7 @@ Cost-effectiveness models.
 | [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 0 of 34 | 0 of 34 | 0 | 0 of 0 |
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 0 of 13 | 0 of 13 | 0 | 0 of 0 |
-| [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 17 of 19 | 0 of 19 | 6 | 0 of 6 |
+| [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 19 of 19 | 0 of 19 | 6 | 0 of 6 |
 | [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 0 of 30 | 0 of 30 | 0 | 0 of 0 |
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 8 of 8 | 0 of 8 | 3 | 0 of 3 |
@@ -95,7 +95,7 @@ Cost-effectiveness models.
 | [`founders-pledge-humane-league`](founders-pledge-humane-league/README.md) | Founders Pledge, THL_cost-effectiveness analysis (The Humane League, November 2018) | 3 | 7 of 7 | 0 of 7 | 7 | 0 of 7 |
 | [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 10 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`founders-pledge-usona`](founders-pledge-usona/README.md) | Founders Pledge, Usona CEA (psilocybin-assisted therapy for depression, 2020) | 3 | 7 of 7 | 0 of 7 | 0 | 0 of 0 |
-| [`founders-pledge-womens-empowerment`](founders-pledge-womens-empowerment/README.md) | Founders Pledge cause area report on Women's Empowerment: cost-effectiveness analyses (2018 to 2019) | 3 | 3 of 4 | 0 of 4 | 0 | 0 of 0 |
+| [`founders-pledge-womens-empowerment`](founders-pledge-womens-empowerment/README.md) | Founders Pledge cause area report on Women's Empowerment: cost-effectiveness analyses (2018 to 2019) | 3 | 4 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-maternal-newborn-care`](givewell-maternal-newborn-care/README.md) | Facility-based MNH BOTEC (public) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`givewell-path-vaccine-threshold`](givewell-path-vaccine-threshold/README.md) | Threshold CEA: PATH Accelerator Grant for Malaria Vaccines [January 2025] (public) | 3 | 0 of 9 | 0 of 9 | 0 | 0 of 0 |
 
