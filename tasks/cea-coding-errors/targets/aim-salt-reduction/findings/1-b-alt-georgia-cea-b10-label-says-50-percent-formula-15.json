@@ -1,0 +1,57 @@
+{
+  "id": "1-b-alt-georgia-cea-b10-label-says-50-percent-formula-15",
+  "snapshot": "a488a9577424",
+  "unit": "1-b-alt-georgia-cea-r0001-r0050",
+  "category": "label-mismatch",
+  "cells": [
+    "1.b ALT. Georgia CEA!B10"
+  ],
+  "claim": "The row is labelled as the number of years until there is a 50% chance that the change happens anyway, but in the Georgia tab the formula solves for 0.85, not 0.5. It returns 8.0 years, which is the time until a 15% chance at 2% a year. The Indonesia tab, with the same label and the same 2%, solves for 0.5 and shows 34.3 years.",
+  "evidence": [
+    {
+      "cell": "1.b ALT. Georgia CEA!A10",
+      "value": "   In case useful: Number yrs until 50%+ change happens anyway"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B10",
+      "formula": "=IFERROR(LOG(0.85,(1-B9)),\"never\")"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B10",
+      "value": 8.044413402
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B9",
+      "value": 0.02
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B10",
+      "formula": "=IFERROR(LOG(0.5,(1-B9)),\"never\")"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B10",
+      "value": 34.30961849
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B9",
+      "value": 0.02
+    }
+  ],
+  "expected": "LOG(0.5, 0.98) = 34.3 years, as in the Indonesia tab; or a label that says 15%.",
+  "proposed_fix": [
+    {
+      "cell": "1.b ALT. Georgia CEA!B10",
+      "formula": "=IFERROR(LOG(0.5,(1-B9)),\"never\")"
+    }
+  ],
+  "explanation": "The chance that nothing has happened after n years is (1 - B9)^n, so the formula finds the n at which that chance equals its first argument. With 0.5 it is the 50% point the label names; with 0.85 it is the point where the chance of change is only 15%. The 0.5 was overwritten in this tab alone. The cell is marked 'in case useful' and nothing reads it, so no result changes, but a reader of the Georgia tab is told the policy is more likely than not to arrive within eight years when the model's own input implies 34.",
+  "impact": {
+    "size": "none",
+    "basis": "trace.py: no cell reads B10. The displayed figure is 8.044413402 where the label describes 34.30961849."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
