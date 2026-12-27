@@ -1,0 +1,36 @@
+{
+  "id": "inputs-j218-notes-cite-chad",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0166-r0236",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!J218",
+    "Inputs!U218"
+  ],
+  "claim": "The cell note explaining the zero 'lower priority areas' adjustment for Côte d'Ivoire (J218) is the Chad note word for word ('For Chad, we assessed ...'), and the note for Zambia (U218) links to the Chad tab of the cited workbook instead of the Zambia tab.",
+  "evidence": [
+    {"cell": "Inputs!I2", "value": "Chad"},
+    {"cell": "Inputs!J2", "value": "Côte d'Ivoire"},
+    {"cell": "Inputs!U2", "value": "Zambia"},
+    {"cell": "Inputs!I218", "value": 0},
+    {"cell": "Inputs!J218", "value": 0},
+    {"cell": "Inputs!U218", "value": 0},
+    {"cell": "Inputs!I135", "value": 0.0343},
+    {"cell": "Inputs!J135", "value": -0.092},
+    {"cell": "Inputs!U135", "value": -0.0756},
+    {"source": "1d9bK31oYQ", "cell": "Chad!C28", "value": 0.03434243261},
+    {"source": "1d9bK31oYQ", "cell": "Zambia!C28", "value": -0.07559495231}
+  ],
+  "expected": "The note on J218 should give the reason and source for Côte d'Ivoire (or be removed until there is one), and the link in the note on U218 should end gid=902037098, the Zambia tab. The values stay 0.",
+  "proposed_fix": [],
+  "explanation": "Row 218 is the adjustment for marginal funding going to lower priority areas. Several columns carry a note saying why the value is 0. In snapshot/notes the note on I218 (Chad) is also the note on J218 (Côte d'Ivoire): 'For Chad, we assessed subnational malaria burden data and concluded that, on aggregate, the level of burden in these areas is comparable to the national average (see calculations here: ...1d9bK31oYQ.../edit?gid=691832224#gid=691832224)...'. sources/README.md maps gid 691832224 to the 'Chad' tab of that workbook, and the workbook has no Côte d'Ivoire tab. So the Côte d'Ivoire cell carries an explanation that names another country and cites that country's calculation. The note on U218 begins 'For Zambia, we use a weighted average of subnational-level data on mortality rates' but its link ends in the same gid=691832224, the Chad tab. The Zambia calculation is on a different tab (gid 902037098): its C28 is -7.56%, which is the Zambia value in U135, just as Chad!C28 (3.43%) is the Chad value in I135. The row's own link in AK218 does point at gid=902037098. Both look like notes copied from the Chad cell and only partly edited. The sister nets model (targets/givewell-itn-2026) has the same two notes on its Côte d'Ivoire and Zambia cells, so they came with the template. The zeros themselves may well be intended (Côte d'Ivoire has its own subnational adjustment in J135); only the notes are wrong.",
+  "impact": {
+    "size": "none",
+    "basis": "Only cell notes change. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!U239 = 8.709837798 now, and they stay the same."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

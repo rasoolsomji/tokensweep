@@ -1,0 +1,30 @@
+{
+  "id": "inputs-c209-note-names-missing-tab",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0166-r0236",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!C209"
+  ],
+  "claim": "The note on Inputs!C209 sends the reader to the 'Supplemental intervention-level adjustments' tab 'of this spreadsheet' for how the adjustments are calculated, but this workbook has no such tab; the calculations are on the ITNs tab of the separate workbook linked from AK210.",
+  "evidence": [
+    {"cell": "Inputs!C209", "value": "Supplemental intervention-level adjustments"},
+    {"cell": "Inputs!AK210", "value": "GW's supplemental intervention-level adjustments"},
+    {"cell": "Key!E86", "value": "GW's supplemental intervention-level adjustments"},
+    {"cell": "Inputs!H210", "value": 0.09},
+    {"source": "1UFFeXbEEF", "cell": "ITNs!A1", "value": "Supplemental intervention-level adjustments"},
+    {"source": "1UFFeXbEEF", "cell": "ITNs!M11", "formula": "=IFERROR(F11*L11,\"Not specified\")"}
+  ],
+  "expected": "The note should point to the linked workbook (GW's supplemental intervention-level adjustments, ITNs tab), not to a tab of this spreadsheet.",
+  "proposed_fix": [],
+  "explanation": "The note on the section heading C209 ends: 'The \"Supplemental intervention-level adjustments\" tab of this spreadsheet includes more details on how these adjustments are calculated and some brief justifications.' The workbook's twelve tabs (snapshot/meta.json) are Key, Simple CEA, Main CEA, Malaria mortality, Coverage, Insecticide resistance, Durability, LeverageFunging, Inputs, GBD estimates, Confidence intervals and Sensitivity analysis. None has that name, and the Key tab's list of sheets (rows 4 to 14) does not mention one. The calculations the note describes are in a separate workbook, linked from column AK of rows 210 to 220 (gid 1510029182, which sources/README.md identifies as the 'ITNs' tab of 1UFFeXbEEF): its A1 carries the same title, and its column M holds the weighted guesses that the typed values in H210:H220 copy (for example M11 = 0.09 for malaria morbidity, the value in H210). The sentence is left over from a version of the model that kept these adjustments on a tab of its own. A reader who follows the note looks for a tab that is not there.",
+  "impact": {
+    "size": "none",
+    "basis": "Only a cell note changes. recalc.py --watch gives Main CEA!K239 = 15.47104338 now, and it stays the same."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

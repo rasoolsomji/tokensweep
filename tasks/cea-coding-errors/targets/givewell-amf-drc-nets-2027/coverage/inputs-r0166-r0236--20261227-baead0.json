@@ -1,0 +1,81 @@
+{
+  "unit": "inputs-r0166-r0236",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row of the unit and all its notes. Formula rows: traced all 18 FILTER cells in rows 170 and 171 (K:O, R:U) one by one against the incidence table of GBD estimates (W:AF): each location name in row 2 matches exactly one '<5 years' and one '5-14 years' row, the stored values equal those rows (DRC rows are 2023, the others 2021), and 'Guinea' does not pick up 'Guinea-Bissau'. H187 (=H186/ln(2)) checked by hand and with recalc.py. Entered values: ran whence.py on rows 170 to 172, 175 to 179, 184 to 186, 192, 235 and 236. Rows 170 and 171: Chad matches the cited workbook's Chad!G45; the GF and PMI state groups match Nigeria!P27, D27, P28, D28; Côte d'Ivoire matches the sister model's GBD 2023 lookup after rounding; all 26 single-state values match, after rounding, the GBD 2023 state figures in targets/givewell-support-nigeria-states-mortality-2026 ('Nigeria 2023'!AE30:AQ31). K172:M172 match Summary!C23 of the DRC burden workbook. H175 matches Main calcs!D40 of the development-effects workbook; H184 and H185 match H8 and H9 of the moral weights workbook; H177 its discount rate; H235 and H236 match F49 and F47 of the counterfactual-value workbook. H210:H216, H219 and H220 compared one by one with column M of the ITNs tab of the supplemental adjustments workbook. Rows 225 and 226 compared with the three cited funging workbooks (P226 and R226 match the cells their notes cite; Q, S and T match 1yWneQFeOr row 25). Compared every row of the unit with the same row of the sister model (targets/givewell-itn-2026), and the adjustment and funging rows (198 to 236) with the 2024 nets model in sources/1VEtie59Tg. Readers: listed every formula in the workbook that reads Inputs rows 166 to 236 (Main CEA rows 114 to 223, LeverageFunging rows 30 to 57, Inputs H187) and confirmed each reads the same column of the row with the same label; read Main CEA rows 104 to 157 and 177 to 239 and LeverageFunging rows 30 to 57 to see whether the formulas using those copies take column H or the location column (LeverageFunging below row 57 not read). After finishing, ran unit.py --leads (nothing left by others) and pick.py --existing on each finding's cells.",
+  "not_checked": "Values with no public source could not be checked against one: the grantee-level adjustments in rows 198 to 207, the funging probabilities for Côte d'Ivoire, DRC, Ghana and the single Nigerian states in rows 225 and 226, and J172. Typed GF and PMI group values were checked against the cited workbook's result cells only; the calculation inside that workbook belongs to its own target. I did not audit the Main CEA, LeverageFunging or Confidence intervals formulas beyond what is said above.",
+  "findings": [
+    "inputs-aj170-incidence-vintage-label",
+    "inputs-e172-label-drc-only",
+    "inputs-j218-notes-cite-chad",
+    "inputs-y200-wastage-contradicts-note",
+    "inputs-c209-note-names-missing-tab",
+    "confidence-intervals-as5-states-wrong-columns"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!O226",
+      "suspicion": "Guinea's probability that the Global Fund or PMI would replace the grant is 0, while the spreadsheet the row's note cites for these probabilities (1yWneQFeOr, Estimate!G25) gives 35% and the 2024 nets model had 35%. With 0.35, recalc.py moves Main CEA!O239 from 19.84 to 14.52 (-26.8%).",
+      "why_dismissed": "Could not show it is unintended. Other columns were also revised away from that spreadsheet (Chad 40% there, 25% here and in the sister model; DRC 25% there, 15% here), so the cited sheet is evidently not the latest word. Guinea's other inputs (cost per net, net mix, SMC adjustment) were updated since the 2024 model, unlike South Sudan, Togo and Uganda, which suggests Guinea was re-investigated. Côte d'Ivoire is also 0 in both models. Worth a person's look because of the size: no note explains the 0."
+    },
+    {
+      "cells": "Inputs!I226, Inputs!K226",
+      "suspicion": "Chad (25%) and DRC (15%) differ from the cited funging spreadsheet (40% and 25%). With the cited values Main CEA!I239 falls 12.1% and K239 falls 8.2%.",
+      "why_dismissed": "The sister model has the same 25% and 15%, and the note on L226 and M226 says DRC figures rest on unpublished projections. Revised judgement values, with a citation that was not updated."
+    },
+    {
+      "cells": "Inputs!H217",
+      "suspicion": "'Subnational adjustments' is 0 although the cited supplemental adjustments workbook (ITNs!M18) gives 2.4% and the 2024 model used 2.4%. With 0.024 the DRC outputs rise about 1.5%.",
+      "why_dismissed": "The sister 2026 model also has 0, and both models now adjust for subnational burden directly (rows 135 and 172), so zeroing the rough supplemental guess looks deliberate."
+    },
+    {
+      "cells": "Inputs!H230:H232",
+      "suspicion": "The three 'proportion of the program that would still occur' inputs are copied to LeverageFunging!H36, H37 and H39, which nothing reads; setting all three to 0.5 leaves Main CEA!K239 unchanged.",
+      "why_dismissed": "The notes on E230 to E232 define the scenarios as full replacement or no program, so 100%, 100% and 0% may be fixed by definition and shown for explanation only. Not sure enough that the authors would call it a slip. Left as a handoff for the LeverageFunging unit."
+    },
+    {
+      "cells": "Inputs!L172:M172, Inputs!K172",
+      "suspicion": "Ituri and Kasai Oriental both take the general -25% DRC incidence adjustment although their mortality adjustments in row 135 differ widely (+26% and -34%), and column K keeps -25% from the 2024-26 analysis while K135 was updated for this grant (-21%).",
+      "why_dismissed": "The values match the cited Summary!C23 and the sister model; choosing one incidence adjustment for all DRC columns is a modelling choice."
+    },
+    {
+      "cells": "Inputs!I170:I171",
+      "suspicion": "Chad has the same value (22,099.7) for under-5 and age 5 to 14 incidence.",
+      "why_dismissed": "Deliberate: both notes point to the cited workbook's single under-15 estimate (Chad!G45)."
+    },
+    {
+      "cells": "Inputs!P170:Q171, Inputs!V170:AH171, Inputs!J170:J171",
+      "suspicion": "Mechanical lead: entered numbers among lookup formulas in rows 170 and 171.",
+      "why_dismissed": "Subnational or newer-vintage figures that the GBD estimates tab does not hold; each matches its source (see 'checked'). The out-of-date Source text is filed as inputs-aj170-incidence-vintage-label."
+    },
+    {
+      "cells": "Inputs!H192",
+      "suspicion": "Benchmark typed as 0.00333; the cited calculation (1o0l0xucYB Main!B11) gives 0.003328414884.",
+      "why_dismissed": "Rounding, 0.05% apart. Not reportable."
+    },
+    {
+      "cells": "Inputs!V167:AF167, Inputs!AH167, Inputs!H200",
+      "suspicion": "Cells left blank where the rest of the row has a dash.",
+      "why_dismissed": "Layout only: Main CEA uses $H114 for row 167, and the row 208 sum ignores blanks and dashes alike."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Confidence intervals!O5, Confidence intervals!R5, Confidence intervals!V5, Confidence intervals!V2",
+      "note": "Seen while filing confidence-intervals-as5-states-wrong-columns. O5 and R5 (Ituri, Kasai Oriental) are empty where the sister model reads Main CEA L239 and M239. The Ghana heading is in V2 and the Ghana figure in V5 ('Best guess' column) where every other location's heading and row 5 figure are in its '25th' column (U for Ghana); the rows 27 to 40 formulas look the location up from the heading in the '25th' column (F$2 and so on), so an empty U2 may be why the Ghana block shows #N/A. Not checked further."
+    },
+    {
+      "cells": "LeverageFunging!H36:H37, LeverageFunging!H39",
+      "note": "trace.py shows nothing reads these three copies of Inputs!H230:H232; rows 63, 73 and 93 appear to have 100%, 100% and 0% built in. Possibly by definition of the scenarios (see the notes on Inputs!E230:E232); for whoever audits those rows to judge."
+    },
+    {
+      "cells": "Inputs!J127:J130, Inputs!AJ127:AJ131",
+      "note": "Côte d'Ivoire's malaria deaths are typed (J129 = J147 = 13,760) where the neighbouring columns look up GBD estimates, and the Source cells say 'GBD 2021 (rest)'. The notes on E147 and E148 say Côte d'Ivoire and the single Nigerian states use GBD 2023; rows 127 to 131 have no such note. Same kind of out-of-date Source text as filed for rows 170 and 171; not checked against a source."
+    }
+  ],
+  "feedback": "Evidence can quote cells of this target and of its sources/ folders only. Two of the findings here rest partly on cells of other targets in this repository (the sister model targets/givewell-itn-2026 and targets/givewell-support-nigeria-states-mortality-2026); I named those cells in the explanation, where the validator cannot check them. A way to quote another target's cell in evidence would help. One choice the instructions left open: the Confidence intervals finding changes numbers in a display row that nothing reads, which fits neither 'none' (numbers do change) nor 'latent' (they are wrong today); I marked it 'small' and said so in the basis.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
