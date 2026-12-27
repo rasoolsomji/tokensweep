@@ -1,0 +1,47 @@
+{
+  "unit": "simple-iron-fortification-cea-r0001-r0040",
+  "snapshot": "fe3176cec114",
+  "completed": true,
+  "checked": "Every formula row from 2 to 40, both columns, traced reference by reference with trace.py --brief: each row's label was compared with the label of the full-model row it reads, and each rebuilt calculation with the full model's own formula (row 5 with E12, row 9 and 15 with E50, row 11 with E40, row 13 with E47 factor by factor, row 14 with E49, row 20 with E64:E66, row 22 to 24 with E68, E69, E72, E74 and E77, row 26 with E80 and E81, row 35 and 37 with E97 to E99, row 38 with E100, E101 and E104, and the three cost-effectiveness rows 17, 28 and 40 with the benchmark E138:F138). Column C reads column F of the full model in every row except the three $-fixed references ($D$14, $L$15, $E$63), which I looked at one by one. Values: B15, B26, B37 and B38*B39 equal E50, E81, E99 and E104, and sum(B17,B28,B40,B52)*(1+B59) equals E139 to all digits in both columns. The one entered number (B16:C16 = 2.3) was run through whence.py and compared with E51:F51. Read 'Effect on iron intake' rows 1 to 25 (formulas cut at about 500 characters) to confirm that L15 is the weighted trial average in the same unit as row 7 (mg per week, NaFeEDTA-equivalent, after absorption), and read the whole of the full model tab in the view (formulas cut at 900 characters) to place each reference. Compared the tab with the same tab in targets/givewell-iron-folic-acid, which shares the template. Ran unit.py --leads afterwards: no handoffs and no findings on these rows.",
+  "not_checked": "The full model's own formulas and inputs behind the cells this unit copies (for example E5:F5, E12:F12, E27:F28, E86, E98) were only glanced at through trace.py; they belong to the iron-fortification-cea units. The long FILTER and QUERY formulas in the full model were not redone by hand.",
+  "findings": ["simple-iron-fortification-cea-b20-omits-intake-effect-factor"],
+  "leads_dismissed": [
+    {
+      "cells": "Simple iron fortification CEA!B16:C16",
+      "suspicion": "The value of a YLD averted is typed (2.3) here, where every other input of the unit is read from the full model (rows 27 and 39 read the other two moral weights, E82 and E102). recalc.py with 'Iron fortification CEA!E51:F51=2.5' moves E139 from 9.285582839 to 9.643328193 while B17 and B61 do not move.",
+      "why_dismissed": "The two agree today (E51:F51 are also typed 2.3), and the sister workbook's simple tab (givewell-iron-folic-acid, Simple iron fortification CEA!B12) types the same 2.3, so it came with the template and may be deliberate. Not sure enough to file; a person may still want to link it to E51."
+    },
+    {
+      "cells": "Simple iron fortification CEA!A9, A15",
+      "suspicion": "The labels say 'Annual' YLDs, but row 5 is people-years over the three years of support ('Effect on iron intake'!B25 = 3), so rows 9 and 15 are three-year totals.",
+      "why_dismissed": "The full model's row 50 carries the same label over the same calculation, cost also covers three years, and the result is unaffected. An imprecise label inherited from the one-year template."
+    },
+    {
+      "cells": "Simple iron fortification CEA!B6:C6",
+      "suspicion": "Both columns read the single cell $D$14 and nothing reads the row.",
+      "why_dismissed": "Row 14 of the full model exists only in the 'Overall' column D, so there is no state-specific cell to read; the row is shown for information; the coverage increase already enters row 7 through the full model's E21."
+    },
+    {
+      "cells": "Simple iron fortification CEA!B33:C34, B36:C36",
+      "suspicion": "Mechanical leads: the rows read full-model rows 95, 96 and 91 although rows 46/116 and 47/117 carry the exact labels 'Internal validity adjustment' and 'External validity adjustment'.",
+      "why_dismissed": "Rows 33 to 36 sit in the neonatal section and rows 95, 96 and 91 are the neonatal-mortality versions; rows 46/47 and 116/117 belong to anaemia and work capacity. B37 reproduces E99 exactly."
+    },
+    {
+      "cells": "Simple iron fortification CEA!B35:C35",
+      "suspicion": "The row subtracts 1 from E98, which the full model labels an 'adjustment' already.",
+      "why_dismissed": "E98 is a ratio (0.9%) that the full model multiplies by; the short model turns it into a change (-99%) and applies it as (1+B35) in rows 37 and 38, which gives the same product."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Simple iron fortification CEA!B64:C64",
+      "note": "The funging adjustment is typed as =(135/670*0.25)*-1 (-5.04%) in both columns, while the full model has a typed -5% for West Bengal (E142) and a formula giving -3.84% for Madhya Pradesh (F142). This is the only reason B66:C66 (10.85, 10.70) differ from E144:F144 (10.85, 10.83); every other row of the short model reproduces the full model. Rows 62, 63 and 65 read the full model; row 64 does not."
+    },
+    {
+      "cells": "Iron fortification CEA!E142:F142",
+      "note": "One row, two methods: E142 is a typed -5% and F142 is a formula on 'NI Cost'!B102 and the average of the two states' costs. The note on B142 speaks only of a subjective guess. Worth checking whether the West Bengal cell was meant to use the same formula."
+    }
+  ],
+  "feedback": "The workbook that shares this target's template (givewell-iron-folic-acid) is another target and not under sources/, so its cells cannot be quoted in a finding's evidence; I described them in the explanation instead.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
