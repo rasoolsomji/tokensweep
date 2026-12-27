@@ -1,0 +1,26 @@
+{
+  "unit": "dsw-simple-cea-r0001-r0042",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Every row. Used trace.py --brief on the rows that read other tabs (9, 10, 13 to 17, 23, 29 to 32, 36 to 38) to confirm the row copied and that Kenya, Uganda and Malawi (I, J, K) read the matching columns: DSW columns B, C, D; Adherence adjustments columns B, C, D (header row 15); External validity adjustment blocks at B, E and H (row 14, the deaths-linked-to-water-quality factor alone, which is right here because adherence enters separately through rows 10 and 14). Rebuilt the chain against the main model: H14 is 0.1153 divided by 0.4709, as its note says; I18 times I10 equals DSW!B8 (0.05403); row 19 equals DSW!B15:D15; row 24 equals DSW!B16:D16 (row 25 shows 0); row 33 equals DSW!B63:D63; row 38 is algebraically DSW row 127; row 41 equals DSW!B129:D129 (row 42 shows 0). The shares in rows 29 to 32 are DSW rows 132 to 135 in order. No finding in this unit.",
+  "not_checked": "Column L (Nigeria): the README says no result uses it; most of it is #DIV/0!. The inputs behind the copied rows belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "DSW Simple CEA!L24",
+      "suspicion": "The Nigeria cell reads =sum((L19*L23)/L6)/#REF!: its reference to the cash benchmark was destroyed, where I24:K24 import it.",
+      "why_dismissed": "Column L is unused and already #DIV/0! from row 11 down because Nigeria has no adherence input, so repairing the reference would change nothing. Recorded so that it is not mistaken for a new breakage."
+    },
+    {
+      "cells": "DSW Simple CEA!I38:K38",
+      "suspicion": "The leverage and funging adjustment copied here inherits the unit mismatch described in the finding dsw-b120-funging-mixes-cost-bases (DSW rows 120 to 123).",
+      "why_dismissed": "Not a separate slip: row 38 reads DSW!B124 and B92 correctly and would follow a correction there. With that correction rows 41 and 42 would still agree with the main model."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
