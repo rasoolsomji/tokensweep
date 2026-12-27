@@ -1,0 +1,86 @@
+{
+  "id": "thl-campaigns-2015-8-b326-one-company-counted-as-two",
+  "snapshot": "f2564d14304d",
+  "unit": "thl-campaigns-2015-8-r0323-r0367",
+  "category": "double-count",
+  "cells": [
+    "THL campaigns 2015-8!D285:D286",
+    "THL campaigns 2015-8!B326"
+  ],
+  "claim": "In the 2017 list of US broiler campaigns one company, Opaa! Food Management, is spread over two cells: 'Opaa!' in D285 and 'Food Management' in D286. The number of campaigns is a count of non-empty cells, so it is counted twice and B326 shows 45 where the list names 44 companies.",
+  "evidence": [
+    {
+      "cell": "THL campaigns 2015-8!D285",
+      "value": "Opaa!"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D286",
+      "value": "Food Management"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D284",
+      "value": "Epicurean Feast"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D287",
+      "value": "Guckenheimer Enterprises"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D22",
+      "value": "Opaa! Food Management"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D21",
+      "value": "Epicurean Feast"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D23",
+      "value": "Guckenheimer Enterprises"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B326",
+      "formula": "=countif(A267:A273, \"*\")+countif(D267:D292, \"*\")+COUNTIF(G267:G278, \"*\")"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B326",
+      "value": 45
+    },
+    {
+      "cell": "THL campaigns 2015-8!B327",
+      "formula": "=B326/B325"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B327",
+      "value": 4.090909091
+    },
+    {
+      "cell": "THL campaigns 2015-8!B328",
+      "formula": "=B324*B327"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B328",
+      "value": 1047461687
+    }
+  ],
+  "expected": "44 campaigns, a ratio of 44 / 11 = 4 and 1,024,184,760 birds in B328 instead of 1,047,461,687.",
+  "proposed_fix": [
+    {
+      "cell": "THL campaigns 2015-8!D285",
+      "value": "Opaa! Food Management"
+    },
+    {
+      "cell": "THL campaigns 2015-8!D286",
+      "value": ""
+    }
+  ],
+  "explanation": "The 2017 cage-free list at the top of the tab comes from the same email and runs in the same order: Epicurean Feast, Opaa! Food Management, Guckenheimer Enterprises (D21:D23). In the broiler list the same three appear as Epicurean Feast, Opaa!, Food Management, Guckenheimer Enterprises (D284:D287), so the middle name was broken across two rows when it was pasted. COUNTIF(D267:D292, \"*\") counts both halves. The scaling factor for the 11 case studies is therefore 45/11 instead of 44/11, and every bird in the US broiler estimate is inflated by 2.3%.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B326 set to 44: B328 1047461687 -> 1024184760 (-2.22%), Summary sheet!B17 1421239998 -> 1398452983 (-1.6%), result Summary sheet!B37 11.97558619 -> 11.92826999 (-0.395%). The broiler-only figure B48 barely moves (-0.02%) because the same count also lowers the budget share in B45."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

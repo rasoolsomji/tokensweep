@@ -1,0 +1,73 @@
+{
+  "id": "thl-campaigns-2015-8-b353-divides-by-campaign-ratio-not-weight",
+  "snapshot": "f2564d14304d",
+  "unit": "thl-campaigns-2015-8-r0323-r0367",
+  "category": "wrong-reference",
+  "cells": [
+    "THL campaigns 2015-8!B353"
+  ],
+  "claim": "Nestle's chickens bought in Europe are worked out by dividing pounds of chicken meat by B327, which is the ratio of US broiler campaigns to US case studies (45 / 11 = 4.09), a count that has nothing to do with the weight of a bird. The divisor should be the ready-to-cook meat per bird in B300 (4.592 lb), as in the Chipotle case study and as the note beside the row implies.",
+  "evidence": [
+    {
+      "cell": "THL campaigns 2015-8!A353",
+      "value": "Nestles, chickens purchased in Europe"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B353",
+      "formula": "=B352/B327"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B353",
+      "value": 5389022.222
+    },
+    {
+      "cell": "THL campaigns 2015-8!B352",
+      "value": 22046000
+    },
+    {
+      "cell": "THL campaigns 2015-8!E352",
+      "value": "Assumes slughter weight and ratio to 'ready to cook' meat is roughly the same for US and EU"
+    },
+    {
+      "cell": "THL campaigns 2015-8!A327",
+      "value": "Ratio of case studies to campaigns"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B327",
+      "formula": "=B326/B325"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B327",
+      "value": 4.090909091
+    },
+    {
+      "cell": "THL campaigns 2015-8!A300",
+      "value": "Broiler chicken, average 'ready-to-cook' meat sold, lb"
+    },
+    {
+      "cell": "THL campaigns 2015-8!B300",
+      "value": 4.592
+    },
+    {
+      "cell": "THL campaigns 2015-8!B301",
+      "formula": "=B298/B300"
+    }
+  ],
+  "expected": "22,046,000 lb / 4.592 lb = 4,800,958 chickens, not 5,389,022; and 19,203,833 birds in B367 instead of 21,556,089.",
+  "proposed_fix": [
+    {
+      "cell": "THL campaigns 2015-8!B353",
+      "formula": "=B352/B300"
+    }
+  ],
+  "explanation": "The step is the same as for Chipotle in B301: pounds of chicken bought divided by pounds of meat per bird. The note in E352 says the slaughter weight and its ratio to ready-to-cook meat are assumed the same in the US and the EU, which describes B300. The formula points 27 rows lower, at the campaigns-per-case-study ratio of the US block. The two numbers happen to be close (4.09 and 4.59), so the result looks reasonable and the slip is easy to miss. It also ties the European estimate to the count of US campaigns: one more or one fewer name in the US list changes Nestle's birds by about 2%.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B353 set to =B352/B300: B353 5389022.222 -> 4800958.188 (-10.9%), B367 21556088.89 -> 19203832.75, Summary sheet!B17 -0.166%, the broiler-only figure Summary sheet!B48 12.94887953 -> 12.92744819 (-0.166%), result Summary sheet!B37 11.97558619 -> 11.97070184 (-0.04%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
