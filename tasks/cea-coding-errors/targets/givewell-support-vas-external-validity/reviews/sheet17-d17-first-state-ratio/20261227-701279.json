@@ -1,0 +1,29 @@
+{
+  "finding": "sheet17-d17-first-state-ratio",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Checked the pattern in two of the three tabs from snapshot/cells. In 'Supplementary calcs for studies' the first block has the assumption typed in C11 and =$C$11 in D11 onward. In each later block (rows 20, 29, 38, 47, 56) the first column again holds a typed 1 while every other column holds =$C$11. So the cells that are typed are the first column of every block, but only the one in the first block is the input the other columns follow; the first-column cells of the later blocks follow nothing. Sheet17 has the same shape (D8 typed, E8 = $D$8; D17 typed, E17 = $D$8). I ran the test on Sheet17: with D8 = 1.5 the first block changes in every column (D11 and E11 both move), but in the second block the first location's remaining deaths D20 stay at 327.72 while its neighbour E20 falls from 596.24 to 491.77. One location is left out of the sensitivity test for five of the six causes, and it is always the first column, whichever population that happens to be, which points to how the block was copied and not to a decision about that location. What the authors intended can be read two ways, as the finding says: one shared input for the whole tab (then the first-column cells of later blocks should read it), or one input per block (then the other columns of each later block should read their own block's first cell and not block one's). Under either reading the present wiring is wrong for some cells, which is why I confirm; I keep medium confidence because the proposed fix picks the first reading and the workbook does not say which was meant. Impact latent is right: every ratio is 1 today.",
+  "impact_check": "recalc.py --set 'Sheet17!D8=1.5': Sheet17!D11 15.84908005 -> 14.84377134 and E11 changes likewise, while in the second block D20 stays 327.7209473 and E20 goes 596.2403106 -> 491.7650831. I did not rerun the finding's linked scenario or its External validity figures.",
+  "evidence": [
+    {
+      "cell": "Sheet17!D17",
+      "value": 1
+    },
+    {
+      "cell": "Sheet17!E17",
+      "formula": "=$D$8"
+    },
+    {
+      "cell": "Supplementary calcs for studies!C20",
+      "value": 1
+    },
+    {
+      "cell": "Supplementary calcs for studies!D20",
+      "formula": "=$C$11"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
