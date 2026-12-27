@@ -1,0 +1,106 @@
+{
+  "id": "nigeria-national-c13-grants-counted-twice",
+  "snapshot": "f3ab467045d8",
+  "unit": "nigeria-national-r0001-r0041",
+  "category": "double-count",
+  "cells": [
+    "Nigeria (national)!C13",
+    "Nigeria (national)!C18"
+  ],
+  "claim": "Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.",
+  "evidence": [
+    {
+      "cell": "Nigeria (national)!B13",
+      "value": "Helen Keller's 2022-mid-2023 actual expenses on other direct and indirect costs for Nigeria"
+    },
+    {
+      "cell": "Nigeria (national)!C12",
+      "formula": "=SUM('Helen Keller spending'!$K$61:$K$67)"
+    },
+    {
+      "cell": "Nigeria (national)!C13",
+      "formula": "=SUM('Helen Keller spending'!K70)"
+    },
+    {
+      "cell": "Nigeria (national)!C15",
+      "formula": "=SUM(C12:C14)"
+    },
+    {
+      "cell": "Nigeria (national)!C17",
+      "formula": "=SUM('Helen Keller spending'!L16:L22)"
+    },
+    {
+      "cell": "Nigeria (national)!C18",
+      "formula": "='Helen Keller spending'!L25"
+    },
+    {
+      "cell": "Nigeria (national)!C20",
+      "formula": "=SUM(C17:C19)"
+    },
+    {
+      "cell": "Helen Keller spending!A61",
+      "value": "Sub Agreements"
+    },
+    {
+      "cell": "Helen Keller spending!K67",
+      "value": 0
+    },
+    {
+      "cell": "Helen Keller spending!K68",
+      "value": 6286130
+    },
+    {
+      "cell": "Helen Keller spending!K69",
+      "value": 827024
+    },
+    {
+      "cell": "Helen Keller spending!K70",
+      "formula": "=7113154+300000"
+    },
+    {
+      "cell": "Helen Keller spending!A16",
+      "value": "Sub Agreements"
+    },
+    {
+      "cell": "Helen Keller spending!L23",
+      "value": 2728907
+    },
+    {
+      "cell": "Helen Keller spending!L24",
+      "value": 444539
+    },
+    {
+      "cell": "Helen Keller spending!L25",
+      "value": 3773446
+    },
+    {
+      "cell": "Niger!C13",
+      "formula": "=SUM('Helen Keller spending'!$J$50:$J$60,'Helen Keller spending'!$J$69)"
+    },
+    {
+      "cell": "Niger!C18",
+      "formula": "=SUM('Helen Keller spending'!K5:K15,'Helen Keller spending'!K24)"
+    }
+  ],
+  "expected": "Deduct C12 from the first period's country total and C17 from the second's, preserving the Abuja additions.",
+  "proposed_fix": [
+    {
+      "cell": "Nigeria (national)!C13",
+      "formula": "='Helen Keller spending'!K70-C12"
+    },
+    {
+      "cell": "Nigeria (national)!C18",
+      "formula": "='Helen Keller spending'!L25-C17"
+    }
+  ],
+  "explanation": "K70 is the first period's direct and indirect total plus $300,000 for Abuja. Likewise L25 includes the second period's direct and indirect spending and $600,000 for Abuja. The notes explain the need to keep these additions. The direct spending block includes the subagreement rows in each period. Neighboring Niger excludes them from other costs before adding them as grants. Nigeria adds the grant lines to the inclusive totals. Present zeros in K61:K67 and blanks in L16:L22 conceal the overlap. A revised breakdown separating some monitoring subagreements, as reported elsewhere (e.g. Guinea), should leave the overall budget unchanged.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py leaves Summary M13 at 0.7041515304 with the fix today. Reclassify $100,000 and $50,000 from direct monitoring to monitoring subagreements at unchanged country totals (K60=1914205, K67=100000, L15=1061444, L22=50000 in Helen Keller spending). Unfixed C22 rises from 12491250.93 to 12641250.93, C33 from 0.700924698 to 0.7082774849, Summary M13 from 0.7041515304 to 0.7093983861. With both deductions all three stay at baseline. Shares still round to 70%, 10% and 20%. In givewell-vas, copying the hypothetical uncorrected M13 to Anambra Inputs S18 changes Main CEA S153 from 1.370433022 to 1.358750002 and S174 from 55005.779 to 55478.73843. No effect with the corrected figure."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
