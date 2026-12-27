@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 566 of 1392 |
+| Units audited at least once | 571 of 1392 |
 | Units audited by two model families | 335 of 1392 |
-| Findings | 396 |
+| Findings | 398 |
 | Confirmed twice | 70 |
 | Confirmed once | 228 |
 | Disputed | 17 |
 | Refuted | 3 |
-| Unreviewed | 78 |
+| Unreviewed | 80 |
 
 ## Models
 
@@ -26,7 +26,7 @@ Cost-effectiveness models.
 | [`givewell-alima-cameroon`](givewell-alima-cameroon/README.md) | BOTEC of ALIMA's Primary Healthcare and Malnutrition Treatment Program in North Cameroon (June 2025) (public) | 1 | 8 of 10 | 0 of 10 | 9 | 0 of 9 |
 | [`givewell-amf-drc-nets-2027`](givewell-amf-drc-nets-2027/README.md) | GiveWell's CEA of insecticide-treated net (ITN) distributions [DRC 2027-29], 2026 (public) | 1 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
 | [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
-| [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 7 of 13 | 0 of 13 | 1 | 0 of 1 |
+| [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 9 of 13 | 0 of 13 | 1 | 0 of 1 |
 | [`givewell-contraception-value`](givewell-contraception-value/README.md) | GiveWell, Valuing Contraception BOTEC, 2026 (public) | 1 | 3 of 27 | 0 of 27 | 1 | 0 of 1 |
 | [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 0 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
@@ -61,13 +61,13 @@ Cost-effectiveness models.
 | [`aim-livelihoods-evaluator`](aim-livelihoods-evaluator/README.md) | Ambitious Impact, 2024 SDG – CEA – #26 Livelihoods evaluator (income and growth) new | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`aim-low-welfare-imports`](aim-low-welfare-imports/README.md) | Ambitious Impact, CEA: Imports to Meet UK Welfare Standards (2022) | 2 | 10 of 10 | 0 of 10 | 3 | 0 of 3 |
 | [`aim-maternal-care-training`](aim-maternal-care-training/README.md) | Ambitious Impact, "2026 - HSS - #254: Simulation-based training for BEmONC - CEA" | 2 | 0 of 15 | 0 of 15 | 0 | 0 of 0 |
-| [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 8 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 9 of 10 | 0 of 10 | 1 | 0 of 1 |
 | [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
 | [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 9 of 10 | 0 of 10 | 5 | 0 of 5 |
 | [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 9 of 10 | 0 of 10 | 7 | 0 of 7 |
-| [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 3 of 5 | 0 of 5 | 1 | 0 of 1 |
+| [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 4 of 5 | 0 of 5 | 1 | 0 of 1 |
 | [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`aim-violence-against-women`](aim-violence-against-women/README.md) | Ambitious Impact, VAWG CEA (January 2023) | 2 | 5 of 5 | 0 of 5 | 2 | 0 of 2 |
 | [`aim-womens-groups`](aim-womens-groups/README.md) | Ambitious Impact, 2023 SDG+ - Participatory learning and action PLA-MLH - CEA | 2 | 0 of 42 | 0 of 42 | 0 | 0 of 0 |
@@ -88,7 +88,7 @@ Cost-effectiveness models.
 | [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 12 of 19 | 0 of 19 | 4 | 0 of 4 |
 | [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 0 of 30 | 0 of 30 | 0 | 0 of 0 |
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
-| [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 6 of 8 | 0 of 8 | 1 | 0 of 1 |
+| [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 7 of 8 | 0 of 8 | 2 | 0 of 2 |
 | [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 4 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
 | [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 6 of 9 | 0 of 9 | 2 | 0 of 2 |
