@@ -1,0 +1,83 @@
+{
+  "id": "dmi-childhood-mortality-b30-discount-used-as-multiplier",
+  "snapshot": "60e739229f0b",
+  "unit": "dmi-childhood-mortality-r0001-r0038",
+  "category": "inconsistent-formula",
+  "cells": [
+    "DMI childhood mortality!B38",
+    "DMI childhood mortality!B45",
+    "DMI childhood mortality!B52"
+  ],
+  "claim": "The 'discount for number of deaths' of 0.2 is applied by multiplying deaths by 0.2, which removes 80% of them. The tab's other discount, entered the same way (0.3 for generalisability), is applied as one minus the discount. If the death discount was meant the same way, deaths averted are understated by a factor of four.",
+  "evidence": [
+    {
+      "cell": "DMI childhood mortality!A30",
+      "value": "Discount for number of deaths"
+    },
+    {
+      "cell": "DMI childhood mortality!C30",
+      "value": "proportion"
+    },
+    {
+      "cell": "DMI childhood mortality!B30",
+      "value": 0.2
+    },
+    {
+      "cell": "DMI childhood mortality!B38",
+      "formula": "=B36*B6*B27*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B45",
+      "formula": "=B43*B10*B29*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B52",
+      "formula": "=B50*B14*B27*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!A23",
+      "value": "External generalisability discount for RCT"
+    },
+    {
+      "cell": "DMI childhood mortality!C23",
+      "value": "proportion"
+    },
+    {
+      "cell": "DMI childhood mortality!B23",
+      "value": 0.3
+    },
+    {
+      "cell": "DMI childhood mortality!B62",
+      "formula": "=(B45+B52+B38)*(1-B23)"
+    },
+    {
+      "cell": "FEM Family Planning (Kano, Nige!B18",
+      "formula": "=B16*(1-B6)"
+    }
+  ],
+  "expected": "The three death rows should multiply by (1-B30), as rows 61 and 62 do with the generalisability discount: for example B52 =B50*B14*B27*(1-B30)*B15.",
+  "proposed_fix": [
+    {
+      "cell": "DMI childhood mortality!B38",
+      "formula": "=B36*B6*B27*(1-B30)*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B45",
+      "formula": "=B43*B10*B29*(1-B30)*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B52",
+      "formula": "=B50*B14*B27*(1-B30)*B15"
+    }
+  ],
+  "explanation": "Rows 23 and 30 are two inputs of the same kind: each is called a discount, each has the unit 'proportion', and each holds a small fraction (0.3 and 0.2). The generalisability discount is used as (1 - 0.3) in B61 and B62, and the FEM tab does the same with its own discount of 0.25. The death discount is used as a bare factor of 0.2 in all three death rows, so it removes four fifths of the deaths. The reason given in column E does not suggest a cut that deep: it says it is 'plausible' that the most ill children would have reached care anyway, so that the newly treated are 'perhaps' less often severely ill. The same column gives treatment a 75% chance of averting a death precisely because the author thinks treatment works better against death than against illness. Read as the other discounts are, 0.2 would take a fifth off. I cannot rule out that a multiplier of 0.2 was meant, which is why this is filed at medium confidence; the workbook itself applies the two discounts in opposite ways, and the choice changes the tab's result by a factor of 3.5.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with (1-B30) in B38, B45 and B52: deaths averted B62 382.266959 -> 1529.067836 and the tab's result B88 3.374445595 -> 11.86712503 (+252%); the three scenario results B66, B76 and B86 rise by the same percentage."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

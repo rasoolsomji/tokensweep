@@ -1,0 +1,53 @@
+{
+  "id": "dmi-childhood-mortality-b38-reads-malaria-effect",
+  "snapshot": "60e739229f0b",
+  "unit": "dmi-childhood-mortality-r0001-r0038",
+  "category": "wrong-reference",
+  "cells": [
+    "DMI childhood mortality!B38"
+  ],
+  "claim": "Diarrhoea deaths averted (B38) multiply by the reduction in death from treating malaria (B27) where the reduction for diarrhoea (B28) belongs. B28 is read by nothing. The two inputs are both 75% today, so the result is unchanged.",
+  "evidence": [
+    {
+      "cell": "DMI childhood mortality!A38",
+      "value": "Number of child diarrhoea deaths averted duration of RCT, with death-specific discount"
+    },
+    {
+      "cell": "DMI childhood mortality!B38",
+      "formula": "=B36*B6*B27*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!A27",
+      "value": "Reduction in death to to treatment: malaria"
+    },
+    {
+      "cell": "DMI childhood mortality!A28",
+      "value": "Reduction in death due to treatment: diarrhoea"
+    },
+    {
+      "cell": "DMI childhood mortality!B45",
+      "formula": "=B43*B10*B29*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B52",
+      "formula": "=B50*B14*B27*B30*B15"
+    }
+  ],
+  "expected": "B38 should read B28: =B36*B6*B28*B30*B15.",
+  "proposed_fix": [
+    {
+      "cell": "DMI childhood mortality!B38",
+      "formula": "=B36*B6*B28*B30*B15"
+    }
+  ],
+  "explanation": "The three disease blocks are built alike: newly treated children times the disease's mortality rate times the reduction in death from treating that disease. The respiratory block uses its own reduction (B29) and the malaria block its own (B27). The diarrhoea block also uses B27, the malaria input, and the diarrhoea input in B28 is left unread (trace.py). Because all three reductions are entered as 0.75 nothing changes now, but a change to the diarrhoea assumption would have no effect and a change to the malaria one would move diarrhoea deaths as well.",
+  "impact": {
+    "size": "latent",
+    "basis": "B27 and B28 both hold 0.75, so recalc.py with the corrected formula leaves B38 at 246.250368 and B88 at 3.374445595."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
