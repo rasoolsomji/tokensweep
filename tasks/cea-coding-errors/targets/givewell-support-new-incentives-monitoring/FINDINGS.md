@@ -10,12 +10,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | small | `Summary through Dec 2023!E35:J35` | [The average fare for disbursements with nonzero costs weights each monthly fare by all disbursements, giving free trips weight in a mean that excludes them.](#summary-e35-nonzero-transport-weights) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Summary through Dec 2023!E28` | [Summary through Dec 2023!E28 reports vaccine runouts per 100 sessions as the percentage of sessions with a runout, counting some affected sessions more than once.](#summary-e28-runouts-versus-sessions) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Summary through Dec 2023!H49` | [H49 divides the April–December 2022 average of paused clinics by the January–December average of operational clinics, overstating the share paused during the observed months.](#summary-h49-misaligned-clinic-months) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Summary through Dec 2023!I45` | [The 2023 average of '% disbursement days where a vaccine was reported as given but there was a stockout' (I45) weights the months by incentives disbursed (row 4); the 2020, 2021, 2022 and overall cells of the same row we](#summary-i45-weighted-by-disbursements) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Summary through Dec 2023!J14, Summary through Dec 2023!J16` | [Two of the 'Since March 2020' averages stop at December 2022: J14 (retention, measles 1) and J16 (infants with one BCG scar) read the source months through column AO and weights through AJ, while every other row of the c](#summary-j14-overall-average-stops-at-2022) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Summary through Dec 2023!I18:J18` | [I18 and J18 count December 2023's 608,998 disbursements in their denominators despite a missing duplicate-enrollment rate in BA15.](#summary-i18-missing-december-as-zero) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Mid 2020 results !A73, Mid 2020 results !A76, Summary throug` | [The trial labels in A73 and A76 and the summary label in D26 describe sessions with any indirect vaccine stockout, but the series counts only sessions without a simultaneous direct vaccine stockout.](#mid-2020-results-a73-indirect-only-sessions) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Summary through Dec 2023!B19` | [The note on Summary through Dec 2023!B19 says all supply metrics exclude rotavirus even though the summary displays rotavirus stockouts and uses all-vaccine series that include rotavirus.](#summary-b19-rotavirus-exclusion-note) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Summary through Dec 2023!H49` | [H49 divides the April–December 2022 average of paused clinics by the January–December average of operational clinics, overstating the share paused during the observed months.](#summary-h49-misaligned-clinic-months) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Summary through Dec 2023!E8` | [The heading calls column E results during the trial even though E16 and E17 come entirely from a June–October 2020 survey conducted after the endline.](#summary-e8-post-trial-comparators) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -76,6 +76,38 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Summary through Dec 2023!E28` → `=COUNTIF('Source vaccine supply (12)'!D7:D1837,">0")/'Mid 2020 results '!C65*100`
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Followed the cell and recounted the extract. Summary row 28 is labelled '% of disbursement sessions with runouts of any vaccine'. Its later columns F to J average source row 33, '% disbursements days with ANY runouts', a share of days. The trial-period cell E28 is ='Mid 2020 results '!C69, which is C63/C65*100 with C63 = SUM of the 'Ranouts' column of 'Source vaccine supply (12)', labelled there, correctly, 'Runouts per 100 disbursement days'. That is events per 100 days, not the share of days with at least one. From snapshot/cells I counted the extract (rows 7 to 1837): 1,831 clinic-day rows, all distinct clinic and date pairs; the runout column sums to 515, 362 rows have a runout and 88 have more than one. So 515/24,685 = 2.086 per 100 days is what E28 shows, and 362/24,685 = 1.466% is the share of days the label promises and the later columns report. The same extract confirms that the workbook itself treats the two measures as different for stockouts: the stockout column sums to 2,017 (Summary E21, per 100 sessions, via C60) and has 1,597 non-zero rows, which is the number of sessions with a stockout that 'Mid 2020 results '!C71 takes from the monthly table for Summary E24. For runouts only the event rate was carried into the summary, under the share label. I see no innocent reading: the comparison across row 28 sets an event rate beside shares. unit-mismatch with impact latent is right, and the proposed COUNTIF reproduces 1.466.
+
+### summary-h49-misaligned-clinic-months
+
+**Confirmed once** · category `range-error` · impact `latent` · author confidence `high` · cells `Summary through Dec 2023!H49`
+
+**Claim.** H49 divides the April–December 2022 average of paused clinics by the January–December average of operational clinics, overstating the share paused during the observed months.
+
+**Evidence.**
+
+- `Summary through Dec 2023!D49`: `value '% of clinics where program is paused (for at least one day) due to program quality issues '`
+- `Summary through Dec 2023!H47`: `=sumproduct( 'Source Indicators through Dec 2'!$AG50:$AO50,$AB$4:$AJ$4)/sum($AB$4:$AJ$4)`
+- `Summary through Dec 2023!H48`: `=sumproduct('Source Indicators through Dec 2'!AD5:AO5,$Y$4:$AJ$4)/sum($Y$4:$AJ$4)`
+- `Summary through Dec 2023!H49`: `=H47/H48`
+- `Summary through Dec 2023!I49`: `=I47/I48`
+- `Summary through Dec 2023!AB2`: `value 44652`
+- `Summary through Dec 2023!Y2`: `value 44562`
+- `Source Indicators through Dec 2!AD5`: `value 989`
+- `Source Indicators through Dec 2!AF5`: `value 1404`
+- `Source Indicators through Dec 2!AG5`: `value 1554`
+- `Source Indicators through Dec 2!AO5`: `value 3392`
+- `Source Indicators through Dec 2!AG50`: `value 10`
+- `Source Indicators through Dec 2!AO50`: `value 130`
+
+**Expected.** Keep H48 as the full-year statistic. In H49 use the average operational count for April through December with the same disbursement weights as H47. State that the percentage covers those nine months.
+
+**Explanation.** The H47 note explicitly dates the start of pause data to April. H47 excludes January through March entirely so those months cannot be read as zero pauses. H48 includes them. Operational counts in January and March were 989 and 1404, below even April's 1554. Bringing these earlier clinics into only the denominator depresses it. In I49 both averages use all twelve months. Matching periods preserves the existing method and every available monthly pause observation.
+
+**Impact basis.** In recalc.py H49 changes from 0.04108439366 to 0.03810455278. This figure is only a monitoring result. It has no downstream use in the model. I34 and source X37 remain 0.6772192557 and 0.8509.
+
+**Proposed fix.** `Summary through Dec 2023!H49` → `=H47/(SUMPRODUCT('Source Indicators through Dec 2'!AG5:AO5,$AB$4:$AJ$4)/SUM($AB$4:$AJ$4))`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read the three formulas and the source months. H49, the share of clinics paused in 2022, is H47/H48. H47 averages source row 50 (clinics paused) over columns AG to AO, April to December 2022, with the matching nine months of weights (AB4:AJ4); its note says New Incentives provided this metric from April 2022, and the source has no value for January to March (AD50:AF50 are absent from the snapshot). H48 averages source row 5 (operational clinics) over AD to AO, all twelve months. The programme was growing fast: operational clinics were 989, 1,275 and 1,404 in January to March against 1,554 in April and 3,392 in December. So the denominator is pulled down by three early months that the numerator does not cover, and the ratio is overstated. With the denominator restricted to the same nine months and the same weights, as proposed, recalc.py gives 3.81% in place of 4.11%. For 2023 (I49) both averages cover the same twelve months, which shows the matched comparison is the intended one. I considered whether H48 is meant to be read on its own as the full-year count (it is, and the finding leaves it alone) and whether a note tells the reader that H49 mixes periods (none does; the note on H47 only dates the start of the data). The construction is the opposite of the missing-December case in row 18 of the same tab, where a missing month was kept in a denominator; here the months are missing from the numerator's range by design but not from the denominator's. range-error, impact latent (a monitoring figure nobody reads), is right.
 
 ### summary-i45-weighted-by-disbursements
 
@@ -210,36 +242,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** The section note has no computational role. Correcting it leaves the 2023 figures of 28.24942215% for any stockout, 13.16057598% for rotavirus stockouts and 6.623647688% for any runout unchanged.
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** The note on B19 says two things: rotavirus vaccine data are excluded from all metrics calculated here, and rotavirus stockout data will be considered in future monitoring reviews. I checked each against the workbook. (1) The second statement is out of date on its face: row 27 of the same section reports the share of sessions with a rotavirus vaccine stockout for 2022, 2023 and overall (H27, I27, J27), with notes on H27 and J27 giving the months covered. Source rows 31 and 32 supply it. (2) For the first statement I looked for anything in the workbook that removes rotavirus from the all-vaccine rows and found nothing: Summary rows 24 and 28 are plain weighted averages of 'Source Indicators through Dec 2' rows 26 and 33, whose specifications in column D list Rota among the vaccines counted, and rows 21 to 23 average source rows 28 to 30, which carry no specification. A search of both tabs and their notes for 'exclud' returns only the B19 note itself. So the reader is told the series exclude rotavirus while the only definition in the workbook says they include it. Limits of what I could establish: the numbers themselves do not show whether rotavirus stockouts are inside the 'ANY' series. I compared the monthly values around the vaccine's introduction (source columns AJ to AO, July to December 2022): the any-stockout share is 24.8%, 37.3%, 42.7%, 30.1%, 42.1%, 52.7% while the rotavirus share goes from nothing to 6.2%, 17.0%, 31.3%, 33.8%, and the rotavirus share never exceeds the any-stockout share, which is consistent with inclusion but does not prove it. It remains possible that New Incentives supplied series without rotavirus and that column D's wording is generic; in that case the stale side would be D26 and D33 and not the note. Either way the note and the definitions cannot both be right, and the sentence about future reviews is superseded by row 27, so I agree the note misleads as it stands. I would word the claim a little more cautiously than the finding does: the workbook's own definitions say the all-vaccine series include rotavirus; the workbook cannot show that they do. Category and impact (none) are right. Medium confidence for that reason.
-
-### summary-h49-misaligned-clinic-months
-
-**Unreviewed** · category `range-error` · impact `latent` · author confidence `high` · cells `Summary through Dec 2023!H49`
-
-**Claim.** H49 divides the April–December 2022 average of paused clinics by the January–December average of operational clinics, overstating the share paused during the observed months.
-
-**Evidence.**
-
-- `Summary through Dec 2023!D49`: `value '% of clinics where program is paused (for at least one day) due to program quality issues '`
-- `Summary through Dec 2023!H47`: `=sumproduct( 'Source Indicators through Dec 2'!$AG50:$AO50,$AB$4:$AJ$4)/sum($AB$4:$AJ$4)`
-- `Summary through Dec 2023!H48`: `=sumproduct('Source Indicators through Dec 2'!AD5:AO5,$Y$4:$AJ$4)/sum($Y$4:$AJ$4)`
-- `Summary through Dec 2023!H49`: `=H47/H48`
-- `Summary through Dec 2023!I49`: `=I47/I48`
-- `Summary through Dec 2023!AB2`: `value 44652`
-- `Summary through Dec 2023!Y2`: `value 44562`
-- `Source Indicators through Dec 2!AD5`: `value 989`
-- `Source Indicators through Dec 2!AF5`: `value 1404`
-- `Source Indicators through Dec 2!AG5`: `value 1554`
-- `Source Indicators through Dec 2!AO5`: `value 3392`
-- `Source Indicators through Dec 2!AG50`: `value 10`
-- `Source Indicators through Dec 2!AO50`: `value 130`
-
-**Expected.** Keep H48 as the full-year statistic. In H49 use the average operational count for April through December with the same disbursement weights as H47. State that the percentage covers those nine months.
-
-**Explanation.** The H47 note explicitly dates the start of pause data to April. H47 excludes January through March entirely so those months cannot be read as zero pauses. H48 includes them. Operational counts in January and March were 989 and 1404, below even April's 1554. Bringing these earlier clinics into only the denominator depresses it. In I49 both averages use all twelve months. Matching periods preserves the existing method and every available monthly pause observation.
-
-**Impact basis.** In recalc.py H49 changes from 0.04108439366 to 0.03810455278. This figure is only a monitoring result. It has no downstream use in the model. I34 and source X37 remain 0.6772192557 and 0.8509.
-
-**Proposed fix.** `Summary through Dec 2023!H49` → `=H47/(SUMPRODUCT('Source Indicators through Dec 2'!AG5:AO5,$AB$4:$AJ$4)/SUM($AB$4:$AJ$4))`
 
 ### summary-e8-post-trial-comparators
 

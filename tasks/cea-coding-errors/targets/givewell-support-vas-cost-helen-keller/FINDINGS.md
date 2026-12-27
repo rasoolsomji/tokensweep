@@ -21,12 +21,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Summary!L10:L11, Summary!R10:R11, Summary!AE11, Summary!AF10` | [The Nigerian projection notes still describe a 2022–23 baseline, while the national change they apply uses expenses and supplements through mid-2024.](#summary-l10-nigeria-baseline-period) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!H146, Supplements delivered!H145` | [The note explaining imputed survey coverage for Diffa is on Dosso's H146, while Diffa's H145 has only the standard survey citation.](#supplements-delivered-h146-diffa-note-on-dosso) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!L161` | [The Nigeria 2022 block cites a Mali survey in L161 where the population and administrative coverage notes identify the October 2023 annual report.](#supplements-delivered-l161-mali-source-in-nigeria) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Supplements delivered!D7, Supplements delivered!D19, Supplem` | [The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.](#supplements-delivered-d7-allocation-uses-target-population) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!E15:E27` | [All 13 distinct population entries for Burkina Faso round 2 in 2022 cite the same three source cells D30–D32.](#supplements-delivered-e15-short-population-citation) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!E97:E102` | [The source notes for all three Mali regional populations cite one cell per round, K3 for the first and K4 for the second, although each round has three distinct counts.](#supplements-delivered-e97-mali-regional-source-cells) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Nigeria (national)!C13, Nigeria (national)!C18` | [Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.](#nigeria-national-c13-grants-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Madagascar!B17` | [Madagascar B17 describes grants in Kenya while C17 totals the Madagascar column of the spending table.](#madagascar-b17-grants-labelled-kenya) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Supplements delivered!I122` | [The note on I122 says only one Niger coverage survey was available for 2022–23, but its median includes separate second-round surveys from both years.](#supplements-delivered-i122-stale-survey-count) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Supplements delivered!D7, Supplements delivered!D19, Supplem` | [The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.](#supplements-delivered-d7-allocation-uses-target-population) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -389,6 +389,29 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** I listed every non-empty cell in columns L and M of 'Supplements delivered' from snapshot/cells, with its link, and read the pattern for myself. Column L carries the workbook each block's populations and administrative coverage were taken from: the October 2023 annual report for every 2022 block (L2 Burkina Faso, L68 Guinea, L97 Mali, L113 Cote d'Ivoire, L122 Niger, L193 Cameroon, L238 DRC) and the October 2024 programme database for the later blocks (L45, L83, L106, L119, L144, L180, L217, L253, L276). Column M carries the coverage surveys. The one exception is L161, the first row of the Nigeria 2022 block, which holds the Mali survey citation: the same text as M100 apart from a capital P, and the identical link (PECS_Mali_R1_2022.pdf). Nothing in the Nigeria block draws on a Mali survey: the notes on E161:E173 and F161:F166 name the 'Nigeria_2022' tab of the October 2023 annual report, H161 cites the Nigeria round 1 survey that M161 already lists, and the medians in column I for this block run over H161:H191 only. So L161 should cite the annual report as its seven sister blocks do, and a reader following L161 for the source of the Nigeria 2022 populations would be sent to the wrong country's survey. I considered whether this is only layout or spelling, which the task excludes; it is a citation that names a different document from the one the figures came from, so label-mismatch with no numerical impact is the right filing. Aside, not part of this finding and not checked further: the citation in M100 (and so L161) says 'Mali round 2 2022' while its link is to a file named PECS_Mali_R1_2022.pdf; whether the title or the file name is off cannot be settled from the workbook.
 
+### supplements-delivered-d7-allocation-uses-target-population
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Supplements delivered!D7, Supplements delivered!D19, Supplements delivered!D32, Supplements delivered!D45, Supplements delivered!D59`
+
+**Claim.** The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.
+
+**Evidence.**
+
+- `Supplements delivered!D7`: `value 'Boucle du Mouhoun'`
+- `Supplements delivered!J7`: `=E7*I7`
+- `Burkina Faso!C45`: `=SUM('Supplements delivered'!E7:E14)`
+- `Burkina Faso!C48`: `=SUM('Supplements delivered'!E19:E27)`
+- `Burkina Faso!C59`: `=sum(C44,C47,C50,C53,C56)/sum(C44:C57)`
+- `Burkina Faso!C60`: `=sum(C44,C47,C50,C53,C56)/sum(C44:C57)`
+
+**Expected.** Describe the use of target population sizes in E for the split of Ministry of Health and World Bank spending. Keep the existing allocation formulas.
+
+**Explanation.** The D notes point to the allocation section on Burkina Faso. B43 there explicitly says target population, and E59 and E60 both describe allocating by target population size. All ten inputs for C59:C60 sum E, whereas the numbers of children reached in G and J for the unsupported rows have no consumers. Because every current I value is 82.1%, a ratio using J would happen to agree today. I tested a change in reach with the population held fixed to distinguish the two methods.
+
+**Impact basis.** Only the notes need editing. As a diagnostic, recalc.py with H7 at 0.5 moved J7 from 276007.064 to 168092 while Burkina Faso C59 and C60 both stayed 0.3139729441. Summary C13 stayed 1.541092847 and C18:C22 were unchanged. No model value changes.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Read the notes on D7, D19, D32, D45 and D59 and the rows they send the reader to. Each note says of the highlighted rows for areas Helen Keller does not support: 'we calculate the estimated number of children reached in these areas in order to estimate the share of other actors' national-level costs going to HKI districts vs. other districts', and links row 43 of the Burkina Faso tab. Row 43 there is headed 'Targeted populations'; rows 44 onward sum column E of 'Supplements delivered' (size of targeted populations), C59 and C60 take the ratio of those sums, and the notes on E59 and E60 say the contributions are allocated 'based on target population size'. Children reached is column J (target population times coverage), and trace.py shows J7 is read by nothing. I reran the finding's test: halving the survey coverage in H7 moves J7 from 276,007 to 168,092 and leaves C59 and C60 at 0.3139729441. So the five notes name one basis for the split and the workbook uses, and elsewhere states, another. The two give the same answer today only because every unsupported row takes the same 82.1% coverage. Is this more than loose wording? The sentence is accurate that the number reached is calculated for those rows; what is wrong is the purpose it gives, and the basis of an allocation (reached or targeted) is a point of method a reader may rely on, so I count it as a mismatch between note and calculation. It is slight, which is why my confidence is medium: the authors may regard the note as shorthand, and the Burkina Faso tab itself describes the method correctly. Category and impact (none, the notes being the side to change) are right.
+
 ### supplements-delivered-e15-short-population-citation
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Supplements delivered!E15:E27`
@@ -522,25 +545,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The previous cost workbook 17STqrH5qj has the same one-survey note at I75. Its Niger block ends at 2023 round one. The current block also includes the second round of 2023. M128 and M144 identify two distinct surveys. H128 and H130:H135 use the 2022 pooled result, while H144:H151 use the 2023 report and include an imputation for Diffa. Both rounds lie inside I122's median. The count is wrong even treating each pooled regional result as a single survey.
 
 **Impact basis.** Only note text changes. recalc.py gives I122 = 0.86, Niger!C25 = 27502614.55 and Summary!J13 = 0.4866138955. No transfer changes.
-
-### supplements-delivered-d7-allocation-uses-target-population
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Supplements delivered!D7, Supplements delivered!D19, Supplements delivered!D32, Supplements delivered!D45, Supplements delivered!D59`
-
-**Claim.** The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.
-
-**Evidence.**
-
-- `Supplements delivered!D7`: `value 'Boucle du Mouhoun'`
-- `Supplements delivered!J7`: `=E7*I7`
-- `Burkina Faso!C45`: `=SUM('Supplements delivered'!E7:E14)`
-- `Burkina Faso!C48`: `=SUM('Supplements delivered'!E19:E27)`
-- `Burkina Faso!C59`: `=sum(C44,C47,C50,C53,C56)/sum(C44:C57)`
-- `Burkina Faso!C60`: `=sum(C44,C47,C50,C53,C56)/sum(C44:C57)`
-
-**Expected.** Describe the use of target population sizes in E for the split of Ministry of Health and World Bank spending. Keep the existing allocation formulas.
-
-**Explanation.** The D notes point to the allocation section on Burkina Faso. B43 there explicitly says target population, and E59 and E60 both describe allocating by target population size. All ten inputs for C59:C60 sum E, whereas the numbers of children reached in G and J for the unsupported rows have no consumers. Because every current I value is 82.1%, a ratio using J would happen to agree today. I tested a change in reach with the population held fixed to distinguish the two methods.
-
-**Impact basis.** Only the notes need editing. As a diagnostic, recalc.py with H7 at 0.5 moved J7 from 276007.064 to 168092 while Burkina Faso C59 and C60 both stayed 0.3139729441. Summary C13 stayed 1.541092847 and C18:C22 were unchanged. No model value changes.
 
