@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 440 of 1392 |
+| Units audited at least once | 447 of 1392 |
 | Units audited by two model families | 335 of 1392 |
-| Findings | 349 |
+| Findings | 350 |
 | Confirmed twice | 70 |
 | Confirmed once | 199 |
 | Disputed | 16 |
 | Refuted | 3 |
-| Unreviewed | 61 |
+| Unreviewed | 62 |
 
 ## Models
 
@@ -61,13 +61,13 @@ Cost-effectiveness models.
 | [`aim-livelihoods-evaluator`](aim-livelihoods-evaluator/README.md) | Ambitious Impact, 2024 SDG – CEA – #26 Livelihoods evaluator (income and growth) new | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`aim-low-welfare-imports`](aim-low-welfare-imports/README.md) | Ambitious Impact, CEA: Imports to Meet UK Welfare Standards (2022) | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`aim-maternal-care-training`](aim-maternal-care-training/README.md) | Ambitious Impact, "2026 - HSS - #254: Simulation-based training for BEmONC - CEA" | 2 | 0 of 15 | 0 of 15 | 0 | 0 of 0 |
-| [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
+| [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 1 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
 | [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 9 of 10 | 0 of 10 | 5 | 0 of 5 |
 | [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 9 of 10 | 0 of 10 | 7 | 0 of 7 |
-| [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 0 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 1 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`aim-violence-against-women`](aim-violence-against-women/README.md) | Ambitious Impact, VAWG CEA (January 2023) | 2 | 3 of 5 | 0 of 5 | 1 | 0 of 1 |
 | [`aim-womens-groups`](aim-womens-groups/README.md) | Ambitious Impact, 2023 SDG+ - Participatory learning and action PLA-MLH - CEA | 2 | 0 of 42 | 0 of 42 | 0 | 0 of 0 |
@@ -85,11 +85,11 @@ Cost-effectiveness models.
 | [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 0 of 34 | 0 of 34 | 0 | 0 of 0 |
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 0 of 13 | 0 of 13 | 0 | 0 of 0 |
-| [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 2 of 19 | 0 of 19 | 2 | 0 of 2 |
+| [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 3 of 19 | 0 of 19 | 2 | 0 of 2 |
 | [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 0 of 30 | 0 of 30 | 0 | 0 of 0 |
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
-| [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 2 of 8 | 0 of 8 | 0 | 0 of 0 |
-| [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 2 of 5 | 0 of 5 | 0 | 0 of 0 |
+| [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 5 of 8 | 0 of 8 | 1 | 0 of 1 |
+| [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 3 of 5 | 0 of 5 | 0 | 0 of 0 |
 | [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
 | [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 1 of 9 | 0 of 9 | 0 | 0 of 0 |
 | [`founders-pledge-humane-league`](founders-pledge-humane-league/README.md) | Founders Pledge, THL_cost-effectiveness analysis (The Humane League, November 2018) | 3 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
