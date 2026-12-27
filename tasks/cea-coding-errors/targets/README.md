@@ -9,7 +9,7 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 387 of 1392 |
-| Units audited by two model families | 309 of 1392 |
+| Units audited by two model families | 310 of 1392 |
 | Findings | 320 |
 | Confirmed twice | 70 |
 | Confirmed once | 192 |
@@ -140,7 +140,7 @@ The workbooks in which a model's inputs were worked out. Priority 1 feeds a curr
 | [`givewell-support-vas-cost-helen-keller`](givewell-support-vas-cost-helen-keller/README.md) | GiveWell, Helen Keller Intl cost per supplement, 2024 v2 (public) | `givewell-vas` | 1 | 33 of 33 | 27 of 33 | 17 | 0 of 17 |
 | [`givewell-support-vas-cost-nutrition-international-2022`](givewell-support-vas-cost-nutrition-international-2022/README.md) | Nutrition International rough cost per supplement estimates [2022] (public) | `givewell-vas` | 1 | 3 of 3 | 3 of 3 | 1 | 0 of 1 |
 | [`givewell-support-vas-counterfactual-coverage`](givewell-support-vas-counterfactual-coverage/README.md) | GiveWell, Updates to counterfactual coverage of VAS, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 1 of 1 | 1 | 0 of 1 |
-| [`givewell-support-vas-deficiency-surveys`](givewell-support-vas-deficiency-surveys/README.md) | GiveWell's analysis of recent vitamin A deficiency surveys, 2024 v2 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 0 | 0 of 0 |
+| [`givewell-support-vas-deficiency-surveys`](givewell-support-vas-deficiency-surveys/README.md) | GiveWell's analysis of recent vitamin A deficiency surveys, 2024 v2 (public) | `givewell-vas` | 1 | 1 of 1 | 1 of 1 | 0 | 0 of 0 |
 | [`givewell-support-vas-diarrhea-measles-deaths`](givewell-support-vas-diarrhea-measles-deaths/README.md) | GiveWell, Analysis of shares of death due to diarrhea and measles, 2024 (public) | `givewell-vas` | 1 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
 | [`givewell-support-vas-external-validity`](givewell-support-vas-external-validity/README.md) | HKI VAS - external validity after 2022 revisions (public) | `givewell-vas` | 1 | 9 of 9 | 7 of 9 | 8 | 0 of 8 |
 | [`givewell-support-vas-madagascar`](givewell-support-vas-madagascar/README.md) | GiveWell, Madagascar subnational mortality rates and counterfactual coverage for VAS CEA, 2024 (public) | `givewell-vas` | 1 | 2 of 2 | 2 of 2 | 4 | 0 of 4 |
