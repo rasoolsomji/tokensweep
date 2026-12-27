@@ -1,0 +1,33 @@
+{
+  "finding": "summary-diarrhea-and-measles-mo-c46-unadjusted-igme",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently. A45 singles out GBD 2019 and A46 repeats A15. Removing the row 4 term and normalizing the two surviving weights should leave row 9 intact. Row 5 instead changes the disease definition too, despite A9 explaining why these rates were reconciled. Even if this partial check predates the reconciliation it now misstates the effect of that omission. The magnitude is not universally overstated. In Nigeria the corrected result is further from the main adjustment.",
+  "impact_check": "recalc.py with the adjusted IGME estimates changes C47 from 0.04977084 to -0.09483570, E47 from 0.52921939 to 0.24608028, J47 from 0.94990392 to 0.43024086 and P47 from 0.11435914 to 0.07998169. All four row 33 outputs are unchanged and there is no new value to feed to the model.",
+  "evidence": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C46",
+      "formula": "=average.weighted(C3,$B$11,C5,$B$13)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C9",
+      "formula": "=C5*(1-C8)*(1/0.9)"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C15",
+      "formula": "=C3*$B$11+C4*$B$12+C9*$B$13"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!A45",
+      "value": "Sensitivity check: ignore GBD 2019"
+    },
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C47",
+      "formula": "=C46/C3 - 1"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

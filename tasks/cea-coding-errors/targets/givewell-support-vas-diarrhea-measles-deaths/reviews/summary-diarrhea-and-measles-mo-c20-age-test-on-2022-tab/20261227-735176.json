@@ -1,0 +1,45 @@
+{
+  "finding": "summary-diarrhea-and-measles-mo-c20-age-test-on-2022-tab",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while comparing the country and state FILTERs. A23 distinguishes countries (2023) from states (2022). Burkina Faso’s numerator in C20 selects between 2023 I76:I77 using 2022 E76:E77, which belong to Nepal. All 28 candidate rows happen to agree in age across downloads, even though the countries differ. The 2023 denominator uses its own ages throughout. Rebuilding all 14 with 2023 ages gives the cached shares.",
+  "impact_check": "I limited all C20 intervals to rows 4–283 in recalc.py to avoid the cached whole-column fallback for unequal lengths. Interchanging just the two Nepal age keys E76:E77 on 2022 (as if re-sorted) changes C20 from 0.02471216123 to 0.007019254868, and C35 from -0.05864810903 to -0.1036720952. Using 2023 ages under the same test retains both original values. Feeding the hypothetical bad copy to givewell-vas Inputs!I140 takes Main CEA!I153 from 6.851640881 to 6.763057798 and I174 from 11001.99751 to 11146.10257. No present impact.",
+  "evidence": [
+    {
+      "cell": "Summary Diarrhea and Measles Mo!C20",
+      "formula": "=(filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2022)'!$E:$E=\"<5 years\", 'GBD 2021 (2023)'!$F:$F=\"Measles\",'GBD 2021 (2023)'!$C:$C=C$1))/(filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"<5 years\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1) - filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"0-6 days\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1) - filter('GBD 2021 (2023)'!$I:$I,'GBD 2021 (2023)'!$E:$E=\"7-27 days\", 'GBD 2021 (2023)'!$F:$F=\"All causes\",'GBD 2021 (2023)'!$C:$C=C$1))"
+    },
+    {
+      "cell": "GBD 2021 (2022)!C76",
+      "value": "Nepal"
+    },
+    {
+      "cell": "GBD 2021 (2022)!E76",
+      "value": "<5 years"
+    },
+    {
+      "cell": "GBD 2021 (2022)!E77",
+      "value": "28-364 days"
+    },
+    {
+      "cell": "GBD 2021 (2023)!C76",
+      "value": "Burkina Faso"
+    },
+    {
+      "cell": "GBD 2021 (2023)!E76",
+      "value": "<5 years"
+    },
+    {
+      "cell": "GBD 2021 (2023)!I76",
+      "value": 1541.845423
+    },
+    {
+      "cell": "GBD 2021 (2023)!I77",
+      "value": 437.9465596
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
