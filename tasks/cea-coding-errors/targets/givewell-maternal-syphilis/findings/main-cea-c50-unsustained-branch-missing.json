@@ -1,0 +1,66 @@
+{
+  "id": "main-cea-c50-unsustained-branch-missing",
+  "snapshot": "ee407bd4a00e",
+  "unit": "main-cea-r0053-r0100",
+  "category": "logic-slip",
+  "cells": [
+    "Main CEA!C50:D50",
+    "Main CEA!C68:D68"
+  ],
+  "claim": "The expected number of women screened after scale-up weights full-scale screening by the chance the dual test is adopted and sustained and current screening by the chance it is not adopted, but gives nothing to the case where it is adopted and then not sustained (24% of the intervention scenario for Zambia), so in that case the model assumes no woman is screened at all.",
+  "evidence": [
+    {
+      "cell": "Main CEA!C50",
+      "formula": "=C$41*(C$33*C$35*C48 + (1-C$33)*C49)"
+    },
+    {
+      "cell": "Main CEA!C68",
+      "formula": "=C$65*(C$34*C$35*C66 + (1-C$34)*C67)"
+    },
+    {
+      "cell": "Main CEA!C33",
+      "value": 0.8
+    },
+    {
+      "cell": "Main CEA!C34",
+      "value": 0.5
+    },
+    {
+      "cell": "Main CEA!C35",
+      "value": 0.7
+    },
+    {
+      "cell": "Main CEA!A35",
+      "value": "Percent chance that program is sustained after scale-up, conditional on successful dual test adoption"
+    },
+    {
+      "cell": "Main CEA!A49",
+      "value": "Annual total number of women screened, if dual test isn't adopted"
+    },
+    {
+      "cell": "Main CEA!C49",
+      "value": 341257.9022
+    }
+  ],
+  "expected": "The three cases should have weights that sum to 1. The natural value for 'adopted but not sustained' is the current screening rate (rows 49 and 67), the same as for 'not adopted'; if the authors mean something lower, it needs its own row.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!C50:D50",
+      "formula": "=C$41*(C$33*C$35*C48 + C$33*(1-C$35)*C49 + (1-C$33)*C49)"
+    },
+    {
+      "cell": "Main CEA!C68:D68",
+      "formula": "=C$65*(C$34*C$35*C66 + C$34*(1-C$35)*C67 + (1-C$34)*C67)"
+    }
+  ],
+  "explanation": "Row 35 is the chance the programme is sustained 'conditional on successful dual test adoption'. In row 50 the weights are C33*C35 (adopted and sustained, 0.56 for Zambia) and 1-C33 (not adopted, 0.20). They sum to 0.76; the remaining 0.24, adopted and not sustained, multiplies nothing. Row 68 does the same for the counterfactual with C34 (weights 0.35 and 0.50, 0.15 missing). An expected value over cases has to cover all of them, and a case left out is a case valued at zero women screened, which is below what the model assumes when the dual test is never adopted at all (341,258 a year in Zambia). Setting C33 to 1 and C35 to 0 makes the point: row 50 becomes 0, although row 49 still shows 341,258 women screened a year at the current rate. The note on row 35 describes what failure to sustain looks like: 'some chance that dual tests won't be properly integrated into the routine health system (e.g. if the Global Fund continues to procure HIV tests rather than dual tests for a country)'. That is a return to the earlier arrangement, in which about half of women are screened, not an end to syphilis screening. I considered whether zero could be a deliberate conservative choice. Nothing in the notes says so, and it is not conservative in a consistent direction: the gap is larger in the intervention scenario (0.24 against 0.15) but the counterfactual has fewer years, and the missing women would also be treated at the higher intervention rate. Because the omission is in both scenarios I rate this medium and not high: the authors may have meant the simplification. Row 50 is outside my unit (rows 39 to 52); row 68 is in it and has the identical construction, so I file both together. This is separate from the finding main-cea-c65-counterfactual-drops-delay-year; the two corrections move the result in opposite directions.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with the proposed formulas in rows 50 and 68 only: Main CEA!C50:D50 1747689.71 -> 2157199.193 and 1727865.312 -> 2055462.802; C68:D68 1385731.708 -> 1590486.45 and 1324734.33 -> 1474493.182; C76:D76 34837.38638 -> 40672.89651 (+16.8%) and 37197.90626 -> 43122.70342 (+15.9%); Main CEA!C118:D118 30.273944 -> 35.58612086 (+17.5%) and 27.9827803 -> 32.67354909 (+16.8%); Main CEA!B2 29.04817878 -> 34.02790432 (+17.1%). As the workbook stands, C33:D33 = 1 with C35:D35 = 0 gives C50:D50 = 0 while C49:D49 stay 341257.9022 and 311997.6089."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}

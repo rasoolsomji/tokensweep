@@ -1,0 +1,82 @@
+{
+  "id": "main-cea-c65-counterfactual-drops-delay-year",
+  "snapshot": "ee407bd4a00e",
+  "unit": "main-cea-r0053-r0100",
+  "category": "logic-slip",
+  "cells": [
+    "Main CEA!C65:D65",
+    "Main CEA!C71:D72"
+  ],
+  "claim": "The counterfactual scenario covers one year less than the intervention scenario: its scale-up starts C36 = 1 year late and row 65 shortens its later period to 4 years, but the year before its scale-up, when women are still screened at the current rate, is not counted anywhere, so one year of ordinary screening and treatment is credited to the grant.",
+  "evidence": [
+    {
+      "cell": "Main CEA!C41",
+      "value": 5
+    },
+    {
+      "cell": "Main CEA!C37",
+      "value": 5
+    },
+    {
+      "cell": "Main CEA!C36",
+      "value": 1
+    },
+    {
+      "cell": "Main CEA!C58",
+      "formula": "=C41"
+    },
+    {
+      "cell": "Main CEA!C65",
+      "formula": "=C37-C36"
+    },
+    {
+      "cell": "Main CEA!C50",
+      "formula": "=C$41*(C$33*C$35*C48 + (1-C$33)*C49)"
+    },
+    {
+      "cell": "Main CEA!C68",
+      "formula": "=C$65*(C$34*C$35*C66 + (1-C$34)*C67)"
+    },
+    {
+      "cell": "Main CEA!C67",
+      "formula": "=C$18*C$13"
+    },
+    {
+      "cell": "Main CEA!C67",
+      "value": 341257.9022
+    },
+    {
+      "cell": "Main CEA!C71",
+      "formula": "=C61+C68"
+    },
+    {
+      "cell": "Main CEA!C72",
+      "formula": "=C62+C69"
+    },
+    {
+      "cell": "Main CEA!C75",
+      "formula": "=C53-C71"
+    }
+  ],
+  "expected": "Both scenarios should cover the same ten years. The counterfactual total should include the C36 years before its scale-up begins, at the current screening rate (row 67) and the counterfactual treatment rate.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!C71:D71",
+      "formula": "=C61+C68+C$36*C67"
+    },
+    {
+      "cell": "Main CEA!C72:D72",
+      "formula": "=C62+C69+C$36*C67*C$25*C$28"
+    }
+  ],
+  "explanation": "Intervention scenario: rows 42 to 45 cover the grant period of C41 = 5 years and rows 48 to 51 a further 5 years (row 50 is labelled 'years 6-10'), ten years in all. Counterfactual scenario: rows 58 to 62 cover a scale-up of the same 5 years (C58 = C41), and rows 65 to 69 cover C65 = C37 - C36 = 4 further years, nine years in all. The note on row 65 gives the intention: the later the counterfactual scale-up, 'the fewer years of benefits in the counterfactual we model here'. That is right for the benefits of the scaled-up programme. But rows 61 and 68 count all screening, including screening at today's rate in the branch where the dual test is never adopted (rows 60 and 67), and that screening happens in every year whatever the delay. The year the counterfactual spends waiting to start is a year at the current rate in both branches, and no row holds it. The effect is that rows 75 and 76 ('increase ... relative to counterfactual') include one full year of current screening and treatment. A test that removes everything the grant does shows it: with the chance of adoption set to 0 in both scenarios (C33:D33 and C34:D34) and the intervention treatment rate set equal to the counterfactual one (C24 = 0.45, D24 = 0.443), the two scenarios are the same world, yet the model reports 341,257.9 additional women screened in Zambia, exactly C67, one year at the current rate, and 4,607 additional women treated, and a cost-effectiveness of 2.65 times cash for Zambia and 3.44 for Cameroon. With the proposed formulas the same test gives exactly 0 in C75:D76. I looked for a reading under which the nine-year counterfactual is deliberate. The note on row 65 speaks of years of benefits, not of removing baseline screening; nothing on rows 58 to 72 says the horizon is meant to differ; and a comparison of scenarios over unequal periods cannot be what rows 75 and 76 are meant to show. The correction adds the waiting years to the totals in rows 71 and 72; the same result follows from adding C$36*C67 inside row 68. The Liberia model this workbook cites (sources/17ivGP0KAT) is built year by year and has no equivalent row, so it neither supports nor contradicts the construction.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with the proposed formulas in C71:D72: Main CEA!C71:D71 3293320.184 -> 3634578.087 and 3086956.969 -> 3398954.578; C72:D72 44459.82249 -> 49066.80417 and 62222.24814 -> 68511.02795; C75:D75 482737.3808 -> 141479.4786 and 554806.9288 -> 242809.3199; C76:D76 34837.38638 -> 30230.4047 (-13.2%) and 37197.90626 -> 30909.12646 (-16.9%); cost-effectiveness Main CEA!C118:D118 30.273944 -> 26.100322 (-13.8%) and 27.9827803 -> 23.01588735 (-17.7%); overall Main CEA!B2 29.04817878 -> 24.45015936 (-15.8%). Null test as the workbook stands (C33:D33 = 0, C34:D34 = 0, C24 = 0.45, D24 = 0.443): C75:D75 = 341257.9022 and 311997.6089, C76:D76 = 4606.98168 and 6288.779804, C118:D118 = 2.651233942 and 3.444504892; with the proposed formulas C75:D76 are 0."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
