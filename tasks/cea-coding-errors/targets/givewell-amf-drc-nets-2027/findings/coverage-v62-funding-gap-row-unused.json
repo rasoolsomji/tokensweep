@@ -1,0 +1,38 @@
+{
+  "id": "coverage-v62-funding-gap-row-unused",
+  "snapshot": "9d5ea519462f",
+  "unit": "coverage-r0001-r0053",
+  "category": "other",
+  "cells": [
+    "Coverage!V62:AH62",
+    "Coverage!V61:AH61",
+    "Inputs!V116:AH116"
+  ],
+  "claim": "Coverage row 61 ('Adjustment for funding gaps for routine ITN distribution', pulled from Inputs row 116) is read by no formula: Coverage!V62:AH62, the routine-channel coverage rate built from the other rows of the same block, leaves it out, so the adjustments entered in Inputs!V116:AH116 can never affect a result. Row 62 should also multiply by (1+V61).",
+  "evidence": [
+    {"cell": "Coverage!E61", "value": "Adjustment for funding gaps for routine ITN distribution"},
+    {"cell": "Coverage!V61", "formula": "=Inputs!V116"},
+    {"cell": "Inputs!V116", "value": 0},
+    {"cell": "Coverage!E62", "value": "Effective ITN coverage rate from routine channels among people under age 5"},
+    {"cell": "Coverage!V62", "formula": "=V53*V56*V57*V58*(1+$H59)*V60"},
+    {"cell": "Coverage!K61", "formula": "=Inputs!K116"},
+    {"cell": "Inputs!K116", "value": "-"},
+    {"source": "1-tQ7d5CMN", "cell": "Routine coverage!E53", "value": "Adjustment for funding gaps for routine ITN distribution"},
+    {"source": "1-tQ7d5CMN", "cell": "Routine coverage!J53", "formula": "=(J52/3)-1"},
+    {"source": "1-tQ7d5CMN", "cell": "Routine coverage!Q53", "value": 0}
+  ],
+  "expected": "The funding-gap adjustment entered for each location should scale that location's routine-channel coverage, in the same way the neighbouring adjustment in row 59 does: Coverage!V62:AH62 = V53*V56*V57*V58*(1+$H59)*V60*(1+V61).",
+  "proposed_fix": [
+    {"cell": "Coverage!V62:AH62", "formula": "=V53*V56*V57*V58*(1+$H59)*V60*(1+V61)"}
+  ],
+  "explanation": "The block 'Effective coverage provided by ITNs received through routine channels' (Coverage rows 56 to 62) lists six ingredients and then their product in row 62. Row 62 multiplies rows 53, 56, 57, 58, (1 + row 59) and 60. Row 61, the last ingredient listed, is the only one it does not use, and trace.py reports 'read by 0 cell(s)' for Coverage!V61 and for Coverage!K61; Inputs!V116 is read only by Coverage!V61. So Inputs row 116 is an input wired to nothing. The row is a real parameter, not decoration: Inputs!AK116 cites 'GW's analysis of routine ITN coverage', and in that workbook (sources/1-tQ7d5CMN) the last row, with the same label, computes the adjustment as (years of routine distribution funded / 3) - 1, a proportional reduction of the kind the model applies as (1 + adjustment). The current numbers do not move because the thirteen entered values (V:AH, the Nigerian states) are all 0, matching the cited workbook's Q53:AD53. Columns H:U of Inputs row 116 hold dashes, so the corrected formula is proposed for V:AH only: filled into K62 as things stand it returns #VALUE! (checked with recalc.py), because (1+'-') is not a number. What I checked to rule out intent: there is no note on Coverage rows 61 or 62 or on Inputs row 116; nothing else in the workbook mentions funding gaps (searched the views); Main CEA, Simple CEA and LeverageFunging do not read the row. The sister general nets model (targets/givewell-itn-2026) has the same unused row, so the omission came with the template rather than being introduced here. One further observation, which I am not asserting as an error: the cited workbook computes -24% for DRC (Routine coverage!J53), while this model's DRC cells Inputs!K116:M116 hold a dash although the model takes DRC's ANC and EPI figures (Inputs!K107, K108) from rows 17 and 30 of the same workbook. Whether the DRC adjustment was left out on purpose I cannot tell from the workbook; I have left that as a handoff for the Inputs rows. Rows 61 and 62 lie just outside the unit I audited (they belong to coverage-r0055-r0090): I reached them by following what reads Coverage row 53.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today. (a) Input changed, formula as is: recalc.py --set 'Inputs!V116=-0.24' leaves Coverage!V62 at 0.1008209973, Coverage!V71 at 0.1867400086 and Main CEA!V239 at 17.07764648. (b) Correction only: --set 'Coverage!V62:AH62==V53*V56*V57*V58*(1+$H59)*V60*(1+V61)' leaves Coverage!V62:AH62 and Main CEA!V239:AH239 unchanged (V239 17.07764648). (c) Correction plus Inputs!V116=-0.24: Coverage!V62 0.1008209973 -> 0.07662395798, Coverage!V71 0.1867400086 -> 0.1625429692, Main CEA!V239 17.07764648 -> 17.79775144 (+4.22%). For scale only, if the cited workbook's DRC value were entered (Inputs!K116:M116=-0.24) and K62:M62 given the same factor: Main CEA!K239 15.47104338 -> 16.23428303 (+4.93%), L239 17.03192501 -> 17.74476171, M239 13.4441615 -> 14.12866913."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "durability-e29-note-names-guinea",
+  "snapshot": "9d5ea519462f",
+  "unit": "coverage-r0001-r0053",
+  "category": "label-mismatch",
+  "cells": [
+    "Durability!E29",
+    "Durability!H29"
+  ],
+  "claim": "The note on Durability!E29 says H29 uses 'the calculated figure for Guinea' because Guinea's durability estimates are the cross-country analysis, but H29 is =N25 and column N is Ghana in this workbook; Guinea is column O and holds a different figure. The formula's value is the cross-country one, so the note should name Ghana (and stop describing Guinea's estimates as the cross-country analysis).",
+  "evidence": [
+    {"cell": "Durability!H29", "formula": "=N25"},
+    {"cell": "Durability!N2", "value": "Ghana"},
+    {"cell": "Durability!O2", "value": "Guinea"},
+    {"cell": "Durability!N25", "value": 0.8467201214},
+    {"cell": "Durability!O25", "value": 0.8494875201},
+    {"cell": "Durability!J25", "value": 0.8467201214},
+    {"cell": "Durability!R25", "value": 0.8467201214},
+    {"cell": "Durability!U25", "value": 0.8467201214}
+  ],
+  "expected": "The note on E29 should say that the cell uses the calculated figure for Ghana, one of the locations given the cross-country durability estimates. H29 stays =N25.",
+  "proposed_fix": [],
+  "explanation": "Durability!H29 supplies the ITN physical-protection figure from which H30 derives the trial nets' figure; H30 feeds Coverage!H13 and so the effective coverage difference in the trials (Coverage!H18, read by Main CEA!H78). H29 has no column of its own to draw on, so it borrows one location's value, and the note on E29 explains which: 'For this parameter, we use the calculated figure for Guinea for pragmatic reasons. Our Guinea durability estimates represent our analysis of ITN durability across countries because we have not seen any ITN durability studies specific to Guinea.' The formula is =N25. Row 2 puts Ghana in column N and Guinea in column O, and the two differ: N25 = 0.8467201214, O25 = 0.8494875201. Which side is out of date? The note's stated reason is to use the cross-country analysis, and in this workbook that is what column N holds, not column O: the note on Inputs!C100 lists Côte d'Ivoire, Ghana, South Sudan and Zambia as the locations given 'average ITN durability estimates across all durability studies', and Durability!J25, N25, R25 and U25 (those four locations) are identical, while Guinea's inputs differ from them (for example Inputs!O40 = 0.0259914021 against N40 = 0.02960350528). The sister general nets model (targets/givewell-itn-2026) points the same cell at its Zambia column, gets the identical 0.8467201214, and its note says the cell should be repointed to another location that uses the cross-country analysis if Zambia is ever given country-specific estimates. The wording here matches an older state of the analysis: in the durability workbook listed in the Key (sources/1oWWZ727cs, tab 'CEA Inputs'), there is an 'All countries' column and a Guinea column, and in the rows I read (4 to 17, attrition and cause of loss) the Guinea column holds only dashes, that is, no country-specific studies. So the formula does what the note's reasoning asks and the note names the wrong country and misdescribes Guinea's current estimates: a stale note, which I file as a label mismatch with no numeric effect. If instead the authors meant the cell to follow Guinea (H29 = O25), the effect is given under impact. Row 29 is outside the unit I audited (it belongs to durability-r0001-r0065): I reached it by following Coverage!H13 to Durability!H30.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the note changes under the reading given above. For the other reading, recalc.py --set 'Durability!H29==O25': Durability!H29 0.8467201214 -> 0.8494875201, Durability!H30 0.8978134143 -> 0.8996583468, Coverage!H18 0.6005833053 -> 0.6018174545, and every location's result falls by between 0.215% (Main CEA!AF239 5.714369176 -> 5.702103569) and 0.337% (Main CEA!L239 17.03192501 -> 16.97450327); Main CEA!K239 15.47104338 -> 15.42196267."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

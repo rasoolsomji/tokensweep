@@ -1,0 +1,31 @@
+{
+  "id": "coverage-f4-unit-reads-empty-row",
+  "snapshot": "9d5ea519462f",
+  "unit": "coverage-r0001-r0053",
+  "category": "wrong-reference",
+  "cells": [
+    "Coverage!F4"
+  ],
+  "claim": "Coverage!F4, the unit cell of the row that repeats the final cost-effectiveness estimate, reads 'Main CEA'!F254, an empty cell on a section-heading row, while the rest of the row (H4:AH4) reads Main CEA row 239. It should be ='Main CEA'!F239, which holds the unit 'xbenchmark', as the same cell does on the other tabs.",
+  "evidence": [
+    {"cell": "Coverage!F4", "formula": "='Main CEA'!F254"},
+    {"cell": "Coverage!H4", "formula": "='Main CEA'!H239"},
+    {"cell": "Main CEA!F239", "value": "xbenchmark"},
+    {"cell": "Inputs!F4", "formula": "='Main CEA'!F239"},
+    {"cell": "Durability!F4", "formula": "='Main CEA'!F239"}
+  ],
+  "expected": "Coverage!F4 = 'Main CEA'!F239, showing 'xbenchmark'.",
+  "proposed_fix": [
+    {"cell": "Coverage!F4", "formula": "='Main CEA'!F239"}
+  ],
+  "explanation": "Row 4 of each model tab repeats the headline result from Main CEA row 239, with the unit in column F. On Coverage, H4:AH4 read 'Main CEA'!H239 onwards, but F4 reads row 254 of column F. trace.py shows that Main CEA row 254 is the heading 'Counterfactual program outputs' and that F254 is empty, so the unit cell on Coverage is blank. The same cell on Malaria mortality, Insecticide resistance, Durability, LeverageFunging and Inputs is ='Main CEA'!F239 and shows 'xbenchmark' (read from snapshot/cells for each tab); Main CEA!F4 is =F239. The reference looks like one that was not moved when rows were added to Main CEA. Nothing reads Coverage!F4, and the sister general nets model has the same stale reference, so it came with the template.",
+  "impact": {
+    "size": "none",
+    "basis": "A display cell that nothing reads. recalc.py --set \"Coverage!F4=='Main CEA'!F239\": Coverage!F4 '' -> xbenchmark; Main CEA!K239 stays 15.47104338."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
