@@ -20,13 +20,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Helen Keller spending!K150` | [The K150 note calls the Nigerian budget comparison-only, yet K151 and K152 set the regional management shares used in FY25 and FY26 cost estimates.](#helen-keller-spending-k150-budget-used-in-allocation) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Summary!L10:L11, Summary!R10:R11, Summary!AE11, Summary!AF10` | [The Nigerian projection notes still describe a 2022–23 baseline, while the national change they apply uses expenses and supplements through mid-2024.](#summary-l10-nigeria-baseline-period) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!H146, Supplements delivered!H145` | [The note explaining imputed survey coverage for Diffa is on Dosso's H146, while Diffa's H145 has only the standard survey citation.](#supplements-delivered-h146-diffa-note-on-dosso) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Supplements delivered!I122` | [The note on I122 says only one Niger coverage survey was available for 2022–23, but its median includes separate second-round surveys from both years.](#supplements-delivered-i122-stale-survey-count) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!L161` | [The Nigeria 2022 block cites a Mali survey in L161 where the population and administrative coverage notes identify the October 2023 annual report.](#supplements-delivered-l161-mali-source-in-nigeria) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!D7, Supplements delivered!D19, Supplem` | [The five notes say children reached in unsupported regions determine the cost allocation, but the allocation uses target populations before applying coverage.](#supplements-delivered-d7-allocation-uses-target-population) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!E15:E27` | [All 13 distinct population entries for Burkina Faso round 2 in 2022 cite the same three source cells D30–D32.](#supplements-delivered-e15-short-population-citation) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplements delivered!E97:E102` | [The source notes for all three Mali regional populations cite one cell per round, K3 for the first and K4 for the second, although each round has three distinct counts.](#supplements-delivered-e97-mali-regional-source-cells) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Nigeria (national)!C13, Nigeria (national)!C18` | [Nigeria's national other-cost rows use the full country totals, so any spending recorded under subagreements would also be added separately as grants in C15 and C20.](#nigeria-national-c13-grants-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Madagascar!B17` | [Madagascar B17 describes grants in Kenya while C17 totals the Madagascar column of the spending table.](#madagascar-b17-grants-labelled-kenya) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Supplements delivered!I122` | [The note on I122 says only one Niger coverage survey was available for 2022–23, but its median includes separate second-round surveys from both years.](#supplements-delivered-i122-stale-survey-count) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -364,6 +364,29 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Checked the Niger 2023 round 2 rows in snapshot/cells and their notes. Column D reads Agadez in row 144, Diffa in row 145 and Dosso in row 146. One note is shared by H144, H145 and H147 to H151: the plain citation of the Niger S2 2023 survey, Table 16, p. 37. H146 alone has a different note, which begins 'Note: Diffa was not included in the coverage survey for security reasons (p. 9), but we assume the same coverage as in the other non-Niamey regions'. So the explanation that a region's coverage is imputed sits on Dosso's cell, and Diffa's own cell, one row up, carries the ordinary citation as if 0.86 had been measured there. Both cells hold 0.86, so no number is affected, but the reader of H145 is not told that its value is an assumption, and the reader of H146 is told something about another region. I looked for a way the placement could be intended: the note names Diffa explicitly, row labels are unambiguous, and nothing else on row 146 concerns Diffa. A row was presumably inserted or the regions reordered after the note was written (in the 2022 round 2 block above, Diffa also sits between Agadez and Dosso). The note should move to H145 and H146 should take the shared citation. Category and impact (none) are right.
 
+### supplements-delivered-i122-stale-survey-count
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!I122`
+
+**Claim.** The note on I122 says only one Niger coverage survey was available for 2022–23, but its median includes separate second-round surveys from both years.
+
+**Evidence.**
+
+- `Supplements delivered!I122`: `=IF(H122="No coverage survey",MEDIAN(H$122:H$159),H122)`
+- `Supplements delivered!M128`: `value 'Helen Keller Intl, post-event coverage survey report, Niger round 2 2022 (translation)'`
+- `Supplements delivered!M144`: `value 'Helen Keller Intl, PECS Niger, S2 2023, Table 16, p. 37'`
+- `Supplements delivered!H128`: `value 0.913`
+- `Supplements delivered!H144`: `value 0.86`
+- `Supplements delivered!H151`: `value 0.77`
+
+**Expected.** Update I122's note to identify both survey rounds and retain any qualification about uncertainty.
+
+**Explanation.** The previous cost workbook 17STqrH5qj has the same one-survey note at I75. Its Niger block ends at 2023 round one. The current block also includes the second round of 2023. M128 and M144 identify two distinct surveys. H128 and H130:H135 use the 2022 pooled result, while H144:H151 use the 2023 report and include an imputation for Diffa. Both rounds lie inside I122's median. The count is wrong even treating each pooled regional result as a single survey.
+
+**Impact basis.** Only note text changes. recalc.py gives I122 = 0.86, Niger!C25 = 27502614.55 and Summary!J13 = 0.4866138955. No transfer changes.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I listed columns A to D, H and I for the whole Niger block (rows 122 to 159) from snapshot/cells. Column H holds survey results in two groups: rows 128 and 130 to 135 (2022 round 2) at 0.913, whose notes cite the Niger round 2 2022 survey report, and rows 144 to 151 (2023 round 2) at 0.86, with 0.77 for Niamey, whose notes cite a different document, the Niger S2 2023 survey (Table 16, p. 37). Every other row says 'No coverage survey' and takes the median of H122:H159, which is 0.86 and so is set by the 2023 survey. The note on I122 says the estimate is especially uncertain 'because we only have one coverage survey from the 2022-23 period'. Both surveys fall in 2022 to 2023, so the count is out of date. The earlier version of this workbook in sources/17STqrH5qj shows how: its Niger block (rows 75 onward) ends at 2023 round 1 and contains only the 2022 round 2 results at 0.913, and its I75 carries the identical sentence. The 2023 S2 survey was added to the block afterwards and the note was not revisited. I looked for a reading that saves the note (one survey per year, or 'one' meaning one usable survey) and neither fits: it says one for the two-year period, and both surveys feed the median. Category and impact (none) are right; the note should name both rounds, and the authors can decide whether the remark about particular uncertainty still applies.
+
 ### supplements-delivered-l161-mali-source-in-nigeria
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!L161`
@@ -524,25 +547,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The July 2023 to June 2024 finance table separates Kenya (H4) from Madagascar (I4). The nonzero entries in I16:I22 sum to 347908, whereas H16:H22 sum to 2219. C18 and C19 use I for the rest of Madagascar spending, and C20 includes C17 in the Madagascar total. No other location template calls these Kenya grants, and no note indicates an intentional cross-country allocation.
 
 **Impact basis.** Only the B17 text changes. recalc.py gives C17 = 347908, C20 = 1250302.597, C33 = 0.783306434 and Summary H13 = 0.8289748553. The formulas and the value copied to vitamin A Inputs N18 are unaffected.
-
-### supplements-delivered-i122-stale-survey-count
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplements delivered!I122`
-
-**Claim.** The note on I122 says only one Niger coverage survey was available for 2022–23, but its median includes separate second-round surveys from both years.
-
-**Evidence.**
-
-- `Supplements delivered!I122`: `=IF(H122="No coverage survey",MEDIAN(H$122:H$159),H122)`
-- `Supplements delivered!M128`: `value 'Helen Keller Intl, post-event coverage survey report, Niger round 2 2022 (translation)'`
-- `Supplements delivered!M144`: `value 'Helen Keller Intl, PECS Niger, S2 2023, Table 16, p. 37'`
-- `Supplements delivered!H128`: `value 0.913`
-- `Supplements delivered!H144`: `value 0.86`
-- `Supplements delivered!H151`: `value 0.77`
-
-**Expected.** Update I122's note to identify both survey rounds and retain any qualification about uncertainty.
-
-**Explanation.** The previous cost workbook 17STqrH5qj has the same one-survey note at I75. Its Niger block ends at 2023 round one. The current block also includes the second round of 2023. M128 and M144 identify two distinct surveys. H128 and H130:H135 use the 2022 pooled result, while H144:H151 use the 2023 report and include an imputation for Diffa. Both rounds lie inside I122's median. The count is wrong even treating each pooled regional result as a single survey.
-
-**Impact basis.** Only note text changes. recalc.py gives I122 = 0.86, Niger!C25 = 27502614.55 and Summary!J13 = 0.4866138955. No transfer changes.
 

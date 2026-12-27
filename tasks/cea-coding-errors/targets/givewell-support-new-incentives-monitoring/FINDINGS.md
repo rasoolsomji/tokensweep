@@ -16,7 +16,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Summary through Dec 2023!I18:J18` | [I18 and J18 count December 2023's 608,998 disbursements in their denominators despite a missing duplicate-enrollment rate in BA15.](#summary-i18-missing-december-as-zero) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Mid 2020 results !A73, Mid 2020 results !A76, Summary throug` | [The trial labels in A73 and A76 and the summary label in D26 describe sessions with any indirect vaccine stockout, but the series counts only sessions without a simultaneous direct vaccine stockout.](#mid-2020-results-a73-indirect-only-sessions) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Summary through Dec 2023!B19` | [The note on Summary through Dec 2023!B19 says all supply metrics exclude rotavirus even though the summary displays rotavirus stockouts and uses all-vaccine series that include rotavirus.](#summary-b19-rotavirus-exclusion-note) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Summary through Dec 2023!E8` | [The heading calls column E results during the trial even though E16 and E17 come entirely from a June–October 2020 survey conducted after the endline.](#summary-e8-post-trial-comparators) | 0 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Summary through Dec 2023!E8` | [The heading calls column E results during the trial even though E16 and E17 come entirely from a June–October 2020 survey conducted after the endline.](#summary-e8-post-trial-comparators) | 1 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -245,7 +245,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 ### summary-e8-post-trial-comparators
 
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Summary through Dec 2023!E8`
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Summary through Dec 2023!E8`
 
 **Claim.** The heading calls column E results during the trial even though E16 and E17 come entirely from a June–October 2020 survey conducted after the endline.
 
@@ -268,4 +268,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Changing the heading in recalc.py leaves E16 and E17 at 0.9737 and 0.0004, E38 at 0.0510856633 and E40:E42 at 0.03857350801, 0.009461426492 and 0.1295487627. I34 stays 0.6772192557 and source X37 stays 0.8509. No formula depends on this text.
 
 **Proposed fix.** `Summary through Dec 2023!E8` → `Historical comparison (period varies by indicator, including June–October 2020 for BCG scars and reports to June 3, 2020 for audits)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Checked from the snapshot. The heading of column E is 'Comparison: result during RCT', and its own note quotes the evaluation: the trial window ran from July 2018 to October 2019 and the endline survey from November 2019 to February 2020. E16 and E17 read 'Mid 2020 results '!C11 and C13, whose row labels say '% of infants surveyed from June 1 to October 8, 2020' (C11 is the sum of C49 and C50, labelled with the same survey dates). That survey began more than three months after the endline finished, so under any reading of 'during RCT' the two scar figures are post-trial. They are in fact from inside the period of the neighbouring column F ('March - December 2020'), and the note on F16 says New Incentives only began providing this metric in May 2020, so a trial-period figure for it cannot exist in this workbook. I looked for an acknowledgement and found none for these cells: there is no note on E16 or E17. The authors did write exactly such a note where they knew of the same problem, on E34 and E35 ('We use metrics from March - December 2020 as a representative period close to the time of the RCT'), which tells me a silent proxy on rows 16 and 17 is an oversight and not a convention. The note on C2 calls the whole 'Mid 2020 results' tab 'results from during the RCT', which is probably how the mislabelled comparison arose. On the rest of the finding: the audit figures behind E38 and E40:E42 are cumulative reports 'as of 3rd June 2020', which may largely fall within the trial, so I would not rest the claim on them, and the finding rightly does not. On the fix: renaming the column heading is more than is needed; a note on E16:E17 like the one on E34 would do. Category and impact (none) are right.
 
