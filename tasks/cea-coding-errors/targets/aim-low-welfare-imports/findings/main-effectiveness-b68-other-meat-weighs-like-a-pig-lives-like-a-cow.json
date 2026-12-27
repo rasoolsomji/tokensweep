@@ -1,0 +1,93 @@
+{
+  "id": "main-effectiveness-b68-other-meat-weighs-like-a-pig-lives-like-a-cow",
+  "snapshot": "373229c34bfd",
+  "unit": "main-effectiveness-r0040-r0081",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Main - Effectiveness!B68"
+  ],
+  "claim": "The stand-in animal for 'Other meat' changes between the two steps of its conversion. Its carcass weight is copied from pigs (B57 reads B58, 84.8 kg), but its lifespan is copied from cows (B68 reads B66, 1.96 years, against 0.43 years for pigs). Tonnes are therefore turned into a pig-sized number of animals, and each of those animals is then credited with a cow's length of life, which gives about four times the animal-years of either species taken consistently.",
+  "evidence": [
+    {
+      "cell": "Main - Effectiveness!A57",
+      "value": "Other meat"
+    },
+    {
+      "cell": "Main - Effectiveness!B57",
+      "formula": "=B58"
+    },
+    {
+      "cell": "Main - Effectiveness!C57",
+      "value": "Assuming equal to pigs due to time constraints"
+    },
+    {
+      "cell": "Main - Effectiveness!A68",
+      "value": "Other meat"
+    },
+    {
+      "cell": "Main - Effectiveness!B68",
+      "formula": "=B66"
+    },
+    {
+      "cell": "Main - Effectiveness!C68",
+      "value": "Assuming equal to cows due to time constraints"
+    },
+    {
+      "cell": "Main - Effectiveness!B58",
+      "value": 84.8
+    },
+    {
+      "cell": "Main - Effectiveness!B66",
+      "value": 1.957563313
+    },
+    {
+      "cell": "Main - Effectiveness!B69",
+      "value": 0.4326923077
+    },
+    {
+      "cell": "Main - Effectiveness!B56",
+      "formula": "=B60"
+    },
+    {
+      "cell": "Main - Effectiveness!B67",
+      "formula": "=B71"
+    },
+    {
+      "cell": "Main - Effectiveness!G63",
+      "formula": "=G17*1000/$B$57"
+    },
+    {
+      "cell": "Main - Effectiveness!G74",
+      "formula": "=G63*$B$68"
+    },
+    {
+      "cell": "Main - Effectiveness!G74",
+      "value": 1241598.382
+    },
+    {
+      "cell": "Main - Effectiveness!I74",
+      "value": 958836.6717
+    },
+    {
+      "cell": "Main - Effectiveness!I85",
+      "value": 18465064.26
+    }
+  ],
+  "expected": "One stand-in for both steps. With pigs for both (B68 = B69): 53,785 t / 84.8 kg x 0.433 years = 274,438 animal-years in scenario 1, not 1,241,598. With cows for both (B57 = B55): 320,999.",
+  "proposed_fix": [
+    {
+      "cell": "Main - Effectiveness!B68",
+      "formula": "=B69"
+    }
+  ],
+  "explanation": "The two notes each say what their own cell does ('equal to pigs' for weight, 'equal to cows' for lifespan, both 'due to time constraints'), but neither says why the species differs, and the other stand-in in the table does not behave this way: goats take both weight and lifespan from sheep (B56 reads B60, B67 reads B71). A heavy, short-lived animal and a light, long-lived one give similar animal-years per tonne (pigs 5.1, cows 6.0), but a light animal with a long life gives 23.1. 'Other meat' is 41,536 of the tonnes from non-agreement countries, so the mix matters most in scenario 3, where it supplies 5.2% of all animal-years as modelled and 1.2% when one species is used throughout. The fix shown keeps the pig weight and takes the pig lifespan; taking the cow weight instead gives almost the same result.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B68 set to =B69: Main - Key Outputs!C24 6.165300937 -> 6.08806444 (-1.25%), D24 -0.362%, E24 1.474602503 -> 1.414955851 (-4.04%), F24 -0.43%; the 'Other' share in scenario 3 (Main - Key Outputs!E12) 0.05192706932 -> 0.01196159922. With B57 set to =B55 instead: C24 -1.19%, E24 -3.85%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
