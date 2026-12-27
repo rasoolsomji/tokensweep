@@ -1,0 +1,39 @@
+{
+  "unit": "caseload-r0001-r0046",
+  "snapshot": "8163c9b56d62",
+  "completed": true,
+  "checked": "Every row of the three blocks. Dakoro and Mirriah: growth compounds at 3.7% from the 2023 column; total cases are the shared 25% of each department's own baseline population (rows 4 and 18) times its own growth row; SAM is total times the shared SAM share in row 10 and MAM the remainder; the three- and five-year averages take columns C:E and C:G of their own row. The counterfactual shares in I7, I13, I21 and I25 follow their notes (1/1.5 and 1/1.8, each x 1.1). Kaita: growth at 2.5%; SAM coverage without ALIMA is a tenth of coverage with it for three years, then plus five points a year; row 37 and row 40 divide coverage without by coverage with (row 40 by the capacity-adjusted coverage in row 46, as its label says); row 41 scales the 2021-22 caseload by growth and by coverage relative to the 2022 rate; row 43 is population x MAM prevalence ('Untreated mortality'!D156, 16.8%, the Nigeria MAM figure) x (ICF + 1) x growth x coverage; row 44 extends capacity at the year-3 growth rate; row 45 caps MAM at capacity less SAM; row 46 re-derives coverage with the same denominator as row 43. Two findings: row 42, and the years in the note on row 10.",
+  "not_checked": "Typed inputs from ALIMA files and emails that are not in sources: baseline populations, the 25% caseload share, the SAM share endpoints, the Kaita caseload, coverage paths and capacity figures, and the ICF of 3.6.",
+  "findings": [
+    "caseload-d42-adjustment-discards-row-41",
+    "caseload-j10-decline-years-2022-2026"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Caseload!F38",
+      "suspicion": "MAM coverage for year 4 extrapolates from the change between years 1 and 3 (E38-C38), while the SAM row extrapolates from years 2 and 3 (E35-D35).",
+      "why_dismissed": "MAM coverage is flat between years 2 and 3, so the SAM pattern would give no growth; the note says coverage is assumed to keep growing toward 75%. An ad hoc but stated guess, and G38 is typed."
+    },
+    {
+      "cells": "Caseload!J13, Caseload!J25",
+      "suspicion": "The notes on the MAM rows say 'To calculate the Percentage of SAM cases treated by ALIMA ...'.",
+      "why_dismissed": "A copied phrase in a note; the numbers in the same note (80%, 1/1.8) are the MAM ones and match the formula."
+    },
+    {
+      "cells": "Caseload!C23:G23",
+      "suspicion": "Mirriah's SAM cases use the SAM share typed in the Dakoro block (row 10).",
+      "why_dismissed": "The share is a national assumption from ALIMA, entered once and used for both departments."
+    },
+    {
+      "cells": "Caseload!C6, Caseload!C20, Caseload!C34",
+      "suspicion": "One year of growth takes a 2018-2022 average (or a 2022 figure) to 2023.",
+      "why_dismissed": "A simplification of at most a couple of percent in the base, applied alike to cases with and without ALIMA."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The picker could not list open pull requests (no GitHub login in this session), and the cycle could not be submitted as a pull request; it is left as a commit on its branch. The review picker reports nothing left for this model to review. Rows with a 'before adjustment' and 'after adjustment' pair where the second does not read the first beyond its first column would make a good mechanical lead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Agent SDK"
+  }
+}
