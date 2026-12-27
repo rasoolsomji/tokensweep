@@ -1,0 +1,45 @@
+{
+  "unit": "voi-assumptions-r0002-r0006",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "All of the tab (it has only rows 2 to 6). The four formulas B3:B6 traced reference by reference: each range runs C to T, which is every place column (4 countries, 14 Nigerian states), B3 and B5 are plain sums, B4 and B6 are averages weighted by the row 3 populations and divided by their sum. Recomputed all four from the cell file with a separate script: 56,805,232.75, 0.3982094239, 171,224.9723 and 28,284.85766, equal to the stored values. Readers: VOI_Priors_CEA rows 4, 7, 37 and 77 (40 columns each, all with $B$ anchors) read B3, B4, B5 and B6 respectively, each under the same row label; nothing else reads the tab. Followed the four numbers through column B of VOI_Priors_CEA rows 4 to 97 to check units: population in children against a cost per child (VOI!B25) in row 30, deaths over the same population in row 48, DALYs per 100,000 times population/100,000 in row 79. Entered values: column G (Bauchi) against Supplementary!B3:B5 and CEA!B7, which agree after rounding (1,679,356 / 10,840 / 67,666.7 / 0.4564839 against 1,679,355.625 / 10,838.598 / 67,666.678 / 0.456; the largest gap is 0.11%, on the share); VOI!B18:D22, typed in millions, against C3:F3 and the sum of G3:T3, which agree to every stored digit; the row 6 rate of each place against its row 5 deaths over row 3 population (the four countries all give 89 to 91 DALYs per death; the states spread from 71 to 121 because row 3 for states is GeoPoDe while the rates rest on IHME's own population, and at 90 DALYs per death the populations the rates imply are all between 0.74 and 1.26 times GeoPoDe's, so nothing suggests values pasted under the wrong state). whence.py on C3:T6: no row 3, 5 or 6 value matches any source; the three-digit shares in row 4 match only unrelated cells (vaccine coverage, cost shares), so sources/ does not hold this tab's data. unit.py --leads and pick.py --existing: nothing filed or handed off on these rows. No finding.",
+  "not_checked": "The 72 entered values against their cited origins (GBD 2019 population and results, the IHME ORT maps, GeoPoDe, MICS 2021 Table TC.3.3): none of these is in sources/, and the audit does not use the network. The hidden tab VOI3 was not read.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "VOI_assumptions!B5:B6",
+      "suspicion": "The main CEA scales Bauchi's population, deaths and DALY rate by 0.9 (Supplementary!C3:C5, 'adjustment for fluctuations in burden/population estimates'); the aggregate here uses the unadjusted GBD 2019 figures, including Bauchi's own in column G. Population and deaths cancel in the mortality rate, but the DALY rate does not: 0.9 on B6 moves VOI_Priors_CEA!B159 from 0.7146 to 0.7113 (-0.46%) and VOI!B89 from 20.02 to 19.70 (-1.6%).",
+      "why_dismissed": "The note on Supplementary!C2 presents the adjustment as a judgement about the Bauchi estimates; nothing in the workbook says it was meant to carry over to the other places, so this is a modelling choice I cannot show to be unintended."
+    },
+    {
+      "cells": "VOI_assumptions!C4:T4",
+      "suspicion": "Row 4 mixes two measures: any oral rehydration therapy (ORS or recommended home fluids, 2017) for the four countries and any ORS (MICS 2021) for the states.",
+      "why_dismissed": "The note on U4 and the two source columns say so openly."
+    },
+    {
+      "cells": "VOI_assumptions!G4",
+      "suspicion": "Bauchi's share is 0.456 here and 0.4564839 in CEA!B7:C7, both citing the same MICS table.",
+      "why_dismissed": "Rounding of an entered value (0.11%); as one of 18 weighted terms it moves B4 by under 0.01%."
+    },
+    {
+      "cells": "VOI_assumptions!B4",
+      "suspicion": "The treated share is weighted by under-five population, not by diarrhoea cases, and B4 anchors its ranges with $ while B6 does not.",
+      "why_dismissed": "The weighting is a modelling choice that matches B6; the anchoring makes no difference in a single cell that is not filled across."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "VOI!B18:D22",
+      "note": "These are typed copies, in millions, of VOI_assumptions!C3:F3 and of the sum of G3:T3. They agree today to every stored digit, but nothing links them: doubling VOI_assumptions!L3 (Kano) moves VOI_assumptions!B3 by 6.1% and VOI!B89 by -11.9% through VOI_Priors_CEA, while VOI!B22, B24 and B27 stay as they are. I did not file it: both places cite the external data in their own right, and the two agree."
+    },
+    {
+      "cells": "VOI!B24:D27",
+      "note": "VOI!B25 is a cost per child of Bauchi's adjusted population (CEA!C32/CEA!C4, where C4 is 0.9 times the GeoPoDe figure), and row 27 multiplies it by the unadjusted populations of rows 18 to 22 (which include Bauchi's unadjusted 1.68 million inside row 22). If the 0.9 was meant to hold for every place, yearly funding is overstated by a ninth: putting 0.9 into row 24 takes VOI!B27 from 27.98 to 25.18 and VOI!B89 from 20.02 to 18.82 (-6%). I could not tell from the workbook whether the mixed basis is intended; VOI!F25 calls the cost per child 'a simplifying assumption'."
+    }
+  ],
+  "feedback": "The unit was assigned to me, so I did not run the picker to choose it. For a tab like this one, made entirely of pasted external data, sources/ has nothing to compare against; a line in the target README saying so would save the whence.py pass.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

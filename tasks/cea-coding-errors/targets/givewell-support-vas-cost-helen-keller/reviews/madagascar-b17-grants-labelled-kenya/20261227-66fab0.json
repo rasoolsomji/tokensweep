@@ -1,0 +1,37 @@
+{
+  "finding": "madagascar-b17-grants-labelled-kenya",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. Madagascar!B17 is the only cell in any location tab that names Kenya; the same row in every other location tab names the tab's own place, and B12, B18, B20 and B22 of this tab all say Madagascar. C17 sums column I of the July 2023 to June 2024 finance table, whose header I4 is Madagascar (Kenya is H4). I tested the opposite reading, that the label is right and the formula reads the wrong column, and it fails: I16:I22 sum to 347,908 and C18 takes I5:I15 plus I24 = 765,255, which together are 1,113,163, exactly the Madagascar total in I25; C19 allocates regional costs on I25; C25 sums the Madagascar rows of Supplements delivered (J276:J291, block headed Madagascar in A276); and Summary column H, headed Madagascar, reads this tab. Kenya's own sub-agreement lines H16:H22 sum to 2,219, there is no Kenya tab, and neither the notes on the Madagascar tab nor those on rows 1 to 27 of the finance table mention grants for one country being booked under the other. So the formula is right and the label is a leftover, most likely from the template this tab was copied from. Category label-mismatch and impact none are right: the fix is to the text only.",
+  "impact_check": "recalc.py --watch gives Madagascar!C17 = 347908, C18 = 765255, C19 = 137139.5972, C20 = 1250302.597, C33 = 0.783306434 and Summary!H13 = 0.8289748553; correcting the label changes none of them. For contrast, pointing C17 at the Kenya column (=SUM('Helen Keller spending'!$H$16:$H$22)) would take C17 to 2219, C20 to 904613.5972 and Summary!H13 to 0.6257072932 (-24.5%), which is why it matters that the label, not the formula, is the wrong side.",
+  "evidence": [
+    {
+      "cell": "Madagascar!B17",
+      "value": "Helen Keller's mid 2023-mid-2024 actual expenses on government grants for program implemenation in Kenya"
+    },
+    {
+      "cell": "Madagascar!C17",
+      "formula": "=SUM('Helen Keller spending'!$I$16:$I$22)"
+    },
+    {
+      "cell": "Madagascar!C18",
+      "formula": "=SUM('Helen Keller spending'!$I$5:$I$15,'Helen Keller spending'!$I$24)"
+    },
+    {
+      "cell": "Helen Keller spending!I4",
+      "value": "Madagascar"
+    },
+    {
+      "cell": "Helen Keller spending!I25",
+      "value": 1113163
+    },
+    {
+      "cell": "Summary!H7",
+      "value": "Madagascar"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
