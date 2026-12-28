@@ -1,0 +1,36 @@
+{
+  "unit": "mortality-r0001-r0032",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read every row 1:32. The top block (rows 4 to 15) turns the trial's figures into two points: under-5 mortality with and without the programme (5.7% and 5.7% x (1-45%) = 3.1%) and consumption per person for non-recipients (household consumption over household size) and recipients (that plus the transfer per member times the propensity to consume, spread over the 1.5 years to follow-up). Rows 18 and 19 repeat those four cells. Rows 20 to 32 look up, for thirteen countries, the survey year, mean daily consumption (times 365) and the under-5 mortality rate for that year. By script for all thirteen: the country occurs once in the World Bank table and once in the UNICEF table (which holds median estimates only), the consumption figure equals the table's mean times 365, the year is the survey year rounded, and the mortality figure is the UNICEF value for that country and year over 1,000. Uganda's survey year is 2016.5, which the sheet rounds up to 2017 and reads the 2017 rate accordingly. The household size in B10 is Kenya's, from Baseline. Nothing reads this tab (README).",
+  "not_checked": "The trial figures typed in rows 4 to 13 were compared with the quotations beside them only; the papers are not in sources/. The pasted World Bank and UNICEF tables were not checked against their sources.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Mortality!B20:C32",
+      "suspicion": "The MATCH searches WB!C70:C524 while the INDEX range is rows 70 to 114, so a country first found below row 114 would index outside the range.",
+      "why_dismissed": "None of the thirteen names occurs in column C below row 114, and each is found within rows 70 to 114; a mismatch of ranges with no effect."
+    },
+    {
+      "cells": "Mortality!E19",
+      "suspicion": "An unlabelled cell compares recipients' mortality with Kenya's national rate (row 23), not with the control group's.",
+      "why_dismissed": "A side calculation in a sense-check tab; nothing reads it and nothing says it should be anything else."
+    },
+    {
+      "cells": "Mortality!B13",
+      "suspicion": "Follow-up timing is typed as 1.5 years while the quotation beside it gives a median of 19 months (1.58).",
+      "why_dismissed": "A rounding within the stated 12 to 27 month range."
+    },
+    {
+      "cells": "Mortality!C18:C19",
+      "suspicion": "The trial's consumption is in PPP dollars of the trial years while the header says 2017 PPP.",
+      "why_dismissed": "A finding already filed on the Baseline tab (baseline-b21-price-year-not-2017) covers the price-year question for the same trial figure; here it affects only a comparison that nothing reads."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
