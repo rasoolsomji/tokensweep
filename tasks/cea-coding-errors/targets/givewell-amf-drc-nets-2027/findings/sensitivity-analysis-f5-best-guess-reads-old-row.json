@@ -1,0 +1,109 @@
+{
+  "id": "sensitivity-analysis-f5-best-guess-reads-old-row",
+  "snapshot": "9d5ea519462f",
+  "unit": "sensitivity-analysis-r0001-r0040",
+  "category": "wrong-reference",
+  "cells": [
+    "Sensitivity analysis!F5",
+    "Sensitivity analysis!R5",
+    "Sensitivity analysis!U5",
+    "Sensitivity analysis!X5",
+    "Sensitivity analysis!AA5",
+    "Sensitivity analysis!AD5",
+    "Sensitivity analysis!AG5"
+  ],
+  "claim": "The best-guess cost-effectiveness cells for seven locations on Sensitivity analysis still read row 203 of Main CEA, which was the final cost-effectiveness row in the earlier model and is a heading row in this one, and from Guinea onward they also read the earlier model's columns, so all seven are blank.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!A5",
+      "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet)"
+    },
+    {
+      "cell": "Sensitivity analysis!F5",
+      "formula": "='Main CEA'!I203"
+    },
+    {
+      "cell": "Main CEA!D203",
+      "value": "Confidence in funds being used for intended purpose"
+    },
+    {
+      "cell": "Main CEA!E239",
+      "value": "Cost-effectiveness in terms of multiples of our benchmark"
+    },
+    {
+      "cell": "Sensitivity analysis!L5",
+      "formula": "='Main CEA'!K4"
+    },
+    {
+      "cell": "Sensitivity analysis!L5",
+      "value": 15.47104338
+    },
+    {
+      "cell": "Sensitivity analysis!R2",
+      "value": "Guinea"
+    },
+    {
+      "cell": "Sensitivity analysis!R5",
+      "formula": "='Main CEA'!L203"
+    },
+    {
+      "cell": "Main CEA!L3",
+      "value": "Ituri"
+    },
+    {
+      "cell": "Main CEA!O2",
+      "value": "Guinea"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Sensitivity analysis!F5",
+      "formula": "='Main CEA'!I203"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Main CEA!E203",
+      "value": "Cost-effectiveness in terms of multiples of our benchmark"
+    }
+  ],
+  "expected": "Each cell reads its own location's final cost-effectiveness in row 239 of Main CEA (or row 4, as the DRC cell does).",
+  "proposed_fix": [
+    {
+      "cell": "Sensitivity analysis!F5",
+      "formula": "='Main CEA'!I239"
+    },
+    {
+      "cell": "Sensitivity analysis!R5",
+      "formula": "='Main CEA'!O239"
+    },
+    {
+      "cell": "Sensitivity analysis!U5",
+      "formula": "='Main CEA'!P239"
+    },
+    {
+      "cell": "Sensitivity analysis!X5",
+      "formula": "='Main CEA'!Q239"
+    },
+    {
+      "cell": "Sensitivity analysis!AA5",
+      "formula": "='Main CEA'!R239"
+    },
+    {
+      "cell": "Sensitivity analysis!AD5",
+      "formula": "='Main CEA'!S239"
+    },
+    {
+      "cell": "Sensitivity analysis!AG5",
+      "formula": "='Main CEA'!T239"
+    }
+  ],
+  "explanation": "Row 5 of Sensitivity analysis is the model's best-guess cost-effectiveness for each location, and the results rows below are written as that figure times one plus a percentage change from the simulation. The DRC cell reads Main CEA!K4, DRC's final estimate (15.47). The cells for Chad, Guinea, the two Nigerian groups, South Sudan, Togo and Uganda read row 203 of Main CEA: I203, L203, M203, O203, P203, Q203 and R203. In the earlier nets model (1VEtie59Tg in sources/) row 203 was 'Cost-effectiveness in terms of multiples of our benchmark' and those were the columns of these locations, and its Sensitivity analysis has the same formulas. In this model rows were added: that label is now on row 239, row 203 is the heading 'Confidence in funds being used for intended purpose' with nothing in the location columns, and the location columns moved as well (L is now Ituri, M Kasai Oriental, O Guinea). So the seven cells are blank, and if row 203 held numbers Guinea's cell would be showing Ituri's. The sister model built from the same template (target givewell-itn-2026) has these cells updated to row 239 in the right columns. Côte d'Ivoire and Ghana have no formula in row 5 at all, which I leave aside as unfilled. This tab is known to be only partly filled (the README says only the DRC columns hold results), but these references are wrong whatever is filled in later: the results formulas for these locations multiply by row 5, so once the simulation results are connected they would be multiplied by a blank.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today except the seven blank cells themselves: the results cells that use them show dashes because the simulation workbook is not connected. With the references corrected, my recalc.py run gives F5 11.69648357, R5 19.83900932, U5 26.06005878, X5 15.38091501, AA5 13.81751614, AD5 9.191672825 and AG5 21.30939782, each the location's own figure in Main CEA row 239. recalc.py cannot run the imports, so I could not show the results rows with and without the correction."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
