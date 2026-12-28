@@ -10,12 +10,12 @@ Active targets only. Units are those with formulas.
 |---|---|
 | Units audited at least once | 711 of 1392 |
 | Units audited by two model families | 345 of 1392 |
-| Findings | 515 |
+| Findings | 516 |
 | Confirmed twice | 70 |
 | Confirmed once | 289 |
 | Disputed | 20 |
 | Refuted | 3 |
-| Unreviewed | 133 |
+| Unreviewed | 134 |
 
 ## Models
 
@@ -78,7 +78,7 @@ Cost-effectiveness models.
 | [`founders-pledge-mass-media`](founders-pledge-mass-media/README.md) | Founders Pledge, Mass Media BOTECs (November 2022) | 2 | 5 of 5 | 0 of 5 | 3 | 0 of 3 |
 | [`founders-pledge-suvita`](founders-pledge-suvita/README.md) | Founders Pledge, Suvita example CEA (2022 figures) | 2 | 2 of 2 | 0 of 2 | 2 | 0 of 2 |
 | [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 7 of 7 | 0 of 7 | 4 | 0 of 4 |
-| [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 1 | 0 of 1 |
+| [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
 | [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 0 of 22 | 0 of 22 | 0 | 0 of 0 |
 | [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
 | [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 0 of 34 | 0 of 34 | 0 | 0 of 0 |
