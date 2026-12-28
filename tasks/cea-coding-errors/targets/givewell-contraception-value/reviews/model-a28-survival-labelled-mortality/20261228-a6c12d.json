@@ -1,0 +1,41 @@
+{
+  "finding": "model-a28-survival-labelled-mortality",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while reconciling the household and surviving-child deductions. In Heterogeneity B14 the annual input is multiplied by 20 and B41 takes the complement for survival. Model B28 already takes that complement and B30 multiplies the child count by it directly. The annual rate is 0.00499, the modeled cumulative mortality 0.0998 and the factor shown is survival 0.9002. The same label reaches Uncertainty A30 and the SMC tab. I find no reason to change the survival factor itself.",
+  "impact_check": "I set A28 to text identifying survival to age 20. Recalc left B28 and SMC C33 at 0.9002, Model B30 at 3.380955821, B106 at 0.699701628 and B120:B121 at 7.0040203 and 3.50201015.",
+  "evidence": [
+    {
+      "cell": "Model!A28",
+      "value": "Annual under-20 mortality rate in low-income countries"
+    },
+    {
+      "cell": "Model!B28",
+      "formula": "=(1-(20*(499/100000)))"
+    },
+    {
+      "cell": "Model!B30",
+      "formula": "=(B27-'Pregnancies averted'!C24)*B28"
+    },
+    {
+      "cell": "Uncertainty analysis!A30",
+      "formula": "=Model!A28"
+    },
+    {
+      "cell": "Uncertainty analysis!B30",
+      "formula": "=(1-(20*(499/100000)))"
+    },
+    {
+      "cell": "Heterogeneity across locations!B14",
+      "formula": "=20*499/100000"
+    },
+    {
+      "cell": "Heterogeneity across locations!B41",
+      "formula": "=(B15-(B28*'Pregnancies averted'!$C$15))*(1-B14)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

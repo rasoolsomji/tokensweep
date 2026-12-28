@@ -1,0 +1,104 @@
+{
+  "id": "uncertainty-analysis-b31-fixed-lifetime-births",
+  "snapshot": "edaeb9891059",
+  "unit": "household-size-r0001-r0021",
+  "category": "wrong-reference",
+  "cells": [
+    "Uncertainty analysis!B31:C31",
+    "Uncertainty analysis!N31:O31",
+    "Uncertainty analysis!B38:C38",
+    "Uncertainty analysis!N38:O38"
+  ],
+  "claim": "The low and high pregnancy scenarios change annual unwanted births averted but subtract the same best-guess lifetime number in the surviving-child and household-size calculations.",
+  "evidence": [
+    {
+      "cell": "Uncertainty analysis!B6",
+      "formula": "=Model!C126"
+    },
+    {
+      "cell": "Uncertainty analysis!C6",
+      "formula": "=Model!D126"
+    },
+    {
+      "cell": "Uncertainty analysis!B15",
+      "formula": "=B6*B10*B11"
+    },
+    {
+      "cell": "Uncertainty analysis!C15",
+      "formula": "=C6*C10*C11"
+    },
+    {
+      "cell": "Uncertainty analysis!B31",
+      "formula": "=(B29-'Pregnancies averted'!$C$24)*B30"
+    },
+    {
+      "cell": "Uncertainty analysis!C31",
+      "formula": "=B31"
+    },
+    {
+      "cell": "Uncertainty analysis!B38",
+      "formula": "='Household size'!B20-'Pregnancies averted'!C24"
+    },
+    {
+      "cell": "Uncertainty analysis!C38",
+      "formula": "=B38"
+    },
+    {
+      "cell": "Uncertainty analysis!N6",
+      "formula": "=B6"
+    },
+    {
+      "cell": "Uncertainty analysis!O6",
+      "formula": "=C6"
+    },
+    {
+      "cell": "Uncertainty analysis!O38",
+      "formula": "=N38"
+    },
+    {
+      "cell": "Pregnancies averted!C15",
+      "formula": "=C13*C14"
+    },
+    {
+      "cell": "Pregnancies averted!C16",
+      "formula": "=B5"
+    },
+    {
+      "cell": "Pregnancies averted!C17",
+      "formula": "=C15*C16"
+    },
+    {
+      "cell": "Pregnancies averted!C24",
+      "formula": "=C17*C20*C23"
+    },
+    {
+      "cell": "Heterogeneity across locations!K41",
+      "formula": "=(K15-(K28*'Pregnancies averted'!$C$15))*(1-K14)"
+    },
+    {
+      "cell": "Heterogeneity across locations!K48",
+      "formula": "=K16-(K28*'Pregnancies averted'!$C$15)"
+    }
+  ],
+  "expected": "Use each column's annual unwanted births averted in row 15 times the common exposure duration in Pregnancies averted C15 for the two deductions.",
+  "proposed_fix": [
+    {
+      "cell": "Uncertainty analysis!B31:O31",
+      "formula": "=(B29-B15*'Pregnancies averted'!$C$15)*B30"
+    },
+    {
+      "cell": "Uncertainty analysis!B38:O38",
+      "formula": "='Household size'!$B$20-B15*'Pregnancies averted'!$C$15"
+    }
+  ],
+  "explanation": "Row 15 uses the scenario's pregnancies averted and the birth and unwanted fractions. In contrast, B31 and B38 go back to the lifetime projection from the best guess, and every later column copies the previous result. That leaves 0.7948483431 births deducted for both 0.2 and 0.4 pregnancies averted per year. I tested whether lifetime births are a separate fixed parameter. They are a calculated consequence in Pregnancies averted C24, and setting the underlying B5 to 0.2 or 0.4 gives 0.5283349105 and 1.056669821 respectively. The parallel Heterogeneity scenarios explicitly recompute both deductions this way (K41 and K48). Holding independent inputs, including the separately varied income effect, constant is consistent with a single-parameter exercise. These two calculated quantities lack a corresponding fixed-input rationale.",
+  "impact": {
+    "size": "small",
+    "basis": "With both rows filled using local row 15, recalc gives Uncertainty B38:C38 of 4.12166509 and 3.593330179 instead of 3.855151657 in both. B104 0.5575855206 to 0.5701634155, C104 0.8252569613 to 0.8040570521, N104 0.2333846258 to 0.2369509961, O104 1.471120283 to 1.424576828 (-3.16%). These sensitivity outputs change today. Headline effect is zero. Model B106 remains 0.699701628, B120:B121 stay 7.0040203 and 3.50201015, and Heterogeneity B154:J154 are unchanged. Model C137:D137 are judgments, not formula links."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
