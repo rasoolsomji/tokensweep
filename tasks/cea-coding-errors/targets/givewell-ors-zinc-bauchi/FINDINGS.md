@@ -10,11 +10,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | large | `VOI!B44:D44, VOI!B54:D54, Simple VOI!B12:D12, Simple VOI!B17` | [The value of a funding switch is weighted twice by the probability of the original funding decision, once in the switch probability and again in the amount moved.](#voi-b44-funding-odds-applied-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `VOI_Priors_Bauchi!B72:AO72, VOI_Priors_CEA!B72:AO72` | [Row 72 of VOI_Priors_Bauchi and of VOI_Priors_CEA ("Units of value from development effects per treatment-year of SMC, Nigeria") holds a typed 0.09286 in all 40 columns, while the same input in CEA!B71:C71 (and in No_lev](#voi-priors-bauchi-b72-stale-smc-value) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `VOI!B25:D25, VOI_Priors_CEA!B30:AO30, VOI_Priors_Bauchi!B30:` | [The two prior models take total support cost as the NGO cost, then add government costs again when the at-scale government share is nonzero.](#voi-b25-government-cost-counted-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `VOI!B55:D55, VOI!B45:D45` | [The expected cost-effectiveness given that the programme ends up below a funding bar (row 55) or above it (row 45) is averaged over column ranges of VOI_Priors typed by hand for each bar (B:J, B:M, B:O and K:AO, N:AO, P:](#voi-b55-conditional-means-fixed-ranges) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B12` | [Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.](#cea-b127-downstream-cost-fixed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Pri` | [The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.](#cea-a114-full-replacement-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `No_funging_CEA!A167` | [The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.](#no-funging-cea-a167-ratio-direction) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `VOI!B25:D25, VOI_Priors_CEA!B30:AO30, VOI_Priors_Bauchi!B30:` | [The two prior models take total support cost as the NGO cost, then add government costs again when the at-scale government share is nonzero.](#voi-b25-government-cost-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
 
@@ -102,6 +102,41 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `VOI_Priors_Bauchi!B72:AO72` → `0.092067`; `VOI_Priors_CEA!B72:AO72` → `0.092067`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently by comparing all 240 entered values in this unit to their counterparts in the four similar calculations. Row 72 is the only differing input, and both sets of priors use the same variant in every scenario. whence.py's near matches are for unrelated measures. Computing the stated average directly from the nine Nigerian entries C:I and L:M of Malaria Consortium row 117 gives 0.09206737374 in both 1otZFJSMM8 and 18ROI6dRdK. Restricting the mean to C:I as suggested by the link gives 0.09581653, which also fails to explain 0.09286. The main model matches the full mean at six decimals.
+
+### voi-b25-government-cost-counted-twice
+
+**Confirmed once** · category `double-count` · impact `latent` · author confidence `high` · cells `VOI!B25:D25, VOI_Priors_CEA!B30:AO30, VOI_Priors_Bauchi!B30:AO30`
+
+**Claim.** The two prior models take total support cost as the NGO cost, then add government costs again when the at-scale government share is nonzero.
+
+**Evidence.**
+
+- `CEA!A29`: `value 'Cost to NGO'`
+- `CEA!C29`: `=57741+370803+949540+206713+1293214+100000`
+- `CEA!A30`: `value "Additional costs paid by government to scale up ORS/Zinc, as a % of core charity's costs"`
+- `CEA!C30`: `value 0`
+- `CEA!C31`: `=C29*C30`
+- `CEA!A32`: `value 'Total cost of all support'`
+- `CEA!C32`: `=C31+C29`
+- `VOI!B25`: `=CEA!$C$32/CEA!$C$4`
+- `VOI!B27`: `=B24*B25`
+- `VOI_Priors_CEA!A30`: `value 'Cost to NGO'`
+- `VOI_Priors_CEA!B30`: `=VOI!$B$25*B4`
+- `VOI_Priors_CEA!B32`: `=B30*B31`
+- `VOI_Priors_CEA!B33`: `=B32+B30`
+- `VOI_Priors_Bauchi!B30`: `=CEA!$C$32`
+- `VOI_Priors_Bauchi!B32`: `=B30*B31`
+- `VOI_Priors_Bauchi!B33`: `=B32+B30`
+
+**Expected.** Use the at-scale NGO cost CEA C29 for the NGO funding per child in VOI row 25 and the NGO numerator in VOI_Priors_Bauchi row 30. Retain the separate government calculations.
+
+**Explanation.** CEA C32 includes C29 and C31. The VOI cost per child divides C32 by the under-five population and uses it to project how much we would fund in row 27. VOI_Priors_CEA then scales that cost by population and calls it Cost to NGO. The Bauchi-only copy imports C32 directly under the same label. Both sheets apply the government share to this amount in row 32 and add it again in row 33. Even if a total-cost estimate were useful in VOI, it cannot serve as the NGO-only base in those calculations. CEA D30 explains why the government share is currently zero. It does not change the definition of cost to NGO.
+
+**Impact basis.** recalc.py gives CEA B158:C158 = 15.72488529 and 21.30567703, VOI B89 = 20.01515326 with or without the fix today. Test a 5% government contribution at scale in CEA C30 and both comparison copies, and B31:AO31 on both prior tabs. The uncorrected Bauchi total B33 grows from 2978011 to 3283257.127 (1.05 squared), while the fix gives 3126911.55, agreeing with CEA C32. VOI_Priors_CEA B33 is 123397954.2 vs 117521861.2 fixed. CEA C158 is 21.21945945 in both runs. VOI B89 is 17.81094799 without the fix and 19.81849444 with it.
+
+**Proposed fix.** `VOI!B25:D25` → `=CEA!$C$29/CEA!$C$4`; `VOI_Priors_Bauchi!B30:AO30` → `=CEA!$C$29`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** CEA!C32 is the total cost of all support: the NGO's cost in C29 plus the government's in C31. VOI!B25 divides C32 by the under-5 population, and both prior tabs then treat a figure built from C32 as the NGO's cost alone: VOI_Priors_CEA!B30, labelled 'Cost to NGO', is VOI!B25 times population, and VOI_Priors_Bauchi!B30, with the same label, is =CEA!$C$32. Each prior tab then applies its own government percentage (row 31) to row 30 and adds the result in row 33. So if the government share is ever set above zero, government cost is in row 30 already and is added again. Today nothing is wrong numerically, because the share is 0 in CEA!C30 (column D explains why) and in row 31 of both prior tabs; the fault shows only if that judgement changes, which makes 'latent' the right size. I looked for a reading in which row 30 is meant to be total cost: the label says 'Cost to NGO', row 33 is labelled 'Total cost of all support', and the main CEA tab that these copies mirror starts from C29, so I see none. Reading C29 in place of C32, as proposed, restores the main tab's structure. Note that the test needs the share typed in several places (CEA and its two comparison copies, and row 31 on both prior tabs), since none of them refers to another.
 
 ### voi-b55-conditional-means-fixed-ranges
 
@@ -251,39 +286,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `VOI!B89` → `=B81+B87*B69/(B3*10^6*B10)`; `Simple VOI!B28:D28` → `=(B24*(1+B26)+B25)/B3/0.00335`
 
 > **Review (claude-fable-5-2): unclear, medium confidence.** I audited these rows myself (unit voi-r0053-r0089) and had read B89 as intended, so I re-examined it for this review. The facts in the finding are right: row 81 is the weighted cost-effectiveness of the whole grant, information value and the programme's own benefits together, and B89 multiplies all of it by one plus the sum of the three ad hoc adjustments (-20%, -10%, +20%). Two of the three (the risk of acting on a misleading result, B84, and the value to other funders and researchers, B86) are described in column F as being about what is learned, so applied to the services delivered during the trial they have no obvious meaning. The author's test shows this cleanly: with the study certain to fail, no information value remains, and the result still moves when B84 is changed. What I cannot settle is whether this is a slip in this workbook or the template's deliberate simplification. Against a slip: the hidden tab VOI3, another version of the same model, has the same construction (its row 62 is =B54*(1+B60), applied to 'Weighted cost-effectiveness from value of information and program itself'), Simple VOI row 28 repeats it, the adjustments sit under the heading 'Ad hoc adjustments' after the combined total, not inside the information-value block, and the third of them (B85, the risk that the study would be funded without GiveWell) applies to the whole grant, direct benefits included, since those would then happen anyway. For a slip: the notes on B84 and B86 speak only of learning, and nothing says a blanket discount on the grant was intended. The workbook does not say which was meant, and the sum of the three is a round -10%, so the authors may well regard it as a rough overall haircut. If the authors do want the adjustments confined to information value, the proposed formulas do that; I would then also expect B85 to be applied to both parts.
-
-### voi-b25-government-cost-counted-twice
-
-**Unreviewed** · category `double-count` · impact `latent` · author confidence `high` · cells `VOI!B25:D25, VOI_Priors_CEA!B30:AO30, VOI_Priors_Bauchi!B30:AO30`
-
-**Claim.** The two prior models take total support cost as the NGO cost, then add government costs again when the at-scale government share is nonzero.
-
-**Evidence.**
-
-- `CEA!A29`: `value 'Cost to NGO'`
-- `CEA!C29`: `=57741+370803+949540+206713+1293214+100000`
-- `CEA!A30`: `value "Additional costs paid by government to scale up ORS/Zinc, as a % of core charity's costs"`
-- `CEA!C30`: `value 0`
-- `CEA!C31`: `=C29*C30`
-- `CEA!A32`: `value 'Total cost of all support'`
-- `CEA!C32`: `=C31+C29`
-- `VOI!B25`: `=CEA!$C$32/CEA!$C$4`
-- `VOI!B27`: `=B24*B25`
-- `VOI_Priors_CEA!A30`: `value 'Cost to NGO'`
-- `VOI_Priors_CEA!B30`: `=VOI!$B$25*B4`
-- `VOI_Priors_CEA!B32`: `=B30*B31`
-- `VOI_Priors_CEA!B33`: `=B32+B30`
-- `VOI_Priors_Bauchi!B30`: `=CEA!$C$32`
-- `VOI_Priors_Bauchi!B32`: `=B30*B31`
-- `VOI_Priors_Bauchi!B33`: `=B32+B30`
-
-**Expected.** Use the at-scale NGO cost CEA C29 for the NGO funding per child in VOI row 25 and the NGO numerator in VOI_Priors_Bauchi row 30. Retain the separate government calculations.
-
-**Explanation.** CEA C32 includes C29 and C31. The VOI cost per child divides C32 by the under-five population and uses it to project how much we would fund in row 27. VOI_Priors_CEA then scales that cost by population and calls it Cost to NGO. The Bauchi-only copy imports C32 directly under the same label. Both sheets apply the government share to this amount in row 32 and add it again in row 33. Even if a total-cost estimate were useful in VOI, it cannot serve as the NGO-only base in those calculations. CEA D30 explains why the government share is currently zero. It does not change the definition of cost to NGO.
-
-**Impact basis.** recalc.py gives CEA B158:C158 = 15.72488529 and 21.30567703, VOI B89 = 20.01515326 with or without the fix today. Test a 5% government contribution at scale in CEA C30 and both comparison copies, and B31:AO31 on both prior tabs. The uncorrected Bauchi total B33 grows from 2978011 to 3283257.127 (1.05 squared), while the fix gives 3126911.55, agreeing with CEA C32. VOI_Priors_CEA B33 is 123397954.2 vs 117521861.2 fixed. CEA C158 is 21.21945945 in both runs. VOI B89 is 17.81094799 without the fix and 19.81849444 with it.
-
-**Proposed fix.** `VOI!B25:D25` → `=CEA!$C$29/CEA!$C$4`; `VOI_Priors_Bauchi!B30:AO30` → `=CEA!$C$29`
 
 ### cea-a109-funder-scope
 
