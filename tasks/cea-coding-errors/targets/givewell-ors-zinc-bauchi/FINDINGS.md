@@ -8,12 +8,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | large | `VOI!B44:D44, VOI!B54:D54, Simple VOI!B12:D12, Simple VOI!B17` | [The value of a funding switch is weighted twice by the probability of the original funding decision, once in the switch probability and again in the amount moved.](#voi-b44-funding-odds-applied-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `VOI_Priors_Bauchi!B72:AO72, VOI_Priors_CEA!B72:AO72` | [Row 72 of VOI_Priors_Bauchi and of VOI_Priors_CEA ("Units of value from development effects per treatment-year of SMC, Nigeria") holds a typed 0.09286 in all 40 columns, while the same input in CEA!B71:C71 (and in No_lev](#voi-priors-bauchi-b72-stale-smc-value) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `VOI!B55:D55, VOI!B45:D45` | [The expected cost-effectiveness given that the programme ends up below a funding bar (row 55) or above it (row 45) is averaged over column ranges of VOI_Priors typed by hand for each bar (B:J, B:M, B:O and K:AO, N:AO, P:](#voi-b55-conditional-means-fixed-ranges) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B12` | [Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.](#cea-b127-downstream-cost-fixed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Pri` | [The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.](#cea-a114-full-replacement-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `No_funging_CEA!A167` | [The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.](#no-funging-cea-a167-ratio-direction) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | large | `VOI!B44:D44, VOI!B54:D54, Simple VOI!B12:D12, Simple VOI!B17` | [The value of a funding switch is weighted twice by the probability of the original funding decision, once in the switch probability and again in the amount moved.](#voi-b44-funding-odds-applied-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `VOI!B25:D25, VOI_Priors_CEA!B30:AO30, VOI_Priors_Bauchi!B30:` | [The two prior models take total support cost as the NGO cost, then add government costs again when the at-scale government share is nonzero.](#voi-b25-government-cost-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
@@ -24,6 +24,49 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Disputed | none | `CEA!A109, No_leverage_CEA!A109, No_funging_CEA!A109, VOI_Pri` | [The heading restricts counterfactual spending to non-philanthropic actors, but the section includes a rate for other philanthropic actors that is applied to the second replacement scenario.](#cea-a109-funder-scope) | 0 confirm, 1 refute, 0 unclear |
 
 ---
+
+### voi-b44-funding-odds-applied-twice
+
+**Confirmed once** · category `double-count` · impact `large` · author confidence `high` · cells `VOI!B44:D44, VOI!B54:D54, Simple VOI!B12:D12, Simple VOI!B17:D17`
+
+**Claim.** The value of a funding switch is weighted twice by the probability of the original funding decision, once in the switch probability and again in the amount moved.
+
+**Evidence.**
+
+- `VOI!A14`: `value 'Probability that we fund this program in the absence of study'`
+- `VOI!B14`: `=B34*0.8`
+- `VOI!A27`: `value 'Assuming we fund this program in future, how much would fund per year? (millions)'`
+- `VOI!B27`: `=B24*B25`
+- `VOI!B28`: `=B27*B14`
+- `VOI!F28`: `value 'Key parameter. For RCTs, this is the change in funding as a result of learning this is below the bar (in which case we move less to the program), conditional on updating toward believing this is below our bar.'`
+- `VOI!B29`: `=B27-B28`
+- `VOI!B39`: `=(1-B14)*B35`
+- `VOI!B40`: `=B14*B37`
+- `VOI!B41`: `=(B14*B35)+((1-B14)*B37)+B33`
+- `VOI!B44`: `=B29`
+- `VOI!B49`: `=(B47-B$8)*B$10*B44*10^6`
+- `VOI!B50`: `=B49*B39`
+- `VOI!B54`: `=B28`
+- `VOI!B57`: `=ABS(B55-B$8)*B$10*B54*10^6`
+- `VOI!B58`: `=B57*B40`
+- `Simple VOI!B7`: `=VOI!B14`
+- `Simple VOI!B9`: `=VOI!$B$27*1000000`
+- `Simple VOI!B11`: `=VOI!B39`
+- `Simple VOI!B12`: `=(1-B7)*B9`
+- `Simple VOI!B14`: `=PV(B6,B8,-((B13-B5)*0.00335*B12*B11))`
+- `Simple VOI!B16`: `=VOI!B40`
+- `Simple VOI!B17`: `=B7*B9`
+- `Simple VOI!B19`: `=PV(B6,B8,-((B5-B18)*0.00335*B17*B16))`
+
+**Expected.** Use the full annual amount in row 27 conditional on a switch in either direction, keeping rows 39–41 as the event probabilities. Use the corresponding dollar amount in Simple VOI row 9.
+
+**Explanation.** Row 14 is the probability p of funding without a trial. Row 27 is the annual budget if funded. F28–29 describe expected amounts conditional on learning the result. They already average over the original decision, giving p times the budget below the bar and (1−p) times the budget above it. But the probabilities used in rows 50 and 58 are those of actual switches. Row 40 already requires original funding (p) and a below-bar result, while row 39 requires original nonfunding (1−p) and an above-bar result. Row 41 explicitly assigns unchanged decisions to a separate zero-value branch. Thus p or its complement enters squared. At the 8x bar the chance of switching away is 16.875%, already including a 50% original funding chance, but the model then values switching away at only half the $27.98m budget. No second independent partial funding decision is described. Simple VOI carries the same factors into both the amount and the probability.
+
+**Impact basis.** recalc.py setting rows 44 and 54 to row 27 and Simple VOI rows 12 and 17 to row 9 raises VOI B69 from 347245.4514 to 779489.7546 and both VOI B89 and Simple VOI B30 from 20.01515326 to 34.95348148 (+74.6%). As a cross-check, retaining the expected amounts but applying only the study result probabilities in rows 50 and 58 (=B49*B35 and =B57*B37 filled across) gives exactly the same B69 and B89. Use one correction only.
+
+**Proposed fix.** `VOI!B44:D44` → `=B27`; `VOI!B54:D54` → `=B27`; `Simple VOI!B12:D12` → `=B9`; `Simple VOI!B17:D17` → `=B9`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Call the chance of funding the programme without a study p (row 14) and the yearly budget if funded F (row 27). Row 29 is F*(1-p) and row 28 is F*p; column F describes both as the change in funding 'conditional on updating' towards above or below the bar. Those are expected changes given the study's result: if the result is good, funding rises by F only in the (1-p) of cases where we would not have funded anyway, so on average by F*(1-p). The right weight for an expected change given the result is the probability of the result, rows 35 and 37. But rows 50 and 58 multiply by rows 39 and 40, which are the probabilities of an actual switch, (1-p) times row 35 and p times row 37. So (1-p) enters scenario 1 twice and p enters scenario 2 twice. Either pairing would be consistent (full budget F with the switch probability, or expected change with the result probability) and, as the finding says, they give the same answer; the tab mixes the two. I looked for an intended reading in which both factors belong, for example a partial funding decision made twice, and the tab describes none: row 41 puts all the 'no change' cases in a third scenario worth nothing, so rows 39 and 40 already carry the whole effect of the original decision. The strongest evidence is the workbook's own earlier version of this calculation, the hidden tab VOI3: it uses the same expected amounts (B25 is =B16, with B16 =B14-B15 and B15 =B14*B13) and weights them by the probability of the result alone (B29 is =B24*B28, with B24 =B23*(1-B20)). The scenario probabilities in rows 39 to 41 were added in the current tab without changing the amounts. Simple VOI rows 12 and 17 repeat the pattern. I audited rows 53 to 89 of this tab myself earlier and did not notice this.
 
 ### voi-priors-bauchi-b72-stale-smc-value
 
@@ -174,47 +217,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py gives 15.72488529 and 21.30567703 with funging versus 16.95403173 and 23.0867699 without. B167 and C167 are 0.9275012305 and 0.9228522275, matching one plus CEA row 159. Relabelling leaves Simple CEA B24:C24 equal to CEA B158:C158 and VOI B89 at 20.01515326.
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** B167 divides the main model's result (CEA!B158, 15.72, which includes funging) by this copy's result (B158, 16.95, the copy with the replacement scenarios switched off), giving 0.93. That is the factor by which including funging lowers cost-effectiveness. The label says the opposite: 'Change in cost-effectiveness from removing funging'. Removing funging raises the result, by a factor of about 1.08, so a reader who takes the label at its word reads a 7% fall where the model shows a rise. The companion tab settles which way the authors think of it: No_leverage_CEA!B167 is the same formula and is labelled 'Change in cost-effectiveness from adding downstream costs', and Simple CEA row 22 multiplies this cell into the result as the funging adjustment, which is the 'adding' direction. So the number is right and used correctly, and only the word 'removing' is wrong. This is more than loose wording because it states the reverse of what the ratio measures, but it is text only.
-
-### voi-b44-funding-odds-applied-twice
-
-**Unreviewed** · category `double-count` · impact `large` · author confidence `high` · cells `VOI!B44:D44, VOI!B54:D54, Simple VOI!B12:D12, Simple VOI!B17:D17`
-
-**Claim.** The value of a funding switch is weighted twice by the probability of the original funding decision, once in the switch probability and again in the amount moved.
-
-**Evidence.**
-
-- `VOI!A14`: `value 'Probability that we fund this program in the absence of study'`
-- `VOI!B14`: `=B34*0.8`
-- `VOI!A27`: `value 'Assuming we fund this program in future, how much would fund per year? (millions)'`
-- `VOI!B27`: `=B24*B25`
-- `VOI!B28`: `=B27*B14`
-- `VOI!F28`: `value 'Key parameter. For RCTs, this is the change in funding as a result of learning this is below the bar (in which case we move less to the program), conditional on updating toward believing this is below our bar.'`
-- `VOI!B29`: `=B27-B28`
-- `VOI!B39`: `=(1-B14)*B35`
-- `VOI!B40`: `=B14*B37`
-- `VOI!B41`: `=(B14*B35)+((1-B14)*B37)+B33`
-- `VOI!B44`: `=B29`
-- `VOI!B49`: `=(B47-B$8)*B$10*B44*10^6`
-- `VOI!B50`: `=B49*B39`
-- `VOI!B54`: `=B28`
-- `VOI!B57`: `=ABS(B55-B$8)*B$10*B54*10^6`
-- `VOI!B58`: `=B57*B40`
-- `Simple VOI!B7`: `=VOI!B14`
-- `Simple VOI!B9`: `=VOI!$B$27*1000000`
-- `Simple VOI!B11`: `=VOI!B39`
-- `Simple VOI!B12`: `=(1-B7)*B9`
-- `Simple VOI!B14`: `=PV(B6,B8,-((B13-B5)*0.00335*B12*B11))`
-- `Simple VOI!B16`: `=VOI!B40`
-- `Simple VOI!B17`: `=B7*B9`
-- `Simple VOI!B19`: `=PV(B6,B8,-((B5-B18)*0.00335*B17*B16))`
-
-**Expected.** Use the full annual amount in row 27 conditional on a switch in either direction, keeping rows 39–41 as the event probabilities. Use the corresponding dollar amount in Simple VOI row 9.
-
-**Explanation.** Row 14 is the probability p of funding without a trial. Row 27 is the annual budget if funded. F28–29 describe expected amounts conditional on learning the result. They already average over the original decision, giving p times the budget below the bar and (1−p) times the budget above it. But the probabilities used in rows 50 and 58 are those of actual switches. Row 40 already requires original funding (p) and a below-bar result, while row 39 requires original nonfunding (1−p) and an above-bar result. Row 41 explicitly assigns unchanged decisions to a separate zero-value branch. Thus p or its complement enters squared. At the 8x bar the chance of switching away is 16.875%, already including a 50% original funding chance, but the model then values switching away at only half the $27.98m budget. No second independent partial funding decision is described. Simple VOI carries the same factors into both the amount and the probability.
-
-**Impact basis.** recalc.py setting rows 44 and 54 to row 27 and Simple VOI rows 12 and 17 to row 9 raises VOI B69 from 347245.4514 to 779489.7546 and both VOI B89 and Simple VOI B30 from 20.01515326 to 34.95348148 (+74.6%). As a cross-check, retaining the expected amounts but applying only the study result probabilities in rows 50 and 58 (=B49*B35 and =B57*B37 filled across) gives exactly the same B69 and B89. Use one correction only.
-
-**Proposed fix.** `VOI!B44:D44` → `=B27`; `VOI!B54:D54` → `=B27`; `Simple VOI!B12:D12` → `=B9`; `Simple VOI!B17:D17` → `=B9`
 
 ### voi-b89-trial-adjustments-reduce-treatment
 
