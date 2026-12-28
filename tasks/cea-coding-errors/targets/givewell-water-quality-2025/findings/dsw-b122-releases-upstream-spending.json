@@ -1,0 +1,95 @@
+{
+  "id": "dsw-b122-releases-upstream-spending",
+  "snapshot": "fee8660dd59e",
+  "unit": "dsw-r0091-r0138",
+  "category": "wrong-reference",
+  "cells": [
+    "DSW!B122:E122",
+    "DSW_long term!B122:E122",
+    "DSW 2022 to 2023 estimates!B122:E122"
+  ],
+  "claim": "Row 122 values savings on the upstream spending that the scenario holds fixed (row 100) instead of the downstream spending that shrinks with the program (row 101).",
+  "evidence": [
+    {
+      "cell": "DSW!A100",
+      "value": "Expenditure causally upstream of our donation - other donors"
+    },
+    {
+      "cell": "DSW!A101",
+      "value": "Expenditure causally downstream of our donation"
+    },
+    {
+      "cell": "DSW!A122",
+      "value": "Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"
+    },
+    {
+      "cell": "DSW!D100",
+      "value": 0
+    },
+    {
+      "cell": "DSW!D101",
+      "formula": "=D95"
+    },
+    {
+      "cell": "DSW!D105",
+      "value": 0
+    },
+    {
+      "cell": "DSW!D111",
+      "formula": "=D100/(D99+D100)"
+    },
+    {
+      "cell": "DSW!D122",
+      "formula": "=(D92*D111)+((D100*D116*10000)*(1-D111))"
+    },
+    {
+      "cell": "DSW!D123",
+      "formula": "=(D92*D112)+D116*D95*10000"
+    },
+    {
+      "cell": "DSW!D124",
+      "formula": "=SUMPRODUCT(D103:D106,D120:D123)"
+    },
+    {
+      "cell": "DSW_long term!D101",
+      "formula": "=D95"
+    },
+    {
+      "cell": "DSW_long term!D122",
+      "formula": "=(D92*D111)+((D100*D116*10000)*(1-D111))"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!D101",
+      "formula": "=D95"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!D122",
+      "formula": "=(D92*D111)+((D100*D116*10000)*(1-D111))"
+    }
+  ],
+  "expected": "Value the fraction 1 minus row 111 of row 101 at the government rate. The formula below also uses the $10000 basis in dsw-b120-funging-mixes-cost-bases.",
+  "proposed_fix": [
+    {
+      "cell": "DSW!B122:E122",
+      "formula": "=B92*B111+(1-B111)*B101*B116*(10000/B57)"
+    },
+    {
+      "cell": "DSW_long term!B122:E122",
+      "formula": "=B92*B111+(1-B111)*B101*B116*(10000/B57)"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!B122:E122",
+      "formula": "=B92*B111+(1-B111)*B101*B116*(10000/B57)"
+    }
+  ],
+  "explanation": "I came across this while reviewing dsw-b120-funging-mixes-cost-bases. That repair changes the expenditure scale but retains row 100. Rows 105, 111 and 122 all say upstream spending stays constant and downstream spending shrinks proportionally. Row 100 determines the surviving fraction in row 111. Only government spending in row 101 is released proportionally, and trace shows that row has no consumers. With zero other upstream costs, no program survives. Thus the government savings must match row 123, which also models zero activity. Yet D122 is zero and D123 positive. The same separate reference error remains after correcting units, and no note explains an exception.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py changing only 100 to 101 in row 122 moves DSW C122/D122 from 0/0 to 1.924084798/12.97715154. The scenario values change today but probability 105 is zero and Results summary D3 and D7 stay 5.386377324 and 8155.030216. With DSW D105 at 10%, the original gives D3 5.425062455 and D7 8096.878182 vs 5.386377324 and 8155.030216 with only the reference fixed. Holding the separate units repair in place and D105 at 10%, the reference fix takes D122 from 0 to 6.189193027, equal to D123, D3 from 5.328510063 to 5.310059963 and D7 from 8243.593295 to 8272.236121."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
