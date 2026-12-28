@@ -1,0 +1,36 @@
+{
+  "unit": "inputs-r0001-r0039",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read rows 1 to 39 of Inputs, the tab that sets up the Monte Carlo run for one country (Kenya is selected in E2). By script: each of the 16 lookups into New CEA names a New CEA row whose label is identical to the Inputs row's label (the row numbers differ in five places because the two tabs order rows 5 to 14 differently) and returns Kenya's value; each of the 18 calculation rows in column E has the same formula as the row with the same label in New CEA, with the references translated to this tab's row order, and the same value as New CEA's Kenya column, down to row 39 (2.095). The eight pairs of range formulas in columns D and F are the central value minus and plus the percentage typed in column H. The three pairs that take percentiles from the Sims tab (rows 26, 29, 37) read the Sims row with the same label over all 500 draws, and the 25th and 75th percentiles of the stored draws equal the stored values. Readers: Sims draws each input uniformly between the centre minus twice the lower spread and the centre plus twice the upper spread, which makes columns D and F the 25th and 75th percentiles their headers say.",
+  "not_checked": "The spreads typed in column H are judgements and were not assessed. The Sims tab's own formulas were looked at only where they read these rows.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!H33:H34",
+      "suspicion": "With spreads of 55% and 60%, the simulated range for the two adjustments reaches below zero (twice the spread on each side of 0.6 and 0.8).",
+      "why_dismissed": "A consequence of the chosen spreads and the uniform draw; a modelling choice in a sensitivity run that only reports quartiles."
+    },
+    {
+      "cells": "Inputs!D18, Inputs!F18",
+      "suspicion": "A range is computed for a row that the simulation calculates instead of drawing, so nothing reads it.",
+      "why_dismissed": "Unused display cells; no effect."
+    },
+    {
+      "cells": "Inputs!B5",
+      "suspicion": "Row 5 has a range and is drawn in Sims but is not tagged 'Uniform' like the other drawn rows.",
+      "why_dismissed": "A missing tag only."
+    },
+    {
+      "cells": "Inputs!D29:F29",
+      "suspicion": "The percentile ranges in row 29 are fully anchored while rows 26 and 37 anchor the columns only.",
+      "why_dismissed": "Same cells either way."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
