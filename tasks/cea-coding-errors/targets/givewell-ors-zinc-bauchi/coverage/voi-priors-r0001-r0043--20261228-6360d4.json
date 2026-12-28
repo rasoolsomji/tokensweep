@@ -1,0 +1,46 @@
+{
+  "unit": "voi-priors-r0001-r0043",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "Read every row of the unit (rows 1 to 43; rows 7, 14, 15, 19 to 33 and 39 are empty in the cells file, and the tab has no notes). Rows 2 and 3: the bin bounds start from typed 0 and 0.025 and step by 0.025 to 1 in AO3; compared each row 4 label with its bounds by script (38 of 40 match exactly, the other two are the typos listed below). Row 5: the 40 probabilities are typed, sum to 1 (AP5 is TRUE and recalc.py agrees), rise smoothly to a single peak of 8% in column N and fall away, with zeros from Z onward; whence.py on B5:AO5 and B2:B3 finds only coincidental matches of round numbers, so these are judgement values. Row 6: the 'Current best-guess' label sits over column N (30-32.5%), and the CEA's own effect is CEA!B15*B16*B17*B18 = 0.4693610792*1*0.8*0.85, about 31.9%, which is in that bin. Rows 8 and 9: one pattern each, own column. Rows 10 and 35: trace.py --brief shows every column reading its own column of row 159 of VOI_Priors_CEA and VOI_Priors_Bauchi, the row labelled cost-effectiveness after all adjustments (CEA row 158 shifted down one). Glanced behind them: row 19 of both copies reads VOI_Priors row 9 in its own column and is used in place of the product of CEA rows 15 to 18; the two copies have the same formulas apart from five rows where the Bauchi copy reads CEA column C and the other reads VOI_assumptions or VOI; every row of both copies is a single pattern. Rows 11 to 13 and 36 to 38: one pattern per row, each comparing its own block's cost-effectiveness row (10 or 35, row-anchored) with 8, 10 and 12 in that order, matching the labels; no column sits on a boundary (J10=7.40, K10=8.24; M10=9.91, N10=10.74; O10=11.58, P10=12.41; F35=7.70, G35=9.35, H35=11.00, I35=12.64). Rows 16 to 18: the sums start at F, J and N, whose bins start at 10%, 20% and 30%. Row 41 reads VOI row 33 in its own column; row 42's three patterns differ only in the flag row (36, 37, 38), as the three bars require; row 43 is one pattern. Recomputed by hand the SUMIFS results in VOI rows 34 and 36 and in row 42 from the typed probabilities and the flags; all agree. What reads the unit: listed every reference to VOI_Priors in the cells files. VOI rows 34 and 36 read rows 8 and 11 to 13; VOI rows 45 and 55 read rows 5, 8 and 10 over fixed column ranges that today coincide with the flags (K, N and P are the first flagged columns); the two CEA copies read row 9; nothing reads rows 16 to 18, 35 to 43 or AP5. Compared with the hidden VOI3 tab, which reads the same rows (8, 10, 11 to 13) of a Priors tab that is no longer in the workbook. Ran unit.py --leads afterwards: no handoffs and no findings on these rows.",
+  "not_checked": "The contents of VOI_Priors_CEA and VOI_Priors_Bauchi beyond the glance described (row 19, row 159, and a formula-by-formula comparison of the two tabs with values left out); their typed inputs belong to their own units. The VOI tab's own logic. Whether the probabilities in row 5 are the ones the authors' write-up reports: the workbook gives no source for them.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "VOI_Priors!B11:AO13, VOI_Priors!B36:AO38",
+      "suspicion": "The funding bars 8, 10 and 12 are typed inside the flag formulas, while VOI!B8:D8 holds the same three numbers as entered values that VOI rows 49 and 57 read. If a bar in VOI row 8 were changed the flags would not follow: with VOI!C8 set to 9, recalc.py shows VOI_Priors!M12 staying 0 although M10 is 9.91, VOI!C34 staying 0.41 and VOI!C45 staying 13.25983713, while VOI!C49 moves from 121816.7483 to 184808.4659 and VOI!B89 from 20.01515326 to 21.45384966.",
+      "why_dismissed": "The three bars are named in the row labels of the flags ('Program over 8x bar?') and in the column headers of VOI row 1 and VOI_Priors row 40, so they read as fixed scenario definitions and not as inputs the authors expect to revise; changing one would need the labels changed too. The constants agree with VOI!B8:D8 today. I could not show the authors meant the flags to follow VOI row 8, so this is recorded here and not filed."
+    },
+    {
+      "cells": "VOI_Priors!U4, VOI_Priors!AO4",
+      "suspicion": "The bin labels read '47-5-50%' and '97-5-100%' where the bounds in rows 2 and 3 are 47.5% to 50% and 97.5% to 100%.",
+      "why_dismissed": "Spelling in a label; nothing reads row 4 and the bounds themselves are right."
+    },
+    {
+      "cells": "VOI_Priors!AP5",
+      "suspicion": "The check tests SUM(B5:AO5)=1 by exact equality, which can report FALSE for decimal probabilities that do add up to 1.",
+      "why_dismissed": "It is TRUE with the present values, and with one probability moved between bins in a recalc.py run (B5 to 0.02, Y5 to 0) it stayed TRUE. Nothing reads it."
+    },
+    {
+      "cells": "VOI_Priors!B10:AO10, VOI_Priors!B35:AO35",
+      "suspicion": "Cost-effectiveness does not go to zero as the effect goes to zero: extending the straight line through B10 and C10 back half a bin gives about 0.30 times cash at no effect, and the same for row 35.",
+      "why_dismissed": "The constant comes from the leverage and funging term of the CEA copies (row 151), which credits the value of other funders' money freed up whatever the effect size. That is how the CEA itself is built, not a slip in these rows."
+    },
+    {
+      "cells": "VOI_Priors!B11:AO13",
+      "suspicion": "A bin that straddles a bar is counted wholly above or below it according to its midpoint.",
+      "why_dismissed": "A modelling simplification with 2.5-point bins, applied the same way in every column."
+    },
+    {
+      "cells": "VOI_Priors!B16:B18, VOI_Priors!B35:AO38, VOI_Priors!B41:D43",
+      "suspicion": "Calculated rows that nothing reads might mean a later formula points elsewhere by mistake.",
+      "why_dismissed": "Rows 16 to 18 are summary figures for a reader. Rows 34 to 43 are a parallel Bauchi-only version of the calculation that VOI makes from rows 8 and 11 to 13; VOI's rows 33 to 35 use the all-places flags consistently in all three columns, so nothing suggests it was meant to read the Bauchi block."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "trace.py --brief on a 40-column row was easy to read here because it collapses to one line when every cell reads its own column. unit.py groups C2:AO2 as '=B3 as written in C2', which is right; a naive script that swaps only the cell's own column letter for a placeholder reports such previous-column rows as 39 patterns, so the unit.py grouping is the one to rely on.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
