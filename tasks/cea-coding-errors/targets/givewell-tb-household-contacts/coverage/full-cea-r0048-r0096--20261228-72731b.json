@@ -1,0 +1,36 @@
+{
+  "unit": "full-cea-r0048-r0096",
+  "snapshot": "202ac2ca19d9",
+  "completed": true,
+  "checked": "Read every row 48:96 with its notes and followed each formula. People reached: index patients in year 2 grow from year 1 by row 51; unique households apply the same-household discount (row 55) to each year; children under five are households times row 59, rounded up; children reached are those times the reach rates in rows 63 and 64, and row 69 adds the two years. I recomputed the Bihar column by hand through to row 69 (62,219 children in year 1, 34,221 and 40,848 reached, 75,069 in total) and row 88. Prevalence rows 76, 77, 79 and 80 read the four conditional probabilities in 'Symptom-based screening' B12:B15; that tab in turn reads this tab's rows 86, 75 and 78, and I checked that the conditional figures reproduce the unconditional ones (0.051 x 0.3137 + 0.949 x 0.0042 = 0.02 for disease; 0.051 x 0.2101 + 0.949 x 0.3048 = 0.30 for infection). Screening rows 88 to 96 split children reached into screen-negative and screen-positive and each into infection, disease and neither, with the 'neither' rows as residuals. The column B cells are sums of the two states for counts and averages weighted by the matching population row for rates. Rows 70 and 71 divide the implementer's cost (row 41) and all actors' cost (row 40) by children reached, as labelled. The rows that read this block (111 to 153) I traced when auditing rows 150 to 192.",
+  "not_checked": "The typed inputs (notified patients, household size, reach rates, prevalence, progression risk, screening-positive rate) were compared with their notes only; the implementer's data and the cited papers are not in sources/. I did not audit the 'Symptom-based screening' tab beyond the cells these rows read and the check above.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Full CEA!C55:D55",
+      "suspicion": "The note says the rate of patients from the same household was '[1%]' but the cell holds 1.1%.",
+      "why_dismissed": "The cell is formatted to show whole percentages, so 1.1% displays as 1%; the note quotes the displayed figure."
+    },
+    {
+      "cells": "Full CEA!D50",
+      "suspicion": "Uttar Pradesh's patient count is entered as a formula holding only a number (=303538), while Bihar's is typed.",
+      "why_dismissed": "Same value either way."
+    },
+    {
+      "cells": "Full CEA!C76:D80",
+      "suspicion": "Both states read one set of conditional probabilities built from the pilot-wide averages in column B.",
+      "why_dismissed": "The two states have identical prevalence and screening inputs, so the averages equal each state's values."
+    },
+    {
+      "cells": "Full CEA!B51",
+      "suspicion": "Column B of rows 51, 55 and 59 holds a typed 0 shown as a dash, where other rate rows hold a weighted average.",
+      "why_dismissed": "Nothing reads those cells."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
