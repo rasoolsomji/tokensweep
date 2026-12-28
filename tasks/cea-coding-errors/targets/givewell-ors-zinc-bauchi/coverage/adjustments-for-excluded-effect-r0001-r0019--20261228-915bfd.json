@@ -1,0 +1,31 @@
+{
+  "unit": "adjustments-for-excluded-effect-r0001-r0019",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "Read every row 1:19 and the cell notes. The weighting table (G3:H11): scores 1 to 9 map to weights 10% to 90% in steps of 10 points (each H cell is the one above plus 10%). The three effect rows (17 to 19): G sums the three criterion scores in D:F, H looks the score up in the table (8 gives 80%, 3 gives 30%, 6 gives 60%), and I is the weight times the best guess in C when column B says 'Excluded'. C17 is Supplementary!$B$19 (units of value from YLDs averted, 573.14) over CEA!$B$86 (total units of value, 248,848.87), which is 0.23% and agrees with the 'about 0.2%' in K17; C18 is a typed 0.5% described as a guess in its note; C19 copies C17, as its note says. Recomputed I17:I19 (0.00184, 0.0015, 0.00138) and their sum, 0.0047244, which is what CEA, No_leverage_CEA and No_funging_CEA read through SUM over the whole of column I (row 92 of each; column I holds no other numbers, as I checked when auditing No_leverage_CEA rows 52 to 103).",
+  "not_checked": "The scores in D:F and the 0.5% in C18 are judgements. I did not audit the Supplementary rows behind C17 (rows 9 to 19), only read them.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Adjustments for excluded effect!C17",
+      "suspicion": "The morbidity value is divided by the total for the trial-period scenario (CEA column B) and the resulting percentage is applied to both scenarios, including the at-scale one in column C.",
+      "why_dismissed": "The percentage is a rough back-of-envelope figure (K17 says so) and Supplementary!B19 and C19 are equal; using one scenario's total as the base is an approximation, not a slip I can demonstrate. With column C's total (229,238) the figure would be 0.25% instead of 0.23%."
+    },
+    {
+      "cells": "Adjustments for excluded effect!I17:I19",
+      "suspicion": "trace.py and the mechanical leads report that nothing reads these cells.",
+      "why_dismissed": "They are read through whole-column sums (SUM('Adjustments for excluded effect'!$I:$I)) in the three CEA tabs, which the tools do not attribute to individual cells."
+    },
+    {
+      "cells": "Adjustments for excluded effect!C19",
+      "suspicion": "Mechanical lead: the respiratory-infection row reads the diarrhoea-morbidity row.",
+      "why_dismissed": "Deliberate; the note on C19 says the value is set equal to diarrhoea morbidity."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "trace.py does not list a cell as read when the reader uses a whole-column range such as $I:$I, so 'read by 0 cells' can be wrong for such columns.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

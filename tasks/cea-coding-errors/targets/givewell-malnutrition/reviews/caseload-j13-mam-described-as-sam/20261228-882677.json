@@ -1,0 +1,29 @@
+{
+  "finding": "caseload-j13-mam-described-as-sam",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked against the snapshot. Rows 13 and 25 of Caseload are labelled 'Percentage of MAM cases treated by ALIMA that would be treated without ALIMA' and compute =(1/1.8)*1.1, and the explanations in J13 and J25 open with 'ALIMA guesses its work increases MAM caseload by 80%' but then quote the quantity as 'Percentage of SAM cases treated by ALIMA that would be treated without ALIMA'. The SAM rows 7 and 21 carry the same sentence with 50% and 1.5 (I7 and I21 are =1/1.5*1.1), so J13 and J25 are plainly that text copied down with the numbers and the first mention changed and the quoted label left as SAM. The formulas are the MAM ones (1.8, matching the 80% in the same sentence) and feed the MAM row of Treatment change, as the finding says; nothing reads the text. I looked for a reading in which 'SAM' is right and found none: the row label, the opening of the same sentence and the arithmetic all say MAM. The facts are as claimed and no number is affected. It is at the slight end of what is worth filing: the row label beside the cell says MAM, so a reader is unlikely to be misled for long, but the quoted label is wrong and the fix is a one-word change.",
+  "impact_check": "recalc.py --watch gives Caseload!I13 0.6111111111, I25 0.6111111111 and I7 0.7333333333, all as stored; trace.py shows no cell reads J13. Text only: impact none.",
+  "evidence": [
+    {
+      "cell": "Caseload!A13",
+      "value": "Percentage of MAM cases treated by ALIMA that would be treated without ALIMA"
+    },
+    {
+      "cell": "Caseload!I13",
+      "formula": "=(1/1.8)*1.1"
+    },
+    {
+      "cell": "Caseload!I7",
+      "formula": "=1/1.5*1.1"
+    },
+    {
+      "cell": "Caseload!A7",
+      "value": "Percentage of SAM cases treated by ALIMA that would be treated without ALIMA"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
