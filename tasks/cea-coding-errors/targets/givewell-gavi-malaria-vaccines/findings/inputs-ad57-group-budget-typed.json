@@ -1,0 +1,47 @@
+{
+  "id": "inputs-ad57-group-budget-typed",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "inputs-r0063-r0109",
+  "category": "hardcoded-value",
+  "cells": ["Inputs!AD57:AD59", "Inputs!AD61", "Inputs!AD64:AD65"],
+  "claim": "In column AD (\"Other eligible countries\") the grant budget rows 57, 59, 61, 64 and 65 and the indirect cost rate in row 58 are typed numbers where the other 28 columns hold formulas built from row 51, the indirect cost rate H58 and the research costs H60; the typed numbers equal what those formulas give today, but they do not move when H58, H60 or AD51 is changed, so the grant total and the Summary tabulations then stop adding up.",
+  "evidence": [
+    {"cell": "Inputs!AD57", "value": 10628685.29},
+    {"cell": "Inputs!AC57", "formula": "=AC51"},
+    {"cell": "Inputs!AD58", "value": 0.055},
+    {"cell": "Inputs!AC58", "formula": "=$H58"},
+    {"cell": "Inputs!AD59", "value": 11213262.98095},
+    {"cell": "Inputs!AC59", "formula": "=AC57*(1+AC58)"},
+    {"cell": "Inputs!AD61", "value": 11997430.5433215},
+    {"cell": "Inputs!AC61", "formula": "=AC59+$H$60*(AC57/SUM($I57:$AK57))"},
+    {"cell": "Inputs!AD64", "value": 11213262.98095},
+    {"cell": "Inputs!AC64", "formula": "=AC51*(1+AC58)"},
+    {"cell": "Inputs!AD65", "value": 11997430.5433215},
+    {"cell": "Inputs!AC65", "formula": "=AC64+$H$60*(AC51/SUM($I51:$AK51))"},
+    {"cell": "Inputs!AD51", "value": 10628685.29},
+    {"cell": "Inputs!H58", "value": 0.055},
+    {"cell": "Inputs!H60", "value": 15000000},
+    {"cell": "CEA!AD21", "formula": "=Inputs!AD61"},
+    {"cell": "Summary!B4", "formula": "=SUMIFS(Inputs!$I$65:$AK$65,CEA!$I$5:$AK$5,\">=20\")"},
+    {"cell": "Summary!G11", "formula": "=SUMPRODUCT(Inputs!$I$64:$AK$64, CEA!$I$24:$AK$24)"}
+  ],
+  "expected": "The same formulas as the other 28 columns of each row, so that the group's budget follows its own row 51 figure, the indirect cost rate in H58 and its share of the research costs in H60.",
+  "proposed_fix": [
+    {"cell": "Inputs!AD57", "formula": "=AD51"},
+    {"cell": "Inputs!AD58", "formula": "=$H58"},
+    {"cell": "Inputs!AD59", "formula": "=AD57*(1+AD58)"},
+    {"cell": "Inputs!AD61", "formula": "=AD59+$H$60*(AD57/SUM($I57:$AK57))"},
+    {"cell": "Inputs!AD64", "formula": "=AD51*(1+AD58)"},
+    {"cell": "Inputs!AD65", "formula": "=AD64+$H$60*(AD51/SUM($I51:$AK51))"}
+  ],
+  "explanation": "Rows 57 to 61 (\"Final budget estimates\") and rows 64 and 65 (\"Tabulations for the Summary tab\") turn each column's row 51 budget into the grant budget: add the indirect cost rate, then add a share of the research costs in H60 in proportion to the column's budget. Rows 57, 59, 61, 64 and 65 are tagged feed or calc, and in I:AC and AE:AK they are formulas; row 58 is =$H58 in those columns. In column AD all six cells are entered numbers. Everything these formulas need exists for column AD as well: its row 51 budget (AD51), the rate (H58) and the research costs (H60), and the other columns' research shares already count AD's budget in their denominators (SUM($I57:$AK57), SUM($I51:$AK51)). Putting the neighbours' formulas into the six cells reproduces every typed value to within 2e-13 of a percent (recalc run below), so the numbers are those formulas' results stored as values. The target's README says many Inputs rows of column AD are typed because the group has no country to look up in the data tabs; that reason covers the lookup rows (87 to 108 in my unit, which I did not include) but not rows that only do arithmetic on inputs already present in the column. I considered that the column may have been pasted as values on purpose when a group of countries was merged into one column for the public copy; even so, these rows are linear in the budget, so the formulas give the right answer for a merged column too, and no note on rows 57 to 65 says the column is fixed. The consequence is that the three inputs the rows depend on can no longer be revised safely. H60 is described in its note as a rough guess: raising it by 5 million raises the grant total H61 by only 4,738,610.8, because AD's share of the increase is dropped. H58 changes every column's budget except AD's, and the typed AD58 is read by nothing. Changing AD51 changes neither AD57 nor AD61, and makes rows 61 and 65 (which agree in every column today, compare.py: 30 pairs compared, 0 differ in each of rows 59/64 and 61/65) disagree with each other in the other columns, because row 65 divides by the row 51 total and row 61 by the row 57 total that still holds the old AD figure. AD61 feeds CEA!AD21, Children vaccinated!AD63 and LeverageFunging!AD10; AD64 and AD65 feed the Summary tab. This is the same kind of slip as the filed finding inputs-ad5-typed-not-pulled (a typed AD cell in a row its neighbours compute), in different cells with a different consequence. The same pattern is in rows of this column that belong to other units (53, 54 and others); I left those as handoffs.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: recalc.py with the six proposed formulas leaves Inputs!AD57, AD58, AD59, AD61, AD64, AD65 at their typed values (largest difference +1.09e-13% of the original magnitude), and Inputs!H61 229493627.1, Summary!B10 229493627.1, CEA!H5 10.38130652 and CEA!AD5 5.085784443 unchanged. With --set 'Inputs!H60=20000000' and the workbook as it is: Inputs!AD61 and AD65 stay at 11997430.54, Inputs!H61, Inputs!H65, CEA!H21 and Summary!B10 go 229493627.1 -> 234232237.9 (261,389 short of H59 214493627.1 plus 20,000,000), CEA!H5 10.38130652 -> 10.16675745, CEA!AD5 unchanged at 5.085784443. The same run with the six formulas: AD61 and AD65 -> 12258819.73, H61, H65, CEA!H21 and Summary!B10 -> 234493627.1, CEA!H5 -> 10.15995069, CEA!AD5 -> 4.977342595. With --set 'Inputs!H58=0.07' as it is: AD59, AD61, AD64, AD65 unchanged, H59 -> 217383869.3, Summary!G11 179653952.1 -> 182128070, CEA!H5 -> 10.25616124, CEA!AD5 unchanged; with the formulas: AD59 and AD64 -> 11372693.26, AD61 and AD65 -> 12156860.82, H59 -> 217543299.5, Summary!G11 -> 182208273.7, CEA!H5 -> 10.25193793, CEA!AD5 -> 5.019087287. With --set 'Inputs!AD51=12000000' as it is: AD57, AD61, AD65 unchanged, H57 stays 203311494.9 while H51 -> 204682809.6, and Inputs!I61 stays 24633485.74 while Inputs!I65 -> 24622698.7; with the formulas AD57 -> 12000000, AD61 and AD65 -> 13539409.46, and I61 and I65 both -> 24622698.7."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
