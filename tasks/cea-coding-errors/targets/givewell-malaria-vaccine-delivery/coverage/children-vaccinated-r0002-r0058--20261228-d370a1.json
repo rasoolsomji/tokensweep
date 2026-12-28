@@ -1,0 +1,38 @@
+{
+  "unit": "children-vaccinated-r0002-r0058",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read rows 2 to 58 of Children vaccinated with their notes. Every pass-through row reads the Inputs row its label repeats (coverage rows 8 to 10, the three dropout adjustments, vaccine cost, wastage, injection supplies, recurring delivery and introduction costs). Checked the calculation rows as formulas: dropout between pentavalent doses (rows 13, 14), retention between malaria vaccine doses (rows 23 to 25, one pattern in all five countries), doses per child (row 26, the sum of the four cumulative retention products), cost per dose with wastage (row 33), the three cost rows and their total (41 to 44) and children vaccinated (row 50). Recomputed Burkina Faso's column by hand from the inputs: retention 0.788, 0.777 and 0.466, 2.685 doses, 14.24 per child, 70,232 children, all equal to the stored values. Tested the lead two earlier passes left on I43:I44 against the cost workbook in sources/ and with recalc.py, and filed it. Readers: CEA row 11 and LeverageFunging rows 11 and 12 read rows 44 and 50; Costs to all actors rows 8 to 11 read the retention rows, and the WHO coverage tab reads row 58.",
+  "not_checked": "The typed adjustments in Inputs rows 13 to 15 (-20%, -20%, -40%) are judgements and were not assessed. The DHS coverage figures behind rows 8 to 10 belong to another unit.",
+  "findings": [
+    "children-vaccinated-i44-sum-includes-introduction-costs"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Children vaccinated!I23:M25",
+      "suspicion": "Rows 17 to 19 are labelled as adjustments to dropout, but the formulas apply them to retention: (1 - dropout) x (1 + adjustment), and row 25 is retention from dose 2 to 3 times (1 - 40%).",
+      "why_dismissed": "The values are negative and lower retention, which is the direction intended (malaria vaccine doses are dropped more often than pentavalent doses), and the results agree with the reported coverage ratios on the WHO tab. Loose labels, not a slip."
+    },
+    {
+      "cells": "Children vaccinated!H9",
+      "suspicion": "The 'Overall' cell of row 9 reads Inputs!H10 where the rest of the row reads Inputs row 9.",
+      "why_dismissed": "Both cells hold a dash and nothing reads H9."
+    },
+    {
+      "cells": "Children vaccinated!I42:M42",
+      "suspicion": "Delivery costs are divided by one minus wastage here, while Costs to all actors does not do so.",
+      "why_dismissed": "Already the subject of a filed finding (costs-to-all-actors-i24-delivery-costs-skip-wastage)."
+    },
+    {
+      "cells": "Children vaccinated!F33, Children vaccinated!F41, Children vaccinated!H33",
+      "suspicion": "Three unit and tag cells read unrelated Inputs rows.",
+      "why_dismissed": "They return the right unit text ('$'); display only."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
