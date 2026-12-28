@@ -1,0 +1,36 @@
+{
+  "unit": "inputs-r0111-r0151",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read rows 111 to 151 of Inputs with their notes. The 28 formulas are in row 144, where every country column reads the shared value in H144. The rest are typed inputs: the transmission setting ('Medium' in all 29 columns), the trial efficacy figures for the two vaccines by period, the blending weights, the validity adjustments and the income-effect parameters. Compared the block with the same block of the sister model (target givewell-malaria-vaccine-delivery, Inputs rows 86 to 117, which I audited earlier): the labels and values agree except that five efficacy figures are rounded to two decimals here (0.68, 0.75, 0.28, 0.45, 0.25 against 0.676, 0.746, 0.279, 0.446, 0.248) and the external validity adjustment is -5% here against -15% there. Ran whence.py on H117:H138 and went through the whole output: it lists matches for 21 of the 22 cells (the value 1 is not searched), and for the six distinctive figures I read in full (H117, H125 to H129) every match is an unrelated row of the pasted burden tables, as expected for figures taken from trial papers that are not in sources/.",
+  "not_checked": "The trial figures were not compared with the papers. For the sixteen less distinctive figures I read the match counts but not each matched row. The judgement values (weights, validity adjustments, income parameters) were not assessed.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!AD144",
+      "suspicion": "The 'Other eligible countries' column holds a typed 0.25 where the other 28 columns read $H144.",
+      "why_dismissed": "It has no effect even if H144 changes: in my recalc.py runs with H144 set to 0.4, CEA!AD5 stays 5.085784443 whether AD144 is typed or linked, because that column's results are typed further down (the subject of filed findings such as inputs-ad5-typed-not-pulled). Not a separate slip."
+    },
+    {
+      "cells": "Inputs!H118, Inputs!H120:H122, Inputs!H124",
+      "suspicion": "Five efficacy figures are rounded to two decimals where the sister model carries three.",
+      "why_dismissed": "Rounding of an entered value; an earlier pass measured the effect at 0.25% on the overall result."
+    },
+    {
+      "cells": "Inputs!H140",
+      "suspicion": "The external validity adjustment is -5% here and -15% in the sister model.",
+      "why_dismissed": "A judgement value that may differ between the two grants; no note contradicts it."
+    },
+    {
+      "cells": "Inputs!H125, Inputs!H130, Inputs!H133",
+      "suspicion": "Three typed efficacy figures are read by nothing.",
+      "why_dismissed": "Reference figures kept beside the ones used, as in the sister model."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A correction to an earlier coverage record in this target, which cannot be edited: the record for unit vaccine-efficacy-r0002-r0041 (same model) says its whence.py run over Inputs!H117:H138 'found only chance matches', but that run's output was cut off after H121, so it covered five cells. The full run is the one described in this record.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
