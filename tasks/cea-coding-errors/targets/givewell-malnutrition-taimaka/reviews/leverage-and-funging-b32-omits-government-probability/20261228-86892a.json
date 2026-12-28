@@ -1,0 +1,29 @@
+{
+  "finding": "leverage-and-funging-b32-omits-government-probability",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Rows 30 to 32 are three outcomes that exclude each other: the government replaces the grant, other funders replace it, or the programme goes unfunded. B87 weights the value of each by its probability with a plain SUMPRODUCT, so the three must add to 100%. B32 is =1-B31, which leaves out B30, so the three add to 100% only while B30 is zero. It is zero now, and the note on A30 explains why the authors think government replacement unlikely, so today's result is unaffected; but B30 is an input the model invites a user to change, and it carries its own value in B84. The fix, =1-SUM(B30:B31), is the obvious one. I looked for a reason the omission could be intended (for example the government scenario being a subset of another) and found none: the three rows are labelled as scenarios 1, 2 and 3 of one list. I reviewed the same construction in the main malnutrition model (target givewell-malnutrition, finding leverage-and-funging-b34-omits-government-probability) and reached the same view there. 'Latent' is the right size.",
+  "impact_check": "My own recalc.py runs. The fix alone changes nothing (B32 stays 0.9; Main CEA!B63 8.737793073). With B30 set to 5%: as written B32 stays 0.9, B87 46717.34004 -> 46766.47121 and Main CEA!B63 -> 8.746982337 (+0.105%), Simple CEA!F41 -> 8.778707269, Optionality!B32 -> 12.75461804; with the fix as well, B32 is 0.85, B87 44181.55901, Main CEA!B63 8.263512434 (-5.43%), Simple CEA!F41 8.293483841 and Optionality!B32 12.29532163. These match the finding.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!B32",
+      "formula": "=1-B31"
+    },
+    {
+      "cell": "Leverage and funging!B30",
+      "value": 0
+    },
+    {
+      "cell": "Leverage and funging!B31",
+      "value": 0.1
+    },
+    {
+      "cell": "Leverage and funging!B87",
+      "formula": "=sumproduct(B30:B32,B84:B86)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

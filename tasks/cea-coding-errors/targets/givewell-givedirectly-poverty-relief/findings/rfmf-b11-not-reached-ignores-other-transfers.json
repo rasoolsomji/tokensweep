@@ -1,0 +1,66 @@
+{
+  "id": "rfmf-b11-not-reached-ignores-other-transfers",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "rfmf-r0001-r0011",
+  "category": "label-mismatch",
+  "cells": [
+    "RFMF!B11:C11",
+    "RFMF!E11:F11"
+  ],
+  "claim": "Row 11, '% of households in extreme poverty that have not received transfers', is one minus the lump-sum share in row 9, so households that received GiveDirectly's other transfers (row 8) are counted as not having received transfers, although row 10 directly above works out the share that received any transfer.",
+  "evidence": [
+    {
+      "cell": "RFMF!A11",
+      "value": "% of households in extreme poverty that have not received transfers"
+    },
+    {
+      "cell": "RFMF!B11",
+      "formula": "=1-B9"
+    },
+    {
+      "cell": "RFMF!A9",
+      "value": "Max % of households in extreme poverty that could have received a lump-sum GD transfer"
+    },
+    {
+      "cell": "RFMF!B9",
+      "formula": "=B7/(B6*1000000)"
+    },
+    {
+      "cell": "RFMF!A10",
+      "value": "Max % of households in extreme poverty that could have received any GD transfer"
+    },
+    {
+      "cell": "RFMF!B10",
+      "formula": "=(B7+B8)/(B6*1000000)"
+    },
+    {
+      "cell": "RFMF!A8",
+      "value": "Number of households that have received other types of GD transfers"
+    },
+    {
+      "cell": "RFMF!B8",
+      "formula": "=406932-B7"
+    }
+  ],
+  "expected": "Either the row subtracts the any-transfer share in row 10, or its label says it is the share that has not received a lump-sum transfer. The workbook does not say which was meant.",
+  "proposed_fix": [
+    {
+      "cell": "RFMF!B11:C11",
+      "formula": "=1-B10"
+    },
+    {
+      "cell": "RFMF!E11:F11",
+      "formula": "=1-E10"
+    }
+  ],
+  "explanation": "The tab builds two shares of extremely poor households reached by GiveDirectly: those that got a large one-off transfer (row 9) and those that got any transfer (row 10). The last row is labelled as the share that 'have not received transfers', with no qualifier, but it is computed from row 9 alone. On the label's plain words the row should be one minus row 10: for Kenya 89% instead of 97%, for Rwanda 87% instead of 93%. Two things in the tab point the same way. Row 10 is otherwise unused, and row 11 is blank for Mozambique exactly as row 10 is (Mozambique has no figure for other transfers), although one minus row 9 could have been filled in there. The other reading is that the row is deliberately about lump-sum transfers, the programme this model evaluates, and only the label is short; then the numbers stand and the label should say 'lump-sum'. I cannot tell which from the workbook, which is why this is filed as a mismatch between label and formula and not as a wrong reference. Nothing reads this tab, so no result depends on it.",
+  "impact": {
+    "size": "none",
+    "basis": "No result changes: the README says nothing reads RFMF, and in my recalc.py run New CEA!B66 and B68 are unchanged. The displayed figures are what differ. With row 11 set to one minus row 10: Kenya 0.967439006 -> 0.8922728977, Malawi 0.975265562 -> 0.9411691869, Rwanda 0.9293737389 -> 0.8702624569, Uganda 0.9812926806 -> 0.9714350095. If instead the label is what needs changing, no number moves."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

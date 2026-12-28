@@ -1,0 +1,38 @@
+{
+  "unit": "rfmf-r0001-r0011",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read every row 1:11 and traced each formula. Row 2 takes each country's total population from Equivalence row 41 (trace.py: each column reads its own country) and row 3 the household size from Baseline row 4; row 5 looks up the poverty headcount in the World Bank table (WB!N70:N114 is the 'headcount' column at the 2.15 line, with one row per country, so the MATCH on the country name cannot pick a wrong row; the five stored values equal the table's); rows 4, 6, 9 and 10 are simple ratios with consistent units (millions converted back with 1000000). Row 7 reads Country row 28 in its own column. The four totals typed into row 8 equal Country!B27:F27 ('All programs'). Compared the tab with the older version of the same calculation in Country rows 29 to 34, which gives nearly the same shares from rounded inputs. Nothing reads this tab (README, and trace.py on rows 9 and 11).",
+  "not_checked": "GiveDirectly's recipient counts in the Country tab are typed from its own database and could not be checked. I did not check whether the survey years of the World Bank poverty rates (2015 to 2019) match the population year.",
+  "findings": [
+    "rfmf-b11-not-reached-ignores-other-transfers"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "RFMF!B8:F8",
+      "suspicion": "The all-programme totals are typed into the formulas (406932, 186900, 221157, 120520) instead of read from Country row 27, while row 7 reads Country row 28 by reference.",
+      "why_dismissed": "The typed numbers equal Country!B27:F27 today and nothing reads this tab, so there is no effect; a tidiness point only. Mozambique is blank in both places."
+    },
+    {
+      "cells": "RFMF!B7:F8",
+      "suspicion": "The Country tab heads these counts 'Recipients paid since 2011', and two notes there say Malawi and Rwanda pay per adult, so recipients may not be households.",
+      "why_dismissed": "Rows 9 and 10 are labelled 'Max %', which allows for this, and the Country tab makes the same household reading in its row 34."
+    },
+    {
+      "cells": "RFMF!B3:F3",
+      "suspicion": "Rural household size is used to turn national population into households.",
+      "why_dismissed": "A stated approximation; the Country tab does the same."
+    },
+    {
+      "cells": "RFMF!B5:F5",
+      "suspicion": "A poverty rate for people is applied to households.",
+      "why_dismissed": "A common approximation in a rough, illustrative calculation that nothing else reads."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "whence.py reported no match for the four totals typed in row 8 although the same numbers are typed in the Country tab of the same workbook; searching the target's own tabs for an entered value would have found them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "finding": "no-funging-cea-a167-ratio-direction",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B167 divides the main model's result (CEA!B158, 15.72, which includes funging) by this copy's result (B158, 16.95, the copy with the replacement scenarios switched off), giving 0.93. That is the factor by which including funging lowers cost-effectiveness. The label says the opposite: 'Change in cost-effectiveness from removing funging'. Removing funging raises the result, by a factor of about 1.08, so a reader who takes the label at its word reads a 7% fall where the model shows a rise. The companion tab settles which way the authors think of it: No_leverage_CEA!B167 is the same formula and is labelled 'Change in cost-effectiveness from adding downstream costs', and Simple CEA row 22 multiplies this cell into the result as the funging adjustment, which is the 'adding' direction. So the number is right and used correctly, and only the word 'removing' is wrong. This is more than loose wording because it states the reverse of what the ratio measures, but it is text only.",
+  "impact_check": "No number changes. From the snapshot: 15.72488529 / 16.95403173 = 0.9275, the stored value of B167.",
+  "evidence": [
+    {
+      "cell": "No_funging_CEA!A167",
+      "value": "Change in cost-effectiveness from removing funging"
+    },
+    {
+      "cell": "No_funging_CEA!B167",
+      "formula": "=CEA!B158/B158"
+    },
+    {
+      "cell": "No_funging_CEA!B158",
+      "value": 16.95403173
+    },
+    {
+      "cell": "No_leverage_CEA!A167",
+      "value": "Change in cost-effectiveness from adding downstream costs"
+    },
+    {
+      "cell": "No_leverage_CEA!B167",
+      "formula": "=CEA!B158/B158"
+    },
+    {
+      "cell": "Simple CEA!B22",
+      "formula": "=No_funging_CEA!B167"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
