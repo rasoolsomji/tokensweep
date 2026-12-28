@@ -1,0 +1,69 @@
+{
+  "id": "effect-on-iron-intake-b28-second-scheme-reads-combined-total",
+  "snapshot": "fe3176cec114",
+  "unit": "ni-cost-r0057-r0102",
+  "category": "wrong-reference",
+  "cells": [
+    "Effect on iron intake!B28"
+  ],
+  "claim": "The rice entitlement sense-check multiplies the 2 kg per head of the RKSY-II scheme by the combined beneficiaries of both RKSY schemes (NI Cost!R86) instead of RKSY-II's own (P86), although RKSY-I's beneficiaries are already counted at 5 kg in the term before it; the total is 4.42 million tonnes a year where the table's entitlements give 3.87.",
+  "evidence": [
+    {
+      "cell": "Effect on iron intake!A28",
+      "value": "Total fortified rice to which beneficiaries are entitled, per year, MMT"
+    },
+    {
+      "cell": "Effect on iron intake!B28",
+      "formula": "=('NI Cost'!C86*21+'NI Cost'!J86*3+'NI Cost'!N86*5+'NI Cost'!R86*2)*12/1000/1000000"
+    },
+    {
+      "cell": "NI Cost!A91",
+      "value": "RKSY I"
+    },
+    {
+      "cell": "NI Cost!B91",
+      "value": "5 kg per head"
+    },
+    {
+      "cell": "NI Cost!A92",
+      "value": "RKSY II"
+    },
+    {
+      "cell": "NI Cost!B92",
+      "value": "2 kg per head"
+    },
+    {
+      "cell": "NI Cost!Q60",
+      "value": "(RKSY-I + RKSY-II)"
+    },
+    {
+      "cell": "NI Cost!N86",
+      "value": 22742856
+    },
+    {
+      "cell": "NI Cost!P86",
+      "value": 5774236
+    },
+    {
+      "cell": "NI Cost!R86",
+      "value": 28517092
+    }
+  ],
+  "expected": "=('NI Cost'!C86*21+'NI Cost'!J86*3+'NI Cost'!N86*5+'NI Cost'!P86*2)*12/1000/1000000, which gives 3.87.",
+  "proposed_fix": [
+    {
+      "cell": "Effect on iron intake!B28",
+      "formula": "=('NI Cost'!C86*21+'NI Cost'!J86*3+'NI Cost'!N86*5+'NI Cost'!P86*2)*12/1000/1000000"
+    }
+  ],
+  "explanation": "The formula builds the yearly rice entitlement from the ration-card table on the NI Cost tab and the monthly entitlements listed under it: 21 kg per family for AAY, 3 kg per head for PHH and SPHH, 5 kg per head for RKSY I and 2 kg per head for RKSY II. The first three terms pair each rate with the right count: AAY ration cards (C86), PHH plus SPHH beneficiaries (J86), and RKSY-I beneficiaries (N86). The fourth term, for RKSY II, reads R86, which the table's heading gives as RKSY-I plus RKSY-II together (28.5 million; R86 = N86 + P86 exactly). RKSY-II's own beneficiaries are in P86 (5.8 million). So the 22.7 million RKSY-I beneficiaries receive 5 kg in the third term and another 2 kg in the fourth. With P86 the entitlement is 322.7 million kg a month, 3.87 million tonnes a year; the cell shows 4.42, which is 14% more than that. The cell is a sense-check and nothing reads it.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads Effect on iron intake!B28 (trace.py). By hand from the stored totals, the cell goes from 4.417711692 to 3.871883148 (-12.4%) with P86 in place of R86."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
