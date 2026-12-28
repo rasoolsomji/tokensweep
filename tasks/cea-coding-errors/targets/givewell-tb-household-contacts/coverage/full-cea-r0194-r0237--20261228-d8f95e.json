@@ -1,0 +1,33 @@
+{
+  "unit": "full-cea-r0194-r0237",
+  "snapshot": "202ac2ca19d9",
+  "completed": true,
+  "checked": "Read rows 194 to 237 of Full CEA with their notes, and the deaths-averted rows above (160 to 192) that they build on. Total deaths averted (row 194) adds the TPT and treatment totals. Recomputed Bihar's column by hand for each benefit stream: value of deaths averted (373.7 deaths times 114, the average of the post-neonatal and 1-to-4 moral weights, as the note on E200 says), income effects (0.31 of that), morbidity (duration 1.124 years from the treated and untreated durations in the note on E213; 551.1 YLDs; times 2.3), post-TB sequelae (0.752 of mortality plus morbidity value, discounted 55.6 years at 1.4%, 15,226.6), costs averted (20% of mortality plus income value) and benefits to older contacts (7.11% of the five streams, 5,936.5). All equal the stored values. Each 'per $100k' row divides by the implementer's cost in row 41, and column B sums the two states. The two sense-check rows 195 and 196 were compared with the rows they read, which found the one finding.",
+  "not_checked": "The typed parameters (0.31 income ratio, disability weight, 0.94 x 0.8, discount rate, ages, 20% cost uplift) were not checked against their sources, which are quoted in notes or unpublished. Rows 178 to 180 show #REF! in the public copy and could not be followed.",
+  "findings": [
+    "full-cea-c196-sense-check-divides-by-one-component"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Full CEA!C235:D235",
+      "suspicion": "Both state columns read the same cell, 'Additional benefits'!B10.",
+      "why_dismissed": "The Additional benefits tab works out one factor for the whole pilot; there is no per-state version to read."
+    },
+    {
+      "cells": "Full CEA!C214:D214",
+      "suspicion": "The durations 1.5 and 0.25 years are typed again inside the YLD formula instead of being read from row 213's inputs.",
+      "why_dismissed": "Row 213 holds the same two numbers in its own formula; they agree, and the note on E214 states them."
+    },
+    {
+      "cells": "Full CEA!B206:B207",
+      "suspicion": "The pilot column holds a typed 0 for the income ratio.",
+      "why_dismissed": "Column B sums the state results from row 208 on and nothing reads B206."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
