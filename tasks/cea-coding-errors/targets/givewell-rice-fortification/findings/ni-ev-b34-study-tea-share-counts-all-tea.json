@@ -1,0 +1,72 @@
+{
+  "id": "ni-ev-b34-study-tea-share-counts-all-tea",
+  "snapshot": "fe3176cec114",
+  "unit": "ni-ev-r0001-r0040",
+  "category": "wrong-reference",
+  "cells": [
+    "NI EV!B34"
+  ],
+  "claim": "The share of the study population drinking tea with rice meals gives the five trials other than Ara 2019 the share of children who drink tea 'with or without meals' (row 25, 10%), although the note says tea was consumed only in Ara 2019 and the table marks those five trials 'No'; even if their participants are assumed to drink tea, the matching figure is row 28 (tea with meals containing rice, 5%), which the programme-side formula uses.",
+  "evidence": [
+    {
+      "cell": "NI EV!A34",
+      "value": "% of study population that regularly consumes tea with meals containing rice"
+    },
+    {
+      "cell": "NI EV!B34",
+      "formula": "=(C9*B29)+(1-C9)*B25"
+    },
+    {
+      "cell": "NI EV!C34",
+      "value": "Assumes that tea was only consumed by study participants in Ara 2019. See discussion here."
+    },
+    {
+      "cell": "NI EV!A25",
+      "value": "% of children <15 regularly consuming tea with or without meals"
+    },
+    {
+      "cell": "NI EV!B25",
+      "value": 0.1
+    },
+    {
+      "cell": "NI EV!A28",
+      "value": "% of children <15 regularly consuming tea with meals containing rice"
+    },
+    {
+      "cell": "NI EV!B28",
+      "formula": "=B25*B27"
+    },
+    {
+      "cell": "NI EV!B33",
+      "formula": "=(B12*B20*B29)+(B12*B19*B28)"
+    },
+    {
+      "cell": "NI EV!G4",
+      "value": "No"
+    },
+    {
+      "cell": "NI EV!G9",
+      "value": "Yes"
+    },
+    {
+      "cell": "NI EV!B35",
+      "formula": "=((B33*B32)+(1-B33))/((B34*B32)+(1-B34))"
+    },
+    {
+      "cell": "Iron fortification CEA!E44",
+      "formula": "=('NI EV'!$B$35-1)*2"
+    }
+  ],
+  "expected": "Either =C9*B29, which is what the note and column G describe (tea only in Ara 2019), or, if children in the other trials are meant to count, =(C9*B29)+(1-C9)*B28, using the with-rice-meals share as row 33 does.",
+  "proposed_fix": [],
+  "explanation": "Rows 33 to 35 compare how much of the programme's population and of the trials' population drinks tea with rice meals, because tea cuts iron absorption. Both rows are labelled 'regularly consumes tea with meals containing rice'. The programme row (33) is built from the two with-rice-meals shares: adults in row 29 and children in row 28, each of which is the general tea share times the 50% in row 27. The study row (34) takes Ara 2019's weight times the adults' with-rice-meals share (row 29), which is consistent, and then adds the other five trials' weight times row 25. Row 25 is children's tea drinking 'with or without meals', 10%, before the 50% adjustment. Two things in the sheet say this term should not be there at all: the note on the same row, 'Assumes that tea was only consumed by study participants in Ara 2019', and column G of the study table, 'Assumption for tea consumption (yes or no)', which is 'No' for the five other trials and 'Yes' only for Ara 2019. And if the term is kept, it mixes definitions: tea at any time for the trials against tea with rice meals for the programme, which doubles the children's share on one side of the comparison only. Either way the study population's tea share is overstated, so the programme looks less different from the trials than the inputs say, and the downward adjustment for tea is too small. The adjustment is doubled in the main model (row 44) and applied to every benefit that runs through the anaemia effect.",
+  "impact": {
+    "size": "moderate",
+    "basis": "My recalc.py runs. With B34 set to =C9*B29 (the note's reading): NI EV!B34 0.1663133333 -> 0.08661333333, B35 0.8747562068 -> 0.8128125536, Iron fortification CEA!E44 -0.2504875864 -> -0.3743748927, and the headline E144 10.85196934 -> 9.776136745 (-9.91%), F144 10.83129203 -> 9.819943407 (-9.34%). With B34 set to =(C9*B29)+(1-C9)*B28 (children counted, like row 33): B34 -> 0.1264633333, B35 -> 0.8426475329, E144 -> 10.29430839 (-5.14%), F144 -> 10.30705654 (-4.84%). Simple iron fortification CEA!B66:C66 move by the same percentages."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
