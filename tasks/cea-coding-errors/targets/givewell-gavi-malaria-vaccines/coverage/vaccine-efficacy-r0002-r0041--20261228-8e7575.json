@@ -1,0 +1,46 @@
+{
+  "unit": "vaccine-efficacy-r0002-r0041",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read every row 2:41 and listed every cell of those rows from the cells file. By script, replaced each cell's own column letter with a placeholder: rows 2, 3, 5, 10, 11, 12 and 15 to 18 each hold one formula pattern across all 29 columns I:AK (column AD included; no typed cell stands in for a formula in this unit), and row 9 is a typed 1 in all 29. trace.py --brief on rows 2, 3, 5, 10 to 12 and E23:AK41 reports that every cell reads its own column. Rows 10 to 12 against the labels of Children vaccinated rows 52, 55 and 56 (two, three, four doses, each relative to the dose before). Rows 15 to 18 term by term (all four doses; three minus four; two minus three-or-more; one minus the rest): the four shares add up to row 9 in every column (sums between 0.9999999999 and 1.0000000001), each share lies between 0.118 and 0.379, and Children vaccinated row 81 gives the same four-dose share as row 15. Rows 23 to 41: read the label of each Inputs row that column H reads (117 to 124, 131, 132, 126 to 129, 134 to 138) and matched window, vaccine, dose group and transmission setting to the label carried in column E; rows 25/26, 27/28 and 29/30 are the RTS,S 0-6, 6-18 and over-18-month figures at high and low/moderate transmission in that order, rows 31/32 the R21 1-3 and 4-6 month figures, rows 33/34 the three-dose and 35/36 the four-dose figures at 19-30 and 31-46 months. The four weights in rows 38 to 41 are 0.8, 0.5, 1 and 0.5, all within 0 to 1. Followed what reads each row: rows 15 to 18 into rows 94, 101 and 104 to 108 of this tab (each share is paired with the efficacy block of the same number of doses) and rows 17 and 18 into Simple CEA!AM14 and AM37 (paired with the two-dose and one-dose rows 92 and 93); rows 25 to 41 into rows 49 to 51, 55 to 58 and 63, where each weight is applied to the window its label names (H38 in row 56, H39 in row 57, H40 in row 58, H41 in row 51) and each high or low ratio divides figures of the same setting. Transmission switch: Inputs row 114 and row 44 hold exactly 'Medium' in all 29 columns, so every country takes the middle branch of the IFS; setting Inputs!I114 to 'High' with recalc.py moved Vaccine efficacy!I56 from 0.4406580645 to 0.398516129 and CEA!I5 from 7.422440055 to 6.548442182, so the other branch is live. Sister model (givewell-malaria-vaccine-delivery, tab of the same name): matched each of my rows to the sister row with the same label by script (rows 9 to 18 to its rows 8 to 17, rows 23 to 41 to its rows 25 to 43) and compared the formula and the label of the Inputs row read; the wiring is the same in every row. The only differences are that the sister reads its typed 1 for row 9 from Children vaccinated, and five typed values (see leads_dismissed). whence.py on Inputs!H117:H138 found only chance matches (these cite trial papers that are not in sources/). unit.py --leads lists no handoff and no filed finding on these rows.",
+  "not_checked": "The trial figures behind rows 23 to 36 were not checked against the papers they cite (not in sources/). I did not audit Children vaccinated rows 39 to 56 or Inputs rows 114 to 138 beyond reading the formulas and labels my rows depend on. Rows 43 onward of this tab were read only for how they use my rows.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine efficacy!H24, Vaccine efficacy!H26:H28, Vaccine efficacy!H30",
+      "suspicion": "The values these rows bring in from Inputs!H118, H120, H121, H122 and H124 are 0.68, 0.75, 0.28, 0.45 and 0.25, where the sister model holds 0.676, 0.746, 0.279, 0.446 and 0.248 for the rows of the same labels, and the note on Inputs!AM118 quotes 67.6%.",
+      "why_dismissed": "Rounding of an entered value to two decimals, which the task says not to report. Measured for the record: setting the five Inputs cells to the sister's figures with recalc.py moves CEA!H5 from 10.38130652 to 10.35492037 (-0.254%). Row 24 is read by nothing."
+    },
+    {
+      "cells": "Vaccine efficacy!H23:H24",
+      "suspicion": "Nothing reads these two figures (RTS,S 0-12 and 0-6 months, all settings), and Inputs rows 125, 130 and 133 (RTS,S 0-18 months, R21 0-12 and 10-12 months) are read by nothing at all.",
+      "why_dismissed": "The sister model carries the same unused reference figures in the same places; the formulas further down use the figures by transmission setting and the R21 1-3 and 4-6 month figures instead. No formula points at a neighbouring row by mistake."
+    },
+    {
+      "cells": "Vaccine efficacy!E10",
+      "suspicion": "The note says countries without recent malaria vaccine coverage estimates get the average of the other countries, but row 10 reads Children vaccinated row 52, which is built for every column from pentavalent dropout and an adjustment; no column holds an average of the others (AD10 is 0.7444721821, the mean of the other 28 is 0.7431657873).",
+      "why_dismissed": "The note may be left over from an earlier method, but I cannot show from the workbook which side is out of date or that the authors would call it wrong; the row's formula and label agree."
+    },
+    {
+      "cells": "Vaccine efficacy!I9:AK9",
+      "suspicion": "Typed 1 in every column under a row tagged 'input', with no Inputs row behind it; Children vaccinated row 72 holds a second typed copy.",
+      "why_dismissed": "The Key defines children vaccinated as those with at least one dose, so the 1 is a definition rather than a parameter, and the sister model types it as well (in Children vaccinated). An imprecise tag only."
+    },
+    {
+      "cells": "Vaccine efficacy!I12:AK12",
+      "suspicion": "The four-dose rate it reads ('Children vaccinated'!I56) is the three-dose rate times one plus the adjustment, not one minus a dropout rate like rows 52 and 55.",
+      "why_dismissed": "The note on Inputs!E38 says the fourth dose is benchmarked to the previous malaria dose on purpose, and the sister model builds it the same way."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!H118, Inputs!H120:H122, Inputs!H124",
+      "note": "Typed to two decimals (0.68, 0.75, 0.28, 0.45, 0.25) where the sister model givewell-malaria-vaccine-delivery has three (0.676, 0.746, 0.279, 0.446, 0.248) and the note on AM118 quotes 67.6%. Together they move CEA!H5 by 0.25% (recalc.py, 10.38130652 to 10.35492037). I treated this as rounding and did not file it; whoever audits these rows may want to confirm against the cited figure."
+    }
+  ],
+  "feedback": "A choice the instructions did not settle: rounded inputs that sit outside my unit are recorded both as a dismissed lead on the rows that carry them and as a handoff for the Inputs rows. In the sister target, Vaccine efficacy!H8:H10 read Inputs rows about cost per dose under dose-share labels; they show a dash today, so nothing depends on them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
