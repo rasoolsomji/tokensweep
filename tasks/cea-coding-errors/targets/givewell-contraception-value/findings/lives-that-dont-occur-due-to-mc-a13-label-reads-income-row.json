@@ -1,0 +1,61 @@
+{
+  "id": "lives-that-dont-occur-due-to-mc-a13-label-reads-income-row",
+  "snapshot": "edaeb9891059",
+  "unit": "lives-that-dont-occur-due-to-mc-r0001-r0032",
+  "category": "wrong-reference",
+  "cells": [
+    "Lives that dont occur due to MC!A13"
+  ],
+  "claim": "In the 5% example the label of the first row is pulled from Model!A19, so it reads 'Effect of averting an unwanted birth on income for existing children', while the value beside it is the number of unwanted births averted (Model!B13); the other three blocks take the label from Model!A13.",
+  "evidence": [
+    {
+      "cell": "Lives that dont occur due to MC!A13",
+      "formula": "=Model!A19"
+    },
+    {
+      "cell": "Lives that dont occur due to MC!A13",
+      "value": "Effect of averting an unwanted birth on income for existing children"
+    },
+    {
+      "cell": "Lives that dont occur due to MC!B13",
+      "formula": "=Model!$B$13"
+    },
+    {
+      "cell": "Lives that dont occur due to MC!A4",
+      "formula": "=Model!$A$13"
+    },
+    {
+      "cell": "Lives that dont occur due to MC!A21",
+      "formula": "=Model!A13"
+    },
+    {
+      "cell": "Lives that dont occur due to MC!A28",
+      "formula": "=Model!$A$13"
+    },
+    {
+      "cell": "Model!A13",
+      "value": "Number of unwanted births averted per year of modern contraception"
+    },
+    {
+      "cell": "Lives that dont occur due to MC!B16",
+      "formula": "=B13*B14*B15"
+    }
+  ],
+  "expected": "=Model!$A$13, as in the other three blocks.",
+  "proposed_fix": [
+    {
+      "cell": "Lives that dont occur due to MC!A13",
+      "formula": "=Model!$A$13"
+    }
+  ],
+  "explanation": "The tab repeats one small calculation four times: the number of unwanted births averted per year of contraception, times the moral weight of a neonatal death, times an assumed percentage. In each block the first row takes its label and its value from the Model tab. Three blocks (rows 4, 21 and 28) take the label from Model!A13, 'Number of unwanted births averted per year of modern contraception', which matches the value from Model!B13. In the 5% block the label formula points six rows lower, at Model!A19, so the row is labelled 'Effect of averting an unwanted birth on income for existing children' while still holding 0.049, the number of births averted. The note in column C of the same row talks about unwanted births, and the calculation below (B16) uses the value as a number of births. The numbers are right; a reader of this block is told the first input is an income effect.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the label cell is wrong. B13 reads Model!$B$13 like the other blocks, and no result changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
