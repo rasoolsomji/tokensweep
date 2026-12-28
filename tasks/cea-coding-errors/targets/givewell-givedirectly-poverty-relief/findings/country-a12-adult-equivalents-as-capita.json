@@ -1,0 +1,96 @@
+{
+  "id": "country-a12-adult-equivalents-as-capita",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "baseline-r0001-r0049",
+  "category": "label-mismatch",
+  "cells": [
+    "Country!A12:A14"
+  ],
+  "claim": "Country A12:A14 describe every survey amount as per capita even though columns B, E and F retain the surveys' per-adult-equivalent units through both currency conversions.",
+  "evidence": [
+    {
+      "cell": "Country!A12",
+      "value": "Annual consumption per capita (local currency)"
+    },
+    {
+      "cell": "Country!A13",
+      "value": "Annual consumption per capita (nominal)"
+    },
+    {
+      "cell": "Country!A14",
+      "value": "Annual consumption per capita (PPP)"
+    },
+    {
+      "cell": "Country!B12",
+      "value": 40776
+    },
+    {
+      "cell": "Country!C12",
+      "value": 76823
+    },
+    {
+      "cell": "Country!E12",
+      "value": 86000
+    },
+    {
+      "cell": "Country!F12",
+      "value": 366372
+    },
+    {
+      "cell": "Country!B13",
+      "formula": "=B12/109.7"
+    },
+    {
+      "cell": "Country!E13",
+      "formula": "=E12/685"
+    },
+    {
+      "cell": "Country!F13",
+      "formula": "=F12/1708"
+    },
+    {
+      "cell": "Country!E14",
+      "formula": "=E12/265.95"
+    },
+    {
+      "cell": "Country!F14",
+      "formula": "=F12/835.65"
+    },
+    {
+      "cell": "Baseline!A7",
+      "value": "Annual consumption per adult equivalent in lowest quintile (local currency, latest year available)"
+    },
+    {
+      "cell": "Baseline!E7",
+      "value": 86000
+    },
+    {
+      "cell": "Baseline!E9",
+      "formula": "=Equivalence!E90"
+    },
+    {
+      "cell": "Baseline!E10",
+      "formula": "=E7*E9"
+    },
+    {
+      "cell": "Baseline!E10",
+      "value": 79587.54783
+    },
+    {
+      "cell": "Baseline!C10",
+      "value": 76823
+    }
+  ],
+  "expected": "Identify Kenya, Rwanda and Uganda as per adult equivalent and Malawi as per capita in these three rows or an explicit unit key beside them.",
+  "proposed_fix": [],
+  "explanation": "Following the survey values from Baseline back to the country data, I checked whether adult-equivalent inputs had already been converted. Country B13's note gives 3,398 shillings per month per adult equivalent, exactly 40,776 annually. E13 and F13 also describe per-adult-equivalent estimates. The currency divisors in rows 13 and 14 only change denomination. In particular Rwanda's 86,000 is identical to Baseline E7 before the conversion in E9:E10 that yields 79,587.55 per person. Conversely Malawi's 76,823 already enters at Baseline C10, so changing the entire label to per adult equivalent would also mislead. The notes acknowledge differences in survey components but do not explain the uniform per capita labels. This concerns the descriptions of the original data only, irrespective of later adjustments to the Kenya and Uganda figures.",
+  "impact": {
+    "size": "none",
+    "basis": "No numeric edits. recalc.py shows Country E13 and E14 at 125.5474453 and 323.3690543. Clarifying who those amounts refer to leaves both unchanged, as well as all model outputs."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

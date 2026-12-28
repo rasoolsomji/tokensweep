@@ -1,0 +1,53 @@
+{
+  "finding": "malaria-mortality-r36-typed-dash-over-input",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The key assigns manual assumptions to Inputs. Both South Sudan probability cells there have zero readers, unlike even the adjacent countries with the same dashes. R33 does supply a denominator and R38 retains the probability branch. This supports a missed link, with a qualification. South Sudan alone currently has a direct share in R35, so the two links only work if the model also switches to a calculated R34. Entering probabilities alone with the proposed links multiplies text by a number. That could explain suppressing this branch under current assumptions, although no note documents a permanent override. The Togo weighting itself is consistent with marginal nets going to SMC areas when existing supply prioritizes other areas.",
+  "impact_check": "recalc.py with both links restored leaves R38 at 0.30 and Main CEA R239 at 13.81751614. Setting Inputs R138 to 600000 and R141:R142 to 0.75 and 0.25 gives 0.3911947073 and 13.76024558 without the links, versus 0.5433960305 and 13.66466268 with them. With just the two probability inputs changed and links restored both cells return #VALUE!, so use a calculated population share for this test.",
+  "evidence": [
+    {
+      "cell": "Malaria mortality!R33",
+      "formula": "=R13"
+    },
+    {
+      "cell": "Malaria mortality!R35",
+      "formula": "=Inputs!R140"
+    },
+    {
+      "cell": "Malaria mortality!R36",
+      "value": "-"
+    },
+    {
+      "cell": "Malaria mortality!R37",
+      "value": "-"
+    },
+    {
+      "cell": "Malaria mortality!R38",
+      "formula": "=IF(R36=\"-\",IF(R34=\"-\",IF(R35=\"-\",\"-\",R35),R34),(R34*R36)+R37)"
+    },
+    {
+      "cell": "Malaria mortality!S36",
+      "formula": "=Inputs!S141"
+    },
+    {
+      "cell": "Malaria mortality!S37",
+      "formula": "=Inputs!S142"
+    },
+    {
+      "cell": "Inputs!R140",
+      "value": 0.3
+    },
+    {
+      "cell": "Inputs!R141",
+      "value": "-"
+    },
+    {
+      "cell": "Inputs!R142",
+      "value": "-"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
