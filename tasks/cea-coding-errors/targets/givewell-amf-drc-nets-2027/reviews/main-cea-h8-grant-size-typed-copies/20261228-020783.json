@@ -1,0 +1,37 @@
+{
+  "finding": "main-cea-h8-grant-size-typed-copies",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, not an independent confirmation: this finding was written by my own model, and the instructions I was given for this cycle told me beforehand that it existed and that it covers the typed grant size in Simple CEA!H7, so I did not come to it blind. I was auditing the unit that contains that cell (simple-cea-r0001-r0041) and had not opened the record when I checked the row. What I checked myself. Simple CEA!H7 is the only typed number in the unit: 276,000,000 under 'All locations' in a row tagged 'input', whose 26 location cells I7:AH7 are =Inputs!I8 and so on and all show a dash. Rows 11, 20 and 22 test the location cell for a dash and fall back on $H7, so H7 is the live grant size for every column of the tab (trace.py: read by 78 cells in 3 rows). Inputs!H8 holds the same 276,000,000 and trace.py shows it is read by 0 cells. Main CEA!H8 and LeverageFunging!H8 are typed in the same way beside location cells that read Inputs row 8 (I read both rows; I did not look at the earlier model the finding cites). The note on Inputs!E8 still speaks of a donation of $1,000,000, which is the sister model's figure. The sister model (givewell-itn-2026) has the same slip in the same cell, filed there as simple-cea-h7-grant-size-typed and confirmed by its reviewers; I read that record and its reviews before testing the claim here. No note on the Simple CEA tab explains a separate typed copy. The effect is on counts only. The final rows of Simple CEA do not depend on the grant size (row 20 divides H7 by deaths that are themselves proportional to H7, and rows 40 and 41 follow from it), so the typed copy cannot move cost-effectiveness; it leaves the people reached, additional children covered and deaths averted on this tab (rows 11, 13 and 17) at the old amount when the grant size is changed on Inputs, and lets them disagree with Main CEA if only one of the typed cells is updated. 'Latent' is the right size, and the proposed links are the right fix.",
+  "impact_check": "My own recalc.py runs. Inputs!H8 set to 300,000,000 and nothing else: Simple CEA!H7 276000000 -> 276000000, Simple CEA!K11 14304985.24 -> 14304985.24, Simple CEA!K17 64397.05782 -> 64397.05782, Simple CEA!AF11 7061669.045 -> 7061669.045 (nothing responds). The same with Simple CEA!H7 set to =Inputs!H8: H7 276000000 -> 300000000, K11 14304985.24 -> 15548897, K17 64397.05782 -> 69996.80197, AF11 7061669.045 -> 7675727.223 (each +8.7%), while Simple CEA!K20 (4285.910092), K40 (15.47104338) and K41 (4094.173153) do not move. With Main CEA!H8 and LeverageFunging!H8 linked as well, Main CEA!K110 also goes 64397.05782 -> 69996.80197, and Main CEA!K239 (15.47104338) and K260 (4094.173153) do not move. Setting only Main CEA!H8 to 300,000,000: Main CEA!K110 64397.05782 -> 69996.80197 while Simple CEA!K17 stays at 64397.05782, so the two tabs' death counts part. Linking Simple CEA!H7 without changing Inputs!H8 changes nothing.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!H7",
+      "value": 276000000
+    },
+    {
+      "cell": "Simple CEA!I7",
+      "formula": "=Inputs!I8"
+    },
+    {
+      "cell": "Simple CEA!I11",
+      "formula": "=IF(I7=\"-\",$H7/I10,I7/I10)"
+    },
+    {
+      "cell": "Inputs!H8",
+      "value": 276000000
+    },
+    {
+      "cell": "Main CEA!H8",
+      "value": 276000000
+    },
+    {
+      "cell": "LeverageFunging!H8",
+      "value": 276000000
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
