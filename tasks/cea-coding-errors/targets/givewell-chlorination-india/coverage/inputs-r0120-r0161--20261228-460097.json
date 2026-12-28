@@ -1,0 +1,56 @@
+{
+  "unit": "inputs-r0120-r0161",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read the unit.py output for every row from 120 to 161 and all the notes on them. Rows 121 and 124 to 130: read both formula patterns against the note on E124 (group 1 states are 1.5 times Andhra Pradesh, group 2 states the average of Madhya Pradesh and Rajasthan); the columns holding the group 1 pattern (R:U, AF, AH) are the same six states that Program reach rows 312 to 337 treat as group 1 (the rows that read K307 and H310). Rows 131 to 140: read the chained MIN formula, its anchoring (own column for the previous year and for row 121, fixed $H$122) and the stored values. trace.py --brief on Inputs!H121:AJ142 (read the output for rows 121 to 127), on I128:AJ140 (read rows 128 to 131 and searched the rest for a flag), and on I149:AJ149 and H156:H161: no reference lands under a different column header. Rows 156 to 160: read each FILTER formula (country and years against the trial named in the label), listed the Source data AO:AX table by script (360 rows, 12 locations; exactly one row per year from 1990 to 2019 for each of the five trial countries) and reproduced all five stored values by hand from it; compared the year choices with the same table in the Nov 2022 water quality CEA (sources/1sppKf7uwB, 'Deaths linked to water quality' rows 13 to 17 and the notes on C15:C17), which uses the same countries and years. Row 161: checked that H203:H207 list the study weights in the same trial order as H156:H160, that they sum to 1 and equal the weights shown in the sister workbook, and recomputed the weighted average by hand (0.11625). Rows 147 to 149: read the values and notes, checked that row 149 is 1 minus row 147 in the same column, and compared the ratio of row 148 to row 147 across the 28 states (1.99 to 2.86, no outlier that points to a slip). Readers: listed by script every formula in the workbook that reads rows 120 to 161, then read Program reach rows 14, 38 to 73, 89 to 125, 271 to 280 and 306 to 337 (the TRANSPOSE cells I57, I58, M108, M109, K307:K309 start at the year their column header gives, and their stored values equal Inputs rows 124 to 140 for columns I, J, R, K and L), ILC benefits rows 3 to 5 (each state reads its own state's column, one column to the left) with trace.py on H3:H5, and External validity rows 8 to 13. whence.py on Inputs!H121:K142, H151 and I147:AJ148: only coincidental matches on short round numbers, as expected for guesstimates and for values whose sources are not in sources/. unit.py --leads: no handoffs and no filed findings on these rows.",
+  "not_checked": "The NFHS-5 values typed in rows 147 and 148 (28 states, with the two addends of each row 148 formula) could not be compared with their source: the state reports are PDFs that are not in sources/. The typed values in I:K of rows 121 and 124 to 130 and in H122, H123, H141, H142 and H151 are guesstimates or come from unpublished Evidence Action estimates and have no source to check. Did not check the GBD values pasted into Source data against GBD itself. Did not run recalc.py: nothing in the unit needed a correction, the FILTER rows keep their stored values, and a change in rows 124 to 140 is not carried through the TRANSPOSE rows in Program reach. Read the Program reach rows that use these inputs only as far as needed to see that they read the right cells; they belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!L121:AJ121, Inputs!L124:AJ130",
+      "suspicion": "Two formula patterns in each row: =average($J:$K) in 19 columns and =$I*1.5 in six (R:U, AF, AH).",
+      "why_dismissed": "The note on E124:E130 describes exactly this split (group 1 states at 1.5 times Andhra Pradesh, group 2 states at the average of Madhya Pradesh and Rajasthan), and the six columns are the states Program reach rows 312 to 337 treat as group 1."
+    },
+    {
+      "cells": "Inputs!L124:AJ125, Inputs!M126:Q129, Inputs!S126:AJ129, Inputs!K140:AJ140",
+      "suspicion": "Calculated cells that nothing reads.",
+      "why_dismissed": "Program reach reads one column per group (I57, I58, M108, M109 for Andhra Pradesh and Madhya Pradesh; K307:K309 read R for group 1, K for Rajasthan and L for the other group 2 states) and only the years each block covers (the other-states block runs from year 3 to year 14). Every column of a group holds the same formula, so the representative column gives the same numbers."
+    },
+    {
+      "cells": "Inputs!H159, Inputs!H160",
+      "suspicion": "Kenya uses a single year (2015) where the other trials average two, and Zimbabwe averages 2013 and 2016, which are not adjacent.",
+      "why_dismissed": "The Nov 2022 water quality CEA (sources/1sppKf7uwB, 'Deaths linked to water quality'!D16 and D17) makes the same choices, with a 'Year conducted' column (2014-2016 and 2013-2016) and notes giving the reasoning: the midpoint for Kenya and the two end years for Zimbabwe. Deliberate."
+    },
+    {
+      "cells": "Inputs!H122, Inputs!R124:U130",
+      "suspicion": "The 30% cap in H122 is applied only from year 8 (rows 131 to 140). Rows 124 to 130 are not capped, so a group 1 state (1.5 times Andhra Pradesh) would exceed 30% in year 7 if Andhra Pradesh's typed year 7 value were above 20%, and would then fall back to 30% in year 8.",
+      "why_dismissed": "Nothing exceeds the cap today (the highest uncapped value is 0.27), and I cannot show that the authors meant the cap to cover the years taken from Evidence Action's estimates. Not a demonstrable slip."
+    },
+    {
+      "cells": "Inputs!H123",
+      "suspicion": "The 80% cap is read by the two Andhra Pradesh and Madhya Pradesh blocks of Program reach (H61, H112) but not by the other-states block (rows 307 to 337).",
+      "why_dismissed": "The calculation breakdown in Program reach!I272 describes no cap for that block, unlike I39 and I90, and with the current inputs the cap would not bind there (the highest ratio is 0.045*(1-0.2)/0.05 = 0.72 for group 1 in year 3). A design difference, not a slip."
+    },
+    {
+      "cells": "Inputs!G131:G140, Inputs!G149, Inputs!G156:G161",
+      "suspicion": "Rows tagged 'input' hold formulas.",
+      "why_dismissed": "An imprecise type tag; the Key says the Inputs sheet also holds values computed from Source data."
+    },
+    {
+      "cells": "Inputs!I147",
+      "suspicion": "0.07 is entered to two decimals where the other 27 states have three.",
+      "why_dismissed": "A survey value of exactly 7.0% is entered the same way; the report is not in sources/, so there is nothing to test it against."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Program reach!I14:AJ14",
+      "note": "Row 14 shows the yearly discount rate: E14:H14 read Inputs row 151, but I14:AJ14 are =Inputs!I43 to =Inputs!AJ43 (the row that Program reach row 22 reads), where the pattern calls for Inputs!I151:AJ151. Both source rows hold a dash in every state column and nothing reads I14:AJ14 (the formulas use $H$14), so no number can change. I am sure of the reference but judged it too slight to file from outside its unit; whoever audits Program reach rows 1 to 38 may decide."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the Program reach row 14 reference above is a slip I am sure of but it only makes dashes read other dashes, so I took 'do not file what is merely untidy' over 'file slips that change nothing' and left it as a handoff. Tools: trace.py --brief labels a reference into the Source data tab with text from the first data row across all five side-by-side tables (for AP4:AP363 it prints the Andhra Pradesh YLD row's text), which reads like a mismatch and is not; printing the table's header cell (row 3) for that column would be clearer. rows.py prints the tab's header rows each time, and on Program reach those include row 4 with 27 patterns, so every call starts with about 60 lines of unrelated output. whence.py on a block of round guesstimates returns thousands of coincidental matches; a note that values with two or fewer significant digits are not searched would save reading them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
