@@ -1,0 +1,33 @@
+{
+  "unit": "iron-supplementation-cea-r0001-r0036",
+  "snapshot": "fe3176cec114",
+  "completed": true,
+  "checked": "Read rows 1 to 36 of Iron supplementation CEA with their notes and recomputed the calculation rows by hand from the stored inputs: people covered (2,380,952), the adjustment for the iron-deficiency share (+20.5%), the inflammation adjustment (+26.0% as typed), the dose adjustment (-10%), the combined external validity adjustment (+36.7%), the adjusted effect (0.615), YLDs averted (20,713) and their value (47,641); all equal the stored values. Traced the typed inputs that cite a workbook in sources/ with whence.py: the programme-population inflammation rating matches its source and the study-population rating does not, which is the finding. Readers: the fortification model reads D33 and D29 (Iron fortification CEA row 98); nothing reads row 36.",
+  "not_checked": "The three lookups into the pasted GBD table (D14, D18, D21) were not recomputed in this pass; D21 is one of the cells recalc.py cannot recompute. The cost per person (0.42), the risk ratio (0.5) and the judgement values in rows 23, 27, 28 and 30 were not checked against their sources.",
+  "findings": [
+    "iron-supplementation-cea-d25-study-inflammation-rating"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Iron supplementation CEA!D24",
+      "suspicion": "The note on B24 says the rating is weighted by the shares of beneficiaries under and over 15, but the value is a single rating for India, under 20.",
+      "why_dismissed": "The value matches its cited source exactly (1cP3p100N3, Inflammation index program cont!L2); the note describes an older way of getting it. Wording in a note only."
+    },
+    {
+      "cells": "Iron supplementation CEA!D21:D22",
+      "suspicion": "The split of beneficiaries into under and over 15 is computed but row 22 is read by nothing, and row 21 no longer feeds the inflammation rating.",
+      "why_dismissed": "Left over from the weighting the note on B24 describes; no effect."
+    },
+    {
+      "cells": "Iron supplementation CEA!B34",
+      "suspicion": "The label says 'averted by iron fortification' on the supplementation tab, and 'all ages' although the rate is for under-20s.",
+      "why_dismissed": "Loose label copied from the fortification model; nothing reads the row."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

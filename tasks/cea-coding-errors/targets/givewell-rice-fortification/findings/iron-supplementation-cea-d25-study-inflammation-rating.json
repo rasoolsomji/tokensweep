@@ -1,0 +1,71 @@
+{
+  "id": "iron-supplementation-cea-d25-study-inflammation-rating",
+  "snapshot": "fe3176cec114",
+  "unit": "iron-supplementation-cea-r0001-r0036",
+  "category": "transcription-error",
+  "cells": [
+    "Iron supplementation CEA!D25"
+  ],
+  "claim": "The inflammation rating of the study population, a typed 0.511 cited to GiveWell's inflammation index analysis, is found nowhere in that analysis (whose average over supplementation trials is 0.4035) and differs from the figure this workbook's own trials tab computes for the same quantity (0.2801, which nothing reads).",
+  "evidence": [
+    {
+      "cell": "Iron supplementation CEA!B25",
+      "value": "Inflammation exposure index rating (as a % of max score) in study population"
+    },
+    {
+      "cell": "Iron supplementation CEA!D25",
+      "value": 0.511
+    },
+    {
+      "cell": "Iron supplementation CEA!E25",
+      "value": "GW inflammation index analysis"
+    },
+    {
+      "cell": "Iron supplementation CEA!D24",
+      "value": 0.2222222222
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index program cont!L2",
+      "value": 0.2222222222
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index supplementat!A26",
+      "value": "Weighted average"
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index supplementat!N26",
+      "value": 0.4035
+    },
+    {
+      "cell": "Iron supplementation trials!N1",
+      "value": "Adjusted inflammation exposure rating for children <15"
+    },
+    {
+      "cell": "Iron supplementation trials!N10",
+      "value": 0.2801120149
+    },
+    {
+      "cell": "Iron supplementation CEA!D26",
+      "formula": "=((D25/D24-1)*D23)"
+    },
+    {
+      "cell": "Iron fortification CEA!E98",
+      "formula": "=E49/('Iron supplementation CEA'!$D$33/(1+'Iron supplementation CEA'!$D$29))"
+    }
+  ],
+  "expected": "The study-population rating from one of the two places that compute it: the cited analysis's weighted average over supplementation trials (0.4035), or the trials tab's weighted rating for children under 15 in the Low et al. trials (='Iron supplementation trials'!N10, 0.2801), which is what the note on B25 describes.",
+  "proposed_fix": [],
+  "explanation": "Rows 24 to 26 adjust the trial effect for the difference in inflammation between the programme's population and the trials' populations. Both ratings are typed and cite 'GW inflammation index analysis', which is in sources/ (1cP3p100N3). The programme figure checks out: D24, 0.2222, is that workbook's rating for India, under 20 (Inflammation index program cont!L2). The study figure does not. whence.py finds 0.511 nowhere in that workbook; its supplementation tab rates 24 trials and ends in a weighted average of 0.4035, and I could not reproduce 0.511 from its rows (unweighted mean 0.391) or from any weighted or unweighted average of the three rating columns on this workbook's Iron supplementation trials tab. That tab has a column made for exactly this input: 'Adjusted inflammation exposure rating for children <15', whose weighted average over the seven Low et al. 2013 trials (N10) is 0.2801, and the note on B25 says the input uses the 'estimate for children under 15 as rough proxy for the ages of children in the Low et al. 2013 iron supplementation trials'. Nothing reads N10. So the model has two computed versions of this quantity, 0.40 and 0.28, and uses a third, higher number with no trace of where it came from; it looks like a figure from an earlier version of one of those calculations that was not updated. The higher the study rating relative to the programme's, the larger the upward adjustment in D26 (26% as typed, 16% with 0.4035, 5% with 0.2801). That raises the supplementation effect in D33, which the fortification model divides by (Iron fortification CEA row 98), so the typed value lowers the headline result. I cannot tell which of the two computed figures the authors would use, so no single fix is proposed.",
+  "impact": {
+    "size": "moderate",
+    "basis": "My recalc.py runs, both alternatives. With D25 = 0.4035 (the cited analysis): Iron supplementation CEA!D26 0.2599 -> 0.16315, D33 0.6150629055 -> 0.5678311124, and the headline Iron fortification CEA!E144 10.85196934 -> 10.96342288 (+1.03%), F144 10.83129203 -> 10.94346592 (+1.04%). With D25 = 0.2801120149 (the trials tab): D26 -> 0.05210081341, D33 -> 0.5136186865, E144 -> 11.1166151 (+2.44%), F144 -> 11.09764827 (+2.46%); Simple iron fortification CEA!B66 moves by the same percentages. Either way the result rises by more than 1%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
