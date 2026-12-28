@@ -1,0 +1,69 @@
+{
+  "id": "ni-cost-t87-total-adds-subtotals-to-components",
+  "snapshot": "fe3176cec114",
+  "unit": "ni-cost-r0057-r0102",
+  "category": "double-count",
+  "cells": [
+    "NI Cost!T87"
+  ],
+  "claim": "The total under the West Bengal ration-card table adds every 'Beneficiaries' column of the totals row, including the three subtotal columns, so most people are counted two or three times: it shows 231.5 million where the table's own total is 88.4 million.",
+  "evidence": [
+    {
+      "cell": "NI Cost!T87",
+      "formula": "=SUM(R86,P86,N86,L86,J86,H86,F86,D86)"
+    },
+    {
+      "cell": "NI Cost!T87",
+      "value": 231523103
+    },
+    {
+      "cell": "NI Cost!I60",
+      "value": "(PHH + SPHH)"
+    },
+    {
+      "cell": "NI Cost!K60",
+      "value": "(AAY+PHH)"
+    },
+    {
+      "cell": "NI Cost!Q60",
+      "value": "(RKSY-I + RKSY-II)"
+    },
+    {
+      "cell": "NI Cost!J86",
+      "value": 54663999
+    },
+    {
+      "cell": "NI Cost!L86",
+      "value": 59912460
+    },
+    {
+      "cell": "NI Cost!R86",
+      "value": 28517092
+    },
+    {
+      "cell": "NI Cost!T58",
+      "value": "Total (Excl GEN)"
+    },
+    {
+      "cell": "NI Cost!T86",
+      "value": 88429552
+    }
+  ],
+  "expected": "=SUM(L86,R86), or the four component columns =SUM(D86,F86,H86,N86,P86); either gives 88,429,552, which is T86.",
+  "proposed_fix": [
+    {
+      "cell": "NI Cost!T87",
+      "formula": "=SUM(L86,R86)"
+    }
+  ],
+  "explanation": "The table lists ration cards and beneficiaries by scheme, with subtotals: columns I:J are PHH plus SPHH, columns K:L are all NFSA (AAY plus both PHH groups), and columns Q:R are both RKSY schemes together. The typed totals in row 86 satisfy those identities exactly (J = F + H, L = D + J, R = N + P, and T = L + R = 88,429,552; I also added up the 23 district rows, which give the same totals in every column). The formula in T87 adds all eight beneficiary columns of row 86: the five components (D, F, H, N, P) and the three subtotals (J, L, R). PHH and SPHH beneficiaries are therefore counted three times (in their own column, in J and in L), and AAY and RKSY beneficiaries twice. The result, 231,523,103, is 2.6 times the table's total and more than twice the population of West Bengal. Nothing reads the cell.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads NI Cost!T87 (trace.py). The cell itself shows 231,523,103 where the sum without double counting is 88,429,552."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
