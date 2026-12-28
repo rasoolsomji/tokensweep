@@ -1,0 +1,38 @@
+{
+  "unit": "ors-simple-cea-r0001-r0040",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "Read every row 1:40. Traced each reference to ORS Main CEA (rows 7, 8, 12, 16, 17, 19, 20, 25, 26, 30, 31 and 34 to 37) with trace.py: each lands on the row its label names and, for the per-state rows, in the same state's column; row 3 repeats the state names. Then compared each calculated step with its counterpart in ORS Main CEA using compare.py over all 38 state columns: children enrolled (row 9 against Main row 21), ORS cost (13 against 30) and newly treated children (18 against 67) agree in every column; deaths averted (21 against 111), initial cost-effectiveness (26 against 149) and the final figure (40 against 253) agree exactly in the nine current states and differ in all 29 prospective states. I traced that difference to ORS Main CEA row 110 (the finding) and confirmed with recalc.py that correcting it makes the final figures agree. I also normalised every formula of ORS Main CEA by column to look for other rows whose pattern differs between state columns: only row 110 does, apart from rows 226 and 231, where every column has its own formula.",
+  "not_checked": "I did not audit the ORS Main CEA rows themselves beyond row 110 and the labels of the rows this tab reads. The inputs behind them are in ORS Inputs.",
+  "findings": [
+    "ors-main-cea-r110-prospective-states-average-risk"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "ORS Simple CEA!I29:AT29",
+      "suspicion": "The mortality share is 1-SUM(I30:I33), a range that runs over an empty row and a heading row.",
+      "why_dismissed": "Rows 32 and 33 hold no numbers in these columns, so the sum is of rows 30 and 31 only."
+    },
+    {
+      "cells": "ORS Simple CEA!I40:AT40",
+      "suspicion": "The final figure divides the mortality-only estimate by the mortality share instead of adding the other benefits.",
+      "why_dismissed": "Algebraically the same as ORS Main CEA's total, and the two agree to every digit in the nine current states."
+    },
+    {
+      "cells": "ORS Simple CEA!AT3",
+      "suspicion": "The tab stops at Taraba; Yobe (column AU of the other tabs) is missing.",
+      "why_dismissed": "Stated in the README; nothing reads this tab."
+    },
+    {
+      "cells": "ORS Simple CEA!E9",
+      "suspicion": "'Number of children enrolled over 3 years' is grant size over cost per child for the current states but a fixed $1,000,000 grant for prospective states.",
+      "why_dismissed": "That is how ORS Main CEA row 13 defines spending for states without an enrolment figure: an illustrative grant size, and the row matches ORS Main CEA row 21 in every column."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "trace.py --brief prints one line per column when the two tabs' column headers differ only in a second header row (here 'Nigeria' against 'Nigeria / Bauchi'), which makes it very long for a 38-column tab; comparing the lowest header row would avoid that.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

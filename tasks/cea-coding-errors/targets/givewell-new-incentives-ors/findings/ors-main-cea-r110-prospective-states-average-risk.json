@@ -1,0 +1,77 @@
+{
+  "id": "ors-main-cea-r110-prospective-states-average-risk",
+  "snapshot": "1560cba359d8",
+  "unit": "ors-simple-cea-r0001-r0040",
+  "category": "inconsistent-formula",
+  "cells": [
+    "ORS Main CEA!R110:AU110"
+  ],
+  "claim": "For the 30 prospective-state columns, the deaths expected among newly treated children are worked out with the average child's risk of dying (row 98) instead of the untreated child's risk (row 99) that the nine current-state columns use, so deaths averted and ORS cost-effectiveness are understated in every prospective state.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!E110",
+      "value": "Number of under-1 diarrheal deaths in the absence of program, for children newly treated"
+    },
+    {
+      "cell": "ORS Main CEA!I110",
+      "formula": "=I67*I99"
+    },
+    {
+      "cell": "ORS Main CEA!R110",
+      "formula": "=R67*R98"
+    },
+    {
+      "cell": "ORS Main CEA!AU110",
+      "formula": "=AU67*AU98"
+    },
+    {
+      "cell": "ORS Main CEA!E98",
+      "value": "Probability that a person will die of a diarrheal disease before reaching age 1, including mortalities indirectly attributable to diarrheal disease"
+    },
+    {
+      "cell": "ORS Main CEA!E99",
+      "value": "Probability that an untreated person will die of a diarrheal disease before reaching age 1, including mortalities indirectly attributable to diarrheal disease"
+    },
+    {
+      "cell": "ORS Main CEA!R98",
+      "value": 0.006036402167
+    },
+    {
+      "cell": "ORS Main CEA!R99",
+      "value": 0.01083057376
+    },
+    {
+      "cell": "ORS Simple CEA!R19",
+      "formula": "='ORS Main CEA'!R99"
+    },
+    {
+      "cell": "ORS Simple CEA!R21",
+      "formula": "=R18*R19*$H$20"
+    },
+    {
+      "cell": "ORS Simple CEA!R40",
+      "value": 10.23833419
+    },
+    {
+      "cell": "ORS Main CEA!R253",
+      "value": 5.706318436
+    }
+  ],
+  "expected": "Row 110 uses the untreated child's probability in every column: ORS Main CEA!R110:AU110 = R67*R99, as in I110:Q110.",
+  "proposed_fix": [
+    {
+      "cell": "ORS Main CEA!R110:AU110",
+      "formula": "=R67*R99"
+    }
+  ],
+  "explanation": "Row 110 counts the deaths that would occur, without the programme, among the children the programme newly gets treated (row 67). Those children would otherwise go untreated, so the right risk is row 99, the probability that an untreated child dies, which the model derives from row 98 for exactly this purpose. Columns I to Q (the states where New Incentives works) do this. Columns R to AU (the prospective states) multiply by row 98, the average over treated and untreated children, which is lower (0.0060 against 0.0108 in Abia). Nothing explains the difference: there is no note on the row, the label is the same for all columns, and this is the only row of the tab where the formula differs between the two groups of states. The Simple CEA tab shows which version is meant. It rebuilds the same step for every state from row 99 (its row 19 reads 'ORS Main CEA' row 99 in all 38 columns). Its final figure agrees with ORS Main CEA row 253 to every digit in the nine current states and disagrees in all 29 prospective states it covers (Abia: 10.24 in Simple CEA against 5.71 in Main CEA). With row 110 corrected, the two tabs agree exactly in the prospective columns I checked (Abia, Kaduna, Taraba). So the workbook currently publishes two different ORS cost-effectiveness figures for each prospective state, and the lower one, in the main model and in the row-4 summary, comes from this formula.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with ORS Main CEA!R110:AU110 set to =R67*R99. ORS cost-effectiveness (row 253) rises in all 30 prospective-state columns, by between 14.2% (Ogun, 7.725615411 -> 8.819449194) and 80.6% (Ebonyi, 2.783920541 -> 5.028431798); Abia 5.706318436 -> 9.571458101 (+67.7%), Taraba 27.42691028 -> 35.04341031 (+27.8%), Yobe 14.08344717 -> 19.43255421 (+38%). The combined figure for incentives plus ORS (row 261) rises by between 2.3% and 11.8% (Abia 2.030282466 -> 2.266996865, Taraba 7.922470822 -> 8.388931387). The current states do not move (I253 stays 35.81393208). After the change ORS Simple CEA!R40, AG40 and AT40 equal ORS Main CEA!R253, AG253 and AT253 exactly (9.571458101, 19.57880198, 35.04341031)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
