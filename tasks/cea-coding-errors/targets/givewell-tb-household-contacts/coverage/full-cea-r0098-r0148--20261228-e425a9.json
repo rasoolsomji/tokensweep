@@ -1,0 +1,36 @@
+{
+  "unit": "full-cea-r0098-r0148",
+  "snapshot": "202ac2ca19d9",
+  "completed": true,
+  "checked": "Read rows 98 to 148 of Full CEA with their notes, and the screening rows above that they build on (86 to 96). These rows follow three groups of children (with TB infection, with TB disease, without infection), each split by whether they screened positive, through TPT and TB treatment with and without the programme. Checked each formula against its note: who is offered TPT (all who screen negative plus those who screen positive, are tested and are not treated), who initiates it (times the participation rate), the counterfactual (the current coverage rate applied to the eligible group), who is offered TB treatment (false positives among the infected; true positives among the diseased, with care-seeking at the counterfactual rate for those who screened negative), and the counterfactual treatment numbers. The counterfactual care-seeking rate in row 100 is defined so that row 147 equals the current treatment rate times all children with disease, and it does. The three groups add back to the numbers screened negative and positive (rows 88 and 93). Each column B cell is the sum of the two states for counts and a weighted average for rates. Recomputed C111, C113, C145 and C147 by hand from the inputs; they equal the stored values.",
+  "not_checked": "The typed rates (rows 98, 104, 105, 108, 134) rest on reports quoted in the notes and were not checked against them. Rows 135 and 136 are sense-checks that nothing reads; I read their formulas but did not recompute them.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Full CEA!C113:D113, Full CEA!C119:D119, Full CEA!C125:D125",
+      "suspicion": "The counterfactual TPT rows count every child who screens positive and would test negative as eligible, while the with-programme rows 111, 117 and 123 count only those who are actually referred and tested (row 98, 75.5%).",
+      "why_dismissed": "The notes on E113 and E125 describe the counterfactual group as 'all those who would screen negative or screen positive and then test negative', and without the programme there is no referral step to apply; treating all of them as eligible makes the counterfactual larger and the result lower. I could not show it is unintended. For scale, applying row 98 in the three counterfactual rows moves Full CEA!B3 from 7.573192409 to 7.644304253 (+0.939%) in my recalc.py run."
+    },
+    {
+      "cells": "Full CEA!C117:D117, Full CEA!C145:D145",
+      "suspicion": "Children with TB disease who screen negative are all counted as offered TPT, and a share of the same children are also counted as offered TB treatment.",
+      "why_dismissed": "The notes on E117 and E145 state both assumptions; the group is small (about 300 of 75,000 children in Bihar)."
+    },
+    {
+      "cells": "Full CEA!B98:B108, Full CEA!B134",
+      "suspicion": "The pilot column weights the two states' rates by different bases in different rows (children reached, numbers screened positive or negative).",
+      "why_dismissed": "Each weight is the population the rate applies to; and nothing reads these cells."
+    },
+    {
+      "cells": "Full CEA!C139:D139, Full CEA!C141:D141",
+      "suspicion": "The formulas begin with a term multiplied by zero (C89*0).",
+      "why_dismissed": "A placeholder showing that no one who screens negative is offered treatment, as the note on E139 says."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
