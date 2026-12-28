@@ -1,0 +1,50 @@
+{
+  "unit": "income-increases-r0002-r0041",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py's grouped form and relied on its grouping for the per-column patterns (rows with more than one pattern: 21, 24 and 41). Ran trace.py --brief on the rows that read other tabs (2, 3, 5, 9, 10, 13, 14, 21, 23, 40): each lands on the row its label names (Inputs rows 2, 3, 107, 102, 108, 109, 157; CEA row 5; Vaccine efficacy row 101; Children vaccinated row 66) and every cell reads its own column. Read the Inputs rows behind them (102 to 109, 147 to 157), Vaccine efficacy rows 12 to 18 and 60 to 101 (formulas only), Children vaccinated rows 55 to 67, the Subnational burden adjustment tab rows 1 to 29, and CEA rows 11 to 61, which hold the only cells that read this tab (CEA row 45 reads row 41). Compared the incidence floor in rows 9 to 15 with the mortality floor in Malaria mortality rows 9 to 17 (same construction: MINIFS over columns with more than 50% of the population in HMBAs, then the two adjustments, with the incidence versions of the adjustments from Inputs rows 108 and 109). Compared rows 21 to 41 line by line with rows 16 to 38 of the Income increases tab of the sister model (targets/givewell-malaria-vaccine-delivery): same formulas for the cases averted (annual incidence times five-year effect times children times 5), the log transform, the discounting by the delay, the pv() call with payments at the start of each period, the household multiplier and the conversion to units of value. Checked the present-value steps against their labels: H32 discounts one year's gain by 15 years at 4%, and H34 is pv(H31,H33,-H32,0,1), 40 yearly gains with the first at the start of the benefit period, which agrees with the label of row 30 (years until benefits begin). Entered numbers in the unit: AD24, AD41 and the zeros in row 25 (explained by the notes on E25 and E38). Ran whence.py on AD24 and AD41 (no source match) and on Inputs!H147:H151. Ran recalc.py for AD24 and AD41 as formulas, separately and together, for Malaria mortality!AD17 and Vaccine efficacy!AD100 as formulas, and for changes to Inputs!H147 and Inputs!H149 with and without the AD41 formula. Then read the other agents' leads with --leads (one handoff, on AD24; no findings filed on these rows) and tested it.",
+  "not_checked": "I did not audit the formulas of the rows this unit reads beyond checking that the right row and column are read: Vaccine efficacy row 101 (the incidence effect), Children vaccinated row 66 and the Inputs lookups in rows 102 to 108 belong to other units. I did not check the GBD figures behind Inputs row 107 or the typed column AD inputs (Inputs!AD102, AD107, AD108), which the README says cannot be looked up. The values 15, 0.04, 40 and 2 in Inputs!H148:H151 are judgement values that whence.py cannot pin to one cell; I read their notes only.",
+  "findings": [
+    "income-increases-ad41-typed-not-computed",
+    "inputs-e147-note-adjustment-not-source"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Income increases!AD24",
+      "suspicion": "Typed 304512.189198 where the other columns hold =I22*I23*5; the formula gives 281938.324 (recalc.py: -7.41% of the original magnitude), so the typed figure might be stale. This is also the handoff left by the CEA audit.",
+      "why_dismissed": "I could not show it to be unintended. whence.py finds no source (its one near match is an unrelated population count). Column AD stands for a group of countries, and the parallel typed cell on the mortality side behaves the same way: Malaria mortality!AD17 is typed 0.008395941678 where the other columns' formula gives 0.007552230756 (recalc.py: -10%), also above the formula. That is what one would expect if the floor of rows 11 and 12 was applied country by country inside the group before adding up (Inputs!AD102 says 60% of the group's population is in HMBAs, so some members would be floored), which the averages shown in column AD cannot reproduce. Vaccine efficacy!AD100 is typed 1.13% below its formula. The README lists row 24 as typed in column AD. For scale: with both AD24 and AD41 as formulas, CEA!AD5 goes 5.085784443 -> 4.934681113 (-2.97%) and CEA!H5 10.38130652 -> 10.376562 (-0.0457%). The typed AD24 does mean that changes to the group's incidence inputs (Inputs!AD107 to AD109), its efficacy or its children count do not reach its income benefit; I did not file that, because no formula on the tab could replace the typed total."
+    },
+    {
+      "cells": "Income increases!F21, Income increases!H21",
+      "suspicion": "The unit tag and the dash in F21 and H21 read row 94 of Vaccine efficacy (the mortality reduction) while I21:AK21 read row 101 (the incidence reduction).",
+      "why_dismissed": "Both rows hold the same text in those columns (\"%\" and \"-\"), so nothing shown is wrong, and the sister model has the same construction (F16 and H16 read row 86, I16:M16 row 93). A text tag read from a neighbouring row; not reportable."
+    },
+    {
+      "cells": "Income increases!H11",
+      "suspicion": "The MINIFS range I9:AK9 includes column AD, an aggregate of several countries and not a country, so the group's average incidence could set the floor described as the lowest burden among countries.",
+      "why_dismissed": "No effect today (the floor is Ghana's 41167.99695; AD9 is 47811.30196), the mortality floor in Malaria mortality!H11 is built the same way, and nothing in the notes says the group should be left out. A modelling detail I cannot show to be unintended."
+    },
+    {
+      "cells": "Income increases!C8, Income increases!E28:E36",
+      "suspicion": "The section heading in C8 and the labels of rows 28 to 36 say \"under age 15\" while the tab now models only cases averted under age 5 (row 25 is typed zeros and row 38 is zero).",
+      "why_dismissed": "Leftovers of the template's 5 to 14 year spillover chain. The notes on E25 and E38 say spillovers are not modelled, and the note on Inputs!E147 explains that the per-case figure is defined over ages 0 to 14 and applied to under-5 cases on purpose. Imprecise labels only."
+    },
+    {
+      "cells": "Income increases!H34",
+      "suspicion": "pv() is called with type 1 (payments at the start of each period) after H32 has already discounted by the full 15-year delay; one of the two might shift the stream by a year.",
+      "why_dismissed": "Consistent with the labels: row 30 is the number of years until benefits begin, so the first yearly gain falls 15 years out and is discounted by exactly 15 years. The sister model has the identical formula."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!H147",
+      "note": "The typed 0.0058088 matches Main calcs!D40 of the cited workbook (sources/1zeVV1nDmM), the row labelled as the figure for nets, which includes a -10% external validity adjustment (D39) that the source's own note explains by nets averting less prevalence than incidence. The same workbook has a row for SMC without that adjustment (D43, 0.006454265501), and the sister vaccine model (targets/givewell-malaria-vaccine-delivery, Inputs!H129) has 0.00645, which matches the SMC row. Whether the nets row is the one meant for a vaccine is a choice I could not settle from the workbook. With the SMC figure, recalc.py --set 'Inputs!H147=0.0064542655' gives CEA!H5 10.38130652 -> 10.6244298 (+2.34%). I filed the separate point that the note on E147 states a -55% adjustment where the copied value contains -70% (inputs-e147-note-adjustment-not-source)."
+    },
+    {
+      "cells": "Malaria mortality!AD17",
+      "note": "For whoever audits Malaria mortality rows 2 to 48: the typed 0.008395941678 is 10% above what the other columns' formula =AD12*(1+AD15)*(1+AD16) gives (0.007552230756 by recalc.py). I read this as a group total worked out country by country, like Income increases!AD24, and did not look further."
+    }
+  ],
+  "feedback": "The README of this target lists Income increases row 41 among the cells that are typed in column AD, next to row 24, without saying that the typed AD41 equals the neighbours' formula exactly while the typed AD24 does not. That difference is what separates a pasted formula result from a figure that has no formula; a line in the README or a mechanical lead that tests typed-among-formula cells against the neighbouring formula would save each auditor the recalc run.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

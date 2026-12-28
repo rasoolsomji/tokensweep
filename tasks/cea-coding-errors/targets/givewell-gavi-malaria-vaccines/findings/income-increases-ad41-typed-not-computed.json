@@ -1,0 +1,57 @@
+{
+  "id": "income-increases-ad41-typed-not-computed",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "income-increases-r0002-r0041",
+  "category": "hardcoded-value",
+  "cells": [
+    "Income increases!AD41"
+  ],
+  "claim": "Income increases!AD41 (\"Units of value for long-term income increases\", column \"Other eligible countries\") is a typed number, 58167.07568, where the other 28 columns hold =I39*$H40 filled across; the typed number equals AD39*$H40 today, but it does not move when the shared income inputs behind H36 (Inputs!H147 to H151) are changed, so the group's result in CEA stays put while every country's moves.",
+  "evidence": [
+    {
+      "cell": "Income increases!AD41",
+      "value": 58167.07568
+    },
+    {
+      "cell": "Income increases!AC41",
+      "formula": "=AC39*$H40"
+    },
+    {
+      "cell": "Income increases!AD39",
+      "formula": "=sum(AD37:AD38)"
+    },
+    {
+      "cell": "Income increases!AD39",
+      "value": 40318.3445
+    },
+    {
+      "cell": "Income increases!AD37",
+      "formula": "=$H$36*AD24"
+    },
+    {
+      "cell": "Income increases!H40",
+      "value": 1.442695041
+    },
+    {
+      "cell": "CEA!AD45",
+      "formula": "='Income increases'!AD41"
+    }
+  ],
+  "expected": "AD41 should hold the row's formula, =AD39*$H40, like I41:AC41 and AE41:AK41.",
+  "proposed_fix": [
+    {
+      "cell": "Income increases!AD41",
+      "formula": "=AD39*$H40"
+    }
+  ],
+  "explanation": "Row 41 turns each column's present value of income gains (row 39) into units of value by multiplying by the value of a unit of ln(consumption) in H40. In I41:AC41 and AE41:AK41 it is =I39*$H40 filled across. AD41 is an entered number. The cells it would read are live formulas in column AD: AD37 is =$H$36*AD24, AD38 is =$H$36*AD25 and AD39 is =sum(AD37:AD38), and AD39 (40318.3445) times H40 (1.442695041) gives 58167.07567 against the typed 58167.07568, a difference of 1.24e-08 of a percent (recalc run below). So the typed number is this formula's result stored as a value, and nothing reads AD39 any more (the mechanical leads list it as a calculated number that nothing reads). CEA!AD45 reads AD41, and through CEA!AD46 it sets the share of the group's benefit that comes from income. What I checked to rule out a deliberate choice: (1) There is no note on AD41 or anywhere in column AD of this tab. (2) The target's README says column AD is built differently and lists rows 24 and 41 of this tab as typed. For row 24 that has a reason: AD24 (cases averted) is 8% above what AD22*AD23*5 gives, as one would expect of a total worked out country by country for a group and then pasted, so no formula on this tab could produce it. Row 41 has no such reason: it is the typed case count times two constants shared by all columns (H36 and H40), which is linear, so the formula gives the right answer for a merged column as well, and it reproduces the typed value exactly. (3) whence.py finds no source cell for 58167.07568. The same pattern in the budget rows of Inputs column AD is filed as inputs-ad57-group-budget-typed; this is a different tab, a different cell and a different consequence, so I file it separately. The consequence: H36 is built from the income effect per case (Inputs!H147), the delay (H148), the discount rate (H149), the duration (H150) and the household multiplier (H151). These are inputs the authors revise: the sister model for malaria vaccine delivery, built on the same template, has 0.00645 where this workbook has 0.0058088 in H147. Changing any of them moves rows 37 to 39 in every column including AD, and row 41 in every column except AD.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: recalc.py --set 'Income increases!AD41==AD39*$H40' gives Income increases!AD41 58167.07568 -> 58167.07567 (-1.24e-08% of the original magnitude), CEA!AD5 5.085784443 -> 5.085784442 (-4.97e-09%), CEA!H5 10.38130652 -> 10.38130652 (-7.65e-11%). With a changed input, workbook as it is: recalc.py --set 'Inputs!H147=0.00645' gives Income increases!AC41 343184.6062 -> 380945.2497 (+11%), AE41 754.794711 -> 837.8448638 (+11%), AD41 58167.07568 -> 58167.07568 (+0%), CEA!AC5 57.8222616 -> 58.92802039 (+1.91%), CEA!AE5 4.539689285 -> 4.683532023 (+3.17%), CEA!AD5 5.085784443 -> 5.085784443 (+0%), CEA!H5 10.38130652 -> 10.62282365. The same run with the proposed formula in AD41: AD41 58167.07568 -> 64567.206 (+11%), CEA!AD5 5.085784443 -> 5.310061255 (+4.41%), CEA!H5 10.38130652 -> 10.62986577. Likewise --set 'Inputs!H149=0.05' moves Income increases!AD39 40318.3445 -> 30570.7963 (-24.2%) while AD41 and CEA!AD5 stay unchanged; with the formula AD41 goes to 44104.33622 and CEA!AD5 to 4.592990355 (-9.69%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

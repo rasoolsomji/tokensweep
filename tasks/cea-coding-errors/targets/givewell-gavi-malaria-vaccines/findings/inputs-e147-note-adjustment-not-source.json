@@ -1,0 +1,52 @@
+{
+  "id": "inputs-e147-note-adjustment-not-source",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "income-increases-r0002-r0041",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!E147"
+  ],
+  "claim": "The note on Inputs!E147 says the income effect in H147 already includes a -55% replicability adjustment, made of a -25% and a -30% adjustment, but the typed value 0.0058088 is the cited workbook's Main calcs!D40, which applies a -70% replicability adjustment (=0.4*0.75-1, that is -25% and -60%) and then a further -10% adjustment; the note describes a smaller discount than the number contains.",
+  "evidence": [
+    {
+      "cell": "Inputs!H147",
+      "value": 0.0058088
+    },
+    {
+      "source": "1zeVV1nDmM",
+      "cell": "Main calcs!D40",
+      "formula": "=D37*(1+D38)*(1+D39)"
+    },
+    {
+      "source": "1zeVV1nDmM",
+      "cell": "Main calcs!D40",
+      "value": 0.005808838951
+    },
+    {
+      "source": "1zeVV1nDmM",
+      "cell": "Main calcs!D38",
+      "formula": "=0.4*0.75-1"
+    },
+    {
+      "source": "1zeVV1nDmM",
+      "cell": "Main calcs!D39",
+      "value": -0.1
+    },
+    {
+      "source": "1zeVV1nDmM",
+      "cell": "Main calcs!D37",
+      "value": 0.02151421834
+    }
+  ],
+  "expected": "The note should describe the number that is entered: a -70% replicability adjustment (-25% for the lack of evidence for women, -60% for evidence quality), as the cited workbook has it, and the further -10% adjustment that the copied row includes. The value itself matches its cited source and I do not propose changing it.",
+  "explanation": "I came across this while checking Income increases!H28, which reads Inputs!H147; the cell lies outside the unit I audited. Inputs!H147 is a typed 0.0058088. The note on its label cell E147 links the workbook in sources/1zeVV1nDmM, calls the figure a midpoint between the findings of two natural experiments (Bleakley 2010, Cutler et al. 2010), and says it already includes a -55% replicability adjustment: -25% for the lack of evidence of income increases for women and -30% for concerns about evidence quality. It refers the reader to the linked source for details. whence.py finds exactly one match for the value: Main calcs!D40 of that workbook, 0.005808838951, the adjusted percentage increase in annual income per malaria case averted between ages 0 and 14, marked in its label as the figure for nets. D40 is =D37*(1+D38)*(1+D39). D38, the additional replicability adjustment, is =0.4*0.75-1, which is -0.7; the note on its label describes a -60% adjustment for the weaknesses of the studies and a further -25% for women, and states the combined result as a 70% reduction. D39 is a further -10% (an external validity adjustment for less malaria prevalence averted in current than in historical settings). D37 is not a midpoint either: it is =D35*F18+D36*F29 with a weight of 0.6 on Bleakley and 0.4 on Cutler. So the number entered carries a -70% and a -10% adjustment, a combined factor of 0.27, where the note tells the reader it carries -55%, a factor of 0.45. The note's figures cannot be read as another way of writing the source's: -25% and -30% do not make -70% whether added or multiplied, and D37 times 0.45 is 0.00968, not 0.0058. The sister model for malaria vaccine delivery, built on the same template, words the same note as a weighted average with a -70% replicability adjustment made of -25% and -60%, which agrees with the cited workbook. Because the value matches the cited source and the note does not, I take the note to be the side that is out of date and file this on the note's cell with no effect on any number. Two things I leave open, since neither can be settled from the workbook: whether the authors meant to revise the adjustment to -55% and did not update the value, and whether the row for nets (D40, with the -10% adjustment that the source's own note explains for nets) or the row for SMC (D43, 0.006454265501, which the sister vaccine model's 0.00645 matches) is the one meant for a vaccine. I record the second as a handoff in my coverage record.",
+  "impact": {
+    "size": "none",
+    "basis": "A note over a typed value that matches its cited source (whence.py: Inputs!H147 = 0.0058088, 1 matching cell, 1zeVV1nDmM Main calcs!D40 = 0.005808838951); correcting the note changes no number. For scale only, if the value rather than the note were the side to change: recalc.py --set 'Inputs!H147=0.008713258' (D37 times 0.45 times 0.9, the note's -55% with the source's -10%) moves CEA!H5 10.38130652 -> 11.4740837 (+10.5%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
