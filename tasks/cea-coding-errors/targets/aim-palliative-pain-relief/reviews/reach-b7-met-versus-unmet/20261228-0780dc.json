@@ -1,0 +1,33 @@
+{
+  "finding": "reach-b7-met-versus-unmet",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Row 7 holds 0.99. Its description in column B says '% Palliative Care Need for Morphine Met by DOME', and the note on A7 says the source shows that distributed opioids meet 'less than 1% of total need' in lower-middle-income countries and that the model uses 1%. So the share of need met is 1%, and the 0.99 in F7 is its complement, the share not met. The formula that uses it agrees: G11, 'Expected additional patients treated', is people needing palliative care times F7 times the reachable share, which only makes sense if F7 is the unmet share (multiplying by a share already met would count patients who are treated today). The description in B7 therefore names the opposite of what the cell holds; taken literally, 99% of need would already be met and almost nobody would remain to treat. The row label in A7 ('Current opioid unneed met (baseline)') is garbled in a way that suggests 'unmet need' was intended there. The number and the calculation are right; the description should say unmet. Text only.",
+  "impact_check": "No number changes. From the snapshot: 14,639,000 x 0.99 x 0.6 = 8,695,566, the stored G11.",
+  "evidence": [
+    {
+      "cell": "Reach!B7",
+      "value": "% Palliative Care Need for Morphine Met by DOME (distributed opioid morphine equivalent)"
+    },
+    {
+      "cell": "Reach!F7",
+      "value": 0.99
+    },
+    {
+      "cell": "Reach!A7",
+      "value": "Current opioid unneed met (baseline)"
+    },
+    {
+      "cell": "Reach!G11",
+      "formula": "=G6*$F$7*$F$10"
+    },
+    {
+      "cell": "Reach!A11",
+      "value": "Expected additional patients treated"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
