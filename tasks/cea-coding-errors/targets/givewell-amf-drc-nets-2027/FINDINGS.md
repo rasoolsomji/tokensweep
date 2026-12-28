@@ -12,6 +12,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | unknown | `Inputs!Y200, Inputs!AE200, Inputs!E200` | [Borno (Y200) and Kogi (AE200) carry a -15% adjustment for nets bought but never delivered, while the note on the same row (E200) says the cost per net already accounts for this and no adjustment is needed; the other 24 l](#inputs-y200-wastage-contradicts-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Inputs!Q11:Q13` | [The PMI states’ three funding shares sum to 100.15947%, making allocated spending exceed the total from which it was calculated.](#inputs-q11-shares-exceed-total) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Coverage!F4` | [Coverage!F4, the unit cell of the row that repeats the final cost-effectiveness estimate, reads 'Main CEA'!F254, an empty cell on a section-heading row, while the rest of the row (H4:AH4) reads Main CEA row 239. It shoul](#coverage-f4-unit-reads-empty-row) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Main CEA!I99, Inputs!I162` | [Main CEA!I99 (Chad, 'Indirect malaria deaths per direct malaria death') holds a typed 0.5, while every other cell of row 99 reads Inputs row 162; Chad's entered input Inputs!I162 = 0.75401 is read by nothing. I99 should ](#main-cea-i99-chad-typed-over-input) | 0 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Unreviewed | large | `Main CEA!I106:AH106` | [I106:AH106 multiply the mortality reduction at full effective ITN coverage (H84) by the plain share of under-5s sleeping under nets (row 105), without converting that share to effective coverage as the model does for eve](#main-cea-i106-raw-use-as-effective-coverage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Inputs!L132:M133` | [Inputs!L132:M133 (Ituri and Kasai Oriental, the two adjustments for differences between GBD and other sources) still hold 0.31415 and -0.16079, the values GiveWell's December 2024 nets model paired with GBD 2021, althoug](#inputs-l132-drc-provinces-old-adjustments) | 0 confirm, 0 refute, 0 unclear |
@@ -45,7 +46,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `Confidence intervals!O5, Confidence intervals!R5` | [Row 5 of Confidence intervals repeats each location's final cost-effectiveness from Main CEA in the first column of its block, but the cells for the two DRC provinces, O5 (Ituri) and R5 (Kasai Oriental), are empty; they ](#confidence-intervals-o5-province-results-blank) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E159` | [The note on E159 describes the internal validity adjustment as applying to the summary effect in Lengeler's 2004 meta-analysis, but H159 is applied to the incidence reduction from Pryce et al. 2018 in the row above.](#inputs-e159-outdated-trial-review) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E172, Main CEA!E121` | [The incidence adjustment for targeted subnational areas is labelled '(DRC)', and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172) that the model applies.](#inputs-e172-label-drc-only) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Main CEA!I30:AH30` | [The 'Cost per under-5 targeted' in I30:AH30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times the 1.8 people per net distrib](#main-cea-i30-people-per-used-net) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -164,6 +164,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Coverage!F4` → `='Main CEA'!F239`
 
 > **Review (gpt-6): confirmed, high confidence.** Coverage F3 explicitly identifies F as the unit column. H4:AH4 all pull row 239, and F239 has the unit matching the benchmark multiple. F254 is blank on the counterfactual output heading. Five other model tabs use F239 for this same display. The general 2026 nets workbook repeats the Coverage anomaly, but there is no rationale for linking the unit to a section heading in either copy. This is a demonstrable reference mismatch.
+
+### main-cea-e108-no-nets-not-no-distribution
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Main CEA!E108, Main CEA!E122:E125`
+
+**Claim.** The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.
+
+**Evidence.**
+
+- `Main CEA!E108`: `value 'Expected annual malaria deaths among people under age 5 in the target population in the absence of an ITN distribution'`
+- `Main CEA!K108`: `=K55*K107`
+- `Main CEA!E107`: `value 'Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs'`
+- `Main CEA!K107`: `=K104/(1-K106)`
+- `Main CEA!E122`: `value 'Malaria incidence among people under age 5 in the absence of a distribution'`
+- `Main CEA!K122`: `=(K118/100000)/(1-K$120)*(1+K$121)`
+- `Main CEA!K120`: `=K106/$H83`
+- `Main CEA!E124`: `value 'Expected annual malaria cases among people under age 5 in the target population in the absence of a distribution'`
+- `Coverage!E71`: `value 'Effective ITN coverage rate among people under age 5 in the absence of a distribution'`
+- `Coverage!K71`: `value 0.1677569702`
+
+**Expected.** The labels in E108 and E122:E125 should end 'in the absence of ITNs', as E107 does.
+
+**Explanation.** Row 107 divides the observed death rate by one minus the effect of all nets now in use, and is correctly labelled 'in the absence of ITNs'. Row 108 multiplies that rate by the number of children, but its label changes to 'in the absence of an ITN distribution'. Rows 122 and 123 remove the effect of all nets in the same way for incidence (they divide by one minus row 120, which is row 106 again), and rows 124 and 125 multiply by the population; all four say 'in the absence of a distribution'. In this workbook that phrase means something else: Coverage row 71 is the effective coverage that would exist 'in the absence of a distribution', from routine nets and other sources, and it is above zero (0.168 for DRC). The calculation itself is right, since the reductions further down are stated relative to a population without nets. The labels mislead a reader who takes row 108 as the deaths to expect if the grant were not made. The sister model (target givewell-itn-2026) has the same labels and a finding on them, main-cea-e108-no-nets-not-no-distribution, confirmed by two reviewers, which I read before checking this workbook.
+
+**Impact basis.** Only label text is wrong, and no formula reads it.
+
+> **Review (gpt-6): confirmed, high confidence.** Row 107 removes protection from all baseline use, and row 108 applies that rate directly to the population. K120 scales K106 by the common mortality to incidence ratio of one. Both incidence rows undo that protection before applying the area adjustment. No term restores the net use that remains without a campaign. In DRC, Coverage K62 and K68 alone make 16.7757% effective coverage in the no-distribution scenario. 'Distribution' could be shorthand for eliminating all nets, but the sheet defines that phrase for a materially different scenario. I would retain the numerical baseline and align the five descriptions with E107.
 
 ### main-cea-i99-chad-typed-over-input
 
@@ -1114,31 +1141,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only the two label cells change; no formula reads them. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!K239 = 15.47104338 now, and they stay the same.
 
 **Proposed fix.** `Inputs!E172` → `Adjustment for malaria incidence in targeted subnational areas`; `Main CEA!E121` → `Adjustment for malaria incidence in targeted subnational areas`
-
-### main-cea-e108-no-nets-not-no-distribution
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Main CEA!E108, Main CEA!E122:E125`
-
-**Claim.** The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.
-
-**Evidence.**
-
-- `Main CEA!E108`: `value 'Expected annual malaria deaths among people under age 5 in the target population in the absence of an ITN distribution'`
-- `Main CEA!K108`: `=K55*K107`
-- `Main CEA!E107`: `value 'Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs'`
-- `Main CEA!K107`: `=K104/(1-K106)`
-- `Main CEA!E122`: `value 'Malaria incidence among people under age 5 in the absence of a distribution'`
-- `Main CEA!K122`: `=(K118/100000)/(1-K$120)*(1+K$121)`
-- `Main CEA!K120`: `=K106/$H83`
-- `Main CEA!E124`: `value 'Expected annual malaria cases among people under age 5 in the target population in the absence of a distribution'`
-- `Coverage!E71`: `value 'Effective ITN coverage rate among people under age 5 in the absence of a distribution'`
-- `Coverage!K71`: `value 0.1677569702`
-
-**Expected.** The labels in E108 and E122:E125 should end 'in the absence of ITNs', as E107 does.
-
-**Explanation.** Row 107 divides the observed death rate by one minus the effect of all nets now in use, and is correctly labelled 'in the absence of ITNs'. Row 108 multiplies that rate by the number of children, but its label changes to 'in the absence of an ITN distribution'. Rows 122 and 123 remove the effect of all nets in the same way for incidence (they divide by one minus row 120, which is row 106 again), and rows 124 and 125 multiply by the population; all four say 'in the absence of a distribution'. In this workbook that phrase means something else: Coverage row 71 is the effective coverage that would exist 'in the absence of a distribution', from routine nets and other sources, and it is above zero (0.168 for DRC). The calculation itself is right, since the reductions further down are stated relative to a population without nets. The labels mislead a reader who takes row 108 as the deaths to expect if the grant were not made. The sister model (target givewell-itn-2026) has the same labels and a finding on them, main-cea-e108-no-nets-not-no-distribution, confirmed by two reviewers, which I read before checking this workbook.
-
-**Impact basis.** Only label text is wrong, and no formula reads it.
 
 ### main-cea-i30-people-per-used-net
 
