@@ -1,0 +1,41 @@
+{
+  "finding": "number-treated-sense-check-w-hi-b42-double-counting-discount-added",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently following B40 to B51. B42 gives more unique patients than visits. Number treated estimate!B16 is the retained share B15/B14, and B41 already takes its complement. Adding this complement makes the estimated patient count increase as repeat visits become more common. Subtracting it gives the original fraction. K12 in the supporting count is NA for over-five neonatal care and its exclusion does not explain the discrepancy.",
+  "impact_check": "Recalc using B40*(1-B41) moves B42 from 35956.33709 to 20043.66291 and B51 from 21.136747 to 37.91722119. Also excluding row 38 in B40 reduces B42 to 19525.39105, putting B51 at 38.92367625 versus projected B52 of 36.61094276. This changes the historical comparison, which has no downstream headline use.",
+  "evidence": [
+    {
+      "cell": "Number treated sense check w hi!B40",
+      "formula": "=sum(B25:B38)"
+    },
+    {
+      "cell": "Number treated sense check w hi!B41",
+      "formula": "=(100%-'Number treated estimate'!B16)"
+    },
+    {
+      "cell": "Number treated sense check w hi!B42",
+      "formula": "=B40*(100%+B41)"
+    },
+    {
+      "cell": "Number treated sense check w hi!B51",
+      "formula": "=B49/B42"
+    },
+    {
+      "cell": "Number treated estimate!B14",
+      "formula": "=sum(B3:B12)"
+    },
+    {
+      "cell": "Number treated estimate!B15",
+      "formula": "=sum(G3:G12)+sum(K3:K11)"
+    },
+    {
+      "cell": "Number treated estimate!B16",
+      "formula": "=B15/B14"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
