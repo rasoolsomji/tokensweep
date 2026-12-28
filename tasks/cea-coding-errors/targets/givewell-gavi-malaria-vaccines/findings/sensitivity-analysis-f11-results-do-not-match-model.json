@@ -1,0 +1,68 @@
+{
+  "id": "sensitivity-analysis-f11-results-do-not-match-model",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "sensitivity-analysis-r0002-r0038",
+  "category": "stale-value",
+  "cells": [
+    "Sensitivity analysis!F10:H17"
+  ],
+  "claim": "The typed sensitivity results do not correspond to the model as it stands: seven of the eight rows are 4% to 5% above what the model's own final formula gives for the same 25th and 75th percentile inputs, and the leverage row's range (10.7 to 11.0) lies wholly above the best guess of 10.4 shown at the top of the tab.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!G5",
+      "formula": "=CEA!H5"
+    },
+    {
+      "cell": "Sensitivity analysis!G5",
+      "value": 10.38130652
+    },
+    {
+      "cell": "Sensitivity analysis!E15",
+      "value": "Adjustments for diverting other actors' spending into vaccines (\"leverage\")"
+    },
+    {
+      "cell": "Sensitivity analysis!F15",
+      "value": 10.7
+    },
+    {
+      "cell": "Sensitivity analysis!H15",
+      "value": 11
+    },
+    {
+      "cell": "Sensitivity analysis!F33",
+      "formula": "='Confidence intervals'!F39"
+    },
+    {
+      "cell": "Sensitivity analysis!F12",
+      "value": 5.4
+    },
+    {
+      "cell": "Sensitivity analysis!H12",
+      "value": 16.2
+    },
+    {
+      "cell": "Sensitivity analysis!F14",
+      "value": 9.3
+    },
+    {
+      "cell": "Sensitivity analysis!H14",
+      "value": 12.4
+    },
+    {
+      "cell": "Simple CEA!AL41",
+      "formula": "=(AL37*$H$18/AL38/$H$19)/AL26*(1+AL30)*(1+SUM(AL31:AL32))"
+    }
+  ],
+  "expected": "Each row's two results are the final cost-effectiveness with that one parameter at its 25th and at its 75th percentile and everything else at best guess, so they should bracket the best guess (10.38) and, for the parameters that enter the final formula as simple factors, equal the best guess scaled by the change in that factor.",
+  "proposed_fix": [],
+  "explanation": "Rows 10 to 17 are typed results; the percentile inputs they are meant to correspond to are in rows 27 to 38, which read the Confidence intervals tab. The Simple CEA's final formula (AL41) is a product in which each of these parameters appears once, so each result can be recomputed by scaling the best guess. Doing so (my own arithmetic from the snapshot's values): vaccine effect at half and one-and-a-half times gives 5.19 and 15.57 against the typed 5.4 and 16.2; the additional-benefits adjustment at 20% and 60% gives 8.90 and 11.86 against 9.3 and 12.4; development benefits 8.23 and 12.53 against 8.6 and 13.1; funging 8.57 and 12.19 against 9.0 and 12.8; take-up 9.34 and 11.42 against 9.7 and 11.9; mortality 6.75 and 14.01 against 7.1 and 14.8; leverage 10.21 and 10.55 against 10.7 and 11.0. In all seven the typed figure is 1.04 to 1.06 times the recomputed one, which is what a best guess of about 10.85 would produce. The leverage row shows the mismatch without any arithmetic: moving one input between its 25th and 75th percentile cannot give results that are both above the best guess. The cost row is different again (typed 12.9 and 8.6 against 12.98 and 8.65, which fits a best guess of about 10.3). The likeliest explanation is that the table was produced from an earlier state of the model and not regenerated when the model changed; I cannot rule out that the tool that produced it works differently from the Simple CEA formula, since it is not in the workbook, which is why this is medium confidence. Nothing reads these cells, so no result depends on them, but the table is what a reader uses to see which inputs matter.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula reads rows 9 to 23 (they are typed, as the README says), so no model output changes. The displayed sensitivity results are about 4% to 5% too high in seven rows relative to the current best guess of 10.38130652 (figures above, recomputed by hand from Simple CEA!AL41 and the percentile inputs in rows 27 to 38; no recalc.py run is involved because the cells are typed)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
