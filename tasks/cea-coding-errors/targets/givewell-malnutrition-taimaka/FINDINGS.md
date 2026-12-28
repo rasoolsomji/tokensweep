@@ -13,11 +13,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Treatment change!B29, Treatment change!B38, Treatment change` | [Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.](#treatment-change-b29-missing-month-of-age) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Leverage and funging!B32` | [The unfunded probability in B32 subtracts only philanthropic replacement from 100%, so any positive probability of government replacement makes B87 weight more than 100% of outcomes.](#leverage-and-funging-b32-omits-government-probability) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Leverage and funging!A3:A6, Treatment change!A3:A4, Treatmen` | [The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.](#leverage-and-funging-a3-years-2023-2025) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Treatment change!A41, Treatment change!A47:A48` | [The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.](#treatment-change-a41-coverage-ages-mislabeled) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Treatment change!B11` | [B11, the share of Taimaka's SAM cases that the government would have treated anyway, divides the government's whole counterfactual coverage (B36) by combined coverage, so it moves about 98% of the government's cases to T](#treatment-change-b11-moves-all-government-cases) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Incidence correction factor (IC!F11` | [F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average](#incidence-correction-factor-ic-f11-weights-sum-to-0-99) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Simple CEA!F19` | [F19 takes 'Untreated mortality'!H61, which is already the untreated MAM prevalence (prevalence times one minus coverage), and multiplies by one minus coverage again; the SAM row above starts from total prevalence (G61) a](#simple-cea-f19-coverage-removed-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Untreated mortality!C77:C81` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; the factors then average](#untreated-mortality-c77-factors-ignore-band-width) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Treatment change!A41, Treatment change!A47:A48` | [The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.](#treatment-change-a41-coverage-ages-mislabeled) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -176,6 +176,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently on following annual government costs back to their treatment counts. Leverage and funging B4 reads Treatment change B15, via B7 and B4 to B55. Its summands are 14120, 19160 and 20160 in 2025, 2026 and 2027, also matched by whence in the cited 1Ciljzc8Kc Summary B13, B18 and B23. The 85% factor converts cases to children and the split by prior treatment preserves the same time window. The repeated earlier dates on both tabs do not describe those projections.
 
+### treatment-change-a41-coverage-ages-mislabeled
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Treatment change!A41, Treatment change!A47:A48`
+
+**Claim.** The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.
+
+**Evidence.**
+
+- `Treatment change!A34`: `value 'Prevalence of SAM among children 6-59 months old'`
+- `Treatment change!A38`: `value 'Population 6-59 months in LGAs where Taimaka currently operates'`
+- `Treatment change!B39`: `=B38*(B33+1)*B34`
+- `Treatment change!A41`: `value 'SAM coverage among children 1-59 months old in current LGAs, Taimaka only'`
+- `Treatment change!B41`: `=B40/B39`
+- `Treatment change!A43`: `value 'SAM coverage among children 6-59 months old in current LGAs, Taimaka and government'`
+- `Treatment change!B43`: `=B41+B36*B42`
+- `Treatment change!A45`: `value 'Population 6-59 months in potential expansion LGAs, 2023 projection'`
+- `Treatment change!A47`: `value 'SAM coverage among children 1-59 months in new LGA, Taimaka only'`
+- `Treatment change!B47`: `=B46/(B45*B34*(B33+1))`
+- `Treatment change!A48`: `value 'SAM coverage among children 1-59 months in new LGA, Taimaka and government'`
+- `Treatment change!B48`: `=B47+B36*B42`
+
+**Expected.** Describe the coverage estimates as applying to ages 6–59 months, consistent with the caseload denominators and row 43.
+
+**Explanation.** B41 divides cases by B39, which combines the age-restricted B38 population with the 6–59 month prevalence in B34. B47 uses B45 with the same restriction and B48 adds the same government term as B43. The raw population starts at one month, but each coverage denominator has already reduced it. The adjacent A43 header correctly identifies the target ages. This label error would remain after fixing the separate one-month discrepancy in the conversion.
+
+**Impact basis.** Recalc gives B41 of 0.3409305336, B47 of 0.3003084858 and B48 of 0.308167343 with the published formulas. Updating only the three text labels preserves those values and Main CEA!B63 at 8.737793073.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** B41 is B40/B39, and B39 is the caseload built from B38, labelled 'Population 6-59 months in LGAs where Taimaka currently operates', times the prevalence in B34, labelled 'Prevalence of SAM among children 6-59 months old'. So the coverage in B41 is measured against children aged 6-59 months, and its label says 1-59 months. B47 has the same shape with B45, 'Population 6-59 months in potential expansion LGAs', and B48 adds the government term to it; both labels also say 1-59 months. Row 43, which is B41 plus the same government term that B48 adds to B47, is labelled 6-59 months, so the tab is inconsistent with itself: of two rows computed the same way, one says 6-59 and the other 1-59. The 1-59 wording probably comes from the population rows above (rows 19 and 28 are 1-59 months before the conversion in row 29). The numbers are right for the 6-59 group and nothing changes with a relabel. Medium because the difference is one of five months at the bottom of the range and the authors may regard it as loose wording; but the labels do state an age range that the denominators do not use, beside a sibling row that states the right one.
+
 ### treatment-change-b11-moves-all-government-cases
 
 **Unreviewed** · category `logic-slip` · impact `moderate` · author confidence `medium` · cells `Treatment change!B11`
@@ -311,31 +340,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Recalc gives B72 of -8999.934032, B87 of 46717.34004 and Main CEA!B63 of 8.737793073. Revising the scope of the section heading leaves the calculations intact.
 
 > **Review (claude-fable-5-2): refuted, medium confidence.** The facts are as stated: the heading in A25 reads 'Counterfactual value of spending from non-philanthropic actors (units of value per dollar)' and the two rows under it are 'Domestic government' and 'Other philanthropic funders', the second of which is plainly philanthropic and is used in the scenario 2 calculation. I reviewed the identical heading in another GiveWell model in this repository (target givewell-ors-zinc-bauchi, finding cea-a109-funder-scope) and reach the same view here. The heading is boilerplate from GiveWell's leverage and funging template: when I checked, the same words headed the same block in 53 tabs across the targets in this repository, in several of which the rows beneath are even less 'non-philanthropic' (GiveWell itself, the grantee). In each case the rate is identified by its own row label, which is correct here, and the formulas that use B27 sit under a scenario heading that names other philanthropic funders. No reader can be misled about what either number is, and no cell's meaning changes. TASK.md excludes labels that are merely imprecise; a loose section heading shared across the publisher's models, with correct labels on the rows that matter, is of that kind. The authors might tidy the template wording, but that is not a correction to this workbook.
-
-### treatment-change-a41-coverage-ages-mislabeled
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Treatment change!A41, Treatment change!A47:A48`
-
-**Claim.** The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.
-
-**Evidence.**
-
-- `Treatment change!A34`: `value 'Prevalence of SAM among children 6-59 months old'`
-- `Treatment change!A38`: `value 'Population 6-59 months in LGAs where Taimaka currently operates'`
-- `Treatment change!B39`: `=B38*(B33+1)*B34`
-- `Treatment change!A41`: `value 'SAM coverage among children 1-59 months old in current LGAs, Taimaka only'`
-- `Treatment change!B41`: `=B40/B39`
-- `Treatment change!A43`: `value 'SAM coverage among children 6-59 months old in current LGAs, Taimaka and government'`
-- `Treatment change!B43`: `=B41+B36*B42`
-- `Treatment change!A45`: `value 'Population 6-59 months in potential expansion LGAs, 2023 projection'`
-- `Treatment change!A47`: `value 'SAM coverage among children 1-59 months in new LGA, Taimaka only'`
-- `Treatment change!B47`: `=B46/(B45*B34*(B33+1))`
-- `Treatment change!A48`: `value 'SAM coverage among children 1-59 months in new LGA, Taimaka and government'`
-- `Treatment change!B48`: `=B47+B36*B42`
-
-**Expected.** Describe the coverage estimates as applying to ages 6–59 months, consistent with the caseload denominators and row 43.
-
-**Explanation.** B41 divides cases by B39, which combines the age-restricted B38 population with the 6–59 month prevalence in B34. B47 uses B45 with the same restriction and B48 adds the same government term as B43. The raw population starts at one month, but each coverage denominator has already reduced it. The adjacent A43 header correctly identifies the target ages. This label error would remain after fixing the separate one-month discrepancy in the conversion.
-
-**Impact basis.** Recalc gives B41 of 0.3409305336, B47 of 0.3003084858 and B48 of 0.308167343 with the published formulas. Updating only the three text labels preserves those values and Main CEA!B63 at 8.737793073.
 
