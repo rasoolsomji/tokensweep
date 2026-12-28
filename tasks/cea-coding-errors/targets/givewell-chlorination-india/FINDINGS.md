@@ -11,12 +11,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Program reach!I243:T246, Program reach!I257:T257, Program re` | [The MVS rows for the six adjustment group 1 states (Kerala, Uttarakhand, Maharashtra, Himachal Pradesh, Punjab, Tripura) divide the target population by 2 in all four scenario terms, whereas the note on Inputs!E86 and th](#program-reach-i243-halves-every-scenario) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | latent | `Inputs!H66:H67, Program reach!I43:R44, Program reach!M94:Y95` | [Inputs!H66 and H67, the two 'maximum plausible coverage of ILC' caps (30% for the initial grant, 72% for the follow-up grant), are read by no formula: the cap rows in Program reach (I43:R44 and M94:Y95) take the largest ](#inputs-h66-coverage-caps-unwired) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E218` | [Inputs!E218, in the morbidity section, is labelled as the internal validity adjustment for mortality among children under five (word for word the label of row 208), but its value of -10% is the adjustment for morbidity a](#inputs-e218-label-says-mortality) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Program reach!C192` | [C192 says its estimates include program success and discounting, but this section ends at row 262 with conditional, undiscounted reach and both factors first enter in the next section.](#program-reach-c192-premature-discount-label) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Program reach!U102:Y103` | [In the follow-up grant block, people reached in the five years after the grant (Program reach!U102:Y103, Years 13 to 17) stay at exactly the 72% cap in every year: the 20% post-grant decline (Inputs!H82) is applied to th](#program-reach-u102-decline-lost-under-cap) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!H295:H297, Inputs!H299:H300, Inputs!H302:H304` | [The eight supplemental charity-level adjustment inputs (risk of wastage, quality of monitoring, confidence in funds; Inputs!H295:H297, H299:H300, H302:H304) are read by no formula in the workbook, so changing any of them](#inputs-h295-charity-adjustments-unwired) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `ILC benefits!D34` | [The label of row 34 shows the text of External validity!E41 (morbidity adjustment) but its link is built from the address of External validity!E42 (under-five mortality adjustment), so clicking the label opens the wrong ](#ilc-benefits-d34-link-wrong-row) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `ILC benefits!H9:AI9` | [In row 9 (internal validity adjustment for under-five mortality) the overall cell G9 reads Inputs row 208, but the 28 state cells H9:AI9 read Inputs row 218, the internal validity adjustment in the morbidity section; the](#ilc-benefits-h9-reads-morbidity-row) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `Inputs!C280` | [The heading in C280 says the spending values cover non-philanthropic actors, but the block explicitly includes GiveWell and other philanthropic actors.](#inputs-c280-excludes-philanthropic-actors) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Program reach!C192` | [C192 says its estimates include program success and discounting, but this section ends at row 262 with conditional, undiscounted reach and both factors first enter in the next section.](#program-reach-c192-premature-discount-label) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Simple CEA!K12:L12` | [In Simple CEA row 12 (person-years of coverage from funding opportunities in other states) the Andhra Pradesh and Madhya Pradesh cells K12:L12 read Main CEA row 71, a units-of-value row of the third benefit stream, where](#simple-cea-k12-reads-row-71) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -107,6 +107,36 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Inputs!E218` → `Internal validity adjustment for the effect of water chlorination on morbidity`
 
 > **Review (gpt-6): confirmed, high confidence.** I checked both matches from whence in the workbook cited in AM218. Internal validity adjustment E4 names morbidity and its H4 feeds Plausibility adjustment H32, whose label supplies the under-five wording. In the audited model the distinct mortality input is H208. The only numeric user of H218 is ILC benefits G33, applied to all 28 morbidity reductions in row 35. D33 references E218 for its text, so the erroneous mortality label can propagate to another tab.
+
+### program-reach-c192-premature-discount-label
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Program reach!C192`
+
+**Claim.** C192 says its estimates include program success and discounting, but this section ends at row 262 with conditional, undiscounted reach and both factors first enter in the next section.
+
+**Evidence.**
+
+- `Program reach!C192`: `value "Expected additional reach due to Evidence Action's indirect impact during and after grant period, adjusted for success of Evidence Action's program and discount rate"`
+- `Program reach!A4`: `value 'Conditional on program success, expected number of additional people reached due to policy impact from initial and follow-up grant in Andhra Pradesh and Madhya Pradesh'`
+- `Program reach!H4`: `=sum(I4:AJ4)`
+- `Program reach!K262`: `=sum(K210:K261)`
+- `Program reach!K262`: `value 494826.9482`
+- `Program reach!C264`: `value "Expected additional reach due to Evidence Action, adjusted for success of Evidence Action's program and discount rate"`
+- `Program reach!K265`: `=Inputs!$L$70`
+- `Program reach!K266`: `=(1/(1+$H$14))^K38`
+- `Program reach!K267`: `=K262*K$265*K$266`
+- `Program reach!K267`: `value 463104.2464`
+- `Main CEA!H67`: `='Program reach'!H269`
+- `Main CEA!H68`: `='Program reach'!H268`
+- `Main CEA!H70`: `=sum(H65:H66)*$H$68*$H$67*$H$69`
+
+**Expected.** Describe the section as expected additional reach from indirect impact conditional on program success, before time discounting.
+
+**Explanation.** The four scenario probabilities and two scale adjustments could be mistaken for the success adjustment. However the breakdown in I136 separates them from continuation risk and intertemporal uncertainty in rows 265–267. Row 262 just sums the 52 scenario-weighted state rows. Its total equals H4, explicitly conditional on success. C264 begins a new section where K267 multiplies K262 by both K265 and K266. Main CEA also takes the conditional quantities and applies both factors in row 70. Calling the earlier values already adjusted can mislead someone reusing them.
+
+**Impact basis.** C192 is text. K262 holds 494826.9482 before the two adjustments and K267 holds 463104.2464 afterwards. Changing the heading leaves Main CEA H6 at 21.63925431.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I listed the section headings of the tab. The two direct-impact blocks follow one pattern: reach with support, reach without support, additional reach 'contingent on success of Evidence Action's program' (C67), and only then additional reach 'adjusted for success of Evidence Action's program and discount rate' (C75, C124), which is the section where the success probability and the discount factor are multiplied in. In the indirect-impact block the heading in C192 already says 'adjusted for success of Evidence Action's program and discount rate', but rows 193 to 262 apply neither: row 262 is a plain sum of the state rows, and the two factors appear for the first time in rows 265 and 266, under the next heading (C264), where row 267 multiplies row 262 by both. So C192 carries the wording of the heading that belongs one section later; by the pattern of the other blocks it should say the figures are contingent on success, before discounting. The scenario probabilities used inside rows 193 to 262 are a different thing (which policy outcome occurs), and the summary rows at the top of the tab confirm it by describing the totals drawn from this section as 'Conditional on program success'. It is text only and no number depends on it, but a reader taking K262 as already discounted and risk-adjusted would be wrong by the two factors (0.95 and 0.985 in that year).
 
 ### program-reach-u102-decline-lost-under-cap
 
@@ -243,34 +273,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** When checking inputs for the indirect benefit stream, I followed the government value back to the block containing H282. The heading governs rows 281–284. E284 names other philanthropic actors, and its note specifically values their spending at 20% above the government rate, exactly as H284 does. E281 is GiveWell's own return and is used by Main CEA. The qualifier cannot describe the entire block even if the government is the only actor charged in this particular stream.
 
 **Impact basis.** Only the heading needs correction. H282 remains 0.00123, H284 remains 0.001476 and Main CEA H6 stays 21.63925431.
-
-### program-reach-c192-premature-discount-label
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Program reach!C192`
-
-**Claim.** C192 says its estimates include program success and discounting, but this section ends at row 262 with conditional, undiscounted reach and both factors first enter in the next section.
-
-**Evidence.**
-
-- `Program reach!C192`: `value "Expected additional reach due to Evidence Action's indirect impact during and after grant period, adjusted for success of Evidence Action's program and discount rate"`
-- `Program reach!A4`: `value 'Conditional on program success, expected number of additional people reached due to policy impact from initial and follow-up grant in Andhra Pradesh and Madhya Pradesh'`
-- `Program reach!H4`: `=sum(I4:AJ4)`
-- `Program reach!K262`: `=sum(K210:K261)`
-- `Program reach!K262`: `value 494826.9482`
-- `Program reach!C264`: `value "Expected additional reach due to Evidence Action, adjusted for success of Evidence Action's program and discount rate"`
-- `Program reach!K265`: `=Inputs!$L$70`
-- `Program reach!K266`: `=(1/(1+$H$14))^K38`
-- `Program reach!K267`: `=K262*K$265*K$266`
-- `Program reach!K267`: `value 463104.2464`
-- `Main CEA!H67`: `='Program reach'!H269`
-- `Main CEA!H68`: `='Program reach'!H268`
-- `Main CEA!H70`: `=sum(H65:H66)*$H$68*$H$67*$H$69`
-
-**Expected.** Describe the section as expected additional reach from indirect impact conditional on program success, before time discounting.
-
-**Explanation.** The four scenario probabilities and two scale adjustments could be mistaken for the success adjustment. However the breakdown in I136 separates them from continuation risk and intertemporal uncertainty in rows 265–267. Row 262 just sums the 52 scenario-weighted state rows. Its total equals H4, explicitly conditional on success. C264 begins a new section where K267 multiplies K262 by both K265 and K266. Main CEA also takes the conditional quantities and applies both factors in row 70. Calling the earlier values already adjusted can mislead someone reusing them.
-
-**Impact basis.** C192 is text. K262 holds 494826.9482 before the two adjustments and K267 holds 463104.2464 afterwards. Changing the heading leaves Main CEA H6 at 21.63925431.
 
 ### simple-cea-k12-reads-row-71
 

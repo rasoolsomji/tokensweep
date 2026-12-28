@@ -8,10 +8,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | none | `Additional benefits!A19:A20` | [The notes on A19 and A20 say that household reach stays at 65% and initiation at 80% after handover, while the formulas use 52% reach and 72% initiation.](#additional-benefits-a19-handover-rates-overstated) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Additional benefits!B21:G22` | [The 2027–32 coverage ceilings stay fixed at 72% even when the assumed maximum government initiation rate that defines them changes.](#additional-benefits-b21-fixed-initiation-ceiling) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Additional benefits!A19:A20` | [The notes on A19 and A20 say that household reach stays at 65% and initiation at 80% after handover, while the formulas use 52% reach and 72% initiation.](#additional-benefits-a19-handover-rates-overstated) | 0 confirm, 0 refute, 0 unclear |
 
 ---
+
+### additional-benefits-a19-handover-rates-overstated
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Additional benefits!A19:A20`
+
+**Claim.** The notes on A19 and A20 say that household reach stays at 65% and initiation at 80% after handover, while the formulas use 52% reach and 72% initiation.
+
+**Evidence.**
+
+- `Additional benefits!B17`: `value 0.8`
+- `Additional benefits!B18`: `value 0.9`
+- `Additional benefits!B19`: `='Full CEA'!$C$108*B18*'Full CEA'!$C$64*B17+B21*(1-'Full CEA'!$C$64*B17)`
+- `Additional benefits!B20`: `='Full CEA'!$D$108*B18*'Full CEA'!$D$64*B17+B22*(1-'Full CEA'!$D$64*B17)`
+- `Full CEA!C64`: `value 0.65`
+- `Full CEA!D64`: `value 0.65`
+- `Full CEA!C108`: `value 0.8`
+- `Full CEA!D108`: `value 0.8`
+
+**Expected.** Describe reach and initiation under government ownership as the implementer's year-two reach and participation rates multiplied by rows 17 and 18 respectively.
+
+**Explanation.** Both states start at 65% reach and 80% initiation in Full CEA. Each projected year uses 80% of that reach in both branches and 90% of that initiation for reached households. These reductions are explicit in the notes to A17 and A18 and the resulting 72% is also quoted in the notes to A21 and A22. Those independent checks point to stale prose in A19 and A20. The unchanged rates would require both multipliers to be one.
+
+**Impact basis.** Correcting the notes alone leaves B19 at 0.5751176369, B20 at 0.6458305688 and B30 at 11.68294423. As a diagnostic, imposing the notes literally with B17:G18 set to one while leaving the counterfactual unchanged gives B19 of 0.6663566102 and B20 of 0.7179181231 in recalc. Those higher rates are inconsistent with the explicit reductions.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I audited this tab earlier (unit additional-benefits-r0001-r0030) and did not notice this, so I went back to the notes. The note shared by A19 and A20 says the calculation assumes the share of targeted households reached 'is maintained at the level achieved by the implementer in year 2 of the program (i.e. 65%)' and that the share agreeing to start treatment 'remains at 80%'. The formulas do not do that: B19 is the 80% initiation rate times row 18 (0.9), times the 65% reach times row 17 (0.8), plus the counterfactual rate for the households not reached, so reach is 52% and initiation 72%. The notes on rows 17 and 18 explain those two reductions as deliberate (government-run programmes are expected to reach fewer households and initiate a little less), and the note on rows 21 and 22 quotes the resulting 72% ceiling. So three notes and the formulas agree with each other and the note on A19:A20 is the odd one out; it describes the calculation as it would be with both multipliers at 1, presumably an earlier version. No innocent reading reconciles 'maintained at 65%' with a formula that multiplies 65% by 0.8. Text only: nothing changes if the note is corrected.
 
 ### additional-benefits-b21-fixed-initiation-ceiling
 
@@ -42,27 +67,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Recalc with dynamic ceilings at current inputs leaves Additional benefits!B30 at 11.68294423. At B18:G18 = 0.85 the government initiation rate is 68%. Existing F21:F22 stay at 72%, F23:F24 are -0.0208, G27 is -10610.86425 and B30 is 9.513775791. With the same change and linked caps F21:F22 are 68%, the two effects and G27 are zero within floating point precision and B30 is 10.407375. Full CEA!B276:D276 and B281:D281 do not depend on this separate projection.
 
 **Proposed fix.** `Additional benefits!B21` → `=MIN('Counterfactual TPT coverage'!B13+'Counterfactual TPT coverage'!B14,'Full CEA'!$C$108*B18)`; `Additional benefits!B22` → `=MIN('Counterfactual TPT coverage'!C13+'Counterfactual TPT coverage'!C14,'Full CEA'!$D$108*B18)`; `Additional benefits!C21:G21` → `=MIN(B21+'Counterfactual TPT coverage'!$B$14,'Full CEA'!$C$108*C18)`; `Additional benefits!C22:G22` → `=MIN(B22+'Counterfactual TPT coverage'!$C$14,'Full CEA'!$D$108*C18)`
-
-### additional-benefits-a19-handover-rates-overstated
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Additional benefits!A19:A20`
-
-**Claim.** The notes on A19 and A20 say that household reach stays at 65% and initiation at 80% after handover, while the formulas use 52% reach and 72% initiation.
-
-**Evidence.**
-
-- `Additional benefits!B17`: `value 0.8`
-- `Additional benefits!B18`: `value 0.9`
-- `Additional benefits!B19`: `='Full CEA'!$C$108*B18*'Full CEA'!$C$64*B17+B21*(1-'Full CEA'!$C$64*B17)`
-- `Additional benefits!B20`: `='Full CEA'!$D$108*B18*'Full CEA'!$D$64*B17+B22*(1-'Full CEA'!$D$64*B17)`
-- `Full CEA!C64`: `value 0.65`
-- `Full CEA!D64`: `value 0.65`
-- `Full CEA!C108`: `value 0.8`
-- `Full CEA!D108`: `value 0.8`
-
-**Expected.** Describe reach and initiation under government ownership as the implementer's year-two reach and participation rates multiplied by rows 17 and 18 respectively.
-
-**Explanation.** Both states start at 65% reach and 80% initiation in Full CEA. Each projected year uses 80% of that reach in both branches and 90% of that initiation for reached households. These reductions are explicit in the notes to A17 and A18 and the resulting 72% is also quoted in the notes to A21 and A22. Those independent checks point to stale prose in A19 and A20. The unchanged rates would require both multipliers to be one.
-
-**Impact basis.** Correcting the notes alone leaves B19 at 0.5751176369, B20 at 0.6458305688 and B30 at 11.68294423. As a diagnostic, imposing the notes literally with B17:G18 set to one while leaving the counterfactual unchanged gives B19 of 0.6663566102 and B20 of 0.7179181231 in recalc. Those higher rates are inconsistent with the explicit reductions.
 
