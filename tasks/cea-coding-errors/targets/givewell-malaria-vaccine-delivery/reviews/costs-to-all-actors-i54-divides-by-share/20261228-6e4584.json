@@ -1,0 +1,33 @@
+{
+  "finding": "costs-to-all-actors-i54-divides-by-share",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Row 54 is a third fraction of the same total as rows 52 and 53. Row 52 is itself a fraction, so dividing a dollar amount by it cannot yield a share. The blank numerator obscures this. If no other costs are intended, an explicit zero would also work. If row 49 is populated the total must include it. The introduction amount can reconcile the totals arithmetically, but that alone cannot identify who should pay it.",
+  "impact_check": "The two proposed formulas alone leave all five shares in row 54 at zero. I tested allocating H23 times each country's row 36 to the empty row. For Burkina Faso, $3.705825655 then produced I54 of 18.77762387 and I55 of 19.77762387. With both fixes I51 rose from 10.37153782 to 14.07736348, matching I27. All five other shares became 0.2632471386 and all checksums one to numerical precision. CEA I39:M39 remained 12.1948, 20.7843, 9.5041, 16.8995 and 11.4202 in the corrected scenario.",
+  "evidence": [
+    {
+      "cell": "Costs to all actors!I51",
+      "formula": "=I48+I46"
+    },
+    {
+      "cell": "Costs to all actors!I52",
+      "formula": "=I46/I51"
+    },
+    {
+      "cell": "Costs to all actors!I53",
+      "formula": "=I48/I51"
+    },
+    {
+      "cell": "Costs to all actors!I54",
+      "formula": "=I49/I52"
+    },
+    {
+      "cell": "Costs to all actors!I55",
+      "formula": "=sum(I52:I54)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

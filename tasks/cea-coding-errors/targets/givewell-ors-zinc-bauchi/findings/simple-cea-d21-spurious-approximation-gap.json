@@ -1,0 +1,80 @@
+{
+  "id": "simple-cea-d21-spurious-approximation-gap",
+  "snapshot": "329b917a40e0",
+  "unit": "no-leverage-cea-r0105-r0167",
+  "category": "label-mismatch",
+  "cells": [
+    "Simple CEA!D21:D22"
+  ],
+  "claim": "The notes attribute a difference between the simple and main results to approximate leverage and funging adjustments, although there is no such difference in either scenario.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!D21",
+      "value": "Our main CEA incorporates downstream costs incurred by governments as a result of ORS. This parameter is estimated by removing any downstream costs to government and estimating how much lower cost-effectiveness is in our main CEA, compared to when these downstream costs are removed. It is a rough approximation, so there is a small difference between the final cost-effectiveness noted on this tab and on our main CEA tab. See the \"No leveraging_CEA\" tab for calculations."
+    },
+    {
+      "cell": "Simple CEA!D22",
+      "value": "Our main CEA incorporates the probability that our funders fund ORS without our funding. This parameter is estimated by removing that possibility and estimating how much lower cost-effectiveness is in our main CEA, compared to when the possibility of funging is removed. It is a rough approximation, so there is a small difference between the final cost-effectiveness noted on this tab and on our main CEA tab. See the \"No funging_CEA\" tab for calculations."
+    },
+    {
+      "cell": "Simple CEA!B21",
+      "formula": "=No_leverage_CEA!B167"
+    },
+    {
+      "cell": "Simple CEA!B22",
+      "formula": "=No_funging_CEA!B167"
+    },
+    {
+      "cell": "Simple CEA!B23",
+      "formula": "=1/B16*B20*B21*B22"
+    },
+    {
+      "cell": "Simple CEA!B24",
+      "formula": "=B14*B23"
+    },
+    {
+      "cell": "Simple CEA!C24",
+      "value": 21.30567703
+    },
+    {
+      "cell": "CEA!B30",
+      "value": 0
+    },
+    {
+      "cell": "CEA!C30",
+      "value": 0
+    },
+    {
+      "cell": "CEA!B158",
+      "value": 15.72488529
+    },
+    {
+      "cell": "CEA!C158",
+      "value": 21.30567703
+    },
+    {
+      "cell": "No_leverage_CEA!A1",
+      "value": "This version is unchanged from our main CEA because we assume no leveraging."
+    },
+    {
+      "cell": "No_leverage_CEA!B167",
+      "formula": "=CEA!B158/B158"
+    },
+    {
+      "cell": "No_funging_CEA!B167",
+      "formula": "=CEA!B158/B158"
+    }
+  ],
+  "expected": "State that the main analysis assumes zero downstream costs, so leverage contributes a factor of one and the funging factor alone reconciles the two results. Differences on display reflect precision.",
+  "proposed_fix": [],
+  "explanation": "Following No_leverage_CEA row 167 into Simple CEA, I found the same warning in both notes. In a model with both adjustments their interaction might justify this warning. Here the no-leverage tab explicitly duplicates the main model, giving a ratio of one. With no government cost, the mortality-only estimate divided by the mortality share and multiplied by 1 plus the excluded adjustment recovers CEA row 96. That is also the no-funging result. Multiplying by the main to no-funging ratio then recovers CEA row 158. Simple CEA shows whole multiples and the main tab shows one decimal, which could look like a difference but has nothing to do with approximating the adjustments.",
+  "impact": {
+    "size": "none",
+    "basis": "No formulas read either note. I used recalc.py to subtract CEA row 158 from Simple CEA row 24, obtaining -1.78e-15 and -3.55e-15, floating-point residuals only. Replacing both notes with zeros left both pairs at 15.72488529 and 21.30567703 and VOI B89 at 20.01515326."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
