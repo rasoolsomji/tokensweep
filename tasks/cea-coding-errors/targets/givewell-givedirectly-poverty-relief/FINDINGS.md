@@ -8,17 +8,41 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | unknown | `Baseline!F27` | [F27, labelled annual consumption per capita for the Uganda trial, is 2828 divided by household size, but the cell's own note gives 2,828 as the PPP value of the transfer each household received, not as household consumpt](#baseline-f27-transfer-as-consumption) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Baseline!C54:D54` | [In the GDP per capita row of the country comparison, the Malawi column (C54) reads Mozambique's figure (WB!BP23) and the Mozambique column (D54) reads Malawi's (WB!BP24), because the WB table lists Mozambique before Mala](#baseline-c54-gdp-countries-swapped) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Country!E4:E6` | [The source notes on the three Rwanda demographic inputs (E4, E5, E6) name the 2019/20 Rwanda DHS but give the same file link as the Kenya notes on B4, B5 and B6 (dhsprogram.com/pubs/pdf/FR380/FR380bis.pdf), so the Rwanda](#country-e4-rwanda-notes-link-kenya-report) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Equivalence!B46:F46` | [The '1-3 years' bracket takes four fifths of the 0-4 population (=B20*(4/5)) while the '0-1' bracket takes one fifth and the '4-6' bracket takes another fifth, so one fifth of the under-fives (the four-year-olds) is coun](#equivalence-b46-age-four-counted-twice) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | unknown | `Baseline!B16:F16, Baseline!B20:F21, Baseline!B12:F12` | [Rows 20 and 21 divide local-currency consumption by the 2017 exchange rate and the 2017 PPP conversion factor and label the result '2017 PPP', but the local-currency amounts are in the prices of other years (row 12: 2021](#baseline-b21-price-year-not-2017) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | unknown | `Baseline!F27` | [F27, labelled annual consumption per capita for the Uganda trial, is 2828 divided by household size, but the cell's own note gives 2,828 as the PPP value of the transfer each household received, not as household consumpt](#baseline-f27-transfer-as-consumption) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Papers!A42, Papers!A43` | [Two rows of the ranked list of multipliers name the wrong country: 'Thome et al, 2016 (Zambia)' shows that paper's Lesotho estimate (L20, 1.36) and 'Thome et al, 2016 (Lesotho)' shows its Zimbabwe estimate (L26, 1.4). Th](#papers-a42-chart-labels-name-wrong-countries) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Summ!B31, Summ!D31, Summ!F31` | [In the country allocation table on Summ, Uganda's planned flexible allocation reads the 'Fundraising' line of Flex, Kenya's reads the 'Uganda lump sum' line, and Mozambique's is empty although Flex has a 'Mozambique lump](#summ-f31-uganda-reads-fundraising) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `New CEA!A48` | [The source note on row 48 ('% reduction in under 5 mortality due to transfer, unadjusted') quotes a 46% fall in under-5 mortality, but B48:F48 hold 0.45, the figure the Mortality tab sources to the published paper (Morta](#new-cea-a48-note-quotes-46-percent) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `RFMF!B11:C11, RFMF!E11:F11` | [Row 11, '% of households in extreme poverty that have not received transfers', is one minus the lump-sum share in row 9, so households that received GiveDirectly's other transfers (row 8) are counted as not having receiv](#rfmf-b11-not-reached-ignores-other-transfers) | 0 confirm, 0 refute, 0 unclear |
 
 ---
+
+### baseline-f27-transfer-as-consumption
+
+**Confirmed once** · category `transcription-error` · impact `unknown` · author confidence `medium` · cells `Baseline!F27`
+
+**Claim.** F27, labelled annual consumption per capita for the Uganda trial, is 2828 divided by household size, but the cell's own note gives 2,828 as the PPP value of the transfer each household received, not as household consumption.
+
+**Evidence.**
+
+- `Baseline!A27`: `value 'Annual consumption per capita (PPP adjusted, year of data collection)'`
+- `Baseline!F27`: `=2828/F4`
+- `Baseline!B27`: `=2536/B4`
+- `Baseline!F4`: `value 4.8`
+- `Baseline!F29`: `=F27*(1+F15)^F28`
+- `Baseline!F34`: `=F29`
+- `Baseline!F35`: `value 1.7`
+
+**Expected.** F27 should divide the trial's baseline household consumption (in PPP dollars) by household size, as B27 does for Kenya; if the Uganda study does not report one, the cell should be empty, as it is for Mozambique.
+
+**Explanation.** Row 27 holds each trial's baseline consumption per person in PPP dollars. For Kenya, B27 is =2536/B4 and its note reads 'Baseline household expenditure = 2536 USD PPP Table 1, Column 4. in PPP. Since this was at the HH level, divided by average HH size in Kenya.' For Uganda, F27 has the same form, =2828/F4, but its note quotes the study as saying 'All eligible households received a transfer of 3,400,000 UGX, the equivalent of approximately $1,000 in nominal terms ($2,828 PPP)'. On that note's own words, 2,828 is the size of the transfer in PPP dollars, not what a household consumes in a year, so the cell divides a transfer by household size and reports it as consumption per person. The value and the note contradict the row label, and I cannot tell from the workbook which side is wrong: the study is not in sources/ and I may not look it up, so it is possible that the right consumption figure was entered and the wrong passage quoted, though it would be a coincidence for baseline household consumption to equal the transfer's PPP value to the dollar. The figure matters to a judgement rather than to a formula: F29 grows it to 690, the largest gap from the survey estimate (368) of any country, and row 34 sets the trial figures directly above the ad hoc factors in row 35 (1.7 for Uganda); the note on A35 points to GiveWell's methodology page for how those factors were chosen, which I could not consult.
+
+**Impact basis.** If the note is the wrong side and 2,828 really is baseline household consumption, nothing changes. If the value is the wrong side, F27 (589.1666667), F29 and its copies F34 and F61 (690.302652) and F30 (233.0532055) are not consumption figures. trace.py shows F29 is read only by F30, F34 and F61, and nothing reads those, so no formula carries it to New CEA; the only route to the results is the typed factor F35, a judgement value entered just below the trial figure. For scale only, since the right figure is unknown: recalc.py with F35 lowered from 1.7 to 1.5 gives Baseline!F36 625.5532756 -> 551.9587726 (-11.8%), New CEA!F66 2.748384361 -> 3.027052826 (+10.1%) and New CEA!B68 3.259245046 -> 3.309698851 (+1.55%).
+
+> **Review (gpt-6): confirmed, high confidence.** Country F9 supplies a useful cross-check absent from the claim. Its note cites the Uganda IDInsight coffee trial, annualizes 249.02 of monthly household consumption, and explicitly uses 2828/1000 only as the PPP conversion. F4 is 4.8 on both tabs. The same section on Country uses the identical Kenya, Malawi and Rwanda consumption numerators found on Baseline. This makes a coincidence between annual consumption and the quoted transfer particularly unlikely. F27 uses precisely the transfer amount in its note. whence found no relevant study data in sources, so the replacement below is conditional on using that same trial measure.
 
 ### baseline-c54-gdp-countries-swapped
 
@@ -129,28 +153,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The tab takes bottom-quintile consumption from each government survey in local currency (row 10), grows it by 1 to 2% a year of real growth from the survey year to 2024 (rows 14 to 16), and converts it with the 2017 official exchange rate (row 18) and the 2017 PPP conversion factor for private consumption (row 19); the year 2017 is typed into both MATCH calls. Row 21 is labelled '(2017 PPP)', and New CEA!A14, which receives the result through rows 33 and 36, is labelled 'Baseline annual consumption per capita (PPP 2017)'. A figure in 2017 PPP dollars needs local currency at 2017 prices. The surveys are not in 2017 prices, and the workbook knows it: row 12, 'Year prices are expressed in', records 2021 for Kenya, 2019 for Malawi and Mozambique, January 2014 for Rwanda and 2009/10 for Uganda, each with a note quoting the survey report (for Uganda: 'Both per adult consumption expenditure and poverty lines are expressed in 2009/2010 prices'). Nothing reads row 12; the growth step uses row 11 (the collection year) and adds only real growth, so row 16 stays in the survey's price year although its label says 2024. The result is that Kenyan shillings at 2021 prices and Ugandan shillings at 2009/10 prices are both divided by 2017 factors: Kenya, Malawi and Mozambique are overstated by their inflation from 2017 to the price year, and Rwanda and Uganda are understated by theirs from the price year to 2017. The workbook's own PPP table shows the gap is not small for Uganda: the conversion factor is 835.645 shillings per international dollar in 2010 and 1219.186 in 2017 (WB!BC8, WB!BJ8), a 46% difference. I looked for signs that this was deliberate and found none: no note says prices were treated as comparable across years, the labels state 2017 units, and the row that would be needed for the correction was researched and entered but left unconnected. Rwanda and Uganda are then multiplied by an ad hoc 1.7 in row 35; their survey figures sit well below the trial figures in row 34, which is what an unadjusted price base would produce, though I cannot show that this is the reason for the factors. For Kenya the ad hoc factor is 1, so the mismatch passes straight into New CEA!B14. The same unadjusted conversion is used for the trial figures in rows 25 to 29 (C27 and E27 multiply nominal dollars of 2019 and 2016 by the 2017 ratio in row 22), which I mention for completeness.
 
 **Impact basis.** The size depends on a price index for each country that is not in the workbook, so I give the sensitivity instead. recalc.py with Kenya's local-currency figure lowered by one part in eleven (Baseline!B16 set to =B10*(1+B15)^B14/1.1, as if prices had risen 10% between 2017 and the survey's price year): Baseline!B21 and B36 651.9660358 -> 592.6963962 (-9.09%), B22 unchanged at 2.368992384, B49 (poverty gap) 0.1692054338 -> 0.2447322125, New CEA!B66 2.598077218 -> 2.801907905 (+7.85%), New CEA!B68 3.259245046 -> 3.292359945 (+1.02%), New CEA!B69 unchanged. Kenya's price year (2021, an assumption according to the note on B12) is four years after 2017; I expect Kenya's cumulative inflation over those years to exceed 10% (my recollection, not a figure in the workbook), in which case the correction would be larger than this illustration. For the other four countries the corrected survey figure would be multiplied by the judgement factors in row 35, which are judgement values, so the effect on their results cannot be read off mechanically.
-
-### baseline-f27-transfer-as-consumption
-
-**Unreviewed** · category `transcription-error` · impact `unknown` · author confidence `medium` · cells `Baseline!F27`
-
-**Claim.** F27, labelled annual consumption per capita for the Uganda trial, is 2828 divided by household size, but the cell's own note gives 2,828 as the PPP value of the transfer each household received, not as household consumption.
-
-**Evidence.**
-
-- `Baseline!A27`: `value 'Annual consumption per capita (PPP adjusted, year of data collection)'`
-- `Baseline!F27`: `=2828/F4`
-- `Baseline!B27`: `=2536/B4`
-- `Baseline!F4`: `value 4.8`
-- `Baseline!F29`: `=F27*(1+F15)^F28`
-- `Baseline!F34`: `=F29`
-- `Baseline!F35`: `value 1.7`
-
-**Expected.** F27 should divide the trial's baseline household consumption (in PPP dollars) by household size, as B27 does for Kenya; if the Uganda study does not report one, the cell should be empty, as it is for Mozambique.
-
-**Explanation.** Row 27 holds each trial's baseline consumption per person in PPP dollars. For Kenya, B27 is =2536/B4 and its note reads 'Baseline household expenditure = 2536 USD PPP Table 1, Column 4. in PPP. Since this was at the HH level, divided by average HH size in Kenya.' For Uganda, F27 has the same form, =2828/F4, but its note quotes the study as saying 'All eligible households received a transfer of 3,400,000 UGX, the equivalent of approximately $1,000 in nominal terms ($2,828 PPP)'. On that note's own words, 2,828 is the size of the transfer in PPP dollars, not what a household consumes in a year, so the cell divides a transfer by household size and reports it as consumption per person. The value and the note contradict the row label, and I cannot tell from the workbook which side is wrong: the study is not in sources/ and I may not look it up, so it is possible that the right consumption figure was entered and the wrong passage quoted, though it would be a coincidence for baseline household consumption to equal the transfer's PPP value to the dollar. The figure matters to a judgement rather than to a formula: F29 grows it to 690, the largest gap from the survey estimate (368) of any country, and row 34 sets the trial figures directly above the ad hoc factors in row 35 (1.7 for Uganda); the note on A35 points to GiveWell's methodology page for how those factors were chosen, which I could not consult.
-
-**Impact basis.** If the note is the wrong side and 2,828 really is baseline household consumption, nothing changes. If the value is the wrong side, F27 (589.1666667), F29 and its copies F34 and F61 (690.302652) and F30 (233.0532055) are not consumption figures. trace.py shows F29 is read only by F30, F34 and F61, and nothing reads those, so no formula carries it to New CEA; the only route to the results is the typed factor F35, a judgement value entered just below the trial figure. For scale only, since the right figure is unknown: recalc.py with F35 lowered from 1.7 to 1.5 gives Baseline!F36 625.5532756 -> 551.9587726 (-11.8%), New CEA!F66 2.748384361 -> 3.027052826 (+10.1%) and New CEA!B68 3.259245046 -> 3.309698851 (+1.55%).
 
 ### papers-a42-chart-labels-name-wrong-countries
 
