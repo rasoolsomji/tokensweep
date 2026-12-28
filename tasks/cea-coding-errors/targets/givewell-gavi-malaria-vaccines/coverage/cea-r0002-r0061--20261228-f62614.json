@@ -1,0 +1,55 @@
+{
+  "unit": "cea-r0002-r0061",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read the whole unit.py output for rows 2 to 61 and ran trace.py --brief on every formula row (2, 3, 5, 16, 21, 24, 25, 28-35, 38, 39, 41, 45, 46, 49, 50, 55, 58, 61) across E to AK; rows 12, 13, 40, 42, 53, 54, 59 and 60 hold one formula each in column H and were read directly. Every per-country cell reads its own column or a $-fixed column H cell, and every pull from another tab lands on the row its label names (Inputs 61, 68, 156, 162, 178, 189; Children vaccinated 66 and 67; Malaria mortality 17; Vaccine efficacy 100; Income increases 41; LeverageFunging 67). Ran full trace.py on one cell per row (33 cells) to see what reads each row. Checked the overall column: H5, H13, H41, H42, H58 and H59 are grant-weighted means of rows 41 or 58 with weights from row 16, 21 or 25 as their labels say; H61 is total expected grant over total expected life-saved equivalents. Tested the H8 toggle with recalc.py: setting CEA!H8=0 moves H5 from 10.38130652 to 11.9178963 (the value of H58) and H16 from 192217538.8 to 229493627.1, and leaves H13, H58, H59, H61, Summary!B12, Summary!G12 and Simple CEA!AL41:AL42 unchanged. Followed the chain behind the copied rows far enough to check that the basis is consistent: row 29 (I21/I28) equals Children vaccinated row 66 because row 67 there is row 63/row 66 and row 63 is the same Inputs row 61; Income increases row 41 is built on Children vaccinated row 66 (full grant), the same basis as row 35, so row 46 divides like by like; LeverageFunging rows 46 and 47 read rows 39 and 46 of this tab. Compared with Simple CEA using compare.py: its rows 14, 17, 20, 41 and 42 reproduce rows 33, 38, 41, 58 and 61 here (29 pairs each, 0 differ), and AL20 and AL41 equal H41 and H59. Entered numbers: H8 (the toggle) and AD30. Ran whence.py on CEA!AD30, Inputs!H156 and Inputs!H162: H156 (116.25262) matches the moral-weights workbook cited at E34 (1GAcGQSyBQ H8) and H162 (0.00333) is the rounded value of 1o0l0xucYB Main!B11 cited at E40; AD30 matches nothing, as expected for the typed column AD. Checked with a read-only recomputation that Inputs!AD61 (typed) equals AD59 plus its share of the research cost as the other columns compute it. Compared the construction with the sister model in targets/givewell-malaria-vaccine-delivery (CEA rows 4 to 41), which has the same rows. Ran unit.py --leads at the end: no handoffs and no findings on these rows.",
+  "not_checked": "The values behind the copied rows (Inputs, Children vaccinated, Malaria mortality, Vaccine efficacy, Income increases, LeverageFunging) were only glanced at, not audited: they belong to those tabs' units. The typed column AD figures on those tabs cannot be rebuilt from this workbook. Summary, Simple CEA, Confidence intervals and Sensitivity analysis read these rows; I read their formulas where they touch this unit but did not audit them.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!I61:AK61",
+      "suspicion": "'Final cost per life-saved equivalent' divides the initial cost per life saved by the supplemental, grantee and leverage/funging adjustments but not by (1 + row 46), so it leaves out the long-term income benefits that row 58 includes. For Angola, H34/(I58*H40) is about 4,703 against I61 = 6,326.5 (hand arithmetic; the ratio is exactly I49).",
+      "why_dismissed": "The same construction is used in Simple CEA!I42:AK42 of this workbook and in the sister model (givewell-malaria-vaccine-delivery CEA!I41:M41, whose row 40 is labelled 'Adjustment for grantee-level factors (only mortality-related factors)'), which points to a deliberate mortality-only figure, not a slip. Nothing reads H61. A person may still want to decide whether 'equivalent' is the right word for a figure without the income benefits."
+    },
+    {
+      "cells": "CEA!AD30",
+      "suspicion": "Typed 484899.335 where the other columns compute row 29 times row 24; AD29*AD24 gives 484833.36, a difference of 66 children (0.014%).",
+      "why_dismissed": "The README says column AD is typed here. AD24 is a budget-weighted likelihood, so a sum over the underlying countries need not equal AD29*AD24 exactly. The difference is far below 0.1% and the cell feeds only H30, which nothing reads."
+    },
+    {
+      "cells": "CEA!F28",
+      "suspicion": "The unit label of 'Cost per child vaccinated' reads 'Children vaccinated'!F63 (the grant budget row) while I28:AK28 read row 67.",
+      "why_dismissed": "Both cells hold '$', so the label shown is right and no number is involved; the sister model has the same quirk (its CEA!F11). Untidy, not worth a finding."
+    },
+    {
+      "cells": "CEA!H61",
+      "suspicion": "H61 always weights by the expected grant (row 25) and ignores the H8 toggle, unlike H5.",
+      "why_dismissed": "The toggle's label refers to the breakdown weights in row 16, which only H5 uses; H13, H42 and H59 are also fixed to the expected grant by their labels, and Simple CEA!AL42 computes the same figure the same way. No label says H61 should follow the toggle."
+    },
+    {
+      "cells": "CEA!H60",
+      "suspicion": "Row 60 repeats row 54 (both =Inputs!H178) and row 61 uses H60 where row 58 uses H54.",
+      "why_dismissed": "Same cell, same value; the note on E60 explains the row, and the sister model has the same pair of rows."
+    },
+    {
+      "cells": "CEA!G21",
+      "suspicion": "Row 21 is tagged 'supp' but reads Inputs (an 'input' by the Key).",
+      "why_dismissed": "An imprecise type tag, which the task says not to file."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "LeverageFunging!I56:AK57",
+      "note": "I56:AK56 ('...spent by Gavi') read Inputs row 196 (the Global Fund row) and I57:AK57 ('...spent by the Global Fund') read Inputs row 197 (the Gavi row), crossed relative to H56 and H57, which read H197 and H196 correctly. All 58 cells show '-' and only column H is used by rows 62 to 65, so nothing changes; noted for whoever audits those rows."
+    },
+    {
+      "cells": "Income increases!AD24",
+      "note": "Typed 304512.1892, about 8% above AD22*AD23*5 (281,938 by hand), the formula of the other columns. Column AD is an aggregate of several countries, so a sum of products need not equal the product of the averages shown, and I could not tell whether the typed figure is current. AD41 (typed 58167.07568) does equal AD39*H40."
+    }
+  ],
+  "feedback": "unit.py output on this 29-column tab is easy to read once cut to about 1,400 characters a line; trace.py --brief per row was the most useful check. Two hand calculations are quoted in leads_dismissed and marked as such; all other figures are from recalc.py or the snapshot.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
