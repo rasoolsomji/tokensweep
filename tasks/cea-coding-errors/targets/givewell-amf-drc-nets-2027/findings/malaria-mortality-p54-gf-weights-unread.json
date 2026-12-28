@@ -1,0 +1,35 @@
+{
+  "id": "malaria-mortality-p54-gf-weights-unread",
+  "snapshot": "9d5ea519462f",
+  "unit": "malaria-mortality-r0044-r0054",
+  "category": "wrong-reference",
+  "cells": ["Malaria mortality!P54"],
+  "claim": "Malaria mortality!P54 (Nigeria, GF states) blends the three age-5-and-older ratios with the all-locations weights in H51:H53 (50% / 25% / 25%), although the GF states column has its own weights entered in P51:P53 (100% / 0% / 0%, from Inputs!P151:P153), which nothing reads; the formula should use the column's own weights as V54:AH54 do.",
+  "evidence": [
+    {"cell": "Malaria mortality!P54", "formula": "=P48*$H$51+$H$49*$H$52+$H$50*$H$53"},
+    {"cell": "Malaria mortality!P54", "value": 0.5514046393},
+    {"cell": "Malaria mortality!V54", "formula": "=IF(V51=\"-\",V48,SUMPRODUCT({V48,$H49,$H50},{V51,V52,V53}))"},
+    {"cell": "Malaria mortality!P51", "formula": "=Inputs!P151"},
+    {"cell": "Inputs!P151", "value": 1},
+    {"cell": "Inputs!P152", "value": 0},
+    {"cell": "Inputs!P153", "value": 0},
+    {"cell": "Malaria mortality!H51", "value": 0.5},
+    {"cell": "Malaria mortality!H52", "value": 0.25},
+    {"cell": "Malaria mortality!H53", "value": 0.25},
+    {"cell": "Malaria mortality!P48", "value": 0.6251245418}
+  ],
+  "expected": "P54 should weight the GF states' own GBD ratio (P48), the global GBD ratio (H49) and the WHO ratio (H50) by the weights entered for the GF states in P51:P53, giving 0.6251245418 with the weights as entered (100% on P48).",
+  "proposed_fix": [
+    {"cell": "Malaria mortality!P54", "formula": "=IF(P51=\"-\",P48,SUMPRODUCT({P48,$H49,$H50},{P51,P52,P53}))"}
+  ],
+  "explanation": "Row 54 is the number of malaria deaths at age 5 and older per death under age 5, a weighted average of three ratios: the location's own GBD ratio (row 48), the global GBD ratio (H49) and the WHO ratio (H50). Rows 51 to 53 hold the weights and are pulled from Inputs rows 151 to 153. Those Inputs rows carry a general set of weights in column H (0.5, 0.25, 0.25), a dash for the locations that have no weights of their own (I:O and R:U), and entered weights for the Nigerian state columns V:AH (0.5, 0.25, 0.25) and for the GF states column P (1, 0, 0). Row 54 has two formula patterns. V54:AH54 read their own column's weights in rows 51 to 53. I54:U54, which includes P54, use the column H weights. So the weights typed for the GF states (Inputs!P151:P153, repeated in Malaria mortality!P51:P53) are read by no formula: trace.py reports 'read by 0 cell(s)' for P51, and the mechanical leads list P51, P52 and P53 as calculated numbers that nothing reads. The model applies 50/25/25 to the GF states where the inputs say 100/0/0. What points to a slip in the formula and not to leftover inputs: (1) the sister model targets/givewell-itn-2026 has the same inputs for its GF states column (Inputs!N151:N153 = 1, 0, 0) and there Malaria mortality!N54 is =IF(N51=\"-\",N48,SUMPRODUCT({N48,$H49,$H50},{N51,N52,N53})), so its GF states get 0.6251245418, their own GBD ratio; an older copy of the model (targets/givewell-itn/sources/1v3WuUPQEY) is built the same way; (2) in this copy the location columns were rearranged (Ghana and Guinea now sit before the Nigerian groups, South Sudan, Togo and Uganda after them) and row 54 now holds one uniform formula across I:U, which is what filling the general formula across the block would produce, overwriting the GF states' own formula; (3) the death counts behind P48 are unchanged from the sister model (Inputs!P147 and P148 equal its N147 and N148), so nothing about the GF states' data changed that would explain treating them differently here; (4) no note on these rows or on the Inputs rows mentions the GF states' weights. I looked for an innocent reading: if the general weights were meant for the GF states, Inputs!P151:P153 would hold dashes like the other columns in I:U, not 1, 0, 0. The PMI states column (Q) is a different case: its weight cells are empty in both models and both use the general formula for it, so I leave Q54 alone. To confirm that the inputs are dead I changed Inputs!P151:P153 to 0.6, 0.2, 0.2 with recalc.py: P54 and Main CEA!P239 did not move; with the proposed formula in place the same change moves them.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Malaria mortality!P54 set to =IF(P51=\"-\",P48,SUMPRODUCT({P48,$H49,$H50},{P51,P52,P53})): Malaria mortality!P54 0.5514046393 -> 0.6251245418 (+13.4%); Main CEA!P113 0.5514046393 -> 0.6251245418; Main CEA!P239 26.06005878 -> 26.67526638 (+2.36%); Main CEA!P260 2468.218528 -> 2359.766676 (-4.39%). Only the Nigeria GF states column is affected. Dead-input check: setting Inputs!P151:P153 to 0.6, 0.2, 0.2 leaves P54 at 0.5514046393 and Main CEA!P239 at 26.06005878 as the workbook stands; with the proposed formula the same change gives P54 0.5661486198 and Main CEA!P239 26.1831003."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
