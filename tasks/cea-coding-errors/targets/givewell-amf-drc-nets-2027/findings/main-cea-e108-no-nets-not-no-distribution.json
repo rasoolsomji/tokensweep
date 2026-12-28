@@ -1,0 +1,65 @@
+{
+  "id": "main-cea-e108-no-nets-not-no-distribution",
+  "snapshot": "9d5ea519462f",
+  "unit": "main-cea-r0059-r0110",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA!E108",
+    "Main CEA!E122:E125"
+  ],
+  "claim": "The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E108",
+      "value": "Expected annual malaria deaths among people under age 5 in the target population in the absence of an ITN distribution"
+    },
+    {
+      "cell": "Main CEA!K108",
+      "formula": "=K55*K107"
+    },
+    {
+      "cell": "Main CEA!E107",
+      "value": "Total malaria-attributable mortality rate among 1-59-month-olds in the absence of ITNs"
+    },
+    {
+      "cell": "Main CEA!K107",
+      "formula": "=K104/(1-K106)"
+    },
+    {
+      "cell": "Main CEA!E122",
+      "value": "Malaria incidence among people under age 5 in the absence of a distribution"
+    },
+    {
+      "cell": "Main CEA!K122",
+      "formula": "=(K118/100000)/(1-K$120)*(1+K$121)"
+    },
+    {
+      "cell": "Main CEA!K120",
+      "formula": "=K106/$H83"
+    },
+    {
+      "cell": "Main CEA!E124",
+      "value": "Expected annual malaria cases among people under age 5 in the target population in the absence of a distribution"
+    },
+    {
+      "cell": "Coverage!E71",
+      "value": "Effective ITN coverage rate among people under age 5 in the absence of a distribution"
+    },
+    {
+      "cell": "Coverage!K71",
+      "value": 0.1677569702
+    }
+  ],
+  "expected": "The labels in E108 and E122:E125 should end 'in the absence of ITNs', as E107 does.",
+  "proposed_fix": [],
+  "explanation": "Row 107 divides the observed death rate by one minus the effect of all nets now in use, and is correctly labelled 'in the absence of ITNs'. Row 108 multiplies that rate by the number of children, but its label changes to 'in the absence of an ITN distribution'. Rows 122 and 123 remove the effect of all nets in the same way for incidence (they divide by one minus row 120, which is row 106 again), and rows 124 and 125 multiply by the population; all four say 'in the absence of a distribution'. In this workbook that phrase means something else: Coverage row 71 is the effective coverage that would exist 'in the absence of a distribution', from routine nets and other sources, and it is above zero (0.168 for DRC). The calculation itself is right, since the reductions further down are stated relative to a population without nets. The labels mislead a reader who takes row 108 as the deaths to expect if the grant were not made. The sister model (target givewell-itn-2026) has the same labels and a finding on them, main-cea-e108-no-nets-not-no-distribution, confirmed by two reviewers, which I read before checking this workbook.",
+  "impact": {
+    "size": "none",
+    "basis": "Only label text is wrong, and no formula reads it."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

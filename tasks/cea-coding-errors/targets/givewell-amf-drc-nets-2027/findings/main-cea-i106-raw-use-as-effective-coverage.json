@@ -1,0 +1,91 @@
+{
+  "id": "main-cea-i106-raw-use-as-effective-coverage",
+  "snapshot": "9d5ea519462f",
+  "unit": "main-cea-r0059-r0110",
+  "category": "unit-mismatch",
+  "cells": [
+    "Main CEA!I106:AH106"
+  ],
+  "claim": "I106:AH106 multiply the mortality reduction at full effective ITN coverage (H84) by the plain share of under-5s sleeping under nets (row 105), without converting that share to effective coverage as the model does for every other group of net users.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E84",
+      "value": "Expected reduction in malaria mortality for people under age 5 with full effective ITN coverage"
+    },
+    {
+      "cell": "Main CEA!H79",
+      "formula": "=H77/H78"
+    },
+    {
+      "cell": "Main CEA!H78",
+      "formula": "=Coverage!H18"
+    },
+    {
+      "cell": "Coverage!H17",
+      "formula": "=H9*H12*H13"
+    },
+    {
+      "cell": "Coverage!E13",
+      "value": "Proportion of the full physical protection provided by newly distributed CTNs from the Pryce et al. 2018 trials remaining in the 1st year of the trials"
+    },
+    {
+      "cell": "Main CEA!E105",
+      "value": "Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets"
+    },
+    {
+      "cell": "Main CEA!K105",
+      "value": 0.6475995611
+    },
+    {
+      "cell": "Main CEA!K106",
+      "formula": "=$H84*(1+AVERAGE('Insecticide resistance'!K42,'Insecticide resistance'!K43,'Insecticide resistance'!K44))*K105"
+    },
+    {
+      "cell": "Main CEA!K107",
+      "formula": "=K104/(1-K106)"
+    },
+    {
+      "cell": "Coverage!E58",
+      "value": "Average proportion of the full protection provided by newly distributed ITNs remaining over the 3-year period following a distribution"
+    },
+    {
+      "cell": "Coverage!K58",
+      "value": 0.61308
+    },
+    {
+      "cell": "Coverage!K62",
+      "formula": "=K53*K56*K57*K58*(1+$H59)*K60"
+    },
+    {
+      "cell": "Coverage!K68",
+      "formula": "=iferror(K65*K58*(1+$H66)*(1+K67),$K$65*K58*(1+$H66)*(1+K67))"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Main CEA!E63",
+      "value": "Implied reduction in malaria incidence for people under age 5 sleeping under nets"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Main CEA!H63",
+      "formula": "=H62/H35"
+    }
+  ],
+  "expected": "The baseline share sleeping under nets should first be turned into effective coverage, by multiplying it by the average share of full protection that nets in use still give (Coverage row 58), as Coverage rows 62 and 68 do for routine nets and nets from other sources.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!K106",
+      "formula": "=$H84*(1+AVERAGE('Insecticide resistance'!K42,'Insecticide resistance'!K43,'Insecticide resistance'!K44))*K105*Coverage!K58"
+    }
+  ],
+  "explanation": "H84 is an effect per unit of effective coverage. It starts from the trial effect (H77) divided by the difference in effective coverage in the trials (H78 = Coverage!H18), and the trial coverage there was already reduced for worn nets (Coverage!H17 multiplies the share sleeping under nets by H13, the share of full physical protection remaining). A person asleep under a worn net counts as less than one unit. Everywhere else that H84 is used, the coverage it multiplies has been reduced in the same way: the distributed nets through the protection-remaining rows of Coverage, and the counterfactual nets in Coverage rows 62 and 68, which multiply by the three-year average in Coverage row 58. Row 106 is the exception. Row 105 is the share of children sleeping under any net, taken directly from Inputs row 164, and it goes in with no reduction, as if every net in the population gave full protection. The effect of existing nets is then too large (38% for DRC), so the mortality rate without nets in row 107, which every benefit in the model is scaled from, is too high. The earlier nets model in sources did not have this mismatch: its effect was per person sleeping under a net (1VEtie59Tg, Main CEA!H63 = H62/H35, 'Implied reduction in malaria incidence for people under age 5 sleeping under nets') and it multiplied the same kind of share. The newer template changed the effect to a per-effective-coverage one and left this row multiplying raw use. I looked for a reason the existing stock of nets would count as fully protective and found none: no note on row 105 or 106 says so, and the stock is on average older than newly distributed nets, not newer. The proposed fix shows the DRC column; the other columns are the same with their own letter (AF106:AH106 use a different resistance term, the subject of another finding, and take the same extra factor). The sister model (target givewell-itn-2026) has the same formula and a finding on it, main-cea-i106-raw-use-as-effective-coverage, confirmed by two reviewers, which I read before checking this workbook; I re-traced the chain on this workbook and the recalculation is my own. Medium confidence because the right conversion factor for the existing stock is a modelling judgement (row 58 is the one the model uses for other nets), even though using none is inconsistent with the rest of the model.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with all 26 cells of row 106 multiplied by their own column of Coverage row 58. Main CEA!K106 0.3803644839 -> 0.2331938578 and K107 0.008762998972 -> 0.007081144884. Cost-effectiveness, row 239: DRC K 15.47104338 -> 12.62116611 (-18.4%); Ituri L -18%; Kasai Oriental M -17.3%; Uganda T -15.1%; Guinea O -12.2%; Côte d'Ivoire J -12%; Zambia U -11.9%; Ghana N -10.8%; Borno Y -10.5%; Togo S -10.4%; PMI states Q -10.1%; Chad I -9.75%; South Sudan R -9.1%; GF states P -9.08%; the other twelve Nigerian states fall by 2.22% to 6.3%. Cost per life saved, K260: 4094.173153 -> 5018.643274 (+22.6%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
