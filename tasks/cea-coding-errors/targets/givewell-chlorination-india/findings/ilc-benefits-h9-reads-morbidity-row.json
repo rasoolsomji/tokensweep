@@ -1,0 +1,57 @@
+{
+  "id": "ilc-benefits-h9-reads-morbidity-row",
+  "snapshot": "66df6ab248a4",
+  "unit": "ilc-benefits-r0001-r0039",
+  "category": "wrong-reference",
+  "cells": [
+    "ILC benefits!H9:AI9"
+  ],
+  "claim": "In row 9 (internal validity adjustment for under-five mortality) the overall cell G9 reads Inputs row 208, but the 28 state cells H9:AI9 read Inputs row 218, the internal validity adjustment in the morbidity section; they should read row 208 like G9.",
+  "evidence": [
+    {
+      "cell": "ILC benefits!D9",
+      "formula": "=HYPERLINK(buildUrl(CELL(\"address\", Inputs!E208)), Inputs!E208)"
+    },
+    {
+      "cell": "ILC benefits!G9",
+      "formula": "=Inputs!H208"
+    },
+    {
+      "cell": "ILC benefits!H9",
+      "formula": "=Inputs!I218"
+    },
+    {
+      "cell": "ILC benefits!AI9",
+      "formula": "=Inputs!AJ218"
+    },
+    {
+      "cell": "Inputs!I218",
+      "value": "-"
+    },
+    {
+      "cell": "ILC benefits!H33",
+      "formula": "=Inputs!I218"
+    },
+    {
+      "cell": "ILC benefits!H11",
+      "formula": "=$G$8*(1+$G$9)*(1+H10)"
+    }
+  ],
+  "expected": "H9:AI9 should read the same Inputs row as G9 and as the row's label, row 208 (=Inputs!I208 filled across), as every other row of this tab that copies an Inputs row does.",
+  "proposed_fix": [
+    {
+      "cell": "ILC benefits!H9:AI9",
+      "formula": "=Inputs!I208"
+    }
+  ],
+  "explanation": "Row 9's label (D9) links to Inputs!E208 and G9 reads Inputs!H208, the internal validity adjustment for under-five mortality (-25%). The state cells H9:AI9 instead read Inputs!I218:AJ218, ten rows lower: the internal validity adjustment used in the morbidity section, the same cells that H33:AI33 read. In every other row of this unit that copies a row of Inputs or External validity (rows 3 to 5, 8, 10, 12, 14, 16, 20 to 22, 24, 28, 32 to 34, 36 and 38), the overall cell and the state cells read the same source row; row 9 is the only one where they differ (row 26 has a typed dash in its overall cell). The likely history is a row copied from row 33 in which only the overall cell was repointed. Nothing shows today because Inputs!I218:AJ218 all hold the text '-' and because row 11 takes the adjustment from $G$9 only, so no formula reads H9:AI9 (trace.py: read by 0 cells). I looked for a reason to read row 218 on purpose and found none: there are no notes on these cells, and the only visible difference is that Inputs!I208:AJ208 are empty where rows 202, 212, 217 and 218 hold dashes, so the corrected cells would show blank until dashes are typed there.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula reads H9:AI9. recalc.py with --set 'ILC benefits!H9:AI9==Inputs!I208': Main CEA!H2 2.552449208 -> 2.552449208, H3 5.237521931 -> 5.237521931, H4 6.880379686 -> 6.880379686, H5 6.968903481 -> 6.968903481, H6 21.63925431 -> 21.63925431; ILC benefits!H11 0.05119846272 -> 0.05119846272. Only the displayed text of H9:AI9 changes (from '-' to empty)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

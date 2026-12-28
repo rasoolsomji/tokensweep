@@ -1,0 +1,72 @@
+{
+  "id": "inputs-e218-label-says-mortality",
+  "snapshot": "66df6ab248a4",
+  "unit": "ilc-benefits-r0001-r0039",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!E218"
+  ],
+  "claim": "Inputs!E218, in the morbidity section, is labelled as the internal validity adjustment for mortality among children under five (word for word the label of row 208), but its value of -10% is the adjustment for morbidity and is used only in the morbidity calculation; the label should say morbidity.",
+  "evidence": [
+    {
+      "cell": "Inputs!E218",
+      "value": "Internal validity adjustment for the effect of water chlorination on mortality among children under five"
+    },
+    {
+      "cell": "Inputs!H218",
+      "value": -0.1
+    },
+    {
+      "cell": "Inputs!E208",
+      "value": "Internal validity adjustment for the effect of water chlorination on mortality among children under five"
+    },
+    {
+      "cell": "Inputs!H208",
+      "value": -0.24906270032827
+    },
+    {
+      "cell": "Inputs!C216",
+      "value": "Morbidity reduction due to water chlorination"
+    },
+    {
+      "cell": "ILC benefits!G33",
+      "formula": "=Inputs!H218"
+    },
+    {
+      "cell": "ILC benefits!H35",
+      "formula": "=$G$32*(1+$G$33)*(1+H34)"
+    },
+    {
+      "source": "1KFAdGtZAF",
+      "cell": "Internal validity adjustment!E4",
+      "value": "Internal validity adjustment for the effect of chlorination on morbidity"
+    },
+    {
+      "source": "1KFAdGtZAF",
+      "cell": "Internal validity adjustment!H4",
+      "value": -0.1
+    },
+    {
+      "source": "1KFAdGtZAF",
+      "cell": "Plausibility adjustment!E32",
+      "value": "Internal validity adjustment for the effect of water chlorination on morbidity among children under five"
+    }
+  ],
+  "expected": "E218 should describe the morbidity adjustment, for example 'Internal validity adjustment for the effect of water chlorination on morbidity', as the cited analysis labels the same -10%. The value should stay as it is.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!E218",
+      "value": "Internal validity adjustment for the effect of water chlorination on morbidity"
+    }
+  ],
+  "explanation": "Rows 208 and 218 of Inputs carry the same label but different values (-25% and -10%). Row 218 sits under the heading 'Morbidity reduction due to water chlorination' (C216), and its only use is ILC benefits!G33, which row 35 multiplies into the expected reduction in morbidity. whence.py finds the -0.1 in the workbook the row cites (GiveWell's analysis of the effect of water chlorination) at Internal validity adjustment!H4, labelled there as the adjustment for morbidity; the same workbook's Plausibility adjustment!E32 gives it the label with 'morbidity' in place of 'mortality'. So the value is the right one for where it is used and the label is the stale side: it reads as a copy of E208 that was not reworded. Because ILC benefits!D33 displays this label, a reader of the morbidity section of ILC benefits sees a -10% 'mortality among children under five' adjustment a few rows below the -25% one. I found no note on the row and no reading of the label under which -10% is a mortality adjustment.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of a label is wrong; the value matches its cited source and is wired to the morbidity calculation, so no number changes. No recalc.py run is needed or was made for this."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "unit": "ilc-benefits-r0001-r0039",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read the unit.py output for all 39 rows. For each of the 20 rows that read another tab (3 to 5, 8 to 10, 12, 14, 16, 20 to 22, 24, 26, 28, 32 to 34, 36, 38) ran trace.py --brief over E:AI and read the result: every state cell reads the column of its own state (the one-column offset between this tab and Inputs / External validity is applied consistently; the only flag raised was the spelling Chattisgarh / Chhattisgarh), and the source row matches the label except in H9:AI9 (filed). Read the Inputs rows behind them (147 to 149, 190 to 194, 197, 202 to 218, 275 to 277) and External validity rows 41 to 43. For the calculation rows (11, 13, 15, 17, 23, 25, 27, 29, 35, 37, 39) read each formula, checked the $ anchoring and the units, and checked H15 and H27 by hand from their inputs. compare.py: row 13 equals row 11 and row 25 equals row 23 in all 28 state columns, so neither plausibility cap binds at present. Compared the two arguments of all 109 label links in the workbook by script (D34 is the only one where they differ; filed). whence.py on the typed Inputs values the unit reads: H202, H208 (within 0.1% of the cited analysis), I213, H217, H218, H277, and I209:AJ209 and I214:AJ214, which match Plausibility adjustment rows 3 and 4 of the cited analysis (1KFAdGtZAF) in the same state column for all 28 states. Readers: trace.py --brief on Main CEA rows 20 to 23, 47 to 50, 71 to 74 and 97 to 100 (each state cell reads its own state's column in ILC benefits); read the formulas of Simple CEA rows 9 to 26 and of ILC benefits rows 41 to 52. Ran unit.py --leads at the end: no handoffs and no findings were filed on these rows.",
+  "not_checked": "Did not check the values behind the Inputs rows computed from Source data (GBD FILTER formulas in rows 190 to 199 and the age-bracket shares behind rows 275 and 276), the NFHS-5 values in Inputs rows 147 and 148 (the state reports are not in sources/), or the derivation of the External validity adjustments beyond reading rows 41 to 43 and three state columns of rows 9 to 36. Did not recompute the average.weighted formulas in Simple CEA rows 16, 17 and 19 that read these rows; only read their formula pattern. Those belong to other units.",
+  "findings": [
+    "ilc-benefits-h9-reads-morbidity-row",
+    "ilc-benefits-d34-link-wrong-row",
+    "inputs-e218-label-says-mortality",
+    "simple-cea-k12-reads-row-71"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "ILC benefits!E16:F16, ILC benefits!E28:F28, ILC benefits!E38:F38",
+      "suspicion": "The unit and type cells of rows 16, 28 and 38 hold the label's HYPERLINK formula (they show #NAME? in the export) where every other row has plain text or a plain reference.",
+      "why_dismissed": "They resolve to Inputs!F275:G277 ('UoV', 'input'), the right unit and type; nothing reads them. Layout only."
+    },
+    {
+      "cells": "ILC benefits!F26",
+      "suspicion": "Row 26 is tagged 'supp' but reads the Inputs tab, and G26 is a typed dash where sibling rows reference Inputs column H.",
+      "why_dismissed": "An imprecise type tag; the state cells read the right row (Inputs row 194) and the right columns."
+    },
+    {
+      "cells": "ILC benefits!G20, ILC benefits!G32",
+      "suspicion": "The over-five mortality section starts from a row labelled as the effect for children under age 5 (Inputs row 212), and the all-ages morbidity section from a row labelled as children under age 5 (Inputs row 217).",
+      "why_dismissed": "Inputs!H212 holds the same formula as H202 and rows 21 and 22 then adjust it for people over five, so the label describes the number correctly and the construction is deliberate. Applying the under-five morbidity effect to all ages is a modelling choice, and the cited analysis labels the figure the same way."
+    },
+    {
+      "cells": "ILC benefits!H23:AI23",
+      "suspicion": "Row 23 takes the internal validity adjustment per state (H21) while row 11 takes it from the overall column ($G$9).",
+      "why_dismissed": "Inputs row 213 is entered per state (28 equal values, matching the per-state cells of the cited analysis) and row 208 only in the overall column, so each formula reads where its input lives."
+    },
+    {
+      "cells": "ILC benefits!H34, ILC benefits!O34",
+      "suspicion": "Andhra Pradesh and Gujarat have the identical morbidity adjustment, 0.2038068291.",
+      "why_dismissed": "Traced to equal inputs for the two states: Inputs!I177 and P177 are both 2, and Inputs!I181 and P181 are both 0.129 (NFHS-5, each with its own state note). Two of 28 three-digit survey values coinciding is not unlikely, and the reports are not in sources/, so there is nothing to test."
+    },
+    {
+      "cells": "ILC benefits!G2",
+      "suspicion": "G2 (100,000 people, 'arbitrary value') is used by rows 15, 27 and 37, but ILC benefits!H47 and Main CEA!H25 use a typed 100000, so changing G2 would rescale three benefit rows and not the fourth or the division in Main CEA.",
+      "why_dismissed": "G2 is a structural constant, and every label says 'per 100,000', so it is not an input the authors would revise. Nothing is wrong at the current value. Mentioned for whoever audits ILC benefits rows 41 to 52."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!H278",
+      "note": "H278 computes the value of development benefits per year of SMC (=2035.6879665534/16098.070014064 = 0.1264554052; whence.py matches both numbers to Malaria Consortium!B121 and B17 of the 2020 CEA, 16XOOB1oWs), but trace.py shows no cell reads it. ILC benefits!G42 reads the typed 0.126 in Inputs!H221 instead, which is the same quantity rounded (it matches the 0.126 typed in the Nov 2022 water quality CEA, 1sppKf7uwB). The two differ by 0.36%. I did not file it because H221 is a rounded entered value that matches a sister model; whoever audits Inputs rows 221 and 278 may judge whether H278 was meant to feed H221."
+    },
+    {
+      "cells": "ILC benefits!D50:AI50",
+      "note": "Row 50 is =D10 filled across, so rows 51 and 52 scale the long-term income benefit for both age groups (under five and 5 to 14) by the external validity adjustment for under-five mortality (External validity row 42, which includes the under-five enteric mortality share), not the morbidity one (row 41) or the over-five one (row 43). The note on Inputs!E223 says the mortality internal validity adjustment is reused on purpose for this section; I found nothing that says the same of the external validity adjustment and could not tell whether it is intended."
+    }
+  ],
+  "feedback": "The Simple CEA finding is outside the unit and not on a path my rows' formulas read; I came across it while reading what uses these rows and filed it under this unit as TASK.md says to. None of the four findings changes a number today; I filed them because TASK.md asks for slips one is sure of. trace.py --brief repeats the Chattisgarh / Chhattisgarh header flag on every row of this tab that reads Inputs, which hides real flags among 20 rows of output; treating the two spellings as the same header would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
