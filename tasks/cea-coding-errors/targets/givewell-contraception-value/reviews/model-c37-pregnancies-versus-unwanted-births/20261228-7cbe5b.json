@@ -1,0 +1,33 @@
+{
+  "finding": "model-c37-pregnancies-versus-unwanted-births",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The note in Model!C37 (repeated in Uncertainty analysis!P38) says the household-size figure is found by 'subtracting projected lifetime unintended pregnancies averted' from the counterfactual household size. The formula subtracts 'Pregnancies averted'!C24, and that tab labels the two quantities separately: row 17 is 'Projected unintended pregnancies averted by contraception (lifetime)' (4.87) and row 24 is 'Projected unwanted live births averted by contraception (lifetime)' (0.79), the first multiplied by the share ending in a birth and the share of those that are unwanted. So the note names row 17 and the formula uses row 24. The formula is the sensible one: only births that would not otherwise have happened change household size, and subtracting 4.87 from a household of 4.65 would be absurd, so there is no reading in which the note is right and the formula wrong. Text only, and the kind of wording a reader checking the calculation would trip over, since the two quantities differ sixfold.",
+  "impact_check": "Nothing changes if the notes are corrected. From the snapshot: 4.65 - 0.7948483431 = 3.855151657, the stored Model!B37. I did not repeat the author's diagnostic substitution.",
+  "evidence": [
+    {
+      "cell": "Model!C37",
+      "value": "Calculation. Subtracting projected lifetime unintended pregnancies averted from counterfactual household size."
+    },
+    {
+      "cell": "Model!B37",
+      "formula": "='Household size'!B20-'Pregnancies averted'!C24"
+    },
+    {
+      "cell": "Pregnancies averted!A17",
+      "value": "Projected unintended pregnancies averted by contraception (lifetime)"
+    },
+    {
+      "cell": "Pregnancies averted!A24",
+      "value": "Projected unwanted live births averted by contraception (lifetime)"
+    },
+    {
+      "cell": "Pregnancies averted!C24",
+      "value": 0.7948483431
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
