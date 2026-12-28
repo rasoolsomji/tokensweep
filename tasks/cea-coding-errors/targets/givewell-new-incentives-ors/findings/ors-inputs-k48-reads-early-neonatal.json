@@ -1,0 +1,31 @@
+{
+  "id": "ors-inputs-k48-reads-early-neonatal",
+  "snapshot": "1560cba359d8",
+  "unit": "ors-main-cea-r0001-r0060",
+  "category": "inconsistent-formula",
+  "cells": ["ORS Inputs!K48"],
+  "claim": "ORS Inputs!K48 (Jigawa, late neonatal rotavirus deaths) filters the GBD table on \"Early Neonatal\" where every other state in row 48 filters on \"Late Neonatal\", so Jigawa's late neonatal figure repeats its early neonatal figure (50.36) instead of 48.78.",
+  "evidence": [
+    {"cell": "ORS Inputs!K48", "formula": "=FILTER('GBD estimates_ORS'!$BS$3:$BS$193,'GBD estimates_ORS'!$BL$3:$BL$193=K$3,'GBD estimates_ORS'!$BO$3:$BO$193=\"Early Neonatal\")"},
+    {"cell": "ORS Inputs!J48", "formula": "=FILTER('GBD estimates_ORS'!$BS$3:$BS$193,'GBD estimates_ORS'!$BL$3:$BL$193=J$3,'GBD estimates_ORS'!$BO$3:$BO$193=\"Late Neonatal\")"},
+    {"cell": "ORS Inputs!K47", "value": 50.36035612},
+    {"cell": "ORS Inputs!K48", "value": 50.36035612},
+    {"cell": "GBD estimates_ORS!BO90", "value": "Early Neonatal"},
+    {"cell": "GBD estimates_ORS!BS90", "value": 50.36035612},
+    {"cell": "GBD estimates_ORS!BL91", "value": "Jigawa"},
+    {"cell": "GBD estimates_ORS!BO91", "value": "Late Neonatal"},
+    {"cell": "GBD estimates_ORS!BS91", "value": 48.78350373},
+    {"cell": "ORS Main CEA!K85", "formula": "='ORS Inputs'!K48"}
+  ],
+  "expected": "K48 should filter on \"Late Neonatal\", as the row label and the other 36 lookup cells of the row do, giving Jigawa 48.78350373.",
+  "proposed_fix": [
+    {"cell": "ORS Inputs!K48", "formula": "=FILTER('GBD estimates_ORS'!$BS$3:$BS$193,'GBD estimates_ORS'!$BL$3:$BL$193=K$3,'GBD estimates_ORS'!$BO$3:$BO$193=\"Late Neonatal\")"}
+  ],
+  "explanation": "Row 48 is labelled \"Late neonatal diarrheal disease mortalities caused by rotavirus per year (babies between 7 and 27 days old)\". In I48:J48, M48:AL48 and AN48:AU48 the formula is the one quoted for J48, with the age filter \"Late Neonatal\" (the two cohort columns L and AM copy their state's column). K48 alone has the age filter \"Early Neonatal\", which is the filter of the row above, so its value equals K47 exactly. The GBD rotavirus table has a separate Jigawa row for each age: row 90 is Early Neonatal (50.36035612) and row 91 is Late Neonatal (48.78350373). No note on the row or the cell explains a different treatment for Jigawa, and no other state column has equal values in rows 47 and 48. ORS Main CEA!K85 copies the cell, and row 87 there (\"Share of under-1 diarrhea deaths caused by rotavirus\", =SUM(K84:K86)/K78) adds it in, so Jigawa's rotavirus share is slightly overstated. I came across this while following ORS Main CEA references into ORS Inputs; the cell is outside the unit I audited.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with K48 set to the same formula with \"Late Neonatal\": ORS Inputs!K48 50.36035612 -> 48.78350373; ORS Main CEA!K253 30.91107099 -> 30.91761785 (+0.0212%); K261 20.23349393 -> 20.23389488 (+0.00198%); K283 1281.872554 -> 1281.565327 (-0.024%). Only the Jigawa column changes."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

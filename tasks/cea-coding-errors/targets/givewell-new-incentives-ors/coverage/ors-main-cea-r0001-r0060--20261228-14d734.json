@@ -1,0 +1,55 @@
+{
+  "unit": "ors-main-cea-r0001-r0060",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py's output with its notes. No row has more than one formula pattern across the state columns I:AU (the only splits are column H against I:AU in rows 21 and 51), so there is no current/prospective split of the kind filed for row 110 in these rows. Traced with trace.py: H60, H51, I51, H43, I43, H50, H46, I39, I40, I30, I13, I21, H16, H10, H29, H38, H57, H55, and with trace.py --brief rows 13, 21, 30, 35, 36, 39, 43 and 51 across I:AU (the only column flag is the capital letter in \"Kaduna - Cohort 17\" against \"Kaduna - cohort 17\"). Rows 4 to 6: read rows 245 to 261 and confirmed that 253, 258 and 261 are the ORS, immunization and combined multiples. Rows 13 and 21: the IF on a dash in ORS Inputs row 8 gives $1,000,000 and $1,000,000/18.21 for the states with no enrolment estimate, and enrolment times 18.21 for the others, in every column; Niger (AL), Taraba (AT) and Yobe (AU) sit under the prospective heading but have enrolment estimates and are treated like the current states by the same formula. Rows 35 and 36: read MICS2021 ORS columns A to D, H and I for all 37 state rows and compared, by a read-only script, every state's zonal figure and state figure with ORS Inputs rows 28 and 29 and Main CEA rows 35 and 36 (39 columns, no mismatch, including the two cohort columns and the eight states with (*)). Row 43: checked the GBD incidence lookup for Nigeria, Bauchi, Kaduna, Kwara, Niger and Zamfara against the pasted table and that each state has exactly one Under 1 rate row. Typed values: ran whence.py on H10, H16, H55, H58, H59 and on ORS Inputs H70:H73, H76, H77 and the typed cells of row 8; compared ORS Inputs H70:H73 and H76 with rows 9, 11, 12, 14 and 19 of the 2023 column of the cited monitoring workbook (they are those figures rounded); compared H55 and the formula in H56 with rows 10 and 15 of the cited CHAI ORS/Zinc CEA (identical). H16 (18.21) is the cited cell 18.21258998 rounded to the cent, a difference of 0.014%. Readers: compare.py shows ORS Simple CEA rows 9 and 13 equal Main CEA rows 21 and 30 in all 38 columns, and Simple CEA rows 7, 8, 12, 16 and 17 copy rows 13, 16, 29, 39 and 60 directly.",
+  "not_checked": "ORS Inputs H29 (45.7%) and H30 (41.6%) are national figures from the MICS report that are not in the pasted table, so I could not check them; nor did I check the typed cost inputs in ORS Inputs H13:H15, which cite an unpublished costing review. ORS Inputs row 8 cites an unpublished source. Of the GBD lookups I checked only row 63 and, in passing, read the formulas of ORS Inputs rows 41 to 65 without checking their values against the pasted tables (apart from K48). I did not audit rows 245 to 261 beyond reading their formulas.",
+  "findings": [
+    "ors-main-cea-h55-typed-copies-of-inputs",
+    "ors-inputs-k48-reads-early-neonatal"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "ORS Main CEA!I51:AU51",
+      "suspicion": "Row 51 works out for each state the share of diarrhoea episodes the co-packs could cover (=MIN(100%,$H$50/I43)) but nothing reads the state cells: H60 uses only the national H51, and row 62 uses $H60 for every state. Row 43's state cells are read only by row 51, so the state incidence figures never reach a result. If the cap was meant to be state-specific, row 62 or row 60 points at the wrong cell.",
+      "why_dismissed": "Every cell of the row is 1 today (H50 is 2.75 and the highest state figure is Q43 at 2.345385), and it would take a different distribution schedule or a large revision of incidence, not an ordinary change of an entered value, to make any state differ from the national cell. I cannot show whether the state cells were meant to feed the result or are there for illustration (row 64, which is for illustration, says so in its label; row 51 does not). Worth a person's look."
+    },
+    {
+      "cells": "ORS Main CEA!H46, ORS Main CEA!H50",
+      "suspicion": "H46 (79% of beneficiaries received BCG at enrolment) is read by nothing. The note on E50 says co-packs go out at BCG, Penta2 and Measles1 and that children not enrolled at BCG get one at Penta1, which suggests the first term of H50 was meant to use H46; the formula is =1*H47+1*H48+1*H49, the three retention rates.",
+      "why_dismissed": "The note does not say how the BCG share should enter, and using the Penta1 retention rate for the first co-pack is a defensible reading of it. Either way H50 stays far above the episode count and H51 stays 1, so nothing changes."
+    },
+    {
+      "cells": "ORS Main CEA!H27, ORS Main CEA!H30",
+      "suspicion": "Cost is charged for 3 co-packs for every enrolled child (row 30) while row 50 expects 2.75 to be received and row 54 expects 75.6% of enrolled children to be given ORS.",
+      "why_dismissed": "A cautious costing choice, stated in the labels of rows 29 and 30; not a slip."
+    },
+    {
+      "cells": "ORS Main CEA!H21, ORS Main CEA!AV43",
+      "suspicion": "Both read an empty cell of ORS Inputs (H8 and AV63); AV43 is one column past the last state.",
+      "why_dismissed": "Stray formulas with no value and no reader."
+    },
+    {
+      "cells": "ORS Main CEA!H16",
+      "suspicion": "Typed 18.21 where the cited cell is 18.21258998.",
+      "why_dismissed": "Rounding of an entered value (0.014%), not reportable."
+    },
+    {
+      "cells": "ORS Main CEA!H54",
+      "suspicion": "85% is typed inside the formula.",
+      "why_dismissed": "The cell note explains it as a -15% adjustment for stockouts."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "ORS Inputs!N8, ORS Inputs!P8:Q8",
+      "note": "Katsina's enrolment is =701892+108252, and 701892 is exactly Jigawa's typed figure in K8; Sokoto and Zamfara are =167616+80316 and =167616+41904, the same first term in both. Two pairs of states sharing a base enrolment figure to the unit may mean a figure was taken from the neighbouring state's line of the (unpublished) New Incentives estimates. I could not check it: whence.py finds nothing for these values. Enrolment does not move the ORS multiples in row 253 (recalc.py with N8 set to 900000 leaves N253 unchanged), but because ORS Main CEA row 257 is typed it moves rows 258 and 261 (N258 17.80885296 -> 16.03081708)."
+    },
+    {
+      "cells": "ORS Inputs!H50, ORS Inputs!H136, ORS Inputs!H139:H141",
+      "note": "mechanical.md lists these entered values, like H77, H79 and H80 (filed as ors-main-cea-h55-typed-copies-of-inputs), as read by no formula. I did not look into them."
+    }
+  ],
+  "feedback": "The recovered form of a Google-only formula (=FILTER(...)) is what I quoted as evidence for ORS Inputs!K48 and J48; TASK.md could say that this is the form to quote.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
