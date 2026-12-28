@@ -1,0 +1,38 @@
+{
+  "unit": "full-cea-r0001-r0046",
+  "snapshot": "202ac2ca19d9",
+  "completed": true,
+  "checked": "Read rows 1 to 46 of Full CEA (the cost section) with their notes, and the rows further down that these formulas read (69, 88, 93, 98 to 102, 129, 158, 182). Unit costs in rows 7, 8 and 27 read the rows of Unit Cost Inputs that carry the matching product; row 26 is the average of the two test cartridges plus 25%, as its note says (9.92). Checked each calculation against its note: the weighted regimen cost in row 13 (5.223), TPT cost to the implementer (children enrolled on TPT times unit cost times a 15% buffer), government TPT costs averted (those screened negative times counterfactual coverage times unit cost), additional facility costs (new treatments plus extra tests among those screened positive), facility costs averted through fewer cases, the 80/20 split in rows 33 and 34, and the totals in rows 40 and 41. Every column B cell in the cost rows is the sum of the two states. Compared the three columns of each of rows 43 to 46, which found the one inconsistent row.",
+  "not_checked": "The typed budgets in row 37 and the typed assumptions (weight-band share, 15% buffer, 25% uplift, 80% and 20% shares) were not checked against anything outside the workbook. The rows these formulas read further down belong to other units and were read only for their labels.",
+  "findings": [
+    "full-cea-c44-state-columns-omit-facility-costs"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Full CEA!B7:B15, Full CEA!B26:B27",
+      "suspicion": "Column B holds typed zeros in the unit-cost and share rows.",
+      "why_dismissed": "The pilot column only sums the state columns from row 18 on; nothing reads these cells."
+    },
+    {
+      "cells": "Full CEA!C21:D21",
+      "suspicion": "Government TPT costs averted are counted only for children screened negative, though children who screen positive and then test negative are also eligible for TPT.",
+      "why_dismissed": "A simplification the note on E21 describes in general terms; children who screen positive are 5.1% of those reached, so the omitted group is at most that."
+    },
+    {
+      "cells": "Full CEA!C15:D16, Full CEA!C19:D20",
+      "suspicion": "The shares of commodity costs funded by other funders and by government are typed zeros that no formula reads, and the totals in rows 19 and 20 are typed zeros too.",
+      "why_dismissed": "The notes on E15 and E19 say the implementer is assumed to fund all TPT; the rows are placeholders for that assumption."
+    },
+    {
+      "cells": "Full CEA!B44",
+      "suspicion": "The numerator uses the implementer's TPT cost (row 18) and not the net TPT cost across actors (row 23), unlike row 45.",
+      "why_dismissed": "A choice of what this sense-check counts; the same in all three columns."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
