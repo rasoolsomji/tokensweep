@@ -1,0 +1,83 @@
+{
+  "id": "mr-ceiling-analysis-b13-cap-raises-mortality",
+  "snapshot": "c58902d6af6b",
+  "unit": "untreated-mortality-r0040-r0085",
+  "category": "logic-slip",
+  "cells": [
+    "MR ceiling analysis!B13"
+  ],
+  "claim": "The mortality ceiling raises both untreated mortality estimates when their weighted rate is below the maximum, even though C3 explicitly describes an upper cap.",
+  "evidence": [
+    {
+      "cell": "MR ceiling analysis!C3",
+      "value": "Subjective guess. Set to be a plausibility cap rather than a best guess."
+    },
+    {
+      "cell": "MR ceiling analysis!A8",
+      "value": "Maximum annual all-cause mortality rate in children 6-59 months with untreated GAM"
+    },
+    {
+      "cell": "MR ceiling analysis!B8",
+      "formula": "=B2*B5/sum(B6:B7)"
+    },
+    {
+      "cell": "MR ceiling analysis!B11",
+      "value": 0.0727373544
+    },
+    {
+      "cell": "MR ceiling analysis!B12",
+      "formula": "=(B8-B11)/B11"
+    },
+    {
+      "cell": "MR ceiling analysis!B13",
+      "formula": "=1+B12"
+    },
+    {
+      "cell": "Main CEA!B4",
+      "formula": "='Untreated mortality'!B45"
+    },
+    {
+      "cell": "Main CEA!B5",
+      "formula": "='Untreated mortality'!B46"
+    },
+    {
+      "cell": "Main CEA!B6",
+      "formula": "='MR ceiling analysis'!B13"
+    },
+    {
+      "cell": "Main CEA!B8",
+      "formula": "=B4*B6"
+    },
+    {
+      "cell": "Main CEA!B9",
+      "formula": "=B5*B6"
+    },
+    {
+      "cell": "Mortality + Treatment (Scratch)!C67",
+      "source": "14IQ9L9-Rg",
+      "value": 1.65438565
+    },
+    {
+      "cell": "Mortality + Treatment (Scratch)!C58",
+      "source": "14IQ9L9-Rg",
+      "value": 6.000228739
+    }
+  ],
+  "expected": "Limit the plausibility multiplier used by Main CEA to one, retaining the full reduction where the cap binds.",
+  "proposed_fix": [
+    {
+      "cell": "MR ceiling analysis!B13",
+      "formula": "=MIN(1,1+B12)"
+    }
+  ],
+  "explanation": "I traced the rates in Untreated mortality B45:B46 to Main CEA B4:B5 and through the ceiling analysis. The raw comparison B12 can legitimately be positive. But B13 passes through B8/B11 as a multiplier on both initial rates. This always forces their weighted average to the maximum, including when already below it. C3 explicitly distinguishes the cap from a best guess. I tested a lower-prevalence scenario using alternative risk ratios already present in the grantee model, with current and expansion coverage still below 100%. This is a sensitivity test, not a proposed revision of the underlying prevalence or ratios.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with B13 =MIN(1,1+B12) leaves Main CEA B63, Simple CEA F41 and Optionality B32 at 8.737793073, 8.769484676 and 12.74588824 today. Testing Untreated mortality A61=0.02, B61=0.0115 and B41/B42=1.65438565/6.000228739 from Taimaka C67/C58 gives Treatment change B43/B48 of 94.02%/83.07%. The weighted mortality 0.08168878795 is below the cap 0.08303708483. As written vs fixed Main CEA B6 is 1.016505287 vs 1, B63 31.25900696 vs 30.75066323, Simple CEA F41 31.37238204 vs 30.86219457 and Optionality B32 34.14104143 vs 33.65811488."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
