@@ -1,0 +1,41 @@
+{
+  "unit": "program-reach-r0306-r0338",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py, then checked the cells file by script. Rows 312:337 (26 state rows): all 312 cells in K:V are =$<state>$<29, 30 or 31>*<own column><307, 308 or 309>*(1+$H$<310 or 311>) with no exception; the state column in each row is the state named in the row's label and in the row 1 header (Rajasthan K to West Bengal AJ); column K (Year 3 in the row 271 header) reads the Year 3 target population (row 29), L the Year 4 row (30) and M:V the 'Year 5 and beyond' row (31); the six adjustment group 1 states (Kerala, Uttarakhand, Maharashtra, Himachal Pradesh, Punjab, Tripura: rows 319:322, 333, 335, Inputs columns R:U, AF, AH) read coverage row 307 and the group 1 adjustment H310, Rajasthan reads its own coverage row 308 and the group 2 adjustment H311, and the other 19 states read row 309 and H311; H is the sum of its own row in all 26 rows. Recomputed all 312 values from the stored operands (largest relative difference 8e-10). Rows 307:309: the 12 stored values of each row equal Inputs R126:R137 (Kerala, group 1), K126:K137 (Rajasthan) and L126:L137 (Odisha, group 2) cell for cell, and the Inputs label of each ('by end of year 3' to 'year 14') ends in the year that the row 271 header gives for the receiving column (K=3 to V=14). In Inputs rows 121 and 124:137 the stored values of all six group 1 columns equal column R and those of all 19 other group 2 columns equal column L (by script), so the representative columns stand for their groups. H310 and H311 read Inputs!H141 (group 1, -20%) and H142 (group 2, -50%), and the label formulas in E310:E311 name the same Inputs rows. Compared with the 'with support' rows 279:304 by script (same state column and same population row in every year column; labels name the same state as the matching 'without' row) and read rows 275:278; read the parallel 'without support' rows of the first two blocks (55:65 and 106:116) and the three breakdown texts (I39, I90, I272) and judged each difference (see leads). Readers: rows 366:391 read these rows as K:T = with - without - indirect and U:V = with - without in every row (by script; no negative result), and Main CEA!K88 is =transpose('Program reach'!H312:H337); compared the 26 stored values of Main CEA K88:AJ88 with H312:H337 and they agree, Rajasthan to West Bengal in order. Looked for the three patterns already filed on this tab: none recurs in these rows (no cap sits on these rows for a decline to be lost under; no division by 2 for the group 1 states; the only cap involved, Inputs!H122 at 30%, is wired into Inputs rows 131:137). whence.py on K307:V309 returns only coincidental matches on round percentages; the values are the spill of the three TRANSPOSE formulas. unit.py --leads shows no handoff and no finding on these rows. No recalc.py run was needed: nothing was found to measure.",
+  "not_checked": "The values of Inputs rows 121:142 themselves (Evidence Action's unpublished counterfactual coverage estimates and GiveWell guesses) beyond the shape of their formulas and their agreement with the notes on E121 and E124; the target-population rows 27:31, which belong to another unit; the 'with support' rows 275:304 beyond reading them and checking their alignment with these rows; Main CEA rows 90:109 downstream of row 88.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Program reach!K312:V337",
+      "suspicion": "The first two blocks cap reach without Evidence Action at 80% of reach with it (rows 62:63 and 113:114 take min($H$61 or $H$112, ...), reading Inputs!H123), but this block multiplies population by counterfactual coverage and the adjustment with no such cap, so Inputs!H123 does not act on the other states.",
+      "why_dismissed": "The breakdown text describes the difference: I39 and I90 say the first two blocks 'apply a plausibility cap by assuming that no more than 80% of the population reached with Evidence Action's support would be reached without it', while I272 describes rows 307:337 as target population times counterfactual coverage, adjusted, with no cap. It also changes nothing today: by arithmetic on the stored values, adjusted coverage without support as a share of coverage with support (row 278) is at most 0.72 (group 1 states, Year 3: 0.045*0.8/0.05), 0.48 or less in every later year, and at most 0.26 for Rajasthan and the other group 2 states."
+    },
+    {
+      "cells": "Program reach!K307, Program reach!K309",
+      "suspicion": "Coverage for all six group 1 states is read from one state's column (Inputs column R, Kerala) and for the 19 other group 2 states from Inputs column L (Odisha), so the other 23 state columns of Inputs rows 126:137 are read by nothing in this block.",
+      "why_dismissed": "A simplification, not a slip: the rows are labelled by adjustment group, every state of a group holds the same formula and the same value in Inputs rows 121 and 124:137 (checked by script), and the indirect-impact block is built the same way (rows 194:203). Mentioned so that anyone who gives one state its own value in Inputs knows it will not be picked up here."
+    },
+    {
+      "cells": "Program reach!K307:V309",
+      "suspicion": "Coverage with support is moved one year later (K278 is =J275) but coverage without support is not: column K (Year 3) reads the 'by end of year 3' row of Inputs.",
+      "why_dismissed": "The note on E278 gives the one-year lag as a judgement about how fast Evidence Action can scale up, which does not bear on what would happen without it. The first two blocks do the same: I57 and M108 read the Inputs row of the same year as their column while the device rows 49:50 and 100:101 are lagged."
+    },
+    {
+      "cells": "Program reach!K312:V312",
+      "suspicion": "Rajasthan is given the group 2 adjustment (H311, -50%) although it has its own coverage row and no cell says which group it belongs to.",
+      "why_dismissed": "Inputs treats Rajasthan as a group 2 state throughout: its column K holds the group 2 values in the scenario rows 86:112, and the group 2 rule in the note on E124 is the average of Madhya Pradesh and Rajasthan. Its own coverage row reads Evidence Action's Rajasthan estimates (Inputs K124:K130), which the same note says are taken at face value."
+    },
+    {
+      "cells": "Program reach!K312:M337",
+      "suspicion": "Mechanical lead: the formula changes partway across each row (K, L, then M:V).",
+      "why_dismissed": "The three patterns read the Year 3, Year 4 and 'Year 5 and beyond' target-population rows (29, 30, 31) under the Year 3, 4 and 5 to 14 columns; rows 279:304 change in the same places."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "No problems with the tools. whence.py prints several hundred coincidental matches for the round percentages that a TRANSPOSE spills into rows 307:309; it could say that such a cell is the spill of an array formula and name the formula's source cell instead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
