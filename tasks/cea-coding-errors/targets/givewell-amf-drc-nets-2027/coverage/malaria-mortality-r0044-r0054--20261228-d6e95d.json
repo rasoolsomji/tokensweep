@@ -1,0 +1,63 @@
+{
+  "unit": "malaria-mortality-r0044-r0054",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py and ran trace.py --brief on E45:AH54: every reference stays in its own column or is $-fixed to column H, and none lands under a different column header. Checked each row's label against its formula: rows 45-46 pull Inputs rows 147-148 (under-5 and all-age malaria deaths), row 47 is their difference, row 48 the ratio, rows 49-53 pull Inputs rows 149-153, row 54 is the weighted average (two patterns; see the finding). Ran full trace.py on P54, P51, H51, I48 and I45. Checked what reads the unit: only Main CEA row 113 reads row 54 (each column its own), and Main CEA row 115 uses it; rows 45-53 are read only inside the unit, and P51:P53 by nothing. Looked behind the pulled rows: read Inputs rows 140-153 with their notes; checked the FILTER lookups of Inputs rows 147-148 against the GBD estimates table in L:S (it holds only Deaths / Malaria / Number, 51 locations with one row per location and age group, so the location and age criteria pick exactly one row; the looked-up values for Chad, DRC, Ghana, Guinea, South Sudan, Togo, Uganda and Zambia equal the table's '<5 years' and 'All ages' rows). Ran whence.py on Inputs!H147:AH153: P147, P148, Q147, Q148 match the cited Nigeria workbook (sources/1M8oDu73Yc, Nigeria!P18, P17, D18, D17), and I confirmed from its header that column P there is the Global Fund states and D the PMI states. Compared with the sister model targets/givewell-itn-2026: same formulas in rows 45-53; the entered values in Inputs rows 147-153 for DRC, the two Nigerian groups, the 13 Nigerian states and column H are identical cell for cell (script comparison of the two cells files, 0 differences); row 54 differs only in the GF states column. Checked that each set of weights sums to 100% (H, P, V:AH). Ran unit.py --leads at the end: no handoffs and no findings were filed on these rows; pick.py --existing on the unit's cells, on Inputs!H147:AK153 and on Main CEA!F113:AH115 found none.",
+  "not_checked": "The typed values behind the pulled rows were not audited beyond whence.py and the comparison with the sister model: the death counts for the 13 Nigerian states (Inputs!V147:AH148) match nothing in sources/, and Inputs!H149 and H150 cite GBD and an unpublished analysis. Did not audit Main CEA rows 113-115 beyond reading their formulas, nor the rest of the Malaria mortality tab.",
+  "findings": [
+    "malaria-mortality-p54-gf-weights-unread"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Malaria mortality!I54:AH54",
+      "suspicion": "Row 54 has two formula patterns: I:U use the column H weights, V:AH use their own column's weights. The IF in V:AH also falls back to the location's own GBD ratio alone when its weight cell is a dash, whereas the I:U formula gives dash columns the general 50/25/25 blend.",
+      "why_dismissed": "Apart from P54 (filed), the split follows the inputs: the columns in I:U other than P hold a dash or nothing in rows 51-53 and the Nigerian states in V:AH hold weights. The sister model has the same two formulas. The differing fallback cannot matter today (no column in V:AH has a dash) and I cannot show which fallback was meant."
+    },
+    {
+      "cells": "Malaria mortality!Q51:Q53",
+      "suspicion": "The PMI states' weight cells read empty cells (Inputs!Q151:Q153), where every other column without weights has a dash.",
+      "why_dismissed": "Q54 uses the column H weights and does not read these cells, so the blanks change nothing; the sister model's PMI column is blank in the same way. Untidy, not demonstrably wrong. Whether the PMI states were meant to carry their own weights like the GF states cannot be told from the workbook."
+    },
+    {
+      "cells": "Malaria mortality!E47:E48, Malaria mortality!E51",
+      "suspicion": "Rows 47 and 48 are labelled 'according to GBD 2021', but the DRC columns K:M hold GBD 2023 figures (the GBD estimates rows for DRC are dated 2023, and Inputs!AJ147 says 'GBD 2023 (DRC); GBD 2021 (rest)'), and the note on Inputs!E147 says Côte d'Ivoire and the 13 Nigerian states are GBD 2023 as well. Row 51 calls the same location-specific figures 'GBD 2023's'.",
+      "why_dismissed": "The labels are true for some columns and not others, and the Inputs rows they summarise carry the correct mixed attribution in column AJ and in a note. An imprecise label over correct formulas; not filed."
+    },
+    {
+      "cells": "Malaria mortality!E49, Malaria mortality!H49",
+      "suspicion": "The global ratio 0.63958 is labelled GBD 2023 here (and Inputs!AJ149 says GBD 2023), while the sister model has the same number with the source given as GBD 2021.",
+      "why_dismissed": "whence.py finds no source cell for the number and the GBD estimates tab has no global row, so the vintage cannot be checked in this workbook. Value and label agree with each other here; the disagreement is with the sister model's source column, on which a finding is already filed in that target (inputs-ae149-gbd-year-not-updated) saying its label is the stale side. I did not verify that claim."
+    },
+    {
+      "cells": "Malaria mortality!J45:J46",
+      "suspicion": "Côte d'Ivoire's death counts are typed whole numbers (Inputs!J147 = 13760, J148 = 27317) in a row of lookups, and do not match the workbook's own GBD estimates rows for Côte d'Ivoire (13238.1189340994 and 27762.9320975655, dated 2021).",
+      "why_dismissed": "The note on Inputs!E147 and E148 says Côte d'Ivoire is taken from GBD 2023, and the sister model looks up 13760.45 and 27317.17 from its GBD 2023 table. The typed values are those rounded to whole numbers, a difference under 0.01%."
+    },
+    {
+      "cells": "Malaria mortality!I45:U46",
+      "suspicion": "The lookups behind these rows (Inputs rows 147-148) filter the GBD table on location and age only, with no test of measure, cause, metric or year, and over a range ($4:$2145) much longer than the table (rows 4 to 258). The three DRC columns all match on 'DRC' and so share national figures.",
+      "why_dismissed": "The table in L:S contains only malaria deaths as numbers, with one year per location, so the two criteria identify a single row; the rows below 258 are empty. National DRC figures in the province columns are harmless here because only the ratio of the two rows is used, and the sister model does the same."
+    },
+    {
+      "cells": "Malaria mortality!H50",
+      "suspicion": "whence.py matches the WHO ratio 0.3157894737 to a cell of an unrelated workbook (sources/1bEpdUmoLv, Calculations!AJ10, 'Proportion of non-campaign ITNs that are from routine channels').",
+      "why_dismissed": "A coincidence of a simple fraction (6/19); the row cites an unpublished Nigeria analysis, so the value cannot be checked against its source."
+    },
+    {
+      "cells": "Malaria mortality!S48, Malaria mortality!AE48:AF48",
+      "suspicion": "Several ratios are above 1 (for example Togo 1.535512391, Kogi 1.311773603, Lagos 1.408588285): more malaria deaths at age 5 and older than under 5.",
+      "why_dismissed": "They follow arithmetically from the looked-up or entered death counts (for Togo, 5776.359003 total against 2278.18212314793 under 5 in the GBD table). A property of the data, not of the formulas."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!V147:AH148",
+      "note": "The under-5 and all-age malaria death counts typed for the 13 Nigerian states match no cell in sources/ (whence.py lists only chance near-matches). The note on Inputs!E147 says they are GBD 2023; the cited Nigeria workbook (sources/1M8oDu73Yc, Nigeria!AE17:AQ18) holds GBD 2021 figures for the same states, which differ (Abia: 5451.20059 all ages there against 6380.469856 here), consistent with a later vintage. They are identical to the sister model's values. I could not check them further."
+    }
+  ],
+  "feedback": "A finding's evidence cannot quote a cell of a sister target (here the sister model's N54 formula, which is the main comparison), so it went into the explanation as prose. The brief I was given says compare.py shows which cells differ between two models, but compare.py only takes two ranges of one target; I compared the two cells files with a short read-only script instead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
