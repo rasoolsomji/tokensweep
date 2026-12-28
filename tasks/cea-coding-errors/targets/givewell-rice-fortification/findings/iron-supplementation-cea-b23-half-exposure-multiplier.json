@@ -1,0 +1,65 @@
+{
+  "id": "iron-supplementation-cea-b23-half-exposure-multiplier",
+  "snapshot": "fe3176cec114",
+  "unit": "iron-supplementation-cea-r0001-r0036",
+  "category": "label-mismatch",
+  "cells": [
+    "Iron supplementation CEA!B23",
+    "Iron fortification CEA!B35"
+  ],
+  "claim": "Both inflammation notes say halving exposure gives 1.5 times the benefit, but the two models' 20% coefficients give 1.2 times the benefit in that example.",
+  "evidence": [
+    {
+      "cell": "Iron supplementation CEA!B23",
+      "value": "Assumed effect of inflammation on iron absorption"
+    },
+    {
+      "cell": "Iron supplementation CEA!D23",
+      "value": 0.2
+    },
+    {
+      "cell": "Iron supplementation CEA!D26",
+      "formula": "=((D25/D24-1)*D23)"
+    },
+    {
+      "cell": "Iron supplementation CEA!D31",
+      "formula": "=(1+D20)*(1+D26)*(1+D29)-1"
+    },
+    {
+      "cell": "Iron fortification CEA!B35",
+      "value": "Assumed effect of inflammation on iron absorption"
+    },
+    {
+      "cell": "Iron fortification CEA!E35",
+      "value": 0.2
+    },
+    {
+      "cell": "Iron fortification CEA!F35",
+      "value": 0.2
+    },
+    {
+      "cell": "Iron fortification CEA!E38",
+      "formula": "=((E37/E36-1)*E35)"
+    },
+    {
+      "cell": "Iron fortification CEA!E38",
+      "value": -0.002097836435
+    },
+    {
+      "cell": "Iron fortification CEA!F38",
+      "formula": "=((F37/F36-1)*F35)"
+    }
+  ],
+  "expected": "Describe a 20% increase at half the trial exposure in both notes, with the supplementation note referring to supplements.",
+  "proposed_fix": [],
+  "explanation": "Both adjustments multiply the excess of the study-to-program index ratio over one by 0.2. At half the exposure that ratio is two, so the adjustment is +0.2 and the multiplier is 1.2. I checked whether the coefficient might instead be the stale part. Both tabs and both states use 0.2. The longer B35 note also specifies a roughly 0.2% downward adjustment in the actual fortification case, matching the calculated -0.2098% at 0.2. A coefficient of 0.5 would give about -0.52%. The shared hypothetical example is the inconsistent part.",
+  "impact": {
+    "size": "none",
+    "basis": "Editing the example leaves the outputs unchanged. As a check, recalc.py setting supplementation D24 to =D25/2 and fortification E36:F36 to half row 37 moves D26 from 0.2599 to 0.2 and E38:F38 from -0.002097836435 to 0.2. Both yield a factor of 1.2."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

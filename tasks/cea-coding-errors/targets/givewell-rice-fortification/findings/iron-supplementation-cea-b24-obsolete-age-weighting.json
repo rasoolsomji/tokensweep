@@ -1,0 +1,97 @@
+{
+  "id": "iron-supplementation-cea-b24-obsolete-age-weighting",
+  "snapshot": "fe3176cec114",
+  "unit": "iron-supplementation-cea-r0001-r0036",
+  "category": "label-mismatch",
+  "cells": [
+    "Iron supplementation CEA!B24"
+  ],
+  "claim": "The B24 note says the program inflammation index weights separate under- and over-15 ratings, but D24 copies the cited analysis's single India under-20 score of 2/9.",
+  "evidence": [
+    {
+      "cell": "Iron supplementation CEA!B24",
+      "value": "Inflammation exposure index rating (as a % of max score) in program population"
+    },
+    {
+      "cell": "Iron supplementation CEA!D24",
+      "value": 0.222222222222222
+    },
+    {
+      "cell": "Iron supplementation CEA!E24",
+      "value": "GW inflammation index analysis"
+    },
+    {
+      "cell": "Iron supplementation CEA!D21",
+      "value": 0.7368191069
+    },
+    {
+      "cell": "Iron supplementation CEA!D22",
+      "formula": "=1-D21"
+    },
+    {
+      "cell": "NI EV!B16",
+      "value": 0.2433285603
+    },
+    {
+      "cell": "NI EV!B17",
+      "value": 0.1
+    },
+    {
+      "cell": "Inflammation index program cont!A2",
+      "source": "1cP3p100N3",
+      "value": "India"
+    },
+    {
+      "cell": "Inflammation index program cont!B2",
+      "source": "1cP3p100N3",
+      "value": "Under 20"
+    },
+    {
+      "cell": "Inflammation index program cont!J2",
+      "source": "1cP3p100N3",
+      "value": 2
+    },
+    {
+      "cell": "Inflammation index program cont!K2",
+      "source": "1cP3p100N3",
+      "value": 9
+    },
+    {
+      "cell": "Inflammation index program cont!L2",
+      "source": "1cP3p100N3",
+      "formula": "=J2/K2"
+    },
+    {
+      "cell": "Inflammation index program cont!L2",
+      "source": "1cP3p100N3",
+      "value": 0.2222222222
+    },
+    {
+      "cell": "Inflammation index program cont!B3",
+      "source": "1cP3p100N3",
+      "value": "20 and above"
+    },
+    {
+      "cell": "Inflammation index program cont!B4",
+      "source": "1cP3p100N3",
+      "value": "All ages"
+    },
+    {
+      "cell": "Inflammation index program cont!L4",
+      "source": "1cP3p100N3",
+      "formula": "=L2*'GBD 2023 India population estim'!G6+L3*'GBD 2023 India population estim'!G7"
+    }
+  ],
+  "expected": "Describe the India Under 20 score in the cited inflammation index workbook and remove the claim that this calculation weights two ratings at age 15.",
+  "proposed_fix": [],
+  "explanation": "whence locates the full-precision 0.2222222222 at the program source L2, where India Under 20 has a score of 2 out of 9. That table has only one other Indian age stratum, 20 and above, and combines them only for the all-ages figure. There is no under/over-15 split in that calculation. In this workbook D21:D22 split at 15, but those weights feed no index. Even weighting the available NI EV B16 and B17 ratings by these shares gives about 0.206, not 2/9. The source age group matches the actual supplementation population in D14 and D18. The evidence points to the description as the outdated part.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the note needs correction. In recalc.py overriding D21 to 0.80 changes D22 to 0.20 but D24 remains 0.2222222222, D26 remains 0.2599 and Iron fortification CEA E144:F144 stay at 10.85196934 and 10.83129203."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "iron-supplementation-cea-e27-unrelated-source-range",
+  "snapshot": "fe3176cec114",
+  "unit": "iron-supplementation-cea-r0001-r0036",
+  "category": "label-mismatch",
+  "cells": [
+    "Iron supplementation CEA!E27"
+  ],
+  "claim": "The source link for the -20% relative iron intake assumption in D27 points to E89:F89 in this same workbook, a range that supplies no such dose comparison on any tab.",
+  "evidence": [
+    {
+      "cell": "Iron supplementation CEA!B27",
+      "value": "Bioavailability-adjusted iron intake (relative to trial settings)"
+    },
+    {
+      "cell": "Iron supplementation CEA!D27",
+      "value": -0.2
+    },
+    {
+      "cell": "Iron supplementation CEA!E27",
+      "value": "https://docs.google.com/spreadsheets/d/145-2SzApMbKGpeCSWCAcMKPBrMJ2KXRJsthBaM08xjk/edit?gid=1239383184#gid=1239383184&range=E89:F89"
+    },
+    {
+      "cell": "Iron supplementation CEA!D29",
+      "formula": "=D27*D28"
+    },
+    {
+      "cell": "Iron fortification CEA!B89",
+      "value": "Percentage of women who take iron and folic acid supplements during pregnancy for at least 100 days"
+    },
+    {
+      "cell": "Iron fortification CEA!E89",
+      "value": 0.44
+    },
+    {
+      "cell": "Iron fortification CEA!F89",
+      "value": 0.44
+    },
+    {
+      "cell": "Iron fortification CEA!G89",
+      "value": "NFHS-5 survey"
+    },
+    {
+      "cell": "Iron fortification CEA!E98",
+      "formula": "=E49/('Iron supplementation CEA'!$D$33/(1+'Iron supplementation CEA'!$D$29))"
+    },
+    {
+      "cell": "GBD 2021 estimates!E89",
+      "value": "Under 1"
+    },
+    {
+      "cell": "GBD 2021 estimates!F89",
+      "value": "Indonesia"
+    }
+  ],
+  "expected": "Replace the range with the actual source for the relative supplement dose, or describe the assumption if it has no spreadsheet derivation.",
+  "proposed_fix": [],
+  "explanation": "The document identifier in E27 matches the target. The export does not identify the tab by numeric gid, so I checked the specified addresses across every tab. The only numeric pair there is 44% in both state columns of Iron fortification CEA, explicitly sourced to the NFHS survey as the share of pregnant women taking IFA for 100 days. The GBD tables have text fields there. None gives the -20% intake comparison. Other -20% values in the fortification sheet address different adjustments. This establishes a broken citation only, with no basis to change D27.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py replacing E27 with text leaves D34 at 20713.32702 and the headline state values at 10.85196934 and 10.83129203. A separate test setting D27 to zero changes D33 to 0.6834032283 but leaves fortification E98:F98 unchanged because those cells explicitly remove the dose adjustment."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
