@@ -1,0 +1,26 @@
+{
+  "unit": "no-leverage-cea-r0105-r0167",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "Compared every cell of rows 105 to 167 with the same cell of the CEA tab by script, formulas and values: 131 of 134 cells are identical, and the three that differ are row 167, which exists only on this tab. Row 167 divides the main model's result (CEA row 158) by this copy's and is read by Simple CEA row 21, the leveraging line, under a matching label. I also compared rows 1 to 104 of the two tabs: only two text cells differ (A1 and A50), so this copy currently has the same inputs as the main model, as the tab's own first line says ('This version is unchanged from our main CEA because we assume no leveraging'). That is consistent with its purpose: the copy is the model without downstream government costs, the government cost share (row 30) is typed 0 here, and it is also 0 in the main model, so the ratio in row 167 is exactly 1.",
+  "not_checked": "I did not re-audit the logic of rows 105 to 165 themselves; they are the same formulas as the CEA tab's, which other audits and reviews cover (three findings filed there name these rows too).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "No_leverage_CEA!B167:C167",
+      "suspicion": "The copy is identical to the main model, so the 'change from adding downstream costs' is 1 by construction and the tab may look redundant.",
+      "why_dismissed": "It is redundant only while the main model's government cost share is 0; if that input is raised in the CEA tab, this copy keeps its typed 0 and row 167 then measures the effect, which is the design."
+    },
+    {
+      "cells": "No_leverage_CEA!A167",
+      "suspicion": "The companion tab's label ('removing funging') points the other way from this one ('adding downstream costs') for the same formula.",
+      "why_dismissed": "This tab's label is the correct one; the other is the subject of the filed finding no-funging-cea-a167-ratio-direction."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
