@@ -8,18 +8,70 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | small | `IRC Untreated mortality!E60` | [DRC's annualized 6-11 month mortality rate is a typed 0.032, while the half-year rate above it is 0.017 and the other three countries' cells in the row are formulas that double theirs; twice 0.017 is 0.034.](#irc-untreated-mortality-e60-typed-annualized-rate) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `IRC Untreated mortality!A53` | [The note on the age-structure block says the figures are from survey microdata for Chad, Ethiopia, Mali and Nigeria, but the block's four columns are headed Chad, DRC, Burkina Faso and Niger and hold different figures fr](#irc-untreated-mortality-a53-note-names-old-countries) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `IRC Main CEA!D55` | [Somalia's 'additional children fully vaccinated, a year' is the count from IRC's Year 1 report times the counterfactual share, with no annualization, but that report covers 15 months (June 2021 to August 2022); the model](#irc-main-cea-d55-fifteen-month-count-as-annual) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `IRC Costs!G29, IRC Costs!G31` | [In the Year 5 block the headquarters cost shares for Burkina Faso and Chad are typed numbers equal to their percentage of HQ direct costs only, while Niger's is a formula on the HQ total including indirect costs, as are ](#irc-costs-g29-typed-hq-split-leaves-costs-unallocated) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `IRC Untreated mortality!J90` | [DRC's 'untreated GAM prevalence' adds untreated MAM to the measured SAM prevalence (column D) instead of the untreated SAM prevalence (column F) that the other four countries' formulas use, so treated SAM children are co](#irc-untreated-mortality-j90-total-sam-in-untreated-gam) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `IRC Untreated mortality!C69:C73` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; weighted by band width t](#irc-untreated-mortality-c69-factors-ignore-band-width) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `IRC Leverage and funging!B11:F12` | [The cost increase for children moving from government treatment to IRC averages the treatment-effect ratios over columns B to E of 'IRC Treatment effect', four of that tab's five countries; Chad, in column F, is left out](#irc-leverage-and-funging-b11-averages-omit-chad) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `IRC Leverage and funging!B15:F15` | [The government 'cost per child' in row 15 is a third of 'IRC Main CEA' row 68, which is IRC's cost per case, and row 23 multiplies it by numbers of children; with children at 85% of cases, the government spending line is](#irc-leverage-and-funging-b15-per-case-cost-times-children) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `IRC Untreated mortality!E60` | [DRC's annualized 6-11 month mortality rate is a typed 0.032, while the half-year rate above it is 0.017 and the other three countries' cells in the row are formulas that double theirs; twice 0.017 is 0.034.](#irc-untreated-mortality-e60-typed-annualized-rate) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `IRC Main CEA!F55` | [Chad's 'additional children fully vaccinated, a year' multiplies a count that its own row label dates to August 2022 to June 2023, eleven months, by the counterfactual share without scaling it to twelve months.](#irc-main-cea-f55-eleven-month-count-as-annual) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `IRC Main CEA!B77:F78` | [The two 'Percent of cost-effectiveness coming from ...' rows divide by mortality plus development value only, leaving vaccination value (row 57) out of the denominator and without a row of its own, so for Somalia the tab](#irc-main-cea-d77-shares-omit-vaccination) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `IRC Untreated mortality!A53` | [The note on the age-structure block says the figures are from survey microdata for Chad, Ethiopia, Mali and Nigeria, but the block's four columns are headed Chad, DRC, Burkina Faso and Niger and hold different figures fr](#irc-untreated-mortality-a53-note-names-old-countries) | 0 confirm, 0 refute, 0 unclear |
 
 ---
+
+### irc-untreated-mortality-e60-typed-annualized-rate
+
+**Confirmed once** · category `hardcoded-value` · impact `small` · author confidence `high` · cells `IRC Untreated mortality!E60`
+
+**Claim.** DRC's annualized 6-11 month mortality rate is a typed 0.032, while the half-year rate above it is 0.017 and the other three countries' cells in the row are formulas that double theirs; twice 0.017 is 0.034.
+
+**Evidence.**
+
+- `IRC Untreated mortality!D60`: `value '6-11 (annualized)'`
+- `IRC Untreated mortality!D55`: `value 'DRC (Tanganyika)'`
+- `IRC Untreated mortality!E60`: `value 0.032`
+- `IRC Untreated mortality!E59`: `value 0.017`
+- `IRC Untreated mortality!B60`: `=B59*2`
+- `IRC Untreated mortality!H60`: `=H59*2`
+- `IRC Untreated mortality!K60`: `=K59*2`
+- `IRC Untreated mortality!K60`: `value 0.032`
+- `IRC Untreated mortality!B69`: `=(B60+E60+H60+K60)/4`
+
+**Expected.** E60 should be =E59*2 = 0.034, like the other three columns of the row.
+
+**Explanation.** Row 59 holds each country's mortality rate for the six months from 6 to 11 months of age and row 60 doubles it to an annual rate. Chad, Burkina Faso and Niger have =B59*2, =H59*2 and =K59*2. DRC's cell is a typed 0.032, which is not twice its 0.017. It equals Niger's result (0.016 x 2), so it looks like a value left from an earlier set of figures or pasted from the neighbouring block when the DRC data were entered. If instead 0.017 is the mistyped figure, row 59 is wrong and the DRC share of deaths in row 77 moves; either way the two cells disagree. E60 enters the four-country mean in B69 and so all five age weighting factors.
+
+**Impact basis.** recalc.py with E60 set to =E59*2: B69 0.038 -> 0.0385, C69 1.735159817 -> 1.75 and C70:C73 down 0.46%; 'IRC Main CEA'!B74:F74 change by +0.09%, +0.22%, -0.02%, +0.16% and +0.21%; 'Simple CEA'!F35 8.10997583 -> 8.121821434 (+0.15%).
+
+**Proposed fix.** `IRC Untreated mortality!E60` → `=E59*2`
+
+> **Review (gpt-6): confirmed, high confidence.** Found independently tracing B69 for the age-structure note. The four annualized inputs share an explicit 6–11 month label. E60 alone is typed and disagrees with doubling the half-year entry. Even using a compounded probability would give 1-(1-0.017)^2 = 0.033711. Whence did not identify a relevant override and the source microdata are unavailable. E59 already feeds the DRC share calculation in B77, so linking E60 to it is the internally consistent repair unless the underlying half-year entry also needs correction.
+
+### irc-untreated-mortality-a53-note-names-old-countries
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `IRC Untreated mortality!A53`
+
+**Claim.** The note on the age-structure block says the figures are from survey microdata for Chad, Ethiopia, Mali and Nigeria, but the block's four columns are headed Chad, DRC, Burkina Faso and Niger and hold different figures from the ones the sister model shows for Ethiopia, Mali and Nigeria.
+
+**Evidence.**
+
+- `IRC Untreated mortality!A53`: `value 'Age structure supplementary calculations'`
+- `IRC Untreated mortality!A55`: `value 'Chad'`
+- `IRC Untreated mortality!D55`: `value 'DRC (Tanganyika)'`
+- `IRC Untreated mortality!G55`: `value 'Burkina Faso (Kadiogo)'`
+- `IRC Untreated mortality!J55`: `value 'Niger'`
+- `IRC Untreated mortality!E58`: `value 0.041`
+- `IRC Untreated mortality!K58`: `value 0.035`
+
+**Expected.** The note should name the countries the block now holds (Chad, DRC, Burkina Faso and Niger), or say which survey each column's figures come from.
+
+**Explanation.** The note attached to A53 reads: 'These figures are calculated from Demographic and Health Survey microdata from Chad, Ethiopia, Mali, and Nigeria.' That is the wording of the ALIMA model this workbook was built from, whose block is headed Chad, Ethiopia, Mali, Nigeria. Here the headings in row 55 are Chad, DRC (Tanganyika), Burkina Faso (Kadiogo) and Niger, and the numbers under the last three are not the ALIMA model's: for example the 0-5 month rate in the second column is 4.1% here and the fourth column's is 3.5%, against 4.0% for Ethiopia and 5.2% for Nigeria there. So the data were replaced and the note was not. A reader checking provenance is told the wrong countries, and cannot tell from the note whether the DRC column is national survey data or, as its heading suggests, something specific to Tanganyika. No number depends on the note.
+
+**Impact basis.** A note on a heading cell; rewording it changes no value.
+
+> **Review (gpt-6): confirmed, high confidence.** The A13:A17 note explicitly identifies the age-weight inputs as country-level DHS estimates for Chad, DRC, Burkina Faso and Niger. B13 reads C69, whose numerator B69 averages B60, E60, H60 and K60 under those four headers. This also resolves the national versus provincial question in the finding. The A53 list matches the other workbook's A67 wording, despite the change in the four-country data here. The evidence supports updating the country list, without relabeling these as provincial microdata.
 
 ### irc-main-cea-d55-fifteen-month-count-as-annual
 
@@ -187,32 +239,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 **Proposed fix.** `IRC Leverage and funging!B15` → `='IRC Main CEA'!B68/'IRC Treatment change'!B6*0.33`
 
-### irc-untreated-mortality-e60-typed-annualized-rate
-
-**Unreviewed** · category `hardcoded-value` · impact `small` · author confidence `high` · cells `IRC Untreated mortality!E60`
-
-**Claim.** DRC's annualized 6-11 month mortality rate is a typed 0.032, while the half-year rate above it is 0.017 and the other three countries' cells in the row are formulas that double theirs; twice 0.017 is 0.034.
-
-**Evidence.**
-
-- `IRC Untreated mortality!D60`: `value '6-11 (annualized)'`
-- `IRC Untreated mortality!D55`: `value 'DRC (Tanganyika)'`
-- `IRC Untreated mortality!E60`: `value 0.032`
-- `IRC Untreated mortality!E59`: `value 0.017`
-- `IRC Untreated mortality!B60`: `=B59*2`
-- `IRC Untreated mortality!H60`: `=H59*2`
-- `IRC Untreated mortality!K60`: `=K59*2`
-- `IRC Untreated mortality!K60`: `value 0.032`
-- `IRC Untreated mortality!B69`: `=(B60+E60+H60+K60)/4`
-
-**Expected.** E60 should be =E59*2 = 0.034, like the other three columns of the row.
-
-**Explanation.** Row 59 holds each country's mortality rate for the six months from 6 to 11 months of age and row 60 doubles it to an annual rate. Chad, Burkina Faso and Niger have =B59*2, =H59*2 and =K59*2. DRC's cell is a typed 0.032, which is not twice its 0.017. It equals Niger's result (0.016 x 2), so it looks like a value left from an earlier set of figures or pasted from the neighbouring block when the DRC data were entered. If instead 0.017 is the mistyped figure, row 59 is wrong and the DRC share of deaths in row 77 moves; either way the two cells disagree. E60 enters the four-country mean in B69 and so all five age weighting factors.
-
-**Impact basis.** recalc.py with E60 set to =E59*2: B69 0.038 -> 0.0385, C69 1.735159817 -> 1.75 and C70:C73 down 0.46%; 'IRC Main CEA'!B74:F74 change by +0.09%, +0.22%, -0.02%, +0.16% and +0.21%; 'Simple CEA'!F35 8.10997583 -> 8.121821434 (+0.15%).
-
-**Proposed fix.** `IRC Untreated mortality!E60` → `=E59*2`
-
 ### irc-main-cea-f55-eleven-month-count-as-annual
 
 **Unreviewed** · category `unit-mismatch` · impact `small` · author confidence `medium` · cells `IRC Main CEA!F55`
@@ -263,26 +289,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** trace.py shows rows 77 and 78 are read by nothing, so no result changes; 'IRC Main CEA'!B74:F74 and 'Simple CEA'!F35 are unaffected. The displayed shares for Somalia are wrong by 46 and 3 percentage points (0.933 and 0.067 against 0.469 and 0.034) and for Chad by 3.5 and 0.1 points.
 
 **Proposed fix.** `IRC Main CEA!D77` → `=D39/D$60`; `IRC Main CEA!D78` → `=D49/D$60`
-
-### irc-untreated-mortality-a53-note-names-old-countries
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `IRC Untreated mortality!A53`
-
-**Claim.** The note on the age-structure block says the figures are from survey microdata for Chad, Ethiopia, Mali and Nigeria, but the block's four columns are headed Chad, DRC, Burkina Faso and Niger and hold different figures from the ones the sister model shows for Ethiopia, Mali and Nigeria.
-
-**Evidence.**
-
-- `IRC Untreated mortality!A53`: `value 'Age structure supplementary calculations'`
-- `IRC Untreated mortality!A55`: `value 'Chad'`
-- `IRC Untreated mortality!D55`: `value 'DRC (Tanganyika)'`
-- `IRC Untreated mortality!G55`: `value 'Burkina Faso (Kadiogo)'`
-- `IRC Untreated mortality!J55`: `value 'Niger'`
-- `IRC Untreated mortality!E58`: `value 0.041`
-- `IRC Untreated mortality!K58`: `value 0.035`
-
-**Expected.** The note should name the countries the block now holds (Chad, DRC, Burkina Faso and Niger), or say which survey each column's figures come from.
-
-**Explanation.** The note attached to A53 reads: 'These figures are calculated from Demographic and Health Survey microdata from Chad, Ethiopia, Mali, and Nigeria.' That is the wording of the ALIMA model this workbook was built from, whose block is headed Chad, Ethiopia, Mali, Nigeria. Here the headings in row 55 are Chad, DRC (Tanganyika), Burkina Faso (Kadiogo) and Niger, and the numbers under the last three are not the ALIMA model's: for example the 0-5 month rate in the second column is 4.1% here and the fourth column's is 3.5%, against 4.0% for Ethiopia and 5.2% for Nigeria there. So the data were replaced and the note was not. A reader checking provenance is told the wrong countries, and cannot tell from the note whether the DRC column is national survey data or, as its heading suggests, something specific to Tanganyika. No number depends on the note.
-
-**Impact basis.** A note on a heading cell; rewording it changes no value.
 

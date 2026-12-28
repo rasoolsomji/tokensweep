@@ -8,11 +8,69 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | large | `Main CEA!C65:D65, Main CEA!C71:D72` | [The counterfactual scenario covers one year less than the intervention scenario: its scale-up starts C36 = 1 year late and row 65 shortens its later period to 4 years, but the year before its scale-up, when women are sti](#main-cea-c65-counterfactual-drops-delay-year) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | large | `Main CEA!C50:D50, Main CEA!C68:D68` | [The expected number of women screened after scale-up weights full-scale screening by the chance the dual test is adopted and sustained and current screening by the chance it is not adopted, but gives nothing to the case ](#main-cea-c50-unsustained-branch-missing) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Main CEA!C50:D50` | [C50:D50, the women screened in the years after the grant, multiply the annual figure by row 41 (duration of the grant period) and not by row 37 (number of years beyond the grant period that are modelled), which the match](#main-cea-c50-uses-grant-duration) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | large | `Main CEA!C65:D65, Main CEA!C71:D72` | [The counterfactual scenario covers one year less than the intervention scenario: its scale-up starts C36 = 1 year late and row 65 shortens its later period to 4 years, but the year before its scale-up, when women are sti](#main-cea-c65-counterfactual-drops-delay-year) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | large | `Main CEA!C50:D50, Main CEA!C68:D68` | [The expected number of women screened after scale-up weights full-scale screening by the chance the dual test is adopted and sustained and current screening by the chance it is not adopted, but gives nothing to the case ](#main-cea-c50-unsustained-branch-missing) | 0 confirm, 0 refute, 0 unclear |
 
 ---
+
+### main-cea-c65-counterfactual-drops-delay-year
+
+**Confirmed once** · category `logic-slip` · impact `large` · author confidence `high` · cells `Main CEA!C65:D65, Main CEA!C71:D72`
+
+**Claim.** The counterfactual scenario covers one year less than the intervention scenario: its scale-up starts C36 = 1 year late and row 65 shortens its later period to 4 years, but the year before its scale-up, when women are still screened at the current rate, is not counted anywhere, so one year of ordinary screening and treatment is credited to the grant.
+
+**Evidence.**
+
+- `Main CEA!C41`: `value 5`
+- `Main CEA!C37`: `value 5`
+- `Main CEA!C36`: `value 1`
+- `Main CEA!C58`: `=C41`
+- `Main CEA!C65`: `=C37-C36`
+- `Main CEA!C50`: `=C$41*(C$33*C$35*C48 + (1-C$33)*C49)`
+- `Main CEA!C68`: `=C$65*(C$34*C$35*C66 + (1-C$34)*C67)`
+- `Main CEA!C67`: `=C$18*C$13`
+- `Main CEA!C67`: `value 341257.9022`
+- `Main CEA!C71`: `=C61+C68`
+- `Main CEA!C72`: `=C62+C69`
+- `Main CEA!C75`: `=C53-C71`
+
+**Expected.** Both scenarios should cover the same ten years. The counterfactual total should include the C36 years before its scale-up begins, at the current screening rate (row 67) and the counterfactual treatment rate.
+
+**Explanation.** Intervention scenario: rows 42 to 45 cover the grant period of C41 = 5 years and rows 48 to 51 a further 5 years (row 50 is labelled 'years 6-10'), ten years in all. Counterfactual scenario: rows 58 to 62 cover a scale-up of the same 5 years (C58 = C41), and rows 65 to 69 cover C65 = C37 - C36 = 4 further years, nine years in all. The note on row 65 gives the intention: the later the counterfactual scale-up, 'the fewer years of benefits in the counterfactual we model here'. That is right for the benefits of the scaled-up programme. But rows 61 and 68 count all screening, including screening at today's rate in the branch where the dual test is never adopted (rows 60 and 67), and that screening happens in every year whatever the delay. The year the counterfactual spends waiting to start is a year at the current rate in both branches, and no row holds it. The effect is that rows 75 and 76 ('increase ... relative to counterfactual') include one full year of current screening and treatment. A test that removes everything the grant does shows it: with the chance of adoption set to 0 in both scenarios (C33:D33 and C34:D34) and the intervention treatment rate set equal to the counterfactual one (C24 = 0.45, D24 = 0.443), the two scenarios are the same world, yet the model reports 341,257.9 additional women screened in Zambia, exactly C67, one year at the current rate, and 4,607 additional women treated, and a cost-effectiveness of 2.65 times cash for Zambia and 3.44 for Cameroon. With the proposed formulas the same test gives exactly 0 in C75:D76. I looked for a reading under which the nine-year counterfactual is deliberate. The note on row 65 speaks of years of benefits, not of removing baseline screening; nothing on rows 58 to 72 says the horizon is meant to differ; and a comparison of scenarios over unequal periods cannot be what rows 75 and 76 are meant to show. The correction adds the waiting years to the totals in rows 71 and 72; the same result follows from adding C$36*C67 inside row 68. The Liberia model this workbook cites (sources/17ivGP0KAT) is built year by year and has no equivalent row, so it neither supports nor contradicts the construction.
+
+**Impact basis.** recalc.py with the proposed formulas in C71:D72: Main CEA!C71:D71 3293320.184 -> 3634578.087 and 3086956.969 -> 3398954.578; C72:D72 44459.82249 -> 49066.80417 and 62222.24814 -> 68511.02795; C75:D75 482737.3808 -> 141479.4786 and 554806.9288 -> 242809.3199; C76:D76 34837.38638 -> 30230.4047 (-13.2%) and 37197.90626 -> 30909.12646 (-16.9%); cost-effectiveness Main CEA!C118:D118 30.273944 -> 26.100322 (-13.8%) and 27.9827803 -> 23.01588735 (-17.7%); overall Main CEA!B2 29.04817878 -> 24.45015936 (-15.8%). Null test as the workbook stands (C33:D33 = 0, C34:D34 = 0, C24 = 0.45, D24 = 0.443): C75:D75 = 341257.9022 and 311997.6089, C76:D76 = 4606.98168 and 6288.779804, C118:D118 = 2.651233942 and 3.444504892; with the proposed formulas C75:D76 are 0.
+
+**Proposed fix.** `Main CEA!C71:D71` → `=C61+C68+C$36*C67`; `Main CEA!C72:D72` → `=C62+C69+C$36*C67*C$25*C$28`
+
+> **Review (gpt-6): confirmed, high confidence.** I traced the year counts separately from uptake. A later start should shorten the period after full adoption (E65), but C60 and C67 count routine screening even without adoption. C71 omits the ordinary screening before scale-up. With C33:D34 at zero and treatment rates in row 24 linked to row 25, the model still awards 341257.9022 and 311997.6089 screens and 4606.98168 and 6288.779804 treatments to the grant. Adding the waiting period at row 67 rates and deriving all counterfactual treatments from that total removes both differences to numerical precision. Fixed partner costs in rows 106 and 112 still apply, so this test need not yield zero net value.
+
+### main-cea-c50-unsustained-branch-missing
+
+**Confirmed once** · category `logic-slip` · impact `large` · author confidence `medium` · cells `Main CEA!C50:D50, Main CEA!C68:D68`
+
+**Claim.** The expected number of women screened after scale-up weights full-scale screening by the chance the dual test is adopted and sustained and current screening by the chance it is not adopted, but gives nothing to the case where it is adopted and then not sustained (24% of the intervention scenario for Zambia), so in that case the model assumes no woman is screened at all.
+
+**Evidence.**
+
+- `Main CEA!C50`: `=C$41*(C$33*C$35*C48 + (1-C$33)*C49)`
+- `Main CEA!C68`: `=C$65*(C$34*C$35*C66 + (1-C$34)*C67)`
+- `Main CEA!C33`: `value 0.8`
+- `Main CEA!C34`: `value 0.5`
+- `Main CEA!C35`: `value 0.7`
+- `Main CEA!A35`: `value 'Percent chance that program is sustained after scale-up, conditional on successful dual test adoption'`
+- `Main CEA!A49`: `value "Annual total number of women screened, if dual test isn't adopted"`
+- `Main CEA!C49`: `value 341257.9022`
+
+**Expected.** The three cases should have weights that sum to 1. The natural value for 'adopted but not sustained' is the current screening rate (rows 49 and 67), the same as for 'not adopted'; if the authors mean something lower, it needs its own row.
+
+**Explanation.** Row 35 is the chance the programme is sustained 'conditional on successful dual test adoption'. In row 50 the weights are C33*C35 (adopted and sustained, 0.56 for Zambia) and 1-C33 (not adopted, 0.20). They sum to 0.76; the remaining 0.24, adopted and not sustained, multiplies nothing. Row 68 does the same for the counterfactual with C34 (weights 0.35 and 0.50, 0.15 missing). An expected value over cases has to cover all of them, and a case left out is a case valued at zero women screened, which is below what the model assumes when the dual test is never adopted at all (341,258 a year in Zambia). Setting C33 to 1 and C35 to 0 makes the point: row 50 becomes 0, although row 49 still shows 341,258 women screened a year at the current rate. The note on row 35 describes what failure to sustain looks like: 'some chance that dual tests won't be properly integrated into the routine health system (e.g. if the Global Fund continues to procure HIV tests rather than dual tests for a country)'. That is a return to the earlier arrangement, in which about half of women are screened, not an end to syphilis screening. I considered whether zero could be a deliberate conservative choice. Nothing in the notes says so, and it is not conservative in a consistent direction: the gap is larger in the intervention scenario (0.24 against 0.15) but the counterfactual has fewer years, and the missing women would also be treated at the higher intervention rate. Because the omission is in both scenarios I rate this medium and not high: the authors may have meant the simplification. Row 50 is outside my unit (rows 39 to 52); row 68 is in it and has the identical construction, so I file both together. This is separate from the finding main-cea-c65-counterfactual-drops-delay-year; the two corrections move the result in opposite directions.
+
+**Impact basis.** recalc.py with the proposed formulas in rows 50 and 68 only: Main CEA!C50:D50 1747689.71 -> 2157199.193 and 1727865.312 -> 2055462.802; C68:D68 1385731.708 -> 1590486.45 and 1324734.33 -> 1474493.182; C76:D76 34837.38638 -> 40672.89651 (+16.8%) and 37197.90626 -> 43122.70342 (+15.9%); Main CEA!C118:D118 30.273944 -> 35.58612086 (+17.5%) and 27.9827803 -> 32.67354909 (+16.8%); Main CEA!B2 29.04817878 -> 34.02790432 (+17.1%). As the workbook stands, C33:D33 = 1 with C35:D35 = 0 gives C50:D50 = 0 while C49:D49 stay 341257.9022 and 311997.6089.
+
+**Proposed fix.** `Main CEA!C50:D50` → `=C$41*(C$33*C$35*C48 + C$33*(1-C$35)*C49 + (1-C$33)*C49)`; `Main CEA!C68:D68` → `=C$65*(C$34*C$35*C66 + C$34*(1-C$35)*C67 + (1-C$34)*C67)`
+
+> **Review (gpt-6): confirmed, medium confidence.** Found independently comparing rows 50 and 68 while reconstructing the time horizon. The complement of adoption alone excludes adopters who later discontinue. E35 describes a return to HIV-only procurement as one risk and E51 explicitly allows ongoing treatment without dual testing. Neither says all pre-existing screening stops. With adoption certain and continuation zero in both countries, C50:D50 collapse to zero despite substantial baseline screening. A precise fallback rate is uncertain, but returning to baseline is consistent with the other failure branch.
 
 ### main-cea-c50-uses-grant-duration
 
@@ -40,58 +98,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Main CEA!C50:D50` → `=C$37*(C$33*C$35*C48 + (1-C$33)*C49)`
 
 > **Review (gpt-6): confirmed, high confidence.** The intervention scale-up counts already use row 41 in both success and failure branches, and row 58 explicitly ties the counterfactual scale-up duration to it. Row 37 is separately defined as the later horizon. E41 even allows grant periods to differ by country. In the post-grant comparison, changing row 37 alone currently moves only the counterfactual via row 65. The headings describe the default five plus five years and give no reason to use different end dates in the two scenarios. Replacing the duration alone in row 50 resolves this asymmetry.
-
-### main-cea-c65-counterfactual-drops-delay-year
-
-**Unreviewed** · category `logic-slip` · impact `large` · author confidence `high` · cells `Main CEA!C65:D65, Main CEA!C71:D72`
-
-**Claim.** The counterfactual scenario covers one year less than the intervention scenario: its scale-up starts C36 = 1 year late and row 65 shortens its later period to 4 years, but the year before its scale-up, when women are still screened at the current rate, is not counted anywhere, so one year of ordinary screening and treatment is credited to the grant.
-
-**Evidence.**
-
-- `Main CEA!C41`: `value 5`
-- `Main CEA!C37`: `value 5`
-- `Main CEA!C36`: `value 1`
-- `Main CEA!C58`: `=C41`
-- `Main CEA!C65`: `=C37-C36`
-- `Main CEA!C50`: `=C$41*(C$33*C$35*C48 + (1-C$33)*C49)`
-- `Main CEA!C68`: `=C$65*(C$34*C$35*C66 + (1-C$34)*C67)`
-- `Main CEA!C67`: `=C$18*C$13`
-- `Main CEA!C67`: `value 341257.9022`
-- `Main CEA!C71`: `=C61+C68`
-- `Main CEA!C72`: `=C62+C69`
-- `Main CEA!C75`: `=C53-C71`
-
-**Expected.** Both scenarios should cover the same ten years. The counterfactual total should include the C36 years before its scale-up begins, at the current screening rate (row 67) and the counterfactual treatment rate.
-
-**Explanation.** Intervention scenario: rows 42 to 45 cover the grant period of C41 = 5 years and rows 48 to 51 a further 5 years (row 50 is labelled 'years 6-10'), ten years in all. Counterfactual scenario: rows 58 to 62 cover a scale-up of the same 5 years (C58 = C41), and rows 65 to 69 cover C65 = C37 - C36 = 4 further years, nine years in all. The note on row 65 gives the intention: the later the counterfactual scale-up, 'the fewer years of benefits in the counterfactual we model here'. That is right for the benefits of the scaled-up programme. But rows 61 and 68 count all screening, including screening at today's rate in the branch where the dual test is never adopted (rows 60 and 67), and that screening happens in every year whatever the delay. The year the counterfactual spends waiting to start is a year at the current rate in both branches, and no row holds it. The effect is that rows 75 and 76 ('increase ... relative to counterfactual') include one full year of current screening and treatment. A test that removes everything the grant does shows it: with the chance of adoption set to 0 in both scenarios (C33:D33 and C34:D34) and the intervention treatment rate set equal to the counterfactual one (C24 = 0.45, D24 = 0.443), the two scenarios are the same world, yet the model reports 341,257.9 additional women screened in Zambia, exactly C67, one year at the current rate, and 4,607 additional women treated, and a cost-effectiveness of 2.65 times cash for Zambia and 3.44 for Cameroon. With the proposed formulas the same test gives exactly 0 in C75:D76. I looked for a reading under which the nine-year counterfactual is deliberate. The note on row 65 speaks of years of benefits, not of removing baseline screening; nothing on rows 58 to 72 says the horizon is meant to differ; and a comparison of scenarios over unequal periods cannot be what rows 75 and 76 are meant to show. The correction adds the waiting years to the totals in rows 71 and 72; the same result follows from adding C$36*C67 inside row 68. The Liberia model this workbook cites (sources/17ivGP0KAT) is built year by year and has no equivalent row, so it neither supports nor contradicts the construction.
-
-**Impact basis.** recalc.py with the proposed formulas in C71:D72: Main CEA!C71:D71 3293320.184 -> 3634578.087 and 3086956.969 -> 3398954.578; C72:D72 44459.82249 -> 49066.80417 and 62222.24814 -> 68511.02795; C75:D75 482737.3808 -> 141479.4786 and 554806.9288 -> 242809.3199; C76:D76 34837.38638 -> 30230.4047 (-13.2%) and 37197.90626 -> 30909.12646 (-16.9%); cost-effectiveness Main CEA!C118:D118 30.273944 -> 26.100322 (-13.8%) and 27.9827803 -> 23.01588735 (-17.7%); overall Main CEA!B2 29.04817878 -> 24.45015936 (-15.8%). Null test as the workbook stands (C33:D33 = 0, C34:D34 = 0, C24 = 0.45, D24 = 0.443): C75:D75 = 341257.9022 and 311997.6089, C76:D76 = 4606.98168 and 6288.779804, C118:D118 = 2.651233942 and 3.444504892; with the proposed formulas C75:D76 are 0.
-
-**Proposed fix.** `Main CEA!C71:D71` → `=C61+C68+C$36*C67`; `Main CEA!C72:D72` → `=C62+C69+C$36*C67*C$25*C$28`
-
-### main-cea-c50-unsustained-branch-missing
-
-**Unreviewed** · category `logic-slip` · impact `large` · author confidence `medium` · cells `Main CEA!C50:D50, Main CEA!C68:D68`
-
-**Claim.** The expected number of women screened after scale-up weights full-scale screening by the chance the dual test is adopted and sustained and current screening by the chance it is not adopted, but gives nothing to the case where it is adopted and then not sustained (24% of the intervention scenario for Zambia), so in that case the model assumes no woman is screened at all.
-
-**Evidence.**
-
-- `Main CEA!C50`: `=C$41*(C$33*C$35*C48 + (1-C$33)*C49)`
-- `Main CEA!C68`: `=C$65*(C$34*C$35*C66 + (1-C$34)*C67)`
-- `Main CEA!C33`: `value 0.8`
-- `Main CEA!C34`: `value 0.5`
-- `Main CEA!C35`: `value 0.7`
-- `Main CEA!A35`: `value 'Percent chance that program is sustained after scale-up, conditional on successful dual test adoption'`
-- `Main CEA!A49`: `value "Annual total number of women screened, if dual test isn't adopted"`
-- `Main CEA!C49`: `value 341257.9022`
-
-**Expected.** The three cases should have weights that sum to 1. The natural value for 'adopted but not sustained' is the current screening rate (rows 49 and 67), the same as for 'not adopted'; if the authors mean something lower, it needs its own row.
-
-**Explanation.** Row 35 is the chance the programme is sustained 'conditional on successful dual test adoption'. In row 50 the weights are C33*C35 (adopted and sustained, 0.56 for Zambia) and 1-C33 (not adopted, 0.20). They sum to 0.76; the remaining 0.24, adopted and not sustained, multiplies nothing. Row 68 does the same for the counterfactual with C34 (weights 0.35 and 0.50, 0.15 missing). An expected value over cases has to cover all of them, and a case left out is a case valued at zero women screened, which is below what the model assumes when the dual test is never adopted at all (341,258 a year in Zambia). Setting C33 to 1 and C35 to 0 makes the point: row 50 becomes 0, although row 49 still shows 341,258 women screened a year at the current rate. The note on row 35 describes what failure to sustain looks like: 'some chance that dual tests won't be properly integrated into the routine health system (e.g. if the Global Fund continues to procure HIV tests rather than dual tests for a country)'. That is a return to the earlier arrangement, in which about half of women are screened, not an end to syphilis screening. I considered whether zero could be a deliberate conservative choice. Nothing in the notes says so, and it is not conservative in a consistent direction: the gap is larger in the intervention scenario (0.24 against 0.15) but the counterfactual has fewer years, and the missing women would also be treated at the higher intervention rate. Because the omission is in both scenarios I rate this medium and not high: the authors may have meant the simplification. Row 50 is outside my unit (rows 39 to 52); row 68 is in it and has the identical construction, so I file both together. This is separate from the finding main-cea-c65-counterfactual-drops-delay-year; the two corrections move the result in opposite directions.
-
-**Impact basis.** recalc.py with the proposed formulas in rows 50 and 68 only: Main CEA!C50:D50 1747689.71 -> 2157199.193 and 1727865.312 -> 2055462.802; C68:D68 1385731.708 -> 1590486.45 and 1324734.33 -> 1474493.182; C76:D76 34837.38638 -> 40672.89651 (+16.8%) and 37197.90626 -> 43122.70342 (+15.9%); Main CEA!C118:D118 30.273944 -> 35.58612086 (+17.5%) and 27.9827803 -> 32.67354909 (+16.8%); Main CEA!B2 29.04817878 -> 34.02790432 (+17.1%). As the workbook stands, C33:D33 = 1 with C35:D35 = 0 gives C50:D50 = 0 while C49:D49 stay 341257.9022 and 311997.6089.
-
-**Proposed fix.** `Main CEA!C50:D50` → `=C$41*(C$33*C$35*C48 + C$33*(1-C$35)*C49 + (1-C$33)*C49)`; `Main CEA!C68:D68` → `=C$65*(C$34*C$35*C66 + C$34*(1-C$35)*C67 + (1-C$34)*C67)`
 
