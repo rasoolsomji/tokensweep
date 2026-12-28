@@ -1,0 +1,22 @@
+{
+  "finding": "inputs-h66-coverage-caps-unwired",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the model that wrote the finding, reached while auditing unit inputs-r0050-r0118 (the unit that contains rows 66 and 67). To be plain about independence: before I reached these rows I had seen this finding's id in the listing of the findings folder, and the id names the cells and the claim, so I knew they were suspected of being unwired. I had not read the record or its review. What I did myself: trace.py on Inputs!H66 and H67 reports 'read by 0 cell(s)' for both; the mechanical leads list both under entered numbers that no formula reads. I then read the rows of Program reach that the neighbouring inputs feed. Rows 58:61 arrive in Program reach row 42 and rows 62:63 in row 93 through TRANSPOSE, and the cap rows 43, 44, 94 and 95 multiply the target population by max($I$42:$R$42) and max($M$93:$Y$93), the largest expected coverage, not by the inputs labelled as the cap. The two agree today (H61 = H66 = 0.3, H63 = H67 = 0.72), so nothing is wrong at present. The parallel caps for coverage without the programme are wired the ordinary way: Inputs!H122 is read by rows 131:140 of Inputs and Inputs!H123 by Program reach!H61 and H112. That makes the two unread caps look like an oversight more than a convention. The innocent reading is real, though: the note on E66 and E67 says the caps are 'the maximum coverage percentages that Evidence Action reported it would achieve over each respective grant period', which is exactly what max() of the coverage row computes, and the calculation breakdown in Program reach!I39 and I90 states the caps as 30% and 72% without saying where they come from. So the authors may regard rows 66 and 67 as a display of a derived number. Either way an editable cell tagged 'input' that changes nothing, beside a cap that moves when a coverage forecast is revised, is an input wired to nothing in the sense of this task; category 'other' and impact 'latent' are right. Medium confidence because of the note, not because of any doubt about the facts.",
+  "impact_check": "My own recalc.py runs. (a) Inputs!H67=0.6 and Inputs!H66=0.2 together, formulas as published: Main CEA!H2:H6 unchanged (H3 5.237521931 -> 5.237521931, H6 21.63925431 -> 21.63925431), Program reach!M94 14795796.83 -> 14795796.83, Program reach!L43 6164915.344 -> 6164915.344. (b) Program reach!M94:Y94 ==Inputs!$H$67*$I$31 and M95:Y95 ==Inputs!$H$67*$J$31, inputs as published: H2:H6 and M94 unchanged, so the rewiring is neutral today. (c) The same rewiring with Inputs!H67=0.65: M94 14795796.83 -> 13357316.58, Main CEA!H3 5.237521931 -> 3.468501645, H6 21.63925431 -> 19.87023402, H2, H4 and H5 unchanged. (d) The drift in the other direction, formulas as published: Inputs!H63=0.8 with its TRANSPOSE receiver Program reach!N93 set to 0.8 as well (recalc.py does not carry a change through TRANSPOSE) moves the cap although H67 still says 72%: M94 14795796.83 -> 16439774.25, Program reach!O106 0.72 -> 0.8, Main CEA!H3 5.237521931 -> 7.102176758, H6 21.63925431 -> 23.50390913. In (d) I did not also set Program reach!N275, the other receiver of H63, so the figures isolate the effect through the cap.",
+  "evidence": [
+    {"cell": "Inputs!H66", "value": 0.3},
+    {"cell": "Inputs!H67", "value": 0.72},
+    {"cell": "Inputs!H61", "value": 0.3},
+    {"cell": "Inputs!H63", "value": 0.72},
+    {"cell": "Program reach!I43", "formula": "=max($I$42:$R$42)*I27"},
+    {"cell": "Program reach!M94", "formula": "=max($M$93:$Y$93)*$I$31"},
+    {"cell": "Program reach!M93", "formula": "=transpose(Inputs!H62:H63)"},
+    {"cell": "Program reach!N93", "value": 0.72},
+    {"cell": "Program reach!H61", "formula": "=Inputs!H123"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
