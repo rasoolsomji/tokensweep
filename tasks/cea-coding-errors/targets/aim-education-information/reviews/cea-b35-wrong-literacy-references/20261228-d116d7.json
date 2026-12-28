@@ -1,0 +1,33 @@
+{
+  "finding": "cea-b35-wrong-literacy-references",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B35 computes the effect as the study effect (B31) times the replicability factor (B32) times B34/B33, and carries a comment inside the formula, through +N(\"...\"), which says 'B33/B32 is the ratio of South African to Chilean literacy'. Row 34 is 'South African female literacy rate' (89.4) and row 33 is 'Study literacy rate' (100), so the ratio the comment describes is B34/B33, which is what the formula uses. B33/B32 would be the study literacy rate over the replicability factor (100 over 0.69), which is no literacy ratio at all. The comment's cell addresses are one row behind the formula's, the usual result of a row being inserted above after the comment was written: formula references move, text does not. The calculation is right and N() of text adds zero, so only the comment misdirects a reader who tries to follow it.",
+  "impact_check": "No number changes: the comment is inside N(), which evaluates to zero. From the snapshot, 0.088 x 0.69 x 89.4/100 = 0.05428368, the stored B35. I did not repeat the author's run.",
+  "evidence": [
+    {
+      "cell": "CEA!B35",
+      "formula": "=B31*B32*(B34/B33) +N(\"B33/B32 is the ratio of South African to Chilean literacy to account for differences in environment between the original study and this context\") "
+    },
+    {
+      "cell": "CEA!A33",
+      "value": "Study literacy rate"
+    },
+    {
+      "cell": "CEA!A34",
+      "value": "South African female literacy rate"
+    },
+    {
+      "cell": "CEA!A32",
+      "value": "Replicability adjustment factor"
+    },
+    {
+      "cell": "CEA!B35",
+      "value": 0.05428368
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
