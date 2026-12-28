@@ -1,0 +1,46 @@
+{
+  "id": "inputs-q138-borno-in-pmi-total",
+  "snapshot": "9d5ea519462f",
+  "unit": "malaria-mortality-r0001-r0042",
+  "category": "source-error",
+  "cells": [
+    "Inputs!Q138"
+  ],
+  "claim": "Inputs!Q138 (SMC target population, Nigeria PMI states) copies a subtotal from the cited workbook that includes Borno's 2,051,770 children, because that workbook tags Borno 'PMI state' although its own funding table lists Borno under WB; the population it is divided by (Inputs!Q139) covers the eleven PMI states without Borno, so Malaria mortality!Q34 has Borno in the numerator only.",
+  "evidence": [
+    {"cell": "Inputs!Q3", "value": "PMI states"},
+    {"cell": "Inputs!Q138", "value": 8960943},
+    {"cell": "Inputs!Q139", "value": 10853571},
+    {"cell": "Inputs!Y3", "value": "Borno"},
+    {"cell": "Inputs!Y138", "value": 2051770},
+    {"cell": "Malaria mortality!Q31", "formula": "=Inputs!Q138"},
+    {"cell": "Malaria mortality!Q32", "formula": "=Inputs!Q139"},
+    {"cell": "Malaria mortality!Q34", "formula": "=IF(Q31=\"-\",IF(Q32=\"-\",\"-\"),IF(Q32=\"-\",MIN(1,Q31/Q33),MIN(1,Q31/Q32)))"},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!B19", "formula": "=B6+sumif(D8:D17,\"PMI state\",B8:B17)"},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!B19", "value": 8960943},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!A9", "value": "Target population of 3-59 month-olds for SMC (2021), philanthropic funding, Borno"},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!B9", "value": 2051770},
+    {"source": "1xlIU3kEZF", "cell": "Calculations!D9", "value": "PMI state"},
+    {"source": "1xlIU3kEZF", "cell": "State-level bed net information!F3", "value": "Source of funding"},
+    {"source": "1xlIU3kEZF", "cell": "State-level bed net information!B13", "value": "Borno"},
+    {"source": "1xlIU3kEZF", "cell": "State-level bed net information!F13", "value": "WB"},
+    {"source": "1M8oDu73Yc", "cell": "Nigeria!D1", "value": "Nigeria (PMI states)"},
+    {"source": "1M8oDu73Yc", "cell": "Nigeria!D11", "formula": "=sum(E11:O11)"},
+    {"source": "1M8oDu73Yc", "cell": "Nigeria!D11", "value": 10853571.3},
+    {"source": "1M8oDu73Yc", "cell": "Nigeria!AH2", "value": "Borno"}
+  ],
+  "expected": "Inputs!Q138 should hold the SMC target population of the PMI states only: the cited subtotal with Borno's row tagged as its funding table has it (WB, not PMI), which is 6,909,173. Borno keeps its own target in Inputs!Y138.",
+  "proposed_fix": [
+    {"cell": "Inputs!Q138", "value": 6909173}
+  ],
+  "explanation": "Malaria mortality!Q34 is the share of 1-59-month-olds in the PMI-states column who live where SMC is implemented: Q31/Q32, that is Inputs!Q138 divided by Inputs!Q139. whence.py shows Q138 = 8960943 is Calculations!B19 of the workbook the row cites (1xlIU3kEZF), and Q139 = 10853571 is Nigeria!D11 of the workbook that row cites (1M8oDu73Yc). The numerator, B19, adds to the PMI-funded 960,000 every philanthropically funded state that column D tags 'PMI state'. D9 tags Borno that way, and the note on D9 says to see the 'State-level bed net information' sheet; on that sheet Borno (row 13) has source of funding 'WB'. I compared every tagged state in D8:D17 with that sheet: Bauchi, Kebbi, Nasarawa, Plateau, Sokoto and Oyo are PMI there and tagged PMI, Kogi and FCT are IsDB there and tagged 'Islamic Development Bank state' (so left out of both subtotals); Borno is the only tag that disagrees with the table it points to. The model itself treats Borno as outside the PMI group: the note on Inputs!Q3 lists the eleven PMI states (Benue, Nasarawa, Plateau, Bauchi, Kebbi, Sokoto, Zamfara, Ebonyi, Akwa Ibom, Cross River, Oyo), Borno has its own column Y with the same 2,051,770 in Y138, and the denominator Nigeria!D11 sums columns E:O, exactly those eleven states, with Borno in column AH under 'Nigeria (other states)'. So the ratio counts Borno's children in the numerator and not in the denominator, which no reading of the label supports. There is no note on Inputs!Q138. The value faithfully copies its cited cell, so this is an error in the cited workbook, which is not a target of its own. How I came to it: following Malaria mortality!Q31 into Inputs, and seeing that the sister model (targets/givewell-itn-2026) has this recorded for its PMI column as inputs-o138-borno-in-pmi-total; I re-derived it here from this target's snapshot and sources, where the typed value and the cited cell are the same and only the denominator differs.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Step 1, in sources/1xlIU3kEZF: recalc.py --set 'Calculations!D9=WB state' moves Calculations!B19 8960943 -> 6909173 (-22.9%); B20 (Global Fund states) stays 6450000. Step 2, in the model: recalc.py --set 'Inputs!Q138=6909173' moves Malaria mortality!Q34 0.8256216318 -> 0.636580624, Malaria mortality!Q42 0.0003929958967 -> 0.000303012377, Main CEA!Q239 15.38091501 -> 15.54664138 (+1.08%) and Main CEA!Q260 4137.105897 -> 4074.703713 (-1.51%). Main CEA!P239 (26.06005878) and Main CEA!Y239 (19.41460083) do not change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

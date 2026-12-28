@@ -1,0 +1,17 @@
+{
+  "finding": "main-cea-i99-chad-typed-over-input",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, from the same model that wrote the finding. While auditing malaria-mortality-r0001-r0042 I read Main CEA rows 96 to 103 to see what uses Malaria mortality rows 28 and 42, and saw that row 99 is =Inputs!F162 filled across F:H and J:AH with a single typed 0.5 in I99 (Chad); that was before I looked at the findings already filed. I then checked the rest myself: Inputs!I162 holds 0.75401 and trace.py reports it is read by 0 cells, while Main CEA!I99 is read only by I100 (=I98*(1+I99)); there is no note on Main CEA!I99 or Inputs!I162 in the notes files; and in the sister model targets/givewell-itn-2026 Main CEA!I99 is the formula =Inputs!I162 (value 0.73149), so the typed cell is particular to this copy. I did not try to trace 0.5 or 0.75401 to a source. I agree with the claim and the proposed formula.",
+  "impact_check": "recalc.py --set 'Main CEA!I99==Inputs!I162': Main CEA!I99 0.5 -> 0.75401, I100 0.003952922175 -> 0.004622310016, I239 11.69648357 -> 13.30628094 (+13.8%), I260 4884.456447 -> 4163.908158 (-14.8%); J239 unchanged at 14.99934524.",
+  "evidence": [
+    {"cell": "Main CEA!I99", "value": 0.5},
+    {"cell": "Main CEA!J99", "formula": "=Inputs!J162"},
+    {"cell": "Inputs!I162", "value": 0.75401},
+    {"cell": "Main CEA!I100", "formula": "=I98*(1+I99)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

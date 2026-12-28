@@ -1,0 +1,67 @@
+{
+  "unit": "malaria-mortality-r0001-r0042",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read the target README, the Key tab view and the whole unit.py output for rows 1 to 42. Ran trace.py --brief on every formula row (4, 8-13, 16-28, 31-42) over H:AH: every reference stays in its own column or goes to $H, and the Inputs row each one lands on carries the label the row here names (8-11 -> Inputs 121-124, 16-19 -> 127-130, 22 -> 131, 24 -> 132, 25 -> 133, N26 -> N134, 27 -> 135, 31 -> 138, 32 -> 139, 35 -> 140, 36 -> 141, 37 -> 142, 39 -> 143, 41 -> 144; row 4 -> Main CEA 239). Read each calculation row against its label and units: 12 and 20 (under 5 minus under 1), 13 and 21 (the two infant bands plus 12-59 months), 23 (deaths over population), 28 (both patterns; the Ghana pattern only adds row 26), 33, 34 (both patterns), 38, 40 (per 1k divided by 1000), 42 ($H41 anchored). Full trace of I13, I28, I42; a text search of the cells files shows other tabs read only rows 28 and 42 of this unit (Main CEA rows 98 and 101, which I read with their neighbours) and found no row below 42 on this tab that reads rows 1 to 42. Listed every typed cell among formulas from the unit.py grouping (dashes in rows 12, 13, 20, 21, 23, 33; R36:R37; I38:J38). Compared the unit with the sister model targets/givewell-itn-2026 with a read-only script matching columns by heading: in the 22 columns the two share, every calculation row has the same pattern and every pull reads the same Inputs row; also compared the values of Inputs rows 118 to 146 between the two. Ran whence.py on Malaria mortality!I38:J38 and, because they feed rows 22, 31 and 32, on Inputs!P131:Q131, Inputs!V131:AH131 and Inputs!O138:AE139; read sources 1xlIU3kEZF (Calculations rows 1-24, State-level bed net information rows 1-45) and 1M8oDu73Yc (Nigeria rows 1-13). Looked for the kind of slip filed just below this unit (a column using a shared value while its own input goes unread): row 42 uses $H41 and Inputs!I144:AH144 are all dashes, so no location has an unread value there; the unread inputs I found are Inputs!R141:R142 (filed) and Inputs!O134 (handoff). unit.py --leads showed no handoffs and no filed findings on these rows.",
+  "not_checked": "Did not check the GBD estimates lookups behind Inputs rows 121 to 130 or the typed Cote d'Ivoire figures in column J of those rows beyond seeing that they equal the sister model's looked-up values after rounding. Did not check the typed values of Inputs rows 132, 133, 135, 140 to 144 against sources: most cite unpublished analyses. Main CEA rows 96 to 103 were read, not audited.",
+  "findings": [
+    "inputs-q138-borno-in-pmi-total",
+    "malaria-mortality-r36-typed-dash-over-input"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Malaria mortality!I38:J38",
+      "suspicion": "Two typed numbers (1 and 0.2) in a calculated row whose other cells are one formula, while Inputs row 140 (the same quantity, a guesstimate) holds a dash for Chad and Cote d'Ivoire.",
+      "why_dismissed": "I38 has a note giving the reasoning. J38 = 0.2 has none, but the sister model holds the same two typed values, nothing in the workbook computes a different figure for either, and whence.py cannot trace so common a number. Untidy placement of a judgement value, not a demonstrable slip."
+    },
+    {
+      "cells": "Malaria mortality!I34:AH34",
+      "suspicion": "The inner IF has no else branch (IF(I32=\"-\",\"-\")), so a column with a dash in row 31 and a number in row 32 would show FALSE, which row 38 would then treat as a share.",
+      "why_dismissed": "No column is in that state (every column with a number in row 32 has one in row 31), and the sister model has the same formula. I cannot say what the authors would want returned there."
+    },
+    {
+      "cells": "Malaria mortality!Y34, AC34, AE34",
+      "suspicion": "The SMC target population exceeds the total 1-59 month population in Borno, FCT and Kogi (Borno 2051770 against 857054.8368), so the share is capped at 1.",
+      "why_dismissed": "The MIN(1, ...) in the formula is there for this. The targets match their cited source (1xlIU3kEZF Calculations!B9, B16, B11). The populations are a matter for the Inputs unit (see handoffs)."
+    },
+    {
+      "cells": "Malaria mortality!N28",
+      "suspicion": "Formula differs from the rest of row 28.",
+      "why_dismissed": "It only adds the Ghana rurality factor from row 26, which exists for column N alone and whose label carries the note 'This has not been vetted'."
+    },
+    {
+      "cells": "Malaria mortality!K38:AH38",
+      "suspicion": "The formula adds row 37 (probability nets would go to non-SMC areas) to the share of nets in SMC areas, which looks like the wrong direction.",
+      "why_dismissed": "The row is about where the grantee's nets fill in: if other nets would have gone to non-SMC areas, the grantee's nets go to SMC areas. Only Togo uses this branch, and the sister model has the same formula."
+    },
+    {
+      "cells": "Malaria mortality!J36:J37, AI35",
+      "suspicion": "J36 and J37 read empty cells (Inputs!J141:J142 are blank where other locations hold a dash), and row 35's formula runs one column past the last location.",
+      "why_dismissed": "J38 is typed, so the blanks reach nothing; AI35 reads an empty cell and nothing reads it. Mechanical leads, no effect."
+    },
+    {
+      "cells": "Malaria mortality!I33:N33, T33:U33",
+      "suspicion": "Row 33 ('other countries') is a typed dash for most non-Nigerian columns although row 13 has their population.",
+      "why_dismissed": "Row 33 is only used where row 31 holds an SMC target and row 32 does not (Guinea, Togo); those columns and South Sudan have the formula."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!K132:M133",
+      "note": "The three DRC columns share national population and deaths, but K132 = 0.231226 and K133 = -0.07614 while L132:M132 = 0.31415 and L133:M133 = -0.16079. In the sister model givewell-itn-2026 all three DRC columns hold K's values. Together the two adjustments multiply Malaria mortality row 28 by about 1.137 in K and 1.103 in L and M. Both rows cite unpublished analyses, so I could not tell whether K (the column for this grant) was left behind when L and M were revised, or differs on purpose."
+    },
+    {
+      "cells": "Inputs!V131:AH131, Inputs!Y139, Inputs!AC139, Inputs!AE139",
+      "note": "Rows 131 and 139 cite workbook 1M8oDu73Yc (tab Nigeria). The group columns match it exactly (P131, Q131 = Nigeria!P13, D13; P139, Q139 = Nigeria!P11, D11), but the single-state columns do not: Y139 = 857054.836772153 against Nigeria!AH11 = 818608.9296 for Borno, and V131 = 0.0043 against Nigeria!AE13 = 0.003609207446 for Abia. whence.py finds no source for Y139, AC139 or AE139. The state values look like a later analysis than the one cited (they are close to the sister model's, which cites a 2023 workbook), so either the citation or the group columns may be out of date. With the cited populations Kogi's SMC share (Malaria mortality!AE34) would fall below the cap of 1."
+    },
+    {
+      "cells": "Inputs!O134",
+      "note": "A typed 0 sits under Guinea in the row 'Adjustment for rurality in Ghana campaign'; only N134 is read (by Malaria mortality!N26). trace.py shows O134 is read by nothing. No effect while it is 0."
+    }
+  ],
+  "feedback": "The Borno finding repeats, for this target, one already filed and confirmed on the sister target (givewell-itn-2026, inputs-o138-borno-in-pmi-total); I re-derived it from this target's own snapshot and sources and said so in the explanation. The instructions do not say whether a slip known from a sister target should be filed again in a second target that copies the same cell; I filed it because nothing here records it. compare.py works within one target only, so the sister comparison needed a script of my own.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
