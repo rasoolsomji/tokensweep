@@ -1,0 +1,41 @@
+{
+  "finding": "uncertainty-analysis-b31-fixed-lifetime-births",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The uncertainty tab copies the model column by column, changing one parameter per pair of columns. In the first pair the parameter is unintended pregnancies averted per year (B6 and C6 read the low and high values from the Model tab), and row 15 recomputes unwanted births averted per year from it. But two rows that depend on the same quantity do not move: 'Number of children surviving to adulthood' (row 31) and 'Household size with contraception' (row 38) both subtract 'Pregnancies averted'!C24, the lifetime unwanted births averted at the best-guess rate, in column B, and every later column copies the cell to its left. C24 is not an independent input: it is the yearly figure times the years of exposure and the same birth and unwanted shares, so it is the lifetime counterpart of row 15. The low and high scenarios therefore change births averted per year while holding the births removed from the household at the best guess, in the first pair and in the 'All parameters' pair. I checked that the proposed replacement (row 15 times the exposure years in 'Pregnancies averted'!C15) leaves the other columns at their present values, which it does, and the Heterogeneity tab builds the same two deductions from each column's own births averted (K41, K48), which shows the authors' intent when the rate differs. Medium, not high, because a sensitivity table that holds some downstream quantities fixed could be a simplification; nothing says so, and row 15 shows the scenario value is meant to flow through.",
+  "impact_check": "My own recalc.py run with rows 31 and 38 set as proposed: Uncertainty analysis!B38 3.855151657 -> 4.12166509 and C38 -> 3.593330179; B104 0.5575855206 -> 0.5701634155, C104 0.8252569613 -> 0.8040570521, N104 0.2333846258 -> 0.2369509961, O104 1.471120283 -> 1.424576828 (-3.16%); Model!B106 unchanged at 0.699701628. These match the finding; only the sensitivity ranges move, so 'small' is fair.",
+  "evidence": [
+    {
+      "cell": "Uncertainty analysis!B6",
+      "formula": "=Model!C126"
+    },
+    {
+      "cell": "Uncertainty analysis!B15",
+      "formula": "=B6*B10*B11"
+    },
+    {
+      "cell": "Uncertainty analysis!B31",
+      "formula": "=(B29-'Pregnancies averted'!$C$24)*B30"
+    },
+    {
+      "cell": "Uncertainty analysis!C31",
+      "formula": "=B31"
+    },
+    {
+      "cell": "Uncertainty analysis!C38",
+      "formula": "=B38"
+    },
+    {
+      "cell": "Pregnancies averted!C24",
+      "formula": "=C17*C20*C23"
+    },
+    {
+      "cell": "Heterogeneity across locations!K48",
+      "formula": "=K16-(K28*'Pregnancies averted'!$C$15)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
