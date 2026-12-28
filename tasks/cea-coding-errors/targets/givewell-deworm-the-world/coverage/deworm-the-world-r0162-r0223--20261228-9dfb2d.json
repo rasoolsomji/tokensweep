@@ -1,0 +1,55 @@
+{
+  "unit": "deworm-the-world-r0162-r0223",
+  "snapshot": "5ce34b3586f7",
+  "completed": true,
+  "checked": "Read unit.py's output for all 34 formula rows and the one typed row (163), and read rows 28 to 63 and 105 to 161 with rows.py for context. Ran trace.py --brief on every formula row from 164 to 223 one row at a time: each row is one pattern across B:N and every cell reads its own column. Checked each reference against its label: rows 164 and 165 read in-kind (133) and drugs (134) with the scenario 3 fraction (153); rows 168 to 170 read 132, 133, 134 in order; rows 174 to 186 multiply rows 158 to 160, 163 to 165 and 168 to 170 in order by row 115; rows 191 to 203 multiply the same rows by the counterfactual value of the matching actor (142 government financial, 143 in-kind, 144 donated drugs); the SUM ranges in rows 207 to 209 take the three actors of the right scenario from both blocks; rows 212 to 214 subtract the matching scenario's row; the SUMPRODUCT in row 215 pairs scenarios 1, 3, 4 with probabilities 147 to 149 in the same order; row 220 divides by philanthropic spending (130:131); row 222 divides by row 61; row 223 compares with row 116. Checked the sign convention (negative means the actor spends less without the donation) in rows 164 to 170 and its use in rows 191 to 203. Worked the algebra of rows 212 to 214: scenario 1 reduces to philanthropic spending times the government's counterfactual value, scenario 4 to the sum of shares times total value less the counterfactual value of government and drug spending, and scenario 3 to the same with the leveraged part scaled by one minus row 153. Recomputed B215, B220 and B222 by hand from the displayed values. Compared the whole block row by row with the Deworm the World tab of GiveWell's 2022 cost-effectiveness analysis version 3 (a source snapshot under another target, founders-pledge-growth-wellbeing/sources/1lTX-qNY1c, rows 152 to 219): every formula in rows 158 to 223 here has the same construction as the one four rows higher there (the shares it reads sit two rows higher there, and its result row looks up the GiveDirectly figure from its own GiveDirectly tab where row 222 here reads the typed row 61), and the typed zeros in row 163 are typed zeros there too. Scenario 3 has probability 0 in every column (row 148), so rows 164, 165, 179 to 181, 196 to 198, 208 and 213 do not affect today's results. Followed rows 164 to 170 back through rows 132 to 134 to the typed shares in rows 31 to 35, summed the five shares in each column and ran whence.py on B31:B35, C31:C35, G31:G35 and N31:N35, which led to the finding. Also ran whence.py on B142:B144 and B61 (the typed values my rows multiply by): B142, B143 and B61 match the cited counterfactual-value workbook; B144 is covered in the handoffs. Ran unit.py --leads afterwards: no handoffs and no findings were filed on these rows.",
+  "not_checked": "Did not audit rows outside 162 to 223 beyond what is described above. In rows 31 to 35 I looked closely only at columns G and N and at the sources of B and C; the other columns' shares were summed but not traced to a source. Did not check rows 5 to 27 or 65 to 116, which feed rows 114 to 116.",
+  "findings": ["deworm-the-world-g34-in-kind-share-not-updated"],
+  "leads_dismissed": [
+    {
+      "cells": "Deworm the World!B168:N170",
+      "suspicion": "The scenario 4 rows are =-B132, =-B133, =-B134 and do not read the 'fraction of the program that would still happen' in row 154 (typed 0), unlike rows 164 and 165, which read row 153. Rows 152 and 154 are read by nothing.",
+      "why_dismissed": "Scenario 4 is defined as the distributions going unfunded, so the fraction is 0 by definition and not an input the authors would revise; the formulas are what row 164's pattern gives with a fraction of 0. The 2022 sister tab has the same construction."
+    },
+    {
+      "cells": "Deworm the World!B168:N168",
+      "suspicion": "Scenario 4 removes government financial costs, although the note on A138 treats them as upstream and not leveraged.",
+      "why_dismissed": "The note on A149 says that in this scenario the programme would not happen and the donation leverages government costs, and the note on A169 says costs are taken as proportional to philanthropic costs here rather than upstream costs. A stated modelling choice, the same in the 2022 sister tab."
+    },
+    {
+      "cells": "Deworm the World!B223:N223",
+      "suspicion": "The percentage change compares row 222, which is per philanthropic dollar, with row 116, which is per dollar of all contributors' spending. Nothing reads the row.",
+      "why_dismissed": "Moving from value per dollar of total spending to value per philanthropic dollar is what the leverage and funging adjustment does, so the comparison is the intended one; the row is a display figure at the end of the tab. Same in the 2022 sister tab."
+    },
+    {
+      "cells": "Deworm the World!B219:N219",
+      "suspicion": "Mechanical lead: =B215 has a different label ('Overall') from row 219.",
+      "why_dismissed": "Row 215 is the overall net units of value created by philanthropic spending, which is what row 219 restates."
+    },
+    {
+      "cells": "Deworm the World!B163:N163",
+      "suspicion": "Typed zeros in a block of formulas.",
+      "why_dismissed": "Scenario 3 is defined as government financial costs staying the same, so the change is 0 by definition; rows 159 and 160 are typed zeros for the same reason and the sister tab types them too."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Deworm the World!C31:I35",
+      "note": "For whoever audits rows 31 to 35. The Pakistan columns other than G hold the 2022 cost-per-child workbook's Pakistan 'Overall' shares (1OoKZlBbLR Detailed summary AH25:AH27 = 0.4014778739, 0.2573663644, 0.04115580955), while the note on A46 says the cost per child for these regions was updated in 2023 and C46 is 0.59 (2023 workbook AJ17 = 0.5852894707; its Overall shares AJ25:AJ27 and AJ29 are 0.2934310219, 0.3492712683, 0.0561187335 and 0.3011789763). The notes on A31 to A35 cite the 2022 workbook, so this may be deliberate; I did not measure the effect. The finding filed from this unit covers only G34 and N33."
+    },
+    {
+      "cells": "Deworm the World!B31:B35",
+      "note": "Kenya's shares (0.6082843, 0.0234169, 0.009947, 0.3, 0.0583518) total exactly 1 but whence.py finds B33 and B35 in no source, and the Kenya column of both the 2022 and 2023 workbooks (Detailed summary O25:O29) has 0.6098362678, 0.02302065446, 0.05736438846, 0.009778703292, 0.299999986, up to 1.7% away, while B46 = 0.64757 matches O17. Probably an earlier version of the Kenya analysis; I could not settle it."
+    },
+    {
+      "cells": "Deworm the World!A120",
+      "note": "The note says the cost breakdown is drawn from GiveWell's 2019 analysis, but rows 121 to 125 are computed from rows 31 to 35 and row 46, whose notes cite the 2022 and 2023 analyses. The 2022 sister tab carries the same note, so it looks inherited. A stale note at most."
+    },
+    {
+      "cells": "Deworm the World!B144:N144",
+      "note": "The donated-drug counterfactual value is typed 0.0040378; the cited workbook (1zl2r2tHhz, Value of counterfactual spendin!F50) now has 0.004403480688, computed as 10% of a figure imported live from another workbook, so it has most likely been revised since the value was copied. B142 and B143 match F48 of the same workbook. Not reportable as far as I can tell; noted so the difference is not mistaken for a typo."
+    }
+  ],
+  "feedback": "trace.py --brief on a range of more than 400 cells shows only the first 400, which is easy to miss; running it one row at a time works.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
