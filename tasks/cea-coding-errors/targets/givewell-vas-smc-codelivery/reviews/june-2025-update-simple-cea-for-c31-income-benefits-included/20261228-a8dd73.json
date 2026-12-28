@@ -1,0 +1,33 @@
+{
+  "finding": "june-2025-update-simple-cea-for-c31-income-benefits-included",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I had read this tab independently when auditing the Combined benefits tab that draws on it, and re-checked the claim here. I19 is the mortality-only figure: deaths averted times the moral value of a death, over the grant, over the benchmark (8.67), and its heading in C16 says '(mortality benefits only)' correctly. I32 then divides I19 by I22, the share of total value that comes from mortality (85.0%, from Main CEA!X98), which scales the figure up to mortality plus long-term income (the other 15.0%, row 23), and multiplies by the supplemental adjustments, one of which (I27, +26.5%) is for additional programme benefits and downsides. So I32 is the full VAS estimate, yet its heading C31 repeats '(mortality benefits only)' and the note in L32 says it 'takes into account only the mortality benefits of the VAS portion of this grant'. I considered the reading that 'only the mortality benefits of the VAS portion' is meant to exclude the SMC benefits of the same grant, which are indeed not in I32 (the Combined benefits tab adds them); that explains what the author was contrasting with, but the words still say mortality only, and the tab itself shows in rows 22 and 23 that I32 is being scaled to include income. Row 33 compares I32 with Main CEA!X3, the full result, which also shows it is meant as a complete VAS figure. The calculation is right and should stay; the heading and note misdescribe it. Impact none.",
+  "impact_check": "My own recalc.py run of the finding's diagnostic, with I22 set to 1 and I23 to 0: I19 stays at 8.667902389 and I32 goes from 12.14911742 to 10.33058627, so the income scaling accounts for the difference between the two and is included in the stored I32. No numeric change is proposed, so no output moves.",
+  "evidence": [
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!C31",
+      "value": "Final cost-effectiveness estimate (mortality benefits only)"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I32",
+      "formula": "=I19/I22*(1+I26)*(1+I27)*(1+SUM(I28:I29))"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I22",
+      "formula": "='Main CEA'!X98"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!E23",
+      "value": "Proportion of total units of value attributed to long-term income increases"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I33",
+      "formula": "=(I32-'Main CEA'!X3)/'Main CEA'!X3"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
