@@ -1,0 +1,57 @@
+{
+  "id": "inputs-k34-missing-final-adjustment",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0001-r0060",
+  "category": "stale-value",
+  "cells": [
+    "Inputs!K34"
+  ],
+  "claim": "The national DRC age-skew input is the cited calculation before its final 15% reduction in magnitude: K34 holds -20.7658% where the cited workbook's final result for DRC is -17.6509%.",
+  "evidence": [
+    {
+      "cell": "Inputs!E34",
+      "value": "Adjustment for ITNs from routine channels disproportionally covering very young children"
+    },
+    {
+      "cell": "Inputs!K2",
+      "value": "DRC"
+    },
+    {
+      "cell": "Inputs!K34",
+      "value": -0.207657946205704
+    },
+    {
+      "cell": "Inputs!AK34",
+      "value": "GW's analysis of age skew in routine ITN coverage (unpublished)"
+    },
+    {
+      "cell": "Main CEA!K62",
+      "formula": "=Inputs!K34"
+    },
+    {
+      "cell": "Main CEA!K66",
+      "formula": "=(K65-K61)*(1+K62)*(1+K63)"
+    },
+    {
+      "cell": "Main CEA!K63",
+      "formula": "=Inputs!K35"
+    }
+  ],
+  "expected": "The final national DRC result of the age-skew workbook, -0.1765092543, or a note saying the last adjustment is left out on purpose.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!K34",
+      "value": -0.1765092543
+    }
+  ],
+  "explanation": "Row 34 reduces the coverage gained from a distribution to allow for routine nets mostly covering very young children, and cites GiveWell's analysis of age skew in routine ITN coverage. That workbook is in this repository as its own target (targets/givewell-support-itn-age-skew-2026). Its DRC tab ends in three steps: H89, the adjustment computed from coverage figures, -0.2307310513; H90, a countervailing adjustment of -10%; and H91, labelled 'Subjective adjustment for over-conservative assumptions in age skew calculation', -15%. The final result, H92 = H89*(1+H90)*(1+H91) = -0.1765092543, is what its summary tab reports as the 'Final adjustment' for DRC (Inputs from CEA!I32). The model's K34 is -0.207657946205704, which is H89*(1+H90) = -0.2307310513 x 0.9 = -0.2076579462 to the ten digits shown: the same calculation on the same inputs, stopped one step short. So the cell was refreshed from the current workbook but the last adjustment was not carried over. Main CEA!K62 applies the number directly, and K63 is a separate timing adjustment of zero, so the missing 15% is not applied anywhere else. I considered that the older value is kept on purpose: the note on the neighbouring J34 says GiveWell finds the age-skew analysis overcomplicated and does not update it every time the model changes, which may explain why Chad, the PMI states and Zambia still hold older figures; but K34 is not an older figure, it reproduces the current workbook's intermediate result exactly, and there is no note on it. The sister model (target givewell-itn-2026) holds the same value and a finding on it, inputs-k34-missing-final-adjustment, confirmed by two reviewers, which I read before checking this workbook; the arithmetic check against the age-skew workbook's cells and the recalculation are my own. That workbook is not in this target's sources/ folder, so its cells are described here and not listed as evidence.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Inputs!K34 set to -0.1765092543: Main CEA!K239 (DRC) 15.47104338 -> 16.05478103 (+3.77%) and Main CEA!K260 4094.173153 -> 3945.312634 (-3.64%). The province column L239 stays 17.03192501."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
