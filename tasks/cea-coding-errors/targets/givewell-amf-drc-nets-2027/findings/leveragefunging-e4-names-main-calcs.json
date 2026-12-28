@@ -1,0 +1,42 @@
+{
+  "id": "leveragefunging-e4-names-main-calcs",
+  "snapshot": "9d5ea519462f",
+  "unit": "leveragefunging-r0001-r0069",
+  "category": "label-mismatch",
+  "cells": [
+    "LeverageFunging!E4",
+    "Inputs!E4",
+    "Malaria mortality!E4",
+    "Coverage!E4",
+    "Insecticide resistance!E4",
+    "Durability!E4",
+    "Confidence intervals!A5",
+    "Sensitivity analysis!A5"
+  ],
+  "claim": "Eight summary labels say the final cost-effectiveness estimate is pulled from a sheet called \"Main calcs\", but the workbook has no sheet of that name; the cells beside the labels read the Main CEA sheet.",
+  "evidence": [
+    {"cell": "LeverageFunging!E4", "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet for visibility)"},
+    {"cell": "LeverageFunging!I4", "formula": "='Main CEA'!I239"},
+    {"cell": "Inputs!E4", "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet for visibility)"},
+    {"cell": "Inputs!I4", "formula": "='Main CEA'!I239"},
+    {"cell": "Confidence intervals!A5", "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet)"},
+    {"cell": "Confidence intervals!F5", "formula": "='Main CEA'!I239"},
+    {"cell": "Sensitivity analysis!A5", "value": "Final cost-effectiveness estimate (pulled from \"Main calcs\" sheet)"},
+    {"cell": "Key!E4", "value": "Main CEA"},
+    {"cell": "Main CEA!E4", "value": "Final cost-effectiveness estimate (pulled from below for visibility)"}
+  ],
+  "expected": "The labels should name the Main CEA sheet, for example 'Final cost-effectiveness estimate (pulled from \"Main CEA\" sheet for visibility)'.",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!E4", "value": "Final cost-effectiveness estimate (pulled from \"Main CEA\" sheet for visibility)"}
+  ],
+  "explanation": "Row 4 of LeverageFunging repeats the headline result, and its label names the sheet it comes from as \"Main calcs\", in quotation marks. The workbook's twelve sheets (snapshot/meta.json) are Key, Simple CEA, Main CEA, Malaria mortality, Coverage, Insecticide resistance, Durability, LeverageFunging, Inputs, GBD estimates, Confidence intervals and Sensitivity analysis: none is called Main calcs, and the Key (E4) lists the sheet with the final estimates as Main CEA. A search of every cell for 'calcs' finds the name only in these eight labels: E4 of LeverageFunging, Inputs, Malaria mortality, Coverage, Insecticide resistance and Durability, and A5 of Confidence intervals and Sensitivity analysis. I checked the formulas beside the six E4 labels (I4 and K4 on each tab): all read row 239 of Main CEA. Confidence intervals!F5 reads 'Main CEA'!I239 as well. (I did not check the formulas of Sensitivity analysis row 5, and Coverage!F4 is the subject of the separate finding coverage-f4-unit-reads-empty-row; this finding is only about the sheet name in the labels.) The label is older than this workbook: the earlier nets model in sources/ (1VEtie59Tg) has the same text on Inputs!E4 beside formulas that read 'Main CEA', so the name was already out of date there. An innocent reading is that 'Main calcs' is an informal name for the Main CEA sheet, and a reader will probably guess that; but it is written as a sheet name and cannot be found. This is at the minor end of what is worth filing: every number is right and nothing recalculates. A counterpart is filed for the sister model (target givewell-itn-2026, inputs-e4-incorrect-source-tab), where two reviews confirmed it; I read that finding and its reviews before checking this workbook, and the search and formula checks here are my own. An earlier coverage record in this target (coverage-r0001-r0053) noticed the label on Coverage!E4 and set it aside as label wording.",
+  "impact": {
+    "size": "none",
+    "basis": "Only label text is concerned; no formula reads these cells, so no number in the workbook can change. No recalc.py run is needed."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
