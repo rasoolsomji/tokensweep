@@ -1,0 +1,82 @@
+{
+  "id": "main-cea-f17-spending-labeled-percent",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "main-cea-r0001-r0056",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA!F17",
+    "LeverageFunging!F18"
+  ],
+  "claim": "Both copies of total spending by all contributors label the results as percentages even though the formulas return dollars.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E17",
+      "value": "Total spending by all contributors"
+    },
+    {
+      "cell": "Main CEA!F17",
+      "value": "%"
+    },
+    {
+      "cell": "Main CEA!X7",
+      "formula": "=Inputs!X8"
+    },
+    {
+      "cell": "Main CEA!X10",
+      "formula": "=90%"
+    },
+    {
+      "cell": "Main CEA!X17",
+      "formula": "=IF(X7=\"-\",$H7/X10,X7/X10)"
+    },
+    {
+      "cell": "Main CEA!F20",
+      "value": "$"
+    },
+    {
+      "cell": "Main CEA!X20",
+      "formula": "=X$17*X10"
+    },
+    {
+      "cell": "Main CEA!F24",
+      "value": "$"
+    },
+    {
+      "cell": "Main CEA!X24",
+      "formula": "=X$17*X14"
+    },
+    {
+      "cell": "LeverageFunging!E18",
+      "value": "Total spending by all contributors"
+    },
+    {
+      "cell": "LeverageFunging!F18",
+      "value": "%"
+    },
+    {
+      "cell": "LeverageFunging!X18",
+      "formula": "='Main CEA'!X17"
+    }
+  ],
+  "expected": "Use the dollar unit in both rows, as for grant size and the individual spending components.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!F17",
+      "value": "$"
+    },
+    {
+      "cell": "LeverageFunging!F18",
+      "value": "$"
+    }
+  ],
+  "explanation": "I found these two copies while reviewing the share in Main CEA X10. The Key defines % as a percentage and $ as US dollars. A grant in dollars divided by the grantee fraction is the dollar total. In Niger State, $829831 divided by 0.90 gives $922034.44. Multiplication by each contributor's share then yields the dollar rows 20–24. LeverageFunging copies the same amount. Although the earlier main tab has the same unit text, neither calculation can produce a percentage.",
+  "impact": {
+    "size": "none",
+    "basis": "Both unit cells have zero dependents. Setting both to the dollar unit in recalc left Main CEA S3:AC3 unchanged, including X3 at 10.09075407. The two June update results stayed at 12.14911742 and 17.59880156."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
