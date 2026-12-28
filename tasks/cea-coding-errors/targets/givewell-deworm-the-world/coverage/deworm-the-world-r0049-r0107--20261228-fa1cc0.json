@@ -1,0 +1,46 @@
+{
+  "unit": "deworm-the-world-r0049-r0107",
+  "snapshot": "5ce34b3586f7",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, plus rows 1 to 47 and 110 to 116 of the tab for context. Every formula row (51, 55 to 59, 63, 71, 76, 82, 84, 88 to 90) has a single pattern across B:N in unit.py's grouping; ran trace.py --brief on each of them and every cell reads its own column, with the row labels matching what each formula needs (row 51 reads rows 11, 12 and 42; rows 55 to 57 copy rows 43, 44 and 47, labels included; row 58 is the product of those three; rows 59 and 89 divide by total spending in row 40; rows 63 and 90 divide by the GiveDirectly benchmark in row 61; row 84 is 1 minus the three subtotals; row 88 is row 58 times row 84). Ran a full trace.py on B45, B58, B61, B84, B88, B97 and B107 to see what reads them: row 61 is read by rows 63, 90, 116 and 222; row 58 by rows 59 and 88; row 88 by rows 89 and 114; rows 97 to 107 only by the total in row 110 (=1+sum(B96:B109), rows 108 and 109 empty); rows 51, 63 and 90 are read by nothing, as intermediate displays. Units: row 58 multiplies a present value of ln(consumption) gains per child-year of deworming (row 43) by the value of one ln-unit for one person-year (row 44) and by children dewormed per year (row 47), which is total spending over cost per child per year, so the time bases agree; recalc.py with B58:N58 set to =B45*B47 leaves rows 58 and 222 unchanged. Typed values: whence.py on B61:N61 matches 0.0033545 in the counterfactual-spending workbook (1zl2r2tHhz F27 and F39), and the GiveDirectly workbook the note cites (1ZWoQhJwsS) has 0.003354557974 in Main calcs!H92, 'Units of value generated per philanthropic dollar spent, after accounting for all adjustments', a rounding difference of about 0.002%; whence.py on B44 (copied by row 56) matches the moral weights workbook's H20. Compared rows 97 to 107 with the cited adjustments workbook (1YgMgML21R) by reading rows 1 to 19 of its Deworming tab: all eleven values equal column M ('Weighted best guess of effect (if excluded)') of the row with the same label, and they sum to the 0.073 that row 110 shows as 1.073; the one source row left out, 'Other NTD prevention (relevant to Sightsavers and END Fund)', is also left out of the Deworm the World tab of GiveWell's 2022 workbook. Compared the whole section with that 2022 sister tab (snapshot 1lTX-qNY1c under the founders-pledge-growth-wellbeing target, rows 5 to 112, formulas only): rows 51, 55 to 59, 71, 76, 82, 84, 88 and 89 use the same constructions there; rows 63 and 90 there look up the GiveDirectly tab's 'after accounting for all adjustments' figure, which is what the typed row 61 holds here; rows 97 to 107 there were lookups into column M of the supplemental adjustments tab. Rows 68 to 70, 74, 75 and 79 to 81 are judgement values: read each against its note (row 74 is 0.05 in the Nigeria columns and 0.01 elsewhere, which the note on A74 explains). Checked the cells file for anything in rows 49 to 109 beyond column N: nothing. Ran unit.py --leads at the end: no handoffs and no findings on these rows.",
+  "not_checked": "The judgement values in rows 68 to 70, 74, 75 and 79 to 81 cite no workbook, so they were checked only against their notes and the 2022 sister tab. The Google Docs linked from notes were not read. Rows 1 to 47 were read for context and their time bases followed, but not audited value by value (they belong to another unit). The earlier audit's handoffs about rows 31 to 35 and row 144 concern rows outside this unit and were not tested here.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Deworm the World!B76:N76",
+      "suspicion": "=sum(B73:B75) starts at the section heading row 73, where the neighbouring subtotals in rows 71 and 82 start at their first item row.",
+      "why_dismissed": "B73:N73 hold nothing (only A73 has the heading), the 2022 sister tab has the same construction (=sum(B69:B71) over its heading row 69), and recalc.py with B76:N76 set to =sum(B74:B75) changes nothing. Untidy, not an error."
+    },
+    {
+      "cells": "Deworm the World!B51:N51",
+      "suspicion": "The intuition-check row 'Aggregate adjustment to Miguel and Kremer development effect' multiplies the replicability adjustment, the years-of-treatment adjustment and the worm burden adjustment (=product(B11:B12,B42)) but not the decay adjustment in row 22, which was added to the model after the 2022 template (the sister tab has no decay row and the same formula in its row 49).",
+      "why_dismissed": "Nothing reads row 51, and the decay adjustment is about how long the benefit lasts, not about the size of the trial's effect, so leaving it out may well be intended. I cannot show the authors meant to include it."
+    },
+    {
+      "cells": "Deworm the World!B61:N61",
+      "suspicion": "The benchmark is typed (0.0033545) where the 2022 template looked it up, and it differs from the cited GiveDirectly workbook's 0.003354557974.",
+      "why_dismissed": "This workbook has no GiveDirectly tab to look up; the difference is rounding (about 0.002%), below the reporting threshold, and the same rounded figure appears in the counterfactual-spending workbook."
+    },
+    {
+      "cells": "Deworm the World!B59:N59, Deworm the World!B89:N89",
+      "suspicion": "Units of value are divided by total spending by all contributors (row 40) and then compared with GiveDirectly's value per philanthropic dollar.",
+      "why_dismissed": "Same construction in the 2022 sister tab; the difference between total and philanthropic spending is what the leverage and funging section (rows 118 to 215) deals with afterwards. A modelling design, not a slip."
+    },
+    {
+      "cells": "Deworm the World!B57:N57",
+      "suspicion": "A count of children is shown with a dollar number format.",
+      "why_dismissed": "Formatting only, inherited from the 2022 template (its row 55 has the same format)."
+    },
+    {
+      "cells": "Deworm the World!B74:N75",
+      "suspicion": "Row 74 differs between the Nigeria columns (0.05) and the rest (0.01); row 75 is 0.01 where the 2022 sister tab had 0.",
+      "why_dismissed": "The note on A74 says a higher value is used in Nigeria because only one of two rounds gets a full coverage survey; the note on A75 was rewritten for this version and describes the value as low. Judgement values with their reasons stated."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "trace.py --brief prints one block per column for a row whose formula takes a range in its own column (product(B55:B57), SUM(B68:B70)) instead of grouping B:N as it does for single-cell references, which makes the output for such rows thirteen times as long and leaves out the 'every cell reads its own column' line.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
