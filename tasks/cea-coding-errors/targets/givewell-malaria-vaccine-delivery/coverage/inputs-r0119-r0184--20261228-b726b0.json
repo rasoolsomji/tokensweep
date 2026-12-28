@@ -1,0 +1,36 @@
+{
+  "unit": "inputs-r0119-r0184",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read every row 119:184 with its notes. Most cells are typed inputs in column H. The 15 formulas: the population lookups in rows 125 and 126 (recomputed for all five countries from the GBD estimates tab: one matching row each for the country in row 2 and the age group, equal to the stored value); H140 (1/ln 2, the value of doubling consumption); the two totals H161 and H172, whose ranges cover exactly the adjustment rows above them (H172 is 0.09+0.09+0.05+0.2-0.03 = 0.40); H184 (five times the benchmark in H145, as its note says) and H183 (set equal to Gavi's, as its note says). Traced what reads each input: every one lands on a row with the same label in CEA, Income increases or LeverageFunging, except H120, H121 and H139, which nothing reads. Compared the shared GiveWell parameters with the Gavi sister model (116.25262 for an under-5 death and 0.00333 for the benchmark are the same there).",
+  "not_checked": "The typed judgements (adjustments in rows 151 to 171, the scenario probabilities, the income-effect parameters) were compared with their notes only. I did not check the Cisse et al. figures against the paper beyond the quotations in the notes.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!H120:H122, H139",
+      "suspicion": "The inputs for effects on people over five (the two Cisse et al. reductions, the coverage adjustment and the moral weight for deaths at age 5 or older) feed nothing: H120, H121 and H139 have no reader, and H122 is read only by a row of Income increases that nothing reads.",
+      "why_dismissed": "Leftovers of the SMC template, acknowledged in the workbook: the note on E129 says the income effect is applied only to vaccinated children under five, and an earlier coverage record for Income increases reached the same view with the Gavi sister model's notes that spillovers are not modelled. I agree; the section heading in C119 and its note still describe SMC."
+    },
+    {
+      "cells": "Inputs!H129",
+      "suspicion": "Handoff from the Income increases audit, tested: the typed 0.00645 is the cited analysis's figure 'for SMC' (source workbook 1zeVV1nDmM, Main calcs D43), which leaves out that analysis's -10% external validity adjustment, while the Gavi malaria vaccine model uses the 'for nets' figure with it (0.0058088).",
+      "why_dismissed": "Both figures are legitimate outputs of the cited analysis and neither workbook says which a vaccine model should take, so I cannot call either wrong. For scale, a recalc.py run with H129 set to 0.0058088 lowers the five country results by 1.5% to 3% (CEA!I4 12.19481623 -> 11.91017726, J4 20.78426555 -> 20.48058859)."
+    },
+    {
+      "cells": "Inputs!H177:H179",
+      "suspicion": "All three replacement scenarios are set to 0%.",
+      "why_dismissed": "Stated judgements for a hypothetical programme; another agent's lead notes that two of them reach only a row already covered by the filed finding leveragefunging-i58-omits-scenario-one."
+    },
+    {
+      "cells": "Inputs!I125:M126",
+      "suspicion": "The lookups filter on country and age only, not on measure or year.",
+      "why_dismissed": "Each combination occurs once in the table (population, 2019), so the result is unambiguous."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
