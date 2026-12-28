@@ -1,0 +1,41 @@
+{
+  "finding": "untreated-mortality-c77-factors-ignore-band-width",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while reconstructing the age curve and comparing it with B13. The four-country means agree with the cells above. Row 69 correctly annualizes six months of mortality, but that leaves only 6 of 54 months of exposure in this band. With one ninth of admissions in that band and two ninths in each other band, the result should reproduce B13 on the same uniform age convention as 60/54. The current factors instead reconstruct 91.727% of it. The use of four countries is explained. It does not imply equal exposure to all five bands. The headline cancellation is structural here because MR ceiling analysis B13 always returns B8/B11, including when greater than one. Intermediate estimates already change today, a qualification to the latent classification.",
+  "impact_check": "recalc.py with B24=1/9 and B25:B28=2/9 gave B29 of 0.01939659571 vs B13 of 0.02114594906. Using C77:C81 =9*B77/(B$77+2*SUM(B$78:B$81)) then reproduced B13. At actual admissions the same repair moves B29 0.02734576346 to 0.02981204175 and B46 0.1321771 to 0.144097978, while Main CEA B6 moves 0.3286322691 to 0.3014453144. Main CEA B63, Simple CEA F41 and Optionality B32 stay 8.737793073, 8.769484676 and 12.74588824.",
+  "evidence": [
+    {
+      "cell": "Untreated mortality!B13",
+      "formula": "=(60/54)*B12*B11"
+    },
+    {
+      "cell": "Untreated mortality!B69",
+      "formula": "=B68*2"
+    },
+    {
+      "cell": "Untreated mortality!B77",
+      "formula": "=(B69+E69+H69+K69)/4"
+    },
+    {
+      "cell": "Untreated mortality!C77",
+      "formula": "=B77/AVERAGE(B$77:B$81)"
+    },
+    {
+      "cell": "Untreated mortality!B29",
+      "formula": "=SUMPRODUCT(B19:B23,B24:B28)"
+    },
+    {
+      "cell": "MR ceiling analysis!B12",
+      "formula": "=(B8-B11)/B11"
+    },
+    {
+      "cell": "MR ceiling analysis!B13",
+      "formula": "=1+B12"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

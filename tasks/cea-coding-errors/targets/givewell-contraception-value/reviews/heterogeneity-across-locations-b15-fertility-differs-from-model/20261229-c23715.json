@@ -1,0 +1,49 @@
+{
+  "finding": "heterogeneity-across-locations-b15-fertility-differs-from-model",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "While checking B122 I independently tested the null shock and found that restoring N8 to B8 did not restore the baseline. I then checked this filed explanation. The discrepancy is exactly the difference between B43 and Model B32. Different vintage fertility estimates could be defensible separately. Using different baselines in a single-parameter comparison means even the unperturbed row 112 resource effect is nonzero in an infant mortality experiment. The other inputs need no changes to remove that residual.",
+  "impact_check": "In recalc.py setting only N8 to B8 leaves N108=0.6971288021 versus B108=0.699701628. With B15 linked to Model B27 too they coincide at 0.699701628. With just the fertility link, B43 changes 0.1882770056 to 0.1908498315, N112 -0.002572825924 to zero, B121 0.003288166621 to 0.005860992545 and B125 0.02029389057 to 0.02312399909. Model B106 stays 0.699701628, B120:B121 remain 7.0040203 and 3.50201015 and B154:J154 are unchanged.",
+  "evidence": [
+    {
+      "cell": "Heterogeneity across locations!B15",
+      "value": 4.5
+    },
+    {
+      "cell": "Heterogeneity across locations!N15",
+      "formula": "=$B15"
+    },
+    {
+      "cell": "Heterogeneity across locations!B41",
+      "formula": "=(B15-(B28*'Pregnancies averted'!$C$15))*(1-B14)"
+    },
+    {
+      "cell": "Heterogeneity across locations!B43",
+      "formula": "=B28*B41*B38*B39*B40*(1+B42)"
+    },
+    {
+      "cell": "Heterogeneity across locations!B108",
+      "formula": "=Model!B106"
+    },
+    {
+      "cell": "Heterogeneity across locations!N112",
+      "formula": "=sum(N43)-$B112"
+    },
+    {
+      "cell": "Model!B27",
+      "value": 4.5506313036392
+    },
+    {
+      "cell": "Model!B30",
+      "formula": "=(B27-'Pregnancies averted'!C24)*B28"
+    },
+    {
+      "cell": "Model!B32",
+      "formula": "=B16*B30*B24*B25*B26*(1+B31)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

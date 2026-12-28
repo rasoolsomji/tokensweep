@@ -1,0 +1,53 @@
+{
+  "finding": "heterogeneity-across-locations-b122-neonatal-reads-maternal-scenario",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I compared the actual shocks, not just the headings. M raises row 5 and leaves row 8 fixed, while N raises row 8 alone. B132 and B143 both scale the countries' row 8 differences by B122. In N, higher infant deaths in N85 also reduce N89 one for one at a fixed under-five rate. The different weights (84 vs 116) explain the negative effect. The reference repair is correct, though the scenario actually varies infant mortality and the separate B15 baseline discrepancy affects the magnitude.",
+  "impact_check": "recalc.py with B122 =N108-$B108 reverses B122 from 0.003288166621 to -0.005283073724, B132 from 0.00187286586 to -0.003009120144 and B143 from -0.01974361562 to 0.03172192559. B137 and B148 become 0.06316407607 and 0.01455207719. Model B106/B120/B121 stay 0.699701628/7.0040203/3.50201015 and B154:J154 do not move. Aligning B15 to Model B27 too gives B122 -0.002710247799.",
+  "evidence": [
+    {
+      "cell": "Heterogeneity across locations!B121",
+      "formula": "=M108-$B108"
+    },
+    {
+      "cell": "Heterogeneity across locations!B122",
+      "formula": "=M108-$B108"
+    },
+    {
+      "cell": "Heterogeneity across locations!M5",
+      "formula": "=$B5*1.1"
+    },
+    {
+      "cell": "Heterogeneity across locations!M8",
+      "formula": "=$B8"
+    },
+    {
+      "cell": "Heterogeneity across locations!N5",
+      "formula": "=$B5"
+    },
+    {
+      "cell": "Heterogeneity across locations!N8",
+      "formula": "=$B8*1.1"
+    },
+    {
+      "cell": "Heterogeneity across locations!N85",
+      "formula": "=N27*N84*N83"
+    },
+    {
+      "cell": "Heterogeneity across locations!N89",
+      "formula": "=N88*N87*N27-N85"
+    },
+    {
+      "cell": "Heterogeneity across locations!B132",
+      "formula": "=B122*(($H8/$B8-1)/0.1)"
+    },
+    {
+      "cell": "Heterogeneity across locations!B143",
+      "formula": "=(B122*(($E8/$B8-1)/0.1))"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
