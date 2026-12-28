@@ -1,0 +1,78 @@
+{
+  "id": "adherence-adjustments-b111-no-data-trial-counted-as-zero",
+  "snapshot": "fee8660dd59e",
+  "unit": "adherence-adjustments-r0084-r0125",
+  "category": "range-error",
+  "cells": [
+    "Adherence adjustments!B111",
+    "Adherence adjustments!C111"
+  ],
+  "claim": "The weighted averages of the trials' baseline water treatment and self-report adjustment run over all five trials, but Reller 2003 has no data in either column ('(no data)' and a blank). SUMPRODUCT counts those as zero while Reller keeps its 2.05% weight, so both averages are 2.1% too low.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!B105",
+      "value": "Baseline water treatment (%)"
+    },
+    {
+      "cell": "Adherence adjustments!C105",
+      "value": "Adjustment for self-report bias"
+    },
+    {
+      "cell": "Adherence adjustments!B106",
+      "value": "(no data)"
+    },
+    {
+      "cell": "Adherence adjustments!E106",
+      "formula": "='Mortality effect size'!Q4"
+    },
+    {
+      "cell": "Adherence adjustments!E106",
+      "value": 0.02053813472
+    },
+    {
+      "cell": "Adherence adjustments!B111",
+      "formula": "=SUMPRODUCT(B106:B110,$E$106:$E$110)"
+    },
+    {
+      "cell": "Adherence adjustments!C111",
+      "formula": "=SUMPRODUCT(C106:C110,$E$106:$E$110)"
+    },
+    {
+      "cell": "Adherence adjustments!C111",
+      "value": 0.7078213017
+    },
+    {
+      "cell": "Adherence adjustments!B119",
+      "formula": "=B117*B118"
+    },
+    {
+      "cell": "Adherence adjustments!B122",
+      "formula": "=B121-B120"
+    },
+    {
+      "cell": "Adherence adjustments!B3",
+      "formula": "=B122"
+    }
+  ],
+  "expected": "Averages over the four trials that have data, with their weights rescaled to add to 1: =SUMPRODUCT(B107:B110,$E$107:$E$110)/SUM($E$107:$E$110), and the same for column C.",
+  "proposed_fix": [
+    {
+      "cell": "Adherence adjustments!B111",
+      "formula": "=SUMPRODUCT(B107:B110,$E$107:$E$110)/SUM($E$107:$E$110)"
+    },
+    {
+      "cell": "Adherence adjustments!C111",
+      "formula": "=SUMPRODUCT(C107:C110,$E$107:$E$110)/SUM($E$107:$E$110)"
+    }
+  ],
+  "explanation": "Rows 106 to 110 list the five trials behind the mortality estimate, each with a weight in column E; the weights add to 1. Row 111 takes weighted averages of three columns. Column D (chlorine coverage in the intervention arm) has a figure for every trial. Columns B (baseline water treatment) and C (adjustment for self-report bias) have none for Reller 2003: B106 holds the text '(no data)' and C106 is empty. SUMPRODUCT treats text and blanks as zero, so Reller enters both averages as 0% baseline treatment and a self-report adjustment of 0, with its full weight of 2.05%. The clearest sign is column C: the four trials' adjustments are 0.667 or 0.744, and a zero there is not an estimate of anything. The two averages are multiplied together (B119) to give baseline treatment adjusted for self-report, which is then scaled and subtracted from the trials' chlorine coverage to give the increase in water treatment in the trials (B122, which is B3). B3 is the denominator of every adherence adjustment in the workbook (vouchers, dispensers, in-line chlorination). With the averages taken over the four trials that have data, B111 goes from 0.0962 to 0.0983, C111 from 0.708 to 0.723, B122 from 0.4709 to 0.4687, and every adherence adjustment rises by 0.47%. If a zero baseline for Reller were meant as an assumption, the blank in column C would still need to be left out; that alone moves B122 by about half as much.",
+  "impact": {
+    "size": "small",
+    "basis": "My recalc.py run with both proposed formulas: Adherence adjustments!B122 0.4708918106 -> 0.4686718586 (-0.471%); B30:D30 and B47:D47 +0.474%; Results summary!B3:E3 4.269041758, 5.45289081, 5.386377324, 5.275528027 -> 4.286043113, 5.477441736, 5.411199813, 5.299248094 (+0.40% to +0.46%); B4:E4 +0.40% to +0.47%; cost per death averted (B7:E7) -0.40% to -0.46%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
