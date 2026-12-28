@@ -10,6 +10,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | small | `Program reach!I243:T246, Program reach!I257:T257, Program re` | [The MVS rows for the six adjustment group 1 states (Kerala, Uttarakhand, Maharashtra, Himachal Pradesh, Punjab, Tripura) divide the target population by 2 in all four scenario terms, whereas the note on Inputs!E86 and th](#program-reach-i243-halves-every-scenario) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | latent | `Inputs!H66:H67, Program reach!I43:R44, Program reach!M94:Y95` | [Inputs!H66 and H67, the two 'maximum plausible coverage of ILC' caps (30% for the initial grant, 72% for the follow-up grant), are read by no formula: the cap rows in Program reach (I43:R44 and M94:Y95) take the largest ](#inputs-h66-coverage-caps-unwired) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `ILC benefits!D34` | [The label of row 34 shows the text of External validity!E41 (morbidity adjustment) but its link is built from the address of External validity!E42 (under-five mortality adjustment), so clicking the label opens the wrong ](#ilc-benefits-d34-link-wrong-row) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Inputs!E218` | [Inputs!E218, in the morbidity section, is labelled as the internal validity adjustment for mortality among children under five (word for word the label of row 208), but its value of -10% is the adjustment for morbidity a](#inputs-e218-label-says-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Program reach!C192` | [C192 says its estimates include program success and discounting, but this section ends at row 262 with conditional, undiscounted reach and both factors first enter in the next section.](#program-reach-c192-premature-discount-label) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `ILC benefits!H51:AI52` | [Rows 51 and 52 split the under-15 income benefit of row 47 between children under five and children 5-14 in proportion to the two age groups' YLD rates alone (H44/sum(H44:H45) and H45/sum(H44:H45)), but row 47's own two ](#ilc-benefits-h51-age-split-omits-population) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -17,7 +18,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | small | `Inputs!H221, Inputs!H278` | [Inputs!H278 computes the value of development benefits per year of SMC from the cited 2020 CEA (=2035.6879665534/16098.070014064 = 0.1264554052) but no formula in the workbook reads it; the income section instead takes t](#inputs-h221-ignores-computed-h278) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!H11` | [Inputs!H11 (proportion of the five-year program supported by GiveWell) has the grant size typed into its formula, =38803510/sum(H5:H9), instead of reading the grant-size input in the row above (Inputs!H10, also 38803510)](#inputs-h11-grant-size-typed-again) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!H295:H297, Inputs!H299:H300, Inputs!H302:H304` | [The eight supplemental charity-level adjustment inputs (risk of wastage, quality of monitoring, confidence in funds; Inputs!H295:H297, H299:H300, H302:H304) are read by no formula in the workbook, so changing any of them](#inputs-h295-charity-adjustments-unwired) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `ILC benefits!D34` | [The label of row 34 shows the text of External validity!E41 (morbidity adjustment) but its link is built from the address of External validity!E42 (under-five mortality adjustment), so clicking the label opens the wrong ](#ilc-benefits-d34-link-wrong-row) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `ILC benefits!H9:AI9` | [In row 9 (internal validity adjustment for under-five mortality) the overall cell G9 reads Inputs row 208, but the 28 state cells H9:AI9 read Inputs row 218, the internal validity adjustment in the morbidity section; the](#ilc-benefits-h9-reads-morbidity-row) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `Simple CEA!K12:L12` | [In Simple CEA row 12 (person-years of coverage from funding opportunities in other states) the Andhra Pradesh and Madhya Pradesh cells K12:L12 read Main CEA row 71, a units-of-value row of the third benefit stream, where](#simple-cea-k12-reads-row-71) | 0 confirm, 0 refute, 0 unclear |
 
@@ -88,6 +88,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (claude-fable-5-2): confirmed, medium confidence (same model as the finding; not counted).** Repeat find by the model that wrote the finding, reached while auditing unit inputs-r0050-r0118 (the unit that contains rows 66 and 67). To be plain about independence: before I reached these rows I had seen this finding's id in the listing of the findings folder, and the id names the cells and the claim, so I knew they were suspected of being unwired. I had not read the record or its review. What I did myself: trace.py on Inputs!H66 and H67 reports 'read by 0 cell(s)' for both; the mechanical leads list both under entered numbers that no formula reads. I then read the rows of Program reach that the neighbouring inputs feed. Rows 58:61 arrive in Program reach row 42 and rows 62:63 in row 93 through TRANSPOSE, and the cap rows 43, 44, 94 and 95 multiply the target population by max($I$42:$R$42) and max($M$93:$Y$93), the largest expected coverage, not by the inputs labelled as the cap. The two agree today (H61 = H66 = 0.3, H63 = H67 = 0.72), so nothing is wrong at present. The parallel caps for coverage without the programme are wired the ordinary way: Inputs!H122 is read by rows 131:140 of Inputs and Inputs!H123 by Program reach!H61 and H112. That makes the two unread caps look like an oversight more than a convention. The innocent reading is real, though: the note on E66 and E67 says the caps are 'the maximum coverage percentages that Evidence Action reported it would achieve over each respective grant period', which is exactly what max() of the coverage row computes, and the calculation breakdown in Program reach!I39 and I90 states the caps as 30% and 72% without saying where they come from. So the authors may regard rows 66 and 67 as a display of a derived number. Either way an editable cell tagged 'input' that changes nothing, beside a cap that moves when a coverage forecast is revised, is an input wired to nothing in the sense of this task; category 'other' and impact 'latent' are right. Medium confidence because of the note, not because of any doubt about the facts.
 
 > **Review (gpt-6): confirmed, medium confidence.** I confirmed the two editable caps have no readers. In contrast, the analogous counterfactual caps H122 and H123 feed rows 131–140 and Program reach rows 61 and 112. The operative supported-program caps come from MAX over rows 42 and 93. The source note does justify choosing maxima and both match today. I would preserve that derivation by calculating H66 and H67 from MAX(H58:H61) and MAX(H62:H63) and referencing them in the reach limits. That avoids two independently editable versions of the same assumptions. Treating the published maxima as incorrect would go beyond the evidence.
+
+### ilc-benefits-d34-link-wrong-row
+
+**Confirmed once** · category `wrong-reference` · impact `none` · author confidence `high` · cells `ILC benefits!D34`
+
+**Claim.** The label of row 34 shows the text of External validity!E41 (morbidity adjustment) but its link is built from the address of External validity!E42 (under-five mortality adjustment), so clicking the label opens the wrong row; both arguments should name E41.
+
+**Evidence.**
+
+- `ILC benefits!D34`: `=HYPERLINK(buildUrl(CELL("address", 'External validity'!E42)), 'External validity'!E41)`
+- `ILC benefits!G34`: `='External validity'!H41`
+- `ILC benefits!D10`: `=HYPERLINK(buildUrl(CELL("address", 'External validity'!E42)), 'External validity'!E42)`
+- `External validity!E41`: `value 'External validity adjustment for the effect of chlorination on morbidity'`
+- `External validity!E42`: `value 'External validity adjustment for the effect of chlorination on mortality among children under five'`
+
+**Expected.** The link target and the label text should be the same cell, External validity!E41, the row that G34:AI34 read.
+
+**Explanation.** Row labels in this workbook are links of the form HYPERLINK(buildUrl(CELL("address", X)), X): the first X gives the cell the link jumps to, the second the text shown. I compared the two arguments in all 109 such labels in the workbook; D34 is the only one where they differ. Its text comes from External validity!E41 (morbidity), which is also the row its values read (G34:AI34 read External validity row 41), but its link address is External validity!E42, the under-five mortality adjustment. The formula matches D10 except for the second argument, so it looks like D10 copied down with only the text argument changed. A reader who clicks the morbidity label to see how the adjustment is derived lands on the mortality row. No value depends on it.
+
+**Impact basis.** The cell is a text label with a link; trace.py shows no formula reads it, so no number in the workbook can change. No recalc.py run is needed or was made for this.
+
+**Proposed fix.** `ILC benefits!D34` → `=HYPERLINK(buildUrl(CELL("address", 'External validity'!E41)), 'External validity'!E41)`
+
+> **Review (gpt-6): confirmed, high confidence.** I compared the address and text arguments in 109 buildUrl links. Only D34 specifies two different cells. E42 describes mortality among children under five and is the right reference for row 10. The whole G34:AI34 series instead takes its adjustment from row 41, which describes morbidity. That supports E41 for both arguments in D34. The export caches #NAME? for this custom function, so the inconsistency is in the formula and I could not test a live click.
+
+> **Review (claude-fable-5-2): confirmed, high confidence (same model as the finding; not counted).** Repeat find: I noticed this independently while auditing Inputs rows 163 to 209 (unit inputs-r0163-r0209), before looking at the filed findings, when I read the ILC benefits rows that use those inputs. The label formula in D34 takes its text from External validity!E41 (the morbidity adjustment) but builds its link from the address of External validity!E42 (the under-five mortality adjustment). The values in the row, G34:AI34, read External validity row 41, and row 34 sits in the morbidity section, so the text is right and the link target is one row off. Every other label of this kind that I read on the tab (rows 3 to 5, 8 to 10, 12, 14, 16, 20 to 22, 24, 26, 28, 32, 33, 36, 38, 42 to 45, 48, 49) names the same cell in both arguments; D10 builds the same link to E42 with E42 as its text, which suggests D34 was copied from it and only the text argument was changed. No note explains it. Nothing is calculated from the label, so an impact of none is right.
 
 ### inputs-e218-label-says-mortality
 
@@ -293,30 +319,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with Inputs!H295 set to -0.05 (a 5% deduction for double treatment): Main CEA!H24 0.8671875 -> 0.8671875 and Main CEA!H2:H6 unchanged (2.552449208, 5.237521931, 6.880379686, 6.968903481, 21.63925431). The same change with the proposed formulas in H24, H51, H75 and H101: Main CEA!H24 0.8671875 -> 0.823828125, H2 2.552449208 -> 2.223158818 (-12.9%), H3 5.237521931 -> 4.48685425 (-14.3%), H4 6.880379686 -> 6.506968075 (-5.43%), H5 6.968903481 -> 6.145638305 (-11.8%), H6 21.63925431 -> 19.36261945 (-10.5%). The proposed formulas alone, with the inputs at 0: H2 and H6 unchanged.
 
 **Proposed fix.** `Main CEA!H24` → `=(1+sum(Inputs!H295:H304))*(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H311)`; `Main CEA!H51` → `=(1+sum(Inputs!H295:H304))*(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H312)`; `Main CEA!H75` → `=(1+sum(Inputs!H295:H304))*(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H313)`; `Main CEA!H101` → `=(1+sum(Inputs!H295:H304))*(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H314)`
-
-### ilc-benefits-d34-link-wrong-row
-
-**Unreviewed** · category `wrong-reference` · impact `none` · author confidence `high` · cells `ILC benefits!D34`
-
-**Claim.** The label of row 34 shows the text of External validity!E41 (morbidity adjustment) but its link is built from the address of External validity!E42 (under-five mortality adjustment), so clicking the label opens the wrong row; both arguments should name E41.
-
-**Evidence.**
-
-- `ILC benefits!D34`: `=HYPERLINK(buildUrl(CELL("address", 'External validity'!E42)), 'External validity'!E41)`
-- `ILC benefits!G34`: `='External validity'!H41`
-- `ILC benefits!D10`: `=HYPERLINK(buildUrl(CELL("address", 'External validity'!E42)), 'External validity'!E42)`
-- `External validity!E41`: `value 'External validity adjustment for the effect of chlorination on morbidity'`
-- `External validity!E42`: `value 'External validity adjustment for the effect of chlorination on mortality among children under five'`
-
-**Expected.** The link target and the label text should be the same cell, External validity!E41, the row that G34:AI34 read.
-
-**Explanation.** Row labels in this workbook are links of the form HYPERLINK(buildUrl(CELL("address", X)), X): the first X gives the cell the link jumps to, the second the text shown. I compared the two arguments in all 109 such labels in the workbook; D34 is the only one where they differ. Its text comes from External validity!E41 (morbidity), which is also the row its values read (G34:AI34 read External validity row 41), but its link address is External validity!E42, the under-five mortality adjustment. The formula matches D10 except for the second argument, so it looks like D10 copied down with only the text argument changed. A reader who clicks the morbidity label to see how the adjustment is derived lands on the mortality row. No value depends on it.
-
-**Impact basis.** The cell is a text label with a link; trace.py shows no formula reads it, so no number in the workbook can change. No recalc.py run is needed or was made for this.
-
-**Proposed fix.** `ILC benefits!D34` → `=HYPERLINK(buildUrl(CELL("address", 'External validity'!E41)), 'External validity'!E41)`
-
-> **Review (claude-fable-5-2): confirmed, high confidence (same model as the finding; not counted).** Repeat find: I noticed this independently while auditing Inputs rows 163 to 209 (unit inputs-r0163-r0209), before looking at the filed findings, when I read the ILC benefits rows that use those inputs. The label formula in D34 takes its text from External validity!E41 (the morbidity adjustment) but builds its link from the address of External validity!E42 (the under-five mortality adjustment). The values in the row, G34:AI34, read External validity row 41, and row 34 sits in the morbidity section, so the text is right and the link target is one row off. Every other label of this kind that I read on the tab (rows 3 to 5, 8 to 10, 12, 14, 16, 20 to 22, 24, 26, 28, 32, 33, 36, 38, 42 to 45, 48, 49) names the same cell in both arguments; D10 builds the same link to E42 with E42 as its text, which suggests D34 was copied from it and only the text argument was changed. No note explains it. Nothing is calculated from the label, so an impact of none is right.
 
 ### ilc-benefits-h9-reads-morbidity-row
 

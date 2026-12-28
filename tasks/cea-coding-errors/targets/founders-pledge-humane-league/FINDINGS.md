@@ -10,12 +10,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | small | `THL campaigns 2015-8!A86, THL campaigns 2015-8!B154` | [One cell of the retailers list holds two companies, 'Smart & Final, Meijer'. The number of US cage-free campaigns is a count of non-empty cells, so the two retailers are counted as one campaign: B154 shows 146 where the ](#thl-campaigns-2015-8-a86-two-retailers-in-one-cell) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `THL campaigns 2015-8!D285:D286, THL campaigns 2015-8!B326` | [In the 2017 list of US broiler campaigns one company, Opaa! Food Management, is spread over two cells: 'Opaa!' in D285 and 'Food Management' in D286. The number of campaigns is a count of non-empty cells, so it is counte](#thl-campaigns-2015-8-b326-one-company-counted-as-two) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `THL campaigns 2015-8!B259` | [The count of 'other' cage-free campaigns reads B198, the cell that holds the source for the 2016 entry, instead of A198, which holds the company (Grupo Bimbo). The other two terms of the same formula, and every other cam](#thl-campaigns-2015-8-b259-counts-source-cell-not-company) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `THL campaigns 2015-8!A155, THL campaigns 2015-8!A248, THL ca` | [Five extrapolation rows describe case studies per campaign while the adjacent numbers are campaigns per case study.](#thl-campaigns-2015-8-a155-campaign-ratio-reversed) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Summary sheet!B45, Summary sheet!B46` | [The share of the budget spent on broiler campaigns is the number of broiler campaigns divided by the number of all campaigns, 'assuming each campaign is equally expensive'. Both counts leave out the groups that have no c](#summary-sheet-b45-budget-share-leaves-out-uk-and-mexico-campaigns) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `THL campaigns 2015-8!B252, THL campaigns 2015-8!B253` | [The UK cage-free estimate does not do what its own note says. The note states that the two UK case studies, Noble Foods and Tesco's, are taken to make up half of the birds affected. The calculation uses Noble Foods alone](#thl-campaigns-2015-8-b252-uk-estimate-differs-from-its-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `THL campaigns 2015-8!B353` | [Nestle's chickens bought in Europe are worked out by dividing pounds of chicken meat by B327, which is the ratio of US broiler campaigns to US case studies (45 / 11 = 4.09), a count that has nothing to do with the weight](#thl-campaigns-2015-8-b353-divides-by-campaign-ratio-not-weight) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `THL campaigns 2015-8!B309, THL campaigns 2015-8!B315, THL ca` | [Three case studies turn pounds of chicken meat into a number of birds by dividing by the live market weight of a broiler, 6.16 lb (B299). The Chipotle case study, which does the same conversion, divides by the 'ready-to-](#thl-campaigns-2015-8-b309-meat-divided-by-live-weight) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `THL campaigns 2015-8!B259` | [The count of 'other' cage-free campaigns reads B198, the cell that holds the source for the 2016 entry, instead of A198, which holds the company (Grupo Bimbo). The other two terms of the same formula, and every other cam](#thl-campaigns-2015-8-b259-counts-source-cell-not-company) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `THL campaigns 2015-8!H200:H202` | [The last three sources for 2018 international cage-free campaigns increment the year of the 11 October correspondence to 2019, 2020 and 2021, all after the November 2018 analysis.](#thl-campaigns-2015-8-h200-source-years-increment) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -78,6 +78,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `THL campaigns 2015-8!D285` → `Opaa! Food Management`; `THL campaigns 2015-8!D286` → ``
 
 > **Review (gpt-6): confirmed, high confidence.** The sequence from UNFI through Focus Brands is shared by the two lists. D18:D25 has eight company names, D281:D289 has nine entries, and the only extra break is within the name in D22. The source text on each fragment matches the single entry in the cage-free list. All 26 text cells in D267:D292 count toward B326 alongside 7 and 12 in the other columns, so rejoining the name gives 7 + 25 + 12.
+
+### thl-campaigns-2015-8-b259-counts-source-cell-not-company
+
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `THL campaigns 2015-8!B259`
+
+**Claim.** The count of 'other' cage-free campaigns reads B198, the cell that holds the source for the 2016 entry, instead of A198, which holds the company (Grupo Bimbo). The other two terms of the same formula, and every other campaign count in the tab, read the company columns.
+
+**Evidence.**
+
+- `THL campaigns 2015-8!B259`: `=countif(B198, "*")+countif(D198, "*")+countif(G198:G202, "*")`
+- `THL campaigns 2015-8!B259`: `value 7`
+- `THL campaigns 2015-8!A198`: `value 'Grupo Bimbo (2015)'`
+- `THL campaigns 2015-8!B198`: `value 'Email conversation with Michelle Kucerack, September 2018'`
+- `THL campaigns 2015-8!D198`: `value 'Carrefour (Europe)'`
+- `THL campaigns 2015-8!B247`: `=countif(A190:A192, "*")+countif(D190:D193, "*")+COUNTIF(G190:G195, "*")`
+
+**Expected.** =countif(A198, "*")+countif(D198, "*")+countif(G198:G202, "*"), which also gives 7 today.
+
+**Explanation.** Each list has a company column and a source column beside it (A and B for 2016, D and E for 2017, G and H for 2018). B259 picks up column B for 2016. Because the source cell happens to hold text, the count is still 1 for that entry and the total is 7, the right number. The count would become wrong as soon as that source cell was cleared, or stay at 1 if the company itself were removed.
+
+**Impact basis.** A198 and B198 are both non-empty text, so B259 is 7 either way and B261 and Summary sheet!B37 are unchanged.
+
+**Proposed fix.** `THL campaigns 2015-8!B259` → `=countif(A198, "*")+countif(D198, "*")+countif(G198:G202, "*")`
+
+> **Review (gpt-6): confirmed, high confidence.** The 2016 company is A198, despite the parenthetical 2015 annotation. B198 records the source. The other years' terms use company names, as do the other campaign counts I checked in rows 154 and 326. A source cannot establish whether a name is present. Today's seven is correct by coincidence.
 
 ### thl-campaigns-2015-8-a155-campaign-ratio-reversed
 
@@ -239,29 +264,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with B300 in the three formulas: case-study total B324 256046190.1 -> 261289022.9 (+2.05%), US broiler estimate B328 1047461687 -> 1068909639, Summary sheet!B17 +1.51%, result Summary sheet!B37 11.97558619 -> 12.02012189 (+0.372%); the broiler-only figure Summary sheet!B48 12.94887953 -> 13.14429125 (+1.51%).
 
 **Proposed fix.** `THL campaigns 2015-8!B309` → `=B308/B300`; `THL campaigns 2015-8!B315` → `=B314/B300`; `THL campaigns 2015-8!B320` → `=B319/B300`
-
-### thl-campaigns-2015-8-b259-counts-source-cell-not-company
-
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `THL campaigns 2015-8!B259`
-
-**Claim.** The count of 'other' cage-free campaigns reads B198, the cell that holds the source for the 2016 entry, instead of A198, which holds the company (Grupo Bimbo). The other two terms of the same formula, and every other campaign count in the tab, read the company columns.
-
-**Evidence.**
-
-- `THL campaigns 2015-8!B259`: `=countif(B198, "*")+countif(D198, "*")+countif(G198:G202, "*")`
-- `THL campaigns 2015-8!B259`: `value 7`
-- `THL campaigns 2015-8!A198`: `value 'Grupo Bimbo (2015)'`
-- `THL campaigns 2015-8!B198`: `value 'Email conversation with Michelle Kucerack, September 2018'`
-- `THL campaigns 2015-8!D198`: `value 'Carrefour (Europe)'`
-- `THL campaigns 2015-8!B247`: `=countif(A190:A192, "*")+countif(D190:D193, "*")+COUNTIF(G190:G195, "*")`
-
-**Expected.** =countif(A198, "*")+countif(D198, "*")+countif(G198:G202, "*"), which also gives 7 today.
-
-**Explanation.** Each list has a company column and a source column beside it (A and B for 2016, D and E for 2017, G and H for 2018). B259 picks up column B for 2016. Because the source cell happens to hold text, the count is still 1 for that entry and the total is 7, the right number. The count would become wrong as soon as that source cell was cleared, or stay at 1 if the company itself were removed.
-
-**Impact basis.** A198 and B198 are both non-empty text, so B259 is 7 either way and B261 and Summary sheet!B37 are unchanged.
-
-**Proposed fix.** `THL campaigns 2015-8!B259` → `=countif(A198, "*")+countif(D198, "*")+countif(G198:G202, "*")`
 
 ### thl-campaigns-2015-8-h200-source-years-increment
 
