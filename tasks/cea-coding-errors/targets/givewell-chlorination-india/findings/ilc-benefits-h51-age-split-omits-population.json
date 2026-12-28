@@ -1,0 +1,95 @@
+{
+  "id": "ilc-benefits-h51-age-split-omits-population",
+  "snapshot": "66df6ab248a4",
+  "unit": "main-cea-r0001-r0060",
+  "category": "logic-slip",
+  "cells": [
+    "ILC benefits!H51:AI52"
+  ],
+  "claim": "Rows 51 and 52 split the under-15 income benefit of row 47 between children under five and children 5-14 in proportion to the two age groups' YLD rates alone (H44/sum(H44:H45) and H45/sum(H44:H45)), but row 47's own two terms are in proportion to population share times YLD rate; the split leaves out the population shares (rows 3 and 4), so too much of the benefit is given to under-fives, who carry the milder internal validity adjustment, and the benefit that Main CEA rows 23, 50, 74 and their like read is overstated.",
+  "evidence": [
+    {
+      "cell": "ILC benefits!H47",
+      "formula": "=(($G$42*$G$43*H3)+($G$42*$G$43*H4*(1+H46)))*100000"
+    },
+    {
+      "cell": "ILC benefits!H46",
+      "formula": "=H45/H44-1"
+    },
+    {
+      "cell": "ILC benefits!H51",
+      "formula": "=(H44/sum(H44:H45)*H47*(1+$G$48)*(1+H$50))"
+    },
+    {
+      "cell": "ILC benefits!H52",
+      "formula": "=(H45/sum(H44:H45)*H47*(1+$G$49)*(1+H$50))"
+    },
+    {
+      "cell": "ILC benefits!H3",
+      "value": 0.07
+    },
+    {
+      "cell": "ILC benefits!H4",
+      "value": 0.155
+    },
+    {
+      "cell": "ILC benefits!H44",
+      "value": 129.9271739
+    },
+    {
+      "cell": "ILC benefits!H45",
+      "value": 188.9791433
+    },
+    {
+      "cell": "ILC benefits!H47",
+      "value": 1489.055814
+    },
+    {
+      "cell": "ILC benefits!G48",
+      "value": -0.2490627003
+    },
+    {
+      "cell": "ILC benefits!G49",
+      "value": -0.6245313502
+    },
+    {
+      "cell": "Inputs!F198",
+      "value": "per 100k"
+    },
+    {
+      "cell": "Main CEA!I23",
+      "formula": "=sum('ILC benefits'!H$51:H$52)"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B47",
+      "formula": "=((B40*B41*B42)+(B40*B41*B43*B46))*100000"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B50",
+      "formula": "=B47*B48*B49"
+    }
+  ],
+  "expected": "Row 51 should be the under-five term of row 47 (value per child-year times the share of the population under five) with the under-five adjustments applied, and row 52 the 5-14 term (value per child-year times the share of the population aged 5-14 times the burden ratio) with the 5-14 adjustments applied. Equivalently, the split shares should be weighted by population: H3*H44/(H3*H44+H4*H45) and H4*H45/(H3*H44+H4*H45).",
+  "proposed_fix": [
+    {
+      "cell": "ILC benefits!H51:AI51",
+      "formula": "=$G$42*$G$43*H3*100000*(1+$G$48)*(1+H$50)"
+    },
+    {
+      "cell": "ILC benefits!H52:AI52",
+      "formula": "=$G$42*$G$43*H4*(1+H46)*100000*(1+$G$49)*(1+H$50)"
+    }
+  ],
+  "explanation": "I came to these rows by following Main CEA rows 23 and 50 (my unit), which read sum('ILC benefits'!H$51:H$52). Row 47 builds the income benefit per 100,000 people reached from two terms: G42*G43*H3 for children under five (value per child-year times the share of the population under five) and G42*G43*H4*(1+H46) for children 5-14 (the same value times the share aged 5-14, scaled by the ratio of the two groups' YLD rates, H46 = H45/H44-1). The Nov 2022 water quality CEA has the same row (ILC_long term!B47) and then applies one internal validity adjustment to the whole (B50). This workbook adds a separate, harsher adjustment for the 5-14 group (G49, -62% against G48, -25%), so rows 51 and 52 have to divide row 47 between the two groups first. They do it with H44/sum(H44:H45) and H45/sum(H44:H45): the YLD rates alone. Rows 44 and 45 are rates per 100,000 of each age group (Inputs!F198:F199 say 'per 100k'; the Source data table gives 'Rate (per 100,000)'), not counts, so these shares ignore how many children are in each group. The two terms of row 47 are in the ratio H3*H44 : H4*H45, and the YLD-rate split equals that only if H3 = H4. For Andhra Pradesh the under-five term of H47 is 0.126*0.4*0.07*100000 = 352.8, which is 23.7% of H47 (1489.06), but the sheet gives under-fives 129.93/(129.93+188.98) = 40.7% of it (606.7). Since every state has more children aged 5-14 than under five (row 4 against row 3), under-fives are over-weighted in every column, and because they keep 75% of the value after the internal validity adjustment against 38% for the 5-14 group, the total of rows 51 and 52 is too high. The proposed formulas apply each adjustment to its own term of row 47; the alternative of keeping the split and weighting it by population gives the same numbers algebraically. What I checked to rule out an innocent reading: there are no cell notes on the ILC benefits tab; the notes on Inputs!E223 and E224 explain the two adjustments but say nothing about how the total is divided; the labels of rows 51 and 52 name the under-five and 5-14 children's benefit 'per 100,000 total people reached', which is exactly the corresponding term of row 47; if rows 44 and 45 were counts, the split would be right but row 47's burden ratio would then double count population, so there is no reading under which rows 47 and 51:52 agree. The sister model has no split to compare with, so intent rests on this internal inconsistency; hence medium confidence. This is separate from the handoff another agent left on row 50 (which external validity adjustment is used).",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with both proposed formulas filled across H51:AI51 and H52:AI52: Main CEA!H6 21.63925431 -> 19.90003313 (-8.04%); H2 2.552449208 -> 2.320878138 (-9.07%); H3 5.237521931 -> 4.70900653 (-10.1%); H4 6.880379686 -> 6.565140312 (-4.58%); H5 6.968903481 -> 6.305008149 (-9.53%). ILC benefits!H51 269.3986528 -> 156.666503 and H52 195.9202416 -> 252.2863165 (Andhra Pradesh); Main CEA!H23 716.7406662 -> 632.5828445 (-11.7%). Sized on the headline H6."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

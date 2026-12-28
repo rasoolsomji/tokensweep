@@ -1,0 +1,49 @@
+{
+  "id": "inputs-h11-grant-size-typed-again",
+  "snapshot": "66df6ab248a4",
+  "unit": "main-cea-r0001-r0060",
+  "category": "hardcoded-value",
+  "cells": [
+    "Inputs!H11"
+  ],
+  "claim": "Inputs!H11 (proportion of the five-year program supported by GiveWell) has the grant size typed into its formula, =38803510/sum(H5:H9), instead of reading the grant-size input in the row above (Inputs!H10, also 38803510); changing H10 changes only the figure shown in Simple CEA!H4 and leaves the funding shares and every result as they were.",
+  "evidence": [
+    {
+      "cell": "Inputs!H10",
+      "value": 38803510
+    },
+    {
+      "cell": "Inputs!H11",
+      "formula": "=38803510/sum(H5:H9)"
+    },
+    {
+      "cell": "Inputs!H12",
+      "formula": "=1-H11"
+    },
+    {
+      "cell": "Simple CEA!H4",
+      "formula": "=Inputs!H10"
+    },
+    {
+      "cell": "Main CEA!H13",
+      "formula": "=H10*H11"
+    }
+  ],
+  "expected": "H11 should divide the grant-size input by the five-year budget, so that the share GiveWell pays (and with it Main CEA!H13, the denominator of all four cost-effectiveness figures) follows the grant size shown in Simple CEA.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!H11",
+      "formula": "=H10/sum(H5:H9)"
+    }
+  ],
+  "explanation": "I came to this cell by following Main CEA!H11 (my unit), which reads Inputs!H11. Row 10 is an input labelled 'Actual grant size supported by GiveWell' and holds 38803510. Row 11, directly below and sharing the same note, computes GiveWell's share of the budget from the same number typed again inside the formula. trace.py shows H10 is read by one cell only, Simple CEA!H4, which displays it; nothing in the calculation reads it. The two agree today, so no number is wrong. But H10 is the natural place to revise the grant size, and a revision there would change the grant size shown at the top of Simple CEA while the model went on using the old figure. The note on E10:E12 describes the split ($38.8 million of a $56 million budget) and gives no reason for H11 to stand apart from H10.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with Inputs!H10 set to 30000000: Simple CEA!H4 38803510 -> 30000000, but Inputs!H11 0.6944941777 -> 0.6944941777, Main CEA!H13 30891371.84 -> 30891371.84 and Main CEA!H6 21.63925431 -> 21.63925431 (no change). With H11 also set to =H10/sum(H5:H9): Inputs!H11 -> 0.5369314614, Main CEA!H13 -> 23882920.78, Main CEA!H6 -> 25.58300796 (+18.2%). The corrected formula alone changes nothing today (H11 stays 0.6944941777, H6 stays 21.63925431)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

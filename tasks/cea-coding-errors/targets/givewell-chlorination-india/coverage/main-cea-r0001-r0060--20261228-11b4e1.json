@@ -1,0 +1,62 @@
+{
+  "unit": "main-cea-r0001-r0060",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row of Main CEA rows 1 to 60 and the explanation texts in I8 and I36, and compared each formula with its label. Traced every reference in H10:J60 with trace.py --brief and read the rows they land on: Program costs rows 1 to 60, of which rows 2, 18, 21, 36 and 39 are the ones the unit reads; Program reach rows 45 to 52 and 64 to 87 (first grant) and 93 to 95 and 100 to 133 (follow-up grant); ILC benefits rows 1 to 52; Inputs rows 5 to 30, 66 to 77, 147 to 149, 197 to 199, 221 to 224 and 276 to 314 with their notes. Checked that each state cell reads its own state (I and J against rows 68 to 71, 102 to 103, 115 to 116, 119 to 120 and H86:H87, H132:H133 of Program reach; ILC benefits is one column to the left and I:J read H:I there), that the overall cells in rows 17, 20 to 23, 42 and 47 to 50 weight by the right person-years, and the $ anchors in rows 19, 25, 46, 52 and 57. Checked the summed year ranges: the first grant block has values only in Years 1 to 10 and the follow-up block only in Years 5 to 17, so the different ranges in rows 39 to 41 (M:Y against I:AJ) give the same sums. Recomputed column H by hand from its inputs for both streams (H13, H14, H19 as the sum of Program reach row 81, H25, H28, H30, H32, H33; H46 as the sum of Program reach row 130 times H44 and H45, H51, H52, H55, H57, H60): all agree with the stored values. Units: reach rows are people covered at the end of each year, summed over years to person-years; ILC benefits rows 17, 29, 39, 51 and 52 are annual units of value per 100,000 people reached, and rows 25 and 52 divide by 100,000. There are no typed numbers in these rows. Looked at what reads the unit: rows 2 to 5 feed H6; H19 and H46 feed Simple CEA rows 9 and 10; H13 is the denominator of all four streams; I25:J25 and I52:J52 are read by nothing, which is harmless. unit.py --leads showed no handoffs and no findings on these rows. No error found in the unit's own formulas; the two findings are in cells the unit reads.",
+  "not_checked": "Did not audit the tabs behind the references beyond following the unit's own references into them. In Program reach, rows 39 to 44 and 53 to 63 and rows 96 to 99 were not read beyond their labels, and none of the rows read there was traced further back into Inputs except the success probabilities (Inputs rows 69 to 74). Program costs rows 5 to 36 were read but not traced. The typed government cost figures in Program costs!H21 and H39 cite unpublished work and cannot be checked. The stored results of the Google-only average.weighted formulas (rows 17, 20 to 23, 42, 47 to 50) were checked only through the hand recomputation of rows 19, 25, 46 and 52, which they must satisfy. Did not check Main CEA rows 62 to 109 or Simple CEA beyond the cells that read this unit.",
+  "findings": [
+    "ilc-benefits-h51-age-split-omits-population",
+    "inputs-h11-grant-size-typed-again"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I19:J19",
+      "suspicion": "The state cells use the overall intertemporal factor $H$18 where a state-specific factor would be exact.",
+      "why_dismissed": "Program reach computes only the pooled factor (H82). I19+J19 equals H19 and equals the sum of Program reach row 81, so the overall result is exact; only the split between the two states is approximate, and it is used as a weight in rows 20 to 23 in a way that reproduces I25+J25 = H25."
+    },
+    {
+      "cells": "Main CEA!H46, Main CEA!H44",
+      "suspicion": "The follow-up stream multiplies by H44 (success during the first grant, which already contains the Years 3 to 5 risk) and by row 125's 95% for Years 5 to 7, so the Years 3 to 7 risk enters twice for those years.",
+      "why_dismissed": "The labels of row 42 ('assuming program success during the initial grant period') and of Inputs row 74 describe this conditional structure; it is a modelling approximation, not a wrong reference."
+    },
+    {
+      "cells": "Main CEA!H24, Main CEA!H51",
+      "suspicion": "The decline in avertable mortality (Inputs!H311 = 2.5% x 10 years, H312 = 2.5% x 17 years) is the decline reached at the end of each period but is applied to the benefits of every year, and to morbidity and income benefits as well as mortality.",
+      "why_dismissed": "The notes on Inputs!E311 and E312 set out the calculation as intended, and the row 24 label calls it an unmodelled adjustment; a modelling choice. Each stream reads its own row (311 for the first grant, 312 for the follow-up)."
+    },
+    {
+      "cells": "Main CEA!H57",
+      "suspicion": "The cost of the follow-up grant is multiplied by H44 and H45 but not by H42 and H43, unlike the reach in H46.",
+      "why_dismissed": "H44 and H45 are the chance that the follow-up grant is made at all; H42 and H43 are about whether it then succeeds, and the money is spent either way (Program costs row 33 already allows for funds returned). Consistent with the text in I36."
+    },
+    {
+      "cells": "Main CEA!H13, Main CEA!H38",
+      "suspicion": "H13 applies GiveWell's share to the risk-adjusted budget (30.9 million) not the actual grant (38.8 million); H38 treats the whole follow-up budget as GiveWell's.",
+      "why_dismissed": "The labels say 'expected GiveWell funds spent' and 'budget supported by GiveWell'; H38 sums I36:T36 where Program costs!H3 sums M36:T36, but I36:L36 hold dashes, so the two agree (52052777.67)."
+    },
+    {
+      "cells": "Main CEA!G10, Main CEA!F26:G26, Main CEA!F53:G53",
+      "suspicion": "G10 is tagged 'input' though it reads Program costs; rows 26 and 53 have no unit or type tag.",
+      "why_dismissed": "Imprecise or missing tags only; not reportable."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!H281",
+      "note": "H281 is =average.weighted(8,0.15,10,0.5,12,0.35)*0.00335: the value of a dollar to GiveDirectly is typed as 0.00335, where Inputs!H289 holds 0.0033545 and the neighbouring H283 reads it (=H289*8.2). The two differ by 0.13%, which looks like rounding, so I did not file it; but H281 will not follow a change to H289, and Main CEA rows 33, 60, 81 and 109 divide by H289. For whoever audits Inputs rows 251 to 289."
+    },
+    {
+      "cells": "Program costs!H22, Program costs!H40",
+      "note": "Both are tagged 'calc' but are typed numbers, read by nothing. They equal today H21+H2/'Main CEA'!H19 (2.444811833) and H39+H3*'Main CEA'!H44*'Main CEA'!H45/'Main CEA'!H46 (1.044317355), so they are pasted results that will go stale when reach or budget inputs change. H21 and H39 are also typed under a 'calc' tag, but their notes say the working is unpublished. F21 is =Inputs!F34, an empty cell, where F39 is a typed '$'."
+    },
+    {
+      "cells": "Program reach!M100:M101",
+      "note": "In the follow-up block, Year 5 of the adjusted device rows reads M45 and M46 (Evidence Action's unadjusted Year 5 figures for the first grant, 4272 and 9224), while the first-grant block's own adjusted Year 5 (M49:M50) is lower (3204 and 6918). Main CEA row 41 subtracts the first grant's additional reach from the follow-up block's total, so the Year 5 difference (M121 = 1945616.681 for Andhra Pradesh) is counted as reach of the follow-up grant. I did not work out whether this is intended; it is related to the handoff already left on M49:M50."
+    }
+  ],
+  "feedback": "trace.py --brief on a block that includes label columns stops at 400 cells; tracing H:J only was enough. rows.py prints the notes of every state column of a row, which for Inputs rows 147 and 148 is some 60 near-identical lines; a cap per row would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
