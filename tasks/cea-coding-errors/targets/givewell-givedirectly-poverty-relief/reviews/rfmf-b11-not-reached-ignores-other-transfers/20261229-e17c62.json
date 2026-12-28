@@ -1,0 +1,49 @@
+{
+  "finding": "rfmf-b11-not-reached-ignores-other-transfers",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The row 11 descriptions do need clarification. I traced the two numerators to Country's distinct totals for large transfers and for all programs. The complement of a maximum large-transfer share is a lower bound on the share without a large transfer. It leaves out the 283,935 other Kenyan households in B8. Mozambique's blank D11 lines up with unavailable all-program data, which supports the broader reading, although the model's focus and Country row 34 both support a large-transfer measure. The least assumptive repair is to specify the lower bound and lump-sum scope in A11. If the aim is all GD transfers, switch to row 10.",
+  "impact_check": "With recalc.py setting B11:C11 and E11:F11 to one minus row 10, Kenya falls from 96.74% to 89.23%, Malawi 97.53% to 94.12%, Rwanda 92.94% to 87.03% and Uganda 98.13% to 97.14%. New CEA B66:F66 are unchanged, as is B68 at 3.259245046. A label-only repair leaves every number unchanged.",
+  "evidence": [
+    {
+      "cell": "RFMF!A9",
+      "value": "Max % of households in extreme poverty that could have received a lump-sum GD transfer"
+    },
+    {
+      "cell": "RFMF!A10",
+      "value": "Max % of households in extreme poverty that could have received any GD transfer"
+    },
+    {
+      "cell": "RFMF!A11",
+      "value": "% of households in extreme poverty that have not received transfers"
+    },
+    {
+      "cell": "RFMF!B9",
+      "formula": "=B7/(B6*1000000)"
+    },
+    {
+      "cell": "RFMF!B10",
+      "formula": "=(B7+B8)/(B6*1000000)"
+    },
+    {
+      "cell": "RFMF!B11",
+      "formula": "=1-B9"
+    },
+    {
+      "cell": "Country!B27",
+      "value": 406932
+    },
+    {
+      "cell": "Country!B28",
+      "value": 122997
+    },
+    {
+      "cell": "Country!B34",
+      "formula": "=B28/B33"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
