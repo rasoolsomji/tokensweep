@@ -1,0 +1,41 @@
+{
+  "finding": "leverage-and-funging-b18-weights-are-untreated-children",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The note requires a caseload-weighted share of children who would otherwise go untreated. I reconstructed the fraction directly from child counts to avoid averaging percentages. In Niger it is (54403.01912 + 16590.01191)/(139893.4777 + 62212.54465) = 35.1266%, versus 36.0327% with the selected subgroup as weights. The analogous Nigerian shares are 88.0485% and 88.0925%. Cases or children give the same correct weights because the two groups have the same conversion factor. The separate 10% cost uplift does not account for the extra weighting.",
+  "impact_check": "I substituted SUM(rows 22:23)/SUM(rows 6:7) for the entire untreated fraction while retaining the stated overhead and uplift. B18:C18 changed from 885132.9439 and 999882.5511 to 862874.6408 and 999383.458. Main B99:C99 rose from 10.85888834 and 17.96206413 to 10.88830964 and 17.96254935. Simple F35 fell from 6489.398518 to 6440.139927. Separately subtracting ALIMA's portion inclusive of overhead as in Costs row 10 would give 10.89716434 and 17.99129341, but the allocation of that overhead between payers is less clear and is unnecessary for the weight correction.",
+  "evidence": [
+    {
+      "cell": "Treatment change!B6",
+      "formula": "=B3*B$5"
+    },
+    {
+      "cell": "Treatment change!B7",
+      "formula": "=B4*B$5"
+    },
+    {
+      "cell": "Treatment change!B10",
+      "formula": "=average(Caseload!I13,Caseload!I25)"
+    },
+    {
+      "cell": "Treatment change!B11",
+      "formula": "=average(Caseload!I7,Caseload!I21)"
+    },
+    {
+      "cell": "Treatment change!B22",
+      "formula": "=B18"
+    },
+    {
+      "cell": "Treatment change!B23",
+      "formula": "=B19"
+    },
+    {
+      "cell": "Leverage and funging!B18",
+      "value": 885132.9439
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

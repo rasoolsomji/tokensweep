@@ -1,0 +1,81 @@
+{
+  "id": "ni-cost-b96-retains-evaluation-overhead",
+  "snapshot": "fe3176cec114",
+  "unit": "ni-cost-r0057-r0102",
+  "category": "inconsistent-formula",
+  "cells": [
+    "NI Cost!B96"
+  ],
+  "claim": "The per-state annual cost check subtracts the direct evaluation line from a budget including 15% overhead, leaving $83,295.90 of evaluation overhead that the program-cost calculations remove.",
+  "evidence": [
+    {
+      "cell": "NI Cost!A25",
+      "value": "Evaluation (Pre-Post Test, Process Tracing) - IDinsight"
+    },
+    {
+      "cell": "NI Cost!E25",
+      "value": 555306
+    },
+    {
+      "cell": "NI Cost!A34",
+      "value": "Indirect 15%"
+    },
+    {
+      "cell": "NI Cost!E34",
+      "value": 613922
+    },
+    {
+      "cell": "NI Cost!E35",
+      "value": 4706735
+    },
+    {
+      "cell": "NI Cost!B45",
+      "formula": "=E25+B10"
+    },
+    {
+      "cell": "NI Cost!A96",
+      "value": "NI cost per state, per year"
+    },
+    {
+      "cell": "NI Cost!B96",
+      "formula": "=(E35-E25)/3/2"
+    },
+    {
+      "cell": "NI Cost!B101",
+      "formula": "=B96/B100"
+    },
+    {
+      "cell": "Iron fortification CEA!E5",
+      "formula": "=('NI Cost'!B55-'NI Cost'!B45*1.15)*('NI Cost'!B42/sum('NI Cost'!B42:B43))"
+    },
+    {
+      "cell": "Iron fortification CEA!F5",
+      "formula": "='NI Cost'!E35-'NI Cost'!E25*1.15-E5"
+    },
+    {
+      "cell": "Iron fortification CEA!F142",
+      "formula": "=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1"
+    },
+    {
+      "cell": "VOI!B2",
+      "formula": "='NI Cost'!B45*1.15"
+    }
+  ],
+  "expected": "Subtract 115% of E25 before dividing by six state-years, or average the two program costs on the full CEA tab over three years.",
+  "proposed_fix": [
+    {
+      "cell": "NI Cost!B96",
+      "formula": "=(E35-E25*1.15)/3/2"
+    }
+  ],
+  "explanation": "E35 already includes E34, the indirect charge on all direct costs including the evaluation. B96 explicitly removes the evaluation, so this cannot be a comparison of whole grant budgets. The full model's two state costs sum to E35 minus 1.15 times E25. F142 uses their average per year, and VOI B2 independently assigns the same 15% markup to evaluation. The excess in the check is exactly 15% of E25 divided by six. A rough comparison might deliberately leave indirect costs fixed, but the three explicit allocations elsewhere and lack of any note about a different treatment favor an omitted multiplier.",
+  "impact": {
+    "size": "small",
+    "basis": "No change to headline outputs. Recalc with (E35-E25*1.15)/3/2 reduced B96 from 691904.8333 to 678022.1833 and the comparison B101 from 1.282888545 to 1.257148166 (-2.01%). Taking the annual average of E5 and F5 independently gave the same amounts. Nothing reads B101. Full E144:F144 stayed 10.85196934 and 10.83129203, Simple B66:C66 stayed 10.84770698 and 10.69652088 and VOI B11 stayed 0.287273633."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
