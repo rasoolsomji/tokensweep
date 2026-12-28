@@ -1,0 +1,29 @@
+{
+  "finding": "program-reach-i243-halves-every-scenario",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently (a repeat find by the model that wrote the finding). While auditing unit program-reach-r0135-r0190, the target-population rows 139:190 that these formulas read, I listed every formula that reads those rows and saw that the MVS rows of six states carry /2 in all four scenario terms where the SVS rows of the same six states carry it only in the second term. I had also read the note on Inputs!E86 by then. Only afterwards did I run unit.py --leads (nothing is filed on rows 135:190) and list the target's findings, where this record's name showed it was already filed. What I checked myself: (1) By script over the cells file, every cell I:T of rows 210:261: each row holds one pattern across I:T. The twenty group 2 SVS rows have no /2. The six SVS rows 217:220, 231 and 233 have population/2 only in the term multiplied by row 196 and $H$207 (Scenario 2). The twenty group 2 MVS rows multiply the population by $H$204 and have no /2. The six MVS rows 243:246, 257 and 259 have population/2*$H$204 in all four terms. (2) The six states (Kerala, Uttarakhand, Maharashtra, Himachal Pradesh, Punjab, Tripura) are the columns R:U, AF and AH that carry the separate group 1 formulas in Inputs rows 88:94, 97:103 and 106:112, and they are the rows here that read rows 196, 200 and 202 instead of 197, 201 and 203. (3) The note on Inputs!E86 is the only stated reason for a halving and confines it to Scenario 2: three of the six states scale to 40% and three to 7.5%, the two rates are added to 47.5% and 'then divide by 2 in our program reach estimates'. The notes on Inputs!E95 (Scenario 3, group 1 scales to 40%) and Inputs!E104 (Scenario 4, group 1 scales to 50%) give one rate for all of group 1 and mention no halving. (4) The /2 is not the MVS discount: that is $H$204 (=Inputs!H117, 0.5, 'Adjustment for reduced effect of Evidence Action's support on scale-up of ILC in MVS sites'), already present in every term of all 26 MVS rows. (5) From my own unit: the rows these formulas read (172:175, 186, 188) hold the plain MVS target population of each state, equal cell for cell to rows 32:36 of that state's column, exactly as the SVS rows 146:149, 160 and 162 equal rows 27:31. Nothing upstream is doubled for group 1 states, so there is nothing for an extra halving to undo. (6) The first term is multiplied by $H$193 = 0, so only the Scenario 3 and Scenario 4 terms are affected. (7) The description in Program reach!I136 lists three adjustments (slower scale-up, reduced impact at MVS sites, two instead of three states) and no halving of group 1 MVS populations. I could not construct a reading under which Scenarios 3 and 4 are to be halved at MVS sites but not at SVS sites. The proposed formulas are the SVS construction with $H$204 kept, which is the fix I would propose.",
+  "impact_check": "My own recalc.py runs. Run 1, rows 243:246, 257 and 259 (I:T) set to the formula with /2 only in the Scenario 2 term: Program reach!H243 3516842.766 -> 5149812.672, H244 532412.0864 -> 779733.9481, H245 1289547.959 -> 1888582.823, H246 1452976.008 -> 2127928.25, H257 1643728.04 -> 2407290.493, H259 23377.42887 -> 34235.55205 (each about +46.5%); Program reach!H262 130350402 -> 134279101.5 (+3.01%); H268 0.9546883172 -> 0.9547558231; H269 0.7444007197 -> 0.7449220883; Program reach!R4 6082307.002 -> 7715276.908. In that run Main CEA!H4 moved only 6.880379686 -> 6.885685467 because the TRANSPOSE in Main CEA!K66 keeps its stored values. Run 2, the same with Main CEA!R66, S66, T66, U66, AF66 and AH66 also set to the six new values: Main CEA!H66 34151267.89 -> 38079967.34 (+11.5%); Main CEA!H70 60213534.94 -> 62076175.34 (+3.09%); Main CEA!H4 6.880379686 -> 6.950144908 (+1.01%); Main CEA!H6 21.63925431 -> 21.70901953 (+0.322%); Main CEA!H2, H3 and H5 unchanged. These agree with the finding's figures. On the size label: the total moves by 0.32% (small) and the one benefit stream concerned by 1.01%.",
+  "evidence": [
+    {
+      "cell": "Program reach!I246",
+      "formula": "=(product(I175/2*$H$204,$H$193,$H$206)+product(I175/2*$H$204,I$196,$H$207)+product(I175/2*$H$204,I$200,$H$208)+product(I175/2*$H$204,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I220",
+      "formula": "=(product(I149,$H$193,$H$206)+product(I149/2,I$196,$H$207)+product(I149,I$200,$H$208)+product(I149,I$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!I175",
+      "formula": "=transpose(U32:U36)"
+    },
+    {
+      "cell": "Program reach!H204",
+      "formula": "=Inputs!H117"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
