@@ -1,0 +1,37 @@
+{
+  "finding": "cea-rwanda-b102-npv-skips-delay",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot without reading other reviews. In CEA (Rwanda) the growth method lays its timeline out by year in row 99 (B = year 1 to AL = year 37). Row 102, the yearly economic effect, has formulas only from F (year 5) on: B102:E102 are empty, F102 is a numeric 0 and G102 (year 6) is the first gain, which matches the four-year delay in B95. The total in B106 is =NPV($B$58,102:102). NPV skips empty cells, so the first value it sees, F102, is treated as period 1 and every later gain is discounted four years less than its printed year. The stored result confirms it: with numeric zeros in B102:E102 the total is 184,223,314, and the stored 215,515,221 is exactly 1.04^4 (1.169859) times that. CEA (SSA) has the same layout two rows lower (F104 is the first formula, B108 is the NPV). I looked for a reason the growth stream might be meant to be discounted from year 5: none is given, the cost side it is divided by (B105 = B87) is discounted from year 1, and the other method in the same tab handles its own waiting period with typed zeros (B74:I74 are 0 before the first income gain in J74) so that NPV over row 74 counts the wait. The blank cells look like an oversight of how NPV treats blanks, not a choice. The proposed fix (numeric zeros in the four blank cells of each tab) is the right one. While here I noticed that row 101, which row 102 is built on, has formulas in B101:E101 that contain #REF! or read a text cell and fall back to the base income through IFERROR; they return the right value for the delay years, so I only mention it.",
+  "impact_check": "My own recalc.py run with CEA (Rwanda)!B102:E102 and CEA (SSA)!B104:E104 set to 0: CEA (Rwanda)!B106 215515221.1 -> 184223314.3 (-14.5%), CEA (SSA)!B108 730695735.3 -> 624601776.9 (-14.5%); Summary!B4:D4 25.18879301, 57.00521083, 41.09700192 -> 24.34419783, 55.03692521, 39.69056152 (-3.35%, -3.45%, -3.42%); Summary!B5:D5 52.36729932, 46.30678643, 49.33704288 -> 54.17295397, 47.95258246, 51.06276822 (+3.45%, +3.55%, +3.5%). These equal the finding's figures; 'moderate' is right.",
+  "evidence": [
+    {
+      "cell": "CEA (Rwanda)!B106",
+      "formula": "=NPV($B$58,102:102)"
+    },
+    {
+      "cell": "CEA (Rwanda)!F102",
+      "formula": "=F101-$B94"
+    },
+    {
+      "cell": "CEA (Rwanda)!B95",
+      "formula": "=ROUNDUP(B14/2,0)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B74",
+      "value": 0
+    },
+    {
+      "cell": "CEA (Rwanda)!B77",
+      "formula": "=NPV($B$59,$74:74)"
+    },
+    {
+      "cell": "CEA (SSA)!F104",
+      "formula": "=F103-$B96"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
