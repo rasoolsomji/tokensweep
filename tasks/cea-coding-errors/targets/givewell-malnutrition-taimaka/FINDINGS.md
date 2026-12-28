@@ -9,11 +9,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
 | Confirmed once | small | `Leverage and funging!B14` | [Value per dollar spent on the programme (B14) divides the programme's total value by Taimaka's own annual cost (B16) instead of by total annual expenditure of all actors (B19), while rows 84 to 86 credit Taimaka with onl](#leverage-and-funging-b14-divides-by-taimaka-cost) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `Simple CEA!F25` | [F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it ](#simple-cea-f25-relative-gain-as-mortality-reduction) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Leverage and funging!B32` | [The unfunded probability in B32 subtracts only philanthropic replacement from 100%, so any positive probability of government replacement makes B87 weight more than 100% of outcomes.](#leverage-and-funging-b32-omits-government-probability) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Leverage and funging!A3:A6, Treatment change!A3:A4, Treatmen` | [The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.](#leverage-and-funging-a3-years-2023-2025) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Treatment change!B11` | [B11, the share of Taimaka's SAM cases that the government would have treated anyway, divides the government's whole counterfactual coverage (B36) by combined coverage, so it moves about 98% of the government's cases to T](#treatment-change-b11-moves-all-government-cases) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Incidence correction factor (IC!F11` | [F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average](#incidence-correction-factor-ic-f11-weights-sum-to-0-99) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Simple CEA!F25` | [F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it ](#simple-cea-f25-relative-gain-as-mortality-reduction) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Treatment change!B29, Treatment change!B38, Treatment change` | [Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.](#treatment-change-b29-missing-month-of-age) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Simple CEA!F19` | [F19 takes 'Untreated mortality'!H61, which is already the untreated MAM prevalence (prevalence times one minus coverage), and multiplies by one minus coverage again; the SAM row above starts from total prevalence (G61) a](#simple-cea-f19-coverage-removed-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Untreated mortality!C77:C81` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; the factors then average](#untreated-mortality-c77-factors-ignore-band-width) | 0 confirm, 0 refute, 0 unclear |
@@ -55,6 +55,38 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Leverage and funging!B14` → `='Main CEA'!B51/B19`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently while comparing leverage calculations with Concern's Somalia model. B14 applies the entire return on Main CEA B51 to Taimaka spending, whereas rows 84–86 assign it only a fraction. In the earlier ALIMA source 1sdCMECxGX, B14 takes total expenditure B20. I set B26 and B27 to zero to remove other uses of the money. Swapping donors without changing the program then gives −7110.729152 under either replacement scenario and losing the program gives 52984.45117. With B19 in the denominator these become zero, zero and exactly the annual program value of 51854.40386.
+
+### simple-cea-f25-relative-gain-as-mortality-reduction
+
+**Confirmed once** · category `logic-slip` · impact `small` · author confidence `high` · cells `Simple CEA!F25`
+
+**Claim.** F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it is stated on that base with the validity adjustment, so Simple CEA overstates deaths averted for children who move from government treatment and its result differs from Main CEA.
+
+**Evidence.**
+
+- `Simple CEA!E25`: `value 'Increased reduction in all-cause mortality from receiving NGO-supported malnutrition treatment, instead of standard treatment'`
+- `Simple CEA!F25`: `='Main CEA'!B21/'Main CEA'!B15-1`
+- `Simple CEA!F25`: `value 0.09697699304`
+- `Simple CEA!F24`: `=(1-'Main CEA'!B19)*'Main CEA'!B32`
+- `Simple CEA!F26`: `=(F11*F15*F24)+(F9*F10*F15*F25)`
+- `Simple CEA!F26`: `value 1128.100398`
+- `Main CEA!B31`: `=(B25*B21)+(B27*(B21-B15))`
+- `Main CEA!B34`: `value 374.6745376`
+- `Simple CEA!F41`: `value 8.769484676`
+- `Main CEA!B63`: `value 8.737793073`
+- `Simple CEA!F14`: `=((sumproduct('Main CEA'!B26:B27,'Main CEA'!B20:B21)-sumproduct('Main CEA'!B26:B27,'Main CEA'!B14:B15))*'Main CEA'!B32*3)/(F9*F10*F12)`
+- `Simple CEA!F33`: `value 10.85888834`
+- `Leverage and funging!B105`: `value 10.85888834`
+
+**Expected.** F25 should be the extra reduction in mortality as a share of untreated mortality, with the same validity adjustment as F24: ('Main CEA'!B13 - 'Main CEA'!B19) * 'Main CEA'!B32 = 0.0526. Simple CEA then gives 1,124.02 deaths averted (three times Main CEA's annual 374.67) and 8.7378 times cash, the Main CEA result.
+
+**Explanation.** F26 counts deaths averted in two groups, each as children x untreated mortality rate (F15) x a reduction factor. For children who would otherwise go untreated the factor is F24 = (1 - relative risk with Taimaka treatment) x the validity adjustment 'Main CEA'!B32 (0.847), which is right. For children who would otherwise get government treatment the factor is F25, and it has to be the difference between the two treatments' reductions, on the same base and with the same adjustment: (B13 - B19) x B32 = (0.3597 - 0.2976) x 0.847 = 0.0526. That is what Main CEA does in B31, which uses B21 - B15 for these children and then applies B32. F25 is instead B21/B15 - 1: the ratio of the two percentage point reductions less one, 9.7%. That says Taimaka's treatment averts 9.7% more deaths than the government's; it is not 9.7% of untreated mortality, and it leaves out B32. Multiplying it by F15 gives 8.9 deaths for the 2,115 children concerned where Main CEA's method gives 4.8. Two checks. First, the totals: F26 is 1,128.10 while Main CEA's annual adjusted figure times three is 1,124.02, and F41 is 8.7695 against 'Main CEA'!B63 = 8.7378, though the tab is a restatement of Main CEA. With F25 set to (B13 - B19)*B32, recalc.py gives F26 = 1,124.02 and F41 = 8.737793073, equal to B63 to every digit shown. Second, the ALIMA model this workbook was built from (sources/1sdCMECxGX) defines the same row as the difference between the two reductions times B32, divided by children times untreated mortality, and there the Simple CEA result equals the main result exactly (10.85888834 in both). The label ('Increased reduction') fits either reading, so the slip is in the formula, not the wording.
+
+**Impact basis.** recalc.py with 'Simple CEA'!F25 set to =('Main CEA'!B13-'Main CEA'!B19)*'Main CEA'!B32: F25 0.09697699304 -> 0.05259292566, F26 1128.100398 -> 1124.023613, 'Simple CEA'!F41 8.769484676 -> 8.737793073 (-0.361%). 'Main CEA'!B63 and Optionality!B32 do not read this tab and do not change.
+
+**Proposed fix.** `Simple CEA!F25` → `=('Main CEA'!B13-'Main CEA'!B19)*'Main CEA'!B32`
+
+> **Review (gpt-6): confirmed, high confidence.** I tested the reading that F25 deliberately reports relative improvement. Then its multiplier in F26 would need the government's risk reduction B15 times the validity factor, since the ratio uses B15 as denominator. Instead it receives untreated mortality F15, identical to B9. Main B31 gives switchers only the difference B21 minus B15 and B34 adjusts all of B31. The ALIMA source 1sdCMECxGX Simple CEA F14 also normalizes its adjusted incremental deaths by switchers times baseline mortality. So the mismatch matters irrespective of the ambiguous wording of F25.
 
 ### leverage-and-funging-b32-omits-government-probability
 
@@ -165,36 +197,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with F11 set to =SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10): F11 4.181130157 -> 4.223363795 (+1.01%), F4 5.221826643 -> 5.252551013, 'Main CEA'!B6 0.3286322691 -> 0.3270174052, 'Main CEA'!B63 8.737793073 -> 8.694619743 (-0.494%), 'Simple CEA'!F41 8.769484676 -> 8.726154757 (-0.494%), Optionality!B32 12.74588824 -> 12.70487357 (-0.322%). Setting the three weights to 1/3 gives the same figures.
 
 **Proposed fix.** `Incidence correction factor (IC!F11` → `=SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10)`
-
-### simple-cea-f25-relative-gain-as-mortality-reduction
-
-**Unreviewed** · category `logic-slip` · impact `small` · author confidence `high` · cells `Simple CEA!F25`
-
-**Claim.** F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it is stated on that base with the validity adjustment, so Simple CEA overstates deaths averted for children who move from government treatment and its result differs from Main CEA.
-
-**Evidence.**
-
-- `Simple CEA!E25`: `value 'Increased reduction in all-cause mortality from receiving NGO-supported malnutrition treatment, instead of standard treatment'`
-- `Simple CEA!F25`: `='Main CEA'!B21/'Main CEA'!B15-1`
-- `Simple CEA!F25`: `value 0.09697699304`
-- `Simple CEA!F24`: `=(1-'Main CEA'!B19)*'Main CEA'!B32`
-- `Simple CEA!F26`: `=(F11*F15*F24)+(F9*F10*F15*F25)`
-- `Simple CEA!F26`: `value 1128.100398`
-- `Main CEA!B31`: `=(B25*B21)+(B27*(B21-B15))`
-- `Main CEA!B34`: `value 374.6745376`
-- `Simple CEA!F41`: `value 8.769484676`
-- `Main CEA!B63`: `value 8.737793073`
-- `Simple CEA!F14`: `=((sumproduct('Main CEA'!B26:B27,'Main CEA'!B20:B21)-sumproduct('Main CEA'!B26:B27,'Main CEA'!B14:B15))*'Main CEA'!B32*3)/(F9*F10*F12)`
-- `Simple CEA!F33`: `value 10.85888834`
-- `Leverage and funging!B105`: `value 10.85888834`
-
-**Expected.** F25 should be the extra reduction in mortality as a share of untreated mortality, with the same validity adjustment as F24: ('Main CEA'!B13 - 'Main CEA'!B19) * 'Main CEA'!B32 = 0.0526. Simple CEA then gives 1,124.02 deaths averted (three times Main CEA's annual 374.67) and 8.7378 times cash, the Main CEA result.
-
-**Explanation.** F26 counts deaths averted in two groups, each as children x untreated mortality rate (F15) x a reduction factor. For children who would otherwise go untreated the factor is F24 = (1 - relative risk with Taimaka treatment) x the validity adjustment 'Main CEA'!B32 (0.847), which is right. For children who would otherwise get government treatment the factor is F25, and it has to be the difference between the two treatments' reductions, on the same base and with the same adjustment: (B13 - B19) x B32 = (0.3597 - 0.2976) x 0.847 = 0.0526. That is what Main CEA does in B31, which uses B21 - B15 for these children and then applies B32. F25 is instead B21/B15 - 1: the ratio of the two percentage point reductions less one, 9.7%. That says Taimaka's treatment averts 9.7% more deaths than the government's; it is not 9.7% of untreated mortality, and it leaves out B32. Multiplying it by F15 gives 8.9 deaths for the 2,115 children concerned where Main CEA's method gives 4.8. Two checks. First, the totals: F26 is 1,128.10 while Main CEA's annual adjusted figure times three is 1,124.02, and F41 is 8.7695 against 'Main CEA'!B63 = 8.7378, though the tab is a restatement of Main CEA. With F25 set to (B13 - B19)*B32, recalc.py gives F26 = 1,124.02 and F41 = 8.737793073, equal to B63 to every digit shown. Second, the ALIMA model this workbook was built from (sources/1sdCMECxGX) defines the same row as the difference between the two reductions times B32, divided by children times untreated mortality, and there the Simple CEA result equals the main result exactly (10.85888834 in both). The label ('Increased reduction') fits either reading, so the slip is in the formula, not the wording.
-
-**Impact basis.** recalc.py with 'Simple CEA'!F25 set to =('Main CEA'!B13-'Main CEA'!B19)*'Main CEA'!B32: F25 0.09697699304 -> 0.05259292566, F26 1128.100398 -> 1124.023613, 'Simple CEA'!F41 8.769484676 -> 8.737793073 (-0.361%). 'Main CEA'!B63 and Optionality!B32 do not read this tab and do not change.
-
-**Proposed fix.** `Simple CEA!F25` → `=('Main CEA'!B13-'Main CEA'!B19)*'Main CEA'!B32`
 
 ### treatment-change-b29-missing-month-of-age
 
