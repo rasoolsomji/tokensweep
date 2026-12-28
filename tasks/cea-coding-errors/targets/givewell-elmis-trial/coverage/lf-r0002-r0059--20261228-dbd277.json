@@ -1,0 +1,51 @@
+{
+  "unit": "lf-r0002-r0059",
+  "snapshot": "7f5f97712b0c",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py's output with its notes and mechanical leads, then the rest of the tab (rows 61 to 103, with rows.py, lines cut at 900 characters) and the CEA tab's view (lines cut at 1,200 characters), to see what the unit feeds. Cross-tab references: trace.py --brief on LF rows 2, 3, 7 and 43 and on CEA row 40; LF columns H to V read CEA columns B to P in order (row 2 returns the 15 CEA headings in sequence), row 3 reads CEA row 41, row 7 reads CEA row 8, row 43 reads CEA row 38 (value per dollar before the leverage and funging adjustment, which is what CEA row 41 then applies the adjustment to), and CEA row 40 reads LF row 103 of the matching column. In-tab references: trace.py --brief on rows 15, 18 to 20, 23, 24, 32, 37 and 53 to 59, and full trace.py on H3, H24, H35, H36, H37, H38, H46 and H47 to see what reads them; every row has one formula pattern across H to V and each cell reads its own column. Probabilities and shares, by a read-only script over the snapshot's cells file: rows 10 to 12 add to 1 in each of the 15 columns, rows 29 to 31 are each between 0 and 1 and row 32 (1 minus their sum) is 0 in each column, and recalc.py with row 31 set to 0.7 moves rows 32 and 88 to 0.1 in the three columns watched, so the residual does reach scenario 4; every typed row in the unit holds a single value in all 15 columns. Actor against counterfactual value: scenario 1 (rows 53 to 55) multiplies the amount domestic governments would shift by row 46 (domestic governments), and, outside the unit, row 65 uses row 47 (other philanthropic actors) and rows 74 and 84 use row 46 for government spending. Recomputation: the same script recomputed, for all 15 columns, rows 3, 7, 15, 18 to 20, 23, 24, 32, 37, 43 and 53 to 59 from the typed inputs and CEA rows 8, 38 and 41, and carried on through rows 63 to 103 to CEA row 40; the stored values agree to within 7 parts in 100 million (the largest gaps are in cells that are small differences of large numbers, which is what ten stored digits allow). Typed values: whence.py on row 46 (output read for H to M; the row holds one value) and on H47. Row 46 (0.005057) is the cited row F49 of the cited workbook (0.00505715056) rounded, a difference of 0.003%; row 47 (0.015433) equals Overall!C15 of the workbook its note links. Sister models: read the formulas of rows 1 to 125 of the LeverageFunging tab of the insecticide-treated nets model in sources/ (lines cut at 420 characters), and for the SMC, vitamin A and New Incentives models only the rows for total and per-actor spending, upstream and downstream spending, the scenario amounts, the value lines and the probability lines (by grep), plus rows 36 to 39 of the SMC tab. Ran unit.py --leads (no handoffs, no findings on these rows), pick.py --existing on LF!A2:V59 (none) and the review picker for this target (nothing to review).",
+  "not_checked": "The typed guesses in rows 10 to 12, 29 to 31, 35, 36 and 38 were not compared with any source: none is cited for them, the note on A26 calls the scenario estimates rough guesses, and whence.py on H10 returned over 1,500 coincidental matches of 0.7; I ran it on the other rows as well but its output was cut off before I read it, so treat those rows as not searched. Whether 70/5/25 cost shares and the malaria, vitamin A and immunisation figure in row 46 are the right choices for this programme is judgement and was not examined. CEA row 8 (the cost that row 7 copies) and CEA row 38 were checked only as the right cells to copy; their own values belong to the CEA unit. Rows 61 to 103 were recomputed arithmetically and read, but not audited reference by reference; they are another unit. The source workbooks behind rows 46 and 47 were read only at the cited rows.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "LF!H38:V38",
+      "suspicion": "The entered proportion of the programme that would still occur in scenario 4 (0%, tagged as an input) is read by no formula; row 83 takes all of row 20 regardless, where scenario 3's row 73 uses H20*(1-H37).",
+      "why_dismissed": "A programme that goes unfunded has 0% still occurring by definition, so this is a structural constant and not an input the authors would revise, and the formulas assume exactly 0. In all four sister models the scenario 4 amount is likewise the whole of government spending with no proportion applied, and in the nets model, where I traced them, the proportion rows for scenarios 1, 2 and 4 are read by nothing. recalc.py with H38:V38 set to 0.5 leaves VOI!B41, CEA!B41:D41 and LF!H103:J103 unchanged, as expected."
+    },
+    {
+      "cells": "LF!H53:V53",
+      "suspicion": "Row 53 is =H18*H35 (and row 63 outside the unit is =H18*H36), whereas all four sister models set the amount shifted to the grantee's whole spending (=I19 and the like); the nets model, the one I traced, leaves the proportion rows unread.",
+      "why_dismissed": "The authors entered 50% and 75% here and wired them in, which reads as a deliberate change to the template: the label is the amount of spending the other actor would shift, and only part of the programme is replaced in these scenarios. No note says otherwise. For scale only: putting the template form back (rows 53 and 63 set to =H18) moves VOI!B41 from 7.267173734 to 7.471798256 and CEA!B41:P41 by between -7.6% and +14.8%."
+    },
+    {
+      "cells": "LF!H57:H59",
+      "suspicion": "For the Laos trial column the funging scenario raises value (H57 = 2044.484001, positive), which looks like a sign error next to the negative values in columns I to V.",
+      "why_dismissed": "The sign follows from the inputs: the trial's value per dollar (H43 = 0.003080724194) is below the counterfactual value of government spending (H46 = 0.005057), so displacing government money is a gain under the model's own logic. The formulas are the same in every column and the same as the sister models' main adjustment. In row 67, outside the unit, columns H, I, J and V are positive for the same reason against row 47."
+    },
+    {
+      "cells": "LF!H3:V3",
+      "suspicion": "Rows 3 and 24 are calculated and read by nothing; a later formula might have been meant to read them.",
+      "why_dismissed": "Row 3 is a display copy of the final result, as its label says. Row 24 equals row 20, and rows 73 and 83 read row 20 directly; the nets sister model does the same (its scenario rows read the government spending row, not the downstream row)."
+    },
+    {
+      "cells": "LF!H58:V58",
+      "suspicion": "Mechanical lead: row 58 reads row 29 although rows 68, 78 and 88 carry the same label.",
+      "why_dismissed": "Row 58 sits in the scenario 1 block and reads scenario 1's probability; rows 68, 78 and 88 read rows 30, 31 and 32 in turn. F58 copies the unit text from F29."
+    },
+    {
+      "cells": "LF!H46:V46",
+      "suspicion": "Typed 0.005057 against 0.00505715056 in the cited workbook.",
+      "why_dismissed": "Rounding of an entered value (0.003%), and the sister models type the same rounded figure."
+    },
+    {
+      "cells": "LF!F43",
+      "suspicion": "Row 43 is tagged UoV but holds units of value per dollar; rows 46 and 47 likewise.",
+      "why_dismissed": "An imprecise unit tag; the labels say per dollar and the formulas treat them so."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "new.py followed by --help creates a record instead of printing usage (harmless here, since I wanted the record). whence.py on a row of identical typed values prints the same block once per cell; one block per distinct value would be easier to read, and would have kept the output for the other rows from being cut off.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
