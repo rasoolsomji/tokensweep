@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 782 of 1392 |
+| Units audited at least once | 784 of 1392 |
 | Units audited by two model families | 353 of 1392 |
-| Findings | 582 |
+| Findings | 584 |
 | Confirmed twice | 70 |
 | Confirmed once | 331 |
 | Disputed | 25 |
 | Refuted | 3 |
-| Unreviewed | 153 |
+| Unreviewed | 155 |
 
 ## Models
 
@@ -31,7 +31,7 @@ Cost-effectiveness models.
 | [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 3 of 4 | 0 of 4 | 2 | 0 of 2 |
 | [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 2 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`givewell-family-planning-outreach`](givewell-family-planning-outreach/README.md) | GiveWell, Family planning mobile outreach program BOTEC / CEA, 2026 (public) | 1 | 4 of 4 | 1 of 4 | 0 | 0 of 0 |
-| [`givewell-gavi-malaria-vaccines`](givewell-gavi-malaria-vaccines/README.md) | GiveWell, CEA of malaria vaccine procurement for 2026 malaria vaccine grant to Gavi, November 2026 (public) | 1 | 14 of 23 | 0 of 23 | 9 | 0 of 9 |
+| [`givewell-gavi-malaria-vaccines`](givewell-gavi-malaria-vaccines/README.md) | GiveWell, CEA of malaria vaccine procurement for 2026 malaria vaccine grant to Gavi, November 2026 (public) | 1 | 15 of 23 | 0 of 23 | 10 | 0 of 10 |
 | [`givewell-givedirectly-poverty-relief`](givewell-givedirectly-poverty-relief/README.md) | GiveWell, CEA of GiveDirectly's Cash for Poverty Relief program, 2024 (public) | 1 | 17 of 25 | 0 of 25 | 8 | 0 of 8 |
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 20 of 20 | 36 | 15 of 36 |
 | [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 11 of 17 | 0 of 17 | 8 | 0 of 8 |
@@ -46,7 +46,7 @@ Cost-effectiveness models.
 | [`givewell-tb-household-contacts`](givewell-tb-household-contacts/README.md) | Community-based TB household contact management in India (public) | 1 | 13 of 14 | 1 of 14 | 4 | 0 of 4 |
 | [`givewell-unfpa-contraceptives`](givewell-unfpa-contraceptives/README.md) | UNFPA Supplies Partnership - CEA - February 2026 (public) | 1 | 4 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 18 of 18 | 18 of 18 | 16 | 0 of 16 |
-| [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 9 of 19 | 1 of 19 | 10 | 0 of 10 |
+| [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 10 of 19 | 1 of 19 | 11 | 0 of 11 |
 | [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 17 of 31 | 0 of 31 | 14 | 0 of 14 |
 | [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 0 of 16 | 0 of 16 | 0 | 0 of 0 |
