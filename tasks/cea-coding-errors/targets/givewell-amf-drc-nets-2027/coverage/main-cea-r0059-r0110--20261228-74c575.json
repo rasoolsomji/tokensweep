@@ -1,0 +1,67 @@
+{
+  "unit": "main-cea-r0059-r0110",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read the whole unit listing (rows 59 to 110) and ran trace.py --brief on every formula row (61 to 72, 77 to 84, 86 to 96, 98 to 110, columns E to AH): each reference lands on the row its label calls for and in its own column or the $-fixed column H; no reference is flagged as landing under a different heading. Checked $ anchoring ($H$84 in rows 88, 92, 96; $H84 in row 106), the three-row averages in rows 106 and 109, and the arithmetic of rows 66/69/72, 79, 82, 84, 100, 102, 104, 107, 108 and 110 against their labels. Ran trace.py on column K of every per-location row and column H of rows 77 to 84 to see what reads them: every row is read by the next step, by Simple CEA rows 14 to 16 and 41, or by Main CEA rows 115, 120, 126, 127, 149 and 162; none is unread. Compared rows 59 to 110 with the general nets model (targets/givewell-itn-2026) cell by cell with a read-only script that matches columns by their headings in rows 2 and 3: the only differences are I99 (typed here, a formula there) and row 106 in I:AE (rewritten here; AF:AH unchanged). Did the same for Inputs rows 34, 35 and 158 to 164: in the columns both models have, only I162, J162, K162 and U162 differ in value. The only typed number in the unit is I99. Behind the rows that copy other tabs I read Coverage rows 56 to 90, 'Insecticide resistance' rows 36 to 69, 'Malaria mortality' rows 22 to 42 and Inputs rows 33 to 35, 111 to 116 and 156 to 164 with their notes, and ran trace.py on Inputs rows 34, 35 and 158 to 164 for unread cells (only I162, already filed, and the empty V35:AH35). Ran whence.py on Inputs!I163:AH163, Inputs!I164:AH164, Inputs!I162 and Main CEA!I99. Inputs!H158 (0.45) agrees with its note (rate ratio 0.55). After my own pass, ran unit.py --leads: no handoffs; one finding already filed (I99), which I reviewed as a repeat find.",
+  "not_checked": "The tabs behind the copied rows were read, not audited: I did not trace Coverage rows 71, 80, 85, 90 or 18, 'Insecticide resistance' rows 42 to 44 and 67 to 69, or 'Malaria mortality' rows 28 and 42 reference by reference beyond what is noted above. Typed values on the Inputs tab in rows 34, 35 and 162 cite unpublished analyses and could not be checked against a source. I did not open the cited sources for rows 158 to 161 beyond the quotations in their notes. The readers of this unit (Simple CEA rows 14 to 16, Main CEA rows 115 to 127) were read but not checked.",
+  "findings": [
+    "main-cea-af106-old-resistance-formula",
+    "coverage-p67-typed-over-inputs-dash"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!V63:AH63, Main CEA!V66:AH66, V69:AH69, V72:AH72",
+      "suspicion": "Row 63 (adjustment for speeding up campaigns) is empty in V:AH and rows 66, 69 and 72 drop the (1+row 63) term in those columns.",
+      "why_dismissed": "Inputs!V35:AH35 are empty too, the general nets model has the same split at the first single-state column, and an empty cell would count as 0, so the result is the same with or without the term."
+    },
+    {
+      "cells": "Main CEA!I106:AH106",
+      "suspicion": "Row 106 multiplies the effect at full effective coverage (H84) by the plain share sleeping under nets (row 105) with no reduction for worn nets. This is filed for the general nets model as main-cea-i106-raw-use-as-effective-coverage and confirmed there by two other models.",
+      "why_dismissed": "Not filed here, as the more cautious choice: I did not notice it in my own pass and only saw it in the sister target's records afterwards, and in this workbook the row carries a note (V106, Y106, AC106, AE106) calling the calculation 'an uncertain and imperfect way of trying to capture the expected reduction in malaria mortality associated with existing nets', which a reviewer could read as acknowledging it. The formula is the same construction as in the general model apart from the PBO change. For size: recalc.py with *Coverage!I58 appended to the row 106 formulas gives Main CEA!I239 11.69648357 -> 10.55598954 (-9.75%), J239 -12%, K239 15.47104338 -> 12.62116611 (-18.4%), L239 -18%, M239 -17.3%. A maintainer may want the sister finding carried over."
+    },
+    {
+      "cells": "Main CEA!E108",
+      "suspicion": "The label says 'in the absence of an ITN distribution' but row 108 (=I55*I107) gives deaths with no nets at all; filed for the general nets model as main-cea-e108-no-nets-not-no-distribution.",
+      "why_dismissed": "Not filed here: I read the label without objecting in my own pass, the number is the one row 110 needs (deaths with no nets times the reduction from the added coverage), and I am not sure enough that a reader is misled."
+    },
+    {
+      "cells": "Main CEA!I110:AH110",
+      "suspicion": "A 3 is typed into =I108*I109*3.",
+      "why_dismissed": "Row 109 is the average annual reduction over the three years after a distribution (rows 88, 92, 96), so the 3 is the number of years; the general model has the same formula."
+    },
+    {
+      "cells": "Main CEA!I66:AH66, I69:AH69, I72:AH72",
+      "suspicion": "The routine-channel age adjustment (row 62) is applied to the whole increase in coverage (after minus before), not only to the routine part of the counterfactual.",
+      "why_dismissed": "Same in every column and in the general model, and Simple CEA row 16 applies it the same way; a modelling choice."
+    },
+    {
+      "cells": "Inputs!Q163",
+      "suspicion": "The vaccine adjustment for the Nigerian PMI states (-0.107855) is identical to the two DRC provinces (L163, M163).",
+      "why_dismissed": "whence.py finds -0.107854902 in row 127 of the cited vaccine analysis (sources/1dNqYgIXoP, 'Vaccine adjustment for SMC CEA') in thirteen columns, so it is a value that analysis gives for many locations, copied as cited."
+    },
+    {
+      "cells": "Main CEA!G83, G87, G91, G95",
+      "suspicion": "G83 is typed 'input' where its neighbours pull the tag from Inputs; G87, G91, G95 show 'calc' (pulled from the Insecticide resistance tab) for rows that the Key would tag 'supp'.",
+      "why_dismissed": "Imprecise type tags only; not reportable."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!N164",
+      "note": "Ghana's baseline share sleeping under nets is 0.53928, identical to five decimals to Zambia's (Inputs!U164); no other column shares the value. Ghana is a column this workbook adds to the general model, where Zambia already had 0.53928. whence.py finds no source cell for it; the public IHME workbook the row's note links (sources/1Egi812gFK) has neither Ghana nor Zambia, and the row cites an unpublished update. It may be Zambia's figure left in a copied column. It feeds Main CEA!N105 and N106."
+    },
+    {
+      "cells": "Malaria mortality!J38",
+      "note": "Côte d'Ivoire's cell in row 38 ('Proportion of counterfactually distributed nets distributed in areas where SMC is implemented', tagged calc) is a typed 0.2 with no note; K38:AH38 are a formula and I38 (Chad, typed 1) has a note explaining it. The general nets model has the same typed 0.2. Filling the row's formula into J38 gives #VALUE! in recalc.py (J38, Main CEA!J101 and J239), because Inputs!J141 and J142 are empty where the other columns hold a dash; so the 0.2 looks like a judgement entered in the calculation tab, with nothing for Côte d'Ivoire on the Inputs tab."
+    },
+    {
+      "cells": "Coverage!P67",
+      "note": "Filed as coverage-p67-typed-over-inputs-dash under this unit; whoever audits coverage-r0055-r0090 should not file it again."
+    }
+  ],
+  "feedback": "1. Neither AGENTS.md nor TASK.md says what to do when the sister target already holds a confirmed finding on the same template cells and the target being audited has none. I filed the two things I came across myself (one of them, Coverage!P67, has a counterpart in the sister target, which I name in the finding) and recorded the two I only learned of from the sister's records as dismissed leads with a pointer. 2. The I99 review is a repeat find by the audit of the unit holding the cell, but I had been told beforehand that a finding existed on that cell; the review says so. 3. trace.py --brief prints one line per cell for rows where I:AH hold a typed dash (rows 79, 82, 84); grouping identical entered text as it groups formulas would shorten the output a good deal.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

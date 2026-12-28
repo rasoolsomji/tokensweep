@@ -1,0 +1,16 @@
+{
+  "finding": "main-cea-i99-chad-typed-over-input",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, from the audit of the unit that contains the cell (main-cea-r0059-r0110). It is not a blind one: I knew before starting that a finding had been filed on I99, though I had not read it, and I read its text only after my own pass. In that pass the unit listing shows row 99 as one formula pattern (=Inputs!F162 in F:H and J:AH) with a single entered value, I=0.5, and it is the only typed number in rows 59 to 110. I checked each part myself. (1) Inputs!I162 holds 0.75401 for Chad, typed like its neighbours, and trace.py reports it is read by 0 cells, while Inputs!J162 is read by Main CEA!J99. (2) There is no note on Main CEA!I99 or on any cell of Inputs row 162. (3) Comparing rows 59 to 110 with the general nets model (targets/givewell-itn-2026) column by column, I99 there is =Inputs!I162 like the rest of the row, so the typed cell is particular to this workbook. The same comparison on the Inputs tab shows Chad's input was revised for this workbook (Inputs!I162 is 0.73149 in the general model and 0.75401 here), so someone updated Chad's figure on the Inputs tab and the model does not use it. (4) 0.5 is not the value of any other column of Inputs row 162. whence.py finds 0.5 in over a thousand source cells, which says nothing, and finds no source cell for 0.75401 (the nearest are unrelated cells within 0.02%); the row cites an unpublished analysis, so neither number can be checked against its source. I cannot tell from the workbook which of 0.5 and 0.75401 the authors now believe, but the claim does not depend on that: a calculation cell typed over the link, with the location's own input left unread, is not what the row is built to do. Category and proposed fix look right to me.",
+  "impact_check": "recalc.py --set 'Main CEA!I99==Inputs!I162': Main CEA!I99 0.5 -> 0.75401; I100 0.003952922175 -> 0.004622310016 (+16.9%); I239 (Chad) 11.69648357 -> 13.30628094 (+13.8%); I260 4884.456447 -> 4163.908158 (-14.8%); J239 unchanged at 14.99934524. Large, Chad column only, as the finding says.",
+  "evidence": [
+    {"cell": "Main CEA!I99", "value": 0.5},
+    {"cell": "Main CEA!J99", "formula": "=Inputs!J162"},
+    {"cell": "Inputs!I162", "value": 0.75401}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
