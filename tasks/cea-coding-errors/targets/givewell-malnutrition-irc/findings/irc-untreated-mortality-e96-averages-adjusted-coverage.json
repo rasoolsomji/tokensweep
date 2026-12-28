@@ -1,0 +1,73 @@
+{
+  "id": "irc-untreated-mortality-e96-averages-adjusted-coverage",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-untreated-mortality-r0001-r0037",
+  "category": "double-count",
+  "cells": [
+    "IRC Untreated mortality!E96"
+  ],
+  "claim": "Banadir's SAM coverage adds 30 percentage points to the other districts' already increased coverage, although the note calls for their average baseline plus that increase.",
+  "evidence": [
+    {
+      "cell": "IRC Untreated mortality!B96",
+      "value": "Banadir"
+    },
+    {
+      "cell": "IRC Untreated mortality!E96",
+      "formula": "=AVERAGE(E97:E99) + 30%"
+    },
+    {
+      "cell": "IRC Untreated mortality!B97",
+      "value": "Galgadud"
+    },
+    {
+      "cell": "IRC Untreated mortality!E97",
+      "formula": "=15.1% + 30%"
+    },
+    {
+      "cell": "IRC Untreated mortality!B98",
+      "value": "Mudug"
+    },
+    {
+      "cell": "IRC Untreated mortality!E98",
+      "formula": "=0.4% + 30%"
+    },
+    {
+      "cell": "IRC Untreated mortality!B99",
+      "value": "Nugal"
+    },
+    {
+      "cell": "IRC Untreated mortality!E99",
+      "formula": "=25.1% +15%"
+    },
+    {
+      "cell": "IRC Untreated mortality!F96",
+      "formula": "=D96*(1-E96)"
+    },
+    {
+      "cell": "IRC Untreated mortality!I96",
+      "value": 770
+    },
+    {
+      "cell": "IRC Untreated mortality!D35",
+      "formula": "=K96"
+    }
+  ],
+  "expected": "Average the three baseline rates of 15.1%, 0.4% and 25.1%, then add Banadir's 30 percentage point increase once.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Untreated mortality!E96",
+      "formula": "=AVERAGE(E97-30%,E98-30%,E99-15%)+30%"
+    }
+  ],
+  "explanation": "I followed D31 and D35 to the Somalia averages in J96 and K96. E96's note says Banadir lacks enough SAM cases to estimate coverage and uses the other districts as a baseline. It groups Banadir with Galgadud and Mudug for the expected increase. E97 and E98 already include their 30 point increases. E99 includes 15 points, which its note explicitly distinguishes from the 30 used elsewhere. The average increase embedded in the proxy is therefore 25 points. Adding another 30 to the adjusted average implies a 55 point increase over the proxy baseline, contrary to the notes.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with E96 =AVERAGE(E97-30%,E98-30%,E99-15%)+30% gives 68.5333% to 43.5333% coverage. D37 rises from 0.00852614596 to 0.008566612641, while D36 stays 0.0842220857. IRC Main CEA D74 moves 5.169274915 to 5.168655144 (-0.012%). The other four countries move less than 0.001% each. Simple CEA F35 moves 8.10997583 to 8.109883298."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
