@@ -1,0 +1,33 @@
+{
+  "finding": "cea-b127-downstream-cost-fixed",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Rows 124 to 137 give, for each scenario, how other actors' spending differs because of the donation: negative where the donation displaces their money, positive where it draws their money in. In scenario 3 (nothing happens without the donation) the government's in-kind contribution is counted in full (B137 is =B102). In scenario 1 the government would run 80% of the programme itself (B119), and the cash line follows that (B126 is =-sum(B100)*B119), but the in-kind line is a typed 0. A typed 0 says the government's in-kind contribution would be the same whether the programme runs at 100% or at 80%, which contradicts the note on row 107 (these costs fall if the programme shrinks). The consistent figure is the in-kind cost of the 20% that would not happen, B102*(1-B119), with the same sign as row 137, which is what the finding proposes. I looked for the innocent explanation in the template. In the other workbooks in this repository with this block, the scenario 1 fraction is 100% and the 0 is then correct; this model lowered the fraction to 80% and the 0 was left behind. The Deworm the World model in this repository (target givewell-deworm-the-world, same family as the cited 2023 analysis) has a partial-continuation scenario and there the in-kind line is a formula scaled by the fraction lost, =(B133-B153*B133)*-1, in that model's opposite sign convention. Why only medium: the slip is latent (the government cost share B30 is 0, so B102 is 0 and nothing changes today), and one could argue the authors meant the government to keep its whole in-kind effort in scenario 1; nothing in the workbook says so. The same typed 0 with an 80% fraction also appears in the maternal and newborn care model (target givewell-maternal-newborn-care, Supplementary rows 71 and 79), which I did not examine further.",
+  "impact_check": "My own recalc.py runs on the CEA tab only. The proposed formula alone changes nothing (B102 is 0). With CEA!B30 set to 5%: as written B127 stays 0, B142 becomes 198096.75, CEA!B158 15.72488529 -> 15.64158806 and VOI!B89 20.01515326 -> 19.81037399; with B127:C127 set to =B102*(1-B119) as well, B127 is 44021.5, B142 200297.825, B158 15.64882559 and VOI!B89 19.81414048. These match the finding. The difference between the two is about 0.05% of the result at a 5% government share, so 'latent' and small even when switched on. I did not repeat the run with the two comparison tabs also changed.",
+  "evidence": [
+    {
+      "cell": "CEA!B127",
+      "value": 0
+    },
+    {
+      "cell": "CEA!B126",
+      "formula": "=-sum(B100)*B119"
+    },
+    {
+      "cell": "CEA!B137",
+      "formula": "=B102"
+    },
+    {
+      "cell": "CEA!B119",
+      "value": 0.8
+    },
+    {
+      "cell": "CEA!B30",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
