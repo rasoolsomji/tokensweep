@@ -1,0 +1,61 @@
+{
+  "unit": "program-reach-r0264-r0304",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Every formula row of the unit, read in unit.py and followed with trace.py or the cells file. Rows 265 to 269 (end of the indirect-impact block): traced K265:T265 to Inputs!L70 and L74 and read Inputs rows 69 to 74 with their notes; compared with the parallel rows 76:77, 125:126 and 395; checked that row 266 raises the discount to the year in row 38 for its own column; recomputed H269 by hand from the stored K262:T262 and K265:T265 (0.74440, as stored); checked that H268 times H269 times the total of row 262 equals the sum of row 267 by construction, that H262 (130350402) equals Main CEA H65 plus H66, and that Main CEA H67 and H68 read H269 and H268. Rows 275 to 278: checked I275 against Inputs!H58:H63 (labels 'by end of year 1' to 'year 6') and the spilled values J275:N275, the lag in K278:Q278 (each reads the column to its left in row 275, K278 reads the number in J275, not a blank or a header), the decline in R278:V278 against Inputs!H80 and H82 and against the text in I272, and that all values stay between 0 and 1. Rows 279 to 304: with a script that only reads the cells file, confirmed that all 26 rows have the same three patterns (K reads row 29, L row 30, M:V row 31, the Year 3, Year 4 and 'Year 5 and beyond' SVS target populations), that each row reads the column of the state named in its label (K for Rajasthan to AJ for West Bengal, matching row 1), and that every H is the sum of its own row. Recomputed K279, L279, R279 and H279 by hand (716101.85, 2449531.99, 12470104.78, 112462434.5, as stored). What reads the result rows, checked with the same script: Program costs H53:H78 each sum K:Q (Years 3 to 9) of the matching state row; Program reach K366:V391 each subtract the matching rows of 312:337 and 340:365; the stored values in Main CEA K87:AJ87 equal H279:H304. Read the neighbouring blocks (rows 40 to 131, 192 to 262, 306 to 399), Program costs rows 42 to 82, Main CEA rows 62 to 109 and Inputs rows 50 to 142 for context. Ran unit.py --leads afterwards and tested both handoffs (below). Sister workbooks: listed the tabs of givewell-chlorination-mali and givewell-water-quality-2025; neither has a tab laid out like Program reach, so no formula comparison was made.",
+  "not_checked": "The typed values behind the unit in Inputs (H58:H63, H80, H82, L70:L74), which belong to Inputs units and mostly cite unpublished Evidence Action estimates. The header rows 2 to 5 that unit.py prints with the unit. The label cells E276 and E277 (buildUrl links that show #NAME? in the export) beyond confirming that they point at Inputs!E80 and E82.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Program reach!K278:Q278",
+      "suspicion": "The lag may be anchored on the wrong year. Row 275 lays Evidence Action's coverage schedule (Inputs!H58:H63: 1%, 5%, 15%, 30%, 50%, 72% 'by end of year 1' to 'year 6' of its support) under Years 1 to 6, and K278:Q278 read one column to the left (K278 is =J275). But the programme in the other states is described everywhere as a seven-year programme beginning in Year 3 (Program costs!E49 and E50 'beginning in Year 3', Main CEA!I84 'from Year 3 to Year 9 (7 years total)', the note on Inputs!E314, and I272 which calls Years 10 to 14 the five years after the grant). So the programme's own first year (Year 3) gets the schedule's second-year figure: its seven grant years hold 5%, 15%, 30%, 50%, 72%, 72%, 72%, which is Evidence Action's schedule moved one year earlier relative to the programme's start, although the label says 'adjusted for slower scale-up than estimated by Evidence Action' and the note on E278 says 'one full year slower'. The lagged rows of the other blocks (49:50, 100:101, 196, 200) lag schedules that are already laid out on the years in which the thing they describe begins.",
+      "why_dismissed": "Not settled, so not filed; a person may want to confirm it because the effect is large. The workbook does not say how Evidence Action's estimate for the other states is dated, and that estimate is unpublished. If Evidence Action's figures for these states were dated from Year 1 of the whole programme (its earlier proposal had Rajasthan start in Year 1 alongside Andhra Pradesh and Madhya Pradesh: note on Inputs!E118, Inputs!K65), then 'one year slower than Evidence Action estimates' is exactly what K278 does and only the Year 2 figure is dropped because funding starts in Year 3. Under the other reading (schedule counted from the programme's own start in Year 3, then one year slower: K278 = 0 and L278:Q278 reading I275:N275, giving 0, 1%, 5%, 15%, 30%, 50%, 72%) my own recalc.py runs give: Program reach!H279 112462434.5 -> 86720500, H291 115219094.8 -> 88471804.9, H303 233041888.6 -> 179675641.1; Program costs!H79 31223292.58 -> 24914362.04, H91 31629796.58 -> 25074469.76, H103 46322879.76 -> 33243678.28; Program reach!H399 0.7758348235 -> 0.7153873944, H398 0.9564005724 -> 0.9485462244. With the TRANSPOSE receivers for the three states in the overall column also set by hand to those values (Main CEA K87, W87, AI87 and K86, W86, AI86): Main CEA!H87 460723417.9 -> 354867946, H86 109175968.9 -> 83232510.08, H96 70137378.75 -> 46531713.59, K108 26247.80748 -> '-' (Rajasthan no longer clears the bar), H5 6.968903481 -> 3.769537008 (-45.9%), H6 21.63925431 -> 18.43988783 (-14.8%)."
+    },
+    {
+      "cells": "Program reach!R278:V278",
+      "suspicion": "Handoff tested: the post-grant decline is applied as percentage points (=Q278+($H$277/$H$276), 72% down to 52%) where rows 100:101 apply the same input, Inputs!H82 with unit '%', as a relative fifth of the device count.",
+      "why_dismissed": "Acknowledged in the workbook: the breakdown text in I272 says that in years 10-14 coverage 'decreases by 20 percentage points', while I90 says 'decreases by 20%' for the follow-up block. The formula does what its own block's text says, and the years are the right ones (R:V are Years 10 to 14, after the grant years K:Q)."
+    },
+    {
+      "cells": "Program reach!I266:J266",
+      "suspicion": "Handoff tested: these two cells read I127 and J127 of the follow-up block while K266:T266 compute the discount from row 38.",
+      "why_dismissed": "I127 and J127 hold dashes, so I266:J266 show dashes like the rest of Years 1 and 2 in this block, and H268 reads only K266:T266. A leftover reference with no effect; untidy, not a slip worth a record."
+    },
+    {
+      "cells": "Program reach!K265:T265",
+      "suspicion": "One probability row built on the Odisha column (K:O =Inputs!$L$70, P:T =Inputs!$L$74) is applied to the total of all 26 states, so Rajasthan's own Inputs!K74 (0.65 against 0.7) is never used.",
+      "why_dismissed": "Row 267 multiplies the all-state total in row 262, so there is no cell here where a Rajasthan value could be read without rebuilding the block; columns M to AJ of Inputs rows 70 to 74 hold the same values as L, and K70 equals L70. One representative column is a simplification, and Rajasthan's column in Inputs rows 69 to 74 reads as a leftover of the three-state design described in the note on Inputs!E118. Earlier passes reached the same view on row 395; I agree and did not measure it."
+    },
+    {
+      "cells": "Program reach!K265:O265",
+      "suspicion": "The row is labelled 'Cumulative probability' but Years 3 to 7 read Inputs row 70 ('Probability the program is successful, years 3-7'), not row 71 ('Cumulative probability ..., years 3-7').",
+      "why_dismissed": "Inputs!L71 is =L70, so the two are equal for these states, and rows 125:126 read row 70 in the same way; the risk in years 1-2 is applied separately in Main CEA!H69."
+    },
+    {
+      "cells": "Program reach!K279:M304",
+      "suspicion": "Mechanical lead: three formula patterns in each row (K, L, then M:V), and K279 writes K278 without the row anchor the other rows use.",
+      "why_dismissed": "The patterns read the Year 3, Year 4 and 'Year 5 and beyond' target-population rows (29, 30, 31) under the Year 3, Year 4 and Year 5 to 14 columns, the same in all 26 rows and in rows 312:337. K279's missing anchor points at the same cell."
+    },
+    {
+      "cells": "Program reach!I275, Program reach!V275, Program reach!K267:T267, Program reach!I271:AJ271",
+      "suspicion": "Mechanical leads: values that nothing reads.",
+      "why_dismissed": "I275 is the Year 1 figure that the one-year lag leaves behind (see the first lead), V275 is the last copy of the 72% plateau, row 267 is a display row whose total Main CEA rebuilds from H268 and H269, and row 271 is a year header (the discount rows read the identical header in row 38)."
+    },
+    {
+      "cells": "Program reach!H268:H269",
+      "suspicion": "The weighted averages cover Years 3 to 12 (K:T) while Main CEA!C67 says the period is years 3-14.",
+      "why_dismissed": "The note on C339 acknowledges that the indirect-impact stream is cut off at Year 12; rows 210:262 hold dashes after column T, so K:T is the whole of the reach."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Program reach!K395:O395",
+      "note": "Related to the first lead dismissed in this record. The other-state programme begins in Year 3, so K395:L395 (Years 3 and 4) are its first two years, yet they take the 'years 3-7' probability of 0.95 (Inputs!L70); Inputs row 69 ('years 1-2') has no value for these states. Main CEA!H94 applies the years 1-2 probability of the Andhra Pradesh and Madhya Pradesh programme as a condition for the opportunity existing, which is a different risk. Probably a deliberate simplification; I did not measure it. Noted because rows 278 and 395 both treat Year 3 as if the other-state programme were already in a later year of its life."
+    }
+  ],
+  "feedback": "Measuring a change that passes through a TRANSPOSE row takes two recalc.py runs and hand-copied values (here six receiver cells); an option to carry a change through the TRANSPOSE rows the README lists would make such measurements less error-prone.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
