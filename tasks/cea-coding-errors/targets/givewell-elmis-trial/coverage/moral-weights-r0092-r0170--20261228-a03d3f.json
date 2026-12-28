@@ -1,0 +1,26 @@
+{
+  "unit": "moral-weights-r0092-r0170",
+  "snapshot": "7f5f97712b0c",
+  "completed": true,
+  "checked": "The unit is the last three blocks of the tab (Myanmar, Nigeria and Papua New Guinea, rows 92 to 102, 27 formulas) beside the last 79 rows of the pasted deaths table. Read the blocks and checked them, and every other block of the tab, by a read-only script. Each block looks up the place's deaths in four age brackets from the table (the first two brackets directly; 28-364 days as 1-5 months plus 6-11 months and 1-4 years as 12-23 months plus 2-4 years, through the IFERROR fallback), turns them into shares and multiplies the shares by the four moral weights in B2:E2. For all 23 blocks: the looked-up deaths equal the table's, the four brackets add up to the table's own under-5 total for the place, and the value in column C equals my recomputation. The table has 168 rows (24 places, 7 age groups), all for 2023, all causes, numbers; no place and age combination occurs twice, so the first-match lookups are unambiguous; in rows 92 to 170 every value lies within its bounds. Readers: CEA row 23 finds each block by the country name in CEA row 1 and CEA row 11 reads the under-5 total; for the three countries of this unit (CEA columns N, O, P) the stored CEA values equal C92, C96, C100 and the table's totals.",
+  "not_checked": "The pasted deaths were not compared with IHME's data (not in sources/). The moral weights in B2:E2 are above this unit; I used them as given.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Moral weights!H94:H100",
+      "suspicion": "Côte d'Ivoire is stored with a garbled accent in the pasted table.",
+      "why_dismissed": "The block for that place (A44) is spelled the same garbled way, so its lookup works, and CEA has no column for it."
+    },
+    {
+      "cells": "Moral weights!B93:E93",
+      "suspicion": "The lookups join place and age into one text key and search whole columns, and fall back silently to a sum of two other rows when the first key is missing.",
+      "why_dismissed": "That is how the two wider brackets are built; every bracket's result matches the table and the under-5 total."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
