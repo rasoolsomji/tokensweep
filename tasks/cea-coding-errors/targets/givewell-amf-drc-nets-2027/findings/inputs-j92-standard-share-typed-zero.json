@@ -1,0 +1,80 @@
+{
+  "id": "inputs-j92-standard-share-typed-zero",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0062-r0116",
+  "category": "hardcoded-value",
+  "cells": [
+    "Inputs!J92",
+    "Inputs!N92",
+    "Inputs!U92:AH92"
+  ],
+  "claim": "The share of standard nets is a typed 0 for Côte d'Ivoire, Ghana, Zambia and the 13 single Nigerian states, while the other ten columns compute it as 1 minus the other three net types, so in those sixteen columns the shares stop adding to 100% if the net mix is changed.",
+  "evidence": [
+    {
+      "cell": "Inputs!E92",
+      "value": "Expected proportion of standard ITNs purchased for distributions"
+    },
+    {
+      "cell": "Inputs!I92",
+      "formula": "=1-SUM(I89:I91)"
+    },
+    {
+      "cell": "Inputs!J92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!N92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!U92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!V92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!U89",
+      "value": 1
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Inputs!J127",
+      "formula": "=1-SUM(J124:J126)"
+    },
+    {
+      "cell": "Insecticide resistance!U61",
+      "formula": "=Inputs!U92"
+    }
+  ],
+  "expected": "The same formula as the other columns: 1 minus the shares of PBO, chlorfenapyr and other dual-ingredient nets.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!J92",
+      "formula": "=1-SUM(J89:J91)"
+    },
+    {
+      "cell": "Inputs!N92",
+      "formula": "=1-SUM(N89:N91)"
+    },
+    {
+      "cell": "Inputs!U92",
+      "formula": "=1-SUM(U89:U91)"
+    },
+    {
+      "cell": "Inputs!V92",
+      "formula": "=1-SUM(V89:V91)"
+    }
+  ],
+  "explanation": "Rows 89 to 92 split the nets bought into four types that must add to 100%. Row 92, standard nets, is the remainder: columns I, K to M and O to T calculate it as 1 minus the sum of the other three, and the earlier nets model in sources (1VEtie59Tg, Inputs row 127) calculates it that way in every column. Columns J, N and U to AH hold a typed 0. Today that is the right number, because each of those columns puts 100% on a single type. But the note on C88 says the split is a best guess from conversations with AMF, so it is an input GiveWell would expect to revise, and a revision in one of these columns would leave part of the nets in no type at all: the Insecticide resistance tab reads the four shares (row 61 reads row 92) to weight each type's loss, so nets missing from the shares are treated as losing nothing to resistance. The asymmetry is not explained by the single-type mix, since Ituri, Kasai Oriental, the GF states and Uganda are also 100% one type and keep the formula. The proposed fix shows four of the sixteen cells; the others are the same with their own column letter. The sister model (target givewell-itn-2026) has a finding on the same row, inputs-p92-standard-share-typed-zero; I noticed the typed zeros here from this unit's own listing before reading it, and the runs below are my own.",
+  "impact": {
+    "size": "latent",
+    "basis": "Replacing the sixteen typed zeros with the formula changes nothing today: in my recalc.py run no cell of Main CEA!I239:AH239 moved. If Zambia's PBO share (Inputs!U89) were cut from 1 to 0.7, then as the sheet stands U92 stays 0 and Main CEA!U239 rises from 8.709837798 to 8.851022204 (+1.62%), because 30% of the nets get no resistance loss; with the formula, U92 becomes 0.3 and U239 falls to 8.440564783 (-3.09%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
