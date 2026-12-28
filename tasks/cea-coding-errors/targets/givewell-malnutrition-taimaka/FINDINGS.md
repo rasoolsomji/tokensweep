@@ -10,11 +10,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | small | `Leverage and funging!B14` | [Value per dollar spent on the programme (B14) divides the programme's total value by Taimaka's own annual cost (B16) instead of by total annual expenditure of all actors (B19), while rows 84 to 86 credit Taimaka with onl](#leverage-and-funging-b14-divides-by-taimaka-cost) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Simple CEA!F25` | [F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it ](#simple-cea-f25-relative-gain-as-mortality-reduction) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `Treatment change!B29, Treatment change!B38, Treatment change` | [Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.](#treatment-change-b29-missing-month-of-age) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Leverage and funging!B32` | [The unfunded probability in B32 subtracts only philanthropic replacement from 100%, so any positive probability of government replacement makes B87 weight more than 100% of outcomes.](#leverage-and-funging-b32-omits-government-probability) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Leverage and funging!A3:A6, Treatment change!A3:A4, Treatmen` | [The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.](#leverage-and-funging-a3-years-2023-2025) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Treatment change!B11` | [B11, the share of Taimaka's SAM cases that the government would have treated anyway, divides the government's whole counterfactual coverage (B36) by combined coverage, so it moves about 98% of the government's cases to T](#treatment-change-b11-moves-all-government-cases) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Incidence correction factor (IC!F11` | [F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average](#incidence-correction-factor-ic-f11-weights-sum-to-0-99) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Treatment change!B29, Treatment change!B38, Treatment change` | [Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.](#treatment-change-b29-missing-month-of-age) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Simple CEA!F19` | [F19 takes 'Untreated mortality'!H61, which is already the untreated MAM prevalence (prevalence times one minus coverage), and multiplies by one minus coverage again; the SAM row above starts from total prevalence (G61) a](#simple-cea-f19-coverage-removed-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Untreated mortality!C77:C81` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; the factors then average](#untreated-mortality-c77-factors-ignore-band-width) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Treatment change!A41, Treatment change!A47:A48` | [The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.](#treatment-change-a41-coverage-ages-mislabeled) | 0 confirm, 0 refute, 0 unclear |
@@ -92,6 +92,36 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Simple CEA!F25` → `=('Main CEA'!B13-'Main CEA'!B19)*'Main CEA'!B32`
 
 > **Review (gpt-6): confirmed, high confidence.** I tested the reading that F25 deliberately reports relative improvement. Then its multiplier in F26 would need the government's risk reduction B15 times the validity factor, since the ratio uses B15 as denominator. Instead it receives untreated mortality F15, identical to B9. Main B31 gives switchers only the difference B21 minus B15 and B34 adjusts all of B31. The ALIMA source 1sdCMECxGX Simple CEA F14 also normalizes its adjusted incremental deaths by switchers times baseline mortality. So the mismatch matters irrespective of the ambiguous wording of F25.
+
+### treatment-change-b29-missing-month-of-age
+
+**Confirmed once** · category `logic-slip` · impact `small` · author confidence `high` · cells `Treatment change!B29, Treatment change!B38, Treatment change!B45`
+
+**Claim.** Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.
+
+**Evidence.**
+
+- `Treatment change!A19`: `value 'Population in age range 1-59 months'`
+- `Treatment change!A28`: `value 'Total population 1-59 months in 7 LGAs in Gombe'`
+- `Treatment change!A29`: `value 'Total population 6-59 months in 7 LGAs in Gombe'`
+- `Treatment change!B28`: `=sum(B20:B26)`
+- `Treatment change!B29`: `=B28*53/59`
+- `Treatment change!A38`: `value 'Population 6-59 months in LGAs where Taimaka currently operates'`
+- `Treatment change!B38`: `=sum(B20:B21)*53/59`
+- `Treatment change!A45`: `value 'Population 6-59 months in potential expansion LGAs, 2023 projection'`
+- `Treatment change!B45`: `=AVERAGE(B22:B26)*53/59`
+- `Treatment change!B35`: `=B32/(B29*B34*(1+B33))`
+- `Treatment change!B36`: `=B35*2`
+
+**Expected.** Multiply the seven-area total, the two current areas and the mean expansion population by 54/59.
+
+**Explanation.** I followed the treatment change counts behind government spending back to the population denominators. The A29 and A38 note assumes an equal population per age group. Whence matches B20:B26 to rounded populations in 19XVJLEFgA Sheet1 D4:D5 and D8:D12, calculated using the 1–59 month share in column C. There is no age-zero group in this base. Reaching age six excludes ages 1, 2, 3, 4 and 5, leaving 59 minus 5 = 54 monthly groups. Subtracting the endpoints 59 minus 6 instead loses one extra month. The program prevalence in row 34 is also for 6–59 months. This is a counting issue within the uniform approximation.
+
+**Impact basis.** Recalc with all three conversions corrected takes B29 from 399065.7458 to 406595.2881, B38 from 137984.1525 to 140587.6271 and B45 from 52216.31864 to 53201.5322. Common scaling cancels in B11, but B36 falls from 0.01571771444 to 0.01542664565 and also feeds Untreated mortality!D61:E61. Main CEA!B63 moves from 8.737793073 to 8.735697039 (-0.024%), Simple CEA!F41 from 8.769484676 to 8.76738104 and Optionality!B32 from 12.74588824 to 12.743897.
+
+**Proposed fix.** `Treatment change!B29` → `=B28*54/59`; `Treatment change!B38` → `=SUM(B20:B21)*54/59`; `Treatment change!B45` → `=AVERAGE(B22:B26)*54/59`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Rows 29, 38 and 45 turn a population aged 1-59 months into one aged 6-59 months by multiplying by 53/59, and the note on A29 and A38 says this assumes the population is spread evenly over the age groups. Under that assumption the 1-59 month population is 59 monthly groups (ages 1 to 59) and the 6-59 month population is 54 of them (ages 6 to 59), so the factor is 54/59. The factor used mixes two ways of counting: 53 is 59 minus 6, the difference of the end points, over 59, the number of groups. Even if one measures spans instead of groups the result is 53/58, not 53/59, so no consistent reading gives the figure in the cells. Other GiveWell workbooks in this repository that make the same conversion write it as 54/59 (for example the vitamin A models: target givewell-vas, Inputs row 34, and target givewell-vas-smc-codelivery, Inputs row 49). The effect is small because most uses of these populations cancel; it survives through the government coverage estimate in B36.
 
 ### leverage-and-funging-b32-omits-government-probability
 
@@ -202,34 +232,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with F11 set to =SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10): F11 4.181130157 -> 4.223363795 (+1.01%), F4 5.221826643 -> 5.252551013, 'Main CEA'!B6 0.3286322691 -> 0.3270174052, 'Main CEA'!B63 8.737793073 -> 8.694619743 (-0.494%), 'Simple CEA'!F41 8.769484676 -> 8.726154757 (-0.494%), Optionality!B32 12.74588824 -> 12.70487357 (-0.322%). Setting the three weights to 1/3 gives the same figures.
 
 **Proposed fix.** `Incidence correction factor (IC!F11` → `=SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10)`
-
-### treatment-change-b29-missing-month-of-age
-
-**Unreviewed** · category `logic-slip` · impact `small` · author confidence `high` · cells `Treatment change!B29, Treatment change!B38, Treatment change!B45`
-
-**Claim.** Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.
-
-**Evidence.**
-
-- `Treatment change!A19`: `value 'Population in age range 1-59 months'`
-- `Treatment change!A28`: `value 'Total population 1-59 months in 7 LGAs in Gombe'`
-- `Treatment change!A29`: `value 'Total population 6-59 months in 7 LGAs in Gombe'`
-- `Treatment change!B28`: `=sum(B20:B26)`
-- `Treatment change!B29`: `=B28*53/59`
-- `Treatment change!A38`: `value 'Population 6-59 months in LGAs where Taimaka currently operates'`
-- `Treatment change!B38`: `=sum(B20:B21)*53/59`
-- `Treatment change!A45`: `value 'Population 6-59 months in potential expansion LGAs, 2023 projection'`
-- `Treatment change!B45`: `=AVERAGE(B22:B26)*53/59`
-- `Treatment change!B35`: `=B32/(B29*B34*(1+B33))`
-- `Treatment change!B36`: `=B35*2`
-
-**Expected.** Multiply the seven-area total, the two current areas and the mean expansion population by 54/59.
-
-**Explanation.** I followed the treatment change counts behind government spending back to the population denominators. The A29 and A38 note assumes an equal population per age group. Whence matches B20:B26 to rounded populations in 19XVJLEFgA Sheet1 D4:D5 and D8:D12, calculated using the 1–59 month share in column C. There is no age-zero group in this base. Reaching age six excludes ages 1, 2, 3, 4 and 5, leaving 59 minus 5 = 54 monthly groups. Subtracting the endpoints 59 minus 6 instead loses one extra month. The program prevalence in row 34 is also for 6–59 months. This is a counting issue within the uniform approximation.
-
-**Impact basis.** Recalc with all three conversions corrected takes B29 from 399065.7458 to 406595.2881, B38 from 137984.1525 to 140587.6271 and B45 from 52216.31864 to 53201.5322. Common scaling cancels in B11, but B36 falls from 0.01571771444 to 0.01542664565 and also feeds Untreated mortality!D61:E61. Main CEA!B63 moves from 8.737793073 to 8.735697039 (-0.024%), Simple CEA!F41 from 8.769484676 to 8.76738104 and Optionality!B32 from 12.74588824 to 12.743897.
-
-**Proposed fix.** `Treatment change!B29` → `=B28*54/59`; `Treatment change!B38` → `=SUM(B20:B21)*54/59`; `Treatment change!B45` → `=AVERAGE(B22:B26)*54/59`
 
 ### simple-cea-f19-coverage-removed-twice
 
