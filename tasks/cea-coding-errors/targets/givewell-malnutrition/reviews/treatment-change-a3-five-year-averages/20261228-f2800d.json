@@ -1,0 +1,41 @@
+{
+  "finding": "treatment-change-a3-five-year-averages",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The facts hold. Treatment change rows 3 and 4 are labelled as cases treated in 2023-2025, and each is three times a figure from Caseload column I, whose heading is '5-years average' (the average of the 2023 to 2027 columns). Caseload has a '3-years average' in column H, the average of 2023 to 2025, and uses it, times three, only in rows 71 and 72 for the comparison with ALIMA's own estimates. Because the yearly projections change over the five years, the two differ: three times column H gives 135,431 and 53,308 MAM cases against the 147,256 and 64,258 shown, and 69,542 and 83,212 SAM cases against 65,487 and 78,360. So the counts are not what their labels say. Where I differ a little from the finding is on which side is more likely wrong. The author treats the five-year averaging as deliberate and asks only for the labels to change. That may be right: row 50 of Caseload is explicitly an 'average over five-year period' and a note on row 55 speaks of the midpoint of 2023-2027. But the cost side is a three-year figure (Costs!A3 is 'Total three-year budget', from ALIMA's 2023-2025 budget proposals), so dividing 2023-2025 costs into cases at the 2023-2027 average rate mixes periods, and the model already holds the matching three-year average unused in column H. It is therefore possible that the formulas, not the labels, are the slip, in which case the effect is the diagnostic the author reports. The workbook does not say which was intended, so I would have recorded the impact as unknown with both readings, not as none; the mismatch itself is confirmed.",
+  "impact_check": "My own recalc.py run, pointing Treatment change!B3:C4 at Caseload column H instead of column I: B3 147256.2923 -> 135430.5262, C3 64258.02547 -> 53307.81254, B4 65486.8891 -> 69541.62272, C4 78360.37008 -> 83212.18746, Main CEA!B99 10.85888834 -> 10.9019883 (+0.397%) and C99 17.96206413 -> 18.43255228 (+2.62%). These match the finding. If only the labels change, nothing moves.",
+  "evidence": [
+    {
+      "cell": "Treatment change!A3",
+      "value": "Number of MAM cases treated, 2023-2025"
+    },
+    {
+      "cell": "Treatment change!C3",
+      "formula": "=Caseload!I45*3"
+    },
+    {
+      "cell": "Caseload!I3",
+      "value": "5-years average"
+    },
+    {
+      "cell": "Caseload!I45",
+      "formula": "=AVERAGE(C45:G45)"
+    },
+    {
+      "cell": "Caseload!H45",
+      "formula": "=average(C45:E45)"
+    },
+    {
+      "cell": "Caseload!B72",
+      "formula": "=H45*3/B68"
+    },
+    {
+      "cell": "Costs!A3",
+      "value": "Total three-year budget (excluding RUTF, survey costs, and indirect costs), $"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
