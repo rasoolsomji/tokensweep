@@ -1,0 +1,17 @@
+{
+  "finding": "coverage-v62-funding-gap-row-unused",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find, written in place of a duplicate finding while auditing the unit that holds these rows (coverage-r0055-r0090). To be plain about how independent it is: the instructions I was given for this cycle said that a finding existed about row 61 being read by nothing, so I knew of it before I looked; I had not read the finding's text when I examined the rows, and what follows is from my own reading of the snapshot and my own recalc.py runs.\n\nThe block 'Effective coverage provided by ITNs received through routine channels' lists rows 56 to 61 and multiplies them out in row 62. Reading row 62's formula against the rows above it: it uses row 53 (access), 56 (share of nets used), 57 and 58 (retention and protection over three years), 1 + row 59 (adjustment against campaign nets, from column H) and 60 (age cohort). Row 61, 'Adjustment for funding gaps for routine ITN distribution', is the one ingredient left out, in every column. trace.py reports 'read by 0 cell(s)' for Coverage!V61 and Coverage!K61, and Inputs!V116 is read only by Coverage!V61. So Inputs row 116, which has a source cited in its own row, is wired to nothing. There is no note on Coverage rows 61 or 62 or on Inputs row 116. The general nets model (targets/givewell-itn-2026) has the same row and the same omission, so it came with the template.\n\nThe thirteen entered values (Inputs!V116:AH116) are all 0 and H:U hold dashes, so no result is affected today, and the finding's choice to propose the extra factor for V:AH only is right: (1 + a dash) is an error. The label 'adjustment ... %' and the neighbouring row 59, applied as (1 + adjustment), make (1+V61) the natural form of the missing factor. I agree with the finding, its category and the 'latent' size. Medium confidence because all the entered values are zero, which leaves open that the authors parked the row deliberately; but a parked input is still one a later user would expect to work.",
+  "impact_check": "My own recalc.py runs. Inputs!V116=-0.3 as the sheet stands: Coverage!V61 0 -> -0.3, while Coverage!V62 0.1008209973, Coverage!V71 0.1867400086 and Main CEA!V239 17.07764648 do not move. The proposed formula in Coverage!V62:AH62 with current inputs: no change in V62:AH62 or Main CEA!V239:AH239. The proposed formula with Inputs!V116=-0.3: Coverage!V62 0.1008209973 -> 0.07057469814, Coverage!V71 0.1867400086 -> 0.1564937094, Main CEA!V239 17.07764648 -> 17.97777768 (+5.27%).",
+  "evidence": [
+    {"cell": "Coverage!V61", "formula": "=Inputs!V116"},
+    {"cell": "Coverage!V62", "formula": "=V53*V56*V57*V58*(1+$H59)*V60"},
+    {"cell": "Inputs!V116", "value": 0},
+    {"cell": "Inputs!K116", "value": "-"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

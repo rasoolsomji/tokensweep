@@ -1,0 +1,44 @@
+{
+  "id": "coverage-i48-zero-epi-coverage",
+  "snapshot": "9d5ea519462f",
+  "unit": "coverage-r0055-r0090",
+  "category": "logic-slip",
+  "cells": [
+    "Coverage!I48:AH48",
+    "Coverage!I51:AH51",
+    "Coverage!I53:AH53"
+  ],
+  "claim": "Row 48 divides net coverage at antenatal (ANC) visits by net coverage at vaccination (EPI) visits, so an EPI rate of exactly zero breaks row 53, the share of infants with a net from either channel: in V:AH the #DIV/0! runs through to the cost-effectiveness result, and in I:U the IFERROR turns it into a dash that makes row 53 silently replace the location's own ANC coverage with the DRC figure. With no nets given at EPI visits, row 53 should equal ANC coverage alone.",
+  "evidence": [
+    {"cell": "Coverage!E48", "value": "Maximum possible proportion of infants who received an ITN at an EPI visit whose mothers had also received an ITN at an ANC visit "},
+    {"cell": "Coverage!E53", "value": "Proportion of infants who have access to an ITN received at an ANC or EPI visit"},
+    {"cell": "Coverage!J48", "formula": "=iferror(MIN(1,J46/J47),\"-\")"},
+    {"cell": "Coverage!J51", "formula": "=iferror(J49+((J48-J49)*$H50),\"-\")"},
+    {"cell": "Coverage!J53", "formula": "=iferror((J46+(J47*(1-J51)))*(1+J52),($K$46+($K$47*(1-$K$51)))*(1+J52))"},
+    {"cell": "Coverage!J46", "value": 0.67},
+    {"cell": "Coverage!J47", "formula": "=Inputs!J108"},
+    {"cell": "Coverage!AE48", "formula": "=MIN(1,AE46/AE47)"},
+    {"cell": "Coverage!AE51", "formula": "=AE49+((AE48-AE49)*$H50)"},
+    {"cell": "Coverage!AE53", "formula": "=AE46+(AE47*(1-AE51))"},
+    {"cell": "Coverage!AE47", "formula": "=Inputs!AE108"},
+    {"cell": "Inputs!AE108", "value": 0.04},
+    {"cell": "Inputs!J108", "value": 0.47}
+  ],
+  "expected": "When the EPI rate is a numeric zero there are no extra recipients from that channel, so row 53 should give the location's own ANC rate (times 1 + row 52 in I:U). The existing fallback to DRC for locations with no data (a dash in rows 46 and 47) should stay as it is.",
+  "proposed_fix": [
+    {"cell": "Coverage!I48:U48", "formula": "=IF(I47=0,0,IFERROR(MIN(1,I46/I47),\"-\"))"},
+    {"cell": "Coverage!I51:U51", "formula": "=IF(I47=0,0,IFERROR(I49+((I48-I49)*$H50),\"-\"))"},
+    {"cell": "Coverage!V48:AH48", "formula": "=IF(V47=0,0,MIN(1,V46/V47))"},
+    {"cell": "Coverage!V51:AH51", "formula": "=IF(V47=0,0,V49+((V48-V49)*$H50))"}
+  ],
+  "explanation": "This workbook is built on the same template as the general nets model (targets/givewell-itn-2026), where the same slip is filed under the same id. I read that finding and its two reviews (both confirmed) before looking here, and then tested it on this workbook with my own recalc.py runs; the proposed formulas are that finding's, moved to this workbook's columns and checked here. The rows are just above the unit I was auditing and feed its first result (row 62 multiplies by row 53).\n\nWhat the rows do. Row 53 is the union of two overlapping coverages: ANC + EPI * (1 - share of EPI recipients who already had an ANC net). That share (row 51) lies halfway (H50 = 50%) between independence (row 49, the ANC rate) and the largest possible overlap (row 48, MIN(1, ANC/EPI)). Row 48's division is the only place the EPI rate appears as a divisor.\n\nWhat happens at zero. If a location's EPI rate (Inputs row 108) is entered as 0, the overlap share is undefined but its weight in row 53 is zero, so the answer is known: ANC coverage alone. The sheet does not give that. In V:AH (the thirteen Nigerian states, no IFERROR) rows 48, 51 and 53 become #DIV/0! and so does everything downstream. In I:U the IFERROR in rows 48 and 51 returns the text '-', which makes the first branch of row 53 fail, and row 53's own IFERROR then falls back to the DRC columns' figures. That fallback exists for locations with no data of their own (a dash in rows 46 and 47: Chad, the two Nigeria groups, South Sudan, Togo, Uganda, Zambia); here it fires for a location whose ANC rate is entered, and nothing on the sheet shows that it has. And if DRC's own EPI rate (Inputs!K108) were zero, the fallback itself fails and every column that relies on it shows #VALUE!.\n\nIs zero a plausible input? The entered EPI rates run from 0.04 (Kogi, Inputs!AE108) to 0.6424, and the note on Inputs!E109 discusses stock-outs at EPI visits, so a location where no nets are given at vaccination visits is a value the authors could enter. It is not the present case in any column, so nothing changes today.\n\nWhat I checked against an innocent reading. The proposed formulas change no value under current inputs (below), and they leave the dash fallback alone, because '-'=0 is false. The two formula patterns in each row (IFERROR in I:U, none in V:AH) are deliberate and are not the point here. I see no note on rows 46 to 53 about a zero rate. Confidence is medium and not high because the authors may regard an exact zero as outside what the sheet was built for; the loud failure in V:AH would be noticed at once, and the silent substitution in I:U is the part I am surest is unintended.",
+  "impact": {
+    "size": "latent",
+    "basis": "Correction only (the four proposed formulas): recalc.py shows no change in Coverage!I48:AH48, I51:AH51, I53:AH53 or Main CEA!I239:AH239 and I260:AH260. Inputs!AE108=0 as the sheet stands: Coverage!AE48, AE51, AE53, AE62, Main CEA!AE239 and AE260 all become #DIV/0!; with the correction Coverage!AE53 0.0886 -> 0.07 (Kogi's ANC rate), Main CEA!AE239 18.36011648 -> 18.51182874, AE260 3173.248844 -> 3147.242729. Inputs!J108=0 as the sheet stands: Coverage!J48 and J51 become '-', J53 0.74755 -> 0.6139577353 (the DRC figure of Coverage!K53, where ANC alone is 0.67) and Main CEA!J239 14.99934524 -> 15.75042993; with the correction J53 -> 0.67 and J239 -> 15.43534816, so the uncorrected sheet would overstate Cote d'Ivoire by 2.0%. Inputs!K108=0 as the sheet stands: Coverage!I53, K53 and P53:U53 and Main CEA!I239, K239 and P239:U239 become #VALUE!; with the correction K53 -> 0.53093 and K239 15.47104338 -> 15.90110868."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

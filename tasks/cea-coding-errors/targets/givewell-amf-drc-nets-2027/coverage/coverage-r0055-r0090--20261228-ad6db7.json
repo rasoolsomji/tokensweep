@@ -1,0 +1,73 @@
+{
+  "unit": "coverage-r0055-r0090",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py. Listed by script, for rows 55 to 90, every row with more than one formula pattern across I:AH (own column letter replaced by a placeholder) and every typed number in a formula row: only row 67 (typed P, R:T; empty V:AH) and row 68 (IFERROR with DRC fallback in I:U, plain product in V:AH) came up. Ran trace.py --brief on I:AH of every formula row (56-62, 65-68, 71, 77-80, 82-85, 87-90): every reference stays in its own column or is $-fixed to H or K, none lands under a different column header, and each pulled row lands on the Inputs row of the same label (56 -> 24, 59 -> 111, 60 -> 113, 61 -> 116, 65 -> 114, 66 -> 112, 67 -> 115). Ran full trace.py on K62, K68, K71, K80, K85, K90, P68 and W68 to see what they read and what reads them (Main CEA rows 61, 65, 68, 71; Simple CEA row 12; Coverage rows 78, 83, 88), and read Main CEA rows 59-72 and Simple CEA rows 10-16. Checked that each year block uses its own year's rows (77/80 with 25/27, 82/85 with 32/34, 87/90 with 39/41) and that rows 57 and 58 average the three years' rows (24, 31, 38 and 26, 33, 40). Checked which adjustment rows each result uses: row 62 uses 59 (column H) but not 61; row 68 uses 66 (column H) and 67 in I:U. Recomputed rows 53, 57, 58, 62, 68, 71, 77, 79, 80, 82, 84, 85, 87, 89 and 90 for columns K and W by hand from the typed inputs and the Durability results: all agree with the sheet to nine digits. Read Inputs rows 24 and 105-116 with all their notes. Compared every formula in rows 46-90 with the row of the same label in the sister model targets/givewell-itn-2026: identical apart from the column letters and the typed cells in row 67. Read the sister's findings on its Coverage tab with their reviews and tested the two that have no counterpart here (rows 13 and 48-53, above this unit) on this workbook with trace.py and recalc.py; both hold and are filed. Wrote repeat-find reviews of the two findings already filed on this unit's rows (coverage-p67-typed-over-inputs-dash, coverage-v62-funding-gap-row-unused) after re-deriving each with my own traces and recalc.py runs. Ran whence.py on the typed cells Coverage!P67:T67 (nothing informative: -0.5 matches many unrelated cells, 0 is not searched).",
+  "not_checked": "The typed values behind the pulled rows (Inputs rows 24 and 111-116) were read with their notes but not audited against sources: they belong to the Inputs units, and findings are already filed there on rows 113 and 114. Durability was read only as far as rows 20-49, to test the row 13 finding. Main CEA and Simple CEA rows that read this unit were read, not audited. I did not test the sister finding main-cea-i106-raw-use-as-effective-coverage, which is on Main CEA and was left by this target's Main CEA auditor with reasons.",
+  "findings": [
+    "coverage-h13-trial-nets-physical-only",
+    "coverage-i48-zero-epi-coverage"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Coverage!V68:AH68",
+      "suspicion": "Row 68 has two patterns: I:U multiply by (1 + row 67) and fall back to DRC's Coverage!K65 on error; V:AH do neither.",
+      "why_dismissed": "Deliberate. Row 67 is the adjustment 'relative to DRC' and is empty in V:AH (Inputs!V115:AH115 are empty too); the Nigerian states all have their own figure in row 65, so no fallback is needed. The sister model has the same split."
+    },
+    {
+      "cells": "Coverage!P67, Inputs!E114",
+      "suspicion": "The note on Inputs!E114 says 10% is a placeholder for 'Guinea, Nigeria GF states, South Sudan, Togo, Uganda', but the typed -50% in Coverage!P67 brings the Global Fund states to 5%, as if the -50% were a leftover the note's author did not know about.",
+      "why_dismissed": "Cannot be settled from the workbook. In the sister model the same note lists locations that carry row 115 adjustments (Chad, PMI states, Zambia), so there the 10% is the base before adjustment and -50% for the Global Fund states is consistent with it; here the list was rewritten and could mean either. The typed -50% was in the template before this copy. Recorded in my review of coverage-p67-typed-over-inputs-dash; for scale, Coverage!P67=0 gives Main CEA!P239 26.06005878 -> 24.48791413."
+    },
+    {
+      "cells": "Coverage!I71:AH71",
+      "suspicion": "=IF(I62=\"-\",0,SUM(I62,I68)) tests row 62 for a dash, which row 62 (a plain product) can never return, and would drop row 68 as well if it did.",
+      "why_dismissed": "A dead branch left from an earlier layout; it cannot fire, so no number can be affected. Same in the sister model. Untidy, not an error."
+    },
+    {
+      "cells": "Coverage!I71:AH71",
+      "suspicion": "Routine-channel coverage and other-source coverage are added, not combined as a union, although the rows above take care over the overlap of ANC and EPI nets.",
+      "why_dismissed": "Row 65 is defined as nets from sources other than routine channels, and the note on Inputs!K114 strips the routine share out of the figure before it is entered, so the two are meant to be disjoint. A modelling choice, the same in the sister model."
+    },
+    {
+      "cells": "Coverage!I62:AH62, Coverage!I68:AH68",
+      "suspicion": "Row 62 multiplies by use and retention (rows 56 and 57) as well as protection (row 58); row 68 multiplies by row 58 only.",
+      "why_dismissed": "The starting quantities differ: row 53 is the share of infants with access to a routine net, row 65 the share already sleeping under a net from another source. Use and retention are therefore needed in row 62 and not in row 68. Applying the campaign-net use rate (Inputs row 24) to routine nets is stated in the note on Inputs!E113."
+    },
+    {
+      "cells": "Coverage!H78:AH78, Coverage!H83:AH83, Coverage!H88:AH88",
+      "suspicion": "Mechanical lead: each reads row 71 although two other rows carry exactly the same label.",
+      "why_dismissed": "Intended. The three rows are the same quantity repeated once per year block, and the note on E78, E83 and E88 says coverage among people not under distributed nets is assumed equal to coverage without a distribution, which is row 71."
+    },
+    {
+      "cells": "Coverage!I59:AH59, Coverage!I66:AH66",
+      "suspicion": "The location cells of both adjustment rows hold dashes and the results read only column H.",
+      "why_dismissed": "By design: Inputs rows 111 and 112 are single values for all locations, entered in column H, and rows 62 and 68 anchor to $H59 and $H66."
+    },
+    {
+      "cells": "Coverage!R67:T67",
+      "suspicion": "Typed zeros in a row of formulas.",
+      "why_dismissed": "Already filed (coverage-p67-typed-over-inputs-dash); reviewed, not filed again."
+    },
+    {
+      "cells": "Coverage!V62:AH62, Coverage!V61:AH61",
+      "suspicion": "Row 61 is read by nothing.",
+      "why_dismissed": "Already filed (coverage-v62-funding-gap-row-unused); reviewed, not filed again."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Durability!H46",
+      "note": "Read by nothing. Filed from the Coverage side as coverage-h13-trial-nets-physical-only (Coverage!H13 reads Durability!H30 where H46 is the matching full-protection figure); whoever audits Durability should not file it again."
+    },
+    {
+      "cells": "Coverage!I48:AH48, Coverage!I51:AH51, Coverage!I53:AH53",
+      "note": "Filed under this unit as coverage-i48-zero-epi-coverage (a zero EPI rate breaks row 53 or silently swaps in the DRC figure); the rows belong to coverage-r0001-r0053."
+    }
+  ],
+  "feedback": "recalc.py prints Coverage!K53 as 0.6139577353 where the snapshot stores 0.6139577354 (the value lies almost exactly between the two); harmless, but a figure quoted from recalc.py can then differ in the last digit from the same cell quoted from the snapshot. The two findings filed here were first found in the sister target: I was told to test sister findings that reviewers had confirmed, read them first and say so in each record; they are not independent discoveries. The two reviews are repeat finds of findings written by my own model, and I had been told beforehand that those findings existed; each review says so.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
