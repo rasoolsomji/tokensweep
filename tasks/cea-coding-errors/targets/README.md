@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 807 of 1392 |
-| Units audited by two model families | 370 of 1392 |
-| Findings | 623 |
+| Units audited by two model families | 371 of 1392 |
+| Findings | 624 |
 | Confirmed twice | 70 |
-| Confirmed once | 377 |
-| Disputed | 28 |
+| Confirmed once | 380 |
+| Disputed | 29 |
 | Refuted | 3 |
-| Unreviewed | 145 |
+| Unreviewed | 142 |
 
 ## Models
 
@@ -47,7 +47,7 @@ Cost-effectiveness models.
 | [`givewell-unfpa-contraceptives`](givewell-unfpa-contraceptives/README.md) | UNFPA Supplies Partnership - CEA - February 2026 (public) | 1 | 4 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 18 of 18 | 18 of 18 | 16 | 0 of 16 |
 | [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 12 of 19 | 1 of 19 | 16 | 0 of 16 |
-| [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 23 of 31 | 1 of 31 | 16 | 0 of 16 |
+| [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 23 of 31 | 2 of 31 | 16 | 0 of 16 |
 | [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 0 of 16 | 0 of 16 | 0 | 0 of 0 |
 | [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
@@ -55,7 +55,7 @@ Cost-effectiveness models.
 | [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 0 of 23 | 0 of 23 | 0 | 0 of 0 |
 | [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 0 of 21 | 0 of 21 | 0 | 0 of 0 |
 | [`aim-digital-self-help`](aim-digital-self-help/README.md) | Ambitious Impact, "Treating depression with guided digital self-help programs", S5 CEA (2025) | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
-| [`aim-education-information`](aim-education-information/README.md) | Ambitious Impact, "2024 SDG – CEA – #48 – Education information" | 2 | 2 of 2 | 0 of 2 | 4 | 0 of 4 |
+| [`aim-education-information`](aim-education-information/README.md) | Ambitious Impact, "2024 SDG – CEA – #48 – Education information" | 2 | 2 of 2 | 0 of 2 | 5 | 0 of 5 |
 | [`aim-kangaroo-care`](aim-kangaroo-care/README.md) | Ambitious Impact, "2024 - Replication - #25 Kangaroo care (KC) - S5 CEA" | 2 | 3 of 11 | 0 of 11 | 2 | 0 of 2 |
 | [`aim-lead-paint`](aim-lead-paint/README.md) | Ambitious Impact, CEA - lead paint regulation (2020) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`aim-livelihoods-evaluator`](aim-livelihoods-evaluator/README.md) | Ambitious Impact, 2024 SDG – CEA – #26 Livelihoods evaluator (income and growth) new | 2 | 0 of 10 | 0 of 10 | 0 | 0 of 0 |
