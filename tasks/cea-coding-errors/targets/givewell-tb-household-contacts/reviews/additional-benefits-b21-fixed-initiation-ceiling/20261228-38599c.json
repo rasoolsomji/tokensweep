@@ -1,0 +1,33 @@
+{
+  "finding": "additional-benefits-b21-fixed-initiation-ceiling",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I audited this tab earlier and did not flag this. Rows 21 and 22 project counterfactual coverage forward and cap it with a typed 0.72 in every year. The note on A21 and A22 says what the cap is: the maximum coverage a government-run programme could achieve 'given our assumptions about the TPT initiation rate achievable under government ownership'. That rate is not typed anywhere as 72%; it is the 80% initiation rate in Full CEA row 108 times the 0.9 in row 18, and the intervention rows 19 and 20 compute it that way. So the same quantity is a formula in two rows and a typed copy in the two rows beneath, and they agree only while row 18 stays at 0.9. Row 18 is labelled a speculative guess, so it is exactly the input a user would vary. When it is lowered, the intervention's coverage falls below a counterfactual that is still allowed to reach 72%, and the tab reports a negative effect in later years, which contradicts the note's own logic (the counterfactual cannot exceed what a government-run programme can achieve). Linking the cap, as proposed, removes that. Medium because the authors could have meant the 72% as a fixed external ceiling; the note ties it to the initiation assumption and gives no other source. 'Latent' is right: nothing changes at the current inputs, and the figure affected is the separate projection in row 30, not the main result.",
+  "impact_check": "My own recalc.py runs. Linking the ceilings alone leaves Additional benefits!B30 at 11.68294423. With B18:G18 set to 0.85: as written F21:F22 stay 0.72, F23:F24 become -0.0208, G27 -10610.86425 and B30 9.513775791; with the linked ceilings F21:F22 are 0.68, F23:F24 and G27 are zero to floating-point precision and B30 is 10.407375. Full CEA!B276 is 7.573192409 in every run. These match the finding. (For the stand-alone run I linked only the Bihar row; the full fix was used in the 0.85 run.)",
+  "evidence": [
+    {
+      "cell": "Additional benefits!B21",
+      "formula": "=min('Counterfactual TPT coverage'!B13+'Counterfactual TPT coverage'!B14,0.72)"
+    },
+    {
+      "cell": "Additional benefits!C21",
+      "formula": "=min(B21+'Counterfactual TPT coverage'!$B$14,0.72)"
+    },
+    {
+      "cell": "Additional benefits!B19",
+      "formula": "='Full CEA'!$C$108*B18*'Full CEA'!$C$64*B17+B21*(1-'Full CEA'!$C$64*B17)"
+    },
+    {
+      "cell": "Additional benefits!B18",
+      "value": 0.9
+    },
+    {
+      "cell": "Full CEA!C108",
+      "value": 0.8
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
