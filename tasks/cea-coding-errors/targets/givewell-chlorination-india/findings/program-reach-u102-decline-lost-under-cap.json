@@ -1,0 +1,45 @@
+{
+  "id": "program-reach-u102-decline-lost-under-cap",
+  "snapshot": "66df6ab248a4",
+  "unit": "program-reach-r0089-r0133",
+  "category": "logic-slip",
+  "cells": [
+    "Program reach!U102:Y103"
+  ],
+  "claim": "In the follow-up grant block, people reached in the five years after the grant (Program reach!U102:Y103, Years 13 to 17) stay at exactly the 72% cap in every year: the 20% post-grant decline (Inputs!H82) is applied to the uncapped device counts in U100:Y101, which even after the decline give more people than the cap, so min() returns the cap and the decline never reaches the reach figures.",
+  "evidence": [
+    {"cell": "Program reach!H99", "formula": "=Inputs!H82"},
+    {"cell": "Inputs!E82", "value": "Expected decline in ILC device coverage after a seven-year grant"},
+    {"cell": "Inputs!H82", "value": -0.2},
+    {"cell": "Program reach!T100", "value": 10253},
+    {"cell": "Program reach!U100", "formula": "=($H$99/$H$98*$T100)+T100"},
+    {"cell": "Program reach!Y100", "value": 8202.4},
+    {"cell": "Program reach!U102", "formula": "=min(U100*$I$13,U94)"},
+    {"cell": "Program reach!T102", "value": 14795796.83},
+    {"cell": "Program reach!Y102", "value": 14795796.83},
+    {"cell": "Program reach!Y103", "value": 18015884.94},
+    {"cell": "Program reach!T106", "value": 0.72},
+    {"cell": "Program reach!Y106", "value": 0.72},
+    {"cell": "Program reach!Y107", "value": 0.72},
+    {"cell": "Program reach!M55", "value": 0.2840355325},
+    {"cell": "Program reach!R55", "value": 0.2556319792},
+    {"cell": "Program reach!R278", "formula": "=Q278+($H$277/$H$276)"},
+    {"cell": "Program reach!Q278", "value": 0.72},
+    {"cell": "Program reach!V278", "value": 0.52}
+  ],
+  "expected": "Reach in Years 13 to 17 should fall by a fifth of the Year 12 level over the five years (to 80% of it in Year 17), as the block's own description and the note on the input say, and as the other two blocks do. The decline should be taken from the capped Year 12 reach (T102, T103), not lost underneath the cap.",
+  "proposed_fix": [
+    {"cell": "Program reach!U102:Y102", "formula": "=($H$99/$H$98*$T102)+T102"},
+    {"cell": "Program reach!U103:Y103", "formula": "=($H$99/$H$98*$T103)+T103"}
+  ],
+  "explanation": "What the workbook says it does. The calculation breakdown for this block (I90) says: 'We also assume that ILC device coverage decreases by 20% over the five years following the end of the grant ... and calculate the expected number of people reached over this five-year period.' The note on Inputs!E82 says the authors 'expect a larger decline in coverage of ILC after a seven-year grant compared to a five-year grant'.\n\nWhat it does. Rows 100 and 101 take the device count at the end of the grant (T100 = 10253 for Andhra Pradesh, T101 = 22138 for Madhya Pradesh) and lower it by 4% of that level a year, to 8202.4 and 17710.4 in Year 17. Rows 102 and 103 then take min(devices x people per device, cap). But devices x people per device is far above the cap throughout: for Andhra Pradesh 10253 x 1821.74 = 18.68 million against a cap of 14,795,797, and after the full 20% decline still 14.94 million; for Madhya Pradesh 23.72 million against 18,015,885, and 18.98 million after the decline. So U102:Y102 and U103:Y103 all equal the cap, exactly as in Year 12, and the block's own 'implied coverage' rows 106 and 107 read 0.72 in every year from Year 7 to Year 17. The decline input is inert for this benefit stream: setting Inputs!H82 to 0 with recalc.py changes U100:Y101 (U100 9842.88 -> 10253) but leaves U102:Y103, Program reach!H3 and Main CEA!H3 unchanged. Any decline smaller than about 20.8% (Andhra Pradesh) or 24.1% (Madhya Pradesh) does nothing.\n\nWhy this is not what was meant. (1) The stated expectation is a larger decline after the longer grant, but the model gives a 10% decline in coverage after the initial grant (row 55: 0.2840355325 in Year 5 to 0.2556319792 in Year 10) and no decline at all after the follow-up grant. (2) In the initial-grant block the same construction works because the cap does not bind at the end of the grant (M51 and M52 are below M43 and M44), so N51:R52 do fall. (3) In the other-states block the same input is applied to coverage itself, which falls from the same 72% to 52% (Q278 to V278). Only here does the decline disappear. (4) The cap and the device counts come from the same Evidence Action estimates (72% coverage and 10,253 and 22,138 devices, both by the end of Year 6: Inputs!H63, I57, J57), so on Evidence Action's own scale a fifth fewer devices means a fifth less coverage; it is only the model's separate people-per-device arithmetic that overshoots the cap by 26% and 32% and so hides the decline.\n\nWhat I checked to rule out intent. No note on rows 94 to 103, and nothing in I90, says that reach is meant to stay at the cap after the grant. The label of rows 100 and 101 ('adjusted for ... persisting benefits after grant period') and the five declining cells U:Y show the decline was built on purpose; it is the order (decline before the cap instead of after it) that cancels it. A reader could defend the formula as literally doing what each row label says, which is why I rate this medium and not high. The proposed formula mirrors row 100's own (U: T level plus one year's decline, V: previous year plus one year's decline) but starts from the capped reach.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with the proposed fix (U102:Y102 ==($H$99/$H$98*$T102)+T102 and U103:Y103 ==($H$99/$H$98*$T103)+T103): Main CEA!H3 5.237521931 -> 4.302427126 (-17.9%), Main CEA!H6 21.63925431 -> 20.7041595 (-4.32%); H2, H4 and H5 unchanged. Program reach!H3 272828001.5 -> 253140992.5 (-7.22%); Y102 14795796.83 -> 11836637.46; Y106 0.72 -> 0.576. The run recomputed the weighted averages too (Program reach!H132 0.7815145328 -> 0.78410926, H133 0.7361546476 -> 0.7388440119, Main CEA!H42 0.7555569473 -> 0.7581241973). Separately, setting Inputs!H82=0 without the fix leaves Main CEA!H3 at 5.237521931 and U102:Y103 unchanged, which shows the decline has no effect on this stream today. Size is given for the total (H6); the follow-up stream itself (H3) moves by more than 10%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
