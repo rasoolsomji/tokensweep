@@ -1,0 +1,56 @@
+{
+  "id": "additional-benefits-a19-handover-rates-overstated",
+  "snapshot": "202ac2ca19d9",
+  "unit": "additional-benefits-r0001-r0030",
+  "category": "label-mismatch",
+  "cells": [
+    "Additional benefits!A19:A20"
+  ],
+  "claim": "The notes on A19 and A20 say that household reach stays at 65% and initiation at 80% after handover, while the formulas use 52% reach and 72% initiation.",
+  "evidence": [
+    {
+      "cell": "Additional benefits!B17",
+      "value": 0.8
+    },
+    {
+      "cell": "Additional benefits!B18",
+      "value": 0.9
+    },
+    {
+      "cell": "Additional benefits!B19",
+      "formula": "='Full CEA'!$C$108*B18*'Full CEA'!$C$64*B17+B21*(1-'Full CEA'!$C$64*B17)"
+    },
+    {
+      "cell": "Additional benefits!B20",
+      "formula": "='Full CEA'!$D$108*B18*'Full CEA'!$D$64*B17+B22*(1-'Full CEA'!$D$64*B17)"
+    },
+    {
+      "cell": "Full CEA!C64",
+      "value": 0.65
+    },
+    {
+      "cell": "Full CEA!D64",
+      "value": 0.65
+    },
+    {
+      "cell": "Full CEA!C108",
+      "value": 0.8
+    },
+    {
+      "cell": "Full CEA!D108",
+      "value": 0.8
+    }
+  ],
+  "expected": "Describe reach and initiation under government ownership as the implementer's year-two reach and participation rates multiplied by rows 17 and 18 respectively.",
+  "proposed_fix": [],
+  "explanation": "Both states start at 65% reach and 80% initiation in Full CEA. Each projected year uses 80% of that reach in both branches and 90% of that initiation for reached households. These reductions are explicit in the notes to A17 and A18 and the resulting 72% is also quoted in the notes to A21 and A22. Those independent checks point to stale prose in A19 and A20. The unchanged rates would require both multipliers to be one.",
+  "impact": {
+    "size": "none",
+    "basis": "Correcting the notes alone leaves B19 at 0.5751176369, B20 at 0.6458305688 and B30 at 11.68294423. As a diagnostic, imposing the notes literally with B17:G18 set to one while leaving the counterfactual unchanged gives B19 of 0.6663566102 and B20 of 0.7179181231 in recalc. Those higher rates are inconsistent with the explicit reductions."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
