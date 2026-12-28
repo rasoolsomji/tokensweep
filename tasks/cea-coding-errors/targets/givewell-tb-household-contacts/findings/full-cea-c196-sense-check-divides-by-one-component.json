@@ -1,0 +1,81 @@
+{
+  "id": "full-cea-c196-sense-check-divides-by-one-component",
+  "snapshot": "202ac2ca19d9",
+  "unit": "full-cea-r0194-r0237",
+  "category": "wrong-reference",
+  "cells": [
+    "Full CEA!C196:D196"
+  ],
+  "claim": "The sense-check 'Deaths averted per year as % of counterfactual under-5 deaths due to TB' divides by half of row 174, which is only one of the three groups of counterfactual deaths and is already an annual figure, so it shows 123% for Bihar and 83% for Uttar Pradesh; against the total in row 177 the figures are 17% and 13%.",
+  "evidence": [
+    {
+      "cell": "Full CEA!A196",
+      "value": "Deaths averted per year as % of counterfactual under-5 deaths due to TB"
+    },
+    {
+      "cell": "Full CEA!C196",
+      "formula": "=C195/(C174/2)"
+    },
+    {
+      "cell": "Full CEA!C196",
+      "value": 1.233680858
+    },
+    {
+      "cell": "Full CEA!D196",
+      "value": 0.8335920736
+    },
+    {
+      "cell": "Full CEA!C195",
+      "formula": "=C194/2"
+    },
+    {
+      "cell": "Full CEA!A174",
+      "value": "Implied number dying in 2022 due to TB disease and no access to TB treatment"
+    },
+    {
+      "cell": "Full CEA!C174",
+      "formula": "=C60*C75*(1-C99)*C164"
+    },
+    {
+      "cell": "Full CEA!A60",
+      "value": "<5 age group HHC population (Target for intervention) in Y1"
+    },
+    {
+      "cell": "Full CEA!A177",
+      "value": "Total implied number dying in target districts (assuming TB treatment is always successful in preventing death)"
+    },
+    {
+      "cell": "Full CEA!C177",
+      "formula": "=sum(C174:C176)"
+    },
+    {
+      "cell": "Full CEA!C177",
+      "value": 1109.024423
+    },
+    {
+      "cell": "Full CEA!C194",
+      "formula": "=(C187+C191)"
+    }
+  ],
+  "expected": "Deaths averted per year over the whole of the counterfactual deaths for one year, for example =C195/C177.",
+  "proposed_fix": [
+    {
+      "cell": "Full CEA!C196",
+      "formula": "=C195/C177"
+    },
+    {
+      "cell": "Full CEA!D196",
+      "formula": "=D195/D177"
+    }
+  ],
+  "explanation": "Row 196 is a sense-check: deaths averted per year as a share of the under-5 TB deaths that would happen anyway. Its numerator, row 195, is the programme's two-year total of deaths averted divided by 2. Its denominator is C174/2. Row 174 is 'Implied number dying in 2022 due to TB disease and no access to TB treatment': one year's deaths (it is built from row 60, the year 1 population of young household contacts), and only the deaths among children who already have TB disease at screening. Rows 175 and 176 are the deaths among children with TB infection who go on to disease, and row 177 adds the three. Most of the deaths the programme averts are in those other two groups (row 187, deaths averted through TPT, is 307 of Bihar's 374), so they are being compared with a group they do not come from; and halving an annual figure halves it again. The result is a share above 100% for Bihar, which a share of counterfactual deaths cannot be, and 83% for Uttar Pradesh, where the programme reaches 55% to 65% of households. Against the one-year total in row 177 the check gives 16.8% and 12.7%. I am confident the denominator is not what the label describes; I am less sure which row the authors would choose (row 177 covers household contacts in the target districts; rows 178 to 180, which scale it up to all under-5 TB deaths, show #REF! in the public copy, as the README notes). Nothing reads row 196.",
+  "impact": {
+    "size": "none",
+    "basis": "A sense-check row that nothing reads: Full CEA!B3 stays 7.573192409. With the denominator set to row 177, my recalc.py run gives C196 1.233680858 -> 0.1684858544 and D196 0.8335920736 -> 0.1267728829."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
