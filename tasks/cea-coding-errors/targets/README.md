@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 699 of 1392 |
+| Units audited at least once | 701 of 1392 |
 | Units audited by two model families | 342 of 1392 |
 | Findings | 509 |
 | Confirmed twice | 70 |
@@ -43,10 +43,10 @@ Cost-effectiveness models.
 | [`givewell-ors-zinc-bauchi`](givewell-ors-zinc-bauchi/README.md) | CHAI ORS/Zinc CEA - updated costs January 2024 (public) | 1 | 8 of 25 | 3 of 25 | 9 | 0 of 9 |
 | [`givewell-rice-fortification`](givewell-rice-fortification/README.md) | GiveWell, CEA of Nutrition International's rice fortification program, 2024 (public) | 1 | 8 of 19 | 0 of 19 | 6 | 0 of 6 |
 | [`givewell-smc`](givewell-smc/README.md) | GiveWell, seasonal malaria chemoprevention (SMC) CEA | 1 | 12 of 12 | 12 of 12 | 20 | 13 of 20 |
-| [`givewell-tb-household-contacts`](givewell-tb-household-contacts/README.md) | Community-based TB household contact management in India (public) | 1 | 4 of 14 | 0 of 14 | 0 | 0 of 0 |
+| [`givewell-tb-household-contacts`](givewell-tb-household-contacts/README.md) | Community-based TB household contact management in India (public) | 1 | 5 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`givewell-unfpa-contraceptives`](givewell-unfpa-contraceptives/README.md) | UNFPA Supplies Partnership - CEA - February 2026 (public) | 1 | 4 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 18 of 18 | 18 of 18 | 16 | 0 of 16 |
-| [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 6 of 19 | 0 of 19 | 8 | 0 of 8 |
+| [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 7 of 19 | 0 of 19 | 8 | 0 of 8 |
 | [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 15 of 31 | 0 of 31 | 13 | 0 of 13 |
 | [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 0 of 16 | 0 of 16 | 0 | 0 of 0 |
