@@ -12,8 +12,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | large | `Main CEA!C50:D50, Main CEA!C68:D68` | [The expected number of women screened after scale-up weights full-scale screening by the chance the dual test is adopted and sustained and current screening by the chance it is not adopted, but gives nothing to the case ](#main-cea-c50-unsustained-branch-missing) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Treatment effects!C16` | [C16 compounds the 1.6% probability for the whole first-visit-to-delivery interval once per month over 24 months without converting its time base.](#treatment-effects-c16-interval-treated-as-month) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Main CEA!C50:D50` | [C50:D50, the women screened in the years after the grant, multiply the annual figure by row 41 (duration of the grant period) and not by row 37 (number of years beyond the grant period that are modelled), which the match](#main-cea-c50-uses-grant-duration) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Treatment effects!C20` | [C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.](#treatment-effects-c20-fixed-test-performance) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Main CEA!C82:D82, Summary CEA!B27:C27` | [Both models apply the full 33% later-pregnancy multiplier although the cited calculation discounts that intermediate estimate for reinfection, as the local Treatment effects tab says to do.](#main-cea-c82-drops-reinfection-adjustment) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Treatment effects!C20` | [C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.](#treatment-effects-c20-fixed-test-performance) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -124,6 +124,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The intervention scale-up counts already use row 41 in both success and failure branches, and row 58 explicitly ties the counterfactual scale-up duration to it. Row 37 is separately defined as the later horizon. E41 even allows grant periods to differ by country. In the post-grant comparison, changing row 37 alone currently moves only the counterfactual via row 65. The headings describe the default five plus five years and give no reason to use different end dates in the two scenarios. Replacing the duration alone in row 50 resolves this asymmetry.
 
+### treatment-effects-c20-fixed-test-performance
+
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Treatment effects!C20`
+
+**Claim.** C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.
+
+**Evidence.**
+
+- `Treatment effects!C20`: `=1/76.1%`
+- `Treatment effects!C46`: `value 0.522`
+- `Treatment effects!C47`: `=average(C46,100%)`
+- `Treatment effects!C30`: `=C3*C$20*C$21`
+- `Treatment effects!C20`: `=1/Assumptions!$C$46`
+- `Assumptions!C46`: `=average(C45,100%)`
+
+**Expected.** Use =1/C47 to retain the stated half-and-half mixture when C46 changes.
+
+**Explanation.** The shared D20 and D47 note defines the same average of single- and dual-test performance. C47 calculates exactly that mixture and has no readers. The earlier 17ivGP0KAT version links C20 to Assumptions!C46, which computes the same mixture. Thus the reciprocal itself is intentional, but typing its denominator bypasses the local input. All four adjusted outcome rates in C30:C33 use this one factor.
+
+**Impact basis.** Recalc with =1/C47 at published inputs leaves Main CEA!B2 at 29.04817878. With C46 set to 0.60 the average rises from 0.761 to 0.8, yet the original C20 stays at 1.314060447 and the result stays fixed. With the link at the same input, C20 is 1.25, Main CEA!B2 and Summary CEA!B52 are 27.5552182 and Main CEA!B122 rises from 977.2979858 to 1027.382902.
+
+**Proposed fix.** `Treatment effects!C20` → `=1/C47`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** C20, 'Adjustment for performance of tests used in the studies', is =1/76.1%. The 76.1% is the value of C47 on the same tab, =average(C46,100%) with C46 at 52.2%, and the note shared by D20 and D47 describes exactly that average, so C20 is the reciprocal of C47 with C47's value typed in. Nothing reads C47 (trace.py), so the input in C46 and the calculation in C47 are cut off from the model: changing C46 changes no result. The workbook this tab was adapted from (17ivGP0KAT in sources/) has the link, =1/Assumptions!$C$46 where Assumptions!C46 is =average(C45,100%), which shows the typed number is a link lost in the adaptation and not a deliberate freeze. Nothing changes today because 76.1% is what C47 returns.
+
 ### main-cea-c82-drops-reinfection-adjustment
 
 **Unreviewed** · category `logic-slip` · impact `moderate` · author confidence `medium` · cells `Main CEA!C82:D82, Summary CEA!B27:C27`
@@ -147,27 +172,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** I followed the unconsumed C16 through the workbook cited at Main CEA A82. Whence confirms the 0.33 is a rounded copy of Liberia Assumptions C53. Its formula includes fertility, stage of untreated infection and relative risk, with no allowance for reinfection after treatment. In that same source Benefits C29 copies the estimate and C30:C33 then multiply it by one minus Treatment effects C16. This model instead multiplies each outcome directly by 1 plus 0.33. D15 and D16 specifically say reinfection is used for subsequent pregnancies only. There is no corresponding term in either local calculation and no explanation for omitting it. This concerns the missing step after the faithful copy.
 
 **Impact basis.** Isolating the wiring, I set Main CEA C82:D82 to =0.33*(1-'Treatment effects'!$C$16) and linked Summary CEA B27:C27 to the corresponding main cells. With the published C16 this gives 0.2240764948. Main CEA B2 and Summary CEA B52 move from 29.04817878 to 26.60916404 (-8.40%), C2 from 30.273944 to 27.73730473, D2 from 27.9827803 to 25.6286179 and B122 from 977.2979858 to 1061.866907. The magnitude is conditional on the separate C16 interval issue. As a sensitivity check, using a four-month source interval instead gives C16 = 0.09224094323 and B2 = 28.34727281.
-
-### treatment-effects-c20-fixed-test-performance
-
-**Unreviewed** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Treatment effects!C20`
-
-**Claim.** C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.
-
-**Evidence.**
-
-- `Treatment effects!C20`: `=1/76.1%`
-- `Treatment effects!C46`: `value 0.522`
-- `Treatment effects!C47`: `=average(C46,100%)`
-- `Treatment effects!C30`: `=C3*C$20*C$21`
-- `Treatment effects!C20`: `=1/Assumptions!$C$46`
-- `Assumptions!C46`: `=average(C45,100%)`
-
-**Expected.** Use =1/C47 to retain the stated half-and-half mixture when C46 changes.
-
-**Explanation.** The shared D20 and D47 note defines the same average of single- and dual-test performance. C47 calculates exactly that mixture and has no readers. The earlier 17ivGP0KAT version links C20 to Assumptions!C46, which computes the same mixture. Thus the reciprocal itself is intentional, but typing its denominator bypasses the local input. All four adjusted outcome rates in C30:C33 use this one factor.
-
-**Impact basis.** Recalc with =1/C47 at published inputs leaves Main CEA!B2 at 29.04817878. With C46 set to 0.60 the average rises from 0.761 to 0.8, yet the original C20 stays at 1.314060447 and the result stays fixed. With the link at the same input, C20 is 1.25, Main CEA!B2 and Summary CEA!B52 are 27.5552182 and Main CEA!B122 rises from 977.2979858 to 1027.382902.
-
-**Proposed fix.** `Treatment effects!C20` → `=1/C47`
 
