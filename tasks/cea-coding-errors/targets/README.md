@@ -9,10 +9,10 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 807 of 1392 |
-| Units audited by two model families | 366 of 1392 |
-| Findings | 616 |
+| Units audited by two model families | 367 of 1392 |
+| Findings | 617 |
 | Confirmed twice | 70 |
-| Confirmed once | 369 |
+| Confirmed once | 370 |
 | Disputed | 26 |
 | Refuted | 3 |
 | Unreviewed | 148 |
@@ -27,7 +27,7 @@ Cost-effectiveness models.
 | [`givewell-amf-drc-nets-2027`](givewell-amf-drc-nets-2027/README.md) | GiveWell's CEA of insecticide-treated net (ITN) distributions [DRC 2027-29], 2026 (public) | 1 | 20 of 20 | 0 of 20 | 39 | 0 of 39 |
 | [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 15 of 22 | 2 of 22 | 13 | 0 of 13 |
 | [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 13 of 13 | 2 of 13 | 2 | 0 of 2 |
-| [`givewell-contraception-value`](givewell-contraception-value/README.md) | GiveWell, Valuing Contraception BOTEC, 2026 (public) | 1 | 16 of 27 | 1 of 27 | 15 | 0 of 15 |
+| [`givewell-contraception-value`](givewell-contraception-value/README.md) | GiveWell, Valuing Contraception BOTEC, 2026 (public) | 1 | 16 of 27 | 2 of 27 | 16 | 0 of 16 |
 | [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 3 of 4 | 0 of 4 | 2 | 0 of 2 |
 | [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 5 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`givewell-family-planning-outreach`](givewell-family-planning-outreach/README.md) | GiveWell, Family planning mobile outreach program BOTEC / CEA, 2026 (public) | 1 | 4 of 4 | 1 of 4 | 0 | 0 of 0 |
