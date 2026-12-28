@@ -1,0 +1,35 @@
+{
+  "id": "main-cea-i30-people-per-used-net",
+  "snapshot": "9d5ea519462f",
+  "unit": "main-cea-r0001-r0057",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!I30:AH30"
+  ],
+  "claim": "The 'Cost per under-5 targeted' in I30:AH30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times the 1.8 people per net distributed in H35, so the row does not equal total spending divided by the under-5s in the target population (row 55).",
+  "evidence": [
+    {"cell": "Main CEA!E30", "value": "Cost per under-5 targeted"},
+    {"cell": "Main CEA!K30", "formula": "=K28/K40/K50"},
+    {"cell": "Main CEA!E40", "value": "People sleeping under each used ITN"},
+    {"cell": "Main CEA!K40", "value": 1.8492},
+    {"cell": "Main CEA!E35", "value": "People in the population per ITN distributed"},
+    {"cell": "Main CEA!H35", "value": 1.8},
+    {"cell": "Main CEA!K36", "formula": "=K34*$H35"},
+    {"cell": "Main CEA!K55", "formula": "=K$36*K50"},
+    {"cell": "Simple CEA!K10", "formula": "='Main CEA'!K29/'Main CEA'!K39/'Main CEA'!K40/('Main CEA'!K50*(1+'Main CEA'!K43))"}
+  ],
+  "expected": "Cost per net divided by the people in the population per net distributed (H35) and by the share of the population under age 5, which is the same as total spending (row 16) divided by the under-5s in the target population (row 55).",
+  "proposed_fix": [
+    {"cell": "Main CEA!I30:AH30", "formula": "=I28/$H35/I50"}
+  ],
+  "explanation": "The label says 'targeted'. The sheet defines who is targeted a few rows below: row 36 ('People in the target population') is nets distributed times H35, the 1.8 people in the population per net, and row 55 takes the under-5 share of that. Total spending divided by row 55 is therefore the cost per under-5 targeted, and it works out to row 28 / H35 / row 50 (recalc.py gives the same figures for =I16/I55 as for =I28/$H35/I50). Row 30 instead divides by row 40, the number of people who sleep under a net that is in use. That figure belongs to the usage section and only has meaning together with the share of nets that are used (row 39), which row 30 leaves out; the cost per under-5 who actually sleeps under a net is what Simple CEA row 10 computes, with rows 39 and 43 included. So row 30 is neither the cost per child targeted nor the cost per child reached. What I checked for an innocent reading: there is no note on the row; the earlier nets model in sources/ (1VEtie59Tg) has no such row; the row has no unit or type tag, unlike its neighbours, and nothing reads it, so it looks like a quick check added later. The formula is the same in all 26 columns and in the sister model (target givewell-itn-2026), where the same point is filed under the same id; I re-derived it here before reading that record. A reader could take 'targeted' loosely, which is why the confidence is medium.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads row 30, so no result can change: recalc.py with I30:AH30 set to =I28/$H35/I50 leaves Main CEA!K239 at 15.47104338. Only the row's own figures change: K30 17.27293144 -> 17.74505823 (+2.73%), L30 17.2905138 -> 17.38657221 (+0.556%), M30 15.49329608 -> 15.91677951 (+2.73%), J30 17.33046247 -> 18.15125243 (+4.74%), S30 15.86813481 -> 14.54138242 (-8.36%), and -4.84% in every Nigerian column (P30 14.30853058 -> 13.61615668)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

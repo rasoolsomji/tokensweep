@@ -1,0 +1,42 @@
+{
+  "id": "main-cea-h8-grant-size-typed-copies",
+  "snapshot": "9d5ea519462f",
+  "unit": "main-cea-r0001-r0057",
+  "category": "hardcoded-value",
+  "cells": [
+    "Main CEA!H8",
+    "Simple CEA!H7",
+    "LeverageFunging!H8"
+  ],
+  "claim": "The grant size of $276,000,000 is typed separately into Main CEA!H8, Simple CEA!H7 and LeverageFunging!H8 instead of being read from Inputs!H8, which no formula reads, so changing the grant size on the Inputs tab changes nothing in the model.",
+  "evidence": [
+    {"cell": "Main CEA!H8", "value": 276000000},
+    {"cell": "Main CEA!I8", "formula": "=Inputs!I8"},
+    {"cell": "Main CEA!H11", "formula": "=Inputs!H11"},
+    {"cell": "Main CEA!I16", "formula": "=IF(I8=\"-\",$H8/I11,I8/I11)"},
+    {"cell": "Simple CEA!H7", "value": 276000000},
+    {"cell": "Simple CEA!I7", "formula": "=Inputs!I8"},
+    {"cell": "LeverageFunging!H8", "value": 276000000},
+    {"cell": "LeverageFunging!G8", "formula": "=Inputs!G8"},
+    {"cell": "Inputs!H8", "value": 276000000},
+    {"cell": "Inputs!AJ8", "value": "AMF Budget"},
+    {"source": "1VEtie59Tg", "cell": "Main CEA!H8", "formula": "=Inputs!H8"},
+    {"source": "1VEtie59Tg", "cell": "LeverageFunging!H8", "formula": "=Inputs!H8"}
+  ],
+  "expected": "Main CEA!H8, Simple CEA!H7 and LeverageFunging!H8 should each read Inputs!H8, as the other cells of those rows read Inputs row 8, so that the grant size is entered once.",
+  "proposed_fix": [
+    {"cell": "Main CEA!H8", "formula": "=Inputs!H8"},
+    {"cell": "Simple CEA!H7", "formula": "=Inputs!H8"},
+    {"cell": "LeverageFunging!H8", "formula": "=Inputs!H8"}
+  ],
+  "explanation": "Row 8 of Main CEA is 'Grant size', tagged 'input', which the Key tab defines as a value pulled from the Inputs sheet. Its unit cell and all 26 location cells read Inputs row 8, and the other column H cells of the tab's input rows are links too (H11 is =Inputs!H11). H8 alone is a typed number. The same is true of Simple CEA!H7 (I7:AH7 read Inputs row 8) and LeverageFunging!H8 (F8:G8 and I8:AH8 read Inputs row 8). Every location's own grant size is a dash, so Main CEA row 16 and Simple CEA rows 11, 20 and 22 fall back on these typed cells for every column: they are the live values, and Inputs!H8, the cell a user would edit and the one that carries the source ('AMF Budget'), is read by nothing. In the earlier nets model bundled in sources/ (1VEtie59Tg) Main CEA!H8 and LeverageFunging!H8 are both =Inputs!H8, so the links existed and were lost; in the sister model (target givewell-itn-2026) LeverageFunging!H8 is still =Inputs!H8, so in this workbook that link was typed over when the grant was changed to $276,000,000. The note on Inputs!E8 still says the row 'assumes a donation of arbitrary size ($1,000,000)', which shows the figure was overwritten by hand in each place. No note explains the typed copies. The coverage record for Inputs rows 1 to 60 noted that Inputs!H8 is read by nothing and set it aside because the headline results do not depend on the grant size; that is right about the results, but the spending, net and outcome counts do depend on it, and the three tabs would disagree if only one copy were updated. The four copies agree today, so nothing is wrong yet.",
+  "impact": {
+    "size": "latent",
+    "basis": "All four cells hold 276,000,000 today. recalc.py with Inputs!H8 set to 300,000,000 and nothing else changed: Main CEA!H8 276000000 -> 276000000, Main CEA!K16 291589543.3 -> 291589543.3, Main CEA!K34 58906978.45 -> 58906978.45, Simple CEA!K11 14304985.24 -> 14304985.24, LeverageFunging!H8 276000000 -> 276000000 (nothing responds). With the three cells set to =Inputs!H8 as well: Main CEA!K16 291589543.3 -> 316945155.8, Main CEA!K19 276000000 -> 300000000, Main CEA!K34 58906978.45 -> 64029324.41, Simple CEA!K11 14304985.24 -> 15548897, LeverageFunging!H8 276000000 -> 300000000 (each +8.7%). With only Main CEA!H8 linked, Main CEA!K110 goes 64397.05782 -> 69996.80197 while Simple CEA!K17, the same quantity, stays at 64397.05782. Main CEA!K239 (15.47104338) and K260 (4094.173153) do not move in any of these runs, because the grant size cancels out of the ratios. Setting the three links without changing Inputs!H8 changes nothing."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
