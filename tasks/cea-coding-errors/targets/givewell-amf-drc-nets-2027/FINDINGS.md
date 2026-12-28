@@ -20,6 +20,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Durability!E29, Durability!H29` | [The note on Durability!E29 says H29 uses 'the calculated figure for Guinea' because Guinea's durability estimates are the cross-country analysis, but H29 is =N25 and column N is Ghana in this workbook; Guinea is column O](#durability-e29-note-names-guinea) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Confidence intervals!O5, Confidence intervals!R5` | [Row 5 of Confidence intervals repeats each location's final cost-effectiveness from Main CEA in the first column of its block, but the cells for the two DRC provinces, O5 (Ituri) and R5 (Kasai Oriental), are empty; they ](#confidence-intervals-o5-province-results-blank) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Main CEA!I30:AH30` | [The 'Cost per under-5 targeted' in I30:AH30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times the 1.8 people per net distrib](#main-cea-i30-people-per-used-net) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Main CEA!I99, Inputs!I162` | [Main CEA!I99 (Chad, 'Indirect malaria deaths per direct malaria death') holds a typed 0.5, while every other cell of row 99 reads Inputs row 162; Chad's entered input Inputs!I162 = 0.75401 is read by nothing. I99 should ](#main-cea-i99-chad-typed-over-input) | 0 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Unreviewed | large | `Main CEA!I106:AH106` | [I106:AH106 multiply the mortality reduction at full effective ITN coverage (H84) by the plain share of under-5s sleeping under nets (row 105), without converting that share to effective coverage as the model does for eve](#main-cea-i106-raw-use-as-effective-coverage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Inputs!L132:M133` | [Inputs!L132:M133 (Ituri and Kasai Oriental, the two adjustments for differences between GBD and other sources) still hold 0.31415 and -0.16079, the values GiveWell's December 2024 nets model paired with GBD 2021, althoug](#inputs-l132-drc-provinces-old-adjustments) | 0 confirm, 0 refute, 0 unclear |
@@ -46,7 +47,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `Sensitivity analysis!R28:AI36, Sensitivity analysis!R38:AI38` | [In the table of 25th percentile, best guess and 75th percentile inputs on Sensitivity analysis, six locations show another location's figures: Guinea shows Ituri's, the Nigerian GF states show Kasai Oriental's, the PMI s](#sensitivity-analysis-r28-inputs-from-other-locations) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E159` | [The note on E159 describes the internal validity adjustment as applying to the summary effect in Lengeler's 2004 meta-analysis, but H159 is applied to the incidence reduction from Pryce et al. 2018 in the row above.](#inputs-e159-outdated-trial-review) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E172, Main CEA!E121` | [The incidence adjustment for targeted subnational areas is labelled '(DRC)', and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172) that the model applies.](#inputs-e172-label-drc-only) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Main CEA!I30:AH30` | [The 'Cost per under-5 targeted' in I30:AH30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times the 1.8 people per net distrib](#main-cea-i30-people-per-used-net) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -415,6 +415,34 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only label text is wrong, and no formula reads it.
 
 > **Review (gpt-6): confirmed, high confidence.** Row 107 removes protection from all baseline use, and row 108 applies that rate directly to the population. K120 scales K106 by the common mortality to incidence ratio of one. Both incidence rows undo that protection before applying the area adjustment. No term restores the net use that remains without a campaign. In DRC, Coverage K62 and K68 alone make 16.7757% effective coverage in the no-distribution scenario. 'Distribution' could be shorthand for eliminating all nets, but the sheet defines that phrase for a materially different scenario. I would retain the numerical baseline and align the five descriptions with E107.
+
+### main-cea-i30-people-per-used-net
+
+**Confirmed once** · category `wrong-reference` · impact `none` · author confidence `medium` · cells `Main CEA!I30:AH30`
+
+**Claim.** The 'Cost per under-5 targeted' in I30:AH30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times the 1.8 people per net distributed in H35, so the row does not equal total spending divided by the under-5s in the target population (row 55).
+
+**Evidence.**
+
+- `Main CEA!E30`: `value 'Cost per under-5 targeted'`
+- `Main CEA!K30`: `=K28/K40/K50`
+- `Main CEA!E40`: `value 'People sleeping under each used ITN'`
+- `Main CEA!K40`: `value 1.8492`
+- `Main CEA!E35`: `value 'People in the population per ITN distributed'`
+- `Main CEA!H35`: `value 1.8`
+- `Main CEA!K36`: `=K34*$H35`
+- `Main CEA!K55`: `=K$36*K50`
+- `Simple CEA!K10`: `='Main CEA'!K29/'Main CEA'!K39/'Main CEA'!K40/('Main CEA'!K50*(1+'Main CEA'!K43))`
+
+**Expected.** Cost per net divided by the people in the population per net distributed (H35) and by the share of the population under age 5, which is the same as total spending (row 16) divided by the under-5s in the target population (row 55).
+
+**Explanation.** The label says 'targeted'. The sheet defines who is targeted a few rows below: row 36 ('People in the target population') is nets distributed times H35, the 1.8 people in the population per net, and row 55 takes the under-5 share of that. Total spending divided by row 55 is therefore the cost per under-5 targeted, and it works out to row 28 / H35 / row 50 (recalc.py gives the same figures for =I16/I55 as for =I28/$H35/I50). Row 30 instead divides by row 40, the number of people who sleep under a net that is in use. That figure belongs to the usage section and only has meaning together with the share of nets that are used (row 39), which row 30 leaves out; the cost per under-5 who actually sleeps under a net is what Simple CEA row 10 computes, with rows 39 and 43 included. So row 30 is neither the cost per child targeted nor the cost per child reached. What I checked for an innocent reading: there is no note on the row; the earlier nets model in sources/ (1VEtie59Tg) has no such row; the row has no unit or type tag, unlike its neighbours, and nothing reads it, so it looks like a quick check added later. The formula is the same in all 26 columns and in the sister model (target givewell-itn-2026), where the same point is filed under the same id; I re-derived it here before reading that record. A reader could take 'targeted' loosely, which is why the confidence is medium.
+
+**Impact basis.** Nothing reads row 30, so no result can change: recalc.py with I30:AH30 set to =I28/$H35/I50 leaves Main CEA!K239 at 15.47104338. Only the row's own figures change: K30 17.27293144 -> 17.74505823 (+2.73%), L30 17.2905138 -> 17.38657221 (+0.556%), M30 15.49329608 -> 15.91677951 (+2.73%), J30 17.33046247 -> 18.15125243 (+4.74%), S30 15.86813481 -> 14.54138242 (-8.36%), and -4.84% in every Nigerian column (P30 14.30853058 -> 13.61615668).
+
+**Proposed fix.** `Main CEA!I30:AH30` → `=I28/$H35/I50`
+
+> **Review (gpt-6): confirmed, high confidence.** Rows 36 and 55 define the denominator directly. In K the model targets 106,032,561 people from 58,906,978 nets at 1.8 people per net. Of these 16,432,155 are children under five. K30 instead uses 1.8492 sleepers per used net from K40. This cannot represent actual users either, as it omits net utilization and age-specific use. Simple CEA row 10 includes both adjustments and also uses a different cost basis. All 26 columns make the same substitution. The current diagnostic changes, so the reported zero effect applies to headline results only.
 
 ### main-cea-i99-chad-typed-over-input
 
@@ -1155,30 +1183,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only the two label cells change; no formula reads them. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!K239 = 15.47104338 now, and they stay the same.
 
 **Proposed fix.** `Inputs!E172` → `Adjustment for malaria incidence in targeted subnational areas`; `Main CEA!E121` → `Adjustment for malaria incidence in targeted subnational areas`
-
-### main-cea-i30-people-per-used-net
-
-**Unreviewed** · category `wrong-reference` · impact `none` · author confidence `medium` · cells `Main CEA!I30:AH30`
-
-**Claim.** The 'Cost per under-5 targeted' in I30:AH30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times the 1.8 people per net distributed in H35, so the row does not equal total spending divided by the under-5s in the target population (row 55).
-
-**Evidence.**
-
-- `Main CEA!E30`: `value 'Cost per under-5 targeted'`
-- `Main CEA!K30`: `=K28/K40/K50`
-- `Main CEA!E40`: `value 'People sleeping under each used ITN'`
-- `Main CEA!K40`: `value 1.8492`
-- `Main CEA!E35`: `value 'People in the population per ITN distributed'`
-- `Main CEA!H35`: `value 1.8`
-- `Main CEA!K36`: `=K34*$H35`
-- `Main CEA!K55`: `=K$36*K50`
-- `Simple CEA!K10`: `='Main CEA'!K29/'Main CEA'!K39/'Main CEA'!K40/('Main CEA'!K50*(1+'Main CEA'!K43))`
-
-**Expected.** Cost per net divided by the people in the population per net distributed (H35) and by the share of the population under age 5, which is the same as total spending (row 16) divided by the under-5s in the target population (row 55).
-
-**Explanation.** The label says 'targeted'. The sheet defines who is targeted a few rows below: row 36 ('People in the target population') is nets distributed times H35, the 1.8 people in the population per net, and row 55 takes the under-5 share of that. Total spending divided by row 55 is therefore the cost per under-5 targeted, and it works out to row 28 / H35 / row 50 (recalc.py gives the same figures for =I16/I55 as for =I28/$H35/I50). Row 30 instead divides by row 40, the number of people who sleep under a net that is in use. That figure belongs to the usage section and only has meaning together with the share of nets that are used (row 39), which row 30 leaves out; the cost per under-5 who actually sleeps under a net is what Simple CEA row 10 computes, with rows 39 and 43 included. So row 30 is neither the cost per child targeted nor the cost per child reached. What I checked for an innocent reading: there is no note on the row; the earlier nets model in sources/ (1VEtie59Tg) has no such row; the row has no unit or type tag, unlike its neighbours, and nothing reads it, so it looks like a quick check added later. The formula is the same in all 26 columns and in the sister model (target givewell-itn-2026), where the same point is filed under the same id; I re-derived it here before reading that record. A reader could take 'targeted' loosely, which is why the confidence is medium.
-
-**Impact basis.** Nothing reads row 30, so no result can change: recalc.py with I30:AH30 set to =I28/$H35/I50 leaves Main CEA!K239 at 15.47104338. Only the row's own figures change: K30 17.27293144 -> 17.74505823 (+2.73%), L30 17.2905138 -> 17.38657221 (+0.556%), M30 15.49329608 -> 15.91677951 (+2.73%), J30 17.33046247 -> 18.15125243 (+4.74%), S30 15.86813481 -> 14.54138242 (-8.36%), and -4.84% in every Nigerian column (P30 14.30853058 -> 13.61615668).
-
-**Proposed fix.** `Main CEA!I30:AH30` → `=I28/$H35/I50`
 
