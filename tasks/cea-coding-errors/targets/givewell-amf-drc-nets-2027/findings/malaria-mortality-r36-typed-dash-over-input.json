@@ -1,0 +1,36 @@
+{
+  "id": "malaria-mortality-r36-typed-dash-over-input",
+  "snapshot": "9d5ea519462f",
+  "unit": "malaria-mortality-r0001-r0042",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Malaria mortality!R36:R37"
+  ],
+  "claim": "Malaria mortality!R36 and R37 (South Sudan) hold a typed '-' where every other cell of rows 36 and 37 (F:Q and S:AH) reads Inputs rows 141 and 142, so Inputs!R141 and Inputs!R142 are read by nothing; they should be =Inputs!R141 and =Inputs!R142.",
+  "evidence": [
+    {"cell": "Malaria mortality!R36", "value": "-"},
+    {"cell": "Malaria mortality!R37", "value": "-"},
+    {"cell": "Malaria mortality!Q36", "formula": "=Inputs!Q141"},
+    {"cell": "Malaria mortality!S36", "formula": "=Inputs!S141"},
+    {"cell": "Malaria mortality!S37", "formula": "=Inputs!S142"},
+    {"cell": "Malaria mortality!R35", "formula": "=Inputs!R140"},
+    {"cell": "Malaria mortality!R38", "formula": "=IF(R36=\"-\",IF(R34=\"-\",IF(R35=\"-\",\"-\",R35),R34),(R34*R36)+R37)"},
+    {"cell": "Inputs!R141", "value": "-"},
+    {"cell": "Inputs!R142", "value": "-"}
+  ],
+  "expected": "R36 and R37 should pull from the Inputs tab like the rest of their rows, so that a value entered for South Sudan in Inputs!R141 or R142 reaches Malaria mortality!R38.",
+  "proposed_fix": [
+    {"cell": "Malaria mortality!R36", "formula": "=Inputs!R141"},
+    {"cell": "Malaria mortality!R37", "formula": "=Inputs!R142"}
+  ],
+  "explanation": "Rows 36 and 37 are the two probabilities about where nets would go without the grantee (spread evenly, or aimed at non-SMC areas); both are tagged 'input' and are one formula filled across, =Inputs!F141 and =Inputs!F142, in F:Q and S:AH. Only column R (South Sudan) differs: the two cells hold a typed dash with no formula. The row above and the rows below in column R are formulas (R35 =Inputs!R140, R38 reads R36 and R37), so the column was not typed in as a whole, and no note on these cells or on Inputs rows 141 and 142 gives a reason. Today nothing is wrong: Inputs!R141 and R142 also hold a dash, so the typed cells show what the formulas would. The slip is that the South Sudan cells of those two Inputs rows are wired to nothing. Row 38 switches on R36: with a dash there it uses the share in R34 or R35, otherwise R34*R36+R37. If the two probabilities were entered for South Sudan on the Inputs tab (as they are for Togo in column S), the typed dashes would keep the model on the first branch and the entries would be ignored without any sign. Checked against the sister model (targets/givewell-itn-2026): it has no South Sudan column, and its rows 36 and 37 are formulas in every location column, so it offers no precedent for typed cells here.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: recalc.py with only the two proposed formulas leaves Malaria mortality!R38 at 0.3 and Main CEA!R239 at 13.81751614. To show the latent effect I entered a Togo-style set of inputs for South Sudan, --set 'Inputs!R138=460000' --set 'Inputs!R141=0.7' --set 'Inputs!R142=0.3' (illustrative numbers). As the sheet stands, R36 and R37 stay '-', Malaria mortality!R38 goes 0.3 -> 0.2999159423 (it takes R34 and ignores the two probabilities) and Main CEA!R239 13.81751614 -> 13.81756893. With the proposed formulas as well, R36 -> 0.7, R37 -> 0.3, R38 -> 0.5099411596, Malaria mortality!R42 0.0001086105 -> 0.0001846165477 and Main CEA!R239 -> 13.68567244 (-0.954% from today's value)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
