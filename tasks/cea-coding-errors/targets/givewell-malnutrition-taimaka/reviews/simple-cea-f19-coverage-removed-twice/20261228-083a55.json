@@ -1,0 +1,33 @@
+{
+  "finding": "simple-cea-f19-coverage-removed-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while comparing the simplified sensitivity checks with Main CEA's mortality inputs. F61 and G61 are the two prevalence estimates before coverage. H61 and I61 already remove covered children. The severe row F18 reproduces I61 exactly. The moderate row F19 effectively squares the fraction untreated. There is no second population or eligibility screen in the label.",
+  "impact_check": "In separate recalc runs, using H61 directly and using F61 times (1 minus D61) both took F19 from 0.09235959574 to 0.09309118608, matching the moderate prevalence used upstream. F18 stayed 0.03487171526. This changes a displayed diagnostic only. Main B63, Simple F41 and Optionality B32 stayed 8.737793073, 8.769484676 and 12.74588824.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!F18",
+      "formula": "='Untreated mortality'!G61*(1-'Untreated mortality'!E61)"
+    },
+    {
+      "cell": "Simple CEA!F19",
+      "formula": "='Untreated mortality'!H61*(1-'Untreated mortality'!D61)"
+    },
+    {
+      "cell": "Untreated mortality!F61",
+      "formula": "=A61/(1-C61)"
+    },
+    {
+      "cell": "Untreated mortality!H61",
+      "formula": "=F61*(1-D61)"
+    },
+    {
+      "cell": "Untreated mortality!I61",
+      "formula": "=G61*(1-E61)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
