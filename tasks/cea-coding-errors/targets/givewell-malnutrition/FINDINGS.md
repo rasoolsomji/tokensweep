@@ -12,10 +12,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `Caseload!D42:G42` | [From 2024 on, the Kaita 'SAM cases treated, after adjustment' row does not adjust the 'before adjustment' row above it: it chains forward from the 2023 figure using the year-on-year change in Dakoro's SAM cases, so Kaita](#caseload-d42-adjustment-discards-row-41) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Caseload!J10, Caseload!C10:G10` | [The source note for the SAM share of cases says the share declines linearly 'from 37% in 2022 to 25% in 2026', but the row puts 37% in the 2023 column and 25% in the 2027 column: note and cells are one year apart.](#caseload-j10-decline-years-2022-2026) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Untreated mortality!C83:C87` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; weighted by band width t](#untreated-mortality-c83-factors-ignore-band-width) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `Leverage and funging!B18:C18` | [The UNICEF line averages the MAM and SAM shares that would be treated without ALIMA using 'Treatment change' rows 22 and 23 as weights; those rows count children who move from no treatment to ALIMA, not the MAM and SAM c](#leverage-and-funging-b18-weights-are-untreated-children) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Leverage and funging!B34:C34` | [Row 34 omits the government replacement probability when computing the residual probability of no funding, so row 98 overweights outcomes whenever row 32 is positive.](#leverage-and-funging-b34-omits-government-probability) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Caseload!J13, Caseload!J25` | [J13 and J25 describe their counterfactual percentages as shares of SAM cases although both calculations are for MAM.](#caseload-j13-mam-described-as-sam) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment change!A3:A4, Treatment change!A6:A7, Treatment ch` | [The counts labelled 2023–2025 in Treatment change and copied to Leverage and funging use three years at the 2023–2027 average rate, which differs from the workbook’s own 2023–2025 projection.](#treatment-change-a3-five-year-averages) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Leverage and funging!B18:C18` | [The UNICEF line averages the MAM and SAM shares that would be treated without ALIMA using 'Treatment change' rows 22 and 23 as weights; those rows count children who move from no treatment to ALIMA, not the MAM and SAM c](#leverage-and-funging-b18-weights-are-untreated-children) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Untreated mortality!C129, Untreated mortality!E129` | [The 2015 yearly average of the food insecurity score reads only the second of the year's two readings (row 110); every other year averages both of its readings.](#untreated-mortality-c129-2015-average-one-reading) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -136,6 +136,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** A check with one ninth of admissions in the six-month band and two ninths apiece in each year-long band isolates the normalization. That matches the uniform monthly exposure implicit in B11's 60/54 conversion. B27 should then recover B11, yet it gives 0.03330630745 against 0.03631015933. Weighting the denominator by band length restores 0.03631015933 exactly. Annualizing the youngest rate in B74 changes its units but does not double the exposed population. Taimaka repeats the arithmetic, so deliberate approximation is possible. The cited ceiling workbook also permits a more specific impact test than leaving the whole adjustment uncertain.
 
+### leverage-and-funging-b18-weights-are-untreated-children
+
+**Confirmed once** · category `wrong-reference` · impact `small` · author confidence `high` · cells `Leverage and funging!B18:C18`
+
+**Claim.** The UNICEF line averages the MAM and SAM shares that would be treated without ALIMA using 'Treatment change' rows 22 and 23 as weights; those rows count children who move from no treatment to ALIMA, not the MAM and SAM caseload the note says the average is weighted by, so the share of untreated children it yields (36.0% for Niger) is not the actual share (35.1%).
+
+**Evidence.**
+
+- `Leverage and funging!B18`: `=(Costs!B6/Costs!B5*(1+Costs!B8)-Costs!B6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!B10:B11,'Treatment change'!B22:B23))*1.1)`
+- `Leverage and funging!B18`: `value 885132.9439`
+- `Treatment change!A22`: `value 'Number of children with MAM who change from no treatment to ALIMA, 2023-2025'`
+- `Treatment change!A6`: `value 'Number of MAM children treated, 2023-2025'`
+- `Treatment change!B6`: `value 139893.4777`
+- `Treatment change!B7`: `value 62212.54465`
+- `Treatment change!B10`: `value 0.6111111111`
+- `Treatment change!B11`: `value 0.7333333333`
+- `Treatment change!B22`: `value 54403.01912`
+- `Treatment change!B23`: `value 16590.01191`
+
+**Expected.** The weights should be the MAM and SAM children (or cases) ALIMA treats, 'Treatment change' rows 6 and 7. One minus that average is then the share of treated children who would otherwise go untreated: (54,403 + 16,590) / (139,893 + 62,213) = 35.13% for Niger.
+
+**Explanation.** Step (c) of the note on A18 is 'multiplying by the percentage of MAM and SAM children we expect would not be treated without ALIMA (weighting by MAM and SAM caseload)'. The formula takes the two percentages that would be treated without ALIMA (61.1% of MAM, 73.3% of SAM in Niger), averages them, and subtracts from 1. For that to give the share of all treated children who would go untreated, each percentage has to be weighted by the number of children it applies to, rows 6 and 7 (139,893 MAM and 62,213 SAM). The weights used are rows 22 and 23, the children who change from no treatment to ALIMA: that is the group being solved for, and it is caseload times one minus the very percentages being averaged, so the group with the lower treated share gets extra weight. The result for Niger is 1 - 0.6397 = 36.03%. The share that follows directly from the tab's own counts is 70,993 untreated out of 202,106 treated = 35.13%, and that is exactly what caseload weights give. Nigeria has the same formula; the two percentages there are close (9.8% and 13.7%), so its figure hardly moves.
+
+**Impact basis.** recalc.py with the weights changed to 'Treatment change' rows 6 and 7 in B18 and C18: B18 885132.9439 -> 862874.6408 (-2.51%), C18 999882.5511 -> 999383.458 (-0.05%), 'Main CEA'!B99 10.85888834 -> 10.88830964 (+0.271%), C99 17.96206413 -> 17.96254935 (+0.003%).
+
+**Proposed fix.** `Leverage and funging!B18` → `=(Costs!B6/Costs!B5*(1+Costs!B8)-Costs!B6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!B10:B11,'Treatment change'!B6:B7))*1.1)`; `Leverage and funging!C18` → `=(Costs!C6/Costs!C5*(1+Costs!C8)-Costs!C6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!C10:C11,'Treatment change'!C6:C7))*1.1)`
+
+> **Review (gpt-6): confirmed, high confidence.** The note requires a caseload-weighted share of children who would otherwise go untreated. I reconstructed the fraction directly from child counts to avoid averaging percentages. In Niger it is (54403.01912 + 16590.01191)/(139893.4777 + 62212.54465) = 35.1266%, versus 36.0327% with the selected subgroup as weights. The analogous Nigerian shares are 88.0485% and 88.0925%. Cases or children give the same correct weights because the two groups have the same conversion factor. The separate 10% cost uplift does not account for the extra weighting.
+
 ### leverage-and-funging-b34-omits-government-probability
 
 **Confirmed once** · category `logic-slip` · impact `latent` · author confidence `high` · cells `Leverage and funging!B34:C34`
@@ -231,33 +260,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Relabelling leaves recalc.py results unchanged. To check the distinction, substituting H for I in B3:C4 alone changes B3 from 147256.2923 to 135430.5262, C3 from 64258.02547 to 53307.81254, B4 from 65486.8891 to 69541.62272 and C4 from 78360.37008 to 83212.18746. In that diagnostic only, Main CEA B99 moves from 10.85888834 to 10.9019883 and C99 from 17.96206413 to 18.43255228.
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** The facts hold. Treatment change rows 3 and 4 are labelled as cases treated in 2023-2025, and each is three times a figure from Caseload column I, whose heading is '5-years average' (the average of the 2023 to 2027 columns). Caseload has a '3-years average' in column H, the average of 2023 to 2025, and uses it, times three, only in rows 71 and 72 for the comparison with ALIMA's own estimates. Because the yearly projections change over the five years, the two differ: three times column H gives 135,431 and 53,308 MAM cases against the 147,256 and 64,258 shown, and 69,542 and 83,212 SAM cases against 65,487 and 78,360. So the counts are not what their labels say. Where I differ a little from the finding is on which side is more likely wrong. The author treats the five-year averaging as deliberate and asks only for the labels to change. That may be right: row 50 of Caseload is explicitly an 'average over five-year period' and a note on row 55 speaks of the midpoint of 2023-2027. But the cost side is a three-year figure (Costs!A3 is 'Total three-year budget', from ALIMA's 2023-2025 budget proposals), so dividing 2023-2025 costs into cases at the 2023-2027 average rate mixes periods, and the model already holds the matching three-year average unused in column H. It is therefore possible that the formulas, not the labels, are the slip, in which case the effect is the diagnostic the author reports. The workbook does not say which was intended, so I would have recorded the impact as unknown with both readings, not as none; the mismatch itself is confirmed.
-
-### leverage-and-funging-b18-weights-are-untreated-children
-
-**Unreviewed** · category `wrong-reference` · impact `small` · author confidence `high` · cells `Leverage and funging!B18:C18`
-
-**Claim.** The UNICEF line averages the MAM and SAM shares that would be treated without ALIMA using 'Treatment change' rows 22 and 23 as weights; those rows count children who move from no treatment to ALIMA, not the MAM and SAM caseload the note says the average is weighted by, so the share of untreated children it yields (36.0% for Niger) is not the actual share (35.1%).
-
-**Evidence.**
-
-- `Leverage and funging!B18`: `=(Costs!B6/Costs!B5*(1+Costs!B8)-Costs!B6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!B10:B11,'Treatment change'!B22:B23))*1.1)`
-- `Leverage and funging!B18`: `value 885132.9439`
-- `Treatment change!A22`: `value 'Number of children with MAM who change from no treatment to ALIMA, 2023-2025'`
-- `Treatment change!A6`: `value 'Number of MAM children treated, 2023-2025'`
-- `Treatment change!B6`: `value 139893.4777`
-- `Treatment change!B7`: `value 62212.54465`
-- `Treatment change!B10`: `value 0.6111111111`
-- `Treatment change!B11`: `value 0.7333333333`
-- `Treatment change!B22`: `value 54403.01912`
-- `Treatment change!B23`: `value 16590.01191`
-
-**Expected.** The weights should be the MAM and SAM children (or cases) ALIMA treats, 'Treatment change' rows 6 and 7. One minus that average is then the share of treated children who would otherwise go untreated: (54,403 + 16,590) / (139,893 + 62,213) = 35.13% for Niger.
-
-**Explanation.** Step (c) of the note on A18 is 'multiplying by the percentage of MAM and SAM children we expect would not be treated without ALIMA (weighting by MAM and SAM caseload)'. The formula takes the two percentages that would be treated without ALIMA (61.1% of MAM, 73.3% of SAM in Niger), averages them, and subtracts from 1. For that to give the share of all treated children who would go untreated, each percentage has to be weighted by the number of children it applies to, rows 6 and 7 (139,893 MAM and 62,213 SAM). The weights used are rows 22 and 23, the children who change from no treatment to ALIMA: that is the group being solved for, and it is caseload times one minus the very percentages being averaged, so the group with the lower treated share gets extra weight. The result for Niger is 1 - 0.6397 = 36.03%. The share that follows directly from the tab's own counts is 70,993 untreated out of 202,106 treated = 35.13%, and that is exactly what caseload weights give. Nigeria has the same formula; the two percentages there are close (9.8% and 13.7%), so its figure hardly moves.
-
-**Impact basis.** recalc.py with the weights changed to 'Treatment change' rows 6 and 7 in B18 and C18: B18 885132.9439 -> 862874.6408 (-2.51%), C18 999882.5511 -> 999383.458 (-0.05%), 'Main CEA'!B99 10.85888834 -> 10.88830964 (+0.271%), C99 17.96206413 -> 17.96254935 (+0.003%).
-
-**Proposed fix.** `Leverage and funging!B18` → `=(Costs!B6/Costs!B5*(1+Costs!B8)-Costs!B6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!B10:B11,'Treatment change'!B6:B7))*1.1)`; `Leverage and funging!C18` → `=(Costs!C6/Costs!C5*(1+Costs!C8)-Costs!C6)/3*((1-AVERAGE.WEIGHTED('Treatment change'!C10:C11,'Treatment change'!C6:C7))*1.1)`
 
 ### untreated-mortality-c129-2015-average-one-reading
 
