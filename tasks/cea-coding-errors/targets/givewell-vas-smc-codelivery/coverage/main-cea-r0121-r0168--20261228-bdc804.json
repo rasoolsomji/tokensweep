@@ -1,0 +1,58 @@
+{
+ "unit": "main-cea-r0121-r0168",
+ "snapshot": "4f20f8fb2be5",
+ "completed": true,
+ "checked": "Judged every check on columns S to AC. Read every row of the unit in unit.py's grouped form (rows 121 to 168, and row 3 which repeats row 147) and said for each what the label claims and what the formula computes. unit.py shows one formula pattern across S:AC in every row of the unit; the only rows with two patterns are 144 (H against I:AJ) and 163 (the leftover columns against S:AC). Ran trace.py --brief on S:AC of rows 121, 124 to 131, 133, 136, 137, 139, 144 to 147, 152 to 154, 157 to 160, 163, 164, 167 and 168, and on H124:H131: every reference into Inputs (rows 244 to 251), LeverageFunging (rows 127, 128, 129, 132) and earlier rows of this tab (20, 27, 43, 92, 94, 103, 110 to 119) lands on the row its label calls for and in its own column or a fixed $H one (the only flags were the FCT header spelled two ways). Read the notes on Inputs C230, E232, D235, C243, E245, E248 and E251, and LeverageFunging rows 58 to 78 and 100 to 132 (formulas, and the values of rows 100 to 132). Checked the ranges of the two totals (row 121 over rows 110 to 119, row 133 over rows 124 to 132, each over column H and the cell's own column) and that row 144 applies each of the three adjustments once to row 92. Checked row 158's choice of rows 129 and 131 against the cited workbook sources/1YgMgML21R, tab VAS, whose column N ('Impacts cost per life saved estimates?') says Yes only for 'Interaction between VAS and vaccines' and 'Marginal funding going to lower priority areas' (read rows 1 to 18 of that tab, labels and columns F, M, N). Used compare.py on S:AC: Main CEA row 144 equals LeverageFunging row 124, row 91 equals row 145, row 153 equals row 139, and row 20 equals row 27 (so the factor row20/row27 in rows 163 and 167 is 1 in every result column); 0 of 11 pairs differ in each. Recomputed Bauchi (S) and Niger State (X) by hand from recalc.py values of rows 20, 27, 43, 92, 103, 121, 133, 139 and 158 and H94 = 0.0033545: rows 144, 146, 147, 154, 160, 163, 164, 167 and 168 all reproduce (S147 54.32367, X147 10.09075, S168 876.765, X168 5141.18). Traced the readers of rows 147 and 3: row 4 of Inputs, Counterfactual mortality, External validity and LeverageFunging read row 147 in their own column across S:AC (trace.py --brief for the first three, unit view for the last), and June 2025 Simple CEA I33 reads X3; a grep of the two June 2025 tabs found no direct reference to Main CEA rows 120 to 169. Compared each formula row of the unit by script (references replaced by the label of the row they land on) with the October 2023 version (sources/1FMx18d6pM, column S: identical in every row), with GiveWell's 2024 v0 VAS model (sources/1NcR1RR3Wy, column I) and with the sister target givewell-vas (column I); the differences from the wider model are listed under leads_dismissed. Read the four sister findings named for this block and the one review each has (the first 900 characters of each review's reasoning) and tested each here: see leads_dismissed. recalc.py runs made: Inputs!Y233=-0.02 (Y111 '-' to -0.02, Y121 0 to -0.02, Y3 4.750277822 to 4.659139664); Inputs!Y8=500000 (Y7 and Y145 277868.4 to 500000, Y3 to 2.725811342); Inputs!S250=0.01 and Inputs!S249=0.01 (each: S133 0.265 to 0.275, S158 unchanged at 0.015, S3 54.32367013 to 54.75230848); Inputs!S251=-0.05 (S133 to 0.215, S158 to -0.035, S3 to 52.18047838, S167 682.9056857 to 649.3146477). unit.py --leads showed no handoffs and no filed findings on these rows; pick.py --existing on D160:AC160 found none.",
+ "not_checked": "The unit holds no typed numbers (only '-' text cells), so nothing was run through whence.py for the unit itself; I glanced at whence.py output for Inputs!H244:H247 only (it was cut off after H247) and did not audit the values of Inputs rows 232 to 251, which belong to the Inputs units. Did not audit LeverageFunging row 132's own formula beyond reading it and confirming it equals row 129 in S:AC today. Did not examine columns I:R and AD:AJ, which the README says are leftovers. Did not test what rows 163 and 167 do when other philanthropic or government financial shares are above zero (row 20 differs from row 27); those shares are 0 in every result column.",
+ "findings": [
+  "main-cea-d160-outcomes-total-labelled-outputs"
+ ],
+ "leads_dismissed": [
+  {
+   "cells": "Main CEA!S153:AC153, Main CEA!S159:AC159",
+   "suspicion": "Sister finding givewell-vas main-cea-i165-lives-saved-uses-output-adjustment: the lives-saved block reads the same leverage and funging adjustment as the outputs block.",
+   "why_dismissed": "Does not hold here. In the sister, LeverageFunging computes a separate adjustment for outcome estimates that nothing reads. This workbook's LeverageFunging tab ends at row 132 with a single 'Leverage and funging adjustment for counterfactual impact estimates', and both blocks read it under that label; there is no purpose-built outcome row left unread. The October 2023 version and the 2024 v0 VAS model (which reads its single row 138 from both blocks) are built the same way. Row 132 equals row 129 in all eleven result columns today."
+  },
+  {
+   "cells": "Main CEA!S163:AC163",
+   "suspicion": "Sister finding main-cea-an169-reads-total-recipients: the count of people who would not otherwise have received VAS starts from all recipients instead of additional recipients.",
+   "why_dismissed": "Does not hold here. All eleven result columns read row 43, 'Children who receive VAS as a result of Malaria Consortium's program' (=S41*(1-S42)), not row 41. Bauchi recomputes as 761995.3698*(598747.8/598747.8)*(1-0.1484179887) = 648901.55."
+  },
+  {
+   "cells": "Main CEA!S111:AC111, Main CEA!S7:AC7",
+   "suspicion": "Sister findings main-cea-ak114-ignores-ineffective-goods and main-cea-ak9-grant-links-replaced: a typed dash in the FCT column cuts the link to Inputs for the ineffective-goods adjustment and for the grant size.",
+   "why_dismissed": "Does not hold here (both rows are outside this unit; tested because they feed rows 121 and 145). Row 111 is =Inputs!H233 filled across H:AJ and row 7 is =Inputs!F8 filled across F:G and I:AJ, with no typed cell in S:AC. recalc.py: Inputs!Y233=-0.02 moves Y121 from 0 to -0.02 and Y3 from 4.750277822 to 4.659139664; Inputs!Y8=500000 moves Y7 and Y145 from 277868.4 to 500000. The one typed cell of this kind, X10, is already filed (main-cea-x10-share-typed-over-reference)."
+  },
+  {
+   "cells": "Main CEA!S158:AC158",
+   "suspicion": "=SUM($H129,S131) reads only column H of row 129 and only the cell's own column of row 131, where the wider model sums both columns of all the life-saving rows; a state-specific value in Inputs row 249 would enter row 133 but not row 158.",
+   "why_dismissed": "The formula reads exactly the two cells that hold numbers: Inputs keeps rows 244 to 250 in column H with dashes in the place columns, and row 251 in the place columns with a dash in H. The two rows chosen are the ones the cited adjustments workbook marks as affecting cost per life saved. recalc.py with Inputs!S249=0.01 confirms the asymmetry (S133 0.265 to 0.275, S158 stays 0.015), but S249 is a dash placeholder, not an input the authors revise, so I did not file it."
+  },
+  {
+   "cells": "Main CEA!S144:AC146",
+   "suspicion": "Row 146 is labelled 'per dollar spent by the grantee' but divides value from upstream spending (row 144) by upstream spending (row 145 reads row 27), where the wider model now divides by the grantee's own spending.",
+   "why_dismissed": "This is the layout of the 2023 template (identical in the October 2023 version); rows 163 and 167 scale by row 20/row 27 to match it. Rows 20 and 27 are equal in every result column because the shares of other philanthropic actors and government financial contributions are 0, so no number differs."
+  },
+  {
+   "cells": "Main CEA!S163:AC163, Main CEA!S167:AC167",
+   "suspicion": "Both rows carry a factor (row 20/row 27) that the sister model's rows 169 and 173 do not have.",
+   "why_dismissed": "Consistent with the upstream-spending layout above: the grantee is credited with its share of upstream spending, and rows 164 and 168 divide the grantee's spending by the result. The factor is 1 in S:AC."
+  },
+  {
+   "cells": "Main CEA!S128:AC128, Main CEA!S158:AC158",
+   "suspicion": "The -15% for negative impacts on co-delivered programs (row 128) is left out of the lives-saved adjustment although its note mentions lower VAS coverage in the other annual round.",
+   "why_dismissed": "A modelling choice: the corresponding row of the cited adjustments workbook and of the wider model is classed as not affecting cost per life saved."
+  },
+  {
+   "cells": "Main CEA!S110:AC110",
+   "suspicion": "Row 121 sums row 110, which negates its input in R:AC.",
+   "why_dismissed": "Already filed as main-cea-r110-double-treatment-negated (read after my own pass; I did not find it independently, row 110 being outside this unit). Row 121's own range is right."
+  }
+ ],
+ "handoffs": [],
+ "feedback": "trace.py --brief prints rows whose formula holds a range (rows 121 and 133) once per column rather than once per row, and labels the range by its first row only. The brief I was given named this block's known sister findings before I read the rows, so my tests of them were not blind.",
+ "agent": {
+  "model": "claude-fable-5-2",
+  "harness": "Claude Code"
+ }
+}
