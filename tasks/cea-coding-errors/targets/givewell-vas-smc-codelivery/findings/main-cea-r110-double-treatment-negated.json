@@ -1,0 +1,29 @@
+{
+  "id": "main-cea-r110-double-treatment-negated",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "main-cea-r0058-r0119",
+  "category": "inconsistent-formula",
+  "cells": ["Main CEA!R110:AC110"],
+  "claim": "In the 'Double treatment' row, the twelve Nigerian-state columns R:AC negate the input (=-Inputs!R232) while every other column of the row, and every other adjustment row of the block in the same columns, reads the input as entered; the inputs are 0 today, but a deduction entered in Inputs!S232:AC232 in the row's own sign convention (negative, like -25% next to it) would be added as a bonus.",
+  "evidence": [
+    {"cell": "Main CEA!R110", "formula": "=-Inputs!R232"},
+    {"cell": "Main CEA!S110", "formula": "=-Inputs!S232"},
+    {"cell": "Main CEA!Q110", "formula": "=Inputs!Q232"},
+    {"cell": "Main CEA!AD110", "formula": "=Inputs!AD232"},
+    {"cell": "Inputs!S232", "value": 0},
+    {"cell": "Inputs!Q232", "value": -0.25},
+    {"cell": "Inputs!AD232", "value": -0.25},
+    {"cell": "Main CEA!S119", "formula": "=Inputs!S241"},
+    {"cell": "Main CEA!S121", "formula": "=SUM($H110:$H119,S110:S119)"},
+    {"cell": "Main CEA!S144", "formula": "=S92*(1+S121)*(1+S133)*(1+S139)"}
+  ],
+  "expected": "R110:AC110 should read the input without the minus sign, like H110:Q110 and AD110:AJ110 and like rows 111 to 119 in the same columns, so that a negative entry on the Inputs tab is a deduction.",
+  "proposed_fix": [{"cell": "Main CEA!R110:AC110", "formula": "=Inputs!R232"}],
+  "explanation": "Row 110 ('Double treatment', unit %, type input) is one of the supplemental charity-level adjustments that row 121 adds up and row 144 applies as (1+S121). Adjustments in this block are entered on the Inputs tab as negative percentages: Inputs row 232 holds -25% for I:N, P:Q and AD:AJ and -44% for O, and Main CEA copies them unchanged (=Inputs!Q232, =Inputs!AD232). Only R:AC, the columns used for this co-delivery model, are written =-Inputs!R232. The other rows of the block in the same columns (111, 112, 114, 115, 117, 118, 119) read Inputs with no sign change, for example S119 =Inputs!S241. Inputs!R232:AC232 are typed 0 with the same 0% format as the negative values beside them and carry no note; the note on E110 only says that no additional adjustment is needed because double treatment is handled through counterfactual coverage, which explains the zero, not the minus sign. The October 2023 version of the workbook (sources/1FMx18d6pM) has the same formulas and the same zeros, so nothing there shows a positive-entry convention for these cells; GiveWell's main VAS model (targets/givewell-vas, Main CEA row 113) reads the input with no negation in every column. The minus sign looks like a relic of a draft in which these cells pointed at a positive share (the share who would have received VAS anyway is now applied in Main CEA row 42 instead). Because the inputs are 0, the stored result is -0 and nothing changes today. Checked with recalc.py: the correction alone changes no output.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the correction alone (--set 'Main CEA!R110:AC110==Inputs!R232'): Main CEA!S3:AC3, June 2025 UPDATE Simple CEA for!I32 and June 2025 UPDATE Combined benef!B11 all unchanged (S3 54.32367013 -> 54.32367013). With a 10% deduction entered as the rest of the row enters it (--set 'Inputs!S232:AC232=-0.1') and the formulas as they are: Main CEA!S110 -0 -> 0.1, S121 0 -> 0.1, S3 54.32367013 -> 59.74594526 (+9.98%), X3 10.09075407 -> 11.10823621 (+10.1%), AC3 87.72428732 -> 96.48662417 (+9.99%), Simple CEA I32 12.14911742 -> 13.37415075 (+10.1%). The same input with the correction: S110 -> -0.1, S121 -> -0.1, S3 -> 48.901395 (-9.98%), X3 -> 9.073271929 (-10.1%), AC3 -> 78.96195047 (-9.99%), I32 -> 10.9240841 (-10.1%)."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
