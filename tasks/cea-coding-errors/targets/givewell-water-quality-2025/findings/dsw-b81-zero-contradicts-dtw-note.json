@@ -1,0 +1,60 @@
+{
+  "id": "dsw-b81-zero-contradicts-dtw-note",
+  "snapshot": "fee8660dd59e",
+  "unit": "dsw-r0041-r0089",
+  "category": "transcription-error",
+  "cells": [
+    "DSW!B81:D81",
+    "DSW_long term!B81:D81",
+    "DSW 2022 to 2023 estimates!B81:D81"
+  ],
+  "claim": "The downside adjustment for within-org fungibility is typed as 0% while its note says it was set to be the same as for Evidence Action's Deworm the World; in GiveWell's 2020, 2021 and 2022 cost-effectiveness analyses that adjustment for Deworm the World is 5%.",
+  "evidence": [
+    {
+      "cell": "DSW!B81",
+      "value": 0
+    },
+    {
+      "cell": "DSW!C81",
+      "value": 0
+    },
+    {
+      "cell": "DSW!D81",
+      "value": 0
+    },
+    {
+      "cell": "DSW!B82",
+      "formula": "=sum(B79:B81)"
+    },
+    {
+      "cell": "DSW!B84",
+      "formula": "=1-sum(B71,B76,B82)"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Deworm the World!C79",
+      "value": 0.05
+    },
+    {
+      "source": "1B1fODKVbn",
+      "cell": "Deworm the World!B79",
+      "value": 0.05
+    },
+    {
+      "source": "1tytvmV_32",
+      "cell": "Deworm the World!B77",
+      "value": 0.05
+    }
+  ],
+  "expected": "Either B81:D81 hold 5%, the value the note says they were set to, or the note on A81 no longer says the adjustment equals Deworm the World's (and, like the notes on A68 and A74, says why it is zero).",
+  "explanation": "Row 81 is 'Within-org fungibility' in the downside adjustments, typed 0% in every column. Its note reads: 'Scenario: Charity runs multiple programs and shifts funds from non-GiveWell sources or fundraising effort out of the program that we want to fund as a result of receiving GiveWell-directed funding. Set it to be the same as Evidence Action's DtW'. The three GiveWell cost-effectiveness analyses in sources/ each have a 'Within-org fungibility' row on their Deworm the World tab, with the same scenario text, and each holds 5%: the 2020 version 2 (C79, the Overall column that the country columns look up), the 2021 version 3 (B79:G79) and the 2022 version 5 (B77:H77). So the value here is not the one its note describes. I could not find a version in which Deworm the World's figure is zero. The other zeros in this block are explained by their own notes (A68: 'This adjustment is set to 0 because we already account for...'; A74: 'We use a 0% adjustment here because we already incorporate...'); A81 gives no such reason and instead names a source value that is 5%. What I cannot settle is which side is out of date, and two things lean towards the note. First, the zero is old: the 2022 public model (sources/1dxRfhPnTB, DSW!B98:D98) holds 0 under the same note, as do the hidden ILC tabs here, and the two copies of the 2022 model in this workbook ('DSW estimates as of 2022'!B98:D98 and its 2022 to 2023 variant) hold 0 under the same scenario text without the last sentence. Second, there is a possible reason for a deliberate zero that the note does not state: the leverage and funging section (rows 94 to 126) already deducts for Evidence Action's other revenue replacing the grant, through the funging probability in row 104 (the Funging tab of the cost workbook builds it from Dispensers for Safe Water's own expected revenue). If that is the intention, the last sentence of the note is wrong and no number changes. If the note states the intention, B84 should be 0.95 rather than 1 and every cost-effectiveness result falls by a little under 5%. Filed with impact unknown, as the task asks when a value and its note contradict each other and the workbook does not say which is current. The same cells and note are in DSW_long term and DSW 2022 to 2023 estimates (row 81); I did not list the hidden legacy tabs.",
+  "impact": {
+    "size": "unknown",
+    "basis": "If the note is the stale side: none. If the value is: recalc.py --set 'DSW!B81:D81=0.05' --set 'DSW_long term!B81:D81=0.05' gives DSW!B84 1 -> 0.95; Results summary!B3 4.269041758 -> 4.089577147 (-4.2%), C3 5.45289081 -> 5.193733677 (-4.75%), D3 5.386377324 -> 5.124353596 (-4.86%), E3 5.275528027 -> 5.02514137 (-4.75%); B4 4.27485017 -> 4.095141382 (-4.2%), C4 6.147170607 -> 5.851349099 (-4.81%), D4 6.019653484 -> 5.72315525 (-4.93%), E4 5.85702974 -> 5.575497113 (-4.81%); cost per death averted E7 8376.540718 -> 8354.707821 (-0.261%: Results summary row 6 does not use row 84, only the leverage and funging adjustment, which moves slightly). The 2022 to 2023 tab was left unchanged in this run. The fall in rows 3 and 4 is a little under 5% because part of the funging calculation in rows 120 to 123, the counterfactual value of other actors' spending, does not scale with row 84."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

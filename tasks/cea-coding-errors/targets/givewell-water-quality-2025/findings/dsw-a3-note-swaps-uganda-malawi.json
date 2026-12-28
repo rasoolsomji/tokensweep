@@ -1,0 +1,67 @@
+{
+  "id": "dsw-a3-note-swaps-uganda-malawi",
+  "snapshot": "fee8660dd59e",
+  "unit": "dsw-r0041-r0089",
+  "category": "label-mismatch",
+  "cells": [
+    "DSW!A3",
+    "DSW_long term!A3",
+    "DSW 2022 to 2023 estimates!A3"
+  ],
+  "claim": "The note on A3 (percent of population under 5) gives the GBD 2019 comparison figures as 14.0% for Uganda and 17.2% for Malawi; the population data it links give 17.2% for Uganda and 14.0% for Malawi, so the two countries are swapped in the note.",
+  "evidence": [
+    {
+      "cell": "DSW!C3",
+      "value": 0.1362
+    },
+    {
+      "cell": "DSW!D3",
+      "value": 0.137
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L78",
+      "value": 7089749.82
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L99",
+      "value": 41117856.2
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L40",
+      "value": 2586010.81
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L61",
+      "value": 18442238.5
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L2",
+      "value": 6416042.78
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L23",
+      "value": 50227709.4
+    },
+    {
+      "cell": "DSW!B44",
+      "formula": "=B3"
+    }
+  ],
+  "expected": "The note should read: 2019 GBD data say 12.8% for Kenya, 17.2% for Uganda, and 14.0% for Malawi.",
+  "explanation": "Row 3 holds the under-5 share of the population taken from Evidence Action's survey (12.55%, 13.62%, 13.7%; these match Program_calcs!B12:D12 of the cited workbook, sources/1LmUUtZbCH). Its note adds, for comparison: 'For reference: 2019 GBD data say 12.8% for Kenya, 14.0% for Uganda, and 17.2% for Malawi', and says the GBD data were 'Copied into this spreadsheet', linking sources/1MsFXeSfBx. In that workbook's Data tab (both sexes, 2019, population) Uganda has 7,089,749.82 under-5s (L78) out of 41,117,856.2 (L99, all ages), which is 17.2%; Malawi has 2,586,010.81 (L40) out of 18,442,238.5 (L61), which is 14.0%; Kenya has 6,416,042.78 (L2) out of 50,227,709.4 (L23), 12.8%, as the note says. So the Kenya figure is right and the other two are attached to the wrong country. I checked that I had the right rows with lookup.py (country, age group 'Under 5' and 'All Ages', sex 'both') and against Baseline mortality!F50:G50 of the model, whose 5-14 populations for Uganda and Malawi equal the sums of the 5-9 and 10-14 rows of the same data. The swap matters to a reader because the note exists to show how far the survey figure is from GBD: for Uganda the model uses 13.6% and the note suggests GBD is close (14.0%), when the linked data say 17.2%; for Malawi the model uses 13.7% and the note suggests a large gap (17.2%) when the data say 14.0%. Row 44, in my unit, takes the under-5 share for development effects from row 3 (=B3) under a note citing the GBD 2019 population data, which is how I came to check the comparison. The same note text is on A3 of DSW_long term and DSW 2022 to 2023 estimates (and on the hidden legacy tabs and the two copies of the 2022 model, and in the 2022 public model, sources/1dxRfhPnTB). No value is affected: the typed shares in row 3 are the survey figures the note says they are.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of a note is wrong. The values in B3:D3 match their cited survey source and no formula reads the GBD figures quoted in the note, so no number in the workbook can change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

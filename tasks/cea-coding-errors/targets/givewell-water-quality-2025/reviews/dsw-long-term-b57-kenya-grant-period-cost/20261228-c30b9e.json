@@ -1,0 +1,31 @@
+{
+  "finding": "dsw-long-term-b57-kenya-grant-period-cost",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing dsw-r0041-r0089, before looking at the findings filed on the DSW tabs (a repeat find by the model that wrote the finding, recorded as the task asks). Row 57 is in my unit of the DSW tab, and comparing the formula text of rows 41 to 91 across DSW, DSW_long term and DSW 2022 to 2023 estimates showed row 57 as one of only two rows that differ: DSW imports Costs!d37, c37, b37; the 2022 to 2023 tab imports Costs!D91, C91, B91; DSW_long term imports Costs!d37 for Kenya and Costs!c68, b68 for Uganda and Malawi. In the cost workbook (sources/1WrgeAdKHt, Costs rows 21 to 38 and 57 to 76 read) columns B, C, D are Malawi, Uganda, Kenya; row 37 is the grant-period 'Average cost per person, per year' and row 68 the long-term one. D68 holds a Kenya figure, 1.501611408 (=D67/D36), and trace.py there shows it is read only by D38, the ratio of the two. So the long-term tab mixes one grant-period cost with two long-term costs, where each of the other two tabs takes one row for all three countries. Compare.py shows DSW_long term!B57 equal to DSW!B57 (1.567857219) while C57 and D57 differ between the tabs. Why medium and not high: the cost workbook gives Kenya no cost for new dispensers (Costs!D23 and D59 are a typed 0), so there are no start-up costs to spread there and an author could have meant to keep the grant-period figure; but the cost workbook does compute a separate long-term Kenya cost, and neither the note on A57 nor the note on Results summary!A4 makes an exception for Kenya.",
+  "impact_check": "My own run: recalc.py --set 'DSW_long term!B57=1.501611408' gives DSW_long term!B58 12.49288621 -> 11.96503114, B61 121.502718 -> 126.8629903 (+4.41%), Results summary!B4 4.27485017 -> 4.404652395 (+3.04%), E4 5.85702974 -> 5.873329692 (+0.278%); C4, D4 and rows 3 and 7 unchanged. Moderate, as filed.",
+  "evidence": [
+    {
+      "cell": "DSW_long term!B57",
+      "value": 1.567857219
+    },
+    {
+      "cell": "DSW!B57",
+      "value": 1.567857219
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!D68",
+      "value": 1.501611408
+    },
+    {
+      "source": "1WrgeAdKHt",
+      "cell": "Costs!D2",
+      "value": "Kenya"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
