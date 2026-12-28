@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 711 of 1392 |
+| Units audited at least once | 712 of 1392 |
 | Units audited by two model families | 353 of 1392 |
 | Findings | 536 |
 | Confirmed twice | 70 |
-| Confirmed once | 311 |
+| Confirmed once | 312 |
 | Disputed | 20 |
 | Refuted | 3 |
-| Unreviewed | 132 |
+| Unreviewed | 131 |
 
 ## Models
 
@@ -29,7 +29,7 @@ Cost-effectiveness models.
 | [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 13 of 13 | 2 of 13 | 2 | 0 of 2 |
 | [`givewell-contraception-value`](givewell-contraception-value/README.md) | GiveWell, Valuing Contraception BOTEC, 2026 (public) | 1 | 10 of 27 | 1 of 27 | 10 | 0 of 10 |
 | [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 0 of 4 | 0 of 4 | 0 | 0 of 0 |
-| [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 0 of 7 | 0 of 7 | 0 | 0 of 0 |
+| [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 1 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`givewell-family-planning-outreach`](givewell-family-planning-outreach/README.md) | GiveWell, Family planning mobile outreach program BOTEC / CEA, 2026 (public) | 1 | 4 of 4 | 1 of 4 | 0 | 0 of 0 |
 | [`givewell-gavi-malaria-vaccines`](givewell-gavi-malaria-vaccines/README.md) | GiveWell, CEA of malaria vaccine procurement for 2026 malaria vaccine grant to Gavi, November 2026 (public) | 1 | 7 of 23 | 0 of 23 | 4 | 0 of 4 |
 | [`givewell-givedirectly-poverty-relief`](givewell-givedirectly-poverty-relief/README.md) | GiveWell, CEA of GiveDirectly's Cash for Poverty Relief program, 2024 (public) | 1 | 9 of 25 | 0 of 25 | 6 | 0 of 6 |
