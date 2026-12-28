@@ -1,0 +1,103 @@
+{
+  "id": "budget-b41-first-cohort-hardcoded",
+  "snapshot": "58126e00db86",
+  "unit": "budget-r0001-r0049",
+  "category": "hardcoded-value",
+  "cells": [
+    "Budget!B41",
+    "Optimistic Budget!C39",
+    "Budget inputs!B48"
+  ],
+  "claim": "All three budgets fix the starting cumulative student count at 10% of enrollment even when the first-year launch share and the corresponding new student count change.",
+  "evidence": [
+    {
+      "cell": "Budget!A25",
+      "value": "Portion of schools launched"
+    },
+    {
+      "cell": "Budget!B25",
+      "formula": "=B5"
+    },
+    {
+      "cell": "Budget!B27",
+      "formula": "=$B$2*B25"
+    },
+    {
+      "cell": "Budget!A41",
+      "value": "cumulative students"
+    },
+    {
+      "cell": "Budget!B41",
+      "formula": "=B2*0.1"
+    },
+    {
+      "cell": "Budget!C41",
+      "formula": "=B41+$B2*C25"
+    },
+    {
+      "cell": "Budget!B46",
+      "formula": "=sum(B41:G41)"
+    },
+    {
+      "cell": "Budget inputs!A6",
+      "value": "% of schools first implemented in first academic year"
+    },
+    {
+      "cell": "Budget inputs!B6",
+      "value": 0.1
+    },
+    {
+      "cell": "Budget inputs!B34",
+      "value": 0.1
+    },
+    {
+      "cell": "Budget inputs!B36",
+      "formula": "=$B$2*B34"
+    },
+    {
+      "cell": "Budget inputs!B48",
+      "formula": "=B2*0.1"
+    },
+    {
+      "cell": "Budget inputs!C48",
+      "formula": "=B48+$B2*C34"
+    },
+    {
+      "cell": "Optimistic Budget!C26",
+      "formula": "=$C$2*C24"
+    },
+    {
+      "cell": "Optimistic Budget!C39",
+      "formula": "=C2*0.1"
+    },
+    {
+      "cell": "Optimistic Budget!D39",
+      "formula": "=C39+$C2*D24"
+    }
+  ],
+  "expected": "Start each cumulative series with that budget's own first-year new students, then add the subsequent cohorts as now.",
+  "proposed_fix": [
+    {
+      "cell": "Budget!B41",
+      "formula": "=B27"
+    },
+    {
+      "cell": "Optimistic Budget!C39",
+      "formula": "=C26"
+    },
+    {
+      "cell": "Budget inputs!B48",
+      "formula": "=B36"
+    }
+  ],
+  "explanation": "Found while reviewing the annual research charge. In the first year cumulative students must equal new students. Budget B27 uses the launch share from B25, itself linked via B5 to Budget inputs B6. The next years add exactly those shares of enrollment to the running total. B41 alone assumes a literal 0.1, as do the two copies. Reallocating launches between years one and two keeps total launches at 100%, but the current series then ends at 95% despite all schools having launched.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the three links alone leaves CEA B6 at 14.90741222 and B40 at 10.91603005. Swapping the first two shares to 15% and 10% in Budget inputs B6:B7 and the older schedule B34:C34 gives 516928.35 new students but 344618.9 cumulative in year one. Without vs with the links the three first cumulative counts are 344618.9 vs 516928.35, Budget G41 is 3273879.55 vs 3446189, B46 is 10855495.35 vs 11889352.05, CEA B6 is 16.48695377 vs 15.05330562 and B40 is 10.28751994 vs 10.72051629."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
