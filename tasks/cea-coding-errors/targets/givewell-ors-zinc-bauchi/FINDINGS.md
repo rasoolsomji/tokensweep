@@ -10,10 +10,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | small | `VOI_Priors_Bauchi!B72:AO72, VOI_Priors_CEA!B72:AO72` | [Row 72 of VOI_Priors_Bauchi and of VOI_Priors_CEA ("Units of value from development effects per treatment-year of SMC, Nigeria") holds a typed 0.09286 in all 40 columns, while the same input in CEA!B71:C71 (and in No_lev](#voi-priors-bauchi-b72-stale-smc-value) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `VOI!B55:D55, VOI!B45:D45` | [The expected cost-effectiveness given that the programme ends up below a funding bar (row 55) or above it (row 45) is averaged over column ranges of VOI_Priors typed by hand for each bar (B:J, B:M, B:O and K:AO, N:AO, P:](#voi-b55-conditional-means-fixed-ranges) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B12` | [Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.](#cea-b127-downstream-cost-fixed) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Pri` | [The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.](#cea-a114-full-replacement-note) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `VOI!B44:D44, VOI!B54:D54, Simple VOI!B12:D12, Simple VOI!B17` | [The value of a funding switch is weighted twice by the probability of the original funding decision, once in the switch probability and again in the amount moved.](#voi-b44-funding-odds-applied-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `VOI!B25:D25, VOI_Priors_CEA!B30:AO30, VOI_Priors_Bauchi!B30:` | [The two prior models take total support cost as the NGO cost, then add government costs again when the at-scale government share is nonzero.](#voi-b25-government-cost-counted-twice) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B12` | [Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.](#cea-b127-downstream-cost-fixed) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Pri` | [The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.](#cea-a114-full-replacement-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `No_funging_CEA!A167` | [The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.](#no-funging-cea-a167-ratio-direction) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
@@ -85,6 +85,68 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** No number changes today. recalc.py with VOI_Priors!M10 set to 10.05 in place of 9.906954493 (a 1.4% rise, which flips the flag M12 from 0 to 1): as the workbook stands, VOI!C34 0.41 -> 0.485 and C36 0.59 -> 0.515, while C45 stays at 13.25983713 and C55 moves only to 6.476217137 because column M is still averaged with the below-bar columns; the 10x-bar result C80 goes 24.22040715 -> 25.31386608 (+4.51%) and VOI!B89 20.01515326 -> 20.51207701 (+2.48%). With the two ranges moved by hand to match the flags (C55 over B:L, C45 over M:AO): C45 -> 12.76347056, C55 -> 5.955763322, C80 -> 24.24183145 (+0.09%) and B89 -> 20.02966143 (+0.07%). So a 1.4% change in one column's cost-effectiveness moves the headline by 2.5% as written and by 0.07% when the averages follow the flags.
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently. I split all forty outcomes at 8, 10 and 12 and confirmed today's J/K, M/N and O/P boundaries. Priors row 8 is a direct copy of row 5. I then implemented the dynamic calculation in recalc.py. For B45 use =IFERROR(SUMPRODUCT(VOI_Priors!$B8:$AO8,VOI_Priors!$B10:$AO10,VOI_Priors!$B11:$AO11)/B34,0). For B55 subtract that numerator from the all-bin weighted sum and divide by B36, again guarding zero probability. Use flag rows 12 and 13 for C and D. This reproduces all six present means and follows the same events as the probabilities.
+
+### cea-b127-downstream-cost-fixed
+
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `medium` · cells `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B127:C127, VOI_Priors_CEA!B128:AO128, VOI_Priors_Bauchi!B128:AO128`
+
+**Claim.** Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.
+
+**Evidence.**
+
+- `CEA!A107`: `value 'Expenditure causally downstream of our donation'`
+- `CEA!B30`: `value 0`
+- `CEA!B31`: `=B29*B30`
+- `CEA!B102`: `=B31`
+- `CEA!B107`: `=sum(B102)`
+- `CEA!B119`: `value 0.8`
+- `CEA!B126`: `=-sum(B100)*B119`
+- `CEA!A127`: `value '     Government in-kind costs'`
+- `CEA!B127`: `value 0`
+- `CEA!B137`: `=B102`
+- `CEA!B142`: `=(B$114*B127)+(B$115*B132)+(B$116*B137)`
+- `VOI_Priors_CEA!B120`: `value 0.8`
+- `VOI_Priors_CEA!B128`: `value 0`
+- `VOI_Priors_Bauchi!B120`: `value 0.8`
+- `VOI_Priors_Bauchi!B128`: `value 0`
+
+**Expected.** In the partial replacement case count the fraction of downstream government cost lost when the program shrinks, using the same positive sign as in the unfunded case.
+
+**Explanation.** The A107 note explicitly says less government spending follows a smaller program. Row 137 counts the full government contribution as leveraged when none of the program continues. Row 126 already scales cash replacement by row 119, yet row 127 treats the downstream contribution as entirely preserved. A zero is right at the current zero government cost or with full replacement. At a positive cost and 80% replacement the remaining 20% is attributable to the donation. The partial-program case in the cited 2023 CEA's Deworm the World B162 also scales in-kind costs by the lost fraction, with the opposite reporting sign.
+
+**Impact basis.** Current CEA B158:C158 (15.72488529 and 21.30567703) and VOI B89 (20.01515326) are unchanged. I tested only the trial-period share, setting B30 to 5% in CEA and both comparison tabs and leaving the scale assumptions alone. recalc.py gives B127 = 0 and B142 = 198096.75 vs 44021.50 and 200297.825 with the formula. CEA B158 is 15.64158806 vs 15.64882559 fixed, C158 remains 21.30567703 and VOI B89 is 19.81037399 vs 19.81414048 fixed.
+
+**Proposed fix.** `CEA!B127:C127` → `=B102*(1-B119)`; `No_leverage_CEA!B127:C127` → `=B102*(1-B119)`; `No_funging_CEA!B127:C127` → `=B102*(1-B119)`; `VOI_Priors_CEA!B128:AO128` → `=B103*(1-B120)`; `VOI_Priors_Bauchi!B128:AO128` → `=B103*(1-B120)`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Rows 124 to 137 give, for each scenario, how other actors' spending differs because of the donation: negative where the donation displaces their money, positive where it draws their money in. In scenario 3 (nothing happens without the donation) the government's in-kind contribution is counted in full (B137 is =B102). In scenario 1 the government would run 80% of the programme itself (B119), and the cash line follows that (B126 is =-sum(B100)*B119), but the in-kind line is a typed 0. A typed 0 says the government's in-kind contribution would be the same whether the programme runs at 100% or at 80%, which contradicts the note on row 107 (these costs fall if the programme shrinks). The consistent figure is the in-kind cost of the 20% that would not happen, B102*(1-B119), with the same sign as row 137, which is what the finding proposes. I looked for the innocent explanation in the template. In the other workbooks in this repository with this block, the scenario 1 fraction is 100% and the 0 is then correct; this model lowered the fraction to 80% and the 0 was left behind. The Deworm the World model in this repository (target givewell-deworm-the-world, same family as the cited 2023 analysis) has a partial-continuation scenario and there the in-kind line is a formula scaled by the fraction lost, =(B133-B153*B133)*-1, in that model's opposite sign convention. Why only medium: the slip is latent (the government cost share B30 is 0, so B102 is 0 and nothing changes today), and one could argue the authors meant the government to keep its whole in-kind effort in scenario 1; nothing in the workbook says so. The same typed 0 with an 80% fraction also appears in the maternal and newborn care model (target givewell-maternal-newborn-care, Supplementary rows 71 and 79), which I did not examine further.
+
+### cea-a114-full-replacement-note
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Priors_CEA!A115, VOI_Priors_Bauchi!A115`
+
+**Claim.** The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.
+
+**Evidence.**
+
+- `CEA!A114`: `value 'Scenario 1: Government costs would replace philanthropic costs'`
+- `CEA!B114`: `value 0.05`
+- `CEA!A118`: `value 'What fraction of the program would still happen?'`
+- `CEA!B119`: `value 0.8`
+- `CEA!C119`: `value 0.8`
+- `CEA!B126`: `=-sum(B100)*B119`
+- `CEA!C126`: `=-sum(C100)*C119`
+- `VOI_Priors_CEA!B120`: `value 0.8`
+- `VOI_Priors_Bauchi!B120`: `value 0.8`
+- `No_leverage_CEA!B119`: `value 0.8`
+- `No_funging_CEA!B119`: `value 0.8`
+
+**Expected.** Describe partial government replacement according to row 119 (row 120 on the prior sheets). Keep the actual replacement fractions.
+
+**Explanation.** The probability of the scenario and the share of the program funded in that scenario are different inputs. The note attached to the probability describes full replacement. The fraction note, both 80% entries and the government cash calculation all agree on a partial program. The next scenario actually does use full replacement. Even the copy suppressing the event retains the same conditional share. This is a discrepancy in the scenario description.
+
+**Impact basis.** Changing only the note leaves CEA B158:C158 at 15.72488529 and 21.30567703 and VOI B89 at 20.01515326. In a diagnostic recalc.py run isolating scenario 1 (CEA rows 114:116 set to 1, 0, 0), B141 is -3521720 against NGO costs of 4402150, exactly 80%.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I searched the notes files of the five tabs named. In each, the note on the scenario 1 probability (A114, or A115 on the two prior tabs) says the government 'would provide additional funding to fully cover the intervention', while the fraction of the programme that would still happen in that scenario is typed as 80% (B119:C119, B120 on the prior tabs) and row 126 scales the government's replacement spending by it. So the note and the model disagree, and it is the note that is out of date. The innocent explanation I looked for is that the wording is template text: it is, and that is exactly why it is wrong here. In the other workbooks in this repository that use this block the scenario 1 fraction is 100% (my script listed 34 tabs with the block; all but this workbook's five and one other have 100% there), so 'fully cover' is true in them; this model changed the fraction to 80% and rewrote the note on row 119 ('to fund the percentage of the program indicated in these cells') but left the note on row 114 as it was. Unlike a loose heading, this is a sentence that states something the model contradicts five rows below. It is text only and changes no number, and a reader who reaches row 119 is told the right thing, so the stakes are low; impact 'none' is the right size.
 
 ### voi-b44-funding-odds-applied-twice
 
@@ -193,64 +255,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py gives CEA B158:C158 = 15.72488529 and 21.30567703, VOI B89 = 20.01515326 with or without the fix today. Test a 5% government contribution at scale in CEA C30 and both comparison copies, and B31:AO31 on both prior tabs. The uncorrected Bauchi total B33 grows from 2978011 to 3283257.127 (1.05 squared), while the fix gives 3126911.55, agreeing with CEA C32. VOI_Priors_CEA B33 is 123397954.2 vs 117521861.2 fixed. CEA C158 is 21.21945945 in both runs. VOI B89 is 17.81094799 without the fix and 19.81849444 with it.
 
 **Proposed fix.** `VOI!B25:D25` → `=CEA!$C$29/CEA!$C$4`; `VOI_Priors_Bauchi!B30:AO30` → `=CEA!$C$29`
-
-### cea-b127-downstream-cost-fixed
-
-**Unreviewed** · category `hardcoded-value` · impact `latent` · author confidence `medium` · cells `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B127:C127, VOI_Priors_CEA!B128:AO128, VOI_Priors_Bauchi!B128:AO128`
-
-**Claim.** Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.
-
-**Evidence.**
-
-- `CEA!A107`: `value 'Expenditure causally downstream of our donation'`
-- `CEA!B30`: `value 0`
-- `CEA!B31`: `=B29*B30`
-- `CEA!B102`: `=B31`
-- `CEA!B107`: `=sum(B102)`
-- `CEA!B119`: `value 0.8`
-- `CEA!B126`: `=-sum(B100)*B119`
-- `CEA!A127`: `value '     Government in-kind costs'`
-- `CEA!B127`: `value 0`
-- `CEA!B137`: `=B102`
-- `CEA!B142`: `=(B$114*B127)+(B$115*B132)+(B$116*B137)`
-- `VOI_Priors_CEA!B120`: `value 0.8`
-- `VOI_Priors_CEA!B128`: `value 0`
-- `VOI_Priors_Bauchi!B120`: `value 0.8`
-- `VOI_Priors_Bauchi!B128`: `value 0`
-
-**Expected.** In the partial replacement case count the fraction of downstream government cost lost when the program shrinks, using the same positive sign as in the unfunded case.
-
-**Explanation.** The A107 note explicitly says less government spending follows a smaller program. Row 137 counts the full government contribution as leveraged when none of the program continues. Row 126 already scales cash replacement by row 119, yet row 127 treats the downstream contribution as entirely preserved. A zero is right at the current zero government cost or with full replacement. At a positive cost and 80% replacement the remaining 20% is attributable to the donation. The partial-program case in the cited 2023 CEA's Deworm the World B162 also scales in-kind costs by the lost fraction, with the opposite reporting sign.
-
-**Impact basis.** Current CEA B158:C158 (15.72488529 and 21.30567703) and VOI B89 (20.01515326) are unchanged. I tested only the trial-period share, setting B30 to 5% in CEA and both comparison tabs and leaving the scale assumptions alone. recalc.py gives B127 = 0 and B142 = 198096.75 vs 44021.50 and 200297.825 with the formula. CEA B158 is 15.64158806 vs 15.64882559 fixed, C158 remains 21.30567703 and VOI B89 is 19.81037399 vs 19.81414048 fixed.
-
-**Proposed fix.** `CEA!B127:C127` → `=B102*(1-B119)`; `No_leverage_CEA!B127:C127` → `=B102*(1-B119)`; `No_funging_CEA!B127:C127` → `=B102*(1-B119)`; `VOI_Priors_CEA!B128:AO128` → `=B103*(1-B120)`; `VOI_Priors_Bauchi!B128:AO128` → `=B103*(1-B120)`
-
-### cea-a114-full-replacement-note
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Priors_CEA!A115, VOI_Priors_Bauchi!A115`
-
-**Claim.** The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.
-
-**Evidence.**
-
-- `CEA!A114`: `value 'Scenario 1: Government costs would replace philanthropic costs'`
-- `CEA!B114`: `value 0.05`
-- `CEA!A118`: `value 'What fraction of the program would still happen?'`
-- `CEA!B119`: `value 0.8`
-- `CEA!C119`: `value 0.8`
-- `CEA!B126`: `=-sum(B100)*B119`
-- `CEA!C126`: `=-sum(C100)*C119`
-- `VOI_Priors_CEA!B120`: `value 0.8`
-- `VOI_Priors_Bauchi!B120`: `value 0.8`
-- `No_leverage_CEA!B119`: `value 0.8`
-- `No_funging_CEA!B119`: `value 0.8`
-
-**Expected.** Describe partial government replacement according to row 119 (row 120 on the prior sheets). Keep the actual replacement fractions.
-
-**Explanation.** The probability of the scenario and the share of the program funded in that scenario are different inputs. The note attached to the probability describes full replacement. The fraction note, both 80% entries and the government cash calculation all agree on a partial program. The next scenario actually does use full replacement. Even the copy suppressing the event retains the same conditional share. This is a discrepancy in the scenario description.
-
-**Impact basis.** Changing only the note leaves CEA B158:C158 at 15.72488529 and 21.30567703 and VOI B89 at 20.01515326. In a diagnostic recalc.py run isolating scenario 1 (CEA rows 114:116 set to 1, 0, 0), B141 is -3521720 against NGO costs of 4402150, exactly 80%.
 
 ### no-funging-cea-a167-ratio-direction
 
