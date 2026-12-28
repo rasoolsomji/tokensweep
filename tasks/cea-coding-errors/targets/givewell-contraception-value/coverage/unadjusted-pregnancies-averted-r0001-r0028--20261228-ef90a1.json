@@ -1,0 +1,31 @@
+{
+  "unit": "unadjusted-pregnancies-averted-r0001-r0028",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "Read rows 1 to 10 and the notes, then checked the table by script. The 18 country rows (10 to 27) have one formula pattern in each of columns B to P, and row 28 averages rows 10 to 27 in every column. The lookups read 'AIU 2019 data' by column number; I read the header of each column used (7 women aged 15-49, 21 unintended pregnancies, 44 to 47 the shares of unintended pregnancies among users of long-acting, short-acting and traditional methods and non-users, 67, 82, 83 and 84 the numbers of women using modern methods, traditional methods, no method and not wanting to avoid pregnancy) and each matches the label of the column that uses it. Every country name occurs exactly once in the data tab. I recomputed columns B to E, G to I and L to P for all 18 countries from the data tab: all equal the stored values; the four shares of women add to 1 and the four shares of unintended pregnancies add to 1 in every country; the row 28 averages equal the mean of the country rows. With the three key assumptions at zero (rows 5 to 7) columns N to P reduce to the weighted non-user rate minus the modern-method rate, as the tab's description says. Reader: 'Adjusted pregnancies averted mo'!B5 reads N28, and that tab's column N reads column L here.",
+  "not_checked": "The pasted survey data in 'AIU 2019 data' was not compared with the Guttmacher source, which is not in sources/. I did not audit the adjusted tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Unadjusted pregnancies averted !F8",
+      "suspicion": "The heading says 'Unintended pregnancy rate per 1000 women', but columns G to I hold rates per woman (0.37 for non-users in Cote d'Ivoire); the adjusted tab has the same heading over the same per-woman figures and, beside them, a column that really is per 1,000 (96.3).",
+      "why_dismissed": "A wrong unit in a heading only: every formula that uses these columns treats them as per-woman rates, and nothing mixes them with the per-1,000 columns."
+    },
+    {
+      "cells": "Unadjusted pregnancies averted !K10:K27",
+      "suspicion": "The share of adopters drawn from current modern-method users is a typed 0 in every row, not linked to an assumption cell.",
+      "why_dismissed": "By definition adopters are not already users; the adjusted tab types 0 as well."
+    },
+    {
+      "cells": "Unadjusted pregnancies averted !B28:P28",
+      "suspicion": "The average is unweighted across countries of very different size.",
+      "why_dismissed": "A modelling choice; the note on A10 says the list is illustrative."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py lists the same lead once per country row (18 lines for the typed zeros in column K); grouping identical leads over consecutive rows would shorten the output.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
