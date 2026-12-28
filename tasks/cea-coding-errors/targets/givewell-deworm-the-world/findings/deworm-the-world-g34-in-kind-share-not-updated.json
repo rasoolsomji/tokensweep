@@ -1,0 +1,47 @@
+{
+  "id": "deworm-the-world-g34-in-kind-share-not-updated",
+  "snapshot": "5ce34b3586f7",
+  "unit": "deworm-the-world-r0162-r0223",
+  "category": "stale-value",
+  "cells": ["Deworm the World!G34", "Deworm the World!N33"],
+  "claim": "In the Khyber Pakhtunkhwa column, G31, G32 and G35 were updated to the 2023 cost-per-child workbook's shares but the government in-kind share G34 was left at 0.3 where that workbook has 0.301445141, so the five shares total 99.86% and the leverage block undercounts government in-kind spending; N33 (Cross River, government financial) was likewise left at the 2022 figure while N31, N32 and N35 hold the 2023 ones.",
+  "evidence": [
+    {"cell": "Deworm the World!G31", "value": 0.298644056718359},
+    {"cell": "Deworm the World!G32", "value": 0.34028872060927},
+    {"cell": "Deworm the World!G33", "value": 0},
+    {"cell": "Deworm the World!G34", "value": 0.3},
+    {"cell": "Deworm the World!G35", "value": 0.0596220816793604},
+    {"cell": "Deworm the World!G127", "formula": "=(G126-G46)/G126"},
+    {"cell": "Deworm the World!G127", "value": -0.001447232448},
+    {"cell": "Deworm the World!G133", "formula": "=G34*G$40"},
+    {"cell": "Deworm the World!G169", "formula": "=-G133"},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AH25", "value": 0.2986440567},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AH26", "value": 0.3402887206},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AH27", "value": 0.05962208168},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AH28", "value": 0},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AH29", "value": 0.301445141},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AH29", "formula": "=AH22/AH$17"},
+    {"source": "1OoKZlBbLR", "cell": "Detailed summary!AF29", "value": 0.2999999347},
+    {"cell": "Deworm the World!N31", "value": 0.59740664472115},
+    {"cell": "Deworm the World!N32", "value": 0.0323028869127874},
+    {"cell": "Deworm the World!N33", "value": 0.0015079661387345},
+    {"cell": "Deworm the World!N35", "value": 0.0689875108606967},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AA25", "value": 0.5974066447},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AA26", "value": 0.03230288691},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AA27", "value": 0.06898751086},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AA28", "value": 0.00130286071},
+    {"source": "1OoKZlBbLR", "cell": "Detailed summary!Z28", "value": 0.001507854114}
+  ],
+  "expected": "G34 should hold the Khyber Pakhtunkhwa government staff time share from the same 2023 column as G31, G32, G35 and G46 (0.301445141), so that the column's shares total 100%. N33 should hold the Cross River government financial share from the same 2023 column as N31, N32 and N35 (0.00130286071).",
+  "proposed_fix": [
+    {"cell": "Deworm the World!G34", "value": 0.301445141},
+    {"cell": "Deworm the World!N33", "value": 0.00130286071}
+  ],
+  "explanation": "Rows 31 to 35 are the shares of total cost paid by each actor; rows 130 to 134 multiply them by total spending, and the leverage block (rows 164, 165, 168 to 170, and through them 207 to 215 and the result in row 222) credits the donation with the government in-kind and drug spending that would vanish without it. The shares of one column therefore have to describe the same cost breakdown and total 100%. In column G they do not: G31, G32 and G35 equal the Khyber Pakhtunkhwa column of the 2023 cost-per-child workbook to ten digits (Detailed summary AH25, AH26, AH27; G46 is that column's cost per child, and the note on A46 lists Khyber Pakhtunkhwa among the locations updated in 2023), but G34 is 0.3 where the same column has 0.301445141 in AH29. 0.3 is the 2022 workbook's figure for the province (AF29 = 0.2999999347), whose other shares were quite different (AF25 0.4196988478, AF26 0.2361353067), so G34 is a leftover from before the update, not a value belonging with its neighbours. The five shares in G total 0.99855, and the workbook's own check in G127 shows -0.14% where every other column but N is zero to six decimal places. I looked for a reading under which 0.3 is a flat assumption applied on purpose: the other columns copy their source's in-kind share to seven digits (J34 is 0.2999999, K34 is 0.3000001), which is copying, not assuming, and among the 2023 source columns that this model's updated locations use (Khyber Pakhtunkhwa, Lagos, Rivers, Cross River), Khyber Pakhtunkhwa is the one whose staff time share is visibly not 30%. Column N has the same pattern on a different row: N31, N32 and N35 are the 2023 Cross River shares (AA25, AA26, AA27) but N33 is within 0.01% of the 2022 figure (Z28 = 0.001507854114) where 2023 has 0.00130286071 (AA28), so N's shares total 100.02% (N127). The notes on A31 to A35 still cite the 2022 workbook for all columns, so the notes cannot settle which vintage was meant; the values in G and N that were changed show the 2023 column was. The cells lie in rows 31 to 35, outside the unit I was auditing; I came to them by following rows 164 to 170 back through rows 132 to 134. I did not examine the other shares in rows 31 to 35 beyond these two columns.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with G34=0.301445141 and N33=0.00130286071: G222 10.03767837 -> 10.050701 (+0.13%), N222 10.99482513 -> 10.99278322 (-0.0186%), all other columns of row 222 unchanged; G127 -0.001447232448 -> 6.989413827e-12, N127 0.0002049666134 -> -9.679537521e-08. G116 (before leverage and funging) does not change, so the whole effect comes through the leverage block."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
