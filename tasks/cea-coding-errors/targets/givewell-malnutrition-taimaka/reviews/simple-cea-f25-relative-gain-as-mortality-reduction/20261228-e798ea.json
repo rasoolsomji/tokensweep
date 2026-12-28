@@ -1,0 +1,41 @@
+{
+  "finding": "simple-cea-f25-relative-gain-as-mortality-reduction",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I tested the reading that F25 deliberately reports relative improvement. Then its multiplier in F26 would need the government's risk reduction B15 times the validity factor, since the ratio uses B15 as denominator. Instead it receives untreated mortality F15, identical to B9. Main B31 gives switchers only the difference B21 minus B15 and B34 adjusts all of B31. The ALIMA source 1sdCMECxGX Simple CEA F14 also normalizes its adjusted incremental deaths by switchers times baseline mortality. So the mismatch matters irrespective of the ambiguous wording of F25.",
+  "impact_check": "Using (B21-B15)*B32/F15 with the three B cells from Main CEA gives F25 0.09697699304 to 0.05259292566. Separately I retained F25 but multiplied it in F26 by government reduction B15 and B32 instead of F15. Both runs gave F26 1128.100398 to 1124.023613 (three times Main B34) and F41 8.769484676 to 8.737793073 (-0.361%). Main B63 remains 8.737793073 and Optionality B32 12.74588824.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!F25",
+      "formula": "='Main CEA'!B21/'Main CEA'!B15-1"
+    },
+    {
+      "cell": "Simple CEA!F26",
+      "formula": "=(F11*F15*F24)+(F9*F10*F15*F25)"
+    },
+    {
+      "cell": "Simple CEA!F15",
+      "value": 0.04343766029
+    },
+    {
+      "cell": "Main CEA!B15",
+      "formula": "=B9*(1-B13)"
+    },
+    {
+      "cell": "Main CEA!B21",
+      "formula": "=B9*(1-B19)"
+    },
+    {
+      "cell": "Main CEA!B31",
+      "formula": "=(B25*B21)+(B27*(B21-B15))"
+    },
+    {
+      "cell": "Main CEA!B34",
+      "formula": "=B31*B32"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
