@@ -1,0 +1,56 @@
+{
+  "unit": "simple-cea-r0001-r0041",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "All 23 formula rows of the tab (rows 7 to 41, columns H to AH, 601 formulas) and its one typed number (H7). Reconciliation from stored values: the final cost-effectiveness (row 40) equals Main CEA row 239 in all 26 location columns, the final cost per life saved (row 41) equals Main CEA row 260 in all 26, and with compare.py rows 17, 15, 29, 30, 31, 36 and 37 equal Main CEA rows 110, 107, 184, 185, 186, 228 and 229 in all 26 (0 of 26 pairs differ in each). No column parts from Main CEA at any step, so there was nothing to trace to a point of divergence. Algebra: I wrote out why rows 10 to 17 reproduce Main CEA row 110 (children reached = Main CEA rows 55 x 44; row 12 divides counterfactual effective coverage by the use-weighted protection of the new nets; row 14 is the sum over three years of nets remaining times protection, times the speed-up adjustment; row 16 carries the efficacy, the coverage-weighted resistance adjustment and the routine-channel age adjustment) and why rows 22 to 40 reproduce row 239 and row 41 reproduces row 260; the identity is exact, not approximate. Hand recomputation of every formula row for columns K (DRC) and AF (Lagos) from the stored values of the cells each formula reads: all agree with the stored results to better than 1 part in a billion. recalc.py with eleven inputs changed at once (Inputs!K8, K12, K24, K34, K35, M35, AF12, AF24, AF34, H161, H216): Simple CEA!K40 and Main CEA!K239 both go 15.47104338 -> 13.54110714, K41 and K260 both 4094.173153 -> 4989.927269, K17 and K110 both 64397.05782 -> 20257.20193, AF40 and AF239 both 5.714369176 -> 6.401561709, AF41 and AF260 both 9889.108093 -> 9273.672303, M40 and M239 both 13.4441615 -> 9.938130765, so the two tabs also stay together when inputs move, including a location's own grant size and a non-zero share for other philanthropic funders. References: trace.py --brief on every row that reads another tab (rows 7, 10, 12, 14, 15, 16, 21, 22, 25, 26, 34, 35, 36, 37, 41); every cell reads its own column or a $-fixed column H, and each referenced row is the quantity the label calls for (the only header flag is the spelling of Cote d'Ivoire with and without the accent). Mixed anchors ($H7, $H21, 'Main CEA'!$H84, $H$180) all land on the shared value in column H. Patterns: every row has one formula across I:AH (the split unit.py and trace.py show in row 14 is only that Main CEA!V63:AH63 is empty). Sister model: compared every row's formula, with the cell's own column replaced by a placeholder, against the row of the same label in givewell-itn-2026: all 23 rows are identical, and the only difference in column H is the typed grant size (276,000,000 here, 1,000,000 there). The sister has one finding on its Simple CEA tab, simple-cea-h7-grant-size-typed, confirmed by its reviewers; I read it and its reviews, tested it here (see the review I wrote) and it holds, but this target already has it as main-cea-h8-grant-size-typed-copies, so I did not file it again. The sister's main-cea-i30-people-per-used-net only mentions this tab as a contrast and is also already filed here. Readers: checked by script that all ten labels Confidence intervals looks up (E27:E31, E34:E35, E38:E40) match Simple CEA column E exactly, and that each of the 26 blocks' headers finds its own column here; 250 of the 260 best-guess lookups return the value of the right location and row, and the other 10 are the Ghana block, already filed as confidence-intervals-u2-ghana-heading-misplaced. Sensitivity analysis reads row 36 for eight locations (G37, M37, S37, V37, Y37, AB37, AE37, AH37) and H21; each lands on the column of its own location.",
+  "not_checked": "The values behind the cells this tab links to were only glanced at (typed or formula, plausible size): Main CEA rows 29 to 115, 148, 172 to 180, 208, 225 and 252, Coverage rows 23 to 41 and 71, LeverageFunging rows 111 and 112 belong to their own units. I did not open any source workbook: the unit's only typed number is the grant size, which matches Inputs!H8.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA!V14:AH14",
+      "suspicion": "The formula multiplies by (1+'Main CEA'!V63), and Main CEA!V63:AH63 are empty (row 63, the adjustment for speeding up campaigns, is filled only in F:U).",
+      "why_dismissed": "An empty cell counts as zero, Inputs!V35:AH35 are empty too, and Main CEA rows 66, 69 and 72 leave the factor out of V:AH on purpose (a second formula pattern there). The results agree with Main CEA in all thirteen state columns. The sister model has the same construction for its single states."
+    },
+    {
+      "cells": "Simple CEA!I12:AH12",
+      "suspicion": "The label is a share of children who would have slept under nets, but the formula starts from an effective coverage rate (Coverage row 71) and divides by an average of protection remaining.",
+      "why_dismissed": "Dividing effective coverage by the use-weighted protection of the distributed nets turns it into the equivalent share of children under such nets, and that is exactly the term that makes rows 13 to 17 reproduce Main CEA row 110. Same formula in the sister model. A restatement, not a slip."
+    },
+    {
+      "cells": "Simple CEA!H37",
+      "suspicion": "Column H of the funging row reads 'Main CEA'!H$231, the combined leverage and funging row, where I:AH read LeverageFunging row 112; H36 beside it is a typed dash.",
+      "why_dismissed": "Main CEA!H231 shows a dash, column H is 'not applicable' in this row and nothing reads H37. Same in the sister model."
+    },
+    {
+      "cells": "Simple CEA!E10:G41",
+      "suspicion": "Several labels are shorter than what the row holds (row 15 is the mortality rate with no nets at all, Main CEA row 107; row 14 includes the speed-up adjustment; row 16 includes the routine-channel age adjustment), and rows 10, 12, 14, 16, 25 and 26 are tagged 'input' though they are calculated from other tabs.",
+      "why_dismissed": "Short labels and imprecise type tags, not wrong ones; each figure is the one the chain needs, as the exact reconciliation shows."
+    },
+    {
+      "cells": "Simple CEA!J2",
+      "suspicion": "'Cote d'Ivoire' is spelled without the accent that Main CEA!J2 has, and Confidence intervals finds columns by this header.",
+      "why_dismissed": "Confidence intervals!I2 uses the same unaccented spelling, and its lookups return column J's values."
+    },
+    {
+      "cells": "Simple CEA!I40:AH41",
+      "suspicion": "Mechanical lead: nothing reads the two final rows.",
+      "why_dismissed": "They are the tab's results. Confidence intervals looks up only the ten parameter rows, and its row 5 takes the final figure from Main CEA."
+    },
+    {
+      "cells": "Simple CEA!V14:AH14, Simple CEA!V16:AH16",
+      "suspicion": "Years of coverage is 1.764825608 for Abia (the same as the GF states column P) and 1.764782548 for the other twelve states; the effect in row 16 is identical for Abia and Borno and for FCT and Kogi.",
+      "why_dismissed": "The formulas are the same in every column. The differences come from typed inputs: Durability rows 10, 14 and 18 (Inputs rows 41, 44 and 47) hold 0.067519, 0.1834325 and 0.2387953 in P, Q and V and slightly different values in W:AH (0.06753871808, 0.1834135703 and 0.2386423161; each within 0.1%), and Inputs row 34 holds -0.1 for Abia and Borno and -0.05 for FCT and Kogi. Input values, for the Inputs units."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analysis!G27:AH27",
+      "note": "The 'Grant size' row of the table of percentile inputs holds a typed 1,000,000 in the nine best-guess cells (G27, M27, P27, S27, V27, Y27, AB27, AE27, AH27), where this workbook's grant size is 276,000,000 (Simple CEA!H7, Inputs!H8); rows 37, 39 and 40 of the same table read Simple CEA and Main CEA live. 1,000,000 is the sister model's grant size, so it looks left over. Nothing reads the cells, and the simulation the tab reports is outside the workbook and may really have been run with 1,000,000 (the grant size cancels out of cost-effectiveness), so I could not settle it."
+    }
+  ],
+  "feedback": "trace.py --brief splits Simple CEA row 14 into two groups (I:U and V:AH) although the formula is the same, because the cell it reads in Main CEA row 63 is a formula in one and empty in the other; the output does not say that is the reason. unit.py lists the thirteen 'reads an empty cell' leads one per line where one line for the range would do. The cycle's instructions asked for a repeat-find review of a finding they had already named to me; I wrote it and said so in the review.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
