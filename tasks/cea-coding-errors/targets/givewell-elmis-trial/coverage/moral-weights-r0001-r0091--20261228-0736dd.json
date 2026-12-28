@@ -1,0 +1,46 @@
+{
+  "unit": "moral-weights-r0001-r0091",
+  "snapshot": "7f5f97712b0c",
+  "completed": true,
+  "checked": "Read rows 1 to 34 of unit.py's output line by line, the heading of every block, the notes (none) and the mechanical leads; the rest was checked by read-only scripts over the snapshot's cells file, which also covered the part of the pasted table and the three blocks below row 91, because the blocks in this unit look up rows there. Layout: columns A to E hold 24 blocks (21 in this unit, at rows 6 to 88), each a location name in A, the number of deaths by age in the next row and the shares in the row after; columns G to P are the pasted table (rows 3 to 170); B2:E2 are the four typed age weights and B1:E5 the age headings. Formula text: every one of the 216 formulas in the tab (189 in this unit) is exactly the block template for its own rows: the value cell is SUMPRODUCT of its own block's share row with $B$2:$E$2, the deaths cells look up the name in column A of their own block with the heading of their own column, and the share cells divide by the sum of B to E of their own block's deaths row. So the weights are the same for every block by construction. Lookups by label, not position: for each block the script found the pasted rows whose location and age text equal the block's name and the column's heading (0-6 days and 7-27 days directly; 28-364 days and 1-4 years are not ages in the table, so the formula's second branch adds 1-5 months and 6-11 months, and 2-4 years and 12-23 months), recomputed deaths, shares and the weighted value, and compared with the stored values: all 24 blocks agree (deaths to 1 part in a billion, values to 1e-7). The rows found are the block's own location in every case, including Afghanistan and Jharkhand, whose pasted rows are not contiguous. Each block's four age groups add to the pasted under-5 total for its location to within 1 part in 10 million, and the stored shares add to 1. Pasted table: 168 rows, no gaps between rows 3 and 170; measure, sex, cause, metric and year are one value each (Deaths, Both, All causes, Number, 2023); 24 locations with exactly the same seven ages each, no location and age pair twice, and no two different pairs that join to the same lookup text; every val lies between lower and upper; no val and no upper and lower pair is repeated; the six age rows of each location add to its under-5 row to within 1 part in 10 million. Laos's under-5 row (N17:P17) equals Demographic_data!H11:J11 to the ten digits shown. Age shares compared across locations for outliers (see leads_dismissed). Names: the 24 block names are distinct and each is a location in the pasted table, with none left over either way. Readers: the only references to this tab are CEA rows 11 and 23 (searched every tab's cells file); CEA row 23 finds its column's heading in column A and takes column C, and for all 15 CEA columns the stored value equals the value cell of the block with that name (the Laos trial column has the Laos name typed in); CEA row 11 takes the '<5 years' row for the same name and equals it to the ten digits stored. trace.py in full on C6, D7, E8, B89 and E89, and --brief on B7:E8, C60, B61:E62, CEA!B11:D11 and CEA!B23:D23. One recalc.py test: with N18 (Laos, 0-6 days) set to 0, B7 goes to 0, C6 goes from 96.42953083 to 103.6748495 (my own arithmetic gives 103.67484953), CEA!B23 and C23 follow, and the blocks for Maharashtra and Congo and CEA!D23 do not move. Ran unit.py --leads (no handoffs, no findings), pick.py --existing on 'Moral weights!A1:P91' (none) and the review picker for this target (nothing to review).",
+  "not_checked": "The four typed weights in B2:E2 (83.6, 84.5, 100.7, 127.3) could not be compared with a source: the tab has no notes, and whence.py finds only coincidental matches in sources/ (the moral weights workbook there gives one value per programme, not values by age). They are at least of the size those values imply (116.25 for under 5 from malaria and 118.73 for 6 to 59 months lie between the post-neonatal and 1-to-4 weights). The pasted numbers were not compared with IHME's data: it is not in sources/ (whence.py on N17:P17 and N22 found nothing but near coincidences) and the audit uses no network. So a wrong year or a wrong download would only have shown up as an inconsistency inside the table, and none did. The other record for this tab (rows 92 to 170) was not read.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Moral weights!N22",
+      "suspicion": "Laos has 37% of its under-5 deaths at 1-5 months (2905.937 of 7792.78), the highest share of the 24 locations (the others run from 12% to 29%), and the value has fewer digits than its neighbours; it might be a mistyped or misplaced row.",
+      "why_dismissed": "The six age rows for Laos add to the under-5 row (7792.7832 against 7792.7828), and that under-5 row is the same as the one pasted separately in Demographic_data, so the row is consistent with the rest of the download. A value lying between its own lower and upper bounds (2361.81 and 3579.57) that completes the total is the publisher's figure, not a slip in this workbook. Other values in the table also have few digits (622.7432, 71031.57)."
+    },
+    {
+      "cells": "Moral weights!H24:P37",
+      "suspicion": "The pasted table is not in one order: Afghanistan's rows are split around South Sudan's (rows 24 to 26 and 34 to 37), Jharkhand's around Burkina Faso's and Cameroon's (rows 129 to 132 and 147 to 149), and rows 24 to 34 of column N carry a number format the rest do not, as if rows had been moved or pasted separately; labels and values might have come apart.",
+      "why_dismissed": "The formulas find rows by location and age text, so order does not matter, and for Afghanistan, South Sudan and Jharkhand the six age rows still add to the under-5 row to within 1 part in 10 million, which they would not if a value sat under another location's label."
+    },
+    {
+      "cells": "Moral weights!B7:C7",
+      "suspicion": "Mechanical lead: the deaths formulas in columns B and C read the empty cells B4, B5, C4 and C5.",
+      "why_dismissed": "Those are the second branch of the IFERROR, used only in columns D and E where the heading in row 3 is not an age in the table. In B and C the first lookup succeeds for every block, so the empty headings are never used."
+    },
+    {
+      "cells": "Moral weights!M3:P91",
+      "suspicion": "Mechanical leads: the pasted numbers are read by no formula, the value cells in column C are read by nothing, and the lookup key is location and age only, ignoring year, sex, cause, measure and metric.",
+      "why_dismissed": "Column N is read through whole-column references ($N:$N) and column C through CEA row 23's lookup, which the lead script does not follow; ten blocks are for places CEA does not use, as the README says. Year, upper and lower are indeed unread, and the other label columns are not part of the key, but each holds a single value throughout the table, so the first match is the only match."
+    },
+    {
+      "cells": "Moral weights!A44",
+      "suspicion": "The name reads 'CÃ´te d'Ivoire', a damaged spelling.",
+      "why_dismissed": "The pasted rows carry the same damaged text (H94:H100), so the block finds them and recomputes correctly; CEA does not use this location. Spelling only."
+    },
+    {
+      "cells": "Moral weights!B6",
+      "suspicion": "Only the first block's labels say '(Laos)'; the first three blocks are five rows apart and the rest four.",
+      "why_dismissed": "Layout and wording; the formulas are the same template in every block."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The mechanical leads for this unit are almost all the same few layout facts repeated per row (about 300 lines); grouping them by kind would make the few that differ easier to see. The script behind leads 7 and 8 does not follow whole-column lookups, so it reports the pasted table and the block values as unread.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
