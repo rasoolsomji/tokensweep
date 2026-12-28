@@ -1,0 +1,60 @@
+{
+  "id": "iron-supplementation-trials-k1-all-ages-heading",
+  "snapshot": "fe3176cec114",
+  "unit": "iron-supplementation-trials-r0001-r0010",
+  "category": "label-mismatch",
+  "cells": [
+    "Iron supplementation trials!K1"
+  ],
+  "claim": "The heading of column K says the iron-deficiency share of anemia is for 'all ages', but every formula in the column takes the share for the trial's own age group from column G (5 to 14 or 5 to 9).",
+  "evidence": [
+    {
+      "cell": "Iron supplementation trials!K1",
+      "value": "Proportion of anemia YLDs attributed to dietary iron deficiency for country and date of the trial, GBD 2021 estimates, all ages"
+    },
+    {
+      "cell": "Iron supplementation trials!G1",
+      "value": "Age group (GBD)"
+    },
+    {
+      "cell": "Iron supplementation trials!G2",
+      "value": "5 to 14"
+    },
+    {
+      "cell": "Iron supplementation trials!K2",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=\"\"Dietary iron deficiency\"\", 'GBD 2021 estimates'!AX4:AX=G2,'GBD 2021 estimates'!AY4:AY=C2,'GBD 2021 estimates'!BA4:BA=\"\"Number\"\",'GBD 2021 estimates'!BB4:BB=I2) / \nfilter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=\"\"All causes\"\", 'GBD 2021 estimates'!AX4:AX=G2,'GBD 2021 estimates'!AY4:AY=C2,'GBD 2021 estimates'!BA4:BA=\"\"Number\"\",'GBD 2021 estimates'!BB4:BB=I2)\"),0.46065566299799104)"
+    },
+    {
+      "cell": "Iron supplementation trials!K2",
+      "value": 0.460655663
+    },
+    {
+      "cell": "Iron fortification trials!M1",
+      "value": "Proportion of anemia YLDs attributed to dietary iron deficiency for country, year, and age group of the trial, GBD 2021 estimates"
+    },
+    {
+      "cell": "Iron fortification trials!N1",
+      "value": "Proportion of anemia YLDs attributed to dietary iron deficiency for country and date of the trial, GBD 2019 estimates, all ages"
+    },
+    {
+      "cell": "Iron supplementation CEA!D19",
+      "formula": "='Iron supplementation trials'!K10"
+    },
+    {
+      "cell": "Iron supplementation CEA!D20",
+      "formula": "=D18/D19-1"
+    }
+  ],
+  "expected": "A heading that says the share is for the country, year and age group of the trial, as the matching column of the fortification trials tab does.",
+  "proposed_fix": [],
+  "explanation": "Column K gives, for each trial, the share of anemia YLDs that GBD attributes to dietary iron deficiency. Its heading ends 'GBD 2021 estimates, all ages'. Each formula filters the pasted GBD table on three things taken from the trial's row: the country in column C, the year in column I and the age group in column G, 'Age group (GBD)', which holds '5 to 14' or '5 to 9' and is read by nothing else. So the figures are for school-age children, not all ages, and they differ from the all-ages figures in the same table: recomputing each row with 'All Ages' in place of the trial's age group gives 0.507 against the stored 0.461 for Mali and 0.579 against 0.489 for Ethiopia, and a weighted average of 0.6245 against the stored 0.5792 in K10. I conclude the heading is the stale side and the formulas are intended, for two reasons. The sister tab, Iron fortification trials, has both versions side by side: column M is headed 'for country, year, and age group of the trial, GBD 2021 estimates' and filters on its age-group column the same way, while column N is headed 'for country and date of the trial, GBD 2019 estimates, all ages' and asks for 'All ages'; the fortification model uses the age-group version. This tab kept a single column whose formula is the age-group version and whose heading is the all-ages wording. And the model compares K10 with the share for under-20s in the programme's population (Iron supplementation CEA rows 18 to 20), an age-specific comparison. The heading matters to a reader because the adjustment in D20 depends on which share this is.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the heading is wrong, so no number changes. For scale, if the heading were the intended side and the column used all ages, my recomputation from the pasted GBD table gives a weighted average of 0.6245 in place of 0.5792, and Iron supplementation CEA!D20 (=D18/D19-1) would be 0.118 in place of 0.205. That is hand arithmetic on the snapshot, not a recalc.py run."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
