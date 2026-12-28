@@ -1,0 +1,60 @@
+{
+  "id": "calculations-d115-absence-ratio-labeled-difference",
+  "snapshot": "b41a9a687dbf",
+  "unit": "calculations-r0068-r0124",
+  "category": "label-mismatch",
+  "cells": [
+    "Calculations!D115"
+  ],
+  "claim": "D115 calls the teacher absence comparison a difference, but D116:D123 report the ratio of observed to self-reported absence.",
+  "evidence": [
+    {
+      "cell": "Calculations!B115",
+      "value": "Reported by teachers"
+    },
+    {
+      "cell": "Calculations!C115",
+      "value": "Reported by World Bank"
+    },
+    {
+      "cell": "Calculations!D115",
+      "value": "Difference"
+    },
+    {
+      "cell": "Calculations!B116",
+      "value": 0.027
+    },
+    {
+      "cell": "Calculations!C116",
+      "value": 0.422
+    },
+    {
+      "cell": "Calculations!D116",
+      "formula": "=C116/B116"
+    },
+    {
+      "cell": "Calculations!D123",
+      "formula": "=C123/B123"
+    },
+    {
+      "cell": "Calculations!D124",
+      "formula": "=AVERAGE(D116:D123)"
+    },
+    {
+      "cell": "CEA (Rwanda)!B56",
+      "formula": "=1-((AVERAGE(0.08*1.5/5,0.09*1.5/5))*Calculations!D124)"
+    }
+  ],
+  "expected": "Identify the column as the observed-to-self-reported absence ratio or underreporting multiplier.",
+  "proposed_fix": [],
+  "explanation": "I noticed the heading while reviewing the Tanzania entry. Both input columns are percentages, for which the difference would naturally be read in percentage points. Kenya's observed 42.2% and reported 2.7% differ by 39.5 points, whereas the displayed 15.63 is their quotient. Every country uses the same division. Rwanda C56 explicitly calls the average a multiplier and B56 applies it by multiplication, establishing which calculation is intended.",
+  "impact": {
+    "size": "none",
+    "basis": "In recalc.py replacing D115 with a ratio label left D124 at 9.624984392 and Summary B4:D5 unchanged, including the mean benefit-cost ratio of 41.09700192."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
