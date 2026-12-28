@@ -1,0 +1,56 @@
+{
+  "unit": "lf-r0061-r0103",
+  "snapshot": "7f5f97712b0c",
+  "completed": true,
+  "checked": "This model audited rows 2 to 59 of the same tab in the previous cycle (coverage record lf-r0002-r0059) and had then read and recomputed rows 61 to 103 without tracing them; this pass traces them. What rows 18, 20, 30 to 32, 36, 37, 43, 46, 47 and 59 hold is taken from that earlier record and was not re-checked here. Formula patterns: a read-only script over the snapshot's cells file compared the raw formula text of every cell in rows 61 to 103, columns H to V, after replacing the cell's own column letter; each of the 27 formula rows has one pattern in all 15 columns (405 cells, plus F68, F78 and F88, which copy the unit text '%'), and rows 75 and 85 are a typed 0 in all 15 columns. References, with trace.py --brief across H to V: rows 63 to 69, 73, 74, 76 to 79, 83, 84, 86 to 89, 94 and 101 to 103; rows 95 to 98 (the SUM rows) on columns H, K and V. Every cell reads its own column. Actor against counterfactual value: scenario 2 moves other philanthropic actors' spending (row 63) and values what it displaces at row 47, the row for other philanthropic actors (row 65); scenarios 3 and 4 move government spending (rows 73 and 83, both from row 20) and value it at row 46, the row for domestic governments (rows 74 and 84). Probabilities: rows 68, 78 and 88 read rows 30, 31 and 32, the probability of their own scenario, and rows 69, 79 and 89 multiply their own block's change by it. Closing rows: row 95 (leverage) adds rows 79 and 89, row 96 (funging) adds rows 59 and 69, row 97 adds all four once, row 98 adds rows 94 and 97, and rows 101 to 103 divide rows 95, 96 and 97 by row 94 (grantee spending times value per dollar). Tested with recalc.py by giving one scenario probability 1 at a time: LF!H103 becomes 0.3207485776, 3.007152303, -0.5471657184 and -0.586248984, and LF!U103 becomes -0.4458348403, -0.5020473871, -0.03611010644 and -0.03868939975, which are rows 57, 67, 77 and 87 divided by row 94 in those columns; in the same runs H95 is 0 when only scenario 1 or 2 is on and H96 is 0 when only scenario 3 or 4 is on. Readers: the script searched every tab's cells file for references to LF; the only ones are CEA!B40:P40 (=LF!H$103 filled across), and CEA row 41 applies it as B39*(1+B40). Full trace.py on H75, H85, H94, H97, H98, H101, H102 and H103 for what reads them. Recomputation: columns H (Laos trial) and U (Nigeria) step by step for every formula row from 63 to 103, starting from the stored values of the rows listed above; all agree with the stored values to within 1 part in 100 million. Rows 101 to 103 of the same two columns also by hand from the inputs (leverage is -0.8 x 1/3 x row 46 / row 43; funging is -(0.1 x 0.5 x (row 43 - row 46) + 0.1 x 0.75 x (row 43 - row 47)) / row 43), giving -0.4377, 0.3328, -0.1049 for H and -0.0289, -0.0948, -0.1237 for U. The previous cycle's script had recomputed all 15 columns of these rows. Sister model: the nets model's LeverageFunging rows 73 to 113 (formulas read in the previous cycle) have the same construction row for row, apart from the scenario 2 amount (see leads_dismissed) and its reading the counterfactual values from one fixed column where this tab has them in every column; traced its rows 108 and 111 to 113 for readers. Ran unit.py --leads (no handoffs, no findings), pick.py --existing on LF!A61:V103 (none) and the review picker for this target (nothing to review).",
+  "not_checked": "Rows 2 to 59 were not re-examined; see the earlier coverage record. The typed zeros in rows 75 and 85 are explained by their note and were not questioned. Whether four scenarios, and which actors are upstream, are the right structure for this programme is judgement. The SMC, vitamin A and New Incentives sister models were compared in the previous cycle only on selected rows found by grep; this cycle I looked only at the nets model. In unit.py's output I read the row labels, the notes and the mechanical leads; the formulas and values of these rows I took from rows.py in the previous cycle (lines cut at 900 characters, so values in the right-hand columns were not all visible) and from trace.py and the cells file in this one.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "LF!H63:V63",
+      "suspicion": "Row 63 is =H18*H36, where the nets, SMC and vitamin A sister models set the amount another funder would shift to the grantee's whole spending.",
+      "why_dismissed": "The authors entered 75% in row 36 and wired it in (and did the same with row 35 in row 53), which reads as a deliberate change to the template: only part of the programme is replaced in this scenario. No note says otherwise. For scale only: with row 63 set to =H18, VOI!B41 goes from 7.267173734 to 7.312473709 and CEA!B41:P41 move by between -2.27% and +11.2%."
+    },
+    {
+      "cells": "LF!H83:V84",
+      "suspicion": "Scenario 4 (the programme goes unfunded) frees only government spending; the 5% paid by other philanthropic actors (row 19) is not moved, although the vitamin A sister model has rows for that.",
+      "why_dismissed": "The note on E23 says other philanthropic actors are treated as upstream and so not leveraged, and the nets and SMC sister models, which this tab follows, do the same. Scenario 4 has probability 0 in every column, so nothing depends on it today."
+    },
+    {
+      "cells": "LF!H75:V75",
+      "suspicion": "Rows 75 and 85 are typed zeros in rows tagged as calculations.",
+      "why_dismissed": "The note on E75 and E85 explains that no value lost is modelled in the leverage scenarios, and the nets sister model types the same zeros."
+    },
+    {
+      "cells": "LF!H102",
+      "suspicion": "The funging adjustment is positive for the Laos trial (0.3327900881), and rows 67 are positive in columns H, I, J and V, where funging would be expected to reduce value.",
+      "why_dismissed": "It follows from the inputs: in those columns the programme's value per dollar (row 43) is below the counterfactual value of the displaced funder's money (row 47, and for column H row 46 as well), so displacing it is a gain under the model's own logic. The formulas are identical in every column."
+    },
+    {
+      "cells": "LF!H98:V98",
+      "suspicion": "Rows 98, 101 and 102 are read by nothing.",
+      "why_dismissed": "They are display rows. Row 103, which CEA reads, equals row 101 plus row 102. In the nets sister model the main tab reads the two component rows and nothing reads the combined one; here CEA reads the combined row, which comes to the same thing."
+    },
+    {
+      "cells": "LF!H68:V68",
+      "suspicion": "Mechanical leads: rows 68, 78 and 88 read rows 30, 31 and 32 although other rows carry the same label, and row 83 reads row 20 although row 73 has the same label.",
+      "why_dismissed": "Each probability row reads the probability of its own scenario, and row 83 is scenario 4's amount (all of government spending) where row 73 is scenario 3's (the part that would be withdrawn)."
+    },
+    {
+      "cells": "LF!F98",
+      "suspicion": "Unit text 'UOV' against 'UoV' elsewhere; rows 79 and 89 say 'the program' where rows 59 and 69 say 'the grantee program'.",
+      "why_dismissed": "Spelling and wording only."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "VOI!B17:E17",
+      "note": "Seen while testing an extreme input, not investigated further: with the scenario 2 probability in LF row 30 set to 1 (rows 29 and 31 to 0), no column of CEA row 41 is above 10 (the highest is 9.157957917), and VOI!D17, E17, D40, E40 and VOI!B41 become #DIV/0!, because the AVERAGEIFS in row 17 has nothing to average. I did not test whether any plausible input change produces this."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
