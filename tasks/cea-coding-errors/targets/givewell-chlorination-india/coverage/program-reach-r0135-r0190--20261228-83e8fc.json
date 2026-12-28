@@ -1,0 +1,49 @@
+{
+  "unit": "program-reach-r0135-r0190",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "All 52 formula rows (139:190) and the header rows 135, 136 and 138. The block holds only two kinds of formula: one TRANSPOSE per row in column I, and the chain N:T that repeats the Year 5 value. By script over the cells file I checked, for every row: that the label names the state whose column the TRANSPOSE reads (rows 139:164 read K27:K31 to AJ27:AJ31 in header order, rows 165:190 read K32:K36 to AJ32:AJ36) and says SVS or MVS to match rows 27:31 or 32:36; that each of the 260 stored values in I:M equals the cell of rows 27:36 it stands for (the spilled J:M cells keep stored values, so a stale spill would show here; none differs); that each of the 364 cells in N:T is a reference to the cell on its left and equals M; and that U:AJ hold dashes. I read rows 17:36 with their formulas to see what is being copied, and compared the block with the earlier ones: Year 1 to Year 5 in I:M and the Year 5 value from Year 6 on is the same alignment as rows 43:44 (I27 to I30, then $I$31), rows 94:95 ($I$31 from Year 5) and rows 279:304 (K reads row 29, L row 30, M:V row 31). I read the description in I136 against the rows it names (139-190, 193-209, 210-262, 265-267): they agree. Readers: by script I listed every formula outside the unit that reads rows 135:190. Each row r of 139:190 is read only by row r+71 (210:261), 12 cells each, same column; nothing else on this tab or any other tab reads the block. I checked the pattern of every cell I:T of rows 210:261 (four patterns: group 2 SVS, group 1 SVS, group 2 MVS, group 1 MVS) and followed them to Main CEA!K65:AJ66 (TRANSPOSE of H210:H235 and H236:H261) and to rows 340:365. I ran trace.py --brief on I146:O146 and compare.py on I189:M189 against AI32:AI36. unit.py --leads showed no handoffs and no findings on these rows. Of the two findings filed elsewhere on this tab: the halving one (program-reach-i243-halves-every-scenario) is in the rows that read this block; I had found it myself and wrote a review saying so. Its pattern does not occur inside rows 139:190 (no /2 anywhere; the six group 1 states' rows are plain copies like the others). The post-grant decline and cap of program-reach-u102-decline-lost-under-cap have no counterpart here: this block has neither a cap nor a decline.",
+  "not_checked": "The formulas of rows 17:36 and the Inputs rows behind them (35:48) were read, not audited: they belong to other units. Rows 193:209 and 210:269 were read for what they take from this block, and the pattern of rows 210:261 was checked cell by cell, but I did not audit the scenario inputs, the likelihoods or rows 262:269. whence.py was not run: the only typed numbers in the unit are the year numbers in row 135 and the spilled TRANSPOSE values, which I compared with their source cells directly. There is no sister model on this template in sources/ to compare against.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Program reach!I135:AJ135",
+      "suspicion": "The year numbers 1 to 28 are read by no formula (mechanical lead 7); the discount row of this block, K266:T266, reads row 38 instead.",
+      "why_dismissed": "Row 38 holds the same numbers 1 to 28 in the same columns, and the follow-up block does the same (row 127 reads row 38, not row 89). Row 135 is a display header on a common year clock; no number can differ."
+    },
+    {
+      "cells": "Program reach!J139:M190",
+      "suspicion": "Entered numbers among formulas (mechanical lead 2): could be stale pasted values.",
+      "why_dismissed": "They are the spill of the TRANSPOSE in column I, as the README says. All 208 equal the cells of rows 28:31 and 33:36 they stand for."
+    },
+    {
+      "cells": "Program reach!N139:T190",
+      "suspicion": "The target population is held flat from Year 5 to Year 12 and the row stops at Year 12, while the next block runs to Year 14.",
+      "why_dismissed": "Rows 31 and 36 are labelled 'Year 5 and beyond', and the other three blocks hold the Year 5 value in the same way. The stop at Year 12 is acknowledged in the note on C339 ('cut benefits from the indirect impact ... off at Y12')."
+    },
+    {
+      "cells": "Program reach!I165:T190",
+      "suspicion": "MVS rows might be read with the SVS coverage rows or without the MVS adjustment.",
+      "why_dismissed": "Rows 236:261 read rows 165:190 in order, each multiplied by $H$204 (=Inputs!H117) in every term. The only irregularity there is the one already filed (program-reach-i243-halves-every-scenario)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Program reach!I197:T197, Program reach!I201:T201",
+      "note": "Rows 196 and 197 (and 200 and 201) carry the same label, 'adjusted for slower scale-up than estimated by Evidence Action', but apply different lags. Group 1 is moved one year (K196 is =J194, zeros typed in I:J). Group 2 is moved four years (O197 is =K195, zeros typed in I:N), so Evidence Action's Year 3 figure of 1.5% first appears in Year 7. No note gives a reason, and the other blocks use lags of half a year or one year (notes on E49, E100, E278). The same shape in Scenario 3 and the six typed zeros suggest it was done on purpose, so I did not file it. It matters: with K197:T197 set to =J195 and K201:T201 to =J199 (a one-year lag, as in rows 196 and 200), recalc.py gives Program reach!H262 130350402 -> 172445968.8 (+32.3%)."
+    },
+    {
+      "cells": "Program reach!I202:T203",
+      "note": "Adds a measurement to the handoff already left for rows 210:261: Scenario 4 is read unlagged from rows 202:203 while Scenarios 2 and 3 are read from their lagged rows. G202 and G203 are tagged 'calc', where the other raw scenario rows (194, 195, 198, 199) are tagged 'input' and only the lagged rows are 'calc', which may be a trace of an intended adjustment. With rows 202:203 replaced by the same values lagged as in Scenarios 2 and 3 (group 1 by one year, group 2 by four), recalc.py gives Program reach!H262 130350402 -> 117642295.8 (-9.75%). I could not tell whether leaving Scenario 4 unlagged is deliberate."
+    },
+    {
+      "cells": "Main CEA!A62, Main CEA!C67",
+      "note": "These labels say the indirect benefit runs from Year 3 through Year 14 (12 years). The reach rows behind them (Program reach 210:262) cover Years 1 to 12, with zeros in the first years. The note on Program reach!C339 acknowledges the cut-off at Year 12, so I did not file the labels; noted in case the label is wanted corrected."
+    }
+  ],
+  "feedback": "This unit is 52 TRANSPOSE rows and their constant extensions. A stale spill is the main risk in such rows, and the check for it (stored spill values against the source range) is mechanical; the tools could run it for every TRANSPOSE row and list only the ones that differ. recalc.py cannot set a formula through rows 202:203 or carry a change past Main CEA!K65:K66, so the two measurements in the handoffs stop at Program reach!H262.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
