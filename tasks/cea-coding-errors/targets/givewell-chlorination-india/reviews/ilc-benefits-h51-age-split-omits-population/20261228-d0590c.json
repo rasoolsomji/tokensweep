@@ -1,0 +1,35 @@
+{
+  "finding": "ilc-benefits-h51-age-split-omits-population",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the same model that wrote the finding, so this is not an independent confirmation. I audited unit ilc-benefits-r0041-r0052 and reached the same conclusion from unit.py and trace.py before reading the finding or running unit.py --leads. To be plain about what I knew: my instructions for this cycle mentioned that a finding already existed on H51, without saying what it claimed; I had not seen its text, its fix or its numbers. What I derived myself: row 47 is the sum of two terms, G42*G43*H3 (children under five) and G42*G43*H4*(1+H46) (children 5-14, scaled by the YLD-rate ratio H45/H44), times 100,000. Rows 51 and 52 then divide row 47 by H44/sum(H44:H45) and H45/sum(H44:H45) before applying the two internal validity adjustments (G48 and G49). Rows 44 and 45 are age-specific rates: Inputs rows 198 and 199 are FILTER lookups of the Source data YLD table, whose unit column reads 'Rate (per 100,000)', and I matched the stored values of all 28 states to that table by script. Shares of two rates ignore how many children are in each group, so the split returns the two terms of row 47 only when H3 = H4. For Andhra Pradesh the under-five term is 0.126*0.4*0.07*100000 = 352.8, which is 23.7% of H47 (1489.06), while the split gives under-fives 129.93/(129.93+188.98) = 40.7%. Because under-fives carry the milder adjustment (-25% against -62%), the sum of rows 51 and 52 is too high in every state column (every state has H4 > H3). Innocent explanations I tried: no cell on the ILC benefits tab has a note; the notes on Inputs!E223 and E224 explain the two adjustments and not the split; the Nov 2022 water quality CEA (1sppKf7uwB, DSW_long term rows 39 to 49) has the same row-47 construction (B46) and applies a single internal validity adjustment to the whole (B49), so it has no split to compare with and the split is new in this workbook. I agree with the category, the fix and the impact size. Medium confidence, as the finding says, because intent rests on the internal inconsistency between row 47 and rows 51:52 alone.",
+  "impact_check": "My own recalc.py run, with ILC benefits!H51:AI51 set to =($G$42*$G$43*H3*100000)*(1+$G$48)*(1+H$50) and H52:AI52 set to =($G$42*$G$43*H4*(1+H46)*100000)*(1+$G$49)*(1+H$50): Main CEA!H6 21.63925431 -> 19.90003313 (-8.04%); H2 2.552449208 -> 2.320878138 (-9.07%); H3 5.237521931 -> 4.70900653 (-10.1%); H4 6.880379686 -> 6.565140312 (-4.58%); H5 6.968903481 -> 6.305008149 (-9.53%); ILC benefits!H51 269.3986528 -> 156.666503; H52 195.9202416 -> 252.2863165; Main CEA!I23 465.3188945 -> 408.9528196 (-12.1%). These match the finding's figures.",
+  "evidence": [
+    {
+      "cell": "ILC benefits!H51",
+      "formula": "=(H44/sum(H44:H45)*H47*(1+$G$48)*(1+H$50))"
+    },
+    {
+      "cell": "ILC benefits!H52",
+      "formula": "=(H45/sum(H44:H45)*H47*(1+$G$49)*(1+H$50))"
+    },
+    {
+      "cell": "ILC benefits!H47",
+      "formula": "=(($G$42*$G$43*H3)+($G$42*$G$43*H4*(1+H46)))*100000"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "DSW_long term!B46",
+      "formula": "=((B39*B40*B41)+(B39*B40*B42*B45))*100000"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "DSW_long term!B49",
+      "formula": "=B46*B47*B48"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
