@@ -1,0 +1,41 @@
+{
+  "finding": "vaccine-efficacy-i104-first-year-omits-months-7-12",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The five annual illustrative rows use the same dose shares as the underlying efficacy calculation. I traced row 104's three terms to the first six months only. Row 105 already begins with month 13. Row 101 explicitly weights the two half-years 6 and 6, which supports averaging the first pair within each dose group. The one-dose effect is zero. The claimed percentages are decreases relative to the original display. Expressed as excess above the corrected average they are larger, e.g. about 32.2% in I.",
+  "impact_check": "With recalc.py averaging each of the three half-year pairs before applying dose shares across I:AK, I104 moves 0.3865915097 to 0.2924255255, J104 0.4289448204 to 0.3296001966 and K104 0.4768451321 to 0.3710380564. No formula reads the display. CEA H5:J5 stay at 10.38130652, 7.422440055 and 13.27960498.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!I104",
+      "formula": "=I47*I$15+I55*I$16+I63*I$17"
+    },
+    {
+      "cell": "Vaccine efficacy!I105",
+      "formula": "=I49*I$15+I57*I$16+I65*I$17"
+    },
+    {
+      "cell": "Vaccine efficacy!I47",
+      "formula": "=I55"
+    },
+    {
+      "cell": "Vaccine efficacy!I48",
+      "formula": "=I56"
+    },
+    {
+      "cell": "Vaccine efficacy!I56",
+      "value": 0.4406580645
+    },
+    {
+      "cell": "Vaccine efficacy!I64",
+      "value": 0
+    },
+    {
+      "cell": "Vaccine efficacy!I101",
+      "formula": "=(SUMPRODUCT(I47:I52,{6;6;12;12;12;12})*I15 + SUMPRODUCT(I55:I60,{6;6;12;12;12;12})*I16 + SUMPRODUCT(I63:I68,{6;6;12;12;12;12})*I17)/60*(1+$H97)*(1+$H98)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
