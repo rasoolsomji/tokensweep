@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 807 of 1392 |
-| Units audited by two model families | 368 of 1392 |
-| Findings | 621 |
+| Units audited by two model families | 369 of 1392 |
+| Findings | 623 |
 | Confirmed twice | 70 |
-| Confirmed once | 371 |
+| Confirmed once | 374 |
 | Disputed | 28 |
 | Refuted | 3 |
-| Unreviewed | 149 |
+| Unreviewed | 148 |
 
 ## Models
 
@@ -23,7 +23,7 @@ Cost-effectiveness models.
 
 | Target | Workbook | Priority | Units audited | By two families | Findings | Settled |
 |---|---|---|---|---|---|---|
-| [`givewell-alima-cameroon`](givewell-alima-cameroon/README.md) | BOTEC of ALIMA's Primary Healthcare and Malnutrition Treatment Program in North Cameroon (June 2025) (public) | 1 | 10 of 10 | 1 of 10 | 12 | 0 of 12 |
+| [`givewell-alima-cameroon`](givewell-alima-cameroon/README.md) | BOTEC of ALIMA's Primary Healthcare and Malnutrition Treatment Program in North Cameroon (June 2025) (public) | 1 | 10 of 10 | 2 of 10 | 14 | 0 of 14 |
 | [`givewell-amf-drc-nets-2027`](givewell-amf-drc-nets-2027/README.md) | GiveWell's CEA of insecticide-treated net (ITN) distributions [DRC 2027-29], 2026 (public) | 1 | 20 of 20 | 0 of 20 | 39 | 0 of 39 |
 | [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 15 of 22 | 2 of 22 | 13 | 0 of 13 |
 | [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 13 of 13 | 2 of 13 | 2 | 0 of 2 |
