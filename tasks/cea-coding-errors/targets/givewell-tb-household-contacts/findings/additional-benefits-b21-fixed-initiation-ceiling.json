@@ -1,0 +1,93 @@
+{
+  "id": "additional-benefits-b21-fixed-initiation-ceiling",
+  "snapshot": "202ac2ca19d9",
+  "unit": "additional-benefits-r0001-r0030",
+  "category": "hardcoded-value",
+  "cells": [
+    "Additional benefits!B21:G22"
+  ],
+  "claim": "The 2027–32 coverage ceilings stay fixed at 72% even when the assumed maximum government initiation rate that defines them changes.",
+  "evidence": [
+    {
+      "cell": "Additional benefits!B18",
+      "value": 0.9
+    },
+    {
+      "cell": "Additional benefits!B19",
+      "formula": "='Full CEA'!$C$108*B18*'Full CEA'!$C$64*B17+B21*(1-'Full CEA'!$C$64*B17)"
+    },
+    {
+      "cell": "Additional benefits!B20",
+      "formula": "='Full CEA'!$D$108*B18*'Full CEA'!$D$64*B17+B22*(1-'Full CEA'!$D$64*B17)"
+    },
+    {
+      "cell": "Additional benefits!B21",
+      "formula": "=min('Counterfactual TPT coverage'!B13+'Counterfactual TPT coverage'!B14,0.72)"
+    },
+    {
+      "cell": "Additional benefits!B22",
+      "formula": "=min('Counterfactual TPT coverage'!C13+'Counterfactual TPT coverage'!C14,0.72)"
+    },
+    {
+      "cell": "Additional benefits!C21",
+      "formula": "=min(B21+'Counterfactual TPT coverage'!$B$14,0.72)"
+    },
+    {
+      "cell": "Additional benefits!C22",
+      "formula": "=min(B22+'Counterfactual TPT coverage'!$C$14,0.72)"
+    },
+    {
+      "cell": "Additional benefits!F21",
+      "formula": "=min(E21+'Counterfactual TPT coverage'!$B$14,0.72)"
+    },
+    {
+      "cell": "Additional benefits!F22",
+      "formula": "=min(E22+'Counterfactual TPT coverage'!$C$14,0.72)"
+    },
+    {
+      "cell": "Additional benefits!F23",
+      "formula": "=F19-F21"
+    },
+    {
+      "cell": "Additional benefits!F24",
+      "formula": "=F20-F22"
+    },
+    {
+      "cell": "Full CEA!C108",
+      "value": 0.8
+    },
+    {
+      "cell": "Full CEA!D108",
+      "value": 0.8
+    }
+  ],
+  "expected": "Use the state's Full CEA row 108 participation rate times that year's row 18 multiplier as the ceiling for both the first projection and each subsequent increment.",
+  "proposed_fix": [
+    {
+      "cell": "Additional benefits!B21",
+      "formula": "=MIN('Counterfactual TPT coverage'!B13+'Counterfactual TPT coverage'!B14,'Full CEA'!$C$108*B18)"
+    },
+    {
+      "cell": "Additional benefits!B22",
+      "formula": "=MIN('Counterfactual TPT coverage'!C13+'Counterfactual TPT coverage'!C14,'Full CEA'!$D$108*B18)"
+    },
+    {
+      "cell": "Additional benefits!C21:G21",
+      "formula": "=MIN(B21+'Counterfactual TPT coverage'!$B$14,'Full CEA'!$C$108*C18)"
+    },
+    {
+      "cell": "Additional benefits!C22:G22",
+      "formula": "=MIN(B22+'Counterfactual TPT coverage'!$C$14,'Full CEA'!$D$108*C18)"
+    }
+  ],
+  "explanation": "The notes on A21 and A22 define 72% as the maximum achievable given the government initiation assumption. This is exactly the initiation term used for reached households in rows 19 and 20, currently 80% times 90%. Row 18 is explicitly a speculative assumption. A separate fixed policy target could justify an independent cap, but the notes tie it directly to this rate and give no independent target. With a lower estimate, coverage without the program can exceed its stated maximum and both states show a loss after the point of convergence.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with dynamic ceilings at current inputs leaves Additional benefits!B30 at 11.68294423. At B18:G18 = 0.85 the government initiation rate is 68%. Existing F21:F22 stay at 72%, F23:F24 are -0.0208, G27 is -10610.86425 and B30 is 9.513775791. With the same change and linked caps F21:F22 are 68%, the two effects and G27 are zero within floating point precision and B30 is 10.407375. Full CEA!B276:D276 and B281:D281 do not depend on this separate projection."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
