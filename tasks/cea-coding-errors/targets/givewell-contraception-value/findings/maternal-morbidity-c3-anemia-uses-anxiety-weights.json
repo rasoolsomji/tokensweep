@@ -1,0 +1,69 @@
+{
+  "id": "maternal-morbidity-c3-anemia-uses-anxiety-weights",
+  "snapshot": "edaeb9891059",
+  "unit": "maternal-morbidity-r0001-r0010",
+  "category": "wrong-reference",
+  "cells": [
+    "Maternal morbidity!C3"
+  ],
+  "claim": "The disability weight for postpartum anemia is the average of the two cells holding the weights for mild and moderate anxiety disorder.",
+  "evidence": [
+    {
+      "cell": "Maternal morbidity!A3",
+      "value": "Postpartum anemia"
+    },
+    {
+      "cell": "Maternal morbidity!C3",
+      "formula": "=AVERAGE('Comparisons to other outcomes'!B62,'Comparisons to other outcomes'!B68)"
+    },
+    {
+      "cell": "Comparisons to other outcomes!A62",
+      "value": "Disability weight for mild anxiety"
+    },
+    {
+      "cell": "Comparisons to other outcomes!B62",
+      "value": 0.02960415
+    },
+    {
+      "cell": "Comparisons to other outcomes!A68",
+      "value": "Disability weight for moderate anxiety"
+    },
+    {
+      "cell": "Comparisons to other outcomes!B68",
+      "value": 0.13340737
+    },
+    {
+      "cell": "Comparisons to other outcomes!A35",
+      "value": "Disability weight for severe anemia"
+    },
+    {
+      "cell": "Comparisons to other outcomes!B35",
+      "value": 0.1487662
+    },
+    {
+      "cell": "Maternal morbidity!C6",
+      "formula": "=AVERAGE('Comparisons to other outcomes'!B42,'Comparisons to other outcomes'!B50)"
+    },
+    {
+      "cell": "Comparisons to other outcomes!A42",
+      "value": "Disability weight for mild depression"
+    },
+    {
+      "source": "189oyl7aOw",
+      "cell": "Calculations!C113",
+      "value": 0.093
+    }
+  ],
+  "expected": "A disability weight for anemia: for example the GBD 2021 weights for mild and moderate anemia averaged, by analogy with the depression row, or the severe-anemia weight already in the workbook. The workbook does not say which severity was intended.",
+  "proposed_fix": [],
+  "explanation": "Each row of this table multiplies a disability weight by incidence and duration. The depression row takes its weight from the 'Comparisons to other outcomes' tab as the average of the mild and moderate depression weights. The anemia row is built the same way but points at the mild and moderate anxiety weights (rows 62 and 68 of that tab), giving 0.0815. Anxiety is not one of the conditions in the table, there is no note on the cell saying anxiety is being used as a stand-in, and the tab it reads does hold an anemia weight (severe anemia, 0.1487662, row 35). The model this table is based on (source workbook 189oyl7aOw, Calculations row 113) uses an anemia weight of 0.093 from an older GBD list, which is close enough to 0.0815 that the slip would not stand out. Anemia and anxiety sit next to each other in GBD's alphabetical list of disability weights, which may be how it happened. What the right number is depends on the severity the authors had in mind, which is why no single fix is proposed. For scale only, and from memory, not from anything in the repository: GBD 2021 gives about 0.004 for mild and 0.052 for moderate anemia, an average of 0.028.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py, two readings. With C3 set to 0.028 (my recollection of the mild and moderate anemia weights averaged): Maternal morbidity!B10 0.1055095911 -> 0.1001933136 (-5.04%), Model!B106 0.699701628 -> 0.6984267202 and Model!B120 7.0040203 -> 6.991258461 (-0.182%). With C3 reading the severe-anemia weight in 'Comparisons to other outcomes'!B35: B10 -> 0.1121925194 (+6.33%), Model!B106 -> 0.7013042752 and Model!B120 -> 7.020062815 (+0.229%). Either way the result moves by about a fifth of one percent."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

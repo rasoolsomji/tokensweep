@@ -1,0 +1,38 @@
+{
+  "unit": "maternal-morbidity-r0001-r0010",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "Read all ten rows and their notes. Each condition's DALYs are weight x incidence x duration (column B), row 8 sums the five conditions, and row 10 applies the 25% uplift for other conditions. Checked where each weight comes from: the depression row averages the mild and moderate depression weights on 'Comparisons to other outcomes' (rows 42 and 50); the anemia row averages that tab's mild and moderate anxiety weights (the finding); the others are typed. The incidence formulas for obstructed labour and fistula divide a rate per 100,000 by 'Adjusted pregnancies averted mo'!B36/1000, which is the 18-country average of pregnancies per 1,000 women, so they convert a rate per woman into a rate per pregnancy as the notes say. Durations match their notes (five weeks for two thirds and a year for one third of anemia cases; five days for obstructed labour; 63.652 minus 30 years for the two lifelong conditions; nine months for depression). Compared the table with the Maternal Health Initiative model it is based on (source workbook 189oyl7aOw, Calculations rows 112 to 117): same five conditions and structure, with GiveWell's own weights, incidences and durations. Readers: Model!B66 and Uncertainty analysis!B64 read B10.",
+  "not_checked": "The typed disability weights (obstructed labour, fistula, hypertension) and the GBD incidence figures typed into D4 and D5 are from GBD 2021 files that are not in sources/ (the incidence is marked unpublished). The cited papers for incidence and duration were not opened.",
+  "findings": [
+    "maternal-morbidity-c3-anemia-uses-anxiety-weights"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Maternal morbidity!E4",
+      "suspicion": "Five days is divided by 364, not 365.",
+      "why_dismissed": "A 0.3% difference in a row that contributes 0.00005 DALYs."
+    },
+    {
+      "cells": "Maternal morbidity!D3",
+      "suspicion": "The anemia incidence is a hyperlink whose label is the text \"0.20\", used as a number.",
+      "why_dismissed": "The stored result of B3 shows it is treated as 0.2 (0.08150576 x 0.2 x 0.3974 = 0.006479); the source model does the same."
+    },
+    {
+      "cells": "Maternal morbidity!E5:E7",
+      "suspicion": "Fistula and chronic hypertension are counted for 33.65 years with no discounting and no allowance for treatment.",
+      "why_dismissed": "A stated GiveWell guesstimate, inherited from the source model."
+    },
+    {
+      "cells": "Maternal morbidity!A10",
+      "suspicion": "The result is labelled 'per birth' while the incidences are per pregnancy.",
+      "why_dismissed": "Loose wording; the model applies it to births averted and has separate rows for abortions."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
