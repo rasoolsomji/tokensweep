@@ -1,0 +1,41 @@
+{
+  "unit": "main-cea-r0208-r0260",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row of the unit, the note on E260, and for context Main CEA rows 5 to 40 and 160 to 207, Inputs rows 192 to 236 with their notes, the formulas of LeverageFunging rows 5 to 116, and Simple CEA rows 7 to 41. Patterns: a script replaced each cell's own column letter with a placeholder for every formula in rows 208 to 260, columns F to AH. Every row has one pattern across I:AH (the last three columns, Lagos, Ondo and Rivers, included); the only second patterns are the column F and H cells of rows 231 and 236. No formula row holds a typed number in a location column, and the only constants inside formulas are the 1s of (1+x). Cross-tab references: every reference to Inputs (rows 212 to 223) and LeverageFunging (rows 228, 229, 245, 251) reads its own column and a row with the same label; trace.py --brief on rows 212, 221, 228, 229, 231, 236, 239, 245, 251, 255, 259 and 260 flagged nothing, and rows 1 to 3 of Inputs and LeverageFunging carry the same location in every column I to AH as Main CEA. Totals: row 208 sums rows 197 to 206 (all eight grantee-level adjustments), row 225 rows 212 to 224 (all eleven intervention-level adjustments), row 250 rows 219 to 224 (the five under 'Adjustments affecting cost per life saved'), each adding column H and the location's column; by cell type, only rows 199, 201, 202 and 221 hold numbers in the location columns and their column H cells hold a dash or nothing, so no adjustment is counted twice. Chain: row 236 applies the grantee-level, intervention-level and leverage/funging adjustments once each to row 178; row 238 divides by grantee spending (row 19, equal to the grant in every column); row 239 divides by the benchmark in H180 (Inputs!H192). Rows 246 and 252 combine the adjustments for nets and for lives; row 259 applies row 252 to row 190, which is under-5 plus 5-and-over deaths, and row 260 divides grantee spending by it, as the note on E260 says (all ages, grantee spending). Recomputation: a script rebuilt rows 208, 225, 231, 236, 238, 239, 246, 250, 252, 255, 256, 259 and 260 from the stored values of the rows above in all 26 columns (largest relative difference 7e-10), and confirmed in all 26 columns that row 236 equals LeverageFunging row 108, row 231 equals LeverageFunging row 113 and row 245, row 239 equals row 4 and Simple CEA row 40, and row 260 equals Simple CEA row 41. Columns K and AF were also worked by hand. Wiring by recalc.py: Inputs!H210=0.19 moves K239 from 15.47104338 to 16.45767289 and AF239 from 5.714369176 to 6.0786675; Inputs!H216=-0.14 moves K260 from 4094.173153 to 4541.19234; Inputs!K203=-0.2 moves K239 to 13.78368268, K256 from 6.011899823 to 6.747860141 and leaves J239 unchanged. Readers: a script listed every formula in the workbook that reads rows 208 to 260. Row 4 of Main CEA, Malaria mortality, Insecticide resistance, Durability, LeverageFunging and Inputs reads row 239 in its own column; Simple CEA rows 34, 35 and 41 and LeverageFunging rows 45, 46, 51 and 52 read rows 225, 208, 252 and 250 in their own columns. The exceptions it showed (Coverage!F4 reading the empty F254; Confidence intervals row 5, where the single-state blocks read other locations' columns and the two province blocks are empty; Sensitivity analysis row 5, which reads row 203) are the filed findings coverage-f4-unit-reads-empty-row, confidence-intervals-as5-states-wrong-columns, confidence-intervals-o5-province-results-blank and sensitivity-analysis-f5-best-guess-reads-old-row. I had read the list of filed findings before reaching those cells, so I wrote no repeat-find reviews. Sister model (givewell-itn-2026): the same script compared rows 208 to 260 with the sister's rows of the same number; labels and formula patterns are identical in every row. The sister has no finding on these rows of its Main CEA (three audits of the unit found nothing); its findings on cells that read row 239 (coverage-f4-wrong-benchmark-row, inputs-e4-incorrect-source-tab) already have counterparts here. Nothing new to file.",
+  "not_checked": "The values of the adjustments on Inputs (rows 198 to 220 and 225 to 236) beyond comparing H210:H220 with column M of the ITNs tab of the cited workbook (1UFFeXbEEF), and the scenario arithmetic inside LeverageFunging beyond reading its formulas and re-deriving K229 by hand: both belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!H231, Main CEA!F236, Main CEA!H236",
+      "suspicion": "Mechanical lead: these cells point to LeverageFunging rows 113 and 108 while the rest of their rows are calculated on this tab.",
+      "why_dismissed": "They hold only a dash or the unit label, and the calculated cells equal LeverageFunging rows 113 and 108 in all 26 columns. The sister model is the same."
+    },
+    {
+      "cells": "Main CEA!I256:AH256, Main CEA!I260:AH260",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "They are final results for the reader. Simple CEA row 41 works out the cost per life saved by its own route and agrees with row 260 in every column."
+    },
+    {
+      "cells": "Main CEA!I245:AH245, Main CEA!I251:AH251",
+      "suspicion": "Nets distributed and lives saved take the same leverage and funging adjustment (LeverageFunging row 116), which is worked out in units of value after all supplemental adjustments. So the block headed 'Adjustments not affecting cost per life saved' does move the cost per life saved a little: with Inputs!H210 set to 0.19, recalc.py moves K260 from 4094.173153 to 4104.458989 (+0.251%) and K256 from 6.011899823 to 6.027003585. The 2024 model (source 1VEtie59Tg, LeverageFunging rows 118 and 126) had separate adjustments for outputs and for lives saved, the second built on lives; LeverageFunging rows 49 to 53 here are what is left of it and nothing reads row 53.",
+      "why_dismissed": "A change of method, not a slip: this version and the sister model have a single row labelled 'Leverage and funging adjustment for counterfactual impact estimates', and both Main CEA rows carry that label. The size of the side effect is a quarter of a percent for a ten-point change in an adjustment. Earlier audits of the sister's unit reached the same view."
+    },
+    {
+      "cells": "Main CEA!H220",
+      "suspicion": "'Subnational adjustments' is 0 while the cited workbook gives 0.024 (1UFFeXbEEF, ITNs!M18), and it sits in the block that affects cost per life saved although ITNs!N18 of that workbook holds a dash where the other four rows of the block (N16, N19, N20, N21) hold 'Yes'.",
+      "why_dismissed": "The value belongs to Inputs!H217 and the audit of that unit already dismissed it as a deliberate zero (the model now uses subnational burden figures directly). With a value of 0 the placement changes nothing, and the sister model places the row the same way."
+    },
+    {
+      "cells": "Main CEA!G236, Main CEA!F238",
+      "suspicion": "Row 236 is tagged 'supp' but is calculated on this tab, and row 238 is tagged 'UoV' though it is units of value per dollar.",
+      "why_dismissed": "Imprecise tags only; the sister model has the same."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "trace.py --brief prints one block per column for a row whose formula is a SUM over a range in its own column (54 lines for row 231), where other rows are grouped into one block.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
