@@ -1,0 +1,38 @@
+{
+  "unit": "ors-main-cea-r0245-r0283",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "Read every row 245:283 and traced each formula. Rows 246 and 253 both divide the value after leverage and funging (row 238) by ORS cost (row 30) and the benchmark, and are equal in every column. Rows 251, 252 and 256 repeat rows 30, 238 and 13 in their own columns. Row 257 (units of value from the immunization incentives) is typed: I compared the cost-effectiveness it implies (row 258) with the row the note on E255 cites in the September 2024 New Incentives model (source workbook 1QMxEUilbd, Main CEA row 242), matching columns by state name: all 37 states with a column of the same name are within 0.4%, Kaduna cohort 17 matches its column, and 'Niger - cohort 32' is within 1% of the source's 'cohorts 32 & 36' column. Row 261 combines the two programmes as total value over total cost. Rows 266 to 275 build the adjustments for counterfactual outputs and outcomes; rows 278 and 282 apply them to children newly treated (row 136) and deaths averted (row 134), and rows 279 and 283 divide ORS cost by those. Readers (traced for the Bauchi column): rows 4, 5 and 6 at the top of the tab repeat rows 253, 258 and 261; the other result rows (246, 279, 283) are read by nothing.",
+  "not_checked": "I did not re-derive the typed immunization values in row 257 from the source model's units of value (its grant sizes differ for the current states), only the ratio. The leverage and funging rows that feed rows 238 and 243 belong to another unit.",
+  "findings": [
+    "ors-main-cea-i266-reads-leverage-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "ORS Main CEA!I272:AU272",
+      "suspicion": "'Total supplemental intervention-level adjustment affecting lives saved' is entered as =0% although the intervention-level adjustments total +10.47% and include benefits from sharing ORS within the household.",
+      "why_dismissed": "A judgement about which adjustments represent additional deaths averted; the row is tagged as its own line and feeds only the cost-per-death figures, which nothing reads."
+    },
+    {
+      "cells": "ORS Main CEA!R282:AU283",
+      "suspicion": "Deaths counterfactually averted and cost per death for the prospective states inherit the understated deaths from row 110.",
+      "why_dismissed": "Covered by the filed finding ors-main-cea-r110-prospective-states-average-risk; these rows repeat row 134."
+    },
+    {
+      "cells": "ORS Main CEA!I257:AU257",
+      "suspicion": "Typed values that differ slightly from the cited model (up to 0.4%, 0.8% for the Niger cohort).",
+      "why_dismissed": "Consistent with a slightly later version of the source than the snapshot in sources/, which is marked outdated as of December 2024."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "ORS Main CEA!I208:AU231",
+      "note": "Several state-column cells in the leverage and funging block hold references that look left over from the template: I208:AU208 read row 26 and I230:AU230 read row 185 (both empty in those columns); row 226 is =I224*H210, with the second term shifting one column to the left of each state; row 231 is =H230*$I229, which for every state after the first multiplies an empty cell by Bauchi's value. Rows 209 and 220 take the scenario probabilities from column H, which reads Bauchi's (I188, I189). None of this changes a result today, because the probabilities are the same in all states (0.1 and 0.15) and Scenario 3's amounts in rows 224 and 225 are typed zeros, but row 231 would be wrong for every state if those ever became non-zero."
+    }
+  ],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
