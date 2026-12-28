@@ -1,0 +1,32 @@
+{
+  "id": "leveragefunging-i64-omits-research-scaling",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "leveragefunging-r0002-r0051",
+  "category": "inconsistent-formula",
+  "cells": ["LeverageFunging!I64:AK64"],
+  "claim": "The third funging scenario (row 64, other organisations would fund the program) values the grant's dollars at row 51 as it stands, where the two funging scenarios above it (rows 62 and 63) first scale row 51 by I10/I9 to put the value per dollar on the same footing as the grant spending in row 30, which excludes research costs; row 64 would understate the value lost by the share of research costs in the budget if its probability (0% in every column today) were raised.",
+  "evidence": [
+    {"cell": "LeverageFunging!I62", "formula": "=-I$30*((I$10/I$9)*I51-$H$54)*I38"},
+    {"cell": "LeverageFunging!I63", "formula": "=-I$30*((I$10/I$9)*I$51-$H$55)*I39"},
+    {"cell": "LeverageFunging!I64", "formula": "=-I30*(I51-$H57)*I40"},
+    {"cell": "LeverageFunging!I67", "formula": "=I66/(I10*I51)"},
+    {"cell": "LeverageFunging!I30", "formula": "=I14*I13"},
+    {"cell": "LeverageFunging!I14", "formula": "=I9/I13"},
+    {"cell": "LeverageFunging!I9", "value": 23023409.28},
+    {"cell": "LeverageFunging!I10", "value": 24633485.74},
+    {"cell": "LeverageFunging!I40", "formula": "=Inputs!I202"},
+    {"cell": "LeverageFunging!I40", "value": 0},
+    {"cell": "LeverageFunging!I64", "value": 0}
+  ],
+  "expected": "The same construction as rows 62 and 63: the value per dollar in row 51 scaled by I10/I9 before the counterfactual value of the replacing funder is subtracted.",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!I64:AK64", "formula": "=-I$30*((I$10/I$9)*I51-$H57)*I40"}
+  ],
+  "explanation": "I came across this outside my unit (rows 2 to 51) while following what reads rows 9, 10, 30 and 51. Row 51 is units of value per dollar of the grant budget including research costs: it starts from CEA row 39, which divides by CEA row 21 (Inputs row 61, the budget with indirect and research costs), and row 67 accordingly divides the total change in value by I10*I51. Row 30, the grant spending that another funder would replace, excludes research costs (it equals row 9). Rows 62 and 63 reconcile the two: they multiply row 51 by I10/I9, so that I30*(I10/I9)*I51 is the whole value of the program, I10*I51, and then subtract what the replacing funder's dollars would have produced elsewhere. Row 64 is the third scenario of the same kind and is built the same way except for that factor: it gives I30*I51, which is the program's value short by the research share (I9/I10 is 93.5% for Angola). With a probability of 100% and a counterfactual value of zero it would give an adjustment of -93.5% where rows 62 and 63 would give -100%. Nothing explains the difference: there is no note on rows 62 to 64, and the tab's note on A59 explains the scenarios in general terms without giving a reason to value one of them differently. Row 64 has the form of the template's funging row as it stands in the malaria vaccine delivery model (targets/givewell-malaria-vaccine-delivery, LeverageFunging row 56, =-I26*(I46-$H51)*$H34), a model with no research costs; rows 62 and 63 were adapted to this model's research costs and row 64, whose probability is zero in every column (Inputs row 202), was left as it was. It changes nothing today for that reason.",
+  "impact": {
+    "size": "latent",
+    "basis": "Row 64 is zero in every column because Inputs row 202 is 0. recalc.py with Inputs!I202 set to 0.1 (Angola; Inputs!I203 follows by formula) and nothing else changed: LeverageFunging!I64 -0 -> -39252.66525, I67 -0.2665447657 -> -0.3051008303, CEA!I5 7.422440055 -> 7.032259353. The same input change with the proposed formula in row 64: I64 -0 -> -44678.46573, I67 -0.2665447657 -> -0.3116369596, CEA!I5 7.422440055 -> 6.966114857. So with a 10% probability on this scenario the result would be 0.9% too high in that column."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
