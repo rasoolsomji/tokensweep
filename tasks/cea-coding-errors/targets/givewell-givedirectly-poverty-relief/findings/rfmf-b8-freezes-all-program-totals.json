@@ -1,0 +1,98 @@
+{
+  "id": "rfmf-b8-freezes-all-program-totals",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "rfmf-r0001-r0011",
+  "category": "hardcoded-value",
+  "cells": [
+    "RFMF!B8:C8",
+    "RFMF!E8:F8"
+  ],
+  "claim": "Row 8 subtracts linked large-transfer counts from literal all-program totals, so updating Country rows 27 and 28 changes the residual incorrectly and leaves the all-program share frozen.",
+  "evidence": [
+    {
+      "cell": "RFMF!A7",
+      "value": "Number of households that have received large one-off GD transfers"
+    },
+    {
+      "cell": "RFMF!A8",
+      "value": "Number of households that have received other types of GD transfers"
+    },
+    {
+      "cell": "RFMF!B7",
+      "formula": "=Country!B28"
+    },
+    {
+      "cell": "RFMF!B8",
+      "formula": "=406932-B7"
+    },
+    {
+      "cell": "RFMF!C8",
+      "formula": "=186900-C7"
+    },
+    {
+      "cell": "RFMF!E8",
+      "formula": "=221157-E7"
+    },
+    {
+      "cell": "RFMF!F8",
+      "formula": "=120520-F7"
+    },
+    {
+      "cell": "RFMF!B10",
+      "formula": "=(B7+B8)/(B6*1000000)"
+    },
+    {
+      "cell": "Country!A26",
+      "value": "Recipients paid since 2011"
+    },
+    {
+      "cell": "Country!A27",
+      "value": "All programs"
+    },
+    {
+      "cell": "Country!B27",
+      "value": 406932
+    },
+    {
+      "cell": "Country!C27",
+      "value": 186900
+    },
+    {
+      "cell": "Country!E27",
+      "value": 221157
+    },
+    {
+      "cell": "Country!F27",
+      "value": 120520
+    },
+    {
+      "cell": "Country!A28",
+      "value": "Just large transfer programs"
+    },
+    {
+      "cell": "Country!B28",
+      "value": 122997
+    }
+  ],
+  "expected": "Take the all-program total from the same country's Country row 27, subtract row 7 and leave Mozambique blank because it lacks that total.",
+  "proposed_fix": [
+    {
+      "cell": "RFMF!B8:C8",
+      "formula": "=Country!B27-B7"
+    },
+    {
+      "cell": "RFMF!E8:F8",
+      "formula": "=Country!E27-E7"
+    }
+  ],
+  "explanation": "I came across this while reviewing the meaning of RFMF row 11. Both A7 and A8 cite Country, where the totals share the same reporting date under A26. All four literals exactly match the respective all-program figures, including the same missing country. But only the subset in row 7 is linked. Row 10 adds the subset and residual back together, leaving its numerator constant even when the source totals change. A deliberate historical comparison would need to freeze the subset too, or specify different dates. There is no such qualification. This is separate from which transfer measure row 11 should complement.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py linking B8 to Country!B27-B7 alone leaves B8 at 283935 and B10 at 0.1077271023. Suppose 20000 additional households receive only large transfers, making Country B27=426932 and B28=142997. As written B8 falls to 263935 and B10 stays at 0.1077271023. With the link B8 correctly stays 283935 and B10 rises to 0.113021702. RFMF feeds no headline calculation and New CEA B68 remains 3.259245046 in all runs."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
