@@ -1,0 +1,46 @@
+{
+  "unit": "insecticide-resistance-r0001-r0069",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Every row of the tab, 4 to 69, read in order from unit.py. A script over the cells file confirmed that no row has more than one formula pattern across I:AH (988 formula cells there, 1,054 in the tab), so the columns added to this model (N, O, R to T, and the single states V to AH including AF:AH) carry the same formulas as the rest. trace.py --brief on every row that reads another tab (4, 8, 10, 15 to 17, 19 to 21, 23 to 25, 35, 37 to 39, 49 to 51, 61 to 64): each lands on the row whose label matches (Inputs 74, 75, 78, 79 to 81, 84 to 86, 92, 89, 90, 91; Durability 55 to 57, 59 to 61, 63 to 65; Main CEA 239) and each cell reads its own column. Year alignment checked row by row: 28/29/30 use the 1st/2nd/3rd-year shares in rows 15-17/19-21/23-25; 42/43/44 use 28/29/30 with the washout in $H37/$H38/$H39; 67/68/69 use {28,42,$H49,54}/{29,43,$H50,55}/{30,44,$H51,56}, weighted by rows 61 to 64 in the order standard, PBO, chlorfenapyr, other dual-ingredient, which is the order of the loss terms. Signs: the washout (0, -0.2, -0.4) and chlorfenapyr (-0.05) inputs are negative and enter as (1+x) or as the adjustment itself; Main CEA rows 88, 92 and 96 apply (1+adjustment). Recomputed rows 28 to 30, 42 to 44 and 67 to 69 for all 26 columns with a script from the Inputs and Durability values (including Inputs row 75 from the bands in its note), and compared with the stored values and with Main CEA rows 87, 91, 95: largest difference 1.2e-10; K and AF also followed by hand. The four shares add to 1 in every column today. Readers of the result rows: Main CEA 87, 91 and 95 read rows 67, 68 and 69, own column, and feed rows 88, 92, 96 with that year's coverage; Simple CEA row 16 weights the three by each year's coverage; Main CEA I106:AE106 read rows 42 to 44 directly (the filed finding main-cea-af106-old-resistance-formula covers AF:AH there). Sister model givewell-itn-2026: every row of its Insecticide resistance tab has the same label and the same formula as here, and Inputs rows 74, 75, 78 to 81, 84 to 86 and 89 to 92 hold the same values and formulas for every location the two share (script comparison by column heading). The earlier nets model in sources (1VEtie59Tg) has a differently built tab, so it was read for intent only. whence.py on Inputs!H79:H86: H81 (-0.4) matches Summary!B37 of the cited PBO workbook (1ezR7dKtrI), 'Decline in relative efficacy during year three'; H80 and H84:H86 are round numbers with many matches and were not pursued further (they belong to the Inputs unit). Sister findings read first and tested here: inputs-p92-standard-share-typed-zero holds here and is already filed as inputs-j92-standard-share-typed-zero (I wrote a repeat-find review with my own runs); inputs-e4-incorrect-source-tab ('Main calcs' in eight labels, one of them Insecticide resistance!E4) holds here as a fact and was left to the finding another agent is filing on those labels this cycle; inputs-e75-low-resistance-boundary not filed, see leads_dismissed.",
+  "not_checked": "The typed mosquito-mortality projections in Inputs rows 74 and 78 cite an unpublished analysis and cannot be checked. The Durability formulas behind rows 15 to 25 were read (rows 25 to 27, 39 to 41, 47 to 49, 55 to 65) but not audited; they belong to unit durability-r0001-r0065. Simple CEA row 16 was read, not audited.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Insecticide resistance!J49:J50",
+      "suspicion": "They read Inputs!J84 and Inputs!J85, which are empty where every other location column of rows 84 to 86 holds a dash.",
+      "why_dismissed": "Nothing reads the location columns of rows 49 to 51: rows 67 to 69 take the chlorfenapyr adjustment from $H49:$H51. Two missing dashes are layout, and the sister model has the same two empty cells."
+    },
+    {
+      "cells": "Insecticide resistance!I42:AH44",
+      "suspicion": "The PBO loss is the standard-net loss (built with the slope for the location's pyrethroid mortality band) times the share of resistance left with PBO, rather than a loss computed from the PBO mortality in row 35 with its own band's slope, which would be smaller.",
+      "why_dismissed": "A modelling choice, not a slip: the label of row 36 ('Initial proportion of resistance that remains when using PBO') describes exactly this construction, all 26 columns and the sister model do the same, and the earlier model also scaled the standard-net loss by the same ratio."
+    },
+    {
+      "cells": "Insecticide resistance!I54:AH56",
+      "suspicion": "'Other dual AI' nets are given the standard-net loss unchanged.",
+      "why_dismissed": "Deliberate: the earlier model's note on the equivalent row says other dual-ingredient nets are assumed roughly equal to standard nets, and the sister model does the same. Their share is 0 in every column."
+    },
+    {
+      "cells": "Insecticide resistance!I10:AH10",
+      "suspicion": "Sister finding inputs-e75-low-resistance-boundary: the note on Inputs!E75 says low resistance is above 70% mortality while the formula gives the low-resistance slope at exactly 70%.",
+      "why_dismissed": "Same formula and note here, but no location is near 0.70 (row 8 runs from 0.060716 to 0.476942) and the note is ordinary prose that is equally loose at its other band edges; a reviewer of the sister finding judged it imprecise wording. Recomputing row 75 from the note's bands reproduces all 26 values."
+    },
+    {
+      "cells": "Insecticide resistance!N8, Insecticide resistance!N35",
+      "suspicion": "Ghana's two mortality rates equal Togo's (0.220025 and 0.766066).",
+      "why_dismissed": "Notes on Inputs!N74 and N78 say Togo is used as a placeholder for Ghana."
+    },
+    {
+      "cells": "Insecticide resistance!G8:G64, Main CEA!G87",
+      "suspicion": "Type tags are pulled along with the values, so rows fed from Inputs show 'input' and Main CEA rows 87, 91 and 95 show 'calc' where the key would say 'supp'.",
+      "why_dismissed": "Imprecise type tags, not reportable under the task's rules."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The unit's formulas are uniform and identical to the sister model's, so this pass found nothing new; the one review in this cycle is a repeat find, written because the cycle's instructions asked for one where a filed finding matched what the audit surfaced, and it says in its text that the finding had been named to me beforehand. unit.py --leads lists no filed findings for these rows although inputs-j92-standard-share-typed-zero quotes Insecticide resistance!U61 in its evidence and main-cea-af106-old-resistance-formula concerns formulas that should read rows 42 to 44: matching on evidence cells as well as on 'cells' would help an auditor of a tab that mostly relays inputs.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

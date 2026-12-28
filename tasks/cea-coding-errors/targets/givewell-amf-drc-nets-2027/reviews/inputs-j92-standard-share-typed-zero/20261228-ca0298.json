@@ -1,0 +1,33 @@
+{
+  "finding": "inputs-j92-standard-share-typed-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: the instructions I was given for this cycle named this finding before I started, so this should not be read as an independent discovery. What is my own is the check from the reading side, made while auditing unit insecticide-resistance-r0001-r0069. Tracing row 61 of that tab (=Inputs!F92 filled across), trace.py marks the cell behind it as a formula in columns I, K:M and O:T and as typed in J, N and U:AH, the same sixteen cells the finding lists. I then checked what the tab does with the share. Rows 67 to 69 are SUMPRODUCTs of the four net types' losses with rows 61 to 64 and do not divide by the total of the shares, so a column whose four shares add to less than 100% gives the missing nets no resistance loss at all; nothing else in the tab or in Main CEA rows 87, 91 and 95 catches it. Today the four shares add to exactly 1 in all 26 columns (checked by script), so no number is wrong now. The typed zeros are not explained by the mix being a single type: T (Uganda) has 100% PBO and keeps the formula. The sister model's row 92 has the same split in the corresponding columns, so the comparison does not settle intent, but a remainder that is calculated in ten columns and typed in sixteen is a slip the authors would want made uniform. Impact latent, as the finding says.",
+  "impact_check": "My own recalc.py runs, on a different column from the finding's. Formula =1-SUM(...) put in all sixteen cells and nothing else changed: no cell of Insecticide resistance!I67:AH69 or Main CEA!I239:AH239 moves. Lagos chlorfenapyr share Inputs!AF90 cut from 1 to 0.7, sheet as it stands: Insecticide resistance!AF61 stays 0, AF67:AF69 go from -0.05 to -0.035, Main CEA!AF239 5.714369176 -> 5.808962451 (+1.66%). The same change with Inputs!AF92 set to =1-SUM(AF89:AF91): AF61 becomes 0.3, AF67 -0.0851977468, AF68 -0.08601985063, AF69 -0.08715892174, Main CEA!AF239 5.714369176 -> 5.489038134 (-3.94%).",
+  "evidence": [
+    {
+      "cell": "Insecticide resistance!AF61",
+      "formula": "=Inputs!AF92"
+    },
+    {
+      "cell": "Inputs!AF92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!T92",
+      "formula": "=1-SUM(T89:T91)"
+    },
+    {
+      "cell": "Inputs!T89",
+      "value": 1
+    },
+    {
+      "cell": "Insecticide resistance!AF67",
+      "formula": "=SUMPRODUCT({AF28,AF42,$H49,AF54},{AF$61,AF$62,AF$63,AF$64})"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
