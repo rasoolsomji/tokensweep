@@ -1,0 +1,53 @@
+{
+  "unit": "deworm-the-world-r0110-r0160",
+  "snapshot": "5ce34b3586f7",
+  "completed": true,
+  "checked": "Read unit.py's output for every row from 110 to 160 and its notes, and rows 28 to 63, 86 to 110 and 161 to 223 with rows.py for context. All 22 formula rows (110, 114 to 116, 121 to 127, 130 to 135, 138, 139, 152, 153, 158) are one pattern across B:N; ran trace.py --brief on each, one row at a time: every cell reads its own column and nothing was flagged. Checked each against its label: row 110 is 1 plus the adjustments in rows 97 to 107 (the range B96:B109 also takes in the heading row and two empty rows); row 114 is row 88 times row 110; row 115 divides by total spending by all contributors (row 40), not by the grantee's own spending; row 116 divides by the benchmark in row 61; rows 121 to 125 are each actor's share (rows 31 to 35, in the same order as the labels) times cost per child; rows 130 to 134 are the same shares times total spending, so each actor's dollars come from that actor's share; rows 126 and 135 sum all five; row 138 is the two philanthropic lines plus government financial costs and row 139 is in-kind plus drugs, as the notes on A138 and A139 say; row 153 is government financial costs over upstream spending; row 158 is the two philanthropic lines. Compared every row with the 2022 sister tab (snapshot under targets/founders-pledge-growth-wellbeing/sources/1lTX-qNY1c, rows 106 to 156 there): the formulas are the same row for row; the only differences are that rows 142 to 144 are typed here where the sister reads its 'Value of counterfactual spendin' tab, and the notes. Typed values: whence.py on B142:C144 (B142 and B143 match F48 of the cited workbook 1zl2r2tHhz, government spending on deworming; row 144 is discussed below); rows 147 to 149 are 20%, 0% and 80% in every column, the same as the sister tab, and add to 100%; each of the three scenarios has its change-in-funding and change-in-value rows (158 to 160, 163 to 165, 168 to 170 and the blocks from 174 and 191). Read rows 162 to 223 to see what the unit's rows feed: rows 191 to 203 multiply each actor's change by that actor's value in rows 142 to 144, rows 174 to 186 by row 115, row 215 weights the three scenarios once each by rows 147 to 149. Recomputed rows 116 and 222 by hand for columns B, G and N from the typed shares, row 40, row 88, rows 97 to 107, 142 to 144, 147 to 149 and row 61 with a short script of my own: 27.45304103, 8.247830321, 8.887050339 and 34.47586822, 10.03767837, 10.99482513, equal to the stored values to nine significant figures. Tested the two handoffs left for these rows (the note on A120: filed; row 144: dismissed below). Looked at the confirmed findings on the leverage and funging blocks of other GiveWell targets in the repository and tested each pattern here: value per dollar divided by the grantee's own cost (not here, row 115 uses row 40); a residual scenario probability that leaves one out (not here, all three are typed and total 100%); scenario fractions read by nothing (rows 152 and 154, dismissed below); a downstream cost fixed at zero under partial replacement (not here, scenario 1 is full replacement); a scenario note contradicting its formula (the notes on A147 to A149 agree with rows 153, 158 and 164 to 170). The CHECKSUM in row 127 and the total in row 135 show the shares of columns G and N not adding to 100%; that is the finding already filed on G34 and N33, which I re-derived from the 2023 cost workbook and reviewed as a repeat find.",
+  "not_checked": "Rows 31 to 35 and 46 were looked at only to find which cost workbook their values come from (for the note on A120 and the review); they were not audited, and the earlier handoffs about Kenya's shares and the other Pakistan columns' shares were not tested. The adjustments in rows 97 to 107 were not compared with their source (another unit's rows). Scenario 3 has probability 0 in every column, so nothing in its rows can be tested by its effect on the result; I read its formulas only. The Google Docs and the blog post linked from the notes were not read.",
+  "findings": [
+    "deworm-the-world-a120-note-cites-2019-analysis"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Deworm the World!B144:N144",
+      "suspicion": "The donated-drug counterfactual value is typed 0.0040378 and whence.py finds nothing within 0.1% in the cited workbook, whose cell for it (1zl2r2tHhz 'Value of counterfactual spendin'!F50) is 0.004403480688; B142 and B143 beside it match that workbook exactly. A mistyped or stale figure?",
+      "why_dismissed": "Not a typo. F50 is =F43*0.1, 10% of the value per dollar of AMF's nets in DRC before final adjustments, and F43 is an IMPORTRANGE from another GiveWell workbook (the note beside it says the most up-to-date internal version of the model is used), so it moves whenever that model is revised. The earlier public nets model in this repository (targets/givewell-itn, Main CEA!J143, 'Units of value generated per dollar spent (before final adjustments)', DRC) has 0.04037772188, and 10% of that is 0.0040378 to the five figures typed here. So the value is the cited calculation at an earlier revision of its input, copied faithfully. The 2022 sister tab used the same method (10% of AMF in DRC) and had 0.004599730719. For scale only: recalc.py with B144:N144 = 0.004403480688 lowers row 222 by 0.02% (Kenya) to 0.49% (Islamabad and Punjab, 1.116597125 -> 1.111149434)."
+    },
+    {
+      "cells": "Deworm the World!B152:N152, Deworm the World!B154:N154",
+      "suspicion": "The fractions of the program that would still happen in scenario 1 (=1) and scenario 4 (typed 0) are read by nothing; row 158 and rows 168 to 170 have 100% and 0% built in, while scenario 3's fraction in row 153 is read by rows 164 and 165. A finding of this shape was confirmed in targets/givewell-smc (inputs-h119-proportions-wired-to-nothing). recalc.py with both rows set to 0.5 changes nothing in row 222.",
+      "why_dismissed": "I cannot show it is unintended here. Unlike that model, these are not offered as inputs: row 152 is written as the formula =1, and both values follow from the scenario names ('Government costs would replace philanthropic costs', 'Distributions would go unfunded'), so they read as a display of the definitions next to the one fraction that is calculated. The 2022 sister tab has the same construction. A later GiveWell template (targets/givewell-ors-zinc-bauchi, CEA rows 119 to 126) types these fractions and reads them, so anyone reusing this block for partial replacement should know that rows 152 and 154 do nothing; that is a limitation of the template, not a slip I can pin on a cell. The earlier pass over rows 162 to 223 reached the same view for rows 168 to 170."
+    },
+    {
+      "cells": "Deworm the World!B142:N144",
+      "suspicion": "Typed values where the 2022 sister tab has references, and the same figure in rows 142 and 143 under two labels.",
+      "why_dismissed": "This workbook is a single tab, so there is nothing to reference; the note on A142:A144 links the workbook the values come from. Rows 142 and 143 are both the value of government spending displaced from deworming (0.0035249, F48 there: 25% health, 70% education, 5% social security) and the sister tab also reads one cell for both."
+    },
+    {
+      "cells": "Deworm the World!B147:N149",
+      "suspicion": "The scenario probabilities are the same 20%, 0% and 80% in Kenya, Pakistan and Nigeria, and the note on A147 argues from funders and governments in sub-Saharan Africa only.",
+      "why_dismissed": "Judgement values, identical to the 2022 sister tab's; they total 100% in every column. Whether Pakistan deserves a different probability is a modelling question."
+    },
+    {
+      "cells": "Deworm the World!B138:N139",
+      "suspicion": "=sum(B130:B131,B132) and =sum(B134,B133) are oddly written, and row 139 is read by nothing.",
+      "why_dismissed": "The members are the ones the notes on A138 and A139 name (philanthropic actors and government financial costs upstream; in-kind and donated drugs downstream), the sister tab writes them the same way, and row 139 is a display of the complement of row 138. Rows 138 and 139 together equal row 135."
+    },
+    {
+      "cells": "Deworm the World!B110:N110",
+      "suspicion": "=1+sum(B96:B109) starts at the heading row 96 and runs two rows past the last adjustment.",
+      "why_dismissed": "B96:N96 and rows 108 and 109 hold nothing; the sum is the eleven adjustments in rows 97 to 107 (0.073). The sister tab has the same range shape, with two spare rows for further adjustments."
+    },
+    {
+      "cells": "Deworm the World!A118",
+      "suspicion": "The note on the section heading says leverage and funging are calculated for national governments, the Global Fund and drug donors, but this tab has no Global Fund line.",
+      "why_dismissed": "The note describes GiveWell's approach across its charities ('our charities') and is the same in the 2022 sister tab; it does not claim a Global Fund line for deworming."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "whence.py cuts a long list of matches short ('... and 1638 more') without saying which source workbooks the hidden matches are in; to say that a value does or does not occur in one particular workbook (here the 2019 cost workbook named in a note) I had to search that workbook's cells files myself. A count of matches per source folder would settle it. I did not find a way to quote the text of a note in a finding's evidence, so the note is quoted in the explanation instead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
