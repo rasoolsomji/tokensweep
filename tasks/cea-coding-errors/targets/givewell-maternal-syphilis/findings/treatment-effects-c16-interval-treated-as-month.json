@@ -1,0 +1,44 @@
+{
+  "id": "treatment-effects-c16-interval-treated-as-month",
+  "snapshot": "ee407bd4a00e",
+  "unit": "treatment-effects-r0001-r0047",
+  "category": "unit-mismatch",
+  "cells": [
+    "Treatment effects!C16"
+  ],
+  "claim": "C16 compounds the 1.6% probability for the whole first-visit-to-delivery interval once per month over 24 months without converting its time base.",
+  "evidence": [
+    {
+      "cell": "Treatment effects!B15",
+      "value": "Rate of reinfection by partner after initial syphilis treatment before birth"
+    },
+    {
+      "cell": "Treatment effects!C15",
+      "formula": "=AVERAGE(0.4%,2.8%)"
+    },
+    {
+      "cell": "Treatment effects!B16",
+      "value": "Rate of reinfection of mom by partner before next birth"
+    },
+    {
+      "cell": "Treatment effects!C16",
+      "formula": "=1-(1-C15)^24"
+    },
+    {
+      "cell": "Treatment effects!D16",
+      "value": "Rough calculation extrapolating from the rate of reinfection between treatment and birth. Assuming 24 months between treatment and next birth after this one. This is used to estimate the benefit to subsequent pregnancies of treating the current pregnancy."
+    }
+  ],
+  "expected": "Specify the duration of the observation interval and convert the 24-month horizon to the same units before compounding. For an interval of m months the exponent under the same constant-risk approximation would be 24/m.",
+  "proposed_fix": [],
+  "explanation": "The D15 note defines the proxy as the fraction testing negative at first antenatal visit and positive at delivery. C15 simply averages the quoted endpoints. It has no conversion to a monthly probability. D16 specifies 24 months, yet the exponent treats that as 24 full exposure intervals. Describing the extrapolation as rough does not supply a one-month interval. The Liberia workbook repeats the construction, but neither supplies an estimate of the elapsed time in the source data. The mismatch can be identified without prescribing that parameter.",
+  "impact": {
+    "size": "unknown",
+    "basis": "Recalc under illustrative three- and six-month source intervals (not estimates) gives C16 of 0.1210568467 and 0.06248031846 respectively, versus 0.3209803188 with the implicit one-month interval. No formula currently reads C16, so correcting its units alone leaves Main CEA!B2 at 29.04817878. The size of the change to the displayed probability depends on the missing interval."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

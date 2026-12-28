@@ -1,0 +1,55 @@
+{
+  "id": "treatment-effects-c20-fixed-test-performance",
+  "snapshot": "ee407bd4a00e",
+  "unit": "treatment-effects-r0001-r0047",
+  "category": "hardcoded-value",
+  "cells": [
+    "Treatment effects!C20"
+  ],
+  "claim": "C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.",
+  "evidence": [
+    {
+      "cell": "Treatment effects!C20",
+      "formula": "=1/76.1%"
+    },
+    {
+      "cell": "Treatment effects!C46",
+      "value": 0.522
+    },
+    {
+      "cell": "Treatment effects!C47",
+      "formula": "=average(C46,100%)"
+    },
+    {
+      "cell": "Treatment effects!C30",
+      "formula": "=C3*C$20*C$21"
+    },
+    {
+      "cell": "Treatment effects!C20",
+      "source": "17ivGP0KAT",
+      "formula": "=1/Assumptions!$C$46"
+    },
+    {
+      "cell": "Assumptions!C46",
+      "source": "17ivGP0KAT",
+      "formula": "=average(C45,100%)"
+    }
+  ],
+  "expected": "Use =1/C47 to retain the stated half-and-half mixture when C46 changes.",
+  "proposed_fix": [
+    {
+      "cell": "Treatment effects!C20",
+      "formula": "=1/C47"
+    }
+  ],
+  "explanation": "The shared D20 and D47 note defines the same average of single- and dual-test performance. C47 calculates exactly that mixture and has no readers. The earlier 17ivGP0KAT version links C20 to Assumptions!C46, which computes the same mixture. Thus the reciprocal itself is intentional, but typing its denominator bypasses the local input. All four adjusted outcome rates in C30:C33 use this one factor.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with =1/C47 at published inputs leaves Main CEA!B2 at 29.04817878. With C46 set to 0.60 the average rises from 0.761 to 0.8, yet the original C20 stays at 1.314060447 and the result stays fixed. With the link at the same input, C20 is 1.25, Main CEA!B2 and Summary CEA!B52 are 27.5552182 and Main CEA!B122 rises from 977.2979858 to 1027.382902."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

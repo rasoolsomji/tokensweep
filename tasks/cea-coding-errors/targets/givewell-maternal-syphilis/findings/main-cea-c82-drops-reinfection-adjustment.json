@@ -1,0 +1,64 @@
+{
+  "id": "main-cea-c82-drops-reinfection-adjustment",
+  "snapshot": "ee407bd4a00e",
+  "unit": "treatment-effects-r0001-r0047",
+  "category": "logic-slip",
+  "cells": [
+    "Main CEA!C82:D82",
+    "Summary CEA!B27:C27"
+  ],
+  "claim": "Both models apply the full 33% later-pregnancy multiplier although the cited calculation discounts that intermediate estimate for reinfection, as the local Treatment effects tab says to do.",
+  "evidence": [
+    {
+      "cell": "Treatment effects!C16",
+      "formula": "=1-(1-C15)^24"
+    },
+    {
+      "cell": "Treatment effects!D16",
+      "value": "Rough calculation extrapolating from the rate of reinfection between treatment and birth. Assuming 24 months between treatment and next birth after this one. This is used to estimate the benefit to subsequent pregnancies of treating the current pregnancy."
+    },
+    {
+      "cell": "Main CEA!C82",
+      "value": 0.33
+    },
+    {
+      "cell": "Main CEA!C83",
+      "formula": "=C$76*'Treatment effects'!$C30*'Treatment effects'!$C36*(1+C$82)"
+    },
+    {
+      "cell": "Summary CEA!B27",
+      "value": 0.33
+    },
+    {
+      "cell": "Summary CEA!B28",
+      "formula": "=B$23*'Treatment effects'!$C30*'Treatment effects'!$C36*(1+B$27)"
+    },
+    {
+      "cell": "Assumptions!C53",
+      "source": "17ivGP0KAT",
+      "formula": "=C52*(C49+(1-C49)*C50)"
+    },
+    {
+      "cell": "Benefits!C29",
+      "source": "17ivGP0KAT",
+      "formula": "=Assumptions!$C$53"
+    },
+    {
+      "cell": "Benefits!C30",
+      "source": "17ivGP0KAT",
+      "formula": "=C23*C$29*(1-'Treatment effects'!$C$16)"
+    }
+  ],
+  "expected": "Apply the probability of remaining free of reinfection once to the copied later-pregnancy factor and have the summary use that same adjusted share. Resolve the time basis of C16 before adopting its numerical value.",
+  "proposed_fix": [],
+  "explanation": "I followed the unconsumed C16 through the workbook cited at Main CEA A82. Whence confirms the 0.33 is a rounded copy of Liberia Assumptions C53. Its formula includes fertility, stage of untreated infection and relative risk, with no allowance for reinfection after treatment. In that same source Benefits C29 copies the estimate and C30:C33 then multiply it by one minus Treatment effects C16. This model instead multiplies each outcome directly by 1 plus 0.33. D15 and D16 specifically say reinfection is used for subsequent pregnancies only. There is no corresponding term in either local calculation and no explanation for omitting it. This concerns the missing step after the faithful copy.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Isolating the wiring, I set Main CEA C82:D82 to =0.33*(1-'Treatment effects'!$C$16) and linked Summary CEA B27:C27 to the corresponding main cells. With the published C16 this gives 0.2240764948. Main CEA B2 and Summary CEA B52 move from 29.04817878 to 26.60916404 (-8.40%), C2 from 30.273944 to 27.73730473, D2 from 27.9827803 to 25.6286179 and B122 from 977.2979858 to 1061.866907. The magnitude is conditional on the separate C16 interval issue. As a sensitivity check, using a four-month source interval instead gives C16 = 0.09224094323 and B2 = 28.34727281."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
