@@ -8,14 +8,43 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | small | `Baseline!C54:D54` | [In the GDP per capita row of the country comparison, the Malawi column (C54) reads Mozambique's figure (WB!BP23) and the Mozambique column (D54) reads Malawi's (WB!BP24), because the WB table lists Mozambique before Mala](#baseline-c54-gdp-countries-swapped) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Country!E4:E6` | [The source notes on the three Rwanda demographic inputs (E4, E5, E6) name the 2019/20 Rwanda DHS but give the same file link as the Kenya notes on B4, B5 and B6 (dhsprogram.com/pubs/pdf/FR380/FR380bis.pdf), so the Rwanda](#country-e4-rwanda-notes-link-kenya-report) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Equivalence!B46:F46` | [The '1-3 years' bracket takes four fifths of the 0-4 population (=B20*(4/5)) while the '0-1' bracket takes one fifth and the '4-6' bracket takes another fifth, so one fifth of the under-fives (the four-year-olds) is coun](#equivalence-b46-age-four-counted-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `Baseline!B16:F16, Baseline!B20:F21, Baseline!B12:F12` | [Rows 20 and 21 divide local-currency consumption by the 2017 exchange rate and the 2017 PPP conversion factor and label the result '2017 PPP', but the local-currency amounts are in the prices of other years (row 12: 2021](#baseline-b21-price-year-not-2017) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `Baseline!F27` | [F27, labelled annual consumption per capita for the Uganda trial, is 2828 divided by household size, but the cell's own note gives 2,828 as the PPP value of the transfer each household received, not as household consumpt](#baseline-f27-transfer-as-consumption) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Baseline!C54:D54` | [In the GDP per capita row of the country comparison, the Malawi column (C54) reads Mozambique's figure (WB!BP23) and the Mozambique column (D54) reads Malawi's (WB!BP24), because the WB table lists Mozambique before Mala](#baseline-c54-gdp-countries-swapped) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `RFMF!B11:C11, RFMF!E11:F11` | [Row 11, '% of households in extreme poverty that have not received transfers', is one minus the lump-sum share in row 9, so households that received GiveDirectly's other transfers (row 8) are counted as not having receiv](#rfmf-b11-not-reached-ignores-other-transfers) | 0 confirm, 0 refute, 0 unclear |
 
 ---
+
+### baseline-c54-gdp-countries-swapped
+
+**Confirmed once** · category `wrong-reference` · impact `small` · author confidence `high` · cells `Baseline!C54:D54`
+
+**Claim.** In the GDP per capita row of the country comparison, the Malawi column (C54) reads Mozambique's figure (WB!BP23) and the Mozambique column (D54) reads Malawi's (WB!BP24), because the WB table lists Mozambique before Malawi while Baseline lists Malawi first.
+
+**Evidence.**
+
+- `Baseline!C51`: `value 'Malawi'`
+- `Baseline!D51`: `value 'Mozambique'`
+- `Baseline!C54`: `=WB!BP23`
+- `Baseline!D54`: `=WB!BP24`
+- `WB!A23`: `value 'Mozambique'`
+- `WB!A24`: `value 'Malawi'`
+- `WB!BP23`: `value 1493.66314`
+- `WB!BP24`: `value 1683.45859`
+- `Baseline!C53`: `=WB!S96`
+- `Baseline!D53`: `=WB!S93`
+
+**Expected.** C54 (Malawi) should read WB!BP24 and D54 (Mozambique) should read WB!BP23.
+
+**Explanation.** Came across this just below my unit (rows 1 to 49) while reading what uses the best-guess row. Rows 52 to 56 compare the five countries on several measures, with Kenya, Malawi, Mozambique, Rwanda, Uganda in columns B to F (row 51) and each as a share of Kenya in G to K. Row 54 takes GDP per capita from the WB tab by counting down its rows: B54 =WB!BP22, C54 =WB!BP23, D54 =WB!BP24, E54 =WB!BP25, F54 =WB!BP26. That WB block (rows 22 to 26, 'GDP per capita, PPP (constant 2021 international $)') is in the order Kenya, Mozambique, Malawi, Rwanda, Uganda, so rows 23 and 24 are the other way round from Baseline's columns. The neighbouring rows get the two countries right: row 53 reads WB!S96 (Malawi) for C and WB!S93 (Mozambique) for D, and rows 55 and 56 read WB blocks that are in Baseline's own order (WB!A33 Malawi, A34 Mozambique; A42 Malawi, A43 Mozambique). The formulas in rows 18 and 19 of the same tab avoid the problem by matching on the country name. No note mentions an intended swap.
+
+**Impact basis.** recalc.py with the two references exchanged: Baseline!C54 1493.66314 -> 1683.45859, D54 1683.45859 -> 1493.66314, H54 (Malawi as a share of Kenya) 0.2620543856 -> 0.2953528776, I54 (Mozambique) 0.2953528776 -> 0.2620543856. Only H54 and I54 read these cells; New CEA!B66:F66 and B68 are unchanged (2.598077218, 3.810393934, 3.668493676, 3.28465406, 2.748384361; 3.259245046). Four displayed numbers in the comparison table are wrong today, with no effect on the headline results.
+
+**Proposed fix.** `Baseline!C54` → `=WB!BP24`; `Baseline!D54` → `=WB!BP23`
+
+> **Review (gpt-6): confirmed, high confidence.** I used the country-name approach from Baseline rows 18–19 to reconstruct B54:F54. INDEX(WB!$BP$22:$BP$26,MATCH(B$51,WB!$A$22:$A$26,0),1) across those five countries changes just C and D. WB!BP21 fixes the year at 2023 for both, while A23:A24 explicitly puts Mozambique before Malawi. Rows 33–34 and 42–43 on WB are ordered differently. A change of units or year cannot explain the two misplaced entries.
 
 ### country-e4-rwanda-notes-link-kenya-report
 
@@ -117,33 +146,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Row 27 holds each trial's baseline consumption per person in PPP dollars. For Kenya, B27 is =2536/B4 and its note reads 'Baseline household expenditure = 2536 USD PPP Table 1, Column 4. in PPP. Since this was at the HH level, divided by average HH size in Kenya.' For Uganda, F27 has the same form, =2828/F4, but its note quotes the study as saying 'All eligible households received a transfer of 3,400,000 UGX, the equivalent of approximately $1,000 in nominal terms ($2,828 PPP)'. On that note's own words, 2,828 is the size of the transfer in PPP dollars, not what a household consumes in a year, so the cell divides a transfer by household size and reports it as consumption per person. The value and the note contradict the row label, and I cannot tell from the workbook which side is wrong: the study is not in sources/ and I may not look it up, so it is possible that the right consumption figure was entered and the wrong passage quoted, though it would be a coincidence for baseline household consumption to equal the transfer's PPP value to the dollar. The figure matters to a judgement rather than to a formula: F29 grows it to 690, the largest gap from the survey estimate (368) of any country, and row 34 sets the trial figures directly above the ad hoc factors in row 35 (1.7 for Uganda); the note on A35 points to GiveWell's methodology page for how those factors were chosen, which I could not consult.
 
 **Impact basis.** If the note is the wrong side and 2,828 really is baseline household consumption, nothing changes. If the value is the wrong side, F27 (589.1666667), F29 and its copies F34 and F61 (690.302652) and F30 (233.0532055) are not consumption figures. trace.py shows F29 is read only by F30, F34 and F61, and nothing reads those, so no formula carries it to New CEA; the only route to the results is the typed factor F35, a judgement value entered just below the trial figure. For scale only, since the right figure is unknown: recalc.py with F35 lowered from 1.7 to 1.5 gives Baseline!F36 625.5532756 -> 551.9587726 (-11.8%), New CEA!F66 2.748384361 -> 3.027052826 (+10.1%) and New CEA!B68 3.259245046 -> 3.309698851 (+1.55%).
-
-### baseline-c54-gdp-countries-swapped
-
-**Unreviewed** · category `wrong-reference` · impact `small` · author confidence `high` · cells `Baseline!C54:D54`
-
-**Claim.** In the GDP per capita row of the country comparison, the Malawi column (C54) reads Mozambique's figure (WB!BP23) and the Mozambique column (D54) reads Malawi's (WB!BP24), because the WB table lists Mozambique before Malawi while Baseline lists Malawi first.
-
-**Evidence.**
-
-- `Baseline!C51`: `value 'Malawi'`
-- `Baseline!D51`: `value 'Mozambique'`
-- `Baseline!C54`: `=WB!BP23`
-- `Baseline!D54`: `=WB!BP24`
-- `WB!A23`: `value 'Mozambique'`
-- `WB!A24`: `value 'Malawi'`
-- `WB!BP23`: `value 1493.66314`
-- `WB!BP24`: `value 1683.45859`
-- `Baseline!C53`: `=WB!S96`
-- `Baseline!D53`: `=WB!S93`
-
-**Expected.** C54 (Malawi) should read WB!BP24 and D54 (Mozambique) should read WB!BP23.
-
-**Explanation.** Came across this just below my unit (rows 1 to 49) while reading what uses the best-guess row. Rows 52 to 56 compare the five countries on several measures, with Kenya, Malawi, Mozambique, Rwanda, Uganda in columns B to F (row 51) and each as a share of Kenya in G to K. Row 54 takes GDP per capita from the WB tab by counting down its rows: B54 =WB!BP22, C54 =WB!BP23, D54 =WB!BP24, E54 =WB!BP25, F54 =WB!BP26. That WB block (rows 22 to 26, 'GDP per capita, PPP (constant 2021 international $)') is in the order Kenya, Mozambique, Malawi, Rwanda, Uganda, so rows 23 and 24 are the other way round from Baseline's columns. The neighbouring rows get the two countries right: row 53 reads WB!S96 (Malawi) for C and WB!S93 (Mozambique) for D, and rows 55 and 56 read WB blocks that are in Baseline's own order (WB!A33 Malawi, A34 Mozambique; A42 Malawi, A43 Mozambique). The formulas in rows 18 and 19 of the same tab avoid the problem by matching on the country name. No note mentions an intended swap.
-
-**Impact basis.** recalc.py with the two references exchanged: Baseline!C54 1493.66314 -> 1683.45859, D54 1683.45859 -> 1493.66314, H54 (Malawi as a share of Kenya) 0.2620543856 -> 0.2953528776, I54 (Mozambique) 0.2953528776 -> 0.2620543856. Only H54 and I54 read these cells; New CEA!B66:F66 and B68 are unchanged (2.598077218, 3.810393934, 3.668493676, 3.28465406, 2.748384361; 3.259245046). Four displayed numbers in the comparison table are wrong today, with no effect on the headline results.
-
-**Proposed fix.** `Baseline!C54` → `=WB!BP24`; `Baseline!D54` → `=WB!BP23`
 
 ### rfmf-b11-not-reached-ignores-other-transfers
 
