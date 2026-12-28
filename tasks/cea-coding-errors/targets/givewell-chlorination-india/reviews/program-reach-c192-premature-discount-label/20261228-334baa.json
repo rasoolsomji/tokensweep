@@ -1,0 +1,37 @@
+{
+  "finding": "program-reach-c192-premature-discount-label",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I listed the section headings of the tab. The two direct-impact blocks follow one pattern: reach with support, reach without support, additional reach 'contingent on success of Evidence Action's program' (C67), and only then additional reach 'adjusted for success of Evidence Action's program and discount rate' (C75, C124), which is the section where the success probability and the discount factor are multiplied in. In the indirect-impact block the heading in C192 already says 'adjusted for success of Evidence Action's program and discount rate', but rows 193 to 262 apply neither: row 262 is a plain sum of the state rows, and the two factors appear for the first time in rows 265 and 266, under the next heading (C264), where row 267 multiplies row 262 by both. So C192 carries the wording of the heading that belongs one section later; by the pattern of the other blocks it should say the figures are contingent on success, before discounting. The scenario probabilities used inside rows 193 to 262 are a different thing (which policy outcome occurs), and the summary rows at the top of the tab confirm it by describing the totals drawn from this section as 'Conditional on program success'. It is text only and no number depends on it, but a reader taking K262 as already discounted and risk-adjusted would be wrong by the two factors (0.95 and 0.985 in that year).",
+  "impact_check": "Nothing to recalculate. From the snapshot: K262 is 494826.9482, the sum of the state rows; K267 is 463104.2464, which is K262 times K265 (0.95) times K266 (0.9851487593).",
+  "evidence": [
+    {
+      "cell": "Program reach!C192",
+      "value": "Expected additional reach due to Evidence Action's indirect impact during and after grant period, adjusted for success of Evidence Action's program and discount rate"
+    },
+    {
+      "cell": "Program reach!C67",
+      "value": "Expected additional reach due to Evidence Action, contingent on success of Evidence Action's program"
+    },
+    {
+      "cell": "Program reach!C264",
+      "value": "Expected additional reach due to Evidence Action, adjusted for success of Evidence Action's program and discount rate"
+    },
+    {
+      "cell": "Program reach!K262",
+      "formula": "=sum(K210:K261)"
+    },
+    {
+      "cell": "Program reach!K267",
+      "formula": "=K262*K$265*K$266"
+    },
+    {
+      "cell": "Program reach!K265",
+      "formula": "=Inputs!$L$70"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "finding": "additional-benefits-a19-handover-rates-overstated",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I audited this tab earlier (unit additional-benefits-r0001-r0030) and did not notice this, so I went back to the notes. The note shared by A19 and A20 says the calculation assumes the share of targeted households reached 'is maintained at the level achieved by the implementer in year 2 of the program (i.e. 65%)' and that the share agreeing to start treatment 'remains at 80%'. The formulas do not do that: B19 is the 80% initiation rate times row 18 (0.9), times the 65% reach times row 17 (0.8), plus the counterfactual rate for the households not reached, so reach is 52% and initiation 72%. The notes on rows 17 and 18 explain those two reductions as deliberate (government-run programmes are expected to reach fewer households and initiate a little less), and the note on rows 21 and 22 quotes the resulting 72% ceiling. So three notes and the formulas agree with each other and the note on A19:A20 is the odd one out; it describes the calculation as it would be with both multipliers at 1, presumably an earlier version. No innocent reading reconciles 'maintained at 65%' with a formula that multiplies 65% by 0.8. Text only: nothing changes if the note is corrected.",
+  "impact_check": "No number changes. From the snapshot: 0.8 x 0.9 x 0.65 x 0.8 + 0.4181617435 x (1 - 0.65 x 0.8) = 0.5751176369, the stored B19, which confirms the formula uses 52% reach and 72% initiation. I did not repeat the author's diagnostic run with the multipliers set to 1.",
+  "evidence": [
+    {
+      "cell": "Additional benefits!B19",
+      "formula": "='Full CEA'!$C$108*B18*'Full CEA'!$C$64*B17+B21*(1-'Full CEA'!$C$64*B17)"
+    },
+    {
+      "cell": "Additional benefits!B17",
+      "value": 0.8
+    },
+    {
+      "cell": "Additional benefits!B18",
+      "value": 0.9
+    },
+    {
+      "cell": "Additional benefits!B21",
+      "formula": "=min('Counterfactual TPT coverage'!B13+'Counterfactual TPT coverage'!B14,0.72)"
+    },
+    {
+      "cell": "Full CEA!C64",
+      "value": 0.65
+    },
+    {
+      "cell": "Full CEA!C108",
+      "value": 0.8
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
