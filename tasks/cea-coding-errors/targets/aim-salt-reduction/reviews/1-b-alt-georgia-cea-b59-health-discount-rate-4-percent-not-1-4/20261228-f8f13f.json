@@ -1,0 +1,53 @@
+{
+  "finding": "1-b-alt-georgia-cea-b59-health-discount-rate-4-percent-not-1-4",
+  "verdict": "unclear",
+  "confidence": "medium",
+  "reasoning": "I find the rate difference and the large sensitivity, but cannot identify a stale input from this workbook. Both B59s are independent point estimates without a distribution or a stated common source. Neither Start here! nor the notes define [fixed] as common across countries. It could mean held constant during simulation. The matching B17s explicitly say Standard input in CE, while the two B59s lack that statement. The copied growth assumptions and similar country layouts make the claim plausible. They leave open whether the alternative also tests a different impact discount. No cited spreadsheet or internal tie-out settles which rate should change.",
+  "impact_check": "I swapped only the two B59s in recalc.py. At 1.4% Georgia B80 rose from 0.001713171043 to 0.001759569426, B101 fell from 0.05383573476 to 0.02783573476 and B110 rose from 61997073.91 to 126585910.9. B131 fell from 58.59608165 to 27.93809912 and B132 rose from 17.06598755 to 35.79341586. Conversely at 4% Indonesia B131 rose from 1.191441471 to 2.499805801 and B132 fell from 839.31945 to 400.0310743. These are conditional sensitivities.",
+  "evidence": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!A59",
+      "value": "Discount rate, for impacts per person [fixed]"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B59",
+      "value": 0.014
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!N17",
+      "value": "Standard input in CE. "
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B17",
+      "value": 0.04
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!A59",
+      "value": "Discount rate, for impacts per person [fixed]"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B59",
+      "value": 0.04
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!N17",
+      "value": "Standard input in CE. "
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B17",
+      "value": 0.04
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B80",
+      "formula": "=IF(B78=\"ongoing\", B77/B$59, B77*((1-(1-B$59)^B78))/(B$59)) *(1-B$59)^(B79)"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B101",
+      "formula": "=B59+B9-(B98+B99)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "finding": "cea-b12-government-cost-read-from-the-older-budget",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I traced both takeover cost calculations. Budget B49 is explicitly the cost after takeover and feeds from H42, using the contingency in B21 tied to Budget inputs B28. CEA B4:B5 use that budget. CEA B12 alone uses a duplicate with 0.1 fixed in H44. A second consumer reinforces the inference about intent. Sanity Checks Government costs C10 names the Budget tab, but B10 reads the same duplicate. Link B10 to CEA B12 too so the break-even cost consistently uses the rate in the CEA.",
+  "impact_check": "recalc.py linking CEA B12 to Budget B49 alone kept B12 at 10.43900842 and B40 at 10.91603005. Setting Budget inputs B28 to 15% with original vs corrected CEA produced B12 10.43900842 vs 10.91350881, B13 179873980 vs 188050070 and B40 10.47531714 vs 10.44875145. At 15% after that fix, also linking Sanity Checks Government costs B10 to CEA B12 changes the check in B13 from 95.02591021 to 99.34526976, with CEA B40 unchanged.",
+  "evidence": [
+    {
+      "cell": "CEA!B4",
+      "formula": "=Budget!B45"
+    },
+    {
+      "cell": "CEA!B5",
+      "formula": "=Budget!B46"
+    },
+    {
+      "cell": "CEA!B12",
+      "formula": "='Budget inputs'!H49"
+    },
+    {
+      "cell": "Budget!B21",
+      "formula": "='Budget inputs'!B28"
+    },
+    {
+      "cell": "Budget!H37",
+      "formula": "=$B$21*sum(H31:H35)"
+    },
+    {
+      "cell": "Budget!B49",
+      "formula": "=H42"
+    },
+    {
+      "cell": "Budget inputs!H44",
+      "formula": "=0.1*(sum(H39:H42))"
+    },
+    {
+      "cell": "Budget inputs!H49",
+      "formula": "=H46/H48"
+    },
+    {
+      "cell": "Sanity Checks Government costs!B10",
+      "formula": "='Budget inputs'!H49"
+    },
+    {
+      "cell": "Sanity Checks Government costs!B11",
+      "formula": "=(CEA!B33*CEA!B6/CEA!B12)"
+    },
+    {
+      "cell": "Sanity Checks Government costs!C10",
+      "value": "Budget tab"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
