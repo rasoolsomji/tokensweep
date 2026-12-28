@@ -1,0 +1,23 @@
+{
+  "finding": "adherence-adjustments-a89-describes-two-estimate-average",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the snapshot. The note on A89 says the DHS self-report adjustment is an average of two estimates, (i) one from Evidence Action data on a specific water sample and (ii) one from Humphrey 2019 on 'ever' treating water. B89:D89 are all =$B$125, and B125 is =0.58/(0.87), a single ratio whose own note quotes only Humphrey 2019 (58% of samples with free chlorine, 87% 'ever treats'). Row 89 is read only by row 91. So the note and the formula do disagree, in all three columns. I looked for a reading under which the note is right and found none: the Evidence Action ratios sit in row 82 (0.90, 0.50, 0.94) and row 89 does not read them; the later weighted average in row 102 combines whole estimates of the treatment rate, not two self-report adjustments for the DHS figure. On which side is out of date, the workbook points to the note: (1) the parallel row 62 in the ILC block has the same label and the same value, and its note says 'We therefore use data from Humphrey 2019 (see below)', followed by the same two caveats word for word; (2) C62 and D62 are =average($B$125), an AVERAGE left around one argument, which is what remains when a second term is removed from a two-term average; (3) the trial table assigns the proxies by question type: C107 and C110 take =average($B$62:$D$62) with the note 'Using DHS data as a proxy, since the question is about treating water, without reference to any specific timeline', while C109 takes the Evidence Action ratios with the note 'Using EvAc data as a proxy, since question refers to a specific water sample', so the current design keeps the two kinds of estimate apart on purpose; (4) the heading A124 presents B125 as the adjustment for DHS data; (5) the notes on this tab lag the formulas elsewhere too: the note shared by B64 and B91 still says the self-report adjustment 'derived from DSW data' is used, which was true of the 2021 version (sources/1dxRfhPnTB, Adherence adjustments!B38 =B34*B32*B37 with B32 the DSW-derived ratio) and is true of neither row now. That gives three generations of text (DSW ratio only, average of two, Humphrey only) over formulas that all use the Humphrey ratio. I cannot rule out from the workbook that the average was meant to stay for the DSW block and the formula was the thing changed by mistake (the wording at A89 has a typo corrected that A62 still has, so the order of edits is not certain), which is why this is medium and not high. Either way one of the two is wrong, and the category (label-mismatch on the note, impact none) is the one TASK.md prescribes when the value side is the better supported. The finding's diagnostic figures for the other reading are right (below), and its caution that the note does not say which Evidence Action series would be averaged is fair: row 82 is the natural candidate, but row 55 holds a different Evidence Action ratio for Kenya (0.625, from the ILC pilot).",
+  "impact_check": "No number changes if the note is corrected. For the other reading I ran recalc.py with --set 'Adherence adjustments!B89:D89==AVERAGE(B82,$B$125)': B89:D89 0.6666666667 -> 0.7857802401, 0.5841476656, 0.8046210363; B91 0.4158441948 -> 0.4901432268; B102 0.09968234396 -> 0.1053976541; Results summary!B3:E3 4.269041758, 5.45289081, 5.386377324, 5.275528027 -> 4.191884234, 5.521430335, 5.280508598, 5.250514383 (-1.81%, +1.26%, -1.97%, -0.474%); E4 5.85702974 -> 5.830287359; E7 8376.540718 -> 8414.689869. These match the figures quoted in the finding.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B89", "formula": "=$B$125"},
+    {"cell": "Adherence adjustments!C89", "formula": "=$B$125"},
+    {"cell": "Adherence adjustments!D89", "formula": "=$B$125"},
+    {"cell": "Adherence adjustments!B125", "formula": "=0.58/(0.87)"},
+    {"cell": "Adherence adjustments!C62", "formula": "=average($B$125)"},
+    {"cell": "Adherence adjustments!D62", "formula": "=average($B$125)"},
+    {"cell": "Adherence adjustments!C110", "formula": "=average($B$62:$D$62)"},
+    {"cell": "Adherence adjustments!C109", "formula": "=average($B$55, B$82:$D$82)"},
+    {"cell": "Adherence adjustments!A124", "value": "Adjustment to compare DHS standard practice data to CEA point-in-time data"},
+    {"source": "1dxRfhPnTB", "cell": "Adherence adjustments!B38", "formula": "=B34*B32*B37"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
