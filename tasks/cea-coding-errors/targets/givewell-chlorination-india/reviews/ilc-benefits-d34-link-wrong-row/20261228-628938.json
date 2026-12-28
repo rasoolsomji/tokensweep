@@ -1,0 +1,33 @@
+{
+  "finding": "ilc-benefits-d34-link-wrong-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I compared the address and text arguments in 109 buildUrl links. Only D34 specifies two different cells. E42 describes mortality among children under five and is the right reference for row 10. The whole G34:AI34 series instead takes its adjustment from row 41, which describes morbidity. That supports E41 for both arguments in D34. The export caches #NAME? for this custom function, so the inconsistency is in the formula and I could not test a live click.",
+  "impact_check": "No dependents of D34. Substituting the intended text reference directly for the custom link in recalc.py left ILC benefits H34 at 0.2038068291 and Main CEA H2:H6 at 2.552449208, 5.237521931, 6.880379686, 6.968903481 and 21.63925431.",
+  "evidence": [
+    {
+      "cell": "ILC benefits!D10",
+      "formula": "=HYPERLINK(buildUrl(CELL(\"address\", 'External validity'!E42)), 'External validity'!E42)"
+    },
+    {
+      "cell": "ILC benefits!D34",
+      "formula": "=HYPERLINK(buildUrl(CELL(\"address\", 'External validity'!E42)), 'External validity'!E41)"
+    },
+    {
+      "cell": "ILC benefits!H34",
+      "formula": "='External validity'!I41"
+    },
+    {
+      "cell": "External validity!E41",
+      "value": "External validity adjustment for the effect of chlorination on morbidity"
+    },
+    {
+      "cell": "External validity!E42",
+      "value": "External validity adjustment for the effect of chlorination on mortality among children under five"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
