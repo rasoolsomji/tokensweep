@@ -1,0 +1,31 @@
+{
+  "id": "cost-per-child-calculations-b29-monitoring-adjustments-applied-twice",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "main-cea-r0058-r0119",
+  "category": "double-count",
+  "cells": ["Cost per child calculations!B29", "Inputs!S236:AC237", "Main CEA!S114:AC115"],
+  "claim": "The two monitoring adjustments typed in 'Cost per child calculations'!B26:B27 are multiplied into the coverage rate in B29 and are also passed through Inputs!S236:AC237 to Main CEA rows 114 and 115, where they enter the total charity-level adjustment; both are 0 today, but any non-zero value would be applied twice.",
+  "evidence": [
+    {"cell": "Cost per child calculations!B29", "formula": "=average.weighted(B17:B19,B21:B23)*(1+B25)*(1+B26)*(1+B27)"},
+    {"cell": "Cost per child calculations!B26", "value": 0},
+    {"cell": "Cost per child calculations!B27", "value": 0},
+    {"cell": "Inputs!H200", "formula": "='Cost per child calculations'!B29"},
+    {"cell": "Main CEA!H40", "formula": "=Inputs!H200"},
+    {"cell": "Main CEA!S41", "formula": "=sum(S39*$H$40)"},
+    {"cell": "Inputs!S236", "formula": "='Cost per child calculations'!$B$26"},
+    {"cell": "Inputs!S237", "formula": "='Cost per child calculations'!$B$27"},
+    {"cell": "Main CEA!S114", "formula": "=Inputs!S236"},
+    {"cell": "Main CEA!S115", "formula": "=Inputs!S237"},
+    {"cell": "Main CEA!S121", "formula": "=SUM($H110:$H119,S110:S119)"},
+    {"cell": "Main CEA!S144", "formula": "=S92*(1+S121)*(1+S133)*(1+S139)"}
+  ],
+  "expected": "Each of the two adjustments should reach the result once: either in the coverage rate (B29) or in the charity-level adjustments (Main CEA rows 114 and 115 through Inputs rows 236 and 237), not both.",
+  "proposed_fix": [{"cell": "Cost per child calculations!B29", "formula": "=average.weighted(B17:B19,B21:B23)*(1+B25)"}],
+  "explanation": "Main CEA rows 114 ('Misappropriation without monitoring results') and 115 ('False monitoring results') are charity-level adjustments. Row 121 sums rows 110 to 119 and row 144 multiplies the total value by (1+S121). For the eleven result columns these rows read Inputs!S236:AC236 and S237:AC237, which are not typed values as in the other columns but links to 'Cost per child calculations'!$B$26 and $B$27. On that tab the same two cells sit between the self-report adjustment (B25) and the coverage formula, and B29 multiplies the weighted pilot coverage by (1+B25)*(1+B26)*(1+B27). B29 is the coverage rate that Inputs!H200 passes to Main CEA!H40, which sets the number of children reached (row 41) and so every benefit. One typed number therefore scales the result once through coverage and a second time through the charity-level total. The notes on 'Cost per child calculations'!C26 and Main CEA!D113 explain why the values are 0 (monitoring flaws are held to be covered by the self-report adjustment in the coverage calculation); they do not say the two cells should act in both places, and with the values at 0 neither path does anything, so the duplication cannot be seen in the numbers. The October 2023 version (sources/1FMx18d6pM) has the same construction. I propose dropping the two factors from B29 so that the adjustments act where their labels and the template's adjustment block put them; replacing the links in Inputs!S236:AC237 with typed zeros would also remove the duplication. Came across this while tracing Main CEA rows 114 and 115 to what lies behind them.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the correction alone (B29 without the two factors, written for recalc.py as --set 'Cost per child calculations!B29==SUMPRODUCT(B17:B19,B21:B23)/SUM(B21:B23)*(1+B25)'): B29 0.67005 -> 0.67005 and Main CEA!S3:AC3, June 2025 UPDATE Simple CEA for!I32 and June 2025 UPDATE Combined benef!B11 unchanged. With a 5% deduction (--set 'Cost per child calculations!B26=-0.05') and the formulas as they are: B29 0.67005 -> 0.6365475 (-5%), Main CEA!S114 0 -> -0.05, S121 0 -> -0.05, S3 54.32367013 -> 49.03695188 (-9.73%), X3 10.09075407 -> 9.098708983 (-9.83%), AC3 87.72428732 -> 79.18100889 (-9.74%), Simple CEA I32 12.14911742 -> 10.95470993 (-9.83%), Combined benef B11 17.59880156 -> 17.12278929 (-2.7%). The same input with the correction: B29 stays 0.67005, S3 -> 51.61253256 (-4.99%), X3 -> 9.582013001 (-5.04%), AC3 -> 83.3431189 (-4.99%), I32 -> 11.53660076 (-5.04%), B11 -> 17.59593695 (-0.0163%)."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
