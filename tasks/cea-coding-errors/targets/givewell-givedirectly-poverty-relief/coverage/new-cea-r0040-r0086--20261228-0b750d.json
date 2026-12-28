@@ -1,0 +1,67 @@
+{
+  "unit": "new-cea-r0040-r0086",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read every row 40:86 with its notes, and rows 1:39 of the tab for context. Patterns: unit.py shows one formula pattern per row across B:F in every row except 67, whose five cells each read a different row of Flex; I checked each against the Flex row label and the column's country (B Kenya -> C8 'Kenya lump sum', C Malawi -> C5, D Mozambique -> C13, E Rwanda -> C4, F Uganda -> C7) and read the Flex formulas behind them (each is its row over the sum of the same five lump-sum rows). Ran trace.py --brief over B41:F86: the only references that land under another country's header are B68's deliberate ones to C:F of rows 66 and 67, and row 45's $B$2, which its note explains. Cross-tab references: row 41 reads Equivalence rows 20 ('0-4') and 41 (total, SUM of rows 20:40) in the same country's column, and the two tabs list the countries in the same order; rows 43 and 45 look up the country name in UNICEF!B12:B211 and return column R (header 2023) and column K (header 2016), over ranges of equal length; by script each of the five names occurs once in the UNICEF table and the five stored values in row 43 and the Kenya value in row 45 equal the table's figure over 1,000. Typed values (rows 48, 49, 52, 54, 59:64, and the 57 inside row 44) are the same in all five columns; I compared them with their notes, with the Mortality tab (B4 = 0.057, B5 = 0.45) and, for row 52, with the cited cell of the 2023 workbook (whence.py: 'Moral weights and discount rate'!B11 = 116.2526158). Totals: row 55 = child value plus the adult share of it, row 56 = row 55 + row 38, row 65 = 1 + all six adjustment rows 59:64, row 76 = the adjustment applied to the sum of rows 73:75, row 77 = SUM of rows 73:76, rows 80:83 each over that same sum (they add to 1). Row 74 recomputes row 37 (compare.py: 0 of 5 pairs differ). By script from the typed inputs and the Equivalence, UNICEF and Flex figures I recomputed the chain of rows 41 to 66 and row 69 for all five countries and row 68 as the weighted average: the results for rows 66, 68 and 69 equal the stored values to their stored precision, and row 78 over row 28 equals row 66 in every column. What reads the unit: Inputs and Sims look up rows 41, 43, 44, 45, 48, 49, 52, 54 and 59:64 by row number and country name (same row numbers on both sides); row 66 is read only by B68; rows 68, 69, 78, 80:83, 85 and 86 are read by nothing, as results and display rows.",
+  "not_checked": "The typed trial figures (57 per 1,000, 45%) could be compared only with the quotations in the workbook; the papers are not in sources/. The judgement values in rows 49, 54 and 59:64 cite sections of a web page that I did not read (no network use for the audit). The pasted UNICEF and population tables were not checked against their publishers. I did not audit the Flex, Equivalence or UNICEF tabs beyond the cells these rows read.",
+  "findings": [
+    "new-cea-a48-note-quotes-46-percent"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "New CEA!B51:F51",
+      "suspicion": "Time basis: the under-5 mortality rate is the probability of dying between birth and age five, and it is applied once, in full, to the stock of children under five at the time of the transfer. That is right only if the effect lasts about five years (or covers each child's whole first five years).",
+      "why_dismissed": "A modelling choice about how long the effect lasts, not a slip I can demonstrate; the Inputs and Sims tabs do the same."
+    },
+    {
+      "cells": "New CEA!B69:F69",
+      "suspicion": "Cost per life saved divides by child deaths times (1 + row 54), but row 54 is adult mortality benefits as a share of the value of child mortality benefits, not adult deaths as a share of child deaths. If an adult death is valued below 116 (the cited workbook's 'Moral weights and discount rate' tab has 73.19140463 for a malaria death at age 5 or older and 103.5857143 for ages 15 to 49), a 50% share of value is more than 50% as many deaths, and the cost per life would be lower.",
+      "why_dismissed": "The sheet has no count of adult deaths and no value per adult death, so I cannot say what the authors meant the 50% to stand for; a rough second headline figure, read by nothing."
+    },
+    {
+      "cells": "New CEA!B52:F52",
+      "suspicion": "Typed as 116 while the cell its note cites ('Moral weights and discount rate'!B11 of the 2023 workbook) is 116.2526158, although row 20 from the same tab is entered to ten digits.",
+      "why_dismissed": "Rounding of an entered value, which the task excludes. recalc.py with 116.2526158 in B52:F52 moves B68 from 3.259245046 to 3.259972357 (+0.0223%) and the worst column, D66, by +0.0325%."
+    },
+    {
+      "cells": "New CEA!B44:F44",
+      "suspicion": "The note on A48 gives a decline of 26.7 per 1,000 as 46% of the control mean, which implies a control mean of about 58 per 1,000, not the 57 typed in this row.",
+      "why_dismissed": "Mortality!B4 has the same 0.057 and cites the paper's Table 1; the note on A48 is the out-of-date side (see the finding). A one-per-thousand difference from an implied figure is within rounding of the quoted 46%."
+    },
+    {
+      "cells": "New CEA!B74:F74",
+      "suspicion": "The breakdown recomputes spillovers as row 73 times row 36 where its neighbours (rows 73 and 75) read the model's own rows 26 and 55; it could drift from row 37.",
+      "why_dismissed": "Same formula as row 37 and identical values in all five columns; no input can make them differ, so this is only untidy."
+    },
+    {
+      "cells": "New CEA!A57",
+      "suspicion": "Labelled 'Initial CE from consumption and child mortality' although the row also includes spillovers and adult mortality.",
+      "why_dismissed": "The formula is right (row 56, 'consumption and mortality benefits', per dollar over the benchmark); the label is only imprecise."
+    },
+    {
+      "cells": "New CEA!B45:F45",
+      "suspicion": "Every column reads Kenya's 2016 rate ($B$2) where row 43 reads each country's own.",
+      "why_dismissed": "The note on A45 says so: the trial was in Kenya, and the ratio in row 46 is meant to be the trial population against Kenya's average."
+    },
+    {
+      "cells": "New CEA!B67:F67",
+      "suspicion": "The weights use only the five 'lump sum' lines of Flex and leave out lines such as 'Uganda lump sum for refugees' and 'Mozambique - other programs (lump sum/UBI hybrid)'.",
+      "why_dismissed": "A choice of which programmes count as this programme; the five references are to the right rows and AVERAGE.WEIGHTED divides by the sum of the weights in any case."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "UNICEF!R12:R211",
+      "note": "The column headed 2023 (R11 is =Q11+1) holds exactly the same figure as the 2022 column in all 200 rows (checked by script), and A4 says the estimates were generated in 2023, so the series seems to end in 2022 and column R to be a carried-forward copy. New CEA!B43:F43 read column R and rows 43 and 47 are labelled '(2023)'. No note says the 2022 figures stand in for 2023. Probably deliberate, and no number would change, but whoever audits the UNICEF rows may want to settle whether the header or the copy is intended."
+    },
+    {
+      "cells": "New CEA!B37:F37",
+      "note": "Spillover value is row 26 times row 36. Row 26 already carries the recipients' distributional adjustment (row 25, 0.9, 'consumption gains accruing to richer recipients') and row 36 carries the non-recipients' one (row 35, 0.8), so spillovers are scaled by both. I could not tell from the workbook whether the recipients' adjustment is meant to pass through to non-recipients' gains; GE!B15 undoes only the 0.8. If row 37 were built on row 24 instead, recalc.py --set 'New CEA!B37:F37==B24*B36' moves B68 from 3.259245046 to 3.383655249 (+3.82%). The breakdown row 74 (=B73*B36) repeats the same construction and would need the same change. A suspicion only."
+    }
+  ],
+  "feedback": "None. (unit.py --leads listed no handoffs or findings for these rows; pick.py --existing on A48:F48 found none.)",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
