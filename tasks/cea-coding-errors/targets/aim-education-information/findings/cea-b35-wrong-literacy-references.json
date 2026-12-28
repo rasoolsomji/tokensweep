@@ -1,0 +1,57 @@
+{
+  "id": "cea-b35-wrong-literacy-references",
+  "snapshot": "3bfad791b059",
+  "unit": "cea-r0001-r0045",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!B35"
+  ],
+  "claim": "The inline comment in B35 names B33/B32 as the literacy ratio, while B34/B33 is the ratio of the two literacy rates used by the calculation.",
+  "evidence": [
+    {
+      "cell": "CEA!B35",
+      "formula": "=B31*B32*(B34/B33) +N(\"B33/B32 is the ratio of South African to Chilean literacy to account for differences in environment between the original study and this context\")"
+    },
+    {
+      "cell": "CEA!A32",
+      "value": "Replicability adjustment factor"
+    },
+    {
+      "cell": "CEA!B32",
+      "value": 0.69
+    },
+    {
+      "cell": "CEA!A33",
+      "value": "Study literacy rate"
+    },
+    {
+      "cell": "CEA!B33",
+      "value": 100
+    },
+    {
+      "cell": "CEA!A34",
+      "value": "South African female literacy rate"
+    },
+    {
+      "cell": "CEA!B34",
+      "value": 89.4
+    }
+  ],
+  "expected": "Change the cell addresses inside the N comment to B34/B33. Keep the numerical expression.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B35",
+      "formula": "=B31*B32*(B34/B33) +N(\"B34/B33 is the ratio of South African to Chilean literacy to account for differences in environment between the original study and this context\")"
+    }
+  ],
+  "explanation": "I came across this while reviewing the education timing assumption. Row 34 is South African female literacy and row 33 is literacy in the study. The formula applies their ratio, 89.4/100, alongside a separate replicability factor of 0.69. The comment instead directs the reader to divide the study percentage by the replicability factor in row 32, which cannot compare the two populations' literacy. Only the explanatory string needs correction.",
+  "impact": {
+    "size": "none",
+    "basis": "N of a text comment adds zero. I removed it in recalc.py as a check. B35 stayed 0.05428368 and B53:C53 stayed 64924.13924 and 9178.865747."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
