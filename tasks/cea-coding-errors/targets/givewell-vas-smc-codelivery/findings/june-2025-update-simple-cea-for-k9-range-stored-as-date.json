@@ -1,0 +1,48 @@
+{
+  "id": "june-2025-update-simple-cea-for-k9-range-stored-as-date",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "june-2025-update-simple-cea-for-r0002-r0065",
+  "category": "transcription-error",
+  "cells": [
+    "June 2025 UPDATE Simple CEA for!K9"
+  ],
+  "claim": "The cost-effectiveness range for the coverage input was typed as '11-16' and the spreadsheet stored it as a date: the cell holds the number 45977 (16 November 2025) with a month-day format, not the range, unlike the range in the row below, which is text.",
+  "evidence": [
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!K2",
+      "value": "Cost-effectiveness range (xcash)"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!K9",
+      "value": 45977
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!J9",
+      "value": "58.3%-86.6%"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!K11",
+      "value": "8-17"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I9",
+      "formula": "='Main CEA'!H40"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I32",
+      "formula": "=I19/I22*(1+I26)*(1+I27)*(1+SUM(I28:I29))"
+    }
+  ],
+  "expected": "The text '11-16' (entered as text, as K11 is), so that the cell holds the range it shows.",
+  "proposed_fix": [],
+  "explanation": "Column K gives, for each input with a 75% confidence interval, the range of cost-effectiveness that the interval produces. For the share of children reached (58.3% to 86.6%) the range should be 11 to 16: my recalc.py runs with I9 set to 0.583 and to 0.866 give I32 = 10.57 and 15.70. The cell does display '11-16', but only because it holds the date serial 45977, which is 16 November 2025, shown in a month-day number format ('m-d'). The spreadsheet read the typed '11-16' as a date. The neighbouring range in K11 ('8-17') is stored as text, as intended. Nothing reads K9, so no result is affected, but the cell's content is a date in 2025 and not a range: it shows as 45977, or as a full date, whenever the format is changed, the cell is copied as a value, or the sheet is exported.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads K9 (trace.py). The displayed text happens to be the intended range."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

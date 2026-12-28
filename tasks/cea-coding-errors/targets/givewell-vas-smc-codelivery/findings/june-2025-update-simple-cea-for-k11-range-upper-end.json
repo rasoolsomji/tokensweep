@@ -1,0 +1,48 @@
+{
+  "id": "june-2025-update-simple-cea-for-k11-range-upper-end",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "june-2025-update-simple-cea-for-r0002-r0065",
+  "category": "stale-value",
+  "cells": [
+    "June 2025 UPDATE Simple CEA for!K11"
+  ],
+  "claim": "The typed cost-effectiveness range for the counterfactual-coverage interval, '8-17', does not match the model: with the stated bounds of 20% and 60% the final estimate runs from 8.1 to 16.2, so the upper end should read 16.",
+  "evidence": [
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!K2",
+      "value": "Cost-effectiveness range (xcash)"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!K11",
+      "value": "8-17"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!J11",
+      "value": "20%-60%"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I11",
+      "value": 0.4
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I14",
+      "formula": "=I10*(1-I11)*I12*I13"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I32",
+      "formula": "=I19/I22*(1+I26)*(1+I27)*(1+SUM(I28:I29))"
+    }
+  ],
+  "expected": "'8-16', the final estimate at 60% and at 20% counterfactual coverage, rounded as the other range in the column is.",
+  "proposed_fix": [],
+  "explanation": "Column K is typed text giving the cost-effectiveness that results at each end of the 75% interval in column J. The final estimate (I32, 12.149) is proportional to 1 minus the counterfactual share in I11. My recalc.py runs with I11 set to 0.6 and to 0.2 give I32 = 8.099 and 16.199, so the range is 8 to 16. The other typed range, for the coverage input in K9, agrees with the model when rounded to the nearest whole number (10.57 and 15.70 against a displayed 11-16), so rounding does not explain a 17 here; an upper end of 17 would need a final estimate of about 12.4 or more, which suggests the range was typed before a later change to the model's inputs and not refreshed. The typed range overstates the upper end by about 5%.",
+  "impact": {
+    "size": "none",
+    "basis": "K11 is a typed note that nothing reads. The displayed upper end is 17 where the model gives 16.2."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
