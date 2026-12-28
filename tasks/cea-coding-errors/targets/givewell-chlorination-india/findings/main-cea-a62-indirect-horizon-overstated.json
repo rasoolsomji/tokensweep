@@ -1,0 +1,78 @@
+{
+  "id": "main-cea-a62-indirect-horizon-overstated",
+  "snapshot": "66df6ab248a4",
+  "unit": "program-reach-r0264-r0304",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA!A62",
+    "Main CEA!I63",
+    "Main CEA!C67"
+  ],
+  "claim": "The description of indirect government adoption says the model counts years 3–14, but the workbook deliberately counts years 3–12, ten years of benefits.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A62",
+      "value": "Benefit stream: If this grant is successful, it causes governments in states beyond Andhra Pradesh and Madhya Pradesh to begin adopting and scaling ILC without Evidence Action support, beginning in Year 3 and persisting through Year 14 (12 years total)"
+    },
+    {
+      "cell": "Main CEA!C67",
+      "value": "Probability that government programs succeed during the period over which benefits are estimated (years 3-14)"
+    },
+    {
+      "cell": "Main CEA!H67",
+      "formula": "='Program reach'!H269"
+    },
+    {
+      "cell": "Main CEA!H68",
+      "formula": "='Program reach'!H268"
+    },
+    {
+      "cell": "Program reach!K135",
+      "value": 3
+    },
+    {
+      "cell": "Program reach!T135",
+      "value": 12
+    },
+    {
+      "cell": "Program reach!U135",
+      "value": 13
+    },
+    {
+      "cell": "Program reach!V135",
+      "value": 14
+    },
+    {
+      "cell": "Program reach!T262",
+      "formula": "=sum(T210:T261)"
+    },
+    {
+      "cell": "Program reach!U262",
+      "value": "-"
+    },
+    {
+      "cell": "Program reach!V262",
+      "value": "-"
+    },
+    {
+      "cell": "Program reach!H268",
+      "formula": "=sumproduct(K265:T265,K262:T262,K266:T266)/sumproduct(K265:T265,K262:T262)"
+    },
+    {
+      "cell": "Program reach!H269",
+      "value": 0.7444007197
+    }
+  ],
+  "expected": "Describe years 3 through 12 inclusive in A62 and C67 and ten years of modeled reach in I63. Keep the separate additional-funding stream through year 14.",
+  "proposed_fix": [],
+  "explanation": "The note on Program reach C339 explicitly confirms the decision to cut indirect benefits off at year 12 and keep additional funding benefits through year 14. The distinction is implemented throughout. Program reach row 262 has nonzero government reach in K:T and dashes in U:V. H268 and H269 weight the same ten years for Main CEA H68 and H67. Rows 398 and 399 for the separate funding stream extend to V. The cutoff is intentional. The Main CEA text for the government stream still describes the longer horizon, including a statement in I63 that the reach estimates are modeled over a 12-year period.",
+  "impact": {
+    "size": "none",
+    "basis": "trace.py shows zero readers for A62, I63 and C67. Replacing only their descriptions with the ten-year horizon in recalc.py leaves Main CEA H67 at 0.7444007197, H4 at 6.880379686 and H6 and Simple CEA H33 at 21.63925431."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
