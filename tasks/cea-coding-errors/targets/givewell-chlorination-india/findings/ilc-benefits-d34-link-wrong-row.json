@@ -1,0 +1,49 @@
+{
+  "id": "ilc-benefits-d34-link-wrong-row",
+  "snapshot": "66df6ab248a4",
+  "unit": "ilc-benefits-r0001-r0039",
+  "category": "wrong-reference",
+  "cells": [
+    "ILC benefits!D34"
+  ],
+  "claim": "The label of row 34 shows the text of External validity!E41 (morbidity adjustment) but its link is built from the address of External validity!E42 (under-five mortality adjustment), so clicking the label opens the wrong row; both arguments should name E41.",
+  "evidence": [
+    {
+      "cell": "ILC benefits!D34",
+      "formula": "=HYPERLINK(buildUrl(CELL(\"address\", 'External validity'!E42)), 'External validity'!E41)"
+    },
+    {
+      "cell": "ILC benefits!G34",
+      "formula": "='External validity'!H41"
+    },
+    {
+      "cell": "ILC benefits!D10",
+      "formula": "=HYPERLINK(buildUrl(CELL(\"address\", 'External validity'!E42)), 'External validity'!E42)"
+    },
+    {
+      "cell": "External validity!E41",
+      "value": "External validity adjustment for the effect of chlorination on morbidity"
+    },
+    {
+      "cell": "External validity!E42",
+      "value": "External validity adjustment for the effect of chlorination on mortality among children under five"
+    }
+  ],
+  "expected": "The link target and the label text should be the same cell, External validity!E41, the row that G34:AI34 read.",
+  "proposed_fix": [
+    {
+      "cell": "ILC benefits!D34",
+      "formula": "=HYPERLINK(buildUrl(CELL(\"address\", 'External validity'!E41)), 'External validity'!E41)"
+    }
+  ],
+  "explanation": "Row labels in this workbook are links of the form HYPERLINK(buildUrl(CELL(\"address\", X)), X): the first X gives the cell the link jumps to, the second the text shown. I compared the two arguments in all 109 such labels in the workbook; D34 is the only one where they differ. Its text comes from External validity!E41 (morbidity), which is also the row its values read (G34:AI34 read External validity row 41), but its link address is External validity!E42, the under-five mortality adjustment. The formula matches D10 except for the second argument, so it looks like D10 copied down with only the text argument changed. A reader who clicks the morbidity label to see how the adjustment is derived lands on the mortality row. No value depends on it.",
+  "impact": {
+    "size": "none",
+    "basis": "The cell is a text label with a link; trace.py shows no formula reads it, so no number in the workbook can change. No recalc.py run is needed or was made for this."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

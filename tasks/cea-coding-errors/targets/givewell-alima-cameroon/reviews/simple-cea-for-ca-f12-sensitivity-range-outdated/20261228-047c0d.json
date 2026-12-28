@@ -1,0 +1,37 @@
+{
+  "finding": "simple-cea-for-ca-f12-sensitivity-range-outdated",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I re-derived the claim from the snapshot without reading other reviews. Column F is headed 'CE over this range' and sits beside the typed ranges in column E, so F12 should be the result D40 takes when D12 is set to each end of '1% - 7%'. I set D12 to 0.01 and to 0.07 with recalc.py and got 3.40 and 18.53, against the displayed '4x - 22x'. I then looked for a reading that rescues 22x. (1) Rounding of the displayed range: the lower end can be reconciled (1.49% gives 4.64, so some value that displays as 1% gives 4x), but the upper end cannot (7.49% gives only 19.77). (2) The range might have been applied condition by condition in Consultation type BOTEC rather than to the average: setting D3:D10 there to 0.07 gives 19.28 in D40 and 15.18 in Consultation type BOTEC!B45, neither of which is 22. (3) There is no note on E4, F4 or row 12 (the tab's only note is on C40, about the benchmark), and the target's README says only that the ranges in columns E and F are typed; it names no sister model, and I did not look in the source workbooks, which cannot show what this workbook's D40 returns. So the upper end of F12 does not correspond to the current model under any reading I could find. I also ran both ends of the other eight ranges. Most agree with column F after rounding, but four ends are one whole multiple away (F11 upper: 9.59 against '9x'; F24 lower: 7.52 against '7x'; F25 lower: 7.52 against '7x'; F36 upper: 8.59 against '8x'), which suggests the whole column was typed when the best guess was a few percent lower than today's 7.96 and was not refreshed afterwards (rounding down instead does not fit either: it would give 4x for D13=0.25 and 9x for D34=0, against the displayed 5x and 10x). That supports the finding's category (a stale typed value) and means a refresh would best cover the whole column, but row 12 is the only one that is off by more than a rounding step, so the finding as filed stands. Its impact of none is right: F12 is text and nothing reads it. The proposed replacement of about 3x to 19x matches my runs.",
+  "impact_check": "recalc.py, watching Simple CEA for CA!D40 (7.956198039 before each run): D12=0.01 -> 3.401182259; D12=0.07 -> 18.53203053; D12=0.0149 -> 4.636868201; D12=0.0749 -> 19.76771647. Consultation type BOTEC!D3:D10=0.07 -> D40 19.27726291 and Consultation type BOTEC!B45 8.439004652 -> 15.18081136; D3:D10=0.01 -> D40 3.028566067, B45 2.500894472. Other rows, D40 at each end: D11=15000 -> 4.066688612, 41000 -> 9.5913669; D13=0.25 -> 4.699918638, 0.65 -> 10.81278972; D24=16000 -> 7.52254664, 43000 -> 8.274703892; D25=0.004 -> 7.523963256, 0.015 -> 8.753596692; D26=0.2 -> 7.495573451, 0.65 -> 8.437760109; D32=-0.55 -> 5.11469874, -0.2 -> 9.092797759; D34=-0.3 -> 6.961673284, 0 -> 9.945247549; D36=0.35 -> 8.592693882, 0 -> 6.364958431. No output cell changes when F12 itself is edited, since it is text.",
+  "evidence": [
+    {
+      "cell": "Simple CEA for CA!F4",
+      "value": "CE over this range"
+    },
+    {
+      "cell": "Simple CEA for CA!E12",
+      "value": "1% - 7%"
+    },
+    {
+      "cell": "Simple CEA for CA!F12",
+      "value": "4x - 22x"
+    },
+    {
+      "cell": "Simple CEA for CA!D12",
+      "formula": "=average('Consultation type BOTEC'!D3:D10)"
+    },
+    {
+      "cell": "Simple CEA for CA!F11",
+      "value": "4x - 9x"
+    },
+    {
+      "cell": "Simple CEA for CA!F36",
+      "value": "6x - 8x"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

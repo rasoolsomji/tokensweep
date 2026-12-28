@@ -1,0 +1,65 @@
+{
+  "id": "simple-cea-k12-reads-row-71",
+  "snapshot": "66df6ab248a4",
+  "unit": "ilc-benefits-r0001-r0039",
+  "category": "wrong-reference",
+  "cells": [
+    "Simple CEA!K12:L12"
+  ],
+  "claim": "In Simple CEA row 12 (person-years of coverage from funding opportunities in other states) the Andhra Pradesh and Madhya Pradesh cells K12:L12 read Main CEA row 71, a units-of-value row of the third benefit stream, where the rest of the row reads Main CEA row 96; they should read Main CEA!I96:J96.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!H12",
+      "formula": "='Main CEA'!H96"
+    },
+    {
+      "cell": "Simple CEA!K12",
+      "formula": "='Main CEA'!I71"
+    },
+    {
+      "cell": "Simple CEA!L12",
+      "formula": "='Main CEA'!J71"
+    },
+    {
+      "cell": "Simple CEA!M12",
+      "formula": "='Main CEA'!K96"
+    },
+    {
+      "cell": "Simple CEA!K11",
+      "formula": "='Main CEA'!I70"
+    },
+    {
+      "cell": "Main CEA!C96",
+      "value": "Additional person-years of effective ILC coverage provided due to follow-up grants in other states"
+    },
+    {
+      "cell": "Main CEA!K71",
+      "formula": "='ILC benefits'!J$17"
+    },
+    {
+      "cell": "Main CEA!I71",
+      "value": "-"
+    },
+    {
+      "cell": "Main CEA!I96",
+      "value": "-"
+    }
+  ],
+  "expected": "K12:L12 should read the same Main CEA row as H12 and as the Rajasthan, Bihar and Uttar Pradesh cells of the row: ='Main CEA'!I96 and ='Main CEA'!J96.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!K12:L12",
+      "formula": "='Main CEA'!I96"
+    }
+  ],
+  "explanation": "I came across this while looking at what reads ILC benefits rows 1 to 39; it is outside the unit I audited. Simple CEA rows 9 to 12 each copy one person-years row of Main CEA: row 9 reads row 19, row 10 reads row 46, row 11 reads row 70, and row 12 reads row 96 in its overall cell (H12) and in the three state cells that hold formulas (M12, Y12 and AK12). K12:L12 instead read Main CEA!I71:J71, the row directly below the one K11:L11 read, which is what filling K11:L11 down one row produces. Main CEA row 71 is not a person-years row: it holds the units of value from averting under-five deaths for the third benefit stream (K71 reads 'ILC benefits'!J$17). Nothing changes today because Main CEA!I71:J71 and I96:J96 all hold a typed dash for these two states, which the sum in row 13 ignores. I found no note that explains the reference.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with --set \"Simple CEA!K12:L12=='Main CEA'!I96\": Simple CEA!K12 - -> -, L12 - -> -, K13 57753389.38 -> 57753389.38, L13 73768798.63 -> 73768798.63, Simple CEA!H33 21.63925431 -> 21.63925431, Main CEA!H6 21.63925431 -> 21.63925431. Both the cells read now and the cells that should be read are typed dashes for the two grant states, which are not part of the other-states streams, so no number changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
