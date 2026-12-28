@@ -1,0 +1,73 @@
+{
+  "id": "inputs-l164-old-drc-net-use",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0118-r0164",
+  "category": "stale-value",
+  "cells": [
+    "Inputs!L164:M164"
+  ],
+  "claim": "The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, the national DRC figure of the December 2024 model.",
+  "evidence": [
+    {
+      "cell": "Inputs!E164",
+      "value": "Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets"
+    },
+    {
+      "cell": "Inputs!AJ164",
+      "value": "GBD 2023 (DRC); GBD 2021 (rest)"
+    },
+    {
+      "cell": "Inputs!K2",
+      "value": "DRC"
+    },
+    {
+      "cell": "Inputs!L3",
+      "value": "Ituri"
+    },
+    {
+      "cell": "Inputs!M3",
+      "value": "Kasai Oriental"
+    },
+    {
+      "cell": "Inputs!K164",
+      "value": 0.647599561081538
+    },
+    {
+      "cell": "Inputs!L164",
+      "value": 0.67518
+    },
+    {
+      "cell": "Inputs!M164",
+      "value": 0.67518
+    },
+    {
+      "cell": "Main CEA!L105",
+      "formula": "=Inputs!L164"
+    },
+    {
+      "cell": "Main CEA!L107",
+      "formula": "=L104/(1-L106)"
+    }
+  ],
+  "expected": "The province columns take the same GBD 2023 net-use figure as the DRC column until province figures exist.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!L164",
+      "formula": "=$K164"
+    },
+    {
+      "cell": "Inputs!M164",
+      "formula": "=$K164"
+    }
+  ],
+  "explanation": "Row 164 is the share of under-5s sleeping under nets in the population that GBD's death rates describe; the model uses it to undo the effect of existing nets on the GBD death rate (Main CEA rows 105 to 107). All three columns K, L and M sit under the heading DRC, and the two province columns hold the same figure as each other, 0.67518, so it is not a figure worked out for either province. The published December 2024 nets model (a copy is in this repository at targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J166:L166) has 0.67518 in all three DRC columns of this row. In this model only K164 changed, to 0.6476, and the source label became 'GBD 2023 (DRC); GBD 2021 (rest)'. Net use should come from the same GBD round as the death rate it corrects, and in the province columns the death rate is already the newer one: the lookups in rows 121 onward return the same DRC figures in L and M as in K. So the two province cells were left behind when the DRC column was updated. A finding already filed in this target, inputs-l132-drc-provinces-old-adjustments, shows the same thing for rows 132 and 133; the row above this one, 163 (deaths averted by vaccines), has the same pattern (K -0.051488, L and M -0.107855) but no label that contradicts it, so I leave it out of the claim. Innocent reading considered: the provinces may be kept on older data on purpose; no note says so and the label says the opposite. The sister model (target givewell-itn-2026) has the same two cells and a finding on them, inputs-l164-old-drc-net-use, confirmed by two reviewers, which I read before checking this workbook; the check of the December 2024 copy and the recalculation are my own.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Inputs!L164:M164 set to =$K164: Main CEA!L239 (Ituri) 17.03192501 -> 16.58830084 (-2.6%) and Main CEA!M239 (Kasai Oriental) 13.4441615 -> 13.10720769 (-2.51%). The DRC column K239 stays 15.47104338."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
