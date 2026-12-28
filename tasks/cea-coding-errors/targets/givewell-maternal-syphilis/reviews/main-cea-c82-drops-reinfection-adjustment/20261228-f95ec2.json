@@ -1,0 +1,40 @@
+{
+  "finding": "main-cea-c82-drops-reinfection-adjustment",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I traced the 0.33 in Main CEA!C82 to the workbook its note cites (source 17ivGP0KAT). There, Assumptions!C53 (0.330462963) is the effective number of later pregnancies affected, built from the chance of a further pregnancy and of the infection still mattering; it contains no allowance for reinfection. The source's Benefits tab then copies that figure (C29) and, for each outcome in later pregnancies, multiplies it by one minus the reinfection rate: C30 is =C23*C$29*(1-'Treatment effects'!$C$16), and the same in rows 31 to 33. This model copied the 0.33 and applies it as (1+C82) to each outcome in rows 83 onward, with no reinfection term, while its own Treatment effects tab still carries the reinfection rate (C16) and a note saying it 'is used to estimate the benefit to subsequent pregnancies'; nothing reads C16. So one step of the cited calculation was dropped when it was condensed into a single typed factor. I had looked at the source's Assumptions rows when reviewing the related finding on C16 and wrongly concluded that the source does not use the reinfection rate; the Benefits tab shows it does, and I have corrected that review. Medium because the authors could have chosen to drop the reinfection discount, but the retained input and its note say otherwise. The size depends on C16, which the other finding shows is overstated as written, so the effect at the published C16 is an upper bound.",
+  "impact_check": "My own recalc.py run with Main CEA!C82:D82 and Summary CEA!B27:C27 set to =0.33*(1-'Treatment effects'!$C$16): C82 0.33 -> 0.2240764948, Main CEA!B2 29.04817878 -> 26.60916404 (-8.4%), C2 30.273944 -> 27.73730473, D2 27.9827803 -> 25.6286179, Summary CEA!B52 -> 26.60916404 and Main CEA!B122 977.2979858 -> 1061.866907. These match the finding. I did not re-run the author's four-month sensitivity case.",
+  "evidence": [
+    {
+      "cell": "Main CEA!C82",
+      "value": 0.33
+    },
+    {
+      "cell": "Main CEA!C83",
+      "formula": "=C$76*'Treatment effects'!$C30*'Treatment effects'!$C36*(1+C$82)"
+    },
+    {
+      "cell": "Treatment effects!C16",
+      "formula": "=1-(1-C15)^24"
+    },
+    {
+      "source": "17ivGP0KAT",
+      "cell": "Assumptions!C53",
+      "formula": "=C52*(C49+(1-C49)*C50)"
+    },
+    {
+      "source": "17ivGP0KAT",
+      "cell": "Benefits!C29",
+      "formula": "=Assumptions!$C$53"
+    },
+    {
+      "source": "17ivGP0KAT",
+      "cell": "Benefits!C30",
+      "formula": "=C23*C$29*(1-'Treatment effects'!$C$16)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
