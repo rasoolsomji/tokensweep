@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 807 of 1392 |
-| Units audited by two model families | 359 of 1392 |
-| Findings | 604 |
+| Units audited by two model families | 360 of 1392 |
+| Findings | 605 |
 | Confirmed twice | 70 |
-| Confirmed once | 349 |
-| Disputed | 25 |
+| Confirmed once | 351 |
+| Disputed | 26 |
 | Refuted | 3 |
-| Unreviewed | 157 |
+| Unreviewed | 155 |
 
 ## Models
 
@@ -25,7 +25,7 @@ Cost-effectiveness models.
 |---|---|---|---|---|---|---|
 | [`givewell-alima-cameroon`](givewell-alima-cameroon/README.md) | BOTEC of ALIMA's Primary Healthcare and Malnutrition Treatment Program in North Cameroon (June 2025) (public) | 1 | 10 of 10 | 1 of 10 | 12 | 0 of 12 |
 | [`givewell-amf-drc-nets-2027`](givewell-amf-drc-nets-2027/README.md) | GiveWell's CEA of insecticide-treated net (ITN) distributions [DRC 2027-29], 2026 (public) | 1 | 20 of 20 | 0 of 20 | 39 | 0 of 39 |
-| [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 15 of 22 | 1 of 22 | 13 | 0 of 13 |
+| [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 15 of 22 | 2 of 22 | 13 | 0 of 13 |
 | [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 13 of 13 | 2 of 13 | 2 | 0 of 2 |
 | [`givewell-contraception-value`](givewell-contraception-value/README.md) | GiveWell, Valuing Contraception BOTEC, 2026 (public) | 1 | 16 of 27 | 1 of 27 | 13 | 0 of 13 |
 | [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 3 of 4 | 0 of 4 | 2 | 0 of 2 |
@@ -64,7 +64,7 @@ Cost-effectiveness models.
 | [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 10 of 10 | 0 of 10 | 3 | 0 of 3 |
 | [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
-| [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 10 of 10 | 0 of 10 | 5 | 0 of 5 |
+| [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 10 of 10 | 0 of 10 | 6 | 0 of 6 |
 | [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 10 of 10 | 0 of 10 | 9 | 0 of 9 |
 | [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 5 of 5 | 0 of 5 | 1 | 0 of 1 |
