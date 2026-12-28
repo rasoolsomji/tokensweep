@@ -1,0 +1,83 @@
+{
+  "id": "treatment-change-b29-missing-month-of-age",
+  "snapshot": "c58902d6af6b",
+  "unit": "leverage-and-funging-r0061-r0100",
+  "category": "logic-slip",
+  "cells": [
+    "Treatment change!B29",
+    "Treatment change!B38",
+    "Treatment change!B45"
+  ],
+  "claim": "Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.",
+  "evidence": [
+    {
+      "cell": "Treatment change!A19",
+      "value": "Population in age range 1-59 months"
+    },
+    {
+      "cell": "Treatment change!A28",
+      "value": "Total population 1-59 months in 7 LGAs in Gombe"
+    },
+    {
+      "cell": "Treatment change!A29",
+      "value": "Total population 6-59 months in 7 LGAs in Gombe"
+    },
+    {
+      "cell": "Treatment change!B28",
+      "formula": "=sum(B20:B26)"
+    },
+    {
+      "cell": "Treatment change!B29",
+      "formula": "=B28*53/59"
+    },
+    {
+      "cell": "Treatment change!A38",
+      "value": "Population 6-59 months in LGAs where Taimaka currently operates"
+    },
+    {
+      "cell": "Treatment change!B38",
+      "formula": "=sum(B20:B21)*53/59"
+    },
+    {
+      "cell": "Treatment change!A45",
+      "value": "Population 6-59 months in potential expansion LGAs, 2023 projection"
+    },
+    {
+      "cell": "Treatment change!B45",
+      "formula": "=AVERAGE(B22:B26)*53/59"
+    },
+    {
+      "cell": "Treatment change!B35",
+      "formula": "=B32/(B29*B34*(1+B33))"
+    },
+    {
+      "cell": "Treatment change!B36",
+      "formula": "=B35*2"
+    }
+  ],
+  "expected": "Multiply the seven-area total, the two current areas and the mean expansion population by 54/59.",
+  "proposed_fix": [
+    {
+      "cell": "Treatment change!B29",
+      "formula": "=B28*54/59"
+    },
+    {
+      "cell": "Treatment change!B38",
+      "formula": "=SUM(B20:B21)*54/59"
+    },
+    {
+      "cell": "Treatment change!B45",
+      "formula": "=AVERAGE(B22:B26)*54/59"
+    }
+  ],
+  "explanation": "I followed the treatment change counts behind government spending back to the population denominators. The A29 and A38 note assumes an equal population per age group. Whence matches B20:B26 to rounded populations in 19XVJLEFgA Sheet1 D4:D5 and D8:D12, calculated using the 1–59 month share in column C. There is no age-zero group in this base. Reaching age six excludes ages 1, 2, 3, 4 and 5, leaving 59 minus 5 = 54 monthly groups. Subtracting the endpoints 59 minus 6 instead loses one extra month. The program prevalence in row 34 is also for 6–59 months. This is a counting issue within the uniform approximation.",
+  "impact": {
+    "size": "small",
+    "basis": "Recalc with all three conversions corrected takes B29 from 399065.7458 to 406595.2881, B38 from 137984.1525 to 140587.6271 and B45 from 52216.31864 to 53201.5322. Common scaling cancels in B11, but B36 falls from 0.01571771444 to 0.01542664565 and also feeds Untreated mortality!D61:E61. Main CEA!B63 moves from 8.737793073 to 8.735697039 (-0.024%), Simple CEA!F41 from 8.769484676 to 8.76738104 and Optionality!B32 from 12.74588824 to 12.743897."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

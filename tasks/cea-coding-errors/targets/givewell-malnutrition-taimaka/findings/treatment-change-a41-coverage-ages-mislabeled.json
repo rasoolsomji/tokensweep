@@ -1,0 +1,73 @@
+{
+  "id": "treatment-change-a41-coverage-ages-mislabeled",
+  "snapshot": "c58902d6af6b",
+  "unit": "leverage-and-funging-r0061-r0100",
+  "category": "label-mismatch",
+  "cells": [
+    "Treatment change!A41",
+    "Treatment change!A47:A48"
+  ],
+  "claim": "The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.",
+  "evidence": [
+    {
+      "cell": "Treatment change!A34",
+      "value": "Prevalence of SAM among children 6-59 months old"
+    },
+    {
+      "cell": "Treatment change!A38",
+      "value": "Population 6-59 months in LGAs where Taimaka currently operates"
+    },
+    {
+      "cell": "Treatment change!B39",
+      "formula": "=B38*(B33+1)*B34"
+    },
+    {
+      "cell": "Treatment change!A41",
+      "value": "SAM coverage among children 1-59 months old in current LGAs, Taimaka only"
+    },
+    {
+      "cell": "Treatment change!B41",
+      "formula": "=B40/B39"
+    },
+    {
+      "cell": "Treatment change!A43",
+      "value": "SAM coverage among children 6-59 months old in current LGAs, Taimaka and government"
+    },
+    {
+      "cell": "Treatment change!B43",
+      "formula": "=B41+B36*B42"
+    },
+    {
+      "cell": "Treatment change!A45",
+      "value": "Population 6-59 months in potential expansion LGAs, 2023 projection"
+    },
+    {
+      "cell": "Treatment change!A47",
+      "value": "SAM coverage among children 1-59 months in new LGA, Taimaka only"
+    },
+    {
+      "cell": "Treatment change!B47",
+      "formula": "=B46/(B45*B34*(B33+1))"
+    },
+    {
+      "cell": "Treatment change!A48",
+      "value": "SAM coverage among children 1-59 months in new LGA, Taimaka and government"
+    },
+    {
+      "cell": "Treatment change!B48",
+      "formula": "=B47+B36*B42"
+    }
+  ],
+  "expected": "Describe the coverage estimates as applying to ages 6–59 months, consistent with the caseload denominators and row 43.",
+  "proposed_fix": [],
+  "explanation": "B41 divides cases by B39, which combines the age-restricted B38 population with the 6–59 month prevalence in B34. B47 uses B45 with the same restriction and B48 adds the same government term as B43. The raw population starts at one month, but each coverage denominator has already reduced it. The adjacent A43 header correctly identifies the target ages. This label error would remain after fixing the separate one-month discrepancy in the conversion.",
+  "impact": {
+    "size": "none",
+    "basis": "Recalc gives B41 of 0.3409305336, B47 of 0.3003084858 and B48 of 0.308167343 with the published formulas. Updating only the three text labels preserves those values and Main CEA!B63 at 8.737793073."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
