@@ -1,0 +1,49 @@
+{
+  "finding": "integrated-view-c5-conservative-rate-compounded-best-guess-summed",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently when I compared the two conservative paths before fixing the omitted holding subtotals. Despite identical cause inputs, G44 and C44 differed. C5 takes J76, which forwards the product of five signed growth factors, while D5 takes the signed sum in K15. The labels distinguish the input guesses, and the two Base blocks supply both methods for each guess. No note assigns a different aggregation method to the conservative guess. I favor changing C5 to J15 because that also aligns the annual basis with E:H and isolates the effect of adding financial and behavioral terms. Using J19 for D5 is another internally consistent choice within C:D.",
+  "impact_check": "Separate recalc runs with the holding inputs untouched gave C5 0.09416275719 to 0.095 and C44 0.6302653219 to 0.6346190873 (+0.691%) using J15. With D5 reading J19 instead the rate changes from -0.0725 to -0.07495151266 and D44 from 0.1424332297 to 0.1390805929 (-2.35%). The 2021 index stays at 1 either way.",
+  "evidence": [
+    {
+      "cell": "Integrated view!C5",
+      "formula": "=Base!J76"
+    },
+    {
+      "cell": "Integrated view!D5",
+      "formula": "=Base!K15"
+    },
+    {
+      "cell": "Integrated view!E5",
+      "formula": "=Base!J17"
+    },
+    {
+      "cell": "Integrated view!G5",
+      "formula": "=Base!L17"
+    },
+    {
+      "cell": "Base!J15",
+      "formula": "=SUMPRODUCT($I10:$I14,J10:J14)"
+    },
+    {
+      "cell": "Base!K15",
+      "formula": "=SUMPRODUCT($I10:$I14,K10:K14)"
+    },
+    {
+      "cell": "Base!J19",
+      "formula": "=(1+D19)*(1+E19)*(1+F19)*(1+G19)*(1+H19)-1"
+    },
+    {
+      "cell": "Base!J76",
+      "formula": "=K76"
+    },
+    {
+      "cell": "Base!K76",
+      "formula": "=(1+E76)*(1+F76)*(1+G76)*(1+H76)*(1+I76)-1"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
