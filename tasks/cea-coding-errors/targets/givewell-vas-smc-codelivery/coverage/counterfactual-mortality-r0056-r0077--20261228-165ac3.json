@@ -1,0 +1,41 @@
+{
+  "unit": "counterfactual-mortality-r0056-r0077",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py's grouped form, and rows 5 to 55 of the same tab with rows.py for context. Traced rows 57 to 69, columns R to AC, with trace.py --brief: every cell reads its own column or a $-fixed cell in column H, and the only flag is a header spelling difference (FCT (Abuja) against FCT) on Y67. Followed each reference by hand: row 57 to Inputs row 52, row 58 to Inputs!H53, row 60 to Inputs row 54, row 62 to Inputs row 55 times (1-0.03), row 59 to rows 54 and H58, row 61 to rows 59 and 60, row 63 to rows 57, 61 and 62, row 66 to rows 28 and 63, row 67 to Main CEA rows 54 and H50, row 68 to Inputs row 58, row 69 to rows 66 to 68. Units agree along the chain (all are annual rates or shares for 6-59-month-olds). Read Main CEA rows 28 to 62 to see what rows 54, 50 and 55 are; the only reader of the unit's result is Main CEA!R55:AC55, which reads row 69 in its own column. Row 63 is read only by rows 66 and 76, row 69 also by row 77. Entered numbers: the unit has none of its own except the 0.03 inside row 62, which the note on E62 states (0.97). Behind the unit, ran whence.py on Inputs!S52:T55 and Inputs!S58:AC58: 0.7936949983 and 0.7 match the cited SMC CEA (sources/1fUZFe-pDv Main CEA rows 49 and 54, Nigerian columns), 0.9371016499 matches sources/1kSHc9_cwC Calc Adherence adjustment!D29, 0.75 (Inputs!H53) equals Main CEA!H51 of the same SMC CEA, read directly, and each state's baseline coverage in Inputs row 58 matches the same state's column in row 15 of sources/15oZFNaG2c VAS coverage (checked the state headings one by one, including Niger State against column L). The three stored import results in R57, R60 and R62 equal the cells they name. Compared the whole tab cell by cell with the October 2023 version (sources/1FMx18d6pM) using a read-only script: the only difference is the heading H3, so column X was not changed on this tab by the 2025 update. Compared the row 66 to 69 construction with the two VAS models that have no SMC section (targets/givewell-vas Main CEA rows 54 to 57 and sources/1NcR1RR3Wy Main CEA rows 52 to 55): same back-out formula. Looked at the GBD lookups behind column X (Inputs!X24, X27, X32, X38, X41, X48) only far enough to see that they look up the state heading in row 3 in the state tables, and that X38, X41 and X48 differ from the country Niger's Q38, Q41 and Q48. Rows 71 to 77 (the older method, which the README says shows #REF!) were read formula by formula. Ran unit.py --leads afterwards: no handoffs and no findings on these rows.",
+  "not_checked": "The GBD lookups and the ITN adjustment that feed rows 28 and 54 (rows above this unit, and Inputs rows 24 to 48) were not audited beyond the glance described. Whether GBD 2019 mortality in these states already reflects SMC, and whether subtracting the SMC effect before dividing out the VAS effect is the right order, are modelling questions and were not examined. The stored results of the three importrange cells in column R were compared with the source snapshots as downloaded, not with the sources as they stood when imported.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Counterfactual mortality!R67:AC67",
+      "suspicion": "The row divides each location's expected mortality reduction (Main CEA row 54) by the all-locations cell Main CEA!$H$50, which could be a wrong or misanchored reference, or the overall column used where a location's own value exists.",
+      "why_dismissed": "Main CEA!H50 is the reduction for delivering one round instead of two, and Main CEA row 54 is H48/H49*H50 times the validity adjustments. Dividing by H50 takes that factor out again, giving the effect of a full year of VAS, which is what is needed to back the existing programmes' effect out of observed mortality in row 69. The VAS models without a one-round factor use their full-effect row directly in the same formula (targets/givewell-vas Main CEA!I57 =I55/((1-I54)*I56+(1-I56))). Main CEA!R50:AC50 hold dashes, so there is no location value to prefer. For scale only: replacing the row with ='Main CEA'!S54 moved Main CEA!S3:AC3 by between -0.282% (AB) and -2.9% (W) in a recalc.py run. The row's type tag says input although it is a calculation; that is an imprecise tag only."
+    },
+    {
+      "cells": "Counterfactual mortality!I76:Q76, Counterfactual mortality!AD76:AJ76",
+      "suspicion": "These cells hold =I29/(1-$H75), which reads the empty row 29 and the dash in H75 and looks like row 75's formula (=I28/(1-$H74)) dragged down one row; the Nigerian columns of the same row hold =sum(R75-R63).",
+      "why_dismissed": "Almost certainly a fill-down artefact, but it sits in the columns left over from the wider VAS model, inside the older-method block that already shows #REF! from row 73, and nothing reads these cells (row 77 exists only in R:AC). I cannot say what the authors would want there (a dash, or a copy of row 75), so it is untidiness in dead cells and not a finding. The October 2023 version has the same formulas."
+    },
+    {
+      "cells": "Counterfactual mortality!R57, Counterfactual mortality!R60",
+      "suspicion": "The Borno column imports Main CEA!P49 and P54 of the SMC CEA; in the snapshot of that workbook column P is Bauchi and Borno is column Q.",
+      "why_dismissed": "Column R is a leftover column whose result is #REF!, the two SMC CEA columns hold the same values in both rows (0.7936949983 and 0.7), and the SMC CEA's column order may have changed since the import was written. Nothing in S to AC reads column R."
+    },
+    {
+      "cells": "Counterfactual mortality!S62:AC62",
+      "suspicion": "The label (proportion of counterfactually distributed VAS distributed in areas where SMC is implemented) does not describe the formula, which is 0.97 times the adherence adjustment for second and third SMC doses.",
+      "why_dismissed": "The note on E62 says exactly what the row holds and why (0.97 * 0.94 = 0.91), so the loose label is explained on the cell."
+    },
+    {
+      "cells": "Counterfactual mortality!R68:AK68",
+      "suspicion": "The row uses the wider-population baseline coverage (Inputs row 58) and not the higher figure for children reached by the programme (Inputs row 201) that Main CEA row 42 uses; it also runs one column past the last location (AK).",
+      "why_dismissed": "Row 69 backs VAS out of population-wide GBD mortality, so the wider-population figure is the matching one; the source workbook keeps the two as separate rows (15 and 16) for these two uses. AK68 reads an empty cell and nothing reads it."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "trace.py --brief prints one line per empty cell for the blank rows inside a range (rows 58, 64, 65 here); skipping wholly empty rows would shorten its output.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
