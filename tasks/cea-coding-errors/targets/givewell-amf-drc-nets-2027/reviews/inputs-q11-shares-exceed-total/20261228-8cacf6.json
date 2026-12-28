@@ -1,0 +1,47 @@
+{
+  "finding": "inputs-q11-shares-exceed-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The three shares for the PMI states add to 0.962933 + 0 + 0.0386617 = 1.0015947, and Main CEA rows 16 to 21 divide the grant by the grantee share and then allocate that total by all three shares, so the parts exceed the whole by about $457,000 of $286.6 million. My own check of every location column found this the only column off by more than 0.02% (Ituri and Kasai Oriental are off by 0.017%, the rest by a rounding digit). The innocent explanations I tried: a fourth, unlisted share would make the total fall short, not exceed; and rounding cannot produce a gap in the third decimal. whence.py shows where the pair came from: in the previous version of the model (source workbook 1VEtie59Tg) both Nigerian columns hold 0.9613383 and 0.0386617, which add to exactly 1. Here the GF-states column keeps that pair, while the PMI-states column has a new grantee share (0.962933) beside the old government share. So the likeliest story is that the grantee share was updated and its complement was not, which would make Q13 the stale cell (it should be 0.037067). The finding's proportional rescaling is one of three ways to reconcile the two numbers and gives the largest effect; the effect under the likeliest reading is about a tenth of that. Because the cost analysis behind the row is unpublished, which cell is wrong cannot be settled from here, so 'transcription-error' with both readings stated is the right form; I would call the size small under any reading.",
+  "impact_check": "My own recalc.py runs, three readings. (a) Q13 set to 0.037067, the complement of Q11: Main CEA!Q21 11081382.82 -> 10624303.04, Q239 15.38091501 -> 15.38292698 (+0.013%), Q260 4137.105897 -> 4136.564794. (b) Q11 set to 0.9613383, the complement of Q13: Q16 286624303 -> 287099765, Q239 -> 15.4048918 (+0.156%), Q260 -> 4130.666739. (c) the finding's rescaling of both: Q239 -> 15.4040426 (+0.15%), Q260 -> 4130.894456, matching the finding.",
+  "evidence": [
+    {
+      "cell": "Inputs!Q11",
+      "value": 0.962933
+    },
+    {
+      "cell": "Inputs!Q13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Inputs!P11",
+      "value": 0.9613383
+    },
+    {
+      "cell": "Inputs!P13",
+      "value": 0.0386617
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Inputs!M11",
+      "value": 0.9613383
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Inputs!M13",
+      "value": 0.0386617
+    },
+    {
+      "cell": "Main CEA!Q16",
+      "formula": "=IF(Q8=\"-\",$H8/Q11,Q8/Q11)"
+    },
+    {
+      "cell": "Main CEA!Q21",
+      "formula": "=Q13*Q$16"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
