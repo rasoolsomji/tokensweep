@@ -1,0 +1,65 @@
+{
+  "id": "model-d123-typed-two-for-75th-percentile",
+  "snapshot": "edaeb9891059",
+  "unit": "model-r0080-r0123",
+  "category": "hardcoded-value",
+  "cells": [
+    "Model!D123"
+  ],
+  "claim": "The break-even cost per year of contraception at the 75th percentile divides a typed 2 by ten times the benchmark, where the 25th-percentile cell beside it reads the percentile from row 137; the 75th percentile in row 137 is 1.1, so the cell shows $60.06 where the model's own figure gives $33.03.",
+  "evidence": [
+    {
+      "cell": "Model!A123",
+      "value": "If 10x our benchmark"
+    },
+    {
+      "cell": "Model!D122",
+      "value": "75th percentile"
+    },
+    {
+      "cell": "Model!B123",
+      "formula": "=B106/(10*B118)"
+    },
+    {
+      "cell": "Model!C123",
+      "formula": "=C137/(10*B118)"
+    },
+    {
+      "cell": "Model!D123",
+      "formula": "=2/(10*B118)"
+    },
+    {
+      "cell": "Model!A137",
+      "formula": "=A106"
+    },
+    {
+      "cell": "Model!C137",
+      "value": 0.3
+    },
+    {
+      "cell": "Model!D137",
+      "value": 1.1
+    },
+    {
+      "cell": "Model!B118",
+      "value": 0.00333
+    }
+  ],
+  "expected": "=D137/(10*B118), which gives 33.03.",
+  "proposed_fix": [
+    {
+      "cell": "Model!D123",
+      "formula": "=D137/(10*B118)"
+    }
+  ],
+  "explanation": "Row 123 answers the question: at what cost per year of modern contraception would the programme be 10 times GiveWell's benchmark? The answer is the units of value per year divided by ten times the value per dollar of the benchmark. Column B uses the best guess (B106, 0.70) and gets $21.01. Column C, headed '25th percentile', uses the 25th percentile of units of value per year from the uncertainty table (C137, 0.3) and gets $9.01. Column D, headed '75th percentile', should use D137 in the same way; D137 holds 1.1. Its formula has a typed 2 in that place, so it shows $60.06. With the reference the result is $33.03 (my recalc.py run), so the displayed upper break-even cost is 82% too high. The best guess of 0.70 sits between 0.3 and 1.1; a 75th percentile of 2 appears nowhere else in the workbook, which suggests the 2 is left over from an earlier version of the percentile.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads Model!D123, and the output cells (Model!B106, B120:B121) do not change. The cell itself goes from 60.06006006 to 33.03303303 (-45%) in my recalc.py run with the reference in place."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
