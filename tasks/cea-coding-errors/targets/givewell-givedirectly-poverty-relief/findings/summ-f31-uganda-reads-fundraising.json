@@ -1,0 +1,103 @@
+{
+  "id": "summ-f31-uganda-reads-fundraising",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "flex-r0001-r0019",
+  "category": "wrong-reference",
+  "cells": [
+    "Summ!B31",
+    "Summ!D31",
+    "Summ!F31"
+  ],
+  "claim": "In the country allocation table on Summ, Uganda's planned flexible allocation reads the 'Fundraising' line of Flex, Kenya's reads the 'Uganda lump sum' line, and Mozambique's is empty although Flex has a 'Mozambique lump sum' line, so the shares in row 32 are wrong for all five countries.",
+  "evidence": [
+    {
+      "cell": "Summ!A31",
+      "value": "2024 planned flexible allocation"
+    },
+    {
+      "cell": "Summ!B30",
+      "value": "Kenya"
+    },
+    {
+      "cell": "Summ!B31",
+      "formula": "=Flex!B7"
+    },
+    {
+      "cell": "Flex!A7",
+      "value": "Uganda lump sum"
+    },
+    {
+      "cell": "Summ!F30",
+      "value": "Uganda"
+    },
+    {
+      "cell": "Summ!F31",
+      "formula": "=Flex!B6"
+    },
+    {
+      "cell": "Flex!A6",
+      "value": "Fundraising"
+    },
+    {
+      "cell": "Flex!A8",
+      "value": "Kenya lump sum"
+    },
+    {
+      "cell": "Flex!A13",
+      "value": "Mozambique lump sum"
+    },
+    {
+      "cell": "Summ!C31",
+      "formula": "=Flex!B5"
+    },
+    {
+      "cell": "Flex!A5",
+      "value": "Malawi lump sum"
+    },
+    {
+      "cell": "Summ!F32",
+      "formula": "=F31/sum($B$31:$F$31)"
+    },
+    {
+      "cell": "Summ!F32",
+      "value": 0.1975063566
+    },
+    {
+      "cell": "New CEA!F67",
+      "formula": "=Flex!C7"
+    },
+    {
+      "cell": "New CEA!B67",
+      "formula": "=Flex!C8"
+    },
+    {
+      "cell": "New CEA!D67",
+      "formula": "=Flex!C13"
+    }
+  ],
+  "expected": "Each country's cell reads that country's lump sum line on Flex: Kenya B8, Mozambique B13, Uganda B7 (Malawi B5 and Rwanda B4 are already right).",
+  "proposed_fix": [
+    {
+      "cell": "Summ!B31",
+      "formula": "=Flex!B8"
+    },
+    {
+      "cell": "Summ!D31",
+      "formula": "=Flex!B13"
+    },
+    {
+      "cell": "Summ!F31",
+      "formula": "=Flex!B7"
+    }
+  ],
+  "explanation": "Summ rows 30 to 32 set out GiveDirectly's 2024 planned flexible allocation by country (Kenya, Malawi, Mozambique, Rwanda, Uganda) and each country's share. Malawi's cell reads Flex!B5 ('Malawi lump sum') and Rwanda's reads Flex!B4 ('Rwanda lump sum (aka large transfers)'), which is right. Uganda's cell reads Flex!B6, whose label is 'Fundraising' ($8,649,386), not a country programme at all; Kenya's reads Flex!B7, labelled 'Uganda lump sum' ($7,801,000); and Mozambique's is empty, although Flex!B13 is 'Mozambique lump sum' ($943,230). The references are one row above where they should be for Uganda and Kenya, which is what happens when a table is pasted over with a newer version in a different row order: Flex is headed 'Update as of Oct. 2024', and references do not follow pasted data. The model's own country weights show what is intended: New CEA row 67, 'Estimate of where marginal $ goes', reads the Flex shares in C8 for Kenya, C5 for Malawi, C13 for Mozambique, C4 for Rwanda and C7 for Uganda. With the three references corrected, Summ row 32 becomes identical to those weights. I looked for an innocent reading and found none: no note on these cells, and fundraising spending cannot be Uganda's country allocation.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads Summ rows 31 and 32 (the README says nothing reads the tab), so no result changes: in my recalc.py run with the three references corrected, New CEA!B68 stays 3.259245046. The table itself changes: Summ!B31 7801000 -> 7000000, D31 empty -> 943230, F31 8649386 -> 7801000, and the shares in row 32 go from 0.178133695, 0.3271687794, 0, 0.2971911689, 0.1975063566 to 0.1624627722, 0.3325307982, 0.02189139438, 0.30206188, 0.1810531552, which are the weights New CEA row 67 already uses. So a reader of the Summ table sees Kenya and Uganda each about 1.6 percentage points too high and Mozambique at zero."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

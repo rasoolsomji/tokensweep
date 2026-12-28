@@ -1,0 +1,41 @@
+{
+  "finding": "effects-a31-total-labeled-per-person",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Row 32 is labelled 'Value of impact in year of intervention (discounted), per Person' under the heading 'Total DALY alleviation - per person succesfully treated (time-discounted)'. Its formula takes the per-patient figure in row 25 times row 29, 'Additional patients', before spreading it over the years of impact and discounting it. So G32 is the country's total, 1,032,972.6 DALYs for 8,695,566 additional patients, not a per-person figure (the per-person figure is 0.0204 in G25). Results row 7 reads it as 'Benefits at scale' and divides total cost by it, so the model itself treats it as a total. The label is the publisher's template wording: in two sister models built on the same template (targets aim-digital-self-help and aim-maternal-care-training, Effects tab) the row with this label holds a per-person figure (about 0.11 and 0.10) and the multiplication by reach happens elsewhere. Here the reach was folded into this row and the template label and heading were left as they were. The calculation is right; the two labels describe a different quantity from the one the cells hold.",
+  "impact_check": "No number changes with a relabel. From the snapshot, G25 x G29 = 0.02037901258 x 8,695,566 = 177,207 DALYs a year before the spreading and discounting that turn it into the stored 1,032,972.6. I did not repeat the author's diagnostic run.",
+  "evidence": [
+    {
+      "cell": "Effects!A31",
+      "value": "Total DALY alleviation - per person succesfully treated (time-discounted)"
+    },
+    {
+      "cell": "Effects!A32",
+      "formula": "=\"Value of impact in year of intervention (discounted), per \"&'Assumptions & Guidance'!B6"
+    },
+    {
+      "cell": "Effects!G32",
+      "formula": "=FV(-'Assumptions & Guidance'!$B$10, $F$33, -G25*G29)*\n(1-'Assumptions & Guidance'!$B$10)^$F$34"
+    },
+    {
+      "cell": "Effects!G32",
+      "value": 1032972.614
+    },
+    {
+      "cell": "Effects!A29",
+      "value": "Additional patients"
+    },
+    {
+      "cell": "Effects!G29",
+      "value": 8695566
+    },
+    {
+      "cell": "Results!G7",
+      "formula": "=Effects!G32"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
