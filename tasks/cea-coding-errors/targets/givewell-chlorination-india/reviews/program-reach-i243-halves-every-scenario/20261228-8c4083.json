@@ -1,0 +1,57 @@
+{
+  "finding": "program-reach-i243-halves-every-scenario",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently. I reconstructed 624 state-year-site estimates using each state's Inputs trajectory, the actual one- or four-year lags for the small and moderate scenarios, and the model's unlagged high scenario. E86's note combines two equal-sized subgroups in the small scenario, unlike E95 and E104. Halving only that small-scenario sum, as in SVS, reproduced every cell except the ten nonzero years of six MVS rows. I checked the alternative that the extra divisor represents less uptake at multi-village sites. That adjustment is already H204 in each term for both groups, and the separate two-state factor H205 also applies across the board. No additional reduction is identified by I136.",
+  "impact_check": "Recalc with full populations for the moderate and high cases and with only the small case halved gave T243 572861.2343 to 839120.6812 and H262 130350402 to 134279101.5. I explicitly linked Main CEA R66:U66, AF66 and AH66 to the six changed H totals to propagate through the unsupported K66 transpose (K66 itself is unchanged Rajasthan). H66 rose 34151267.89 to 38079967.34, H70 60213534.94 to 62076175.34, H4 6.880379686 to 6.950144908 (+1.01%) and H6 and Simple CEA H33 21.63925431 to 21.70901953 (+0.322%). H2, H3 and H5 did not move.",
+  "evidence": [
+    {
+      "cell": "Inputs!R94",
+      "value": 0.475
+    },
+    {
+      "cell": "Inputs!R103",
+      "value": 0.4
+    },
+    {
+      "cell": "Inputs!R112",
+      "value": 0.5
+    },
+    {
+      "cell": "Inputs!H117",
+      "value": 0.5
+    },
+    {
+      "cell": "Program reach!T217",
+      "formula": "=(product(T146,$H$193,$H$206)+product(T146/2,T$196,$H$207)+product(T146,T$200,$H$208)+product(T146,T$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!T243",
+      "formula": "=(product(T172/2*$H$204,$H$193,$H$206)+product(T172/2*$H$204,T$196,$H$207)+product(T172/2*$H$204,T$200,$H$208)+product(T172/2*$H$204,T$202,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!T242",
+      "formula": "=(product(T171*$H$204,$H$193,$H$206)+product(T171*$H$204,T$197,$H$207)+product(T171*$H$204,T$201,$H$208)+product(T171*$H$204,T$203,$H$209))*$H$205"
+    },
+    {
+      "cell": "Program reach!H204",
+      "formula": "=Inputs!H117"
+    },
+    {
+      "cell": "Program reach!H205",
+      "formula": "=Inputs!H118"
+    },
+    {
+      "cell": "Main CEA!H66",
+      "formula": "=sum(K66:AJ66)"
+    },
+    {
+      "cell": "Main CEA!H70",
+      "formula": "=sum(H65:H66)*$H$68*$H$67*$H$69"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
