@@ -1,0 +1,65 @@
+{
+  "id": "model-c37-pregnancies-versus-unwanted-births",
+  "snapshot": "edaeb9891059",
+  "unit": "household-size-r0001-r0021",
+  "category": "label-mismatch",
+  "cells": [
+    "Model!C37",
+    "Uncertainty analysis!P38"
+  ],
+  "claim": "The notes say household size is reduced by lifetime unintended pregnancies averted, but both formulas subtract only lifetime unwanted live births averted.",
+  "evidence": [
+    {
+      "cell": "Model!C37",
+      "value": "Calculation. Subtracting projected lifetime unintended pregnancies averted from counterfactual household size."
+    },
+    {
+      "cell": "Model!B37",
+      "formula": "='Household size'!B20-'Pregnancies averted'!C24"
+    },
+    {
+      "cell": "Uncertainty analysis!P38",
+      "value": "Calculation. Subtracting projected lifetime unintended pregnancies averted from counterfactual household size."
+    },
+    {
+      "cell": "Uncertainty analysis!B38",
+      "formula": "='Household size'!B20-'Pregnancies averted'!C24"
+    },
+    {
+      "cell": "Pregnancies averted!A17",
+      "value": "Projected unintended pregnancies averted by contraception (lifetime)"
+    },
+    {
+      "cell": "Pregnancies averted!C17",
+      "value": 4.866418427
+    },
+    {
+      "cell": "Pregnancies averted!A24",
+      "value": "Projected unwanted live births averted by contraception (lifetime)"
+    },
+    {
+      "cell": "Pregnancies averted!C24",
+      "formula": "=C17*C20*C23"
+    },
+    {
+      "cell": "Pregnancies averted!C24",
+      "value": 0.7948483431
+    },
+    {
+      "cell": "Heterogeneity across locations!B48",
+      "formula": "=B16-(B28*'Pregnancies averted'!$C$15)"
+    }
+  ],
+  "expected": "Explain that the calculation subtracts projected lifetime unwanted live births averted from the household size without contraception.",
+  "proposed_fix": [],
+  "explanation": "Both calculation notes point readers to the quantity named at Pregnancies averted row 17. The cited formulas actually use row 24, multiplying row 17 by the live birth fraction and then the share unwanted. The Key distinguishes mistimed and unwanted births. Heterogeneity row 48 likewise uses annual unwanted births times the relevant years. The distinction is substantive because counting every unintended pregnancy would even imply negative household size here.",
+  "impact": {
+    "size": "none",
+    "basis": "Household size 4.65 less 0.7948483431 gives 3.855151657. As a diagnostic, substituting C17 for C24 made Model B37 -0.2164184269. Correcting only the descriptions leaves B37, Uncertainty B38 and Model B106 (0.699701628) intact."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

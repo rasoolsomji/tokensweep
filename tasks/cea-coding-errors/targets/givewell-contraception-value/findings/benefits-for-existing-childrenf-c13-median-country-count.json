@@ -1,0 +1,56 @@
+{
+  "id": "benefits-for-existing-childrenf-c13-median-country-count",
+  "snapshot": "edaeb9891059",
+  "unit": "household-size-r0001-r0021",
+  "category": "label-mismatch",
+  "cells": [
+    "Benefits for existing childrenf!C13"
+  ],
+  "claim": "C13 reports a median over 14 countries, but the linked Household size median includes 18 distinct countries.",
+  "evidence": [
+    {
+      "cell": "Benefits for existing childrenf!B13",
+      "formula": "='Household size'!B20"
+    },
+    {
+      "cell": "Benefits for existing childrenf!C13",
+      "value": "Calculation: Refer to \"Household size\" sheet. Using median of household sizes across 14 LMICs. This might be too low if contraceptive users live in larger than average households."
+    },
+    {
+      "cell": "Household size!B20",
+      "formula": "=median(B2:B19)"
+    },
+    {
+      "cell": "Household size!A2",
+      "value": "Côte dIvoire"
+    },
+    {
+      "cell": "Household size!A15",
+      "value": "Zimbabwe"
+    },
+    {
+      "cell": "Household size!A16",
+      "value": "Burkina Faso"
+    },
+    {
+      "cell": "Household size!A19",
+      "value": "Sierra Leone"
+    },
+    {
+      "cell": "Household size!B19",
+      "value": 5.6
+    }
+  ],
+  "expected": "Update C13 to describe the median across 18 countries.",
+  "proposed_fix": [],
+  "explanation": "B13 points directly to B20, where the median includes all 18 numeric observations from rows 2 through 19. The first 14 end at Zimbabwe. Burkina Faso, Chad, DRC and Sierra Leone follow with valid numbers, and all four also have direct links into the country comparison. There is no subset condition or missing observation. The country list agrees with the 18 rows in the adjusted survey model.",
+  "impact": {
+    "size": "none",
+    "basis": "The middle values are 4.6 and 4.7, yielding 4.65. A diagnostic recalc restricting B20 to B2:B15 instead produced 4.6 and changed Model B106 from 0.699701628 to 0.6990307483. The proposed text edit keeps the full median and changes no number."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
