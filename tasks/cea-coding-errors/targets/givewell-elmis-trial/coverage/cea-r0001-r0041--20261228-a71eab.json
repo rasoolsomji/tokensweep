@@ -1,0 +1,46 @@
+{
+  "unit": "cea-r0001-r0041",
+  "snapshot": "7f5f97712b0c",
+  "completed": true,
+  "checked": "Read every row of the tab (it ends at row 41; columns A to P only) with its notes, and followed the references of every formula row with trace.py --brief (rows 6, 8, 10, 11, 13, 19, 22, 23, 26, 38 to 41 on columns B to D; unit.py's grouping shows the same pattern continues to P). Formula patterns: the four rows with two patterns (6, 10, 11, 23) differ only in column B, where the Laos name is typed in place of the heading 'Laos RCT' (rows 10, 11, 23) or the trial borrows the national figure per region (B6 =$C$6, as the README says); rows 12, 16, 27 and 30 differ in column B as their notes say (88/1269; 40% against 30%; no downside adjustment for the trial). The $ anchors (B$18, B$21, B$23, C$7, $B$5, $B$6, $B$8, LF!H$103) are all harmless or needed. Lookups, by a read-only script comparing without regard to case: for each of the 15 columns the name matches exactly one row of Population column C (all 22 rows are both sexes, under 5, number, 2023) and row 10 returns its column H; '<5 years' plus the name matches exactly one row of the Moral weights table (all 168 rows are deaths, both sexes, all causes, number, 2023) and row 11 returns its column N; the name matches exactly one cell of Moral weights column A, and row 23 returns the SUMPRODUCT in column C beside it, labelled 'Value of preventing an under 5 death', whose four age brackets add up to the same under-5 total row 11 reads. Deaths over population is between 0.8% and 2.6% a year in every column, so the two tables agree on the place. Typed values against sources: row 21 (1.4%) equals the cited H34 'Temporal uncertainty'; row 30's four figures equal the cited totals (SMC Main CEA H163 -0.08, nets H172 -0.04, vitamin A row 124 Nigeria columns -0.14, New Incentives H208 -0.07); row 27 (0.00333) is the cited benchmark B11 = 0.003328414884 rounded (see leads_dismissed); the six facility counts quoted in the note on B12 add up to 1,269. Units and time bases: row 13 is deaths a year in the covered population, row 18 applies each validity adjustment once, row 19 is deaths averted a year, row 22 is five years of them discounted at 1.4% (PV with payments at the start of each year), row 25 multiplies by value per death, row 26 divides by the direct cost in row 8, row 38 applies the downside and excluded-effects adjustments once each, row 39 divides by the benchmark and row 41 applies the leverage and funging adjustment once; row 36 sums all four excluded effects (32 to 35). Readers: LF row 2, 3, 7 and 43 read CEA rows 1, 41, 8 and 38 column for column (LF H to V are CEA B to P) and CEA row 40 reads LF row 103 the same way; VOI rows 3, 4 and 32 read B4, B8 and B41, and VOI row 33 multiplies B41 by the same direct cost (B8) that B26 divides by, so the trial's value is on a consistent cost base; row 28 and B10 are read by nothing and are display only. Recomputed column E (Sierra Leone) by hand from its inputs, rows 6 to 41: every step matches the stored values. Ran unit.py --leads at the end: no handoffs and no findings on these rows.",
+  "not_checked": "Row 5's counts of regions (C5:P5 cite datasets on data.humdata.org; B5 cites an unpublished reply), row 15's three percentages (a journal table), B4, B8 and the 88 in B12 are not in sources/ and were not compared with anything. The pasted Population and Moral weights tables were not compared with IHME's data. The LF and VOI tabs were read only as far as their links to this tab; the Moral weights tab was left to its own units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!B27:P27",
+      "suspicion": "The benchmark is typed as 0.00333 in 15 cells (and again in VOI!B9:E9) while the cited sheet computes 0.003328414884.",
+      "why_dismissed": "A rounding of an entered value, 0.048% from the source, which the task says not to report. recalc.py with B27:P27 set to 0.003328414884: CEA!B41 0.8280556565 -> 0.8284500076 (+0.0476%), VOI!B41 7.267173734 -> 7.267366371 (+0.00265%); setting VOI!B9:E9 as well gives the same VOI!B41."
+    },
+    {
+      "cells": "CEA!B8:P8",
+      "suspicion": "The trial's cost is scaled to a country by the number of regions (C5/$B$5, 23 regions in the trial) while its deaths are scaled by the share of health facilities (B12 = 88/1269, about 7%), so cost and benefit of the trial column rest on different bases.",
+      "why_dismissed": "The note on A7 says the authors believe most costs come from the administrative level targeted, and the note on C12:P12 calls the national scope arbitrary: a modelling choice, not a slip."
+    },
+    {
+      "cells": "CEA!B34:P34",
+      "suspicion": "'Morbidity benefits for other age groups' is the product of rows 32 and 33 (10% x 5%), not an entered guess like its neighbours.",
+      "why_dismissed": "It reads as intended: other ages' mortality benefit times the ratio of morbidity to mortality benefit. Nothing shows it to be unintended, and the row is included once in row 36."
+    },
+    {
+      "cells": "CEA!K5",
+      "suspicion": "From memory only, I would have expected fewer second-level districts for Somalia than the 91 entered; the other counts looked familiar.",
+      "why_dismissed": "Not settled: the cited dataset is not in sources/ and I did not use the network, so this is a recollection, not a check. A person with the dataset could confirm the count in a minute."
+    },
+    {
+      "cells": "CEA!B20, CEA!B22",
+      "suspicion": "The trial column counts five years of deaths averted, like the national columns, although VOI!A32 calls its result the cost-effectiveness 'during trial period'.",
+      "why_dismissed": "Row 20 is an entered guess explained in its note; the wording of a label on another tab does not show the 5 in B20 to be a slip."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "VOI!B17:E17",
+      "note": "The AVERAGEIFS takes whole rows of CEA (8, 41 and 1), so its candidates include column B, the trial itself (direct cost 2,069,027), beside the national programmes. CEA!B41 is 0.83 today, below every bar, so the trial is not averaged in and no number is affected; whether column B should be excluded by name as Nigeria is belongs to whoever audits VOI."
+    }
+  ],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
