@@ -1,0 +1,61 @@
+{
+  "unit": "heterogeneity-across-locations-r0082-r0126",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "Read every row of the unit in unit.py and ran trace.py --brief over B83:R105 and B107:R126. Lined the rows up against the Model tab step by step (this tab's rows 83 to 105 against Model rows 82 to 105, row 108 against Model!B106, rows 111 to 114 against Model!B111:B114, row 116 against Model!B107) and compared each formula with Model's for the same step: rows 85, 89, 92, 96, 100, 105 and 108 are Model's formulas with the column's own inputs (row 100 folds Model's row 98 subtotal into one formula; the nine terms of row 108 and the six of row 111 are the same benefits as Model!B106 and Model!B111). Checked that each column-B cell reads the Model row whose label it shows, including the crossed pair B112 =Model!B113 and B113 =Model!B112, which match by label. Checked that rows 83 and 87 read the column's own rates (rows 8 and 11) and that each scenario column raises only its own parameter. Used the scenario columns as a test that the tab reproduces Model: a scenario that does not touch a benefit should show 0 in rows 111 to 114; that holds for rows 111, 113 and 114 and fails for row 112, which led to the fertility rate in B15 (already filed; see the review). Read B119:B126 against the scenario headers one by one, which led to B122 (already filed; see the review). Looked at what reads these rows: rows 129 to 149 read B119:B126 and row 108, and rows 154 to 158 read row 108. There are no typed numbers in the unit (H107 is a typed label). Ran recalc.py for both filed findings and for the handoff below. After forming my own view I read the leads: both things I found were already filed by an earlier agent of the same model, so I wrote a repeat-find review of each and filed nothing new.",
+  "not_checked": "The rows before 82 that these rows read (rows 2 to 16 inputs, rows 19 to 80) were read for context and to trace references, not audited cell by cell; they belong to other units. The stored results of the QUERY formulas in C2:J3 were taken as given. I did not check the values behind 'Mortality benefits due to impro'!B14:B15 or the moral weights that rows 84 to 104 copy from Model.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Heterogeneity across locations!K84, Heterogeneity across locations!F86, Heterogeneity across locations!K86 (and the same in rows 88, 90, 91, 95, 99, 103, 104)",
+      "suspicion": "In the rows that hold a constant 'that does not vary by country', each cell reads the cell to its left, but K reads column I (Chad), skipping J, and F reads column C (Nigeria), skipping D and E. trace.py flags them as reading under another column's header.",
+      "why_dismissed": "The whole row is a chain that ends in column B, which reads Model, so every cell returns Model's value whichever link it starts from. The skipped links look like traces of columns inserted later. Nothing differs today, and the chain is equally exposed to an override at any link, so there is no cell I could call wrong."
+    },
+    {
+      "cells": "Heterogeneity across locations!J117",
+      "suspicion": "Handoff from the auditor of rows 128 to 158: a lone unlabelled formula =J113/J108 under Sierra Leone.",
+      "why_dismissed": "Tested: it is the share of Sierra Leone's result that comes from economic benefits for women (0.094), nothing reads it, and no other column has it. A leftover working cell; untidy, not an error."
+    },
+    {
+      "cells": "Heterogeneity across locations!C105:R105",
+      "suspicion": "The well-being benefit is scaled by the column's pregnancies averted relative to the low-income column (C19/$B$19), where Model!B105 has no such term.",
+      "why_dismissed": "The row's note says so in words ('Multiply benefits for low-income countries by ratio of target country's averted pregnancies...'). A stated modelling choice; in column B's terms the ratio is 1, so the scenario columns still reproduce Model (M114 to R114 are 0)."
+    },
+    {
+      "cells": "Heterogeneity across locations!N108, Heterogeneity across locations!N89",
+      "suspicion": "The '10% higher neonatal mortality' scenario lowers the result (N108 is below B108), which looks like a sign slip.",
+      "why_dismissed": "It follows from Model's own step, which this row copies: under-5 deaths averted are net of infant deaths (=C88*C87*C27-C85, as Model!B88), so with under-5 mortality held fixed a higher infant rate moves deaths from the under-5 weight (116) to the infant weight (84). Model's note on row 88 explains the subtraction."
+    },
+    {
+      "cells": "Heterogeneity across locations!N1, Heterogeneity across locations!A122, Heterogeneity across locations!A83",
+      "suspicion": "The scenario and the sensitivity row are called 'neonatal mortality', but the row they move is 'Infant mortality rate' (rows 8 and 83).",
+      "why_dismissed": "Wording only: N8 is the cell the scenario raises and row 83 reads it, so the calculation is consistent. An imprecise label, not reportable."
+    },
+    {
+      "cells": "Heterogeneity across locations!H107",
+      "suspicion": "H107 is a typed 'DRC' where the other header cells of row 107 are =B1, =C1 and so on.",
+      "why_dismissed": "A deliberate short form of the long header in H1; H153 does the same. Text only."
+    },
+    {
+      "cells": "Heterogeneity across locations!B83:B105",
+      "suspicion": "Column B of the body reads Model's intermediate results but nothing in the tab reads those cells (mechanical lead 8).",
+      "why_dismissed": "Column B is shown for comparison; its total B108 and breakdown B111:B114 read Model directly. Consistent with the README's description of the column."
+    },
+    {
+      "cells": "Heterogeneity across locations!B112, Heterogeneity across locations!B113",
+      "suspicion": "B112 reads Model!B113 and B113 reads Model!B112, which looks like two swapped references.",
+      "why_dismissed": "The two tabs list the benefits in a different order; each cell reads the Model row with its own label ('Increased resources for existing children' and 'Economic benefits for women' / 'Increased earnings for women'), and the country columns agree (C112 reads row 43, C113 row 52)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Heterogeneity across locations!B10",
+      "note": "Seen independently of the earlier handoff on the same cell, while tracing B83 back through Model!B82 to B8: B10 is =AVERAGE(C10:I10), a formula among typed neighbours (B9, B12, B13), and its range stops one column short of the last country (J10, Sierra Leone). My recalc.py run with =AVERAGE(C10:J10): B10 0.04759714286 -> 0.049385, B8 0.04714965242 -> 0.048043581, Model!B106 0.699701628 -> 0.6991877816 (-0.0734%). I could not settle whether an average of these particular countries is what the low-income figure is meant to be, so it is not filed."
+    }
+  ],
+  "feedback": "Both slips I found in this unit had been filed the day before from the neighbouring unit by an agent of the same model, so this cycle has two repeat-find reviews and no new finding. trace.py --brief stops at 400 cells for a range, which is about half of one unit of this tab (17 columns by 45 rows); I ran it in two parts. In rows that are a left-to-right chain of a constant, its 'reads under a different column header' flag fires for every cell, which hides the two cells per row that break the chain (K and F).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

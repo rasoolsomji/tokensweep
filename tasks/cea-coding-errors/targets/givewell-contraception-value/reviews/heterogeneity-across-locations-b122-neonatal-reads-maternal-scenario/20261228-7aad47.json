@@ -1,0 +1,21 @@
+{
+  "finding": "heterogeneity-across-locations-b122-neonatal-reads-maternal-scenario",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing the unit that contains the cell (heterogeneity-across-locations-r0082-r0126), before reading the filed findings; this is a repeat find by the same model that wrote the finding. Rows 119 to 126 are a column of eight differences, one per scenario column K to R, each of the form <scenario>108-$B108. Reading the eight formulas in order gives K, L, M, M, O, P, Q, R: B122 repeats column M and column N is the only scenario that no row reads. trace.py --brief shows B122 landing under the header '10% higher Maternal mortality ratio' while its own label is 'Neonatal mortality rate'. Column N is the scenario that belongs to the label: N83 is =N8 and N8 is the only cell of row 8 that is raised (=$B8*1.1), and N108 differs from M108. B121 and B122 hold the identical value 0.003288166621, which a maternal and a neonatal scenario could not share. I looked for an innocent reading and found none: there is no note on rows 118 to 126; the wording 'neonatal' against row 8's 'infant mortality rate' is the tab's own inconsistency and does not make column M the right one; and the two cells that read B122 (B132 and B143) scale it by the country's relative difference in row 8, so they need the effect of a change in row 8, which only column N holds. The proposed fix =N108-$B108 is the formula the pattern calls for. The category and the size are fair: no headline output moves, but numbers shown in the two driver tables are wrong today, and the corrected neonatal effect has the opposite sign.",
+  "impact_check": "My own run of recalc.py with --set 'Heterogeneity across locations!B122==N108-$B108': Model!B106 0.699701628 -> 0.699701628, Model!B120 7.0040203 -> 7.0040203, Model!B121 3.50201015 -> 3.50201015, Heterogeneity across locations!B154:J154 all unchanged. B122 0.003288166621 -> -0.005283073724. DRC table: B132 0.00187286586 -> -0.003009120144, C132 0.005347650511 -> -0.008592031719, interactions B137 0.05828209007 -> 0.06316407607, total B138 unchanged at 0.3502221875. Indonesia table: B143 -0.01974361562 -> 0.03172192559, C143 0.05574449512 -> -0.08956428046, interactions B148 0.0660176184 -> 0.01455207719, total B149 unchanged at -0.3541805442.",
+  "evidence": [
+    {"cell": "Heterogeneity across locations!A122", "value": "Neonatal mortality rate"},
+    {"cell": "Heterogeneity across locations!B121", "formula": "=M108-$B108"},
+    {"cell": "Heterogeneity across locations!B122", "formula": "=M108-$B108"},
+    {"cell": "Heterogeneity across locations!B123", "formula": "=O108-$B108"},
+    {"cell": "Heterogeneity across locations!N83", "formula": "=N8"},
+    {"cell": "Heterogeneity across locations!N8", "formula": "=$B8*1.1"},
+    {"cell": "Heterogeneity across locations!M108", "value": 0.7029897946},
+    {"cell": "Heterogeneity across locations!N108", "value": 0.6944185543}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
