@@ -1,0 +1,56 @@
+{
+  "unit": "external-validity-r0110-r0173",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "Judged on columns S:AC, as the README directs. Read every row 110:173 in unit.py's grouped form with the one note (E120), and rows 5:109 and 174:227 of the tab with rows.py to see what the unit reads and what reads it. Formula patterns: unit.py shows one pattern across S:AC in every row of the unit (the only two-pattern row, 137, differs in H alone). References: ran trace.py --brief on S:AC of each of the 24 rows 111, 137, 140, 141, 146, 149, 152:157, 160:165 and 168:173: every cell reads its own column or a $-fixed one and no reference lands under a different column header; the $H140, $H120 and $H$149 anchors are the shared 'All locations' values they should be. Copy rows land on the row with the same label: 152:155 on Inputs 157:160 (measles: under 5, early neonatal, late neonatal, post-neonatal), 160:163 on Inputs 163:166 (diarrhoeal), 168:171 on Inputs 169:172 (communicable, maternal, neonatal and nutritional), 140 on Inputs 154, 146 on Counterfactual mortality row 18 (deaths among 6-59-month-olds, before the SMC rows), 149 on Counterfactual mortality H16 (5/11, with its note), and 116, 117, 118, 125, 128, 129 on Inputs 145, 146, 128, 147, 150, 151 (dashes in S:AC). Lookups: read the FILTER formulas of Inputs rows 157:184, built one index of the Nigerian-state table of GBD estimates (X:AF, 814 rows, all Deaths / Both / Number / 2019) and confirmed for the eleven columns S:AC that each of the twelve lookups behind rows 152:155, 160:163, 168:171 and the four all-cause lookups behind row 146 (Inputs 38:41), 176 cells, matches exactly one table row without regard to case and that the stored value equals that row's figure; Niger State (X) resolves to the state table. Recomputation: for all eleven columns recomputed rows 111, 137, 141, 146, 157, 165, 173 and External validity row 200 from the GBD table figures, External validity rows 87 and 108, Inputs!H154 and 5/11; the largest relative difference from the stored values is 4e-10 (Bauchi: 0.264131, -0.551702, 28661.05, 534.82, 8183.89, 24379.61). Readers: a script over the cells files shows what reads each row of the unit (111 by 137; 137 and 140 by 141; 141 by 219; 146 by 200 and 201; 149 by 156, 164, 172, 180, 188, 196; 157 and 165 by 200; 168:171 by 173 and 192:195; 173 by nothing) and that the only formula outside the tab that reads it is Main CEA row 53 (=row 227), whose S:AC cells read their own columns. Direction and wiring with recalc.py: raising Bauchi's stunting rate (Inputs!S131=0.647) moves External validity!S111 0.264130557 -> 0.2774583428, S141 -0.5517019826 -> -0.5290812756 and Main CEA!S3 54.32367013 -> 57.16174623, with Main CEA!T3 unchanged; setting S111 to the trial prevalence 0.5891852 makes S141 and S219 zero; raising Bauchi's under-5 measles deaths by 1,000 (Inputs!S157) moves S200 0.3042005886 -> 0.3390911442 and Main CEA!S3 54.32367013 -> 58.39800184 and leaves S201 unchanged. So a place with more deficiency or more measles and diarrhoea deaths than the trials gets a larger effect. Units: rows 111, 137, 140 are proportions against a proportion; rows 146:173 are counts against counts for the same year and age band. Weights in the unit (rows 128, 129) are dashes in S:AC and are not applied there. Earlier version: rows 110:173 are identical, formula and value, to the October 2023 workbook (sources/1FMx18d6pM). Sister models, by script that rewrites each reference as the label of the row it reads: against GiveWell's 2024 VAS model (sources/1NcR1RR3Wy, Kogi column and column H) every labelled row of the unit has a row of the same label with the same formula, apart from column-H cells that are typed dashes here and formulas returning dashes there; against targets/givewell-vas (Kaduna column) rows 141, 146, 149, 152:157 and 160:165 are the same, rows 111, 128, 132 and 137 differ because that later model rebuilt its deficiency section (a 2021 national estimate, typed state weights, an extra adjustment term), and rows 116:125, 129, 140 and 168:173 have no row of the same label there. Sister findings read with their reviews and tested here: (1) external-validity-e174-excludes-measles-and-diarrhea does not hold: here row 201 is =I197/I146 and row 197 keeps measles and diarrhoea, and whence.py matches the trial figure Inputs!H188 (0.7512944) to 'Supplementary calcs for studies'!C72 of sources/1NkwW6C5MV, labelled as including measles or diarrhoea, so both sides are inclusive as the labels say; my recalc of Inputs!S169 +1,000 moves S197 and S201 together. (2) external-validity-al9-survey-year-typed does not hold: rows 9 and 117 are formulas in every column. (3) inputs-i84-survey-rows-read-by-nothing does not hold for the rows this tab uses: Inputs 145:146 are read by rows 116:117 and hold no figures for S:AC. (4) inputs-q135-state-columns-search-national-table does not hold: Inputs!R182:AF183 search the state table for the state name in row 3. (5) inputs-i34-share-uses-59-months is already filed here as inputs-i49-share-uses-59-months. Ran pick.py --existing on H110:AJ173 and unit.py --leads at the end: no findings and no handoffs on these rows.",
+  "not_checked": "Columns I:R and AD:AJ of the unit (other countries, Borno, Osun, Rivers, Taraba) were read in grouped form only and not judged. I did not re-check the typed inputs behind the unit against their sources (Inputs!H154 cites an analysis that is not public; the audit of Inputs rows 113:172 covers the rest), the country-table lookups in Inputs columns I:Q and AG:AJ, or the GBD figures themselves against IHME. The Google-only FILTER formulas are not recalculated by recalc.py, so the lookup check rests on my own index of the pasted table. Rows 174:227 were read for context and for the sister tests only, not audited. For inputs-i84 I looked only at Inputs rows 143:195, not at the whole tab for other unread rows.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "External validity!I173:AJ173",
+      "suspicion": "The 6-59 month total for communicable, maternal, neonatal and nutritional deaths is read by nothing (mechanical lead), which could mean row 197 or 201 was meant to read it.",
+      "why_dismissed": "Row 197 gets the same age band a different way: rows 192:195 take maternal and neonatal and nutritional deaths out of rows 168:171 band by band, then row 197 removes the neonatal and 1-5 month bands. Row 173 is a subtotal left on display; the same row is unread in the 2024 VAS model (sources/1NcR1RR3Wy). My recalc of Inputs!S169 moves S173 and S197 by the same amount."
+    },
+    {
+      "cells": "External validity!H137",
+      "suspicion": "H137 tests row 132 first (=IF(H132<>\"-\",H132,H111)) where I:AJ test row 111 first.",
+      "why_dismissed": "Column H holds dashes in both rows and nothing reads H137. In S:AC row 111 is a number, so the state estimate is used, as intended."
+    },
+    {
+      "cells": "External validity!S132:AC132",
+      "suspicion": "Row 132 shows 0 in the state columns, not a dash: SUMPRODUCT over four dashes returns 0, so the IFERROR never fires.",
+      "why_dismissed": "Row 137 takes row 111 whenever it is not a dash, so the 0 is never used in S:AC. It would matter only if row 111 were blanked for a state, which is not a plausible input change."
+    },
+    {
+      "cells": "External validity!H120, External validity!I121:AJ122",
+      "suspicion": "H120 ('All locations') reads R81, the Borno column, and trace.py flags it; rows 121 and 122 apply a figure tagged 'ppt' multiplicatively.",
+      "why_dismissed": "R81 is the same national figure in R:AC, and row 121 is a dash in S:AC because those columns have no survey year, so no result column uses H120. The 'ppt' tag was already recorded as loose wording by the audit of rows 61:108; the arithmetic treats the change as relative throughout."
+    },
+    {
+      "cells": "External validity!F149, External validity!H125, External validity!H128:AJ129",
+      "suspicion": "Row 149 is tagged '$' although it is a proportion; rows 125, 128 and 129 carry number formats that do not suit proportions.",
+      "why_dismissed": "An imprecise unit tag and formatting; the values and their use are right."
+    },
+    {
+      "cells": "External validity!H149",
+      "suspicion": "The share of post-neonatal deaths that fall at 1-5 months is 5/11 (0.4545) here, while the row of the same label in targets/givewell-vas holds 0.53.",
+      "why_dismissed": "Here the figure is Counterfactual mortality!H16, =H15/H14 from Inputs (5 and 11 months), with a note on E16 stating the assumption that deaths are spread evenly over months 1 to 11. The later model evidently replaced that assumption; I did not trace how. A parameter choice explained by a note, the same in the October 2023 version."
+    },
+    {
+      "cells": "External validity!E111, External validity!E137",
+      "suspicion": "The labels say 'among people under age 5', while the state estimate is scaled by proxies worked out for 6-59-month-olds (rows 69, 70, 91, 93).",
+      "why_dismissed": "The starting figure (row 8, the national survey) carries no age band in its label, and the result is compared with a trial prevalence that also has none, so I cannot show which age band the authors meant the final figure to describe. The proxy rows' own labels are the subject of the filed finding external-validity-e69-labels-say-under-5."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "External validity!M221",
+      "note": "A formula with no label sits alone in row 221, in the Guinea column: =((1+M219)*((1+M220)*(1+H223)-H223))-1, value -0.7122408781, the same as M227. It looks like a leftover check of the row 224 and 227 arithmetic. Guinea is not a result column and I did not look for readers; whoever audits rows 174:227 may want to confirm nothing reads it."
+    }
+  ],
+  "feedback": "trace.py --brief on a large rectangle prints one line for every empty or dash cell and stops after 400 cells, so most of the output is noise and the range is silently cut short; collapsing runs of empty cells would help. The brief trace also flags Main CEA!S53:AC53 because the two tabs spell one header differently ('FCT' against 'FCT (Abuja)'), which is a false alarm.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
