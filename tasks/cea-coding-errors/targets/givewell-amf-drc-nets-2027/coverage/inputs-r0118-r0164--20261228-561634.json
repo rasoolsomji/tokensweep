@@ -1,0 +1,74 @@
+{
+  "unit": "inputs-r0118-r0164",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row of the unit and every cell note on it, and the whole of the Malaria mortality tab (rows 1 to 54) and Main CEA rows 62 to 110, which read these rows. With a read-only script listed every formula in the workbook that reads Inputs rows 118 to 164: each is a same-column pull, and the only cells of those rows that do not pull are Main CEA!I99 and Malaria mortality!R36:R37 (both already filed) and the tag in Main CEA!G83, which is typed text; Inputs!O134 is read by nothing (below). GBD lookups (rows 121 to 124, 127 to 130, 147, 148, columns I, K:O, R:U): rebuilt each lookup from the GBD estimates cells with a script; every one has exactly one matching row inside the formula's range, with measure, sex, metric and cause as the label says, and the stored value equals the table (DRC rows are 2023, the others 2021; the mortality table ends at row 258, inside the range to 2145). Typed values: ran whence.py on rows 131 to 135, 138, 139, 143, 147 to 150 and 162 to 164 and read the cited tabs themselves: 1M8oDu73Yc Nigeria rows 1 to 28 (P131, Q131, P139, Q139, P147:Q148 match its group columns), 1xlIU3kEZF Calculations and State-level bed net information (P138, Q138, Y138, AC138, AE138), 1d9bK31oYQ (I135, L135, M135, U135 match), 1dNqYgIXoP row 127 (I163, L163, M163, Q163 match), 1Egi812gFK selected_A0 and Nigeria_A1 (P164, R164, S164, T164 match). Compared rows 118 to 164, and columns K, L and M over the whole Inputs tab, with the sister model targets/givewell-itn-2026 by column heading, and looked the differing values up in two other copies of the model that this repository holds (targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, the December 2024 model, and targets/givewell-support-nigeria-states-mortality-2026, the workings for the single Nigerian states). Tested each handoff left for these rows; the results are in the findings and in the leads below. Re-derived three findings already filed on cells of these rows and re-ran their impact (reviews filed as repeat finds: malaria-mortality-p54-gf-weights-unread, inputs-q138-borno-in-pmi-total, malaria-mortality-r36-typed-dash-over-input). main-cea-i99-chad-typed-over-input, which leaves Inputs!I162 unread, already has repeat-find reviews from this model, so I wrote none.",
+  "not_checked": "Values whose rows cite unpublished analyses could not be compared with a source: rows 132 and 133 (beyond the sibling-column comparison in the finding), 143, 144, 149, 150, 162, the nets-specific values of row 163 (J, K, N, O, V:AH) and the GBD 2023 values of row 164 (I:O, Q, U:AH). The typed GBD 2023 figures for Côte d'Ivoire (column J, rows 121 to 130, 147, 148) and for the single Nigerian states' deaths (V147:AH148) were checked only against the sister model, which holds the same numbers; four of the state figures (Abia, Borno, FCT, Kogi in row 147) I also saw in the state workings. Rows 158 to 161 are judgement values; I checked 0.45 against the rate ratio 0.55 quoted in the note and read the other notes. I did not audit the formulas of Malaria mortality or Main CEA beyond reading what they take from these rows.",
+  "findings": [
+    "inputs-l132-drc-provinces-old-adjustments",
+    "inputs-y139-under-five-population"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!J121:J124, Inputs!J127:J130, Inputs!J147:J148",
+      "suspicion": "Côte d'Ivoire's population and malaria deaths are typed where the other countries look up the GBD table, and they are not the table's 2021 figures (J129 = 13760 against 13238.12 in GBD estimates row 40).",
+      "why_dismissed": "The note on E147 and E148 says Côte d'Ivoire uses GBD 2023, and all ten typed values are the sister model's GBD 2023 lookups rounded to whole numbers (460638.79, 528818.87, 4970274.94, 1074191.36, 2573.82, 3065.2, 13760.45, 6297.28, 27317.17). The Source text 'GBD 2021 (rest)' is imprecise for this column, which is not reportable."
+    },
+    {
+      "cells": "Inputs!V131:AH131",
+      "suspicion": "The single-state mortality rates do not match the workbook the row cites (Abia 0.0043 against Nigeria!AE13 = 0.003609; Borno 0.0031 against AH13 = 0.002261), and Borno's rate times Y139 gives more deaths at 1-59 months than Y147 has for all under-fives.",
+      "why_dismissed": "They are GBD 2023 figures from the single-state workings (targets/givewell-support-nigeria-states-mortality-2026), where two states are adjusted on purpose with notes: Abia to the average of GBD 2021 and 2023 (0.004334, typed here as 0.0043) and Borno upwards to its neighbours' average. FCT (0.0032) and Kogi (0.0027) match that workbook's row 20. One value I could not settle: that workbook's final rate for Borno is 0.00331 ('Borno adjustment'!B9) and its unadjusted rate is 0.0028, while Y131 is 0.0031. The workbook may have been revised after the value was typed, so I did not file it. For scale: Y131 = 0.0033 moves Main CEA!Y239 19.41460083 -> 20.43460955 (+5.25%). The sister model uses the unadjusted 0.0051 and 0.0028; with those here V239 goes 17.07764648 -> 19.43103902 and Y239 -> 17.88458775."
+    },
+    {
+      "cells": "Inputs!O134",
+      "suspicion": "A typed 0 under Guinea in the row 'Adjustment for rurality in Ghana campaign'; only N134 is read (Malaria mortality!N26).",
+      "why_dismissed": "trace.py confirms O134 is read by nothing, and the Guinea formula in Malaria mortality row 28 has no rurality term, which is right for a Ghana-only adjustment. A stray zero that can never reach a result is untidy, not an error."
+    },
+    {
+      "cells": "Inputs!AF135",
+      "suspicion": "Lagos has 0 here and 0.18746 in the sister model.",
+      "why_dismissed": "No note in either workbook and no source in sources/ for the Lagos figure; the two copies differ elsewhere for Lagos too (with AF135 = 0.18746 Main CEA!AF239 goes 5.714369176 -> 6.506075465, not to the sister's 5.976). I cannot tell whether this copy predates the adjustment or leaves it out on purpose."
+    },
+    {
+      "cells": "Inputs!R163:T163, Inputs!P163",
+      "suspicion": "The vaccine adjustment is 0 for South Sudan, Togo and Uganda although the cited workbook (1dNqYgIXoP row 127) has -0.1353 (Northern Bahr El Ghazal), -0.1346 (Togo) and -0.1697 (Karamoja); it is also 0 for the Nigeria GF states where the PMI states have -0.107855.",
+      "why_dismissed": "The cited workbook is the version made for the SMC model, with sub-national areas for two of the three countries, and the nets-specific values (as for Borno, FCT and Kogi, which differ from it too) come from an unpublished version. These three columns also carry 0 in rows 132, 133 and 135, so they look like columns that were not brought up to date as a whole, which is a state of the model and not a slip in one cell. The sister model has the same 0 for GF states. For scale: S163 = -0.134608635 moves Main CEA!S239 9.191672825 -> 8.589616986 (-6.55%) and R163 = -0.135308763 moves R239 13.81751614 -> 12.4810874 (-9.67%)."
+    },
+    {
+      "cells": "Inputs!N164, Inputs!U164",
+      "suspicion": "Ghana and Zambia have the same baseline net coverage to five digits (0.53928).",
+      "why_dismissed": "0.53928 has been Zambia's value since the December 2024 model. The Ghana column shares many other entries with Zambia's (rows 24 to 26, 40 to 48, 102 to 104), so it was probably built from it, and Ghana's own figure may never have been entered. The source for this row (GBD 2023 net coverage) is unpublished and the public GBD 2021 file has neither country, so I cannot show what Ghana's value should be. A person may want to look."
+    },
+    {
+      "cells": "Inputs!Y138, Inputs!AC138, Inputs!AE138",
+      "suspicion": "The SMC target population is larger than the whole 1-59-month population in all three states (Borno 2,051,770 against 857,055).",
+      "why_dismissed": "The targets match the cited workbook (1xlIU3kEZF Calculations!B9, B16, B11) and the populations are GBD estimates; the two sources disagree and Malaria mortality row 34 caps the share at 1 by design. A data disagreement, not a spreadsheet slip."
+    },
+    {
+      "cells": "Inputs!H149",
+      "suspicion": "The label and Source say GBD 2023; the sister model has the same 0.63958 with Source 'GBD 2021'.",
+      "why_dismissed": "The December 2024 model, on GBD 2021, had 0.76285 in this cell, so 0.63958 is a later figure and the GBD 2023 label here is the consistent one; the out-of-date Source text is in the sister model (Inputs!AE149 there), not in this workbook. The GBD estimates tab has no global row, so the value itself cannot be recomputed."
+    },
+    {
+      "cells": "Inputs!P164:Q164",
+      "suspicion": "P164 (GF states, 0.4632) matches the public GBD 2021 file (1Egi812gFK Nigeria_A1!M2) but Q164 (PMI states, 0.50267) does not match its neighbour N2 = 0.4733.",
+      "why_dismissed": "The row cites updated GBD 2023 estimates that are unpublished; the sister model holds the same two values. Mixed vintages between the two columns are possible but cannot be shown."
+    },
+    {
+      "cells": "Inputs!Q151:Q153, Inputs!J141:J142",
+      "suspicion": "Empty cells in rows otherwise filled with values or dashes.",
+      "why_dismissed": "Nothing depends on them: Malaria mortality!Q54 uses the column H weights (as the PMI column does in the sister model), and Malaria mortality!J38 is typed, so J36 and J37 are not used."
+    },
+    {
+      "cells": "Inputs!N132",
+      "suspicion": "whence.py matches Ghana's -0.0513 to a cell of the net-usage workbook (1-wDxFjmnX Aggregated estimates!J34 = -0.05134660831).",
+      "why_dismissed": "That cell is Togo's people-per-net adjustment, an unrelated quantity for another country; a chance match on four digits."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Two of the most useful comparisons for this unit were with workbooks that are not in this target's sources/: the December 2024 nets model (held only under targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT) and the single-state workings (a target of its own, givewell-support-nigeria-states-mortality-2026). whence.py therefore reports 'no match' for Inputs!Y139, AC139 and AE139 although their origin is in the repository, and a finding cannot quote those cells as evidence in a form the validator checks; I described them in words. Adding both to this target's sources/ would help. A choice the instructions did not cover: I knew the ids of the findings already filed on these rows before I started. I wrote repeat-find reviews for the three I re-derived in my own pass and said in each that the find was not blind.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "finding": "malaria-mortality-p54-gf-weights-unread",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, from the same model that wrote the finding, made while auditing the unit that holds the input cells (inputs-r0118-r0164). It is not a blind one: I knew before starting that a finding with this id had been filed, though I had not read it, and I read its text only after my own pass. In that pass I listed every formula that reads Inputs rows 118 to 164. Rows 151 to 153 (the three weights) hold 0.5, 0.25, 0.25 in column H, a dash in I:O and R:U, 0.5, 0.25, 0.25 in V:AH and 1, 0, 0 in P (GF states); Q is empty. Malaria mortality rows 51 to 53 pull them column for column. Row 54 has two patterns: V54:AH54 read their own column's weights, I54:U54 use the column H weights. trace.py reports that Malaria mortality!P51, P52 and P53 are read by 0 cells, while V51 is read by V54. So the 100% / 0% / 0% entered for the GF states reaches nothing, and the column is computed with 50% / 25% / 25%. I checked for an innocent explanation: there is no note on Malaria mortality!P54 or P51 or on Inputs!P151:P153; the column is not one of those marked with a dash (which is how the rows say 'no weights of its own'); and in the sister model targets/givewell-itn-2026 the GF states cell is the per-column formula (Malaria mortality!N54 =IF(N51=\"-\",N48,SUMPRODUCT({N48,$H49,$H50},{N51,N52,N53})), value 0.6251245418), with its neighbour for the PMI states on the general formula, as here. The proposed formula is that one moved to column P, and it gives the same 0.6251245418. I agree with the category and the size. One thing a reader may ask: whether the inputs, and not the formula, are the leftover. The sister model answers that for me, since it keeps both the inputs and a formula that reads them.",
+  "impact_check": "My own run: recalc.py --set 'Malaria mortality!P54==IF(P51=\"-\",P48,SUMPRODUCT({P48,$H49,$H50},{P51,P52,P53}))' moves Malaria mortality!P54 0.5514046393 -> 0.6251245418 (+13.4%), Main CEA!P239 26.06005878 -> 26.67526638 (+2.36%) and Main CEA!P260 2468.218528 -> 2359.766676 (-4.39%); Main CEA!Q239 stays 15.38091501. Dead-input check as the sheet stands: --set 'Inputs!P151=0.4' --set 'Inputs!P152=0.3' --set 'Inputs!P153=0.3' leaves Malaria mortality!P54 at 0.5514046393 and Main CEA!P239 at 26.06005878.",
+  "evidence": [
+    {
+      "cell": "Malaria mortality!P54",
+      "formula": "=P48*$H$51+$H$49*$H$52+$H$50*$H$53"
+    },
+    {
+      "cell": "Malaria mortality!V54",
+      "formula": "=IF(V51=\"-\",V48,SUMPRODUCT({V48,$H49,$H50},{V51,V52,V53}))"
+    },
+    {
+      "cell": "Inputs!P151",
+      "value": 1
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

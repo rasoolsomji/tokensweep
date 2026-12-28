@@ -1,0 +1,72 @@
+{
+  "id": "inputs-y139-under-five-population",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0118-r0164",
+  "category": "transcription-error",
+  "cells": [
+    "Inputs!Y139",
+    "Inputs!AC139",
+    "Inputs!AE139"
+  ],
+  "claim": "Inputs!Y139, AC139 and AE139 (Borno, FCT and Kogi, 'Total population age 1-59-months (Nigerian states)') hold each state's GBD 2023 population under age 5, newborns included (857,054.84, 1,012,923.76 and 381,222.14), not the population aged 1 to 59 months that the label names and that P139 and Q139 hold; they should be 843,151.73, 996,088.87 and 375,519.80.",
+  "evidence": [
+    {
+      "cell": "Inputs!E139",
+      "value": "Total population age 1-59-months (Nigerian states)"
+    },
+    {
+      "cell": "Inputs!Y139",
+      "value": 857054.836772153
+    },
+    {
+      "cell": "Inputs!AC139",
+      "value": 1012923.76318841
+    },
+    {
+      "cell": "Inputs!AE139",
+      "value": 381222.136620074
+    },
+    {
+      "cell": "Inputs!P139",
+      "value": 17313778
+    },
+    {
+      "source": "1M8oDu73Yc",
+      "cell": "Nigeria!P11",
+      "formula": "=sum(Q11:AC11)"
+    },
+    {
+      "cell": "Malaria mortality!AE34",
+      "formula": "=IF(AE31=\"-\",IF(AE32=\"-\",\"-\"),IF(AE32=\"-\",MIN(1,AE31/AE33),MIN(1,AE31/AE32)))"
+    },
+    {
+      "cell": "Inputs!AE138",
+      "value": 384155
+    }
+  ],
+  "expected": "The three cells should hold the population aged 1 to 59 months of each state from the same GBD 2023 workings: 843151.7275 for Borno, 996088.8673 for FCT and 375519.7994 for Kogi (population aged 1-5 months plus 6-11 months plus 12-59 months).",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!Y139",
+      "value": 843151.7275
+    },
+    {
+      "cell": "Inputs!AC139",
+      "value": 996088.8673
+    },
+    {
+      "cell": "Inputs!AE139",
+      "value": 375519.7994
+    }
+  ],
+  "explanation": "Row 139 is the population aged 1 to 59 months, the denominator of Malaria mortality row 34: the share of that age group living where seasonal malaria chemoprevention (SMC) is implemented, MIN(1, SMC target population / population). For the two groups of states the cells hold exactly that: P139 = 17313778 and Q139 = 10853571 are Nigeria!P11 and Nigeria!D11 of the workbook the row cites (1M8oDu73Yc), its row 'Estimated population of 1-59 month-old children'.\n\nThe three single-state cells are a different quantity. whence.py finds no match for them in sources/, and they are not the cited workbook's figures for those states (Borno is 818,608.93 there). They come from GiveWell's workings for the single Nigerian states on GBD 2023, which this repository holds as its own target (targets/givewell-support-nigeria-states-mortality-2026, tab 'Nigeria 2023'; the note on Inputs!E147 says the single states use GBD 2023). In that tab row 8, 'Population under age 5', is 857054.8368 for Borno (AH8), 1012923.763 for FCT (AL8) and 381222.1366 for Kogi (AN8): the three typed values, and Borno's agrees to every digit with the pasted GBD figure behind it ('GBD 2023'!AE189 = 857054.836772153). Row 11 of the same tab, 'Total population age 1-59-months' (=AH10+AH6+AH7), is 843151.7275, 996088.8673 and 375519.7994. So the under-5 row was copied where the 1-59-month row was wanted; the typed figures include children under one month and are 1.5% to 1.7% too high. The sister model targets/givewell-itn-2026 has the row-11 figures in the same three cells (Inputs!T139 = 843151.727491199, X139 = 996089, Z139 = 375520), and its other typed values for these states (rows 147 and 148) are identical to this workbook's, so the two copies drew on the same workings and this one took the neighbouring row.\n\nWhat I checked: there is no note on the three cells or on row 139; the label, the group columns and Malaria mortality row 13 ('Total population age 1-59-months' for the countries) all use the 1-59-month population, and the numerator in row 138 is children aged 3 to 59 months, so nothing suggests under-5 was intended. The Source cell AJ139 says GBD 2021 while these three values are GBD 2023; that is a matter of an imprecise source tag and is not part of this finding.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today, because the SMC target population exceeds the population in all three states under either figure and Malaria mortality row 34 caps the share at 1: recalc.py --set 'Inputs!Y139=843151.7275' --set 'Inputs!AC139=996088.8673' --set 'Inputs!AE139=375519.7994' leaves Malaria mortality!Y34, AC34 and AE34 at 1 and Main CEA!Y239, AC239 and AE239 at 19.41460083, 14.83791207 and 18.36011648. The denominator starts to matter as soon as a target population falls below it; Kogi's is within 1% (Inputs!AE138 = 384155 against 381222.14). With --set 'Inputs!AE138=350000' (illustrative) the sheet as it stands gives Malaria mortality!AE34 = 0.9180998855, AE42 = 0.0004820024399 and Main CEA!AE239 18.36011648 -> 18.4609453; with the corrected AE139 = 375519.7994 as well it gives AE34 = 0.9320414012, AE42 = 0.0004893217356 and AE239 -> 18.44378163."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

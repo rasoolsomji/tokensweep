@@ -1,0 +1,36 @@
+{
+  "finding": "inputs-q138-borno-in-pmi-total",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, from the same model that wrote the finding, made while auditing the unit that holds the input cells (inputs-r0118-r0164). It is not a blind one: I knew before starting that a finding with this id had been filed, though I had not read it, and I read its text only after my own pass. In that pass I ran whence.py on the typed cells of row 138 and read the cited workbook (sources/1xlIU3kEZF, Calculations rows 1 to 22). Q138 = 8960943 is Calculations!B19, =B6+sumif(D8:D17,\"PMI state\",B8:B17): the 960,000 children targeted by PMI plus every philanthropically funded state tagged 'PMI state' in column D. Row 9 (Borno, 2,051,770) carries that tag. The same 2,051,770 is typed in Inputs!Y138, Borno's own column, so Borno's children are counted in the PMI group and again under Borno. I then checked the three things the finding rests on. (1) The tag: the note on D9 points to the 'State-level bed net information' tab, where Borno (row 13) has source of funding 'WB'; the other tagged states agree with that tab (Bauchi, Kebbi, Nasarawa, Plateau, Sokoto and Oyo are PMI; Kogi and FCT are IsDB and are tagged 'Islamic Development Bank state'). (2) The model's own definition: the note on Inputs!Q3 lists eleven PMI states and Borno is not among them. (3) The denominator: Q139 = 10853571 is Nigeria!D11 of sources/1M8oDu73Yc, =sum(E11:O11), whose columns E to O are those eleven states; Borno sits in column AH under 'Nigeria (other states)'. So Malaria mortality!Q34 divides a numerator that includes Borno by a population that does not. 8960943 - 2051770 = 6909173, the proposed value. There is no note on Q138. The value copies its cited cell faithfully and the slip is in that workbook, which is not a target here, so source-error is the right category. I found nothing that makes the inclusion deliberate.",
+  "impact_check": "My own run: recalc.py --set 'Inputs!Q138=6909173' moves Malaria mortality!Q34 0.8256216318 -> 0.636580624 (-22.9%), Malaria mortality!Q42 0.0003929958967 -> 0.000303012377, Main CEA!Q239 15.38091501 -> 15.54664138 (+1.08%) and Main CEA!Q260 4137.105897 -> 4074.703713 (-1.51%). Main CEA!Y239 stays 19.41460083. I did not repeat the first step inside the source workbook; the subtraction above gives the same 6909173.",
+  "evidence": [
+    {
+      "cell": "Inputs!Q138",
+      "value": 8960943
+    },
+    {
+      "cell": "Inputs!Y138",
+      "value": 2051770
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "Calculations!B19",
+      "formula": "=B6+sumif(D8:D17,\"PMI state\",B8:B17)"
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "Calculations!D9",
+      "value": "PMI state"
+    },
+    {
+      "source": "1xlIU3kEZF",
+      "cell": "State-level bed net information!F13",
+      "value": "WB"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

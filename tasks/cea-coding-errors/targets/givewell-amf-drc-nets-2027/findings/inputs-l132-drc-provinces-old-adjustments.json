@@ -1,0 +1,77 @@
+{
+  "id": "inputs-l132-drc-provinces-old-adjustments",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0118-r0164",
+  "category": "stale-value",
+  "cells": [
+    "Inputs!L132:M133"
+  ],
+  "claim": "Inputs!L132:M133 (Ituri and Kasai Oriental, the two adjustments for differences between GBD and other sources) still hold 0.31415 and -0.16079, the values GiveWell's December 2024 nets model paired with GBD 2021, although all three DRC columns now look up the same GBD 2023 national figures; the DRC grant column holds the values that go with those figures (K132 = 0.231226, K133 = -0.07614), and L132:M133 should hold them too.",
+  "evidence": [
+    {
+      "cell": "Inputs!K132",
+      "value": 0.231226
+    },
+    {
+      "cell": "Inputs!L132",
+      "value": 0.31415
+    },
+    {
+      "cell": "Inputs!M132",
+      "value": 0.31415
+    },
+    {
+      "cell": "Inputs!K133",
+      "value": -0.07614
+    },
+    {
+      "cell": "Inputs!L133",
+      "value": -0.16079
+    },
+    {
+      "cell": "Inputs!M133",
+      "value": -0.16079
+    },
+    {
+      "cell": "Inputs!K129",
+      "value": 60666.62
+    },
+    {
+      "cell": "Inputs!L129",
+      "value": 60666.62
+    },
+    {
+      "cell": "Inputs!M129",
+      "value": 60666.62
+    }
+  ],
+  "expected": "L132 and M132 should hold 0.231226 and L133 and M133 should hold -0.07614, the same national adjustments as the DRC grant column K, because all three columns adjust the same GBD 2023 figures for DRC.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!L132",
+      "value": 0.231226
+    },
+    {
+      "cell": "Inputs!M132",
+      "value": 0.231226
+    },
+    {
+      "cell": "Inputs!L133",
+      "value": -0.07614
+    },
+    {
+      "cell": "Inputs!M133",
+      "value": -0.07614
+    }
+  ],
+  "explanation": "Rows 132 and 133 correct GBD's national figures: 'Adjustment for differences between all-cause mortality estimates for people under age 5 in GBD and other sources' and the same for the share of deaths caused by malaria. They are multiplied onto the GBD-based mortality rate in Malaria mortality row 28. What differs between places inside a country is handled separately in row 135 (K135 = -0.21, L135 = 0.2637, M135 = -0.3384). The three DRC columns K, L and M take their population and malaria deaths from the same rows of the GBD estimates tab (the lookups match on the heading 'DRC' in row 2), so rows 121 to 130, 147 and 148 are identical in the three columns, and the README says the DRC rows of that table are GBD 2023. Yet K holds 0.231226 and -0.07614 while L and M hold 0.31415 and -0.16079: two different corrections of the same national GBD figures.\n\nWhich pair is out of date can be read from two other copies of the model kept in this repository. (1) GiveWell's December 2024 public nets model (targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J135:L136) has 0.31415 and -0.16079 in all three DRC columns. Its row labels read 'in GBD 2021 and other sources', its Source column says GBD 2021, and its DRC under-5 malaria deaths are 47,816.38 against 60,666.62 here. (2) The sister model targets/givewell-itn-2026, which uses the same GBD 2023 figures for DRC as this workbook (Inputs!K129:M129 = 60666.62 there too), has 0.231226 and -0.07614 in all three DRC columns (Inputs!K132:M133). So 0.31415 and -0.16079 belong with GBD 2021 and 0.231226 and -0.07614 with GBD 2023. In this copy the GBD table was replaced for DRC, which moved all three columns' burden to GBD 2023 at once, and the adjustments were retyped for column K only. L and M now apply corrections worked out against GBD 2021 to GBD 2023 figures.\n\nThe other columns support this reading: Chad, Zambia and the Nigeria PMI states still hold their December 2024 adjustments (I132 = -0.02439, U132 = 0.1206, Q132 = 0.067341; I133 = 0.75998, U133 = -0.10936, Q133 = 0.09) and still use the GBD 2021 burden those were paired with (I129 = 5530.913131 and U129 = 3223.687175, the same as in the December 2024 model). Only L and M mix the two.\n\nWhat I checked to rule out an innocent explanation. There is no note on any of the six cells; the note on K135 is about row 135. L132 = M132 and L133 = M133, so these are not province-specific figures. A read-only comparison of every row of the Inputs tab with the sister model shows that columns L and M differ from it in these four cells and nowhere else, and with the proposed values Main CEA!L239 and M239 become 17.46647272 and 13.7276516, exactly the sister model's results for Ituri and Kasai Oriental. Both rows cite unpublished analyses, so whence.py finds no source for either pair; the case rests on the sibling columns and the two other copies, not on that. The opposite reading (K is the cell left behind and should hold 0.31415 and -0.16079) would need the sister model to be wrong in all three columns; its effect is given under impact.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Inputs!L132=0.231226' --set 'Inputs!M132=0.231226' --set 'Inputs!L133=-0.07614' --set 'Inputs!M133=-0.07614': Malaria mortality!L28 0.005659719124 -> 0.005837450775 (+3.14%), M28 0.002963100556 -> 0.003056150536 (+3.14%); Main CEA!L239 17.03192501 -> 17.46647272 (+2.55%), M239 13.4441615 -> 13.7276516 (+2.11%); Main CEA!L260 3431.971099 -> 3328.194917 (-3.02%), M260 5062.072636 -> 4912.837075 (-2.95%). Main CEA!K239 (the column for this grant) stays 15.47104338. Under the opposite reading, --set 'Inputs!K132=0.31415' --set 'Inputs!K133=-0.16079' moves Main CEA!K239 15.47104338 -> 15.12914322 (-2.21%) and K260 4094.173153 -> 4218.742958 (+3.04%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

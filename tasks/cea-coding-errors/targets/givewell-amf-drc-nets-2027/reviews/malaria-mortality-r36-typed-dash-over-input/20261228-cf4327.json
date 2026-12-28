@@ -1,0 +1,21 @@
+{
+  "finding": "malaria-mortality-r36-typed-dash-over-input",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find, from the same model that wrote the finding, made while auditing the unit that holds the input cells (inputs-r0118-r0164). It is not a blind one: I knew before starting that a finding with this id had been filed, though I had not read it, and I read its text only after my own pass. In that pass I listed every formula that reads Inputs rows 118 to 164 and counted the cells per row: rows 141 and 142 are read by 28 cells each where their neighbours are read by 29, and the missing one is column R (South Sudan). Malaria mortality!R36 and R37 hold a typed dash; F:Q and S:AH of both rows are =Inputs!F141 and =Inputs!F142 filled across, and R35 just above is a formula (=Inputs!R140). So Inputs!R141 and R142 are wired to nothing. Today that changes nothing, since both Inputs cells also hold a dash, and I agree with 'latent'. The reason I stop at medium confidence: South Sudan is modelled through the single entered share in Inputs!R140 (0.3), not through a target population and two probabilities, so the authors may have typed the dashes on purpose to say 'not used here'. Against that, every other column that does not use these rows (I, K:Q, T:AH) still carries the formula and shows the dash from Inputs, so the typed cells are an exception without a stated reason, and there is no note on them. I also noticed that Inputs!J141 and J142 (Côte d'Ivoire) are empty, not dashes; Malaria mortality!J36 and J37 read them, but J38 is typed, so nothing depends on them.",
+  "impact_check": "My own runs. Formulas only (--set 'Malaria mortality!R36==Inputs!R141' --set 'Malaria mortality!R37==Inputs!R142'): R38 stays 0.3 and Main CEA!R239 stays 13.81751614. With illustrative entries for South Sudan, --set 'Inputs!R138=460000' --set 'Inputs!R141=0.6' --set 'Inputs!R142=0.4': as the sheet stands R36 and R37 stay '-', Malaria mortality!R38 0.3 -> 0.2999159423 and Main CEA!R239 13.81751614 -> 13.81756893; with the two formulas as well, R36 -> 0.6, R37 -> 0.4, R38 -> 0.5799495654 and Main CEA!R239 -> 13.64170694 (-1.27%). Entering the two probabilities without a target population in R138 makes R38 an error under the proposed formulas (R34 is then a dash), which is how row 38 is built in every column and is not a fault of the fix.",
+  "evidence": [
+    {
+      "cell": "Malaria mortality!S36",
+      "formula": "=Inputs!S141"
+    },
+    {
+      "cell": "Malaria mortality!Q36",
+      "formula": "=Inputs!Q141"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
