@@ -1,0 +1,41 @@
+{
+  "unit": "malaria-mortality-r0050-r0070",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read all 18 formula rows (51 to 62 and 65 to 70); unit.py shows one formula pattern across I:AK in every row, and a scan of the cells file found no typed number in I:AK and nothing but labels outside it in rows 50 to 70 (522 formula cells). Traced every row with trace.py --brief: every cell reads its own column or a $-fixed column H, and no reference lands under a different header. Rows 51 to 55: followed rows 39 to 47 back to Inputs rows 90 to 98 and from there to the column headers of 'GiveWell estimates of malaria b' (AM:AQ combined_q_malaria by age band, L:O blend_q_all by age band); each row multiplies the malaria q of its own band by survival (1 minus all-cause q) through each earlier band, and no band is skipped or repeated. Row 56 sums rows 51 to 55; divided by 100,000 it equals row 9 (the pasted under-5 probability, column AR) to within 1e-9 in all 28 country columns, which shows the pasted total was built the same way. Rows 57 to 62: checked the month arithmetic (0-27 days plus 1-5 months; 6-11 months plus half of 12-23; half of 12-23 plus 6 of the 36 months of 2-4 years; 12 of 36; 12 of 36; 6 of 36) and that the six shares sum to 1 in every column. Rows 65 to 70: checked that each row pairs its own age band in rows 57 to 62 with the same band in H25:H30 (high) and H31:H36 (medium), read the labels of Inputs rows 73 to 84 behind them, checked both Carneiro sets sum to 1, checked the six final shares sum to 1 in every column, and exercised the branches with recalc.py (Inputs!I114=High moves I65 from 0.1337315349 to 0.2013815349, the average of I57 and H25). Compared with the sister model givewell-malaria-vaccine-delivery, Malaria mortality rows 71 to 77 and 80 to 86: same half and sixth and third allocations and the same IF on \"High\". Looked at what reads the unit: only Vaccine efficacy rows 71 to 77 and 84 to 87 read rows 65 to 70, each from the same column and the matching age band; rows 51 to 62 are read only inside the unit. Ran unit.py --leads afterwards: no handoffs and no findings on these rows.",
+  "not_checked": "The pasted values in 'GiveWell estimates of malaria b' and the typed column AD values in Inputs rows 87 and 90 to 99 (unpublished analyses; they belong to other units). The Carneiro shares in Inputs!H73:H84 only by their labels, their totals and the sister model's values; whence.py finds no source for them in sources/. Malaria mortality row 48 (all-cause 2-4 years) is read by nothing in this unit, which is right: no later age band needs survival through it.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Malaria mortality!AD56",
+      "suspicion": "AD56 is 797.4506453 per 100k while AD9 (Inputs!AD87, typed) is 0.007974001437, i.e. 797.4001437; in every other column row 56 equals row 9 exactly.",
+      "why_dismissed": "The difference is 0.006%, below the 0.1% threshold. Column AD's age-specific probabilities and its under-5 total are typed group figures, and averaging the bands and the total separately would give a gap of this kind. Row 56 is used only as the denominator of the shares, so nothing depends on the two agreeing."
+    },
+    {
+      "cells": "Malaria mortality!I58:AK62",
+      "suspicion": "The labels say 6-18, 19-30, 31-42, 43-54 and 55-59 months, but the formulas allocate 6 to 17, 18 to 29, 30 to 41, 42 to 53 and 54 to 59 months (half of 12-23 months; a sixth, a third, a third and a sixth of 24-59 months), so the band edges are a month off the labels.",
+      "why_dismissed": "The notes on E58 to E62 say mortality is assumed roughly evenly distributed, the shares sum to 1, and the sister model uses the same fractions under the same labels. An approximation, not a slip."
+    },
+    {
+      "cells": "Malaria mortality!I65:AK70",
+      "suspicion": "The IF tests only for \"High\"; a column set to \"Low\" (a value the Vaccine efficacy formulas handle separately) would silently get the medium-transmission Carneiro shares. recalc.py with Inputs!I114=Low leaves I65:I70 unchanged.",
+      "why_dismissed": "Inputs holds Carneiro shares for high and medium transmission only, so there is nothing else a Low column could use; the sister model has the same IF. Every column is Medium today."
+    },
+    {
+      "cells": "Malaria mortality!I57:AK62",
+      "suspicion": "Countries whose mortality is replaced by the floor in row 12 still use their own national age distribution.",
+      "why_dismissed": "A modelling choice: the floor replaces the level of mortality, and nothing in the workbook says the age pattern should follow it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vaccine efficacy!I72:AK73",
+      "note": "Probably a deliberate simplification, recorded with its size in case it is not. Rows 72 and 73 split the 6-18 month share of Malaria mortality row 66 evenly (='Malaria mortality'!I66*50%), although Malaria mortality rows 53 and 54 hold the 6-11 and 12-23 month deaths separately and the 6-11 month figure is usually well above half of the 12-23 month one (Angola: 225.8334389 against 231.6616339/2). The sister model keeps the two bands apart through to its final shares. As a test I set I72:AK72 to =('Malaria mortality'!I53/'Malaria mortality'!I56+'Malaria mortality'!$H32/2)/2 and I73:AK73 to =('Malaria mortality'!I54/2/'Malaria mortality'!I56+'Malaria mortality'!$H32/2)/2 (valid for Medium columns only; this workbook has no separate Carneiro shares for the two bands, so half of H32 each): CEA!H5 10.38130652 -> 10.50096498 (+1.15%), largest CEA!W5 13.32271691 -> 13.64610632 (+2.43%), CEA!AH5 4.840696663 -> 4.805369532 (-0.73%), CEA!AD5 unchanged. I did not file it: the 50% is written out, the Inputs labels were merged to 6-18 months on purpose, and the medium Carneiro shares in the sister model are almost equal for the two bands."
+    }
+  ],
+  "feedback": "trace.py --brief prints a row whose formula holds a range (SUM(I51:I55)) as one block per cell instead of one block for the row, which buries the other rows; filtering the '<--' lines does not help there.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
