@@ -1,0 +1,46 @@
+{
+  "id": "coverage-p67-typed-over-inputs-dash",
+  "snapshot": "9d5ea519462f",
+  "unit": "main-cea-r0059-r0110",
+  "category": "hardcoded-value",
+  "cells": [
+    "Coverage!P67",
+    "Coverage!R67:T67",
+    "Inputs!P115",
+    "Inputs!R115:T115"
+  ],
+  "claim": "Coverage!P67 holds a typed -50% for the Nigerian Global Fund states (and R67:T67 a typed 0 for South Sudan, Togo and Uganda) in a row tagged 'input' whose other country columns read Inputs row 115; the matching input cells Inputs!P115 and R115:T115 hold a dash and are read by nothing, so the Inputs tab shows no adjustment for the Global Fund states where the model halves their coverage from other sources.",
+  "evidence": [
+    {"cell": "Coverage!E67", "formula": "=Inputs!E115"},
+    {"cell": "Coverage!G67", "value": "input"},
+    {"cell": "Coverage!P67", "value": -0.5},
+    {"cell": "Coverage!Q67", "formula": "=Inputs!Q115"},
+    {"cell": "Coverage!R67", "value": 0},
+    {"cell": "Coverage!S67", "value": 0},
+    {"cell": "Coverage!T67", "value": 0},
+    {"cell": "Coverage!U67", "formula": "=Inputs!U115"},
+    {"cell": "Inputs!P115", "value": "-"},
+    {"cell": "Inputs!Q115", "value": -0.5},
+    {"cell": "Inputs!R115", "value": "-"},
+    {"cell": "Inputs!S115", "value": "-"},
+    {"cell": "Inputs!T115", "value": "-"},
+    {"cell": "Coverage!P68", "formula": "=iferror(P65*P58*(1+$H66)*(1+P67),$K$65*P58*(1+$H66)*(1+P67))"}
+  ],
+  "expected": "The -50% for the Global Fund states should be entered in Inputs!P115 (and 0 in Inputs!R115:T115), and Coverage!P67 and R67:T67 should read those cells like the rest of the row.",
+  "proposed_fix": [
+    {"cell": "Inputs!P115", "value": -0.5},
+    {"cell": "Inputs!R115:T115", "value": 0},
+    {"cell": "Coverage!P67", "formula": "=Inputs!P115"},
+    {"cell": "Coverage!R67:T67", "formula": "=Inputs!R115"}
+  ],
+  "explanation": "I came to these cells from my own unit: Main CEA row 61 copies Coverage row 71, which adds Coverage row 68, and row 68 multiplies by (1+row 67) in both branches of its IFERROR. Row 67 is 'Adjustment for proportion of people under age 5 with access to ITNs from other sources, relative to DRC'. Its label, unit and type are pulled from Inputs row 115, the type is 'input' (the Key defines that as a value pulled from the Inputs sheet), and columns I:O, Q and U read Inputs row 115 of their own column. P67 and R67:T67 are typed numbers instead. On the Inputs tab the four matching cells hold a dash, the workbook's mark for 'not applicable', and trace.py shows nothing reads them.\n\nFor South Sudan, Togo and Uganda the typed 0 agrees in effect with the dash. For the Global Fund states it does not: the model applies -50%, the same figure as the PMI states next to it (Inputs!Q115, whose note explains it from Nigerian survey data), while a reader of the Inputs tab sees no adjustment for that column. I do not claim -50% is the wrong number; the slip is that it lives in the calculation tab, out of sight of the Inputs tab, and that the Inputs cells are wired to nothing. The cells have to be changed together: linking P67 to the dash as it stands gives #VALUE! in Coverage!P68 and Main CEA!P239 (I ran that), which is presumably why the numbers were typed here. There is no note on Coverage row 67 or on Inputs P115, R115:T115. The same construction for the Global Fund states is in the general nets model and is filed there as coverage-n67-typed-over-inputs-dash (targets/givewell-itn-2026); the South Sudan, Togo and Uganda columns exist only in this workbook. Coverage rows 55 to 90 are outside the unit I was auditing.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: recalc.py with -0.5 in Inputs!P115, 0 in Inputs!R115:T115 and P67, R67:T67 linked to them leaves Coverage!P68 (0.03703405657), R68:T68 and Main CEA!P239:T239 unchanged (P239 26.06005878, R239 13.81751614). If the figures were revised on the Inputs tab, say Inputs!P115 and Inputs!R115 to -0.3: as the sheet stands recalc.py shows no change at all (Coverage!P68, R68, Main CEA!P239, R239 all +0%); with the cells linked, Coverage!P68 0.03703405657 -> 0.0518476792 and Main CEA!P239 26.06005878 -> 25.43120092 (-2.41%), Coverage!R68 0.06944041409 -> 0.04860828986 and Main CEA!R239 13.81751614 -> 14.33599561 (+3.75%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
