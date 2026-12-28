@@ -1,0 +1,33 @@
+{
+  "finding": "voi-b89-trial-adjustments-reduce-treatment",
+  "verdict": "unclear",
+  "confidence": "medium",
+  "reasoning": "I audited these rows myself (unit voi-r0053-r0089) and had read B89 as intended, so I re-examined it for this review. The facts in the finding are right: row 81 is the weighted cost-effectiveness of the whole grant, information value and the programme's own benefits together, and B89 multiplies all of it by one plus the sum of the three ad hoc adjustments (-20%, -10%, +20%). Two of the three (the risk of acting on a misleading result, B84, and the value to other funders and researchers, B86) are described in column F as being about what is learned, so applied to the services delivered during the trial they have no obvious meaning. The author's test shows this cleanly: with the study certain to fail, no information value remains, and the result still moves when B84 is changed. What I cannot settle is whether this is a slip in this workbook or the template's deliberate simplification. Against a slip: the hidden tab VOI3, another version of the same model, has the same construction (its row 62 is =B54*(1+B60), applied to 'Weighted cost-effectiveness from value of information and program itself'), Simple VOI row 28 repeats it, the adjustments sit under the heading 'Ad hoc adjustments' after the combined total, not inside the information-value block, and the third of them (B85, the risk that the study would be funded without GiveWell) applies to the whole grant, direct benefits included, since those would then happen anyway. For a slip: the notes on B84 and B86 speak only of learning, and nothing says a blanket discount on the grant was intended. The workbook does not say which was meant, and the sum of the three is a round -10%, so the authors may well regard it as a rough overall haircut. If the authors do want the adjustments confined to information value, the proposed formulas do that; I would then also expect B85 to be applied to both parts.",
+  "impact_check": "My own recalc.py runs. With VOI!B89 set to =B81+B87*B69/(B3*10^6*B10): 20.01515326 -> 20.90563976 (+4.45%), as the finding says. With VOI!B33:D33 set to 1 (the study always fails): B69 347245.4514 -> 0, B81 22.23905918 -> 8.904864995 and B89 20.01515326 -> 8.014378496, so the 10% deduction is then being taken from direct benefits alone. I did not re-run the Simple VOI half.",
+  "evidence": [
+    {
+      "cell": "VOI!B89",
+      "formula": "=B81*(1+B87)"
+    },
+    {
+      "cell": "VOI!B87",
+      "formula": "=sum(B84:B86)"
+    },
+    {
+      "cell": "VOI!B81",
+      "formula": "=sumproduct(B80:D80,B9:D9)"
+    },
+    {
+      "cell": "VOI3!B62",
+      "formula": "=B54*(1+B60)"
+    },
+    {
+      "cell": "VOI3!A54",
+      "value": "Weighted cost-effectiveness from value of information and program itself (x cash)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
