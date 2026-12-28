@@ -1,0 +1,18 @@
+{
+  "finding": "main-cea-af106-old-resistance-formula",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, from the same model that wrote the finding. I reached row 106 from the other side, while auditing unit main-cea-r0112-r0153: Main CEA!I120:AH120 is =I106/$H83, so I read row 106 to see what the incidence chain (rows 120, 122, 123) is built on. I saw the split there (I106:AE106 read 'Insecticide resistance' rows 42 to 44, AF106:AH106 read rows 87, 91, 95 of Main CEA) and that the sister model targets/givewell-itn-2026 has the AF:AH form in every column of row 106, before I ran unit.py --leads or pick.py --existing and before I had read this finding or knew it existed. I had not yet measured the effect at that point; I did that afterwards, with my own run. What I checked to try to refute it: (1) the note on V106, Y106, AC106 and AE106 says the row assumes the nets already in the population are PBO nets; it describes the I:AE formula and gives no exception for any state. (2) There is no note on AF106:AH106 or on row 105 or 107, and no note on any tab that sets Lagos, Ondo or Rivers apart on this point (the only notes naming them are about cost shares in Inputs rows 11 to 16). (3) The inputs do not set them apart either: for all thirteen single-state columns V:AH, 'Insecticide resistance' rows 61 to 64 give 100% chlorfenapyr nets, rows 67 to 69 are -0.05 in each year, and rows 42 to 44 are filled (AF42:AH44 hold the same values as W42:AE44), so the I:AE formula works unchanged in AF:AH. (4) mechanical.md lists row 106 as the only Main CEA row whose formula changes between AE and AF. So three columns apply the resistance adjustment of the chlorfenapyr nets being handed out (-5%) to the nets already in use, where the other 23 columns apply the PBO adjustment (about -6.8% on average). The proposed fix is the neighbouring formula filled across, and I agree with it, with the category and with the size (small). The effect reaches my unit's rows as well: Main CEA!AF120:AH120 fall by 1.85% and the no-distribution incidence in AF122:AH122 by 0.17% to 0.48%.",
+  "impact_check": "My own run: recalc.py --set \"Main CEA!AF106:AH106==$H84*(1+AVERAGE('Insecticide resistance'!AF42,'Insecticide resistance'!AF43,'Insecticide resistance'!AF44))*AF105\". Main CEA!AF106 0.08351287333 -> 0.08196625129, AG106 0.2055701497 -> 0.2017630801, AH106 0.1220572764 -> 0.1197968288 (each -1.85%); AE106 unchanged at 0.2080681763. Main CEA!AF122 0.4222645237 -> 0.4215531298 (-0.168%), AG122 1.141850347 -> 1.136404465 (-0.477%), AH122 0.9004687649 -> 0.8981562733 (-0.257%). Main CEA!AF239 5.714369176 -> 5.705132425 (-0.162%), AG239 11.28997602 -> 11.23723516 (-0.467%), AH239 13.4126089 -> 13.37875899 (-0.252%); AE239 unchanged at 18.36011648. Main CEA!AF260 9889.108093 -> 9905.118804 (+0.162%), AG260 5877.42144 -> 5905.006543 (+0.469%), AH260 4385.56253 -> 4396.658544 (+0.253%).",
+  "evidence": [
+    {"cell": "Main CEA!AE106", "formula": "=$H84*(1+AVERAGE('Insecticide resistance'!AE42,'Insecticide resistance'!AE43,'Insecticide resistance'!AE44))*AE105"},
+    {"cell": "Main CEA!AF106", "formula": "=$H84*(1+AVERAGE(AF87,AF91,AF95))*AF105"},
+    {"cell": "Main CEA!AF87", "formula": "='Insecticide resistance'!AF67"},
+    {"cell": "Main CEA!AF87", "value": -0.05},
+    {"cell": "Main CEA!AF120", "formula": "=AF106/$H83"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

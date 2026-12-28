@@ -1,0 +1,61 @@
+{
+  "unit": "main-cea-r0112-r0153",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row of the unit (112 to 153) with unit.py. Every formula row holds one pattern across I:AH (or a single column H formula), so there was no within-row difference to judge. Compared each row's formula with the row of the same number and label in the sister model targets/givewell-itn-2026 (rows.py --no-values on its rows 112 to 153): all formulas are the same after allowing for the different column letters. Ran trace.py --brief on the twelve rows that read other tabs (113, 114, 118, 119, 121, 132, 134, 135, 137, 139, 148, 152): each lands on the Inputs or Malaria mortality row with the same label and in its own column. Checked $H anchors in rows 115, 120, 126, 127, 141, 142, 149, 153 (all fixed on column H) and the I$ row anchors in 122, 123, 128, 129. Looked for typed numbers among the formulas in rows 112 to 153: none. Followed the units along the chain: incidence per 100,000 divided by 100000 in rows 122 and 123, annual cases times an average annual reduction times 3 in rows 128 and 129 (matching rows 109 and 110), the mortality reduction divided by the mortality-to-incidence ratio H83 in rows 120, 126 and 127, the PV of 40 years of income gains starting after 10 years in rows 133 to 140. Recomputed columns K (DRC) and P (Nigeria GF states) by hand from the stored inputs for rows 115, 120, 122 to 129, 133, 136, 138, 140 to 143, 149, 153 and the rows that read them (157, 172, 173, 174): all agree with the stored values to the precision stored. Looked at what reads the unit's result rows: 115 feeds 153, 163 and Simple CEA row 41; 128 and 129 feed 141, 142 and 164; 143 feeds 157; 149 and 153 are read by nothing (see leads_dismissed). Glanced behind the copied rows: Inputs rows 167, 170 to 172, 175 to 179, 184, 185 with their notes, and Malaria mortality rows 44 to 54. Ran whence.py on the typed incidence values Inputs!I170:J171 and P170:AH171. Outside the unit, while following Main CEA row 113 into Malaria mortality row 54 and row 120 into Main CEA row 106, I came independently to two slips that are already filed: malaria-mortality-p54-gf-weights-unread (Nigeria GF states column uses the column H weights although its own weights are entered; my recalc.py run with the per-column formula in P54 gives Main CEA!P113 0.5514046393 -> 0.6251245418, P115 63643.35076 -> 72152.13229, P239 26.06005878 -> 26.67526638) and main-cea-af106-old-resistance-formula (AF106:AH106 keep the sister model's formula). The first already has a repeat-find review from this model, so I did not write another; I wrote a repeat-find review of the second. Both change rows of this unit (113 and 115 in column P; 120, 122 and 123 in columns AF:AH).",
+  "not_checked": "The values of the inputs behind the unit (Inputs rows 167 to 185) beyond reading them, their notes and the whence.py runs named above: they belong to the Inputs units. The typed incidence figures for the thirteen single Nigerian states (Inputs!V170:AH171) match nothing in this target's sources folder; I did not check them against other targets. Malaria mortality rows 45 to 53 were read, not traced. Columns other than K and P were not recomputed by hand; they hold the same formulas.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I127:AH127",
+      "suspicion": "The reduction in malaria incidence for ages 5 to 14 is scaled by $H114, whose label is the relative efficacy of ITNs for reducing mortality of people age 5 and older: a mortality parameter for all ages over 5 applied to incidence at ages 5 to 14.",
+      "why_dismissed": "The sister model has the same formula in every column, and the note on Inputs!E167 builds the parameter from differences in net coverage and biting-time exposure between under-5s and older people, which are not specific to mortality. It is a reuse of one judgement value for a second purpose, not a wrong reference. The value is 1, so nothing changes today."
+    },
+    {
+      "cells": "Main CEA!I149:AH149, Main CEA!I153:AH153",
+      "suspicion": "Nothing reads these two result rows (nor row 157, just below the unit), which could mean a later formula points elsewhere by mistake.",
+      "why_dismissed": "The summary section recomputes the same products from feed rows: row 172 is =I162*$H167 with row 162 =F110 and row 167 =F148, and row 173 likewise from 163 and 168. My hand recomputation gives K149 = K172 and K153 = K173 (and P likewise). The rows are a template leftover and the sister model has them too."
+    },
+    {
+      "cells": "Main CEA!I118:I119",
+      "suspicion": "Chad shows the same incidence (22099.69987) for under-5s and for ages 5 to 14, which looks like one row copied into both.",
+      "why_dismissed": "whence.py: both match Chad!G45 of the cited workbook 1M8oDu73Yc, labelled as estimated incidence among people under age 15, and the notes on Inputs!I170 and I171 link to that row. One under-15 rate is used for both groups on purpose."
+    },
+    {
+      "cells": "Main CEA!J118:J119",
+      "suspicion": "Côte d'Ivoire's incidence is typed (81456 and 33602) in a row where the neighbouring countries look their figures up, and it is about 10% above the Côte d'Ivoire rows of this workbook's GBD estimates tab (73308.84 and 30710.08).",
+      "why_dismissed": "The typed values are the rounded results of the sister model's lookups for the same cells (81455.54 and 33601.84, from its later GBD table), so they are a deliberate use of the later figures; the notes on Inputs!E147 and E148 say the same is done for Côte d'Ivoire's deaths. What is out of date is the source description, and that is already filed as inputs-aj170-incidence-vintage-label. I had only the suspicion, not a settled view, when I found it filed, so I did not review it."
+    },
+    {
+      "cells": "Main CEA!E121",
+      "suspicion": "The label says the subnational incidence adjustment is for DRC, but column J (Côte d'Ivoire) holds -0.09 and the formulas in rows 122 and 123 apply it.",
+      "why_dismissed": "I read this as a label that is narrower than the row's use, with the arithmetic doing what is meant, and would not have filed it. Another agent has filed it as inputs-e172-label-drc-only; I leave the verdict to its reviewers."
+    },
+    {
+      "cells": "Main CEA!V114:AF114, Main CEA!AH114",
+      "suspicion": "These cells read empty cells of Inputs row 167, where I:U and AG hold a dash.",
+      "why_dismissed": "Only $H114 is read by any formula (rows 115 and 127). The missing dashes are cosmetic."
+    },
+    {
+      "cells": "Main CEA!I122:AH123",
+      "suspicion": "The rows are tagged % but several values exceed 1 (for example P122 = 1.217948538), and the incidence chain applies the under-5 baseline net use of row 105 to ages 5 to 14 and has no counterpart of the SMC and vaccine adjustments that the mortality chain has in rows 101 to 104.",
+      "why_dismissed": "The values are cases per person per year, which can exceed 1; the tag is merely imprecise. The other points are modelling simplifications that the sister model shares in the same rows, not mechanical slips."
+    },
+    {
+      "cells": "Main CEA!I115:AH115",
+      "suspicion": "The ratio of deaths at age 5 and older to deaths under 5 (row 113, from GBD direct malaria deaths) multiplies row 110, which includes indirect malaria deaths and the SMC and vaccine adjustments made for under-5s.",
+      "why_dismissed": "Same construction in the sister model, and the note on Inputs!E167 discusses how adjustments made for under-5s carry over to older ages. A modelling choice."
+    },
+    {
+      "cells": "Main CEA!H138",
+      "suspicion": "pv(H135,H137,-H136,,1) treats the income gains as paid at the start of each year, after row 136 has already discounted by the full 10-year delay.",
+      "why_dismissed": "Same formula in the sister model; a timing convention, not a slip."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py --leads lists findings filed on the unit's own rows only. Two findings on cells that feed this unit directly (Malaria mortality!P54 and Main CEA!AF106:AH106) showed up only when I ran pick.py --existing on those cells; a line in the --leads output for findings on cells the unit's formulas read would save a duplicate.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
