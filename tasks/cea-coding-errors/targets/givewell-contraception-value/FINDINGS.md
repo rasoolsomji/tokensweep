@@ -9,13 +9,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
 | Confirmed once | small | `Uncertainty analysis!B31:C31, Uncertainty analysis!N31:O31, ` | [The low and high pregnancy scenarios change annual unwanted births averted but subtract the same best-guess lifetime number in the surviving-child and household-size calculations.](#uncertainty-analysis-b31-fixed-lifetime-births) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Benefits for existing childrenf!C13` | [C13 reports a median over 14 countries, but the linked Household size median includes 18 distinct countries.](#benefits-for-existing-childrenf-c13-median-country-count) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Model!A28` | [Model row 28 is labelled 'Annual under-20 mortality rate in low-income countries' but B28 holds 0.9002, the share of children who survive to age 20 (one minus twenty years of the annual rate); the label is repeated by fo](#model-a28-survival-labelled-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `Income effects!B33` | [B33 takes the rise in contraceptive prevalence from the 1969 figure (19%) to the 1986 figure (53%), while the source note in C33 on the same row says the effect is calculated from 1964, when the quoted prevalence was neg](#income-effects-b33-baseline-year-contradicts-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Heterogeneity across locations!B122` | [B122, the effect of a 10% higher neonatal mortality rate, is =M108-$B108, the same formula as B121: it reads the '10% higher Maternal mortality ratio' scenario in column M where it should read the '10% higher neonatal mo](#heterogeneity-across-locations-b122-neonatal-reads-maternal-scenario) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | small | `Heterogeneity across locations!B15` | [B15, the total fertility rate of the low-income-countries column, is typed as 4.5 while Model uses 4.5506313036392 (Model!B27); the scenario columns K:R are built from B15 but are compared with results taken from Model (](#heterogeneity-across-locations-b15-fertility-differs-from-model) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | small | `Maternal morbidity!C3` | [The disability weight for postpartum anemia is the average of the two cells holding the weights for mild and moderate anxiety disorder.](#maternal-morbidity-c3-anemia-uses-anxiety-weights) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `SMC CEA w reduced resources!C14` | [C14 divides by a typed 0.8 where its neighbour B14 divides by the share entered in row 13, so the share entered for the sensitivity column in C13 is read by nothing and a change to row 13 reaches column B only.](#smc-cea-w-reduced-resources-c14-types-share) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Benefits for existing childrenf!C13` | [C13 reports a median over 14 countries, but the linked Household size median includes 18 distinct countries.](#benefits-for-existing-childrenf-c13-median-country-count) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Model!C37, Uncertainty analysis!P38` | [The notes say household size is reduced by lifetime unintended pregnancies averted, but both formulas subtract only lifetime unwanted live births averted.](#model-c37-pregnancies-versus-unwanted-births) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `SMC CEA w reduced resources!E22:E32` | [The eight formulas in the Notes column of rows 22 to 32 (E22, E23, E25, E26, E27, E30, E31, E32) read column E of Model, which is empty in those rows, so they show nothing; Model keeps its notes for those rows in column ](#smc-cea-w-reduced-resources-e22-reads-empty-column) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Benefits for existing childrenf!B14, Benefits for existing c` | [The alternative method works out the value 'per averted unwanted birth' from a household that is smaller by the lifetime number of births averted by contraception (0.79), not by one birth, and then multiplies by births a](#benefits-for-existing-childrenf-b14-lifetime-births-per-birth) | 0 confirm, 0 refute, 0 unclear |
@@ -57,6 +57,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Uncertainty analysis!B31:O31` → `=(B29-B15*'Pregnancies averted'!$C$15)*B30`; `Uncertainty analysis!B38:O38` → `='Household size'!$B$20-B15*'Pregnancies averted'!$C$15`
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** The uncertainty tab copies the model column by column, changing one parameter per pair of columns. In the first pair the parameter is unintended pregnancies averted per year (B6 and C6 read the low and high values from the Model tab), and row 15 recomputes unwanted births averted per year from it. But two rows that depend on the same quantity do not move: 'Number of children surviving to adulthood' (row 31) and 'Household size with contraception' (row 38) both subtract 'Pregnancies averted'!C24, the lifetime unwanted births averted at the best-guess rate, in column B, and every later column copies the cell to its left. C24 is not an independent input: it is the yearly figure times the years of exposure and the same birth and unwanted shares, so it is the lifetime counterpart of row 15. The low and high scenarios therefore change births averted per year while holding the births removed from the household at the best guess, in the first pair and in the 'All parameters' pair. I checked that the proposed replacement (row 15 times the exposure years in 'Pregnancies averted'!C15) leaves the other columns at their present values, which it does, and the Heterogeneity tab builds the same two deductions from each column's own births averted (K41, K48), which shows the authors' intent when the rate differs. Medium, not high, because a sensitivity table that holds some downstream quantities fixed could be a simplification; nothing says so, and row 15 shows the scenario value is meant to flow through.
+
+### benefits-for-existing-childrenf-c13-median-country-count
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Benefits for existing childrenf!C13`
+
+**Claim.** C13 reports a median over 14 countries, but the linked Household size median includes 18 distinct countries.
+
+**Evidence.**
+
+- `Benefits for existing childrenf!B13`: `='Household size'!B20`
+- `Benefits for existing childrenf!C13`: `value 'Calculation: Refer to "Household size" sheet. Using median of household sizes across 14 LMICs. This might be too low if contraceptive users live in larger than average households.'`
+- `Household size!B20`: `=median(B2:B19)`
+- `Household size!A2`: `value 'Côte dIvoire'`
+- `Household size!A15`: `value 'Zimbabwe'`
+- `Household size!A16`: `value 'Burkina Faso'`
+- `Household size!A19`: `value 'Sierra Leone'`
+- `Household size!B19`: `value 5.6`
+
+**Expected.** Update C13 to describe the median across 18 countries.
+
+**Explanation.** B13 points directly to B20, where the median includes all 18 numeric observations from rows 2 through 19. The first 14 end at Zimbabwe. Burkina Faso, Chad, DRC and Sierra Leone follow with valid numbers, and all four also have direct links into the country comparison. There is no subset condition or missing observation. The country list agrees with the 18 rows in the adjusted survey model.
+
+**Impact basis.** The middle values are 4.6 and 4.7, yielding 4.65. A diagnostic recalc restricting B20 to B2:B15 instead produced 4.6 and changed Model B106 from 0.699701628 to 0.6990307483. The proposed text edit keeps the full median and changes no number.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** B13 reads 'Household size'!B20, which is =median(B2:B19). I listed that tab: rows 2 to 19 hold 18 countries with a household size each, and the median of the 18 values is 4.65 (the two middle values are 4.6 and 4.7), the stored result. The note in C13 says the figure is the 'median of household sizes across 14 LMICs'. The first 14 rows end at Zimbabwe and their median alone would be 4.6, so the note describes the list before Burkina Faso, Chad, the Democratic Republic of the Congo and Sierra Leone were appended (the survey tabs carry a note that countries were added in July 2025). The formula was extended to the new rows and the note was not. There is nothing to read differently: the count in the note is simply out of date. It is text only, and trivial, but it is a factual statement in the source column that no longer matches the calculation.
 
 ### model-a28-survival-labelled-mortality
 
@@ -223,29 +248,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Nothing reads this tab, so Model!B106 is unaffected in every case. recalc.py with the fix alone: C14 95150.74473 -> 95150.74473, C46 0.02233266284 -> 0.02233266284 (no change). With B13 and C13 both set to 0.75 and no fix: B14 95150.74473 -> 101494.1277, C14 stays 95150.74473, B19 59199.35767 -> 63145.98151, C19 stays 59199.35767, and C46 0.02233266284 -> 0.08343687141, about four times the true effect. The same change with C14 set to =C12/C13: C14 -> 101494.1277, C19 -> 63145.98151, C46 0.02233266284 -> 0.02093687141, C49 17.38056408 -> 18.5657364.
 
 **Proposed fix.** `SMC CEA w reduced resources!C14` → `=C12/C13`
-
-### benefits-for-existing-childrenf-c13-median-country-count
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Benefits for existing childrenf!C13`
-
-**Claim.** C13 reports a median over 14 countries, but the linked Household size median includes 18 distinct countries.
-
-**Evidence.**
-
-- `Benefits for existing childrenf!B13`: `='Household size'!B20`
-- `Benefits for existing childrenf!C13`: `value 'Calculation: Refer to "Household size" sheet. Using median of household sizes across 14 LMICs. This might be too low if contraceptive users live in larger than average households.'`
-- `Household size!B20`: `=median(B2:B19)`
-- `Household size!A2`: `value 'Côte dIvoire'`
-- `Household size!A15`: `value 'Zimbabwe'`
-- `Household size!A16`: `value 'Burkina Faso'`
-- `Household size!A19`: `value 'Sierra Leone'`
-- `Household size!B19`: `value 5.6`
-
-**Expected.** Update C13 to describe the median across 18 countries.
-
-**Explanation.** B13 points directly to B20, where the median includes all 18 numeric observations from rows 2 through 19. The first 14 end at Zimbabwe. Burkina Faso, Chad, DRC and Sierra Leone follow with valid numbers, and all four also have direct links into the country comparison. There is no subset condition or missing observation. The country list agrees with the 18 rows in the adjusted survey model.
-
-**Impact basis.** The middle values are 4.6 and 4.7, yielding 4.65. A diagnostic recalc restricting B20 to B2:B15 instead produced 4.6 and changed Model B106 from 0.699701628 to 0.6990307483. The proposed text edit keeps the full median and changes no number.
 
 ### model-c37-pregnancies-versus-unwanted-births
 
