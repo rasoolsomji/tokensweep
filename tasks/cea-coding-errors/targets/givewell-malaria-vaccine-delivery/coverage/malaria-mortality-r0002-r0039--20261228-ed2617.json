@@ -1,0 +1,58 @@
+{
+  "unit": "malaria-mortality-r0002-r0039",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read every row of the unit (rows 2 to 39) in unit.py's output. Pass-through rows 8-10, 12-14, 16, 17, 22-27, 29, 34-36: checked each against the label and formula of the Inputs row it reads (Inputs rows 35-45, 48, 49, 77-79, 116, 117, 125, read with rows.py) and that each calculation row uses it as the quantity and unit its label gives (row 17 per 1k divided by 1,000 in row 18; row 22 per 100k divided by 100,000 in row 33; row 35 per 1k divided by 1,000 in row 37; IGME shares already divided by 100 on Inputs). Calculation rows 11, 15, 18, 19, 28, 30-33, 37-39: read each formula, ran trace.py --brief over all of them (every cell reads its own column or a $H-fixed one; one pattern per row apart from H11) and full trace.py on I8, I19, I22, I23, I33, I39 and H11 for what reads them (row 39 is read only by CEA!I13:M13; row 19 only by row 39; row 33 only by row 38). Recomputed the Burkina Faso column by hand from the Inputs values, rows 11, 15, 18, 19, 28, 30, 31, 32, 33, 37, 38, 39; all agree with the stored values. Compared the section with the PATH threshold model's 'Effect on malaria mortality' rows 8-24 and the Gavi model's 'Malaria mortality' rows 5-60, and the indirect-deaths rows of the SMC model's Main CEA (rows 51-54). Read the notes on these rows (only E38), on Inputs rows 30-49, 74-79 and 114-126, and on CEA!E13. Read CEA rows 8-23 to see how row 39 is used (once, in CEA!I15; no second indirect-deaths multiplier there). recalc.py runs are quoted in the finding and in the dismissed leads. unit.py --leads showed no handoffs and no filed findings for these rows.",
+  "not_checked": "The values and lookups behind the pass-through rows (Inputs rows 35-49, 77-79, 116, 117, 125 and the GBD and IGME tabs) beyond reading their labels and formulas; they belong to the Inputs units. The unit contains no typed numbers other than the constants 1000 and 100000 inside formulas, so whence.py was not run. Rows 40 onward of the tab.",
+  "findings": [
+    "malaria-mortality-i37-uses-captured-share"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Malaria mortality!H11",
+      "suspicion": "H11 is =Inputs!H42, the 'Overall' cell of the Inputs row 'Annual malaria mortality rate among people aged 5-14 years, GBD', in a calculation row about the share of under-5 deaths due to malaria (I11:M11 are =I9/I10). The other calculation rows have a typed dash in column H. Looks like a leftover from when the row was a pass-through.",
+      "why_dismissed": "Inputs!H42 is a dash, so H11 shows the dash it should, and trace.py shows nothing reads H11. A placeholder cell only, no number involved; not worth a finding, but H11 could simply be a typed dash."
+    },
+    {
+      "cells": "Malaria mortality!I33:M33",
+      "suspicion": "Row 33, the annual mortality rate that the SMC deaths are divided by in row 38, uses the unadjusted multiplier $H24 (0.75) and the raw GBD rate in row 22, while row 39 applies the country-adjusted multiplier in row 32 and the source-adjusted probability in row 19. Row 32 sits directly above and uses the newer $H$24 anchoring, which suggests it was added after row 33 was written.",
+      "why_dismissed": "Cannot show it is unintended. The SMC figure in row 35 comes from a modified copy of the SMC model (note on Inputs!C76), and the SMC model's Main CEA row 52 applies the unadjusted multiplier (=I50*(1+$H51)), as does the PATH threshold model's row 20, so a like-for-like base is a plausible reason. For size: recalc.py with I33:M33 set to =I22*(1+I32)/100000 moves CEA!I39:M39 by -0.706%, 0%, -0.0284%, -1.07%, -0.0272%."
+    },
+    {
+      "cells": "Malaria mortality!I38:M39",
+      "suspicion": "An annual share (row 37 per year over row 33 per year) is applied to a probability of dying over five years.",
+      "why_dismissed": "The note on E38 says so: 'We assume the same annual effect would apply across all five years.' A ratio of two annual rates, so no annual-against-five-year mismatch."
+    },
+    {
+      "cells": "Malaria mortality!I23:M23",
+      "suspicion": "The national population under 5 is pulled in but nothing reads it.",
+      "why_dismissed": "Row 33 takes the mortality rate directly from row 22 and needs no population; the PATH threshold model derives the rate from deaths and population, so the row is probably a leftover. No formula points elsewhere by mistake."
+    },
+    {
+      "cells": "Malaria mortality!E18",
+      "suspicion": "The label says 'GBD 2021' but row 16 reads Inputs row 36, sourced 'GBD2023' and looked up in the GBD estimates table headed 'GBD 2023: Probability of death'.",
+      "why_dismissed": "A stale year in a label; the calculation reads the row it should. Not filed as merely imprecise."
+    },
+    {
+      "cells": "Malaria mortality!I15:M15, Malaria mortality!I18:M18, Malaria mortality!I30:M30",
+      "suspicion": "The IHME and IGME weights are applied without dividing by their sum.",
+      "why_dismissed": "They are 0.5 and 0.5 and labelled as weights; a pair that did not add to 1 would be an input error, not a formula error."
+    },
+    {
+      "cells": "Malaria mortality!I32:M32",
+      "suspicion": "=$H$24*(1+(I31/$H$25-1)) is an odd way to write $H$24*I31/$H$25, and scales indirect deaths by the non-malaria share alone, not by the ratio of non-malaria to malaria deaths.",
+      "why_dismissed": "Algebraically the same thing, uniform across columns, and the choice of scaling is the authors' judgement."
+    },
+    {
+      "cells": "Malaria mortality!F39, CEA!F13:H13",
+      "suspicion": "Row 39 has no unit in column F, and CEA!F13:H13 take their unit, type and dash from row 19 while the label and values come from row 39.",
+      "why_dismissed": "Tag cells only and they show the right text; the CEA unit's coverage record already notes it."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
