@@ -1,0 +1,74 @@
+{
+  "id": "surveys-o56-kebbi-fourth-dose-term-one-dose-early",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "surveys-with-malaria-vaccine-co-r0001-r0056",
+  "category": "wrong-reference",
+  "cells": [
+    "Surveys with malaria vaccine co!O56",
+    "Surveys with malaria vaccine co!N10"
+  ],
+  "claim": "The Kebbi term in the average 'Malvac4 dropout relative to Malvac3' compares the dose 2 to 3 step with the dose 1 to 2 step, one dose earlier than the DRC and South Sudan terms, which compare the dose 3 to 4 step with the dose 2 to 3 step.",
+  "evidence": [
+    {
+      "cell": "Surveys with malaria vaccine co!O10",
+      "value": "Malvac4 dropout relative to Malvac3"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!N10",
+      "formula": "=AVERAGE(M25,M48,O56)"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!M25",
+      "formula": "=L24/L23-1"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!L24",
+      "formula": "=H24/H23"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!L23",
+      "formula": "=H23/H22"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!M48",
+      "formula": "=L47/L46-1"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!O56",
+      "formula": "=M56/M55-1"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!M56",
+      "formula": "=H55/H54"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!M55",
+      "formula": "=H54/H53"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!L56",
+      "formula": "=H56/H55"
+    },
+    {
+      "cell": "Surveys with malaria vaccine co!N56",
+      "value": "% who complete dose 2, who complete dose 3"
+    }
+  ],
+  "expected": "The Kebbi term is built like the other two: the share continuing from dose 3 to dose 4 (L56) over the share continuing from dose 2 to dose 3 (M56), minus one.",
+  "proposed_fix": [
+    {
+      "cell": "Surveys with malaria vaccine co!O56",
+      "formula": "=L56/M56-1"
+    }
+  ],
+  "explanation": "N10 averages three surveys' figures for how much worse retention is at the fourth malaria vaccine dose than at the third. For Kongo-Central (M25) and South Sudan (M48) the term is (dose 4 over dose 3) divided by (dose 3 over dose 2), minus one. For Kebbi the retention ratios sit in different columns: M55 is dose 2 over dose 1, M56 is dose 3 over dose 2 (its label says so) and L56 is dose 4 over dose 3. O56 divides M56 by M55, which is the third-dose step relative to the second, not the fourth relative to the third, and L56, the figure the term needs, is read by nothing. Kebbi's term is therefore -11.8% where the like-for-like figure is -3.1%, and the average is -37.2% where it would be -34.3%. No formula reads this tab, so no result changes. The average is, however, the stated background for the typed input 'Adjustment for dropout between the 3rd and 4th dose' (Inputs!H38, -40%, source column 'Guesstimate. See Surveys with malaria vaccine coverage tab'), so the authors may want to look at that guess again.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with O56 set to =L56/M56-1: O56 -0.1180315263 -> -0.03140978817, N10 -0.3723005147 -> -0.3434266019, CEA!H5 unchanged at 10.38130652 (trace.py: nothing reads N10). For scale only: moving the related typed guess, Inputs!H38 and AD38, from -0.4 to -0.35 takes CEA!H5 to 10.38524403 (+0.04%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
