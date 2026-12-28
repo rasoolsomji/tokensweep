@@ -1,0 +1,34 @@
+{
+  "id": "deworm-the-world-a120-note-cites-2019-analysis",
+  "snapshot": "5ce34b3586f7",
+  "unit": "deworm-the-world-r0110-r0160",
+  "category": "label-mismatch",
+  "cells": ["Deworm the World!A120"],
+  "claim": "The note on A120 ('Cost per treatment breakdown:') says the values are drawn from GiveWell's 2019 analysis of Deworm the World's cost per treatment and links the 2019 workbook, but rows 121 to 125 are the cost shares in rows 31 to 35 times the cost per child in row 46, and those hold the 2022 and 2023 analyses' figures (as their own notes say); no column's cost per child is the 2019 one.",
+  "evidence": [
+    {"cell": "Deworm the World!A120", "value": "Cost per treatment breakdown:"},
+    {"cell": "Deworm the World!B121", "formula": "=B31*B$46"},
+    {"cell": "Deworm the World!B46", "value": 0.64757},
+    {"cell": "Deworm the World!K46", "value": 0.78975},
+    {"cell": "Deworm the World!C46", "value": 0.59},
+    {"cell": "Deworm the World!J46", "value": 1.11355},
+    {"source": "1Usb4HxLTY", "cell": "Detailed summary!O17", "value": 0.6555847527},
+    {"source": "1Usb4HxLTY", "cell": "Detailed summary!U17", "value": 1.033798683},
+    {"source": "1Usb4HxLTY", "cell": "Detailed summary!AC17", "value": 0.9802710804},
+    {"source": "1OoKZlBbLR", "cell": "Detailed summary!O17", "value": 0.6475703603},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AC17", "value": 0.7897481652},
+    {"source": "1WNQeQJyYh", "cell": "Detailed summary!AE17", "value": 1.113553633}
+  ],
+  "expected": "The note on A120 should name the analyses the breakdown is now built from, as the notes on A31 to A35 (the 2022 cost-per-child workbook) and on A46 (the 2023 one for the locations updated then) do, or simply refer the reader to those rows. No value or formula needs to change.",
+  "proposed_fix": [],
+  "explanation": "A120 heads the block 'Cost per treatment breakdown:' and its note reads: 'Values are drawn from GiveWell's 2019 analysis of Deworm the World's cost per treatment. See https://docs.google.com/spreadsheets/d/1Usb4HxLTYaxUq77OAJU5NJHKhiIhau8r4GDCBkXKOmQ/edit#gid=1422275365'. The block has no typed values of its own: rows 121 to 125 are =B31*B$46 to =B35*B$46 in every column, row 126 sums them and row 127 compares the sum with row 46. So 'the values' can only be the shares in rows 31 to 35 and the cost per child in row 46. The notes on A31 to A35 say those shares are from GiveWell's estimates of Deworm the World's cost per child dewormed per year [2022], and the note on A46 says Khyber Pakhtunkhwa, Lagos, Rivers and Cross River were updated from the 2023 analysis. whence.py on B31:N35 and B46:N46 agrees with those notes and not with the note on A120: Kenya's cost per child B46 = 0.64757 is Detailed summary O17 of the 2022 and 2023 workbooks (0.6475703603), where the 2019 workbook's Kenya figure is 0.6555847527; Oyo's K46 = 0.78975 is the 2022 and 2023 figure (0.7897481652) against 1.033798683 in 2019; Lagos's J46 = 1.11355 is the 2023 figure (1.113553633); the Pakistan columns hold 0.59 or 0.5582714 against 0.9802710804 for Pakistan in 2019. I also searched every numeric cell of the 2019 workbook for each non-zero value in B31:N35 and B46:N46 (to within 0.1%): apart from the 30% government staff-time share in row 34, which every vintage of the cost workbook has, nothing in the 2019 Detailed summary's cost-per-child row (17) or share rows (30 to 34) for Kenya, Nigeria or Pakistan matches; the few hits are unrelated cells in other tabs or in India columns. Why I think this is an oversight and not a deliberate pointer: in the 2022 sister tab (GiveWell's 2022 cost-effectiveness analysis, version 3, a snapshot of which is under targets/founders-pledge-growth-wellbeing/sources/1lTX-qNY1c) the same heading carries the same note, word for word, and there Kenya's cost per child was 0.6555847527, the 2019 figure, so the note was at least partly true; when this workbook's inputs were replaced, the notes on rows 31 to 35 and row 46 were rewritten to cite the 2022 and 2023 workbooks and this one was left as it was. A reader who hovers over the heading to find where the breakdown comes from is sent to a workbook in which none of the cost figures, and none of the shares other than the 30%, can be found. I looked for a reading under which the note is right (that the method, rather than the values, is the 2019 one): the note says 'values', and the 2022 and 2023 workbooks carry the same 'Percentage of costs covered by funder' section themselves. An earlier pass over other rows of this tab noticed the note and left it for whoever audited these rows.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of a note is wrong; no formula reads it. Rows 121 to 127 are themselves read by nothing outside the block (row 126 is read only by the check in row 127), so no number in the workbook depends on anything here."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
