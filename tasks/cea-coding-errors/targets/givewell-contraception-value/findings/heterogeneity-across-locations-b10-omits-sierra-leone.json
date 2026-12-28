@@ -1,0 +1,89 @@
+{
+  "id": "heterogeneity-across-locations-b10-omits-sierra-leone",
+  "snapshot": "edaeb9891059",
+  "unit": "heterogeneity-across-locations-r0001-r0043",
+  "category": "range-error",
+  "cells": [
+    "Heterogeneity across locations!B10"
+  ],
+  "claim": "The infant mortality average in B10 stops at Chad (I10) and omits Sierra Leone (J10), the last populated country before the scenario columns.",
+  "evidence": [
+    {
+      "cell": "Heterogeneity across locations!B1",
+      "value": "Low-income countries"
+    },
+    {
+      "cell": "Heterogeneity across locations!I1",
+      "value": "Chad"
+    },
+    {
+      "cell": "Heterogeneity across locations!J1",
+      "value": "Sierra Leone"
+    },
+    {
+      "cell": "Heterogeneity across locations!K1",
+      "value": "10% higher unintended pregnancies"
+    },
+    {
+      "cell": "Heterogeneity across locations!A10",
+      "value": "  Infant mortality rate (UN IGME)"
+    },
+    {
+      "cell": "Heterogeneity across locations!B10",
+      "formula": "=AVERAGE(C10:I10)"
+    },
+    {
+      "cell": "Heterogeneity across locations!C10",
+      "formula": "=68.54/1000"
+    },
+    {
+      "cell": "Heterogeneity across locations!I10",
+      "formula": "=64.12/1000"
+    },
+    {
+      "cell": "Heterogeneity across locations!J10",
+      "formula": "=61.9/1000"
+    },
+    {
+      "cell": "Heterogeneity across locations!T10",
+      "value": "Source: UN IGME 2022"
+    },
+    {
+      "cell": "Heterogeneity across locations!J8",
+      "formula": "=AVERAGE(J9:J10)"
+    },
+    {
+      "cell": "Heterogeneity across locations!B8",
+      "formula": "=AVERAGE(B9:B10)"
+    },
+    {
+      "cell": "Heterogeneity across locations!J153",
+      "value": "Sierra Leone"
+    },
+    {
+      "cell": "Heterogeneity across locations!J154",
+      "formula": "=J108/30/J152"
+    },
+    {
+      "cell": "Model!B82",
+      "formula": "='Heterogeneity across locations'!B8"
+    }
+  ],
+  "expected": "Extend the existing country mean to C10:J10.",
+  "proposed_fix": [
+    {
+      "cell": "Heterogeneity across locations!B10",
+      "formula": "=AVERAGE(C10:J10)"
+    }
+  ],
+  "explanation": "I found this while reviewing the scenario reference in B122. Row 10 uses a single source and year label and divides each of the eight country figures by 1000. Sierra Leone has a numeric observation in the same units used in its country result, including exactly the same two-source averaging formula in J8 as I8. K is the first scenario column. The only country excluded by the baseline average is the last one. I checked for a missing value, placeholder or note explaining an exclusion. J10 has less precision but is explicitly used as a valid observation. A deliberate seven-country proxy is possible, hence medium confidence. This concerns the endpoint of the existing average, not how to choose a population proxy or the accuracy of the underlying rates.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with =AVERAGE(C10:J10) changes B10 from 0.04759714286 to 0.049385 and B8 from 0.04714965242 to 0.048043581. Model B106 moves 0.699701628 to 0.6991877816, B120 7.0040203 to 6.998876692 and B121 3.50201015 to 3.499438346 (-0.0734%). Heterogeneity B154 follows B120, while C154:J154 are unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
