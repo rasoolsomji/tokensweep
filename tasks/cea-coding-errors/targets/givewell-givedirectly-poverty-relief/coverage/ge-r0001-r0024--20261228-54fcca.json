@@ -1,0 +1,31 @@
+{
+  "unit": "ge-r0001-r0024",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read the whole tab (rows 1 to 24). The accounting adjustment in B7 is the Egger et al. multiplier times Kenya's transfer per person, less recipients' own consumption returns over the first two years, as a share of the total: (1,219.75 - 362.02) / 1,219.75 = 0.7032 by hand, as stored. The sense-check block reads, for each of the five countries, that country's transfer per person and spillover share from New CEA (own column) and that country's own 'Counterfactual increase in consumption' row on the Consumption tab (rows 18, 32, 45, 58 and 71; the blocks are not evenly spaced, and I checked each label). Recomputed Kenya's implied multiplier by hand (362.02 x 0.675 / 0.8 = 305.49; (305.49 + 362.02) / 487.90 = 1.368). The last block accumulates Kenya's yearly gains over years 2 to 10 with an expanding sum and grows the multiplier by each year's increase; the formulas are one pattern across the year columns.",
+  "not_checked": "The Egger et al. multiplier of 2.5 is a typed input and was not checked against the paper. The Consumption tab's own formulas belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "GE!B7",
+      "suspicion": "The adjustment is worked out from Kenya's figures only and then used for all five countries.",
+      "why_dismissed": "The multiplier it adjusts was estimated in Kenya; applying one adjustment everywhere is a stated simplification of the model (New CEA row 32 holds the same value in every column)."
+    },
+    {
+      "cells": "GE!B15:F15",
+      "suspicion": "Non-recipient returns divide by the distributional adjustment instead of multiplying.",
+      "why_dismissed": "The spillover share read from New CEA row 36 already includes that adjustment; dividing takes it back out so the sense-check compares raw amounts."
+    },
+    {
+      "cells": "GE!B24:J24",
+      "suspicion": "The multiplier is grown by the percentage growth in recipients' cumulative gains, which assumes spillovers grow in step with them.",
+      "why_dismissed": "The block is labelled a sense-check of what the assumptions imply; nothing reads it."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
