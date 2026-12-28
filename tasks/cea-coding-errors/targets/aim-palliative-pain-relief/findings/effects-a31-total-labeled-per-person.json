@@ -1,0 +1,64 @@
+{
+  "id": "effects-a31-total-labeled-per-person",
+  "snapshot": "c21a62226f19",
+  "unit": "effects-r0001-r0034",
+  "category": "label-mismatch",
+  "cells": [
+    "Effects!A31:A32"
+  ],
+  "claim": "Effects A31 and A32 describe discounted benefits per person, but row 32 gives the total for all additional patients in each country and F32 averages those totals.",
+  "evidence": [
+    {
+      "cell": "Effects!A31",
+      "value": "Total DALY alleviation - per person succesfully treated (time-discounted)"
+    },
+    {
+      "cell": "Effects!A32",
+      "formula": "=\"Value of impact in year of intervention (discounted), per \"&'Assumptions & Guidance'!B6"
+    },
+    {
+      "cell": "Effects!A25",
+      "value": "Net DALYs alleviated per patient "
+    },
+    {
+      "cell": "Effects!G25",
+      "formula": "=(G26*$F$20)-$F$15"
+    },
+    {
+      "cell": "Effects!A29",
+      "value": "Additional patients"
+    },
+    {
+      "cell": "Effects!G29",
+      "formula": "=Reach!G11"
+    },
+    {
+      "cell": "Effects!G32",
+      "value": 1032972.614
+    },
+    {
+      "cell": "Effects!F32",
+      "formula": "=AVERAGE(G32:P32)"
+    },
+    {
+      "cell": "Assumptions & Guidance!B6",
+      "value": "Person"
+    },
+    {
+      "cell": "Results!G7",
+      "formula": "=Effects!G32"
+    }
+  ],
+  "expected": "Describe discounted total DALYs averted across additional patients, with the overall column representing the average country total.",
+  "proposed_fix": [],
+  "explanation": "While reviewing the horizons in Results, I checked whether Effects row 32 is per patient as its section heading and generated label state. A32 appends Person from the assumptions tab. G25 is a per-patient estimate. G32 multiplies it by G29, the country's additional patients, before applying the duration and delay. Results G7 correctly uses this as a country total. There is no division back to a single person.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the two labels should change. In a diagnostic recalc halving G29 from 8695566 to 4347783 leaves G25 at 0.02037901258 but halves G32 from 1032972.614 to 516486.307. With the labels clarified the existing Results F10 remains 150.5204608."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
