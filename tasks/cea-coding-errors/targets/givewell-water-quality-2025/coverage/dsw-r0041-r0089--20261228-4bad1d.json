@@ -1,0 +1,58 @@
+{
+  "unit": "dsw-r0041-r0089",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Read every row of the unit (41 to 89) with its notes, and rows 1 to 40 and 90 to 138 of the tab for context. Traced every formula row with trace.py --brief (rows 44, 48 to 52, 58, 60 to 63) and read the summing rows 71, 76, 82, 84 for their ranges; listed what reads rows 42 to 52, 57, 58, 60 to 63, 71, 74, 81, 84, 88 and 89. Followed rows 50 and 51 into 'Internal validity adjustment' (read rows 2 to 44) and 'External validity adjustment' (read in full): row 51 reads the DSW Kenya, Uganda and Malawi blocks of row 16; row 50 reads the ILC columns of row 5 (already filed, see below). Row 57: compared the three imports with the cost workbook (sources/1WrgeAdKHt, Costs rows 21 to 38, 57 to 76 and 78 to 91 read): Costs!D37, C37, B37 are Kenya, Uganda, Malawi and equal the stored values exactly. Row 62: the import of Main calcs!H92 (sources/1ZWoQhJwsS) times 10,000 equals the stored 33.54557974. Typed values: row 42 (0.126) reproduces from the cited 2020 analysis (Malaria Consortium B121 over the children treated, 0.1331 x 0.95 = 0.1265); row 43 (0.44) is D10 of the cited model, 0.4419, rounded; row 45 recomputed from the population data in sources/1MsFXeSfBx for Kenya, Uganda and Malawi (0.2537, 0.2915, 0.2869, all as typed after rounding); row 3, which row 44 reads, matches Program_calcs!B12:D12 of sources/1LmUUtZbCH; rows 46 and 47 are identical in every tab and in the 2022 public model but their GBD source is not in sources/. Rows 68 to 81, 88 and 89 compared with the 2022 public model (sources/1dxRfhPnTB, DSW rows 60 to 109) and with the Deworm the World tabs of the three GiveWell analyses in sources/. Sister tabs: compare.py on A41:E89 against DSW_long term and DSW 2022 to 2023 estimates, and a diff of the formula text of rows 41 to 91 of the three tabs; they differ only in row 57 (each tab's own cost row; the 2022 to 2023 tab's D91, C91, B91 checked against the cost workbook) and row 62 (typed 33.5 in DSW_long term). unit.py --leads at the end: no handoffs were left for these rows; one finding was already filed on them.",
+  "not_checked": "Column E (Nigeria) beyond reading it: the README says it is unused and its sources are not public. The GBD YLD rates in rows 46 and 47 could not be compared with their source. The judgement values in rows 68 to 80, 88 and 89 were only compared with the earlier model. I did not re-audit the tabs that rows 50, 51 and 57 point into beyond the rows named above.",
+  "findings": [
+    "dsw-a3-note-swaps-uganda-malawi",
+    "dsw-b81-zero-contradicts-dtw-note"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "DSW!B50:D50",
+      "suspicion": "Row 50 reads columns B:D of 'Internal validity adjustment' row 5, which are headed ILC Kenya, ILC Uganda, ILC Malawi, not the DSW columns E:G.",
+      "why_dismissed": "Real, and already filed as dsw-long-term-b23-reads-ilc-columns, which lists these cells. I found it independently and wrote a review of it instead of filing again. For row 50 itself no number can change (row 5 is =$B3 in every column)."
+    },
+    {
+      "cells": "DSW!A44:D44",
+      "suspicion": "The label says 'Percent of population that is under 5, 2019' and the note cites GBD 2019 population data, but the row is =B3, the Evidence Action survey share (12.55%, 13.62%, 13.7%), not the GBD share (12.8%, 17.2%, 14.0% from sources/1MsFXeSfBx). Row 45 beside it is the GBD share for ages 5 to 14.",
+      "why_dismissed": "The formula deliberately reuses row 3, and the 2022 public model did the same under the same note, so the choice of the survey share is the authors'. The note on the row is imprecise rather than a slip I can show. The related error in the note on A3 is filed."
+    },
+    {
+      "cells": "DSW!B43:E43",
+      "suspicion": "0.44 against 0.4418604651 in the cited model (sources/14RwW-PLBx, In-line chlorination!D10).",
+      "why_dismissed": "Rounding of an entered value (0.4% apart); not reportable."
+    },
+    {
+      "cells": "DSW!E50, DSW!E51, DSW!E62, DSW!E74",
+      "suspicion": "Nigeria column: E50 reads the empty 'Internal validity adjustment'!H5 while E6 reads E5; E51 reads the empty 'External validity adjustment'!K16; E62 is a typed 33.5 beside imports; E74 is 10% where B:D are 0% and the note says 0%.",
+      "why_dismissed": "The README says column E has no adjustment inputs and no result uses it. Nothing on Results summary reads these cells."
+    },
+    {
+      "cells": "DSW!B63:D63",
+      "suspicion": "Nothing reads the initial cost-effectiveness estimate.",
+      "why_dismissed": "A display row; row 92 correctly continues from row 61."
+    },
+    {
+      "cells": "DSW!B88:D88",
+      "suspicion": "Treatment costs averted is 20% here and was 0% in the 2022 public model.",
+      "why_dismissed": "The 2022 model valued medical costs averted in its own section (its rows 60 to 70), which this model no longer has; moving it to a percentage adjustment is a modelling change, and the note calls it a rough best guess."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "DSW_long term!B62:D62, DSW_long term!B127:D127",
+      "note": "Seen again while comparing tabs: the long-term tab types 33.5 for the GiveDirectly benchmark where DSW imports 33.54557974. An earlier coverage record for this target already describes this and treats it as rounding (0.136%); nothing new from me."
+    },
+    {
+      "cells": "DSW Simple CEA!H36:H37",
+      "note": "The 'Overall' column takes the grantee-level and excluded-effects adjustments from DSW!B84 and DSW!B91, the Kenya column. All three country columns are equal today (rows 68 to 81, 88 and 89 are typed the same in B:D), so nothing changes; if those rows were ever set per country the simple CEA would apply Kenya's to all. Not tested further."
+    }
+  ],
+  "feedback": "Both filed findings that touch this unit's tabs (dsw-long-term-b23-reads-ilc-columns and dsw-long-term-b57-kenya-grant-period-cost) already had a repeat-find review from my own model. I wrote another for each because TASK.md step 8 asks for one even then; if a third same-model repeat find is not wanted, the instructions could say so. TASK.md describes evidence only as cell values and formulas, so for a finding about a note's text I quoted the note in the explanation and did not try a note as an evidence entry.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

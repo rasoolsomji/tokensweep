@@ -1,0 +1,33 @@
+{
+  "finding": "dsw-long-term-b23-reads-ilc-columns",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing dsw-r0041-r0089, before looking at the findings filed on these rows (a repeat find by the model that wrote the finding, recorded as the task asks). I came to it from DSW!B50:D50, ='Internal validity adjustment'!B5 filled across. Reading the 'Internal validity adjustment' tab, row 2 heads B:D 'ILC Kenya', 'ILC Uganda', 'ILC Malawi' and E:G 'DSW Kenya', 'DSW Uganda', 'DSW Malawi', so the three country columns of the DSW tab land on the in-line chlorination block. The same fill is in rows 6 and 23 above my unit, and rows 41 to 89 of DSW_long term and DSW 2022 to 2023 estimates hold the same formulas as DSW (I compared the formula text of the three tabs for those rows; they differ only in rows 57 and 62). trace.py on E5:G6 of the adjustment tab shows E6, F6, G6, F5 and G5 are read by no cell and E5 only by the unused Nigeria column of row 6. For row 50, the row in my unit, the column cannot matter: row 5 is =$B3 in every column and row 3 is =$B48 in every column. For row 23 it can: row 6 depends through rows 26 to 33 on 'ILC_May22 grant'!B34 and B11 in the ILC block and on DSW!B36 and DSW!B10 in the DSW block. Attempts to refute: (1) the two blocks hold equal values today (B6:D6 and E6:G6 agree to every digit recalc.py prints), so nothing published changes; that makes it latent, not absent. (2) The row-50 note says the development-effects adjustment is the same as the one applied to mortality, which explains reading row 5 but not reading the ILC columns of it. (3) Column E (Nigeria) reads H5 in row 50 and E5 in row 6, so the Nigeria column is inconsistent as well, but the README says that column is unused. I agree with the category, the latent size and the proposed fix.",
+  "impact_check": "My own recalc.py runs, correcting the DSW tab only (B6:D6 and B50:D50 to ='Internal validity adjustment'!E5, B23:D23 to ='Internal validity adjustment'!E6, filled across). Correction alone: Results summary!B3:E4 and B7:E7 unchanged, DSW!B23 and DSW!B50:D50 unchanged. With 'Internal validity adjustment'!B19 = 0.04 (a cap that binds for DSW Kenya) and the workbook as it stands: 'Internal validity adjustment'!E6 0.5289214218 -> 0.5827561405, B6 unchanged, DSW!B23 unchanged at 0.5289214218, Results summary!B3 4.269041758 -> 3.649144349, B7 11427.95839 -> 14940.51246. Same input with the correction: DSW!B23 -> 0.5827561405, Results summary!B3 -> 3.705463465 (1.5% above the uncorrected 3.649144349), B7 -> 14379.92058. DSW!B50:D50 stay at 0.7509372997 in every run. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "DSW!B50",
+      "formula": "='Internal validity adjustment'!B5"
+    },
+    {
+      "cell": "Internal validity adjustment!C2",
+      "value": "ILC Uganda"
+    },
+    {
+      "cell": "Internal validity adjustment!F2",
+      "value": "DSW Uganda"
+    },
+    {
+      "cell": "Internal validity adjustment!E5",
+      "formula": "=$B3"
+    },
+    {
+      "cell": "DSW!E50",
+      "formula": "='Internal validity adjustment'!H5"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
