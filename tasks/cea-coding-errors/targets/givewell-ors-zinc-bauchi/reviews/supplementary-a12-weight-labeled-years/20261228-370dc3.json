@@ -1,0 +1,33 @@
+{
+  "finding": "supplementary-a12-weight-labeled-years",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Row 12 is labelled 'Years of life lived with disability (YLDs)' and holds 0.188. The note on B12 says where the number comes from: the row for moderate diarrhoeal disease in the GBD 2019 disability weights table. A disability weight is a severity between 0 and 1, not a count of years. The formula in B15 confirms how the cell is used: it multiplies the change in treatment, the reduction in episode length, this 0.188, the number of cases per child per year and the duration of a case in years, and the product is labelled 'Expected YLDs averted per cohort'. Years lived with disability are the result of weight times duration times cases, so the YLD label belongs to row 15 and row 12 is the weight. If row 12 really were in years, multiplying by the duration in row 14 would count time twice; the value and its source show it is not. The number and the calculation are right; only the row label names the wrong quantity.",
+  "impact_check": "No number changes; the claim concerns a row label. I did not re-run the author's check.",
+  "evidence": [
+    {
+      "cell": "Supplementary!A12",
+      "value": "Years of life lived with disability (YLDs)"
+    },
+    {
+      "cell": "Supplementary!B12",
+      "value": 0.188
+    },
+    {
+      "cell": "Supplementary!B15",
+      "formula": "=(B10-B9)*B11*B12*B13*B14"
+    },
+    {
+      "cell": "Supplementary!A15",
+      "value": "Expected YLDs averted per cohort"
+    },
+    {
+      "cell": "Supplementary!A14",
+      "value": "Duration of each case (years)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
