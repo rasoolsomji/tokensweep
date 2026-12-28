@@ -1,0 +1,38 @@
+{
+  "finding": "leveragefunging-x36-niger-probabilities-exceed-one",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding, recorded as the task asks. To be plain about its independence: the instructions I was given for this audit of rows 1 to 56 named this finding and said it concerned the Niger State probabilities, so I knew it existed; I had not opened the record or its review when I reached the same point from the unit's rows. Summing rows 34 to 37 by script for the eleven columns in use gives exactly 1 in ten of them and 1.0005 in X, where all four cells are typed (0.05, 0, 0.0005, 0.95) and the other ten columns compute row 37 as 1 minus the three above. All four values lie between 0 and 1; only the total is off. The October 2023 version in sources/1FMx18d6pM has =Inputs!X257, =Inputs!X258 and =1-SUM(X34:X36) in X35:X37, so the typing came with the 2025 update, and there is no note on the cells. whence.py reports nothing within 0.1% of 0.0005; what it lists instead are cells holding 0.05, a hundred times larger (224 of them, of which I read the first twelve). That fits a stray or mistyped entry but does not prove which of the four cells is the wrong one. Downstream, rows 67, 77, 93 and 114 pass the four weights on unchanged and X123 adds the four weighted effects, so the extra 0.05 of a percentage point is counted. I rebuilt the Niger State adjustment by hand from the snapshot values and got the workbook's -0.05784917833 with the weights as typed. I agree with the claim and with the proposed fix; the effect today is negligible, as the finding says.",
+  "impact_check": "recalc.py with LeverageFunging!X37 set to =1-SUM(X34:X36): X37 0.95 -> 0.9495, X129 -0.05784917833 -> -0.05784133699, Main CEA!X3 10.09075407 -> 10.09083806 (+0.000832%), Simple CEA I32 12.14911742 -> 12.14921854, Combined benef B11 17.59880156 -> 17.59885593. With X36 set to 0 instead: X129 -> -0.05784133699 and Main CEA!X3 -> 10.09083806, the same.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!X34",
+      "value": 0.05
+    },
+    {
+      "cell": "LeverageFunging!X35",
+      "value": 0
+    },
+    {
+      "cell": "LeverageFunging!X36",
+      "value": 0.0005
+    },
+    {
+      "cell": "LeverageFunging!X37",
+      "value": 0.95
+    },
+    {
+      "cell": "LeverageFunging!S37",
+      "formula": "=1-SUM(S34:S36)"
+    },
+    {
+      "source": "1FMx18d6pM",
+      "cell": "LeverageFunging!X37",
+      "formula": "=1-SUM(X34:X36)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

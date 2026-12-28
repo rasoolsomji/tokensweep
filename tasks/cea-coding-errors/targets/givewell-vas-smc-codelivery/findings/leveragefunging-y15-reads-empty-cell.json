@@ -1,0 +1,74 @@
+{
+  "id": "leveragefunging-y15-reads-empty-cell",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "leveragefunging-r0001-r0056",
+  "category": "wrong-reference",
+  "cells": [
+    "LeverageFunging!Y15:AA15",
+    "LeverageFunging!Y13:AA14"
+  ],
+  "claim": "For FCT, Plateau and Kogi the in-kind government share in LeverageFunging row 15 reads 'Cost per child calculations'!$B$54, an empty cell below the end of that tab, so it shows blank where Inputs row 15 holds 10%; the two rows above it hold typed zeros in the same three columns, where every other column of rows 13 to 15 reads Inputs.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!Y15",
+      "formula": "='Cost per child calculations'!$B$54"
+    },
+    {
+      "cell": "LeverageFunging!Y15",
+      "value": ""
+    },
+    {
+      "cell": "LeverageFunging!X15",
+      "formula": "=Inputs!X15"
+    },
+    {
+      "cell": "Inputs!Y15",
+      "formula": "='Cost per child calculations'!$B$47"
+    },
+    {
+      "cell": "Inputs!Y15",
+      "value": 0.1
+    },
+    {
+      "cell": "Cost per child calculations!B47",
+      "formula": "=B37"
+    },
+    {
+      "cell": "LeverageFunging!Y13",
+      "value": 0
+    },
+    {
+      "cell": "LeverageFunging!X13",
+      "formula": "=Inputs!X13"
+    },
+    {
+      "cell": "LeverageFunging!Y25",
+      "formula": "='Main CEA'!Y24"
+    }
+  ],
+  "expected": "Y13:AA15 should read Inputs rows 13 to 15 in their own columns, like the cells either side of them, so that row 15 shows 10% and the five shares add to 100%.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!Y13:AA13",
+      "formula": "=Inputs!Y13"
+    },
+    {
+      "cell": "LeverageFunging!Y14:AA14",
+      "formula": "=Inputs!Y14"
+    },
+    {
+      "cell": "LeverageFunging!Y15:AA15",
+      "formula": "=Inputs!Y15"
+    }
+  ],
+  "explanation": "Rows 11 to 15 of the tab restate the five cost shares from Inputs rows 11 to 15. In rows 13, 14 and 15 every column from I to AJ holds =Inputs!<own column><same row> except Y, Z and AA (FCT, Plateau, Kogi). There, rows 13 and 14 hold a typed 0 and row 15 holds ='Cost per child calculations'!$B$54. The Cost per child calculations tab ends at row 50; B54 is empty, so Y15:AA15 evaluate to blank. The share these cells are meant to show is 'Cost per child calculations'!B47, the Nigerian government's 10% in the 'VAS not donated' block, which is what Inputs!Y15:AA15 read and what the other eight states display here. The reference looks like a leftover from an earlier layout of the cost tab that was corrected on Inputs for S:AC but not in these three cells (Inputs!R15, for the unused Borno column, still reads $B$54 as well). As a result the shares shown in this tab for the three states add to 90% (I summed rows 11 to 15 for S:AC: 100% in eight columns, 90% in Y, Z and AA), while row 25 of the same tab shows in-kind government spending for them, taken from Main CEA. I checked for an innocent reason: there is no note on these cells, the October 2023 version in sources/1FMx18d6pM has the same three cells in the same state, and the wider vitamin A model (target givewell-vas) reads Inputs in every column of its rows 13 to 15. The typed zeros in Y13:AA14 equal the Inputs entries today. Nothing reads LeverageFunging rows 13 to 15 (trace.py: Y15 is read by 0 cells; Main CEA rows 12 to 14 take the shares from Inputs directly), so this is a display slip only.",
+  "impact": {
+    "size": "none",
+    "basis": "No result depends on these cells. recalc.py with Y13:AA15 set to read Inputs rows 13 to 15: Y15, Z15 and AA15 go from blank to 0.1, Y13:AA14 stay 0, LeverageFunging!Y25:AA25 (30874.26667, 31805.93333, 37535.03333) and Main CEA!Y3:AA3 (4.750277822, 6.141128308, 3.410820803) are unchanged. The only wrong numbers are the displayed shares themselves."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

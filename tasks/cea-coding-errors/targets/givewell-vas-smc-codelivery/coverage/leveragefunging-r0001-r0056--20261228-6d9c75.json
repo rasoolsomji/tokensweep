@@ -1,0 +1,67 @@
+{
+  "unit": "leveragefunging-r0001-r0056",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "Judged on columns S to AC only, as the README directs. Read the unit.py output for rows 1 to 56 in full, the README and the Key tab. Ran trace.py --brief on H:AC of every formula row (4, 8, 11 to 15, 18, 21 to 25, 28, 29, 34 to 37, 40 to 43, 48 to 51, 54 to 56) and read all of it: each reference into Inputs and Main CEA lands on a row with the same label in its own column (the only column-header flags were 'Nigeria / FCT' against 'Nigeria / FCT (Abuja)'), except Y15:AA15, which read an empty cell of Cost per child calculations (filed). There are no $H anchors inside the unit; the ones below it ($H54, $H55 in rows 64, 83, 88, 99, 104) point at the government and Nutrition International values their labels call for. Read Inputs rows 8 to 15 and 254 to 268 with the note on C255, Main CEA rows 5 to 30 and 89 to 93, and the whole Cost per child calculations tab (rows 1 to 50): Inputs!S8:AC8 each read the cost row of their own state, the five shares in Inputs rows 11 to 15 add to exactly 1 in all eleven columns (by script), Main CEA row 17 divides the grant by the grantee share and rows 20 to 24 multiply that total by each share, and LeverageFunging rows 21 to 25 add back to row 18. By script: listed the formula patterns of every unit row across S:AC with the column letter replaced (rows 13, 14, 15, 35, 36, 37 have more than one; row 34 is typed throughout); summed rows 34 to 37 (1 in ten columns, 1.0005 in X; all values between 0 and 1); compared each typed cell of rows 13, 14, 34 and 35 with the Inputs entry of the same column (equal everywhere except X35, 0 against 15%). Read the formulas of rows 57 to 132 (lines cut at 600 characters) to see what reads the unit: rows 21 to 25, 34 to 37, 42, 51 and 54 to 56 are used; each actor's dollars meet that actor's value per dollar except in row 109, which is already filed. Rebuilt the leverage, funging and total adjustments for Bauchi (S) and Niger State (X) by hand from the snapshot values of the grant, shares, value per dollar, probabilities and counterfactual values: both match rows 127 to 129 to the digits stored. Compared rows 11 to 15 and 34 to 37 with the October 2023 version in sources/1FMx18d6pM. Sister model: matched every labelled unit row to the row of the same label in givewell-vas's LeverageFunging tab by script and compared formula patterns; read the formulas of its rows 30 to 58 and of its Inputs rows 214 to 229. Read four sister findings and the start of each of their reviews (inputs-ao229-typed-copy-of-h228, inputs-al15-in-kind-share-not-updated, inputs-i11-burkina-faso-shares-total-101, inputs-e227-links-to-deworming); the sister has no finding whose id names its LeverageFunging tab. Ran whence.py on Inputs!H266:H267, Inputs!I268 and LeverageFunging!X36:X37 (read the first twelve matches of each long list). recalc.py runs are quoted in the two findings and the review. After my own pass, read unit.py --leads, the Niger probabilities finding in full, the claim and impact of the other two findings filed on this tab, and the reviews of all three.",
+  "not_checked": "Columns I to R and AD to AJ (left over from the wider model) were not judged. The values behind the Main CEA rows this unit copies (93, 121, 133, 147) and the judgement values in Inputs rows 256 to 268 belong to other units and were not audited beyond what is said here. Rows 57 to 132 were read only for what they take from the unit. I did not run whence.py on the typed 0, 0.05 and 0.1 in rows 13, 14, 34 and 35: I compared them directly with the Inputs rows they duplicate. I read only the opening of each sister review, and of the sister findings only the four named above.",
+  "findings": [
+    "leveragefunging-s34-typed-copies-of-inputs",
+    "leveragefunging-y15-reads-empty-cell"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!X34:X37",
+      "suspicion": "Niger State's four scenario probabilities are typed and add to 100.05%.",
+      "why_dismissed": "Already filed as leveragefunging-x36-niger-probabilities-exceed-one. I reached it from the unit's rows before opening that record (though I had been told it existed) and wrote a review of it instead of a second finding."
+    },
+    {
+      "cells": "LeverageFunging!X35:X36",
+      "suspicion": "Handoff from the audit of rows 58 to 132: since the 2025 update these cells are typed, so Inputs!X257 and X258 may still be presented as the live values.",
+      "why_dismissed": "Tested and true as a description: Inputs!X257 holds 15% and X258 holds 80% (=1-SUM(X256:X257)), trace.py shows X257 is read only by X258 and X258 by nothing, and the note on Inputs!C255 still lists Niger among the states given a 20% chance of replacement, while the model uses 0%, 0.05% and 95%. I did not file it: the override itself is the deliberate 2025 update, and what the Inputs tab should say for Niger State is the authors' call. It is mentioned in the explanation of leveragefunging-s34-typed-copies-of-inputs and passed on below."
+    },
+    {
+      "cells": "LeverageFunging!S42:AC42",
+      "suspicion": "The sister model computes the Scenario 3 proportion as (upstream spending minus the grant) over upstream spending; this workbook uses SUM(S23:S24)/S28.",
+      "why_dismissed": "The two are the same quantity when the grantee's spending equals the grant, which holds here (row 21 equals row 8 in all eleven columns). Other upstream actors' spending over total upstream spending is what the label describes. A later rewrite in the sister, not a slip here."
+    },
+    {
+      "cells": "LeverageFunging!H40:H41, LeverageFunging!H43",
+      "suspicion": "The proportions of the programme that would still occur in Scenarios 1, 2 and 4 (100%, 100%, 0%) are read by nothing.",
+      "why_dismissed": "The scenario blocks below build these in: Scenarios 1 and 2 shift the grantee's whole spending (rows 62 and 72 read row 21) and Scenario 4 shifts all of the other actors' spending (rows 98, 103 and 108). Structural constants shown for the reader, not inputs the authors would revise."
+    },
+    {
+      "cells": "LeverageFunging!F18",
+      "suspicion": "Total spending by all contributors is tagged '%' though it is in dollars (the tag is copied from Main CEA row 17).",
+      "why_dismissed": "An imprecise unit tag, which the task says not to file. Likewise the heading in E4 names a 'Main calcs' sheet that is called Main CEA."
+    },
+    {
+      "cells": "LeverageFunging!S56:AC56",
+      "suspicion": "Sister findings on the Inputs rows this tab reads might apply here: a typed copy of the Nutrition International value in the Uganda column, a stale in-kind share in the Nutrition International columns, Burkina Faso's shares adding to 101%, and a note on the government value linking to the deworming row.",
+      "why_dismissed": "None touches columns S to AC or a shared cell here. Inputs!S268:AC268 hold =$H267, so the states follow the Nutrition International value; the typed copies are in AG:AJ, which are leftover columns. The in-kind share finding concerns the Nutrition International columns, also leftover; here they and the Helen Keller columns all hold 30%. Burkina Faso (column I, leftover) holds unrounded shares that add to 1, and the eleven columns in use add to exactly 1. Inputs!E266 has no note and the link in AM266 names no range, so there is nothing to point at the wrong row."
+    },
+    {
+      "cells": "LeverageFunging!X8",
+      "suspicion": "Niger State's grant size is the one-year cost plus a typed 409,540, and Main CEA!X10 is a typed 90%.",
+      "why_dismissed": "The README explains the top-up added to Inputs!X8, and Main CEA!X10 is already filed as main-cea-x10-share-typed-over-reference. The row here only copies Inputs row 8 in its own column."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!X257:X258",
+      "note": "Since the 2025 update LeverageFunging!X35:X37 are typed (0%, 0.05%, 95%), so Inputs!X257 (15%) and Inputs!X258 (80%) feed nothing, and the note on Inputs!C255 still describes Niger as a 20% state. Whoever audits these Inputs rows may want to judge whether that is worth a finding; I left it as a deliberate override."
+    },
+    {
+      "cells": "Inputs!S256:AC257",
+      "note": "See leveragefunging-s34-typed-copies-of-inputs: Inputs!S256:AC256 and Inputs!S257, V257, W257, AC257 reach LeverageFunging only through the Scenario 3 remainder in Inputs row 258, because rows 34 and 35 of that tab hold typed copies."
+    },
+    {
+      "cells": "Inputs!H266",
+      "note": "The counterfactual value per dollar of government spending is typed as 0.005071. whence.py finds that number only in the October 2023 version of this workbook. The workbook the row cites (sources/1zl2r2tHhz) has 0.00505715056 in F49, the row for government spending on malaria, VAS and immunization programs, which is 0.27% lower and is the figure the later givewell-vas model holds (0.005057). Most likely the source was revised after the value was copied; I could not show a slip and the effect is small."
+    }
+  ],
+  "feedback": "A choice the task did not cover: leveragefunging-y15-reads-empty-cell is a cell that shows a wrong number today but that nothing reads. 'latent' and 'none' both assume the displayed numbers are right today; I used 'none' because no result can change, and said so in the basis. trace.py --brief prints rows whose formula holds a same-column range (rows 37 and 42 here) one column at a time instead of grouping them, which made the output for two rows longer than for the other twenty-eight together.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

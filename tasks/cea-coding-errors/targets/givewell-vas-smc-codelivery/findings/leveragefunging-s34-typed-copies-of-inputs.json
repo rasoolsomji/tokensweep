@@ -1,0 +1,80 @@
+{
+  "id": "leveragefunging-s34-typed-copies-of-inputs",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "leveragefunging-r0001-r0056",
+  "category": "hardcoded-value",
+  "cells": [
+    "LeverageFunging!S34:AC34",
+    "LeverageFunging!S35",
+    "LeverageFunging!V35:W35",
+    "LeverageFunging!AC35"
+  ],
+  "claim": "The Scenario 1 probability for all eleven modelled places (S34:AC34) and the Scenario 2 probability for Bauchi, Kebbi, Jigawa and Sokoto (S35, V35:W35, AC35) are typed numbers, where the rest of rows 34 to 36 read Inputs rows 256 to 258; the Scenario 3 cell below them still reads Inputs, so revising one of these probabilities on the Inputs tab moves Scenario 3 only and the difference lands in Scenario 4.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!S34",
+      "value": 0.05
+    },
+    {
+      "cell": "LeverageFunging!I34",
+      "formula": "=Inputs!I256"
+    },
+    {
+      "cell": "Inputs!S256",
+      "value": 0.05
+    },
+    {
+      "cell": "LeverageFunging!S35",
+      "value": 0.1
+    },
+    {
+      "cell": "LeverageFunging!T35",
+      "formula": "=Inputs!T257"
+    },
+    {
+      "cell": "Inputs!S257",
+      "value": 0.1
+    },
+    {
+      "cell": "LeverageFunging!S36",
+      "formula": "=Inputs!S258"
+    },
+    {
+      "cell": "Inputs!S258",
+      "formula": "=1-SUM(S256:S257)"
+    },
+    {
+      "cell": "LeverageFunging!S37",
+      "formula": "=1-SUM(S34:S36)"
+    }
+  ],
+  "expected": "Each cell should read its own column of the Inputs row with the same label, as its neighbours do: row 34 from Inputs row 256 and row 35 from Inputs row 257.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!S34:AC34",
+      "formula": "=Inputs!S256"
+    },
+    {
+      "cell": "LeverageFunging!S35",
+      "formula": "=Inputs!S257"
+    },
+    {
+      "cell": "LeverageFunging!V35:W35",
+      "formula": "=Inputs!V257"
+    },
+    {
+      "cell": "LeverageFunging!AC35",
+      "formula": "=Inputs!AC257"
+    }
+  ],
+  "explanation": "Rows 34 to 36 are tagged 'input', which the Key defines as a value pulled from the Inputs sheet, and Inputs rows 256 to 258 carry the same three labels with an entry for every place. In row 34 the leftover country columns (I:Q, AD:AJ) hold =Inputs!I256 and so on, but all eleven columns in use, S to AC, hold a typed 0.05. In row 35, T:U and Y:AB read Inputs row 257 while S, V, W and AC hold a typed 0.1 (the four states the note on Inputs!C255 gives a 15% chance of replacement, 5% plus 10%). Every typed number equals the Inputs entry of the same column (I compared all eleven columns of row 34 with Inputs row 256 and the four cells of row 35 with Inputs row 257), so these are copies of the inputs, not different assumptions, and no note on the cells says otherwise. Row 36 does read Inputs row 258, which is itself 1 minus the two Inputs entries. The result is a half-wired input: if Inputs!S256 or S257 is revised, S36 follows through Inputs!S258, S34 and S35 stay as typed, and S37 (=1-SUM(S34:S36)) turns the gap into a probability that the programme goes unfunded. Because the places in use have no other upstream funders, Scenarios 3 and 4 are worth the same there, so the result does not move at all: the Inputs entries for these probabilities currently have no effect on cost-effectiveness. I looked for a reason: the October 2023 version in sources/1FMx18d6pM has the same typed cells (so this is not part of the 2025 update), and the wider vitamin A model this workbook was built from (target givewell-vas) reads Inputs in every column of its rows 34 to 36. Not included here: X35 and X36 are typed as well, but those were entered in the 2025 update for Niger State with new values and are the subject of leveragefunging-x36-niger-probabilities-exceed-one; since that update Inputs!X257 (15%) and Inputs!X258 (80%) are read by nothing in LeverageFunging.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the four proposed formulas alone: Main CEA!S3:AC3, the Simple CEA I32 (12.14911742) and Combined benef B11 (17.59880156) are all unchanged, since each typed number equals its Inputs entry. With Inputs!S256 set to 0.1 (Bauchi, government replacement 5% to 10%) and the sheet as written: S34 stays 0.05, S36 0.85 -> 0.8, S37 0 -> 0.05, the adjustment S129 stays -0.1484179887 and Main CEA!S3 stays 54.32367013. The same change with S34:AC34 reading Inputs row 256: S34 0.1, S36 0.8, S37 0, S129 -0.1484179887 -> -0.1971014589 and Main CEA!S3 54.32367013 -> 51.21807989 (-5.72%). With Inputs!S257 set to 0.15 instead and the sheet as written: S35 stays 0.1, S36 0.8, S37 0.05, S129 and S3 unchanged; with S35 reading Inputs!S257: S35 0.15, S37 0, S129 -0.1969687181 and S3 51.22654762 (-5.7%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
