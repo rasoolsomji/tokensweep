@@ -1,0 +1,49 @@
+{
+  "id": "leveragefunging-i21-sum-includes-cofinancing-row",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "leveragefunging-r0002-r0051",
+  "category": "range-error",
+  "cells": [
+    "LeverageFunging!I21:AK24",
+    "LeverageFunging!I27:AK27"
+  ],
+  "claim": "The total cost per child used by the four cost shares (rows 21 to 24, SUM(I$14:I$18)) and by 'Total spending by all contributors' (row 27, SUM(I14:I18)) takes in row 15, the co-financing cost per dose, which is an input to row 16 and not a cost per child of its own; the co-financing is therefore counted twice, the four shares add up to between 79% and 99% instead of 100%, depending on the column, and row 27 is larger than the sum of the four actors' spending in rows 30 to 33.",
+  "evidence": [
+    {"cell": "LeverageFunging!I21", "formula": "=I14/SUM(I$14:I$18)"},
+    {"cell": "LeverageFunging!I22", "formula": "=I16/SUM(I$14:I$18)"},
+    {"cell": "LeverageFunging!I27", "formula": "=SUM(I14:I18)*I13"},
+    {"cell": "LeverageFunging!E15", "value": "Total co-financing costs per dose, domestic government, not covered by grant"},
+    {"cell": "LeverageFunging!I15", "formula": "=Inputs!I$54"},
+    {"cell": "LeverageFunging!I16", "formula": "=((Inputs!I$44*I15)+(Inputs!I$48*Inputs!I$44*(1-Inputs!I45)))/I13"},
+    {"cell": "LeverageFunging!I14", "value": 7.900554849},
+    {"cell": "LeverageFunging!I15", "value": 1.262375693},
+    {"cell": "LeverageFunging!I16", "value": 4.540045046},
+    {"cell": "LeverageFunging!I17", "value": 0.1028104058},
+    {"cell": "LeverageFunging!I18", "value": 0},
+    {"cell": "LeverageFunging!I21", "value": 0.5722640386},
+    {"cell": "LeverageFunging!I22", "value": 0.3288508925},
+    {"cell": "LeverageFunging!I23", "value": 0.007446907106},
+    {"cell": "LeverageFunging!I24", "value": 0},
+    {"cell": "LeverageFunging!I27", "value": 40232144.13},
+    {"cell": "LeverageFunging!I30", "value": 23023409.28},
+    {"cell": "LeverageFunging!I31", "value": 13230376.5},
+    {"cell": "LeverageFunging!I32", "value": 299605.04},
+    {"cell": "LeverageFunging!I33", "value": 0},
+    {"cell": "LeverageFunging!I31", "formula": "=I22*I27"}
+  ],
+  "expected": "The sum of the four costs per child vaccinated only: the grant (row 14), domestic governments (row 16), Gavi (row 17) and other actors (row 18), leaving out the per-dose input in row 15. The four shares then add up to 100% and row 27 equals the sum of rows 30 to 33.",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!I21:AK21", "formula": "=I14/SUM(I$14,I$16:I$18)"},
+    {"cell": "LeverageFunging!I22:AK22", "formula": "=I16/SUM(I$14,I$16:I$18)"},
+    {"cell": "LeverageFunging!I23:AK23", "formula": "=I17/SUM(I$14,I$16:I$18)"},
+    {"cell": "LeverageFunging!I24:AK24", "formula": "=I18/SUM(I$14,I$16:I$18)"},
+    {"cell": "LeverageFunging!I27:AK27", "formula": "=SUM(I14,I16:I18)*I13"}
+  ],
+  "explanation": "Rows 14, 16, 17 and 18 are each labelled 'Total costs of vaccination per child vaccinated' for one actor (the grant, domestic governments, Gavi, other actors), in dollars per child. Row 15 sits among them but is a different thing: 'Total co-financing costs per dose', tagged 'feed', pulled from Inputs row 54 in dollars per dose. Row 16 already uses it: it multiplies row 15 by the number of doses, adds delivery costs and divides by the children vaccinated. The sums in rows 21 to 24 and in row 27 run over the whole block I14:I18, so they add the per-dose figure to the per-child costs, which mixes units and counts the co-financing a second time. For Angola the block sums to 13.8058, of which 1.2624 is row 15; the four per-child costs alone come to 12.5434. As a result the four shares in I21:I24 add up to 90.9% (57.2% + 32.9% + 0.7% + 0%), and I27 shows 40,232,144 where rows 30 to 33 (grant, governments, Gavi, others) add up to 36,553,391. The gap is largest where co-financing per dose is high: in Cote d'Ivoire (column P) the shares add up to 79.1% and row 27 is 26.5% above the sum of rows 30 to 33. I looked for a reading under which row 15 belongs in the total and found none: there is no note on these rows, row 15's own label says per dose, and its amount is inside row 16 by formula. The malaria vaccine delivery model built on the same template (targets/givewell-malaria-vaccine-delivery, LeverageFunging rows 12 to 23) has the four per-child cost rows with nothing between them, and its shares and total sum exactly those four rows (=I12/SUM(I$12:I$15), =SUM(I12:I15)*I11); here a helper row was added inside the block and the ranges were not narrowed. The slip does not reach the leverage and funging adjustment, because rows 31 to 33 multiply a share by the total and the wrong sum cancels (I22*I27 = I16*I13), and nothing else reads rows 21 to 24 or 27. What is wrong is what a reader sees in those five rows: the share of costs borne by each actor and total spending by all contributors.",
+  "impact": {
+    "size": "small",
+    "basis": "No effect on the headline outputs, now or under any inputs: the wrong sum cancels in rows 31 to 33. The displayed shares and total are wrong today. recalc.py with the five proposed formulas: CEA!H5 10.38130652 -> 10.38130652 and every one of CEA!I5:AK5 unchanged (+0%); LeverageFunging!I21 0.5722640386 -> 0.6298570054, I22 0.3288508925 -> 0.3619466267, I23 0.007446907106 -> 0.008196367922, I27 40232144.13 -> 36553390.83 (-9.14%); P21 0.1331140659 -> 0.1683399086, P22 0.6509891989 -> 0.8232598224, P27 25956708.98 -> 20525157.09 (-20.9%); I30, I31, I32, I65, I66 and I67 unchanged."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

@@ -1,0 +1,69 @@
+{
+  "unit": "leveragefunging-r0002-r0051",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read every row of the unit (2 to 51) from unit.py and said what each formula computes against its label and unit. Every formula row has a single pattern across the country columns I:AK (the only second patterns are label cells in E:G and the Overall column H). Ran trace.py --brief on rows 5, 9, 10, 13 to 17, 21, 27, 31, 38 to 41, 46, 47 and 49 to 51 and checked the label of every row the references land on in Inputs (rows 44, 45, 47, 48, 54, 59, 61, 178, 189, 200 to 203), Children vaccinated (row 66) and CEA (rows 5, 39, 46); every reference stays in its own column or a fixed one. Read Inputs rows 41 to 61 and 161 to 203 with their notes, CEA rows 5 to 61 and Children vaccinated rows 55 to 67 to follow the chain, and confirmed that row 51 reproduces the CEA's own chain (CEA row 39, times 1 + row 46, times the two supplemental adjustments from Inputs H178 and H189). Checked that the scenario probabilities in rows 38 to 41 add up to 100% in every column, including the typed column AD. Checked that the cost shares in rows 21 to 24 add up to 100%: they do not, which is the first finding. Recomputed Angola (column I) by hand from its inputs for rows 14, 15, 16, 17, 21, 27 and 51 and the sum of rows 30 to 33; all match the sheet's formulas as written. Searched every tab's formulas for references into this tab: only CEA row 55 and Simple CEA rows 31 and 32 read it (rows 10, 51, 62, 63, 65, 67), and inside the tab rows 21 to 24 and 27 are read only by rows 31 to 33. Compared the tab row by row with the LeverageFunging tab of targets/givewell-malaria-vaccine-delivery (rows 4 to 59) and, for the general structure, targets/givewell-itn-2026 (rows 4 to 69). Followed rows 9, 10, 30 and 51 into rows 62 to 67 (outside the unit), which gave the second finding and the handoffs. Ran --leads afterwards: no handoffs and no findings were filed on these rows.",
+  "not_checked": "The values behind the references (Inputs rows 44 to 54 and 200 to 203, Children vaccinated row 66, CEA rows 39 and 46) were read but not audited: they belong to other units. whence.py was not run: the unit's only typed numbers are the zeros in row 18. Did not compare with targets/givewell-amf-drc-nets-2027. Rows 53 to 67 of this tab were read only as far as they consume this unit's rows.",
+  "findings": [
+    "leveragefunging-i21-sum-includes-cofinancing-row",
+    "leveragefunging-i64-omits-research-scaling"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!I16:AK17",
+      "suspicion": "Row 16 applies (1 - wastage) to delivery costs but not to co-financing, and row 17 (Gavi's contribution per dose) applies no wastage either.",
+      "why_dismissed": "Inputs row 44 is doses procured. Co-financing and Gavi's contribution are paid per dose procured; delivery costs are incurred per dose given, and Children vaccinated row 66 counts doses given the same way (doses times 1 - wastage). The note on Inputs E47 puts Gavi's total at about $3M, which fits either reading. A modelling choice."
+    },
+    {
+      "cells": "LeverageFunging!I14:AK14",
+      "suspicion": "Cost per child covered by the grant divides the budget without research costs (row 9), while the CEA's cost per child and value per dollar use the budget with research costs (row 10).",
+      "why_dismissed": "The section heading in row 12 says 'Total costs (excluding research)', and rows 62, 63 and 67 reconcile the two bases with the factor I10/I9 and the denominator I10*I51. Deliberate. (Row 64 does not reconcile them: filed.)"
+    },
+    {
+      "cells": "LeverageFunging!I15:AK15",
+      "suspicion": "Mechanical lead: the label ('Total co-financing costs per dose, domestic government, not covered by grant') differs from the label of Inputs row 54 ('Country co-financing estimate per dose (calculated from Gavi averages)').",
+      "why_dismissed": "The same quantity under a reworded label."
+    },
+    {
+      "cells": "LeverageFunging!I18:AK18",
+      "suspicion": "Typed zeros in a block of formulas, tagged 'feed'.",
+      "why_dismissed": "A placeholder for other actors' costs, which the model sets to zero; the sister model leaves the same row empty. Rows 24 and 33 handle the zero correctly."
+    },
+    {
+      "cells": "LeverageFunging!I15:AK16",
+      "suspicion": "Mixed anchors: Inputs!I$44, Inputs!I$48 and Inputs!I$54 fix the row, Inputs!I45 and Inputs!I47 do not.",
+      "why_dismissed": "Only row anchors differ and the formulas are not filled down, so every column reads its own column of the intended row."
+    },
+    {
+      "cells": "LeverageFunging!I48:AK48",
+      "suspicion": "=(1+I47)-1 is a roundabout way of writing =I47.",
+      "why_dismissed": "A leftover of the template, where several benefit adjustments are compounded; the result is right."
+    },
+    {
+      "cells": "LeverageFunging!G13:G41",
+      "suspicion": "Type tags do not match what the rows are (row 13 'feed' for a pull from Children vaccinated, rows 38, 39 and 41 'calc' for pulls from Inputs, rows 21 to 24 'supp' for calculations).",
+      "why_dismissed": "Imprecise tags only; not reportable."
+    },
+    {
+      "cells": "LeverageFunging!I5:AK5, LeverageFunging!I21:AK21, LeverageFunging!H9:H10",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Row 5 is shown 'for visibility' by its own label, row 21 is a display share, and H9:H10 are grant totals. No later formula should be reading them."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Simple CEA!I32:AK32",
+      "note": "The funging adjustment is =SUM(LeverageFunging!I62, LeverageFunging!I63)/SUMPRODUCT(...), which leaves out the third funging scenario in LeverageFunging row 64. Row 64 is zero today because Inputs row 202 is 0 in every column. recalc.py with Inputs!I202 set to 0.1: LeverageFunging!I64 becomes -39252.66525 and CEA!I5 moves from 7.422440055 to 7.032259353, but Simple CEA!I32 stays at -0.2010756546, so the Simple CEA would stop agreeing with the CEA. Looks like a latent slip; I did not audit the Simple CEA tab."
+    },
+    {
+      "cells": "LeverageFunging!I56:AK57",
+      "note": "In the country columns the two rows are crossed: row 56 (Gavi) reads Inputs!I196, the Global Fund's row, and row 57 (the Global Fund) reads Inputs!I197, Gavi's row, while H56 and H57 read the right rows (H197 and H196). Every cell concerned holds a dash and only column H is used, so nothing changes."
+    },
+    {
+      "cells": "LeverageFunging!AD62:AD65",
+      "note": "The README says AD62, AD63 and AD65 are typed. I put the neighbouring columns' formulas into them with recalc.py: AD63 is reproduced exactly, but AD62 goes from -40265.72599 to -37950.45919 and AD65 from -8973.065889 to -9056.140868, which moves CEA!AD5 from 5.085784443 to 5.141657062 (+1.1%) and CEA!H5 by +0.02%. That pattern (exact where the scenario probability is the same in every country, different where it varies) fits a group figure added up country by country somewhere outside the workbook, so I do not think it is a slip, but I could not check it."
+    }
+  ],
+  "feedback": "The impact sizes leave a gap. In the first finding five displayed rows are wrong today (by up to 26%) but no headline output can ever change because the wrong sum cancels downstream. By the text of TASK.md that is neither 'latent' (a number does change today with the correction) nor 'none' (a number in the workbook changes), so I used 'small' and said in the basis that the headline effect is exactly zero. A filed finding in another target (disease-burden-i294-skips-burden-adjustment) used 'none' for the same situation. A sentence in TASK.md saying which to use would help.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
