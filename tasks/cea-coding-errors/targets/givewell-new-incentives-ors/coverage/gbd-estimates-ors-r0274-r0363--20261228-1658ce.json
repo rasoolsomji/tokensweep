@@ -1,0 +1,26 @@
+{
+  "unit": "gbd-estimates-ors-r0274-r0363",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "A data unit: rows 274 to 363 of the pasted GBD tables, with one formula per row in column I. Checked every row by read-only script. Column I has two patterns here. Rows 274 to 345 (tuberculosis and tetanus) use the pattern of the rows above: deaths in the three under-one age groups over under-5 deaths for the same state, cause and sex, from the table in BA:BH. Rows 346 to 363 start a new block (all causes, age 'Post neonatal'): deaths in the age group named in column E over under-5 deaths. I recomputed all 90 from BA:BH: each finds exactly one numerator row per age group and one denominator row, and each equals the stored value to within 1e-9. The second pattern matches the age label 'Post neonatal' against 'Post Neonatal' in the data, which the spreadsheet treats as equal (text comparison there ignores case). In rows 274 to 363 of each pasted table that has data here (those starting in columns B, K, AG, AP and BA): no blank among label, year or value cells, every value within its bounds where bounds are given, and uniform year, measure and unit within each table. Across the whole tab no location, cause, sex and age combination occurs twice in any table.",
+  "not_checked": "The pasted values were not compared with IHME's data, which is not in sources/. I did not check the ORS Inputs lookups that read these tables.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "GBD estimates_ORS!E346:E363",
+      "suspicion": "The age label is 'Post neonatal' while the data table spells it 'Post Neonatal', so the lookup might find nothing.",
+      "why_dismissed": "The stored values are non-zero and equal my case-insensitive recomputation; the comparison ignores case."
+    },
+    {
+      "cells": "GBD estimates_ORS!B2",
+      "suspicion": "The table's heading ('Probability of death ... <1 year') does not describe these shares, and from row 346 the age group is not under one year.",
+      "why_dismissed": "Already filed by another agent (gbd-estimates-ors-b2-death-share-heading), which I reviewed."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None beyond what I recorded for the earlier rows of this tab.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
