@@ -12,9 +12,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `VOI!B55:D55, VOI!B45:D45` | [The expected cost-effectiveness given that the programme ends up below a funding bar (row 55) or above it (row 45) is averaged over column ranges of VOI_Priors typed by hand for each bar (B:J, B:M, B:O and K:AO, N:AO, P:](#voi-b55-conditional-means-fixed-ranges) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B12` | [Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.](#cea-b127-downstream-cost-fixed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Pri` | [The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.](#cea-a114-full-replacement-note) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `No_funging_CEA!A167` | [The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.](#no-funging-cea-a167-ratio-direction) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `VOI!B44:D44, VOI!B54:D54, Simple VOI!B12:D12, Simple VOI!B17` | [The value of a funding switch is weighted twice by the probability of the original funding decision, once in the switch probability and again in the amount moved.](#voi-b44-funding-odds-applied-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `VOI!B25:D25, VOI_Priors_CEA!B30:AO30, VOI_Priors_Bauchi!B30:` | [The two prior models take total support cost as the NGO cost, then add government costs again when the at-scale government share is nonzero.](#voi-b25-government-cost-counted-twice) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `No_funging_CEA!A167` | [The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.](#no-funging-cea-a167-ratio-direction) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
 
@@ -148,6 +148,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** I searched the notes files of the five tabs named. In each, the note on the scenario 1 probability (A114, or A115 on the two prior tabs) says the government 'would provide additional funding to fully cover the intervention', while the fraction of the programme that would still happen in that scenario is typed as 80% (B119:C119, B120 on the prior tabs) and row 126 scales the government's replacement spending by it. So the note and the model disagree, and it is the note that is out of date. The innocent explanation I looked for is that the wording is template text: it is, and that is exactly why it is wrong here. In the other workbooks in this repository that use this block the scenario 1 fraction is 100% (my script listed 34 tabs with the block; all but this workbook's five and one other have 100% there), so 'fully cover' is true in them; this model changed the fraction to 80% and rewrote the note on row 119 ('to fund the percentage of the program indicated in these cells') but left the note on row 114 as it was. Unlike a loose heading, this is a sentence that states something the model contradicts five rows below. It is text only and changes no number, and a reader who reaches row 119 is told the right thing, so the stakes are low; impact 'none' is the right size.
 
+### no-funging-cea-a167-ratio-direction
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `No_funging_CEA!A167`
+
+**Claim.** The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.
+
+**Evidence.**
+
+- `No_funging_CEA!A167`: `value 'Change in cost-effectiveness from removing funging'`
+- `No_funging_CEA!B167`: `=CEA!B158/B158`
+- `No_funging_CEA!C167`: `=CEA!C158/C158`
+- `No_funging_CEA!B158`: `value 16.95403173`
+- `No_funging_CEA!C158`: `value 23.0867699`
+- `Simple CEA!B22`: `=No_funging_CEA!B167`
+- `Simple CEA!B23`: `=1/B16*B20*B21*B22`
+- `CEA!B158`: `value 15.72488529`
+- `CEA!C158`: `value 21.30567703`
+- `CEA!B159`: `=B158/B96-1`
+
+**Expected.** Label the multiplier as cost-effectiveness with funging divided by cost-effectiveness without funging.
+
+**Explanation.** The denominator is the copy that sets both replacement probabilities to zero. The numerator is the main result, which includes both. Removing funging raises cost-effectiveness in both columns, while both displayed factors are below one. Their direction is appropriate for Simple CEA row 23, which multiplies them into the baseline result. The companion No_leverage_CEA row 167 describes adding its adjustment. Relabel this comparison and keep the ratios.
+
+**Impact basis.** recalc.py gives 15.72488529 and 21.30567703 with funging versus 16.95403173 and 23.0867699 without. B167 and C167 are 0.9275012305 and 0.9228522275, matching one plus CEA row 159. Relabelling leaves Simple CEA B24:C24 equal to CEA B158:C158 and VOI B89 at 20.01515326.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** B167 divides the main model's result (CEA!B158, 15.72, which includes funging) by this copy's result (B158, 16.95, the copy with the replacement scenarios switched off), giving 0.93. That is the factor by which including funging lowers cost-effectiveness. The label says the opposite: 'Change in cost-effectiveness from removing funging'. Removing funging raises the result, by a factor of about 1.08, so a reader who takes the label at its word reads a 7% fall where the model shows a rise. The companion tab settles which way the authors think of it: No_leverage_CEA!B167 is the same formula and is labelled 'Change in cost-effectiveness from adding downstream costs', and Simple CEA row 22 multiplies this cell into the result as the funging adjustment, which is the 'adding' direction. So the number is right and used correctly, and only the word 'removing' is wrong. This is more than loose wording because it states the reverse of what the ratio measures, but it is text only.
+
 ### voi-b44-funding-odds-applied-twice
 
 **Unreviewed** · category `double-count` · impact `large` · author confidence `high` · cells `VOI!B44:D44, VOI!B54:D54, Simple VOI!B12:D12, Simple VOI!B17:D17`
@@ -255,31 +282,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py gives CEA B158:C158 = 15.72488529 and 21.30567703, VOI B89 = 20.01515326 with or without the fix today. Test a 5% government contribution at scale in CEA C30 and both comparison copies, and B31:AO31 on both prior tabs. The uncorrected Bauchi total B33 grows from 2978011 to 3283257.127 (1.05 squared), while the fix gives 3126911.55, agreeing with CEA C32. VOI_Priors_CEA B33 is 123397954.2 vs 117521861.2 fixed. CEA C158 is 21.21945945 in both runs. VOI B89 is 17.81094799 without the fix and 19.81849444 with it.
 
 **Proposed fix.** `VOI!B25:D25` → `=CEA!$C$29/CEA!$C$4`; `VOI_Priors_Bauchi!B30:AO30` → `=CEA!$C$29`
-
-### no-funging-cea-a167-ratio-direction
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `No_funging_CEA!A167`
-
-**Claim.** The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.
-
-**Evidence.**
-
-- `No_funging_CEA!A167`: `value 'Change in cost-effectiveness from removing funging'`
-- `No_funging_CEA!B167`: `=CEA!B158/B158`
-- `No_funging_CEA!C167`: `=CEA!C158/C158`
-- `No_funging_CEA!B158`: `value 16.95403173`
-- `No_funging_CEA!C158`: `value 23.0867699`
-- `Simple CEA!B22`: `=No_funging_CEA!B167`
-- `Simple CEA!B23`: `=1/B16*B20*B21*B22`
-- `CEA!B158`: `value 15.72488529`
-- `CEA!C158`: `value 21.30567703`
-- `CEA!B159`: `=B158/B96-1`
-
-**Expected.** Label the multiplier as cost-effectiveness with funging divided by cost-effectiveness without funging.
-
-**Explanation.** The denominator is the copy that sets both replacement probabilities to zero. The numerator is the main result, which includes both. Removing funging raises cost-effectiveness in both columns, while both displayed factors are below one. Their direction is appropriate for Simple CEA row 23, which multiplies them into the baseline result. The companion No_leverage_CEA row 167 describes adding its adjustment. Relabel this comparison and keep the ratios.
-
-**Impact basis.** recalc.py gives 15.72488529 and 21.30567703 with funging versus 16.95403173 and 23.0867699 without. B167 and C167 are 0.9275012305 and 0.9228522275, matching one plus CEA row 159. Relabelling leaves Simple CEA B24:C24 equal to CEA B158:C158 and VOI B89 at 20.01515326.
 
 ### cea-a109-funder-scope
 
