@@ -1,0 +1,54 @@
+{
+  "unit": "main-cea-r0001-r0057",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row 1 to 57 and the three notes. Each formula row has one pattern across I:AH (unit.py's grouping); the only typed number in the unit is H8. Ran trace.py --brief on every formula row: each row that pulls from Inputs (4, 8, 11 to 13, 28, 35, 39, 40, 43, 47 to 49) lands on the Inputs row with the same label and on its own column. Worked through the arithmetic of rows 16 to 57 by hand (grant over grantee share, the three shares times the total, upstream and downstream sums, upstream cost per net, nets, target population, people under nets, age split) and checked the values for plausibility (no proportion above 1; rows 19 and 24 return the grant). Traced what reads each row in column K: rows 30, 35 (I:AH) and 57 are read by nothing; row 44 feeds Coverage rows 23, 30 and 37; rows 29, 39, 40, 43 and 50 feed Simple CEA row 10. Compared rows 1 to 57 with the sister model (target givewell-itn-2026) by a script matching columns on their headings: the formulas are the same in every matched column and columns A to H; the values of the input rows (8, 11 to 13, 28, 35, 39, 40, 43, 47 to 49) differ only in H8, the cost shares of the DRC column, Anambra and Lagos, the cost per net of Anambra and Lagos and of six other states (4.19 against 4.18), and the populations of Chad, the two Nigerian groups and Zambia (Côte d'Ivoire's differ by rounding only). Compared row 8 on Main CEA, Simple CEA, LeverageFunging and Inputs with the earlier nets model in sources/ (1VEtie59Tg). Glanced behind the input rows: added the three cost shares for every column (all 1 to within 0.0000001 except L and M at 1.0001719 and Q at 1.0015947, the latter already filed); whence.py on Inputs!I24:AH26 (the country usage and people-per-net figures match row 18 and row 36 of 'Aggregated estimates' in 1-wDxFjmnX under the right country heading, South Sudan taking the overall figure as its note says; Zambia's 0.7 and 1.77 are that workbook's 0.6986 and 1.7658 rounded, which is not reportable) and on Inputs!P29:Q31 (the two Nigerian groups match Nigeria!P and D of 1M8oDu73Yc, whose headings are Global Fund states and PMI states). unit.py --leads showed no handoffs and no filed findings on these rows.",
+  "not_checked": "The cost shares and cost per net (Inputs rows 11 to 13 and 16) cite an analysis that is not public and were not checked beyond their sums and the comparison with the sister model. The single-state usage figures (Inputs!V24:AH24) mostly have no match in sources/ and were not checked. Columns N, O, R, S and T (Ghana, Guinea, South Sudan, Togo, Uganda) have no counterpart in the sister model, so for them the comparison rests on their sharing each row's single formula pattern.",
+  "findings": [
+    "main-cea-h8-grant-size-typed-copies",
+    "main-cea-i30-people-per-used-net"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!I34:AH34",
+      "suspicion": "Nets distributed is grantee spending over upstream cost per net (=I19/I29), not total spending over cost per net; if other philanthropic actors had a share (row 12), the row would count only the grantee's part of the nets.",
+      "why_dismissed": "Row 12 is 0 in every column, so the two are equal today. With a non-zero share the row gives the nets in proportion to the grantee's part of upstream spending, which matches the cost side (rows 177, 189 and 237 take row 19). The earlier model and the sister model do the same. A modelling choice."
+    },
+    {
+      "cells": "Main CEA!F50:F52",
+      "suspicion": "The three population proportions carry the unit '#' and are shown as percentages.",
+      "why_dismissed": "An imprecise unit tag; not reportable."
+    },
+    {
+      "cells": "Main CEA!I57:AH57, Main CEA!I35:AH35",
+      "suspicion": "Row 57 (people over age 14 in the target population) and the location cells of row 35 are read by nothing.",
+      "why_dismissed": "Row 57 completes the age breakdown and row 35's location cells are dashes beside the shared value in H35, which row 36 reads. Nothing points elsewhere by mistake: rows 108, 124 and 125 read rows 55 and 56."
+    },
+    {
+      "cells": "Main CEA!K47:M49",
+      "suspicion": "Ituri and Kasai Oriental show the national DRC population (94,250,311).",
+      "why_dismissed": "Rows 47 to 49 are read only by the two age shares in rows 50 and 51, so only the national age split is used. The Inputs coverage record reached the same view."
+    },
+    {
+      "cells": "Main CEA!J47:J49",
+      "suspicion": "Côte d'Ivoire's populations (Inputs!J29:J31) are typed and differ from this workbook's GBD estimates tab (27,861,876 in total for 2021), while ten other columns look theirs up.",
+      "why_dismissed": "Already set aside in the Inputs coverage record, and I agree: every Côte d'Ivoire input fed by GBD in this workbook (Inputs rows 29 to 31, 121 to 124, 127 to 130, 147 and 148) is typed and equals the sister model's looked-up GBD 2023 value after rounding, so the column is consistently at the newer vintage. Only the source label ('GBD 2021 (rest)') is incomplete."
+    },
+    {
+      "cells": "Main CEA!L11:M13",
+      "suspicion": "The Ituri and Kasai Oriental cost shares (Inputs!L11:M13) add to 1.0001719, so rows 19 to 21 add to slightly more than row 16.",
+      "why_dismissed": "Under the 0.1% threshold; noted in the Inputs coverage record too."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!V29:AH31",
+      "note": "The typed populations for the 13 single Nigerian states do not match the workbook this row cites for Nigerian state populations (1M8oDu73Yc, Nigeria tab, rows 20, 23 and 24): Abia is 5,414,750 here against 5,139,676 there (AE24), Anambra 7,506,871 against 7,367,364 (AF24), Bayelsa 729,838 against 803,946 (AG24), and Abia's under-5 population 706,040 against 692,652 (AE20). The two group columns P and Q match that workbook exactly. The single-state figures equal the sister model's (givewell-itn-2026), whose group columns are at a newer vintage (107,233,073 and 71,474,961), so the single states here look like a newer vintage than the groups beside them and than the row's 'GBD 2021 (rest)' label. Main CEA uses these rows only for age shares; I did not check what else on Inputs reads them, or find the source of the newer figures."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. (1) The grant size is typed on three tabs; I filed it as one finding with three cells (one cause), although the sister target has it as two findings (Main CEA!H8 and Simple CEA!H7). (2) Both findings have counterparts in the sister target. I filed them here because I reached each from this unit's rows before reading the sister's records, the cells are in this workbook, and no finding here covers them; the Inputs coverage record had set Inputs!H8 aside on the ground that results do not move, which does not address the counts that do. For main-cea-i30-people-per-used-net the impact size is 'none' in the sense that no result can change; the row's own figures do change, as the basis says. compare.py cannot compare across targets, so the sister comparison needs a script of one's own each time; a cross-target mode would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
