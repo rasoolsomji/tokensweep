@@ -1,0 +1,21 @@
+{
+  "finding": "confidence-intervals-as5-states-wrong-columns",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, not an independent confirmation: this finding was written by my own model, and the instructions I was given for this cycle told me beforehand that it existed and what it was about, so I did not come to it blind. I was auditing the unit that contains these cells (confidence-intervals-r0001-r0040) and had not opened the record when I checked the row. I checked it by script: for every formula in row 5 of Confidence intervals I took the location from rows 2 and 3 of the formula's own block and the location from rows 2 and 3 of the Main CEA column it reads, and listed the cases where they differ. The eleven cells from F5 to AP5 (Chad to Zambia, with Ghana in V5 reading Main CEA!N4, which repeats N239) read their own location. All thirteen state cells read something else, exactly as the finding lists: AS5 (Abia) reads column H, 'All locations', a dash; AV5 (Anambra) reads R, South Sudan; AY5 (Bayelsa) reads V, Abia; BB5 (Borno) reads X, Bayelsa; BE5 (Edo) reads AA, Ekiti; BH5 (Ekiti) reads AD, Imo; BK5 (Enugu) reads AG, Ondo; BN5 (FCT) reads V, Abia; BQ5 (Imo) reads X, Bayelsa; BT5 (Kogi) reads AA, Ekiti; BW5 (Lagos) reads AD, Imo; BZ5 (Ondo) reads AJ, an empty column past the last location; CC5 (Rivers) reads AG, Ondo. The row read is right (239, the result in multiples of the benchmark); only the column is wrong. I looked for an innocent explanation and found none: there is no note on the row, the sister model's row 5 (targets/givewell-itn-2026, AD5 to BN5) reads Q239 to AC239, one column per state in heading order, and the lookups lower on this same tab (rows 27 to 40) do find each state's own column of Simple CEA, so the states are meant to show their own figures. The proposed formulas are the right ones: Main CEA V3 to AH3 are headed Abia to Rivers in the same order as the blocks here. Nothing reads row 5 (trace.py), so the size is as the finding says: wrong numbers on display, no result affected. Two neighbouring gaps in the same row that the finding mentions without filing are filed from my audit as confidence-intervals-o5-province-results-blank (O5 and R5 empty) and, for the Ghana heading, confidence-intervals-u2-ghana-heading-misplaced.",
+  "impact_check": "My own recalc.py run with the thirteen corrected formulas: AS5 - -> 17.07764648; AV5 13.81751614 -> 7.608106722 (-44.9%); AY5 17.07764648 -> 14.47939377 (-15.2%); BB5 14.47939377 -> 19.41460083 (+34.1%); BE5 15.05153964 -> 9.799847742 (-34.9%); BH5 9.866810079 -> 15.05153964 (+52.5%); BK5 11.28997602 -> 9.444652476 (-16.3%); BN5 17.07764648 -> 14.83791207 (-13.1%); BQ5 14.47939377 -> 9.866810079 (-31.9%); BT5 15.05153964 -> 18.36011648 (+22%); BW5 9.866810079 -> 5.714369176 (-42.1%); BZ5 (blank) -> 11.28997602; CC5 11.28997602 -> 13.4126089 (+18.8%). Main CEA!V239:AH239 unchanged (for example V239 17.07764648, W239 7.608106722, AH239 13.4126089).",
+  "evidence": [
+    {"cell": "Confidence intervals!AV3", "value": "Anambra"},
+    {"cell": "Confidence intervals!AV5", "formula": "='Main CEA'!R239"},
+    {"cell": "Main CEA!R2", "value": "South Sudan"},
+    {"cell": "Main CEA!W3", "value": "Anambra"},
+    {"cell": "Main CEA!W239", "value": 7.608106722},
+    {"cell": "Confidence intervals!AP5", "formula": "='Main CEA'!U239"},
+    {"cell": "Confidence intervals!CC5", "formula": "='Main CEA'!AG239"},
+    {"cell": "Main CEA!AG3", "value": "Ondo"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "unit": "confidence-intervals-r0001-r0040",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "All 804 formula cells of the tab, by script over the snapshot's cell list, plus the typed spreads in rows 9 to 22. (1) Row 5, 24 formulas: for each I compared the location in rows 2 and 3 of the formula's own block with the location in rows 2 and 3 of the Main CEA column it reads, and the row it reads. Eleven (Chad to Zambia) read their own location; the thirteen state cells do not (already filed, reviewed as a repeat find); O5 and R5 are empty (filed). (2) Rows 27 to 40, 260 best-guess lookups (INDEX/MATCH into Simple CEA on the row label in column E and the location name in rows 2 and 3): I worked out from the snapshot values which Simple CEA row and column each one lands on. Every row label in E27:E40 matches exactly one label in Simple CEA!E7:E41, and it is the row of the same name. The 250 lookups outside the Ghana block land in the Simple CEA column whose headings match the block's own location (the DRC block without a province lands on column K, the first DRC column, which is the one with no province), and each returns the stored value. The ten in the Ghana block return #N/A because the heading is in V2 and the formulas read U2 (filed). (3) Rows 27 to 40, 520 percentile cells: each is the block's best guess times one plus the spread in the same column of the matching row of the upper table (27 with 9, 28 with 10, 29 with 11, 30 with 12, 31 with 13, 34 with 16, 35 with 17, 38 with 20, 39 with 21, 40 with 22); no formula departs from that pattern, stored values agree to the stored precision, and in every block the 25th is at or below the best guess and the 75th at or above it. (4) Typed spreads, rows 9 to 22: compared location by location (by heading, not by column) with the sister model targets/givewell-itn-2026; all 21 shared locations have identical values in all ten rows. The five locations only here (Ghana, Guinea, South Sudan, Togo, Uganda) have values in the same ranges as their neighbours. (5) Sister model: compared every row's formula with the sister's row of the same label; the formulas are the same apart from the width of the Simple CEA range (AI here, AD there) and row 5. No finding in the sister target has a cell in rows 9 to 40 of its Confidence intervals tab; one, inputs-e4-incorrect-source-tab, includes the label in A5 (see leads_dismissed). (6) Read the Simple CEA formulas behind the ten rows that are looked up (rows 10, 12, 14, 15, 16, 25, 26, 34, 35, 37): each is one pattern across I:AH. I did not audit them further. (7) recalc.py runs: U2 set to 'Ghana'; O5 and R5 set to the Main CEA links; the thirteen corrected state formulas of row 5.",
+  "not_checked": "Whether the spread values themselves are reasonable: the note on A24 says they are staff judgements. whence.py was not run on them for that reason. The Simple CEA rows behind the lookups were read, not traced into Main CEA, Coverage and LeverageFunging; that belongs to the Simple CEA unit.",
+  "findings": [
+    "confidence-intervals-u2-ghana-heading-misplaced",
+    "confidence-intervals-o5-province-results-blank"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Confidence intervals!AS5:CC5",
+      "suspicion": "The thirteen state cells of row 5 read other locations' columns of Main CEA.",
+      "why_dismissed": "Real, and already filed as confidence-intervals-as5-states-wrong-columns. Not filed again; I wrote a review of it as a repeat find."
+    },
+    {
+      "cells": "Confidence intervals!A5",
+      "suspicion": "The label says the figure is pulled from the 'Main calcs' sheet; there is no such tab, the cells read Main CEA. The sister target has this as inputs-e4-incorrect-source-tab, and it holds here too.",
+      "why_dismissed": "Not filed: I was told another agent is submitting the same label, across the eight tabs that carry it, as leveragefunging-e4-names-main-calcs."
+    },
+    {
+      "cells": "Confidence intervals!V5",
+      "suspicion": "The Ghana result is in the 'Best guess' column, not the first column of the block, and reads Main CEA!N4 where the others read row 239.",
+      "why_dismissed": "Main CEA!N4 is =N239, so the cell shows Ghana's own result (6.263384155). The position is layout only. Mentioned in the Ghana finding."
+    },
+    {
+      "cells": "Confidence intervals!L22:N22",
+      "suspicion": "The DRC funging spread is the only asymmetric pair on the tab (1 and -0.5; every other pair is equal and opposite).",
+      "why_dismissed": "The sister model has the same two values for DRC, and the note on Sensitivity analysis!A6 says asymmetric percentiles are used on purpose for some parameters. A judgement."
+    },
+    {
+      "cells": "Confidence intervals!F21:CE22",
+      "suspicion": "In the rows for grantee-level factors and funging the 25th column holds the positive spread and the 75th the negative one, the reverse of every other row.",
+      "why_dismissed": "Those two parameters are negative in every block, so a positive spread gives the lower (more negative) value: the 25th is below the 75th in all 25 blocks that compute. Same in the sister model."
+    },
+    {
+      "cells": "Confidence intervals!F39:CE39",
+      "suspicion": "The 75th percentile of the grantee-level adjustment is exactly zero everywhere (best guess times 1 minus 100%).",
+      "why_dismissed": "It follows from the typed spread of 100%, which is the same for every location here and in the sister model. A judgement, not a formula slip."
+    },
+    {
+      "cells": "Confidence intervals!E9:E40",
+      "suspicion": "The labels of the upper and lower tables differ slightly for two rows (row 11 'Years of effective coverage provided by nets' against row 29 'Years of coverage provided by ITNs'; row 12 '...under five' against row 30 '...under age five'), and there is no row for 'Adjustment for leverage', which Simple CEA has.",
+      "why_dismissed": "Only the lower table's labels are used in a lookup, and each matches Simple CEA exactly. The upper labels are read by nothing. The sister model has the same wording and also no leverage row. Wording and scope, not errors."
+    },
+    {
+      "cells": "Confidence intervals!AW29:CD29",
+      "suspicion": "Years of coverage is the same figure (1.764782548) for all thirteen states.",
+      "why_dismissed": "Each cell lands on its own state's column of Simple CEA row 14, and those thirteen cells hold the same value there. Whether the states should share it is a question for the Coverage and Inputs units."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analysis!O2:Q24",
+      "note": "The Ghana heading on Sensitivity analysis is in P2, the middle column of its block (O:Q), as it is on Confidence intervals (V2; filed as confidence-intervals-u2-ghana-heading-misplaced). The import formula in O9 builds the name of the tab to import from out of the first column's rows 2 and 3 (O$2 and O$3), and O2 is empty; I read the formula text of O9 only and did not check the rows below it. With the workbook address in row 8 empty nothing can be shown from the snapshot, but once it is filled in the Ghana block would probably ask for a tab with no location in its name. Worth checking by whoever audits those rows."
+    },
+    {
+      "cells": "Sensitivity analysis!O28:Q40",
+      "note": "These 27 cells show #N/A only because they read Confidence intervals!U27:W39; with 'Ghana' typed in Confidence intervals!U2 my recalc.py run gives them values (P28 24.27934844). They need no change of their own."
+    }
+  ],
+  "feedback": "The target's README says of the Ghana #N/A cells only that no output depends on them. I took that as a description of the symptom and filed the cause, since it is a single misplaced cell with an obvious repair; if the maintainers meant that the cells are not to be reported at all, that finding can be dropped. I marked it 'small' on the reasoning the existing row 5 finding used (cells show an error today, no result affected); 'none' as defined (no number anywhere can change) did not fit, and the size scale is defined on headline outputs only, so the choice for a wrong display cell is not covered. For the two empty cells I used 'none'.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

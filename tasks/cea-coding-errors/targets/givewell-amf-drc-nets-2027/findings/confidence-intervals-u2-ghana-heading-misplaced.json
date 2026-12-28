@@ -1,0 +1,44 @@
+{
+  "id": "confidence-intervals-u2-ghana-heading-misplaced",
+  "snapshot": "9d5ea519462f",
+  "unit": "confidence-intervals-r0001-r0040",
+  "category": "other",
+  "cells": [
+    "Confidence intervals!U2",
+    "Confidence intervals!U27:W40"
+  ],
+  "claim": "The Ghana block of Confidence intervals (U:W) has its heading 'Ghana' in V2, the middle column, but the best-guess formulas V27:V40 look the location name up from U2, the first column, as every other block does; U2 is empty, so the lookup fails and all 30 formulas in U27:W40 return #N/A.",
+  "evidence": [
+    {"cell": "Confidence intervals!U2", "value": ""},
+    {"cell": "Confidence intervals!V2", "value": "Ghana"},
+    {"cell": "Confidence intervals!U4", "value": "25th"},
+    {"cell": "Confidence intervals!V4", "value": "Best guess"},
+    {"cell": "Confidence intervals!V27", "formula": "=IF(U$3=\"\",INDEX('Simple CEA'!$H$7:$AI$41,MATCH($E27,'Simple CEA'!$E$7:$E$41,0),MATCH(U$2,'Simple CEA'!$H$2:$AI$2,0)),INDEX('Simple CEA'!$H$7:$AI$41,MATCH($E27,'Simple CEA'!$E$7:$E$41,0),MATCH(U$3,'Simple CEA'!$H$3:$AI$3,0)))"},
+    {"cell": "Confidence intervals!V27", "value": "#N/A"},
+    {"cell": "Confidence intervals!U27", "formula": "=V27*(1+U9)"},
+    {"cell": "Confidence intervals!U27", "value": "#N/A"},
+    {"cell": "Confidence intervals!X2", "value": "Guinea"},
+    {"cell": "Confidence intervals!Y27", "formula": "=IF(X$3=\"\",INDEX('Simple CEA'!$H$7:$AI$41,MATCH($E27,'Simple CEA'!$E$7:$E$41,0),MATCH(X$2,'Simple CEA'!$H$2:$AI$2,0)),INDEX('Simple CEA'!$H$7:$AI$41,MATCH($E27,'Simple CEA'!$E$7:$E$41,0),MATCH(X$3,'Simple CEA'!$H$3:$AI$3,0)))"},
+    {"cell": "Confidence intervals!Y27", "value": 17.80801136},
+    {"cell": "Confidence intervals!U9", "value": -0.25},
+    {"cell": "Confidence intervals!U22", "value": 0.7},
+    {"cell": "Simple CEA!N2", "value": "Ghana"},
+    {"cell": "Simple CEA!N10", "value": 24.27934844},
+    {"cell": "Sensitivity analysis!P28", "formula": "='Confidence intervals'!V27"},
+    {"cell": "Sensitivity analysis!P28", "value": "#N/A"}
+  ],
+  "expected": "The heading 'Ghana' in U2, the first column of the block, where the formulas of the block read it (as Chad is in F2, Guinea in X2 and so on). U27:W40 then show Ghana's best guesses from column N of Simple CEA and the percentiles around them.",
+  "proposed_fix": [
+    {"cell": "Confidence intervals!U2", "value": "Ghana"}
+  ],
+  "explanation": "Each location has three columns on this tab (25th, best guess, 75th, named in row 4). In rows 27 to 40 the best-guess cell looks its value up in Simple CEA by name: it takes the location name from rows 2 and 3 of the column to its left, the first column of the block, and matches it against the headings of Simple CEA. For 25 of the 26 blocks the name is there: F2 Chad, I2 Cote d'Ivoire, L2 DRC, O3 Ituri, R3 Kasai Oriental, X2 Guinea, and so on to CC3 Rivers. I recomputed all 260 of these lookups from the snapshot values: the 250 outside the Ghana block each return the stored value and each land in the Simple CEA column headed with the block's own location. The Ghana block is the exception. Its heading sits in V2, over the 'Best guess' column, and U2 is empty. V27:V40 are the same formula as their neighbours and read U2 and U3, find both empty, and so match an empty name against the Simple CEA headings: #N/A. The 25th and 75th percentile cells (U and W) multiply the best guess and inherit the error. Nothing is wrong with the formulas or with Simple CEA, which has a Ghana column (N) with values; only the heading is one column to the right of where the block's formulas look. I ruled out that Ghana is left blank on purpose: its spreads in rows 9 to 22 are filled in (for example U9 -0.25 and U22 0.7), Sensitivity analysis has a Ghana block that reads these cells, and no note on either tab says Ghana is excluded. The sister nets model (targets/givewell-itn-2026) has no Ghana block; every block there has its heading in the first column. The target's README mentions that these cells show #N/A; this record is about the cause, which it does not give. Typing 'Ghana' in U2 makes all 30 cells compute (below); V2 can then be cleared. Related, not filed: the Ghana result in row 5 is also in the middle column (V5), where the other blocks use the first, and reads the right number; and on Sensitivity analysis the Ghana heading is likewise in the middle column of its block (P2), which is outside my unit and is left as a handoff in my coverage record.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline output changes: nothing but Sensitivity analysis reads these cells, and recalc.py leaves Main CEA!N239 at 6.263384155 and Main CEA!K239 at 15.47104338. What changes is this table and its copy. recalc.py with --set 'Confidence intervals!U2=Ghana': U27 #N/A -> 18.20951133, V27 #N/A -> 24.27934844 (equal to Simple CEA!N10), W27 #N/A -> 30.34918555; V28 #N/A -> 0.4208121224; V29 #N/A -> 1.550960241; V30 #N/A -> 0.002899895237; V31 #N/A -> 0.5460457102; V34 #N/A -> 0.5126653064; V35 #N/A -> 0.4810539448; V38 #N/A -> 0.505; V39 #N/A -> -0.04; U40 #N/A -> -0.0764861477, V40 #N/A -> -0.04499185159, W40 #N/A -> -0.01349755548. All 30 cells of U27:W40 go from #N/A to numbers, and so do the 27 cells of Sensitivity analysis!O28:Q40 that read them (for example P28 #N/A -> 24.27934844). I marked it small, not none, because cells in the workbook show an error today; no result depends on them."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

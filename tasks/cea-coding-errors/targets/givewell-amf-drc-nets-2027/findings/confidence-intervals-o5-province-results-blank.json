@@ -1,0 +1,39 @@
+{
+  "id": "confidence-intervals-o5-province-results-blank",
+  "snapshot": "9d5ea519462f",
+  "unit": "confidence-intervals-r0001-r0040",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Confidence intervals!O5",
+    "Confidence intervals!R5"
+  ],
+  "claim": "Row 5 of Confidence intervals repeats each location's final cost-effectiveness from Main CEA in the first column of its block, but the cells for the two DRC provinces, O5 (Ituri) and R5 (Kasai Oriental), are empty; they should read Main CEA!L239 and Main CEA!M239.",
+  "evidence": [
+    {"cell": "Confidence intervals!O3", "value": "Ituri"},
+    {"cell": "Confidence intervals!R3", "value": "Kasai Oriental"},
+    {"cell": "Confidence intervals!O5", "value": ""},
+    {"cell": "Confidence intervals!R5", "value": ""},
+    {"cell": "Confidence intervals!L5", "formula": "='Main CEA'!K239"},
+    {"cell": "Confidence intervals!X5", "formula": "='Main CEA'!O239"},
+    {"cell": "Main CEA!L3", "value": "Ituri"},
+    {"cell": "Main CEA!M3", "value": "Kasai Oriental"},
+    {"cell": "Main CEA!L239", "value": 17.03192501},
+    {"cell": "Main CEA!M239", "value": 13.4441615},
+    {"cell": "Confidence intervals!P27", "value": 23.4293961}
+  ],
+  "expected": "O5 holds ='Main CEA'!L239 (Ituri) and R5 holds ='Main CEA'!M239 (Kasai Oriental), like the other locations in the row.",
+  "proposed_fix": [
+    {"cell": "Confidence intervals!O5", "formula": "='Main CEA'!L239"},
+    {"cell": "Confidence intervals!R5", "formula": "='Main CEA'!M239"}
+  ],
+  "explanation": "Row 5 is labelled 'Final cost-effectiveness estimate' and holds one link to Main CEA per location, in the first of the location's three columns: F5 reads I239 (Chad), I5 reads J239, L5 reads K239 (DRC), X5 reads O239 (Guinea), and so on. Of the 26 location blocks on the tab, 24 have a cell in this row; the two that do not are the DRC provinces, Ituri (O:Q) and Kasai Oriental (R:T). Their blocks are otherwise complete: spreads in rows 9 to 22 and working lookups and percentiles in rows 27 to 40 (P27, Ituri's best-guess cost per child reached, is 23.43), and Main CEA has a result for each (L239 17.03, M239 13.44). The sister nets model (targets/givewell-itn-2026), which has the same two province blocks in the same columns, has the links: its O5 is ='Main CEA'!L239 and its R5 is ='Main CEA'!M239. No note explains leaving them out here. So the two cells were dropped or never filled in this copy. This is separate from the finding already filed on the same row, confidence-intervals-as5-states-wrong-columns, which is about the thirteen state cells reading the wrong columns; I read that record after my own pass, and it mentions these two empty cells in passing without filing them. Nothing reads row 5 (trace.py: read by 0 cells), so it is a display gap only.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads these cells and no number is wrong today; two results are missing from a display row. recalc.py with the two formulas set: Confidence intervals!O5 (empty) -> 17.03192501, R5 (empty) -> 13.4441615; Main CEA!K239 15.47104338, L239 17.03192501 and M239 13.4441615 unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
