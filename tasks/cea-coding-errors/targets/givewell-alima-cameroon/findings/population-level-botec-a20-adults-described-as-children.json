@@ -1,0 +1,73 @@
+{
+  "id": "population-level-botec-a20-adults-described-as-children",
+  "snapshot": "f33d0d057335",
+  "unit": "population-level-botec-r0001-r0027",
+  "category": "label-mismatch",
+  "cells": [
+    "Population level BOTEC!A20",
+    "Population level BOTEC!A22"
+  ],
+  "claim": "A20 and A22 describe deaths and values for children over five, although the calculation covers everyone outside the under-five group, including adults.",
+  "evidence": [
+    {
+      "cell": "Population level BOTEC!A17",
+      "value": "Total population served for people over 5"
+    },
+    {
+      "cell": "Population level BOTEC!B17",
+      "formula": "=(280000+114540)-B6"
+    },
+    {
+      "cell": "Population level BOTEC!F17",
+      "value": "Total population served minus the under-5's that are already counted"
+    },
+    {
+      "cell": "Population level BOTEC!F18",
+      "value": "Global health observatory data suggests adult mortality rate is 0.6%, suspect higher in this pop'n"
+    },
+    {
+      "cell": "Population level BOTEC!A20",
+      "value": "Estimated deaths of children over-5 in population in counterfactual scenario (without ALIMA's programming)"
+    },
+    {
+      "cell": "Population level BOTEC!B20",
+      "formula": "=B17*B18"
+    },
+    {
+      "cell": "Population level BOTEC!A22",
+      "value": "Value of averting the death of a child over 5"
+    },
+    {
+      "cell": "Population level BOTEC!B22",
+      "value": 73
+    },
+    {
+      "cell": "Population level BOTEC!B23",
+      "formula": "=B22*B21"
+    },
+    {
+      "cell": "People treated BOTEC!A31",
+      "value": "Value of averting the death of a person over 5"
+    },
+    {
+      "cell": "People treated BOTEC!B31",
+      "value": 73
+    },
+    {
+      "cell": "People treated BOTEC!D31",
+      "value": "73 for adult, 116 for <5 from GW moral weights; I (conservatively, and super roughly) assumed most patients are adults but this could be very wrong, given program's focus on under-5s and pregnant women"
+    }
+  ],
+  "expected": "Describe deaths among people aged five and older and the value assigned per such death.",
+  "proposed_fix": [],
+  "explanation": "Row 17 subtracts just the under-fives from the total served, which leaves adults in every scenario. Row 18 explicitly discusses adult mortality and row 20 applies that rate to the full residual. The 73 used in row 22 matches the adult value described on People treated BOTEC row 31. The surrounding rows 17, 21 and 23 use the wider population. This concerns two labels, not the chosen proxy for mortality or valuation.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py replacing both labels leaves B27:D27 unchanged at 9.566708003, 3.123665263 and 36.73496923. Neither label is a numerical dependency."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

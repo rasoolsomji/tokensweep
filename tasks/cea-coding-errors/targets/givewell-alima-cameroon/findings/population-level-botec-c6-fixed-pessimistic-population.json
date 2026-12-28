@@ -1,0 +1,69 @@
+{
+  "id": "population-level-botec-c6-fixed-pessimistic-population",
+  "snapshot": "f33d0d057335",
+  "unit": "population-level-botec-r0001-r0027",
+  "category": "hardcoded-value",
+  "cells": [
+    "Population level BOTEC!C6"
+  ],
+  "claim": "C6 repeats the two under-five population inputs instead of applying its 80% factor to B6, so a revised population propagates only to the best and optimistic scenarios.",
+  "evidence": [
+    {
+      "cell": "Population level BOTEC!B1",
+      "value": "Best Guess"
+    },
+    {
+      "cell": "Population level BOTEC!C1",
+      "value": "Pessimistic scenario\n (25% CI)"
+    },
+    {
+      "cell": "Population level BOTEC!D1",
+      "value": "Optimistic scenario\n(75% CI)"
+    },
+    {
+      "cell": "Population level BOTEC!B6",
+      "formula": "=63905+15570"
+    },
+    {
+      "cell": "Population level BOTEC!C6",
+      "formula": "=(63905+15570)*0.8"
+    },
+    {
+      "cell": "Population level BOTEC!D6",
+      "formula": "=B6*1.2"
+    },
+    {
+      "cell": "Population level BOTEC!E6",
+      "value": "ALIMA program data (unpublished)"
+    },
+    {
+      "cell": "Population level BOTEC!C9",
+      "formula": "=C7*C6"
+    },
+    {
+      "cell": "Population level BOTEC!C17",
+      "formula": "=(280000+114540)-C6"
+    },
+    {
+      "cell": "Population level BOTEC!C27",
+      "formula": "=C25/C26"
+    }
+  ],
+  "expected": "Use =B6*0.8 for the pessimistic scenario, parallel to D6's =B6*1.2.",
+  "proposed_fix": [
+    {
+      "cell": "Population level BOTEC!C6",
+      "formula": "=B6*0.8"
+    }
+  ],
+  "explanation": "The two area counts match B6 exactly and E6 gives a single common source. Both scenario formulas apply a 20% deviation, but only the upper one reads the baseline. Other scenario assumptions such as row 8 use separate guesses. Here the same pair of counts inside the lower formula, the explicit 0.8 factor and the matching 1.2 factor in D6 indicate a shared population estimate. The mismatch affects both age groups because C17 subtracts C6 from the fixed total.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the link alone leaves C6 at 63580 and C27 at 3.123665263. Updating the first area's under-five count from 63905 to 65000 in B6 raises B6 to 80570 and D6 to 96684, while C6 and C27 stay frozen. With the same update and C6 linked, C6 rises to 64456 and C27 to 3.155563958 (+1.02%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "finding": "coverage-h13-trial-nets-physical-only",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "H13 matches its narrow physical-protection label, but the only two uses are to compute effective trial coverage. Main CEA H79 then divides the trial effect by that contrast. The analogous program coverage uses the full protection factors. The trial-specific wear assumption already enters H30. H46 then applies the same decomposition as the program, retaining the insecticide-only part, yet has no readers. This points to an omitted step in the trial calculation. If replacing H13, adjust its label too, or retain the physical-only row for reference and use H46 in both H16 and H17.",
+  "impact_check": "With recalc.py setting H13 to =Durability!H46 the trial coverage difference increases from 0.6005833053 to 0.6108368095 and Main CEA H79 falls from 0.7492715765 to 0.7366943069. K239 falls from 15.47104338 to 15.07289102, L239 from 17.03192501 to 16.56642487 and K260 rises from 4094.173153 to 4202.321263.",
+  "evidence": [
+    {
+      "cell": "Durability!H30",
+      "formula": "=1-((1-H29)*H28)"
+    },
+    {
+      "cell": "Durability!H46",
+      "formula": "=(H30*H39)+H40+(H30*H41)"
+    },
+    {
+      "cell": "Durability!K47",
+      "formula": "=(K25*$H$39)+$H40+(K25*$H$41)"
+    },
+    {
+      "cell": "Coverage!H13",
+      "formula": "=Durability!H30"
+    },
+    {
+      "cell": "Coverage!H16",
+      "formula": "=H8*H12*H13"
+    },
+    {
+      "cell": "Coverage!H17",
+      "formula": "=H9*H12*H13"
+    },
+    {
+      "cell": "Coverage!K26",
+      "formula": "=Durability!K47"
+    },
+    {
+      "cell": "Main CEA!H78",
+      "formula": "=Coverage!H18"
+    },
+    {
+      "cell": "Main CEA!H79",
+      "formula": "=H77/H78"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
