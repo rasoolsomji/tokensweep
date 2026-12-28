@@ -1,0 +1,76 @@
+{
+  "id": "ors-main-cea-i266-reads-leverage-row",
+  "snapshot": "1560cba359d8",
+  "unit": "ors-main-cea-r0245-r0283",
+  "category": "wrong-reference",
+  "cells": [
+    "ORS Main CEA!I266:AU266",
+    "ORS Main CEA!I271:AU271"
+  ],
+  "claim": "In the two rows labelled 'Total supplemental grantee-level adjustment', the state columns read row 226, a leverage and funging row ('Value lost by shifting spending ...'), instead of the grantee-level adjustment row, so they show 0% where the adjustment in use is -7%.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!E266",
+      "value": "Total supplemental grantee-level adjustment"
+    },
+    {
+      "cell": "ORS Main CEA!H266",
+      "formula": "=H181"
+    },
+    {
+      "cell": "ORS Main CEA!I266",
+      "formula": "=I226"
+    },
+    {
+      "cell": "ORS Main CEA!I271",
+      "formula": "=I226"
+    },
+    {
+      "cell": "ORS Main CEA!E226",
+      "value": "Value lost by shifting spending to programs other philanthropic actors would otherwise have funded"
+    },
+    {
+      "cell": "ORS Main CEA!I226",
+      "formula": "=I224*H210"
+    },
+    {
+      "cell": "ORS Main CEA!I268",
+      "formula": "=((1+$H266)*(1+I267))-1"
+    },
+    {
+      "cell": "ORS Main CEA!I275",
+      "formula": "=((1+$H271)*(1+I272)*(1+I273))-1"
+    },
+    {
+      "source": "1QMxEUilbd",
+      "cell": "Main CEA!I247",
+      "formula": "=I208"
+    },
+    {
+      "source": "1QMxEUilbd",
+      "cell": "Main CEA!D208",
+      "value": "Total supplemental grantee-level adjustment"
+    }
+  ],
+  "expected": "The state columns of rows 266 and 271 read the grantee-level adjustment row in their own column (row 167 or 181, which holds a dash for single states), as column H does and as the cited immunization model does.",
+  "proposed_fix": [
+    {
+      "cell": "ORS Main CEA!I266:AU266",
+      "formula": "=I167"
+    },
+    {
+      "cell": "ORS Main CEA!I271:AU271",
+      "formula": "=I167"
+    }
+  ],
+  "explanation": "Column H of both rows reads H181, the total grantee-level adjustment (-7%). Columns I to AU read row 226 of the leverage and funging block, which has nothing to do with the label and happens to be zero. In the immunization model this tab was built from (source workbook 1QMxEUilbd), the same cells read that model's grantee-level adjustment row (I247 is =I208, a dash); here the reference was not re-pointed when the rows moved. Nothing is harmed numerically, because the 'overall adjustment' formulas in rows 268 and 275 take the adjustment from column H ($H266, $H271) and no formula reads the state cells. The visible effect is that each state shows a grantee-level adjustment of 0% directly above an overall adjustment that includes -7%.",
+  "impact": {
+    "size": "none",
+    "basis": "trace.py shows nothing reads I266:AU266 or I271:AU271; rows 268 and 275 use $H266 and $H271. Display only."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
