@@ -1,0 +1,45 @@
+{
+  "finding": "vaccine-efficacy-i104-first-year-omits-months-7-12",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I found this independently while auditing unit vaccine-efficacy-r0089-r0108 (rows 89 to 108), before I ran unit.py with --leads and before I had read this finding. The finding was written by my own model, so this review is a repeat find and not an independent confirmation. What I did myself: read the block in rows 104 to 108 against the three efficacy blocks above it. Each dose group has six period rows (months 0-6, 7-12, 13-24, 25-36, 37-48, 49-60: rows 47 to 52, 55 to 60, 63 to 68). trace.py --brief on I104:AK104 shows one pattern in all 29 columns, reading rows 47, 55 and 63, all three labelled 'months 0-6 after primary series', under a row label that says months 0-12. Rows 105 to 108 read the rows whose labels match their own (49/57/65, 50/58/66, 51/59/67, 52/60/68). Rows 48, 56 and 64 (months 7-12) are read by rows 90 to 92 and 101 but by no row of this block. I recomputed rows 104 to 108 for all 29 columns from the snapshot values with a script and they reproduce exactly, so the row does what its formula says; it is the pairing of formula and label that is wrong. What I checked to rule out intent: there is no note on E104 (the notes on E105 to E108 are about two-dose efficacy after 12 months). The sister model (targets/givewell-malaria-vaccine-delivery, tab Vaccine efficacy rows 96 to 101) has the same illustrative block with six rows, labelled months 0-5, 6-12, 13-24, 25-36, 37-48 and 49-60, each reading the matching period row of the three dose groups (I96 reads rows 49/57/65, I97 reads rows 50/58/66). So the template, where the first year is split, shows the two half-years separately; here the block kept five rows and a first-year label while its first row reads only the first half-year. On the fix: the proposed average of the two half-years is right if the label is kept, because the two half-years are six months each (the weights in row 101). Adding a months 7-12 row and relabelling row 104 as months 0-6, as the sister does, would serve as well. On impact: nothing reads row 104, so no result moves; the row's own displayed figures are 22 to 24% too high for what the label says. If the authors relabel instead of changing the formula, no number changes at all, so the size could also be given as none; I would not argue with small.",
+  "impact_check": "My own run: recalc.py --set 'Vaccine efficacy!I104:AK104==AVERAGE(I47,I48)*I$15+AVERAGE(I55,I56)*I$16+AVERAGE(I63,I64)*I$17' gives Vaccine efficacy!I104 0.3865915097 -> 0.2924255255 (-24.4% of the original magnitude), J104 0.4289448204 -> 0.3296001966 (-23.2%), K104 0.4768451321 -> 0.3710380564 (-22.2%), AD104 0.446222339 -> 0.3445467255 (-22.8%); CEA!H5 10.38130652, CEA!I5 7.422440055 and CEA!J5 13.27960498 are unchanged. trace.py on Vaccine efficacy!I104: read by 0 cells.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!E104",
+      "value": "Estimated vaccine efficacy, months 0-12 after primary series"
+    },
+    {
+      "cell": "Vaccine efficacy!I104",
+      "formula": "=I47*I$15+I55*I$16+I63*I$17"
+    },
+    {
+      "cell": "Vaccine efficacy!E47",
+      "value": "Estimated vaccine efficacy, months 0-6 after primary series"
+    },
+    {
+      "cell": "Vaccine efficacy!E55",
+      "value": "Estimated vaccine efficacy, months 0-6 after primary series"
+    },
+    {
+      "cell": "Vaccine efficacy!E63",
+      "value": "Estimated vaccine efficacy, months 0-6 after primary series"
+    },
+    {
+      "cell": "Vaccine efficacy!E48",
+      "value": "Estimated vaccine efficacy, months 7-12 after primary series"
+    },
+    {
+      "cell": "Vaccine efficacy!I56",
+      "value": 0.4406580645
+    },
+    {
+      "cell": "Vaccine efficacy!I105",
+      "formula": "=I49*I$15+I57*I$16+I65*I$17"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
