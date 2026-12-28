@@ -1,0 +1,32 @@
+{
+  "id": "malaria-mortality-i37-uses-captured-share",
+  "snapshot": "16baacf0cc30",
+  "unit": "malaria-mortality-r0002-r0039",
+  "category": "logic-slip",
+  "cells": ["Malaria mortality!I37:M37"],
+  "claim": "Malaria mortality!I37:M37 are labelled as the SMC mortality reduction that is NOT already accounted for in the mortality estimates, but multiply the SMC deaths averted by $H$36, the proportion that IS already captured (Inputs!H79); the factor should be 1-$H$36, and the two only coincide because the input is 50%.",
+  "evidence": [
+    {"cell": "Malaria mortality!E37", "value": "Malaria-attributable mortality reduction among children targeted with seasonal malaria chemoprevention (SMC) that is not already accounted for in our mortality estimates"},
+    {"cell": "Malaria mortality!I37", "formula": "=If(I35=\"-\",0, I34*I35/1000*$H$36)"},
+    {"cell": "Malaria mortality!H36", "formula": "=Inputs!H79"},
+    {"cell": "Inputs!E79", "value": "Proportion of deaths averted by SMC that are already captured by the mortality estimates"},
+    {"cell": "Inputs!H79", "value": 0.5},
+    {"cell": "Malaria mortality!E38", "value": "Share of annual under-5 mortality averted by SMC that is not accounted for in our mortality estimates"},
+    {"cell": "Malaria mortality!I38", "formula": "=I37/I33"},
+    {"cell": "Malaria mortality!I39", "formula": "=I19*(1+I32)*(1-I38)"}
+  ],
+  "expected": "The share of SMC-averted deaths that the mortality estimates do not yet reflect, i.e. one minus the 'already captured' proportion: I34*I35/1000*(1-$H$36). (If the authors instead meant the input to be the share not captured, the formula stands and the label of Inputs!E79, repeated in Malaria mortality!E36, is the side to change.)",
+  "proposed_fix": [
+    {"cell": "Malaria mortality!I37:M37", "formula": "=If(I35=\"-\",0, I34*I35/1000*(1-$H$36))"}
+  ],
+  "explanation": "Rows 34 to 38 lower the under-5 malaria mortality probability in countries where vaccinated children already receive SMC. Row 34 is the share of vaccinated children covered by SMC, row 35 the deaths SMC averts per 1,000 children per year, and row 36 (Inputs!H79, a typed 0.5) is the 'Proportion of deaths averted by SMC that are already captured by the mortality estimates'. Row 37 is labelled as the reduction 'that is not already accounted for in our mortality estimates', row 38 turns it into a share of annual mortality, and row 39 removes that share: =I19*(1+I32)*(1-I38). What has to be removed is the part of SMC's effect the GBD and IGME figures do not yet reflect, which is what the labels of rows 37 and 38 say and what the note on CEA!E13 says ('we correct figures downward in countries where SMC programs operate at scale (our understanding is that their impact is not captured in GBD and IGME figures)'). The formula instead multiplies by the captured proportion itself. With the input at 0.5 the captured and uncaptured shares are equal, so no number is wrong today, but the input now works backwards: raising it (more of SMC's effect is already in the estimates, so less should be deducted) deducts more, and at 100% captured the whole SMC effect is deducted where none should be. Tried to refute: there is no note on Inputs!E79, on rows 34 to 37 or on the section header beyond the general one on Inputs!C76, and the only note in the block (E38) is about applying the annual effect to all five years; the three labels (Inputs!E79, E37, E38) and the CEA!E13 note are consistent with each other and it is the formula that is the odd one out; the sister PATH threshold model has no such input at all (its row 23 is =I21*I22/1000, the full SMC effect), so this factor is new in this workbook and there is no parallel to show intent; a text search of the other targets' snapshots and their source snapshots for the wording of these labels found the input in no other workbook. I cannot rule out that the authors think of the 0.5 as the uncaptured share and that the label of Inputs!E79 is the side that is wrong; either way the input's label and the formula that uses it contradict each other, and anyone who revises the input as labelled will move the result the wrong way.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py, all runs mine. (A) the proposed formula alone, inputs as published: CEA!I39:M39 unchanged (12.19481623, 20.78426555, 9.504065593, 16.89951724, 11.42019091) and Malaria mortality!I37:M37 unchanged. (B) --set 'Inputs!H79=0.8' with the formula as published: Malaria mortality!I37 0.00055 -> 0.00088 (it should fall), CEA!I39 12.19481623 -> 11.3950079 (-6.56%), CEA!K39 9.504065593 -> 9.445968519 (-0.611%), CEA!L39 16.89951724 -> 15.35736952 (-9.13%), CEA!M39 11.42019091 -> 11.39939011 (-0.182%), DRC unchanged. (C) the same input with the proposed formula: Malaria mortality!I37 0.00055 -> 0.00022, CEA!I39 -> 12.99462457 (+6.56%), CEA!K39 -> 9.562162667 (+0.611%), CEA!L39 -> 18.44166496 (+9.13%), CEA!M39 -> 11.44099171 (+0.182%). (D) --set 'Inputs!H79=1' (everything already captured, so nothing should be deducted) with the formula as published: CEA!I39 -> 10.86180234 (-10.9%), CEA!L39 -> 14.32927104 (-15.2%). (E) --set 'Inputs!H79=0' (nothing captured) as published: Malaria mortality!I37:M37 all become 0 and CEA!I39 -> 13.52783013 (+10.9%), CEA!L39 -> 19.46976344 (+15.2%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
