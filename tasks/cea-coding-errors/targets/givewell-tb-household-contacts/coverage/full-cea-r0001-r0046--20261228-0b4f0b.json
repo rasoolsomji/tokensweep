@@ -1,0 +1,55 @@
+{
+  "unit": "full-cea-r0001-r0046",
+  "snapshot": "202ac2ca19d9",
+  "completed": true,
+  "checked": "Traced all 65 formulas by group, including the headline reference, regimen and test prices, weight bands, participation and referral branches into rows 18–31, state sums, payer splits, costs per child and downstream valuation in rows 269–270. Checked entries with whence, notes and the implementer source (D6:D7 of TPT Regimen Cost Calc give 4.392 and 6.768). Recomputed the $5.223 weighted regimen, $9.91875 adjusted test, the 80/20 split, both budgets, net and gross costs and child denominators. Simulated funding shares, alternate enrollment scope and gross versus net numerators. Reviewed the existing state discrepancy in row 44.",
+  "not_checked": "No implementer budget tab in the snapshot for C37:D37, and the WHO charts, Global TB Report and drug catalog are not available as spreadsheets here. I checked internal arithmetic and notes rather than the underlying health assumptions.",
+  "findings": [
+    "full-cea-c15-funding-shares-unused",
+    "full-cea-e38-government-share-of-total",
+    "full-cea-a43-tpt-share-scope"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Full CEA!B7:B27",
+      "suspicion": "Unused zeros and missing combined averages.",
+      "why_dismissed": "These are aggregate placeholders. C and D compute at state level before costs are added."
+    },
+    {
+      "cells": "Full CEA!C10:D10",
+      "suspicion": "65% does not exactly equal 3.5 years divided by five.",
+      "why_dismissed": "The note gives approximate age at median weight and explicitly groups smaller children with the low band. It does not assume a uniform age distribution."
+    },
+    {
+      "cells": "Full CEA!C18:D18",
+      "suspicion": "E18 refers to home initiation, yet row 129 counts people referred and testing negative at facilities too.",
+      "why_dismissed": "The notes do not establish where referred children initiate after a negative test. E15 and E19 specify that all TPT is funded. Restricting to row 88 times row 108 would lower B18 from 1183412.665 to 1151620.536 and raise B276 from 7.57319 to 7.59993, but the restriction is uncertain."
+    },
+    {
+      "cells": "Full CEA!C29:D30",
+      "suspicion": "Different care-seeking and treatment factors in the cost and savings lines.",
+      "why_dismissed": "Additional tests use the excess referral probability among symptomatic contacts. Actual added treatment starts come from 158. Prevented cases avoid tests at baseline care seeking and avoid treatment at the smaller baseline treatment rate."
+    },
+    {
+      "cells": "Full CEA!A36",
+      "suspicion": "The named cost detail sheet is missing.",
+      "why_dismissed": "The README identifies the omission in the public copy. There is no basis to infer the budget totals are wrong."
+    },
+    {
+      "cells": "Full CEA!C37:D37",
+      "suspicion": "Literal formulas instead of references.",
+      "why_dismissed": "Neither is found by whence. The stated source is the implementer budget. The state amounts add to 7577794."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Unit Cost Inputs!B14:C14",
+      "note": "C14 says 336 times $0.052 is $17.64. That product is $17.472, but $0.0525 gives $17.64 exactly, so this may just be quoted precision. Whence found no B14 source. At the printed unit price the $30.24 course would be $30.072 and Full CEA B276 would move from 7.573192409 to 7.57320414. Check for an unrounded price before changing anything."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

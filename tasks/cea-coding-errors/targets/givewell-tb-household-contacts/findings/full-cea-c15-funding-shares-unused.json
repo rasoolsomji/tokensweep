@@ -1,0 +1,95 @@
+{
+  "id": "full-cea-c15-funding-shares-unused",
+  "snapshot": "202ac2ca19d9",
+  "unit": "full-cea-r0001-r0046",
+  "category": "hardcoded-value",
+  "cells": [
+    "Full CEA!C15:D16",
+    "Full CEA!C18:D20",
+    "Full CEA!C23:D23"
+  ],
+  "claim": "Changing the two TPT funding shares leaves all costs with the implementer, and even entering other payers' costs directly omits them from the all-actor TPT total.",
+  "evidence": [
+    {
+      "cell": "Full CEA!A15",
+      "value": "Proportion of commodity costs funded by other international funders"
+    },
+    {
+      "cell": "Full CEA!C15",
+      "value": 0
+    },
+    {
+      "cell": "Full CEA!A16",
+      "value": "Proportion of commodity costs funded by government"
+    },
+    {
+      "cell": "Full CEA!D16",
+      "value": 0
+    },
+    {
+      "cell": "Full CEA!C18",
+      "formula": "=C129*C13*1.15"
+    },
+    {
+      "cell": "Full CEA!D18",
+      "formula": "=D129*D13*1.15"
+    },
+    {
+      "cell": "Full CEA!C19",
+      "value": 0
+    },
+    {
+      "cell": "Full CEA!C20",
+      "value": 0
+    },
+    {
+      "cell": "Full CEA!C23",
+      "formula": "=C18-C21"
+    },
+    {
+      "cell": "Full CEA!C40",
+      "formula": "=C23+C31+C37+C38"
+    },
+    {
+      "cell": "Full CEA!C41",
+      "formula": "=(C18+C37)"
+    },
+    {
+      "cell": "Full CEA!C269",
+      "formula": "=(C20-C21+C33+C38)*C249"
+    },
+    {
+      "cell": "Full CEA!C270",
+      "formula": "=(C19+C34)*C248"
+    }
+  ],
+  "expected": "Allocate the buffered cost among the implementer and the two other funders using the entered shares. Sum all three before subtracting government savings in row 23.",
+  "proposed_fix": [
+    {
+      "cell": "Full CEA!C18:D18",
+      "formula": "=C129*C13*1.15*(1-C15-C16)"
+    },
+    {
+      "cell": "Full CEA!C19:D19",
+      "formula": "=C129*C13*1.15*C15"
+    },
+    {
+      "cell": "Full CEA!C20:D20",
+      "formula": "=C129*C13*1.15*C16"
+    },
+    {
+      "cell": "Full CEA!C23:D23",
+      "formula": "=SUM(C18:C20)-C21"
+    }
+  ],
+  "explanation": "Rows 15 and 16 are state-level percentage assumptions. Neither is read. The note on E15 and E19 explains why the current shares are zero but explicitly contemplates donor or national funding. Row 18 always charges the full cost, and rows 19–20 are independent zeros. Rows 269–270 already value the two other payers' expenditures separately. Even a manual split in 18–20 would reduce all-actor cost in row 23 because it sums only the implementer amount net of savings. The correction preserves the 15% buffer and changes only who pays.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with the formulas and current shares leaves B276:D276 at 7.573192409, 8.056986588 and 7.301418937. Setting both states to 20% international and 10% government changes nothing as written. With those shares and the proposed formulas, B18:B20 move from 1183412.665, 0, 0 to 828388.8658, 236682.5331, 118341.2665. B40 stays 9767858.549. B41 falls from 8761206.665 to 8406182.866, B276:D276 become 7.745389025, 8.215017046, 7.478540206 and B281 falls from 5173.231378 to 5058.219346."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
