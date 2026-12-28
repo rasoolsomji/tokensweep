@@ -1,0 +1,49 @@
+{
+  "finding": "main-cea-c50-unsustained-branch-missing",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently comparing rows 50 and 68 while reconstructing the time horizon. The complement of adoption alone excludes adopters who later discontinue. E35 describes a return to HIV-only procurement as one risk and E51 explicitly allows ongoing treatment without dual testing. Neither says all pre-existing screening stops. With adoption certain and continuation zero in both countries, C50:D50 collapse to zero despite substantial baseline screening. A precise fallback rate is uncertain, but returning to baseline is consistent with the other failure branch.",
+  "impact_check": "I weighted baseline by 1 minus the product of adoption and continuation in rows 50 and 68. Under certain adoption and zero continuation this restores 1706289.511 and 1559988.045 screens. At published probabilities this change alone raises Main CEA!B2 and Summary CEA!B52 from 29.04817878 to 34.02790432 and reduces B122 from 977.2979858 to 841.7217288. Correcting the missing delay year as well gives B2 of 29.4298849 and B122 of 964.4207651. The two effects nearly offset.",
+  "evidence": [
+    {
+      "cell": "Main CEA!C33",
+      "value": 0.8
+    },
+    {
+      "cell": "Main CEA!C34",
+      "value": 0.5
+    },
+    {
+      "cell": "Main CEA!C35",
+      "value": 0.7
+    },
+    {
+      "cell": "Main CEA!C48",
+      "formula": "=C$18*C$19"
+    },
+    {
+      "cell": "Main CEA!C49",
+      "formula": "=C$13*C$18"
+    },
+    {
+      "cell": "Main CEA!C50",
+      "formula": "=C$41*(C$33*C$35*C48 + (1-C$33)*C49)"
+    },
+    {
+      "cell": "Main CEA!C66",
+      "formula": "=C$18*C$19"
+    },
+    {
+      "cell": "Main CEA!C67",
+      "formula": "=C$18*C$13"
+    },
+    {
+      "cell": "Main CEA!C68",
+      "formula": "=C$65*(C$34*C$35*C66 + (1-C$34)*C67)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

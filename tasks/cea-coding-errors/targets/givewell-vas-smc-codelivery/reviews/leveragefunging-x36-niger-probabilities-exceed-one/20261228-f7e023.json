@@ -1,0 +1,41 @@
+{
+  "finding": "leveragefunging-x36-niger-probabilities-exceed-one",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently summing the four weights for each active state. X alone totals 1.0005. Rows 67, 77, 93 and 114 pass the weights through without normalization and X123 sums the four effects. Whence gives no reason to treat 0.0005 as the intended residual. I confirm the broken link in X37, although I would only record the current small excess as a coverage lead under the task's rounding rule if the loss of the residual formula were not also apparent.",
+  "impact_check": "Recalc with X37 = 1-SUM(X34:X36) changes Main CEA!X3 from 10.09075407 to 10.09083806 (+0.000832%) and the combined result B11 from 17.59880156 to 17.59885593. Raising X34 to 10% leaves X37 at 95% and X3 at 9.63082219 as written. With the residual formula X37 becomes 89.95% and X3 is 9.63930451.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!X34",
+      "value": 0.05
+    },
+    {
+      "cell": "LeverageFunging!X35",
+      "value": 0
+    },
+    {
+      "cell": "LeverageFunging!X36",
+      "value": 0.0005
+    },
+    {
+      "cell": "LeverageFunging!X37",
+      "value": 0.95
+    },
+    {
+      "cell": "LeverageFunging!W37",
+      "formula": "=1-SUM(W34:W36)"
+    },
+    {
+      "cell": "LeverageFunging!X114",
+      "formula": "=X37"
+    },
+    {
+      "cell": "LeverageFunging!X123",
+      "formula": "=SUM(X68,X78,X94,X115)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
