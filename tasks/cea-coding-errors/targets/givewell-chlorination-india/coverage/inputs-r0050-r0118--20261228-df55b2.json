@@ -1,0 +1,60 @@
+{
+  "unit": "inputs-r0050-r0118",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row of the unit (51:67, 69:77, 80:82, 85:118) with its notes. Ran trace.py on cells of rows 51, 55:58, 62:77, 80:82, 85, 86, 88, 93:95, 97, 99, 103, 104, 106, 108 and 112:118, including each distinct column group of rows 69:74 and 86:112, to see what reads them; the rows in between are covered by the TRANSPOSE ranges those traces show (for example Program reach!I45 reads I51:I55, I42 reads H58:H61, I194 reads R86:R94), which I read in the Program reach view. Rows with more than one formula pattern (64, 65, 71, 88:94, 97:103, 106:112) judged one by one: 64 and 65 are sums of typed yearly figures per state; 71 differs for L:AJ because row 69 is a dash there; in rows 88:112 the six formula columns R:U, AF, AH are exactly the six states that Program reach rows 217:220, 231, 233 (and 243:246, 257, 259) treat as adjustment group 1, and the typed columns are group 2. Arithmetic of the group 1 paths against the notes: scenario 2 reaches 0.475 at year 9 (five steps of 0.4/7+0.015 and two of 0.4/7), scenario 3 reaches 0.4 and scenario 4 reaches 0.5, as the notes on E86, E95 and E104 say; the typed group 2 values are the same in all 20 columns of every row. Scenario likelihoods H113:H116 add up to 1. Rows 64 and 65 against rows 51:57: people per device implied by each yearly term is constant from year 2 on (about 1,798 for Andhra Pradesh, 1,069 for Madhya Pradesh) and the year 5 and 6 terms of row 65 match the follow-up device counts of rows 56:57; device counts are in step with the coverage path of rows 58:63 from year 3 on. Wiring into other tabs, read formula by formula: Program reach rows 42, 45, 46, 93, 96, 97, 275 (the right slices of rows 51:63 by TRANSPOSE), 47, 48, 98, 99, 276, 277 (rows 80:82), 76, 77, 125, 126 (rows 69:74, own state, the period each year column needs), 193:209 (rows 85:118: column R for group 1, column Q for group 2), 265 and 395; Program costs H46, M15, S33:T33; Main CEA H45, K92:AJ92 (each state reads its own column of row 75), H93, H95. Sign of H81 and H82 checked against their use (Program reach N49 and U100 add the negative fraction of the last grant-year value each year, so reach falls). Searched every other tab's formulas for typed decimals and for typed copies of the sums in rows 64:65: none. whence.py run on H51:K67, H69:K82 and H113:H118. Filed finding inputs-h66-coverage-caps-unwired re-derived and measured; see the repeat-find review written in this cycle.",
+  "not_checked": "None of the entered numbers in this unit can be compared with a source: rows 51:67 and 85:116 cite unpublished Evidence Action estimates and rows 69:82, 117, 118 are GiveWell guesses, so whence.py returns only coincidental matches in unrelated workbooks (GBD rows, other charities' CEAs) and no constant of rows 64:65 matches anything. They were checked only for internal consistency. The rows of Program reach, Program costs and Main CEA that read this unit were read to confirm the wiring, not audited.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!K69:K74",
+      "suspicion": "Rajasthan's success probabilities are wired to nothing. K69 (=average(I69:J69)) feeds only K71, K71 only K73, and trace.py shows K73 and K74 read by 0 cells. Program reach rows 265 and 395 take Odisha's column for every state (K:O =Inputs!$L$70, then =Inputs!$L$74), so Rajasthan's typed K72 of 0.7 (the other 25 non-grant states have 0.75) never enters a result: the fourth benefit stream, whose overall column is Rajasthan, Bihar and Uttar Pradesh, uses 0.70 from year 8 where Rajasthan's own row 74 gives 0.65. The note on E69 still says Rajasthan is assigned its own years 1-2 probability. I reached this before reading the handoff another agent left on the same cells; the two agree.",
+      "why_dismissed": "Cannot be settled from the workbook. The note on E118 says an earlier design had Rajasthan in the grant, so K69, K71 and K73 are most likely leftovers of that design, and Program reach row 395 is one row for all 26 states by construction, so there is no cell where a Rajasthan value 'should' be read without restructuring the block. Whether the lower K72 was meant to survive is the authors' call. Not measured, because no single-cell correction exists."
+    },
+    {
+      "cells": "Inputs!I64:J64",
+      "suspicion": "The five-year two-state reach estimate is read by nothing (trace.py: 0 readers), while its seven-year sibling row 65 feeds Program costs!H46.",
+      "why_dismissed": "No reader uses a typed copy of it (searched all tabs for the totals and their terms). The first grant's costs are scaled by device counts (Program costs H12:H14), not by this figure, so the row is reference information rather than a broken link."
+    },
+    {
+      "cells": "Inputs!H82",
+      "suspicion": "The 'expected decline after a seven-year grant' of -20%, unit '%', is applied as a relative decline in Program reach row 100 (10,253 devices fall by a fifth to 8,202.4 over five years) but as percentage points in row 278 (R278 =Q278+($H$277/$H$276), 72% falls to 52%).",
+      "why_dismissed": "Acknowledged in the workbook: the calculation breakdown in Program reach!I272 says coverage 'decreases by 20 percentage points' in that block, while I90 says 'decreases by 20%'. The two blocks differ on purpose, or at least knowingly."
+    },
+    {
+      "cells": "Inputs!I72:K72",
+      "suspicion": "Typed values differ between the three leading columns (0.8, 0.75, 0.7) and the note on E72 gives no reason; only the note on E69 mentions state differences, and only for years 1-2.",
+      "why_dismissed": "Guesses labelled as such; a missing reason is not a slip."
+    },
+    {
+      "cells": "Inputs!I71:AJ71, Inputs!I73:AJ74",
+      "suspicion": "'Cumulative probability' is formed by subtracting later failure chances (=I69-(1-I70)) instead of multiplying probabilities (0.65 against 0.665 for Andhra Pradesh). The rows are also tagged 'input' though they are calculated.",
+      "why_dismissed": "The same construction is used in all three rows and all columns, so it is a chosen approximation; the tag is merely imprecise."
+    },
+    {
+      "cells": "Inputs!K88:AJ112",
+      "suspicion": "The typed group 2 paths stop rising at different years: scenario 2 is flat from year 7 (0.075), scenario 3 from year 8 (0.15), scenario 4 still rises in year 9 (0.35), although each note says 'over 9 years'.",
+      "why_dismissed": "Unpublished Evidence Action figures; the end points match the notes (7.5%, 15%, 35%) and nothing in the workbook says the paths should have the same shape."
+    },
+    {
+      "cells": "Inputs!R88:U92, Inputs!AF88:AF92, Inputs!AH88:AH92",
+      "suspicion": "The group 1 scenario 2 formulas carry the group 2 yearly step as a typed 0.015 (=(0.4/7)+0.015) where Q88:Q92 hold the same path, and only columns Q and R of rows 86:112 are read at all (Program reach rows 194:203); the other 24 columns are display copies.",
+      "why_dismissed": "The note on E86 explains the combination, the result matches it, and reading one representative column per group is how the block is built. Untidy, not wrong."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Program costs!M15",
+      "note": "The year 5 discount for returned funds is =average(Inputs!I69:J69)-1, the years 1-2 success probabilities (0.7 and 0.6, giving -35%). Program reach!M76:M77 use the years 3-7 cumulative probabilities for the same year 5 (=Inputs!$I$71 and =Inputs!$J$71, 0.65 and 0.55, which would give -40%), and the follow-up block's S33:T33 use the row that Program reach row 125 uses for those years (=average(Inputs!$I$74:$J$74)-1). The note on E15 does not say which probability was meant. Possibly a reference to the wrong period; I did not measure it."
+    },
+    {
+      "cells": "Program reach!I210:T261",
+      "note": "Scenario 2 and 3 terms read the rows 'adjusted for slower scale-up' (196, 197, 200, 201), but the scenario 4 terms read rows 202 and 203 directly: there is no adjusted row for scenario 4, and rows 202:203 are tagged 'calc' although they hold the TRANSPOSE of the inputs. The lag also differs by group (K196 =J194 is one year, O197 =K195 is four years). Seen while confirming which Inputs columns are read; not examined further."
+    }
+  ],
+  "feedback": "I listed the findings folder before reading the unit, so the ids of findings on my own rows (an id states the cell and the claim) were visible before I reached the cells; I have said so in the repeat-find review. If independence of repeat finds matters, the instructions could say not to list that folder until step 8. A unit whose every entered number cites an unpublished source gives whence.py nothing to do: its output for such a range is several hundred lines of coincidental matches, and a one-line summary mode (count of matches per cell, split into cited workbooks and others) would be easier to read.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
