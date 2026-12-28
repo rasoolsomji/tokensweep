@@ -1,0 +1,60 @@
+{
+  "unit": "inputs-r0163-r0209",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Lookups into Source data (rows 164, 165, 169, 170, 190, 191, 192, 197, 198, 199; 280 cells): a read-only script re-ran each filter for all 28 states with case-insensitive matching; every filter found exactly one row and every stored value equals the value recomputed from the pasted table (0 mismatches). The same script confirmed that the fixed columns of the three GBD tables are uniform (one condition, sex 'Both', measure, 'Past estimate'; the YLD table is all 2019 and all 'Rate (per 100,000)'), so the criteria the formulas leave out cannot pick a wrong row. Cross-checks on the pasted data: for every state, '5 to 19' plus '20 and above' deaths (rows 169, 170) equal 'All Ages' minus 'Under 5' to within 1e-9, for all causes and for enteric infections, and the populations derived in rows 191:192 equal the all-ages population minus the under-five population derived the same way. Rows 166, 171, 193, 194: read the formulas; one pattern per row; each reads its own column. Row 177: the three typed cells I:K agree with the rule in L:AJ (2 where row 176 is above 90%, otherwise 2.5), and the rule gives the stored value in all 28 columns. Typed values against cited workbooks with whence.py and by reading the source tabs: H180 equals Adherence adjustments!B117 of the Nov 2022 water quality CEA; H182 is that tab's B120 (=0.58/(0.87)) less 1; H183's three constants are B26:D26 there and its value equals B109; H184 equals B36 and H185 equals B39; H202's constant equals Mortality effect size!B11 of the chlorination analysis; H203:H207 equal Mortality effect size!Q4:Q8 in the same study order as the rows H156:H160 they weight in H161, and add up to 1; H208 equals Internal validity adjustment!H2 to nine digits; I209:AJ209 each equal Plausibility adjustment row 3 of the same column rounded to four decimals, and the state headers of the two workbooks are in the same order. That source row is computed from External validity row 2 of this workbook (an importrange): its stored inputs J33:AJ33 equal External validity!J2:AJ2 here to all stored digits and I33 equals I2, so row 209 is in step with the current model. Readers: traced one column of every row with trace.py; every row is read (External validity rows 9, 11, 12, 18 to 20, 26 to 29, 31, 32; ILC benefits rows 8, 9, 12, 14, 26, 36, 44, 45; Inputs rows 161, 166, 171, 177, 193, 194, 223, 224, 252 to 272). trace.py --brief on the reading rows of ILC benefits (12, 14, 26, 36, 44, 45) and External validity (9, 11, 19, 20, 27) shows one pattern per row, and I checked that the one-column offset of ILC benefits lands each state on itself. Read the formulas of External validity rows 8 to 43 and ILC benefits rows 2 to 52 to check that the units of these inputs suit their use (rates as fractions in row 190 and 194, YLDs per 100,000 divided by 100,000 in ILC benefits row 37). unit.py --leads: no handoffs and no findings on these rows.",
+  "not_checked": "Rows 176 and 181 (56 typed NFHS-5 figures) cite state survey reports that are not in sources/, and the audit may not use the network, so they are checked only for internal plausibility and against the rule in row 177. H172 (0.69), H175 and I177:K177 cite a GiveWell report and an unpublished water quality comparison; nothing to compare them with. whence.py reported 'no entered numbers' for H172 and H182, so the constants 0.69, 0.58 and 0.87 were not searched by the tool; I found 0.58/(0.87) in the cited workbook by reading it. The pasted GBD tables themselves were not compared with IHME. The rows that read this unit were read, not audited.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!T181, Inputs!Z181",
+      "suspicion": "T181 (Maharashtra, 0.31, shown with no decimals) and Z181 (Haryana, 0.1974, four digits) have a different precision from the other 26 states, which carry one decimal of a percent as the survey tables do; one of them may be mistyped or come from a different table.",
+      "why_dismissed": "Cannot be settled from the workbook: the cited state reports are not in sources/. Both values are plausible in size. Someone with the two reports open (Table 4, 'Percentage using an appropriate treatment method', Rural) can check them in a minute."
+    },
+    {
+      "cells": "Inputs!I176:AJ176",
+      "suspicion": "Three pairs of states share a value (Q and Z 0.982, R and V 0.934, W and AI 0.991), and I181 equals P181 (0.129): possible copy of a neighbouring state's figure.",
+      "why_dismissed": "Coincidences of this kind are expected among 28 one-decimal percentages clustered near 95%; no way to test without the reports. None of the pairs is adjacent."
+    },
+    {
+      "cells": "Inputs!I176:K176",
+      "suspicion": "For the three states with typed contamination levels (I177:K177), row 176 feeds nothing that is calculated: External validity row 19 copies it and no formula reads that row.",
+      "why_dismissed": "Not a slip: row 176 is the criterion for the other 25 states (L177:AJ177), and the three typed levels come from the unpublished comparison and agree with the rule."
+    },
+    {
+      "cells": "Inputs!I209:AJ209",
+      "suspicion": "Typed copies, rounded to four decimals, of a row in the chlorination analysis that is itself computed from External validity row 2 of this workbook, so they would go stale if any external validity input changed. The rounding is up to 0.5% (R209 0.007 against 0.006962984774).",
+      "why_dismissed": "They match the cited workbook and that workbook's stored inputs match this model today. A two-way link between the workbooks is a design choice, and rounding of an entered value is not reportable. The cap is the smaller argument of min() in ILC benefits row 13 only if the expected reduction exceeds it."
+    },
+    {
+      "cells": "Inputs!H208",
+      "suspicion": "Differs from the cited Internal validity adjustment!H2 in the tenth digit (-0.2490627003 against -0.2490627007).",
+      "why_dismissed": "Far inside the 0.1% tolerance: the source was revised minutely after the value was copied."
+    },
+    {
+      "cells": "Inputs!H183",
+      "suspicion": "The label says rural households using a non-chlorination method, while the three averaged figures are households near dispensers in Kenya, Uganda and Malawi using non-dispenser treatment.",
+      "why_dismissed": "The note on E183 says the three African figures are used as a proxy on purpose."
+    },
+    {
+      "cells": "Inputs!G166, Inputs!G171, Inputs!G193:G194",
+      "suspicion": "Rows computed from other rows of the tab are tagged 'input', and ILC benefits F26 tags its copy of row 194 'supp'.",
+      "why_dismissed": "A type tag that is merely imprecise is not reportable."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!H212",
+      "note": "H212 repeats the constant typed in H202 (both are =1-0.884705298860644) instead of reading H202, although H223 two sections lower does read H208. The two agree today and match the cited pooled relative risk; whoever audits rows 211 to 249 can judge whether it is worth more than a mention."
+    },
+    {
+      "cells": "External validity!I30:AJ30",
+      "note": "Row 30 is labelled 'Percentage of rural households chlorinating water' but computes row 27 (all 'appropriate' treatment methods, which include boiling and filtering) times the self-report adjustment minus H29. The arithmetic mirrors Adherence adjustments rows 31 to 37 of the Nov 2022 water quality CEA (adherence minus baseline treatment plus retained other treatment), so I think only the label is loose; left for the auditor of that unit."
+    }
+  ],
+  "feedback": "whence.py answers 'no entered numbers in the cells given' for formulas such as =0.69-1 and =0.58/(0.87)-1, although it does search the constants in =1-0.884705298860644 and in an average() of percentages; short constants inside formulas seem to be skipped silently. A line saying they were too short to search (as it does for a typed 2) would avoid reading the answer as 'nothing typed here'. While reading the rows that use this unit I noticed, before looking at filed findings, two slips that are already filed on ILC benefits (H9:AI9 reading Inputs row 218, and the link in D34); I wrote a repeat-find review of each instead of filing.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
