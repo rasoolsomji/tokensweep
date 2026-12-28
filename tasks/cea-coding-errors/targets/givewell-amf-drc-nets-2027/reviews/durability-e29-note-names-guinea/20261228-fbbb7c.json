@@ -1,0 +1,18 @@
+{
+  "finding": "durability-e29-note-names-guinea",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding, and not a blind one: I audited the unit that contains these cells (durability-r0001-r0065), and the instructions I was given for that audit said this finding had been filed and what it claims. What follows is what I checked myself on this workbook.\n\nH29 is the only formula in the Durability tab that reads a fixed location column (every other formula reads its own column or column H; checked by script over all 850 formula cells). It is =N25. Row 2 of the tab puts Ghana in column N and Guinea in column O. The note on E29 says the cell uses 'the calculated figure for Guinea' because Guinea's estimates are the cross-country analysis. Neither half of that is true of this workbook: the cell reads Ghana, and Guinea's nine typed condition shares (Inputs!O40:O48) differ from the shares that the four locations named in the note on Inputs!C39 (Côte d'Ivoire, Ghana, South Sudan, Zambia: columns J, N, R, U) hold in common. J25, N25, R25 and U25 are all 0.8467201214 and O25 is 0.8494875201. So the formula returns the cross-country figure, which is the purpose the note gives, and the note is the stale side. The sister model (givewell-itn-2026) has =P25 in the same cell, P is Zambia there, and its note names Zambia and says to repoint the cell if Zambia gets country-specific estimates; apart from this one cell the two Durability tabs hold the same formulas row by row (compared by script).\n\nI agree with the category (label-mismatch on the note), the proposed wording (name Ghana, or better a location-neutral phrase such as 'a location that uses the cross-country analysis') and impact none. One thing to add: the cell stays correct only while Ghana keeps the cross-country estimates, which is the fragility the sister's note warns about.",
+  "impact_check": "No number changes if only the note is corrected. For the other reading (H29 should follow Guinea), recalc.py --set 'Durability!H29==O25': Durability!H29 0.8467201214 -> 0.8494875201, Durability!H30 0.8978134143 -> 0.8996583468, Coverage!H18 0.6005833053 -> 0.6018174545, and Main CEA row 239 falls by between 0.215% (AF239 5.714369176 -> 5.702103569) and 0.337% (L239 17.03192501 -> 16.97450327); K239 15.47104338 -> 15.42196267. These match the figures in the finding.",
+  "evidence": [
+    {"cell": "Durability!H29", "formula": "=N25"},
+    {"cell": "Durability!N2", "value": "Ghana"},
+    {"cell": "Durability!O2", "value": "Guinea"},
+    {"cell": "Durability!N25", "value": 0.8467201214},
+    {"cell": "Durability!O25", "value": 0.8494875201}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
