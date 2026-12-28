@@ -10,9 +10,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | large | `Main CEA!C65:D65, Main CEA!C71:D72` | [The counterfactual scenario covers one year less than the intervention scenario: its scale-up starts C36 = 1 year late and row 65 shortens its later period to 4 years, but the year before its scale-up, when women are sti](#main-cea-c65-counterfactual-drops-delay-year) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | large | `Main CEA!C50:D50, Main CEA!C68:D68` | [The expected number of women screened after scale-up weights full-scale screening by the chance the dual test is adopted and sustained and current screening by the chance it is not adopted, but gives nothing to the case ](#main-cea-c50-unsustained-branch-missing) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | unknown | `Treatment effects!C16` | [C16 compounds the 1.6% probability for the whole first-visit-to-delivery interval once per month over 24 months without converting its time base.](#treatment-effects-c16-interval-treated-as-month) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Main CEA!C50:D50` | [C50:D50, the women screened in the years after the grant, multiply the annual figure by row 41 (duration of the grant period) and not by row 37 (number of years beyond the grant period that are modelled), which the match](#main-cea-c50-uses-grant-duration) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Main CEA!C82:D82, Summary CEA!B27:C27` | [Both models apply the full 33% later-pregnancy multiplier although the cited calculation discounts that intermediate estimate for reinfection, as the local Treatment effects tab says to do.](#main-cea-c82-drops-reinfection-adjustment) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | unknown | `Treatment effects!C16` | [C16 compounds the 1.6% probability for the whole first-visit-to-delivery interval once per month over 24 months without converting its time base.](#treatment-effects-c16-interval-treated-as-month) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Treatment effects!C20` | [C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.](#treatment-effects-c20-fixed-test-performance) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -75,6 +75,28 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** Found independently comparing rows 50 and 68 while reconstructing the time horizon. The complement of adoption alone excludes adopters who later discontinue. E35 describes a return to HIV-only procurement as one risk and E51 explicitly allows ongoing treatment without dual testing. Neither says all pre-existing screening stops. With adoption certain and continuation zero in both countries, C50:D50 collapse to zero despite substantial baseline screening. A precise fallback rate is uncertain, but returning to baseline is consistent with the other failure branch.
 
+### treatment-effects-c16-interval-treated-as-month
+
+**Confirmed once** · category `unit-mismatch` · impact `unknown` · author confidence `medium` · cells `Treatment effects!C16`
+
+**Claim.** C16 compounds the 1.6% probability for the whole first-visit-to-delivery interval once per month over 24 months without converting its time base.
+
+**Evidence.**
+
+- `Treatment effects!B15`: `value 'Rate of reinfection by partner after initial syphilis treatment before birth'`
+- `Treatment effects!C15`: `=AVERAGE(0.4%,2.8%)`
+- `Treatment effects!B16`: `value 'Rate of reinfection of mom by partner before next birth'`
+- `Treatment effects!C16`: `=1-(1-C15)^24`
+- `Treatment effects!D16`: `value 'Rough calculation extrapolating from the rate of reinfection between treatment and birth. Assuming 24 months between treatment and next birth after this one. This is used to estimate the benefit to subsequent pregnancies of treating the current pregnancy.'`
+
+**Expected.** Specify the duration of the observation interval and convert the 24-month horizon to the same units before compounding. For an interval of m months the exponent under the same constant-risk approximation would be 24/m.
+
+**Explanation.** The D15 note defines the proxy as the fraction testing negative at first antenatal visit and positive at delivery. C15 simply averages the quoted endpoints. It has no conversion to a monthly probability. D16 specifies 24 months, yet the exponent treats that as 24 full exposure intervals. Describing the extrapolation as rough does not supply a one-month interval. The Liberia workbook repeats the construction, but neither supplies an estimate of the elapsed time in the source data. The mismatch can be identified without prescribing that parameter.
+
+**Impact basis.** Recalc under illustrative three- and six-month source intervals (not estimates) gives C16 of 0.1210568467 and 0.06248031846 respectively, versus 0.3209803188 with the implicit one-month interval. No formula currently reads C16, so correcting its units alone leaves Main CEA!B2 at 29.04817878. The size of the change to the displayed probability depends on the missing interval.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** C15 is the average of 0.4% and 2.8%, and the note on D15 says what those are: the share of women who test negative at their first antenatal visit and positive at delivery, that is, the chance of becoming infected over the whole stretch from first visit to delivery. C16 then extrapolates to the next birth with =1-(1-C15)^24, and D16 explains the 24 as '24 months between treatment and next birth'. Raising one-minus-the-rate to the 24th power treats 1.6% as a monthly rate. It is a rate per first-visit-to-delivery interval, which lasts several months, so the exponent should be 24 divided by that interval's length in months; only an interval of one month would make the formula right. The result, 32%, is therefore too high, by a factor that depends on the interval (the workbook does not give it). I looked for anything that would make the number a monthly rate and found nothing in the notes. On what depends on it: trace.py shows nothing reads C16, and although D16 says the figure is used for the benefit to subsequent pregnancies, the factor the model actually uses for that (Main CEA!C82, typed 0.33) comes from the cited Liberia workbook's calculation (source 17ivGP0KAT, Assumptions rows 49 to 53), which is built from relapse and transmission assumptions and the fertility rate and does not use a reinfection rate at all. So the slip is confined to a displayed figure; I would record the impact as none on results, with the displayed probability wrong by an unknown amount.
+
 ### main-cea-c50-uses-grant-duration
 
 **Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Main CEA!C50:D50`
@@ -125,26 +147,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** I followed the unconsumed C16 through the workbook cited at Main CEA A82. Whence confirms the 0.33 is a rounded copy of Liberia Assumptions C53. Its formula includes fertility, stage of untreated infection and relative risk, with no allowance for reinfection after treatment. In that same source Benefits C29 copies the estimate and C30:C33 then multiply it by one minus Treatment effects C16. This model instead multiplies each outcome directly by 1 plus 0.33. D15 and D16 specifically say reinfection is used for subsequent pregnancies only. There is no corresponding term in either local calculation and no explanation for omitting it. This concerns the missing step after the faithful copy.
 
 **Impact basis.** Isolating the wiring, I set Main CEA C82:D82 to =0.33*(1-'Treatment effects'!$C$16) and linked Summary CEA B27:C27 to the corresponding main cells. With the published C16 this gives 0.2240764948. Main CEA B2 and Summary CEA B52 move from 29.04817878 to 26.60916404 (-8.40%), C2 from 30.273944 to 27.73730473, D2 from 27.9827803 to 25.6286179 and B122 from 977.2979858 to 1061.866907. The magnitude is conditional on the separate C16 interval issue. As a sensitivity check, using a four-month source interval instead gives C16 = 0.09224094323 and B2 = 28.34727281.
-
-### treatment-effects-c16-interval-treated-as-month
-
-**Unreviewed** · category `unit-mismatch` · impact `unknown` · author confidence `medium` · cells `Treatment effects!C16`
-
-**Claim.** C16 compounds the 1.6% probability for the whole first-visit-to-delivery interval once per month over 24 months without converting its time base.
-
-**Evidence.**
-
-- `Treatment effects!B15`: `value 'Rate of reinfection by partner after initial syphilis treatment before birth'`
-- `Treatment effects!C15`: `=AVERAGE(0.4%,2.8%)`
-- `Treatment effects!B16`: `value 'Rate of reinfection of mom by partner before next birth'`
-- `Treatment effects!C16`: `=1-(1-C15)^24`
-- `Treatment effects!D16`: `value 'Rough calculation extrapolating from the rate of reinfection between treatment and birth. Assuming 24 months between treatment and next birth after this one. This is used to estimate the benefit to subsequent pregnancies of treating the current pregnancy.'`
-
-**Expected.** Specify the duration of the observation interval and convert the 24-month horizon to the same units before compounding. For an interval of m months the exponent under the same constant-risk approximation would be 24/m.
-
-**Explanation.** The D15 note defines the proxy as the fraction testing negative at first antenatal visit and positive at delivery. C15 simply averages the quoted endpoints. It has no conversion to a monthly probability. D16 specifies 24 months, yet the exponent treats that as 24 full exposure intervals. Describing the extrapolation as rough does not supply a one-month interval. The Liberia workbook repeats the construction, but neither supplies an estimate of the elapsed time in the source data. The mismatch can be identified without prescribing that parameter.
-
-**Impact basis.** Recalc under illustrative three- and six-month source intervals (not estimates) gives C16 of 0.1210568467 and 0.06248031846 respectively, versus 0.3209803188 with the implicit one-month interval. No formula currently reads C16, so correcting its units alone leaves Main CEA!B2 at 29.04817878. The size of the change to the displayed probability depends on the missing interval.
 
 ### treatment-effects-c20-fixed-test-performance
 
