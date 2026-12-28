@@ -1,0 +1,134 @@
+{
+  "id": "full-cea-b76-pooled-screening-applied-to-states",
+  "snapshot": "202ac2ca19d9",
+  "unit": "full-cea-r0048-r0096",
+  "category": "wrong-reference",
+  "cells": [
+    "Full CEA!B76:D77",
+    "Full CEA!B79:D80"
+  ],
+  "claim": "Both states use the pilot-wide conditional screening probabilities, so when their prevalence or screen-positive rates differ the state counts in rows 89–95 no longer reproduce their own inputs.",
+  "evidence": [
+    {
+      "cell": "Full CEA!C75",
+      "value": 0.02
+    },
+    {
+      "cell": "Full CEA!D75",
+      "value": 0.02
+    },
+    {
+      "cell": "Full CEA!C76",
+      "formula": "='Symptom-based screening'!$B$12"
+    },
+    {
+      "cell": "Full CEA!D76",
+      "formula": "='Symptom-based screening'!$B$12"
+    },
+    {
+      "cell": "Full CEA!C77",
+      "formula": "='Symptom-based screening'!$B$13"
+    },
+    {
+      "cell": "Full CEA!D79",
+      "formula": "='Symptom-based screening'!$B$14"
+    },
+    {
+      "cell": "Full CEA!D80",
+      "formula": "='Symptom-based screening'!$B$15"
+    },
+    {
+      "cell": "Full CEA!C86",
+      "value": 0.051
+    },
+    {
+      "cell": "Full CEA!C88",
+      "formula": "=C69*(1-C86)"
+    },
+    {
+      "cell": "Full CEA!C90",
+      "formula": "=C88*C76"
+    },
+    {
+      "cell": "Full CEA!C95",
+      "formula": "=C93*C77"
+    },
+    {
+      "cell": "Full CEA!D174",
+      "formula": "=D60*D75*(1-D99)*D164"
+    },
+    {
+      "cell": "Symptom-based screening!B2",
+      "formula": "='Full CEA'!B86"
+    },
+    {
+      "cell": "Symptom-based screening!B5",
+      "formula": "='Full CEA'!B75"
+    },
+    {
+      "cell": "Symptom-based screening!B7",
+      "formula": "='Full CEA'!B78"
+    },
+    {
+      "cell": "Symptom-based screening!B9",
+      "value": 0.8
+    },
+    {
+      "cell": "Symptom-based screening!B12",
+      "formula": "=F8/H8"
+    },
+    {
+      "cell": "Symptom-based screening!B13",
+      "formula": "=F7/H7"
+    },
+    {
+      "cell": "Symptom-based screening!I8",
+      "formula": "=I9/G9*G8"
+    }
+  ],
+  "expected": "Apply the screening table's conditional probability calculations to each state's rows 75, 78 and 86 using the shared sensitivity. Derive column B from combined case counts divided by the relevant combined positive or negative count.",
+  "proposed_fix": [
+    {
+      "cell": "Full CEA!C76:D76",
+      "formula": "=C75*(1-'Symptom-based screening'!$B$9)/(1-C86)"
+    },
+    {
+      "cell": "Full CEA!B76",
+      "formula": "=B90/B88"
+    },
+    {
+      "cell": "Full CEA!C77:D77",
+      "formula": "=C75*'Symptom-based screening'!$B$9/C86"
+    },
+    {
+      "cell": "Full CEA!B77",
+      "formula": "=B95/B93"
+    },
+    {
+      "cell": "Full CEA!C79:D79",
+      "formula": "=(1-C76)*C78/(1-C75)"
+    },
+    {
+      "cell": "Full CEA!B79",
+      "formula": "=B89/B88"
+    },
+    {
+      "cell": "Full CEA!C80:D80",
+      "formula": "=(1-C77)*C78/(1-C75)"
+    },
+    {
+      "cell": "Full CEA!B80",
+      "formula": "=B94/B93"
+    }
+  ],
+  "explanation": "The screening sheet reads B75, B78 and B86 and returns a single table to both C and D. The common estimates are intentional today, but there are separate state inputs. The reach and positive count formulas use those inputs by state, as do the prevalence checks in rows 174–176. In particular, rows 90+95 should equal row 69 times row 75 in each state whatever the test sensitivity. With only Bihar at 3%, those two rows imply 1724.52 people with disease in Bihar versus 2252.07 required by C69*C75. Uttar Pradesh receives the balance despite an unchanged D75. Pooled estimates make sense for B, but cannot both give the stated state-level prevalence. The proposed formulas retain the tab's allocation of non-active infections among contacts without active disease. The pooled conditional probabilities are then ratios of the combined counts.",
+  "impact": {
+    "size": "latent",
+    "basis": "With the current common inputs, recalc leaves B276:D276 at 7.573192409, 8.056986588 and 7.301418937, B281:D281 at 5173.231378, 4861.621356 and 5366.463189. Changing only C75 to 0.03 gives B276:D276 of 7.851412873, 8.293063884 and 7.603301797 as written versus 7.858832763, 8.851579751 and 7.301422742 with state formulas. C90+C95 then equals 450.414+1801.656 and D90+D95 stays 709.896+2839.584. Separately changing just D86 to 0.06 shifts C95 from 1201.104 to 1068.584278 as written and leaves it 1201.104 after correction."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
