@@ -1,0 +1,81 @@
+{
+  "id": "acm-triangulation-h41-implied-efficacy-omits-coverage",
+  "snapshot": "16baacf0cc30",
+  "unit": "acm-triangulation-r0001-r0044",
+  "category": "logic-slip",
+  "cells": [
+    "ACM Triangulation!H41:H44"
+  ],
+  "claim": "The 'Implied efficacy' column backs efficacy out of the observed fall in all-cause mortality by dividing by the malaria share and the indirect-deaths factor only. The expected effect beside it is built from four factors, including first-dose coverage, so the inverse leaves coverage out and the result is efficacy times coverage, not the efficacy among vaccinated children that column D holds.",
+  "evidence": [
+    {
+      "cell": "ACM Triangulation!D40",
+      "value": "vaccine efficacy in vaccinated children in the period 5 years following vaccination (given dropout rates)"
+    },
+    {
+      "cell": "ACM Triangulation!E40",
+      "value": "first dose vaccine coverage"
+    },
+    {
+      "cell": "ACM Triangulation!F40",
+      "value": "expected all-cause mortality effects in total pop"
+    },
+    {
+      "cell": "ACM Triangulation!G40",
+      "value": "Observed ACM effects"
+    },
+    {
+      "cell": "ACM Triangulation!H40",
+      "value": "Implied efficacy"
+    },
+    {
+      "cell": "ACM Triangulation!F41",
+      "formula": "=B41*C41*D41*E41"
+    },
+    {
+      "cell": "ACM Triangulation!H41",
+      "formula": "=G41/(B41*C41)"
+    },
+    {
+      "cell": "ACM Triangulation!H44",
+      "formula": "=G44/(B44*C44)"
+    },
+    {
+      "cell": "ACM Triangulation!E44",
+      "value": 0.828
+    },
+    {
+      "cell": "ACM Triangulation!H44",
+      "value": 0.5128280517
+    }
+  ],
+  "expected": "=G41/(B41*C41*E41), and likewise in rows 42 to 44, so that the implied figure can be set against column D.",
+  "proposed_fix": [
+    {
+      "cell": "ACM Triangulation!H41",
+      "formula": "=G41/(B41*C41*E41)"
+    },
+    {
+      "cell": "ACM Triangulation!H42",
+      "formula": "=G42/(B42*C42*E42)"
+    },
+    {
+      "cell": "ACM Triangulation!H43",
+      "formula": "=G43/(B43*C43*E43)"
+    },
+    {
+      "cell": "ACM Triangulation!H44",
+      "formula": "=G44/(B44*C44*E44)"
+    }
+  ],
+  "explanation": "The table sets what the model would predict for all-cause mortality in the pilot countries against what the pilot evaluation observed. The prediction in column F is the product of four things: the share of deaths at 1 to 59 months due to malaria, a factor for indirect deaths, the vaccine's efficacy in vaccinated children, and first-dose coverage; its heading says it is the effect 'in total pop'. The observed effects in column G are also population-level results (13.2% overall). Column H turns the comparison round: what efficacy would the observed effect imply? Solving F's own formula for efficacy gives the observed effect divided by the other three factors. The formula divides by only two of them and leaves out coverage. With overall coverage of 82.8%, the implied efficacy among vaccinated children is 62%, not the 51% shown (Ghana 63% not 54%, Kenya 36% not 30%, Malawi 87% not 64%). As written, column H is comparable with efficacy times coverage (24% overall), not with the 29% in column D that a reader would naturally set it against. Either way the gap between the observed and the modelled effect is understated by the coverage factor. Nothing reads the tab.",
+  "impact": {
+    "size": "none",
+    "basis": "The README says no formula elsewhere reads this tab, and trace.py shows nothing reads H41:H44. By hand from the stored values, H41:H44 go from 0.543, 0.298, 0.641, 0.513 to 0.634, 0.361, 0.869, 0.619 with coverage in the divisor."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
