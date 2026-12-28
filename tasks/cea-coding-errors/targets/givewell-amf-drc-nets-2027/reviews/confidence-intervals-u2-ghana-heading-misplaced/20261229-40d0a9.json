@@ -1,0 +1,33 @@
+{
+  "finding": "confidence-intervals-u2-ghana-heading-misplaced",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while checking the adjacent province blocks. The V5 result disguises the shifted header because it links directly to Main CEA. The Ghana estimates lower down instead select the first of three columns for the name. Trace shows V27 matches empty U2 with empty U3, even though V2 says Ghana. The neighbouring Guinea block uses X2 correctly. Supplying V2 as U2 restores all the estimates, including the copy in Sensitivity analysis.",
+  "impact_check": "recalc.py with U2 set to =V2 changes all 30 #N/A values in U27:W40 into numbers. U27:W27 become 18.20951133, 24.27934844 and 30.34918555. Sensitivity analysis P28 becomes 24.27934844 and Main CEA N239 stays at 6.263384155.",
+  "evidence": [
+    {
+      "cell": "Confidence intervals!V2",
+      "value": "Ghana"
+    },
+    {
+      "cell": "Confidence intervals!V5",
+      "formula": "='Main CEA'!N4"
+    },
+    {
+      "cell": "Confidence intervals!V27",
+      "formula": "=IF(U$3=\"\",INDEX('Simple CEA'!$H$7:$AI$41,MATCH($E27,'Simple CEA'!$E$7:$E$41,0),MATCH(U$2,'Simple CEA'!$H$2:$AI$2,0)),INDEX('Simple CEA'!$H$7:$AI$41,MATCH($E27,'Simple CEA'!$E$7:$E$41,0),MATCH(U$3,'Simple CEA'!$H$3:$AI$3,0)))"
+    },
+    {
+      "cell": "Confidence intervals!U27",
+      "formula": "=V27*(1+U9)"
+    },
+    {
+      "cell": "Sensitivity analysis!P28",
+      "formula": "='Confidence intervals'!V27"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

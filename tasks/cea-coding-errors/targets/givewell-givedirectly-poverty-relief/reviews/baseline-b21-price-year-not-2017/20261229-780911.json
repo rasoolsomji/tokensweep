@@ -1,0 +1,49 @@
+{
+  "finding": "baseline-b21-price-year-not-2017",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently from the unused row 12 and the two fixed-year MATCH calls. I checked whether growth already restates local money at a common price level. Uganda grows from 2019 at 2% for five years, even though its currency values are in 2009/10 prices. Rwanda uses the same rate starting in 2016 on January 2014 prices. The note on A15 frames growth as real gains by the poorest households. There is no bridge from those price bases to 2017. Country F13:F14 even use the price year for their own conversions. The ratios in row 22 cancel the shared numerator, but row 21 does not. The ad hoc adjustments may accommodate some of this gap, and a change in the PPP conversion factor alone does not measure domestic inflation.",
+  "impact_check": "recalc.py setting F12 to 2017 leaves F21 at 367.9725151 and New CEA F66 at 2.748384361. For a sensitivity only, dividing B16 by 1.10 and multiplying F16 by 1.10, with all row 35 factors fixed, moves New CEA B66 from 2.598077218 to 2.801907905 (+7.85%), F66 from 2.748384361 to 2.554218583 (-7.06%) and B68 from 3.259245046 to 3.257205618. The opposing effects nearly cancel in that example. The required price indices are absent.",
+  "evidence": [
+    {
+      "cell": "Baseline!F11",
+      "value": 2019
+    },
+    {
+      "cell": "Baseline!F12",
+      "value": 2010
+    },
+    {
+      "cell": "Baseline!F14",
+      "formula": "=2024-F11"
+    },
+    {
+      "cell": "Baseline!F15",
+      "value": 0.02
+    },
+    {
+      "cell": "Baseline!F16",
+      "formula": "=F10*(1+F15)^F14"
+    },
+    {
+      "cell": "Baseline!F19",
+      "formula": "=INDEX(WB!$E$4:$BO$8,MATCH(F$2,WB!$A$4:$A$8,0),MATCH(2017,WB!$E$3:$BO$3,0))"
+    },
+    {
+      "cell": "Baseline!F21",
+      "formula": "=F16/F19"
+    },
+    {
+      "cell": "Baseline!F36",
+      "formula": "=F33*F35"
+    },
+    {
+      "cell": "Country!F14",
+      "formula": "=F12/835.65"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
