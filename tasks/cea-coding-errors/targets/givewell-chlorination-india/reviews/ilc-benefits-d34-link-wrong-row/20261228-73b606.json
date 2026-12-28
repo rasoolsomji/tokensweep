@@ -1,0 +1,25 @@
+{
+  "finding": "ilc-benefits-d34-link-wrong-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I noticed this independently while auditing Inputs rows 163 to 209 (unit inputs-r0163-r0209), before looking at the filed findings, when I read the ILC benefits rows that use those inputs. The label formula in D34 takes its text from External validity!E41 (the morbidity adjustment) but builds its link from the address of External validity!E42 (the under-five mortality adjustment). The values in the row, G34:AI34, read External validity row 41, and row 34 sits in the morbidity section, so the text is right and the link target is one row off. Every other label of this kind that I read on the tab (rows 3 to 5, 8 to 10, 12, 14, 16, 20 to 22, 24, 26, 28, 32, 33, 36, 38, 42 to 45, 48, 49) names the same cell in both arguments; D10 builds the same link to E42 with E42 as its text, which suggests D34 was copied from it and only the text argument was changed. No note explains it. Nothing is calculated from the label, so an impact of none is right.",
+  "impact_check": "No recalculation is possible or needed: the label uses a custom function that recalc.py does not evaluate, and trace.py shows ILC benefits!D34 read by 0 cells. Only the link target of the label would change.",
+  "evidence": [
+    {
+      "cell": "ILC benefits!D34",
+      "formula": "=HYPERLINK(buildUrl(CELL(\"address\", 'External validity'!E42)), 'External validity'!E41)"
+    },
+    {
+      "cell": "ILC benefits!H34",
+      "formula": "='External validity'!I41"
+    },
+    {
+      "cell": "ILC benefits!D10",
+      "formula": "=HYPERLINK(buildUrl(CELL(\"address\", 'External validity'!E42)), 'External validity'!E42)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

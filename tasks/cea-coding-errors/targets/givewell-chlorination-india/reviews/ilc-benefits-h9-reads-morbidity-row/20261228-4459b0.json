@@ -1,0 +1,29 @@
+{
+  "finding": "ilc-benefits-h9-reads-morbidity-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I came across this independently while auditing Inputs rows 163 to 209 (unit inputs-r0163-r0209), before looking at the filed findings, when I followed what reads Inputs!H208. ILC benefits!G9 reads Inputs!H208 and the row's label is built from Inputs!E208, but the state cells H9:AI9 read Inputs row 218, the adjustment in the morbidity section that row 33 also reads. Row 9 is the only row among those I read on this tab (2 to 52) whose overall cell and state cells point at different Inputs rows. Nothing calculates from H9:AI9: row 11 takes the adjustment from $G$9, and trace.py shows ILC benefits!I9 read by 0 cells. Inputs!I218:AJ218 hold the text '-', and Inputs!I208:AJ208 are empty, so the only visible effect of the correction is a blank where a dash is shown. I looked for a note on these cells and found none. Inputs row 218 carries the same label text as row 208 (a mislabel filed separately), which is a likely reason the wrong row was picked. The category and the impact of none are right.",
+  "impact_check": "recalc.py --set 'ILC benefits!H9:AI9==Inputs!I208': Main CEA!H2 2.552449208 -> 2.552449208, H3 5.237521931 -> 5.237521931, H4 6.880379686 -> 6.880379686, H5 6.968903481 -> 6.968903481, H6 21.63925431 -> 21.63925431; ILC benefits!H11 0.05119846272 -> 0.05119846272, I11 0.07391505332 -> 0.07391505332, J11 0.05346647584 -> 0.05346647584; H9, I9 and J9 change from '-' to empty.",
+  "evidence": [
+    {
+      "cell": "ILC benefits!G9",
+      "formula": "=Inputs!H208"
+    },
+    {
+      "cell": "ILC benefits!I9",
+      "formula": "=Inputs!J218"
+    },
+    {
+      "cell": "ILC benefits!H11",
+      "formula": "=$G$8*(1+$G$9)*(1+H10)"
+    },
+    {
+      "cell": "Inputs!I218",
+      "value": "-"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
