@@ -1,0 +1,34 @@
+{
+  "id": "children-vaccinated-h95-weighted-by-children",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "children-vaccinated-r0050-r0098",
+  "category": "wrong-reference",
+  "cells": ["Children vaccinated!H95:H98"],
+  "claim": "The 'Overall' cells of the four 'Share of grant costs going to children who receive ...' rows (H95:H98) average the countries' shares with the number of children vaccinated (row 66) as weights, where a share of grant costs across countries needs the grant budget (row 63) as weights; Simple CEA!AM7 and AN7 make the same split with the grant budget as weights and get a different figure (27.07% of the grant for children with 1 or 2 doses, against 26.97% from H95+H96).",
+  "evidence": [
+    {"cell": "Children vaccinated!H95", "formula": "=SUMPRODUCT(I95:AK95,I$66:AK$66)/SUM(I$66:AK$66)"},
+    {"cell": "Children vaccinated!H98", "formula": "=SUMPRODUCT(I98:AK98,I$66:AK$66)/SUM(I$66:AK$66)"},
+    {"cell": "Children vaccinated!I95", "formula": "=(I82-I83)/I$86"},
+    {"cell": "Children vaccinated!I67", "formula": "=I63/I66"},
+    {"cell": "Children vaccinated!P67", "value": 2.325112664},
+    {"cell": "Children vaccinated!L67", "value": 13.91529672},
+    {"cell": "Children vaccinated!H95", "value": 0.1056800315},
+    {"cell": "Children vaccinated!H96", "value": 0.1639900389},
+    {"cell": "Simple CEA!AM7", "value": 62133369.42},
+    {"cell": "Simple CEA!AL7", "value": 229493627.1}
+  ],
+  "expected": "H95:H98 should weight each country's share by its grant budget, row 63 of the same tab ('Grant budget including indirect costs and research costs'), so that the Overall column gives the share of the whole grant's cost and agrees with the split in Simple CEA!AM7:AN7.",
+  "proposed_fix": [
+    {"cell": "Children vaccinated!H95:H98", "formula": "=SUMPRODUCT(I95:AK95,I$63:AK$63)/SUM(I$63:AK$63)"}
+  ],
+  "explanation": "Rows 95 to 98 sit under the heading 'Share of costs by doses received (illustrative)' and are labelled 'Share of grant costs going to children who receive only 1 dose' (and only 2, only 3, 4). In the country columns each cell is the doses given to children who stop at that dose count divided by the country's total doses (I95 is =(I82-I83)/I$86), which is that country's share of its own grant cost; the four add up to 1 in every column. The 'Overall' cell in column H then has to combine 29 shares of 29 different budgets. A share of cost is combined across countries by weighting with cost, but H95:H98 weight with I$66:AK$66, 'Total additional children vaccinated if we make the grant (at least one dose)'. Children are not proportional to cost here: the cost per child vaccinated in row 67 (=I63/I66) runs from 2.33 in column P to 13.92 in column L, so the countries where a child is cheap are given several times too much weight. The workbook itself shows what was meant: Simple CEA row 7 ('Grant size') splits the grant between children who get 1 or 2 doses and those who get 3 or 4 by multiplying these same rows by the grant in each country (AM7 sums rows 95 and 96 times CEA row 21, AN7 rows 97 and 98 times CEA row 21, and CEA row 21 reads Inputs row 61, the row that Children vaccinated row 63 reads). AM7 divided by AL7 is 62133369.42/229493627.1 = 27.07%, while H95+H96 is 26.97%. With the proposed weights H95+H96 becomes 0.1066091417+0.1641320122 = 27.07%, the Simple CEA figure. Looked for an innocent explanation: there is no note on any cell of rows 50 to 98; the sister model (givewell-malaria-vaccine-delivery, Children vaccinated) has no such section and no Overall cell to compare; weighting by doses (row 86) would be the other defensible choice and gives yet another set of figures (H95 0.1046168584), so the children weights match neither reading of the label. The section is marked illustrative and nothing reads H95:H98, so this is a wrong figure on display only, and at the cells' whole-percent format the four cells show the same 11%, 16%, 36% and 37% before and after.",
+  "impact": {
+    "size": "none",
+    "basis": "No result moves: trace.py shows nothing reads H95:H98. recalc.py with H95:H98 set to =SUMPRODUCT(I95:AK95,I$63:AK$63)/SUM(I$63:AK$63): H95 0.1056800315 -> 0.1066091417 (+0.879%), H96 0.1639900389 -> 0.1641320122 (+0.0866%), H97 0.3606468305 -> 0.360330534 (-0.0877%), H98 0.3696830992 -> 0.3689283121 (-0.204%); CEA!H5 stays 10.38130652 and Simple CEA!AM7, AN7, AM8 and AN8 are unchanged. Only the four displayed cells themselves change, by less than 1% of their value."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
