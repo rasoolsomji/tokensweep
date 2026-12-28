@@ -1,0 +1,26 @@
+{
+  "finding": "treatment-effects-c16-interval-treated-as-month",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "This record corrects one statement in my earlier review of this finding (the review dated 20261228 by the same model); the verdict is unchanged. There I wrote that the cited Liberia workbook (source 17ivGP0KAT) 'does not use a reinfection rate at all'. That was wrong: I had read only its Assumptions rows 49 to 53. Its Benefits tab multiplies the benefit to later pregnancies by one minus the reinfection rate: Benefits!C30:C33 are =C23*C$29*(1-'Treatment effects'!$C$16) and so on. So in the source the figure in Treatment effects!C16 does reach the results. In this workbook it does not, because nothing reads C16 here (trace.py) and Main CEA!C82 is a typed 0.33 with no reinfection term, which is the subject of the separate finding main-cea-c82-drops-reinfection-adjustment. The slip itself is as I described before: C15 is a rate per interval from first antenatal visit to delivery and C16 compounds it 24 times as if it were monthly. What changes is the consequence: the wrong 32% is not confined to a displayed figure in principle. If the reinfection term were restored in row 82 as that other finding proposes, the overstated 32% would be carried into the results, so the two should be fixed together.",
+  "impact_check": "No number changes today, since nothing reads C16 in this workbook. In my recalc.py run for the other finding, setting Main CEA!C82:D82 and Summary CEA!B27:C27 to =0.33*(1-'Treatment effects'!$C$16) at the published 32% moved Main CEA!B2 from 29.04817878 to 26.60916404 (-8.4%); with a corrected, smaller reinfection probability the fall would be smaller. I did not run that combination.",
+  "evidence": [
+    {
+      "cell": "Treatment effects!C16",
+      "formula": "=1-(1-C15)^24"
+    },
+    {
+      "source": "17ivGP0KAT",
+      "cell": "Benefits!C30",
+      "formula": "=C23*C$29*(1-'Treatment effects'!$C$16)"
+    },
+    {
+      "cell": "Main CEA!C82",
+      "value": 0.33
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
