@@ -1,0 +1,53 @@
+{
+  "finding": "voi-b44-funding-odds-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Call the chance of funding the programme without a study p (row 14) and the yearly budget if funded F (row 27). Row 29 is F*(1-p) and row 28 is F*p; column F describes both as the change in funding 'conditional on updating' towards above or below the bar. Those are expected changes given the study's result: if the result is good, funding rises by F only in the (1-p) of cases where we would not have funded anyway, so on average by F*(1-p). The right weight for an expected change given the result is the probability of the result, rows 35 and 37. But rows 50 and 58 multiply by rows 39 and 40, which are the probabilities of an actual switch, (1-p) times row 35 and p times row 37. So (1-p) enters scenario 1 twice and p enters scenario 2 twice. Either pairing would be consistent (full budget F with the switch probability, or expected change with the result probability) and, as the finding says, they give the same answer; the tab mixes the two. I looked for an intended reading in which both factors belong, for example a partial funding decision made twice, and the tab describes none: row 41 puts all the 'no change' cases in a third scenario worth nothing, so rows 39 and 40 already carry the whole effect of the original decision. The strongest evidence is the workbook's own earlier version of this calculation, the hidden tab VOI3: it uses the same expected amounts (B25 is =B16, with B16 =B14-B15 and B15 =B14*B13) and weights them by the probability of the result alone (B29 is =B24*B28, with B24 =B23*(1-B20)). The scenario probabilities in rows 39 to 41 were added in the current tab without changing the amounts. Simple VOI rows 12 and 17 repeat the pattern. I audited rows 53 to 89 of this tab myself earlier and did not notice this.",
+  "impact_check": "My own recalc.py runs. Setting VOI!B44:D44 and B54:D54 to =B27 and Simple VOI!B12:D12 and B17:D17 to =B9: VOI!B69 347245.4514 -> 779489.7546, VOI!B89 and Simple VOI!B30 20.01515326 -> 34.95348148 (+74.6%). The alternative correction, leaving the amounts and setting VOI!B50:D50 to =B49*B35 and B58:D58 to =B57*B37, gives the same B69 and B89. 'Large' is right. The figure depends on the other VOI inputs as they stand, including the conditional means that another finding on this tab (voi-b55-conditional-means-fixed-ranges, mine) questions.",
+  "evidence": [
+    {
+      "cell": "VOI!B29",
+      "formula": "=B27-B28"
+    },
+    {
+      "cell": "VOI!B39",
+      "formula": "=(1-B14)*B35"
+    },
+    {
+      "cell": "VOI!B44",
+      "formula": "=B29"
+    },
+    {
+      "cell": "VOI!B50",
+      "formula": "=B49*B39"
+    },
+    {
+      "cell": "VOI!B40",
+      "formula": "=B14*B37"
+    },
+    {
+      "cell": "VOI!B54",
+      "formula": "=B28"
+    },
+    {
+      "cell": "VOI3!B16",
+      "formula": "=B14-B15"
+    },
+    {
+      "cell": "VOI3!B25",
+      "formula": "=B16"
+    },
+    {
+      "cell": "VOI3!B24",
+      "formula": "=B23*(1-B20)"
+    },
+    {
+      "cell": "VOI3!B29",
+      "formula": "=B24*B28"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

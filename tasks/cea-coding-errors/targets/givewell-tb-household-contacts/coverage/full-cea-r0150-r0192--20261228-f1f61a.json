@@ -1,0 +1,36 @@
+{
+  "unit": "full-cea-r0150-r0192",
+  "snapshot": "202ac2ca19d9",
+  "completed": true,
+  "checked": "Read every row 150:192 with its notes and traced each formula to the rows it reads (50 to 148 of the same tab, 'CFR estimation', 'Counterfactual TPT coverage'). Rows 151 to 154 (TB treatment among children without infection) follow the same construction as the parallel block for children with infection in rows 139 to 142: nobody who screens negative is offered treatment, those who screen positive are referred (row 98) and treated at the false-positive rate (1 minus row 104), and the counterfactual uses the care-seeking rate in row 100. The totals in rows 157 and 158 add the three groups' rows (140, 146, 152 and 142, 148, 154). Benefit rows: 182 multiplies the additional TPT starts among infected children by the progression risk, efficacy and the three adjustments; 183 and 184 split the averted cases by whether they would have been treated (row 99) and apply the fatality ratio, with treatment failure (1 minus row 171) for the treated; 186, 189 and 190 use the additional-enrolment rows 120, 148 and 142 that their labels name; 187, 191 and 192 are sums and a ratio over the right rows. The column B cells are sums of Bihar and Uttar Pradesh for counts and averages weighted by children reached (row 69) for rates. Readers: rows 187 and 191 feed row 194 and row 158 feeds the cost row 29, each in its own column. Sense-check rows 174 to 177 use the 2022 coverage in 'Counterfactual TPT coverage' row 10, column B for Bihar and C for Uttar Pradesh, which matches that tab's headers.",
+  "not_checked": "The typed parameters (rows 166 to 171) were compared with their notes only, not with the cited papers. Rows 178 to 180 show #REF! because they read a tab that is not in the public workbook (stated in the README); I could not check them. The 'CFR estimation' tab was read only as far as the cell row 164 takes (D9).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Full CEA!C190:D190",
+      "suspicion": "The TPT block counts deaths averted both among children who would have gone untreated (row 184) and among those who would have been treated unsuccessfully (row 183), but the parallel row 190 for children with infection who are put on TB treatment counts only the untreated share (1 minus row 99).",
+      "why_dismissed": "Too small to matter and possibly a deliberate simplification of a row worth under three deaths: adding the treated-unsuccessfully term in a recalc.py run moves B190 from 2.850530425 to 3.009741404 and the result B3 from 7.573192409 to 7.5743997 (+0.016%)."
+    },
+    {
+      "cells": "Full CEA!C186:D186",
+      "suspicion": "Children with TB disease who screen negative are counted as starting TPT (row 117) and also as seeking TB treatment on their own (row 145), so the small TPT benefit in row 186 may overlap with row 189.",
+      "why_dismissed": "A modelling approximation the notes on rows 117 and 145 describe; row 186 is about 12 deaths of 971."
+    },
+    {
+      "cells": "Full CEA!C178:D180",
+      "suspicion": "The sense-check rows return #REF!.",
+      "why_dismissed": "Known and stated in the README: they read a tab left out of the public workbook, and nothing reads them."
+    },
+    {
+      "cells": "Full CEA!C166:D166",
+      "suspicion": "59% and the 1.1 uplift are typed inside the formula.",
+      "why_dismissed": "Both are explained in the note on E166 and the row's source column."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
