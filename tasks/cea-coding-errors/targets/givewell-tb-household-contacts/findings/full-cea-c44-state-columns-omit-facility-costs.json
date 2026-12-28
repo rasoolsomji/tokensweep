@@ -1,0 +1,65 @@
+{
+  "id": "full-cea-c44-state-columns-omit-facility-costs",
+  "snapshot": "202ac2ca19d9",
+  "unit": "full-cea-r0001-r0046",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Full CEA!C44:D44"
+  ],
+  "claim": "In 'Cost per child reached, excl. implementer non-commodity costs', the pilot total (B44) adds the net facility-based costs in row 31 to the numerator and the two state columns (C44, D44) leave them out, so the combined figure is not the average of the two states it combines.",
+  "evidence": [
+    {
+      "cell": "Full CEA!A44",
+      "value": "Cost per child reached, excl. implementer non-commodity costs"
+    },
+    {
+      "cell": "Full CEA!B44",
+      "formula": "=(B18+B31+B38)/B69"
+    },
+    {
+      "cell": "Full CEA!C44",
+      "formula": "=(C18+C38)/C69"
+    },
+    {
+      "cell": "Full CEA!D44",
+      "formula": "=(D18+D38)/D69"
+    },
+    {
+      "cell": "Full CEA!A31",
+      "value": "Net additional facility-based costs"
+    },
+    {
+      "cell": "Full CEA!B45",
+      "formula": "=(B40)/B69"
+    },
+    {
+      "cell": "Full CEA!C45",
+      "formula": "=(C40)/C69"
+    },
+    {
+      "cell": "Full CEA!C40",
+      "formula": "=C23+C31+C37+C38"
+    }
+  ],
+  "expected": "The same numerator in all three columns. Since the row below (row 45, all costs) includes the facility-based costs in every column, the state columns should include them too: (C18+C31+C38)/C69.",
+  "proposed_fix": [
+    {
+      "cell": "Full CEA!C44",
+      "formula": "=(C18+C31+C38)/C69"
+    },
+    {
+      "cell": "Full CEA!D44",
+      "formula": "=(D18+D31+D38)/D69"
+    }
+  ],
+  "explanation": "Rows 44 to 46 give three costs per child reached, for the two states and for the pilot as a whole (column B, whose inputs are the sums of the two states). In rows 45 and 46 the three columns use one formula. In row 44 they do not: B44 is (B18+B31+B38)/B69, the implementer's TPT cost plus net facility-based costs plus the government's non-commodity cost, while C44 and D44 are (C18+C38)/C69, without the facility-based term. Column B's numerator and denominator are the two states added together, so with one formula B44 would be the child-weighted average of C44 and D44; as it stands it is 10.84 against a weighted average of 10.69. The label only says which cost is left out (the implementer's non-commodity costs), and facility-based costs are not that, so including them, as column B and row 45 do, fits the label. The row is marked 'for narrative / sense-checking purposes only' and nothing reads it, so no result depends on it; the figures a reader would quote for Bihar and Uttar Pradesh are slightly low.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads row 44, and Full CEA!B3 stays 7.573192409. With the facility-based term added to the state columns, my recalc.py run gives C44 12.14468282 -> 12.2381165 (+0.769%) and D44 10.07067103 -> 10.24630043 (+1.74%); B44 stays 10.83837244. Under the other reading (the term removed from column B instead), B44 would be 10.68717591 (-1.4%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
