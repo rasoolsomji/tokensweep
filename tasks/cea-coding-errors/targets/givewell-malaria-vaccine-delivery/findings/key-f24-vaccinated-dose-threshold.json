@@ -1,0 +1,92 @@
+{
+  "id": "key-f24-vaccinated-dose-threshold",
+  "snapshot": "16baacf0cc30",
+  "unit": "vaccine-efficacy-r0048-r0086",
+  "category": "label-mismatch",
+  "cells": [
+    "Key!F24"
+  ],
+  "claim": "The Key defines children vaccinated as those receiving at least three doses, but the CEA count and the efficacy weights include all children receiving at least one dose.",
+  "evidence": [
+    {
+      "cell": "Key!E24",
+      "value": "Children vaccinated"
+    },
+    {
+      "cell": "Key!F24",
+      "value": "Children that have received at least three doses of either vaccine. We believe that four doses offer better protection, but the majority of benefits come from the third dose."
+    },
+    {
+      "cell": "CEA!I12",
+      "formula": "='Children vaccinated'!I50"
+    },
+    {
+      "cell": "CEA!I14",
+      "formula": "='Vaccine efficacy'!I92"
+    },
+    {
+      "cell": "CEA!I15",
+      "formula": "=I12*I13*I14"
+    },
+    {
+      "cell": "Vaccine efficacy!E16",
+      "value": "Share of vaccinated children who will receive only 2 doses of the vaccine"
+    },
+    {
+      "cell": "Vaccine efficacy!E17",
+      "value": "Share of vaccinated children who will receive only 1 dose of the vaccine"
+    },
+    {
+      "cell": "Vaccine efficacy!I16",
+      "formula": "=I8*I9-(I15+I14)"
+    },
+    {
+      "cell": "Vaccine efficacy!I17",
+      "formula": "=I8-SUM(I14:I16)"
+    },
+    {
+      "cell": "Vaccine efficacy!I86",
+      "formula": "=SUMPRODUCT(I82:I85,I14:I17)"
+    },
+    {
+      "cell": "Children vaccinated!E50",
+      "value": "Total additional children vaccinated if we make the grant"
+    },
+    {
+      "cell": "Children vaccinated!E61",
+      "value": "% of vaccinated children who receive at least 1 dose"
+    },
+    {
+      "cell": "Children vaccinated!E63",
+      "value": "% of vaccinated children who receive at least 3 doses"
+    },
+    {
+      "cell": "Children vaccinated!I61",
+      "formula": "=I55"
+    },
+    {
+      "cell": "Children vaccinated!I63",
+      "formula": "=I55*I56*I57"
+    },
+    {
+      "cell": "Children vaccinated!I65",
+      "formula": "=I61*I$50"
+    },
+    {
+      "cell": "Children vaccinated!I67",
+      "formula": "=I63*I$50"
+    }
+  ],
+  "expected": "Define the modeled count as children receiving at least one dose, and distinguish it from the number completing the primary series.",
+  "proposed_fix": [],
+  "explanation": "I traced the four-, three-, two- and one-dose shares in row 86 to the denominator used for deaths averted. The E8 and E22 notes on Vaccine efficacy and Children vaccinated explicitly assume at least one dose. CEA row 12 uses the whole row 50 count. First doses equal that count and third doses are a subset. The efficacy calculation allows two doses to have a benefit and retains one-dose children with zero efficacy. If the count meant three or more, neither subgroup would belong in these weights.",
+  "impact": {
+    "size": "none",
+    "basis": "Key F24 has no readers. recalc.py for Burkina Faso shows Children vaccinated I50 and I65 both 70232.18455 vs I67 of 42994.31124. Vaccine efficacy I16 and I17 sum to 38.78% of the vaccinated cohort receiving fewer than three doses. Clarifying the definition leaves I86 at 0.1863884299 and CEA I39 at 12.19481623."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
