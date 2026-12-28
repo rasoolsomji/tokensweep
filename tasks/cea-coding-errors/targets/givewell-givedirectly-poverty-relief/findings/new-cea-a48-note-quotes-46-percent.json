@@ -1,0 +1,31 @@
+{
+  "id": "new-cea-a48-note-quotes-46-percent",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "new-cea-r0040-r0086",
+  "category": "label-mismatch",
+  "cells": [
+    "New CEA!A48"
+  ],
+  "claim": "The source note on row 48 ('% reduction in under 5 mortality due to transfer, unadjusted') quotes a 46% fall in under-5 mortality, but B48:F48 hold 0.45, the figure the Mortality tab sources to the published paper (Mortality!B5 and the quotation in C5); the note is out of step with the value it documents.",
+  "evidence": [
+    {"cell": "New CEA!A48", "value": "% reduction in under 5 mortality due to transfer, unadjusted"},
+    {"cell": "New CEA!B48", "value": 0.45},
+    {"cell": "New CEA!F48", "value": 0.45},
+    {"cell": "Mortality!B5", "value": 0.45},
+    {"cell": "Mortality!C5", "value": "\"Unconditional cash transfers (accounting for spillovers) lead to 48% fewer infant deaths before age one and 45% fewer child deaths before age five\", Walker et al. (2025), page 1"},
+    {"cell": "New CEA!B44", "formula": "=57/1000"},
+    {"cell": "Mortality!B4", "value": 0.057}
+  ],
+  "expected": "The note on A48 should quote the source of the 45% that the row uses (the sentence and paper cited in Mortality!C5), or say that 45% is the later figure and 46% the preliminary one. The values in B48:F48 should stay as they are.",
+  "proposed_fix": [],
+  "explanation": "Row 48 is a typed input, 0.45 in all five columns. Its only documentation is the note on A48, which in snapshot/notes reads: '“For U5MR, we estimate a decline of 26.7 deaths per 1000 births during 2015-17, representing a substantial 46% fall in U5MR relative to the control mean.” Egger et al. (2024), preliminary mortality results, page 8'. The quotation gives 46%, the cells hold 45%. The same quantity is entered once more in the workbook, in Mortality!B5 ('Reduction due to GD progam'), also as 0.45, and there the source text beside it (C5) quotes the published version of the study: 45% fewer child deaths before age five, Walker et al. (2025). So the value agrees with a source quoted in the workbook and the note on A48 is the side that is out of date: it still quotes the preliminary write-up. The figures inside the note point the same way: a decline of 26.7 per 1,000 that is 46% of the control mean implies a control mean of about 58 per 1,000, while row 44 and Mortality!B4 use 57. What I checked to rule out an innocent reading: the row cites no spreadsheet, and the one workbook in sources/ has no cell near 0.45 in its GiveDirectly or moral-weights tabs (the cells that round to 0.45 are in the AMF, Malaria Consortium, New Incentives, Sightsavers and counterfactual-spending tabs), so the value is not a copy of something else there; the Inputs and Sims tabs only look the value up from this row; no other note or label on rows 44 to 50 mentions 46% or explains a rounding to 45%. I cannot rule out that 45% was first chosen as a rounding of the preliminary 46%, but in either case the note and the number disagree and a reader who checks the note against the cell finds a different figure. Following the task's rule for a value that matches its source while its note does not, I file this on the note and do not propose changing the value.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of a cell note is concerned; no formula reads a note, so no number can change. For information, if the note's 46% were entered instead: recalc.py --set 'New CEA!B48:F48=0.46' gives New CEA!B66 2.598077218 -> 2.605528417 (+0.287%), D66 3.668493676 -> 3.680660335 (+0.332%, the largest), B68 3.259245046 -> 3.266666774 (+0.228%), and B69 111365.4741 -> 108944.4855 (-2.17%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
