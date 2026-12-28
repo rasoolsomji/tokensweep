@@ -1,0 +1,43 @@
+{
+  "unit": "iron-supplementation-trials-r0001-r0010",
+  "snapshot": "fe3176cec114",
+  "completed": true,
+  "checked": "Read the whole tab (rows 1 to 10) with its notes and recomputed all 38 formulas from the pasted GBD tables, by script. Column K: each trial's country, year and age group match exactly one 'Dietary iron deficiency' row and one 'All causes' row of the anemia table, and the ratio equals the stored value for the six trials that have one. Column M (which recalc.py cannot recompute): each formula names its own row's country, the 5-14 and under-5 age groups and the three causes; each of the six lookups matches one row of a table that holds a single year, sex and metric (rate); the ratio of sums equals the stored value in all seven rows. Column N is L times M. Row 10: the weights in column H total 1, and the four weighted averages equal the stored values. Reader: Iron supplementation CEA row 19 takes K10. Compared the layout with the Iron fortification trials tab, which led to the finding on the heading of column K.",
+  "not_checked": "The typed study details, risk ratios and weights (from Low et al. 2013) and the inflammation scores typed into columns L and O (from Petry et al. 2016) were not compared with the papers, which are not in sources/. Whether the pasted GBD tables match IHME's published figures was not checked.",
+  "findings": [
+    "iron-supplementation-trials-k1-all-ages-heading"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Iron supplementation trials!K2:K8",
+      "suspicion": "The ranges in the filter formulas start one row lower in each row (BC4:BC in row 2, BC10:BC in row 8), so a later row could miss data near the top of the table.",
+      "why_dismissed": "No effect: the rows each formula needs are far below the start (the earliest is row 67 of the table), and recomputing with the full range gives the same values. The fortification tab anchors the range; this one would only matter if the table were re-sorted."
+    },
+    {
+      "cells": "Iron supplementation trials!M6:M7",
+      "suspicion": "India's adjustment factor is above 1 (1.46), raising the inflammation score for older children.",
+      "why_dismissed": "It is what the pasted rates give: the three causes' combined YLD rate in India is higher at 5-14 than under 5. The method is described in the note on M1."
+    },
+    {
+      "cells": "Iron supplementation trials!M2:M8",
+      "suspicion": "The adjustment uses the 5-14 age group for every trial, including the two whose GBD age group in column G is 5 to 9.",
+      "why_dismissed": "The inflammation table holds only two age groups; a stated rough adjustment, and nothing reads N10."
+    },
+    {
+      "cells": "Iron supplementation trials!H6, K6",
+      "suspicion": "Gopaldas 1985 has weight 0 and a typed 0 share.",
+      "why_dismissed": "The trial has no weight in the cited analysis, so its row drops out of every weighted average."
+    },
+    {
+      "cells": "Iron supplementation trials!L10, N10, O10",
+      "suspicion": "Three of the weighted averages are read by nothing.",
+      "why_dismissed": "Context figures; only K10 is used by the model."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
