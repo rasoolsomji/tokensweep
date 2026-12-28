@@ -1,0 +1,41 @@
+{
+  "finding": "treatment-change-a41-coverage-ages-mislabeled",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "B41 is B40/B39, and B39 is the caseload built from B38, labelled 'Population 6-59 months in LGAs where Taimaka currently operates', times the prevalence in B34, labelled 'Prevalence of SAM among children 6-59 months old'. So the coverage in B41 is measured against children aged 6-59 months, and its label says 1-59 months. B47 has the same shape with B45, 'Population 6-59 months in potential expansion LGAs', and B48 adds the government term to it; both labels also say 1-59 months. Row 43, which is B41 plus the same government term that B48 adds to B47, is labelled 6-59 months, so the tab is inconsistent with itself: of two rows computed the same way, one says 6-59 and the other 1-59. The 1-59 wording probably comes from the population rows above (rows 19 and 28 are 1-59 months before the conversion in row 29). The numbers are right for the 6-59 group and nothing changes with a relabel. Medium because the difference is one of five months at the bottom of the range and the authors may regard it as loose wording; but the labels do state an age range that the denominators do not use, beside a sibling row that states the right one.",
+  "impact_check": "No number changes with a relabel. From the snapshot: 15000 / 43997.23264 = 0.3409, the stored B41. I did not repeat the author's run.",
+  "evidence": [
+    {
+      "cell": "Treatment change!A41",
+      "value": "SAM coverage among children 1-59 months old in current LGAs, Taimaka only"
+    },
+    {
+      "cell": "Treatment change!B41",
+      "formula": "=B40/B39"
+    },
+    {
+      "cell": "Treatment change!B39",
+      "formula": "=B38*(B33+1)*B34"
+    },
+    {
+      "cell": "Treatment change!A38",
+      "value": "Population 6-59 months in LGAs where Taimaka currently operates"
+    },
+    {
+      "cell": "Treatment change!A43",
+      "value": "SAM coverage among children 6-59 months old in current LGAs, Taimaka and government"
+    },
+    {
+      "cell": "Treatment change!B43",
+      "formula": "=B41+B36*B42"
+    },
+    {
+      "cell": "Treatment change!B48",
+      "formula": "=B47+B36*B42"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
