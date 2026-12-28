@@ -1,0 +1,35 @@
+{
+  "id": "ors-main-cea-h198-typed-copy-of-inputs",
+  "snapshot": "1560cba359d8",
+  "unit": "ors-main-cea-r0146-r0195",
+  "category": "hardcoded-value",
+  "cells": ["ORS Main CEA!H198:H199", "ORS Main CEA!H195", "ORS Inputs!H139:H140", "ORS Inputs!H136"],
+  "claim": "ORS Main CEA!H198, H199 and H195 are typed copies of three leverage and funging inputs that ORS Inputs carries in H139, H140 and H136, instead of reading them as the neighbouring rows 188, 189, 193 and 194 do, so nothing reads those three inputs, and one pair disagrees: the model uses 0.005071 for the value of government spending (H198) where the inputs tab, with its source, says 0.005057 (H139).",
+  "evidence": [
+    {"cell": "ORS Main CEA!H198", "value": 0.005071},
+    {"cell": "ORS Inputs!H139", "value": 0.005057},
+    {"cell": "ORS Main CEA!H199", "value": 0.0154},
+    {"cell": "ORS Inputs!H140", "value": 0.0154},
+    {"cell": "ORS Main CEA!H195", "value": 0},
+    {"cell": "ORS Inputs!H136", "value": 0},
+    {"cell": "ORS Main CEA!H193", "formula": "='ORS Inputs'!H134"},
+    {"cell": "ORS Main CEA!H194", "formula": "='ORS Inputs'!H135"},
+    {"cell": "ORS Main CEA!I205", "formula": "=I203*$H198"},
+    {"cell": "ORS Main CEA!I215", "formula": "=I213*$H199"},
+    {"source": "1zl2r2tHhz", "cell": "Value of counterfactual spendin!F49", "value": 0.00505715056},
+    {"source": "18ROI6dRdK", "cell": "Value of counterfactual spendin!B42", "value": 0.005071038557}
+  ],
+  "expected": "H198, H199 and H195 should read 'ORS Inputs'!H139, H140 and H136, like the other inputs of this block, so that the value of government spending in use is the one the inputs tab documents (0.005057) and a change on the inputs tab reaches the model.",
+  "proposed_fix": [
+    {"cell": "ORS Main CEA!H198", "formula": "='ORS Inputs'!H139"},
+    {"cell": "ORS Main CEA!H199", "formula": "='ORS Inputs'!H140"},
+    {"cell": "ORS Main CEA!H195", "formula": "='ORS Inputs'!H136"}
+  ],
+  "explanation": "ORS Inputs has a block 'Leverage and funging adjustment' (rows 127 to 141) that mirrors the Main CEA's block: scenario probabilities (rows 130, 131), proportion of the program that would still occur (rows 134 to 136) and 'Counterfactual value of spending from other actors' (rows 139 to 141), each with a source in column AW. ORS Main CEA reads the first four of these (rows 188 and 189 read rows 130 and 131; H193 and H194 read H134 and H135). The next line of the same sub-block, H195 ('Scenario 3: Distributions would go unfunded'), is a typed 0, and the two counterfactual values just below it, H198 ('Counterfactual value per dollar spent by domestic governments') and H199 ('Counterfactual value per dollar spent by The Global Fund'), are typed as well. trace.py shows that no cell reads ORS Inputs!H136, H139 or H140, and that H198 and H199 are what rows 205 and 215 use. Two of the three pairs are equal today. The third is not: H198 is 0.005071, ORS Inputs!H139 ('Counterfactual value per dollar spent by domestic governments on immunization programs') is 0.005057. whence.py shows where each came from: 0.005057 matches the analysis that ORS Inputs!AX139 links (source 1zl2r2tHhz, F49, 0.00505715056, which is also the value in the vaccination model, source 1QMxEUilbd, Inputs!H321), while 0.005071 matches the older 2023 version of the same figure (source 18ROI6dRdK, 'Value of counterfactual spendin'!B42, 0.005071038557; both cells are labelled as the counterfactual value of government spending on malaria, VAS and immunization programs, and both are an 80%/10%/10% blend of the value of government health, education and social security spending). So neither is a typing slip; the model's own inputs tab holds the current, sourced figure and the calculation uses an older copy of it. The difference is 0.28%, more than a rounding or a small source revision, and it is the inputs-tab value that is cited. I do not claim the typed copies are wrong in themselves, only that these three cells were evidently meant to be fed from the inputs tab, as the rest of the block is, and are not. Unused rows elsewhere on ORS Inputs are labelled '(not currently used)' (rows 60 to 62, 64, 65); these are not. ORS Inputs!H141 (value per dollar spent by Gavi, 0.007) is also read by nothing, but the Main CEA has no Gavi row, so I leave it out. H195 is read by nothing either (Scenario 3's amounts in rows 224 and 225 are =0), so linking it changes no result; it is included because it is the same omission in the same block. This is the same kind of slip as the finding ors-main-cea-h55-typed-copies-of-inputs, on a different block of rows; I read that finding only after I had reached these cells.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with H198 =='ORS Inputs'!H139: H198 0.005071 -> 0.005057 (-0.276%); I253 35.81393208 -> 35.81351479 (-0.00117%), AE253 2.243882764 -> 2.243465477 (-0.0186%), I261 22.28192038 -> 22.28189483 (-0.000115%), AE261 1.517437204 -> 1.517411648 (-0.00168%). In a run with all three cells linked, watching I253:AU253, AE253 (FCT, the lowest multiple) was the largest relative change at -0.0186%, then AA253 at -0.015%; linking H199 and H195 added nothing to the H198 effect (I261 again -> 22.28189483), since those pairs are equal. A later revision of ORS Inputs!H139 or H140 would not reach the results at all."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
