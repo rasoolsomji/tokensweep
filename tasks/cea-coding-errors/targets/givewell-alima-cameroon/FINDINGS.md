@@ -13,10 +13,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Development effects estimate!E23` | [The weighted development benefit for the ANC column is a typed 0.04, while the other four columns of the row are weight times ratio; the ANC weight times its ratio is 0.2117 x 0.15 = 0.0318.](#development-effects-estimate-e23-typed-weighted-term) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Consultation type BOTEC!B37` | [The uplift for development effects, which is defined as a proportion of under-5 mortality benefit, is applied to over-5 deaths averted as well; the other two places that use it (Population level BOTEC and Simple CEA for ](#consultation-type-botec-b37-development-effects-on-over-5-deaths) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Development effects estimate!B24` | [The total of the five weighted development benefits in row 23 also adds cell F2, an empty cell in the unrelated table at the top of the tab.](#development-effects-estimate-b24-stray-f2-in-total) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Number treated sense check w hi!B40` | [The total labelled 'exc psycosocial and health education' sums rows 25 to 38, and row 38 is psychosocial care; the 724 psychosocial sessions are included in the total the label says excludes them.](#number-treated-sense-check-w-hi-b40-total-includes-psychosocial) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Number treated sense check w hi!B42` | [The 'discount for double counting' is a positive 28.4%, and the estimate of unique patients multiplies consultations by (100% + discount), so it comes out larger than the number of consultations (35,956 from 28,000) inst](#number-treated-sense-check-w-hi-b42-double-counting-discount-added) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `People treated BOTEC!A25:A26, People treated BOTEC!A28, Peop` | [In the over-5 block, rows 25 and 26 are labelled as being about under-5s, the notes in column D for rows 27 and 28 each describe the row above, and row 28's 'sense check' on under-5s sits among the over-5 steps and uses ](#people-treated-botec-a25-over-5-rows-labelled-under-5) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Simple CEA for CA!F12` | [F12 reports cost-effectiveness of 4–22 times the benchmark over the 1%–7% mortality range in E12, but the current D40 formula gives 3.40–18.53 times.](#simple-cea-for-ca-f12-sensitivity-range-outdated) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Number treated sense check w hi!B40` | [The total labelled 'exc psycosocial and health education' sums rows 25 to 38, and row 38 is psychosocial care; the 724 psychosocial sessions are included in the total the label says excludes them.](#number-treated-sense-check-w-hi-b40-total-includes-psychosocial) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Number treated sense check w hi!B42` | [The 'discount for double counting' is a positive 28.4%, and the estimate of unique patients multiplies consultations by (100% + discount), so it comes out larger than the number of consultations (35,956 from 28,000) inst](#number-treated-sense-check-w-hi-b42-double-counting-discount-added) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Consultation type BOTEC!H16` | ['Malaria as % total benefit' divides only the under-5 malaria row (H3) by all deaths averted, leaving out over-5 malaria (H11); the Simple CEA tab computes the same share with both rows and shows 10.6% where this cell sh](#consultation-type-botec-h16-malaria-share-under-5-only) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Sense checks % CE consutaltions!D11` | [The 'Deliveries' row takes its mortality reduction from 'Consultation type BOTEC'!E14, the 'Over-5 Antenatal' row (15%), not from either delivery row of that table (20% for the child in row 9, 40% for the mother in row 1](#sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Consultation type BOTEC!A43` | [Row 43 is labelled 'Units of value per dollar spent on ALIMA's program, from reductions in over-5 mortality', but the cell divides total adjusted value from neonatal, under-5 and over-5 deaths by the grant.](#consultation-type-botec-a43-label-says-over-5-mortality) | 0 confirm, 0 refute, 0 unclear |
@@ -162,6 +162,62 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The five columns B:F are the five comparison programs. Their weighted contributions add to 0.189666418 without F2. F2 has neither a value nor an assigned role in this calculation. The only other F-column contribution is already included at F23. I find no interpretation under which a new entry alongside the malaria beneficiary count in row 2 should affect this sum.
 
+### number-treated-sense-check-w-hi-b40-total-includes-psychosocial
+
+**Confirmed once** · category `range-error` · impact `latent` · author confidence `high` · cells `Number treated sense check w hi!B40`
+
+**Claim.** The total labelled 'exc psycosocial and health education' sums rows 25 to 38, and row 38 is psychosocial care; the 724 psychosocial sessions are included in the total the label says excludes them.
+
+**Evidence.**
+
+- `Number treated sense check w hi!A40`: `value 'Total number consultations, exc psycosocial and health education'`
+- `Number treated sense check w hi!B40`: `=sum(B25:B38)`
+- `Number treated sense check w hi!B40`: `value 28000`
+- `Number treated sense check w hi!A38`: `value 'Psychosocial care'`
+- `Number treated sense check w hi!B38`: `value 724`
+- `Number treated sense check w hi!A39`: `value 'Health education'`
+- `Number treated sense check w hi!A24`: `value 'Proportion of total visits, exc psychosocial and health education'`
+
+**Expected.** B40 should stop at row 37, =sum(B25:B37) = 27,276, so that neither psychosocial care (row 38) nor health education (row 39) is in the total.
+
+**Explanation.** Rows 25 to 39 list Mokolo's 2024 activity by type. The block heading, the total's label and the label of the cost-per-person row all say psychosocial care and health education are excluded. Health education (row 39) is outside the summed range, but psychosocial care (row 38) is inside it. The total is therefore 28,000 where the medical consultations alone come to 27,276, and every share in column C is taken over the larger figure (the column also shows a share for psychosocial care itself, 2.6%).
+
+**Impact basis.** The README says nothing reads this tab. Within it, recalc.py with B40 set to =sum(B25:B37) gives B40 28000 -> 27276 (-2.59%), the shares in column C up 2.65% (C25 0.1669285714 -> 0.1713594369) and the cost per person in B51 21.136747 -> 21.69778985.
+
+**Proposed fix.** `Number treated sense check w hi!B40` → `=sum(B25:B37)`
+
+> **Review (gpt-6): confirmed, high confidence.** I summed the seven M entries to 724 and traced them to B38 inside B40. The heading A24, total A40 and cost label A51 independently exclude these sessions and row 39. C38 currently presents a psychosocial share too. To keep the displayed included shares summing to one, suppress that share or clearly separate it as a comparison when shortening the sum. The current historical numbers are wrong even though the tab has no effect on the grant calculations.
+
+### number-treated-sense-check-w-hi-b42-double-counting-discount-added
+
+**Confirmed once** · category `sign-error` · impact `latent` · author confidence `high` · cells `Number treated sense check w hi!B42`
+
+**Claim.** The 'discount for double counting' is a positive 28.4%, and the estimate of unique patients multiplies consultations by (100% + discount), so it comes out larger than the number of consultations (35,956 from 28,000) instead of smaller (20,044).
+
+**Evidence.**
+
+- `Number treated sense check w hi!A41`: `value 'Discount for double counting'`
+- `Number treated sense check w hi!B41`: `=(100%-'Number treated estimate'!B16)`
+- `Number treated sense check w hi!B41`: `value 0.2841548962`
+- `Number treated sense check w hi!A42`: `value 'Estimated unique patients'`
+- `Number treated sense check w hi!B42`: `=B40*(100%+B41)`
+- `Number treated sense check w hi!B42`: `value 35956.33709`
+- `Number treated sense check w hi!B40`: `value 28000`
+- `Number treated estimate!A16`: `value 'Percent consutlations that represent unique beneficiaries'`
+- `Number treated sense check w hi!B51`: `=B49/B42`
+- `Number treated sense check w hi!B51`: `value 21.136747`
+- `Number treated sense check w hi!B52`: `value 36.61094276`
+
+**Expected.** B42 should be consultations less the discount: =B40*(100%-B41), which is B40 times the share of consultations that are unique beneficiaries, 28,000 x 0.716 = 20,044.
+
+**Explanation.** 'Number treated estimate'!B16 says 71.6% of consultations represent unique beneficiaries. B41 turns that into a discount of 28.4%, stored as a positive number. Elsewhere in the workbook discounts are stored as negative numbers and applied as (100% + x); B42 uses that form with a positive discount, so the 28.4% is added. Unique patients cannot exceed consultations. The error decides what the check shows: its purpose is to compare the cost per person implied by Mokolo's 2024 records (row 51) with the cost per person from the grant's projected numbers (row 52, 36.61 dollars). As written the historical figure is 21.14 dollars, which looks 42% cheaper than the projection; with the discount subtracted it is 37.92 dollars, within 4% of it.
+
+**Impact basis.** The README says nothing reads this tab. Within it, recalc.py with B42 set to =B40*(100%-B41) gives B42 35956.33709 -> 20043.66291 and B51 21.136747 -> 37.91722119, against 36.61094276 in B52. None of the four result cells changes.
+
+**Proposed fix.** `Number treated sense check w hi!B42` → `=B40*(100%-B41)`
+
+> **Review (gpt-6): confirmed, high confidence.** Found independently following B40 to B51. B42 gives more unique patients than visits. Number treated estimate!B16 is the retained share B15/B14, and B41 already takes its complement. Adding this complement makes the estimated patient count increase as repeat visits become more common. Subtracting it gives the original fraction. K12 in the supporting count is NA for over-five neonatal care and its exclusion does not explain the discrepancy.
+
 ### people-treated-botec-a25-over-5-rows-labelled-under-5
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `People treated BOTEC!A25:A26, People treated BOTEC!A28, People treated BOTEC!D27:D28`
@@ -216,58 +272,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Refreshing F12 leaves D40 at 7.956198039 and cannot affect any model formula. recalc.py setting D12 to 0.01, 0.07, 0.075 and 0.08375 separately gives D40 of 3.401182259, 18.53203053, 19.79293455 and 21.99951659 respectively. These runs test the display only.
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** I re-derived the claim from the snapshot without reading other reviews. Column F is headed 'CE over this range' and sits beside the typed ranges in column E, so F12 should be the result D40 takes when D12 is set to each end of '1% - 7%'. I set D12 to 0.01 and to 0.07 with recalc.py and got 3.40 and 18.53, against the displayed '4x - 22x'. I then looked for a reading that rescues 22x. (1) Rounding of the displayed range: the lower end can be reconciled (1.49% gives 4.64, so some value that displays as 1% gives 4x), but the upper end cannot (7.49% gives only 19.77). (2) The range might have been applied condition by condition in Consultation type BOTEC rather than to the average: setting D3:D10 there to 0.07 gives 19.28 in D40 and 15.18 in Consultation type BOTEC!B45, neither of which is 22. (3) There is no note on E4, F4 or row 12 (the tab's only note is on C40, about the benchmark), and the target's README says only that the ranges in columns E and F are typed; it names no sister model, and I did not look in the source workbooks, which cannot show what this workbook's D40 returns. So the upper end of F12 does not correspond to the current model under any reading I could find. I also ran both ends of the other eight ranges. Most agree with column F after rounding, but four ends are one whole multiple away (F11 upper: 9.59 against '9x'; F24 lower: 7.52 against '7x'; F25 lower: 7.52 against '7x'; F36 upper: 8.59 against '8x'), which suggests the whole column was typed when the best guess was a few percent lower than today's 7.96 and was not refreshed afterwards (rounding down instead does not fit either: it would give 4x for D13=0.25 and 9x for D34=0, against the displayed 5x and 10x). That supports the finding's category (a stale typed value) and means a refresh would best cover the whole column, but row 12 is the only one that is off by more than a rounding step, so the finding as filed stands. Its impact of none is right: F12 is text and nothing reads it. The proposed replacement of about 3x to 19x matches my runs.
-
-### number-treated-sense-check-w-hi-b40-total-includes-psychosocial
-
-**Unreviewed** · category `range-error` · impact `latent` · author confidence `high` · cells `Number treated sense check w hi!B40`
-
-**Claim.** The total labelled 'exc psycosocial and health education' sums rows 25 to 38, and row 38 is psychosocial care; the 724 psychosocial sessions are included in the total the label says excludes them.
-
-**Evidence.**
-
-- `Number treated sense check w hi!A40`: `value 'Total number consultations, exc psycosocial and health education'`
-- `Number treated sense check w hi!B40`: `=sum(B25:B38)`
-- `Number treated sense check w hi!B40`: `value 28000`
-- `Number treated sense check w hi!A38`: `value 'Psychosocial care'`
-- `Number treated sense check w hi!B38`: `value 724`
-- `Number treated sense check w hi!A39`: `value 'Health education'`
-- `Number treated sense check w hi!A24`: `value 'Proportion of total visits, exc psychosocial and health education'`
-
-**Expected.** B40 should stop at row 37, =sum(B25:B37) = 27,276, so that neither psychosocial care (row 38) nor health education (row 39) is in the total.
-
-**Explanation.** Rows 25 to 39 list Mokolo's 2024 activity by type. The block heading, the total's label and the label of the cost-per-person row all say psychosocial care and health education are excluded. Health education (row 39) is outside the summed range, but psychosocial care (row 38) is inside it. The total is therefore 28,000 where the medical consultations alone come to 27,276, and every share in column C is taken over the larger figure (the column also shows a share for psychosocial care itself, 2.6%).
-
-**Impact basis.** The README says nothing reads this tab. Within it, recalc.py with B40 set to =sum(B25:B37) gives B40 28000 -> 27276 (-2.59%), the shares in column C up 2.65% (C25 0.1669285714 -> 0.1713594369) and the cost per person in B51 21.136747 -> 21.69778985.
-
-**Proposed fix.** `Number treated sense check w hi!B40` → `=sum(B25:B37)`
-
-### number-treated-sense-check-w-hi-b42-double-counting-discount-added
-
-**Unreviewed** · category `sign-error` · impact `latent` · author confidence `high` · cells `Number treated sense check w hi!B42`
-
-**Claim.** The 'discount for double counting' is a positive 28.4%, and the estimate of unique patients multiplies consultations by (100% + discount), so it comes out larger than the number of consultations (35,956 from 28,000) instead of smaller (20,044).
-
-**Evidence.**
-
-- `Number treated sense check w hi!A41`: `value 'Discount for double counting'`
-- `Number treated sense check w hi!B41`: `=(100%-'Number treated estimate'!B16)`
-- `Number treated sense check w hi!B41`: `value 0.2841548962`
-- `Number treated sense check w hi!A42`: `value 'Estimated unique patients'`
-- `Number treated sense check w hi!B42`: `=B40*(100%+B41)`
-- `Number treated sense check w hi!B42`: `value 35956.33709`
-- `Number treated sense check w hi!B40`: `value 28000`
-- `Number treated estimate!A16`: `value 'Percent consutlations that represent unique beneficiaries'`
-- `Number treated sense check w hi!B51`: `=B49/B42`
-- `Number treated sense check w hi!B51`: `value 21.136747`
-- `Number treated sense check w hi!B52`: `value 36.61094276`
-
-**Expected.** B42 should be consultations less the discount: =B40*(100%-B41), which is B40 times the share of consultations that are unique beneficiaries, 28,000 x 0.716 = 20,044.
-
-**Explanation.** 'Number treated estimate'!B16 says 71.6% of consultations represent unique beneficiaries. B41 turns that into a discount of 28.4%, stored as a positive number. Elsewhere in the workbook discounts are stored as negative numbers and applied as (100% + x); B42 uses that form with a positive discount, so the 28.4% is added. Unique patients cannot exceed consultations. The error decides what the check shows: its purpose is to compare the cost per person implied by Mokolo's 2024 records (row 51) with the cost per person from the grant's projected numbers (row 52, 36.61 dollars). As written the historical figure is 21.14 dollars, which looks 42% cheaper than the projection; with the discount subtracted it is 37.92 dollars, within 4% of it.
-
-**Impact basis.** The README says nothing reads this tab. Within it, recalc.py with B42 set to =B40*(100%-B41) gives B42 35956.33709 -> 20043.66291 and B51 21.136747 -> 37.91722119, against 36.61094276 in B52. None of the four result cells changes.
-
-**Proposed fix.** `Number treated sense check w hi!B42` → `=B40*(100%-B41)`
 
 ### consultation-type-botec-h16-malaria-share-under-5-only
 
