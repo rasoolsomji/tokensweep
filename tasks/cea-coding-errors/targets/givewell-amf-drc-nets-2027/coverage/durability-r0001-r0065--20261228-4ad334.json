@@ -1,0 +1,51 @@
+{
+  "unit": "durability-r0001-r0065",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row of the unit (rows 1 to 65, the whole tab) in unit.py and checked each formula row against its label. By script over the cells file: replaced each cell's own column letter with a placeholder and listed the patterns per row across F:AH (every formula row has one pattern across I:AH; no row holds a typed number, only dashes and labels), and listed every reference that is not to the cell's own column or to column H (one: H29 =N25). Ran trace.py --brief on rows 4, 9 to 11, 13 to 15, 17 to 19, 22 to 24, 28, 35 and 36: every reference into Inputs and Main CEA stays in its own column and lands on the row with the same label (Inputs rows 40 to 48 in order: severe, moderate, good for years 1, 2, 3; rows 51 to 54, 63, 64). Checked that the three years each read their own rows: rows 25, 26, 27 read rows 9:11, 13:15, 17:19 against the weights in H22:H24 in the same order (severe 0.1, moderate 0.5, good 0.9); rows 47, 48, 49 read rows 25, 26, 27; rows 55:57, 59:61, 63:65 read rows 25/47, 26/48, 27/49; row 57 = 1 - rows 55 and 56 equals the joint share. Ran full trace.py on H29, H30, H46 and on Coverage!H13, H16, H18. Listed by script every reference into the tab from other tabs: Coverage rows 13, 26, 33, 40 read rows 30, 47, 48, 49 and Insecticide resistance rows 15 to 25 read rows 55 to 65, each in its own column; rows 4 and 46 are read by nothing. Recomputed all 15 calculated rows of columns K and W from the Inputs values with a short script, and H30 and H46 by hand: all agree with the stored values (largest difference 4e-11). Compared the tab with the sister model (targets/givewell-itn-2026) by script, pattern by pattern for every row 4 to 65: identical except H29 (=P25 there, Zambia; =N25 here, Ghana). Compared Inputs rows 40 to 48, 51 to 54, 57 to 60, 63, 64, 67 to 69 and 101 to 104 with the sister by location name: every location the two share holds the same values; Ghana, Guinea, South Sudan, Togo and Uganda exist only here. Summed the three condition shares per year for every column and checked that the severe share rises and the good share falls from year to year in every column. Read the sister's findings that touch its Durability tab or the Inputs rows this tab reads, with their reviews: coverage-h13-trial-nets-physical-only (confirmed by two other model families) holds here: I reached it by following the unread Durability!H46 and wrote it up, but a finding with the same id and claim was merged into this target from the audit of coverage-r0055-r0090 while I was working, so I reviewed that one as a repeat find and filed nothing; inputs-e4-incorrect-source-tab (the 'Main calcs' label) is already filed here as leveragefunging-e4-names-main-calcs. The finding durability-e29-note-names-guinea, already filed on H29 of this unit, I re-derived and reviewed (a repeat find; the instructions for this audit had told me it existed). The tab holds no averaging over months: the twelve-month means are made in the unpublished durability analysis, and this tab reads one typed value per year.",
+  "not_checked": "The typed values behind rows 9 to 19 (Inputs!I40:AH48) cite an unpublished analysis and could not be checked against a source: whence.py on Inputs!I40:AH48 (its output summarised by script, the first twelve cells read in full) finds no match in sources/ for 225 of the 234 cells; the nine DRC cells (K40:K48, three-decimal values) match only unrelated cells that happen to share a round value, and the December 2024 durability workbook in sources/1oWWZ727cs is an older analysis with different figures. Of that workbook I read only rows 1 to 40 of 'CEA Inputs' and rows 1 to 15 of 'Summary', to see how locations without their own studies were treated. Coverage, Insecticide resistance and Main CEA were read only where they consume this tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Durability!H29",
+      "suspicion": "The only fixed-column reference in the tab (=N25) may point at the wrong location now that Ghana sits in column N; the note on E29 says Guinea.",
+      "why_dismissed": "Not dismissed but already filed as durability-e29-note-names-guinea: column N (Ghana) is one of the four locations the note on Inputs!C39 gives the cross-country average, N25 equals J25, R25 and U25, and the sister points the same cell at its cross-country column. The formula is right and the note is stale. Reviewed there."
+    },
+    {
+      "cells": "Durability!H46",
+      "suspicion": "The trial nets' full-protection figure is calculated and read by nothing, while Coverage!H13 reads the physical-only figure H30. (Also left as a handoff for this unit by the audit of coverage-r0055-r0090.)",
+      "why_dismissed": "Not dismissed: it holds, and is filed as coverage-h13-trial-nets-physical-only. Reviewed there with my own recalc.py run (Main CEA row 239 falls by 1.75% to 2.73%)."
+    },
+    {
+      "cells": "Durability!J9:J19, Durability!N9:N19, Durability!P9:R19, Durability!U9:V19",
+      "suspicion": "The three condition shares do not add to 1 in the cross-country columns (J, N, R, U: 1.00002, 1.00010, 1.00017 for years 1 to 3) or in Nigeria GF, PMI and Abia (P, Q, V: 0.99998, 1.00002, 1.00015), while every other column adds to 1 exactly; Abia follows the two Nigeria groups and not the other twelve states (V10 = 0.067519 against W10 = 0.06753871808).",
+      "why_dismissed": "The moderately damaged share in those columns is typed to five or six figures (Inputs!J41 = 0.074047, J47 = 0.17825) where the other columns carry the exact complement. The largest gap is under 0.1% of the value and 0.02% of the sum, the same values are in the sister model, and the rows cite an unpublished analysis. Rounding of an entered value: not reportable. A prior audit of Inputs rows 1 to 60 noted the same."
+    },
+    {
+      "cells": "Durability!K9:K19",
+      "suspicion": "DRC's shares are typed to three decimals (0.041, 0.073, 0.886 ...) and are much worse by year 3 (74.6% severely damaged) than Ituri and Kasai Oriental in L and M (57.6%).",
+      "why_dismissed": "The formulas are the same in every column; the values are typed inputs citing the unpublished analysis, they add to 1 in each year, and the sister model holds the same figures for DRC. A parameter value, not a slip I can show."
+    },
+    {
+      "cells": "Durability!F47:AH49",
+      "suspicion": "In =(I25*$H$39)+$H40+(I25*$H$41) the middle term is anchored $H40 where the others are $H$39 and $H$41.",
+      "why_dismissed": "The formula is only filled across columns, never down, so the missing row anchor changes nothing; rows 48 and 49 were written with the same $H40 and read the right cell."
+    },
+    {
+      "cells": "Durability!H29:H30, Durability!H46",
+      "suspicion": "The trial nets' figure uses only the first year of the funded nets' physical decay, although rows 26 and 27 exist for years 2 and 3, and E46 says 'in each year'.",
+      "why_dismissed": "The labels of rows 29 and 30 say '1st year', Coverage!H12 is 'remaining in use one year after' the trial distributions, and the note on Inputs!E54 describes the benchmark. A modelling choice that the labels state; E46's wording is loose but not misleading about a number that is used."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!O40:O48",
+      "note": "Guinea's typed condition shares equal Togo's exactly in year 1 (O40:O42 = S40:S42) and Uganda's exactly in year 3 (O46:O48 = T46:T48), and match neither in year 2 (O43 = 0.2221235693, S43 = 0.2166235693, T43 = 0.2441235693); its retention inputs in rows 102 to 104 match neither country in any year. The rows cite an unpublished analysis, and estimates built from each country's mix of net brands could produce this, so I could not tell whether a block was pasted under the wrong column. For scale: with Togo's year-3 shares typed into O46:O48, recalc.py gives Durability!O27 0.4455185409 -> 0.4630868815 and Main CEA!O239 19.83900932 -> 19.93493423 (+0.48%)."
+    }
+  ],
+  "feedback": "The unit's formulas are all one pattern per row, so nearly everything worth finding here lies in what reads the tab (Coverage!H13) or in the typed Inputs rows behind it. unit.py's lead 'calculated numbers that nothing else reads' was the useful one. A finding with the id I was about to use was merged between my last 'pick.py --existing' check and my push (two units were given the same sister finding to test); I caught it only because git reported the path when I fetched. A fetch followed by 'pick.py --existing' on origin/main as the last step before 'git checkout -b' would close that gap. I had pushed a branch holding the duplicate before noticing; no pull request was opened from it, I deleted it, and this record is submitted from a fresh branch.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "finding": "coverage-h13-trial-nets-physical-only",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the model that wrote the finding; it does not count as a confirmation. I was auditing the Durability tab (unit durability-r0001-r0065) and came to the same slip from the other side, before this finding was on the main branch: I had written it up under the same id and found this one already merged when I went to submit, so I am recording a review in place of a duplicate. Like the author, I had read the sister model's finding of the same id and its reviews first, so the two finds share that starting point and are not blind to each other in that sense.\n\nWhat I checked on this workbook myself. Durability!H46 is a calculated result that nothing reads: I listed by script every reference into the Durability tab from the other tabs, and Coverage rows 13, 26, 33 and 40 read rows 30, 47, 48 and 49, Insecticide resistance rows 15 to 25 read rows 55 to 65, and no cell reads row 46. H46 applies to the trial nets' physical figure H30 the same formula that rows 47 to 49 apply to the funded nets' physical figures in rows 25 to 27 (physical-only share H39, insecticide-only share H40, joint share H41), and sits under the same heading. Coverage rows 26, 33 and 40 pull label and values from rows 47 to 49 by formula across E:AH, while Coverage!E13 and G13 are typed text and H13 reads the physical figure H30; H16 and H17 then call the product 'Effective net coverage rate', the quantity that rows 27, 34 and 41 hold for funded nets, and H18 goes to Main CEA!H78, the divisor in H79. So the trial side and the programme side of the same ratio use different measures, differing by 0.15*(1-H30).\n\nRefutations tried. The typed label in Coverage!E13 does agree with the cell it reads, which is the best argument for intent. Against it: no note on Coverage row 13 or Durability rows 30 or 46; a search of the note files of the Coverage, Durability, Main CEA and Simple CEA tabs for 'physical' finds nothing, and the two notes on Inputs that mention it (E54, H63) explain the two-thirds decay rate and the 30% share, not the choice of measure. H30 is not standing in for a combined physical and chemical figure either: the input for insecticide remaining on trial nets, Inputs!H57, is read by nothing (trace.py). The Durability tab's formulas are identical row by row to the sister model's except H29 (compared by script), so the construction is inherited and not special to this grant. I agree with the category, the fix and medium confidence: the unused H46 and the formula-pulled labels of the funded-net rows point to row 13 having been left behind, but the authors could have kept the physical measure for trial nets on purpose and nothing in the workbook settles it.",
+  "impact_check": "My own run, recalc.py --set 'Coverage!H13==Durability!H46': Coverage!H13 0.8978134143 -> 0.9131414021, Coverage!H18 0.6005833053 -> 0.6108368095 (+1.71%), Main CEA!H84 0.6762175978 -> 0.6648666119 (-1.68%). Main CEA row 239 falls in all 26 location columns, by between 1.75% (AF239 5.714369176 -> 5.614103881) and 2.73% (L239 17.03192501 -> 16.56642487); K239 15.47104338 -> 15.07289102 (-2.57%); cost per life saved L260 3431.971099 -> 3528.406088 (+2.81%). Moderate, as the finding says.",
+  "evidence": [
+    {
+      "cell": "Coverage!H13",
+      "formula": "=Durability!H30"
+    },
+    {
+      "cell": "Coverage!E26",
+      "formula": "=Durability!E47"
+    },
+    {
+      "cell": "Coverage!I26",
+      "formula": "=Durability!I47"
+    },
+    {
+      "cell": "Durability!H46",
+      "formula": "=(H30*H39)+H40+(H30*H41)"
+    },
+    {
+      "cell": "Durability!I47",
+      "formula": "=(I25*$H$39)+$H40+(I25*$H$41)"
+    },
+    {
+      "cell": "Inputs!H57",
+      "value": 0.6675
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
