@@ -1,0 +1,26 @@
+{
+  "unit": "confidence-intervals-r0002-r0044",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read every row 2:44. The top block (rows 9 to 28) holds typed percentage ranges for twelve parameters; the bottom block (rows 33 to 44) looks each parameter's best guess up in Simple CEA by its label and the column headed 'Overall', and multiplies it by one plus the typed percentage for the 25th and 75th percentile. By script, for all twelve rows: the label occurs exactly once in 'Simple CEA'!E7:E42, so the MATCH cannot pick a wrong row; 'Overall' occurs once in that tab's row 2 (column AL); the looked-up value equals the Simple CEA cell; the label of the percentage row used (9 to 12, 15, 18 to 20, 23, 24, 27, 28) is the same text as the label of the row that uses it; and the 25th and 75th formulas read columns F and H of that row. The sign of the typed percentages is consistent: in every row the 25th percentile is the lower value of the parameter and the 75th the higher, including the two negative adjustments (leverage and funging), where the percentages are entered with the opposite sign for that reason. Row 5 repeats CEA!H5. Readers: Sensitivity analysis reads the percentile cells; I traced two (F34 and H40) to rows with the same label there.",
+  "not_checked": "The percentage ranges are staff judgements (note on A31) and cannot be checked. I did not audit Sensitivity analysis, whose results are typed (README).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Confidence intervals!F9:H9",
+      "suspicion": "Four parameters (grant size, take-up weighted by grant dollars, the moral weight and the benchmark) have 0% ranges, so their 25th and 75th percentiles equal the best guess.",
+      "why_dismissed": "Deliberate: these are fixed parameters, kept in the list for completeness."
+    },
+    {
+      "cells": "Confidence intervals!G33:G44",
+      "suspicion": "The best guesses are found by matching label text, which breaks silently if a label is edited in one tab only.",
+      "why_dismissed": "All twelve labels match today and each is unique; a design risk, not an error."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
