@@ -15,8 +15,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B12` | [Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.](#cea-b127-downstream-cost-fixed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Pri` | [The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.](#cea-a114-full-replacement-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `No_funging_CEA!A167` | [The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.](#no-funging-cea-a167-ratio-direction) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Supplementary!A12` | [The row labeled years lived with disability actually contains a disability weight of 0.188 for moderate diarrhea.](#supplementary-a12-weight-labeled-years) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplementary!A14` | [The note on A14 says case duration is calculated as 7/365 years, whereas B14 and C14 use the mean of the 24 diarrhea study entries, about 4.31 days.](#supplementary-a14-outdated-week-assumption) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Supplementary!A12` | [The row labeled years lived with disability actually contains a disability weight of 0.188 for moderate diarrhea.](#supplementary-a12-weight-labeled-years) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
 
@@ -255,6 +255,30 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** B167 divides the main model's result (CEA!B158, 15.72, which includes funging) by this copy's result (B158, 16.95, the copy with the replacement scenarios switched off), giving 0.93. That is the factor by which including funging lowers cost-effectiveness. The label says the opposite: 'Change in cost-effectiveness from removing funging'. Removing funging raises the result, by a factor of about 1.08, so a reader who takes the label at its word reads a 7% fall where the model shows a rise. The companion tab settles which way the authors think of it: No_leverage_CEA!B167 is the same formula and is labelled 'Change in cost-effectiveness from adding downstream costs', and Simple CEA row 22 multiplies this cell into the result as the funging adjustment, which is the 'adding' direction. So the number is right and used correctly, and only the word 'removing' is wrong. This is more than loose wording because it states the reverse of what the ratio measures, but it is text only.
 
+### supplementary-a12-weight-labeled-years
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplementary!A12`
+
+**Claim.** The row labeled years lived with disability actually contains a disability weight of 0.188 for moderate diarrhea.
+
+**Evidence.**
+
+- `Supplementary!A12`: `value 'Years of life lived with disability (YLDs)'`
+- `Supplementary!B12`: `value 0.188`
+- `Supplementary!C12`: `=B12`
+- `Supplementary!A13`: `value 'Average cases per child per year, 0-59 months'`
+- `Supplementary!A14`: `value 'Duration of each case (years)'`
+- `Supplementary!A15`: `value 'Expected YLDs averted per cohort'`
+- `Supplementary!B15`: `=(B10-B9)*B11*B12*B13*B14`
+
+**Expected.** Label row 12 as the disability weight for moderate diarrhea.
+
+**Explanation.** The B12 note identifies a row in the GBD disability weights table. In the cohort calculation, row 13 gives episodes per child per year and row 14 gives duration in years. Row 12 multiplies that duration by severity. If B12 were already measured in years then multiplying by duration would count the time dimension twice. The resulting years lived with disability averted are computed in row 15. This concerns the stated quantity, with no claim about changing the weight itself.
+
+**Impact basis.** With A12 relabeled in recalc.py, B12 remained 0.188, B15 remained 249.1918752, CEA B158:C158 stayed 15.72488529 and 21.30567703, and VOI B89 stayed 20.01515326.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Row 12 is labelled 'Years of life lived with disability (YLDs)' and holds 0.188. The note on B12 says where the number comes from: the row for moderate diarrhoeal disease in the GBD 2019 disability weights table. A disability weight is a severity between 0 and 1, not a count of years. The formula in B15 confirms how the cell is used: it multiplies the change in treatment, the reduction in episode length, this 0.188, the number of cases per child per year and the duration of a case in years, and the product is labelled 'Expected YLDs averted per cohort'. Years lived with disability are the result of weight times duration times cases, so the YLD label belongs to row 15 and row 12 is the weight. If row 12 really were in years, multiplying by the duration in row 14 would count time twice; the value and its source show it is not. The number and the calculation are right; only the row label names the wrong quantity.
+
 ### supplementary-a14-outdated-week-assumption
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplementary!A14`
@@ -313,28 +337,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `VOI!B89` → `=B81+B87*B69/(B3*10^6*B10)`; `Simple VOI!B28:D28` → `=(B24*(1+B26)+B25)/B3/0.00335`
 
 > **Review (claude-fable-5-2): unclear, medium confidence.** I audited these rows myself (unit voi-r0053-r0089) and had read B89 as intended, so I re-examined it for this review. The facts in the finding are right: row 81 is the weighted cost-effectiveness of the whole grant, information value and the programme's own benefits together, and B89 multiplies all of it by one plus the sum of the three ad hoc adjustments (-20%, -10%, +20%). Two of the three (the risk of acting on a misleading result, B84, and the value to other funders and researchers, B86) are described in column F as being about what is learned, so applied to the services delivered during the trial they have no obvious meaning. The author's test shows this cleanly: with the study certain to fail, no information value remains, and the result still moves when B84 is changed. What I cannot settle is whether this is a slip in this workbook or the template's deliberate simplification. Against a slip: the hidden tab VOI3, another version of the same model, has the same construction (its row 62 is =B54*(1+B60), applied to 'Weighted cost-effectiveness from value of information and program itself'), Simple VOI row 28 repeats it, the adjustments sit under the heading 'Ad hoc adjustments' after the combined total, not inside the information-value block, and the third of them (B85, the risk that the study would be funded without GiveWell) applies to the whole grant, direct benefits included, since those would then happen anyway. For a slip: the notes on B84 and B86 speak only of learning, and nothing says a blanket discount on the grant was intended. The workbook does not say which was meant, and the sum of the three is a round -10%, so the authors may well regard it as a rough overall haircut. If the authors do want the adjustments confined to information value, the proposed formulas do that; I would then also expect B85 to be applied to both parts.
-
-### supplementary-a12-weight-labeled-years
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Supplementary!A12`
-
-**Claim.** The row labeled years lived with disability actually contains a disability weight of 0.188 for moderate diarrhea.
-
-**Evidence.**
-
-- `Supplementary!A12`: `value 'Years of life lived with disability (YLDs)'`
-- `Supplementary!B12`: `value 0.188`
-- `Supplementary!C12`: `=B12`
-- `Supplementary!A13`: `value 'Average cases per child per year, 0-59 months'`
-- `Supplementary!A14`: `value 'Duration of each case (years)'`
-- `Supplementary!A15`: `value 'Expected YLDs averted per cohort'`
-- `Supplementary!B15`: `=(B10-B9)*B11*B12*B13*B14`
-
-**Expected.** Label row 12 as the disability weight for moderate diarrhea.
-
-**Explanation.** The B12 note identifies a row in the GBD disability weights table. In the cohort calculation, row 13 gives episodes per child per year and row 14 gives duration in years. Row 12 multiplies that duration by severity. If B12 were already measured in years then multiplying by duration would count the time dimension twice. The resulting years lived with disability averted are computed in row 15. This concerns the stated quantity, with no claim about changing the weight itself.
-
-**Impact basis.** With A12 relabeled in recalc.py, B12 remained 0.188, B15 remained 249.1918752, CEA B158:C158 stayed 15.72488529 and 21.30567703, and VOI B89 stayed 20.01515326.
 
 ### cea-a109-funder-scope
 
