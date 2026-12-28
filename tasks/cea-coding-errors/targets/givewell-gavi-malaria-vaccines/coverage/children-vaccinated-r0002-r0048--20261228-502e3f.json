@@ -1,0 +1,50 @@
+{
+  "unit": "children-vaccinated-r0002-r0048",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read the whole unit.py output for rows 2 to 48 and ran trace.py --brief on every formula row (2, 3, 5, 9-13, 16-20, 22-32, 35, 36, 39, 40, 43, 46-48), columns E to AK. Every pull from Inputs lands on the row its label names, in its own column, including the rows whose Inputs row number is offset (18-20 read Inputs 17-19, 23 and 25-27 read Inputs 22-25, 30-32 read Inputs 28-30), and column AD reads the typed AD cells of the same Inputs rows. Checked the two calculated blocks term by term: rows 35 and 36 weight the GiveWell, IHME and WUENIC rows for the same antigen (11/18/25 and 12/19/26) by rows 30-32; rows 39 and 40 weight 1 minus the ratio of consecutive penta doses from the same source (10/9, 17/16, 24/23 and 11/10, 18/17, 25/24); rows 17 and 24 take the midpoint of penta 1 and penta 3 as their notes say. Recomputed by hand Gambia and Guinea-Bissau in rows 35 and 39 (the two columns that take the no-GiveWell-estimate branch) and Chad in row 39. Read Inputs rows 2 to 38 behind the unit, with their notes, and glanced at what they look up: the GW Estimates header (columns E, F, G, M, N are Penta1, Penta2, Penta3, Measles1, Measles2; one row per country; Gambia and Guinea-Bissau absent, which is what produces the dashes), and that 2025 is the latest year in both the IHME and WHO tabs. Looked at what reads these rows: no other tab reads rows 2 to 48 directly; they feed rows 51, 52, 55 and 56 of this tab. Compared the dropout construction with the sister model targets/givewell-malaria-vaccine-delivery (Children vaccinated rows 13-25), which applies the adjustments the same way. The unit has no entered numbers (only labels and tags), so whence.py was run only on Inputs!AD5 for the finding. Ran unit.py --leads at the end: no handoffs and no findings on these rows.",
+  "not_checked": "Did not audit the Inputs rows themselves (the lookup formulas in Inputs rows 9-25, the typed column AD values there, or the pasted GW Estimates, IHME and WHO data); they belong to the Inputs and data-tab units. Did not audit rows 50 to 98 of this tab beyond reading their formulas to see how the unit's rows are used.",
+  "findings": ["inputs-ad5-typed-not-pulled"],
+  "leads_dismissed": [
+    {
+      "cells": "Children vaccinated!AK22, Children vaccinated!AK28, Children vaccinated!AK29",
+      "suspicion": "Three stray formulas in column AK on header or blank rows (=Inputs!AK21, =Inputs!AK15, =Inputs!AK27), each reading an empty cell on a header row of Inputs.",
+      "why_dismissed": "They show nothing, nothing reads them, and no number depends on them: leftovers of a fill, untidy but not an error in any figure."
+    },
+    {
+      "cells": "Children vaccinated!I35:AK36",
+      "suspicion": "Rows 35 and 36 are tagged \"input\" in column G although they are weighted averages calculated on this tab, and row 36 (measles) tests the penta cell I$9 for a dash, not its own GiveWell cell in row 12.",
+      "why_dismissed": "The tag is merely imprecise. The dash test works because a country missing from GW Estimates has a dash in every GiveWell row (true of both columns that have one, S and V), and the weights in rows 30-32 switch on the same cell."
+    },
+    {
+      "cells": "Children vaccinated!I13:AK13, Children vaccinated!I20:AK20, Children vaccinated!I27:AK27",
+      "suspicion": "The three rows of coverage of the 2nd measles dose are read by nothing, which could mean the 4th-dose dropout was meant to use them.",
+      "why_dismissed": "The note on Inputs!E38 says the 4th dose is deliberately benchmarked to dropout between the earlier malaria doses because not every country has a second measles dose; row 56 does that (=I55*(1+I48)), and the sister model does the same."
+    },
+    {
+      "cells": "Children vaccinated!I46:AK48",
+      "suspicion": "The \"adjustment for dropout\" of -20% and -40% is applied by rows 52, 55 and 56 to the share retained ((1-dropout)*(1+adjustment)), not to the dropout rate, so a negative adjustment raises dropout.",
+      "why_dismissed": "The Inputs labels describe the malaria series relative to the penta series, the direction (more dropout for the malaria vaccine) is the one the notes describe, and the sister model builds its rows 23 to 25 the same way. A modelling convention, not a slip."
+    },
+    {
+      "cells": "Children vaccinated!E29",
+      "suspicion": "The heading says the weights are for estimating dropout rates, while Inputs row 27, where the weights come from, says coverage rates.",
+      "why_dismissed": "The same weights are used for both (rows 35-36 and rows 39-40), so neither heading misleads."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Children vaccinated!I51:AK54",
+      "note": "For whoever audits rows 50 to 98: rows 35, 36 and 43 of this unit feed only row 51, which feeds row 53 and the flag in row 54 (\"2+ dose coverage more than 60%?\"), and nothing in the workbook reads row 54 (I found no formula or label in the model tabs or their notes that mentions a 60% threshold). It may be a display-only check; worth confirming that no formula was meant to use it."
+    },
+    {
+      "cells": "Inputs!J13, Inputs!N13",
+      "note": "For whoever audits Inputs rows 2 to 61 or GW Estimates: GiveWell's estimate of the 2nd measles dose is 0 for Benin and the Central African Republic, while IHME gives Benin 0.165 and WUENIC 0.23 (Inputs!J19, Inputs!J25). The row is read by nothing, so no result depends on it; I did not check the pasted GW Estimates values."
+    }
+  ],
+  "feedback": "trace.py --brief on a row of this tab splits its output at column AD (I:AC, AD, AE:AK) because the cell behind AD is typed; that is helpful, but it makes the output for 30 rows long, so a summary mode for whole units would save reading. The finding filed here lies outside the unit: it turned up while reading the Inputs rows the unit pulls from.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

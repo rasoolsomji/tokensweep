@@ -1,0 +1,27 @@
+{
+  "id": "inputs-ad5-typed-not-pulled",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "children-vaccinated-r0002-r0048",
+  "category": "hardcoded-value",
+  "cells": ["Inputs!AD5"],
+  "claim": "Inputs!AD5, in the row labelled \"Final cost-effectiveness estimate (pulled from \"CEA\" sheet for visibility)\", is a typed number (5.085784443) where every other column of the row holds =CEA!I5 filled across; it should be =CEA!AD5, and it will stop matching the result as soon as the result for \"Other eligible countries\" changes.",
+  "evidence": [
+    {"cell": "Inputs!AD5", "value": 5.085784443},
+    {"cell": "Inputs!AC5", "formula": "=CEA!AC5"},
+    {"cell": "Inputs!AE5", "formula": "=CEA!AE5"},
+    {"cell": "Children vaccinated!AD5", "formula": "=CEA!AD5"},
+    {"cell": "CEA!AD5", "formula": "=AD58"}
+  ],
+  "expected": "A formula that pulls the column's result from the CEA tab, like the other 28 columns of the row and like cell AD5 of every other tab that shows this row.",
+  "proposed_fix": [{"cell": "Inputs!AD5", "formula": "=CEA!AD5"}],
+  "explanation": "Row 5 of each model tab repeats the final cost-effectiveness estimate so that it is visible while working in that tab; its label says it is pulled from the CEA sheet. In Inputs, I5:AC5 and AE5:AK5 hold =CEA!I5 filled across, but AD5 (\"Other eligible countries\") is an entered number with no formula. The same cell in the other tabs that carry this row is a formula: Children vaccinated!AD5, LeverageFunging!AD5, Income increases!AD5, Malaria mortality!AD5 and Vaccine efficacy!AD5 are all =CEA!AD5. The typed number equals CEA!AD5 today (5.085784443 in both), so it reads as a formula that was replaced by its value, probably when the rest of column AD of Inputs was pasted as values. The target's README says that many Inputs rows of column AD are typed on purpose, because the group has no country to look up; that reason does not apply to a row whose only job is to repeat a result computed elsewhere in the workbook. whence.py finds no source for the number (its one near match is an unrelated death rate on the GBD estimates tab). Nothing reads Inputs!AD5, so no calculation is affected; what goes wrong is the figure shown to someone working in the Inputs tab. I came across it while following my unit's row 5 and the Inputs rows my unit pulls from; the cell lies outside the unit I audited.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: recalc.py --set 'Inputs!AD5==CEA!AD5' leaves Inputs!AD5 at 5.085784443 and every cell of CEA!H5:AK5 unchanged. With a changed input the typed cell goes stale: recalc.py --set 'Inputs!AD61=10000000' (the group's grant budget, currently 11997430.54) moves CEA!AD5 from 5.085784443 to 6.101634561 while Inputs!AD5 stays at 5.085784443; adding --set 'Inputs!AD5==CEA!AD5' to the same run makes Inputs!AD5 follow to 6.101634561. Nothing reads Inputs!AD5 (trace.py: read by 0 cells), so only the displayed figure is affected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
