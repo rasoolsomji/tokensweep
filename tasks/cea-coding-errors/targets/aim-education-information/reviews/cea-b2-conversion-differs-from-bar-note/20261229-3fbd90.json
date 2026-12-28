@@ -1,0 +1,33 @@
+{
+  "finding": "cea-b2-conversion-differs-from-bar-note",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while tracing the break-even inputs. F50 divides 30 by 0.435 whereas B50 divides by 0.4. I verified that the prior lesson plans CEA (Rwanda) B66 uses 1/2.3, consistent with the text. It is cited here for scale and does not establish which convention was intended for conversion. The mismatch is clear, but I would verify that choice before changing B2. An impact of none applies to a text-only fix in F50. Changing B2 does affect intermediate numbers.",
+  "impact_check": "recalc.py setting B2 to =1/2.3 changes B50 from 75 to 69 and B49:C49 from 0.1184408855 and 0.4699642521 to 0.1287400929 and 0.5108307088. B52:C54 and B63:C65 match to numerical precision because the two uses of B2 cancel. Updating only the explanation would preserve all numbers.",
+  "evidence": [
+    {
+      "cell": "CEA!B2",
+      "formula": "=1/2.5"
+    },
+    {
+      "cell": "CEA!B49",
+      "formula": "=B48*B2"
+    },
+    {
+      "cell": "CEA!B50",
+      "formula": "=30/B2"
+    },
+    {
+      "cell": "CEA!F50",
+      "value": "For this \"income & growth\" round, we specified intended cost-effectiveness better than $30/consumption doubling. \n30/0.435 ~69"
+    },
+    {
+      "cell": "CEA!B53",
+      "formula": "=(B8+B12)/(B50*B49-B27)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

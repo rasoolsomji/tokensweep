@@ -1,0 +1,45 @@
+{
+  "finding": "cea-b48-delay-before-income-not-discounted",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B40 and C40 are undiscounted annual gains. Raising both B43 and B44 by one year in recalc.py leaves both present values identical even though the entire stream is a year later. The D48 PV check also uses only the duration. The break-even formulas compare the result directly with intervention-year costs. I verified that the cited lesson plans workbook, CEA (Rwanda) B74:I74 and B77, includes initial zeros in its income NPV. A deferred annuity fits both the explicit delay and the stated valuation date. D48 should also be updated if kept as a check.",
+  "impact_check": "I subtracted the PV of the first 8.8 years from the PV of all 45 years using PV(B3/100,B43,-B40)-PV(B3/100,B44,-B40) and likewise for C40. recalc.py gives B48 0.2961022136 to 0.2096757805 and C48 1.17491063 to 0.8319772433. Annual students at scale rise from 64924.13924 to 161210.4821 and 9178.865747 to 13803.96826. B64 rises from 2.199812106 to 5.462263715 percent.",
+  "evidence": [
+    {
+      "cell": "CEA!A44",
+      "value": "Delay on impact starting from intervention date"
+    },
+    {
+      "cell": "CEA!B44",
+      "formula": "=14.3-5.5"
+    },
+    {
+      "cell": "CEA!B45",
+      "formula": "=B43-B44"
+    },
+    {
+      "cell": "CEA!B40",
+      "formula": "=B38*B39"
+    },
+    {
+      "cell": "CEA!B48",
+      "formula": "=(B40/(B3/100)*(1-(1/(1+ (B3/100))^B45)) +N(\"Present value of an annuity formula\"))"
+    },
+    {
+      "cell": "CEA!C48",
+      "formula": "=(C40/(B3/100)*(1-(1/(1+ (B3/100))^B45)) +N(\"Present value of an annuity formula\"))"
+    },
+    {
+      "cell": "CEA!D48",
+      "formula": "=PV(B3/100,B45,-C40)"
+    },
+    {
+      "cell": "CEA!B53",
+      "formula": "=(B8+B12)/(B50*B49-B27)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
