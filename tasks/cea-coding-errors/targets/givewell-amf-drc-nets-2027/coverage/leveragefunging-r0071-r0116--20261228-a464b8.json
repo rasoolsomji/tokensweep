@@ -1,0 +1,46 @@
+{
+  "unit": "leveragefunging-r0071-r0116",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "All 28 formula rows of the unit (73 to 79, 83 to 89, 93 to 99, 104 to 108, 111 to 113, 116) and the two typed rows (85, 95). No finding. (1) By script, put every formula in rows 71 to 116 into relative form: each row has one pattern across I:AH, including Ghana (N) and the single Nigerian states (V to AH); the only typed numbers are the 52 zeros of rows 85 and 95 and the constants 1 (row 83) and 0 (row 116, inside MIN). No cell lies to the right of AH. (2) Ran trace.py --brief on every formula row: every reference stays in its own column or is the $H anchor; row 75 reads $H57 (Global Fund or PMI value per dollar), rows 84 and 94 read $H56 (government value per dollar), rows 78, 88 and 98 read rows 31, 32 and 33 (Scenario 2, 3 and 4 probabilities), rows 73 and 104 read row 19, rows 83 and 93 read row 21. Read each formula against its label, its unit and the notes on A59, E85/E95 and Inputs E225:E232 and E236: each scenario uses its own actor for dollars and for counterfactual value, each change in value is the negative of the net value, the four expected changes are each summed once (row 105 = 89 + 99, row 106 = 69 + 79, row 107 = all four), and rows 111 to 113 and 116 divide by row 104. (3) Recomputed rows 79, 89, 99, 104 to 108, 111 to 113 and 116 for all 26 columns with a separate script from rows 19 to 21, 24, 30 to 32, 47, H56 and H57: largest relative difference 9e-10 (K and W read by eye as well). (4) What reads the results: Main CEA rows 228 and 229 and Simple CEA rows 36 and 37 read rows 111 and 112 in the same column; Main CEA rows 245 and 251 read row 116; rows 108 and 113 are read only for their unit and dash cells (Main CEA F236, H236, H231). compare.py: Main CEA I236:AH236 equals row 108 and Main CEA I231:AH231 equals row 113 in all 26 columns; row 116 equals row 113 in all 26 columns today. (5) recalc.py tests on this workbook: with Inputs!K227=0.2, K12=0.1 and K11=0.846536, K38 becomes 0.1056, K83 stays 15,589,572 (K21 times 1 minus K38), K89 becomes -15,767, K99 -57,297, K113 and K116 -0.11476, and Main CEA K236 still equals K108 (14,213,073). With Inputs!H236=0.07, K77 turns positive (3,264,457), K113 becomes +0.0263 while K116 keeps only the leverage term (-0.00417, equal to K111), and W116 is -0.0891 against W113 -0.0447, which is what the MIN caps are for. With Inputs!H235=0.04, W67 turns positive and W116 (-0.0688) drops the Scenario 1 term while W113 (-0.0272) keeps it. (6) Sister model givewell-itn-2026: every formula row in 71 to 116 has the same relative formula there, and the labels in columns A, C, D and E are identical. Its only finding on these rows is leveragefunging-h36-scenario-shares-unused (two reviews there), which is already filed in this target and covers rows 73 and 93 here; its three coverage records for this unit report no other finding, so there was nothing further to carry over.",
+  "not_checked": "The values behind the rows this unit reads (rows 19 to 21, 24, 30 to 33, 38, 47, H56, H57) belong to the upper half of the tab, Main CEA and Inputs; I checked only that the right rows are read. I did not check the Simple CEA or Main CEA formulas that use rows 111, 112 and 116 beyond confirming which row and column they read.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!I73:AH73, LeverageFunging!I93:AH93",
+      "suspicion": "The amounts shifted leave out the share of the program that would still occur (H37, H39), which row 83 applies for Scenario 3; mechanical leads 3 and 3b flag rows 73 and 93.",
+      "why_dismissed": "Already filed in this target as leveragefunging-h36-scenario-shares-unused, which names these rows. I was told of that finding before I started, so I wrote no repeat-find review."
+    },
+    {
+      "cells": "LeverageFunging!F78:AH78, LeverageFunging!F88:AH88, LeverageFunging!F98:AH98",
+      "suspicion": "Mechanical leads 3 and 3b: the probability rows read rows whose labels differ, while other rows carry the same label.",
+      "why_dismissed": "Each reads its own scenario's probability (rows 31, 32, 33) in its own column; row 68 above reads row 30. Intended."
+    },
+    {
+      "cells": "LeverageFunging!I85:AH85, LeverageFunging!I95:AH95",
+      "suspicion": "Typed zeros in rows tagged 'calc'.",
+      "why_dismissed": "The note on E85 and E95 says no value lost is modelled for the leverage scenarios because leveraged costs are left out of the cost estimates."
+    },
+    {
+      "cells": "LeverageFunging!I108:AH108, LeverageFunging!I113:AH113",
+      "suspicion": "Mechanical lead 8: no location column of another tab reads these result rows; Main CEA rows 236 and 231 read only the unit and dash cells (F and H).",
+      "why_dismissed": "Main CEA rebuilds both from rows 111 and 112 (I231 = SUM(I228:I229), I236 = I178*(1+I208)*(1+I225)*(1+I231)); compare.py shows them equal to rows 113 and 108 in all 26 columns, and they stayed equal in the recalc.py test with other philanthropic spending and a Scenario 3 probability. The sister model has the same arrangement."
+    },
+    {
+      "cells": "LeverageFunging!I116:AH116",
+      "suspicion": "The funging terms are capped at zero with MIN while rows 112 and 113 are not, and one adjustment built from units of value is applied to both nets distributed and lives saved (Main CEA rows 245 and 251).",
+      "why_dismissed": "The cap keeps replacement funding from raising counts of nets or lives; the recalc.py tests above show it working in K and W. Both Main CEA labels ask for this one adjustment and the sister model has the same formula. A choice of method, not a slip. The cap changes nothing today (row 116 equals row 113 in every column)."
+    },
+    {
+      "cells": "LeverageFunging!I111:AH111",
+      "suspicion": "The leverage adjustment is negative in every column, while the Key says accounting for leverage usually raises cost-effectiveness.",
+      "why_dismissed": "Explained by the note on E85: the value of leveraged government funds is already in the unadjusted estimate, so only what those funds would have achieved elsewhere is subtracted."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
