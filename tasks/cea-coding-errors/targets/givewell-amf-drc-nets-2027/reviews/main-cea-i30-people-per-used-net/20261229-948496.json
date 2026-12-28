@@ -1,0 +1,49 @@
+{
+  "finding": "main-cea-i30-people-per-used-net",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Rows 36 and 55 define the denominator directly. In K the model targets 106,032,561 people from 58,906,978 nets at 1.8 people per net. Of these 16,432,155 are children under five. K30 instead uses 1.8492 sleepers per used net from K40. This cannot represent actual users either, as it omits net utilization and age-specific use. Simple CEA row 10 includes both adjustments and also uses a different cost basis. All 26 columns make the same substitution. The current diagnostic changes, so the reported zero effect applies to headline results only.",
+  "impact_check": "I set I30:AH30 to =I16/I55 filled across in recalc.py. K30 moves from $17.27293144 to $17.74505823, J30 from $17.33046247 to $18.15125243 and S30 from $15.86813481 to $14.54138242. All 26 diagnostics change. No cell reads them and all watched rows 239 and 260 remain fixed, including K239 15.47104338 and K260 $4094.173153.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E30",
+      "value": "Cost per under-5 targeted"
+    },
+    {
+      "cell": "Main CEA!K30",
+      "formula": "=K28/K40/K50"
+    },
+    {
+      "cell": "Main CEA!K34",
+      "formula": "=K19/K29"
+    },
+    {
+      "cell": "Main CEA!H35",
+      "value": 1.8
+    },
+    {
+      "cell": "Main CEA!K36",
+      "formula": "=K34*$H35"
+    },
+    {
+      "cell": "Main CEA!E40",
+      "value": "People sleeping under each used ITN"
+    },
+    {
+      "cell": "Main CEA!K40",
+      "value": 1.8492
+    },
+    {
+      "cell": "Main CEA!E55",
+      "value": "People under age 5 in the target population"
+    },
+    {
+      "cell": "Main CEA!K55",
+      "formula": "=K$36*K50"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
