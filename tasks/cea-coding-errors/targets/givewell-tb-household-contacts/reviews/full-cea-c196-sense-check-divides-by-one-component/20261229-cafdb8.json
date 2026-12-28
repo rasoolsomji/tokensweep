@@ -1,0 +1,49 @@
+{
+  "finding": "full-cea-c196-sense-check-divides-by-one-component",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently from Bihar's 123% check. Row 174 starts with the year-one number of household contacts in row 60 and counts existing disease without treatment. Only row 195 needs the division by two to annualize program deaths averted. More importantly, the numerator includes prevention of disease after infection through 182:185 and 187. The comparator excludes the corresponding deaths in 175 and 176. The target-district total in 177 covers all three pathways and is the closest internal denominator. It retains the simplifying treatment-success assumption stated there, so this remains an approximate comparison. I agree on the repair. The displayed percentages themselves change today, so I would distinguish this from a text-only edit.",
+  "impact_check": "recalc.py setting C196:D196 to =C195/C177 filled across changes Bihar from 1.233680858 to 0.1684858544 and Uttar Pradesh from 0.8335920736 to 0.1267728829. The row has no readers. B276:D276 remain 7.573192409, 8.056986588 and 7.301418937, with B281 unchanged at $5173.23.",
+  "evidence": [
+    {
+      "cell": "Full CEA!A60",
+      "value": "<5 age group HHC population (Target for intervention) in Y1"
+    },
+    {
+      "cell": "Full CEA!C174",
+      "formula": "=C60*C75*(1-C99)*C164"
+    },
+    {
+      "cell": "Full CEA!C177",
+      "formula": "=sum(C174:C176)"
+    },
+    {
+      "cell": "Full CEA!C185",
+      "formula": "=C183+C184"
+    },
+    {
+      "cell": "Full CEA!C187",
+      "formula": "=sum(C185:C186)"
+    },
+    {
+      "cell": "Full CEA!C194",
+      "formula": "=(C187+C191)"
+    },
+    {
+      "cell": "Full CEA!C195",
+      "formula": "=C194/2"
+    },
+    {
+      "cell": "Full CEA!C196",
+      "formula": "=C195/(C174/2)"
+    },
+    {
+      "cell": "Full CEA!D196",
+      "formula": "=D195/(D174/2)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
