@@ -1,0 +1,56 @@
+{
+  "id": "reach-b7-met-versus-unmet",
+  "snapshot": "c21a62226f19",
+  "unit": "reach-r0001-r0011",
+  "category": "label-mismatch",
+  "cells": [
+    "Reach!B7"
+  ],
+  "claim": "Reach B7 describes the share of morphine need met at baseline, while F7 stores the share of need still unmet.",
+  "evidence": [
+    {
+      "cell": "Reach!A7",
+      "value": "Current opioid unneed met (baseline)"
+    },
+    {
+      "cell": "Reach!B7",
+      "value": "% Palliative Care Need for Morphine Met by DOME (distributed opioid morphine equivalent)"
+    },
+    {
+      "cell": "Reach!F7",
+      "value": 0.99
+    },
+    {
+      "cell": "Reach!A6",
+      "value": "No. People who need palliative care each year"
+    },
+    {
+      "cell": "Reach!G6",
+      "formula": "=G4*$F$5"
+    },
+    {
+      "cell": "Reach!A11",
+      "value": "Expected additional patients treated"
+    },
+    {
+      "cell": "Reach!G11",
+      "formula": "=G6*$F$7*$F$10"
+    },
+    {
+      "cell": "Reach!F10",
+      "value": 0.6
+    }
+  ],
+  "expected": "Describe F7 as the fraction of palliative care morphine need unmet at baseline, calculated as one minus the fraction met by DOME.",
+  "proposed_fix": [],
+  "explanation": "While reviewing the time basis of costs and benefits, I traced both back to Reach row 11. The note on A7 explicitly assumes 1% of need is met. F7 is 99% and G11:P11 multiply the entire annual need by F7 before applying the reachable fraction, as expected for additional patients. The source measure could be described as need met, but the description next to this input omits the complement used here. The external map isn't in the source snapshots. The stated baseline and the formula together resolve the direction.",
+  "impact": {
+    "size": "none",
+    "basis": "Recalc with G11:P11 using (1-1%) explicitly in place of F7 gives identical G11 8695566 and Results F10 150.5204608, G10 146.8091804. The remedy changes only B7."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
