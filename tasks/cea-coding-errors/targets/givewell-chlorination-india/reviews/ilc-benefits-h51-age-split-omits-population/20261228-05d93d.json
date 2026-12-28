@@ -1,0 +1,61 @@
+{
+  "finding": "ilc-benefits-h51-age-split-omits-population",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I traced the two Andhra Pradesh rates to Source data rows 4 and 6. They are rates per 100,000 in separate age groups. The population fractions are 0.07 and 0.155. Applying the under-five fraction to 100000 times 0.126 times 0.4 gives 352.8 units before adjustments. Reallocating row 47 using rates alone assigns under-fives a larger amount even though their per-child value did not change. Across all 28 states I checked that weighting each rate by its population fraction exactly recovers the first term of row 47 to within 0.00001 units. The unweighted under-five shares exceed those implied by row 47 by 14.36 to 21.35 percentage points. Inputs E224 explicitly makes the second adjustment age-specific. The older ILC_long term tab uses a common adjustment and does not justify reallocating these benefits.",
+  "impact_check": "I kept row 47 intact and changed only the two fractions in 51–52 to each group's population times YLD rate over the sum of those products. H51 and H52 moved from 269.3986528 and 195.9202416 to 156.666503 and 252.2863165. Main CEA H23 fell from 716.7406662 to 632.5828445. Main H6 and Simple H33 both went from 21.63925431 to 19.90003313 (-8.04%), with H3 the most affected individual stream at -10.1%.",
+  "evidence": [
+    {
+      "cell": "ILC benefits!H46",
+      "formula": "=H45/H44-1"
+    },
+    {
+      "cell": "ILC benefits!H47",
+      "formula": "=(($G$42*$G$43*H3)+($G$42*$G$43*H4*(1+H46)))*100000"
+    },
+    {
+      "cell": "ILC benefits!H51",
+      "formula": "=(H44/sum(H44:H45)*H47*(1+$G$48)*(1+H$50))"
+    },
+    {
+      "cell": "ILC benefits!H52",
+      "formula": "=(H45/sum(H44:H45)*H47*(1+$G$49)*(1+H$50))"
+    },
+    {
+      "cell": "Inputs!I147",
+      "value": 0.07
+    },
+    {
+      "cell": "Inputs!I148",
+      "formula": "=0.082+0.073"
+    },
+    {
+      "cell": "Source data!AD4",
+      "value": "Under 5"
+    },
+    {
+      "cell": "Source data!AG4",
+      "value": "Rate (per 100,000)"
+    },
+    {
+      "cell": "Source data!AJ4",
+      "value": 129.9271739
+    },
+    {
+      "cell": "Source data!AD6",
+      "value": "5 to 14"
+    },
+    {
+      "cell": "Source data!AG6",
+      "value": "Rate (per 100,000)"
+    },
+    {
+      "cell": "Source data!AJ6",
+      "value": 188.9791433
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
