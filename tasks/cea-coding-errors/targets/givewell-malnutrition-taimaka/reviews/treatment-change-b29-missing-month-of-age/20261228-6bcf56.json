@@ -1,0 +1,33 @@
+{
+  "finding": "treatment-change-b29-missing-month-of-age",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Rows 29, 38 and 45 turn a population aged 1-59 months into one aged 6-59 months by multiplying by 53/59, and the note on A29 and A38 says this assumes the population is spread evenly over the age groups. Under that assumption the 1-59 month population is 59 monthly groups (ages 1 to 59) and the 6-59 month population is 54 of them (ages 6 to 59), so the factor is 54/59. The factor used mixes two ways of counting: 53 is 59 minus 6, the difference of the end points, over 59, the number of groups. Even if one measures spans instead of groups the result is 53/58, not 53/59, so no consistent reading gives the figure in the cells. Other GiveWell workbooks in this repository that make the same conversion write it as 54/59 (for example the vitamin A models: target givewell-vas, Inputs row 34, and target givewell-vas-smc-codelivery, Inputs row 49). The effect is small because most uses of these populations cancel; it survives through the government coverage estimate in B36.",
+  "impact_check": "My own recalc.py run with the three cells set to 54/59: Treatment change!B29 399065.7458 -> 406595.2881, B38 137984.1525 -> 140587.6271, B45 52216.31864 -> 53201.5322, B36 0.01571771444 -> 0.01542664565, Main CEA!B63 8.737793073 -> 8.735697039 (-0.024%), Simple CEA!F41 8.769484676 -> 8.76738104 and Optionality!B32 12.74588824 -> 12.743897. These match the finding; 'small' is right.",
+  "evidence": [
+    {
+      "cell": "Treatment change!B29",
+      "formula": "=B28*53/59"
+    },
+    {
+      "cell": "Treatment change!B38",
+      "formula": "=sum(B20:B21)*53/59"
+    },
+    {
+      "cell": "Treatment change!B45",
+      "formula": "=AVERAGE(B22:B26)*53/59"
+    },
+    {
+      "cell": "Treatment change!A28",
+      "value": "Total population 1-59 months in 7 LGAs in Gombe"
+    },
+    {
+      "cell": "Treatment change!A29",
+      "value": "Total population 6-59 months in 7 LGAs in Gombe"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

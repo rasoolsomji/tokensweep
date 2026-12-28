@@ -1,0 +1,31 @@
+{
+  "unit": "inputs-r0067-r0117",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read rows 67 to 117 of Inputs with their notes. The 45 formulas are lookups into two pasted GBD tables. By script, for every one of them: the formula has the same shape as its neighbours and names the age group its row label names; the lookup key (country, cause and age, or country and age) matches exactly one row of the pasted table, compared without regard to case; and the stored value equals that row's value. Both pasted tables hold a single year (2023), a single sex (Both) and a single metric (number of deaths; incidence per 100,000), so no key can land on the wrong kind of figure. The five age groups in rows 68 to 72 add up to the under-5 row 73 for all five countries. Traced every typed input in rows 77 to 117 to its reader: each is read by one row of Malaria mortality, Vaccine efficacy or Income increases whose label repeats the input's label, apart from rows 99, 104 and 107, which nothing reads. The dash typed for DRC in row 78 is handled by the reader (Malaria mortality row 37 returns 0 for a dash) and goes with DRC's 0% in row 77.",
+  "not_checked": "The typed efficacy figures in rows 91 to 107 come from published trial papers that are not in sources/ (whence.py finds no source cell for them), so they were not compared with the papers. The GiveWell guesses in rows 77 to 79 and 108 to 117 are judgements and were not assessed. Whether the pasted GBD tables match IHME's published figures was not checked.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!H99, Inputs!H104, Inputs!H107",
+      "suspicion": "Three typed efficacy figures are read by nothing.",
+      "why_dismissed": "Reference figures kept beside the ones used (the 18-month RTS,S figure, the 12-month R21 figure and the last R21 quarter); leaving them unread changes nothing."
+    },
+    {
+      "cells": "Inputs!I86:M86",
+      "suspicion": "Transmission intensity is 'Medium' in every country, while the efficacy rows distinguish only high from low/moderate.",
+      "why_dismissed": "A stated guess, and both readers handle the word: Vaccine efficacy rows 58 to 60 average the high and low/moderate ratios when the cell says Medium, and Malaria mortality rows 80 onward use its medium-transmission age shares for anything other than High."
+    },
+    {
+      "cells": "Inputs!I74:M74",
+      "suspicion": "The all-ages rows carry more decimal places than the age-group rows.",
+      "why_dismissed": "They are as pasted in the same GBD table; each key matches one row."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
