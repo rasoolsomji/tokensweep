@@ -1,0 +1,86 @@
+{
+  "id": "inputs-i49-share-uses-59-months",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "inputs-r0001-r0055",
+  "category": "logic-slip",
+  "cells": [
+    "Inputs!I49:AJ49",
+    "Inputs!H33:H34"
+  ],
+  "claim": "The share of under-5s who are 6 to 59 months old is 54/59 in both places the model uses it: typed as =54/59 in Inputs row 49, and built from typed month counts of 59 and 5 in Inputs H33 and H34. With equal numbers in each monthly age bracket from 0 to 59 months, as the row's note assumes, there are 60 brackets, 54 of them aged 6 to 59 months, so the share is 54/60.",
+  "evidence": [
+    {
+      "cell": "Inputs!E49",
+      "value": "Estimated proportion of people under age 5 who are 6-59-month-olds"
+    },
+    {
+      "cell": "Inputs!S49",
+      "formula": "=54/59"
+    },
+    {
+      "cell": "Counterfactual mortality!S23",
+      "formula": "=S8/S22*100000"
+    },
+    {
+      "cell": "Counterfactual mortality!S24",
+      "formula": "=Inputs!S49"
+    },
+    {
+      "cell": "Counterfactual mortality!S25",
+      "formula": "=S23*S24"
+    },
+    {
+      "cell": "Counterfactual mortality!S26",
+      "formula": "=S18/S25"
+    },
+    {
+      "cell": "Inputs!E33",
+      "value": "Total number of months of life in which children are under 5 years old"
+    },
+    {
+      "cell": "Inputs!H33",
+      "value": 59
+    },
+    {
+      "cell": "Inputs!E34",
+      "value": "Number of months of life in which children are under 6 months old"
+    },
+    {
+      "cell": "Inputs!H34",
+      "value": 5
+    },
+    {
+      "cell": "Counterfactual mortality!H50",
+      "formula": "=(H48-H49)/H48"
+    },
+    {
+      "cell": "Counterfactual mortality!S51",
+      "formula": "=S47*$H$50"
+    }
+  ],
+  "expected": "54/60 in Inputs row 49, and month counts of 60 and 6 in Inputs H33 and H34 (which give (60-6)/60, the same share).",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!S49",
+      "formula": "=54/60"
+    },
+    {
+      "cell": "Inputs!H33",
+      "value": 60
+    },
+    {
+      "cell": "Inputs!H34",
+      "value": 6
+    }
+  ],
+  "explanation": "The note on E49 gives the assumption behind the number: 'the population size is equal across monthly age brackets from 0 to 59 months'. Children under 5 are aged 0 to 59 completed months, which is 60 one-month brackets; those aged 6 to 59 months occupy 54 of them. The numerator is right and the denominator is one short. The share is applied to a population that does include the first month of life: Counterfactual mortality row 23 is all under-5 deaths over the under-5 death rate, row 25 multiplies it by the share to get the 6-59-month population, and row 26 divides 6-59-month deaths by that, so the death rate among the children who receive vitamin A comes out 1.7% too low. The malaria block of the same tab makes the same count a second way: Inputs H33, 'Total number of months of life in which children are under 5 years old', is 59 and H34, 'Number of months of life in which children are under 6 months old', is 5, and Counterfactual mortality!H50 turns them into (59-5)/59, again applied to the whole under-5 population (row 47). A child is under 5 years for 60 months of life and under 6 months for 6 of them. Both places leave out the month of birth from the count, while the populations they are applied to include it. The proposed fix shows one cell of row 49; the other 27 columns of the row are the same. The wider vitamin A model this workbook was built from (target givewell-vas) has the same =54/59 and a finding on it, inputs-i34-share-uses-59-months, confirmed by one reviewer, which I read before checking this workbook; the second place (H33 and H34) is in this workbook only, and the recalculations are my own. Medium confidence because the authors may regard 54/59 as a deliberate approximation that sets the neonatal month aside, as the model does for deaths; but the populations here are whole under-5 populations, and I found no reading of the labels or the note under which 59 is the right count.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Inputs!I49:AJ49 set to =54/60 and Inputs!H33, H34 set to 60 and 6: cost-effectiveness Main CEA!S3:AC3 rises in every state, by +0.815% (Oyo) to +1.59% (Jigawa), for example Bauchi 54.32367013 -> 55.17485493 (+1.57%) and Niger 10.09075407 -> 10.23739494 (+1.45%); June 2025 UPDATE Simple CEA for!I32 12.14911742 -> 12.32567084 (+1.45%) and June 2025 UPDATE Combined benef!B11 17.59880156 -> 17.7440582 (+0.825%). The two parts pull in opposite directions: row 49 alone gives +1.58% to +1.85% across the states, and H33 and H34 alone give -0.167% for Bauchi and -0.359% for Niger."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
