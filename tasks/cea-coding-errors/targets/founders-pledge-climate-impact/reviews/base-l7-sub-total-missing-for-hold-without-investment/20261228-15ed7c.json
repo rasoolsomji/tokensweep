@@ -1,0 +1,49 @@
+{
+  "finding": "base-l7-sub-total-missing-for-hold-without-investment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The low-return comparison explicitly supplies six financial and behavioral assumptions. Even if holding cash were assumed to yield no investment income, the losses and drift still enter with direction -1 and M4 is explicitly negative. Only J:K have row 7 subtotals, yet L17 and M17 still add row 7, which is blank. Neither M4 nor the other inputs has an alternative path to the integrated results. The signed contributions should be -0.011 and -0.042. The best guess currently duplicates the no-behavior case exactly. The conservative version differs slightly for an independent reason involving C5.",
+  "impact_check": "Filling the signed SUMPRODUCT through L7:M7 gave Integrated view G5 0.095 to 0.084 and H5 -0.0725 to -0.1145. Recalc kept G35:H35 at 1. G44 fell 0.6346190873 to 0.5794948723 (-8.69%) and H44 0.1424332297 to 0.09386056136 (-34.1%). C44:F44 were unchanged.",
+  "evidence": [
+    {
+      "cell": "Base!K7",
+      "formula": "=SUMPRODUCT($I4:$I6,K4:K6)"
+    },
+    {
+      "cell": "Base!L17",
+      "formula": "=L15+L7"
+    },
+    {
+      "cell": "Base!M17",
+      "formula": "=M15+M7"
+    },
+    {
+      "cell": "Base!M4",
+      "value": -0.02
+    },
+    {
+      "cell": "Base!M5",
+      "value": 0.002
+    },
+    {
+      "cell": "Base!M6",
+      "value": 0.02
+    },
+    {
+      "cell": "Integrated view!G5",
+      "formula": "=Base!L17"
+    },
+    {
+      "cell": "Integrated view!H5",
+      "formula": "=Base!M17"
+    },
+    {
+      "cell": "Integrated view!H44",
+      "formula": "=H30/H$21"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
