@@ -1,0 +1,45 @@
+{
+  "finding": "voi-b25-government-cost-counted-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "CEA!C32 is the total cost of all support: the NGO's cost in C29 plus the government's in C31. VOI!B25 divides C32 by the under-5 population, and both prior tabs then treat a figure built from C32 as the NGO's cost alone: VOI_Priors_CEA!B30, labelled 'Cost to NGO', is VOI!B25 times population, and VOI_Priors_Bauchi!B30, with the same label, is =CEA!$C$32. Each prior tab then applies its own government percentage (row 31) to row 30 and adds the result in row 33. So if the government share is ever set above zero, government cost is in row 30 already and is added again. Today nothing is wrong numerically, because the share is 0 in CEA!C30 (column D explains why) and in row 31 of both prior tabs; the fault shows only if that judgement changes, which makes 'latent' the right size. I looked for a reading in which row 30 is meant to be total cost: the label says 'Cost to NGO', row 33 is labelled 'Total cost of all support', and the main CEA tab that these copies mirror starts from C29, so I see none. Reading C29 in place of C32, as proposed, restores the main tab's structure. Note that the test needs the share typed in several places (CEA and its two comparison copies, and row 31 on both prior tabs), since none of them refers to another.",
+  "impact_check": "My own recalc.py runs. The fix alone leaves VOI!B89 at 20.01515326. With a 5% government share (CEA!C30 and the same cell on No_leverage_CEA and No_funging_CEA, and B31:AO31 on both prior tabs): as written VOI_Priors_Bauchi!B33 2978011 -> 3283257.127 (1.05 squared), VOI_Priors_CEA!B33 111925582.1 -> 123397954.2, CEA!C158 21.21945945, VOI!B89 17.81094799; with VOI!B25:D25 set to =CEA!$C$29/CEA!$C$4 and VOI_Priors_Bauchi!B30:AO30 to =CEA!$C$29, B33 is 3126911.55 (equal to CEA!C32), VOI_Priors_CEA!B33 117521861.2, CEA!C158 21.21945945 and VOI!B89 19.81849444. These match the finding.",
+  "evidence": [
+    {
+      "cell": "CEA!C32",
+      "formula": "=C31+C29"
+    },
+    {
+      "cell": "VOI!B25",
+      "formula": "=CEA!$C$32/CEA!$C$4"
+    },
+    {
+      "cell": "VOI_Priors_CEA!A30",
+      "value": "Cost to NGO"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B30",
+      "formula": "=VOI!$B$25*B4"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B32",
+      "formula": "=B30*B31"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B33",
+      "formula": "=B32+B30"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B30",
+      "formula": "=CEA!$C$32"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B33",
+      "formula": "=B32+B30"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
