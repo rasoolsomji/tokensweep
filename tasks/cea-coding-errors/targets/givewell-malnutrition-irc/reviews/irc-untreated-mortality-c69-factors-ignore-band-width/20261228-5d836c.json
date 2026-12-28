@@ -1,0 +1,56 @@
+{
+  "finding": "irc-untreated-mortality-c69-factors-ignore-band-width",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Row 12 explicitly scales by 60/54, so its time base is 54 months. Row 60 annualizes the first six months of exposure. Giving this annual rate the same weight as each full year makes a uniform distribution over the 54 months return 0.9183 times row 12 before any admissions adjustment. Row 28 then weights the already shifted rates by admissions. The pooling note explains equal country weighting, a different question. The simple mean could be a deliberate approximation and population shares may differ from widths, but the failure to preserve the baseline even with equal cohorts looks unintended. I could also test the ceiling feedback from the supplied source. Its G3 explicitly uses the original population rate, so the ceiling stays fixed when the admissions-adjusted inputs change.",
+  "impact_check": "With denominator (B69+2*SUM(B70:B73))/9, B28 rises 0.01434317482 to 0.01561900418. Recalc with fixed adjustments gives F35 8.10997583 to 8.788071656. I then put all ten revised rows 44–45 rates into source 156X1csuGV MR ceiling analysis_simple rows 10–11. Row 15 becomes 0.654518, 1, 0.497960, 0.612334, 0.409772. C13 is still +35.75%, leaving C15 capped at 1. Returning those factors rounded to the model's three decimals along with the weighting change gives Simple CEA F35 8.10997583 to 8.277868776 (+2.07%), Main CEA C74 7.601294663 to 8.396497525 (+10.5%) and every other column within 0.34%. Thus the snapshot permits a conditional net estimate even though the published adjustments are static.",
+  "evidence": [
+    {
+      "cell": "IRC Untreated mortality!B12",
+      "formula": "=(60/54)*B11*B10"
+    },
+    {
+      "cell": "IRC Untreated mortality!B13",
+      "formula": "=$C69"
+    },
+    {
+      "cell": "IRC Untreated mortality!B18",
+      "formula": "=B$12*B13"
+    },
+    {
+      "cell": "IRC Untreated mortality!B28",
+      "formula": "=SUMPRODUCT(B18:B22,B23:B27)"
+    },
+    {
+      "cell": "IRC Untreated mortality!B69",
+      "formula": "=(B60+E60+H60+K60)/4"
+    },
+    {
+      "cell": "IRC Untreated mortality!C69",
+      "formula": "=B69/AVERAGE(B$69:B$73)"
+    },
+    {
+      "cell": "IRC Untreated mortality!C73",
+      "formula": "=B73/AVERAGE(B$69:B$73)"
+    },
+    {
+      "cell": "MR ceiling analysis_simple!C9",
+      "source": "156X1csuGV",
+      "formula": "=C3*C6/sum(C7:C8)"
+    },
+    {
+      "cell": "MR ceiling analysis_simple!C13",
+      "source": "156X1csuGV",
+      "formula": "=(C9-C12)/C12"
+    },
+    {
+      "cell": "MR ceiling analysis_simple!C15",
+      "source": "156X1csuGV",
+      "formula": "= if(C13>0,100%, 1+C13)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
