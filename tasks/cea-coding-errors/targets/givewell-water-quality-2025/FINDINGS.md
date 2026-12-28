@@ -10,6 +10,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | small | `Adherence adjustments!B90, Adherence adjustments!B91` | [In the DSW counterfactual block, B90 ('[Kenya only] Water treatment due to DSW implementation during DHS survey (pp)') is computed and annotated but nothing reads it: B91 is =B85*B89*B88, whereas the parallel ILC-block c](#adherence-adjustments-b91-omits-dsw-overlap) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Adherence adjustments!B64, Adherence adjustments!B91` | [The notes on B64 and B91 say the DHS-based counterfactual uses 'the self-report bias adjustment derived from DSW data', but both formulas multiply by the row 'Adjustment for self-report bias, DHS' (B62, B89), which is =$](#adherence-adjustments-b64-note-names-dsw-bias) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Adherence adjustments!A89` | [The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.](#adherence-adjustments-a89-describes-two-estimate-average) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `DSW!B120:E123, DSW_long term!B120:E123, DSW 2022 to 2023 est` | [Rows 120 to 123 subtract or add counterfactual value computed as (units per dollar) x (cost per person served) x 10,000, which is value per 10,000 people served, from row 92, which is value per $10,000 donated; the two o](#dsw-b120-funging-mixes-cost-bases) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `DSW_long term!B57` | [In the long-term tab, the cost per person for Kenya (B57) imports the grant-period cost (Costs!D37 of the cost workbook, $1.568) while Uganda and Malawi (C57, D57) import the long-term cost from row 68 of the same tab; t](#dsw-long-term-b57-kenya-grant-period-cost) | 0 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Unreviewed | unknown | `DSW!B81:D81, DSW_long term!B81:D81, DSW 2022 to 2023 estimat` | [The downside adjustment for within-org fungibility is typed as 0% while its note says it was set to be the same as for Evidence Action's Deworm the World; in GiveWell's 2020, 2021 and 2022 cost-effectiveness analyses tha](#dsw-b81-zero-contradicts-dtw-note) | 0 confirm, 0 refute, 0 unclear |
@@ -20,7 +21,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `DSW!A21, DSW_long term!A21, DSW 2022 to 2023 estimates!A21` | [The note on row 21 (relative risk of all-cause mortality, over-5s) says the value is the publication bias-corrected odds ratio reported in the Kremer et al. meta-analysis, but row 21 copies row 5, which is GiveWell's own](#dsw-a21-note-describes-kremer-value) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `DSW!A3, DSW_long term!A3, DSW 2022 to 2023 estimates!A3` | [The note on A3 (percent of population under 5) gives the GBD 2019 comparison figures as 14.0% for Uganda and 17.2% for Malawi; the population data it links give 17.2% for Uganda and 14.0% for Malawi, so the two countries](#dsw-a3-note-swaps-uganda-malawi) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `DSW_long term!A33, DSW!A33, DSW 2022 to 2023 estimates!A33` | [The note on row 33 (relative risk for diarrhea episodes) says the value is the effect size from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias, but the row now holds 0.737, built on the 0.69 that 'Mo](#dsw-long-term-a33-note-cites-clasen-2015) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Adherence adjustments!A89` | [The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.](#adherence-adjustments-a89-describes-two-estimate-average) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -79,6 +79,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only the text of two cell notes is wrong. B64 and B91 already compute what the labelled row 62/89 and the note on A62 describe, so no value in the workbook changes; Results summary!B3:E4 and B7:E7 are unaffected.
 
 > **Review (gpt-6): confirmed, high confidence.** B64 and B91 use B62 and B89 respectively. Both resolve exclusively to B125. The two constants there reproduce the WASH percentages cited in its note, consistent with the stated Humphrey source on A62. B82 is a separate DSW ratio used by B83. I checked the earlier 1dxRfhPnTB workbook, where B38 did use B32 = B12, so that note once matched the formula. The current A89 note mentions a blend and also needs attention, but neither current Kenya cell uses DSW for this particular multiplier.
+
+### adherence-adjustments-a89-describes-two-estimate-average
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Adherence adjustments!A89`
+
+**Claim.** The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.
+
+**Evidence.**
+
+- `Adherence adjustments!A89`: `value 'Adjustment for self-report bias, DHS'`
+- `Adherence adjustments!B89`: `=$B$125`
+- `Adherence adjustments!C89`: `=$B$125`
+- `Adherence adjustments!D89`: `=$B$125`
+- `Adherence adjustments!B125`: `=0.58/(0.87)`
+- `Adherence adjustments!B82`: `=B81/B80`
+- `Adherence adjustments!B62`: `=$B$125`
+- `Adherence adjustments!C62`: `=average($B$125)`
+
+**Expected.** Describe the single Humphrey 2019 adjustment used in row 89, as in A62, unless a two-source average is intended.
+
+**Explanation.** I came across this while reviewing the B64/B91 DSW attribution. A89 separately describes a compromise between two estimates with opposite expected biases. The entire row points to B125, which divides two percentages from a single study. No Evidence Action term is hidden inside that fraction. The DSW ratios in row 82 vary by country. The parallel A62 note explicitly describes using only Humphrey for this DHS question. C62 and D62 even retain AVERAGE around that single input. This suggests the two-source method was dropped and A89 left behind, although intent is less certain than the discrepancy.
+
+**Impact basis.** Updating A89 alone leaves all numbers unchanged. Recalc gives B91 = 0.4158441948, B102 = 0.09968234396 and Results summary!E3 = 5.275528027. As a diagnostic only, if the note were intended and row 82 were the second estimate, setting B89:D89 to =AVERAGE(B82,$B$125) across gives B91 = 0.4901432268, B102 = 0.1053976541 and E3 = 5.250514383. The note does not uniquely specify the EvAc series, so I propose no numeric change.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Re-derived from the snapshot. The note on A89 says the DHS self-report adjustment is an average of two estimates, (i) one from Evidence Action data on a specific water sample and (ii) one from Humphrey 2019 on 'ever' treating water. B89:D89 are all =$B$125, and B125 is =0.58/(0.87), a single ratio whose own note quotes only Humphrey 2019 (58% of samples with free chlorine, 87% 'ever treats'). Row 89 is read only by row 91. So the note and the formula do disagree, in all three columns. I looked for a reading under which the note is right and found none: the Evidence Action ratios sit in row 82 (0.90, 0.50, 0.94) and row 89 does not read them; the later weighted average in row 102 combines whole estimates of the treatment rate, not two self-report adjustments for the DHS figure. On which side is out of date, the workbook points to the note: (1) the parallel row 62 in the ILC block has the same label and the same value, and its note says 'We therefore use data from Humphrey 2019 (see below)', followed by the same two caveats word for word; (2) C62 and D62 are =average($B$125), an AVERAGE left around one argument, which is what remains when a second term is removed from a two-term average; (3) the trial table assigns the proxies by question type: C107 and C110 take =average($B$62:$D$62) with the note 'Using DHS data as a proxy, since the question is about treating water, without reference to any specific timeline', while C109 takes the Evidence Action ratios with the note 'Using EvAc data as a proxy, since question refers to a specific water sample', so the current design keeps the two kinds of estimate apart on purpose; (4) the heading A124 presents B125 as the adjustment for DHS data; (5) the notes on this tab lag the formulas elsewhere too: the note shared by B64 and B91 still says the self-report adjustment 'derived from DSW data' is used, which was true of the 2021 version (sources/1dxRfhPnTB, Adherence adjustments!B38 =B34*B32*B37 with B32 the DSW-derived ratio) and is true of neither row now. That gives three generations of text (DSW ratio only, average of two, Humphrey only) over formulas that all use the Humphrey ratio. I cannot rule out from the workbook that the average was meant to stay for the DSW block and the formula was the thing changed by mistake (the wording at A89 has a typo corrected that A62 still has, so the order of edits is not certain), which is why this is medium and not high. Either way one of the two is wrong, and the category (label-mismatch on the note, impact none) is the one TASK.md prescribes when the value side is the better supported. The finding's diagnostic figures for the other reading are right (below), and its caution that the note does not say which Evidence Action series would be averaged is fair: row 82 is the natural candidate, but row 55 holds a different Evidence Action ratio for Kenya (0.625, from the ILC pilot).
 
 ### dsw-b120-funging-mixes-cost-bases
 
@@ -347,27 +372,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Row 33 copies 'Morbidity effect size'!B7, which adjusts the typed relative risk in B3 for self-report bias. The note on A33 reads: 'This is the effect size of home chlorination products from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias.' followed by the DOI of the 2015 review. In the 2022 public model (sources/1dxRfhPnTB) that was accurate: its 'Morbidity effect size'!B3 is 0.77 with the note 'Clasen et al. 2015, abstract', its B7 is 0.805, and its DSW tab carries the same sentence on the same row. In this workbook B3 has been changed to 0.69 and its note now says 'Based on unpublished update to Clasen Meta-analysis, 2022 update', so B7 and row 33 are 0.737. The note on the source tab was rewritten for the new figure; the note on row 33 of DSW, DSW_long term and 'DSW 2022 to 2023 estimates' (identical text in all three) was not. A reader who follows the DOI finds 0.77, which is not the figure behind the row. The same sentence is still correct where it sits over the old value: 'DSW estimates as of 2022'!A30, whose row holds the typed 0.805. whence.py on 'Morbidity effect size'!B3 reports 21 loose matches for 0.69 and prints 12 of them, all unrelated rows (household figures for districts, other charities' models), which is what one expects for an unpublished figure; I am not questioning the value, only the note. Checked for an innocent reading: 'the Clasen meta-analysis' loosely covers its update, but the note names the 2015 paper and links it, and the workbook itself distinguishes the two in the Morbidity effect size tab. Separately, the label on the same cell calls the number a 'relative risk reduction' although it is a relative risk (rows 36 and 37 use 1-B33, and the source row is labelled 'Diarrhea RR adjusted for self-report bias'); that wording is unchanged from the 2022 model and I have not filed it on its own. No number is affected by either.
 
 **Impact basis.** The note sits on a label cell that no formula reads. Row 33 is ='Morbidity effect size'!B7 in all three tabs and is correct as it stands; rewording the note cannot change Results summary!B3:E4 or B7:E7.
-
-### adherence-adjustments-a89-describes-two-estimate-average
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Adherence adjustments!A89`
-
-**Claim.** The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.
-
-**Evidence.**
-
-- `Adherence adjustments!A89`: `value 'Adjustment for self-report bias, DHS'`
-- `Adherence adjustments!B89`: `=$B$125`
-- `Adherence adjustments!C89`: `=$B$125`
-- `Adherence adjustments!D89`: `=$B$125`
-- `Adherence adjustments!B125`: `=0.58/(0.87)`
-- `Adherence adjustments!B82`: `=B81/B80`
-- `Adherence adjustments!B62`: `=$B$125`
-- `Adherence adjustments!C62`: `=average($B$125)`
-
-**Expected.** Describe the single Humphrey 2019 adjustment used in row 89, as in A62, unless a two-source average is intended.
-
-**Explanation.** I came across this while reviewing the B64/B91 DSW attribution. A89 separately describes a compromise between two estimates with opposite expected biases. The entire row points to B125, which divides two percentages from a single study. No Evidence Action term is hidden inside that fraction. The DSW ratios in row 82 vary by country. The parallel A62 note explicitly describes using only Humphrey for this DHS question. C62 and D62 even retain AVERAGE around that single input. This suggests the two-source method was dropped and A89 left behind, although intent is less certain than the discrepancy.
-
-**Impact basis.** Updating A89 alone leaves all numbers unchanged. Recalc gives B91 = 0.4158441948, B102 = 0.09968234396 and Results summary!E3 = 5.275528027. As a diagnostic only, if the note were intended and row 82 were the second estimate, setting B89:D89 to =AVERAGE(B82,$B$125) across gives B91 = 0.4901432268, B102 = 0.1053976541 and E3 = 5.250514383. The note does not uniquely specify the EvAc series, so I propose no numeric change.
 
