@@ -1,0 +1,81 @@
+{
+  "id": "inputs-h57-insecticide-decay-unwired",
+  "snapshot": "9d5ea519462f",
+  "unit": "inputs-r0001-r0060",
+  "category": "other",
+  "cells": [
+    "Inputs!H57:H60",
+    "Inputs!H67:H69"
+  ],
+  "claim": "The seven inputs that describe insecticide (chemical) decay, four for the share of pyrethroid remaining on nets by year and three coefficients relating insecticide content to effectiveness, are read by no formula; net effectiveness over time is reduced for physical damage only.",
+  "evidence": [
+    {
+      "cell": "Inputs!C56",
+      "value": "Pyrethroid content lost due to insecticide decay"
+    },
+    {
+      "cell": "Inputs!E58",
+      "value": "Proportion of pyrethroid insecticide remaining on standard nets during the 1st year following a distribution"
+    },
+    {
+      "cell": "Inputs!G58",
+      "value": "input"
+    },
+    {
+      "cell": "Inputs!H57",
+      "value": 0.6675
+    },
+    {
+      "cell": "Inputs!H58",
+      "value": 0.875
+    },
+    {
+      "cell": "Inputs!H59",
+      "value": 0.625
+    },
+    {
+      "cell": "Inputs!H60",
+      "value": 0.4
+    },
+    {
+      "cell": "Inputs!C66",
+      "value": "Relationship between insecticide content and effectiveness"
+    },
+    {
+      "cell": "Inputs!H67",
+      "value": -1
+    },
+    {
+      "cell": "Inputs!H68",
+      "value": 2
+    },
+    {
+      "cell": "Inputs!H69",
+      "value": 0
+    },
+    {
+      "cell": "Durability!A43",
+      "value": "Effective coverage provided by distributed ITNs after accounting for physical decay"
+    },
+    {
+      "cell": "Durability!I47",
+      "formula": "=(I25*$H$39)+$H40+(I25*$H$41)"
+    },
+    {
+      "cell": "Durability!I49",
+      "formula": "=(I27*$H$39)+$H40+(I27*$H$41)"
+    }
+  ],
+  "expected": "Either the durability calculation uses these inputs, so that the insecticide's contribution falls as the insecticide is lost, or the two blocks are removed or marked as not used. The workbook does not say which is intended.",
+  "proposed_fix": [],
+  "explanation": "The Inputs tab has a block 'Pyrethroid content lost due to insecticide decay' (rows 57 to 60: 66.75% remaining on the trial nets in year 1, and 87.5%, 62.5% and 40% on standard nets in years 1 to 3) and a block 'Relationship between insecticide content and effectiveness' (rows 67 to 69, the coefficients of a quadratic). All seven cells carry the type tag 'input' and cite GiveWell's durability analysis. trace.py finds no reader for any of them. The Durability tab, which reads the neighbouring inputs (rows 40 to 54, 63 and 64), works out 'effective coverage ... after accounting for physical decay': in rows 47 to 49 the physical share and the joint share are scaled by the physical-condition index, and the share attributable to the insecticide alone ($H40) is carried at full strength in every year. Nothing else in the workbook applies a loss of insecticide. So a reader of the Inputs tab would think the model lets insecticide content fall to 40% by year 3 and feeds that through a content-effectiveness curve, and it does not; changing these inputs changes nothing. The sister model (target givewell-itn-2026) is the same, so this is not specific to this copy. I could not tell whether chemical decay was dropped on purpose and the inputs left behind, or whether the step that used them was lost in a rebuild; that is why this is filed as unused inputs and not as a wrong formula.",
+  "impact": {
+    "size": "latent",
+    "basis": "No result changes with the workbook as it is. In my recalc.py run, setting Inputs!H57:H60 to 0.3, 0.5, 0.3 and 0.1 left Durability!K47 at 0.8623, Durability!K49 at 0.37542 and Main CEA!K239 and L239 at 15.47104338 and 17.03192501. If the authors do mean insecticide loss to reduce effectiveness, the results would be lower by an amount I cannot compute, because the formula that would use these inputs is not in the workbook."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

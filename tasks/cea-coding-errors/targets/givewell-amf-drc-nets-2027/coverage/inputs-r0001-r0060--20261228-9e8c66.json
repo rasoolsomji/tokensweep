@@ -1,0 +1,48 @@
+{
+  "unit": "inputs-r0001-r0060",
+  "snapshot": "9d5ea519462f",
+  "completed": true,
+  "checked": "Read every row 1:60 and the notes. Nearly all cells are typed inputs. By script, for every location column I to AH: the three cost shares (rows 11 to 13) and the three net-condition shares for each of years 1 to 3 (rows 40 to 48) were added up; the population lookups in rows 29 to 31 were recomputed from the GBD estimates tab (one matching row each, equal to the stored value, for the ten columns that use formulas). Compared rows 8 to 60 with the sister model (target givewell-itn-2026), matching columns by their headings: 1,136 cells equal and 30 differ, all in rows 8, 11, 13, 16 and 29 to 31 (grant size, the DRC column's cost shares, costs for some Nigerian states, and populations, where the sister uses GBD 2023 throughout). The typed populations for the two groups of Nigerian states (P and Q) match the cited source workbook 1M8oDu73Yc (whence.py). Traced the readers of the shared inputs in column H: rows 51 to 54 are read by the Durability tab; rows 8 and 57 to 60 are read by nothing. Row 4 repeats Main CEA row 239 in each column.",
+  "not_checked": "The cost shares, cost per net, usage and durability figures come from analyses that are not public (README), so apart from the sums and the comparison with the sister model they were not checked. I did not check the single-state Nigerian populations (V to AH, typed) against a source.",
+  "findings": [
+    "inputs-h57-insecticide-decay-unwired"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!J29:J31",
+      "suspicion": "Côte d'Ivoire's populations are typed (33,836,062 in total) and differ from this workbook's own GBD estimates table (27,861,876, for 2021), while the other countries look their figures up from that table; column AJ says 'GBD 2023 (DRC); GBD 2021 (rest)'.",
+      "why_dismissed": "The typed figures equal the sister model's looked-up values for Côte d'Ivoire (33836061.83, 4970274.94, 8202821.68), which come from GBD 2023, and the other typed Côte d'Ivoire inputs lower down (rows 121 to 130, 147 and 148) also equal the sister's, so the column is internally consistent at the newer vintage. Only the source label is incomplete. I did not test the effect of switching the column back to 2021."
+    },
+    {
+      "cells": "Inputs!L11:M13",
+      "suspicion": "The Ituri and Kasai Oriental cost shares add to 1.0001719.",
+      "why_dismissed": "Too small to matter (the filed finding inputs-q11-shares-exceed-total reports under 0.02% on the result) and typed from an unpublished analysis."
+    },
+    {
+      "cells": "Inputs!J40:V48",
+      "suspicion": "The three net-condition shares add to slightly more or less than 1 in seven columns (by at most 0.00017).",
+      "why_dismissed": "Rounded inputs from an unpublished analysis; the gap is negligible."
+    },
+    {
+      "cells": "Inputs!K29:M31",
+      "suspicion": "The two province columns (Ituri, Kasai Oriental) use the national DRC population.",
+      "why_dismissed": "Main CEA reads these rows only through population shares by age, and no provincial age breakdown is in the workbook."
+    },
+    {
+      "cells": "Inputs!H8",
+      "suspicion": "Grant size is read by nothing, and its note still says the row assumes an arbitrary $1,000,000.",
+      "why_dismissed": "The README states that the grant size does not move the outputs; the note is left over from the general model, where the cell holds 1,000,000."
+    },
+    {
+      "cells": "Inputs!U13",
+      "suspicion": "Zambia's government share is a formula (=100%-U11) where every other column is typed.",
+      "why_dismissed": "It gives the right complement; harmless."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "None.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
