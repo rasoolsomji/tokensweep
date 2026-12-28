@@ -1,0 +1,65 @@
+{
+  "finding": "coverage-p67-typed-over-inputs-dash",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Key F11 places manually entered parameters on Inputs, and F58 explicitly defines the linkage. I traced Coverage P67, R67:T67 through row 68. Even when row 65 forces the fallback to K65, the local row 67 remains active. All four Inputs cells instead contain unused dashes. Q115's note and its cited Calculations row 54 concern Nigerian state estimates and do not explain a special override for P or R:T. The adjustment itself could be deliberate, especially the zeros. The defect is that an active assumption is missing from the parameter sheet. Populate the four inputs and link them in the same change.",
+  "impact_check": "In recalc.py moving the actual assumptions (-50%, 0, 0, 0) and linking kept Main CEA rows 239 and 260 unchanged. I tested -25% in Inputs P115 and +10% in R115:T115. With the original wiring nothing moved. With links, Coverage P68 rose from 0.03703405657 to 0.05555108486, Main CEA P239 fell from 26.06005878 to 25.27398645 and P260 rose from 2468.218528 to 2544.985138. R/S/T239 fell from 13.81752/9.19167/21.30940 to 13.64469/9.10823/21.05340.",
+  "evidence": [
+    {
+      "cell": "Key!F11",
+      "value": "This sheet contains all of the manually entered input values informing the CEA, along with the sources and reasoning supporting them. This sheet also contains inputs sourced from the \"GBD estimates\" sheet."
+    },
+    {
+      "cell": "Key!F58",
+      "value": "A value pulled from the \"Inputs\" sheet"
+    },
+    {
+      "cell": "Coverage!P67",
+      "value": -0.5
+    },
+    {
+      "cell": "Coverage!Q67",
+      "formula": "=Inputs!Q115"
+    },
+    {
+      "cell": "Coverage!R67",
+      "value": 0
+    },
+    {
+      "cell": "Coverage!S67",
+      "value": 0
+    },
+    {
+      "cell": "Coverage!T67",
+      "value": 0
+    },
+    {
+      "cell": "Coverage!P68",
+      "formula": "=iferror(P65*P58*(1+$H66)*(1+P67),$K$65*P58*(1+$H66)*(1+P67))"
+    },
+    {
+      "cell": "Inputs!P115",
+      "value": "-"
+    },
+    {
+      "cell": "Inputs!Q115",
+      "value": -0.5
+    },
+    {
+      "cell": "Inputs!R115",
+      "value": "-"
+    },
+    {
+      "cell": "Inputs!S115",
+      "value": "-"
+    },
+    {
+      "cell": "Inputs!T115",
+      "value": "-"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

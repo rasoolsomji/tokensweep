@@ -1,0 +1,66 @@
+{
+  "id": "no-funging-cea-d48-inverted-mortality-ratio",
+  "snapshot": "329b917a40e0",
+  "unit": "no-funging-cea-r0001-r0050",
+  "category": "label-mismatch",
+  "cells": [
+    "No_funging_CEA!D48",
+    "CEA!D48",
+    "No_leverage_CEA!D48"
+  ],
+  "claim": "The D48 notes call the ORS ratio of direct to indirect deaths lower than the malaria comparator, but the lower ratio is indirect deaths per direct death.",
+  "evidence": [
+    {
+      "cell": "No_funging_CEA!D48",
+      "value": "As per SMC CEA (see cell note for more information)"
+    },
+    {
+      "cell": "No_funging_CEA!A48",
+      "value": "# indirect deaths due to diarrhea averted for each direct diarrhea death averted"
+    },
+    {
+      "cell": "No_funging_CEA!B48",
+      "value": 0.5
+    },
+    {
+      "cell": "No_funging_CEA!B49",
+      "formula": "=B47+(B47*B48)"
+    },
+    {
+      "cell": "CEA!D48",
+      "value": "As per SMC CEA (see cell note for more information)"
+    },
+    {
+      "cell": "CEA!B48",
+      "value": 0.5
+    },
+    {
+      "cell": "CEA!B49",
+      "formula": "=B47+(B47*B48)"
+    },
+    {
+      "cell": "No_leverage_CEA!D48",
+      "value": "As per SMC CEA (see cell note for more information)"
+    },
+    {
+      "cell": "No_leverage_CEA!B48",
+      "value": 0.5
+    },
+    {
+      "cell": "No_leverage_CEA!B49",
+      "formula": "=B47+(B47*B48)"
+    }
+  ],
+  "expected": "Change 'lower ratio of direct-to-indirect deaths' to 'lower ratio of indirect-to-direct deaths' in the three notes and keep the 0.5 input.",
+  "proposed_fix": [],
+  "explanation": "The notes first specify 0.5 indirect deaths per direct death for diarrhea, and describe the SMC value as 0.75 on the same basis. They then say 'a slightly lower ratio of direct-to-indirect deaths in this case'. Those reciprocals are 2 for ORS and 4/3 for SMC, so the stated direction would be higher. A48 and the reasoning about continued vulnerability both support the opening definition. Row 49 adds half of direct mortality. This comparison is internal to each note and requires no assumption about the inaccessible SMC file.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the wording of the notes changes. recalc.py shows No_funging_CEA B47 of 6.208604076 and B49 of 9.312906114 per 1000, consistent with adding 0.5 indirect per direct death. CEA B158/C158 stay at 15.72488529 and 21.30567703 and VOI B89 at 20.01515326."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
