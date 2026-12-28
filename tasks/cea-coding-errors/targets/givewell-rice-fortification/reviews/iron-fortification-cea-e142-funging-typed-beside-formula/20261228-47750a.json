@@ -1,0 +1,29 @@
+{
+  "finding": "iron-fortification-cea-e142-funging-typed-beside-formula",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I found this independently while auditing rows 129 to 150, before looking at what was filed: this is a repeat find by the same model, not an independent confirmation. In the row 'Adjustment for funging', West Bengal (E142) is a typed -5% and Madhya Pradesh (F142) is a formula, a quarter of Nutrition International's 'light touch' budget per state and year over the average cost per state and year, which gives -3.84%. Every other row of the block treats the two states the same way (the same typed value in both, or the same formula). The formula has nothing specific to Madhya Pradesh in it: all its references are fixed and it averages the two states' costs, so it would give the same figure in either column. The only note on the row calls the figure a subjective guess about alternative donors and does not distinguish the states. So one of the two cells was left behind when the row was changed; which one, the workbook does not show, and the finding rightly gives both readings. Medium because a deliberate difference between states cannot be ruled out, though nothing supports one.",
+  "impact_check": "My own recalc.py runs. With E142 set to F142's formula: E142 -0.05 -> -0.03840828118 and E144 10.85196934 -> 10.984383 (+1.22%), F144 unchanged. With F142 typed as -0.05: F144 10.83129203 -> 10.70072383 (-1.21%), E144 unchanged. These match the finding. At a little over 1% I would have called the size small, not moderate.",
+  "evidence": [
+    {
+      "cell": "Iron fortification CEA!B142",
+      "value": "Adjustment for funging"
+    },
+    {
+      "cell": "Iron fortification CEA!E142",
+      "value": -0.05
+    },
+    {
+      "cell": "Iron fortification CEA!F142",
+      "formula": "=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1"
+    },
+    {
+      "cell": "NI Cost!B102",
+      "formula": "=5000000/16/3"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
