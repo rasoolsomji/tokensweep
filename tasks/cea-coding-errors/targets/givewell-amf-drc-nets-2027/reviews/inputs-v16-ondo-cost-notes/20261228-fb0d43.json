@@ -1,0 +1,24 @@
+{
+  "finding": "inputs-v16-ondo-cost-notes",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I re-derived the facts from the snapshot (rows.py on Inputs rows 9 to 17 and the notes file). The notes on Inputs!V16, AC16 and AE16 (Abia, FCT, Kogi) each read 'Assuming the same costs as for Ondo'. Ondo (AG16) is 4.91 with the note 'Set to match Borno'; the three cells hold 4.84, 4.71 and 4.67. Three different amounts cannot all be Ondo's cost, and the columns that really do equal Ondo's 4.91 (W16, AF16) carry a different note ('Set to match Borno'), so there is no reading of the note under which it describes these values. The mismatch is real.\n\nWhere I differ from the finding is on which side is out of date: I think the workbook settles it, so the category should be label-mismatch on the three notes with impact none, not transcription-error with impact unknown, and no value should change. Two things point the same way. (1) In rows 11 and 13 exactly these three columns, with Borno, have had their 'same cost breakdown as for Ondo' notes replaced by a link to a state-level sheet, while the other Nigerian states keep the Ondo note. The shares entered there are what a fixed government cost of about $0.20 per net gives when divided by the row 16 values: 0.20/4.84 = 0.041322 against V13 0.041323, 0.20/4.71 = 0.042463 against AC13 0.04246, 0.20/4.67 = 0.042827 against AE13 0.042795, and for Borno 0.20/4.91 = 0.040733 against Y13 0.040727. Ondo's own share (AG13 0.042899) times 4.91 gives 0.2106, so the three states are not using Ondo's breakdown either. The cost-share inputs were therefore worked out from, or alongside, the state-specific totals 4.84, 4.71 and 4.67; had the totals been meant to be 4.91, the shares would be wrong instead. (2) The sister model targets/givewell-itn-2026 carries the same three values (Inputs!Q16 4.84, X16 4.71, Z16 4.67) with the same three notes and Ondo at 4.91, so the values are settled inputs carried between versions, not a slip of the keyboard in this copy. The likeliest history is that all three once took Ondo's figure, were later given their own, and the row 16 notes (and the untouched row 12 notes) were left behind.\n\nI looked for an innocent reading of the note (for example 'the same non-net costs as Ondo, with a different net price'): nothing in the workbook says so, the row is the total cost per net, and the analysis it cites is not public (sources/README lists all the linked cost workbooks as not downloadable), so it cannot be ruled out completely; hence medium. whence.py finds no relevant source cell for any of the three values, as the finding says.",
+  "impact_check": "recalc.py with Inputs!V16, AC16 and AE16 all set to 4.91 (the reading I think is wrong): Main CEA!V239 17.07764648 -> 16.8375123 (-1.41%), AC239 14.83791207 -> 14.24297929 (-4.01%), AE239 18.36011648 -> 17.47400876 (-4.83%); V260 3553.417058 -> 3604.095382, AC260 4246.790022 -> 4424.179496, AE260 3173.248844 -> 3334.164426. These match the finding's figures. Under the reading I think is right (the notes are stale) no number changes.",
+  "evidence": [
+    {"cell": "Inputs!V16", "value": 4.84},
+    {"cell": "Inputs!AC16", "value": 4.71},
+    {"cell": "Inputs!AE16", "value": 4.67},
+    {"cell": "Inputs!AG16", "value": 4.91},
+    {"cell": "Inputs!W16", "value": 4.91},
+    {"cell": "Inputs!Y16", "value": 4.91},
+    {"cell": "Inputs!V13", "value": 0.041323},
+    {"cell": "Inputs!AC13", "value": 0.04246},
+    {"cell": "Inputs!AE13", "value": 0.042795},
+    {"cell": "Inputs!Y13", "value": 0.040727},
+    {"cell": "Inputs!AG13", "value": 0.042899}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
