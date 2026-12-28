@@ -1,0 +1,62 @@
+{
+  "id": "benefits-for-existing-childrenf-b14-lifetime-births-per-birth",
+  "snapshot": "edaeb9891059",
+  "unit": "benefits-for-existing-childrenf-r0001-r0046",
+  "category": "logic-slip",
+  "cells": [
+    "Benefits for existing childrenf!B14",
+    "Benefits for existing childrenf!B18",
+    "Benefits for existing childrenf!B46"
+  ],
+  "claim": "The alternative method works out the value 'per averted unwanted birth' from a household that is smaller by the lifetime number of births averted by contraception (0.79), not by one birth, and then multiplies by births averted per year, so the lifetime factor enters twice or the per-birth effect is understated.",
+  "evidence": [
+    {
+      "cell": "Benefits for existing childrenf!A14",
+      "value": "Household size with contraception"
+    },
+    {
+      "cell": "Benefits for existing childrenf!B14",
+      "formula": "='Household size'!B20-'Pregnancies averted'!C24"
+    },
+    {
+      "cell": "Pregnancies averted!A24",
+      "value": "Projected unwanted live births averted by contraception (lifetime)"
+    },
+    {
+      "cell": "Pregnancies averted!C24",
+      "value": 0.7948483431
+    },
+    {
+      "cell": "Benefits for existing childrenf!B18",
+      "formula": "=ln(1/B14)-ln(1/B13)"
+    },
+    {
+      "cell": "Benefits for existing childrenf!A21",
+      "value": "Units of value per household member per averted unwanted birth"
+    },
+    {
+      "cell": "Benefits for existing childrenf!A45",
+      "value": "Total units of value per unwanted birth"
+    },
+    {
+      "cell": "Benefits for existing childrenf!B46",
+      "formula": "=B45*B12"
+    },
+    {
+      "cell": "Benefits for existing childrenf!B12",
+      "formula": "=Model!B13"
+    }
+  ],
+  "expected": "One consistent basis. Either the per-birth figures use a household one person smaller (B14 = B13 - 1) and are then multiplied by births averted per year, or the figures stay on the lifetime basis and are divided by the years of contraceptive use ('Pregnancies averted'!C15) instead of multiplied by births per year.",
+  "proposed_fix": [],
+  "explanation": "Rows 16 to 45 are labelled per averted unwanted birth: the gain in consumption per person when the household has one child fewer, valued over three phases of that child's life, and row 46 multiplies the total by the number of unwanted births averted per year of contraception. But the smaller household in B14 is the usual household size minus 'Pregnancies averted'!C24, which is the number of unwanted births averted over a woman's whole period of use (0.79), not one birth. So B18 measures the effect of 0.79 fewer children and calls it the effect of one. Births per year (B12) is that same lifetime figure spread over the years of use (0.7948 / 16.17 = 0.0491), so multiplying a lifetime-sized effect by it counts the 0.79 twice. The same B14 also sets the number of household members who benefit in rows 22, 31 and 41. The tab's note on A10 says this alternative method is only a point of comparison and was not checked carefully, and nothing reads its result, so no model output is affected; it matters only if the comparison figure is used to judge the primary method.",
+  "impact": {
+    "size": "none",
+    "basis": "trace.py: nothing reads B46; Model!B106 is unchanged in my recalc.py runs. The comparison figure itself moves: with B14 set to =B13-1, B18 0.187456873 -> 0.242140052, B45 5.006961414 -> 7.615910547 and B46 0.2460673717 -> 0.3742843087 (+52%); keeping the lifetime basis and setting B46 to =B45/'Pregnancies averted'!C15 gives 0.3095777627 (+26%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
