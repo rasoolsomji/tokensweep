@@ -9,10 +9,10 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 807 of 1392 |
-| Units audited by two model families | 365 of 1392 |
-| Findings | 614 |
+| Units audited by two model families | 366 of 1392 |
+| Findings | 616 |
 | Confirmed twice | 70 |
-| Confirmed once | 367 |
+| Confirmed once | 369 |
 | Disputed | 26 |
 | Refuted | 3 |
 | Unreviewed | 148 |
@@ -32,7 +32,7 @@ Cost-effectiveness models.
 | [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 5 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`givewell-family-planning-outreach`](givewell-family-planning-outreach/README.md) | GiveWell, Family planning mobile outreach program BOTEC / CEA, 2026 (public) | 1 | 4 of 4 | 1 of 4 | 0 | 0 of 0 |
 | [`givewell-gavi-malaria-vaccines`](givewell-gavi-malaria-vaccines/README.md) | GiveWell, CEA of malaria vaccine procurement for 2026 malaria vaccine grant to Gavi, November 2026 (public) | 1 | 16 of 23 | 0 of 23 | 10 | 0 of 10 |
-| [`givewell-givedirectly-poverty-relief`](givewell-givedirectly-poverty-relief/README.md) | GiveWell, CEA of GiveDirectly's Cash for Poverty Relief program, 2024 (public) | 1 | 18 of 25 | 1 of 25 | 10 | 0 of 10 |
+| [`givewell-givedirectly-poverty-relief`](givewell-givedirectly-poverty-relief/README.md) | GiveWell, CEA of GiveDirectly's Cash for Poverty Relief program, 2024 (public) | 1 | 18 of 25 | 1 of 25 | 11 | 0 of 11 |
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 20 of 20 | 36 | 15 of 36 |
 | [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 12 of 17 | 1 of 17 | 10 | 0 of 10 |
 | [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 12 of 12 | 3 of 12 | 14 | 0 of 14 |
@@ -40,7 +40,7 @@ Cost-effectiveness models.
 | [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 5 of 5 | 1 of 5 | 6 | 0 of 6 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
 | [`givewell-new-incentives-ors`](givewell-new-incentives-ors/README.md) | GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public) | 1 | 9 of 20 | 1 of 20 | 8 | 0 of 8 |
-| [`givewell-ors-zinc-bauchi`](givewell-ors-zinc-bauchi/README.md) | CHAI ORS/Zinc CEA - updated costs January 2024 (public) | 1 | 17 of 25 | 6 of 25 | 13 | 0 of 13 |
+| [`givewell-ors-zinc-bauchi`](givewell-ors-zinc-bauchi/README.md) | CHAI ORS/Zinc CEA - updated costs January 2024 (public) | 1 | 17 of 25 | 7 of 25 | 14 | 0 of 14 |
 | [`givewell-rice-fortification`](givewell-rice-fortification/README.md) | GiveWell, CEA of Nutrition International's rice fortification program, 2024 (public) | 1 | 18 of 19 | 1 of 19 | 12 | 0 of 12 |
 | [`givewell-smc`](givewell-smc/README.md) | GiveWell, seasonal malaria chemoprevention (SMC) CEA | 1 | 12 of 12 | 12 of 12 | 20 | 13 of 20 |
 | [`givewell-tb-household-contacts`](givewell-tb-household-contacts/README.md) | Community-based TB household contact management in India (public) | 1 | 13 of 14 | 3 of 14 | 8 | 0 of 8 |

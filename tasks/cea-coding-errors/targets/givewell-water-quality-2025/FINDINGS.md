@@ -13,13 +13,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Adherence adjustments!B90, Adherence adjustments!B91` | [In the DSW counterfactual block, B90 ('[Kenya only] Water treatment due to DSW implementation during DHS survey (pp)') is computed and annotated but nothing reads it: B91 is =B85*B89*B88, whereas the parallel ILC-block c](#adherence-adjustments-b91-omits-dsw-overlap) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `DSW_long term!B23:D23, DSW_long term!B50:D50, DSW_long term!` | [The internal validity adjustments in the DSW tabs (rows 6, 23 and 50) read columns B to D of 'Internal validity adjustment', which are headed ILC Kenya, ILC Uganda and ILC Malawi; the columns built for this programme, E ](#dsw-long-term-b23-reads-ilc-columns) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | none | `Adherence adjustments!B64, Adherence adjustments!B91` | [The notes on B64 and B91 say the DHS-based counterfactual uses 'the self-report bias adjustment derived from DSW data', but both formulas multiply by the row 'Adjustment for self-report bias, DHS' (B62, B89), which is =$](#adherence-adjustments-b64-note-names-dsw-bias) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `DSW 2022 to 2023 estimates as o!B157:D157` | [The notes on B157:D157 give Grant size!E36, D36 and C36 of the 2021 cost workbook as the source of these cells, but the cells are =(64723380/77416486)*B156 (GiveWell's 84% share of projected 2022 to 2023 costs); the cite](#dsw-2022-to-2023-estimates-as-o-b157-source-notes-carried-over) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Adherence adjustments!A89` | [The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.](#adherence-adjustments-a89-describes-two-estimate-average) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `DSW!B81:D81, DSW_long term!B81:D81, DSW 2022 to 2023 estimat` | [The downside adjustment for within-org fungibility is typed as 0% while its note says it was set to be the same as for Evidence Action's Deworm the World; in GiveWell's 2020, 2021 and 2022 cost-effectiveness analyses tha](#dsw-b81-zero-contradicts-dtw-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `Mortality effect size!H4:I4` | [For Reller 2003 the treatment group is entered as 739 children against 187 controls, a ratio of four to one, although the note on D4 says the trial randomised households to five equal groups and that only the two bleach ](#mortality-effect-size-h4-treatment-n-four-arms) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `DSW!B122:E122, DSW_long term!B122:E122, DSW 2022 to 2023 est` | [Row 122 values savings on the upstream spending that the scenario holds fixed (row 100) instead of the downstream spending that shrinks with the program (row 101).](#dsw-b122-releases-upstream-spending) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Adherence adjustments!B111, Adherence adjustments!C111` | [The weighted averages of the trials' baseline water treatment and self-report adjustment run over all five trials, but Reller 2003 has no data in either column ('(no data)' and a blank). SUMPRODUCT counts those as zero w](#adherence-adjustments-b111-no-data-trial-counted-as-zero) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `DSW!B138:D138, DSW 2022 to 2023 estimates!B140:D140` | [The deaths-averted formulas in DSW!B138:D138 and 'DSW 2022 to 2023 estimates'!B140:D140 leave out the total downside adjustment factor (row 84), which the same formula in both copies of the 2022 model (row 158, factor in](#dsw-b138-deaths-omit-downside-factor) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
-| Unreviewed | none | `DSW 2022 to 2023 estimates as o!B157:D157` | [The notes on B157:D157 give Grant size!E36, D36 and C36 of the 2021 cost workbook as the source of these cells, but the cells are =(64723380/77416486)*B156 (GiveWell's 84% share of projected 2022 to 2023 costs); the cite](#dsw-2022-to-2023-estimates-as-o-b157-source-notes-carried-over) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `DSW!A21, DSW_long term!A21, DSW 2022 to 2023 estimates!A21` | [The note on row 21 (relative risk of all-cause mortality, over-5s) says the value is the publication bias-corrected odds ratio reported in the Kremer et al. meta-analysis, but row 21 copies row 5, which is GiveWell's own](#dsw-a21-note-describes-kremer-value) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `DSW!A3, DSW_long term!A3, DSW 2022 to 2023 estimates!A3` | [The note on A3 (percent of population under 5) gives the GBD 2019 comparison figures as 14.0% for Uganda and 17.2% for Malawi; the population data it links give 17.2% for Uganda and 14.0% for Malawi, so the two countries](#dsw-a3-note-swaps-uganda-malawi) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `DSW_long term!A33, DSW!A33, DSW 2022 to 2023 estimates!A33` | [The note on row 33 (relative risk for diarrhea episodes) says the value is the effect size from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias, but the row now holds 0.737, built on the 0.69 that 'Mo](#dsw-long-term-a33-note-cites-clasen-2015) | 0 confirm, 0 refute, 0 unclear |
@@ -188,6 +188,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** B64 and B91 use B62 and B89 respectively. Both resolve exclusively to B125. The two constants there reproduce the WASH percentages cited in its note, consistent with the stated Humphrey source on A62. B82 is a separate DSW ratio used by B83. I checked the earlier 1dxRfhPnTB workbook, where B38 did use B32 = B12, so that note once matched the formula. The current A89 note mentions a blend and also needs attention, but neither current Kenya cell uses DSW for this particular multiplier.
 
+### dsw-2022-to-2023-estimates-as-o-b157-source-notes-carried-over
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `DSW 2022 to 2023 estimates as o!B157:D157`
+
+**Claim.** The notes on B157:D157 give Grant size!E36, D36 and C36 of the 2021 cost workbook as the source of these cells, but the cells are =(64723380/77416486)*B156 (GiveWell's 84% share of projected 2022 to 2023 costs); the cited cells hold each country's share of the whole grant, which is what the same row holds in the other 2022 copy, so the notes were carried over and no longer describe the cells.
+
+**Evidence.**
+
+- `DSW 2022 to 2023 estimates as o!A157`: `value 'Spending per country, 2022 through 2023, costs attributed to GiveWell'`
+- `DSW 2022 to 2023 estimates as o!B157`: `=(64723380/77416486)*B156`
+- `DSW 2022 to 2023 estimates as o!B157`: `value 5500752.161`
+- `DSW estimates as of 2022!B157`: `value 8030291`
+- `DSW estimates as of 2022!C157`: `value 28324135`
+- `DSW estimates as of 2022!D157`: `value 27593592`
+- `Grant size!E36`: `value 8030291.233`
+- `Grant size!D36`: `value 28324134.9`
+- `Grant size!C36`: `value 27593591.96`
+
+**Expected.** The three cell notes should be removed or replaced: the calculation is described by the note on A157 (GiveWell funded $64.7m of $77.4m), and the cost figures it scales are sourced in the note on A156.
+
+**Explanation.** Another agent left this as a handoff; I tested it. In 'DSW estimates as of 2022', row 157 ('Spending per country') holds typed 8030291, 28324135 and 27593592, and the notes on its B157:D157 cite Grant size!E36, D36 and C36 of the 2021 cost workbook; those cells hold 8030291.233, 28324134.9 and 27593591.96 in sources/1cCwtsgnz-, so there the notes are right. In this tab the same three notes sit on B157:D157, but the row is a different quantity: it is labelled 'Spending per country, 2022 through 2023, costs attributed to GiveWell' and each cell is the 2022 to 2023 projected cost in row 156 times 64723380/77416486, giving 5500752, 10048625 and 9539011. Those values are not in the cited cells and are not derived from them (the constants 64723380 and 77416486 are Grant size!G36 and G13, the totals). A reader following the source link would find numbers three to five times larger than the cell for Uganda and Malawi. The formulas are right and agree with Results summary!B40:D40 and with row 139 of the current-model tab; only the notes are stale.
+
+**Impact basis.** The formulas are correct; only three cell notes are wrong. No number can change. (recalc.py --watch on B157:D157 shows the stored 5500752.161, 10048624.57 and 9539010.578.)
+
+> **Review (gpt-6): confirmed, high confidence.** The three cited country cells could help locate the numerator indirectly because G36 totals C36:F36. But none gives the ratio, the denominator or the country-specific 2022–23 costs. The exact same E36, D36 and C36 references in the earlier full-grant tab do match its rounded values. I traced C157 to 12,019,292 of projected costs, and whence identifies the two constants as rounded G36 and G13 from the source named in the notes. The calculation implements the A157 explanation. Replace the country references with the two total references and a pointer to row 156.
+
 ### adherence-adjustments-a89-describes-two-estimate-average
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Adherence adjustments!A89`
@@ -344,30 +370,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `DSW!B138:D138` → `=SUM(B11+B26)/100000/B57*B84*(1+B89)*(1+B127)*B137`; `DSW 2022 to 2023 estimates!B140:D140` → `=SUM(B11+B26)/100000/B57*B84*SUM(1+B89)*SUM(1+B127)*B139`
 
 > **Review (claude-fable-5-2): confirmed, high confidence (same model as the finding; not counted).** Independent repeat find, written by the same model family as the finding and so not a second opinion. I reached this from the other side, while auditing unit dsw-2022-to-2023-estimates-as-o-r0125-r0158 and before seeing the finding: 'DSW 2022 to 2023 estimates as o'!B158 is =SUM(B11+B23)/100000/B74*B101*(1+B106)*(1+B144)*B157, and when I compared it with the formula it is set beside in Results summary (row 37 reads 'DSW 2022 to 2023 estimates'!B140, row 41 reads this tab's B158) the only difference was the factor B101, 'Total downside adjustment factor' (0.9 in the 2022 copy), whose counterpart in the current tab is row 84. I checked the labels of the rows each formula reads (11 and 23 against 11 and 26; cost per person in 74 against 57; spillover in 106 against 89; leverage and funging in 144 against 127; spending in 157 against 139) and they match term for term. Row 84 of the current tab is =1-sum(B71,B76,B82) and is 1 for Kenya, Uganda and Malawi because all the downside items in rows 68 to 81 are 0 there (the Nigeria column has 0.1 in row 74), so nothing differs today. I also confirmed that DSW!B138 has the same omission. I found no note saying deaths averted should ignore downside adjustments, and the cost-effectiveness chain of the same tab does apply row 84 (row 92 is =B61*B84*B91).
-
-### dsw-2022-to-2023-estimates-as-o-b157-source-notes-carried-over
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `DSW 2022 to 2023 estimates as o!B157:D157`
-
-**Claim.** The notes on B157:D157 give Grant size!E36, D36 and C36 of the 2021 cost workbook as the source of these cells, but the cells are =(64723380/77416486)*B156 (GiveWell's 84% share of projected 2022 to 2023 costs); the cited cells hold each country's share of the whole grant, which is what the same row holds in the other 2022 copy, so the notes were carried over and no longer describe the cells.
-
-**Evidence.**
-
-- `DSW 2022 to 2023 estimates as o!A157`: `value 'Spending per country, 2022 through 2023, costs attributed to GiveWell'`
-- `DSW 2022 to 2023 estimates as o!B157`: `=(64723380/77416486)*B156`
-- `DSW 2022 to 2023 estimates as o!B157`: `value 5500752.161`
-- `DSW estimates as of 2022!B157`: `value 8030291`
-- `DSW estimates as of 2022!C157`: `value 28324135`
-- `DSW estimates as of 2022!D157`: `value 27593592`
-- `Grant size!E36`: `value 8030291.233`
-- `Grant size!D36`: `value 28324134.9`
-- `Grant size!C36`: `value 27593591.96`
-
-**Expected.** The three cell notes should be removed or replaced: the calculation is described by the note on A157 (GiveWell funded $64.7m of $77.4m), and the cost figures it scales are sourced in the note on A156.
-
-**Explanation.** Another agent left this as a handoff; I tested it. In 'DSW estimates as of 2022', row 157 ('Spending per country') holds typed 8030291, 28324135 and 27593592, and the notes on its B157:D157 cite Grant size!E36, D36 and C36 of the 2021 cost workbook; those cells hold 8030291.233, 28324134.9 and 27593591.96 in sources/1cCwtsgnz-, so there the notes are right. In this tab the same three notes sit on B157:D157, but the row is a different quantity: it is labelled 'Spending per country, 2022 through 2023, costs attributed to GiveWell' and each cell is the 2022 to 2023 projected cost in row 156 times 64723380/77416486, giving 5500752, 10048625 and 9539011. Those values are not in the cited cells and are not derived from them (the constants 64723380 and 77416486 are Grant size!G36 and G13, the totals). A reader following the source link would find numbers three to five times larger than the cell for Uganda and Malawi. The formulas are right and agree with Results summary!B40:D40 and with row 139 of the current-model tab; only the notes are stale.
-
-**Impact basis.** The formulas are correct; only three cell notes are wrong. No number can change. (recalc.py --watch on B157:D157 shows the stored 5500752.161, 10048624.57 and 9539010.578.)
 
 ### dsw-a21-note-describes-kremer-value
 
