@@ -1,0 +1,43 @@
+{
+  "unit": "vaccine-efficacy-r0048-r0086",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read rows 48–86 and notes and traced formulas, age references, consumers and the input block in H27:H43. Independently calculated all efficacy windows using trial ratios, interpolation and remaining-risk booster increments. Rebuilt rows 73–79 from Malaria mortality 80–86 and all four dose-specific reductions and row 86 from matching dose weights in all five columns. Errors were below 2e-10. Age and dose shares each sum to one. Tested I86=High and J86=Low in Inputs and checked branching, including I58/J58 of 0.39704/0.48090349. Compared the one-dose zeros with the Gavi model and checked the vaccination denominator in Children vaccinated and CEA.",
+  "not_checked": "Did not re-estimate clinical efficacy or audit trial data, mortality counts, or population adjustments from scratch. Entered amounts here are all zeros. whence cannot source these and I checked them against the assumptions and neighboring blocks.",
+  "findings": [
+    "key-f24-vaccinated-dose-threshold"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine efficacy!I51:M51",
+      "suspicion": "Different parentheses around the residual risk ratio.",
+      "why_dismissed": "I calculates the ratio first. J:M multiply then divide, algebraically identical for the same efficacy inputs."
+    },
+    {
+      "cells": "Vaccine efficacy!I73:M73",
+      "suspicion": "The first mortality age band has no consumer.",
+      "why_dismissed": "E82 and E83 explain the start around six months. The omitted age band has zero benefit and its share remains in the denominator."
+    },
+    {
+      "cells": "Vaccine efficacy!I83:M83",
+      "suspicion": "Only the first column fixes the age range rows.",
+      "why_dismissed": "The formulas are filled horizontally. All five use rows 74–79 and 57–62 in their own column."
+    },
+    {
+      "cells": "Vaccine efficacy!I66:M66",
+      "suspicion": "The two-dose curve falls to zero before month 12.",
+      "why_dismissed": "The input covers only six months and the note about the lack of evidence beyond seven months does not state a positive benefit through month 12."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vaccine efficacy!E96:E97",
+      "note": "The first two displayed windows say 0–5 and 6–12 months while the components say 0–6 and 7–12. Both are used as six-month windows in row 93. The difference may only be a convention for endpoints."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
