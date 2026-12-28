@@ -1,0 +1,36 @@
+{
+  "unit": "deaths-linked-to-water-quality-r0001-r0106",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Read rows 1 to 24 and the notes, then checked the pasted GBD table by a read-only script. The 19 formulas: row 5 looks up each place's 2019 share of all-age deaths from enteric infections; rows 13 to 17 look up the same share for each trial's country and years (the average of 2001 and 2002 for Guatemala, 2010 and 2011 for India, 2013 and 2014 for Bangladesh, 2015 for Kenya, 2013 and 2016 for Zimbabwe) and pull each trial's meta-analysis weight from 'Mortality effect size'!Q4:Q8; D18 is the weighted average; row 6 divides row 5 by it. For every SUMIFS term I confirmed that exactly one row of the table matches (so no term returns zero for a missing year and none adds two rows), and my recomputation equals the stored value of all nine lookups, D18 and B6:E6. The weights are in the same trial order as rows 13 to 17 (Reller, Boisson, Luby, Null, Humphrey) and sum to 1. The years in the formulas agree with column C and its notes. Readers: 'External validity adjustment' rows 4, 9 and 14 take B6 for Kenya, C6 for Uganda, D6 for Malawi and E6 for low-SDI countries, each under the matching heading. The table (rows 25 to 696, which runs past this unit; I checked all of it because the formulas read all of it): 672 rows, no blank values, every value within its bounds, no repeated combination of measure, location, age, cause and year, and the same twelve years for all twelve locations.",
+  "not_checked": "The pasted GBD values were not compared with IHME's results tool (not in sources/). I did not check the trials' data-collection years against the papers.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Deaths linked to water quality!D13:D17",
+      "suspicion": "The trials measured under-5 mortality but the lookups use the all-ages share of deaths from enteric infections; the table also holds the under-5 share.",
+      "why_dismissed": "Row 5 uses all ages too, so the ratio compares like with like, and the heading in row 5 says 'total mortality'. A modelling choice, not a slip."
+    },
+    {
+      "cells": "Deaths linked to water quality!D16:D17",
+      "suspicion": "Years are handled three ways: two adjacent years averaged, a single middle year for 2014-2016, and the two end years for 2013-2016.",
+      "why_dismissed": "Each is an estimate of the middle of the stated period; the table has 2014 and 2015 for Zimbabwe but the shares move slowly."
+    },
+    {
+      "cells": "Deaths linked to water quality!A6",
+      "suspicion": "The note says the comparison is with 'Kenya as a whole in 2019' although the row has four places, and D12 says 'diarrhea' where the cause is enteric infections.",
+      "why_dismissed": "Loose wording left from an earlier version; each column is headed with its place."
+    },
+    {
+      "cells": "Deaths linked to water quality!E13:E17",
+      "suspicion": "unit.py flags the weight references as landing on rows with different labels.",
+      "why_dismissed": "The first label (the trial name) matches in every row; the rest of the label differs only because the two tabs describe the trials differently."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py --leads lists every unread pasted data row one by one (lead type 7), about 80 lines here; grouping consecutive rows would make the output usable.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

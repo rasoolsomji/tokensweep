@@ -1,0 +1,29 @@
+{
+  "finding": "cea-a114-full-replacement-note",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I searched the notes files of the five tabs named. In each, the note on the scenario 1 probability (A114, or A115 on the two prior tabs) says the government 'would provide additional funding to fully cover the intervention', while the fraction of the programme that would still happen in that scenario is typed as 80% (B119:C119, B120 on the prior tabs) and row 126 scales the government's replacement spending by it. So the note and the model disagree, and it is the note that is out of date. The innocent explanation I looked for is that the wording is template text: it is, and that is exactly why it is wrong here. In the other workbooks in this repository that use this block the scenario 1 fraction is 100% (my script listed 34 tabs with the block; all but this workbook's five and one other have 100% there), so 'fully cover' is true in them; this model changed the fraction to 80% and rewrote the note on row 119 ('to fund the percentage of the program indicated in these cells') but left the note on row 114 as it was. Unlike a loose heading, this is a sentence that states something the model contradicts five rows below. It is text only and changes no number, and a reader who reaches row 119 is told the right thing, so the stakes are low; impact 'none' is the right size.",
+  "impact_check": "Nothing to recalculate: the note is text. I confirmed the 80% is live with the snapshot values: CEA!B126 is -3521720, which is 80% of the NGO cost of 4402150 in B29.",
+  "evidence": [
+    {
+      "cell": "CEA!A114",
+      "value": "Scenario 1: Government costs would replace philanthropic costs"
+    },
+    {
+      "cell": "CEA!B119",
+      "value": 0.8
+    },
+    {
+      "cell": "CEA!B126",
+      "formula": "=-sum(B100)*B119"
+    },
+    {
+      "cell": "CEA!B29",
+      "formula": "=94000+525441+2083982+405513+1293214"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
