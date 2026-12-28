@@ -9,10 +9,10 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 711 of 1392 |
-| Units audited by two model families | 346 of 1392 |
-| Findings | 516 |
+| Units audited by two model families | 347 of 1392 |
+| Findings | 519 |
 | Confirmed twice | 70 |
-| Confirmed once | 292 |
+| Confirmed once | 295 |
 | Disputed | 20 |
 | Refuted | 3 |
 | Unreviewed | 131 |
@@ -36,7 +36,7 @@ Cost-effectiveness models.
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 20 of 20 | 36 | 15 of 36 |
 | [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 6 of 17 | 0 of 17 | 6 | 0 of 6 |
 | [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 12 of 12 | 0 of 12 | 10 | 0 of 10 |
-| [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 14 of 14 | 0 of 14 | 8 | 0 of 8 |
+| [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 14 of 14 | 1 of 14 | 11 | 0 of 11 |
 | [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 5 of 5 | 0 of 5 | 3 | 0 of 3 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
 | [`givewell-new-incentives-ors`](givewell-new-incentives-ors/README.md) | GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public) | 1 | 7 of 20 | 1 of 20 | 4 | 0 of 4 |
