@@ -1,0 +1,39 @@
+{
+  "finding": "treatment-effects-c20-fixed-test-performance",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "C20, 'Adjustment for performance of tests used in the studies', is =1/76.1%. The 76.1% is the value of C47 on the same tab, =average(C46,100%) with C46 at 52.2%, and the note shared by D20 and D47 describes exactly that average, so C20 is the reciprocal of C47 with C47's value typed in. Nothing reads C47 (trace.py), so the input in C46 and the calculation in C47 are cut off from the model: changing C46 changes no result. The workbook this tab was adapted from (17ivGP0KAT in sources/) has the link, =1/Assumptions!$C$46 where Assumptions!C46 is =average(C45,100%), which shows the typed number is a link lost in the adaptation and not a deliberate freeze. Nothing changes today because 76.1% is what C47 returns.",
+  "impact_check": "My own recalc.py runs. With C20 set to =1/C47 at published inputs, Main CEA!B2 stays 29.04817878. With C46 set to 0.6 and the model as published, C47 becomes 0.8 while C20 stays 1.314060447 and Main CEA!B2 stays 29.04817878. With C46 at 0.6 and the link restored, C20 is 1.25, Main CEA!B2 is 27.5552182 (-5.14%) and Main CEA!B122 goes from 977.2979858 to 1027.382902. These match the finding; 'latent' is right. I did not check Summary CEA!B52.",
+  "evidence": [
+    {
+      "cell": "Treatment effects!C20",
+      "formula": "=1/76.1%"
+    },
+    {
+      "cell": "Treatment effects!C47",
+      "formula": "=average(C46,100%)"
+    },
+    {
+      "cell": "Treatment effects!C47",
+      "value": 0.761
+    },
+    {
+      "cell": "Treatment effects!C46",
+      "value": 0.522
+    },
+    {
+      "source": "17ivGP0KAT",
+      "cell": "Treatment effects!C20",
+      "formula": "=1/Assumptions!$C$46"
+    },
+    {
+      "source": "17ivGP0KAT",
+      "cell": "Assumptions!C46",
+      "formula": "=average(C45,100%)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
