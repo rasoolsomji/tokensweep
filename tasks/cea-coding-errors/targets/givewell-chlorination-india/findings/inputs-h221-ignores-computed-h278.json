@@ -1,0 +1,73 @@
+{
+  "id": "inputs-h221-ignores-computed-h278",
+  "snapshot": "66df6ab248a4",
+  "unit": "ilc-benefits-r0041-r0052",
+  "category": "hardcoded-value",
+  "cells": [
+    "Inputs!H221",
+    "Inputs!H278"
+  ],
+  "claim": "Inputs!H278 computes the value of development benefits per year of SMC from the cited 2020 CEA (=2035.6879665534/16098.070014064 = 0.1264554052) but no formula in the workbook reads it; the income section instead takes the same quantity from Inputs!H221, a typed 0.126 (read by ILC benefits!G42), so the computed input is wired to nothing and the two values disagree by 0.36%.",
+  "evidence": [
+    {
+      "cell": "Inputs!H278",
+      "formula": "=2035.6879665534/16098.070014064"
+    },
+    {
+      "cell": "Inputs!H278",
+      "value": 0.1264554052
+    },
+    {
+      "cell": "Inputs!E278",
+      "value": "Value assigned to development benefits produced from receiving one year of seasonal malaria chemoprevention"
+    },
+    {
+      "cell": "Inputs!H221",
+      "value": 0.126
+    },
+    {
+      "cell": "Inputs!E221",
+      "value": "Units of value generated from long-term income increases per treatment year for people under age 15 receiving seasonal malaria chemoprevention (SMC)"
+    },
+    {
+      "cell": "ILC benefits!G42",
+      "formula": "=Inputs!H221"
+    },
+    {
+      "cell": "ILC benefits!H47",
+      "formula": "=(($G$42*$G$43*H3)+($G$42*$G$43*H4*(1+H46)))*100000"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Malaria Consortium!B121",
+      "value": 2035.687967
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Malaria Consortium!B17",
+      "value": 16098.07001
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "DSW_long term!B39",
+      "value": 0.126
+    }
+  ],
+  "expected": "One cell should hold this quantity and the income calculation should read it: Inputs!H221 should take the value computed in Inputs!H278 (or ILC benefits!G42 should read Inputs!H278 directly), so that the figure the model uses is the one worked out from the cited cells.",
+  "proposed_fix": [
+    {
+      "cell": "Inputs!H221",
+      "formula": "=H278"
+    }
+  ],
+  "explanation": "I reached Inputs!H221 by following ILC benefits!G42 (my unit), which reads it. I did not come across row 278 on my own: another agent's coverage record for ILC benefits rows 1 to 39 left a handoff saying H278 is unread and that H221 is the same quantity rounded, and chose not to file it. I read that handoff after finishing my own examination of the unit, then checked every statement below myself. Row 221 is labelled as the units of value from long-term income increases per treatment year of SMC and holds a typed 0.126; the note on its label says it is the total units of value from development benefits divided by the number of children treated in one year in the 2020 CEA, and links to Malaria Consortium!B121. Row 278, in the 'Value of outcomes' block of the same tab, is labelled as the value of development benefits from one year of SMC, is tagged 'input', and carries a note describing the same division with links to both cells (B121 and B17). Its formula types the two numbers and divides them: 0.1264554052. whence.py matches both numbers to Malaria Consortium!B121 (2035.687967) and B17 (16098.07001) of the cited workbook, so row 278 is the quantity row 221 describes, computed exactly. trace.py shows Inputs!H278 is read by 0 cells, and a script over all 9,488 formulas in the workbook finds no reference, direct or by range, that covers any cell of Inputs row 278 (value or label). The three rows above it in the same block (275 to 277) are each read by ILC benefits (rows 16, 28 and 38); row 278 is the only one of the four that is not. So the workbook holds this quantity twice, the model uses the typed rounded copy, and the computed one changes nothing if it is revised. What I checked to rule out an innocent explanation: neither note says why there are two rows or that the rounded figure is preferred; the typed 0.126 is the figure the Nov 2022 water quality CEA uses (DSW_long term!B39, typed, with the same note as Inputs!E221), which explains where the 0.126 came from (it was carried over with its note) but not why a computed input was then added and left unread. The slip claimed here is the unwired computed input, not the rounding of 0.126 in itself: had row 278 not existed, the rounded value would not be reportable. I cannot tell from the workbook whether the authors meant H221 to reference H278 or G42 to read H278; both give the same numbers. Medium confidence because it is possible the authors would rather delete row 278 than wire it in.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py --set 'Inputs!H221==H278': ILC benefits!G42 0.126 -> 0.1264554052 (+0.361%); ILC benefits!H47 1489.055814 -> 1494.437749 (+0.361%); Main CEA!H6 21.63925431 -> 21.69240302 (+0.246%); H2 2.552449208 -> 2.559577399 (+0.279%); H3 5.237521931 -> 5.253782782 (+0.31%); H4 6.880379686 -> 6.889951992 (+0.139%); H5 6.968903481 -> 6.989090843 (+0.29%). Sized on the headline H6."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

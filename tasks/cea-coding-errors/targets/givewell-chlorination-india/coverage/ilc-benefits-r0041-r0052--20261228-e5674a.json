@@ -1,0 +1,53 @@
+{
+  "unit": "ilc-benefits-r0041-r0052",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read the target README, the Key view and the unit.py output for rows 41 to 52 (with header rows 1 to 4), and the formulas of ILC benefits rows 1 to 39 for context. Ran trace.py in full on G42, G43, G48, G49 and on the Andhra Pradesh cells H44, H45, H46, H47, H50, H51, H52, and read every reference, note and reader it printed. Ran trace.py --brief on G42:AI52; I read its output for rows 42 to 50 and the first columns of row 51, and searched the rest only for its column-mismatch flags (the only ones are the Chattisgarh / Chhattisgarh spelling in rows 44 and 45). By a read-only script over the snapshot cells, for all 28 state columns: recomputed rows 46, 47, 51 and 52 from their stored inputs (largest relative difference 1.7e-9); checked that rows 3, 4, 44 and 45 equal Inputs rows 147, 148, 198 and 199 one column to the right; that row 50 equals External validity row 42 in the column with the same state header; and that the stored FILTER results in Inputs rows 197 to 199 equal the 'All Ages', 'Under 5' and '5 to 14' rows of the Source data YLD table for the same state (the table's unit is 'Rate (per 100,000)', year 2019). From the unit.py output, checked that each label link in D42:D45 and D48:D49 names the same Inputs row as the values beside it. Read Inputs rows 145 to 149, 196 to 199, 201 to 224 and 272 to 278 with their notes, and External validity rows 2 to 4, 8 to 21 (formulas only), 36 and 41 to 43. whence.py on Inputs!H221:H224 and Inputs!H278; read the cited cells behind H222 (1pamKTlgqr, 'In-line chlorination'!D10) and H278 (16XOOB1oWs, Malaria Consortium!B17 and B121). Sister model (1sppKf7uwB): read DSW_long term rows 38 to 49 with their notes and ILC_long term rows 39 to 45, traced DSW_long term!B48, B10 and B34, and read cells B7, B20, B21 and B32. Readers: a script over all formulas outside the tab found that rows 41 to 52 are read only through rows 51 and 52, by Simple CEA rows 23 to 25 and Main CEA rows 23, 50, 74 and 100; in trace.py --brief on those four Main CEA rows and Simple CEA row 25 each state cell reads its own state's column; read the formulas of Main CEA rows 18 to 28. A script over all 9,488 formulas found none that covers Inputs row 278. recalc.py: three change runs (the row 51:52 split correction, Inputs!H221==H278, Inputs!H222=0.3953488372) and one run of current values. Then ran unit.py --leads and tested the one lead left for these rows (row 50). pick.py --existing on ILC benefits!D41:AI52, Inputs!E221:AM224 and Inputs!E278:AM278.",
+  "not_checked": "Did not check the NFHS-5 population shares in Inputs rows 147 and 148 (the state reports are not in sources/), the Source data table against GBD itself, or how External validity row 42 is derived beyond reading the formulas of rows 10, 21, 36 and 42. Did not check where the 0.126 in the sister model came from beyond matching it to Inputs!H278 rounded. Did not recompute the Simple CEA rows 23 to 25 or the average.weighted formula in Main CEA!H23; only read their formulas. In the trace.py --brief output for rows 51 and 52 I did not read the per-column lines beyond the first few; unit.py reports one pattern across H:AI for each row and the script recomputation covers all 28 columns. No reviews picked by the picker: pick.py --review within this target had nothing for this model, and I did not ask it across targets because I was told to write only under this target.",
+  "findings": [
+    "inputs-h221-ignores-computed-h278"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "ILC benefits!H51:AI52",
+      "suspicion": "Rows 51 and 52 divide row 47 between the two age groups by YLD-rate shares, which ignores the population shares that row 47's two terms carry.",
+      "why_dismissed": "Not dismissed: already filed as ilc-benefits-h51-age-split-omits-population. I reached the same conclusion before reading it and wrote a repeat-find review instead of a second finding."
+    },
+    {
+      "cells": "ILC benefits!D50:AI50",
+      "suspicion": "Lead left by another agent: row 50 applies the external validity adjustment for under-five mortality (External validity row 42) to long-term income for both age groups, and no note in this workbook says that is intended.",
+      "why_dismissed": "The Nov 2022 water quality CEA (1sppKf7uwB), on which this section is modelled, does the same on purpose: DSW_long term!B48 (development effects) reads 'External validity adjustment'!B16, the same cell as the under-five mortality row (B7), while morbidity (B32) reads a different one (B31), and the note on A48 says 'We apply the same external validity adjustment here as we apply to our mortality estimate'. The note on Inputs!E223 here carries over the matching sentence for the internal validity adjustment. A modelling choice inherited from the template; the missing note is not an error."
+    },
+    {
+      "cells": "ILC benefits!H47:AI47",
+      "suspicion": "Row 47 multiplies by a typed 100000 where rows 15, 27 and 37 use $G$2 ('arbitrary value').",
+      "why_dismissed": "Main CEA!H25:J25, which turn these per-100,000 figures back into totals, divide by a typed 100000 as well (I did not read the matching rows of the other three blocks), the sister model types it too (DSW_long term!B46), and every label says 'per 100,000', so G2 is a structural constant and not an input the authors would revise. Nothing is wrong at the current value."
+    },
+    {
+      "cells": "ILC benefits!H44:AI45",
+      "suspicion": "The YLD rate for children 5-14 is higher than for under-fives in every state (H46 is +21% to +75%), the opposite of the sister model's countries, where the 5-14 rate is 29% to 39% of the under-five rate. That could mean the two FILTER rows read each other's age group.",
+      "why_dismissed": "Checked by script for all 28 states: Inputs row 198 holds the Source data 'Under 5' rate and row 199 the '5 to 14' rate for the same state. The values are the pasted GBD 2019 rates; whether they are the right data is not a spreadsheet question."
+    },
+    {
+      "cells": "ILC benefits!E43, ILC benefits!E48:E49",
+      "suspicion": "The unit cells say 'UoV' for a ratio and two percentage adjustments (Inputs!F222:F224 say '%').",
+      "why_dismissed": "Imprecise unit tags; nothing reads them."
+    },
+    {
+      "cells": "ILC benefits!W44:W45",
+      "suspicion": "trace.py --brief flags that the Chattisgarh column reads an Inputs column headed Chhattisgarh.",
+      "why_dismissed": "Spelling of the header only; the column is in the same position on both tabs and the values match the Source data rows for Chhattisgarh."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!H222",
+      "note": "The typed 0.4 (ratio of ILC to SMC development effects) is the cited model's result rounded: 1pamKTlgqr 'In-line chlorination'!D10 is =J7/J5 = 0.3953488372, 1.2% lower. Under the rounding rule this is not reportable, so I did not file it; for the record, recalc.py with Inputs!H222=0.3953488372 moves Main CEA!H6 from 21.63925431 to 21.46826583 (-0.79%)."
+    }
+  ],
+  "feedback": "The finding I filed rests on a handoff that an earlier coverage record (ILC benefits rows 1 to 39) addressed to whoever audits Inputs rows 221 and 278; I saw it because I opened that record, not through unit.py --leads, which shows only handoffs on the unit's own rows. A handoff about a cell that a unit's formulas read (here Inputs!H221, read by G42) could usefully be shown to that unit as well. My instructions for this cycle told me beforehand that a finding existed on H51, without its content; the repeat-find review says so.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
