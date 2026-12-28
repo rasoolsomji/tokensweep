@@ -1,0 +1,118 @@
+{
+  "id": "sensitivity-analysis-r28-inputs-from-other-locations",
+  "snapshot": "9d5ea519462f",
+  "unit": "sensitivity-analysis-r0001-r0040",
+  "category": "wrong-reference",
+  "cells": [
+    "Sensitivity analysis!R28:AI36",
+    "Sensitivity analysis!R38:AI38"
+  ],
+  "claim": "In the table of 25th percentile, best guess and 75th percentile inputs on Sensitivity analysis, six locations show another location's figures: Guinea shows Ituri's, the Nigerian GF states show Kasai Oriental's, the PMI states show Guinea's, South Sudan shows the GF states', Togo shows the PMI states' and Uganda shows South Sudan's.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!U2",
+      "value": "Nigeria"
+    },
+    {
+      "cell": "Sensitivity analysis!U3",
+      "value": "GF states"
+    },
+    {
+      "cell": "Sensitivity analysis!V28",
+      "formula": "='Confidence intervals'!S27"
+    },
+    {
+      "cell": "Confidence intervals!R2",
+      "value": "DRC"
+    },
+    {
+      "cell": "Confidence intervals!R3",
+      "value": "Kasai Oriental"
+    },
+    {
+      "cell": "Confidence intervals!AA2",
+      "value": "Nigeria"
+    },
+    {
+      "cell": "Confidence intervals!AA3",
+      "value": "GF states"
+    },
+    {
+      "cell": "Sensitivity analysis!V28",
+      "value": 17.26235647
+    },
+    {
+      "cell": "Confidence intervals!AB27",
+      "value": 16.88077816
+    },
+    {
+      "cell": "Sensitivity analysis!R2",
+      "value": "Guinea"
+    },
+    {
+      "cell": "Sensitivity analysis!S28",
+      "formula": "='Confidence intervals'!P27"
+    },
+    {
+      "cell": "Confidence intervals!O3",
+      "value": "Ituri"
+    },
+    {
+      "cell": "Sensitivity analysis!AG2",
+      "value": "Uganda"
+    },
+    {
+      "cell": "Sensitivity analysis!AH28",
+      "formula": "='Confidence intervals'!AH27"
+    },
+    {
+      "cell": "Confidence intervals!AG2",
+      "value": "South Sudan"
+    },
+    {
+      "cell": "Sensitivity analysis!L28",
+      "formula": "='Confidence intervals'!L27"
+    },
+    {
+      "cell": "Confidence intervals!L2",
+      "value": "DRC"
+    }
+  ],
+  "expected": "Each location's three columns read that location's own three columns on Confidence intervals: Guinea X:Z, GF states AA:AC, PMI states AD:AF, South Sudan AG:AI, Togo AJ:AL, Uganda AM:AO.",
+  "proposed_fix": [
+    {
+      "cell": "Sensitivity analysis!S28",
+      "formula": "='Confidence intervals'!Y27"
+    },
+    {
+      "cell": "Sensitivity analysis!V28",
+      "formula": "='Confidence intervals'!AB27"
+    },
+    {
+      "cell": "Sensitivity analysis!Y28",
+      "formula": "='Confidence intervals'!AE27"
+    },
+    {
+      "cell": "Sensitivity analysis!AB28",
+      "formula": "='Confidence intervals'!AH27"
+    },
+    {
+      "cell": "Sensitivity analysis!AE28",
+      "formula": "='Confidence intervals'!AK27"
+    },
+    {
+      "cell": "Sensitivity analysis!AH28",
+      "formula": "='Confidence intervals'!AN27"
+    }
+  ],
+  "explanation": "Rows 27 to 40 of Sensitivity analysis repeat, for each location, the 25th percentile, best guess and 75th percentile of the inputs set out on Confidence intervals, three columns per location. For Chad and DRC the formulas read the same location there (F:H and L:N on both tabs). From Guinea onward they do not. On Confidence intervals two blocks were added for the DRC provinces (Ituri in O:Q, Kasai Oriental in R:T) and one for Ghana (U:W), so every location after DRC sits further right there than the formulas on this tab assume. Following each block by its headers: Guinea's columns (R:T here) read O:Q, which is Ituri; the GF states (U:W) read R:T, Kasai Oriental; the PMI states (X:Z) read X:Z, Guinea; South Sudan (AA:AC) reads AA:AC, the GF states; Togo (AD:AF) reads AD:AF, the PMI states; Uganda (AG:AI) reads AG:AI, South Sudan. That is 180 formulas, in rows 28 to 36 and 38; the row each one reads is right (the labels in column E agree), only the location is wrong. Ghana's block was repointed to U:W and reads its own columns, which shows the references were meant to follow the locations. So the table shows, for example, a best-guess cost per child reached of 17.26 for the GF states, which is Kasai Oriental's; the GF states' own figure on Confidence intervals is 16.88. Nothing reads this table, so no result is affected; it is a published table of inputs that is wrong for six of its ten locations.",
+  "impact": {
+    "size": "none",
+    "basis": "No result changes: nothing reads these cells (trace.py), and Main CEA!K239 stays 15.47104338. The table itself is wrong today. My recalc.py run with the six best-guess cells of row 28 (cost per person under age five reached) pointed at their own location: Guinea S28 23.4293961 -> 17.80801136, GF states V28 17.26235647 -> 16.88077816, PMI states Y28 17.80801136 -> 20.20077095, South Sudan AB28 16.88077816 -> 22.32602019, Togo AE28 20.20077095 -> 20.40901769, Uganda AH28 22.32602019 -> 18.511403. The other rows are affected in the same way."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
