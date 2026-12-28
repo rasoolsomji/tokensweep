@@ -1,0 +1,44 @@
+{
+  "id": "leveragefunging-h36-scenario-shares-unused",
+  "snapshot": "9d5ea519462f",
+  "unit": "leveragefunging-r0001-r0069",
+  "category": "other",
+  "cells": [
+    "LeverageFunging!H36:H37",
+    "LeverageFunging!H39",
+    "Inputs!H230:H232",
+    "LeverageFunging!I63:AH63",
+    "LeverageFunging!I73:AH73",
+    "LeverageFunging!I93:AH93"
+  ],
+  "claim": "The three entered shares of the program that would still happen if governments stepped in (100%), if the Global Fund or PMI stepped in (100%) or if nobody did (0%) are read by no calculation, so changing them on the Inputs tab changes nothing; rows 63, 73 and 93 have those values built in, while the fourth share of the same block (row 38) is used by row 83.",
+  "evidence": [
+    {"cell": "Inputs!H230", "value": 1},
+    {"cell": "Inputs!H231", "value": 1},
+    {"cell": "Inputs!H232", "value": 0},
+    {"cell": "LeverageFunging!H36", "formula": "=Inputs!H230"},
+    {"cell": "LeverageFunging!H37", "formula": "=Inputs!H231"},
+    {"cell": "LeverageFunging!H39", "formula": "=Inputs!H232"},
+    {"cell": "LeverageFunging!I38", "formula": "=I20/I24"},
+    {"cell": "LeverageFunging!I83", "formula": "=I21*(1-I38)"},
+    {"cell": "LeverageFunging!I63", "formula": "=I19"},
+    {"cell": "LeverageFunging!I73", "formula": "=I19"},
+    {"cell": "LeverageFunging!I93", "formula": "=I21"}
+  ],
+  "expected": "Either rows 63, 73 and 93 should scale by the shares in H36, H37 and H39, as row 83 does with the Scenario 3 share in row 38, or, if the three shares are fixed by the definition of the scenarios, they should not be presented as inputs.",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!I63:AH63", "formula": "=I19*$H36"},
+    {"cell": "LeverageFunging!I73:AH73", "formula": "=I19*$H37"},
+    {"cell": "LeverageFunging!I93:AH93", "formula": "=I21*(1-$H39)"}
+  ],
+  "explanation": "The block 'Proportion of the program that would still occur in each scenario' (LeverageFunging rows 36 to 39) has four rows. Three are entered on the Inputs tab (H230:H232, tagged 'input', source 'GW analysis') and copied to H36, H37 and H39. trace.py reports 'read by 0 cell(s)' for each of those three, and a search of every formula in the workbook finds no other reference to Inputs rows 230 to 232 or to LeverageFunging rows 36, 37 and 39. The fourth row, 38 (Scenario 3), is calculated and is used: row 83, 'Amount of spending domestic governments would shift away from the grantee program', is government spending times (1 - row 38). Row 93 carries the same label for Scenario 4 but is plain =I21, which is row 83's formula with the share fixed at 0; rows 63 and 73 are plain =I19, which is what a share of 100% implies. All 26 location columns have these formulas (one pattern per row). So the three inputs equal what the formulas assume today, and editing them does nothing. What I checked against an innocent reading: the notes on Inputs!E230 and E231 say the replacing funder 'would provide additional funding to fully cover the intervention' and the note on E232 says 'The program would not happen without the donation', so 100%, 100% and 0% may be meant as definitions shown for explanation. Even so, the cells are typed, tagged 'input' and listed on the tab the Key describes as holding the values 'informing the CEA', and no note says they are for display only; the task's rules ask for inputs wired to nothing. The proposed formulas are one way to connect them (they reproduce today's results exactly); if the authors intend the shares as fixed, removing the input tag is the alternative. Provenance: the same gap is in the earlier nets model in sources/ (1VEtie59Tg: rows 36, 37 and 39 copy Inputs, row 63 is =I19 and row 93 is =I21), so it comes from the template. A counterpart is filed for the sister model (target givewell-itn-2026, same id) and for the SMC model (inputs-h119-proportions-wired-to-nothing); I read the sister's finding and its two reviews before testing this workbook, and the traces and recalc.py runs here are my own. The sister's two reviews did not confirm it (one refuted, one unclear, both on the definitional reading above); the SMC counterpart has confirming reviews from two other model families and one unclear. An earlier coverage record in this target (inputs-r0166-r0236) left these cells as a handoff for this unit.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today. recalc.py with the three proposed formulas and today's inputs leaves all of Main CEA!I239:AH239 unchanged. As the sheet stands, setting Inputs!H230, H231 and H232 all to 0.5 also leaves every cell of Main CEA!I239:AH239 unchanged. With the proposed formulas and Inputs!H231 = 0.5 (the Global Fund or PMI would replace half of the program), Togo (S239) goes from 9.191672825 to 12.62871971 (+37.4%), Uganda (T239) from 21.30939782 to 26.88188661 (+26.2%), Nigeria GF states (P239) from 26.06005878 to 31.83915703 (+22.2%) and the DRC column (K239) from 15.47104338 to 16.43363924 (+6.22%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
