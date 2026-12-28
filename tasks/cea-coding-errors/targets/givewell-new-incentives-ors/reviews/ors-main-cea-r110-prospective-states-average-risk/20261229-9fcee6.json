@@ -1,0 +1,53 @@
+{
+  "finding": "ors-main-cea-r110-prospective-states-average-risk",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Confirmed. Row 109 correctly applies the whole-population risk to everyone enrolled. Row 110 instead concerns only those added to treatment, since row 67 subtracts the people already treated. Row 99 backs out the untreated risk from the mixture of treated and untreated risks for every state. Only the prospective columns drop that adjustment in row 110, with no parallel change in how the incremental group or efficacy is calculated. The simple sheet uses row 99 in all its columns. I compared all 38 shared outputs and found 29 discrepancies before the fix and zero afterwards. The simple output also moves because it draws benefit shares and adjustments from the main model.",
+  "impact_check": "recalc.py filling R110:AU110 with =R67*R99 moves Abia R110 from 19.92255916 to 35.74525694. All 30 prospective columns rise in row 253, from +14.159% in Ogun to +80.624% in Ebonyi (2.783920541 to 5.028431798). Ebonyi combined value goes from 1.164375627 to 1.301837188 and cost per death from $14,292.16 to $7,912.65. Abia main R253 rises from 5.706318436 to 9.571458101 while simple R40 falls from 10.23833419 to the same 9.571458101. Current states are unchanged.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!Q110",
+      "formula": "=Q67*Q99"
+    },
+    {
+      "cell": "ORS Main CEA!R67",
+      "formula": "=R65-R66"
+    },
+    {
+      "cell": "ORS Main CEA!R99",
+      "formula": "=R98/(R40+(R39*(1-$H107)))"
+    },
+    {
+      "cell": "ORS Main CEA!R109",
+      "formula": "=R98*R21"
+    },
+    {
+      "cell": "ORS Main CEA!R110",
+      "formula": "=R67*R98"
+    },
+    {
+      "cell": "ORS Main CEA!AA110",
+      "formula": "=AA67*AA98"
+    },
+    {
+      "cell": "ORS Main CEA!AU110",
+      "formula": "=AU67*AU98"
+    },
+    {
+      "cell": "ORS Simple CEA!R19",
+      "formula": "='ORS Main CEA'!R99"
+    },
+    {
+      "cell": "ORS Simple CEA!R21",
+      "formula": "=R18*R19*$H$20"
+    },
+    {
+      "cell": "ORS Simple CEA!R30",
+      "formula": "='ORS Main CEA'!R143/'ORS Main CEA'!R147"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
