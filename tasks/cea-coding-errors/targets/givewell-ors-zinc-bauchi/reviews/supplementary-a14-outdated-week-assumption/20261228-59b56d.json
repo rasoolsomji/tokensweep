@@ -1,0 +1,33 @@
+{
+  "finding": "supplementary-a14-outdated-week-assumption",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The note on A14 reads 'This value assumes that each case of diarrhea/otitis media/pneumonia lasts approximately one week and is calculated as 7/365.' The cell beside it does something else: B14 is =(AVERAGE(B24:B47)/24)/365, the mean duration of diarrhoea in the control groups of the 24 study comparisons listed below (103.5 hours, 4.31 days), converted to years, and C14 copies it. The note on B14 itself describes that calculation correctly, and the row above (B11) uses the same average, so the formula is deliberate and the note on the label is left over from an earlier version or another model (it mentions otitis media and pneumonia, which this tab does not cover). 7/365 would be 0.0192 against the 0.0118 in the cell, so the note cannot be read as a rounded description of the formula. Text only; the number is right.",
+  "impact_check": "Nothing changes if the note is corrected. My own arithmetic from the 24 typed durations: mean 103.5158 hours, which is 4.313 days and 0.01181687595 years, the stored B14. I did not repeat the author's diagnostic run.",
+  "evidence": [
+    {
+      "cell": "Supplementary!A14",
+      "value": "Duration of each case (years)"
+    },
+    {
+      "cell": "Supplementary!B14",
+      "formula": "=(AVERAGE(B24:B47)/24)/365"
+    },
+    {
+      "cell": "Supplementary!B14",
+      "value": 0.01181687595
+    },
+    {
+      "cell": "Supplementary!B11",
+      "formula": "=13.42/AVERAGE(B24:B47)"
+    },
+    {
+      "cell": "Supplementary!B23",
+      "value": "Control group duration of diarrhea (in hours)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

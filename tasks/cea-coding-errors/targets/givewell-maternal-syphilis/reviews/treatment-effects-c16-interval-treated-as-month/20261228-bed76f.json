@@ -1,0 +1,34 @@
+{
+  "finding": "treatment-effects-c16-interval-treated-as-month",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "C15 is the average of 0.4% and 2.8%, and the note on D15 says what those are: the share of women who test negative at their first antenatal visit and positive at delivery, that is, the chance of becoming infected over the whole stretch from first visit to delivery. C16 then extrapolates to the next birth with =1-(1-C15)^24, and D16 explains the 24 as '24 months between treatment and next birth'. Raising one-minus-the-rate to the 24th power treats 1.6% as a monthly rate. It is a rate per first-visit-to-delivery interval, which lasts several months, so the exponent should be 24 divided by that interval's length in months; only an interval of one month would make the formula right. The result, 32%, is therefore too high, by a factor that depends on the interval (the workbook does not give it). I looked for anything that would make the number a monthly rate and found nothing in the notes. On what depends on it: trace.py shows nothing reads C16, and although D16 says the figure is used for the benefit to subsequent pregnancies, the factor the model actually uses for that (Main CEA!C82, typed 0.33) comes from the cited Liberia workbook's calculation (source 17ivGP0KAT, Assumptions rows 49 to 53), which is built from relapse and transmission assumptions and the fertility rate and does not use a reinfection rate at all. So the slip is confined to a displayed figure; I would record the impact as none on results, with the displayed probability wrong by an unknown amount.",
+  "impact_check": "My own recalc.py runs with illustrative intervals: an exponent of 24/6 gives C16 0.3209803188 -> 0.06248031846 and 24/3 gives 0.1210568467, matching the finding; Main CEA!B2 stays 29.04817878 in the first run.",
+  "evidence": [
+    {
+      "cell": "Treatment effects!C15",
+      "formula": "=AVERAGE(0.4%,2.8%)"
+    },
+    {
+      "cell": "Treatment effects!C16",
+      "formula": "=1-(1-C15)^24"
+    },
+    {
+      "cell": "Treatment effects!B16",
+      "value": "Rate of reinfection of mom by partner before next birth"
+    },
+    {
+      "cell": "Main CEA!C82",
+      "value": 0.33
+    },
+    {
+      "source": "17ivGP0KAT",
+      "cell": "Assumptions!B53",
+      "formula": "=B52*(B49+(1-B49)*B50)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
