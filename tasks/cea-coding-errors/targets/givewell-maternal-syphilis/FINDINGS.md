@@ -10,10 +10,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | large | `Main CEA!C65:D65, Main CEA!C71:D72` | [The counterfactual scenario covers one year less than the intervention scenario: its scale-up starts C36 = 1 year late and row 65 shortens its later period to 4 years, but the year before its scale-up, when women are sti](#main-cea-c65-counterfactual-drops-delay-year) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | large | `Main CEA!C50:D50, Main CEA!C68:D68` | [The expected number of women screened after scale-up weights full-scale screening by the chance the dual test is adopted and sustained and current screening by the chance it is not adopted, but gives nothing to the case ](#main-cea-c50-unsustained-branch-missing) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | moderate | `Main CEA!C82:D82, Summary CEA!B27:C27` | [Both models apply the full 33% later-pregnancy multiplier although the cited calculation discounts that intermediate estimate for reinfection, as the local Treatment effects tab says to do.](#main-cea-c82-drops-reinfection-adjustment) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Treatment effects!C16` | [C16 compounds the 1.6% probability for the whole first-visit-to-delivery interval once per month over 24 months without converting its time base.](#treatment-effects-c16-interval-treated-as-month) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Main CEA!C50:D50` | [C50:D50, the women screened in the years after the grant, multiply the annual figure by row 41 (duration of the grant period) and not by row 37 (number of years beyond the grant period that are modelled), which the match](#main-cea-c50-uses-grant-duration) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Treatment effects!C20` | [C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.](#treatment-effects-c20-fixed-test-performance) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | moderate | `Main CEA!C82:D82, Summary CEA!B27:C27` | [Both models apply the full 33% later-pregnancy multiplier although the cited calculation discounts that intermediate estimate for reinfection, as the local Treatment effects tab says to do.](#main-cea-c82-drops-reinfection-adjustment) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -74,6 +74,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Main CEA!C50:D50` → `=C$41*(C$33*C$35*C48 + C$33*(1-C$35)*C49 + (1-C$33)*C49)`; `Main CEA!C68:D68` → `=C$65*(C$34*C$35*C66 + C$34*(1-C$35)*C67 + (1-C$34)*C67)`
 
 > **Review (gpt-6): confirmed, medium confidence.** Found independently comparing rows 50 and 68 while reconstructing the time horizon. The complement of adoption alone excludes adopters who later discontinue. E35 describes a return to HIV-only procurement as one risk and E51 explicitly allows ongoing treatment without dual testing. Neither says all pre-existing screening stops. With adoption certain and continuation zero in both countries, C50:D50 collapse to zero despite substantial baseline screening. A precise fallback rate is uncertain, but returning to baseline is consistent with the other failure branch.
+
+### main-cea-c82-drops-reinfection-adjustment
+
+**Confirmed once** · category `logic-slip` · impact `moderate` · author confidence `medium` · cells `Main CEA!C82:D82, Summary CEA!B27:C27`
+
+**Claim.** Both models apply the full 33% later-pregnancy multiplier although the cited calculation discounts that intermediate estimate for reinfection, as the local Treatment effects tab says to do.
+
+**Evidence.**
+
+- `Treatment effects!C16`: `=1-(1-C15)^24`
+- `Treatment effects!D16`: `value 'Rough calculation extrapolating from the rate of reinfection between treatment and birth. Assuming 24 months between treatment and next birth after this one. This is used to estimate the benefit to subsequent pregnancies of treating the current pregnancy.'`
+- `Main CEA!C82`: `value 0.33`
+- `Main CEA!C83`: `=C$76*'Treatment effects'!$C30*'Treatment effects'!$C36*(1+C$82)`
+- `Summary CEA!B27`: `value 0.33`
+- `Summary CEA!B28`: `=B$23*'Treatment effects'!$C30*'Treatment effects'!$C36*(1+B$27)`
+- `Assumptions!C53`: `=C52*(C49+(1-C49)*C50)`
+- `Benefits!C29`: `=Assumptions!$C$53`
+- `Benefits!C30`: `=C23*C$29*(1-'Treatment effects'!$C$16)`
+
+**Expected.** Apply the probability of remaining free of reinfection once to the copied later-pregnancy factor and have the summary use that same adjusted share. Resolve the time basis of C16 before adopting its numerical value.
+
+**Explanation.** I followed the unconsumed C16 through the workbook cited at Main CEA A82. Whence confirms the 0.33 is a rounded copy of Liberia Assumptions C53. Its formula includes fertility, stage of untreated infection and relative risk, with no allowance for reinfection after treatment. In that same source Benefits C29 copies the estimate and C30:C33 then multiply it by one minus Treatment effects C16. This model instead multiplies each outcome directly by 1 plus 0.33. D15 and D16 specifically say reinfection is used for subsequent pregnancies only. There is no corresponding term in either local calculation and no explanation for omitting it. This concerns the missing step after the faithful copy.
+
+**Impact basis.** Isolating the wiring, I set Main CEA C82:D82 to =0.33*(1-'Treatment effects'!$C$16) and linked Summary CEA B27:C27 to the corresponding main cells. With the published C16 this gives 0.2240764948. Main CEA B2 and Summary CEA B52 move from 29.04817878 to 26.60916404 (-8.40%), C2 from 30.273944 to 27.73730473, D2 from 27.9827803 to 25.6286179 and B122 from 977.2979858 to 1061.866907. The magnitude is conditional on the separate C16 interval issue. As a sensitivity check, using a four-month source interval instead gives C16 = 0.09224094323 and B2 = 28.34727281.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** I traced the 0.33 in Main CEA!C82 to the workbook its note cites (source 17ivGP0KAT). There, Assumptions!C53 (0.330462963) is the effective number of later pregnancies affected, built from the chance of a further pregnancy and of the infection still mattering; it contains no allowance for reinfection. The source's Benefits tab then copies that figure (C29) and, for each outcome in later pregnancies, multiplies it by one minus the reinfection rate: C30 is =C23*C$29*(1-'Treatment effects'!$C$16), and the same in rows 31 to 33. This model copied the 0.33 and applies it as (1+C82) to each outcome in rows 83 onward, with no reinfection term, while its own Treatment effects tab still carries the reinfection rate (C16) and a note saying it 'is used to estimate the benefit to subsequent pregnancies'; nothing reads C16. So one step of the cited calculation was dropped when it was condensed into a single typed factor. I had looked at the source's Assumptions rows when reviewing the related finding on C16 and wrongly concluded that the source does not use the reinfection rate; the Benefits tab shows it does, and I have corrected that review. Medium because the authors could have chosen to drop the reinfection discount, but the retained input and its note say otherwise. The size depends on C16, which the other finding shows is overstated as written, so the effect at the published C16 is an upper bound.
 
 ### treatment-effects-c16-interval-treated-as-month
 
@@ -148,28 +174,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Treatment effects!C20` → `=1/C47`
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** C20, 'Adjustment for performance of tests used in the studies', is =1/76.1%. The 76.1% is the value of C47 on the same tab, =average(C46,100%) with C46 at 52.2%, and the note shared by D20 and D47 describes exactly that average, so C20 is the reciprocal of C47 with C47's value typed in. Nothing reads C47 (trace.py), so the input in C46 and the calculation in C47 are cut off from the model: changing C46 changes no result. The workbook this tab was adapted from (17ivGP0KAT in sources/) has the link, =1/Assumptions!$C$46 where Assumptions!C46 is =average(C45,100%), which shows the typed number is a link lost in the adaptation and not a deliberate freeze. Nothing changes today because 76.1% is what C47 returns.
-
-### main-cea-c82-drops-reinfection-adjustment
-
-**Unreviewed** · category `logic-slip` · impact `moderate` · author confidence `medium` · cells `Main CEA!C82:D82, Summary CEA!B27:C27`
-
-**Claim.** Both models apply the full 33% later-pregnancy multiplier although the cited calculation discounts that intermediate estimate for reinfection, as the local Treatment effects tab says to do.
-
-**Evidence.**
-
-- `Treatment effects!C16`: `=1-(1-C15)^24`
-- `Treatment effects!D16`: `value 'Rough calculation extrapolating from the rate of reinfection between treatment and birth. Assuming 24 months between treatment and next birth after this one. This is used to estimate the benefit to subsequent pregnancies of treating the current pregnancy.'`
-- `Main CEA!C82`: `value 0.33`
-- `Main CEA!C83`: `=C$76*'Treatment effects'!$C30*'Treatment effects'!$C36*(1+C$82)`
-- `Summary CEA!B27`: `value 0.33`
-- `Summary CEA!B28`: `=B$23*'Treatment effects'!$C30*'Treatment effects'!$C36*(1+B$27)`
-- `Assumptions!C53`: `=C52*(C49+(1-C49)*C50)`
-- `Benefits!C29`: `=Assumptions!$C$53`
-- `Benefits!C30`: `=C23*C$29*(1-'Treatment effects'!$C$16)`
-
-**Expected.** Apply the probability of remaining free of reinfection once to the copied later-pregnancy factor and have the summary use that same adjusted share. Resolve the time basis of C16 before adopting its numerical value.
-
-**Explanation.** I followed the unconsumed C16 through the workbook cited at Main CEA A82. Whence confirms the 0.33 is a rounded copy of Liberia Assumptions C53. Its formula includes fertility, stage of untreated infection and relative risk, with no allowance for reinfection after treatment. In that same source Benefits C29 copies the estimate and C30:C33 then multiply it by one minus Treatment effects C16. This model instead multiplies each outcome directly by 1 plus 0.33. D15 and D16 specifically say reinfection is used for subsequent pregnancies only. There is no corresponding term in either local calculation and no explanation for omitting it. This concerns the missing step after the faithful copy.
-
-**Impact basis.** Isolating the wiring, I set Main CEA C82:D82 to =0.33*(1-'Treatment effects'!$C$16) and linked Summary CEA B27:C27 to the corresponding main cells. With the published C16 this gives 0.2240764948. Main CEA B2 and Summary CEA B52 move from 29.04817878 to 26.60916404 (-8.40%), C2 from 30.273944 to 27.73730473, D2 from 27.9827803 to 25.6286179 and B122 from 977.2979858 to 1061.866907. The magnitude is conditional on the separate C16 interval issue. As a sensitivity check, using a four-month source interval instead gives C16 = 0.09224094323 and B2 = 28.34727281.
 
