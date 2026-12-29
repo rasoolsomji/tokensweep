@@ -10,6 +10,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | unknown | `Income effects!B33` | [B33 takes the rise in contraceptive prevalence from the 1969 figure (19%) to the 1986 figure (53%), while the source note in C33 on the same row says the effect is calculated from 1964, when the quoted prevalence was neg](#income-effects-b33-baseline-year-contradicts-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Heterogeneity across locations!B122` | [B122, the effect of a 10% higher neonatal mortality rate, is =M108-$B108, the same formula as B121: it reads the '10% higher Maternal mortality ratio' scenario in column M where it should read the '10% higher neonatal mo](#heterogeneity-across-locations-b122-neonatal-reads-maternal-scenario) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | small | `Uncertainty analysis!C59:O59` | [C59:O59 carry the first low scenario's value of improved birth timing across every scenario instead of valuing each column's own maternal deaths averted.](#uncertainty-analysis-c59-copies-low-scenario) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Heterogeneity across locations!B15` | [B15, the total fertility rate of the low-income-countries column, is typed as 4.5 while Model uses 4.5506313036392 (Model!B27); the scenario columns K:R are built from B15 but are compared with results taken from Model (](#heterogeneity-across-locations-b15-fertility-differs-from-model) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | small | `Uncertainty analysis!B31:C31, Uncertainty analysis!N31:O31, ` | [The low and high pregnancy scenarios change annual unwanted births averted but subtract the same best-guess lifetime number in the surviving-child and household-size calculations.](#uncertainty-analysis-b31-fixed-lifetime-births) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Benefits for existing childrenf!C13` | [C13 reports a median over 14 countries, but the linked Household size median includes 18 distinct countries.](#benefits-for-existing-childrenf-c13-median-country-count) | 1 confirm, 0 refute, 0 unclear |
@@ -21,7 +22,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Model!A28` | [Model row 28 is labelled 'Annual under-20 mortality rate in low-income countries' but B28 holds 0.9002, the share of children who survive to age 20 (one minus twenty years of the annual rate); the label is repeated by fo](#model-a28-survival-labelled-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Uncertainty analysis!B67:O67` | [Every sensitivity calculation keeps 75% of the 30% adverse outcome increment for mistimed births, while Model B69 explicitly retains 60% after a 40% reduction.](#uncertainty-analysis-b67-mistimed-birth-adjustment) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Uncertainty analysis!B88` | [B88 applies a 20% income uplift to mortality benefits in all 14 scenarios while Model B90 and the location calculations apply 25%, even when only an unrelated parameter is being varied.](#uncertainty-analysis-b88-development-uplift-differs) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Uncertainty analysis!C59:O59` | [C59:O59 carry the first low scenario's value of improved birth timing across every scenario instead of valuing each column's own maternal deaths averted.](#uncertainty-analysis-c59-copies-low-scenario) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Heterogeneity across locations!B10` | [The infant mortality average in B10 stops at Chad (I10) and omits Sierra Leone (J10), the last populated country before the scenario columns.](#heterogeneity-across-locations-b10-omits-sierra-leone) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Maternal morbidity!C3` | [The disability weight for postpartum anemia is the average of the two cells holding the weights for mild and moderate anxiety disorder.](#maternal-morbidity-c3-anemia-uses-anxiety-weights) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `SMC CEA w reduced resources!C14` | [C14 divides by a typed 0.8 where its neighbour B14 divides by the share entered in row 13, so the share entered for the sensitivity column in C13 is read by nothing and a change to row 13 reaches column B only.](#smc-cea-w-reduced-resources-c14-types-share) | 0 confirm, 0 refute, 0 unclear |
@@ -90,6 +90,43 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (claude-fable-5-2): confirmed, high confidence (same model as the finding; not counted).** Found independently while auditing the unit that contains the cell (heterogeneity-across-locations-r0082-r0126), before reading the filed findings; this is a repeat find by the same model that wrote the finding. Rows 119 to 126 are a column of eight differences, one per scenario column K to R, each of the form <scenario>108-$B108. Reading the eight formulas in order gives K, L, M, M, O, P, Q, R: B122 repeats column M and column N is the only scenario that no row reads. trace.py --brief shows B122 landing under the header '10% higher Maternal mortality ratio' while its own label is 'Neonatal mortality rate'. Column N is the scenario that belongs to the label: N83 is =N8 and N8 is the only cell of row 8 that is raised (=$B8*1.1), and N108 differs from M108. B121 and B122 hold the identical value 0.003288166621, which a maternal and a neonatal scenario could not share. I looked for an innocent reading and found none: there is no note on rows 118 to 126; the wording 'neonatal' against row 8's 'infant mortality rate' is the tab's own inconsistency and does not make column M the right one; and the two cells that read B122 (B132 and B143) scale it by the country's relative difference in row 8, so they need the effect of a change in row 8, which only column N holds. The proposed fix =N108-$B108 is the formula the pattern calls for. The category and the size are fair: no headline output moves, but numbers shown in the two driver tables are wrong today, and the corrected neonatal effect has the opposite sign.
 
 > **Review (gpt-6): confirmed, high confidence.** I compared the actual shocks, not just the headings. M raises row 5 and leaves row 8 fixed, while N raises row 8 alone. B132 and B143 both scale the countries' row 8 differences by B122. In N, higher infant deaths in N85 also reduce N89 one for one at a fixed under-five rate. The different weights (84 vs 116) explain the negative effect. The reference repair is correct, though the scenario actually varies infant mortality and the separate B15 baseline discrepancy affects the magnitude.
+
+### uncertainty-analysis-c59-copies-low-scenario
+
+**Confirmed once** · category `wrong-reference` · impact `small` · author confidence `high` · cells `Uncertainty analysis!C59:O59`
+
+**Claim.** C59:O59 carry the first low scenario's value of improved birth timing across every scenario instead of valuing each column's own maternal deaths averted.
+
+**Evidence.**
+
+- `Uncertainty analysis!A59`: `=Model!A61`
+- `Uncertainty analysis!B57`: `=B56*B14*B55`
+- `Uncertainty analysis!B57`: `value 5.458146812e-05`
+- `Uncertainty analysis!C57`: `=C56*C14*C55`
+- `Uncertainty analysis!C57`: `value 0.0001091629362`
+- `Uncertainty analysis!C58`: `=B58`
+- `Uncertainty analysis!C58`: `value 125`
+- `Uncertainty analysis!B59`: `=B58*B57`
+- `Uncertainty analysis!C59`: `=B59`
+- `Uncertainty analysis!D59`: `=C59`
+- `Uncertainty analysis!O59`: `=N59`
+- `Uncertainty analysis!C96`: `=sum(C51,C59,C76,C89,C93)`
+- `Uncertainty analysis!C98`: `=C96*C97`
+- `Uncertainty analysis!C104`: `=sum(C33,C42,C51,C59, C76,C89,C93,C98, C103)`
+- `Uncertainty analysis!J109`: `=sum(J51,J59,J76,J89,J93,J98)`
+- `Model!B61`: `=B60*B59`
+- `Model!C133`: `='Uncertainty analysis'!J109-0.04`
+- `Model!D133`: `='Uncertainty analysis'!K109+0.04`
+
+**Expected.** Fill B59's calculation across, using each column's maternal deaths averted in row 57 and units per death in row 58.
+
+**Explanation.** I followed the mortality rates into the uncertainty table. B59 multiplies B58 by B57, but C59 reads B59 and each subsequent column reads the preceding result. The high case in C doubles the mistimed births in row 14 and the deaths in row 57, yet the row 59 value stays fixed. The middle cases also use the first low case instead of the best guess. P59 discusses timing discounts only. Model B61 and the parallel benefit in row 51 use the corresponding count times its value. The error affects both the direct benefit and the additional benefit via rows 96 and 98.
+
+**Impact basis.** recalc.py with C59:O59 filled from C58*C57 moves C59 from 0.006822684 to 0.013645367 and D59 to 0.010264320. Total value in C104 increases from 0.8252569613 to 0.8334441815 (+0.992%, largest scenario total change). O104 goes from 1.471120283 to 1.479307503. The health component changes more. Model C133 goes 0.058274725 to 0.062404689 (+7.09%) and D133 0.38179147 to 0.38592143 (+1.08%). Central B106=0.699701628, B120:B121=7.0040203/3.50201015 and location results do not change.
+
+**Proposed fix.** `Uncertainty analysis!C59:O59` → `=C58*C57`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I read rows 5 to 16 and 44 to 60 of the tab. It has two kinds of row. Parameter rows are entered once in column B and copied across with =B8, =B9 and so on (rows 8 to 11, 45 to 48, 50, 56, 58). Calculation rows hold the same formula in every column, so that each scenario is computed from its own inputs (rows 12 to 15, 49, 51, 54, 55, 57). Row 59 is labelled as a calculation (P59 begins 'Calculation') and B59 is one, =B58*B57, but C59:O59 use the parameter-row pattern and each copies the cell to its left, so all fourteen columns show column B's 0.00682. The inputs to the calculation do vary: row 57 (maternal deaths averted through birth timing) is 0.0000546 in B, 0.0001092 in C and 0.0000821 in D to M, because row 14 follows the varied parameter in row 6. The parallel benefit eight rows up is built correctly: row 51 is =B50*B49 in every column. And the best-guess columns show the size of the slip directly: Model!B61, the same quantity in the model this tab repeats, is 0.01026, which is what D59:M59 become when the formula is filled across, not the 0.00682 they hold. I looked for a reason to hold the row constant and found none: the note in P59 is about not discounting for the gap between births, not about fixing the value, and nothing marks the row as deliberately frozen. I could not reproduce one detail of the finding's impact text ('Central B106' in this tab is empty in the snapshot; the cells it names may be in Model), but it does not bear on the claim. Size 'small' is fair for the scenario totals; the largest effect is on the typed-offset 25th percentile in Model!C133.
 
 ### heterogeneity-across-locations-b15-fertility-differs-from-model
 
@@ -419,41 +456,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** In recalc, B88 = Model!B90 restores D89 from 0.08671116843 to 0.09032413378, equal to Model B91. D104 rises from 0.5740710219 to 0.5787100694. Model D133 rises from 0.3817914696 to 0.3915037826 (+2.54%) and C133 falls from 0.058274725 to 0.057840507. Size refers to the upper health estimate. Central Model B106, B120:B121 and location results B154:J154 remain unchanged.
 
 **Proposed fix.** `Uncertainty analysis!B88` → `=Model!B90`
-
-### uncertainty-analysis-c59-copies-low-scenario
-
-**Unreviewed** · category `wrong-reference` · impact `small` · author confidence `high` · cells `Uncertainty analysis!C59:O59`
-
-**Claim.** C59:O59 carry the first low scenario's value of improved birth timing across every scenario instead of valuing each column's own maternal deaths averted.
-
-**Evidence.**
-
-- `Uncertainty analysis!A59`: `=Model!A61`
-- `Uncertainty analysis!B57`: `=B56*B14*B55`
-- `Uncertainty analysis!B57`: `value 5.458146812e-05`
-- `Uncertainty analysis!C57`: `=C56*C14*C55`
-- `Uncertainty analysis!C57`: `value 0.0001091629362`
-- `Uncertainty analysis!C58`: `=B58`
-- `Uncertainty analysis!C58`: `value 125`
-- `Uncertainty analysis!B59`: `=B58*B57`
-- `Uncertainty analysis!C59`: `=B59`
-- `Uncertainty analysis!D59`: `=C59`
-- `Uncertainty analysis!O59`: `=N59`
-- `Uncertainty analysis!C96`: `=sum(C51,C59,C76,C89,C93)`
-- `Uncertainty analysis!C98`: `=C96*C97`
-- `Uncertainty analysis!C104`: `=sum(C33,C42,C51,C59, C76,C89,C93,C98, C103)`
-- `Uncertainty analysis!J109`: `=sum(J51,J59,J76,J89,J93,J98)`
-- `Model!B61`: `=B60*B59`
-- `Model!C133`: `='Uncertainty analysis'!J109-0.04`
-- `Model!D133`: `='Uncertainty analysis'!K109+0.04`
-
-**Expected.** Fill B59's calculation across, using each column's maternal deaths averted in row 57 and units per death in row 58.
-
-**Explanation.** I followed the mortality rates into the uncertainty table. B59 multiplies B58 by B57, but C59 reads B59 and each subsequent column reads the preceding result. The high case in C doubles the mistimed births in row 14 and the deaths in row 57, yet the row 59 value stays fixed. The middle cases also use the first low case instead of the best guess. P59 discusses timing discounts only. Model B61 and the parallel benefit in row 51 use the corresponding count times its value. The error affects both the direct benefit and the additional benefit via rows 96 and 98.
-
-**Impact basis.** recalc.py with C59:O59 filled from C58*C57 moves C59 from 0.006822684 to 0.013645367 and D59 to 0.010264320. Total value in C104 increases from 0.8252569613 to 0.8334441815 (+0.992%, largest scenario total change). O104 goes from 1.471120283 to 1.479307503. The health component changes more. Model C133 goes 0.058274725 to 0.062404689 (+7.09%) and D133 0.38179147 to 0.38592143 (+1.08%). Central B106=0.699701628, B120:B121=7.0040203/3.50201015 and location results do not change.
-
-**Proposed fix.** `Uncertainty analysis!C59:O59` → `=C58*C57`
 
 ### heterogeneity-across-locations-b10-omits-sierra-leone
 
