@@ -1,0 +1,18 @@
+{
+  "finding": "main-cea-h90-all-state-weights",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The facts in the finding are right; I reproduced them. 'Program reach'!H398 and H399 weight the yearly success probability and discount factor by row 392, which sums the additional reach of all 26 other states, while the overall column of this block in Main CEA adds up only Rajasthan, Bihar and Uttar Pradesh. But I read this as how the block is designed, not as a range that was set wrongly, for three reasons. (1) H90 and H91 are not the overall column's own factors. Every state column uses the same two cells: Main CEA!K96:AJ96 is =(K87-sum(K88:K89))*$H$90*$H$91*K92*... with the dollar signs holding H90 and H91 fixed. They are one pair of common factors for all 26 states, and the reach-weighted average over all 26 is the natural single figure for that purpose. Narrowing row 392 to three states, as the finding's test does, would make the factors right for the overall column and less apt for the other 23 state columns that read the same cells. (2) The three states are an output of this calculation, not an input to it. The note on Main CEA!C86 says they were chosen because their cost-effectiveness exceeds what GiveWell would otherwise fund and points to K102:AJ108 for the calculation, and those rows depend on H90 and H91. Weighting the factors by the selected states would make the selection depend on factors that depend on the selection. Computing them once over all candidates avoids that. (3) What is being averaged does not differ by state: the yearly probabilities in 'Program reach' row 395 and the discount factors in row 396 are the same for every state, and the weights only fix how much each year counts. States differ in the time profile of their reach only slightly, which is why the test moves H399 by 0.06% and the headline by 0.04%. A weighting that is shared by design, has a reason to be shared, and costs four parts in ten thousand is a modelling simplification. The finding itself proposes no formula and allows that the all-state figure 'could serve the state comparisons'; I think it serves the overall column on the same footing. I cannot exclude that the authors, asked, would prefer a three-state weight for H, hence medium.",
+  "impact_check": "My own recalc.py run of the finding's test, 'Program reach'!K392:V392 set to =SUM(K366,K378,K390): 'Program reach'!H398 0.9564005724 -> 0.9564052642, H399 0.7758348235 -> 0.7753770645 (-0.059%), Main CEA!H5 6.968903481 -> 6.959669981 (-0.132%), H6 21.63925431 -> 21.63002081 (-0.0427%).",
+  "evidence": [
+    {"cell": "Main CEA!K96", "formula": "=(K87-sum(K88:K89))*$H$90*$H$91*K92*$H$93*$H$94*$H$95"},
+    {"cell": "Main CEA!H90", "formula": "='Program reach'!H399"},
+    {"cell": "Program reach!K392", "formula": "=sum(K366:K391)"},
+    {"cell": "Program reach!K395", "formula": "=Inputs!$L$70"},
+    {"cell": "Program reach!H398", "formula": "=sumproduct(K395:V395,K392:V392,K396:V396)/sumproduct(K395:V395,K392:V392)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
