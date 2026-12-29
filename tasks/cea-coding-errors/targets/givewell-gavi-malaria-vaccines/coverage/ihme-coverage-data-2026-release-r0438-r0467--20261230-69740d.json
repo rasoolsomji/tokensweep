@@ -1,0 +1,23 @@
+{
+  "unit": "ihme-coverage-data-2026-release-r0438-r0467",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Rows 438 to 467: 30 pasted BCG coverage rows for Angola (the national row and five provinces, 2021 to 2025) and the 30 formulas in column L. With a read-only script over the snapshot's cell file: all 30 formulas are the one pattern, a SUMIFS of column I over the row's country and year for BCG, and recomputing each from the kept rows gives the stored value (for 2021, 1,186,276.74 from Angola's 18 provincial rows; the national row has no population of its own, so nothing is counted twice); every coverage figure lies between its lower and upper bound; the six region-and-vaccine groups each have the five years once. Read the remaining columns against their headings, which produced the finding: J agrees with C, but K and M do not belong to their rows. Checked which columns of the tab the model reads (the views show references to B, C, D, E and F only).",
+  "not_checked": "The coverage and population figures against IHME's release, which needs a sign-in and is not among the sources. The rows of the tab that the snapshot does not keep (the README says only the 28 model countries are kept), so the finding's pattern was verified on kept rows only. trace.py reports no reader for L438; I did not establish whether column L is used through a whole-column reference.",
+  "findings": [
+    "ihme-coverage-data-k438-side-columns-out-of-step-with-rows"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "IHME Coverage Data 2026 release!I438:I442",
+      "suspicion": "The national rows have no population under 1 while the provincial rows do.",
+      "why_dismissed": "Consistent with the source layout the README describes: column L adds up the provincial rows for the country, and a national figure in column I would be double-counted by that sum."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The unit printout labels each row with whatever text cells it finds, so the stray 'Hirat' in column K appeared in every row label of an Angola block; that is how the misalignment showed. Units of this tab are 30 rows each and there are many; the finding applies to all of them, so later auditors of this tab need only check column L and the bounds.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
