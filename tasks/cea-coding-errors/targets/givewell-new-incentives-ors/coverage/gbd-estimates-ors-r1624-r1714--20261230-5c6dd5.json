@@ -1,0 +1,21 @@
+{
+  "unit": "gbd-estimates-ors-r1624-r1714",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "Rows 1624 to 1714: the last 90 rows of the pasted deaths table (BA:BJ, tuberculosis deaths under age 5 for Katsina to Zamfara) and the tab's one remaining formula, BH1714. The data rows, with a read-only script over the snapshot's cell file: every row has lower <= value <= upper and the expected tags (2021, death, Number, Both); the rows form 18 complete groups of five age bands whose four parts add to the 'Under 5' row to within 4 parts in ten billion (36 rows are zero, the early and late neonatal bands); and all 900 cells equal the same rows of the 'GBD estimates' tab of the September 2024 New Incentives model (sources/1QMxEUilbd, columns K:T). BH1714: an unlabelled formula one row below the table, Bauchi's post-neonatal deaths over its under-5 deaths, summed over every listed cause except 'All causes'. Recomputed it from the table: 0.3192511692, as stored. Its ranges stop at row 1548, which is exactly Bauchi's last row in the table (no Bauchi row lies beyond it), so the bounded range loses nothing. trace.py finds no reader of the cell, and its row has no place name, so the whole-column lookups elsewhere on the tab cannot pick it up.",
+  "not_checked": "The GBD figures against IHME's own release. Whether anything reads these tuberculosis rows: the lookups I read in ORS Inputs name only diarrheal diseases and rotavirus, so I believe they are carried over unused, but I did not trace every whole-column FILTER.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "GBD estimates_ORS!BH1714",
+      "suspicion": "A stray formula sits in the data column directly under the pasted table, with no label, and adds deaths across all the causes listed in the table.",
+      "why_dismissed": "A working cell that nothing reads and that has no label to be wrong against. Whether a sum over the listed causes is a meaningful share was the author's side calculation, not part of the model."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Another unit of this tab audited the same way (recompute, then compare with the source tab). The whole-table comparison I ran while auditing rows 724 to 813 covered every row of the pasted deaths and probability tables and found them identical to the New Incentives model's, so the remaining units of this tab need only their calculated block checked.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
