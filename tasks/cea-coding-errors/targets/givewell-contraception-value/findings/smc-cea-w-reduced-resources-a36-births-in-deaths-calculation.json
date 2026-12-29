@@ -1,0 +1,82 @@
+{
+  "id": "smc-cea-w-reduced-resources-a36-births-in-deaths-calculation",
+  "snapshot": "edaeb9891059",
+  "unit": "smc-cea-w-reduced-resources-r0001-r0049",
+  "category": "label-mismatch",
+  "cells": [
+    "SMC CEA w reduced resources!A36",
+    "SMC CEA w reduced resources!A42"
+  ],
+  "claim": "Rows 36 and 42 attribute the SMC resource adjustment to fewer unwanted births, and row 36 describes a gain, although both amounts measure a loss of resources for existing children when under-five deaths are averted.",
+  "evidence": [
+    {
+      "cell": "SMC CEA w reduced resources!A10",
+      "value": "Number of deaths averted among people under age five"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!B10",
+      "formula": "=B5*B7*B8*B9"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!A21",
+      "value": "Adjustment to account for existing children having less resources due to averted deaths"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C22",
+      "formula": "=Model!B17*-1"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!A36",
+      "value": "Units of value from more resources for existing children due to fewer unwanted births (hypothetical grant)"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C36",
+      "formula": "=B10*C34*C29*C30*C31*(1+C35)"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C36",
+      "value": -2528.713706
+    },
+    {
+      "cell": "SMC CEA w reduced resources!A42",
+      "value": "Units of value from less resources for existing children due to fewer unwanted births (adjusted)"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C42",
+      "formula": "=C36*C39*C40*C41"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C42",
+      "value": -1322.079295
+    },
+    {
+      "cell": "SMC CEA w reduced resources!A46",
+      "value": "% Reduction in units of value due to less resources for existing children due to averted deaths"
+    },
+    {
+      "cell": "Model!A32",
+      "value": "Units of value from more resources for existing children due to fewer unwanted births"
+    }
+  ],
+  "expected": "Describe the reduction in resources for existing children due to deaths averted by SMC, before and after the additional adjustments.",
+  "proposed_fix": [
+    {
+      "cell": "SMC CEA w reduced resources!A36",
+      "value": "Change in value from fewer resources for existing children due to deaths averted by SMC (hypothetical grant)"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!A42",
+      "value": "Change in value from fewer resources for existing children due to deaths averted by SMC (adjusted)"
+    }
+  ],
+  "explanation": "I came across this while reviewing the row 14 sensitivity calculation. The sheet borrows assumptions from the contraception model, where more resources from fewer unwanted births is indeed the outcome in Model A32. Here C22 reverses the sign and C36 multiplies the loss by B10, the number of under-five deaths averted by SMC. C42 applies the grantee, leverage and funging factors to that same negative amount. A21, the C1 note and A46 all identify the change being tested as less household resources per existing child due to averting deaths. Neither result is a benefit from preventing births.",
+  "impact": {
+    "size": "none",
+    "basis": "Trace found no readers of either label. Recalc with both captions changed left C36 at -2528.713706, C42 at -1322.079295, C46 at 0.02233266284 and Model B106 at 0.699701628."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
