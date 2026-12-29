@@ -1,0 +1,105 @@
+{
+  "id": "irc-costs-a2-hq-allocation-basis",
+  "snapshot": "1d9e10343ae4",
+  "unit": "irc-costs-r0001-r0033",
+  "category": "label-mismatch",
+  "cells": [
+    "IRC Costs!A2"
+  ],
+  "claim": "A2 says that headquarters costs are allocated in proportion to each country's budget, but the annualized amounts use the separately specified HQ level-of-effort shares in column F.",
+  "evidence": [
+    {
+      "cell": "IRC Costs!A2",
+      "value": "Total one-year country and HQ budget (allocated proportionally to country budget), USD"
+    },
+    {
+      "cell": "IRC Costs!F5",
+      "value": "% HQ LOE"
+    },
+    {
+      "cell": "IRC Costs!F8",
+      "value": 0.2
+    },
+    {
+      "cell": "IRC Costs!F9",
+      "value": 0.25
+    },
+    {
+      "cell": "IRC Costs!F10",
+      "value": 0.2
+    },
+    {
+      "cell": "IRC Costs!D8",
+      "value": 288664
+    },
+    {
+      "cell": "IRC Costs!D9",
+      "value": 296542
+    },
+    {
+      "cell": "IRC Costs!D10",
+      "value": 210411
+    },
+    {
+      "cell": "IRC Costs!G8",
+      "formula": "=F8*$D$7"
+    },
+    {
+      "cell": "IRC Costs!G9",
+      "formula": "=F9*$D$7"
+    },
+    {
+      "cell": "IRC Costs!G10",
+      "formula": "=F10*$D$7"
+    },
+    {
+      "cell": "IRC Costs!H10",
+      "formula": "=D10+G10"
+    },
+    {
+      "cell": "IRC Costs!D2",
+      "formula": "=sum(H10,H20)/15*12"
+    },
+    {
+      "cell": "IRC Costs!F18",
+      "value": 0.2
+    },
+    {
+      "cell": "IRC Costs!F19",
+      "value": 0.25
+    },
+    {
+      "cell": "IRC Costs!D18",
+      "value": 1563941
+    },
+    {
+      "cell": "IRC Costs!D19",
+      "value": 1463577
+    },
+    {
+      "cell": "IRC Costs!G18",
+      "formula": "=$D$17*F18"
+    },
+    {
+      "cell": "IRC Costs!G19",
+      "formula": "=$D$17*F19"
+    }
+  ],
+  "expected": "Describe the annualized country and HQ totals as including HQ costs allocated by each period's specified level of effort.",
+  "proposed_fix": [
+    {
+      "cell": "IRC Costs!A2",
+      "value": "Annualized country budget including HQ costs allocated by HQ level of effort, USD"
+    }
+  ],
+  "explanation": "The three-month country budgets excluding HQ sum to $1,299,369. Niger and Somalia have different shares of that sum ($288,664 and $210,411, or 22.2% and 16.2%) but receive identical 20% shares of HQ. In year 4 Niger has a larger country budget than Burkina Faso yet receives 20% against Burkina Faso's 25%. The source calls these shares % HQ LOE. G applies each share, H adds it to D and row 2 annualizes H. This is a different allocation rule even in periods unaffected by the year-five source issue.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing the A2 description in recalc.py left all five IRC Main CEA results unchanged (8.41586, 7.60129, 5.16927, 10.50833 and 8.16227), as well as Simple CEA F35 at 8.10998."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
