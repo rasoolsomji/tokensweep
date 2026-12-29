@@ -1,0 +1,31 @@
+{
+  "unit": "voi-priors-cea-r0106-r0166",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "All 920 formula cells and the 13 typed rows of rows 106 to 166, columns B:AO. Each of the 36 rows with cells holds one pattern across the 40 columns, and every typed row holds one value in all 40 (0.0056, 0.0154, 0.05, 0.05, 0.9, 0.8, 1 and zeros). Compared every row with CEA column C one row up: labels, typed values and formulas all agree after the one-row shift, including the two that reach back into earlier blocks (row 151 against CEA row 150, row 153 against CEA row 152) and the four share rows. Followed the logic of the block itself: the three scenario probabilities add to 1; rows 141 to 143 weight each actor's change in spending by them; row 151 values the total at the program's units of value per dollar (row 96) less each actor's counterfactual value; row 153 adds that to the NGO's share of the benefits; rows 163 to 166 add to 1 because row 95 is row 87 times one plus the excluded-effects factor (stored for column N: 0.8659, 0.0509, 0.0785, 0.0047). Whole-block test with recalc.py: with column B given the main tab's inputs (B4, B7, B37, B77, B19 as the product of rows 15 to 18, and B72 set to CEA!C71), B142, B151, B153 and B160 equal CEA!C141, C150, C152 and C159 to every stored digit (-119120.44, -17768.78247, 212552.6109, -0.07714777255) and B163:B166 equal CEA!C162:C165.",
+  "not_checked": "The typed values of rows 111 and 112 against the 2023 analysis their notes cite, and the guessed probabilities and shares, beyond their equality with CEA. Columns C:AO were covered by the single-pattern check and the uniform typed values, not by separate recalculation.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "VOI_Priors_CEA!B122:AO122",
+      "suspicion": "The share of the program that would still happen in Scenario 3 (typed 0) is read by nothing: rows 136 and 138 take the whole of other actors' spending without it. CEA!B121:C121 is the same.",
+      "why_dismissed": "The scenario is defined as the program not happening, so 0 is true by definition and the formulas that assume it cannot be wrong while the label stands. A displayed constant, not an input someone would change."
+    },
+    {
+      "cells": "VOI_Priors_CEA!B117:AO117",
+      "suspicion": "The Scenario 3 probability is typed 0.9, not written as one minus the other two.",
+      "why_dismissed": "Same as CEA, where all three are typed guesses that add to 1 today. Not provably unintended."
+    },
+    {
+      "cells": "VOI_Priors_CEA!B151:AO151",
+      "suspicion": "In the low-effect columns the leverage and funging adjustment is a gain (B160 is +56% in column B), which looks wrong for an adjustment that is negative in CEA.",
+      "why_dismissed": "It follows from the formula: where the program's value per dollar (row 96) is below the 0.0056 and 0.0154 assigned to other actors' spending, having them pay instead is a gain. The same formula gives CEA's -7.7% when the main tab's inputs are put in."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Three findings filed on CEA list this tab's cells too; of those I had reached only the Scenario 1 note on my own and reviewed that one. new.py still leaves agent.model and agent.harness empty when --model is given.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

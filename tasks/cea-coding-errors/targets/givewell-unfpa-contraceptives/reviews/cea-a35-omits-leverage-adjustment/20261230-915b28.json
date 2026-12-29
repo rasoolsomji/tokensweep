@@ -1,0 +1,29 @@
+{
+  "finding": "cea-a35-omits-leverage-adjustment",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read CEA rows 22 to 35 and the three adjustment rows they draw from LeverageFunging. The tab keeps three separate figures: row 30, the leverage adjustment (-10.0% in column B), row 31, the funging adjustment (-24.0%), and row 32, the two together (-34.0%). Row 35 is labelled 'Counterfactual CYPs, adjusted for funging' and computes =B22*(1+B32), so it applies the combined figure, not the funging figure of row 31: 1,398,599 CYPs times 0.6596 gives the stored 922,508, where the funging adjustment alone would give 1,062,717 (my recalc.py run with B31 in the formula). Label and formula therefore disagree, and by 15% in the number shown. I am less sure than the finding which side is the slip. The leverage adjustment is described in F30 as the opportunity cost of resources crowded in, a deduction of value and not of contraception delivered, so for a count of CYPs the label may be the intended definition and the reference to B32 the mistake. The other rows do use loose shorthand for the combined adjustment (row 33 is 'after leverage adjustment' and also uses B32), which supports the finding's reading that only the label needs widening. Either way the row as it stands does not show what it says, and that is the claim; the choice of fix is the authors'. That open question is why my confidence is medium.",
+  "impact_check": "Agree with none for the results: trace.py finds no reader of B35, and with the formula switched to B31 in recalc.py, CEA!B33 and 'Simple CEA'!B19 both stay at 19.39206469. The displayed figure itself would change from 922508.2204 to 1062717.242 if the formula, not the label, is the side to correct.",
+  "evidence": [
+    {
+      "cell": "CEA!B35",
+      "formula": "=B22*(1+B32)"
+    },
+    {
+      "cell": "CEA!A31",
+      "value": "Adjustment for the possibility of crowding funding out of the program (funging)"
+    },
+    {
+      "cell": "CEA!A32",
+      "value": "Adjustment for leverage and funging"
+    },
+    {
+      "cell": "CEA!B33",
+      "formula": "=B28*(1+B32)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
