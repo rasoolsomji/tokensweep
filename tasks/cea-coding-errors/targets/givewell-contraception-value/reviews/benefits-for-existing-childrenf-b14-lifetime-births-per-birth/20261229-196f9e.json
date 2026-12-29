@@ -1,0 +1,49 @@
+{
+  "finding": "benefits-for-existing-childrenf-b14-lifetime-births-per-birth",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "C14 explicitly supports taking away the number of births prevented, which is consistent with a lifetime household comparison. But B18 then measures the consumption change for 0.79485 fewer births, with no per-birth normalization in B21 or B22. B45 labels the aggregate per birth and B46 weights it by an annual count that already reflects the lifetime frequency. The transition assumptions in A10 do not resolve that mismatch. I prefer the one-birth interpretation because the later stages use fixed consumption effects and their labels are per birth. I would qualify the impact classification because a comparison statistic changes today.",
+  "impact_check": "I set B14 to B13-1 in recalc.py. B18 went from 0.187457 to 0.242140, B45 from 5.006961 to 7.615911 and B46 from 0.246067 to 0.374284. Separately using B45 divided by Pregnancies averted C15 gave B46=0.309578. B46 has no readers. Model B106 stayed 0.699701628, B120:B121 stayed 7.00402 and 3.50201, and the one-birth change left all location estimates unchanged.",
+  "evidence": [
+    {
+      "cell": "Benefits for existing childrenf!B12",
+      "formula": "=Model!B13"
+    },
+    {
+      "cell": "Benefits for existing childrenf!B14",
+      "formula": "='Household size'!B20-'Pregnancies averted'!C24"
+    },
+    {
+      "cell": "Benefits for existing childrenf!B18",
+      "formula": "=ln(1/B14)-ln(1/B13)"
+    },
+    {
+      "cell": "Benefits for existing childrenf!A21",
+      "value": "Units of value per household member per averted unwanted birth"
+    },
+    {
+      "cell": "Benefits for existing childrenf!B22",
+      "formula": "=B21*B14"
+    },
+    {
+      "cell": "Benefits for existing childrenf!A45",
+      "value": "Total units of value per unwanted birth"
+    },
+    {
+      "cell": "Benefits for existing childrenf!B46",
+      "formula": "=B45*B12"
+    },
+    {
+      "cell": "Pregnancies averted!C17",
+      "formula": "=C15*C16"
+    },
+    {
+      "cell": "Pregnancies averted!C24",
+      "formula": "=C17*C20*C23"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
