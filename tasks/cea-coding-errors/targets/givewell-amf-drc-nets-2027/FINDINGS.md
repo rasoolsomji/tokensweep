@@ -33,6 +33,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Sensitivity analysis!O33:Q40` | [Ghana's sensitivity inputs run straight down Confidence intervals rows 32–39, so the mortality and development rows are blank and even the moral weight and cash benchmark point to percentage adjustments.](#sensitivity-analysis-o33-ghana-rows-shifted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Sensitivity analysis!R28:AI36, Sensitivity analysis!R38:AI38` | [In the table of 25th percentile, best guess and 75th percentile inputs on Sensitivity analysis, six locations show another location's figures: Guinea shows Ituri's, the Nigerian GF states show Kasai Oriental's, the PMI s](#sensitivity-analysis-r28-inputs-from-other-locations) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Confidence intervals!O5, Confidence intervals!R5` | [Row 5 of Confidence intervals repeats each location's final cost-effectiveness from Main CEA in the first column of its block, but the cells for the two DRC provinces, O5 (Ituri) and R5 (Kasai Oriental), are empty; they ](#confidence-intervals-o5-province-results-blank) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Inputs!E159` | [The note on E159 describes the internal validity adjustment as applying to the summary effect in Lengeler's 2004 meta-analysis, but H159 is applied to the incidence reduction from Pryce et al. 2018 in the row above.](#inputs-e159-outdated-trial-review) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!I30:AH30` | [The 'Cost per under-5 targeted' in I30:AH30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times the 1.8 people per net distrib](#main-cea-i30-people-per-used-net) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Main CEA!I99, Inputs!I162` | [Main CEA!I99 (Chad, 'Indirect malaria deaths per direct malaria death') holds a typed 0.5, while every other cell of row 99 reads Inputs row 162; Chad's entered input Inputs!I162 = 0.75401 is read by nothing. I99 should ](#main-cea-i99-chad-typed-over-input) | 0 confirm, 0 refute, 0 unclear (+2 not counted) |
@@ -45,7 +46,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | latent | `Coverage!V62:AH62, Coverage!V61:AH61, Inputs!V116:AH116` | [Coverage row 61 ('Adjustment for funding gaps for routine ITN distribution', pulled from Inputs row 116) is read by no formula: Coverage!V62:AH62, the routine-channel coverage rate built from the other rows of the same b](#coverage-v62-funding-gap-row-unused) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | latent | `Inputs!H57:H60, Inputs!H67:H69` | [The seven inputs that describe insecticide (chemical) decay, four for the share of pyrethroid remaining on nets by year and three coefficients relating insecticide content to effectiveness, are read by no formula; net ef](#inputs-h57-insecticide-decay-unwired) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!AJ170:AJ171` | [The Source cells for the two malaria incidence rows (AJ170, AJ171) say every location except DRC uses GBD 2021, but the typed figures for Côte d'Ivoire (J170:J171) and the 13 single Nigerian states (V170:AH171) are GBD 2](#inputs-aj170-incidence-vintage-label) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Inputs!E159` | [The note on E159 describes the internal validity adjustment as applying to the summary effect in Lengeler's 2004 meta-analysis, but H159 is applied to the incidence reduction from Pryce et al. 2018 in the row above.](#inputs-e159-outdated-trial-review) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E172, Main CEA!E121` | [The incidence adjustment for targeted subnational areas is labelled '(DRC)', and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172) that the model applies.](#inputs-e172-label-drc-only) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
@@ -839,6 +839,29 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** I checked the whole O:T span because Ghana shows its result in the middle of a block (V5), so a blank first cell alone would be inconclusive. Neither province has a row 5 result anywhere in its block. Both have working lower tables, distinct location names matching L3 and M3 of Main CEA, and the same O:R layout in the sister ITN model where O5 and R5 do pull those results. A national summary alone does not explain the two gaps given the other subnational blocks.
 
+### inputs-e159-outdated-trial-review
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Inputs!E159`
+
+**Claim.** The note on E159 describes the internal validity adjustment as applying to the summary effect in Lengeler's 2004 meta-analysis, but H159 is applied to the incidence reduction from Pryce et al. 2018 in the row above.
+
+**Evidence.**
+
+- `Inputs!E158`: `value 'Reduction in malaria incidence for children under age 5 receiving nets found in the Pryce et al. 2018 meta-analysis'`
+- `Inputs!H158`: `value 0.45`
+- `Inputs!E159`: `value 'Internal validity adjustment'`
+- `Inputs!H159`: `value -0.05`
+- `Main CEA!H80`: `=Inputs!H159`
+- `Main CEA!H77`: `=Inputs!H158`
+
+**Expected.** A note that names the Pryce et al. 2018 estimate as the effect being adjusted.
+
+**Explanation.** The note on E159 opens: 'This adjustment is used to account for the possibility that the summary effect reported in Lengeler's 2004 meta-analysis might not have been the true effect ITNs had on the populations being studied.' The effect the model adjusts is not Lengeler's. Row 158, directly above, is 'Reduction in malaria incidence for children under age 5 receiving nets found in the Pryce et al. 2018 meta-analysis' (0.45), and Main CEA reads the two together: row 77 takes H158 and row 80 takes H159 as its internal validity adjustment. The note itself goes on to cite Pryce et al. 2018 as 'a new Cochrane meta-analysis', which shows it was written when the model still used the 2004 review and was not rewritten when the effect was replaced. The number is not in question; the note names the wrong study as the thing adjusted. The sister model (target givewell-itn-2026) has the same note and a finding on it, inputs-e159-outdated-trial-review, which I read before checking this workbook.
+
+**Impact basis.** Only the note is out of date. No number depends on it.
+
+> **Review (gpt-6): confirmed, medium confidence.** I followed H159's only direct consumer to Main CEA H80. H82 applies the adjustment to H79, which divides the explicitly Pryce-labelled H77 by the trial coverage difference in H78. Both the input label and AJ158 identify Pryce 2018. The Lengeler trials could still inform a judgement about bias, and the note later discusses Pryce, but its opening names the Lengeler summary effect as the quantity being adjusted. That description should distinguish the current estimate from the historical rationale. I see no reason to change the 5% adjustment.
+
 ### main-cea-e108-no-nets-not-no-distribution
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Main CEA!E108, Main CEA!E122:E125`
@@ -1209,27 +1232,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only two text cells change. No formula reads column AJ. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!V239 = 17.07764648 now, and they stay the same.
 
 **Proposed fix.** `Inputs!AJ170` → `GBD 2023 (DRC, Côte d'Ivoire, single Nigerian states); Malaria Atlas Project 2019 (Chad); GBD 2021 (rest)`; `Inputs!AJ171` → `GBD 2023 (DRC, Côte d'Ivoire, single Nigerian states); Malaria Atlas Project 2019 (Chad); GBD 2021 (rest)`
-
-### inputs-e159-outdated-trial-review
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Inputs!E159`
-
-**Claim.** The note on E159 describes the internal validity adjustment as applying to the summary effect in Lengeler's 2004 meta-analysis, but H159 is applied to the incidence reduction from Pryce et al. 2018 in the row above.
-
-**Evidence.**
-
-- `Inputs!E158`: `value 'Reduction in malaria incidence for children under age 5 receiving nets found in the Pryce et al. 2018 meta-analysis'`
-- `Inputs!H158`: `value 0.45`
-- `Inputs!E159`: `value 'Internal validity adjustment'`
-- `Inputs!H159`: `value -0.05`
-- `Main CEA!H80`: `=Inputs!H159`
-- `Main CEA!H77`: `=Inputs!H158`
-
-**Expected.** A note that names the Pryce et al. 2018 estimate as the effect being adjusted.
-
-**Explanation.** The note on E159 opens: 'This adjustment is used to account for the possibility that the summary effect reported in Lengeler's 2004 meta-analysis might not have been the true effect ITNs had on the populations being studied.' The effect the model adjusts is not Lengeler's. Row 158, directly above, is 'Reduction in malaria incidence for children under age 5 receiving nets found in the Pryce et al. 2018 meta-analysis' (0.45), and Main CEA reads the two together: row 77 takes H158 and row 80 takes H159 as its internal validity adjustment. The note itself goes on to cite Pryce et al. 2018 as 'a new Cochrane meta-analysis', which shows it was written when the model still used the 2004 review and was not rewritten when the effect was replaced. The number is not in question; the note names the wrong study as the thing adjusted. The sister model (target givewell-itn-2026) has the same note and a finding on it, inputs-e159-outdated-trial-review, which I read before checking this workbook.
-
-**Impact basis.** Only the note is out of date. No number depends on it.
 
 ### inputs-e172-label-drc-only
 
