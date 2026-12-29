@@ -1,0 +1,49 @@
+{
+  "finding": "leveragefunging-i58-omits-scenario-one",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I tested the limiting case where government replacement is certain. Under Inputs E177 and the example at A53 the marginal dollar should then be worth H49 in every country. H33 only feeds the residual H36. Row 57 can thus lose a leverage cost, but neither it nor row 56 can substitute the government's value for the grant's. Even with zero spending by other actors in the grant scenario, this substitution is required in the replacement scenario. The Gavi model separately values government replacement in row 62. Zero probabilities explain why the omission is invisible here today.",
+  "impact_check": "Recalc at H177=0 left all five estimates unchanged with the proposed correction. At 20%, H36 fell to 0.8 and I59 stayed zero before the fix. After it, I59 was -0.1748822532 and CEA I39:M39 changed from 12.195, 20.784, 9.504, 16.900 and 11.420 to 10.062, 16.934, 7.910, 13.826 and 9.442. At 100% the current model still gave the original five results, whereas the corrected model converged to 1.531531532 in every country, as expected for the common government value.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!H33",
+      "formula": "=Inputs!H177"
+    },
+    {
+      "cell": "LeverageFunging!H36",
+      "formula": "=1-SUM(H33:H35)"
+    },
+    {
+      "cell": "LeverageFunging!H49",
+      "formula": "=Inputs!H182"
+    },
+    {
+      "cell": "LeverageFunging!I56",
+      "formula": "=-I26*(I46-$H51)*$H34"
+    },
+    {
+      "cell": "LeverageFunging!I57",
+      "formula": "=-$H36*(I27*$H49+I28*$H50)"
+    },
+    {
+      "cell": "LeverageFunging!I58",
+      "formula": "=SUM(I56:I57)"
+    },
+    {
+      "cell": "LeverageFunging!I59",
+      "formula": "=I58/(I26*I46)"
+    },
+    {
+      "cell": "Inputs!H177",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!H182",
+      "value": 0.0051
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
