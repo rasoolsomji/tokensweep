@@ -1,0 +1,37 @@
+{
+  "finding": "costs-to-all-actors-h32-grant-size-typed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while tracing the cost per child denominator to the row 35 reach calculation. Its label comes from Children vaccinated E50, but its numerator is a local constant. The grant on that other tab, CEA and LeverageFunging all trace to Inputs H20. The key calls this an input from the Inputs sheet, and whence found no separate grant source. An arbitrary example size explains the amount but gives no reason for this one count to stay fixed when the grant changes.",
+  "impact_check": "At the published grant the link gives the same $1 million. Doubling Inputs H20 in recalc doubled Children vaccinated I50 from 70232.18455 to 140464.3691, while Costs to all actors I35 remained at 71036.02897. Linking H32 to H20 under the same test instead doubled I35 to 142072.0579. The differing unit costs explain the remaining gap. CEA I39 stayed at 12.19481623 in both tests.",
+  "evidence": [
+    {
+      "cell": "Costs to all actors!H32",
+      "value": 1000000
+    },
+    {
+      "cell": "Costs to all actors!E35",
+      "formula": "='Children vaccinated'!E50"
+    },
+    {
+      "cell": "Costs to all actors!I35",
+      "formula": "=$H32/I27"
+    },
+    {
+      "cell": "Inputs!H20",
+      "value": 1000000
+    },
+    {
+      "cell": "Children vaccinated!H49",
+      "formula": "=Inputs!H20"
+    },
+    {
+      "cell": "Children vaccinated!I50",
+      "formula": "=$H49/I44"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
