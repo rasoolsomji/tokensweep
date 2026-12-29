@@ -1,0 +1,53 @@
+{
+  "finding": "inputs-j92-standard-share-typed-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently by following the four weights in Insecticide resistance rows 67–69 to their inputs. Whence could not match a zero, so I checked the actual formulas, the C88 note and the earlier 1VEtie59Tg Inputs row 127, which consistently takes the residual. The sister ITN model repeats the mixed pattern, but single-product columns L, M, P and T here retain the residual. Neither a single product nor a zero current standard share explains the exceptions. A fixed zero could represent an intentional exclusion only if the other weights always exhausted the mix. The four editable shares have no such constraint and SUMPRODUCT leaves any shortfall completely unpenalized. The correction should cover J, N and all of U:AH, including the cells beyond V not enumerated in proposed_fix.",
+  "impact_check": "Recalc replacing all sixteen zeros with the residual left Main CEA I239:AH239 unchanged. I then lowered Inputs J90 and U89 separately by country from 1 to 0.8 in the same run. Without residuals, J67 and U67 became -0.04 and -0.03240993 and Main CEA J239 and U239 rose from 14.99935 and 8.70984 to 15.15796 and 8.80396. Restoring each missing 20% as standard nets made the losses -0.13974222 and -0.06573593, and the results fell to 13.54944 and 8.53032.",
+  "evidence": [
+    {
+      "cell": "Inputs!J90",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!J92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!L89",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!L92",
+      "formula": "=1-SUM(L89:L91)"
+    },
+    {
+      "cell": "Inputs!N92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!U89",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!U92",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!AH92",
+      "value": 0
+    },
+    {
+      "cell": "Insecticide resistance!J61",
+      "formula": "=Inputs!J92"
+    },
+    {
+      "cell": "Insecticide resistance!J67",
+      "formula": "=SUMPRODUCT({J28,J42,$H49,J54},{J$61,J$62,J$63,J$64})"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
