@@ -1,0 +1,19 @@
+{
+  "unit": "external-validity-r0175-r0227",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "Read every row and checked each formula against its label, then the rows it reads: Inputs rows 175 to 178 (maternal and neonatal deaths by age), 181 to 184 (nutritional deficiency deaths), 187 and 188 (the trial populations' shares), 191 and 192 (the two weights, which sum to 1) and 195 (the non-independence adjustment); and, within the tab, rows 141, 146, 149, 157, 165 and 168 to 171. Each import reads the Inputs row with the matching label, and the anchoring is right ($H$149 for the share of post-neonatal deaths at 1 to 5 months, $H206, $H207, $H212:$H213 and $H223 for the shared inputs). Then recomputed the whole block from stored values for the eleven result columns (S to AC) with a script that only reads the cells file: rows 180, 181, 188, 189, 192 to 197, 200, 201, 210, 211, 214, 224 and 227 all reproduce. The subtractions that remove maternal, neonatal and nutritional deaths from the communicable-disease total are done bracket by bracket with matching rows, and the two shares in rows 200 and 201 lie between 0 and 1 with the narrower one smaller, as they must. Followed the result: Main CEA row 53 reads row 227 column for column. Tested the handoff on M221.",
+  "not_checked": "Columns I to R and AD to AJ, which the target README says are left over from the wider model; I read their formulas only as part of the row patterns. The GBD lookups behind the Inputs rows belong to the Inputs units.",
+  "findings": [],
+  "leads_dismissed": [
+    {"cells": "External validity!M221", "suspicion": "Handoff from another agent: an unlabelled formula alone in row 221 of the Guinea column; does anything read it?", "why_dismissed": "trace.py shows nothing reads it. It is algebraically the same as rows 224 and 227 combined for a negative adjustment, and its value equals M227, so it is a leftover cross-check in a column that is not a result column."},
+    {"cells": "External validity!I185:AJ186", "suspicion": "For the Nigerian states the early and late neonatal nutritional-deficiency deaths are a dash (text), and rows 189 and 193 to 194 subtract them.", "why_dismissed": "The subtractions are written with SUM, which ignores text, so a dash acts as zero; the recomputation confirms it."},
+    {"cells": "External validity!I224:AJ224", "suspicion": "The non-independence adjustment is applied only when the mortality-based adjustment is negative.", "why_dismissed": "The IF is explicit about it and the same construction is in the leftover check formula; a modelling choice, not a slip."}
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
