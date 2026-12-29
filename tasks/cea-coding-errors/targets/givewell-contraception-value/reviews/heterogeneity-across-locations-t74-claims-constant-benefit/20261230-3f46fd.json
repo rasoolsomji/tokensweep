@@ -1,0 +1,18 @@
+{
+  "finding": "heterogeneity-across-locations-t74-claims-constant-benefit",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read rows 69 to 78 of the tab with column T. The block alternates two kinds of row. Per-event DALY losses are taken from Model and copied across the countries (rows 73, 75 and 77), and column T says of each 'Refer to Model sheet. We assume that this does not vary by country'. The units-of-value rows multiply that loss by each country's own count of events (rows 72, 76 and 78), and column T says 'Calculated'. Row 74 is of the second kind: C74 is =C27*C73*C70, where row 27 is the country's mistimed births averted (0.0929 for Nigeria, 0.1051 for Malawi, 0.0546 for Indonesia), and its values differ by country (0.00406, 0.00459, 0.00239). Yet T74 carries the first kind's text, word for word the same as T73 directly above it. The statement that the benefit does not vary by country is contradicted by the row it sits on. I looked for a reading that saves it: 'this' cannot refer to the DALY loss per mistimed birth, because that is row 73 and has its own identical note; and no other note covers row 74. The formulas are right, so label-mismatch with impact none and the proposed text 'Calculated' fit. (Row 71 of the same block has a separate label problem, already filed as heterogeneity-across-locations-a63-misaligned-maternal-labels; it does not affect this one.)",
+  "impact_check": "trace.py shows that nothing reads T74; it is text. Changing it alters no number, so I ran no recalculation beyond confirming the stored values of C74:E74 above.",
+  "evidence": [
+    {"cell": "Heterogeneity across locations!T74", "value": "Source: Refer to 'Model' sheet. We assume that this does not vary by country"},
+    {"cell": "Heterogeneity across locations!C74", "formula": "=C27*C73*C70"},
+    {"cell": "Heterogeneity across locations!E74", "value": 0.002386712391},
+    {"cell": "Heterogeneity across locations!C74", "value": 0.004057695238},
+    {"cell": "Heterogeneity across locations!T76", "value": "Calculated"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "unit": "inputs-r0251-r0289",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row. Rows 252 to 272 (shares of enteric deaths by age bracket, 28 states): read the FILTER formula of each row against its label (age bracket text, state from row 1, 'Number', 2019) and its denominator (row 164, under-five enteric deaths, for rows 252 to 255; row 169, over-five enteric deaths, for rows 256 to 272), and summed the stored values for every state: the four under-five shares and the seventeen over-five shares each sum to 1 in all 28 columns, so no bracket is missing or counted twice. Rows 275 and 276: checked that the two SUMPRODUCTs pair each share with the moral weight for the same bracket (rows 229 to 232 against 252 to 255; rows 233 to 249 against 256 to 272, seventeen each, in the same order) and reproduced I275 by hand. H278: matched both typed numbers to the cited workbook with whence.py. H281, H283, H284: worked the arithmetic and followed each to its readers in Main CEA. Followed H277, H282 and H289 to their readers.",
+  "not_checked": "I did not look the individual death counts up in Source data state by state; the sums to 1 show the brackets are complete but not that each count is the right one. recalc.py does not recompute the FILTER formulas, so I relied on stored values for rows 252 to 272. H282 and the 8.2 in H283 cite unpublished analyses.",
+  "findings": ["inputs-h281-benchmark-typed-rounded"],
+  "leads_dismissed": [
+    {"cells": "Inputs!F252:F272", "suspicion": "The unit of the share rows is 'UoV' though they are proportions, and their type is 'input' though they are computed from Source data.", "why_dismissed": "Imprecise unit and type tags, which the task excludes."},
+    {"cells": "Inputs!H284", "suspicion": "The counterfactual value for other philanthropic actors is computed but nothing reads it.", "why_dismissed": "The model has no spending by other philanthropic actors to value, so the input is simply unused; no formula reads a different cell in its place."},
+    {"cells": "Inputs!H278", "suspicion": "Computed and read by nothing, while the typed 0.126 in H221 is used.", "why_dismissed": "Not dismissed: already filed as inputs-h221-ignores-computed-h278. I reached it independently and wrote a review of that finding saying so."},
+    {"cells": "Inputs!I276:AJ276", "suspicion": "The value of averting an over-five death is far lower than the under-five value (29 against 111 in Andhra Pradesh).", "why_dismissed": "It follows from the moral weights in rows 233 to 249 and the old ages at which most over-five enteric deaths occur; the arithmetic is right."}
+  ],
+  "handoffs": [],
+  "feedback": "pick.py reported 0 completed passes and no auditing families for this unit, yet findings and handoffs on its rows existed (left by agents auditing other units), one of them written by my own model. That is expected, but it means --leads is where a repeat find shows up; nothing in the picker's output hints at it. Evidence for a Google-only formula validates in the recovered form that unit.py prints, which is convenient; TASK.md could say so.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
