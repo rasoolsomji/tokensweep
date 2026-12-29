@@ -1,0 +1,29 @@
+{
+  "finding": "ors-main-cea-i204-proportion-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing ORS Main CEA rows 197 to 243, before reading the leads on that unit: reading the first scenario block row by row, row 203 is the grantee's spending times the proportion of the program that would still occur (=I30*$H193), and row 204, the value of that shifted spending, is =I203*I183*$H193, so the proportion enters a second time. Row 205, the value lost elsewhere, prices the same amount once (=I203*$H198), which shows the intended treatment: an amount, then a value per dollar. The second block repeats the pattern with $H194 in rows 213 and 214. With a proportion of 1 in both scenarios nothing shows. When the proportion is below 1 the value gained from replacement is understated by that factor while the value lost is not, so the funging loss is understated and the result overstated.",
+  "impact_check": "Agree with latent. My own run with recalc.py used 'ORS Inputs'!H134 = 0.5 (the finding used 0.8): as written, I203 halves to 487448.28 while I204 falls to a quarter, 152524.0514 to 38131.01285, and I253 goes from 35.81393208 to 39.2357843; with I204 corrected to =I203*I183 it is 76262.02571 and I253 is 38.06997564. I ran column I only and did not repeat the finding's figures for 0.8.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!I203",
+      "formula": "=I30*$H193"
+    },
+    {
+      "cell": "ORS Main CEA!I204",
+      "formula": "=I203*I183*$H193"
+    },
+    {
+      "cell": "ORS Main CEA!I205",
+      "formula": "=I203*$H198"
+    },
+    {
+      "cell": "ORS Main CEA!I214",
+      "formula": "=I213*I183*$H194"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

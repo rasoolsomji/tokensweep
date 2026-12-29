@@ -1,0 +1,71 @@
+{
+  "id": "ors-main-cea-i231-scenario-3-leftover-references",
+  "snapshot": "1560cba359d8",
+  "unit": "ors-main-cea-r0197-r0243",
+  "category": "wrong-reference",
+  "cells": [
+    "ORS Main CEA!I226:AU226",
+    "ORS Main CEA!I230:AU230",
+    "ORS Main CEA!I231:AU231"
+  ],
+  "claim": "Three rows of the 'Program would go unfunded' block hold references that cannot be what was meant: row 226 multiplies by an empty cell one column to the left (H210, I210, ...), row 230's state cells read the empty row 185, and row 231 is =H230*$I229, which for every state after Bauchi multiplies an empty cell by Bauchi's value.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!I226",
+      "formula": "=I224*H210"
+    },
+    {
+      "cell": "ORS Main CEA!I215",
+      "formula": "=I213*$H199"
+    },
+    {
+      "cell": "ORS Main CEA!H230",
+      "formula": "=I190"
+    },
+    {
+      "cell": "ORS Main CEA!I230",
+      "formula": "=I185"
+    },
+    {
+      "cell": "ORS Main CEA!I231",
+      "formula": "=H230*$I229"
+    },
+    {
+      "cell": "ORS Main CEA!J231",
+      "formula": "=I230*$I229"
+    },
+    {
+      "cell": "ORS Main CEA!I220",
+      "formula": "=$H219*I218"
+    },
+    {
+      "cell": "ORS Main CEA!I224",
+      "formula": "=0"
+    },
+    {
+      "cell": "ORS Main CEA!I235",
+      "formula": "=0"
+    }
+  ],
+  "expected": "Row 226 should price the shifted spending at one of the counterfactual values in rows 198 and 199, as rows 205 and 215 do (for example =I224*$H199); row 231 should be the scenario's probability times each state's own change in value (=$H230*I229, or =I190*I229); and the state cells of row 230 should be empty or hold each state's row 190.",
+  "proposed_fix": [
+    {
+      "cell": "ORS Main CEA!I226:AU226",
+      "formula": "=I224*$H199"
+    },
+    {
+      "cell": "ORS Main CEA!I231:AU231",
+      "formula": "=$H230*I229"
+    }
+  ],
+  "explanation": "The third scenario block follows the same seven-row shape as the two above it, and those show what each row should reference: the 'value lost' rows 205 and 215 multiply the amount shifted by a counterfactual value per dollar in column H ($H198, $H199), and the 'expected change' rows 209 and 220 multiply the probability in column H by each state's change in value. In the third block the anchors have slipped. Row 226 multiplies by H210 in Bauchi's column, I210 in Gombe's and so on, cells of the blank row between the first two blocks. Row 230 has the probability in H230 (=I190), but its state cells are =I185, =J185, ..., the blank cells beside the section heading. Row 231 anchors the wrong half: =H230*$I229 gives Bauchi the probability times its own value, but Gombe gets I230 (empty) times Bauchi's I229, and every later state likewise. All of this is invisible because the block is switched off: rows 224 and 225 are =0, so every product is zero, and the leverage line that should collect row 231 (row 235) is itself =0 and does not read it. Two other agents noted these cells as untested leads; I reached them in my own reading of the block and checked the stored values (I226:J226 are 0, I230:K230 are empty, I231:K231 are 0). The finding is about the references only. If the authors ever fill in rows 224 and 225 to model leverage, these three rows will give wrong numbers for every state, and row 235 will also need to read row 231.",
+  "impact": {
+    "size": "none",
+    "basis": "With rows 224 and 225 fixed at zero by formula, rows 226 to 231 are zero whatever they reference, and trace.py shows nothing reads row 231 (row 235 is =0). No number can change unless the block is rebuilt, which is not an input change; I therefore mark it none and not latent."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
