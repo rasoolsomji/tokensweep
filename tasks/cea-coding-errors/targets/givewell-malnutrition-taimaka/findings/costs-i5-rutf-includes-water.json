@@ -1,0 +1,69 @@
+{
+  "id": "costs-i5-rutf-includes-water",
+  "snapshot": "c58902d6af6b",
+  "unit": "costs-r0001-r0060",
+  "category": "label-mismatch",
+  "cells": [
+    "Costs!I5"
+  ],
+  "claim": "I5 calls the entire therapeutic food and commodities share RUTFs, but J5 also includes the separately priced water sachets.",
+  "evidence": [
+    {
+      "cell": "Costs!I5",
+      "value": "RUTFs"
+    },
+    {
+      "cell": "Costs!J5",
+      "formula": "=H38/J14"
+    },
+    {
+      "cell": "Costs!I6",
+      "formula": "=B40"
+    },
+    {
+      "cell": "Costs!B34",
+      "value": "Therapeutic food and Commodities"
+    },
+    {
+      "cell": "Costs!B35",
+      "value": "RUTF (Ctn)"
+    },
+    {
+      "cell": "Costs!H35",
+      "value": "₦889,560,000.00"
+    },
+    {
+      "cell": "Costs!B36",
+      "value": "Water (sachet)"
+    },
+    {
+      "cell": "Costs!H36",
+      "value": "₦2,846,592.00"
+    },
+    {
+      "cell": "Costs!H38",
+      "value": 892406592
+    },
+    {
+      "cell": "Costs!J14",
+      "formula": "=sum(H38,H60,H85,H92,H114,H122,H147,H155,H165)"
+    }
+  ],
+  "expected": "Use the category heading from B34 in I5, as the other labels in I6:I13 use their source headings.",
+  "proposed_fix": [
+    {
+      "cell": "Costs!I5",
+      "formula": "=B34"
+    }
+  ],
+  "explanation": "H38 sums ₦889,560,000 of RUTF and ₦2,846,592 of water. The AC 1 - OTP source labels these separate products under Therapeutic food and Commodities. The J column partitions all costs and J15 checks the sum, so using the whole category makes sense. I5 is the only hand-entered category name in the list. The food alone accounts for 81.91% of outpatient costs, compared with 82.18% for the combined block.",
+  "impact": {
+    "size": "none",
+    "basis": "Using =B34 in I5 in recalc.py leaves J5 at 0.8217519431, J15 at 1, Main B63 at 8.737793073, Simple F41 at 8.769484676 and Optionality B32 at 12.74588824. Removing water instead would reduce J15 to 0.9973787817."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
