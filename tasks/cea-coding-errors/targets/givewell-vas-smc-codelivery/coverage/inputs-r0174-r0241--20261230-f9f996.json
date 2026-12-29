@@ -1,0 +1,41 @@
+{
+  "unit": "inputs-r0174-r0241",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "All 252 formula cells and the typed inputs of rows 174 to 241. GBD lookups (rows 175 to 178 and 181 to 184, 224 cells): read each FILTER against the headings of the table it searches (the country table's column I is 'val' of deaths, number, 2019, both sexes; the state table's column AF is 'Value' of the same measure), checked that the age and cause strings are the ones each table uses, and recomputed every lookup for all 28 place columns with a read-only script over the snapshot's cell files: 194 return one row each and equal the stored values, and the other 30 are the dashes in R182:AF183, where the state table has no early or late neonatal rows for nutritional deficiencies. Followed the dashes into 'External validity' rows 185 to 189: they are added with SUM, which counts them as nothing, the same as the zeros the country columns hold. Row 201 against the cited coverage workbook (sources/15oZFNaG2c, 'VAS coverage' row 16): the ten typed states each equal that row's figure for the state of the same name to the four places typed, and Borno and Oyo, which the workbook does not cover, hold the median of the ten (0.4295, recomputed). Typed shared inputs against their sources with whence.py: H187 and H188 match the cited baseline mortality analysis (sources/1NkwW6C5MV), H214 the cited development effects workbook (sources/1hReua9ndl), and H226 appears in another GiveWell model in sources as GiveDirectly's value per dollar; the leads show H207 and H213 already checked against sources/1urGUr4kj5. H221 is H220 over ln 2 (1.442695041). H200 is the coverage rate of 'Cost per child calculations'!B29. Read the notes on rows 191 to 241 against the values.",
+  "not_checked": "H208, H209 and H212 cite analyses that are not public (the README says so). The guessed adjustments in rows 195 and 232 to 241. H219 against the moral weights workbook: whence.py lists 41 matching cells, of which I read only the first five, all in the 2023 version of this workbook. The pasted GBD tables against GBD itself.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!R236:R237",
+      "suspicion": "Handoff: both cells read 'Cost per child calculations'!$B$39, an empty cell, where S:AC read $B$26 and $B$27.",
+      "why_dismissed": "Confirmed as described (B39 is empty and both cells are blank). Column R is Borno, one of the columns the README says are left over from the wider model and feed no result, and the cells S:AC link to are both 0, so nothing differs. Not filed, as the earlier agent decided."
+    },
+    {
+      "cells": "Inputs!H213",
+      "suspicion": "Handoff: typed 0.5263431, a second copy of H207, which the note on E213 says it is assumed to equal.",
+      "why_dismissed": "The two rows are separate inputs with their own source lines, on a tab whose purpose is to hold typed inputs, and the note calls the equality a simplifying assumption for now, not a rule. I cannot show a link was intended."
+    },
+    {
+      "cells": "Inputs!S236:AC237",
+      "suspicion": "The monitoring adjustments are also multiplied into the coverage rate that H200 reads.",
+      "why_dismissed": "Already filed as cost-per-child-calculations-b29-monitoring-adjustments-applied-twice."
+    },
+    {
+      "cells": "Inputs!AB201",
+      "suspicion": "Oyo, a results column, holds the median of the other states instead of a figure of its own, and is formatted to no decimals where the others show two.",
+      "why_dismissed": "The cited coverage workbook has no Oyo column, so a median of the covered states is a modelling choice; the number format is presentation."
+    },
+    {
+      "cells": "Inputs!AG241:AJ241",
+      "suspicion": "The note on E241 says the adjustment is set to 0% for this grant, while columns I:Q and AD:AJ hold -5% and -2%.",
+      "why_dismissed": "The note is about Malaria Consortium's grant, whose columns (R:AC) do hold 0; the others are the left-over columns of the wider model."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The README's pointer to the six side-by-side GBD tables and their starting columns made the lookups quick to recompute. It would help to say there that the state table has no neonatal rows for nutritional deficiencies, which is why two rows carry IFERROR and show dashes.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
