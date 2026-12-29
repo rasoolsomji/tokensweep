@@ -1,0 +1,29 @@
+{
+  "finding": "simple-cea-k12-reads-row-71",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing the Simple CEA tab, before reading the filed findings: reading row 12's formulas, K12 and L12 are ='Main CEA'!I71 and J71 while M12, Y12 and AK12 read row 96 of Main CEA (the person-years from follow-up grants in other states, which is what row 12 is labelled) and H12 reads H96. Row 11 above reads Main CEA row 70, so row 71 in K12:L12 is what filling row 11's formula down one row produces. Main CEA row 71 is a units-of-value row ('ILC benefits' row 17 per state), not person-years. For Andhra Pradesh and Madhya Pradesh both Main CEA rows hold a dash (I70:J71 and I96:J96 are '-'), so the cells show the same dash either way and the column sums in row 13 are unaffected. The proposed link to I96 is the right one.",
+  "impact_check": "Read the stored values with recalc.py: Simple CEA!K12 and L12 are '-', as are Main CEA!I71, J71, I96 and J96, so nothing changes with the fix; Simple CEA!H33 equals Main CEA!H6 (21.63925431) as the workbook stands. 'none' fits: the cells would only show something wrong if Main CEA row 71 were given values for the two grant states.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!K12",
+      "formula": "='Main CEA'!I71"
+    },
+    {
+      "cell": "Simple CEA!M12",
+      "formula": "='Main CEA'!K96"
+    },
+    {
+      "cell": "Main CEA!K71",
+      "formula": "='ILC benefits'!J$17"
+    },
+    {
+      "cell": "Main CEA!I96",
+      "value": "-"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
