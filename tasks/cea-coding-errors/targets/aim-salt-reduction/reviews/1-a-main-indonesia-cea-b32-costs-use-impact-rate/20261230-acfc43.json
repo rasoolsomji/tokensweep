@@ -1,0 +1,19 @@
+{
+  "finding": "1-a-main-indonesia-cea-b32-costs-use-impact-rate",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I checked the Indonesia tab. Row 32 is labelled as the 'single line formula version' of the fixed-cost total, that is, the same quantity as row 27 written without the helper rows. Row 27 is row 31 times (1-B$17)^(B21-1): the period's cost at its starting year, discounted back over the wait before the period begins at the cost discount rate (B17, 'Discount rate, for costs'). Row 32 repeats row 31's expression in one line and then multiplies by (1-B$59)^(B21-1), where B59 is 'Discount rate, for impacts per person'. Every other discount term in row 32 uses B17, row 33 (the same cost if the charity does not succeed) discounts its wait with B17, and nothing about a cost stream calls for the health-impact rate, so B59 in the last factor is a wrong reference. It is invisible today because period 1 starts in year 1 and the exponent is zero: B27 and B32 are both 577,840. I tested it by moving the start to year 2: B27 becomes 378,240 and B32 becomes 388,484, a ratio of 1.027, which is exactly (1-0.014)/(1-0.04). Two versions of one number that are meant to agree then disagree, and the only difference between them is this rate. Row 32 has no readers, so no result would be affected even then; 'latent' is right, on the understanding that what would go wrong is the check row, not the model. I did not re-run the Georgia tab, where the finding says the two rates happen to be equal.",
+  "impact_check": "My own recalc.py run on the Indonesia tab with B21 set to 2: B27 577840 -> 378240, B32 577840 -> 388484. trace.py shows nothing reads B32. No number changes at the current inputs.",
+  "evidence": [
+    {"cell": "1.a MAIN Indonesia CEA!B27", "formula": "=B31*(1-B$17)^(B21-1)"},
+    {"cell": "1.a MAIN Indonesia CEA!B32", "formula": "=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$59)^(B21-1)"},
+    {"cell": "1.a MAIN Indonesia CEA!A59", "value": "Discount rate, for impacts per person [fixed]"},
+    {"cell": "1.a MAIN Indonesia CEA!B59", "value": 0.014},
+    {"cell": "1.a MAIN Indonesia CEA!B17", "value": 0.04},
+    {"cell": "1.a MAIN Indonesia CEA!B21", "value": 1}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
