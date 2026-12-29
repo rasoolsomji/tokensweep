@@ -1,0 +1,64 @@
+{
+  "id": "counterfactual-mortality-e51-wrong-age-note",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "counterfactual-mortality-r0001-r0054",
+  "category": "label-mismatch",
+  "cells": [
+    "Counterfactual mortality!E51"
+  ],
+  "claim": "The E51 note twice describes estimating a population aged 3–59 months, while the row estimates children aged 6–59 months for the vitamin A calculation.",
+  "evidence": [
+    {
+      "cell": "Counterfactual mortality!C45",
+      "value": "Annual malaria mortality rate among the VAS-eligible population"
+    },
+    {
+      "cell": "Counterfactual mortality!E49",
+      "value": "Number of months of life in which children are under 6 months old"
+    },
+    {
+      "cell": "Counterfactual mortality!E50",
+      "value": "Proportion of people under age 5 who are 6-59-month-olds"
+    },
+    {
+      "cell": "Counterfactual mortality!E51",
+      "value": "Estimated population of 6-59-month olds"
+    },
+    {
+      "cell": "Counterfactual mortality!S51",
+      "formula": "=S47*$H$50"
+    },
+    {
+      "cell": "Counterfactual mortality!E52",
+      "value": "Unadjusted annual malaria mortality rate among 6-59-month-olds"
+    },
+    {
+      "cell": "Counterfactual mortality!S52",
+      "formula": "=S42/S51"
+    },
+    {
+      "cell": "Counterfactual mortality!S42",
+      "formula": "=S32-SUM(S33:S34,S41)"
+    },
+    {
+      "cell": "Counterfactual mortality!H50",
+      "formula": "=(H48-H49)/H48"
+    },
+    {
+      "cell": "Inputs!E34",
+      "value": "Number of months of life in which children are under 6 months old"
+    }
+  ],
+  "expected": "Use 6–59 months in both places in the E51 note.",
+  "proposed_fix": [],
+  "explanation": "I found this while reviewing the month counts. Although the malaria component could suggest a younger starting age, the block explicitly concerns the VAS-eligible population. Row 51 uses H50, which deducts months before age six, and row 52 divides malaria deaths for ages 6–59 by this population. The numerical issue in the month counts is separate. Even after correcting those counts the note would point readers to the wrong age group.",
+  "impact": {
+    "size": "none",
+    "basis": "Only a note changes. Trace shows no readers for E51. Recalc with revised text for the population labels left S51 at 1286511.955, Main CEA S3 and X3 at 54.32367013 and 10.09075407, updated Niger I32 at 12.14911742 and combined B11 at 17.59880156."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
