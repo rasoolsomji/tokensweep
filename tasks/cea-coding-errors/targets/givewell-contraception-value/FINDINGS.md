@@ -23,13 +23,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Model!D123` | [The break-even cost per year of contraception at the 75th percentile divides a typed 2 by ten times the benchmark, where the 25th-percentile cell beside it reads the percentile from row 137; the 75th percentile in row 13](#model-d123-typed-two-for-75th-percentile) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `SMC CEA w reduced resources!E22:E32` | [The eight formulas in the Notes column of rows 22 to 32 (E22, E23, E25, E26, E27, E30, E31, E32) read column E of Model, which is empty in those rows, so they show nothing; Model keeps its notes for those rows in column ](#smc-cea-w-reduced-resources-e22-reads-empty-column) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Subjective well-being studies!C14` | [C14 identifies both Glennerster outcomes as 'Currently using modern contraception' even though B14 divides a subjective well-being effect by a change in contraceptive use.](#subjective-well-being-studies-c14-duplicates-uptake-outcome) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Uncertainty analysis!P101` | [P101 describes the best guess as the mean of the two anxiety disability weights on Comparisons to other outcomes, but those average 0.08150576 and the model deliberately uses 0.10.](#uncertainty-analysis-p101-misstates-anxiety-average) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Benefits for existing childrenf!B14, Benefits for existing c` | [The alternative method works out the value 'per averted unwanted birth' from a household that is smaller by the lifetime number of births averted by contraception (0.79), not by one birth, and then multiplies by births a](#benefits-for-existing-childrenf-b14-lifetime-births-per-birth) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Model!A28` | [Model row 28 is labelled 'Annual under-20 mortality rate in low-income countries' but B28 holds 0.9002, the share of children who survive to age 20 (one minus twenty years of the annual rate); the label is repeated by fo](#model-a28-survival-labelled-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Uncertainty analysis!B67:O67` | [Every sensitivity calculation keeps 75% of the 30% adverse outcome increment for mistimed births, while Model B69 explicitly retains 60% after a 40% reduction.](#uncertainty-analysis-b67-mistimed-birth-adjustment) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Maternal morbidity!C3` | [The disability weight for postpartum anemia is the average of the two cells holding the weights for mild and moderate anxiety disorder.](#maternal-morbidity-c3-anemia-uses-anxiety-weights) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `SMC CEA w reduced resources!C14` | [C14 divides by a typed 0.8 where its neighbour B14 divides by the share entered in row 13, so the share entered for the sensitivity column in C13 is read by nothing and a change to row 13 reaches column B only.](#smc-cea-w-reduced-resources-c14-types-share) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Maternal mortality calculations!C11, Model!C47, Uncertainty ` | [The mortality ratio is described as World Bank alone in C11 and as IHME plus UN IGME 2022 in the two model notes, but all three use the average of IHME 2021 and the 2020 interagency maternal estimate in World Development](#maternal-mortality-calculations-c11-ratio-source-mismatch) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Uncertainty analysis!P101` | [P101 describes the best guess as the mean of the two anxiety disability weights on Comparisons to other outcomes, but those average 0.08150576 and the model deliberately uses 0.10.](#uncertainty-analysis-p101-misstates-anxiety-average) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Income effects!C46` | [C46 describes an effect on class size, while A46 and the use of B46 as the divisor in B48 identify the measured outcome as lifetime fertility.](#income-effects-c46-class-size-versus-fertility) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Model!A53` | [The A53 subtotal label enumerates unwanted births and abortions but omits the miscarriage contribution included in B53 and named in A43.](#model-a53-omits-miscarriages) | 0 confirm, 0 refute, 0 unclear |
 
@@ -502,6 +502,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** C14 documents the two numbers in B14 (=0.269/0.059). It gives each a table and a bracketed locator, and the two brackets are identical, down to the misspelling 'Teat. Coef.': both read '[Currently using modern contraception / Comparing campaign and noncampaign areas / All women / ...]'. In the workbook's other citation of the same paper ('Pregnancies averted studies'!E14) the first item in such a bracket is the outcome the coefficient is for, and there it is correctly 'Currently using modern contraception' for the 0.059 from Table 3. For the numerator the sentence itself says the figure is the 'SD of improvement in subjective wellbeing', so the outcome named in its bracket cannot be contraceptive use. I considered whether Table 7 could instead report the effect of contraceptive use on wellbeing (so that the first item names the regressor): if it did, 0.269 would already be per unit of use and dividing it by the 5.9-point change in use, as B14 does and as A14 and the Ashraf row above describe, would make no sense. So on any reading the bracket after 'Table 7' was copied from the Table 3 locator and not edited. The paper is not among the source snapshots, so I could not read Table 7 to say what the bracket should name, and I cannot rule out an odd table layout from the workbook alone; hence medium. I agree it changes no number, and that it is a small matter: a reader following the citation is sent to the wrong row, but the sentence around it says what the figure is.
 
+### uncertainty-analysis-p101-misstates-anxiety-average
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Uncertainty analysis!P101`
+
+**Claim.** P101 describes the best guess as the mean of the two anxiety disability weights on Comparisons to other outcomes, but those average 0.08150576 and the model deliberately uses 0.10.
+
+**Evidence.**
+
+- `Uncertainty analysis!P101`: `value "GiveWell guesstimate. This is the average of DALY burden of mild and moderate anxiety from our 'Comparisons to other outcomes' sheet"`
+- `Uncertainty analysis!B101`: `=Model!B103`
+- `Model!B103`: `=AVERAGE(0.05,0.15)`
+- `Model!C103`: `value 'GiveWell guesstimate. This is a rough subjective guess. It is slighly higher than the average of the disability weights for moderate and mild anxiety from GBD 2021and equal to the average of the disability weights for moderate and mild anxiety from GBD 2019.'`
+- `Comparisons to other outcomes!A62`: `value 'Disability weight for mild anxiety'`
+- `Comparisons to other outcomes!B62`: `value 0.02960415`
+- `Comparisons to other outcomes!A68`: `value 'Disability weight for moderate anxiety'`
+- `Comparisons to other outcomes!B68`: `value 0.13340737`
+
+**Expected.** Describe 0.10 as the judgment explained in Model C103 and distinguish it from the lower 2021 mean on Comparisons to other outcomes.
+
+**Explanation.** The best guess in B101 links directly to Model B103. Its two constants 0.05 and 0.15 give 0.10. Model C103 explicitly explains the difference from the 2021 mean. The comparison tab labels both weights as GBD 2021 and the mean of 0.02960415 and 0.13340737 is 0.08150576. Its later calculations in B65 and B71 convert to units of value, so those cannot supply the stated DALY mean either. P101 attributes the chosen estimate to the wrong figures. I would retain the model's intended estimate.
+
+**Impact basis.** P101 has no readers. Replacing its description with a reference to Model C103 in recalc leaves B101 at 0.10, Model C136:D136 at 0.075 and 0.385, B106 at 0.699701628 and B120:B121 at 7.0040203 and 3.50201015.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** P101 is the note beside the best-guess DALY improvement in the uncertainty table. It says the figure 'is the average of DALY burden of mild and moderate anxiety from our Comparisons to other outcomes sheet'. I looked the two weights up on that sheet: B62, mild anxiety, is 0.02960415 and B68, moderate anxiety, is 0.13340737, both marked 'Source: GBD 2021 disability weights'. Their average is 0.0815. The value the note describes, B101, is =Model!B103, which is =AVERAGE(0.05,0.15) = 0.10. So the note states an equality that does not hold: the model's figure is about a fifth higher than the average it is said to be. Model's own note on the same parameter (C103) has been brought up to date and says so in terms: a rough subjective guess, 'slightly higher than the average of the disability weights for moderate and mild anxiety from GBD 2021' and equal to the GBD 2019 average. The note in the uncertainty tab is the earlier wording, left behind when the comparison sheet moved to the 2021 weights; the same thing happened to the note two blocks up in this tab (P88, the subject of another finding). The value is the intended one, as Model's note makes plain, so only the description is wrong and nothing changes numerically. I had seen this note while auditing the unit that contains it (uncertainty-analysis-r0094-r0113) but did not check it against the comparison sheet then, so this is a review, not an independent find.
+
 ### benefits-for-existing-childrenf-b14-lifetime-births-per-birth
 
 **Confirmed once** · category `logic-slip` · impact `none` · author confidence `medium` · cells `Benefits for existing childrenf!B14, Benefits for existing childrenf!B18, Benefits for existing childrenf!B46`
@@ -699,29 +724,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** B11 takes Model B47, which like Uncertainty analysis B45 reads the location sheet's B5. The latter averages 286.49 and 409 per 100,000 live births, giving 347.745. The source descriptions beside those components specify the two distinct estimates. The World Bank link may help define the ratio but does not by itself reproduce the value. The UN IGME citation in the other descriptions also differs from the named maternal series and year. This concerns attribution only.
 
 **Impact basis.** Source text does not enter the formulas. With C11 and C47 changed as a text check, recalc.py retained Model B51=0.0003086182748, B106=0.699701628 and B120:B121=7.0040203 and 3.50201015.
-
-### uncertainty-analysis-p101-misstates-anxiety-average
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Uncertainty analysis!P101`
-
-**Claim.** P101 describes the best guess as the mean of the two anxiety disability weights on Comparisons to other outcomes, but those average 0.08150576 and the model deliberately uses 0.10.
-
-**Evidence.**
-
-- `Uncertainty analysis!P101`: `value "GiveWell guesstimate. This is the average of DALY burden of mild and moderate anxiety from our 'Comparisons to other outcomes' sheet"`
-- `Uncertainty analysis!B101`: `=Model!B103`
-- `Model!B103`: `=AVERAGE(0.05,0.15)`
-- `Model!C103`: `value 'GiveWell guesstimate. This is a rough subjective guess. It is slighly higher than the average of the disability weights for moderate and mild anxiety from GBD 2021and equal to the average of the disability weights for moderate and mild anxiety from GBD 2019.'`
-- `Comparisons to other outcomes!A62`: `value 'Disability weight for mild anxiety'`
-- `Comparisons to other outcomes!B62`: `value 0.02960415`
-- `Comparisons to other outcomes!A68`: `value 'Disability weight for moderate anxiety'`
-- `Comparisons to other outcomes!B68`: `value 0.13340737`
-
-**Expected.** Describe 0.10 as the judgment explained in Model C103 and distinguish it from the lower 2021 mean on Comparisons to other outcomes.
-
-**Explanation.** The best guess in B101 links directly to Model B103. Its two constants 0.05 and 0.15 give 0.10. Model C103 explicitly explains the difference from the 2021 mean. The comparison tab labels both weights as GBD 2021 and the mean of 0.02960415 and 0.13340737 is 0.08150576. Its later calculations in B65 and B71 convert to units of value, so those cannot supply the stated DALY mean either. P101 attributes the chosen estimate to the wrong figures. I would retain the model's intended estimate.
-
-**Impact basis.** P101 has no readers. Replacing its description with a reference to Model C103 in recalc leaves B101 at 0.10, Model C136:D136 at 0.075 and 0.385, B106 at 0.699701628 and B120:B121 at 7.0040203 and 3.50201015.
 
 ### income-effects-c46-class-size-versus-fertility
 
