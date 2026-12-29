@@ -1,0 +1,70 @@
+{
+  "id": "1-a-main-indonesia-cea-b136-empty-cost-denominator",
+  "snapshot": "a488a9577424",
+  "unit": "1-a-main-indonesia-cea-r0104-r0212",
+  "category": "wrong-reference",
+  "cells": [
+    "1.a MAIN Indonesia CEA!B136",
+    "1.b ALT. Georgia CEA!B136"
+  ],
+  "claim": "Both B136 total-cost results divide by the blank cell in the section heading B135, so both return #DIV/0!.",
+  "evidence": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!A135",
+      "value": "Charity costs and government costs"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!A136",
+      "value": "Cost-effectiveness, total costs (DALYs/$1000)"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B136",
+      "formula": "=1/B135*1000"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B136",
+      "value": "#DIV/0!"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B131",
+      "formula": "=B130/B129"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B132",
+      "formula": "=1000*(1/B131)"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!A135",
+      "value": "Charity costs and government costs"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B136",
+      "formula": "=1/B135*1000"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B136",
+      "value": "#DIV/0!"
+    }
+  ],
+  "expected": "Return an explicit unavailable result until a combined charity and government cost per DALY is supplied, then divide 1000 by that rate.",
+  "proposed_fix": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!B136",
+      "formula": "=IF(B135>0,1000/B135,\"Not estimated\")"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B136",
+      "formula": "=IF(B135>0,1000/B135,\"Not estimated\")"
+    }
+  ],
+  "explanation": "I came across this while reviewing the annual costs. The charity-only section converts a cost per DALY from B131 into DALYs per $1000 in B132. The corresponding formula in B136 points to an empty cell beside the heading. Neither country supplies the required combined rate. Leaving government costs unestimated may be deliberate, but in that case the reciprocal must handle the missing denominator. Substituting the charity-only rate would misdescribe the scope of costs.",
+  "impact": {
+    "size": "none",
+    "basis": "Both cells have zero readers. With the guard in recalc.py the error in both B136 cells becomes 'Not estimated'. No numeric result changes. B131/B132 remain 1.191441471/839.31945 for Indonesia and 58.59608165/17.06598755 for Georgia."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
