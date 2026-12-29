@@ -12,9 +12,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `1.a MAIN Indonesia CEA!B26, 1.b ALT. Georgia CEA!B26` | [The one-off budget for an initial research study, 25,000 dollars (B25), is added to the yearly running cost at the end of the scaling period (B26). The model then ramps the yearly cost in a straight line from B23 to B26,](#1-a-main-indonesia-cea-b26-one-off-research-budget-added-to-yearly-cost) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `1.a MAIN Indonesia CEA!B123, 1.b ALT. Georgia CEA!B123` | [The cost per year at full scale adds one year of fixed costs (B37) to the total cost of support to firms over all the years it is given (B48, which is the yearly cost multiplied by the two years in B47). A two-year total](#1-a-main-indonesia-cea-b123-yearly-cost-adds-two-years-of-support) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `1.b ALT. Georgia CEA!B10` | [The row is labelled as the number of years until there is a 50% chance that the change happens anyway, but in the Georgia tab the formula solves for 0.85, not 0.5. It returns 8.0 years, which is the time until a 15% chan](#1-b-alt-georgia-cea-b10-label-says-50-percent-formula-15) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `1.b ALT. Georgia CEA!N45, 1.b ALT. Georgia CEA!N65` | [Georgia's descriptions of technician staffing and the external validity adjustment still justify them with Indonesia's size and sodium consumption.](#1-b-alt-georgia-cea-n45-indonesia-rationales-retained) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `1.a MAIN Indonesia CEA!B32, 1.b ALT. Georgia CEA!B32` | [Both single-line fixed cost checks in B32 discount the wait until costs begin using the health impact rate B59 instead of the cost rate B17 used in B27.](#1-a-main-indonesia-cea-b32-costs-use-impact-rate) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `1.a MAIN Indonesia CEA!B136, 1.b ALT. Georgia CEA!B136` | [Both B136 total-cost results divide by the blank cell in the section heading B135, so both return #DIV/0!.](#1-a-main-indonesia-cea-b136-empty-cost-denominator) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `1.b ALT. Georgia CEA!N45, 1.b ALT. Georgia CEA!N65` | [Georgia's descriptions of technician staffing and the external validity adjustment still justify them with Indonesia's size and sodium consumption.](#1-b-alt-georgia-cea-n45-indonesia-rationales-retained) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -150,6 +150,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** At the stated annual probability, the chance of change after eight years is 1−0.98^8, about 14.9%. The current calculation sets the probability of no change to 85%, which is consistent with 15% cumulative adoption. Both country sheets ask for 50% and have the same annual probability. Indonesia uses 0.5. Neither the note nor the discussion of B9 describes an alternate threshold for Georgia. I would use the Indonesia formula, with the caveat that the mismatch alone does not establish how the literal arose.
 
+### 1-b-alt-georgia-cea-n45-indonesia-rationales-retained
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `1.b ALT. Georgia CEA!N45, 1.b ALT. Georgia CEA!N65`
+
+**Claim.** Georgia's descriptions of technician staffing and the external validity adjustment still justify them with Indonesia's size and sodium consumption.
+
+**Evidence.**
+
+- `1.a MAIN Indonesia CEA!N45`: `value 'We figure an appropriate ratio will be 2 to 1 with a large manufacturer, assuming also that in a country as large as Indonesia there will be medium and small firms also requesting support. '`
+- `1.a MAIN Indonesia CEA!B45`: `value 1.5`
+- `1.a MAIN Indonesia CEA!B46`: `value 255`
+- `1.a MAIN Indonesia CEA!N65`: `value 'Some considerations are written in this cell, and  I loosely followed guidance from FP, here. I apply a relatively small 20% reduction for external validity, agains noting that the confidence intervals for this estimate are wide. Most evidence comes from HICs which often have high baselines for sodium consumption, however given that Indonesia seems to have a higher sodium consumption than most HICs, I am not certain that we should apply a very large reduction.'`
+- `1.b ALT. Georgia CEA!A4`: `value 'Modelled for Georgia'`
+- `1.b ALT. Georgia CEA!N45`: `value 'We figure an appropriate ratio will be 1 to 1 with a large manufacturer, assuming also that in a country as large as Indonesia there will be medium and small firms also requesting support. '`
+- `1.b ALT. Georgia CEA!B45`: `value 1`
+- `1.b ALT. Georgia CEA!B46`: `value 5`
+- `1.b ALT. Georgia CEA!B48`: `=B44*(B45*B46)*B47`
+- `1.b ALT. Georgia CEA!N65`: `value 'Some considerations are written in this cell, and  I loosely followed guidance from FP, here. I apply a relatively small 20% reduction for external validity, agains noting that the confidence intervals for this estimate are wide. Most evidence comes from HICs which often have high baselines for sodium consumption, however given that Indonesia seems to have a higher sodium consumption than most HICs, I am not certain that we should apply a very large reduction.'`
+- `1.b ALT. Georgia CEA!B65`: `value -0.2`
+- `1.b ALT. Georgia CEA!A98`: `value 'Population growth rate ← Not adjusted to Georgia'`
+
+**Expected.** Keep the inputs and make the descriptions specific to Georgia, or identify any rationale retained from the Indonesia case as a proxy.
+
+**Explanation.** I came across this while reviewing the upfront study costs in the country models. The staffing description was edited from two technicians per large firm to one, but the remainder is copied from Indonesia, including its country name. The modeled number of firms changed from 255 to 5. N65 is copied verbatim. Its explanation of why a 20% reduction suffices relies on Indonesia's consumption. Using a common discount is a judgment, but these descriptions do not identify which assumptions are deliberately being borrowed. Other retained assumptions such as A98 explicitly flag that fact. No change to the parameters follows from this observation.
+
+**Impact basis.** Neither description has a formula consumer. recalc.py reports Georgia B48 104195.4984, B66 0.3118666667 and B131/B132 58.59608165/17.06598755. These are unchanged by editing descriptions.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** I compared the two CEA tabs cell by cell for the rows concerned and searched the Georgia tab for the word 'Indonesia': it occurs in exactly two cells, N45 and N65, the two the finding names. N45 was edited for Georgia (the Indonesia tab says '2 to 1', Georgia says '1 to 1', matching B45 = 1) but the reason given is still that 'in a country as large as Indonesia' smaller firms will also ask for support. That reason cannot be what justifies Georgia's figure: the Georgia tab models 5 firms (B46) against Indonesia's 255. N65 is word for word the Indonesia text and rests the size of the external validity discount on Indonesia's sodium consumption being higher than most high-income countries'; the Georgia value (B65 = -0.2) is the same as Indonesia's. I looked for signs that the carry-over is deliberate. Where the authors did keep an Indonesian figure on purpose they said so in the label (rows 98 and 99 read 'Not adjusted to Georgia'). Nothing of the kind is attached to rows 45 or 65. So the two notes describe a different country from the one the tab models, and a reader of the Georgia tab is told that its inputs rest on facts about Indonesia. That is the sort of stale description the task files with impact none, and the finding rightly proposes no change to the numbers. My confidence is medium, not high, for N65 only: keeping the same 20% discount for Georgia may be a deliberate simplification whose wording was simply never revisited, and that shades into judgement. For N45 I have no such doubt.
+
 ### 1-b-alt-georgia-cea-b59-health-discount-rate-4-percent-not-1-4
 
 **Disputed** · category `stale-value` · impact `large` · author confidence `medium` · cells `1.b ALT. Georgia CEA!B59`
@@ -237,31 +266,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Both cells have zero readers. With the guard in recalc.py the error in both B136 cells becomes 'Not estimated'. No numeric result changes. B131/B132 remain 1.191441471/839.31945 for Indonesia and 58.59608165/17.06598755 for Georgia.
 
 **Proposed fix.** `1.a MAIN Indonesia CEA!B136` → `=IF(B135>0,1000/B135,"Not estimated")`; `1.b ALT. Georgia CEA!B136` → `=IF(B135>0,1000/B135,"Not estimated")`
-
-### 1-b-alt-georgia-cea-n45-indonesia-rationales-retained
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `1.b ALT. Georgia CEA!N45, 1.b ALT. Georgia CEA!N65`
-
-**Claim.** Georgia's descriptions of technician staffing and the external validity adjustment still justify them with Indonesia's size and sodium consumption.
-
-**Evidence.**
-
-- `1.a MAIN Indonesia CEA!N45`: `value 'We figure an appropriate ratio will be 2 to 1 with a large manufacturer, assuming also that in a country as large as Indonesia there will be medium and small firms also requesting support. '`
-- `1.a MAIN Indonesia CEA!B45`: `value 1.5`
-- `1.a MAIN Indonesia CEA!B46`: `value 255`
-- `1.a MAIN Indonesia CEA!N65`: `value 'Some considerations are written in this cell, and  I loosely followed guidance from FP, here. I apply a relatively small 20% reduction for external validity, agains noting that the confidence intervals for this estimate are wide. Most evidence comes from HICs which often have high baselines for sodium consumption, however given that Indonesia seems to have a higher sodium consumption than most HICs, I am not certain that we should apply a very large reduction.'`
-- `1.b ALT. Georgia CEA!A4`: `value 'Modelled for Georgia'`
-- `1.b ALT. Georgia CEA!N45`: `value 'We figure an appropriate ratio will be 1 to 1 with a large manufacturer, assuming also that in a country as large as Indonesia there will be medium and small firms also requesting support. '`
-- `1.b ALT. Georgia CEA!B45`: `value 1`
-- `1.b ALT. Georgia CEA!B46`: `value 5`
-- `1.b ALT. Georgia CEA!B48`: `=B44*(B45*B46)*B47`
-- `1.b ALT. Georgia CEA!N65`: `value 'Some considerations are written in this cell, and  I loosely followed guidance from FP, here. I apply a relatively small 20% reduction for external validity, agains noting that the confidence intervals for this estimate are wide. Most evidence comes from HICs which often have high baselines for sodium consumption, however given that Indonesia seems to have a higher sodium consumption than most HICs, I am not certain that we should apply a very large reduction.'`
-- `1.b ALT. Georgia CEA!B65`: `value -0.2`
-- `1.b ALT. Georgia CEA!A98`: `value 'Population growth rate ← Not adjusted to Georgia'`
-
-**Expected.** Keep the inputs and make the descriptions specific to Georgia, or identify any rationale retained from the Indonesia case as a proxy.
-
-**Explanation.** I came across this while reviewing the upfront study costs in the country models. The staffing description was edited from two technicians per large firm to one, but the remainder is copied from Indonesia, including its country name. The modeled number of firms changed from 255 to 5. N65 is copied verbatim. Its explanation of why a 20% reduction suffices relies on Indonesia's consumption. Using a common discount is a judgment, but these descriptions do not identify which assumptions are deliberately being borrowed. Other retained assumptions such as A98 explicitly flag that fact. No change to the parameters follows from this observation.
-
-**Impact basis.** Neither description has a formula consumer. recalc.py reports Georgia B48 104195.4984, B66 0.3118666667 and B131/B132 58.59608165/17.06598755. These are unchanged by editing descriptions.
 

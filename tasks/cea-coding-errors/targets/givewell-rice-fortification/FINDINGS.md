@@ -17,6 +17,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Effect on iron intake!B28` | [The rice entitlement sense-check multiplies the 2 kg per head of the RKSY-II scheme by the combined beneficiaries of both RKSY schemes (NI Cost!R86) instead of RKSY-II's own (P86), although RKSY-I's beneficiaries are alr](#effect-on-iron-intake-b28-second-scheme-reads-combined-total) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation CEA!B23, Iron fortification CEA!B35` | [Both inflammation notes say halving exposure gives 1.5 times the benefit, but the two models' 20% coefficients give 1.2 times the benefit in that example.](#iron-supplementation-cea-b23-half-exposure-multiplier) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `NI Cost!T87` | [The total under the West Bengal ration-card table adds every 'Beneficiaries' column of the totals row, including the three subtotal columns, so most people are counted two or three times: it shows 231.5 million where the](#ni-cost-t87-total-adds-subtotals-to-components) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `VOI!A7` | [A7 labels other Indian states' funding in millions of dollars even though B7 reports the entire $6,780,222 in dollars.](#voi-a7-dollars-labeled-millions) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Effect on iron intake!G10:G11` | [The notes on G10 and G11 both say that five feeding days per week are assumed, while the calculations use specific feeding-day counts over the trials and give 4.76 and 5.14 days per week.](#effect-on-iron-intake-g10-feeding-frequency-notes) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation trials!K1` | [The heading of column K says the iron-deficiency share of anemia is for 'all ages', but every formula in the column takes the share for the trial's own age group from column G (5 to 14 or 5 to 9).](#iron-supplementation-trials-k1-all-ages-heading) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `NI EV!B34` | [The share of the study population drinking tea with rice meals gives the five trials other than Ara 2019 the share of children who drink tea 'with or without meals' (row 25, 10%), although the note says tea was consumed ](#ni-ev-b34-study-tea-share-counts-all-tea) | 0 confirm, 0 refute, 0 unclear |
@@ -25,7 +26,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `Effect on iron intake!I1` | [The I1 note justifies weekly comparisons by saying the shortest study lasted 5.5 months, although the included Hardinsyah study has only four months in H12.](#effect-on-iron-intake-i1-shortest-duration-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Iron supplementation CEA!B24` | [The B24 note says the program inflammation index weights separate under- and over-15 ratings, but D24 copies the cited analysis's single India under-20 score of 2/9.](#iron-supplementation-cea-b24-obsolete-age-weighting) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Iron supplementation CEA!B34` | [B34 describes anemia YLDs averted by fortification at all ages, but D34 combines the under-20 anemia rate with the number consuming supplements and the adjusted supplementation effect.](#iron-supplementation-cea-b34-all-ages-fortification) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `VOI!A7` | [A7 labels other Indian states' funding in millions of dollars even though B7 reports the entire $6,780,222 in dollars.](#voi-a7-dollars-labeled-millions) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Iron supplementation CEA!E27` | [The source link for the -20% relative iron intake assumption in D27 points to E89:F89 in this same workbook, a range that supplies no such dose comparison on any tab.](#iron-supplementation-cea-e27-unrelated-source-range) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
@@ -293,6 +293,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently by recomputing every district subtotal and then summing the districts. J is F+H, L is D+J and R is N+P in each row and in the totals. T87 adds all eight beneficiaries columns, so PHH and SPHH occur three times and the other beneficiaries twice. The GEN column is explicitly excluded. The same 88429552 follows from the five component groups, the two broad groups and the sum down T62:T84.
 
+### voi-a7-dollars-labeled-millions
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `VOI!A7`
+
+**Claim.** A7 labels other Indian states' funding in millions of dollars even though B7 reports the entire $6,780,222 in dollars.
+
+**Evidence.**
+
+- `VOI!A7`: `value 'Additional funding to other Indian states to support rice fortification in the next 5 years, $m'`
+- `VOI!B7`: `=sum('Iron fortification CEA'!E5:F5)/3*5`
+- `VOI!B7`: `value 6780221.833`
+- `VOI!B8`: `=sum('Iron fortification CEA'!E5:F5)/3*5`
+- `VOI!B9`: `=sum(B6:B8)`
+- `VOI!B10`: `=B9*B3*B4`
+- `NI Cost!E17`: `value 'Total (USD)'`
+- `Iron fortification CEA!F5`: `='NI Cost'!E35-'NI Cost'!E25*1.15-E5`
+
+**Expected.** Remove the m from the unit in A7 or write USD. Leave the dollar amounts intact.
+
+**Explanation.** B7 takes the program costs in dollars, divides by three years and multiplies by five years with no scaling by a million. The identical B8 and the two-year B6 use the same dollar base. B9 adds all three directly and B10 uses value per dollar. A reader applying the stated million-dollar unit to 6,780,222 would overstate the budget a millionfold.
+
+**Impact basis.** A7 has no readers. Changing its unit to USD in recalc.py leaves B7 at 6780221.833, VOI B11 at 0.287273633, Iron fortification CEA E144:F144 at 10.85196934 and 10.83129203 and the two simple results unchanged.
+
+**Proposed fix.** `VOI!A7` → `Additional funding to other Indian states to support rice fortification in the next 5 years, USD`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I read the whole VOI tab (eleven rows). A7 ends in ', $m'; it is the only label in the tab that names a unit of money. B7 is =sum('Iron fortification CEA'!E5:F5)/3*5. The two cells it adds are the programme costs for the two states in whole dollars (2,430,969 and 1,637,164, built from the budget in NI Cost, whose totals are headed in USD), so B7 is 6,780,222 dollars: three years of cost turned into a yearly figure and multiplied by five. Nothing divides by a million. The rows around it confirm the scale the tab works in: B6 and B8 use the same formula and carry no unit, B9 adds the three, and B10 multiplies the sum by a value per dollar (B4 = 0.00335) to get units of value that B11 compares with B5, itself built from a cost in dollars. If B7 really were in millions the sum in B9 would mix units and B11 would be meaningless, so the number is right and the '$m' is a leftover. I looked for a note on the row and found none; the notes file for the tab is empty. This is a wrong unit in a label, not an imprecise one (it is off by a factor of a million), so I think it falls within the task. No formula is affected.
+
 ### effect-on-iron-intake-g10-feeding-frequency-notes
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Effect on iron intake!G10:G11`
@@ -534,31 +561,6 @@ filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=""All causes"", '
 **Explanation.** D14 filters the India rate to Under 20. D11 is a count of IFA supplement consumers and D33 is the adjusted effect of supplementation. Multiplying these three inputs and scaling the rate cannot give the all-ages fortification result. The separate fortification calculation at row 50 has precisely the same wording and actually starts with all-ages data. Although the full model uses the supplementation effect for comparison, that link comes from D33, before this YLD calculation.
 
 **Impact basis.** recalc.py with corrected B34 text leaves D34 at 20713.32702, D36 at 47640.65215 and Iron fortification CEA E144:F144 at 10.85196934 and 10.83129203.
-
-### voi-a7-dollars-labeled-millions
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `VOI!A7`
-
-**Claim.** A7 labels other Indian states' funding in millions of dollars even though B7 reports the entire $6,780,222 in dollars.
-
-**Evidence.**
-
-- `VOI!A7`: `value 'Additional funding to other Indian states to support rice fortification in the next 5 years, $m'`
-- `VOI!B7`: `=sum('Iron fortification CEA'!E5:F5)/3*5`
-- `VOI!B7`: `value 6780221.833`
-- `VOI!B8`: `=sum('Iron fortification CEA'!E5:F5)/3*5`
-- `VOI!B9`: `=sum(B6:B8)`
-- `VOI!B10`: `=B9*B3*B4`
-- `NI Cost!E17`: `value 'Total (USD)'`
-- `Iron fortification CEA!F5`: `='NI Cost'!E35-'NI Cost'!E25*1.15-E5`
-
-**Expected.** Remove the m from the unit in A7 or write USD. Leave the dollar amounts intact.
-
-**Explanation.** B7 takes the program costs in dollars, divides by three years and multiplies by five years with no scaling by a million. The identical B8 and the two-year B6 use the same dollar base. B9 adds all three directly and B10 uses value per dollar. A reader applying the stated million-dollar unit to 6,780,222 would overstate the budget a millionfold.
-
-**Impact basis.** A7 has no readers. Changing its unit to USD in recalc.py leaves B7 at 6780221.833, VOI B11 at 0.287273633, Iron fortification CEA E144:F144 at 10.85196934 and 10.83129203 and the two simple results unchanged.
-
-**Proposed fix.** `VOI!A7` → `Additional funding to other Indian states to support rice fortification in the next 5 years, USD`
 
 ### iron-supplementation-cea-e27-unrelated-source-range
 
