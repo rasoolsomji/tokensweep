@@ -1,0 +1,41 @@
+{
+  "finding": "effect-on-iron-intake-b60-averages-frequency",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently tracing the trial durations into the summary. The G series gives days per week and H gives months. For instance the year-long study has G14=7 and H14=12. I reproduced the displayed 5.55449 using the six G values, so this is a frequency statistic under a duration label. The same weights applied to H give the stated quantity, subject to the separate H9 issue.",
+  "impact_check": "I ran recalc.py with SUMPRODUCT(H9:H14,C9:C14)/SUM(C9:C14) in B60. Its value goes from 5.55448918 to 6.089820359, then to 7.037924152 when I also set H9 to 6. Both full outputs (10.85196934, 10.83129203) and simplified outputs (10.84770698, 10.69652088) stay fixed. No formula reads B60, and the manual duration factor cannot establish a causal effect.",
+  "evidence": [
+    {
+      "cell": "Effect on iron intake!A60",
+      "value": "Duration of study programs, weighted average"
+    },
+    {
+      "cell": "Effect on iron intake!B60",
+      "value": 5.55448918
+    },
+    {
+      "cell": "Effect on iron intake!G1",
+      "value": "Fortification frequency (days/week)"
+    },
+    {
+      "cell": "Effect on iron intake!H1",
+      "value": "Duration of fortification (months)"
+    },
+    {
+      "cell": "Effect on iron intake!G14",
+      "value": 7
+    },
+    {
+      "cell": "Effect on iron intake!H14",
+      "value": 12
+    },
+    {
+      "cell": "Iron fortification CEA!E41",
+      "formula": "=1/0.4-1"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

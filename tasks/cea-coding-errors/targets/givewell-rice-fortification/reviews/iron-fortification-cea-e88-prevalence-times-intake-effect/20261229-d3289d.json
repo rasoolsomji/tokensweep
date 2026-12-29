@@ -1,0 +1,49 @@
+{
+  "finding": "iron-fortification-cea-e88-prevalence-times-intake-effect",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The B25 note already specifies the expected proportional decline due to all government programs. E111 measures an existing population share. If the decline were zero, E112 would still halve that share when E42 is 50%. A lower response to additional intake cannot halve the initial population with anemia. Similarly E88 applies the factor to Indian prevalence alone before comparing against the trial baseline. A deliberate adjustment to relative treatment efficacy might belong elsewhere, but would leave the stated prevalence measures intact. E28 uses the full trend directly and E47 and E66 apply response to differences. I agree about the unintended dependence, with some uncertainty about how to revise the efficacy terms.",
+  "impact_check": "I set E42:F42 to 0.5 in recalc.py. E112/F112 fell from 0.213854/0.200488 to 0.106927/0.100244. E88/F88 became -0.500098/-0.531342. Excluding the multiplier from rows 88 and 112 in the same scenario restored both rows to baseline and moved E144/F144 from 168.60648/167.29644 to 179.79620/178.55853 and simple B66/C66 from 102.15026/94.80713 to 113.31572/105.90732. With both parameters at 1, removing those multipliers is neutral.",
+  "evidence": [
+    {
+      "cell": "Iron fortification CEA!B25",
+      "value": "Adjustment for future anemia trends"
+    },
+    {
+      "cell": "Iron fortification CEA!E25",
+      "value": -0.2
+    },
+    {
+      "cell": "Iron fortification CEA!B42",
+      "value": "Assumed effect of increased iron intake on anemia prevalence"
+    },
+    {
+      "cell": "Iron fortification CEA!E42",
+      "value": 1
+    },
+    {
+      "cell": "Iron fortification CEA!E28",
+      "formula": "=E24*(1+E25)*(1+E26)*(1+E27)"
+    },
+    {
+      "cell": "Iron fortification CEA!E66",
+      "formula": "=(E64/E63-1)*E65"
+    },
+    {
+      "cell": "Iron fortification CEA!E88",
+      "formula": "='Neonatal mortality supplemental'!$B$9*(1+E25)*E42/'Neonatal mortality supplemental'!$B$8-1"
+    },
+    {
+      "cell": "Iron fortification CEA!E111",
+      "formula": "=E109*E110"
+    },
+    {
+      "cell": "Iron fortification CEA!E112",
+      "formula": "=E111*(1+E25)*E42"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
