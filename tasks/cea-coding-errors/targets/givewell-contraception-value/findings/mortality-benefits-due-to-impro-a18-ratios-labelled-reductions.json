@@ -1,0 +1,57 @@
+{
+  "id": "mortality-benefits-due-to-impro-a18-ratios-labelled-reductions",
+  "snapshot": "edaeb9891059",
+  "unit": "mortality-benefits-due-to-impro-r0001-r0043",
+  "category": "label-mismatch",
+  "cells": [
+    "Mortality benefits due to impro!A18:A22",
+    "Mortality benefits due to impro!A25:A28"
+  ],
+  "claim": "Nine rows labelled 'Percentage reduction in neonatal (or under-5) mortality rate due to increased birth spacing' hold relative risks of 1.17 to 1.89, not percentage reductions; the reductions are only computed in rows 23 and 29.",
+  "evidence": [
+    {
+      "cell": "Mortality benefits due to impro!A18",
+      "value": "Percentage reduction in neonatal mortality rate due to increased birth spacing (Bauserman et al. 2020)"
+    },
+    {
+      "cell": "Mortality benefits due to impro!B18",
+      "value": 1.89
+    },
+    {
+      "cell": "Mortality benefits due to impro!B20",
+      "value": 1.24
+    },
+    {
+      "cell": "Mortality benefits due to impro!B23",
+      "formula": "=1-1/AVERAGE(B18:B22)"
+    },
+    {
+      "cell": "Mortality benefits due to impro!A25",
+      "value": "Percentage reduction in under-5 mortality rate due to increased birth spacing (Perin and Walker, 2015) <18 months vs. 24-35 months"
+    },
+    {
+      "cell": "Mortality benefits due to impro!B25",
+      "value": 1.41
+    },
+    {
+      "cell": "Mortality benefits due to impro!B29",
+      "formula": "=1-1/AVERAGE(B25:B28)"
+    },
+    {
+      "cell": "Mortality benefits due to impro!A23",
+      "value": "Percentage reduction in neonatal mortality rate due to increased birth spacing"
+    }
+  ],
+  "expected": "Rows 18 to 22 and 25 to 28 should be labelled as what they hold, for example 'Relative risk of neonatal mortality, birth interval under 18 months vs. 18-36 months (Bauserman et al. 2020)', leaving 'Percentage reduction' for the two calculated rows 23 and 29.",
+  "proposed_fix": [],
+  "explanation": "In the 'Alternative method' block each study row is typed as a number above 1 (1.89, 1.57, 1.24, 1.79, 1.66 for neonatal mortality; 1.41, 1.17, 1.55, 1.4 for under-5 mortality) and its note describes a comparison of a short birth interval with a longer one. These are risk or hazard ratios for the short interval. The formulas treat them as such: row 23 averages the five and takes one minus the reciprocal (1 - 1/1.63 = 38.7%), and row 29 does the same for the four under-5 figures (27.7%). Those two rows carry the same words, 'Percentage reduction in ... mortality rate due to increased birth spacing', and there the label is right. On the nine study rows it is not: a reader takes 1.89 for a percentage reduction, which it cannot be, and the block shows ten rows with one label and two different kinds of number. The first block on the tab is labelled consistently (its study rows 4, 9 and 11 do hold reductions, converted inside the cell), which suggests the labels here were copied from it. Nothing depends on the labels, and the block itself feeds nothing outside the tab (rows 32 and 33 have no readers).",
+  "impact": {
+    "size": "none",
+    "basis": "Row labels only. The typed ratios and the two formulas that convert them are unchanged, and trace.py shows the block's results (B32, B33) are read by nothing."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
