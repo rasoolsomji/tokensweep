@@ -14,6 +14,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Treatment change!B29, Treatment change!B38, Treatment change` | [Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.](#treatment-change-b29-missing-month-of-age) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Leverage and funging!B32` | [The unfunded probability in B32 subtracts only philanthropic replacement from 100%, so any positive probability of government replacement makes B87 weight more than 100% of outcomes.](#leverage-and-funging-b32-omits-government-probability) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Simple CEA!F19` | [F19 takes 'Untreated mortality'!H61, which is already the untreated MAM prevalence (prevalence times one minus coverage), and multiplies by one minus coverage again; the SAM row above starts from total prevalence (G61) a](#simple-cea-f19-coverage-removed-twice) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `MR ceiling analysis!B13` | [The mortality ceiling raises both untreated mortality estimates when their weighted rate is below the maximum, even though C3 explicitly describes an upper cap.](#mr-ceiling-analysis-b13-cap-raises-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Untreated mortality!C77:C81` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; the factors then average](#untreated-mortality-c77-factors-ignore-band-width) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Leverage and funging!A3:A6, Treatment change!A3:A4, Treatmen` | [The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.](#leverage-and-funging-a3-years-2023-2025) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment change!A41, Treatment change!A47:A48` | [The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.](#treatment-change-a41-coverage-ages-mislabeled) | 1 confirm, 0 refute, 0 unclear |
@@ -21,7 +22,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | small | `Costs!B25:C25, Costs!B1, Costs!H102, Costs!H114, Costs!H122` | [The 2025 and 2026 outpatient budgets copied into Costs omit both New sites transport lines because the two AC 1 - OTP subtotals stop one row early.](#costs-b25-new-sites-omitted) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Costs!B28:D28, Costs!B1` | [All three annual monitoring and evaluation budgets stop the staffing subtotal at the data entry staffer, leaving the final field data collector salaries out of Costs row 28 and the grant total.](#costs-b28-field-collectors-excluded) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Incidence correction factor (IC!F11` | [F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average](#incidence-correction-factor-ic-f11-weights-sum-to-0-99) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `MR ceiling analysis!B13` | [The mortality ceiling raises both untreated mortality estimates when their weighted rate is below the maximum, even though C3 explicitly describes an upper cap.](#mr-ceiling-analysis-b13-cap-raises-mortality) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Costs!I5` | [I5 calls the entire therapeutic food and commodities share RUTFs, but J5 also includes the separately priced water sachets.](#costs-i5-rutf-includes-water) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
@@ -237,6 +237,38 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Simple CEA!F19` → `='Untreated mortality'!F61*(1-'Untreated mortality'!D61)`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently while comparing the simplified sensitivity checks with Main CEA's mortality inputs. F61 and G61 are the two prevalence estimates before coverage. H61 and I61 already remove covered children. The severe row F18 reproduces I61 exactly. The moderate row F19 effectively squares the fraction untreated. There is no second population or eligibility screen in the label.
+
+### mr-ceiling-analysis-b13-cap-raises-mortality
+
+**Confirmed once** · category `logic-slip` · impact `latent` · author confidence `medium` · cells `MR ceiling analysis!B13`
+
+**Claim.** The mortality ceiling raises both untreated mortality estimates when their weighted rate is below the maximum, even though C3 explicitly describes an upper cap.
+
+**Evidence.**
+
+- `MR ceiling analysis!C3`: `value 'Subjective guess. Set to be a plausibility cap rather than a best guess.'`
+- `MR ceiling analysis!A8`: `value 'Maximum annual all-cause mortality rate in children 6-59 months with untreated GAM'`
+- `MR ceiling analysis!B8`: `=B2*B5/sum(B6:B7)`
+- `MR ceiling analysis!B11`: `value 0.0727373544`
+- `MR ceiling analysis!B12`: `=(B8-B11)/B11`
+- `MR ceiling analysis!B13`: `=1+B12`
+- `Main CEA!B4`: `='Untreated mortality'!B45`
+- `Main CEA!B5`: `='Untreated mortality'!B46`
+- `Main CEA!B6`: `='MR ceiling analysis'!B13`
+- `Main CEA!B8`: `=B4*B6`
+- `Main CEA!B9`: `=B5*B6`
+- `Mortality + Treatment (Scratch)!C67`: `value 1.65438565`
+- `Mortality + Treatment (Scratch)!C58`: `value 6.000228739`
+
+**Expected.** Limit the plausibility multiplier used by Main CEA to one, retaining the full reduction where the cap binds.
+
+**Explanation.** I traced the rates in Untreated mortality B45:B46 to Main CEA B4:B5 and through the ceiling analysis. The raw comparison B12 can legitimately be positive. But B13 passes through B8/B11 as a multiplier on both initial rates. This always forces their weighted average to the maximum, including when already below it. C3 explicitly distinguishes the cap from a best guess. I tested a lower-prevalence scenario using alternative risk ratios already present in the grantee model, with current and expansion coverage still below 100%. This is a sensitivity test, not a proposed revision of the underlying prevalence or ratios.
+
+**Impact basis.** recalc.py with B13 =MIN(1,1+B12) leaves Main CEA B63, Simple CEA F41 and Optionality B32 at 8.737793073, 8.769484676 and 12.74588824 today. Testing Untreated mortality A61=0.02, B61=0.0115 and B41/B42=1.65438565/6.000228739 from Taimaka C67/C58 gives Treatment change B43/B48 of 94.02%/83.07%. The weighted mortality 0.08168878795 is below the cap 0.08303708483. As written vs fixed Main CEA B6 is 1.016505287 vs 1, B63 31.25900696 vs 30.75066323, Simple CEA F41 31.37238204 vs 30.86219457 and Optionality B32 34.14104143 vs 33.65811488.
+
+**Proposed fix.** `MR ceiling analysis!B13` → `=MIN(1,1+B12)`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** I read the whole 'MR ceiling analysis' tab and the Main CEA rows that use it. The tab works out the highest mortality rate that untreated malnourished children could plausibly have (B8), compares it with the model's own weighted rate (B11), and passes the ratio of the two to Main CEA as a multiplier: B13 is =1+B12, which is B8/B11, and Main CEA!B8:B9 multiply the MAM and SAM rates by it. Its purpose is stated in the tab: A8 calls B8 a 'Maximum', the labels of rows 3 and 5 say 'Maximum plausible', and C3 says the input is 'a plausibility cap rather than a best guess'. A cap lowers what is above it and leaves alone what is below. B13 as written does the first and not the second: whenever the model's rate is under the maximum the multiplier is above 1 and pulls both rates up to the maximum. I demonstrated the mechanism by setting the two initial rates low enough to sit under the ceiling: the multiplier became 1.55 and the 'adjusted' rates came out higher than the initial ones, which a plausibility cap should never do; with B13 limited to 1 they pass through unchanged. So the formula does not implement what the tab says it is for, and the proposed =MIN(1,1+B12) does. Two reasons for medium. First, distance from today's values: the model's rate is three times the ceiling (0.0727 against 0.0239), so the cap binds firmly and the inputs would have to move a long way before the flaw showed. I produced the case by overriding two calculated cells, which shows the mechanism but not that it is likely, and the finding's own scenario also needs several inputs changed together. 'Latent' is the right size, with that caveat. Second, an author might say the tab was only ever meant for the case where the cap binds. I think the labels answer that, but it is a judgement.
 
 ### untreated-mortality-c77-factors-ignore-band-width
 
@@ -469,36 +501,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with F11 set to =SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10): F11 4.181130157 -> 4.223363795 (+1.01%), F4 5.221826643 -> 5.252551013, 'Main CEA'!B6 0.3286322691 -> 0.3270174052, 'Main CEA'!B63 8.737793073 -> 8.694619743 (-0.494%), 'Simple CEA'!F41 8.769484676 -> 8.726154757 (-0.494%), Optionality!B32 12.74588824 -> 12.70487357 (-0.322%). Setting the three weights to 1/3 gives the same figures.
 
 **Proposed fix.** `Incidence correction factor (IC!F11` → `=SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10)`
-
-### mr-ceiling-analysis-b13-cap-raises-mortality
-
-**Unreviewed** · category `logic-slip` · impact `latent` · author confidence `medium` · cells `MR ceiling analysis!B13`
-
-**Claim.** The mortality ceiling raises both untreated mortality estimates when their weighted rate is below the maximum, even though C3 explicitly describes an upper cap.
-
-**Evidence.**
-
-- `MR ceiling analysis!C3`: `value 'Subjective guess. Set to be a plausibility cap rather than a best guess.'`
-- `MR ceiling analysis!A8`: `value 'Maximum annual all-cause mortality rate in children 6-59 months with untreated GAM'`
-- `MR ceiling analysis!B8`: `=B2*B5/sum(B6:B7)`
-- `MR ceiling analysis!B11`: `value 0.0727373544`
-- `MR ceiling analysis!B12`: `=(B8-B11)/B11`
-- `MR ceiling analysis!B13`: `=1+B12`
-- `Main CEA!B4`: `='Untreated mortality'!B45`
-- `Main CEA!B5`: `='Untreated mortality'!B46`
-- `Main CEA!B6`: `='MR ceiling analysis'!B13`
-- `Main CEA!B8`: `=B4*B6`
-- `Main CEA!B9`: `=B5*B6`
-- `Mortality + Treatment (Scratch)!C67`: `value 1.65438565`
-- `Mortality + Treatment (Scratch)!C58`: `value 6.000228739`
-
-**Expected.** Limit the plausibility multiplier used by Main CEA to one, retaining the full reduction where the cap binds.
-
-**Explanation.** I traced the rates in Untreated mortality B45:B46 to Main CEA B4:B5 and through the ceiling analysis. The raw comparison B12 can legitimately be positive. But B13 passes through B8/B11 as a multiplier on both initial rates. This always forces their weighted average to the maximum, including when already below it. C3 explicitly distinguishes the cap from a best guess. I tested a lower-prevalence scenario using alternative risk ratios already present in the grantee model, with current and expansion coverage still below 100%. This is a sensitivity test, not a proposed revision of the underlying prevalence or ratios.
-
-**Impact basis.** recalc.py with B13 =MIN(1,1+B12) leaves Main CEA B63, Simple CEA F41 and Optionality B32 at 8.737793073, 8.769484676 and 12.74588824 today. Testing Untreated mortality A61=0.02, B61=0.0115 and B41/B42=1.65438565/6.000228739 from Taimaka C67/C58 gives Treatment change B43/B48 of 94.02%/83.07%. The weighted mortality 0.08168878795 is below the cap 0.08303708483. As written vs fixed Main CEA B6 is 1.016505287 vs 1, B63 31.25900696 vs 30.75066323, Simple CEA F41 31.37238204 vs 30.86219457 and Optionality B32 34.14104143 vs 33.65811488.
-
-**Proposed fix.** `MR ceiling analysis!B13` → `=MIN(1,1+B12)`
 
 ### leverage-and-funging-a25-excludes-philanthropic-funders
 
