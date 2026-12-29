@@ -1,0 +1,66 @@
+{
+  "id": "leveragefunging-i56-gavi-and-global-fund-rows-crossed",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "leveragefunging-r0053-r0067",
+  "category": "wrong-reference",
+  "cells": [
+    "LeverageFunging!I56:AK56",
+    "LeverageFunging!I57:AK57"
+  ],
+  "claim": "In the country columns the Gavi and Global Fund value rows read each other's Inputs row: row 56 ('spent by Gavi') reads Inputs row 196, the Global Fund's, and row 57 ('spent by the Global Fund') reads Inputs row 197, Gavi's, while column H of each reads the right row.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!E56",
+      "value": "Counterfactual value per dollar spent by Gavi"
+    },
+    {
+      "cell": "LeverageFunging!H56",
+      "formula": "=Inputs!H197"
+    },
+    {
+      "cell": "LeverageFunging!I56",
+      "formula": "=Inputs!I196"
+    },
+    {
+      "cell": "LeverageFunging!E57",
+      "value": "Counterfactual value per dollar spent by the Global Fund"
+    },
+    {
+      "cell": "LeverageFunging!H57",
+      "formula": "=Inputs!H196"
+    },
+    {
+      "cell": "LeverageFunging!I57",
+      "formula": "=Inputs!I197"
+    },
+    {
+      "cell": "Inputs!E196",
+      "value": "Counterfactual value per dollar spent by the Global Fund"
+    },
+    {
+      "cell": "Inputs!E197",
+      "value": "Counterfactual value per dollar spent by Gavi"
+    }
+  ],
+  "expected": "I56:AK56 should read Inputs row 197 and I57:AK57 Inputs row 196, matching column H of the same rows.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!I56:AK56",
+      "formula": "=Inputs!I197"
+    },
+    {
+      "cell": "LeverageFunging!I57:AK57",
+      "formula": "=Inputs!I196"
+    }
+  ],
+  "explanation": "Inputs lists the Global Fund in row 196 and Gavi in row 197; this tab lists them the other way round, Gavi in row 56 and the Global Fund in row 57. Column H of the two rows was pointed at the right Inputs rows (H56 to H197, H57 to H196), but the 29 country cells of each row were left following the row order, so they are swapped. The two neighbouring rows show the intended pattern: row 54 reads Inputs row 194 in every column and row 55 reads row 195 in every column. Nothing shows, because Inputs holds a dash in every country column of both rows, and the calculations in rows 64 and 65 use only $H56 and $H57, which are right (and at present equal, since Inputs!H196 is =H197). Two other agents noted this as a lead without testing it; I confirmed the formulas, the labels on both tabs and that trace.py finds no reader of I56.",
+  "impact": {
+    "size": "none",
+    "basis": "All 58 cells display a dash from either Inputs row, and no formula reads them: rows 64 and 65 take the two values from column H. No number can change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
