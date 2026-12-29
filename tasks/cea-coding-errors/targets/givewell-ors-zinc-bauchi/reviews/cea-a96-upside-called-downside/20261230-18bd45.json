@@ -1,0 +1,29 @@
+{
+  "finding": "cea-a96-upside-called-downside",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read CEA rows 84 to 96 (I audited the copies of these rows on VOI_Priors_CEA earlier in this session). Row 89 is the 'Initial cost-effectiveness estimate in multiples of cash transfers', units of value per dollar over 0.00335. The only step between it and row 96 is the block headed 'Excluded effects': row 92 sums column I of the excluded-effects tab (0.00472443837), row 94 multiplies total value by one plus that, and rows 95 and 96 repeat the division by cost and by 0.00335. Row 96 is therefore the estimate after the excluded-effects adjustment, a small increase (16.87431009 to 16.95403173 in column B), yet its label reads 'after downside adjustments'. The word 'downside' appears once in the whole CEA tab, in this label, so there is no downside adjustment anywhere in the calculation for the label to refer to. The wording belongs to GiveWell's standard layout, where a downside block sits at this point; here the block was not used and the label stayed. A reader comparing rows 89 and 96 would take the difference for a deduction when it is an addition.",
+  "impact_check": "Agree with none: a row label. The stored B89, B92 and B96 are as described; I did not run recalc.py for a change of text, and did not open the four copies of the label on the other tabs beyond having seen the VOI_Priors_CEA one in my own audit.",
+  "evidence": [
+    {
+      "cell": "CEA!B94",
+      "formula": "=B86*(1+B92)"
+    },
+    {
+      "cell": "CEA!A91",
+      "value": "Excluded effects"
+    },
+    {
+      "cell": "CEA!B89",
+      "value": 16.87431009
+    },
+    {
+      "cell": "CEA!B96",
+      "value": 16.95403173
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
