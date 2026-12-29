@@ -1,0 +1,61 @@
+{
+  "id": "voi-priors-bauchi-b1-bauchi-headed-weighted-average",
+  "snapshot": "329b917a40e0",
+  "unit": "voi-priors-bauchi-r0001-r0051",
+  "category": "label-mismatch",
+  "cells": [
+    "VOI_Priors_Bauchi!B1:AO1"
+  ],
+  "claim": "Every column of the Bauchi copy of the prior model is headed 'Weighted average', the heading of the multi-country copy it was made from, although this tab's population, coverage, cost and deaths are Bauchi's own figures from CEA column C.",
+  "evidence": [
+    {
+      "cell": "VOI_Priors_Bauchi!B1",
+      "value": "Weighted average"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B4",
+      "formula": "=CEA!$C$4"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B7",
+      "formula": "=CEA!$C$7"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B37",
+      "formula": "=CEA!$C$36"
+    },
+    {
+      "cell": "CEA!C1",
+      "value": "Bauchi, Nigeria"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B1",
+      "value": "Weighted average"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B4",
+      "formula": "=VOI_assumptions!$B$3"
+    },
+    {
+      "cell": "VOI_assumptions!B2",
+      "value": "Aggregate"
+    }
+  ],
+  "expected": "Row 1 of VOI_Priors_Bauchi should name the place the tab models, 'Bauchi, Nigeria', as row 1 of CEA does.",
+  "proposed_fix": [
+    {
+      "cell": "VOI_Priors_Bauchi!B1:AO1",
+      "value": "Bauchi, Nigeria"
+    }
+  ],
+  "explanation": "The workbook runs its prior model twice. VOI_Priors_CEA takes population, baseline coverage, deaths and DALYs from the 'Aggregate' column of VOI_assumptions, which sums or population-weights four countries and fourteen Nigerian states (its B4 is 56,805,233 children), so its heading 'Weighted average' is apt. VOI_Priors_Bauchi is the same layout pointed at one place: its rows 4, 7 and 37 read CEA!$C$4, $C$7 and $C$36, column C of CEA being headed 'Bauchi, Nigeria' (B4 is Bauchi's 1,511,420 children), and its cost row reads CEA column C as well. Nothing in it is an average over places. The heading in row 1 is therefore a leftover of the copy: a reader comparing the two tabs sees the same heading over results that differ by design and has to open the formulas to learn which is which. Another agent left this as an untested handoff for these rows; I checked it against the formulas and agree.",
+  "impact": {
+    "size": "none",
+    "basis": "Heading text in 40 cells; trace.py shows no formula reads B1, and the tab's calculations refer to cells by position."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
