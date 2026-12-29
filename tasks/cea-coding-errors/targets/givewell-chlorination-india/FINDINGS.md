@@ -20,10 +20,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Inputs!E218` | [Inputs!E218, in the morbidity section, is labelled as the internal validity adjustment for mortality among children under five (word for word the label of row 208), but its value of -10% is the adjustment for morbidity a](#inputs-e218-label-says-mortality) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Main CEA!A62, Main CEA!I63, Main CEA!C67` | [The description of indirect government adoption says the model counts years 3–14, but the workbook deliberately counts years 3–12, ten years of benefits.](#main-cea-a62-indirect-horizon-overstated) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Program reach!C192` | [C192 says its estimates include program success and discounting, but this section ends at row 262 with conditional, undiscounted reach and both factors first enter in the next section.](#program-reach-c192-premature-discount-label) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Program reach!I14:AJ14` | [The state cells of the yearly time discount row point to the adjustment for a skeptical prior in Inputs row 43 instead of the time discount in row 151.](#program-reach-i14-reads-skeptical-prior) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Inputs!H281` | [Inputs!H281 converts GiveWell's expected alternative use of funds (10.4 times cash) to units of value with a typed 0.00335, although the value per dollar of cash is held in Inputs!H289 as 0.0033545 and the row two below ](#inputs-h281-benchmark-typed-rounded) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!H212` | [The pooled mortality reduction from the Kremer et al. meta-analysis is entered twice under the same label, in Inputs!H202 for the under-five calculation and again in H212 for the over-five calculation; H212 retypes the c](#inputs-h212-repeats-h202-constant) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Program costs!E12:E13` | [The two rows labelled cumulative device installations sum five annual stocks or their reach equivalents, so they report device-years rather than the number of devices installed.](#program-costs-e12-counts-device-years) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Program reach!I14:AJ14` | [The state cells of the yearly time discount row point to the adjustment for a skeptical prior in Inputs row 43 instead of the time discount in row 151.](#program-reach-i14-reads-skeptical-prior) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Simple CEA!K12:L12` | [In Simple CEA row 12 (person-years of coverage from funding opportunities in other states) the Andhra Pradesh and Madhya Pradesh cells K12:L12 read Main CEA row 71, a units-of-value row of the third benefit stream, where](#simple-cea-k12-reads-row-71) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (4)
@@ -406,6 +406,36 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** I listed the section headings of the tab. The two direct-impact blocks follow one pattern: reach with support, reach without support, additional reach 'contingent on success of Evidence Action's program' (C67), and only then additional reach 'adjusted for success of Evidence Action's program and discount rate' (C75, C124), which is the section where the success probability and the discount factor are multiplied in. In the indirect-impact block the heading in C192 already says 'adjusted for success of Evidence Action's program and discount rate', but rows 193 to 262 apply neither: row 262 is a plain sum of the state rows, and the two factors appear for the first time in rows 265 and 266, under the next heading (C264), where row 267 multiplies row 262 by both. So C192 carries the wording of the heading that belongs one section later; by the pattern of the other blocks it should say the figures are contingent on success, before discounting. The scenario probabilities used inside rows 193 to 262 are a different thing (which policy outcome occurs), and the summary rows at the top of the tab confirm it by describing the totals drawn from this section as 'Conditional on program success'. It is text only and no number depends on it, but a reader taking K262 as already discounted and risk-adjusted would be wrong by the two factors (0.95 and 0.985 in that year).
 
+### program-reach-i14-reads-skeptical-prior
+
+**Confirmed once** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Program reach!I14:AJ14`
+
+**Claim.** The state cells of the yearly time discount row point to the adjustment for a skeptical prior in Inputs row 43 instead of the time discount in row 151.
+
+**Evidence.**
+
+- `Program reach!F14`: `=Inputs!F151`
+- `Program reach!H14`: `=Inputs!H151`
+- `Program reach!I14`: `=Inputs!I43`
+- `Program reach!AJ14`: `=Inputs!AJ43`
+- `Program reach!I78`: `=(1/(1+$H$14))^I38`
+- `Inputs!C151`: `value 'Yearly discount rate for people reached in future years'`
+- `Inputs!H151`: `value 0.005`
+- `Inputs!I151`: `value '-'`
+- `Inputs!E43`: `value 'Adjustment for skeptical prior (discount)'`
+- `Inputs!H43`: `value -0.25`
+- `Inputs!I43`: `value '-'`
+
+**Expected.** Continue the link to Inputs row 151 across the state columns, or use literal dashes for a common rate.
+
+**Explanation.** I followed the time factor in row 78 to H14. The breakdown in I7 identifies row 14 as the annual discount for intertemporal uncertainty. Its label links to Inputs C151 and F14:H14 read F151:H151. The link switches to row 43 exactly at the first state column. That row describes a separate -25% prior adjustment. The two lines happen to have identical placeholders in every state, but there is no reason to fetch those placeholders from a different parameter. The corresponding input rows 11 and 12 keep the same source row all the way across.
+
+**Impact basis.** All 28 affected state cells have zero readers. Applying =Inputs!I151 across the row in recalc leaves I14 as a dash and Main CEA H6 at 21.63925431. The annual factors use the correct H14 throughout.
+
+**Proposed fix.** `Program reach!I14:AJ14` → `=Inputs!I151`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read 'Program reach' rows 10 to 14 and Inputs rows 43 and 151. Rows 10 to 12 each bring one Inputs row across unbroken (F:AJ read Inputs row 35, 36 and 37). Row 14 takes its label from Inputs!C151, the yearly discount rate for people reached in future years, and F14:H14 read Inputs!F151:H151, but from the first state column on, I14:AJ14 read Inputs row 43, 'Adjustment for skeptical prior (discount)', an unrelated parameter 108 rows higher. The row changes source partway across for no reason the layout offers, so the reference is wrong. Nothing shows because both input rows hold a dash in every state column, and nothing reads the state cells: trace.py finds no reader of I14, and the discount factors in rows 78 and 127 use $H$14, which reads the right row.
+
 ### inputs-h221-ignores-computed-h278
 
 **Disputed** · category `hardcoded-value` · impact `small` · author confidence `medium` · cells `Inputs!H221, Inputs!H278`
@@ -576,34 +606,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Recalc with the two labels changed left H12 at 35751, H13 at 25812.8482 and H14 at -0.2779824844. Main CEA H6 remained 21.63925431. The cost calculation uses the numeric cells.
 
 **Proposed fix.** `Program costs!E12` → `Device-years based on annual year-end installation totals, Evidence Action estimate`; `Program costs!E13` → `Equivalent device-years based on capped annual reach, GiveWell estimate`
-
-### program-reach-i14-reads-skeptical-prior
-
-**Unreviewed** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Program reach!I14:AJ14`
-
-**Claim.** The state cells of the yearly time discount row point to the adjustment for a skeptical prior in Inputs row 43 instead of the time discount in row 151.
-
-**Evidence.**
-
-- `Program reach!F14`: `=Inputs!F151`
-- `Program reach!H14`: `=Inputs!H151`
-- `Program reach!I14`: `=Inputs!I43`
-- `Program reach!AJ14`: `=Inputs!AJ43`
-- `Program reach!I78`: `=(1/(1+$H$14))^I38`
-- `Inputs!C151`: `value 'Yearly discount rate for people reached in future years'`
-- `Inputs!H151`: `value 0.005`
-- `Inputs!I151`: `value '-'`
-- `Inputs!E43`: `value 'Adjustment for skeptical prior (discount)'`
-- `Inputs!H43`: `value -0.25`
-- `Inputs!I43`: `value '-'`
-
-**Expected.** Continue the link to Inputs row 151 across the state columns, or use literal dashes for a common rate.
-
-**Explanation.** I followed the time factor in row 78 to H14. The breakdown in I7 identifies row 14 as the annual discount for intertemporal uncertainty. Its label links to Inputs C151 and F14:H14 read F151:H151. The link switches to row 43 exactly at the first state column. That row describes a separate -25% prior adjustment. The two lines happen to have identical placeholders in every state, but there is no reason to fetch those placeholders from a different parameter. The corresponding input rows 11 and 12 keep the same source row all the way across.
-
-**Impact basis.** All 28 affected state cells have zero readers. Applying =Inputs!I151 across the row in recalc leaves I14 as a dash and Main CEA H6 at 21.63925431. The annual factors use the correct H14 throughout.
-
-**Proposed fix.** `Program reach!I14:AJ14` → `=Inputs!I151`
 
 ### simple-cea-k12-reads-row-71
 

@@ -19,8 +19,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `No_funging_CEA!D48, CEA!D48, No_leverage_CEA!D48` | [The D48 notes call the ORS ratio of direct to indirect deaths lower than the malaria comparator, but the lower ratio is indirect deaths per direct death.](#no-funging-cea-d48-inverted-mortality-ratio) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplementary!A12` | [The row labeled years lived with disability actually contains a disability weight of 0.188 for moderate diarrhea.](#supplementary-a12-weight-labeled-years) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplementary!A14` | [The note on A14 says case duration is calculated as 7/365 years, whereas B14 and C14 use the mean of the 24 diarrhea study entries, about 4.31 days.](#supplementary-a14-outdated-week-assumption) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `CEA!A98, No_leverage_CEA!A98, VOI_Priors_CEA!A99, VOI_Priors` | [The note says other philanthropic spending is included like charity costs and is never leveraged or funged, but the model explicitly counts both replacement by and additional spending from other philanthropic actors.](#cea-a98-philanthropy-funging-note) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `CEA!A96, No_leverage_CEA!A96, No_funging_CEA!A96, VOI_Priors` | [The result labelled as following downside adjustments is the estimate after adding the benefits of three excluded effects, with no downside adjustment at this step.](#cea-a96-upside-called-downside) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `CEA!A98, No_leverage_CEA!A98, VOI_Priors_CEA!A99, VOI_Priors` | [The note says other philanthropic spending is included like charity costs and is never leveraged or funged, but the model explicitly counts both replacement by and additional spending from other philanthropic actors.](#cea-a98-philanthropy-funging-note) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (3)
 
@@ -366,6 +366,40 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** The note on A14 reads 'This value assumes that each case of diarrhea/otitis media/pneumonia lasts approximately one week and is calculated as 7/365.' The cell beside it does something else: B14 is =(AVERAGE(B24:B47)/24)/365, the mean duration of diarrhoea in the control groups of the 24 study comparisons listed below (103.5 hours, 4.31 days), converted to years, and C14 copies it. The note on B14 itself describes that calculation correctly, and the row above (B11) uses the same average, so the formula is deliberate and the note on the label is left over from an earlier version or another model (it mentions otitis media and pneumonia, which this tab does not cover). 7/365 would be 0.0192 against the 0.0118 in the cell, so the note cannot be read as a rounded description of the formula. Text only; the number is right.
 
+### cea-a98-philanthropy-funging-note
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `CEA!A98, No_leverage_CEA!A98, VOI_Priors_CEA!A99, VOI_Priors_Bauchi!A99`
+
+**Claim.** The note says other philanthropic spending is included like charity costs and is never leveraged or funged, but the model explicitly counts both replacement by and additional spending from other philanthropic actors.
+
+**Evidence.**
+
+- `CEA!A98`: `value 'Leverage/Funging adjustment'`
+- `CEA!A101`: `value 'Other philanthropic actors'`
+- `CEA!B32`: `=B31+B29`
+- `CEA!B103`: `=sum(B100:B102)`
+- `CEA!A115`: `value 'Scenario 2: Other philanthropic actors would replace philanthropic costs'`
+- `CEA!B115`: `value 0.05`
+- `CEA!B130`: `=-sum(B100)*B120`
+- `CEA!B135`: `=B101`
+- `CEA!B140`: `=(B$114*B125)+(B$115*B130)+(B$116*B135)`
+- `CEA!B140`: `value -220107.5`
+- `CEA!B146`: `=B111`
+- `CEA!B150`: `=(PRODUCT(B143,B95)-(SUMPRODUCT(B146:B148,B140:B142)))`
+- `No_leverage_CEA!B115`: `value 0.05`
+- `VOI_Priors_CEA!A116`: `value 'Scenario 2: Other philanthropic actors would replace philanthropic costs'`
+- `VOI_Priors_CEA!B116`: `value 0.05`
+- `VOI_Priors_CEA!B141`: `=(B$115*B126)+(B$116*B131)+(B$117*B136)`
+- `VOI_Priors_Bauchi!B116`: `value 0.05`
+
+**Expected.** Explain the separate roles of other philanthropic actors in scenarios 2 and 3, distinguishing the rate borrowed from the Global Fund from the identity of the hypothetical funder.
+
+**Explanation.** I checked the suggested Global Fund exception. The note on A111 uses its value as a proxy and explicitly contemplates other funders. A115 and A120 describe other organizations replacing this grant, and the 5% probability puts −$220,107.50 into B140. The A116 note also explicitly describes leveraging philanthropic costs. Even reading A98 as referring only to actual cofunding does not work. B101 enters B135 and then B140 and B150, while the cost denominator B32 contains only NGO and government costs. This concerns the instructions for how to account for the money in the note, distinct from the scope of the rate heading A109. The no-funging scenario is deliberately switched off and is excluded here.
+
+**Impact basis.** The note needs clarification only. CEA!B158:C158 stay at 15.724885 and 21.305677 and VOI!B89 at 20.015153. To test the note's accounting rule I temporarily set CEA!B101 to $100,000 alone in recalc.py. B32 stayed at $4,402,150, while B140 changed to −$130,107.50, B150 from −18,126.47 to −14,400.83 and B158 to 15.977519.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Read the note on CEA!A98 against the block it heads (I audited the copy of this block on VOI_Priors_CEA earlier today, rows 106 to 166, and compared it with CEA row by row). The note says leverage and funging are calculated 'here for national governments', and that costs incurred by philanthropic entities other than the Global Fund are counted like the charity's own costs and assumed 'not leveraged or funged'. The block does more than that. It has a second scenario, 'Other philanthropic actors would replace philanthropic costs', with a 5% probability and full replacement (B115 = 0.05, B120 = 1), which puts -220,107.5 into B140 (5% of the NGO's 4,402,150) and from there into the adjustment in B150; and in the third scenario it treats any spending by other philanthropic actors (B101, through B135) as leveraged. So philanthropic money is both funged and leveraged in the calculation the note describes as limited to governments. The one reading that could save the note is its exception for the Global Fund, since row 111 values other philanthropic actors at the Global Fund's rate. But the note on A111 calls that a proxy that may be replaced for 'other relevant potential funders', and the scenario labels say 'other philanthropic actors' and 'other organizations', not the Global Fund. I therefore agree that the note misdescribes the block; it reads as standard text from an earlier layout that had no such scenario. Confidence is medium because the Global Fund reading cannot be ruled out entirely and the matter is one of wording.
+
 ### voi-b89-trial-adjustments-reduce-treatment
 
 **Disputed** · category `logic-slip` · impact `moderate` · author confidence `medium` · cells `VOI!B89, Simple VOI!B28:D28`
@@ -461,38 +495,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** The heading is text, so CEA B158:C158 remain 15.72488529 and 21.30567703 and VOI B89 remains 20.01515326. To verify the category is active, setting the second probability to 0 and the third to 95% in CEA alone in recalc.py moves B140 to zero and B158 to 16.34273613. That diagnostic is not a proposed input change.
 
 > **Review (claude-fable-5-2): refuted, medium confidence.** The facts are as stated: A109 reads 'Counterfactual value of spending from non-philanthropic actors (units of value per dollar)' and the two rows under it are 'Domestic government' (0.0056) and 'Other philanthropic actors' (0.0154), the second of which is plainly a philanthropic actor and is used in the model. But I do not think this is a reportable slip. The heading is boilerplate from GiveWell's cost-effectiveness template, not something written for this model: the same words head the same block in 53 tabs across the targets in this repository, and elsewhere the block under it holds rows that are even less 'non-philanthropic', for example the chlorination model (target givewell-chlorination-india, Inputs!C280), where the rows beneath it are GiveWell itself, the domestic government, Evidence Action and other philanthropic actors. In every case each rate is identified by its own row label, which is correct here, and the formulas that use B111 (rows 140, 146 and 150) refer to it as other philanthropic actors. A reader cannot be misled about what either number is. TASK.md excludes labels that are merely imprecise, and this is a loose section heading of that kind, shared across the publisher's models, with no cell whose meaning it changes. The authors might tidy the wording if asked, but that would be an edit to their template, not a correction to this spreadsheet.
-
-### cea-a98-philanthropy-funging-note
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `CEA!A98, No_leverage_CEA!A98, VOI_Priors_CEA!A99, VOI_Priors_Bauchi!A99`
-
-**Claim.** The note says other philanthropic spending is included like charity costs and is never leveraged or funged, but the model explicitly counts both replacement by and additional spending from other philanthropic actors.
-
-**Evidence.**
-
-- `CEA!A98`: `value 'Leverage/Funging adjustment'`
-- `CEA!A101`: `value 'Other philanthropic actors'`
-- `CEA!B32`: `=B31+B29`
-- `CEA!B103`: `=sum(B100:B102)`
-- `CEA!A115`: `value 'Scenario 2: Other philanthropic actors would replace philanthropic costs'`
-- `CEA!B115`: `value 0.05`
-- `CEA!B130`: `=-sum(B100)*B120`
-- `CEA!B135`: `=B101`
-- `CEA!B140`: `=(B$114*B125)+(B$115*B130)+(B$116*B135)`
-- `CEA!B140`: `value -220107.5`
-- `CEA!B146`: `=B111`
-- `CEA!B150`: `=(PRODUCT(B143,B95)-(SUMPRODUCT(B146:B148,B140:B142)))`
-- `No_leverage_CEA!B115`: `value 0.05`
-- `VOI_Priors_CEA!A116`: `value 'Scenario 2: Other philanthropic actors would replace philanthropic costs'`
-- `VOI_Priors_CEA!B116`: `value 0.05`
-- `VOI_Priors_CEA!B141`: `=(B$115*B126)+(B$116*B131)+(B$117*B136)`
-- `VOI_Priors_Bauchi!B116`: `value 0.05`
-
-**Expected.** Explain the separate roles of other philanthropic actors in scenarios 2 and 3, distinguishing the rate borrowed from the Global Fund from the identity of the hypothetical funder.
-
-**Explanation.** I checked the suggested Global Fund exception. The note on A111 uses its value as a proxy and explicitly contemplates other funders. A115 and A120 describe other organizations replacing this grant, and the 5% probability puts −$220,107.50 into B140. The A116 note also explicitly describes leveraging philanthropic costs. Even reading A98 as referring only to actual cofunding does not work. B101 enters B135 and then B140 and B150, while the cost denominator B32 contains only NGO and government costs. This concerns the instructions for how to account for the money in the note, distinct from the scope of the rate heading A109. The no-funging scenario is deliberately switched off and is excluded here.
-
-**Impact basis.** The note needs clarification only. CEA!B158:C158 stay at 15.724885 and 21.305677 and VOI!B89 at 20.015153. To test the note's accounting rule I temporarily set CEA!B101 to $100,000 alone in recalc.py. B32 stayed at $4,402,150, while B140 changed to −$130,107.50, B150 from −18,126.47 to −14,400.83 and B158 to 15.977519.
 
 ### simple-cea-d21-spurious-approximation-gap
 
