@@ -1,0 +1,73 @@
+{
+  "id": "program-reach-i14-reads-skeptical-prior",
+  "snapshot": "66df6ab248a4",
+  "unit": "program-reach-r0039-r0087",
+  "category": "wrong-reference",
+  "cells": [
+    "Program reach!I14:AJ14"
+  ],
+  "claim": "The state cells of the yearly time discount row point to the adjustment for a skeptical prior in Inputs row 43 instead of the time discount in row 151.",
+  "evidence": [
+    {
+      "cell": "Program reach!F14",
+      "formula": "=Inputs!F151"
+    },
+    {
+      "cell": "Program reach!H14",
+      "formula": "=Inputs!H151"
+    },
+    {
+      "cell": "Program reach!I14",
+      "formula": "=Inputs!I43"
+    },
+    {
+      "cell": "Program reach!AJ14",
+      "formula": "=Inputs!AJ43"
+    },
+    {
+      "cell": "Program reach!I78",
+      "formula": "=(1/(1+$H$14))^I38"
+    },
+    {
+      "cell": "Inputs!C151",
+      "value": "Yearly discount rate for people reached in future years"
+    },
+    {
+      "cell": "Inputs!H151",
+      "value": 0.005
+    },
+    {
+      "cell": "Inputs!I151",
+      "value": "-"
+    },
+    {
+      "cell": "Inputs!E43",
+      "value": "Adjustment for skeptical prior (discount)"
+    },
+    {
+      "cell": "Inputs!H43",
+      "value": -0.25
+    },
+    {
+      "cell": "Inputs!I43",
+      "value": "-"
+    }
+  ],
+  "expected": "Continue the link to Inputs row 151 across the state columns, or use literal dashes for a common rate.",
+  "proposed_fix": [
+    {
+      "cell": "Program reach!I14:AJ14",
+      "formula": "=Inputs!I151"
+    }
+  ],
+  "explanation": "I followed the time factor in row 78 to H14. The breakdown in I7 identifies row 14 as the annual discount for intertemporal uncertainty. Its label links to Inputs C151 and F14:H14 read F151:H151. The link switches to row 43 exactly at the first state column. That row describes a separate -25% prior adjustment. The two lines happen to have identical placeholders in every state, but there is no reason to fetch those placeholders from a different parameter. The corresponding input rows 11 and 12 keep the same source row all the way across.",
+  "impact": {
+    "size": "none",
+    "basis": "All 28 affected state cells have zero readers. Applying =Inputs!I151 across the row in recalc leaves I14 as a dash and Main CEA H6 at 21.63925431. The annual factors use the correct H14 throughout."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

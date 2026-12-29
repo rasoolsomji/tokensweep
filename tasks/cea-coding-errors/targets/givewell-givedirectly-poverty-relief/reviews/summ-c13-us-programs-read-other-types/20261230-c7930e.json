@@ -1,0 +1,57 @@
+{
+  "finding": "summ-c13-us-programs-read-other-types",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I grouped the seven Historic records with category US programs by calendar year, summing F for restricted and G for flexible funding. In 2023 the only matching record is row 12. The 2020 records are rows 117 and 118. The category is distinct from Other program types in both the source and summary. The formulas in 13 and 14 use the latter category and reverse the columns relative to both Historic headers and the five preceding row pairs. Using A13 with F then G reproduces all twelve independently calculated sums.",
+  "impact_check": "Recalc changes E13 from 111231 to 193501988 and the 2023 G25:G26 display from 5668556 and 7985791 to 5449868 and 503387. Both display cells are terminal and New CEA B68 remains 3.259245046. The headline effect is zero, but 'none' should be read with care here because current budget numbers change.",
+  "evidence": [
+    {
+      "cell": "Summ!A11",
+      "value": "Other program types"
+    },
+    {
+      "cell": "Summ!A13",
+      "value": "US programs"
+    },
+    {
+      "cell": "Summ!H13",
+      "formula": "=SUMIFS(Historic!$G$2:$G$151,Historic!$C$2:$C$151,$A$11,Historic!$A$2:$A$151,H$2)"
+    },
+    {
+      "cell": "Summ!H14",
+      "formula": "=SUMIFS(Historic!$F$2:$F$151,Historic!$C$2:$C$151,$A$11,Historic!$A$2:$A$151,H$2)"
+    },
+    {
+      "cell": "Summ!G25",
+      "formula": "=H13"
+    },
+    {
+      "cell": "Summ!G26",
+      "formula": "=H14"
+    },
+    {
+      "cell": "Historic!F1",
+      "value": "Restricted funds"
+    },
+    {
+      "cell": "Historic!G1",
+      "value": "Flexible + unrestricted funds"
+    },
+    {
+      "cell": "Historic!C12",
+      "value": "US programs"
+    },
+    {
+      "cell": "Historic!F12",
+      "value": 5449868
+    },
+    {
+      "cell": "Historic!G12",
+      "value": 503387
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

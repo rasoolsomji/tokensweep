@@ -1,0 +1,99 @@
+{
+  "id": "program-reach-n49-fixed-persistence-period",
+  "snapshot": "66df6ab248a4",
+  "unit": "program-reach-r0039-r0087",
+  "category": "logic-slip",
+  "cells": [
+    "Program reach!N49:R50",
+    "Program reach!U100:Y101",
+    "Program reach!R278:V278",
+    "Inputs!H80"
+  ],
+  "claim": "The post-grant calculations divide the decline by Inputs H80 but always count five years of benefits, so lowering the stated duration to four still credits a fifth year in all three grant blocks.",
+  "evidence": [
+    {
+      "cell": "Inputs!E80",
+      "value": "Number of years after grant period during which program benefits continue to persist"
+    },
+    {
+      "cell": "Inputs!H80",
+      "value": 5
+    },
+    {
+      "cell": "Inputs!H81",
+      "value": -0.1
+    },
+    {
+      "cell": "Inputs!H82",
+      "value": -0.2
+    },
+    {
+      "cell": "Program reach!H47",
+      "formula": "=Inputs!H80"
+    },
+    {
+      "cell": "Program reach!H98",
+      "formula": "=Inputs!H80"
+    },
+    {
+      "cell": "Program reach!H276",
+      "formula": "=Inputs!H80"
+    },
+    {
+      "cell": "Program reach!N49",
+      "formula": "=($H$48/$H$47*$M49)+M49"
+    },
+    {
+      "cell": "Program reach!R49",
+      "formula": "=($H$48/$H$47*$M49)+Q49"
+    },
+    {
+      "cell": "Program reach!R50",
+      "formula": "=($H$48/$H$47*$M50)+Q50"
+    },
+    {
+      "cell": "Program reach!Y100",
+      "formula": "=($H$99/$H$98*$T100)+X100"
+    },
+    {
+      "cell": "Program reach!Y101",
+      "formula": "=($H$99/$H$98*$T101)+X101"
+    },
+    {
+      "cell": "Program reach!V278",
+      "formula": "=U278+($H$277/$H$276)"
+    },
+    {
+      "cell": "Program reach!R72",
+      "formula": "=R68-R70"
+    },
+    {
+      "cell": "Program reach!R73",
+      "formula": "=R69-R71"
+    },
+    {
+      "cell": "Program reach!Y121",
+      "formula": "=Y102-Y115"
+    },
+    {
+      "cell": "Program reach!Y122",
+      "formula": "=Y103-Y116"
+    },
+    {
+      "cell": "Program reach!V392",
+      "formula": "=sum(V366:V391)"
+    }
+  ],
+  "expected": "Use the duration to end each grant's modeled benefit window as well as to spread the decline. Within the five forecast columns, stop counting both program and counterfactual reach after that duration and guard ratios against zero reach. If five years is a structural constraint, make that explicit and keep it fixed in both parts.",
+  "proposed_fix": [],
+  "explanation": "Inputs E80 explicitly describes years of persistence and its note calls the horizon a subjective choice. Separate inputs H81 and H82 specify the total decline. I39, I90 and I272 describe the current five-year assumption, which the formulas implement at the published setting. However, H80 is used as a variable in the decrement only. With four years, Q49 has already realized the full 10% decline. R49 deducts another quarter of the decline and still contributes 87.5% of the end-of-grant device count in the fifth post-grant year. The same extra step occurs in Y100:Y101 and V278. The five-column design could explain a maximum horizon of five, but it cannot explain retaining the fifth year's benefit after shortening the horizon. The test changes duration alone, leaving the authors' total declines and caps in place.",
+  "impact": {
+    "size": "latent",
+    "basis": "Recalc with five years and duration guards leaves Main CEA H6 at 21.63925431. With Inputs H80=4 the unguarded fifth years still add 1,161,698 and 3,234,069 person-years at R72:R73, 9,076,781 and 14,039,755 at Y121:Y122 and 74,890,193 at V392. I stopped N49:R50, U100:Y101 and R278:V278 after 4 post-grant years, guarded zero denominators in rows 62:63 and 113:114, and excluded V312:V337 for the same expired year. Those five reach results became zero. At four years Main CEA H2/H3/H5 went from 2.48402/5.25312/6.56353 to 2.20264/4.36037/5.61432 and H6 from 21.18105 to 19.05771. In both runs I replaced the transposes in K87:AJ88 with direct links to Program reach H279:H304 and H312:H337. The tool still warns on the original K87/K88 formulas, but I verified K87 and K88 changed to match H279 and H312 exactly at displayed precision, and checked W and AI too."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
