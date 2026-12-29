@@ -1,0 +1,31 @@
+{
+  "unit": "voi-priors-cea-r0001-r0051",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "All 960 formula cells and the nine typed rows of rows 1 to 51, columns B:AO. Each row holds one formula pattern across the 40 columns. Compared every row with CEA column C: labels agree, and each formula is CEA's shifted one row down from row 20 on, with the intended exceptions: rows 4, 7 and 37 read VOI_assumptions!B3, B4 and B5 where CEA reads Supplementary or a typed share; row 19 takes the effect size from VOI_Priors row 9 and row 21 uses it where CEA multiplies rows 15 to 18; row 30 is VOI!B25 times row 4. The typed inputs in rows 10, 11, 17, 18, 31, 42, 43, 44 and 49 are the same in all 40 columns and equal CEA column C (0.605, 1, 0.8, 0.85, 0, 0.537, 0.46, 0.81, 0.5). Followed the outside reads: VOI_assumptions!B3 and B5 are sums over C:T and B4 a population-weighted mean; the 18 typed populations add to the stored 56,805,232.75, the 14 state figures to 20,138,381.62 (VOI!B22 holds 20.13838162 million), and C3:F3 equal VOI!B18:B21. VOI_Priors row 9 gives midpoints 0.0125 to 0.9875 in steps of 0.025, column for column, and CEA's own product of rows 15 to 18 (0.3191655338) falls in column N's range, the one VOI_Priors marks as the current best guess. Whole-block test with recalc.py: giving column B the main tab's inputs (B4 = 1511420.4, B7 = 0.4564839, B37 = 9756, B19 = B15*B16*B17*B18, B77 = 60900.03) makes B26, B33 and B51 equal CEA!C25, C32 and C50 to every stored digit (262188.5244, 2978011, 11.67173719); B159 then gives 21.30988681 against CEA!C158 = 21.30567703, and also setting B72 to CEA!C71 closes the gap exactly, so the only difference left is the row 72 value that already has a finding. The cell notes on rows 40 and 41 match the notes on CEA!C39 and C40, and the note in AP39 says the rotavirus rows were not updated for the other places.",
+  "not_checked": "The typed inputs against their published origins (the Wagner et al. counts in row 15, the rotavirus shares and efficacy in rows 40 to 44, the 0.5 in row 49); none is in this target's sources folder, so they were compared only with CEA column C. The 72 typed values in VOI_assumptions against GBD, GeoPoDe and MICS. Rows 15 to 18 no longer feed anything on this tab (row 19 replaces them); I read them only as copies of CEA's rows.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "VOI_Priors_CEA!B30:AO30",
+      "suspicion": "Row 30 multiplies a cost per child that rests on Bauchi's adjusted population (VOI!B25 = CEA!C32/CEA!C4, where C4 is 0.9 times the GeoPoDe figure) by populations that carry no such adjustment (VOI_assumptions!B3, which includes Bauchi at 1,679,355.6). Dividing the same budget by the unadjusted Supplementary!B3 instead lowers VOI!B25 from 1.970339291 to 1.773305362 and moves VOI_Priors_CEA!N159 from 10.74262737 to 11.90328414 and VOI!B89 from 20.01515326 to 23.68294136.",
+      "why_dismissed": "Not provably unintended. The deaths and DALY rate on this tab are unadjusted too, so with the present cost per child the mortality part for Bauchi alone comes out the same as in CEA; which basis the authors meant depends on what the 0.9 stands for, and the note on VOI!B25 calls the figure a simplifying assumption. The coverage record for VOI_assumptions already carries the same point for VOI!B24:D27; the numbers above are added for whoever takes it up."
+    },
+    {
+      "cells": "VOI_Priors_CEA!B32:AO33",
+      "suspicion": "Row 30 starts from CEA's total cost of all support and rows 32 and 33 would add a government share on top again.",
+      "why_dismissed": "Already filed as voi-b25-government-cost-counted-twice, which names these cells; I did not come to it on my own before reading that record, so no review is attached."
+    },
+    {
+      "cells": "VOI_Priors_CEA!B15:AO18",
+      "suspicion": "Four rows of inputs and calculations that nothing on the tab reads.",
+      "why_dismissed": "By design: row 19 replaces their product with the effect size under test, and the rows are kept as copies of CEA's."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "new.py left agent.model and agent.harness empty although --model was given; filled in by hand. A whole-block test (feed the copy the original's inputs with recalc.py and compare outputs) settled most of this unit in one run; a line in TASK.md suggesting it for tabs that are copies of another tab might save time.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
