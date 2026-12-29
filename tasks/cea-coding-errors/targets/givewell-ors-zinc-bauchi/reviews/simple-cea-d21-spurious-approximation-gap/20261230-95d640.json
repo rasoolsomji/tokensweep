@@ -1,0 +1,18 @@
+{
+  "finding": "simple-cea-d21-spurious-approximation-gap",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The observation is correct as far as it goes: today the simple and main results are identical (Simple CEA!B24 and CEA!B158 are both 15.72488529, C24 and C158 both 21.30567703), while the notes in D21 and D22 say the leverage and funging factors are rough approximations 'so there is a small difference' between the two tabs. But I read the notes as a caveat about the method, and the method does have the property they describe. Each factor is a ratio taken from a separate copy of the model with one mechanism switched off (No_leverage_CEA!B167 and No_funging_CEA!B167 are each the main result divided by that copy's result), and the simple tab multiplies the two ratios together. When both mechanisms are active the two ratios do not multiply back to the main result exactly, because each ratio is measured with the other mechanism still on. Today the gap is zero only because one mechanism is off: government costs are set to 0% (CEA!B30), so the leverage ratio is exactly 1. I tested what the notes say would happen: with government costs set to 10% in CEA and in the no-funging copy (the no-leverage copy keeps its 0%, as its purpose requires), the main result becomes 15.55902477 and the simple tab's becomes 15.54821675, a small difference of 0.07%, just as the notes warn. So the notes are standing text that is true of the calculation and becomes visible as soon as the input it concerns is non-zero; they do not misdescribe any number, and a reader is not misled by a warning that happens not to bite at the current inputs. That is on the 'untidy at most' side of the task's line, not a label that describes something else. I give medium because the sentence is written in the present tense and is, literally, false today; someone who weighs that more heavily could reasonably confirm.",
+  "impact_check": "No number depends on the notes. My own recalc.py runs: as the workbook stands, Simple CEA!B24 = CEA!B158 = 15.72488529 and Simple CEA!C24 = CEA!C158 = 21.30567703. With CEA!B30 = 0.1 and No_funging_CEA!B30 = 0.1: Simple CEA!B21 1 -> 0.9894523544, B22 0.9275012305 -> 0.926856945, Simple CEA!B24 -> 15.54821675, CEA!B158 -> 15.55902477.",
+  "evidence": [
+    {"cell": "Simple CEA!B23", "formula": "=1/B16*B20*B21*B22"},
+    {"cell": "Simple CEA!B21", "formula": "=No_leverage_CEA!B167"},
+    {"cell": "No_leverage_CEA!B167", "formula": "=CEA!B158/B158"},
+    {"cell": "No_funging_CEA!B167", "formula": "=CEA!B158/B158"},
+    {"cell": "CEA!B30", "value": 0}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

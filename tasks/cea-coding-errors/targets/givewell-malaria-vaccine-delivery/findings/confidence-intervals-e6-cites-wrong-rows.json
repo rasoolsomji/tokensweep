@@ -1,0 +1,30 @@
+{
+  "id": "confidence-intervals-e6-cites-wrong-rows",
+  "snapshot": "16baacf0cc30",
+  "unit": "confidence-intervals-r0001-r0071",
+  "category": "label-mismatch",
+  "cells": ["Confidence intervals!E6"],
+  "claim": "The label of the helper row says the share of benefits from deaths averted comes from 'CEA' rows 35 and 36, but the formulas read CEA row 30, and CEA rows 35 and 36 are the grantee-level and leverage-and-funging adjustments.",
+  "evidence": [
+    {"cell": "Confidence intervals!E6", "value": "Helper: share of benefits from deaths averted (\"CEA\" rows 35 and 36)"},
+    {"cell": "Confidence intervals!G6", "formula": "=INDEX(CEA!$I$30:$M$30,G$5)"},
+    {"cell": "CEA!E30", "value": "Mortality reduction in the vaccinated population"},
+    {"cell": "CEA!E35", "value": "Adjustment for grantee-level factors"},
+    {"cell": "CEA!E36", "formula": "=LeverageFunging!E59"},
+    {"cell": "CEA!E36", "value": "Adjustment for leverage and funging"}
+  ],
+  "expected": "The label naming the row the helper reads: CEA row 30.",
+  "proposed_fix": [
+    {"cell": "Confidence intervals!E6", "value": "Helper: share of benefits from deaths averted (\"CEA\" row 30)"}
+  ],
+  "explanation": "Row 6 is a helper that the tab uses in row 38, where a change in the probability of dying from malaria is applied only to the part of the benefits that comes from deaths averted. The five helper cells (G6, J6, M6, P6, S6) take that share from CEA row 30, 'Mortality reduction in the vaccinated population' under the heading 'Percentage of program impact coming from different benefits', which is the right row: its value for Burkina Faso, 76%, is 1/(1 + the income adjustment). The label, though, tells the reader the figure comes from CEA rows 35 and 36. Those rows are 'Adjustment for grantee-level factors' and 'Adjustment for leverage and funging', which have nothing to do with the split between deaths and income, and in this model both are 0. A reader who follows the label to check the helper lands on two unrelated zeros. The row numbers look like a reference to an earlier layout of the CEA tab that was not updated. The formula is right, so nothing is miscalculated: I confirmed that row 38 built on this helper reproduces a full recalculation of the model exactly (with CEA!I13 set to its 25th-percentile value the model gives 8.931675717, the stored value of F38).",
+  "impact": {
+    "size": "none",
+    "basis": "E6 is text; the helper cells read the correct row, and correcting the label changes no number. recalc.py with CEA!I13 set to the value in 'Confidence intervals'!F25 (0.0111434709) gives CEA!I39 = 8.931675717, equal to the stored 'Confidence intervals'!F38."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

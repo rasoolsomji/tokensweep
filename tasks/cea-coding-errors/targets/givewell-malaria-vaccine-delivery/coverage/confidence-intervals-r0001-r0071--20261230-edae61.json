@@ -1,0 +1,18 @@
+{
+  "unit": "confidence-intervals-r0001-r0071",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "The whole tab. Read rows 5 to 41 of the CEA tab first to see how the final result depends on each of the five inputs, then checked every formula pattern here against it. Headers and helpers (rows 2, 4, 5, 6): each country's three columns take their name, result and share from the matching CEA column through the MATCH in row 5. Labels in column E (rows 11 to 19) read CEA rows 11, 13, 14, 27 and 34, and the best-guess values in rows 24 to 32 read the same rows. Percentile values (rows 24 to 32): best guess times one plus the typed change. Cost-effectiveness at each percentile (rows 37 to 45): compared each shortcut with how the CEA tab actually combines the input: inverse in cost per child (row 37), proportional on the deaths share only for the mortality probability (row 38), proportional for the vaccine effect (row 39), and (1 + adjustment) ratios for the two adjustments (rows 42 and 45). Tested three of them against a full recalculation: setting CEA!I13 to the 25th-percentile value reproduces F38 exactly, setting Inputs!H172 to 0.2 reproduces F45 exactly, and F42 equals the result divided by one plus the income adjustment, as it should when that adjustment goes to zero. Rows 50 to 71: percentage changes and their ratios to the input change, including the guards against a dash.",
+  "not_checked": "The typed 25th and 75th percentile changes in rows 11 to 19 are guesses with no source. I did not test row 37 by recalculation, because cost per child is a formula in another tab and cannot be overridden in one cell; I checked it by reading how CEA row 12 depends on row 11.",
+  "findings": ["confidence-intervals-e6-cites-wrong-rows"],
+  "leads_dismissed": [
+    {"cells": "Confidence intervals!F39:T39", "suspicion": "A change in the vaccine's effect on mortality (CEA row 14) is applied to the whole result, while a change in the mortality probability (row 38) is applied only to the share of benefits from deaths. If CEA row 14 alone were changed, income benefits would not move (they come from the incidence reduction in the Vaccine efficacy tab), and the shortcut would overstate the change.", "why_dismissed": "The two rows of Vaccine efficacy that feed deaths and income are both driven by the same efficacy figures, so uncertainty about the vaccine's effect plausibly moves both; treating it as scaling all benefits is a modelling choice, and I cannot show it was unintended."},
+    {"cells": "Confidence intervals!F16:T16", "suspicion": "The range for the income adjustment is minus 100% to plus 100%, so its 25th percentile is no income benefit at all.", "why_dismissed": "A typed judgement, symmetrical like the others."}
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
