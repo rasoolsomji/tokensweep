@@ -1,0 +1,76 @@
+{
+  "id": "inputs-e48-note-confuses-malaria-rate",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "inputs-r0001-r0055",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!E48"
+  ],
+  "claim": "The E48 note describes backing out population from malaria deaths and a malaria rate, but row 48 supplies the all-cause rate paired with all-cause deaths.",
+  "evidence": [
+    {
+      "cell": "Inputs!E48",
+      "value": "All-cause mortality rate among people under age 5"
+    },
+    {
+      "cell": "Inputs!E32",
+      "value": "Annual malaria mortality rate among people under age 5"
+    },
+    {
+      "cell": "Inputs!S48",
+      "value": 3581.529029
+    },
+    {
+      "cell": "Inputs!S32",
+      "value": 255.6551987
+    },
+    {
+      "cell": "Counterfactual mortality!S8",
+      "formula": "=Inputs!S38"
+    },
+    {
+      "cell": "Counterfactual mortality!S22",
+      "formula": "=Inputs!S48"
+    },
+    {
+      "cell": "Counterfactual mortality!S23",
+      "formula": "=S8/S22*100000"
+    },
+    {
+      "cell": "Counterfactual mortality!S46",
+      "formula": "=Inputs!S32"
+    },
+    {
+      "cell": "Counterfactual mortality!S47",
+      "formula": "=S32/S46*100000"
+    },
+    {
+      "cell": "GBD estimates!X95",
+      "value": "All causes"
+    },
+    {
+      "cell": "GBD estimates!AF95",
+      "value": 50343.16943
+    },
+    {
+      "cell": "GBD estimates!AK95",
+      "value": "All causes"
+    },
+    {
+      "cell": "GBD estimates!AS95",
+      "value": 3581.529029
+    }
+  ],
+  "expected": "Explain in the E48 note that the under-five population in Counterfactual mortality row 23 is estimated from all-cause deaths divided by the all-cause rate per 100,000 and multiplied by 100,000.",
+  "proposed_fix": [],
+  "explanation": "I found this while reviewing the eligible age fraction in row 49. The E48 note repeatedly specifies malaria. The Bauchi numerator and rate come from the two GBD All causes entries on row 95. Their values match Inputs S38 and S48 and feed Counterfactual mortality S8 and S22. The malaria calculation actually exists separately in row 47 and uses Inputs S32 through S46. The two methods estimate the same population but refer to different series. Only the explanatory note needs changing.",
+  "impact": {
+    "size": "none",
+    "basis": "The E48 label has no readers. Recalc with replacement text at the two population note labels leaves Main CEA S3 and X3 at 54.32367013 and 10.09075407, and the updated Niger I32 and combined B11 at 12.14911742 and 17.59880156."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
