@@ -8,6 +8,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | small | `Costs!B25:C25, Costs!B1, Costs!H102, Costs!H114, Costs!H122` | [The 2025 and 2026 outpatient budgets copied into Costs omit both New sites transport lines because the two AC 1 - OTP subtotals stop one row early.](#costs-b25-new-sites-omitted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Costs!B29:D29, Costs!B1` | [The project and office support costs copied into row 29 exclude security and sporting days in each annual budget because both source subtotals omit their last line.](#costs-b29-office-subtotals-skip-last) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Leverage and funging!B14` | [Value per dollar spent on the programme (B14) divides the programme's total value by Taimaka's own annual cost (B16) instead of by total annual expenditure of all actors (B19), while rows 84 to 86 credit Taimaka with onl](#leverage-and-funging-b14-divides-by-taimaka-cost) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Simple CEA!F25` | [F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it ](#simple-cea-f25-relative-gain-as-mortality-reduction) | 1 confirm, 0 refute, 0 unclear |
@@ -19,7 +20,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Leverage and funging!A3:A6, Treatment change!A3:A4, Treatmen` | [The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.](#leverage-and-funging-a3-years-2023-2025) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment change!A41, Treatment change!A47:A48` | [The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.](#treatment-change-a41-coverage-ages-mislabeled) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Treatment change!B11` | [B11, the share of Taimaka's SAM cases that the government would have treated anyway, divides the government's whole counterfactual coverage (B36) by combined coverage, so it moves about 98% of the government's cases to T](#treatment-change-b11-moves-all-government-cases) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Costs!B25:C25, Costs!B1, Costs!H102, Costs!H114, Costs!H122` | [The 2025 and 2026 outpatient budgets copied into Costs omit both New sites transport lines because the two AC 1 - OTP subtotals stop one row early.](#costs-b25-new-sites-omitted) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Costs!B28:D28, Costs!B1` | [All three annual monitoring and evaluation budgets stop the staffing subtotal at the data entry staffer, leaving the final field data collector salaries out of Costs row 28 and the grant total.](#costs-b28-field-collectors-excluded) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Incidence correction factor (IC!F11` | [F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average](#incidence-correction-factor-ic-f11-weights-sum-to-0-99) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Costs!I5` | [I5 calls the entire therapeutic food and commodities share RUTFs, but J5 also includes the separately priced water sachets.](#costs-i5-rutf-includes-water) | 0 confirm, 0 refute, 0 unclear |
@@ -31,6 +31,56 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Disputed | none | `Leverage and funging!A25` | [The heading limits the two counterfactual spending rates to non-philanthropic actors even though the second rate is explicitly for other philanthropic funders.](#leverage-and-funging-a25-excludes-philanthropic-funders) | 0 confirm, 1 refute, 0 unclear |
 
 ---
+
+### costs-b25-new-sites-omitted
+
+**Confirmed once** · category `source-error` · impact `small` · author confidence `high` · cells `Costs!B25:C25, Costs!B1, Costs!H102, Costs!H114, Costs!H122`
+
+**Claim.** The 2025 and 2026 outpatient budgets copied into Costs omit both New sites transport lines because the two AC 1 - OTP subtotals stop one row early.
+
+**Evidence.**
+
+- `Costs!B25`: `value 658170`
+- `Costs!C25`: `value 966572.85`
+- `Costs!B1`: `value 4787985.2`
+- `Costs!H102`: `value '₦504,000.00'`
+- `Costs!H114`: `value 4241520`
+- `Costs!H122`: `value 2668680`
+- `AC 1 - OTP!B82`: `value 'New sites'`
+- `AC 1 - OTP!H82`: `=D82*E82*$C$12*2`
+- `AC 1 - OTP!H82`: `value 252000`
+- `AC 1 - OTP!H83`: `=sum(H78:H81)`
+- `AC 1 - OTP!H95`: `=H83+H86+H93`
+- `AC 1 - OTP!B102`: `value 'New sites'`
+- `AC 1 - OTP!E102`: `=1/6*2`
+- `AC 1 - OTP!F102`: `=E102*C$11`
+- `AC 1 - OTP!H102`: `=D102*F102`
+- `AC 1 - OTP!H102`: `value 1334340`
+- `AC 1 - OTP!H103`: `=SUM(H98:H101)`
+- `AC 1 - OTP!C2`: `=H19+H41+H66+H73+H95+H103+H128+H136+H146`
+- `AC 2 - ITP!B151`: `value 'New sites'`
+- `AC 2 - ITP!H157`: `=SUM(H147:H155)`
+- `Summary!E3`: `=D3/Inputs!$B$19`
+- `AC 1 - OTP!H82`: `=D82*E82*$C$12*2`
+- `AC 1 - OTP!H82`: `value 302400`
+- `AC 1 - OTP!H83`: `=sum(H78:H81)`
+- `AC 1 - OTP!H102`: `=D102*F102`
+- `AC 1 - OTP!H102`: `value 2172744`
+- `AC 1 - OTP!H103`: `=SUM(H98:H101)`
+- `Summary!E3`: `value 966572.8487`
+- `AC 1 - OTP!H77`: `=D77*E77*F77*C12`
+- `AC 1 - OTP!H92`: `=D92*F92`
+- `Summary!B3`: `value 658170`
+- `Summary!B4`: `value 966572.85`
+- `Summary!H6`: `=sum(H3:H5)`
+
+**Expected.** In both yearly budgets sum H78:H82 at H83 and H98:H102 at H103. Carry the revised outpatient totals through the three-year summary, the pasted budget figures including B1, and the copied 2025 breakdown.
+
+**Explanation.** The 2025 AC 1 - OTP sheet prices community transport for four sites and then two new sites in H82. H83 stops at H81. H95 uses that incomplete subtotal. Likewise H103 stops at H101, excluding H102, which covers one third of referrals (2,118 of 6,354). C2 includes neither omission elsewhere. The same ranges exclude budgeted lines in 2026. The return transfer on AC 2 - ITP includes the corresponding new sites in H157 in both years. In 2027 average costs apply to all sites and all referrals. There is no stated exclusion. Costs B25:C25 agree with the annual Summary E3 cells to cents and with the combined Summary B3:B4. The 2025 omissions also appear directly under Costs B101 and B121.
+
+**Impact basis.** I ran recalc.py on each annual source with both range ends extended. Summary E3 rose from $658,170.0044 to $659,131.4225 and from $966,572.8487 to $967,936.5644. Updating B25:C25 to cents and summing row 31 into B1 moves $4,787,985.20 to $4,790,310.33. Main B63 goes 8.737793073 to 8.733528521 (-0.0488%), Simple F41 8.769484676 to 8.765204656, Optionality B32 12.74588824 to 12.74174938. This includes only the priced lines as written.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** I read the two blocks of the 'AC 1 - OTP' tab in the 2025 budget (sources/1acFUDU2-N) and checked the same cells in the 2026 budget (1Bh03GKkhf). Community mobilisation transport lists four named sites in rows 78 to 81 and then 'New sites' in row 82, costed by the same formula for two sites (252,000 naira in 2025); the subtotal in H83 is =sum(H78:H81) and stops at the last named site. ITP referral transport lists four named sites in rows 98 to 101 and 'New sites' in row 102 (1,334,340 naira, as much as the four named sites' average doubled); its subtotal H103 is =SUM(H98:H101). Both subtotals feed the tab's total, so the two 'New sites' lines reach nothing. The 2026 budget has the same two ranges. In each case the omitted line is the last in its block and the one added for the expansion, which is the pattern of a row inserted beneath a subtotal's range. The inpatient tab treats the matching line differently: 'AC 2 - ITP'!H157 is =SUM(H147:H155), a range that takes in its 'New sites' row 151. And the route into the model is as described: Costs!B25:C25 are 658,170 and 966,572.85, the outpatient lines of the two budgets' summaries to the cent. I reviewed a similar finding on the office-support tab of the same budgets earlier in this session (costs-b29-office-subtotals-skip-last); together they show four subtotals in these budgets that skip a last line, which makes an accident more likely than a choice. Medium, as there: these are the grantee's budgets, and only the grantee can say whether transport for the new sites is paid from elsewhere. The amounts are small.
 
 ### costs-b29-office-subtotals-skip-last
 
@@ -384,54 +434,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with 'Treatment change'!B11 set to =B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45): B11 0.0465520683 -> 0.02383071877, B15 43309.41885 -> 44341.51343, B17 2114.58115 -> 1082.48657, 'Main CEA'!B63 8.737793073 -> 8.928422915 (+2.18%), 'Simple CEA'!F41 8.769484676 -> 8.944649288 (+2.0%), Optionality!B32 12.74588824 -> 12.92698659 (+1.42%).
 
 **Proposed fix.** `Treatment change!B11` → `=B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45)`
-
-### costs-b25-new-sites-omitted
-
-**Unreviewed** · category `source-error` · impact `small` · author confidence `high` · cells `Costs!B25:C25, Costs!B1, Costs!H102, Costs!H114, Costs!H122`
-
-**Claim.** The 2025 and 2026 outpatient budgets copied into Costs omit both New sites transport lines because the two AC 1 - OTP subtotals stop one row early.
-
-**Evidence.**
-
-- `Costs!B25`: `value 658170`
-- `Costs!C25`: `value 966572.85`
-- `Costs!B1`: `value 4787985.2`
-- `Costs!H102`: `value '₦504,000.00'`
-- `Costs!H114`: `value 4241520`
-- `Costs!H122`: `value 2668680`
-- `AC 1 - OTP!B82`: `value 'New sites'`
-- `AC 1 - OTP!H82`: `=D82*E82*$C$12*2`
-- `AC 1 - OTP!H82`: `value 252000`
-- `AC 1 - OTP!H83`: `=sum(H78:H81)`
-- `AC 1 - OTP!H95`: `=H83+H86+H93`
-- `AC 1 - OTP!B102`: `value 'New sites'`
-- `AC 1 - OTP!E102`: `=1/6*2`
-- `AC 1 - OTP!F102`: `=E102*C$11`
-- `AC 1 - OTP!H102`: `=D102*F102`
-- `AC 1 - OTP!H102`: `value 1334340`
-- `AC 1 - OTP!H103`: `=SUM(H98:H101)`
-- `AC 1 - OTP!C2`: `=H19+H41+H66+H73+H95+H103+H128+H136+H146`
-- `AC 2 - ITP!B151`: `value 'New sites'`
-- `AC 2 - ITP!H157`: `=SUM(H147:H155)`
-- `Summary!E3`: `=D3/Inputs!$B$19`
-- `AC 1 - OTP!H82`: `=D82*E82*$C$12*2`
-- `AC 1 - OTP!H82`: `value 302400`
-- `AC 1 - OTP!H83`: `=sum(H78:H81)`
-- `AC 1 - OTP!H102`: `=D102*F102`
-- `AC 1 - OTP!H102`: `value 2172744`
-- `AC 1 - OTP!H103`: `=SUM(H98:H101)`
-- `Summary!E3`: `value 966572.8487`
-- `AC 1 - OTP!H77`: `=D77*E77*F77*C12`
-- `AC 1 - OTP!H92`: `=D92*F92`
-- `Summary!B3`: `value 658170`
-- `Summary!B4`: `value 966572.85`
-- `Summary!H6`: `=sum(H3:H5)`
-
-**Expected.** In both yearly budgets sum H78:H82 at H83 and H98:H102 at H103. Carry the revised outpatient totals through the three-year summary, the pasted budget figures including B1, and the copied 2025 breakdown.
-
-**Explanation.** The 2025 AC 1 - OTP sheet prices community transport for four sites and then two new sites in H82. H83 stops at H81. H95 uses that incomplete subtotal. Likewise H103 stops at H101, excluding H102, which covers one third of referrals (2,118 of 6,354). C2 includes neither omission elsewhere. The same ranges exclude budgeted lines in 2026. The return transfer on AC 2 - ITP includes the corresponding new sites in H157 in both years. In 2027 average costs apply to all sites and all referrals. There is no stated exclusion. Costs B25:C25 agree with the annual Summary E3 cells to cents and with the combined Summary B3:B4. The 2025 omissions also appear directly under Costs B101 and B121.
-
-**Impact basis.** I ran recalc.py on each annual source with both range ends extended. Summary E3 rose from $658,170.0044 to $659,131.4225 and from $966,572.8487 to $967,936.5644. Updating B25:C25 to cents and summing row 31 into B1 moves $4,787,985.20 to $4,790,310.33. Main B63 goes 8.737793073 to 8.733528521 (-0.0488%), Simple F41 8.769484676 to 8.765204656, Optionality B32 12.74588824 to 12.74174938. This includes only the priced lines as written.
 
 ### costs-b28-field-collectors-excluded
 

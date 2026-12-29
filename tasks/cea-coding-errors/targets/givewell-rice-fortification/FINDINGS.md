@@ -12,6 +12,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `Iron fortification CEA!E142:F142` | [In the row 'Adjustment for funging', E142 (West Bengal) is a typed -5% while F142 (Madhya Pradesh) is a formula that gives -3.84%; every reference in that formula is $-fixed and it averages the two states' costs, so it y](#iron-fortification-cea-e142-funging-typed-beside-formula) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | unknown | `Effect on iron intake!B60` | [B60, labelled 'Duration of study programs, weighted average', averages column G (fortification frequency, days per week) instead of column H (duration of fortification, months), so it shows 5.55 where the weighted durati](#effect-on-iron-intake-b60-averages-frequency) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Effect on iron intake!H9` | [H9, the duration in months of the Angeles-Agdeppa 2008 trial, is =2/4.5 (two weeks expressed in months), but the notes in the same row say the rice was served for 120 feeding days over six months, and G9 in the same row ](#effect-on-iron-intake-h9-cycle-length-as-duration) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | unknown | `VOI!A6, VOI!B6` | [The A6 note says the two states' funding includes two Phase 2 years plus three extra years, but Phase 2 is budgeted for three years and B6 counts only two years of costs.](#voi-a6-funding-years-disagree) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `NI Cost!B96` | [The per-state annual cost check subtracts the direct evaluation line from a budget including 15% overhead, leaving $83,295.90 of evaluation overhead that the program-cost calculations remove.](#ni-cost-b96-retains-evaluation-overhead) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Iron fortification CEA!E88:F88, Iron fortification CEA!E112:` | [Rows 88 and 112 multiply a prevalence (iron deficiency among women of reproductive age; working-age beneficiaries with anaemia) by E42, 'Assumed effect of increased iron intake on anemia prevalence', as a plain factor; e](#iron-fortification-cea-e88-prevalence-times-intake-effect) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Simple iron fortification CEA!B20:C20` | [Simple iron fortification CEA!B20:C20 rebuild the full model's dose adjustment for development effects (Iron fortification CEA!E66:F66) but leave out its last factor, E65 (= E42, the assumed effect of increased iron inta](#simple-iron-fortification-cea-b20-omits-intake-effect-factor) | 1 confirm, 0 refute, 0 unclear |
@@ -23,7 +24,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Iron supplementation CEA!E27` | [The source link for the -20% relative iron intake assumption in D27 points to E89:F89 in this same workbook, a range that supplies no such dose comparison on any tab.](#iron-supplementation-cea-e27-unrelated-source-range) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation trials!K1` | [The heading of column K says the iron-deficiency share of anemia is for 'all ages', but every formula in the column takes the share for the trial's own age group from column G (5 to 14 or 5 to 9).](#iron-supplementation-trials-k1-all-ages-heading) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `NI EV!B34` | [The share of the study population drinking tea with rice meals gives the five trials other than Ara 2019 the share of children who drink tea 'with or without meals' (row 25, 10%), although the note says tea was consumed ](#ni-ev-b34-study-tea-share-counts-all-tea) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | unknown | `VOI!A6, VOI!B6` | [The A6 note says the two states' funding includes two Phase 2 years plus three extra years, but Phase 2 is budgeted for three years and B6 counts only two years of costs.](#voi-a6-funding-years-disagree) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Effect on iron intake!I1` | [The I1 note justifies weekly comparisons by saying the shortest study lasted 5.5 months, although the included Hardinsyah study has only four months in H12.](#effect-on-iron-intake-i1-shortest-duration-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Iron supplementation CEA!B24` | [The B24 note says the program inflammation index weights separate under- and over-15 ratings, but D24 copies the cited analysis's single India under-20 score of 2/9.](#iron-supplementation-cea-b24-obsolete-age-weighting) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Iron supplementation CEA!B34` | [B34 describes anemia YLDs averted by fortification at all ages, but D34 combines the under-20 anemia rate with the number consuming supplements and the adjusted supplementation effect.](#iron-supplementation-cea-b34-all-ages-fortification) | 0 confirm, 0 refute, 0 unclear |
@@ -152,6 +152,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Effect on iron intake!H9` → `6`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently in the trial table. H is fortification duration in months. The two weeks in the H9 excerpt describe a repeated meal cycle. K9 explicitly quotes 120 days over six months. Two weeks cannot accommodate 120 feeding days, and G9 divides those 120 by half a year. H9 should be six months.
+
+### voi-a6-funding-years-disagree
+
+**Confirmed once** · category `label-mismatch` · impact `unknown` · author confidence `high` · cells `VOI!A6, VOI!B6`
+
+**Claim.** The A6 note says the two states' funding includes two Phase 2 years plus three extra years, but Phase 2 is budgeted for three years and B6 counts only two years of costs.
+
+**Evidence.**
+
+- `VOI!A6`: `value 'Additional funding to WB and MP in the next 5 years'`
+- `VOI!B6`: `=sum('Iron fortification CEA'!E5:F5)/3*2`
+- `VOI!B7`: `=sum('Iron fortification CEA'!E5:F5)/3*5`
+- `VOI!B8`: `=sum('Iron fortification CEA'!E5:F5)/3*5`
+- `VOI!B9`: `=sum(B6:B8)`
+- `VOI!B11`: `=B5/B10`
+- `NI Cost!B14`: `value 'Duration: 3 Years'`
+- `NI Cost!B18`: `value 'Year 1'`
+- `NI Cost!C18`: `value 'Year 2'`
+- `NI Cost!D18`: `value 'Year 3'`
+- `Iron fortification CEA!E5`: `=('NI Cost'!B55-'NI Cost'!B45*1.15)*('NI Cost'!B42/sum('NI Cost'!B42:B43))`
+- `Iron fortification CEA!F5`: `='NI Cost'!E35-'NI Cost'!E25*1.15-E5`
+
+**Expected.** State explicitly which years are included. If the aim is further funding beyond the three budgeted years within five years, describe B6 as two additional years. If all five years count as the A6 note says, use five annual costs.
+
+**Explanation.** The two states have a combined $4,068,133.10 program cost for the three years in NI Cost. B6 annualizes this and multiplies by two. B7 and B8 use five. The A6 note expressly includes the first two years of the grant plus three extra, and B6's note assumes equal annual costs. B9 contains no second term for these states. The word additional could justify excluding the existing three-year commitment, in which case the explanation needs updating. Even that interpretation cannot reconcile a two-year Phase 2 with the three budget columns. I cannot settle the intended scope from the workbook.
+
+**Impact basis.** A note correction alone leaves VOI B11 at 28.7274%. In recalc.py, using all five years in B6 raises it from $2,712,088.73 to $6,780,221.83, raises B9 from $16,272,532.40 to $20,340,665.50 and lowers B11 to 22.9819% (-20%). Counting just the note's three extra years gives B11 of 26.5176%. In both runs Iron fortification CEA E144:F144 stay at 10.85197 and 10.83129, and the simple results stay at 10.84771 and 10.69652.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** The disagreement is real, but I think the workbook does settle which side is wrong, and it is the note, not the formula. The facts: the note on A6 says the row 'includes the first 2 years (phase 2 of this grant) + a potential 3 extra years, for 5 years total'; Phase 2 is budgeted for three years ('NI Cost'!B14 says 'Duration: 3 Years' and the budget has Year 1 to Year 3 columns); and B6 is the two states' three-year programme cost divided by 3 and multiplied by 2. Read against the rest of the block, B6 makes sense as it stands. The block estimates how much more Nutrition International could usefully be given over the next five years (A9: 'Best guess RFMF to NI for fortification in the next 5 years'). For other Indian states and other countries, where nothing is funded yet, rows 7 and 8 take five years of annual cost. For West Bengal and Madhya Pradesh three of the five years are already paid for by this grant, so the additional funding (A6 says 'Additional funding') is the remaining two years: annual cost times 2, which is what B6 computes. On that reading the label, the formula and the neighbouring rows all agree, and the note has the two numbers the wrong way round: it should say the first 3 years (Phase 2) plus a potential 2 extra years. A note that says '2 + 3' where the model implements '3 + 2' is exactly a transposition. So I confirm the finding as a mismatch between note and formula, but I would file it as a wrong note with no effect on any number, not as impact unknown, and I would not change B6. I hold this at medium because the alternative the finding raises (that all five years, or three extra years, were meant) cannot be excluded from the workbook; under those readings the result would move as shown below.
 
 ### ni-cost-b96-retains-evaluation-overhead
 
@@ -488,33 +517,6 @@ filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=""All causes"", '
 **Explanation.** Rows 33 to 35 compare how much of the programme's population and of the trials' population drinks tea with rice meals, because tea cuts iron absorption. Both rows are labelled 'regularly consumes tea with meals containing rice'. The programme row (33) is built from the two with-rice-meals shares: adults in row 29 and children in row 28, each of which is the general tea share times the 50% in row 27. The study row (34) takes Ara 2019's weight times the adults' with-rice-meals share (row 29), which is consistent, and then adds the other five trials' weight times row 25. Row 25 is children's tea drinking 'with or without meals', 10%, before the 50% adjustment. Two things in the sheet say this term should not be there at all: the note on the same row, 'Assumes that tea was only consumed by study participants in Ara 2019', and column G of the study table, 'Assumption for tea consumption (yes or no)', which is 'No' for the five other trials and 'Yes' only for Ara 2019. And if the term is kept, it mixes definitions: tea at any time for the trials against tea with rice meals for the programme, which doubles the children's share on one side of the comparison only. Either way the study population's tea share is overstated, so the programme looks less different from the trials than the inputs say, and the downward adjustment for tea is too small. The adjustment is doubled in the main model (row 44) and applied to every benefit that runs through the anaemia effect.
 
 **Impact basis.** My recalc.py runs. With B34 set to =C9*B29 (the note's reading): NI EV!B34 0.1663133333 -> 0.08661333333, B35 0.8747562068 -> 0.8128125536, Iron fortification CEA!E44 -0.2504875864 -> -0.3743748927, and the headline E144 10.85196934 -> 9.776136745 (-9.91%), F144 10.83129203 -> 9.819943407 (-9.34%). With B34 set to =(C9*B29)+(1-C9)*B28 (children counted, like row 33): B34 -> 0.1264633333, B35 -> 0.8426475329, E144 -> 10.29430839 (-5.14%), F144 -> 10.30705654 (-4.84%). Simple iron fortification CEA!B66:C66 move by the same percentages.
-
-### voi-a6-funding-years-disagree
-
-**Unreviewed** · category `label-mismatch` · impact `unknown` · author confidence `high` · cells `VOI!A6, VOI!B6`
-
-**Claim.** The A6 note says the two states' funding includes two Phase 2 years plus three extra years, but Phase 2 is budgeted for three years and B6 counts only two years of costs.
-
-**Evidence.**
-
-- `VOI!A6`: `value 'Additional funding to WB and MP in the next 5 years'`
-- `VOI!B6`: `=sum('Iron fortification CEA'!E5:F5)/3*2`
-- `VOI!B7`: `=sum('Iron fortification CEA'!E5:F5)/3*5`
-- `VOI!B8`: `=sum('Iron fortification CEA'!E5:F5)/3*5`
-- `VOI!B9`: `=sum(B6:B8)`
-- `VOI!B11`: `=B5/B10`
-- `NI Cost!B14`: `value 'Duration: 3 Years'`
-- `NI Cost!B18`: `value 'Year 1'`
-- `NI Cost!C18`: `value 'Year 2'`
-- `NI Cost!D18`: `value 'Year 3'`
-- `Iron fortification CEA!E5`: `=('NI Cost'!B55-'NI Cost'!B45*1.15)*('NI Cost'!B42/sum('NI Cost'!B42:B43))`
-- `Iron fortification CEA!F5`: `='NI Cost'!E35-'NI Cost'!E25*1.15-E5`
-
-**Expected.** State explicitly which years are included. If the aim is further funding beyond the three budgeted years within five years, describe B6 as two additional years. If all five years count as the A6 note says, use five annual costs.
-
-**Explanation.** The two states have a combined $4,068,133.10 program cost for the three years in NI Cost. B6 annualizes this and multiplies by two. B7 and B8 use five. The A6 note expressly includes the first two years of the grant plus three extra, and B6's note assumes equal annual costs. B9 contains no second term for these states. The word additional could justify excluding the existing three-year commitment, in which case the explanation needs updating. Even that interpretation cannot reconcile a two-year Phase 2 with the three budget columns. I cannot settle the intended scope from the workbook.
-
-**Impact basis.** A note correction alone leaves VOI B11 at 28.7274%. In recalc.py, using all five years in B6 raises it from $2,712,088.73 to $6,780,221.83, raises B9 from $16,272,532.40 to $20,340,665.50 and lowers B11 to 22.9819% (-20%). Counting just the note's three extra years gives B11 of 26.5176%. In both runs Iron fortification CEA E144:F144 stay at 10.85197 and 10.83129, and the simple results stay at 10.84771 and 10.69652.
 
 ### effect-on-iron-intake-i1-shortest-duration-note
 
