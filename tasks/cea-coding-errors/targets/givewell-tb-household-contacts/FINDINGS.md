@@ -11,10 +11,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Additional benefits!B21:G22` | [The 2027–32 coverage ceilings stay fixed at 72% even when the assumed maximum government initiation rate that defines them changes.](#additional-benefits-b21-fixed-initiation-ceiling) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Additional benefits!A19:A20` | [The notes on A19 and A20 say that household reach stays at 65% and initiation at 80% after handover, while the formulas use 52% reach and 72% initiation.](#additional-benefits-a19-handover-rates-overstated) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Full CEA!C44:D44` | [In 'Cost per child reached, excl. implementer non-commodity costs', the pilot total (B44) adds the net facility-based costs in row 31 to the numerator and the two state columns (C44, D44) leave them out, so the combined ](#full-cea-c44-state-columns-omit-facility-costs) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Full CEA!E38` | [The E38 note equates 20% of implementer non-commodity cost to about a quarter of total non-commodity costs, but the government share of that total is one sixth.](#full-cea-e38-government-share-of-total) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Full CEA!C196:D196` | [The sense-check 'Deaths averted per year as % of counterfactual under-5 deaths due to TB' divides by half of row 174, which is only one of the three groups of counterfactual deaths and is already an annual figure, so it ](#full-cea-c196-sense-check-divides-by-one-component) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Full CEA!B76:D77, Full CEA!B79:D80` | [Both states use the pilot-wide conditional screening probabilities, so when their prevalence or screen-positive rates differ the state counts in rows 89–95 no longer reproduce their own inputs.](#full-cea-b76-pooled-screening-applied-to-states) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Full CEA!C15:D16, Full CEA!C18:D20, Full CEA!C23:D23` | [Changing the two TPT funding shares leaves all costs with the implementer, and even entering other payers' costs directly omits them from the all-actor TPT total.](#full-cea-c15-funding-shares-unused) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Full CEA!E38` | [The E38 note equates 20% of implementer non-commodity cost to about a quarter of total non-commodity costs, but the government share of that total is one sixth.](#full-cea-e38-government-share-of-total) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Full CEA!A43` | [The label describes total TPT cost as a share of total intervention cost, but the numerator is implementer and international TPT purchases and the denominator is implementer spending plus those international purchases.](#full-cea-a43-tpt-share-scope) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -102,6 +102,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Full CEA!C44` → `=(C18+C31+C38)/C69`; `Full CEA!D44` → `=(D18+D31+D38)/D69`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently. B44 includes the state sum of row 31 whereas C44 and D44 omit it. This makes the aggregate numerator $38,183.62 larger than the sum of its parts. I agree on the inconsistency. There is also a choice of gross versus net TPT costs. If row 44 is to differ from 45 solely in excluding row 37, (row 40 minus row 37)/row 69 would include savings from row 21 in all three columns.
+
+### full-cea-e38-government-share-of-total
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Full CEA!E38`
+
+**Claim.** The E38 note equates 20% of implementer non-commodity cost to about a quarter of total non-commodity costs, but the government share of that total is one sixth.
+
+**Evidence.**
+
+- `Full CEA!A37`: `value 'Non-commodity cost to implementer'`
+- `Full CEA!B37`: `=C37+D37`
+- `Full CEA!A38`: `value 'Non-commodity cost to government'`
+- `Full CEA!E38`: `value 'Assumption (see note)'`
+- `Full CEA!C38`: `=C37*0.2`
+- `Full CEA!D38`: `=D37*0.2`
+- `Full CEA!B38`: `=C38+D38`
+- `Full CEA!C40`: `=C23+C31+C37+C38`
+
+**Expected.** Keep 20% of the NGO cost and describe it as about 17% of the two parties' combined non-commodity cost.
+
+**Explanation.** The formula in each state agrees with the first and more specific statement in E38's note. Row 40 includes both rows 37 and 38. The two together are $9,093,352.80, of which $1,515,558.80 is exactly 1/6. A quarter of total would require one third of the NGO budget. The 'roughly guess' language explains uncertainty about the parameter but not the arithmetic equivalence.
+
+**Impact basis.** The note has no numeric role. Replacing E38 text left B38 at 1515558.8, B276 at 7.573192409 and B281 at 5173.231378. For comparison, actually setting C38:D38 to a third of row 37 would move B276 to 7.399690868. The primary statement and both formulas agree, so I would change only the note.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** The note on E38 gives the government's non-commodity cost two ways and presents them as the same thing: '20% of the non-commodity cost incurred by the NGO implementing the program, or about a quarter of total non-commodity costs'. The formulas follow the first: C38 and D38 are row 37 times 0.2. I worked the second out from the stored values: the government's 1,515,558.80 against the two parties' combined 9,093,352.80 (rows 37 and 38, which is what row 40 adds) is exactly one sixth, 16.7%. A quarter of the total would need the government figure to be a third of the NGO's, not a fifth. I tried the other readings of 'total': if it means the NGO's cost alone, the share is 20%, which is the first statement again and still not a quarter; no reading of the note gives 25% from a 0.2 multiplier. So the two halves of the sentence do not agree, and since the formulas, the row label and the more exact half all say 20% of the NGO cost, the loose half is the one that is off. The finding is right to leave the numbers alone. Why only medium: the sentence opens 'We roughly guess' and says 'about', so the authors may have meant no more than 'a modest fraction', and the task does not ask for imprecise wording to be reported. I confirm it because the gap is between a sixth and a quarter, which is more than rounding, and because the second statement, taken at face value, describes an input half again as large as the one in the model (see impact_check).
 
 ### full-cea-c196-sense-check-divides-by-one-component
 
@@ -199,29 +224,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Recalc with the formulas and current shares leaves B276:D276 at 7.573192409, 8.056986588 and 7.301418937. Setting both states to 20% international and 10% government changes nothing as written. With those shares and the proposed formulas, B18:B20 move from 1183412.665, 0, 0 to 828388.8658, 236682.5331, 118341.2665. B40 stays 9767858.549. B41 falls from 8761206.665 to 8406182.866, B276:D276 become 7.745389025, 8.215017046, 7.478540206 and B281 falls from 5173.231378 to 5058.219346.
 
 **Proposed fix.** `Full CEA!C18:D18` → `=C129*C13*1.15*(1-C15-C16)`; `Full CEA!C19:D19` → `=C129*C13*1.15*C15`; `Full CEA!C20:D20` → `=C129*C13*1.15*C16`; `Full CEA!C23:D23` → `=SUM(C18:C20)-C21`
-
-### full-cea-e38-government-share-of-total
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Full CEA!E38`
-
-**Claim.** The E38 note equates 20% of implementer non-commodity cost to about a quarter of total non-commodity costs, but the government share of that total is one sixth.
-
-**Evidence.**
-
-- `Full CEA!A37`: `value 'Non-commodity cost to implementer'`
-- `Full CEA!B37`: `=C37+D37`
-- `Full CEA!A38`: `value 'Non-commodity cost to government'`
-- `Full CEA!E38`: `value 'Assumption (see note)'`
-- `Full CEA!C38`: `=C37*0.2`
-- `Full CEA!D38`: `=D37*0.2`
-- `Full CEA!B38`: `=C38+D38`
-- `Full CEA!C40`: `=C23+C31+C37+C38`
-
-**Expected.** Keep 20% of the NGO cost and describe it as about 17% of the two parties' combined non-commodity cost.
-
-**Explanation.** The formula in each state agrees with the first and more specific statement in E38's note. Row 40 includes both rows 37 and 38. The two together are $9,093,352.80, of which $1,515,558.80 is exactly 1/6. A quarter of total would require one third of the NGO budget. The 'roughly guess' language explains uncertainty about the parameter but not the arithmetic equivalence.
-
-**Impact basis.** The note has no numeric role. Replacing E38 text left B38 at 1515558.8, B276 at 7.573192409 and B281 at 5173.231378. For comparison, actually setting C38:D38 to a third of row 37 would move B276 to 7.399690868. The primary statement and both formulas agree, so I would change only the note.
 
 ### full-cea-a43-tpt-share-scope
 
