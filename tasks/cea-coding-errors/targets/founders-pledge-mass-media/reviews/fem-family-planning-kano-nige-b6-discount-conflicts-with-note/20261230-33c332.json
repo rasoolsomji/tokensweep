@@ -1,0 +1,18 @@
+{
+  "finding": "fem-family-planning-kano-nige-b6-discount-conflicts-with-note",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read rows 4 to 21 of the FEM tab. The generalisability discount is entered once, in B6, as 0.25, and trace.py shows exactly two readers: B18 (=B16*(1-B6), 'Total fewer births (with generalisability discount)') and B21 (=B20*B16*(1-B6)). The source cell beside B18, D18, says 'I am discounting by 40% from burkina faso RCT'. The stored B18 is 31,920, which is 75% of the 42,560 in B16, so the discount actually applied to the row D18 describes is 25%, not 40%. I searched the whole workbook for another place the 40% could come from or be applied: the only other 40% in the FEM tab is in the description of the audience in D4 (the share of listeners who are women of reproductive age), which enters B4 before any discount and is a different quantity; no second factor multiplies B18 or B21; and E32 says only that the result 'includes discount for generalisability' without a figure. So the note and the input contradict each other and nothing in the workbook says which is current. D6 says the author is 'uncertain about this value', which fits a value that was changed at some point without the note in D18 following, or the reverse. With no source to settle it, the finding's treatment is the one the task prescribes: transcription-error, impact unknown, effect given under each reading. I agree with it as filed.",
+  "impact_check": "My own recalc.py run with B6 set to 0.4 (the note's figure): B18 31920 -> 25536, B21 31.31908026 -> 25.05526421, B55 25.82446005 -> 20.65956804 (each -20%, as (1-0.4)/(1-0.25) = 0.8). If instead the note is the stale side, no number changes.",
+  "evidence": [
+    {"cell": "FEM Family Planning (Kano, Nige!B6", "value": 0.25},
+    {"cell": "FEM Family Planning (Kano, Nige!D18", "value": "I am discounting by 40% from burkina faso RCT"},
+    {"cell": "FEM Family Planning (Kano, Nige!B18", "formula": "=B16*(1-B6)"},
+    {"cell": "FEM Family Planning (Kano, Nige!B18", "value": 31920},
+    {"cell": "FEM Family Planning (Kano, Nige!B16", "value": 42560}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

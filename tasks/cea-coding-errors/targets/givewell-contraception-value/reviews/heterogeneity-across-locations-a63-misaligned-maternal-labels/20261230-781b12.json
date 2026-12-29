@@ -1,0 +1,21 @@
+{
+  "finding": "heterogeneity-across-locations-a63-misaligned-maternal-labels",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "This tab takes each row's label (column A) and best-guess value (column B) from the same row of Model. I listed rows 55 to 72 beside Model rows 43 to 67 and checked each pair of links. All agree except the two the finding names. Row 71: A71 is =Model!A65 and B71 is =Model!B66. Model row 65 is 'Number of unwanted births averted per year of modern contraception' (0.049) and row 66 is 'DALY loss from unwanted births' (0.1055). So the tab shows 0.1055 under the label for a count of births. That the value is the intended one is clear from how it is used: C72 multiplies it by the country's own count of unwanted births (row 28) and by units of value per DALY, and the note in T71 says the figure does not vary by country, which is true of a DALY loss per birth and not of the count. Row 63: A63 is =Model!A57 ('Maternal deaths per birth') and B63 is =Model!B55, the empty cell beside Model's section heading 'Reduction in maternal mortality due to fewer mistimed births'. The other section headings in this tab are built the same way with both cells on the heading row (row 69 reads Model row 63, row 82 reads Model row 80), so row 63 was meant to be the heading and shows a parameter name instead, with no value beside it; the death rate itself is already in row 56, which C65 uses. I found no note on either cell and no reason for the offsets. Only labels are affected, so impact none is right. (I had noticed the row 71 label myself while reviewing another finding on this tab.)",
+  "impact_check": "Both cells are labels that nothing reads; correcting the links changes no number. Stored values relied on: 'Heterogeneity across locations'!B71 = 0.1055095911 (equal to Model!B66), Model!B65 = 0.04914505053, C72 = 0.01127137566.",
+  "evidence": [
+    {"cell": "Heterogeneity across locations!A71", "formula": "=Model!A65"},
+    {"cell": "Heterogeneity across locations!B71", "formula": "=Model!B66"},
+    {"cell": "Model!A66", "value": "DALY loss from unwanted births"},
+    {"cell": "Heterogeneity across locations!C72", "formula": "=C71*C28*C70"},
+    {"cell": "Heterogeneity across locations!A63", "formula": "=Model!A57"},
+    {"cell": "Heterogeneity across locations!B63", "formula": "=Model!B55"},
+    {"cell": "Heterogeneity across locations!A82", "formula": "=Model!A80"},
+    {"cell": "Heterogeneity across locations!B82", "formula": "=Model!B80"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
