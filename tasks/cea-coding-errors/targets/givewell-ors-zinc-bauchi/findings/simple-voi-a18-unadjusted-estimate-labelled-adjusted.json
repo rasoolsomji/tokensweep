@@ -1,0 +1,57 @@
+{
+  "id": "simple-voi-a18-unadjusted-estimate-labelled-adjusted",
+  "snapshot": "329b917a40e0",
+  "unit": "simple-voi-r0001-r0030",
+  "category": "label-mismatch",
+  "cells": [
+    "Simple VOI!A18"
+  ],
+  "claim": "Row 18 of Simple VOI is labelled 'Adjusted best guess on CE of this reallocated funding (x cash)', the same words as row 13, but its values are the VOI tab's unadjusted best guess for the scenario where funding is redirected away (VOI row 55); the VOI tab applies its adjustment only in the other scenario.",
+  "evidence": [
+    {
+      "cell": "Simple VOI!A18",
+      "value": "Adjusted best guess on CE of this reallocated funding (x cash)"
+    },
+    {
+      "cell": "Simple VOI!B18",
+      "formula": "=VOI!B$55"
+    },
+    {
+      "cell": "VOI!A55",
+      "value": "Best guess on CE of this reallocated funding (x cash)"
+    },
+    {
+      "cell": "Simple VOI!B13",
+      "formula": "=VOI!B$47"
+    },
+    {
+      "cell": "VOI!A47",
+      "value": "Adjusted best guess on CE of this reallocated funding (x cash)"
+    },
+    {
+      "cell": "VOI!B47",
+      "formula": "=B45*B46"
+    },
+    {
+      "cell": "VOI!A46",
+      "value": "Adjustment for cost-effectiveness declining over time"
+    }
+  ],
+  "expected": "A18 reading 'Best guess on CE of this reallocated funding (x cash)', as the row it links to is labelled in the VOI tab.",
+  "proposed_fix": [
+    {
+      "cell": "Simple VOI!A18",
+      "value": "Best guess on CE of this reallocated funding (x cash)"
+    }
+  ],
+  "explanation": "In the VOI tab, scenario 1 (more funding to the programme) takes a best guess (row 45), multiplies it by the 90% adjustment for cost-effectiveness declining over time (row 46) and calls the result the adjusted best guess (row 47). Scenario 2 (funding redirected away) has no such step: row 55 is the best guess and row 57 uses it directly. Simple VOI restates both scenarios with the same three rows each, and the label of row 13, which correctly reads the adjusted figure in VOI row 47, is repeated on row 18, whose values are VOI!B55:D55 (4.948628762, 6.458033386 and 7.433587122 in both places). A reader of the short tab is told that the scenario 2 figure has had the decline adjustment applied when it has not. The numbers themselves agree with the VOI tab, so this is a slip in the label only.",
+  "impact": {
+    "size": "none",
+    "basis": "A label. Simple VOI!B30 already equals VOI!B89 (20.01515326 in both) and nothing reads the Simple VOI tab."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
