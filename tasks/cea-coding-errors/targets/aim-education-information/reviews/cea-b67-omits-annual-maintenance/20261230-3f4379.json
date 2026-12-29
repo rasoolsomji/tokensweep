@@ -1,0 +1,18 @@
+{
+  "finding": "cea-b67-omits-annual-maintenance",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "B67, '% of costs that are fixed', is =B8/(B8+B27*B53): ongoing annual fixed costs over those costs plus SMS spending at the break-even number of students. The model's own account of annual cost at scale has a third item. The break-even row B53 is =(B8+B12)/(B50*B49-B27), which rearranges to total annual cost = B8 + B12 + B27 x students, where B12 is the annual maintenance cost with its allowance (1,840 dollars). So the model treats maintenance as a recurring cost that does not vary with student numbers, and B67 leaves it out of both the fixed part and the total. The claim is therefore right as arithmetic: the share computed is not the fixed share of the costs the model itself uses one block higher. I considered a narrower reading under which 'fixed costs' means only the line labelled 'Ongoing annual fixed costs' (B8) and maintenance is a separate category; even then the total in the denominator should include maintenance, and the share would be 48.55%, not the 48.71% shown, so the formula is incomplete on either reading. I keep this at medium for two reasons: the cell is a side diagnostic that nothing reads, and the omitted amount is 1,840 dollars against a total of about 575,000, so the share moves by 0.16 of a percentage point, small enough that an author may have left it out knowingly. I would also call the category inconsistent-formula, not range-error, since no range is involved. No result is affected.",
+  "impact_check": "My own recalc.py runs: with B67 set to =(B8+B12)/(B8+B12+B27*B53), B67 0.4870535594 -> 0.4886900772 and B53 unchanged at 64924.13924; with maintenance added to the denominator only, B67 -> 0.4854996509. trace.py shows nothing reads B67.",
+  "evidence": [
+    {"cell": "CEA!B67", "formula": "=B8/(B8+B27*B53)"},
+    {"cell": "CEA!B53", "formula": "=(B8+B12)/(B50*B49-B27)"},
+    {"cell": "CEA!B12", "formula": "=B10*B11"},
+    {"cell": "CEA!B12", "value": 1840},
+    {"cell": "CEA!A12", "value": "Total: System delivery - Delivery (annual maintenace costs)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

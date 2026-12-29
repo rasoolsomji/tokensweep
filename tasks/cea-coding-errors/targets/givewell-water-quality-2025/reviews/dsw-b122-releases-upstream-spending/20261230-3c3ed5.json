@@ -1,0 +1,20 @@
+{
+  "finding": "dsw-b122-releases-upstream-spending",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I had read this finding before forming a view (I met it in the leads for a unit I audited), so this is a review and not an independent find; I checked it on the DSW tab. The third scenario's label says what it models: other actors' upstream costs stay the same and downstream costs shrink in proportion to the programme. Row 111 gives the share of the programme that survives, other donors' upstream spending over all upstream spending. What is created without the grant is then the surviving share of the programme's value, plus the value of the downstream spending that is released, which is the downstream amount times the share that does not survive, at the rate for government money. Row 122 has the right shape but the wrong amount: (B92*B111)+((B100*B116*10000)*(1-B111)) multiplies row 100, 'Expenditure causally upstream of our donation - other donors', by the government rate. That is the spending the scenario says stays where it is, valued at a rate that belongs to a different actor. Row 101, 'Expenditure causally downstream of our donation' (the government's costs, from row 95), is what shrinks, and trace.py shows nothing reads it at all, which is the usual mark of a formula pointed at the neighbouring row by mistake. A consistency check supports this: when no other donor is upstream (row 100 is 0, as now), nothing survives in scenario 3, so it is the same situation as scenario 4, 'the program would not exist', and the two rows should agree. As written row 122 is 0 while row 123 is 1.92 for Uganda and 12.98 for Malawi; with row 101 in place of row 100 they are equal. I found no note explaining the reference. On size: the scenario's probability (row 105) is 0, so no result changes today, and I would call this latent, not small; with a 10% weight on the scenario in Malawi the result moves by 0.7% as written and not at all once corrected (because scenarios 3 and 4 are then equivalent).",
+  "impact_check": "My own recalc.py runs on the DSW tab. With row 122 reading row 101 instead of row 100: C122 0 -> 1.924084798 and D122 0 -> 12.97715154, equal to C123 and D123; Results summary!D3 unchanged at 5.386377324. With DSW!D105 set to 0.1: as written, Results summary!D3 5.386377324 -> 5.425062455 (+0.718%); with the reference corrected it stays 5.386377324. I did not combine this with the separate repair of the cost basis in rows 120 to 123.",
+  "evidence": [
+    {"cell": "DSW!B122", "formula": "=(B92*B111)+((B100*B116*10000)*(1-B111))"},
+    {"cell": "DSW!A100", "value": "Expenditure causally upstream of our donation - other donors"},
+    {"cell": "DSW!A101", "value": "Expenditure causally downstream of our donation"},
+    {"cell": "DSW!D101", "formula": "=D95"},
+    {"cell": "DSW!D123", "formula": "=(D92*D112)+D116*D95*10000"},
+    {"cell": "DSW!D123", "value": 12.97715154},
+    {"cell": "DSW!D122", "value": 0}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
