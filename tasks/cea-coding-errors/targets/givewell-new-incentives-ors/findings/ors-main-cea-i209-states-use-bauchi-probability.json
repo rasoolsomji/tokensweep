@@ -1,0 +1,75 @@
+{
+  "id": "ors-main-cea-i209-states-use-bauchi-probability",
+  "snapshot": "1560cba359d8",
+  "unit": "ors-main-cea-r0197-r0243",
+  "category": "wrong-reference",
+  "cells": [
+    "ORS Main CEA!I208:AU208",
+    "ORS Main CEA!I209:AU209",
+    "ORS Main CEA!I220:AU220"
+  ],
+  "claim": "The expected funging loss in every state is weighted by Bauchi's scenario probabilities: rows 209 and 220 multiply by $H208 and $H219, which read Bauchi's I188 and I189, while the state cells of row 208 that should carry each state's own probability point at an empty row.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!H208",
+      "formula": "=I188"
+    },
+    {
+      "cell": "ORS Main CEA!I208",
+      "formula": "=I26"
+    },
+    {
+      "cell": "ORS Main CEA!I209",
+      "formula": "=I207*$H208"
+    },
+    {
+      "cell": "ORS Main CEA!J209",
+      "formula": "=J207*$H208"
+    },
+    {
+      "cell": "ORS Main CEA!H219",
+      "formula": "=I189"
+    },
+    {
+      "cell": "ORS Main CEA!I220",
+      "formula": "=$H219*I218"
+    },
+    {
+      "cell": "ORS Main CEA!J188",
+      "formula": "='ORS Inputs'!J130"
+    },
+    {
+      "cell": "ORS Main CEA!J190",
+      "formula": "=1-SUM(J188:J189)"
+    }
+  ],
+  "expected": "Each state's expected change should use that state's own probabilities from rows 188 and 189: row 208 as =I188 across I:AU with row 209 as =I207*I208, and likewise =I189 in row 219 with row 220 as =I219*I218 (or rows 209 and 220 reading rows 188 and 189 directly).",
+  "proposed_fix": [
+    {
+      "cell": "ORS Main CEA!I208:AU208",
+      "formula": "=I188"
+    },
+    {
+      "cell": "ORS Main CEA!I209:AU209",
+      "formula": "=I207*I208"
+    },
+    {
+      "cell": "ORS Main CEA!I219:AU219",
+      "formula": "=I189"
+    },
+    {
+      "cell": "ORS Main CEA!I220:AU220",
+      "formula": "=I219*I218"
+    }
+  ],
+  "explanation": "Rows 188 to 190 hold the probability of each counterfactual scenario for every state, pulled from ORS Inputs rows 130 and 131, which have a cell per state. Further down, each scenario block has a row 'Probability of this scenario representing the true counterfactual' (208, 219) and a row that multiplies the change in value by it (209, 220). In those probability rows only column H is right in spirit, and it reads Bauchi's column (H208 is =I188, H219 is =I189); the state cells of row 208 are =I26, =J26 and so on, a row of the cost block that is empty in the state columns, and row 219 has no state cells at all. Rows 209 and 220 then take $H208 and $H219 for every state. So each of the 39 state columns is weighted by Bauchi's probability, and a state's own entry in rows 188 and 189 reaches only row 190, the remainder, which feeds nothing that affects the result. Nothing shows today because the Inputs rows give every state the same 0.1 and 0.15. The state cells in ORS Inputs exist so that a state can differ, and when one does the model ignores it for that state, while a change to Bauchi's entry moves all 39 states.",
+  "impact": {
+    "size": "latent",
+    "basis": "No change today: every state has 0.1 and 0.15. recalc.py with 'ORS Inputs'!J130 set to 0.3 (which makes Gombe's scenario 1 probability, ORS Main CEA!J188, 0.3 and J190 0.55): as written, J209 stays -5848.489249, J242 stays -0.2259137268 and J253 stays 26.9854396. With J209 changed to =J207*J188: J209 -17545.46775, J242 -0.4172422922 and J253 20.31553002 (-24.7%). Conversely, with 'ORS Inputs'!I130 (Bauchi) set to 0.3 and the sheet as written, Gombe's J188 stays 0.1 yet J209 becomes -17545.46775 and J253 20.31553002. (Because the state cells of Inputs row 130 chain to one another, setting J130 also changes other states' entries in row 188; the comparison above is for Gombe's column only.)"
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
