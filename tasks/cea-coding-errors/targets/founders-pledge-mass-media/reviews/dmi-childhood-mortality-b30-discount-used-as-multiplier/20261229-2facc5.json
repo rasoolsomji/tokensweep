@@ -1,0 +1,37 @@
+{
+  "finding": "dmi-childhood-mortality-b30-discount-used-as-multiplier",
+  "verdict": "unclear",
+  "confidence": "high",
+  "reasoning": "The two conventions really differ. Setting a discount to zero would normally leave the underlying deaths intact, yet B30=0 eliminates all deaths averted. The analogy to B23 and FEM B6 is suggestive. But E30 discusses selection into care, and 20% could be the relative mortality risk of the additional patients. E27:E29 compare treatment efficacy for a given case with disability relief, which says nothing about the severity mix of these patients. All three disease blocks use the same factor. Neither the subjective estimate nor another calculation states the intended retained share. I would ask the author to specify it before inverting this multiplier.",
+  "impact_check": "recalc with B30=0 changes B62 from 382.266959 to 0 and B88 from 3.374445595 to 0.543552449. Substituting 1-B30 at the original input in all three death rows gives 1529.067836 deaths averted and B88 of 11.86712503 (+252%), leaving illness B61 unchanged at 4641.933076. This verifies the sensitivity, but cannot establish which convention was intended.",
+  "evidence": [
+    {
+      "cell": "DMI childhood mortality!B30",
+      "value": 0.2
+    },
+    {
+      "cell": "DMI childhood mortality!E30",
+      "value": "I think it is plausible that the most ill children would have been more likely to get medical care even w/o intervention (aka perhaps the children newly getting treatment due to intervention are systematically more likely to not have severe illness)"
+    },
+    {
+      "cell": "DMI childhood mortality!B38",
+      "formula": "=B36*B6*B27*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B45",
+      "formula": "=B43*B10*B29*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B52",
+      "formula": "=B50*B14*B27*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B62",
+      "formula": "=(B45+B52+B38)*(1-B23)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
