@@ -26,12 +26,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Uncertainty analysis!P101` | [P101 describes the best guess as the mean of the two anxiety disability weights on Comparisons to other outcomes, but those average 0.08150576 and the model deliberately uses 0.10.](#uncertainty-analysis-p101-misstates-anxiety-average) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Benefits for existing childrenf!B14, Benefits for existing c` | [The alternative method works out the value 'per averted unwanted birth' from a household that is smaller by the lifetime number of births averted by contraception (0.79), not by one birth, and then multiplies by births a](#benefits-for-existing-childrenf-b14-lifetime-births-per-birth) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Model!A28` | [Model row 28 is labelled 'Annual under-20 mortality rate in low-income countries' but B28 holds 0.9002, the share of children who survive to age 20 (one minus twenty years of the annual rate); the label is repeated by fo](#model-a28-survival-labelled-mortality) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Model!A53` | [The A53 subtotal label enumerates unwanted births and abortions but omits the miscarriage contribution included in B53 and named in A43.](#model-a53-omits-miscarriages) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Uncertainty analysis!B67:O67` | [Every sensitivity calculation keeps 75% of the 30% adverse outcome increment for mistimed births, while Model B69 explicitly retains 60% after a 40% reduction.](#uncertainty-analysis-b67-mistimed-birth-adjustment) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Maternal morbidity!C3` | [The disability weight for postpartum anemia is the average of the two cells holding the weights for mild and moderate anxiety disorder.](#maternal-morbidity-c3-anemia-uses-anxiety-weights) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `SMC CEA w reduced resources!C14` | [C14 divides by a typed 0.8 where its neighbour B14 divides by the share entered in row 13, so the share entered for the sensitivity column in C13 is read by nothing and a change to row 13 reaches column B only.](#smc-cea-w-reduced-resources-c14-types-share) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Maternal mortality calculations!C11, Model!C47, Uncertainty ` | [The mortality ratio is described as World Bank alone in C11 and as IHME plus UN IGME 2022 in the two model notes, but all three use the average of IHME 2021 and the 2020 interagency maternal estimate in World Development](#maternal-mortality-calculations-c11-ratio-source-mismatch) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Income effects!C46` | [C46 describes an effect on class size, while A46 and the use of B46 as the divisor in B48 identify the measured outcome as lifetime fertility.](#income-effects-c46-class-size-versus-fertility) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Model!A53` | [The A53 subtotal label enumerates unwanted births and abortions but omits the miscarriage contribution included in B53 and named in A43.](#model-a53-omits-miscarriages) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -584,6 +584,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently while reconciling the household and surviving-child deductions. In Heterogeneity B14 the annual input is multiplied by 20 and B41 takes the complement for survival. Model B28 already takes that complement and B30 multiplies the child count by it directly. The annual rate is 0.00499, the modeled cumulative mortality 0.0998 and the factor shown is survival 0.9002. The same label reaches Uncertainty A30 and the SMC tab. I find no reason to change the survival factor itself.
 
+### model-a53-omits-miscarriages
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Model!A53`
+
+**Claim.** The A53 subtotal label enumerates unwanted births and abortions but omits the miscarriage contribution included in B53 and named in A43.
+
+**Evidence.**
+
+- `Model!A43`: `value 'Reduction in maternal mortality due to fewer unwanted births, miscarriages, and abortions'`
+- `Model!A53`: `value 'Units of value from less maternal mortality due to fewer unwanted births and abortions per year of modern contraception'`
+- `Model!B53`: `=B52*B51`
+- `Model!B51`: `=B13*B48+B49*B10+B50*B11`
+- `Model!A11`: `value 'Number of miscarriages averted per year of modern contraception'`
+- `Model!B11`: `value 0.04212432903`
+- `Model!A50`: `value 'Maternal deaths per miscarriage'`
+- `Model!B50`: `='Maternal mortality calculations'!B33`
+- `Uncertainty analysis!A51`: `=Model!A53`
+- `Heterogeneity across locations!A61`: `=Model!A53`
+
+**Expected.** Include miscarriages alongside unwanted births and abortions in the label, consistent with the section heading.
+
+**Explanation.** This is the subtotal for all three outcomes. B51 adds the number of miscarriages averted times the mortality risk per miscarriage to the other two terms. That term contributes 0.04212432903 times 0.000704058291, or 9.61% of the total deaths in B51. The section heading names all three and A46 separately identifies miscarriages. The shortened label also propagates to the uncertainty and location tables. I would retain all three terms.
+
+**Impact basis.** Changing A53 as text in recalc.py leaves B51 at 0.0003086182748, B53 at 0.03857728435, Model B106 at 0.699701628 and B120/B121 at 7.0040203/3.50201015.
+
+**Proposed fix.** `Model!A53` → `Units of value from lower maternal mortality due to fewer unwanted births, miscarriages and abortions per year of modern contraception`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** The facts are right. The section is headed 'Reduction in maternal mortality due to fewer unwanted births, miscarriages, and abortions' (A43). Its deaths-averted row, B51, adds three terms: unwanted births times deaths per birth, abortions times deaths per abortion, and miscarriages times deaths per miscarriage (=B13*B48+B49*B10+B50*B11). B53 values all three (=B52*B51). The label on B53 names only two of them: 'due to fewer unwanted births and abortions'. So the label is narrower than the number it sits on and narrower than its own section heading. I worked out how much of the number the unnamed part is, from the stored inputs: miscarriages contribute 9.6% of the deaths in B51 (unwanted births 49.3%, abortions 41.1%), so about a tenth of the value in B53 is not covered by its label. The same label is carried into two other tabs by link ('Uncertainty analysis'!A51 and 'Heterogeneity across locations'!A61), where the rows also include miscarriages. I looked for a reason the label might be deliberately narrow, such as miscarriages being zeroed out, and there is none: the term is live. What keeps me at medium is the task's line between a label that misleads and one that is merely imprecise. This one is an abbreviation of the heading above it, and no reader would be led to a wrong number; but it does misstate what the row contains, the correction is three words, and the authors would agree to it, so I think it falls just on the reportable side. Impact none is right.
+
 ### uncertainty-analysis-b67-mistimed-birth-adjustment
 
 **Unreviewed** · category `inconsistent-formula` · impact `moderate` · author confidence `medium` · cells `Uncertainty analysis!B67:O67`
@@ -748,31 +777,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** The text says the program effect being averaged is on class size. A46 says lifetime fertility and B48 divides an income gain by B46 to get the gain per reduction in the number of children. B50 then uses unwanted births averted per year. The parallel Miller branch also divides by a fertility effect. Even if class size defines the two subgroups, the model uses births per woman as the denominator. The snapshot lacks Table 6 itself, so I am identifying the misleading description of the calculation only and cannot verify the underlying study values.
 
 **Impact basis.** A text clarification in C46 left B48 at 0.07711961342 and B50 at 0.003790047299 in recalc.py. Model B106, B120 and B121 stayed at 0.699701628, 7.0040203 and 3.50201015, and location results were unchanged.
-
-### model-a53-omits-miscarriages
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Model!A53`
-
-**Claim.** The A53 subtotal label enumerates unwanted births and abortions but omits the miscarriage contribution included in B53 and named in A43.
-
-**Evidence.**
-
-- `Model!A43`: `value 'Reduction in maternal mortality due to fewer unwanted births, miscarriages, and abortions'`
-- `Model!A53`: `value 'Units of value from less maternal mortality due to fewer unwanted births and abortions per year of modern contraception'`
-- `Model!B53`: `=B52*B51`
-- `Model!B51`: `=B13*B48+B49*B10+B50*B11`
-- `Model!A11`: `value 'Number of miscarriages averted per year of modern contraception'`
-- `Model!B11`: `value 0.04212432903`
-- `Model!A50`: `value 'Maternal deaths per miscarriage'`
-- `Model!B50`: `='Maternal mortality calculations'!B33`
-- `Uncertainty analysis!A51`: `=Model!A53`
-- `Heterogeneity across locations!A61`: `=Model!A53`
-
-**Expected.** Include miscarriages alongside unwanted births and abortions in the label, consistent with the section heading.
-
-**Explanation.** This is the subtotal for all three outcomes. B51 adds the number of miscarriages averted times the mortality risk per miscarriage to the other two terms. That term contributes 0.04212432903 times 0.000704058291, or 9.61% of the total deaths in B51. The section heading names all three and A46 separately identifies miscarriages. The shortened label also propagates to the uncertainty and location tables. I would retain all three terms.
-
-**Impact basis.** Changing A53 as text in recalc.py leaves B51 at 0.0003086182748, B53 at 0.03857728435, Model B106 at 0.699701628 and B120/B121 at 7.0040203/3.50201015.
-
-**Proposed fix.** `Model!A53` → `Units of value from lower maternal mortality due to fewer unwanted births, miscarriages and abortions per year of modern contraception`
 
