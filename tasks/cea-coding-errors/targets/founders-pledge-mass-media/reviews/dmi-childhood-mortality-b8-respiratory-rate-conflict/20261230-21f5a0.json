@@ -1,0 +1,17 @@
+{
+  "finding": "dmi-childhood-mortality-b8-respiratory-rate-conflict",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B8 is the share of children under five who suffer a lower respiratory infection in a year, entered as 0.0023 (0.23%). Its source cell says the figure is from a DHS graph, 'Divided by two since it is 15% in the 2 years prior to interview'. Fifteen percent divided by two is 7.5%, or 0.075: more than thirty times the value entered. No rounding or change of unit bridges 0.075 and 0.0023, so the value and its own note contradict each other, which is the claim. I checked that nothing rescales B8 before it is used: B41 multiplies it directly by the 480,000 children reached, giving 1,104 cases a year. The source PDF is not in the snapshot and whence.py has nothing to match, so the workbook cannot say which side is right, and the finding's treatment (transcription-error, impact unknown, both readings given) is the one the task prescribes. One observation that may help whoever follows this up, without settling it: taking the note at its word would not obviously be right either. With 7.5% of children infected each year and the tab's death rate of 20% for these infections (B10), the model would have 1.5% of all under-fives dying of respiratory infection every year, which is very high; so the value may have been lowered deliberately from another source and the note left behind, or the two inputs may both need a look. That is a judgement about plausibility, not something I can show from the workbook.",
+  "impact_check": "My own recalc.py run with B8 set to 0.075 (the note's figure): B41 1104 -> 36000, B45 19.2096 -> 626.4, B62 382.266959 -> 807.300239, B88 3.374445595 -> 6.564350723 (+94.5%). If the note is the stale side, no number changes.",
+  "evidence": [
+    {"cell": "DMI childhood mortality!B8", "value": 0.0023},
+    {"cell": "DMI childhood mortality!D8", "value": "DHS Graph 8 (note it's in French). Divided by two since it is 15% in the 2 years prior to interview"},
+    {"cell": "DMI childhood mortality!B41", "formula": "=B19*B8"},
+    {"cell": "DMI childhood mortality!B10", "value": 0.2}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

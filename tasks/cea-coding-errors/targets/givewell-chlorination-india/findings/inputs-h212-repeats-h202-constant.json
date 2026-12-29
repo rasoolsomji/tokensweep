@@ -1,0 +1,29 @@
+{
+  "id": "inputs-h212-repeats-h202-constant",
+  "snapshot": "66df6ab248a4",
+  "unit": "inputs-r0211-r0249",
+  "category": "hardcoded-value",
+  "cells": ["Inputs!H212"],
+  "claim": "The pooled mortality reduction from the Kremer et al. meta-analysis is entered twice under the same label, in Inputs!H202 for the under-five calculation and again in H212 for the over-five calculation; H212 retypes the constant (=1-0.884705298860644) instead of reading H202, so a revision of the estimate in H202 would change under-five deaths and leave over-five deaths on the old figure.",
+  "evidence": [
+    {"cell": "Inputs!E202", "value": "Reduction in all-cause mortality for children under age 5 receiving water chlorination in Kremer et al. 2022 meta-analysis"},
+    {"cell": "Inputs!H202", "formula": "=1-0.884705298860644"},
+    {"cell": "Inputs!E212", "value": "Reduction in all-cause mortality for children under age 5 receiving water chlorination in Kremer et al. 2022 meta-analysis"},
+    {"cell": "Inputs!H212", "formula": "=1-0.884705298860644"},
+    {"cell": "Inputs!H223", "formula": "=$H$208"},
+    {"cell": "ILC benefits!G20", "formula": "=Inputs!H212"},
+    {"cell": "ILC benefits!H23", "formula": "=$G$20*(1+H21)*(1+H22)"}
+  ],
+  "expected": "H212 reading H202, as H223 reads H208 where the income section reuses the mortality section's internal validity adjustment.",
+  "proposed_fix": [{"cell": "Inputs!H212", "formula": "=H202"}],
+  "explanation": "The Inputs tab is organised by benefit: mortality among children under five (rows 201 to 209), mortality among people over five (rows 211 to 214), morbidity, and income. The over-five section starts from the same trial result as the under-five section and then scales it down with its own adjustments, so its first row, E212, carries the under-five section's label word for word and H212 holds the same number as H202. But it holds it as a second typed copy of the constant, not as a reference. Where the tab reuses another section's value elsewhere it links: H223 is =$H$208 and H224 is built from $H$208. ILC benefits takes the over-five figure from H212 (G20, used in row 23) and the under-five figure from H202, so the two halves of the mortality benefit depend on two separately typed copies of one estimate. They are equal today, and both match the cited pooled relative risk, so nothing is wrong yet. The estimate is the model's central effect size, exactly the kind of input that gets revised, and a revision made in the first place a reader finds it (row 202) would silently reach only the under-five half. I show the size of that below. Another agent left this as a handoff for these rows without filing; I had noted it independently from the unit before reading the handoff.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: H212 and H202 are both 0.1152947011. Test with recalc.py, raising Inputs!H202 to 0.15: as the workbook stands H212 stays 0.1152947011, 'ILC benefits'!H23 (over-five mortality reduction, Andhra Pradesh) stays 0.032070204 and Main CEA!H6 goes from 21.63925431 to 24.74263145; with H212 set to =H202 the same change takes H212 to 0.15, 'ILC benefits'!H23 to 0.04172377874 and Main CEA!H6 to 30.03601. So the workbook as it stands would register about three eighths of the change (+3.10 of the +8.40) and lose the rest."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

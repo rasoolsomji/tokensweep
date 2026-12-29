@@ -1,0 +1,20 @@
+{
+  "finding": "sensitivity-analysis-o33-ghana-rows-shifted",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I set the Ghana columns (O to Q) beside the DRC columns (L to N) for rows 30 to 40 and compared each reference with the row's label. Down to row 32 the two blocks behave alike: each row reads the Confidence intervals row one above it. From row 33 the layouts of the two tabs part company, because Confidence intervals has headings and gaps that Sensitivity analysis does not, and the DRC block follows the parameters across the gap: row 33 reads Confidence intervals row 34 (over-five mortality), row 34 reads row 35 (development), row 35 reads row 38 (additional benefits), row 36 reads row 39 (grantee factors), row 38 reads row 40 (funging), and rows 37, 39 and 40 (leverage, moral weight, benchmark) are taken from Simple CEA and Main CEA. The labels in column E follow the same pattern ('Sensitivity analysis'!E35 is ='Confidence intervals'!E38). The Ghana block does none of this. It simply continues one row at a time: P33 reads V32, P34 reads V33, and so on to P40 reading V39. So from row 33 on every Ghana cell reads a row that belongs to a different parameter or to a blank or heading line: the row labelled as the over-five mortality adjustment reads an empty row, 'additional program benefits' reads the over-five mortality row, and the moral weight and the benchmark, which are constants in every other block, read the additional-benefits and grantee adjustments. This is a block filled down without the jumps the other blocks have, not a choice. The Ghana columns already show #N/A for a separate reason (the README notes that the Ghana columns of Confidence intervals do not resolve), so the mis-references are masked today, and nothing reads these cells; 'none' is the right size. Repairing the lookup alone would unmask wrong numbers, so the two need fixing together, as the finding says.",
+  "impact_check": "The Ghana cells are display cells with no readers (trace.py on P35 and P39 shows none), and they show #N/A or blanks today, so no number depends on them. I checked the references by reading the formulas of both blocks, not by recalculation.",
+  "evidence": [
+    {"cell": "Sensitivity analysis!E35", "formula": "='Confidence intervals'!E38"},
+    {"cell": "Sensitivity analysis!M35", "formula": "='Confidence intervals'!M38"},
+    {"cell": "Sensitivity analysis!P35", "formula": "='Confidence intervals'!V34"},
+    {"cell": "Sensitivity analysis!M39", "formula": "='Simple CEA'!$H$21"},
+    {"cell": "Sensitivity analysis!P39", "formula": "='Confidence intervals'!V38"},
+    {"cell": "Sensitivity analysis!P33", "formula": "='Confidence intervals'!V32"},
+    {"cell": "Confidence intervals!E34", "value": "Adjustment to account for mortalities averted among people age 5 and older"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "finding": "inputs-e218-label-says-mortality",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing the unit that contains the cell (inputs-r0211-r0249), before looking at the filed findings; my model also wrote the finding, so this is a repeat find and not a second opinion. Row 218 sits in the section headed 'Morbidity reduction due to water chlorination' (C216), directly under the morbidity effect size in row 217. Its label, though, reads 'Internal validity adjustment for the effect of water chlorination on mortality among children under five', which is word for word the label of row 208 in the under-five mortality section. The two rows hold different values (-25% in H208, -10% in H218), so row 218 is not a repeat of row 208, and its use confirms what it is: 'ILC benefits'!G33 reads it and row 35 there multiplies the morbidity reduction by one plus it, in the block 'Morbidity reduction among all ages'. Nothing in the mortality calculation reads H218. So the value is the internal validity adjustment for morbidity and the label was copied from row 208 without being changed. No number is affected.",
+  "impact_check": "Label only. Stored values and formulas relied on: Inputs!H208 = -0.24906270032827, Inputs!H218 = -0.1, 'ILC benefits'!G33 is =Inputs!H218 and 'ILC benefits'!H35 is =$G$32*(1+$G$33)*(1+H34).",
+  "evidence": [
+    {"cell": "Inputs!E218", "value": "Internal validity adjustment for the effect of water chlorination on mortality among children under five"},
+    {"cell": "Inputs!E208", "value": "Internal validity adjustment for the effect of water chlorination on mortality among children under five"},
+    {"cell": "Inputs!H218", "value": -0.1},
+    {"cell": "ILC benefits!G33", "formula": "=Inputs!H218"},
+    {"cell": "ILC benefits!H35", "formula": "=$G$32*(1+$G$33)*(1+H34)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
