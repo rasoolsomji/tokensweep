@@ -1,0 +1,100 @@
+{
+  "id": "cea-a96-upside-called-downside",
+  "snapshot": "329b917a40e0",
+  "unit": "cea-r0052-r0103",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!A96",
+    "No_leverage_CEA!A96",
+    "No_funging_CEA!A96",
+    "VOI_Priors_CEA!A97",
+    "VOI_Priors_Bauchi!A97"
+  ],
+  "claim": "The result labelled as following downside adjustments is the estimate after adding the benefits of three excluded effects, with no downside adjustment at this step.",
+  "evidence": [
+    {
+      "cell": "CEA!A96",
+      "value": "Cost-effectiveness in multiples of cash transfers, after downside adjustments"
+    },
+    {
+      "cell": "CEA!B89",
+      "formula": "=B87/(335/100000)"
+    },
+    {
+      "cell": "CEA!B92",
+      "formula": "=SUM('Adjustments for excluded effect'!$I:$I)"
+    },
+    {
+      "cell": "CEA!B94",
+      "formula": "=B86*(1+B92)"
+    },
+    {
+      "cell": "CEA!B95",
+      "formula": "=B94/B32"
+    },
+    {
+      "cell": "CEA!B96",
+      "formula": "=B95/(335/100000)"
+    },
+    {
+      "cell": "Simple CEA!A20",
+      "value": "Excluded effects"
+    },
+    {
+      "cell": "Simple CEA!B20",
+      "formula": "=1+CEA!B92"
+    },
+    {
+      "cell": "Adjustments for excluded effect!A17",
+      "value": "Diarrhea morbidity"
+    },
+    {
+      "cell": "Adjustments for excluded effect!I17",
+      "value": 0.001842536212
+    },
+    {
+      "cell": "Adjustments for excluded effect!A18",
+      "value": "Higher quality of treatment for other illnesses"
+    },
+    {
+      "cell": "Adjustments for excluded effect!I18",
+      "value": 0.0015
+    },
+    {
+      "cell": "Adjustments for excluded effect!A19",
+      "value": "Other morbidity effects (respiratory infections)"
+    },
+    {
+      "cell": "Adjustments for excluded effect!I19",
+      "value": 0.001381902159
+    },
+    {
+      "cell": "No_leverage_CEA!A96",
+      "value": "Cost-effectiveness in multiples of cash transfers, after downside adjustments"
+    },
+    {
+      "cell": "No_funging_CEA!A96",
+      "value": "Cost-effectiveness in multiples of cash transfers, after downside adjustments"
+    },
+    {
+      "cell": "VOI_Priors_CEA!A97",
+      "value": "Cost-effectiveness in multiples of cash transfers, after downside adjustments"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!A97",
+      "value": "Cost-effectiveness in multiples of cash transfers, after downside adjustments"
+    }
+  ],
+  "expected": "Call it cost-effectiveness in multiples of cash transfers after the adjustment for excluded effects.",
+  "proposed_fix": [],
+  "explanation": "Rows 89 and 96 use the same spending and cash denominators. Between them the only change is multiplication by one plus the sum of column I. The three terms all represent additional benefits from morbidity reduction and better treatment. They raise the estimate by 0.47244%. The validity discounts are already in the earlier result. Simple CEA row 20 identifies the same factor as excluded effects. The text could mislead someone comparing these estimates into thinking risks were deducted here. The same step has the same label on the four model copies.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing the text leaves CEA!B158:C158 at 15.724885 and 21.305677 and VOI!B89 at 20.015153. In a diagnostic recalc.py run zeroing only CEA!B92:C92, row 96 falls from 16.95403 and 23.08677 to 16.87431 and 22.97821, exactly row 89."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

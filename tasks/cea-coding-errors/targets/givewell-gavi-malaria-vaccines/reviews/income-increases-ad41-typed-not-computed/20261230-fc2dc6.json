@@ -1,0 +1,45 @@
+{
+  "finding": "income-increases-ad41-typed-not-computed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The group case totals can require a different aggregation method from the country columns. But once those totals are fixed, every case here gets the same income coefficient and the same log-to-value conversion. Summing before or after that multiplication makes no difference. AD39 calculates the discounted amount and has no reader, while CEA reads the typed AD41. I tested an extra year of delay: at 4% the conversion should fall by a factor of 1/1.04 even if the underlying case counts are frozen.",
+  "impact_check": "Restoring =AD39*$H40 in recalc.py reproduces AD41 to 0.00001 and leaves CEA!H5 at 10.38130652. At Inputs!H148=16, AD39 falls to 38,767.63895 but AD41 remains 58,167.07568 as written. With the formula it falls to 55,929.88045 as predicted. CEA!AD5 then moves from 5.085784 to 5.007387, H5 from 10.296883 to 10.294421 and H61 from 4275.247 to 4275.467 relative to the same delayed case without the fix.",
+  "evidence": [
+    {
+      "cell": "Income increases!H30",
+      "formula": "=Inputs!H148"
+    },
+    {
+      "cell": "Income increases!H32",
+      "formula": "=H29/(1+H31)^H30"
+    },
+    {
+      "cell": "Income increases!AD37",
+      "formula": "=$H$36*AD24"
+    },
+    {
+      "cell": "Income increases!AD39",
+      "formula": "=sum(AD37:AD38)"
+    },
+    {
+      "cell": "Income increases!AC41",
+      "formula": "=AC39*$H40"
+    },
+    {
+      "cell": "Income increases!AD41",
+      "value": 58167.07568
+    },
+    {
+      "cell": "Income increases!AE41",
+      "formula": "=AE39*$H40"
+    },
+    {
+      "cell": "CEA!AD45",
+      "formula": "='Income increases'!AD41"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "cea-a98-philanthropy-funging-note",
+  "snapshot": "329b917a40e0",
+  "unit": "cea-r0052-r0103",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!A98",
+    "No_leverage_CEA!A98",
+    "VOI_Priors_CEA!A99",
+    "VOI_Priors_Bauchi!A99"
+  ],
+  "claim": "The note says other philanthropic spending is included like charity costs and is never leveraged or funged, but the model explicitly counts both replacement by and additional spending from other philanthropic actors.",
+  "evidence": [
+    {
+      "cell": "CEA!A98",
+      "value": "Leverage/Funging adjustment"
+    },
+    {
+      "cell": "CEA!A101",
+      "value": "Other philanthropic actors"
+    },
+    {
+      "cell": "CEA!B32",
+      "formula": "=B31+B29"
+    },
+    {
+      "cell": "CEA!B103",
+      "formula": "=sum(B100:B102)"
+    },
+    {
+      "cell": "CEA!A115",
+      "value": "Scenario 2: Other philanthropic actors would replace philanthropic costs"
+    },
+    {
+      "cell": "CEA!B115",
+      "value": 0.05
+    },
+    {
+      "cell": "CEA!B130",
+      "formula": "=-sum(B100)*B120"
+    },
+    {
+      "cell": "CEA!B135",
+      "formula": "=B101"
+    },
+    {
+      "cell": "CEA!B140",
+      "formula": "=(B$114*B125)+(B$115*B130)+(B$116*B135)"
+    },
+    {
+      "cell": "CEA!B140",
+      "value": -220107.5
+    },
+    {
+      "cell": "CEA!B146",
+      "formula": "=B111"
+    },
+    {
+      "cell": "CEA!B150",
+      "formula": "=(PRODUCT(B143,B95)-(SUMPRODUCT(B146:B148,B140:B142)))"
+    },
+    {
+      "cell": "No_leverage_CEA!B115",
+      "value": 0.05
+    },
+    {
+      "cell": "VOI_Priors_CEA!A116",
+      "value": "Scenario 2: Other philanthropic actors would replace philanthropic costs"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B116",
+      "value": 0.05
+    },
+    {
+      "cell": "VOI_Priors_CEA!B141",
+      "formula": "=(B$115*B126)+(B$116*B131)+(B$117*B136)"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B116",
+      "value": 0.05
+    }
+  ],
+  "expected": "Explain the separate roles of other philanthropic actors in scenarios 2 and 3, distinguishing the rate borrowed from the Global Fund from the identity of the hypothetical funder.",
+  "proposed_fix": [],
+  "explanation": "I checked the suggested Global Fund exception. The note on A111 uses its value as a proxy and explicitly contemplates other funders. A115 and A120 describe other organizations replacing this grant, and the 5% probability puts −$220,107.50 into B140. The A116 note also explicitly describes leveraging philanthropic costs. Even reading A98 as referring only to actual cofunding does not work. B101 enters B135 and then B140 and B150, while the cost denominator B32 contains only NGO and government costs. This concerns the instructions for how to account for the money in the note, distinct from the scope of the rate heading A109. The no-funging scenario is deliberately switched off and is excluded here.",
+  "impact": {
+    "size": "none",
+    "basis": "The note needs clarification only. CEA!B158:C158 stay at 15.724885 and 21.305677 and VOI!B89 at 20.015153. To test the note's accounting rule I temporarily set CEA!B101 to $100,000 alone in recalc.py. B32 stayed at $4,402,150, while B140 changed to −$130,107.50, B150 from −18,126.47 to −14,400.83 and B158 to 15.977519."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
