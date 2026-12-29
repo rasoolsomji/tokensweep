@@ -16,6 +16,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `DSW_long term!B23:D23, DSW_long term!B50:D50, DSW_long term!` | [The internal validity adjustments in the DSW tabs (rows 6, 23 and 50) read columns B to D of 'Internal validity adjustment', which are headed ILC Kenya, ILC Uganda and ILC Malawi; the columns built for this programme, E ](#dsw-long-term-b23-reads-ilc-columns) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | none | `Adherence adjustments!B64, Adherence adjustments!B91` | [The notes on B64 and B91 say the DHS-based counterfactual uses 'the self-report bias adjustment derived from DSW data', but both formulas multiply by the row 'Adjustment for self-report bias, DHS' (B62, B89), which is =$](#adherence-adjustments-b64-note-names-dsw-bias) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `DSW 2022 to 2023 estimates as o!B157:D157` | [The notes on B157:D157 give Grant size!E36, D36 and C36 of the 2021 cost workbook as the source of these cells, but the cells are =(64723380/77416486)*B156 (GiveWell's 84% share of projected 2022 to 2023 costs); the cite](#dsw-2022-to-2023-estimates-as-o-b157-source-notes-carried-over) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `DSW estimates as of 2022!A30, DSW 2022 to 2023 estimates as ` | [The DSW sheets label the diarrhea relative risk as a relative risk reduction, although the reduction is one minus the displayed number.](#dsw-estimates-as-of-2022-a30-risk-called-reduction) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `DSW_long term!A33, DSW!A33, DSW 2022 to 2023 estimates!A33` | [The note on row 33 (relative risk for diarrhea episodes) says the value is the effect size from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias, but the row now holds 0.737, built on the 0.69 that 'Mo](#dsw-long-term-a33-note-cites-clasen-2015) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `External validity adjustment!A15, External validity adjustme` | [The notes on the dispenser (DSW) adherence adjustments say adherence 'is higher for DSW than the trials', and the two Malawi cells carry the note written for in-line chlorination ('higher for ILC'), but all three DSW adj](#external-validity-adjustment-a15-note-says-higher) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Adherence adjustments!A89` | [The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.](#adherence-adjustments-a89-describes-two-estimate-average) | 1 confirm, 0 refute, 0 unclear |
@@ -24,7 +25,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `Adherence adjustments!A121` | [A121 says counterfactual chlorine coverage has already been subtracted, but B121 is the weighted intervention-arm coverage before subtraction.](#adherence-adjustments-a121-gross-chlorine-coverage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `DSW!A21, DSW_long term!A21, DSW 2022 to 2023 estimates!A21` | [The note on row 21 (relative risk of all-cause mortality, over-5s) says the value is the publication bias-corrected odds ratio reported in the Kremer et al. meta-analysis, but row 21 copies row 5, which is GiveWell's own](#dsw-a21-note-describes-kremer-value) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `DSW!A3, DSW_long term!A3, DSW 2022 to 2023 estimates!A3` | [The note on A3 (percent of population under 5) gives the GBD 2019 comparison figures as 14.0% for Uganda and 17.2% for Malawi; the population data it links give 17.2% for Uganda and 14.0% for Malawi, so the two countries](#dsw-a3-note-swaps-uganda-malawi) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `DSW estimates as of 2022!A30, DSW 2022 to 2023 estimates as ` | [The DSW sheets label the diarrhea relative risk as a relative risk reduction, although the reduction is one minus the displayed number.](#dsw-estimates-as-of-2022-a30-risk-called-reduction) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -276,6 +276,40 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The three cited country cells could help locate the numerator indirectly because G36 totals C36:F36. But none gives the ratio, the denominator or the country-specific 2022–23 costs. The exact same E36, D36 and C36 references in the earlier full-grant tab do match its rounded values. I traced C157 to 12,019,292 of projected costs, and whence identifies the two constants as rounded G36 and G13 from the source named in the notes. The calculation implements the A157 explanation. Replace the country references with the two total references and a pointer to row 156.
 
+### dsw-estimates-as-of-2022-a30-risk-called-reduction
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `DSW estimates as of 2022!A30, DSW 2022 to 2023 estimates as o!A30, DSW_May22 grant (lower-bound)!A30, DSW_May22 grant!A30, DSW_long term (lower-bound)!A30, DSW 2022 to 2023 estimates!A33, DSW!A33, DSW_long term!A33`
+
+**Claim.** The DSW sheets label the diarrhea relative risk as a relative risk reduction, although the reduction is one minus the displayed number.
+
+**Evidence.**
+
+- `DSW estimates as of 2022!A30`: `value 'Relative risk reduction for diarrhea episodes '`
+- `DSW estimates as of 2022!B30`: `value 0.805`
+- `DSW estimates as of 2022!B31`: `value 0.9`
+- `DSW estimates as of 2022!B32`: `value 0.48857662609562`
+- `DSW estimates as of 2022!B33`: `value 0.0857451978797813`
+- `DSW 2022 to 2023 estimates as o!A30`: `value 'Relative risk reduction for diarrhea episodes '`
+- `DSW 2022 to 2023 estimates as o!B30`: `value 0.805`
+- `DSW_long term!A33`: `value 'Relative risk reduction for diarrhea episodes '`
+- `DSW_long term!B33`: `='Morbidity effect size'!B7`
+- `DSW_long term!B33`: `value 0.737173913`
+- `DSW_long term!B36`: `=(1-B33)*B34*B35`
+- `DSW_long term!B37`: `=B32*(1-B33)*B34*B35`
+- `DSW_May22 grant!A30`: `value 'Relative risk reduction for diarrhea episodes '`
+- `DSW_May22 grant!B30`: `='Morbidity effect size'!B7`
+- `DSW_May22 grant!B33`: `=(1-B30)*B31*B32`
+- `Morbidity effect size!A7`: `value 'Diarrhea RR adjusted for self-report bias'`
+- `Morbidity effect size!B7`: `=1-((1-B3)*B6)`
+
+**Expected.** Use 'Relative risk for diarrhea episodes' on the eight rows. Keep the numbers and the downstream formulas.
+
+**Explanation.** I checked this wording while reviewing dsw-long-term-a33-note-cites-clasen-2015. That record flags the citation and mentions the wording in passing. The label problem predates the citation change and also affects the two frozen sheets where the original citation still fits. In both frozen versions B30 is 0.805. B33 is exactly (1 − 0.805) × 0.9 × 0.48857662609562 = 0.0857452. Reading the label literally would give about 0.354. The six linked tabs use the same convention with updated values. The source calls B7 an adjusted RR and the consumers explicitly subtract it from one, so 0.73717 implies a 26.28% reduction. Changing the data to a reduction would invert the effect twice.
+
+**Impact basis.** In recalc, relabeling all eight rows kept DSW estimates as of 2022 B33 at 0.08574519788 and DSW_long term B36 at 0.1272799293. Results summary E3, E4, E7, E37 and E41 stayed at 5.275528027, 5.85702974, 8376.540718, 1916.627852 and 2339.348156, respectively. The text labels do not participate in the calculations.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I checked the row in one frozen tab and four linked ones. In every case the cell under the label 'Relative risk reduction for diarrhea episodes' holds a relative risk, and the row below it treats it as one by subtracting it from 1. Frozen tab ('DSW estimates as of 2022'): B30 = 0.805, and the stored 'Implied reduction in morbidity' in B33, 0.0857452, is (1 - 0.805) x 0.9 x 0.48857662609562 to the last digit; if 0.805 were a reduction the product would be 0.354. Linked tabs: 'DSW_long term'!B33, DSW!B33 and 'DSW 2022 to 2023 estimates'!B33 are ='Morbidity effect size'!B7, and their row 36 is =(1-B33)*B34*B35; 'DSW_May22 grant'!B30 reads the same cell and its B33 is =(1-B30)*B31*B32. The cell they read is itself labelled a relative risk: 'Morbidity effect size'!A7 is 'Diarrhea RR adjusted for self-report bias', built in B7 as =1-((1-B3)*B6) from 'Diarrhea relative risk with chlorination' (0.69). So the source cell, the value and the formulas that use it all agree that the number is the risk remaining (about 0.74), and only the label says 'reduction' (which would be about 0.26). A reader taking the label at its word would think chlorination removes three quarters of diarrhoea episodes when the model assumes one quarter. I looked for a note that redefines the term and found none. The formulas are right, so label-mismatch with impact none is the correct filing; I did not open the three other tabs the finding lists, which it says follow the same pattern.
+
 ### dsw-long-term-a33-note-cites-clasen-2015
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `DSW_long term!A33, DSW!A33, DSW 2022 to 2023 estimates!A33`
@@ -509,36 +543,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Row 3 holds the under-5 share of the population taken from Evidence Action's survey (12.55%, 13.62%, 13.7%; these match Program_calcs!B12:D12 of the cited workbook, sources/1LmUUtZbCH). Its note adds, for comparison: 'For reference: 2019 GBD data say 12.8% for Kenya, 14.0% for Uganda, and 17.2% for Malawi', and says the GBD data were 'Copied into this spreadsheet', linking sources/1MsFXeSfBx. In that workbook's Data tab (both sexes, 2019, population) Uganda has 7,089,749.82 under-5s (L78) out of 41,117,856.2 (L99, all ages), which is 17.2%; Malawi has 2,586,010.81 (L40) out of 18,442,238.5 (L61), which is 14.0%; Kenya has 6,416,042.78 (L2) out of 50,227,709.4 (L23), 12.8%, as the note says. So the Kenya figure is right and the other two are attached to the wrong country. I checked that I had the right rows with lookup.py (country, age group 'Under 5' and 'All Ages', sex 'both') and against Baseline mortality!F50:G50 of the model, whose 5-14 populations for Uganda and Malawi equal the sums of the 5-9 and 10-14 rows of the same data. The swap matters to a reader because the note exists to show how far the survey figure is from GBD: for Uganda the model uses 13.6% and the note suggests GBD is close (14.0%), when the linked data say 17.2%; for Malawi the model uses 13.7% and the note suggests a large gap (17.2%) when the data say 14.0%. Row 44, in my unit, takes the under-5 share for development effects from row 3 (=B3) under a note citing the GBD 2019 population data, which is how I came to check the comparison. The same note text is on A3 of DSW_long term and DSW 2022 to 2023 estimates (and on the hidden legacy tabs and the two copies of the 2022 model, and in the 2022 public model, sources/1dxRfhPnTB). No value is affected: the typed shares in row 3 are the survey figures the note says they are.
 
 **Impact basis.** Only the text of a note is wrong. The values in B3:D3 match their cited survey source and no formula reads the GBD figures quoted in the note, so no number in the workbook can change.
-
-### dsw-estimates-as-of-2022-a30-risk-called-reduction
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `DSW estimates as of 2022!A30, DSW 2022 to 2023 estimates as o!A30, DSW_May22 grant (lower-bound)!A30, DSW_May22 grant!A30, DSW_long term (lower-bound)!A30, DSW 2022 to 2023 estimates!A33, DSW!A33, DSW_long term!A33`
-
-**Claim.** The DSW sheets label the diarrhea relative risk as a relative risk reduction, although the reduction is one minus the displayed number.
-
-**Evidence.**
-
-- `DSW estimates as of 2022!A30`: `value 'Relative risk reduction for diarrhea episodes '`
-- `DSW estimates as of 2022!B30`: `value 0.805`
-- `DSW estimates as of 2022!B31`: `value 0.9`
-- `DSW estimates as of 2022!B32`: `value 0.48857662609562`
-- `DSW estimates as of 2022!B33`: `value 0.0857451978797813`
-- `DSW 2022 to 2023 estimates as o!A30`: `value 'Relative risk reduction for diarrhea episodes '`
-- `DSW 2022 to 2023 estimates as o!B30`: `value 0.805`
-- `DSW_long term!A33`: `value 'Relative risk reduction for diarrhea episodes '`
-- `DSW_long term!B33`: `='Morbidity effect size'!B7`
-- `DSW_long term!B33`: `value 0.737173913`
-- `DSW_long term!B36`: `=(1-B33)*B34*B35`
-- `DSW_long term!B37`: `=B32*(1-B33)*B34*B35`
-- `DSW_May22 grant!A30`: `value 'Relative risk reduction for diarrhea episodes '`
-- `DSW_May22 grant!B30`: `='Morbidity effect size'!B7`
-- `DSW_May22 grant!B33`: `=(1-B30)*B31*B32`
-- `Morbidity effect size!A7`: `value 'Diarrhea RR adjusted for self-report bias'`
-- `Morbidity effect size!B7`: `=1-((1-B3)*B6)`
-
-**Expected.** Use 'Relative risk for diarrhea episodes' on the eight rows. Keep the numbers and the downstream formulas.
-
-**Explanation.** I checked this wording while reviewing dsw-long-term-a33-note-cites-clasen-2015. That record flags the citation and mentions the wording in passing. The label problem predates the citation change and also affects the two frozen sheets where the original citation still fits. In both frozen versions B30 is 0.805. B33 is exactly (1 − 0.805) × 0.9 × 0.48857662609562 = 0.0857452. Reading the label literally would give about 0.354. The six linked tabs use the same convention with updated values. The source calls B7 an adjusted RR and the consumers explicitly subtract it from one, so 0.73717 implies a 26.28% reduction. Changing the data to a reduction would invert the effect twice.
-
-**Impact basis.** In recalc, relabeling all eight rows kept DSW estimates as of 2022 B33 at 0.08574519788 and DSW_long term B36 at 0.1272799293. Results summary E3, E4, E7, E37 and E41 stayed at 5.275528027, 5.85702974, 8376.540718, 1916.627852 and 2339.348156, respectively. The text labels do not participate in the calculations.
 
