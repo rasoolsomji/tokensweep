@@ -1,0 +1,37 @@
+{
+  "finding": "smc-cea-w-reduced-resources-c14-types-share",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I followed the calculation through C19, C45 and C46. The C1 note identifies the resource adjustment as the sensitivity being tested. Its effect enters through C42. The mortality scaling above it should therefore work identically in both columns. The cited SMC Simple CEA I29 gives 0.7961869933 for Burkina Faso, consistent with rounding to 0.8 on both sides. That explains the level but not the decision to bypass the explicit C13 assumption, which has no other reader.",
+  "impact_check": "With C14=C12/C13 at current inputs, C14 stayed 95150.74473 and C46 stayed 0.02233266284. Setting both row 13 assumptions to 0.70 in recalc raised B14 to 108743.7083 but left C14 at 95150.74473. C46 rose to 0.14454108. With the proposed link the two totals matched at 108743.7083 and C46 was 0.01954107998. Model B106 was 0.699701628 throughout.",
+  "evidence": [
+    {
+      "cell": "SMC CEA w reduced resources!C13",
+      "value": 0.8
+    },
+    {
+      "cell": "SMC CEA w reduced resources!B14",
+      "formula": "=B12/B13"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C14",
+      "formula": "=C12/0.8"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C19",
+      "formula": "=C14*C15*C16*C17*C18"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C45",
+      "formula": "=sum(C19,C42)"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C46",
+      "formula": "=1-C45/B45"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

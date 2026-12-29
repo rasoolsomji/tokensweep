@@ -1,0 +1,109 @@
+{
+  "id": "program-costs-e12-counts-device-years",
+  "snapshot": "66df6ab248a4",
+  "unit": "program-reach-r0039-r0087",
+  "category": "label-mismatch",
+  "cells": [
+    "Program costs!E12:E13"
+  ],
+  "claim": "The two rows labelled cumulative device installations sum five annual stocks or their reach equivalents, so they report device-years rather than the number of devices installed.",
+  "evidence": [
+    {
+      "cell": "Program costs!E12",
+      "value": "Cumulative number of ILC device installations over grant period, Evidence Action estimate"
+    },
+    {
+      "cell": "Program costs!H12",
+      "formula": "=sum('Program reach'!I45:M46)"
+    },
+    {
+      "cell": "Program costs!E13",
+      "value": "Cumulative number of ILC device installations over grant period, GiveWell estimate"
+    },
+    {
+      "cell": "Program costs!H13",
+      "formula": "=sum('Program reach'!I51:M51)/'Program reach'!I13+sum('Program reach'!I52:M52)/'Program reach'!J13"
+    },
+    {
+      "cell": "Program costs!H14",
+      "formula": "=H13/H12-1"
+    },
+    {
+      "cell": "Program reach!E45",
+      "value": "Cumulative number of ILC device installations by end of year, Andhra Pradesh"
+    },
+    {
+      "cell": "Program reach!E46",
+      "value": "Cumulative number of ILC device installations by end of year, Madhya Pradesh"
+    },
+    {
+      "cell": "Program reach!M45",
+      "value": 4272
+    },
+    {
+      "cell": "Program reach!M46",
+      "value": 9224
+    },
+    {
+      "cell": "Program reach!M49",
+      "formula": "=L49"
+    },
+    {
+      "cell": "Program reach!M50",
+      "formula": "=L50"
+    },
+    {
+      "cell": "Program reach!I51",
+      "formula": "=min(I49*$I$13,I43)"
+    },
+    {
+      "cell": "Program reach!I52",
+      "formula": "=min(I50*$J$13,I44)"
+    },
+    {
+      "cell": "Inputs!E54",
+      "value": "Cumulative number of ILC device installations by end of year 4"
+    },
+    {
+      "cell": "Inputs!E55",
+      "value": "Cumulative number of ILC device installations by end of year 5, assuming no follow-up grant"
+    },
+    {
+      "cell": "Inputs!I54",
+      "value": 4272
+    },
+    {
+      "cell": "Inputs!I55",
+      "value": 4272
+    },
+    {
+      "cell": "Inputs!J54",
+      "value": 9224
+    },
+    {
+      "cell": "Inputs!J55",
+      "value": 9224
+    }
+  ],
+  "expected": "Describe H12 as the sum of annual installed device counts and H13 as the corresponding device-years implied by capped reach.",
+  "proposed_fix": [
+    {
+      "cell": "Program costs!E12",
+      "value": "Device-years based on annual year-end installation totals, Evidence Action estimate"
+    },
+    {
+      "cell": "Program costs!E13",
+      "value": "Equivalent device-years based on capped annual reach, GiveWell estimate"
+    }
+  ],
+  "explanation": "I found this by tracing the device and reach series into the budget adjustment. Inputs rows 51–55 are cumulative by year-end. The same 4,272 and 9,224 devices appear in both years four and five. The two states together end year five with 13,496 devices, yet H12 adds all five snapshots and displays 35,751. H13 divides each state's summed annual reach by its people per device, so it is also a sum over years and additionally reflects the coverage cap. The adjusted installation stocks at the end of year five are 3,204 and 6,918, far below H13. Both sides of H14 use a common exposure basis and its label describes lower reach. This supports clarifying the labels without changing the adjustment.",
+  "impact": {
+    "size": "none",
+    "basis": "Recalc with the two labels changed left H12 at 35751, H13 at 25812.8482 and H14 at -0.2779824844. Main CEA H6 remained 21.63925431. The cost calculation uses the numeric cells."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
