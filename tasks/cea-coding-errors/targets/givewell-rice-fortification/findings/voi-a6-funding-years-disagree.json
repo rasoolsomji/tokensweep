@@ -1,0 +1,73 @@
+{
+  "id": "voi-a6-funding-years-disagree",
+  "snapshot": "fe3176cec114",
+  "unit": "voi-r0001-r0011",
+  "category": "label-mismatch",
+  "cells": [
+    "VOI!A6",
+    "VOI!B6"
+  ],
+  "claim": "The A6 note says the two states' funding includes two Phase 2 years plus three extra years, but Phase 2 is budgeted for three years and B6 counts only two years of costs.",
+  "evidence": [
+    {
+      "cell": "VOI!A6",
+      "value": "Additional funding to WB and MP in the next 5 years"
+    },
+    {
+      "cell": "VOI!B6",
+      "formula": "=sum('Iron fortification CEA'!E5:F5)/3*2"
+    },
+    {
+      "cell": "VOI!B7",
+      "formula": "=sum('Iron fortification CEA'!E5:F5)/3*5"
+    },
+    {
+      "cell": "VOI!B8",
+      "formula": "=sum('Iron fortification CEA'!E5:F5)/3*5"
+    },
+    {
+      "cell": "VOI!B9",
+      "formula": "=sum(B6:B8)"
+    },
+    {
+      "cell": "VOI!B11",
+      "formula": "=B5/B10"
+    },
+    {
+      "cell": "NI Cost!B14",
+      "value": "Duration: 3 Years"
+    },
+    {
+      "cell": "NI Cost!B18",
+      "value": "Year 1"
+    },
+    {
+      "cell": "NI Cost!C18",
+      "value": "Year 2"
+    },
+    {
+      "cell": "NI Cost!D18",
+      "value": "Year 3"
+    },
+    {
+      "cell": "Iron fortification CEA!E5",
+      "formula": "=('NI Cost'!B55-'NI Cost'!B45*1.15)*('NI Cost'!B42/sum('NI Cost'!B42:B43))"
+    },
+    {
+      "cell": "Iron fortification CEA!F5",
+      "formula": "='NI Cost'!E35-'NI Cost'!E25*1.15-E5"
+    }
+  ],
+  "expected": "State explicitly which years are included. If the aim is further funding beyond the three budgeted years within five years, describe B6 as two additional years. If all five years count as the A6 note says, use five annual costs.",
+  "proposed_fix": [],
+  "explanation": "The two states have a combined $4,068,133.10 program cost for the three years in NI Cost. B6 annualizes this and multiplies by two. B7 and B8 use five. The A6 note expressly includes the first two years of the grant plus three extra, and B6's note assumes equal annual costs. B9 contains no second term for these states. The word additional could justify excluding the existing three-year commitment, in which case the explanation needs updating. Even that interpretation cannot reconcile a two-year Phase 2 with the three budget columns. I cannot settle the intended scope from the workbook.",
+  "impact": {
+    "size": "unknown",
+    "basis": "A note correction alone leaves VOI B11 at 28.7274%. In recalc.py, using all five years in B6 raises it from $2,712,088.73 to $6,780,221.83, raises B9 from $16,272,532.40 to $20,340,665.50 and lowers B11 to 22.9819% (-20%). Counting just the note's three extra years gives B11 of 26.5176%. In both runs Iron fortification CEA E144:F144 stay at 10.85197 and 10.83129, and the simple results stay at 10.84771 and 10.69652."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
