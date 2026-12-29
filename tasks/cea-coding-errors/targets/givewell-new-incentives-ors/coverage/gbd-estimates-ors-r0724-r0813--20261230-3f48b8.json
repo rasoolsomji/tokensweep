@@ -1,0 +1,21 @@
+{
+  "unit": "gbd-estimates-ors-r0724-r0813",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "Rows 724 to 813 hold the last two rows of the calculated block in B:I and 90 rows each of two pasted GBD tables (probability of death in AG:AN, deaths under age 5 in BA:BJ). The two formulas, I724 (Yobe) and I725 (Zamfara): recomputed each from the deaths table as post-neonatal diarrhoea deaths over post-neonatal all-cause deaths and got the stored 0.2687116014 and 0.3052488565; their block (rows 688 to 725) has one row for each of the 38 locations of the deaths table and one formula pattern throughout, and the heading in H says what the formula computes. The data rows, with a read-only script over the snapshot's cell file: in both tables every row of the unit has lower <= value <= upper and the expected year and measure tags, and no key (location, cause, sex, age) is repeated anywhere in either table. In the deaths table the unit's rows form 18 complete location-and-cause groups (lower respiratory infections for Osun to Zamfara, measles for Abia to Delta), and in each the four age bands add to the 'Under 5' row to within 5 parts in ten billion. Compared all 720 cells of AG:AN and all 900 cells of BA:BJ in these rows with the same rows of the 'GBD estimates' tab of the September 2024 New Incentives model (sources/1QMxEUilbd, columns B:I and K:T): every cell is identical, so the tables are that tab pasted at the same row numbers. The same comparison over the whole of both tables (rows 4 to 1714) found one difference, BH1714, which is not data: an unlabelled formula under the table giving Bauchi's post-neonatal share of deaths, read by nothing I could find.",
+  "not_checked": "The GBD figures against IHME's own releases (the tab describes some as preliminary and unpublished). Whether any model formula uses the causes in these rows: the lookups in the view of ORS Inputs name only 'Diarrheal diseases' and 'Rotavirus', and these rows hold measles, meningitis and lower respiratory infections, so I believe they are carried over unused, but I did not trace every whole-column FILTER.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "GBD estimates_ORS!E724:E725",
+      "suspicion": "The age in column E is spelled 'Post neonatal' while the deaths table spells it 'Post Neonatal', so the FILTER in column I might match nothing.",
+      "why_dismissed": "The stored results equal my recomputation from the 'Post Neonatal' rows, and recalc.py reproduces every formula in the workbook; the comparison is not case-sensitive in Google Sheets."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For a pasted data block like this one, comparing it wholesale with the source tab it came from settled nearly everything; compare.py takes two ranges in the same target, and a form that takes a range in a sources/ folder would have saved writing a script. new.py again left agent.model and agent.harness empty with --model given.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

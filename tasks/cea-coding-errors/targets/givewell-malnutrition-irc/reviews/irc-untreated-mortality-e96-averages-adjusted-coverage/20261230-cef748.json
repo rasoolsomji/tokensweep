@@ -1,0 +1,29 @@
+{
+  "finding": "irc-untreated-mortality-e96-averages-adjusted-coverage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read rows 96 to 99 of 'IRC Untreated mortality' and their notes. Each of the three other Somali districts holds its SAM coverage as baseline plus expected increase written out in the cell: E97 is 15.1% + 30%, E98 is 0.4% + 30%, E99 is 25.1% + 15%. Banadir's E96 is =AVERAGE(E97:E99) + 30%, so it averages the three figures after their increases (45.1%, 30.4%, 40.1%) and then adds 30 points again, giving the stored 68.53%. The note on E96 says something else: Banadir had too few SAM cases for a coverage estimate, 'so we use an average of the other districts as a baseline', and the same note puts Banadir with Galgadud and Mudug as districts expected to gain about as much as Burkina Faso, the 30 points. Baseline plus increase by that description is the mean of 15.1%, 0.4% and 25.1% plus 30 points, 43.53%. As written, Banadir's expected coverage is higher than that of every district it is modelled on, although the note gives no reason for it to gain more. The increase has been counted twice, and the proposed formula is the natural correction. I see no innocent reading: an average of 'the other districts' after the program would be a forecast, not the baseline the note describes, and would not then need a further 30 points.",
+  "impact_check": "Agree with small. Reproduced with recalc.py using the proposed formula: E96 0.6853333333 to 0.4353333333, F96 0.000944 to 0.001694, K96 (Somalia's untreated SAM prevalence, read by D35) 0.00852614596 to 0.008566612641 (+0.475%), 'IRC Main CEA'!D74 5.169274915 to 5.168655144 (-0.012%), with the other columns of row 74 moving by less than 0.001% and Simple CEA!F35 8.10997583 to 8.109883298. The effect is small because Banadir carries 770 of the households that weight the Somali average, against 6,265, 3,531 and 3,705 for the other three districts.",
+  "evidence": [
+    {
+      "cell": "IRC Untreated mortality!E96",
+      "formula": "=AVERAGE(E97:E99) + 30%"
+    },
+    {
+      "cell": "IRC Untreated mortality!E97",
+      "formula": "=15.1% + 30%"
+    },
+    {
+      "cell": "IRC Untreated mortality!E99",
+      "formula": "=25.1% +15%"
+    },
+    {
+      "cell": "IRC Untreated mortality!I96",
+      "value": 770
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
