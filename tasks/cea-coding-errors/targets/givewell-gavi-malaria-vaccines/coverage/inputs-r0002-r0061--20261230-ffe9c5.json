@@ -1,0 +1,31 @@
+{
+  "unit": "inputs-r0002-r0061",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "All 761 formula cells and the typed inputs of rows 2 to 61. Every formula row holds one pattern across the 28 country columns (column AD, 'Other eligible countries', is typed throughout, as the README says). Coverage lookups (rows 9 to 25): read each formula's key against the headings of the tab it searches (GW Estimates columns E, F, G, M and N are Penta1, Penta2, Penta3, Measles1 and Measles2; the IHME key is country, region, year and vaccine in the order the lookup joins them; the WHO key likewise, with the country name used for both country and region because that tab has no region column), then recomputed every lookup for all 28 countries with a read-only script over the snapshot's cell files: 364 values, each equal to the stored one, including the dashes for Gambia and Guinea-Bissau where GiveWell has no estimate and the typed dash for the Central African Republic's second measles dose, which the WHO table lacks. Row 46 (Gavi status, typed) agrees with the workbook's Gavi status tab for all 28 countries. Weights (rows 28 to 30) switch on the dash in row 9 and add to 1. Costs (rows 44 to 61): cost per dose and co-financing per dose are the budget and co-financing over doses; the note on E48 adds up to the typed 0.56 (0.50 + 0.04 + 0.02); the budget rows apply the 5.5% indirect rate of the note on E58 and share the 15 million of research cost by budget, and the totals bear this out (H61 less H59 is exactly 15,000,000). AC52, the one formula among typed co-financing figures, has a note saying it is a best guess.",
+  "not_checked": "The typed Gavi figures in rows 44, 51 and 52, which come from unpublished Gavi documents (the README says so). The guessed adjustments in rows 33 and 36 to 38. The 2025 figures in the data tabs against IHME and WHO themselves.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!AD53:AD54",
+      "suspicion": "Two handoffs: column AD holds typed numbers where the country columns hold arithmetic or links (AD28:AD30, AD33, AD36:AD38, AD53:AD54).",
+      "why_dismissed": "Tested: each typed value equals what its neighbours' formula would give (AD53 is AD51 over AD44, 3.912266524; AD54 is AD52 over AD44, 0.2732101007; AD33 and AD36:AD38 equal column H; AD28:AD30 are 1, 0, 0 as the formulas give for a column with an estimate in row 9). With H36 changed to -0.1, AD36 stays -0.2; but linking AD36 to H36 in the same run still leaves CEA!AD5 at 5.085784443, because the later steps for this column are typed as well. The README describes column AD as built this way on purpose, and two findings already cover the cells whose typed values feed totals (inputs-ad5-typed-not-pulled, inputs-ad57-group-budget-typed), so I add neither a finding nor a review."
+    },
+    {
+      "cells": "Inputs!AC52",
+      "suspicion": "Nigeria's co-financing is a formula, 3.25 dollars times doses, among typed figures, and at 3.25 a dose is far above the other countries' (Angola's is 1.26).",
+      "why_dismissed": "The note on AC52 says it is a best guess made because Gavi gave no estimate for Nigeria. Acknowledged in the workbook."
+    },
+    {
+      "cells": "Inputs!I22:AK25",
+      "suspicion": "The WHO lookups join column C twice.",
+      "why_dismissed": "Deliberate: the key is built from the country row and the subnational row, which hold the same name, and the WHO table has one name column; the join order (name, name, year, vaccine) matches on both sides."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Recomputing array-style INDEX/MATCH lookups from the cell files was straightforward and checked 364 cells in one pass. The README's statement that recalc.py reproduces the formulas outside the two cut-down tabs covers the arithmetic, but not whether each lookup asks for the right thing, which is what the script checked.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
