@@ -1,0 +1,19 @@
+{
+  "unit": "subnational-burden-adjustment-r0001-r0029",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "The whole tab: 28 country rows with four formula columns (E, G, I, J) and four typed ones (C, D, F, H). Read the formulas (one pattern per column in every row, none typed over): E looks up the transition phase from Inputs row 46 by country name; G is 'Yes' when the share in high-burden areas is 50% or less; I and J turn the category in H into the mortality and incidence adjustments (-10%/-5% at scale, -20%/-10% not at scale, -10%/-5% not yet introduced, otherwise 0). Tabulated all 28 rows and checked the typed columns against each other and against the rules in the header notes: C and D agree in every row ('0 HMBAs' with 0, 'Yes' with a positive share); G follows D in every row; H follows E and F in 27 rows and not in Sudan's (filed). Followed the results to their readers: Inputs rows 103 and 108 look columns I and J up by country name.",
+  "not_checked": "The typed shares in column D and the scale figures in column F come from unpublished Malaria Atlas Project and Gavi data, and the write-up behind the categories is not in sources/. recalc.py does not recompute the FILTER in column E, so I relied on its stored results.",
+  "findings": ["subnational-burden-adjustment-h26-sudan-not-adjusted"],
+  "leads_dismissed": [
+    {"cells": "Subnational burden adjustment!G2:G29", "suspicion": "The note says countries with less than 50% of their population in high-burden areas are adjusted; the formula tests for more than 50%, so a country at exactly 50% would be adjusted.", "why_dismissed": "No country is at 50%; a boundary case with no effect."},
+    {"cells": "Subnational burden adjustment!F2, F12, F23", "suspicion": "Three countries have no scale figure.", "why_dismissed": "Two of them are not Initial Self-Financing, so the figure is not needed, and the third (Gambia) is categorised as not yet introduced, which is what a missing figure means."},
+    {"cells": "Subnational burden adjustment!I12:J12", "suspicion": "A country whose rollout has not begun gets the same adjustment as one at scale (-10%/-5%), smaller than one part-way through (-20%/-10%).", "why_dismissed": "The sizes of the adjustments are the authors' judgement, explained in a write-up I could not read."}
+  ],
+  "handoffs": [],
+  "feedback": "trace.py reports no readers for columns I and J of this tab, because the cells that read them (Inputs rows 103 and 108) do so through FILTER, which the tools do not parse. A finding's impact could be missed that way; I found the readers by searching the cells file for the tab's name.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
