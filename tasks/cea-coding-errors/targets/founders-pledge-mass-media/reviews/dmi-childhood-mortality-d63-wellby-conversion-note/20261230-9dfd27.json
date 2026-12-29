@@ -1,0 +1,17 @@
+{
+  "finding": "dmi-childhood-mortality-d63-wellby-conversion-note",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I searched every tab's cells for 3.6 and 3.7. The conversion from DALYs to WELLBYs is typed as 3.7 in all six formulas that use it (FEM B30, B39 and B49; DMI B63, B74 and B84), and the three FEM cells that describe it (D30, E39, E49) all say 'Using 1 DALY = 3.7 WELLBY conversion'. DMI D63 is the only place in the workbook where 3.6 appears, and it sits beside a formula that multiplies by 3.7. I looked for an innocent reading: 3.6 is not a rounding of anything in row 63 (the deaths are valued separately at 234, so the DALY multiplier is not a blend), no other note explains a different rate for this tab, and the two later DMI scenarios use 3.7 for the same quantity. D63 and FEM E39 and E49 link to the same document, so they describe one conversion. The value side agrees with everything else in the workbook, so the note is the stale side, and label-mismatch with impact none is the right filing. The cited document is not in sources/, so I could not check which figure it gives; if it said 3.6 the slip would be in the six formulas instead, which is why I give the effect of that reading below, but nothing in the workbook supports it.",
+  "impact_check": "recalc.py --watch gives B63 = 106625.6208 and B88 = 3.374445595; D63 is text that no formula reads, so correcting it changes neither. Under the other reading (the note right, the formula wrong), setting B63 to =(B61*3.6)+(B62*234) moves B63 to 106161.4275 (-0.435%) and B88 to 3.367077569 (-0.218%).",
+  "evidence": [
+    {"cell": "DMI childhood mortality!D63", "value": "Using 1 DALY = 3.6 WELLBY conversion"},
+    {"cell": "DMI childhood mortality!B63", "formula": "=(B61*3.7)+(B62*234)"},
+    {"cell": "FEM Family Planning (Kano, Nige!E39", "value": "Using 1 DALY = 3.7 WELLBY conversion"},
+    {"cell": "FEM Family Planning (Kano, Nige!B39", "formula": "=((B37+B38)*3.7)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

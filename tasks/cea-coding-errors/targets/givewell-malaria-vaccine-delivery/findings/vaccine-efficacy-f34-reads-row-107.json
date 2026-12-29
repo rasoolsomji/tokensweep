@@ -1,0 +1,62 @@
+{
+  "id": "vaccine-efficacy-f34-reads-row-107",
+  "snapshot": "16baacf0cc30",
+  "unit": "vaccine-efficacy-r0002-r0046",
+  "category": "wrong-reference",
+  "cells": [
+    "Vaccine efficacy!F34:G34",
+    "Vaccine efficacy!I34:M34"
+  ],
+  "claim": "In row 34 (R21 efficacy, 4-6 months after the primary series) the label in E and the value in H read Inputs row 106, but the unit, type and country cells (F34:G34, I34:M34) read Inputs row 107, the 10-12 month row.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!E34",
+      "formula": "=Inputs!E106"
+    },
+    {
+      "cell": "Vaccine efficacy!H34",
+      "formula": "=Inputs!H106"
+    },
+    {
+      "cell": "Vaccine efficacy!F34",
+      "formula": "=Inputs!F107"
+    },
+    {
+      "cell": "Vaccine efficacy!G34",
+      "formula": "=Inputs!G107"
+    },
+    {
+      "cell": "Vaccine efficacy!I34",
+      "formula": "=Inputs!I107"
+    },
+    {
+      "cell": "Vaccine efficacy!F33",
+      "formula": "=Inputs!F105"
+    },
+    {
+      "cell": "Inputs!E107",
+      "value": "Efficacy of R21 vaccine against multiple episodes of clinical malaria, 10–12 months after primary series, standard sites"
+    }
+  ],
+  "expected": "Every cell of row 34 reading Inputs row 106, as every cell of row 33 reads Inputs row 105.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine efficacy!F34:G34",
+      "formula": "=Inputs!F106"
+    },
+    {
+      "cell": "Vaccine efficacy!I34:M34",
+      "formula": "=Inputs!I106"
+    }
+  ],
+  "explanation": "Rows 26 to 34 mirror rows of the Inputs tab cell by cell: each of E to H (and I to M in rows 33 and 34) is a formula into the same Inputs row. Row 34 is the one exception: E34 and H34 read row 106 (R21, 4-6 months, 0.68), while F34, G34 and I34:M34 read row 107 (R21, 10-12 months). Row 107 is not otherwise brought into this tab, and trace.py shows that nothing reads Inputs!H107, so the row is not being mirrored on purpose; the seven cells look like a fill that was left pointing one row down when row 34 was set to the 4-6 month figure. The sister model targets/givewell-gavi-malaria-vaccines has the same row ('Vaccine efficacy' row 32) with E, F, G and H all reading one Inputs row (132). There is no note on the row. Today Inputs rows 106 and 107 hold the same text in these columns ('%', 'input', '-'), so the cells display what they should; the number in H34, which rows 57 onward use, reads the right row.",
+  "impact": {
+    "size": "none",
+    "basis": "The seven cells are text ('%', 'input', '-') and trace.py lists no reader for them (checked I34). Inputs rows 106 and 107 hold identical text in columns F, G and I:M, so the proposed fix changes nothing displayed and no number."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

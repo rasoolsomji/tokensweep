@@ -1,0 +1,73 @@
+{
+  "id": "vaccine-efficacy-h8-reads-cost-rows",
+  "snapshot": "16baacf0cc30",
+  "unit": "vaccine-efficacy-r0002-r0046",
+  "category": "wrong-reference",
+  "cells": [
+    "Vaccine efficacy!H8:H10"
+  ],
+  "claim": "The 'Overall' cells of the three dose-share rows (H8:H10) are formulas into Inputs rows 24 to 26, which are the cost-per-dose rows, not typed dashes like H11 and the other not-applicable cells of the tab.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy!H8",
+      "formula": "=Inputs!H24"
+    },
+    {
+      "cell": "Vaccine efficacy!H9",
+      "formula": "=Inputs!H25"
+    },
+    {
+      "cell": "Vaccine efficacy!H10",
+      "formula": "=Inputs!H26"
+    },
+    {
+      "cell": "Vaccine efficacy!H11",
+      "value": "-"
+    },
+    {
+      "cell": "Inputs!E24",
+      "value": "Costs per dose of vaccine"
+    },
+    {
+      "cell": "Inputs!E25",
+      "value": "Cost per dose paid by countries with Gavi accelerated transition status"
+    },
+    {
+      "cell": "Inputs!E26",
+      "value": "Cost per dose paid by countries with Gavi initial self-financing status"
+    },
+    {
+      "cell": "Inputs!H24",
+      "value": "-"
+    },
+    {
+      "cell": "Vaccine efficacy!I8",
+      "formula": "='Children vaccinated'!I22"
+    }
+  ],
+  "expected": "A typed dash in each of H8:H10, as in H11: these rows have no overall value.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine efficacy!H8",
+      "value": "-"
+    },
+    {
+      "cell": "Vaccine efficacy!H9",
+      "value": "-"
+    },
+    {
+      "cell": "Vaccine efficacy!H10",
+      "value": "-"
+    }
+  ],
+  "explanation": "Rows 8 to 11 hold, per country, the share of vaccinated children who go on to each dose; columns I to M read 'Children vaccinated' rows 22 to 25. Column H ('Overall') does not apply, and in row 11 it is a typed dash. In rows 8 to 10 it is instead a formula into Inputs!H24, H25 and H26, whose rows are 'Costs per dose of vaccine' and the two 'Cost per dose paid by countries...' rows; H8 and H10 even carry the dollar number format of Inputs!H24 and H26. Nothing about a cost per dose belongs in a dose-share row, so these look like references left from an earlier layout of the Inputs tab in which rows 24 to 26 held the dose shares. They show a dash only because the three Inputs cells happen to hold one. The cells are then copied on: 'Children vaccinated'!H22:H24 and 'Costs to all actors'!H8:H10 read them, so a figure entered in Inputs!H24:H26 would appear as an 'overall' dose share in three tabs. The sister model targets/givewell-gavi-malaria-vaccines leaves column H of its dose-share rows empty ('Vaccine efficacy' rows 9 to 11). There is no note on these cells; the mechanical lead on mismatched row labels points at them.",
+  "impact": {
+    "size": "none",
+    "basis": "H8:H10 show '-' and the only cells that read them are other column-H cells ('Children vaccinated'!H22:H24, 'Costs to all actors'!H8:H10), which trace.py shows nothing reads in turn. The calculations in rows 14 to 17 use columns I to M only. No number changes with the fix, and none would change if Inputs!H24:H26 were filled in; only the displayed text would."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
