@@ -1,0 +1,33 @@
+{
+  "unit": "simple-cea-r0001-r0033",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "All 419 formula cells of the tab. The total: Simple CEA!H33 equals Main CEA!H6 (21.63925431), and the four person-year rows and the expected grant size equal Main CEA!H19, H46, H70, H96 and H13. State columns: the 28 state headings are in the same order here (K:AL), in Main CEA (I:AJ) and in ILC benefits (H:AI), checked by script, and unit.py shows one formula pattern across K:AL in every row except 12 and 29, so each state reads its own column. Row by row against the labels of the rows read in ILC benefits and Inputs: row 16 weights under-5 and over-5 mortality by each group's share of person-years; row 17 weights the two mortality reductions by deaths; row 18 multiplies person-years, rate and reduction (the empty cells inside PRODUCT's range are ignored); row 19 weights the two moral values by deaths averted; rows 23 to 25 are shares of the five unit-of-value lines of ILC benefits and add to 1 (summed for three columns, K, M and Z); row 26 divides mortality value by its share. The overall column's weighted averages use the weights that make each overall figure equal the sum over states (person-years, deaths, units of value). Rows 30, 31 and 33 read the funging input, the Main CEA totals before and after leverage for the four streams, and the benchmark in Inputs!H289. Tested the lead left on row 29 with recalc.py (it became the finding); the other lead, on the note in D11, I read but did not test.",
+  "not_checked": "The typed percentile ranges in columns I and J, which come from a simulation outside the workbook (note on J33). Row 5's two Program costs ranges beyond confirming that the resulting expected grant size equals Main CEA!H13. Main CEA, ILC benefits and Inputs themselves, which are other units.",
+  "findings": [
+    "simple-cea-m29-other-states-decline-input-not-used"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA!K12:L12",
+      "suspicion": "The two grant states read Main CEA row 71 where the rest of the row reads row 96.",
+      "why_dismissed": "Already filed as simple-cea-k12-reads-row-71; I found it independently and wrote a review saying so."
+    },
+    {
+      "cells": "Simple CEA!D11",
+      "suspicion": "Handoff: the note repeats the 14-year description of the indirect stream that main-cea-a62-indirect-horizon-overstated disputes.",
+      "why_dismissed": "The same wording point as that finding, in a note of a restating tab; it adds nothing separate, and the other agent already asked for it to be folded into that finding's fix."
+    },
+    {
+      "cells": "Simple CEA!K11:AL12",
+      "suspicion": "Rows 11 and 12 in the state columns are formatted as dollars although they are person-years.",
+      "why_dismissed": "Number format only."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The handoff about row 29 came with its own recalc result, which made it quick to test; I reached a different view of whether to file it, and say why in the finding. A recalc of this target takes about a minute a run, so batching the watches matters.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

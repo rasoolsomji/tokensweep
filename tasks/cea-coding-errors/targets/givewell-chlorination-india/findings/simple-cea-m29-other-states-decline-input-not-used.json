@@ -1,0 +1,71 @@
+{
+  "id": "simple-cea-m29-other-states-decline-input-not-used",
+  "snapshot": "66df6ab248a4",
+  "unit": "simple-cea-r0001-r0033",
+  "category": "logic-slip",
+  "cells": [
+    "Simple CEA!M29",
+    "Simple CEA!Y29",
+    "Simple CEA!AK29"
+  ],
+  "claim": "In Simple CEA row 29 the adjustment for Rajasthan, Bihar and Uttar Pradesh uses only the decline input of the indirect stream (Inputs!H313), although these three columns also carry the person-years of the fourth stream (row 12), for which Main CEA uses Inputs!H314; the two inputs are equal today, so nothing changes, but if they differ Simple CEA!H33 no longer equals Main CEA!H6.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!M29",
+      "formula": "=(1+sum(Inputs!$H$308:$H$309))*(1+Inputs!$H$313)"
+    },
+    {
+      "cell": "Simple CEA!K29",
+      "formula": "=average.weighted((1+sum(Inputs!$H$308:$H$309))*(1+Inputs!$H$311),K9,(1+sum(Inputs!$H$308:$H$309))*(1+Inputs!$H$312),K10)"
+    },
+    {
+      "cell": "Main CEA!H75",
+      "formula": "=(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H313)"
+    },
+    {
+      "cell": "Main CEA!H101",
+      "formula": "=(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H314)"
+    },
+    {
+      "cell": "Simple CEA!M11",
+      "value": 2543037.702
+    },
+    {
+      "cell": "Simple CEA!M12",
+      "value": 21754531.24
+    },
+    {
+      "cell": "Inputs!H313",
+      "formula": "=H310*14"
+    },
+    {
+      "cell": "Inputs!H314",
+      "formula": "=H310*14"
+    }
+  ],
+  "expected": "In M29, Y29 and AK29 the two decline inputs weighted by the person-years of the stream each belongs to (rows 11 and 12), in the way K29:L29 weight Inputs!H311 and H312 by rows 9 and 10.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!M29",
+      "formula": "=(1+sum(Inputs!$H$308:$H$309))*(1+(Inputs!$H$313*M11+Inputs!$H$314*M12)/(M11+M12))"
+    },
+    {
+      "cell": "Simple CEA!Y29",
+      "formula": "=(1+sum(Inputs!$H$308:$H$309))*(1+(Inputs!$H$313*Y11+Inputs!$H$314*Y12)/(Y11+Y12))"
+    },
+    {
+      "cell": "Simple CEA!AK29",
+      "formula": "=(1+sum(Inputs!$H$308:$H$309))*(1+(Inputs!$H$313*AK11+Inputs!$H$314*AK12)/(AK11+AK12))"
+    }
+  ],
+  "explanation": "The model has four benefit streams, and Inputs gives each its own expected decline in avertable mortality (H311 to H314), because each runs over its own period. Main CEA applies them stream by stream (H313 in row 75 for the indirect effect in other states, H314 in row 101 for follow-up grants in other states). Simple CEA folds the streams into one column per state. For Andhra Pradesh and Madhya Pradesh, which have streams one and two, K29:L29 weight H311 and H312 by the person-years of each stream. For the other states the formula uses H313 alone. That is complete for the states that only have the indirect stream, but Rajasthan, Bihar and Uttar Pradesh (M, Y, AK) also hold the fourth stream's person-years in row 12, which are the larger part there (in Rajasthan 21.8 million against 2.5 million), and H314 never enters the tab. H313 and H314 are both the annual decline times 14 years today, so the shortcut gives the right number, and the Simple CEA total equals the Main CEA total to every digit. They are separate inputs with separate notes, though, and when they differ the short tab stops restating the model: with Inputs!H314 set to -0.2, Main CEA!H6 becomes 25.43893973 and Simple CEA!H33 23.47957829. With the three proposed formulas both give 25.43893973, and with today's inputs both stay at 21.63925431. An earlier audit left this as an untested-for-intent lead; I file it because the neighbouring cells K29:L29 show the tab's own method for a state with two streams, and it was not carried over to the three states with streams three and four.",
+  "impact": {
+    "size": "latent",
+    "basis": "No change today: recalc.py with the three proposed formulas leaves Simple CEA!H33 and Main CEA!H6 at 21.63925431. With --set 'Inputs!H314=-0.2' and the workbook as it is, Main CEA!H6 goes to 25.43893973 while Simple CEA!H33 goes to 23.47957829 (its row 29 does not move, 0.7936720043; the rest of its change comes through row 31, which reads Main CEA); with the proposed formulas as well, Simple CEA!H33 is 25.43893973 and H29 0.8599036166. The headline output Main CEA!H6 is never wrong; the affected figure is its restatement in Simple CEA!H33 and H2."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
