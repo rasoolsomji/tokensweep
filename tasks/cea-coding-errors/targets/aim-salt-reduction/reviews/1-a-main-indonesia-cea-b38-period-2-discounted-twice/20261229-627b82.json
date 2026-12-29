@@ -1,0 +1,33 @@
+{
+  "finding": "1-a-main-indonesia-cea-b38-period-2-discounted-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently following the fixed costs during a review of B123. Subtracting the first three terms of the seven-term annuity leaves exactly the four terms with exponents 3 through 6. The final multiplier moves them to 6 through 9, despite B35:B36 specifying years 4 to 7. The failure branch applies this extra factor even when using B38. In contrast the parallel reach calculation subtracts the pre-start annuity only once.",
+  "impact_check": "I rebuilt B38 directly as annual cost times the sum of 0.96 to powers 3, 4, 5 and 6. In recalc.py it rose from 737032.21 to 833053.26 in Indonesia and 663328.99 to 749747.94 in Georgia. B131 went from 1.191441 to 1.203921 and 58.59608 to 59.41342. B132 fell to 830.61908 and 16.83122. For Indonesia B12=5, B39 gives 383551.32 against 433520.64 for the two payments in years 4 and 5.",
+  "evidence": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!B35",
+      "formula": "=B22+1"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B36",
+      "value": 7
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B38",
+      "formula": "=(IF(B36=\"ongoing\", B37/B$17, B37*((1-(1-B$17)^B36))/(B$17)) - B37*((1-(1-B$17)^(B35-1)))/(B$17))     *(1-B$17)^(B35-1)"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!B39",
+      "formula": "=IF(B$12<B35,0,IF(B$12>B36,B38, B37*((1-(1-B$17)^B$12))/(B$17) - B37*((1-(1-B$17)^(B35-1)))/(B$17) )) *(1-B$17)^(B35-1)"
+    },
+    {
+      "cell": "1.b ALT. Georgia CEA!B38",
+      "formula": "=(IF(B36=\"ongoing\", B37/B$17, B37*((1-(1-B$17)^B36))/(B$17)) - B37*((1-(1-B$17)^(B35-1)))/(B$17))     *(1-B$17)^(B35-1)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
