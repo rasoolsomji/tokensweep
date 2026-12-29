@@ -1,0 +1,19 @@
+{
+  "finding": "uncertainty-analysis-b88-development-uplift-differs",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The Uncertainty analysis tab repeats Model's calculation in fourteen columns, varying six named parameters and holding everything else at Model's best guess. Row 88, the uplift for long-term income gains, is not one of the six: it is typed once in B88 as 0.2 and copied across. Model's own value for the same row (the label in A88 is a link to Model!A90) is 0.25. The decisive check is a column that should reproduce Model exactly: column D varies only the schooling effect, so its child-mortality benefit in row 89 should equal Model!B91. As the workbook stands D89 is 0.0867 against Model's 0.0903; with B88 linked to Model!B90 it becomes 0.09032413378, identical to Model!B91 to every digit. So the only thing separating the two calculations is this one typed number. The two notes show how it happened: Model!C90 explains the 0.25 as the ratio of income value to mortality value in the vitamin A model, while 'Uncertainty analysis'!P88 still carries an older rationale in terms of income's share of total benefits (16%, 21%, 20%). The parameter and its note were revised in Model and the copy here was left behind. I looked for a reason the uncertainty table might deliberately use 0.2: none of the scenario headings concerns this parameter, no note says it is varied, and it is the same in the 25th and 75th percentile columns, so it is not acting as a bound. The target README warns that this tab retypes many Model parameters; this is one where the retyped value has fallen out of step. On size: the central results do not move; the effect is on the percentile figures Model takes from this tab, so 'moderate' describes Model!D133, not the headline.",
+  "impact_check": "My own recalc.py run with 'Uncertainty analysis'!B88 set to =Model!B90: D89 0.08671116843 -> 0.09032413378 (Model!B91 is 0.09032413378), D104 0.5740710219 -> 0.5787100694 (+0.808%), Model!C133 0.058274725 -> 0.057840507 (-0.745%), Model!D133 0.3817914696 -> 0.3915037826 (+2.54%), Model!B106 unchanged at 0.699701628.",
+  "evidence": [
+    {"cell": "Uncertainty analysis!B88", "value": 0.2},
+    {"cell": "Model!B90", "value": 0.25},
+    {"cell": "Uncertainty analysis!A88", "formula": "=Model!A90"},
+    {"cell": "Uncertainty analysis!D89", "formula": "=(1+D88)*(D82*D83+D86*D87)"},
+    {"cell": "Uncertainty analysis!D89", "value": 0.08671116843},
+    {"cell": "Model!B91", "formula": "=(1+B90)*(B84*B85+B88*B89)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
