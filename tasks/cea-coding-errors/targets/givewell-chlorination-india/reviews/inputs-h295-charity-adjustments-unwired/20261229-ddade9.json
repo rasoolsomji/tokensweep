@@ -1,0 +1,41 @@
+{
+  "finding": "inputs-h295-charity-adjustments-unwired",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently. I verified zero readers for all eight entries. The four Main CEA rows name only the factors actually included, so it is possible the other risks were left for display. However, the eight estimates are presented as inputs without any qualification. In the cited water quality model the corresponding risks enter ILC_long term B81 via three subtotals. The cited cash model also includes these groups in Main calcs H78 and applies them in H91. I agree there is an unmarked block of ineffective inputs. To use the proposed signed adjustments, also multiply Simple CEA H29 by (1+sum(Inputs!H295:H304)) to preserve its agreement with Main CEA.",
+  "impact_check": "I set the false monitoring input H300 to -0.01 in recalc. With the original formulas all four benefit streams and the 21.63925431 total stayed fixed. Including the charity adjustment in the four Main CEA factors changed H2:H5 to 2.48659113, 5.087388395, 6.805697364 and 6.804250446. H6 fell to 21.18392733, but Simple CEA H33 only fell to 21.3979064 through the leverage ratio. Applying the same adjustment to Simple CEA H29 also gave H33 = 21.18392733. At today's zeros the extra factor is exactly one.",
+  "evidence": [
+    {
+      "cell": "Inputs!H300",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!E300",
+      "value": "False monitoring results"
+    },
+    {
+      "cell": "Simple CEA!H29",
+      "formula": "=sumproduct(K26:AL26,K29:AL29)/sum(K26:AL26)"
+    },
+    {
+      "cell": "Simple CEA!H31",
+      "formula": "=sum('Main CEA'!H32,'Main CEA'!H59,'Main CEA'!H80,'Main CEA'!H108)/sum('Main CEA'!H25,'Main CEA'!H52,'Main CEA'!H76,'Main CEA'!H102)"
+    },
+    {
+      "cell": "Simple CEA!H33",
+      "formula": "=(H26*H29*H30*H31)/H6/Inputs!H289"
+    },
+    {
+      "cell": "Main CEA!H51",
+      "formula": "=(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H312)"
+    },
+    {
+      "cell": "Main CEA!H101",
+      "formula": "=(1+Inputs!H305)*(1+sum(Inputs!H308:H309))*(1+Inputs!H314)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
