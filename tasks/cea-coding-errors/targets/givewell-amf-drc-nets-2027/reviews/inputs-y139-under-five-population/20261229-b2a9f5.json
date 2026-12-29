@@ -1,0 +1,45 @@
+{
+  "finding": "inputs-y139-under-five-population",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I matched Borno, FCT and Kogi by name to AH, AL and AN in Nigeria 2023 in givewell-support-nigeria-states-mortality-2026. All three Inputs entries reproduce row 8. Subtracting under-one population then adding back ages 1–5 and 6–11 months gives row 11 in each column, also the amounts in the general 2026 net model to its displayed precision. The mortality counts in rows 147 and 148 agree across the two models. whence.py finds the 1–59 month group figures for P and Q in the cited Nigeria row 11. An intended switch to under-five denominators only for individual states would conflict with both E139 and the consumer label.",
+  "impact_check": "I used recalc.py with all three row 11 values. Row 34 remains capped at 1 and Main CEA row 239 stays at 19.414601, 14.837912 and 18.360116. Setting AE138 to 378,000 places the target between the two Kogi denominators. As filed in the sheet AE34 becomes 0.9915479, AE239 18.370522 and AE260 $3,170.85. With corrected denominators these are 1, 18.360116 and $3,173.25. The effect is latent.",
+  "evidence": [
+    {
+      "cell": "Inputs!E139",
+      "value": "Total population age 1-59-months (Nigerian states)"
+    },
+    {
+      "cell": "Inputs!Y139",
+      "value": 857054.836772153
+    },
+    {
+      "cell": "Inputs!AC139",
+      "value": 1012923.76318841
+    },
+    {
+      "cell": "Inputs!AE139",
+      "value": 381222.136620074
+    },
+    {
+      "cell": "Inputs!AE138",
+      "value": 384155
+    },
+    {
+      "cell": "Malaria mortality!AE31",
+      "formula": "=Inputs!AE138"
+    },
+    {
+      "cell": "Malaria mortality!AE32",
+      "formula": "=Inputs!AE139"
+    },
+    {
+      "cell": "Malaria mortality!AE34",
+      "formula": "=IF(AE31=\"-\",IF(AE32=\"-\",\"-\"),IF(AE32=\"-\",MIN(1,AE31/AE33),MIN(1,AE31/AE32)))"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
