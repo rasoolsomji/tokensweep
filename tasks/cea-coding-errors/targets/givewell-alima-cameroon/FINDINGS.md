@@ -18,11 +18,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Consultation type BOTEC!H16` | ['Malaria as % total benefit' divides only the under-5 malaria row (H3) by all deaths averted, leaving out over-5 malaria (H11); the Simple CEA tab computes the same share with both rows and shows 10.6% where this cell sh](#consultation-type-botec-h16-malaria-share-under-5-only) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Sense checks % CE consutaltions!D11` | [The 'Deliveries' row takes its mortality reduction from 'Consultation type BOTEC'!E14, the 'Over-5 Antenatal' row (15%), not from either delivery row of that table (20% for the child in row 9, 40% for the mother in row 1](#sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `People treated BOTEC!A25:A26, People treated BOTEC!A28, Peop` | [In the over-5 block, rows 25 and 26 are labelled as being about under-5s, the notes in column D for rows 27 and 28 each describe the row above, and row 28's 'sense check' on under-5s sits among the over-5 steps and uses ](#people-treated-botec-a25-over-5-rows-labelled-under-5) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Data!A67, Data!C67:P67` | [The Makary row labelled TOTAL disagrees with the displayed facility counts in every activity column, including a referrals total of 31 below the 70 at Bomboyo alone.](#data-a67-makary-totals-disagree) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Simple CEA for CA!F12` | [F12 reports cost-effectiveness of 4–22 times the benchmark over the 1%–7% mortality range in E12, but the current D40 formula gives 3.40–18.53 times.](#simple-cea-for-ca-f12-sensitivity-range-outdated) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Population level BOTEC!C6` | [C6 repeats the two under-five population inputs instead of applying its 80% factor to B6, so a revised population propagates only to the best and optimistic scenarios.](#population-level-botec-c6-fixed-pessimistic-population) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Consultation type BOTEC!A43` | [Row 43 is labelled 'Units of value per dollar spent on ALIMA's program, from reductions in over-5 mortality', but the cell divides total adjusted value from neonatal, under-5 and over-5 deaths by the grant.](#consultation-type-botec-a43-label-says-over-5-mortality) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Population level BOTEC!A20, Population level BOTEC!A22` | [A20 and A22 describe deaths and values for children over five, although the calculation covers everyone outside the under-five group, including adults.](#population-level-botec-a20-adults-described-as-children) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Data!A67, Data!C67:P67` | [The Makary row labelled TOTAL disagrees with the displayed facility counts in every activity column, including a referrals total of 31 below the 70 at Bomboyo alone.](#data-a67-makary-totals-disagree) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -306,6 +306,43 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently while comparing the age blocks across estimates. B25 uses the older group's deaths and treatment effect. A25 and A26 describe younger children. D27 and D28 repeat D9 and D10 one row late. The separate check B28 is genuinely about under-fives given its numerator and denominator, yet it responds to the older group's discounts. The text fixes have no impact. The formula component of this finding is latent because B28 can change even though the headline result does not read it.
 
+### data-a67-makary-totals-disagree
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Data!A67, Data!C67:P67`
+
+**Claim.** The Makary row labelled TOTAL disagrees with the displayed facility counts in every activity column, including a referrals total of 31 below the 70 at Bomboyo alone.
+
+**Evidence.**
+
+- `Data!A17`: `value 'This data is the 2024 data across areas (Makary and Mokolo, and below split by health facility within each region. I use this data to sense check the lifeboat data).'`
+- `Data!A49`: `value 'MAKARY'`
+- `Data!A51`: `value 'Bomboyo'`
+- `Data!P48`: `value 'Referrals'`
+- `Data!P51`: `value 70`
+- `Data!P67`: `value 31`
+- `Data!A67`: `value 'TOTAL'`
+- `Data!E66`: `value 3453`
+- `Data!E58`: `value 1120`
+- `Data!E67`: `value 3453`
+- `Data!L58`: `value 719`
+- `Data!L67`: `value 308`
+- `Data!C67`: `value 53142`
+- `Data!C22`: `value 53142`
+- `Data!D67`: `value 39034`
+- `Data!C23`: `value 17449`
+- `Data!C24`: `value 3453`
+- `Data!F67`: `value 5776`
+- `Data!G67`: `value 2595`
+- `Data!C19`: `value 8371`
+
+**Expected.** Identify the row as unreconciled district figures and distinguish its scope from the facility breakdown, or reconcile the underlying counts before calling it a total.
+
+**Explanation.** A17 describes the facility tables as a breakdown of the 2024 data by district. In the parallel Mokolo table every numeric activity total in C45:O45 equals the sum of the facilities. In Makary all fourteen disagree. Missing reports could explain some shortfalls but cannot account for nonnegative counts already above the total. In addition to referrals, Blangoua alone shows 719 complicated deliveries against 308 overall. Makary Hospital alone accounts for the entire 3,453 inpatient total with 2,794 additional inpatients in the other rows. Excluding the hospital cannot resolve the first two contradictions. Some row 67 numbers agree with the upper district table, including C67, E67 and F67+G67, while over-five outpatients show 39,034 here, 17,449 in C23 and 66,624 across facilities. The sources available to whence.py contain no ALIMA facility register. This establishes that the row is misleading as a total of the displayed breakdown, without establishing which counts should replace the others.
+
+**Impact basis.** Clarifying the label changes no number. For comparison only, recalc.py filling C67:P67 with =SUM(C50:C66) gives 52,040, 66,624, 6,247, 3,215, 589, 10,041, 8,670, 4,110, 3,327, 995, 3,394, 1,388, 1,128 and 97. Row 67 has no readers. Population level BOTEC!B27:D27 stay 9.56671, 3.12367 and 36.73497, People treated BOTEC!B37 stays 7.33971, Consultation type BOTEC!B45 stays 8.43900 and Simple CEA for CA!D40 stays 7.95620. These sums are a consistency check only.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** I summed the seventeen facility rows of the Makary table (rows 50 to 66, Makary Health Center to Makary Hospital) in each of the fourteen activity columns with a script that only reads the cells file, and compared the sums with row 67, labelled 'TOTAL'. None of the fourteen agrees. The disagreement is not of one kind: in some columns the total is above the facilities' sum (first antenatal visits 16,685 against 10,041), in others well below it (over-five outpatients 39,034 against 66,624). In three columns the 'total' is smaller than a single facility's figure, which no total of non-negative counts can be: referrals 31 against 70 at Bomboyo alone (P67, P51), complicated deliveries 308 against 719 at Blangoua (L67, L58), and inpatients 3,453, which is exactly Makary Hospital's own figure (E66) although other facilities report 2,794 more. All the cells are typed; there is no formula to have gone wrong, so this is a pasted row that does not belong to the breakdown above it, perhaps from a different period or a different extract. The note on A17 presents the facility tables as a split of the district data, so a reader would take row 67 as the sum of rows 50 to 66. I could not check either set of figures against a source (there is no ALIMA register in sources/), so I cannot say which side is right, and I keep my confidence at medium for that reason and because this is the grantee's pasted data, which the task treats with some care. Nothing reads the row, and the author says the block is used only as a sense check, so no result is affected.
+
 ### simple-cea-for-ca-f12-sensitivity-range-outdated
 
 **Confirmed once** · category `stale-value` · impact `none` · author confidence `medium` · cells `Simple CEA for CA!F12`
@@ -408,39 +445,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Row 17 subtracts just the under-fives from the total served, which leaves adults in every scenario. Row 18 explicitly discusses adult mortality and row 20 applies that rate to the full residual. The 73 used in row 22 matches the adult value described on People treated BOTEC row 31. The surrounding rows 17, 21 and 23 use the wider population. This concerns two labels, not the chosen proxy for mortality or valuation.
 
 **Impact basis.** recalc.py replacing both labels leaves B27:D27 unchanged at 9.566708003, 3.123665263 and 36.73496923. Neither label is a numerical dependency.
-
-### data-a67-makary-totals-disagree
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Data!A67, Data!C67:P67`
-
-**Claim.** The Makary row labelled TOTAL disagrees with the displayed facility counts in every activity column, including a referrals total of 31 below the 70 at Bomboyo alone.
-
-**Evidence.**
-
-- `Data!A17`: `value 'This data is the 2024 data across areas (Makary and Mokolo, and below split by health facility within each region. I use this data to sense check the lifeboat data).'`
-- `Data!A49`: `value 'MAKARY'`
-- `Data!A51`: `value 'Bomboyo'`
-- `Data!P48`: `value 'Referrals'`
-- `Data!P51`: `value 70`
-- `Data!P67`: `value 31`
-- `Data!A67`: `value 'TOTAL'`
-- `Data!E66`: `value 3453`
-- `Data!E58`: `value 1120`
-- `Data!E67`: `value 3453`
-- `Data!L58`: `value 719`
-- `Data!L67`: `value 308`
-- `Data!C67`: `value 53142`
-- `Data!C22`: `value 53142`
-- `Data!D67`: `value 39034`
-- `Data!C23`: `value 17449`
-- `Data!C24`: `value 3453`
-- `Data!F67`: `value 5776`
-- `Data!G67`: `value 2595`
-- `Data!C19`: `value 8371`
-
-**Expected.** Identify the row as unreconciled district figures and distinguish its scope from the facility breakdown, or reconcile the underlying counts before calling it a total.
-
-**Explanation.** A17 describes the facility tables as a breakdown of the 2024 data by district. In the parallel Mokolo table every numeric activity total in C45:O45 equals the sum of the facilities. In Makary all fourteen disagree. Missing reports could explain some shortfalls but cannot account for nonnegative counts already above the total. In addition to referrals, Blangoua alone shows 719 complicated deliveries against 308 overall. Makary Hospital alone accounts for the entire 3,453 inpatient total with 2,794 additional inpatients in the other rows. Excluding the hospital cannot resolve the first two contradictions. Some row 67 numbers agree with the upper district table, including C67, E67 and F67+G67, while over-five outpatients show 39,034 here, 17,449 in C23 and 66,624 across facilities. The sources available to whence.py contain no ALIMA facility register. This establishes that the row is misleading as a total of the displayed breakdown, without establishing which counts should replace the others.
-
-**Impact basis.** Clarifying the label changes no number. For comparison only, recalc.py filling C67:P67 with =SUM(C50:C66) gives 52,040, 66,624, 6,247, 3,215, 589, 10,041, 8,670, 4,110, 3,327, 995, 3,394, 1,388, 1,128 and 97. Row 67 has no readers. Population level BOTEC!B27:D27 stay 9.56671, 3.12367 and 36.73497, People treated BOTEC!B37 stays 7.33971, Consultation type BOTEC!B45 stays 8.43900 and Simple CEA for CA!D40 stays 7.95620. These sums are a consistency check only.
 
