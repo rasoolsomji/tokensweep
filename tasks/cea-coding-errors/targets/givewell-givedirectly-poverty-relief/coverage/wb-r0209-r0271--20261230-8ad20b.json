@@ -1,0 +1,17 @@
+{
+  "unit": "wb-r0209-r0271",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "The unit is the lower part of a pasted World Bank table, 'Agriculture value added vs. GDP per capita' (rows 116 to 271): country in A, GDP per capita in B, agriculture value added in C, and one formula per row in D (=C/100). Read the formulas in the unit's rows and then checked the whole block with a script that only reads the cells file: all 153 rows from 119 to 271 have the same formula in D, none is typed, and column C lies between 0.0003 and 0.64 in every row. Checked the scale of column C against a few countries whose agricultural share is well known from the table itself (Kenya 0.213, Cambodia 0.215, Luxembourg 0.002): C is a fraction of GDP, not a percentage. Searched every tab's formulas for references to this block: none, as the target README says.",
+  "not_checked": "The pasted World Bank figures in columns B and C have no source snapshot to compare with.",
+  "findings": [],
+  "leads_dismissed": [
+    {"cells": "WB!D119:D271", "suspicion": "Column D divides column C by 100, but column C is already a fraction (Kenya's agricultural share is 0.213, that is 21%), so D is a hundredth of the share (0.002 for Kenya). It looks like a conversion from percent left behind after column C was replaced by fractions.", "why_dismissed": "The column has no heading (row 118 labels only A to C), nothing in the workbook reads it or any other cell of this block, and so I cannot say what the cells were meant to contain or show a number that depends on them. By the task's test (name the cell and say what it should hold) this is a leftover helper column, not a finding. If a maintainer thinks a dead column on the wrong scale is worth reporting, the facts are here."}
+  ],
+  "handoffs": [],
+  "feedback": "This block is read by nothing and its one formula column is unlabelled; units like it could be given a lower priority by the picker.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
