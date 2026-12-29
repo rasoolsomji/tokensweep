@@ -1,0 +1,49 @@
+{
+  "finding": "ors-main-cea-i204-proportion-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I checked all 39 columns by pattern. Rows 203 and 213 set the replacement dollars using H193 and H194. Row 183 is already a rate per dollar. The next multiplication by those same replacement fractions therefore scales the gains twice while losses in rows 205 and 215 scale once. The scenario probabilities are separate inputs downstream. The E193 note describes partial funding, and the CHAI CEA B119 and B126 provide an actual example using 80% once. There is no separate penalty for partial provision in the notes.",
+  "impact_check": "With the two proposed ranges filled, recalc.py keeps I253 at 35.81393208, I261 at 22.28192038 and I283 at 1093.591619 for current 100% shares. I tested unequal shares H134=0.8 and H135=0.6. At the same shifted dollars, the original vs corrected values are I204 97615.39 vs 122019.24 and I214 54908.66 vs 91514.43. I253 changes from 41.66376 to 39.23888, I261 from 22.64018 to 22.49168 and I283 from 940.05 to 998.14.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!I183",
+      "formula": "=I180*(1+$H$181)*(1+$H$182)"
+    },
+    {
+      "cell": "ORS Main CEA!I203",
+      "formula": "=I30*$H193"
+    },
+    {
+      "cell": "ORS Main CEA!I204",
+      "formula": "=I203*I183*$H193"
+    },
+    {
+      "cell": "ORS Main CEA!I205",
+      "formula": "=I203*$H198"
+    },
+    {
+      "cell": "ORS Main CEA!I213",
+      "formula": "=$H194*I30"
+    },
+    {
+      "cell": "ORS Main CEA!I214",
+      "formula": "=I213*I183*$H194"
+    },
+    {
+      "cell": "ORS Main CEA!I215",
+      "formula": "=I213*$H199"
+    },
+    {
+      "cell": "ORS Inputs!H134",
+      "value": 1
+    },
+    {
+      "cell": "ORS Inputs!H135",
+      "value": 1
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

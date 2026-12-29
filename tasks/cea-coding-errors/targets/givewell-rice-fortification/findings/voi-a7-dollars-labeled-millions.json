@@ -1,0 +1,61 @@
+{
+  "id": "voi-a7-dollars-labeled-millions",
+  "snapshot": "fe3176cec114",
+  "unit": "voi-r0001-r0011",
+  "category": "label-mismatch",
+  "cells": [
+    "VOI!A7"
+  ],
+  "claim": "A7 labels other Indian states' funding in millions of dollars even though B7 reports the entire $6,780,222 in dollars.",
+  "evidence": [
+    {
+      "cell": "VOI!A7",
+      "value": "Additional funding to other Indian states to support rice fortification in the next 5 years, $m"
+    },
+    {
+      "cell": "VOI!B7",
+      "formula": "=sum('Iron fortification CEA'!E5:F5)/3*5"
+    },
+    {
+      "cell": "VOI!B7",
+      "value": 6780221.833
+    },
+    {
+      "cell": "VOI!B8",
+      "formula": "=sum('Iron fortification CEA'!E5:F5)/3*5"
+    },
+    {
+      "cell": "VOI!B9",
+      "formula": "=sum(B6:B8)"
+    },
+    {
+      "cell": "VOI!B10",
+      "formula": "=B9*B3*B4"
+    },
+    {
+      "cell": "NI Cost!E17",
+      "value": "Total (USD)"
+    },
+    {
+      "cell": "Iron fortification CEA!F5",
+      "formula": "='NI Cost'!E35-'NI Cost'!E25*1.15-E5"
+    }
+  ],
+  "expected": "Remove the m from the unit in A7 or write USD. Leave the dollar amounts intact.",
+  "proposed_fix": [
+    {
+      "cell": "VOI!A7",
+      "value": "Additional funding to other Indian states to support rice fortification in the next 5 years, USD"
+    }
+  ],
+  "explanation": "B7 takes the program costs in dollars, divides by three years and multiplies by five years with no scaling by a million. The identical B8 and the two-year B6 use the same dollar base. B9 adds all three directly and B10 uses value per dollar. A reader applying the stated million-dollar unit to 6,780,222 would overstate the budget a millionfold.",
+  "impact": {
+    "size": "none",
+    "basis": "A7 has no readers. Changing its unit to USD in recalc.py leaves B7 at 6780221.833, VOI B11 at 0.287273633, Iron fortification CEA E144:F144 at 10.85196934 and 10.83129203 and the two simple results unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
