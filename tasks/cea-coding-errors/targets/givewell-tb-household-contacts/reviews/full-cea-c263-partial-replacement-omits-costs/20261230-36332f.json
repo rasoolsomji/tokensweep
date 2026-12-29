@@ -1,0 +1,29 @@
+{
+  "finding": "full-cea-c263-partial-replacement-omits-costs",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read 'Full CEA' rows 240 to 276. The block has three counterfactuals. Where another funder would step in (rows 263 and 266), the change in value is the implementer's cost times the share of the program that would still happen times the gap between the other funder's value per dollar and the program's. Where nobody would (rows 269 to 271), the grant is charged for the government and Global Fund spending it draws in downstream, per the note on E271. Row 258 says other international funders would run only half the program. For that half, row 266 is right. For the other half the grant is the reason the program exists, exactly as in the unfunded case, yet nothing charges it the downstream costs: row 272 weights that charge by the probability of the unfunded scenario alone. The finding's consistency test shows the gap without needing any view on scaling, and I reproduced it: two ways of saying 'no program without the grant' give different answers, 7.913699368 when scenario 2 is certain but covers 0% of the program (B253 = 1, B258 = 0) and 7.719071286 when scenario 3 is certain (B253 = 0). The first is simply the result before any leverage adjustment, so the downstream costs have dropped out. I agree this is a slip in the logic and that weighting row 271 by the uncovered share is the natural repair. Confidence is medium because the block is a simplified form of GiveWell's usual leverage and funging layout and the authors may have accepted the approximation knowingly; I reached the same view on the same construction in another model earlier in this session.",
+  "impact_check": "Agree with small. Reproduced with recalc.py using the proposed formula in C266 and D266: B266 goes from -48527.85449 to -51384.02572, B274 from 222273.5178 to 221987.9007, and B276:D276 from 7.573192409, 8.056986588 and 7.301418937 to 7.563461005, 8.044850885 and 7.293038159 (-0.128%, -0.151%, -0.115%). Row 263 changes nothing today because its share is 1 and its probability 0. I did not re-run the cost per life figures in row 281.",
+  "evidence": [
+    {
+      "cell": "Full CEA!C266",
+      "formula": "=C41*C258*(C248-C242/100000)"
+    },
+    {
+      "cell": "Full CEA!C272",
+      "formula": "=C271*C254"
+    },
+    {
+      "cell": "Full CEA!B258",
+      "value": 0.5
+    },
+    {
+      "cell": "Full CEA!B253",
+      "value": 0.1
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

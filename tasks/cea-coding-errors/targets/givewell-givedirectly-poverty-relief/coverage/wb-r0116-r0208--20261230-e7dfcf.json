@@ -1,0 +1,21 @@
+{
+  "unit": "wb-r0116-r0208",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Rows 116 to 208: the heading rows and 90 country rows (Angola to Lesotho) of the block 'Agriculture value added vs. GDP per capita', each with a typed GDP per capita (B), a typed agricultural share (C) and a formula in D. With a read-only script over the snapshot's cell file: all 90 formulas are the one pattern =C/100 and every stored D equals its C over 100; no country name is repeated in these rows or in the whole block down to row 271 (153 names); every C lies between 0 and 1 (from 0.27% for Bahrain to 37% for Comoros) and every B is a plausible income figure (from 951 for Burundi to 127,623 for Ireland), so no row looks shifted or entered in the wrong unit; none of the typed cells hides a formula. The README says nothing outside this block reads these rows; trace.py on two sample cells agrees (C150 is read only by D150, D119 by nothing), and I did not trace the other rows one by one.",
+  "not_checked": "The 180 typed figures against the World Bank's published series, which are not among the sources. Column B's heading says 'GDP per capita, 2023' without saying that the figures are in purchasing-power terms, which the values suggest (Angola 8,041); I did not verify the basis.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "WB!D119:D208",
+      "suspicion": "Column D divides the agricultural share by 100 although column C is already a fraction, so D is a hundredth of the share.",
+      "why_dismissed": "Same as I recorded for rows 209 to 271 of this block yesterday: the column has no heading, nothing reads it, and the whole block is read by nothing, so there is no stated intent to contradict and no number that could be wrong because of it. A leftover of a conversion from percent, not a finding."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "This unit and wb-r0209-r0271 are one pasted block that nothing reads; a single unit would have served. Units that the README already describes as unread could be given a lower priority by the picker.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
