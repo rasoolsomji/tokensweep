@@ -1,0 +1,26 @@
+{
+  "unit": "vaccine-efficacy-r0088-r0101",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "All 43 formula cells of rows 88 to 101; every row holds one pattern across the five country columns. Rows 89 to 91 read Inputs rows 113 to 115, whose labels match (0, -15% and 1). Row 92 applies the two validity adjustments and the mortality-to-incidence ratio to row 86, the mortality reduction aggregated over doses. Row 93 weights each dose group's efficacy in the six periods by the period's length in months (6, 6, 12, 12, 12, 12, which add to the 60 it divides by), then by the share of children with four, three and two doses (rows 14 to 16; the one-dose group has no efficacy and is rightly absent), then by the two validity adjustments. Rows 96 to 101 combine the three dose groups' efficacy period by period with the same shares. Recomputed column I from the stored inputs for every row: 0.158430165 for row 92, 0.127676997 for row 93 and 0.4838, 0.2687, 0.2096, 0.1075, 0.0577 and 0 for rows 96 to 101, all equal to the stored values. Checked that the ranges in row 93 and the single cells in rows 96 to 101 land on the right block for each dose group (rows 49 to 54 four doses, 57 to 62 three doses, 65 to 70 two doses). Traced the outputs: row 92 feeds CEA row 14 and row 93 feeds 'Income increases' row 16; rows 96 to 101 are illustrative and read by nothing.",
+  "not_checked": "Rows 8 to 86 of the tab, which these rows read (dose shares, efficacy by period, mortality shares by age), beyond their labels and stored values. The three guessed inputs against anything outside the workbook. Columns J to M were covered by the single-pattern check, not recomputed.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine efficacy!E96:E97",
+      "suspicion": "Handoff: the first two illustrative rows are labelled months 0-5 and 6-12, while the rows they combine (49, 50, 57, 58, 65, 66) say 0-6 and 7-12.",
+      "why_dismissed": "Tested: the labels do differ as described, and row 93 treats both periods as six months. It is a difference in how the end of a period is written, with no effect on any formula; an imprecise label, which the task says not to report."
+    },
+    {
+      "cells": "Vaccine efficacy!I93:M93",
+      "suspicion": "The incidence reduction averages over months since vaccination, while the mortality reduction in row 86 weights periods by the share of deaths at each age.",
+      "why_dismissed": "Two different quantities by design: one feeds income effects as an average five-year effect on incidence, the other deaths averted. Not an inconsistency between a label and its formula."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The review picker has had nothing left to review for the last several cycles, so these pull requests carry audits only.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
