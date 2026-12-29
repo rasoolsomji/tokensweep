@@ -1,0 +1,31 @@
+{
+  "unit": "external-validity-r0001-r0043",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "All 780 formula cells of rows 1 to 43 in the 28 state columns (I:AJ) and the shared column H. Every row holds one pattern across the states. The 13 rows that pull an input (8, 9, 11, 12, 18 to 20, 26 to 29, 31, 32) were read against the Inputs rows they name (161, 166, 171, 172, 175 to 177, 180 to 185) and those rows' labels, since the labels here are built by a Google function the export shows as #NAME?. The five calculated adjustments were read for what they claim: row 10 and row 13 compare each state's share of deaths from enteric infection (under five; over five after the misclassification adjustment) with the trials' share in H8; row 21 compares water contamination with the trials'; row 30 takes treatment of any appropriate kind after the self-report adjustment less non-chlorination treatment, which leaves chlorination as the label says; rows 33 to 36 take each adherence figure less that baseline, average the two and compare with the trials' increase; rows 41 to 43 multiply the relevant adjustments, and rows 2 to 4 repeat them. Recomputed column I from the stored inputs for every calculated row: -0.5088, -0.5329, -0.0660, 0.0647, 0.6033, 0.2889, 0.2038, -0.4087 and -0.4377 for rows 10, 13, 21, 30, 35, 36, 41, 42 and 43, all as stored. Traced the outputs: rows 41, 42 and 43 feed ILC benefits rows 34, 10 and 22, one column to the left (state column I here is column H there, and so on).",
+  "not_checked": "The Inputs rows themselves (their lookups into Source data and typed values), beyond labels and the stored values used. Columns J to AJ were covered by the single-pattern check, not recomputed. Row 19 (households using an improved water source) is pulled into this tab and read by nothing here; I did not follow how Inputs uses it.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "External validity!I30:AJ30",
+      "suspicion": "Handoff: row 30 is labelled as households chlorinating water but is built from the share using any 'appropriate' treatment method.",
+      "why_dismissed": "Tested by reading the formula with the Inputs labels: it is the any-method share after the self-report adjustment minus the share using a non-chlorination method (Inputs row 183), and the difference is the share chlorinating, which is what the label says. The other agent also concluded the arithmetic is as intended."
+    },
+    {
+      "cells": "External validity!I13:AJ13",
+      "suspicion": "The adjustment for people over five divides the state's over-five enteric share by the trials' under-five share (H8), not by an over-five figure for the trials.",
+      "why_dismissed": "The trials measured mortality in young children, so there is no over-five trial share to use; scaling the trial effect by how the over-five share compares with the trial population's share is the model's method, the same in every state. A modelling choice."
+    },
+    {
+      "cells": "External validity!H29",
+      "suspicion": "The non-chlorination share used for Indian states is the average of three figures that are the Kenya, Uganda and Malawi values of the water quality model.",
+      "why_dismissed": "A choice of proxy, with the source named in Inputs column AM. Not an error in this tab."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Thirteen rows of this unit show '#NAME?' for their label because the label is a HYPERLINK built with a custom function; the mechanical leads then list every one of them as a label mismatch. Resolving such labels to the cell they point at (the formula names it) would remove that noise.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
