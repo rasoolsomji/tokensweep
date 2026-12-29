@@ -1,0 +1,100 @@
+{
+  "id": "ilc-may22-grant-b119-releases-fixed-funding",
+  "snapshot": "fee8660dd59e",
+  "unit": "ilc-may22-grant-r0088-r0131",
+  "category": "wrong-reference",
+  "cells": [
+    "ILC_May22 grant!B119:D119",
+    "ILC_May22 grant (lower-bound)!B119:D119",
+    "ILC_long term!B119:D119",
+    "ILC_long term (lower-bound)!B119:D119"
+  ],
+  "claim": "The ILC scenario that holds other donors’ upstream spending fixed credits savings on that very spending in row 119, while ignoring the downstream costs that shrink.",
+  "evidence": [
+    {
+      "cell": "ILC_May22 grant!A119",
+      "value": "Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"
+    },
+    {
+      "cell": "ILC_May22 grant!B119",
+      "formula": "=(B89*B108)+((B97*B113*10000)*(1-B108))"
+    },
+    {
+      "cell": "ILC_May22 grant!A97",
+      "value": "Expenditure causally upstream of our donation - other donors"
+    },
+    {
+      "cell": "ILC_May22 grant!B97",
+      "value": 0
+    },
+    {
+      "cell": "ILC_May22 grant!A98",
+      "value": "Expenditure causally downstream of our donation"
+    },
+    {
+      "cell": "ILC_May22 grant!B98",
+      "formula": "=B92"
+    },
+    {
+      "cell": "ILC_May22 grant!B108",
+      "formula": "=B97/(B96+B97)"
+    },
+    {
+      "cell": "ILC_May22 grant!B113",
+      "formula": "=117/20005"
+    },
+    {
+      "cell": "ILC_May22 grant!A123",
+      "value": "Units of value attributed to $10,000 of ILC's spending"
+    },
+    {
+      "cell": "ILC_May22 grant!B53",
+      "formula": "='ILC costs'!C18"
+    },
+    {
+      "cell": "ILC_May22 grant!B102",
+      "value": 0
+    },
+    {
+      "cell": "ILC_May22 grant (lower-bound)!B119",
+      "formula": "=(B89*B108)+((B97*B113*10000)*(1-B108))"
+    },
+    {
+      "cell": "ILC_long term!B119",
+      "formula": "=(B89*B108)+((B97*B113*10000)*(1-B108))"
+    },
+    {
+      "cell": "ILC_long term (lower-bound)!B119",
+      "formula": "=(B89*B108)+((B97*B113*10000)*(1-B108))"
+    }
+  ],
+  "expected": "Use row 97 to calculate the remaining programme share in row 108 only. Value the released fraction of downstream costs in row 98, normalized to the number of people served by $10,000.",
+  "proposed_fix": [
+    {
+      "cell": "ILC_May22 grant!B119:D119",
+      "formula": "=(B89*B108)+(B98/B53*B113*10000*(1-B108))"
+    },
+    {
+      "cell": "ILC_May22 grant (lower-bound)!B119:D119",
+      "formula": "=(B89*B108)+(B98/B53*B113*10000*(1-B108))"
+    },
+    {
+      "cell": "ILC_long term!B119:D119",
+      "formula": "=(B89*B108)+(B98/B53*B113*10000*(1-B108))"
+    },
+    {
+      "cell": "ILC_long term (lower-bound)!B119:D119",
+      "formula": "=(B89*B108)+(B98/B53*B113*10000*(1-B108))"
+    }
+  ],
+  "explanation": "Found while reviewing ilc-may22-grant-b117-funging-mixes-cost-bases. Its range spans this row but its explanation explicitly leaves out row 119 and the proposed changes skip it. The related DSW row 122 report covers different tabs. Here A119 says upstream costs stay the same and downstream spending shrinks proportionally. B108 already uses other donors' continued spending B97 to find how much activity remains. The second term then values (1−B108) of B97 again, this time as spending released for other uses at the government rate. This gives positive government savings even when B98 and B92 are both zero. Row 98 identifies the downstream spending and points to government cost per person. Using 10000/B53 people puts the term on the same grant basis as row 89. I checked all four hidden ILC versions and the note on A119. It refers to the small size of the effect in another model and does not redefine what stays fixed.",
+  "impact": {
+    "size": "latent",
+    "basis": "With both cost lines zero the proposed formulas leave row 119 at zero and Kenya's May grant estimate at 7.215699843. In recalc.py I set Kenya's other-donor cost B97 to $0.25 per person and the scenario probability B102 to 10%, holding downstream costs at zero. The remaining share is 0.127045. B119 is 44.72194 as written versus 31.95817 with the correction, the latter equal to remaining programme value alone. B125 changes from 7.082202 to 7.120302. The same test takes B119 from 41.14263 to 28.37885 in the grant lower bound and from 55.76513 and 50.91759 to 43.28167 and 38.43412 in the two long-term tabs. These are legacy results only. Results summary E3, E4 and E7 stay 5.275528, 5.857030 and 8376.54."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
