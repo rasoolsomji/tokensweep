@@ -10,10 +10,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | moderate | `1.a MAIN Indonesia CEA!B38, 1.a MAIN Indonesia CEA!B39, 1.b ` | [The present value of the charity's fixed costs in cost period 2 (years 4 to 7) is discounted for the three years before the period twice. The formula takes the value of a cost paid from year 1 to year 7 and subtracts the](#1-a-main-indonesia-cea-b38-period-2-discounted-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | moderate | `1.a MAIN Indonesia CEA!B26, 1.b ALT. Georgia CEA!B26` | [The one-off budget for an initial research study, 25,000 dollars (B25), is added to the yearly running cost at the end of the scaling period (B26). The model then ramps the yearly cost in a straight line from B23 to B26,](#1-a-main-indonesia-cea-b26-one-off-research-budget-added-to-yearly-cost) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `1.a MAIN Indonesia CEA!B32, 1.b ALT. Georgia CEA!B32` | [Both single-line fixed cost checks in B32 discount the wait until costs begin using the health impact rate B59 instead of the cost rate B17 used in B27.](#1-a-main-indonesia-cea-b32-costs-use-impact-rate) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `1.a MAIN Indonesia CEA!B123, 1.b ALT. Georgia CEA!B123` | [The cost per year at full scale adds one year of fixed costs (B37) to the total cost of support to firms over all the years it is given (B48, which is the yearly cost multiplied by the two years in B47). A two-year total](#1-a-main-indonesia-cea-b123-yearly-cost-adds-two-years-of-support) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `1.b ALT. Georgia CEA!B10` | [The row is labelled as the number of years until there is a 50% chance that the change happens anyway, but in the Georgia tab the formula solves for 0.85, not 0.5. It returns 8.0 years, which is the time until a 15% chan](#1-b-alt-georgia-cea-b10-label-says-50-percent-formula-15) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `1.b ALT. Georgia CEA!N45, 1.b ALT. Georgia CEA!N65` | [Georgia's descriptions of technician staffing and the external validity adjustment still justify them with Indonesia's size and sodium consumption.](#1-b-alt-georgia-cea-n45-indonesia-rationales-retained) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `1.a MAIN Indonesia CEA!B32, 1.b ALT. Georgia CEA!B32` | [Both single-line fixed cost checks in B32 discount the wait until costs begin using the health impact rate B59 instead of the cost rate B17 used in B27.](#1-a-main-indonesia-cea-b32-costs-use-impact-rate) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `1.a MAIN Indonesia CEA!B136, 1.b ALT. Georgia CEA!B136` | [Both B136 total-cost results divide by the blank cell in the section heading B135, so both return #DIV/0!.](#1-a-main-indonesia-cea-b136-empty-cost-denominator) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
@@ -89,6 +89,39 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `1.a MAIN Indonesia CEA!B26` → `=B24`; `1.a MAIN Indonesia CEA!B27` → `=B31*(1-B$17)^(B21-1)+B25`; `1.b ALT. Georgia CEA!B26` → `=B24`; `1.b ALT. Georgia CEA!B27` → `=B31*(1-B$17)^(B21-1)+B25`; `1.a MAIN Indonesia CEA!B33` → `=IF(B$12<B21,0, IF(B$12>B22,B27, ((B23*((1-(1-B$17)^(B$12-B21+1))) + B28*((1-(1-B$17)^(B$12-B21+1))/(B$17)-1-((B$12-B21+1)-1)*(1-B$17)^(B$12-B21+1))) /(B$17)) *(1-B$17)^(B21-1) + B25))`; `1.b ALT. Georgia CEA!B33` → `=IF(B$12<B21,0, IF(B$12>B22,B27, ((B23*((1-(1-B$17)^(B$12-B21+1))) + B28*((1-(1-B$17)^(B$12-B21+1))/(B$17)-1-((B$12-B21+1)-1)*(1-B$17)^(B$12-B21+1))) /(B$17)) *(1-B$17)^(B21-1) + B25))`
 
 > **Review (gpt-6): confirmed, high confidence.** N25 and 3. Costs B4 explicitly cost a single initial study. B24 is the operational endpoint and B37 uses that value directly after scale-up. The additional 25000 in the endpoint thus increases the slope in B28 by 12500 per year, placing nothing in the first year and 37500 nominal over the next two. This cannot represent the cost in the note. The proposed repair handles the B33 branch that already includes B27. Also add the upfront cost once to the independent single-line check in B32 to keep it equal to B27 after the repair.
+
+### 1-a-main-indonesia-cea-b32-costs-use-impact-rate
+
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `1.a MAIN Indonesia CEA!B32, 1.b ALT. Georgia CEA!B32`
+
+**Claim.** Both single-line fixed cost checks in B32 discount the wait until costs begin using the health impact rate B59 instead of the cost rate B17 used in B27.
+
+**Evidence.**
+
+- `1.a MAIN Indonesia CEA!A32`: `value '   Total fixed costs over period, NPV (single line formula version)'`
+- `1.a MAIN Indonesia CEA!B32`: `=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$59)^(B21-1)`
+- `1.a MAIN Indonesia CEA!B27`: `=B31*(1-B$17)^(B21-1)`
+- `1.a MAIN Indonesia CEA!B31`: `=((B23*((1-B30)) + B28*((1-B30)/(B$17)-1-(B29-1)*B30)) /(B$17))`
+- `1.a MAIN Indonesia CEA!B21`: `value 1`
+- `1.a MAIN Indonesia CEA!A17`: `value 'Discount rate, for costs '`
+- `1.a MAIN Indonesia CEA!B17`: `value 0.04`
+- `1.a MAIN Indonesia CEA!A59`: `value 'Discount rate, for impacts per person [fixed]'`
+- `1.a MAIN Indonesia CEA!B59`: `value 0.014`
+- `1.b ALT. Georgia CEA!B32`: `=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$59)^(B21-1)`
+- `1.b ALT. Georgia CEA!B27`: `=B31*(1-B$17)^(B21-1)`
+- `1.b ALT. Georgia CEA!B21`: `value 1`
+- `1.b ALT. Georgia CEA!B17`: `value 0.04`
+- `1.b ALT. Georgia CEA!B59`: `value 0.04`
+
+**Expected.** Use B$17 for the final start-year discount in both B32 formulas.
+
+**Explanation.** I came across this while reviewing the Georgia B59 finding. Expanding B31 in B27 gives the formula in B32 except for the last discount factor. Both rows measure the same period 1 fixed costs at present value. All within-period terms use the cost rate and B33 also discounts the wait using B17. No health benefits enter this block. The start year of 1 hides the difference because the exponent is zero. In Georgia the rates also happen to coincide.
+
+**Impact basis.** recalc.py with both fixes leaves B32 at 577840 and 542800 today. Moving Indonesia B21 to 2 gives B32 388484 vs B27 378240, corrected B32 378240. With Georgia B21 at 2 and its cost rate B17 at 5%, B32 is 352800 vs B27 349125, corrected B32 349125. Neither B32 has consumers. Holding the changed inputs constant, B131/B132 remain 0.9320220681/1072.935968 in Indonesia and 39.80831887/25.12037756 in Georgia before and after the repair.
+
+**Proposed fix.** `1.a MAIN Indonesia CEA!B32` → `=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$17)^(B21-1)`; `1.b ALT. Georgia CEA!B32` → `=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$17)^(B21-1)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I checked the Indonesia tab. Row 32 is labelled as the 'single line formula version' of the fixed-cost total, that is, the same quantity as row 27 written without the helper rows. Row 27 is row 31 times (1-B$17)^(B21-1): the period's cost at its starting year, discounted back over the wait before the period begins at the cost discount rate (B17, 'Discount rate, for costs'). Row 32 repeats row 31's expression in one line and then multiplies by (1-B$59)^(B21-1), where B59 is 'Discount rate, for impacts per person'. Every other discount term in row 32 uses B17, row 33 (the same cost if the charity does not succeed) discounts its wait with B17, and nothing about a cost stream calls for the health-impact rate, so B59 in the last factor is a wrong reference. It is invisible today because period 1 starts in year 1 and the exponent is zero: B27 and B32 are both 577,840. I tested it by moving the start to year 2: B27 becomes 378,240 and B32 becomes 388,484, a ratio of 1.027, which is exactly (1-0.014)/(1-0.04). Two versions of one number that are meant to agree then disagree, and the only difference between them is this rate. Row 32 has no readers, so no result would be affected even then; 'latent' is right, on the understanding that what would go wrong is the check row, not the model. I did not re-run the Georgia tab, where the finding says the two rates happen to be equal.
 
 ### 1-a-main-indonesia-cea-b123-yearly-cost-adds-two-years-of-support
 
@@ -209,37 +242,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `1.b ALT. Georgia CEA!B59` → `0.014`
 
 > **Review (gpt-6): unclear, medium confidence.** I find the rate difference and the large sensitivity, but cannot identify a stale input from this workbook. Both B59s are independent point estimates without a distribution or a stated common source. Neither Start here! nor the notes define [fixed] as common across countries. It could mean held constant during simulation. The matching B17s explicitly say Standard input in CE, while the two B59s lack that statement. The copied growth assumptions and similar country layouts make the claim plausible. They leave open whether the alternative also tests a different impact discount. No cited spreadsheet or internal tie-out settles which rate should change.
-
-### 1-a-main-indonesia-cea-b32-costs-use-impact-rate
-
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `1.a MAIN Indonesia CEA!B32, 1.b ALT. Georgia CEA!B32`
-
-**Claim.** Both single-line fixed cost checks in B32 discount the wait until costs begin using the health impact rate B59 instead of the cost rate B17 used in B27.
-
-**Evidence.**
-
-- `1.a MAIN Indonesia CEA!A32`: `value '   Total fixed costs over period, NPV (single line formula version)'`
-- `1.a MAIN Indonesia CEA!B32`: `=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$59)^(B21-1)`
-- `1.a MAIN Indonesia CEA!B27`: `=B31*(1-B$17)^(B21-1)`
-- `1.a MAIN Indonesia CEA!B31`: `=((B23*((1-B30)) + B28*((1-B30)/(B$17)-1-(B29-1)*B30)) /(B$17))`
-- `1.a MAIN Indonesia CEA!B21`: `value 1`
-- `1.a MAIN Indonesia CEA!A17`: `value 'Discount rate, for costs '`
-- `1.a MAIN Indonesia CEA!B17`: `value 0.04`
-- `1.a MAIN Indonesia CEA!A59`: `value 'Discount rate, for impacts per person [fixed]'`
-- `1.a MAIN Indonesia CEA!B59`: `value 0.014`
-- `1.b ALT. Georgia CEA!B32`: `=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$59)^(B21-1)`
-- `1.b ALT. Georgia CEA!B27`: `=B31*(1-B$17)^(B21-1)`
-- `1.b ALT. Georgia CEA!B21`: `value 1`
-- `1.b ALT. Georgia CEA!B17`: `value 0.04`
-- `1.b ALT. Georgia CEA!B59`: `value 0.04`
-
-**Expected.** Use B$17 for the final start-year discount in both B32 formulas.
-
-**Explanation.** I came across this while reviewing the Georgia B59 finding. Expanding B31 in B27 gives the formula in B32 except for the last discount factor. Both rows measure the same period 1 fixed costs at present value. All within-period terms use the cost rate and B33 also discounts the wait using B17. No health benefits enter this block. The start year of 1 hides the difference because the exponent is zero. In Georgia the rates also happen to coincide.
-
-**Impact basis.** recalc.py with both fixes leaves B32 at 577840 and 542800 today. Moving Indonesia B21 to 2 gives B32 388484 vs B27 378240, corrected B32 378240. With Georgia B21 at 2 and its cost rate B17 at 5%, B32 is 352800 vs B27 349125, corrected B32 349125. Neither B32 has consumers. Holding the changed inputs constant, B131/B132 remain 0.9320220681/1072.935968 in Indonesia and 39.80831887/25.12037756 in Georgia before and after the repair.
-
-**Proposed fix.** `1.a MAIN Indonesia CEA!B32` → `=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$17)^(B21-1)`; `1.b ALT. Georgia CEA!B32` → `=((B23*((1-(1-B$17)^(B22-B21+1))) + ((B26-B23)/(B22-B21))*((1-(1-B$17)^(B22-B21+1))/(B$17)-1-((B22-B21+1)-1)*(1-B$17)^(B22-B21+1))) /(B$17))     *(1-B$17)^(B21-1)`
 
 ### 1-a-main-indonesia-cea-b136-empty-cost-denominator
 
