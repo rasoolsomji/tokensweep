@@ -1,0 +1,55 @@
+{
+  "unit": "model-r0080-r0123",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "Read rows 80–123, traced the 30 formulas and checked the timing effects, population averages, mortality subtraction, income and morbidity uplifts, cost savings, DALY conversion and benchmark. Reconciled all nine terms to the four benefit subtotals and 100% of value, checked the $30 and $60 multiples and reconstructed all 10x thresholds. I independently found the D123 issue and reviewed it. I ran whence, consulted the moral weight, benchmark, VAS and SMC sources and compared the country and uncertainty calculations. Correcting the two mismatched uncertainty factors reported here together with the already filed row 59 reference brings the schooling-only scenario D109 from 0.22003310 to 0.22712768 versus Model B111 of 0.22712494. Its small residual reflects the 0.667 versus 2/3 miscarriage factor.",
+  "not_checked": "The linked moral weights sheet supports 116 rounded from 116.2526 but I could not identify direct infant or DALY entries for 84 and 2.3 there. I checked their consistency within the workbook. I could not verify the external 2019 disability weights, the unpublished reasoning behind judgment calls, or scenario highlighting in the export.",
+  "findings": [
+    "uncertainty-analysis-p101-misstates-anxiety-average",
+    "heterogeneity-across-locations-t74-claims-constant-benefit",
+    "uncertainty-analysis-b67-mistimed-birth-adjustment",
+    "uncertainty-analysis-b88-development-uplift-differs"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Model!B82:B88",
+      "suspicion": "Mortality references skip like-named rows, and C88 refers to neonatal deaths.",
+      "why_dismissed": "B8 and B11 on the location tab are the actual best-guess averages. Later matching labels either refer back to Model or describe sensitivities. B88 deducts all of B84 as A88 requires. C88 and the inconsistent T8 citation are already in my earlier infant versus neonatal finding."
+    },
+    {
+      "cells": "Model!B90:B95",
+      "suspicion": "Morbidity markup is applied after the income effect.",
+      "why_dismissed": "The 25% ratio matches VAS Main CEA H61 rounded from 0.245176. Applying 7% only to direct deaths would reduce B106 by 0.217%, but the source models include morbidity among supplemental adjustments and all three tabs here consistently apply it to the full child mortality benefit. I cannot establish that an alternative base was intended."
+    },
+    {
+      "cells": "Model!B99:B105",
+      "suspicion": "Treatment benefit, anxiety average and DALY value may be stale.",
+      "why_dismissed": "SMC Main CEA H168 confirms 20%. C103 explicitly distinguishes 0.10 from the smaller 2021 comparison mean. The endpoints equal the estimates in row 131. The conflicting description in Uncertainty analysis is a separate finding. B104 matches B64 and the comparison sheet."
+    },
+    {
+      "cells": "Model!B111:C115",
+      "suspicion": "Reordered labels, unused totals or double counting.",
+      "why_dismissed": "The four numerators cover all nine components once and sum to 0.699701628. C115 is one, and the later rows 133–136 repeat the same figures."
+    },
+    {
+      "cells": "Model!B118:B123",
+      "suspicion": "Fixed costs, threshold and rounded benchmark.",
+      "why_dismissed": "0.00333 agrees with the source Main B11 of 0.003328414884 after rounding. The example costs and multiplier match the labels. Only the 75th-percentile numerator breaks the pattern."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Heterogeneity across locations!B10",
+      "note": "One caveat for my earlier Sierra Leone finding. J10 has an explicit 2020 observation note, unlike the 2022 values in C:I. This could explain the cutoff by vintage even though the cell note does not explicitly say to exclude Sierra Leone."
+    },
+    {
+      "cells": "Uncertainty analysis!J86",
+      "note": "The lower under-five reduction combined with the unchanged infant effect produces negative non-infant deaths averted (-0.00044043) and negative child mortality value in J89. N86 also goes negative. This may follow intentionally from varying one parameter at a time. P86 repeats the infant versus neonatal wording already identified in Model C88."
+    }
+  ],
+  "feedback": "",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
