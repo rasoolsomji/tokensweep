@@ -1,0 +1,34 @@
+{
+  "id": "ilc-may22-grant-b117-funging-mixes-cost-bases",
+  "snapshot": "fee8660dd59e",
+  "unit": "ilc-may22-grant-r0088-r0131",
+  "category": "unit-mismatch",
+  "cells": ["ILC_May22 grant!B117:D120"],
+  "claim": "The leverage and funging rows of the hidden ILC_May22 grant tab have the same fault as the DSW tabs (finding dsw-b120-funging-mixes-cost-bases, which does not list these cells): the value that a replacing funder's money would have produced elsewhere is computed as value per dollar x cost per person served x 10,000, the cost of serving 10,000 people, and subtracted from row 89, which is value per $10,000 donated.",
+  "evidence": [
+    {"cell": "ILC_May22 grant!A58", "value": "Total units of value per $10,000 donated"},
+    {"cell": "ILC_May22 grant!B89", "formula": "=B58*B81*B88"},
+    {"cell": "ILC_May22 grant!A53", "value": "Annual cost per person served"},
+    {"cell": "ILC_May22 grant!B53", "value": 1.717808487},
+    {"cell": "ILC_May22 grant!B117", "formula": "=(B89*B106)-B113*B53*B106*10000"},
+    {"cell": "ILC_May22 grant!B118", "formula": "=(B89*B107)-B114*B53*B107*10000"},
+    {"cell": "ILC_May22 grant!B120", "formula": "=(B89*B109)+B113*B92*10000"},
+    {"cell": "ILC_May22 grant!A123", "value": "Units of value attributed to $10,000 of ILC's spending"}
+  ],
+  "expected": "Costs on the same basis as the value they are set against: $10,000 of replaced funding in rows 117 and 118, and in row 120 the government spending that goes with $10,000 of the grant (cost per person times 10,000, divided by row 53).",
+  "proposed_fix": [
+    {"cell": "ILC_May22 grant!B117:D117", "formula": "=(B89*B106)-B113*B106*10000"},
+    {"cell": "ILC_May22 grant!B118:D118", "formula": "=(B89*B107)-B114*B107*10000"},
+    {"cell": "ILC_May22 grant!B120:D120", "formula": "=(B89*B109)+B113*B92/B53*10000"}
+  ],
+  "explanation": "Row 89 is units of value per $10,000 donated: row 57 is value per dollar, row 58 multiplies it by 10,000, and row 89 applies the adjustment factors. Rows 117 to 120 give the value that would exist without the grant in each scenario, and row 123, 'Units of value attributed to $10,000 of ILC's spending', is row 89 less their weighted sum. In the scenario that carries weight here (another philanthropic funder replaces the grant, 7.5% in row 101), the replacing funder would have to find the same $10,000, so what is lost elsewhere is B114 x 10,000. The formula has B114*B53*10000 instead: B53 is the annual cost per person served (1.72, 1.78 and 1.25 dollars), so the term is the cost of serving 10,000 people, not $10,000, and the deduction is scaled by the cost per person. The two bases agree only if a person costs exactly a dollar. Row 117 has the same construction (it carries no weight, row 100 is 0), and row 120 multiplies government cost per person by 10,000 where it should first be put on a per-dollar basis (it is 0 here because row 92 is 0). The effect in this tab is to overstate what the replacing funder gives up, hence to understate what happens without the grant and to overstate the grant's own contribution: with the costs on the $10,000 basis the tab's result falls by 1.6% for Kenya, 2.4% for Uganda and 0.4% for Malawi. I recognised the construction on reading the unit, having met it in the 'DSW 2022 to 2023 estimates' tab earlier in this session, and then found that another agent had left a handoff asking for it to be checked here. The same formulas are in the other hidden legacy tabs (ILC_long term and its lower-bound copy, ILC_May22 grant (lower-bound), DSW_long term (lower-bound), DSW_May22 grant and its lower-bound copy), which have no units; I list only this tab's cells. Nothing published depends on it: the tab is hidden, the visible tab that reads it (Internal validity adjustment) takes rows 11 and 34, which are upstream of this block, and its result goes only to the hidden ILC&DSW tab. I left row 119 alone; the DSW version of that row is the subject of a separate finding.",
+  "impact": {
+    "size": "none",
+    "basis": "No published result changes: in my recalc.py run with the three proposed formulas, Results summary!B3:E4 are unchanged (for example E3 5.275528027 and E4 5.85702974) and so is Internal validity adjustment!B5 (0.7509372997). Within the hidden tab: B118:D118 go from 130.9901935, 49.36831162, 291.5800392 to 181.3677549, 104.114342, 309.0920544; B121:D121 from 9.82426451, 3.702623371, 21.86850294 to 13.60258161, 7.808575651, 23.18190408; and the tab's result B125:D125 from 7.215699843, 5.092363374, 10.668836 to 7.102914258, 4.969797634, 10.62962999 (-1.56%, -2.41%, -0.367%). I use 'none' because the target's README says an error that shows only in the hidden legacy tabs changes no published result; the numbers in the tab itself are wrong today."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

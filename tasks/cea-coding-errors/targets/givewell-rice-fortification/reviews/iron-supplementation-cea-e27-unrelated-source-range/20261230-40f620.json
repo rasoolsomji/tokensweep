@@ -1,0 +1,18 @@
+{
+  "finding": "iron-supplementation-cea-e27-unrelated-source-range",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "E27 is the source cell for the typed -20% in D27 ('Bioavailability-adjusted iron intake (relative to trial settings)'). It holds a link into this same workbook, to a tab identified only by number (gid 1239383184) and the range E89:F89. The snapshot does not record tab numbers, so, like the finding, I checked the range on every tab instead. Only three tabs have anything in E89:F89: 'Iron fortification CEA' has 0.44 and 0.44 on a row labelled as the share of pregnant women taking iron and folic acid supplements; the two GBD tabs have text ('Under 1', 'Indonesia'; 'Uttarakhand', 'YLDs'). None is an iron intake relative to trial settings, and none is -20% or 80%. I also looked for where such a figure could live: the tab on bioavailability-adjusted absorption has nine rows and no row 89, and the dose adjustment in the fortification model (row 40) is a formula giving -98%, not -20%. So whichever tab the number refers to, the cited range does not hold the cited quantity; the link is stale, most likely pointing at where a row sat in an earlier layout. The related model givewell-iron-folic-acid gives the same row a different and proper source (a workbook on bioavailability-adjusted iron absorption), which shows a real citation was expected here. Why medium: I cannot identify the tab from the snapshot, so I am relying on having checked every tab at that address, and a tab that existed in the original but was deleted before the export cannot be excluded. It is a broken citation with no effect on any number, and the finding rightly proposes no change to D27, which stays unsupported until the right source is found.",
+  "impact_check": "E27 is text and nothing reads it. trace.py shows D27 is read only by D29 (=D27*D28); I ran no recalculation because the claim concerns the citation alone.",
+  "evidence": [
+    {"cell": "Iron supplementation CEA!E27", "value": "https://docs.google.com/spreadsheets/d/145-2SzApMbKGpeCSWCAcMKPBrMJ2KXRJsthBaM08xjk/edit?gid=1239383184#gid=1239383184&range=E89:F89"},
+    {"cell": "Iron supplementation CEA!D27", "value": -0.2},
+    {"cell": "Iron fortification CEA!E89", "value": 0.44},
+    {"cell": "Iron fortification CEA!B89", "value": "Percentage of women who take iron and folic acid supplements during pregnancy for at least 100 days"},
+    {"cell": "GBD 2021 estimates!E89", "value": "Under 1"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

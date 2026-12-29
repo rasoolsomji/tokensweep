@@ -1,0 +1,19 @@
+{
+  "finding": "uncertainty-analysis-p101-misstates-anxiety-average",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "P101 is the note beside the best-guess DALY improvement in the uncertainty table. It says the figure 'is the average of DALY burden of mild and moderate anxiety from our Comparisons to other outcomes sheet'. I looked the two weights up on that sheet: B62, mild anxiety, is 0.02960415 and B68, moderate anxiety, is 0.13340737, both marked 'Source: GBD 2021 disability weights'. Their average is 0.0815. The value the note describes, B101, is =Model!B103, which is =AVERAGE(0.05,0.15) = 0.10. So the note states an equality that does not hold: the model's figure is about a fifth higher than the average it is said to be. Model's own note on the same parameter (C103) has been brought up to date and says so in terms: a rough subjective guess, 'slightly higher than the average of the disability weights for moderate and mild anxiety from GBD 2021' and equal to the GBD 2019 average. The note in the uncertainty tab is the earlier wording, left behind when the comparison sheet moved to the 2021 weights; the same thing happened to the note two blocks up in this tab (P88, the subject of another finding). The value is the intended one, as Model's note makes plain, so only the description is wrong and nothing changes numerically. I had seen this note while auditing the unit that contains it (uncertainty-analysis-r0094-r0113) but did not check it against the comparison sheet then, so this is a review, not an independent find.",
+  "impact_check": "P101 is text with no readers. Stored values: 'Uncertainty analysis'!B101 = 0.1; 'Comparisons to other outcomes'!B62 = 0.02960415 and B68 = 0.13340737, mean 0.08150576.",
+  "evidence": [
+    {"cell": "Uncertainty analysis!P101", "value": "GiveWell guesstimate. This is the average of DALY burden of mild and moderate anxiety from our 'Comparisons to other outcomes' sheet"},
+    {"cell": "Uncertainty analysis!B101", "formula": "=Model!B103"},
+    {"cell": "Model!B103", "formula": "=AVERAGE(0.05,0.15)"},
+    {"cell": "Comparisons to other outcomes!B62", "value": 0.02960415},
+    {"cell": "Comparisons to other outcomes!B68", "value": 0.13340737},
+    {"cell": "Comparisons to other outcomes!C62", "value": "Source: GBD 2021 disability weights"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
