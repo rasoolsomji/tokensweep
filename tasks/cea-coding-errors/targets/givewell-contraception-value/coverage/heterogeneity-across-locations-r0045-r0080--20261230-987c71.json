@@ -1,0 +1,31 @@
+{
+  "unit": "heterogeneity-across-locations-r0045-r0080",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "All 529 formula cells of rows 45 to 80, which restate Model rows 34 to 78 (income, maternal mortality and maternal morbidity benefits) for the low-income average, eight countries and eight scenario columns. Column A and B links: listed, by script, the Model row each label and each value links to and compared the stored values with Model's; every linked value equals Model's, and the label and value come from the same Model row in every row but 63 and 71 (already filed). Column B's two own formulas (B48 household size with contraception, B80 the morbidity total) give the same numbers as Model!B37 and Model!B78. Calculation rows: read each against the Model formula it restates, matching the references row for row (rows 25 to 28 of this tab are Model rows 10 to 13), and recomputed all 464 numeric cells of columns C to R from the stored inputs of the same column with a read-only script: no differences. Rows described as not varying by country hold column B's value in every column.",
+  "not_checked": "Rows 1 to 44 and 81 onward, which this block reads and feeds, beyond reading the formulas of the cells referred to. Whether scaling the income benefit by the country's ratio of pregnancies averted (row 52) is the right model; the note in T52 describes it.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Heterogeneity across locations!F60",
+      "suspicion": "In the rows that do not vary by country (60, 64, 66, 70, 71, 73, 75, 77) each column copies a neighbour, but F copies C instead of E and K copies I instead of J (K also in row 79).",
+      "why_dismissed": "All the cells in each of these rows hold the same value, so nothing differs, and rows 31 to 37 of the tab show where the pattern comes from (D and E are empty there, so F had to reach back to C). A chain of copies is fragile if one country's value were overridden, but the notes say these rows are not meant to vary. Untidy, not an error."
+    },
+    {
+      "cells": "Heterogeneity across locations!C52:R52",
+      "suspicion": "The country version of the income benefit multiplies the present value by the country's pregnancies averted over the average's, which Model's formula does not do, while also using the country's own household size.",
+      "why_dismissed": "The note in T52 states the scaling; in column B and in the scenario columns that leave pregnancies averted alone the ratio is 1 and the formula reduces to Model's. A modelling choice."
+    },
+    {
+      "cells": "Heterogeneity across locations!T74",
+      "suspicion": "The note says the row does not vary by country although it is calculated per country.",
+      "why_dismissed": "Already filed as heterogeneity-across-locations-t74-claims-constant-benefit. I noticed the note but had put it down as wording, so I do not claim an independent find."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For a tab that restates another through links, a listing of 'label links to row X, value links to row Y' per row finds misaligned labels at once; unit.py could print it for rows where both A and B are plain links to the same tab.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
