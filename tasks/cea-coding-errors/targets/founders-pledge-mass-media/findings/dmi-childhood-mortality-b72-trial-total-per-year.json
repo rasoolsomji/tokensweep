@@ -1,0 +1,138 @@
+{
+  "id": "dmi-childhood-mortality-b72-trial-total-per-year",
+  "snapshot": "60e739229f0b",
+  "unit": "dmi-childhood-mortality-r0040-r0088",
+  "category": "unit-mismatch",
+  "cells": [
+    "DMI childhood mortality!B72:B73",
+    "DMI childhood mortality!B82:B83"
+  ],
+  "claim": "The four- and eight-year present values use the benefits of the full 2.9-year trial as the payment for each year.",
+  "evidence": [
+    {
+      "cell": "DMI childhood mortality!A15",
+      "value": "Length that radio show was on radios"
+    },
+    {
+      "cell": "DMI childhood mortality!B15",
+      "value": 2.9
+    },
+    {
+      "cell": "DMI childhood mortality!A36",
+      "value": "Number children who newly seek out treatment per year"
+    },
+    {
+      "cell": "DMI childhood mortality!B37",
+      "formula": "=B36*B24*B3*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B38",
+      "formula": "=B36*B6*B27*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B44",
+      "formula": "=B43*B26*B7*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B45",
+      "formula": "=B43*B10*B29*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B51",
+      "formula": "=B50*B25*B13*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B52",
+      "formula": "=B50*B14*B27*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B61",
+      "formula": "=(B37+B44+B51)*(1-B23)"
+    },
+    {
+      "cell": "DMI childhood mortality!B62",
+      "formula": "=(B45+B52+B38)*(1-B23)"
+    },
+    {
+      "cell": "DMI childhood mortality!A68",
+      "value": "Medium case scenario: strongly diminuishing effects over 4 years"
+    },
+    {
+      "cell": "DMI childhood mortality!A71",
+      "value": "Years of effectiveness"
+    },
+    {
+      "cell": "DMI childhood mortality!B71",
+      "value": 4
+    },
+    {
+      "cell": "DMI childhood mortality!B72",
+      "formula": "=PV(B70,B71,-B61,0,10)"
+    },
+    {
+      "cell": "DMI childhood mortality!B73",
+      "formula": "=PV(B70,B71,-B62,0,1)"
+    },
+    {
+      "cell": "DMI childhood mortality!A78",
+      "value": "Best case scenario: moderately diminuishing effects for 8 years"
+    },
+    {
+      "cell": "DMI childhood mortality!A81",
+      "value": "Years of effectiveness"
+    },
+    {
+      "cell": "DMI childhood mortality!B81",
+      "value": 8
+    },
+    {
+      "cell": "DMI childhood mortality!B82",
+      "formula": "=PV(B80,B81,-B61,0,10)"
+    },
+    {
+      "cell": "DMI childhood mortality!B83",
+      "formula": "=PV(B80,B81,-B62,0,1)"
+    },
+    {
+      "cell": "FEM Family Planning (Kano, Nige!B29",
+      "formula": "=(B28+B27)*B13"
+    },
+    {
+      "cell": "FEM Family Planning (Kano, Nige!B37",
+      "formula": "=PV(B36,B41,-B27,0,1)"
+    },
+    {
+      "cell": "FEM Family Planning (Kano, Nige!B38",
+      "formula": "=PV(B36,B41,-B28,0,1)"
+    }
+  ],
+  "expected": "Use annual benefits in a PV with one period per year. Under the displayed four- and eight-year horizons this means dividing the payments by B15. If the intention is a separate post-trial tail, count the trial once and model that tail explicitly.",
+  "proposed_fix": [
+    {
+      "cell": "DMI childhood mortality!B72",
+      "formula": "=PV(B70,B71,-B61/B15,0,1)"
+    },
+    {
+      "cell": "DMI childhood mortality!B73",
+      "formula": "=PV(B70,B71,-B62/B15,0,1)"
+    },
+    {
+      "cell": "DMI childhood mortality!B82",
+      "formula": "=PV(B80,B81,-B61/B15,0,1)"
+    },
+    {
+      "cell": "DMI childhood mortality!B83",
+      "formula": "=PV(B80,B81,-B62/B15,0,1)"
+    }
+  ],
+  "explanation": "I came across this while reviewing the DMI death discount. All six disease outcomes multiply annual quantities by B15 before aggregation. B61 and B62 retain this duration. With decay set to zero, B73 and B83 give 1,529.067836 and 3,058.135672 deaths averted, exactly four and eight times the entire trial, equivalent to 11.6 and 23.2 years of constant annual effects. Both period counts are explicitly years. FEM uses its annual B27 and B28 in the comparable PV calculations, bypassing its duration adjustment in B29. The possible alternative of full trial benefits followed by fading effects could explain keeping the first payment intact, but it would still require annual flows thereafter. The simple annualization below puts the medium scenario below the airing-only case because 60% decay begins right away. That ordering merits checking the intended start of decay before adopting a particular fix.",
+  "impact": {
+    "size": "large",
+    "basis": "With the original discount rates, annualizing the four payments in recalc gives B73 863.8337335 → 297.8737012 and B83 2243.302616 → 773.5526261. B66 stays 2.25658962, B76 falls from 5.099363653 to 1.75840126, B86 from 13.24261299 to 4.566418272 and B88 from 3.374445595 to 2.272443381 (−32.7%). This holds all costs fixed."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
