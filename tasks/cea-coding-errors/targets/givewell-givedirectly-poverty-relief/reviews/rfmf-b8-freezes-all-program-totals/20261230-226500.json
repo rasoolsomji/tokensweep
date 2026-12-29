@@ -1,0 +1,19 @@
+{
+  "finding": "rfmf-b8-freezes-all-program-totals",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read the whole RFMF tab and Country rows 26 to 28. Row 7 (households that received large one-off transfers) is linked to Country row 28 in every column. Row 8 (households that received other kinds of transfer) is a typed number minus row 7: =406932-B7, =186900-C7, =221157-E7, =120520-F7. The four typed numbers are, to the digit, the 'All programs' figures in Country!B27, C27, E27 and F27, and Mozambique, which has no figure in Country row 27, has no formula in row 8. The note on A7 and A8 names the Country tab as the source for both rows. So row 8 was plainly meant to be 'all programmes minus large transfers' from the Country tab, with one half linked and the other half retyped. I looked for a reason to freeze the totals: both Country rows sit under the same heading ('Recipients paid since 2011') with the same source, and nothing dates one differently from the other. The consequence is as the finding says. Because row 10 adds rows 7 and 8 back together, its numerator is the typed total whatever happens in the Country tab; and if the large-transfer count in Country row 28 is updated, row 8 moves the wrong way. This is exactly the task's hardcoded-value case: the same quantity held in a cell and typed in a formula. Today the two agree, so nothing is wrong yet, and nothing outside the tab reads these rows, so 'latent' is the right size.",
+  "impact_check": "My own recalc.py runs. With Country!B27 = 426932 and B28 = 142997 (20,000 more households, all on large transfers) and the workbook as written: RFMF!B7 122997 -> 142997, B8 283935 -> 263935 (it should not move), B10 unchanged at 0.1077271023 (it should rise). With RFMF!B8 set to =Country!B27-B7 and the same inputs: B8 stays 283935 and B10 becomes 0.113021702. New CEA!B68 is 3.259245046 in both runs; trace.py shows nothing outside RFMF reads rows 8 or 10.",
+  "evidence": [
+    {"cell": "RFMF!B8", "formula": "=406932-B7"},
+    {"cell": "Country!B27", "value": 406932},
+    {"cell": "RFMF!F8", "formula": "=120520-F7"},
+    {"cell": "Country!F27", "value": 120520},
+    {"cell": "RFMF!B7", "formula": "=Country!B28"},
+    {"cell": "RFMF!B10", "formula": "=(B7+B8)/(B6*1000000)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

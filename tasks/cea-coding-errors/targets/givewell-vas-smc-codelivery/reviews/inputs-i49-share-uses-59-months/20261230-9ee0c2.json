@@ -1,0 +1,17 @@
+{
+  "finding": "inputs-i49-share-uses-59-months",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I found this independently while auditing unit counterfactual-mortality-r0001-r0054, before looking at the filed findings; my model also wrote the finding, so this is a repeat find and not a second opinion. My route was from the other side: 'Counterfactual mortality' rows 48 to 50 build the share of under-fives aged 6 to 59 months as (H48-H49)/H48 from Inputs!H33 = 59 ('Total number of months of life in which children are under 5 years old') and Inputs!H34 = 5 ('Number of months of life in which children are under 6 months old'), giving 54/59 = 0.915, and row 24 reads the same share from Inputs row 49, typed as =54/59. A child is under five for 60 months of life (ages 0 to 59 months) and under six months for 6 of them (ages 0 to 5), so on the even-spread assumption the model states in the notes on E50 and E51 ('equal across monthly age brackets from 0 to 59 months') the share is 54/60 = 0.9. The counts 59 and 5 look carried over from the post-neonatal rows just above (rows 14 and 15, 38 and 39), where 11 and 5 are right because the first month of life is excluded there; the population is not restricted in that way. The effect is that the estimated population aged 6 to 59 months is 1.7% too large and both mortality rates 1.7% too low. I hold this at medium because the two labels can be read as counting whole months after the first, which would be a convention and not a slip; against that, the same model's note counts brackets from 0.",
+  "impact_check": "My own recalc.py run with Inputs!H33 = 60, H34 = 6 and Inputs!I49:AJ49 = 54/60: 'Counterfactual mortality'!S26 0.02227810719 -> 0.02265570223 (+1.69%), S54 0.002423770516 -> 0.002464851373 (+1.69%); Main CEA!S3 54.32367013 -> 55.17485493 (+1.57%), X3 10.09075407 -> 10.23739494 (+1.45%), AB3 2.800386128 -> 2.823200161 (+0.815%), AC3 87.72428732 -> 89.10964363 (+1.58%).",
+  "evidence": [
+    {"cell": "Inputs!H33", "value": 59},
+    {"cell": "Inputs!H34", "value": 5},
+    {"cell": "Inputs!S49", "formula": "=54/59"},
+    {"cell": "Counterfactual mortality!H50", "formula": "=(H48-H49)/H48"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

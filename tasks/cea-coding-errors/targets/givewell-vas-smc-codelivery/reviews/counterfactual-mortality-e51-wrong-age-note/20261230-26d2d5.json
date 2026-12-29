@@ -1,0 +1,16 @@
+{
+  "finding": "counterfactual-mortality-e51-wrong-age-note",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing the unit that contains the cell (counterfactual-mortality-r0001-r0054), before reading the filed findings, and wrote this review in place of a duplicate. The note on E51 says 'We don't know the population size for 3-59 month olds' and ends 'to estimate the population of 3-59 month olds'. The row it is attached to is labelled 'Estimated population of 6-59 month olds', and its formula, =R47*$H$50, multiplies the under-five population by the share built in H50 from the months under six months of age (Inputs!H34). Every other row of the block is about children aged 6 to 59 months, the group eligible for vitamin A. Children aged 3 to 59 months are the group eligible for seasonal malaria chemoprevention, and the same sentence appears in GiveWell's SMC model (targets/givewell-smc, notes of its 'Counterfactual malaria' tab), which this section was adapted from. So the note is a carry-over that was not reworded when the age range changed. The formula and label agree with each other and with the rest of the tab; only the note is out of step, so label-mismatch with impact none is right.",
+  "impact_check": "The note is text that nothing reads; changing it alters no number. recalc.py --watch gives 'Counterfactual mortality'!S51 = 1286511.955 and S54 = 0.002423770516 as stored.",
+  "evidence": [
+    {"cell": "Counterfactual mortality!E51", "value": "Estimated population of 6-59-month olds"},
+    {"cell": "Counterfactual mortality!R51", "formula": "=R47*$H$50"},
+    {"cell": "Counterfactual mortality!H50", "formula": "=(H48-H49)/H48"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

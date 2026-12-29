@@ -1,0 +1,17 @@
+{
+  "finding": "full-cea-e38-government-share-of-total",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The note on E38 gives the government's non-commodity cost two ways and presents them as the same thing: '20% of the non-commodity cost incurred by the NGO implementing the program, or about a quarter of total non-commodity costs'. The formulas follow the first: C38 and D38 are row 37 times 0.2. I worked the second out from the stored values: the government's 1,515,558.80 against the two parties' combined 9,093,352.80 (rows 37 and 38, which is what row 40 adds) is exactly one sixth, 16.7%. A quarter of the total would need the government figure to be a third of the NGO's, not a fifth. I tried the other readings of 'total': if it means the NGO's cost alone, the share is 20%, which is the first statement again and still not a quarter; no reading of the note gives 25% from a 0.2 multiplier. So the two halves of the sentence do not agree, and since the formulas, the row label and the more exact half all say 20% of the NGO cost, the loose half is the one that is off. The finding is right to leave the numbers alone. Why only medium: the sentence opens 'We roughly guess' and says 'about', so the authors may have meant no more than 'a modest fraction', and the task does not ask for imprecise wording to be reported. I confirm it because the gap is between a sixth and a quarter, which is more than rounding, and because the second statement, taken at face value, describes an input half again as large as the one in the model (see impact_check).",
+  "impact_check": "The note is text and changes nothing. To size the difference between its two statements I ran recalc.py with C38:D38 set to =C37/3 (the multiplier that would make the government's share a quarter of the total): Full CEA!B38 1515558.8 -> 2525931.333, B276 7.573192409 -> 7.399690868 (-2.29%), B281 5173.231378 -> 5294.528826 (+2.34%). That is a comparison, not a proposed change.",
+  "evidence": [
+    {"cell": "Full CEA!C38", "formula": "=C37*0.2"},
+    {"cell": "Full CEA!B37", "value": 7577794},
+    {"cell": "Full CEA!B38", "value": 1515558.8},
+    {"cell": "Full CEA!C40", "formula": "=C23+C31+C37+C38"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
