@@ -1,0 +1,36 @@
+{
+  "finding": "inputs-e147-note-adjustment-not-source",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Whence uniquely matches H147 to D40 of the cited Main calcs sheet. Rebuilding that row gives the 60/40 average at D37 times 0.4 times 0.75 times 0.9, or 0.005808839. C38 in the source explicitly gives a 70% replicability reduction, and C39 describes the separate 10% reduction. The 55% in E147 cannot explain this calculation. Income increases H28 reads H147 directly and H29 only converts it to a log. I would update the description. Whether a different program-specific adjustment is preferable is separate.",
+  "impact_check": "The note is not an input. As a check I retained the 10% external adjustment but substituted the stated 55% replicability reduction, setting H147 to 0.02151421834*0.45*0.9 in recalc.py. H5 rose from 10.38130652 to 11.47408386. That is a sensitivity test only. Correcting E147 leaves all quantities unchanged.",
+  "evidence": [
+    {
+      "cell": "Inputs!H147",
+      "value": 0.0058088
+    },
+    {
+      "cell": "Income increases!H28",
+      "formula": "=Inputs!H147"
+    },
+    {
+      "source": "1zeVV1nDmM",
+      "cell": "Main calcs!D37",
+      "formula": "=D35*F18+D36*F29"
+    },
+    {
+      "source": "1zeVV1nDmM",
+      "cell": "Main calcs!D38",
+      "formula": "=0.4*0.75-1"
+    },
+    {
+      "source": "1zeVV1nDmM",
+      "cell": "Main calcs!D40",
+      "formula": "=D37*(1+D38)*(1+D39)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
