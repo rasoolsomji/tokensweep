@@ -1,0 +1,21 @@
+{
+  "unit": "who-routine-vaccination-coverag-r0116-r0235",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "Read the two formula columns (Q and R) in the unit's rows and worked several of them by hand against columns E and G (Angola BCG 2016 to 2025, the start of DTP1). Then, because the unit stands for the whole tab, checked the rest of the kept rows with a script that only reads the cells file: one formula pattern in Q and one in R over all kept rows to row 21339; 28 country blocks, each starting with BCG in 2016; within every country-and-vaccine series each row is one year after the row above, so column Q's test for consecutive years never misfires; columns B and C never differ, so Q's use of C and R's use of A for the country are equivalent; R is '-' on the first row of every block. Checked the scale of column G (3,176 of 3,187 values above 1, the rest 0 or 1) and how the model reads it (Inputs row 22 looks column G up and divides by 100). Searched every tab's formulas, labels and notes for anything that reads or mentions columns Q and R: nothing does.",
+  "not_checked": "The pasted WHO/UNICEF figures themselves (columns A to O) are data and there is no source snapshot of them to compare. Rows of countries outside the model's 28 were left out of the snapshot, so I could not see them; the formulas there are said to be the same.",
+  "findings": [
+    "who-routine-vaccination-coverag-q116-percent-as-fraction",
+    "who-routine-vaccination-coverag-r116-country-from-row-above"
+  ],
+  "leads_dismissed": [
+    {"cells": "WHO Routine vaccination coverag!R116:R235", "suspicion": "The window in column R is the last five years including the current one (year > E-5 and <= E), but in the first years of the table it averages fewer than five changes (one in 2017, two in 2018) without saying so.", "why_dismissed": "The table starts in 2016, so a shorter window is all that is available; the heading describes the intent. Not a wrong reference."},
+    {"cells": "WHO Routine vaccination coverag!Q116:Q235", "suspicion": "Where last year's coverage is 100 the corrected formula would divide by zero, and where it is 1 the present formula does.", "why_dismissed": "The IFERROR wrapper returns '-' in both cases, which is a reasonable display for an undefined change."}
+  ],
+  "handoffs": [],
+  "feedback": "The target README says this tab 'feeds Inputs'. That is true of column G only; the two formula columns that make up this unit are read by nothing. Saying so in the README would help the next auditor size findings here. For a unit that stands for thousands of identical rows, a tool option to confirm that the formula pattern is uniform over the whole tab would save writing a script.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

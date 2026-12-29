@@ -1,0 +1,31 @@
+{
+  "id": "who-routine-vaccination-coverag-q116-percent-as-fraction",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "who-routine-vaccination-coverag-r0116-r0235",
+  "category": "unit-mismatch",
+  "cells": ["WHO Routine vaccination coverag!Q116:Q235"],
+  "claim": "Column Q ('YoY % change in the unvaccinated') computes the unvaccinated share as 1 minus coverage, but coverage in column G is in percent (40, 69, 74), not a fraction, so every value in the column has the wrong size and usually the wrong sign; column R averages them. The same formula runs down the whole tab, to row 21339.",
+  "evidence": [
+    {"cell": "WHO Routine vaccination coverag!Q2", "value": "YoY % change in the unvaccinated"},
+    {"cell": "WHO Routine vaccination coverag!G116", "value": 40},
+    {"cell": "WHO Routine vaccination coverag!G117", "value": 69},
+    {"cell": "WHO Routine vaccination coverag!Q117", "formula": "=IFERROR(IF(AND($C117=$C116, $D117=$D116, $E117=$E116+1), ((1-$G117)-(1-$G116))/(1-$G116), \"\"),\"-\")"},
+    {"cell": "WHO Routine vaccination coverag!Q117", "value": 0.7435897436},
+    {"cell": "WHO Routine vaccination coverag!R125", "value": 0.05260117568},
+    {"cell": "Inputs!I22", "value": 0.67}
+  ],
+  "expected": "The change in the share not vaccinated, with coverage on the scale column G uses: (100 - this year's coverage) against (100 - last year's).",
+  "proposed_fix": [
+    {"cell": "WHO Routine vaccination coverag!Q116:Q235", "formula": "=IFERROR(IF(AND($C116=$C115, $D116=$D115, $E116=$E115+1), ((100-$G116)-(100-$G115))/(100-$G115), \"\"),\"-\")"}
+  ],
+  "explanation": "The heading of column Q is the year-on-year percentage change in the unvaccinated. The formula takes this year's and last year's coverage from column G and computes ((1-G this year)-(1-G last year))/(1-G last year), which is right only if G is a fraction between 0 and 1. It is not: column G holds WHO/UNICEF coverage in percent. Of its 3,187 values in the snapshot 3,176 are above 1 and the other eleven are exactly 0 or 1, and where the model uses the column it divides by 100 (the lookups in Inputs row 22 end in /100, giving 0.67 for Angola). With percentages, 1-G is a negative number of no meaning (1-69 = -68), and the ratio that results is roughly the change in coverage with a slightly wrong denominator, not the change in the unvaccinated. Angola, BCG, 2016 to 2017: coverage rose from 40 to 69, so the unvaccinated fell from 60% to 31% of children, a change of -48%; Q117 shows +74%. The sign is wrong whenever coverage moves, because a rise in coverage is a fall in the unvaccinated. Column R ('Average YoY change over the last 5 years') averages column Q and inherits the error: R125 shows +5.3% for Angola's BCG where the corrected figures average -4.1%. I looked for a reading that saves the formula: there is no note on Q2 or R2, no cell rescales G before Q reads it, and the 1-G construction itself shows the author had a 0-to-1 scale in mind. The eleven values of 0 or 1 are whole numbers like the rest (coverage of 0% or 1%), not fractions. Nothing in the workbook reads columns Q or R (I searched every tab's formulas for references to them), and no note or label elsewhere mentions these figures, so the model's results do not depend on them; they are a side calculation left in the published tab.",
+  "impact": {
+    "size": "latent",
+    "basis": "The numbers in columns Q and R are wrong today, but trace.py and a search of all formulas show that nothing reads them, so no result changes. recalc.py with Q117:Q125 set to the proposed formula (100 in place of 1): Q117 0.7435897436 -> -0.4833333333, Q118 0.07352941176 -> -0.1612903226, Q120 -0.1408450704 -> 0.3571428571, Q124 -0.1518987342 -> 0.6, Q125 0.1343283582 -> -0.28125, R125 0.05260117568 -> -0.04054395166. I use 'latent' and not 'none' because numbers in the workbook are wrong and would mislead anyone who took a growth rate for the unvaccinated from these columns."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

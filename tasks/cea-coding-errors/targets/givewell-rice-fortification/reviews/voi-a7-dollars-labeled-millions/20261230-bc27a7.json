@@ -1,0 +1,18 @@
+{
+  "finding": "voi-a7-dollars-labeled-millions",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read the whole VOI tab (eleven rows). A7 ends in ', $m'; it is the only label in the tab that names a unit of money. B7 is =sum('Iron fortification CEA'!E5:F5)/3*5. The two cells it adds are the programme costs for the two states in whole dollars (2,430,969 and 1,637,164, built from the budget in NI Cost, whose totals are headed in USD), so B7 is 6,780,222 dollars: three years of cost turned into a yearly figure and multiplied by five. Nothing divides by a million. The rows around it confirm the scale the tab works in: B6 and B8 use the same formula and carry no unit, B9 adds the three, and B10 multiplies the sum by a value per dollar (B4 = 0.00335) to get units of value that B11 compares with B5, itself built from a cost in dollars. If B7 really were in millions the sum in B9 would mix units and B11 would be meaningless, so the number is right and the '$m' is a leftover. I looked for a note on the row and found none; the notes file for the tab is empty. This is a wrong unit in a label, not an imprecise one (it is off by a factor of a million), so I think it falls within the task. No formula is affected.",
+  "impact_check": "A7 is text and nothing reads it. recalc.py --watch gives VOI!B7 = 6780221.833 and VOI!B11 = 0.287273633 as stored; changing the label changes neither. I did not re-run the model outputs because no number depends on a label.",
+  "evidence": [
+    {"cell": "VOI!A7", "value": "Additional funding to other Indian states to support rice fortification in the next 5 years, $m"},
+    {"cell": "VOI!B7", "formula": "=sum('Iron fortification CEA'!E5:F5)/3*5"},
+    {"cell": "VOI!A8", "value": "Additional funding to other countries to support iron fortification in the next 5 years"},
+    {"cell": "VOI!B10", "formula": "=B9*B3*B4"},
+    {"cell": "Iron fortification CEA!E5", "value": 2430969.421}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
