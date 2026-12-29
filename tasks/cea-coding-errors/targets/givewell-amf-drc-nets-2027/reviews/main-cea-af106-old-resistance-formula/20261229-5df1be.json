@@ -1,0 +1,53 @@
+{
+  "finding": "main-cea-af106-old-resistance-formula",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The dependency changes at AE/AF within the same block of states. Both sides buy 100% chlorfenapyr and have identical PBO adjustments. The note on AE106 refers to existing PBO nets and there is no separate assumption about existing nets in the last three states. I switched only future purchases from chlorfenapyr to PBO in Kogi and Lagos. Kogi's reconstructed historical mortality stayed at 0.0071210643, while Lagos's moved from 0.0034844994 to 0.0034786290. The general ITN template uses the latter dependence for both states. This is consistent with an incomplete change in this grant copy.",
+  "impact_check": "I restored the mean of Insecticide resistance rows 42:44 for AF:AH with recalc.py, leaving the actual purchase mix intact. Main CEA row 239 falls from 5.71437 to 5.70513 in Lagos, 11.28998 to 11.23724 in Ondo and 13.41261 to 13.37876 in Rivers. Row 260 rises from $9,889 to $9,905, $5,877 to $5,905 and $4,386 to $4,397 respectively. AE106 is unchanged.",
+  "evidence": [
+    {
+      "cell": "Main CEA!AE106",
+      "formula": "=$H84*(1+AVERAGE('Insecticide resistance'!AE42,'Insecticide resistance'!AE43,'Insecticide resistance'!AE44))*AE105"
+    },
+    {
+      "cell": "Main CEA!AF106",
+      "formula": "=$H84*(1+AVERAGE(AF87,AF91,AF95))*AF105"
+    },
+    {
+      "cell": "Main CEA!AF107",
+      "formula": "=AF104/(1-AF106)"
+    },
+    {
+      "cell": "Main CEA!AF87",
+      "formula": "='Insecticide resistance'!AF67"
+    },
+    {
+      "cell": "Insecticide resistance!AF67",
+      "formula": "=SUMPRODUCT({AF28,AF42,$H49,AF54},{AF$61,AF$62,AF$63,AF$64})"
+    },
+    {
+      "cell": "Insecticide resistance!AE63",
+      "value": 1
+    },
+    {
+      "cell": "Insecticide resistance!AF63",
+      "value": 1
+    },
+    {
+      "cell": "Insecticide resistance!AF42",
+      "value": -0.04072256734
+    },
+    {
+      "cell": "Insecticide resistance!AF43",
+      "value": -0.06712482836
+    },
+    {
+      "cell": "Insecticide resistance!AF44",
+      "value": -0.09493336298
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
