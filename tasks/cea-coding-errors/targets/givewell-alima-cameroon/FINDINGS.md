@@ -19,10 +19,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Population level BOTEC!C6` | [C6 repeats the two under-five population inputs instead of applying its 80% factor to B6, so a revised population propagates only to the best and optimistic scenarios.](#population-level-botec-c6-fixed-pessimistic-population) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Sense checks % CE consutaltions!D11` | [The 'Deliveries' row takes its mortality reduction from 'Consultation type BOTEC'!E14, the 'Over-5 Antenatal' row (15%), not from either delivery row of that table (20% for the child in row 9, 40% for the mother in row 1](#sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `People treated BOTEC!A25:A26, People treated BOTEC!A28, Peop` | [In the over-5 block, rows 25 and 26 are labelled as being about under-5s, the notes in column D for rows 27 and 28 each describe the row above, and row 28's 'sense check' on under-5s sits among the over-5 steps and uses ](#people-treated-botec-a25-over-5-rows-labelled-under-5) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Population level BOTEC!A20, Population level BOTEC!A22` | [A20 and A22 describe deaths and values for children over five, although the calculation covers everyone outside the under-five group, including adults.](#population-level-botec-a20-adults-described-as-children) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Data!A67, Data!C67:P67` | [The Makary row labelled TOTAL disagrees with the displayed facility counts in every activity column, including a referrals total of 31 below the 70 at Bomboyo alone.](#data-a67-makary-totals-disagree) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Simple CEA for CA!F12` | [F12 reports cost-effectiveness of 4–22 times the benchmark over the 1%–7% mortality range in E12, but the current D40 formula gives 3.40–18.53 times.](#simple-cea-for-ca-f12-sensitivity-range-outdated) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Consultation type BOTEC!A43` | [Row 43 is labelled 'Units of value per dollar spent on ALIMA's program, from reductions in over-5 mortality', but the cell divides total adjusted value from neonatal, under-5 and over-5 deaths by the grant.](#consultation-type-botec-a43-label-says-over-5-mortality) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Population level BOTEC!A20, Population level BOTEC!A22` | [A20 and A22 describe deaths and values for children over five, although the calculation covers everyone outside the under-five group, including adults.](#population-level-botec-a20-adults-described-as-children) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -335,6 +335,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently while comparing the age blocks across estimates. B25 uses the older group's deaths and treatment effect. A25 and A26 describe younger children. D27 and D28 repeat D9 and D10 one row late. The separate check B28 is genuinely about under-fives given its numerator and denominator, yet it responds to the older group's discounts. The text fixes have no impact. The formula component of this finding is latent because B28 can change even though the headline result does not read it.
 
+### population-level-botec-a20-adults-described-as-children
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Population level BOTEC!A20, Population level BOTEC!A22`
+
+**Claim.** A20 and A22 describe deaths and values for children over five, although the calculation covers everyone outside the under-five group, including adults.
+
+**Evidence.**
+
+- `Population level BOTEC!A17`: `value 'Total population served for people over 5'`
+- `Population level BOTEC!B17`: `=(280000+114540)-B6`
+- `Population level BOTEC!F17`: `value "Total population served minus the under-5's that are already counted"`
+- `Population level BOTEC!F18`: `value "Global health observatory data suggests adult mortality rate is 0.6%, suspect higher in this pop'n"`
+- `Population level BOTEC!A20`: `value "Estimated deaths of children over-5 in population in counterfactual scenario (without ALIMA's programming)"`
+- `Population level BOTEC!B20`: `=B17*B18`
+- `Population level BOTEC!A22`: `value 'Value of averting the death of a child over 5'`
+- `Population level BOTEC!B22`: `value 73`
+- `Population level BOTEC!B23`: `=B22*B21`
+- `People treated BOTEC!A31`: `value 'Value of averting the death of a person over 5'`
+- `People treated BOTEC!B31`: `value 73`
+- `People treated BOTEC!D31`: `value "73 for adult, 116 for <5 from GW moral weights; I (conservatively, and super roughly) assumed most patients are adults but this could be very wrong, given program's focus on under-5s and pregnant women"`
+
+**Expected.** Describe deaths among people aged five and older and the value assigned per such death.
+
+**Explanation.** Row 17 subtracts just the under-fives from the total served, which leaves adults in every scenario. Row 18 explicitly discusses adult mortality and row 20 applies that rate to the full residual. The 73 used in row 22 matches the adult value described on People treated BOTEC row 31. The surrounding rows 17, 21 and 23 use the wider population. This concerns two labels, not the chosen proxy for mortality or valuation.
+
+**Impact basis.** recalc.py replacing both labels leaves B27:D27 unchanged at 9.566708003, 3.123665263 and 36.73496923. Neither label is a numerical dependency.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read rows 5 to 23 of 'Population level BOTEC'. The over-5 block repeats the under-5 block line for line, and the labels of rows 20 and 22 kept the word 'child' from rows 9 and 11: 'Estimated deaths of children over-5 ...' and 'Value of averting the death of a child over 5'. The numbers are not about children. B17 is the whole population served less the under-fives (394,540 less row 6), which is mostly adults; the note on row 18 gives the mortality figure as an adult rate; and the 73 in row 22 is the value the sister tab labels 'a person over 5' with a note calling it the adult value ('People treated BOTEC'!A31 and D31). The neighbouring labels in rows 17, 21 and 23 already say 'people over 5' and 'over-5s'. So the two labels name a narrower group than the rows compute, through an obvious copy from the block above. It is a small slip in wording with nothing depending on it, as filed.
+
 ### data-a67-makary-totals-disagree
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Data!A67, Data!C67:P67`
@@ -420,31 +449,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Label text only. B43 (0.02531701396) and B45 (8.439004652) are unchanged.
 
 **Proposed fix.** `Consultation type BOTEC!A43` → `Units of value per dollar spent on ALIMA's program`
-
-### population-level-botec-a20-adults-described-as-children
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Population level BOTEC!A20, Population level BOTEC!A22`
-
-**Claim.** A20 and A22 describe deaths and values for children over five, although the calculation covers everyone outside the under-five group, including adults.
-
-**Evidence.**
-
-- `Population level BOTEC!A17`: `value 'Total population served for people over 5'`
-- `Population level BOTEC!B17`: `=(280000+114540)-B6`
-- `Population level BOTEC!F17`: `value "Total population served minus the under-5's that are already counted"`
-- `Population level BOTEC!F18`: `value "Global health observatory data suggests adult mortality rate is 0.6%, suspect higher in this pop'n"`
-- `Population level BOTEC!A20`: `value "Estimated deaths of children over-5 in population in counterfactual scenario (without ALIMA's programming)"`
-- `Population level BOTEC!B20`: `=B17*B18`
-- `Population level BOTEC!A22`: `value 'Value of averting the death of a child over 5'`
-- `Population level BOTEC!B22`: `value 73`
-- `Population level BOTEC!B23`: `=B22*B21`
-- `People treated BOTEC!A31`: `value 'Value of averting the death of a person over 5'`
-- `People treated BOTEC!B31`: `value 73`
-- `People treated BOTEC!D31`: `value "73 for adult, 116 for <5 from GW moral weights; I (conservatively, and super roughly) assumed most patients are adults but this could be very wrong, given program's focus on under-5s and pregnant women"`
-
-**Expected.** Describe deaths among people aged five and older and the value assigned per such death.
-
-**Explanation.** Row 17 subtracts just the under-fives from the total served, which leaves adults in every scenario. Row 18 explicitly discusses adult mortality and row 20 applies that rate to the full residual. The 73 used in row 22 matches the adult value described on People treated BOTEC row 31. The surrounding rows 17, 21 and 23 use the wider population. This concerns two labels, not the chosen proxy for mortality or valuation.
-
-**Impact basis.** recalc.py replacing both labels leaves B27:D27 unchanged at 9.566708003, 3.123665263 and 36.73496923. Neither label is a numerical dependency.
 

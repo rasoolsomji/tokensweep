@@ -14,13 +14,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `IRC Leverage and funging!B11:F12` | [The cost increase for children moving from government treatment to IRC averages the treatment-effect ratios over columns B to E of 'IRC Treatment effect', four of that tab's five countries; Chad, in column F, is left out](#irc-leverage-and-funging-b11-averages-omit-chad) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `IRC Leverage and funging!B15:F15` | [The government 'cost per child' in row 15 is a third of 'IRC Main CEA' row 68, which is IRC's cost per case, and row 23 multiplies it by numbers of children; with children at 85% of cases, the government spending line is](#irc-leverage-and-funging-b15-per-case-cost-times-children) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `IRC Untreated mortality!E60` | [DRC's annualized 6-11 month mortality rate is a typed 0.032, while the half-year rate above it is 0.017 and the other three countries' cells in the row are formulas that double theirs; twice 0.017 is 0.034.](#irc-untreated-mortality-e60-typed-annualized-rate) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `IRC Untreated mortality!E96` | [Banadir's SAM coverage adds 30 percentage points to the other districts' already increased coverage, although the note calls for their average baseline plus that increase.](#irc-untreated-mortality-e96-averages-adjusted-coverage) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `IRC Main CEA!F55` | [Chad's 'additional children fully vaccinated, a year' multiplies a count that its own row label dates to August 2022 to June 2023, eleven months, by the counterfactual share without scaling it to twelve months.](#irc-main-cea-f55-eleven-month-count-as-annual) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `IRC Main CEA!B77:F78` | [The two 'Percent of cost-effectiveness coming from ...' rows divide by mortality plus development value only, leaving vaccination value (row 57) out of the denominator and without a row of its own, so for Somalia the tab](#irc-main-cea-d77-shares-omit-vaccination) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Costs!A2` | [A2 says that headquarters costs are allocated in proportion to each country's budget, but the annualized amounts use the separately specified HQ level-of-effort shares in column F.](#irc-costs-a2-hq-allocation-basis) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Downside adjustment!A9` | [The A9 note describes fabricated monitoring results received by the evaluator, although row 9 covers misappropriation where monitoring results are absent and row 10 already covers false results.](#irc-downside-adjustment-a9-wrong-monitoring-scenario) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Treatment change!A47` | [A47 describes a Y4 to Y1 comparison, but its numerators are the annualized extension targets, including Y5 in Burkina Faso, Niger and Chad.](#irc-treatment-change-a47-multiyear-target-labeled-y4) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Untreated mortality!A53` | [The note on the age-structure block says the figures are from survey microdata for Chad, Ethiopia, Mali and Nigeria, but the block's four columns are headed Chad, DRC, Burkina Faso and Niger and hold different figures fr](#irc-untreated-mortality-a53-note-names-old-countries) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `IRC Untreated mortality!E96` | [Banadir's SAM coverage adds 30 percentage points to the other districts' already increased coverage, although the note calls for their average baseline plus that increase.](#irc-untreated-mortality-e96-averages-adjusted-coverage) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (3)
 
@@ -209,6 +209,36 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `IRC Untreated mortality!E60` → `=E59*2`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently tracing B69 for the age-structure note. The four annualized inputs share an explicit 6–11 month label. E60 alone is typed and disagrees with doubling the half-year entry. Even using a compounded probability would give 1-(1-0.017)^2 = 0.033711. Whence did not identify a relevant override and the source microdata are unavailable. E59 already feeds the DRC share calculation in B77, so linking E60 to it is the internally consistent repair unless the underlying half-year entry also needs correction.
+
+### irc-untreated-mortality-e96-averages-adjusted-coverage
+
+**Confirmed once** · category `double-count` · impact `small` · author confidence `high` · cells `IRC Untreated mortality!E96`
+
+**Claim.** Banadir's SAM coverage adds 30 percentage points to the other districts' already increased coverage, although the note calls for their average baseline plus that increase.
+
+**Evidence.**
+
+- `IRC Untreated mortality!B96`: `value 'Banadir'`
+- `IRC Untreated mortality!E96`: `=AVERAGE(E97:E99) + 30%`
+- `IRC Untreated mortality!B97`: `value 'Galgadud'`
+- `IRC Untreated mortality!E97`: `=15.1% + 30%`
+- `IRC Untreated mortality!B98`: `value 'Mudug'`
+- `IRC Untreated mortality!E98`: `=0.4% + 30%`
+- `IRC Untreated mortality!B99`: `value 'Nugal'`
+- `IRC Untreated mortality!E99`: `=25.1% +15%`
+- `IRC Untreated mortality!F96`: `=D96*(1-E96)`
+- `IRC Untreated mortality!I96`: `value 770`
+- `IRC Untreated mortality!D35`: `=K96`
+
+**Expected.** Average the three baseline rates of 15.1%, 0.4% and 25.1%, then add Banadir's 30 percentage point increase once.
+
+**Explanation.** I followed D31 and D35 to the Somalia averages in J96 and K96. E96's note says Banadir lacks enough SAM cases to estimate coverage and uses the other districts as a baseline. It groups Banadir with Galgadud and Mudug for the expected increase. E97 and E98 already include their 30 point increases. E99 includes 15 points, which its note explicitly distinguishes from the 30 used elsewhere. The average increase embedded in the proxy is therefore 25 points. Adding another 30 to the adjusted average implies a 55 point increase over the proxy baseline, contrary to the notes.
+
+**Impact basis.** recalc.py with E96 =AVERAGE(E97-30%,E98-30%,E99-15%)+30% gives 68.5333% to 43.5333% coverage. D37 rises from 0.00852614596 to 0.008566612641, while D36 stays 0.0842220857. IRC Main CEA D74 moves 5.169274915 to 5.168655144 (-0.012%). The other four countries move less than 0.001% each. Simple CEA F35 moves 8.10997583 to 8.109883298.
+
+**Proposed fix.** `IRC Untreated mortality!E96` → `=AVERAGE(E97-30%,E98-30%,E99-15%)+30%`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read rows 96 to 99 of 'IRC Untreated mortality' and their notes. Each of the three other Somali districts holds its SAM coverage as baseline plus expected increase written out in the cell: E97 is 15.1% + 30%, E98 is 0.4% + 30%, E99 is 25.1% + 15%. Banadir's E96 is =AVERAGE(E97:E99) + 30%, so it averages the three figures after their increases (45.1%, 30.4%, 40.1%) and then adds 30 points again, giving the stored 68.53%. The note on E96 says something else: Banadir had too few SAM cases for a coverage estimate, 'so we use an average of the other districts as a baseline', and the same note puts Banadir with Galgadud and Mudug as districts expected to gain about as much as Burkina Faso, the 30 points. Baseline plus increase by that description is the mean of 15.1%, 0.4% and 25.1% plus 30 points, 43.53%. As written, Banadir's expected coverage is higher than that of every district it is modelled on, although the note gives no reason for it to gain more. The increase has been counted twice, and the proposed formula is the natural correction. I see no innocent reading: an average of 'the other districts' after the program would be a forecast, not the baseline the note describes, and would not then need a further 30 points.
 
 ### irc-main-cea-f55-eleven-month-count-as-annual
 
@@ -406,34 +436,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `IRC Main CEA!D55` → `=D53*D54*12/15`
 
 > **Review (gpt-6): unclear, medium confidence.** The time basis matters. D54 is only the counterfactual fraction and D57 enters annual D60 against an annualized cost. But D53 names Y1 without giving the vaccine observation dates separately. Treatment change B32:F32 shows the same report contains totals over 11, 12 and 15 months. Even within Somalia the D4 note gives different start dates for Banadir and four other districts. D32 establishes a 15-month interval for admissions only. Without the vaccine table from the cited report I cannot tell whether the four vaccine counts also cover all 15 months.
-
-### irc-untreated-mortality-e96-averages-adjusted-coverage
-
-**Unreviewed** · category `double-count` · impact `small` · author confidence `high` · cells `IRC Untreated mortality!E96`
-
-**Claim.** Banadir's SAM coverage adds 30 percentage points to the other districts' already increased coverage, although the note calls for their average baseline plus that increase.
-
-**Evidence.**
-
-- `IRC Untreated mortality!B96`: `value 'Banadir'`
-- `IRC Untreated mortality!E96`: `=AVERAGE(E97:E99) + 30%`
-- `IRC Untreated mortality!B97`: `value 'Galgadud'`
-- `IRC Untreated mortality!E97`: `=15.1% + 30%`
-- `IRC Untreated mortality!B98`: `value 'Mudug'`
-- `IRC Untreated mortality!E98`: `=0.4% + 30%`
-- `IRC Untreated mortality!B99`: `value 'Nugal'`
-- `IRC Untreated mortality!E99`: `=25.1% +15%`
-- `IRC Untreated mortality!F96`: `=D96*(1-E96)`
-- `IRC Untreated mortality!I96`: `value 770`
-- `IRC Untreated mortality!D35`: `=K96`
-
-**Expected.** Average the three baseline rates of 15.1%, 0.4% and 25.1%, then add Banadir's 30 percentage point increase once.
-
-**Explanation.** I followed D31 and D35 to the Somalia averages in J96 and K96. E96's note says Banadir lacks enough SAM cases to estimate coverage and uses the other districts as a baseline. It groups Banadir with Galgadud and Mudug for the expected increase. E97 and E98 already include their 30 point increases. E99 includes 15 points, which its note explicitly distinguishes from the 30 used elsewhere. The average increase embedded in the proxy is therefore 25 points. Adding another 30 to the adjusted average implies a 55 point increase over the proxy baseline, contrary to the notes.
-
-**Impact basis.** recalc.py with E96 =AVERAGE(E97-30%,E98-30%,E99-15%)+30% gives 68.5333% to 43.5333% coverage. D37 rises from 0.00852614596 to 0.008566612641, while D36 stays 0.0842220857. IRC Main CEA D74 moves 5.169274915 to 5.168655144 (-0.012%). The other four countries move less than 0.001% each. Simple CEA F35 moves 8.10997583 to 8.109883298.
-
-**Proposed fix.** `IRC Untreated mortality!E96` → `=AVERAGE(E97-30%,E98-30%,E99-15%)+30%`
 
 ### irc-leverage-and-funging-a31-excludes-philanthropic-funders
 
