@@ -1,0 +1,20 @@
+{
+  "finding": "country-a12-adult-equivalents-as-capita",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Rows 12 to 14 of the Country tab are labelled 'Annual consumption per capita' in local currency, nominal dollars and PPP dollars. I read the source notes on the four countries' figures. Kenya's (B13) says the figure is the lowest quintile's threshold of 3,398 shillings per month per adult equivalent, and B12 is exactly twelve times that, 40,776. Rwanda's (E13) says 'average annual HH consumption per adult equivalent'. Uganda's (F13) says the estimates come from 'mean monthly consumption per adult equivalent'. Only Malawi's (C13) says 'mean annual consumption per capita'. Rows 13 and 14 divide row 12 by an exchange rate and a PPP factor and change nothing about who the amount is per. So for three of the four countries the rows hold consumption per adult equivalent under a per-capita label. That the difference is real and known to the authors is shown by the Baseline tab, which treats the same surveys correctly: its row 7 is labelled 'per adult equivalent', holds Rwanda's same 86,000, and is converted to per-capita terms in rows 9 and 10 with a factor of about 0.92 (79,588 for Rwanda), while Malawi's 76,823 is entered directly in the per-capita row. The Country tab has no such step, so a reader comparing its 'per capita' figures across countries, or with Baseline's, is comparing two different measures that differ by 8 to 15%. Nothing outside the tab reads these rows (trace.py shows row 12 is read only by rows 13 and 14), so no result is affected and 'none' is right. The finding's suggested wording, naming the unit by country, is the accurate fix.",
+  "impact_check": "Labels only; no number changes. Stored values relied on: Country!B12 = 40776 (= 3398 x 12), Country!E12 = 86000 = Baseline!E7, Baseline!E9 = 0.9254366026 and E10 = 79587.54783, Baseline!C10 = 76823 = Country!C12.",
+  "evidence": [
+    {"cell": "Country!A12", "value": "Annual consumption per capita (local currency)"},
+    {"cell": "Country!B12", "value": 40776},
+    {"cell": "Country!E12", "value": 86000},
+    {"cell": "Baseline!A7", "value": "Annual consumption per adult equivalent in lowest quintile (local currency, latest year available)"},
+    {"cell": "Baseline!E7", "value": 86000},
+    {"cell": "Baseline!E10", "formula": "=E7*E9"},
+    {"cell": "Country!B13", "formula": "=B12/109.7"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

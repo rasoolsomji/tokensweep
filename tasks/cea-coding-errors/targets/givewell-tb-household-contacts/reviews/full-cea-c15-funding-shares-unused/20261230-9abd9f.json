@@ -1,0 +1,19 @@
+{
+  "finding": "full-cea-c15-funding-shares-unused",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read rows 13 to 23 and 40 to 43 with their notes and traced the cells. Rows 15 and 16 are inputs, 'Proportion of commodity costs funded by other international funders' and '... by government', entered as 0 for each state and tagged 'Assumption'. trace.py shows that no formula reads either row. The rows that should depend on them do not: row 18, the implementer's cost, is the full buffered cost (=C129*C13*1.15) whatever the shares are, and rows 19 and 20, the other funders' and the government's cost, are typed zeros. So the model offers two inputs for how the cost of preventive treatment is shared, and they are connected to nothing. I tested it: with the shares set to 20% and 10% in both states, the implementer's cost, the other payers' costs and the result are all unchanged. This is what the task calls an input wired to nothing. The second half of the claim also holds: row 23, labelled 'across all actors', is =C18-C21 and would leave out rows 19 and 20 if they were ever non-zero, although rows 269 and 270 further down do read them, so the model is built to value other payers' spending. With the proposed wiring the same change of shares moves the cost to the implementer down 4% and the result up 2.3%, while the cost to all actors stays the same, which is how a pure change of payer should behave. I give medium because of the note on E15 and E19: 'We assume that the implementer would fund all of the TPT necessary for this program. In reality, some of the cost may be covered by the national government or international donors.' That says the zeros are a deliberate assumption, and one could read the rows as documentation of it and never meant to be live. Against that, they are laid out and tagged as inputs, and a user who changes them gets no warning that nothing happens. 'Latent' is right: nothing is wrong at the current values.",
+  "impact_check": "My own recalc.py runs. With C15:D15 = 0.2 and C16:D16 = 0.1 and the workbook as written: Full CEA!B18 stays 1183412.665, B19 and B20 stay 0, B276 stays 7.573192409. With the same shares and the proposed formulas in rows 18, 19, 20 and 23: B18 -> 828388.8658, B19 -> 236682.5331, B20 -> 118341.2665, B40 unchanged at 9767858.549, B41 8761206.665 -> 8406182.866 (-4.05%), B276 -> 7.745389025 (+2.27%).",
+  "evidence": [
+    {"cell": "Full CEA!A15", "value": "Proportion of commodity costs funded by other international funders"},
+    {"cell": "Full CEA!C15", "value": 0},
+    {"cell": "Full CEA!C18", "formula": "=C129*C13*1.15"},
+    {"cell": "Full CEA!C19", "value": 0},
+    {"cell": "Full CEA!C23", "formula": "=C18-C21"},
+    {"cell": "Full CEA!C270", "formula": "=(C19+C34)*C248"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
