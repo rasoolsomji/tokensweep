@@ -1,0 +1,45 @@
+{
+  "finding": "sensitivity-analysis-f11-results-do-not-match-model",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently following the percentile inputs into Sensitivity analysis. I matched all twelve labels to unique Overall values and checked all 36 links. The leverage adjustment is negative, so F39 is more negative than G39. As it enters the final factor additively alongside funging, the low result must be below 10.3813. Both typed results exceed it. The alternative full-uptake figure of 11.9179 would instead exceed both. Key!F14 describes changing parameters to their percentile values. I can confirm the inconsistency under the current model, though the procedure that generated the typed results is unavailable.",
+  "impact_check": "Setting Simple CEA!AL31 to the lower endpoint -0.05345768727 in recalc.py changes AL41 from 10.38130652 to 10.20900596 while the table still shows 10.7. Independently rescaling G5 with the corresponding factors from rows 28–35 in recalc.py gives 10.2090 and 10.5536 for leverage, 6.7478 and 14.0148 for mortality, 5.1907 and 15.5720 for efficacy and 9.3432 and 11.4194 for uptake. All seven non-cost rows overstate both results. Cost gives 12.9766 and 8.6511, a much smaller discrepancy. Replacing just the table entries leaves CEA!H5 at 10.38130652 and H61 at 4274.847966.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analysis!F15",
+      "value": 10.7
+    },
+    {
+      "cell": "Sensitivity analysis!H15",
+      "value": 11
+    },
+    {
+      "cell": "Sensitivity analysis!F33",
+      "formula": "='Confidence intervals'!F39"
+    },
+    {
+      "cell": "Sensitivity analysis!H33",
+      "formula": "='Confidence intervals'!H39"
+    },
+    {
+      "cell": "Simple CEA!AL41",
+      "formula": "=(AL37*$H$18/AL38/$H$19)/AL26*(1+AL30)*(1+SUM(AL31:AL32))"
+    },
+    {
+      "cell": "Confidence intervals!F39",
+      "value": -0.05345768727
+    },
+    {
+      "cell": "Confidence intervals!G39",
+      "value": -0.0411212979
+    },
+    {
+      "cell": "Confidence intervals!H39",
+      "value": -0.02878490853
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
