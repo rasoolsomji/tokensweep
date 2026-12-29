@@ -1,0 +1,45 @@
+{
+  "finding": "inputs-ad57-group-budget-typed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently when reconciling rows 64 and 65 to the research allowance and the expected grant in Summary. The group column has good reasons to lack single-country lookups. Here the amounts only depend on a known group total and common rates. Both allocation denominators already include the group and the proportional allocation is additive across its members. Fixing the group's share at the original dollar amount necessarily overallocates a smaller research budget. The same problem applies to the shared overhead rate. I reproduced the entered figures from the adjacent rule at baseline.",
+  "impact_check": "With recalc.py the baseline Inputs!H65 is $229,493,627.1 either way. Cutting H60 to $10M leaves H65 at $224,755,016.3 against H64 of $214,493,627.1, allocating $261,389.2 too much. Restoring the links brings H65 to $224,493,627.1, Summary!G10 from $188,161,172.2 to $188,029,676.6 and CEA!H5 from 10.60510607 to 10.61252259. Separately, at 6% overhead, the six formulas raise H65 from $230,457,041.2 to $230,510,184.6 and Summary!G11 from $180,478,658.1 to $180,505,392.6. The budget difference equals 0.5% of AD51.",
+  "evidence": [
+    {
+      "cell": "Inputs!AD51",
+      "value": 10628685.29
+    },
+    {
+      "cell": "Inputs!AD58",
+      "value": 0.055
+    },
+    {
+      "cell": "Inputs!AD61",
+      "value": 11997430.5433215
+    },
+    {
+      "cell": "Inputs!AD65",
+      "value": 11997430.5433215
+    },
+    {
+      "cell": "Inputs!AC65",
+      "formula": "=AC64+$H$60*(AC51/SUM($I51:$AK51))"
+    },
+    {
+      "cell": "Inputs!H60",
+      "value": 15000000
+    },
+    {
+      "cell": "Inputs!H65",
+      "formula": "=SUM(I65:AK65)"
+    },
+    {
+      "cell": "CEA!AD21",
+      "formula": "=Inputs!AD61"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
