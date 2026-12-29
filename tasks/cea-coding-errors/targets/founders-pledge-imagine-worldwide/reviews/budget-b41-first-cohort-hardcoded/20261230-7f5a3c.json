@@ -1,0 +1,19 @@
+{
+  "finding": "budget-b41-first-cohort-hardcoded",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read Budget rows 25 to 27 and 41 with the inputs they draw on, and the matching cells of the other two budgets. The share of schools launched in each year is an input: Budget!B25 is =B5, which reads 'Budget inputs'!B6 ('% of schools first implemented in first academic year', 0.1), and C25 onward read the later years' shares. New students each year follow those shares (row 27 is =$B$2*B25 and so on). The cumulative row adds each later year's cohort from the same shares (C41 is =B41+$B2*C25), but its first cell does not use the first-year share: B41 is =B2*0.1, with the 0.1 typed in. 'Budget inputs'!B48 and 'Optimistic Budget'!C39 are built the same way. In the first year the cumulative count is by definition the first cohort, which the tab already has in B27, so the typed 0.1 duplicates an input that sits a few rows above, and the two agree today only because the input is 0.1. I tested the consequence by moving launches between the first two years (first year 15%, second 10%, total unchanged): as the workbook stands the first-year cohort in B27 becomes 516,928 while the cumulative count in B41 stays 344,619, the series ends at 95% of enrolment although every school has launched (G41 = 3,273,880 against 3,446,189), and total student-years fall 7.35%; with B41 linked to B27 the series ends at 100%. I found no note suggesting the first year is fixed by design, and the label on the input says it is the first-year share. This is a clean hardcoded-value case and 'latent' is the right size: nothing is wrong until the first-year share is changed, and it is an input the authors would expect to change.",
+  "impact_check": "My own recalc.py runs with 'Budget inputs'!B6 = 0.15 and B7 = 0.1. As written: Budget!B27 344618.9 -> 516928.35, B41 unchanged at 344618.9, G41 3446189 -> 3273879.55 (-5%), B46 11717042.6 -> 10855495.35 (-7.35%), CEA!B6 14.90741222 -> 16.48695377 (+10.6%). With Budget!B41 set to =B27: B41 -> 516928.35, G41 stays 3446189, B46 -> 11889352.05 (+1.47%), CEA!B6 -> 15.05330562 (+0.979%). I tested the Budget tab only; the finding's figures also change the older schedule in 'Budget inputs' rows 34 onward, which is why its B46 differs slightly from mine.",
+  "evidence": [
+    {"cell": "Budget!B41", "formula": "=B2*0.1"},
+    {"cell": "Budget!C41", "formula": "=B41+$B2*C25"},
+    {"cell": "Budget!B25", "formula": "=B5"},
+    {"cell": "Budget!B27", "formula": "=$B$2*B25"},
+    {"cell": "Budget inputs!B6", "value": 0.1},
+    {"cell": "Optimistic Budget!C39", "formula": "=C2*0.1"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

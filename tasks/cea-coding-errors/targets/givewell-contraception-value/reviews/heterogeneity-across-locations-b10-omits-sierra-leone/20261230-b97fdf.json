@@ -1,0 +1,19 @@
+{
+  "finding": "heterogeneity-across-locations-b10-omits-sierra-leone",
+  "verdict": "unclear",
+  "confidence": "medium",
+  "reasoning": "The facts are as stated: B10 is =AVERAGE(C10:I10), the countries run from C (Nigeria) to J (Sierra Leone), and J10 holds a figure of the same kind as the others, so the average covers seven of the eight countries. What I could not establish is that an eight-country average is what the cell is for. Column B is 'Low-income countries', a reference population, not a summary of the columns beside it. Every other cell of column B in this block is a typed figure for that group from the row's own source (B6 = 286.49/100000, B7 = 409/100000, B9 = 0.0467, B12 = 7361.6/100000, B13 = 65/1000, B14, B15), and I searched the tab for other averages across the country columns and found none: B10 is the only one. So B10 is a stand-in, an average of some listed countries used where a low-income-group figure from UN IGME was not entered, and the note in T10 ('Source: UN IGME 2022') does not say which countries were meant to stand in. Two readings fit. One: the stand-in was meant to be 'all the countries in the table', Sierra Leone was added later (its inputs are rounder than the others': J9 = 0.07, J12 = 0.1) and the range was not extended; that is the finding. The other: the stand-in was chosen once to approximate the low-income group, and the result, 47.6 per 1,000, was not meant to change when another country column was added for a different purpose; the mix already includes Indonesia, which is not a low-income country, so the range was never a principled list. Nothing in the workbook or its sources tells these apart, and the effect is seven parts in ten thousand. I would not put my name to 'range-error' here, but I cannot refute it either. If the authors look at this cell, the more useful question is whether B10 should be an average of sample countries at all, when the rows around it use the group's own figures.",
+  "impact_check": "My own recalc.py run with B10 set to =AVERAGE(C10:J10): B10 0.04759714286 -> 0.049385 (+3.76%), B8 0.04714965242 -> 0.048043581 (+1.9%), Model!B106 0.699701628 -> 0.6991877816, Model!B120 7.0040203 -> 6.998876692, Model!B121 3.50201015 -> 3.499438346 (each -0.0734%).",
+  "evidence": [
+    {"cell": "Heterogeneity across locations!B10", "formula": "=AVERAGE(C10:I10)"},
+    {"cell": "Heterogeneity across locations!B1", "value": "Low-income countries"},
+    {"cell": "Heterogeneity across locations!B13", "formula": "=65/1000"},
+    {"cell": "Heterogeneity across locations!B7", "formula": "=409/100000"},
+    {"cell": "Heterogeneity across locations!J10", "formula": "=61.9/1000"},
+    {"cell": "Heterogeneity across locations!T10", "value": "Source: UN IGME 2022"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

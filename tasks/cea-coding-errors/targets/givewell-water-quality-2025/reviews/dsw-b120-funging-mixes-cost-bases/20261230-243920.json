@@ -1,0 +1,19 @@
+{
+  "finding": "dsw-b120-funging-mixes-cost-bases",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing unit dsw-2022-to-2023-estimates-r0091-r0140, before reading the filed findings; my model also wrote the finding, so this is a repeat find and not a second opinion. I checked it on the 'DSW 2022 to 2023 estimates' tab only. My route was through units. Row 92 is units of value per $10,000 donated (row 61 is row 60, value per dollar, times 10,000). The funging rows set against it the value other funders' money would have produced elsewhere, written as (value per dollar) x B57 x 10,000, where B57 is the annual cost per person served (1.72, 2.49 and 4.15 dollars in this tab). Cost per person times 10,000 is the cost of serving 10,000 people, not $10,000, so the deduction is scaled up by the cost per person. The stored values show the consequence without any recalculation: in Uganda and Malawi the 'units of value created in absence of DSW's spending' when another funder steps in (C121, D121) are negative, -71.9 and -191.6, which says the replacement funder's money would do more good elsewhere than the whole programme produces; and the 'implied adjustment to account for leverage and funging' in row 127 comes out positive (+6.6% and +9.9%) in a block where the only scenario with any weight besides 'the program would not exist' is another funder replacing the grant, which can only lower the grant's counterfactual value. With the costs put on the $10,000 basis the adjustments become negative in all three countries, as funging must be.",
+  "impact_check": "My own recalc.py run on this tab with B120:E120 = (B92*B109)-B116*B109*10000, B121:E121 = (B92*B110)-B117*B110*10000 and B123:E123 = (B92*B112)+B116*B95/B57*10000: row 127 goes from -0.02562903225, 0.06605852477, 0.09870274901 to -0.1019122624, -0.04404618828, -0.06097481162; B129:D129 from 4.011179032, 3.266149106, 3.271493117 to 3.697144949, 2.928814521, 2.796037821 (-7.8%, -10.3%, -14.5%); Results summary!E37 1916.627852 -> 1700.103291 (-11.3%). I left row 122 as it is, since it carries no weight here (row 105 is 0) and is the subject of a separate finding.",
+  "evidence": [
+    {"cell": "DSW 2022 to 2023 estimates!B121", "formula": "=(B92*B110)-B117*B57*B110*10000"},
+    {"cell": "DSW 2022 to 2023 estimates!A61", "value": "Total units of value per $10,000 donated"},
+    {"cell": "DSW 2022 to 2023 estimates!A57", "value": "Annual cost per person served"},
+    {"cell": "DSW 2022 to 2023 estimates!C121", "value": -71.93390191},
+    {"cell": "DSW 2022 to 2023 estimates!C127", "value": 0.06605852477},
+    {"cell": "DSW 2022 to 2023 estimates!C92", "value": 102.775657}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "finding": "dsw-b138-deaths-omit-downside-factor",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I noticed this independently while auditing unit dsw-2022-to-2023-estimates-r0091-r0140, before reading the filed findings; my model also wrote the finding, so this is a repeat find and not a second opinion. I checked it on the 'DSW 2022 to 2023 estimates' tab. Row 140 turns deaths averted per person covered into deaths per dollar and scales by spending: (B11+B26)/100000/B57 x (1+B89) x (1+B127) x B139. It carries the spillover adjustment (row 89) and the leverage and funging adjustment (row 127), but not the total downside adjustment factor in row 84, which the cost-effectiveness line does carry (row 92 is B61*B84*B91). The frozen copy of the 2022 model has the same formula with the factor in it ('DSW estimates as of 2022'!B158 multiplies by B101, that tab's downside factor), which is the strongest sign that the omission here is not a choice. Today row 84 is 1 in every column, so nothing is wrong yet. A test shows what would happen: with a 10% downside adjustment in Kenya, cost-effectiveness falls 8% but deaths averted rise 2%, because the only route by which the adjustment reaches row 140 is the leverage and funging term. I keep this at medium because leaving treatment costs averted (row 88) out of a deaths figure is clearly deliberate, and one could argue the downside adjustments were left out on the same footing; the frozen copy argues against that.",
+  "impact_check": "My own recalc.py test on this tab: with B71 set to 0.1 (so B84 becomes 0.9), B92 138.0966085 -> 124.2869477 (-10%), B129 4.011179032 -> 3.684819859 (-8.14%), and B140 452.267178 -> 461.6329251 (+2.07%). I set the subtotal cell directly for the test; the finding's own run enters the adjustment in the input row and reaches the same result. No number changes today.",
+  "evidence": [
+    {"cell": "DSW 2022 to 2023 estimates!B140", "formula": "=SUM(B11+B26)/100000/B57*SUM(1+B89)*SUM(1+B127)*B139"},
+    {"cell": "DSW 2022 to 2023 estimates!B92", "formula": "=B61*B84*B91"},
+    {"cell": "DSW 2022 to 2023 estimates!B84", "value": 1},
+    {"cell": "DSW estimates as of 2022!B158", "formula": "=SUM(B11+B23)/100000/B74*B101*(1+B106)*(1+B144)*B157"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
