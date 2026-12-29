@@ -1,0 +1,18 @@
+{
+  "finding": "voi-priors-bauchi-b72-stale-smc-value",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing unit voi-priors-cea-r0053-r0104, before reading the filed findings; my model also wrote the finding, so this is a repeat find and not a second opinion. My route: VOI_Priors_CEA is a copy of the CEA tab one row lower, so I compared every typed input and every formula in its rows 53 to 104 with column C of CEA rows 52 to 103 by script. One typed input differs: row 72, 'Units of value from development effects per treatment-year of SMC, Nigeria', is 0.09286 in all 40 columns where CEA, No_leverage_CEA and No_funging_CEA have 0.092067; VOI_Priors_Bauchi has 0.09286 as well. The note on the row is the same in every tab and cites row 117 of the 'Malaria Consortium' sheet of the 2023 top charities model, describing the figure as the average of the modelled Nigerian states. I computed that average from the cited workbook (sources/1otZFJSMM8, version 3) and from version 4 (sources/18ROI6dRdK): nine Nigerian states, 0.092067 in both. I also tried the other averages the row could plausibly be (the first seven states, all thirteen locations, and the three Nigerian columns of the two older versions in sources): 0.095817, 0.090345 and 0.082669. None is 0.09286. So the three CEA tabs hold the value their note describes and the two VOI tabs hold something else that I cannot trace; the same quantity is entered twice in one workbook with two values.",
+  "impact_check": "My own recalc.py run with VOI_Priors_CEA!B72:AO72 set to 0.092067: VOI_Priors_CEA!B159 0.714552856 -> 0.7143703041 (-0.0255%), AO159 33.30579502 -> 33.29137343 (-0.0433%), VOI!B89 20.01515326 -> 19.99748622 (-0.0883%). I did not re-run the VOI_Priors_Bauchi half; that tab feeds only a row of VOI_Priors that nothing reads.",
+  "evidence": [
+    {"cell": "VOI_Priors_CEA!B72", "value": 0.09286},
+    {"cell": "CEA!C71", "value": 0.092067},
+    {"cell": "VOI_Priors_Bauchi!B72", "value": 0.09286},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!C117", "value": 0.04384419235},
+    {"source": "1otZFJSMM8", "cell": "Malaria Consortium!M117", "value": 0.1290007974}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
