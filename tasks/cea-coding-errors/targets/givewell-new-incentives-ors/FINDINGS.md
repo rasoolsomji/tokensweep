@@ -10,11 +10,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | large | `ORS Main CEA!R110:AU110` | [For the 30 prospective-state columns, the deaths expected among newly treated children are worked out with the average child's risk of dying (row 98) instead of the untreated child's risk (row 99) that the nine current-s](#ors-main-cea-r110-prospective-states-average-risk) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `ORS Inputs!K48` | [ORS Inputs!K48 (Jigawa, late neonatal rotavirus deaths) filters the GBD table on "Early Neonatal" where every other state in row 48 filters on "Late Neonatal", so Jigawa's late neonatal figure repeats its early neonatal ](#ors-inputs-k48-reads-early-neonatal) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `ORS Main CEA!I204:AU204, ORS Main CEA!I214:AU214` | [Rows 204 and 214 multiply the value of the spending another funder would shift to the program by the 'proportion of the program that would still occur' (H193, H194) a second time, although rows 203 and 213 have already s](#ors-main-cea-i204-proportion-applied-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `GBD estimates_ORS!B2` | [B2 calls the B:I table probability of death under age one, although its ratios describe how recorded deaths are distributed by age or cause.](#gbd-estimates-ors-b2-death-share-heading) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `ORS Main CEA!H55:H56, ORS Main CEA!H58:H59, ORS Inputs!H77:H` | [ORS Main CEA!H55, H56, H58 and H59 hold their own typed copies of the four Wagner et al. inputs that ORS Inputs!H77:H80 carry, instead of reading them as the rows just above do, so nothing reads ORS Inputs!H77:H80, and t](#ors-main-cea-h55-typed-copies-of-inputs) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `ORS Main CEA!H198:H199, ORS Main CEA!H195, ORS Inputs!H139:H` | [ORS Main CEA!H198, H199 and H195 are typed copies of three leverage and funging inputs that ORS Inputs carries in H139, H140 and H136, instead of reading them as the neighbouring rows 188, 189, 193 and 194 do, so nothing](#ors-main-cea-h198-typed-copy-of-inputs) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `ORS Moral weights!P7, ORS Moral weights!D6` | [P7, the '<1 year' row of the pasted deaths table, is =SUM(P4:P6), which adds the Under 5 total (P4) to the early and late neonatal deaths, giving 102,408 deaths under age one against 97,593 under age five; D6 then derive](#ors-moral-weights-p7-sum-includes-under-5) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `ORS Main CEA!I204:AU204, ORS Main CEA!I214:AU214` | [Rows 204 and 214 multiply the value of the spending another funder would shift to the program by the 'proportion of the program that would still occur' (H193, H194) a second time, although rows 203 and 213 have already s](#ors-main-cea-i204-proportion-applied-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `ORS Main CEA!I266:AU266, ORS Main CEA!I271:AU271` | [In the two rows labelled 'Total supplemental grantee-level adjustment', the state columns read row 226, a leverage and funging row ('Value lost by shifting spending ...'), instead of the grantee-level adjustment row, so ](#ors-main-cea-i266-reads-leverage-row) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -78,6 +78,38 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `ORS Inputs!K48` → `=FILTER('GBD estimates_ORS'!$BS$3:$BS$193,'GBD estimates_ORS'!$BL$3:$BL$193=K$3,'GBD estimates_ORS'!$BO$3:$BO$193="Late Neonatal")`
 
 > **Review (gpt-6): confirmed, high confidence.** I matched each state's three neonatal/post-neonatal entries to the pasted table by location, age and rotavirus. All 190 records in the relevant block have rotavirus as the cause. The only discrepancy was K48. Its recovered FILTER specifies the same age as K47, and the cached value matches the early record, ruling out a display artifact. Jigawa has a separate late record in the same year and metric. K85 carries the duplicate into K87's sum of distinct age bands.
+
+### ors-main-cea-i204-proportion-applied-twice
+
+**Confirmed once** · category `double-count` · impact `latent` · author confidence `high` · cells `ORS Main CEA!I204:AU204, ORS Main CEA!I214:AU214`
+
+**Claim.** Rows 204 and 214 multiply the value of the spending another funder would shift to the program by the 'proportion of the program that would still occur' (H193, H194) a second time, although rows 203 and 213 have already scaled the amount shifted by that proportion; the value generated should be the amount shifted times the value per dollar (=I203*I183 and =I213*I183).
+
+**Evidence.**
+
+- `ORS Main CEA!I203`: `=I30*$H193`
+- `ORS Main CEA!I204`: `=I203*I183*$H193`
+- `ORS Main CEA!I205`: `=I203*$H198`
+- `ORS Main CEA!I213`: `=$H194*I30`
+- `ORS Main CEA!I214`: `=I213*I183*$H194`
+- `ORS Main CEA!I215`: `=I213*$H199`
+- `ORS Main CEA!H193`: `='ORS Inputs'!H134`
+- `ORS Main CEA!H194`: `='ORS Inputs'!H135`
+- `ORS Inputs!H134`: `value 1`
+- `ORS Inputs!H135`: `value 1`
+- `CEA!B119`: `value 0.8`
+- `CEA!B126`: `=-sum(B100)*B119`
+- `CEA!B150`: `=(PRODUCT(B143,B95)-(SUMPRODUCT(B146:B148,B140:B142)))`
+
+**Expected.** Value generated by the shifted spending = amount shifted (row 203 or 213, which already carries the proportion) times the program's units of value per dollar (row 183), with the proportion entering once, exactly as it enters the value lost in rows 205 and 215.
+
+**Explanation.** I reached these rows by following what reads rows 193 and 194 of my unit. H193 and H194 are the proportions of the program that would still occur if the government (scenario 1) or another philanthropic funder (scenario 2) replaced the grant; the note on E193 says the government 'would provide additional funding to the intervention to fund the percentage of the program indicated in these cells'. Row 203, 'Amount of spending domestic governments would shift to the grantee program', is the ORS cost times that proportion (=I30*$H193), so it is already the scaled dollar amount. Row 204, 'Value generated by shifting government spending to the grantee program', then multiplies that amount by the value per dollar (I183) and by $H193 again, so the proportion enters squared. Row 205, the value lost by the government's other programmes, uses the same amount once (=I203*$H198). The net effect of the scenario (row 206 = row 204 - row 205) therefore compares p*p*cost*value with p*cost*counterfactual value, which has no reading under the labels: a dollar the government moves into the program generates the program's value per dollar, not p times it. Rows 213 to 215 repeat the same construction with $H194. Checks for an innocent explanation: (1) there is no note on rows 203 to 216; (2) the CHAI ORS/zinc model this workbook cites for its ORS method (source 1QEV70C-r6), whose scenario labels this block reuses, applies its 80% fraction once, to the dollars crowded out (CEA!B126), and values the total at the program's value per dollar once (CEA!B150); (3) two other GiveWell workbooks in this repository that wire the proportion into the same template rows (targets/givewell-unfpa-contraceptives, LeverageFunging rows 55 to 57, and targets/givewell-elmis-trial, LF rows 53 to 55) compute the amount as spending times proportion and the value generated as that amount times value per dollar, with no second factor; (4) the vaccination model this tab was built from (source 1QMxEUilbd, LeverageFunging rows 61 and 62) does not use the proportion at all (=I21 and =I61*I45), so the factor was added here, to both rows. Both proportions are 100% today, so nothing changes now; the slip bites as soon as either is lowered, which the inputs tab presents as a guess (the CHAI model uses 80% for scenario 1).
+
+**Impact basis.** recalc.py with only the correction (I204:AU204 ==I203*I183, I214:AU214 ==I213*I183): I253 35.81393208 -> 35.81393208, AE253 2.243882764 -> 2.243882764, I261 22.28192038 -> 22.28192038 (no change, both proportions are 1). With 'ORS Inputs'!H134=0.8 and the formulas as they are: I204 152524.0514 -> 97615.3929 (-36%, i.e. 0.64 of the original) while I203 974896.56 -> 779917.248 (-20%); I253 35.81393208 -> 37.46246705 (+4.6%), AE253 2.243882764 -> 2.281055367 (+1.66%), I261 22.28192038 -> 22.38288232. The same input change with the correction: I204 -> 122019.2411 (-20%), I253 -> 36.7163495 (+2.52%), AE253 -> 2.251098873 (+0.322%), I261 -> 22.33718752. With both H134 and H135 at 0.8: as is, I253 -> 39.84290885 (+11.2%), AE253 -> 2.244453614 (+0.0254%), Q253 45.19786652 -> 50.35291542; corrected, I253 -> 37.97761498 (+6.04%), AE253 -> 2.16956238 (-3.31%), Q253 -> 47.98714505. So with a proportion below 100% the uncorrected formulas overstate the result in every column I watched, by about 1% to 5% of the row 253 multiple at 80% (I, Q and AE are the only row 253 columns I watched).
+
+**Proposed fix.** `ORS Main CEA!I204:AU204` → `=I203*I183`; `ORS Main CEA!I214:AU214` → `=I213*I183`
+
+> **Review (gpt-6): confirmed, high confidence.** I checked all 39 columns by pattern. Rows 203 and 213 set the replacement dollars using H193 and H194. Row 183 is already a rate per dollar. The next multiplication by those same replacement fractions therefore scales the gains twice while losses in rows 205 and 215 scale once. The scenario probabilities are separate inputs downstream. The E193 note describes partial funding, and the CHAI CEA B119 and B126 provide an actual example using 80% once. There is no separate penalty for partial provision in the notes.
 
 ### gbd-estimates-ors-b2-death-share-heading
 
@@ -201,36 +233,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with ORS Moral weights!P7 set to =P4-P8: P7 102408.3253 -> 55491.81638; D6 97592.76361 -> 50676.25469; B7:D7 0.0219, 0.0252, 0.9530 -> 0.0404, 0.0464, 0.9132; B8 99.91854497 -> 99.2578504 (-0.661%); B11:E11 0.0155, 0.0178, 0.6753, 0.2913 -> 0.0229, 0.0264, 0.5193, 0.4314; B12 107.8957853 -> 111.3550697 (+3.21%). B8 and B12 feed ORS Inputs!H95 and H96. Results: ORS Main CEA!I253 35.81393208 -> 35.60656938 (-0.579%), J253 26.9854396 -> 26.83233883 (-0.567%), K253 30.91107099 -> 30.7348393 (-0.57%), L253 19.57880198 -> 19.46867475 (-0.562%), M253 27.20004643 -> 27.04541647 (-0.568%); combined results I261 22.28192038 -> 22.26922078 (-0.057%), J261 11.7733008 -> 11.76392439, K261 20.23349393 -> 20.22270089. I watched columns I to M of row 253 and I to K of row 261 only; the other states should move by a similar fraction.
 
 **Proposed fix.** `ORS Moral weights!P7` → `=P4-P8`
-
-### ors-main-cea-i204-proportion-applied-twice
-
-**Unreviewed** · category `double-count` · impact `latent` · author confidence `high` · cells `ORS Main CEA!I204:AU204, ORS Main CEA!I214:AU214`
-
-**Claim.** Rows 204 and 214 multiply the value of the spending another funder would shift to the program by the 'proportion of the program that would still occur' (H193, H194) a second time, although rows 203 and 213 have already scaled the amount shifted by that proportion; the value generated should be the amount shifted times the value per dollar (=I203*I183 and =I213*I183).
-
-**Evidence.**
-
-- `ORS Main CEA!I203`: `=I30*$H193`
-- `ORS Main CEA!I204`: `=I203*I183*$H193`
-- `ORS Main CEA!I205`: `=I203*$H198`
-- `ORS Main CEA!I213`: `=$H194*I30`
-- `ORS Main CEA!I214`: `=I213*I183*$H194`
-- `ORS Main CEA!I215`: `=I213*$H199`
-- `ORS Main CEA!H193`: `='ORS Inputs'!H134`
-- `ORS Main CEA!H194`: `='ORS Inputs'!H135`
-- `ORS Inputs!H134`: `value 1`
-- `ORS Inputs!H135`: `value 1`
-- `CEA!B119`: `value 0.8`
-- `CEA!B126`: `=-sum(B100)*B119`
-- `CEA!B150`: `=(PRODUCT(B143,B95)-(SUMPRODUCT(B146:B148,B140:B142)))`
-
-**Expected.** Value generated by the shifted spending = amount shifted (row 203 or 213, which already carries the proportion) times the program's units of value per dollar (row 183), with the proportion entering once, exactly as it enters the value lost in rows 205 and 215.
-
-**Explanation.** I reached these rows by following what reads rows 193 and 194 of my unit. H193 and H194 are the proportions of the program that would still occur if the government (scenario 1) or another philanthropic funder (scenario 2) replaced the grant; the note on E193 says the government 'would provide additional funding to the intervention to fund the percentage of the program indicated in these cells'. Row 203, 'Amount of spending domestic governments would shift to the grantee program', is the ORS cost times that proportion (=I30*$H193), so it is already the scaled dollar amount. Row 204, 'Value generated by shifting government spending to the grantee program', then multiplies that amount by the value per dollar (I183) and by $H193 again, so the proportion enters squared. Row 205, the value lost by the government's other programmes, uses the same amount once (=I203*$H198). The net effect of the scenario (row 206 = row 204 - row 205) therefore compares p*p*cost*value with p*cost*counterfactual value, which has no reading under the labels: a dollar the government moves into the program generates the program's value per dollar, not p times it. Rows 213 to 215 repeat the same construction with $H194. Checks for an innocent explanation: (1) there is no note on rows 203 to 216; (2) the CHAI ORS/zinc model this workbook cites for its ORS method (source 1QEV70C-r6), whose scenario labels this block reuses, applies its 80% fraction once, to the dollars crowded out (CEA!B126), and values the total at the program's value per dollar once (CEA!B150); (3) two other GiveWell workbooks in this repository that wire the proportion into the same template rows (targets/givewell-unfpa-contraceptives, LeverageFunging rows 55 to 57, and targets/givewell-elmis-trial, LF rows 53 to 55) compute the amount as spending times proportion and the value generated as that amount times value per dollar, with no second factor; (4) the vaccination model this tab was built from (source 1QMxEUilbd, LeverageFunging rows 61 and 62) does not use the proportion at all (=I21 and =I61*I45), so the factor was added here, to both rows. Both proportions are 100% today, so nothing changes now; the slip bites as soon as either is lowered, which the inputs tab presents as a guess (the CHAI model uses 80% for scenario 1).
-
-**Impact basis.** recalc.py with only the correction (I204:AU204 ==I203*I183, I214:AU214 ==I213*I183): I253 35.81393208 -> 35.81393208, AE253 2.243882764 -> 2.243882764, I261 22.28192038 -> 22.28192038 (no change, both proportions are 1). With 'ORS Inputs'!H134=0.8 and the formulas as they are: I204 152524.0514 -> 97615.3929 (-36%, i.e. 0.64 of the original) while I203 974896.56 -> 779917.248 (-20%); I253 35.81393208 -> 37.46246705 (+4.6%), AE253 2.243882764 -> 2.281055367 (+1.66%), I261 22.28192038 -> 22.38288232. The same input change with the correction: I204 -> 122019.2411 (-20%), I253 -> 36.7163495 (+2.52%), AE253 -> 2.251098873 (+0.322%), I261 -> 22.33718752. With both H134 and H135 at 0.8: as is, I253 -> 39.84290885 (+11.2%), AE253 -> 2.244453614 (+0.0254%), Q253 45.19786652 -> 50.35291542; corrected, I253 -> 37.97761498 (+6.04%), AE253 -> 2.16956238 (-3.31%), Q253 -> 47.98714505. So with a proportion below 100% the uncorrected formulas overstate the result in every column I watched, by about 1% to 5% of the row 253 multiple at 80% (I, Q and AE are the only row 253 columns I watched).
-
-**Proposed fix.** `ORS Main CEA!I204:AU204` → `=I203*I183`; `ORS Main CEA!I214:AU214` → `=I213*I183`
 
 ### ors-main-cea-i266-reads-leverage-row
 

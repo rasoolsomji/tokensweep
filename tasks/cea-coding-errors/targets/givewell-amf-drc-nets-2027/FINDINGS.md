@@ -21,6 +21,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Malaria mortality!R36:R37` | [Malaria mortality!R36 and R37 (South Sudan) hold a typed '-' where every other cell of rows 36 and 37 (F:Q and S:AH) reads Inputs rows 141 and 142, so Inputs!R141 and Inputs!R142 are read by nothing; they should be =Inpu](#malaria-mortality-r36-typed-dash-over-input) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Coverage!F4` | [Coverage!F4, the unit cell of the row that repeats the final cost-effectiveness estimate, reads 'Main CEA'!F254, an empty cell on a section-heading row, while the rest of the row (H4:AH4) reads Main CEA row 239. It shoul](#coverage-f4-unit-reads-empty-row) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Durability!E29, Durability!H29` | [The note on Durability!E29 says H29 uses 'the calculated figure for Guinea' because Guinea's durability estimates are the cross-country analysis, but H29 is =N25 and column N is Ghana in this workbook; Guinea is column O](#durability-e29-note-names-guinea) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `Inputs!C209` | [The note on Inputs!C209 sends the reader to the 'Supplemental intervention-level adjustments' tab 'of this spreadsheet' for how the adjustments are calculated, but this workbook has no such tab; the calculations are on t](#inputs-c209-note-names-missing-tab) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `LeverageFunging!E4, Inputs!E4, Malaria mortality!E4, Coverag` | [Eight summary labels say the final cost-effectiveness estimate is pulled from a sheet called "Main calcs", but the workbook has no sheet of that name; the cells beside the labels read the Main CEA sheet.](#leveragefunging-e4-names-main-calcs) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Confidence intervals!O5, Confidence intervals!R5` | [Row 5 of Confidence intervals repeats each location's final cost-effectiveness from Main CEA in the first column of its block, but the cells for the two DRC provinces, O5 (Ituri) and R5 (Kasai Oriental), are empty; they ](#confidence-intervals-o5-province-results-blank) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 1 confirm, 0 refute, 0 unclear |
@@ -41,7 +42,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | latent | `Inputs!H57:H60, Inputs!H67:H69` | [The seven inputs that describe insecticide (chemical) decay, four for the share of pyrethroid remaining on nets by year and three coefficients relating insecticide content to effectiveness, are read by no formula; net ef](#inputs-h57-insecticide-decay-unwired) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `LeverageFunging!H36:H37, LeverageFunging!H39, Inputs!H230:H2` | [The three entered shares of the program that would still happen if governments stepped in (100%), if the Global Fund or PMI stepped in (100%) or if nobody did (0%) are read by no calculation, so changing them on the Inpu](#leveragefunging-h36-scenario-shares-unused) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!AJ170:AJ171` | [The Source cells for the two malaria incidence rows (AJ170, AJ171) say every location except DRC uses GBD 2021, but the typed figures for Côte d'Ivoire (J170:J171) and the 13 single Nigerian states (V170:AH171) are GBD 2](#inputs-aj170-incidence-vintage-label) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Inputs!C209` | [The note on Inputs!C209 sends the reader to the 'Supplemental intervention-level adjustments' tab 'of this spreadsheet' for how the adjustments are calculated, but this workbook has no such tab; the calculations are on t](#inputs-c209-note-names-missing-tab) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!J218, Inputs!U218` | [The cell note explaining the zero 'lower priority areas' adjustment for Côte d'Ivoire (J218) is the Chad note word for word ('For Chad, we assessed ...'), and the note for Zambia (U218) links to the Chad tab of the cited](#inputs-j218-notes-cite-chad) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Sensitivity analysis!A26` | [The note on Sensitivity analysis!A26 sends readers to 'our intervention report' for how the percentile values were set, but its link goes to GiveWell's report on seasonal malaria chemoprevention, not the one on nets.](#sensitivity-analysis-a26-links-smc-report) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Sensitivity analysis!R28:AI36, Sensitivity analysis!R38:AI38` | [In the table of 25th percentile, best guess and 75th percentile inputs on Sensitivity analysis, six locations show another location's figures: Guinea shows Ituri's, the Nigerian GF states show Kasai Oriental's, the PMI s](#sensitivity-analysis-r28-inputs-from-other-locations) | 0 confirm, 0 refute, 0 unclear |
@@ -447,6 +447,29 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (claude-fable-5-2): confirmed, high confidence (same model as the finding; not counted).** A repeat find by the model that wrote the finding, and not a blind one: I audited the unit that contains these cells (durability-r0001-r0065), and the instructions I was given for that audit said this finding had been filed and what it claims. What follows is what I checked myself on this workbook. H29 is the only formula in the Durability tab that reads a fixed location column (every other formula reads its own column or column H; checked by script over all 850 formula cells). It is =N25. Row 2 of the tab puts Ghana in column N and Guinea in column O. The note on E29 says the cell uses 'the calculated figure for Guinea' because Guinea's estimates are the cross-country analysis. Neither half of that is true of this workbook: the cell reads Ghana, and Guinea's nine typed condition shares (Inputs!O40:O48) differ from the shares that the four locations named in the note on Inputs!C39 (Côte d'Ivoire, Ghana, South Sudan, Zambia: columns J, N, R, U) hold in common. J25, N25, R25 and U25 are all 0.8467201214 and O25 is 0.8494875201. So the formula returns the cross-country figure, which is the purpose the note gives, and the note is the stale side. The sister model (givewell-itn-2026) has =P25 in the same cell, P is Zambia there, and its note names Zambia and says to repoint the cell if Zambia gets country-specific estimates; apart from this one cell the two Durability tabs hold the same formulas row by row (compared by script). I agree with the category (label-mismatch on the note), the proposed wording (name Ghana, or better a location-neutral phrase such as 'a location that uses the cross-country analysis') and impact none. One thing to add: the cell stays correct only while Ghana keeps the cross-country estimates, which is the fragility the sister's note warns about.
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently tracing H30 back to H29. Column N is Ghana and O is Guinea. The directly relevant statement is Inputs C39 on durability, alongside the cited C100 on attrition. It says Ghana is one of four locations using pooled estimates, and J25, N25, R25 and U25 are identical. The December 2024 source likewise has a separate Guinea column. N25 therefore implements the stated rationale. The note should identify Ghana as a proxy for the pooled result.
+
+### inputs-c209-note-names-missing-tab
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!C209`
+
+**Claim.** The note on Inputs!C209 sends the reader to the 'Supplemental intervention-level adjustments' tab 'of this spreadsheet' for how the adjustments are calculated, but this workbook has no such tab; the calculations are on the ITNs tab of the separate workbook linked from AK210.
+
+**Evidence.**
+
+- `Inputs!C209`: `value 'Supplemental intervention-level adjustments'`
+- `Inputs!AK210`: `value "GW's supplemental intervention-level adjustments"`
+- `Key!E86`: `value "GW's supplemental intervention-level adjustments"`
+- `Inputs!H210`: `value 0.09`
+- `ITNs!A1`: `value 'Supplemental intervention-level adjustments'`
+- `ITNs!M11`: `=IFERROR(F11*L11,"Not specified")`
+
+**Expected.** The note should point to the linked workbook (GW's supplemental intervention-level adjustments, ITNs tab), not to a tab of this spreadsheet.
+
+**Explanation.** The note on the section heading C209 ends: 'The "Supplemental intervention-level adjustments" tab of this spreadsheet includes more details on how these adjustments are calculated and some brief justifications.' The workbook's twelve tabs (snapshot/meta.json) are Key, Simple CEA, Main CEA, Malaria mortality, Coverage, Insecticide resistance, Durability, LeverageFunging, Inputs, GBD estimates, Confidence intervals and Sensitivity analysis. None has that name, and the Key tab's list of sheets (rows 4 to 14) does not mention one. The calculations the note describes are in a separate workbook, linked from column AK of rows 210 to 220 (gid 1510029182, which sources/README.md identifies as the 'ITNs' tab of 1UFFeXbEEF): its A1 carries the same title, and its column M holds the weighted guesses that the typed values in H210:H220 copy (for example M11 = 0.09 for malaria morbidity, the value in H210). The sentence is left over from a version of the model that kept these adjustments on a tab of its own. A reader who follows the note looks for a tab that is not there.
+
+**Impact basis.** Only a cell note changes. recalc.py --watch gives Main CEA!K239 = 15.47104338 now, and it stays the same.
+
+> **Review (gpt-6): confirmed, high confidence.** The C209 note explicitly calls this an internal tab. I checked all twelve worksheet names and the Key. AK210 instead links to gid 1510029182 of 1UFFeXbEEF, identified by the snapshot index as ITNs. That tab has the exact section title at A1 and calculates malaria morbidity at M11 as 15% times 60% = 9%, matching H210. The destination can be corrected without changing any inputs.
 
 ### leveragefunging-e4-names-main-calcs
 
@@ -1045,27 +1068,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only two text cells change. No formula reads column AJ. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!V239 = 17.07764648 now, and they stay the same.
 
 **Proposed fix.** `Inputs!AJ170` → `GBD 2023 (DRC, Côte d'Ivoire, single Nigerian states); Malaria Atlas Project 2019 (Chad); GBD 2021 (rest)`; `Inputs!AJ171` → `GBD 2023 (DRC, Côte d'Ivoire, single Nigerian states); Malaria Atlas Project 2019 (Chad); GBD 2021 (rest)`
-
-### inputs-c209-note-names-missing-tab
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Inputs!C209`
-
-**Claim.** The note on Inputs!C209 sends the reader to the 'Supplemental intervention-level adjustments' tab 'of this spreadsheet' for how the adjustments are calculated, but this workbook has no such tab; the calculations are on the ITNs tab of the separate workbook linked from AK210.
-
-**Evidence.**
-
-- `Inputs!C209`: `value 'Supplemental intervention-level adjustments'`
-- `Inputs!AK210`: `value "GW's supplemental intervention-level adjustments"`
-- `Key!E86`: `value "GW's supplemental intervention-level adjustments"`
-- `Inputs!H210`: `value 0.09`
-- `ITNs!A1`: `value 'Supplemental intervention-level adjustments'`
-- `ITNs!M11`: `=IFERROR(F11*L11,"Not specified")`
-
-**Expected.** The note should point to the linked workbook (GW's supplemental intervention-level adjustments, ITNs tab), not to a tab of this spreadsheet.
-
-**Explanation.** The note on the section heading C209 ends: 'The "Supplemental intervention-level adjustments" tab of this spreadsheet includes more details on how these adjustments are calculated and some brief justifications.' The workbook's twelve tabs (snapshot/meta.json) are Key, Simple CEA, Main CEA, Malaria mortality, Coverage, Insecticide resistance, Durability, LeverageFunging, Inputs, GBD estimates, Confidence intervals and Sensitivity analysis. None has that name, and the Key tab's list of sheets (rows 4 to 14) does not mention one. The calculations the note describes are in a separate workbook, linked from column AK of rows 210 to 220 (gid 1510029182, which sources/README.md identifies as the 'ITNs' tab of 1UFFeXbEEF): its A1 carries the same title, and its column M holds the weighted guesses that the typed values in H210:H220 copy (for example M11 = 0.09 for malaria morbidity, the value in H210). The sentence is left over from a version of the model that kept these adjustments on a tab of its own. A reader who follows the note looks for a tab that is not there.
-
-**Impact basis.** Only a cell note changes. recalc.py --watch gives Main CEA!K239 = 15.47104338 now, and it stays the same.
 
 ### inputs-j218-notes-cite-chad
 
