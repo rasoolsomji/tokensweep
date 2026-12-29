@@ -1,0 +1,61 @@
+{
+  "id": "ihme-coverage-data-k438-side-columns-out-of-step-with-rows",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "ihme-coverage-data-2026-release-r0438-r0467",
+  "category": "other",
+  "cells": [
+    "IHME Coverage Data 2026 release!K438:K467",
+    "IHME Coverage Data 2026 release!M438:M467"
+  ],
+  "claim": "Two typed side columns of the IHME tab, 'Admin1 (original)' (K) and 'Gavi status' (M), do not belong to the rows they sit on: Angola's rows carry Afghan province names and a Gavi status that the workbook's own Gavi status tab gives to other countries, and the same holds down the whole tab.",
+  "evidence": [
+    {
+      "cell": "IHME Coverage Data 2026 release!K2",
+      "value": "Admin1 (original)"
+    },
+    {
+      "cell": "IHME Coverage Data 2026 release!C443",
+      "value": "Angola"
+    },
+    {
+      "cell": "IHME Coverage Data 2026 release!D443",
+      "value": "Bengo"
+    },
+    {
+      "cell": "IHME Coverage Data 2026 release!K443",
+      "value": "Hirat"
+    },
+    {
+      "cell": "IHME Coverage Data 2026 release!K458",
+      "value": "Jawzjan"
+    },
+    {
+      "cell": "IHME Coverage Data 2026 release!M2",
+      "value": "Gavi status"
+    },
+    {
+      "cell": "IHME Coverage Data 2026 release!M438",
+      "value": "Initial self-financing"
+    },
+    {
+      "cell": "Gavi status!A28",
+      "value": "Angola"
+    },
+    {
+      "cell": "Gavi status!B28",
+      "value": "Preparatory Transition"
+    }
+  ],
+  "expected": "Column K should hold each row's own region name as IHME spells it (for row 443, Bengo or its original spelling; for a national row, the country), and column M the status of the row's country (for Angola, 'Preparatory Transition' according to the Gavi status tab). Both columns need to be put back in the order of columns A to J, or removed if they are not needed.",
+  "proposed_fix": [],
+  "explanation": "Columns C and D are GiveWell's standardised country and region names, and J and K are labelled as the originals they were derived from. J does match C on every kept row except the renamed Cote d'Ivoire. K never matches D: on all 3,285 data rows kept in the snapshot it holds a different name, and not a variant spelling. Angola's rows 438 to 457 say 'Hirat' and rows 458 on say 'Jawzjan', then 'Kabul' and 'Kandahar', provinces of Afghanistan in alphabetical order; rows for the Central African Republic say 'Béjaïa' and rows for Togo say 'Est'. The names run in blocks that ignore the country in column C, which is what a column looks like when the rest of the sheet has been sorted without it. Column M has the same fault. A country has one Gavi status, yet among the 28 countries kept, 17 have two or more different statuses in M across their own rows and another 8 have a status on some rows and a blank on others; the remaining three (Mozambique, Niger, Nigeria) are blank throughout (Angola: 'Initial self-financing' on 100 rows, 'Preparatory transition phase' on 10 and blank on 5), and Angola's rows in this unit say 'Initial self-financing' where the workbook's Gavi status tab lists Angola under 'Preparatory Transition'. The data the model uses is unaffected: the lookups on the Inputs tab read columns B to F only, and trace.py finds no reader of K438. But the two columns are presented as facts about each row, and anyone using K to trace a renamed region back to IHME's file, or M to pick out countries by Gavi status, gets another row's answer. The snapshot keeps only the rows of the model's 28 countries, so I could check the pattern only on those.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula in the workbook reads column K or M of this tab (the views show references to columns B, C, D, E and F only), so no number changes when the two columns are realigned."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
