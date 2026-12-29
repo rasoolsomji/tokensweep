@@ -1,0 +1,44 @@
+{
+  "unit": "vaccine-efficacy-r0002-r0046",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read every row of the unit and ran trace.py --brief on every formula cell in rows 4, 8-11, 22, 25-43 and 46, checking the label, unit and column of each cell read. Rows 8-11: confirmed I:M read 'Children vaccinated' rows 22-25 with matching labels, and worked through rows 14-17 (shares receiving exactly 4, 3, 2 and 1 doses) by hand: they are the differences of the cumulative products and sum to row 8. Rows 25-43: confirmed each H cell reads the Inputs row whose label E shows (Inputs 91-98, 105, 106, 100-103, 108-112), then followed each one forward into rows 51-65 to confirm that the cell used there is the quantity the formula and its note call for (for example H37/H35 give the 25.4% in the note on E51, H38/H36 the 9.7% in the note on E52). Compared rows 8-11 and 31-34 with the same rows of targets/givewell-gavi-malaria-vaccines. Row 4 against CEA row 4, row 46 against Inputs row 86.",
+  "not_checked": "The entered efficacy values themselves (Inputs rows 91-112) belong to an Inputs unit; whence.py reports no entered numbers in this unit. I did not audit rows 48 onward beyond following this unit's cells into them.",
+  "findings": [
+    "vaccine-efficacy-f34-reads-row-107",
+    "vaccine-efficacy-h8-reads-cost-rows"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine efficacy!N4",
+      "suspicion": "An unlabelled =average(I4:M4) beside the cost-effectiveness row, which nothing reads.",
+      "why_dismissed": "A scratch calculation outside the table; it computes what it appears to and affects nothing. Untidy, not a slip."
+    },
+    {
+      "cells": "Vaccine efficacy!F22",
+      "suspicion": "The unit of 'Vaccine used' is typed '%' while Inputs!F23 says 'char'; H22 reads the empty Inputs!H23.",
+      "why_dismissed": "An imprecise unit tag, which the task excludes. Nothing reads row 22 (efficacy does not depend on the vaccine chosen, as the target README says)."
+    },
+    {
+      "cells": "Vaccine efficacy!H25:H26",
+      "suspicion": "Two imported efficacy figures (RTS,S 0-12 months and 0-6 months, all sites) that no formula reads.",
+      "why_dismissed": "Rows 57-60 use the figures by transmission setting (rows 27-32) instead; the all-sites figures are shown for reference. The same is true of Inputs!H99, H104 and H107, which nothing reads."
+    },
+    {
+      "cells": "Vaccine efficacy!I57:M57",
+      "suspicion": "The base efficacy for months 0-6 averages the high and low/moderate RTS,S figures whatever row 46 (transmission intensity) says, while rows 58-60 branch on it.",
+      "why_dismissed": "Outside this unit, and the sister model givewell-gavi-malaria-vaccines builds the row the same way ('Vaccine efficacy'!I55), which suggests intent. Recorded here only because I looked at it."
+    },
+    {
+      "cells": "Vaccine efficacy!I8:M8",
+      "suspicion": "Row 8 is tagged 'supp' and reads 'Children vaccinated'!I22:M22, which is a typed 1 tagged 'input'.",
+      "why_dismissed": "The note on E8 says all children in the model are assumed to receive at least one dose; the typed 1 is that assumption."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "trace.py --brief on a block of mostly typed cells (rows 35-43) prints one line per typed cell; a way to collapse runs of identical typed cells would make it easier to read. AGENTS.md and the app I run in disagree on one point: the app asks me to confirm a branch name with the person before the first edit in a repository; I followed AGENTS.md's sweep/ naming without asking, since the person told me to follow this file.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
