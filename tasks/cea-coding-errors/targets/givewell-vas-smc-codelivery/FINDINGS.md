@@ -19,6 +19,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `June 2025 UPDATE Simple CEA for!C31, June 2025 UPDATE Simple` | [The final estimate in I32 includes long-term income benefits even though C31 and L32 describe it as mortality benefits only.](#june-2025-update-simple-cea-for-c31-income-benefits-included) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `LeverageFunging!Y15:AA15, LeverageFunging!Y13:AA14` | [For FCT, Plateau and Kogi the in-kind government share in LeverageFunging row 15 reads 'Cost per child calculations'!$B$54, an empty cell below the end of that tab, so it shows blank where Inputs row 15 holds 10%; the tw](#leveragefunging-y15-reads-empty-cell) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!D160` | [Main CEA!D160, the total of the block 'Adjustments affecting program outcomes (lives saved)', is labelled 'Overall adjustment for program outputs', the same words as D154 six rows above; the row holds the outcomes (lives](#main-cea-d160-outcomes-total-labelled-outputs) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Main CEA!E110, Inputs!E232` | [Both double-treatment notes direct readers to a mortality adjustment in Inputs row 195 of the cited workbook instead of the counterfactual coverage in row 201.](#main-cea-e110-stale-coverage-link) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!F17, LeverageFunging!F18` | [Both copies of total spending by all contributors label the results as percentages even though the formulas return dollars.](#main-cea-f17-spending-labeled-percent) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `External validity!E69:E70` | [The labels in External validity!E69 and E70 say the rows hold the 2003 to 2018 change in stunting and wasting "among people under age 5", but in the modelled columns R:AC the formulas compute the change in the rates for ](#external-validity-e69-labels-say-under-5) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `LeverageFunging!E120, LeverageFunging!E124` | [Rows 120 and 124 describe value from upstream spending, but the calculation covers only the grantee's share of that spending.](#leveragefunging-e120-grantee-share-labelled-upstream) | 1 confirm, 0 refute, 0 unclear |
@@ -26,7 +27,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | latent | `Cost per child calculations!B29, Inputs!S236:AC237, Main CEA` | [The two monitoring adjustments typed in 'Cost per child calculations'!B26:B27 are multiplied into the coverage rate in B29 and are also passed through Inputs!S236:AC237 to Main CEA rows 114 and 115, where they enter the ](#cost-per-child-calculations-b29-monitoring-adjustments-applied-twice) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E76:E81` | [The six rows of 2003 wasting rates by age band carry the cell note that defines stunting (height-for-age), not the note that defines wasting (weight-for-height).](#inputs-e76-wasting-rows-carry-stunting-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `June 2025 UPDATE Simple CEA for!K9` | [The cost-effectiveness range for the coverage input was typed as '11-16' and the spreadsheet stored it as a date: the cell holds the number 45977 (16 November 2025) with a month-day format, not the range, unlike the rang](#june-2025-update-simple-cea-for-k9-range-stored-as-date) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Main CEA!E110, Inputs!E232` | [Both double-treatment notes direct readers to a mortality adjustment in Inputs row 195 of the cited workbook instead of the counterfactual coverage in row 201.](#main-cea-e110-stale-coverage-link) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `June 2025 UPDATE Simple CEA for!K11` | [The typed cost-effectiveness range for the counterfactual-coverage interval, '8-17', does not match the model: with the stated bounds of 20% and 60% the final estimate runs from 8.1 to 16.2, so the upper end should read ](#june-2025-update-simple-cea-for-k11-range-upper-end) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
@@ -359,6 +359,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** C151 defines outputs as people reached and C156 defines outcomes as lives saved. S163 uses S154 with the coverage count, whereas S167 uses S160 with lives saved. The additional intervention adjustment in S158 pertains specifically to lives saved. The old co-delivery copy repeats the duplicated label, but the equivalent pair D156/D162 in source 1NcR1RR3Wy makes the distinction. The D160 wording is the part to change.
 
+### main-cea-e110-stale-coverage-link
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Main CEA!E110, Inputs!E232`
+
+**Claim.** Both double-treatment notes direct readers to a mortality adjustment in Inputs row 195 of the cited workbook instead of the counterfactual coverage in row 201.
+
+**Evidence.**
+
+- `Main CEA!E110`: `value 'Double treatment'`
+- `Main CEA!X42`: `=Inputs!X201`
+- `Main CEA!X43`: `=sum(X41*(1-X42))`
+- `Inputs!E232`: `value 'Double treatment'`
+- `Inputs!E195`: `value 'Adjustment for non-independence of changes in rates of vitamin A deficiency and child mortality'`
+- `Inputs!X195`: `value '-'`
+- `Inputs!E201`: `value "Proportion of children reached by Malaria Consortium's program who would have received VAS in the absence of the program"`
+- `Inputs!X201`: `value 0.4024`
+
+**Expected.** Keep the calculations and label text. Update both note links in 1FMx18d6pM to gid=0&range=E201:AM201.
+
+**Explanation.** I found this while reviewing the sign on the double-treatment adjustment. Both notes explain that coverage without Malaria Consortium already accounts for double treatment and cite gid=0&range=E195:AM195. The source index maps that gid to Inputs. Its row 195 discusses dependence between changes in vitamin A deficiency and mortality, with a dash for Niger State. Row 201 explicitly names receipt of VAS without the program, and the source and target both read X201 into Main CEA X42. X43 subtracts that fraction from one before multiplying by reach. This identifies the intended row independently of the similar risk of counting something twice in both discussions.
+
+**Impact basis.** Only the notes need changes. Even replacing both associated labels in recalc.py left Main CEA S3:AC3 unchanged (X3 10.09075407), Simple I32 12.14911742 and Combined B11 17.59880156.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read both notes and the rows they point to. The notes on 'Main CEA'!E110 and Inputs!E232 (the 'Double treatment' adjustment) say the risk is already handled 'in our analysis of counterfactual VAS coverage' and give a link to the October 2023 workbook, gid=0, range E195:AM195. The sources index gives gid 0 of that workbook as its Inputs tab, and row 195 there is 'Adjustment for non-independence of changes in rates of vitamin A deficiency and child mortality', an unrelated adjustment with dashes in the state columns. The row that holds counterfactual VAS coverage is six rows lower, row 201, 'Proportion of children reached by Malaria Consortium's program who would have received VAS in the absence of the program', in that workbook and in this one alike, and it is the row 'Main CEA' row 42 reads. So the link lands on the wrong row; rows added above after the note was written would explain the six-row gap. Only the address in the two notes is wrong.
+
 ### main-cea-f17-spending-labeled-percent
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Main CEA!F17, LeverageFunging!F18`
@@ -546,29 +571,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Column K gives, for each input with a 75% confidence interval, the range of cost-effectiveness that the interval produces. For the share of children reached (58.3% to 86.6%) the range should be 11 to 16: my recalc.py runs with I9 set to 0.583 and to 0.866 give I32 = 10.57 and 15.70. The cell does display '11-16', but only because it holds the date serial 45977, which is 16 November 2025, shown in a month-day number format ('m-d'). The spreadsheet read the typed '11-16' as a date. The neighbouring range in K11 ('8-17') is stored as text, as intended. Nothing reads K9, so no result is affected, but the cell's content is a date in 2025 and not a range: it shows as 45977, or as a full date, whenever the format is changed, the cell is copied as a value, or the sheet is exported.
 
 **Impact basis.** Nothing reads K9 (trace.py). The displayed text happens to be the intended range.
-
-### main-cea-e110-stale-coverage-link
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Main CEA!E110, Inputs!E232`
-
-**Claim.** Both double-treatment notes direct readers to a mortality adjustment in Inputs row 195 of the cited workbook instead of the counterfactual coverage in row 201.
-
-**Evidence.**
-
-- `Main CEA!E110`: `value 'Double treatment'`
-- `Main CEA!X42`: `=Inputs!X201`
-- `Main CEA!X43`: `=sum(X41*(1-X42))`
-- `Inputs!E232`: `value 'Double treatment'`
-- `Inputs!E195`: `value 'Adjustment for non-independence of changes in rates of vitamin A deficiency and child mortality'`
-- `Inputs!X195`: `value '-'`
-- `Inputs!E201`: `value "Proportion of children reached by Malaria Consortium's program who would have received VAS in the absence of the program"`
-- `Inputs!X201`: `value 0.4024`
-
-**Expected.** Keep the calculations and label text. Update both note links in 1FMx18d6pM to gid=0&range=E201:AM201.
-
-**Explanation.** I found this while reviewing the sign on the double-treatment adjustment. Both notes explain that coverage without Malaria Consortium already accounts for double treatment and cite gid=0&range=E195:AM195. The source index maps that gid to Inputs. Its row 195 discusses dependence between changes in vitamin A deficiency and mortality, with a dash for Niger State. Row 201 explicitly names receipt of VAS without the program, and the source and target both read X201 into Main CEA X42. X43 subtracts that fraction from one before multiplying by reach. This identifies the intended row independently of the similar risk of counting something twice in both discussions.
-
-**Impact basis.** Only the notes need changes. Even replacing both associated labels in recalc.py left Main CEA S3:AC3 unchanged (X3 10.09075407), Simple I32 12.14911742 and Combined B11 17.59880156.
 
 ### june-2025-update-combined-benef-a8-death-equivalents
 
