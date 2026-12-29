@@ -1,0 +1,31 @@
+{
+  "unit": "ors-main-cea-r0101-r0144",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "All 802 formula cells and the two typed rows of rows 101 to 144: mortality reduction (rows 104 to 111), income increases (114 to 119), medical cost savings (122 to 129) and the summary (134 to 144). Read every row's label against its formula and followed each reference: the pulls from ORS Inputs rows 20 to 22, 53, 54, 89, 90, 95, 99 and 100 carry the same labels there; rows 109 and 110 use the enrolled children of row 21, the additional children treated of row 67 and the two death probabilities of rows 98 and 99; row 111 applies the adjusted mortality reduction; rows 118 and 119 value the deaths averted and add the income ratio; row 125 takes deaths averted over deaths expected as the morbidity proxy its note describes, and row 126 applies it to the averaged DALY rate for the enrolled children. Every row holds one formula across the 39 state columns except row 110, which changes at column R (already filed; reviewed in this cycle), and row 138, a comparison that exists for the nine current states only. Recomputed column I by hand from the stored inputs for rows 109, 110, 111, 118, 119, 124, 125, 126 and 129; all agree with the stored values (for example 0.01863069372 times 112554.7252 is the stored 2096.972612 in I110). The summary rows 134 to 136, 141, 143 and 144 repeat the rows above them under matching labels.",
+  "not_checked": "Rows 137 and 142, which are typed comparison figures taken from the New Incentives vaccine model and read by nothing (the README says so); I did not compare them with that model. Rows 21 to 99, which this unit reads, beyond the labels and stored values of the cells used. Columns J to AU were covered by the single-pattern check (and by the row 110 test for two prospective states), not recomputed.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "ORS Main CEA!R110:AU110",
+      "suspicion": "The prospective states use row 98 where the current states use row 99.",
+      "why_dismissed": "Already filed as ors-main-cea-r110-prospective-states-average-risk. I reached it independently and wrote a review of it in this cycle."
+    },
+    {
+      "cells": "ORS Main CEA!I126:AU126",
+      "suspicion": "DALYs averted applies a yearly DALY rate per 100,000 infants to children enrolled over three years, once, and the rate includes years of life lost that the mortality rows already value.",
+      "why_dismissed": "The construction follows the CHAI model's medical-cost row that the note on E124 cites, and the result is priced as costs averted per DALY, not as health value, so the overlap with the mortality rows is by design. A modelling choice, not a slip."
+    },
+    {
+      "cells": "ORS Main CEA!H122:AU123",
+      "suspicion": "The two DALY rows are formatted as percentages although they hold rates per 100,000.",
+      "why_dismissed": "Number format only."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The mechanical lead 'formula changes partway across' is the single most productive lead in these workbooks; here it was the only row of 40 it flagged and it is a large error.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
