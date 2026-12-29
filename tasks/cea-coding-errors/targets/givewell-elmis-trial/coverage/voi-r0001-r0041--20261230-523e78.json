@@ -1,0 +1,21 @@
+{
+  "unit": "voi-r0001-r0041",
+  "snapshot": "7f5f97712b0c",
+  "completed": true,
+  "checked": "Read every row of the tab and checked each formula against its label. Rows 3, 4 and 32: confirmed they read CEA!B4 ('Total RCT cost'), CEA!B8 ('Direct program costs') and CEA!B41 ('Final cost effectiveness') in the Laos RCT column. Row 17: recomputed the AVERAGEIFS by hand from CEA rows 1, 8 and 41 for each of the four bars (the countries above the bar other than Nigeria are seven, six, six and four) and got the stored 9.686, 8.356, 8.356 and 8.246; checked the formula against the note in G17 (Nigeria left out, divided by two). Rows 15 and 20 to 23: worked through the arithmetic, including the PV call. Rows 28, 29, 37 and 38: checked that the single adjustment cells in column B are anchored with $B so that columns C to E use them. Rows 33, 36 and 39 to 41: checked units (millions against dollars, units of value against multiples of the benchmark) and that the weights in row 8 sum to 1. Tested both leads other agents left on row 17 (see leads_dismissed).",
+  "not_checked": "The entered assumptions in rows 7, 8, 13, 14, 16, 18, 19, 26, 27 and 37 have no source to compare beyond their own notes. I did not audit the CEA tab; I only read the rows this tab takes from it.",
+  "findings": [],
+  "leads_dismissed": [
+    {"cells": "VOI!E18", "suspicion": "The typed 'best guess on CE of this reallocated funding' is the bar plus one in three columns (7, 9 and 11 against bars of 6, 8 and 10) and the bar plus three in the fourth (15 against 12). If 13 was meant, E20 is three times too large. With E18 set to 13, recalc.py gives VOI!E40 11.04691853 -> 3.951970488 and the headline VOI!B41 7.267173734 -> 6.55767893 (-9.76%).", "why_dismissed": "G18 calls the row an assumption and nothing in the workbook or its sources says what the value should be, so I cannot show that 15 is unintended. It is the one cell in this unit I think a person should look at: a single digit moves the headline by a tenth."},
+    {"cells": "VOI!B17:E17", "suspicion": "Handoff from another agent: the AVERAGEIFS takes whole rows of CEA, so column B (the trial itself, direct cost 2,069,027) is a candidate beside the national programmes.", "why_dismissed": "True as described, and column B is not a national programme, but CEA!B41 is 0.83 and would have to rise more than sevenfold to pass the lowest bar. No plausible input change brings it in, so it does not meet the task's test for a latent error."},
+    {"cells": "VOI!B17:E17", "suspicion": "Handoff from another agent: if no country is above a bar the AVERAGEIFS has nothing to average and the column, and VOI!B41, become #DIV/0!.", "why_dismissed": "Four countries other than Nigeria are above the highest bar today (16.2, 12.4, 19.9 and 15.9 against 12), and it takes an extreme input to push all of them below it. An unguarded division that only fails under an implausible input is not something I can call unintended."},
+    {"cells": "VOI!B23:E23", "suspicion": "Row 22 discounts the first year's benefit by the two-year wait, and PV in row 23 then discounts the first of the ten payments by one further year, so benefits are treated as arriving at the end of each year after the wait.", "why_dismissed": "An end-of-period convention, not a wrong reference; GiveWell's other value-of-information model in this repository (givewell-ors-zinc-bauchi) is built on the same pattern."},
+    {"cells": "VOI!B37", "suspicion": "A funging adjustment is applied to a total that includes direct benefits taken from CEA!B41, which is already after leverage and funging.", "why_dismissed": "The two adjustments are for different things: the label on row 37 is the risk that the study would have been funded without GiveWell, while CEA row 40 is other funders' response to the programme."}
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "finding": "iron-supplementation-cea-b23-half-exposure-multiplier",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The contradiction is real and I could find no reading that removes it. Both notes say that 'a population with half as much inflammation exposure would receive 1.5x the benefits'. The adjustment in both tabs is (study index / programme index - 1) x coefficient, and the coefficient is 0.2 everywhere. A programme population with half the study's exposure gives a ratio of 2, an adjustment of +0.2 and so 1.2 times the benefit; I confirmed this by setting 'Iron supplementation CEA'!D24 to =D25/2, which gives D26 = 0.2. The example needs a coefficient of 0.5. I tried the other way of reading 'half as much' (a factor of 1 - programme/study): that would need a coefficient of 1, so it does not rescue the note either. The question the task asks is then which side is out of date. For the value: the longer note on 'Iron fortification CEA'!B35 says the adjustment comes to 'a very small (-0.2%) downward adjustment', and E38 is -0.21% with 0.2 but would be -0.52% with 0.5, so whoever wrote that sentence had 0.2 in the cell. The related target givewell-iron-folic-acid carries the same sentence beside the same 0.2 in three tabs, so the pair has been copied forward together and the example is probably older than the value. That supports the finding's filing: the example in the notes is stale, the value stays, impact none. I keep my confidence at medium because nothing in the workbook dates the change, and the other reading is not harmless: if 0.5 were the intended coefficient the results would move by about 3% (see impact_check), which a reader of this finding should know before treating it as wording only. The finding's observation that the supplementation note speaks of 'fortification' is true but is a copied phrase, not a separate slip.",
+  "impact_check": "With the notes reworded and the values kept, nothing changes. Under the other reading, setting 'Iron supplementation CEA'!D23 and 'Iron fortification CEA'!E35:F35 to 0.5: 'Iron supplementation CEA'!D26 0.2599 -> 0.64975, 'Iron fortification CEA'!E38:F38 -0.002097836435 -> -0.005244591086, E144 10.85196934 -> 10.51580869 (-3.1%), F144 10.83129203 -> 10.49432157 (-3.11%). Setting 'Iron supplementation CEA'!D24 to =D25/2 with the coefficient at 0.2 gives D26 = 0.2.",
+  "evidence": [
+    {"cell": "Iron supplementation CEA!D23", "value": 0.2},
+    {"cell": "Iron supplementation CEA!D26", "formula": "=((D25/D24-1)*D23)"},
+    {"cell": "Iron fortification CEA!E35", "value": 0.2},
+    {"cell": "Iron fortification CEA!E38", "formula": "=((E37/E36-1)*E35)"},
+    {"cell": "Iron fortification CEA!E38", "value": -0.002097836435}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

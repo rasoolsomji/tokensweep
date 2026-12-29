@@ -1,0 +1,19 @@
+{
+  "finding": "uncertainty-analysis-c59-copies-low-scenario",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read rows 5 to 16 and 44 to 60 of the tab. It has two kinds of row. Parameter rows are entered once in column B and copied across with =B8, =B9 and so on (rows 8 to 11, 45 to 48, 50, 56, 58). Calculation rows hold the same formula in every column, so that each scenario is computed from its own inputs (rows 12 to 15, 49, 51, 54, 55, 57). Row 59 is labelled as a calculation (P59 begins 'Calculation') and B59 is one, =B58*B57, but C59:O59 use the parameter-row pattern and each copies the cell to its left, so all fourteen columns show column B's 0.00682. The inputs to the calculation do vary: row 57 (maternal deaths averted through birth timing) is 0.0000546 in B, 0.0001092 in C and 0.0000821 in D to M, because row 14 follows the varied parameter in row 6. The parallel benefit eight rows up is built correctly: row 51 is =B50*B49 in every column. And the best-guess columns show the size of the slip directly: Model!B61, the same quantity in the model this tab repeats, is 0.01026, which is what D59:M59 become when the formula is filled across, not the 0.00682 they hold. I looked for a reason to hold the row constant and found none: the note in P59 is about not discounting for the gap between births, not about fixing the value, and nothing marks the row as deliberately frozen. I could not reproduce one detail of the finding's impact text ('Central B106' in this tab is empty in the snapshot; the cells it names may be in Model), but it does not bear on the claim. Size 'small' is fair for the scenario totals; the largest effect is on the typed-offset 25th percentile in Model!C133.",
+  "impact_check": "My own recalc.py run with 'Uncertainty analysis'!C59:O59 set to =C58*C57: C59 0.006822683515 -> 0.01364536703, D59 0.006822683515 -> 0.01026432019 (equal to Model!B61), C104 0.8252569613 -> 0.8334441815 (+0.992%), O104 1.471120283 -> 1.479307503 (+0.557%), Model!C133 0.058274725 -> 0.06240468901 (+7.09%), Model!D133 0.3817914696 -> 0.3859214336 (+1.08%). Model!C134:D136 do not change.",
+  "evidence": [
+    {"cell": "Uncertainty analysis!B59", "formula": "=B58*B57"},
+    {"cell": "Uncertainty analysis!C59", "formula": "=B59"},
+    {"cell": "Uncertainty analysis!C51", "formula": "=C50*C49"},
+    {"cell": "Uncertainty analysis!C57", "formula": "=C56*C14*C55"},
+    {"cell": "Uncertainty analysis!D59", "value": 0.006822683515},
+    {"cell": "Model!B61", "formula": "=B60*B59"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
