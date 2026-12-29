@@ -1,0 +1,20 @@
+{
+  "finding": "costs-b25-new-sites-omitted",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read the two blocks of the 'AC 1 - OTP' tab in the 2025 budget (sources/1acFUDU2-N) and checked the same cells in the 2026 budget (1Bh03GKkhf). Community mobilisation transport lists four named sites in rows 78 to 81 and then 'New sites' in row 82, costed by the same formula for two sites (252,000 naira in 2025); the subtotal in H83 is =sum(H78:H81) and stops at the last named site. ITP referral transport lists four named sites in rows 98 to 101 and 'New sites' in row 102 (1,334,340 naira, as much as the four named sites' average doubled); its subtotal H103 is =SUM(H98:H101). Both subtotals feed the tab's total, so the two 'New sites' lines reach nothing. The 2026 budget has the same two ranges. In each case the omitted line is the last in its block and the one added for the expansion, which is the pattern of a row inserted beneath a subtotal's range. The inpatient tab treats the matching line differently: 'AC 2 - ITP'!H157 is =SUM(H147:H155), a range that takes in its 'New sites' row 151. And the route into the model is as described: Costs!B25:C25 are 658,170 and 966,572.85, the outpatient lines of the two budgets' summaries to the cent. I reviewed a similar finding on the office-support tab of the same budgets earlier in this session (costs-b29-office-subtotals-skip-last); together they show four subtotals in these budgets that skip a last line, which makes an accident more likely than a choice. Medium, as there: these are the grantee's budgets, and only the grantee can say whether transport for the new sites is paid from elsewhere. The amounts are small.",
+  "impact_check": "My own recalc.py runs. With H83 set to =sum(H78:H82) and H103 to =SUM(H98:H102) in each source: Summary!E3 658170.0044 -> 659131.4225 (2025, +0.146%) and 966572.8487 -> 967936.5644 (2026, +0.141%). In the model, with Costs!B25 = 659131.42, C25 = 967936.56 and B1 raised by the same two differences to 4790310.33: Main CEA!B63 8.737793073 -> 8.733528521 (-0.0488%), Simple CEA!F41 8.769484676 -> 8.765204656, Optionality!B32 12.74588824 -> 12.74174938 (-0.0325%).",
+  "evidence": [
+    {"source": "1acFUDU2-N", "cell": "AC 1 - OTP!B82", "value": "New sites"},
+    {"source": "1acFUDU2-N", "cell": "AC 1 - OTP!H82", "value": 252000},
+    {"source": "1acFUDU2-N", "cell": "AC 1 - OTP!H83", "formula": "=sum(H78:H81)"},
+    {"source": "1acFUDU2-N", "cell": "AC 1 - OTP!H102", "value": 1334340},
+    {"source": "1acFUDU2-N", "cell": "AC 1 - OTP!H103", "formula": "=SUM(H98:H101)"},
+    {"source": "1acFUDU2-N", "cell": "AC 2 - ITP!H157", "formula": "=SUM(H147:H155)"},
+    {"cell": "Costs!B25", "value": 658170}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

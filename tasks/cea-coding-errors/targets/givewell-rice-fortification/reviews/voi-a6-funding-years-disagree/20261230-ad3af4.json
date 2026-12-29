@@ -1,0 +1,18 @@
+{
+  "finding": "voi-a6-funding-years-disagree",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The disagreement is real, but I think the workbook does settle which side is wrong, and it is the note, not the formula. The facts: the note on A6 says the row 'includes the first 2 years (phase 2 of this grant) + a potential 3 extra years, for 5 years total'; Phase 2 is budgeted for three years ('NI Cost'!B14 says 'Duration: 3 Years' and the budget has Year 1 to Year 3 columns); and B6 is the two states' three-year programme cost divided by 3 and multiplied by 2. Read against the rest of the block, B6 makes sense as it stands. The block estimates how much more Nutrition International could usefully be given over the next five years (A9: 'Best guess RFMF to NI for fortification in the next 5 years'). For other Indian states and other countries, where nothing is funded yet, rows 7 and 8 take five years of annual cost. For West Bengal and Madhya Pradesh three of the five years are already paid for by this grant, so the additional funding (A6 says 'Additional funding') is the remaining two years: annual cost times 2, which is what B6 computes. On that reading the label, the formula and the neighbouring rows all agree, and the note has the two numbers the wrong way round: it should say the first 3 years (Phase 2) plus a potential 2 extra years. A note that says '2 + 3' where the model implements '3 + 2' is exactly a transposition. So I confirm the finding as a mismatch between note and formula, but I would file it as a wrong note with no effect on any number, not as impact unknown, and I would not change B6. I hold this at medium because the alternative the finding raises (that all five years, or three extra years, were meant) cannot be excluded from the workbook; under those readings the result would move as shown below.",
+  "impact_check": "If the note is the stale side, no number changes. For the alternatives, my own recalc.py runs: with B6 set to five years of annual cost, VOI!B6 2712088.733 -> 6780221.833, B9 16272532.4 -> 20340665.5, B11 0.287273633 -> 0.2298189064 (-20%); with three years, B11 -> 0.2651756612 (-7.69%).",
+  "evidence": [
+    {"cell": "VOI!A6", "value": "Additional funding to WB and MP in the next 5 years"},
+    {"cell": "VOI!B6", "formula": "=sum('Iron fortification CEA'!E5:F5)/3*2"},
+    {"cell": "VOI!B7", "formula": "=sum('Iron fortification CEA'!E5:F5)/3*5"},
+    {"cell": "VOI!A9", "value": "Best guess RFMF to NI for fortification in the next 5 years"},
+    {"cell": "NI Cost!B14", "value": "Duration: 3 Years"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
