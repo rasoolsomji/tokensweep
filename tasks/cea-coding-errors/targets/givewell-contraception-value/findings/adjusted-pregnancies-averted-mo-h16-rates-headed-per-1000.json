@@ -1,0 +1,83 @@
+{
+  "id": "adjusted-pregnancies-averted-mo-h16-rates-headed-per-1000",
+  "snapshot": "edaeb9891059",
+  "unit": "adjusted-pregnancies-averted-mo-r0001-r0036",
+  "category": "unit-mismatch",
+  "cells": [
+    "Adjusted pregnancies averted mo!H16",
+    "Adjusted pregnancies averted mo!P16",
+    "Unadjusted pregnancies averted !F8"
+  ],
+  "claim": "The group headings over the unintended-pregnancy rates say 'per 1000', but the columns beneath them hold rates per woman per year (0.05, 0.37, 0.30), a thousand times smaller than a per-1000 figure; only columns B and C of the tab are per 1,000.",
+  "evidence": [
+    {
+      "cell": "Adjusted pregnancies averted mo!H16",
+      "value": "Unintended pregnancy rate per 1000"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!P16",
+      "value": "Unintended pregnancy rate per 1000 among women who take up modern contraception due to a Givewell-funded program"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!I18",
+      "formula": "=(sum(VLOOKUP(A18,'AIU 2019 data'!A:ZZ, 45, False), VLOOKUP(A18,'AIU 2019 data'!A:ZZ, 44, False)) *VLOOKUP(A18,'AIU 2019 data'!A:ZZ, 21, False))/VLOOKUP(A18,'AIU 2019 data'!A:ZZ, 67, False)"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!I18",
+      "value": 0.05209684711
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!K18",
+      "value": 0.3679492949
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!P18",
+      "value": 0.2979620287
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!C17",
+      "value": "Average annual no. of unintended pregnancies per 1,000 women aged 15–49"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!C18",
+      "value": 96.2942393
+    },
+    {
+      "cell": "Unadjusted pregnancies averted !F8",
+      "value": "Unintended pregnancy rate per 1000 women"
+    },
+    {
+      "cell": "Unadjusted pregnancies averted !I10",
+      "value": 0.3679492949
+    },
+    {
+      "cell": "Pregnancies averted!B5",
+      "formula": "=AVERAGE(B3:B4)"
+    }
+  ],
+  "expected": "The three headings should describe the rates as per woman per year (for example 'Unintended pregnancies per woman per year'), or the columns should be multiplied by 1,000 to match the headings; the first is what the rest of the workbook assumes.",
+  "proposed_fix": [
+    {
+      "cell": "Adjusted pregnancies averted mo!H16",
+      "value": "Unintended pregnancies per woman per year"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!P16",
+      "value": "Unintended pregnancies per woman per year among women who take up modern contraception due to a Givewell-funded program"
+    },
+    {
+      "cell": "Unadjusted pregnancies averted !F8",
+      "value": "Unintended pregnancies per woman per year"
+    }
+  ],
+  "explanation": "Columns H to K divide a number of unintended pregnancies (a share of the country's total from the data tab) by a number of women in the same group, with no factor of 1,000: for Cote d'Ivoire, 0.052 for users of modern methods, 0.175 for users of traditional methods and 0.368 for women using no method. Columns P to R are weighted sums and differences of those, 0.298, 0.057 and 0.241. These are pregnancies per woman per year. The heading above each group says 'per 1000'. On that reading a woman using no method would have 0.37 unintended pregnancies per thousand women per year, which cannot be squared with column C two columns away, where the same country has 96 unintended pregnancies per 1,000 women overall and the formula does multiply by 1000. The Unadjusted tab carries the same heading over the same kind of figures. Everything downstream treats the figures as per woman: the average R36 (0.336) goes to 'Pregnancies averted'!B3, where it is averaged with a study estimate of 0.27 pregnancies averted per year of contraception, and the result is the Model's 0.30 'unintended pregnancies averted per year of modern contraception'. So the numbers and their use are right and the three headings give the wrong unit.",
+  "impact": {
+    "size": "none",
+    "basis": "Three heading cells that no formula reads. The figures beneath them are used as rates per woman throughout (R36 = 0.3362242585 into 'Pregnancies averted'!B3 and from there Model!B4), so no number changes when the headings are corrected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

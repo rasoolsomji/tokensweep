@@ -1,0 +1,28 @@
+{
+  "unit": "adjusted-pregnancies-averted-mo-r0001-r0036",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "All 311 formula cells of rows 1 to 36: the summary block (rows 5 to 10), the three typed assumptions (rows 13 to 15), the 18 country rows (18 to 35) and the average row 36. With a read-only script over the snapshot's cell file, normalised each column's formula for its own row: every one of columns B to R holds a single pattern in all 18 country rows, and row 36 is the plain average of rows 18 to 35 in every column. Read each pattern against its heading and against the data tab's column headings: column 7 is women aged 15 to 49, 21 unintended pregnancies, 44 and 45 the shares of unintended pregnancies among users of long-acting and short-term modern methods, 46 and 47 the shares among users of traditional methods and of no method, 67, 82, 83 and 84 the numbers of women in the four groups, so the population shares in D:G and the group rates in I:K divide like by like. Checked the adjustments: L is the 10% in B13, N is the Unadjusted tab's traditional-method share times one plus B14, O is the remainder, Q raises the modern-method rate by B15, and P and R combine them as the headings in row 17 say. The cross-tab reference in N (row r to 'Unadjusted pregnancies averted '!L of row r minus 8) lands on the same country in all 18 rows (compared the names). B5 and B6 read the Unadjusted tab's average row, and B8:B10 read this tab's row 36. Traced the output: B10 feeds 'Pregnancies averted'!B3.",
+  "not_checked": "The pasted survey figures in 'AIU 2019 data' against Guttmacher's publication. The QUERY formulas in columns B and C beyond reading them: they select the same data columns by name, and the README states that recalc.py reproduces the workbook's formulas; I did not recompute them myself. The Unadjusted tab beyond the cells this tab reads and its row 8 heading.",
+  "findings": [
+    "adjusted-pregnancies-averted-mo-h16-rates-headed-per-1000"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Adjusted pregnancies averted mo!M18:M35",
+      "suspicion": "A typed 0 in every country row among formula columns.",
+      "why_dismissed": "The share of adopters who already use modern contraception is zero by definition of an adopter; the Unadjusted tab has the same column of zeros."
+    },
+    {
+      "cells": "Adjusted pregnancies averted mo!B36:R36",
+      "suspicion": "The average over countries is unweighted, and it averages rates and shares separately so that P36 is not the combination of the averaged inputs.",
+      "why_dismissed": "A modelling choice: the note on A18 says the countries are those where funding was considered, and a simple average of country results is a defensible summary. P36, Q36 and R36 average the country results directly, which is internally consistent (R36 = P36 - Q36)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py prints all 18 country rows in full because each formula names its own row inside VLOOKUP and QUERY text, which made a 95 KB unit; normalising the row number before grouping would have collapsed it to one block. I did that with a short script instead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
