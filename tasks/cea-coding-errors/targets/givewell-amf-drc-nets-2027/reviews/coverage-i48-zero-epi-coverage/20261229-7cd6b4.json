@@ -1,0 +1,49 @@
+{
+  "finding": "coverage-i48-zero-epi-coverage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently when checking the maximum overlap term and then tested the handoff. The joint fraction is halfway between ANC times EPI and MIN(ANC,EPI) by the Inputs E109 note. At zero EPI both joint terms vanish, so the union equals ANC, even though the conditional share is undefined. A numeric zero is distinct from the missing-data dashes. Kogi has just 4% EPI and E109 specifically considers stockouts.",
+  "impact_check": "I set Inputs J108 and AE108 to zero and ran recalc.py with and without the four guards. Côte d'Ivoire J53 returns the DRC 0.6139577353 vs the correct 0.67, J239 15.75042993 vs 15.43534816, J260 4269.654492 vs 4356.810951. Kogi AE53, AE239 and AE260 go from #DIV/0! to 0.07, 18.51182874 and 3147.242729. Chad's missing-data fallback stays 0.521864075. With present inputs the guards leave all 26 coverage estimates and both headline rows unchanged.",
+  "evidence": [
+    {
+      "cell": "Coverage!J48",
+      "formula": "=iferror(MIN(1,J46/J47),\"-\")"
+    },
+    {
+      "cell": "Coverage!J51",
+      "formula": "=iferror(J49+((J48-J49)*$H50),\"-\")"
+    },
+    {
+      "cell": "Coverage!J53",
+      "formula": "=iferror((J46+(J47*(1-J51)))*(1+J52),($K$46+($K$47*(1-$K$51)))*(1+J52))"
+    },
+    {
+      "cell": "Coverage!AE48",
+      "formula": "=MIN(1,AE46/AE47)"
+    },
+    {
+      "cell": "Coverage!AE51",
+      "formula": "=AE49+((AE48-AE49)*$H50)"
+    },
+    {
+      "cell": "Coverage!AE53",
+      "formula": "=AE46+(AE47*(1-AE51))"
+    },
+    {
+      "cell": "Inputs!J107",
+      "value": 0.67
+    },
+    {
+      "cell": "Inputs!AE107",
+      "value": 0.07
+    },
+    {
+      "cell": "Inputs!AE108",
+      "value": 0.04
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
