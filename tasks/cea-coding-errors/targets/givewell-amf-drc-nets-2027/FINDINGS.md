@@ -30,6 +30,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Inputs!J218, Inputs!U218` | [The cell note explaining the zero 'lower priority areas' adjustment for Côte d'Ivoire (J218) is the Chad note word for word ('For Chad, we assessed ...'), and the note for Zambia (U218) links to the Chad tab of the cited](#inputs-j218-notes-cite-chad) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `LeverageFunging!E4, Inputs!E4, Malaria mortality!E4, Coverag` | [Eight summary labels say the final cost-effectiveness estimate is pulled from a sheet called "Main calcs", but the workbook has no sheet of that name; the cells beside the labels read the Main CEA sheet.](#leveragefunging-e4-names-main-calcs) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Sensitivity analysis!A26` | [The note on Sensitivity analysis!A26 sends readers to 'our intervention report' for how the percentile values were set, but its link goes to GiveWell's report on seasonal malaria chemoprevention, not the one on nets.](#sensitivity-analysis-a26-links-smc-report) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Sensitivity analysis!O33:Q40` | [Ghana's sensitivity inputs run straight down Confidence intervals rows 32–39, so the mortality and development rows are blank and even the moral weight and cash benchmark point to percentage adjustments.](#sensitivity-analysis-o33-ghana-rows-shifted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Sensitivity analysis!R28:AI36, Sensitivity analysis!R38:AI38` | [In the table of 25th percentile, best guess and 75th percentile inputs on Sensitivity analysis, six locations show another location's figures: Guinea shows Ituri's, the Nigerian GF states show Kasai Oriental's, the PMI s](#sensitivity-analysis-r28-inputs-from-other-locations) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Confidence intervals!O5, Confidence intervals!R5` | [Row 5 of Confidence intervals repeats each location's final cost-effectiveness from Main CEA in the first column of its block, but the cells for the two DRC provinces, O5 (Ituri) and R5 (Kasai Oriental), are empty; they ](#confidence-intervals-o5-province-results-blank) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 1 confirm, 0 refute, 0 unclear |
@@ -45,7 +46,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | latent | `Inputs!H57:H60, Inputs!H67:H69` | [The seven inputs that describe insecticide (chemical) decay, four for the share of pyrethroid remaining on nets by year and three coefficients relating insecticide content to effectiveness, are read by no formula; net ef](#inputs-h57-insecticide-decay-unwired) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `LeverageFunging!H36:H37, LeverageFunging!H39, Inputs!H230:H2` | [The three entered shares of the program that would still happen if governments stepped in (100%), if the Global Fund or PMI stepped in (100%) or if nobody did (0%) are read by no calculation, so changing them on the Inpu](#leveragefunging-h36-scenario-shares-unused) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!AJ170:AJ171` | [The Source cells for the two malaria incidence rows (AJ170, AJ171) say every location except DRC uses GBD 2021, but the typed figures for Côte d'Ivoire (J170:J171) and the 13 single Nigerian states (V170:AH171) are GBD 2](#inputs-aj170-incidence-vintage-label) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Sensitivity analysis!O33:Q40` | [Ghana's sensitivity inputs run straight down Confidence intervals rows 32–39, so the mortality and development rows are blank and even the moral weight and cash benchmark point to percentage adjustments.](#sensitivity-analysis-o33-ghana-rows-shifted) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E159` | [The note on E159 describes the internal validity adjustment as applying to the summary effect in Lengeler's 2004 meta-analysis, but H159 is applied to the incidence reduction from Pryce et al. 2018 in the row above.](#inputs-e159-outdated-trial-review) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E172, Main CEA!E121` | [The incidence adjustment for targeted subnational areas is labelled '(DRC)', and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172) that the model applies.](#inputs-e172-label-drc-only) | 0 confirm, 0 refute, 0 unclear |
 
@@ -728,6 +728,46 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** The two headings are identical and their notes use the same description of staff uncertainty. Confidence intervals A24 points to the ITN report, whereas Sensitivity analysis A26 points to the seasonal chemoprevention report and specifies footnote 25. A general method could be shared, but the wording gives no indication of a cross-program example. I would align the citation with the parallel ITN heading. This comparison concerns the destinations in the snapshot, without claiming to verify external footnote contents.
 
+### sensitivity-analysis-o33-ghana-rows-shifted
+
+**Confirmed once** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Sensitivity analysis!O33:Q40`
+
+**Claim.** Ghana's sensitivity inputs run straight down Confidence intervals rows 32–39, so the mortality and development rows are blank and even the moral weight and cash benchmark point to percentage adjustments.
+
+**Evidence.**
+
+- `Sensitivity analysis!P2`: `value 'Ghana'`
+- `Sensitivity analysis!E33`: `='Confidence intervals'!E34`
+- `Sensitivity analysis!P33`: `='Confidence intervals'!V32`
+- `Sensitivity analysis!P35`: `='Confidence intervals'!V34`
+- `Sensitivity analysis!E37`: `value 'Adjustment for leverage'`
+- `Sensitivity analysis!P37`: `='Confidence intervals'!V36`
+- `Sensitivity analysis!P38`: `='Confidence intervals'!V37`
+- `Sensitivity analysis!E39`: `value 'Moral value of averting the death of a person under age five'`
+- `Sensitivity analysis!P39`: `='Confidence intervals'!V38`
+- `Sensitivity analysis!E40`: `value 'Units of value per dollar spent, benchmark'`
+- `Sensitivity analysis!P40`: `='Confidence intervals'!V39`
+- `Sensitivity analysis!M37`: `='Simple CEA'!K36`
+- `Sensitivity analysis!M39`: `='Simple CEA'!$H$21`
+- `Sensitivity analysis!M40`: `='Main CEA'!$H$180`
+- `Confidence intervals!E34`: `value 'Adjustment to account for mortalities averted among people age 5 and older'`
+- `Confidence intervals!E35`: `value 'Adjustment to account for developmental benefits (long-term income increases)'`
+- `Confidence intervals!E38`: `value 'Adjustment for additional program benefits and downsides'`
+- `Confidence intervals!E39`: `value 'Adjustment for grantee-level factors'`
+- `Confidence intervals!E40`: `value 'Adjustment for funging'`
+- `Simple CEA!N36`: `=LeverageFunging!N111`
+- `Simple CEA!H21`: `='Main CEA'!H$148`
+
+**Expected.** Match the parameter labels. Use U:W of Confidence intervals rows 34, 35, 38, 39 and 40 for rows 33, 34, 35, 36 and 38. Use Ghana leverage, the shared moral weight and the benchmark in P37, P39 and P40 with dashes on either side.
+
+**Explanation.** I followed the Ghana block beyond its missing lookup key. Unlike the other locations, O:Q simply advance one input row at a time past row 32, including gaps and headings. For example E33 points to the correct label in Confidence intervals E34, but P33 reads empty V32. Fixing U2 alone puts 0.505 in P39 and −0.04 in P40, the program and grantee adjustments. They cannot be the value of averting an under-five death or the benchmark. G, M and S all take those two constants from Simple CEA H21 and Main CEA H180. This is independent of the Ghana heading and of the separate six-location column mismatch beginning at R.
+
+**Impact basis.** In recalc the row fix alone restores P37, P39 and P40 from blank or errors to −0.008913320452, 116.25262 and 0.00333. With the upstream U2 set to Ghana as well, P33:P36 become 0.5126653064, 0.4810539448, 0.505 and −0.04, and P38 becomes −0.04499185159. These are display cells with no readers. Main CEA N239 and N260 stay at 6.263384155 and 10463.06446.
+
+**Proposed fix.** `Sensitivity analysis!O33:Q33` → `='Confidence intervals'!U34`; `Sensitivity analysis!O34:Q34` → `='Confidence intervals'!U35`; `Sensitivity analysis!O35:Q35` → `='Confidence intervals'!U38`; `Sensitivity analysis!O36:Q36` → `='Confidence intervals'!U39`; `Sensitivity analysis!O38:Q38` → `='Confidence intervals'!U40`; `Sensitivity analysis!P37` → `='Simple CEA'!N36`; `Sensitivity analysis!P39` → `='Simple CEA'!$H$21`; `Sensitivity analysis!P40` → `='Main CEA'!$H$180`; `Sensitivity analysis!O37` → `-`; `Sensitivity analysis!Q37` → `-`; `Sensitivity analysis!O39` → `-`; `Sensitivity analysis!Q39` → `-`; `Sensitivity analysis!O40` → `-`; `Sensitivity analysis!Q40` → `-`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I set the Ghana columns (O to Q) beside the DRC columns (L to N) for rows 30 to 40 and compared each reference with the row's label. Down to row 32 the two blocks behave alike: each row reads the Confidence intervals row one above it. From row 33 the layouts of the two tabs part company, because Confidence intervals has headings and gaps that Sensitivity analysis does not, and the DRC block follows the parameters across the gap: row 33 reads Confidence intervals row 34 (over-five mortality), row 34 reads row 35 (development), row 35 reads row 38 (additional benefits), row 36 reads row 39 (grantee factors), row 38 reads row 40 (funging), and rows 37, 39 and 40 (leverage, moral weight, benchmark) are taken from Simple CEA and Main CEA. The labels in column E follow the same pattern ('Sensitivity analysis'!E35 is ='Confidence intervals'!E38). The Ghana block does none of this. It simply continues one row at a time: P33 reads V32, P34 reads V33, and so on to P40 reading V39. So from row 33 on every Ghana cell reads a row that belongs to a different parameter or to a blank or heading line: the row labelled as the over-five mortality adjustment reads an empty row, 'additional program benefits' reads the over-five mortality row, and the moral weight and the benchmark, which are constants in every other block, read the additional-benefits and grantee adjustments. This is a block filled down without the jumps the other blocks have, not a choice. The Ghana columns already show #N/A for a separate reason (the README notes that the Ghana columns of Confidence intervals do not resolve), so the mis-references are masked today, and nothing reads these cells; 'none' is the right size. Repairing the lookup alone would unmask wrong numbers, so the two need fixing together, as the finding says.
+
 ### sensitivity-analysis-r28-inputs-from-other-locations
 
 **Confirmed once** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Sensitivity analysis!R28:AI36, Sensitivity analysis!R38:AI38`
@@ -1162,44 +1202,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only two text cells change. No formula reads column AJ. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!V239 = 17.07764648 now, and they stay the same.
 
 **Proposed fix.** `Inputs!AJ170` → `GBD 2023 (DRC, Côte d'Ivoire, single Nigerian states); Malaria Atlas Project 2019 (Chad); GBD 2021 (rest)`; `Inputs!AJ171` → `GBD 2023 (DRC, Côte d'Ivoire, single Nigerian states); Malaria Atlas Project 2019 (Chad); GBD 2021 (rest)`
-
-### sensitivity-analysis-o33-ghana-rows-shifted
-
-**Unreviewed** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Sensitivity analysis!O33:Q40`
-
-**Claim.** Ghana's sensitivity inputs run straight down Confidence intervals rows 32–39, so the mortality and development rows are blank and even the moral weight and cash benchmark point to percentage adjustments.
-
-**Evidence.**
-
-- `Sensitivity analysis!P2`: `value 'Ghana'`
-- `Sensitivity analysis!E33`: `='Confidence intervals'!E34`
-- `Sensitivity analysis!P33`: `='Confidence intervals'!V32`
-- `Sensitivity analysis!P35`: `='Confidence intervals'!V34`
-- `Sensitivity analysis!E37`: `value 'Adjustment for leverage'`
-- `Sensitivity analysis!P37`: `='Confidence intervals'!V36`
-- `Sensitivity analysis!P38`: `='Confidence intervals'!V37`
-- `Sensitivity analysis!E39`: `value 'Moral value of averting the death of a person under age five'`
-- `Sensitivity analysis!P39`: `='Confidence intervals'!V38`
-- `Sensitivity analysis!E40`: `value 'Units of value per dollar spent, benchmark'`
-- `Sensitivity analysis!P40`: `='Confidence intervals'!V39`
-- `Sensitivity analysis!M37`: `='Simple CEA'!K36`
-- `Sensitivity analysis!M39`: `='Simple CEA'!$H$21`
-- `Sensitivity analysis!M40`: `='Main CEA'!$H$180`
-- `Confidence intervals!E34`: `value 'Adjustment to account for mortalities averted among people age 5 and older'`
-- `Confidence intervals!E35`: `value 'Adjustment to account for developmental benefits (long-term income increases)'`
-- `Confidence intervals!E38`: `value 'Adjustment for additional program benefits and downsides'`
-- `Confidence intervals!E39`: `value 'Adjustment for grantee-level factors'`
-- `Confidence intervals!E40`: `value 'Adjustment for funging'`
-- `Simple CEA!N36`: `=LeverageFunging!N111`
-- `Simple CEA!H21`: `='Main CEA'!H$148`
-
-**Expected.** Match the parameter labels. Use U:W of Confidence intervals rows 34, 35, 38, 39 and 40 for rows 33, 34, 35, 36 and 38. Use Ghana leverage, the shared moral weight and the benchmark in P37, P39 and P40 with dashes on either side.
-
-**Explanation.** I followed the Ghana block beyond its missing lookup key. Unlike the other locations, O:Q simply advance one input row at a time past row 32, including gaps and headings. For example E33 points to the correct label in Confidence intervals E34, but P33 reads empty V32. Fixing U2 alone puts 0.505 in P39 and −0.04 in P40, the program and grantee adjustments. They cannot be the value of averting an under-five death or the benchmark. G, M and S all take those two constants from Simple CEA H21 and Main CEA H180. This is independent of the Ghana heading and of the separate six-location column mismatch beginning at R.
-
-**Impact basis.** In recalc the row fix alone restores P37, P39 and P40 from blank or errors to −0.008913320452, 116.25262 and 0.00333. With the upstream U2 set to Ghana as well, P33:P36 become 0.5126653064, 0.4810539448, 0.505 and −0.04, and P38 becomes −0.04499185159. These are display cells with no readers. Main CEA N239 and N260 stay at 6.263384155 and 10463.06446.
-
-**Proposed fix.** `Sensitivity analysis!O33:Q33` → `='Confidence intervals'!U34`; `Sensitivity analysis!O34:Q34` → `='Confidence intervals'!U35`; `Sensitivity analysis!O35:Q35` → `='Confidence intervals'!U38`; `Sensitivity analysis!O36:Q36` → `='Confidence intervals'!U39`; `Sensitivity analysis!O38:Q38` → `='Confidence intervals'!U40`; `Sensitivity analysis!P37` → `='Simple CEA'!N36`; `Sensitivity analysis!P39` → `='Simple CEA'!$H$21`; `Sensitivity analysis!P40` → `='Main CEA'!$H$180`; `Sensitivity analysis!O37` → `-`; `Sensitivity analysis!Q37` → `-`; `Sensitivity analysis!O39` → `-`; `Sensitivity analysis!Q39` → `-`; `Sensitivity analysis!O40` → `-`; `Sensitivity analysis!Q40` → `-`
 
 ### inputs-e159-outdated-trial-review
 

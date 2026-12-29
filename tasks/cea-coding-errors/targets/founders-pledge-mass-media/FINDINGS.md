@@ -11,10 +11,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | large | `DMI childhood mortality!B36, DMI childhood mortality!B43, DM` | [The consultation increases yield more newly treated children than were untreated for diarrhoea and malaria, implying 113.4% and 106.95% treatment coverage.](#dmi-childhood-mortality-b36-exceeds-untreated-children) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | large | `DMI childhood mortality!B72:B73, DMI childhood mortality!B82` | [The four- and eight-year present values use the benefits of the full 2.9-year trial as the payment for each year.](#dmi-childhood-mortality-b72-trial-total-per-year) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | moderate | `Hypothetical anti IPV campaign !B11, Hypothetical anti IPV c` | [GiveDirectly's cost per WELLBY is typed into each formula that converts to a multiple of GiveDirectly, and the four tabs do not use the same number: the two hypothetical campaigns divide 157 by their cost per WELLBY, the](#hypothetical-anti-ipv-campaign-b11-benchmark-157-not-164) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | unknown | `DMI childhood mortality!B8, DMI childhood mortality!D8` | [The annual respiratory infection rate in B8 is 0.23%, whereas D8 says it was obtained by halving 15%, which gives 7.5%.](#dmi-childhood-mortality-b8-respiratory-rate-conflict) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `FEM Family Planning (Kano, Nige!B6, FEM Family Planning (Kan` | [The FEM generalisability discount is 25% in B6 and in both calculations that use it, while D18 says 40%.](#fem-family-planning-kano-nige-b6-discount-conflicts-with-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `DMI childhood mortality!B38` | [Diarrhoea deaths averted (B38) multiply by the reduction in death from treating malaria (B27) where the reduction for diarrhoea (B28) belongs. B28 is read by nothing. The two inputs are both 75% today, so the result is u](#dmi-childhood-mortality-b38-reads-malaria-effect) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `DMI childhood mortality!D63` | [D63 states 3.6 WELLBYs per DALY, although B63 and the other two DMI scenarios use 3.7.](#dmi-childhood-mortality-d63-wellby-conversion-note) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | unknown | `DMI childhood mortality!B8, DMI childhood mortality!D8` | [The annual respiratory infection rate in B8 is 0.23%, whereas D8 says it was obtained by halving 15%, which gives 7.5%.](#dmi-childhood-mortality-b8-respiratory-rate-conflict) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -132,6 +132,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** All twelve scenario multiples have the same dollar-per-WELLBY denominator unit and a GiveDirectly numerator. The division uses 164 throughout FEM and DMI and 157 throughout both hypothetical campaigns. I checked for different units, dates or scenario-specific benchmarks and found no explanation. The conflicting DMI D66 text next to B66 strengthens the case for a partial update. Include that text in the same reconciliation. The workbook supports a common benchmark but does not independently establish its correct vintage.
 
+### dmi-childhood-mortality-b8-respiratory-rate-conflict
+
+**Confirmed once** · category `transcription-error` · impact `unknown` · author confidence `high` · cells `DMI childhood mortality!B8, DMI childhood mortality!D8`
+
+**Claim.** The annual respiratory infection rate in B8 is 0.23%, whereas D8 says it was obtained by halving 15%, which gives 7.5%.
+
+**Evidence.**
+
+- `DMI childhood mortality!A8`: `value 'Percent of < 5YO who suffer lower respiratory infection per year'`
+- `DMI childhood mortality!B8`: `value 0.0023`
+- `DMI childhood mortality!D8`: `value "DHS Graph 8 (note it's in French). Divided by two since it is 15% in the 2 years prior to interview"`
+- `DMI childhood mortality!B19`: `value 480000`
+- `DMI childhood mortality!B41`: `=B19*B8`
+- `DMI childhood mortality!B42`: `=B41*B9`
+- `DMI childhood mortality!B43`: `=B21*B42`
+- `DMI childhood mortality!B45`: `=B43*B10*B29*B30*B15`
+
+**Expected.** Reconcile the input with its source description. If the stated derivation is intended, use 0.075. If 0.0023 is intended, give its actual source and calculation.
+
+**Explanation.** I came across this while reviewing the DMI death discount. B41 uses B8 directly as a fraction of 480,000 children per year, producing 1,104. There is no intervening scaling from a multiyear quantity. Even before deciding whether division by two is a good way to annualize, the arithmetic in the note does not reproduce this rate. whence.py has no match and the linked survey PDF is outside the snapshots, so I cannot tell which side was revised.
+
+**Impact basis.** With B8=0.075 alone, recalc raises B41 from 1,104 to 36,000, B45 from 19.2096 to 626.4, total deaths averted B62 from 382.266959 to 807.300239 and B88 from 3.374445595 to 6.564350723 times cash (+94.5%). A correction to D8 alone would leave all results unchanged.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** B8 is the share of children under five who suffer a lower respiratory infection in a year, entered as 0.0023 (0.23%). Its source cell says the figure is from a DHS graph, 'Divided by two since it is 15% in the 2 years prior to interview'. Fifteen percent divided by two is 7.5%, or 0.075: more than thirty times the value entered. No rounding or change of unit bridges 0.075 and 0.0023, so the value and its own note contradict each other, which is the claim. I checked that nothing rescales B8 before it is used: B41 multiplies it directly by the 480,000 children reached, giving 1,104 cases a year. The source PDF is not in the snapshot and whence.py has nothing to match, so the workbook cannot say which side is right, and the finding's treatment (transcription-error, impact unknown, both readings given) is the one the task prescribes. One observation that may help whoever follows this up, without settling it: taking the note at its word would not obviously be right either. With 7.5% of children infected each year and the tab's death rate of 20% for these infections (B10), the model would have 1.5% of all under-fives dying of respiratory infection every year, which is very high; so the value may have been lowered deliberately from another source and the note left behind, or the two inputs may both need a look. That is a judgement about plausibility, not something I can show from the workbook.
+
 ### fem-family-planning-kano-nige-b6-discount-conflicts-with-note
 
 **Confirmed once** · category `transcription-error` · impact `unknown` · author confidence `high` · cells `FEM Family Planning (Kano, Nige!B6, FEM Family Planning (Kano, Nige!D18`
@@ -233,27 +258,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `DMI childhood mortality!B38` → `=B36*B6*B27*(1-B30)*B15`; `DMI childhood mortality!B45` → `=B43*B10*B29*(1-B30)*B15`; `DMI childhood mortality!B52` → `=B50*B14*B27*(1-B30)*B15`
 
 > **Review (gpt-6): unclear, high confidence.** The two conventions really differ. Setting a discount to zero would normally leave the underlying deaths intact, yet B30=0 eliminates all deaths averted. The analogy to B23 and FEM B6 is suggestive. But E30 discusses selection into care, and 20% could be the relative mortality risk of the additional patients. E27:E29 compare treatment efficacy for a given case with disability relief, which says nothing about the severity mix of these patients. All three disease blocks use the same factor. Neither the subjective estimate nor another calculation states the intended retained share. I would ask the author to specify it before inverting this multiplier.
-
-### dmi-childhood-mortality-b8-respiratory-rate-conflict
-
-**Unreviewed** · category `transcription-error` · impact `unknown` · author confidence `high` · cells `DMI childhood mortality!B8, DMI childhood mortality!D8`
-
-**Claim.** The annual respiratory infection rate in B8 is 0.23%, whereas D8 says it was obtained by halving 15%, which gives 7.5%.
-
-**Evidence.**
-
-- `DMI childhood mortality!A8`: `value 'Percent of < 5YO who suffer lower respiratory infection per year'`
-- `DMI childhood mortality!B8`: `value 0.0023`
-- `DMI childhood mortality!D8`: `value "DHS Graph 8 (note it's in French). Divided by two since it is 15% in the 2 years prior to interview"`
-- `DMI childhood mortality!B19`: `value 480000`
-- `DMI childhood mortality!B41`: `=B19*B8`
-- `DMI childhood mortality!B42`: `=B41*B9`
-- `DMI childhood mortality!B43`: `=B21*B42`
-- `DMI childhood mortality!B45`: `=B43*B10*B29*B30*B15`
-
-**Expected.** Reconcile the input with its source description. If the stated derivation is intended, use 0.075. If 0.0023 is intended, give its actual source and calculation.
-
-**Explanation.** I came across this while reviewing the DMI death discount. B41 uses B8 directly as a fraction of 480,000 children per year, producing 1,104. There is no intervening scaling from a multiyear quantity. Even before deciding whether division by two is a good way to annualize, the arithmetic in the note does not reproduce this rate. whence.py has no match and the linked survey PDF is outside the snapshots, so I cannot tell which side was revised.
-
-**Impact basis.** With B8=0.075 alone, recalc raises B41 from 1,104 to 36,000, B45 from 19.2096 to 626.4, total deaths averted B62 from 382.266959 to 807.300239 and B88 from 3.374445595 to 6.564350723 times cash (+94.5%). A correction to D8 alone would leave all results unchanged.
 
