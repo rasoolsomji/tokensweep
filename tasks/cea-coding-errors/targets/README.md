@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 856 of 1392 |
+| Units audited at least once | 857 of 1392 |
 | Units audited by two model families | 399 of 1392 |
-| Findings | 699 |
+| Findings | 700 |
 | Confirmed twice | 70 |
 | Confirmed once | 519 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 65 |
+| Unreviewed | 66 |
 
 ## Models
 
@@ -28,7 +28,7 @@ Cost-effectiveness models.
 | [`givewell-chlorination-india`](givewell-chlorination-india/README.md) | In-line Chlorination CEA (Evidence Action, India), 2023 (public) | 1 | 18 of 22 | 6 of 22 | 21 | 0 of 21 |
 | [`givewell-concern-somalia`](givewell-concern-somalia/README.md) | GiveWell, cost-effectiveness analysis of Concern Worldwide's malnutrition treatment and primary healthcare program in Somalia, 2025 (public) | 1 | 13 of 13 | 3 of 13 | 3 | 0 of 3 |
 | [`givewell-contraception-value`](givewell-contraception-value/README.md) | GiveWell, Valuing Contraception BOTEC, 2026 (public) | 1 | 22 of 27 | 7 of 27 | 29 | 0 of 29 |
-| [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 3 of 4 | 0 of 4 | 2 | 0 of 2 |
+| [`givewell-deworm-the-world`](givewell-deworm-the-world/README.md) | GiveWell's cost-effectiveness analysis for Deworm the World [2024 renewal] (public) | 1 | 4 of 4 | 0 of 4 | 3 | 0 of 3 |
 | [`givewell-elmis-trial`](givewell-elmis-trial/README.md) | GiveWell, mSupply RCT CEA - April 2026 (public) | 1 | 7 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`givewell-family-planning-outreach`](givewell-family-planning-outreach/README.md) | GiveWell, Family planning mobile outreach program BOTEC / CEA, 2026 (public) | 1 | 4 of 4 | 1 of 4 | 0 | 0 of 0 |
 | [`givewell-gavi-malaria-vaccines`](givewell-gavi-malaria-vaccines/README.md) | GiveWell, CEA of malaria vaccine procurement for 2026 malaria vaccine grant to Gavi, November 2026 (public) | 1 | 21 of 23 | 2 of 23 | 16 | 0 of 16 |
