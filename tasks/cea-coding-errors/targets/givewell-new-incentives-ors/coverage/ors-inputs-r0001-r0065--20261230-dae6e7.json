@@ -1,0 +1,38 @@
+{
+  "unit": "ors-inputs-r0001-r0065",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "Every row of 1 to 65. Read each row's formula patterns across I:AU: apart from K48 (already filed; reviewed in this cycle) each row holds one lookup pattern for the states, with the two cohort columns either naming their state in the lookup ('Kaduna' in L, 'Niger' in AM) or copying the state column (AG, AL), as the README describes. For every lookup compared the criteria with the row label: cause, age band, year, measure and the column returned (rows 41 to 49, 53, 54 and 60 to 65 against the GBD tab's tables; rows 28 and 29 against columns I and D of the MICS tab). Checked from the snapshot's cell files that each lookup key is unique in its table (190 rotavirus keys, the DALY and incidence tables by location, age and year or unit), so no FILTER can return more than one row, and that the bounded ranges reach the last row of their tables (1371, 1713, 193). The day and month weights in rows 60 to 62 (7/365 and 21/365, 5/12, 1/2) against their age bands. The typed national figures in H63:H65 against the GBD tab's Nigeria rows (191338.83, 109699.15, 84693.396). Rows 20 to 22 against the CHAI model in sources/1QEV70C-r6 (0.93, and multipliers of 0.8 there for the two -20% adjustments here). Traced each input to its reader in ORS Main CEA and compared labels; H50 is the only input in the unit that nothing reads, and row 46 is read only by the two cohort columns of its own row.",
+  "not_checked": "Row 8 (enrolment, from an unpublished New Incentives summary), rows 13 to 15 (unpublished costing) and H29, H30 and the MICS figures themselves against the MICS report, which is not among the sources. The GBD values against IHME. I did not recompute the 793 stored results one by one; the README states that recalc.py reproduces every formula in the workbook, and my checks were of what each formula asks for.",
+  "findings": [
+    "mics2021-ors-i8-zonal-percent-headed-number"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "ORS Inputs!H50",
+      "suspicion": "The assumed ratio of rotavirus deaths between the neonatal period and the age of vaccination (0.1) is read by nothing; 'ORS Main CEA' row 87 counts all under-1 rotavirus deaths, neonatal ones included, in the share to which vaccine effectiveness is applied.",
+      "why_dismissed": "The row is carried over from the New Incentives vaccine model's inputs, and this model's simpler treatment (row 87 with its own label) may be a deliberate shortcut; I cannot show the input was meant to be wired in. Left for the authors: if it was meant to be used, the rotavirus adjustment in rows 87 to 89 is somewhat too large."
+    },
+    {
+      "cells": "ORS Inputs!I53:AU54",
+      "suspicion": "The source column says GBD 2021 for a row of 2019 figures, and the lookups do not filter on cause or measure.",
+      "why_dismissed": "The DALY table holds one cause and one measure only (diarrheal diseases, DALYs, rate per 100,000) for 2019 and 2021, so the filters on location, age and year are enough, and the row labels state the year."
+    },
+    {
+      "cells": "ORS Inputs!H33:AU33",
+      "suspicion": "Two adjustment rows (33 and 36) hold a dash in every column.",
+      "why_dismissed": "Their notes say the adjustments may be made later; they are empty placeholders and nothing reads them."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "ORS Main CEA!H74:H77",
+      "note": "Column H of rows 74 to 77 reads ORS Inputs one row too high (H74 is ='ORS Inputs'!H41, H75 is H42, and so on, with a percent format) while I:AU of the same rows read the matching row. All the cells involved hold a dash, so nothing shows; noted for whoever audits those rows."
+    }
+  ],
+  "feedback": "A correction to feedback I left in five earlier coverage records today: I wrote that new.py ignores --model. It has no such option (its usage line shows none), so the empty agent fields are as designed and filling them by hand is the intended step. Separately, the MICS tab has no formulas and so no unit of its own; its one mislabelled heading only surfaced because row 28 here reads the column.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

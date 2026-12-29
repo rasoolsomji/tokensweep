@@ -1,0 +1,29 @@
+{
+  "finding": "development-effects-g8-morbidity-note-addresses",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read the note on 'Development effects'!G8 and rows 8 to 16 of Supplementary. The note gives the morbidity score its basis as a small effect, under 200 YLDs per 100,000 person-years, and says 'See tab Supplementary, cells C13 and D13'. Supplementary!C13 is the number of diarrhoea cases per child per year (3.3, copied from B13) and D13 is empty. The quantity the note describes is two rows of calculation further down: row 16, 'Expected YLDs averted per 100,000', in columns B and C (both 26.17210911), the two scenario columns of that block. So the note sends the reader to an input in different units and to a blank cell. The addresses are off by one column and three rows from the cells that hold the estimate, which is what rows or a column added after the note was written would produce. The estimate itself supports the note's statement (26 is under 200), so only the pointer is wrong.",
+  "impact_check": "Agree with none: a cell reference inside a note. trace.py shows nothing reads Supplementary!C16 or D13, and G8 is a typed score.",
+  "evidence": [
+    {
+      "cell": "Supplementary!C13",
+      "formula": "=B13"
+    },
+    {
+      "cell": "Supplementary!A13",
+      "value": "Average cases per child per year, 0-59 months"
+    },
+    {
+      "cell": "Supplementary!A16",
+      "value": "Expected YLDs averted per 100,000"
+    },
+    {
+      "cell": "Supplementary!C16",
+      "value": 26.17210911
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
