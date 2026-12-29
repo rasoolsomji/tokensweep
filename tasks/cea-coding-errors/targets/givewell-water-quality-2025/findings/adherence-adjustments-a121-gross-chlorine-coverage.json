@@ -1,0 +1,62 @@
+{
+  "id": "adherence-adjustments-a121-gross-chlorine-coverage",
+  "snapshot": "fee8660dd59e",
+  "unit": "adherence-adjustments-r0084-r0125",
+  "category": "label-mismatch",
+  "cells": [
+    "Adherence adjustments!A121"
+  ],
+  "claim": "A121 says counterfactual chlorine coverage has already been subtracted, but B121 is the weighted intervention-arm coverage before subtraction.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!A121",
+      "value": "Intervention chlorine coverage (minus counterfactual chlorine coverage)"
+    },
+    {
+      "cell": "Adherence adjustments!B121",
+      "formula": "=D111"
+    },
+    {
+      "cell": "Adherence adjustments!D105",
+      "value": "Intervention chlorine coverage"
+    },
+    {
+      "cell": "Adherence adjustments!D107",
+      "value": 0.32
+    },
+    {
+      "cell": "Adherence adjustments!D111",
+      "formula": "=SUMPRODUCT(D106:D110,E106:E110)"
+    },
+    {
+      "cell": "Adherence adjustments!B120",
+      "formula": "=B119*B116"
+    },
+    {
+      "cell": "Adherence adjustments!B122",
+      "formula": "=B121-B120"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Adherence adjustments!B44",
+      "value": "Intervention coverage (minus counterfactual water treatment coverage)"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Adherence adjustments!B46",
+      "value": 0.3
+    }
+  ],
+  "expected": "Use 'Intervention chlorine coverage' as in D105. Leave the subsequent displacement calculation in B122.",
+  "proposed_fix": [],
+  "explanation": "While reviewing the missing-data treatment in B111:C111, I traced B121 to the separate weighted average in D111. The D106:D110 notes describe intervention groups. For Boisson the F107 note gives 32% positive in the intervention arm and 2% in the control arm. D107 uses 32%, whereas the earlier model 1dxRfhPnTB actually used 30% under its net coverage heading. No control term enters D111 or B121. The present sheet accounts for displaced baseline treatment in B120 and subtracts it in B122. The parenthetical in A121 makes it appear that two deductions are being made. I would change the label only.",
+  "impact": {
+    "size": "none",
+    "basis": "In recalc, replacing A121 with 'Intervention chlorine coverage' kept B121 at 0.5232772414 and B122 at 0.4708918106. Results summary E3, E4 and E7 stayed at 5.275528027, 5.85702974 and 8376.540718."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
