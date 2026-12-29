@@ -1,0 +1,25 @@
+{
+  "finding": "1-a-main-indonesia-cea-b136-empty-cost-denominator",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The facts are as stated: in both CEA tabs B136 is =1/B135*1000, B135 is the empty cell beside the heading 'Charity costs and government costs', the result is #DIV/0!, and trace.py shows nothing reads it. I do not think this is a slip, though. The block is part of the layout these tabs are built on: the Start here tab shows the same heading followed by a cost-per-DALY row and a DALYs-per-$1000 row. In this model the block was never filled in. Searching the two CEA tabs' views for 'govern' finds only the row 135 heading, so no government cost is estimated anywhere that the block could draw on (the long description in A3 is cut short in the view and I did not read past the cut). With no such figure there is no number B136 should be showing, and the formula is not aimed at the wrong cell so much as waiting for a row that was not added. That is an unused stub left in a public copy, the same in both tabs, which the finding itself allows may be deliberate; the fix it proposes only swaps the error text for 'Not estimated'. An error value on display is untidy and a maintainer may want to delete the two rows, but I would not put it forward as the spreadsheet failing to do what its authors meant. Confidence is medium because the line between an unfinished section and a broken reference is a judgement, and the task's rule that a section to be filled in later does not excuse a wrong reference inside it could be read the other way.",
+  "impact_check": "Agree that nothing changes: B136 has no readers in either tab, and the outputs B131 and B132 do not depend on rows 135 and 136. I did not run the proposed guard in recalc.py.",
+  "evidence": [
+    {
+      "cell": "1.a MAIN Indonesia CEA!B136",
+      "formula": "=1/B135*1000"
+    },
+    {
+      "cell": "1.a MAIN Indonesia CEA!A135",
+      "value": "Charity costs and government costs"
+    },
+    {
+      "cell": "Start here!!A37",
+      "value": "Charity costs and government costs"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

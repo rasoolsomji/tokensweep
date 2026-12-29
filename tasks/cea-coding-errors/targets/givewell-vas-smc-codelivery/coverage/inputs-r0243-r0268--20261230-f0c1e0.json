@@ -1,0 +1,41 @@
+{
+  "unit": "inputs-r0243-r0268",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "All of rows 243 to 268: the 43 formula cells (row 258, =1-SUM of rows 256 and 257 in each column, and row 268 N:AF, =$H267) and every typed input. Traced each input to its reader: rows 244 to 251 are read by Main CEA rows 124 to 131 under the same labels, and Main CEA row 133 sums them to the stored 0.265 (0.06 + 0.02 + 0.03 + 0.09 - 0.15 + 0.015 + 0.2). Rows 256 to 258, 261 to 263 and 266 to 268 are read by LeverageFunging rows 34 to 36, 40, 41, 43 and 54 to 56 under the same labels; the scenario numbering (1, 2, 3 for probabilities; 1, 2, 4 for the shares that are inputs) matches that tab, where Scenario 3's share and Scenario 4's probability are calculated. Checked the note on C255 against the entries: rows 256 and 257 add to 15% for Bauchi, Kebbi, Jigawa and Sokoto and to 20% for the other seven places in S:AC, as the note says. Checked the notes on E245 and E248 against H245 (2%) and H248 (-15%). Compared the block with the same block of the published VAS model in sources/1NcR1RR3Wy (Inputs rows 180 to 205): labels, layout and formulas agree apart from the changes this model explains in its notes (anemia 2% for 9%, the -15% row in place of the +18% row, the state probabilities). Compared H267 (0.0056391) with the workbook the row cites, sources/1zl2r2tHhz, where F52 is 0.005639073913. The typed AG:AJ entries in rows 258 and 268 equal what their neighbours' formulas would give and sit in columns the model no longer uses.",
+  "not_checked": "The guessed percentages in rows 244 to 251 and 256 to 257 against anything outside the workbook (they are marked as GiveWell guesses; sources/1YgMgML21R, cited for rows 244 to 250, was not opened). The columns outside S:AC beyond a read-through: they are left over from the wider VAS model and their results show #REF!.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!X257:X258",
+      "suspicion": "Handoff from the LeverageFunging audit: since the 2025 update the Niger State probabilities are typed in LeverageFunging!X35:X37, so the 15% and 80% here feed nothing, and the note on C255 still counts Niger among the 20% states.",
+      "why_dismissed": "Tested and true as described: trace.py shows X258 has no reader and X257 is read only by X258. I left it unfiled because the override on the other tab is a documented 2025 change and these cells and the note describe the 2023 grant, which the rest of the column still models; nothing computed is wrong because of them. The errors that do exist in the override (probabilities adding to 100.05%) are already filed as leveragefunging-x36-niger-probabilities-exceed-one."
+    },
+    {
+      "cells": "Inputs!H266",
+      "suspicion": "Handoff: 0.005071 is not the figure in the cited workbook, where sources/1zl2r2tHhz F49 is 0.00505715056.",
+      "why_dismissed": "Tested: the source cell does hold 0.00505715056 and the later VAS model in sources/1NcR1RR3Wy holds 0.005057. Using the source figure moves Main CEA!S3 from 54.32367013 to 54.32385362 and X3 from 10.09075407 to 10.09098367, under 0.01% in both. A 0.27% gap on a four-digit entry is more likely an earlier state of the source than a typing slip, and I cannot show which."
+    },
+    {
+      "cells": "Inputs!N268:AF268",
+      "suspicion": "The value for other philanthropic actors reads the Nutrition International row (=$H267) while I:M hold a different typed figure.",
+      "why_dismissed": "Same construction as the published VAS model (sources/1NcR1RR3Wy Inputs row 205), and the cited workbook sets the value for philanthropic VAS spending in other countries equal to government health spending, the same number as H267. The note on I268:M268 explains the typed exceptions, which sit in unused columns."
+    },
+    {
+      "cells": "Inputs!C243",
+      "suspicion": "The note points to a 'Supplemental intervention-level adjustments' tab of this spreadsheet, and the workbook has no tab of that name.",
+      "why_dismissed": "The note is carried over word for word from the VAS model, and column AM gives the separate workbook as the source. Loose wording in a note, not an error in the model."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "LeverageFunging!R34",
+      "note": "Borno's typed Scenario 1 probability is 0.05 while Inputs!R256 is 0.1. Column R is unused (its results show #REF!), so nothing depends on it; mentioned only because the typed copies in S:AC, filed as leveragefunging-s34-typed-copies-of-inputs, all equal their Inputs entries and this one does not."
+    }
+  ],
+  "feedback": "new.py again left agent.model and agent.harness empty with --model given. The handoffs shown by --leads were useful here: two of the three pointed at filed findings I had reached on my own from this side, which made the repeat-find reviews quick to write.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

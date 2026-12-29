@@ -1,0 +1,25 @@
+{
+  "finding": "leveragefunging-x36-niger-probabilities-exceed-one",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing Inputs rows 243 to 268, before reading the leads on that unit: Inputs!X258 has no reader, so I looked at what LeverageFunging column X holds instead and added the four cells. X34 to X37 are typed 0.05, 0, 0.0005 and 0.95, which add to 1.0005. Every other column computes the fourth as =1-SUM of the first three, and the October 2023 version in sources/1FMx18d6pM has X35 and X36 reading Inputs rows 257 and 258 and X37 as that formula. Four scenarios that are meant to be exhaustive and exclusive cannot add to more than one, and no note on the cells explains the 0.0005. I cannot tell which of X36 and X37 is the slip, which the finding also says.",
+  "impact_check": "Agree with small. Reproduced with recalc.py: with X37 set back to =1-SUM(X34:X36) it goes from 0.95 to 0.9495 and Main CEA!X3 from 10.09075407 to 10.09083806 (+0.0008%). I did not run the alternative of setting X36 to 0.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!X36",
+      "value": 0.0005
+    },
+    {
+      "cell": "LeverageFunging!X37",
+      "value": 0.95
+    },
+    {
+      "cell": "LeverageFunging!W37",
+      "formula": "=1-SUM(W34:W36)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
