@@ -1,0 +1,88 @@
+{
+  "id": "june-2025-update-combined-benef-a8-death-equivalents",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "june-2025-update-combined-benef-r0001-r0011",
+  "category": "label-mismatch",
+  "cells": [
+    "June 2025 UPDATE Combined benef!A8"
+  ],
+  "claim": "A8 describes the combined benefit as deaths averted, although the displayed 413 includes the value of long-term income gains expressed in equivalent deaths averted.",
+  "evidence": [
+    {
+      "cell": "June 2025 UPDATE Combined benef!A3",
+      "value": "Deaths averted by VAS"
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B3",
+      "value": 203.2176952
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!A5",
+      "value": "Deaths averted by SMC"
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B5",
+      "value": 189
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B4",
+      "formula": "='June 2025 UPDATE Simple CEA for'!I23+'June 2025 UPDATE Simple CEA for'!I27+'June 2025 UPDATE Simple CEA for'!I28+'June 2025 UPDATE Simple CEA for'!I29"
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!C4",
+      "value": "Combined adjustment for development effects, additional program benefits/downsides, and leveraging/funging."
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!A8",
+      "value": "Total net benefits (deaths averted)"
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B8",
+      "formula": "=((B3*(1+B4))+(B5*(1+B6)))*(1-B7)"
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B8",
+      "value": 412.6103118
+    },
+    {
+      "cell": "June 2025 UPDATE Combined benef!B10",
+      "formula": "=B8*B9"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!E23",
+      "value": "Proportion of total units of value attributed to long-term income increases"
+    },
+    {
+      "cell": "June 2025 UPDATE Simple CEA for!I23",
+      "formula": "='Main CEA'!X99"
+    },
+    {
+      "cell": "Main CEA!E88",
+      "value": "Units of value from long-term income increases (before final adjustments)"
+    },
+    {
+      "cell": "Main CEA!X99",
+      "formula": "=X88/X92"
+    },
+    {
+      "cell": "Main CEA!E103",
+      "value": "Total lives saved"
+    },
+    {
+      "cell": "Main CEA!X103",
+      "formula": "=X79"
+    }
+  ],
+  "expected": "Label A8 'Total net benefits (equivalent deaths averted, including nonmortality benefits)' and retain the value conversion in B10.",
+  "proposed_fix": [],
+  "explanation": "The same phrase describes the mortality counts in rows 3 and 5. Row 8 is materially different. It applies the income share from I23 through B4, as well as the SMC and other adjustments, before applying the overlap deduction. B10 converts the result into value units with the weight for one death. Main CEA distinguishes actual lives saved in X103 from the income component in X88. While 'net benefits' signals adjustments, it does not tell the reader that some of the 413 represent income. This distinction holds even if B4 is recomputed using a different denominator.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing only A8 in recalc leaves B8 at 412.6103118 and B11 at 17.59880156. To isolate the distinction, zeroing the income share I23 alone reduces B8 to 388.2755262 while the two underlying death counts stay at 203.2176952 and 189. This diagnostic is not a proposed change to the model."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
