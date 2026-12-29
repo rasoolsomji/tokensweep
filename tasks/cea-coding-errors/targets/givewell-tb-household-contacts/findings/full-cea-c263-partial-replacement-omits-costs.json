@@ -1,0 +1,98 @@
+{
+  "id": "full-cea-c263-partial-replacement-omits-costs",
+  "snapshot": "202ac2ca19d9",
+  "unit": "full-cea-r0239-r0281",
+  "category": "logic-slip",
+  "cells": [
+    "Full CEA!C263:D263",
+    "Full CEA!C266:D266"
+  ],
+  "claim": "When another funder would run only half the program, row 266 credits the benefits of the remaining half without charging any of its downstream costs, and row 263 has the same omission for partial government replacement.",
+  "evidence": [
+    {
+      "cell": "Full CEA!A256",
+      "value": "What fraction of the program would still happen?"
+    },
+    {
+      "cell": "Full CEA!B252",
+      "value": 0
+    },
+    {
+      "cell": "Full CEA!B253",
+      "value": 0.1
+    },
+    {
+      "cell": "Full CEA!B254",
+      "formula": "=100%-B252-B253"
+    },
+    {
+      "cell": "Full CEA!B257",
+      "value": 1
+    },
+    {
+      "cell": "Full CEA!B258",
+      "value": 0.5
+    },
+    {
+      "cell": "Full CEA!E258",
+      "value": "Guess based on impression that the relevant funders typically fund smaller-scale pilots than what we have modelled here"
+    },
+    {
+      "cell": "Full CEA!B259",
+      "value": 0
+    },
+    {
+      "cell": "Full CEA!C263",
+      "formula": "=C41*C257*(C249-C242/100000)"
+    },
+    {
+      "cell": "Full CEA!C266",
+      "formula": "=C41*C258*(C248-C242/100000)"
+    },
+    {
+      "cell": "Full CEA!C267",
+      "formula": "=C266*C253"
+    },
+    {
+      "cell": "Full CEA!C269",
+      "formula": "=(C20-C21+C33+C38)*C249"
+    },
+    {
+      "cell": "Full CEA!C270",
+      "formula": "=(C19+C34)*C248"
+    },
+    {
+      "cell": "Full CEA!C271",
+      "formula": "=sum(C269:C270)*-1"
+    },
+    {
+      "cell": "Full CEA!C272",
+      "formula": "=C271*C254"
+    },
+    {
+      "cell": "Full CEA!C274",
+      "formula": "=C240+C264+C267+C272"
+    }
+  ],
+  "expected": "Apply the replacement adjustment to the fraction that would happen anyway, and the unfunded adjustment in row 271 to the remainder.",
+  "proposed_fix": [
+    {
+      "cell": "Full CEA!C263:D263",
+      "formula": "=C41*C257*(C249-C242/100000)+(1-C257)*C271"
+    },
+    {
+      "cell": "Full CEA!C266:D266",
+      "formula": "=C41*C258*(C248-C242/100000)+(1-C258)*C271"
+    }
+  ],
+  "explanation": "E258 describes a smaller pilot. The implementer grant thus causes half of the program in that scenario. Row 266 removes the benefit of the half that would happen anyway and credits the other funder's alternative use of the money. The only charge for extra tests, drugs and worker time is in row 272, weighted by the probability of no replacement at all. The unfinanced half of the pilot scenario escapes that charge. The distinction is visible even without choosing a scaling rule. With B253=1 and B258=0 no program would occur otherwise, yet B276 is 7.913699368, the unadjusted result. With B253=0 the same absence of a program gives 7.719071286. E271 describes spending caused by the program, and rows 269–270 include incremental treatment costs. No note says a smaller pilot would incur all these costs regardless of how small it is. The proposed interpolation assumes proportional costs, following how row 266 already scales program benefits and replacement funding. Row 263 is unaffected at today's full government replacement.",
+  "impact": {
+    "size": "small",
+    "basis": "Recalc adding the residual share of row 271 to both replacement rows gives B266 -48527.85 to -51384.03, B274 222273.52 to 221987.90, B276:D276 7.57319/8.05699/7.30142 to 7.56346/8.04485/7.29304 and B281:D281 $5173.23/$4861.62/$5366.46 to $5179.89/$4868.96/$5372.63. The largest change is 0.151%. As a cross-check, using the unchanged formulas with 5% probability of full replacement instead of 10% probability of half replacement leaves B267 unchanged and reproduces exactly those corrected totals. With zero replacement scale the proposed formulas return 7.719071286 in both tests."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

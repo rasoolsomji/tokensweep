@@ -1,0 +1,41 @@
+{
+  "finding": "main-cea-r110-double-treatment-negated",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Inputs E232 and Main CEA E110 explain why coverage already deducted in row 43 justifies zero. Neither tells the user to switch sign conventions at the Borno border and back at Osun. Even within Nigeria, AD:AF have signed deductions. The old co-delivery snapshot repeats the negation with zeros and supplies no positive example. X121 adds the row and X144 uses one plus the result, so there is no later reversal. The main VAS model copies the parallel row directly. I agree this is latent, conditional on a future residual adjustment.",
+  "impact_check": "In recalc.py removing the minus signs alone left Niger State X3, Simple I32 and Combined B11 at 10.09075407, 12.14911742 and 17.59880156. With only Inputs X232 changed to -0.05, X121 rose to +0.05 and those outputs to 10.59949514, 12.76163409 and 17.60139335. With direct references and the same deduction X121 became -0.05 and the outputs fell to 9.582013001, 11.53660076 and 17.59593695.",
+  "evidence": [
+    {
+      "cell": "Main CEA!X110",
+      "formula": "=-Inputs!X232"
+    },
+    {
+      "cell": "Main CEA!AD110",
+      "formula": "=Inputs!AD232"
+    },
+    {
+      "cell": "Main CEA!X121",
+      "formula": "=SUM($H110:$H119,X110:X119)"
+    },
+    {
+      "cell": "Main CEA!X144",
+      "formula": "=X92*(1+X121)*(1+X133)*(1+X139)"
+    },
+    {
+      "cell": "Main CEA!X43",
+      "formula": "=sum(X41*(1-X42))"
+    },
+    {
+      "cell": "Inputs!X232",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!AD232",
+      "value": -0.25
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
