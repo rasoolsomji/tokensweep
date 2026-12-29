@@ -16,10 +16,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Number treated sense check w hi!B40` | [The total labelled 'exc psycosocial and health education' sums rows 25 to 38, and row 38 is psychosocial care; the 724 psychosocial sessions are included in the total the label says excludes them.](#number-treated-sense-check-w-hi-b40-total-includes-psychosocial) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Number treated sense check w hi!B42` | [The 'discount for double counting' is a positive 28.4%, and the estimate of unique patients multiplies consultations by (100% + discount), so it comes out larger than the number of consultations (35,956 from 28,000) inst](#number-treated-sense-check-w-hi-b42-double-counting-discount-added) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Consultation type BOTEC!H16` | ['Malaria as % total benefit' divides only the under-5 malaria row (H3) by all deaths averted, leaving out over-5 malaria (H11); the Simple CEA tab computes the same share with both rows and shows 10.6% where this cell sh](#consultation-type-botec-h16-malaria-share-under-5-only) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Sense checks % CE consutaltions!D11` | [The 'Deliveries' row takes its mortality reduction from 'Consultation type BOTEC'!E14, the 'Over-5 Antenatal' row (15%), not from either delivery row of that table (20% for the child in row 9, 40% for the mother in row 1](#sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `People treated BOTEC!A25:A26, People treated BOTEC!A28, Peop` | [In the over-5 block, rows 25 and 26 are labelled as being about under-5s, the notes in column D for rows 27 and 28 each describe the row above, and row 28's 'sense check' on under-5s sits among the over-5 steps and uses ](#people-treated-botec-a25-over-5-rows-labelled-under-5) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Simple CEA for CA!F12` | [F12 reports cost-effectiveness of 4–22 times the benchmark over the 1%–7% mortality range in E12, but the current D40 formula gives 3.40–18.53 times.](#simple-cea-for-ca-f12-sensitivity-range-outdated) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Population level BOTEC!C6` | [C6 repeats the two under-five population inputs instead of applying its 80% factor to B6, so a revised population propagates only to the best and optimistic scenarios.](#population-level-botec-c6-fixed-pessimistic-population) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Sense checks % CE consutaltions!D11` | [The 'Deliveries' row takes its mortality reduction from 'Consultation type BOTEC'!E14, the 'Over-5 Antenatal' row (15%), not from either delivery row of that table (20% for the child in row 9, 40% for the mother in row 1](#sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Consultation type BOTEC!A43` | [Row 43 is labelled 'Units of value per dollar spent on ALIMA's program, from reductions in over-5 mortality', but the cell divides total adjusted value from neonatal, under-5 and over-5 deaths by the grant.](#consultation-type-botec-a43-label-says-over-5-mortality) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Population level BOTEC!A20, Population level BOTEC!A22` | [A20 and A22 describe deaths and values for children over five, although the calculation covers everyone outside the under-five group, including adults.](#population-level-botec-a20-adults-described-as-children) | 0 confirm, 0 refute, 0 unclear |
 
@@ -248,6 +248,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The consultation table has two age-specific malaria entries. Both enter the total in H16, but the numerator omits 14.8951 deaths averted at older ages. G16 has no age restriction and Simple CEA D42 reports malaria across ages from exactly this table. This also rules out overlap or an intention to discard older beneficiaries from the share. The discrepancy is present now in a diagnostic, with zero effect on headline estimates.
 
+### sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect
+
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `medium` · cells `Sense checks % CE consutaltions!D11`
+
+**Claim.** The 'Deliveries' row takes its mortality reduction from 'Consultation type BOTEC'!E14, the 'Over-5 Antenatal' row (15%), not from either delivery row of that table (20% for the child in row 9, 40% for the mother in row 15).
+
+**Evidence.**
+
+- `Sense checks % CE consutaltions!A11`: `value 'Deliveries'`
+- `Sense checks % CE consutaltions!D11`: `='Consultation type BOTEC'!E14`
+- `Sense checks % CE consutaltions!D11`: `value 0.15`
+- `Consultation type BOTEC!A14`: `value 'Over-5 Antenatal'`
+- `Consultation type BOTEC!A15`: `value 'Over-5 Deliveries'`
+- `Consultation type BOTEC!E15`: `value 0.4`
+- `Consultation type BOTEC!A9`: `value 'Under-5 Deliveries'`
+- `Consultation type BOTEC!E9`: `value 0.2`
+- `Sense checks % CE consutaltions!D9`: `='Consultation type BOTEC'!E10`
+- `Sense checks % CE consutaltions!B11`: `='Number treated estimate'!B53`
+
+**Expected.** D11 should read a delivery row: 'Consultation type BOTEC'!E15 (40%, the mother) or E9 (20%, the newborn), or a blend of the two, since the beneficiaries in B11 are mothers and newborns together.
+
+**Explanation.** Each row of this check pairs a group of beneficiaries with the treatment effect assumed for it in 'Consultation type BOTEC' column E. The antenatal row reads E10 ('Under-5 Antenatal', 2%). The deliveries row reads E14, which is the other antenatal row ('Over-5 Antenatal', 15%); the delivery effects are in E9 and E15, one row above each. So deliveries are given an antenatal-care effect that is below both of the effects the model assumes for deliveries. The row's weighted contribution is 0.5 percentage points where a delivery effect would give 0.7 to 1.4, and the tab's average mortality reduction in E15 is slightly low as a result.
+
+**Impact basis.** The README says nothing reads this tab, and trace.py confirms E15 has no readers, so no result changes. Within the tab, recalc.py with D11 set to 'Consultation type BOTEC'!E15 moves E11 from 0.005260564704 to 0.01402817254 and the average mortality reduction E15 from 0.5290668264 to 0.5378344342.
+
+**Proposed fix.** `Sense checks % CE consutaltions!D11` → `='Consultation type BOTEC'!E15`
+
+> **Review (gpt-6): confirmed, high confidence.** I matched the beneficiary and effect references for all twelve conditions. Row 11 alone uses an entirely different condition. B11 sums delivery beneficiaries from G9:G11 and K9:K11 in Number treated estimate. They are exactly the groups in Consultation type BOTEC B9 and B15. That tab's A9 note explicitly distinguishes the child and mother effects. Even using just one group's effect as a proxy, as appears to happen in the antenatal check, cannot give 15% from the two delivery rows. I agree on the wrong reference. The most consistent correction for this beneficiary-weighted check would weight both delivery effects by those counts. The numerical error is present in the check today, though no model output reads it.
+
 ### people-treated-botec-a25-over-5-rows-labelled-under-5
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `People treated BOTEC!A25:A26, People treated BOTEC!A28, People treated BOTEC!D27:D28`
@@ -329,33 +358,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with the link alone leaves C6 at 63580 and C27 at 3.123665263. Updating the first area's under-five count from 63905 to 65000 in B6 raises B6 to 80570 and D6 to 96684, while C6 and C27 stay frozen. With the same update and C6 linked, C6 rises to 64456 and C27 to 3.155563958 (+1.02%).
 
 **Proposed fix.** `Population level BOTEC!C6` → `=B6*0.8`
-
-### sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect
-
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `medium` · cells `Sense checks % CE consutaltions!D11`
-
-**Claim.** The 'Deliveries' row takes its mortality reduction from 'Consultation type BOTEC'!E14, the 'Over-5 Antenatal' row (15%), not from either delivery row of that table (20% for the child in row 9, 40% for the mother in row 15).
-
-**Evidence.**
-
-- `Sense checks % CE consutaltions!A11`: `value 'Deliveries'`
-- `Sense checks % CE consutaltions!D11`: `='Consultation type BOTEC'!E14`
-- `Sense checks % CE consutaltions!D11`: `value 0.15`
-- `Consultation type BOTEC!A14`: `value 'Over-5 Antenatal'`
-- `Consultation type BOTEC!A15`: `value 'Over-5 Deliveries'`
-- `Consultation type BOTEC!E15`: `value 0.4`
-- `Consultation type BOTEC!A9`: `value 'Under-5 Deliveries'`
-- `Consultation type BOTEC!E9`: `value 0.2`
-- `Sense checks % CE consutaltions!D9`: `='Consultation type BOTEC'!E10`
-- `Sense checks % CE consutaltions!B11`: `='Number treated estimate'!B53`
-
-**Expected.** D11 should read a delivery row: 'Consultation type BOTEC'!E15 (40%, the mother) or E9 (20%, the newborn), or a blend of the two, since the beneficiaries in B11 are mothers and newborns together.
-
-**Explanation.** Each row of this check pairs a group of beneficiaries with the treatment effect assumed for it in 'Consultation type BOTEC' column E. The antenatal row reads E10 ('Under-5 Antenatal', 2%). The deliveries row reads E14, which is the other antenatal row ('Over-5 Antenatal', 15%); the delivery effects are in E9 and E15, one row above each. So deliveries are given an antenatal-care effect that is below both of the effects the model assumes for deliveries. The row's weighted contribution is 0.5 percentage points where a delivery effect would give 0.7 to 1.4, and the tab's average mortality reduction in E15 is slightly low as a result.
-
-**Impact basis.** The README says nothing reads this tab, and trace.py confirms E15 has no readers, so no result changes. Within the tab, recalc.py with D11 set to 'Consultation type BOTEC'!E15 moves E11 from 0.005260564704 to 0.01402817254 and the average mortality reduction E15 from 0.5290668264 to 0.5378344342.
-
-**Proposed fix.** `Sense checks % CE consutaltions!D11` → `='Consultation type BOTEC'!E15`
 
 ### consultation-type-botec-a43-label-says-over-5-mortality
 
