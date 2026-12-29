@@ -1,0 +1,85 @@
+{
+  "id": "uncertainty-analysis-b67-mistimed-birth-adjustment",
+  "snapshot": "edaeb9891059",
+  "unit": "model-r0080-r0123",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Uncertainty analysis!B67:O67"
+  ],
+  "claim": "Every sensitivity calculation keeps 75% of the 30% adverse outcome increment for mistimed births, while Model B69 explicitly retains 60% after a 40% reduction.",
+  "evidence": [
+    {
+      "cell": "Model!B66",
+      "formula": "='Maternal morbidity'!B10"
+    },
+    {
+      "cell": "Model!B69",
+      "formula": "=B66*(0.3*0.6)"
+    },
+    {
+      "cell": "Model!C69",
+      "value": "GiveWell guesstimate. We use short-spaced pregnacies as a proxy for benefits of better-timed births. Bauserman et al (2020) Table 4 shows that short-spaced pregnancies are associated with ~30% higher rates of adverse delivery outcomes. We adjust this estimate downward by 40% to account for confounding factors since Bauserman et al (2020) is observational and that not all mistimed pregnancies are short-spaced. We also subjectively consider additional evidence on maternal morbidity being associated with short interpregnancy intervals - anemia, bone density loss, tooth loss, etc. See also Conde-Agudelo et al. 2006 and Conde-Agudelo et al. 2012."
+    },
+    {
+      "cell": "Model!B70",
+      "formula": "=B12*B69*B64"
+    },
+    {
+      "cell": "Model!C133",
+      "formula": "='Uncertainty analysis'!J109-0.04"
+    },
+    {
+      "cell": "Model!D133",
+      "formula": "='Uncertainty analysis'!K109+0.04"
+    },
+    {
+      "cell": "Uncertainty analysis!A67",
+      "formula": "=Model!A69"
+    },
+    {
+      "cell": "Uncertainty analysis!B67",
+      "formula": "=B64*(0.3*0.75)"
+    },
+    {
+      "cell": "Uncertainty analysis!D67",
+      "formula": "=D64*(0.3*0.75)"
+    },
+    {
+      "cell": "Uncertainty analysis!P67",
+      "value": "GiveWell guesstimate. This is based on maternal morbidity being associated with short interpregnancy intervals - anemia, bone density loss, tooth loss, etc. See Conde-Agudelo et al. 2006 and Conde-Agudelo et al. 2012."
+    },
+    {
+      "cell": "Uncertainty analysis!D68",
+      "formula": "=D14*D67*D62"
+    },
+    {
+      "cell": "Uncertainty analysis!D3",
+      "formula": "=Model!A127"
+    },
+    {
+      "cell": "Uncertainty analysis!B2",
+      "value": "Orange indicates the parameter that was changed relative to the \"Model\" sheet"
+    },
+    {
+      "cell": "Heterogeneity across locations!B73",
+      "formula": "=Model!B69"
+    }
+  ],
+  "expected": "Retain 60% of the 30% increment in each scenario, matching the best-guess adjustment described in Model C69.",
+  "proposed_fix": [
+    {
+      "cell": "Uncertainty analysis!B67:O67",
+      "formula": "=B64*(0.3*0.6)"
+    }
+  ],
+  "explanation": "A67 points to Model A69. Model C69 spells out the 40% reduction, B69 implements it and the country calculation uses that result. The scenario sheet's P67 discusses the association but gives no alternate discount or reason to change it. None of the six parameters being varied is this multiplier. Even the schooling-only column D changes the maternal morbidity benefit by 25% relative to Model B70 with unchanged birth count, burden per unwanted birth and DALY value. This undermines the stated one-parameter comparisons in Model E137. The choice of the 40% adjustment itself is outside this check.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Changing only B67:O67 to the Model calculation in recalc gives D67 0.02373965799 to 0.01899172639, D68 0.005366758781 to 0.004293407025 and D104 0.5740710219 to 0.5723965932. The lower health estimate Model C133 falls from 0.058274725 to 0.05660029626 (-2.87%), D133 from 0.3817914696 to 0.3801170408 (-0.439%). Size refers to the affected uncertainty estimate. The central B106 and B120:B121 stay at 0.699701628, 7.0040203 and 3.50201015."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

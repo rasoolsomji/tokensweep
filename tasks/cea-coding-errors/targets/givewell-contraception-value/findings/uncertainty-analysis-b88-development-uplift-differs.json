@@ -1,0 +1,81 @@
+{
+  "id": "uncertainty-analysis-b88-development-uplift-differs",
+  "snapshot": "edaeb9891059",
+  "unit": "model-r0080-r0123",
+  "category": "hardcoded-value",
+  "cells": [
+    "Uncertainty analysis!B88"
+  ],
+  "claim": "B88 applies a 20% income uplift to mortality benefits in all 14 scenarios while Model B90 and the location calculations apply 25%, even when only an unrelated parameter is being varied.",
+  "evidence": [
+    {
+      "cell": "Model!B90",
+      "value": 0.25
+    },
+    {
+      "cell": "Model!C90",
+      "value": "GiveWell guesstimate. We intended this to be consistent with long-term income increase benefits from our top charities.  This is based on the .25 ratio of value from projected income effects to value of lives averted used in the vitamin A supplementation CEA."
+    },
+    {
+      "cell": "Model!B91",
+      "formula": "=(1+B90)*(B84*B85+B88*B89)"
+    },
+    {
+      "cell": "Model!C133",
+      "formula": "='Uncertainty analysis'!J109-0.04"
+    },
+    {
+      "cell": "Model!D133",
+      "formula": "='Uncertainty analysis'!K109+0.04"
+    },
+    {
+      "cell": "Uncertainty analysis!A88",
+      "formula": "=Model!A90"
+    },
+    {
+      "cell": "Uncertainty analysis!B88",
+      "value": 0.2
+    },
+    {
+      "cell": "Uncertainty analysis!C88",
+      "formula": "=B88"
+    },
+    {
+      "cell": "Uncertainty analysis!D89",
+      "formula": "=(1+D88)*(D82*D83+D86*D87)"
+    },
+    {
+      "cell": "Uncertainty analysis!P88",
+      "value": "GiveWell guesstimate. We intended this to be consistent with long-term income increase benefits from our top charities. We calculate that for seasonal malaria chemoprevention 16% of benefits come from long-term income increases, for New Incentives 21%, and Vitamin A supplementation 20%."
+    },
+    {
+      "cell": "Uncertainty analysis!D3",
+      "formula": "=Model!A127"
+    },
+    {
+      "cell": "Heterogeneity across locations!B91",
+      "formula": "=Model!B90"
+    },
+    {
+      "cell": "Heterogeneity across locations!C92",
+      "formula": "=(1+C91)*(C85*C86+C89*C90)"
+    }
+  ],
+  "expected": "Use the best-guess income-to-mortality ratio in Model B90 for this fixed parameter.",
+  "proposed_fix": [
+    {
+      "cell": "Uncertainty analysis!B88",
+      "formula": "=Model!B90"
+    }
+  ],
+  "explanation": "The scenario headers and Model E137 describe varying one parameter at a time, then all six together. This uplift is outside those six. P88 mentions the share of benefits from income. This is a different denominator from the ratio to mortality used in both B89 and Model B91. The vitamin A model cited in Model C90 illustrates the distinction. Main CEA H61 is 0.245176 relative to mortality and M65 gives 0.1969006791 of the combined benefit. A 25% uplift already implies a 20% share. The typed 20% uplift gives only a one-sixth share. Even D89, in a schooling sensitivity with identical child deaths and weights to the main model, therefore differs from B91.",
+  "impact": {
+    "size": "moderate",
+    "basis": "In recalc, B88 = Model!B90 restores D89 from 0.08671116843 to 0.09032413378, equal to Model B91. D104 rises from 0.5740710219 to 0.5787100694. Model D133 rises from 0.3817914696 to 0.3915037826 (+2.54%) and C133 falls from 0.058274725 to 0.057840507. Size refers to the upper health estimate. Central Model B106, B120:B121 and location results B154:J154 remain unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

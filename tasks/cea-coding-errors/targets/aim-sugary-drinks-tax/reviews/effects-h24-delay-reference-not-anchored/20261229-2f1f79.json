@@ -1,0 +1,37 @@
+{
+  "finding": "effects-h24-delay-reference-not-anchored",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B26 specifies the delay factor and the only timing inputs are in F21:F23 under Average / Overall. Tracing H24 reaches the empty Senegal cell G22 and P25 reaches the empty Algeria cell O23. Even if delays were intended to vary by country, using the previous country's column would make no sense. I also checked the unused Effects (OLD) tab, where rows 60–63 have the same inherited problem. The active model's benefits flow through row 26 to Results.",
+  "impact_check": "Setting F22 and F23 to zero changed only Senegal among the ten results (72.03854223 to 66.94649808). Then from the original inputs I locked both delay references across G:P. H24 fell from 48679.69983 to 46010.35152 and H25 from 22564.406 to 20443.83231. Results F9 rose from 166.6729847 to 179.6068906 per DALY. G9 stayed at 72.03854223, and increases elsewhere ranged from 7.21% in H9 to 9.16% in K9.",
+  "evidence": [
+    {
+      "cell": "Effects!F21",
+      "value": 30
+    },
+    {
+      "cell": "Effects!F22",
+      "value": 4
+    },
+    {
+      "cell": "Effects!F23",
+      "value": 7
+    },
+    {
+      "cell": "Effects!H24",
+      "formula": "=FV(-'Assumptions & Guidance'!$B$10, $F$21,-H12)*((1-'Assumptions & Guidance'!$B$10)^G22)"
+    },
+    {
+      "cell": "Effects!P25",
+      "formula": "=FV(-'Assumptions & Guidance'!$B$10, $F$21,-P18)*((1-'Assumptions & Guidance'!$B$10)^O23)"
+    },
+    {
+      "cell": "Effects!B26",
+      "value": "If impact is spread across many years -> =FV(-discount rate, number of years that impact spread over, -impact per year)\n\nTo add delay -> Above * (1-discount rate)^delay on impact starting from intervention date and/or delay in reaching scale"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
