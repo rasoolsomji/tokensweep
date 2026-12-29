@@ -1,0 +1,57 @@
+{
+  "finding": "leveragefunging-h36-scenario-shares-unused",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The absence of readers is real, but the notes at Inputs E230:E232 explicitly define two cases of full replacement and one of no programme. A59 says the analyst weights these outcomes by their likelihood. The three displayed fractions follow from the definitions, whereas the fraction in scenario 3 depends on how much upstream funding remains and must be calculated per location. This distinction is present in the earlier template as well. A 50% replacement assumption redefines scenario 2 and also raises a question about the downstream spending associated with the unfunded part. Merely scaling the replacement dollars gives no account of that part. An input tag alone is insufficient evidence of an intended partial-replacement control.",
+  "impact_check": "I reproduced the lack of response to H231=0.5 with recalc.py and no baseline effect of the proposed links. Combining both changes raises Togo S239 from 9.19167 to 12.62872 with S99 still −23,520.08. Changing the probability S226 from 60% to 30% in the original instead halves expected replacement dollars too, but updates the no-funding term S99 to −41,160.13 and gives 12.60953. The proposed sensitivity is a different scenario model.",
+  "evidence": [
+    {
+      "cell": "Inputs!E231",
+      "value": "Scenario 2: Global Fund and/or PMI would replace philanthropic costs"
+    },
+    {
+      "cell": "Inputs!H231",
+      "value": 1
+    },
+    {
+      "cell": "Inputs!E232",
+      "value": "Scenario 4: Distributions would go unfunded"
+    },
+    {
+      "cell": "Inputs!S226",
+      "value": 0.6
+    },
+    {
+      "cell": "LeverageFunging!S31",
+      "formula": "=Inputs!S226"
+    },
+    {
+      "cell": "LeverageFunging!S33",
+      "formula": "=1-SUM(S30:S32)"
+    },
+    {
+      "cell": "LeverageFunging!S38",
+      "formula": "=S20/S24"
+    },
+    {
+      "cell": "LeverageFunging!S73",
+      "formula": "=S19"
+    },
+    {
+      "cell": "LeverageFunging!S83",
+      "formula": "=S21*(1-S38)"
+    },
+    {
+      "cell": "LeverageFunging!S93",
+      "formula": "=S21"
+    },
+    {
+      "cell": "LeverageFunging!S99",
+      "formula": "=S97*S98"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
