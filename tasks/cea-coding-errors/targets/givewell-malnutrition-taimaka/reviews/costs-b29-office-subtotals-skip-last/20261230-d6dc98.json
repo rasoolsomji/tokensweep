@@ -1,0 +1,20 @@
+{
+  "finding": "costs-b29-office-subtotals-skip-last",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read the 'AC 5 - Project and Office Suppo' tab of the 2025 budget (sources/1acFUDU2-N) line by line and checked the same cells in the 2026 and 2027 budgets (1Bh03GKkhf, 1DDOiPy0gv). The tab has seven blocks, each with a 'Subtotal' row. Five subtotals take in every line of their block (for example H38 is =sum(H20:H36) over all seventeen office running costs, H63 is =sum(H60:H61)). Two do not. 'Staffing' lists Admin Officer, Cleaner and Security in rows 13 to 15, each costed by the same formula, and its subtotal H17 is =sum(H13:H14), leaving out Security (1,512,000 naira in 2025). 'Staff Cohesion' lists Annual All-hands and Sporting Days in rows 41 and 42 and its subtotal H44 is =H41, leaving out Sporting Days (72,000). The total for the tab adds the seven subtotals, so the two last lines reach nothing. All three annual budgets have the same two formulas. I confirmed the route into the model: Costs!B29:D29 hold 13,204.07, 14,404.44 and 15,713.94, which are Summary!E7 of the three budgets to the cent, so the typed values faithfully copy a source that is itself short. That is what the task calls a source-error. I tried to find an innocent reading: a line could be costed for information and deliberately left out, but nothing in the tab says so, both omitted lines are the last line of their block (the pattern of a row added after the subtotal was written), and the security line in the outpatient budget that the finding mentions is a different item. I hold my confidence at medium because these are the grantee's budgets, not GiveWell's, and only the grantee can say whether security at the office is paid from this budget; from the workbook alone it looks like two subtotals that were not extended.",
+  "impact_check": "My own recalc.py runs. In each source, with H17 set to =sum(H13:H15) and H44 to =sum(H41:H42): Summary!E7 13204.07273 -> 14164.07273 (2025), 14404.44298 -> 15451.7157 (2026), 15713.93779 -> 16856.41713 (2027), +7.27% each. In the model, with Costs!B29:D29 set to 14164.07, 15451.72 and 16856.42 and Costs!B1 raised by the same three differences to 4791134.96: Main CEA!B63 8.737793073 -> 8.732017051 (-0.0661%), Simple CEA!F41 8.769484676 -> 8.763687704 (-0.0661%), Optionality!B32 12.74588824 -> 12.74028246 (-0.044%).",
+  "evidence": [
+    {"source": "1acFUDU2-N", "cell": "AC 5 - Project and Office Suppo!B15", "value": "Security"},
+    {"source": "1acFUDU2-N", "cell": "AC 5 - Project and Office Suppo!H15", "value": 1512000},
+    {"source": "1acFUDU2-N", "cell": "AC 5 - Project and Office Suppo!H17", "formula": "=sum(H13:H14)"},
+    {"source": "1acFUDU2-N", "cell": "AC 5 - Project and Office Suppo!H38", "formula": "=sum(H20:H36)"},
+    {"source": "1acFUDU2-N", "cell": "AC 5 - Project and Office Suppo!H44", "formula": "=H41"},
+    {"source": "1DDOiPy0gv", "cell": "AC 5 - Project and Office Suppo!H17", "formula": "=sum(H13:H14)"},
+    {"cell": "Costs!B29", "value": 13204.07}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

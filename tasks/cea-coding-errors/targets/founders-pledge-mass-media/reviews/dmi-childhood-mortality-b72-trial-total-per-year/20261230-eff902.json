@@ -1,0 +1,19 @@
+{
+  "finding": "dmi-childhood-mortality-b72-trial-total-per-year",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I followed the units through the DMI tab. Each of the six outcome rows multiplies a yearly quantity by B15, the 2.9 years the show was on air: B37, for example, is 'DALYs averted ... through duration of RCT' = B36*B24*B3*B15, where B36 is children newly treated 'per year'. Rows 61 and 62 add those up, so they are totals for the whole 2.9-year trial. The medium and best scenarios then pass these totals to PV as the payment per period, with the number of periods taken from a cell labelled 'Years of effectiveness' (4 and 8). A payment per year that is really 2.9 years' worth is a mismatch of units, and a zero-decay test shows its size: with B70 and B80 set to 0, B73 becomes 1,529.07 and B83 3,058.14 deaths averted, exactly four and eight times the 382.27 of the whole trial, that is 11.6 and 23.2 years of effect from scenarios described as four and eight years. The FEM tab, built on the same template, does it consistently: its PV rows (B37, B38) take the yearly figures in B27 and B28, and only its one-year scenario multiplies by the duration (B29). So the DMI tab departs from its own sister tab in the direction of counting too much, and I can find no note that explains it. I therefore confirm the mismatch. Two cautions. First, the fix is less certain than the slip. Simply annualising the payment, as proposed, makes the medium case (2.26 years of yearly benefit after fading) worth less than the airing-only case (2.9 years), which cannot be what the author meant either; the intended structure may have been the full trial followed by a fading tail. The finding says as much, and 'medium' is the right confidence for that reason. Second, the size of the effect depends on that choice, so the 32.7% below is the effect of one candidate correction, not a measured error.",
+  "impact_check": "My own recalc.py runs. With the four PV payments divided by B15: B73 863.8337335 -> 297.8737012, B83 2243.302616 -> 773.5526261, B66 unchanged at 2.25658962, B76 5.099363653 -> 1.75840126, B86 13.24261299 -> 4.566418272, B88 3.374445595 -> 2.272443381 (-32.7%). Zero-decay test on the workbook as written (B70 = 0, B80 = 0): B62 = 382.266959, B73 -> 1529.067836, B83 -> 3058.135672.",
+  "evidence": [
+    {"cell": "DMI childhood mortality!B37", "formula": "=B36*B24*B3*B15"},
+    {"cell": "DMI childhood mortality!A37", "value": "DALYs averted, by treating more diarrhoea cases through duration of RCT"},
+    {"cell": "DMI childhood mortality!B73", "formula": "=PV(B70,B71,-B62,0,1)"},
+    {"cell": "DMI childhood mortality!A71", "value": "Years of effectiveness"},
+    {"cell": "FEM Family Planning (Kano, Nige!B38", "formula": "=PV(B36,B41,-B28,0,1)"},
+    {"cell": "FEM Family Planning (Kano, Nige!B29", "formula": "=(B28+B27)*B13"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
