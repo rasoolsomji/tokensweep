@@ -1,0 +1,75 @@
+{
+  "id": "guttmacher-data-center-b44-blank-birth-rates-enter-median",
+  "snapshot": "edaeb9891059",
+  "unit": "guttmacher-data-center-2015-19-r0001-r0048",
+  "category": "range-error",
+  "cells": [
+    "Guttmacher data center 2015-19 !G47:H47",
+    "Guttmacher data center 2015-19 !B44:B46",
+    "Guttmacher data center 2015-19 !G44:H46"
+  ],
+  "claim": "In the adolescent block the last three countries (Burkina Faso, Chad, Democratic Republic of the Congo) have no adolescent birth rate, so their rows compute from zero pregnancies and give negative rates, and the medians in row 47 include those three rows: the median of pregnancies averted is 0.396 where the 14 countries with data give 0.492.",
+  "evidence": [
+    {
+      "cell": "Guttmacher data center 2015-19 !C44",
+      "formula": "=B44*(0.49/0.57)"
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !C44",
+      "value": 0
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !G44",
+      "formula": "=(C44/1000-D44*F44*E44)/((1-F44)*E44)"
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !G44",
+      "value": -0.06
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !H44",
+      "value": -0.125
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !H45",
+      "value": -0.07738095238
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !H46",
+      "value": -0.08904109589
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !H47",
+      "formula": "=MEDIAN(H30:H46)"
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !H47",
+      "value": 0.396109782
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !B47",
+      "value": 82.895
+    }
+  ],
+  "expected": "Either the three countries' adolescent birth rates in B44:B46, or, until they are entered, rows 44 to 46 left out of the row 47 medians (for example =MEDIAN(H30:H43)), so that a blank input is not read as a rate of zero.",
+  "proposed_fix": [
+    {
+      "cell": "Guttmacher data center 2015-19 !G47",
+      "formula": "=MEDIAN(G30:G43)"
+    },
+    {
+      "cell": "Guttmacher data center 2015-19 !H47",
+      "formula": "=MEDIAN(H30:H43)"
+    }
+  ],
+  "explanation": "The lower block repeats the tab's estimate for ages 15 to 19 and starts from a typed adolescent birth rate in column B. Rows 30 to 43 have one; rows 44 to 46 do not (the same three countries are the last three rows of the upper block, where they have data). Column C turns the birth rate into unintended pregnancies, so a blank gives 0, and column G then subtracts the pregnancies of contraceptive users from nothing: -0.06, -0.012 and -0.024 unintended pregnancies per woman among non-users, and -0.125, -0.077 and -0.089 'pregnancies averted' in column H. A pregnancy rate cannot be negative; these are artefacts of the missing input. Row 47 takes medians over rows 30 to 46. For column B the blanks are ignored, so the median birth rate (82.895) is of 14 countries, but for G and H the three artefacts are counted as the three lowest of 17 values, which pulls the medians down: G47 is 0.461 against 0.557 for the 14 countries with data, and H47 0.396 against 0.492. The tab is hidden, and trace.py finds no reader of the block's medians (B47, C47, D47, G47 and H47 were traced), so the model's results do not depend on it; the finding is that the block's headline medians are wrong as displayed.",
+  "impact": {
+    "size": "small",
+    "basis": "No model result changes: Model!B106 stays 0.699701628 when the medians are restricted to rows 30 to 43 in recalc.py. The two displayed medians change, G47 from 0.461109782 to 0.557389555 (+20.9%) and H47 from 0.396109782 to 0.492389555 (+24.3%). Marked small because figures on the sheet are wrong today although the headline outputs are not affected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
