@@ -14,13 +14,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `VOI!B55:D55, VOI!B45:D45` | [The expected cost-effectiveness given that the programme ends up below a funding bar (row 55) or above it (row 45) is averaged over column ranges of VOI_Priors typed by hand for each bar (B:J, B:M, B:O and K:AO, N:AO, P:](#voi-b55-conditional-means-fixed-ranges) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `CEA!B127:C127, No_leverage_CEA!B127:C127, No_funging_CEA!B12` | [Government in-kind spending changes by a fixed zero in the partial replacement scenario, even though the model says it shrinks with program size and only 80% of the program continues.](#cea-b127-downstream-cost-fixed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `CEA!A114, No_leverage_CEA!A114, No_funging_CEA!A114, VOI_Pri` | [The scenario 1 note says the government would fully cover the intervention, while the program fraction and the replacement calculation specify 80%.](#cea-a114-full-replacement-note) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | none | `CEA!A96, No_leverage_CEA!A96, No_funging_CEA!A96, VOI_Priors` | [The result labelled as following downside adjustments is the estimate after adding the benefits of three excluded effects, with no downside adjustment at this step.](#cea-a96-upside-called-downside) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Development effects!G8` | [The G8 morbidity note directs readers to Supplementary C13 and D13 for zinc's YLD effect, but the per-100,000 estimates are in B16 and C16.](#development-effects-g8-morbidity-note-addresses) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `No_funging_CEA!A167` | [The label describes the change from removing funging, but the ratios measure the effect of including it relative to the scenario without it.](#no-funging-cea-a167-ratio-direction) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `No_funging_CEA!D48, CEA!D48, No_leverage_CEA!D48` | [The D48 notes call the ORS ratio of direct to indirect deaths lower than the malaria comparator, but the lower ratio is indirect deaths per direct death.](#no-funging-cea-d48-inverted-mortality-ratio) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplementary!A12` | [The row labeled years lived with disability actually contains a disability weight of 0.188 for moderate diarrhea.](#supplementary-a12-weight-labeled-years) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Supplementary!A14` | [The note on A14 says case duration is calculated as 7/365 years, whereas B14 and C14 use the mean of the 24 diarrhea study entries, about 4.31 days.](#supplementary-a14-outdated-week-assumption) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `CEA!A98, No_leverage_CEA!A98, VOI_Priors_CEA!A99, VOI_Priors` | [The note says other philanthropic spending is included like charity costs and is never leveraged or funged, but the model explicitly counts both replacement by and additional spending from other philanthropic actors.](#cea-a98-philanthropy-funging-note) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `CEA!A96, No_leverage_CEA!A96, No_funging_CEA!A96, VOI_Priors` | [The result labelled as following downside adjustments is the estimate after adding the benefits of three excluded effects, with no downside adjustment at this step.](#cea-a96-upside-called-downside) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (3)
 
@@ -237,6 +237,41 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Found independently, in the copy on VOI_Priors_CEA, while auditing rows 106 to 166 of that tab and before reading the leads on the unit. The note on A115 (Scenario 1, in the probabilities block) says the government 'would provide additional funding to fully cover the intervention'. Five rows down, the same scenario is given 80% of the program still happening (B120 = 0.8, with a note on A120 that speaks of funding 'the percentage of the program indicated in these cells'), and row 127 takes the government's replacement spending as the NGO cost times that 80% (=-sum(B101)*B120). So the first note describes full replacement where the model uses partial replacement. The wording is the standard note of GiveWell's leverage and funging layout and fits Scenario 2 (row 121 is 1), which suggests it was left unedited when the Scenario 1 share was set to 80%. I checked the VOI_Priors_CEA copy and, when comparing the two tabs row by row, saw that CEA rows 114, 119 and 126 carry the same labels, values and formula; I did not open the other three tabs the finding lists.
 
+### cea-a96-upside-called-downside
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `CEA!A96, No_leverage_CEA!A96, No_funging_CEA!A96, VOI_Priors_CEA!A97, VOI_Priors_Bauchi!A97`
+
+**Claim.** The result labelled as following downside adjustments is the estimate after adding the benefits of three excluded effects, with no downside adjustment at this step.
+
+**Evidence.**
+
+- `CEA!A96`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
+- `CEA!B89`: `=B87/(335/100000)`
+- `CEA!B92`: `=SUM('Adjustments for excluded effect'!$I:$I)`
+- `CEA!B94`: `=B86*(1+B92)`
+- `CEA!B95`: `=B94/B32`
+- `CEA!B96`: `=B95/(335/100000)`
+- `Simple CEA!A20`: `value 'Excluded effects'`
+- `Simple CEA!B20`: `=1+CEA!B92`
+- `Adjustments for excluded effect!A17`: `value 'Diarrhea morbidity'`
+- `Adjustments for excluded effect!I17`: `value 0.001842536212`
+- `Adjustments for excluded effect!A18`: `value 'Higher quality of treatment for other illnesses'`
+- `Adjustments for excluded effect!I18`: `value 0.0015`
+- `Adjustments for excluded effect!A19`: `value 'Other morbidity effects (respiratory infections)'`
+- `Adjustments for excluded effect!I19`: `value 0.001381902159`
+- `No_leverage_CEA!A96`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
+- `No_funging_CEA!A96`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
+- `VOI_Priors_CEA!A97`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
+- `VOI_Priors_Bauchi!A97`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
+
+**Expected.** Call it cost-effectiveness in multiples of cash transfers after the adjustment for excluded effects.
+
+**Explanation.** Rows 89 and 96 use the same spending and cash denominators. Between them the only change is multiplication by one plus the sum of column I. The three terms all represent additional benefits from morbidity reduction and better treatment. They raise the estimate by 0.47244%. The validity discounts are already in the earlier result. Simple CEA row 20 identifies the same factor as excluded effects. The text could mislead someone comparing these estimates into thinking risks were deducted here. The same step has the same label on the four model copies.
+
+**Impact basis.** Changing the text leaves CEA!B158:C158 at 15.724885 and 21.305677 and VOI!B89 at 20.015153. In a diagnostic recalc.py run zeroing only CEA!B92:C92, row 96 falls from 16.95403 and 23.08677 to 16.87431 and 22.97821, exactly row 89.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read CEA rows 84 to 96 (I audited the copies of these rows on VOI_Priors_CEA earlier in this session). Row 89 is the 'Initial cost-effectiveness estimate in multiples of cash transfers', units of value per dollar over 0.00335. The only step between it and row 96 is the block headed 'Excluded effects': row 92 sums column I of the excluded-effects tab (0.00472443837), row 94 multiplies total value by one plus that, and rows 95 and 96 repeat the division by cost and by 0.00335. Row 96 is therefore the estimate after the excluded-effects adjustment, a small increase (16.87431009 to 16.95403173 in column B), yet its label reads 'after downside adjustments'. The word 'downside' appears once in the whole CEA tab, in this label, so there is no downside adjustment anywhere in the calculation for the label to refer to. The wording belongs to GiveWell's standard layout, where a downside block sits at this point; here the block was not used and the label stayed. A reader comparing rows 89 and 96 would take the difference for a deduction when it is an addition.
+
 ### development-effects-g8-morbidity-note-addresses
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Development effects!G8`
@@ -433,39 +468,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `VOI!B89` → `=B81+B87*B69/(B3*10^6*B10)`; `Simple VOI!B28:D28` → `=(B24*(1+B26)+B25)/B3/0.00335`
 
 > **Review (claude-fable-5-2): unclear, medium confidence.** I audited these rows myself (unit voi-r0053-r0089) and had read B89 as intended, so I re-examined it for this review. The facts in the finding are right: row 81 is the weighted cost-effectiveness of the whole grant, information value and the programme's own benefits together, and B89 multiplies all of it by one plus the sum of the three ad hoc adjustments (-20%, -10%, +20%). Two of the three (the risk of acting on a misleading result, B84, and the value to other funders and researchers, B86) are described in column F as being about what is learned, so applied to the services delivered during the trial they have no obvious meaning. The author's test shows this cleanly: with the study certain to fail, no information value remains, and the result still moves when B84 is changed. What I cannot settle is whether this is a slip in this workbook or the template's deliberate simplification. Against a slip: the hidden tab VOI3, another version of the same model, has the same construction (its row 62 is =B54*(1+B60), applied to 'Weighted cost-effectiveness from value of information and program itself'), Simple VOI row 28 repeats it, the adjustments sit under the heading 'Ad hoc adjustments' after the combined total, not inside the information-value block, and the third of them (B85, the risk that the study would be funded without GiveWell) applies to the whole grant, direct benefits included, since those would then happen anyway. For a slip: the notes on B84 and B86 speak only of learning, and nothing says a blanket discount on the grant was intended. The workbook does not say which was meant, and the sum of the three is a round -10%, so the authors may well regard it as a rough overall haircut. If the authors do want the adjustments confined to information value, the proposed formulas do that; I would then also expect B85 to be applied to both parts.
-
-### cea-a96-upside-called-downside
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `CEA!A96, No_leverage_CEA!A96, No_funging_CEA!A96, VOI_Priors_CEA!A97, VOI_Priors_Bauchi!A97`
-
-**Claim.** The result labelled as following downside adjustments is the estimate after adding the benefits of three excluded effects, with no downside adjustment at this step.
-
-**Evidence.**
-
-- `CEA!A96`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
-- `CEA!B89`: `=B87/(335/100000)`
-- `CEA!B92`: `=SUM('Adjustments for excluded effect'!$I:$I)`
-- `CEA!B94`: `=B86*(1+B92)`
-- `CEA!B95`: `=B94/B32`
-- `CEA!B96`: `=B95/(335/100000)`
-- `Simple CEA!A20`: `value 'Excluded effects'`
-- `Simple CEA!B20`: `=1+CEA!B92`
-- `Adjustments for excluded effect!A17`: `value 'Diarrhea morbidity'`
-- `Adjustments for excluded effect!I17`: `value 0.001842536212`
-- `Adjustments for excluded effect!A18`: `value 'Higher quality of treatment for other illnesses'`
-- `Adjustments for excluded effect!I18`: `value 0.0015`
-- `Adjustments for excluded effect!A19`: `value 'Other morbidity effects (respiratory infections)'`
-- `Adjustments for excluded effect!I19`: `value 0.001381902159`
-- `No_leverage_CEA!A96`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
-- `No_funging_CEA!A96`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
-- `VOI_Priors_CEA!A97`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
-- `VOI_Priors_Bauchi!A97`: `value 'Cost-effectiveness in multiples of cash transfers, after downside adjustments'`
-
-**Expected.** Call it cost-effectiveness in multiples of cash transfers after the adjustment for excluded effects.
-
-**Explanation.** Rows 89 and 96 use the same spending and cash denominators. Between them the only change is multiplication by one plus the sum of column I. The three terms all represent additional benefits from morbidity reduction and better treatment. They raise the estimate by 0.47244%. The validity discounts are already in the earlier result. Simple CEA row 20 identifies the same factor as excluded effects. The text could mislead someone comparing these estimates into thinking risks were deducted here. The same step has the same label on the four model copies.
-
-**Impact basis.** Changing the text leaves CEA!B158:C158 at 15.724885 and 21.305677 and VOI!B89 at 20.015153. In a diagnostic recalc.py run zeroing only CEA!B92:C92, row 96 falls from 16.95403 and 23.08677 to 16.87431 and 22.97821, exactly row 89.
 
 ### cea-a109-funder-scope
 
