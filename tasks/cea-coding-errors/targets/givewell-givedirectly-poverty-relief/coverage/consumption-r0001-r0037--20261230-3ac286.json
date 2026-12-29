@@ -1,0 +1,34 @@
+{
+  "unit": "consumption-r0001-r0037",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "All 173 formula cells and the typed inputs of rows 1 to 37: the shared assumptions (rows 4 to 10), the Kenya block (rows 12 to 24) and the Malawi block (rows 26 to 37). For each row said what the label claims and read every formula pattern. The Kenya block is consistent throughout: year 1 gain is the transfer less the invested share, later gains are the invested amount times the return in row 5 decaying by row 6, baseline consumption grows at row 7, the log gain is discounted at row 9 from 2024, and row 23 is years 2 to 10 over year 1. Its inputs come from the Kenya column of New CEA (rows 11, 12, 14, 15 and 20) and Baseline row 15, whose labels match. The year 1 step agrees with New CEA rows 16 to 19, which compute the same log gain by another route. Compared the Malawi block cell by cell with Kenya's and with the three later blocks (Mozambique, Rwanda, Uganda, rows 39 to 76, read for their formulas only): every reference that should have moved to the block's own country column or row was checked, which produced the two findings. Traced the outputs: B23 and B37 feed New CEA!B23 and C23.",
+  "not_checked": "The typed assumptions (40% return, -20% decay, 4% discount rate) against anything outside the workbook. The sense checks from row 79 down and the values of the three later country blocks, which belong to the next unit; I read their formulas only to establish the pattern.",
+  "findings": [
+    "consumption-d31-malawi-grows-at-kenya-rate",
+    "consumption-b36-totals-use-kenya-reach"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Consumption!B34:K34",
+      "suspicion": "Malawi's discounting reads Kenya's year row (B$12), not its own (row 26).",
+      "why_dismissed": "Both year rows run from a typed 2024 in steps of one, so the values are identical, and the year is a structural constant, not an input someone would revise. Mentioned inside the second finding, not filed separately."
+    },
+    {
+      "cells": "Consumption!B9",
+      "suspicion": "The discount rate and the return assumptions are typed here and may duplicate inputs held elsewhere in the workbook.",
+      "why_dismissed": "Not pursued to a conclusion: nothing in these rows shows a second copy, and I did not search the Inputs tab for one. Left for whoever audits Inputs."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Consumption!B49:K49",
+      "note": "Rows 49, 62 and 75 multiply by Kenya's people reached ($B$13) as row 36 does; they are included in consumption-b36-totals-use-kenya-reach, filed from this unit. Whoever audits rows 38 onward need not file them again. Row 44, 57 and 70 use their own country's growth rate correctly, unlike Malawi's row 31."
+    }
+  ],
+  "feedback": "The mechanical lead 'formula changes partway across' pointed straight at row 31, but it lists the same shape for row 17, 18 and 32 where the change is intended; comparing the block with its sibling blocks is what separated the slip from the pattern.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

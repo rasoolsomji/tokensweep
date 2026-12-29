@@ -1,0 +1,88 @@
+{
+  "id": "consumption-b36-totals-use-kenya-reach",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "consumption-r0001-r0037",
+  "category": "wrong-reference",
+  "cells": [
+    "Consumption!B36:K36",
+    "Consumption!B49:K49",
+    "Consumption!B62:K62",
+    "Consumption!B75:K75"
+  ],
+  "claim": "The 'Total units of value given people reached' rows for Malawi, Mozambique, Rwanda and Uganda multiply by Kenya's number of people reached ($B$13) instead of their own country's, so each block's own 'Number of people reached' cell is read by nothing.",
+  "evidence": [
+    {
+      "cell": "Consumption!B22",
+      "formula": "=B21*$B$13"
+    },
+    {
+      "cell": "Consumption!B36",
+      "formula": "=B35*$B$13"
+    },
+    {
+      "cell": "Consumption!B49",
+      "formula": "=B48*$B$13"
+    },
+    {
+      "cell": "Consumption!B62",
+      "formula": "=B61*$B$13"
+    },
+    {
+      "cell": "Consumption!B75",
+      "formula": "=B74*$B$13"
+    },
+    {
+      "cell": "Consumption!B13",
+      "value": 4078.612717
+    },
+    {
+      "cell": "Consumption!B27",
+      "value": 3780
+    },
+    {
+      "cell": "Consumption!B40",
+      "value": 3300
+    },
+    {
+      "cell": "Consumption!B53",
+      "value": 3322.727273
+    },
+    {
+      "cell": "Consumption!B66",
+      "value": 3568.586387
+    },
+    {
+      "cell": "Consumption!B37",
+      "formula": "=SUM(C36:K36)/B36"
+    }
+  ],
+  "expected": "Each block's totals row should use that block's own count: B36:K36 times $B$27, B49:K49 times $B$40, B62:K62 times $B$53 and B75:K75 times $B$66.",
+  "proposed_fix": [
+    {
+      "cell": "Consumption!B36:K36",
+      "formula": "=B35*$B$27"
+    },
+    {
+      "cell": "Consumption!B49:K49",
+      "formula": "=B48*$B$40"
+    },
+    {
+      "cell": "Consumption!B62:K62",
+      "formula": "=B61*$B$53"
+    },
+    {
+      "cell": "Consumption!B75:K75",
+      "formula": "=B74*$B$66"
+    }
+  ],
+  "explanation": "Every country block starts with its own 'Number of people reached', read from that country's column of New CEA row 12 (B13 for Kenya, B27 Malawi, B40 Mozambique, B53 Rwanda, B66 Uganda), and ends with a row labelled 'Total units of value given people reached'. In Kenya's block that row is the per-person value times $B$13. The other four blocks were copied from it and still multiply by $B$13, Kenya's 4,078.6 people, so their totals are stated for the wrong number of people (Malawi's are 7.9% too high: 4,078.6 people used where the block's own figure is 3,780), and trace.py shows B27, B40, B53 and B66 have no readers at all. The headline results are safe only because each totals row is used solely in the ratio beneath it (years 2 to 10 over year 1), where the multiplier cancels. I checked rows 36 to 37 in my unit closely and read the formulas of the three later blocks, which have the same shape; the same copied blocks also discount with Kenya's year row (B$12) in rows 34, 47, 60 and 73, which is harmless because all five year rows run from 2024.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline output moves: with B36:K36 set to use $B$27 in recalc.py, Consumption!B36 goes from 3426.193147 to 3175.346863 and C36 from 1199.04565 to 1111.258379 (-7.32% each), while Consumption!B37, New CEA!C66 and New CEA!B68 stay at 1.360583116, 3.810393934 and 3.259245046. The size is given as small because displayed figures in the four totals rows are wrong today even though the results are not; I ran the correction for the Malawi row only."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
