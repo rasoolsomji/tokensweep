@@ -1,0 +1,57 @@
+{
+  "id": "incidence-correction-factor-ic-e13-unit-multiplier-not-icf",
+  "snapshot": "c58902d6af6b",
+  "unit": "incidence-correction-factor-ic-r0002-r0021",
+  "category": "label-mismatch",
+  "cells": [
+    "Incidence correction factor (IC!E13"
+  ],
+  "claim": "E13 calls E14 the caseload for an ICF of one, while the section's own ICF formula returns zero for that caseload.",
+  "evidence": [
+    {
+      "cell": "Incidence correction factor (IC!E13",
+      "value": "SAM caseload if ICF were 1"
+    },
+    {
+      "cell": "Incidence correction factor (IC!E14",
+      "formula": "=B14*C14*D14"
+    },
+    {
+      "cell": "Incidence correction factor (IC!A21",
+      "value": "SAM ICF, estimate based on ALIMA program data"
+    },
+    {
+      "cell": "Incidence correction factor (IC!B21",
+      "formula": "=B20/E14-1"
+    },
+    {
+      "cell": "Incidence correction factor (IC!B8",
+      "formula": "=9-1"
+    },
+    {
+      "cell": "MR ceiling analysis!B4",
+      "formula": "='Incidence correction factor (IC'!F4"
+    },
+    {
+      "cell": "MR ceiling analysis!B5",
+      "formula": "=B3/(1+B4)"
+    }
+  ],
+  "expected": "Describe the baseline as covered prevalent SAM cases before adding incident cases, equivalent to ICF zero in this sheet.",
+  "proposed_fix": [
+    {
+      "cell": "Incidence correction factor (IC!E13",
+      "value": "Covered prevalent SAM caseload (ICF = 0)"
+    }
+  ],
+  "explanation": "I found this while reviewing the MAM weights. E14 multiplies population by prevalence and coverage, with a total multiplier of one. A source may call that multiplier the ICF, but the B8 note explicitly subtracts the built-in one to convert to this sheet's definition. B21 subtracts one as well and MR ceiling analysis B5 adds it back. In recalc.py, setting B20 equal to E14 gave B21 = 0. It took twice E14 (1327.851402 cases) to get B21 = 1.",
+  "impact": {
+    "size": "none",
+    "basis": "No formulas read E13. With a new header, recalc.py kept E14 at 663.925701, B21 at 23.53407057 and Main CEA B63 at 8.737793073."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
