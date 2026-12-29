@@ -16,6 +16,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Adherence adjustments!B90, Adherence adjustments!B91` | [In the DSW counterfactual block, B90 ('[Kenya only] Water treatment due to DSW implementation during DHS survey (pp)') is computed and annotated but nothing reads it: B91 is =B85*B89*B88, whereas the parallel ILC-block c](#adherence-adjustments-b91-omits-dsw-overlap) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `DSW!B138:D138, DSW 2022 to 2023 estimates!B140:D140` | [The deaths-averted formulas in DSW!B138:D138 and 'DSW 2022 to 2023 estimates'!B140:D140 leave out the total downside adjustment factor (row 84), which the same formula in both copies of the 2022 model (row 158, factor in](#dsw-b138-deaths-omit-downside-factor) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | latent | `DSW_long term!B23:D23, DSW_long term!B50:D50, DSW_long term!` | [The internal validity adjustments in the DSW tabs (rows 6, 23 and 50) read columns B to D of 'Internal validity adjustment', which are headed ILC Kenya, ILC Uganda and ILC Malawi; the columns built for this programme, E ](#dsw-long-term-b23-reads-ilc-columns) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
+| Confirmed once | latent | `ILC_May22 grant!B119:D119, ILC_May22 grant (lower-bound)!B11` | [The ILC scenario that holds other donors’ upstream spending fixed credits savings on that very spending in row 119, while ignoring the downstream costs that shrink.](#ilc-may22-grant-b119-releases-fixed-funding) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Adherence adjustments!A121` | [A121 says counterfactual chlorine coverage has already been subtracted, but B121 is the weighted intervention-arm coverage before subtraction.](#adherence-adjustments-a121-gross-chlorine-coverage) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Adherence adjustments!B64, Adherence adjustments!B91` | [The notes on B64 and B91 say the DHS-based counterfactual uses 'the self-report bias adjustment derived from DSW data', but both formulas multiply by the row 'Adjustment for self-report bias, DHS' (B62, B89), which is =$](#adherence-adjustments-b64-note-names-dsw-bias) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `DSW 2022 to 2023 estimates as o!B157:D157` | [The notes on B157:D157 give Grant size!E36, D36 and C36 of the 2021 cost workbook as the source of these cells, but the cells are =(64723380/77416486)*B156 (GiveWell's 84% share of projected 2022 to 2023 costs); the cite](#dsw-2022-to-2023-estimates-as-o-b157-source-notes-carried-over) | 1 confirm, 0 refute, 0 unclear |
@@ -24,7 +25,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `External validity adjustment!A15, External validity adjustme` | [The notes on the dispenser (DSW) adherence adjustments say adherence 'is higher for DSW than the trials', and the two Malawi cells carry the note written for in-line chlorination ('higher for ILC'), but all three DSW adj](#external-validity-adjustment-a15-note-says-higher) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `ILC_May22 grant!B117:D120` | [The leverage and funging rows of the hidden ILC_May22 grant tab have the same fault as the DSW tabs (finding dsw-b120-funging-mixes-cost-bases, which does not list these cells): the value that a replacing funder's money ](#ilc-may22-grant-b117-funging-mixes-cost-bases) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Adherence adjustments!A89` | [The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.](#adherence-adjustments-a89-describes-two-estimate-average) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `ILC_May22 grant!B119:D119, ILC_May22 grant (lower-bound)!B11` | [The ILC scenario that holds other donors’ upstream spending fixed credits savings on that very spending in row 119, while ignoring the downstream costs that shrink.](#ilc-may22-grant-b119-releases-fixed-funding) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `DSW!A21, DSW_long term!A21, DSW 2022 to 2023 estimates!A21` | [The note on row 21 (relative risk of all-cause mortality, over-5s) says the value is the publication bias-corrected odds ratio reported in the Kremer et al. meta-analysis, but row 21 copies row 5, which is GiveWell's own](#dsw-a21-note-describes-kremer-value) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `DSW!A3, DSW_long term!A3, DSW 2022 to 2023 estimates!A3` | [The note on A3 (percent of population under 5) gives the GBD 2019 comparison figures as 14.0% for Uganda and 17.2% for Malawi; the population data it links give 17.2% for Uganda and 14.0% for Malawi, so the two countries](#dsw-a3-note-swaps-uganda-malawi) | 0 confirm, 0 refute, 0 unclear |
 
@@ -289,6 +289,39 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** In all three DSW views the adjustment addresses align by country but land in the ILC block. E26 and E28 use actual DSW inputs while B26 and B28 use ILC_May22 grant. Today's ratios cancel the differing scales, but those rows respond to separate mortality caps. A genuinely common adjustment explains the identical row 5 formulas, all anchored to B3. It does not explain bypassing the DSW-specific over-five calculations. The B19 cap source is unavailable, so I treated its modification as a scenario and also tested a local input.
 
+### ilc-may22-grant-b119-releases-fixed-funding
+
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `ILC_May22 grant!B119:D119, ILC_May22 grant (lower-bound)!B119:D119, ILC_long term!B119:D119, ILC_long term (lower-bound)!B119:D119`
+
+**Claim.** The ILC scenario that holds other donors’ upstream spending fixed credits savings on that very spending in row 119, while ignoring the downstream costs that shrink.
+
+**Evidence.**
+
+- `ILC_May22 grant!A119`: `value "Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"`
+- `ILC_May22 grant!B119`: `=(B89*B108)+((B97*B113*10000)*(1-B108))`
+- `ILC_May22 grant!A97`: `value 'Expenditure causally upstream of our donation - other donors'`
+- `ILC_May22 grant!B97`: `value 0`
+- `ILC_May22 grant!A98`: `value 'Expenditure causally downstream of our donation'`
+- `ILC_May22 grant!B98`: `=B92`
+- `ILC_May22 grant!B108`: `=B97/(B96+B97)`
+- `ILC_May22 grant!B113`: `=117/20005`
+- `ILC_May22 grant!A123`: `value "Units of value attributed to $10,000 of ILC's spending"`
+- `ILC_May22 grant!B53`: `='ILC costs'!C18`
+- `ILC_May22 grant!B102`: `value 0`
+- `ILC_May22 grant (lower-bound)!B119`: `=(B89*B108)+((B97*B113*10000)*(1-B108))`
+- `ILC_long term!B119`: `=(B89*B108)+((B97*B113*10000)*(1-B108))`
+- `ILC_long term (lower-bound)!B119`: `=(B89*B108)+((B97*B113*10000)*(1-B108))`
+
+**Expected.** Use row 97 to calculate the remaining programme share in row 108 only. Value the released fraction of downstream costs in row 98, normalized to the number of people served by $10,000.
+
+**Explanation.** Found while reviewing ilc-may22-grant-b117-funging-mixes-cost-bases. Its range spans this row but its explanation explicitly leaves out row 119 and the proposed changes skip it. The related DSW row 122 report covers different tabs. Here A119 says upstream costs stay the same and downstream spending shrinks proportionally. B108 already uses other donors' continued spending B97 to find how much activity remains. The second term then values (1−B108) of B97 again, this time as spending released for other uses at the government rate. This gives positive government savings even when B98 and B92 are both zero. Row 98 identifies the downstream spending and points to government cost per person. Using 10000/B53 people puts the term on the same grant basis as row 89. I checked all four hidden ILC versions and the note on A119. It refers to the small size of the effect in another model and does not redefine what stays fixed.
+
+**Impact basis.** With both cost lines zero the proposed formulas leave row 119 at zero and Kenya's May grant estimate at 7.215699843. In recalc.py I set Kenya's other-donor cost B97 to $0.25 per person and the scenario probability B102 to 10%, holding downstream costs at zero. The remaining share is 0.127045. B119 is 44.72194 as written versus 31.95817 with the correction, the latter equal to remaining programme value alone. B125 changes from 7.082202 to 7.120302. The same test takes B119 from 41.14263 to 28.37885 in the grant lower bound and from 55.76513 and 50.91759 to 43.28167 and 38.43412 in the two long-term tabs. These are legacy results only. Results summary E3, E4 and E7 stay 5.275528, 5.857030 and 8376.54.
+
+**Proposed fix.** `ILC_May22 grant!B119:D119` → `=(B89*B108)+(B98/B53*B113*10000*(1-B108))`; `ILC_May22 grant (lower-bound)!B119:D119` → `=(B89*B108)+(B98/B53*B113*10000*(1-B108))`; `ILC_long term!B119:D119` → `=(B89*B108)+(B98/B53*B113*10000*(1-B108))`; `ILC_long term (lower-bound)!B119:D119` → `=(B89*B108)+(B98/B53*B113*10000*(1-B108))`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Checked on 'ILC_May22 grant' rows 92 to 125. (The finding arose from a review of a finding I filed on rows 117 and 118 of this tab; that one did not cover row 119, and I had not noticed this slip.) The third scenario is labelled 'Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)'. Row 108 gives the share of the programme that survives, other donors' upstream spending over all upstream spending. What exists without the grant is then the surviving share of the programme's value plus the value of the downstream spending that is freed. Row 119 has that shape, =(B89*B108)+((B97*B113*10000)*(1-B108)), but the amount in the second term is row 97, 'Expenditure causally upstream of our donation - other donors': the spending the scenario says stays where it is, valued at B113, which is the rate for government money. The row that holds what shrinks is the next one, row 98, 'Expenditure causally downstream of our donation' (the government's costs, from row 92), and trace.py shows nothing reads B98 at all. Row 120 just below pairs the same government rate with the government's cost (B113*B92), which is the pairing row 119 should have. So the reference is one row too high. This is the same construction as DSW!B122, already filed and confirmed on that tab. On the proposed formula: dividing by B53 puts the freed spending on the basis of $10,000 of grant, as rows 117 and 118 need too (the subject of the related finding); I agree with it but the essential correction is row 98 for row 97. I checked this tab only; the other three tabs listed show the same formula text in the finding's evidence and I did not open them.
+
 ### adherence-adjustments-a121-gross-chlorine-coverage
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Adherence adjustments!A121`
@@ -535,37 +568,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** If the note is the wrong side (all four groups are meant to be in), no number changes. If the counts are the wrong side, the right children and deaths for the two bleach groups are not in the workbook, so the corrected value cannot be computed; two recalc.py runs bound it. Illustration, halving the treatment children and keeping the three deaths (Mortality effect size!H4 set to 370): K4 0.3795669824 -> 0.7581081081, B11 0.8847052989 -> 0.8973599896, Results summary!B3 4.269041758 -> 4.129714041 (-3.26%), C3 5.45289081 -> 5.217171873 (-4.32%), D3 5.386377324 -> 5.141973668 (-4.54%), E3 5.275528027 -> 5.048165987 (-4.31%). Dropping the trial altogether (O4 set to 0): B11 -> 0.9005438701, B3 -> 4.054424673 (-5.03%), C3 -> 5.10017229 (-6.47%), D3 -> 5.021508057 (-6.77%), E3 -> 4.934908584 (-6.46%). If fewer than three of the deaths were in the bleach groups the change would go the other way.
 
 > **Review (gpt-6): unclear, high confidence.** D4 and Internal validity adjustment D40:E40 specify two bleach arms. The 739/187 ratio is suggestive, but the quoted abstract says random assignment of households to five groups. It does not say equal allocation, and household counts do not identify the child counts. I verified that the earlier source workbook contains both the same exclusion note and the same four counts. It provides no independent arm-level breakdown. The death counts are unpublished. The discrepancy warrants checking, but the snapshot cannot establish which groups the figures cover.
-
-### ilc-may22-grant-b119-releases-fixed-funding
-
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `ILC_May22 grant!B119:D119, ILC_May22 grant (lower-bound)!B119:D119, ILC_long term!B119:D119, ILC_long term (lower-bound)!B119:D119`
-
-**Claim.** The ILC scenario that holds other donors’ upstream spending fixed credits savings on that very spending in row 119, while ignoring the downstream costs that shrink.
-
-**Evidence.**
-
-- `ILC_May22 grant!A119`: `value "Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"`
-- `ILC_May22 grant!B119`: `=(B89*B108)+((B97*B113*10000)*(1-B108))`
-- `ILC_May22 grant!A97`: `value 'Expenditure causally upstream of our donation - other donors'`
-- `ILC_May22 grant!B97`: `value 0`
-- `ILC_May22 grant!A98`: `value 'Expenditure causally downstream of our donation'`
-- `ILC_May22 grant!B98`: `=B92`
-- `ILC_May22 grant!B108`: `=B97/(B96+B97)`
-- `ILC_May22 grant!B113`: `=117/20005`
-- `ILC_May22 grant!A123`: `value "Units of value attributed to $10,000 of ILC's spending"`
-- `ILC_May22 grant!B53`: `='ILC costs'!C18`
-- `ILC_May22 grant!B102`: `value 0`
-- `ILC_May22 grant (lower-bound)!B119`: `=(B89*B108)+((B97*B113*10000)*(1-B108))`
-- `ILC_long term!B119`: `=(B89*B108)+((B97*B113*10000)*(1-B108))`
-- `ILC_long term (lower-bound)!B119`: `=(B89*B108)+((B97*B113*10000)*(1-B108))`
-
-**Expected.** Use row 97 to calculate the remaining programme share in row 108 only. Value the released fraction of downstream costs in row 98, normalized to the number of people served by $10,000.
-
-**Explanation.** Found while reviewing ilc-may22-grant-b117-funging-mixes-cost-bases. Its range spans this row but its explanation explicitly leaves out row 119 and the proposed changes skip it. The related DSW row 122 report covers different tabs. Here A119 says upstream costs stay the same and downstream spending shrinks proportionally. B108 already uses other donors' continued spending B97 to find how much activity remains. The second term then values (1−B108) of B97 again, this time as spending released for other uses at the government rate. This gives positive government savings even when B98 and B92 are both zero. Row 98 identifies the downstream spending and points to government cost per person. Using 10000/B53 people puts the term on the same grant basis as row 89. I checked all four hidden ILC versions and the note on A119. It refers to the small size of the effect in another model and does not redefine what stays fixed.
-
-**Impact basis.** With both cost lines zero the proposed formulas leave row 119 at zero and Kenya's May grant estimate at 7.215699843. In recalc.py I set Kenya's other-donor cost B97 to $0.25 per person and the scenario probability B102 to 10%, holding downstream costs at zero. The remaining share is 0.127045. B119 is 44.72194 as written versus 31.95817 with the correction, the latter equal to remaining programme value alone. B125 changes from 7.082202 to 7.120302. The same test takes B119 from 41.14263 to 28.37885 in the grant lower bound and from 55.76513 and 50.91759 to 43.28167 and 38.43412 in the two long-term tabs. These are legacy results only. Results summary E3, E4 and E7 stay 5.275528, 5.857030 and 8376.54.
-
-**Proposed fix.** `ILC_May22 grant!B119:D119` → `=(B89*B108)+(B98/B53*B113*10000*(1-B108))`; `ILC_May22 grant (lower-bound)!B119:D119` → `=(B89*B108)+(B98/B53*B113*10000*(1-B108))`; `ILC_long term!B119:D119` → `=(B89*B108)+(B98/B53*B113*10000*(1-B108))`; `ILC_long term (lower-bound)!B119:D119` → `=(B89*B108)+(B98/B53*B113*10000*(1-B108))`
 
 ### dsw-a21-note-describes-kremer-value
 
