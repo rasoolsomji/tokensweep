@@ -1,0 +1,29 @@
+{
+  "finding": "ors-main-cea-r110-prospective-states-average-risk",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing ORS Main CEA rows 101 to 144, before reading the leads on that unit: row 110 is the one row of the unit whose formula changes partway across. It is labelled 'Number of under-1 diarrheal deaths in the absence of program, for children newly treated'. In the nine current-state columns it multiplies the additional children treated (row 67) by row 99, the probability that an untreated child dies of diarrheal disease before age 1. In the thirty prospective-state columns it multiplies the same row 67 by row 98, the probability for a child of the whole population, treated or not. The children row 67 counts are by construction ones who would otherwise go untreated, so row 99 is the risk that fits the label, and nothing about a prospective state changes that; row 99 is computed in every column, and for the prospective states trace.py shows it is read by ORS Simple CEA row 19 but not by this tab. Row 98 is the lower of the two in every state (for Abia 0.0060 against 0.0108), so the prospective states' deaths averted are understated by the ratio. This is one formula not carried across when the state columns were extended.",
+  "impact_check": "Agree with large. Reproduced with recalc.py for two of the thirty columns, with row 110 set to row 67 times row 99: Abia's R110 goes from 19.92255916 to 35.74525694, R111 from 11.85790721 to 21.27557693, R253 from 5.706318436 to 9.571458101 (+67.7%) and R261 from 2.030282466 to 2.266996865 (+11.7%); FCT's AE253 goes from 2.243882764 to 3.730002147 (+66.2%) and AE261 from 1.517437204 to 1.608452248. Bauchi's I253 is unchanged. I did not re-run the other 28 columns or the finding's statement about ORS Simple CEA.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!I110",
+      "formula": "=I67*I99"
+    },
+    {
+      "cell": "ORS Main CEA!R110",
+      "formula": "=R67*R98"
+    },
+    {
+      "cell": "ORS Main CEA!E99",
+      "value": "Probability that an untreated person will die of a diarrheal disease before reaching age 1, including mortalities indirectly attributable to diarrheal disease"
+    },
+    {
+      "cell": "ORS Main CEA!R99",
+      "formula": "=R98/(R40+(R39*(1-$H107)))"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
