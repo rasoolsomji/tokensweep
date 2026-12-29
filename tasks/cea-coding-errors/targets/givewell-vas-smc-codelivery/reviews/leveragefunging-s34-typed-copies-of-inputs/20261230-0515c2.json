@@ -1,0 +1,34 @@
+{
+  "finding": "leveragefunging-s34-typed-copies-of-inputs",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing Inputs rows 243 to 268, before reading the leads on that unit: tracing where Inputs rows 256 and 257 go showed that their only reader in columns S to AC is Inputs row 258, so I read LeverageFunging rows 34 to 37 and saw the typed cells. Row 34 holds a typed 0.05 in every column from R to AC, and row 35 a typed 0.1 in S, V, W and AC, while T:U and Y:AB of row 35 and the leftover country columns of both rows read the Inputs row of the same label. Each typed number in S to AC equals the Inputs entry in its column (row 256 is 0.05 throughout S:AC; row 257 is 0.1 in S, V, W and AC), so they are copies, and the October 2023 version in sources/1FMx18d6pM has the same typed cells, so this was not part of the 2025 update. Row 36 still reads Inputs row 258, which is one minus the two Inputs entries, and row 37 is one minus rows 34 to 36. A change to Inputs!S256 or S257 therefore moves Scenario 3 but not the scenario it belongs to, and the difference turns up as a chance that the campaign goes unfunded. The four typed cells in row 35 are the four states the note on Inputs!C255 gives a 15% chance of replacement, which suggests the new figures were typed in both places when that change was made.",
+  "impact_check": "Agree with latent. Reproduced with recalc.py: with Inputs!S256 set to 0.1 and the sheet as written, LeverageFunging!S34 stays 0.05, S36 goes from 0.85 to 0.8, S37 from 0 to 0.05 and Main CEA!S3 stays 54.32367013; with S34 also reading Inputs!S256, S34 is 0.1, S37 stays 0 and Main CEA!S3 becomes 51.21807989 (-5.72%). I did not re-run the finding's second example (Inputs!S257) or its check that linking the cells changes nothing today, which follows from the typed values equalling the Inputs entries.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!S36",
+      "formula": "=Inputs!S258"
+    },
+    {
+      "cell": "Inputs!S258",
+      "formula": "=1-SUM(S256:S257)"
+    },
+    {
+      "cell": "LeverageFunging!S34",
+      "value": 0.05
+    },
+    {
+      "cell": "Inputs!S256",
+      "value": 0.05
+    },
+    {
+      "source": "1FMx18d6pM",
+      "cell": "LeverageFunging!S34",
+      "value": 0.05
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
