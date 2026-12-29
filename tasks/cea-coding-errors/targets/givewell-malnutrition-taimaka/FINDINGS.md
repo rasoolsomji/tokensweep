@@ -20,11 +20,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Simple CEA!F19` | [F19 takes 'Untreated mortality'!H61, which is already the untreated MAM prevalence (prevalence times one minus coverage), and multiplies by one minus coverage again; the SAM row above starts from total prevalence (G61) a](#simple-cea-f19-coverage-removed-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `MR ceiling analysis!B13` | [The mortality ceiling raises both untreated mortality estimates when their weighted rate is below the maximum, even though C3 explicitly describes an upper cap.](#mr-ceiling-analysis-b13-cap-raises-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Untreated mortality!C77:C81` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; the factors then average](#untreated-mortality-c77-factors-ignore-band-width) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Incidence correction factor (IC!A12` | [A12 locates the ALIMA calculation in Katsina LGA, but the calculation uses data for Kaita LGA in Katsina State.](#incidence-correction-factor-ic-a12-kaita-misnamed-katsina) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Incidence correction factor (IC!E13` | [E13 calls E14 the caseload for an ICF of one, while the section's own ICF formula returns zero for that caseload.](#incidence-correction-factor-ic-e13-unit-multiplier-not-icf) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Leverage and funging!A3:A6, Treatment change!A3:A4, Treatmen` | [The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.](#leverage-and-funging-a3-years-2023-2025) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment change!A41, Treatment change!A47:A48` | [The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.](#treatment-change-a41-coverage-ages-mislabeled) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Treatment change!B11` | [B11, the share of Taimaka's SAM cases that the government would have treated anyway, divides the government's whole counterfactual coverage (B36) by combined coverage, so it moves about 98% of the government's cases to T](#treatment-change-b11-moves-all-government-cases) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Incidence correction factor (IC!A12` | [A12 locates the ALIMA calculation in Katsina LGA, but the calculation uses data for Kaita LGA in Katsina State.](#incidence-correction-factor-ic-a12-kaita-misnamed-katsina) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (2)
 
@@ -464,6 +464,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** Found independently while reconstructing the age curve and comparing it with B13. The four-country means agree with the cells above. Row 69 correctly annualizes six months of mortality, but that leaves only 6 of 54 months of exposure in this band. With one ninth of admissions in that band and two ninths in each other band, the result should reproduce B13 on the same uniform age convention as 60/54. The current factors instead reconstruct 91.727% of it. The use of four countries is explained. It does not imply equal exposure to all five bands. The headline cancellation is structural here because MR ceiling analysis B13 always returns B8/B11, including when greater than one. Intermediate estimates already change today, a qualification to the latent classification.
 
+### incidence-correction-factor-ic-a12-kaita-misnamed-katsina
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Incidence correction factor (IC!A12`
+
+**Claim.** A12 locates the ALIMA calculation in Katsina LGA, but the calculation uses data for Kaita LGA in Katsina State.
+
+**Evidence.**
+
+- `Incidence correction factor (IC!A12`: `value 'ICF in Katsina LGA based on ALIMA program data'`
+- `Incidence correction factor (IC!A18`: `value 'ALIMA SAM caseload in Kaita, 2023'`
+- `Incidence correction factor (IC!B18`: `value 20361`
+- `Incidence correction factor (IC!D14`: `=average(16.7)%`
+- `Incidence correction factor (IC!E14`: `=B14*C14*D14`
+- `Incidence correction factor (IC!B20`: `=B18*(1-B19)`
+- `Incidence correction factor (IC!B21`: `=B20/E14-1`
+
+**Expected.** Name Kaita as the local government area and Katsina as the state.
+
+**Explanation.** I found this while reviewing the MAM weights. A18 identifies the 2023 caseload as Kaita's. Both the D14 coverage survey and the B18 update explicitly identify Kaita LGA, Katsina State. That makes a change of catchment between the two inputs unlikely. The source linked to B14 also places its population calculation in the Kaita section (1sdCMECxGX, Caseload A29). A12 attaches LGA to the state name instead, changing the location attributed to B21.
+
+**Impact basis.** A12 has no formula readers. Renaming the section with recalc.py preserved B21 at 23.53407057, Main CEA B63 at 8.737793073, Simple CEA F41 at 8.769484676 and Optionality B32 at 12.74588824.
+
+**Proposed fix.** `Incidence correction factor (IC!A12` → `ICF in Kaita LGA, Katsina State, based on ALIMA program data`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read rows 12 to 21 of the incidence correction factor tab and their notes (I had read the same rows for another review earlier today). The section heading A12 says 'ICF in Katsina LGA based on ALIMA program data'. Everything under it concerns Kaita, a local government area in Katsina State: A18 is 'ALIMA SAM caseload in Kaita, 2023'; the note on D14 cites ALIMA's 'Year 1 Coverage Survey Report for OptiMA in Kaita LGA, Katsina State'; the note on B18 cites ALIMA's update 'on OptiMA Kaita LGA, Katsina State'; and the file linked in the note on B8 is named for 'Kaita_LGA_Katsina_State'. The heading has attached 'LGA' to the state's name. Since Katsina is also the name of a different local government area (general knowledge, not something the workbook states), the heading as written points to the wrong place and not merely to a broader one. I did not open the population source the finding cites for B14; the three notes above are enough.
+
 ### incidence-correction-factor-ic-e13-unit-multiplier-not-icf
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Incidence correction factor (IC!E13`
@@ -573,30 +599,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with 'Treatment change'!B11 set to =B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45): B11 0.0465520683 -> 0.02383071877, B15 43309.41885 -> 44341.51343, B17 2114.58115 -> 1082.48657, 'Main CEA'!B63 8.737793073 -> 8.928422915 (+2.18%), 'Simple CEA'!F41 8.769484676 -> 8.944649288 (+2.0%), Optionality!B32 12.74588824 -> 12.92698659 (+1.42%).
 
 **Proposed fix.** `Treatment change!B11` → `=B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45)`
-
-### incidence-correction-factor-ic-a12-kaita-misnamed-katsina
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Incidence correction factor (IC!A12`
-
-**Claim.** A12 locates the ALIMA calculation in Katsina LGA, but the calculation uses data for Kaita LGA in Katsina State.
-
-**Evidence.**
-
-- `Incidence correction factor (IC!A12`: `value 'ICF in Katsina LGA based on ALIMA program data'`
-- `Incidence correction factor (IC!A18`: `value 'ALIMA SAM caseload in Kaita, 2023'`
-- `Incidence correction factor (IC!B18`: `value 20361`
-- `Incidence correction factor (IC!D14`: `=average(16.7)%`
-- `Incidence correction factor (IC!E14`: `=B14*C14*D14`
-- `Incidence correction factor (IC!B20`: `=B18*(1-B19)`
-- `Incidence correction factor (IC!B21`: `=B20/E14-1`
-
-**Expected.** Name Kaita as the local government area and Katsina as the state.
-
-**Explanation.** I found this while reviewing the MAM weights. A18 identifies the 2023 caseload as Kaita's. Both the D14 coverage survey and the B18 update explicitly identify Kaita LGA, Katsina State. That makes a change of catchment between the two inputs unlikely. The source linked to B14 also places its population calculation in the Kaita section (1sdCMECxGX, Caseload A29). A12 attaches LGA to the state name instead, changing the location attributed to B21.
-
-**Impact basis.** A12 has no formula readers. Renaming the section with recalc.py preserved B21 at 23.53407057, Main CEA B63 at 8.737793073, Simple CEA F41 at 8.769484676 and Optionality B32 at 12.74588824.
-
-**Proposed fix.** `Incidence correction factor (IC!A12` → `ICF in Kaita LGA, Katsina State, based on ALIMA program data`
 
 ### leverage-and-funging-a25-excludes-philanthropic-funders
 
