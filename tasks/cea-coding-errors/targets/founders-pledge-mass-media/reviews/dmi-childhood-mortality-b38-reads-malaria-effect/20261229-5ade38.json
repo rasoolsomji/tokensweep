@@ -1,0 +1,37 @@
+{
+  "finding": "dmi-childhood-mortality-b38-reads-malaria-effect",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently when checking the three factors in the death discount review. B38 starts with the diarrhoea count and mortality rate, then switches to the malaria treatment effect. The equation in B52 already uses B27 for malaria and B45 uses the respiratory-specific B29. There is no reason to bypass the matching B28, which trace shows has zero readers.",
+  "impact_check": "Replacing B27 with B28 in B38 leaves B38 at 246.250368 and B88 at 3.374445595. Setting B28 alone to 60% leaves both there too. With that input and the corrected reference, recalc gives 197.0002944 and 3.119139232 respectively (−7.57% overall).",
+  "evidence": [
+    {
+      "cell": "DMI childhood mortality!A27",
+      "value": "Reduction in death to to treatment: malaria"
+    },
+    {
+      "cell": "DMI childhood mortality!A28",
+      "value": "Reduction in death due to treatment: diarrhoea"
+    },
+    {
+      "cell": "DMI childhood mortality!B28",
+      "value": 0.75
+    },
+    {
+      "cell": "DMI childhood mortality!B38",
+      "formula": "=B36*B6*B27*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B45",
+      "formula": "=B43*B10*B29*B30*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B52",
+      "formula": "=B50*B14*B27*B30*B15"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

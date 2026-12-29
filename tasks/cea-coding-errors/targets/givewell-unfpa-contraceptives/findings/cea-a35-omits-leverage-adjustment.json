@@ -1,0 +1,73 @@
+{
+  "id": "cea-a35-omits-leverage-adjustment",
+  "snapshot": "d23ab88251e6",
+  "unit": "leveragefunging-r0001-r0061",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!A35"
+  ],
+  "claim": "A35 describes the result as CYPs adjusted for funging, but B35:E35 also deduct the opportunity cost of leveraged government resources.",
+  "evidence": [
+    {
+      "cell": "CEA!A35",
+      "value": "Counterfactual CYPs, adjusted for funging"
+    },
+    {
+      "cell": "CEA!B35",
+      "formula": "=B22*(1+B32)"
+    },
+    {
+      "cell": "CEA!B22",
+      "formula": "=B13*B21"
+    },
+    {
+      "cell": "CEA!A31",
+      "value": "Adjustment for the possibility of crowding funding out of the program (funging)"
+    },
+    {
+      "cell": "CEA!B31",
+      "formula": "=LeverageFunging!H104"
+    },
+    {
+      "cell": "CEA!A32",
+      "value": "Adjustment for leverage and funging"
+    },
+    {
+      "cell": "CEA!B32",
+      "formula": "=LeverageFunging!H105"
+    },
+    {
+      "cell": "CEA!B30",
+      "formula": "=LeverageFunging!H103"
+    },
+    {
+      "cell": "LeverageFunging!H103",
+      "formula": "=H97/H96"
+    },
+    {
+      "cell": "LeverageFunging!H104",
+      "formula": "=H98/H96"
+    },
+    {
+      "cell": "LeverageFunging!H105",
+      "formula": "=H99/H96"
+    }
+  ],
+  "expected": "Describe these as equivalent couple-years of protection after both leverage and funging, to distinguish them from a physical count.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!A35",
+      "value": "Equivalent CYPs after leverage and funging adjustments"
+    }
+  ],
+  "explanation": "Row 31 is the separate funging adjustment. Row 35 instead applies row 32, the same combined value adjustment that feeds cost-effectiveness in row 33. The distinction matters even if there is no replacement funding. Setting H31:H33 on LeverageFunging to zero leaves CEA B31 at zero but B35 is still only 1198300.555 against B22 of 1398599.158. The remaining reduction is due to the value of alternative spending. Since row 35 expresses the adjusted program value in CYP equivalents and nothing uses it as a count, I would clarify the label and retain the arithmetic.",
+  "impact": {
+    "size": "none",
+    "basis": "Replacing A35 with a description of the combined adjustment leaves B35:E35 at 922508.2204, 381068.0872, 620957.5349 and 812141.6579 in recalc. All four CEA row 33 results and Simple CEA B19 are unchanged. Using the separate funging adjustment alone would give B35 of 1062717.242, demonstrating the distinction."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

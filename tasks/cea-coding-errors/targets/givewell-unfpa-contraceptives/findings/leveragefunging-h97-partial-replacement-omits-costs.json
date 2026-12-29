@@ -1,0 +1,110 @@
+{
+  "id": "leveragefunging-h97-partial-replacement-omits-costs",
+  "snapshot": "d23ab88251e6",
+  "unit": "leveragefunging-r0001-r0061",
+  "category": "logic-slip",
+  "cells": [
+    "LeverageFunging!H97:K97",
+    "LeverageFunging!H99:K99"
+  ],
+  "claim": "The leverage calculation omits the opportunity cost of the extra 20% of downstream spending when domestic governments would replace only 80% of the program.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!H22",
+      "formula": "=(H9*CEA!B13)+H8"
+    },
+    {
+      "cell": "LeverageFunging!H26",
+      "formula": "=H22"
+    },
+    {
+      "cell": "LeverageFunging!C36",
+      "value": "Proportion of the program that would still occur in each scenario"
+    },
+    {
+      "cell": "LeverageFunging!H31",
+      "value": 0.15
+    },
+    {
+      "cell": "LeverageFunging!H37",
+      "value": 0.8
+    },
+    {
+      "cell": "LeverageFunging!H38",
+      "value": 1
+    },
+    {
+      "cell": "LeverageFunging!H55",
+      "formula": "=H20*H37"
+    },
+    {
+      "cell": "LeverageFunging!H56",
+      "formula": "=H55*H45"
+    },
+    {
+      "cell": "LeverageFunging!H57",
+      "formula": "=H55*H48"
+    },
+    {
+      "cell": "LeverageFunging!H59",
+      "formula": "=-H58"
+    },
+    {
+      "cell": "LeverageFunging!H61",
+      "formula": "=H59*H60"
+    },
+    {
+      "cell": "LeverageFunging!H75",
+      "formula": "=H22*(1-H39)"
+    },
+    {
+      "cell": "LeverageFunging!H85",
+      "formula": "=H22*(1-H40)"
+    },
+    {
+      "cell": "LeverageFunging!H97",
+      "formula": "=SUM(H81,H91)"
+    },
+    {
+      "cell": "LeverageFunging!H98",
+      "formula": "=SUM(H61,H71)"
+    },
+    {
+      "cell": "LeverageFunging!H99",
+      "formula": "=SUM(H61,H71,H81,H91)"
+    },
+    {
+      "cell": "CEA!B13",
+      "formula": "=(B6+B9)/B12"
+    },
+    {
+      "cell": "CEA!B30",
+      "formula": "=LeverageFunging!H103"
+    },
+    {
+      "cell": "CEA!B32",
+      "formula": "=LeverageFunging!H105"
+    }
+  ],
+  "expected": "Apply the workbook's downstream spending rule to the fraction of the program lost in the replacement scenarios too, probability-weight it, and include it once in both the leverage subtotal and total adjustment.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!H97:K97",
+      "formula": "=SUM(H81,H91)-H22*H48*(H31*(1-H37)+H32*(1-H38))"
+    },
+    {
+      "cell": "LeverageFunging!H99:K99",
+      "formula": "=SUM(H97:H98)"
+    }
+  ],
+  "explanation": "E26 says government costs shrink with the program. Row 22 builds these costs from a match and a per-CYP cost. Rows 75 and 85 value the released share of this spending using one minus the proportion that still occurs. In scenario 1, H37 leaves 80% of activity. H55:H61 account for the value produced by the replacement $8m and its alternative use, but contain no delivery or match costs. Row 97 counts only scenarios 3 and 4, so the model charges nothing for the extra downstream spending in scenario 1. That would work with full replacement, as in the parallel ITN and VAS models, and in scenario 2 here. No note says those costs stay fixed in scenario 1. Under the proportional rule, 20% of $27.726m would be available elsewhere, for an expected opportunity cost of 15% times that amount times 0.005057. This is distinct from the value of the replacement funding itself. E77 explains why lost program benefits should not be counted again. The fix charges only alternative spending value.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Recalc with row 97 including the probability-weighted shortfall and row 99 summing the two subtotals changes H97 from -98146.31526 to -102352.5859. CEA B33:E33 change from 19.39206469, 8.010440272, 13.05316139, 17.07204686 to 19.26575026, 7.884125838, 12.63727543, 16.8397502. Simple CEA B19 follows B33 (-0.651%). D33 moves most (-3.19%). As a consistency check, assigning all probability to scenario 1 and setting its replacement to zero gives B33 of 29.39998229 originally and 25.18950116 after the change, matching the no-funding scenario's 25.18950116."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
