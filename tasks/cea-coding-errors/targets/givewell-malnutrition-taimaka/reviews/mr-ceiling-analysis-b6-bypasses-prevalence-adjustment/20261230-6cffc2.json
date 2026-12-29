@@ -1,0 +1,29 @@
+{
+  "finding": "mr-ceiling-analysis-b6-bypasses-prevalence-adjustment",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read 'Untreated mortality' rows 31 to 44 and 'MR ceiling analysis' rows 2 to 13. The model has an input for scaling survey prevalence to current conditions (B33, 'External validity adjustment for current food insecurity situation', set to 1 with a note explaining why), and everything on the Untreated mortality tab that needs prevalence takes it after that adjustment: B34, B37 and B38 feed the weighted mortality ratio in B43, the base rate in B44 and the shares of deaths in rows 47 and 48. The ceiling tab is the one place that does not. Its B6 and B7 read H61 and I61, the unadjusted figures that B32 and B36 are built from, and divide the capped share of deaths by their sum to get the highest plausible mortality rate (B8), which is then compared with rates that were derived from the adjusted prevalence. The cap is a statement about the same population as the rates it limits, so it should use the same prevalence; with two different ones, the capped rates no longer respect the cap. A consequence shows the input is half-wired: with B33 set to 1.1 and the sheet as written, the capped SAM rate ('Main CEA'!B9) and the result do not move at all, because the cap binds and ignores the change. I agree with the correction. My confidence is medium, not high, for one reason: row 5 of the ceiling tab speaks of children malnourished 'at the time of the survey', and an author could have meant survey prevalence there on purpose. I read that phrase as distinguishing point prevalence from yearly incidence (the same row divides by the incidence factor), but the workbook does not settle it.",
+  "impact_check": "Agree with latent: B33 is 1, so both sets of prevalence are equal today (B6 = B37 = 0.09309118608, B7 = B38 = 0.03487171526) and nothing changes. Reproduced the finding's test with recalc.py. With 'Untreated mortality'!B33 = 1.1 and the sheet as written: B34 rises to 0.1407591915, the ceiling B8 stays 0.02390384183, B13 becomes 0.336636962, and 'Main CEA'!B9 and B63 stay at 0.04343766029 and 8.737793073. With B6 and B7 reading B37 and B38: B8 is 0.0217307653, B13 0.3060336018, B9 0.03948878208 and B63 7.939068338 (-9.14%). I did not re-run the Simple CEA and Optionality figures.",
+  "evidence": [
+    {
+      "cell": "MR ceiling analysis!B6",
+      "formula": "='Untreated mortality'!H61"
+    },
+    {
+      "cell": "Untreated mortality!B37",
+      "formula": "=B34-B38"
+    },
+    {
+      "cell": "Untreated mortality!B38",
+      "formula": "=B36*B33"
+    },
+    {
+      "cell": "MR ceiling analysis!B8",
+      "formula": "=B2*B5/sum(B6:B7)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
