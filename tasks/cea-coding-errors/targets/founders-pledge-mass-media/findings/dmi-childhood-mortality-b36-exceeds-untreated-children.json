@@ -1,0 +1,115 @@
+{
+  "id": "dmi-childhood-mortality-b36-exceeds-untreated-children",
+  "snapshot": "60e739229f0b",
+  "unit": "dmi-childhood-mortality-r0001-r0038",
+  "category": "logic-slip",
+  "cells": [
+    "DMI childhood mortality!B36",
+    "DMI childhood mortality!B43",
+    "DMI childhood mortality!B50"
+  ],
+  "claim": "The consultation increases yield more newly treated children than were untreated for diarrhoea and malaria, implying 113.4% and 106.95% treatment coverage.",
+  "evidence": [
+    {
+      "cell": "DMI childhood mortality!B5",
+      "value": 0.63
+    },
+    {
+      "cell": "DMI childhood mortality!B12",
+      "value": 0.75
+    },
+    {
+      "cell": "DMI childhood mortality!A22",
+      "value": "% increase in consultations for diarrheoa"
+    },
+    {
+      "cell": "DMI childhood mortality!B22",
+      "value": 0.8
+    },
+    {
+      "cell": "DMI childhood mortality!B20",
+      "value": 0.426
+    },
+    {
+      "cell": "DMI childhood mortality!B34",
+      "value": 18720
+    },
+    {
+      "cell": "DMI childhood mortality!B35",
+      "formula": "=B34*B5"
+    },
+    {
+      "cell": "DMI childhood mortality!B35",
+      "value": 11793.6
+    },
+    {
+      "cell": "DMI childhood mortality!A36",
+      "value": "Number children who newly seek out treatment per year"
+    },
+    {
+      "cell": "DMI childhood mortality!B36",
+      "formula": "=B35*(B22)"
+    },
+    {
+      "cell": "DMI childhood mortality!B36",
+      "value": 9434.88
+    },
+    {
+      "cell": "DMI childhood mortality!B43",
+      "formula": "=B21*B42"
+    },
+    {
+      "cell": "DMI childhood mortality!B48",
+      "value": 171120
+    },
+    {
+      "cell": "DMI childhood mortality!B49",
+      "formula": "=B48*B12"
+    },
+    {
+      "cell": "DMI childhood mortality!B49",
+      "value": 128340
+    },
+    {
+      "cell": "DMI childhood mortality!B50",
+      "formula": "=B49*B20"
+    },
+    {
+      "cell": "DMI childhood mortality!B50",
+      "value": 54672.84
+    },
+    {
+      "cell": "DMI childhood mortality!B51",
+      "formula": "=B50*B25*B13*B15"
+    },
+    {
+      "cell": "DMI childhood mortality!B52",
+      "formula": "=B50*B14*B27*B30*B15"
+    }
+  ],
+  "expected": "Bound each incremental count by cases minus children already receiving treatment. The proposed formulas retain the workbook's consultation proxy up to that limit.",
+  "proposed_fix": [
+    {
+      "cell": "DMI childhood mortality!B36",
+      "formula": "=MIN(B35*B22,B34-B35)"
+    },
+    {
+      "cell": "DMI childhood mortality!B43",
+      "formula": "=MIN(B42*B21,B41-B42)"
+    },
+    {
+      "cell": "DMI childhood mortality!B50",
+      "formula": "=MIN(B49*B20,B48-B49)"
+    }
+  ],
+  "explanation": "I came across this while reviewing the death discount. Of 18,720 children with diarrhoea, 11,793.6 already seek treatment. B36 counts 9,434.88 more, although only 6,926.4 remain. For malaria the same subtraction leaves 42,780, versus 54,672.84 credited. Respiratory treatment reaches exactly 100%. Consultations can include repeat visits, but these rows explicitly count children newly seeking treatment and use each one to accrue the full per-child effects. E30 also distinguishes the newly treated from children who would have sought care anyway. The later generalisability and death discounts operate on benefits and do not reconcile the child counts. Capping is an upper bound on unique new recipients, not an estimate of how many visits were repeats.",
+  "impact": {
+    "size": "large",
+    "basis": "Applying the caps with recalc reduces B36 from 9434.88 to 6926.4 and B50 from 54672.84 to 42780. B43 stays at 220.8. B61 falls from 4641.933076 to 3547.63206, B62 from 382.266959 to 293.704866 and B88 from 3.374445595 to 2.590457072 times cash (−23.2%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
