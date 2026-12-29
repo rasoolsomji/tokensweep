@@ -13,12 +13,12 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | unknown | `Baseline!F27` | [F27, labelled annual consumption per capita for the Uganda trial, is 2828 divided by household size, but the cell's own note gives 2,828 as the PPP value of the transfer each household received, not as household consumpt](#baseline-f27-transfer-as-consumption) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Baseline!C54:D54` | [In the GDP per capita row of the country comparison, the Malawi column (C54) reads Mozambique's figure (WB!BP23) and the Mozambique column (D54) reads Malawi's (WB!BP24), because the WB table lists Mozambique before Mala](#baseline-c54-gdp-countries-swapped) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Country!E4:E6` | [The source notes on the three Rwanda demographic inputs (E4, E5, E6) name the 2019/20 Rwanda DHS but give the same file link as the Kenya notes on B4, B5 and B6 (dhsprogram.com/pubs/pdf/FR380/FR380bis.pdf), so the Rwanda](#country-e4-rwanda-notes-link-kenya-report) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Summ!B31, Summ!D31, Summ!F31` | [In the country allocation table on Summ, Uganda's planned flexible allocation reads the 'Fundraising' line of Flex, Kenya's reads the 'Uganda lump sum' line, and Mozambique's is empty although Flex has a 'Mozambique lump](#summ-f31-uganda-reads-fundraising) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `New CEA!A48` | [The source note on row 48 ('% reduction in under 5 mortality due to transfer, unadjusted') quotes a 46% fall in under-5 mortality, but B48:F48 hold 0.45, the figure the Mortality tab sources to the published paper (Morta](#new-cea-a48-note-quotes-46-percent) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `RFMF!B11:C11, RFMF!E11:F11` | [Row 11, '% of households in extreme poverty that have not received transfers', is one minus the lump-sum share in row 9, so households that received GiveDirectly's other transfers (row 8) are counted as not having receiv](#rfmf-b11-not-reached-ignores-other-transfers) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `RFMF!B8:C8, RFMF!E8:F8` | [Row 8 subtracts linked large-transfer counts from literal all-program totals, so updating Country rows 27 and 28 changes the residual incorrectly and leaves the all-program share frozen.](#rfmf-b8-freezes-all-program-totals) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Country!A12:A14` | [Country A12:A14 describe every survey amount as per capita even though columns B, E and F retain the surveys' per-adult-equivalent units through both currency conversions.](#country-a12-adult-equivalents-as-capita) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Papers!A42, Papers!A43` | [Two rows of the ranked list of multipliers name the wrong country: 'Thome et al, 2016 (Zambia)' shows that paper's Lesotho estimate (L20, 1.36) and 'Thome et al, 2016 (Lesotho)' shows its Zimbabwe estimate (L26, 1.4). Th](#papers-a42-chart-labels-name-wrong-countries) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Summ!B31, Summ!D31, Summ!F31` | [In the country allocation table on Summ, Uganda's planned flexible allocation reads the 'Fundraising' line of Flex, Kenya's reads the 'Uganda lump sum' line, and Mozambique's is empty although Flex has a 'Mozambique lump](#summ-f31-uganda-reads-fundraising) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -159,6 +159,41 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only the link text in three cell notes is wrong. No formula reads a note, so no number in the workbook can change: recalc.py --watch 'Country!E30:E34' gives 4.3, 3.279069767, 0.52, 1705116.279 and 0.07060691489 before and after any rewording.
 
 > **Review (gpt-6): confirmed, high confidence.** The same FR380bis file is cited for different surveys and even different pages of Table 5.2 in B5 and E5. I found independent support for which side is wrong. In givewell-support-vas-baseline-coverage, sources/1wWl8Ncqz2/snapshot/cells/03-dhs-by-country.tsv links F6 (Kenya, 2022) to that exact PDF. The B48 note in givewell-tree-seedlings/snapshot/notes/06 cites FR370/FR370.pdf for Rwanda 2019–20, Table 2.8 p29 and the very same 4.3 rural household size. The copied E4 note on Baseline has the same defect and belongs in the same correction. I checked the citations within the snapshots only.
+
+### summ-f31-uganda-reads-fundraising
+
+**Confirmed once** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Summ!B31, Summ!D31, Summ!F31`
+
+**Claim.** In the country allocation table on Summ, Uganda's planned flexible allocation reads the 'Fundraising' line of Flex, Kenya's reads the 'Uganda lump sum' line, and Mozambique's is empty although Flex has a 'Mozambique lump sum' line, so the shares in row 32 are wrong for all five countries.
+
+**Evidence.**
+
+- `Summ!A31`: `value '2024 planned flexible allocation'`
+- `Summ!B30`: `value 'Kenya'`
+- `Summ!B31`: `=Flex!B7`
+- `Flex!A7`: `value 'Uganda lump sum'`
+- `Summ!F30`: `value 'Uganda'`
+- `Summ!F31`: `=Flex!B6`
+- `Flex!A6`: `value 'Fundraising'`
+- `Flex!A8`: `value 'Kenya lump sum'`
+- `Flex!A13`: `value 'Mozambique lump sum'`
+- `Summ!C31`: `=Flex!B5`
+- `Flex!A5`: `value 'Malawi lump sum'`
+- `Summ!F32`: `=F31/sum($B$31:$F$31)`
+- `Summ!F32`: `value 0.1975063566`
+- `New CEA!F67`: `=Flex!C7`
+- `New CEA!B67`: `=Flex!C8`
+- `New CEA!D67`: `=Flex!C13`
+
+**Expected.** Each country's cell reads that country's lump sum line on Flex: Kenya B8, Mozambique B13, Uganda B7 (Malawi B5 and Rwanda B4 are already right).
+
+**Explanation.** Summ rows 30 to 32 set out GiveDirectly's 2024 planned flexible allocation by country (Kenya, Malawi, Mozambique, Rwanda, Uganda) and each country's share. Malawi's cell reads Flex!B5 ('Malawi lump sum') and Rwanda's reads Flex!B4 ('Rwanda lump sum (aka large transfers)'), which is right. Uganda's cell reads Flex!B6, whose label is 'Fundraising' ($8,649,386), not a country programme at all; Kenya's reads Flex!B7, labelled 'Uganda lump sum' ($7,801,000); and Mozambique's is empty, although Flex!B13 is 'Mozambique lump sum' ($943,230). The references are one row above where they should be for Uganda and Kenya, which is what happens when a table is pasted over with a newer version in a different row order: Flex is headed 'Update as of Oct. 2024', and references do not follow pasted data. The model's own country weights show what is intended: New CEA row 67, 'Estimate of where marginal $ goes', reads the Flex shares in C8 for Kenya, C5 for Malawi, C13 for Mozambique, C4 for Rwanda and C7 for Uganda. With the three references corrected, Summ row 32 becomes identical to those weights. I looked for an innocent reading and found none: no note on these cells, and fundraising spending cannot be Uganda's country allocation.
+
+**Impact basis.** Nothing reads Summ rows 31 and 32 (the README says nothing reads the tab), so no result changes: in my recalc.py run with the three references corrected, New CEA!B68 stays 3.259245046. The table itself changes: Summ!B31 7801000 -> 7000000, D31 empty -> 943230, F31 8649386 -> 7801000, and the shares in row 32 go from 0.178133695, 0.3271687794, 0, 0.2971911689, 0.1975063566 to 0.1624627722, 0.3325307982, 0.02189139438, 0.30206188, 0.1810531552, which are the weights New CEA row 67 already uses. So a reader of the Summ table sees Kenya and Uganda each about 1.6 percentage points too high and Mozambique at zero.
+
+**Proposed fix.** `Summ!B31` → `=Flex!B8`; `Summ!D31` → `=Flex!B13`; `Summ!F31` → `=Flex!B7`
+
+> **Review (gpt-6): confirmed, high confidence.** Flex explicitly defines the five lump sums in the denominator of C4, C5, C7, C8 and C13. It excludes fundraising, the hybrid programme and refugee grants. Summ is labelled Poverty Relief and marginal allocation, but looks up Uganda for Kenya and fundraising for Uganda and has no amount for Mozambique. Even an alternative definition of eligible programmes would not change those two row identities. The allocation weights used in New CEA independently identify the same five lines.
 
 ### new-cea-a48-note-quotes-46-percent
 
@@ -302,37 +337,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Rows 35 to 58 list each paper's best-guess multiplier from column L, in rising order, with GiveWell's own two figures among them; the list looks like the data behind a chart. Where one paper has several countries, the label adds the country in brackets. Checking each row's reference against the table above: the row labelled 'Thome et al, 2016 (Zambia)' reads L20, and row 20 is the 2016 paper's estimate for Lesotho (Child Grant, 1.36). The row labelled 'Thome et al, 2016 (Lesotho)' reads L26, and row 26 is that paper's estimate for Zimbabwe (1.4). The 2016 paper has five rows in the table (Ethiopia, Kenya, Lesotho, Malawi, Zimbabwe) and none for Zambia; the Zambia estimate (row 25, 1.34) belongs to Thome et al., 2014 and is correctly shown in row 41. The other 22 rows of the list point at the paper, and where given the country, that their label names. Every best guess appears once, so the summary statistics below are unaffected; only the two names are wrong.
 
 **Impact basis.** Labels only. The values and the statistics in rows 60 to 63 do not change, and nothing outside the tab reads it.
-
-### summ-f31-uganda-reads-fundraising
-
-**Unreviewed** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Summ!B31, Summ!D31, Summ!F31`
-
-**Claim.** In the country allocation table on Summ, Uganda's planned flexible allocation reads the 'Fundraising' line of Flex, Kenya's reads the 'Uganda lump sum' line, and Mozambique's is empty although Flex has a 'Mozambique lump sum' line, so the shares in row 32 are wrong for all five countries.
-
-**Evidence.**
-
-- `Summ!A31`: `value '2024 planned flexible allocation'`
-- `Summ!B30`: `value 'Kenya'`
-- `Summ!B31`: `=Flex!B7`
-- `Flex!A7`: `value 'Uganda lump sum'`
-- `Summ!F30`: `value 'Uganda'`
-- `Summ!F31`: `=Flex!B6`
-- `Flex!A6`: `value 'Fundraising'`
-- `Flex!A8`: `value 'Kenya lump sum'`
-- `Flex!A13`: `value 'Mozambique lump sum'`
-- `Summ!C31`: `=Flex!B5`
-- `Flex!A5`: `value 'Malawi lump sum'`
-- `Summ!F32`: `=F31/sum($B$31:$F$31)`
-- `Summ!F32`: `value 0.1975063566`
-- `New CEA!F67`: `=Flex!C7`
-- `New CEA!B67`: `=Flex!C8`
-- `New CEA!D67`: `=Flex!C13`
-
-**Expected.** Each country's cell reads that country's lump sum line on Flex: Kenya B8, Mozambique B13, Uganda B7 (Malawi B5 and Rwanda B4 are already right).
-
-**Explanation.** Summ rows 30 to 32 set out GiveDirectly's 2024 planned flexible allocation by country (Kenya, Malawi, Mozambique, Rwanda, Uganda) and each country's share. Malawi's cell reads Flex!B5 ('Malawi lump sum') and Rwanda's reads Flex!B4 ('Rwanda lump sum (aka large transfers)'), which is right. Uganda's cell reads Flex!B6, whose label is 'Fundraising' ($8,649,386), not a country programme at all; Kenya's reads Flex!B7, labelled 'Uganda lump sum' ($7,801,000); and Mozambique's is empty, although Flex!B13 is 'Mozambique lump sum' ($943,230). The references are one row above where they should be for Uganda and Kenya, which is what happens when a table is pasted over with a newer version in a different row order: Flex is headed 'Update as of Oct. 2024', and references do not follow pasted data. The model's own country weights show what is intended: New CEA row 67, 'Estimate of where marginal $ goes', reads the Flex shares in C8 for Kenya, C5 for Malawi, C13 for Mozambique, C4 for Rwanda and C7 for Uganda. With the three references corrected, Summ row 32 becomes identical to those weights. I looked for an innocent reading and found none: no note on these cells, and fundraising spending cannot be Uganda's country allocation.
-
-**Impact basis.** Nothing reads Summ rows 31 and 32 (the README says nothing reads the tab), so no result changes: in my recalc.py run with the three references corrected, New CEA!B68 stays 3.259245046. The table itself changes: Summ!B31 7801000 -> 7000000, D31 empty -> 943230, F31 8649386 -> 7801000, and the shares in row 32 go from 0.178133695, 0.3271687794, 0, 0.2971911689, 0.1975063566 to 0.1624627722, 0.3325307982, 0.02189139438, 0.30206188, 0.1810531552, which are the weights New CEA row 67 already uses. So a reader of the Summ table sees Kenya and Uganda each about 1.6 percentage points too high and Mozambique at zero.
-
-**Proposed fix.** `Summ!B31` → `=Flex!B8`; `Summ!D31` → `=Flex!B13`; `Summ!F31` → `=Flex!B7`
 
