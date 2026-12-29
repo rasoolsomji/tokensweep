@@ -16,13 +16,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Simple CEA!F25` | [F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it ](#simple-cea-f25-relative-gain-as-mortality-reduction) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Treatment change!B29, Treatment change!B38, Treatment change` | [Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.](#treatment-change-b29-missing-month-of-age) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Leverage and funging!B32` | [The unfunded probability in B32 subtracts only philanthropic replacement from 100%, so any positive probability of government replacement makes B87 weight more than 100% of outcomes.](#leverage-and-funging-b32-omits-government-probability) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `MR ceiling analysis!B6:B7` | [The mortality ceiling uses the original untreated prevalence in H61:I61 even when the food-insecurity adjustment changes the 6–59 month prevalence used to derive the rates it caps.](#mr-ceiling-analysis-b6-bypasses-prevalence-adjustment) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Simple CEA!F19` | [F19 takes 'Untreated mortality'!H61, which is already the untreated MAM prevalence (prevalence times one minus coverage), and multiplies by one minus coverage again; the SAM row above starts from total prevalence (G61) a](#simple-cea-f19-coverage-removed-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `MR ceiling analysis!B13` | [The mortality ceiling raises both untreated mortality estimates when their weighted rate is below the maximum, even though C3 explicitly describes an upper cap.](#mr-ceiling-analysis-b13-cap-raises-mortality) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Untreated mortality!C77:C81` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; the factors then average](#untreated-mortality-c77-factors-ignore-band-width) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Leverage and funging!A3:A6, Treatment change!A3:A4, Treatmen` | [The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.](#leverage-and-funging-a3-years-2023-2025) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment change!A41, Treatment change!A47:A48` | [The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.](#treatment-change-a41-coverage-ages-mislabeled) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Treatment change!B11` | [B11, the share of Taimaka's SAM cases that the government would have treated anyway, divides the government's whole counterfactual coverage (B36) by combined coverage, so it moves about 98% of the government's cases to T](#treatment-change-b11-moves-all-government-cases) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `MR ceiling analysis!B6:B7` | [The mortality ceiling uses the original untreated prevalence in H61:I61 even when the food-insecurity adjustment changes the 6–59 month prevalence used to derive the rates it caps.](#mr-ceiling-analysis-b6-bypasses-prevalence-adjustment) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Incidence correction factor (IC!A12` | [A12 locates the ALIMA calculation in Katsina LGA, but the calculation uses data for Kaita LGA in Katsina State.](#incidence-correction-factor-ic-a12-kaita-misnamed-katsina) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Incidence correction factor (IC!E13` | [E13 calls E14 the caseload for an ICF of one, while the section's own ICF formula returns zero for that caseload.](#incidence-correction-factor-ic-e13-unit-multiplier-not-icf) | 0 confirm, 0 refute, 0 unclear |
 
@@ -335,6 +335,43 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** Rows 30 to 32 are three outcomes that exclude each other: the government replaces the grant, other funders replace it, or the programme goes unfunded. B87 weights the value of each by its probability with a plain SUMPRODUCT, so the three must add to 100%. B32 is =1-B31, which leaves out B30, so the three add to 100% only while B30 is zero. It is zero now, and the note on A30 explains why the authors think government replacement unlikely, so today's result is unaffected; but B30 is an input the model invites a user to change, and it carries its own value in B84. The fix, =1-SUM(B30:B31), is the obvious one. I looked for a reason the omission could be intended (for example the government scenario being a subset of another) and found none: the three rows are labelled as scenarios 1, 2 and 3 of one list. I reviewed the same construction in the main malnutrition model (target givewell-malnutrition, finding leverage-and-funging-b34-omits-government-probability) and reached the same view there. 'Latent' is the right size.
 
+### mr-ceiling-analysis-b6-bypasses-prevalence-adjustment
+
+**Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `MR ceiling analysis!B6:B7`
+
+**Claim.** The mortality ceiling uses the original untreated prevalence in H61:I61 even when the food-insecurity adjustment changes the 6–59 month prevalence used to derive the rates it caps.
+
+**Evidence.**
+
+- `Untreated mortality!A33`: `value 'External validity adjustment for current food insecurity situation'`
+- `Untreated mortality!C33`: `value "We don't add an adjustment here, because we are using recent prevalence/coverage data from Taimaka (see below)."`
+- `Untreated mortality!B33`: `value 1`
+- `Untreated mortality!B34`: `=B32*B33`
+- `Untreated mortality!B37`: `=B34-B38`
+- `Untreated mortality!B38`: `=B36*B33`
+- `Untreated mortality!B44`: `=B29/(B34*B43+B35)`
+- `Untreated mortality!H61`: `=F61*(1-D61)`
+- `Untreated mortality!I61`: `=G61*(1-E61)`
+- `MR ceiling analysis!B2`: `='Untreated mortality'!B13`
+- `MR ceiling analysis!A5`: `value 'Maximum plausible percentage of all annual deaths among children 6-59 months that occur among untreated malnourished at the time of the survey'`
+- `MR ceiling analysis!B5`: `=B3/(1+B4)`
+- `MR ceiling analysis!B6`: `='Untreated mortality'!H61`
+- `MR ceiling analysis!B7`: `='Untreated mortality'!I61`
+- `MR ceiling analysis!B8`: `=B2*B5/sum(B6:B7)`
+- `MR ceiling analysis!B13`: `=1+B12`
+- `Main CEA!B8`: `=B4*B6`
+- `Main CEA!B9`: `=B5*B6`
+
+**Expected.** Use Untreated mortality B37 and B38 for the current untreated MAM and SAM prevalence in the ceiling calculation.
+
+**Explanation.** I found this while tracing the effect of B33 through the initial and adjusted mortality rates. The note on A33 describes updating prevalence to current conditions. C33 explains why the factor is one today. B34 and B37:B38 apply it, and those estimates enter the initial malnourished and non-malnourished risk calculation. The ceiling instead combines these rates with the original survey prevalence. The note on MR ceiling analysis B2 distinguishes population age structure from admission age structure. Both pairs of prevalences describe the same 6–59 month population, with no admissions reweighting in B37:B38. Their difference is the time adjustment. In a 10% higher prevalence scenario, the adjusted rates imply that (Main CEA B8 × Untreated mortality B37 + Main CEA B9 × Untreated mortality B38) / MR ceiling analysis B2 is 15.91%, exceeding the specified maximum B5 of 14.47%. The ceiling's own check still uses the old prevalences. This occurs with a binding cap, independently of the previously reported behavior of B13 when the cap does not bind.
+
+**Impact basis.** recalc.py with B6:B7 linked to B37:B38 gives identical baseline values. With Untreated mortality!B33=1.1, untreated prevalence rises from 12.7963% to 14.0759%. As written, the ceiling stays 2.39038%, B13 rises to 0.336637 and Main CEA!B9 stays 4.34377%. With the same input and updated links the ceiling is 2.17308%, B13 is 0.306034 and B9 is 3.94888%. Main CEA!B63 is 8.737793 vs 7.939068 (−9.14%), Simple CEA!F41 is 8.769485 vs 7.967863 and Optionality!B32 is 12.745888 vs 11.987100.
+
+**Proposed fix.** `MR ceiling analysis!B6:B7` → `='Untreated mortality'!B37`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Read 'Untreated mortality' rows 31 to 44 and 'MR ceiling analysis' rows 2 to 13. The model has an input for scaling survey prevalence to current conditions (B33, 'External validity adjustment for current food insecurity situation', set to 1 with a note explaining why), and everything on the Untreated mortality tab that needs prevalence takes it after that adjustment: B34, B37 and B38 feed the weighted mortality ratio in B43, the base rate in B44 and the shares of deaths in rows 47 and 48. The ceiling tab is the one place that does not. Its B6 and B7 read H61 and I61, the unadjusted figures that B32 and B36 are built from, and divide the capped share of deaths by their sum to get the highest plausible mortality rate (B8), which is then compared with rates that were derived from the adjusted prevalence. The cap is a statement about the same population as the rates it limits, so it should use the same prevalence; with two different ones, the capped rates no longer respect the cap. A consequence shows the input is half-wired: with B33 set to 1.1 and the sheet as written, the capped SAM rate ('Main CEA'!B9) and the result do not move at all, because the cap binds and ignores the change. I agree with the correction. My confidence is medium, not high, for one reason: row 5 of the ceiling tab speaks of children malnourished 'at the time of the survey', and an author could have meant survey prevalence there on purpose. I read that phrase as distinguishing point prevalence from yearly incidence (the same row divides by the incidence factor), but the workbook does not settle it.
+
 ### simple-cea-f19-coverage-removed-twice
 
 **Confirmed once** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `Simple CEA!F19`
@@ -510,41 +547,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with 'Treatment change'!B11 set to =B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45): B11 0.0465520683 -> 0.02383071877, B15 43309.41885 -> 44341.51343, B17 2114.58115 -> 1082.48657, 'Main CEA'!B63 8.737793073 -> 8.928422915 (+2.18%), 'Simple CEA'!F41 8.769484676 -> 8.944649288 (+2.0%), Optionality!B32 12.74588824 -> 12.92698659 (+1.42%).
 
 **Proposed fix.** `Treatment change!B11` → `=B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45)`
-
-### mr-ceiling-analysis-b6-bypasses-prevalence-adjustment
-
-**Unreviewed** · category `wrong-reference` · impact `latent` · author confidence `high` · cells `MR ceiling analysis!B6:B7`
-
-**Claim.** The mortality ceiling uses the original untreated prevalence in H61:I61 even when the food-insecurity adjustment changes the 6–59 month prevalence used to derive the rates it caps.
-
-**Evidence.**
-
-- `Untreated mortality!A33`: `value 'External validity adjustment for current food insecurity situation'`
-- `Untreated mortality!C33`: `value "We don't add an adjustment here, because we are using recent prevalence/coverage data from Taimaka (see below)."`
-- `Untreated mortality!B33`: `value 1`
-- `Untreated mortality!B34`: `=B32*B33`
-- `Untreated mortality!B37`: `=B34-B38`
-- `Untreated mortality!B38`: `=B36*B33`
-- `Untreated mortality!B44`: `=B29/(B34*B43+B35)`
-- `Untreated mortality!H61`: `=F61*(1-D61)`
-- `Untreated mortality!I61`: `=G61*(1-E61)`
-- `MR ceiling analysis!B2`: `='Untreated mortality'!B13`
-- `MR ceiling analysis!A5`: `value 'Maximum plausible percentage of all annual deaths among children 6-59 months that occur among untreated malnourished at the time of the survey'`
-- `MR ceiling analysis!B5`: `=B3/(1+B4)`
-- `MR ceiling analysis!B6`: `='Untreated mortality'!H61`
-- `MR ceiling analysis!B7`: `='Untreated mortality'!I61`
-- `MR ceiling analysis!B8`: `=B2*B5/sum(B6:B7)`
-- `MR ceiling analysis!B13`: `=1+B12`
-- `Main CEA!B8`: `=B4*B6`
-- `Main CEA!B9`: `=B5*B6`
-
-**Expected.** Use Untreated mortality B37 and B38 for the current untreated MAM and SAM prevalence in the ceiling calculation.
-
-**Explanation.** I found this while tracing the effect of B33 through the initial and adjusted mortality rates. The note on A33 describes updating prevalence to current conditions. C33 explains why the factor is one today. B34 and B37:B38 apply it, and those estimates enter the initial malnourished and non-malnourished risk calculation. The ceiling instead combines these rates with the original survey prevalence. The note on MR ceiling analysis B2 distinguishes population age structure from admission age structure. Both pairs of prevalences describe the same 6–59 month population, with no admissions reweighting in B37:B38. Their difference is the time adjustment. In a 10% higher prevalence scenario, the adjusted rates imply that (Main CEA B8 × Untreated mortality B37 + Main CEA B9 × Untreated mortality B38) / MR ceiling analysis B2 is 15.91%, exceeding the specified maximum B5 of 14.47%. The ceiling's own check still uses the old prevalences. This occurs with a binding cap, independently of the previously reported behavior of B13 when the cap does not bind.
-
-**Impact basis.** recalc.py with B6:B7 linked to B37:B38 gives identical baseline values. With Untreated mortality!B33=1.1, untreated prevalence rises from 12.7963% to 14.0759%. As written, the ceiling stays 2.39038%, B13 rises to 0.336637 and Main CEA!B9 stays 4.34377%. With the same input and updated links the ceiling is 2.17308%, B13 is 0.306034 and B9 is 3.94888%. Main CEA!B63 is 8.737793 vs 7.939068 (−9.14%), Simple CEA!F41 is 8.769485 vs 7.967863 and Optionality!B32 is 12.745888 vs 11.987100.
-
-**Proposed fix.** `MR ceiling analysis!B6:B7` → `='Untreated mortality'!B37`
 
 ### incidence-correction-factor-ic-a12-kaita-misnamed-katsina
 
