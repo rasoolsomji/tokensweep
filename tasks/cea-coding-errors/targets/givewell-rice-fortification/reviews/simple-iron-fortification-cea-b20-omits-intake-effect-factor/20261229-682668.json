@@ -1,0 +1,45 @@
+{
+  "finding": "simple-iron-fortification-cea-b20-omits-intake-effect-factor",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B19 and B21 copy the two surrounding inputs of the full E68 calculation and B7 is the same weekly intake as E21. Dividing it by seven recovers E64. B20 stops at the relative difference, omitting E65, even though the short model uses the underlying response parameter in row 13. There is no compensating term in B22. I agree that the omission is latent. The shared benchmark in C20 is weaker evidence by itself because the same historical study applies to both states.",
+  "impact_check": "In recalc.py linking B20:C20 directly to E66:F66 changed no current result. With E42:F42 at 80%, full E66:F66 became -0.770247 while both short adjustments stayed -0.962809. The link raised simple B61/C61 from 48.44948/45.41294 to 69.70078/67.95247, exactly the full model's E139/F139. Short B66/C66 rose from 60.28107/56.48934 to 86.72204/84.52637. Full E144/F144 stayed 86.75612/85.59136 in both 80% runs.",
+  "evidence": [
+    {
+      "cell": "Simple iron fortification CEA!B7",
+      "formula": "='Iron fortification CEA'!E21"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B20",
+      "formula": "=((B7/7)/'Iron fortification CEA'!$E$63-1)"
+    },
+    {
+      "cell": "Simple iron fortification CEA!C20",
+      "formula": "=((C7/7)/'Iron fortification CEA'!$E$63-1)"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B22",
+      "formula": "=B19*(1+B20)*(1+B21)"
+    },
+    {
+      "cell": "Iron fortification CEA!E64",
+      "formula": "=E21/7"
+    },
+    {
+      "cell": "Iron fortification CEA!E65",
+      "formula": "=E42"
+    },
+    {
+      "cell": "Iron fortification CEA!E66",
+      "formula": "=(E64/E63-1)*E65"
+    },
+    {
+      "cell": "Iron fortification CEA!E68",
+      "formula": "=E59*(1+E66)*(1+E67)"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
