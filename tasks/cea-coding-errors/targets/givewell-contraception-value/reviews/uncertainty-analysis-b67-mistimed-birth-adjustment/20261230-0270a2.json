@@ -1,0 +1,29 @@
+{
+  "finding": "uncertainty-analysis-b67-mistimed-birth-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "This surfaced again in my audit of rows 1 to 93 of the tab, by a route that did not use the finding: I compared every stored value in the fourteen scenario columns with the Model row its label is taken from, and row 67 was one of the few rows that differ from the Model even in columns where no upstream parameter is varied. I do not call it an independent find, because I audited rows 94 to 113 of this tab yesterday and reviewed two other findings on it, and may have seen this one's summary in a listing then. The substance is as stated. Model!B69, 'DALY loss from mistimed births', is =B66*(0.3*0.6), and its note explains the 0.6: the 30% excess of adverse outcomes is adjusted 'downward by 40%' for confounding. Row 67 of the Uncertainty analysis carries the same label, pulled from the Model, but computes =B64*(0.3*0.75) in all fourteen columns. The other inputs of the row are identical in the two tabs (B64 here and Model!B66 both read 'Maternal morbidity'!B10), so the stored 0.02373965799 against the Model's 0.01899172639 comes entirely from 0.75 where the Model has 0.6. This is not one of the six parameters the tab varies, so the scenarios are being run on a different central assumption from the model they describe; it looks like the tab kept an earlier value when the Model's was revised. I would call it a stale value more than an inconsistent formula, but the cell and the correction are right.",
+  "impact_check": "Agree, with the finding's own caveat that the size refers to the uncertainty estimate and not the central result. Reproduced the part that reaches the Model with recalc.py: with J67 and K67 using 0.6, J67 goes from 0.02373965799 to 0.01899172639, J68 from 0.005366758781 to 0.004293407025, Model!C133 from 0.058274725 to 0.05660029626 (-2.87%) and Model!D133 from 0.3817914696 to 0.3801170408 (-0.439%); Model!B106 stays 0.699701628. I did not re-run the other twelve columns.",
+  "evidence": [
+    {
+      "cell": "Uncertainty analysis!B67",
+      "formula": "=B64*(0.3*0.75)"
+    },
+    {
+      "cell": "Model!B69",
+      "formula": "=B66*(0.3*0.6)"
+    },
+    {
+      "cell": "Uncertainty analysis!L67",
+      "value": 0.02373965799
+    },
+    {
+      "cell": "Model!C133",
+      "formula": "='Uncertainty analysis'!J109-0.04"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
