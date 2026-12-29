@@ -1,0 +1,20 @@
+{
+  "finding": "iron-supplementation-cea-b24-obsolete-age-weighting",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The note on B24 says the programme's inflammation index was obtained 'using inflammation exposure index ratings for India, weighted by % of program beneficiaries that are under and over 15 years old'. D24 is not a weighted figure. It is a typed 0.2222, and whence.py finds it at full precision in the cited inflammation index workbook (sources/1cP3p100N3, 'Inflammation index program cont'!L2), where it is the rating for one stratum, India 'Under 20': 2 points out of a possible 9. That workbook has only two Indian strata, under 20 and 20 and above, and no split at age 15. The two rows that hold the weights the note speaks of, D21 and D22 (shares of beneficiaries under and over 15), are computed just above but trace.py shows they lead nowhere: D21 is read only by D22 and D22 by nothing. So the tab contains the ingredients of the calculation the note describes, unconnected, beside a value that was taken straight from the source instead. I also tried the note's calculation with the only age-specific ratings the workbook has (NI EV!B16 and B17 weighted by D21 and D22): it gives 0.206, not 0.222, so the value is not a rounded form of what the note describes. The remaining question is which side is out of date. The tablet model concerns people under 20 (rows 14 and 18 filter on 'Under 20'), which the source's under-20 rating fits exactly, so I agree with the finding that the value is the considered side and the note describes an earlier construction; that is why the filing changes no number. I hold this at medium because the opposite is possible (a weighted formula overwritten by a pasted value), in which case D26 would differ slightly; the workbook cannot exclude it.",
+  "impact_check": "The note is text and changes no number. Facts relied on: 'Iron supplementation CEA'!D24 = 0.2222222222 (stored as 0.222222222222222); source L2 = 0.2222222222 with formula =J2/K2 (2 and 9); the weighted alternative 0.7368191069 x 0.2433285603 + 0.2631808931 x 0.1 = 0.2056.",
+  "evidence": [
+    {"cell": "Iron supplementation CEA!D24", "value": 0.222222222222222},
+    {"cell": "Iron supplementation CEA!D22", "formula": "=1-D21"},
+    {"source": "1cP3p100N3", "cell": "Inflammation index program cont!B2", "value": "Under 20"},
+    {"source": "1cP3p100N3", "cell": "Inflammation index program cont!L2", "formula": "=J2/K2"},
+    {"source": "1cP3p100N3", "cell": "Inflammation index program cont!L2", "value": 0.2222222222},
+    {"cell": "NI EV!B16", "value": 0.2433285603},
+    {"cell": "NI EV!B17", "value": 0.1}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
