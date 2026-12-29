@@ -1,0 +1,19 @@
+{
+  "finding": "mr-ceiling-analysis-b13-cap-raises-mortality",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read the whole 'MR ceiling analysis' tab and the Main CEA rows that use it. The tab works out the highest mortality rate that untreated malnourished children could plausibly have (B8), compares it with the model's own weighted rate (B11), and passes the ratio of the two to Main CEA as a multiplier: B13 is =1+B12, which is B8/B11, and Main CEA!B8:B9 multiply the MAM and SAM rates by it. Its purpose is stated in the tab: A8 calls B8 a 'Maximum', the labels of rows 3 and 5 say 'Maximum plausible', and C3 says the input is 'a plausibility cap rather than a best guess'. A cap lowers what is above it and leaves alone what is below. B13 as written does the first and not the second: whenever the model's rate is under the maximum the multiplier is above 1 and pulls both rates up to the maximum. I demonstrated the mechanism by setting the two initial rates low enough to sit under the ceiling: the multiplier became 1.55 and the 'adjusted' rates came out higher than the initial ones, which a plausibility cap should never do; with B13 limited to 1 they pass through unchanged. So the formula does not implement what the tab says it is for, and the proposed =MIN(1,1+B12) does. Two reasons for medium. First, distance from today's values: the model's rate is three times the ceiling (0.0727 against 0.0239), so the cap binds firmly and the inputs would have to move a long way before the flaw showed. I produced the case by overriding two calculated cells, which shows the mechanism but not that it is likely, and the finding's own scenario also needs several inputs changed together. 'Latent' is the right size, with that caveat. Second, an author might say the tab was only ever meant for the case where the cap binds. I think the labels answer that, but it is a judgement.",
+  "impact_check": "My own recalc.py runs. With B13 set to =MIN(1,1+B12) and nothing else changed: B13 stays 0.3286322691 and Main CEA!B63 stays 8.737793073. Mechanism test, overriding 'Untreated mortality'!B45 and B46 with 0.01 and 0.03: as written, 'MR ceiling analysis'!B11 becomes 0.01545028518 (below B8 = 0.02390384183), B13 becomes 1.54714567 and Main CEA!B8:B9 become 0.0154714567 and 0.04641437011, above the rates put in; with the MIN, B13 is 1 and Main CEA!B8:B9 are 0.01 and 0.03.",
+  "evidence": [
+    {"cell": "MR ceiling analysis!B13", "formula": "=1+B12"},
+    {"cell": "MR ceiling analysis!B12", "formula": "=(B8-B11)/B11"},
+    {"cell": "MR ceiling analysis!C3", "value": "Subjective guess. Set to be a plausibility cap rather than a best guess."},
+    {"cell": "MR ceiling analysis!A8", "value": "Maximum annual all-cause mortality rate in children 6-59 months with untreated GAM"},
+    {"cell": "Main CEA!B8", "formula": "=B4*B6"},
+    {"cell": "Main CEA!B6", "formula": "='MR ceiling analysis'!B13"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "finding": "inputs-h11-grant-size-typed-again",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing the unit that contains the cell (inputs-r0001-r0048), before reading the filed findings; my model also wrote the finding, so this is a repeat find and not a second opinion. Inputs!H10 is the input 'Actual grant size supported by GiveWell', 38,803,510. The row below, 'Proportion of five-year program supported by GiveWell funding', is =38803510/sum(H5:H9): the same number typed into the formula instead of a reference to H10. trace.py shows what each cell feeds: H10 is read only by Simple CEA!H4, which displays it, while H11 (and H12 = 1-H11) are what Main CEA rows 11 and 12 use. So the grant-size input does not drive the model; the copy inside H11 does. I tested it: with H10 changed to 45,000,000 the workbook as written shows the new grant size on Simple CEA and leaves the funded share and the result untouched; with H11 linked to H10 the share and the result follow. The grant size is exactly the kind of input an author would revise (the note on E10 describes how the recommended amount was arrived at), and nothing suggests the share was meant to stay fixed when it changes.",
+  "impact_check": "My own recalc.py runs. With Inputs!H10 = 45000000 and the workbook as written: Inputs!H11 unchanged at 0.6944941777, Simple CEA!H4 38803510 -> 45000000, Main CEA!H6 unchanged at 21.63925431. With the same change and H11 set to =H10/sum(H5:H9): H11 -> 0.8053971921 and Main CEA!H6 -> 19.78867197 (-8.55%). No number changes today.",
+  "evidence": [
+    {"cell": "Inputs!H10", "value": 38803510},
+    {"cell": "Inputs!H11", "formula": "=38803510/sum(H5:H9)"},
+    {"cell": "Inputs!H12", "formula": "=1-H11"},
+    {"cell": "Simple CEA!H4", "formula": "=Inputs!H10"},
+    {"cell": "Main CEA!H11", "formula": "=Inputs!H11"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
