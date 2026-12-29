@@ -1,0 +1,57 @@
+{
+  "id": "incidence-correction-factor-ic-a12-kaita-misnamed-katsina",
+  "snapshot": "c58902d6af6b",
+  "unit": "incidence-correction-factor-ic-r0002-r0021",
+  "category": "label-mismatch",
+  "cells": [
+    "Incidence correction factor (IC!A12"
+  ],
+  "claim": "A12 locates the ALIMA calculation in Katsina LGA, but the calculation uses data for Kaita LGA in Katsina State.",
+  "evidence": [
+    {
+      "cell": "Incidence correction factor (IC!A12",
+      "value": "ICF in Katsina LGA based on ALIMA program data"
+    },
+    {
+      "cell": "Incidence correction factor (IC!A18",
+      "value": "ALIMA SAM caseload in Kaita, 2023"
+    },
+    {
+      "cell": "Incidence correction factor (IC!B18",
+      "value": 20361
+    },
+    {
+      "cell": "Incidence correction factor (IC!D14",
+      "formula": "=average(16.7)%"
+    },
+    {
+      "cell": "Incidence correction factor (IC!E14",
+      "formula": "=B14*C14*D14"
+    },
+    {
+      "cell": "Incidence correction factor (IC!B20",
+      "formula": "=B18*(1-B19)"
+    },
+    {
+      "cell": "Incidence correction factor (IC!B21",
+      "formula": "=B20/E14-1"
+    }
+  ],
+  "expected": "Name Kaita as the local government area and Katsina as the state.",
+  "proposed_fix": [
+    {
+      "cell": "Incidence correction factor (IC!A12",
+      "value": "ICF in Kaita LGA, Katsina State, based on ALIMA program data"
+    }
+  ],
+  "explanation": "I found this while reviewing the MAM weights. A18 identifies the 2023 caseload as Kaita's. Both the D14 coverage survey and the B18 update explicitly identify Kaita LGA, Katsina State. That makes a change of catchment between the two inputs unlikely. The source linked to B14 also places its population calculation in the Kaita section (1sdCMECxGX, Caseload A29). A12 attaches LGA to the state name instead, changing the location attributed to B21.",
+  "impact": {
+    "size": "none",
+    "basis": "A12 has no formula readers. Renaming the section with recalc.py preserved B21 at 23.53407057, Main CEA B63 at 8.737793073, Simple CEA F41 at 8.769484676 and Optionality B32 at 12.74588824."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
