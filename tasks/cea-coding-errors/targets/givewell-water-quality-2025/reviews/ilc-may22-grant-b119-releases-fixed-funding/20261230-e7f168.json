@@ -1,0 +1,29 @@
+{
+  "finding": "ilc-may22-grant-b119-releases-fixed-funding",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Checked on 'ILC_May22 grant' rows 92 to 125. (The finding arose from a review of a finding I filed on rows 117 and 118 of this tab; that one did not cover row 119, and I had not noticed this slip.) The third scenario is labelled 'Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)'. Row 108 gives the share of the programme that survives, other donors' upstream spending over all upstream spending. What exists without the grant is then the surviving share of the programme's value plus the value of the downstream spending that is freed. Row 119 has that shape, =(B89*B108)+((B97*B113*10000)*(1-B108)), but the amount in the second term is row 97, 'Expenditure causally upstream of our donation - other donors': the spending the scenario says stays where it is, valued at B113, which is the rate for government money. The row that holds what shrinks is the next one, row 98, 'Expenditure causally downstream of our donation' (the government's costs, from row 92), and trace.py shows nothing reads B98 at all. Row 120 just below pairs the same government rate with the government's cost (B113*B92), which is the pairing row 119 should have. So the reference is one row too high. This is the same construction as DSW!B122, already filed and confirmed on that tab. On the proposed formula: dividing by B53 puts the freed spending on the basis of $10,000 of grant, as rows 117 and 118 need too (the subject of the related finding); I agree with it but the essential correction is row 98 for row 97. I checked this tab only; the other three tabs listed show the same formula text in the finding's evidence and I did not open them.",
+  "impact_check": "Agree with latent: B97, B98 and B102 are all zero, so B119 is zero today and nothing changes. Reproduced the finding's test with recalc.py (B97 = 0.25, B102 = 0.1): B108 becomes 0.1270448835, B119 is 44.72194467 as written and 31.95816703 with the proposed formula, and B125 is 7.082201501 against 7.12030233. The tab is hidden and, as the finding says, does not feed the results summary.",
+  "evidence": [
+    {
+      "cell": "ILC_May22 grant!B119",
+      "formula": "=(B89*B108)+((B97*B113*10000)*(1-B108))"
+    },
+    {
+      "cell": "ILC_May22 grant!B120",
+      "formula": "=(B89*B109)+B113*B92*10000"
+    },
+    {
+      "cell": "ILC_May22 grant!B98",
+      "formula": "=B92"
+    },
+    {
+      "cell": "ILC_May22 grant!A98",
+      "value": "Expenditure causally downstream of our donation"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

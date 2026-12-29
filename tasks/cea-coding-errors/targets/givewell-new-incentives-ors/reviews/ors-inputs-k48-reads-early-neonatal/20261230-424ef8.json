@@ -1,0 +1,29 @@
+{
+  "finding": "ors-inputs-k48-reads-early-neonatal",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing ORS Inputs rows 1 to 65, before reading the leads on that unit: in row 48 (late neonatal rotavirus deaths) the Jigawa cell stands apart from the pattern of the row, filtering the GBD rotavirus table on \"Early Neonatal\" where every other state column filters on \"Late Neonatal\". I then read the table directly from the snapshot's cell file: Jigawa's rows are 50.36035612 for Early Neonatal and 48.78350373 for Late Neonatal, each key occurring once, and the stored K48 is 50.36035612, the same as K47 in the row above. So Jigawa's late neonatal figure is its early neonatal figure. The label of the row, the 37 sibling formulas and the reader ('ORS Main CEA'!K85, labelled late neonatal) all say which age band was meant; this is a slip in one cell.",
+  "impact_check": "Agree with small. Reproduced with recalc.py by setting K48 to the late neonatal value 48.78350373: the rotavirus share of under-1 diarrhoea deaths for Jigawa ('ORS Main CEA'!K87) goes from 0.4690327446 to 0.4684500806, K253 from 30.91107099 to 30.91761785 (+0.0212%) and K261 from 20.23349393 to 20.23389488 (+0.00198%). I did not re-run the finding's K283 figure.",
+  "evidence": [
+    {
+      "cell": "GBD estimates_ORS!BS91",
+      "value": 48.78350373
+    },
+    {
+      "cell": "GBD estimates_ORS!BS90",
+      "value": 50.36035612
+    },
+    {
+      "cell": "ORS Inputs!K48",
+      "value": 50.36035612
+    },
+    {
+      "cell": "ORS Inputs!K47",
+      "value": 50.36035612
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
