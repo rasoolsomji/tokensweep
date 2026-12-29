@@ -1,0 +1,31 @@
+{
+  "unit": "uncertainty-analysis-r0001-r0093",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "All 1,176 formula cells of rows 1 to 93 in the fourteen scenario columns (B:O) and the labels in column A. Read every row's formula patterns. Mapped each row to the Model row its label is pulled from: the offset is 2 rows up to row 30, 1 row for rows 31 to 44 and 2 rows the other way from row 45 on, because the Model has four display-only rows this tab leaves out (Model rows 29 and 44 to 46, which only repeat figures); no calculating row of the Model is missing here. Checked the five parameters varied in these rows: each takes the Model's 25th and 75th percentile cells in its own pair of columns (row 6 from Model!C126:D126, row 21 from C127:D127, row 36 from C128:D128, row 39 from C129:D129, row 85 from C130:D130), holds the best guess in the other columns, and passes both values to N and O. Then compared all stored values with the Model, with a read-only script over the snapshot's cell files: 73 rows carry numbers, and in each column the rows that differ from the Model's best-guess column are the varied parameter and the rows downstream of it, plus nine rows that differ in every column (59, 67, 68, 73, 74, 76, 88, 89, 93). Those nine trace to three causes that already have findings (the copied value in C59:O59, the 0.75 in row 67, the 20% in B88) and to 0.667 standing for two thirds in row 73. Every other number typed again in this tab's column B equals the Model's figure today.",
+  "not_checked": "The tabs this one reads (Income effects, Household size, Pregnancies averted, Maternal mortality calculations and others) beyond the equality of the values pulled. The notes in column P against the Model's notes, except for rows 67 and 88. Rows 94 to 113 belong to another unit.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Uncertainty analysis!B73:O73",
+      "suspicion": "Row 73 multiplies by 0.667 where Model!B75 multiplies by 2/3.",
+      "why_dismissed": "Rounding of an entered value: the stored 0.03631815 against the Model's 0.0363, a difference of 0.05%. Not reportable; noted so the next reader does not have to work out why the row differs."
+    },
+    {
+      "cells": "Uncertainty analysis!J86",
+      "suspicion": "Handoff: at the low value of the under-5 reduction, row 86 (deaths averted outside the first year of life) is negative, -0.00044043, and N86 is negative too.",
+      "why_dismissed": "Tested: the stored J86 is -0.00044043106 and N86 -0.0002927540916. It follows from the design, in which row 86 subtracts the infant deaths of row 82 from an under-5 total, and only the under-5 reduction is lowered while the infant reduction in row 81 stays at its best guess. Varying one parameter at a time can give an impossible combination; I cannot show the authors meant the two to move together."
+    },
+    {
+      "cells": "Uncertainty analysis!C59:O59",
+      "suspicion": "Row 59 is computed in column B only and copied to the other thirteen columns; row 88 holds 20% where the Model has 25%; rows 31 and 38 subtract the best-guess lifetime births in every scenario.",
+      "why_dismissed": "All already filed (uncertainty-analysis-c59-copies-low-scenario, -b88-development-uplift-differs, -b31-fixed-lifetime-births). I had reviewed the first two before this audit, so I add nothing; my value comparison reproduces the first two and the row 67 finding, which I reviewed in this cycle."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For a tab that repeats another tab's calculation column by column, comparing stored values against the original and listing the rows that differ per column gave a complete picture in one pass: the varied parameter's own trail in each column, and the same nine rows everywhere else. It would make a useful tool (compare a scenario column with a base column on another tab through the label mapping).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
