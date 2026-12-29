@@ -1,0 +1,20 @@
+{
+  "finding": "dmi-childhood-mortality-b36-exceeds-untreated-children",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The arithmetic is as stated and I reproduced it. For diarrhoea the tab has 18,720 children with the illness a year (B34), of whom 11,793.6 are treated without the campaign (B35 = B34 x 63%), leaving 6,926.4 untreated. B36, labelled 'Number children who newly seek out treatment per year', is B35 x 80% = 9,434.88, which is 2,508 more children than there are untreated. For malaria, 171,120 children (B48), 128,340 treated (B49), 42,780 untreated, and B50 credits 54,672.84 newly treated. Respiratory infections land exactly on the limit (220.8 newly treated against 220.8 untreated). So two of the three rows hold values that cannot be what their labels say, and every benefit downstream (DALYs in rows 37 and 51, deaths in rows 38 and 52) is counted per newly treated child. I looked for a reading that makes the rows possible: a consultation is not a child, and one child can have several episodes or visits, so an 80% rise in consultations need not mean 80% more children; but the rows are built and labelled as counts of children drawn from the children with the illness, and the note on E30 reasons about 'the children newly getting treatment', so the model does treat them as distinct children. I also checked the notes on the inputs: the 63% and 75% baseline rates come from DHS and the percentage increases from the trial's facility data, two sources that were never reconciled; E12 says the author was unsure of the malaria rate. That is why I give medium, not high: the impossible count is certain, but it arises from combining two inputs, and whether the fault is in the formula (no cap), in the baseline treatment rates, or in applying a rise in consultations to children is a question the workbook cannot answer. The proposed cap is the most conservative repair that keeps both inputs, and its effect is an upper bound on what a correction would do.",
+  "impact_check": "My own recalc.py run with the three caps (B36 = MIN(B35*B22,B34-B35), B43 = MIN(B42*B21,B41-B42), B50 = MIN(B49*B20,B48-B49)): B36 9434.88 -> 6926.4, B43 unchanged at 220.8, B50 54672.84 -> 42780, B61 4641.933076 -> 3547.63206 (-23.6%), B62 382.266959 -> 293.704866 (-23.2%), B88 3.374445595 -> 2.590457072 (-23.2%).",
+  "evidence": [
+    {"cell": "DMI childhood mortality!B34", "value": 18720},
+    {"cell": "DMI childhood mortality!B35", "value": 11793.6},
+    {"cell": "DMI childhood mortality!B36", "formula": "=B35*(B22)"},
+    {"cell": "DMI childhood mortality!B36", "value": 9434.88},
+    {"cell": "DMI childhood mortality!B48", "value": 171120},
+    {"cell": "DMI childhood mortality!B49", "value": 128340},
+    {"cell": "DMI childhood mortality!B50", "value": 54672.84}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

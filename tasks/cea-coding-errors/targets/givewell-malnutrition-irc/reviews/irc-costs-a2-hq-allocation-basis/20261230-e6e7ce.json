@@ -1,0 +1,20 @@
+{
+  "finding": "irc-costs-a2-hq-allocation-basis",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A2 describes row 2 as the country and HQ budget with HQ 'allocated proportionally to country budget'. I read how the HQ line is actually divided in each block of the pasted budgets. Column G gives each country a fixed share of the HQ total taken from column F, headed '% HQ LOE' (level of effort): 20% Niger, 25% Burkina Faso, 20% Somalia, 15% Chad and 20% DRC in both the three-month and the year-4 blocks (G8 is =F8*$D$7, G18 is =$D$17*F18). I computed what shares proportional to the country budgets would be from column D: 22.2%, 22.8%, 16.2%, 17.5% and 21.3% in the three-month block and 24.3%, 22.8%, 16.8%, 17.1% and 19.0% in year 4. They differ from the fixed shares, they differ between the two blocks while the LOE shares do not, and the ordering is not even preserved (Niger has the largest budget in year 4 and gets less HQ cost than Burkina Faso). So the rule applied is the grantee's level-of-effort split, not proportionality to budget, and the label describes a different rule. I looked for a note explaining A2 and found none. I considered whether this is only loose wording: the two rules give similar numbers, which is why I hold it at medium, but they are not the same, and for Somalia the difference is not trivial (see impact_check). The formulas are untouched by the finding, rightly: the split is the grantee's and the model uses it as given.",
+  "impact_check": "The label is text and changes no number. To size the gap between the rule stated and the rule applied, I set Somalia's two HQ allocations to the proportional rule in recalc.py (G10 = D10/SUM($D$8:$D$12)*$D$7 and G20 = D20/SUM($D$18:$D$22)*$D$17): 'IRC Costs'!D2 1226063.52 -> 1194671.37 (-2.56%). That is a comparison, not a proposed change.",
+  "evidence": [
+    {"cell": "IRC Costs!A2", "value": "Total one-year country and HQ budget (allocated proportionally to country budget), USD"},
+    {"cell": "IRC Costs!F5", "value": "% HQ LOE"},
+    {"cell": "IRC Costs!G8", "formula": "=F8*$D$7"},
+    {"cell": "IRC Costs!F8", "value": 0.2},
+    {"cell": "IRC Costs!F10", "value": 0.2},
+    {"cell": "IRC Costs!D8", "value": 288664},
+    {"cell": "IRC Costs!D10", "value": 210411}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
