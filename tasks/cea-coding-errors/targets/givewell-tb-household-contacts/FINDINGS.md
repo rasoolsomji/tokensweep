@@ -8,6 +8,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
+| Confirmed once | small | `Full CEA!C263:D263, Full CEA!C266:D266` | [When another funder would run only half the program, row 266 credits the benefits of the remaining half without charging any of its downstream costs, and row 263 has the same omission for partial government replacement.](#full-cea-c263-partial-replacement-omits-costs) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Additional benefits!B21:G22` | [The 2027–32 coverage ceilings stay fixed at 72% even when the assumed maximum government initiation rate that defines them changes.](#additional-benefits-b21-fixed-initiation-ceiling) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Full CEA!B76:D77, Full CEA!B79:D80` | [Both states use the pilot-wide conditional screening probabilities, so when their prevalence or screen-positive rates differ the state counts in rows 89–95 no longer reproduce their own inputs.](#full-cea-b76-pooled-screening-applied-to-states) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Full CEA!C15:D16, Full CEA!C18:D20, Full CEA!C23:D23` | [Changing the two TPT funding shares leaves all costs with the implementer, and even entering other payers' costs directly omits them from the all-actor TPT total.](#full-cea-c15-funding-shares-unused) | 1 confirm, 0 refute, 0 unclear |
@@ -15,7 +16,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Full CEA!C44:D44` | [In 'Cost per child reached, excl. implementer non-commodity costs', the pilot total (B44) adds the net facility-based costs in row 31 to the numerator and the two state columns (C44, D44) leave them out, so the combined ](#full-cea-c44-state-columns-omit-facility-costs) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Full CEA!E38` | [The E38 note equates 20% of implementer non-commodity cost to about a quarter of total non-commodity costs, but the government share of that total is one sixth.](#full-cea-e38-government-share-of-total) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Full CEA!C196:D196` | [The sense-check 'Deaths averted per year as % of counterfactual under-5 deaths due to TB' divides by half of row 174, which is only one of the three groups of counterfactual deaths and is already an annual figure, so it ](#full-cea-c196-sense-check-divides-by-one-component) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Full CEA!C263:D263, Full CEA!C266:D266` | [When another funder would run only half the program, row 266 credits the benefits of the remaining half without charging any of its downstream costs, and row 263 has the same omission for partial government replacement.](#full-cea-c263-partial-replacement-omits-costs) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -24,6 +24,41 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Disputed | none | `Full CEA!A43` | [The label describes total TPT cost as a share of total intervention cost, but the numerator is implementer and international TPT purchases and the denominator is implementer spending plus those international purchases.](#full-cea-a43-tpt-share-scope) | 0 confirm, 1 refute, 0 unclear |
 
 ---
+
+### full-cea-c263-partial-replacement-omits-costs
+
+**Confirmed once** · category `logic-slip` · impact `small` · author confidence `medium` · cells `Full CEA!C263:D263, Full CEA!C266:D266`
+
+**Claim.** When another funder would run only half the program, row 266 credits the benefits of the remaining half without charging any of its downstream costs, and row 263 has the same omission for partial government replacement.
+
+**Evidence.**
+
+- `Full CEA!A256`: `value 'What fraction of the program would still happen?'`
+- `Full CEA!B252`: `value 0`
+- `Full CEA!B253`: `value 0.1`
+- `Full CEA!B254`: `=100%-B252-B253`
+- `Full CEA!B257`: `value 1`
+- `Full CEA!B258`: `value 0.5`
+- `Full CEA!E258`: `value 'Guess based on impression that the relevant funders typically fund smaller-scale pilots than what we have modelled here'`
+- `Full CEA!B259`: `value 0`
+- `Full CEA!C263`: `=C41*C257*(C249-C242/100000)`
+- `Full CEA!C266`: `=C41*C258*(C248-C242/100000)`
+- `Full CEA!C267`: `=C266*C253`
+- `Full CEA!C269`: `=(C20-C21+C33+C38)*C249`
+- `Full CEA!C270`: `=(C19+C34)*C248`
+- `Full CEA!C271`: `=sum(C269:C270)*-1`
+- `Full CEA!C272`: `=C271*C254`
+- `Full CEA!C274`: `=C240+C264+C267+C272`
+
+**Expected.** Apply the replacement adjustment to the fraction that would happen anyway, and the unfunded adjustment in row 271 to the remainder.
+
+**Explanation.** E258 describes a smaller pilot. The implementer grant thus causes half of the program in that scenario. Row 266 removes the benefit of the half that would happen anyway and credits the other funder's alternative use of the money. The only charge for extra tests, drugs and worker time is in row 272, weighted by the probability of no replacement at all. The unfinanced half of the pilot scenario escapes that charge. The distinction is visible even without choosing a scaling rule. With B253=1 and B258=0 no program would occur otherwise, yet B276 is 7.913699368, the unadjusted result. With B253=0 the same absence of a program gives 7.719071286. E271 describes spending caused by the program, and rows 269–270 include incremental treatment costs. No note says a smaller pilot would incur all these costs regardless of how small it is. The proposed interpolation assumes proportional costs, following how row 266 already scales program benefits and replacement funding. Row 263 is unaffected at today's full government replacement.
+
+**Impact basis.** Recalc adding the residual share of row 271 to both replacement rows gives B266 -48527.85 to -51384.03, B274 222273.52 to 221987.90, B276:D276 7.57319/8.05699/7.30142 to 7.56346/8.04485/7.29304 and B281:D281 $5173.23/$4861.62/$5366.46 to $5179.89/$4868.96/$5372.63. The largest change is 0.151%. As a cross-check, using the unchanged formulas with 5% probability of full replacement instead of 10% probability of half replacement leaves B267 unchanged and reproduces exactly those corrected totals. With zero replacement scale the proposed formulas return 7.719071286 in both tests.
+
+**Proposed fix.** `Full CEA!C263:D263` → `=C41*C257*(C249-C242/100000)+(1-C257)*C271`; `Full CEA!C266:D266` → `=C41*C258*(C248-C242/100000)+(1-C258)*C271`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Read 'Full CEA' rows 240 to 276. The block has three counterfactuals. Where another funder would step in (rows 263 and 266), the change in value is the implementer's cost times the share of the program that would still happen times the gap between the other funder's value per dollar and the program's. Where nobody would (rows 269 to 271), the grant is charged for the government and Global Fund spending it draws in downstream, per the note on E271. Row 258 says other international funders would run only half the program. For that half, row 266 is right. For the other half the grant is the reason the program exists, exactly as in the unfunded case, yet nothing charges it the downstream costs: row 272 weights that charge by the probability of the unfunded scenario alone. The finding's consistency test shows the gap without needing any view on scaling, and I reproduced it: two ways of saying 'no program without the grant' give different answers, 7.913699368 when scenario 2 is certain but covers 0% of the program (B253 = 1, B258 = 0) and 7.719071286 when scenario 3 is certain (B253 = 0). The first is simply the result before any leverage adjustment, so the downstream costs have dropped out. I agree this is a slip in the logic and that weighting row 271 by the uncovered share is the natural repair. Confidence is medium because the block is a simplified form of GiveWell's usual leverage and funging layout and the authors may have accepted the approximation knowingly; I reached the same view on the same construction in another model earlier in this session.
 
 ### additional-benefits-b21-fixed-initiation-ceiling
 
@@ -234,39 +269,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Full CEA!C196` → `=C195/C177`; `Full CEA!D196` → `=D195/D177`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently from Bihar's 123% check. Row 174 starts with the year-one number of household contacts in row 60 and counts existing disease without treatment. Only row 195 needs the division by two to annualize program deaths averted. More importantly, the numerator includes prevention of disease after infection through 182:185 and 187. The comparator excludes the corresponding deaths in 175 and 176. The target-district total in 177 covers all three pathways and is the closest internal denominator. It retains the simplifying treatment-success assumption stated there, so this remains an approximate comparison. I agree on the repair. The displayed percentages themselves change today, so I would distinguish this from a text-only edit.
-
-### full-cea-c263-partial-replacement-omits-costs
-
-**Unreviewed** · category `logic-slip` · impact `small` · author confidence `medium` · cells `Full CEA!C263:D263, Full CEA!C266:D266`
-
-**Claim.** When another funder would run only half the program, row 266 credits the benefits of the remaining half without charging any of its downstream costs, and row 263 has the same omission for partial government replacement.
-
-**Evidence.**
-
-- `Full CEA!A256`: `value 'What fraction of the program would still happen?'`
-- `Full CEA!B252`: `value 0`
-- `Full CEA!B253`: `value 0.1`
-- `Full CEA!B254`: `=100%-B252-B253`
-- `Full CEA!B257`: `value 1`
-- `Full CEA!B258`: `value 0.5`
-- `Full CEA!E258`: `value 'Guess based on impression that the relevant funders typically fund smaller-scale pilots than what we have modelled here'`
-- `Full CEA!B259`: `value 0`
-- `Full CEA!C263`: `=C41*C257*(C249-C242/100000)`
-- `Full CEA!C266`: `=C41*C258*(C248-C242/100000)`
-- `Full CEA!C267`: `=C266*C253`
-- `Full CEA!C269`: `=(C20-C21+C33+C38)*C249`
-- `Full CEA!C270`: `=(C19+C34)*C248`
-- `Full CEA!C271`: `=sum(C269:C270)*-1`
-- `Full CEA!C272`: `=C271*C254`
-- `Full CEA!C274`: `=C240+C264+C267+C272`
-
-**Expected.** Apply the replacement adjustment to the fraction that would happen anyway, and the unfunded adjustment in row 271 to the remainder.
-
-**Explanation.** E258 describes a smaller pilot. The implementer grant thus causes half of the program in that scenario. Row 266 removes the benefit of the half that would happen anyway and credits the other funder's alternative use of the money. The only charge for extra tests, drugs and worker time is in row 272, weighted by the probability of no replacement at all. The unfinanced half of the pilot scenario escapes that charge. The distinction is visible even without choosing a scaling rule. With B253=1 and B258=0 no program would occur otherwise, yet B276 is 7.913699368, the unadjusted result. With B253=0 the same absence of a program gives 7.719071286. E271 describes spending caused by the program, and rows 269–270 include incremental treatment costs. No note says a smaller pilot would incur all these costs regardless of how small it is. The proposed interpolation assumes proportional costs, following how row 266 already scales program benefits and replacement funding. Row 263 is unaffected at today's full government replacement.
-
-**Impact basis.** Recalc adding the residual share of row 271 to both replacement rows gives B266 -48527.85 to -51384.03, B274 222273.52 to 221987.90, B276:D276 7.57319/8.05699/7.30142 to 7.56346/8.04485/7.29304 and B281:D281 $5173.23/$4861.62/$5366.46 to $5179.89/$4868.96/$5372.63. The largest change is 0.151%. As a cross-check, using the unchanged formulas with 5% probability of full replacement instead of 10% probability of half replacement leaves B267 unchanged and reproduces exactly those corrected totals. With zero replacement scale the proposed formulas return 7.719071286 in both tests.
-
-**Proposed fix.** `Full CEA!C263:D263` → `=C41*C257*(C249-C242/100000)+(1-C257)*C271`; `Full CEA!C266:D266` → `=C41*C258*(C248-C242/100000)+(1-C258)*C271`
 
 ### full-cea-a43-tpt-share-scope
 
