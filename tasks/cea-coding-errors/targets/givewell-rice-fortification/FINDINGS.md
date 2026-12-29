@@ -19,6 +19,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Effect on iron intake!B28` | [The rice entitlement sense-check multiplies the 2 kg per head of the RKSY-II scheme by the combined beneficiaries of both RKSY schemes (NI Cost!R86) instead of RKSY-II's own (P86), although RKSY-I's beneficiaries are alr](#effect-on-iron-intake-b28-second-scheme-reads-combined-total) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation CEA!B23, Iron fortification CEA!B35` | [Both inflammation notes say halving exposure gives 1.5 times the benefit, but the two models' 20% coefficients give 1.2 times the benefit in that example.](#iron-supplementation-cea-b23-half-exposure-multiplier) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation CEA!B24` | [The B24 note says the program inflammation index weights separate under- and over-15 ratings, but D24 copies the cited analysis's single India under-20 score of 2/9.](#iron-supplementation-cea-b24-obsolete-age-weighting) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Iron supplementation CEA!B34` | [B34 describes anemia YLDs averted by fortification at all ages, but D34 combines the under-20 anemia rate with the number consuming supplements and the adjusted supplementation effect.](#iron-supplementation-cea-b34-all-ages-fortification) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `NI Cost!T87` | [The total under the West Bengal ration-card table adds every 'Beneficiaries' column of the totals row, including the three subtotal columns, so most people are counted two or three times: it shows 231.5 million where the](#ni-cost-t87-total-adds-subtotals-to-components) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `VOI!A7` | [A7 labels other Indian states' funding in millions of dollars even though B7 reports the entire $6,780,222 in dollars.](#voi-a7-dollars-labeled-millions) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Effect on iron intake!G10:G11` | [The notes on G10 and G11 both say that five feeding days per week are assumed, while the calculations use specific feeding-day counts over the trials and give 4.76 and 5.14 days per week.](#effect-on-iron-intake-g10-feeding-frequency-notes) | 1 confirm, 0 refute, 0 unclear |
@@ -26,7 +27,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Iron supplementation trials!K1` | [The heading of column K says the iron-deficiency share of anemia is for 'all ages', but every formula in the column takes the share for the trial's own age group from column G (5 to 14 or 5 to 9).](#iron-supplementation-trials-k1-all-ages-heading) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `NI EV!B34` | [The share of the study population drinking tea with rice meals gives the five trials other than Ara 2019 the share of children who drink tea 'with or without meals' (row 25, 10%), although the note says tea was consumed ](#ni-ev-b34-study-tea-share-counts-all-tea) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Effect on iron intake!I1` | [The I1 note justifies weekly comparisons by saying the shortest study lasted 5.5 months, although the included Hardinsyah study has only four months in H12.](#effect-on-iron-intake-i1-shortest-duration-note) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Iron supplementation CEA!B34` | [B34 describes anemia YLDs averted by fortification at all ages, but D34 combines the under-20 anemia rate with the number consuming supplements and the adjusted supplementation effect.](#iron-supplementation-cea-b34-all-ages-fortification) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -358,6 +358,30 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** The note on B24 says the programme's inflammation index was obtained 'using inflammation exposure index ratings for India, weighted by % of program beneficiaries that are under and over 15 years old'. D24 is not a weighted figure. It is a typed 0.2222, and whence.py finds it at full precision in the cited inflammation index workbook (sources/1cP3p100N3, 'Inflammation index program cont'!L2), where it is the rating for one stratum, India 'Under 20': 2 points out of a possible 9. That workbook has only two Indian strata, under 20 and 20 and above, and no split at age 15. The two rows that hold the weights the note speaks of, D21 and D22 (shares of beneficiaries under and over 15), are computed just above but trace.py shows they lead nowhere: D21 is read only by D22 and D22 by nothing. So the tab contains the ingredients of the calculation the note describes, unconnected, beside a value that was taken straight from the source instead. I also tried the note's calculation with the only age-specific ratings the workbook has (NI EV!B16 and B17 weighted by D21 and D22): it gives 0.206, not 0.222, so the value is not a rounded form of what the note describes. The remaining question is which side is out of date. The tablet model concerns people under 20 (rows 14 and 18 filter on 'Under 20'), which the source's under-20 rating fits exactly, so I agree with the finding that the value is the considered side and the note describes an earlier construction; that is why the filing changes no number. I hold this at medium because the opposite is possible (a weighted formula overwritten by a pasted value), in which case D26 would differ slightly; the workbook cannot exclude it.
 
+### iron-supplementation-cea-b34-all-ages-fortification
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Iron supplementation CEA!B34`
+
+**Claim.** B34 describes anemia YLDs averted by fortification at all ages, but D34 combines the under-20 anemia rate with the number consuming supplements and the adjusted supplementation effect.
+
+**Evidence.**
+
+- `Iron supplementation CEA!B11`: `value 'Number of individuals consuming IFA supplements per year'`
+- `Iron supplementation CEA!B14`: `value 'Annual anemia years lived with disability (YLDs) per 100,000 people, <20 year-olds'`
+- `Iron supplementation CEA!B33`: `value 'Adjusted reduction in anemia from iron supplementation'`
+- `Iron supplementation CEA!B34`: `value 'Annual anemia YLDs (all ages) averted by iron fortification'`
+- `Iron supplementation CEA!D34`: `=D14*(D11/100000)*D33`
+- `Iron supplementation CEA!D36`: `=D34*D35`
+- `Iron fortification CEA!B50`: `value 'Annual anemia YLDs (all ages) averted by iron fortification'`
+
+**Expected.** Annual anemia YLDs averted by iron supplementation among people under 20.
+
+**Explanation.** D14 filters the India rate to Under 20. D11 is a count of IFA supplement consumers and D33 is the adjusted effect of supplementation. Multiplying these three inputs and scaling the rate cannot give the all-ages fortification result. The separate fortification calculation at row 50 has precisely the same wording and actually starts with all-ages data. Although the full model uses the supplementation effect for comparison, that link comes from D33, before this YLD calculation.
+
+**Impact basis.** recalc.py with corrected B34 text leaves D34 at 20713.32702, D36 at 47640.65215 and Iron fortification CEA E144:F144 at 10.85196934 and 10.83129203.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** B34 is labelled 'Annual anemia YLDs (all ages) averted by iron fortification'. The formula beside it, D34, is =D14*(D11/100000)*D33, and each of its three inputs says something different from the label. D14 is the anemia burden 'per 100,000 people, <20 year-olds' (its formula filters the GBD table on 'Under 20'), not all ages. D11 is the 'Number of individuals consuming IFA supplements per year', and D33 is the 'Adjusted reduction in anemia from iron supplementation': both are about iron tablets, which is what this tab models, not about fortified food. So the number is anemia YLDs averted by supplementation among people under 20, and the label is wrong on both counts. Its origin is plain: 'Iron fortification CEA'!B50 carries the identical text, where it is accurate (that row multiplies an all-ages burden by the people reached by fortified rice and the fortification effect). The label was carried over when the supplementation tab was built on the fortification tab's layout. I looked for a sense in which the label could stand, since the full model does use this tab to scale tablet results down to fortified food; but that link runs through D33 and D29, the effect sizes, not through this row, which feeds only D36 on its own tab. The formula is right for what the tab is doing, so only the label needs to change, and no number moves.
+
 ### ni-cost-t87-total-adds-subtotals-to-components
 
 **Confirmed once** · category `double-count` · impact `none` · author confidence `high` · cells `NI Cost!T87`
@@ -573,26 +597,4 @@ filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=""All causes"", '
 **Explanation.** The note says that only accumulation beyond 5.5 months could make the weekly comparisons invalid. Row 12 is part of the weighted analysis, has weight 16.4% and has duration four months. Even resolving H9 as six months per K9, the durations are 6, 8, 6, 4, 6 and 12. No exclusion removes row 12. This concerns the stated evidence for the assumption, without taking a position on the true response curve.
 
 **Impact basis.** Updating the note changes no quantities. Even replacing H9 with 6 in recalc.py keeps L15 at 14.19113809 and full E144/F144 at 10.85196934 and 10.83129203. The weekly formula uses frequency, with no duration term.
-
-### iron-supplementation-cea-b34-all-ages-fortification
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Iron supplementation CEA!B34`
-
-**Claim.** B34 describes anemia YLDs averted by fortification at all ages, but D34 combines the under-20 anemia rate with the number consuming supplements and the adjusted supplementation effect.
-
-**Evidence.**
-
-- `Iron supplementation CEA!B11`: `value 'Number of individuals consuming IFA supplements per year'`
-- `Iron supplementation CEA!B14`: `value 'Annual anemia years lived with disability (YLDs) per 100,000 people, <20 year-olds'`
-- `Iron supplementation CEA!B33`: `value 'Adjusted reduction in anemia from iron supplementation'`
-- `Iron supplementation CEA!B34`: `value 'Annual anemia YLDs (all ages) averted by iron fortification'`
-- `Iron supplementation CEA!D34`: `=D14*(D11/100000)*D33`
-- `Iron supplementation CEA!D36`: `=D34*D35`
-- `Iron fortification CEA!B50`: `value 'Annual anemia YLDs (all ages) averted by iron fortification'`
-
-**Expected.** Annual anemia YLDs averted by iron supplementation among people under 20.
-
-**Explanation.** D14 filters the India rate to Under 20. D11 is a count of IFA supplement consumers and D33 is the adjusted effect of supplementation. Multiplying these three inputs and scaling the rate cannot give the all-ages fortification result. The separate fortification calculation at row 50 has precisely the same wording and actually starts with all-ages data. Although the full model uses the supplementation effect for comparison, that link comes from D33, before this YLD calculation.
-
-**Impact basis.** recalc.py with corrected B34 text leaves D34 at 20713.32702, D36 at 47640.65215 and Iron fortification CEA E144:F144 at 10.85196934 and 10.83129203.
 

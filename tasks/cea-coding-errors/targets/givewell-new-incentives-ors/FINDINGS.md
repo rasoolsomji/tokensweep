@@ -10,11 +10,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | large | `ORS Main CEA!R110:AU110` | [For the 30 prospective-state columns, the deaths expected among newly treated children are worked out with the average child's risk of dying (row 98) instead of the untreated child's risk (row 99) that the nine current-s](#ors-main-cea-r110-prospective-states-average-risk) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `ORS Inputs!K48` | [ORS Inputs!K48 (Jigawa, late neonatal rotavirus deaths) filters the GBD table on "Early Neonatal" where every other state in row 48 filters on "Late Neonatal", so Jigawa's late neonatal figure repeats its early neonatal ](#ors-inputs-k48-reads-early-neonatal) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `ORS Main CEA!H198:H199, ORS Main CEA!H195, ORS Inputs!H139:H` | [ORS Main CEA!H198, H199 and H195 are typed copies of three leverage and funging inputs that ORS Inputs carries in H139, H140 and H136, instead of reading them as the neighbouring rows 188, 189, 193 and 194 do, so nothing](#ors-main-cea-h198-typed-copy-of-inputs) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `ORS Moral weights!P7, ORS Moral weights!D6` | [P7, the '<1 year' row of the pasted deaths table, is =SUM(P4:P6), which adds the Under 5 total (P4) to the early and late neonatal deaths, giving 102,408 deaths under age one against 97,593 under age five; D6 then derive](#ors-moral-weights-p7-sum-includes-under-5) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `ORS Main CEA!I204:AU204, ORS Main CEA!I214:AU214` | [Rows 204 and 214 multiply the value of the spending another funder would shift to the program by the 'proportion of the program that would still occur' (H193, H194) a second time, although rows 203 and 213 have already s](#ors-main-cea-i204-proportion-applied-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `GBD estimates_ORS!B2` | [B2 calls the B:I table probability of death under age one, although its ratios describe how recorded deaths are distributed by age or cause.](#gbd-estimates-ors-b2-death-share-heading) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `ORS Main CEA!H55:H56, ORS Main CEA!H58:H59, ORS Inputs!H77:H` | [ORS Main CEA!H55, H56, H58 and H59 hold their own typed copies of the four Wagner et al. inputs that ORS Inputs!H77:H80 carry, instead of reading them as the rows just above do, so nothing reads ORS Inputs!H77:H80, and t](#ors-main-cea-h55-typed-copies-of-inputs) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `ORS Main CEA!H198:H199, ORS Main CEA!H195, ORS Inputs!H139:H` | [ORS Main CEA!H198, H199 and H195 are typed copies of three leverage and funging inputs that ORS Inputs carries in H139, H140 and H136, instead of reading them as the neighbouring rows 188, 189, 193 and 194 do, so nothing](#ors-main-cea-h198-typed-copy-of-inputs) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `ORS Main CEA!I266:AU266, ORS Main CEA!I271:AU271` | [In the two rows labelled 'Total supplemental grantee-level adjustment', the state columns read row 226, a leverage and funging row ('Value lost by shifting spending ...'), instead of the grantee-level adjustment row, so ](#ors-main-cea-i266-reads-leverage-row) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -78,6 +78,37 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `ORS Inputs!K48` → `=FILTER('GBD estimates_ORS'!$BS$3:$BS$193,'GBD estimates_ORS'!$BL$3:$BL$193=K$3,'GBD estimates_ORS'!$BO$3:$BO$193="Late Neonatal")`
 
 > **Review (gpt-6): confirmed, high confidence.** I matched each state's three neonatal/post-neonatal entries to the pasted table by location, age and rotavirus. All 190 records in the relevant block have rotavirus as the cause. The only discrepancy was K48. Its recovered FILTER specifies the same age as K47, and the cached value matches the early record, ruling out a display artifact. Jigawa has a separate late record in the same year and metric. K85 carries the duplicate into K87's sum of distinct age bands.
+
+### ors-main-cea-h198-typed-copy-of-inputs
+
+**Confirmed once** · category `hardcoded-value` · impact `small` · author confidence `high` · cells `ORS Main CEA!H198:H199, ORS Main CEA!H195, ORS Inputs!H139:H140, ORS Inputs!H136`
+
+**Claim.** ORS Main CEA!H198, H199 and H195 are typed copies of three leverage and funging inputs that ORS Inputs carries in H139, H140 and H136, instead of reading them as the neighbouring rows 188, 189, 193 and 194 do, so nothing reads those three inputs, and one pair disagrees: the model uses 0.005071 for the value of government spending (H198) where the inputs tab, with its source, says 0.005057 (H139).
+
+**Evidence.**
+
+- `ORS Main CEA!H198`: `value 0.005071`
+- `ORS Inputs!H139`: `value 0.005057`
+- `ORS Main CEA!H199`: `value 0.0154`
+- `ORS Inputs!H140`: `value 0.0154`
+- `ORS Main CEA!H195`: `value 0`
+- `ORS Inputs!H136`: `value 0`
+- `ORS Main CEA!H193`: `='ORS Inputs'!H134`
+- `ORS Main CEA!H194`: `='ORS Inputs'!H135`
+- `ORS Main CEA!I205`: `=I203*$H198`
+- `ORS Main CEA!I215`: `=I213*$H199`
+- `Value of counterfactual spendin!F49`: `value 0.00505715056`
+- `Value of counterfactual spendin!B42`: `value 0.005071038557`
+
+**Expected.** H198, H199 and H195 should read 'ORS Inputs'!H139, H140 and H136, like the other inputs of this block, so that the value of government spending in use is the one the inputs tab documents (0.005057) and a change on the inputs tab reaches the model.
+
+**Explanation.** ORS Inputs has a block 'Leverage and funging adjustment' (rows 127 to 141) that mirrors the Main CEA's block: scenario probabilities (rows 130, 131), proportion of the program that would still occur (rows 134 to 136) and 'Counterfactual value of spending from other actors' (rows 139 to 141), each with a source in column AW. ORS Main CEA reads the first four of these (rows 188 and 189 read rows 130 and 131; H193 and H194 read H134 and H135). The next line of the same sub-block, H195 ('Scenario 3: Distributions would go unfunded'), is a typed 0, and the two counterfactual values just below it, H198 ('Counterfactual value per dollar spent by domestic governments') and H199 ('Counterfactual value per dollar spent by The Global Fund'), are typed as well. trace.py shows that no cell reads ORS Inputs!H136, H139 or H140, and that H198 and H199 are what rows 205 and 215 use. Two of the three pairs are equal today. The third is not: H198 is 0.005071, ORS Inputs!H139 ('Counterfactual value per dollar spent by domestic governments on immunization programs') is 0.005057. whence.py shows where each came from: 0.005057 matches the analysis that ORS Inputs!AX139 links (source 1zl2r2tHhz, F49, 0.00505715056, which is also the value in the vaccination model, source 1QMxEUilbd, Inputs!H321), while 0.005071 matches the older 2023 version of the same figure (source 18ROI6dRdK, 'Value of counterfactual spendin'!B42, 0.005071038557; both cells are labelled as the counterfactual value of government spending on malaria, VAS and immunization programs, and both are an 80%/10%/10% blend of the value of government health, education and social security spending). So neither is a typing slip; the model's own inputs tab holds the current, sourced figure and the calculation uses an older copy of it. The difference is 0.28%, more than a rounding or a small source revision, and it is the inputs-tab value that is cited. I do not claim the typed copies are wrong in themselves, only that these three cells were evidently meant to be fed from the inputs tab, as the rest of the block is, and are not. Unused rows elsewhere on ORS Inputs are labelled '(not currently used)' (rows 60 to 62, 64, 65); these are not. ORS Inputs!H141 (value per dollar spent by Gavi, 0.007) is also read by nothing, but the Main CEA has no Gavi row, so I leave it out. H195 is read by nothing either (Scenario 3's amounts in rows 224 and 225 are =0), so linking it changes no result; it is included because it is the same omission in the same block. This is the same kind of slip as the finding ors-main-cea-h55-typed-copies-of-inputs, on a different block of rows; I read that finding only after I had reached these cells.
+
+**Impact basis.** recalc.py with H198 =='ORS Inputs'!H139: H198 0.005071 -> 0.005057 (-0.276%); I253 35.81393208 -> 35.81351479 (-0.00117%), AE253 2.243882764 -> 2.243465477 (-0.0186%), I261 22.28192038 -> 22.28189483 (-0.000115%), AE261 1.517437204 -> 1.517411648 (-0.00168%). In a run with all three cells linked, watching I253:AU253, AE253 (FCT, the lowest multiple) was the largest relative change at -0.0186%, then AA253 at -0.015%; linking H199 and H195 added nothing to the H198 effect (I261 again -> 22.28189483), since those pairs are equal. A later revision of ORS Inputs!H139 or H140 would not reach the results at all.
+
+**Proposed fix.** `ORS Main CEA!H198` → `='ORS Inputs'!H139`; `ORS Main CEA!H199` → `='ORS Inputs'!H140`; `ORS Main CEA!H195` → `='ORS Inputs'!H136`
+
+> **Review (gpt-6): confirmed, medium confidence.** The main issue is H198. I matched 0.005071 to the 2023 B42 and 0.005057 to the linked F49, both using the same 80/10/10 mix. The difference in scope suggested by the shorter label is not borne out in the two source rows. AX139 identifies the latter estimate and trace.py finds no consumers of H139 while H198 feeds the 39 state calculations in row 205. H199 does have an independent source note, but its cited B44 and the inputs source F47 both give 0.015433, so linking them preserves the intended rounding. H195 is descriptive with no readers. I would fix the drift in the live rate, without inferring a separate numerical error from these two matching pairs.
 
 ### ors-moral-weights-p7-sum-includes-under-5
 
@@ -206,35 +237,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Depends on which share is meant. If the Main CEA's 60.5% is meant, no result changes today and the slip is latent: recalc.py with ORS Inputs!H80 set to -0.4 leaves ORS Main CEA!H59, H60, I253 and I261 unchanged (-0.5, 0.2344943468, 35.81393208, 22.28192038), whereas with H56, H58 and H59 linked as proposed (which by itself changes nothing) the same edit gives H60 0.2344943468 -> 0.2813932161, I253 35.81393208 -> 42.80878407 (+19.5%) and I261 22.28192038 -> 22.71030909 (+1.92%). If the inputs tab's 70.1% is meant, recalc.py with H55 set to ='ORS Inputs'!H77 gives H57 0.2490082645 -> 0.07796005706, H60 0.2344943468 -> 0.2023809983, and row 253 falls in every column, by between 8.57% (AE253 2.243882764 -> 2.051580024) and 13.4% (I253 35.81393208 -> 31.02430447; Q253 45.19786652 -> 39.12313519); row 261 falls by between 0.776% (AE261 1.517437204 -> 1.505659925) and 3.58% (W261 4.079548625 -> 3.933629336).
 
 **Proposed fix.** `ORS Main CEA!H56` → `='ORS Inputs'!H78`; `ORS Main CEA!H58` → `='ORS Inputs'!H79`; `ORS Main CEA!H59` → `='ORS Inputs'!H80`
-
-### ors-main-cea-h198-typed-copy-of-inputs
-
-**Unreviewed** · category `hardcoded-value` · impact `small` · author confidence `high` · cells `ORS Main CEA!H198:H199, ORS Main CEA!H195, ORS Inputs!H139:H140, ORS Inputs!H136`
-
-**Claim.** ORS Main CEA!H198, H199 and H195 are typed copies of three leverage and funging inputs that ORS Inputs carries in H139, H140 and H136, instead of reading them as the neighbouring rows 188, 189, 193 and 194 do, so nothing reads those three inputs, and one pair disagrees: the model uses 0.005071 for the value of government spending (H198) where the inputs tab, with its source, says 0.005057 (H139).
-
-**Evidence.**
-
-- `ORS Main CEA!H198`: `value 0.005071`
-- `ORS Inputs!H139`: `value 0.005057`
-- `ORS Main CEA!H199`: `value 0.0154`
-- `ORS Inputs!H140`: `value 0.0154`
-- `ORS Main CEA!H195`: `value 0`
-- `ORS Inputs!H136`: `value 0`
-- `ORS Main CEA!H193`: `='ORS Inputs'!H134`
-- `ORS Main CEA!H194`: `='ORS Inputs'!H135`
-- `ORS Main CEA!I205`: `=I203*$H198`
-- `ORS Main CEA!I215`: `=I213*$H199`
-- `Value of counterfactual spendin!F49`: `value 0.00505715056`
-- `Value of counterfactual spendin!B42`: `value 0.005071038557`
-
-**Expected.** H198, H199 and H195 should read 'ORS Inputs'!H139, H140 and H136, like the other inputs of this block, so that the value of government spending in use is the one the inputs tab documents (0.005057) and a change on the inputs tab reaches the model.
-
-**Explanation.** ORS Inputs has a block 'Leverage and funging adjustment' (rows 127 to 141) that mirrors the Main CEA's block: scenario probabilities (rows 130, 131), proportion of the program that would still occur (rows 134 to 136) and 'Counterfactual value of spending from other actors' (rows 139 to 141), each with a source in column AW. ORS Main CEA reads the first four of these (rows 188 and 189 read rows 130 and 131; H193 and H194 read H134 and H135). The next line of the same sub-block, H195 ('Scenario 3: Distributions would go unfunded'), is a typed 0, and the two counterfactual values just below it, H198 ('Counterfactual value per dollar spent by domestic governments') and H199 ('Counterfactual value per dollar spent by The Global Fund'), are typed as well. trace.py shows that no cell reads ORS Inputs!H136, H139 or H140, and that H198 and H199 are what rows 205 and 215 use. Two of the three pairs are equal today. The third is not: H198 is 0.005071, ORS Inputs!H139 ('Counterfactual value per dollar spent by domestic governments on immunization programs') is 0.005057. whence.py shows where each came from: 0.005057 matches the analysis that ORS Inputs!AX139 links (source 1zl2r2tHhz, F49, 0.00505715056, which is also the value in the vaccination model, source 1QMxEUilbd, Inputs!H321), while 0.005071 matches the older 2023 version of the same figure (source 18ROI6dRdK, 'Value of counterfactual spendin'!B42, 0.005071038557; both cells are labelled as the counterfactual value of government spending on malaria, VAS and immunization programs, and both are an 80%/10%/10% blend of the value of government health, education and social security spending). So neither is a typing slip; the model's own inputs tab holds the current, sourced figure and the calculation uses an older copy of it. The difference is 0.28%, more than a rounding or a small source revision, and it is the inputs-tab value that is cited. I do not claim the typed copies are wrong in themselves, only that these three cells were evidently meant to be fed from the inputs tab, as the rest of the block is, and are not. Unused rows elsewhere on ORS Inputs are labelled '(not currently used)' (rows 60 to 62, 64, 65); these are not. ORS Inputs!H141 (value per dollar spent by Gavi, 0.007) is also read by nothing, but the Main CEA has no Gavi row, so I leave it out. H195 is read by nothing either (Scenario 3's amounts in rows 224 and 225 are =0), so linking it changes no result; it is included because it is the same omission in the same block. This is the same kind of slip as the finding ors-main-cea-h55-typed-copies-of-inputs, on a different block of rows; I read that finding only after I had reached these cells.
-
-**Impact basis.** recalc.py with H198 =='ORS Inputs'!H139: H198 0.005071 -> 0.005057 (-0.276%); I253 35.81393208 -> 35.81351479 (-0.00117%), AE253 2.243882764 -> 2.243465477 (-0.0186%), I261 22.28192038 -> 22.28189483 (-0.000115%), AE261 1.517437204 -> 1.517411648 (-0.00168%). In a run with all three cells linked, watching I253:AU253, AE253 (FCT, the lowest multiple) was the largest relative change at -0.0186%, then AA253 at -0.015%; linking H199 and H195 added nothing to the H198 effect (I261 again -> 22.28189483), since those pairs are equal. A later revision of ORS Inputs!H139 or H140 would not reach the results at all.
-
-**Proposed fix.** `ORS Main CEA!H198` → `='ORS Inputs'!H139`; `ORS Main CEA!H199` → `='ORS Inputs'!H140`; `ORS Main CEA!H195` → `='ORS Inputs'!H136`
 
 ### ors-main-cea-i266-reads-leverage-row
 

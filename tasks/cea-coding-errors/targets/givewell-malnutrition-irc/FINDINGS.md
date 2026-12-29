@@ -12,13 +12,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `IRC Untreated mortality!J90` | [DRC's 'untreated GAM prevalence' adds untreated MAM to the measured SAM prevalence (column D) instead of the untreated SAM prevalence (column F) that the other four countries' formulas use, so treated SAM children are co](#irc-untreated-mortality-j90-total-sam-in-untreated-gam) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `IRC Untreated mortality!C69:C73` | [The age weighting factors divide each age band's annual mortality rate by the simple average of the five bands, treating the 6-11 month band as a fifth of the 6-59 month range when it is a ninth; weighted by band width t](#irc-untreated-mortality-c69-factors-ignore-band-width) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `IRC Leverage and funging!B11:F12` | [The cost increase for children moving from government treatment to IRC averages the treatment-effect ratios over columns B to E of 'IRC Treatment effect', four of that tab's five countries; Chad, in column F, is left out](#irc-leverage-and-funging-b11-averages-omit-chad) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `IRC Leverage and funging!B15:F15` | [The government 'cost per child' in row 15 is a third of 'IRC Main CEA' row 68, which is IRC's cost per case, and row 23 multiplies it by numbers of children; with children at 85% of cases, the government spending line is](#irc-leverage-and-funging-b15-per-case-cost-times-children) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `IRC Untreated mortality!E60` | [DRC's annualized 6-11 month mortality rate is a typed 0.032, while the half-year rate above it is 0.017 and the other three countries' cells in the row are formulas that double theirs; twice 0.017 is 0.034.](#irc-untreated-mortality-e60-typed-annualized-rate) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `IRC Main CEA!F55` | [Chad's 'additional children fully vaccinated, a year' multiplies a count that its own row label dates to August 2022 to June 2023, eleven months, by the counterfactual share without scaling it to twelve months.](#irc-main-cea-f55-eleven-month-count-as-annual) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `IRC Main CEA!B77:F78` | [The two 'Percent of cost-effectiveness coming from ...' rows divide by mortality plus development value only, leaving vaccination value (row 57) out of the denominator and without a row of its own, so for Somalia the tab](#irc-main-cea-d77-shares-omit-vaccination) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Costs!A2` | [A2 says that headquarters costs are allocated in proportion to each country's budget, but the annualized amounts use the separately specified HQ level-of-effort shares in column F.](#irc-costs-a2-hq-allocation-basis) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Treatment change!A47` | [A47 describes a Y4 to Y1 comparison, but its numerators are the annualized extension targets, including Y5 in Burkina Faso, Niger and Chad.](#irc-treatment-change-a47-multiyear-target-labeled-y4) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Untreated mortality!A53` | [The note on the age-structure block says the figures are from survey microdata for Chad, Ethiopia, Mali and Nigeria, but the block's four columns are headed Chad, DRC, Burkina Faso and Niger and hold different figures fr](#irc-untreated-mortality-a53-note-names-old-countries) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `IRC Leverage and funging!B15:F15` | [The government 'cost per child' in row 15 is a third of 'IRC Main CEA' row 68, which is IRC's cost per case, and row 23 multiplies it by numbers of children; with children at 85% of cases, the government spending line is](#irc-leverage-and-funging-b15-per-case-cost-times-children) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `IRC Untreated mortality!E96` | [Banadir's SAM coverage adds 30 percentage points to the other districts' already increased coverage, although the note calls for their average baseline plus that increase.](#irc-untreated-mortality-e96-averages-adjusted-coverage) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `IRC Downside adjustment!A9` | [The A9 note describes fabricated monitoring results received by the evaluator, although row 9 covers misappropriation where monitoring results are absent and row 10 already covers false results.](#irc-downside-adjustment-a9-wrong-monitoring-scenario) | 0 confirm, 0 refute, 0 unclear |
 
@@ -152,6 +152,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `IRC Leverage and funging!B11` → `=B9*(average('IRC Treatment effect'!$B$8:$F$8)/average('IRC Treatment effect'!$B$6:$F$6)-1)`; `IRC Leverage and funging!B12` → `=B10*(average('IRC Treatment effect'!$B$9:$F$9)/average('IRC Treatment effect'!$B$7:$F$7)-1)`
 
 > **Review (gpt-6): confirmed, medium confidence.** Found independently while following the scenario 3 spending changes back through rows 23 and 24. The ratios of means in both rows end at Niger in every column, even F. Chad has a complete set of four comparable ratios and its IRC ratios are used in Main CEA F19:F20. The Somalia proxy is already included in D. The note about proportional changes gives no reason to restrict the sample to four countries. A common pooled estimate is plausible, but another pooled estimate on this same tab (row 33) explicitly uses B:F. The short range is likely accidental.
+
+### irc-leverage-and-funging-b15-per-case-cost-times-children
+
+**Confirmed once** · category `unit-mismatch` · impact `small` · author confidence `high` · cells `IRC Leverage and funging!B15:F15`
+
+**Claim.** The government 'cost per child' in row 15 is a third of 'IRC Main CEA' row 68, which is IRC's cost per case, and row 23 multiplies it by numbers of children; with children at 85% of cases, the government spending line is understated by 15%.
+
+**Evidence.**
+
+- `IRC Leverage and funging!A15`: `value 'Cost per child with GAM switching from no treatment to IRC'`
+- `IRC Leverage and funging!B15`: `='IRC Main CEA'!B68*0.33`
+- `IRC Main CEA!A68`: `value 'Cost per malnutrition case treated'`
+- `IRC Main CEA!B68`: `=B67/(('IRC Treatment change'!B4+'IRC Treatment change'!B5))`
+- `IRC Treatment change!A5`: `value 'Number of SAM cases treated, annual'`
+- `IRC Treatment change!A8`: `value 'Number of SAM children treated, annual'`
+- `IRC Treatment change!B6`: `value 0.85`
+- `IRC Leverage and funging!A4`: `='IRC Treatment change'!A24`
+- `IRC Leverage and funging!B23`: `=(sum(B3:B4)*B15+sum(B5:B6)*B16)`
+- `IRC Leverage and funging!B23`: `value 387406.3294`
+
+**Expected.** A per-child cost should multiply children: row 15 should be a third of IRC's cost per child, 'IRC Main CEA' row 68 divided by 'IRC Treatment change' row 6 (for DRC 131.70 / 0.85 x 0.33 = 51.13 dollars, not 43.46). Equivalently, the per-case cost could be kept and multiplied by cases.
+
+**Explanation.** 'IRC Main CEA' row 68 divides IRC's annual cost by MAM plus SAM cases treated (rows 4 and 5 of 'IRC Treatment change') and is labelled as a cost per case. 'IRC Treatment change' row 6 then says children are 85% of cases, because some children are treated twice. Row 15 of the leverage tab takes a third of that per-case figure, calls it a cost per child, and row 23 multiplies it (and row 16, which is proportional to it) by the children who change treatment in rows 3 to 6, which the labels and the source rows say are children. A cost per case times a count of children leaves out the repeat cases: for the same children the government would bear 1 / 0.85 = 1.176 times as many case-costs. The two sister models avoid this by dividing cost by children in the equivalent row (their 'Cost per child treated' rows read rows 6 and 7 of Treatment change, the children rows). The proposed fix shows column B; all five columns have the same formula. Row 16 follows row 15, so the whole government line in row 23 rises by 17.6% in every country.
+
+**Impact basis.** recalc.py with row 15 set to ='IRC Main CEA'!B68/'IRC Treatment change'!B6*0.33 in all five columns: row 23 rises 17.6% (DRC 387406.3294 -> 455772.1523); 'IRC Main CEA'!B74:F74 change by -0.84%, -0.23%, -0.54%, -0.10% and +0.08% (DRC 8.415863868 -> 8.345266945); 'Simple CEA'!F35 8.10997583 -> 8.085770168 (-0.30%).
+
+**Proposed fix.** `IRC Leverage and funging!B15` → `='IRC Main CEA'!B68/'IRC Treatment change'!B6*0.33`
+
+> **Review (gpt-6): confirmed, high confidence.** The relapse note at Treatment change A6 explicitly distinguishes cases from children. For DRC, 10,574.4 cases represent 8,988.24 children, exactly the sum of the two nonzero switching groups at Leverage and funging B4 and B6. Their unit prices use 33% of a cost based on 10,574.4 cases, with the relative price in row 16 inheriting that basis. The assumption in A15 concerns the government/NGO cost ratio. No further assumption about repeat cases in the government cost is stated.
 
 ### irc-untreated-mortality-e60-typed-annualized-rate
 
@@ -355,33 +384,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `IRC Main CEA!D55` → `=D53*D54*12/15`
 
 > **Review (gpt-6): unclear, medium confidence.** The time basis matters. D54 is only the counterfactual fraction and D57 enters annual D60 against an annualized cost. But D53 names Y1 without giving the vaccine observation dates separately. Treatment change B32:F32 shows the same report contains totals over 11, 12 and 15 months. Even within Somalia the D4 note gives different start dates for Banadir and four other districts. D32 establishes a 15-month interval for admissions only. Without the vaccine table from the cited report I cannot tell whether the four vaccine counts also cover all 15 months.
-
-### irc-leverage-and-funging-b15-per-case-cost-times-children
-
-**Unreviewed** · category `unit-mismatch` · impact `small` · author confidence `high` · cells `IRC Leverage and funging!B15:F15`
-
-**Claim.** The government 'cost per child' in row 15 is a third of 'IRC Main CEA' row 68, which is IRC's cost per case, and row 23 multiplies it by numbers of children; with children at 85% of cases, the government spending line is understated by 15%.
-
-**Evidence.**
-
-- `IRC Leverage and funging!A15`: `value 'Cost per child with GAM switching from no treatment to IRC'`
-- `IRC Leverage and funging!B15`: `='IRC Main CEA'!B68*0.33`
-- `IRC Main CEA!A68`: `value 'Cost per malnutrition case treated'`
-- `IRC Main CEA!B68`: `=B67/(('IRC Treatment change'!B4+'IRC Treatment change'!B5))`
-- `IRC Treatment change!A5`: `value 'Number of SAM cases treated, annual'`
-- `IRC Treatment change!A8`: `value 'Number of SAM children treated, annual'`
-- `IRC Treatment change!B6`: `value 0.85`
-- `IRC Leverage and funging!A4`: `='IRC Treatment change'!A24`
-- `IRC Leverage and funging!B23`: `=(sum(B3:B4)*B15+sum(B5:B6)*B16)`
-- `IRC Leverage and funging!B23`: `value 387406.3294`
-
-**Expected.** A per-child cost should multiply children: row 15 should be a third of IRC's cost per child, 'IRC Main CEA' row 68 divided by 'IRC Treatment change' row 6 (for DRC 131.70 / 0.85 x 0.33 = 51.13 dollars, not 43.46). Equivalently, the per-case cost could be kept and multiplied by cases.
-
-**Explanation.** 'IRC Main CEA' row 68 divides IRC's annual cost by MAM plus SAM cases treated (rows 4 and 5 of 'IRC Treatment change') and is labelled as a cost per case. 'IRC Treatment change' row 6 then says children are 85% of cases, because some children are treated twice. Row 15 of the leverage tab takes a third of that per-case figure, calls it a cost per child, and row 23 multiplies it (and row 16, which is proportional to it) by the children who change treatment in rows 3 to 6, which the labels and the source rows say are children. A cost per case times a count of children leaves out the repeat cases: for the same children the government would bear 1 / 0.85 = 1.176 times as many case-costs. The two sister models avoid this by dividing cost by children in the equivalent row (their 'Cost per child treated' rows read rows 6 and 7 of Treatment change, the children rows). The proposed fix shows column B; all five columns have the same formula. Row 16 follows row 15, so the whole government line in row 23 rises by 17.6% in every country.
-
-**Impact basis.** recalc.py with row 15 set to ='IRC Main CEA'!B68/'IRC Treatment change'!B6*0.33 in all five columns: row 23 rises 17.6% (DRC 387406.3294 -> 455772.1523); 'IRC Main CEA'!B74:F74 change by -0.84%, -0.23%, -0.54%, -0.10% and +0.08% (DRC 8.415863868 -> 8.345266945); 'Simple CEA'!F35 8.10997583 -> 8.085770168 (-0.30%).
-
-**Proposed fix.** `IRC Leverage and funging!B15` → `='IRC Main CEA'!B68/'IRC Treatment change'!B6*0.33`
 
 ### irc-untreated-mortality-e96-averages-adjusted-coverage
 
