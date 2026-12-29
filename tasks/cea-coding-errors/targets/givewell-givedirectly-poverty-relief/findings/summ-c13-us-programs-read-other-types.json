@@ -1,0 +1,39 @@
+{
+  "id": "summ-c13-us-programs-read-other-types",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "summ-r0001-r0047",
+  "category": "wrong-reference",
+  "cells": ["Summ!C13:H14"],
+  "claim": "The two 'US programs' rows of the budget summary do not look up US programs: both use the category in $A$11 ('Other program types') instead of $A$13, and the columns are crossed as well (the 'Restricted' row sums Historic's flexible column G, the 'Flexible' row its restricted column F). Rows 13 and 14 therefore repeat rows 12 and 11, and the 'US programs' column of the 2023 table (G25:G26) shows other programmes' money.",
+  "evidence": [
+    {"cell": "Summ!A13", "value": "US programs"},
+    {"cell": "Summ!B13", "value": "Restricted"},
+    {"cell": "Summ!C13", "formula": "=SUMIFS(Historic!$G$2:$G$151,Historic!$C$2:$C$151,$A$11,Historic!$A$2:$A$151,C$2)"},
+    {"cell": "Summ!B14", "value": "Flexible"},
+    {"cell": "Summ!C14", "formula": "=SUMIFS(Historic!$F$2:$F$151,Historic!$C$2:$C$151,$A$11,Historic!$A$2:$A$151,C$2)"},
+    {"cell": "Summ!A11", "value": "Other program types"},
+    {"cell": "Summ!C12", "formula": "=SUMIFS(Historic!$G$2:$G$151,Historic!$C$2:$C$151,$A$11,Historic!$A$2:$A$151,C$2)"},
+    {"cell": "Summ!H13", "value": 5668556},
+    {"cell": "Summ!H12", "value": 5668556},
+    {"cell": "Summ!H14", "value": 7985791},
+    {"cell": "Summ!H11", "value": 7985791},
+    {"cell": "Historic!F1", "value": "Restricted funds"},
+    {"cell": "Historic!G1", "value": "Flexible + unrestricted funds"},
+    {"cell": "Summ!G26", "formula": "=H14"}
+  ],
+  "expected": "Row 13: restricted funds (Historic column F) for the category named in A13. Row 14: flexible funds (Historic column G) for the same category. This is the pattern of the five pairs of rows above.",
+  "proposed_fix": [
+    {"cell": "Summ!C13:H13", "formula": "=SUMIFS(Historic!$F$2:$F$151,Historic!$C$2:$C$151,$A$13,Historic!$A$2:$A$151,C$2)"},
+    {"cell": "Summ!C14:H14", "formula": "=SUMIFS(Historic!$G$2:$G$151,Historic!$C$2:$C$151,$A$13,Historic!$A$2:$A$151,C$2)"}
+  ],
+  "explanation": "Rows 3 to 14 total GiveDirectly's budget lines by programme category and year, two rows per category: 'Restricted' sums Historic column F ('Restricted funds') and 'Flexible' sums column G ('Flexible + unrestricted funds'), each for the category named in column A of the pair's first row. The first five pairs do exactly that ($A$3, $A$5, $A$7, $A$9, $A$11). The sixth pair, labelled 'US programs', has two faults at once. Both rows still point at $A$11, the category of the pair above, so they look up 'Other program types'. And the columns are the wrong way round: the 'Restricted' row reads column G and the 'Flexible' row reads column F. C13 is character for character the formula in C12, and C14 that of C11, so row 13 equals row 12 and row 14 equals row 11 in every year (2023: 5,668,556 and 7,985,791). It looks as if the pair was made by copying rows 11 and 12 downward in the wrong order and never repointed. Historic does hold 'US programs' lines (seven of them, 2018 to 2023), and the real totals are very different: restricted funds for US programs were 193.5 million dollars in 2020 against the 111,231 shown, and flexible funds in 2023 were 503,387 against the 7,985,791 shown. The small table at rows 24 to 26 takes its 'US programs' column from H13 and H14, so it shows US programs with more flexible than restricted money in 2023 when the budget lines say the reverse by a factor of ten. There is no note on these rows. Nothing outside the tab reads Summ, so the model's results do not depend on it; rows 19 and 20 ('Other programs') add up the four pairs above and leave US programs out, so they are not affected either.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads rows 13 and 14 except Summ!G25:G26, and nothing reads the tab from outside, so no result changes. The table itself is wrong today. My recalc.py run with the proposed formulas: Summ!C13:H13 goes from 0, 0, 111231, 4452006, 6222318, 5668556 to 1155786, 986707, 193501988, 10886277, 60317231, 5449868; Summ!C14:H14 from 0, 130004, 3130639, 8212241, 9150162, 7985791 to 55626, 7607, 331975, 0, 16919330, 503387; Summ!G25 5668556 -> 5449868 and G26 7985791 -> 503387. The corrected figures agree with the seven 'US programs' lines of Historic added by hand."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

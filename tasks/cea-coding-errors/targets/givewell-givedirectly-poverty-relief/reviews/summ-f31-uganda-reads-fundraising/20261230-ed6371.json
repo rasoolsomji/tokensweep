@@ -1,0 +1,19 @@
+{
+  "finding": "summ-f31-uganda-reads-fundraising",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing the unit that contains the cells (summ-r0001-r0047), before looking at the filed findings; my model also wrote the finding, so this is a repeat find and not a second opinion. My route: I read the four references in Summ row 31 against the labels in Flex column A. Kenya (B31) reads Flex!B7, whose label is 'Uganda lump sum'; Uganda (F31) reads Flex!B6, 'Fundraising'; Malawi (C31 -> B5) and Rwanda (E31 -> B4) are right; Mozambique (D31) is empty although Flex!A13 is 'Mozambique lump sum'. The check that settles it: New CEA row 67 takes the same five shares straight from Flex (C8, C5, C13, C4, C7), and when I repoint Summ row 31 to Flex!B8, B13 and B7 the shares in Summ row 32 become identical to New CEA row 67 to every digit. As it stands the two tables of the same quantity disagree.",
+  "impact_check": "My own recalc.py run with Summ!B31 = Flex!B8, D31 = Flex!B13, F31 = Flex!B7: B31 7801000 -> 7000000, D31 empty -> 943230, F31 8649386 -> 7801000; row 32 from 0.178133695, 0.3271687794, 0, 0.2971911689, 0.1975063566 to 0.1624627722, 0.3325307982, 0.02189139438, 0.30206188, 0.1810531552. New CEA!B68 stays 3.259245046.",
+  "evidence": [
+    {"cell": "Summ!B31", "formula": "=Flex!B7"},
+    {"cell": "Flex!A7", "value": "Uganda lump sum"},
+    {"cell": "Summ!F31", "formula": "=Flex!B6"},
+    {"cell": "Flex!A6", "value": "Fundraising"},
+    {"cell": "New CEA!B67", "formula": "=Flex!C8"},
+    {"cell": "New CEA!F67", "formula": "=Flex!C7"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
