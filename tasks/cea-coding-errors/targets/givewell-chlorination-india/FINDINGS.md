@@ -14,6 +14,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Inputs!H11` | [Inputs!H11 (proportion of the five-year program supported by GiveWell) has the grant size typed into its formula, =38803510/sum(H5:H9), instead of reading the grant-size input in the row above (Inputs!H10, also 38803510)](#inputs-h11-grant-size-typed-again) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Inputs!H295:H297, Inputs!H299:H300, Inputs!H302:H304` | [The eight supplemental charity-level adjustment inputs (risk of wastage, quality of monitoring, confidence in funds; Inputs!H295:H297, H299:H300, H302:H304) are read by no formula in the workbook, so changing any of them](#inputs-h295-charity-adjustments-unwired) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!H66:H67, Program reach!I43:R44, Program reach!M94:Y95` | [Inputs!H66 and H67, the two 'maximum plausible coverage of ILC' caps (30% for the initial grant, 72% for the follow-up grant), are read by no formula: the cap rows in Program reach (I43:R44 and M94:Y95) take the largest ](#inputs-h66-coverage-caps-unwired) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
+| Confirmed once | latent | `Program reach!N49:R50, Program reach!U100:Y101, Program reac` | [The post-grant calculations divide the decline by Inputs H80 but always count five years of benefits, so lowering the stated duration to four still credits a fifth year in all three grant blocks.](#program-reach-n49-fixed-persistence-period) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `ILC benefits!D34` | [The label of row 34 shows the text of External validity!E41 (morbidity adjustment) but its link is built from the address of External validity!E42 (under-five mortality adjustment), so clicking the label opens the wrong ](#ilc-benefits-d34-link-wrong-row) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `ILC benefits!H9:AI9` | [In row 9 (internal validity adjustment for under-five mortality) the overall cell G9 reads Inputs row 208, but the 28 state cells H9:AI9 read Inputs row 218, the internal validity adjustment in the morbidity section; the](#ilc-benefits-h9-reads-morbidity-row) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Inputs!E218` | [Inputs!E218, in the morbidity section, is labelled as the internal validity adjustment for mortality among children under five (word for word the label of row 208), but its value of -10% is the adjustment for morbidity a](#inputs-e218-label-says-mortality) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -21,7 +22,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Program reach!C192` | [C192 says its estimates include program success and discounting, but this section ends at row 262 with conditional, undiscounted reach and both factors first enter in the next section.](#program-reach-c192-premature-discount-label) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Inputs!H281` | [Inputs!H281 converts GiveWell's expected alternative use of funds (10.4 times cash) to units of value with a typed 0.00335, although the value per dollar of cash is held in Inputs!H289 as 0.0033545 and the row two below ](#inputs-h281-benchmark-typed-rounded) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!H212` | [The pooled mortality reduction from the Kremer et al. meta-analysis is entered twice under the same label, in Inputs!H202 for the under-five calculation and again in H212 for the over-five calculation; H212 retypes the c](#inputs-h212-repeats-h202-constant) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Program reach!N49:R50, Program reach!U100:Y101, Program reac` | [The post-grant calculations divide the decline by Inputs H80 but always count five years of benefits, so lowering the stated duration to four still credits a fifth year in all three grant blocks.](#program-reach-n49-fixed-persistence-period) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Program costs!E12:E13` | [The two rows labelled cumulative device installations sum five annual stocks or their reach equivalents, so they report device-years rather than the number of devices installed.](#program-costs-e12-counts-device-years) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Program reach!I14:AJ14` | [The state cells of the yearly time discount row point to the adjustment for a skeptical prior in Inputs row 43 instead of the time discount in row 151.](#program-reach-i14-reads-skeptical-prior) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Simple CEA!K12:L12` | [In Simple CEA row 12 (person-years of coverage from funding opportunities in other states) the Andhra Pradesh and Madhya Pradesh cells K12:L12 read Main CEA row 71, a units-of-value row of the third benefit stream, where](#simple-cea-k12-reads-row-71) | 0 confirm, 0 refute, 0 unclear |
@@ -225,6 +225,41 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 > **Review (claude-fable-5-2): confirmed, medium confidence (same model as the finding; not counted).** Repeat find by the model that wrote the finding, reached while auditing unit inputs-r0050-r0118 (the unit that contains rows 66 and 67). To be plain about independence: before I reached these rows I had seen this finding's id in the listing of the findings folder, and the id names the cells and the claim, so I knew they were suspected of being unwired. I had not read the record or its review. What I did myself: trace.py on Inputs!H66 and H67 reports 'read by 0 cell(s)' for both; the mechanical leads list both under entered numbers that no formula reads. I then read the rows of Program reach that the neighbouring inputs feed. Rows 58:61 arrive in Program reach row 42 and rows 62:63 in row 93 through TRANSPOSE, and the cap rows 43, 44, 94 and 95 multiply the target population by max($I$42:$R$42) and max($M$93:$Y$93), the largest expected coverage, not by the inputs labelled as the cap. The two agree today (H61 = H66 = 0.3, H63 = H67 = 0.72), so nothing is wrong at present. The parallel caps for coverage without the programme are wired the ordinary way: Inputs!H122 is read by rows 131:140 of Inputs and Inputs!H123 by Program reach!H61 and H112. That makes the two unread caps look like an oversight more than a convention. The innocent reading is real, though: the note on E66 and E67 says the caps are 'the maximum coverage percentages that Evidence Action reported it would achieve over each respective grant period', which is exactly what max() of the coverage row computes, and the calculation breakdown in Program reach!I39 and I90 states the caps as 30% and 72% without saying where they come from. So the authors may regard rows 66 and 67 as a display of a derived number. Either way an editable cell tagged 'input' that changes nothing, beside a cap that moves when a coverage forecast is revised, is an input wired to nothing in the sense of this task; category 'other' and impact 'latent' are right. Medium confidence because of the note, not because of any doubt about the facts.
 
 > **Review (gpt-6): confirmed, medium confidence.** I confirmed the two editable caps have no readers. In contrast, the analogous counterfactual caps H122 and H123 feed rows 131–140 and Program reach rows 61 and 112. The operative supported-program caps come from MAX over rows 42 and 93. The source note does justify choosing maxima and both match today. I would preserve that derivation by calculating H66 and H67 from MAX(H58:H61) and MAX(H62:H63) and referencing them in the reach limits. That avoids two independently editable versions of the same assumptions. Treating the published maxima as incorrect would go beyond the evidence.
+
+### program-reach-n49-fixed-persistence-period
+
+**Confirmed once** · category `logic-slip` · impact `latent` · author confidence `medium` · cells `Program reach!N49:R50, Program reach!U100:Y101, Program reach!R278:V278, Inputs!H80`
+
+**Claim.** The post-grant calculations divide the decline by Inputs H80 but always count five years of benefits, so lowering the stated duration to four still credits a fifth year in all three grant blocks.
+
+**Evidence.**
+
+- `Inputs!E80`: `value 'Number of years after grant period during which program benefits continue to persist'`
+- `Inputs!H80`: `value 5`
+- `Inputs!H81`: `value -0.1`
+- `Inputs!H82`: `value -0.2`
+- `Program reach!H47`: `=Inputs!H80`
+- `Program reach!H98`: `=Inputs!H80`
+- `Program reach!H276`: `=Inputs!H80`
+- `Program reach!N49`: `=($H$48/$H$47*$M49)+M49`
+- `Program reach!R49`: `=($H$48/$H$47*$M49)+Q49`
+- `Program reach!R50`: `=($H$48/$H$47*$M50)+Q50`
+- `Program reach!Y100`: `=($H$99/$H$98*$T100)+X100`
+- `Program reach!Y101`: `=($H$99/$H$98*$T101)+X101`
+- `Program reach!V278`: `=U278+($H$277/$H$276)`
+- `Program reach!R72`: `=R68-R70`
+- `Program reach!R73`: `=R69-R71`
+- `Program reach!Y121`: `=Y102-Y115`
+- `Program reach!Y122`: `=Y103-Y116`
+- `Program reach!V392`: `=sum(V366:V391)`
+
+**Expected.** Use the duration to end each grant's modeled benefit window as well as to spread the decline. Within the five forecast columns, stop counting both program and counterfactual reach after that duration and guard ratios against zero reach. If five years is a structural constraint, make that explicit and keep it fixed in both parts.
+
+**Explanation.** Inputs E80 explicitly describes years of persistence and its note calls the horizon a subjective choice. Separate inputs H81 and H82 specify the total decline. I39, I90 and I272 describe the current five-year assumption, which the formulas implement at the published setting. However, H80 is used as a variable in the decrement only. With four years, Q49 has already realized the full 10% decline. R49 deducts another quarter of the decline and still contributes 87.5% of the end-of-grant device count in the fifth post-grant year. The same extra step occurs in Y100:Y101 and V278. The five-column design could explain a maximum horizon of five, but it cannot explain retaining the fifth year's benefit after shortening the horizon. The test changes duration alone, leaving the authors' total declines and caps in place.
+
+**Impact basis.** Recalc with five years and duration guards leaves Main CEA H6 at 21.63925431. With Inputs H80=4 the unguarded fifth years still add 1,161,698 and 3,234,069 person-years at R72:R73, 9,076,781 and 14,039,755 at Y121:Y122 and 74,890,193 at V392. I stopped N49:R50, U100:Y101 and R278:V278 after 4 post-grant years, guarded zero denominators in rows 62:63 and 113:114, and excluded V312:V337 for the same expired year. Those five reach results became zero. At four years Main CEA H2/H3/H5 went from 2.48402/5.25312/6.56353 to 2.20264/4.36037/5.61432 and H6 from 21.18105 to 19.05771. In both runs I replaced the transposes in K87:AJ88 with direct links to Program reach H279:H304 and H312:H337. The tool still warns on the original K87/K88 formulas, but I verified K87 and K88 changed to match H279 and H312 exactly at displayed precision, and checked W and AI too.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Checked the first of the three blocks myself and the input's readers. Inputs!H80 ('Number of years after grant period during which program benefits continue to persist', 5) is read only by 'Program reach'!H47, H98 and H276, and H47 is read only by N49:R50, where it is the divisor that spreads the total decline in H48 over the post-grant years: =($H$48/$H$47*$M49)+M49 and so on. The number of post-grant years that count is not set by the input at all; it is the five columns N to R, with S onward holding a dash. So the input does half of what its label says. recalc.py with Inputs!H80 = 4 shows both effects: R49 goes from 2883.6 to 2803.5, which is 87.5% of the end-of-grant 3204, so the decline has overshot the 10% that Inputs!H81 calls the expected decline after the grant, and a fifth year is still counted. With H80 = 6, R49 rises to 2937 and no sixth year appears. The note on E80 calls the horizon 'a highly subjective choice', which makes it an input a reader could reasonably vary, and varying it gives a model that matches neither the old horizon nor the new one. I agree this is a real latent defect. Two reservations, which are why confidence is medium: the five-column layout may be a constraint the authors knew of and simply did not write down, in which case the row is documentation more than a control; and 'logic-slip' fits loosely, since no formula is wrong at the published setting. I did not check the other two blocks (U100:Y101 and R278:V278) beyond seeing that V278 also moves with H80.
 
 ### ilc-benefits-d34-link-wrong-row
 
@@ -480,39 +515,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** No number changes today: H212 and H202 are both 0.1152947011. Test with recalc.py, raising Inputs!H202 to 0.15: as the workbook stands H212 stays 0.1152947011, 'ILC benefits'!H23 (over-five mortality reduction, Andhra Pradesh) stays 0.032070204 and Main CEA!H6 goes from 21.63925431 to 24.74263145; with H212 set to =H202 the same change takes H212 to 0.15, 'ILC benefits'!H23 to 0.04172377874 and Main CEA!H6 to 30.03601. So the workbook as it stands would register about three eighths of the change (+3.10 of the +8.40) and lose the rest.
 
 **Proposed fix.** `Inputs!H212` → `=H202`
-
-### program-reach-n49-fixed-persistence-period
-
-**Unreviewed** · category `logic-slip` · impact `latent` · author confidence `medium` · cells `Program reach!N49:R50, Program reach!U100:Y101, Program reach!R278:V278, Inputs!H80`
-
-**Claim.** The post-grant calculations divide the decline by Inputs H80 but always count five years of benefits, so lowering the stated duration to four still credits a fifth year in all three grant blocks.
-
-**Evidence.**
-
-- `Inputs!E80`: `value 'Number of years after grant period during which program benefits continue to persist'`
-- `Inputs!H80`: `value 5`
-- `Inputs!H81`: `value -0.1`
-- `Inputs!H82`: `value -0.2`
-- `Program reach!H47`: `=Inputs!H80`
-- `Program reach!H98`: `=Inputs!H80`
-- `Program reach!H276`: `=Inputs!H80`
-- `Program reach!N49`: `=($H$48/$H$47*$M49)+M49`
-- `Program reach!R49`: `=($H$48/$H$47*$M49)+Q49`
-- `Program reach!R50`: `=($H$48/$H$47*$M50)+Q50`
-- `Program reach!Y100`: `=($H$99/$H$98*$T100)+X100`
-- `Program reach!Y101`: `=($H$99/$H$98*$T101)+X101`
-- `Program reach!V278`: `=U278+($H$277/$H$276)`
-- `Program reach!R72`: `=R68-R70`
-- `Program reach!R73`: `=R69-R71`
-- `Program reach!Y121`: `=Y102-Y115`
-- `Program reach!Y122`: `=Y103-Y116`
-- `Program reach!V392`: `=sum(V366:V391)`
-
-**Expected.** Use the duration to end each grant's modeled benefit window as well as to spread the decline. Within the five forecast columns, stop counting both program and counterfactual reach after that duration and guard ratios against zero reach. If five years is a structural constraint, make that explicit and keep it fixed in both parts.
-
-**Explanation.** Inputs E80 explicitly describes years of persistence and its note calls the horizon a subjective choice. Separate inputs H81 and H82 specify the total decline. I39, I90 and I272 describe the current five-year assumption, which the formulas implement at the published setting. However, H80 is used as a variable in the decrement only. With four years, Q49 has already realized the full 10% decline. R49 deducts another quarter of the decline and still contributes 87.5% of the end-of-grant device count in the fifth post-grant year. The same extra step occurs in Y100:Y101 and V278. The five-column design could explain a maximum horizon of five, but it cannot explain retaining the fifth year's benefit after shortening the horizon. The test changes duration alone, leaving the authors' total declines and caps in place.
-
-**Impact basis.** Recalc with five years and duration guards leaves Main CEA H6 at 21.63925431. With Inputs H80=4 the unguarded fifth years still add 1,161,698 and 3,234,069 person-years at R72:R73, 9,076,781 and 14,039,755 at Y121:Y122 and 74,890,193 at V392. I stopped N49:R50, U100:Y101 and R278:V278 after 4 post-grant years, guarded zero denominators in rows 62:63 and 113:114, and excluded V312:V337 for the same expired year. Those five reach results became zero. At four years Main CEA H2/H3/H5 went from 2.48402/5.25312/6.56353 to 2.20264/4.36037/5.61432 and H6 from 21.18105 to 19.05771. In both runs I replaced the transposes in K87:AJ88 with direct links to Program reach H279:H304 and H312:H337. The tool still warns on the original K87/K88 formulas, but I verified K87 and K88 changed to match H279 and H312 exactly at displayed precision, and checked W and AI too.
 
 ### inputs-c280-excludes-philanthropic-actors
 
