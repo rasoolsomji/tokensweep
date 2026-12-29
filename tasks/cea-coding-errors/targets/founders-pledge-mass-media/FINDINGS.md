@@ -10,11 +10,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | moderate | `Hypothetical anti IPV campaign !B11, Hypothetical anti IPV c` | [GiveDirectly's cost per WELLBY is typed into each formula that converts to a multiple of GiveDirectly, and the four tabs do not use the same number: the two hypothetical campaigns divide 157 by their cost per WELLBY, the](#hypothetical-anti-ipv-campaign-b11-benchmark-157-not-164) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `DMI childhood mortality!B38` | [Diarrhoea deaths averted (B38) multiply by the reduction in death from treating malaria (B27) where the reduction for diarrhoea (B28) belongs. B28 is read by nothing. The two inputs are both 75% today, so the result is u](#dmi-childhood-mortality-b38-reads-malaria-effect) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `DMI childhood mortality!D63` | [D63 states 3.6 WELLBYs per DALY, although B63 and the other two DMI scenarios use 3.7.](#dmi-childhood-mortality-d63-wellby-conversion-note) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `DMI childhood mortality!B36, DMI childhood mortality!B43, DM` | [The consultation increases yield more newly treated children than were untreated for diarrhoea and malaria, implying 113.4% and 106.95% treatment coverage.](#dmi-childhood-mortality-b36-exceeds-untreated-children) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `DMI childhood mortality!B72:B73, DMI childhood mortality!B82` | [The four- and eight-year present values use the benefits of the full 2.9-year trial as the payment for each year.](#dmi-childhood-mortality-b72-trial-total-per-year) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `DMI childhood mortality!B8, DMI childhood mortality!D8` | [The annual respiratory infection rate in B8 is 0.23%, whereas D8 says it was obtained by halving 15%, which gives 7.5%.](#dmi-childhood-mortality-b8-respiratory-rate-conflict) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `FEM Family Planning (Kano, Nige!B6, FEM Family Planning (Kan` | [The FEM generalisability discount is 25% in B6 and in both calculations that use it, while D18 says 40%.](#fem-family-planning-kano-nige-b6-discount-conflicts-with-note) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `DMI childhood mortality!D63` | [D63 states 3.6 WELLBYs per DALY, although B63 and the other two DMI scenarios use 3.7.](#dmi-childhood-mortality-d63-wellby-conversion-note) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -75,6 +75,29 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `DMI childhood mortality!B38` → `=B36*B6*B28*B30*B15`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently when checking the three factors in the death discount review. B38 starts with the diarrhoea count and mortality rate, then switches to the malaria treatment effect. The equation in B52 already uses B27 for malaria and B45 uses the respiratory-specific B29. There is no reason to bypass the matching B28, which trace shows has zero readers.
+
+### dmi-childhood-mortality-d63-wellby-conversion-note
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `DMI childhood mortality!D63`
+
+**Claim.** D63 states 3.6 WELLBYs per DALY, although B63 and the other two DMI scenarios use 3.7.
+
+**Evidence.**
+
+- `DMI childhood mortality!D63`: `value 'Using 1 DALY = 3.6 WELLBY conversion'`
+- `DMI childhood mortality!B63`: `=(B61*3.7)+(B62*234)`
+- `DMI childhood mortality!B74`: `=(B73*234)+(B72*3.7)`
+- `DMI childhood mortality!B84`: `=(B83*234)+(B82*3.7)`
+- `FEM Family Planning (Kano, Nige!D30`: `value 'Using 1 DALY = 3.7 WELLBY conversion'`
+- `FEM Family Planning (Kano, Nige!B30`: `=B29*3.7`
+
+**Expected.** Describe the conversion as 3.7 WELLBYs per DALY in D63.
+
+**Explanation.** I came across this while reviewing the death discount. B63 values deaths separately at 234 each. It is the morbidity DALYs from B61 that get the multiplier 3.7, so there is no rounding or mixing of units behind the difference. The parallel scenarios use exactly 3.7 for the same quantity, as do all three FEM scenarios, which explicitly document 3.7. The isolated description in D63 is the outlier.
+
+**Impact basis.** Rewriting D63 to say 3.7 in recalc kept B63 at 106625.6208 WELLBY equivalents and the weighted multiple B88 at 3.374445595. No formula uses this description.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I searched every tab's cells for 3.6 and 3.7. The conversion from DALYs to WELLBYs is typed as 3.7 in all six formulas that use it (FEM B30, B39 and B49; DMI B63, B74 and B84), and the three FEM cells that describe it (D30, E39, E49) all say 'Using 1 DALY = 3.7 WELLBY conversion'. DMI D63 is the only place in the workbook where 3.6 appears, and it sits beside a formula that multiplies by 3.7. I looked for an innocent reading: 3.6 is not a rounding of anything in row 63 (the deaths are valued separately at 234, so the DALY multiplier is not a blend), no other note explains a different rate for this tab, and the two later DMI scenarios use 3.7 for the same quantity. D63 and FEM E39 and E49 link to the same document, so they describe one conversion. The value side agrees with everything else in the workbook, so the note is the stale side, and label-mismatch with impact none is the right filing. The cited document is not in sources/, so I could not check which figure it gives; if it said 3.6 the slip would be in the six formulas instead, which is why I give the effect of that reading below, but nothing in the workbook supports it.
 
 ### dmi-childhood-mortality-b36-exceeds-untreated-children
 
@@ -227,25 +250,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** I came across this while checking the FEM comparison in a review of the DMI discount. B18 keeps 31,920 out of 42,560 births averted and B21 uses exactly the same retained fraction for fistulas. Both apply 1−B6. Neither applies another adjustment that would bring that row's discount to 40%. The 40% in D4 instead measures the share of listeners of reproductive age, already included in the audience before the discount. D6 explains the judgement without quantifying it and whence.py found no external match. The conflict is clear, but I cannot establish which figure was revised.
 
 **Impact basis.** With B6 set to 0.4, recalc changes B18 from 31,920 to 25,536, B19 from 183.8592 to 147.08736, B21 from 31.31908026 to 25.05526421 and B55 from 25.82446005 to 20.65956804 times cash (−20%). Updating D18 alone leaves 25.82446005.
-
-### dmi-childhood-mortality-d63-wellby-conversion-note
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `DMI childhood mortality!D63`
-
-**Claim.** D63 states 3.6 WELLBYs per DALY, although B63 and the other two DMI scenarios use 3.7.
-
-**Evidence.**
-
-- `DMI childhood mortality!D63`: `value 'Using 1 DALY = 3.6 WELLBY conversion'`
-- `DMI childhood mortality!B63`: `=(B61*3.7)+(B62*234)`
-- `DMI childhood mortality!B74`: `=(B73*234)+(B72*3.7)`
-- `DMI childhood mortality!B84`: `=(B83*234)+(B82*3.7)`
-- `FEM Family Planning (Kano, Nige!D30`: `value 'Using 1 DALY = 3.7 WELLBY conversion'`
-- `FEM Family Planning (Kano, Nige!B30`: `=B29*3.7`
-
-**Expected.** Describe the conversion as 3.7 WELLBYs per DALY in D63.
-
-**Explanation.** I came across this while reviewing the death discount. B63 values deaths separately at 234 each. It is the morbidity DALYs from B61 that get the multiplier 3.7, so there is no rounding or mixing of units behind the difference. The parallel scenarios use exactly 3.7 for the same quantity, as do all three FEM scenarios, which explicitly document 3.7. The isolated description in D63 is the outlier.
-
-**Impact basis.** Rewriting D63 to say 3.7 in recalc kept B63 at 106625.6208 WELLBY equivalents and the weighted multiple B88 at 3.374445595. No formula uses this description.
 
