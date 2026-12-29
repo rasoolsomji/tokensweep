@@ -1,0 +1,101 @@
+{
+  "id": "mr-ceiling-analysis-b6-bypasses-prevalence-adjustment",
+  "snapshot": "c58902d6af6b",
+  "unit": "untreated-mortality-r0001-r0038",
+  "category": "wrong-reference",
+  "cells": [
+    "MR ceiling analysis!B6:B7"
+  ],
+  "claim": "The mortality ceiling uses the original untreated prevalence in H61:I61 even when the food-insecurity adjustment changes the 6–59 month prevalence used to derive the rates it caps.",
+  "evidence": [
+    {
+      "cell": "Untreated mortality!A33",
+      "value": "External validity adjustment for current food insecurity situation"
+    },
+    {
+      "cell": "Untreated mortality!C33",
+      "value": "We don't add an adjustment here, because we are using recent prevalence/coverage data from Taimaka (see below)."
+    },
+    {
+      "cell": "Untreated mortality!B33",
+      "value": 1
+    },
+    {
+      "cell": "Untreated mortality!B34",
+      "formula": "=B32*B33"
+    },
+    {
+      "cell": "Untreated mortality!B37",
+      "formula": "=B34-B38"
+    },
+    {
+      "cell": "Untreated mortality!B38",
+      "formula": "=B36*B33"
+    },
+    {
+      "cell": "Untreated mortality!B44",
+      "formula": "=B29/(B34*B43+B35)"
+    },
+    {
+      "cell": "Untreated mortality!H61",
+      "formula": "=F61*(1-D61)"
+    },
+    {
+      "cell": "Untreated mortality!I61",
+      "formula": "=G61*(1-E61)"
+    },
+    {
+      "cell": "MR ceiling analysis!B2",
+      "formula": "='Untreated mortality'!B13"
+    },
+    {
+      "cell": "MR ceiling analysis!A5",
+      "value": "Maximum plausible percentage of all annual deaths among children 6-59 months that occur among untreated malnourished at the time of the survey"
+    },
+    {
+      "cell": "MR ceiling analysis!B5",
+      "formula": "=B3/(1+B4)"
+    },
+    {
+      "cell": "MR ceiling analysis!B6",
+      "formula": "='Untreated mortality'!H61"
+    },
+    {
+      "cell": "MR ceiling analysis!B7",
+      "formula": "='Untreated mortality'!I61"
+    },
+    {
+      "cell": "MR ceiling analysis!B8",
+      "formula": "=B2*B5/sum(B6:B7)"
+    },
+    {
+      "cell": "MR ceiling analysis!B13",
+      "formula": "=1+B12"
+    },
+    {
+      "cell": "Main CEA!B8",
+      "formula": "=B4*B6"
+    },
+    {
+      "cell": "Main CEA!B9",
+      "formula": "=B5*B6"
+    }
+  ],
+  "expected": "Use Untreated mortality B37 and B38 for the current untreated MAM and SAM prevalence in the ceiling calculation.",
+  "proposed_fix": [
+    {
+      "cell": "MR ceiling analysis!B6:B7",
+      "formula": "='Untreated mortality'!B37"
+    }
+  ],
+  "explanation": "I found this while tracing the effect of B33 through the initial and adjusted mortality rates. The note on A33 describes updating prevalence to current conditions. C33 explains why the factor is one today. B34 and B37:B38 apply it, and those estimates enter the initial malnourished and non-malnourished risk calculation. The ceiling instead combines these rates with the original survey prevalence. The note on MR ceiling analysis B2 distinguishes population age structure from admission age structure. Both pairs of prevalences describe the same 6–59 month population, with no admissions reweighting in B37:B38. Their difference is the time adjustment. In a 10% higher prevalence scenario, the adjusted rates imply that (Main CEA B8 × Untreated mortality B37 + Main CEA B9 × Untreated mortality B38) / MR ceiling analysis B2 is 15.91%, exceeding the specified maximum B5 of 14.47%. The ceiling's own check still uses the old prevalences. This occurs with a binding cap, independently of the previously reported behavior of B13 when the cap does not bind.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with B6:B7 linked to B37:B38 gives identical baseline values. With Untreated mortality!B33=1.1, untreated prevalence rises from 12.7963% to 14.0759%. As written, the ceiling stays 2.39038%, B13 rises to 0.336637 and Main CEA!B9 stays 4.34377%. With the same input and updated links the ceiling is 2.17308%, B13 is 0.306034 and B9 is 3.94888%. Main CEA!B63 is 8.737793 vs 7.939068 (−9.14%), Simple CEA!F41 is 8.769485 vs 7.967863 and Optionality!B32 is 12.745888 vs 11.987100."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

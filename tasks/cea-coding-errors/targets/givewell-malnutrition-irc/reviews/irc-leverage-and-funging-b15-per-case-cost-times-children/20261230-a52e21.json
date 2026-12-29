@@ -1,0 +1,45 @@
+{
+  "finding": "irc-leverage-and-funging-b15-per-case-cost-times-children",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The relapse note at Treatment change A6 explicitly distinguishes cases from children. For DRC, 10,574.4 cases represent 8,988.24 children, exactly the sum of the two nonzero switching groups at Leverage and funging B4 and B6. Their unit prices use 33% of a cost based on 10,574.4 cases, with the relative price in row 16 inheriting that basis. The assumption in A15 concerns the government/NGO cost ratio. No further assumption about repeat cases in the government cost is stated.",
+  "impact_check": "I reconstructed the NGO cost per child directly from IRC Main CEA row 67 divided by the sum of IRC Treatment change rows 7 and 8. Applying 0.33 to that in row 15 of all five columns in recalc.py raises the government line 17.65%, including DRC $387,406 to $455,772. IRC Main CEA row 74 becomes 8.34527, 7.58364, 5.14161, 10.49745 and 8.16873. Largest change is −0.839% in DRC, while Simple CEA!F35 falls from 8.10998 to 8.08577.",
+  "evidence": [
+    {
+      "cell": "IRC Leverage and funging!B4",
+      "formula": "='IRC Treatment change'!B24"
+    },
+    {
+      "cell": "IRC Leverage and funging!B6",
+      "formula": "='IRC Treatment change'!B26"
+    },
+    {
+      "cell": "IRC Leverage and funging!B15",
+      "formula": "='IRC Main CEA'!B68*0.33"
+    },
+    {
+      "cell": "IRC Leverage and funging!B16",
+      "formula": "=B15*(B12/B10)"
+    },
+    {
+      "cell": "IRC Leverage and funging!B23",
+      "formula": "=(sum(B3:B4)*B15+sum(B5:B6)*B16)"
+    },
+    {
+      "cell": "IRC Main CEA!B68",
+      "formula": "=B67/(('IRC Treatment change'!B4+'IRC Treatment change'!B5))"
+    },
+    {
+      "cell": "IRC Treatment change!B6",
+      "value": 0.85
+    },
+    {
+      "cell": "IRC Treatment change!B8",
+      "formula": "=B5*B$6"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
