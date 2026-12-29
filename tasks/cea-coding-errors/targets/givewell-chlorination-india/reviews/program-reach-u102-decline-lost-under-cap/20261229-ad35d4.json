@@ -1,0 +1,49 @@
+{
+  "finding": "program-reach-u102-decline-lost-under-cap",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I traced both end-of-grant device counts through the five decrements in rows 100 and 101 to the min formulas, then checked actual coverage in rows 106 and 107. Even the last year's smaller fleet exceeds the device counts needed to meet both caps at the rates in I13:J13. One could intend to run down surplus devices while maintaining service, but I90 specifies a decline in coverage, the E82 note expects a larger decline than after the first grant, and the first grant's coverage actually falls. No note describes reserve capacity. The 20% relative interpretation here fits the device schedule and the contrast between I90 and I272, where the authors explicitly say percentage points for the other states. I would keep the cap as an upper bound if considering growth scenarios.",
+  "impact_check": "I recalculated reach from capped year 12 reach and the fraction of the five-year decline elapsed. Both Y106 and Y107 fell from 0.72 to 0.576. Program reach H3 changed from 272828001.5 to 253140992.5, Main CEA H3 from 5.237521931 to 4.302427126 and H6 from 21.63925431 to 20.7041595 (-4.32%). H2, H4 and H5 did not move. A separate test setting Inputs H82 to zero with the original formulas increased Y100 and Y101 to 10253 and 22138 but left Y102:Y103 and Main CEA H3 unchanged. That test also touched the other-states stream, where recalc kept K87 cached due to TRANSPOSE, so I only used it to test the original follow-up grant.",
+  "evidence": [
+    {
+      "cell": "Program reach!Y100",
+      "formula": "=($H$99/$H$98*$T100)+X100"
+    },
+    {
+      "cell": "Program reach!Y101",
+      "formula": "=($H$99/$H$98*$T101)+X101"
+    },
+    {
+      "cell": "Program reach!Y102",
+      "formula": "=min(Y100*$I$13,Y94)"
+    },
+    {
+      "cell": "Program reach!Y103",
+      "formula": "=min(Y101*$J$13,Y95)"
+    },
+    {
+      "cell": "Program reach!Y106",
+      "formula": "=Y102/$I$31"
+    },
+    {
+      "cell": "Program reach!Y107",
+      "formula": "=Y103/$J$31"
+    },
+    {
+      "cell": "Program reach!R278",
+      "formula": "=Q278+($H$277/$H$276)"
+    },
+    {
+      "cell": "Inputs!E82",
+      "value": "Expected decline in ILC device coverage after a seven-year grant"
+    },
+    {
+      "cell": "Inputs!H82",
+      "value": -0.2
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "maternal-mortality-calculations-c11-ratio-source-mismatch",
+  "snapshot": "edaeb9891059",
+  "unit": "maternal-mortality-calculations-r0001-r0038",
+  "category": "label-mismatch",
+  "cells": [
+    "Maternal mortality calculations!C11",
+    "Model!C47",
+    "Uncertainty analysis!P45"
+  ],
+  "claim": "The mortality ratio is described as World Bank alone in C11 and as IHME plus UN IGME 2022 in the two model notes, but all three use the average of IHME 2021 and the 2020 interagency maternal estimate in World Development Indicators.",
+  "evidence": [
+    {
+      "cell": "Maternal mortality calculations!B11",
+      "formula": "=Model!B47"
+    },
+    {
+      "cell": "Maternal mortality calculations!C11",
+      "value": "Source: World Bank. Note that this is maternal deaths from \"any cause related to or aggravated by pregnancy or its management (excluding accidental or incidental causes) during pregnancy and childbirth or within 42 days of termination of pregnancy\". We cannot apply this directly to the number of live births averted because this ratio applies to all pregnancies. We must recalculate it for unintended pregnancies which  is likely to have a different rate of live births, abortions, etc. per pregnancy."
+    },
+    {
+      "cell": "Model!B47",
+      "formula": "='Heterogeneity across locations'!B5"
+    },
+    {
+      "cell": "Model!C47",
+      "value": "See  'Heterogeneity across locations' sheet. Source: IHME GBD 2021 and UN IGME 2022. Note that this is maternal deaths from \"any cause related to or aggravated by pregnancy or its management (excluding accidental or incidental causes) during pregnancy and childbirth or within 42 days of termination of pregnancy\". We cannot apply this directly to the number of live births averted because this ratio applies to all pregnancies. We must recalculate it for unintended pregnancies which  is likely to have a different rate of live births, abortions, etc. per pregnancy."
+    },
+    {
+      "cell": "Uncertainty analysis!B45",
+      "formula": "='Heterogeneity across locations'!B5"
+    },
+    {
+      "cell": "Uncertainty analysis!P45",
+      "value": "See  'Heterogeneity across locations' sheet. Source: IHME GBD 2021 and UN IGME 2022. Note that this is maternal deaths from \"any cause related to or aggravated by pregnancy or its management (excluding accidental or incidental causes) during pregnancy and childbirth or within 42 days of termination of pregnancy\". We cannot apply this directly to the number of live births averted because this ratio applies to all pregnancies. We must recalculate it for unintended pregnancies which  is likely to have a different rate of live births, abortions, etc. per pregnancy."
+    },
+    {
+      "cell": "Heterogeneity across locations!B5",
+      "formula": "=AVERAGE(B6:B7)"
+    },
+    {
+      "cell": "Heterogeneity across locations!B6",
+      "formula": "=286.49/100000"
+    },
+    {
+      "cell": "Heterogeneity across locations!B7",
+      "formula": "=409/100000"
+    },
+    {
+      "cell": "Heterogeneity across locations!T5",
+      "value": "Calculation. Average of estimate for 2021 from IHME and estimate for 2020 from WHO, UNICEF, UNFPA, World Bank Group, and UNDESA/Population Division. Trends in Maternal Mortality 2000 to 2020. Geneva, World Health Organization, 2023"
+    },
+    {
+      "cell": "Heterogeneity across locations!T6",
+      "value": "Source: IHME GBD 2021"
+    },
+    {
+      "cell": "Heterogeneity across locations!T7",
+      "value": "Source: World Development Indicators, WHO, UNICEF, UNFPA, World Bank Group, and UNDESA/Population Division. Trends in Maternal Mortality 2000 to 2020. Geneva, World Health Organization, 2023"
+    }
+  ],
+  "expected": "Align these source descriptions with Heterogeneity across locations T5:T7 and identify the average of both estimates.",
+  "proposed_fix": [],
+  "explanation": "B11 takes Model B47, which like Uncertainty analysis B45 reads the location sheet's B5. The latter averages 286.49 and 409 per 100,000 live births, giving 347.745. The source descriptions beside those components specify the two distinct estimates. The World Bank link may help define the ratio but does not by itself reproduce the value. The UN IGME citation in the other descriptions also differs from the named maternal series and year. This concerns attribution only.",
+  "impact": {
+    "size": "none",
+    "basis": "Source text does not enter the formulas. With C11 and C47 changed as a text check, recalc.py retained Model B51=0.0003086182748, B106=0.699701628 and B120:B121=7.0040203 and 3.50201015."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

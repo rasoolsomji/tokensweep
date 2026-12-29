@@ -1,0 +1,69 @@
+{
+  "id": "model-a53-omits-miscarriages",
+  "snapshot": "edaeb9891059",
+  "unit": "maternal-mortality-calculations-r0001-r0038",
+  "category": "label-mismatch",
+  "cells": [
+    "Model!A53"
+  ],
+  "claim": "The A53 subtotal label enumerates unwanted births and abortions but omits the miscarriage contribution included in B53 and named in A43.",
+  "evidence": [
+    {
+      "cell": "Model!A43",
+      "value": "Reduction in maternal mortality due to fewer unwanted births, miscarriages, and abortions"
+    },
+    {
+      "cell": "Model!A53",
+      "value": "Units of value from less maternal mortality due to fewer unwanted births and abortions per year of modern contraception"
+    },
+    {
+      "cell": "Model!B53",
+      "formula": "=B52*B51"
+    },
+    {
+      "cell": "Model!B51",
+      "formula": "=B13*B48+B49*B10+B50*B11"
+    },
+    {
+      "cell": "Model!A11",
+      "value": "Number of miscarriages averted per year of modern contraception"
+    },
+    {
+      "cell": "Model!B11",
+      "value": 0.04212432903
+    },
+    {
+      "cell": "Model!A50",
+      "value": "Maternal deaths per miscarriage"
+    },
+    {
+      "cell": "Model!B50",
+      "formula": "='Maternal mortality calculations'!B33"
+    },
+    {
+      "cell": "Uncertainty analysis!A51",
+      "formula": "=Model!A53"
+    },
+    {
+      "cell": "Heterogeneity across locations!A61",
+      "formula": "=Model!A53"
+    }
+  ],
+  "expected": "Include miscarriages alongside unwanted births and abortions in the label, consistent with the section heading.",
+  "proposed_fix": [
+    {
+      "cell": "Model!A53",
+      "value": "Units of value from lower maternal mortality due to fewer unwanted births, miscarriages and abortions per year of modern contraception"
+    }
+  ],
+  "explanation": "This is the subtotal for all three outcomes. B51 adds the number of miscarriages averted times the mortality risk per miscarriage to the other two terms. That term contributes 0.04212432903 times 0.000704058291, or 9.61% of the total deaths in B51. The section heading names all three and A46 separately identifies miscarriages. The shortened label also propagates to the uncertainty and location tables. I would retain all three terms.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing A53 as text in recalc.py leaves B51 at 0.0003086182748, B53 at 0.03857728435, Model B106 at 0.699701628 and B120/B121 at 7.0040203/3.50201015."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

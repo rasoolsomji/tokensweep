@@ -1,0 +1,101 @@
+{
+  "id": "uncertainty-analysis-c59-copies-low-scenario",
+  "snapshot": "edaeb9891059",
+  "unit": "maternal-mortality-calculations-r0001-r0038",
+  "category": "wrong-reference",
+  "cells": [
+    "Uncertainty analysis!C59:O59"
+  ],
+  "claim": "C59:O59 carry the first low scenario's value of improved birth timing across every scenario instead of valuing each column's own maternal deaths averted.",
+  "evidence": [
+    {
+      "cell": "Uncertainty analysis!A59",
+      "formula": "=Model!A61"
+    },
+    {
+      "cell": "Uncertainty analysis!B57",
+      "formula": "=B56*B14*B55"
+    },
+    {
+      "cell": "Uncertainty analysis!B57",
+      "value": 0.00005458146812
+    },
+    {
+      "cell": "Uncertainty analysis!C57",
+      "formula": "=C56*C14*C55"
+    },
+    {
+      "cell": "Uncertainty analysis!C57",
+      "value": 0.0001091629362
+    },
+    {
+      "cell": "Uncertainty analysis!C58",
+      "formula": "=B58"
+    },
+    {
+      "cell": "Uncertainty analysis!C58",
+      "value": 125
+    },
+    {
+      "cell": "Uncertainty analysis!B59",
+      "formula": "=B58*B57"
+    },
+    {
+      "cell": "Uncertainty analysis!C59",
+      "formula": "=B59"
+    },
+    {
+      "cell": "Uncertainty analysis!D59",
+      "formula": "=C59"
+    },
+    {
+      "cell": "Uncertainty analysis!O59",
+      "formula": "=N59"
+    },
+    {
+      "cell": "Uncertainty analysis!C96",
+      "formula": "=sum(C51,C59,C76,C89,C93)"
+    },
+    {
+      "cell": "Uncertainty analysis!C98",
+      "formula": "=C96*C97"
+    },
+    {
+      "cell": "Uncertainty analysis!C104",
+      "formula": "=sum(C33,C42,C51,C59, C76,C89,C93,C98, C103)"
+    },
+    {
+      "cell": "Uncertainty analysis!J109",
+      "formula": "=sum(J51,J59,J76,J89,J93,J98)"
+    },
+    {
+      "cell": "Model!B61",
+      "formula": "=B60*B59"
+    },
+    {
+      "cell": "Model!C133",
+      "formula": "='Uncertainty analysis'!J109-0.04"
+    },
+    {
+      "cell": "Model!D133",
+      "formula": "='Uncertainty analysis'!K109+0.04"
+    }
+  ],
+  "expected": "Fill B59's calculation across, using each column's maternal deaths averted in row 57 and units per death in row 58.",
+  "proposed_fix": [
+    {
+      "cell": "Uncertainty analysis!C59:O59",
+      "formula": "=C58*C57"
+    }
+  ],
+  "explanation": "I followed the mortality rates into the uncertainty table. B59 multiplies B58 by B57, but C59 reads B59 and each subsequent column reads the preceding result. The high case in C doubles the mistimed births in row 14 and the deaths in row 57, yet the row 59 value stays fixed. The middle cases also use the first low case instead of the best guess. P59 discusses timing discounts only. Model B61 and the parallel benefit in row 51 use the corresponding count times its value. The error affects both the direct benefit and the additional benefit via rows 96 and 98.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with C59:O59 filled from C58*C57 moves C59 from 0.006822684 to 0.013645367 and D59 to 0.010264320. Total value in C104 increases from 0.8252569613 to 0.8334441815 (+0.992%, largest scenario total change). O104 goes from 1.471120283 to 1.479307503. The health component changes more. Model C133 goes 0.058274725 to 0.062404689 (+7.09%) and D133 0.38179147 to 0.38592143 (+1.08%). Central B106=0.699701628, B120:B121=7.0040203/3.50201015 and location results do not change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

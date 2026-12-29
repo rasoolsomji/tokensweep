@@ -1,0 +1,45 @@
+{
+  "finding": "leveragefunging-i21-sum-includes-cofinancing-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I checked all 29 locations. In each, row 27 exceeds the sum of rows 30 through 33 by the number of children in row 13 times the per-dose amount in row 15, within the precision of the export. The four shares sum to between 79.075% (P) and 99.179% (S). Row 16 already multiplies co-financing by doses and converts to a per-child figure. Adding the standalone rate mixes units and leaves no fifth contributor to explain the gap. The error cancels in rows 31 to 33 because each share is multiplied by the inflated total, and row 30 uses the grant cost directly.",
+  "impact_check": "In recalc.py I used row 14 plus the sum of rows 16 to 18 for the four denominators and row 27 across I:AK. I21 increased from 0.572264 to 0.629857, I27 fell from 40232144.13 to 36553390.83 and P27 fell from 25956708.98 to 20525157.09. All CEA H5:AK5 and H61:AK61 remained unchanged, including H5 at 10.38130652 and H61 at 4274.847966.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!E15",
+      "value": "Total co-financing costs per dose, domestic government, not covered by grant"
+    },
+    {
+      "cell": "LeverageFunging!I15",
+      "formula": "=Inputs!I$54"
+    },
+    {
+      "cell": "LeverageFunging!I16",
+      "formula": "=((Inputs!I$44*I15)+(Inputs!I$48*Inputs!I$44*(1-Inputs!I45)))/I13"
+    },
+    {
+      "cell": "LeverageFunging!I21",
+      "formula": "=I14/SUM(I$14:I$18)"
+    },
+    {
+      "cell": "LeverageFunging!I27",
+      "formula": "=SUM(I14:I18)*I13"
+    },
+    {
+      "cell": "LeverageFunging!I30",
+      "formula": "=I14*I13"
+    },
+    {
+      "cell": "LeverageFunging!I31",
+      "formula": "=I22*I27"
+    },
+    {
+      "cell": "LeverageFunging!P27",
+      "formula": "=SUM(P14:P18)*P13"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

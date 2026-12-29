@@ -1,0 +1,86 @@
+{
+  "id": "heterogeneity-across-locations-a63-misaligned-maternal-labels",
+  "snapshot": "edaeb9891059",
+  "unit": "maternal-mortality-calculations-r0001-r0038",
+  "category": "label-mismatch",
+  "cells": [
+    "Heterogeneity across locations!A63",
+    "Heterogeneity across locations!A71"
+  ],
+  "claim": "A63 and A71 link to different Model rows than their adjacent cells, labelling a section heading as a death rate and a DALY loss as a count of births.",
+  "evidence": [
+    {
+      "cell": "Heterogeneity across locations!A63",
+      "formula": "=Model!A57"
+    },
+    {
+      "cell": "Heterogeneity across locations!B63",
+      "formula": "=Model!B55"
+    },
+    {
+      "cell": "Heterogeneity across locations!C65",
+      "formula": "=C64*C27*C56"
+    },
+    {
+      "cell": "Heterogeneity across locations!A71",
+      "formula": "=Model!A65"
+    },
+    {
+      "cell": "Heterogeneity across locations!B71",
+      "formula": "=Model!B66"
+    },
+    {
+      "cell": "Heterogeneity across locations!C71",
+      "formula": "=B71"
+    },
+    {
+      "cell": "Heterogeneity across locations!C72",
+      "formula": "=C71*C28*C70"
+    },
+    {
+      "cell": "Heterogeneity across locations!C28",
+      "formula": "=C19*C23*C24"
+    },
+    {
+      "cell": "Model!A55",
+      "value": "Reduction in maternal mortality due to fewer mistimed births"
+    },
+    {
+      "cell": "Model!A57",
+      "value": "Maternal deaths per birth"
+    },
+    {
+      "cell": "Model!A65",
+      "value": "Number of unwanted births averted per year of modern contraception"
+    },
+    {
+      "cell": "Model!A66",
+      "value": "DALY loss from unwanted births"
+    },
+    {
+      "cell": "Model!B66",
+      "formula": "='Maternal morbidity'!B10"
+    }
+  ],
+  "expected": "Point A63 to the heading in Model A55 and A71 to the DALY loss label in Model A66.",
+  "proposed_fix": [
+    {
+      "cell": "Heterogeneity across locations!A63",
+      "formula": "=Model!A55"
+    },
+    {
+      "cell": "Heterogeneity across locations!A71",
+      "formula": "=Model!A66"
+    }
+  ],
+  "explanation": "In the compressed country table, B63 points to the blank beside the Model A55 heading. C:R on that row are empty. The death rate is already in row 56 and C65 uses C56. A63 instead links to A57 and loses the heading for the timing section, unlike rows 69 and 82. In the next block B71 reads the loss per unwanted birth, repeated across countries as T71 describes. The count differs by country and is in row 28. C72 multiplies that count by C71 and the units per DALY in C70. The A71 link to the count label in A65 thus gives two different inputs the same description.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py with both column A links aligned to B changes the displayed labels only. B71 remains 0.1055095911 and B72 0.01192613062. B154:J154 and Model B106, B120 and B121 remain unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
