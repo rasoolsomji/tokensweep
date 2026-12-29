@@ -17,10 +17,10 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `IRC Main CEA!F55` | [Chad's 'additional children fully vaccinated, a year' multiplies a count that its own row label dates to August 2022 to June 2023, eleven months, by the counterfactual share without scaling it to twelve months.](#irc-main-cea-f55-eleven-month-count-as-annual) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `IRC Main CEA!B77:F78` | [The two 'Percent of cost-effectiveness coming from ...' rows divide by mortality plus development value only, leaving vaccination value (row 57) out of the denominator and without a row of its own, so for Somalia the tab](#irc-main-cea-d77-shares-omit-vaccination) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Costs!A2` | [A2 says that headquarters costs are allocated in proportion to each country's budget, but the annualized amounts use the separately specified HQ level-of-effort shares in column F.](#irc-costs-a2-hq-allocation-basis) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `IRC Downside adjustment!A9` | [The A9 note describes fabricated monitoring results received by the evaluator, although row 9 covers misappropriation where monitoring results are absent and row 10 already covers false results.](#irc-downside-adjustment-a9-wrong-monitoring-scenario) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Treatment change!A47` | [A47 describes a Y4 to Y1 comparison, but its numerators are the annualized extension targets, including Y5 in Burkina Faso, Niger and Chad.](#irc-treatment-change-a47-multiyear-target-labeled-y4) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `IRC Untreated mortality!A53` | [The note on the age-structure block says the figures are from survey microdata for Chad, Ethiopia, Mali and Nigeria, but the block's four columns are headed Chad, DRC, Burkina Faso and Niger and hold different figures fr](#irc-untreated-mortality-a53-note-names-old-countries) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `IRC Untreated mortality!E96` | [Banadir's SAM coverage adds 30 percentage points to the other districts' already increased coverage, although the note calls for their average baseline plus that increase.](#irc-untreated-mortality-e96-averages-adjusted-coverage) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `IRC Downside adjustment!A9` | [The A9 note describes fabricated monitoring results received by the evaluator, although row 9 covers misappropriation where monitoring results are absent and row 10 already covers false results.](#irc-downside-adjustment-a9-wrong-monitoring-scenario) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (3)
 
@@ -303,6 +303,28 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** A2 describes row 2 as the country and HQ budget with HQ 'allocated proportionally to country budget'. I read how the HQ line is actually divided in each block of the pasted budgets. Column G gives each country a fixed share of the HQ total taken from column F, headed '% HQ LOE' (level of effort): 20% Niger, 25% Burkina Faso, 20% Somalia, 15% Chad and 20% DRC in both the three-month and the year-4 blocks (G8 is =F8*$D$7, G18 is =$D$17*F18). I computed what shares proportional to the country budgets would be from column D: 22.2%, 22.8%, 16.2%, 17.5% and 21.3% in the three-month block and 24.3%, 22.8%, 16.8%, 17.1% and 19.0% in year 4. They differ from the fixed shares, they differ between the two blocks while the LOE shares do not, and the ordering is not even preserved (Niger has the largest budget in year 4 and gets less HQ cost than Burkina Faso). So the rule applied is the grantee's level-of-effort split, not proportionality to budget, and the label describes a different rule. I looked for a note explaining A2 and found none. I considered whether this is only loose wording: the two rules give similar numbers, which is why I hold it at medium, but they are not the same, and for Somalia the difference is not trivial (see impact_check). The formulas are untouched by the finding, rightly: the split is the grantee's and the model uses it as given.
 
+### irc-downside-adjustment-a9-wrong-monitoring-scenario
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `IRC Downside adjustment!A9`
+
+**Claim.** The A9 note describes fabricated monitoring results received by the evaluator, although row 9 covers misappropriation where monitoring results are absent and row 10 already covers false results.
+
+**Evidence.**
+
+- `IRC Downside adjustment!A9`: `value 'Misappropriation without monitoring results'`
+- `IRC Downside adjustment!B9`: `value 0.025`
+- `IRC Downside adjustment!A10`: `value 'False monitoring results'`
+- `IRC Downside adjustment!B10`: `value 0.025`
+- `IRC Downside adjustment!B11`: `=sum(B9:B10)`
+
+**Expected.** Describe a reported distribution lacking monitoring evidence in the A9 note. Leave the scenario of false monitoring reports in A10.
+
+**Explanation.** The duplicated note starts by describing monitoring results that the evaluators have received, which presupposes the opposite of A9's condition. The distinction can be checked against the same pair of labels in source 1tytvmV_32, GiveDirectly A56:A57 and AMF A152:A153. Their first notes explain that a partner's delivery claims lack monitoring from those locations. Their second notes describe fabricated monitoring data. ALIMA repeats the IRC wording, consistent with a shared template. This does not establish an error in either of the separately entered risk estimates.
+
+**Impact basis.** Notes have no numeric readers. A text change to A9 in recalc.py left B19 at 0.8, IRC Main CEA B74:F74 at 8.41586, 7.60129, 5.16927, 10.50833 and 8.16227, and Simple CEA F35 at 8.10998.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read the notes on A9 and A10 of 'IRC Downside adjustment'. They are the same text word for word, the scenario in which monitoring results that were received are fabricated or biased. That is the scenario of row 10, 'False monitoring results'. Row 9, 'Misappropriation without monitoring results', is a different risk, and GiveWell's own wording for it can be read in the workbook this layout comes from: in sources/1tytvmV_32 the same two labels appear at AMF!A152:A153 and GiveDirectly!A56:A57, where the first note describes a partner reporting that it carried out the program when no monitoring results exist for those locations, and the second note is the text found here on both rows. So the A9 note was filled with the row 10 scenario and the description of row 9's own risk is missing. I checked only the two source tabs named; I did not look at the finding's remark about another model repeating the wording. The finding is right not to draw anything from the two rows holding the same 2.5%: that may be a separate judgement for each risk.
+
 ### irc-treatment-change-a47-multiyear-target-labeled-y4
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `IRC Treatment change!A47`
@@ -412,26 +434,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with E96 =AVERAGE(E97-30%,E98-30%,E99-15%)+30% gives 68.5333% to 43.5333% coverage. D37 rises from 0.00852614596 to 0.008566612641, while D36 stays 0.0842220857. IRC Main CEA D74 moves 5.169274915 to 5.168655144 (-0.012%). The other four countries move less than 0.001% each. Simple CEA F35 moves 8.10997583 to 8.109883298.
 
 **Proposed fix.** `IRC Untreated mortality!E96` → `=AVERAGE(E97-30%,E98-30%,E99-15%)+30%`
-
-### irc-downside-adjustment-a9-wrong-monitoring-scenario
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `IRC Downside adjustment!A9`
-
-**Claim.** The A9 note describes fabricated monitoring results received by the evaluator, although row 9 covers misappropriation where monitoring results are absent and row 10 already covers false results.
-
-**Evidence.**
-
-- `IRC Downside adjustment!A9`: `value 'Misappropriation without monitoring results'`
-- `IRC Downside adjustment!B9`: `value 0.025`
-- `IRC Downside adjustment!A10`: `value 'False monitoring results'`
-- `IRC Downside adjustment!B10`: `value 0.025`
-- `IRC Downside adjustment!B11`: `=sum(B9:B10)`
-
-**Expected.** Describe a reported distribution lacking monitoring evidence in the A9 note. Leave the scenario of false monitoring reports in A10.
-
-**Explanation.** The duplicated note starts by describing monitoring results that the evaluators have received, which presupposes the opposite of A9's condition. The distinction can be checked against the same pair of labels in source 1tytvmV_32, GiveDirectly A56:A57 and AMF A152:A153. Their first notes explain that a partner's delivery claims lack monitoring from those locations. Their second notes describe fabricated monitoring data. ALIMA repeats the IRC wording, consistent with a shared template. This does not establish an error in either of the separately entered risk estimates.
-
-**Impact basis.** Notes have no numeric readers. A text change to A9 in recalc.py left B19 at 0.8, IRC Main CEA B74:F74 at 8.41586, 7.60129, 5.16927, 10.50833 and 8.16227, and Simple CEA F35 at 8.10998.
 
 ### irc-leverage-and-funging-a31-excludes-philanthropic-funders
 
