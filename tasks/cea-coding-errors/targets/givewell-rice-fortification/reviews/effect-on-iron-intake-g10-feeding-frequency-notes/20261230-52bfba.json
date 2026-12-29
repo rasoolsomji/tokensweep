@@ -1,0 +1,18 @@
+{
+  "finding": "effect-on-iron-intake-g10-feeding-frequency-notes",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read rows 9 to 14 of the tab with their notes. The notes on G10 and G11 both begin 'We assume this is 5, since fortified rice delivered at school meals', but neither cell holds 5 or is built from 5: G10 is =7*(166/244), 4.76 days a week, and G11 is =7*(134/(365/2)), 5.14. For G10 the workbook itself shows where the formula comes from: the note on K10 quotes the trial's '166 effective feeding days', K10 divides by the same 166, and 244 days is the eight months in H10. G9 is built the same way from the 120 feeding days quoted in its own row. So the formulas are the considered side and the two notes describe an earlier, simpler entry. I looked for a reading under which the notes still fit: 'assume 5' could be meant as the school week from which holidays are then taken off, but then G11 could not exceed 5, and nothing in either formula starts from 5. No other note covers the row. This is a stale note over a working formula, so label-mismatch with impact none is right, and I agree that the formulas should stay. Two limits on my confidence. First, I could not trace the 134 in G11: no note in the tab quotes it and the workbook has no source snapshot for the trial, so I cannot rule out that G11 is the mistaken side for that row (for G10 I can). Second, the mismatch is small in what it would do to a reader: 4.76 and 5.14 are both 'about 5'.",
+  "impact_check": "The notes are read by nothing; rewording them changes no number. To size the gap between note and formula I set G10 and G11 to 5 in recalc.py: 'Effect on iron intake'!L15 14.19113809 -> 14.20752184 (+0.115%), 'Iron fortification CEA'!E144 10.85196934 -> 10.84446363 (-0.069%), F144 10.83129203 -> 10.8242362 (-0.065%). That is a sensitivity, not a correction.",
+  "evidence": [
+    {"cell": "Effect on iron intake!G10", "formula": "=7*(166/244)"},
+    {"cell": "Effect on iron intake!K10", "formula": "=138/166"},
+    {"cell": "Effect on iron intake!H10", "value": 8},
+    {"cell": "Effect on iron intake!G11", "formula": "=7*(134/(365/2))"},
+    {"cell": "Effect on iron intake!G9", "formula": "=7*(120/(365/2))"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
