@@ -1,0 +1,29 @@
+{
+  "finding": "program-reach-n49-fixed-persistence-period",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Checked the first of the three blocks myself and the input's readers. Inputs!H80 ('Number of years after grant period during which program benefits continue to persist', 5) is read only by 'Program reach'!H47, H98 and H276, and H47 is read only by N49:R50, where it is the divisor that spreads the total decline in H48 over the post-grant years: =($H$48/$H$47*$M49)+M49 and so on. The number of post-grant years that count is not set by the input at all; it is the five columns N to R, with S onward holding a dash. So the input does half of what its label says. recalc.py with Inputs!H80 = 4 shows both effects: R49 goes from 2883.6 to 2803.5, which is 87.5% of the end-of-grant 3204, so the decline has overshot the 10% that Inputs!H81 calls the expected decline after the grant, and a fifth year is still counted. With H80 = 6, R49 rises to 2937 and no sixth year appears. The note on E80 calls the horizon 'a highly subjective choice', which makes it an input a reader could reasonably vary, and varying it gives a model that matches neither the old horizon nor the new one. I agree this is a real latent defect. Two reservations, which are why confidence is medium: the five-column layout may be a constraint the authors knew of and simply did not write down, in which case the row is documentation more than a control; and 'logic-slip' fits loosely, since no formula is wrong at the published setting. I did not check the other two blocks (U100:Y101 and R278:V278) beyond seeing that V278 also moves with H80.",
+  "impact_check": "Agree with latent: at H80 = 5 nothing changes. I did not reproduce the finding's four-year comparison of Main CEA results, which rests on its own rebuilt formulas. My plain run with H80 = 4 moved Main CEA!H6 from 21.63925431 to 21.64728522, but recalc.py warned that Main CEA!K87 could not be recomputed, so that number is incomplete and I do not rely on it.",
+  "evidence": [
+    {
+      "cell": "Program reach!N49",
+      "formula": "=($H$48/$H$47*$M49)+M49"
+    },
+    {
+      "cell": "Program reach!H47",
+      "formula": "=Inputs!H80"
+    },
+    {
+      "cell": "Inputs!H80",
+      "value": 5
+    },
+    {
+      "cell": "Inputs!H81",
+      "value": -0.1
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

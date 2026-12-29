@@ -1,0 +1,29 @@
+{
+  "finding": "cea-a114-full-replacement-note",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, in the copy on VOI_Priors_CEA, while auditing rows 106 to 166 of that tab and before reading the leads on the unit. The note on A115 (Scenario 1, in the probabilities block) says the government 'would provide additional funding to fully cover the intervention'. Five rows down, the same scenario is given 80% of the program still happening (B120 = 0.8, with a note on A120 that speaks of funding 'the percentage of the program indicated in these cells'), and row 127 takes the government's replacement spending as the NGO cost times that 80% (=-sum(B101)*B120). So the first note describes full replacement where the model uses partial replacement. The wording is the standard note of GiveWell's leverage and funging layout and fits Scenario 2 (row 121 is 1), which suggests it was left unedited when the Scenario 1 share was set to 80%. I checked the VOI_Priors_CEA copy and, when comparing the two tabs row by row, saw that CEA rows 114, 119 and 126 carry the same labels, values and formula; I did not open the other three tabs the finding lists.",
+  "impact_check": "Agree with none: the fix is to a note. I did not re-run the finding's diagnostic; the 80% can be read directly from row 127 of VOI_Priors_CEA and row 126 of CEA.",
+  "evidence": [
+    {
+      "cell": "VOI_Priors_CEA!B120",
+      "value": 0.8
+    },
+    {
+      "cell": "VOI_Priors_CEA!B127",
+      "formula": "=-sum(B101)*B120"
+    },
+    {
+      "cell": "CEA!C119",
+      "value": 0.8
+    },
+    {
+      "cell": "CEA!C126",
+      "formula": "=-sum(C100)*C119"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
