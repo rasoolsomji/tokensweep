@@ -16,6 +16,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Simple iron fortification CEA!B20:C20` | [Simple iron fortification CEA!B20:C20 rebuild the full model's dose adjustment for development effects (Iron fortification CEA!E66:F66) but leave out its last factor, E65 (= E42, the assumed effect of increased iron inta](#simple-iron-fortification-cea-b20-omits-intake-effect-factor) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Effect on iron intake!B28` | [The rice entitlement sense-check multiplies the 2 kg per head of the RKSY-II scheme by the combined beneficiaries of both RKSY schemes (NI Cost!R86) instead of RKSY-II's own (P86), although RKSY-I's beneficiaries are alr](#effect-on-iron-intake-b28-second-scheme-reads-combined-total) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `NI Cost!T87` | [The total under the West Bengal ration-card table adds every 'Beneficiaries' column of the totals row, including the three subtotal columns, so most people are counted two or three times: it shows 231.5 million where the](#ni-cost-t87-total-adds-subtotals-to-components) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Effect on iron intake!G10:G11` | [The notes on G10 and G11 both say that five feeding days per week are assumed, while the calculations use specific feeding-day counts over the trials and give 4.76 and 5.14 days per week.](#effect-on-iron-intake-g10-feeding-frequency-notes) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation trials!K1` | [The heading of column K says the iron-deficiency share of anemia is for 'all ages', but every formula in the column takes the share for the trial's own age group from column G (5 to 14 or 5 to 9).](#iron-supplementation-trials-k1-all-ages-heading) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `NI EV!B34` | [The share of the study population drinking tea with rice meals gives the five trials other than Ara 2019 the share of children who drink tea 'with or without meals' (row 25, 10%), although the note says tea was consumed ](#ni-ev-b34-study-tea-share-counts-all-tea) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `VOI!A6, VOI!B6` | [The A6 note says the two states' funding includes two Phase 2 years plus three extra years, but Phase 2 is budgeted for three years and B6 counts only two years of costs.](#voi-a6-funding-years-disagree) | 0 confirm, 0 refute, 0 unclear |
@@ -25,7 +26,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `Iron supplementation CEA!B24` | [The B24 note says the program inflammation index weights separate under- and over-15 ratings, but D24 copies the cited analysis's single India under-20 score of 2/9.](#iron-supplementation-cea-b24-obsolete-age-weighting) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Iron supplementation CEA!B34` | [B34 describes anemia YLDs averted by fortification at all ages, but D34 combines the under-20 anemia rate with the number consuming supplements and the adjusted supplementation effect.](#iron-supplementation-cea-b34-all-ages-fortification) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `VOI!A7` | [A7 labels other Indian states' funding in millions of dollars even though B7 reports the entire $6,780,222 in dollars.](#voi-a7-dollars-labeled-millions) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Effect on iron intake!G10:G11` | [The notes on G10 and G11 both say that five feeding days per week are assumed, while the calculations use specific feeding-day counts over the trials and give 4.76 and 5.14 days per week.](#effect-on-iron-intake-g10-feeding-frequency-notes) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Iron supplementation CEA!E27` | [The source link for the -20% relative iron intake assumption in D27 points to E89:F89 in this same workbook, a range that supplies no such dose comparison on any tab.](#iron-supplementation-cea-e27-unrelated-source-range) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
@@ -265,6 +265,33 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `NI Cost!T87` → `=SUM(L86,R86)`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently by recomputing every district subtotal and then summing the districts. J is F+H, L is D+J and R is N+P in each row and in the totals. T87 adds all eight beneficiaries columns, so PHH and SPHH occur three times and the other beneficiaries twice. The GEN column is explicitly excluded. The same 88429552 follows from the five component groups, the two broad groups and the sum down T62:T84.
+
+### effect-on-iron-intake-g10-feeding-frequency-notes
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Effect on iron intake!G10:G11`
+
+**Claim.** The notes on G10 and G11 both say that five feeding days per week are assumed, while the calculations use specific feeding-day counts over the trials and give 4.76 and 5.14 days per week.
+
+**Evidence.**
+
+- `Effect on iron intake!G1`: `value 'Fortification frequency (days/week)'`
+- `Effect on iron intake!A10`: `value 'Radhika 2011'`
+- `Effect on iron intake!G10`: `=7*(166/244)`
+- `Effect on iron intake!H10`: `value 8`
+- `Effect on iron intake!K10`: `=138/166`
+- `Effect on iron intake!A11`: `value 'Thankachan 2012'`
+- `Effect on iron intake!G11`: `=7*(134/(365/2))`
+- `Effect on iron intake!H11`: `value 6`
+- `Effect on iron intake!I10`: `=F10*G10`
+- `Effect on iron intake!I11`: `=F11*G11`
+
+**Expected.** Explain the 166 days in 244 and 134 days in half a year in the notes, including the basis for the 134 days. Retain the existing formulas pending source verification.
+
+**Explanation.** Both notes make an explicit assumption of five based on school meals. G10 uses the 166 effective days described in K10 after exclusions, over the eight months in H10. G11 follows the same calendar approach over the six months in H11. Five might be a rough description of both, but the formulas use different counts and the unrounded rates feed I and L. I found no separate confirmation of the 134 count and am flagging the documentation of the calculation only.
+
+**Impact basis.** Note edits leave all outputs unchanged. As a check on the distinction, forcing both frequencies to exactly 5 in recalc.py would move L15 from 14.19113809 to 14.20752184 and full E144/F144 from 10.85196934/10.83129203 to 10.84446363/10.8242362. That sensitivity is not a proposed change.
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** I read rows 9 to 14 of the tab with their notes. The notes on G10 and G11 both begin 'We assume this is 5, since fortified rice delivered at school meals', but neither cell holds 5 or is built from 5: G10 is =7*(166/244), 4.76 days a week, and G11 is =7*(134/(365/2)), 5.14. For G10 the workbook itself shows where the formula comes from: the note on K10 quotes the trial's '166 effective feeding days', K10 divides by the same 166, and 244 days is the eight months in H10. G9 is built the same way from the 120 feeding days quoted in its own row. So the formulas are the considered side and the two notes describe an earlier, simpler entry. I looked for a reading under which the notes still fit: 'assume 5' could be meant as the school week from which holidays are then taken off, but then G11 could not exceed 5, and nothing in either formula starts from 5. No other note covers the row. This is a stale note over a working formula, so label-mismatch with impact none is right, and I agree that the formulas should stay. Two limits on my confidence. First, I could not trace the 134 in G11: no note in the tab quotes it and the workbook has no source snapshot for the trial, so I cannot rule out that G11 is the mistaken side for that row (for G10 I can). Second, the mismatch is small in what it would do to a reader: 4.76 and 5.14 are both 'about 5'.
 
 ### iron-supplementation-trials-k1-all-ages-heading
 
@@ -530,31 +557,6 @@ filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=""All causes"", '
 **Impact basis.** A7 has no readers. Changing its unit to USD in recalc.py leaves B7 at 6780221.833, VOI B11 at 0.287273633, Iron fortification CEA E144:F144 at 10.85196934 and 10.83129203 and the two simple results unchanged.
 
 **Proposed fix.** `VOI!A7` → `Additional funding to other Indian states to support rice fortification in the next 5 years, USD`
-
-### effect-on-iron-intake-g10-feeding-frequency-notes
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Effect on iron intake!G10:G11`
-
-**Claim.** The notes on G10 and G11 both say that five feeding days per week are assumed, while the calculations use specific feeding-day counts over the trials and give 4.76 and 5.14 days per week.
-
-**Evidence.**
-
-- `Effect on iron intake!G1`: `value 'Fortification frequency (days/week)'`
-- `Effect on iron intake!A10`: `value 'Radhika 2011'`
-- `Effect on iron intake!G10`: `=7*(166/244)`
-- `Effect on iron intake!H10`: `value 8`
-- `Effect on iron intake!K10`: `=138/166`
-- `Effect on iron intake!A11`: `value 'Thankachan 2012'`
-- `Effect on iron intake!G11`: `=7*(134/(365/2))`
-- `Effect on iron intake!H11`: `value 6`
-- `Effect on iron intake!I10`: `=F10*G10`
-- `Effect on iron intake!I11`: `=F11*G11`
-
-**Expected.** Explain the 166 days in 244 and 134 days in half a year in the notes, including the basis for the 134 days. Retain the existing formulas pending source verification.
-
-**Explanation.** Both notes make an explicit assumption of five based on school meals. G10 uses the 166 effective days described in K10 after exclusions, over the eight months in H10. G11 follows the same calendar approach over the six months in H11. Five might be a rough description of both, but the formulas use different counts and the unrounded rates feed I and L. I found no separate confirmation of the 134 count and am flagging the documentation of the calculation only.
-
-**Impact basis.** Note edits leave all outputs unchanged. As a check on the distinction, forcing both frequencies to exactly 5 in recalc.py would move L15 from 14.19113809 to 14.20752184 and full E144/F144 from 10.85196934/10.83129203 to 10.84446363/10.8242362. That sensitivity is not a proposed change.
 
 ### iron-supplementation-cea-e27-unrelated-source-range
 
