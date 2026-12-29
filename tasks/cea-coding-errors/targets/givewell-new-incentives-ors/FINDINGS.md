@@ -10,11 +10,11 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | large | `ORS Main CEA!R110:AU110` | [For the 30 prospective-state columns, the deaths expected among newly treated children are worked out with the average child's risk of dying (row 98) instead of the untreated child's risk (row 99) that the nine current-s](#ors-main-cea-r110-prospective-states-average-risk) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `ORS Inputs!K48` | [ORS Inputs!K48 (Jigawa, late neonatal rotavirus deaths) filters the GBD table on "Early Neonatal" where every other state in row 48 filters on "Late Neonatal", so Jigawa's late neonatal figure repeats its early neonatal ](#ors-inputs-k48-reads-early-neonatal) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `ORS Moral weights!P7, ORS Moral weights!D6` | [P7, the '<1 year' row of the pasted deaths table, is =SUM(P4:P6), which adds the Under 5 total (P4) to the early and late neonatal deaths, giving 102,408 deaths under age one against 97,593 under age five; D6 then derive](#ors-moral-weights-p7-sum-includes-under-5) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `ORS Main CEA!I204:AU204, ORS Main CEA!I214:AU214` | [Rows 204 and 214 multiply the value of the spending another funder would shift to the program by the 'proportion of the program that would still occur' (H193, H194) a second time, although rows 203 and 213 have already s](#ors-main-cea-i204-proportion-applied-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `GBD estimates_ORS!B2` | [B2 calls the B:I table probability of death under age one, although its ratios describe how recorded deaths are distributed by age or cause.](#gbd-estimates-ors-b2-death-share-heading) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `ORS Main CEA!H55:H56, ORS Main CEA!H58:H59, ORS Inputs!H77:H` | [ORS Main CEA!H55, H56, H58 and H59 hold their own typed copies of the four Wagner et al. inputs that ORS Inputs!H77:H80 carry, instead of reading them as the rows just above do, so nothing reads ORS Inputs!H77:H80, and t](#ors-main-cea-h55-typed-copies-of-inputs) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `ORS Main CEA!H198:H199, ORS Main CEA!H195, ORS Inputs!H139:H` | [ORS Main CEA!H198, H199 and H195 are typed copies of three leverage and funging inputs that ORS Inputs carries in H139, H140 and H136, instead of reading them as the neighbouring rows 188, 189, 193 and 194 do, so nothing](#ors-main-cea-h198-typed-copy-of-inputs) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `ORS Moral weights!P7, ORS Moral weights!D6` | [P7, the '<1 year' row of the pasted deaths table, is =SUM(P4:P6), which adds the Under 5 total (P4) to the early and late neonatal deaths, giving 102,408 deaths under age one against 97,593 under age five; D6 then derive](#ors-moral-weights-p7-sum-includes-under-5) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `ORS Main CEA!I266:AU266, ORS Main CEA!I271:AU271` | [In the two rows labelled 'Total supplemental grantee-level adjustment', the state columns read row 226, a leverage and funging row ('Value lost by shifting spending ...'), instead of the grantee-level adjustment row, so ](#ors-main-cea-i266-reads-leverage-row) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -78,6 +78,37 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `ORS Inputs!K48` → `=FILTER('GBD estimates_ORS'!$BS$3:$BS$193,'GBD estimates_ORS'!$BL$3:$BL$193=K$3,'GBD estimates_ORS'!$BO$3:$BO$193="Late Neonatal")`
 
 > **Review (gpt-6): confirmed, high confidence.** I matched each state's three neonatal/post-neonatal entries to the pasted table by location, age and rotavirus. All 190 records in the relevant block have rotavirus as the cause. The only discrepancy was K48. Its recovered FILTER specifies the same age as K47, and the cached value matches the early record, ruling out a display artifact. Jigawa has a separate late record in the same year and metric. K85 carries the duplicate into K87's sum of distinct age bands.
+
+### ors-moral-weights-p7-sum-includes-under-5
+
+**Confirmed once** · category `range-error` · impact `small` · author confidence `high` · cells `ORS Moral weights!P7, ORS Moral weights!D6`
+
+**Claim.** P7, the '<1 year' row of the pasted deaths table, is =SUM(P4:P6), which adds the Under 5 total (P4) to the early and late neonatal deaths, giving 102,408 deaths under age one against 97,593 under age five; D6 then derives post-neonatal deaths from it as 97,593 (the whole under-5 total) instead of 50,676, so the age shares and both moral weights in B8 and B12 are off.
+
+**Evidence.**
+
+- `ORS Moral weights!L4`: `value 'Under 5'`
+- `ORS Moral weights!P4`: `value 97592.76361`
+- `ORS Moral weights!L7`: `value '<1 year'`
+- `ORS Moral weights!P7`: `=SUM(P4:P6)`
+- `ORS Moral weights!P7`: `value 102408.3253`
+- `ORS Moral weights!L8`: `value '1 to 4'`
+- `ORS Moral weights!P8`: `value 42100.94723`
+- `ORS Moral weights!D6`: `=(P7-P6-P5)`
+- `ORS Moral weights!D6`: `value 97592.76361`
+- `GBD estimates_ORS!BD332`: `value 'Post Neonatal'`
+- `GBD estimates_ORS!BH332`: `value 50676.2547`
+- `GBD estimates_ORS!I411`: `value 0.519262421`
+
+**Expected.** P7 should be the deaths under age one: the Under 5 total less the 1 to 4 deaths (55,492), which is also early neonatal plus late neonatal plus post-neonatal. D6 then gives 50,676 post-neonatal deaths.
+
+**Explanation.** Columns I to R hold a small pasted GBD table of diarrhoea deaths in Nigeria by age: Under 5 (row 4), Early Neonatal (row 5), Late Neonatal (row 6), '<1 year' (row 7) and 1 to 4 (row 8). Rows 4, 5, 6 and 8 are typed with lower and upper bounds; row 7 has no bounds and is a formula, =SUM(P4:P6). That range takes in the Under 5 row, so the '<1 year' figure is the under-5 total plus the two neonatal figures: 102,408, which is more than all under-5 deaths. D6, labelled Post Neonatal (28 to 364 days), is =(P7-P6-P5), meant to strip the two neonatal groups out of the under-one figure; with P7 as it is, the neonatal figures cancel and D6 equals P4 exactly, 97,592.76, the under-5 total. The data tab of the same workbook holds the right figure: GBD estimates_ORS!BH332 gives 50,676.25 post-neonatal diarrhoea deaths for Nigeria in 2021, and its I411 gives the post-neonatal share of under-5 deaths as 51.9%, where row 11 here shows 67.5%. The table's own rows also show it: early neonatal, late neonatal, post-neonatal and 1 to 4 must add to the Under 5 total, and with D6 as computed they add to 144,509 against 97,593. With P7 corrected to the under-5 total less the 1 to 4 deaths, D6 becomes 50,676.25, matching the data tab to the last digit shown, and D11 becomes 0.5192624, matching I411. The effect is that post-neonatal deaths are over-weighted in both averages: the value of averting a death under one (B8) is slightly too high and the value under five (B12) is about 3% too low, because the 1 to 4 group, which has the highest weight (127.3), gets 29% of the deaths instead of 43%.
+
+**Impact basis.** recalc.py with ORS Moral weights!P7 set to =P4-P8: P7 102408.3253 -> 55491.81638; D6 97592.76361 -> 50676.25469; B7:D7 0.0219, 0.0252, 0.9530 -> 0.0404, 0.0464, 0.9132; B8 99.91854497 -> 99.2578504 (-0.661%); B11:E11 0.0155, 0.0178, 0.6753, 0.2913 -> 0.0229, 0.0264, 0.5193, 0.4314; B12 107.8957853 -> 111.3550697 (+3.21%). B8 and B12 feed ORS Inputs!H95 and H96. Results: ORS Main CEA!I253 35.81393208 -> 35.60656938 (-0.579%), J253 26.9854396 -> 26.83233883 (-0.567%), K253 30.91107099 -> 30.7348393 (-0.57%), L253 19.57880198 -> 19.46867475 (-0.562%), M253 27.20004643 -> 27.04541647 (-0.568%); combined results I261 22.28192038 -> 22.26922078 (-0.057%), J261 11.7733008 -> 11.76392439, K261 20.23349393 -> 20.22270089. I watched columns I to M of row 253 and I to K of row 261 only; the other states should move by a similar fraction.
+
+**Proposed fix.** `ORS Moral weights!P7` → `=P4-P8`
+
+> **Review (gpt-6): confirmed, high confidence.** I matched the Nigeria, both-sex, 2021 diarrheal death counts to GBD estimates_ORS BH329:BH333. All four pasted points agree exactly with their age groups. Adding the three non-overlapping infant groups yields 55491.816385, equal to BH333 less BH329 within export precision. The existing P7 includes under-five and both neonatal groups, so subtracting the neonatal groups at D6 mechanically leaves all under-five deaths. Correcting P7 alone also recovers the 51.926% post-neonatal share calculated separately in I411.
 
 ### ors-main-cea-i204-proportion-applied-twice
 
@@ -204,35 +235,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with H198 =='ORS Inputs'!H139: H198 0.005071 -> 0.005057 (-0.276%); I253 35.81393208 -> 35.81351479 (-0.00117%), AE253 2.243882764 -> 2.243465477 (-0.0186%), I261 22.28192038 -> 22.28189483 (-0.000115%), AE261 1.517437204 -> 1.517411648 (-0.00168%). In a run with all three cells linked, watching I253:AU253, AE253 (FCT, the lowest multiple) was the largest relative change at -0.0186%, then AA253 at -0.015%; linking H199 and H195 added nothing to the H198 effect (I261 again -> 22.28189483), since those pairs are equal. A later revision of ORS Inputs!H139 or H140 would not reach the results at all.
 
 **Proposed fix.** `ORS Main CEA!H198` → `='ORS Inputs'!H139`; `ORS Main CEA!H199` → `='ORS Inputs'!H140`; `ORS Main CEA!H195` → `='ORS Inputs'!H136`
-
-### ors-moral-weights-p7-sum-includes-under-5
-
-**Unreviewed** · category `range-error` · impact `small` · author confidence `high` · cells `ORS Moral weights!P7, ORS Moral weights!D6`
-
-**Claim.** P7, the '<1 year' row of the pasted deaths table, is =SUM(P4:P6), which adds the Under 5 total (P4) to the early and late neonatal deaths, giving 102,408 deaths under age one against 97,593 under age five; D6 then derives post-neonatal deaths from it as 97,593 (the whole under-5 total) instead of 50,676, so the age shares and both moral weights in B8 and B12 are off.
-
-**Evidence.**
-
-- `ORS Moral weights!L4`: `value 'Under 5'`
-- `ORS Moral weights!P4`: `value 97592.76361`
-- `ORS Moral weights!L7`: `value '<1 year'`
-- `ORS Moral weights!P7`: `=SUM(P4:P6)`
-- `ORS Moral weights!P7`: `value 102408.3253`
-- `ORS Moral weights!L8`: `value '1 to 4'`
-- `ORS Moral weights!P8`: `value 42100.94723`
-- `ORS Moral weights!D6`: `=(P7-P6-P5)`
-- `ORS Moral weights!D6`: `value 97592.76361`
-- `GBD estimates_ORS!BD332`: `value 'Post Neonatal'`
-- `GBD estimates_ORS!BH332`: `value 50676.2547`
-- `GBD estimates_ORS!I411`: `value 0.519262421`
-
-**Expected.** P7 should be the deaths under age one: the Under 5 total less the 1 to 4 deaths (55,492), which is also early neonatal plus late neonatal plus post-neonatal. D6 then gives 50,676 post-neonatal deaths.
-
-**Explanation.** Columns I to R hold a small pasted GBD table of diarrhoea deaths in Nigeria by age: Under 5 (row 4), Early Neonatal (row 5), Late Neonatal (row 6), '<1 year' (row 7) and 1 to 4 (row 8). Rows 4, 5, 6 and 8 are typed with lower and upper bounds; row 7 has no bounds and is a formula, =SUM(P4:P6). That range takes in the Under 5 row, so the '<1 year' figure is the under-5 total plus the two neonatal figures: 102,408, which is more than all under-5 deaths. D6, labelled Post Neonatal (28 to 364 days), is =(P7-P6-P5), meant to strip the two neonatal groups out of the under-one figure; with P7 as it is, the neonatal figures cancel and D6 equals P4 exactly, 97,592.76, the under-5 total. The data tab of the same workbook holds the right figure: GBD estimates_ORS!BH332 gives 50,676.25 post-neonatal diarrhoea deaths for Nigeria in 2021, and its I411 gives the post-neonatal share of under-5 deaths as 51.9%, where row 11 here shows 67.5%. The table's own rows also show it: early neonatal, late neonatal, post-neonatal and 1 to 4 must add to the Under 5 total, and with D6 as computed they add to 144,509 against 97,593. With P7 corrected to the under-5 total less the 1 to 4 deaths, D6 becomes 50,676.25, matching the data tab to the last digit shown, and D11 becomes 0.5192624, matching I411. The effect is that post-neonatal deaths are over-weighted in both averages: the value of averting a death under one (B8) is slightly too high and the value under five (B12) is about 3% too low, because the 1 to 4 group, which has the highest weight (127.3), gets 29% of the deaths instead of 43%.
-
-**Impact basis.** recalc.py with ORS Moral weights!P7 set to =P4-P8: P7 102408.3253 -> 55491.81638; D6 97592.76361 -> 50676.25469; B7:D7 0.0219, 0.0252, 0.9530 -> 0.0404, 0.0464, 0.9132; B8 99.91854497 -> 99.2578504 (-0.661%); B11:E11 0.0155, 0.0178, 0.6753, 0.2913 -> 0.0229, 0.0264, 0.5193, 0.4314; B12 107.8957853 -> 111.3550697 (+3.21%). B8 and B12 feed ORS Inputs!H95 and H96. Results: ORS Main CEA!I253 35.81393208 -> 35.60656938 (-0.579%), J253 26.9854396 -> 26.83233883 (-0.567%), K253 30.91107099 -> 30.7348393 (-0.57%), L253 19.57880198 -> 19.46867475 (-0.562%), M253 27.20004643 -> 27.04541647 (-0.568%); combined results I261 22.28192038 -> 22.26922078 (-0.057%), J261 11.7733008 -> 11.76392439, K261 20.23349393 -> 20.22270089. I watched columns I to M of row 253 and I to K of row 261 only; the other states should move by a similar fraction.
-
-**Proposed fix.** `ORS Moral weights!P7` → `=P4-P8`
 
 ### ors-main-cea-i266-reads-leverage-row
 

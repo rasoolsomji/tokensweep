@@ -10,6 +10,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | moderate | `Coverage!H13` | [Coverage!H13 measures the nets used in the trials by their physical protection only (it reads Durability!H30, 90%), while the nets being funded are measured by their full protection, physical plus insecticide (Coverage r](#coverage-h13-trial-nets-physical-only) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | moderate | `Inputs!K34` | [The national DRC age-skew input is the cited calculation before its final 15% reduction in magnitude: K34 holds -20.7658% where the cited workbook's final result for DRC is -17.6509%.](#inputs-k34-missing-final-adjustment) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | moderate | `Inputs!L164:M164` | [The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, the national DRC figure of the](#inputs-l164-old-drc-net-use) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Inputs!V16, Inputs!AC16, Inputs!AE16` | [The notes assign Ondo’s cost per net to Abia, FCT and Kogi, but all three amounts differ from Ondo’s $4.91.](#inputs-v16-ondo-cost-notes) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Inputs!Y200, Inputs!AE200, Inputs!E200` | [Borno (Y200) and Kogi (AE200) carry a -15% adjustment for nets bought but never delivered, while the note on the same row (E200) says the cost per net already accounts for this and no adjustment is needed; the other 24 l](#inputs-y200-wastage-contradicts-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Confidence intervals!U2, Confidence intervals!U27:W40` | [The Ghana block of Confidence intervals (U:W) has its heading 'Ghana' in V2, the middle column, but the best-guess formulas V27:V40 look the location name up from U2, the first column, as every other block does; U2 is em](#confidence-intervals-u2-ghana-heading-misplaced) | 1 confirm, 0 refute, 0 unclear |
@@ -34,7 +35,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | moderate | `Inputs!Q138` | [Inputs!Q138 (SMC target population, Nigeria PMI states) copies a subtotal from the cited workbook that includes Borno's 2,051,770 children, because that workbook tags Borno 'PMI state' although its own funding table list](#inputs-q138-borno-in-pmi-total) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | moderate | `Inputs!W114` | [Inputs!W114, the share of under-5s in Anambra who would sleep under nets from sources other than routine channels, holds 0.066772, which is Bauchi's figure in the source workbook; Anambra's own figure there is 0.030874.](#inputs-w114-anambra-holds-bauchi) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Malaria mortality!P54` | [Malaria mortality!P54 (Nigeria, GF states) blends the three age-5-and-older ratios with the all-locations weights in H51:H53 (50% / 25% / 25%), although the GF states column has its own weights entered in P51:P53 (100% /](#malaria-mortality-p54-gf-weights-unread) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
-| Unreviewed | moderate | `Inputs!L164:M164` | [The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, the national DRC figure of the](#inputs-l164-old-drc-net-use) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `Inputs!J113, Inputs!N113, Inputs!V113, Inputs!Y113, Inputs!A` | [Six columns of row 113 (Côte d'Ivoire, Ghana, Abia, Borno, FCT and Kogi) hold 62% or, for Ghana, 77% as the share of under-5s who could have routine nets, while the row's own note derives 55% and gives 60% as the most it](#inputs-j113-cohort-share-contradicts-note) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Confidence intervals!AS5:CC5` | [In the 'Final cost-effectiveness estimate' row of Confidence intervals, the cells for the 13 single Nigerian states (AS5, AV5, ... CC5) each read a different location's result from Main CEA row 239: Abia reads the empty ](#confidence-intervals-as5-states-wrong-columns) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | small | `Main CEA!AF106:AH106` | [In row 106 (burden reduction from nets already in use), I106:AE106 apply the insecticide resistance adjustment for PBO nets ('Insecticide resistance' rows 42 to 44), but the last three columns, AF106:AH106 (Lagos, Ondo, ](#main-cea-af106-old-resistance-formula) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -108,6 +108,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Inputs!K34` → `-0.1765092543`
 
 > **Review (gpt-6): confirmed, medium confidence.** The national DRC value reproduces the supporting calculation with its last adjustment switched off. I checked the DRC H91 note on the conservative assumption about children aged 3–4 and the H92 link into Inputs from CEA I32 in givewell-support-itn-age-skew-2026. K63 in this model is a distinct timing factor and is zero. J34 explains a rough choice for Côte d'Ivoire, without extending that exception to DRC. AK34 names an unpublished analysis, so the precise version originally copied is uncertain. The numerical match strongly supports an omitted or subsequently added final step, but does not establish when K34 was updated.
+
+### inputs-l164-old-drc-net-use
+
+**Confirmed once** · category `stale-value` · impact `moderate` · author confidence `medium` · cells `Inputs!L164:M164`
+
+**Claim.** The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, the national DRC figure of the December 2024 model.
+
+**Evidence.**
+
+- `Inputs!E164`: `value 'Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets'`
+- `Inputs!AJ164`: `value 'GBD 2023 (DRC); GBD 2021 (rest)'`
+- `Inputs!K2`: `value 'DRC'`
+- `Inputs!L3`: `value 'Ituri'`
+- `Inputs!M3`: `value 'Kasai Oriental'`
+- `Inputs!K164`: `value 0.647599561081538`
+- `Inputs!L164`: `value 0.67518`
+- `Inputs!M164`: `value 0.67518`
+- `Main CEA!L105`: `=Inputs!L164`
+- `Main CEA!L107`: `=L104/(1-L106)`
+
+**Expected.** The province columns take the same GBD 2023 net-use figure as the DRC column until province figures exist.
+
+**Explanation.** Row 164 is the share of under-5s sleeping under nets in the population that GBD's death rates describe; the model uses it to undo the effect of existing nets on the GBD death rate (Main CEA rows 105 to 107). All three columns K, L and M sit under the heading DRC, and the two province columns hold the same figure as each other, 0.67518, so it is not a figure worked out for either province. The published December 2024 nets model (a copy is in this repository at targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J166:L166) has 0.67518 in all three DRC columns of this row. In this model only K164 changed, to 0.6476, and the source label became 'GBD 2023 (DRC); GBD 2021 (rest)'. Net use should come from the same GBD round as the death rate it corrects, and in the province columns the death rate is already the newer one: the lookups in rows 121 onward return the same DRC figures in L and M as in K. So the two province cells were left behind when the DRC column was updated. A finding already filed in this target, inputs-l132-drc-provinces-old-adjustments, shows the same thing for rows 132 and 133; the row above this one, 163 (deaths averted by vaccines), has the same pattern (K -0.051488, L and M -0.107855) but no label that contradicts it, so I leave it out of the claim. Innocent reading considered: the provinces may be kept on older data on purpose; no note says so and the label says the opposite. The sister model (target givewell-itn-2026) has the same two cells and a finding on them, inputs-l164-old-drc-net-use, confirmed by two reviewers, which I read before checking this workbook; the check of the December 2024 copy and the recalculation are my own.
+
+**Impact basis.** recalc.py with Inputs!L164:M164 set to =$K164: Main CEA!L239 (Ituri) 17.03192501 -> 16.58830084 (-2.6%) and Main CEA!M239 (Kasai Oriental) 13.4441615 -> 13.10720769 (-2.51%). The DRC column K239 stays 15.47104338.
+
+**Proposed fix.** `Inputs!L164` → `=$K164`; `Inputs!M164` → `=$K164`
+
+> **Review (gpt-6): confirmed, medium confidence.** The older snapshot 1gMS_XmXwT under givewell-support-subnational-burden-2024 has J166:L166 all at 0.67518 and explicitly names GBD 2021. In this copy all three columns still look up national DRC by row 2, including the same 60666.62 under-five deaths in row 129, but only K164 changed when the source label changed. The sister 2026 ITN model repeats this pattern. Province-specific coverage is conceivable, but the identical old national value in both columns and the use of the same national GBD baseline make a missed update more likely. I would treat the proposed national figure as a proxy pending the unpublished 2023 update. The public E164 link alone cannot verify either value. Its National_level_model E212:E216 DRC u5_use figures average 0.64127964 for 2017–21.
 
 ### inputs-v16-ondo-cost-notes
 
@@ -810,33 +839,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Malaria mortality!P54` → `=IF(P51="-",P48,SUMPRODUCT({P48,$H49,$H50},{P51,P52,P53}))`
 
 > **Review (claude-fable-5-2): confirmed, high confidence (same model as the finding; not counted).** Repeat find, from the same model that wrote the finding, made while auditing the unit that holds the input cells (inputs-r0118-r0164). It is not a blind one: I knew before starting that a finding with this id had been filed, though I had not read it, and I read its text only after my own pass. In that pass I listed every formula that reads Inputs rows 118 to 164. Rows 151 to 153 (the three weights) hold 0.5, 0.25, 0.25 in column H, a dash in I:O and R:U, 0.5, 0.25, 0.25 in V:AH and 1, 0, 0 in P (GF states); Q is empty. Malaria mortality rows 51 to 53 pull them column for column. Row 54 has two patterns: V54:AH54 read their own column's weights, I54:U54 use the column H weights. trace.py reports that Malaria mortality!P51, P52 and P53 are read by 0 cells, while V51 is read by V54. So the 100% / 0% / 0% entered for the GF states reaches nothing, and the column is computed with 50% / 25% / 25%. I checked for an innocent explanation: there is no note on Malaria mortality!P54 or P51 or on Inputs!P151:P153; the column is not one of those marked with a dash (which is how the rows say 'no weights of its own'); and in the sister model targets/givewell-itn-2026 the GF states cell is the per-column formula (Malaria mortality!N54 =IF(N51="-",N48,SUMPRODUCT({N48,$H49,$H50},{N51,N52,N53})), value 0.6251245418), with its neighbour for the PMI states on the general formula, as here. The proposed formula is that one moved to column P, and it gives the same 0.6251245418. I agree with the category and the size. One thing a reader may ask: whether the inputs, and not the formula, are the leftover. The sister model answers that for me, since it keeps both the inputs and a formula that reads them.
-
-### inputs-l164-old-drc-net-use
-
-**Unreviewed** · category `stale-value` · impact `moderate` · author confidence `medium` · cells `Inputs!L164:M164`
-
-**Claim.** The row's source label says the DRC figures are from GBD 2023, and the DRC column was updated (64.8%), but the two DRC provinces, Ituri (L164) and Kasai Oriental (M164), still hold 67.518%, the national DRC figure of the December 2024 model.
-
-**Evidence.**
-
-- `Inputs!E164`: `value 'Baseline proportion of people under age 5 represented by GBD burden estimates sleeping under nets'`
-- `Inputs!AJ164`: `value 'GBD 2023 (DRC); GBD 2021 (rest)'`
-- `Inputs!K2`: `value 'DRC'`
-- `Inputs!L3`: `value 'Ituri'`
-- `Inputs!M3`: `value 'Kasai Oriental'`
-- `Inputs!K164`: `value 0.647599561081538`
-- `Inputs!L164`: `value 0.67518`
-- `Inputs!M164`: `value 0.67518`
-- `Main CEA!L105`: `=Inputs!L164`
-- `Main CEA!L107`: `=L104/(1-L106)`
-
-**Expected.** The province columns take the same GBD 2023 net-use figure as the DRC column until province figures exist.
-
-**Explanation.** Row 164 is the share of under-5s sleeping under nets in the population that GBD's death rates describe; the model uses it to undo the effect of existing nets on the GBD death rate (Main CEA rows 105 to 107). All three columns K, L and M sit under the heading DRC, and the two province columns hold the same figure as each other, 0.67518, so it is not a figure worked out for either province. The published December 2024 nets model (a copy is in this repository at targets/givewell-support-subnational-burden-2024/sources/1gMS_XmXwT, Inputs!J166:L166) has 0.67518 in all three DRC columns of this row. In this model only K164 changed, to 0.6476, and the source label became 'GBD 2023 (DRC); GBD 2021 (rest)'. Net use should come from the same GBD round as the death rate it corrects, and in the province columns the death rate is already the newer one: the lookups in rows 121 onward return the same DRC figures in L and M as in K. So the two province cells were left behind when the DRC column was updated. A finding already filed in this target, inputs-l132-drc-provinces-old-adjustments, shows the same thing for rows 132 and 133; the row above this one, 163 (deaths averted by vaccines), has the same pattern (K -0.051488, L and M -0.107855) but no label that contradicts it, so I leave it out of the claim. Innocent reading considered: the provinces may be kept on older data on purpose; no note says so and the label says the opposite. The sister model (target givewell-itn-2026) has the same two cells and a finding on them, inputs-l164-old-drc-net-use, confirmed by two reviewers, which I read before checking this workbook; the check of the December 2024 copy and the recalculation are my own.
-
-**Impact basis.** recalc.py with Inputs!L164:M164 set to =$K164: Main CEA!L239 (Ituri) 17.03192501 -> 16.58830084 (-2.6%) and Main CEA!M239 (Kasai Oriental) 13.4441615 -> 13.10720769 (-2.51%). The DRC column K239 stays 15.47104338.
-
-**Proposed fix.** `Inputs!L164` → `=$K164`; `Inputs!M164` → `=$K164`
 
 ### inputs-j113-cohort-share-contradicts-note
 
