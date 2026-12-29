@@ -1,0 +1,20 @@
+{
+  "finding": "key-f24-vaccinated-dose-threshold",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "The Key tab defines 'Children vaccinated' as 'Children that have received at least three doses of either vaccine'. I checked what the model's count of vaccinated children actually is. 'Children vaccinated'!I50, 'Total additional children vaccinated if we make the grant', is the grant divided by the cost per child (row 44), and that cost is built on row 26, the average number of doses a vaccinated child receives, which starts from a first-dose share of 1 (row 22, with the note that every child in the model gets at least one dose) and multiplies down through the drop-out rates to 2.69 doses. So the unit being counted is a child who starts the series. The tab's own later rows say so directly: row 63 is '% of vaccinated children who receive at least 3 doses', 61% for Burkina Faso, and rows 65 and 67 give 70,232 first doses, equal to the count in row 50, against 42,994 third doses. If 'vaccinated' meant three or more doses, 'the share of vaccinated children with at least three doses' would be 100% by definition. The efficacy calculation is built on the same population: Vaccine efficacy rows 14 to 17 split 'vaccinated children' into those with four, three, two and only one dose, and row 86 weights their effects, giving one-dose children zero. CEA row 15 then multiplies that average effect by the row 50 count. So throughout the calculation a vaccinated child is one with at least one dose, and the Key's definition describes a different, smaller group. A reader using the Key would take the model's 70,232 children to be completers. I noticed the tension myself when auditing the first rows of Vaccine efficacy in this session but did not follow it up then, so this is a review and not an independent find. The numbers are consistent with one another, so only the definition needs changing.",
+  "impact_check": "Key!F24 is text that nothing reads; no number changes. Stored values relied on: 'Children vaccinated'!I50 = 70232.18455, I65 = 70232.18455, I67 = 42994.31124, I63 = 0.612173913.",
+  "evidence": [
+    {"cell": "Key!F24", "value": "Children that have received at least three doses of either vaccine. We believe that four doses offer better protection, but the majority of benefits come from the third dose."},
+    {"cell": "Children vaccinated!E63", "value": "% of vaccinated children who receive at least 3 doses"},
+    {"cell": "Children vaccinated!I63", "formula": "=I55*I56*I57"},
+    {"cell": "Children vaccinated!I50", "formula": "=$H49/I44"},
+    {"cell": "Children vaccinated!I65", "formula": "=I61*I$50"},
+    {"cell": "Children vaccinated!I67", "formula": "=I63*I$50"},
+    {"cell": "Vaccine efficacy!E17", "value": "Share of vaccinated children who will receive only 1 dose of the vaccine"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
