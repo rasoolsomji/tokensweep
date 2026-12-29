@@ -10,9 +10,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 |---|---|---|---|---|
 | Confirmed once | large | `CEA!B48, CEA!C48` | [The present value of the income gain is an annuity that starts at once and runs for the working years, but the sheet's own delay before income starts (8.8 years, B44) is used only to shorten the annuity and never to disc](#cea-b48-delay-before-income-not-discounted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | moderate | `CEA!B43` | [The years from the intervention to retirement are typed as 45, which the note beside it describes as retirement at 60 less the students' current age. The students are 10 to 12 years old, so that difference is 48 to 50; 4](#cea-b43-working-years-not-60-less-age) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `CEA!B67` | [The fixed share of annual costs at scale leaves the $1,840 annual maintenance charge out of both fixed costs and total costs, even though B53 includes it as a fixed charge.](#cea-b67-omits-annual-maintenance) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `CEA!B35` | [The inline comment in B35 names B33/B32 as the literacy ratio, while B34/B33 is the ratio of the two literacy rates used by the calculation.](#cea-b35-wrong-literacy-references) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `CEA!B2, CEA!B50` | [The conversion from a year of doubled consumption to DALY equivalents is entered as 1/2.5 = 0.4, so the bar in B50 shows $75 per DALY equivalent, while the note on the bar works it out with 0.435 and gets about $69. Ambi](#cea-b2-conversion-differs-from-bar-note) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `CEA!B67` | [The fixed share of annual costs at scale leaves the $1,840 annual maintenance charge out of both fixed costs and total costs, even though B53 includes it as a fixed charge.](#cea-b67-omits-annual-maintenance) | 0 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -69,6 +69,35 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, medium confidence.** The age range is operational. B58 extracts three cohorts aged 10–12 from B57, B60 restricts those to enrolled children and B64 divides the required reach by that population. F43 explicitly measures from current age to 60. The 45 years could represent a career beginning at 15, but B45 then subtracts the full remaining schooling delay again. Even the oldest targeted students have 48 years to 60. There is no specified average age so 49 is a reasonable midpoint sensitivity. Whence's match to a test-score effect is unrelated.
 
+### cea-b67-omits-annual-maintenance
+
+**Confirmed once** · category `range-error` · impact `small` · author confidence `high` · cells `CEA!B67`
+
+**Claim.** The fixed share of annual costs at scale leaves the $1,840 annual maintenance charge out of both fixed costs and total costs, even though B53 includes it as a fixed charge.
+
+**Evidence.**
+
+- `CEA!A67`: `value '% of costs that are fixed'`
+- `CEA!B67`: `=B8/(B8+B27*B53)`
+- `CEA!A8`: `value 'Ongoing annual fixed costs when at scale [Suggest: $280,000]'`
+- `CEA!B8`: `value 280000`
+- `CEA!A10`: `value 'Annual maintenance cost'`
+- `CEA!B10`: `value 1600`
+- `CEA!B11`: `value 1.15`
+- `CEA!B12`: `=B10*B11`
+- `CEA!B27`: `=B26*B23`
+- `CEA!B53`: `=(B8+B12)/(B50*B49-B27)`
+
+**Expected.** Include B12 alongside B8 in the numerator and denominator of the cost share at the B53 student count.
+
+**Explanation.** I found this while reviewing the discounting of earnings. Multiplying out the B53 break-even equation gives total annual cost B8+B12+B27*B53. Maintenance is the annual amount B10 times an allowance B11, independent of student numbers, and B53 adds it to the ongoing fixed budget. Only SMS spending scales with enrollment. Excluding one-off setup costs follows the B53 label, but maintenance recurs and even a narrower definition of fixed costs would still require maintenance in the denominator.
+
+**Impact basis.** recalc.py with B67=(B8+B12)/(B8+B12+B27*B53) changes the diagnostic from 48.70536% to 48.86901%. B67 has no readers, giving 0% headline change. B53:C53 stay at 64924.13924 and 9178.865747, with all of B52:C54 and B63:C65 unchanged.
+
+**Proposed fix.** `CEA!B67` → `=(B8+B12)/(B8+B12+B27*B53)`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** B67, '% of costs that are fixed', is =B8/(B8+B27*B53): ongoing annual fixed costs over those costs plus SMS spending at the break-even number of students. The model's own account of annual cost at scale has a third item. The break-even row B53 is =(B8+B12)/(B50*B49-B27), which rearranges to total annual cost = B8 + B12 + B27 x students, where B12 is the annual maintenance cost with its allowance (1,840 dollars). So the model treats maintenance as a recurring cost that does not vary with student numbers, and B67 leaves it out of both the fixed part and the total. The claim is therefore right as arithmetic: the share computed is not the fixed share of the costs the model itself uses one block higher. I considered a narrower reading under which 'fixed costs' means only the line labelled 'Ongoing annual fixed costs' (B8) and maintenance is a separate category; even then the total in the denominator should include maintenance, and the share would be 48.55%, not the 48.71% shown, so the formula is incomplete on either reading. I keep this at medium for two reasons: the cell is a side diagnostic that nothing reads, and the omitted amount is 1,840 dollars against a total of about 575,000, so the share moves by 0.16 of a percentage point, small enough that an author may have left it out knowingly. I would also call the category inconsistent-formula, not range-error, since no range is involved. No result is affected.
+
 ### cea-b35-wrong-literacy-references
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `CEA!B35`
@@ -118,31 +147,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `CEA!B2` → `=1/2.3`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently while tracing the break-even inputs. F50 divides 30 by 0.435 whereas B50 divides by 0.4. I verified that the prior lesson plans CEA (Rwanda) B66 uses 1/2.3, consistent with the text. It is cited here for scale and does not establish which convention was intended for conversion. The mismatch is clear, but I would verify that choice before changing B2. An impact of none applies to a text-only fix in F50. Changing B2 does affect intermediate numbers.
-
-### cea-b67-omits-annual-maintenance
-
-**Unreviewed** · category `range-error` · impact `small` · author confidence `high` · cells `CEA!B67`
-
-**Claim.** The fixed share of annual costs at scale leaves the $1,840 annual maintenance charge out of both fixed costs and total costs, even though B53 includes it as a fixed charge.
-
-**Evidence.**
-
-- `CEA!A67`: `value '% of costs that are fixed'`
-- `CEA!B67`: `=B8/(B8+B27*B53)`
-- `CEA!A8`: `value 'Ongoing annual fixed costs when at scale [Suggest: $280,000]'`
-- `CEA!B8`: `value 280000`
-- `CEA!A10`: `value 'Annual maintenance cost'`
-- `CEA!B10`: `value 1600`
-- `CEA!B11`: `value 1.15`
-- `CEA!B12`: `=B10*B11`
-- `CEA!B27`: `=B26*B23`
-- `CEA!B53`: `=(B8+B12)/(B50*B49-B27)`
-
-**Expected.** Include B12 alongside B8 in the numerator and denominator of the cost share at the B53 student count.
-
-**Explanation.** I found this while reviewing the discounting of earnings. Multiplying out the B53 break-even equation gives total annual cost B8+B12+B27*B53. Maintenance is the annual amount B10 times an allowance B11, independent of student numbers, and B53 adds it to the ongoing fixed budget. Only SMS spending scales with enrollment. Excluding one-off setup costs follows the B53 label, but maintenance recurs and even a narrower definition of fixed costs would still require maintenance in the denominator.
-
-**Impact basis.** recalc.py with B67=(B8+B12)/(B8+B12+B27*B53) changes the diagnostic from 48.70536% to 48.86901%. B67 has no readers, giving 0% headline change. B53:C53 stay at 64924.13924 and 9178.865747, with all of B52:C54 and B63:C65 unchanged.
-
-**Proposed fix.** `CEA!B67` → `=(B8+B12)/(B8+B12+B27*B53)`
 

@@ -11,6 +11,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `DSW!B120:E123, DSW_long term!B120:E123, DSW 2022 to 2023 est` | [Rows 120 to 123 subtract or add counterfactual value computed as (units per dollar) x (cost per person served) x 10,000, which is value per 10,000 people served, from row 92, which is value per $10,000 donated; the two o](#dsw-b120-funging-mixes-cost-bases) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | moderate | `DSW_long term!B57` | [In the long-term tab, the cost per person for Kenya (B57) imports the grant-period cost (Costs!D37 of the cost workbook, $1.568) while Uganda and Malawi (C57, D57) import the long-term cost from row 68 of the same tab; t](#dsw-long-term-b57-kenya-grant-period-cost) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | unknown | `DSW!B81:D81, DSW_long term!B81:D81, DSW 2022 to 2023 estimat` | [The downside adjustment for within-org fungibility is typed as 0% while its note says it was set to be the same as for Evidence Action's Deworm the World; in GiveWell's 2020, 2021 and 2022 cost-effectiveness analyses tha](#dsw-b81-zero-contradicts-dtw-note) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `DSW!B122:E122, DSW_long term!B122:E122, DSW 2022 to 2023 est` | [Row 122 values savings on the upstream spending that the scenario holds fixed (row 100) instead of the downstream spending that shrinks with the program (row 101).](#dsw-b122-releases-upstream-spending) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Adherence adjustments!B111, Adherence adjustments!C111` | [The weighted averages of the trials' baseline water treatment and self-report adjustment run over all five trials, but Reller 2003 has no data in either column ('(no data)' and a blank). SUMPRODUCT counts those as zero w](#adherence-adjustments-b111-no-data-trial-counted-as-zero) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Adherence adjustments!B90, Adherence adjustments!B91` | [In the DSW counterfactual block, B90 ('[Kenya only] Water treatment due to DSW implementation during DHS survey (pp)') is computed and annotated but nothing reads it: B91 is =B85*B89*B88, whereas the parallel ILC-block c](#adherence-adjustments-b91-omits-dsw-overlap) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `DSW_long term!B23:D23, DSW_long term!B50:D50, DSW_long term!` | [The internal validity adjustments in the DSW tabs (rows 6, 23 and 50) read columns B to D of 'Internal validity adjustment', which are headed ILC Kenya, ILC Uganda and ILC Malawi; the columns built for this programme, E ](#dsw-long-term-b23-reads-ilc-columns) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
@@ -21,7 +22,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `DSW_long term!A33, DSW!A33, DSW 2022 to 2023 estimates!A33` | [The note on row 33 (relative risk for diarrhea episodes) says the value is the effect size from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias, but the row now holds 0.737, built on the 0.69 that 'Mo](#dsw-long-term-a33-note-cites-clasen-2015) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `External validity adjustment!A15, External validity adjustme` | [The notes on the dispenser (DSW) adherence adjustments say adherence 'is higher for DSW than the trials', and the two Malawi cells carry the note written for in-line chlorination ('higher for ILC'), but all three DSW adj](#external-validity-adjustment-a15-note-says-higher) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Adherence adjustments!A89` | [The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.](#adherence-adjustments-a89-describes-two-estimate-average) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `DSW!B122:E122, DSW_long term!B122:E122, DSW 2022 to 2023 est` | [Row 122 values savings on the upstream spending that the scenario holds fixed (row 100) instead of the downstream spending that shrinks with the program (row 101).](#dsw-b122-releases-upstream-spending) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `DSW!B138:D138, DSW 2022 to 2023 estimates!B140:D140` | [The deaths-averted formulas in DSW!B138:D138 and 'DSW 2022 to 2023 estimates'!B140:D140 leave out the total downside adjustment factor (row 84), which the same formula in both copies of the 2022 model (row 158, factor in](#dsw-b138-deaths-omit-downside-factor) | 0 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Unreviewed | none | `DSW!A21, DSW_long term!A21, DSW 2022 to 2023 estimates!A21` | [The note on row 21 (relative risk of all-cause mortality, over-5s) says the value is the publication bias-corrected odds ratio reported in the Kremer et al. meta-analysis, but row 21 copies row 5, which is GiveWell's own](#dsw-a21-note-describes-kremer-value) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `DSW!A3, DSW_long term!A3, DSW 2022 to 2023 estimates!A3` | [The note on A3 (percent of population under 5) gives the GBD 2019 comparison figures as 14.0% for Uganda and 17.2% for Malawi; the population data it links give 17.2% for Uganda and 14.0% for Malawi, so the two countries](#dsw-a3-note-swaps-uganda-malawi) | 0 confirm, 0 refute, 0 unclear |
@@ -132,6 +132,39 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** If the note is the stale side: none. If the value is: recalc.py --set 'DSW!B81:D81=0.05' --set 'DSW_long term!B81:D81=0.05' gives DSW!B84 1 -> 0.95; Results summary!B3 4.269041758 -> 4.089577147 (-4.2%), C3 5.45289081 -> 5.193733677 (-4.75%), D3 5.386377324 -> 5.124353596 (-4.86%), E3 5.275528027 -> 5.02514137 (-4.75%); B4 4.27485017 -> 4.095141382 (-4.2%), C4 6.147170607 -> 5.851349099 (-4.81%), D4 6.019653484 -> 5.72315525 (-4.93%), E4 5.85702974 -> 5.575497113 (-4.81%); cost per death averted E7 8376.540718 -> 8354.707821 (-0.261%: Results summary row 6 does not use row 84, only the leverage and funging adjustment, which moves slightly). The 2022 to 2023 tab was left unchanged in this run. The fall in rows 3 and 4 is a little under 5% because part of the funging calculation in rows 120 to 123, the counterfactual value of other actors' spending, does not scale with row 84.
 
 > **Review (gpt-6): confirmed, high confidence.** The three A81 notes expressly tie the value to Evidence Action's Deworm the World. I compared the same scenario text and 5% entries in the 2020, 2021 and 2022 Deworm the World tabs. The earlier water model 1dxRfhPnTB already has zero in DSW B98:D98, so a carried-over explanation is plausible. I cannot establish that the water program needs a second adjustment on top of its revenue replacement model. I confirm the inconsistency, with the direction of correction unresolved.
+
+### dsw-b122-releases-upstream-spending
+
+**Confirmed once** · category `wrong-reference` · impact `small` · author confidence `high` · cells `DSW!B122:E122, DSW_long term!B122:E122, DSW 2022 to 2023 estimates!B122:E122`
+
+**Claim.** Row 122 values savings on the upstream spending that the scenario holds fixed (row 100) instead of the downstream spending that shrinks with the program (row 101).
+
+**Evidence.**
+
+- `DSW!A100`: `value 'Expenditure causally upstream of our donation - other donors'`
+- `DSW!A101`: `value 'Expenditure causally downstream of our donation'`
+- `DSW!A122`: `value "Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"`
+- `DSW!D100`: `value 0`
+- `DSW!D101`: `=D95`
+- `DSW!D105`: `value 0`
+- `DSW!D111`: `=D100/(D99+D100)`
+- `DSW!D122`: `=(D92*D111)+((D100*D116*10000)*(1-D111))`
+- `DSW!D123`: `=(D92*D112)+D116*D95*10000`
+- `DSW!D124`: `=SUMPRODUCT(D103:D106,D120:D123)`
+- `DSW_long term!D101`: `=D95`
+- `DSW_long term!D122`: `=(D92*D111)+((D100*D116*10000)*(1-D111))`
+- `DSW 2022 to 2023 estimates!D101`: `=D95`
+- `DSW 2022 to 2023 estimates!D122`: `=(D92*D111)+((D100*D116*10000)*(1-D111))`
+
+**Expected.** Value the fraction 1 minus row 111 of row 101 at the government rate. The formula below also uses the $10000 basis in dsw-b120-funging-mixes-cost-bases.
+
+**Explanation.** I came across this while reviewing dsw-b120-funging-mixes-cost-bases. That repair changes the expenditure scale but retains row 100. Rows 105, 111 and 122 all say upstream spending stays constant and downstream spending shrinks proportionally. Row 100 determines the surviving fraction in row 111. Only government spending in row 101 is released proportionally, and trace shows that row has no consumers. With zero other upstream costs, no program survives. Thus the government savings must match row 123, which also models zero activity. Yet D122 is zero and D123 positive. The same separate reference error remains after correcting units, and no note explains an exception.
+
+**Impact basis.** recalc.py changing only 100 to 101 in row 122 moves DSW C122/D122 from 0/0 to 1.924084798/12.97715154. The scenario values change today but probability 105 is zero and Results summary D3 and D7 stay 5.386377324 and 8155.030216. With DSW D105 at 10%, the original gives D3 5.425062455 and D7 8096.878182 vs 5.386377324 and 8155.030216 with only the reference fixed. Holding the separate units repair in place and D105 at 10%, the reference fix takes D122 from 0 to 6.189193027, equal to D123, D3 from 5.328510063 to 5.310059963 and D7 from 8243.593295 to 8272.236121.
+
+**Proposed fix.** `DSW!B122:E122` → `=B92*B111+(1-B111)*B101*B116*(10000/B57)`; `DSW_long term!B122:E122` → `=B92*B111+(1-B111)*B101*B116*(10000/B57)`; `DSW 2022 to 2023 estimates!B122:E122` → `=B92*B111+(1-B111)*B101*B116*(10000/B57)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I had read this finding before forming a view (I met it in the leads for a unit I audited), so this is a review and not an independent find; I checked it on the DSW tab. The third scenario's label says what it models: other actors' upstream costs stay the same and downstream costs shrink in proportion to the programme. Row 111 gives the share of the programme that survives, other donors' upstream spending over all upstream spending. What is created without the grant is then the surviving share of the programme's value, plus the value of the downstream spending that is released, which is the downstream amount times the share that does not survive, at the rate for government money. Row 122 has the right shape but the wrong amount: (B92*B111)+((B100*B116*10000)*(1-B111)) multiplies row 100, 'Expenditure causally upstream of our donation - other donors', by the government rate. That is the spending the scenario says stays where it is, valued at a rate that belongs to a different actor. Row 101, 'Expenditure causally downstream of our donation' (the government's costs, from row 95), is what shrinks, and trace.py shows nothing reads it at all, which is the usual mark of a formula pointed at the neighbouring row by mistake. A consistency check supports this: when no other donor is upstream (row 100 is 0, as now), nothing survives in scenario 3, so it is the same situation as scenario 4, 'the program would not exist', and the two rows should agree. As written row 122 is 0 while row 123 is 1.92 for Uganda and 12.98 for Malawi; with row 101 in place of row 100 they are equal. I found no note explaining the reference. On size: the scenario's probability (row 105) is 0, so no result changes today, and I would call this latent, not small; with a 10% weight on the scenario in Malawi the result moves by 0.7% as written and not at all once corrected (because scenarios 3 and 4 are then equivalent).
 
 ### adherence-adjustments-b111-no-data-trial-counted-as-zero
 
@@ -444,37 +477,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** If the note is the wrong side (all four groups are meant to be in), no number changes. If the counts are the wrong side, the right children and deaths for the two bleach groups are not in the workbook, so the corrected value cannot be computed; two recalc.py runs bound it. Illustration, halving the treatment children and keeping the three deaths (Mortality effect size!H4 set to 370): K4 0.3795669824 -> 0.7581081081, B11 0.8847052989 -> 0.8973599896, Results summary!B3 4.269041758 -> 4.129714041 (-3.26%), C3 5.45289081 -> 5.217171873 (-4.32%), D3 5.386377324 -> 5.141973668 (-4.54%), E3 5.275528027 -> 5.048165987 (-4.31%). Dropping the trial altogether (O4 set to 0): B11 -> 0.9005438701, B3 -> 4.054424673 (-5.03%), C3 -> 5.10017229 (-6.47%), D3 -> 5.021508057 (-6.77%), E3 -> 4.934908584 (-6.46%). If fewer than three of the deaths were in the bleach groups the change would go the other way.
 
 > **Review (gpt-6): unclear, high confidence.** D4 and Internal validity adjustment D40:E40 specify two bleach arms. The 739/187 ratio is suggestive, but the quoted abstract says random assignment of households to five groups. It does not say equal allocation, and household counts do not identify the child counts. I verified that the earlier source workbook contains both the same exclusion note and the same four counts. It provides no independent arm-level breakdown. The death counts are unpublished. The discrepancy warrants checking, but the snapshot cannot establish which groups the figures cover.
-
-### dsw-b122-releases-upstream-spending
-
-**Unreviewed** · category `wrong-reference` · impact `small` · author confidence `high` · cells `DSW!B122:E122, DSW_long term!B122:E122, DSW 2022 to 2023 estimates!B122:E122`
-
-**Claim.** Row 122 values savings on the upstream spending that the scenario holds fixed (row 100) instead of the downstream spending that shrinks with the program (row 101).
-
-**Evidence.**
-
-- `DSW!A100`: `value 'Expenditure causally upstream of our donation - other donors'`
-- `DSW!A101`: `value 'Expenditure causally downstream of our donation'`
-- `DSW!A122`: `value "Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"`
-- `DSW!D100`: `value 0`
-- `DSW!D101`: `=D95`
-- `DSW!D105`: `value 0`
-- `DSW!D111`: `=D100/(D99+D100)`
-- `DSW!D122`: `=(D92*D111)+((D100*D116*10000)*(1-D111))`
-- `DSW!D123`: `=(D92*D112)+D116*D95*10000`
-- `DSW!D124`: `=SUMPRODUCT(D103:D106,D120:D123)`
-- `DSW_long term!D101`: `=D95`
-- `DSW_long term!D122`: `=(D92*D111)+((D100*D116*10000)*(1-D111))`
-- `DSW 2022 to 2023 estimates!D101`: `=D95`
-- `DSW 2022 to 2023 estimates!D122`: `=(D92*D111)+((D100*D116*10000)*(1-D111))`
-
-**Expected.** Value the fraction 1 minus row 111 of row 101 at the government rate. The formula below also uses the $10000 basis in dsw-b120-funging-mixes-cost-bases.
-
-**Explanation.** I came across this while reviewing dsw-b120-funging-mixes-cost-bases. That repair changes the expenditure scale but retains row 100. Rows 105, 111 and 122 all say upstream spending stays constant and downstream spending shrinks proportionally. Row 100 determines the surviving fraction in row 111. Only government spending in row 101 is released proportionally, and trace shows that row has no consumers. With zero other upstream costs, no program survives. Thus the government savings must match row 123, which also models zero activity. Yet D122 is zero and D123 positive. The same separate reference error remains after correcting units, and no note explains an exception.
-
-**Impact basis.** recalc.py changing only 100 to 101 in row 122 moves DSW C122/D122 from 0/0 to 1.924084798/12.97715154. The scenario values change today but probability 105 is zero and Results summary D3 and D7 stay 5.386377324 and 8155.030216. With DSW D105 at 10%, the original gives D3 5.425062455 and D7 8096.878182 vs 5.386377324 and 8155.030216 with only the reference fixed. Holding the separate units repair in place and D105 at 10%, the reference fix takes D122 from 0 to 6.189193027, equal to D123, D3 from 5.328510063 to 5.310059963 and D7 from 8243.593295 to 8272.236121.
-
-**Proposed fix.** `DSW!B122:E122` → `=B92*B111+(1-B111)*B101*B116*(10000/B57)`; `DSW_long term!B122:E122` → `=B92*B111+(1-B111)*B101*B116*(10000/B57)`; `DSW 2022 to 2023 estimates!B122:E122` → `=B92*B111+(1-B111)*B101*B116*(10000/B57)`
 
 ### dsw-b138-deaths-omit-downside-factor
 
