@@ -17,6 +17,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Iron fortification CEA!E88:F88, Iron fortification CEA!E112:` | [Rows 88 and 112 multiply a prevalence (iron deficiency among women of reproductive age; working-age beneficiaries with anaemia) by E42, 'Assumed effect of increased iron intake on anemia prevalence', as a plain factor; e](#iron-fortification-cea-e88-prevalence-times-intake-effect) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Simple iron fortification CEA!B20:C20` | [Simple iron fortification CEA!B20:C20 rebuild the full model's dose adjustment for development effects (Iron fortification CEA!E66:F66) but leave out its last factor, E65 (= E42, the assumed effect of increased iron inta](#simple-iron-fortification-cea-b20-omits-intake-effect-factor) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Effect on iron intake!B28` | [The rice entitlement sense-check multiplies the 2 kg per head of the RKSY-II scheme by the combined beneficiaries of both RKSY schemes (NI Cost!R86) instead of RKSY-II's own (P86), although RKSY-I's beneficiaries are alr](#effect-on-iron-intake-b28-second-scheme-reads-combined-total) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Effect on iron intake!I1` | [The I1 note justifies weekly comparisons by saying the shortest study lasted 5.5 months, although the included Hardinsyah study has only four months in H12.](#effect-on-iron-intake-i1-shortest-duration-note) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation CEA!B23, Iron fortification CEA!B35` | [Both inflammation notes say halving exposure gives 1.5 times the benefit, but the two models' 20% coefficients give 1.2 times the benefit in that example.](#iron-supplementation-cea-b23-half-exposure-multiplier) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation CEA!B24` | [The B24 note says the program inflammation index weights separate under- and over-15 ratings, but D24 copies the cited analysis's single India under-20 score of 2/9.](#iron-supplementation-cea-b24-obsolete-age-weighting) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation CEA!B34` | [B34 describes anemia YLDs averted by fortification at all ages, but D34 combines the under-20 anemia rate with the number consuming supplements and the adjusted supplementation effect.](#iron-supplementation-cea-b34-all-ages-fortification) | 1 confirm, 0 refute, 0 unclear |
@@ -26,7 +27,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Iron supplementation CEA!E27` | [The source link for the -20% relative iron intake assumption in D27 points to E89:F89 in this same workbook, a range that supplies no such dose comparison on any tab.](#iron-supplementation-cea-e27-unrelated-source-range) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation trials!K1` | [The heading of column K says the iron-deficiency share of anemia is for 'all ages', but every formula in the column takes the share for the trial's own age group from column G (5 to 14 or 5 to 9).](#iron-supplementation-trials-k1-all-ages-heading) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `NI EV!B34` | [The share of the study population drinking tea with rice meals gives the five trials other than Ara 2019 the share of children who drink tea 'with or without meals' (row 25, 10%), although the note says tea was consumed ](#ni-ev-b34-study-tea-share-counts-all-tea) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Effect on iron intake!I1` | [The I1 note justifies weekly comparisons by saying the shortest study lasted 5.5 months, although the included Hardinsyah study has only four months in H12.](#effect-on-iron-intake-i1-shortest-duration-note) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -297,6 +297,31 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Effect on iron intake!B28` → `=('NI Cost'!C86*21+'NI Cost'!J86*3+'NI Cost'!N86*5+'NI Cost'!P86*2)*12/1000/1000000`
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently tracing NI Cost row 86. All 23 districts and the state total have R equal to N plus P. Under rows 91 and 92 the two schemes have separate per-person allocations. The current calculation gives each of the 22742856 RKSY-I beneficiaries both the 5 kg and 2 kg amounts. That explains the entire 545828544 kg annual difference. AAY correctly uses cards rather than people.
+
+### effect-on-iron-intake-i1-shortest-duration-note
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Effect on iron intake!I1`
+
+**Claim.** The I1 note justifies weekly comparisons by saying the shortest study lasted 5.5 months, although the included Hardinsyah study has only four months in H12.
+
+**Evidence.**
+
+- `Effect on iron intake!I1`: `value 'Total additional iron intake per week (mg)'`
+- `Effect on iron intake!H1`: `value 'Duration of fortification (months)'`
+- `Effect on iron intake!A12`: `value 'Hardinsyah 2016'`
+- `Effect on iron intake!H12`: `value 4`
+- `Effect on iron intake!C12`: `value 0.164`
+- `Effect on iron intake!I12`: `=F12*G12`
+- `Effect on iron intake!L12`: `=I12*J12*K12`
+- `Effect on iron intake!L15`: `value 14.19113809`
+
+**Expected.** Describe the four-month trial when stating how quickly the effect must plateau for all six weekly doses to be comparable. Reconcile H9 separately.
+
+**Explanation.** The note says that only accumulation beyond 5.5 months could make the weekly comparisons invalid. Row 12 is part of the weighted analysis, has weight 16.4% and has duration four months. Even resolving H9 as six months per K9, the durations are 6, 8, 6, 4, 6 and 12. No exclusion removes row 12. This concerns the stated evidence for the assumption, without taking a position on the true response curve.
+
+**Impact basis.** Updating the note changes no quantities. Even replacing H9 with 6 in recalc.py keeps L15 at 14.19113809 and full E144/F144 at 10.85196934 and 10.83129203. The weekly formula uses frequency, with no duration term.
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read the note on I1 and the duration column beside it. The note rests the weekly aggregation on the statement that the shortest fortification period among the studies is 5.5 months. The six studies that enter the weighted average (rows 9 to 14) show durations of 0.44, 8, 6, 4, 6 and 12 months in column H; no cell holds 5.5. Setting aside H9 (2/4.5, the subject of another finding; the note on K9 describes that trial as 120 days, 6 months), the shortest is Hardinsyah 2016 at 4 months in H12, a study with weight 0.164 that nothing excludes. Row 2 (Dad 2017, 3 months) is shorter still but is only the absorption baseline and is not averaged. So the figure the note gives does not describe this table, and the condition it states (effects would have to keep accumulating beyond 5.5 months to break comparability) should be stated with 4 months. The note also names Fortify Health's program, which is not what this workbook models, which fits a note carried over from an earlier model, though I cannot test that from the snapshot. This is a note that contradicts the data it sits on, not a judgement about how fast iron status plateaus, so I think it is reportable as filed.
 
 ### iron-supplementation-cea-b23-half-exposure-multiplier
 
@@ -574,27 +599,4 @@ filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=""All causes"", '
 **Explanation.** Rows 33 to 35 compare how much of the programme's population and of the trials' population drinks tea with rice meals, because tea cuts iron absorption. Both rows are labelled 'regularly consumes tea with meals containing rice'. The programme row (33) is built from the two with-rice-meals shares: adults in row 29 and children in row 28, each of which is the general tea share times the 50% in row 27. The study row (34) takes Ara 2019's weight times the adults' with-rice-meals share (row 29), which is consistent, and then adds the other five trials' weight times row 25. Row 25 is children's tea drinking 'with or without meals', 10%, before the 50% adjustment. Two things in the sheet say this term should not be there at all: the note on the same row, 'Assumes that tea was only consumed by study participants in Ara 2019', and column G of the study table, 'Assumption for tea consumption (yes or no)', which is 'No' for the five other trials and 'Yes' only for Ara 2019. And if the term is kept, it mixes definitions: tea at any time for the trials against tea with rice meals for the programme, which doubles the children's share on one side of the comparison only. Either way the study population's tea share is overstated, so the programme looks less different from the trials than the inputs say, and the downward adjustment for tea is too small. The adjustment is doubled in the main model (row 44) and applied to every benefit that runs through the anaemia effect.
 
 **Impact basis.** My recalc.py runs. With B34 set to =C9*B29 (the note's reading): NI EV!B34 0.1663133333 -> 0.08661333333, B35 0.8747562068 -> 0.8128125536, Iron fortification CEA!E44 -0.2504875864 -> -0.3743748927, and the headline E144 10.85196934 -> 9.776136745 (-9.91%), F144 10.83129203 -> 9.819943407 (-9.34%). With B34 set to =(C9*B29)+(1-C9)*B28 (children counted, like row 33): B34 -> 0.1264633333, B35 -> 0.8426475329, E144 -> 10.29430839 (-5.14%), F144 -> 10.30705654 (-4.84%). Simple iron fortification CEA!B66:C66 move by the same percentages.
-
-### effect-on-iron-intake-i1-shortest-duration-note
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Effect on iron intake!I1`
-
-**Claim.** The I1 note justifies weekly comparisons by saying the shortest study lasted 5.5 months, although the included Hardinsyah study has only four months in H12.
-
-**Evidence.**
-
-- `Effect on iron intake!I1`: `value 'Total additional iron intake per week (mg)'`
-- `Effect on iron intake!H1`: `value 'Duration of fortification (months)'`
-- `Effect on iron intake!A12`: `value 'Hardinsyah 2016'`
-- `Effect on iron intake!H12`: `value 4`
-- `Effect on iron intake!C12`: `value 0.164`
-- `Effect on iron intake!I12`: `=F12*G12`
-- `Effect on iron intake!L12`: `=I12*J12*K12`
-- `Effect on iron intake!L15`: `value 14.19113809`
-
-**Expected.** Describe the four-month trial when stating how quickly the effect must plateau for all six weekly doses to be comparable. Reconcile H9 separately.
-
-**Explanation.** The note says that only accumulation beyond 5.5 months could make the weekly comparisons invalid. Row 12 is part of the weighted analysis, has weight 16.4% and has duration four months. Even resolving H9 as six months per K9, the durations are 6, 8, 6, 4, 6 and 12. No exclusion removes row 12. This concerns the stated evidence for the assumption, without taking a position on the true response curve.
-
-**Impact basis.** Updating the note changes no quantities. Even replacing H9 with 6 in recalc.py keeps L15 at 14.19113809 and full E144/F144 at 10.85196934 and 10.83129203. The weekly formula uses frequency, with no duration term.
 
