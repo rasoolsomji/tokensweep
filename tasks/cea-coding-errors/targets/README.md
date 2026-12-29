@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 807 of 1392 |
-| Units audited by two model families | 375 of 1392 |
-| Findings | 630 |
+| Units audited by two model families | 376 of 1392 |
+| Findings | 632 |
 | Confirmed twice | 70 |
-| Confirmed once | 392 |
+| Confirmed once | 395 |
 | Disputed | 30 |
 | Refuted | 3 |
-| Unreviewed | 135 |
+| Unreviewed | 134 |
 
 ## Models
 
@@ -35,7 +35,7 @@ Cost-effectiveness models.
 | [`givewell-givedirectly-poverty-relief`](givewell-givedirectly-poverty-relief/README.md) | GiveWell, CEA of GiveDirectly's Cash for Poverty Relief program, 2024 (public) | 1 | 18 of 25 | 1 of 25 | 11 | 0 of 11 |
 | [`givewell-itn-2026`](givewell-itn-2026/README.md) | GiveWell, insecticide-treated nets (ITN) CEA, 2026 version 1 | 1 | 20 of 20 | 20 of 20 | 36 | 15 of 36 |
 | [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 12 of 17 | 1 of 17 | 10 | 0 of 10 |
-| [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 12 of 12 | 3 of 12 | 14 | 0 of 14 |
+| [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 12 of 12 | 4 of 12 | 15 | 0 of 15 |
 | [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 14 of 14 | 3 of 14 | 12 | 0 of 12 |
 | [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 5 of 5 | 1 of 5 | 6 | 0 of 6 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
@@ -64,7 +64,7 @@ Cost-effectiveness models.
 | [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 10 of 10 | 0 of 10 | 3 | 0 of 3 |
 | [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
-| [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 10 of 10 | 0 of 10 | 7 | 0 of 7 |
+| [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 10 of 10 | 0 of 10 | 8 | 0 of 8 |
 | [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 10 of 10 | 0 of 10 | 9 | 0 of 9 |
 | [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 5 of 5 | 0 of 5 | 1 | 0 of 1 |
