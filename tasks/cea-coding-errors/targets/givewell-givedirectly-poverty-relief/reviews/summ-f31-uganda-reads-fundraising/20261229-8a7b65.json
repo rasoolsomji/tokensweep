@@ -1,0 +1,57 @@
+{
+  "finding": "summ-f31-uganda-reads-fundraising",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Flex explicitly defines the five lump sums in the denominator of C4, C5, C7, C8 and C13. It excludes fundraising, the hybrid programme and refugee grants. Summ is labelled Poverty Relief and marginal allocation, but looks up Uganda for Kenya and fundraising for Uganda and has no amount for Mozambique. Even an alternative definition of eligible programmes would not change those two row identities. The allocation weights used in New CEA independently identify the same five lines.",
+  "impact_check": "I reset Summ B31, D31 and F31 to Flex B8, B13 and B7 in recalc.py. The resulting amounts are $7,000,000, $943,230 and $7,801,000. All five shares now equal New CEA row 67, including Mozambique rising from zero to 2.189% and Uganda falling from 19.751% to 18.105%. The table is wrong today, but New CEA!B68 stays 3.259245046 because it uses Flex directly.",
+  "evidence": [
+    {
+      "cell": "Summ!B31",
+      "formula": "=Flex!B7"
+    },
+    {
+      "cell": "Summ!D32",
+      "formula": "=D31/sum($B$31:$F$31)"
+    },
+    {
+      "cell": "Summ!F31",
+      "formula": "=Flex!B6"
+    },
+    {
+      "cell": "Flex!A6",
+      "value": "Fundraising"
+    },
+    {
+      "cell": "Flex!A7",
+      "value": "Uganda lump sum"
+    },
+    {
+      "cell": "Flex!A8",
+      "value": "Kenya lump sum"
+    },
+    {
+      "cell": "Flex!A13",
+      "value": "Mozambique lump sum"
+    },
+    {
+      "cell": "Flex!C13",
+      "formula": "=B13/sum(B4:B5,B7,B8,B13)"
+    },
+    {
+      "cell": "New CEA!B67",
+      "formula": "=Flex!C8"
+    },
+    {
+      "cell": "New CEA!D67",
+      "formula": "=Flex!C13"
+    },
+    {
+      "cell": "New CEA!F67",
+      "formula": "=Flex!C7"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
