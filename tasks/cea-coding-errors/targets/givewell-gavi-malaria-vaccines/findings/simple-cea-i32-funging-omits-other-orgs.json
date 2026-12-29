@@ -1,0 +1,61 @@
+{
+  "id": "simple-cea-i32-funging-omits-other-orgs",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "simple-cea-r0002-r0042",
+  "category": "range-error",
+  "cells": [
+    "Simple CEA!I32:AK32"
+  ],
+  "claim": "The Simple CEA's funging adjustment adds two of the three funging scenarios of LeverageFunging (rows 62 and 63) and leaves out the third, row 64 ('Other orgs would fund the program'), which the main CEA's adjustment includes.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!I32",
+      "formula": "=SUM(LeverageFunging!I62, LeverageFunging!I63)/SUMPRODUCT(LeverageFunging!I10, LeverageFunging!I51)"
+    },
+    {
+      "cell": "Simple CEA!I31",
+      "formula": "=LeverageFunging!I65/SUMPRODUCT(LeverageFunging!I10,LeverageFunging!I51)"
+    },
+    {
+      "cell": "LeverageFunging!E64",
+      "value": "Other orgs (e.g., the Global Fund) would fund the program (funging)"
+    },
+    {
+      "cell": "LeverageFunging!I64",
+      "formula": "=-I30*(I51-$H57)*I40"
+    },
+    {
+      "cell": "LeverageFunging!I66",
+      "formula": "=SUM(I62:I65)"
+    },
+    {
+      "cell": "LeverageFunging!I67",
+      "formula": "=I66/(I10*I51)"
+    },
+    {
+      "cell": "LeverageFunging!I40",
+      "formula": "=Inputs!I202"
+    },
+    {
+      "cell": "Inputs!I202",
+      "value": 0
+    }
+  ],
+  "expected": "Row 32 should add all three funging rows, =SUM(LeverageFunging!I62:I64)/SUMPRODUCT(LeverageFunging!I10, LeverageFunging!I51), so that rows 31 and 32 together equal LeverageFunging row 67, the adjustment the main CEA applies.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!I32:AK32",
+      "formula": "=SUM(LeverageFunging!I62:I64)/SUMPRODUCT(LeverageFunging!I10, LeverageFunging!I51)"
+    }
+  ],
+  "explanation": "The Simple CEA restates the main CEA in fewer steps, and today rows 41 and 42 equal CEA rows 5 and 61 in all 29 country columns (I compared every one). It splits the main model's single leverage and funging adjustment (LeverageFunging row 67, the sum of rows 62 to 65 over the grant's value) into a leverage row, which takes row 65, and a funging row, which takes rows 62 and 63. Row 64, the third scenario and labelled funging like the other two, is in neither. The two tabs agree only because the probability of that scenario (Inputs row 202) is 0 in every column, which makes row 64 zero. That probability is an entered guess like the two beside it, so it is a plausible input to revise, and when it is non-zero the Simple CEA silently stops matching the model it summarises: its funging row does not move, while its leverage row shifts because the 'nobody would fund' probability falls. The Simple CEA also feeds the Confidence intervals and Sensitivity analysis tabs. Another agent left this as an untested lead for these rows; I reached it independently when reading rows 31 and 32 against LeverageFunging rows 62 to 67, and tested it.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today (LeverageFunging row 64 is zero in every column). recalc.py with Inputs!I202 (Angola) set to 0.1: LeverageFunging!I64 becomes -39252.66525 and I67 goes from -0.2665447657 to -0.3051008303. As written, Simple CEA!I32 stays -0.2010756546, CEA!I5 falls from 7.422440055 to 7.032259353 (-5.26%) while Simple CEA!I41 rises to 7.510778199 (+1.19%), and CEA!I61 is 6677.5331 against Simple CEA!I42 6252.101094. With the proposed formula in I32 the two agree again: I32 -0.248360934, Simple CEA!I41 7.032259353 and I42 6677.5331."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

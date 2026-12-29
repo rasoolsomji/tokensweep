@@ -1,0 +1,29 @@
+{
+  "finding": "smc-cea-w-reduced-resources-a36-births-in-deaths-calculation",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read rows 19 to 46 of 'SMC CEA w reduced resources' and the note on C1. The tab asks how much an SMC grant's value falls if existing children have fewer resources because deaths are averted: the section heading in A21 says so, the note on C1 says so, C22 takes the contraception model's per-child figure times -1 ('to account for negative value'), and A46 calls the result a '% Reduction in units of value due to less resources for existing children due to averted deaths'. C36 multiplies that negative per-child amount by B10, the under-five deaths averted by SMC (651.16), giving -2,528.71, and C42 applies the grantee, leverage and funging factors to reach -1,322.08. The two labels on those rows are typed, not pulled from the Model tab, and both are wrong for this tab. A36 reads 'Units of value from more resources for existing children due to fewer unwanted births': the amount is a loss, not a gain, and it arises from deaths averted, not births prevented. A42 gets the direction right ('less resources') but keeps 'due to fewer unwanted births'. The wording is that of the contraception model's own result row, carried over when the calculation was reused with the sign reversed. The numbers and the conclusion in row 46 are as the tab intends.",
+  "impact_check": "Agree with none: two row labels that nothing reads. I confirmed the stored C22, B10, C36 and C42 with recalc.py and did not re-run after a change of label text.",
+  "evidence": [
+    {
+      "cell": "SMC CEA w reduced resources!C22",
+      "formula": "=Model!B17*-1"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!C36",
+      "value": -2528.713706
+    },
+    {
+      "cell": "SMC CEA w reduced resources!A21",
+      "value": "Adjustment to account for existing children having less resources due to averted deaths"
+    },
+    {
+      "cell": "SMC CEA w reduced resources!A46",
+      "value": "% Reduction in units of value due to less resources for existing children due to averted deaths"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

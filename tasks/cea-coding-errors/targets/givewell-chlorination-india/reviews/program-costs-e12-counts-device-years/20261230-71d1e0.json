@@ -1,0 +1,29 @@
+{
+  "finding": "program-costs-e12-counts-device-years",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read 'Program costs' rows 12 to 14 and the rows they sum. H12 is =sum('Program reach'!I45:M46), and those two rows are each labelled 'Cumulative number of ILC device installations by end of year': 98, 655, 2136, 4272, 4272 for Andhra Pradesh and 145, 1113, 4612, 9224, 9224 for Madhya Pradesh. Adding five year-end totals that are already cumulative gives 35,751, which E12 presents as the 'Cumulative number of ILC device installations over grant period'. The cumulative number of installations over the grant period is the last year-end figure, 4,272 plus 9,224, or 13,496; 35,751 devices are never installed under any reading. H13 is built on the same summed-over-years basis from reach. So both labels name a quantity the cells do not hold; what they hold is a count of device-years, as the finding says. I reviewed a neighbouring finding on this workbook about 'people reached' summed over years and judged that one loose wording of a consistent convention; this case is different because the label says 'cumulative' of a series that is already cumulative, so the figure contradicts the label instead of merely being imprecise. The use of the two cells is sound: H14 takes their ratio, where the common basis cancels, and that ratio is what the cost rows read.",
+  "impact_check": "Agree with none: only the two labels are wrong. H14 (-0.2779824844) is a ratio of the two cells and is read by row 17; it does not change when they are relabelled. I added the ten typed installation figures by hand to confirm the stored 35751 and did not re-run recalc.py.",
+  "evidence": [
+    {
+      "cell": "Program costs!H12",
+      "formula": "=sum('Program reach'!I45:M46)"
+    },
+    {
+      "cell": "Program costs!H12",
+      "value": 35751
+    },
+    {
+      "cell": "Program reach!M45",
+      "value": 4272
+    },
+    {
+      "cell": "Program reach!M46",
+      "value": 9224
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "unit": "simple-cea-r0002-r0042",
+  "snapshot": "1a2bbb5d7c04",
+  "completed": true,
+  "checked": "All 644 formula cells of rows 2 to 42: the 29 country columns (I:AK), the overall column AL and the two dose-group columns AM and AN. Whole-tab test first: the stored Simple CEA rows 41 and 42 equal CEA rows 5 and 61 in every country column (58 comparisons, none differing beyond the stored digits), AL41 equals CEA!H5 (10.38130652) and AL42 equals CEA!H61 (4274.847966). Then read every row for what it claims and computes, following each reference: the pulls from CEA rows 21, 28, 31, 32, 34, 40, 46 and 53, Inputs row 68 and LeverageFunging rows 10, 51, 62, 63 and 65 against their labels; the chain grant / cost per child -> children -> deaths averted -> value per dollar; the overall column's weights (children for mortality risk, children times risk for vaccine effect, expected deaths for the income adjustment, expected value for leverage and funging); and the dose-group columns against 'Children vaccinated' rows 66, 80 and 95 to 98 and 'Vaccine efficacy' rows 17, 18 and 92 to 94, whose labels match their use. Checked that the dose groups add to the overall column: grant (AM7 + AN7 = AL7), children (AM11 + AN11 = AL11, which also confirms that grant over cost per child reproduces the children count used elsewhere), and expected grant (AM38 + AN38 = AL38). Comparing rows 30 to 32 and 41 to 42 term by term with CEA rows 53 to 61 and LeverageFunging rows 62 to 67 produced the two findings; each was tested with recalc.py both as written and with the correction.",
+  "not_checked": "The tabs this one reads, beyond the labels and formulas of the rows named above. The note on AM23:AN32 says the overall adjustments are applied to both dose groups as a simplification; I took that as given. I did not test the proposed corrections in every country column, only in column I and AL.",
+  "findings": [
+    "simple-cea-i32-funging-omits-other-orgs",
+    "simple-cea-i41-omits-grantee-level-adjustment"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA!I32:AK32",
+      "suspicion": "Handoff: the funging adjustment leaves out LeverageFunging row 64.",
+      "why_dismissed": "Not dismissed: tested and filed as simple-cea-i32-funging-omits-other-orgs. I had reached it myself before reading the handoff and reproduced its figures (CEA!I5 to 7.032259353 with Inputs!I202 at 0.1)."
+    },
+    {
+      "cells": "Simple CEA!I42:AK42",
+      "suspicion": "'Cost per life-saved equivalent' divides cost per death averted by the supplemental adjustments but not by one plus the income adjustment in row 23, so row 41 times row 42 is not constant across countries.",
+      "why_dismissed": "The main CEA's row 61 is built the same way (cost per death averted in row 38 over the same adjustments), and the two agree. Whether a life-saved equivalent should count income benefits is a question of definition for the main tab, not a slip in this restatement. Left as a handoff below."
+    },
+    {
+      "cells": "Simple CEA!I7:AK7",
+      "suspicion": "'Grant size' reads a CEA row labelled 'Grant budget including indirect costs and research costs'.",
+      "why_dismissed": "A shorter label for the same figure; cost per child in row 8 is on the same basis, and row 11 reproduces the children count."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA!I61:AK61",
+      "note": "Row 61, 'Final cost per life-saved equivalent', is cost per under-five death averted divided by the supplemental and leverage adjustments; the developmental (income) benefits that row 58 adds through 1/I49 are not in it. If 'life-saved equivalent' is meant to cover all benefits, row 61 is too high by one plus row 46 in each country. I could not tell from the workbook which is meant."
+    }
+  ],
+  "feedback": "For a tab that restates another, comparing the two outputs first and then asking which terms of the original are missing from the restatement (and are zero today) found both latent slips quickly. The handoff shown by --leads matched one of them exactly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
