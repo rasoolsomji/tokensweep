@@ -1,0 +1,69 @@
+{
+  "id": "consumption-d31-malawi-grows-at-kenya-rate",
+  "snapshot": "1c0fa3e8d347",
+  "unit": "consumption-r0001-r0037",
+  "category": "wrong-reference",
+  "cells": [
+    "Consumption!D31:K31"
+  ],
+  "claim": "In the Malawi block, counterfactual consumption grows at Malawi's rate for one year (C31 uses $C$7, 1%) and then at Kenya's rate for the remaining eight (D31:K31 use $B$7, 2%).",
+  "evidence": [
+    {
+      "cell": "Consumption!C31",
+      "formula": "=B31*(1+$C$7)"
+    },
+    {
+      "cell": "Consumption!D31",
+      "formula": "=C31*(1+$B$7)"
+    },
+    {
+      "cell": "Consumption!K31",
+      "formula": "=J31*(1+$B$7)"
+    },
+    {
+      "cell": "Consumption!B7",
+      "value": 0.02
+    },
+    {
+      "cell": "Consumption!C7",
+      "value": 0.01
+    },
+    {
+      "cell": "Consumption!C44",
+      "formula": "=B44*(1+$D$7)"
+    },
+    {
+      "cell": "Consumption!K44",
+      "formula": "=J44*(1+$D$7)"
+    },
+    {
+      "cell": "Consumption!K57",
+      "formula": "=J57*(1+$E$7)"
+    },
+    {
+      "cell": "Consumption!K70",
+      "formula": "=J70*(1+$F$7)"
+    },
+    {
+      "cell": "New CEA!C23",
+      "formula": "=Consumption!B37"
+    }
+  ],
+  "expected": "D31:K31 should grow at Malawi's own rate, =C31*(1+$C$7) and so on across, as C31 does and as the Mozambique, Rwanda and Uganda blocks do with their own columns of row 7.",
+  "proposed_fix": [
+    {
+      "cell": "Consumption!D31:K31",
+      "formula": "=C31*(1+$C$7)"
+    }
+  ],
+  "explanation": "Each country block projects baseline consumption for ten years at the country's 'Counterfactual growth in recipient consumption' from row 7 (Kenya 2%, Malawi 1%, Mozambique 1%, Rwanda 2%, Uganda 2%, read from Baseline row 15). Kenya's row 17 uses $B$7 in every year; Mozambique's row 44 uses $D$7, Rwanda's row 57 $E$7 and Uganda's row 70 $F$7, each in every year. The Malawi block was evidently made by copying Kenya's: its first projected year, C31, was repointed to $C$7, but D31 to K31 still hold Kenya's $B$7. Malawi's baseline therefore grows 1% in 2025 and 2% a year from 2026 to 2033, ending at 556.17 where its own rate gives 514.02. A higher baseline makes the same dollar gains smaller in log terms, so the later-year gains are understated. Row 37, the value of years 2 to 10 relative to year 1, feeds New CEA!C23 and so Malawi's result.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with D31:K31 set to grow at $C$7: Consumption!K31 556.1687862 -> 514.0155146; Consumption!B37 and New CEA!C23 1.360583116 -> 1.391565968 (+2.28%); New CEA!C66 (Malawi, multiples of cash) 3.810393934 -> 3.855732867 (+1.19%); the weighted average New CEA!B68 3.259245046 -> 3.274321638 (+0.463%). The other four countries' results in row 66 do not change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

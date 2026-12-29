@@ -1,0 +1,29 @@
+{
+  "finding": "incidence-correction-factor-ic-e13-unit-multiplier-not-icf",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read rows 3 to 21 of the incidence correction factor tab. This tab uses 'ICF' for the factor without the one: the note on B8 says the source sheet's figure of 9 already has 1 added 'so we subtract it here' (B8 is =9-1), B21 computes the program-data estimate as =B20/E14-1, and 'MR ceiling analysis'!B5 divides by one plus the ICF. Under that definition yearly caseload is the prevalent cases times one plus the ICF, so E14 (population times prevalence times coverage, 663.9) is the caseload when the ICF is zero, and an ICF of 1 would mean twice E14. The heading E13, 'SAM caseload if ICF were 1', is true only in the source sheet's convention, where the one is included. So the heading and the formula that uses the cell (B21, two rows of calculation below) mean different things by the same word, and the tab has taken care elsewhere to say which meaning it uses. I agree the heading should be brought into line. Confidence is medium because the heading is a defensible shorthand for 'with no incidence correction' and the slip is one of terminology only; a maintainer might call it loose wording.",
+  "impact_check": "Agree with none: a column heading that no formula reads. E14 is read only by B21, which is computed correctly for this tab's definition. I did not run recalc.py; that B21 would be zero if B20 equalled E14 follows from the formula as written.",
+  "evidence": [
+    {
+      "cell": "Incidence correction factor (IC!B21",
+      "formula": "=B20/E14-1"
+    },
+    {
+      "cell": "Incidence correction factor (IC!B8",
+      "formula": "=9-1"
+    },
+    {
+      "cell": "Incidence correction factor (IC!E14",
+      "formula": "=B14*C14*D14"
+    },
+    {
+      "cell": "MR ceiling analysis!B5",
+      "formula": "=B3/(1+B4)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
