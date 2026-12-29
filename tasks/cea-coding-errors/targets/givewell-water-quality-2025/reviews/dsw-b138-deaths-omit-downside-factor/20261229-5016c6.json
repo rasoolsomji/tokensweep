@@ -1,0 +1,45 @@
+{
+  "finding": "dsw-b138-deaths-omit-downside-factor",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I tested ineffective goods in row 69 because the monitoring note says that some risks are already in adherence. The raw mortality terms and cost do not include this change. Row 92 includes the downside factor, but the leverage adjustment is relative to row 92 and cannot supply the missing factor. The historical tabs apply it explicitly. The same omission also occurs in a third copy in Results summary!B6:D6. Those formulas use DSW Simple CEA row 38 for leverage and do not read DSW row 138. The repair needs to multiply them by DSW!B84:D84 as well, or link them to the repaired country results if spending agrees.",
+  "impact_check": "At baseline the proposed formulas have no effect. Setting B69 to 5% in the two current tabs in recalc.py lowers Kenya's grant effectiveness from 4.26904 to 4.08958 but raises deaths averted from 702.688 to 708.577 and 452.267 to 456.704 respectively. The two proposed corrections give 673.148 and 433.868. Results summary!B7 still falls from $11,427.96 to $11,332.98 with only those corrections. Including the same factor in the summary's own row 6 instead brings B7 to $11,929.46 and E7 to $8,409.08, consistent with the lower effectiveness.",
+  "evidence": [
+    {
+      "cell": "DSW!B84",
+      "formula": "=1-sum(B71,B76,B82)"
+    },
+    {
+      "cell": "DSW!B92",
+      "formula": "=B61*B84*B91"
+    },
+    {
+      "cell": "DSW!B127",
+      "formula": "=SUM(B126/B92)-1"
+    },
+    {
+      "cell": "DSW!B138",
+      "formula": "=SUM(B11+B26)/100000/B57*(1+B89)*(1+B127)*B137"
+    },
+    {
+      "cell": "DSW estimates as of 2022!B158",
+      "formula": "=SUM(B11+B23)/100000/B74*B101*(1+B106)*(1+B144)*B157"
+    },
+    {
+      "cell": "Results summary!B6",
+      "formula": "=SUM(DSW!B11+DSW!B26)/100000/DSW!B57*SUM(1+DSW!B89)*SUM(1+'DSW Simple CEA'!I38)*B5"
+    },
+    {
+      "cell": "Results summary!B7",
+      "formula": "=B5/B6"
+    },
+    {
+      "cell": "DSW Simple CEA!I38",
+      "formula": "=1-(DSW!B124/DSW!B92)-1"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
