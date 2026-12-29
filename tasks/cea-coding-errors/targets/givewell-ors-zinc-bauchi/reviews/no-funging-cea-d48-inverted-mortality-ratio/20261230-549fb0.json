@@ -1,0 +1,16 @@
+{
+  "finding": "no-funging-cea-d48-inverted-mortality-ratio",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read the note on D48 in all three tabs (it is the same text in CEA, No_leverage_CEA and No_funging_CEA). It defines the input as 0.5 indirect diarrhoea deaths for every direct death, gives the SMC figure as 0.75 indirect per direct, and then says 'a slightly lower ratio of direct-to-indirect deaths in this case'. On the definition the note itself has just given, the ratio that is lower for ORS is indirect-to-direct (0.5 against 0.75); direct-to-indirect is higher (2 against 1.33). The label in A48 and the formula in row 49 (=B47+(B47*B48), direct plus half as many indirect) both use indirect per direct, and the reason the note gives (children treated with ORS stay vulnerable, so fewer further deaths are averted) argues for fewer indirect deaths per direct death. So the two words are transposed and the value is right; nothing in the workbook supports the other reading. I checked that the sentence is not excused elsewhere: there is no other note on row 48, and the cited SMC workbook is not needed to see the contradiction, which is internal to the note. One caution for whoever reads this: it is a slip in the wording of a cell note, not in a label or a number, and the same note states both values plainly, so a reader is unlikely to be misled about what 0.5 means. It sits at the edge of what the task asks for; I confirm it because the cell can be named, the correction is two words, and the authors would agree.",
+  "impact_check": "recalc.py --watch gives No_funging_CEA!B47 = 6.208604076, B48 = 0.5, B49 = 9.312906114 (= B47 x 1.5), CEA!B158:C158 = 15.72488529 and 21.30567703, VOI!B89 = 20.01515326. The note is text that nothing reads, so rewording it changes no number.",
+  "evidence": [
+    {"cell": "No_funging_CEA!A48", "value": "# indirect deaths due to diarrhea averted for each direct diarrhea death averted"},
+    {"cell": "No_funging_CEA!B48", "value": 0.5},
+    {"cell": "No_funging_CEA!B49", "formula": "=B47+(B47*B48)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
