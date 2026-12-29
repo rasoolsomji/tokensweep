@@ -1,0 +1,19 @@
+{
+  "finding": "adherence-adjustments-a121-gross-chlorine-coverage",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I read rows 105 to 122 of the tab with the notes on the trial figures. B121 is =D111, the weighted average of column D, which is headed 'Intervention chlorine coverage'. The five trial figures in that column are coverage in the intervention arms as measured, with nothing taken off for the control arms: the note on D107 says 'Residual free chlorine in intervention from table 3', and the quotation beside it gives 32% for intervention households and 2% for controls, and D107 holds 0.32, not 0.30; the notes on D106, D108 and D109 likewise describe the treatment groups' own readings. So the number under the label 'Intervention chlorine coverage (minus counterfactual chlorine coverage)' has not had counterfactual coverage subtracted. The subtraction the label promises happens one row later and by a different route: B122 is =B121-B120, where B120 is the baseline water treatment that the intervention displaces. Read literally, A121 and A122 together suggest counterfactual treatment is netted off twice, when it is netted off once. The wording has a clear origin: the earlier version of this workbook in sources/1dxRfhPnTB heads the same column 'Intervention coverage (minus counterfactual water treatment coverage)' and holds 0.30 for the same trial, the 32% less the 2%; in this version the figures were changed to gross coverage and the separate displacement step was added, but the parenthesis in A121 stayed. The formulas are consistent with one another, so only the label is wrong, as filed.",
+  "impact_check": "A121 is text; changing it alters no number. recalc.py --watch gives 'Adherence adjustments'!B121 = 0.5232772414 and B122 = 0.4708918106 as stored.",
+  "evidence": [
+    {"cell": "Adherence adjustments!A121", "value": "Intervention chlorine coverage (minus counterfactual chlorine coverage)"},
+    {"cell": "Adherence adjustments!B121", "formula": "=D111"},
+    {"cell": "Adherence adjustments!D107", "value": 0.32},
+    {"cell": "Adherence adjustments!B122", "formula": "=B121-B120"},
+    {"source": "1dxRfhPnTB", "cell": "Adherence adjustments!B44", "value": "Intervention coverage (minus counterfactual water treatment coverage)"},
+    {"source": "1dxRfhPnTB", "cell": "Adherence adjustments!B46", "value": 0.3}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

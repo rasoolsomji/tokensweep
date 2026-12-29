@@ -1,0 +1,21 @@
+{
+  "unit": "inputs-r0001-r0048",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row with its notes. Budgets (rows 5 to 24): added the five-year budget (55,873,053) and the first seven years of the twelve-year budget (138,823,772, the figure the notes quote) and reproduced the scaled figures for years 8 to 10 and 11 to 12 from the arithmetic in the notes (6.9M and 6.36M a year times 138,823,772/118,647,020). H11 and H12: followed to their readers (H11's typed grant size is already filed; see leads_dismissed). Cost shares (rows 25 to 29): they sum to 100%, and the two that the notes build from parts (21% + 11%, 11% + 10%) agree with the notes. Reach (rows 35 to 48): read the FILTER formula in row 39 against the headers of the JJM table in Source data (AZ to BL) and against the notes that explain the three exceptions (Rajasthan K39, Odisha L39, and Telangana O39, an average of the other states); recomputed rows 40, 47 and 48 for all 28 states from stored values, and O39 by hand: all match. Plausibility of the typed state figures: households times household size is within 40% of the rural population in every state, three years of added connections never exceed total households, and every share lies between 0 and 1.",
+  "not_checked": "The typed JJM and NFHS-5 figures (rows 35 to 38, 41, 44 to 46) come from web dashboards and PDF reports that are not in sources/, so I checked them only for plausibility. Evidence Action's budgets and its estimates in row 42 are unpublished. recalc.py does not recompute FILTER, so row 39 was checked by reading the formula, not by recalculation.",
+  "findings": [],
+  "leads_dismissed": [
+    {"cells": "Inputs!H11", "suspicion": "The grant size is typed into the formula although H10, the row above, holds it.", "why_dismissed": "Not dismissed: already filed as inputs-h11-grant-size-typed-again. I reached it independently and wrote a review saying so."},
+    {"cells": "Inputs!I39:AJ39", "suspicion": "The share of the rural population reachable at single-village schemes sums six columns of the JJM table for the numerator (BA to BF) and twelve for the denominator (BA to BL). Those columns alternate 'house connections planned' and 'house connections provided', so each scheme's connections are counted once as planned and again as provided, on both sides of the ratio. The note describes the ratio as households connected, without saying which. Using planned connections only would give Andhra Pradesh 0.904 against the 0.900 shown, and Madhya Pradesh 0.709 against 0.722.", "why_dismissed": "The double count is on both sides of a ratio and the two columns measure the same schemes, so the result is a blend of the planned-based and provided-based shares, not a wrong number in any way I can demonstrate; the difference is about one percentage point. A person who knows which column was meant could decide whether it matters."},
+    {"cells": "Inputs!O39", "suspicion": "Telangana's share is the average of the other 27 states, including the two that are typed or adjusted and two that are essentially zero (Gujarat, Goa); it has no note.", "why_dismissed": "A stand-in for a state with no usable data. Rows 45 and 46 show no new connections in Telangana after 2021, so the figure has little to act on."},
+    {"cells": "Inputs!E23:E24", "suspicion": "The note on years 11 and 12 opens by saying the earlier estimate was '$6.9M/year for years 11-15' and then computes from $6.4M ($6.36M) a year, which is what the quotation at its end and the typed value agree with.", "why_dismissed": "The first figure is carried over from the note on years 8 to 10; the calculation, the quotation and the value agree with each other. A slip in the wording of a note's first sentence that its own later sentences correct."},
+    {"cells": "Inputs!L44:M46", "suspicion": "Odisha and Jharkhand's added households carry a two-decimal number format while the other states' are whole numbers.", "why_dismissed": "Formatting only; the values are whole numbers."}
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
