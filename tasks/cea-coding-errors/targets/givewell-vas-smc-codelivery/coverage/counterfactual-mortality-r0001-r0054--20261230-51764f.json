@@ -1,0 +1,21 @@
+{
+  "unit": "counterfactual-mortality-r0001-r0054",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "Read every row and checked each formula against its label, concentrating on the columns that hold results (S to AC). Rows 8 to 11, 14, 15, 22, 24, 27, 32 to 35, 38, 39, 46, 48, 49 and 53: confirmed each reads the Inputs row with the same label (Inputs rows 38 to 41, 44, 45, 48, 49, 59, 24 to 27, 28, 29, 32, 33, 34, 35). Rows 16 to 19, 23, 25, 26, 28, 40 to 43, 47, 50 to 52 and 54: worked the arithmetic and the anchoring ($H16, $H$40, $H$50 fixed; state references relative). Cross-check between the two halves of the tab: the under-five population implied by all-cause deaths and rate (row 23) equals the one implied by malaria deaths and rate (row 47) to every stored digit in all eleven result columns, which also shows that the two sets of GBD lookups in Inputs pick the same places. Traced the one unusual value in row 53 (FCT, -35.1%) to the cited SMC model with whence.py: it matches. Compared the layout with the main vitamin A model (targets/givewell-vas).",
+  "not_checked": "Columns I to R and AD to AJ are left over from the wider vitamin A model and their results show #REF!; I read their formulas for uniformity but did not check their values. The GBD lookups themselves are in Inputs and belong to its units. I did not audit rows 55 onward.",
+  "findings": [],
+  "leads_dismissed": [
+    {"cells": "Counterfactual mortality!O27", "suspicion": "A typed 0.1696491 in a row whose other 28 cells read Inputs row 59; Inputs!O59 holds a dash.", "why_dismissed": "Column O is Madagascar, one of the columns left over from the wider model, and nothing in columns S to AC reads it. A hard-coded value there cannot affect this model."},
+    {"cells": "Counterfactual mortality!H48:H50", "suspicion": "The share of under-fives aged 6 to 59 months is built from 59 and 5 months (54/59) where 60 and 6 (54/60) would follow from the even-spread assumption in the notes.", "why_dismissed": "Not dismissed: already filed as inputs-i49-share-uses-59-months, where the typed counts live. I reached it independently and wrote a review saying so."},
+    {"cells": "Counterfactual mortality!E51", "suspicion": "The note speaks of children aged 3 to 59 months; the row is for 6 to 59 months.", "why_dismissed": "Not dismissed: already filed as counterfactual-mortality-e51-wrong-age-note. I reached it independently and wrote a review saying so."},
+    {"cells": "Counterfactual mortality!R24:AC24", "suspicion": "The population share is obtained twice, once as an input (row 24, from Inputs row 49) and once as a calculation (row 50, from Inputs rows 33 and 34).", "why_dismissed": "The two agree (both 54/59), so nothing is inconsistent today; the duplication matters only for the filed finding above, which rightly proposes changing both."},
+    {"cells": "Counterfactual mortality!S19:AC19, R43:AC43, S4:AC4", "suspicion": "Calculated rows that nothing reads.", "why_dismissed": "Rows 19 and 43 are shares shown for the reader; row 4 repeats the result for visibility, as its label says."}
+  ],
+  "handoffs": [],
+  "feedback": "The picker showed no completed passes for this unit, but a finding on its rows had been filed under this unit id by another model (found while reviewing, I assume). A count of findings already on a unit's rows in the picker's output would tell an auditor to expect repeat finds.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
