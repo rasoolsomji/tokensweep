@@ -1,0 +1,20 @@
+{
+  "finding": "costs-b28-field-collectors-excluded",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read the staffing block of the 'AC 4 - M+E' tab in all three annual budgets. In the 2025 budget (sources/1acFUDU2-N) it lists M+E Supervisor, M+E Program Officer, Data Entry Staffer and Field Data Collectors in rows 13 to 16, each costed by the same formula, and the subtotal in H18 is =sum(H13:H15): it stops at the data entry staffer and leaves out the field data collectors, the largest line of the four (5,702,400 naira against 7,588,800 for the other three together). In the 2026 and 2027 budgets a director was added at the top, the block runs from row 13 to row 17, and the subtotal in H19 is =sum(H13:H16): the range moved down one row with the insertion and still ends one row short of the field data collectors (9,123,840 and 10,948,608 naira). The tab total adds the subtotals, so these salaries reach nothing in any year. The route into the model is exact: Costs!B28:D28 are 8,330.40, 19,936.22 and 21,776.65, each budget's Summary!E6 to the cent. This is the third finding of the same kind I have reviewed in these budgets (after the office-support and outpatient tabs); in every case the line left out is the last one above the subtotal, which is what happens when a row is added at the bottom of a block and the sum is not extended, and here the omitted line is too large a share of the block to be an item deliberately priced but excluded. I keep it at medium for the same reason as the others: the budgets are the grantee's, and only the grantee can say with certainty how field data collectors are paid. Of the three, this one has the largest effect.",
+  "impact_check": "My own recalc.py runs. With the staffing subtotal extended to the last line in each source: Summary!E6 8330.4 -> 11786.4 (2025), 19936.22479 -> 24963.13388 (2026), 21776.65154 -> 27260.55237 (2027). In the model, with Costs!B28:D28 set to 11786.40, 24963.13 and 27260.55 and Costs!B1 raised by the same differences to 4801952.01: Main CEA!B63 8.737793073 -> 8.712238465 (-0.292%), Simple CEA!F41 8.769484676 -> 8.743837382, Optionality!B32 12.74588824 -> 12.72108686 (-0.195%).",
+  "evidence": [
+    {"source": "1acFUDU2-N", "cell": "AC 4 - M+E!B16", "value": "Field Data Collectors"},
+    {"source": "1acFUDU2-N", "cell": "AC 4 - M+E!H16", "value": 5702400},
+    {"source": "1acFUDU2-N", "cell": "AC 4 - M+E!H18", "formula": "=sum(H13:H15)"},
+    {"source": "1Bh03GKkhf", "cell": "AC 4 - M+E!B17", "value": "Field Data Collectors"},
+    {"source": "1Bh03GKkhf", "cell": "AC 4 - M+E!H19", "formula": "=sum(H13:H16)"},
+    {"source": "1DDOiPy0gv", "cell": "AC 4 - M+E!H19", "formula": "=sum(H13:H16)"},
+    {"cell": "Costs!B28", "value": 8330.4}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

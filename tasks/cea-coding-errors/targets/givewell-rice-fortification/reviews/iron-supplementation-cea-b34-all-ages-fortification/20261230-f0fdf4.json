@@ -1,0 +1,19 @@
+{
+  "finding": "iron-supplementation-cea-b34-all-ages-fortification",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "B34 is labelled 'Annual anemia YLDs (all ages) averted by iron fortification'. The formula beside it, D34, is =D14*(D11/100000)*D33, and each of its three inputs says something different from the label. D14 is the anemia burden 'per 100,000 people, <20 year-olds' (its formula filters the GBD table on 'Under 20'), not all ages. D11 is the 'Number of individuals consuming IFA supplements per year', and D33 is the 'Adjusted reduction in anemia from iron supplementation': both are about iron tablets, which is what this tab models, not about fortified food. So the number is anemia YLDs averted by supplementation among people under 20, and the label is wrong on both counts. Its origin is plain: 'Iron fortification CEA'!B50 carries the identical text, where it is accurate (that row multiplies an all-ages burden by the people reached by fortified rice and the fortification effect). The label was carried over when the supplementation tab was built on the fortification tab's layout. I looked for a sense in which the label could stand, since the full model does use this tab to scale tablet results down to fortified food; but that link runs through D33 and D29, the effect sizes, not through this row, which feeds only D36 on its own tab. The formula is right for what the tab is doing, so only the label needs to change, and no number moves.",
+  "impact_check": "B34 is text; correcting it changes no number. trace.py shows D34 (20713.32702) is read only by D36 on the same tab.",
+  "evidence": [
+    {"cell": "Iron supplementation CEA!B34", "value": "Annual anemia YLDs (all ages) averted by iron fortification"},
+    {"cell": "Iron supplementation CEA!D34", "formula": "=D14*(D11/100000)*D33"},
+    {"cell": "Iron supplementation CEA!B14", "value": "Annual anemia years lived with disability (YLDs) per 100,000 people, <20 year-olds"},
+    {"cell": "Iron supplementation CEA!B11", "value": "Number of individuals consuming IFA supplements per year"},
+    {"cell": "Iron supplementation CEA!B33", "value": "Adjusted reduction in anemia from iron supplementation"},
+    {"cell": "Iron fortification CEA!B50", "value": "Annual anemia YLDs (all ages) averted by iron fortification"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
