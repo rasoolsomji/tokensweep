@@ -1,0 +1,36 @@
+{
+  "unit": "inputs-r0002-r0065",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "All 89 formula cells and the typed inputs of rows 2 to 65. Lookups (rows 8 to 10 from the DHS tab, 35 to 42 from GBD estimates, 43 to 45 from IGME Estimates; 70 cells): recomputed each for the five countries with a read-only script over the snapshot's cell files, reproducing the first-match behaviour of MATCH. All 70 equal the stored values and every key matches exactly one row, so the columns a key leaves out (sex, year, metric, and for some the cause or age) cannot pick a wrong row; the rows picked are what the labels say (card-only coverage at 12 to 23 months; probability of death under 5 for 2023; numbers of deaths for 2023; malaria death rates per 100,000; the IGME under-five mortality rate per 1,000 and malaria fractions for 2024), and the units in column F agree. Age shares (rows 52 to 65): the 14 typed values equal the cited Carneiro table (sources/1YJ-Ff2_gk, Carneiro!K11:L17, K headed High and L Medium) to the four places typed, and each set of seven adds to 1. Costs: H27 (10% wastage), H29 (0.50) and H30 (1.38) agree with the cited cost workbook (sources/1dzbTUOTlB: 'Cost breakdown' row 16, and the 2023/24-dollar averages 0.498 and 1.379 in 'Government introductiondelivery' E11 and E21). Rows 24, 26 and 28 branch on the vaccine named in row 23 and read their own column. Traced where rows 13, 15, 24 to 30, 38, 42, 52 and 59 are read.",
+  "not_checked": "Whether each DHS survey in the data tab is the country's latest: the tab holds one survey per country (Uganda's is from 2016, the others from 2021 to 2024), and I believe from memory, without a source here, that Uganda has a later one. The price per dose and the co-financing figures in rows 24 to 26 against the announcements cited in column P, which are not among the sources. The guessed dropout adjustments (rows 13 to 15) and the 50/50 weights (rows 48 and 49). The pasted GBD and IGME figures against their publishers.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!I28:M28",
+      "suspicion": "The injection supplies cost for R21 is 0.04, and the note on O28 describes it as the average injection syringe cost across the three pilot countries while linking to row 23 of the cost workbook, which is the reconstitution syringe (0.04 in all three); the injection syringe row (22) averages 0.0433.",
+      "why_dismissed": "0.0433 rounds to the 0.04 entered, so the value is consistent with what the note describes, and rounding of an entered value is not reportable. Entering 0.0433333 in all five columns lowers CEA!I39:M39 by 0.07%. The link's row is off by one, in a note."
+    },
+    {
+      "cells": "Inputs!H30",
+      "suspicion": "The source column says 'GW guesstimate' for 1.38, which equals the cited workbook's average non-recurring delivery cost (1.378683511).",
+      "why_dismissed": "The number has a traceable origin and is right; only the source tag is loose."
+    },
+    {
+      "cells": "Inputs!I42:M42",
+      "suspicion": "The malaria death rate at ages 5 to 14 is looked up but nothing reads it.",
+      "why_dismissed": "An unused input; no effect and nothing wrong in the lookup."
+    },
+    {
+      "cells": "Inputs!I25:M25",
+      "suspicion": "The row is labelled a cost per dose but holds a share (35% for Nigeria, unit %), beside row 26 which holds dollars.",
+      "why_dismissed": "The unit column says % and the reading tab (Costs to all actors row 43) is outside this unit; an imprecise label of the kind the task says not to report. Only LeverageFunging reads that tab, for labels, per the README."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For lookups that join several columns into a key, the useful test was not only whether the stored value is reproduced but whether the key is unique in the table; a mechanical lead listing MATCH keys that hit more than one row would catch the dangerous case directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
