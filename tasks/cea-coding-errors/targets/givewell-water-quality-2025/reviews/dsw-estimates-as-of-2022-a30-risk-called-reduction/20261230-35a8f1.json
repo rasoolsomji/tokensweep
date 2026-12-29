@@ -1,0 +1,19 @@
+{
+  "finding": "dsw-estimates-as-of-2022-a30-risk-called-reduction",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I checked the row in one frozen tab and four linked ones. In every case the cell under the label 'Relative risk reduction for diarrhea episodes' holds a relative risk, and the row below it treats it as one by subtracting it from 1. Frozen tab ('DSW estimates as of 2022'): B30 = 0.805, and the stored 'Implied reduction in morbidity' in B33, 0.0857452, is (1 - 0.805) x 0.9 x 0.48857662609562 to the last digit; if 0.805 were a reduction the product would be 0.354. Linked tabs: 'DSW_long term'!B33, DSW!B33 and 'DSW 2022 to 2023 estimates'!B33 are ='Morbidity effect size'!B7, and their row 36 is =(1-B33)*B34*B35; 'DSW_May22 grant'!B30 reads the same cell and its B33 is =(1-B30)*B31*B32. The cell they read is itself labelled a relative risk: 'Morbidity effect size'!A7 is 'Diarrhea RR adjusted for self-report bias', built in B7 as =1-((1-B3)*B6) from 'Diarrhea relative risk with chlorination' (0.69). So the source cell, the value and the formulas that use it all agree that the number is the risk remaining (about 0.74), and only the label says 'reduction' (which would be about 0.26). A reader taking the label at its word would think chlorination removes three quarters of diarrhoea episodes when the model assumes one quarter. I looked for a note that redefines the term and found none. The formulas are right, so label-mismatch with impact none is the correct filing; I did not open the three other tabs the finding lists, which it says follow the same pattern.",
+  "impact_check": "Labels are text and change no number. Stored values I relied on: 'DSW estimates as of 2022'!B33 = 0.0857451978797813; 'DSW_long term'!B33 = 0.737173913 and B36 = 0.1272799293; 'DSW_May22 grant'!B33 = 0.1272799293; 'Morbidity effect size'!B7 = 0.737173913.",
+  "evidence": [
+    {"cell": "DSW estimates as of 2022!A30", "value": "Relative risk reduction for diarrhea episodes "},
+    {"cell": "DSW estimates as of 2022!B30", "value": 0.805},
+    {"cell": "DSW estimates as of 2022!B33", "value": 0.0857451978797813},
+    {"cell": "DSW_long term!B36", "formula": "=(1-B33)*B34*B35"},
+    {"cell": "Morbidity effect size!A7", "value": "Diarrhea RR adjusted for self-report bias"},
+    {"cell": "Morbidity effect size!B7", "formula": "=1-((1-B3)*B6)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

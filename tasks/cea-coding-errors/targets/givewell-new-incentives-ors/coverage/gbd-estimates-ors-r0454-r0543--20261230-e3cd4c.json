@@ -1,0 +1,19 @@
+{
+  "unit": "gbd-estimates-ors-r0454-r0543",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "The unit's 90 formulas are all in column I, the 'GW calcs' table in columns B to I. Read the formula in the unit's rows (share of a cause's under-five deaths that fall in the post-neonatal period, for one state: the post-neonatal figure from the deaths table in BA to BH divided by the under-five figure with the same cause, state and sex). Because the column runs well beyond the unit, I checked all of it with a script that only reads the cells file: 722 formulas in rows 4 to 725, in three blocks (rows 4 to 345, deaths under one year as a share of under-five deaths; rows 346 to 687, post-neonatal deaths as a share of under-five deaths; rows 688 to 725, diarrhoea as a share of all-cause post-neonatal deaths). For every row I recomputed the value from the deaths table using the row's own labels in B, C, D, E and H: all 722 stored values match. Also checked that the deaths table has exactly one row for each state, cause, sex and age (1,710 rows, no duplicates, so each FILTER returns one cell), that no combination of labels in B to H is used twice, and that the unit's rows cover the causes and states their labels say. The export stores these Google-only formulas in three slightly different wrapped forms; unwrapped they are the same formula within each block.",
+  "not_checked": "The pasted GBD figures themselves (preliminary GBD 2021, not published) have no source to compare. recalc.py does not recompute FILTER, so the check above is my own arithmetic on stored values.",
+  "findings": [],
+  "leads_dismissed": [
+    {"cells": "GBD estimates_ORS!I454:I543", "suspicion": "Column E says 'Post neonatal' and the deaths table says 'Post Neonatal'; a case-sensitive match would find nothing.", "why_dismissed": "The comparison in FILTER is not case-sensitive, and the stored values equal the hand calculation, so the match works."},
+    {"cells": "GBD estimates_ORS!BH1714", "suspicion": "An unlabelled formula under the deaths table whose ranges stop at row 1548 although the table runs to row 1713.", "why_dismissed": "Outside this unit. It sums rows for Bauchi only, and the last Bauchi row is 1548, so the short range loses nothing: the full-range value is the stored 0.3192511692. Nothing reads the cell."},
+    {"cells": "GBD estimates_ORS!B2", "suspicion": "The table's title calls it 'Probability of death ... <1 year', but what it holds are shares of under-five deaths (column H says so).", "why_dismissed": "A loose title over correctly labelled rows; the README notes that no other tab reads this table."}
+  ],
+  "handoffs": [],
+  "feedback": "",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
