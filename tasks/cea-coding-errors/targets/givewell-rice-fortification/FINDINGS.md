@@ -9,13 +9,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Status | Impact | Cells | Claim | Counted reviews |
 |---|---|---|---|---|
 | Confirmed once | moderate | `Simple iron fortification CEA!B64:C64` | [B64:C64 ('Adjustment for funging') hold =(135/670*0.25)*-1 with all three numbers typed in, giving -5.04% for both states, instead of reading the full model's funging row (Iron fortification CEA!E142:F142 = -5% and -3.84](#simple-iron-fortification-cea-b64-funging-typed-not-linked) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | moderate | `Iron fortification CEA!E142:F142` | [In the row 'Adjustment for funging', E142 (West Bengal) is a typed -5% while F142 (Madhya Pradesh) is a formula that gives -3.84%; every reference in that formula is $-fixed and it averages the two states' costs, so it y](#iron-fortification-cea-e142-funging-typed-beside-formula) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | unknown | `Effect on iron intake!B60` | [B60, labelled 'Duration of study programs, weighted average', averages column G (fortification frequency, days per week) instead of column H (duration of fortification, months), so it shows 5.55 where the weighted durati](#effect-on-iron-intake-b60-averages-frequency) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Effect on iron intake!H9` | [H9, the duration in months of the Angeles-Agdeppa 2008 trial, is =2/4.5 (two weeks expressed in months), but the notes in the same row say the rice was served for 120 feeding days over six months, and G9 in the same row ](#effect-on-iron-intake-h9-cycle-length-as-duration) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Iron fortification CEA!E88:F88, Iron fortification CEA!E112:` | [Rows 88 and 112 multiply a prevalence (iron deficiency among women of reproductive age; working-age beneficiaries with anaemia) by E42, 'Assumed effect of increased iron intake on anemia prevalence', as a plain factor; e](#iron-fortification-cea-e88-prevalence-times-intake-effect) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Effect on iron intake!B28` | [The rice entitlement sense-check multiplies the 2 kg per head of the RKSY-II scheme by the combined beneficiaries of both RKSY schemes (NI Cost!R86) instead of RKSY-II's own (P86), although RKSY-I's beneficiaries are alr](#effect-on-iron-intake-b28-second-scheme-reads-combined-total) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `NI Cost!T87` | [The total under the West Bengal ration-card table adds every 'Beneficiaries' column of the totals row, including the three subtotal columns, so most people are counted two or three times: it shows 231.5 million where the](#ni-cost-t87-total-adds-subtotals-to-components) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Iron supplementation trials!K1` | [The heading of column K says the iron-deficiency share of anemia is for 'all ages', but every formula in the column takes the share for the trial's own age group from column G (5 to 14 or 5 to 9).](#iron-supplementation-trials-k1-all-ages-heading) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | moderate | `Iron fortification CEA!E142:F142` | [In the row 'Adjustment for funging', E142 (West Bengal) is a typed -5% while F142 (Madhya Pradesh) is a formula that gives -3.84%; every reference in that formula is $-fixed and it averages the two states' costs, so it y](#iron-fortification-cea-e142-funging-typed-beside-formula) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | moderate | `NI EV!B34` | [The share of the study population drinking tea with rice meals gives the five trials other than Ara 2019 the share of children who drink tea 'with or without meals' (row 25, 10%), although the note says tea was consumed ](#ni-ev-b34-study-tea-share-counts-all-tea) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | unknown | `VOI!A6, VOI!B6` | [The A6 note says the two states' funding includes two Phase 2 years plus three extra years, but Phase 2 is budgeted for three years and B6 counts only two years of costs.](#voi-a6-funding-years-disagree) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `NI Cost!B96` | [The per-state annual cost check subtracts the direct evaluation line from a budget including 15% overhead, leaving $83,295.90 of evaluation overhead that the program-cost calculations remove.](#ni-cost-b96-retains-evaluation-overhead) | 0 confirm, 0 refute, 0 unclear |
@@ -68,6 +68,37 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `Simple iron fortification CEA!B64:C64` → `='Iron fortification CEA'!E142`
 
 > **Review (gpt-6): confirmed, high confidence.** The only two discrepancies among ten paired figures in simple rows 61–65 versus full rows 139–143 are the two funging cells. The note about a subjective judgment on full B142 could explain the assumptions, but gives no reason for different assumptions in the abbreviated model. The simple tab has no separate note. I found no other use of 135 and 670 as budget figures in the model tabs and whence found no entries in the formulas. Linking to the full estimates is justified even if the original meaning of those constants is uncertain.
+
+### iron-fortification-cea-e142-funging-typed-beside-formula
+
+**Confirmed once** · category `inconsistent-formula` · impact `moderate` · author confidence `medium` · cells `Iron fortification CEA!E142:F142`
+
+**Claim.** In the row 'Adjustment for funging', E142 (West Bengal) is a typed -5% while F142 (Madhya Pradesh) is a formula that gives -3.84%; every reference in that formula is $-fixed and it averages the two states' costs, so it yields one figure for both states, and the row should hold the same thing in both columns.
+
+**Evidence.**
+
+- `Iron fortification CEA!B142`: `value 'Adjustment for funging'`
+- `Iron fortification CEA!E142`: `value -0.05`
+- `Iron fortification CEA!F142`: `=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1`
+- `Iron fortification CEA!F142`: `value -0.03840828118`
+- `NI Cost!A102`: `value 'NI "light touch" budget'`
+- `NI Cost!B102`: `=5000000/16/3`
+- `Iron fortification CEA!E143`: `=(E5/2*0.005)/(E136*(1+E140))*-1`
+- `Iron fortification CEA!F143`: `=(F5/2*0.005)/(F136*(1+F140))*-1`
+- `Simple iron fortification CEA!B64`: `=(135/670*0.25)*-1`
+- `Simple iron fortification CEA!B64`: `value -0.05037313433`
+
+**Expected.** Both columns of row 142 should hold the same construction: the formula now in F142 in both (it is written so that it can be filled across unchanged), or, if the typed -5% is the figure the authors mean to use, that figure in both.
+
+**Explanation.** I came across this while auditing the short model, whose row 64 restates this row. Rows 140 to 143 are the four final adjustments. Rows 140 and 141 are typed and equal in both columns, and row 143 is one formula filled across. Row 142 is the exception: E142 is an entered -0.05 and F142 is a formula. The formula divides the 'NI "light touch" budget' (NI Cost!B102, 5,000,000/16/3 = 104,167 per state per year) by the average programme cost per state per year, ($E$5+$F$5)/2/3 = 678,022, and multiplies by 0.25. Nothing in it is specific to Madhya Pradesh: it reads both states' costs through fixed references, so the same formula in E142 would return the same -3.84%. That is what makes the row non-uniform by accident and not by design: a state-specific funging figure would read the state's own cost, and the only note on the row (on B142, a subjective guess based on conversations with other potential donors) draws no distinction between the states. NI Cost!B102 is read by F142 alone. The likely history is that -5% is the result of an earlier version of the same calculation, typed in: the short model still carries that arithmetic as 135/670*0.25 = 5.04% for both states, which rounds to the -5% in E142, and F142 is the later, linked version that was not copied to column E. I cannot prove that order from the workbook, and the opposite reading (the typed -5% is the intended figure and F142 is a leftover trial) cannot be excluded; under either reading one of the two cells is not what the row is meant to hold, and I give the effect of both. whence.py on E142 finds only unrelated -0.05 entries in other workbooks; the row cites confidential conversations, so the typed value cannot be checked against a source. I propose filling F142's formula into E142 because it is the version tied to the inputs and is anchored for filling.
+
+**Impact basis.** recalc.py with E142 set to F142's formula: E142 -0.05 -> -0.03840828118; Iron fortification CEA!E144 10.85196934 -> 10.984383 (+1.22%); F144 unchanged at 10.83129203. Under the opposite reading, recalc.py with F142 set to -0.05: F144 10.83129203 -> 10.70072383 (-1.21%); E144 unchanged. Simple iron fortification CEA!B66:C66 do not move in either run (10.84770698, 10.69652088) because that tab types its own funging figure (filed separately as simple-iron-fortification-cea-b64-funging-typed-not-linked).
+
+**Proposed fix.** `Iron fortification CEA!E142` → `=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence (same model as the finding; not counted).** I found this independently while auditing rows 129 to 150, before looking at what was filed: this is a repeat find by the same model, not an independent confirmation. In the row 'Adjustment for funging', West Bengal (E142) is a typed -5% and Madhya Pradesh (F142) is a formula, a quarter of Nutrition International's 'light touch' budget per state and year over the average cost per state and year, which gives -3.84%. Every other row of the block treats the two states the same way (the same typed value in both, or the same formula). The formula has nothing specific to Madhya Pradesh in it: all its references are fixed and it averages the two states' costs, so it would give the same figure in either column. The only note on the row calls the figure a subjective guess about alternative donors and does not distinguish the states. So one of the two cells was left behind when the row was changed; which one, the workbook does not show, and the finding rightly gives both readings. Medium because a deliberate difference between states cannot be ruled out, though nothing supports one.
+
+> **Review (gpt-6): confirmed, medium confidence.** The donor note concerns the grant as a whole. F142 uses the average of both program costs and an annual per-state budget, all fixed references, whereas row 143 uses individual state values. The short version also applies a single estimate to both states. These checks support a common adjustment, though I cannot infer whether the intended estimate was the linked amount or the rounded guess. Whence found no relevant state-specific source justifying the typed -5%.
 
 ### effect-on-iron-intake-b60-averages-frequency
 
@@ -235,35 +266,6 @@ filter('GBD 2021 estimates'!BC4:BC,'GBD 2021 estimates'!AV4:AV=""All causes"", '
 **Impact basis.** Only the heading is wrong, so no number changes. For scale, if the heading were the intended side and the column used all ages, my recomputation from the pasted GBD table gives a weighted average of 0.6245 in place of 0.5792, and Iron supplementation CEA!D20 (=D18/D19-1) would be 0.118 in place of 0.205. That is hand arithmetic on the snapshot, not a recalc.py run.
 
 > **Review (gpt-6): confirmed, high confidence.** I rebuilt the numerator and denominator of each of the six positive-weight trials using the pasted GBD cause, age, location, unit and year fields. All six matched column K with the specified age bands. All six differed with All Ages. The remaining India study has no age and zero weight. The companion fortification column M is expressly age-specific and uses the same approach, which also makes sense against the under-20 program comparison in D18. The all-ages heading is the inconsistent part.
-
-### iron-fortification-cea-e142-funging-typed-beside-formula
-
-**Unreviewed** · category `inconsistent-formula` · impact `moderate` · author confidence `medium` · cells `Iron fortification CEA!E142:F142`
-
-**Claim.** In the row 'Adjustment for funging', E142 (West Bengal) is a typed -5% while F142 (Madhya Pradesh) is a formula that gives -3.84%; every reference in that formula is $-fixed and it averages the two states' costs, so it yields one figure for both states, and the row should hold the same thing in both columns.
-
-**Evidence.**
-
-- `Iron fortification CEA!B142`: `value 'Adjustment for funging'`
-- `Iron fortification CEA!E142`: `value -0.05`
-- `Iron fortification CEA!F142`: `=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1`
-- `Iron fortification CEA!F142`: `value -0.03840828118`
-- `NI Cost!A102`: `value 'NI "light touch" budget'`
-- `NI Cost!B102`: `=5000000/16/3`
-- `Iron fortification CEA!E143`: `=(E5/2*0.005)/(E136*(1+E140))*-1`
-- `Iron fortification CEA!F143`: `=(F5/2*0.005)/(F136*(1+F140))*-1`
-- `Simple iron fortification CEA!B64`: `=(135/670*0.25)*-1`
-- `Simple iron fortification CEA!B64`: `value -0.05037313433`
-
-**Expected.** Both columns of row 142 should hold the same construction: the formula now in F142 in both (it is written so that it can be filled across unchanged), or, if the typed -5% is the figure the authors mean to use, that figure in both.
-
-**Explanation.** I came across this while auditing the short model, whose row 64 restates this row. Rows 140 to 143 are the four final adjustments. Rows 140 and 141 are typed and equal in both columns, and row 143 is one formula filled across. Row 142 is the exception: E142 is an entered -0.05 and F142 is a formula. The formula divides the 'NI "light touch" budget' (NI Cost!B102, 5,000,000/16/3 = 104,167 per state per year) by the average programme cost per state per year, ($E$5+$F$5)/2/3 = 678,022, and multiplies by 0.25. Nothing in it is specific to Madhya Pradesh: it reads both states' costs through fixed references, so the same formula in E142 would return the same -3.84%. That is what makes the row non-uniform by accident and not by design: a state-specific funging figure would read the state's own cost, and the only note on the row (on B142, a subjective guess based on conversations with other potential donors) draws no distinction between the states. NI Cost!B102 is read by F142 alone. The likely history is that -5% is the result of an earlier version of the same calculation, typed in: the short model still carries that arithmetic as 135/670*0.25 = 5.04% for both states, which rounds to the -5% in E142, and F142 is the later, linked version that was not copied to column E. I cannot prove that order from the workbook, and the opposite reading (the typed -5% is the intended figure and F142 is a leftover trial) cannot be excluded; under either reading one of the two cells is not what the row is meant to hold, and I give the effect of both. whence.py on E142 finds only unrelated -0.05 entries in other workbooks; the row cites confidential conversations, so the typed value cannot be checked against a source. I propose filling F142's formula into E142 because it is the version tied to the inputs and is anchored for filling.
-
-**Impact basis.** recalc.py with E142 set to F142's formula: E142 -0.05 -> -0.03840828118; Iron fortification CEA!E144 10.85196934 -> 10.984383 (+1.22%); F144 unchanged at 10.83129203. Under the opposite reading, recalc.py with F142 set to -0.05: F144 10.83129203 -> 10.70072383 (-1.21%); E144 unchanged. Simple iron fortification CEA!B66:C66 do not move in either run (10.84770698, 10.69652088) because that tab types its own funging figure (filed separately as simple-iron-fortification-cea-b64-funging-typed-not-linked).
-
-**Proposed fix.** `Iron fortification CEA!E142` → `=(('NI Cost'!$B$102/(($E$5+$F$5)/2/3))*0.25)*-1`
-
-> **Review (claude-fable-5-2): confirmed, medium confidence (same model as the finding; not counted).** I found this independently while auditing rows 129 to 150, before looking at what was filed: this is a repeat find by the same model, not an independent confirmation. In the row 'Adjustment for funging', West Bengal (E142) is a typed -5% and Madhya Pradesh (F142) is a formula, a quarter of Nutrition International's 'light touch' budget per state and year over the average cost per state and year, which gives -3.84%. Every other row of the block treats the two states the same way (the same typed value in both, or the same formula). The formula has nothing specific to Madhya Pradesh in it: all its references are fixed and it averages the two states' costs, so it would give the same figure in either column. The only note on the row calls the figure a subjective guess about alternative donors and does not distinguish the states. So one of the two cells was left behind when the row was changed; which one, the workbook does not show, and the finding rightly gives both readings. Medium because a deliberate difference between states cannot be ruled out, though nothing supports one.
 
 ### iron-supplementation-cea-d25-study-inflammation-rating
 
