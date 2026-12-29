@@ -1,0 +1,28 @@
+{
+  "id": "who-routine-vaccination-coverag-r116-country-from-row-above",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "who-routine-vaccination-coverag-r0116-r0235",
+  "category": "wrong-reference",
+  "cells": ["WHO Routine vaccination coverag!R116:R235"],
+  "claim": "The five-year average in column R takes the vaccine and year from its own row but the country from the row above (A115 in R116), so on the first row of each country it asks for the previous country's figures. The same formula runs down the whole tab.",
+  "evidence": [
+    {"cell": "WHO Routine vaccination coverag!R116", "formula": "=IFERROR(AVERAGEIFS(Q:Q,A:A,A115,D:D,D116,E:E,\">\"&(E116-5),E:E,\"<=\"&(E116)),\"-\")"},
+    {"cell": "WHO Routine vaccination coverag!R117", "formula": "=IFERROR(AVERAGEIFS(Q:Q,A:A,A116,D:D,D117,E:E,\">\"&(E117-5),E:E,\"<=\"&(E117)),\"-\")"},
+    {"cell": "WHO Routine vaccination coverag!A116", "value": "AGO"},
+    {"cell": "WHO Routine vaccination coverag!R116", "value": "-"}
+  ],
+  "expected": "All three criteria taken from the formula's own row: country from A116 in R116.",
+  "proposed_fix": [
+    {"cell": "WHO Routine vaccination coverag!R116:R235", "formula": "=IFERROR(AVERAGEIFS(Q:Q,A:A,A116,D:D,D116,E:E,\">\"&(E116-5),E:E,\"<=\"&(E116)),\"-\")"}
+  ],
+  "explanation": "Column R averages column Q over the rows that match a country, a vaccine and a five-year window. In every row the vaccine (column D) and the year (column E) are read from the formula's own row, and the country (column A) from the row above. Within a country's block the row above is the same country, so the result is unaffected. On the first row of a block the row above belongs to the previous country, so the formula asks for the previous country's average for this row's vaccine and years. Nothing about the calculation calls for the row above: unlike column Q, which compares a year with the year before and so must read two rows, column R only needs to know which series it is in. This looks like the column Q pattern carried over by mistake. It has no visible effect in the data as pasted: each country's block starts with BCG in 2016, the first year in the table, and the previous country's BCG figure for 2016 is blank as well (there is no earlier year to compare with), so both the right and the wrong reference give '-'. It would show a wrong number only if a country's first row were for a later year than the previous country's first year of the same vaccine. In the snapshot the row above the first kept row of each country was left out, so I checked the logic from the formula and the layout, not from stored values of the missing rows. Nothing reads column R.",
+  "impact": {
+    "size": "none",
+    "basis": "On every first row of a country block both references return '-' (R116 is '-'), and on every other row the row above is the same country, so no stored value differs. Nothing reads column R. A different layout of the pasted data would be needed for a number to change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
