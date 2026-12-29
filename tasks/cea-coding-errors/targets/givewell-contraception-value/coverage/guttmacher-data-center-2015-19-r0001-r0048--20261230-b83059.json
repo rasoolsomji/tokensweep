@@ -1,0 +1,38 @@
+{
+  "unit": "guttmacher-data-center-2015-19-r0001-r0048",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "All 132 formula cells and the typed entries of rows 1 to 48, in the tab's two blocks (women 15 to 49 in rows 4 to 21, adolescents in rows 30 to 47). With a read-only script over the snapshot's cell file: each column holds one formula pattern in all 17 country rows of each block; recomputing every country row from its typed inputs reproduces the stored rates and differences (to the ten digits the snapshot keeps); the medians in rows 21 and 47 equal the medians of their columns; and the two blocks list the same 17 countries in the same order. Read the formulas against the headings and source notes: the rate among non-users is the country's overall unintended pregnancy rate less the part attributable to users, divided by the share of women who want to avoid pregnancy and use no modern method; the user rate is the average of five failure rates as the note in C22 says; the adolescent pregnancy figure scales the birth rate by 0.49 over 0.57, the two shares in the passage quoted in C48. Traced what the model reads: of the row 21 medians only C21 and E21 are read (by 'Pregnancies averted' rows 29 and 28), and the adolescent medians I traced (B47, C47, D47, G47, H47) have no readers.",
+  "not_checked": "The typed Guttmacher figures against the Data Center, which is not among the sources. The five failure rates against Polis et al. 2016.",
+  "findings": [
+    "guttmacher-data-center-b44-blank-birth-rates-enter-median"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Guttmacher data center 2015-19 !D30:D46",
+      "suspicion": "The adolescent failure rate is typed as 6.5%, while the note in D48 describes the average of the modern methods' rates (2.92% in the upper block) 'adjusted upward by 4%', which gives 6.92% if added and 3.04% if multiplied.",
+      "why_dismissed": "The note does not say how the adjustment was applied or to which average, so I cannot show which number is wrong, and the block feeds nothing. Left unfiled."
+    },
+    {
+      "cells": "Guttmacher data center 2015-19 !G30:H46",
+      "suspicion": "Five adolescent rows give more than one unintended pregnancy per woman per year among non-users (Indonesia 8.4, Myanmar 5.3, Rwanda 2.8, Ethiopia 1.27, Nigeria 1.23).",
+      "why_dismissed": "The formula is the same as in the upper block and is computed correctly; the result blows up where few adolescents are recorded as wanting to avoid pregnancy and not using a method, because the divisor becomes tiny. A weakness of the method for this age group, which may be why the block is not used, not a slip in a cell."
+    },
+    {
+      "cells": "Guttmacher data center 2015-19 !A4",
+      "suspicion": "The note on A4 speaks of 14 countries while each block now has 17, and the heading in C29 says 'per women' where B3 says 'per 1,000 women'.",
+      "why_dismissed": "An out-of-date remark in a note and a clipped heading; the task says not to report wording of this kind."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Pregnancies averted!B28",
+      "note": "'% using modern contraceptives' reads this tab's E21, which is the median share using a modern method among women who want to avoid pregnancy (63%), not among all women. Whether the unwanted-fertility cross-check in 'Pregnancies averted' rows 27 to 31 wants the narrower or the wider base I could not tell from the labels."
+    }
+  ],
+  "feedback": "A median or average over a column that mixes real rows with rows whose input is blank is easy to miss by reading formulas, because every formula is the same; listing rows whose typed inputs are empty while their formulas still return numbers would catch this mechanically.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
