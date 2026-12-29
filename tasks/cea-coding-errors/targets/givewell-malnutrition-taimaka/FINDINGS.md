@@ -11,6 +11,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Costs!B25:C25, Costs!B1, Costs!H102, Costs!H114, Costs!H122` | [The 2025 and 2026 outpatient budgets copied into Costs omit both New sites transport lines because the two AC 1 - OTP subtotals stop one row early.](#costs-b25-new-sites-omitted) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Costs!B28:D28, Costs!B1` | [All three annual monitoring and evaluation budgets stop the staffing subtotal at the data entry staffer, leaving the final field data collector salaries out of Costs row 28 and the grant total.](#costs-b28-field-collectors-excluded) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Costs!B29:D29, Costs!B1` | [The project and office support costs copied into row 29 exclude security and sporting days in each annual budget because both source subtotals omit their last line.](#costs-b29-office-subtotals-skip-last) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | small | `Incidence correction factor (IC!F11` | [F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average](#incidence-correction-factor-ic-f11-weights-sum-to-0-99) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Leverage and funging!B14` | [Value per dollar spent on the programme (B14) divides the programme's total value by Taimaka's own annual cost (B16) instead of by total annual expenditure of all actors (B19), while rows 84 to 86 credit Taimaka with onl](#leverage-and-funging-b14-divides-by-taimaka-cost) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Simple CEA!F25` | [F25 is the relative gain of Taimaka's treatment over government treatment (B21/B15 - 1 = 9.7%), but F26 multiplies it by the untreated mortality rate as if it were a reduction in mortality; the reduction is 5.3% once it ](#simple-cea-f25-relative-gain-as-mortality-reduction) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | small | `Treatment change!B29, Treatment change!B38, Treatment change` | [Under the stated uniform age assumption the conversion from 1–59 to 6–59 months keeps 53 of 59 months where it should keep 54.](#treatment-change-b29-missing-month-of-age) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
@@ -21,7 +22,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Leverage and funging!A3:A6, Treatment change!A3:A4, Treatmen` | [The rows counting children treated and children who change treatment are labelled '2023-2025', but the counts are the projected patients for 2025, 2026 and 2027.](#leverage-and-funging-a3-years-2023-2025) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Treatment change!A41, Treatment change!A47:A48` | [The coverage labels in A41, A47 and A48 say 1–59 months even though the denominators use the reduced population for ages 6–59 months.](#treatment-change-a41-coverage-ages-mislabeled) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Treatment change!B11` | [B11, the share of Taimaka's SAM cases that the government would have treated anyway, divides the government's whole counterfactual coverage (B36) by combined coverage, so it moves about 98% of the government's cases to T](#treatment-change-b11-moves-all-government-cases) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | small | `Incidence correction factor (IC!F11` | [F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average](#incidence-correction-factor-ic-f11-weights-sum-to-0-99) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `MR ceiling analysis!B6:B7` | [The mortality ceiling uses the original untreated prevalence in H61:I61 even when the food-insecurity adjustment changes the 6–59 month prevalence used to derive the rates it caps.](#mr-ceiling-analysis-b6-bypasses-prevalence-adjustment) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Incidence correction factor (IC!A12` | [A12 locates the ALIMA calculation in Katsina LGA, but the calculation uses data for Kaita LGA in Katsina State.](#incidence-correction-factor-ic-a12-kaita-misnamed-katsina) | 0 confirm, 0 refute, 0 unclear |
 
@@ -178,6 +178,36 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** With both subtotals extended in each source, recalc.py changes Summary E7 from $13,204.07, $14,404.44 and $15,713.94 to $14,164.07, $15,451.72 and $16,856.42. Updating row 29 and summing the annual budgets into B1 takes $4,787,985.20 to $4,791,134.96. Main B63 changes 8.737793073 to 8.732017051 (-0.0661%), Simple F41 8.769484676 to 8.763687704 and Optionality B32 12.74588824 to 12.74028246.
 
 > **Review (claude-fable-5-2): confirmed, medium confidence.** I read the 'AC 5 - Project and Office Suppo' tab of the 2025 budget (sources/1acFUDU2-N) line by line and checked the same cells in the 2026 and 2027 budgets (1Bh03GKkhf, 1DDOiPy0gv). The tab has seven blocks, each with a 'Subtotal' row. Five subtotals take in every line of their block (for example H38 is =sum(H20:H36) over all seventeen office running costs, H63 is =sum(H60:H61)). Two do not. 'Staffing' lists Admin Officer, Cleaner and Security in rows 13 to 15, each costed by the same formula, and its subtotal H17 is =sum(H13:H14), leaving out Security (1,512,000 naira in 2025). 'Staff Cohesion' lists Annual All-hands and Sporting Days in rows 41 and 42 and its subtotal H44 is =H41, leaving out Sporting Days (72,000). The total for the tab adds the seven subtotals, so the two last lines reach nothing. All three annual budgets have the same two formulas. I confirmed the route into the model: Costs!B29:D29 hold 13,204.07, 14,404.44 and 15,713.94, which are Summary!E7 of the three budgets to the cent, so the typed values faithfully copy a source that is itself short. That is what the task calls a source-error. I tried to find an innocent reading: a line could be costed for information and deliberately left out, but nothing in the tab says so, both omitted lines are the last line of their block (the pattern of a row added after the subtotal was written), and the security line in the outpatient budget that the finding mentions is a different item. I hold my confidence at medium because these are the grantee's budgets, not GiveWell's, and only the grantee can say whether security at the office is paid from this budget; from the workbook alone it looks like two subtotals that were not extended.
+
+### incidence-correction-factor-ic-f11-weights-sum-to-0-99
+
+**Confirmed once** · category `logic-slip` · impact `small` · author confidence `high` · cells `Incidence correction factor (IC!F11`
+
+**Claim.** F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average of the three estimates.
+
+**Evidence.**
+
+- `Incidence correction factor (IC!E11`: `value 'Weighted average, calculated'`
+- `Incidence correction factor (IC!F11`: `=SUMPRODUCT(F8:F10,G8:G10)`
+- `Incidence correction factor (IC!F11`: `value 4.181130157`
+- `Incidence correction factor (IC!F8`: `value 2.6`
+- `Incidence correction factor (IC!F9`: `value 4.13`
+- `Incidence correction factor (IC!F10`: `value 5.940091386`
+- `Incidence correction factor (IC!G8`: `value 0.33`
+- `Incidence correction factor (IC!G9`: `value 0.33`
+- `Incidence correction factor (IC!G10`: `value 0.33`
+- `Incidence correction factor (IC!F4`: `=AVERAGE.WEIGHTED(B4,C4,B5,C5)`
+- `Incidence correction factor (IC!B5`: `=F11`
+
+**Expected.** The weighted average of the three estimates: (2.6 + 4.13 + 5.94) / 3 = 4.2234, by dividing the SUMPRODUCT by the sum of the weights (or using AVERAGE.WEIGHTED, as F4 on the same tab does).
+
+**Explanation.** Rows 8 to 10 give three estimates of the MAM incidence correction factor (2.6, 4.13 and 5.94), each with a typed weight of 0.33, plainly meant as a third each. F11 multiplies and sums them but never divides by the total weight, so the 'weighted average' is 0.99 times the true average: 12.67 x 0.33 = 4.1811 where the average is 4.2234. A weighted average of 2.6, 4.13 and 5.94 with equal weights cannot be other than their mean. The SAM side of the tab does not have the problem, because its weights (1 and 0) sum to 1, and F4 uses AVERAGE.WEIGHTED, which normalises. This is not a complaint about 0.33 being a rounded third: the weights can stay as typed, the formula is what needs the denominator. The shortfall carries through: B5 takes F11 as the MAM ICF, F4 blends it into the GAM ICF, 'MR ceiling analysis'!B4 reads that, and the plausibility adjustment in 'Main CEA'!B6 depends on it.
+
+**Impact basis.** recalc.py with F11 set to =SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10): F11 4.181130157 -> 4.223363795 (+1.01%), F4 5.221826643 -> 5.252551013, 'Main CEA'!B6 0.3286322691 -> 0.3270174052, 'Main CEA'!B63 8.737793073 -> 8.694619743 (-0.494%), 'Simple CEA'!F41 8.769484676 -> 8.726154757 (-0.494%), Optionality!B32 12.74588824 -> 12.70487357 (-0.322%). Setting the three weights to 1/3 gives the same figures.
+
+**Proposed fix.** `Incidence correction factor (IC!F11` → `=SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10)`
+
+> **Review (gpt-6): confirmed, high confidence.** I checked the stored inputs behind the percentage formatting. All three are exactly 0.33, and there is no fourth category or residual term. Scaling all three weights by the same constant should preserve an average. Here it scales the result instead. F4 does normalize its own prevalence weights, but B5 enters that blend already understated, so the later normalization cannot repair F11.
 
 ### leverage-and-funging-b14-divides-by-taimaka-cost
 
@@ -479,34 +509,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** recalc.py with 'Treatment change'!B11 set to =B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45): B11 0.0465520683 -> 0.02383071877, B15 43309.41885 -> 44341.51343, B17 2114.58115 -> 1082.48657, 'Main CEA'!B63 8.737793073 -> 8.928422915 (+2.18%), 'Simple CEA'!F41 8.769484676 -> 8.944649288 (+2.0%), Optionality!B32 12.74588824 -> 12.92698659 (+1.42%).
 
 **Proposed fix.** `Treatment change!B11` → `=B36*B42/AVERAGE.WEIGHTED(B41,B38,B47,B45)`
-
-### incidence-correction-factor-ic-f11-weights-sum-to-0-99
-
-**Unreviewed** · category `logic-slip` · impact `small` · author confidence `high` · cells `Incidence correction factor (IC!F11`
-
-**Claim.** F11, labelled 'Weighted average, calculated', is a SUMPRODUCT of three MAM ICF estimates with weights of 0.33 each and no division by the sum of the weights; the weights sum to 0.99, so the result is 1% below the average of the three estimates.
-
-**Evidence.**
-
-- `Incidence correction factor (IC!E11`: `value 'Weighted average, calculated'`
-- `Incidence correction factor (IC!F11`: `=SUMPRODUCT(F8:F10,G8:G10)`
-- `Incidence correction factor (IC!F11`: `value 4.181130157`
-- `Incidence correction factor (IC!F8`: `value 2.6`
-- `Incidence correction factor (IC!F9`: `value 4.13`
-- `Incidence correction factor (IC!F10`: `value 5.940091386`
-- `Incidence correction factor (IC!G8`: `value 0.33`
-- `Incidence correction factor (IC!G9`: `value 0.33`
-- `Incidence correction factor (IC!G10`: `value 0.33`
-- `Incidence correction factor (IC!F4`: `=AVERAGE.WEIGHTED(B4,C4,B5,C5)`
-- `Incidence correction factor (IC!B5`: `=F11`
-
-**Expected.** The weighted average of the three estimates: (2.6 + 4.13 + 5.94) / 3 = 4.2234, by dividing the SUMPRODUCT by the sum of the weights (or using AVERAGE.WEIGHTED, as F4 on the same tab does).
-
-**Explanation.** Rows 8 to 10 give three estimates of the MAM incidence correction factor (2.6, 4.13 and 5.94), each with a typed weight of 0.33, plainly meant as a third each. F11 multiplies and sums them but never divides by the total weight, so the 'weighted average' is 0.99 times the true average: 12.67 x 0.33 = 4.1811 where the average is 4.2234. A weighted average of 2.6, 4.13 and 5.94 with equal weights cannot be other than their mean. The SAM side of the tab does not have the problem, because its weights (1 and 0) sum to 1, and F4 uses AVERAGE.WEIGHTED, which normalises. This is not a complaint about 0.33 being a rounded third: the weights can stay as typed, the formula is what needs the denominator. The shortfall carries through: B5 takes F11 as the MAM ICF, F4 blends it into the GAM ICF, 'MR ceiling analysis'!B4 reads that, and the plausibility adjustment in 'Main CEA'!B6 depends on it.
-
-**Impact basis.** recalc.py with F11 set to =SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10): F11 4.181130157 -> 4.223363795 (+1.01%), F4 5.221826643 -> 5.252551013, 'Main CEA'!B6 0.3286322691 -> 0.3270174052, 'Main CEA'!B63 8.737793073 -> 8.694619743 (-0.494%), 'Simple CEA'!F41 8.769484676 -> 8.726154757 (-0.494%), Optionality!B32 12.74588824 -> 12.70487357 (-0.322%). Setting the three weights to 1/3 gives the same figures.
-
-**Proposed fix.** `Incidence correction factor (IC!F11` → `=SUMPRODUCT(F8:F10,G8:G10)/SUM(G8:G10)`
 
 ### mr-ceiling-analysis-b6-bypasses-prevalence-adjustment
 
