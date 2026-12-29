@@ -14,6 +14,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | small | `Heterogeneity across locations!B15` | [B15, the total fertility rate of the low-income-countries column, is typed as 4.5 while Model uses 4.5506313036392 (Model!B27); the scenario columns K:R are built from B15 but are compared with results taken from Model (](#heterogeneity-across-locations-b15-fertility-differs-from-model) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | small | `Uncertainty analysis!B31:C31, Uncertainty analysis!N31:O31, ` | [The low and high pregnancy scenarios change annual unwanted births averted but subtract the same best-guess lifetime number in the surviving-child and household-size calculations.](#uncertainty-analysis-b31-fixed-lifetime-births) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Benefits for existing childrenf!C13` | [C13 reports a median over 14 countries, but the linked Household size median includes 18 distinct countries.](#benefits-for-existing-childrenf-c13-median-country-count) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Heterogeneity across locations!T74` | [T74 says the morbidity benefit from fewer mistimed pregnancies is constant across countries, but row 74 calculates it from each country's number of mistimed births averted.](#heterogeneity-across-locations-t74-claims-constant-benefit) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Lives that dont occur due to MC!A13` | [In the 5% example the label of the first row is pulled from Model!A19, so it reads 'Effect of averting an unwanted birth on income for existing children', while the value beside it is the number of unwanted births averte](#lives-that-dont-occur-due-to-mc-a13-label-reads-income-row) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Model!C37, Uncertainty analysis!P38` | [The notes say household size is reduced by lifetime unintended pregnancies averted, but both formulas subtract only lifetime unwanted live births averted.](#model-c37-pregnancies-versus-unwanted-births) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Model!D123` | [The break-even cost per year of contraception at the 75th percentile divides a typed 2 by ten times the benchmark, where the 25th-percentile cell beside it reads the percentile from row 137; the 75th percentile in row 13](#model-d123-typed-two-for-75th-percentile) | 1 confirm, 0 refute, 0 unclear |
@@ -27,7 +28,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | latent | `SMC CEA w reduced resources!C14` | [C14 divides by a typed 0.8 where its neighbour B14 divides by the share entered in row 13, so the share entered for the sensitivity column in C13 is read by nothing and a change to row 13 reaches column B only.](#smc-cea-w-reduced-resources-c14-types-share) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Heterogeneity across locations!A63, Heterogeneity across loc` | [A63 and A71 link to different Model rows than their adjacent cells, labelling a section heading as a death rate and a DALY loss as a count of births.](#heterogeneity-across-locations-a63-misaligned-maternal-labels) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Heterogeneity across locations!N1, Heterogeneity across loca` | [The scenario headings, driver label and explanatory text describe neonatal mortality even though the quantity varied and subtracted is infant mortality.](#heterogeneity-across-locations-n1-infant-called-neonatal) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Heterogeneity across locations!T74` | [T74 says the morbidity benefit from fewer mistimed pregnancies is constant across countries, but row 74 calculates it from each country's number of mistimed births averted.](#heterogeneity-across-locations-t74-claims-constant-benefit) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Maternal mortality calculations!C11, Model!C47, Uncertainty ` | [The mortality ratio is described as World Bank alone in C11 and as IHME plus UN IGME 2022 in the two model notes, but all three use the average of IHME 2021 and the 2020 interagency maternal estimate in World Development](#maternal-mortality-calculations-c11-ratio-source-mismatch) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Subjective well-being studies!C14` | [C14 identifies both Glennerster outcomes as 'Currently using modern contraception' even though B14 divides a subjective well-being effect by a change in contraceptive use.](#subjective-well-being-studies-c14-duplicates-uptake-outcome) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Uncertainty analysis!P101` | [P101 describes the best guess as the mean of the two anxiety disability weights on Comparisons to other outcomes, but those average 0.08150576 and the model deliberately uses 0.10.](#uncertainty-analysis-p101-misstates-anxiety-average) | 0 confirm, 0 refute, 0 unclear |
@@ -225,6 +225,37 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** The middle values are 4.6 and 4.7, yielding 4.65. A diagnostic recalc restricting B20 to B2:B15 instead produced 4.6 and changed Model B106 from 0.699701628 to 0.6990307483. The proposed text edit keeps the full median and changes no number.
 
 > **Review (claude-fable-5-2): confirmed, high confidence.** B13 reads 'Household size'!B20, which is =median(B2:B19). I listed that tab: rows 2 to 19 hold 18 countries with a household size each, and the median of the 18 values is 4.65 (the two middle values are 4.6 and 4.7), the stored result. The note in C13 says the figure is the 'median of household sizes across 14 LMICs'. The first 14 rows end at Zimbabwe and their median alone would be 4.6, so the note describes the list before Burkina Faso, Chad, the Democratic Republic of the Congo and Sierra Leone were appended (the survey tabs carry a note that countries were added in July 2025). The formula was extended to the new rows and the note was not. There is nothing to read differently: the count in the note is simply out of date. It is text only, and trivial, but it is a factual statement in the source column that no longer matches the calculation.
+
+### heterogeneity-across-locations-t74-claims-constant-benefit
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Heterogeneity across locations!T74`
+
+**Claim.** T74 says the morbidity benefit from fewer mistimed pregnancies is constant across countries, but row 74 calculates it from each country's number of mistimed births averted.
+
+**Evidence.**
+
+- `Heterogeneity across locations!T74`: `value "Source: Refer to 'Model' sheet. We assume that this does not vary by country"`
+- `Heterogeneity across locations!A74`: `=Model!A70`
+- `Heterogeneity across locations!C74`: `=C27*C73*C70`
+- `Heterogeneity across locations!D74`: `=D27*D73*D70`
+- `Heterogeneity across locations!C74`: `value 0.004057695238`
+- `Heterogeneity across locations!D74`: `value 0.004591214548`
+- `Heterogeneity across locations!C27`: `=C19*C23*(1-C24)`
+- `Heterogeneity across locations!D27`: `=D19*D23*(1-D24)`
+- `Heterogeneity across locations!C73`: `=B73`
+- `Heterogeneity across locations!T73`: `value "Source: Refer to 'Model' sheet. We assume that this does not vary by country"`
+- `Heterogeneity across locations!T72`: `value 'Calculated'`
+- `Heterogeneity across locations!T76`: `value 'Calculated'`
+
+**Expected.** Mark T74 as calculated, or explain that only the DALY loss per birth and value per DALY are held fixed.
+
+**Explanation.** The note repeats T73, which correctly describes the common loss per birth. That cannot describe the total in row 74. The Model link in B74 supplies the reference population. Nigeria and Malawi use their own counts (0.09289 and 0.10511), yielding 0.004058 and 0.004591 units of value respectively. Parallel benefit rows 72, 76 and 78 are correctly described as calculated.
+
+**Impact basis.** T74 has no readers. Setting it to Calculated in recalc leaves Model B106 at 0.699701628 and the Nigeria and Malawi multiples at 8.592145172 and 6.236010741.
+
+**Proposed fix.** `Heterogeneity across locations!T74` → `Calculated`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** I read rows 69 to 78 of the tab with column T. The block alternates two kinds of row. Per-event DALY losses are taken from Model and copied across the countries (rows 73, 75 and 77), and column T says of each 'Refer to Model sheet. We assume that this does not vary by country'. The units-of-value rows multiply that loss by each country's own count of events (rows 72, 76 and 78), and column T says 'Calculated'. Row 74 is of the second kind: C74 is =C27*C73*C70, where row 27 is the country's mistimed births averted (0.0929 for Nigeria, 0.1051 for Malawi, 0.0546 for Indonesia), and its values differ by country (0.00406, 0.00459, 0.00239). Yet T74 carries the first kind's text, word for word the same as T73 directly above it. The statement that the benefit does not vary by country is contradicted by the row it sits on. I looked for a reading that saves it: 'this' cannot refer to the DALY loss per mistimed birth, because that is row 73 and has its own identical note; and no other note covers row 74. The formulas are right, so label-mismatch with impact none and the proposed text 'Calculated' fit. (Row 71 of the same block has a separate label problem, already filed as heterogeneity-across-locations-a63-misaligned-maternal-labels; it does not affect this one.)
 
 ### lives-that-dont-occur-due-to-mc-a13-label-reads-income-row
 
@@ -603,35 +634,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** I noticed the terminology while reviewing the B122 scenario reference. Correcting that reference leaves the label issue intact. N8 increases the infant rate built from rows 9 and 10. Model B83 uses the infant effect from row 14 of the timing sheet, which treats neonatal evidence separately further down. B88 subtracts all B84 infant deaths. C88 describes a narrower subtraction. The workbook linked in T8 defines neonatal deaths as occurring before 28 days. Its Nigeria and Indonesia entries for 2022 are 34.3 and 10.7 per thousand, unlike the 68.54 and 18.13 used in row 10. The linked source cannot support that description. The data and formulas consistently point to an infant calculation, so I would change the description and citation only.
 
 **Impact basis.** Only text changes. recalc.py gives Model B106 0.699701628, B120 7.0040203 and B121 3.50201015. None of the labels enters the arithmetic.
-
-### heterogeneity-across-locations-t74-claims-constant-benefit
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Heterogeneity across locations!T74`
-
-**Claim.** T74 says the morbidity benefit from fewer mistimed pregnancies is constant across countries, but row 74 calculates it from each country's number of mistimed births averted.
-
-**Evidence.**
-
-- `Heterogeneity across locations!T74`: `value "Source: Refer to 'Model' sheet. We assume that this does not vary by country"`
-- `Heterogeneity across locations!A74`: `=Model!A70`
-- `Heterogeneity across locations!C74`: `=C27*C73*C70`
-- `Heterogeneity across locations!D74`: `=D27*D73*D70`
-- `Heterogeneity across locations!C74`: `value 0.004057695238`
-- `Heterogeneity across locations!D74`: `value 0.004591214548`
-- `Heterogeneity across locations!C27`: `=C19*C23*(1-C24)`
-- `Heterogeneity across locations!D27`: `=D19*D23*(1-D24)`
-- `Heterogeneity across locations!C73`: `=B73`
-- `Heterogeneity across locations!T73`: `value "Source: Refer to 'Model' sheet. We assume that this does not vary by country"`
-- `Heterogeneity across locations!T72`: `value 'Calculated'`
-- `Heterogeneity across locations!T76`: `value 'Calculated'`
-
-**Expected.** Mark T74 as calculated, or explain that only the DALY loss per birth and value per DALY are held fixed.
-
-**Explanation.** The note repeats T73, which correctly describes the common loss per birth. That cannot describe the total in row 74. The Model link in B74 supplies the reference population. Nigeria and Malawi use their own counts (0.09289 and 0.10511), yielding 0.004058 and 0.004591 units of value respectively. Parallel benefit rows 72, 76 and 78 are correctly described as calculated.
-
-**Impact basis.** T74 has no readers. Setting it to Calculated in recalc leaves Model B106 at 0.699701628 and the Nigeria and Malawi multiples at 8.592145172 and 6.236010741.
-
-**Proposed fix.** `Heterogeneity across locations!T74` → `Calculated`
 
 ### maternal-mortality-calculations-c11-ratio-source-mismatch
 
