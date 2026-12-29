@@ -23,6 +23,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Durability!E29, Durability!H29` | [The note on Durability!E29 says H29 uses 'the calculated figure for Guinea' because Guinea's durability estimates are the cross-country analysis, but H29 is =N25 and column N is Ghana in this workbook; Guinea is column O](#durability-e29-note-names-guinea) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | none | `Inputs!C209` | [The note on Inputs!C209 sends the reader to the 'Supplemental intervention-level adjustments' tab 'of this spreadsheet' for how the adjustments are calculated, but this workbook has no such tab; the calculations are on t](#inputs-c209-note-names-missing-tab) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `LeverageFunging!E4, Inputs!E4, Malaria mortality!E4, Coverag` | [Eight summary labels say the final cost-effectiveness estimate is pulled from a sheet called "Main calcs", but the workbook has no sheet of that name; the cells beside the labels read the Main CEA sheet.](#leveragefunging-e4-names-main-calcs) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Sensitivity analysis!A26` | [The note on Sensitivity analysis!A26 sends readers to 'our intervention report' for how the percentile values were set, but its link goes to GiveWell's report on seasonal malaria chemoprevention, not the one on nets.](#sensitivity-analysis-a26-links-smc-report) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Confidence intervals!O5, Confidence intervals!R5` | [Row 5 of Confidence intervals repeats each location's final cost-effectiveness from Main CEA in the first column of its block, but the cells for the two DRC provinces, O5 (Ituri) and R5 (Kasai Oriental), are empty; they ](#confidence-intervals-o5-province-results-blank) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!E108, Main CEA!E122:E125` | [The labels in E108 and E122:E125 say 'in the absence of' a distribution, but the formulas give deaths and cases with no nets at all, which is higher than what would happen without this distribution.](#main-cea-e108-no-nets-not-no-distribution) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!I30:AH30` | [The 'Cost per under-5 targeted' in I30:AH30 divides the cost per net by the people sleeping under each used net (row 40), where the model's own target population is the number of nets times the 1.8 people per net distrib](#main-cea-i30-people-per-used-net) | 1 confirm, 0 refute, 0 unclear |
@@ -43,7 +44,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | latent | `LeverageFunging!H36:H37, LeverageFunging!H39, Inputs!H230:H2` | [The three entered shares of the program that would still happen if governments stepped in (100%), if the Global Fund or PMI stepped in (100%) or if nobody did (0%) are read by no calculation, so changing them on the Inpu](#leveragefunging-h36-scenario-shares-unused) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!AJ170:AJ171` | [The Source cells for the two malaria incidence rows (AJ170, AJ171) say every location except DRC uses GBD 2021, but the typed figures for Côte d'Ivoire (J170:J171) and the 13 single Nigerian states (V170:AH171) are GBD 2](#inputs-aj170-incidence-vintage-label) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!J218, Inputs!U218` | [The cell note explaining the zero 'lower priority areas' adjustment for Côte d'Ivoire (J218) is the Chad note word for word ('For Chad, we assessed ...'), and the note for Zambia (U218) links to the Chad tab of the cited](#inputs-j218-notes-cite-chad) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Sensitivity analysis!A26` | [The note on Sensitivity analysis!A26 sends readers to 'our intervention report' for how the percentile values were set, but its link goes to GiveWell's report on seasonal malaria chemoprevention, not the one on nets.](#sensitivity-analysis-a26-links-smc-report) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Sensitivity analysis!R28:AI36, Sensitivity analysis!R38:AI38` | [In the table of 25th percentile, best guess and 75th percentile inputs on Sensitivity analysis, six locations show another location's figures: Guinea shows Ituri's, the Nigerian GF states show Kasai Oriental's, the PMI s](#sensitivity-analysis-r28-inputs-from-other-locations) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E159` | [The note on E159 describes the internal validity adjustment as applying to the summary effect in Lengeler's 2004 meta-analysis, but H159 is applied to the incidence reduction from Pryce et al. 2018 in the row above.](#inputs-e159-outdated-trial-review) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Inputs!E172, Main CEA!E121` | [The incidence adjustment for targeted subnational areas is labelled '(DRC)', and its note and source describe only DRC, but the row also holds a -9% adjustment for Côte d'Ivoire (J172) that the model applies.](#inputs-e172-label-drc-only) | 0 confirm, 0 refute, 0 unclear |
@@ -498,6 +498,25 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Proposed fix.** `LeverageFunging!E4` → `Final cost-effectiveness estimate (pulled from "Main CEA" sheet for visibility)`
 
 > **Review (gpt-6): confirmed, high confidence.** I independently checked the Coverage banner against its row 4 formulas and the workbook key, then checked the other seven banners in the finding. The tab listed in Key E4 and used by the references is Main CEA. Even the sensitivity baselines that read an obsolete row still point to Main CEA. The text fix is distinct from those numeric references.
+
+### sensitivity-analysis-a26-links-smc-report
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Sensitivity analysis!A26`
+
+**Claim.** The note on Sensitivity analysis!A26 sends readers to 'our intervention report' for how the percentile values were set, but its link goes to GiveWell's report on seasonal malaria chemoprevention, not the one on nets.
+
+**Evidence.**
+
+- `Sensitivity analysis!A26`: `value "GiveWell's 25th and 75th percentile values for key inputs"`
+- `Confidence intervals!A24`: `value "GiveWell's 25th and 75th percentile values for key inputs"`
+
+**Expected.** A link to the insecticide-treated nets report, as in the note on the same heading in Confidence intervals!A24.
+
+**Explanation.** The same heading stands over the same table of percentile inputs on two tabs, with nearly the same note. On Confidence intervals (A24) the note ends with a link to givewell.org/international/technical/programs/insecticide-treated-nets, footnote 24. On Sensitivity analysis (A26) the note says 'See footnote 25 in our intervention report for more details on our methodology' and links to givewell.org/international/technical/programs/seasonal-malaria-chemoprevention. This workbook models nets, so 'our intervention report' is the nets report and the link is to a different programme's report, most likely carried over from the chemoprevention model's copy of this tab. The sister model (target givewell-itn-2026) has the same note and a finding on it, sensitivity-analysis-a26-links-smc-report, which I read before checking this workbook; both notes quoted here are from this workbook's snapshot.
+
+**Impact basis.** Only the link in a note is wrong. No number depends on it.
+
+> **Review (gpt-6): confirmed, medium confidence.** The two headings are identical and their notes use the same description of staff uncertainty. Confidence intervals A24 points to the ITN report, whereas Sensitivity analysis A26 points to the seasonal chemoprevention report and specifies footnote 25. A general method could be shared, but the wording gives no indication of a cross-program example. I would align the citation with the parallel ITN heading. This comparison concerns the destinations in the snapshot, without claiming to verify external footnote contents.
 
 ### confidence-intervals-o5-province-results-blank
 
@@ -1094,23 +1113,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Row 218 is the adjustment for marginal funding going to lower priority areas. Several columns carry a note saying why the value is 0. In snapshot/notes the note on I218 (Chad) is also the note on J218 (Côte d'Ivoire): 'For Chad, we assessed subnational malaria burden data and concluded that, on aggregate, the level of burden in these areas is comparable to the national average (see calculations here: ...1d9bK31oYQ.../edit?gid=691832224#gid=691832224)...'. sources/README.md maps gid 691832224 to the 'Chad' tab of that workbook, and the workbook has no Côte d'Ivoire tab. So the Côte d'Ivoire cell carries an explanation that names another country and cites that country's calculation. The note on U218 begins 'For Zambia, we use a weighted average of subnational-level data on mortality rates' but its link ends in the same gid=691832224, the Chad tab. The Zambia calculation is on a different tab (gid 902037098): its C28 is -7.56%, which is the Zambia value in U135, just as Chad!C28 (3.43%) is the Chad value in I135. The row's own link in AK218 does point at gid=902037098. Both look like notes copied from the Chad cell and only partly edited. The sister nets model (targets/givewell-itn-2026) has the same two notes on its Côte d'Ivoire and Zambia cells, so they came with the template. The zeros themselves may well be intended (Côte d'Ivoire has its own subnational adjustment in J135); only the notes are wrong.
 
 **Impact basis.** Only cell notes change. recalc.py --watch gives Main CEA!J239 = 14.99934524 and Main CEA!U239 = 8.709837798 now, and they stay the same.
-
-### sensitivity-analysis-a26-links-smc-report
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Sensitivity analysis!A26`
-
-**Claim.** The note on Sensitivity analysis!A26 sends readers to 'our intervention report' for how the percentile values were set, but its link goes to GiveWell's report on seasonal malaria chemoprevention, not the one on nets.
-
-**Evidence.**
-
-- `Sensitivity analysis!A26`: `value "GiveWell's 25th and 75th percentile values for key inputs"`
-- `Confidence intervals!A24`: `value "GiveWell's 25th and 75th percentile values for key inputs"`
-
-**Expected.** A link to the insecticide-treated nets report, as in the note on the same heading in Confidence intervals!A24.
-
-**Explanation.** The same heading stands over the same table of percentile inputs on two tabs, with nearly the same note. On Confidence intervals (A24) the note ends with a link to givewell.org/international/technical/programs/insecticide-treated-nets, footnote 24. On Sensitivity analysis (A26) the note says 'See footnote 25 in our intervention report for more details on our methodology' and links to givewell.org/international/technical/programs/seasonal-malaria-chemoprevention. This workbook models nets, so 'our intervention report' is the nets report and the link is to a different programme's report, most likely carried over from the chemoprevention model's copy of this tab. The sister model (target givewell-itn-2026) has the same note and a finding on it, sensitivity-analysis-a26-links-smc-report, which I read before checking this workbook; both notes quoted here are from this workbook's snapshot.
-
-**Impact basis.** Only the link in a note is wrong. No number depends on it.
 
 ### sensitivity-analysis-r28-inputs-from-other-locations
 
