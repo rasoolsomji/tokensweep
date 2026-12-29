@@ -15,6 +15,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `DSW_long term!B23:D23, DSW_long term!B50:D50, DSW_long term!` | [The internal validity adjustments in the DSW tabs (rows 6, 23 and 50) read columns B to D of 'Internal validity adjustment', which are headed ILC Kenya, ILC Uganda and ILC Malawi; the columns built for this programme, E ](#dsw-long-term-b23-reads-ilc-columns) | 1 confirm, 0 refute, 0 unclear (+2 not counted) |
 | Confirmed once | none | `Adherence adjustments!B64, Adherence adjustments!B91` | [The notes on B64 and B91 say the DHS-based counterfactual uses 'the self-report bias adjustment derived from DSW data', but both formulas multiply by the row 'Adjustment for self-report bias, DHS' (B62, B89), which is =$](#adherence-adjustments-b64-note-names-dsw-bias) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `DSW 2022 to 2023 estimates as o!B157:D157` | [The notes on B157:D157 give Grant size!E36, D36 and C36 of the 2021 cost workbook as the source of these cells, but the cells are =(64723380/77416486)*B156 (GiveWell's 84% share of projected 2022 to 2023 costs); the cite](#dsw-2022-to-2023-estimates-as-o-b157-source-notes-carried-over) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `External validity adjustment!A15, External validity adjustme` | [The notes on the dispenser (DSW) adherence adjustments say adherence 'is higher for DSW than the trials', and the two Malawi cells carry the note written for in-line chlorination ('higher for ILC'), but all three DSW adj](#external-validity-adjustment-a15-note-says-higher) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Adherence adjustments!A89` | [The A89 note describes averaging Evidence Action and Humphrey estimates of self-report bias, but all three countries use only the Humphrey ratio.](#adherence-adjustments-a89-describes-two-estimate-average) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `DSW!B122:E122, DSW_long term!B122:E122, DSW 2022 to 2023 est` | [Row 122 values savings on the upstream spending that the scenario holds fixed (row 100) instead of the downstream spending that shrinks with the program (row 101).](#dsw-b122-releases-upstream-spending) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Adherence adjustments!B111, Adherence adjustments!C111` | [The weighted averages of the trials' baseline water treatment and self-report adjustment run over all five trials, but Reller 2003 has no data in either column ('(no data)' and a blank). SUMPRODUCT counts those as zero w](#adherence-adjustments-b111-no-data-trial-counted-as-zero) | 0 confirm, 0 refute, 0 unclear |
@@ -22,7 +23,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Unreviewed | none | `DSW!A21, DSW_long term!A21, DSW 2022 to 2023 estimates!A21` | [The note on row 21 (relative risk of all-cause mortality, over-5s) says the value is the publication bias-corrected odds ratio reported in the Kremer et al. meta-analysis, but row 21 copies row 5, which is GiveWell's own](#dsw-a21-note-describes-kremer-value) | 0 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Unreviewed | none | `DSW!A3, DSW_long term!A3, DSW 2022 to 2023 estimates!A3` | [The note on A3 (percent of population under 5) gives the GBD 2019 comparison figures as 14.0% for Uganda and 17.2% for Malawi; the population data it links give 17.2% for Uganda and 14.0% for Malawi, so the two countries](#dsw-a3-note-swaps-uganda-malawi) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `DSW_long term!A33, DSW!A33, DSW 2022 to 2023 estimates!A33` | [The note on row 33 (relative risk for diarrhea episodes) says the value is the effect size from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias, but the row now holds 0.737, built on the 0.69 that 'Mo](#dsw-long-term-a33-note-cites-clasen-2015) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `External validity adjustment!A15, External validity adjustme` | [The notes on the dispenser (DSW) adherence adjustments say adherence 'is higher for DSW than the trials', and the two Malawi cells carry the note written for in-line chlorination ('higher for ILC'), but all three DSW adj](#external-validity-adjustment-a15-note-says-higher) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
 
@@ -244,6 +244,34 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The three cited country cells could help locate the numerator indirectly because G36 totals C36:F36. But none gives the ratio, the denominator or the country-specific 2022–23 costs. The exact same E36, D36 and C36 references in the earlier full-grant tab do match its rounded values. I traced C157 to 12,019,292 of projected costs, and whence identifies the two constants as rounded G36 and G13 from the source named in the notes. The calculation implements the A157 explanation. Replace the country references with the two total references and a pointer to row 156.
 
+### external-validity-adjustment-a15-note-says-higher
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `External validity adjustment!A15, External validity adjustment!D15, External validity adjustment!G15, External validity adjustment!A30, External validity adjustment!D30, External validity adjustment!G30`
+
+**Claim.** The notes on the dispenser (DSW) adherence adjustments say adherence 'is higher for DSW than the trials', and the two Malawi cells carry the note written for in-line chlorination ('higher for ILC'), but all three DSW adjustments are below 1 (0.54, 0.75, 0.78): adherence with dispensers is lower than in the trials.
+
+**Evidence.**
+
+- `External validity adjustment!A13`: `value 'DSW Kenya'`
+- `External validity adjustment!A15`: `value 'Adherence adjustment'`
+- `External validity adjustment!B15`: `='Adherence adjustments'!B30`
+- `External validity adjustment!B15`: `value 0.5380825978`
+- `External validity adjustment!E15`: `value 0.7460338311`
+- `External validity adjustment!H15`: `value 0.7824213798`
+- `Adherence adjustments!A30`: `value 'Adherence adjustment for DSW'`
+- `Adherence adjustments!B30`: `=B29/$B$3`
+- `Adherence adjustments!B29`: `value 0.2533786887`
+- `Adherence adjustments!B3`: `value 0.4708918106`
+- `External validity adjustment!B10`: `value 1.301920886`
+
+**Expected.** Notes on the six DSW cells that say adherence is lower for DSW than in the trials (and that name DSW, not ILC, on the Malawi cells).
+
+**Explanation.** Each adherence adjustment on this tab is the programme's increase in water treatment divided by the weighted average adherence in the trials (0.471, Adherence adjustments!B3). For in-line chlorination the ratios are above 1 (1.30, 1.21, 1.19) and the note on those cells says, correctly, 'This accounts for the fact that adherence/coverage is higher for ILC than the trials in the Kremer et al. meta-analysis.' For dispensers the ratios are 0.54 for Kenya, 0.75 for Uganda and 0.78 for Malawi, because dispensers raise treatment by 25 to 37 percentage points against the trials' 47. The note on the DSW cells A15, D15, A30 and D30 is the same sentence with 'DSW' in place of 'ILC', still saying 'higher'; the DSW Malawi cells G15 and G30 share the ILC note unchanged. The vouchers block, whose ratio is also below 1, has the right wording ('lower for vouchers'). So for the programme this workbook assesses, the note states the opposite of what the adjustment does: it cuts the trial effect by 22% to 46%. The numbers and formulas are right.
+
+**Impact basis.** Only notes are wrong. No number depends on them.
+
+> **Review (gpt-6): confirmed, high confidence.** I traced both dispenser blocks to Adherence adjustments row 30. Each ratio divides its country's treatment increase by the fixed trial average of 0.47089. The values 0.5381, 0.7460 and 0.7824 all show lower adherence, consistent with how the analogous vouchers note describes a ratio below one. The Malawi cells G15 and G30 even share the ILC note although H15 and H30 read the DSW row. The issue is limited to those six notes.
+
 ### adherence-adjustments-a89-describes-two-estimate-average
 
 **Confirmed once** · category `label-mismatch` · impact `none` · author confidence `medium` · cells `Adherence adjustments!A89`
@@ -451,30 +479,4 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Row 33 copies 'Morbidity effect size'!B7, which adjusts the typed relative risk in B3 for self-report bias. The note on A33 reads: 'This is the effect size of home chlorination products from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias.' followed by the DOI of the 2015 review. In the 2022 public model (sources/1dxRfhPnTB) that was accurate: its 'Morbidity effect size'!B3 is 0.77 with the note 'Clasen et al. 2015, abstract', its B7 is 0.805, and its DSW tab carries the same sentence on the same row. In this workbook B3 has been changed to 0.69 and its note now says 'Based on unpublished update to Clasen Meta-analysis, 2022 update', so B7 and row 33 are 0.737. The note on the source tab was rewritten for the new figure; the note on row 33 of DSW, DSW_long term and 'DSW 2022 to 2023 estimates' (identical text in all three) was not. A reader who follows the DOI finds 0.77, which is not the figure behind the row. The same sentence is still correct where it sits over the old value: 'DSW estimates as of 2022'!A30, whose row holds the typed 0.805. whence.py on 'Morbidity effect size'!B3 reports 21 loose matches for 0.69 and prints 12 of them, all unrelated rows (household figures for districts, other charities' models), which is what one expects for an unpublished figure; I am not questioning the value, only the note. Checked for an innocent reading: 'the Clasen meta-analysis' loosely covers its update, but the note names the 2015 paper and links it, and the workbook itself distinguishes the two in the Morbidity effect size tab. Separately, the label on the same cell calls the number a 'relative risk reduction' although it is a relative risk (rows 36 and 37 use 1-B33, and the source row is labelled 'Diarrhea RR adjusted for self-report bias'); that wording is unchanged from the 2022 model and I have not filed it on its own. No number is affected by either.
 
 **Impact basis.** The note sits on a label cell that no formula reads. Row 33 is ='Morbidity effect size'!B7 in all three tabs and is correct as it stands; rewording the note cannot change Results summary!B3:E4 or B7:E7.
-
-### external-validity-adjustment-a15-note-says-higher
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `External validity adjustment!A15, External validity adjustment!D15, External validity adjustment!G15, External validity adjustment!A30, External validity adjustment!D30, External validity adjustment!G30`
-
-**Claim.** The notes on the dispenser (DSW) adherence adjustments say adherence 'is higher for DSW than the trials', and the two Malawi cells carry the note written for in-line chlorination ('higher for ILC'), but all three DSW adjustments are below 1 (0.54, 0.75, 0.78): adherence with dispensers is lower than in the trials.
-
-**Evidence.**
-
-- `External validity adjustment!A13`: `value 'DSW Kenya'`
-- `External validity adjustment!A15`: `value 'Adherence adjustment'`
-- `External validity adjustment!B15`: `='Adherence adjustments'!B30`
-- `External validity adjustment!B15`: `value 0.5380825978`
-- `External validity adjustment!E15`: `value 0.7460338311`
-- `External validity adjustment!H15`: `value 0.7824213798`
-- `Adherence adjustments!A30`: `value 'Adherence adjustment for DSW'`
-- `Adherence adjustments!B30`: `=B29/$B$3`
-- `Adherence adjustments!B29`: `value 0.2533786887`
-- `Adherence adjustments!B3`: `value 0.4708918106`
-- `External validity adjustment!B10`: `value 1.301920886`
-
-**Expected.** Notes on the six DSW cells that say adherence is lower for DSW than in the trials (and that name DSW, not ILC, on the Malawi cells).
-
-**Explanation.** Each adherence adjustment on this tab is the programme's increase in water treatment divided by the weighted average adherence in the trials (0.471, Adherence adjustments!B3). For in-line chlorination the ratios are above 1 (1.30, 1.21, 1.19) and the note on those cells says, correctly, 'This accounts for the fact that adherence/coverage is higher for ILC than the trials in the Kremer et al. meta-analysis.' For dispensers the ratios are 0.54 for Kenya, 0.75 for Uganda and 0.78 for Malawi, because dispensers raise treatment by 25 to 37 percentage points against the trials' 47. The note on the DSW cells A15, D15, A30 and D30 is the same sentence with 'DSW' in place of 'ILC', still saying 'higher'; the DSW Malawi cells G15 and G30 share the ILC note unchanged. The vouchers block, whose ratio is also below 1, has the right wording ('lower for vouchers'). So for the programme this workbook assesses, the note states the opposite of what the adjustment does: it cuts the trial effect by 22% to 46%. The numbers and formulas are right.
-
-**Impact basis.** Only notes are wrong. No number depends on them.
 
