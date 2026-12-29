@@ -1,0 +1,57 @@
+{
+  "id": "dmi-childhood-mortality-b8-respiratory-rate-conflict",
+  "snapshot": "60e739229f0b",
+  "unit": "dmi-childhood-mortality-r0001-r0038",
+  "category": "transcription-error",
+  "cells": [
+    "DMI childhood mortality!B8",
+    "DMI childhood mortality!D8"
+  ],
+  "claim": "The annual respiratory infection rate in B8 is 0.23%, whereas D8 says it was obtained by halving 15%, which gives 7.5%.",
+  "evidence": [
+    {
+      "cell": "DMI childhood mortality!A8",
+      "value": "Percent of < 5YO who suffer lower respiratory infection per year"
+    },
+    {
+      "cell": "DMI childhood mortality!B8",
+      "value": 0.0023
+    },
+    {
+      "cell": "DMI childhood mortality!D8",
+      "value": "DHS Graph 8 (note it's in French). Divided by two since it is 15% in the 2 years prior to interview"
+    },
+    {
+      "cell": "DMI childhood mortality!B19",
+      "value": 480000
+    },
+    {
+      "cell": "DMI childhood mortality!B41",
+      "formula": "=B19*B8"
+    },
+    {
+      "cell": "DMI childhood mortality!B42",
+      "formula": "=B41*B9"
+    },
+    {
+      "cell": "DMI childhood mortality!B43",
+      "formula": "=B21*B42"
+    },
+    {
+      "cell": "DMI childhood mortality!B45",
+      "formula": "=B43*B10*B29*B30*B15"
+    }
+  ],
+  "expected": "Reconcile the input with its source description. If the stated derivation is intended, use 0.075. If 0.0023 is intended, give its actual source and calculation.",
+  "proposed_fix": [],
+  "explanation": "I came across this while reviewing the DMI death discount. B41 uses B8 directly as a fraction of 480,000 children per year, producing 1,104. There is no intervening scaling from a multiyear quantity. Even before deciding whether division by two is a good way to annualize, the arithmetic in the note does not reproduce this rate. whence.py has no match and the linked survey PDF is outside the snapshots, so I cannot tell which side was revised.",
+  "impact": {
+    "size": "unknown",
+    "basis": "With B8=0.075 alone, recalc raises B41 from 1,104 to 36,000, B45 from 19.2096 to 626.4, total deaths averted B62 from 382.266959 to 807.300239 and B88 from 3.374445595 to 6.564350723 times cash (+94.5%). A correction to D8 alone would leave all results unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
