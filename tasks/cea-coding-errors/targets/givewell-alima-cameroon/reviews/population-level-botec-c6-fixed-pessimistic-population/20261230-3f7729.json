@@ -1,0 +1,18 @@
+{
+  "finding": "population-level-botec-c6-fixed-pessimistic-population",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Row 6 is the under-five population served, in three scenario columns. The best guess, B6, adds two typed counts (=63905+15570). The optimistic column takes the best guess and scales it: D6 is =B6*1.2. The pessimistic column applies the mirror-image factor but to its own retyped copy of the two counts: C6 is =(63905+15570)*0.8. The same two numbers, the 0.8 against the 1.2 and the single source given for the row leave no doubt that C6 is meant to be 80% of B6, as D6 is 120% of it. The consequence is exactly as claimed. If the population is revised in B6, the optimistic column follows and the pessimistic one does not, and because the over-five population in row 17 is a fixed total less row 6, the pessimistic column's over-five population is frozen with it. I tested it by changing the first count in B6 from 63,905 to 65,000: B6 and D6 both rise by 1.38%, while C6 and the pessimistic result C27 do not move; with C6 linked to B6 they move with the others. The population served is an entered figure from programme data, the kind of input that is updated, so 'latent' is the right size. I looked for a reason the pessimistic population might be meant to stay fixed and found none; several other rows do give the pessimistic column its own independent guess (row 8, for example), but those are typed values, not a retyped copy of the best guess times a factor.",
+  "impact_check": "My own recalc.py runs. With B6 set to =65000+15570 and the workbook otherwise as written: B6 79475 -> 80570, D6 95370 -> 96684, C6 unchanged at 63580, C27 unchanged at 3.123665263. With the same change and C6 set to =B6*0.8: C6 -> 64456 and C27 -> 3.155563958 (+1.02%). No number changes at the current inputs.",
+  "evidence": [
+    {"cell": "Population level BOTEC!B6", "formula": "=63905+15570"},
+    {"cell": "Population level BOTEC!C6", "formula": "=(63905+15570)*0.8"},
+    {"cell": "Population level BOTEC!D6", "formula": "=B6*1.2"},
+    {"cell": "Population level BOTEC!C17", "formula": "=(280000+114540)-C6"},
+    {"cell": "Population level BOTEC!C9", "formula": "=C7*C6"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

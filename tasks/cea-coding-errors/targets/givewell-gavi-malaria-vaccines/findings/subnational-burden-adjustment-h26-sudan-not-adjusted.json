@@ -1,0 +1,33 @@
+{
+  "id": "subnational-burden-adjustment-h26-sudan-not-adjusted",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "subnational-burden-adjustment-r0001-r0029",
+  "category": "transcription-error",
+  "cells": ["Subnational burden adjustment!H26"],
+  "claim": "Sudan's within-country targeting category (H26) is typed 'No', although the same row shows Sudan as an Initial Self-Financing country with a vaccine rollout at 50% scale; every other Initial Self-Financing country in the table is given an 'ISF, ...' category, and on the pattern of the others Sudan's would be 'ISF, not at scale'. As typed, Sudan receives no targeting adjustment.",
+  "evidence": [
+    {"cell": "Subnational burden adjustment!H1", "value": "Adjustment 2 (within-country targeting) category"},
+    {"cell": "Subnational burden adjustment!E26", "value": "Initial Self-Financing"},
+    {"cell": "Subnational burden adjustment!F26", "value": 0.5},
+    {"cell": "Subnational burden adjustment!H26", "value": "No"},
+    {"cell": "Subnational burden adjustment!I26", "formula": "=IF(H26=\"ISF, at scale\", -10%, IF(H26=\"ISF, not at scale\", -20%, IF(H26=\"ISF, not yet introduced\", -10%, 0)))"},
+    {"cell": "Subnational burden adjustment!F21", "value": 0.55},
+    {"cell": "Subnational burden adjustment!H21", "value": "ISF, not at scale"},
+    {"cell": "Subnational burden adjustment!F10", "value": 0.7},
+    {"cell": "Subnational burden adjustment!H10", "value": "ISF, at scale"},
+    {"cell": "Subnational burden adjustment!C15", "value": "0 HMBAs"},
+    {"cell": "Subnational burden adjustment!H15", "value": "ISF, not at scale"}
+  ],
+  "expected": "The category that Sudan's own row implies under the rule applied to the other countries: 'ISF, not at scale'.",
+  "proposed_fix": [{"cell": "Subnational burden adjustment!H26", "value": "ISF, not at scale"}],
+  "explanation": "Column H holds a typed category that drives two adjustments (columns I and J, read by Inputs rows 103 and 108). The note on H1 states the rule: 'We adjust ISF countries that have some level of pre-existing vaccine scale-up.' The table carries what is needed to apply it: column E is each country's Gavi transition phase (looked up from Inputs) and column F its rollout scale. I tabulated all 28 rows. Ten countries are not Initial Self-Financing and all ten have 'No'. Eighteen are Initial Self-Financing. Of those, the one with no scale figure (Gambia) is 'ISF, not yet introduced'; ten with a scale of 0.7 or more are 'ISF, at scale'; six with a scale of 0.6 or less are 'ISF, not at scale'; and one, Sudan, with a scale of 0.5, is 'No'. So Sudan is the single row where the typed category does not follow from the row's own data and the stated rule. I looked for what might set Sudan apart. It has no high-burden areas (C26 is '0 HMBAs'), but so do Ethiopia, Gambia and Guinea-Bissau, which are 'ISF, at scale', 'ISF, not yet introduced' and 'ISF, not at scale'; so that is not the reason. There is no note on the cell or the row. The category rests on a write-up that is not in the snapshot, so I cannot exclude a deliberate exception for Sudan, and I give medium confidence for that reason; but nothing in the workbook supports one, and a typed 'No' in a column where ten neighbours are 'No' is an easy slip. Another agent had left this as a handoff without filing; I tabulated the rows and reached it before reading the handoff.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with H26 set to 'ISF, not at scale': 'Subnational burden adjustment'!I26 0 -> -0.2 and J26 0 -> -0.1; Inputs!AH103 0 -> -0.2 and AH108 0 -> -0.1; CEA!AH5 (Sudan) 4.840696663 -> 4.024647217 (-16.9%); CEA!H5 (overall) 10.38130652 -> 10.34354782 (-0.364%). 'Large' is the task's size for the worst affected column, Sudan's; the overall result moves by a third of a percent."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
