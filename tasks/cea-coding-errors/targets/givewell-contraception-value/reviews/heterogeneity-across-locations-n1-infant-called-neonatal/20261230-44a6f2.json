@@ -1,0 +1,20 @@
+{
+  "finding": "heterogeneity-across-locations-n1-infant-called-neonatal",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "The mismatch is real. Row 8 of the tab is labelled 'Infant mortality rate (Best guess)', averages rows 9 and 10 ('Infant mortality rate (IHME)' and '(UN IGME)'), and holds infant-sized figures: Nigeria's UN IGME entry is 68.54 per 1,000 and Indonesia's 18.13. The scenario column that raises it by 10% (N8 is =$B8*1.1) is headed '10% higher neonatal mortality' in N1 and N153, the driver that measures that scenario is labelled 'Neonatal mortality rate' in A122, the source note in T8 says 'neonatal mortality', and Model!C88 says the model subtracts 'the neonatal deaths' where B88 subtracts B84, labelled 'Infant deaths averted'. I checked the workbook that T8 links (sources/1GR9zk-O3S): it is the World Bank's neonatal mortality series, with Nigeria at 34.3 and Indonesia at 10.7 per 1,000 in 2022, about half the figures in row 10. So the linked source does not hold the numbers used, and the numbers are infant rates. That the labels and the data disagree I confirm with high confidence. What I am less sure of is the finding's conclusion about which side is the leftover. It reads the 'neonatal' wording as stale and the infant data as intended, and most of the model supports that: Model rows 82 to 84 and row 14 of the birth-timing tab all say infant. But two things point the other way and the finding does not mention them: the note in T8 links a neonatal data file, and Model!B85 values an 'infant death' at 84 units, which is GiveWell's weight for a death in the first month of life, not for the first year. A fair reading is that the section was first built on neonatal mortality and later widened to infants, leaving these traces. If so the labels are the stale side, as filed, but B85 deserves a look of its own by whoever audits Model rows 80 to 90; I have not filed it because I cannot show from the workbook what weight was meant.",
+  "impact_check": "The cells named are text; changing them alters no number, so I ran no recalculation for the labels. For the facts above I read stored values: 'Heterogeneity across locations'!B8 = 0.04714965242, C10 = 0.06854, E10 = 0.01813; in the linked source, Data!BO179 = 34.3 (Nigeria, 2022) and Data!BO111 = 10.7 (Indonesia, 2022).",
+  "evidence": [
+    {"cell": "Heterogeneity across locations!N1", "value": "10%  higher neonatal mortality"},
+    {"cell": "Heterogeneity across locations!N8", "formula": "=$B8*1.1"},
+    {"cell": "Heterogeneity across locations!A8", "value": "Infant mortality rate (Best guess)"},
+    {"cell": "Heterogeneity across locations!C10", "formula": "=68.54/1000"},
+    {"source": "1GR9zk-O3S", "cell": "Data!BO179", "value": 34.3},
+    {"cell": "Model!A84", "value": "Infant deaths averted due to fewer mistimed births"},
+    {"cell": "Model!B85", "value": 84}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
