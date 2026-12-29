@@ -1,0 +1,48 @@
+{
+  "id": "dmi-childhood-mortality-d63-wellby-conversion-note",
+  "snapshot": "60e739229f0b",
+  "unit": "dmi-childhood-mortality-r0040-r0088",
+  "category": "label-mismatch",
+  "cells": [
+    "DMI childhood mortality!D63"
+  ],
+  "claim": "D63 states 3.6 WELLBYs per DALY, although B63 and the other two DMI scenarios use 3.7.",
+  "evidence": [
+    {
+      "cell": "DMI childhood mortality!D63",
+      "value": "Using 1 DALY = 3.6 WELLBY conversion"
+    },
+    {
+      "cell": "DMI childhood mortality!B63",
+      "formula": "=(B61*3.7)+(B62*234)"
+    },
+    {
+      "cell": "DMI childhood mortality!B74",
+      "formula": "=(B73*234)+(B72*3.7)"
+    },
+    {
+      "cell": "DMI childhood mortality!B84",
+      "formula": "=(B83*234)+(B82*3.7)"
+    },
+    {
+      "cell": "FEM Family Planning (Kano, Nige!D30",
+      "value": "Using 1 DALY = 3.7 WELLBY conversion"
+    },
+    {
+      "cell": "FEM Family Planning (Kano, Nige!B30",
+      "formula": "=B29*3.7"
+    }
+  ],
+  "expected": "Describe the conversion as 3.7 WELLBYs per DALY in D63.",
+  "proposed_fix": [],
+  "explanation": "I came across this while reviewing the death discount. B63 values deaths separately at 234 each. It is the morbidity DALYs from B61 that get the multiplier 3.7, so there is no rounding or mixing of units behind the difference. The parallel scenarios use exactly 3.7 for the same quantity, as do all three FEM scenarios, which explicitly document 3.7. The isolated description in D63 is the outlier.",
+  "impact": {
+    "size": "none",
+    "basis": "Rewriting D63 to say 3.7 in recalc kept B63 at 106625.6208 WELLBY equivalents and the weighted multiple B88 at 3.374445595. No formula uses this description."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
