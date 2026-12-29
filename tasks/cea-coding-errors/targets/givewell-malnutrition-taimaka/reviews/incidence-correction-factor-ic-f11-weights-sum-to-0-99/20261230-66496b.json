@@ -1,0 +1,41 @@
+{
+  "finding": "incidence-correction-factor-ic-f11-weights-sum-to-0-99",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I checked the stored inputs behind the percentage formatting. All three are exactly 0.33, and there is no fourth category or residual term. Scaling all three weights by the same constant should preserve an average. Here it scales the result instead. F4 does normalize its own prevalence weights, but B5 enters that blend already understated, so the later normalization cannot repair F11.",
+  "impact_check": "I ran recalc.py both with a SUM(G8:G10) denominator in F11 and with the original formula and exact thirds in G8:G10. Both gave F11 4.181130157 to 4.223363795 and F4 5.221826643 to 5.252551013. Main CEA B6 fell from 0.3286322691 to 0.3270174052 and B63 from 8.737793073 to 8.694619743 (-0.494%). Simple CEA F41 fell from 8.769484676 to 8.726154757 and Optionality B32 from 12.74588824 to 12.70487357.",
+  "evidence": [
+    {
+      "cell": "Incidence correction factor (IC!E11",
+      "value": "Weighted average, calculated"
+    },
+    {
+      "cell": "Incidence correction factor (IC!F11",
+      "formula": "=SUMPRODUCT(F8:F10,G8:G10)"
+    },
+    {
+      "cell": "Incidence correction factor (IC!G8",
+      "value": 0.33
+    },
+    {
+      "cell": "Incidence correction factor (IC!G9",
+      "value": 0.33
+    },
+    {
+      "cell": "Incidence correction factor (IC!G10",
+      "value": 0.33
+    },
+    {
+      "cell": "Incidence correction factor (IC!B5",
+      "formula": "=F11"
+    },
+    {
+      "cell": "Incidence correction factor (IC!F4",
+      "value": 5.221826643
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
