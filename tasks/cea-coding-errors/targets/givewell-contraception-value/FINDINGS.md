@@ -24,6 +24,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Maternal mortality calculations!C11, Model!C47, Uncertainty ` | [The mortality ratio is described as World Bank alone in C11 and as IHME plus UN IGME 2022 in the two model notes, but all three use the average of IHME 2021 and the 2020 interagency maternal estimate in World Development](#maternal-mortality-calculations-c11-ratio-source-mismatch) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Model!C37, Uncertainty analysis!P38` | [The notes say household size is reduced by lifetime unintended pregnancies averted, but both formulas subtract only lifetime unwanted live births averted.](#model-c37-pregnancies-versus-unwanted-births) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Model!D123` | [The break-even cost per year of contraception at the 75th percentile divides a typed 2 by ten times the benchmark, where the 25th-percentile cell beside it reads the percentile from row 137; the 75th percentile in row 13](#model-d123-typed-two-for-75th-percentile) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `SMC CEA w reduced resources!A36, SMC CEA w reduced resources` | [Rows 36 and 42 attribute the SMC resource adjustment to fewer unwanted births, and row 36 describes a gain, although both amounts measure a loss of resources for existing children when under-five deaths are averted.](#smc-cea-w-reduced-resources-a36-births-in-deaths-calculation) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `SMC CEA w reduced resources!E22:E32` | [The eight formulas in the Notes column of rows 22 to 32 (E22, E23, E25, E26, E27, E30, E31, E32) read column E of Model, which is empty in those rows, so they show nothing; Model keeps its notes for those rows in column ](#smc-cea-w-reduced-resources-e22-reads-empty-column) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Subjective well-being studies!C14` | [C14 identifies both Glennerster outcomes as 'Currently using modern contraception' even though B14 divides a subjective well-being effect by a change in contraceptive use.](#subjective-well-being-studies-c14-duplicates-uptake-outcome) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Uncertainty analysis!P101` | [P101 describes the best guess as the mean of the two anxiety disability weights on Comparisons to other outcomes, but those average 0.08150576 and the model deliberately uses 0.10.](#uncertainty-analysis-p101-misstates-anxiety-average) | 1 confirm, 0 refute, 0 unclear |
@@ -32,7 +33,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | none | `Model!A53` | [The A53 subtotal label enumerates unwanted births and abortions but omits the miscarriage contribution included in B53 and named in A43.](#model-a53-omits-miscarriages) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | moderate | `Uncertainty analysis!B67:O67` | [Every sensitivity calculation keeps 75% of the 30% adverse outcome increment for mistimed births, while Model B69 explicitly retains 60% after a 40% reduction.](#uncertainty-analysis-b67-mistimed-birth-adjustment) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | small | `Maternal morbidity!C3` | [The disability weight for postpartum anemia is the average of the two cells holding the weights for mild and moderate anxiety disorder.](#maternal-morbidity-c3-anemia-uses-anxiety-weights) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `SMC CEA w reduced resources!A36, SMC CEA w reduced resources` | [Rows 36 and 42 attribute the SMC resource adjustment to fewer unwanted births, and row 36 describes a gain, although both amounts measure a loss of resources for existing children when under-five deaths are averted.](#smc-cea-w-reduced-resources-a36-births-in-deaths-calculation) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Income effects!C46` | [C46 describes an effect on class size, while A46 and the use of B46 as the divisor in B48 identify the measured outcome as lifetime fertility.](#income-effects-c46-class-size-versus-fertility) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
@@ -529,6 +529,37 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** Found independently while reconciling all three columns in row 123 with the uncertainty table. B137 is B106, so the central and lower thresholds both divide the corresponding value in row 137 by ten times the benchmark. E137 explicitly describes C137 and D137 as the chosen percentiles. There is no separate scenario for two units, and D137 has no readers. The $60 illustration in row 121 is a cost, so it cannot supply a units-of-value numerator.
 
+### smc-cea-w-reduced-resources-a36-births-in-deaths-calculation
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `SMC CEA w reduced resources!A36, SMC CEA w reduced resources!A42`
+
+**Claim.** Rows 36 and 42 attribute the SMC resource adjustment to fewer unwanted births, and row 36 describes a gain, although both amounts measure a loss of resources for existing children when under-five deaths are averted.
+
+**Evidence.**
+
+- `SMC CEA w reduced resources!A10`: `value 'Number of deaths averted among people under age five'`
+- `SMC CEA w reduced resources!B10`: `=B5*B7*B8*B9`
+- `SMC CEA w reduced resources!A21`: `value 'Adjustment to account for existing children having less resources due to averted deaths'`
+- `SMC CEA w reduced resources!C22`: `=Model!B17*-1`
+- `SMC CEA w reduced resources!A36`: `value 'Units of value from more resources for existing children due to fewer unwanted births (hypothetical grant)'`
+- `SMC CEA w reduced resources!C36`: `=B10*C34*C29*C30*C31*(1+C35)`
+- `SMC CEA w reduced resources!C36`: `value -2528.713706`
+- `SMC CEA w reduced resources!A42`: `value 'Units of value from less resources for existing children due to fewer unwanted births (adjusted)'`
+- `SMC CEA w reduced resources!C42`: `=C36*C39*C40*C41`
+- `SMC CEA w reduced resources!C42`: `value -1322.079295`
+- `SMC CEA w reduced resources!A46`: `value '% Reduction in units of value due to less resources for existing children due to averted deaths'`
+- `Model!A32`: `value 'Units of value from more resources for existing children due to fewer unwanted births'`
+
+**Expected.** Describe the reduction in resources for existing children due to deaths averted by SMC, before and after the additional adjustments.
+
+**Explanation.** I came across this while reviewing the row 14 sensitivity calculation. The sheet borrows assumptions from the contraception model, where more resources from fewer unwanted births is indeed the outcome in Model A32. Here C22 reverses the sign and C36 multiplies the loss by B10, the number of under-five deaths averted by SMC. C42 applies the grantee, leverage and funging factors to that same negative amount. A21, the C1 note and A46 all identify the change being tested as less household resources per existing child due to averting deaths. Neither result is a benefit from preventing births.
+
+**Impact basis.** Trace found no readers of either label. Recalc with both captions changed left C36 at -2528.713706, C42 at -1322.079295, C46 at 0.02233266284 and Model B106 at 0.699701628.
+
+**Proposed fix.** `SMC CEA w reduced resources!A36` → `Change in value from fewer resources for existing children due to deaths averted by SMC (hypothetical grant)`; `SMC CEA w reduced resources!A42` → `Change in value from fewer resources for existing children due to deaths averted by SMC (adjusted)`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Read rows 19 to 46 of 'SMC CEA w reduced resources' and the note on C1. The tab asks how much an SMC grant's value falls if existing children have fewer resources because deaths are averted: the section heading in A21 says so, the note on C1 says so, C22 takes the contraception model's per-child figure times -1 ('to account for negative value'), and A46 calls the result a '% Reduction in units of value due to less resources for existing children due to averted deaths'. C36 multiplies that negative per-child amount by B10, the under-five deaths averted by SMC (651.16), giving -2,528.71, and C42 applies the grantee, leverage and funging factors to reach -1,322.08. The two labels on those rows are typed, not pulled from the Model tab, and both are wrong for this tab. A36 reads 'Units of value from more resources for existing children due to fewer unwanted births': the amount is a loss, not a gain, and it arises from deaths averted, not births prevented. A42 gets the direction right ('less resources') but keeps 'due to fewer unwanted births'. The wording is that of the contraception model's own result row, carried over when the calculation was reused with the sign reversed. The numbers and the conclusion in row 46 are as the tab intends.
+
 ### smc-cea-w-reduced-resources-e22-reads-empty-column
 
 **Confirmed once** · category `wrong-reference` · impact `none` · author confidence `high` · cells `SMC CEA w reduced resources!E22:E32`
@@ -786,35 +817,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Explanation.** Each row of this table multiplies a disability weight by incidence and duration. The depression row takes its weight from the 'Comparisons to other outcomes' tab as the average of the mild and moderate depression weights. The anemia row is built the same way but points at the mild and moderate anxiety weights (rows 62 and 68 of that tab), giving 0.0815. Anxiety is not one of the conditions in the table, there is no note on the cell saying anxiety is being used as a stand-in, and the tab it reads does hold an anemia weight (severe anemia, 0.1487662, row 35). The model this table is based on (source workbook 189oyl7aOw, Calculations row 113) uses an anemia weight of 0.093 from an older GBD list, which is close enough to 0.0815 that the slip would not stand out. Anemia and anxiety sit next to each other in GBD's alphabetical list of disability weights, which may be how it happened. What the right number is depends on the severity the authors had in mind, which is why no single fix is proposed. For scale only, and from memory, not from anything in the repository: GBD 2021 gives about 0.004 for mild and 0.052 for moderate anemia, an average of 0.028.
 
 **Impact basis.** recalc.py, two readings. With C3 set to 0.028 (my recollection of the mild and moderate anemia weights averaged): Maternal morbidity!B10 0.1055095911 -> 0.1001933136 (-5.04%), Model!B106 0.699701628 -> 0.6984267202 and Model!B120 7.0040203 -> 6.991258461 (-0.182%). With C3 reading the severe-anemia weight in 'Comparisons to other outcomes'!B35: B10 -> 0.1121925194 (+6.33%), Model!B106 -> 0.7013042752 and Model!B120 -> 7.020062815 (+0.229%). Either way the result moves by about a fifth of one percent.
-
-### smc-cea-w-reduced-resources-a36-births-in-deaths-calculation
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `SMC CEA w reduced resources!A36, SMC CEA w reduced resources!A42`
-
-**Claim.** Rows 36 and 42 attribute the SMC resource adjustment to fewer unwanted births, and row 36 describes a gain, although both amounts measure a loss of resources for existing children when under-five deaths are averted.
-
-**Evidence.**
-
-- `SMC CEA w reduced resources!A10`: `value 'Number of deaths averted among people under age five'`
-- `SMC CEA w reduced resources!B10`: `=B5*B7*B8*B9`
-- `SMC CEA w reduced resources!A21`: `value 'Adjustment to account for existing children having less resources due to averted deaths'`
-- `SMC CEA w reduced resources!C22`: `=Model!B17*-1`
-- `SMC CEA w reduced resources!A36`: `value 'Units of value from more resources for existing children due to fewer unwanted births (hypothetical grant)'`
-- `SMC CEA w reduced resources!C36`: `=B10*C34*C29*C30*C31*(1+C35)`
-- `SMC CEA w reduced resources!C36`: `value -2528.713706`
-- `SMC CEA w reduced resources!A42`: `value 'Units of value from less resources for existing children due to fewer unwanted births (adjusted)'`
-- `SMC CEA w reduced resources!C42`: `=C36*C39*C40*C41`
-- `SMC CEA w reduced resources!C42`: `value -1322.079295`
-- `SMC CEA w reduced resources!A46`: `value '% Reduction in units of value due to less resources for existing children due to averted deaths'`
-- `Model!A32`: `value 'Units of value from more resources for existing children due to fewer unwanted births'`
-
-**Expected.** Describe the reduction in resources for existing children due to deaths averted by SMC, before and after the additional adjustments.
-
-**Explanation.** I came across this while reviewing the row 14 sensitivity calculation. The sheet borrows assumptions from the contraception model, where more resources from fewer unwanted births is indeed the outcome in Model A32. Here C22 reverses the sign and C36 multiplies the loss by B10, the number of under-five deaths averted by SMC. C42 applies the grantee, leverage and funging factors to that same negative amount. A21, the C1 note and A46 all identify the change being tested as less household resources per existing child due to averting deaths. Neither result is a benefit from preventing births.
-
-**Impact basis.** Trace found no readers of either label. Recalc with both captions changed left C36 at -2528.713706, C42 at -1322.079295, C46 at 0.02233266284 and Model B106 at 0.699701628.
-
-**Proposed fix.** `SMC CEA w reduced resources!A36` → `Change in value from fewer resources for existing children due to deaths averted by SMC (hypothetical grant)`; `SMC CEA w reduced resources!A42` → `Change in value from fewer resources for existing children due to deaths averted by SMC (adjusted)`
 
 ### income-effects-c46-class-size-versus-fertility
 
