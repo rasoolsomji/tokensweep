@@ -1,0 +1,75 @@
+{
+  "id": "simple-cea-i41-omits-grantee-level-adjustment",
+  "snapshot": "1a2bbb5d7c04",
+  "unit": "simple-cea-r0002-r0042",
+  "category": "other",
+  "cells": [
+    "Simple CEA!I41:AN41",
+    "Simple CEA!I42:AK42",
+    "Simple CEA!AM42:AN42"
+  ],
+  "claim": "The Simple CEA's two final rows apply the adjustment for additional benefits and for leverage and funging but not the grantee-level adjustment that the main CEA applies in the same place (CEA!H54 in row 58, CEA!H60 in row 61), so the two tabs agree only while that adjustment is zero.",
+  "evidence": [
+    {
+      "cell": "CEA!I58",
+      "formula": "=I41/I49*(1+$H53)*(1+$H54)*(1+I55)"
+    },
+    {
+      "cell": "CEA!I61",
+      "formula": "=I38/((1+$H$53)*(1+$H$60)*(1+I55))"
+    },
+    {
+      "cell": "Simple CEA!I41",
+      "formula": "=I20/I26*(1+I30)*(1+SUM(I31:I32))"
+    },
+    {
+      "cell": "Simple CEA!I42",
+      "formula": "=I17/((1+I30)*(1+SUM(I31:I32)))"
+    },
+    {
+      "cell": "Simple CEA!I30",
+      "formula": "=CEA!$H$53"
+    },
+    {
+      "cell": "CEA!H54",
+      "formula": "=Inputs!H178"
+    },
+    {
+      "cell": "Inputs!H178",
+      "formula": "=sum(H168:H177)"
+    },
+    {
+      "cell": "Inputs!H178",
+      "value": 0
+    }
+  ],
+  "expected": "Rows 41 and 42 should carry the factor (1+CEA!$H$54), or the Simple CEA should have a row for the grantee-level adjustment beside row 30 and use it there, so that its final rows equal CEA rows 58 and 61 whatever the grantee-level inputs are.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!I41:AK41",
+      "formula": "=I20/I26*(1+I30)*(1+CEA!$H$54)*(1+SUM(I31:I32))"
+    },
+    {
+      "cell": "Simple CEA!AL41:AN41",
+      "formula": "=(AL37*$H$18/AL38/$H$19)/AL26*(1+AL30)*(1+CEA!$H$54)*(1+SUM(AL31:AL32))"
+    },
+    {
+      "cell": "Simple CEA!I42:AK42",
+      "formula": "=I17/((1+I30)*(1+CEA!$H$60)*(1+SUM(I31:I32)))"
+    },
+    {
+      "cell": "Simple CEA!AM42:AN42",
+      "formula": "=AM38/AM37/((1+AM30)*(1+CEA!$H$60)*(1+SUM(AM31:AM32)))"
+    }
+  ],
+  "explanation": "The main CEA's final rows multiply by three supplemental terms: additional program benefits and downsides (H53), grantee-level factors (H54, repeated as H60) and leverage and funging (row 55). The Simple CEA has rows for the first (row 30) and the third (rows 31 and 32) and nothing for the second. Inputs!H178, the total of the eight grantee-level inputs in Inputs rows 168 to 177 (wastage, monitoring quality, use of funds), is 0 today, so the missing factor is 1 and the tabs agree to every digit. Those eight are ordinary entered guesses, each with its own note, and any one being set to a non-zero value moves the main result by the full amount and the Simple CEA by almost nothing (only the small indirect effect through the leverage and funging rows). I am less sure of this one than of the funging row: a short version of a model may leave out a term that is zero on purpose. But the Simple CEA is presented as reproducing the final estimate and feeds the Confidence intervals and Sensitivity analysis tabs, so I think the authors would want the factor in.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today. recalc.py with Inputs!H176 ('Non-funding bottlenecks') set to -0.05, which makes Inputs!H178 -0.05: CEA!I5 goes from 7.422440055 to 7.042946544 (-5.11%) and CEA!H5 from 10.38130652 to 9.855475747 (-5.07%), while Simple CEA!I41 goes only to 7.413627941 (-0.119%) and AL41 to 10.374185; CEA!I61 becomes 6667.400399 against Simple CEA!I42 6334.030379. With the proposed formulas in I41, I42 and AL41 (run with Inputs!H178 set to -0.05 directly), Simple CEA!I41 is 7.042946544, I42 is 6667.400399 and AL41 is 9.855475747, equal to the main CEA. I did not run the other country columns or AM:AN."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
