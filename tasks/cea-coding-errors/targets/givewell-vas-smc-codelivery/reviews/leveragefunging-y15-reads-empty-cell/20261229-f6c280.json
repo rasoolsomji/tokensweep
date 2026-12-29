@@ -1,0 +1,33 @@
+{
+  "finding": "leveragefunging-y15-reads-empty-cell",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I traced the in-kind amounts through row 25 to Main CEA row 24 and its row 14 share. All three locations take 10% from Inputs via cost row 47. The local display instead references the empty B54 and totals 90%. The 2023 source 1FMx18d6pM already has the same exception, but no note justifies omitting the share while showing the resulting spending. Rows 13 and 14 are also disconnected from their corresponding inputs. I agree this has no effect on the model estimates. It does restore three numeric shares on the display itself.",
+  "impact_check": "Filling Y13:AA15 from Inputs in recalc restored all three blanks to 0.1 with row 25 unchanged at 30874.26667, 31805.93333 and 37535.03333. Main CEA Y3:AA3 stayed 4.750277822, 6.141128308 and 3.410820803. Separately, transferring one point from Inputs Y11 to Y13 left the displayed Y13 at 0 without the fix and 0.01 with it. Main CEA Y3 was 4.699645512 in both runs.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!Y15",
+      "formula": "='Cost per child calculations'!$B$54"
+    },
+    {
+      "cell": "LeverageFunging!Y25",
+      "formula": "='Main CEA'!Y24"
+    },
+    {
+      "cell": "Main CEA!Y24",
+      "formula": "=Y$17*Y14"
+    },
+    {
+      "cell": "Main CEA!Y14",
+      "formula": "=Inputs!Y15"
+    },
+    {
+      "cell": "Inputs!Y15",
+      "formula": "='Cost per child calculations'!$B$47"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

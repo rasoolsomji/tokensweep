@@ -1,0 +1,84 @@
+{
+  "id": "main-cea-h90-all-state-weights",
+  "snapshot": "66df6ab248a4",
+  "unit": "inputs-r0050-r0118",
+  "category": "range-error",
+  "cells": [
+    "Main CEA!H90:H91"
+  ],
+  "claim": "The overall follow-up estimate uses Rajasthan, Bihar and Uttar Pradesh for reach but weights its success and time adjustments by reach in all 26 candidate states.",
+  "evidence": [
+    {
+      "cell": "Main CEA!C86",
+      "value": "Expected program budget supported by GiveWell in states where Evidence Action's program could open additional funding opportunities (Rajasthan, Bihar, and Uttar Pradesh)"
+    },
+    {
+      "cell": "Main CEA!H87",
+      "formula": "=sum(K87,W87,AI87)"
+    },
+    {
+      "cell": "Main CEA!H88",
+      "formula": "=sum(K88,W88,AI88)"
+    },
+    {
+      "cell": "Main CEA!H89",
+      "formula": "=sum(K89,W89,AI89)"
+    },
+    {
+      "cell": "Main CEA!H90",
+      "formula": "='Program reach'!H399"
+    },
+    {
+      "cell": "Main CEA!H91",
+      "formula": "='Program reach'!H398"
+    },
+    {
+      "cell": "Main CEA!H92",
+      "formula": "=(((K87-K88-K89)*K92)+((W87-W88-W89)*W92)+((AI87-AI88-AI89)*AI92))/SUM(K87-K88-K89,W87-W88-W89,AI87-AI88-AI89)"
+    },
+    {
+      "cell": "Main CEA!H96",
+      "formula": "=(H87-sum(H88:H89))*$H$90*$H$91*$H$92*$H$93*$H$94*$H$95"
+    },
+    {
+      "cell": "Program reach!E366",
+      "value": "Number of additional people reached by end of year due to Evidence Action's support, Rajasthan"
+    },
+    {
+      "cell": "Program reach!E367",
+      "value": "Number of additional people reached by end of year due to Evidence Action's support, Odisha"
+    },
+    {
+      "cell": "Program reach!E378",
+      "value": "Number of additional people reached by end of year due to Evidence Action's support, Bihar"
+    },
+    {
+      "cell": "Program reach!E390",
+      "value": "Number of additional people reached by end of year due to Evidence Action's support, Uttar Pradesh"
+    },
+    {
+      "cell": "Program reach!K392",
+      "formula": "=sum(K366:K391)"
+    },
+    {
+      "cell": "Program reach!H398",
+      "formula": "=sumproduct(K395:V395,K392:V392,K396:V396)/sumproduct(K395:V395,K392:V392)"
+    },
+    {
+      "cell": "Program reach!H399",
+      "value": 0.7758348235
+    }
+  ],
+  "expected": "For the overall calculation, weight the two adjustment factors using annual net reach from Program reach rows 366, 378 and 390. Keep a separate series if a common all-state proxy is desired for the individual state comparisons.",
+  "proposed_fix": [],
+  "explanation": "Following Inputs rows 70 and 74 led me to Program reach 395 and the weights in 392. The note on Main CEA H5 explicitly defines Overall for this benefit stream as Rajasthan, Bihar and Uttar Pradesh. H86:H89 and the interest calculation in H92 all use K, W and AI. The net count from H87:H89 is 383.61 million person-years, exactly the sum of the corresponding three Program reach rows across K:V. But H399 and H398 use 1,080.91 million person-years from 366:391. Even though all states face common annual factors, their reach profiles differ. I tested removing only Odisha from those weights. H87:H89 stayed fixed but H5 moved from 6.968903481 to 6.967980615. The all-state proxy could serve the state comparisons, but its use for the explicitly three-state overall result is unexplained. This test retains the existing common annual success assumptions.",
+  "impact": {
+    "size": "small",
+    "basis": "As an isolation test I filled Program reach K392:V392 with =SUM(K366,K378,K390) across years. Recalc changed H399 from 0.7758348235 to 0.7753770645 and H398 from 0.9564005724 to 0.9564052642. Main CEA H96 fell from 70,137,378.75 to 70,096,340.08, H5 from 6.968903481 to 6.959669981 and H6 and Simple CEA H33 from 21.63925431 to 21.63002081 (−0.0427%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

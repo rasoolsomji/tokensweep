@@ -1,0 +1,90 @@
+{
+  "id": "inputs-e64-reach-in-person-years",
+  "snapshot": "66df6ab248a4",
+  "unit": "inputs-r0050-r0118",
+  "category": "label-mismatch",
+  "cells": [
+    "Inputs!E64:E65",
+    "Program costs!E46",
+    "Program costs!E50"
+  ],
+  "claim": "The five- and seven-year reach estimates sum annual headcounts, making the variable cost in Program costs H50 a rate per person-year even though the labels describe people reached and cost per person.",
+  "evidence": [
+    {
+      "cell": "Inputs!E64",
+      "value": "Expected number of people reached with ILC with Evidence Action support over grant period assuming a five-year two-state grant, Evidence Action estimate"
+    },
+    {
+      "cell": "Inputs!I54",
+      "value": 4272
+    },
+    {
+      "cell": "Inputs!I55",
+      "value": 4272
+    },
+    {
+      "cell": "Inputs!I64",
+      "formula": "=177058+1177439+3840747+7681495+7681495"
+    },
+    {
+      "cell": "Inputs!E65",
+      "value": "Expected number of people reached with ILC with Evidence Action support over grant period assuming a seven-year three-state grant, Evidence Action estimate"
+    },
+    {
+      "cell": "Inputs!I65",
+      "formula": "=sum(177058,1177439,3840747,7681495,12802491,18435587,18435587)"
+    },
+    {
+      "cell": "Inputs!J65",
+      "formula": "=sum(155485,1189462,4930820,9861641,16436068,23667938,23667938)"
+    },
+    {
+      "cell": "Inputs!K65",
+      "formula": "=sum(101205,698317,2891031,7979246,15681022,22580672,22580672)"
+    },
+    {
+      "cell": "Program costs!E46",
+      "value": "Evidence Action estimate of number of people reached by a 7-year program in Andhra Pradesh, Madhya Pradesh, and Rajasthan"
+    },
+    {
+      "cell": "Program costs!H46",
+      "formula": "=sum(Inputs!I65:K65)"
+    },
+    {
+      "cell": "Program costs!E50",
+      "value": "Expected variable cost per person reached for a seven-year program in one state by end of year, beginning in Year 3"
+    },
+    {
+      "cell": "Program costs!H50",
+      "formula": "=sum(I45:O45)*H48/H46"
+    },
+    {
+      "cell": "Program costs!H53",
+      "formula": "=SUM('Program reach'!K279:Q279)"
+    },
+    {
+      "cell": "Program costs!H79",
+      "formula": "=($H$49+($H$50*H53))*(1+$H$51)*(1+$H$52)"
+    },
+    {
+      "cell": "Program reach!E279",
+      "value": "Number of people reached by end of year with Evidence Action's support, Rajasthan"
+    },
+    {
+      "cell": "Program reach!K279",
+      "formula": "=$K$29*K278"
+    }
+  ],
+  "expected": "Describe rows 64–65 and Program costs row 46 as total person-years reached, and row 50 as variable cost per person-year of coverage.",
+  "proposed_fix": [],
+  "explanation": "For Andhra Pradesh the five annual terms include 7,681,495 twice in the final two years, matching the plateau at 4,272 cumulative installations. The seven-year version shares the first four terms and repeats 18,435,587 in the last two years. The same structure is visible for Madhya Pradesh. These are annual coverage totals, not new recipients each year. The decisive check is how the rate is used. H46 adds the three totals, and H50 divides the seven-year variable budget by that sum. H79 then multiplies this rate by H53, explicitly the sum of seven end-of-year counts for Rajasthan. The units cancel correctly. A reader using $0.27 as the price to reach one person over the whole program would miss the recurring years.",
+  "impact": {
+    "size": "none",
+    "basis": "Relabeling the four descriptions in recalc leaves H46 at 214,971,921 person-years and H50 at $0.2712260465 per person-year. Main CEA H6 and Simple CEA H33 both stay at 21.63925431."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
