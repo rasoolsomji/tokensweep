@@ -11,9 +11,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `1.a MAIN Indonesia CEA!B38, 1.a MAIN Indonesia CEA!B39, 1.b ` | [The present value of the charity's fixed costs in cost period 2 (years 4 to 7) is discounted for the three years before the period twice. The formula takes the value of a cost paid from year 1 to year 7 and subtracts the](#1-a-main-indonesia-cea-b38-period-2-discounted-twice) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | moderate | `1.a MAIN Indonesia CEA!B26, 1.b ALT. Georgia CEA!B26` | [The one-off budget for an initial research study, 25,000 dollars (B25), is added to the yearly running cost at the end of the scaling period (B26). The model then ramps the yearly cost in a straight line from B23 to B26,](#1-a-main-indonesia-cea-b26-one-off-research-budget-added-to-yearly-cost) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `1.a MAIN Indonesia CEA!B123, 1.b ALT. Georgia CEA!B123` | [The cost per year at full scale adds one year of fixed costs (B37) to the total cost of support to firms over all the years it is given (B48, which is the yearly cost multiplied by the two years in B47). A two-year total](#1-a-main-indonesia-cea-b123-yearly-cost-adds-two-years-of-support) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `1.b ALT. Georgia CEA!B10` | [The row is labelled as the number of years until there is a 50% chance that the change happens anyway, but in the Georgia tab the formula solves for 0.85, not 0.5. It returns 8.0 years, which is the time until a 15% chan](#1-b-alt-georgia-cea-b10-label-says-50-percent-formula-15) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `1.a MAIN Indonesia CEA!B32, 1.b ALT. Georgia CEA!B32` | [Both single-line fixed cost checks in B32 discount the wait until costs begin using the health impact rate B59 instead of the cost rate B17 used in B27.](#1-a-main-indonesia-cea-b32-costs-use-impact-rate) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `1.a MAIN Indonesia CEA!B136, 1.b ALT. Georgia CEA!B136` | [Both B136 total-cost results divide by the blank cell in the section heading B135, so both return #DIV/0!.](#1-a-main-indonesia-cea-b136-empty-cost-denominator) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `1.b ALT. Georgia CEA!B10` | [The row is labelled as the number of years until there is a 50% chance that the change happens anyway, but in the Georgia tab the formula solves for 0.85, not 0.5. It returns 8.0 years, which is the time until a 15% chan](#1-b-alt-georgia-cea-b10-label-says-50-percent-formula-15) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `1.b ALT. Georgia CEA!N45, 1.b ALT. Georgia CEA!N65` | [Georgia's descriptions of technician staffing and the external validity adjustment still justify them with Indonesia's size and sodium consumption.](#1-b-alt-georgia-cea-n45-indonesia-rationales-retained) | 0 confirm, 0 refute, 0 unclear |
 
 ## Disputed (1)
@@ -122,6 +122,32 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** A124 explicitly specifies a year when assistance is being provided. Its denominator is one year of net DALYs. In both countries B44 is annual pay and B45 times B46 counts staff, so their product is already one year of assistance. B48 multiplies it again by two years. B37 supplies only one year's fixed costs. Both components must be annual for the comparison to be valid. I agree with the slip, although the reductions are measured against the original numbers and 'none' understates the change to the displayed annual results.
 
+### 1-b-alt-georgia-cea-b10-label-says-50-percent-formula-15
+
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `1.b ALT. Georgia CEA!B10`
+
+**Claim.** The row is labelled as the number of years until there is a 50% chance that the change happens anyway, but in the Georgia tab the formula solves for 0.85, not 0.5. It returns 8.0 years, which is the time until a 15% chance at 2% a year. The Indonesia tab, with the same label and the same 2%, solves for 0.5 and shows 34.3 years.
+
+**Evidence.**
+
+- `1.b ALT. Georgia CEA!A10`: `value '   In case useful: Number yrs until 50%+ change happens anyway'`
+- `1.b ALT. Georgia CEA!B10`: `=IFERROR(LOG(0.85,(1-B9)),"never")`
+- `1.b ALT. Georgia CEA!B10`: `value 8.044413402`
+- `1.b ALT. Georgia CEA!B9`: `value 0.02`
+- `1.a MAIN Indonesia CEA!B10`: `=IFERROR(LOG(0.5,(1-B9)),"never")`
+- `1.a MAIN Indonesia CEA!B10`: `value 34.30961849`
+- `1.a MAIN Indonesia CEA!B9`: `value 0.02`
+
+**Expected.** LOG(0.5, 0.98) = 34.3 years, as in the Indonesia tab; or a label that says 15%.
+
+**Explanation.** The chance that nothing has happened after n years is (1 - B9)^n, so the formula finds the n at which that chance equals its first argument. With 0.5 it is the 50% point the label names; with 0.85 it is the point where the chance of change is only 15%. The 0.5 was overwritten in this tab alone. The cell is marked 'in case useful' and nothing reads it, so no result changes, but a reader of the Georgia tab is told the policy is more likely than not to arrive within eight years when the model's own input implies 34.
+
+**Impact basis.** trace.py: no cell reads B10. The displayed figure is 8.044413402 where the label describes 34.30961849.
+
+**Proposed fix.** `1.b ALT. Georgia CEA!B10` → `=IFERROR(LOG(0.5,(1-B9)),"never")`
+
+> **Review (gpt-6): confirmed, high confidence.** At the stated annual probability, the chance of change after eight years is 1−0.98^8, about 14.9%. The current calculation sets the probability of no change to 85%, which is consistent with 15% cumulative adoption. Both country sheets ask for 50% and have the same annual probability. Indonesia uses 0.5. Neither the note nor the discussion of B9 describes an alternate threshold for Georgia. I would use the Indonesia formula, with the caveat that the mismatch alone does not establish how the literal arose.
+
 ### 1-b-alt-georgia-cea-b59-health-discount-rate-4-percent-not-1-4
 
 **Disputed** · category `stale-value` · impact `large` · author confidence `medium` · cells `1.b ALT. Georgia CEA!B59`
@@ -209,30 +235,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Both cells have zero readers. With the guard in recalc.py the error in both B136 cells becomes 'Not estimated'. No numeric result changes. B131/B132 remain 1.191441471/839.31945 for Indonesia and 58.59608165/17.06598755 for Georgia.
 
 **Proposed fix.** `1.a MAIN Indonesia CEA!B136` → `=IF(B135>0,1000/B135,"Not estimated")`; `1.b ALT. Georgia CEA!B136` → `=IF(B135>0,1000/B135,"Not estimated")`
-
-### 1-b-alt-georgia-cea-b10-label-says-50-percent-formula-15
-
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `1.b ALT. Georgia CEA!B10`
-
-**Claim.** The row is labelled as the number of years until there is a 50% chance that the change happens anyway, but in the Georgia tab the formula solves for 0.85, not 0.5. It returns 8.0 years, which is the time until a 15% chance at 2% a year. The Indonesia tab, with the same label and the same 2%, solves for 0.5 and shows 34.3 years.
-
-**Evidence.**
-
-- `1.b ALT. Georgia CEA!A10`: `value '   In case useful: Number yrs until 50%+ change happens anyway'`
-- `1.b ALT. Georgia CEA!B10`: `=IFERROR(LOG(0.85,(1-B9)),"never")`
-- `1.b ALT. Georgia CEA!B10`: `value 8.044413402`
-- `1.b ALT. Georgia CEA!B9`: `value 0.02`
-- `1.a MAIN Indonesia CEA!B10`: `=IFERROR(LOG(0.5,(1-B9)),"never")`
-- `1.a MAIN Indonesia CEA!B10`: `value 34.30961849`
-- `1.a MAIN Indonesia CEA!B9`: `value 0.02`
-
-**Expected.** LOG(0.5, 0.98) = 34.3 years, as in the Indonesia tab; or a label that says 15%.
-
-**Explanation.** The chance that nothing has happened after n years is (1 - B9)^n, so the formula finds the n at which that chance equals its first argument. With 0.5 it is the 50% point the label names; with 0.85 it is the point where the chance of change is only 15%. The 0.5 was overwritten in this tab alone. The cell is marked 'in case useful' and nothing reads it, so no result changes, but a reader of the Georgia tab is told the policy is more likely than not to arrive within eight years when the model's own input implies 34.
-
-**Impact basis.** trace.py: no cell reads B10. The displayed figure is 8.044413402 where the label describes 34.30961849.
-
-**Proposed fix.** `1.b ALT. Georgia CEA!B10` → `=IFERROR(LOG(0.5,(1-B9)),"never")`
 
 ### 1-b-alt-georgia-cea-n45-indonesia-rationales-retained
 
