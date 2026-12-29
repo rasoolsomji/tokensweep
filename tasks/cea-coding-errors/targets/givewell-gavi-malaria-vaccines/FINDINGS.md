@@ -13,13 +13,13 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Income increases!AD41` | [Income increases!AD41 ("Units of value for long-term income increases", column "Other eligible countries") is a typed number, 58167.07568, where the other 28 columns hold =I39*$H40 filled across; the typed number equals ](#income-increases-ad41-typed-not-computed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Inputs!AD57:AD59, Inputs!AD61, Inputs!AD64:AD65` | [In column AD ("Other eligible countries") the grant budget rows 57, 59, 61, 64 and 65 and the indirect cost rate in row 58 are typed numbers where the other 28 columns hold formulas built from row 51, the indirect cost r](#inputs-ad57-group-budget-typed) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Inputs!E147` | [The note on Inputs!E147 says the income effect in H147 already includes a -55% replicability adjustment, made of a -25% and a -30% adjustment, but the typed value 0.0058088 is the cited workbook's Main calcs!D40, which a](#inputs-e147-note-adjustment-not-source) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Surveys with malaria vaccine co!O56, Surveys with malaria va` | [The Kebbi term in the average 'Malvac4 dropout relative to Malvac3' compares the dose 2 to 3 step with the dose 1 to 2 step, one dose earlier than the DRC and South Sudan terms, which compare the dose 3 to 4 step with th](#surveys-o56-kebbi-fourth-dose-term-one-dose-early) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Children vaccinated!H95:H98` | [The 'Overall' cells of the four 'Share of grant costs going to children who receive ...' rows (H95:H98) average the countries' shares with the number of children vaccinated (row 66) as weights, where a share of grant cos](#children-vaccinated-h95-weighted-by-children) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Sensitivity analysis!F10:H17` | [The typed sensitivity results do not correspond to the model as it stands: seven of the eight rows are 4% to 5% above what the model's own final formula gives for the same 25th and 75th percentile inputs, and the leverag](#sensitivity-analysis-f11-results-do-not-match-model) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | large | `Subnational burden adjustment!H26` | [Sudan's within-country targeting category (H26) is typed 'No', although the same row shows Sudan as an Initial Self-Financing country with a vaccine rollout at 50% scale; every other Initial Self-Financing country in the](#subnational-burden-adjustment-h26-sudan-not-adjusted) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `Inputs!AD5` | [Inputs!AD5, in the row labelled "Final cost-effectiveness estimate (pulled from "CEA" sheet for visibility)", is a typed number (5.085784443) where every other column of the row holds =CEA!I5 filled across; it should be ](#inputs-ad5-typed-not-pulled) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `WHO Routine vaccination coverag!Q116:Q235` | [Column Q ('YoY % change in the unvaccinated') computes the unvaccinated share as 1 minus coverage, but coverage in column G is in percent (40, 69, 74), not a fraction, so every value in the column has the wrong size and ](#who-routine-vaccination-coverag-q116-percent-as-fraction) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | latent | `LeverageFunging!I64:AK64` | [The third funging scenario (row 64, other organisations would fund the program) values the grant's dollars at row 51 as it stands, where the two funging scenarios above it (rows 62 and 63) first scale row 51 by I10/I9 to](#leveragefunging-i64-omits-research-scaling) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Surveys with malaria vaccine co!O56, Surveys with malaria va` | [The Kebbi term in the average 'Malvac4 dropout relative to Malvac3' compares the dose 2 to 3 step with the dose 1 to 2 step, one dose earlier than the DRC and South Sudan terms, which compare the dose 3 to 4 step with th](#surveys-o56-kebbi-fourth-dose-term-one-dose-early) | 0 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `WHO Routine vaccination coverag!R116:R235` | [The five-year average in column R takes the vaccine and year from its own row but the country from the row above (A115 in R116), so on the first row of each country it asks for the previous country's figures. The same fo](#who-routine-vaccination-coverag-r116-country-from-row-above) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -177,6 +177,36 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** A note over a typed value that matches its cited source (whence.py: Inputs!H147 = 0.0058088, 1 matching cell, 1zeVV1nDmM Main calcs!D40 = 0.005808838951); correcting the note changes no number. For scale only, if the value rather than the note were the side to change: recalc.py --set 'Inputs!H147=0.008713258' (D37 times 0.45 times 0.9, the note's -55% with the source's -10%) moves CEA!H5 10.38130652 -> 11.4740837 (+10.5%).
 
 > **Review (gpt-6): confirmed, high confidence.** Whence uniquely matches H147 to D40 of the cited Main calcs sheet. Rebuilding that row gives the 60/40 average at D37 times 0.4 times 0.75 times 0.9, or 0.005808839. C38 in the source explicitly gives a 70% replicability reduction, and C39 describes the separate 10% reduction. The 55% in E147 cannot explain this calculation. Income increases H28 reads H147 directly and H29 only converts it to a log. I would update the description. Whether a different program-specific adjustment is preferable is separate.
+
+### surveys-o56-kebbi-fourth-dose-term-one-dose-early
+
+**Confirmed once** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Surveys with malaria vaccine co!O56, Surveys with malaria vaccine co!N10`
+
+**Claim.** The Kebbi term in the average 'Malvac4 dropout relative to Malvac3' compares the dose 2 to 3 step with the dose 1 to 2 step, one dose earlier than the DRC and South Sudan terms, which compare the dose 3 to 4 step with the dose 2 to 3 step.
+
+**Evidence.**
+
+- `Surveys with malaria vaccine co!O10`: `value 'Malvac4 dropout relative to Malvac3'`
+- `Surveys with malaria vaccine co!N10`: `=AVERAGE(M25,M48,O56)`
+- `Surveys with malaria vaccine co!M25`: `=L24/L23-1`
+- `Surveys with malaria vaccine co!L24`: `=H24/H23`
+- `Surveys with malaria vaccine co!L23`: `=H23/H22`
+- `Surveys with malaria vaccine co!M48`: `=L47/L46-1`
+- `Surveys with malaria vaccine co!O56`: `=M56/M55-1`
+- `Surveys with malaria vaccine co!M56`: `=H55/H54`
+- `Surveys with malaria vaccine co!M55`: `=H54/H53`
+- `Surveys with malaria vaccine co!L56`: `=H56/H55`
+- `Surveys with malaria vaccine co!N56`: `value '% who complete dose 2, who complete dose 3'`
+
+**Expected.** The Kebbi term is built like the other two: the share continuing from dose 3 to dose 4 (L56) over the share continuing from dose 2 to dose 3 (M56), minus one.
+
+**Explanation.** N10 averages three surveys' figures for how much worse retention is at the fourth malaria vaccine dose than at the third. For Kongo-Central (M25) and South Sudan (M48) the term is (dose 4 over dose 3) divided by (dose 3 over dose 2), minus one. For Kebbi the retention ratios sit in different columns: M55 is dose 2 over dose 1, M56 is dose 3 over dose 2 (its label says so) and L56 is dose 4 over dose 3. O56 divides M56 by M55, which is the third-dose step relative to the second, not the fourth relative to the third, and L56, the figure the term needs, is read by nothing. Kebbi's term is therefore -11.8% where the like-for-like figure is -3.1%, and the average is -37.2% where it would be -34.3%. No formula reads this tab, so no result changes. The average is, however, the stated background for the typed input 'Adjustment for dropout between the 3rd and 4th dose' (Inputs!H38, -40%, source column 'Guesstimate. See Surveys with malaria vaccine coverage tab'), so the authors may want to look at that guess again.
+
+**Impact basis.** recalc.py with O56 set to =L56/M56-1: O56 -0.1180315263 -> -0.03140978817, N10 -0.3723005147 -> -0.3434266019, CEA!H5 unchanged at 10.38130652 (trace.py: nothing reads N10). For scale only: moving the related typed guess, Inputs!H38 and AD38, from -0.4 to -0.35 takes CEA!H5 to 10.38524403 (+0.04%).
+
+**Proposed fix.** `Surveys with malaria vaccine co!O56` → `=L56/M56-1`
+
+> **Review (gpt-6): confirmed, high confidence.** P56 explicitly describes the 3-to-4 transition. I matched G22:G24 and G45:G47 to the L-column ratios used by M25 and M48, then applied that definition to Kebbi. It gives (26/37)/(37/51) - 1. The current O56 uses (37/51)/(51/62) - 1, so even a change to fourth-dose coverage has no effect on this fourth-dose comparison. The different layout explains how the reference slipped. The claim and fix hold. The zero headline effect is correct, but 'none' should not imply that all workbook numbers are unchanged.
 
 ### children-vaccinated-h95-weighted-by-children
 
@@ -336,34 +366,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Row 64 is zero in every column because Inputs row 202 is 0. recalc.py with Inputs!I202 set to 0.1 (Angola; Inputs!I203 follows by formula) and nothing else changed: LeverageFunging!I64 -0 -> -39252.66525, I67 -0.2665447657 -> -0.3051008303, CEA!I5 7.422440055 -> 7.032259353. The same input change with the proposed formula in row 64: I64 -0 -> -44678.46573, I67 -0.2665447657 -> -0.3116369596, CEA!I5 7.422440055 -> 6.966114857. So with a 10% probability on this scenario the result would be 0.9% too high in that column.
 
 **Proposed fix.** `LeverageFunging!I64:AK64` → `=-I$30*((I$10/I$9)*I51-$H57)*I40`
-
-### surveys-o56-kebbi-fourth-dose-term-one-dose-early
-
-**Unreviewed** · category `wrong-reference` · impact `none` · author confidence `high` · cells `Surveys with malaria vaccine co!O56, Surveys with malaria vaccine co!N10`
-
-**Claim.** The Kebbi term in the average 'Malvac4 dropout relative to Malvac3' compares the dose 2 to 3 step with the dose 1 to 2 step, one dose earlier than the DRC and South Sudan terms, which compare the dose 3 to 4 step with the dose 2 to 3 step.
-
-**Evidence.**
-
-- `Surveys with malaria vaccine co!O10`: `value 'Malvac4 dropout relative to Malvac3'`
-- `Surveys with malaria vaccine co!N10`: `=AVERAGE(M25,M48,O56)`
-- `Surveys with malaria vaccine co!M25`: `=L24/L23-1`
-- `Surveys with malaria vaccine co!L24`: `=H24/H23`
-- `Surveys with malaria vaccine co!L23`: `=H23/H22`
-- `Surveys with malaria vaccine co!M48`: `=L47/L46-1`
-- `Surveys with malaria vaccine co!O56`: `=M56/M55-1`
-- `Surveys with malaria vaccine co!M56`: `=H55/H54`
-- `Surveys with malaria vaccine co!M55`: `=H54/H53`
-- `Surveys with malaria vaccine co!L56`: `=H56/H55`
-- `Surveys with malaria vaccine co!N56`: `value '% who complete dose 2, who complete dose 3'`
-
-**Expected.** The Kebbi term is built like the other two: the share continuing from dose 3 to dose 4 (L56) over the share continuing from dose 2 to dose 3 (M56), minus one.
-
-**Explanation.** N10 averages three surveys' figures for how much worse retention is at the fourth malaria vaccine dose than at the third. For Kongo-Central (M25) and South Sudan (M48) the term is (dose 4 over dose 3) divided by (dose 3 over dose 2), minus one. For Kebbi the retention ratios sit in different columns: M55 is dose 2 over dose 1, M56 is dose 3 over dose 2 (its label says so) and L56 is dose 4 over dose 3. O56 divides M56 by M55, which is the third-dose step relative to the second, not the fourth relative to the third, and L56, the figure the term needs, is read by nothing. Kebbi's term is therefore -11.8% where the like-for-like figure is -3.1%, and the average is -37.2% where it would be -34.3%. No formula reads this tab, so no result changes. The average is, however, the stated background for the typed input 'Adjustment for dropout between the 3rd and 4th dose' (Inputs!H38, -40%, source column 'Guesstimate. See Surveys with malaria vaccine coverage tab'), so the authors may want to look at that guess again.
-
-**Impact basis.** recalc.py with O56 set to =L56/M56-1: O56 -0.1180315263 -> -0.03140978817, N10 -0.3723005147 -> -0.3434266019, CEA!H5 unchanged at 10.38130652 (trace.py: nothing reads N10). For scale only: moving the related typed guess, Inputs!H38 and AD38, from -0.4 to -0.35 takes CEA!H5 to 10.38524403 (+0.04%).
-
-**Proposed fix.** `Surveys with malaria vaccine co!O56` → `=L56/M56-1`
 
 ### who-routine-vaccination-coverag-r116-country-from-row-above
 
