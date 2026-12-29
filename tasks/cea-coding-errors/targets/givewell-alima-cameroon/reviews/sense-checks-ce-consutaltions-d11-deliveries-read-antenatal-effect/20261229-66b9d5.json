@@ -1,0 +1,49 @@
+{
+  "finding": "sense-checks-ce-consutaltions-d11-deliveries-read-antenatal-effect",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I matched the beneficiary and effect references for all twelve conditions. Row 11 alone uses an entirely different condition. B11 sums delivery beneficiaries from G9:G11 and K9:K11 in Number treated estimate. They are exactly the groups in Consultation type BOTEC B9 and B15. That tab's A9 note explicitly distinguishes the child and mother effects. Even using just one group's effect as a proxy, as appears to happen in the antenatal check, cannot give 15% from the two delivery rows. I agree on the wrong reference. The most consistent correction for this beneficiary-weighted check would weight both delivery effects by those counts. The numerical error is present in the check today, though no model output reads it.",
+  "impact_check": "I ran recalc with each delivery effect separately. E15 rose from 0.5290668264 to 0.5308203479 (child) or 0.5378344342 (mother). Weighting by 1080.655875 children and 1194.409125 mothers gives D11 = 0.305 and changes E11 from 0.005260564704 to 0.01069648157, E15 to 0.5345027432. Population level B27:D27, People treated B37, Consultation type B45 and Simple CEA D40 were unchanged in all three tests.",
+  "evidence": [
+    {
+      "cell": "Consultation type BOTEC!B9",
+      "formula": "=('Number treated estimate'!G9+'Number treated estimate'!G10+'Number treated estimate'!G11)"
+    },
+    {
+      "cell": "Consultation type BOTEC!E9",
+      "value": 0.2
+    },
+    {
+      "cell": "Consultation type BOTEC!A14",
+      "value": "Over-5 Antenatal"
+    },
+    {
+      "cell": "Consultation type BOTEC!E14",
+      "value": 0.15
+    },
+    {
+      "cell": "Consultation type BOTEC!B15",
+      "formula": "='Number treated estimate'!K9+'Number treated estimate'!K10+'Number treated estimate'!K11"
+    },
+    {
+      "cell": "Consultation type BOTEC!E15",
+      "value": 0.4
+    },
+    {
+      "cell": "Number treated estimate!B53",
+      "formula": "=(G9+G10+G11)+(K9+K10+K11)"
+    },
+    {
+      "cell": "Sense checks % CE consutaltions!D11",
+      "formula": "='Consultation type BOTEC'!E14"
+    },
+    {
+      "cell": "Sense checks % CE consutaltions!E11",
+      "formula": "=C11*D11"
+    }
+  ],
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
