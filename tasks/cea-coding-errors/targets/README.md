@@ -10,12 +10,12 @@ Active targets only. Units are those with formulas.
 |---|---|
 | Units audited at least once | 807 of 1392 |
 | Units audited by two model families | 383 of 1392 |
-| Findings | 649 |
+| Findings | 651 |
 | Confirmed twice | 70 |
 | Confirmed once | 413 |
 | Disputed | 30 |
 | Refuted | 3 |
-| Unreviewed | 133 |
+| Unreviewed | 135 |
 
 ## Models
 
@@ -75,7 +75,7 @@ Cost-effectiveness models.
 | [`founders-pledge-education-income-effects`](founders-pledge-education-income-effects/README.md) | Founders Pledge, Income Effects of Education Interventions: Shared (November 2023) | 2 | 3 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`founders-pledge-growth-wellbeing`](founders-pledge-growth-wellbeing/README.md) | Founders Pledge, Easterlin Income Doubling Calculation (August 2024) | 2 | 3 of 3 | 0 of 3 | 1 | 0 of 1 |
 | [`founders-pledge-imagine-worldwide`](founders-pledge-imagine-worldwide/README.md) | Founders Pledge, Imagine Worldwide: Public (Malawi, 2023) | 2 | 9 of 9 | 0 of 9 | 3 | 0 of 3 |
-| [`founders-pledge-mass-media`](founders-pledge-mass-media/README.md) | Founders Pledge, Mass Media BOTECs (November 2022) | 2 | 5 of 5 | 0 of 5 | 3 | 0 of 3 |
+| [`founders-pledge-mass-media`](founders-pledge-mass-media/README.md) | Founders Pledge, Mass Media BOTECs (November 2022) | 2 | 5 of 5 | 0 of 5 | 5 | 0 of 5 |
 | [`founders-pledge-suvita`](founders-pledge-suvita/README.md) | Founders Pledge, Suvita example CEA (2022 figures) | 2 | 2 of 2 | 0 of 2 | 2 | 0 of 2 |
 | [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 7 of 7 | 0 of 7 | 4 | 0 of 4 |
 | [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
