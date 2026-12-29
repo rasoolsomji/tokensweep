@@ -1,0 +1,29 @@
+{
+  "finding": "program-reach-i14-reads-skeptical-prior",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Read 'Program reach' rows 10 to 14 and Inputs rows 43 and 151. Rows 10 to 12 each bring one Inputs row across unbroken (F:AJ read Inputs row 35, 36 and 37). Row 14 takes its label from Inputs!C151, the yearly discount rate for people reached in future years, and F14:H14 read Inputs!F151:H151, but from the first state column on, I14:AJ14 read Inputs row 43, 'Adjustment for skeptical prior (discount)', an unrelated parameter 108 rows higher. The row changes source partway across for no reason the layout offers, so the reference is wrong. Nothing shows because both input rows hold a dash in every state column, and nothing reads the state cells: trace.py finds no reader of I14, and the discount factors in rows 78 and 127 use $H$14, which reads the right row.",
+  "impact_check": "Agree with none: the 28 cells show the same dash either way and have no readers. I did not re-run recalc.py for a change that cannot alter a displayed value.",
+  "evidence": [
+    {
+      "cell": "Program reach!I14",
+      "formula": "=Inputs!I43"
+    },
+    {
+      "cell": "Program reach!H14",
+      "formula": "=Inputs!H151"
+    },
+    {
+      "cell": "Inputs!E43",
+      "value": "Adjustment for skeptical prior (discount)"
+    },
+    {
+      "cell": "Inputs!C151",
+      "value": "Yearly discount rate for people reached in future years"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

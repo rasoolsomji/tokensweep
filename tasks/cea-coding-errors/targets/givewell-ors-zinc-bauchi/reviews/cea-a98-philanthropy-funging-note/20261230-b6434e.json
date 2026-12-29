@@ -1,0 +1,29 @@
+{
+  "finding": "cea-a98-philanthropy-funging-note",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Read the note on CEA!A98 against the block it heads (I audited the copy of this block on VOI_Priors_CEA earlier today, rows 106 to 166, and compared it with CEA row by row). The note says leverage and funging are calculated 'here for national governments', and that costs incurred by philanthropic entities other than the Global Fund are counted like the charity's own costs and assumed 'not leveraged or funged'. The block does more than that. It has a second scenario, 'Other philanthropic actors would replace philanthropic costs', with a 5% probability and full replacement (B115 = 0.05, B120 = 1), which puts -220,107.5 into B140 (5% of the NGO's 4,402,150) and from there into the adjustment in B150; and in the third scenario it treats any spending by other philanthropic actors (B101, through B135) as leveraged. So philanthropic money is both funged and leveraged in the calculation the note describes as limited to governments. The one reading that could save the note is its exception for the Global Fund, since row 111 values other philanthropic actors at the Global Fund's rate. But the note on A111 calls that a proxy that may be replaced for 'other relevant potential funders', and the scenario labels say 'other philanthropic actors' and 'other organizations', not the Global Fund. I therefore agree that the note misdescribes the block; it reads as standard text from an earlier layout that had no such scenario. Confidence is medium because the Global Fund reading cannot be ruled out entirely and the matter is one of wording.",
+  "impact_check": "Agree with none: only the note would change. I confirmed the stored B100, B115, B120 and B140 with recalc.py and did not repeat the finding's test of a non-zero B101.",
+  "evidence": [
+    {
+      "cell": "CEA!A115",
+      "value": "Scenario 2: Other philanthropic actors would replace philanthropic costs"
+    },
+    {
+      "cell": "CEA!B115",
+      "value": 0.05
+    },
+    {
+      "cell": "CEA!B140",
+      "value": -220107.5
+    },
+    {
+      "cell": "CEA!B135",
+      "formula": "=B101"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

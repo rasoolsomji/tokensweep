@@ -1,0 +1,21 @@
+{
+  "unit": "gbd-estimates-ors-r0544-r0633",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "Rows 544 to 633 hold 90 rows of the calculated block in B:I and 90 rows each of two pasted GBD tables (probability of death in AG:AN, deaths under age 5 in BA:BJ). The 90 formulas in column I, with a read-only script over the snapshot's cell file: all share one pattern (deaths for the row's cause, place and age band over the same cause's under-5 deaths), the rows are tagged 'Post neonatal' and 'As % of under 5 deaths', which is what the pattern computes, and recomputing each from the deaths table gives the stored value in all 90 (30 meningitis, 38 pertussis and 22 tetanus rows). Across the whole tab the calculated block has 19 groups of 38 rows, one per place. The data rows: every row has lower <= value <= upper in both tables; the deaths rows form 18 complete place-and-cause groups (lower respiratory infections and diphtheria) whose four age bands add to the 'Under 5' row to within 4 parts in ten billion. Compared all 720 cells of AG:AN and all 900 cells of BA:BJ in these rows with the same rows of the 'GBD estimates' tab of the September 2024 New Incentives model (sources/1QMxEUilbd, columns B:I and K:T): every cell is identical.",
+  "not_checked": "The GBD figures against IHME's own releases. Whether anything reads these rows: the README says no other tab reads the table in B, and the causes in the two data tables here (lower respiratory infections, measles, diphtheria) are not ones the ORS Inputs lookups name, so I believe the whole unit is carried over from the vaccine model unused, but I did not trace every whole-column FILTER.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "GBD estimates_ORS!E544:E633",
+      "suspicion": "Column E spells the age band 'Post neonatal' while the deaths table spells it 'Post Neonatal', which an exact match would miss.",
+      "why_dismissed": "The stored results equal a recomputation from the 'Post Neonatal' rows in all 90 cells; the comparison is not case-sensitive in Google Sheets."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Same method as for rows 724 to 813 of this tab: recompute the block from the table it reads, then compare the pasted rows with the source tab they came from. A first attempt at the recomputation assumed the '<1 year' definition used higher up the block and appeared to show 52 mismatches; the rows here use the post-neonatal definition, and with that all 90 agree. Worth knowing for the remaining units of this tab that the block changes definition partway down.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
