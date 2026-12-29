@@ -1,0 +1,33 @@
+{
+  "finding": "heterogeneity-across-locations-a63-misaligned-maternal-labels",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing rows 45 to 80, before reading the filed findings: I listed, for every row of the block, the Model row its label in column A links to and the Model row its value in column B links to. They are the same row everywhere except rows 63 and 71. A63 is =Model!A57 and shows 'Maternal deaths per birth' on what is the section's heading row (B63 links to the empty B55, and Model!A55 is the heading 'Reduction in maternal mortality due to fewer mistimed births'). A71 is =Model!A65 and shows 'Number of unwanted births averted per year of modern contraception' beside values that come from Model!B66, the DALY loss from unwanted births (0.1055095911 in B71 and in the country columns I read, C71 and D71), which row 72 multiplies by the births averted and the value per DALY. The same births label appears correctly on row 31, so on row 71 it labels a different quantity. The proposed links give the right text.",
+  "impact_check": "Labels only. With both links changed in recalc.py, A63 and A71 show the Model's heading and 'DALY loss from unwanted births', and Model!B106 and 'Heterogeneity across locations'!B154:J154 are unchanged. 'none' is right.",
+  "evidence": [
+    {
+      "cell": "Heterogeneity across locations!A63",
+      "formula": "=Model!A57"
+    },
+    {
+      "cell": "Heterogeneity across locations!A71",
+      "formula": "=Model!A65"
+    },
+    {
+      "cell": "Heterogeneity across locations!B71",
+      "formula": "=Model!B66"
+    },
+    {
+      "cell": "Model!A66",
+      "value": "DALY loss from unwanted births"
+    },
+    {
+      "cell": "Model!A55",
+      "value": "Reduction in maternal mortality due to fewer mistimed births"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
