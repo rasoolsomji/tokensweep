@@ -1,0 +1,61 @@
+{
+  "id": "main-cea-e110-stale-coverage-link",
+  "snapshot": "4f20f8fb2be5",
+  "unit": "main-cea-r0058-r0119",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA!E110",
+    "Inputs!E232"
+  ],
+  "claim": "Both double-treatment notes direct readers to a mortality adjustment in Inputs row 195 of the cited workbook instead of the counterfactual coverage in row 201.",
+  "evidence": [
+    {
+      "cell": "Main CEA!E110",
+      "value": "Double treatment"
+    },
+    {
+      "cell": "Main CEA!X42",
+      "formula": "=Inputs!X201"
+    },
+    {
+      "cell": "Main CEA!X43",
+      "formula": "=sum(X41*(1-X42))"
+    },
+    {
+      "cell": "Inputs!E232",
+      "value": "Double treatment"
+    },
+    {
+      "cell": "Inputs!E195",
+      "value": "Adjustment for non-independence of changes in rates of vitamin A deficiency and child mortality",
+      "source": "1FMx18d6pM"
+    },
+    {
+      "cell": "Inputs!X195",
+      "value": "-",
+      "source": "1FMx18d6pM"
+    },
+    {
+      "cell": "Inputs!E201",
+      "value": "Proportion of children reached by Malaria Consortium's program who would have received VAS in the absence of the program",
+      "source": "1FMx18d6pM"
+    },
+    {
+      "cell": "Inputs!X201",
+      "value": 0.4024,
+      "source": "1FMx18d6pM"
+    }
+  ],
+  "expected": "Keep the calculations and label text. Update both note links in 1FMx18d6pM to gid=0&range=E201:AM201.",
+  "proposed_fix": [],
+  "explanation": "I found this while reviewing the sign on the double-treatment adjustment. Both notes explain that coverage without Malaria Consortium already accounts for double treatment and cite gid=0&range=E195:AM195. The source index maps that gid to Inputs. Its row 195 discusses dependence between changes in vitamin A deficiency and mortality, with a dash for Niger State. Row 201 explicitly names receipt of VAS without the program, and the source and target both read X201 into Main CEA X42. X43 subtracts that fraction from one before multiplying by reach. This identifies the intended row independently of the similar risk of counting something twice in both discussions.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the notes need changes. Even replacing both associated labels in recalc.py left Main CEA S3:AC3 unchanged (X3 10.09075407), Simple I32 12.14911742 and Combined B11 17.59880156."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
