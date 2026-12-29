@@ -1,0 +1,25 @@
+{
+  "finding": "inputs-e64-reach-in-person-years",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The facts are right and I checked them: Inputs!I64:J64 and I65:K65 add yearly figures in which the last two years repeat (7,681,495 twice; 18,435,587 twice), so each total counts a person once for every year reached; 'Program costs'!H46 sums the three seven-year totals to the stored 214,971,921; H50 divides the variable budget by it; and H79 multiplies that rate by H53, itself a sum of seven end-of-year counts from 'Program reach' row 279. Numerator and denominator are on the same basis, as the finding says, so nothing is computed wrongly. What remains is whether calling a sum of yearly reach 'number of people reached over grant period' and its cost 'per person reached ... by end of year' is a mislabel. I read it as loose wording of a consistent convention, not as a label that claims something the formula does not do: the model counts reach year by year throughout ('reached by end of year' is the wording of the rows these figures are paired with), the totals are written out as visible sums of yearly terms, and no label says distinct or unique people. The task excludes a unit tag that is merely imprecise, and I think this falls there. A clearer label ('person-years') would help a reader who lifts the 0.27 dollars out of context, which is a fair suggestion to the authors, and is why I leave my confidence at medium.",
+  "impact_check": "Agree that no number would change. I confirmed the stored H46 (214971921) and H50 (0.2712260465) with rows.py; I did not re-run recalc.py, since the proposal changes only label text.",
+  "evidence": [
+    {
+      "cell": "Program costs!H50",
+      "formula": "=sum(I45:O45)*H48/H46"
+    },
+    {
+      "cell": "Program costs!H53",
+      "formula": "=SUM('Program reach'!K279:Q279)"
+    },
+    {
+      "cell": "Program reach!E279",
+      "value": "Number of people reached by end of year with Evidence Action's support, Rajasthan"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

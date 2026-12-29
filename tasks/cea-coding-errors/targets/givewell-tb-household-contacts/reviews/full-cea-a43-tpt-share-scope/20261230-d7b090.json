@@ -1,0 +1,25 @@
+{
+  "finding": "full-cea-a43-tpt-share-scope",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "The facts are right: B43:D43 are =(B18+B19)/(B41+B19), the TPT bought by the implementer and by other international funders over the implementer's total cost plus those funders' TPT, and the stored B43 is 0.1350741639. The ratio does not use row 23 (TPT cost across all actors, net of the government cost averted) or row 40 (cost to all actors). But I do not read the label as naming those two rows. The formula adds B19 to both the numerator and the denominator, which is a deliberate construction: TPT purchases as a share of what the implementer and other international funders pay in total. Row 23 is a net change in TPT cost, not what is spent on TPT, so it would be the wrong numerator for a commodity share, and the label says neither 'across all actors' nor 'net'. The label is short for a budget statistic that the formula computes as built; with rows 19 at zero it is simply the implementer's TPT cost over the implementer's total cost. The row feeds nothing (trace.py finds no reader of B43 or C43) and sits beside row 44, which is marked as for narrative and sense-checking only. So this is at most loose wording, which the finding itself allows ('may be an intentional budget statistic'), and I would not report it as a label that contradicts its formula. Medium confidence because 'total intervention cost' does appear in the label of row 40 with a wider meaning, and a reader could take it that way.",
+  "impact_check": "Agree that nothing changes: the cell has no readers. I did not re-run the finding's comparison figure for row 23 over row 40.",
+  "evidence": [
+    {
+      "cell": "Full CEA!B43",
+      "formula": "=(B18+B19)/(B41+B19)"
+    },
+    {
+      "cell": "Full CEA!C23",
+      "formula": "=C18-C21"
+    },
+    {
+      "cell": "Full CEA!B19",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "finding": "ors-main-cea-h198-typed-copy-of-inputs",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing ORS Inputs rows 67 to 141, before reading the leads on that unit: trace.py shows ORS Inputs!H136, H139, H140 and H141 have no readers, so I read the leverage and funging block of ORS Main CEA to see what it uses. Rows 188, 189, 193 and 194 there read ORS Inputs rows 130, 131, 134 and 135, but H195 (0), H198 (0.005071) and H199 (0.0154) are typed, although column G tags all three 'input' like their linked neighbours. H195 and H199 equal the Inputs entries H136 and H140. H198 does not: the Inputs tab gives 0.005057 for government spending. whence.py finds 0.005057 in the workbook that row cites (sources/1zl2r2tHhz, F49 = 0.00505715056) and in the September 2024 New Incentives model (sources/1QMxEUilbd), and the matches it lists for the model's 0.005071 are in GiveWell's 2023 cost-effectiveness analysis (sources/18ROI6dRdK, 0.005071038557; whence.py reports 99 matches and prints twelve, all in that workbook, and I did not see the rest). So the calculation appears to run on an earlier figure than the one its own inputs tab documents, and no edit to these three inputs can reach the result. One addition for the maintainers: ORS Inputs!H141 (Gavi, 0.007) is unread as well and has no counterpart row in ORS Main CEA at all.",
+  "impact_check": "Agree with small. Reproduced with recalc.py: with H198 reading 'ORS Inputs'!H139 it goes from 0.005071 to 0.005057, I253 from 35.81393208 to 35.81351479 (-0.00117%), AE253 from 2.243882764 to 2.243465477 (-0.0186%) and I261 from 22.28192038 to 22.28189483. I did not re-run the finding's all-columns check of which state moves most.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!H198",
+      "value": 0.005071
+    },
+    {
+      "cell": "ORS Inputs!H139",
+      "value": 0.005057
+    },
+    {
+      "source": "1zl2r2tHhz",
+      "cell": "Value of counterfactual spendin!F49",
+      "value": 0.00505715056
+    },
+    {
+      "cell": "ORS Main CEA!H193",
+      "formula": "='ORS Inputs'!H134"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

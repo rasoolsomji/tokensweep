@@ -1,0 +1,29 @@
+{
+  "finding": "ors-main-cea-h55-typed-copies-of-inputs",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing ORS Inputs rows 67 to 141, before reading the leads on that unit: trace.py shows ORS Inputs!H77, H78, H79 and H80 have no readers, so I read the treatment-effect block of ORS Main CEA. Rows 46 to 49 and 54 there read ORS Inputs rows 70 to 73 and 76, but H55 (0.605), H58 (-0.2) and H59 (-0.5) are typed and H56 repeats the Wagner et al. formula of ORS Inputs!H78 in full. H58, H59 and H56 equal their Inputs counterparts. H55 does not, and the two rows are not even the same quantity: the Inputs tab holds 70.1%, labelled as children reached with any ORS (its note cites the 'Obtained any ORS' row of Table 4), while the calculation uses 60.5%, labelled as children reached with preemptive ORS (its note cites the 'Received preemptive delivery' row of the same table). The CHAI model this section is taken from (sources/1QEV70C-r6) uses 60.5%, so I think the calculation's figure is the more likely intended one, but the workbook does not settle it, and the finding is right to leave the size open. Either way the inputs tab shows a figure and two adjustments that the model does not use and that cannot be changed from there.",
+  "impact_check": "Agree with unknown, with the two cases as the finding gives them. Reproduced with recalc.py: setting ORS Inputs!H80 to -0.4 on the sheet as written changes nothing (H59 stays -0.5, H60 0.2344943468, I253 35.81393208); pointing H55 at 'ORS Inputs'!H77 moves H57 from 0.2490082645 to 0.07796005706, H60 to 0.2023809983, I253 to 31.02430447 (-13.4%) and AE253 to 2.051580024 (-8.57%). For I261 my run gives 21.98858717 (-1.32%) for Bauchi; I did not re-run the other columns or the finding's linked-cells case.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!H55",
+      "value": 0.605
+    },
+    {
+      "cell": "ORS Inputs!H77",
+      "value": 0.701
+    },
+    {
+      "cell": "ORS Main CEA!H54",
+      "formula": "='ORS Inputs'!H76*85%"
+    },
+    {
+      "cell": "ORS Main CEA!H57",
+      "formula": "=(H54/H55)-1"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
