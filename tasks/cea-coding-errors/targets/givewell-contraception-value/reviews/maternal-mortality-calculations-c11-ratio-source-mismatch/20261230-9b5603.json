@@ -1,0 +1,19 @@
+{
+  "finding": "maternal-mortality-calculations-c11-ratio-source-mismatch",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I traced the number first. 'Maternal mortality calculations'!B11 reads Model!B47, which reads 'Heterogeneity across locations'!B5, and B5 is =AVERAGE(B6:B7): the mean of an IHME figure (286.49 per 100,000, 'Source: IHME GBD 2021') and a World Bank figure (409 per 100,000, sourced in T7 to the WHO, UNICEF, UNFPA, World Bank and UNDESA maternal mortality estimates for 2020). The mean is 0.00347745, the value in all three places. The tab that builds the number describes it accurately in T5. The three cells the finding names describe it differently. C11 says 'Source: World Bank', which is one of the two components; a reader who looks up the World Bank's 409 will not find the 348 in the cell. Model!C47 and 'Uncertainty analysis'!P45 say 'Source: IHME GBD 2021 and UN IGME 2022'. UN IGME is the child-mortality estimation group, and that phrase is, word for word, the source given on the infant and under-five mortality rows of the same tab (Model!C82 and C86), where it is correct; for the maternal ratio the second component is the 2020 maternal estimate, as T5 and T7 say. So the two notes carry a citation copied from the child-mortality rows, and C11 an incomplete one. The facts are as claimed and the correction is clear (use the wording of T5). I give medium because this is the attribution of a correctly computed number, and whether a loose or partly wrong source note counts as a label that misleads about the number is a matter of degree: the value and its construction are right, and a reader is sent to the right tab by C47's opening words. Impact none.",
+  "impact_check": "Source notes only; no number changes. From stored values: (286.49 + 409) / 2 / 100,000 = 0.00347745 = 'Heterogeneity across locations'!B5 = 'Maternal mortality calculations'!B11.",
+  "evidence": [
+    {"cell": "Heterogeneity across locations!B5", "formula": "=AVERAGE(B6:B7)"},
+    {"cell": "Heterogeneity across locations!B6", "formula": "=286.49/100000"},
+    {"cell": "Heterogeneity across locations!B7", "formula": "=409/100000"},
+    {"cell": "Heterogeneity across locations!T6", "value": "Source: IHME GBD 2021"},
+    {"cell": "Maternal mortality calculations!B11", "formula": "=Model!B47"},
+    {"cell": "Model!C82", "value": "See \"Heterogeneity across locations\" sheet. Source: IHME GBD 2021 and UN IGME 2022"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

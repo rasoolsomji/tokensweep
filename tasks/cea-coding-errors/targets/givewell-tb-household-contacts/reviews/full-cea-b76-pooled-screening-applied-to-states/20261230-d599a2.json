@@ -1,0 +1,20 @@
+{
+  "finding": "full-cea-b76-pooled-screening-applied-to-states",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I read Full CEA rows 69 to 95 and the whole Symptom-based screening tab. The three screening inputs (share with TB disease, row 75; share with infection, row 78; share screening positive, row 86) are entered separately for Bihar and Uttar Pradesh in columns C and D, and column B is their reach-weighted average. The screening tab reads only column B (B2, B5 and B7 there are ='Full CEA'!B86, B75 and B78), builds one contingency table, and returns one set of conditional probabilities. Both state columns of rows 76, 77, 79 and 80 read that single set with fully anchored references ($B$12 to $B$15). So the states' own inputs reach their own case counts only through the pooled average. With the inputs equal in both states, as now, that makes no difference. When they differ it breaks an identity the model should keep: in each state the people with disease among those screening negative and positive (rows 90 and 95) should add up to that state's reach times that state's prevalence. I tested it by raising Bihar's prevalence from 2% to 3% and leaving Uttar Pradesh at 2%. Bihar's two rows then total 1,724.5 cases where 75,069 x 3% requires 2,252.1, and Uttar Pradesh's total 4,077.0 where its unchanged inputs require 3,549.5; Uttar Pradesh's result moves by 4.1% although nothing about Uttar Pradesh was changed. That is a wrong answer by the model's own definitions, and the inputs concerned are state-level entries the authors would expect to be able to vary. I therefore confirm it as a latent error. Why medium and not high: sharing one screening table may have been a knowing shortcut taken because the two states' inputs are the same, and the note in column E for these rows describes only the sensitivity assumption; the workbook does not say whether per-state inputs were meant to be live. I did not test the proposed replacement formulas, only the behaviour as written.",
+  "impact_check": "My own recalc.py run with Full CEA!C75 (Bihar) set to 0.03: B75 0.02 -> 0.02297252349; C76 and D76 both 0.004214963119 -> 0.004841416963; C77 and D77 both 0.3137254902 -> 0.3603533097; C90 300.276 -> 344.9048732 and C95 1201.104 -> 1379.619493 (sum 1,724.5 against 75,069 x 0.03 = 2,252.1); D90 709.896 -> 815.4051268 and D95 2839.584 -> 3261.620507 (sum 4,077.0 against 177,474 x 0.02 = 3,549.5); B276:D276 7.573192409, 8.056986588, 7.301418937 -> 7.851412873, 8.293063884, 7.603301797. No number changes at the current inputs.",
+  "evidence": [
+    {"cell": "Full CEA!C76", "formula": "='Symptom-based screening'!$B$12"},
+    {"cell": "Full CEA!D76", "formula": "='Symptom-based screening'!$B$12"},
+    {"cell": "Symptom-based screening!B5", "formula": "='Full CEA'!B75"},
+    {"cell": "Full CEA!B75", "formula": "=(C75*C$69+D75*D$69)/sum(C$69,D$69)"},
+    {"cell": "Full CEA!C90", "formula": "=C88*C76"},
+    {"cell": "Full CEA!C95", "formula": "=C93*C77"},
+    {"cell": "Full CEA!C69", "value": 75069}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
