@@ -1,0 +1,58 @@
+{
+  "unit": "suvita-sms-r0136-r0198",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Rows 137 to 145 and 169 to 174: traced each reference with trace.py --brief (row 33 total spending; rows 72, 92, 108, 124 deaths averted by age group; rows 74, 94, 110, 126, 134 units of value) and checked that each total takes in every age group once and that the three shares in rows 143 to 145 cover the five terms of row 138. Rows 150 to 166: read each typed adjustment against its note and checked the three subtotals and row 166. Rows 178 to 198: read the 'Supplemental intervention-level' rows coded NI (90 to 109) and SU (112 to 129), checked that A184's filter returns the 15 SU rows marked 'Not explicitly modeled' in order, compared the charity code inside every lookup formula of rows 184 to 198 in both model tabs, and checked that row 201 sums exactly rows 184 to 198. Followed the readers of the unit: row 201 into rows 205 to 208, Overall summary rows 23 to 30 and Simple version - SMS rows 12, 17 and 18. Compared the same rows of 'Suvita - Ambassadors '. Ran recalc.py for the row 198 finding. unit.py --leads showed no leads or findings for these rows, and the target had no findings at all.",
+  "not_checked": "The values behind the rows this unit reads (rows 33 to 134, the GiveDirectly tab, the typed guesses and scores in 'Supplemental intervention-level') were not audited, only read. whence.py was not needed: the unit's typed values are zeros and two small judgement values explained in their notes, and I call none of them wrong.",
+  "findings": [
+    "suvita-sms-b198-lookups-keyed-to-new-incentives",
+    "suvita-sms-a147-headings-name-new-incentives"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Suvita - SMS!B185:C185",
+      "suspicion": "Bihar gets the 22.5% adjustment for breastfeeding reminders while the adjustment for pregnancy reminders in the next row is typed to 0 for Bihar with the note 'Suvita only implements this program in Maharashtra'. If the breastfeeding reminders are also sent only in Maharashtra, B185:C185 should be 0 too, which would lower the Bihar SMS result by about 16% (1.393 to 1.168).",
+      "why_dismissed": "Nothing in the workbook says where the breastfeeding reminders are sent: the note on 'Supplemental intervention-level' row 116 says only that Suvita also sends them. I cannot show the asymmetry is unintended. A person who knows the programme should look at this."
+    },
+    {
+      "cells": "Suvita - SMS!B137:D137, Suvita - SMS!B169:D170",
+      "suspicion": "The cost per life saved adds undiscounted under-5 deaths (row 72) to discounted deaths for the older age groups (rows 92, 108, 124).",
+      "why_dismissed": "The same construction is in the New Incentives model this tab is built on; a choice about how to count future deaths, not a slip."
+    },
+    {
+      "cells": "Suvita - SMS!B137:D137, Suvita - SMS!B141:D141, Suvita - SMS!B170:D170, Suvita - SMS!B174:D174",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Intermediate results shown for the reader; the chain to the final result runs through rows 138, 172 and 205."
+    },
+    {
+      "cells": "Suvita - SMS!B186:C186",
+      "suspicion": "Typed zeros in a row of lookup formulas.",
+      "why_dismissed": "Explained by the note on A186: the pregnancy reminders run only in Maharashtra. The ambassadors tab types 0 in rows 185 and 186 for the same reason (those are SMS benefits)."
+    },
+    {
+      "cells": "Suvita - SMS!A192:A194",
+      "suspicion": "The adjustment labels speak of 'cash incentives', which Suvita does not give, and the note on 'Supplemental intervention-level' row 125 (crowding out of Suvita) speaks of the 'treatment effect of cash'.",
+      "why_dismissed": "Labels and reasoning copied from New Incentives' rows in the source tab, with values GiveWell chose to keep for Suvita; the wording is loose but the rows are Suvita's own and the lookups are right. Belongs, if anywhere, to whoever audits 'Supplemental intervention-level'."
+    },
+    {
+      "cells": "Suvita - SMS!A166",
+      "suspicion": "The note says the downside adjustments have not been modelled 'for New Incentives'.",
+      "why_dismissed": "Same leftover as the heading A147; mentioned in that finding and not filed separately."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Overall summary!B5",
+      "note": "Seen while following what reads the unit, not audited: the ambassadors result is the plain average of the Bihar and Maharashtra estimates ('Suvita - Ambassadors '!B290:C290), while row 6 weights the three programmes by spending. If the two states' ambassador budgets differ, a spending-weighted average may have been meant."
+    },
+    {
+      "cells": "Supplemental intervention-level!I123:I125",
+      "note": "The notes for Suvita's two COVID-19 adjustments and its crowding-out adjustment describe conditional cash transfers and the 'treatment effect of cash'; Suvita gives no cash. Whoever audits these rows should check whether the typed guesses (10%, -10%, -10%) were meant to be kept for Suvita or were carried over with the text."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the leftover \"NI\" code appears in two kinds of cell, a lookup that can change a number (row 198) and a filter that only fills labels (A178). I filed them as one finding, since they are one cause and would be fixed together, and sized it by the cell that matters (latent). The tab name 'Suvita - Ambassadors ' ends in a space, and recalc.py --set needs the formula in single-quoted shell text with the tab's own quotes escaped; an example of that in TASK.md would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

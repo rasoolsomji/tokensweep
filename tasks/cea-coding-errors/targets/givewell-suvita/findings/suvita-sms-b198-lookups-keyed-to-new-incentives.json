@@ -1,0 +1,112 @@
+{
+  "id": "suvita-sms-b198-lookups-keyed-to-new-incentives",
+  "snapshot": "5fea61ebb33d",
+  "unit": "suvita-sms-r0136-r0198",
+  "category": "wrong-reference",
+  "cells": [
+    "Suvita - SMS!B198:D198",
+    "Suvita - Ambassadors !B198:C198",
+    "Suvita - SMS!A178",
+    "Suvita - Ambassadors !A178"
+  ],
+  "claim": "In the block headed 'Supplemental intervention-level adjustments — Suvita', the last adjustment (row 198, increased timeliness of vaccination) and the list of outcomes in the core model (A178) look up the rows coded \"NI\" (New Incentives) in 'Supplemental intervention-level' where every other row of the block uses \"SU\" (Suvita); row 198 therefore applies New Incentives' timeliness adjustment, and rows 178 to 181 list New Incentives' modelled outcomes, including 'Consumption benefits', which the Suvita model does not have.",
+  "evidence": [
+    {
+      "cell": "Suvita - SMS!A176",
+      "value": "Supplemental intervention-level adjustments — Suvita"
+    },
+    {
+      "cell": "Suvita - SMS!B198",
+      "formula": "=iferror(if(isblank($A198),\"\",index('Supplemental intervention-level'!$M:$M,match(1,('Supplemental intervention-level'!$C:$C=$A198)*('Supplemental intervention-level'!$A:$A=\"NI\"),0))),\"Not specified\")"
+    },
+    {
+      "cell": "Suvita - SMS!D186",
+      "formula": "=iferror(if(isblank($A186),\"\",index('Supplemental intervention-level'!$M:$M,match(1,('Supplemental intervention-level'!$C:$C=$A186)*('Supplemental intervention-level'!$A:$A=\"SU\"),0))),\"Not specified\")"
+    },
+    {
+      "cell": "Suvita - SMS!A184",
+      "formula": "=filter('Supplemental intervention-level'!C:C,'Supplemental intervention-level'!A:A=\"SU\",'Supplemental intervention-level'!D:D=\"Not explicitly modeled\")"
+    },
+    {
+      "cell": "Suvita - SMS!A178",
+      "formula": "=filter('Supplemental intervention-level'!C:C,'Supplemental intervention-level'!A:A=\"NI\",'Supplemental intervention-level'!D:D=\"Explicitly modeled\")"
+    },
+    {
+      "cell": "Suvita - SMS!A181",
+      "value": "Consumption benefits"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B198",
+      "formula": "=iferror(if(isblank($A198),\"\",index('Supplemental intervention-level'!$M:$M,match(1,('Supplemental intervention-level'!$C:$C=$A198)*('Supplemental intervention-level'!$A:$A=\"NI\"),0))),\"Not specified\")"
+    },
+    {
+      "cell": "Suvita - Ambassadors !A178",
+      "formula": "=filter('Supplemental intervention-level'!C:C,'Supplemental intervention-level'!A:A=\"NI\",'Supplemental intervention-level'!D:D=\"Explicitly modeled\")"
+    },
+    {
+      "cell": "Supplemental intervention-level!A107",
+      "value": "NI"
+    },
+    {
+      "cell": "Supplemental intervention-level!C107",
+      "value": "Increased timeliness of vaccination"
+    },
+    {
+      "cell": "Supplemental intervention-level!E107",
+      "value": 0.05
+    },
+    {
+      "cell": "Supplemental intervention-level!A129",
+      "value": "SU"
+    },
+    {
+      "cell": "Supplemental intervention-level!C129",
+      "value": "Increased timeliness of vaccination"
+    },
+    {
+      "cell": "Supplemental intervention-level!E129",
+      "value": 0.05
+    },
+    {
+      "cell": "Supplemental intervention-level!A93",
+      "value": "NI"
+    },
+    {
+      "cell": "Supplemental intervention-level!C93",
+      "value": "Consumption benefits"
+    },
+    {
+      "cell": "Suvita - SMS!B138",
+      "formula": "=sum(B74,B94,B110,B126,B134)"
+    }
+  ],
+  "expected": "Row 198 of both model tabs should match on the code \"SU\", like rows 184 to 197, so that it returns 'Supplemental intervention-level'!M129; A178 of both tabs should filter on \"SU\", like A184, so that it lists Suvita's three explicitly modelled outcomes.",
+  "proposed_fix": [
+    {
+      "cell": "Suvita - SMS!B198:D198",
+      "formula": "=iferror(if(isblank($A198),\"\",index('Supplemental intervention-level'!$M:$M,match(1,('Supplemental intervention-level'!$C:$C=$A198)*('Supplemental intervention-level'!$A:$A=\"SU\"),0))),\"Not specified\")"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B198:C198",
+      "formula": "=iferror(if(isblank($A198),\"\",index('Supplemental intervention-level'!$M:$M,match(1,('Supplemental intervention-level'!$C:$C=$A198)*('Supplemental intervention-level'!$A:$A=\"SU\"),0))),\"Not specified\")"
+    },
+    {
+      "cell": "Suvita - SMS!A178",
+      "formula": "=filter('Supplemental intervention-level'!C:C,'Supplemental intervention-level'!A:A=\"SU\",'Supplemental intervention-level'!D:D=\"Explicitly modeled\")"
+    },
+    {
+      "cell": "Suvita - Ambassadors !A178",
+      "formula": "=filter('Supplemental intervention-level'!C:C,'Supplemental intervention-level'!A:A=\"SU\",'Supplemental intervention-level'!D:D=\"Explicitly modeled\")"
+    }
+  ],
+  "explanation": "The tab 'Supplemental intervention-level' has a block of rows for each charity, coded in column A: rows 90 to 109 are \"NI\" (New Incentives) and rows 112 to 129 are \"SU\" (Suvita). In each Suvita model tab, A184 filters that tab for the \"SU\" rows marked 'Not explicitly modeled' and spills the 15 labels into A184:A198; columns B onward then look each label up with a two-condition match, on the label and on the charity code, and return column M. Rows 184 to 197 match on \"SU\" (the typed zeros in row 186 for Bihar and rows 185 and 186 of the ambassadors tab aside). Row 198, the last of the block, matches on \"NI\". Its label, 'Increased timeliness of vaccination', exists in both blocks (row 107 for New Incentives, row 129 for Suvita), so the formula quietly returns M107 where the block needs M129. The two happen to hold the same typed best guess today (E107 = E129 = 0.05, both weighted 70%, giving 3.5%), so no result is affected, but they are separate inputs with separate justifications, and Suvita's adjustment for timeliness is disconnected from the model while New Incentives' is connected to it. The same leftover code is in A178 of both tabs, which filters for \"NI\" rows marked 'Explicitly modeled' under the heading 'Outcomes included in our core model (above)'. New Incentives has four such rows (90 to 93) and Suvita three (112 to 114): the fourth, 'Consumption benefits' (row 93, the value of New Incentives' cash transfers), spills into A181, although Suvita gives no cash and the Suvita model above has no consumption benefit (row 138 totals under-5 mortality, three older age groups and development effects, and no label in column A of either tab mentions consumption). Both formulas are what one would expect if the block was adapted from the New Incentives model by changing the code and two cells were missed: the heading on A176 already says Suvita, A184 and rows 184 to 197 say \"SU\". Innocent explanation considered: that Suvita's timeliness adjustment is meant to be borrowed from New Incentives. Then the Suvita block of the source tab would not carry its own row 129 with its own typed guess and scores, and the other adjustments shared with New Incentives (rows 184, 188 to 193, 195 to 197) would be borrowed the same way; they are not. A178 has no numeric effect at all, since nothing reads A178:A181; I include it here because it is the same slip and would be corrected with it.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (row 198 of both tabs matched on \"SU\"): 'Suvita - SMS'!B198:D198 and 'Suvita - Ambassadors '!B198:C198 stay 0.035 and Overall summary!B3:B8 are unchanged. With 'Supplemental intervention-level'!E129 (Suvita's best guess for timeliness) raised from 0.05 to 0.1 and the workbook as it stands: M129 0.035 -> 0.07, but row 198 of both tabs stays 0.035, 'Suvita - SMS'!B201:D201 stay 1.393, 1.393, 1.573 and Overall summary!B3:B8 do not move. Same input with the correction: row 198 -> 0.07 in all five cells, 'Suvita - SMS'!D201 1.573 -> 1.608, Overall summary!B3 26.40517863 -> 27.02707437 (+2.36%), B4 9.23517186 -> 9.473130528 (+2.58%), B5 21.60483606 -> 22.28949579 (+3.17%), B6 22.86578039 -> 23.45212852 (+2.56%). The reverse also holds as the workbook stands: raising New Incentives' E107 to 0.1 moves Overall summary!B3 to 27.02707437 and B4 to 9.473130528, although it is not a Suvita input."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
