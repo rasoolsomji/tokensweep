@@ -1,0 +1,82 @@
+{
+  "id": "summary-cea-a14-positive-test-denominator",
+  "snapshot": "ee407bd4a00e",
+  "unit": "main-cea-r0053-r0100",
+  "category": "label-mismatch",
+  "cells": [
+    "Summary CEA!A14",
+    "Summary CEA!A18"
+  ],
+  "claim": "Both summary treatment rates are labelled as shares of women screened, but the rates refer to women who test positive.",
+  "evidence": [
+    {
+      "cell": "Summary CEA!A14",
+      "value": "Treatment rate among women screened"
+    },
+    {
+      "cell": "Summary CEA!B14",
+      "formula": "='Main CEA'!C24"
+    },
+    {
+      "cell": "Summary CEA!A18",
+      "value": "Treatment rate among women screened"
+    },
+    {
+      "cell": "Summary CEA!B18",
+      "formula": "='Main CEA'!C25"
+    },
+    {
+      "cell": "Summary CEA!B10",
+      "formula": "='Main CEA'!C28"
+    },
+    {
+      "cell": "Summary CEA!B23",
+      "formula": "=B10*(B22*B14+B21*(B14-B18))"
+    },
+    {
+      "cell": "Main CEA!A24",
+      "value": "Treatment rate among those who test positive - intervention"
+    },
+    {
+      "cell": "Main CEA!C24",
+      "value": 0.7
+    },
+    {
+      "cell": "Main CEA!A25",
+      "value": "Treatment rate among those who test positive - counterfactual"
+    },
+    {
+      "cell": "Main CEA!C25",
+      "value": 0.45
+    },
+    {
+      "cell": "Main CEA!C28",
+      "value": 0.03
+    },
+    {
+      "cell": "Main CEA!C62",
+      "formula": "=C$25*C$28*C61"
+    }
+  ],
+  "expected": "Use the same denominator as the two source rows, women who test positive.",
+  "proposed_fix": [
+    {
+      "cell": "Summary CEA!A14",
+      "value": "Treatment rate among women who test positive"
+    },
+    {
+      "cell": "Summary CEA!A18",
+      "value": "Treatment rate among women who test positive"
+    }
+  ],
+  "explanation": "The links in the intervention and counterfactual blocks take the conditional rates directly from Main CEA rows 24 and 25. For example, the Zambian intervention rate is 70%. The model applies it to only the 3% with active infection, so the implied treated share of all screened women is 2.1%. Summary row 23 explicitly multiplies by prevalence and Main CEA row 62 does the same in the counterfactual. If the labels described the rates literally, those formulas would apply prevalence twice.",
+  "impact": {
+    "size": "none",
+    "basis": "Changing the labels in recalc.py kept annual incremental treatments at 3483.738638 and 3719.790626, B46:C46 at 30.273944 and 27.9827803, and B52 at 29.04817878. No formula uses those labels."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
