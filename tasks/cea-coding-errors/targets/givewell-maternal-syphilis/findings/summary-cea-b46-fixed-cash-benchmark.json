@@ -1,0 +1,73 @@
+{
+  "id": "summary-cea-b46-fixed-cash-benchmark",
+  "snapshot": "ee407bd4a00e",
+  "unit": "main-cea-r0053-r0100",
+  "category": "hardcoded-value",
+  "cells": [
+    "Summary CEA!B46:C46"
+  ],
+  "claim": "The summary divides by a literal 335 per $100,000 and stops tracking the main cost-effectiveness estimates when the GiveDirectly benchmark is updated.",
+  "evidence": [
+    {
+      "cell": "Summary CEA!A1",
+      "value": "This is a simplified version of the cost-effectiveness analysis. Explicit calculations are in the \"CEA\" tab."
+    },
+    {
+      "cell": "Summary CEA!B5",
+      "formula": "='Main CEA'!C5/B$4"
+    },
+    {
+      "cell": "Summary CEA!B45",
+      "formula": "=B39+B42"
+    },
+    {
+      "cell": "Summary CEA!B46",
+      "formula": "=(B45/B5)/(335/100000)"
+    },
+    {
+      "cell": "Summary CEA!C46",
+      "formula": "=(C45/C5)/(335/100000)"
+    },
+    {
+      "cell": "Summary CEA!B52",
+      "formula": "=sumproduct(B46:C46,B5:C5)/sum(B5:C5)"
+    },
+    {
+      "cell": "Main CEA!A116",
+      "value": "GiveDirectly units of value per 100K"
+    },
+    {
+      "cell": "Main CEA!C116",
+      "value": 335
+    },
+    {
+      "cell": "Main CEA!D116",
+      "value": 335
+    },
+    {
+      "cell": "Main CEA!C118",
+      "formula": "=C117/C116"
+    },
+    {
+      "cell": "Main CEA!D118",
+      "formula": "=D117/D116"
+    }
+  ],
+  "expected": "Read the corresponding Main CEA row 116 input in each column and retain the conversion from $100,000 to dollars.",
+  "proposed_fix": [
+    {
+      "cell": "Summary CEA!B46:C46",
+      "formula": "=(B45/B5)/('Main CEA'!C116/100000)"
+    }
+  ],
+  "explanation": "Row 46 divides annual value per dollar by the same cash benchmark used in Main CEA row 118. Annualizing the numerator and the costs leaves this ratio unchanged. The summary calls itself a simplified version and already shares the country budgets, screening totals and moral weights with Main CEA. No note specifies a different cash comparison. Whence found no standalone entry at B46:C46 and matched the named main inputs to GiveDirectly B86 (335.453394) in 1Kq6iHSQFr after rounding. The copy is correct today, but fixing that one input inside the formulas defeats a change in the benchmark.",
+  "impact": {
+    "size": "latent",
+    "basis": "In recalc.py linking the benchmark alone kept B46:C46 at 30.273944 and 27.9827803 and B52 at 29.04817878. With Main CEA C116:D116 revised to 340, Main CEA B2 became 28.62099968 while the unmodified summary still gave 29.04817878. With the links and the same update, B46:C46 became 29.82873894 and 27.57126882 and B52 became 28.62099968, matching all three main results."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}

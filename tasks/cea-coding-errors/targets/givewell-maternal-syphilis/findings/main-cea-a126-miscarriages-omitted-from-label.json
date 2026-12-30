@@ -1,0 +1,65 @@
+{
+  "id": "main-cea-a126-miscarriages-omitted-from-label",
+  "snapshot": "ee407bd4a00e",
+  "unit": "main-cea-r0053-r0100",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA!A126"
+  ],
+  "claim": "A126 attributes the entire first benefit share to stillbirths even though the numerator values both stillbirths and miscarriages.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A125",
+      "value": "Percentage of benefits coming from averting:"
+    },
+    {
+      "cell": "Main CEA!A126",
+      "value": "Stillbirths"
+    },
+    {
+      "cell": "Main CEA!B126",
+      "formula": "=C83*C89/sumproduct(C$83:C$86,C$89:C$92)"
+    },
+    {
+      "cell": "Main CEA!A83",
+      "value": "Stillbirths and miscarriages averted"
+    },
+    {
+      "cell": "Main CEA!C83",
+      "formula": "=C$76*'Treatment effects'!$C30*'Treatment effects'!$C36*(1+C$82)"
+    },
+    {
+      "cell": "Main CEA!A89",
+      "value": "Units of value - averting stillbirth or miscarriage"
+    },
+    {
+      "cell": "Main CEA!C89",
+      "value": 21
+    },
+    {
+      "cell": "Treatment effects!B30",
+      "value": "Likelihood of maternal syphilis case resulting in stillbirth or miscarriage"
+    },
+    {
+      "cell": "Treatment effects!B36",
+      "value": "Treatment effectiveness (in reducing stillbirth or miscarriage)"
+    }
+  ],
+  "expected": "Call the category Stillbirths and miscarriages.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!A126",
+      "value": "Stillbirths and miscarriages"
+    }
+  ],
+  "explanation": "B126 takes C83 times C89, using both the combined count and the combined weight. The risk and treatment effect in Treatment effects rows 30 and 36 explicitly encompass both events, and the C9 note explains how miscarriage reductions are included. There is no step isolating stillbirths before presenting the 28.67% share. This is the only label for that category in the breakdown.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the category text changes. In recalc.py B126 remained 0.2866687847, Main CEA B2:D2 stayed 29.04817878, 30.273944 and 27.9827803, and Summary CEA B52 stayed 29.04817878."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "gpt-6",
+    "harness": "Codex"
+  }
+}
