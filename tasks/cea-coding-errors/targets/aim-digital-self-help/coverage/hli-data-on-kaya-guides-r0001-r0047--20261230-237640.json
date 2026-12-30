@@ -1,0 +1,75 @@
+{
+  "unit": "hli-data-on-kaya-guides-r0001-r0047",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "The unit is a pasted table of trial data: 44 outcome rows from five trials, 83 columns, of which only columns B, C, D (copies of AR, BI, CC in the same row), AP, BR, BS, BX and BY hold formulas. I read it from snapshot/cells in compact tables, because unit.py's printout of 83 mostly-text columns per row is too long to read. Checked: that B, C and D copy the right columns in all 44 rows; that every descriptive column is identical within each trial's block of rows (it is, except column K in rows 4 to 15 and one sentence in AC46); the follow-up labels in BI against the sample sizes in BR:BS (the smaller n is always at 3 months); each BY formula that turns a confidence interval into a standard error, by checking that the interval's midpoint equals the effect typed in BX (all 14 do); the BR and BS formulas for Li et al. (baseline minus dropouts); baseline n in BA:BB against the totals the other tabs use; and the means and SDs in BC:BF and BT:BW for plausibility against the other follow-up of the same outcome and the same outcome in the other trials. Then listed every formula in the workbook that reads this tab (three tabs: Effects WHO Step-by-Step, Effects in SDs WHO Step-by-Step, Attrition Rates Discount from R) and checked that each reads the row and column its own label names, and followed the results on to Effects rows 5 to 20 and Results. Four of the six findings came from that step and lie outside the unit; I read rows 39 and 42 of Effects WHO Step-by-Step (the estimated rows for Li et al.) cell by cell after a first, wrong guess about them was corrected by recalc.py. No other agent had left leads or findings for this target.",
+  "not_checked": "None of the five papers is in sources/, so no typed figure could be compared with its source; whence.py has nothing to match these values against (the one source workbook is a life-table). The long quoted passages in columns V, Y, AC and AL were read for one row per trial only. I did not audit the three tabs that read this one beyond the cells that read it and the summaries built on them; in particular the disability-weight lookup in Effects WHO Step-by-Step columns P:S and the typed effect sizes in Effects in SDs column H were not checked.",
+  "findings": [
+    "effects-f16-weights-sum-below-one",
+    "effects-who-step-by-step-ag3-reads-3-month-row",
+    "hli-data-on-kaya-guides-k5-erratum-link-autofilled",
+    "hli-data-on-kaya-guides-bt32-post-values-off-scale",
+    "effects-who-step-by-step-l39-li-rows-built-for-other-follow-up",
+    "effects-who-step-by-step-i42-post-mean-and-change-transposed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "HLI data on Kaya Guides!AR5:AR44",
+      "suspicion": "The wellbeing outcome is labelled 'WHOQOL-BREF-psychological' in every trial, while 'Effects in SDs WHO Step-by-Step'!C17:C18 and M17:M18 call the same outcome of Li et al. 'WHO-5'. The values (baselines of 6 to 12, no value above 12.43 apart from the row filed) fit a 0 to 25 index.",
+      "why_dismissed": "The two tabs contradict each other, but the workbook does not say which name is right and the papers are not in sources/. The label feeds nothing. A person with the papers could settle it in a minute."
+    },
+    {
+      "cells": "HLI data on Kaya Guides!BV4, HLI data on Kaya Guides!BV19",
+      "suspicion": "The control-group PHQ-9 mean after treatment is 13.57 in both Cuijpers 2022a and Cuijpers 2022b (SDs 5.47 and 5.51), which could be one trial's figure typed into the other's row. Both feed Method 1.",
+      "why_dismissed": "A coincidence to two decimals is possible for two similar trials, the SDs differ, and there is no source to check against. Not filed; worth a look by someone with the two papers."
+    },
+    {
+      "cells": "HLI data on Kaya Guides!BY34:BY39",
+      "suspicion": "The typed standard errors of the multiple-imputation rows for Heim et al. (6.1, 5.09, 8.24, 2.78, 2.38, 2.37) are two to three times those of the lower-bound rows of the same trial, which were derived from confidence intervals, and might be standard deviations or interval widths.",
+      "why_dismissed": "Cannot be shown from the workbook, and nothing reads column BY."
+    },
+    {
+      "cells": "HLI data on Kaya Guides!AO4:AO45",
+      "suspicion": "Average session time is entered as 30 minutes, while the programme description quoted in Y4 says the three parts of a session 'take altogether 20 minutes on average to read'.",
+      "why_dismissed": "Thirty minutes may include the exercises; nothing reads the column."
+    },
+    {
+      "cells": "HLI data on Kaya Guides!AP16:AP27",
+      "suspicion": "=1.72/AN16 divides the mean number of sessions completed 'among those' who went on to session 1 (60% of the arm, per the cell's note) by the five sessions, and calls it the average completion rate; for the whole arm it would be lower.",
+      "why_dismissed": "A choice about which denominator to report; the cell is read by nothing (the completion figures the model uses are typed separately in Attrition Rates Discount from R)."
+    },
+    {
+      "cells": "HLI data on Kaya Guides!AJ4:AJ15",
+      "suspicion": "The 'Refugees' flag is empty for Cuijpers 2022a, a trial of Syrian refugees, but 'yes' for Buchert et al.",
+      "why_dismissed": "An unfilled flag in a pasted coding sheet; nothing reads it, and the tabs that use the trials type the population themselves."
+    },
+    {
+      "cells": "HLI data on Kaya Guides!BX30, HLI data on Kaya Guides!BX42",
+      "suspicion": "Mechanical lead: numbers typed as formulas (=0.02, =-0.55) among typed values.",
+      "why_dismissed": "Harmless; each equals the midpoint of the interval in its BY formula."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effects WHO Step-by-Step!N39, Effects WHO Step-by-Step!N42",
+      "note": "The raw effect for Li et al. is the trial's Hedges g times the average of two baseline SDs, read from row 4 of the data table ('HLI data on Kaya Guides'!BF4 and BD4, 4.41 and 4.19), which is Cuijpers et al. 2022a. The note on N39 says 'the average of the treatment and control baseline SDs', which reads as this trial's own; those are in row 40 (BD40 = 4.07, BF40 = 4.52). The two averages are 4.30 and 4.295, so nothing moves, and I could not tell whether another trial's SDs were meant; not filed."
+    },
+    {
+      "cells": "Attrition Rates Discount from R!P2:Y3",
+      "note": "Headers that do not match the formulas beneath them. R3 and S3 say 'at 0 mo follow up' but read the 3-month rows of the data table (for example R4 = 'HLI data on Kaya Guides'!BR7), V2 says 'at 3 months' over the 0-month difference T-U, and P2, R2, T2 and W2 say 'Attrition (Non-Responders)' over counts and shares of responders. The cell references themselves are right for every trial: I checked each of the 30 against the follow-up in column BI. Worth checking whether the sign of AD4, which Effects!F9 uses as a discount, is the one intended, given that the columns hold response rates and not attrition rates."
+    },
+    {
+      "cells": "Effects WHO Step-by-Step!X3, Effects WHO Step-by-Step!Z43:Z46",
+      "note": "Inconsistent use of column U (years of effect, Effects!F51 = 1): X3 is =(R3-S3) where every other row has (R-S)*U, and Z43:Z46 multiply by U a second time. No effect while U is 1; X3 would understate the control arm if the duration were changed, though row 3 feeds only AG3."
+    },
+    {
+      "cells": "Effects in SDs WHO Step-by-Step!D11:D14",
+      "note": "Rows 11 to 14 (Heim et al., no effect sizes entered) pair a typed follow-up of 0 in D11 with labels read from the 3-month rows of the data table (row 28), and rows 12 and 14 are the same row twice. Harmless while the rows are empty; relevant if the trial's effect sizes are ever filled in."
+    }
+  ],
+  "feedback": "unit.py is hard to use on a unit like this one: 44 rows of 83 columns, mostly long quoted text, come out at about 160 kB. I read the tab from snapshot/cells with a short read-only script that printed chosen columns side by side; a unit.py option to print only numeric and formula cells, or to truncate text cells, would serve the same purpose. The picker marks this unit as reading no other tab, which is true, but everything worth finding was in the three tabs that read it; a 'read by' list in the picker's or unit.py's output would point the auditor there. A choice the instructions did not cover: for effects-who-step-by-step-ag3-reads-3-month-row a stored number is wrong today but reaches no result; none of the impact sizes says that exactly, and I used 'small' with the basis spelled out. The same choice of 'small' applies to effects-who-step-by-step-i42-post-mean-and-change-transposed.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

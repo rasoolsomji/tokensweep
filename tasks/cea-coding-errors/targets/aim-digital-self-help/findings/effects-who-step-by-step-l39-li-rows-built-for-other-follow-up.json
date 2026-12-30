@@ -1,0 +1,132 @@
+{
+  "id": "effects-who-step-by-step-l39-li-rows-built-for-other-follow-up",
+  "snapshot": "4e8ac80051bb",
+  "unit": "hli-data-on-kaya-guides-r0001-r0047",
+  "category": "wrong-reference",
+  "cells": [
+    "Effects WHO Step-by-Step!N39",
+    "Effects WHO Step-by-Step!L39",
+    "Effects WHO Step-by-Step!N42",
+    "Effects WHO Step-by-Step!L42"
+  ],
+  "claim": "The two estimated rows for Li et al. 2024 are each built from the other follow-up's inputs: row 39, the 3-month row that the model's result uses, takes the trial's effect size at 0 months and the other trials' control-group change at 0 months, and row 42, the 0-month row, takes the 3-month effect size and 3-month changes (one of them from a GAD-7 row).",
+  "evidence": [
+    {
+      "cell": "Effects WHO Step-by-Step!D39",
+      "formula": "='HLI data on Kaya Guides'!C40"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D39",
+      "value": 3
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!N39",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H15*(average('HLI data on Kaya Guides'!BF4,'HLI data on Kaya Guides'!BD4))"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!L39",
+      "formula": "=K39-average(M9,M24,M36)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D9",
+      "value": 0
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D24",
+      "value": 0
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D36",
+      "value": 0
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D42",
+      "value": 0
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!N42",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H16*(average('HLI data on Kaya Guides'!BF4,'HLI data on Kaya Guides'!BD4))"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!L42",
+      "formula": "=K42-average(M12,M21,M35)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D12",
+      "value": 3
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D21",
+      "value": 3
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D35",
+      "value": 3
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!C35",
+      "value": "GAD-7"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!C33",
+      "value": "PHQ-9"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D33",
+      "value": 3
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!D15",
+      "value": 0
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!H15",
+      "value": 0.35
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!D16",
+      "value": 3
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!H16",
+      "value": 0.16
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AJ3",
+      "formula": "=Z12*AC12+Z21*AC21+Z33*AC33+Z39*AC39"
+    },
+    {
+      "cell": "Effects!F7",
+      "formula": "='Effects WHO Step-by-Step'!AJ3"
+    }
+  ],
+  "expected": "Row 39 (3 months) should use the 3-month effect size, 'Effects in SDs WHO Step-by-Step'!H16, and the control-group changes of the three 3-month PHQ-9 rows, M12, M21 and M33. Row 42 (0 months) should use H15 and M9, M24 and M36.",
+  "proposed_fix": [
+    {
+      "cell": "Effects WHO Step-by-Step!N39",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H16*(average('HLI data on Kaya Guides'!BF4,'HLI data on Kaya Guides'!BD4))"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!L39",
+      "formula": "=K39-average(M12,M21,M33)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!N42",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H15*(average('HLI data on Kaya Guides'!BF4,'HLI data on Kaya Guides'!BD4))"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!L42",
+      "formula": "=K42-average(M9,M24,M36)"
+    }
+  ],
+  "explanation": "Reached by following my unit's rows into this tab. Li et al. reported no follow-up PHQ-9 means (the data table's BT40:BW45 are empty), so rows 39 and 42 estimate them, as the notes on I39, L39 and N39 explain: the control arm's follow-up mean is its baseline less the average change seen in the other trials' control arms (column L), and the treatment arm's change is that plus the trial's effect size turned into raw points (column N). The method is the authors' choice and I do not question it. The slip is in which follow-up each row draws on. Column D, which copies the follow-up from the data table, shows 3 months for row 39 and 0 months for row 42 (the data table lists this trial's 3-month rows first), and the summaries in AG3:AJ3 use the rows accordingly: AH3 and AJ3, the 3-month figures, read Z39; AG3 and AI3, the 0-month figures, read Z42. But N39 multiplies 'Effects in SDs WHO Step-by-Step'!H15, the trial's effect at 0 months (0.35; the note on N39 itself says 'the Hedges g at 0 months'), and L39 averages M9, M24 and M36, the three rows whose follow-up is 0. Row 42 does the reverse: N42 uses H16, the 3-month effect (0.16), and L42 averages M12, M21 and M35, rows whose follow-up is 3. So each row holds the estimate for the other follow-up, as if the two rows had been written assuming the order of the first trial in the table (0 months, then 3). In addition the third term of L42, M35, is not a PHQ-9 row at all: row 35 is the GAD-7 row for Heim et al. at 3 months, and the PHQ-9 row is 33 (M33 = 4.1 against M35 = 2.12). The result the model uses is AJ3 (Effects!F7), so it is row 39 that matters: the Li et al. term of the 3-month figure is computed from 0-month data. Today this changes nothing, by an accident of rounding: the lookup in columns Q and S rounds each estimated mean to a whole PHQ-9 point, and the corrected means (5.46 and 6.76) round to the same 5 and 7 as the present ones (4.93 and 7.04). It stops being harmless as soon as either effect size moves, which is why I mark it latent. Innocent explanation considered: that the authors meant row 39 to be the 0-month row. Then D39 and the four summaries are what is wrong, and AJ3 would still be using a 0-month estimate under a 3-month heading; either way the 3-month result takes this trial from the wrong follow-up.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the four proposed formulas: I39 4.928333333 -> 5.458666667, L39 7.043333333 -> 6.756666667, but Z39 stays 0.01394344205, AJ3 stays 0.1252543677 and Results!F15 and F17 are unchanged (the estimated means round to the same whole points). L42 7.416666667 -> 7.043333333, Z42 0.03377766855 -> 0.01394344205, AG3 0.1068400666 -> 0.1036012275 and AI3 0.131847122 -> 0.128608283; no result reads those. Latent effect, changing one typed effect size at a time: with 'Effects in SDs WHO Step-by-Step'!H15 (0 months) set to 0.6 and the workbook as it stands, the 3-month figure moves, AJ3 0.1252543677 -> 0.1284932067 and Results!F15 120.3045601 -> 117.2721266 (-2.52%); with the correction it does not move at all. With H16 (3 months) set to 0.02 and the workbook as it stands, AJ3 and Results!F15 do not move; with the correction AJ3 -> 0.1214769774 and Results!F15 -> 124.0454934 (+3.11%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

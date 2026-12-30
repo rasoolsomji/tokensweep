@@ -1,0 +1,102 @@
+{
+  "id": "effects-f16-weights-sum-below-one",
+  "snapshot": "4e8ac80051bb",
+  "unit": "hli-data-on-kaya-guides-r0001-r0047",
+  "category": "range-error",
+  "cells": [
+    "Effects!F16:F17",
+    "Effects in SDs WHO Step-by-Step!R3:R22"
+  ],
+  "claim": "Effects!F16 and F17 are described as the weighted average effect size of four trials, but the study weights they use were worked out over five trials: the fifth, Heim et al. 2021, has no effect size and is left out of the sums, so the four weights add up to 0.837 and the 'average' is 16.3% too low.",
+  "evidence": [
+    {
+      "cell": "Effects!A17",
+      "value": "Effect Size - SDs, on average (at 3 month follow up)"
+    },
+    {
+      "cell": "Effects!F17",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H4*'Effects in SDs WHO Step-by-Step'!Q4+'Effects in SDs WHO Step-by-Step'!H8*'Effects in SDs WHO Step-by-Step'!Q8+'Effects in SDs WHO Step-by-Step'!H16*'Effects in SDs WHO Step-by-Step'!Q16+'Effects in SDs WHO Step-by-Step'!H20*'Effects in SDs WHO Step-by-Step'!Q20"
+    },
+    {
+      "cell": "Effects!F17",
+      "value": 0.3526588235
+    },
+    {
+      "cell": "Effects!F16",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H3*'Effects in SDs WHO Step-by-Step'!Q3+'Effects in SDs WHO Step-by-Step'!H7*'Effects in SDs WHO Step-by-Step'!Q7+'Effects in SDs WHO Step-by-Step'!H15*'Effects in SDs WHO Step-by-Step'!Q15+'Effects in SDs WHO Step-by-Step'!H19*'Effects in SDs WHO Step-by-Step'!Q19"
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!R3",
+      "formula": "=O3/($O$3+$O$8+$O$11+$O$15+$O$22)"
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q3",
+      "formula": "=R3*0.65+S3*0.35"
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q3",
+      "value": 0.2023529412
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q7",
+      "value": 0.3225
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q11",
+      "value": 0.1630882353
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q15",
+      "value": 0.1188235294
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q19",
+      "value": 0.1932352941
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!A11",
+      "value": "Heim et al. 2021"
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!O11",
+      "value": 138
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!S11",
+      "value": 0.35
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!H11",
+      "value": ""
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!K11",
+      "value": "Had effects but for complete cases. Confused by this, I'm unsure how to proceed, so for now will skip and come back if time."
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AD3",
+      "formula": "=AB3/($AB$3+$AB$15+$AB$27+$AB$39)"
+    }
+  ],
+  "expected": "The weights applied in Effects!F16 and F17 should add up to 1 over the trials that have an effect size: either divide each sum by the total of the four weights it uses, or leave Heim et al. 2021 out of the sample-size denominator in column R and rescale the external-validity weights in column S to the remaining four trials.",
+  "proposed_fix": [
+    {
+      "cell": "Effects!F16",
+      "formula": "=('Effects in SDs WHO Step-by-Step'!H3*'Effects in SDs WHO Step-by-Step'!Q3+'Effects in SDs WHO Step-by-Step'!H7*'Effects in SDs WHO Step-by-Step'!Q7+'Effects in SDs WHO Step-by-Step'!H15*'Effects in SDs WHO Step-by-Step'!Q15+'Effects in SDs WHO Step-by-Step'!H19*'Effects in SDs WHO Step-by-Step'!Q19)/('Effects in SDs WHO Step-by-Step'!Q3+'Effects in SDs WHO Step-by-Step'!Q7+'Effects in SDs WHO Step-by-Step'!Q15+'Effects in SDs WHO Step-by-Step'!Q19)"
+    },
+    {
+      "cell": "Effects!F17",
+      "formula": "=('Effects in SDs WHO Step-by-Step'!H4*'Effects in SDs WHO Step-by-Step'!Q4+'Effects in SDs WHO Step-by-Step'!H8*'Effects in SDs WHO Step-by-Step'!Q8+'Effects in SDs WHO Step-by-Step'!H16*'Effects in SDs WHO Step-by-Step'!Q16+'Effects in SDs WHO Step-by-Step'!H20*'Effects in SDs WHO Step-by-Step'!Q20)/('Effects in SDs WHO Step-by-Step'!Q4+'Effects in SDs WHO Step-by-Step'!Q8+'Effects in SDs WHO Step-by-Step'!Q16+'Effects in SDs WHO Step-by-Step'!Q20)"
+    }
+  ],
+  "explanation": "I came to this by following the rows of my unit (the trial data table) into the tabs that read them. 'Effects in SDs WHO Step-by-Step' lists five trials and gives each a weight in column Q: 65% of its share of the total sample (column R) plus 35% of a typed external-validity weight (column S). The sample shares divide by $O$3+$O$8+$O$11+$O$15+$O$22, the sample sizes of all five trials, and the typed weights in column S (0.1, 0.35, 0.35, 0.1, 0.1) also add up to 1 over all five. So column Q adds up to 1 over five trials: 0.2024 (Cuijpers 2022a), 0.3225 (Cuijpers 2022b), 0.1631 (Heim 2021), 0.1188 (Li 2024) and 0.1932 (Buchert 2024). But Heim et al. 2021 has no effect size: H11:H14 are empty and K11 says 'Had effects but for complete cases. Confused by this, I'm unsure how to proceed, so for now will skip and come back if time.' Effects!F16 and F17 accordingly take only four terms each (rows 3, 7, 15, 19 for the post-treatment figure and rows 4, 8, 16, 20 for the 3-month one), and their description in column B says 'Took the average SDs ... of each WHO Step by Step study (4 RCTs). Each effect size was multiplied by a weight based on sample size and how similar it is to our TOC'. The four weights used add up to 0.8369, not 1, so the result is not an average of the four effect sizes: it is what the average would be if Heim et al. had been included with an effect of exactly zero. The 3-month effect sizes are 0.61, 0.52, 0.16 and 0.22; F17 comes out at 0.353 where the weighted average with these same weights is 0.421. Method 1 on the sister tab shows the intended construction: there the sample-size denominator ('Effects WHO Step-by-Step'!AD3) names exactly the four trials that enter the result, and the typed weights 0.15, 0.35, 0.35, 0.15 add up to 1 over those four. Innocent explanation considered: that counting the skipped trial as zero is a deliberate conservative choice. Nothing says so; the note in K11 describes the trial as put aside for lack of time, not as showing no effect (it says the trial 'had effects'), and the description of F16 and F17 speaks of an average of four RCTs. F17 feeds F19, F20 and F14, the Method 2 effect per person, which is half of the model's best-guess result. The proposed fix divides by the weights actually used; the alternative in 'expected' (four-trial denominators, column S rescaled) gives 0.4225 for F17 by my arithmetic, almost the same.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with Effects!F16 and F17 each divided by the sum of the four weights they use: Effects!F16 0.4121367647 -> 0.4924494816, F17 0.3526588235 -> 0.4213811281, F14 0.4424620505 -> 0.5286842284 (all +19.5%). Results!F16 (cost per DALY, Method 2) 81.61191732 -> 68.30197375 (-16.3%); Results!F17 (average of the two methods) 97.25096175 -> 87.13419134 (-10.4%); Results!F20 (cost per WELLBY) 25.45836695 -> 22.80999773 (-10.4%); every country column of Results!G17:Q17 falls by the same 10.4%, for example India 92.78828277 -> 83.13575352. Results!F15 and F18 (Method 1) are unchanged. Lower is better in this model, so the correction makes the programme look more cost-effective."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
