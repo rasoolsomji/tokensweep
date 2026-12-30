@@ -16,7 +16,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | latent | `Summary CEA!B46:C46` | [The summary divides by a literal 335 per $100,000 and stops tracking the main cost-effectiveness estimates when the GiveDirectly benchmark is updated.](#summary-cea-b46-fixed-cash-benchmark) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Treatment effects!C20` | [C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.](#treatment-effects-c20-fixed-test-performance) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | none | `Main CEA!A126` | [A126 attributes the entire first benefit share to stillbirths even though the numerator values both stillbirths and miscarriages.](#main-cea-a126-miscarriages-omitted-from-label) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Summary CEA!A14, Summary CEA!A18` | [Both summary treatment rates are labelled as shares of women screened, but the rates refer to women who test positive.](#summary-cea-a14-positive-test-denominator) | 0 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Summary CEA!A14, Summary CEA!A18` | [Both summary treatment rates are labelled as shares of women screened, but the rates refer to women who test positive.](#summary-cea-a14-positive-test-denominator) | 1 confirm, 0 refute, 0 unclear |
 
 ---
 
@@ -240,7 +240,7 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 ### summary-cea-a14-positive-test-denominator
 
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Summary CEA!A14, Summary CEA!A18`
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Summary CEA!A14, Summary CEA!A18`
 
 **Claim.** Both summary treatment rates are labelled as shares of women screened, but the rates refer to women who test positive.
 
@@ -266,4 +266,6 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Changing the labels in recalc.py kept annual incremental treatments at 3483.738638 and 3719.790626, B46:C46 at 30.273944 and 27.9827803, and B52 at 29.04817878. No formula uses those labels.
 
 **Proposed fix.** `Summary CEA!A14` → `Treatment rate among women who test positive`; `Summary CEA!A18` → `Treatment rate among women who test positive`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot before reading any other review. Summary CEA!A14 and A18 are both labelled 'Treatment rate among women screened'; B14:C14 are ='Main CEA'!C24 (0.7 and 0.6) and B18:C18 are ='Main CEA'!C25 (0.45 and 0.443). The rows they copy are labelled 'Treatment rate among those who test positive - intervention' and '... - counterfactual', and the notes there (a guess at the treatment rate; Cameroon's syphilis treatment coverage of 63.7%, 51.1%, 34.6% and 27.8% by year) are about the share of positive women who get treated. The formulas agree with the Main CEA labels, not the summary's: Summary CEA!B23 is =B10*(B22*B14+B21*(B14-B18)), which multiplies the rates by the prevalence of active syphilis in B10, exactly as Main CEA rows 51 and 62 do (=C$24*C$28*C50, =C$25*C$28*C61). Read as its label says, 70% of all women screened would be treated, and multiplying that by a 3% prevalence would make no sense; read as the source rows say, the treated share of screened women is 0.7 x 0.03 = 2.1%. So the calculation is right and the label names a different denominator, one that differs by a factor of 33 in Zambia and 22 in Cameroon (one over the prevalence). Looked for an innocent reading: 'among women screened' could be shorthand for 'among screened women who test positive', but nothing on the tab says so (the summary has no notes), the neighbouring labels are exact about their denominators (row 10 'Prevalence of active syphilis among ANC attendees', row 13 'Average screening rate over 10 years'), and the summary is the tab a reader goes to instead of Main CEA. This is more than an imprecise tag: it would mislead a reader about what the 70% and 45% are. I checked that the summary's result still matches the main model, so only the labels are at fault. The proposed wording is right. Category label-mismatch and impact none, as filed.
 
