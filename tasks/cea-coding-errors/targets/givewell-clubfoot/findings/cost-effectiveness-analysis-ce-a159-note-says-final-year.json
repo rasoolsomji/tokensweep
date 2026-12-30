@@ -1,0 +1,93 @@
+{
+  "id": "cost-effectiveness-analysis-ce-a159-note-says-final-year",
+  "snapshot": "789a52b44bda",
+  "unit": "cost-effectiveness-analysis-ce-r0157-r0196",
+  "category": "label-mismatch",
+  "cells": [
+    "Cost-effectiveness analysis (CE!A159",
+    "Intraorg funging adjustment - P!C14",
+    "No leveraging_Cost-effectivenes!A159",
+    "No funging_Cost-effectiveness a!A159",
+    "Sensitivity Analyses - counterf!A160"
+  ],
+  "claim": "The note on A159 says the 70% adjustment in row 159 compares the cost per child of a programme at scale 'in the final year of the 5-year grant period' with the first year, and the column it comes from ('Intraorg funging adjustment - P'!C14) is headed 'Final year of grant', but that column uses the average cost per child over the whole grant period ($424), not the final year's ($380); with the final year the adjustment would be 64%, not 71%.",
+  "evidence": [
+    {
+      "cell": "Cost-effectiveness analysis (CE!A159",
+      "value": "NGO unrestricted funding"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B159",
+      "formula": "=B148*B114*'Intraorg funging adjustment - P'!$B$11"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B11",
+      "formula": "=B17/C17"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B11",
+      "value": 0.7098936421
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B14",
+      "value": "Year 1 of grant"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!C14",
+      "value": "Final year of grant"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!C16",
+      "formula": "=B9"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!A9",
+      "value": "Cost per child treated - whole grant period"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B9",
+      "formula": "='Children treated by country'!G8"
+    },
+    {
+      "cell": "Children treated by country!G3",
+      "value": "Total - Grant Period"
+    },
+    {
+      "cell": "Children treated by country!G8",
+      "value": 423.6891867
+    },
+    {
+      "cell": "Children treated by country!F3",
+      "value": "2028 / Exit year"
+    },
+    {
+      "cell": "Children treated by country!F8",
+      "value": 379.8308211
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!C17",
+      "value": 8.687098643
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B115",
+      "value": 8.687834057
+    }
+  ],
+  "expected": "The note on A159 (and the copies of it in the other model tabs) and the header in 'Intraorg funging adjustment - P'!C14 should describe the comparison the cells make: year 1 of the grant against the average over the whole grant period, as the label on A9 and the note on A11 of that tab already do.",
+  "proposed_fix": [
+    {
+      "cell": "Intraorg funging adjustment - P!C14",
+      "value": "Whole grant period"
+    }
+  ],
+  "explanation": "Row 159 values the NGO's own funding in scenario 2 at B114 times 'Intraorg funging adjustment - P'!B11, which is 71%: the cost-effectiveness of a smaller Philippines programme relative to the expanded one. The note on A159 explains it: 'this calculation assumes that programs funded under the counterfactual would have lower coverage and thus be less cost effective. The adjustment (70%) is benchmarked off of the difference in cost per child treated by a program operating at scale (in the final year of the 5-year grant period) versus a program not operating at scale (1st year of grant period).' In the tab it points to, B11 is =B17/C17, the results of two runs of the model that differ in cost per child: column B, headed 'Year 1 of grant', uses B8 ($597, 'Children treated by country'!B8), and column C, headed 'Final year of grant', uses B9. But B9 is labelled 'Cost per child treated - whole grant period' and reads 'Children treated by country'!G8, the column headed 'Total - Grant Period': $424, the same figure as the main model's B7. The final year is column F there ('2028 / Exit year'), $380. So the header on C14 and the parenthesis in the note on A159 say one thing and the cells do another. Which side is out of date? Everything else agrees with the cells: the label on A9, the remark beside it, the note on A11 of that tab ('we compare initial cost-effectiveness for the Philippines using MiracleFeet's year 1 cost per child treated vs. the average cost per child treated over the GiveWell grant period'), the 70% quoted in the A159 note itself (the cells give 71%; the final year would give 64%), and the fact that C17 reproduces the main model's whole-grant-period result for the Philippines (8.687 against B115 = 8.688). So I take the wording 'final year' to be the slip, in the header and in the note, and I am not proposing to change the number. I file it at medium confidence because the other reading cannot be excluded from the workbook alone ('a program operating at scale' does describe the final year better than the average), and it would change the result: the effect is given below. The same note is on A159 of the 'No leveraging' and 'No funging' tabs and on A160 of 'Sensitivity Analyses - counterf'. Another agent left the header as a lead for whoever audits that tab; I came to it from the note in my own rows.",
+  "impact": {
+    "size": "none",
+    "basis": "On the reading taken here only the note and the header change, and no number moves. For information, the other reading (the cells should use the final year): recalc.py with 'Intraorg funging adjustment - P'!C16 set to ='Children treated by country'!F8 gives B11 0.7098936421 -> 0.636408701, 'Cost-effectiveness analysis (CE'!B159 26096.08219 -> 23394.73519, B191 9.096766022 -> 9.40531233 (+3.39%), C191 +0.77%, D191 +0.78%, E191 8.104560541 -> 8.27486853 (+2.10%), I191 8.610798504 -> 8.791132374 (+2.09%), Simple CEA!B22 8.402046949 -> 8.55213743 (+1.79%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

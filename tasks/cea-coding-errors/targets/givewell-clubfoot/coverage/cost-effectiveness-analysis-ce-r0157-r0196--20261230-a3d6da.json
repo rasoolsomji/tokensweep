@@ -1,0 +1,59 @@
+{
+  "unit": "cost-effectiveness-analysis-ce-r0157-r0196",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Read every row of the unit, and rows 106 to 156 above it, which hold the inputs of the leverage and funging block. Worked each scenario through algebraically from the funding changes (rows 144 to 151) to the result (rows 181 to 184) and checked it against the stored values: scenario 3 reduces to total value less the counterfactual value of the government's costs (B183 = B113 - B121*B129), scenario 1 to B120*B129, scenario 2 to the expression the labels describe, with the Philippines' own-funded share (B139, read from 'Intraorg funging adjustment - P'!H5; B148 equals that tab's H3) and the 71% adjustment in row 159. Checked the sign and the row read by every line of rows 158 to 173, the pattern of rows 176 to 178 across all columns, the order of rows 181:183 against the probabilities 133:135 in row 184, and the totals in E, I and R of rows 188 to 191 (I188 sums F:H, R188 and R189 take the Philippines and Cote d'Ivoire). Rows 192 to 196: followed each reference to its label (rows 6, 47, 49, 68, 71, 115). Listed every formula in other tabs that reads rows 157 to 196: only row 191, B:E, read by row 198 of the two 'No' tabs and rows 199 and 202 of the sensitivity tabs, each in its own column; followed those into Simple CEA rows 19 and 20. Ran whence.py on B73 (0.00335, matches the 2022 top charities analysis, GiveDirectly!B87, after rounding) and compared the 0.0056 in row 129 with 'Value of counterfactual spendin'!B16 of the same workbook (0.00564, rounded). Followed the row 159 adjustment into the Philippines funging tab and recomputed it with the final-year cost per child. Then pulled, ran unit.py --leads and pick.py --existing.",
+  "not_checked": "The copies of these rows in the four other model tabs, beyond what the review needed. 'Intraorg funging - Whole portfo'!C5 (behind row 130) and the rest of the Philippines funging tab were read only as far as the cells rows 139 and 159 use. The probabilities in rows 133 and 134 and the 0.8 in C139:D139 are subjective guesses and were checked against their notes only.",
+  "findings": [
+    "cost-effectiveness-analysis-ce-r191-cash-benchmark-typed",
+    "cost-effectiveness-analysis-ce-a159-note-says-final-year"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!B167:O167, Cost-effectiveness analysis (CE!B173:O173, Cost-effectiveness analysis (CE!C176:O176, Cost-effectiveness analysis (CE!C178:O178",
+      "suspicion": "The NGO lines of scenarios 1 and 3 have the wrong sign, row 173 reads a value row, and the totals leave them out in most columns.",
+      "why_dismissed": "Real, but already filed as sensitivity-analyses-intraorg-b174-ngo-line-reads-value-row, which names these cells. I wrote a review of it with recalc.py figures for the main model instead of filing again."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!C192:D192",
+      "suspicion": "Leverage and funging raise cost-effectiveness for Chad and Cote d'Ivoire by 13% to 15%, where one expects a reduction.",
+      "why_dismissed": "It follows from the design: row 115 divides value by NGO plus government cost, row 189 by NGO cost alone after charging the government's cost at its counterfactual value (0.0056 against 0.020 to 0.023 per dollar). With an 80% chance that nobody else would act, that nets out positive."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B159:O159",
+      "suspicion": "The 71% adjustment is worked out for the Philippines and applied to Chad and Cote d'Ivoire as well, and to the at-scale columns.",
+      "why_dismissed": "The note on A159 presents it as a benchmark for programmes funded under the counterfactual in general; a modelling choice."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!F139, Cost-effectiveness analysis (CE!J139, Cost-effectiveness analysis (CE!M139",
+      "suspicion": "The at-scale columns take the Philippines' own-funded share as the average over 2024 to 2028 (54%) although they model the final year (47%).",
+      "why_dismissed": "No label says which year the share is for in those columns; a modelling choice, and the README notes that the at-scale columns have their own inputs."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B129:O129",
+      "suspicion": "0.0056 is typed inside a formula in every column.",
+      "why_dismissed": "It matches the cited analysis after rounding (0.00564), which the task says not to report; the difference is 0.7% of a small term."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!E158:E184, Cost-effectiveness analysis (CE!I158:I184",
+      "suspicion": "Mechanical lead: the total columns are empty through the block.",
+      "why_dismissed": "Deliberate in this tab: rows 188 and 189 build the totals by adding the countries, as the README says."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B192:O196",
+      "suspicion": "Mechanical lead: rows 192 to 196 are read by nothing.",
+      "why_dismissed": "They are intuition checks for the reader; each reads the rows its label names."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "No leveraging_Cost-effectivenes!B198:E198, No funging_Cost-effectiveness a!B198:E198",
+      "note": "Seen while following what reads row 191, not audited: Simple CEA multiplies the two factors from these rows (B19 and B20) together with the other adjustments, and its note on B22 calls that a rough approximation. I did not check that each copy differs from the main model only in the rows the README names (row 10; rows 133 to 135); a stray difference elsewhere would pass straight into the two factors."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: I had seen a summary of the one finding on these rows before auditing them (it was reported in the session that started me), so my review of it says it is a re-derivation and not a blind repeat find. On the note finding: TASK.md's rule for a value that contradicts its note assumes one note and one value; here two descriptions say 'final year' and three things (a label, a note, the quoted 70%) agree with the cells. I filed it as label-mismatch with impact none and gave the effect of the other reading in the basis, which seemed the cautious choice; a line in TASK.md for 'descriptions that disagree with each other' would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
