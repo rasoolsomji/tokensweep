@@ -1,0 +1,72 @@
+{
+  "unit": "cea-ghg-r0001-r0053",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Rows 12 to 33 (costs): compared each cell with the same row of CEA-Health (one row lower there); B12:B14, B19, B28:B32 and B49 are links to the matching CEA-Health cells, B20:B24, B27 and B33 hold the same formulas as CEA-Health rows 21 to 25, 28 and 34, and B22 looks up column D of Country data (the multiplication factor) on this tab's own B4. Listed every CEA-GHG cell that reads CEA-Health (47 plain links, and two formulas that divide a CEA-Health figure) and every typed number in column B of both tabs, to see which shared inputs are typed twice. Rows 37 to 53 (effect inputs): ran trace.py on every input to see what reads it; B37 is read by the three GWP switches (B78, B98, B110), B40 by B61, B41 by B76, B42 by B109, B43 by B77, B48 by B62, B79 and B275, B49 by the three discounting formulas and B200, B52 and B53 by B78; B45, B47 and I47:J47 are read by nothing. Checked B42 = (CEA-Health!B78/CEA-Health!B76)/1000 by hand (515.07 kg / 11.5% = 4.48 t) and that it is consistent with B95; checked B41 against CEA-Health!B66/B67 (450 kg / 9% = 5.0 t). Checked the uncertainty columns I to L of rows 12 to 14, 18, 47 to 49. Measured the typed copies with recalc.py (six runs) and the corrected I48. Then git pull, unit.py --leads (one lead, on B45) and pick.py --existing on the cells concerned (nothing filed).",
+  "not_checked": "No typed value was checked against its source: the Brooks trial tables (B18, B40, B41, B47, B48), the factsheets behind B43 and the ICCT summary behind B52 and B53 are not in the repository, and the target has no sources folder. The reviewer-notes figures in F40:G43 (23,300 t PM2.5 and so on) are read by nothing and I could not tell what they describe. Rows below 53 were read only as far as needed to see what uses the unit's inputs.",
+  "findings": [
+    "cea-ghg-b18-cost-and-reach-typed-not-linked",
+    "cea-ghg-i48-minimum-above-estimate"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-GHG!B45",
+      "suspicion": "Lead left by another agent, and a mechanical lead: the typed black carbon conversion factor (460) is read by nothing.",
+      "why_dismissed": "Tested and true: B78 takes the factor from B52 or B53 according to the switch in B37, and B53 holds the same 460. Rows 51 to 53 replaced this cell when the 20-year option was added. It is a leftover duplicate with nothing to correct in it; changing it changes nothing and changing B53 does what a reader expects. Not filed."
+    },
+    {
+      "cells": "CEA-GHG!B47, CEA-GHG!I47:J47",
+      "suspicion": "Mechanical lead: the CO2 reduction input and its range are read by nothing.",
+      "why_dismissed": "Real, and already filed as cea-ghg-b62-co2-reduction-reads-pm25-row (B62 reads B48). I knew of that finding before starting, so I did not write a repeat-find review."
+    },
+    {
+      "cells": "CEA-GHG!B12:B13",
+      "suspicion": "Nothing on this tab reads the first-year and ongoing fixed costs shown in B12 and B13.",
+      "why_dismissed": "The tab's timing block reads CEA-Health directly (B173 ='CEA-Health'!B163, which is =B$13 there, and B32 ='CEA-Health'!B33), and B12:B13 are themselves links to the same CEA-Health cells, so the displayed copies can never disagree with what is used."
+    },
+    {
+      "cells": "CEA-GHG!B28:B31",
+      "suspicion": "Mechanical lead: four formulas read empty cells of CEA-Health.",
+      "why_dismissed": "The rows are blank or headings in both tabs; the links were filled down a block and return nothing. Harmless."
+    },
+    {
+      "cells": "CEA-GHG!D48",
+      "suspicion": "The description of the PM2.5 reduction says 'percentage reduction in tons of CO2 for the season'.",
+      "why_dismissed": "A description copied from row 47; the label in A48 and the source in E48 (Table S13) are right, so a reader is not misled about the number. Mentioned in the I48 finding, not filed on its own."
+    },
+    {
+      "cells": "CEA-GHG!B275",
+      "suspicion": "The 'DALY equivalent' line of the optional government-cost section multiplies consumption doublings by B$48, the PM2.5 reduction (CEA-Health has #REF! in the same place).",
+      "why_dismissed": "The section is unfilled (population and GDP are empty, every cell is #DIV/0!) and the README says it was left unused; B276, the line the model would read, is a typed 0. A wrong reference in a section with no inputs is not worth a reader's time; noted here in case the section is ever filled in."
+    },
+    {
+      "cells": "CEA-GHG!B49",
+      "suspicion": "The label says '1.5% for health, 4% for income/other' and the tab uses the health tab's 1.4% for tons of CO2.",
+      "why_dismissed": "A choice of discount rate, not a mechanical slip; the link reads the cell its label names."
+    },
+    {
+      "cells": "CEA-GHG!K27, CEA-GHG!K33, CEA-GHG!L18",
+      "suspicion": "#REF! in the uncertainty column of the cost total, and a midpoint of 0 beside a 486 estimate.",
+      "why_dismissed": "The README lists the #REF! cells of the optional uncertainty section as known; row 18 has no range entered, so its midpoint formula returns 0 and its draw returns the estimate."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA-GHG!A98",
+      "note": "For whoever audits rows 54 to 98: the label says the result depends 'on input in cell B39', but the switch is B37 (B39 is the heading 'Key assumptions / data'). An earlier audit noted the same; nobody has filed it."
+    },
+    {
+      "cells": "CEA-GHG!B70, CEA-GHG!B87, CEA-GHG!B97, CEA-GHG!B119",
+      "note": "The number of years that the impact lasts is typed four times in this tab (5 each) and once in CEA-Health (B109 = 5). I left these out of the typed-copies finding because each effect has its own row in the template, but if one is revised and the others are not, the three effects added in B127 will cover different periods."
+    },
+    {
+      "cells": "CEA-GHG!I47:J47",
+      "note": "The interval 0.04 to 0.14 sits on the CO2 reduction (Table S12), while CEA-Health's description gives '4 to 14%' as the interval of the PM2.5 reduction (Table S13). Either both intervals are the same or the PM2.5 interval was entered one row too high; the paper is not in the repository. Nothing reads the cells."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. (1) impact.size for the I48 finding: a stored number is wrong today but no output can read it; neither 'none' (no number changes) nor 'latent' (nothing changes today) describes that, so I used 'small' and said so in the basis, as earlier records in this session did. (2) The typed-copies finding is a judgement about where 'will drift' ends and 'merely untidy' begins; I limited it to the three inputs that must be equal in both models and gave it medium confidence. A tool suggestion: for a tab that mirrors another, a command listing 'cells typed here that are linked in the rows around them' would find this pattern directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
