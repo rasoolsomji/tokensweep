@@ -1,0 +1,62 @@
+{
+  "unit": "sensitivity-analyses-intraorg-r0158-r0203",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Read every row of the unit. Because the tab is described (note on A1, README) as a duplicate of the main model apart from one row, I compared the formula text of every cell in B:E of rows 100 to 203 with the main model one row up, after shifting row numbers by one, and the values of rows 1 to 157: the only difference in formulas is row 160 (=B149*B115 here, =B148*B114*'Intraorg funging adjustment - P'!$B$11 in the main model), which is the change the tab exists to make; E114 is worked through in column E where the main model sums the countries, with the same value; no typed value in B:D differs. Then checked each formula in rows 159 to 197 against its label and the rows it reads (funding rows 145 to 152, value per dollar rows 115, 130 and 131, probabilities 134 to 136), the signs in each scenario, and the totals in rows 177 to 179, 182 to 185 and 189 to 193 including column E. Rows 202 and 203: confirmed row 202 reads the main model's result row 191 for the same column and row 203 this tab's row 192, and that recalc.py reproduces the stored values (9.10, 6.77, 7.72, 8.10 against 7.88, 6.56, 7.49, 7.43). Searched snapshot/cells for readers of this tab: none. Compared the same rows in the 'counterf', 'No leveraging' and 'No funging' copies. Ran unit.py --leads (no leads, no findings on the target at all) and pick.py --existing on the cells concerned.",
+  "not_checked": "There are no typed numbers in rows 158 to 203. The inputs the unit reads from rows 1 to 157 of this tab (probabilities, the 80% and 54% shares, the value per dollar figures) were compared with the main model only, not checked against their sources: they belong to the units above. I read 'Intraorg funging adjustment - P' rows 1 to 20 but did not audit it.",
+  "findings": [
+    "sensitivity-analyses-intraorg-b174-ngo-line-reads-value-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Sensitivity Analyses - intraorg!A1",
+      "suspicion": "The note on A1 says the sheet duplicates the main model 'aside from row 159', but in this tab the changed row is 160 (row 159 here is the government line).",
+      "why_dismissed": "The note on A1 of the 'counterf' sensitivity tab names its changed row the same way ('row 17', which is row 18 there), so both notes give the main model's row number, either on purpose or because a header row was added to both later. The changed row carries its own note (A160). Too slight to file."
+    },
+    {
+      "cells": "Sensitivity Analyses - intraorg!B160:D160",
+      "suspicion": "The row differs from the main model's.",
+      "why_dismissed": "This is the purpose of the tab: the note on A160 says the adjustment for a less cost-effective smaller programme is left out here."
+    },
+    {
+      "cells": "Sensitivity Analyses - intraorg!B192:E192",
+      "suspicion": "Removing an adjustment lowers cost-effectiveness (9.10 to 7.88 for the Philippines), which looked backwards.",
+      "why_dismissed": "It is the right direction: if the programme the NGO would fund anyway is as cost-effective as the funded one, more value is displaced, so the grant's net value is smaller."
+    },
+    {
+      "cells": "Sensitivity Analyses - intraorg!E189:E193",
+      "suspicion": "Column E mixes a sum of the countries (row 189) with ratios worked through in column E (rows 190 to 193).",
+      "why_dismissed": "E190 divides the summed value by the summed NGO cost E121 and E116 is the three-country figure worked through in column E, equal to the main model's E115 to every digit; the README describes this construction for the copies."
+    },
+    {
+      "cells": "Sensitivity Analyses - intraorg!B189:D189",
+      "suspicion": "Mechanical lead: row 189 reads row 185 under a different label, and the formula changes in column E.",
+      "why_dismissed": "Row 185 'Overall' is the probability-weighted net value, which is what row 189's label describes; E is the sum over the three countries."
+    },
+    {
+      "cells": "Sensitivity Analyses - intraorg!B193:E197, Sensitivity Analyses - intraorg!B202:E203",
+      "suspicion": "Mechanical lead: results that nothing reads.",
+      "why_dismissed": "They are the tab's reported results and intuition checks; no other tab is meant to read them."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!C159:O159",
+      "suspicion": "The main model applies the Philippines benchmark 'Intraorg funging adjustment - P'!$B$11 (71%) to Chad, Cote d'Ivoire and the at-scale columns as well.",
+      "why_dismissed": "The note on A159 of the main model describes one benchmark adjustment of 70% without limiting it to the Philippines; applying it to all countries reads as a modelling choice. Outside my unit."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Intraorg funging adjustment - P!C14, Intraorg funging adjustment - P!C16",
+      "note": "Read while following row 160, not audited: the column header C14 says 'Final year of grant' and the main model's note on A159 says the 70% benchmark compares a programme at scale 'in the final year of the 5-year grant period' with year 1, but C16 is =B9, labelled 'Cost per child treated - whole grant period' ('Children treated by country'!G8, $424), and the note on A11 says 'average cost per child treated over the GiveWell grant period'. Either the header and the main model's note are imprecise or C16 was meant to read the final year's cost per child. Whoever audits this tab should check which, and what B11 (0.71) becomes with the final-year figure."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B167:O167, Cost-effectiveness analysis (CE!B173:O173, Cost-effectiveness analysis (CE!C176:O176, Cost-effectiveness analysis (CE!C178:O178",
+      "note": "The finding filed from this unit (sensitivity-analyses-intraorg-b174-ngo-line-reads-value-row) names these main-model cells; the same formulas are in rows 167, 173, 176 and 178 of the 'No leveraging' and 'No funging' tabs and rows 168, 174, 177 and 179 of 'Sensitivity Analyses - counterf'. Whoever audits those rows can review that finding instead of filing again."
+    }
+  ],
+  "feedback": "The task says 'latent' needs a plausible input to change and 'none' that no number can ever change. The slip filed here sits between the two: numbers would change, but only if inputs that are zero by a scenario's definition were made non-zero. I marked it latent and said so in the basis; a size for 'formula wrong, but only reachable through an input that should stay fixed' would be clearer. For a tab that is a copy of another with a row offset, a tool that diffs two tabs' formulas after shifting row numbers would replace the script I wrote for it (compare.py compares values of two ranges, not shifted formula text).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
