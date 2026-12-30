@@ -1,0 +1,89 @@
+{
+  "id": "leveragefunging-b121-cash-benchmark-typed",
+  "snapshot": "2b1cfde27e35",
+  "unit": "leveragefunging-r0047-r0108",
+  "category": "hardcoded-value",
+  "cells": [
+    "LeverageFunging!B121:C121",
+    "LeverageFunging!B123"
+  ],
+  "claim": "The final results divide by a typed 0.00335 where the model has an input for the value of cash transfers, 'CEA Main'!B63:C63, which every result before leverage and funging reads; changing the input moves the results before the adjustment but not the headline result CEA Main!C68, which copies LeverageFunging!B123.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!B121",
+      "formula": "=B119/0.00335"
+    },
+    {
+      "cell": "LeverageFunging!C121",
+      "formula": "=C119/0.00335"
+    },
+    {
+      "cell": "LeverageFunging!B123",
+      "formula": "=sum(B118:C118)/sum(B21:C21)/0.00335"
+    },
+    {
+      "cell": "CEA Main!A63",
+      "value": "Units of value generated per dollar spent on GiveDirectly's cash transfer program"
+    },
+    {
+      "cell": "CEA Main!B63",
+      "value": 0.00335
+    },
+    {
+      "cell": "CEA Main!C63",
+      "value": 0.00335
+    },
+    {
+      "cell": "CEA Main!C64",
+      "formula": "=C62/C63"
+    },
+    {
+      "cell": "CEA Main!C65",
+      "formula": "=sum(B45:C45)/sum(B53:C53)/C63"
+    },
+    {
+      "cell": "CEA Main!C68",
+      "formula": "=LeverageFunging!B123"
+    },
+    {
+      "cell": "CEA Main!C69",
+      "formula": "=(C68-C65)/C65"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "CEA Main!B60",
+      "value": 0.00344
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "CEA Main!C61",
+      "formula": "=C59/0.00344"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Leveragefunging!B119",
+      "formula": "=B117/0.00344"
+    }
+  ],
+  "expected": "LeverageFunging!B121:C121 and B123 should divide by 'CEA Main'!B63 and C63, as rows 64, 65, 75 and 77 of CEA Main do.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!B121:C121",
+      "formula": "=B119/'CEA Main'!B63"
+    },
+    {
+      "cell": "LeverageFunging!B123",
+      "formula": "=sum(B118:C118)/sum(B21:C21)/'CEA Main'!C63"
+    }
+  ],
+  "explanation": "I came to these cells by following what reads the unit: rows 105 to 108 feed rows 112 to 118, and rows 121 and 123 turn the total into multiples of cash, which CEA Main!B67:C67 and the headline C68 copy. CEA Main holds the cash benchmark as an input in B63:C63 (0.00335, noted 'From our 2023 cost-effectiveness analysis'), and every other multiple in the model is built on it: CEA Main rows 64 and 65 (before leverage and funging), rows 75 and 77 (the wider result C77) and Simple CEA!G22:H22. Only the three cells here type the number into the formula. The two halves therefore cannot move together: C69, the percentage change in cost-effectiveness due to leverage and funging, compares C68 (typed benchmark) with C65 (input). The 2021 version of the model (sources/1VGE6PqqxZ) typed the benchmark everywhere, 0.00344 both in CEA Main!C61 and in this tab. When the figure was updated, CEA Main was rewired to read its input and these three formulas were edited by hand to 0.00335 instead, which is how they came to be left out. The values agree today, so nothing is wrong yet. Innocent reading considered: that the tab is meant to stand alone. It reads CEA Main in a dozen other places (rows 1, 10 to 14, 19 to 27), there is no note on the typed figure (the notes on A121 and A123 explain what 'x cash' means and link the same analysis the input cites), and Simple CEA, which restates this result, takes the benchmark from the input and so stops agreeing with it when the input changes.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Fix alone: CEA Main!B67, C67, C68 and C69 unchanged. 'CEA Main'!B63:C63 set to 0.0034, workbook as it stands: CEA Main!C65 10.80346643 -> 10.64459193 (-1.47%), C77 11.98477005 -> 11.80852343 (-1.47%), Simple CEA!F38 9.264793619 -> 9.128546654, while CEA Main!B67 5.375393934, C67 10.33784163 and C68 9.264793619 do not move, and C69 goes from -0.1424239918 to -0.1296243499 although nothing about leverage or funging changed. Same input with the fix: CEA Main!C68 -> 9.128546654 (-1.47%), equal to Simple CEA!F38; B67 -> 5.296344024, C67 -> 10.18581455; C69 stays at -0.1424239918."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
