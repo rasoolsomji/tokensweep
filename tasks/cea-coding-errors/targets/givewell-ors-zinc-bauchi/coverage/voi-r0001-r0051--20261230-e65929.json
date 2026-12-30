@@ -1,0 +1,60 @@
+{
+  "unit": "voi-r0001-r0051",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "Read every row of the unit and the full text of the notes in column F. Rows 3 to 5: checked the sum, and traced B5 and row 25 into CEA (B32 and C32 'Total cost of all support', C4 'Total <5 population') with trace.py. Rows 8 to 11: weights in row 9 sum to 1; ran whence.py on B10 (0.00335 is the top-charities figure 0.00335453 rounded). Rows 18 to 22: ran whence.py (no source holds them) and compared them by hand with VOI_assumptions!C3:F3 and with the sum of G3:T3; all five agree to every stored digit after dividing by a million. Rows 24 to 29: checked units (millions of children times dollars per child) and followed row 25 on to its other reader, VOI_Priors_CEA row 30. Rows 33 to 41: checked that row 34 and row 36 use the flag row for their own bar in each column (11, 12, 13), that they sum to 1, and that the three scenario probabilities sum to 1 (algebraically and in the values). Rows 44 to 51: compared the typed ranges in row 45 with the flags in VOI_Priors rows 11 to 13 column by column, checked the units in row 49 and the arguments of pv in row 51, and wrote out the expected change in funding two ways to test rows 39, 44 and 50 together. Read rows 53 to 89 of the tab and the tabs Simple VOI, VOI_Priors and VOI3 (hidden, an earlier layout) for comparison. Ran recalc.py for each suspicion. Then ran unit.py --leads and tested both leads left for these rows.",
+  "not_checked": "The typed budget figures in row 4 (0.775 + 2.5965) and the judgement inputs (rows 9, 15, 33, 46, the 0.8 in row 14, the 25% in row 24) cite an email or are stated assumptions; I checked them against their notes only. I did not audit rows 53 to 89 or the tabs the unit reads from beyond what the references required.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "VOI!B44:D44, VOI!B39:D40",
+      "suspicion": "The probability of funding without the study (row 14) enters scenario 1 twice: once in the scenario probability (row 39) and once in the amount (row 44 = row 29 = B27*(1-B14)); likewise for scenario 2.",
+      "why_dismissed": "Real, and found independently, but already filed as voi-b44-funding-odds-applied-twice. I wrote a review of that finding as a repeat find instead of filing again."
+    },
+    {
+      "cells": "VOI!B45:D45",
+      "suspicion": "The above-the-bar averages use column ranges typed by hand, while row 34 finds the same columns from the flags in VOI_Priors.",
+      "why_dismissed": "Real, and found independently, but already filed as voi-b55-conditional-means-fixed-ranges. I wrote a review of it as a repeat find, with a tested formula for the correction."
+    },
+    {
+      "cells": "VOI!B45:D45, VOI!B55:D55",
+      "suspicion": "Row 45 weights by VOI_Priors row 5 and row 55 by VOI_Priors row 8.",
+      "why_dismissed": "VOI_Priors row 8 is =B5 in every column, so the two rows are the same by construction and no number can differ."
+    },
+    {
+      "cells": "VOI!B24:D27",
+      "suspicion": "Seen independently and also left as a lead by another agent: row 25 is a cost per child of Bauchi's population after the 0.9 adjustment in Supplementary!C3, and row 27 multiplies it by populations that carry no such adjustment (row 22 even includes Bauchi's own unadjusted 1.68 million).",
+      "why_dismissed": "I could not show which basis was meant. The note on Supplementary!C2 gives the 0.9 as a smoothing of Bauchi's estimates between data releases, and VOI!F25 calls the cost per child a simplifying assumption, so applying an adjusted Bauchi cost to unadjusted figures elsewhere may be deliberate. Left for a person to judge: with 0.9 applied in row 24 the other agent reports VOI!B89 at 18.82 against 20.02."
+    },
+    {
+      "cells": "VOI!B18:D22",
+      "suspicion": "Lead left by another agent: these are typed copies of VOI_assumptions!C3:F3 and of the sum of G3:T3, linked to nothing.",
+      "why_dismissed": "I checked each against VOI_assumptions (the 14 states sum to 20,138,381.62) and they agree exactly. Both places are labelled input cells citing the external data themselves, not a number buried in a formula, so I agree with the earlier agent that this is duplication and not a demonstrable slip."
+    },
+    {
+      "cells": "VOI!B48:D48, VOI!B44:D44",
+      "suspicion": "Mechanical leads: rows 44 and 48 read rows 29 and 15 although rows 54, 62, 56 and 64 carry the same labels.",
+      "why_dismissed": "Those are the corresponding rows of scenarios 2 and 3; each scenario has its own copy of the label. Row 48 correctly reads the funding duration in row 15."
+    },
+    {
+      "cells": "VOI!B14:D14",
+      "suspicion": "The 0.8 is typed inside the formula =B34*0.8.",
+      "why_dismissed": "The note on F14 says the value is set slightly below the probability that the programme meets the bar and that the size of the adjustment is subjective; a stated judgement."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "VOI_Priors!B11:AO13",
+      "note": "The three bars are typed inside the flag formulas (=IF(B$10>=8,1,0), >=10, >=12) while VOI!B8:D8 holds the same bars as inputs that row 49 subtracts. Changing VOI!B8 would move the value per dollar in rows 49 and 57 but not the flags or rows 34 and 36. The bars are also in the column headers, so they may be meant as fixed; I did not test or file it."
+    },
+    {
+      "cells": "VOI!B55:D57",
+      "note": "Scenario 1 scales its cost-effectiveness by the 0.9 adjustment for decline over time (row 46, into row 47) before subtracting the bar; scenario 2 subtracts the bar from row 55 with no such adjustment. If cost-effectiveness is expected to decline, the gain from moving funding away would be larger than row 57 shows. Possibly deliberate (conservative in both directions); outside my unit and not tested."
+    }
+  ],
+  "feedback": "Both things I would have filed from this unit were already on file from the unit below it (rows 53 to 89), whose formulas mirror rows 44 to 51, so this pass adds two repeat-find reviews and no finding. A choice the instructions left to me: I was handed this unit and one review by a coordinating session, and wrote the two repeat-find reviews in addition, since TASK.md asks for them and says they do not count towards a cycle's reviews.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

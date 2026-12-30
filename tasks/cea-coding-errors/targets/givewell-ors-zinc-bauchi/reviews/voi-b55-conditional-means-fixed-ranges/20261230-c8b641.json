@@ -1,0 +1,45 @@
+{
+  "finding": "voi-b55-conditional-means-fixed-ranges",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing voi-r0001-r0051, before looking at the leads and findings on these rows (a repeat find by the model that wrote the finding, recorded as the task asks). Row 45 is in my unit. B45, C45 and D45 average VOI_Priors row 10 over K:AO, N:AO and P:AO, each range typed by hand, while row 34 two lines above finds the same set of columns with SUMIFS over the flags in VOI_Priors rows 11 to 13. I compared the ranges with the flags column by column: K, N and P are the first columns flagged 1 for the 8x, 10x and 12x bars, so today's values are right. They stay right only while no column crosses a bar, and VOI_Priors row 10 is read from VOI_Priors_CEA row 159, which depends on every input of that model, including the cost per child in VOI!B25. The hidden tab VOI3 shows the same construction (its B26 averages a fixed range starting at column H), so the ranges have been re-typed by hand at least once already. One detail that is not an error: row 45 weights by VOI_Priors row 5 and row 55 by row 8; row 8 is =B5 in every column, so the two are the same by construction. The finding left the corrected formula in words; the flag-weighted form does run in recalc.py and reproduces all six current values exactly: for B45, =SUMPRODUCT(VOI_Priors!$B10:$AO10,VOI_Priors!$B8:$AO8,VOI_Priors!$B11:$AO11)/SUMPRODUCT(VOI_Priors!$B8:$AO8,VOI_Priors!$B11:$AO11), with row 12 and row 13 for C45 and D45, and the same with 1-VOI_Priors!$B11:$AO11 in both places for B55 (rows 12 and 13 for C55 and D55). I agree with the category and with latent.",
+  "impact_check": "My own recalc.py runs, with a different input from the finding's. Flag-weighted formulas alone: VOI!B45:D45 (11.82565942, 13.25983713, 14.54411967), B55:D55 (4.948628762, 6.458033386, 7.433587122) and VOI!B89 20.01515326 all unchanged. CEA!C29 (the at-scale budget) raised from 2978011 to 3500000, workbook as it stands: VOI_Priors!K10 8.235608741 -> 7.051604608 and each bar's first passing column moves along, VOI!B34 0.625 -> 0.485, C34 0.41 -> 0.255, D34 0.255 -> 0.14, but B45, C45 and D45 go on averaging K:AO, N:AO and P:AO and come out at 10.10623615, 11.32652101 and 12.41926602 (C45 is then an 'above the 10x bar' average that includes columns at 9.18 and 9.90), and VOI!B89 -> 12.11932868. Same input with the flag-weighted formulas: B45 10.88536101, C45 12.41926602, D45 13.6541269, B55 5.111774683, C55 6.369196264, D55 6.977193355, and VOI!B89 -> 15.35364811. So after that revision the fixed ranges would understate the result by 21%.",
+  "evidence": [
+    {
+      "cell": "VOI!B45",
+      "formula": "=AVERAGE.WEIGHTED(VOI_Priors!K10:$AO10,VOI_Priors!K5:$AO5)"
+    },
+    {
+      "cell": "VOI!C45",
+      "formula": "=AVERAGE.WEIGHTED(VOI_Priors!N10:$AO10,VOI_Priors!N5:$AO5)"
+    },
+    {
+      "cell": "VOI!B34",
+      "formula": "=SUMIFS(VOI_Priors!$B$8:$AO$8,VOI_Priors!$B$11:$AO$11,1)"
+    },
+    {
+      "cell": "VOI_Priors!K11",
+      "formula": "=IF(K$10>=8,1,0)"
+    },
+    {
+      "cell": "VOI_Priors!K10",
+      "value": 8.235608741
+    },
+    {
+      "cell": "VOI_Priors!J10",
+      "value": 7.399935865
+    },
+    {
+      "cell": "VOI_Priors!B8",
+      "formula": "=B5"
+    },
+    {
+      "cell": "CEA!C29",
+      "value": 2978011
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

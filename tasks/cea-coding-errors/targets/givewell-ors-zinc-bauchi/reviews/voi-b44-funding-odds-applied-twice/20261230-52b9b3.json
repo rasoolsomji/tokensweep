@@ -1,0 +1,53 @@
+{
+  "finding": "voi-b44-funding-odds-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing voi-r0001-r0051, before looking at the leads and findings on these rows (my model has already reviewed this finding, so this is recorded as a repeat find, as the task asks). I reached it from rows 28, 29 and 39 to 44 of my unit. Row 14 is the probability p of funding the programme without the study and row 27 the yearly budget F if funded. Rows 39 to 41 split the outcomes into the four combinations of 'would have funded anyway' and 'trial says above the bar': scenario 1 is (1-B14)*B35, scenario 2 is B14*B37, and row 41 puts the other two combinations and trial failure into a no-change scenario; the three add to 1 in every column. Within that split, scenario 1 is by construction the case where nothing would have been funded and the full budget now is, so the change in funding is F. Row 44 instead takes row 29, =B27-B28 with B28 =B27*B14, that is F*(1-p), and row 50 multiplies by row 39, which already holds (1-p). The same happens with p in rows 54, 58 and 40. I wrote out the expected change in funding both ways to check there is no reading in which both factors belong: enumerating the four combinations gives (1-p)*B35*F for scenario 1; taking expected funding without the study (F*p) and conditioning on the trial result gives B35*F*(1-p). Both have the factor once. The tab has it twice. The hidden tab VOI3, an earlier layout of the same calculation in this workbook, uses the second form consistently: its B25 is =B16 (=B14-B15, with B15 =B14*B13) and its B29 is =B24*B28, where B24 is the probability of the trial result alone. The three-scenario rows were added in the current tab without taking the factor out of the amounts. The notes in F28, F29 and F44 call the amounts changes 'conditional on updating', which describes F, not F*(1-p). Simple VOI repeats the construction (B12 =(1-B7)*B9 against B11 =VOI!B39), so it has to be corrected with it. I agree with the category, the size and the proposed fix.",
+  "impact_check": "My own recalc.py runs. VOI!B44:D44 and B54:D54 set to =B27: VOI!B51 282590.8243 -> 565181.6486, C51 245003.0341 -> 364587.8484, D51 120476.3618 -> 151352.2133, B59 195745.5205 -> 391491.0411, C59 153840.1413 -> 469024.8209, D59 96876.24381 -> 474883.5481, VOI!B69 347245.4514 -> 779489.7546, VOI!B81 22.23905918 -> 38.83720165, VOI!B89 20.01515326 -> 34.95348148 (+74.6%); Simple VOI!B30 stays at 20.01515326 until Simple VOI!B12:D12 and B17:D17 are also set to =B9, when it too becomes 34.95348148. A different route to the same answer, leaving the amounts and setting VOI!B39:D39 to =B35 and B40:D40 to =B37 (the VOI3 form): VOI!B89 -> 34.95348148 as well. CEA!B158:C158 are not affected.",
+  "evidence": [
+    {
+      "cell": "VOI!B39",
+      "formula": "=(1-B14)*B35"
+    },
+    {
+      "cell": "VOI!B41",
+      "formula": "=(B14*B35)+((1-B14)*B37)+B33"
+    },
+    {
+      "cell": "VOI!B29",
+      "formula": "=B27-B28"
+    },
+    {
+      "cell": "VOI!B28",
+      "formula": "=B27*B14"
+    },
+    {
+      "cell": "VOI!B44",
+      "formula": "=B29"
+    },
+    {
+      "cell": "VOI!B50",
+      "formula": "=B49*B39"
+    },
+    {
+      "cell": "VOI3!B25",
+      "formula": "=B16"
+    },
+    {
+      "cell": "VOI3!B16",
+      "formula": "=B14-B15"
+    },
+    {
+      "cell": "VOI3!B29",
+      "formula": "=B24*B28"
+    },
+    {
+      "cell": "VOI3!B24",
+      "formula": "=B23*(1-B20)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
