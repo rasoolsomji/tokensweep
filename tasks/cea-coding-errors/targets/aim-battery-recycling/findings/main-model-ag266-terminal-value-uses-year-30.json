@@ -1,0 +1,77 @@
+{
+  "id": "main-model-ag266-terminal-value-uses-year-30",
+  "snapshot": "18635f13e3e7",
+  "unit": "main-model-r0203-r0252",
+  "category": "wrong-reference",
+  "cells": [
+    "Main model!AG266"
+  ],
+  "claim": "AG266, the discounted value of all impact from year 31 onwards, takes its discount exponent from the year in AF241 (30) where its own column's year in AG241 (31) is called for, so the perpetuity is discounted one year too little and is 7.8% too large.",
+  "evidence": [
+    {
+      "cell": "Main model!AG266",
+      "formula": "=(AG265/B$166)*(1-$B$165)^10*(1-$B$166)^(AF$241-11)"
+    },
+    {
+      "cell": "Main model!AG266",
+      "value": 35852.48204
+    },
+    {
+      "cell": "Main model!AF266",
+      "formula": "=AF265*(1-$B$165)^10*(1-$B$166)^(AF$241-11)"
+    },
+    {
+      "cell": "Main model!AF266",
+      "value": 2595.501659
+    },
+    {
+      "cell": "Main model!M266",
+      "formula": "=M265*(1-$B$165)^10*(1-$B$166)^(M$241-11)"
+    },
+    {
+      "cell": "Main model!C266",
+      "formula": "=C265*(1-$B$165)^(C$241-1)"
+    },
+    {
+      "cell": "Main model!AF241",
+      "value": 30
+    },
+    {
+      "cell": "Main model!AG241",
+      "value": 31
+    },
+    {
+      "cell": "Main model!AG265",
+      "value": 16689.53346
+    },
+    {
+      "cell": "Main model!B166",
+      "value": 0.07239391841
+    },
+    {
+      "cell": "Main model!B189",
+      "formula": "=(IF(B183=\"ongoing\", B186/B$165, B186*((1-(1-B$165)^B183))/(B$165)) - B186*((1-(1-B$165)^(B182-1)))/(B$165))"
+    },
+    {
+      "cell": "Main model!B267",
+      "formula": "=SUM(B266:AK266)"
+    }
+  ],
+  "expected": "AG266 should discount the perpetuity to its first year, year 31: (1-B165)^10 * (1-B166)^(AG241-11), an exponent of 20 on the second rate, not 19.",
+  "proposed_fix": [
+    {
+      "cell": "Main model!AG266",
+      "formula": "=(AG265/B$166)*(1-$B$165)^10*(1-$B$166)^(AG$241-11)"
+    }
+  ],
+  "explanation": "Row 266 discounts each year's impact. The convention of the whole model is that year t is multiplied by (1-rate)^(t-1): C266 is =C265*(1-$B$165)^(C$241-1), and from year 11 the authors switch to the second rate, M266 =M265*(1-$B$165)^10*(1-$B$166)^(M$241-11), so year 30 in AF266 carries (1-B165)^10*(1-B166)^19. Column AG is headed '31 +' and stands for every year from 31 on (its note: 'this is a different formula to the adjacent formulas to account for ongoing costs'). The impact there is constant (AG265 = 16689.53), so the sum over years 31, 32, ... is the year-31 term divided by the rate: AG265*(1-B165)^10*(1-B166)^20/B166. AG266 has the division by B166 but takes the exponent from AF$241, year 30, giving (1-B166)^19: its first term, the impact of year 31, is discounted exactly as much as year 30 in the cell beside it. Every later year is likewise one year short, so the whole cell is too large by 1/(1-B166) = 1.078. A direct check: AF266 is 2595.50; one more year at 7.24% is 2407.60; divided by 0.0724 that is 33257, against the stored 35852. Why this is a slip and not the authors' convention: (1) the model's own closed formula for the same perpetuity, B189, values impact that starts in year B182 at B186*(1-B165)^(B182-1)/B165, that is, discounted to the first year of the stream, not the year before it; (2) the template these models share does the same in the timeline, reading the column's own year: aim-kangaroo-care 'Main CEA'!AG265 is =AG264/$B$158*(1-$B$158)^(AG$243-1) and aim-brick-kilns 'CEA-Health'!AK297 is =AK296/$B$190*(1-$B$190)^(AK$275-1). Here the cell was rewritten for the two discount rates and the year reference landed one column to the left. It is not the ordinary finance shortcut of valuing a perpetuity one period before its first payment, because that shortcut goes with 1/(1+r) discounting; with this model's (1-d)^k factors the sum from the first payment is exactly first term divided by d. This is separate from the known difference between the timeline and the closed formulas that C267 flags (the timeline uses B166 after year 10, the closed formulas do not): correcting AG266 does not remove that message and is not meant to. The cell is outside my unit; I came to it reading the rest of the timeline that rows 241 to 252 begin. B267 sums the row and feeds R3 and R4.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Main model!AG266 set to =(AG265/B$166)*(1-$B$165)^10*(1-$B$166)^(AG$241-11): AG266 35852.48204 -> 33256.98038 (-7.24%), B267 237980.0375 -> 235384.5358 (-1.09%), B283 24.90734119 -> 25.1819856 (+1.1%), B284 40.14880562 -> 39.71092733, B285 9.962936478 -> 10.07279424 (+1.1%), B286 100.372014 -> 99.27731832."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

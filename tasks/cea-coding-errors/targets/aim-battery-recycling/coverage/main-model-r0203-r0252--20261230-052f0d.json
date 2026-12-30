@@ -1,0 +1,68 @@
+{
+  "unit": "main-model-r0203-r0252",
+  "snapshot": "18635f13e3e7",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Rows 206 to 237 (the optional section on costs to governments): read each formula and compared it cell by cell with the same section of the sister model aim-kangaroo-care ('Main CEA' rows 199 to 235), which shares the template; the typed defaults (0.33, 0.57, 3, 4, 3 and the zeros) are the template's. Rows 241 to 252 (the cost half of the timeline): read each formula, followed every reference into rows 135 to 191 (start and end years, costs at period start and end, yearly steps, discount rates), checked the $ anchoring, and recomputed the discounted yearly costs by hand against the closed formulas: scaling costs 130000 + 196800 + 258048 = 584848 = B146, and the total B252 = B195 = 2130074.622. Checked the first and last cell of every range and compared the block with the timelines of aim-kangaroo-care and aim-brick-kilns. Followed what reads the unit: B252 into B274 and B281, and read the rest of the timeline (rows 254 to 267) and the result rows 274 to 298 one formula at a time, which is where the second finding is. Used recalc.py to test B156 = 27, 30 and \"ongoing\" and the two corrections. Then ran unit.py --leads (no leads or findings on these rows) and pick.py --existing on the cells of both findings.",
+  "not_checked": "No typed value in the unit cites a source, so whence.py was not needed; the template defaults in rows 206 to 222 were compared with a sister model only. I did not audit rows 135 to 201 (the closed formulas) beyond what the timeline needed to be checked against, nor rows 254 to 298 beyond reading each formula once.",
+  "findings": [
+    "main-model-b252-cost-sums-stop-at-year-27",
+    "main-model-ag266-terminal-value-uses-year-30"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main model!C248:AF248, Main model!B187",
+      "suspicion": "Mechanical lead: row 248 changes formula partway. C:D end the at-scale variable costs with B183 (impact period end, \"ongoing\"), E:AF with B156 (end of the fixed-cost period, year 6); the closed formula B187 also reads B156 where the template reads the impact period's end. As a result no variable cost is charged from year 7 on while impact continues for ever.",
+      "why_dismissed": "The template (aim-kangaroo-care B178 and row 250, aim-brick-kilns B210 and row 282) reads the impact period's end in both places; here both the closed formula and the timeline were changed to B156, consistently, so that the charity's country costs stop when the charity does and the regulation's effect carries on. That reads as a deliberate edit for a policy charity, and the two versions agree (C252 shows '$'). C248:D248 kept the old reference, but they are years 1 and 2 and could differ only if the at-scale period began before year 3, so it is untidy and nothing more. A person may still want to confirm that ending all costs in year 6 against perpetual impact is what was meant, since it drives the result; there is no description on B156."
+    },
+    {
+      "cells": "Main model!B188",
+      "suspicion": "The 'if not successful' closed formula still tests B$117>=B183 after B187 was changed to read B156.",
+      "why_dismissed": "It can differ from the timeline (row 255) only if an unsuccessful charity runs past year 6 (B117 > B156), and the closed formula B196 feeds only a check cell; the result reads the timeline B258."
+    },
+    {
+      "cells": "Main model!B223:B224, Main model!B228:B229, Main model!B232:B237",
+      "suspicion": "B223 holds #REF! (the template divides by the cost per beneficiary, a row this model no longer has), and the rest of the optional section and results R5 and R6 (B290:B298) show #REF!, #DIV/0! or #VALUE!.",
+      "why_dismissed": "The section is optional and unfilled (population and GDP in B207:B208 are empty, all three cost inputs are 0, B237 says 'please fill'), the notes on A205 and A211 say these costs are mostly ignored, and no headline result reads it. It would need rebuilding before use, which is visible to anyone who fills it in."
+    },
+    {
+      "cells": "Main model!B220",
+      "suspicion": "Mechanical lead: the end year of government annual costs reads B183, the impact period's end, under a different label.",
+      "why_dismissed": "Template formula, identical in aim-kangaroo-care (B213 =B174): government costs are assumed to last as long as the impact."
+    },
+    {
+      "cells": "Main model!B227",
+      "suspicion": "The share of non-charity costs spent if the charity fails is =B118/2, half the charity's own 40%, where the label suggests 0% for policy work.",
+      "why_dismissed": "Template formula, identical in aim-kangaroo-care (B225 =B107/2); multiplies costs that are all 0."
+    },
+    {
+      "cells": "Main model!B251",
+      "suspicion": "Mechanical lead: year 0 is not discounted (=B246 + B249) while later years use (1-rate)^(year-1).",
+      "why_dismissed": "Year 0 is before the charity exists (note on A169) and its costs are typed zeros; the template has the same first cell."
+    },
+    {
+      "cells": "Main model!C261:AG261",
+      "suspicion": "The test C$241=\"ongoing\" compares a year number with text and can never be true.",
+      "why_dismissed": "Dead code: the next test, C$241<=$B$183, is what makes \"ongoing\" work (a number compares as smaller than text in the spreadsheet), and the row's values are right."
+    },
+    {
+      "cells": "Main model!B250:AF250",
+      "suspicion": "Mechanical lead: 'Total costs' is read by nothing.",
+      "why_dismissed": "A display row; row 251 rebuilds the total from rows 246 and 249 because the two parts are discounted at separately named rates."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main model!B153",
+      "note": "The 'if not successful' formula for one-off costs holds #REF! twice. The parallel formula for ongoing costs, B159, reads the yearly cost B157 in those two places, so the lost reference is presumably B151. The same #REF! is in the sister model built on the template (aim-kangaroo-care 'Main CEA'!B152), so it comes from the template. It returns 0 today because that branch is not reached (B117 = 4 is not below B150 = 1). If one-off costs were entered with an end year after B117 the cell would show #REF!; only B196 and the check in C258 read it, not the final result. Not filed: I did not audit that row."
+    },
+    {
+      "cells": "Main model!C267",
+      "note": "C267 shows 'ERROR please check formulas are corect' because the timeline discounts at B166 after year 10 and the closed formulas B180 and B189 use B165 throughout (the description in D165 says growth is assumed to plateau after 10 years). The result reads the timeline, so the closed-form total B201 (341171 against the timeline's 237980) is the stale side. Whoever audits rows 165 to 201 should decide whether B189 not following the two-rate change is worth a finding; the correction in my finding on AG266 does not touch it."
+    }
+  ],
+  "feedback": "A cross-target note that fits no field: while comparing with the sister model aim-kangaroo-care I saw that its 'Main CEA'!B266 (total impact) is =SUM(B265:AC265) and B260 is =SUM(B259:AC259) although those rows run to AG, the same short range as my first finding here; its impact ends in year 16 today, so nothing changes there either. I did not audit that target and have not filed it. Because the aim- targets share one template, a tool that lines up the same labelled row across sister targets would make this kind of comparison much quicker than searching the views by label.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
