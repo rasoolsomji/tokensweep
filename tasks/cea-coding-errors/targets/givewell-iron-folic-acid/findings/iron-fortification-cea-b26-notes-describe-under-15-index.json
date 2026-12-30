@@ -1,0 +1,109 @@
+{
+  "id": "iron-fortification-cea-b26-notes-describe-under-15-index",
+  "snapshot": "c2702c7b210b",
+  "unit": "iron-fortification-cea-r0001-r0045",
+  "category": "label-mismatch",
+  "cells": [
+    "Iron fortification CEA!B26",
+    "Iron fortification CEA!B27"
+  ],
+  "claim": "The notes on rows 26 and 27 describe an earlier way of building the inflammation index: B26 says the programme rating is weighted by the shares of beneficiaries under and over 15, though rows 21 to 25 split at age 20, and B27 says the study rating is the index for children under 15 from a 'Field et al. 2021 trials' sheet, though D27 is the cited analysis's average over seven trials at each trial's own age group and no sheet of that name exists.",
+  "evidence": [
+    {
+      "cell": "Iron fortification CEA!B26",
+      "value": "Inflammation exposure index rating (as a % of max score) in program population"
+    },
+    {
+      "cell": "Iron fortification CEA!D26",
+      "formula": "=D21*D24+D22*D25"
+    },
+    {
+      "cell": "Iron fortification CEA!B21",
+      "value": "% of program beneficiaries that are under 20 years old"
+    },
+    {
+      "cell": "Iron fortification CEA!B24",
+      "value": "Inflammation exposure index rating (as a % of max score) in program population, under 20"
+    },
+    {
+      "cell": "Iron fortification CEA!B25",
+      "value": "Inflammation exposure index rating (as a % of max score) in program population, over 20"
+    },
+    {
+      "cell": "Iron fortification CEA!D24",
+      "value": 0.222222222222222
+    },
+    {
+      "cell": "Iron fortification CEA!D25",
+      "value": 0.133333333333333
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index program cont!B2",
+      "value": "Under 20"
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index program cont!L2",
+      "value": 0.2222222222
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index program cont!B3",
+      "value": "20 and above"
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index program cont!L3",
+      "value": 0.1333333333
+    },
+    {
+      "cell": "Iron fortification CEA!B27",
+      "value": "Inflammation exposure index rating (as a % of max score) in study population"
+    },
+    {
+      "cell": "Iron fortification CEA!D27",
+      "formula": "=40.5714139225394%"
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index fortificatio!M10",
+      "value": 0.4057141392
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index fortificatio!A2",
+      "value": "Trials included in GiveWell's meta-analysis of wheat flour iron fortification programs"
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index fortificatio!C6",
+      "value": "10 to 19"
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index fortificatio!C7",
+      "value": "All Ages"
+    },
+    {
+      "cell": "Iron fortification trials!Q1",
+      "value": "Adjusted inflammation exposure rating for children <15"
+    },
+    {
+      "cell": "Iron fortification trials!Q8",
+      "value": 0.1104880566
+    }
+  ],
+  "expected": "The note on B26 should say the two ratings are weighted by the shares of beneficiaries under and over 20. The note on B27 should say the figure is the weighted average for the seven trials in GiveWell's meta-analysis from the inflammation index analysis the row cites, at each trial's own age group, and should not point to a 'Field et al. 2021 trials' sheet.",
+  "proposed_fix": [],
+  "explanation": "Rows 21 to 28 adjust the anaemia effect for the difference in inflammation between the programme and the trials. The numbers are consistent with each other and with their cited source; the two notes are not. Row 26: the note on B26 reads 'Using inflammation exposure index ratings for India, weighted by % of program beneficiaries that are under and over 15 years old.' The formula is =D21*D24+D22*D25. Row 21 is the share of beneficiaries under 20 (its FILTER takes the '<20 years' row of the population table), row 22 is one minus that, and rows 24 and 25 are labelled 'under 20' and 'over 20'. whence.py finds D24 and D25 at full precision in the cited inflammation index workbook (sources/1cP3p100N3), as the ratings for India 'Under 20' (2 of 9 points) and '20 and above' (2 of 15). So the split is at 20 throughout and the note's 15 is left over from an earlier version. Row 27: the note on B27 reads 'Using inflammation-exposure index for children under 15, since trials included in Field et al. 2021 were generally conducted on children (with the partial exception of Nestel et al. 2004). See \"Field et al. 2021 trials\" sheet for more details.' D27 is the typed 40.5714139225394%, which whence.py matches to 'Inflammation index fortificatio'!M10 of the same cited workbook: the weighted average, by weight in GiveWell's meta-analysis, over seven trials (the five from Field et al. plus Rahman et al. and Tetanye et al.), each rated at its own age group, which includes '10 to 19' for Dad et al. and 'All Ages' for Nestel et al. It is not an under-15 figure, and this workbook has no sheet called 'Field et al. 2021 trials'. The nearest thing is the 'Iron fortification trials' tab, whose column Q is headed 'Adjusted inflammation exposure rating for children <15' and whose weighted average Q8 is 0.110, which nothing reads. A reader who follows the note therefore lands on 11%, not on the 40.6% the model uses, and would take the study rating and the programme ratings (22% and 13%) to be on different footings when in fact all three now come from the one cited analysis. Why I am sure the notes and not the values are stale: every value matches the workbook that column G cites for it, and rows 24, 25 and 27 are on the same scale and method there. I am not proposing to change any number. The notes on the corresponding rows of 'Iron supplementation CEA' (B25 and B26) use the same under-15 wording; those rows belong to another unit and I have left them as a handoff.",
+  "impact": {
+    "size": "none",
+    "basis": "Both notes sit on label cells that no formula reads. Rows 21 to 28 are correct as they stand and their inputs match the cited analysis; rewording the notes cannot change 'Iron supplementation CEA'!E70:F70 or 'Simple iron supplementation CEA'!B30:D30."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

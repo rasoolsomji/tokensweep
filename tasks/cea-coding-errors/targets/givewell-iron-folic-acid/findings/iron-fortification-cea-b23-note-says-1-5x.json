@@ -1,0 +1,66 @@
+{
+  "id": "iron-fortification-cea-b23-note-says-1-5x",
+  "snapshot": "c2702c7b210b",
+  "unit": "iron-fortification-cea-r0001-r0045",
+  "category": "label-mismatch",
+  "cells": [
+    "Iron fortification CEA!B23",
+    "Iron supplementation CEA!B24",
+    "Andersen Iron supplementation C!B24"
+  ],
+  "claim": "The note on the inflammation coefficient (B23 here, B24 in the two supplementation tabs) says it 'indicates that a population with half as much inflammation exposure would receive 1.5x the benefits of fortification', but with the typed 20% the adjustment formula gives 1.2 times the benefit in that case; 1.5 times would need a coefficient of 50%.",
+  "evidence": [
+    {
+      "cell": "Iron fortification CEA!B23",
+      "value": "Assumed effect of inflammation on iron absorption"
+    },
+    {
+      "cell": "Iron fortification CEA!D23",
+      "value": 0.2
+    },
+    {
+      "cell": "Iron fortification CEA!D28",
+      "formula": "=((D27/D26-1)*D23)"
+    },
+    {
+      "cell": "Iron fortification CEA!D28",
+      "value": 0.2889209714
+    },
+    {
+      "cell": "Iron fortification CEA!D33",
+      "formula": "=(1+D20)*(1+D28)*(1+D29)*(1+(D30*D31))-1"
+    },
+    {
+      "cell": "Iron supplementation CEA!B24",
+      "value": "Assumed effect of inflammation on iron absorption"
+    },
+    {
+      "cell": "Iron supplementation CEA!D24",
+      "value": 0.2
+    },
+    {
+      "cell": "Iron supplementation CEA!D27",
+      "formula": "=((D26/D25-1)*D24)"
+    },
+    {
+      "cell": "Andersen Iron supplementation C!D24",
+      "value": 0.2
+    },
+    {
+      "cell": "Andersen Iron supplementation C!D27",
+      "formula": "=((D26/D25-1)*D24)"
+    }
+  ],
+  "expected": "The note should describe what the 20% does: a programme population with half the trial population's inflammation exposure gets a 20% upward adjustment (1.2 times the benefit). In the supplementation tabs it should also say supplementation, not fortification.",
+  "proposed_fix": [],
+  "explanation": "Row 23 is a typed 20%, sourced 'GW estimate'. Its note reads in full: 'Rough speculative guess—indicates that a population with half as much inflammation exposure would receive 1.5x the benefits of fortification.' The only formula that reads the cell is row 28, =((D27/D26-1)*D23): the study population's inflammation index over the programme population's, minus one, times the coefficient. Row 33 then multiplies the anaemia effect by 1 plus that. A programme population with half as much exposure as the study population makes D27/D26 equal 2, so the adjustment is (2-1) x 20% = +20% and the benefit is 1.2 times, not 1.5 times. For the note's example to hold the coefficient would have to be 50%. The identical note sits on the same input in 'Iron supplementation CEA'!B24 and in the hidden Andersen copy, where the formula has the same form (row 27) and the value is also 20%; there the words 'of fortification' are wrong as well, since those tabs model supplements. Which side is out of date: the value, I think, is the intended one and the note's example is the slip. The related rice fortification model (targets/givewell-rice-fortification, 'Iron fortification CEA'!B35) carries the same note with the same 20%, and that copy of the note goes on to say the adjustment comes out at 'a very small (-0.2%) downward adjustment', which is what 20% gives there (-0.21%) and not what 50% would give (-0.52%). The same contradiction is already filed for that workbook as iron-supplementation-cea-b23-half-exposure-multiplier; this finding is for this workbook's three copies. I looked for a reading that reconciles the two: there is none under the formula as written, whichever population is taken as having 'half as much'. (If the programme had twice the study's exposure the adjustment would be -10%.) I am not proposing to change the 20%. For completeness, the effect if the note were the intended side: with 50% in both 'Iron fortification CEA'!D23:F23 and 'Iron supplementation CEA'!D24:F24, 'Iron supplementation CEA'!E70 goes from 17.28 to 20.65 and F70 from 17.02 to 20.35 (+19.6%).",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a label cell that no formula reads; correcting its example changes no number. recalc.py check of the example: with the programme index set to half the study index ('Iron fortification CEA'!D26:F26 = D27/2 and 'Iron supplementation CEA'!D25:F25 = D26/2), 'Iron fortification CEA'!D28:F28 go from 0.2889209714 to 0.2 and 'Iron supplementation CEA'!D27:F27 from 0.2599 to 0.2, that is 1.2 times the benefit. Under the other reading (coefficient 0.5 in both tabs) 'Iron supplementation CEA'!E70 17.27614705 -> 20.65483201 and F70 17.01926537 -> 20.35134821."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
