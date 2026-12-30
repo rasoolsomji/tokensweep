@@ -1,0 +1,56 @@
+{
+  "unit": "supplemental-intervention-level-r0001-r0049",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "Read every row of the unit: the score-to-weight table (K3:L11), the rubric text (rows 13 to 16), the AMF block (rows 19 to 34) and the first thirteen rows of the Deworming block (37 to 49). By a read-only script over snapshot/cells, compared all 408 cells of rows 1 to 49 (type, value and formula) with the same cells of 'Supplemental intervention-level' in the cited GiveWell 2023 analysis (sources/1OnKTKE8x2): no difference, so every typed score, effect size and flag in the unit is a faithful copy. Checked by script that every row from 19 down holds the same three formulas (K =sum(F:H) of its own row, L the lookup of K in $K$3:$L$11, M =iferror(if(D=\"Not explicitly modeled\",L*E,0),\"Not specified\")) with no row reading a neighbour, and recomputed K, L and M for rows 19 to 49 from the typed scores. Checked that the lookup table covers every score that can occur (column H's rubric starts at 1, so the sum of three scores runs from 1 to 9; the scores present in the tab are 1 and 3 to 9). Listed every formula in the workbook that reads this tab: the Suvita model tabs match on column C and code \"SU\" or \"NI\" in column A, so no row of this unit (codes AMF and Deworming) can be returned to them; the hidden AMF tab reads rows 19 to 34 by label with code \"AMF\", and its row 327 filters $C$19:$C$34 on $N$19:$N$34 = \"Yes\", which is exactly the AMF block; nothing reads the Deworming rows in this workbook. Checked that no label is repeated within one code anywhere in the tab, so the first-match lookups cannot land on the wrong row. Read the effect sizes against the wording of their notes in column I (for example about 10% in rows 25 and 27, about 20% in row 45). Then ran git pull, unit.py --leads and pick.py --existing: no leads or findings on these rows.",
+  "not_checked": "The judgement scores and effect sizes themselves, beyond their agreement with the cited analysis and with their own notes. The hidden AMF tab beyond the formulas that read this unit. The rows of the tab after 49 (the rest of Deworming, SMC, HKI, New Incentives, Suvita, Cash), which belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Supplemental intervention-level!M19:M49",
+      "suspicion": "Mechanical lead: the weighted effects in column M are read by nothing.",
+      "why_dismissed": "False for rows 19 to 34: the hidden AMF tab reads column M by label (index over $M:$M with a match on column C and code \"AMF\"), which the lead does not detect. True for the Deworming rows 37 to 49: this workbook has no deworming model, and the block is carried over whole from GiveWell's analysis."
+    },
+    {
+      "cells": "Supplemental intervention-level!M19:M20, Supplemental intervention-level!M37",
+      "suspicion": "Mechanical lead: the formula reads an empty effect size in column E.",
+      "why_dismissed": "These rows are 'Explicitly modeled', so the formula returns 0 without using E."
+    },
+    {
+      "cells": "Supplemental intervention-level!K3:L11",
+      "suspicion": "The lookup table starts at a score of 1, so a row scored 0 on all three criteria would fail the lookup and show 'Not specified'.",
+      "why_dismissed": "The rubric for the third criterion (column H, rows 14 to 16) starts at 1, so the lowest possible sum is 1 (row 44 scores 0, 0, 1). The table covers every score that can occur."
+    },
+    {
+      "cells": "Supplemental intervention-level!E22",
+      "suspicion": "The note links a workbook (sources/1_rKbwvqAJ) which concludes that malaria morbidity is unlikely to be more than 10% of the health burden, while the best guess of the effect is 15%.",
+      "why_dismissed": "A rough judgement value, identical in the cited GiveWell analysis; a share of the disease burden and an effect on the cost-effectiveness estimate are not the same quantity. Not a mechanical slip."
+    },
+    {
+      "cells": "Supplemental intervention-level!B45",
+      "suspicion": "The charity code in column B is empty on one Deworming row while the others hold 'SCIDTWI'.",
+      "why_dismissed": "The row is labelled as relevant to Sightsavers and END Fund, not to the two charities the code names; identical in the cited analysis; nothing in this workbook reads column B."
+    },
+    {
+      "cells": "Supplemental intervention-level!E21",
+      "suspicion": "The effect size cell holds a single space.",
+      "why_dismissed": "The row is 'Explicitly modeled', so E is not used; identical in the cited analysis."
+    },
+    {
+      "cells": "Supplemental intervention-level!E28, Supplemental intervention-level!E31, Supplemental intervention-level!E34",
+      "suspicion": "Text in the effect size column ('?', 'Varies by country') makes column M return 'Not specified'.",
+      "why_dismissed": "Intended: the notes on E31 and E34 say the country-level figures are on the AMF sheet, and the AMF tab types them there."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Supplemental intervention-level!C97:C98",
+      "note": "Seen while comparing the whole tab with the cited analysis, not audited: the labels of two New Incentives rows were edited in this workbook (the list of vaccines now adds 'rubella, mumps, varicella'). The model tabs find rows by label, taking the labels from this tab with a FILTER, so the edit is consistent; whoever audits rows 90 to 109 may want to confirm that every lookup still finds them."
+    }
+  ],
+  "feedback": "This unit is a block of GiveWell's shared supplemental tab that the Suvita model cannot read (the model's lookups are keyed on codes that do not occur in rows 1 to 49), and it is cell-for-cell identical to the tab in the cited analysis. A unit like this could be ranked last by the picker, or marked in the target's README as carried over unchanged. The 'nothing reads' mechanical lead does not detect readers that take a whole column and match on a label.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
