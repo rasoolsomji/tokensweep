@@ -1,0 +1,51 @@
+{
+  "unit": "malaria-mortality-r0041-r0093",
+  "snapshot": "16baacf0cc30",
+  "completed": true,
+  "checked": "Read every row of the unit and its four notes. Rows 44 and 47 to 60: checked each link against the Inputs row it should copy (row 47 to Inputs row 52 through row 60 to Inputs row 65, high-transmission shares first, medium second) and that the two typed labels in E48 and E55 are the same text as Inputs!E53 and E60. Ran whence.py on Inputs!H52:H65: all fourteen shares match the cited Repetitive savings analysis (sources/1YJ-Ff2_gk, Carneiro!K4, K12, K13, K6:K9 for high and the same rows of column L for medium) after rounding to four decimals, and each set adds up to exactly 1. Rows 63 to 68 and 90 to 91: checked each link against Inputs rows 68 to 74, read the lookup formulas there, and listed the malaria rows of the pasted GBD deaths table ('GBD estimates' AO:AU) to confirm that each country and age group appears once (one sex, one metric, one year), so the MATCH cannot land on a different measure; compare.py shows the sum in row 68 agrees with the GBD under-5 figure in row 90 to rounding. Rows 71 to 77: worked through the split of the two GBD bands (12-23 months and 24-59 months) into the Carneiro bands, checked that the fractions are those of the source's own bands (Carneiro!K12:K13 and K6:K9 sum 6, 6, 12, 12, 12 and 6 monthly points), that the seven shares use every death once and add up to 1, and recomputed row 74 for Burkina Faso by hand. Rows 80 to 86: checked that each row pairs its GBD share with the Carneiro row for the same band in both branches of the IF (H47:H53 for High, H54:H60 otherwise), the $ anchoring, and that the result adds up to 1; recalc.py with Inputs!I86 set to High switches all seven rows to the high-transmission column and still adds up to 1. Listed every formula in the workbook that reads rows 41 to 93 of this tab: only 'Vaccine efficacy'!I73:M79, each reading the row with the same label. Rows 92 and 93: read the formulas and looked for a reader. Compared the section with the same block in givewell-gavi-malaria-vaccines ('Malaria mortality' rows 57 to 70). Ran unit.py --leads: no leads and no findings on these rows.",
+  "not_checked": "The pasted GBD figures themselves and the lookup formulas in Inputs rows 68 to 74 belong to other units; I read them only far enough to see that each lookup is unambiguous. I did not audit the source workbook's Carneiro tab beyond confirming which cells the shares were copied from. Whether a straight average of the GBD and Carneiro distributions is the right method is a modelling choice and was not examined.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Malaria mortality!I73:M77",
+      "suspicion": "The split of the GBD bands uses fractions for 6, 12, 12, 12 and 6 months, while the labels (12-18, 19-30, 31-42, 43-54, 55-59 months) read as 7, 12, 12, 12 and 5 months if taken as whole ages inclusive.",
+      "why_dismissed": "The labels are the Carneiro bands of the cited workbook, where the months are numbered 1 to 60 and the bands hold 6, 12, 12, 12 and 6 monthly points (Carneiro!K13 =SUM(F16:F21), K6 =SUM(F22:F33), K9 =SUM(F58:F63)). The fractions match those bands, the notes on E73:E77 say the deaths are assumed roughly evenly spread, and the Gavi sister model uses the same fractions. At most a one-month offset between two approximations, acknowledged as rough."
+    },
+    {
+      "cells": "Malaria mortality!I80:M86",
+      "suspicion": "The IF tests only for 'High', so a country set to 'Low' in Inputs row 86 would get the medium-transmission Carneiro distribution, while 'Vaccine efficacy' rows 58 to 60 have a separate Low branch.",
+      "why_dismissed": "The cited source has only a high and a medium distribution (Carneiro!K and L), so there is nothing else a Low setting could read; falling back to medium is the only available choice and every country is set to Medium today. recalc.py with Inputs!I86 = Low leaves I80:I86 unchanged, as the formula says."
+    },
+    {
+      "cells": "Malaria mortality!I92:M93",
+      "suspicion": "Mechanical lead: row 93 (over-5 malaria deaths per under-5 malaria death) is read by nothing, and row 92 only by row 93; a result that nothing reads can mean a later formula points elsewhere by mistake.",
+      "why_dismissed": "A leftover of the SMC template. This model has no over-5 mortality benefit anywhere in CEA (rows 10 to 23 count under-5 deaths only), and earlier coverage records for Inputs rows 119 to 184 and for Income increases reached the same view of the other over-5 rows. The two formulas are correct for what their labels say."
+    },
+    {
+      "cells": "Malaria mortality!I71:M71",
+      "suspicion": "The GBD share for children under 6 months includes deaths under 1 month (row 63), while the Carneiro share it is averaged with excludes neonatal deaths (note on Carneiro!A4 of the source).",
+      "why_dismissed": "A difference in what the two sources cover, not a slip in the formula; neonatal malaria deaths are 4% to 7% of under-5 malaria deaths in these countries, and the under-6-month share is not read by 'Vaccine efficacy' rows 82 to 84, which start at 6 months."
+    },
+    {
+      "cells": "Malaria mortality!I91:M91",
+      "suspicion": "Mechanical lead: the row is labelled 'Total malaria mortalities per year' but reads the Inputs row 'Number of malaria deaths in entire population'.",
+      "why_dismissed": "The same quantity under two wordings: Inputs row 74 looks up malaria deaths at all ages."
+    },
+    {
+      "cells": "Malaria mortality!F71:F77",
+      "suspicion": "The unit tag of the implied-share rows is '#' although they are shares shown as percentages.",
+      "why_dismissed": "An imprecise unit tag, which the task says not to report; no formula reads it."
+    },
+    {
+      "cells": "Malaria mortality!I48:M48, Malaria mortality!I55:M55",
+      "suspicion": "Rows 48 and 55 have a typed label and no dashes in the country columns, unlike the other rows of the block, which are linked whole from Inputs.",
+      "why_dismissed": "Layout only: the typed labels are identical to Inputs!E53 and E60, and H48 and H55 read the right cells."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "No findings in this unit. One thing that would have saved time: for a unit whose labels are band names taken from a cited workbook, whence.py shows the matching source cells but not their formulas; I had to open the source tab with rows.py to learn that the bands are 6, 12, 12, 12 and 6 monthly points, which is what settles whether the fractions in rows 73 to 77 are right. I was run as a helper with the unit assigned and with no reviews available for this model, so this cycle has no reviews.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
