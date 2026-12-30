@@ -1,0 +1,37 @@
+{
+  "finding": "main-cea-a126-miscarriages-omitted-from-label",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Re-derived from the snapshot. B126 is =C83*C89/sumproduct(C$83:C$86,C$89:C$92). C83 is labelled 'Stillbirths and miscarriages averted' and is built from 'Treatment effects'!C30 ('Likelihood of maternal syphilis case resulting in stillbirth or miscarriage', 0.256 from Gomez et al. before adjustment) and C36 ('Treatment effectiveness (in reducing stillbirth or miscarriage)'); C89 is 'Units of value - averting stillbirth or miscarriage'. Nothing between those rows and B126 separates the two outcomes, so the 28.7% is the share from stillbirths and miscarriages together, and the label 'Stillbirths' names only one of them. The other three labels in the block (A127 'Neonatal deaths', A128 'Congenital syphilis', A129 'Low birth weight') match their rows 84 to 86 in full, and everywhere else the workbook is careful to name both outcomes (Main CEA rows 83, 89 and 120; Summary CEA rows 28, 34 and 48; Treatment effects rows 3, 9, 30, 36 and the note on C9), so the short label is the odd one out and not a house abbreviation. Looked for an innocent explanation: there is no note on A125:A129, and no cell that gives stillbirths alone. My reservation, and why the confidence is medium and not high, is about weight, not fact: this is a 'For reference' block that no formula reads, and a reader who looks two rows of labels up finds the full wording, so it sits close to the line the task draws at merely imprecise labels. I confirm it because a reader of the block alone would take 29% of the benefit to come from stillbirths, and the model gives no way to tell how much of it is miscarriages. Impact none, as filed, and the proposed label is the one I would use. Not part of this finding, noted for whoever reads it: B126:B129 sit in the 'Overall' column but read Zambia's column C only. The shares are the same for Cameroon today (the same treatment effects, and the factor 1+C82 and the count in row 76 cancel), so no number is affected unless the typed weights in C89:C92 and D89:D92 are made to differ.",
+  "impact_check": "recalc.py, current values: Main CEA!B126 0.2866687847, B127 0.5375039712, B128 0.1607196993, B129 0.01510754484 (sum 1); Main CEA!B2 29.04817878, C2 30.273944, D2 27.9827803. A126 is text that no formula reads, so changing it cannot move any of these.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A126",
+      "value": "Stillbirths"
+    },
+    {
+      "cell": "Main CEA!B126",
+      "formula": "=C83*C89/sumproduct(C$83:C$86,C$89:C$92)"
+    },
+    {
+      "cell": "Main CEA!A83",
+      "value": "Stillbirths and miscarriages averted"
+    },
+    {
+      "cell": "Main CEA!A120",
+      "value": "Total lives saved (including miscarriages, stillbirths, and neonatal deaths)"
+    },
+    {
+      "cell": "Main CEA!A127",
+      "value": "Neonatal deaths"
+    },
+    {
+      "cell": "Main CEA!A84",
+      "value": "Neonatal deaths averted"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

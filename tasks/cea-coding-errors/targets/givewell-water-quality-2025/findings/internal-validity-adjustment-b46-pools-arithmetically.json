@@ -1,0 +1,86 @@
+{
+  "id": "internal-validity-adjustment-b46-pools-arithmetically",
+  "snapshot": "fee8660dd59e",
+  "unit": "internal-validity-adjustment-r0002-r0048",
+  "category": "logic-slip",
+  "cells": [
+    "Internal validity adjustment!B46",
+    "Internal validity adjustment!B48"
+  ],
+  "claim": "B48, the adjustment for bundled treatments, compares two pooled relative risks that are pooled in different ways: B46 is the plain weighted average of the five adjusted relative risks, while B47 ('Mortality effect size'!B11) is the exponential of the weighted average of their logarithms, so B48 is 0.909 and not 1 even when every bundled-treatment contribution is set to zero.",
+  "evidence": [
+    {
+      "cell": "Internal validity adjustment!B46",
+      "formula": "=AVERAGE.WEIGHTED(I40:I44,J40:J44)"
+    },
+    {
+      "cell": "Internal validity adjustment!B46",
+      "value": 0.9134209085
+    },
+    {
+      "cell": "Internal validity adjustment!B47",
+      "formula": "='Mortality effect size'!B11"
+    },
+    {
+      "cell": "Internal validity adjustment!B47",
+      "value": 0.8847052989
+    },
+    {
+      "cell": "Internal validity adjustment!B48",
+      "formula": "=(1-B46)/(1-B47)"
+    },
+    {
+      "cell": "Internal validity adjustment!B48",
+      "value": 0.7509372997
+    },
+    {
+      "cell": "Mortality effect size!B10",
+      "formula": "=AVERAGE.WEIGHTED(L4:L8,Q4:Q8)"
+    },
+    {
+      "cell": "Mortality effect size!B11",
+      "formula": "=EXP(B10)"
+    },
+    {
+      "cell": "Mortality effect size!L4",
+      "formula": "=LN(K4)"
+    },
+    {
+      "cell": "Internal validity adjustment!H40",
+      "formula": "='Mortality effect size'!K4"
+    },
+    {
+      "cell": "Internal validity adjustment!J40",
+      "formula": "='Mortality effect size'!Q4"
+    },
+    {
+      "cell": "Internal validity adjustment!I40",
+      "formula": "=1-((1-H40)*(1-G40))"
+    },
+    {
+      "cell": "Internal validity adjustment!I41",
+      "value": 1.96947578
+    },
+    {
+      "cell": "Internal validity adjustment!I40",
+      "value": 0.4416102842
+    }
+  ],
+  "expected": "B46 should pool the adjusted relative risks in I40:I44 the same way 'Mortality effect size'!B10:B11 pools the original ones (weighted average of the logarithms, then EXP), so that B48 measures only the effect of removing the bundled treatments and equals 1 when there is nothing to remove.",
+  "proposed_fix": [
+    {
+      "cell": "Internal validity adjustment!B46",
+      "formula": "=EXP(SUMPRODUCT(LN(I40:I44),J40:J44))"
+    }
+  ],
+  "explanation": "Rows 40 to 44 take each trial's original relative risk (column H, from 'Mortality effect size'!K4:K8) and its weight (column J, from Q4:Q8, which sum to 1), and shrink the trial's effect by the share attributed to bundled treatments (column I). Row 48 is labelled 'Adjustment for bundled treatments' and is the ratio of the pooled effect after that shrinking, 1-B46, to the pooled effect before it, 1-B47. For that ratio to mean what the label says, the two pooled figures must be pooled in the same way. They are not. B47 reads 'Mortality effect size'!B11, which is EXP of the weighted average of ln(RR) (B10 averages column L, =LN(K4) and so on): a weighted geometric mean, 0.8847. B46 is AVERAGE.WEIGHTED over the relative risks themselves: a weighted arithmetic mean. An arithmetic mean is always at least as large as the geometric mean of the same numbers, and here the trials are far apart (0.38 for Reller, 1.97 for Boisson), so the gap is not small: the arithmetic mean of the unadjusted relative risks in H40:H44 with the same weights is 0.8951, against 0.8847. The result is that B48 mixes two things: the bundled-treatment adjustment, and the difference between the two kinds of average. The test that separates them: set the three typed contributions F40, F42 and F44 to 0, so that no trial has anything removed and column I equals column H. B48 should then be exactly 1. recalc.py gives 0.9094918405. So about nine percentage points of the 25% reduction that B48 applies have nothing to do with bundled treatments. Pooling consistently gives 0.833 (both on the log scale, the proposed fix) or 0.826 (both arithmetic, by pointing B47 at an arithmetic average of H40:H44 instead), not 0.751. I propose the log-scale version because it leaves the model's headline relative risk, which DSW row 5 also reads from 'Mortality effect size'!B11, untouched. What I checked to rule out an innocent explanation: there is no note on B46, B47, B48 or A46:A48, and the note on I39 is empty; the notes on C39, E39 and F39 discuss only the size of the contributions. The 2022 public model (sources/1dxRfhPnTB, 'Internal validity adjustment'!B39:B41) and GiveWell's other chlorination models carry the identical block, so this is an old construction copied forward, not something introduced here; that shows it was not noticed, not that the mismatch was chosen, since nothing in any of them says the adjusted figures are meant to be averaged differently from the originals. B46 is read only by B48. B48 feeds row 3 and through it rows 5 and 6, the under-5 and over-5 internal validity adjustments that every DSW tab applies to mortality and to development effects. This is not a disagreement with the weights, the contributions or the choice of a multiplicative adjustment: it is that one side of a ratio was averaged with a different function from the other.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py. Demonstration: with 'Internal validity adjustment'!F40, F42 and F44 set to 0, B46 0.9134209085 -> 0.8951404101, B47 unchanged at 0.8847052989, B48 0.7509372997 -> 0.9094918405 (should be 1). Correction, B46 set to =EXP(SUMPRODUCT(LN(I40:I44),J40:J44)): B46 0.9134209085 -> 0.9039434071, B48 0.7509372997 -> 0.8331397014; Results summary!B3 4.269041758 -> 4.627367037 (+8.39%), C3 5.45289081 -> 5.968241474 (+9.45%), D3 5.386377324 -> 5.913764615 (+9.79%), E3 5.275528027 -> 5.776353992 (+9.49%), B4 4.27485017 -> 4.633662983 (+8.39%), C4 6.147170607 -> 6.735430748 (+9.57%), D4 6.019653484 -> 6.61642921 (+9.91%), E4 5.85702974 -> 6.420151443 (+9.61%); Results summary!B7 11427.95839 -> 10578.19973 (-7.44%), E7 8376.540718 -> 7658.559787 (-8.57%). The alternative correction, B47 set to =AVERAGE.WEIGHTED(H40:H44,J40:J44) in this tab only: B48 -> 0.8256668903, Results summary!E3 -> 5.730825179 (+8.63%), E4 -> 6.368959483 (+8.74%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

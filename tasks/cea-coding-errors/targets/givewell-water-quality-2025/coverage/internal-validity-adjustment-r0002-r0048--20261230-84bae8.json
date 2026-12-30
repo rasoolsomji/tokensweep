@@ -1,0 +1,69 @@
+{
+  "unit": "internal-validity-adjustment-r0002-r0048",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Rows 3 to 6: read each formula, checked the $ anchoring ($B48, $B3) and listed every formula in the workbook that reads this tab (search of snapshot/cells for the tab name) to see which columns each model tab takes. Rows 14 to 21: checked that each imported cap names the sheet its label names and that the DSW and ILC tabs read the row for their own country (DSW row 9 reads B19, B20, B21; the ILC tabs read B16, B17, B18). Rows 25 to 33: traced rows 26 and 28 with trace.py into 'ILC_May22 grant' rows 34 and 11 and DSW rows 36 and 10, checked that row 28 reads the capped (final) mortality reduction in both blocks, and worked out why B29:D29 equal E29:G29 today (the ratio of row 26 to row 28 is the same for both programmes while no cap binds). Ran whence.py on B25:G25: they match the under-5 enteric shares pasted in the 2022 public model (sources/1dxRfhPnTB, 'Deaths linked to water quality'!H521, H537, H525) after rounding. Rows 40 to 48: checked H and J against 'Mortality effect size' K4:K8 and Q4:Q8 row by row, the typed E and F against the notes on E39, F39, E40 (0.5 and 0.2 for Reller, 1 and 0.2 for Luby, 1 and 0.67 for Humphrey), that the weights in J sum to 1, and recomputed B46, B47 and B48 by hand; compared the pooling in B46 with 'Mortality effect size'!B10:B11. Compared the whole tab with the same tab of the 2022 public model and with the corresponding block in givewell-chlorination-mali and givewell-chlorine-vouchers. Then ran unit.py --leads and tested both leads left for these rows.",
+  "not_checked": "The imported caps in B14:B21 come from workbooks that are not public, so their values were not checked. The typed judgement values (B10 = 0.9, row 32 = 0.5, column F of rows 40 to 44) were checked against their notes only. I did not audit the cells of other tabs that rows 26, 28 and 40 to 47 read beyond reading their formulas and labels.",
+  "findings": [
+    "internal-validity-adjustment-b46-pools-arithmetically",
+    "internal-validity-adjustment-a4-note-says-2-7",
+    "internal-validity-adjustment-a10-note-says-mortality"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Internal validity adjustment!E5:G6",
+      "suspicion": "Mechanical lead: E6:G6 and F5:G5 are read by nothing, so the DSW block of the tab reaches no result.",
+      "why_dismissed": "Real, and found independently, but already filed as dsw-long-term-b23-reads-ilc-columns (the DSW tabs read columns B:D). I wrote a review of that finding as a repeat find instead of filing again."
+    },
+    {
+      "cells": "Internal validity adjustment!E25:G25, Internal validity adjustment!E32:G32",
+      "suspicion": "Lead left by another agent: these typed DSW inputs reach no result.",
+      "why_dismissed": "True, and a consequence of the same wrong column reference; covered by dsw-long-term-b23-reads-ilc-columns, so not filed separately. My review of that finding adds that the ILC copies B25:D25 do move the DSW results."
+    },
+    {
+      "cells": "Internal validity adjustment!G41, Internal validity adjustment!G43",
+      "suspicion": "Mechanical lead: =E41*F41 and =E43*F43 read empty cells.",
+      "why_dismissed": "Boisson 2013 and Null 2018 have 'no' in column C (no bundled treatment), so the empty E and F are meant as zero and G is correctly 0."
+    },
+    {
+      "cells": "Internal validity adjustment!B26:G26, Internal validity adjustment!B28:G28",
+      "suspicion": "Mechanical lead: the formula changes partway across the row.",
+      "why_dismissed": "Deliberate: B:D read the ILC model and E:G the DSW model, matching the headers in row 2, and each lands on the same quantity (implied reduction in morbidity; final percent reduction in under-5 mortality)."
+    },
+    {
+      "cells": "Internal validity adjustment!B5:G5",
+      "suspicion": "Mechanical lead: row 5 reads row 3 under a different label, and every column reads $B3.",
+      "why_dismissed": "The under-5 adjustment is the bundled-treatment adjustment alone, which does not vary by country or programme; row 3 is itself =$B48 in every column."
+    },
+    {
+      "cells": "Internal validity adjustment!A16:A18",
+      "suspicion": "The notes on the three ILC caps all link gid=0 although they name three different sheets, and the notes on A14 and A15 name a 'Vouchers' sheet while the formulas read 'Vouchers low SDI' and 'Vouchers Kenya'.",
+      "why_dismissed": "The formulas name the right sheet for each label; an imprecise link in a note to a workbook that is not public is not worth a finding."
+    },
+    {
+      "cells": "Internal validity adjustment!I41",
+      "suspicion": "The adjusted relative risk formula =1-((1-H)*(1-G)) would move a harmful relative risk (Boisson, 1.97) towards 1 if G were positive, which is the right direction, but the trial enters with RR above 1 at all.",
+      "why_dismissed": "A modelling choice about which trials to pool, not a mechanical slip; G41 is 0 so the formula changes nothing for this trial."
+    },
+    {
+      "cells": "Internal validity adjustment!B14:B15",
+      "suspicion": "The two voucher caps are imported but read by nothing.",
+      "why_dismissed": "The voucher programme is not modelled in this workbook; the rows are left over from the shared template and no formula should read them."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Deaths linked to water quality!D16:D17",
+      "note": "Seen while checking row 25 against this tab, not audited: the trial-setting enteric share for Humphrey 2019 (row 17, labelled 2013-2016) averages only the years 2013 and 2016, and Null 2018 (row 16, labelled 2014-2016) uses 2015 alone, while rows 13 to 15 average the two years of their two-year ranges. Possibly a deliberate midpoint or endpoint choice; whoever audits those rows should check whether the pasted data hold the other years."
+    },
+    {
+      "cells": "DSW!E6, DSW!E23, DSW!E50",
+      "note": "The unused Nigeria column reads 'Internal validity adjustment'!E5 (DSW Kenya) in row 6 but the empty H6 and H5 in rows 23 and 50. The README says no result uses this column, so I did not file it; it would matter only if the column were brought back into use."
+    }
+  ],
+  "feedback": "The picker's unit description lists 'reads_tabs' but not which tabs read the unit; for a tab like this one, whose whole purpose is to feed other tabs, the most useful check was a search of snapshot/cells for the tab's name, which trace.py does only one cell at a time. A 'who reads this unit' summary in unit.py would save that step. A choice the instructions left to me: three reviews of dsw-long-term-b23-reads-ilc-columns by my own model now exist as repeat finds (two were there already); I wrote mine as instructed, but a maintainer may want the picker's --existing output to be shown before the audit ends so that repeat finds stay short.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

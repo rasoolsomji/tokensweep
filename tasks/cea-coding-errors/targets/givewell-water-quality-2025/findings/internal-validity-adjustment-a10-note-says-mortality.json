@@ -1,0 +1,64 @@
+{
+  "id": "internal-validity-adjustment-a10-note-says-mortality",
+  "snapshot": "fee8660dd59e",
+  "unit": "internal-validity-adjustment-r0002-r0048",
+  "category": "label-mismatch",
+  "cells": [
+    "Internal validity adjustment!A10"
+  ],
+  "claim": "The note on A10, the internal validity adjustment for morbidity, says the adjustment is for the trials in the Clasen et al. 2015 meta-analysis, 'which is the basis for our mortality reduction estimate'; the mortality estimate comes from the workbook's own pooling of five trials ('Mortality effect size'!B11), and it is the morbidity estimate that rests on the Clasen meta-analysis (now its unpublished 2022 update, per the note on 'Morbidity effect size'!A3).",
+  "evidence": [
+    {
+      "cell": "Internal validity adjustment!A10",
+      "value": "Internal validity adjustment for morbidity"
+    },
+    {
+      "cell": "Internal validity adjustment!B10",
+      "value": 0.9
+    },
+    {
+      "cell": "DSW!A34",
+      "value": "Internal validity adjustment"
+    },
+    {
+      "cell": "DSW!B34",
+      "formula": "='Internal validity adjustment'!B10"
+    },
+    {
+      "cell": "DSW!B33",
+      "formula": "='Morbidity effect size'!B7"
+    },
+    {
+      "cell": "DSW!B36",
+      "formula": "=(1-B33)*B34*B35"
+    },
+    {
+      "cell": "Morbidity effect size!A3",
+      "value": "Diarrhea relative risk with chlorination"
+    },
+    {
+      "cell": "Morbidity effect size!B3",
+      "value": 0.69
+    },
+    {
+      "cell": "DSW!B5",
+      "formula": "='Mortality effect size'!B11"
+    },
+    {
+      "cell": "DSW!B6",
+      "formula": "='Internal validity adjustment'!B5"
+    }
+  ],
+  "expected": "The note on A10 should say that the meta-analysis is the basis for the morbidity (diarrhoea) reduction estimate, and name the version the value now rests on (the 2022 update cited on 'Morbidity effect size'!A3).",
+  "proposed_fix": [],
+  "explanation": "B10 is the typed 0.9 that row 34 of each DSW tab multiplies into the reduction in diarrhoea morbidity (DSW!B36 =(1-B33)*B34*B35, where B33 is the diarrhoea relative risk from 'Morbidity effect size'!B7). Its note begins: 'This is a general internal validity adjustment for limitations of the trials included in the Clasen et al. 2015 meta-analysis, which is the basis for our mortality reduction estimate. We correct for self-report bias separately ... We have not put much thought into this adjustment because morbidity only makes up a small share of total benefits.' Everything else in the note, the row's label and the only formulas that read the cell concern morbidity. The mortality estimate has a different basis and its own internal validity adjustment: DSW!B5 reads 'Mortality effect size'!B11, the workbook's own pooling of five chlorination trials (the note on DSW!A5 calls it 'our internal meta-analysis of chlorination RCTs' and points to the 'Mortality effect size' tab), and DSW!B6 reads row 5 of this tab, not row 10. So 'mortality' in the note should be 'morbidity'. The sentence is also out of date in the same way as the note on row 33 of the DSW tabs (filed as dsw-long-term-a33-note-cites-clasen-2015): the morbidity relative risk in 'Morbidity effect size'!B3 is now 0.69, whose note reads 'Based on unpublished update to Clasen Meta-analysis, 2022 update', not the 2015 figure. The same wording is in the 2022 public model (note on 'Internal validity adjustment'!D3 in sources/1dxRfhPnTB), so the word 'mortality' is an old slip carried forward. Another agent left this as a lead for these rows; I checked it against the notes and formulas above and agree. Innocent reading considered: that the adjustment is meant for the mortality trials. No mortality formula reads B10, and the note itself says self-report bias (a morbidity concern, handled in 'Morbidity effect size'!B6) is corrected separately and that the adjustment matters little because morbidity is a small share of benefits.",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a label cell that no formula reads. B10 and the cells that read it are correct as they stand; rewording the note cannot change Results summary!B3:E4 or B7:E7."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
