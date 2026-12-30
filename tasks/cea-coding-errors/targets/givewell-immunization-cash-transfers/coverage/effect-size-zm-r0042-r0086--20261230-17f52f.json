@@ -1,0 +1,60 @@
+{
+  "unit": "effect-size-zm-r0042-r0086",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and rows 1 to 41 of the same tab, which the unit feeds and is fed by. Rows 43 to 48: checked the algebra of the implied effect against the baseline rows 36 to 41 (baseline = (observed - e)/(1 - e), effect = (1 - baseline) * e, with e the trial's percentage decrease in unvaccinated in rows 75 to 79), that each visit reads its own row of rows 36 to 41 and 75 to 79, that $B75:$B79 is rightly fixed to the one trial column for both district groups, and that the check columns F:G (headed 'Not high risk' and 'High risk', i.e. columns B and C) return the observed ZM-enrolled coverage in 'Baseline vaccination coverage i'!B21:C23, B32:C33 to every digit. Traced rows 36 to 41 with trace.py --brief: BCG reads row 20, the three Penta rows average PCV, DTP and HiB doses 1, 2 and 3 (rows 21 to 29), measles reads rows 32 and 33, all in the ZM-enrolled block the note on A35 calls for, each column its own. Rows 50 to 55: each reads the matching visit row of 'Vaccine efficacy and deaths amo'!B57:B62 (labels BCG, Penta-1, Penta-2, Penta-3, Measles 1, Measles 2); the six shares sum to 1. Row 56: SUMPRODUCT over the right six rows on both sides. Rows 60 to 72 (typed trial figures): ran whence.py, which finds only chance near-matches in unrelated rows, as expected for figures the note on A58 calls rough internal calculations. Checked them instead against the same trial's figures typed in the sister tab: control coverage plus SMS effect (B61+B68 and so on to B65+B72) equals the SMS-arm baseline typed in 'Effect size - mCCTs'!B199:B203 to nine digits for all five visits, so the two tabs rest on one set of trial figures and 'Baseline' here is the control arm, which is what rows 75 to 79 need. The control figures are also within 0.1 percentage points of the older working file's control coverage (sources/1__kYp-jvn, 'Effect size - High incentive'!B5:B9). Rows 75 to 79 and 81 to 86: formulas read their own visit's rows. Followed the unit's results out: row 56 to row 5, row 9 and row 2; 'CEA Main'!B24:C24 reads row 2; 'CEA Main'!B48:C48 and LeverageFunging!B12:C14 read the average of rows 20 to 25 (the adjusted per-visit effects), which is the unweighted figure their labels call for; LeverageFunging!B10 splits benefits by B24/B26. Compared the layout with benchmark 1 of 'Effect size - mCCTs' (rows 72 to 94) for the two slips filed there: here every district column reads its own baseline column, and every per-visit effect in rows 20 to 25 carries all three adjustments in rows 6 to 8, so that the weighted sum of rows 20 to 25 equals row 9. Confirmed with recalc.py that a change to a trial input (B68) moves rows 44, 2 and 'CEA Main'!C68 and leaves the check columns unchanged. Then ran git pull, unit.py --leads (no leads, no findings on these rows) and pick.py --existing on the whole tab (none).",
+  "not_checked": "The typed trial figures in rows 60 to 72 against the Chandir et al. 2022 paper, which is not in sources/; the note on A58 says they are rough internal calculations, so they could be checked only for consistency inside the workbook. The 2021 model (sources/1VGE6PqqxZ) has no ZM effect tab, so there was no earlier version of this tab to compare with. The judgement values in rows 6 to 8 were read against their notes only.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Effect size - ZM!B37:C41",
+      "suspicion": "The baseline without ZM is backed out of observed coverage with the raw trial effect ($B75:$B79), but the effect then added back in rows 20 to 25 is that effect times the three adjustments (1.2 * 0.95 * 0.9 = 1.026). So the implied coverage with ZM in rows 27 to 32 is slightly above the observed coverage it is meant to reproduce (Penta-1, high coverage districts: 0.8439 against 0.8433), although the note on A35 says observed coverage includes the effect of ZM.",
+      "why_dismissed": "Not shown to be unintended: the note on A35 speaks of subtracting SMS, and the check columns F:G test exactly the unadjusted version, which holds. The effect is small. recalc.py with rows 37 to 41 backing out the adjusted effect: rows 28 to 32 then equal observed coverage exactly, 'Effect size - ZM'!B2 0.03109990004 -> 0.03124641558 (+0.47%), C2 0.03945898105 -> 0.03964712385 (+0.48%), 'CEA Main'!C68 9.264793619 -> 9.280037726 (+0.165%). Left here for a person to judge."
+    },
+    {
+      "cells": "Effect size - ZM!B43:C43, Effect size - ZM!B60, Effect size - ZM!B67",
+      "suspicion": "Typed 0, 1 and 0 for BCG in rows of formulas or trial figures.",
+      "why_dismissed": "The notes on A43, A60 and A67 say the BCG effect is set to zero and its baseline to 1 on purpose, because reminders start after the BCG visit."
+    },
+    {
+      "cells": "Effect size - ZM!D43:E48",
+      "suspicion": "Mechanical lead: empty cells inside filled rows.",
+      "why_dismissed": "Layout only: columns B:C hold the estimates and F:G the checks; D and E are the notes columns and are empty in this block."
+    },
+    {
+      "cells": "Effect size - ZM!F43:G48, Effect size - ZM!B81:B86",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "F:G are check cells under the header 'Checks' (F41) and return the observed coverage as they should; rows 81 to 86 are labelled 'for illustration; not used in calculations'."
+    },
+    {
+      "cells": "Effect size - ZM!B50:C55",
+      "suspicion": "Both district columns read column B of the weights ($B57:$B62).",
+      "why_dismissed": "'Vaccine efficacy and deaths amo' has a single set of visit weights in column B; the $ is right."
+    },
+    {
+      "cells": "Effect size - ZM!B59",
+      "suspicion": "The reference block is headed 'Baseline' with 'SMS' beside it; if rows 60 to 65 were the SMS arm's coverage and not the control arm's, rows 75 to 79 would divide by the wrong unvaccinated share.",
+      "why_dismissed": "They are the control arm: adding the SMS effect in rows 68 to 72 gives exactly the SMS-arm coverage that the sister tab types as its baseline ('Effect size - mCCTs'!B199:B203), and the older working file's control coverage is within 0.1 points. 'SMS' is the column heading for the SMS-against-control comparison."
+    },
+    {
+      "cells": "CEA Main!B48:C48, LeverageFunging!B12:C14",
+      "suspicion": "These average rows 20 to 25 over six visits including BCG, whose effect is zero, instead of using the weighted figure in row 2.",
+      "why_dismissed": "Deliberate: the note on 'CEA Main'!D48 says costs use the unweighted increase because the cost is the same for each vaccine in the sequence, and BCG is one of the six visits."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effect size - ZM!A26",
+      "note": "For whoever audits rows 1 to 41 of this tab: the heading over rows 27 to 32 reads 'Implied vaccination rates with incentives', but this tab is the effect of ZM alone (reminders, no incentives); the wording matches 'Effect size - mCCTs'!A64, where it belongs. Nothing reads rows 27 to 32, so no number is affected. I did not audit that unit and have not filed it."
+    },
+    {
+      "cells": "Effect size - ZM!B13:C18",
+      "note": "For the same auditor: rows 13 to 18 ('Baseline') and rows 27 to 32 are where the small mismatch described under leads_dismissed shows (implied coverage with ZM slightly above observed coverage)."
+    }
+  ],
+  "feedback": "No command was refused. A choice the instructions left to me: the back-out of the ZM effect with the unadjusted trial effect (first dismissed lead) can be read as an inconsistency or as an approximation; since the workbook's own check columns test the unadjusted version and the effect on the result is 0.165%, I recorded it and did not file it. whence.py's 'near' matches for small probabilities typed to ten digits were all chance hits in unrelated rows of a large source workbook; a line saying that the row labels do not resemble the target's would help a hurried reader not to take them for the source.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
