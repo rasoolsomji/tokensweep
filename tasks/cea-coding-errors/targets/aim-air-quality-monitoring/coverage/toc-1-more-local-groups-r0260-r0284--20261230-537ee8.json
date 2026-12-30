@@ -1,0 +1,63 @@
+{
+  "unit": "toc-1-more-local-groups-r0260-r0284",
+  "snapshot": "ed659b9c52fa",
+  "completed": true,
+  "checked": "Read every row of the unit (the unsuccessful-case cost rows 260 to 264, the impact rows 266 to 270 and the result blocks 274 to 277 and 281 to 284), using unit.py's grouping for the 31 year columns and reading by hand the first cell, the cell after the hidden columns (M) and the '31 +' cell (AK) of each row. Read the rest of the timeline (rows 247 to 258) and the whole 'Timing to scale and discounting' section (rows 131 to 196) that the timeline is meant to reproduce, and rows 5 to 99 for what the inputs are. Checked each timeline formula against its closed-form counterpart, and then tested the pair with recalc.py under changed inputs: a variable cost (B21 = 1,000,000 and 500,000), probability of success 0.3 and 0.5, last year if unsuccessful 2, 3, 5, 6 and 7, impact starting in year 1 with people reached in the first year, longer scaling and running periods (B134 = 6, B166 = 9, B146 = 12), a yearly chance of change happening anyway of 3%, one-off costs spread over years 2 to 4, and B146 = \"ongoing\" with and without a separate variable-cost discount rate. In every case but the two filed, B258 = B190, B264 = B191 and B270 = B196 and the three check cells passed. Compared rows 260 to 284 with rows 263 to 287 of 'ToC #2 Stronger local teams ': the formulas are the same after the three-row shift. Confirmed that Summary!E2 and F2 read B281 and B282. Searched the other aim- targets' snapshots for the two template formulas to see whether a sister has a corrected version (none has). Then git pull, unit.py --leads (nothing) and pick.py --existing on the four cells filed.",
+  "not_checked": "The model-specific inputs in rows 8 to 99 were read for orientation only, not audited; no typed value was checked against its source (the cited pages are not in sources/). The uncertainty columns I to L, which no result reads. The second pathway tab beyond the comparison of its timeline rows.",
+  "findings": [
+    "toc-1-more-local-groups-ak257-perpetuity-uses-fixed-rate",
+    "toc-1-more-local-groups-b156-ref-error-in-branch"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "ToC #1 More local groups!B260:AG261",
+      "suspicion": "Rows 260 and 261 are filled only to column AG (year 27) while rows 262 and 263 run to AK, so AH263:AK263 read empty cells (mechanical lead 4).",
+      "why_dismissed": "The gap could only matter if an unsuccessful charity ran past year 27 (B113 > 27); the input's suggested value is 4. Not a plausible input, so not filed. The same gap is in the second pathway tab (rows 263 and 264)."
+    },
+    {
+      "cells": "ToC #1 More local groups!AK249, ToC #1 More local groups!AK253",
+      "suspicion": "The '31 +' cells of the two scaling rows read column AI (two columns back) where every other cell reads the column before it; AK266 in my unit reads AJ.",
+      "why_dismissed": "Outside the unit, and reached only if a scaling period ends in year 31 or later (B134 or B166 of 31 or more, against suggested values of 2 to 8). Harmless in any plausible case, so recorded here and not filed."
+    },
+    {
+      "cells": "ToC #1 More local groups!M266",
+      "suspicion": "Mechanical lead: M266 has a different formula from its neighbours (it reads H266).",
+      "why_dismissed": "Deliberate: columns I to L are the uncertainty section, so year 7 in column M follows year 6 in column H."
+    },
+    {
+      "cells": "ToC #1 More local groups!AK263, ToC #1 More local groups!AK269",
+      "suspicion": "Mechanical lead: the last cell of rows 263 and 269 differs from the rest of the row.",
+      "why_dismissed": "These are the '31 +' perpetuity cells, as their note says. Both divide by the rate they discount with and use (1-rate)^(31-1), which is the sum of the series from year 31 on. The one that does not, AK257, is filed."
+    },
+    {
+      "cells": "ToC #1 More local groups!B266:B267, ToC #1 More local groups!B269",
+      "suspicion": "Year 0 of the impact rows is a typed 0, where the formula in the other columns would return B168 when the impact period starts in year 0.",
+      "why_dismissed": "The note on A165 requires the first-year reach to be 0 when the period starts in year 0, so the formula would return 0 as well; and a year-0 value could not be discounted with (1-rate)^(year-1) in the same way."
+    },
+    {
+      "cells": "ToC #1 More local groups!B262, ToC #1 More local groups!B276:B277, ToC #1 More local groups!B283:B284",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Display totals and the cost-effectiveness lines for a reader; Summary recomputes the ratio from B281 and B282 and gets the same 59.89."
+    },
+    {
+      "cells": "ToC #1 More local groups!B258, ToC #1 More local groups!B270",
+      "suspicion": "With a period ending after year 30 but not 'ongoing' (B146 = 40), the timeline treats everything from year 31 as a perpetuity and disagrees with the closed formulas.",
+      "why_dismissed": "Acknowledged by the note on A247: 'Template timeline goes up to 30 years. If modelling more than 30 years, but not \"ongoing\", then will need to extend the timeline'. The check cells report the error."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "aim-differentiated-learning Main CEA!AK242, aim-smallholder-loans Main CEA!AK338",
+      "note": "For whoever audits those targets (they are other workbooks on the same template): the perpetuity cell of 'Total costs (if successful) discounted' divides the variable-cost term by the fixed-cost discount rate, as filed here in toc-1-more-local-groups-ak257-perpetuity-uses-fixed-rate. In those two models the cell is not zero, since their periods are ongoing and they have variable costs, so there the slip is one input change away from the result (their two rates are equal today). aim-aid-quality, aim-brick-kilns and aim-kangaroo-care have the same formula with a zero cell."
+    },
+    {
+      "cells": "ToC #1 More local groups!B22",
+      "note": "Not mine and already left as a handoff by the Summary auditor; I only confirm I saw the same thing while reading the inputs: the label and unit say per local team, the formula divides by people reached. The input is 0."
+    }
+  ],
+  "feedback": "The unit is almost entirely Ambitious Impact's template (the timeline and result blocks are the same formulas in some twenty targets), so a per-target audit of these rows repeats the same reading each time; both findings here are template slips that exist in the sister workbooks too, and I filed only this workbook's cells and left a handoff, since the instructions do not say whether a template slip should be filed once or in every target that carries it. A choice I had to make: both findings need a changed input to show (one needs three changed inputs in this model), and I sized them as latent and said how many changes each takes. recalc.py accepted a text input written as a formula (--set 'Tab!B146==\"ongoing\"'); TASK.md does not mention that this works, and it is the only way to test the 'ongoing' branches.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

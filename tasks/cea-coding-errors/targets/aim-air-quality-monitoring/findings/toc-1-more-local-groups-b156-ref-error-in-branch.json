@@ -1,0 +1,82 @@
+{
+  "id": "toc-1-more-local-groups-b156-ref-error-in-branch",
+  "snapshot": "ed659b9c52fa",
+  "unit": "toc-1-more-local-groups-r0260-r0284",
+  "category": "wrong-reference",
+  "cells": [
+    "ToC #1 More local groups!B156",
+    "ToC #2 Stronger local teams !B159"
+  ],
+  "claim": "B156, the discounted one-off costs if the charity fails, holds a broken reference (#REF!) in the branch for a charity that stops partway through the years the one-off costs are spread over; the lost reference is the yearly amount in B154 (B159 and B157 in the second pathway tab).",
+  "evidence": [
+    {
+      "cell": "ToC #1 More local groups!A156",
+      "value": "NPV of fixed costs over period, if not successful [assumes steady]"
+    },
+    {
+      "cell": "ToC #1 More local groups!B156",
+      "formula": "=IF(B$113<B152,0,IF(B$113>=B153,B155, ( #REF!*((1-(1-B$131)^B$113))/(B$131) - #REF!*((1-(1-B$131)^(B152-1)))/(B$131) )))"
+    },
+    {
+      "cell": "ToC #1 More local groups!B149",
+      "formula": "=IF(B$113<B145,0,IF(B$113>=B146,B148, ( B147*((1-(1-B$131)^B$113))/(B$131) - B147*((1-(1-B$131)^(B145-1)))/(B$131) )))"
+    },
+    {
+      "cell": "ToC #1 More local groups!B154",
+      "formula": "=B$13/(B153-B152+1)"
+    },
+    {
+      "cell": "ToC #1 More local groups!A154",
+      "value": "Costs each year over period are"
+    },
+    {
+      "cell": "ToC #1 More local groups!B152",
+      "value": 2
+    },
+    {
+      "cell": "ToC #1 More local groups!B153",
+      "value": 2
+    },
+    {
+      "cell": "ToC #1 More local groups!B113",
+      "value": 4
+    },
+    {
+      "cell": "ToC #1 More local groups!B191",
+      "formula": "=B$143+B$156+B$149+B$174+B$183"
+    },
+    {
+      "cell": "ToC #1 More local groups!C264",
+      "formula": "=IF(ROUND(B264,0)=ROUND(B191,0),\"$\",\"ERROR please check formulas are corect\")"
+    },
+    {
+      "cell": "ToC #2 Stronger local teams !B159",
+      "formula": "=IF(B$114<B155,0,IF(B$114>=B156,B158, ( #REF!*((1-(1-B$134)^B$114))/(B$134) - #REF!*((1-(1-B$134)^(B155-1)))/(B$134) )))"
+    },
+    {
+      "cell": "ToC #2 Stronger local teams !B157",
+      "formula": "=B$13/(B156-B155+1)"
+    }
+  ],
+  "expected": "Both #REF! in B156 should be B154, the one-off cost per year, as the same formula one block up (B149) uses its own yearly cost B147; in the second pathway tab, B157 in B159.",
+  "proposed_fix": [
+    {
+      "cell": "ToC #1 More local groups!B156",
+      "formula": "=IF(B$113<B152,0,IF(B$113>=B153,B155, ( B154*((1-(1-B$131)^B$113))/(B$131) - B154*((1-(1-B$131)^(B152-1)))/(B$131) )))"
+    },
+    {
+      "cell": "ToC #2 Stronger local teams !B159",
+      "formula": "=IF(B$114<B155,0,IF(B$114>=B156,B158, ( B157*((1-(1-B$134)^B$114))/(B$134) - B157*((1-(1-B$134)^(B155-1)))/(B$134) )))"
+    }
+  ],
+  "explanation": "Rows 152 to 156 spread the one-off fixed costs (B13) evenly over the years B152 to B153 and discount them. B156 is the version for a charity that fails and stops after year B113. It has three branches: nothing if the charity stops before the costs begin, the full amount B155 if it runs to the end of them, and otherwise the part spent up to year B113. The third branch reads '#REF!' twice where the yearly amount belongs. The formula is a copy of B149, the same calculation for the ongoing fixed costs, where that place is taken by B147 ('Costs each year over period are'); the cell with that label in this block is B154. Today the third branch is not reached, because the one-off costs fall in a single year (B152 = B153 = 2) and the charity runs to year 4 if unsuccessful, so B156 returns B155 and shows no error. It is reached as soon as the one-off costs are spread past the last year an unsuccessful charity runs, for example over years 2 to 5 (B153 = 5) with B113 left at 4. B156 then returns #REF!, and so do B191 (costs if not successful), B192 and B195 (expected cost per successful charity), and C264, the cell in my unit that checks the timeline against B191. The timeline itself (rows 260 to 264) handles the case correctly, and the final result reads the timeline, so the result stays right while the closed formulas and the check that is supposed to confirm it show errors. With B154 restored the two agree to the dollar. Innocent explanation considered: that the branch is dead by design. It is not: B152 and B153 are inputs ('Costs are spread out starting/ending in year __') and B113 is an input with a suggested value of 4. The same broken reference is in the second pathway tab (B159) and, as another agent noted for aim-battery-recycling, in the other models built on this template, so it comes from Ambitious Impact's template; I file only the cells of this workbook. I came to it from C264 in my unit, which compares the timeline with B191.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py on the first pathway tab. Correction alone: B156 stays 57600, B191 stays 1164534.4, Summary!G2:G4 and D6 unchanged. With B153 = 5 (one-off costs spread over years 2 to 5), workbook as it stands: B156 57600 -> #REF!, B191 -> #REF!, B192 -> #REF!, B195 -> #REF!, C264 '$' -> #REF!, while the timeline total B264 is 1148429.44 and the final cost B281 2440739.449. Same input with the correction: B156 41495.04, B191 1148429.44 (equal to B264), B192 and B195 2440739.449 (equal to B281), C264 '$'. The output cells Summary!G2:G4 are the same with and without the correction in both cases, because they read the timeline."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
