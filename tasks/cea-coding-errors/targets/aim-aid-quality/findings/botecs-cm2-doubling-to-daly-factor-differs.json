@@ -1,0 +1,89 @@
+{
+  "id": "botecs-cm2-doubling-to-daly-factor-differs",
+  "snapshot": "d2c8272ddb8f",
+  "unit": "cea-1-education-best-buys-r0061-r0114",
+  "category": "transcription-error",
+  "cells": [
+    "BOTECs!CM2",
+    "BOTECs!CM7:CM9"
+  ],
+  "claim": "BOTECs!CM2 converts dollars per income doubling to dollars per DALY with a typed 2.5, while the model's own fixed conversion ('CEA 1 - Education best buys'!B32, =1/2.3) and the lesson plans CEA behind the new programme's DALYs use 2.3, so the two sides of the net effect in B134, B137 and B140 (new programme's DALYs minus the displaced grant's DALYs) are counted in DALYs of different sizes.",
+  "evidence": [
+    {
+      "cell": "BOTECs!CM2",
+      "value": 2.5
+    },
+    {
+      "cell": "BOTECs!CL3",
+      "value": "$/income doubling"
+    },
+    {
+      "cell": "BOTECs!CM3",
+      "value": "Converted to $/DALY"
+    },
+    {
+      "cell": "BOTECs!CM7",
+      "formula": "=CL7*$CM$2"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!A32",
+      "value": "One year of doubled consumption to DALYs [fixed]"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B32",
+      "formula": "=1/2.3"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B118",
+      "formula": "=BOTECs!CM7"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B119",
+      "formula": "=B117/B118"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B39",
+      "formula": "=B36*(B38/1000)"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B134",
+      "formula": "=B26/(B39-B119)*1/(B$105*(1-B$111))"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B137",
+      "formula": "=B95/(B42-B124)*1/(B$105*(1-B$111))"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!B66",
+      "formula": "=1/2.3"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!B123",
+      "formula": "=B66*(ln(1+B120)/ln(2))"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (SSA)!B68",
+      "formula": "=1/2.3"
+    }
+  ],
+  "expected": "BOTECs!CM2 should hold the same conversion as the rest of the model, 2.3 income doublings per DALY (or read it from 'CEA 1 - Education best buys'!B32 as =1/B32), so that the displaced grants and the new programme are measured in the same DALYs.",
+  "proposed_fix": [
+    {
+      "cell": "BOTECs!CM2",
+      "formula": "=1/'CEA 1 - Education best buys'!B32"
+    }
+  ],
+  "explanation": "The education results are the charity's cost divided by a difference: DALYs from one average grant spent on structured pedagogy (B39, B42, B45) minus DALYs from the real grant it would displace (B119, B124, B129). Both terms are income effects turned into DALYs. The first term comes from B36, typed from Ambitious Impact's lesson plans CEA (sources/1qp0I0djz4), which converts income doublings to DALYs with 'GiveWell moral weight: Doubled years of income equivalent in DALYs' = 1/2.3 (B66 in its Rwanda tab, B68 in its SSA tab). CEA 1 carries the same constant in B32, labelled 'One year of doubled consumption to DALYs [fixed]', =1/2.3. The second term comes from BOTECs rows 7 to 9: column CL is the cost per income doubling and column CM, headed 'Converted to $/DALY', is =CL7*$CM$2 with CM2 a typed 2.5 under 'Do not edit'. So the displaced grants are converted at 2.5 doublings per DALY and the new programme at 2.3. The same quantity has two values in one workbook, and they meet in one subtraction. Because 2.5 is the larger factor, each displaced grant is credited with 8% fewer DALYs than the model's own conversion would give it, which makes the net effect look larger. The effect is small where the displaced grant is poor value (New Zealand, Australia) and material where it is good value: Sweden's displaced teacher-training grant is half of the new programme's DALYs. What I checked to rule out an innocent explanation: CM2 has no label, description or note beyond the template's 'Do not edit'; it is the quick-estimate template's default and B32 is the full template's default, so the mismatch looks like two template vintages, not a choice made for this model; nothing in Key or in rows 115 to 129 of CEA 1 mentions a different weight for the comparison grants. B32 itself is read only by an unfilled timeline cell (B253), so the model never applies its own constant to the BOTEC figures. I came to these cells by following the results that read my unit (B134, B137 and B140 read B105 and B111) back through their other terms; they are outside the unit's rows. The health and cash tabs do not read BOTECs.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with BOTECs!CM2 = 2.3: 'CEA 1 - Education best buys'!B118 2093.345203 -> 1925.877587, B119 1276.746901 -> 1387.76837, B124 16015.51664 -> 17408.17026, B129 636.5385196 -> 691.8896953; results B134 (New Zealand) 100.2640532 -> 100.4847638 (+0.22%), B137 (Sweden) 314.7000365 -> 344.4913023 (+9.47%), B140 (Australia) 81.19758973 -> 81.26966217 (+0.09%). Dollars per DALY, so higher is worse."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "unit": "cea-1-education-best-buys-r0061-r0114",
+  "snapshot": "d2c8272ddb8f",
+  "completed": true,
+  "checked": "Read every row of the unit. Most of it is unfilled template (the '[Effect 2]' block, 'Combining estimates' with its example values, health disbenefits, reach, the uncertainty columns I to L); the live cells are row 79 (=B39), the R1 block in rows 95 to 99 and the tractability inputs in rows 105 to 112. Recomputed B95, B97, B98, B99, B110, B111 and B112 by hand. Listed column B of all three CEA tabs side by side (CEA 1 rows 9 to 145, CEA 2, CEA 3) and compared the corresponding rows and their description and source text: the unit's formulas are the same in all three after the row shift, and the typed tractability inputs are equal except the probability of success. Followed the unit's results downstream into B134, B137 and B140 and from there back through every other term: B26 and its three cost lines, B36, the three funding-tab averages in B38, B41 and B44 (each AVERAGE covers every data row of its tab), the three comparison grants in B117, B122 and B127 (each matches the grant its row 116, 121 or 126 names: NZ Education Funding row 288, Sweden Education Funding row 10, Australia Education Funding row 32) and BOTECs rows 7 to 9, which I read formula by formula. Ran whence.py on B36, B14 and B117 and compared B36 with rows 116 to 126 of both tabs of the cited lesson plans CEA, including recalculating that workbook under other weightings. Then pulled, ran unit.py --leads (nothing) and pick.py --existing on the cells I was about to file.",
+  "not_checked": "The typed figures inside BOTECs rows 7 to 9 (costs per person, effect sizes, fertility rates, populations) and in B14 (the two Open Philanthropy grants) against the pages they cite, none of which is in sources/. The pasted grant lists in the six funding tabs beyond their averages and the three rows used. The uncertainty columns I to L, which no result reads. CEA 2 and CEA 3 beyond the side-by-side comparison of column B.",
+  "findings": [
+    "botecs-cm2-doubling-to-daly-factor-differs",
+    "cea-1-education-best-buys-b36-differs-from-cited-model"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA 1 - Education best buys!B134, CEA 1 - Education best buys!B137, CEA 1 - Education best buys!B140",
+      "suspicion": "The three results do not read the cost from the same cell: New Zealand and Australia divide B26 (total fixed costs), Sweden divides B95 (R1 cost, =B$26+B$27*B96). CEA 2 has the same mix the other way round (B137 reads B98, B140 reads B26).",
+      "why_dismissed": "B95 equals B26 unless a variable cost per person and a reach are entered, and the authors left that whole section of the template unfilled on purpose (the model works per grant, not per person). Untidy, but there is no plausible input that makes the three differ."
+    },
+    {
+      "cells": "CEA 1 - Education best buys!B79, CEA 1 - Education best buys!B48",
+      "suspicion": "Row 79 copies B39 and the results read B39, B42 and B45 directly, so the internal and external validity adjustments in rows 46 and 47, and B48 which applies them, reach nothing.",
+      "why_dismissed": "Rows 46 and 47 are empty template inputs; the authors say in A143 that the cost-effectiveness they take from the lesson plans CEA already carries its own adjustments. Nothing typed is being ignored."
+    },
+    {
+      "cells": "CEA 1 - Education best buys!B105, CEA 2 - Health best buys!B108, CEA 3 - Cash!B95",
+      "suspicion": "Probability of success is 0.15 in CEA 1 and CEA 2 and 0.2 in CEA 3; the description in CEA 1 says 'downward adjustment in 2026' and in CEA 2 'Downward adjustment in 2025'.",
+      "why_dismissed": "An earlier audit already left the 0.15 against 0.2 difference as a handoff. Within CEA 1 the value and its description agree (lower end of 20 to 30%, then adjusted down). CEA 3's description has no adjustment remark and its 0.2 is the lower end it describes, so each tab is consistent with its own text; whether CEA 3 was meant to be adjusted too cannot be shown from the workbook. The 2025 against 2026 wording is a note detail with no number behind it."
+    },
+    {
+      "cells": "CEA 1 - Education best buys!B111, CEA 1 - Education best buys!B106",
+      "suspicion": "The results discount by B111, the chance the change happens anyway within B106 years, and B106 is the 'last year charity runs if unsuccessful' input (2), so an input about failure sets the horizon of the counterfactual.",
+      "why_dismissed": "B111 is the template's 'in case useful' row built on B106, and the authors chose to use it in their hand-written R2 formula in all three tabs. A modelling shortcut, not a wrong reference."
+    },
+    {
+      "cells": "CEA 1 - Education best buys!B26",
+      "suspicion": "'Total fixed costs' under 'TOTAL CHARITY COSTS WHEN AT SCALE' is =B12+B14+B15 (first-year cost plus two one-off costs) and leaves out the ongoing annual fixed cost B13, which the template's own uncertainty column K26 still reads.",
+      "why_dismissed": "The model values one redirected grant against a one-off campaign, and the same formula is in CEA 2 (CEA 3 has =B12+B14, with one upfront line). Deliberate, though B13 = 280,000 is read by nothing in the live results."
+    },
+    {
+      "cells": "CEA 1 - Education best buys!B122, CEA 2 - Health best buys!B123",
+      "suspicion": "The Swedish comparison grant has the same amount, 1,886,240.816, in the education tab (UNICEF teacher training, Afghanistan) and the health tab (UNICEF Scaling Up Nutrition, Zambia), which looked like one figure copied into both.",
+      "why_dismissed": "Both read their own funding tab ('Sweden Education Funding'!B10 and 'Sweden Health Funding'!B17), and a third Swedish grant (Sweden Health Funding B16) has the same amount: equal round sums in kronor converted at one rate."
+    },
+    {
+      "cells": "CEA 1 - Education best buys!B73",
+      "suspicion": "Mechanical lead: the weighted geometric average mixes LOG10 and LOG.",
+      "why_dismissed": "LOG defaults to base 10, the cells are the template's example block with values such as 99999, and nothing reads them."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "BOTECs!AF7, BOTECs!R7",
+      "note": "Seen while reading BOTECs row 7, not audited: the number of scholarship recipients is backed out of the grant itself, =(2672672-200000)/P7, with the grant amount typed in the formula instead of read from 'NZ Education Funding'!B288 or 'CEA 1 - Education best buys'!B117, and R7 then reproduces 2,672,672 by construction. Harmless today; it would not follow a change of comparison grant."
+    },
+    {
+      "cells": "BOTECs!N7:N9",
+      "note": "Policy costs are a typed 0 in rows 7 and 8 and =50000+(5*I9) in row 9, and one-off costs J are empty in row 7 and 100,000 in rows 8 and 9. Possibly deliberate differences between the three grants; whoever audits botecs-r0001-r0019 should check them against the notes in columns K, M and O."
+    },
+    {
+      "cells": "BOTECs!U8",
+      "note": "The 'variable costs as a proportion of total' check reads P8*Y8 in row 8 where rows 7 and 9 read P*AB. Y8 and AB8 are equal (AB8 is =Y8), so no number differs; a check cell only."
+    }
+  ],
+  "feedback": "Both findings are outside the unit's rows; the unit itself is almost entirely unfilled template, as the earlier audit of the last rows of CEA 2 also found, so the formula count overstates what there is to check. A choice the instructions left to me: the task says a typed value within 0.1% of its cited source is not reportable and that 'nothing found' often means a rebuilt source; B36 differs from its cited, public source by 3% and 13% and cannot be reproduced from it, so I filed it as stale-value at medium confidence and said in the finding that the source may have been revised after the copy. If maintainers treat a later revision of a cited workbook as outside the task whatever its size, that finding should be dropped.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
