@@ -1,0 +1,160 @@
+{
+  "id": "source-data-be7-numbers-stored-as-text",
+  "snapshot": "66df6ab248a4",
+  "unit": "program-reach-r0001-r0038",
+  "category": "other",
+  "cells": [
+    "Source data!BE7:BE9",
+    "Source data!BE18",
+    "Source data!BE21",
+    "Source data!BE30",
+    "Inputs!M39:N39",
+    "Inputs!X39",
+    "Inputs!AA39",
+    "Inputs!AJ39"
+  ],
+  "claim": "Six cells of the pasted JJM table, the planned house connections of proposed single-village schemes (column BE) for Odisha, Jharkhand, Assam, Chhattisgarh, Karnataka and West Bengal, are text ('2,20,331', with Indian digit grouping) and not numbers, so the SUM in Inputs row 39 leaves them out and the share of the rural population reachable at SVS sites is understated for Jharkhand, Assam, Chhattisgarh, Karnataka and West Bengal.",
+  "evidence": [
+    {
+      "cell": "Source data!BE3",
+      "value": "SVS (Proposed)\nNo. of house connections planned"
+    },
+    {
+      "cell": "Source data!BE7",
+      "value": "1,06,565"
+    },
+    {
+      "cell": "Source data!BE8",
+      "value": "2,20,331"
+    },
+    {
+      "cell": "Source data!BE9",
+      "value": "9,17,720"
+    },
+    {
+      "cell": "Source data!BE18",
+      "value": "3,29,702"
+    },
+    {
+      "cell": "Source data!BE21",
+      "value": "5,09,152"
+    },
+    {
+      "cell": "Source data!BE30",
+      "value": "3,25,619"
+    },
+    {
+      "cell": "Source data!BE6",
+      "value": 495612
+    },
+    {
+      "cell": "Source data!BA8",
+      "value": 6913
+    },
+    {
+      "cell": "Source data!BB8",
+      "value": 5746
+    },
+    {
+      "cell": "Source data!BC8",
+      "value": 1979286
+    },
+    {
+      "cell": "Source data!BD8",
+      "value": 1058019
+    },
+    {
+      "cell": "Source data!BG8",
+      "value": 407
+    },
+    {
+      "cell": "Source data!BH8",
+      "value": 383
+    },
+    {
+      "cell": "Source data!BI8",
+      "value": 2253123
+    },
+    {
+      "cell": "Source data!BJ8",
+      "value": 215873
+    },
+    {
+      "cell": "Source data!BK8",
+      "value": 119813
+    },
+    {
+      "cell": "Inputs!M39",
+      "formula": "=sum(filter('Source data'!$BA$4:$BF$35,'Source data'!$AZ$4:$AZ$35=Inputs!M1))/(sum(filter('Source data'!$BA$4:$BL$35,'Source data'!$AZ$4:$AZ$35=Inputs!M1)))"
+    },
+    {
+      "cell": "Inputs!M39",
+      "value": 0.5408156625
+    },
+    {
+      "cell": "Inputs!N39",
+      "value": 0.5841292533
+    },
+    {
+      "cell": "Inputs!X39",
+      "value": 0.8464166469
+    },
+    {
+      "cell": "Inputs!AA39",
+      "value": 0.6898064822
+    },
+    {
+      "cell": "Inputs!AJ39",
+      "value": 0.05750035126
+    },
+    {
+      "cell": "Inputs!L39",
+      "value": 0.35
+    },
+    {
+      "cell": "Inputs!M40",
+      "formula": "=if((90%-M39)<0,0%,(90%-M39))"
+    },
+    {
+      "cell": "Program reach!M18",
+      "formula": "=Inputs!M39"
+    }
+  ],
+  "expected": "The six cells should hold numbers (106565, 220331, 917720, 329702, 509152, 325619) like the rest of column BE, so that Inputs row 39 counts proposed SVS connections for every state, as its note says it does.",
+  "proposed_fix": [
+    {
+      "cell": "Source data!BE7",
+      "value": 106565
+    },
+    {
+      "cell": "Source data!BE8",
+      "value": 220331
+    },
+    {
+      "cell": "Source data!BE9",
+      "value": 917720
+    },
+    {
+      "cell": "Source data!BE18",
+      "value": 329702
+    },
+    {
+      "cell": "Source data!BE21",
+      "value": 509152
+    },
+    {
+      "cell": "Source data!BE30",
+      "value": 325619
+    }
+  ],
+  "explanation": "I came to this from Program reach row 18 of my unit, which copies Inputs row 39, the 'Proportion of rural population reachable with ILC devices installed at JJM's SVS sites'. Inputs!M39 and its neighbours are SUM(FILTER(BA:BF for the state)) divided by SUM(FILTER(BA:BL for the state)), over the JJM table pasted in 'Source data'!AZ3:BL35. The note on Inputs!E39 says the share is 'the ratio of Completed, Ongoing, and Proposed households connected to SVS to Completed, Ongoing, and Proposed households connected to either SVS or MVS'. Column BE is 'SVS (Proposed), No. of house connections planned'. In 26 of its 32 state rows the cell is a number. In six it is stored as text, written with Indian digit grouping: BE7 '1,06,565' (Odisha), BE8 '2,20,331' (Jharkhand), BE9 '9,17,720' (Assam), BE18 '3,29,702' (Chhattisgarh), BE21 '5,09,152' (Karnataka), BE30 '3,25,619' (West Bengal). The snapshot records them with type s (string), where for instance BE6 is the number 495612. SUM ignores text, so these proposed connections drop out of both the numerator and the denominator. The stored results confirm it. For Jharkhand the numeric SVS cells add to 6913+5746+1979286+1058019 = 3,049,964 and the MVS cells to 407+383+2253123+215873+119813 = 2,589,599; 3,049,964 / 5,639,563 = 0.5408157, which is the stored M39 to every digit. With the 220,331 proposed connections counted it is 3,270,295 / 5,859,894 = 0.5580809. The same recomputation reproduces the stored value exactly for the other four states and gives, with the text cell counted: Assam 0.5841293 -> 0.6267210, Chhattisgarh 0.8464166 -> 0.8535601, Karnataka 0.6898065 -> 0.7059581, West Bengal 0.0575004 -> 0.0713621. Odisha's BE7 is also text, but Inputs!L39 is a typed 0.35 (its note explains the figure comes from Evidence Action), so nothing changes there. Telangana has no row in the JJM table and O39 is the average of the other states, so it moves slightly as well (0.5573853 -> 0.5609784). The understated SVS share feeds the MVS share (Inputs row 40, 90% minus row 39), the yearly additions in Inputs rows 47 and 48, the target populations in Program reach rows 25 to 36, and from there the people reached in the other-state streams. Innocent explanations considered: that proposed schemes were meant to be left out (the note names them, and the other 26 states' proposed figures are counted, including the large ones for Andhra Pradesh and Rajasthan); that the text cells are an artefact of the export (the stored formula results in row 39, which the export does not recompute, already exclude them). whence.py finds no source workbook for the table; its header links the JJM website, and the lakh-style grouping suggests these six figures were pasted or typed from a differently formatted view. A check of snapshot/cells shows that all 384 cells of BA4:BL35 are present and that these six are the only ones stored as text. The cells are outside my unit; I am filing under the unit whose row 18 led me to them.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py cannot evaluate the FILTER formulas or carry values through the TRANSPOSE rows, so I set the receiving cells by hand in three passes. Pass 1: Inputs!M39 = 0.5580809141, N39 = 0.6267210254, X39 = 0.8535600989, AA39 = 0.7059580846, AJ39 = 0.0713620976 (the shares with the text cells counted); this moved Inputs!O39 0.5573853186 -> 0.560978424 and, for example, Program reach!M27 4222022.618 -> 4356808.039 and N27 6579853.089 -> 7059622.937. Pass 2: the new values of Program reach rows 27 to 36 for columns M, N, O, X, AA and AJ typed into I:M of the matching TRANSPOSE rows (141 to 143, 152, 155, 164 and 167 to 169, 178, 181, 190). Pass 3: the resulting totals of Program reach rows 210 to 261, 279 to 304 and 312 to 337 for those states typed into Main CEA rows 65, 66, 87, 88 and 89. Result: Main CEA!H65 96199134.15 -> 96803802.19, H66 34151267.89 -> 33848933.87, H70 60213534.94 -> 60350257.33 (+0.227%); Main CEA!H4 6.880379686 -> 6.894468533 (+0.205%), H5 6.968903481 -> 6.968980054, H2 and H3 unchanged, Main CEA!H6 21.63925431 -> 21.65341973 (+0.0655%), Simple CEA!H33 the same. By state, Program reach row 4 (people reached through policy impact) changes by +1.2% for Jharkhand, +2.87% for Assam, +0.41% for Chhattisgarh, +1.02% for Karnataka and +1.45% for West Bengal. The fourth stream's overall figure uses only Rajasthan, Bihar and Uttar Pradesh, so it barely moves."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
