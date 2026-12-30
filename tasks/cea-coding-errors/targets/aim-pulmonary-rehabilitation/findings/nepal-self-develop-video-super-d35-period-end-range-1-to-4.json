@@ -1,0 +1,75 @@
+{
+  "id": "nepal-self-develop-video-super-d35-period-end-range-1-to-4",
+  "snapshot": "28e932ee6306",
+  "unit": "nepal-self-develop-video-super-r0137-r0178",
+  "category": "transcription-error",
+  "cells": [
+    "Nepal self-develop (video super!D35:E35",
+    "Nepal myCOPD partnership model!D33:E33",
+    "Thailand myCOPD partnership mod!D33:E33",
+    "India myCOPD partnership model!D33:E33"
+  ],
+  "claim": "The year in which cost period 2 ends is 10 in column B, but the distribution entered for it for the simulation is lognormal with a 5% point of year 1 and a 95% point of year 4 (mean 2.19): a range that does not contain the expected value and lies before the period begins in year 4.",
+  "evidence": [
+    {
+      "cell": "Nepal self-develop (video super!A35",
+      "value": "Cost period 2 ends on year ___ OR \"ongoing\" [suggest: 16]"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B35",
+      "value": 10
+    },
+    {
+      "cell": "Nepal self-develop (video super!C35",
+      "value": "LogNormal"
+    },
+    {
+      "cell": "Nepal self-develop (video super!D35",
+      "value": 1
+    },
+    {
+      "cell": "Nepal self-develop (video super!E35",
+      "value": 4
+    },
+    {
+      "cell": "Nepal self-develop (video super!K35",
+      "value": 2.18566878511299
+    },
+    {
+      "cell": "Nepal self-develop (video super!B34",
+      "formula": "=B23+1"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B34",
+      "value": 4
+    },
+    {
+      "cell": "Nepal self-develop (video super!B174",
+      "value": 10
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B33",
+      "value": 10
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!D33",
+      "value": 1
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!E33",
+      "value": 4
+    }
+  ],
+  "expected": "The 5% and 95% points in columns D and E should bracket the expected end year of 10 and lie after the period's first year (other models on this template have, for example, 16 with 5 to 35, or 7 with 5 to 8), or the row should carry no distribution, like the end of impact period 2 in row 174.",
+  "proposed_fix": [],
+  "explanation": "The README of this target explains the layout: column B is the expected value that feeds the formulas, column C names a distribution for Ambitious Impact's simulation software, and columns D and E hold its 5% and 95% points (K and L show the resulting mean and median). For 'Cost period 2 ends on year ___', B is 10, C is LogNormal, D is 1 and E is 4, and K shows a mean of 2.19. The expected value is two and a half times the 95% point. Worse, the period starts in year 4 (B34 =B23+1), so almost every draw from the entered distribution ends the period before it begins. The cost formula is not built for that: with B35 set to the distribution's own mean, 2.185668785, recalc.py gives B37 = -233,029 (a negative fixed cost) and the result falls from 117.39 to 46.30 dollars per DALY. So whatever the simulation does with this row, it is not sampling around the model's point estimate. The same four entries are in row 33 of the three partnership tabs (and in the unused old tab). Other workbooks on the same template show what a consistent row looks like: an expected 16 with points 5 and 35, or an expected 7 with points 5 and 8; none of them has 1 and 4, so this is not a template default. The matching input on the impact side, 'Impact period 2 ends on year ___' (B174 = 10), has no distribution at all, so even a sensible range here would move costs without moving impact. What I cannot see is the simulation itself, which is outside the workbook, so I cannot say how far the published uncertainty range is affected; hence impact unknown and no proposed values. Column B, and with it every point estimate in the workbook, is unaffected. The cells are above my unit's rows; I came across them while reading the tab's cost section.",
+  "impact": {
+    "size": "unknown",
+    "basis": "Columns D and E are read only by the mean and median in K and L and by simulation software outside the workbook, so recalc.py cannot measure the effect on the published uncertainty range. No point estimate changes: 'Nepal self-develop (video super'!B205 stays 117.3900815 whatever D35:E35 hold. To show what draws from the entered range do to the formulas: with B35 set to 2.185668785 (the entered distribution's mean, K35), B37 goes from 1713543.784 to -233029.4851, B82 from 3195941.393 to 1249368.124 and B205 from 117.3900815 to 46.30109482."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
