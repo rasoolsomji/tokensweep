@@ -1,0 +1,66 @@
+{
+  "unit": "cost-effectiveness-analysis-at-r0001-r0057",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "Read every row of the unit and every note. Row 7: traced each column into 'Program costs and room for more' and checked the country against the row labels of the cost block (Kenya Y3, Burundi Y5, Rwanda Y4, Malawi Y8, Ethiopia Y10; the block lists Rwanda before Burundi and the formulas allow for it), and checked that each typed weighted average in column Y lies between its three yearly figures in V:X. Row 12: traced each column to the country tab and confirmed it is the 15-year total (Kenya!C66, Burundi!C57, Rwanda!C50, Malawi!C52, Ethiopia!C49), read the summing ranges of those cells against the year row (years 0 to 15), and compared with the main tab, whose third scenario reads the 10-year rows. Row 13: read 'Seedling survival adjustment' in full to confirm K23 is the weighted adjustment. Rows 16, 18, 19, 24, 25, 27, 35, 39 to 41, 46, 49, 52, 53: read each formula and recomputed the values by hand for Kenya. Typed inputs: compared rows 14, 15, 17, 23, 30 to 33, 47, 48, 56 and 57 with the first-scenario columns of the main tab (all equal, including 0.6 for Burundi and Rwanda in row 15, which the note explains), and checked 1.44, 0.0027, 0.0167 and the 335 in rows 27 and 41 against the cited cells of the 2022 cost-effectiveness analysis in sources/1tytvmV_32 ('Moral weights and discount rate'!B22 = 1.4427, 'Value of counterfactual spendin'!B38 = 0.00269 and B44 = 0.01665, GiveDirectly!B86 = 335.45): all are the cited figures rounded. Read rows 58 to 133 of the tab and the Updated VOI tab to see how the unit's results are used. Then ran unit.py --leads (no leads, no findings) and pick.py --existing on the cells of both findings.",
+  "not_checked": "The typed costs and funding gaps in 'Program costs and room for more' come from One Acre Fund's unpublished projections and could not be checked against a source. I did not audit the country tabs, the seedling survival tab, rows 58 to 133 of this tab or Updated VOI beyond what following the unit's references and readers required.",
+  "findings": [
+    "updated-voi-b50-funging-chance-on-both-terms",
+    "cost-effectiveness-analysis-at-b2-header-says-3-year-base"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Cost-effectiveness analysis at !B27:F27, Cost-effectiveness analysis at !B41:F41",
+      "suspicion": "Mechanical lead: 335 is typed inside the formulas, and dividing by 335 is right only while the donation in row 6 is 100,000 (row 132 divides by 335/100000 and does not depend on it).",
+      "why_dismissed": "The notes on A27 and A41 explain the 335 as GiveDirectly's total units of value for the same donation, the labels of rows 8 and 25 fix the donation at $100,000, and the README describes the donation as arbitrary. A structural constant, not an input the authors would revise."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !B23:F23",
+      "suspicion": "1.44 differs from the cited 'Moral weights and discount rate'!B22 (1.442695) by 0.19%.",
+      "why_dismissed": "Rounding of an entered value to two decimals; the same rounding is used in the main tab."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !B52:F53",
+      "suspicion": "Mechanical lead: rows 52 and 53 (upstream and downstream expenditure) are read by nothing, and row 53 reads a row with a different label.",
+      "why_dismissed": "Display rows of GiveWell's shared leverage template; rows 72, 76 and 123 to 125 recompute sum(B46:B47) directly. Row 53 is the government row by definition (note on A53)."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !A12, Cost-effectiveness analysis at !A19",
+      "suspicion": "Labels say 'over 15 or 10 years' although this tab has only 15-year columns.",
+      "why_dismissed": "Carried over from the main tab and merely imprecise; row 2 states the horizon."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !A43, Cost-effectiveness analysis at !A52",
+      "suspicion": "Notes mention the Global Fund and pharmaceutical companies.",
+      "why_dismissed": "Template wording, acknowledged in the README."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !F12, Cost-effectiveness analysis!P12",
+      "suspicion": "Ethiopia's 10-year and 15-year totals are identical (0.0925), which could mean one reads the other's row.",
+      "why_dismissed": "They read different rows (Ethiopia!C50 and C49); the Ethiopia tab has no income change after year 10, when the trees are cut, so the two sums are equal."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Program costs and room for more!C6",
+      "note": "'Other countries of unknown CE' sums the average funding gaps of rows 20, 22 and 24 (Uganda, Zambia, Nigeria). Tanzania (row 19) also has no cost-effectiveness tab and is left out; Malawi and Ethiopia (rows 21 and 23) have tabs and are rightly left out. recalc.py with average(P19:U19) added to the sum: C6 6.229126181 -> 9.122637732 and C7 16.93720333 -> 19.83071488, Updated VOI!B44 unchanged. Only C7 reads C6 and nothing reads C7, so no result changes. I could not tell whether Tanzania was left out on purpose; there is no note."
+    },
+    {
+      "cells": "Updated VOI!B19",
+      "note": "The cost-effectiveness of the funding moved away from One Acre Fund after a negative update is 85% of the weighted average of Kenya, Burundi and Rwanda (B3:B5), but the funding moved (B13) is Burundi and Rwanda only, whose average B14 uses B4:B5. recalc.py with B19 set to =B14*(1-0.15): B19 8.204989435 -> 8.748257209, B20 30174.52807 -> 21042.07557, B44 17.83825255 -> 14.65393121. It may be the intended reading of 'our best guess at scale'; the note on C19 also says 'with a positive update' in the negative scenario. Worth a close look by whoever audits this tab."
+    },
+    {
+      "cells": "Updated VOI!B26",
+      "note": "Similarly, in the positive scenario the extra funding (B24-B13) is Kenya's gap alone, but it is valued at 115% of the three-country average (B25), not of Kenya's own figure (9.09, which the note on C24 says would become about 10.7 with a 15% increase)."
+    },
+    {
+      "cells": "Updated VOI!A13, Updated VOI!A18, Updated VOI!A24, Updated VOI!A30",
+      "note": "Labels say '(millions)' but the cells hold dollars (the formulas multiply the summary's millions by 1,000,000). Harmless to the arithmetic."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the funging slip in Updated VOI!B50 is two tabs downstream of my unit, reached by following what reads the unit's results and not what the unit reads. I filed it under my unit id as TASK.md says for an error met while following references, and said in the explanation how I came to it; nothing had been filed or audited in this target yet. Tool note: pick.py --unit does not print 'audited_by_families', which the cross-target picker does.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
