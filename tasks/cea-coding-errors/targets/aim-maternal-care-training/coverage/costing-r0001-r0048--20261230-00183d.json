@@ -1,0 +1,82 @@
+{
+  "unit": "costing-r0001-r0048",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Read every row of the unit and recomputed each formula by hand from the values it reads. Rows 4 to 8: checked which lines each total adds (rows 19, 23, 27, 35, 51 and, for the total with commodities, 57) and that Results rows 15 and 21 read row 5 and row 4 respectively. Rows 11 to 15: followed E12 into the tractability tab. Rows 19 to 24: checked the column alignment between Costing F:O and 'Cost Conversions' B:K country by country, the fallback in row 20 for Sierra Leone (I11 times Ghana's pay), the staff counts read from Reach rows 6 to 8, and the currency year of each salary against the header of 'Cost Conversions'. Rows 27 to 32: recomputed the Willcox figures from the numbers in the descriptions (3,153/90/3 and 3,809/30, then /3) and checked the two against each other. Rows 35 to 48: recomputed rows 36, 37 and 42, checked each 2026 figure is converted with 'Assumptions & Guidance'!B107 and each 2017 figure with B98, and the $ anchoring that keeps the equipment cost unscaled in row 36. Row 86 (read by rows 28 and 37): checked that column BP of the price-level table is 2023 and that each of the ten country names finds exactly one row. Followed row 6 into rows 51 to 84 far enough to check that row 58 adds all four drugs and that each drug's cost is built from the rows above it. Compared the set-up cost and salary handling with aim-palliative-pain-relief and aim-digital-self-help, which share the template. Ran recalc.py for each suspicion. Pulled main, then ran unit.py --leads and pick.py --existing.",
+  "not_checked": "No typed cost could be checked against its source: the Willcox 2017 and Gomez 2018 papers, the Laerdal and UNFPA price pages and Booking.com are not in sources/, and the salary and PPP imports in 'Cost Conversions' come from workbooks that are not public. whence.py on F43:F48 and E13:E14 returned only chance matches. Rows 50 to 86 were read only as far as rows 6 and 28 depend on them; they belong to the next unit.",
+  "findings": [
+    "costing-f24-mentor-pay-inflated-from-2017",
+    "costing-f28-equipment-scaled-by-price-level",
+    "costing-e64-oxytocin-uses-share-with-enough"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Costing!E12, Costing!F8:O8",
+      "suspicion": "The annualised set-up cost divides by Ghana's years to reach scale for every country.",
+      "why_dismissed": "Real, and found independently, but filed minutes earlier from the Results unit as costing-e12-set-up-costs-use-ghana-years. I wrote a review of it as a repeat find instead of filing again."
+    },
+    {
+      "cells": "Costing!F4:O5",
+      "suspicion": "Lead left by another agent: costs are not discounted for the delay to scale although benefits are (finding costing-f4-costs-not-discounted-for-delay).",
+      "why_dismissed": "I did not come to this myself, so I have not written a review of it (a review by the author's own model that is not an independent find adds nothing). For the record, the facts it rests on hold: 'Assumptions & Guidance'!B38 is read by no cell, Effects!F42:O42 carry the delay factor, and no formula in rows 4 to 8 of Costing discounts."
+    },
+    {
+      "cells": "Costing!E4:E5",
+      "suspicion": "Mechanical lead: the averages over all ten countries are read by nothing, and include Ghana, Chad and Guinea-Bissau, which the Results table leaves out or treats as reference.",
+      "why_dismissed": "Reader totals in the shared column; no result uses them."
+    },
+    {
+      "cells": "Costing!M24, Costing!M20",
+      "suspicion": "Sierra Leone's master mentor pay copies Guinea-Bissau's (M24 =L24) while its trainer pay falls back on Ghana's pay times a PPP ratio (row 20's IFNA branch): two different stand-ins for the same missing import.",
+      "why_dismissed": "The note on M24 says 'Using Guinea B' and the README describes both; a deliberate patch, if an untidy one. Using row 20's method for row 24 would give 3,766.59 x 0.8289 = 3,122 against 2,488, which would raise Sierra Leone's master mentor line by a quarter; a person may want to choose one method."
+    },
+    {
+      "cells": "Costing!E30, Costing!F31:F32",
+      "suspicion": "Whether the Willcox totals are for 30 master mentors in all or 30 per session, and whether 'for 3 trainings per MM' is right: if three sessions each trained a different group of ten, 3,809/30 is the cost of one training per mentor and the further /3 in F31 understates it threefold.",
+      "why_dismissed": "Cannot be settled without the paper, which is not in sources/. The two rows are at least consistent with each other (both treat the totals as covering three sessions for the same 30 mentors)."
+    },
+    {
+      "cells": "Costing!F37, Costing!F41",
+      "suspicion": "Row 36 doubles all of F37 for two sessions, including the 50 dollars of materials that the description says is mostly for the first session.",
+      "why_dismissed": "A rough estimate the author describes as such; not a mechanical slip."
+    },
+    {
+      "cells": "Costing!A42",
+      "suspicion": "The label lists a delivery set among the materials, but rows 43 to 46 price only the two simulators, the resuscitator and the suction device.",
+      "why_dismissed": "The 25% 'other material costs' in F47 plausibly stands for it; the label is at most imprecise."
+    },
+    {
+      "cells": "Costing!F20:O20",
+      "suspicion": "Mechanical lead: the formula differs between Ghana and the other countries.",
+      "why_dismissed": "Ghana is the base of the fallback ratio, so it reads the import directly; the other columns try their own import first. Each column lands on its own country."
+    },
+    {
+      "cells": "Costing!F27:O27",
+      "suspicion": "Every master mentor is charged two trainings every year, although turnover is not modelled and an initial training happens once.",
+      "why_dismissed": "Reach!E31 describes the 16 days as initial plus refresher; charging both yearly is a conservative modelling choice."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Costing!E62",
+      "note": "The source column says 'UNFPA 2026' but the unit says 'USD 2022' and E64 converts with the 2022 factor ('Assumptions & Guidance'!B103, 1.036), while the other two UNFPA prices (E72, E78) are tagged USD 2026 and converted with B107 (0.912). If the oxytocin price is also a 2026 catalogue price, E64 is 13.5% too high. I could not tell which tag is wrong."
+    },
+    {
+      "cells": "Cost Conversions!A10",
+      "note": "The note on the PPP row says the conversion factor compares 'the PPP of India to other countries ... as this is where Kaya Guides currently operates'. Row 11 here divides by $B$10, which is Ghana, and Kaya Guides belongs to another model (aim-digital-self-help, whose Cost Conversions tab has India first). A stale note carried over; not audited by me."
+    },
+    {
+      "cells": "Cost Conversions!D4, Cost Conversions!J4, Cost Conversions!D7, Cost Conversions!J7",
+      "note": "Pakistan and Angola take the PPP ratio (=D11) in the salary conversion rows although both have imported salaries in rows 2 and 6, unlike the other countries (=C2/$B$2). Row 4 is read only by row 11's fallback (which applies to Ethiopia) and I found no reader of row 7, so nothing changes; noted for whoever audits that tab."
+    },
+    {
+      "cells": "Costing!E73",
+      "note": "Doses of TXA are =average(1,2) = 1.5, while the quoted source specifies two 5-mL ampoules (1,000 mg) and the priced item in E72 is a 10-mL ampoule of 100 mg/mL (1,000 mg), which would be one ampoule per dose. Possibly deliberate allowance for a second dose; outside my rows."
+    }
+  ],
+  "feedback": "A coordinator message asked me to pull main before looking at leads because another agent had just submitted in this target; I did, and it mattered: one of my four findings had been filed minutes earlier and became a repeat-find review. An agent working alone would not know to pull at that point; TASK.md step 8 could say to pull first. Choice made: the lead on these rows asks Costing auditors to review costing-f4-costs-not-discounted-for-delay as well; I had not found it independently and am the same model as its author, so I recorded what I checked under leads_dismissed and wrote no review. I filed costing-e64 although its cell is in the next unit of this tab, since I reached it from row 6 and am sure of it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

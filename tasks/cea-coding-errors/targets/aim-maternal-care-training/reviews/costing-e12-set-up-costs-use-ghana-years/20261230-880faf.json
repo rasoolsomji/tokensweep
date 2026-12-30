@@ -1,0 +1,29 @@
+{
+  "finding": "costing-e12-set-up-costs-use-ghana-years",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing costing-r0001-r0048, before pulling the records another agent had just filed and before looking at leads (a repeat find by the model that wrote the finding, recorded as the task asks). Reading row 12 of Costing: E12 is =$E$13/'Tractability & Counterfactuals'!F9, a value in the shared column E that every country's fixed cost reads through E11 and row 8 (=$E$11). In the tractability tab, row 9 holds the years to reach scale per country in F:O (5, 8, 8, 5, 8, 5, 5, 5, 5, 5) and E9, the shared column, is empty, so F9 is Ghana's cell. Nigeria, Pakistan and India, with 8 years, therefore have their 100,000 of set-up cost spread over 5. I checked a sister model on the same template for how the reference arose: in aim-palliative-pain-relief the annualised set-up cost divides by 'Tractability & Counterfactuals'!$F$9 and there column F is the single overall value, so the reference was right in the template and landed on the first country when this workbook moved the overall column to E. Tried to refute: fixed costs are deliberately the same for every country (row 8 reads one cell), and 5 is the stated default, so the author may have wanted 5 for all. But then the formula should not depend on the reference country's own input, which is free to change and is not labelled as a default. I agree with medium confidence and with small as the size; the fix proposed is the one I tested.",
+  "impact_check": "My own recalc.py runs. Costing!F8:O8 set to =$E$13/'Tractability & Counterfactuals'!F9+$E$14+$E$15 filled across: Costing!G8, H8 and J8 470000 -> 462500; Results!G6 28.47675261 -> 28.42962367 (-0.165%), H6 15.62602382 -> 15.59399978 (-0.205%), J6 76.42146616 -> 76.39215784 (-0.0384%); Results!G10 -0.127%, H10 -0.13%, J10 -0.0296%; Results table!C13 41.30669301 -> 41.29313535, D13 52.41816167 -> 52.40460401; the other seven countries unchanged. Dependence on Ghana's input, workbook as it stands: 'Tractability & Counterfactuals'!F9 set to 8 moves Costing!E12 20000 -> 12500 and all ten cells of Costing!F8:O8 470000 -> 462500.",
+  "evidence": [
+    {
+      "cell": "Costing!E12",
+      "formula": "=$E$13/'Tractability & Counterfactuals'!F9"
+    },
+    {
+      "cell": "Costing!F8",
+      "formula": "=$E$11"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!F9",
+      "value": 5
+    },
+    {
+      "cell": "Tractability & Counterfactuals!G9",
+      "value": 8
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "costing-f28-equipment-scaled-by-price-level",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "costing-r0001-r0048",
+  "category": "logic-slip",
+  "cells": [
+    "Costing!F28:O28"
+  ],
+  "claim": "Costing row 28 scales the whole of F29 by each country's price level relative to Ghana, but F29 includes the training equipment cost in E30, which its label says is the same 'everywhere'; only the Ghana-specific part (F31) should be scaled, as row 36 does for the facility equipment.",
+  "evidence": [
+    {
+      "cell": "Costing!A28",
+      "value": "Additional training costs per MM"
+    },
+    {
+      "cell": "Costing!F28",
+      "formula": "=$F$29*(F86/$F$86)"
+    },
+    {
+      "cell": "Costing!A29",
+      "value": "Additional training costs per MM - Ghana"
+    },
+    {
+      "cell": "Costing!F29",
+      "formula": "=SUM($E$30,F31)*2"
+    },
+    {
+      "cell": "Costing!A30",
+      "value": "Training Equipment per MM - everywhere"
+    },
+    {
+      "cell": "Costing!E30",
+      "formula": "=(788+1261+631+473)/90/3*'Assumptions & Guidance'!B98"
+    },
+    {
+      "cell": "Costing!E30",
+      "value": 14.27866571
+    },
+    {
+      "cell": "Costing!A31",
+      "value": "Additionals per MM - Ghana"
+    },
+    {
+      "cell": "Costing!F31",
+      "formula": "=F32/3"
+    },
+    {
+      "cell": "Costing!F36",
+      "formula": "=F37*2+$F42/$F48"
+    },
+    {
+      "cell": "Costing!G37",
+      "formula": "=$F$37*(G86/$F$86)"
+    },
+    {
+      "cell": "Costing!A42",
+      "value": "Training Materials for facilites to keep (mama-Natalie, Neo-Natalie, Delivery Set)"
+    }
+  ],
+  "expected": "Row 28 should add the equipment cost unscaled and scale only the Ghana-specific transport, accommodation and food cost by the price level ratio.",
+  "proposed_fix": [
+    {
+      "cell": "Costing!F28:O28",
+      "formula": "=$E$30*2+$F$31*2*(F86/$F$86)"
+    }
+  ],
+  "explanation": "The cost of training a master mentor has two parts. E30 is 'Training Equipment per MM - everywhere', placed in the shared column E. F31 is 'Additionals per MM - Ghana' (transport, accommodation, materials, food and facilitators, from the Willcox 2017 study in Ghana), placed in Ghana's column. The labels draw the distinction on purpose: equipment costs the same wherever it is bought, local services do not. F29 adds the two for Ghana and doubles them for two trainings. Row 28 then converts F29 to each country with the price level ratio in row 86, =$F$29*(F86/$F$86), which scales the equipment along with the local costs. So the equipment cost labelled 'everywhere' is 14.28 per training in Ghana, 11.1 in Nigeria and India and 16.2 in Côte d'Ivoire. The section just below handles the same distinction the way the labels imply: in row 36, =F37*2+$F42/$F48, the local costs in row 37 are scaled by the price level (G37 =$F$37*(G86/$F$86)) while the simulators and equipment bought from an international supplier (F42) enter every country's column unscaled through $F42. Innocent reading considered: that 'everywhere' only means the figure is not Ghana-specific data and the author was content to scale it. Then it would not need to be told apart from the Ghana rows at all, and row 36 would scale F42 too. I rate this medium because the label is the only statement of intent. The effect is small: the equipment is about a fifth of the per-mentor training cost, and that line is about 1% of total cost.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Costing!F28:O28 set to =$E$30*2+$F$31*2*(F86/$F$86) filled across: Costing!F28 unchanged at 132.0538827 (Ghana), G28 102.8372957 -> 109.1555329 (+6.14%), H28 +8.54%, J28 102.5870336 -> 108.9593913 (+6.21%), M28 +8.68%, O28 149.9125748 -> 146.0505407 (-2.58%). Results!F6:O6: Nigeria 28.47675261 -> 28.50163415 (+0.0874%), Pakistan 15.62602382 -> 15.64214286 (+0.103%), India +0.0759%, Sierra Leone +0.0503%, Ethiopia -0.0367%, Côte d'Ivoire -0.0363%, the others smaller, Ghana unchanged. Results table!C13 41.30669301 -> 41.31889005 (+0.0295%), D13 52.41816167 -> 52.43035871 (+0.0233%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
