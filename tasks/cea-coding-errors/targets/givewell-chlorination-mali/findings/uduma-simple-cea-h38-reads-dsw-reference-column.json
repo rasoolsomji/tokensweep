@@ -1,0 +1,102 @@
+{
+  "id": "uduma-simple-cea-h38-reads-dsw-reference-column",
+  "snapshot": "7bc238f20dda",
+  "unit": "uduma-simple-cea-r0001-r0043",
+  "category": "wrong-reference",
+  "cells": [
+    "Uduma simple CEA!H38",
+    "Uduma simple CEA!H15"
+  ],
+  "claim": "H38 (adjustment for additional program benefits and downsides) and H15 (internal validity adjustment) of the simple CEA read column K of Uduma CEA, the 'DSW for reference' column for Kenya, where every other row of the tab reads the Uduma columns G to I; H38 therefore follows the reference programme's typed adjustments (K70:K71) and ignores Uduma's own (G70:I71).",
+  "evidence": [
+    {
+      "cell": "Uduma simple CEA!H38",
+      "formula": "='Uduma CEA'!K72-1"
+    },
+    {
+      "cell": "Uduma simple CEA!H15",
+      "formula": "='Uduma CEA'!K8-1"
+    },
+    {
+      "cell": "Uduma simple CEA!H37",
+      "formula": "='Uduma CEA'!G95-1"
+    },
+    {
+      "cell": "Uduma simple CEA!I9",
+      "formula": "='Uduma CEA'!G101"
+    },
+    {
+      "cell": "Uduma simple CEA!I43",
+      "formula": "=sum(1-'Uduma CEA'!G113/I42)"
+    },
+    {
+      "cell": "Uduma CEA!J1",
+      "value": "[DSW for reference -->]"
+    },
+    {
+      "cell": "Uduma CEA!K1",
+      "value": "Kenya"
+    },
+    {
+      "cell": "Uduma CEA!G1",
+      "value": "Mali"
+    },
+    {
+      "cell": "Uduma CEA!K72",
+      "formula": "=sum(1,K70:K71)"
+    },
+    {
+      "cell": "Uduma CEA!G72",
+      "formula": "=sum(1,G70:G71)"
+    },
+    {
+      "cell": "Uduma CEA!K70",
+      "value": 0.2
+    },
+    {
+      "cell": "Uduma CEA!G70",
+      "value": 0.2
+    },
+    {
+      "cell": "Uduma CEA!K8",
+      "formula": "='Internal validity adjustments'!C6"
+    },
+    {
+      "cell": "Uduma CEA!G8",
+      "formula": "='Internal validity adjustments'!C24"
+    },
+    {
+      "cell": "Uduma simple CEA (ITT)!H38",
+      "formula": "='Uduma CEA'!K72-1"
+    },
+    {
+      "cell": "Uduma simple CEA (ITT)!H37",
+      "formula": "='Uduma CEA'!K95-1"
+    },
+    {
+      "cell": "Uduma simple CEA (ITT)!I9",
+      "formula": "='Uduma CEA'!K101"
+    }
+  ],
+  "expected": "H38 should read the Uduma programme's total adjustment for other effects ('Uduma CEA'!G72) and H15 its internal validity adjustment ('Uduma CEA'!G8), as H37 reads 'Uduma CEA'!G95.",
+  "proposed_fix": [
+    {
+      "cell": "Uduma simple CEA!H38",
+      "formula": "='Uduma CEA'!G72-1"
+    },
+    {
+      "cell": "Uduma simple CEA!H15",
+      "formula": "='Uduma CEA'!G8-1"
+    }
+  ],
+  "explanation": "The simple CEA restates the model for Mali, Burkina Faso and Cote d'Ivoire, which are columns G, H and I of Uduma CEA. Columns K to M of that tab are headed '[DSW for reference -->]' Kenya, Uganda, Malawi: an older model of another programme, most of whose cells now show #REF!. Every per-country row of the simple CEA reads G:I (rows 9, 13, 23, 30 to 33, 39 and the check in row 43), and of the three single-value inputs in column H that come from Uduma CEA, H37 reads G95. The other two, H15 and H38, read K8 and K72. The hidden tab 'Uduma simple CEA (ITT)' shows how this came about: it is the earlier version of the same tab and reads K:M throughout (I9 ='Uduma CEA'!K101, H37 ='Uduma CEA'!K95-1, H38 ='Uduma CEA'!K72-1). When the visible tab was repointed to the Uduma columns, these two cells were left behind. For H15 the column can never matter: K8 is 'Internal validity adjustments'!C6, which is =$C5, itself =$C24, the cell G8 reads directly. For H38 it can. K72 is =sum(1,K70:K71) over the reference column's own typed 20% and 5%, while the Uduma columns have their own typed inputs in G70:I71 feeding G72:I72, which is what the full model's result uses (row 75). The two sets are equal today, so the simple CEA matches the full model and row 43 shows 0. Change Uduma's inputs and the simple CEA does not follow; change the reference column's and the simple CEA moves although the model's result does not. Innocent explanations considered: that the supplemental adjustments are meant to be shared with the reference programme (then H37 would read K95 as well, and it was changed to G95, which matters because K95 is 0.9 and G95 is 1); and that a single 'Overall' value cannot follow three countries (true, and row 37 has the same limitation, reading Mali's value for all three; the fix proposed keeps that design and only moves the reference to the Uduma block). The target's README mentions that these two cells read the reference columns; nothing in the workbook explains it.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. With 'Uduma CEA'!G70:I70 (treatment costs averted, Uduma columns) set to 0.3, as the workbook stands: Uduma CEA!G113 13.35604617 -> 14.53352987, H113 9.545112868 -> 10.30342505, I113 4.808782695 -> 5.470180293, while Uduma simple CEA!I42 goes only to 13.45697211, J42 to 9.540208379 and K42 to 5.064981752 (they move a little because the leverage and funging adjustment in row 39 depends on the model's value), and the check cells I43:K43 go from 0 to -0.08. Same input with H38 set to ='Uduma CEA'!G72-1: I42:K42 become 14.53352987, 10.30342505 and 5.470180293, equal to the full model, and I43:K43 return to 0. The other direction: with 'Uduma CEA'!K70 (the reference column) set to 0, G113:I113 are unchanged but Uduma simple CEA!I42:K42 fall 16% (13.35604617 -> 11.21907879, 9.545112868 -> 8.017894809, 4.808782695 -> 4.039377464) and I43:K43 show -0.19. Today both blocks hold 0.2 and 0.05, so no number changes; H15 can never differ from the Uduma value."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

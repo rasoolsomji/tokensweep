@@ -1,0 +1,73 @@
+{
+  "id": "uduma-simple-cea-i25-check-row-ref-error",
+  "snapshot": "7bc238f20dda",
+  "unit": "uduma-simple-cea-r0001-r0043",
+  "category": "wrong-reference",
+  "cells": [
+    "Uduma simple CEA!I25:K25"
+  ],
+  "claim": "Row 25 of the simple CEA, 'Difference between estimate and estimate in main CEA' for the initial estimate, is =sum(1-#REF!/I24): the cell of the main model it compared with no longer exists, so the check shows #REF! in all three country columns.",
+  "evidence": [
+    {
+      "cell": "Uduma simple CEA!D25",
+      "value": "Difference between estimate and estimate in main CEA"
+    },
+    {
+      "cell": "Uduma simple CEA!I25",
+      "formula": "=sum(1-#REF!/I24)"
+    },
+    {
+      "cell": "Uduma simple CEA!I25",
+      "value": "#REF!"
+    },
+    {
+      "cell": "Uduma simple CEA!K25",
+      "formula": "=sum(1-#REF!/K24)"
+    },
+    {
+      "cell": "Uduma simple CEA!I24",
+      "formula": "=sum((I19*I23)/I6)/$H$26"
+    },
+    {
+      "cell": "Uduma simple CEA!I24",
+      "value": 8.240637751
+    },
+    {
+      "cell": "Uduma simple CEA!I43",
+      "formula": "=sum(1-'Uduma CEA'!G113/I42)"
+    },
+    {
+      "cell": "Uduma CEA!G15",
+      "formula": "=G13*G14"
+    },
+    {
+      "cell": "Uduma CEA!G15",
+      "value": 4096.369965
+    },
+    {
+      "cell": "Uduma CEA!G100",
+      "value": 1.481856534
+    },
+    {
+      "cell": "Uduma CEA!G112",
+      "value": 0.00335453394
+    }
+  ],
+  "expected": "Row 25 should compare I24:K24 with the same quantity worked out from the main model (under-5 mortality units of value per dollar, in multiples of cash), as row 43 compares the final estimate with 'Uduma CEA'!G113; or the row should be removed.",
+  "proposed_fix": [
+    {
+      "cell": "Uduma simple CEA!I25:K25",
+      "formula": "=sum(1-('Uduma CEA'!G15/100000/'Uduma CEA'!G100/'Uduma CEA'!G112)/I24)"
+    }
+  ],
+  "explanation": "The simple CEA has two check rows with the same label. Row 43 compares the final estimate with 'Uduma CEA'!G113 and shows 0 in every column. Row 25 is meant to do the same for the initial estimate in row 24 (cost-effectiveness from under-5 deaths alone, before other benefits and adjustments), but its formula is =sum(1-#REF!/I24): the reference was destroyed when the row it pointed to was removed from the main model. In GiveWell's water quality model built on the same layout (target givewell-water-quality-2025, 'DSW Simple CEA'!I25 =sum(1-DSW!B16/I24)) the check reads the main tab's row 16, 'Initial cost-effectiveness estimate'; Uduma CEA has no such row (row 15 is followed by a blank row 16 and the over-5 header in row 17). The quantity can still be rebuilt from the main model: units of value per 100,000 people from under-5 deaths (G15), divided by 100,000 and by the annual cost per person (G100), divided by the value of cash (G112). For Mali that is 4096.369965/100000/1.481856534/0.00335453394 = 8.2406, equal to I24, and recalc.py with the proposed formula returns 0 in all three columns, so the simple tab's initial estimate is in fact right; only the check is broken. Nothing reads row 25. The target's README lists the #REF! under things to know; no note in the workbook explains or acknowledges it. The hidden tab 'Uduma simple CEA (ITT)' has the same broken formula in its row 25.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads I25:K25. recalc.py with I25:K25 set to =sum(1-('Uduma CEA'!G15/100000/'Uduma CEA'!G100/'Uduma CEA'!G112)/I24), filled across: I25 #REF! -> 2.2e-16, J25 #REF! -> 4.4e-16, K25 #REF! -> 0 (zero to rounding), with I24:K24, I42:K42 and I43:K43 unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
