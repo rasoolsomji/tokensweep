@@ -1,0 +1,65 @@
+{
+  "id": "cea-main-a262-label-names-new-incentives",
+  "snapshot": "914cb2f66376",
+  "unit": "uptake-r0001-r0030",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA - Main!A262"
+  ],
+  "claim": "The label on row 262 reads 'Units of value generated per dollar spent by New Incentives', but the row is the value per dollar of the SMS reminders grantee's spending in this model (B261 divided by the philanthropic funds in B201); the name is left over from the New Incentives model the section was built from.",
+  "evidence": [
+    {
+      "cell": "CEA - Main!A262",
+      "value": "Units of value generated per dollar spent by New Incentives"
+    },
+    {
+      "cell": "CEA - Main!B262",
+      "formula": "=B261/B201"
+    },
+    {
+      "cell": "CEA - Main!A261",
+      "value": "Total units of value generated, after accounting for leverage/funging"
+    },
+    {
+      "cell": "CEA - Main!A201",
+      "value": "Philanthropic funds"
+    },
+    {
+      "cell": "CEA - Main!B201",
+      "formula": "=B5"
+    },
+    {
+      "cell": "CEA - Main!A5",
+      "value": "Donation to grantee (arbitrary size)"
+    },
+    {
+      "cell": "CEA - Main!A1",
+      "value": "SMS reminders for vaccination"
+    },
+    {
+      "cell": "CEA - Main!A253",
+      "value": "Net units of value created by grantee's spending"
+    },
+    {
+      "cell": "CEA - Main!B264",
+      "formula": "=B262/B136"
+    }
+  ],
+  "expected": "A262 should name the grantee of this model, for example 'Units of value generated per dollar spent by the grantee', as the other labels of the section do.",
+  "proposed_fix": [
+    {
+      "cell": "CEA - Main!A262",
+      "value": "Units of value generated per dollar spent by the grantee"
+    }
+  ],
+  "explanation": "B262 is =B261/B201: the units of value after leverage and funging, divided by the philanthropic funds, which are the donation to the grantee in B5. It is the last step before the headline result (B264 =B262/B136). The model is of an SMS reminders programme, and New Incentives runs a different programme (cash incentives for vaccination); nothing in this model is New Incentives' spending. The other labels in the tab that refer to the organisation running the programme say 'grantee' (23 of them, for example rows 5, 131, 214 and 253), and A262 is the only one that names New Incentives as the spender. The one other mention, the heading in A143 ('Supplemental grantee-level adjustments — Based on New Incentives CEA'), is a deliberate statement of where those adjustments were taken from. The leverage and funging section is built on the New Incentives model's layout, so the label is a leftover that was not renamed. A reader of the results block would take the last figure before the headline to be New Incentives' value per dollar. I came across the cell outside my unit while following the unit's result to the headline. The formula is right; only the label is wrong.",
+  "impact": {
+    "size": "none",
+    "basis": "A262 is text that no formula reads. B262 and B264 are correct as they stand; renaming the label cannot change CEA - Main!B264 (11.73348996) or B271."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
