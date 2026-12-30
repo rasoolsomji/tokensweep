@@ -1,0 +1,60 @@
+{
+  "unit": "pregnancies-averted-r0001-r0031",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every formula. Rows 3 to 5: followed B3 into 'Adjusted pregnancies averted mo'!B10 (=R36, the 18-country average of the adjusted estimate, not the unadjusted B7) and B4 into 'Pregnancies averted studies'!B10 (the weighted average after both adjustments, not B7), and checked that Model!B4 reads the average in B5. Rows 13 to 24: checked that B13 is one minus the average 'no need' share ('Adjusted pregnancies averted mo'!D36), that the three other shares in that row's source add to the same 46.2%, that 35 years is ages 15 to 49, that row 16 takes the low and high rates from Model!C126 and D126 and the best guess from B5, that rows 18, 20 and 23 read Model rows 6, 8 and 9 with fixed references, and recomputed rows 15, 17, 19, 21, 22 and 24 by hand in all three columns. Rows 27 to 31: traced B28 and B29 into the hidden Guttmacher tab's median row 21 (columns E and C) and worked through the algebra of B31. Then listed every formula in the workbook that reads this tab (a search of snapshot/cells) and followed each: Model!B4, B29, B30 and B37; 'Uncertainty analysis'!B31 and B38 and the columns that copy them; 'Heterogeneity across locations' rows 41 and 48 (all 17 columns read $C$15); 'Benefits for existing childrenf'!B14. For each I checked that the cell read is the quantity the reader's label names and compared the three restatements of 'children surviving' and 'household size with contraception' with one another using recalc.py. Ran whence.py on the typed values in rows 8, 9, 10, 14 and 27. Only then pulled main and ran unit.py --leads and pick.py --existing.",
+  "not_checked": "The typed reference values in rows 8 to 10 and 27 (Polis et al. 2016, Trussell 2011, the Adding It Up 2014 methodology report, the Track 20 report) cite papers and reports that are not in sources/, so whence.py finds only coincidental matches; they were read against their own notes only. None of them, nor rows 28 to 31, is read by any formula. I did not audit the tabs behind rows 3 and 4 beyond the cells those rows read.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Uncertainty analysis!B31:O31, Uncertainty analysis!B38:O38",
+      "suspicion": "The uncertainty columns that vary pregnancies averted per year (B, C, N, O) still subtract the best-guess lifetime births averted ('Pregnancies averted'!C24), although this tab holds the low and high lifetime figures in B24 and D24, built from the same Model!C126 and D126, and nothing reads them.",
+      "why_dismissed": "Real, and found independently, but already filed as uncertainty-analysis-b31-fixed-lifetime-births. I wrote a repeat-find review of it instead of filing again; the review adds that the unread cells B24 and D24 equal what the proposed fix computes."
+    },
+    {
+      "cells": "Heterogeneity across locations!B15, Heterogeneity across locations!B41",
+      "suspicion": "Column B of the heterogeneity tab gives 3.335 children surviving where Model!B30 gives 3.381, from the same 'Pregnancies averted' figure.",
+      "why_dismissed": "Real, and its cause (a typed fertility rate of 4.5 against Model's 4.5506) is already filed as heterogeneity-across-locations-b15-fertility-differs-from-model. I wrote a short repeat-find review of it."
+    },
+    {
+      "cells": "Pregnancies averted!B28",
+      "suspicion": "Lead left by another agent: '% using modern contraceptives' reads the share among women who want to avoid pregnancy (63%), not among all women; which base rows 27 to 31 want is unclear.",
+      "why_dismissed": "I had reached the same question on my own and conclude the narrower base is the coherent one. Row 30 is unwanted births over the years in which a woman does not want to become pregnant (it multiplies by B15), so row 31 splits overall unwanted fertility between time spent using and not using a modern method among women at risk of an unwanted pregnancy; the share of that time covered is the share among women who want to avoid pregnancy. The all-women share (about 28%, 'Adjusted pregnancies averted mo'!E36) would count women with no need as non-users at risk. The label is short, not wrong, and nothing reads rows 28 to 31."
+    },
+    {
+      "cells": "Pregnancies averted!B19:D19, Pregnancies averted!B22:D22, Pregnancies averted!B31, Pregnancies averted!B8:B10",
+      "suspicion": "Mechanical leads: calculated and entered numbers that nothing reads.",
+      "why_dismissed": "Rows 8 to 10 are headed 'Reference points' and rows 13 to 31 'Sense check' and 'Implied effect': they are shown for comparison. The formulas are right for what their labels say (abortions = pregnancies times the abortion share; mistimed = unintended births less unwanted births)."
+    },
+    {
+      "cells": "Pregnancies averted!B3, Pregnancies averted!B4, Pregnancies averted!C16, Pregnancies averted!B28",
+      "suspicion": "Mechanical leads: direct references whose row labels do not match, and C16 reading row 5 and not row 1.",
+      "why_dismissed": "Each lands on the intended cell: the adjusted survey-model result, the adjusted study average, the tab's own average (row 1 is the title), and the Guttmacher median."
+    },
+    {
+      "cells": "Pregnancies averted!B13:D15",
+      "suspicion": "The share of women who do not want to get pregnant and the 35 reproductive years are the same in the Low, Best guess and High columns, and 'Heterogeneity across locations' applies the 18-country average years (C15) to every country although country shares exist in 'Adjusted pregnancies averted mo'!D18:D35.",
+      "why_dismissed": "Only the rate in row 16 is meant to vary between the three columns, and using one average exposure for all countries is a simplification the heterogeneity tab's notes describe ('unwanted births averted*lifetime years when want to avoid pregnancy'), not a slip."
+    },
+    {
+      "cells": "Pregnancies averted!B29",
+      "suspicion": "The failure rate used for the cross-check (2.92%, the Guttmacher tab's simple average of five methods) differs from the survey model's rate for users (3.7%, or 4.1% adjusted).",
+      "why_dismissed": "The block is a separate rough cross-check built on the hidden Guttmacher tab throughout (B28 reads the same tab); nothing reads it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Model!B37, Uncertainty analysis!P38",
+      "note": "The note says household size with contraception subtracts 'projected lifetime unintended pregnancies averted', but the formula subtracts 'Pregnancies averted'!C24, the lifetime unwanted live births averted (0.79), not the unintended pregnancies (C17, 4.87) or unintended births (C21, 2.38). The formula is consistent with Model!B29 and B30 and seems the intended one (only unwanted births reduce completed family size); the wording of the note is what is off. For whoever audits Model rows 1 to 41."
+    },
+    {
+      "cells": "Model!A28, Uncertainty analysis!A30",
+      "note": "Labelled 'Annual under-20 mortality rate in low-income countries' but holds 0.9002, the share surviving to 20 (=1-20*499/100000), and is used as a survival factor in Model!B30. 'Heterogeneity across locations'!B14 holds the complement under 'Under-20 mortality rate'. Seen while following C24; in the Model unit being audited at the same time, so not examined further here."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. (1) Both slips I reached from this unit were already filed, one of them by my own model and both already reviewed by it; I wrote the repeat-find reviews the task calls for, but the second (the fertility rate) is only a partial repeat find and I said so in it. (2) I listed the tab's readers with a search of snapshot/cells before running unit.py --leads; that search shows formulas only, not other agents' records. A suggestion: unit.py could print, for a tab that mainly feeds others, the cells outside the unit that read it, since for this unit everything worth finding was in those readers.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "finding": "uncertainty-analysis-b31-fixed-lifetime-births",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing pregnancies-averted-r0001-r0031, before looking at the leads and findings on these rows; recorded as a repeat find, as the task asks (my model has reviewed this finding before, so this does not add a confirmation). I came to it from the other side, by listing every formula that reads the 'Pregnancies averted' tab. The tab's lifetime block (rows 13 to 24) has three columns, Low, Best guess and High, and its row 16 takes the low and high rates from Model!C126 and Model!D126, the same two cells that 'Uncertainty analysis'!B6:C6 read for the 25th and 75th percentile columns. So the tab already holds the lifetime unwanted births averted that belong to those two scenarios, B24 = 0.5283349105 and D24 = 1.056669821. Nothing reads them: every reader of row 24 in the workbook takes C24, the best guess (Model!B29, B30, B37; 'Uncertainty analysis'!B31 and B38; 'Benefits for existing childrenf'!B14). In 'Uncertainty analysis', B31 subtracts $C$24 and C31:O31 each copy the cell to their left, and the same for row 38, so columns B, C, N and O, where row 6 is 0.2 or 0.4 and row 15 follows it, still subtract 0.7948483431. The 'Heterogeneity across locations' tab does the opposite for the same quantity: row 41 and row 48 subtract each column's own row 28 times 'Pregnancies averted'!$C$15, so its '10% higher unintended pregnancies' column K gets 3.263825274 surviving children against 3.335377522 in column B. Tried to refute: (1) the lifetime block is headed 'Sense check on plausibility of estimate', so B24 and D24 may have been meant only for display and not as a feed; that explains why nothing reads them, but not why a quantity derived from the varied parameter stays at its best-guess value in the columns that vary it, and the note on row 31 says only 'subtracting averted unwanted births (refer to \"Pregnancies averted\" sheet)'. (2) A one-at-a-time exercise holds other inputs fixed; lifetime births averted is not another input but row 15 times a fixed number of years. I leave the confidence at medium because the workbook nowhere says the uncertainty columns are meant to be fully recomputed, and the effect is second-order. The proposed fix is right and gives exactly the values the unread cells hold: B15 times 'Pregnancies averted'!C15 is 0.5283349105 in column B and 1.056669821 in column C. It has to be filled across all of B:O as proposed, because of the copy-the-left-neighbour chain: changing only B31 and C31 would pass the 75th percentile value on to columns D to M.",
+  "impact_check": "My own recalc.py runs. (a) The proposed fix, rows 31 and 38 of 'Uncertainty analysis' filled across B:O with =(B29-B15*'Pregnancies averted'!$C$15)*B30 and ='Household size'!$B$20-B15*'Pregnancies averted'!$C$15: B31 3.380955821 -> 3.620871213, C31 -> 3.145264127, D31 unchanged; B38 3.855151657 -> 4.12166509, C38 -> 3.593330179, D38 unchanged; B104 0.5575855206 -> 0.5701634155 (+2.26%), C104 0.8252569613 -> 0.8040570521 (-2.57%), N104 0.2333846258 -> 0.2369509961 (+1.53%), O104 1.471120283 -> 1.424576828 (-3.16%); D104 and Model!C133:D136 unchanged. (b) The same result reading the tab's own unread cells instead (B31 and N31 from 'Pregnancies averted'!$B$24, C31 and O31 from $D$24, D31 reset to $C$24, and the same for row 38): identical figures, with B110 0.1268576949 -> 0.1358596208, C110 0.2537153899 -> 0.236028495, B111 0.05172685967 -> 0.0553028287, C111 -> 0.04821384539. Model!B106 0.699701628, Model!B120:B121 7.0040203 and 3.50201015, and 'Heterogeneity across locations'!B154:J154 are unchanged in both runs. Small, as filed: numbers shown in the uncertainty tab change, no headline output does.",
+  "evidence": [
+    {
+      "cell": "Pregnancies averted!B16",
+      "formula": "=Model!C126"
+    },
+    {
+      "cell": "Pregnancies averted!D16",
+      "formula": "=Model!D126"
+    },
+    {
+      "cell": "Pregnancies averted!B24",
+      "formula": "=B17*B20*B23"
+    },
+    {
+      "cell": "Pregnancies averted!B24",
+      "value": 0.5283349105
+    },
+    {
+      "cell": "Pregnancies averted!D24",
+      "value": 1.056669821
+    },
+    {
+      "cell": "Pregnancies averted!C24",
+      "value": 0.7948483431
+    },
+    {
+      "cell": "Uncertainty analysis!D31",
+      "formula": "=C31"
+    },
+    {
+      "cell": "Model!B30",
+      "formula": "=(B27-'Pregnancies averted'!C24)*B28"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
