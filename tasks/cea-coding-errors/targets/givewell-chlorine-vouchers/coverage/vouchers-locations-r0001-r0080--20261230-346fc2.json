@@ -1,0 +1,63 @@
+{
+  "unit": "vouchers-locations-r0001-r0080",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "Read the tab's text, headers, notes and side block, and every distinct formula. Checked by script (reading snapshot/cells only) that each of columns D, G, H, I, J, K and M holds one formula in all 70 country rows (4 to 73) and that the $ anchoring is the same throughout. Checked the typed country data in three ways: columns A, B, C, E, F and L are identical in all 70 rows to the tab they were copied from, 'Cost-effectiveness VOUCHERS' in the cited locations workbook (sources/1pKXN3AxMQ); columns C, E and F match the row for the same country in that workbook's 'Raw GBD data' tab (under-5 all-cause rate, all-ages all-cause rate, all-ages enteric share) for all 70 countries, the ten that are named differently there (DR Congo, Tanzania, Congo (Brazzaville), The Gambia, Laos, São Tomé and Príncipe, Cape Verde, Micronesia, Bolivia, North Korea) matched by value to the right country; and no value in C, E, F or L is repeated between rows. Side block: P3 and P6:P9 read Vouchers!B125 and B128:B131 (the final low-SDI result and the four shares, which sum to 1), P13 reads the low-SDI under-5 mortality Vouchers!B5, and P14 and P15 hold low-SDI all-ages figures consistent with 'Deaths linked to water quality'!E5. Bottom rows: L74 and the four averages in K76:K80 cover rows 4 to 73, and the 0.4547 threshold matches the note on L77. Compared the whole tab with its source version to see what changed in the move from a Kenya benchmark to a low-SDI one. Ran whence.py on P14, P15 and a sample of country cells, then unit.py --leads and pick.py --existing after a git pull.",
+  "not_checked": "The SDI values in column B and the rural populations in column L are in no source workbook beyond the copy of this tab, so they were checked only against that copy. The typed 686.44 and 68.37 in P14 and P15 come from a GBD query that is not in sources/; I checked them only for consistency with the low-SDI share the workbook computes elsewhere. I did not audit the Vouchers tab rows this tab reads beyond reading their formulas.",
+  "findings": [
+    "vouchers-locations-j3-notes-name-malawi-and-kenya"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vouchers locations!P15",
+      "suspicion": "The low-SDI share of deaths from enteric infections is typed here as 68.37/686.44 = 0.099601, while 'Deaths linked to water quality'!E5 computes the same quantity from the pasted GBD data as 0.099554.",
+      "why_dismissed": "The two differ by 0.047%, which is rounding of the two rates typed into the formula; under the task's rule on differences below about 0.1% this is not reportable. Linking P15 to E5 would raise every K by about 0.047%."
+    },
+    {
+      "cells": "Vouchers locations!H4:H73",
+      "suspicion": "The over-5 component is scaled by the all-ages death rate (column E over P14), not by an over-5 rate, although the Vouchers tab itself uses an over-5 rate from 'Baseline mortality'!D57.",
+      "why_dismissed": "Deliberate and explained in the source version of the tab (note on H3 of 'Cost-effectiveness VOUCHERS' in sources/1pKXN3AxMQ: all-cause rates are used because over-5 rates were not available by country). Both sides of the ratio are all-ages figures."
+    },
+    {
+      "cells": "Vouchers locations!K4:K73",
+      "suspicion": "The enteric infection adjustment in column J multiplies the development and morbidity component as well as the two mortality components.",
+      "why_dismissed": "The same construction is in the source version of the tab, whose note on K3 says the adjustment is applied to the sum. A modelling choice."
+    },
+    {
+      "cells": "Vouchers locations!M4:M73, Vouchers locations!D4:D73",
+      "suspicion": "Mechanical lead: the population weights in column M and the percentages in column D are read by nothing.",
+      "why_dismissed": "Column D is a display of column C as a percentage. The weights were also unread in the source version of the tab; the averages in K76:K80 are labelled simple averages and are simple averages."
+    },
+    {
+      "cells": "Vouchers locations!A1",
+      "suspicion": "The text says the estimate uses 'under-5 enteric disease rates', but column F is the all-ages share of deaths from enteric infections (note on F3: 'All ages').",
+      "why_dismissed": "Loose wording in an introductory paragraph, inherited from the source version; the column's own note and the label on O15 state the measure correctly."
+    },
+    {
+      "cells": "Vouchers locations!F3",
+      "suspicion": "The note on F3 sends the reader to a 'Raw GBD data' tab, which this workbook does not have.",
+      "why_dismissed": "The tab exists in the cited locations workbook from which the data were copied, and the values match it; a pointer that was not updated, not worth a finding of its own."
+    },
+    {
+      "cells": "Vouchers locations!K79:K80",
+      "suspicion": "Labels say 'where CE>6x' while the formulas test '>=6'.",
+      "why_dismissed": "No country sits exactly at 6, and the source version labels the same formulas 'CE ≥6x'."
+    },
+    {
+      "cells": "Vouchers locations!P11:Q11",
+      "suspicion": "The totals sum P6:P10 and Q6:Q10, one row more than the four shares.",
+      "why_dismissed": "Row 10 is empty in both columns, so the totals are right (1 and 14.52)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "RFMF (inputs) for all countries!A1",
+      "note": "Not audited. That tab holds typed cost-effectiveness figures by country taken from a workbook that is not public; the public locations workbook in sources/1pKXN3AxMQ holds an earlier, Kenya-benchmarked version of the 'Vouchers locations' calculation (9.2 for Kenya against 6.5 here), which may help whoever audits it to see which version each typed figure belongs to."
+    }
+  ],
+  "feedback": "For a tab of identical rows like this one, unit.py prints each country in full and repeats two mechanical leads once per row (about 94 kB for seven distinct formulas); a mode that prints one row per distinct set of formulas and lists the rows that share it would make such units much quicker to read. I used a short read-only script over snapshot/cells to confirm the rows are uniform and to compare the typed data with the source workbook, which the instructions allow but the tools do not offer directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

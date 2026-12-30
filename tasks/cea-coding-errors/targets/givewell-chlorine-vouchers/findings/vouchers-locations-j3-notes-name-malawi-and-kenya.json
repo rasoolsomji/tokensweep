@@ -1,0 +1,103 @@
+{
+  "id": "vouchers-locations-j3-notes-name-malawi-and-kenya",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-locations-r0001-r0080",
+  "category": "label-mismatch",
+  "cells": [
+    "Vouchers locations!J3",
+    "Vouchers locations!P3",
+    "Vouchers locations!P5"
+  ],
+  "claim": "Three notes in the side block of 'Vouchers locations' still describe earlier versions of the tab that were benchmarked on one country: the note on J3 says the enteric infection adjustment is relative to Malawi's 7.30%, and the note on P3 says the benchmark is cell K32, vouchers in Kenya, while the formulas now divide by the low-SDI share in P15 (9.96%) and read the low-SDI result Vouchers!B125 (14.5; K32 is 6.5); the note on P5 says the shares in the column were calculated on a previous internal model, while P6:P9 are now live formulas on Vouchers!B128:B131.",
+  "evidence": [
+    {
+      "cell": "Vouchers locations!J3",
+      "value": "Enteric infection adjustment"
+    },
+    {
+      "cell": "Vouchers locations!J4",
+      "formula": "=(F4/P$15)"
+    },
+    {
+      "cell": "Vouchers locations!O15",
+      "value": "% all-ages mortality from enteric infection"
+    },
+    {
+      "cell": "Vouchers locations!P15",
+      "formula": "=68.37/686.44"
+    },
+    {
+      "cell": "Vouchers locations!P15",
+      "value": 0.09960083911
+    },
+    {
+      "cell": "Vouchers locations!F26",
+      "value": 0.072997811
+    },
+    {
+      "cell": "Vouchers locations!O3",
+      "value": "Current CE (x cash), vouchers low SDI"
+    },
+    {
+      "cell": "Vouchers locations!P3",
+      "formula": "=Vouchers!B125"
+    },
+    {
+      "cell": "Vouchers locations!P3",
+      "value": 14.51572784
+    },
+    {
+      "cell": "Vouchers locations!A32",
+      "value": "Kenya"
+    },
+    {
+      "cell": "Vouchers locations!K32",
+      "value": 6.489669999
+    },
+    {
+      "cell": "Vouchers locations!P5",
+      "value": "% CE from each CEA element (Vouchers Low SDI)"
+    },
+    {
+      "cell": "Vouchers locations!P6",
+      "formula": "=Vouchers!B128"
+    },
+    {
+      "source": "1pKXN3AxMQ",
+      "cell": "Cost-effectiveness VOUCHERS!O3",
+      "value": 9.2
+    },
+    {
+      "source": "1pKXN3AxMQ",
+      "cell": "Cost-effectiveness VOUCHERS!K32",
+      "formula": "=SUM(G32:I32)*J32"
+    },
+    {
+      "source": "1pKXN3AxMQ",
+      "cell": "Cost-effectiveness VOUCHERS!K32",
+      "value": 9.2
+    },
+    {
+      "source": "1pKXN3AxMQ",
+      "cell": "Cost-effectiveness VOUCHERS!O6",
+      "value": 0.448
+    },
+    {
+      "source": "1pKXN3AxMQ",
+      "cell": "Cost-effectiveness VOUCHERS!O15",
+      "formula": "=F32"
+    }
+  ],
+  "expected": "The note on J3 should say the adjustment is the country's share of deaths from enteric infections relative to the low-SDI share in P15 (about 10.0%); the note on P3 should say the benchmark is the low-SDI result of the Vouchers tab, not K32 or Kenya; the note on P5 should say the shares are read from Vouchers rows 128 to 131.",
+  "proposed_fix": [],
+  "explanation": "The tab scales one benchmark result to 70 countries. The benchmark is now the low-SDI model: the header O3 reads 'Current CE (x cash), vouchers low SDI', P3 is =Vouchers!B125, P6:P9 read the shares in Vouchers!B128:B131, and the three reference rates in P13:P15 are low-SDI figures (P13 is Vouchers!B5, the low-SDI under-5 mortality; P15 is 68.37/686.44 = 9.96%, within 0.05% of the low-SDI share in 'Deaths linked to water quality'!E5). Column J divides each country's share by P15. Three notes were not brought along. (1) The note on J3 reads 'Percent of total mortality attributed to enteric infections, Malawi: 7.30%' with a link to the Malawi cell of an earlier model. 7.30% is Malawi's own figure in F26, and no formula in the tab divides by it; a reader who takes the note at its word would expect Malawi's adjustment in J26 to be 1 and reads 0.73 there. (2) The note on P3 reads 'See cell K32. Cost effectiveness of vouchers in multiples of cash, Kenya'. K32 is Kenya's row, which now holds 6.49, while P3 holds 14.52. (3) The note on P5 reads 'The values in this column were calculated on a previous version of our water quality CEA, internal only to GiveWell', but P6:P9 are no longer typed: they are formulas on the Vouchers tab of this workbook. The cited locations workbook (sources/1pKXN3AxMQ, tab 'Cost-effectiveness VOUCHERS') shows where the P3 and P5 notes come from: there the benchmark was Kenya, O3 was a typed 9.2 that K32 reproduced, the shares in O6:O9 were typed (0.448 and so on), and O15 read Kenya's share, and the same two notes sit on O3 and O5 word for word. The Malawi wording matches that workbook's sister tab for dispensers, which was benchmarked on Malawi. I checked for an innocent reading: the tab's own header row and the text in A1 ('based on our CEA of vouchers in countries with a low sociodemographic index') describe the low-SDI benchmark, so the notes are the stale side, not the formulas. The formulas are right as they stand; only the notes mislead about what the numbers are relative to.",
+  "impact": {
+    "size": "none",
+    "basis": "The notes sit on header and label cells. recalc.py, current values: 'Vouchers locations'!P3 14.51572784, P15 0.09960083911, K32 6.489669999, K26 8.595471579. Rewording the notes cannot change Vouchers!B60, B125, B136 or 'Vouchers locations'!K4:K73."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
