@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 915 of 1392 |
+| Units audited at least once | 917 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 806 |
+| Findings | 809 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 168 |
+| Unreviewed | 171 |
 
 ## Models
 
@@ -48,7 +48,7 @@ Cost-effectiveness models.
 | [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 18 of 18 | 18 of 18 | 16 | 0 of 16 |
 | [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 19 of 19 | 2 of 19 | 21 | 0 of 21 |
 | [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 30 of 31 | 3 of 31 | 24 | 0 of 24 |
-| [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 1 of 29 | 0 of 29 | 2 | 0 of 2 |
+| [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 2 of 29 | 0 of 29 | 4 | 0 of 4 |
 | [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 2 of 16 | 0 of 16 | 3 | 0 of 3 |
 | [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 1 of 10 | 0 of 10 | 4 | 0 of 4 |
 | [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 2 of 15 | 0 of 15 | 4 | 0 of 4 |
@@ -79,7 +79,7 @@ Cost-effectiveness models.
 | [`founders-pledge-suvita`](founders-pledge-suvita/README.md) | Founders Pledge, Suvita example CEA (2022 figures) | 2 | 2 of 2 | 0 of 2 | 2 | 0 of 2 |
 | [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 7 of 7 | 0 of 7 | 4 | 0 of 4 |
 | [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
-| [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 1 of 22 | 0 of 22 | 2 | 0 of 2 |
+| [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 2 of 22 | 0 of 22 | 3 | 0 of 3 |
 | [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
 | [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 2 of 34 | 0 of 34 | 3 | 0 of 3 |
 | [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 3 of 34 | 0 of 34 | 6 | 0 of 6 |
