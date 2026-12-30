@@ -1,0 +1,120 @@
+{
+  "id": "suvita-ambassadors-b297-cost-sum-includes-infant-counts",
+  "snapshot": "5fea61ebb33d",
+  "unit": "suvita-ambassadors-r0200-r0259",
+  "category": "range-error",
+  "cells": [
+    "Suvita - Ambassadors !B297:C297",
+    "Suvita - SMS!B298:D298"
+  ],
+  "claim": "The cost per life saved in both model tabs divides sum(B27:B32) by the deaths averted, and that range takes in rows 28 and 29, which are numbers of infants (the cohort and those counterfactually vaccinated), not dollars; the total cost is row 33, =sum(B27,B31:B32), so the cost per life saved is overstated by 35% in the ambassadors tab and by 48% to 127% in the SMS tab.",
+  "evidence": [
+    {
+      "cell": "Suvita - Ambassadors !A297",
+      "value": "Cost per life saved, after all adjustments"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B297",
+      "formula": "=sum(B27:B32)/(B294*(1+B295)*(1+B296))"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B297",
+      "value": 3301.79314
+    },
+    {
+      "cell": "Suvita - Ambassadors !A28",
+      "value": "Size of cohort of infants (based on size of donation to charity)"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B28",
+      "formula": "=B27/B22"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B28",
+      "value": 255141.7597
+    },
+    {
+      "cell": "Suvita - Ambassadors !A29",
+      "value": "Number of infants in cohort counterfactually vaccinated"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B29",
+      "value": 20254.43365
+    },
+    {
+      "cell": "Suvita - Ambassadors !B33",
+      "formula": "=sum(B27,B31:B32)"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B33",
+      "value": 794939.2743
+    },
+    {
+      "cell": "Suvita - Ambassadors !B170",
+      "formula": "=B33/B169"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B170",
+      "value": 2601.832187
+    },
+    {
+      "cell": "Suvita - Ambassadors !B295",
+      "value": 0.061
+    },
+    {
+      "cell": "Suvita - SMS!D298",
+      "formula": "=sum(D27:D32)/(D295*(1+D296)*(1+D297))"
+    },
+    {
+      "cell": "Suvita - SMS!D298",
+      "value": 9303.306118
+    },
+    {
+      "cell": "Suvita - SMS!D28",
+      "value": 5162887.864
+    },
+    {
+      "cell": "Suvita - SMS!D33",
+      "value": 4160810.938
+    },
+    {
+      "cell": "Suvita - SMS!D170",
+      "value": 4350.326544
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B362",
+      "formula": "=sum(B44:B52)/(B359*(1+B360)*(1+B361))"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B53",
+      "formula": "=sum(B44,B51:B52)"
+    },
+    {
+      "cell": "Simple version - SMS!D21",
+      "formula": "='Suvita - SMS'!D298"
+    }
+  ],
+  "expected": "The numerator should be the total spent on the programme by all contributors, row 33 (the donation plus government and Gavi spending), as in the cost per death averted in row 170.",
+  "proposed_fix": [
+    {
+      "cell": "Suvita - Ambassadors !B297:C297",
+      "formula": "=B33/(B294*(1+B295)*(1+B296))"
+    },
+    {
+      "cell": "Suvita - SMS!B298:D298",
+      "formula": "=B33/(B295*(1+B296)*(1+B297))"
+    }
+  ],
+  "explanation": "Row 297 of the ambassadors tab (row 298 of the SMS tab) is the last result of the model: total cost divided by deaths averted, after raising the deaths by the supplemental adjustments that bear on lives saved and by any funging adjustment. Its numerator is sum(B27:B32). Rows 27, 31 and 32 are dollars (the donation, government spending and Gavi spending), row 30 is empty, but rows 28 and 29 are counts of infants: 'Size of cohort of infants' (=B27/B22) and 'Number of infants in cohort counterfactually vaccinated'. So the ambassadors tab adds 255,142 + 20,254 infants to 794,939 dollars and divides 1,070,335 by the deaths. The tab already has the right total two rows below the range, row 33 =sum(B27,B31:B32), which skips those two rows on purpose, and the earlier cost per death averted in row 170 uses it (=B33/B169). The result contradicts itself on its face: row 170 gives $2,602 per death averted in Bihar; row 297 then raises the deaths by a further 6.1% and applies no funging adjustment (B296 is 0), which should lower the cost to about $2,452, yet it shows $3,302. In the SMS tab the cohort is much larger relative to the dollars, because the cost per enrolled infant is only $0.39 to $1.71, so the error is larger: for Maharashtra 5,162,888 infants are added to a total cost of 4,160,811 dollars and the cost per life saved shows $9,303 where row 170 has $4,350. Where it comes from: the formula is carried over from GiveWell's New Incentives model, on which these tabs are built (sources/1OnKTKE8x2, 'New Incentives'!B362, =sum(B44:B52)/...). There the range also runs across non-dollar rows (two percentages and three counts of infants and vaccinations, rows 45 to 49) while its own total in row 53 is =sum(B44,B51:B52); with a cost of about $25 per infant the stray rows add about 6% there. So this is not something the Suvita tabs introduced, but it is in this workbook's cells and much larger here. I looked for a reading under which the range is meant: a sum of 'all cost rows' would be rows 27, 31 and 32, which is what row 33 does, and no note on rows 293 to 297 says otherwise. The only cells that read the result are 'Simple version - SMS'!B21:D21, which copy row 298 of the SMS tab and so show the same overstated figures; the cost-effectiveness multiples in 'Overall summary' do not depend on it. Both tabs' cells are one slip and are filed together; I reached row 297 while reading the rest of the leverage section that my unit (rows 200 to 259) belongs to.",
+  "impact": {
+    "size": "large",
+    "basis": "The target's README lists the cost per life saved rows among the output cells; the multiples in Overall summary!B3:B8 do not read them and are unchanged in every run. recalc.py with the numerator set to row 33 (Suvita - Ambassadors !B297:C297 ==B33/(B294*(1+B295)*(1+B296)), Suvita - SMS!B298:D298 likewise): Suvita - Ambassadors !B297 3301.79314 -> 2452.245228 (-25.7%), C297 6098.057418 -> 4529.03364 (-25.7%); Suvita - SMS!B298 8673.522777 -> 5856.308331 (-32.5%), C298 7351.250867 -> 4534.036421 (-38.3%), D298 9303.306118 -> 4100.213519 (-55.9%); 'Simple version - SMS'!B21:D21, which copy that row, move with it (D21 9303.306118 -> 4100.213519). Put the other way, the stored figures are 34.6%, 48.1%, 62.1% and 126.9% above the corrected ones. With this and the correction in suvita-ambassadors-b295-reads-new-incentives-block together: B297 -> 2499.358489, C297 -> 4616.046774, SMS B298 -> 4908.011959, C298 -> 3799.852008, D298 -> 3008.524581."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
