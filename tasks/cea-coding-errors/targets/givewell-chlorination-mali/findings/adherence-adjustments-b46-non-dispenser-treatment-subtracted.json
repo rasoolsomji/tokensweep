@@ -1,0 +1,97 @@
+{
+  "id": "adherence-adjustments-b46-non-dispenser-treatment-subtracted",
+  "snapshot": "7bc238f20dda",
+  "unit": "adherence-adjustments-r0049-r0090",
+  "category": "sign-error",
+  "cells": [
+    "Adherence adjustments!B46:D46"
+  ],
+  "claim": "B46:D46, the increase in water treatment caused by dispensers, subtract the households that keep using other treatment after dispensers arrive (row 45) where they should be added back: the cells are =B42-(B43+B45), while the note on the row, the trial block of the same tab and three other versions of this calculation all use dispenser use minus prior treatment plus continuing other treatment.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!A46",
+      "value": "Increase in water treatment as a result of dispensers (pp)"
+    },
+    {
+      "cell": "Adherence adjustments!B46",
+      "formula": "=B42-(B43+B45)"
+    },
+    {
+      "cell": "Adherence adjustments!D46",
+      "formula": "=D42-(D43+D45)"
+    },
+    {
+      "cell": "Adherence adjustments!B46",
+      "value": 0.3126832425
+    },
+    {
+      "cell": "Adherence adjustments!B42",
+      "value": 0.4432988022
+    },
+    {
+      "cell": "Adherence adjustments!B43",
+      "value": 0.0984142
+    },
+    {
+      "cell": "Adherence adjustments!B45",
+      "value": 0.03220135966
+    },
+    {
+      "cell": "Adherence adjustments!B104",
+      "formula": "=1-(B102/B103)"
+    },
+    {
+      "cell": "Adherence adjustments!B102",
+      "formula": "=average(B45:D45)"
+    },
+    {
+      "cell": "Adherence adjustments!B103",
+      "formula": "=average(B43:D43)"
+    },
+    {
+      "cell": "Adherence adjustments!B110",
+      "formula": "=B109-B108"
+    },
+    {
+      "cell": "Adherence adjustments!B74",
+      "formula": "=1/(0.75*48)*B$46"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!B27",
+      "formula": "=B23-B24+B26"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!B27",
+      "value": 0.3770859627
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!B23",
+      "value": 0.4432988022
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!B26",
+      "value": 0.03220135966
+    }
+  ],
+  "expected": "Row 46 should be dispenser use (row 42) minus the households that would treat water without dispensers (row 43) plus those that still use other treatment with dispensers present (row 45).",
+  "proposed_fix": [
+    {
+      "cell": "Adherence adjustments!B46:D46",
+      "formula": "=B42-B43+B45"
+    }
+  ],
+  "explanation": "Rows 34 to 47 work out how much dispensers raise water treatment in Evidence Action's programme. Row 42 is the share of households using dispensers, row 43 the share that would treat water without them, and row 45 the share that goes on using some other treatment after dispensers are installed. The note on A46 states the logic: 'This calculation assumes that everyone who treated water prior to dispensers switched to dispensers, except the people who continue to use non-dispensers water treatments after dispensers are installed.' On that logic the prior treatment that dispensers merely replace is row 43 less row 45, so the increase is row 42 - (row 43 - row 45) = row 42 - row 43 + row 45. The cells have the bracket the other way round, =B42-(B43+B45), which subtracts the continuing treaters as if they were a second group of prior treaters, and so takes them off twice over compared with the stated assumption. Three things show which side is the slip. (1) The trial block lower in this tab applies the stated logic: B104 is the share of baseline treatment displaced, 1 - (other treatment retained / baseline treatment), built from the very rows 45 and 43, and B110 subtracts only that displaced part from coverage. (2) The same row in GiveWell's November 2022 water quality model (sources/1sppKf7uwB, row 27) is =B23-B24+B26, with the same three inputs for Kenya to every digit (0.4432988022, 0.0984142, 0.03220135966), giving 0.3771 where this workbook gives 0.3127. (3) The 2022 public model and the September 2025 model (targets/givewell-water-quality-2025, 'Adherence adjustments'!B29, =B25-B26+B28) have the same plus sign. So the formula was retyped when the tab was rebuilt for Uduma and the bracket went in wrongly. The effect on Uduma's results is tiny, because the Uduma columns no longer use the dispenser adjustment itself: row 47 (the adherence adjustment for dispensers, which this row exists to produce) is read by nothing, and the only other reader is B74, the small Kenya-only deduction for dispensers already present during the DHS survey, which reaches the result through rows 75, 84, 28 and 32. I reached row 46 from B74, which is in my unit. Innocent reading considered: that row 45 is meant as an extra deduction. The note on the row, the label of B104 and the other three versions all say otherwise, and nothing in this workbook explains a change of method.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Adherence adjustments!B46:D46 set to =B42-B43+B45: B46 0.3126832425 -> 0.3770859619 (+20.6%), C46 0.4341313128 -> 0.484404186, D46 0.5043743053 -> 0.5177588761; the unread row 47 moves the same way (B47 0.6639216096 -> 0.8006681673). B74 0.008685645626 -> 0.01047461005, B84 0.08701075717 -> 0.08687314452, B20 1.047973509 -> 1.047997859. Uduma CEA!C2 8.056379485 -> 8.056602306 (+0.0028%), G2 13.35604617 -> 13.35638816, H2 9.545112868 -> 9.545304731, I2 4.808782695 -> 4.808960721 (+0.0037%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
