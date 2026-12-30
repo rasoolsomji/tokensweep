@@ -1,0 +1,73 @@
+{
+  "id": "main-cea-ak338-perpetuity-divides-by-fixed-rate",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0314-r0359",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Main CEA!AK338"
+  ],
+  "claim": "AK338, the 'year 31 on' cell of the discounted cost row that the final result sums, divides the ongoing variable cost by the fixed-cost discount rate (B212) while discounting it at the variable-cost rate (B242); the same term in AK344 and the closed formula B263 divide by B242.",
+  "evidence": [
+    {
+      "cell": "Main CEA!AK338",
+      "formula": "=AK333/$B$212*(1-$B$212)^(AK$328-1) + AK336/$B$212*(1-$B$242)^(AK$328-1)"
+    },
+    {
+      "cell": "Main CEA!AK338",
+      "value": 1183663.78
+    },
+    {
+      "cell": "Main CEA!AK336",
+      "value": 161120.7068
+    },
+    {
+      "cell": "Main CEA!AK344",
+      "formula": "=AK341/$B$212*(1-$B$212)^(AK$328-1) + AK342/$B$242*(1-$B$242)^(AK$328-1)"
+    },
+    {
+      "cell": "Main CEA!B263",
+      "formula": "=(IF(B259=\"ongoing\", B261/B$242, B261*((1-(1-B$242)^B259))/(B$242)) - B261*((1-(1-B$242)^(B258-1)))/(B$242))"
+    },
+    {
+      "cell": "Main CEA!B242",
+      "formula": "=B$212"
+    },
+    {
+      "cell": "Main CEA!B212",
+      "value": 0.04
+    },
+    {
+      "cell": "Main CEA!B259",
+      "value": "ongoing"
+    },
+    {
+      "cell": "Main CEA!B339",
+      "formula": "=SUM(B338:AK338)"
+    },
+    {
+      "cell": "Main CEA!C339",
+      "formula": "=IF(ROUND(B339,0)=ROUND(B271,0),\"$\",\"ERROR please check formulas are corect\")"
+    },
+    {
+      "cell": "Main CEA!B363",
+      "formula": "=B$339+((1-B$191)/B$191)*B$345"
+    }
+  ],
+  "expected": "The second term of AK338 should divide by the variable-cost discount rate, $B$242, as AK344 and B263 do, so that the timeline total B339 equals the closed-form total B271 whatever the two rates are.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!AK338",
+      "formula": "=AK333/$B$212*(1-$B$212)^(AK$328-1) + AK336/$B$242*(1-$B$242)^(AK$328-1)"
+    }
+  ],
+  "explanation": "Row 338 discounts each year's costs: fixed costs (row 333) at B212, variable costs (row 336) at B242, 'Effective discount rate, for reach of costs over time'. The last column, AK, stands for year 31 and every year after it (the note on AK338 says it is 'a different formula to the adjacent formulas to account for ongoing costs'), so each term is the value of a perpetuity: the yearly amount divided by its discount rate, times the discount factor for year 31. The fixed-cost term is AK333/$B$212*(1-$B$212)^30, rate and divisor the same. The variable-cost term is AK336/$B$212*(1-$B$242)^30: it discounts at B242 but divides by B212. The row beneath for the unsuccessful case, AK344, has AK342/$B$242*(1-$B$242)^30, and the closed formula that row 339 is checked against, B263, has B261/B$242 for an ongoing programme. So the divisor in AK338 is the odd one out. It matters in this model because the programme is 'ongoing' (B259): AK338 is not zero but 1,183,664 dollars, 24% of the cost total B339 that the final result reads through B363. Nothing is wrong today only because B242 is =B$212, so the two rates are both 4%. The note on A242 invites the modeller to change it ('Feel free to adjust this formula as you see fit', for instance to take off the population growth rate). With B242 at 3%, the closed-form total B271 becomes 6,356,667 but the timeline total B339 only 5,818,246, the check cell C339 turns to its error text, and the final result, which uses the timeline, is 8.5% too low. This is a slip in Ambitious Impact's template, not in this model's inputs: aim-air-quality-monitoring has the same formula on file (toc-1-more-local-groups-ak257-perpetuity-uses-fixed-rate), where the cell is zero. I tested the timeline against the closed formulas under ten other input changes (failure year, both scaling periods, an end year for either cost period, one-off costs, an ongoing fixed-cost period): the totals agreed in all but the ones filed separately, so the mismatch here is confined to this divisor.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone: AK338, B339 and Main CEA!B365:B367 unchanged, C339 stays '$'. With Main CEA!B242 = 0.03 as the workbook stands: B263 3284335.634 -> 4611994.44, B271 5017105.655 -> 6356667.39, AK338 1183663.78 -> 1615263.558, B339 5017105.655 -> 5818246.204, C339 '$' -> 'ERROR please check formulas are corect', B366 12.13999039 -> 14.07852612. Same input with the correction: AK338 -> 2153684.744, B339 -> 6356667.39 (equal to B271), C339 '$', B366 -> 15.38135458, B367 -> 38.45338644; the uncorrected 14.07852612 is 8.5% below that."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

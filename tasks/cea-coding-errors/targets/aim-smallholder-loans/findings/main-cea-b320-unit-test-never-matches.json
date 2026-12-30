@@ -1,0 +1,61 @@
+{
+  "id": "main-cea-b320-unit-test-never-matches",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0314-r0359",
+  "category": "logic-slip",
+  "cells": [
+    "Main CEA!B320"
+  ],
+  "claim": "B320 picks the government-cost effect in the model's unit by testing C320 against \"[DALY]\" and \"[Consumption doublings]\" in square brackets, but C320 copies B6, which here holds \"Consumption doublings\" without brackets, so the test can never succeed and B320 is always \"please fill\".",
+  "evidence": [
+    {
+      "cell": "Main CEA!B320",
+      "formula": "=IF(C320=\"[DALY]\",B319,IF(C320=\"[Consumption doublings]\",B318,\"please fill\"))"
+    },
+    {
+      "cell": "Main CEA!B320",
+      "value": "please fill"
+    },
+    {
+      "cell": "Main CEA!C320",
+      "formula": "=$B$6"
+    },
+    {
+      "cell": "Main CEA!C320",
+      "value": "Consumption doublings"
+    },
+    {
+      "cell": "Main CEA!B6",
+      "value": "Consumption doublings"
+    },
+    {
+      "cell": "Main CEA!B372",
+      "formula": "=B364+B$320"
+    },
+    {
+      "cell": "Main CEA!B372",
+      "value": "#VALUE!"
+    },
+    {
+      "cell": "Main CEA!B318",
+      "formula": "=B317*(B285*10^6)"
+    }
+  ],
+  "expected": "B320 should return B318 when the model's unit is consumption doublings as B6 spells it, so that the 'Result 5' block (B372:B374) works once the optional government-cost inputs are filled in.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B320",
+      "formula": "=IF(C320=\"[DALY]\",B319,IF(OR(C320=\"[Consumption doublings]\",C320=\"Consumption doublings\"),B318,\"please fill\"))"
+    }
+  ],
+  "explanation": "Rows 315 to 320 turn costs or savings to governments into a change in consumption and then into the model's unit of impact. B318 holds the result in consumption doublings and B319 in DALYs; B320 chooses between them according to the unit named in B6 (through C320, =$B$6), and B372 adds B320 to the charity's impact to give 'Result 5', which the sheet labels the preferred way of including such costs. The choice is made by comparing text: \"[DALY]\" or \"[Consumption doublings]\", with the square brackets the template uses for its placeholder options (the other models on this template that I looked at have \"[DALY]\" in B6, brackets included, and there the test works). In this workbook B6 was typed as 'Consumption doublings' without brackets. That is the only formula in the tab that tests the text, and it fails both comparisons, so B320 returns the text \"please fill\" and B372:B374 are #VALUE! whatever is entered. The README of this target puts the error cells in B315:B319 and B372:B374 down to the section being unfilled. That is true of B315:B319, which divide by the empty population cell, but not of B320: with the population, GDP and a government cost entered, B315:B319 all compute and B320 is still \"please fill\". So a modeller who fills in the optional section gets no Result 5 and no hint why. I am not saying the section should be used; only that the selector cannot do what it is there for. Either side could be changed (put the brackets into B6, or take them out of the test); I propose the test, because B6 is also joined into the labels of 24 other cells.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. As the workbook stands the section is unfilled and Main CEA!B365:B367 do not read it. With Main CEA!B285 = 54, B286 = 110 and B291 = 100000 (population in millions, GDP in billions, a yearly cost to government): B315 #DIV/0! -> 1161.111111, B318 #DIV/0! -> -906.9240808, B319 -> -362.7696323, but B320 stays 'please fill' and B372:B374 stay #VALUE!. Same inputs with the correction: B320 -> -906.9240808, B372 -> 412364.0501, B373 -> 82.19162171, B374 -> 12.16669022. B366 is 12.13999039 throughout."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
