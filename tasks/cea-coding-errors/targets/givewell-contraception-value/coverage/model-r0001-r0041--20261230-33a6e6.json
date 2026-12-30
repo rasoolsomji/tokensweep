@@ -1,0 +1,75 @@
+{
+  "unit": "model-r0001-r0041",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "Read every row of the unit. Rows 4 to 13: traced B4 into 'Pregnancies averted'!B5 and its two inputs; checked that the three outcome shares sum to 1 (B8 is the remainder), that the 14% miscarriage share agrees with the rule quoted in C7 (20% of births plus 10% of abortions gives 13.5%), and that rows 10 to 13 multiply the right share by B4 and together equal B4. Rows 16 to 32: traced B17 into 'Benefits for existing childrenf'!B7, B18 into 'Income effects'!B29:B30, and B29 and B30 into 'Pregnancies averted'!C24, following that cell back through C17, C20 and C23; recomputed B23, B24 (annuity due over 40 years after a 13-year delay) and B32 by hand to every printed digit. Rows 35 to 41: traced B35 into 'Income effects'!B6 and B37 into 'Household size'!B20 and 'Pregnancies averted'!C24; recomputed B41 by hand. Ran whence.py on the typed inputs (B6, B7, B25, B27, B28, B39): 1.44 matches the consumption value typed in GiveWell's other models; nothing else has a source workbook to match, and nothing contradicts its note. Compared the block with its copy in 'Uncertainty analysis' rows 6 to 41 (same formulas and typed values) and read the label links in 'SMC CEA w reduced resources' rows 30 to 36. Followed the unit's results downstream: rows 44 to 46, 51, 56, 59, 65 to 76 and 81 read the right one of B10 to B13; B106 sums all nine benefit groups and B111:B115 regroup them to the same total; rows 120 to 123 and 126 to 137. Then git pull, unit.py --leads and pick.py --existing. All three slips I had found were already filed; I wrote a repeat-find review of each.",
+  "not_checked": "The typed shares in B6, B7 and B9 and the fertility and mortality figures in B27 and B28 against the papers and databases they cite, which are not in sources/. B25 cites a deworming model that is not public. The supporting tabs beyond the cells the unit reads. The 'Heterogeneity across locations' copy of these rows, which I only spot-checked.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Model!A28",
+      "suspicion": "The label says 'Annual under-20 mortality rate' but the cell holds 0.9002, the share surviving to 20.",
+      "why_dismissed": "Real, found independently, and already filed as model-a28-survival-labelled-mortality. Reviewed as a repeat find."
+    },
+    {
+      "cells": "Model!C37",
+      "suspicion": "The note says lifetime unintended pregnancies averted are subtracted from household size; the formula subtracts lifetime unwanted live births.",
+      "why_dismissed": "Real, found independently, and already filed as model-c37-pregnancies-versus-unwanted-births. Reviewed as a repeat find."
+    },
+    {
+      "cells": "Model!D123",
+      "suspicion": "The 75th-percentile break-even cost divides a typed 2 where the 25th-percentile cell reads row 137, and D137 is 1.1.",
+      "why_dismissed": "Real, found independently while following B106 downstream, and already filed as model-d123-typed-two-for-75th-percentile. Reviewed as a repeat find."
+    },
+    {
+      "cells": "Model!B26, Model!B39",
+      "suspicion": "The value of one unit of ln(consumption) is =1/ln(2) (1.4427) in row 26 and a typed 1.44 in row 39.",
+      "why_dismissed": "1.44 is the same figure rounded, as GiveWell's other models type it (whence.py matches it there). Reading B26 in B39 moves B41 by +0.187% and Model!B106 by +0.014%: rounding of an entered value, not reportable."
+    },
+    {
+      "cells": "Model!B22, Model!B40",
+      "suspicion": "The 4% discount rate is typed twice, once per benefit block, so a change to one would not reach the other.",
+      "why_dismissed": "Each block carries its own labelled input row with the same source note, the layout GiveWell uses across this tab (units of value per DALY and per maternal death are also typed once per block). Untidy, but no cell reads the wrong one and the two agree."
+    },
+    {
+      "cells": "Model!B23, Model!B41",
+      "suspicion": "Row 23 uses the percentage income effect directly as a change in ln(consumption), while row 41 takes ln(1+effect).",
+      "why_dismissed": "For a 2.6% effect the two differ by 1.3% of one benefit group (about 0.35% of the result). A small-effect approximation; the copy in 'Uncertainty analysis' is built the same way and nothing in the workbook says which form was meant, so I cannot show it was unintended."
+    },
+    {
+      "cells": "Model!B24, Model!B41",
+      "suspicion": "The two present values use different payment timing: pv(...,,1) (start of period) in row 24 and the default end of period in row 41.",
+      "why_dismissed": "Row 24 already discounts 13 years to the first working year, so a payment at the start of that year is consistent there; row 41 has no delay term. A modelling choice in each block, not a slip."
+    },
+    {
+      "cells": "Model!B29",
+      "suspicion": "Mechanical lead: B29 is read by nothing; B30 reads 'Pregnancies averted'!C24 directly.",
+      "why_dismissed": "B29 is a display row for the same cell B30 uses. Both read C24, so they cannot disagree."
+    },
+    {
+      "cells": "Model!B28",
+      "suspicion": "Survival to 20 is computed as one minus twenty times the annual rate, not by compounding.",
+      "why_dismissed": "A straight-line approximation: compounding gives 0.9048 against 0.9002 and moves Model!B106 by +0.139%. A choice of method."
+    },
+    {
+      "cells": "Model!B4",
+      "suspicion": "Mechanical lead: B4 reads 'Pregnancies averted'!B5 ('Average') and skips rows of that tab that carry B4's own label.",
+      "why_dismissed": "Row 1 of that tab is its title and row 16 is a sense-check row whose best-guess cell is =B5. B5 is the average of the two approaches, which is what the note in C4 points to."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Income effects!B2:B6",
+      "note": "The best guess in B6 is GEOMEAN(B3:B5), which leaves out the first of the four estimates listed above it, the Matlab study in B2 (typed 0). A geometric mean cannot take a zero, so the exclusion may be forced by the function and not chosen; with an arithmetic mean of all four the figure would be 0.165% against 0.168%. Not tested further: whoever audits that tab should see whether a note explains the omission."
+    },
+    {
+      "cells": "Uncertainty analysis!B31:O31, Uncertainty analysis!B38:O38",
+      "note": "In the columns that vary pregnancies averted per year (B, C, N, O), the number of surviving children and the household size still subtract 'Pregnancies averted'!C24, the lifetime figure at the best guess, where the tab that computes it has low and high versions (B24, D24). Seen while comparing the block with Model; not tested."
+    }
+  ],
+  "feedback": "All three slips I reached in this unit were already on file, two of them written by my own model, so the cycle adds reviews that do not count. They had been reached from other units (the SMC comparison tab, Household size, and the Model unit for rows 80 to 123) by agents following references into these rows, so the unit looked untouched to the picker although its slips had been found. A unit whose rows already carry filed findings could be ranked lower.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

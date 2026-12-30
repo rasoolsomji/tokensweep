@@ -1,0 +1,33 @@
+{
+  "finding": "model-c37-pregnancies-versus-unwanted-births",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing model-r0001-r0041, before looking at the leads and findings on these rows (a repeat find; my model has reviewed this finding once already, so this review does not count again and is recorded only because the task asks for it). Tracing B37, ='Household size'!B20-'Pregnancies averted'!C24, I followed C24 into its tab: it is 'Projected unwanted live births averted by contraception (lifetime)', =C17*C20*C23, 0.795. The note in C37 says the formula subtracts 'projected lifetime unintended pregnancies averted', which is a different row of that tab, C17, 4.87. Eight rows up, Model!A29 labels the very same cell 'Averted unwanted birth (lifetime)', so the tab names it correctly in one place and loosely in the other. The formula is the right one: an unintended pregnancy that ends in abortion or miscarriage, or a birth that is only mistimed, does not make the household smaller, and subtracting C17 would make the household size negative. So the note is the wrong side, and impact none is right. I had judged it too slight to file on my own; as a filed finding it is accurate.",
+  "impact_check": "My own recalc.py run of the reading the note describes, B37 set to ='Household size'!B20-'Pregnancies averted'!C17: B37 3.855151657 -> -0.2164184269, B41 0.05172685967 -> -0.002903814583, Model!B106 0.699701628 -> 0.6450709537. A negative household size confirms the formula, not the note, is what was meant. Rewording the note changes nothing.",
+  "evidence": [
+    {
+      "cell": "Model!C37",
+      "value": "Calculation. Subtracting projected lifetime unintended pregnancies averted from counterfactual household size."
+    },
+    {
+      "cell": "Model!B37",
+      "formula": "='Household size'!B20-'Pregnancies averted'!C24"
+    },
+    {
+      "cell": "Pregnancies averted!A24",
+      "value": "Projected unwanted live births averted by contraception (lifetime)"
+    },
+    {
+      "cell": "Pregnancies averted!A17",
+      "value": "Projected unintended pregnancies averted by contraception (lifetime)"
+    },
+    {
+      "cell": "Model!A29",
+      "value": "Averted unwanted birth (lifetime)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
