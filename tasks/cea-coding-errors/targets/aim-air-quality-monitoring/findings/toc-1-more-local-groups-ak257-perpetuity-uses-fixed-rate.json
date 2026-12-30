@@ -1,0 +1,74 @@
+{
+  "id": "toc-1-more-local-groups-ak257-perpetuity-uses-fixed-rate",
+  "snapshot": "ed659b9c52fa",
+  "unit": "toc-1-more-local-groups-r0260-r0284",
+  "category": "inconsistent-formula",
+  "cells": [
+    "ToC #1 More local groups!AK257",
+    "ToC #2 Stronger local teams !AK260"
+  ],
+  "claim": "The 'year 31 +' cell of the discounted cost row for the successful case turns ongoing variable costs into a perpetuity by dividing by the fixed-cost discount rate (B131 in the first pathway tab, B134 in the second) while discounting them at the variable-cost rate (B161, B164); the matching cell of the unsuccessful row, six rows down, and the closed formula both divide by the variable-cost rate.",
+  "evidence": [
+    {
+      "cell": "ToC #1 More local groups!AK257",
+      "formula": "=AK252/$B$131*(1-$B$131)^(AK$247-1) + AK255/$B$131*(1-$B$161)^(AK$247-1)"
+    },
+    {
+      "cell": "ToC #1 More local groups!AK263",
+      "formula": "=AK260/$B$131*(1-$B$131)^(AK$247-1) + AK261/$B$161*(1-$B$161)^(AK$247-1)"
+    },
+    {
+      "cell": "ToC #1 More local groups!B182",
+      "formula": "=(IF(B178=\"ongoing\", B180/B$161, B180*((1-(1-B$161)^B178))/(B$161)) - B180*((1-(1-B$161)^(B177-1)))/(B$161))"
+    },
+    {
+      "cell": "ToC #1 More local groups!B161",
+      "formula": "=B$131"
+    },
+    {
+      "cell": "ToC #1 More local groups!A131",
+      "value": "Discount rate, for fixed costs [keep fixed in all CEAs]"
+    },
+    {
+      "cell": "ToC #1 More local groups!A161",
+      "value": "Effective discount rate, for costs over time"
+    },
+    {
+      "cell": "ToC #1 More local groups!C258",
+      "formula": "=IF(ROUND(B258,0)=ROUND(B190,0),\"$\",\"ERROR please check formulas are corect\")"
+    },
+    {
+      "cell": "ToC #1 More local groups!AK257",
+      "value": 0
+    },
+    {
+      "cell": "ToC #2 Stronger local teams !AK260",
+      "formula": "=AK255/$B$134*(1-$B$134)^(AK$250-1) + AK258/$B$134*(1-$B$164)^(AK$250-1)"
+    },
+    {
+      "cell": "ToC #2 Stronger local teams !AK266",
+      "formula": "=AK263/$B$134*(1-$B$134)^(AK$250-1) + AK264/$B$164*(1-$B$164)^(AK$250-1)"
+    }
+  ],
+  "expected": "The second term of AK257 should divide by the same rate it discounts with, $B$161 (and $B$164 in AK260 of the second pathway tab), as AK263 and AK266 do.",
+  "proposed_fix": [
+    {
+      "cell": "ToC #1 More local groups!AK257",
+      "formula": "=AK252/$B$131*(1-$B$131)^(AK$247-1) + AK255/$B$161*(1-$B$161)^(AK$247-1)"
+    },
+    {
+      "cell": "ToC #2 Stronger local teams !AK260",
+      "formula": "=AK255/$B$134*(1-$B$134)^(AK$250-1) + AK258/$B$164*(1-$B$164)^(AK$250-1)"
+    }
+  ],
+  "explanation": "The timeline has one column per year to year 30 and a last column, AK, headed '31 +', which stands for every later year when a period is set to 'ongoing'. The notes on AK257, AK263 and AK269 say so: 'this is a different formula to the adjacent formulas to account for ongoing costs'. A constant yearly amount c from year 31 on, discounted as the rest of the row is, c*(1-d)^(year-1), sums to c*(1-d)^30/d. So each term must be divided by the rate d that it is discounted with. In AK257 the fixed-cost term is AK252/$B$131*(1-$B$131)^(AK$247-1), which is right, but the variable-cost term is AK255/$B$131*(1-$B$161)^(AK$247-1): discounted at B161, the 'Effective discount rate, for costs over time' that every other cell of rows 257 and 263 uses for variable costs, yet divided by B131, the rate for fixed costs. The cell built for the unsuccessful case, AK263 (in my unit), has AK261/$B$161*(1-$B$161)^(AK$247-1), and the closed formula the timeline is meant to reproduce, B182, has B180/B$161 in its 'ongoing' branch. The second pathway tab has the identical pair (AK260 against AK266). Nothing changes today, for two reasons: B161 is =B$131, so the two rates are equal, and no period is 'ongoing', so column AK is zero. It becomes wrong when the variable-cost rate is given its own value, which the note on A161 invites ('Feel free to adjust this formula as you see fit', for instance to follow population growth or a changing burden), in a model with ongoing variable costs. The final result reads the timeline (B281 reads B258, which sums row 257), so the error would reach Summary, and the model's own check cell C258 would then report 'ERROR please check formulas are corect' with no way to tell which side is wrong. Innocent explanation considered: that variable costs are meant to share the fixed-cost rate. Then the exponent base would be B131 too, and AK263 and B182 would not use B161. This is a slip in Ambitious Impact's template, not in this model alone: the same pair of formulas, with the same mismatch in the successful row only, is in the timeline of aim-aid-quality (three tabs), aim-brick-kilns (two tabs), aim-differentiated-learning, aim-kangaroo-care and aim-smallholder-loans. In two of those (aim-differentiated-learning 'Main CEA'!AK242 and aim-smallholder-loans 'Main CEA'!AK338) the cell is not zero, because their periods are ongoing and they have variable costs; their two rates are also equal today. I have not audited those targets and file only the cells of this workbook.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py on the first pathway tab. Correction alone: AK257 stays 0, B258 stays 2444104.21, Summary!G2:G4 and D6 unchanged. With B146 set to \"ongoing\" and a variable cost in B21 of 1,000,000 a year, rates still equal: B258 and B190 agree at 32736412.8 and C258 shows '$'. Adding B161 = 0.03, workbook as it stands: closed formula B190 41050438.73, timeline B258 37708713.16 (8.1% lower), C258 'ERROR please check formulas are corect', final result B284 75.12232662. Same three inputs with the correction: AK257 12963753.15 -> 16305478.72, B258 41050438.73 (equal to B190), C258 '$', B284 81.77962619 (8.9% higher than as written)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
