@@ -1,0 +1,75 @@
+{
+  "unit": "cea-main-r0001-r0056",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and traced every cross-tab reference with trace.py --brief: row 5 into 'Baseline vaccination coverage i'!C37 and Costs!B25:C25; rows 10 and 17 into 'Vaccine efficacy and deaths amo'!B52:B53 (and the weights behind them in rows 46 to 51); row 11 into Biomarkers!B14 (0.942, matching the 94% in the note before the typed 0.95); row 16 into 'Probability of death'!H19, whose value I rebuilt by adding the per-disease cells of column H (0.005553); rows 24, 25 and 48 into rows 2, 9 and 20 to 25 of 'Effect size - ZM' and rows 3, 39 and 58 to 63 of 'Effect size - mCCTs'; rows 34 to 38 into 'Deaths at older age groups'!B46:C46, 'Development benefits'!B6:C6, 'Consumption benefits'!B13:C13 and Costs!B13:C13; row 42 into InclusionExclusion!M39; rows 50 to 52 into Costs!B31:C31, B53 and B54. Checked the algebra of rows 13, 18 (against its note), 19 (the two adjustments average to 1 when weighted by row 5), 21, 30, 45 and 53 to 56 by hand. Compared the whole unit formula by formula with the 2021 model (sources/1VGE6PqqxZ 'CEA Main' rows 1 to 56): the differences are the ones this version means to make (rows 24, 25 and 48 are now formulas into the two effect size tabs; the all-cause mortality factor moved from the efficacy row to row 21). Listed every formula in the visible tabs that reads 'CEA Main' and checked that each reads the row it names (Simple CEA, LeverageFunging rows 10 to 27, Costs rows 2 and 3, 'Deaths at older age groups' rows 4 to 9, 'Development benefits' row 3). Following rows 48 and 38 back, read all of 'Effect size - mCCTs' and Costs rows 1 to 54, which is where both findings are. Ran whence.py on the typed values of the unit (B12, C19, B20, B43, the constants in C6) and on the New Incentives figures typed in 'Development benefits' and 'Consumption benefits'. Then git pull, unit.py --leads (no leads; one filed finding touches A17, which I had not found myself and did not review) and pick.py --existing on the cells of both findings and of the points below.",
+  "not_checked": "The typed judgement values (0.95 in rows 11 and 12, 1.2 in C19, 0.75 in B20, 1 in B29, -0.07 in B43) were checked against their notes only. The New Incentives figures typed in 'Development benefits'!B2 and B4 and 'Consumption benefits'!B3 and B7 match nothing in sources/; their notes say they come from the New Incentives CEA as it stood at the time of the grant investigation and may not match the public version, so I did not pursue them. I did not audit the tabs the unit reads beyond the rows named above; in particular 'Deaths at older age groups', 'Effect size - ZM' rows 34 on and the reference blocks of 'Effect size - mCCTs' (rows 161 to 243) were read for orientation only.",
+  "findings": [
+    "effect-size-mccts-c76-reads-high-coverage-adjustment",
+    "effect-size-mccts-c58-benchmark-3-omits-internal-validity"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA Main!B36:C36",
+      "suspicion": "Development benefits are per counterfactually vaccinated infant but are multiplied by the increase in vaccination rates weighted by contribution to deaths (row 26), while the count of counterfactually vaccinated infants in row 49 uses the unweighted increase (row 48).",
+      "why_dismissed": "The 2021 model has the same formula, 'Deaths at older age groups' uses row 26 in the same way, and the note on row 48 says the unweighted figure is for costs. A consistent modelling choice."
+    },
+    {
+      "cells": "CEA Main!A37, CEA Main!B38:C38",
+      "suspicion": "The label says units of value 'per vaccination paid by mCCTs', but the figure from 'Consumption benefits'!B13 is per infant who receives all six transfers (its row 8 is the incentive times 6), and row 38 multiplies it by the share of visits completed, not the number of visits.",
+      "why_dismissed": "The calculation is consistent (value of six transfers times the share of the six visits completed); only the label is loose, and it is unchanged from the 2021 model. Not misleading enough to file."
+    },
+    {
+      "cells": "CEA Main!A50",
+      "suspicion": "The label ends ', mCCTs' but the cell is the whole programme cost per eligible infant (ZM and cash transfers), from Costs row 31.",
+      "why_dismissed": "The note beside it says it includes the ZM platform; the label is carried from the 2021 model. Imprecise, not wrong."
+    },
+    {
+      "cells": "CEA Main!B56:C56",
+      "suspicion": "Mechanical lead: total costs per cohort is read by nothing.",
+      "why_dismissed": "In the 2021 model the result row divided by it; this version divides by IRD's cost (row 53) and passes the government and Gavi costs to LeverageFunging through rows 54 and 55. Row 56 is left as a reader's total."
+    },
+    {
+      "cells": "CEA Main!B10, CEA Main!B17, CEA Main!B24:C24",
+      "suspicion": "Mechanical lead: the labels here and in the source rows differ.",
+      "why_dismissed": "Each source row is the quantity named, under a shorter label ('Weighted vaccine efficacy', 'Weighted coverage rate', 'Increase in vaccination rates due to ZM')."
+    },
+    {
+      "cells": "CEA Main!C5",
+      "suspicion": "The share of the eligible cohort in low coverage districts is built from a typed population share (27.95%) and the eligibility rates, while Costs rows 24 and 27 hold enrolment counts that give a different share (45.7% of eligible infants against 47.8% here).",
+      "why_dismissed": "Two sources for related quantities (the IRD coverage workbook's population share, and projected enrolments); the note on row 5 describes the first. I could not show that either was meant to be derived from the other."
+    },
+    {
+      "cells": "Simple CEA!G13:G14",
+      "suspicion": "For high coverage districts the Simple CEA reads 'CEA Main'!B26 (ZM and cash transfers together) under a label about SMS reminders, and 'CEA Main'!B27, an empty row, under the label about cash transfers, where column H reads C24 and C25.",
+      "why_dismissed": "Harmless as built: G15 multiplies G13 alone by the cohort, so reading the total in G13 gives the right count whatever the incentive, and G14 feeds nothing. Untidy, and left for the Simple CEA unit as a handoff."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effect size - mCCTs!B25, Effect size - mCCTs!B58:B63",
+      "note": "Column B has the same omission as the finding effect-size-mccts-c58-benchmark-3-omits-internal-validity, and B25 also leaves out B24 (a typed 0.88 that nothing reads). All are zero because the incentive in high coverage districts is zero; whoever audits these rows should review that finding and not file the column B cells separately."
+    },
+    {
+      "cells": "Effect size - mCCTs!B146:B158",
+      "note": "Seen, not audited: the column B cells of benchmark 4 read rows of other blocks (B146 reads B139 and $B201; B153:B158 read B105:B110, effect sizes, under a heading about shares of deaths), unlike column C. Benchmark 4 has zero weight in column B, so nothing depends on them today."
+    },
+    {
+      "cells": "Costs!A22:A23, Costs!D21",
+      "note": "Seen, not audited: rows 22 and 23 are labelled 'Total annual (non-incentive) costs' but are shares of the two-year total in row 20 (Oct 25 to Sep 27), and row 34 halves the product to get an annual figure. The note on D21 says the 60% is set to match a roughly $1.8m annual cost of ZM, while B22 is $5.06m over two years. Possibly labels and a note left from the 2021 version."
+    },
+    {
+      "cells": "Simple CEA!G13:G14",
+      "note": "See the dismissed lead on these cells: G13 reads the total increase ('CEA Main'!B26) and G14 an empty row ('CEA Main'!B27), where H13 and H14 read C24 and C25. No number is affected."
+    },
+    {
+      "cells": "Consumption benefits!B3, Consumption benefits!B7",
+      "note": "Not checkable here: B3 is labelled an increase in ln(consumption) 'per person per transfer' and is scaled by the ratio of six mCCT transfers (row 8) to the New Incentives incentive size of $8.28 (B7). If $8.28 is the size of one New Incentives transfer and not the total paid per infant, the ratio compares six transfers with one. Neither figure is in sources/."
+    }
+  ],
+  "feedback": "Both findings are in a tab my unit reads, not in the unit: the top of a main model is mostly links, and the useful work was reading the linked tabs in full. A choice the instructions left to me: the filed finding vaccine-efficacy-and-deaths-amo-d45-header-says-ird-sindh names 'CEA Main'!A17, a cell of my unit; I had not found it myself, so I wrote no review of it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

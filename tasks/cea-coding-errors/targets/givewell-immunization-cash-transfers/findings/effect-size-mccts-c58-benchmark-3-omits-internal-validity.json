@@ -1,0 +1,77 @@
+{
+  "id": "effect-size-mccts-c58-benchmark-3-omits-internal-validity",
+  "snapshot": "2b1cfde27e35",
+  "unit": "cea-main-r0001-r0056",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Effect size - mCCTs!C58:C63"
+  ],
+  "claim": "The per-visit best guesses of the cash transfer effect, 'Effect size - mCCTs'!C58:C63, apply every adjustment of benchmarks 1, 2 and 4 but leave the internal validity adjustment (C24 = 0.88) out of the benchmark 3 term, although the weighted best guess built from the same benchmarks and weights (C39, through C25) includes it.",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!C58",
+      "formula": "=(C$35*C$7*C$8*C$9*C$10*C81)+(C$36*C$14*C$15*C$16*C$17*C105)+(C$37*C$21*C$22*C$23*C129)+(C$38*C$28*C$29*C$30*C$31*C146)"
+    },
+    {
+      "cell": "Effect size - mCCTs!C25",
+      "formula": "=C20*C21*C22*C23*C24"
+    },
+    {
+      "cell": "Effect size - mCCTs!A24",
+      "value": "Internal validity"
+    },
+    {
+      "cell": "Effect size - mCCTs!C24",
+      "value": 0.88
+    },
+    {
+      "cell": "Effect size - mCCTs!C39",
+      "formula": "=C11*C35+C18*C36+C25*C37+C32*C38"
+    },
+    {
+      "cell": "Effect size - mCCTs!C39",
+      "value": 0.09702022412
+    },
+    {
+      "cell": "Effect size - mCCTs!C11",
+      "formula": "=C6*C7*C8*C9*C10"
+    },
+    {
+      "cell": "Effect size - mCCTs!C18",
+      "formula": "=C13*C14*C15*C16*C17"
+    },
+    {
+      "cell": "Effect size - mCCTs!C32",
+      "formula": "=C27*C28*C29*C30*C31"
+    },
+    {
+      "cell": "Effect size - mCCTs!B25",
+      "formula": "=B20*B21*B22*B23"
+    },
+    {
+      "cell": "CEA Main!C48",
+      "formula": "=average('Effect size - mCCTs'!C58:C63)+average('Effect size - ZM'!C20:C25)"
+    },
+    {
+      "cell": "CEA Main!C25",
+      "formula": "='Effect size - mCCTs'!C3"
+    }
+  ],
+  "expected": "The benchmark 3 term of C58:C63 should carry C$24 alongside C$21, C$22 and C$23, so that the per-visit effects are the same combination of adjusted benchmarks as C39.",
+  "proposed_fix": [
+    {
+      "cell": "Effect size - mCCTs!C58:C63",
+      "formula": "=(C$35*C$7*C$8*C$9*C$10*C81)+(C$36*C$14*C$15*C$16*C$17*C105)+(C$37*C$21*C$22*C$23*C$24*C129)+(C$38*C$28*C$29*C$30*C$31*C146)"
+    }
+  ],
+  "explanation": "The tab combines four benchmarks for the effect of the cash transfers in two ways. Rows 5 to 39 do it for the effect weighted by each visit's share of vaccine-preventable deaths: each benchmark's weighted effect is multiplied by its own adjustments (rows 11, 18, 25, 32) and the four are combined with the weights in rows 35 to 38 (C39, which 'CEA Main'!C25 reads). Rows 58 to 63 do the same visit by visit, for the unweighted effect that 'CEA Main'!C48 averages for costs: each term is weight times adjustments times that benchmark's effect at the visit. For benchmark 1 the term carries rows 7 to 10, the four factors of C11; for benchmark 2 rows 14 to 17, the four factors of C18; for benchmark 4 rows 28 to 31, the four factors of C32. For benchmark 3 it carries rows 21 to 23 only, while C25 is =C20*C21*C22*C23*C24: the internal validity adjustment in row 24 ('Based on our New Incentives CEA', 0.88) is missing. The two combinations are meant to be the same thing at different levels of aggregation, and that can be tested: weighting C58:C63 by the visit shares in C88:C93 should reproduce C39. It gives 0.09818866415 against C39 = 0.09702022412; with C$24 added to the third term it gives 0.09702022412 exactly. A second test: setting C24 to 0.5 lowers the weighted effect ('CEA Main'!C25) by 3.8% and leaves C58:C63 and 'CEA Main'!C48 unchanged, so the input reaches the benefit side and not the cost side. Column B has the same omission in B58:B63 and also in B25 (=B20*B21*B22*B23, with a typed 0.88 in B24 that nothing reads); it changes nothing there because the incentive in high coverage districts is zero, and it suggests row 24 was added to C25 after the formulas were written and not carried to the other places. No note says the unweighted effect should skip this adjustment, and the internal validity adjustments of the other three benchmarks are all applied in the same cells. The cells are outside my unit; I came to them from 'CEA Main'!C48. C58:C63 feed 'CEA Main'!C48 and so the number of infants counterfactually vaccinated and the government and Gavi costs (rows 49, 54, 55), LeverageFunging!C23 and C26, and through rows 65 to 70 the share of visits completed in Costs!C13.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with C58:C63 set to the proposed formula (filled down): 'Effect size - mCCTs'!C58 0.1211866192 -> 0.1200668352, C61 0.04747350728 -> 0.04612152792 (-2.85%, the largest); 'CEA Main'!C48 0.1313192323 -> 0.1303155216 (-0.764%); 'CEA Main'!C54 1023.031453 -> 1015.212129 and C55 1250.371776 -> 1240.814824 (-0.764%); LeverageFunging!C23 625.8704213 -> 618.0510969 (-1.25%); Costs!C13 0.5321367731 -> 0.5311330623 (-0.189%); 'CEA Main'!C68 9.264793619 -> 9.273217865 (+0.0909%); 'CEA Main'!C88 4461.8954 -> 4457.642795 (-0.0953%); 'CEA Main'!C77 11.98477005 -> 11.99527784 (+0.0877%). 'Effect size - mCCTs'!C39 is unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
