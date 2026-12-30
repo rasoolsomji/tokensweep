@@ -1,0 +1,97 @@
+{
+  "id": "program-costs-m15-year-5-discount-reads-years-1-2",
+  "snapshot": "66df6ab248a4",
+  "unit": "program-costs-r0001-r0104",
+  "category": "wrong-reference",
+  "cells": [
+    "Program costs!M15"
+  ],
+  "claim": "M15, the discount applied to the Year 5 budget for the chance that the programme has been discontinued, reads the probability of success for years 1-2 (Inputs!I69:J69, giving -35%) where the model's probability that the programme is still running in Year 5 is the cumulative one for years 3-7 (Inputs!I71:J71, giving -40%), the row that Program reach uses for Year 5 and the counterpart of the row that the follow-up block's own discount (S33:T33) reads.",
+  "evidence": [
+    {
+      "cell": "Program costs!E15",
+      "value": "Discount on expected costs due to return of funds in the event that Evidence Action's program is discontinued"
+    },
+    {
+      "cell": "Program costs!M15",
+      "formula": "=average(Inputs!I69:J69)-1"
+    },
+    {
+      "cell": "Program costs!M15",
+      "value": -0.35
+    },
+    {
+      "cell": "Inputs!E69",
+      "value": "Probability the program is successful, years 1-2"
+    },
+    {
+      "cell": "Inputs!E71",
+      "value": "Cumulative probability the program is successful, years 3-7"
+    },
+    {
+      "cell": "Inputs!I71",
+      "formula": "=I69-(1-I70)"
+    },
+    {
+      "cell": "Inputs!I71",
+      "value": 0.65
+    },
+    {
+      "cell": "Inputs!J71",
+      "value": 0.55
+    },
+    {
+      "cell": "Program reach!E76",
+      "value": "Cumulative probability of program success by end of year, Andhra Pradesh"
+    },
+    {
+      "cell": "Program reach!J76",
+      "formula": "=Inputs!$I$69"
+    },
+    {
+      "cell": "Program reach!M76",
+      "formula": "=Inputs!$I$71"
+    },
+    {
+      "cell": "Program reach!M77",
+      "formula": "=Inputs!$J$71"
+    },
+    {
+      "cell": "Program costs!S33",
+      "formula": "=average(Inputs!$I$74:$J$74)-1"
+    },
+    {
+      "cell": "Program reach!S125",
+      "formula": "=Inputs!$I$74"
+    },
+    {
+      "cell": "Program reach!S126",
+      "formula": "=Inputs!$J$74"
+    },
+    {
+      "cell": "Program costs!M16",
+      "formula": "=M8*$H$9*(1+$M$15)"
+    },
+    {
+      "cell": "Program costs!M17",
+      "formula": "=M8*$H$10*(1+$H$14)*(1+$M$15)"
+    }
+  ],
+  "expected": "M15 should be one minus the average probability, for Andhra Pradesh and Madhya Pradesh, that the programme is still running in Year 5: the cumulative probability for years 3-7 in Inputs!I71:J71, as Program reach!M76:M77 use for that year.",
+  "proposed_fix": [
+    {
+      "cell": "Program costs!M15",
+      "formula": "=average(Inputs!I71:J71)-1"
+    }
+  ],
+  "explanation": "Row 15 is the 'Discount on expected costs due to return of funds in the event that Evidence Action's program is discontinued'. Its note says that most funds would be spent even if the programme stopped, 'and therefore only account for this chance in Year 5'; M15 sits in the Year 5 column and M16 and M17 multiply the Year 5 fixed and variable costs by (1+M15). So M15 should be the chance that the programme has been discontinued by Year 5, as a negative number. The Inputs tab gives the probability of success in three steps: row 69 for years 1-2 (0.7 for Andhra Pradesh, 0.6 for Madhya Pradesh), row 70 for years 3-7 conditional on getting that far (0.95), and row 71, 'Cumulative probability the program is successful, years 3-7', =I69-(1-I70), which is 0.65 and 0.55. Year 5 lies in years 3-7, and the model's own year-by-year table says so: Program reach row 76, 'Cumulative probability of program success by end of year', reads Inputs!$I$69 in Years 1 and 2 (I76:J76) and Inputs!$I$71 in Years 3 to 7 (K76:O76, so M76 for Year 5); row 77 does the same for Madhya Pradesh. M15 instead averages row 69, the years 1-2 figures, and gets -35% where the Year 5 figures give -40%. The follow-up block shows what was intended. Its discount, row 33, carries the same label and a note that it applies 'in Years 11 and 12'; S33:T33 are =average(Inputs!$I$74:$J$74)-1, and row 74 is exactly the row that Program reach uses for those years in that block (P125:Y125 =Inputs!$I$74, P126:Y126 =Inputs!$J$74). There the cost discount for a year uses the same cumulative probability as the reach for that year; in the first block it uses the probability of an earlier period. Innocent explanations I considered. (1) That only a failure in the set-up years 1-2 leads to funds being returned: the note does not say so, it speaks of the programme being discontinued without limiting when, and a programme stopped in year 3 or 4 leaves the Year 5 budget unspent just the same. (2) That the smaller discount was chosen on purpose, to be conservative about how much would be returned: nothing in the note says so, the follow-up block does not do the equivalent (it takes the full cumulative figure for its years), and row 71 was available two rows below with the label for the right period. (3) That the two rows hold the same number: they do not (0.7 and 0.6 against 0.65 and 0.55). Another agent, auditing a different unit, left the same observation as an unmeasured lead for these rows; I had reached it independently from the formula and the Program reach table, and measured it. I cannot rule out that the authors meant the years 1-2 figure, which is why the confidence is medium.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Program costs!M15 set to =average(Inputs!I71:J71)-1: M15 -0.35 -> -0.4; Program costs!M18 6561719.109 -> 6056971.486; Program costs!H2 44480389.95 -> 43975642.33 (-1.13%); Program costs!H3 52052777.67 -> 51165516.51 (-1.7%, because rows 29 and 36 scale the follow-up budget from row 18); Main CEA!H13 30891371.84 -> 30540827.56. Outputs: Main CEA!H2 2.552449208 -> 2.623148467 (+2.77%), H3 5.237521931 -> 5.450498753 (+4.07%), H4 6.880379686 -> 6.959351933 (+1.15%), H5 6.968903481 -> 7.048891794 (+1.15%), H6 21.63925431 -> 22.08189095 (+2.05%); Simple CEA!H33 21.63925431 -> 22.08189095."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

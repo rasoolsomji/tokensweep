@@ -1,0 +1,68 @@
+{
+  "unit": "program-costs-r0001-r0104",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row of the unit and its four notes. Rows 2 and 3: checked the summed ranges against the years of each grant (Years 1 to 5 of row 18; Years 5 to 12 of row 36) and against Main CEA!H10 and H38, which read them. Rows 8, 27 and 45: checked that each TRANSPOSE takes the right block of Inputs (H5:H9, H13:H24, H13:H19) and fills the right number of year columns; ran whence.py on Inputs!H5:H9 and H13:H19 (H13:H19 match the cited budget by geolocation, sources/1gRAoy8459 'Budget Summary'!C9:I9; the five-year budget has no public workbook in sources/). Rows 9 to 11 and 30 to 32: recomputed the fixed, variable and indirect shares and checked that (fixed + variable) x (1 + indirect) returns 100% of the budget. Rows 12 to 14: traced into Program reach rows 13, 45, 46, 51 and 52 and checked that numerator and denominator are in the same unit and cover the same years. Rows 15 to 18 and 33 to 36: read each pattern, the $ anchoring and the year columns the discounts apply to; followed M15 and S33:T33 into Inputs rows 69 to 74 and compared them with the year-by-year probabilities in Program reach rows 76, 77, 125 and 126. Row 29: worked through both patterns by hand and by recalc.py (see leads_dismissed). Rows 21, 22, 39 and 40 (typed): recomputed rows 22 and 40 from the model (H22 = H21 + H2 / 'Main CEA'!H19; H40 = H39 + 'Main CEA'!H38 x H44 x H45 / H46) and found both agree with the current model to nine digits. Rows 46 to 52: checked the three-state reach sum, the division by 3 states and the per-person rate. Rows 53 to 104: checked by script that all 26 rows read the same state in the same order in three places (the label from Program reach E279:E304, the sum over K:Q of the same row, and the budget formula's reference to rows 53 to 78), that the order matches the state columns K:AJ that Main CEA!K86 transposes them into, and that K:Q (Years 3 to 9) is the seven-year grant period the labels describe. Listed every formula outside the tab that reads it (Main CEA H10, H26, H38, H53, K86; Simple CEA H5). Then ran unit.py --leads and tested the lead and the two findings on these rows.",
+  "not_checked": "H21 and H39 (government cost per person-year) are typed values whose notes say the breakdown is unpublished; I could not check them. I did not audit the Program reach and Inputs rows this unit reads beyond their formulas, labels and notes. recalc.py does not carry changes through the TRANSPOSE rows, which did not matter for the runs I made (none of them changes rows 79 to 104).",
+  "findings": [
+    "program-costs-m15-year-5-discount-reads-years-1-2"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Program costs!M29",
+      "suspicion": "=M27/L27*M18-M18 divides the Year 5 figure of the 12-year budget by its Year 4 figure, while row 28 directly below (the five-year budget, a 'feed' row that nothing reads) looks as if it was put there to be the divisor: =M27/M28*M18-M18.",
+      "why_dismissed": "I could not show which was meant. The N:T pattern of the same row also uses only ratios inside the 12-year budget (N27 over the sum of I27:M27), which cancels the fact that the 12-year budget covers three states and the row covers two; M27/L27 fits that design (the growth of the at-scale budget from Year 4 to Year 5 applied to the adjusted Year 5 budget) and M27/M28 would not. A person may still want to look: with =M27/M28*M18-M18, recalc.py gives M29 2186449.914 -> 4653285.993, Program costs!H3 52052777.67 -> 57155576.61, Main CEA!H3 5.237521931 -> 4.368366168 and Main CEA!H6 21.63925431 -> 20.77009854 (-4.0%)."
+    },
+    {
+      "cells": "Program costs!M29:T29",
+      "suspicion": "The follow-up budget is scaled from sum(I18:M18) and M29, which carry the -35% Year 5 discount for the chance that the initial programme is discontinued (M15). Main CEA!H57 then multiplies the follow-up budget by H44, the probability that the initial programme succeeds, so that risk seems to be applied to the follow-up cost twice; row 33 itself reads the probability 'excluding risk that Evidence Action's program is discontinued in years 1-2'.",
+      "why_dismissed": "A suspicion I could not settle: the scaling in row 29 is a rough one and nothing in the workbook says whether its base was meant to be conditional on the first grant succeeding. Size, for whoever looks: taking M15 out of the base (M29 = (M27/L27-1)*M18/(1+$M$15), and N29:T29 with $M$18/(1+$M$15) in place of M18) gives Program costs!H3 52052777.67 -> 58263605.84, Main CEA!H3 5.237521931 -> 4.179636413 and Main CEA!H6 21.63925431 -> 20.58136879 (-4.9%)."
+    },
+    {
+      "cells": "Program costs!I28:M28",
+      "suspicion": "Mechanical lead: the row is read by nothing.",
+      "why_dismissed": "It repeats row 8 for reference next to the 12-year budget; see the first entry for the one formula that might have been meant to read it."
+    },
+    {
+      "cells": "Program costs!H22, Program costs!H40",
+      "suspicion": "Typed numbers tagged 'calc' that no formula reads; they could be stale.",
+      "why_dismissed": "Both equal what the current model gives (2.4448118334 and 1.0443173547 recomputed, against 2.444811833 and 1.044317355 stored), so they are pasted results that are up to date; the notes say they rest on an unpublished breakdown, which is the likely reason they are values. They will not follow later changes, but nothing reads them."
+    },
+    {
+      "cells": "Program costs!F21",
+      "suspicion": "Mechanical lead: the unit cell is =Inputs!F34, an empty cell on a heading row, so row 21 shows no unit where row 39 has a typed '$'.",
+      "why_dismissed": "A wrong reference in a unit tag only; the task excludes unit tags and formatting. Rows 21, 22, 39 and 40 are also tagged 'calc' although they are typed, for the same reason as above."
+    },
+    {
+      "cells": "Program costs!E12:E13",
+      "suspicion": "The 'cumulative number of device installations' is a sum of year-end stocks (35,751 against 13,496 devices).",
+      "why_dismissed": "Already filed as program-costs-e12-counts-device-years; I wrote a repeat-find review there instead of filing again. The related finding inputs-e64-reach-in-person-years (row 46 and H50 are per person-year) I had read as consistent units and not as a slip, so I wrote nothing on it."
+    },
+    {
+      "cells": "Program costs!H3",
+      "suspicion": "Mechanical lead: nothing reads H3.",
+      "why_dismissed": "Main CEA!H38 recomputes the same total as sum('Program costs'!I36:T36); the two are equal because I36:L36 hold the text '-'. H3 is a summary line like H2."
+    },
+    {
+      "cells": "Program costs!H49",
+      "suspicion": "Mechanical lead: a 3 typed into =sum(I45:O45)*H47/3; and the fixed share divided by three includes national and global fixed costs.",
+      "why_dismissed": "The 3 is the number of states in the seven-year budget (Andhra Pradesh, Madhya Pradesh, Rajasthan), as the label on row 45 says. Treating national fixed costs as per-state is a modelling choice."
+    },
+    {
+      "cells": "Program costs!M16:M17, Program costs!S34:T35",
+      "suspicion": "Mechanical lead: the formula changes in the last column(s) of the row.",
+      "why_dismissed": "Deliberate: the notes on E15 and E33 say the return-of-funds discount is applied only in Year 5 and in Years 11 and 12."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!E23:E24",
+      "note": "Seen while reading the budget inputs, not audited: the notes on the Year 11 and Year 12 budgets of the 12-year programme say '$6.9M/year for years 11-15' in their first sentence and '$6.4M/year' and '$6.36M' further on, and speak of 'years 11-15' of a programme the label calls 12-year. The typed 7,441,562 agrees with the $6.36M arithmetic in the note, so the value looks right and the first sentence looks copied from the note on years 8-10."
+    }
+  ],
+  "feedback": "unit.py printed about 30 KB for this unit, most of it rows 53 to 104, which are one pattern repeated for 26 states with a different row number in each; grouping rows that differ only by a row offset, as columns are grouped, would make such blocks readable. A choice the instructions left to me: I was told to skip the review step, but step 8 of the audit asks for a review where a filed finding matches something found independently, so I wrote one repeat-find review (of a finding my model has already reviewed) and counted it in the pull request's title.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
