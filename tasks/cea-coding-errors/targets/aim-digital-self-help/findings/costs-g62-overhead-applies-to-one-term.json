@@ -1,0 +1,53 @@
+{
+  "id": "costs-g62-overhead-applies-to-one-term",
+  "snapshot": "4e8ac80051bb",
+  "unit": "costs-r0001-r0051",
+  "category": "logic-slip",
+  "cells": [
+    "Costs!G62"
+  ],
+  "claim": "Costs!G62 (cost per call) is the sum of two components, but for want of brackets only the second is converted to 2023 dollars and given the 30% overhead; the first, 0.0014*(2+5), is added as it stands.",
+  "evidence": [
+    {
+      "cell": "Costs!G62",
+      "formula": "=(0.0014*(2+5))+(15*0.0024)*'Assumptions & Guidance'!B80*(1+30%)"
+    },
+    {
+      "cell": "Costs!G62",
+      "value": 0.05459379374
+    },
+    {
+      "cell": "Costs!B62",
+      "value": "We apply an estimated 30% overhead cost on data from Kaya Guides' CEA."
+    },
+    {
+      "cell": "Costs!G69",
+      "formula": "=0.67*'Assumptions & Guidance'!B80"
+    },
+    {
+      "cell": "Costs!G28",
+      "formula": "=((499+35+5+10)*12)*'Assumptions & Guidance'!B80"
+    },
+    {
+      "cell": "Assumptions & Guidance!B80",
+      "value": 0.9571323449
+    }
+  ],
+  "expected": "Both components should be inside the brackets, so that the whole Kaya Guides figure is converted from 2025 to 2023 dollars and carries the 30% overhead.",
+  "proposed_fix": [
+    {
+      "cell": "Costs!G62",
+      "formula": "=((0.0014*(2+5))+(15*0.0024))*'Assumptions & Guidance'!B80*(1+30%)"
+    }
+  ],
+  "explanation": "G62 is India's cost per call, built from Kaya Guides' 2025 figures: 0.0014 times (2+5), which reads as a per-message rate for seven messages, plus 15 times 0.0024, a per-minute rate for a 15-minute call. The description in B62 says a 30% overhead is applied to the data from Kaya Guides' CEA, and every other Kaya figure in this tab is multiplied by 'Assumptions & Guidance'!B80 to bring 2025 dollars to 2023 (rows 19, 21, 26, 28, 31, 33, 34, 48, 49, 50, 57, 66, 67 and 69). In G62 the multiplication by B80 and by (1+30%) follows the second bracket only, and multiplication binds before addition, so the formula computes 0.0098 + (0.036 * 0.957 * 1.3) = 0.0546. The first component, about a fifth of the unadjusted cost, gets neither the inflation conversion nor the overhead. Where a sum is meant to be converted as a whole the tab brackets it, as in G28. With the brackets the figure is 0.0458 * 0.957 * 1.3 = 0.0570, 4.4% higher. H62:Q62 scale G62 by each country's price level, so all eleven countries carry the slip. I looked for a reason to treat the message component differently (already in 2023 dollars, or overhead not applicable) and found none: both components sit under one source and one description. The effect on the result is small because call costs are under 1% of total cost.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with G62 set to =((0.0014*(2+5))+(15*0.0024))*'Assumptions & Guidance'!B80*(1+30%): Costs!G62 0.05459379374 -> 0.05698765981 (+4.38%), Costs!G60 9663.386502 -> 10087.11329, Costs!F3 1348935.147 -> 1349305.807, Results!G17 92.78828277 -> 92.81285524 (+0.027%), Results!I17 187.6757853 -> 187.7284458 (+0.028%), Results!F17 97.25096175 -> 97.27766088 (+0.027%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

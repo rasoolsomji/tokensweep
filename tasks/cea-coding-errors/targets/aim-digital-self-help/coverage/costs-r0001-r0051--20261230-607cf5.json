@@ -1,0 +1,71 @@
+{
+  "unit": "costs-r0001-r0051",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "Read every row of the unit and, because the unit ends in the middle of the variable-cost section, rows 52 to 69 of the same tab as well (the supervisor, call and recruitment sections that row 39 adds up). Traced each formula by hand: the totals in rows 3, 6, 7, 14, 24, 39 and 41 against the lines they add (every section is included once; the mixed $G$/$F$ references in rows 14 and 24 land on equal cells); the delay discount in rows 6 and 39 against 'Assumptions & Guidance'!B13 and 'Tractability & Counterfactuals'!F7, and against the matching discount on the benefit side (Effects rows 54 to 59); the 2025-to-2023 factor 'Assumptions & Guidance'!B80 on every Kaya Guides figure; the country scaling in rows 19, 26, 48, 49, 50, 57, 62 and 66 to 69 against the row of 'Cost Conversions' each reads (row 4 medium-skill salaries, row 6 high-skill, row 10 price level), reading 'Cost Conversions' rows 1 to 10 in full; the guide arithmetic in rows 42 to 47 (27 minutes, 167 slots a month, 1,839 calls a year, 244.6 guides) and its agreement with the unread row 46; and every Reach cell the tab reads, against a list of every formula in the workbook that reads Reach. Followed the unit's results into Results rows 5 and 15 to 20. Ran whence.py on F8, F16, F20, F56 and G49 (no matches: the only source snapshot is a life table). Measured each suspicion with recalc.py. After a git pull, unit.py --leads showed no leads or findings on these rows and pick.py --existing showed none on the cells I file.",
+  "not_checked": "No typed cost was checked against its source: Kaya Guides' public CEA was left out of sources/, the costing spreadsheet behind F16 and the salary imports is not public, and the rest come from interviews. The imported salary and price-level figures in 'Cost Conversions' rows 2, 5 and 9 were taken as stored. I read rows 52 to 69 only as far as needed to check row 39 and the Reach references; whoever audits that unit should still go through them.",
+  "findings": [
+    "cost-conversions-k9-ethiopia-price-level-missing",
+    "costs-g62-overhead-applies-to-one-term",
+    "costs-f56-ratio-14-described-as-15",
+    "costs-f61-calls-read-from-sessions-row",
+    "costs-g65-participant-cost-times-sessions"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Costs!G49",
+      "suspicion": "The phone cost per guide, 13.64, is exactly four times the monthly phone bill in the next row (3.41), and unlike row 50 it is not multiplied by 12; it might be a monthly figure that lost its *12, or a one-off purchase charged every year in row 41.",
+      "why_dismissed": "Both are typed from Kaya Guides' CEA, which is not in sources/, so I cannot tell a one-off phone purchase from a monthly cost. A person with the source should look: if 13.64 is monthly, the line is twelve times too small, though it is a tiny share of guide costs either way."
+    },
+    {
+      "cells": "Costs!F11",
+      "suspicion": "The year-1 costs are 'annualized' by dividing by the years to reach scale and then added to the yearly at-scale cost, without the 20% overhead.",
+      "why_dismissed": "The same construction is in Ambitious Impact's other models on this template (set-up cost spread over the years to scale); a modelling convention, not a slip."
+    },
+    {
+      "cells": "Costs!F32:F34",
+      "suspicion": "The averages in column F stop at column P where every other row averages G:Q.",
+      "why_dismissed": "Columns H:Q hold dashes in these rows, so the average is India's value either way, and nothing reads F32:F34."
+    },
+    {
+      "cells": "Costs!F46",
+      "suspicion": "The 4.5 calls per participant is typed here although Reach!F12 holds it.",
+      "why_dismissed": "Nothing reads F46 (it is a sense check), and the two agree. Mentioned in the calls finding as evidence that 4.5 calls per participant was used on purpose."
+    },
+    {
+      "cells": "Costs!G65:Q65",
+      "suspicion": "Recruitment costs for all 15 staff, every guide and every supervisor are charged every year, as if the whole workforce were replaced annually.",
+      "why_dismissed": "A modelling choice; no label says turnover is lower."
+    },
+    {
+      "cells": "Costs!H26:Q26, Costs!H57:Q57",
+      "suspicion": "The software engineer is scaled across countries with the medium-skill salary factor and supervisors with the high-skill one, which looks the wrong way round.",
+      "why_dismissed": "A judgement about skill bands; each row reads the row of 'Cost Conversions' it names consistently across countries."
+    },
+    {
+      "cells": "Cost Conversions!E3",
+      "suspicion": "A bare 300 under Nigeria's medium-skill salary.",
+      "why_dismissed": "The README explains it is a second result spilled by the import in E2. It does mean the source has two medium-skill salaries for Nigeria (127.57 and 300) and the model uses the first; the source is not public, so I could not check which is meant."
+    },
+    {
+      "cells": "Reach!F5, Reach!F11",
+      "suspicion": "The attrition data imply 1.77 sessions completed per person recruited, while the guide workforce assumes 4.5 calls per person recruited; the two sit oddly together.",
+      "why_dismissed": "They come from different sources (trial attrition and Kaya Guides' own figure) and calls need not equal sessions. Not a mechanical slip in itself; the two findings on Reach!F5 are about which row the cost formulas read. The opposite reading of the calls finding (guides sized on sessions) would lower the cost per DALY by 29%, so a person may want to settle which count the authors intended."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effects!F67:F72",
+      "note": "Seen while checking the discounting, not audited: the column F averages in these six rows are =AVERAGE(G67:P67) and so on, leaving out Malaysia (column Q), where the rows around them average G:Q. Whoever audits those rows should check whether anything reads them."
+    },
+    {
+      "cells": "Costs!P41, Costs!P54:P69",
+      "note": "For the auditor of the next Costs unit: Ethiopia's zero price-level factor is filed as cost-conversions-k9-ethiopia-price-level-missing, and the two references to Reach!F5 in rows 61 and 65 as costs-f61-calls-read-from-sessions-row and costs-g65-participant-cost-times-sessions. Review those instead of filing them again; the bracket slip in G62 is filed too."
+    }
+  ],
+  "feedback": "The unit boundary falls inside the variable-cost section (row 39 adds rows 41, 54, 60 and 65, of which only the first is in the unit), so four of the five findings name cells in the next unit; I filed them under this unit as TASK.md says. For the value-against-description contradiction in F56 I used impact unknown as TASK.md directs. For the Ethiopia finding the right value is in a workbook that is not public, so I gave the effect under two placeholder values and proposed no fix; the instructions do not say how to size a finding whose correction cannot be supplied, and I sized it on the smaller placeholder's effect in the worst column.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
