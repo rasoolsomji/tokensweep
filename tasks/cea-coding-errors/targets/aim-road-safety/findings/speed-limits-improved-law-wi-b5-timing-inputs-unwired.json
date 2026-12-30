@@ -1,0 +1,104 @@
+{
+  "id": "speed-limits-improved-law-wi-b5-timing-inputs-unwired",
+  "snapshot": "66795ce5497b",
+  "unit": "speed-limits-improved-law-wi-r0038-r0070",
+  "category": "other",
+  "cells": [
+    "Speed limits - Improved law (wi!B5:B6",
+    "Speed limits - Improved law (wi!B11",
+    "Speed limits - Improved law (wi!B40:AY44",
+    "Seat belts - Improved law!B5:B6",
+    "Seat belts - New law!B5:B6",
+    "Child restraints - New law!B5:B6",
+    "Drink driving - Improved law!B5:B6",
+    "Speed limit-Improved law (witho!B5:B6"
+  ],
+  "claim": "The timing inputs do not drive the 50-year timeline: 'Charity years operating' (B5) and 'Stopping point if charity is unsuccessful' (B6) are read by no formula, and 'Time taken for campaign to be a success' (B11) only by the economic benefit row, because the years in which charity costs, government costs and health benefits start and stop are laid out by hand in rows 40 to 43; the same is true of all six case tabs.",
+  "evidence": [
+    {
+      "cell": "Speed limits - Improved law (wi!B5",
+      "value": 7.0
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B6",
+      "value": 4.0
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B11",
+      "value": 2.6
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B40",
+      "formula": "=$B$3"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!C40",
+      "formula": "=$B$4"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!F40",
+      "formula": "=$B$4*$B$25"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!I40",
+      "value": 0.0
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B41",
+      "value": 0.0
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!E41",
+      "formula": "=$B$10*$B$25"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B42",
+      "value": 0.0
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!E42",
+      "formula": "=$B$26"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B44",
+      "formula": "=if(isnumber(B39), if(B39<=round($B$11,0), 0, $B$35*((1+$B$30)^B39)*$B$25), 0)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!E44",
+      "formula": "=if(isnumber(E39), if(E39<=round($B$11-1,0), 0, $B$35*((1+$B$30)^E39)), 0)"
+    }
+  ],
+  "expected": "Rows 40 to 44 should test the year in row 39 against B5, B6 and B11, so that changing an input moves the timeline. Formulas that do this and reproduce today's values exactly are given in the proposed fix.",
+  "proposed_fix": [
+    {
+      "cell": "Speed limits - Improved law (wi!B40:AY40",
+      "formula": "=IF(B$39=1,$B$3,IF(B$39<=$B$6,$B$4,IF(B$39<=$B$5,$B$4*$B$25,0)))"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B41:AY41",
+      "formula": "=IF(B$39<=ROUND($B$11,0),0,$B$10*$B$25)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B42:AY42",
+      "formula": "=IF(B$39<=ROUND($B$11,0),0,$B$26)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B43:AY43",
+      "formula": "=if(isnumber(B39), B42*($B$29*$B$36*(1+$B$30)^B39), 0)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B44:AY44",
+      "formula": "=if(isnumber(B39), if(B39<=round($B$11,0), 0, $B$35*((1+$B$30)^B39)), 0)"
+    }
+  ],
+  "explanation": "The inputs block offers three timing inputs with descriptions that say what they are for: B5, charity years operating (7); B6, the stopping point if the charity is unsuccessful (4), after which 'costs ... will therefore be incurred probabilistically'; B11, time taken for the campaign to succeed (2.6 years). The note on row 40 describes charity costs as depending on the stopping point and the years operating, and the notes on rows 41, 42 and 44 on 'the year at which the benefits will be felt'. The formulas do not do this. Row 40 is typed out by position: B40 =$B$3, C40:E40 =$B$4, F40:H40 =$B$4*$B$25, I40:AY40 typed 0, which matches B6 = 4 and B5 = 7 only because it was laid out for those values. Rows 41 to 43 have typed zeros in B:D and their formula from E (year 4) on, which matches round(2.6) = 3. trace.py shows B5 and B6 are read by nothing, and B11 by row 44 alone. Row 44 does test the year, but with two different thresholds in one row: B44:D44 pay nothing while the year is at most round(B11), E44:AY44 while it is at most round(B11-1). At 2.6 both give a start in year 4, in step with the health rows; at any value that rounds above 3 the second threshold starts the economic benefit a year earlier than the first would. So a user who changes a timing input gets either no change or an inconsistent one. With B11 set to 5 the costs and the DALYs stay where they are and only the economic benefit moves (and to year 5, not year 6); with B6 or B5 changed nothing moves at all. I checked the other five case tabs by their formula text: the same hand layout is in each (for example 'Seat belts - Improved law' row 32: B32 =$B$3, C32:E32 =$B$4, F32:H32 =$B$4*$B$15, then typed zeros), no formula in any of the six tabs refers to B5 or B6, and the time-to-success input is read only by the economic benefit row. The tobacco tax model on the same template has the same construction, filed there as cea-lebanon-50-tax-increase-b5-timing-inputs-unwired. Innocent reading considered: that the inputs are documentation of the hand layout and not meant to be live. They sit in the 'Inputs' block with the others, are formatted and described as inputs, and one of the three is wired to one row, which is what a half-finished wiring looks like.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py on 'Speed limits - Improved law (wi'. The proposed formulas alone change nothing: B47, B48, B51, B52, B53, B64, B65 and B70 are identical to every printed digit. B11 = 5, as written: B64 13.68808983 and B65 592.653514 unchanged, only B53 (income benefit) 1171264803 -> 963674242.8; with the fix: B51 54591.9396 -> 35503.86719, B64 -> 21.04726702 (+53.8%), B65 -> 831.4913589 (+40.3%). B6 = 2, as written: nothing changes; with the fix: B47 747259.3731 -> 374522.0056 and B64 -> 6.860390166 (-49.9%). B5 = 10, as written: nothing changes; with the fix: B47 -> 770983.8355 and B64 -> 14.12266795 (+3.17%). B64 and B65 are Summary!C7 and D7."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

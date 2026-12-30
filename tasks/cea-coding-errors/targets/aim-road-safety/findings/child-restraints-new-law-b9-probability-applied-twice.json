@@ -1,0 +1,94 @@
+{
+  "id": "child-restraints-new-law-b9-probability-applied-twice",
+  "snapshot": "66795ce5497b",
+  "unit": "speed-limits-improved-law-wi-r0038-r0070",
+  "category": "double-count",
+  "cells": [
+    "Child restraints - New law!B9",
+    "Child restraints - New law!E36:AY36"
+  ],
+  "claim": "The number of child seats the government must buy (B9) already includes the probability of success, and the yearly government cost row then multiplies the whole government cost, child seats included, by the probability of success again, so the cost of the child seats enters at 0.15 squared.",
+  "evidence": [
+    {
+      "cell": "Child restraints - New law!A9",
+      "value": "Number of child seats required for purchase"
+    },
+    {
+      "cell": "Child restraints - New law!B9",
+      "formula": "=935132*B28*B18*B20"
+    },
+    {
+      "cell": "Child restraints - New law!B9",
+      "value": 19337.74995
+    },
+    {
+      "cell": "Child restraints - New law!C9",
+      "value": "Calculation: Number of vehicles registered in Sudan * % of road traffic injuries from <10 year olds injured in motorvehicles * Expected increase in child seat use after law introduced and child seats provided * Probability of success"
+    },
+    {
+      "cell": "Child restraints - New law!A10",
+      "value": "Ongoing cost of child seat provision"
+    },
+    {
+      "cell": "Child restraints - New law!B10",
+      "formula": "=B8*B9"
+    },
+    {
+      "cell": "Child restraints - New law!B10",
+      "value": 2622969.641
+    },
+    {
+      "cell": "Child restraints - New law!A11",
+      "value": "Total annual cost to governments"
+    },
+    {
+      "cell": "Child restraints - New law!B11",
+      "formula": "=B7+B10"
+    },
+    {
+      "cell": "Child restraints - New law!B11",
+      "value": 4039264.181
+    },
+    {
+      "cell": "Child restraints - New law!A20",
+      "value": "Probability of success"
+    },
+    {
+      "cell": "Child restraints - New law!B20",
+      "value": 0.15
+    },
+    {
+      "cell": "Child restraints - New law!E36",
+      "formula": "=$B$11*$B$20"
+    },
+    {
+      "cell": "Child restraints - New law!E36",
+      "value": 605889.6271
+    },
+    {
+      "cell": "Child restraints - New law!B43",
+      "formula": "=NPV($B$13+B14,36:36)"
+    },
+    {
+      "cell": "Child restraints - New law!B43",
+      "value": 2914949.797
+    }
+  ],
+  "expected": "The probability of success should be applied to the cost of child seats once. Since row 36 applies it to the whole of B11, B9 should be the number of seats needed if the law passes: =935132*B28*B18.",
+  "proposed_fix": [
+    {
+      "cell": "Child restraints - New law!B9",
+      "formula": "=935132*B28*B18"
+    }
+  ],
+  "explanation": "B9, 'Number of child seats required for purchase', is =935132*B28*B18*B20: vehicles registered in Sudan, times the share of injuries to under-10s, times expected child seat use, times B20, the probability of success (0.15). Its description in C9 ends '* Probability of success', so 19,338 is already an expected number of seats, not the 128,918 needed if the law passes. B10 prices them (=B8*B9) and B11 adds the enforcement cost: 'Total annual cost to governments' =B7+B10. The yearly row 36 is =$B$11*$B$20, the same construction as in the other five tabs, where it turns a cost that is certain if the law passes into an expected cost. Here B11 is a mixture: the enforcement cost B7 is the full cost and rightly gets the factor once, but the child seat cost has it already and gets it a second time. The expected child seat cost charged each year is therefore the full cost times 0.0225, a 6.7-fold understatement of the larger of the two components (B10 is 65% of B11 as it stands). The benefits in the same tab apply the probability once (B21 includes B20 and the yearly DALY row is plain =$B$21). Innocent readings considered: (1) that only 15% of the seats would be bought even if the law passes: the description calls the factor the probability of success, and expected use after the law is a separate factor, B18; (2) a note: there is none on B9, B10, B11 or row 36 beyond the template's general note. The publisher's two country workbooks in sources/ carry the same pair of formulas (sources/1U0WdV5stB 'Child restraints - New law'!B9 and E36), so the construction is not new here; that both factors are spelled out as the probability of success is why I read it as a double count and not a choice. The same kind of slip is filed for the economic benefit rows (seat-belts-improved-law-e36-probability-applied-twice). These cells are in another unit; I came to them while comparing the government cost rows of the six tabs.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with 'Child restraints - New law'!B9 set to =935132*B28*B18: B9 19337.74995 -> 128918.333, B11 4039264.181 -> 18902758.81, E36 605889.6271 -> 2835413.822, B43 2914949.797 -> 13641245.16, B60 and Summary!D4 318.1847824 -> 1236.733548 (+289%), total benefit-cost ratio B65 9.036039361 -> 2.324777412. Summary!C4, the charity's own cost per DALY, is unchanged at 68.56238736."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "speed-limits-improved-law-wi-b8-thirty-year-cost-charged-yearly",
+  "snapshot": "66795ce5497b",
+  "unit": "speed-limits-improved-law-wi-r0038-r0070",
+  "category": "unit-mismatch",
+  "cells": [
+    "Speed limits - Improved law (wi!B8",
+    "Speed limits - Improved law (wi!B10",
+    "Speed limits - Improved law (wi!E41:AY41"
+  ],
+  "claim": "B8, the cost of 5,000 speed bumps, is built on Calculations!C70, which is the cost of one speed bump over 30 years; B10 adds it to the yearly enforcement cost as 'Total annual costs for governments' and row 41 charges it in every one of 47 years, so the 30-year cost of the speed bumps is counted once a year.",
+  "evidence": [
+    {
+      "cell": "Speed limits - Improved law (wi!A8",
+      "value": "Cost of speed bumps"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B8",
+      "formula": "=Calculations!C70*5000"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B8",
+      "value": 32375000.0
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!C8",
+      "value": "See calculations tab for cost per speed bump. 5000 speed bumps assumed because the UK has 42000 speed bumps, Brazil has about 25% more cars that the UK, and because speed bumps are already fairly common in Brazil."
+    },
+    {
+      "cell": "Calculations!B63",
+      "value": "Cost per speed bump"
+    },
+    {
+      "cell": "Calculations!C63",
+      "value": "Total cost per speed bump over 30 years - A speed bump is assumed to last 10 years before it must be reconstructed (source) "
+    },
+    {
+      "cell": "Calculations!C64",
+      "formula": "=B64*3"
+    },
+    {
+      "cell": "Calculations!B64",
+      "value": 3500.0
+    },
+    {
+      "cell": "Calculations!C70",
+      "formula": "=AVERAGE(C64:C69)"
+    },
+    {
+      "cell": "Calculations!C70",
+      "value": 6475.0
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!A10",
+      "value": "Total annual costs for governments"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B10",
+      "formula": "=B7+B8+B9"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B10",
+      "value": 33791294.54
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!A7",
+      "value": "Ongoing cost of road traffic safety enforcement for government"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B7",
+      "value": 1416294.54
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!E41",
+      "formula": "=$B$10*$B$25"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!E41",
+      "value": 1689564.727
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B48",
+      "formula": "=NPV($B$12,41:41)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B48",
+      "value": 31606845.46
+    }
+  ],
+  "expected": "B8 should be a cost per year, for example the 30-year cost divided by 30 (=Calculations!C70*5000/30, about $1.08 million), before it is added to the annual enforcement cost and charged every year.",
+  "proposed_fix": [
+    {
+      "cell": "Speed limits - Improved law (wi!B8",
+      "formula": "=Calculations!C70*5000/30"
+    }
+  ],
+  "explanation": "Calculations rows 63 to 70 collect six prices for a speed bump in column B and multiply each by 3 in column C, under the heading 'Total cost per speed bump over 30 years - A speed bump is assumed to last 10 years before it must be reconstructed'. C70 averages column C: $6,475 per speed bump over 30 years. In the case tab, B8 ('Cost of speed bumps') is =Calculations!C70*5000 = $32,375,000, which is therefore what 5,000 speed bumps cost over 30 years; its description says 5,000 is the number of speed bumps assumed for the country (by comparison with the 42,000 in the UK), not a number built each year. B10 is =B7+B8+B9 and is labelled 'Total annual costs for governments': it adds the 30-year figure to B7, the enforcement cost, which is a cost per year (Calculations!B14 averages three 'Estimated annual cost' figures). Row 41 then charges =$B$10*$B$25 in each year from 4 to 50, and B48 discounts all 47 of them. The speed bumps are thus paid for in full, three constructions each, 47 times over: about $1.5 billion undiscounted before the probability of success, where the calculation tab's own figure is $32 million per 30 years. Enforcement is 4% of B10; the mis-scaled speed bump figure is the other 96%. Dividing by 30 gives a yearly cost on the same footing as B7 and matches the 10-year replacement cycle the Calculations tab assumes. Innocent readings considered: (1) that 5,000 new speed bumps are built every year: C8 derives 5,000 as a stock from the UK's stock, and even then a yearly cost would be one construction (column B), not three; (2) that column C was meant as an annual figure: its heading says 30 years and its formula is price times 3; (3) a note: there is none on B8, B10 or row 41 beyond the template's general note on row 41. The cells are in rows 8 and 10, above my unit; I came to them by following row 41.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with 'Speed limits - Improved law (wi'!B8 set to =Calculations!C70*5000/30: B8 32375000 -> 1079166.667, B10 33791294.54 -> 2495461.207, E41 1689564.727 -> 124773.0603, B48 31606845.46 -> 2334141.316, B65 and Summary!D7 592.653514 -> 56.44424273 (-90.5%), B70 (total benefit-cost ratio) 74.19808051 -> 779.0653399. Summary!C7, the charity's own cost per DALY, is unchanged at 13.68808983."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

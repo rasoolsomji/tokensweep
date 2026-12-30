@@ -1,0 +1,102 @@
+{
+  "id": "speed-limits-improved-law-wi-b59-reads-annual-dalys",
+  "snapshot": "66795ce5497b",
+  "unit": "speed-limits-improved-law-wi-r0038-r0070",
+  "category": "wrong-reference",
+  "cells": [
+    "Speed limits - Improved law (wi!B59:B60",
+    "Speed limits - Improved law (wi!D62"
+  ],
+  "claim": "In the Brazil case with speed bumps, 'Total DALYs averted (if campaign is successful)' (B59) and 'Total DALYs averted (expected)' (B60) read B26, the DALYs averted in one year, where the same rows in the other five cases read the discounted total over the 50 years (here B51); the DALY equivalent of the economic benefit in D62 is built on B60 and is too small by the same factor.",
+  "evidence": [
+    {
+      "cell": "Speed limits - Improved law (wi!A59",
+      "value": "Total DALYs averted (if campaign is successful)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B59",
+      "formula": "=B26/B25"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B59",
+      "value": 499634.5665
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!A60",
+      "value": "Total DALYs averted (expected)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B60",
+      "formula": "=B26"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B60",
+      "value": 24981.72833
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!D62",
+      "formula": "=B53/B52*B60"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!D62",
+      "value": 23801.41906
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!A26",
+      "value": "Total annual DALYs averted"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B26",
+      "value": 24981.72833
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!A51",
+      "value": "Discounted health benefit (DALYS)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B51",
+      "formula": "=NPV($B$12+$B$13,42:42)"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B51",
+      "value": 54591.9396
+    },
+    {
+      "cell": "Speed limit-Improved law (witho!B54",
+      "formula": "=B46/B20"
+    },
+    {
+      "cell": "Speed limit-Improved law (witho!B55",
+      "formula": "=B46"
+    },
+    {
+      "cell": "Speed limit-Improved law (witho!B55",
+      "value": 323853.7398
+    },
+    {
+      "cell": "Speed limit-Improved law (witho!B46",
+      "formula": "=NPV($B$9+$B$10,37:37)"
+    }
+  ],
+  "expected": "B59 should be the discounted DALYs divided by the probability of success, =B51/B25, and B60 the discounted DALYs, =B51, as in the other five case tabs.",
+  "proposed_fix": [
+    {
+      "cell": "Speed limits - Improved law (wi!B59",
+      "formula": "=B51/B25"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B60",
+      "formula": "=B51"
+    }
+  ],
+  "explanation": "Each of the six case tabs ends its outputs with the same three lines: total DALYs averted if the campaign succeeds, total DALYs averted in expectation, and the economic benefit expressed as an equivalent number of DALYs. In five tabs the two totals are built on the row 'Discounted health benefit (DALYS)', the net present value of the 50-year DALY row: for example the sister Brazil tab without speed bumps has B54 =B46/B20 and B55 =B46, where B46 =NPV($B$9+$B$10,37:37) and B20 is the probability of success. The tab with speed bumps has five more input rows, so its discounted DALYs are in B51 and its probability of success in B25. Its B59 is =B26/B25 and B60 is =B26: the divisor moved to the right row (20 to 25) but the numerator points at row 26, 'Total annual DALYs averted', not at row 51. So B60 shows 24,982, one year's expected DALYs, under a label that says total, where the tab's own discounted total is 54,592; B59 shows 499,635 where it should be 1,091,839. D62, 'or equivelent to ... DALYs', is =B53/B52*B60 and inherits the slip: it converts the discounted economic benefit over 50 years into DALYs using one year's DALYs, giving 23,801 where the same formula on the discounted total gives 52,013. What I checked to rule out an innocent reading: the labels are word for word the same as in the other five tabs (compare A59, A60 here with A54, A55 of the sister tab); there is no note on these rows; the two source workbooks by the same publisher (sources/1EOOqxiWJI and sources/1U0WdV5stB) build these lines on the discounted row in every tab; and an annual figure makes D62 meaningless, since B53 and B52 are 50-year present values. Nothing reads B59, B60 or D62, so the Summary is unaffected.",
+  "impact": {
+    "size": "small",
+    "basis": "The model's output cells do not move: recalc.py with B59 set to =B51/B25 and B60 to =B51 leaves Summary!C2:D7 unchanged (Summary reads B64 and B65). The three displayed results themselves are wrong today by a factor of 2.19: B59 499634.5665 -> 1091838.792, B60 24981.72833 -> 54591.9396, D62 23801.41906 -> 52012.63959 (+119% each). I have used 'small' because numbers shown in the workbook are wrong now, so neither 'none' nor 'latent' describes it, while no headline output changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
