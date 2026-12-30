@@ -1,0 +1,76 @@
+{
+  "unit": "sierra-leone-cea-r0001-r0046",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "Read every row of the unit and both notes. Recomputed by hand rows 9, 12, 23, 24, 32, 33, 37, 39, 44 and 45, and worked through the algebra of the two annuity formulas (rows 34 and 35, a linear ramp from year B28 to B29; rows 40 and 41, a level amount from year B37 to B38), confirming that each year t carries the factor (1-r)^(t-1) and that period 2 starts where period 1 ends. Checked the typed inputs against the workbook: population (B18, a filter on 'Other data tables', 8,420,642 for 2021), and the population growth rate (B19 = 0.0161566, which is the average of 'Other data tables'!O163:O192, the medium-variant rates for 2022 to 2051, divided by 100). Compared the whole block with 'wo <5 Sierra Leone CEA'!B1:B46 using compare.py (no differences) and row by row with rows 6 to 43 of the Nigeria and Guinea tabs. Used trace.py on every input and result of the unit to list what reads it, then read those cells: the fixed cost rows 53 to 69, the training timeline (Training timelines rows 1 to 5), rows 136 to 157 and the result blocks in rows 243 to 286. Ran recalc.py for both findings and for the dismissed leads that have numbers below. Then unit.py --leads (no leads, no findings) and pick.py --existing on the cells concerned.",
+  "not_checked": "The typed rural share (B20 = 56%) and its yearly change (B21 = -0.45%) cite a World Bank page that is not in sources/, so they were not checked against a source. The judgement inputs (probability of success, years, coverage of 10%, the -2% DALY rate change described as a placeholder) were read against their descriptions only. Columns C to L (distribution parameters for AIM's Monte Carlo software, and the array-filled means and medians) were read but not recomputed: nothing in column B depends on them. Outside the unit I read the cost and benefit rows only far enough to follow the unit's results; rows 73 to 132 and 165 to 237 were not audited.",
+  "findings": [
+    "sierra-leone-cea-b68-period-2-discounted-twice",
+    "nigeria-cea-b19-rural-change-not-a-cagr"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Sierra Leone CEA!B19",
+      "suspicion": "The population growth rate is a typed 0.0161566 here, while the Nigeria and Guinea tabs compute theirs with a filter on 'Other data tables'.",
+      "why_dismissed": "The typed value is exactly the average of the pasted Sierra Leone rates for 2022 to 2051 (30 years), which is what the description says ('average growth rate over next 30 years'). It matches the data in the workbook, so it is a pasted result and not a slip. whence.py finds nothing because the data is in this workbook, not in sources/."
+    },
+    {
+      "cells": "Sierra Leone CEA!B21",
+      "suspicion": "The typed -0.0045 is described as the 2012-2022 CAGR of the rural share, but looks like a change in percentage points per year, as in the Nigeria and Guinea tabs.",
+      "why_dismissed": "Not provable for this cell: the 2012 share is not in the workbook and the cited World Bank page is not in sources/. Filed for the Nigeria and Guinea tabs, where the formula shows the method (nigeria-cea-b19-rural-change-not-a-cagr), with the Sierra Leone effect given for information."
+    },
+    {
+      "cells": "Sierra Leone CEA!B34:B35",
+      "suspicion": "With period 1 starting in year 0, the factor (1-r)^(B28-1) is (1-r)^-1, above 1.",
+      "why_dismissed": "Consistent with the rest of the template, which values year 1 at a factor of 1: year 0 gets (1-r)^-1, year 10 gets (1-r)^9 and period 2 picks up at (1-r)^10 in year 11. The reach in year 0 is 0 (B30), so the factor above 1 multiplies nothing."
+    },
+    {
+      "cells": "Sierra Leone CEA!B12",
+      "suspicion": "Mechanical lead: calculated but read by nothing. Also, with B8 = 0 it returns the probability of success, not a probability that the change happens anyway.",
+      "why_dismissed": "The row is labelled 'In case useful', a template aid that is not meant to feed anything."
+    },
+    {
+      "cells": "Sierra Leone CEA!B31",
+      "suspicion": "The unit tag in J31 is 'People' over a percentage.",
+      "why_dismissed": "A unit tag that is merely imprecise; the formula in B32 uses it as a share."
+    },
+    {
+      "cells": "Sierra Leone CEA!B24",
+      "suspicion": "The impact discount rate adds B8 and subtracts the DALY rate change, the population growth and the rural change; a sign slip would be easy here.",
+      "why_dismissed": "Checked each sign: a falling DALY rate (-2%) and a falling rural share (-0.45%) both raise the effective rate, population growth lowers it, and B8 (0 today) raises it as its note says. 0.014 + 0 - (0.0161566 - 0.02 - 0.0045) = 0.0223434."
+    },
+    {
+      "cells": "Sierra Leone CEA!B62",
+      "suspicion": "The 'single line formula version' of the period 1 fixed costs ends in *(1-B$16)^(B53-1), the impact discount rate, where B57 uses the cost rate B17.",
+      "why_dismissed": "Nothing reads B62, it is a duplicate of B57 kept as a check, and the exponent is 0 because B53 is fixed at 1, so no number can differ unless the period is made to start later. Too slight to file; noted here in case the row is ever used."
+    },
+    {
+      "cells": "Sierra Leone CEA!B138",
+      "suspicion": "The facilitators trained are valued with the sheet function NPV, which discounts the first year by 1/(1+r), while the rest of the model values year 1 at a factor of 1 and uses (1-r)^k.",
+      "why_dismissed": "A difference of convention worth about 3% of the training cost, which is 0.6% of total cost (B156); far below anything that would move a result by 0.1%."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Nigeria CEA!B17, Guinea CEA!B17",
+      "note": "The description says 'average growth rate over next 30 years', but the filter 'Other data tables'!M:M<2053 takes 31 years (2022 to 2052); the Sierra Leone figure was typed from 30 (2022 to 2051). With 30 years Nigeria's rate is 0.019323 against 0.019142, which moves Update change log!D20 by -0.03%. Too small to file; the same formula is in the 'wo <5' tabs."
+    },
+    {
+      "cells": "Nigeria CEA!B19, Nigeria CEA!O18",
+      "note": "The 2012 rural share typed inside the formula for Nigeria is 0.56, the same figure as Sierra Leone's 2022 share in Sierra Leone CEA!B20, and the source link beside Nigeria's rural share (O18) is the World Bank page for Sierra Leone (locations=SL), where Guinea's link is its own (locations=GN). The page is not in sources/, so I could not tell whether 0.56 is Nigeria's 2012 figure or a leftover from the Sierra Leone tab. If Nigeria's 2012 share was lower, the yearly decline is overstated."
+    },
+    {
+      "cells": "Training timelines!C4:DU4",
+      "note": "Attrition in year t is the turnover rate times the facilitators trained up to and including year t (SUM($B3:C3) in column C), so the facilitators trained during a year are replaced at the full yearly rate in that same year. Possibly intended as a simplification; I did not audit the tab."
+    },
+    {
+      "cells": "Sierra Leone CEA!B281:B285",
+      "note": "The block 'Charity costs ignoring counterfactuals' values the DALYs with the reach discounted for costs (B44, built on the 4% cost discount rate) and not with a version of the impact reach without B8. With B8 = 0 that drops the 1.4% impact discount rate and the -2% DALY rate change along with the counterfactual. It is the template's construction and I did not audit those rows."
+    }
+  ],
+  "feedback": "compare.py only lines up cells at the same address, so comparing this tab with the Nigeria and Guinea tabs (which hold the same block two rows higher) had to be done by reading rows.py output side by side; an option to give a row offset would help with sister tabs. A choice the instructions left to me: the first finding is a template formula already filed in another target (aim-salt-reduction), which I only discovered after reaching it here by searching the other AIM targets for the same row label. I filed it in this target, because nothing here covers it and each target is reported separately, and said so in the explanation.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

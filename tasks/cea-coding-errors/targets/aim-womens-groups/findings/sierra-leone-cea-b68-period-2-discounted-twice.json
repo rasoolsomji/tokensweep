@@ -1,0 +1,110 @@
+{
+  "id": "sierra-leone-cea-b68-period-2-discounted-twice",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "sierra-leone-cea-r0001-r0046",
+  "category": "double-count",
+  "cells": [
+    "Sierra Leone CEA!B68:B69",
+    "wo <5 Sierra Leone CEA!B68:B69",
+    "Nigeria CEA!B67:B68",
+    "wo <5 Nigeria CEA!B67:B68",
+    "Guinea CEA!B67:B68",
+    "wo <5 Guinea CEA!B67:B68"
+  ],
+  "claim": "The present value of the charity's fixed costs in cost period 2 (years 4 to 16) is discounted for the three years before the period twice: the formula subtracts the value of years 1 to 3 from the value of years 1 to 16, which already leaves years 4 to 16 valued at year 1, and then multiplies the remainder by (1 - 4%)^3 again, so the cost is 11.5% too low in all six CEA tabs.",
+  "evidence": [
+    {
+      "cell": "Sierra Leone CEA!A68",
+      "value": "Total fixed costs over period 2, NPV"
+    },
+    {
+      "cell": "Sierra Leone CEA!B68",
+      "formula": "=(IF(B66=\"ongoing\", B67/B$17, B67*((1-(1-B$17)^B66))/(B$17)) - B67*((1-(1-B$17)^(B65-1)))/(B$17))     *(1-B$17)^(B65-1)"
+    },
+    {
+      "cell": "Sierra Leone CEA!B68",
+      "value": 2014616.173
+    },
+    {
+      "cell": "Sierra Leone CEA!B65",
+      "value": 4
+    },
+    {
+      "cell": "Sierra Leone CEA!B66",
+      "value": 16
+    },
+    {
+      "cell": "Sierra Leone CEA!B67",
+      "value": 250000
+    },
+    {
+      "cell": "Sierra Leone CEA!B17",
+      "value": 0.04
+    },
+    {
+      "cell": "Sierra Leone CEA!B40",
+      "formula": "=IF(B38=\"ongoing\", B39/B$23, B39*((1-(1-B$23)^B38))/(B$23)) - B39*((1-(1-B$23)^(B37-1)))/(B$23)"
+    },
+    {
+      "cell": "Sierra Leone CEA!B57",
+      "formula": "=B61*(1-B$17)^(B53-1)"
+    },
+    {
+      "cell": "Sierra Leone CEA!B69",
+      "formula": "=IF(B$11<B65,0,IF(B$11>B66,B68, B67*((1-(1-B$17)^B$11))/(B$17) - B67*((1-(1-B$17)^(B65-1)))/(B$17) )) *(1-B$17)^(B65-1)"
+    },
+    {
+      "cell": "Nigeria CEA!B67",
+      "formula": "=(IF(B65=\"ongoing\", B66/B$47, B66*((1-(1-B$47)^B65))/(B$47)) - B66*((1-(1-B$47)^(B64-1)))/(B$47)) *(1-B$47)^(B64-1)"
+    },
+    {
+      "cell": "Nigeria CEA!B67",
+      "value": 2014616.173
+    },
+    {
+      "cell": "Guinea CEA!B67",
+      "value": 2014616.173
+    }
+  ],
+  "expected": "Row 68 (row 67 in the Nigeria and Guinea tabs) should be the difference of the two annuity terms without the trailing factor *(1-B$17)^(B65-1), as the matching reach formulas in rows 40 and 41 are; the same factor should come off the 'if not successful' row below it.",
+  "proposed_fix": [
+    {
+      "cell": "Sierra Leone CEA!B68",
+      "formula": "=(IF(B66=\"ongoing\", B67/B$17, B67*((1-(1-B$17)^B66))/(B$17)) - B67*((1-(1-B$17)^(B65-1)))/(B$17))"
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B68",
+      "formula": "=(IF(B66=\"ongoing\", B67/B$17, B67*((1-(1-B$17)^B66))/(B$17)) - B67*((1-(1-B$17)^(B65-1)))/(B$17))"
+    },
+    {
+      "cell": "Nigeria CEA!B67",
+      "formula": "=(IF(B65=\"ongoing\", B66/B$47, B66*((1-(1-B$47)^B65))/(B$47)) - B66*((1-(1-B$47)^(B64-1)))/(B$47))"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B67",
+      "formula": "=(IF(B65=\"ongoing\", B66/B$47, B66*((1-(1-B$47)^B65))/(B$47)) - B66*((1-(1-B$47)^(B64-1)))/(B$47))"
+    },
+    {
+      "cell": "Guinea CEA!B67",
+      "formula": "=(IF(B65=\"ongoing\", B66/B$47, B66*((1-(1-B$47)^B65))/(B$47)) - B66*((1-(1-B$47)^(B64-1)))/(B$47))"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B67",
+      "formula": "=(IF(B65=\"ongoing\", B66/B$47, B66*((1-(1-B$47)^B65))/(B$47)) - B66*((1-(1-B$47)^(B64-1)))/(B$47))"
+    },
+    {
+      "cell": "Sierra Leone CEA!B69",
+      "formula": "=IF(B$11<B65,0,IF(B$11>B66,B68, B67*((1-(1-B$17)^B$11))/(B$17) - B67*((1-(1-B$17)^(B65-1)))/(B$17) ))"
+    }
+  ],
+  "explanation": "The label is 'Total fixed costs over period 2, NPV': the value today of $250,000 a year (B67) paid in each of years 4 to 16 (B65, B66), at the 4% cost discount rate (B17). The template writes a discount factor as (1-r)^k and values year 1 at k = 0, so B67*(1-(1-r)^n)/r is the sum of B67*(1-r)^k for k = 0 to n-1: the value at year 1 of the cost paid in years 1 to n. B68 takes that sum to year 16 and subtracts the same sum to year 3 (B65-1). What is left is the terms k = 3 to 15, the costs of years 4 to 16, each already carrying its own discount back to year 1. The formula then multiplies by (1-B$17)^(B65-1) = 0.96^3 = 0.8847 as well. That factor belongs to the other way of writing such a sum, the one used for period 1 in B57 (=B61*(1-B$17)^(B53-1)), where the total is first valued at the period's own first year and then moved back to year 1. In B68 both are applied, so years 4 to 16 are discounted as if they were years 7 to 19. Check by brute force: the sum of 250000*0.96^(t-1) for t = 4 to 16 is 2,277,081.72; B68 holds 2,014,616.17, which is that sum times 0.884736. The model's own parallel formula shows the subtraction is meant to stand alone: rows 40 and 41 of my unit value the people reached in period 2 (years 11 to 16) with the same two annuity terms and no trailing factor. The row below, 'if not successful', carries the same trailing factor after its closing bracket, so it would also multiply B68 a further time when B11 is above B66; it returns 0 today because the charity is assumed to stop in year 2 (B11), before period 2 starts. All six CEA tabs hold the same formula (row 68 in the two Sierra Leone tabs, row 67 in the others) and the same inputs, so each shows 2,014,616. Fixed costs are about half of the total cost here (the tab's own check in B155 says 51%), so the result moves by several percent. I came to the cell by following the cost discount rate B17 and the period end B38 out of my unit. The formula is the template's: the same text is in the 'Old 2023 CEA' tabs of AIM's other models, and after reaching it here I found it already filed for another model as 1-a-main-indonesia-cea-b38-period-2-discounted-twice in aim-salt-reduction; nothing is filed in this target. Innocent explanation considered: that the trailing factor moves a value at year 4 back to year 1. It would, if the bracket were valued at year 4, but each term in the bracket is discounted from year 1 (the exponent B66 counts from year 1, not from the start of the period).",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with the trailing factor removed from row 68 of the two Sierra Leone tabs and row 67 of the other four: Sierra Leone CEA!B68 2014616.173 -> 2277081.721 (+13%), B154 4979734.018 -> 5242199.566 (+5.27%). Update change log!B20 56.11036581 -> 59.06776029 (+5.27%), C20 98.71881948 -> 103.9219667 (+5.27%), D20 27.266983 -> 27.78758529 (+1.91%), E20 45.67999248 -> 46.55215018 (+1.91%), F20 66.31769567 -> 68.82042279 (+3.77%), G20 111.8552152 -> 116.0764578 (+3.77%), H20 67.6581786 -> 70.37105716 (+4.01%). Dollars per DALY, so the programme looks slightly less cost-effective with the correction. The 'if not successful' rows are 0 before and after."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
