@@ -9,13 +9,13 @@ Active targets only. Units are those with formulas.
 | | Count |
 |---|---|
 | Units audited at least once | 868 of 1392 |
-| Units audited by two model families | 399 of 1392 |
-| Findings | 704 |
+| Units audited by two model families | 400 of 1392 |
+| Findings | 707 |
 | Confirmed twice | 70 |
-| Confirmed once | 519 |
+| Confirmed once | 520 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 70 |
+| Unreviewed | 72 |
 
 ## Models
 
@@ -37,7 +37,7 @@ Cost-effectiveness models.
 | [`givewell-malaria-vaccine-delivery`](givewell-malaria-vaccine-delivery/README.md) | GiveWell's CEA of direct delivery for malaria vaccines (RTS,S and R21), November 2026 [public] | 1 | 16 of 17 | 1 of 17 | 13 | 0 of 13 |
 | [`givewell-malnutrition-irc`](givewell-malnutrition-irc/README.md) | GiveWell, Malnutrition treatment CEA (IRC standard protocol), 2023 (public) | 1 | 12 of 12 | 5 of 12 | 16 | 0 of 16 |
 | [`givewell-malnutrition-taimaka`](givewell-malnutrition-taimaka/README.md) | GiveWell, Taimaka malnutrition treatment CEA, 2024 (public) | 1 | 14 of 14 | 5 of 14 | 19 | 0 of 19 |
-| [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 5 of 5 | 1 of 5 | 6 | 0 of 6 |
+| [`givewell-maternal-syphilis`](givewell-maternal-syphilis/README.md) | Maternal syphilis cost-effectiveness analysis for Zambia and Cameroon (public) | 1 | 5 of 5 | 2 of 5 | 9 | 0 of 9 |
 | [`givewell-new-incentives`](givewell-new-incentives/README.md) | GiveWell's CEA of New Incentives' conditional cash transfers to increase infant vaccination [December 2024] (public) | 1 | 37 of 37 | 37 of 37 | 21 | 0 of 21 |
 | [`givewell-new-incentives-ors`](givewell-new-incentives-ors/README.md) | GiveWell's CEA of New Incentives' program, with the addition of ORSZ [January 2025] (public) | 1 | 19 of 20 | 1 of 20 | 11 | 0 of 11 |
 | [`givewell-ors-zinc-bauchi`](givewell-ors-zinc-bauchi/README.md) | CHAI ORS/Zinc CEA - updated costs January 2024 (public) | 1 | 23 of 25 | 8 of 25 | 18 | 0 of 18 |
