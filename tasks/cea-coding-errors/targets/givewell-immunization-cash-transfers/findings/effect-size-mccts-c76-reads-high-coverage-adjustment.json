@@ -1,0 +1,73 @@
+{
+  "id": "effect-size-mccts-c76-reads-high-coverage-adjustment",
+  "snapshot": "2b1cfde27e35",
+  "unit": "cea-main-r0001-r0056",
+  "category": "wrong-reference",
+  "cells": [
+    "Effect size - mCCTs!C76"
+  ],
+  "claim": "The Penta-2 baseline for low coverage districts, 'Effect size - mCCTs'!C76, multiplies by the high coverage districts' cell phone adjustment ('Baseline vaccination coverage i'!B$35 = 1) where every other cell of the block, and the same cell of the next benchmark (C100), multiplies by its own column's adjustment (C$35 = 1.025).",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!B$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "value": 0.545392
+    },
+    {
+      "cell": "Effect size - mCCTs!C75",
+      "formula": "=average('Baseline vaccination coverage i'!C5,'Baseline vaccination coverage i'!C8,'Baseline vaccination coverage i'!C11)*'Baseline vaccination coverage i'!C$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C77",
+      "formula": "=average('Baseline vaccination coverage i'!C7,'Baseline vaccination coverage i'!C10,'Baseline vaccination coverage i'!C13)*'Baseline vaccination coverage i'!C$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!C$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "value": 0.5590268
+    },
+    {
+      "cell": "Baseline vaccination coverage i!A35",
+      "value": "Coverage adjustment for those without a cell phone"
+    },
+    {
+      "cell": "Baseline vaccination coverage i!B35",
+      "value": 1
+    },
+    {
+      "cell": "Baseline vaccination coverage i!C35",
+      "value": 1.025
+    },
+    {
+      "cell": "Effect size - mCCTs!C53",
+      "formula": "=C76"
+    },
+    {
+      "cell": "Costs!C13",
+      "formula": "=average('Effect size - mCCTs'!C65:C70)"
+    }
+  ],
+  "expected": "C76 should multiply the low coverage districts' Penta-2 coverage by 'Baseline vaccination coverage i'!C$35, as C74, C75, C77, C78, C79 and C100 do, giving 0.5590268.",
+  "proposed_fix": [
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!C$35"
+    }
+  ],
+  "explanation": "Rows 74 to 79 of 'Effect size - mCCTs' set the baseline vaccination rate at each visit for the cash transfer benchmarks: the coverage among all infants from 'Baseline vaccination coverage i', times row 35 of that tab, the adjustment for higher coverage among those with a cell phone (1 for high coverage districts in column B, 1.025 for low coverage districts in column C). Five of the six cells in column C read C$35. C76, Penta-2, reads B$35: the column letter did not move when the formula went from B to C (the rest of the formula did, since it reads C6, C9 and C12). The stored value shows it: 0.545392 is the unadjusted coverage, while the second benchmark's copy of the same cell, C100, has the correct reference and holds 0.5590268. There is no note on the cell or the row, and nothing about Penta-2 would exempt it from an adjustment its neighbours on both sides receive. The cell matters more than one line of one benchmark: the third benchmark's baseline (C124) reads it, and it is the baseline carried to the best guesses (C53 =C76), so it enters the implied vaccination rate with incentives (C67), the share of visits completed in Costs!C13 and with it the incentive cost per eligible infant and the consumption benefit ('CEA Main' row 38 reads Costs!C13), as well as the weighted effect in 'CEA Main'!C25. I came to it from 'CEA Main'!C48 and row 38 of my unit, which read rows 58 to 63 of this tab and Costs!C13; the cell is outside the unit. Column B is unaffected because its adjustment is 1.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with C76 set to the proposed formula: 'Effect size - mCCTs'!C76 0.545392 -> 0.5590268; Costs!C13 0.5321367731 -> 0.5343448442 (+0.415%); 'CEA Main'!C25 0.09702022412 -> 0.09690963722 (-0.114%); 'CEA Main'!C48 0.1313192323 -> 0.1312548368; 'CEA Main'!C68 9.264793619 -> 9.248989182 (-0.171%); 'CEA Main'!C88 4461.8954 -> 4470.032886 (+0.182%); 'CEA Main'!C77 11.98477005 -> 11.96491748 (-0.166%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
