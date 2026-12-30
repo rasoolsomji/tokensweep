@@ -1,0 +1,74 @@
+{
+  "id": "overall-gbd-ulab-recycling-d15-growth-over-41-years",
+  "snapshot": "18635f13e3e7",
+  "unit": "overall-gbd-ulab-recycling-r0002-r0035",
+  "category": "transcription-error",
+  "cells": [
+    "Overall GBD ULAB recycling!D15:F15",
+    " Top Down - GBD!C5:E5"
+  ],
+  "claim": "D15 turns a 55% rise in the lead burden 'since 1990' into a yearly rate by taking the 41st root, but the burden it is applied to is the 2021 figure in row 14, and 1990 to 2021 is 31 years; the hidden tab ' Top Down - GBD' has the same 1/41 in C5:E5 under a label that names 2011 to 2021.",
+  "evidence": [
+    {
+      "cell": "Overall GBD ULAB recycling!D15",
+      "formula": "=(1+0.55)^(1/41)-1"
+    },
+    {
+      "cell": "Overall GBD ULAB recycling!D15",
+      "value": 0.01074647766
+    },
+    {
+      "cell": "Overall GBD ULAB recycling!H15",
+      "value": "Based on trajectory since 1990"
+    },
+    {
+      "cell": "Overall GBD ULAB recycling!B14",
+      "value": "Total DALY burden lead exposure GBD in 2021"
+    },
+    {
+      "cell": "Overall GBD ULAB recycling!B15",
+      "value": "Increase of total DALY burden per year"
+    },
+    {
+      "cell": "Overall GBD ULAB recycling!E15",
+      "formula": "=D15"
+    },
+    {
+      "cell": "Overall GBD ULAB recycling!D16",
+      "formula": "=D14*(1+D15)^3"
+    },
+    {
+      "cell": "Overall GBD ULAB recycling!D9",
+      "formula": "=2024-2013"
+    },
+    {
+      "cell": " Top Down - GBD!C5",
+      "formula": "=(1+C4)^(1/41)-1"
+    },
+    {
+      "cell": " Top Down - GBD!A4",
+      "value": "Average increase/decrease, last 10 years ( 2011 - 2021)"
+    },
+    {
+      "cell": " Top Down - GBD!G4",
+      "value": "Based on trajectory since 1990"
+    }
+  ],
+  "expected": "The exponent should be one over the number of years the 55% rise covers: 1/31 for 1990 to 2021, the period the row's description and row 14 name.",
+  "proposed_fix": [
+    {
+      "cell": "Overall GBD ULAB recycling!D15",
+      "formula": "=(1+0.55)^(1/31)-1"
+    }
+  ],
+  "explanation": "Row 15, 'Increase of total DALY burden per year', is described in H15 as 'Based on trajectory since 1990' and cites the same Our World in Data table as row 14, whose figure is labelled 'Total DALY burden lead exposure GBD in 2021'. D15 is =(1+0.55)^(1/41)-1: a total rise of 55% converted to a compound yearly rate over 41 years. From 1990 to 2021 is 31 years, not 41, and the tab's other year counts are right (D9 is =2024-2013, and row 16 compounds over 3 years from 2021 to 2024), so 41 looks like a miscount of 2021 minus 1990. Over 31 years the same 55% is 1.42% a year, not 1.07%. E15 and F15 copy D15. I could not check the 55% itself: the cited web table is not in sources/. The claim does not depend on it; it is that the number of years in the formula contradicts the period the row and its neighbour name. Innocent readings considered: that the 55% covers 41 years (the cited series begins in 1990, as H15 itself says, and ends at the 2021 figure in row 14); or that a slower rate was chosen on purpose (nothing says so, and a deliberate choice would not be written as a 41st root). The hidden tab ' Top Down - GBD' has the same construction per country, C5:E5 =(1+C4)^(1/41)-1, where the label of the input row 4 says 'last 10 years ( 2011 - 2021)' and its description says 'Based on trajectory since 1990'. There too 41 fits neither period (10 or 31 years), though which of the two was meant I cannot tell, so I propose a correction only for D15. Row 15 feeds row 16 (burden in 2024), rows 18 and 34 (burden in the 90 countries) and the two shares in rows 19 and 35. No formula in Main model reads this tab: Main model!B34 is a typed 15% whose description names this tab as one of its bases.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with D15 set to =(1+0.55)^(1/31)-1: D15:F15 0.01074647766 -> 0.01423765942; D16:F16 34.99494591 -> 35.35882409 (+1.04%); D18:F18 and D34:F34 27.99595673 -> 28.28705928 (+1.04%); the tab's result row 35, D35 0.004365788871 -> 0.004320860473, E35 0.05597196418 -> 0.05539595586, F35 0.1968518632 -> 0.1948260577 (each -1.03%). Main model!B283:B286 unchanged (24.90734119, 40.14880562, 9.962936478, 100.372014), because Main model!B34 is typed and reads nothing here. So numbers in this tab are about 1% off today and no headline result moves; I have marked that 'small' because neither 'latent' nor 'none' describes a stored number that is wrong now. In the hidden tab, C5:E5 with 1/31: C6 940538.4077 -> 944779.7068 (+0.45%); with 1/10: C6 -> 982097.6685 (+4.42%); that tab's results show #REF! and reach nothing."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
