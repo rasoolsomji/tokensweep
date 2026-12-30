@@ -1,0 +1,123 @@
+{
+  "id": "effect-size-mccts-e146-benchmark-4-reads-shifted-rows",
+  "snapshot": "2b1cfde27e35",
+  "unit": "effect-size-mccts-r0128-r0167",
+  "category": "wrong-reference",
+  "cells": [
+    "Effect size - mCCTs!E146:F151",
+    "Effect size - mCCTs!B146:B151",
+    "Effect size - mCCTs!B153:B158"
+  ],
+  "claim": "In the benchmark 4 block, the check columns E146:F151 (implied vaccination rates, headed 'Not \"high risk\"' and '\"High risk\"') add the effect size to rows 139 to 144, which hold benchmark 3's shares of deaths, its weighted average and two blank cells, where the other three blocks add it to the baseline coverage rows; F146 shows 23% for BCG where baseline plus effect is 84%. The column B cells of the block (B146:B151, B153:B158) are the same 17-row shifted copy of benchmark 3 and read unrelated rows.",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!A144",
+      "value": "Benchmark 4: Effect size from preliminary results of UChicago study"
+    },
+    {
+      "cell": "Effect size - mCCTs!F145",
+      "value": "\"High risk\""
+    },
+    {
+      "cell": "Effect size - mCCTs!F146",
+      "formula": "=C139+C146"
+    },
+    {
+      "cell": "Effect size - mCCTs!F146",
+      "value": 0.2264396849
+    },
+    {
+      "cell": "Effect size - mCCTs!C139",
+      "formula": "=$C$91"
+    },
+    {
+      "cell": "Effect size - mCCTs!A139",
+      "value": "Penta-3"
+    },
+    {
+      "cell": "Effect size - mCCTs!A135",
+      "value": "% of vaccine-preventable deaths targeted by vaccines given at visit"
+    },
+    {
+      "cell": "Effect size - mCCTs!C146",
+      "value": 0.2004848701
+    },
+    {
+      "cell": "Effect size - mCCTs!F149",
+      "formula": "=C142+C149"
+    },
+    {
+      "cell": "Effect size - mCCTs!C142",
+      "formula": "=sumproduct(C129:C134,C136:C141)"
+    },
+    {
+      "cell": "Effect size - mCCTs!F129",
+      "formula": "=C122+C129"
+    },
+    {
+      "cell": "Effect size - mCCTs!C122",
+      "formula": "=C74"
+    },
+    {
+      "cell": "Effect size - mCCTs!C122",
+      "value": 0.639158225
+    },
+    {
+      "cell": "Effect size - mCCTs!E81",
+      "formula": "=B74+B81"
+    },
+    {
+      "cell": "Effect size - mCCTs!E105",
+      "formula": "=B98+B105"
+    },
+    {
+      "cell": "Effect size - mCCTs!B129",
+      "formula": "=(1-B122)*$B184*B$2"
+    },
+    {
+      "cell": "Effect size - mCCTs!B146",
+      "formula": "=(1-B139)*$B201*B$2"
+    },
+    {
+      "cell": "Effect size - mCCTs!A201",
+      "value": "Penta-3"
+    },
+    {
+      "cell": "Effect size - mCCTs!B136",
+      "formula": "=B88"
+    },
+    {
+      "cell": "Effect size - mCCTs!B153",
+      "formula": "=B105"
+    },
+    {
+      "cell": "Effect size - mCCTs!B105",
+      "formula": "=(1-B98)*$C220*B$2"
+    },
+    {
+      "cell": "Effect size - mCCTs!C153",
+      "formula": "=$C$88"
+    }
+  ],
+  "expected": "E146:F151 should add each visit's benchmark 4 effect to that visit's baseline coverage (rows 122 to 127, which copy rows 74 to 79), as E81:F86, E105:F110 and E129:F134 do for the other benchmarks. B153:B158 should read the shares in B88:B93 like B136:B141, and B146:B151, for which the UChicago study gives no figure, should be blank.",
+  "proposed_fix": [
+    {
+      "cell": "Effect size - mCCTs!E146:F151",
+      "formula": "=B122+B146"
+    },
+    {
+      "cell": "Effect size - mCCTs!B153:B158",
+      "formula": "=B88"
+    }
+  ],
+  "explanation": "Each benchmark block in this tab has the same parts: baseline coverage by visit, an 'Implied effect size' by visit in columns B and C, two check columns E and F that add the effect to the baseline to show the vaccination rate the benchmark implies in each district group, the shares of vaccine-preventable deaths by visit, and a weighted average. In blocks 1 to 3 the check columns read the block's own baseline rows: E81 is =B74+B81, E105 is =B98+B105, E129 is =B122+B129. The benchmark 4 block (rows 144 to 159) has no baseline rows of its own, and its formulas outside C146:C151 are benchmark 3's formulas copied 17 rows down with their relative references unchanged: B129 =(1-B122)*$B184*B$2 became B146 =(1-B139)*$B201*B$2, E129 =B122+B129 became E146 =B139+B146, and B136 =B88 became B153 =B105. Seventeen rows below benchmark 3's baseline are rows 139 to 144: the shares of deaths for Penta-3, Measles 1 and Measles 2, benchmark 3's weighted average, a blank row and the benchmark 4 title row. So the 'High risk' check column shows, for BCG, 2.6% (Penta-3's share of deaths) plus the 20.0% effect = 22.6%, where the district group's baseline of 63.9% plus the effect gives 84.0%; for Penta-3, F149 adds benchmark 3's weighted average effect, 0.126. A reader using these columns as the tab's other blocks use them, to see whether a benchmark implies a believable coverage rate, is shown rates of 0.4% to 24% for a benchmark that in fact implies 7% to 84%. Column C of the block was rewritten for this benchmark (C146:C151 divide the study's additional vaccinations by eligible infants, C153:C158 read the shares with fixed references) and is right, which is why the result is unaffected. Column B was not: B146:B151 multiply one minus a share of deaths by a row of the Korangi trial's baseline table ($B201 is that trial's Penta-3 baseline) and by the incentive, and B153:B158, under the heading '% of vaccine-preventable deaths targeted by vaccines given at visit', read benchmark 2's implied effect sizes B105:B110. They are zero today only because the incentive in high coverage districts, B2, is zero. Benchmark 4 has no weight in column B (B38 is 0 and B39 has no fourth term) and B159 is read by nothing, so those cells can never reach a result; they are listed because they are the same slip and would be cleared in the same correction. Another agent had left the column B cells as an unverified lead, which I knew of before starting; I tested it as above and found that it is one shifted copy that also takes in the check columns E and F, which the lead did not mention. Innocent explanation considered: that E:F are meant to show something other than baseline plus effect in this block. The headers in E145:F145 are the same as in the other three blocks and no note says otherwise, and no reading makes a share of deaths plus an effect size meaningful.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves: the cells concerned are read by nothing that reaches a result. recalc.py with E146:F151 set to =B122+B146 filled across and down: F146 0.2264396849 -> 0.8396430951, F147 0.2413716678 -> 0.8400271028, F148 0.1228789381 -> 0.6408448722, F149 0.1600652937 -> 0.5155226953, F150 0.1650683537 -> 0.4881063287, F151 0.003921464452 -> 0.06827506445; E146 0.02595481484 -> 0.784905; 'Effect size - mCCTs'!C39, CEA Main!C68 (9.264793619), C88 and C77 unchanged. With CEA Main!B6 set to 0.9 as the workbook stands, B146:B148 become 0.666, 0.543 and 0.380, B153:B158 become benchmark 2's effect sizes (0.044 to 0.072) and B159 becomes 0.0625, but B39 (0.0447) does not read them. I use 'small' because numbers stored in the workbook are wrong today, so neither 'none' nor 'latent' fits, although the effect on every output is nil."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

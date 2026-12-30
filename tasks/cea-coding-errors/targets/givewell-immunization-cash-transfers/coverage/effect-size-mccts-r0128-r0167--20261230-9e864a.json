@@ -1,0 +1,63 @@
+{
+  "unit": "effect-size-mccts-r0128-r0167",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read the whole tab (rows 1 to 243) to see how the four benchmark blocks are built, then every row of the unit. Rows 129 to 134: each visit reads its own baseline row (122 to 127, copies of 74 to 79) and its own New Incentives rate in $B184:$B188, with Measles 2 reading Measles 1's rate as the note on A134 says; column B is zero through B$2. Rows 136 to 141 and 153 to 158 (column C): each reads its own share in rows 88 to 93, which sum to 1. Rows 142 and 159: ranges cover the six visits; C142 feeds C20 and C159 feeds C27, and the per-visit rows feed the matching terms of C58:C63. Rows 146 to 151, column C: each divides its own row of the UChicago table (C235:C240) by the same denominator, enrolled infants times the eligible share; recomputed by hand. Compared the benchmark 4 block cell by cell with benchmark 3's, which showed the 17-row shift filed. Rows 163 to 167: whence.py and the cited New Incentives model (sources/11WUg59i_k, 'Treatment effect'!H8:H15) give the control group rates 0.63, 0.5419, 0.3961 and 0.3554, 0.2978 and 0.266, 0.5894, which are the typed values after rounding to two places; the older version of this tab (sources/1__kYp-jvn) holds the same numbers. Followed B184:B188 one step: each divides its own effect by one minus its own baseline and its own incentive, and the 1.2 in B175 is the older New Incentives model's adjustment (sources/11HsJLpq0S, 'New Incentives'!B17 = 1.204). recalc.py: the correction to the check cells moves no result; a non-zero incentive in column B leaves B39 independent of the benchmark 4 cells. Then git pull, unit.py --leads and pick.py --existing.",
+  "not_checked": "The typed UChicago figures in C235:C240 and the enrolment figures in C242:C243 against their sources (a PDF and unpublished IRD reports, not in sources/). The Korangi trial tables in rows 196 to 231 beyond reading the formulas my rows depend on. Rows 168 to 243 belong to the next unit and were read, not audited.",
+  "findings": [
+    "effect-size-mccts-e146-benchmark-4-reads-shifted-rows"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effect size - mCCTs!C146",
+      "suspicion": "C146 wraps its formula in MIN() with a single argument, unlike C147:C151.",
+      "why_dismissed": "A one-argument MIN returns the argument, so the value is right. It looks like the remains of a cap (the check cell G58 caps the BCG effect at benchmark 3's), but nothing in the workbook says what the second argument was, so there is no cell I can say should contain something else."
+    },
+    {
+      "cells": "Effect size - mCCTs!C243",
+      "suspicion": "The eligible share is typed as 0.6 while its note quotes 60.4% (277,480/459,454).",
+      "why_dismissed": "Rounding of an entered value. With 0.604 the benchmark 4 effects fall by 0.66%; not reportable under the task's rounding rule."
+    },
+    {
+      "cells": "Effect size - mCCTs!C242:C243",
+      "suspicion": "The denominator multiplies the 527,014 infants enrolled in the seven mCCT districts over 2022 by an eligibility share measured on 459,454 enrolments from January to August; if eligibility in that figure simply means living in an mCCT district, the 60% would be applied to a population that is already restricted to those districts, and the effect sizes would be overstated by two thirds.",
+      "why_dismissed": "Could not settle it: both sources are unpublished IRD reports. The quoted sentence says children 'were eligible for enrolment in the mCCTs for Immunization Program', which fits either reading. Left for a person with the reports; it bears on half the weight of the effect size (C38 = 50%)."
+    },
+    {
+      "cells": "Effect size - mCCTs!C146:C151",
+      "suspicion": "Benchmark 4's effects do not scale with the incentive in B$2, unlike benchmarks 1 to 3.",
+      "why_dismissed": "The study measured the programme at its actual incentive, and rows 28 to 30 set its external validity adjustments to 1 with a note; a modelling choice."
+    },
+    {
+      "cells": "Effect size - mCCTs!C136:C141, Effect size - mCCTs!B136:B141",
+      "suspicion": "Column C reads the shares with fixed references to column C ($C$88) while column B reads B88 relatively.",
+      "why_dismissed": "Both columns of rows 88 to 93 read the same cells of the efficacy tab, so the two forms give the same values by construction."
+    },
+    {
+      "cells": "Effect size - mCCTs!B134, Effect size - mCCTs!C134",
+      "suspicion": "Measles 2 reads the Measles 1 rate $B188.",
+      "why_dismissed": "Stated in the note on A134."
+    },
+    {
+      "cells": "Effect size - mCCTs!B163:B167",
+      "suspicion": "Typed baselines could be mistyped or stale.",
+      "why_dismissed": "They are the New Incentives trial's control group rates as the cited New Incentives model holds them, rounded to two places."
+    },
+    {
+      "cells": "Effect size - mCCTs!E129:F134, Effect size - mCCTs!B159",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "E129:F134 are check columns, meant for the reader; B159 is the unused column B average of benchmark 4, covered by the finding."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effect size - mCCTs!G58:H58",
+      "note": "Seen, not audited (rows 58 to 63 are another unit's): the check cell G58 caps only the BCG effect, =MIN(E58,C129), and G59:G63 copy column E. If the cap is meant for every visit the other five rows lack it; nothing reads column G or H."
+    }
+  ],
+  "feedback": "For a finding where numbers stored in the workbook are wrong today but no output cell can move (here, check columns that nothing reads), neither 'none' nor 'latent' fits TASK.md's definitions; I used 'small' and said so in the basis, as earlier records in this target's sister models do. A defined size for 'wrong displayed number, no effect on any result' would remove the guesswork. The lead on these rows was passed to me by the coordinating session before I began, so my test of it was not blind; the finding says so.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
