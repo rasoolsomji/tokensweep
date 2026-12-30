@@ -1,0 +1,79 @@
+{
+  "unit": "cea-lebanon-50-tax-increase-r0001-r0037",
+  "snapshot": "04aefacff052",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Inputs (rows 3 to 29): read each formula and said what it computes (B8, B14, B18, B19, B21, B26, B27, B28), followed B20 into Calculations!C8 and recomputed that weighted average, and laid the four country tabs side by side cell by cell for rows 1 to 30 to see which inputs and formulas differ between Lebanon and Mongolia and between the 50% and 75% versions. Checked B26 against B23 times B24 (they agree to 0.00003%). Ran whence.py on B3:B29; the one cited workbook is GiveWell's iron fortification model, cited only for the moral weight in B29. Timeline (rows 32 to 37): read each pattern and its first and last cell, compared the hand-laid columns of rows 33 to 36 with the inputs B5, B6 and B9 and with the notes on A33 to A37, searched the formulas of all four tabs for references to B5, B6 and B9, and compared row 37 with the same row of the other three tabs and of the seat-belt tab of aim-road-safety (the same template). Read rows 39 to 63 only to see what reads the unit: rows 33, 34 and 37 are read by whole-row NPV formulas (B40, B41, B42, B46). Tested with recalc.py: each timing input changed with and without corrected timeline formulas, a zero tax increase in all four tabs, a zero trend in both 50% tabs. Then unit.py --leads (none) and pick.py --existing (none).",
+  "not_checked": "The typed country figures (B12 DALYs, B13 prevalence, the two prevalences inside B14, B16 tax rate, B23 to B25, the GDP inside B26) cite web pages and reports that are not in sources/, so they were checked only for plausibility and against each other. The judgement inputs (B3 to B7, B9 to B11, B15, B17) were checked against their descriptions only. Rows 39 to 63 belong to another unit and were not audited.",
+  "findings": [
+    "cea-lebanon-50-tax-increase-b21-trend-counted-as-effect",
+    "cea-lebanon-50-tax-increase-b37-reads-other-layout",
+    "cea-lebanon-50-tax-increase-b5-timing-inputs-unwired"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B33:H33, CEA - Lebanon (50% tax increase!E34:AY34, CEA - Lebanon (50% tax increase!B37:AY37",
+      "suspicion": "Mechanical lead: these calculated rows are read by nothing.",
+      "why_dismissed": "False: B40, B41, B42 and B46 read them through whole-row ranges (33:33, 34:34, 37:37), which the lead does not see."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B18, CEA - Lebanon (50% tax increase!H18",
+      "suspicion": "The price increase treats the excise rate as a share of the price before tax (tax over 1 plus tax), while a WHO tax share is normally a share of the retail price, which is what the earlier formula in H18 (rate times increase) corresponds to.",
+      "why_dismissed": "The publisher changed this on purpose and says so in G18 ('CORRECTED - cell was:'); which base the 45.6% is on cannot be settled from the workbook. A modelling choice."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B19",
+      "suspicion": "The Lebanon tabs apply the price effect to prevalence plus trend, the Mongolia 50% tab applies it to prevalence and then adds the trend.",
+      "why_dismissed": "Each tab's description in column C matches its own formula, so the difference was written deliberately; it moves Lebanon's B19 by 0.0001. The part of this that is a slip (the trend counted as an effect in B21) is filed."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B14, CEA - Lebanon (50% tax increase!B13",
+      "suspicion": "The trend is the change in a prevalence of about 43% (0.431 and 0.425) but is added to a daily smoking prevalence of 24%; for Mongolia the two series are close (24.5% and 26.6% against 22%). It is also one year of trend applied to all 50 years.",
+      "why_dismissed": "Two different WHO indicators (any tobacco use against daily smoking) by the look of it; whether an absolute change in one may be added to the other is a judgement, and I cannot check either figure against a source. A person may want to look at the Lebanon figure: a rising trend is the reverse of Mongolia's."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B16",
+      "suspicion": "An excise rate of 45.6% for Lebanon is higher than I would have expected for that country and close to Mongolia's 47.4%, which made me wonder whether it was carried over or is a different tax measure.",
+      "why_dismissed": "The values differ between the two countries, the cited WHO 2019 report is not in sources/, and I have no evidence in the workbook either way. Recorded so that a person with the report can check it; not a finding."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!A34, CEA - Lebanon (50% tax increase!A35, CEA - Lebanon (50% tax increase!A36, CEA - Lebanon (50% tax increase!A37",
+      "suspicion": "The notes describe things the rows do not do: government costs 'increased in line with population growth' (row 34 is constant), a trend in alcohol consumption (rows 35 and 37), and a DALY worth 'three times per capita income' (B29 is 2.8).",
+      "why_dismissed": "The README says these notes were carried over from an earlier model; they are the template's text, the same in the road safety model, and the description cells in column C are right. Not filed as label mismatches."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!I33:AY33, CEA - Lebanon (50% tax increase!B34:D36",
+      "suspicion": "Mechanical lead: typed numbers among formulas, and typed numbers no formula reads.",
+      "why_dismissed": "They are the hand-laid zeros of the timeline. They are read by the whole-row and B:AY NPV ranges. That they do not follow the timing inputs is filed as cea-lebanon-50-tax-increase-b5-timing-inputs-unwired."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B33",
+      "suspicion": "Year 1 carries only the fixed cost, with no ongoing cost.",
+      "why_dismissed": "The note on A33 says so ('the fixed charity cost in year 1'). A modelling choice."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B26",
+      "suspicion": "GDP is typed inside a formula (33383246.86*1000) and not computed from B23 and B24.",
+      "why_dismissed": "It cites its own World Bank page and agrees with B23 times B24 to 0.00003%."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B21, CEA - Lebanon (50% tax increase!E35:AY35, CEA - Lebanon (50% tax increase!E37:AY37",
+      "suspicion": "The probability of success might be applied twice on the way to the benefits.",
+      "why_dismissed": "It is applied once on each path: inside B21 for the DALYs (rows 35 and 36 add nothing), and in row 37 for the economic benefit (B28 does not contain it)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Mongolia (50% tax increas!B5:AY37, CEA - Mongolia (75% tax)!B5:AY36, CEA - Lebanon (75% tax)!B5:AY36",
+      "note": "The three findings of this pass name the matching cells of these tabs, because the formulas are the same, but I audited only the Lebanon 50% tab. Whoever audits these units should confirm them there independently and check the typed country inputs, which I did not."
+    },
+    {
+      "cells": "CEA - Lebanon (50% tax increase!B42, CEA - Lebanon (50% tax increase!B46",
+      "note": "Not audited (outside my unit): B42 and B46 write the discount rate as $B$10+B11 with B11 unanchored where B41 and B44 anchor both. Harmless in a single cell; noted only in case the rows are ever filled across."
+    }
+  ],
+  "feedback": "The mechanical lead 'calculated numbers that nothing else reads' does not see whole-row ranges such as NPV($B$10,33:33), so it reported the three rows that carry all of the model's costs and economic benefits as unread. A choice the instructions left to me: the three slips are in all four country tabs, and I filed each once with the other tabs' cells listed, under my own unit, without auditing those tabs. Another choice: the trend finding sits close to the line between a mechanical slip and a modelling choice; I filed it at medium confidence because it has an objective test (a zero tax increase gives a non-zero benefit).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
