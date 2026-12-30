@@ -1,0 +1,100 @@
+{
+  "id": "cea-lebanon-50-tax-increase-b37-reads-other-layout",
+  "snapshot": "04aefacff052",
+  "unit": "cea-lebanon-50-tax-increase-r0001-r0037",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA - Lebanon (50% tax increase!B37:D37",
+    "CEA - Mongolia (50% tax increas!B37:D37",
+    "CEA - Lebanon (75% tax)!B36:D36",
+    "CEA - Mongolia (75% tax)!B36:D36"
+  ],
+  "claim": "The first three years of the economic benefit row hold a formula whose references belong to a different row layout: it tests the year against the ongoing cost of regulation (B8) and would pay out country GDP (B26) grown at an empty header cell (B22) times the tax rate (B16), where the rest of the row uses the time to success (B9), the economic benefits (B28), the growth rate (B25) and the probability of success (B20).",
+  "evidence": [
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B37",
+      "formula": "=if(isnumber(B32), if(B32<=round($B$8,0), 0, $B$26*((1+$B$22)^B32)*$B$16), 0)"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!E37",
+      "formula": "=if(isnumber(E32), if(E32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^E32)*$B$20), 0)"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A8",
+      "value": "Ongoing cost of regulation"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B8",
+      "value": 341272.1
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A9",
+      "value": "Time taken for campaign to be a success on average"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B9",
+      "value": 3
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A26",
+      "value": "Country GDP"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A28",
+      "value": "Economic benefits"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A22",
+      "value": "Growth considerations"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A25",
+      "value": "Country growth rate"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A16",
+      "value": "Tobacco excise tax rate"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A20",
+      "value": "Probability of success"
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B37",
+      "formula": "=if(isnumber(B32), if(B32<=round($B$8,0), 0, $B$26*((1+$B$22)^B32)*$B$16), 0)"
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!B36",
+      "formula": "=if(isnumber(B31), if(B31<=round($B$8,0), 0, $B$25*((1+$B$21)^B31)*$B$16), 0)"
+    }
+  ],
+  "expected": "B37:D37 should read the same four inputs as E37:AY37 (B9, B28, B25, B20; one row higher from row 17 on in the 75% tabs), with one year test for the whole row.",
+  "proposed_fix": [
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B37:AY37",
+      "formula": "=if(isnumber(B32), if(B32<=round($B$9,0), 0, $B$28*((1+$B$25)^B32)*$B$20), 0)"
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B37:AY37",
+      "formula": "=if(isnumber(B32), if(B32<=round($B$9,0), 0, $B$28*((1+$B$25)^B32)*$B$20), 0)"
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!B36:AY36",
+      "formula": "=if(isnumber(B31), if(B31<=round($B$9,0), 0, $B$27*((1+$B$24)^B31)*$B$19), 0)"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B36:AY36",
+      "formula": "=if(isnumber(B31), if(B31<=round($B$9,0), 0, $B$27*((1+$B$24)^B31)*$B$19), 0)"
+    }
+  ],
+  "explanation": "Row 37 is the yearly economic benefit. From year 4 on (E37:AY37) it is zero until the time to success has passed and then B28 (economic benefits) grown at B25 (country growth rate) times B20 (probability of success). The three cells for years 1 to 3 hold a formula of the same shape with four different references, and none of them fits: the year is compared with round($B$8,0), the ongoing cost of regulation in dollars (341,272); the amount is $B$26, the country's whole GDP; the growth rate is $B$22, the empty cell beside the heading 'Growth considerations'; and the probability is $B$16, the tobacco excise tax rate. The four tabs all carry it (in the 75% tabs, whose rows sit one higher from row 17, the same cells are B8, B25, B21 and B16: regulation cost, GDP, the empty heading cell and the tax rate). AIM's road safety model, built on the same template, has the same two-part row with references that do fit in both parts (its B36:D36 test the year against its time-to-success cell and pay out its economic benefits row), which shows what these cells were meant to read; here the first three cells still point at the rows of some other layout. Nothing shows today because the year is always below 341,272, so the cells return 0, and years 1 to 3 are meant to be 0 while the time to success is 3. It would show in two ways. If the time to success B9 were shortened to 2, year 3 should carry a benefit and these cells would still return 0 (measured below). And if the year test ever failed, the cells would pay out GDP times the tax rate, about 15 billion dollars a year for Lebanon. The two parts of the row also disagree on the test itself: the first part tests the year against the threshold, the second against the threshold minus 1. With B9 = 3 this cannot matter, since the second part starts at year 4; with B9 = 5 the row as written starts the economic benefit in year 5. The typed zeros through year 3 in rows 34 to 36 and the road safety model's first part both put the first benefit in the year after B9, so the proposed fix uses one formula for the whole row with the test B32<=round($B$9,0); a reviewer who prefers the minus 1 reading should still correct the four references. Checked for an innocent explanation: there is no note on the cells, the note on A37 describes one rule for the whole row ('If the year is greater than the number of years until the benefits will be felt: the economic benefits, adjusted for the probability of success ... and the expected economic growth rate'), and B22 being empty rules out a deliberate second growth rate. Row 37 is read by the whole-row NPV in B46, so the mechanical lead that nothing reads it is wrong. The cells of the other three tabs are outside my unit and are listed because they hold the same formula.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py, Lebanon 50% tab. Proposed formula filled across B37:AY37 with no other change: B46 81128221.87, B57 30.86760289 and B62 710.5500765 all unchanged. B9 set to 2, workbook as it stands: B46, B62 and B63 unchanged (the row still starts paying in year 4). B9 = 2 with the fix: B46 81128221.87 -> 88390731.47 (+8.95%), B62 710.5500765 -> 718.9416404 (+1.18%), B63 426.5348143 -> 431.5674437 (+1.18%). B9 set to 5, as it stands: E37 10318942.36 -> 0 and F37 stays 10576915.92 (benefit from year 5), B46 -> 74451923.82; with the fix F37 -> 0 as well (benefit from year 6), B46 -> 68314519.77, B62 -> 695.7443129. The cost per DALY in B57:B58 does not include the economic benefit and is never affected; the benefit-cost ratios in B62:B63 are."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

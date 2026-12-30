@@ -1,0 +1,124 @@
+{
+  "id": "cea-lebanon-50-tax-increase-b21-trend-counted-as-effect",
+  "snapshot": "04aefacff052",
+  "unit": "cea-lebanon-50-tax-increase-r0001-r0037",
+  "category": "logic-slip",
+  "cells": [
+    "CEA - Lebanon (50% tax increase!B21",
+    "CEA - Lebanon (50% tax increase!B28",
+    "CEA - Mongolia (50% tax increas!B21",
+    "CEA - Mongolia (50% tax increas!B28",
+    "CEA - Lebanon (75% tax)!B20",
+    "CEA - Lebanon (75% tax)!B27",
+    "CEA - Mongolia (75% tax)!B20",
+    "CEA - Mongolia (75% tax)!B27"
+  ],
+  "claim": "DALYs averted and economic benefits take the fall from today's smoking prevalence (B13) to a new level (B19) that already includes the pre-existing yearly trend (B14), so the trend itself is counted as an effect of the tax: with the tax increase set to zero the model still reports 689 DALYs averted a year for Mongolia and minus 305 for Lebanon.",
+  "evidence": [
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A19",
+      "value": "New counterfactual tobacco consumption level"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B19",
+      "formula": "=(B13+B14)-((B13+B14)*B18*-B15)"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B21",
+      "formula": "=(B12*((B13-B19)/B13))*B20"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B28",
+      "formula": "=B27*B26*((B13-B19)/B13)"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A14",
+      "value": "Trend in tobacco consumption"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B14",
+      "formula": "=(0.431-0.425)/5"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B13",
+      "value": 0.24
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B19",
+      "value": 0.2223148352
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B14",
+      "formula": "=(0.245-0.266)/5"
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B19",
+      "formula": "=(B13-(B13*B18*-B15))+B14"
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B21",
+      "formula": "=(B12*((B13-B19)/B13))*B20"
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B13",
+      "value": 0.22
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B19",
+      "value": 0.1981134328
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!B20",
+      "formula": "=(B12*((B13-B18)/B13))*B19"
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!B27",
+      "formula": "=B26*B25*((B13-B18)/B13)"
+    }
+  ],
+  "expected": "The share of the tobacco burden removed by the tax should be the difference between prevalence with and without the tax, both taken at the same point of the trend: ((B13+B14)-B19)/B13 in the 50% tabs and ((B13+B14)-B18)/B13 in the 75% tabs, which is zero when the tax does not change.",
+  "proposed_fix": [
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B21",
+      "formula": "=(B12*(((B13+B14)-B19)/B13))*B20"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B28",
+      "formula": "=B27*B26*(((B13+B14)-B19)/B13)"
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B21",
+      "formula": "=(B12*(((B13+B14)-B19)/B13))*B20"
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B28",
+      "formula": "=B27*B26*(((B13+B14)-B19)/B13)"
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!B20",
+      "formula": "=(B12*(((B13+B14)-B18)/B13))*B19"
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!B27",
+      "formula": "=B26*B25*(((B13+B14)-B18)/B13)"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B20",
+      "formula": "=(B12*(((B13+B14)-B18)/B13))*B19"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B27",
+      "formula": "=B26*B25*(((B13+B14)-B18)/B13)"
+    }
+  ],
+  "explanation": "Row 14 is the yearly change in tobacco use that is happening anyway: minus 0.42 percentage points a year in Mongolia, plus 0.12 in Lebanon. Row 19 (row 18 in the 75% tabs) builds the 'new counterfactual tobacco consumption level' from today's prevalence, the price effect of the tax and that trend: (B13+B14) reduced by the price effect in the Lebanon tabs, B13 reduced by the price effect and then plus B14 in the Mongolia 50% tab. So the new level is where prevalence stands after both the tax and one year of trend. 'DALYs averted' (B21) and 'Economic benefits' (B28) then take (B13-B19)/B13, the fall from today's prevalence, as the share of the tobacco burden the tax removes, and row 35 repeats that figure for every year from year 4 to year 50. Today's prevalence is not what would be seen without the tax; that is B13+B14. The difference between the two, the trend, is therefore booked as something the tax did. The test that shows it: set the tax increase B17 to 0. The price increase is then 0 and nothing has been done, yet B21 is 689 DALYs a year in Mongolia and minus 305 in Lebanon (recalc.py, below), because B19 has moved by the trend alone. In Mongolia, where smoking is falling, 0.42 of the 2.19 points of the modelled fall (19%) are the trend, so the benefit is overstated; in Lebanon, where the cited figures rise, the benefit is understated by about 6%. The direction is also the reverse of what a trend should do if it is to be used at all: a falling trend means less smoking for the tax to prevent, not more benefit. The note on row 35 says the DALYs are 'adjusted in line with the trend' in consumption, which describes scaling the burden, not adding the trend to the effect. What I checked for an innocent reading: the descriptions in C19 show that putting the trend into the new level was deliberate (Lebanon: 'reduction by initial level + trend in tobacco consumption * price increase * elasticity'; Mongolia: '(reduction by initial level * price increase * elasticity) - trend in tobacco consumption'), and I am not questioning that, the size of the trend, or the fact that the two countries' formulas differ in where the trend enters. The slip is one step later, in the subtraction: B21 and B28 compare that level with a baseline that leaves the trend out. No note says the trend is meant to count as a benefit, and a model whose result is non-zero when the tax does not change cannot be what was meant. The proposed formulas compare like with like and leave rows 14 and 19 alone; with them a zero tax increase gives zero in every tab. Cells of the other three tabs are outside my unit and are listed because it is the same formula.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py. Demonstration, B17 set to 0 in each tab, workbook as it stands: Lebanon 50% B18 0.1565934066 -> 0, B19 0.2223148352 -> 0.2412, B21 4496.520148 -> -305.1045454, B28 34439313.03 -> -2336827.28; Mongolia 50% B19 0.1981134328 -> 0.2158, B21 3592.541974 -> 689.403513, B28 18297150.38 -> 3511196.205; Lebanon 75% B20 5886.464139 -> -305.1045454; Mongolia 75% B20 4070.273619 -> 689.403513. With the proposed formulas the same input gives B21 = 0 in both 50% tabs. Correction alone: Mongolia 50% B21 3592.541974 -> 2903.138461 (-19.2%), B57 38.63470472 -> 47.80922447 (+23.7%), B58 51.01984792 -> 63.13544724 (+23.7%), B62 691.4302542 -> 558.6842899; Mongolia 75% B56 34.10011496 -> 41.05357319 (+20.4%), B57 45.03160286 -> 54.21413405 (+20.4%); Lebanon 50% B21 4496.520148 -> 4801.624694 (+6.79%), B57 30.86760289 -> 28.90621554 (-6.35%), B58 51.4696078 -> 48.1991291 (-6.35%); Lebanon 75% B56 23.57897629 -> 22.41706511 (-4.93%), B57 39.31632353 -> 37.37891644 (-4.93%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

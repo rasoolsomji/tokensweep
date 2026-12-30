@@ -1,0 +1,122 @@
+{
+  "id": "cea-lebanon-50-tax-increase-b5-timing-inputs-unwired",
+  "snapshot": "04aefacff052",
+  "unit": "cea-lebanon-50-tax-increase-r0001-r0037",
+  "category": "other",
+  "cells": [
+    "CEA - Lebanon (50% tax increase!B5",
+    "CEA - Lebanon (50% tax increase!B6",
+    "CEA - Lebanon (50% tax increase!B9",
+    "CEA - Lebanon (50% tax increase!C33:AY33",
+    "CEA - Lebanon (50% tax increase!B34:AY36",
+    "CEA - Mongolia (50% tax increas!B5",
+    "CEA - Mongolia (50% tax increas!B6",
+    "CEA - Mongolia (50% tax increas!B9",
+    "CEA - Lebanon (75% tax)!B5",
+    "CEA - Lebanon (75% tax)!B6",
+    "CEA - Lebanon (75% tax)!B9",
+    "CEA - Mongolia (75% tax)!B5",
+    "CEA - Mongolia (75% tax)!B6",
+    "CEA - Mongolia (75% tax)!B9"
+  ],
+  "claim": "The three timing inputs do not drive the timeline: 'Charity years operating' (B5) and 'Stopping point if charity is unsuccessful' (B6) are read by no formula, and 'Time taken for campaign to be a success' (B9) is read only by the economic benefit row, because rows 33 to 36 are laid out by hand, column by column, for the values 7, 4 and 3.",
+  "evidence": [
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A5",
+      "value": "Charity years operating"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B5",
+      "value": 7
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A6",
+      "value": "Stopping point if charity is unsuccessful"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B6",
+      "value": 4
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!A9",
+      "value": "Time taken for campaign to be a success on average"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B9",
+      "value": 3
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!C33",
+      "formula": "=$B$4"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!F33",
+      "formula": "=$B$4*$B$20"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!I33",
+      "value": 0
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!D34",
+      "value": 0
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!E34",
+      "formula": "=$B$8*$B$20"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!D35",
+      "value": 0
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!E35",
+      "formula": "=$B$21"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!D36",
+      "value": 0
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!E37",
+      "formula": "=if(isnumber(E32), if(E32<=round($B$9-1,0), 0, $B$28*((1+$B$25)^E32)*$B$20), 0)"
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!F32",
+      "formula": "=$B$4*$B$19"
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!E33",
+      "formula": "=$B$8*$B$19"
+    }
+  ],
+  "expected": "Rows 33 to 36 should be formulas of the year in row 32 and of B5, B6 and B9, as the note on A33 describes them: full ongoing cost up to the stopping point, expected cost from then until the charity stops operating, nothing afterwards; government costs and health benefits only after the time to success.",
+  "proposed_fix": [
+    {
+      "cell": "CEA - Lebanon (50% tax increase!C33:AY33",
+      "formula": "=IF(C$32<=$B$6,$B$4,IF(C$32<=$B$5,$B$4*$B$20,0))"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B34:AY34",
+      "formula": "=IF(B$32<=$B$9,0,$B$8*$B$20)"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B35:AY35",
+      "formula": "=IF(B$32<=$B$9,0,$B$21)"
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B36:D36",
+      "formula": "=if(isnumber(B32), B35*($B$23*$B$29*(1+$B$25)^B32), 0)"
+    }
+  ],
+  "explanation": "Rows 5, 6 and 9 are inputs with descriptions that say what they are for: the charity operates for 7 years; 'if after 4 years it looks unlikely the charity will be successful, we assume they will end the operation. Costs after this point will therefore be incurred probabilistically'; the campaign takes 3 years to succeed. The note on A33 states the charity cost row as rules on those inputs: 'the charity ongoing cost if the year is less than that stopping point ...', 'the ongoing charity costs in expectation if the year is greater than the stopping point if the charity is unsuccessful and less than the year at which the charity stops operating'; the notes on A34 and A35 start 'if the year is after the year the regulation costs are expected to begin' and 'if the year is after the year at which the benefits will be felt'. The rows do not contain those rules. Row 33 is =$B$3 in year 1, =$B$4 in the three cells for years 2 to 4, =$B$4*$B$20 in the three cells for years 5 to 7 and a typed 0 in every later year. Rows 34, 35 and 36 are a typed 0 in years 1 to 3 and an unconditional formula from year 4. A search of the tab's formulas finds no reference to B5 or B6 at all, and B9 only in E37:AY37. So the layout agrees with the inputs today, and changing an input does nothing, or, for B9, moves the economic benefit while the government costs, the DALYs and the health benefit stay where they were. recalc.py confirms it: B6 = 2 and B5 = 10 change no cell of the tab; B9 = 5 changes only the discounted economic benefit (B46) and the two benefit-cost ratios, and leaves the cost per DALY untouched, although a campaign that takes two years longer plainly delays and reduces the DALYs. The same is true of the other three tabs, which have the same rows (one row higher in the 75% tabs: rows 32 to 35) and the same three inputs in B5, B6 and B9; AIM's road safety model on the same template is laid out the same way, so this is how the template was built and not a slip in copying it. I file it because these are the inputs a user would reach for to test the timing assumptions (the description of B9 calls it a best guess) and the model would return an unchanged cost per DALY without any sign that the input was ignored. The proposed formulas reproduce every current value of rows 33 to 36 exactly and follow the inputs when they change; they put the first cost and benefit in the year after B9, as the typed zeros do. For the 75% tabs the same formulas apply one row higher, with $B$19 and $B$20 in place of $B$20 and $B$21. Related, and filed separately as cea-lebanon-50-tax-increase-b37-reads-other-layout: the first three cells of row 37 carry references from another layout.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py, Lebanon 50% tab, watching B40 (discounted charity costs), B41, B44 (discounted DALYs), B46, B57:B58 (cost per DALY) and B62:B63. As the workbook stands: B6 = 2 and B5 = 10 change none of them; B9 = 5 changes only B46 81128221.87 -> 74451923.82, B62 710.5500765 -> 702.8358586 and B63 426.5348143 -> 421.9084061. With the proposed formulas and no input changed, all are unchanged. With the proposed formulas: B6 = 2 gives B40 865453.6478 -> 579602.1941, B57 30.86760289 -> 20.67231493 (-33%), B58 51.4696078 -> 41.27431984; B5 = 10 gives B40 -> 994252.3901, B57 -> 35.46138841 (+14.9%), B58 -> 56.06339331; B9 = 5 gives B41 577630.8694 -> 463940.9222, B44 28037.60469 -> 22519.2123 (-19.7%), B57 -> 38.43179043 (+24.5%), B58 -> 59.03379534 (+14.7%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
