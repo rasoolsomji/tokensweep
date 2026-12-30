@@ -1,0 +1,51 @@
+{
+  "unit": "sims-r0040-r0066",
+  "snapshot": "1c0fa3e8d347",
+  "completed": true,
+  "checked": "Read every row 40 to 66 in unit.py's grouped form (one line per formula pattern) and compared each with the same-numbered row of New CEA and of Inputs. Column B, the run without randomness: the fourteen lookups (rows 41, 43, 44, 45, 48, 49, 52, 54, 59 to 64) each read the same-numbered row of New CEA and match the country in $B$2 on New CEA's header row; I checked with trace.py --brief that the New CEA label on each of those rows is the same quantity as the Sims label. The eleven calculated rows (42, 46, 47, 50, 51, 53, 55, 56, 57, 65, 66) have the same formula as New CEA after adjusting the column, except that row 42 reads Sims row 9 where New CEA reads its row 12 (both 'Number of people reached'), and rows 56 and 57 read Sims rows 38, 4 and 28, whose labels I checked. With recalc.py I set Inputs!E2 to each of Malawi, Mozambique, Rwanda and Uganda in turn: Sims!B42, B51, B55, B57 and B66 came out equal to New CEA's column for that country to every printed digit (for example Malawi: B66 3.810393934 against New CEA!C66 3.810393934), and Inputs!E66 likewise. Columns G to SL, the 500 runs: unit.py shows exactly one pattern per row across all 500 columns, a copy of $B for the fixed inputs (rows 41, 43, 44, 45, 46, 48, 52, 54, 59 to 64), the same calculation as column B for the computed rows (42, 47, 50, 51, 53, 55, 56, 57, 65, 66), and for row 49 a uniform draw between Inputs E49-2(E49-D49) and E49+2(F49-E49), which with the stored 0.25, 0.5 and 0.75 is 0 to 1 and makes D49 and F49 the 25th and 75th percentiles their headers say. By a short read-only script over snapshot/cells I recomputed rows 42, 47, 50, 51, 53, 55, 56, 57, 65 and 66 from the stored values of their inputs in each of the 500 columns (no mismatch), confirmed that the fixed rows equal column B in every column, that all 500 stored draws of row 49 lie between 0.0009 and 0.9986, and that the percentiles Inputs reports from these rows (D55, F55, C66, D66, F66, G66) and the checks in Sims!C49:E49 equal the percentiles of the stored rows 55, 66 and 49 (for example the 5th and 95th percentiles of row 66 are 1.0358433594 and 5.4573923244 against Inputs!C66 1.035843359 and G66 5.457392324). Then ran unit.py --leads (no leads or findings on these rows) and read the coverage records of the neighbouring units (New CEA rows 40 to 86, Inputs, Sims rows 1 to 39).",
+  "not_checked": "The draw itself: recalc.py cannot redraw, so row 49 was judged by reading its formula and by the stored values only. The values the lookups return (the typed mortality inputs and adjustments in New CEA rows 41 to 64) belong to the New CEA unit and were not re-audited here. The spread in Inputs!H49 is a judgement.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Sims!A57",
+      "suspicion": "The label says 'Initial CE from consumption and child mortality' but row 56, which it divides, also holds spillovers and adult mortality (row 55 is child and adult).",
+      "why_dismissed": "The formula is right and the row above is labelled 'consumption and mortality benefits'. The same wording is in New CEA!A57 and Inputs!A57, and the audit of New CEA rows 40 to 86 already recorded it as merely imprecise; I agree."
+    },
+    {
+      "cells": "Sims!G44:SL45",
+      "suspicion": "Mechanical lead: the 500 copies of rows 44 and 45 are read by nothing, because row 46 in G:SL is =$B46 and not the column's own row 44 over row 45.",
+      "why_dismissed": "Rows 44 and 45 are fixed inputs that are the same in every run, so =$B46 and the column's own ratio are always equal; untidy, not wrong."
+    },
+    {
+      "cells": "Sims!B66, Sims!G66:SL66",
+      "suspicion": "Mechanical lead: the result row is read by nothing.",
+      "why_dismissed": "Inputs!C66, D66, F66 and G66 take percentiles of Sims!$G$66:$SL$66; the lead does not see range readers. B66 is the run without randomness, kept for comparison, and equals Inputs!E66 and New CEA!B66."
+    },
+    {
+      "cells": "Sims!G49:SL49",
+      "suspicion": "The draw for the internal validity adjustment runs from 0 to 1, so some runs remove nearly all of the mortality effect (the smallest stored draw is 0.0009) and none lets the trial's 45% stand in full.",
+      "why_dismissed": "It follows from the 50% spread typed in Inputs!H49 and the uniform design the README describes; a modelling choice. The bounds stay inside 0 to 1, unlike the spillover adjustments noted by the audit of rows 1 to 39."
+    },
+    {
+      "cells": "Sims!C41:F66",
+      "suspicion": "Mechanical lead: empty cells in C:F on every row but row 49.",
+      "why_dismissed": "Columns C to E are the average and quartile checks and are filled only on rows that are drawn; row 49 is the only drawn row in this unit. Column F is a spacer."
+    },
+    {
+      "cells": "Sims!B41:B64",
+      "suspicion": "The MATCH range 'New CEA'!B$2:F$2 has unanchored columns while the INDEX range is anchored ($B41:$F41).",
+      "why_dismissed": "These formulas sit only in column B; columns G to SL copy $B. Nothing is filled sideways, so the range cannot slide."
+    },
+    {
+      "cells": "Sims!G46:SL46",
+      "suspicion": "Number format differs from B46 (0.0% against 0%), and A47 spells mortality 'morality'.",
+      "why_dismissed": "Formatting and spelling, which the task excludes."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For a unit 500 columns wide, unit.py prints every stored value of every pattern, so the output was 52 KB and I had to cut each line to about 400 characters to read it. Printing the first few values and a count, or min, max and mean, for patterns longer than some width would make these units readable without a script. The mechanical lead 'calculated numbers that nothing else reads' listed Sims row 66 although Inputs!C66:G66 read it through a fully anchored range ($G$66:$SL$66); the reader search seems to miss that form. The coordinating session picked this unit for me and told me to skip reviews because the review picker had nothing left for this model.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
