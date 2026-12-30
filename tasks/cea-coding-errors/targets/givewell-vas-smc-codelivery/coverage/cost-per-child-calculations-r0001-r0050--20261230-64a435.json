@@ -1,0 +1,61 @@
+{
+  "unit": "cost-per-child-calculations-r0001-r0050",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "Read and recomputed every formula in the unit by hand: C3:D13 (target population times cost per child, with and without the capsule), B29 (weighted average of the three coverage figures, 0.7445, times 0.9), B34 to B38, the two blocks of cost shares (B41:B43 sum to 1 at 0.837, 0.063 and 0.1; B45:B47 at 0.9, 0 and 0.1) and the two grant totals in B49:B50 against the notes on A49 and A50 (Bauchi one year, Niger two; Bauchi one, Niger one). Checked the typed values against their notes: B17 (59%, note on C17), B18 (82.3%, note on C18), B25 (10%, note on C25), B26 (0, note on C26), the weights in B21:B23 (sum to 1). Ran whence.py on B3:B13, B17:B19, B32, B33 and B37: B19 (0.78) is the rounded Nigeria figure in the cited range of the coverage-survey workbook (sources/1WqNL0PEA4, 'Results Analysis (2015-2021)'!D328 = 0.7816); B37 (10%) rounds the 10.1% in the cited cells of the SMC model (sources/1fUZFe-pDv, 'Main CEA'!P13:X13 = 0.1011485); the populations and the two cost figures come from unpublished emails and match only the October 2023 version of this workbook. Compared the whole tab, formulas only, with the October 2023 version (sources/1FMx18d6pM): identical. Then followed every reader: searched snapshot/cells for the tab's name and checked each of the references in Inputs rows 8, 11, 12, 15, 18, 200, 236 and 237, Main CEA row 39 and LeverageFunging row 15, including that each of the eleven state columns of Inputs row 8 and Main CEA row 39 reads the row of this tab for the same state (S Bauchi row 3, T Kaduna 6, U Kano 8, V Kebbi 5, W Jigawa 9, X Niger 7, Y FCT 10, Z Plateau 13, AA Kogi 11, AB Oyo 12, AC Sokoto 4), and that total spending divided by cost per supplement reproduces target population times coverage for the states whose grant size is a plain link. Ran unit.py --leads at the end: no handoffs for these rows.",
+  "not_checked": "The typed target populations (B3:B13), the cost per child targeted (B32) and the cost per capsule (B33) cite unpublished emails from Malaria Consortium and could not be checked against a source. I did not open the two cited pilot papers; B17 and B18 were checked against the quotations in their notes only. Rows 51 to 60 of the tab are empty and outside the unit.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Cost per child calculations!B29",
+      "suspicion": "The two monitoring adjustments in B26:B27 are multiplied into coverage here and also reach Main CEA rows 114 and 115 through Inputs rows 236 and 237, so a non-zero value would count twice.",
+      "why_dismissed": "Real, and found independently, but already filed as cost-per-child-calculations-b29-monitoring-adjustments-applied-twice. I wrote a repeat-find review of it instead, with my own recalc."
+    },
+    {
+      "cells": "LeverageFunging!Y15:AA15",
+      "suspicion": "Three cells read the empty 'Cost per child calculations'!$B$54 where their neighbours read Inputs row 15 (10%).",
+      "why_dismissed": "Real, found independently while following what reads this tab, but already filed as leveragefunging-y15-reads-empty-cell. Repeat-find review written."
+    },
+    {
+      "cells": "Main CEA!R110:AC110",
+      "suspicion": "The double-treatment adjustment is read with a minus sign in the Nigerian columns only.",
+      "why_dismissed": "Real, noticed while reading how rows 114 and 115 enter row 121, but already filed as main-cea-r110-double-treatment-negated. Repeat-find review written."
+    },
+    {
+      "cells": "Inputs!R11, Inputs!R12, Inputs!R15, Inputs!R236, Inputs!R237",
+      "suspicion": "The Borno column of Inputs reads empty cells of this tab ($B$52, $B$53, $B$54 and $B$39), and Inputs!R18 reads B36 (cost without the in-kind share) where the other states read B38.",
+      "why_dismissed": "The README says column R (Borno) is left over from the wider model and no result in S to AC reads it; the references are stale but nothing depends on them. They do show where the reference in LeverageFunging!Y15:AA15 came from, which my review of that finding mentions."
+    },
+    {
+      "cells": "Cost per child calculations!B43, Cost per child calculations!B47",
+      "suspicion": "Mechanical lead: each reads row 37 although the other carries the same label.",
+      "why_dismissed": "Deliberate: the government's in-kind share is the same 10% in both blocks (capsules donated or not), and both read the one input."
+    },
+    {
+      "cells": "Cost per child calculations!C3:C13, Cost per child calculations!B41:B43, Cost per child calculations!B49:B50",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "The README says the 'donated' figures are an alternative and Inputs reads the 'not donated' block; B49:B50 are totals for the reader. The formulas are right as they stand."
+    },
+    {
+      "cells": "Cost per child calculations!B1",
+      "suspicion": "The header says 'Target population' and its note 'Population under 5', while VAS is given from 6 months and SMC from 3 months.",
+      "why_dismissed": "An imprecise label on figures supplied by the grantee; I cannot show the numbers are for a different age group than the programme targets."
+    },
+    {
+      "cells": "Cost per child calculations!B34, Cost per child calculations!C3:C13",
+      "suspicion": "Subtracting the cost of one capsule (B33) from the cost per child targeted assumes one capsule is bought per targeted child, whether or not the child is reached.",
+      "why_dismissed": "A modelling choice about procurement, consistent between B34 and C3:C13, and it affects only the unused 'donated' alternative."
+    },
+    {
+      "cells": "Inputs!X8",
+      "suspicion": "The Niger State grant size is one year of cost (D7) plus the 2025 top-up, while the note on A49 says the grant covers two years for Niger, and the children reached in Main CEA row 41 do not rise with the top-up.",
+      "why_dismissed": "Outside my unit and described in the README as the deliberate 2025 update; the model is for one year of the programme. Not a slip I can demonstrate."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "All three slips I reached from this unit were already filed by my own model, so the cycle adds three repeat-find reviews and no finding; the instructions call for the reviews, and I wrote them, but I ran pick.py --existing on two of the ranges before running unit.py --leads (to decide whether to keep digging), which is slightly earlier than TASK.md step 8 intends. I had already formed my view of each from the snapshot by then. compare.py cannot compare a tab with the same tab of a source workbook (it takes one target); a two-folder form would have replaced the diff of rows.py output I used to confirm the tab is unchanged since the 2023 version.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
