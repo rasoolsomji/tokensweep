@@ -1,0 +1,69 @@
+{
+  "id": "cea-health-a88-ratio-labels-reversed",
+  "snapshot": "5aed9aae4cba",
+  "unit": "cea-health-r0106-r0171",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA-Health!A88:A92"
+  ],
+  "claim": "The five labels in A88:A92 call the figures a 'Summer/winter pollution ratio', but each cell divides the larger winter figure by the smaller summer one (Delhi =196/71), and the adjustment in B94 is only right if the ratio is winter over summer.",
+  "evidence": [
+    {
+      "cell": "CEA-Health!A88",
+      "value": "Summer/winter pollution ratio - Delhi"
+    },
+    {
+      "cell": "CEA-Health!B88",
+      "formula": "=196/71"
+    },
+    {
+      "cell": "CEA-Health!A92",
+      "value": "Summer/winter pollution ratio - Hyderabad"
+    },
+    {
+      "cell": "CEA-Health!B92",
+      "formula": "=74/48"
+    },
+    {
+      "cell": "CEA-Health!E88",
+      "value": "https://smartairfilters.com/en/blog/india-winter-more-polluted-summer-pm25/"
+    },
+    {
+      "cell": "CEA-Health!B93",
+      "formula": "=AVERAGE(B88:B92)"
+    },
+    {
+      "cell": "CEA-Health!B93",
+      "value": 2.37121156
+    },
+    {
+      "cell": "CEA-Health!B94",
+      "formula": "=B93/(B93+1)"
+    },
+    {
+      "cell": "CEA-Health!B94",
+      "value": 0.7033707371
+    },
+    {
+      "cell": "CEA-Health!D94",
+      "value": "I.e., PM2.5 exposure during the 6 months of winter make up 70% of total annual PM2.5 exposure"
+    }
+  ],
+  "expected": "A88:A92 should read 'Winter/summer pollution ratio' for each city, which is what the cells hold and what B94 needs.",
+  "proposed_fix": [
+    {
+      "cell": "CEA-Health!A88",
+      "value": "Winter/summer pollution ratio - Delhi"
+    }
+  ],
+  "explanation": "Rows 88 to 92 give a seasonal ratio of PM2.5 for five Indian cities, each typed as one number over another: 196/71, 139/44, 91/38, 46/23 and 74/48. Every ratio is above 1, the note on the block (D87) says 'pollution in the winter is generally higher', and the address of the cited page ends 'india-winter-more-polluted-summer-pm25', so the numerator is the winter figure and the denominator the summer one. The labels say the opposite, 'Summer/winter pollution ratio'. The use made of the average settles which reading the model relies on: B94 is =B93/(B93+1), which for a ratio W/S is W/(W+S), the winter share of the year's exposure, and D94 describes the result that way ('exposure during the 6 months of winter make up 70% of total annual PM2.5 exposure'). If the cells held summer over winter, as labelled, the same formula would give the summer share and the 70% would be the wrong season's. So the numbers and the formula are right and the five labels are reversed. A reader who takes the label at its word reads Delhi's summers as 2.8 times as polluted as its winters, and cannot reconcile B94 with its description. I came to these rows from row 100 of my unit, which reads B96, the product of this adjustment; they lie in unit cea-health-r0062-r0105. Innocent reading considered: that 'Summer/winter' is meant as a loose name for a seasonal comparison and not as an order of division. The units cell says 'ratio' and the next step treats it as a quotient with winter on top, so the order matters to anyone checking B94.",
+  "impact": {
+    "size": "none",
+    "basis": "Only label text is wrong. recalc.py gives B88:B92 = 2.76056338, 3.159090909, 2.394736842, 2, 1.541666667, B93 = 2.37121156 and B94 = 0.7033707371, all consistent with winter over summer and with D94; relabelling A88:A92 cannot change CEA-Health!B313 (314.558381) or CEA-GHG!B321 (2.158609867)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

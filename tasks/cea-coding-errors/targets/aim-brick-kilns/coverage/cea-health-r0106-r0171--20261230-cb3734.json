@@ -1,0 +1,73 @@
+{
+  "unit": "cea-health-r0106-r0171",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Rows 107 to 115: recomputed B107, B111 and B115 by hand (0.7532 x the five-year discounted sum at 1.4% x the ten-year delay factor = 3.1806) and traced B107 back through B100, B96 and B105 to the inputs in rows 41 to 105. Rows 121 to 135: recomputed R1 cost, reach, impact and both cost-effectiveness rows. Rows 140 to 151: checked each formula against its label and the template notes, including the 'never' branch of B145. Rows 159 to 171: recomputed the scaling-period NPV three ways (year by year, the step rows 165 to 169, and the single formulas in B170 and B171) and checked the algebra of the sum of (a+kb)r^k. Followed every result downstream: B115 into rows 130, 196, 200 and 209; B124 into rows 129, 197 and 207; B140 to B142 into rows 171, 177, 202, 211, 220, 288, 289 and 310; and checked that the closed-form totals (B218, B219, B224) equal the timeline totals (B286, B292, B298). Compared the unit with the same rows of CEA-GHG: its rows 150 to 181 link to CEA-Health rows 140 to 171 with a constant offset of ten rows, and its own typed timing inputs agree where they should. Tested the typed judgement inputs the only way the workbook allows: with the variable cost removed (B27 = 1) recalc.py gives B313 = 165.9039859, exactly the pasted result in 'Country data'!L10, so the inputs of this unit (including the ten-year delay in B110) are the ones the authors' published scenario used. Ran unit.py --leads afterwards: no leads or findings on these rows.",
+  "not_checked": "The target has no sources folder, so no typed value was checked against a source; the judgement inputs (B109, B110, B121, B140 to B144) were checked against their descriptions and the template's suggested ranges only. The optional uncertainty columns I to L were read but not audited (see leads_dismissed). Rows outside the unit were read only as far as the unit's formulas reach them.",
+  "findings": [
+    "cea-health-a88-ratio-labels-reversed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-Health!K107, CEA-Health!K105",
+      "suspicion": "In the uncertainty column, K107 is =K100 where B107 is =B100*B105, so the simulated impact per kiln per year is 13.77 DALYs against 0.75 in column B (K111 is 56.5 against 3.18); K105 also leaves out the rebound factor that B105 applies.",
+      "why_dismissed": "Real differences from column B, but the column is the optional uncertainty section that the README describes as unused: K115, K124 and K128 to K131 are #REF!, so nothing computed from K107 reaches a result, and the hidden Uncertainty tab that reads K128:K131 holds pasted values. Not worth a finding while the section is broken; it would matter if the section were repaired."
+    },
+    {
+      "cells": "CEA-Health!B110",
+      "suspicion": "A ten-year delay before any health benefit looks large beside the description, which says some of the benefit is almost immediate; could be a typo for 1 or 0 (CEA-GHG uses 0 for its effects).",
+      "why_dismissed": "A judgement value, and not a later slip: the pasted result in 'Country data'!L10 reproduces exactly with B110 = 10. Health effects of air pollution lag where greenhouse gas effects do not, so the difference from CEA-GHG is deliberate."
+    },
+    {
+      "cells": "CEA-Health!A114:A115",
+      "suspicion": "The heading says 'Total impact per person per year' and the row label 'per kiln per year', but B115 is the discounted total over the five years of impact for one kiln trained, not a yearly figure.",
+      "why_dismissed": "Template wording that every model built on it carries; the unit cell says DALYs/kiln and the formulas downstream use it correctly as impact per kiln reached."
+    },
+    {
+      "cells": "CEA-Health!B146",
+      "suspicion": "The probability that the change happens anyway is taken over B141 years, the last year the charity runs if unsuccessful, which is an odd horizon.",
+      "why_dismissed": "Template design, stated in the label itself; B144 is 0 here so the row is 0."
+    },
+    {
+      "cells": "CEA-Health!B115, CEA-Health!B163:B164",
+      "suspicion": "Mechanical leads: references whose row labels do not match.",
+      "why_dismissed": "Each reads the quantity it needs: the single effect's discounted value as the total, and the first-year and at-scale fixed costs as the start and end of the scaling period."
+    },
+    {
+      "cells": "CEA-Health!L107:L131",
+      "suspicion": "Mechanical leads: midpoint formulas read empty cells and are read by nothing.",
+      "why_dismissed": "Part of the unused uncertainty section; the minimum and maximum columns were left blank for these rows."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA-Health!B96",
+      "note": "The seasonality factor B94 (70%) is applied to B85, the average of the top-down estimate (B62) and the bottom-up one (B82). The note on D87 gives the reason for the factor as studies that attribute a share of ambient pollution to kilns, which enters only the top-down estimate (B50); the bottom-up estimate is built from emissions and DALYs per kg and does not use those studies. Applying the factor to B62 alone (B96 = AVERAGE(B62*B94,B82)) gives 16.59 against 13.77 and moves CEA-Health!B313 from 314.56 to 261.03 (-17%). The note on D96 ('good to lean conservative anyway') may mean it was applied to both on purpose, so I did not file it."
+    },
+    {
+      "cells": "CEA-Health!B53:B57",
+      "note": "The kiln counts typed here for the five states (17,335, 6,048, 2,079, 2,071, 3,105) differ from the counts for the same states in 'Country data'!F10:F14 (11,684, 7,593, 4,565, 4,372, 3,917), both described as FCBTK plus zigzag kilns. Probably two sources; no formula in the workbook reads column F of Country data. Also B58 sums B52:B57, taking in the empty B52, which is harmless."
+    },
+    {
+      "cells": "CEA-Health!B80",
+      "note": "B80 divides the average SO2 reduction (B78) by the 11.5% relative reduction in B76 to get total SO2 DALYs, but the first of the two averaged estimates (B72, 450 kg, 'similar SO2 as PM2.5 emissions') is tied to the PM2.5 reduction, which row 67 puts at 9%. Not examined further."
+    },
+    {
+      "cells": "CEA-GHG!B133, CEA-GHG!B70, CEA-GHG!B87, CEA-GHG!B97, CEA-GHG!B119",
+      "note": "CEA-GHG links its probability, timing and fixed-cost inputs to CEA-Health but types its own copies of the kilns reached (500) and the years the impact lasts (5, four times). They equal CEA-Health!B121 and B109 today; changing the reach in one tab would leave the two models on different scales with the same costs."
+    },
+    {
+      "cells": "CEA-Health!AK285",
+      "note": "Template formula for the 'ongoing' column: the variable-cost term divides by the fixed-cost discount rate $B$159 where AK291 divides by $B$189. The two rates are equal here and the column is 0, so nothing changes; it would matter only with an ongoing period and a variable-cost rate different from 4%."
+    },
+    {
+      "cells": "Country data!H6:H9",
+      "note": "The population growth rate is empty for the four country-level rows (Bangladesh, India, Nepal, Pakistan), so choosing one of them in B4 gives a growth rate of 0 in CEA-Health!B187, against 0.48 to 3.2 in the state and province rows 10 to 24."
+    }
+  ],
+  "feedback": "For template-built models like this one, most rows of a unit are template formulas shared by every Ambitious Impact target; a note in the README naming the rows the authors actually filled in or changed would let an audit spend its time there. unit.py prints one mechanical lead per empty-cell reference in the unused uncertainty columns (25 lines here), which buries the few leads on column B.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
