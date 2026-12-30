@@ -1,0 +1,79 @@
+{
+  "id": "cost-conversions-k9-ethiopia-price-level-missing",
+  "snapshot": "4e8ac80051bb",
+  "unit": "costs-r0001-r0051",
+  "category": "other",
+  "cells": [
+    "Cost Conversions!K9:K10",
+    "Costs!P49:P50",
+    "Costs!P62",
+    "Costs!P60"
+  ],
+  "claim": "The price-level import for Ethiopia ('Cost Conversions'!K9) came back empty, so the conversion factor K10 is 0 and every Ethiopian cost scaled by it is zero: phone cost and phone bill per guide (Costs!P49:P50) and cost per call (P62, and so total call costs P60).",
+  "evidence": [
+    {
+      "cell": "Cost Conversions!K1",
+      "value": "Ethiopia"
+    },
+    {
+      "cell": "Cost Conversions!K9",
+      "value": ""
+    },
+    {
+      "cell": "Cost Conversions!J9",
+      "value": 0.2480960458
+    },
+    {
+      "cell": "Cost Conversions!K10",
+      "formula": "=K9/$B$9"
+    },
+    {
+      "cell": "Cost Conversions!K10",
+      "value": 0
+    },
+    {
+      "cell": "Costs!P49",
+      "formula": "=INDEX('Cost Conversions'!1:10, 10, MATCH(P$2, 'Cost Conversions'!1:1, 0))*$G$49"
+    },
+    {
+      "cell": "Costs!P49",
+      "value": 0
+    },
+    {
+      "cell": "Costs!P50",
+      "value": 0
+    },
+    {
+      "cell": "Costs!P62",
+      "value": 0
+    },
+    {
+      "cell": "Costs!P60",
+      "formula": "=$F$61*P62"
+    },
+    {
+      "cell": "Costs!P60",
+      "value": 0
+    },
+    {
+      "cell": "Costs!G49",
+      "value": 13.05528518
+    },
+    {
+      "cell": "Cost Conversions!K4",
+      "value": 0.390635184
+    }
+  ],
+  "expected": "'Cost Conversions'!K9 should hold Ethiopia's price level, as it does for the other ten countries, so that K10 is a positive ratio to India's and Ethiopia's phone and call costs are not zero.",
+  "proposed_fix": [],
+  "explanation": "Row 9 of 'Cost Conversions' imports a price level (PPP) for each country from another workbook by matching the country name in row 1, and row 10 divides it by India's to give the factor that Costs uses for costs that are not salaries: phone cost per guide (row 49), phone bill per guide (row 50) and cost per call (row 62). For ten countries the import returned a number between 0.125 and 0.49. For Ethiopia (column K) the stored result is empty: the lookup found no row for that name. K10 is =K9/$B$9, which turns the empty cell into 0, and Costs!P49, P50 and P62 multiply India's figure by that 0. So the model says that in Ethiopia a guide's phone and phone bill cost nothing and a call costs nothing; P60, total call costs, is 0 where the other countries have 5,011 to 19,626 dollars. Ethiopia is the cheapest country in the results (Results!P17 = 40.56 dollars per DALY against an average of 97.25), and part of that is this hole. This is not a judgement that Ethiopia needs no adjustment: the salary factors for the same column (K4 = 0.39, K6 = 0.46) are filled in, the note on A4 names only Malaysia, China and Tajikistan as special cases (they lack salary data and use the price level instead, the reverse situation), and nothing says Ethiopia's price level is unavailable or meant to be zero. I cannot supply the right figure because the imported workbook is not public, so I propose no value; the effect below is shown for two placeholders. Guide salaries (row 48) and the recruitment costs (rows 66 to 69) use the salary factor in row 4 and are not affected.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py, with two placeholder values because the true price level is in a workbook that is not public. 'Cost Conversions'!K10 set to =K4 (Ethiopia's salary factor, 0.39): Costs!P49 0 -> 5.099853731, P50 0 -> 15.29956119, P62 0 -> 0.02132625667, P60 0 -> 3774.858765, Costs!P3 594100.3008 -> 601247.3302, Results!P17 40.55651305 -> 41.0444081 (+1.2%), Results!P20 10.61688823 -> 10.74460945 (+1.2%), Results!F17 97.25096175 -> 97.29531584 (+0.05%). K10 set to 1 (India's level): Costs!P60 0 -> 9663.386502, Results!P17 -> 41.8054918 (+3.08%), Results!F17 -> 97.36450527 (+0.12%). Sized on the worst affected column, Ethiopia."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "costs-f61-calls-read-from-sessions-row",
+  "snapshot": "4e8ac80051bb",
+  "unit": "costs-r0001-r0051",
+  "category": "wrong-reference",
+  "cells": [
+    "Costs!F61"
+  ],
+  "claim": "Costs!F61, 'Number of calls conducted', reads Reach!F5, which is the total number of programme sessions completed (177,005), while the guide staffing in the same tab takes the number of calls from Reach!F11, 'Total number of calls completed by guides' (450,000); call costs are therefore charged on 39% of the calls the guides are hired to make.",
+  "evidence": [
+    {
+      "cell": "Costs!A61",
+      "value": "Number of calls conducted"
+    },
+    {
+      "cell": "Costs!F61",
+      "formula": "=Reach!F5"
+    },
+    {
+      "cell": "Costs!F61",
+      "value": 177005.2206
+    },
+    {
+      "cell": "Reach!A5",
+      "value": "Number of total sessions completed in the RCT"
+    },
+    {
+      "cell": "Reach!F5",
+      "formula": "=F6+F7*2+F8*3+F9*4+F10*5"
+    },
+    {
+      "cell": "Costs!A47",
+      "value": "Number of calls completed by guides at scale"
+    },
+    {
+      "cell": "Costs!F47",
+      "formula": "=Reach!F11"
+    },
+    {
+      "cell": "Costs!F47",
+      "value": 450000
+    },
+    {
+      "cell": "Reach!A11",
+      "value": "Total number of calls completed by guides"
+    },
+    {
+      "cell": "Reach!F11",
+      "formula": "=F12*F4"
+    },
+    {
+      "cell": "Costs!F42",
+      "formula": "=F47/F45"
+    },
+    {
+      "cell": "Costs!F46",
+      "formula": "=F45/4.5"
+    },
+    {
+      "cell": "Costs!G60",
+      "formula": "=$F$61*G62"
+    }
+  ],
+  "expected": "F61 should read the same count of calls as F47, Reach!F11, so that the calls that are paid for are the calls the guides make.",
+  "proposed_fix": [
+    {
+      "cell": "Costs!F61",
+      "formula": "=Reach!F11"
+    }
+  ],
+  "explanation": "The Costs tab needs the yearly number of guide calls twice. In section 2.1 it sizes the guide workforce: F47, 'Number of calls completed by guides at scale', reads Reach!F11 (100,000 people recruited times 4.5 calls each = 450,000), and F42 divides it by the calls one guide can make in a year. In section 2.3 it prices the calls themselves: F61, 'Number of calls conducted', with the description 'See Reach tab', is multiplied by the cost per call. F61 reads Reach!F5, whose label is 'Number of total sessions completed in the RCT' and whose formula counts completed programme sessions from the attrition data (people completing one session, plus twice those completing two, and so on): 177,005. So one tab holds two different answers to 'how many calls do guides make in a year', 450,000 for hiring guides and 177,005 for paying for the calls. The Reach tab has a row for calls, and it is row 11, not row 5; F46 shows the same 4.5 calls per participant was used on purpose for the guides. I therefore read F61 as pointing at the wrong Reach row and propose Reach!F11. I considered the opposite reading, that calls follow sessions completed and F47 is the cell that is wrong. Nothing in the workbook says a call happens only with a completed session, row 11 is the one labelled calls and sourced to Kaya Guides, and that reading would cut the guide workforce by 61%; but I cannot rule it out, which is why the confidence is medium, and its effect is given below because it is far larger. Either way the two cells should read the same row. The last term of the recruitment cost in row 65 also reads Reach!F5; that is filed separately as costs-g65-participant-cost-times-sessions because the quantity wanted there is people, not calls.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Costs!F61 set to =Reach!F11: Costs!F61 177005.2206 -> 450000, Costs!G60 9663.386502 -> 24567.20718, Results!F17 97.25096175 -> 98.19005536 (+0.97%), G17 92.78828277 -> 93.65257455 (+0.93%), K17 58.07794644 -> 58.99163682 (+1.57%, the largest), L17 88.68616818 -> 89.80391936 (+1.26%), P17 unchanged at 40.55651305 (Ethiopia's cost per call is zero, see cost-conversions-k9-ethiopia-price-level-missing). The opposite reading, Costs!F47 set to =Reach!F5: Costs!F42 244.6390818 -> 96.22754364 guides, Costs!G41 685728.1169 -> 269727.6813, Results!F17 97.25096175 -> 69.12434711 (-28.9%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

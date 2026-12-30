@@ -1,0 +1,44 @@
+{
+  "id": "costs-f56-ratio-14-described-as-15",
+  "snapshot": "4e8ac80051bb",
+  "unit": "costs-r0001-r0051",
+  "category": "transcription-error",
+  "cells": [
+    "Costs!F56"
+  ],
+  "claim": "Costs!F56, the supervisor to guide ratio, holds 14, while its own description in B56 says each supervisor can supervise 15 guides.",
+  "evidence": [
+    {
+      "cell": "Costs!A56",
+      "value": "Supervisor to Guide ratio"
+    },
+    {
+      "cell": "Costs!B56",
+      "value": "Each supervisor can supervise 15 guides"
+    },
+    {
+      "cell": "Costs!F56",
+      "value": 14
+    },
+    {
+      "cell": "Costs!F55",
+      "formula": "=F42/F56"
+    },
+    {
+      "cell": "Costs!G54",
+      "formula": "=$F$55*G57"
+    }
+  ],
+  "expected": "The value and its description should give the same number of guides per supervisor: either 15 in F56, or 14 in the description.",
+  "proposed_fix": [],
+  "explanation": "F56 is a typed input, sourced in D56 to an interview with Kaya Guides, and feeds the number of supervisors (F55 = F42/F56) and through it the supervisor cost in every country (row 54) and the supervisor term of the recruitment cost (row 65). The description beside it states the figure as 15; the cell holds 14. The two cannot both be what the interview said. The source is a conversation, not a workbook, so whence.py cannot settle which side is out of date (it reports 14 as too small a whole number to search for, and the only source snapshot is a life table), and nothing else in the workbook repeats the ratio. Following the task's rule for a value that contradicts its own note where the stale side cannot be identified, I file it with impact unknown and give the effect of the other reading. If 14 is right, only the description needs changing and no number moves.",
+  "impact": {
+    "size": "unknown",
+    "basis": "Which side is right cannot be told from the workbook. If the description is right, recalc.py with Costs!F56 = 15 gives: Costs!F55 17.47422013 -> 16.30927212, Costs!G54 67164.82239 -> 62687.16757 (-6.67%), Results!G17 92.78828277 -> 92.52616571 (-0.28%), Results!N17 188.6491538 -> 187.9929266 (-0.35%), Results!F17 97.25096175 -> 96.98375665 (-0.27%). If the value is right, nothing changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

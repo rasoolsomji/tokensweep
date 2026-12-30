@@ -1,0 +1,69 @@
+{
+  "id": "costs-g65-participant-cost-times-sessions",
+  "snapshot": "4e8ac80051bb",
+  "unit": "costs-r0001-r0051",
+  "category": "wrong-reference",
+  "cells": [
+    "Costs!G65:Q65"
+  ],
+  "claim": "The last term of the recruitment cost, Costs!G65:Q65, multiplies the recruitment cost per participant (row 69) by Reach!$F$5, the number of sessions completed (177,005), where the number of people recruited per year is Reach!F4 (100,000).",
+  "evidence": [
+    {
+      "cell": "Costs!A65",
+      "value": "Total recruitment costs"
+    },
+    {
+      "cell": "Costs!G65",
+      "formula": "=(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$5)"
+    },
+    {
+      "cell": "Costs!A69",
+      "value": "Cost per participant"
+    },
+    {
+      "cell": "Costs!G69",
+      "formula": "=0.67*'Assumptions & Guidance'!B80"
+    },
+    {
+      "cell": "Reach!A5",
+      "value": "Number of total sessions completed in the RCT"
+    },
+    {
+      "cell": "Reach!F5",
+      "value": 177005.2206
+    },
+    {
+      "cell": "Reach!A4",
+      "value": "Number of people recruited per year, at scale"
+    },
+    {
+      "cell": "Reach!F4",
+      "value": 100000
+    },
+    {
+      "cell": "Effects!G75",
+      "formula": "=G67*Reach!$F$4"
+    },
+    {
+      "cell": "Effects!G77",
+      "formula": "=G69*Reach!$F$4"
+    }
+  ],
+  "expected": "The participant term should multiply the cost per participant by the number of participants recruited, Reach!$F$4, the same count the Effects tab multiplies the benefit per person by.",
+  "proposed_fix": [
+    {
+      "cell": "Costs!G65:Q65",
+      "formula": "=(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$4)"
+    }
+  ],
+  "explanation": "Row 65 adds four recruitment costs, each a cost per head times a head count: cost per staff member times the number of other staff (F20), cost per guide times the number of guides (F42), cost per supervisor times the number of supervisors (F55), and cost per participant times Reach!$F$5. The first three counts are counts of the thing named in the cost. The fourth is not: Reach!F5 is labelled 'Number of total sessions completed in the RCT' and is computed as people completing one session, plus twice those completing two, up to five times those completing five. It is a count of sessions, 1.77 for each person recruited. The number of participants is the row above it, Reach!F4, 'Number of people recruited per year, at scale' (100,000), and that is the count the model uses on the benefit side: Effects rows 75 to 80 multiply the benefit per person by Reach!$F$4. So each recruited person is counted once for benefits and 1.77 times for the cost of recruiting them. A recruitment cost is incurred once per person, however many sessions the person goes on to complete, and row 69 is labelled and sourced as a cost per participant ($0.67 from Kaya Guides' CEA), not per session. I looked for a reading in which sessions are the right multiplier (a cost that recurs each session) and found nothing in the labels or descriptions to support it. The participant term is by far the largest of the four (for India about 113,500 of the 121,900 dollars), so with the right count the recruitment total is about 40% lower. Costs!F61 also reads Reach!F5 for a count of calls; that is filed separately as costs-f61-calls-read-from-sessions-row, since the row wanted there is a different one.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Costs!G65:Q65 set to =(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$4), filled across: Costs!G65 121934.5123 -> 72552.70684 (-40.5%), Costs!G3 1304627.534 -> 1264362.958 (-3.09%), Results!F17 97.25096175 -> 94.230485 (-3.11%), G17 92.78828277 -> 89.92456822 (-3.09%), I17 187.6757853 -> 181.5386419 (-3.27%, the largest), N17 188.6491538 -> 182.4925231 (-3.26%), P17 40.55651305 -> 39.48278247 (-2.65%, the smallest)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
