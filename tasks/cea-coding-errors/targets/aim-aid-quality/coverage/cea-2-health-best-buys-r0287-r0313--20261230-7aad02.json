@@ -1,0 +1,81 @@
+{
+  "unit": "cea-2-health-best-buys-r0287-r0313",
+  "snapshot": "d2c8272ddb8f",
+  "completed": true,
+  "checked": "Read every row of the unit. Only rows 300 to 302 (Australia's interim result 2) hold a live result; rows 288 to 299 and 304 to 313 are the template's R3 to R6 results over a timeline the authors left unfilled (all zeros and #DIV/0!), as the README and the note in A142 say. For B302 I traced every reference with trace.py and read each one back to typed inputs: B26 (B12, B14, B15 and 'NEW median salaries'!F189, the United States row), B48 (B39 from B36:B37, and B47 = 'Australia Health Funding'!B110, whose AVERAGE covers B2:B109, the whole list), B130 (B128 = 'Australia Health Funding'!B24, the grant named in A127, and the typed B129), B108 and B114 (B112, B109). Recomputed B302 by hand (60.38) and B301 as its reciprocal. Compared B302 with the two other countries' results on the tab (B137, B140), with the six R2 formulas of CEA 1 and CEA 3, and with the template's R2 in aim-kangaroo-care and aim-battery-recycling. Checked the six funding tabs' average formulas and ranges, that the three linked comparison grants land on the rows their paragraphs name, and that the typed New Zealand grant (2,119,264) is row 251 of 'NZ Health Funding'. Ran trace.py --brief on rows 288 to 313 to confirm each template formula lands on the row its label calls for (NPV costs 272 and 278, NPV impact 284, probability of success 108, government cost rows 217, 245 and 253), and compared them with the same template rows of CEA 1 (rows 289 to 314): the same formulas with the rows shifted, apart from the Australia block that CEA 2 puts in rows 300 to 302. Then pulled main and ran unit.py --leads and pick.py --existing: nothing was filed or handed off for this target.",
+  "not_checked": "The typed cost-effectiveness inputs behind the result (B36 and B37 from the old SMS vaccine reminder CEA, B129 from a health security workbook) cite workbooks that are not public, so they were not checked. I did not audit the pasted grant lists beyond the rows the model reads, nor the NZ rows of the tab beyond comparing formulas. The unfilled timeline (rows 144 to 286) was read only as far as the rows my unit's template formulas read.",
+  "findings": [
+    "cea-2-health-best-buys-d128-comparison-grant-descriptions-copied",
+    "cea-2-health-best-buys-a142-note-names-structured-pedagogy"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA 2 - Health best buys!B137, CEA 2 - Health best buys!B140, CEA 2 - Health best buys!B302",
+      "suspicion": "The three countries' results are built differently: New Zealand divides the template's R1 cost and impact (B98, B100), Sweden and Australia divide B26 and the DALY rows directly.",
+      "why_dismissed": "B98 is B26 plus variable cost times reach, and B100 is B82 = B42; the model has no variable costs or reach (the README says so), so the two forms are the same number. Setting a variable cost and reach (B18 = 1, B89 = 1000, B90 = 1) moves B137 by +0.137% and leaves B140 and B302 unchanged, but those rows are placeholders the authors do not use, so this is untidy and not a slip. CEA 1 has the same mix (its Sweden result reads B95)."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B288:B299, CEA 2 - Health best buys!B304:B313",
+      "suspicion": "The R3 to R6 results show #DIV/0! or 0.",
+      "why_dismissed": "They read the unfilled timeline (rows 261 to 284), which the authors say in A142 they chose not to complete. The formulas are the template's and match CEA 1 cell for cell."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B289, CEA 2 - Health best buys!B272, CEA 2 - Health best buys!B278, CEA 2 - Health best buys!B284",
+      "suspicion": "The template's totals over the timeline use different end columns: B272 sums to AK, B278 and B284 to AG, and B289 sums row 269 to AG, while the rows are filled to AK. In filled models on this template (aim-kangaroo-care, aim-battery-recycling) the same mixed ranges have been filed as latent range errors.",
+      "why_dismissed": "Here every cell of those rows is zero and the authors state the section is deliberately not used, so there is no input they would plausibly change that makes the ranges matter. Recorded for the maintainer in case template slips in an unused section are wanted."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!A300:C302",
+      "suspicion": "Australia's interim result 2 sits in rows 300 to 302, inside the template's final-result section and over the row that in CEA 1 holds the heading 'Result 5 – cost effectiveness, inc. costs to government and other actors', instead of next to New Zealand's and Sweden's in rows 135 to 140.",
+      "why_dismissed": "Layout only. The formula is the same construction as Sweden's and reads Australia's own rows; nothing reads the overwritten heading."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B26",
+      "suspicion": "'Total fixed costs' under 'TOTAL CHARITY COSTS WHEN AT SCALE' is B12+B14+B15 (first-year cost plus two upfront costs) and leaves out the ongoing annual fixed cost B13, while the uncertainty column K26 still holds the template's =K13.",
+      "why_dismissed": "A deliberate change of the template for a one-off campaign that moves one grant: all three tabs do it (CEA 3 with B12+B14), and column K is the optional uncertainty section that no result reads."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B48, CEA 2 - Health best buys!B130",
+      "suspicion": "The new programme's DALYs are computed on the average grant (5.53 million) and the displaced grant's on its own amount (5.03 million), so the subtraction compares grants of different size.",
+      "why_dismissed": "Stated in A127: the comparison grant is chosen as one 'of similar size'. A modelling choice, the same in every block."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B114",
+      "suspicion": "The counterfactual factor in the result is the chance the change happens anyway within B109 years, where B109 is 'Last year charity runs if unsuccessful' (2), a row labelled 'In case useful'.",
+      "why_dismissed": "The template's own R2 uses the same cell in the sister models (aim-kangaroo-care B118 reads its B111), so it is the template's design."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!C289:C313",
+      "suspicion": "Mechanical lead: unit cells read B6 under a different row label, and show '[DALY]' and '[person]' in square brackets.",
+      "why_dismissed": "They build unit text from the beneficiary and impact names in B5 and B6, which the authors left as the template's bracketed placeholders. Formatting only."
+    },
+    {
+      "cells": "Australia Health Funding!B106:B109",
+      "suspicion": "The average grant includes four negative amounts (refunds).",
+      "why_dismissed": "Pasted data as published; the Sweden lists have negative rows too and all six averages cover their whole list."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA 3 - Cash!B95",
+      "note": "Probability of success is 0.2 in the cash tab but 0.15 in CEA 1!B105 and CEA 2!B108, for the same campaign with the same description and source. The descriptions in CEA 1 and CEA 2 end '[downward adjustment in 2026]' and '[Downward adjustment in 2025]'; CEA 3!D95 lacks that addition, which suggests the revision was made in two tabs and missed in the third. With 0.15, CEA 3!B113 goes from 1610.656808 to 2147.542411 (+33.3%, recalc.py). I could not show the difference is unintended (the cash scenario might be judged easier), so it is not filed."
+    },
+    {
+      "cells": "CEA 3 - Cash!A38",
+      "note": "Label reads 'Cost-effectiveness of cash - DALYs/$100' while the unit cell C38 and the formula =B37/(B35/1000) are per $1,000. A typing slip in a label; not filed."
+    },
+    {
+      "cells": "CEA 3 - Cash!B42",
+      "note": "The template row '[Discounted effect size]' is =#REF!*(1+B40)*(1+B41). I did not check whether anything live reads it (R1 impact reads B73)."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!AK271",
+      "note": "In the unfilled timeline, the terminal-value cell divides the variable-cost term by the fixed-cost discount rate ($B$145) where AK277 divides by $B$175. Template formula in an unused section; see the dismissed lead on ranges."
+    }
+  ],
+  "feedback": "This unit was almost entirely unfilled template rows: the picker counts their formulas, so a unit can look substantial and hold one live cell. A flag on units whose formula cells all evaluate to 0 or an error would help agents budget their time. tools/lookup.py did not find rows by a typed number ('2672672', '2119264') although the cells hold exactly those values; it seems to match text cells only, which is worth a line in TASK.md. A choice the instructions left to me: the two findings are about description and source cells in tabs outside my unit (CEA 1, CEA 3) as well as my own tab; I filed them under my unit because I reached them by following my unit's one live result and by the sister-tab comparison the task asks for, and kept the unsettled value question (CEA 3!B95) as a handoff.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
