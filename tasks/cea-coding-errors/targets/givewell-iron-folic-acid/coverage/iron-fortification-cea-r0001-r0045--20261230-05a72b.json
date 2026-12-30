@@ -1,0 +1,68 @@
+{
+  "unit": "iron-fortification-cea-r0001-r0045",
+  "snapshot": "c2702c7b210b",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and traced each formula. Rows 14, 18 and 21: found the pasted GBD rows each FILTER selects with a read-only script (matching without regard to letter case, as the spreadsheet does) and recomputed the values for India, Bihar and Uttar Pradesh; each filter returns exactly one row and the stored values agree (1272.0174, 1464.9333, 1335.5298; 0.6923, 0.6819, 0.6907; 0.3671). Checked that the location argument D1 slides to E1 and F1 as it should. Row 19: read 'Iron fortification trials' rows 1 to 13 and confirmed M13 is the average over all seven trials weighted by GiveWell's meta-analysis weights. Rows 20, 22, 26, 28, 33, 35, 36, 38, 43, 45: recomputed by hand and checked the direction of each adjustment. Typed inputs: ran whence.py on D8, D15, D23:D25, D27, D29:D32, D41:D42. D8 matches the five-year cost per person in the Fortify Health model (sources/15h60n8jDS, 'Annual cost per person'!B17 = 0.4262, rounded); D24, D25 and D27 match the inflammation index workbook (sources/1cP3p100N3) at full precision; D30 matches 'Summary'!B4 of the bioavailability workbook (sources/13Lh9ZjRi6, 0.4011, rounded); D15, D41, D42 and D44 agree with their notes. Followed the results downstream: listed every formula in other tabs that reads this tab, checked that 'Iron supplementation CEA' rows 39 and 40 read rows 54 and 35 in the matching columns, read rows 46 to 56 of this tab, and checked the first 18 rows of the hidden short version against the rows they copy. Compared rows 23 to 28 with the same block in 'Iron supplementation CEA' and in the rice fortification model. Then ran unit.py --leads (no leads or findings on these rows) and pick.py --existing.",
+  "not_checked": "Typed judgement values sourced 'GW estimate' or to documents that are not public (D23, D29, D31, D32, D37) were checked against their notes only. The Niemesh 2015 figures (D41, D42, D44) were checked against the quotations in the notes, not the paper. I did not audit the cells behind 'Iron fortification trials'!M3:M12 or the inflammation index workbook beyond reading the formulas of the cells the unit's values were copied from.",
+  "findings": [
+    "iron-fortification-cea-b23-note-says-1-5x",
+    "iron-fortification-cea-b26-notes-describe-under-15-index"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Iron fortification CEA!D27:F27",
+      "suspicion": "Mechanical lead: a number typed inside a formula (=40.5714139225394%) in a row tagged 'supp', while this workbook's own trials tab computes a different study rating (Q8 = 0.110) that nothing reads.",
+      "why_dismissed": "whence.py matches the value at full precision to the cited inflammation index workbook ('Inflammation index fortificatio'!M10), and the programme ratings in rows 24 and 25 come from the same workbook, so the three are on one footing. The trials tab's columns O to R are the older Petry-based ratings. The value is a faithful copy; only its note is stale (filed)."
+    },
+    {
+      "cells": "Iron fortification CEA!D27:F27",
+      "suspicion": "In the cited inflammation index workbook the Cameroon trial (Tetanye et al.) takes its water and sanitation figures from Nigeria, India takes drinking water from its sanitation column, and Pakistan and Sri Lanka take sanitation from drinking water: a possible lookup on the wrong key behind the copied 40.6%.",
+      "why_dismissed": "Each substitution is where the pasted WHO table says 'No data' for the country and year (Cameroon 2017 both indicators, India 2007 drinking water, Pakistan 2017 and Sri Lanka 2000 sanitation), so these are deliberate proxies, though the workbook's Notes column does not say so."
+    },
+    {
+      "cells": "Iron fortification CEA!D8:F8",
+      "suspicion": "The cost per person copies the Fortify Health model's unadjusted five-year figure (0.4262) and not the figure after that model's 5% adjustment for slower growth (0.4475).",
+      "why_dismissed": "The note says which figure was taken (the longer-run estimate); leaving out a Fortify Health-specific growth adjustment is a choice, not a slip."
+    },
+    {
+      "cells": "Iron fortification CEA!D21:F21",
+      "suspicion": "The share of beneficiaries under 20 has no location filter, so Bihar and Uttar Pradesh use India's share; and the label credits the 'GBD 2021 estimates' sheet although the table is GBD 2019 population.",
+      "why_dismissed": "The population table holds India only, the tab is named 'GBD 2021 estimates', and the row weights two ratings that are themselves national. Not a mechanical error."
+    },
+    {
+      "cells": "Iron fortification CEA!D14:F14, Iron fortification CEA!D18:F18",
+      "suspicion": "The FILTER criteria are spelled 'All ages' while the table says 'All Ages', and there is no year criterion, so a filter could return nothing or several rows.",
+      "why_dismissed": "The spreadsheet compares text without regard to case, the table holds 2021 only, and each filter matches exactly one row; the stored values equal the rows I found by hand."
+    },
+    {
+      "cells": "Iron fortification CEA!E38:F38",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Rows 55 onwards are built for the India column only and lead to the hidden short version; the state columns of this tab matter only through rows 35 and 54, which the main model reads."
+    },
+    {
+      "cells": "Iron fortification CEA!D19:F19",
+      "suspicion": "Mechanical lead: the row reads a cell labelled 'Weighted average', and the source column says 'GBD 2021 estimates sheet'.",
+      "why_dismissed": "M13 of the trials tab is the weighted average of the right column (share of anaemia YLDs due to dietary iron deficiency) over all seven trials."
+    },
+    {
+      "cells": "Simple iron fortification CEA!B12",
+      "suspicion": "The hidden short version types 2.3 units per YLD where its other inputs link to 'Iron fortification CEA' (D37 holds the same 2.3).",
+      "why_dismissed": "Equal today, in a hidden tab that no visible tab reads and that has no units; too slight to file."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Iron supplementation CEA!B25:B26",
+      "note": "The notes on these two rows use the same under-15 wording as the fortification notes filed here (iron-fortification-cea-b26-notes-describe-under-15-index), over a typed 0.2222 that is the cited analysis's India 'Under 20' rating. In the rice fortification target the corresponding study rating (0.511) was filed as not found in the cited analysis (iron-supplementation-cea-d25-study-inflammation-rating there); D26 here holds the same 0.511 and deserves the same check with whence.py."
+    },
+    {
+      "cells": "Iron supplementation CEA!D40:F40",
+      "note": "The ratio divides the supplementation effect for under-20s by the fortification effect for all ages ('Iron fortification CEA'!D35:F35, built on all-ages YLD shares and an all-ages inflammation rating). I read it as a deliberate approximation, but whoever audits these rows may want to confirm that the mix of age bases is intended."
+    }
+  ],
+  "feedback": "The same note text often sits in several workbooks that share a tab (here the rice fortification target). pick.py --existing only looks inside one target, so I searched the sister target by hand to see how the same slip had been treated there; a pointer in the README to findings filed on shared tabs in sister targets would save that. A choice the instructions left to me: for the 1.5x note I filed label-mismatch with impact none and not transcription-error with impact unknown, because the fuller copy of the note in the rice model states the resulting adjustment (-0.2%), which only the 20% value produces; I give the effect of the other reading in the finding all the same.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
