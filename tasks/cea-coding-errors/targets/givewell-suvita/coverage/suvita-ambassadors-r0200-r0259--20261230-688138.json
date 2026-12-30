@@ -1,0 +1,63 @@
+{
+  "unit": "suvita-ambassadors-r0200-r0259",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and the rest of the section it belongs to (rows 160 to 300 of the tab), with the cost rows 18 to 33 it reads. Row 200: checked that the sum covers all fifteen adjustment rows 184 to 198 and recomputed it (0.168). Rows 204 to 207: traced to rows 172, 33 and the GiveDirectly lookup. Rows 212 to 259: checked each formula against its label and its scenario (212 to 214 read the donation, government and Gavi spending; 237 reads the upstream spending; 245 and 246 the negatives of rows 213 and 214; each of rows 250 to 259 multiplies its own scenario's spending row by the value per dollar in row 205), that the three scenario probabilities sum to 1, and followed the block on through rows 261 to 291 (counterfactual value, net units, the weighted result and the final multiple). Compared the whole block formula by formula with the same rows of the SMS tab one row lower (compare.py on rows 200 to 300 against 201 to 301: the formulas agree) and with the New Incentives tab it was built from in sources/1OnKTKE8x2 (rows 265 to 362: the same formulas at other addresses, apart from the Gavi value noted below). Ran whence.py on the typed Gavi value B223. Listed every formula in other tabs that reads this tab (Overall summary!B5 reads B290:C290; the simple version reads rows 22, 27, 18, 58, 66, 73, 144, 145, 166, 200 and 291, each the row its label names). Recomputed rows 295 and 297 by hand. Then pulled main and ran unit.py --leads and pick.py --existing.",
+  "not_checked": "The typed government and Gavi costs per immunisation in rows 24 and 25 cite a workbook that is not public. I did not audit rows 34 to 159 of the tab, or the Supplemental intervention-level tab beyond columns A, C, D, M and N of rows 85 to 139. The typed scenario probabilities (10%, 0, 90%) are judgement values identical to the New Incentives model's; I checked only that they sum to 1.",
+  "findings": [
+    "suvita-ambassadors-b297-cost-sum-includes-infant-counts",
+    "suvita-ambassadors-b295-reads-new-incentives-block"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Suvita - Ambassadors !B223:C223",
+      "suspicion": "The counterfactual value of Gavi spending is a typed 0.007, while the New Incentives model reads 'Value of counterfactual spendin'!B46 and that cell in this workbook holds 0.0177 (=B44, the Global Fund value) and is read by nothing.",
+      "why_dismissed": "Deliberate and noted: the note on A223 links GiveWell's write-up of the Gavi value, and 0.007 is what 'Value of counterfactual spendin'!B46 holds in GiveWell's 2023 analysis (sources/1OnKTKE8x2, a typed 0.007 with the same link). This workbook's copy of that tab is an older version, so the typed value is the current one and the unread B46 is the stale side. Using 0.0177 would be wrong, not right."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B231:C233",
+      "suspicion": "Mechanical lead: the 'fraction of the program that would still happen' inputs are read by no formula.",
+      "why_dismissed": "The same three rows are typed and unread in GiveWell's New Incentives model (rows 296 to 298 there); the spending changes in rows 237 to 246 are written out by hand for each scenario and agree with the fractions as typed (1, 0, 0). Changing a fraction would not move the result, which is a property of GiveWell's template, not a slip made here; not filed."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B215:C215, Suvita - Ambassadors !B219:C219",
+      "suspicion": "Mechanical lead: total expenditure and downstream expenditure are computed but read by nothing.",
+      "why_dismissed": "Reader totals. Row 215 equals row 33, and rows 245 and 246 read the two components of row 219 directly."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B280:C282",
+      "suspicion": "=(B$27/B33)*B$204-B275 anchors rows 27 and 204 but not row 33, so a fill down would slide the total cost reference.",
+      "why_dismissed": "All three rows read B33 as written; the mixed anchoring is harmless and is the same in the New Incentives model."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B212:C214",
+      "suspicion": "Bihar and Maharashtra show identical expenditure in every row.",
+      "why_dismissed": "By construction: B27 and C27 each take half of the same typed total (=847070.642070429/2), and the note on Overall summary!B5 says the split between the two states is not known."
+    },
+    {
+      "cells": "Suvita - Ambassadors !A209",
+      "suspicion": "The note on the section heading lists the Global Fund and drug-donating pharmaceutical companies as the other actors, neither of which appears in this model (the actors are government and Gavi).",
+      "why_dismissed": "Generic text carried in every GiveWell model's leverage section, the New Incentives model included; it describes the method in general and misleads no one about a number."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B198:C198",
+      "suspicion": "The timeliness adjustment in the sum of row 200 is looked up with the code NI.",
+      "why_dismissed": "Already filed as suvita-sms-b198-lookups-keyed-to-new-incentives, which names this tab's cells. I knew of that finding before starting, so I did not write a repeat-find review of it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Value of counterfactual spendin!B46",
+      "note": "In this workbook the cell labelled 'Counterfactual value of Gavi spending' is =B44 (0.0177, 'assumed to be same as Global Fund spending') and is read by nothing; the model tabs type 0.007, the value the same cell holds in GiveWell's 2023 analysis. A stale unread cell with a superseded description; whoever audits that tab may want to file it as a label or stale-value slip with impact none."
+    },
+    {
+      "cells": "Suvita - SMS!A229, Suvita - Ambassadors !A228",
+      "note": "The note on scenario 3 still ends 'So New Incentive's funding leverages all other actors' funding.' Same leftover as the labels in suvita-sms-a147-headings-name-new-incentives; mentioned in my review of that finding, not filed separately."
+    }
+  ],
+  "feedback": "Both findings are in cells below my unit (rows 295 and 297, and their SMS counterparts), reached by reading the leverage section to its end; the unit's own rows are clean. Two choices the instructions left to me. (1) Impact size for a result that the README lists under 'Output cells' but that the recalc watch list (Overall summary!B3:B8) does not include: I sized both findings on the cost per life saved rows themselves (large) and said in each basis that the multiples do not move. (2) The slip in suvita-ambassadors-b297-cost-sum-includes-infant-counts comes from GiveWell's New Incentives model ('New Incentives'!B362 in sources/1OnKTKE8x2 sums across five non-dollar rows, adding about 6% there). I filed it here for this workbook's cells only; if the New Incentives model is a target of its own, its cost per life saved row deserves the same check.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

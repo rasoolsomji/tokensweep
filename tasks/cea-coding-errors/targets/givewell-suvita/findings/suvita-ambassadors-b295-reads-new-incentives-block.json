@@ -1,0 +1,139 @@
+{
+  "id": "suvita-ambassadors-b295-reads-new-incentives-block",
+  "snapshot": "5fea61ebb33d",
+  "unit": "suvita-ambassadors-r0200-r0259",
+  "category": "wrong-reference",
+  "cells": [
+    "Suvita - Ambassadors !B295:C295",
+    "Suvita - SMS!B296:D296"
+  ],
+  "claim": "The supplemental adjustments that bear on cost per life saved are summed from rows 90 to 109 of 'Supplemental intervention-level', which is the New Incentives block, not from Suvita's own block in rows 112 to 129, so both tabs use New Incentives' 6.1% where Suvita's flagged adjustments, as applied in rows 184 to 198, come to 4.1% for ambassadors, 26.6% for SMS in Bihar and 44.6% for SMS in Maharashtra.",
+  "evidence": [
+    {
+      "cell": "Suvita - Ambassadors !A295",
+      "value": "Supplemental intervention-level adjustments that impact cost per life saved"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B295",
+      "formula": "=sumif('Supplemental intervention-level'!$N$90:$N$109,\"Yes\",'Supplemental intervention-level'!$M$90:$M$109)"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B295",
+      "value": 0.061
+    },
+    {
+      "cell": "Suvita - SMS!D296",
+      "formula": "=sumif('Supplemental intervention-level'!$N$90:$N$109,\"Yes\",'Supplemental intervention-level'!$M$90:$M$109)"
+    },
+    {
+      "cell": "Supplemental intervention-level!C89",
+      "value": "New Incentives"
+    },
+    {
+      "cell": "Supplemental intervention-level!A90",
+      "value": "NI"
+    },
+    {
+      "cell": "Supplemental intervention-level!A109",
+      "value": "NI"
+    },
+    {
+      "cell": "Supplemental intervention-level!C111",
+      "value": "Suvita"
+    },
+    {
+      "cell": "Supplemental intervention-level!A112",
+      "value": "SU"
+    },
+    {
+      "cell": "Supplemental intervention-level!A129",
+      "value": "SU"
+    },
+    {
+      "cell": "Supplemental intervention-level!N18",
+      "value": "Impacts cost per life saved estimates? (if excluded)"
+    },
+    {
+      "cell": "Supplemental intervention-level!C95",
+      "value": "Herd immunity"
+    },
+    {
+      "cell": "Supplemental intervention-level!M95",
+      "value": 0.125
+    },
+    {
+      "cell": "Supplemental intervention-level!M118",
+      "value": 0
+    },
+    {
+      "cell": "Supplemental intervention-level!M102",
+      "value": -0.175
+    },
+    {
+      "cell": "Supplemental intervention-level!M125",
+      "value": -0.07
+    },
+    {
+      "cell": "Supplemental intervention-level!C116",
+      "value": "Benefits of SMS reminders for breastfeeding"
+    },
+    {
+      "cell": "Supplemental intervention-level!N116",
+      "value": "Yes"
+    },
+    {
+      "cell": "Supplemental intervention-level!M116",
+      "value": 0.225
+    },
+    {
+      "cell": "Supplemental intervention-level!N117",
+      "value": "Yes"
+    },
+    {
+      "cell": "Supplemental intervention-level!M117",
+      "value": 0.18
+    },
+    {
+      "cell": "Suvita - SMS!D185",
+      "value": 0.225
+    },
+    {
+      "cell": "Suvita - SMS!D186",
+      "value": 0.18
+    },
+    {
+      "cell": "Suvita - Ambassadors !B194",
+      "value": -0.07
+    },
+    {
+      "cell": "Suvita - Ambassadors !B184",
+      "formula": "=iferror(if(isblank($A184),\"\",index('Supplemental intervention-level'!$M:$M,match(1,('Supplemental intervention-level'!$C:$C=$A184)*('Supplemental intervention-level'!$A:$A=\"SU\"),0))),\"Not specified\")"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B360",
+      "formula": "=sumif('Supplemental intervention-level'!$N$90:$N$109,\"Yes\",'Supplemental intervention-level'!$M$90:$M$109)"
+    }
+  ],
+  "expected": "Rows 295 and 296 should add up the adjustments this tab applies (rows 184 to 198, which are Suvita's rows 115 to 129 of 'Supplemental intervention-level' in the same order, with the tab's own zeros where an SMS benefit does not apply) for the lines that column N of the Suvita block marks 'Yes'.",
+  "proposed_fix": [
+    {
+      "cell": "Suvita - Ambassadors !B295:C295",
+      "formula": "=sumproduct(('Supplemental intervention-level'!$N$115:$N$129=\"Yes\")*B184:B198)"
+    },
+    {
+      "cell": "Suvita - SMS!B296:D296",
+      "formula": "=sumproduct(('Supplemental intervention-level'!$N$115:$N$129=\"Yes\")*B184:B198)"
+    }
+  ],
+  "explanation": "The cost per life saved in the last row of each model tab raises the deaths averted by '(1 + supplemental intervention-level adjustments that impact cost per life saved)'. Column N of 'Supplemental intervention-level' ('Impacts cost per life saved estimates?') marks which adjustments those are, charity by charity. This workbook has a block for New Incentives (code NI in column A, rows 90 to 109) and a block added for Suvita (code SU, rows 112 to 129), each with its own values in column M and its own flags in column N. The model tabs take their adjustments in rows 184 to 198 from the Suvita block (the lookups match on \"SU\"), but the sum in row 295 (row 296 in the SMS tab) is still the formula of the New Incentives model, character for character (sources/1OnKTKE8x2, 'New Incentives'!B360): it reads N90:N109 and M90:M109, the New Incentives block. The flags in N112:N129 are read by nothing. The two blocks differ where it matters: herd immunity is 12.5% for New Incentives and 0 for Suvita, crowding out is -17.5% against -7%, and Suvita has two flagged lines New Incentives lacks, the benefits of SMS reminders for breastfeeding (22.5%) and for healthcare during pregnancy (18%). The New Incentives lines marked Yes sum to 0.061, the stored value in every column of both tabs. The Suvita lines marked Yes, taken as each column applies them, sum to 0.041 for ambassadors (where rows 185 and 186 are typed 0), 0.266 for the two Bihar SMS columns (row 186 is 0 there; its note says the pregnancy reminders run only in Maharashtra) and 0.446 for Maharashtra SMS. The hidden AMF tab in this workbook shows the intended construction: its row 327 filters the adjustment labels by column N of AMF's own block. Because the tabs override two of the looked-up values with typed zeros, a plain sumif on the Suvita block (0.446 in every column) would not be right either; the proposed formula sums the tab's own rows 184 to 198 for the lines flagged Yes, which line up one for one with rows 115 to 129. This is the same kind of leftover as the lookups filed in suvita-sms-b198-lookups-keyed-to-new-incentives, in different cells. Innocent explanation considered: that Suvita is meant to borrow New Incentives' figure. The Suvita block carries its own flags in column N, set line by line (including Yes for the two SMS lines), which would have no purpose if so, and the borrowed figure includes a herd immunity adjustment that the workbook sets to 0 for Suvita. The cost per life saved is read only by 'Simple version - SMS'!B21:D21, which copy it; the multiples in 'Overall summary' do not depend on it. I reached the cell while reading the rest of the leverage section that my unit (rows 200 to 259) belongs to.",
+  "impact": {
+    "size": "large",
+    "basis": "The target's README lists the cost per life saved rows among the output cells; the multiples in Overall summary!B3:B8 do not read them and are unchanged in every run. recalc.py with the proposed formula in Suvita - Ambassadors !B295:C295 and Suvita - SMS!B296:D296: Suvita - Ambassadors !B295 and C295 0.061 -> 0.041; Suvita - SMS!B296 and C296 0.061 -> 0.266, D296 0.061 -> 0.446; Suvita - Ambassadors !B297 3301.79314 -> 3365.228167 (+1.92%), C297 6098.057418 -> 6215.215102 (+1.92%); Suvita - SMS!B298 8673.522777 -> 7269.042391 (-16.2%), C298 7351.250867 -> 6160.88244 (-16.2%), D298 9303.306118 -> 6826.284779 (-26.6%). With this and the correction in suvita-ambassadors-b297-cost-sum-includes-infant-counts together: Suvita - SMS!D298 -> 3008.524581 (-67.7%), Suvita - Ambassadors !B297 -> 2499.358489 (-24.3%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
