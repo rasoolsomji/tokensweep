@@ -1,0 +1,98 @@
+{
+  "id": "new-median-salaries-c2-afghanistan-reads-albania-row",
+  "snapshot": "d2c8272ddb8f",
+  "unit": "cea-3-cash-r0001-r0067",
+  "category": "wrong-reference",
+  "cells": [
+    "NEW median salaries!C2",
+    "NEW median salaries!C3"
+  ],
+  "claim": "In the salaries tab, Afghanistan's annual income (C2) is =B3*365*1.28, reading Albania's daily income in the row below, and Albania's own cell C3 is empty; so Afghanistan, whose income is 'NA', shows a median salary of $7,827 built on Albania's figure, Albania shows 0, and BOTECs!I8 displays the $7,827 as the salary in Afghanistan.",
+  "evidence": [
+    {
+      "cell": "NEW median salaries!A2",
+      "value": "Afghanistan"
+    },
+    {
+      "cell": "NEW median salaries!B2",
+      "value": "NA"
+    },
+    {
+      "cell": "NEW median salaries!C2",
+      "formula": "=B3*365*1.28"
+    },
+    {
+      "cell": "NEW median salaries!C2",
+      "value": 5636.63111
+    },
+    {
+      "cell": "NEW median salaries!A3",
+      "value": "Albania"
+    },
+    {
+      "cell": "NEW median salaries!B3",
+      "value": 12.064707
+    },
+    {
+      "cell": "NEW median salaries!F3",
+      "formula": "=C3/(D3*(1-E3))"
+    },
+    {
+      "cell": "NEW median salaries!F3",
+      "value": 0
+    },
+    {
+      "cell": "NEW median salaries!F2",
+      "value": 7827.001811
+    },
+    {
+      "cell": "NEW median salaries!C4",
+      "formula": "=B4*365*1.28"
+    },
+    {
+      "cell": "NEW median salaries!C131",
+      "formula": "=B131*365*1.28"
+    },
+    {
+      "cell": "NEW median salaries!B131",
+      "value": "NA"
+    },
+    {
+      "cell": "BOTECs!D8",
+      "value": "Afghanistan"
+    },
+    {
+      "cell": "BOTECs!I8",
+      "value": 7827.001811
+    },
+    {
+      "cell": "BOTECs!N9",
+      "formula": "=50000+(5*I9)"
+    },
+    {
+      "cell": "BOTECs!N8",
+      "value": 0
+    }
+  ],
+  "expected": "C3 should hold =B3*365*1.28 (Albania, 5,636.63, giving a salary of 12,753), and C2 should read its own row, =B2*365*1.28, which shows that Afghanistan has no income figure, as the other 27 'NA' countries do; if a figure for Afghanistan is wanted it has to be entered as one.",
+  "proposed_fix": [
+    {
+      "cell": "NEW median salaries!C3",
+      "formula": "=B3*365*1.28"
+    },
+    {
+      "cell": "NEW median salaries!C2",
+      "formula": "=B2*365*1.28"
+    }
+  ],
+  "explanation": "Column C of 'NEW median salaries' converts each country's daily median income in column B into annual 2024 dollars, and column F divides by the working-age share and the employment rate to give a median salary. I read every row of the column: in rows 4 to 198 the formula is =B<own row>*365*1.28, including the 27 countries whose income is 'NA' (New Zealand's C131, for example, is =B131*365*1.28 and shows #VALUE!). Rows 2 and 3 are the only exceptions. C2, Afghanistan, is =B3*365*1.28, so it takes Albania's 12.06 dollars a day; C3, Albania, has no formula and no value. That pair is what is left when a cell is moved one row up (a cut and paste or a drag keeps the reference to B3 and empties the cell it came from). The consequences are that Afghanistan, one of the poorest countries in the list, shows a median salary of 7,827 dollars, which is Albania's income divided by Afghanistan's working-age and employment shares, and that Albania shows 0. BOTECs looks salaries up by country name, and row 8, the Swedish teacher-training grant modelled in Afghanistan, displays the 7,827 in its 'Salary in country' column. I came to this from CEA 3 - Cash!B14, which reads the United States row of the same tab (F189; that row is right, and matches the $59,979 in its description). Nothing reads Afghanistan's or Albania's salary into a result today: the salary column of BOTECs feeds only the policy-cost column, where row 9 has =50000+(5*I9) but rows 7 and 8 hold a typed 0. So the wrong figures are displayed but no output moves; they would enter the Swedish result as soon as row 8 was given the policy-cost formula its neighbour has. Innocent reading considered: that Albania was chosen as a stand-in for Afghanistan's missing figure. A stand-in would not blank Albania's own cell, would more naturally be a typed number, and no other 'NA' country is treated this way. The tab exists only in this workbook, so there is no sister copy to compare.",
+  "impact": {
+    "size": "small",
+    "basis": "Stored numbers are wrong today but reach no output cell, so this is filed as small and not as none or latent (see the feedback in the coverage record). NEW median salaries!F2 shows 7827.001811 for Afghanistan and F3 shows 0 for Albania; BOTECs!I8 shows 7827.001811. recalc.py with C3 set to =B3*365*1.28: F3 0 -> 12753.17105; BOTECs!I8 and CEA 1 - Education best buys!B137 (314.7000365) unchanged, because I8 follows C2 and nothing reads I8 (BOTECs!N8 is a typed 0). The headline outputs of all three CEA tabs are unaffected."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

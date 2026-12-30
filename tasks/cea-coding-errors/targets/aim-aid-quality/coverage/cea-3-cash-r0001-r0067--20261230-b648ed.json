@@ -1,0 +1,65 @@
+{
+  "unit": "cea-3-cash-r0001-r0067",
+  "snapshot": "d2c8272ddb8f",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and compared rows 1 to 67 with the same rows of 'CEA 1 - Education best buys' and 'CEA 2 - Health best buys' (which sit one to nine rows lower because they have an extra cost row and blocks for Sweden and Australia). Costs (rows 12 to 26): checked the typed defaults against the sister tabs, B14 against its description and against 'NEW median salaries'!F189 (United States, 59,979.23, matching the $59,979 in D14), and B25 against B26 of the sisters. Effects (rows 31 to 53): traced B35 into 'NZ Health Funding'!B353 (=AVERAGE(B2:B352)), recomputed B37, B38 and B39 by hand from the typed 836 (B38 = 1000/836), and traced what reads B31, B32, B39 to B42, B49 and B53. Followed the unit's results down to B113 and compared its formula with CEA 1!B134 and CEA 2!B137. Read all of column C of 'NEW median salaries' by script for rows that depart from the pattern. Ran recalc.py for the missing cost row and for the salaries tab. Tested both leads left for these rows (A38 and B42) and the three points an earlier audit passed on (A38, B42, and the probability of success in B95). Then pulled main and ran unit.py --leads and pick.py --existing on the cells concerned. Also confirmed with recalc.py that the displaced grant in the cash tab (B105:B107: 2,119,264 at $1,974 per DALY, 1,073.59 DALYs) holds the same figures as the health tab's New Zealand block (CEA 2!B118:B120).",
+  "not_checked": "The typed $836 per DALY for cash (B36) cites a web page that is not in the repository, so it was checked only against its own description. The optional uncertainty columns I to L were read but not audited cell by cell: no result reads them. The pasted grant list behind B35 was not checked beyond the range of its average. Rows 68 on belong to other units; I read them only to follow the unit's results.",
+  "findings": [
+    "cea-3-cash-b25-omits-study-trip-cost",
+    "cea-3-cash-a38-label-says-per-100",
+    "new-median-salaries-c2-afghanistan-reads-albania-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA 3 - Cash!B42",
+      "suspicion": "Lead left by another agent, and passed on by an earlier audit: the row '[Discounted effect size]' is =#REF!*(1+B40)*(1+B41).",
+      "why_dismissed": "True, but it is a bracketed template row that nothing reads in any of the three tabs: the result takes the effect from B39 through B73, and the same row in CEA 1 (B48) and CEA 2 (B51) is unread too. The README lists bracketed rows as unfilled placeholders. A consequence worth knowing: the internal and external validity inputs in B40 and B41 (rows 46 to 47 and 49 to 50 of the sisters) reach no result in any tab, so filling them in would change nothing. They are empty in all three, so I did not file it."
+    },
+    {
+      "cells": "CEA 3 - Cash!D37:E37, CEA 3 - Cash!A3",
+      "suspicion": "The description and source on row 37, and the description of the intervention in A3, still describe the SMS vaccine reminder programme of the health tab.",
+      "why_dismissed": "D37:E37 are already filed in cea-2-health-best-buys-a142-note-names-structured-pedagogy. I wrote a review of that finding and added A3 there as another cell with the same cause, instead of filing a second finding. The one point where A3 bears on a number (it says trips are funded) is filed separately as cea-3-cash-b25-omits-study-trip-cost."
+    },
+    {
+      "cells": "CEA 3 - Cash!B25",
+      "suspicion": "'Total fixed costs' under the heading 'when at scale' adds the first-year cost and the upfront policy cost, and leaves out the ongoing annual fixed cost B13 (280,000), which only the unfilled timing section reads. Column K still has the template's =K13.",
+      "why_dismissed": "The same construction is in all three tabs, and the authors say (A118) that they stop at interim result 2 and treat the campaign as a one-off spend. A modelling choice, not a slip."
+    },
+    {
+      "cells": "CEA 3 - Cash!B14",
+      "suspicion": "The policy cost is described as five times the 'median local salary' but reads the United States row, although the tab is about New Zealand.",
+      "why_dismissed": "New Zealand's income in the salaries tab is 'NA' and its salary shows #VALUE!, so a stand-in was needed; all three tabs use the same cell and the description quotes the figure used ($59,979). A choice of proxy, not a wrong reference."
+    },
+    {
+      "cells": "CEA 3 - Cash!B95",
+      "suspicion": "Passed on by an earlier audit: probability of success is 0.2 here and 0.15 in the other two tabs.",
+      "why_dismissed": "Outside my rows, but I looked: the cash tab's own description says the earlier estimate was 20 to 30% and 'we use the lower end', which is 0.2, so the cell agrees with its description. I could not show the difference from the other tabs was unintended."
+    },
+    {
+      "cells": "CEA 3 - Cash!K25, CEA 3 - Cash!K49, CEA 3 - Cash!K89:K90",
+      "suspicion": "The uncertainty column does not mirror column B, as the note on I7 says it should: K25 is =K13 where B25 is =B12+B14, K49 reads the grant size K35 as if it were the impact, and K90 comes out as 0.",
+      "why_dismissed": "The README says no result reads columns I to L and the section is optional; the same mismatches are in the other two tabs. Untidy, not filed."
+    },
+    {
+      "cells": "CEA 3 - Cash!B36:B39",
+      "suspicion": "Rows 37 to 39 go round in a circle: B37 = B35/B36, B38 = B37/(B35/1000), B39 = B38*(B35/1000) = B37.",
+      "why_dismissed": "Redundant but correct: it reproduces the layout of the health tab's rows 36 to 42, and B39 equals B35/836 to every digit."
+    },
+    {
+      "cells": "CEA 3 - Cash!B60:B67",
+      "suspicion": "The 'Combining estimates' weights add to 0.9 and B67 mixes LOG10 and LOG.",
+      "why_dismissed": "Template examples (99999, 999, 9) that nothing reads; LOG defaults to base 10."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "BOTECs!N7:N8",
+      "note": "The policy-cost column holds =50000+(5*I9) in row 9 but a typed 0 in rows 7 and 8, with no note. If rows 7 and 8 were meant to carry the same formula, row 8 would pull in the salary shown for Afghanistan, which is wrong (see new-median-salaries-c2-afghanistan-reads-albania-row). An earlier audit already noted that policy and one-off costs differ between these rows; I did not audit them."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. (1) For the misplaced formula in the salaries tab, stored numbers are wrong today but reach no output cell; neither 'none' nor 'latent' describes that, so I used 'small', as earlier records in this target did, and said so in the basis. (2) A3 of the cash tab is another cell with the cause already filed in cea-2-health-best-buys-a142-note-names-structured-pedagogy; I added it in a review of that finding instead of filing it again, so it does not appear in any finding's cell list. If cea-3-cash-b25-omits-study-trip-cost is judged too uncertain to keep (the workbook does not say which of the description and the cost is out of date), A3 still needs rewording. A tool note: unit.py prints the full uncertainty-column formulas for every row of this template, which triples the length of the output; an option to leave out columns the README says nothing reads would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
