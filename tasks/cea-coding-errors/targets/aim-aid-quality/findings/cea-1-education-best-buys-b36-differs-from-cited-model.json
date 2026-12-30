@@ -1,0 +1,83 @@
+{
+  "id": "cea-1-education-best-buys-b36-differs-from-cited-model",
+  "snapshot": "d2c8272ddb8f",
+  "unit": "cea-1-education-best-buys-r0061-r0114",
+  "category": "stale-value",
+  "cells": [
+    "CEA 1 - Education best buys!B36"
+  ],
+  "claim": "B36, described as the average cost-effectiveness of structured pedagogy in Rwanda and sub-Saharan Africa from the linked lesson plans CEA, is =AVERAGE(16.65,20.86), but that workbook's DALYs per $1,000 are 19.10 (Rwanda) and 21.60 (SSA), and neither typed figure appears anywhere in it.",
+  "evidence": [
+    {
+      "cell": "CEA 1 - Education best buys!A36",
+      "value": "Cost-effectiveness of structured pedagogy intervention"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B36",
+      "formula": "=AVERAGE(16.65,20.86)"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B36",
+      "value": 18.755
+    },
+    {
+      "cell": "CEA 1 - Education best buys!C36",
+      "value": "DALYs/$1000"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!D36",
+      "value": "Average cost-effectiveness of structured pedagogy intervention in Rwanda and SSA"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B39",
+      "formula": "=B36*(B38/1000)"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!A126",
+      "value": "DALYs/$1000"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!B126",
+      "formula": "=B124/(B116/1000)"
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (Rwanda)!B126",
+      "value": 19.09588642
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "CEA (SSA)!B126",
+      "value": 21.59510683
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "Summary!B5",
+      "value": 52.36729932
+    },
+    {
+      "source": "1qp0I0djz4",
+      "cell": "Summary!C5",
+      "value": 46.30678643
+    }
+  ],
+  "expected": "B36 should average the two figures the cited workbook now gives, 19.10 and 21.60 DALYs per $1,000 (20.35), or the description should say which version of the lesson plans CEA the typed figures were taken from.",
+  "proposed_fix": [
+    {
+      "cell": "CEA 1 - Education best buys!B36",
+      "formula": "=AVERAGE(19.10,21.60)"
+    }
+  ],
+  "explanation": "B36 is the one number that carries the value of the new programme into all three education results: B39, B42 and B45 multiply it by each donor's average grant. Its description says it is the average cost-effectiveness of structured pedagogy in Rwanda and SSA, its unit is DALYs/$1000, and its source cell links the 'CEA (Rwanda)' tab of Ambitious Impact's lesson plans CEA, which is in sources/ as 1qp0I0djz4. Row 126 of that tab and of 'CEA (SSA)' is labelled 'DALYs/$1000' and holds 19.096 and 21.595; the Summary tab gives the same results as dollars per DALY (52.37 and 46.31, which are 1000/19.096 and 1000/21.595). The formula here types 16.65 and 20.86. whence.py finds no cell in the cited workbook equal to either, and none within 0.1%. I tried to reproduce them from the cited workbook: its results depend on the weight given to its income model against its GDP model, and no single weight gives both typed figures (with the income model at 30% the two tabs give 16.70 and 18.93; at 35%, 18.30 and 20.71), nor does its alternative-weightings column (13.50 for Rwanda). So the typed figures are not a different reading of the workbook as it stands; the likeliest history is that they were copied from an earlier state of it and it has been revised since. The differences are 13% for Rwanda and 3.4% for SSA, far beyond rounding. That this model has been edited since (the description of B105 records a 'downward adjustment in 2026') shows it is maintained, and A143 of the same tab leans on the lesson plans CEA again for its discounting, so the two are meant to agree. I am not questioning the choice of source or of averaging the two settings: only that the value no longer matches the thing it is described as. If the authors mean to pin the model to an earlier version of the lesson plans CEA, nothing in the row says so, and the link leads to the current one. The cell is in rows 1 to 59, outside my unit; I reached it from row 79, which copies B39.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with B36 set to =AVERAGE(19.09588642,21.59510683): B36 18.755 -> 20.34549662 (+8.48%); results B134 (New Zealand) 100.2640532 -> 92.24382552 (-8.0%), B137 (Sweden) 314.7000365 -> 269.171771 (-14.5%), B140 (Australia) 81.19758973 -> 74.79039052 (-7.9%). Dollars per DALY, so the stale value makes the idea look worse than the cited model implies."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
