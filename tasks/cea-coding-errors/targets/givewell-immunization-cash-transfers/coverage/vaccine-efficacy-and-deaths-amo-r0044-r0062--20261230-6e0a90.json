@@ -1,0 +1,57 @@
+{
+  "unit": "vaccine-efficacy-and-deaths-amo-r0044-r0062",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and rows 1 to 43 of the same tab, which every formula in the unit reads. Rows 46 to 51: checked each of the 36 formulas one by one. Column C against the disease rows 5 to 14 (PCV takes S. pneumoniae pneumonia and pneumococcal meningitis, DTP takes whooping cough, diphtheria and tetanus, HiB takes HiB pneumonia and HiB meningitis, and so on) and those against the labels in 'Probability of death' column M; column D against the coverage rows 18 to 31 and the dose shares in rows 36 to 38 and 41 to 42 (three-dose vaccines use B36:B38, two-dose vaccines B41:B42); column E against the formula written out in the note on CEA Main!D18; columns F, G and H by recomputing them by hand (G is each vaccine's share of column E, H its share of column F; both sum to 1). Rows 52 and 53 recomputed. Rows 57 to 62: checked that each visit takes the right vaccines and dose share (rotavirus at Penta-1 and Penta-2, nothing but the three-dose vaccines at Penta-3) and that the six weights sum to 1. Typed efficacies B46:B51: ran whence.py; BCG, PCV, DTP and HiB match the New Incentives values the note on B45 cites (sources/11HsJLpq0S 'New Incentives'!B58:B62 and sources/11WUg59i_k), and rotavirus and measles match their own notes. Listed every formula in the workbook that reads this tab (search of snapshot/cells) and checked each reader's label against the row it reads: CEA Main!B10 and B17, Costs!B43, 'Effect size - ZM'!B50:C55, 'Effect size - mCCTs'!B88:C93, 'Deaths at older age groups'!B79:B84, Biomarkers!B9. Compared the block with the same tab of the 2021 model (sources/1VGE6PqqxZ). Ran unit.py --leads at the end: no leads or findings were on these rows.",
+  "not_checked": "The typed coverage figures in rows 18 to 31 and the dose shares in rows 36 to 42 belong to the unit above (rows 1 to 42); I read them but did not check their values. The WHO country profile they cite is not in sources/. 'Probability of death' was read only as far as the cells rows 5 to 14 copy.",
+  "findings": [
+    "deaths-at-older-age-groups-c83-bcg-reads-non-bcg-adjustment",
+    "vaccine-efficacy-and-deaths-amo-d45-header-says-ird-sindh"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine efficacy and deaths amo!C46, Vaccine efficacy and deaths amo!C50, Vaccine efficacy and deaths amo!C51",
+      "suspicion": "Mechanical lead: the row labels (BCG, rotavirus, measles vaccine) do not match the rows they read (Tuberculosis, Rotavirus, Measles).",
+      "why_dismissed": "Each vaccine row reads the disease it prevents, which is what the column header asks for."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!G46:H51",
+      "suspicion": "One formula pattern spans two columns with different headers: G is a share of column E and H a share of column F.",
+      "why_dismissed": "Deliberate and consistent with the headers: G weights efficacy by deaths among the unvaccinated, so that B52 equals the sum of column F over the sum of column E; H weights coverage and effect sizes by deaths averted."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!B51, Vaccine efficacy and deaths amo!B61:B62",
+      "suspicion": "The split of the measles weight between the two visits uses the generic two-dose share of 68% although the note on B51 says the efficacies imply 94% from the first dose.",
+      "why_dismissed": "The note on B51 acknowledges this and says the parameters were left as they are."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!D50",
+      "suspicion": "Rotavirus coverage of 32% averages 2015 to 2019, including two years before the vaccine was introduced.",
+      "why_dismissed": "The note on A17 says the five-year window is chosen to correspond with under-5 mortality in 2019; a modelling choice."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!C49",
+      "suspicion": "HiB pneumonia contributes nothing (B6 is 0), so the HiB weight is 0.2%.",
+      "why_dismissed": "It follows from the typed 0% share in 'Probability of death'!E6, which has a note citing View-Hub; a choice of source, outside this unit."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Biomarkers!B9",
+      "note": "'Contribution of measles to CEA' reads 'Vaccine efficacy and deaths amo'!G51 (6.8%), the measles share of deaths among the unvaccinated. Rows 12 to 14 use it to average two multiplicative adjustments to efficacy. With the weights of the efficacy tab held fixed, the weight that reproduces the change in the weighted efficacy B52 when each vaccine's efficacy is scaled is the share of deaths averted, H51 (8.6%), not G51. I could not show that G51 was not the intended column (its header is 'Weight for weighted vaccine efficacy'), and the effect is small: with B9 reading H51, Biomarkers!B14 0.9422555283 -> 0.9419161138 and CEA Main!C68 9.264793619 -> 9.258794609 (-0.06%). For whoever audits biomarkers-r0001-r0014."
+    },
+    {
+      "cells": "Costs!B43",
+      "note": "'Average coverage' is the plain average of 'Vaccine efficacy and deaths amo'!D46:D51 and is used in B47 as the share of infants immunised, to turn Pakistan's routine immunisation spending into a cost per child. Column D is not a share of children vaccinated: for multi-dose vaccines it is coverage weighted by the share of efficacy from each dose, and for rotavirus it averages two years before introduction. Possibly a rough approximation chosen on purpose; for whoever audits those rows of Costs."
+    },
+    {
+      "cells": "Deaths at older age groups!B87",
+      "note": "'Under 5, adjusted' weighted efficacy is a typed 0.651362203 in a row whose other cells are SUMPRODUCT formulas. I did not check what it should equal or whether anything reads it."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the label finding names cells in two tabs (the header in my unit and CEA Main!A17, which only copies the result); I filed it once, under my unit, with both cells listed. The finding on 'Deaths at older age groups'!C83 is outside my unit and filed under my unit id as TASK.md step 6 says.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

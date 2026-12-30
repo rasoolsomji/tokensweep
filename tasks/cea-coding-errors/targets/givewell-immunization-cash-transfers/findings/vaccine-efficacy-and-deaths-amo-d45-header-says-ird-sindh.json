@@ -1,0 +1,82 @@
+{
+  "id": "vaccine-efficacy-and-deaths-amo-d45-header-says-ird-sindh",
+  "snapshot": "2b1cfde27e35",
+  "unit": "vaccine-efficacy-and-deaths-amo-r0044-r0062",
+  "category": "label-mismatch",
+  "cells": [
+    "Vaccine efficacy and deaths amo!D45",
+    "CEA Main!A17"
+  ],
+  "claim": "The header of D45 says the coverage in D46:D51 is 'according to IRD data for Sindh', and CEA Main!A17 calls the weighted result 'Percent vaccinated at time of IHME data in Sindh', but D46:D51 are computed only from rows 18 to 31 of the same tab, which are headed 'Vaccination coverage in Pakistan at time of IHME data' and hold WHO/UNICEF national estimates for Pakistan, 2015 to 2019.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy and deaths amo!D45",
+      "value": "Coverage according to IRD data for Sindh, with adjustments for partial vaccination"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!A17",
+      "value": "Vaccination coverage in Pakistan at time of IHME data"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!J18",
+      "value": "\"Estimate.\" p. 3"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!D46",
+      "formula": "=B18"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!B18",
+      "formula": "=average(D18:H18)"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!D48",
+      "formula": "=B22*B36+B23*(B37-B36)+B24*(B38-B37)"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!B53",
+      "formula": "=sumproduct(D46:D51,H46:H51)"
+    },
+    {
+      "cell": "CEA Main!A17",
+      "value": "Percent vaccinated at time of IHME data in Sindh"
+    },
+    {
+      "cell": "CEA Main!B17",
+      "formula": "='Vaccine efficacy and deaths amo'!B53"
+    },
+    {
+      "cell": "Deaths at older age groups!A15",
+      "value": "Percent vaccinated in Pakistan during time of IHME data"
+    },
+    {
+      "cell": "Deaths at older age groups!B15",
+      "formula": "='CEA Main'!B$17*0.5"
+    },
+    {
+      "cell": "Costs!B43",
+      "formula": "=average('Vaccine efficacy and deaths amo'!D46:D51)"
+    },
+    {
+      "cell": "Costs!A44",
+      "value": "Routine immunization, Pakistan, spending 2019, $"
+    }
+  ],
+  "expected": "The header of D45 should say that the coverage is the WHO/UNICEF estimate for Pakistan (rows 18 to 31), adjusted for partial vaccination, and CEA Main!A17 and its note should say Pakistan, or say that the national figure is used for Sindh.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine efficacy and deaths amo!D45",
+      "value": "Coverage in Pakistan according to WHO/UNICEF estimates (rows 18 to 31), with adjustments for partial vaccination"
+    }
+  ],
+  "explanation": "Column D of the weights table feeds the estimate of deaths among the unvaccinated (column E) and the weighted coverage rate in B53, which CEA Main!B17 copies. Its header reads 'Coverage according to IRD data for Sindh, with adjustments for partial vaccination'. Every cell under it is a formula on rows 18 to 31 of the same tab and on nothing else: D46 =B18, D47 =B19*B36+B20*(B37-B36)+B21*(B38-B37), and so on, where column B averages the years in D:H. That block is headed 'Vaccination coverage in Pakistan at time of IHME data'; its note says 'We use 2015-2019 coverage from UNICEF to correspond with 2019 under-5 mortality data from IHME' and links the WHO country profile for Pakistan, and the notes in column J quote that document page by page ('\"Estimate.\" p. 3' for BCG). So the numbers are national WHO/UNICEF estimates, not IRD's data and not specific to Sindh. Other parts of the workbook treat the same number as national: 'Deaths at older age groups'!A15 calls half of it 'Percent vaccinated in Pakistan during time of IHME data'; Costs!B43 averages D46:D51 and multiplies it by Pakistan's under-one population to divide Pakistan's routine immunisation spending; and the note on CEA Main!D18, which uses B17, writes the formula in terms of 'Percent vaccinated in Pakistan population'. Against that, the D45 header, the label of CEA Main!A17 ('... in Sindh', repeated in 'Deaths at older age groups'!A4) and the text in CEA Main!D17 ('We use Sindh-wide estimates ...') describe the figure as Sindh's. IRD's own Sindh figures are in the workbook, in 'Baseline vaccination coverage i', but they are forecasts of near-future coverage by district group and nothing in this table reads them. The same header and labels are in the 2021 model (sources/1VGE6PqqxZ), over the same national rows, so this is an old mismatch carried forward. Which side is out of date: the values carry their own source notes, row by row, and those notes name the WHO profile for Pakistan, so I take the header and the 'in Sindh' labels as the wrong side and propose no change to any number. If the authors did mean to use Sindh coverage for 2015 to 2019 here, the workbook holds no such series, so the effect of that reading cannot be measured from it. Innocent reading considered: that the national estimate is knowingly used as a stand-in for Sindh. That would explain 'in Sindh' on CEA Main!A17, though its note says Sindh-wide estimates are used, but not a header that names IRD as the source of data which the tab itself attributes to UNICEF and WHO.",
+  "impact": {
+    "size": "none",
+    "basis": "The cells concerned are text that no formula reads. D46:D51, B53 and CEA Main!B17 (0.7672404074 by recalc.py) are unchanged by rewording them, so CEA Main!C68, C88 and C77 cannot move."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
