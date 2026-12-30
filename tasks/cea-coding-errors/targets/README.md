@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 890 of 1392 |
+| Units audited at least once | 891 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 737 |
+| Findings | 739 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 99 |
+| Unreviewed | 101 |
 
 ## Models
 
@@ -65,7 +65,7 @@ Cost-effectiveness models.
 | [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 0 of 29 | 0 of 29 | 0 | 0 of 0 |
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 0 of 18 | 0 of 18 | 0 | 0 of 0 |
 | [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 10 of 10 | 0 of 10 | 8 | 0 of 8 |
-| [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
+| [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 1 of 14 | 0 of 14 | 2 | 0 of 2 |
 | [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 10 of 10 | 0 of 10 | 9 | 0 of 9 |
 | [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 5 of 5 | 0 of 5 | 1 | 0 of 1 |
 | [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 1 of 12 | 0 of 12 | 3 | 0 of 3 |
