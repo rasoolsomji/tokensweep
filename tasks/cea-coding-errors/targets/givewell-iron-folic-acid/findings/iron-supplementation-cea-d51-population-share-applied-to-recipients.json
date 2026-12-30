@@ -1,0 +1,118 @@
+{
+  "id": "iron-supplementation-cea-d51-population-share-applied-to-recipients",
+  "snapshot": "c2702c7b210b",
+  "unit": "iron-supplementation-cea-r0001-r0055",
+  "category": "logic-slip",
+  "cells": [
+    "Iron supplementation CEA!D51:F52",
+    "Andersen Iron supplementation C!D51:F52"
+  ],
+  "claim": "Row 52 counts the children aged 0 to 14 who take the tablets as the number of people taking them (row 12) times the share of India's whole population aged 0 to 14 (row 51, 27%), but everyone in row 12 is a programme recipient under 20, of whom about three quarters are under 15 (row 22 of the same tab, 73.7%), so the development benefit is counted for roughly a third of the children it should cover.",
+  "evidence": [
+    {
+      "cell": "Iron supplementation CEA!B12",
+      "value": "Number of individuals consuming IFA supplements per year"
+    },
+    {
+      "cell": "Iron supplementation CEA!D12",
+      "formula": "=D5/(D7*D9)"
+    },
+    {
+      "cell": "Iron supplementation CEA!B15",
+      "value": "Annual anemia years lived with disability (YLDs) per 100,000 people, <20 year-olds"
+    },
+    {
+      "cell": "Iron supplementation CEA!D35",
+      "formula": "=D15*(D12/100000)*D34"
+    },
+    {
+      "cell": "Iron supplementation CEA!B22",
+      "value": "% of program beneficiaries that are children <15"
+    },
+    {
+      "cell": "Iron supplementation CEA!E22",
+      "value": 0.7368191069
+    },
+    {
+      "cell": "Iron supplementation CEA!D23",
+      "formula": "=1-D22"
+    },
+    {
+      "cell": "Iron supplementation CEA!B51",
+      "value": "Proportion of population that is 0 to 14 years old, program settings"
+    },
+    {
+      "cell": "Iron supplementation CEA!C51",
+      "value": "feed"
+    },
+    {
+      "cell": "Iron supplementation CEA!E51",
+      "value": 0.2704749426
+    },
+    {
+      "cell": "Iron supplementation CEA!B52",
+      "value": "Number of children 0 to 14 years old consuming iron supplements per year"
+    },
+    {
+      "cell": "Iron supplementation CEA!E52",
+      "formula": "=E12*E50*E51"
+    },
+    {
+      "cell": "Iron supplementation CEA!E52",
+      "value": 549466.7607
+    },
+    {
+      "cell": "Iron supplementation CEA!E12",
+      "value": 4974739.48
+    },
+    {
+      "cell": "Iron fortification CEA!D66",
+      "formula": "=D11*D64*D65"
+    },
+    {
+      "cell": "Counterfactual burden!H3",
+      "value": "15-19"
+    },
+    {
+      "cell": "Counterfactual burden!H4",
+      "value": 0.165619760474802
+    },
+    {
+      "source": "1H2titzaTS",
+      "cell": "IFA supplementation India!A15",
+      "value": "Percent of population that's 0-14 years old"
+    },
+    {
+      "source": "1H2titzaTS",
+      "cell": "IFA supplementation India!B15",
+      "formula": "='Source Targeted children'!C17"
+    },
+    {
+      "source": "1H2titzaTS",
+      "cell": "IFA supplementation India!B15",
+      "value": 0.8343802395
+    },
+    {
+      "source": "1H2titzaTS",
+      "cell": "IFA supplementation India!C15",
+      "value": "Adjusted for program-specific age structure (6 months to 19 years)"
+    }
+  ],
+  "expected": "Row 51 should hold the share of the programme's recipients who are aged 0 to 14: row 22 of this tab (73.7%, India's under-15s as a share of its under-20s), or the share implied by the programme's own age weights in 'Counterfactual burden'!D4:G4 (83.4%), the figure GiveWell's 2022 model of the same programme used. The whole-population share belongs only in the flour fortification tab, where everyone eats the flour.",
+  "proposed_fix": [
+    {
+      "cell": "Iron supplementation CEA!D51:F51",
+      "formula": "=D22"
+    }
+  ],
+  "explanation": "The development benefit in rows 39 to 55 is worked out per child aged 0 to 14 with dietary iron deficiency (row 49) and multiplied by the number of such children the programme reaches (row 52). Row 52 is =D12*D50*D51: people taking the tablets, times the share of children 0 to 14 who are iron deficient, times row 51, labelled 'Proportion of population that is 0 to 14 years old, program settings'. Row 51 divides India's under-5 and 5-14 populations by its population of all ages, 27.0%. That formula, the label and the whole block were copied from the flour fortification tab ('Iron fortification CEA' rows 64 to 66, =D11*D64*D65), where it is right: fortified flour is eaten by people of every age, so 27% of those who eat it are under 15. The tablet programme is different. It gives IFA only to people aged 6 months to 19 years (the note on B9: weekly supplementation for school-aged children and biweekly for preschool-aged children), and the rest of this tab was adapted accordingly: row 12 is the grant divided by the cost per person taking the tablets, row 35 multiplies row 12 by the anaemia burden of under-20s (row 15), and row 22, added to this tab, computes '% of program beneficiaries that are children <15' as India's under-15s over its under-20s, 73.7%. Row 51 was not adapted. As it stands, the tab says in row 22 that 73.7% of the people in row 12 are under 15 and in row 52 treats 27.0% of the same people as under 15. Three things point to the slip and against a choice. First, row 22 is read only by row 23, and row 23 by nothing, so the tab's own figure for the quantity row 52 needs is computed and left unused, while row 51 carries the type tag 'feed', which the tab uses for a value taken from higher up the same tab, although its formula is a lookup like the ones tagged 'supp'. Second, GiveWell's 2022 model of this same programme (sources/1H2titzaTS, 'IFA supplementation India') has the corresponding row, 'Percent of population that's 0-14 years old', at 83.4%, with the note 'Adjusted for program-specific age structure (6 months to 19 years)'; its complement, 16.56%, is the 15-19 weight this workbook still carries in 'Counterfactual burden'!H4. So the authors' own earlier model made exactly the adjustment that is missing here. Third, no note in rows 50 to 53 says the general-population share is intended, and nothing else in the model offsets it. I checked that row 12 cannot be read as a whole-population figure: the cost per person in row 9 (0.81) is the 2022 model's cost per person covered by the programme (0.8119), and that model divides benefits per programme beneficiary by it. I propose =D22 because it is this tab's own cell for the quantity; the 2022 model's programme-specific share would be =SUM('Counterfactual burden'!$D$4:$G$4), 83.4%, and gives a larger change. The hidden Andersen copy has the same two rows and nothing reads its result but the hidden Andersen leverage tab. This is not a view on how large the income effect should be: every input to it is left as it is, and only the head-count it is multiplied by changes.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with 'Iron supplementation CEA'!D51:F51 set to =D22 (the QUERY in D22 keeps its stored 0.7368191069): E51 0.2704749426 -> 0.7368191069; E52 549466.7608 -> 1496839.611; E55 47943.79988 -> 130606.9519 and F55 58431.73643 -> 159177.85 (+172%); E65 118754.266 -> 200590.7865; E68 8.785491491 -> 14.83979235; the output cells E70 17.27614705 -> 30.37543331 (+75.8%) and F70 17.01926537 -> 29.94646351 (+76.0%); Simple iron supplementation CEA!B30 15.21798995 -> 25.40399612, C30 -> 30.37543331, D30 -> 29.94646351. With the programme's own age weights instead (=SUM('Counterfactual burden'!$D$4:$G$4), 0.8343802395): E70 -> 33.1158583 and F70 -> 32.65088696 (+91.7% and +91.8%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

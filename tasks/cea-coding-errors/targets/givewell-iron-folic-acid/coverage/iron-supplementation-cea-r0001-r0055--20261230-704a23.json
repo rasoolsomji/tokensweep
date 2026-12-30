@@ -1,0 +1,68 @@
+{
+  "unit": "iron-supplementation-cea-r0001-r0055",
+  "snapshot": "c2702c7b210b",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and traced each formula. Row 5: recomputed both grant sizes from 'Bihar and UP budget' (state lines plus a pro-rata share of the IDinsight budget; the two sum to the budget total plus 627,321). Rows 15 and 19: checked that columns E and F read the Bihar and Uttar Pradesh columns of 'Counterfactual burden' rows 74 and 75 (trace.py's header warning comes from an unrelated header in row 3 of that tab; row 68 heads the block Bihar and Uttar Pradesh), and found the India rows the two filters select in the pasted GBD table (1414.424; 4943545.5 over 7080215). Rows 22 and 51: listed the population table at 'GBD 2021 estimates'!Z4:AH12 and recomputed both stored values by hand (0.7368 and 0.2705). Row 50: found the three prevalence rows by state (India 34905.005, Bihar 40836.08). Rows 21, 27, 30, 32, 34, 35, 37, 41 to 49, 52 to 55: recomputed by hand and compared each with the row of 'Iron fortification CEA' it was copied from. Typed inputs: ran whence.py on rows 9, 25, 26 and 28 and compared with the cited workbooks (0.81 is the 2022 public IFA model's cost per person 0.8119 rounded; 0.2222 is the inflammation analysis's India under-20 rating; -0.82 is the bioavailability summary's -0.8195 rounded); rows 16, 24, 29, 31, 36, 44, 46 and 48 against their notes and the fortification tab. Compared the development-benefit block with GiveWell's 2022 model of the same programme (sources/1H2titzaTS). Followed the unit's results to rows 65 to 70, the leverage tab and the simple CEA with recalc.py. Then pulled, ran unit.py --leads and tested the three leads left for these rows.",
+  "not_checked": "The QUERY cells in rows 22 and 51 cannot be recomputed by recalc.py; I checked them by hand only. Typed values citing unpublished documents (rows 9 column D beyond a rounding match in the Evidence Action model, 31, and the 1.21 in 'Counterfactual burden'!B72) were not checked against a source. Low et al. 2013 is not in sources/, so the 0.5 in row 16 was checked against its note only. I did not audit 'Counterfactual burden', the budget tab or 'Iron fortification CEA' beyond the cells this unit reads.",
+  "findings": [
+    "iron-supplementation-cea-d51-population-share-applied-to-recipients",
+    "iron-supplementation-cea-b25-note-describes-age-weighting"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Iron supplementation CEA!D22:F22, Iron supplementation CEA!D51:F51",
+      "suspicion": "Lead left by another agent: both shares are looked up for 'India' in the Bihar and Uttar Pradesh columns, while row 50 uses each state's own figure.",
+      "why_dismissed": "The pasted population table ('GBD 2021 estimates'!Z4:AH12) has nine rows, all for India; there are no state rows to read, so India is a stand-in and not a wrong lookup. What is wrong with row 51 is the denominator, filed as iron-supplementation-cea-d51-population-share-applied-to-recipients."
+    },
+    {
+      "cells": "Iron supplementation CEA!D40:F40",
+      "suspicion": "Lead left by another agent: the ratio divides the supplementation effect for under-20s by the fortification effect for all ages.",
+      "why_dismissed": "Both sides are relative reductions in anaemia in the population each programme reaches, and the row exists to scale the fortification income estimate by how much more the tablets reduce anaemia. Mixing the two age bases is an approximation the label ('higher effectiveness of iron supplementation vs. fortification') states openly; I could not show it was unintended."
+    },
+    {
+      "cells": "Iron supplementation CEA!D26:F26",
+      "suspicion": "Lead left by another agent: the study-population inflammation rating is a typed 0.511 that whence.py does not find in the cited inflammation index analysis, whose weighted average over the supplementation trials is 0.4035 ('Inflammation index supplementat'!N26).",
+      "why_dismissed": "True as far as it goes: whence.py finds no match and the nearest figure in the cited workbook is 0.4035. With 0.4035, E27 goes from 0.2599 to 0.16315 and E70:F70 from 17.28 and 17.02 to 15.82 and 15.58 (-8.5%). I did not file it: the note on B26 says the figure is an estimate for children under 15, which the cited workbook no longer holds, so the source may have been rebuilt since; the same value is filed in the rice fortification target as iron-supplementation-cea-d25-study-inflammation-rating, where the one review so far is 'unclear'. A person may want to treat the two together."
+    },
+    {
+      "cells": "Iron supplementation CEA!D12:F12",
+      "suspicion": "The label says individuals consuming supplements 'per year', but the grant in row 5 is the five-year total divided by an annual cost per person, which gives person-years over the grant.",
+      "why_dismissed": "Benefits and costs are both grant-period totals, so the result is unaffected; only the words 'per year' are loose, here and in rows 35 and 52."
+    },
+    {
+      "cells": "Iron supplementation CEA!D9:F9",
+      "suspicion": "India's cost per person is 0.42 and the two states' is 0.81, both cited to the same unpublished Evidence Action model.",
+      "why_dismissed": "0.42 matches that model's all-states cost per person treated (0.4179, 'GiveWell calculations'!B3) and 0.81 matches GiveWell's 2022 public model for the programme (0.8119), each after rounding. Typed values that copy their sources."
+    },
+    {
+      "cells": "Iron supplementation CEA!D15, Iron supplementation CEA!E15:F15",
+      "suspicion": "The India column reads the raw 2021 burden while the state columns read a 2025-2029 forecast with a 1.21 uplift.",
+      "why_dismissed": "The README says the India column is illustrative; the state columns are the model. The uplift multiplies both the anaemia and the iron-deficiency rates, so row 19 is unaffected by it."
+    },
+    {
+      "cells": "Iron supplementation CEA!D43:F43",
+      "suspicion": "Mechanical lead: numbers typed in the formula =17-average(0,14).",
+      "why_dismissed": "The note on B43 gives 17 as the age work begins, and 0 to 14 is the age range of the children the block covers; the same formula is in the fortification tab."
+    },
+    {
+      "cells": "Iron supplementation CEA!B35, Iron supplementation CEA!B42",
+      "suspicion": "Labels carried over from the fortification tab ('all ages ... iron fortification'; 'per anemia case averted').",
+      "why_dismissed": "B35 is already named in iron-supplementation-cea-b58-note-describes-flour-fortification. B42's wording is the same in the fortification tab and misleads nobody about the number."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Bihar and UP budget!C5:F5",
+      "note": "Seen while checking the grant size, not audited: Uttar Pradesh's state implementation costs for 2026 to 2029 (234050, 248092, 262980, 278757) are identical to Bihar's in row 3, while the 2025 figures and the 'other allocated costs' differ. They may be the same by design in Evidence Action's budget; whoever audits the budget tab could check against the email it cites if that becomes available."
+    },
+    {
+      "cells": "Iron supplementation CEA!D65:F65",
+      "note": "For the auditor of rows 56 to 70: the finding iron-supplementation-cea-d51-population-share-applied-to-recipients changes row 55 and therefore everything from row 65 down; review it there instead of refiling."
+    }
+  ],
+  "feedback": "trace.py --brief warned that E15, F15 and E19, F19 read columns headed '6 months - 19 years old' and 'Percent decline per year': it takes the column header from row 3 of 'Counterfactual burden', but the block they read has its own header row (68) saying Bihar and Uttar Pradesh. A header taken from the nearest text row above the referenced cell would avoid the false alarm. A choice the instructions left to me: I did not refile the 0.511 in D26, which is filed for the rice fortification workbook's copy of the tab with an 'unclear' review; the two workbooks share the tab's upper half, and a maintainer may want findings on shared tabs cross-referenced.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

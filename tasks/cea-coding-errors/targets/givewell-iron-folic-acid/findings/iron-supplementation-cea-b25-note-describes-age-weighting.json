@@ -1,0 +1,63 @@
+{
+  "id": "iron-supplementation-cea-b25-note-describes-age-weighting",
+  "snapshot": "c2702c7b210b",
+  "unit": "iron-supplementation-cea-r0001-r0055",
+  "category": "label-mismatch",
+  "cells": [
+    "Iron supplementation CEA!B25",
+    "Iron supplementation CEA!D22:F23"
+  ],
+  "claim": "The note on B25 says the programme's inflammation rating is weighted by the shares of beneficiaries under and over 15, but D25:F25 hold a typed 0.2222, the cited analysis's single rating for India's under-20s, and the two shares computed for that weighting in rows 22 and 23 are read by nothing.",
+  "evidence": [
+    {
+      "cell": "Iron supplementation CEA!B25",
+      "value": "Inflammation exposure index rating (as a % of max score) in program population"
+    },
+    {
+      "cell": "Iron supplementation CEA!D25",
+      "value": 0.2222222222
+    },
+    {
+      "cell": "Iron supplementation CEA!B22",
+      "value": "% of program beneficiaries that are children <15"
+    },
+    {
+      "cell": "Iron supplementation CEA!B23",
+      "value": "% of program beneficiaries that are adults > 15"
+    },
+    {
+      "cell": "Iron supplementation CEA!D23",
+      "formula": "=1-D22"
+    },
+    {
+      "cell": "Iron supplementation CEA!D27",
+      "formula": "=((D26/D25-1)*D24)"
+    },
+    {
+      "cell": "Iron fortification CEA!D26",
+      "formula": "=D21*D24+D22*D25"
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index program cont!B2",
+      "value": "Under 20"
+    },
+    {
+      "source": "1cP3p100N3",
+      "cell": "Inflammation index program cont!L2",
+      "value": 0.2222222222
+    }
+  ],
+  "expected": "The note on B25 should say that the rating is the cited analysis's figure for India's under-20s, which is the programme's whole age range, and drop the reference to weighting at age 15; rows 22 and 23 should either feed something or go (the finding iron-supplementation-cea-d51-population-share-applied-to-recipients proposes a use for row 22).",
+  "proposed_fix": [],
+  "explanation": "Row 25 is the programme population's inflammation rating, which row 27 compares with the study population's. Its note reads: 'Using inflammation exposure index ratings for India, weighted by % of program beneficiaries that are under and over 15 years old.' Rows 22 and 23 sit just above and compute those two shares (73.7% and 26.3%). But D25:F25 are not a weighted figure. They are a typed 0.2222222222, and whence.py finds that value at full precision in the cited inflammation index workbook (sources/1cP3p100N3, 'Inflammation index program cont'!L2), on the row for India, 'Under 20'. That workbook has no rating split at age 15: its two India rows are 'Under 20' (0.2222) and '20 and above' (0.1333). Since the tablet programme covers only under-20s, the single under-20 rating is the right value and no weighting is needed; the note describes an earlier method. The flour fortification tab shows what a weighted version looks like ('Iron fortification CEA'!D26 =D21*D24+D22*D25, split at 20), and its own stale notes are already filed as iron-fortification-cea-b26-notes-describe-under-15-index; the same stale note on the same row of the supplementation tab in the rice fortification workbook is filed there as iron-supplementation-cea-b24-obsolete-age-weighting. This finding is the counterpart for this tab, which neither of those names. Another agent left it as a lead for these rows; I checked it against the source as described and agree. The consequence of the leftover is that rows 22 and 23 look like inputs to the result and are not: trace.py shows D22:F22 read only by row 23 and row 23 by nothing. The value in row 25 is right as it stands and I propose no change to it. The note on B26 ('Using estimate for children under 15 as rough proxy...') belongs to the same earlier method; its typed value, 0.511, is a separate question recorded in my coverage record.",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a label cell that no formula reads, and rows 22 and 23 are read by nothing, so rewording the note or removing the two rows cannot change Iron supplementation CEA!E70:F70 or Simple iron supplementation CEA!B30:D30. D25:F25 match their cited source and are not changed."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
