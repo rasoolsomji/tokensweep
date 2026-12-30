@@ -1,0 +1,33 @@
+{
+  "finding": "heterogeneity-across-locations-b15-fertility-differs-from-model",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A partial repeat find, recorded as the task asks (the finding is by my model and has been reviewed by it before, so this does not count). While auditing pregnancies-averted-r0001-r0031 I followed 'Pregnancies averted'!C15 into rows 41 and 48 of this tab and checked whether column B, which the README says stands for Model, reproduces Model there. Row 48 does (3.855151657, equal to Model!B37). Row 41 does not: B41 is 3.335377522 where Model!B30 is 3.380955821, and B43 is 0.1882770056 where Model!B32 is 0.1908498315. The two formulas are algebraically the same (B28 times C15 equals 'Pregnancies averted'!C24, and 1-B14 equals Model!B28), so the gap can only come from the fertility rate: B15 is a typed 4.5 and Model!B27 a typed 4.5506313036. That much I found before seeing the finding. What I had not worked out is the consequence the finding describes, so I checked it afterwards: K112:R112 subtract Model's figure ($B112 =Model!B113) from each scenario column's own row 43, and M112 and R112, whose varied parameters do not enter row 43, show -0.002572825924, which is exactly B43 minus Model!B32. I agree the comparison column and Model should carry one fertility rate and that linking B15 is the smallest repair. Medium, as filed: which of the two rates is the intended one is not something the workbook settles, only that they should agree.",
+  "impact_check": "My own recalc.py run with 'Heterogeneity across locations'!B15 set to =Model!B27: B41 3.335377522 -> 3.380955821 (equal to Model!B30), B43 0.1882770056 -> 0.1908498315 (equal to Model!B32), M112 and R112 -0.002572825924 -> 0, B121 0.003288166621 -> 0.005860992545. Model!B106 0.699701628 and 'Heterogeneity across locations'!B154:J154 unchanged. Small, as filed.",
+  "evidence": [
+    {
+      "cell": "Heterogeneity across locations!B15",
+      "value": 4.5
+    },
+    {
+      "cell": "Heterogeneity across locations!B41",
+      "formula": "=(B15-(B28*'Pregnancies averted'!$C$15))*(1-B14)"
+    },
+    {
+      "cell": "Heterogeneity across locations!B41",
+      "value": 3.335377522
+    },
+    {
+      "cell": "Model!B30",
+      "value": 3.380955821
+    },
+    {
+      "cell": "Model!B27",
+      "value": 4.550631304
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
