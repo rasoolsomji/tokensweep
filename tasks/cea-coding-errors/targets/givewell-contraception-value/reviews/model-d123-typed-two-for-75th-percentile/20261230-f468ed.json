@@ -1,0 +1,29 @@
+{
+  "finding": "model-d123-typed-two-for-75th-percentile",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing model-r0001-r0041, before looking at the leads and findings (a repeat find by the model that wrote the finding, recorded as the task asks). I reached row 123 by following the unit's results down to the cells that read Model!B106. The row gives the cost per year of contraception at which the programme is ten times the benchmark, in three columns: B123 =B106/(10*B118) for the best guess, C123 =C137/(10*B118) for the 25th percentile, and D123 =2/(10*B118) for the 75th. Row 137 holds the percentiles of units of value per year: C137 = 0.3 and D137 = 1.1. So the 75th-percentile cell uses a typed 2 where its neighbour reads the percentile, and the 2 is not the 75th percentile shown fourteen rows below; it is nearly twice it. The likeliest history is that D137 was 2 in an earlier draft and was typed here, then revised. Looked for an innocent reading: there is no note on the row, and the header in D122 says '75th percentile', the same wording as the header of D137's column. Nothing reads D123, so impact none on the output cells is right; the displayed figure itself is wrong by 82%.",
+  "impact_check": "My own recalc.py run with D123 set to =D137/(10*B118): D123 60.06006006 -> 33.03303303; B123 21.0120609 and C123 9.009009009 unchanged; Model!B106 0.699701628, B120 7.0040203 and B121 3.50201015 unchanged.",
+  "evidence": [
+    {
+      "cell": "Model!D123",
+      "formula": "=2/(10*B118)"
+    },
+    {
+      "cell": "Model!C123",
+      "formula": "=C137/(10*B118)"
+    },
+    {
+      "cell": "Model!D137",
+      "value": 1.1
+    },
+    {
+      "cell": "Model!C137",
+      "value": 0.3
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

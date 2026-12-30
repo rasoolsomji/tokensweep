@@ -1,0 +1,33 @@
+{
+  "finding": "model-a28-survival-labelled-mortality",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing model-r0001-r0041, before looking at the leads and findings on these rows (a repeat find by the model that wrote the finding, recorded as the task asks). Reading row 28 on its own: the label is 'Annual under-20 mortality rate in low-income countries' and the note in C28 gives IHME GBD 2021 as the source, but the formula is =(1-(20*(499/100000))) and the value is 0.9002. The annual rate is the 499 per 100,000 inside the formula; the cell is one minus twenty years of it, the share of children who reach 20. The only formula in Model that reads it, B30 ('Number of children surviving to adulthood (with contraception)'), multiplies a number of children by it, which is right for a survival share and would be wrong for a mortality rate, so the number and the formulas are as intended and the label is the odd side. The note on C30 describes the step correctly ('children who pass away before the age of 20 (using estimate of annual mortality rate under 20 ...)'), which is where the label's wording probably came from. Looked for a reading under which the label fits: none; a reader who takes it at its word sees a 90% annual mortality rate. I would put the confidence higher than the finding's medium: the label and the value cannot both be right, and no formula treats the cell as a rate. The proposed wording is fine. Not part of this finding: the survival share is a straight-line approximation; compounding gives 0.9048 and moves the result by 0.14%, a choice of method and not a slip.",
+  "impact_check": "The label is text that formulas read only to repeat it (Uncertainty analysis!A30, SMC CEA w reduced resources!A33), so rewording it changes no number. For scale only, my recalc.py run with the compounded form =(1-499/100000)^20 in B28: B28 0.9002 -> 0.9047923289, B30 3.380955821 -> 3.398203612, B32 0.1908498315 -> 0.1918234431, Model!B106 0.699701628 -> 0.7006752396 (+0.139%). This is not a proposed change.",
+  "evidence": [
+    {
+      "cell": "Model!A28",
+      "value": "Annual under-20 mortality rate in low-income countries"
+    },
+    {
+      "cell": "Model!B28",
+      "formula": "=(1-(20*(499/100000)))"
+    },
+    {
+      "cell": "Model!B28",
+      "value": 0.9002
+    },
+    {
+      "cell": "Model!A30",
+      "value": "Number of children surviving to adulthood (with contraception)"
+    },
+    {
+      "cell": "Model!B30",
+      "formula": "=(B27-'Pregnancies averted'!C24)*B28"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
