@@ -1,0 +1,81 @@
+{
+  "id": "cost-effectiveness-analysis-at-b2-header-says-3-year-base",
+  "snapshot": "a534d086679b",
+  "unit": "cost-effectiveness-analysis-at-r0001-r0057",
+  "category": "label-mismatch",
+  "cells": [
+    "Cost-effectiveness analysis at !B2:F2"
+  ],
+  "claim": "The scenario header of every column of the at-scale tab reads 'Costs: 3 year base, benefits: 15 years', the header of the base-case scenario in the main analysis tab, but row 7 of this tab takes its cost per farmer from the 'Blue Sky ... (at scale)' block for 2025 to 2027, not from the base case.",
+  "evidence": [
+    {
+      "cell": "Cost-effectiveness analysis at !A2",
+      "value": "Scenario"
+    },
+    {
+      "cell": "Cost-effectiveness analysis at !B2",
+      "value": "Costs: 3 year base, benefits: 15 years"
+    },
+    {
+      "cell": "Cost-effectiveness analysis at !A7",
+      "value": "Estimated cost per adopting farmer at scale"
+    },
+    {
+      "cell": "Cost-effectiveness analysis at !B7",
+      "formula": "=-'Program costs and room for more'!Y3"
+    },
+    {
+      "cell": "Program costs and room for more!U1",
+      "value": "Blue Sky: Cost per Adopter (at scale) - used for value of information (VOI)"
+    },
+    {
+      "cell": "Program costs and room for more!Y3",
+      "value": -4.12454624
+    },
+    {
+      "cell": "Cost-effectiveness analysis!B2",
+      "value": "Costs: 3 year base, benefits: 15 years"
+    },
+    {
+      "cell": "Cost-effectiveness analysis!B7",
+      "formula": "=-'Program costs and room for more'!M3"
+    },
+    {
+      "cell": "Program costs and room for more!I1",
+      "value": "Base Case: Cost Per Adopter"
+    },
+    {
+      "cell": "Program costs and room for more!F2",
+      "value": "Base case 3 year average"
+    },
+    {
+      "cell": "Program costs and room for more!M3",
+      "value": -4.587709961
+    },
+    {
+      "cell": "Cost-effectiveness analysis!C2",
+      "value": "Costs: faster growth, benefits 15 years"
+    },
+    {
+      "cell": "Cost-effectiveness analysis!C7",
+      "formula": "=-'Program costs and room for more'!S3"
+    }
+  ],
+  "expected": "B2:F2 should name the cost scenario the tab uses, for example 'Costs: blue sky at scale (2025 to 2027), benefits: 15 years'.",
+  "proposed_fix": [
+    {
+      "cell": "Cost-effectiveness analysis at !B2:F2",
+      "value": "Costs: blue sky at scale, benefits: 15 years"
+    }
+  ],
+  "explanation": "In the main tab 'Cost-effectiveness analysis', row 2 names each column's scenario, and the names correspond to blocks of 'Program costs and room for more': 'Costs: 3 year base' columns read column M of that tab (block 'Base Case: Cost Per Adopter', which the summary column F calls 'Base case 3 year average'), and 'Costs: faster growth' columns read column S (block 'Blue Sky: Cost per Adopter'). The at-scale tab is the same model with one column per country, and its row 7, labelled 'Estimated cost per adopting farmer at scale', reads column Y: the third block, 'Blue Sky: Cost per Adopter (at scale) - used for value of information (VOI)', for 2025 to 2027. Its row 2 nevertheless carries the first scenario's header, 'Costs: 3 year base, benefits: 15 years', in all five columns. That header was right for the columns of the main tab this tab was built from and was not changed when row 7 was repointed. The benefits half of the header is right (row 12 reads the 15-year totals of the country tabs: Kenya!C66, Burundi!C57, Rwanda!C50, Malawi!C52, Ethiopia!C49). The costs half names the wrong scenario: the base-case figure for Kenya is 4.59 dollars per farmer and the one used here is 4.12. A reader comparing the two tabs by their scenario headers would take the at-scale results to rest on the same base-case costs as columns B, E, H, K and N of the main tab. Innocent reading considered: the at-scale figure is also an average over three years (2025, 2026, 2027), so '3 year' still fits; but 'base' is the workbook's own name for a different block from the one read, and the tab's summary (the note on 'Program costs and room for more'!A1) describes these costs as blue sky costs at scale. The 2023 version of the workbook (sources/1GEQDO03Zt) has the same header. No formula reads row 2.",
+  "impact": {
+    "size": "none",
+    "basis": "B2:F2 are text that no formula reads. Row 7 and everything below it are correct as they stand; changing the header cannot move 'Cost-effectiveness analysis at '!B132:F132, Updated VOI!B44 or B51."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

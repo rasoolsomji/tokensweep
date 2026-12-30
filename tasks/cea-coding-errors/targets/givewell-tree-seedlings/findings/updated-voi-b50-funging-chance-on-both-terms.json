@@ -1,0 +1,78 @@
+{
+  "id": "updated-voi-b50-funging-chance-on-both-terms",
+  "snapshot": "a534d086679b",
+  "unit": "cost-effectiveness-analysis-at-r0001-r0057",
+  "category": "logic-slip",
+  "cells": [
+    "Updated VOI!B50"
+  ],
+  "claim": "B50, units of value with funging, multiplies the value of the evaluation (B42) by the chance that One Acre Fund would pay for the study without GiveWell (B47), where it should be multiplied by the chance that it would not (1-B47); the two agree only because B47 is 50%.",
+  "evidence": [
+    {
+      "cell": "Updated VOI!A47",
+      "value": "Chance that 1AF would fund this without us"
+    },
+    {
+      "cell": "Updated VOI!B47",
+      "value": 0.5
+    },
+    {
+      "cell": "Updated VOI!A48",
+      "value": "CE of counterfactual 1AF programming"
+    },
+    {
+      "cell": "Updated VOI!B48",
+      "value": 2
+    },
+    {
+      "cell": "Updated VOI!A50",
+      "value": "Units of value with funging"
+    },
+    {
+      "cell": "Updated VOI!B50",
+      "formula": "=(B47*B42)+(B48*B4)*B10*B47"
+    },
+    {
+      "cell": "Updated VOI!B50",
+      "value": 54915.99429
+    },
+    {
+      "cell": "Updated VOI!B42",
+      "formula": "=B35*(1+B40)"
+    },
+    {
+      "cell": "Updated VOI!B51",
+      "formula": "=B50/B4/B10"
+    },
+    {
+      "cell": "Updated VOI!B44",
+      "formula": "=B43/B10"
+    },
+    {
+      "cell": "Updated VOI!B44",
+      "value": 17.83825255
+    },
+    {
+      "source": "1GEQDO03Zt",
+      "cell": "Updated VOI!B50",
+      "formula": "=(B47*B42)+(B48*B4)*B10*B47"
+    }
+  ],
+  "expected": "B50 should weight the value of the evaluation by the chance that One Acre Fund would not have paid for it, and the value of One Acre Fund's counterfactual programming by the chance that it would: (1-B47)*B42 + B47*B48*B4*B10.",
+  "proposed_fix": [
+    {
+      "cell": "Updated VOI!B50",
+      "formula": "=((1-B47)*B42)+(B48*B4)*B10*B47"
+    }
+  ],
+  "explanation": "Rows 46 to 51 are an 'Illustrative intraorg funging adjustment'. B47 is the 'Chance that 1AF would fund this without us' (50%) and B48 is the cost-effectiveness of what One Acre Fund would otherwise do with the money (2 times cash). There are two cases. If One Acre Fund would have paid for the study anyway (probability B47), GiveWell's grant does not cause the study; it frees One Acre Fund's money for its counterfactual programming, worth B48*B4*B10 units (2 times cash on the study cost). If it would not have paid (probability 1-B47), the grant causes the study and is worth B42, the total units of value of the evaluation. B50 gets the second term right, (B48*B4)*B10*B47, but its first term is B47*B42: the full value of the evaluation weighted by the chance that the grant was not needed for it. The intended weight is 1-B47. Because B47 is typed as 0.5, B47 and 1-B47 are the same number and the result today is what was meant. The formula shows itself at the ends of the range: with B47 = 1 (One Acre Fund certain to pay for the study itself) it gives 19.8 times cash, higher than the 17.8 of B44 with no funging at all, where the answer should be the 2 times cash of B48; with B47 = 0 (no funging) it gives 0, where the answer should be B44's 17.8. So as written, the more likely One Acre Fund is to pay for the study itself, the better the grant looks, which is the reverse of what a funging adjustment is for. B47 is a subjective probability that the authors would be expected to revise, so this is latent and not harmless. Checked for an innocent reading: the label on A47 is unambiguous about which event the 50% is the chance of, the second term of the same formula uses B47 as that chance (it multiplies the counterfactual-programming value, which arises only if One Acre Fund would have paid), and there is no note on rows 46 to 51. The 2023 version of the workbook (sources/1GEQDO03Zt) has the identical formula; only the study cost in B4 differs between the two. I came to this cell from my unit by following its results forward: 'Cost-effectiveness analysis at '!B132:D132 feed the summary in 'Program costs and room for more', which feeds this tab.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (B50 set to =((1-B47)*B42)+(B48*B4)*B10*B47): B50 54915.99429 and B51 9.919126274 unchanged, B44 unchanged. B47 = 0.8, as written: B50 -> 87865.59087, B51 9.919126274 -> 15.87060204; corrected: B50 -> 28610.0467, B51 -> 5.16765051. B47 = 0.2, as written: B51 -> 3.96765051; corrected: B51 -> 14.67060204. B47 = 1, as written: B51 -> 19.83825255 (above B44 = 17.83825255); corrected: B51 -> 2. B47 = 0, as written: B51 -> 0; corrected: B51 -> 17.83825255, equal to B44."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
