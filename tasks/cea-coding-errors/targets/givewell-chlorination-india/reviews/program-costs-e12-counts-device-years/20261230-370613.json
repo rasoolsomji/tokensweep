@@ -1,0 +1,33 @@
+{
+  "finding": "program-costs-e12-counts-device-years",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by a model that has already reviewed this finding, recorded as the task asks: I came to the same fact while auditing program-costs-r0001-r0104, before looking at the findings on these rows. H12 is =sum('Program reach'!I45:M46). Rows 45 and 46 of Program reach are 'Cumulative number of ILC device installations by end of year' for the two states, filled from Inputs!I51:J55, and the last two years hold the same stock (4,272 and 9,224). Adding the five year-end stocks of both states gives 35,751, while the number of devices installed by the end of the grant period is 4,272 + 9,224 = 13,496. H13 divides each state's reach summed over Years 1 to 5 by people per device, so it is in the same unit, device-years. H14 is the ratio of the two minus one, so the adjustment is computed on a consistent basis and no number is wrong; only the two labels describe a count of devices where the cells hold a sum over years. In my own pass I had first set this aside as a merely imprecise label, because the rows exist only to form the ratio in H14. On reflection it meets the task's test for a label mismatch: a reader who takes E12 at its word would think Evidence Action plans about 35,800 installations, more than two and a half times the 13,496 in Inputs row 55. I keep the confidence at medium because the label does say 'over grant period', which an author could defend as meaning a sum over the period's years. Impact none, as filed.",
+  "impact_check": "No recalculation is needed: the finding changes only the text of E12 and E13. From the snapshot, H12 = 35751, the year-5 stocks are Inputs!I55 = 4272 and J55 = 9224 (sum 13496), and H14 = -0.2779824844 is unchanged by any relabelling.",
+  "evidence": [
+    {
+      "cell": "Program costs!H12",
+      "formula": "=sum('Program reach'!I45:M46)"
+    },
+    {
+      "cell": "Program costs!H12",
+      "value": 35751
+    },
+    {
+      "cell": "Inputs!I55",
+      "value": 4272
+    },
+    {
+      "cell": "Inputs!J55",
+      "value": 9224
+    },
+    {
+      "cell": "Program costs!H14",
+      "formula": "=H13/H12-1"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
