@@ -1,0 +1,81 @@
+{
+  "id": "cea-ghg-i48-minimum-above-estimate",
+  "snapshot": "5aed9aae4cba",
+  "unit": "cea-ghg-r0001-r0053",
+  "category": "transcription-error",
+  "cells": [
+    "CEA-GHG!I48"
+  ],
+  "claim": "I48, the 5th-percentile minimum for the reduction in PM2.5 emissions, is 0.1, which is above the estimate itself (B48 = 0.09); the maximum the sheet derives from it is therefore below the minimum (J48 = 0.08) and the simulated value K48 is #NUM!. The workbook's own statement of this interval (the description on CEA-Health!B101, the same quantity from the same table) is 4 to 14%.",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!I1",
+      "value": "Min (p05)"
+    },
+    {
+      "cell": "CEA-GHG!A48",
+      "value": "Reduction in PM2.5 emissions"
+    },
+    {
+      "cell": "CEA-GHG!B48",
+      "value": 0.09
+    },
+    {
+      "cell": "CEA-GHG!I48",
+      "value": 0.1
+    },
+    {
+      "cell": "CEA-GHG!J48",
+      "formula": "=IF(I48=\"\",\"\", B48+(B48-I48))"
+    },
+    {
+      "cell": "CEA-GHG!J48",
+      "value": 0.08
+    },
+    {
+      "cell": "CEA-GHG!K48",
+      "formula": "=IF(($J48-$I48)=0,B48, NORMINV(rand(), AVERAGE($B48,(I48+J48)/2), (($J48-$I48)/(1.96*2))))"
+    },
+    {
+      "cell": "CEA-GHG!K48",
+      "value": "#NUM!"
+    },
+    {
+      "cell": "CEA-GHG!E48",
+      "value": "Brooks RCT p. 38 Table S13"
+    },
+    {
+      "cell": "CEA-Health!B101",
+      "value": 0.09
+    },
+    {
+      "cell": "CEA-Health!E101",
+      "value": "Brooks RCT p. 38 Table S13"
+    },
+    {
+      "cell": "CEA-GHG!I47",
+      "value": 0.04
+    },
+    {
+      "cell": "CEA-GHG!J47",
+      "value": 0.14
+    }
+  ],
+  "expected": "I48 should hold the lower end of the 90% interval for the PM2.5 reduction, 0.04 by the workbook's own description of that interval, so that J48 comes out at 0.14 and K48 can be drawn.",
+  "proposed_fix": [
+    {
+      "cell": "CEA-GHG!I48",
+      "value": 0.04
+    }
+  ],
+  "explanation": "Columns I to L are the template's optional uncertainty section. Column I is headed 'Min (p05)' and column J 'Max (p95)'; the note on I5 says 'in all cases the lower number should go in Column I and the higher number should go in Column J', and column J's formula suggests the maximum that puts the estimate at the midpoint. Row 48 is the reduction in PM2.5 emissions, 0.09, sourced to Table S13 of the Brooks trial. Its minimum is typed as 0.1, larger than the estimate. The formula in J48 then returns 0.09 + (0.09 - 0.1) = 0.08, a maximum below the minimum, and K48 asks NORMINV for a draw with a negative standard deviation, (0.08 - 0.1)/3.92, which is #NUM!. So the cell contradicts its own column heading and breaks the two cells built on it. The workbook says elsewhere what the interval is: CEA-Health!B101 is the same 0.09 from the same table ('Brooks RCT p. 38 Table S13'), and its description reads 'ITT estimate for reduction in PM2.5 particulate matter from Bangladesh RCT. Note: 90% CI is from 4 to 14%.' That interval, 0.04 and 0.14, is typed in this tab one row up, in I47:J47, on the CO2 reduction (Table S12); whether the CO2 interval is the same or the PM2.5 interval was entered on the wrong row I cannot tell without the paper, which is not in the repository, and I make no claim about row 47. With 0.04 in I48, J48 becomes 0.14 and the midpoint L48 stays 0.09. Innocent explanations considered: that 0.1 is meant as a maximum (then it is in the wrong column and still disagrees with the 14% in the description), or as an absolute half-width (the column heading and its note say otherwise, and the other filled rows, 12, 13 and 49, hold minimum values below their estimates). I checked what the slip reaches: nothing reads K48 (the cells that use the PM2.5 reduction, B62 and B79, read B48, and K62 draws from its own empty range), and the hidden Uncertainty tab holds pasted results, so no result on any tab changes. The README lists '#NUM!' cells in this optional section as a thing to know; this is the cause of the one in row 48. Separately, and not part of this finding: the description in D48 repeats D47's wording ('percentage reduction in tons of CO2') on the PM2.5 row, while its source cell E48 correctly names Table S13.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves: recalc.py with CEA-GHG!I48 = 0.04 leaves CEA-GHG!B321 at 2.158609867 and CEA-Health!B313 at 314.558381. What changes is inside the optional uncertainty columns of row 48: J48 0.08 -> 0.14, L48 unchanged at 0.09, and K48 stops being #NUM! (recalc.py keeps the stored value of K48 because it is a random draw). I use 'small' because stored numbers are wrong today although no result reads them; 'none' would say no number changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

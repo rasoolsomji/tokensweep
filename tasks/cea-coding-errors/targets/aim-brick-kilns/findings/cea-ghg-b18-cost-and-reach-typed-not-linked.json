@@ -1,0 +1,103 @@
+{
+  "id": "cea-ghg-b18-cost-and-reach-typed-not-linked",
+  "snapshot": "5aed9aae4cba",
+  "unit": "cea-ghg-r0001-r0053",
+  "category": "hardcoded-value",
+  "cells": [
+    "CEA-GHG!B18",
+    "CEA-GHG!B26",
+    "CEA-GHG!B133"
+  ],
+  "claim": "The greenhouse-gas model takes most of its cost, scale and timing inputs from CEA-Health by formula, but three of the charity's own figures are typed again: the cost per kiln in Bangladesh (B18 = 486), the discount for AIM efficiency (B26 = 0.2) and the number of kilns reached (B133 = 500). They equal CEA-Health!B19, B27 and B121 today, but a change to any of those moves the dollars per DALY and leaves the dollars per ton where it was.",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!B18",
+      "value": 486
+    },
+    {
+      "cell": "CEA-Health!B19",
+      "value": 486
+    },
+    {
+      "cell": "CEA-GHG!B26",
+      "value": 0.2
+    },
+    {
+      "cell": "CEA-Health!B27",
+      "value": 0.2
+    },
+    {
+      "cell": "CEA-GHG!B133",
+      "value": 500
+    },
+    {
+      "cell": "CEA-Health!B121",
+      "value": 500
+    },
+    {
+      "cell": "CEA-GHG!B19",
+      "formula": "='CEA-Health'!B20"
+    },
+    {
+      "cell": "CEA-GHG!B12",
+      "formula": "='CEA-Health'!B13"
+    },
+    {
+      "cell": "CEA-GHG!B13",
+      "formula": "='CEA-Health'!B14"
+    },
+    {
+      "cell": "CEA-GHG!B14",
+      "formula": "='CEA-Health'!B15"
+    },
+    {
+      "cell": "CEA-GHG!B32",
+      "formula": "='CEA-Health'!B33"
+    },
+    {
+      "cell": "CEA-GHG!B49",
+      "formula": "='CEA-Health'!B39"
+    },
+    {
+      "cell": "CEA-GHG!B150",
+      "formula": "='CEA-Health'!B140"
+    },
+    {
+      "cell": "CEA-GHG!B20",
+      "formula": "=B19*B18"
+    },
+    {
+      "cell": "CEA-GHG!B27",
+      "formula": "=B24*(1-B26)"
+    },
+    {
+      "cell": "CEA-GHG!B136",
+      "formula": "=B133"
+    }
+  ],
+  "expected": "B18, B26 and B133 of CEA-GHG should read CEA-Health!B19, B27 and B121, as the cells around them read their counterparts, so that the two results always describe the same charity.",
+  "proposed_fix": [
+    {
+      "cell": "CEA-GHG!B18",
+      "formula": "='CEA-Health'!B19"
+    },
+    {
+      "cell": "CEA-GHG!B26",
+      "formula": "='CEA-Health'!B27"
+    },
+    {
+      "cell": "CEA-GHG!B133",
+      "formula": "='CEA-Health'!B121"
+    }
+  ],
+  "explanation": "The workbook has two results for one charity: dollars per DALY (CEA-Health!B313) and dollars per ton of CO2 equivalent (CEA-GHG!B321). The same training of the same kilns produces both, so the cost side must be identical, and the GHG tab is built that way: 47 of its cells are plain links to CEA-Health, among them the three fixed-cost inputs (B12:B14), the share of the cost that is engineers (B19 ='CEA-Health'!B20), the fixed cost at scale (B32), the discount rate (B49) and the whole block on the chance of success, timing and scaling (B150 to B216). Inside that run of links three inputs are typed numbers: B18, the cost of the intervention per kiln in Bangladesh, sits directly above the linked B19 and feeds B20 and B21; B26, the discount for AIM efficiency, feeds B27; and B133, the number of kilns reached, feeds B136. Each has the same label, description and value as its CEA-Health counterpart (B19, B27, B121), so nothing is wrong today. But these are the inputs an author is most likely to revise (the cost per kiln is from one trial, the efficiency discount is described as a subjective estimate, and the reach as a best guess), and a revision made in CEA-Health, where the tab's other links send the reader, reaches only one of the two results. recalc.py shows it for each: the health result moves and the GHG result does not, where with the link both move by the same percentage, as they must, since both are cost divided by a benefit that does not depend on these inputs. Innocent explanations considered. (1) That the GHG model is meant to stand alone: it cannot, with 47 links into CEA-Health, and its own location cell B4 is the one input the README says is set separately. (2) That the values could legitimately differ between the two results: a kiln costs the same to train whichever benefit is counted, and the reach is the same visits. I have left out inputs where a difference could be meant: the years that the impact lasts and the delay (B70, B71, B87, B88, B97, B119, B120, which differ from the health tab's delay on purpose) and the typed adjustments inside the second SO2 estimate (B113, B114), which an earlier audit recorded. An earlier audit of rows 100 to 152 left the typed reach as a lead; I reached B18 and B26 from my own rows and tested all three.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. The three links alone: CEA-Health!B313 314.558381 and CEA-GHG!B321 2.158609867, both unchanged. CEA-Health!B19 = 600, workbook as it stands: CEA-Health!B313 314.558381 -> 349.4279305 (+11.1%), CEA-GHG!B27 unchanged at 570.452459, CEA-GHG!B321 unchanged at 2.158609867. Same input with CEA-GHG!B18 ='CEA-Health'!B19: CEA-GHG!B27 -> 704.2622951 and CEA-GHG!B321 -> 2.397896937 (+11.1%). CEA-Health!B27 = 0.1: CEA-Health!B313 -> 333.1401804 (+5.91%), CEA-GHG!B321 unchanged as written and -> 2.286124687 (+5.91%) with B26 linked. CEA-Health!B121 = 600: CEA-Health!B313 -> 286.9077167 (-8.79%), CEA-GHG!B321 unchanged as written and -> 1.968861316 (-8.79%) with B133 linked."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
