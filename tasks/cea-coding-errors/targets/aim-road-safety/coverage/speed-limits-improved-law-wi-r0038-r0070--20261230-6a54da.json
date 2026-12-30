@@ -1,0 +1,84 @@
+{
+  "unit": "speed-limits-improved-law-wi-r0038-r0070",
+  "snapshot": "66795ce5497b",
+  "completed": true,
+  "checked": "Read every row of the unit (rows 39 to 70) and the inputs above it (rows 1 to 36), formula by formula. Rows 40 to 44: checked each pattern and each typed stretch against the timing inputs B5, B6 and B11, and used trace.py to see what reads those inputs. Rows 47 to 70: checked each output against its label and against the rows it reads, and listed what reads them (Summary!C7:D7 read B64:B65; rows 57, 59, 62, 67, 69 and 70 are read by nothing). Then compared the whole calculation and output block, line by line by label, with the other five case tabs of this workbook, with the tabs of the publisher's two country workbooks in sources/ (1EOOqxiWJI, 1U0WdV5stB), and with the Lebanon tab of aim-tobacco-tax, which shares the layout. That comparison produced most of the findings. Followed row 41 back through B10 and B8 into Calculations rows 63 to 70, and the government cost row of the child restraints tab back into its B9:B11. Every correction was measured with recalc.py, watching the tab's outputs and Summary!C2:D7; for the timing finding I first checked that the proposed formulas reproduce today's values exactly.",
+  "not_checked": "Typed inputs in rows 3 to 36 were read but not audited (they belong to the unit above); none of the unit's rows holds a typed number other than the year row and the hand-laid zeros. No typed value was checked against a web page or the four cited workbooks that are not public. In the other five tabs I compared formulas by pattern and did not audit their inputs. Future growth rates and Summary rows 8 to 11 were not looked at.",
+  "findings": [
+    "speed-limits-improved-law-wi-b59-reads-annual-dalys",
+    "speed-limits-improved-law-wi-b8-thirty-year-cost-charged-yearly",
+    "speed-limits-improved-law-wi-b48-government-costs-discounted-two-ways",
+    "seat-belts-improved-law-e36-probability-applied-twice",
+    "child-restraints-new-law-b9-probability-applied-twice",
+    "speed-limits-improved-law-wi-b5-timing-inputs-unwired"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Speed limits - Improved law (wi!E42:AY42",
+      "suspicion": "Mechanical lead: row 42 'Health benefit (DALYs)' reads B26, whose label is 'Total annual DALYs averted'.",
+      "why_dismissed": "Right for this row: each year of the timeline takes one year's expected DALYs. (The same cell is the wrong one for B59:B60, which is filed.)"
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!A41:A44",
+      "suspicion": "The notes on rows 41 to 44 say costs rise with population growth, that benefits follow the trend in alcohol consumption, and that a DALY is worth three times income, none of which the formulas do (costs are flat, there is no trend, the moral weight is 2.8).",
+      "why_dismissed": "The README says notes that mention alcohol were carried over from an earlier model; the same notes sit unchanged on all six tabs and in the tobacco tax model. Stale template notes over formulas that follow the inputs; not filed."
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!B47:B48, Speed limits - Improved law (wi!B51:B53",
+      "suspicion": "NPV over a whole row (40:40) takes in column A and the columns after AY.",
+      "why_dismissed": "Column A is text and the cells after AY are empty; recalc.py reproduces every value. The older tabs use B34:AY34 instead; both give the same result."
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!B51:B53",
+      "suspicion": "The yearly chance of the law passing anyway (B13) is added to the discount rate instead of being modelled as a declining share.",
+      "why_dismissed": "A modelling choice, used the same way in every tab and in the tobacco tax model. (That the government cost line applies it in only three of six tabs is filed.)"
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!B40",
+      "suspicion": "Year 1 carries the fixed cost only, with no ongoing cost, and NPV discounts year 1 by a full year.",
+      "why_dismissed": "The same in every tab and in the template; a convention, not a slip."
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!B69",
+      "suspicion": "'Charity - benefit-cost ratio' divides benefits net of government costs (B56) by the charity's cost, while the total ratio divides gross benefits by total costs.",
+      "why_dismissed": "The same pair of definitions is in all six tabs; a choice of definition."
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!B44:D44",
+      "suspicion": "These three cells multiply by the probability of success although B35 already includes it.",
+      "why_dismissed": "Real but zero-valued today; covered as part of seat-belts-improved-law-e36-probability-applied-twice and removed by the proposed fix of the timing finding, so not filed on its own."
+    },
+    {
+      "cells": "Child restraints - New law!B10",
+      "suspicion": "'Ongoing cost of child seat provision' buys the full number of seats in every one of 47 years, much as the speed bump cost is charged every year.",
+      "why_dismissed": "Unlike the speed bumps, nothing in the workbook says the figure covers more than a year (the label says 'ongoing' and Calculations gives a price per seat), so I cannot show it was not meant. A person may want to look: a seat lasts several years."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Seat belts - Improved law!B66:B67",
+      "note": "These repeat the cost per DALY 'with the economic benefit counted in' as =B56*1/(1+B$45/B$46), dividing the income benefit by the total benefit (B46). The DALY-equivalent line D54 on the same tab uses income over health benefit (B45/B44), which is what turns health DALYs into total DALY equivalents. With B44 the two cells would be 12.92 and 68.66 instead of 13.67 and 72.65 (-5.5%). No label or note says which is meant, so I left it; nothing reads the cells."
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!B24",
+      "note": "The fatality formula adds B22 ('Reduction in speed due to speed bumps', 20%) to B21 (25%, the share of the limit change that shows up in speeds) and applies the sum to the 30 km/h gap between the limits. If the 20% from the cited paper is a reduction in travelling speed, it belongs on the speed, not on the gap (16 km/h against 6 km/h). I did not have the source to check."
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!C26:C27, Speed limits - Improved law (wi!C33, Speed limits - Improved law (wi!C35",
+      "note": "The descriptions of rows 26, 27 and 35 describe the seat belt calculation (wearing rates, rear seats), not the speed formula in column B; and C33 quotes 45% and about 61.82% for the share of injuries from speeding while B33 is =B16, 40%. Not checked further; these rows belong to the unit above."
+    },
+    {
+      "cells": "Summary!I2:I7",
+      "note": "The adjustment to a population of 25 million multiplies the charity's cost per DALY by population/25 million and exists for four of the six cases (rows 4 and 5 have none). Seen while tracing what reads B64:B65; not audited."
+    },
+    {
+      "cells": "Seat belts - Improved law!E32:AY36, Seat belts - New law!B38:AY42, Child restraints - New law!B35:AY39, Drink driving - Improved law!B34:AY38, Speed limit-Improved law (witho!B35:AY39",
+      "note": "Four of this cycle's findings name cells in these tabs (the probability factor in the economic benefit row, the government cost discounting, the child seat count, the unwired timing inputs). Whoever audits them should review those findings, not file them again."
+    }
+  ],
+  "feedback": "A choice the instructions do not cover: two findings (speed-limits-improved-law-wi-b59-reads-annual-dalys and seat-belts-improved-law-e36-probability-applied-twice) are about numbers that are wrong in the workbook today but that no output cell named in the README reads. 'none' and 'latent' are both defined as no number changing today, and small/moderate/large are defined on the headline outputs, so no size fits; I used 'small' and said so in each basis. A size for 'a displayed result is wrong but no headline output moves' would help. Second, for a workbook made of several copies of one template, the most productive step by far was comparing the unit's rows with the same rows of the sister tabs by label; unit.py could offer that (for example print, for each formula row, the formula under the same label in other tabs). Five of the six findings are outside the unit's rows and were found that way or by following a reference; the unit's own 33 rows hold one.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
