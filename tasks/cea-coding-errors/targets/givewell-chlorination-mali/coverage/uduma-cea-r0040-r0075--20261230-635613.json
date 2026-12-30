@@ -1,0 +1,67 @@
+{
+  "unit": "uduma-cea-r0040-r0075",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row of the unit with its notes, and rows 3 to 39 and 76 to 119 of the tab for context. Rows 41 to 53 (the income-effects method the Uduma columns use): read each formula, compared column F with G cell by cell, and traced the cross-tab references with trace.py --brief (row 48 into 'Baseline mortality'!B42:D42, row 49 into 'Moral weights'!B9:B11, each under its own country). Followed row 48 back through 'Baseline mortality' rows 28 to 42 and 'Over-5 mortality scaling' rows 4 to 21 to see that each country reads its own columns and pasted rows. Ran whence.py on the typed inputs: F41:I41 (0.31) is the cited vitamin A model's 'Main CEA'!H59 (0.30647) rounded, F42:I42 (-0.2) equals its H60, G56:I57 (0.126, 0.44) match the 2022 water quality model in sources/1sppKf7uwB. Rows 56 to 67 (the older method, whose result nothing reads in the Uduma columns): read the formulas, checked G58:I59 and G66:I66 land on the right country rows, and matched G60:I60 to the 2022 under-5 YLD rates pasted in 'Morbidity effect'!J10, J12 and J14. Rows 70 to 75: recomputed rows 72, 73 and 75 by hand and checked the four terms summed are the four benefit blocks (rows 15, 28, 38, 53). Followed the unit's results down: rows 96, 109 to 113 and 116 to 119, and the weighted averages in C2:E2. Then git pull, unit.py --leads (no leads, no findings on these rows) and pick.py --existing on the cells filed.",
+  "not_checked": "The reference columns K to M beyond reading them: most show #REF! and the README says they are not part of the result. The typed 5-14 YLD rates in G61:I61, which no tab or source workbook holds (the note cites the GBD results tool); nothing reads the block they feed. The judgement inputs in rows 42, 51, 63, 70 and 71 beyond their notes. The LeverageFunging and Uduma costs tabs beyond the rows row 100 and rows 104 to 105 read.",
+  "findings": [
+    "uduma-cea-f52-piped-column-omits-5-14-adjustment"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Uduma CEA!F41:I41",
+      "suspicion": "The typed 0.31 differs from the cell its note cites (vitamin A model 'Main CEA'!H59 = 0.30647) by 1.15%.",
+      "why_dismissed": "It is that figure rounded to two decimals; rounding of an entered value is not reportable. Using 0.30647 would lower the development-effects block by 1.14%."
+    },
+    {
+      "cells": "Uduma CEA!G60:I61",
+      "suspicion": "In the Uduma columns the 5-14 YLD rate (288, 220, 220) is far above the under-5 rate (77, 102, 79), the reverse of the reference columns K:M, which looked like swapped rows.",
+      "why_dismissed": "G60:I60 equal the 2022 under-5 rates pasted in 'Morbidity effect'!J10, J12, J14, so they are in the right row. The 5-14 rates are not in the workbook or in sources/ and are not implausible against the all-ages rates in 'Morbidity effect'!J11, J13, J15 (215, 163, 158). Nothing reads rows 62, 64 or 67 for these columns, so no result depends on them. Left for anyone with the GBD query."
+    },
+    {
+      "cells": "Uduma CEA!B58:B61",
+      "suspicion": "The notes say the population shares and YLD rates are 2019 GBD figures, but the Uduma columns hold 2021 population shares and 2022 rates.",
+      "why_dismissed": "The notes are still right for the reference columns K:M, which hold the 2019 figures, and the block is unused for the Uduma columns. A stale note of little consequence; not filed."
+    },
+    {
+      "cells": "Uduma CEA!G60:I60",
+      "suspicion": "Typed copies of 'Morbidity effect'!J10, J12, J14 where row 31 of the same tab links to that table.",
+      "why_dismissed": "The values agree to every digit and the block's result is read by nothing, so a drift could not reach a result."
+    },
+    {
+      "cells": "Uduma CEA!G65:I65",
+      "suspicion": "Mechanical lead: row 65 reads row 8 (under-5 mortality) and skips row 33, which carries the same label.",
+      "why_dismissed": "The note on B65 says the development effects take the same internal validity adjustment as the mortality estimate; row 33 is the morbidity one."
+    },
+    {
+      "cells": "Uduma CEA!F73:I73",
+      "suspicion": "Mechanical lead: row 73 is read by nothing, and K75:M75 add it where F75:I75 multiply by row 72.",
+      "why_dismissed": "Row 73 is the difference between row 75 and the sum of the four benefit blocks, shown for information; the two forms of row 75 are algebraically the same."
+    },
+    {
+      "cells": "Uduma CEA!F48, Uduma CEA!F49",
+      "suspicion": "Mechanical lead: column F is a separate pattern from G:I in rows 48 and 49.",
+      "why_dismissed": "F and G both read the Mali cell ('Baseline mortality'!B42, 'Moral weights'!B9), as they should; the fill simply does not continue from F to G."
+    },
+    {
+      "cells": "Baseline mortality!B39:D39",
+      "suspicion": "The 5-14 deaths averted use the all-ages over-5 internal validity adjustment ('Uduma CEA'!G22:I22) with a 5-14 scaling factor.",
+      "why_dismissed": "A modelling choice the row label states ('Internal validity adjustment, 5 - 14 year old mortality'); each country reads its own column."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Uduma CEA!D2",
+      "note": "D2 is headed 'Mali and Burkina Faso (large piped systems only)' and averages F2 (Mali, large piped systems) with H2, the all-systems Burkina Faso column; there is no large-piped column for Burkina Faso. The note on D1 says Uduma has large piped systems in both countries. Possibly deliberate if all of Burkina Faso's systems are of that kind; I did not audit row 2 or the costs tab."
+    },
+    {
+      "cells": "Uduma costs!C2",
+      "note": "The header reads 'Mali (including large piped systems only)', which contradicts itself ('including' against 'only'); 'Uduma CEA'!F1 says 'large piped systems only'. A label for whoever audits that tab."
+    }
+  ],
+  "feedback": "For a column that is a variant of its neighbour (here F against G), a compare.py mode that prints only the cells whose formulas differ after adjusting for position would have found this slip in one command; I compared the two columns by reading the view. No command was refused.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
