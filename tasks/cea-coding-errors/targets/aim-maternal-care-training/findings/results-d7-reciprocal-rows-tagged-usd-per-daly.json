@@ -1,0 +1,100 @@
+{
+  "id": "results-d7-reciprocal-rows-tagged-usd-per-daly",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "results-r0001-r0027",
+  "category": "label-mismatch",
+  "cells": [
+    "Results!A7",
+    "Results!D7",
+    "Results!A11",
+    "Results!D11",
+    "Results!A18",
+    "Results!D18",
+    "Results!A24",
+    "Results!D24"
+  ],
+  "claim": "Results rows 7, 11, 18 and 24 hold 1000 divided by the cost per DALY in the row above, that is DALYs averted per 1,000 US dollars, but each carries the same label and the same unit, 'USD 2023/DALY', as the row above it, so the tab shows two different numbers per country under one name and unit.",
+  "evidence": [
+    {
+      "cell": "Results!A6",
+      "formula": "=\"Cost-effectiveness at scale - adjusted\""
+    },
+    {
+      "cell": "Results!D6",
+      "value": "USD 2023/DALY"
+    },
+    {
+      "cell": "Results!F6",
+      "value": 33.29315659
+    },
+    {
+      "cell": "Results!A7",
+      "formula": "=\"Cost-effectiveness at scale - adjusted\""
+    },
+    {
+      "cell": "Results!D7",
+      "value": "USD 2023/DALY"
+    },
+    {
+      "cell": "Results!F7",
+      "formula": "=1000*(1/F6)"
+    },
+    {
+      "cell": "Results!F7",
+      "value": 30.03620271
+    },
+    {
+      "cell": "Results!D11",
+      "value": "USD 2023/DALY"
+    },
+    {
+      "cell": "Results!F11",
+      "formula": "=1000*(1/F10)"
+    },
+    {
+      "cell": "Results!D18",
+      "value": "USD 2023/DALY"
+    },
+    {
+      "cell": "Results!F18",
+      "formula": "=1000*(1/F17)"
+    },
+    {
+      "cell": "Results!D24",
+      "value": "USD 2023/DALY"
+    },
+    {
+      "cell": "Results!F24",
+      "formula": "=1000*(1/F23)"
+    }
+  ],
+  "expected": "Column D of rows 7, 11, 18 and 24 should read DALYs per 1,000 USD 2023, and the labels in column A should say so, as the template's rows do.",
+  "proposed_fix": [
+    {
+      "cell": "Results!D7",
+      "value": "DALY / 1,000 USD 2023"
+    },
+    {
+      "cell": "Results!D11",
+      "value": "DALY / 1,000 USD 2023"
+    },
+    {
+      "cell": "Results!D18",
+      "value": "DALY / 1,000 USD 2023"
+    },
+    {
+      "cell": "Results!D24",
+      "value": "DALY / 1,000 USD 2023"
+    }
+  ],
+  "explanation": "Each result is given twice: once as cost per DALY (rows 6, 10, 17, 23) and once as its reciprocal times 1,000 (rows 7, 11, 18, 24, all =1000*(1/ the row above)). The reciprocal is DALYs averted per 1,000 dollars, where a higher number is better. In this workbook both rows of each pair have the identical label in column A ('Cost-effectiveness at scale - adjusted' or '- unadjusted') and the identical unit in column D, 'USD 2023/DALY'. For Ghana the tab therefore shows 33.3 USD/DALY and, on the next line under the same name and unit, 30.0; for Pakistan 15.6 and 64.0; for Guinea-Bissau 156.4 and 6.4. Because the two happen to be of similar size for several countries, a reader cannot tell from the tab which is the cost per DALY, and for Pakistan or Guinea-Bissau picking the wrong line changes the answer several-fold and reverses the ranking (lower is better in one row, higher in the other). The template these rows come from labels them apart: in aim-palliative-pain-relief, another Ambitious Impact model in this repository, Results!A5 is built as 'Cost-effectiveness at scale - discounted, unadjusted (DALY/ 1,000 2023 USD)' with unit 'DALY / 1,000 2023 USD ' in E5 over the same formula =1000*(1/F4). Here the labels were retyped as fixed strings and the unit column was filled with the cost-per-DALY unit in all eight rows. I weighed whether this is only an imprecise unit tag, which the task does not want; it is the inverse unit on a results row, with nothing else on the row to tell the two apart, so I filed it. Nothing reads rows 7, 11, 18 or 24, and 'Results table' reads the correct rows 6 and 10.",
+  "impact": {
+    "size": "none",
+    "basis": "Labels and unit tags only. trace.py and the mechanical leads show rows 7, 11, 18 and 24 are read by nothing; 'Results table'!C2:D11 read Results rows 6 and 10, so Results!F6:O6, F10:O10 and 'Results table'!C13:D13 cannot change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

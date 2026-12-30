@@ -1,0 +1,75 @@
+{
+  "id": "results-a13-unadjusted-rows-net-of-counterfactual",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "results-r0001-r0027",
+  "category": "label-mismatch",
+  "cells": [
+    "Results!A13",
+    "Results!A16",
+    "Results!A22",
+    "Effects!B4"
+  ],
+  "claim": "Results rows 13 to 24 are headed 'unadjusted for tractability or counterfactuals', but the benefits in rows 16 and 22 read Effects!F4, which already multiplies by one minus the probability that the change happens anyway ('Tractability & Counterfactuals' row 10), so the 'unadjusted' benefits and cost-effectiveness are net of the counterfactual; the description on Effects!B4 leaves the factor out as well.",
+  "evidence": [
+    {
+      "cell": "Results!A13",
+      "value": "Results - at scale, unadjusted for tractability or counterfactuals"
+    },
+    {
+      "cell": "Results!A16",
+      "value": "Benefits at scale - unadjusted"
+    },
+    {
+      "cell": "Results!F16",
+      "formula": "=Effects!F4"
+    },
+    {
+      "cell": "Results!F22",
+      "formula": "=Effects!F4"
+    },
+    {
+      "cell": "Effects!F4",
+      "formula": "=F5*Reach!F4*(1-'Tractability & Counterfactuals'!F10)"
+    },
+    {
+      "cell": "Effects!B4",
+      "value": "= Impact per year * reach per year"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!F10",
+      "formula": "=1-(1-SUM($E$7,F8))^F9"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!F10",
+      "value": 0.2214603732
+    },
+    {
+      "cell": "Tractability & Counterfactuals!J10",
+      "value": 0.3844739353
+    },
+    {
+      "cell": "Results!A4",
+      "value": "Results - at scale, adjusted for probability of success"
+    },
+    {
+      "cell": "Results!F6",
+      "formula": "=F17*1/('Tractability & Counterfactuals'!$E$4)"
+    },
+    {
+      "cell": "Results!F16",
+      "value": 39412.07318
+    }
+  ],
+  "expected": "The heading on A13 and the labels on A16 and A22 should say that the figures are unadjusted for the probability of success only and already net of the counterfactual, and Effects!B4 should mention the counterfactual factor; or the factor should be moved out of Effects!F4 into the adjusted rows 6 and 10, as in the template.",
+  "proposed_fix": [],
+  "explanation": "The Results tab has two blocks: rows 4 to 11, 'adjusted for probability of success', and rows 13 to 24, 'unadjusted for tractability or counterfactuals'. A reader takes the second block to be the model before either adjustment. But row 16 (and row 22) is =Effects!F4, and Effects!F4 is =F5*Reach!F4*(1-'Tractability & Counterfactuals'!F10): DALYs per birth times births reached times one minus the 'Total probability change happens within N years', which is 22% for Ghana and up to 38% for India. So the counterfactual has already been taken off the 'unadjusted' benefits, and off the 'unadjusted' cost per DALY in rows 17 and 23. Without it Ghana's row 16 would be 50,623 DALYs, not 39,412. The adjusted rows 6 and 10 then divide only by the probability of success ('Tractability & Counterfactuals'!E4, which is 100%), which is why rows 6 and 17 show identical numbers. The calculation is consistent: the counterfactual is applied once, and the heading on A4 correctly names only the probability of success. What is wrong is the heading on A13, which says the block is unadjusted for counterfactuals, and the description on Effects!B4, '= Impact per year * reach per year', which omits the third factor. In the template this workbook is built on (the other Ambitious Impact models in this repository with a Results tab, for example aim-palliative-pain-relief Results!F10 =F$4*1/('Tractability & Counterfactuals'!F4*(1-'Tractability & Counterfactuals'!F7))), the counterfactual is applied in the adjusted row and the unadjusted rows are free of it, so the headings were true there; here the factor was moved into the Effects tab and the headings were not changed. The risk is that someone using the 'unadjusted' figure applies a counterfactual discount to it a second time, or reads rows 6 and 17 as showing that the counterfactual makes no difference. No number is wrong.",
+  "impact": {
+    "size": "none",
+    "basis": "Labels only; the counterfactual is applied exactly once and no formula reads the label cells. For scale, recalc.py with Effects!F4:O4 set to =F5*Reach!F4 (the factor removed): Results!F16 39412.07318 -> 50623.0792 (+28.4%), G16 159137.8963 -> 224308.7388 (+41%), J16 255900.1052 -> 415742.1105 (+62.5%), which is the size of the adjustment the 'unadjusted' rows already contain."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
