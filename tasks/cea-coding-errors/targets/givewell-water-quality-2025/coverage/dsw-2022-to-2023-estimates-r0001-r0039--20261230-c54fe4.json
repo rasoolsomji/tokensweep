@@ -1,0 +1,61 @@
+{
+  "unit": "dsw-2022-to-2023-estimates-r0001-r0039",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Read every row of the unit and every note on it. First compared rows 1 to 39 cell by cell with the same rows of DSW and DSW_long term (a read-only script over snapshot/cells): every formula and typed value is identical to DSW's, and differs from DSW_long term's only in the typed 0.00335 that tab uses in row 16 and in three labels that carry ', 2019' there; the only values that differ are rows 14 to 16, through the cost per person in row 57. Then checked each row on its own. Traced every cross-tab reference with trace.py --brief and read the header of the place it lands: row 4 to 'Baseline mortality'!F17, F33, F38 (Kenya, Uganda, Malawi annualised under-5 rates), row 20 to E57, F57, G57 of the same tab, rows 7 and 24 to 'External validity adjustment'!B16, E16, H16 and row 35 to B31, E31, H31 (the DSW Kenya, Uganda, Malawi blocks, not the ILC or voucher ones), row 9 to 'Internal validity adjustment'!B19, B20, B21 (the three DSW caps), rows 12 and 28 to 'Moral weights'!B4:B6 and B9:B11, row 22 to 'Over-5 mortality scaling factor'!C17, D17, E17, rows 33, 34 and 38 to the single morbidity, internal validity and YLD-value cells. Read the arithmetic of rows 8, 10, 11, 13, 15, 19, 25, 26, 27, 36, 37 and 39 against their labels and units and recomputed several by hand. Row 16: recovered the imported benchmark from B13/B14/B16 (0.003354558 in all three columns) and matched it to 'Main calcs'!H92 of sources/1ZWoQhJwsS. Row 14: glanced at row 57 and checked that its three imports take the Kenya, Uganda and Malawi columns of row 91 of the cost workbook (sources/1WrgeAdKHt, whose columns run Malawi, Uganda, Kenya). Typed values: whence.py on B3:E3 and B32:E32. B3:D3 match Program_calcs!B12:D12 of the cited survey workbook (sources/1LmUUtZbCH) after rounding; B32:D32 match row 29 of the DSW tab of the 2022 public model. Checked the GBD comparison figures in the note on A3 against sources/1MsFXeSfBx. Checked the notes on A5, A21, A22, A25, A28 and A33 against what their rows hold. Then ran unit.py --leads and pick.py --existing.",
+  "not_checked": "Column E (Nigeria) beyond reading it: its typed inputs (E3, E12, E20, E28, E32 and the numbers inside E4 and E16) come from a source that is not public and the README says no result uses the column. The YLD rates in row 32 could not be compared with GBD itself: the pasted GBD data in 'Deaths linked to water quality' hold percentages, not rates. The cells in other tabs that this unit reads were checked only as far as being the right cell.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "DSW 2022 to 2023 estimates!A3",
+      "suspicion": "The note gives the GBD under-5 shares as 14.0% for Uganda and 17.2% for Malawi; the workbook it cites gives the reverse.",
+      "why_dismissed": "Real, but already filed as dsw-a3-note-swaps-uganda-malawi, which names this cell. I wrote a review of it with my own check instead of filing again."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates!A21",
+      "suspicion": "The note says row 21 is the publication bias-corrected odds ratio from Kremer et al., but B21:E21 are =B5, GiveWell's own pooled relative risk from 'Mortality effect size'!B11.",
+      "why_dismissed": "Real, but already filed as dsw-a21-note-describes-kremer-value, which names this cell and already has a repeat-find review from this model. I checked it (row 21 is =B5, row 5 is 'Mortality effect size'!B11, and the note on A5 calls that 'our internal meta-analysis') and agree; I did not add a third record saying the same."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates!A33",
+      "suspicion": "The label calls a relative risk (0.737) a 'relative risk reduction', and the note cites Clasen et al. 2015 although the figure now rests on the 2022 update.",
+      "why_dismissed": "Both already filed with this cell named: dsw-estimates-as-of-2022-a30-risk-called-reduction and dsw-long-term-a33-note-cites-clasen-2015. Rows 36 and 37 use 1-B33, so the arithmetic is right."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates!B6:D6, DSW 2022 to 2023 estimates!B23:D23",
+      "suspicion": "Rows 6 and 23 read columns B:D of 'Internal validity adjustment', headed ILC, not the DSW columns E:G.",
+      "why_dismissed": "Already filed as dsw-long-term-b23-reads-ilc-columns, which names these cells and has several repeat-find reviews. Nothing to add."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates!B15:E16",
+      "suspicion": "Mechanical lead: rows 15 and 16 are read by nothing, and both count under-5 deaths only although their labels ('Deaths averted per $1m spent', 'Initial cost-effectiveness estimate') do not say so.",
+      "why_dismissed": "They sit in the block headed 'Under-5 deaths averted' and are intermediate figures for the reader; the full result is built in rows 60 to 63 from all four benefit streams. Same in DSW and DSW_long term."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates!E16",
+      "suspicion": "The Nigeria column divides by a typed 0.00335 where B:D import 0.003354558.",
+      "why_dismissed": "The typed figure is the imported one rounded, and the column evaluates to 0 and feeds no result."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates!E7, DSW 2022 to 2023 estimates!E9, DSW 2022 to 2023 estimates!E22:E24, DSW 2022 to 2023 estimates!E35",
+      "suspicion": "Mechanical leads: the Nigeria column reads empty cells (and E9 reads C21, one column to the right of the Malawi cap), giving zeros and #DIV/0!.",
+      "why_dismissed": "The README says Nigeria has no adjustment inputs and no result uses the column."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates!D3",
+      "suspicion": "Malawi's survey share (13.7%) and its GBD share differ.",
+      "why_dismissed": "Once the swap in the note is corrected the two are close (13.7% against 14.0%); the larger gap is Uganda's (13.6% against 17.2%). Using the survey figures is the authors' stated choice."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates!A1",
+      "suspicion": "The note says the sheet estimates impact for January 2022 to the end of 2023, but rows 1 to 39 use the same 2025 effect sizes, mortality rates and moral weights as the DSW tab.",
+      "why_dismissed": "Deliberate: the README describes the tab as the DSW model again with costs for 2022 and 2023 only, and the cell-by-cell comparison bears that out for these rows."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Rows 1 to 39 of this tab are a formula-for-formula copy of DSW rows 1 to 39, which two audits had already covered, so everything I noticed was already filed or already dismissed in a coverage record. The picker could say when a unit is an exact copy of an audited one, so that a pass like this can be short or skipped. A choice the instructions left to me: I had seen the ids of this target's findings (though not their contents, for the two notes) before auditing, because the session I run in had listed them earlier; I therefore wrote only one review, of the finding that had none, said in it how independent it was, and did not add further repeat-find reviews to findings that already have them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

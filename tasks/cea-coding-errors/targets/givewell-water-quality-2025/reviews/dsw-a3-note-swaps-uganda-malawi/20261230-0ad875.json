@@ -1,0 +1,75 @@
+{
+  "finding": "dsw-a3-note-swaps-uganda-malawi",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding, so it does not count as a confirmation; and to be exact about how independent it is: I had seen this finding's id in a list of the target's findings before I audited dsw-2022-to-2023-estimates-r0001-r0039, but had not read its claim, evidence or explanation until after I had done the check below. Auditing row 3 of 'DSW 2022 to 2023 estimates', I ran whence.py on B3:D3 (they match Program_calcs!B12:D12 of the cited survey workbook, sources/1LmUUtZbCH: 0.1254826255, 0.1362068966, 0.1369565217, so the typed values are right) and then checked the comparison figures in the note against the workbook the note says they were copied into, sources/1MsFXeSfBx. The note on A3 reads: 'For reference: 2019 GBD data say 12.8% for Kenya, 14.0% for Uganda, and 17.2% for Malawi.' That workbook works the shares out itself, in Data!L145:L147 under the heading '% under 5' (L144): Kenya =L2/L23 = 12.77%, Malawi =L40/L61 = 14.02%, Uganda =L78/L99 = 17.24%. I checked the rows those formulas read: rows 2 and 23 are Kenya (location id 180), rows 40 and 61 Malawi (182), rows 78 and 99 Uganda (190), each 'Under 5' over 'All Ages', both sexes, 2019, and the all-age totals (50.2, 18.4 and 41.1 million) are the right size for those countries. So Uganda is 17.2% and Malawi 14.0%, the reverse of the note. The source lists the three in the order Kenya, Malawi, Uganda, while the model's columns run Kenya, Uganda, Malawi; reading the three figures off in the source's order and attaching them to the model's order produces exactly this swap, which is a likelier explanation than a different edition of the data. The identical sentence is on A3 of DSW, DSW_long term and 'DSW 2022 to 2023 estimates', and already on A3 of the DSW tab in the 2022 public model (sources/1dxRfhPnTB), so it is an old slip carried forward. Looked for an innocent reading: none; the figures are stated per country and the linked data contradict two of the three. I agree with the category, with impact none (the GBD figures are quoted for reference only, and no formula reads them) and with the proposed wording.",
+  "impact_check": "No recalculation applies: the slip is in the text of a note on a label cell. The values under it, 'DSW 2022 to 2023 estimates'!B3:D3 = 0.1255, 0.1362, 0.137, match the cited survey workbook after rounding and are not affected. recalc.py --watch with no change gives Results summary!B3:E3 = 4.269041758, 5.45289081, 5.386377324, 5.275528027, which rewording the note cannot move.",
+  "evidence": [
+    {
+      "cell": "DSW 2022 to 2023 estimates!A3",
+      "value": "Percent of population that is under 5"
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!C3",
+      "value": 0.1362
+    },
+    {
+      "cell": "DSW 2022 to 2023 estimates!D3",
+      "value": 0.137
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L144",
+      "value": "% under 5"
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!K146",
+      "value": "Malawi"
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L146",
+      "formula": "=L40/L61"
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L146",
+      "value": 0.1402221758
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!K147",
+      "value": "Uganda"
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L147",
+      "formula": "=L78/L99"
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!L147",
+      "value": 0.1724250843
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!B40",
+      "value": "Malawi"
+    },
+    {
+      "source": "1MsFXeSfBx",
+      "cell": "Data!B78",
+      "value": "Uganda"
+    },
+    {
+      "source": "1LmUUtZbCH",
+      "cell": "Program_calcs!C12",
+      "value": 0.1362068966
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
