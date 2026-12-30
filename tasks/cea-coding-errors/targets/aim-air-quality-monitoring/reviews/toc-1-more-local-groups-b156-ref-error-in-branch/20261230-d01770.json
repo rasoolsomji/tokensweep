@@ -1,0 +1,33 @@
+{
+  "finding": "toc-1-more-local-groups-b156-ref-error-in-branch",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written as the auditor of toc-1-more-local-groups-r0110-r0156, the unit that contains B156. It is by the author's model and it is not a blind repeat find: I knew the finding existed before I started, so it adds no independent confirmation and I say so plainly. What I did myself: read B156 in the unit, =IF(B$113<B152,0,IF(B$113>=B153,B155,( #REF!*((1-(1-B$131)^B$113))/(B$131) - #REF!*((1-(1-B$131)^(B152-1)))/(B$131) ))). Its two sister rows in the same block have the same shape with a live reference where the #REF! sits: B149 uses B147 ('Costs each year over period are', period 2) in exactly those two places, and B155, the successful case of the one-off costs, uses B154 ('Costs each year over period are', one-off). So the lost reference is B154, as the finding says. The same cell of the second pathway tab (B159) has the same two #REF! tokens, with B157 the matching row. The branch is reached only when the failure year B113 falls inside the years the one-off cost is spread over (B152 <= B113 < B153); today B152 = B153 = 2 and B113 = 4, so the middle branch returns B155 and nothing shows. Looked for an innocent reading: none; a #REF! cannot be intended, and the cell beside the unsuccessful-case total (C264) exists to compare this closed formula with the timeline. Latent is the right size, because the final result reads the timeline (B281 reads B258 and B264), not B191.",
+  "impact_check": "My own recalc.py runs on the first pathway tab. With B153 = 5 and the workbook as it stands: B154 60000 -> 15000, B156 57600 -> #REF!, B191 1164534.4 -> #REF!, B192 2444104.21 -> #REF!, the check cell C264 '$' -> #REF!, while the timeline total B264 goes 1164534.4 -> 1148429.44 and Summary!G2 59.89255706 -> 59.81010388. Same input with B156 rewritten to read B154 in both places: B156 41495.04, B191 1148429.44, equal to B264, and C264 shows '$'. Summary!G2:G4 are the same with and without the correction.",
+  "evidence": [
+    {
+      "cell": "ToC #1 More local groups!B155",
+      "formula": "=(IF(B153=\"ongoing\", B154/B$131, B154*((1-(1-B$131)^B153))/(B$131)) - B154*((1-(1-B$131)^(B152-1)))/(B$131))"
+    },
+    {
+      "cell": "ToC #1 More local groups!B149",
+      "formula": "=IF(B$113<B145,0,IF(B$113>=B146,B148, ( B147*((1-(1-B$131)^B$113))/(B$131) - B147*((1-(1-B$131)^(B145-1)))/(B$131) )))"
+    },
+    {
+      "cell": "ToC #1 More local groups!B154",
+      "formula": "=B$13/(B153-B152+1)"
+    },
+    {
+      "cell": "ToC #1 More local groups!B113",
+      "value": 4
+    },
+    {
+      "cell": "ToC #1 More local groups!B153",
+      "value": 2
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
