@@ -1,0 +1,104 @@
+{
+  "id": "nepal-self-develop-video-super-b138-adherence-not-applied",
+  "snapshot": "28e932ee6306",
+  "unit": "nepal-self-develop-video-super-r0137-r0178",
+  "category": "wrong-reference",
+  "cells": [
+    "Nepal self-develop (video super!B138",
+    "Nepal myCOPD partnership model!B133",
+    "Thailand myCOPD partnership mod!B133",
+    "India myCOPD partnership model!B133"
+  ],
+  "claim": "The impact per person that every result uses (row 138 here, row 133 in the three partnership tabs) adds the mortality and quality-of-life effects directly, bypassing the row above it that sums the same two effects and multiplies them by the adherence rate; the 93% adherence rate therefore reaches no result.",
+  "evidence": [
+    {
+      "cell": "Nepal self-develop (video super!A99",
+      "value": "Adherence rate"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B99",
+      "value": 0.93
+    },
+    {
+      "cell": "Nepal self-develop (video super!A127",
+      "value": "Sum of effects per person reached"
+    },
+    {
+      "cell": "Nepal self-develop (video super!A128",
+      "value": "Value of impact in year of intervention (discounted), per person"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B128",
+      "formula": "=(B125+B107)*B99"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B128",
+      "value": 0.6840614699
+    },
+    {
+      "cell": "Nepal self-develop (video super!A138",
+      "value": "Total net [health/consumption] impact per person per year"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B138",
+      "formula": "=B136+B125+B107"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B138",
+      "value": 0.7355499676
+    },
+    {
+      "cell": "Nepal self-develop (video super!B186",
+      "formula": "=B138"
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B123",
+      "formula": "=(B120+B102)*B94"
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B133",
+      "formula": "=B131+B120+B102"
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B124",
+      "formula": "=(B102*B94)/B123"
+    },
+    {
+      "cell": "old in person PR CEA!B101",
+      "formula": "=B98+B89"
+    },
+    {
+      "cell": "old in person PR CEA!B111",
+      "formula": "=B109+B98+B89"
+    }
+  ],
+  "expected": "The total net impact per person should be the disbenefit row plus the 'Sum of effects per person reached' row, which already includes adherence: =B136+B128 here, =B131+B123 in the three partnership tabs.",
+  "proposed_fix": [
+    {
+      "cell": "Nepal self-develop (video super!B138",
+      "formula": "=B136+B128"
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B133",
+      "formula": "=B131+B123"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B133",
+      "formula": "=B131+B123"
+    },
+    {
+      "cell": "India myCOPD partnership model!B133",
+      "formula": "=B131+B123"
+    }
+  ],
+  "explanation": "Each model tab has a section 'Sum of effects per person reached' whose one row, 'Value of impact in year of intervention (discounted), per person', is (quality-of-life effect + mortality effect) times the adherence rate: here B128 =(B125+B107)*B99 = 0.684. Two rows of shares follow it, then the disbenefits, then row 138, 'Total net [health/consumption] impact per person per year', which the results read (B186 =B138, and B186 multiplies the people reached in every result block). Row 138 does not read row 128. It adds the two components again, =B136+B125+B107 = 0.736, without the adherence rate. So the model's impact per person is the figure before adherence, row 128 is read only by the two share rows, and B99 is read only by row 128: the adherence rate is an input wired to nothing. It is not a decorative input: it carries a source (93% of people completed the telerehabilitation programme) and a distribution for the simulation (Normal, 0.80 to 0.96). How it happened is visible in the workbook's earlier model, the tab 'old in person PR CEA'. There the sum row had no adherence factor (B101 =B98+B89) and the total re-added the components (B111 =B109+B98+B89), so the two agreed. When the adherence rate was added to the sum row in the four current tabs, the total was left adding the components. That the authors regard the row with adherence as the impact per person shows in the Nepal and Thailand partnership tabs, where the share rows were rewritten to (B102*B94)/B123 and (B120*B94)/B123 so that they sum to 100% of that row. Checked for an innocent explanation. (1) No note on rows 127, 128 or 138 says adherence is left out on purpose. (2) The note on the mortality reduction (row 102) says the trial figure 'in theory ... accounts for poor adherence', which could be a reason to apply adherence to the quality-of-life effect only. That is not what either row does: row 128 applies it to both and row 138 to neither. If it were applied to quality of life only (=B136+B125*B99+B107), the result would still move, by about half as much. (3) Is the adherence rate applied somewhere else instead? No: B99 has one reader, and the uptake chain in rows 157 to 162 (50% uptake, validity adjustments, smartphones) does not mention completion. I am not questioning the 93% or whether adherence should scale benefits one for one; the claim is only that the row built to hold the per-person impact, with adherence, is not the row the results read.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B138 set to =B136+B128 here and B133 set to =B131+B123 in the three partnership tabs: 'Nepal self-develop (video super'!B138 0.7355499676 -> 0.6840614699; dollars per DALY rise 7.53% in every tab: 'Nepal self-develop (video super'!B205 117.3900815 -> 126.2258941 and B199 130.0788566 -> 139.8697383; 'Nepal myCOPD partnership model'!B200 77.24093991 -> 83.0547741; 'Thailand myCOPD partnership mod'!B201 2.653810858 -> 2.853560062; 'India myCOPD partnership model'!B201 7.265485075 -> 7.812349543. As the workbook stands, setting the adherence rate B99 to 0.8 changes B128 (0.6840614699 -> 0.5884399741) and nothing else: B138 and B205 do not move. For comparison, adherence applied to the quality-of-life effect only (=B136+B125*B99+B107) gives B205 = 122.2695165 (+4.16%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
