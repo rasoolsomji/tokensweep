@@ -1,0 +1,54 @@
+{
+  "id": "main-cea-b49-teams-input-typed-as-8",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0060-r0106",
+  "category": "hardcoded-value",
+  "cells": [
+    "Main CEA!B49",
+    "Main CEA!B48"
+  ],
+  "claim": "B49, the technical assistance cost per SACCO, divides by a typed 8 where it should divide by B48, the input 'Average number of SACCO collaborations per team', which holds 8 and is read by no formula.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A48",
+      "value": "Average number of SACCO collaborations per team"
+    },
+    {
+      "cell": "Main CEA!B48",
+      "value": 8
+    },
+    {
+      "cell": "Main CEA!A49",
+      "value": "Total technical assistance cost per SACCO"
+    },
+    {
+      "cell": "Main CEA!B49",
+      "formula": "=((B45*12)*B46*B47)/8"
+    },
+    {
+      "cell": "Main CEA!B50",
+      "formula": "=B49/(B15*B36)"
+    },
+    {
+      "cell": "Main CEA!B62",
+      "formula": "=B40+B50+B58"
+    }
+  ],
+  "expected": "B49 should divide by B48, so that the number of SACCOs a team works with is the input the row above says it is.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B49",
+      "formula": "=((B45*12)*B46*B47)/B48"
+    }
+  ],
+  "explanation": "Rows 45 to 48 are the four inputs of the technical assistance cost: monthly salary (B45), years of work per SACCO (B46), people per team (B47) and SACCO collaborations per team (B48). B49 multiplies the first three, referring to each by cell, and then divides by the number 8 typed into the formula. B48 holds 8, so the result is right today, but trace.py shows B48 is read by no cell: the input is wired to nothing, and the cost follows the typed number. The three sibling inputs are all referenced, B48 is described as an educated guess by an interviewee (the kind of input that gets revised), and no note explains a fixed 8. I came across this while following what the unit's cost total reads (B62 reads B50, which reads B49); the cell is outside the unit's rows.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Fix alone: B49 10387.26, B50 4.424064057 and B366 12.13999039 unchanged. With B48 = 4 as the workbook stands: B49, B50, B62 and B365:B367 all unchanged. Same input with the fix: B49 10387.26 -> 20774.52, B50 4.424064057 -> 8.848128114, B62 10.72368613 -> 15.14775018, B366 12.13999039 -> 15.85191976 (+30.6%), B367 30.34997598 -> 39.62979941."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

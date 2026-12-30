@@ -1,0 +1,72 @@
+{
+  "unit": "main-cea-r0060-r0106",
+  "snapshot": "dcd9e9381c93",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every formula in column B. Rows 61 and 62: followed B22, B40, B50 and B58 back through rows 12 to 58 and recomputed them by hand. Rows 73 to 86: recomputed B76, B77, B78, B85 and B86 and checked the units of each ratio. Rows 89 to 96: checked B92 = B89/B91, recomputed total interest on the declining balance (4,500) and total payments (43,900), and checked that B94, B95 and B96 read the totals of the interest, total-payment and discounted-payment columns. Rows 99 to 106: checked that each reads the total of the column its label names (X, Y, AC), that the totals in row 364 of the monthly tab sum rows 3 to 362, and, with a script over snapshot/cells, that every column of the monthly tab keeps a single formula pattern down all 360 months (the only breaks are the first-row seeds, the typed zeros for installation after month 1, and the typed year, month and month-name values in rows 183 to 362, which I checked against the formula used in rows 3 to 182: no mismatch). Listed what reads each result of the unit with trace.py and followed B106 through rows 110 to 116. Read the reviewer comments in columns F and G and the hidden Notes tab for anything bearing on the unit. recalc.py for both findings. unit.py --leads showed no leads or findings for these rows; the target had no records at all.",
+  "not_checked": "The typed figures from Jack et al. (2023) in rows 73 to 75, 82, 90, 91 and 93, and the take-up rates in B36 and B111, could not be compared with the paper: the target has no sources folder. I did not audit the uncertainty columns I to L (the README says no result reads them; K62 is #REF!), the Household size extrapolation tab beyond checking that the monthly tab's lookup reads its year column and its column H, or the timeline rows below 116.",
+  "findings": [
+    "per-month-farm-economics-l3-itt-gain-less-full-repayment",
+    "main-cea-b49-teams-input-typed-as-8"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B76",
+      "suspicion": "Pre-intervention consumption is derived by dividing a revenue increase (2,970 KSH) by a consumption increase (30%), which assumes the whole revenue gain was consumed.",
+      "why_dismissed": "The description in D76 presents it as a calculation from the paper's text; a modelling shortcut, not a mechanical slip."
+    },
+    {
+      "cells": "Main CEA!B89:B90",
+      "suspicion": "The loan principal is the whole updated tank price (36,000) with no deposit, although B14 says 96% of the loan is asset-collateralized, and the installation cost is still the study-era 3,400.",
+      "why_dismissed": "Modelling choices; no label or note says the principal is net of a deposit."
+    },
+    {
+      "cells": "Main CEA!B69",
+      "suspicion": "The health discount rate is read by no formula.",
+      "why_dismissed": "Template input; the model has no health effect (row 119 is zero and excluded)."
+    },
+    {
+      "cells": "Main CEA!B78, Main CEA!B94:B96, Main CEA!B99, Main CEA!B101",
+      "suspicion": "Calculated values that nothing reads.",
+      "why_dismissed": "Display rows for the reader; each reads the right cell and the model uses the household-adjusted total in row 104."
+    },
+    {
+      "cells": "Main CEA!B106",
+      "suspicion": "Mechanical lead: reads row 105 under a different label.",
+      "why_dismissed": "Deliberate restatement of the same number as the section's result."
+    },
+    {
+      "cells": "Main CEA!L61:L62, Main CEA!K62",
+      "suspicion": "Midpoint formulas read empty cells and K62 is #REF!.",
+      "why_dismissed": "Unfilled optional uncertainty columns that no result reads, as the README says."
+    },
+    {
+      "cells": "Per-month farm economics!M3:M362",
+      "suspicion": "The monthly discount rate is the annual rate divided by 12 and is applied as 1/(1+r)^months, while Main CEA discounts with (1-rate)^years.",
+      "why_dismissed": "The README lists the two conventions as a known feature; the difference is small."
+    },
+    {
+      "cells": "Main CEA!B27",
+      "suspicion": "Uses B16 directly where B45 uses the name KSHtoUSD.",
+      "why_dismissed": "The name refers to B16; same cell."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Per-month farm economics!T2",
+      "note": "Column T is headed 'NPV milk sales (USD)' but holds =K*KSHtoUSD, the undiscounted milk sales; the discounted figure is column U. No formula outside the tab reads it. Seen while checking the columns my rows read, not filed."
+    },
+    {
+      "cells": "Household size extrapolation!I27",
+      "note": "Column I is headed 'ln(rural-1)' but I27 is =ln(F27) with no subtraction, while the fit in rows 14 to 19 uses ln(G-1). I did not audit this tab; whoever does should check whether column I feeds the household sizes the monthly tab looks up in column H."
+    },
+    {
+      "cells": "Main CEA!B112",
+      "note": "The description says the treatment group in the study also includes loan types with lower take-up than the 44.3% used here. If the 15% milk effect in B82 is an average over all offered arms, the take-up used to convert it should be the average of those arms too. I could not settle this without the paper."
+    }
+  ],
+  "feedback": "The first finding sits mainly in the monthly tab and in rows 110 to 113, outside this unit; I filed it under this unit as TASK.md says, since rows 86 to 106 are where the two amounts enter. Its size depends on a correction that restructures two cells, so I gave both possible corrections in the impact basis. recalc.py handled a 360-cell fill in the monthly tab without trouble, although the README warns that many of that tab's formulas keep stored values; a line in its output saying which watched cells depend on stored values would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
