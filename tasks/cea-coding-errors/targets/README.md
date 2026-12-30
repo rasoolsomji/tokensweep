@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 918 of 1392 |
+| Units audited at least once | 921 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 813 |
+| Findings | 814 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 175 |
+| Unreviewed | 176 |
 
 ## Models
 
@@ -80,13 +80,13 @@ Cost-effectiveness models.
 | [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 7 of 7 | 0 of 7 | 4 | 0 of 4 |
 | [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
 | [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 2 of 22 | 0 of 22 | 3 | 0 of 3 |
-| [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 0 of 20 | 0 of 20 | 0 | 0 of 0 |
+| [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 1 of 20 | 0 of 20 | 1 | 0 of 1 |
 | [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 2 of 34 | 0 of 34 | 3 | 0 of 3 |
-| [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 3 of 34 | 0 of 34 | 6 | 0 of 6 |
+| [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 4 of 34 | 0 of 34 | 6 | 0 of 6 |
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 2 of 12 | 0 of 12 | 6 | 0 of 6 |
 | [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 1 of 13 | 0 of 13 | 6 | 0 of 6 |
 | [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 19 of 19 | 0 of 19 | 9 | 0 of 9 |
-| [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 2 of 30 | 0 of 30 | 2 | 0 of 2 |
+| [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 3 of 30 | 0 of 30 | 2 | 0 of 2 |
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 2 of 22 | 0 of 22 | 4 | 0 of 4 |
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 8 of 8 | 0 of 8 | 3 | 0 of 3 |
 | [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 5 of 5 | 0 of 5 | 0 | 0 of 0 |
