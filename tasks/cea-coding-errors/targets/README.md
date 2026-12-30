@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 883 of 1392 |
+| Units audited at least once | 885 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 719 |
+| Findings | 722 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 81 |
+| Unreviewed | 84 |
 
 ## Models
 
@@ -68,7 +68,7 @@ Cost-effectiveness models.
 | [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 0 of 14 | 0 of 14 | 0 | 0 of 0 |
 | [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 10 of 10 | 0 of 10 | 9 | 0 of 9 |
 | [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 5 of 5 | 0 of 5 | 1 | 0 of 1 |
-| [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
+| [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 1 of 12 | 0 of 12 | 3 | 0 of 3 |
 | [`aim-violence-against-women`](aim-violence-against-women/README.md) | Ambitious Impact, VAWG CEA (January 2023) | 2 | 5 of 5 | 0 of 5 | 2 | 0 of 2 |
 | [`aim-womens-groups`](aim-womens-groups/README.md) | Ambitious Impact, 2023 SDG+ - Participatory learning and action PLA-MLH - CEA | 2 | 0 of 42 | 0 of 42 | 0 | 0 of 0 |
 | [`founders-pledge-climate-impact`](founders-pledge-climate-impact/README.md) | Founders Pledge, Impact over time (climate philanthropy, January 2021) | 2 | 7 of 7 | 0 of 7 | 2 | 0 of 2 |
@@ -86,7 +86,7 @@ Cost-effectiveness models.
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 0 of 12 | 0 of 12 | 0 | 0 of 0 |
 | [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 0 of 13 | 0 of 13 | 0 | 0 of 0 |
 | [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 19 of 19 | 0 of 19 | 9 | 0 of 9 |
-| [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 0 of 30 | 0 of 30 | 0 | 0 of 0 |
+| [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 1 of 30 | 0 of 30 | 0 | 0 of 0 |
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 1 of 22 | 0 of 22 | 2 | 0 of 2 |
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 8 of 8 | 0 of 8 | 3 | 0 of 3 |
 | [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 5 of 5 | 0 of 5 | 0 | 0 of 0 |
