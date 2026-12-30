@@ -1,0 +1,75 @@
+{
+  "unit": "uptake-r0001-r0030",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Rows 3 to 19 (the studies): recomputed every G, J and L, and compared the typed counts and rates with the Results tab of the cited study workbook (sources/1Zbh4giRrg) study by study; all sixteen studies it covers agree (Bangure 0.75 and 0.95, Dissieka PENTA3, Domek 2016 'Full', Domek 2019 visit 3, Ekhaguere visit 3, Eze 2015 control against treatment, Gibson 'Full', Haji visit 3, Kawakatsu, Kazi 14 weeks ITT, Schlumberger, Seth, Chandir 'Full', Mekonnen 'Full', Kagucia MCV1 at 12 months, Yunusa at 14 weeks). Compared the recall rates in column K with the 'Recalled receiving %' column of its 'SMS for immunization' tab: the six typed values match and the cells left empty are studies with no recall figure there. Compared column B (risk ratios reported by Eze et al. 2021) with column L; every difference has a note on L, and the notes' explanations check out against the source (for example Dissieka's 1.6 is the MMR ratio, Eze 2015's 1.19 is treatment against baseline). Weights: columns M, N and O each sum to 1 over the rows they cover. The typed pooled effect B22 (1.1938) equals the exponential of the M-weighted mean of ln(L3:L18) to four decimals, so B22, the weights in M and the baseline in B23 all belong to the same analysis (without Banerjee, with Yunusa). Rows 21 to 30: recomputed K21, K22, B23, B24, B26, B27 and B30 by hand and checked each range's first and last row against the weights column it uses. Followed B30 into CEA - Main: B16, B17, B21 and every formula that reads them (B59, B76, B90, B104, B202, B203), then read the rest of CEA - Main down to the result rows and the whole of CEA_simple, checking that each reads the row its label names. CEA_simple!D39 equals CEA - Main!B264 to every digit. Ran unit.py --leads and pick.py --existing after a git pull: nothing was on file for this target's Uptake or CEA tabs.",
+  "not_checked": "The weights in columns M to O and the pooled effect come from an analysis run in R outside the workbook and were checked only for internal consistency. Column B and C (figures from Eze et al. 2021) and the Banerjee row were not checked against the papers, which are not in sources/. I read CEA - Main and CEA_simple for what they do with the unit's result; I did not audit their typed inputs or the supporting tabs they read.",
+  "findings": [
+    "cea-main-b112-adjustment-reads-empty-cell",
+    "cea-main-a262-label-names-new-incentives"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Uptake!K21:K22",
+      "suspicion": "Mechanical lead: the weighted average rates of messages received are read by nothing; perhaps an adjustment for messages not received was meant to use them.",
+      "why_dismissed": "Nothing in CEA - Main or in the notes on the internal and external validity adjustments (B28, B29) refers to a receipt-rate adjustment; the two cells are descriptive statistics. Both formulas weight only the studies that report a recall rate, with the right weights column for each (M without Banerjee, N with)."
+    },
+    {
+      "cells": "Uptake!B3:C14, Uptake!O3:O17, Uptake!L3:L19",
+      "suspicion": "Mechanical leads: typed and calculated numbers that no formula reads.",
+      "why_dismissed": "Columns B and C record what Eze et al. 2021 reported, for comparison with column L; column O is the weights of an alternative analysis without Yunusa et al.; column L is the input that was fed to the analysis in R. None is meant to feed a formula. The exponential of the M-weighted mean of ln(L) reproduces B22, which shows L and M are the ones behind the result."
+    },
+    {
+      "cells": "Uptake!L14",
+      "suspicion": "Typed 1.02 in a column of formulas, while the row's own rates (41.7% control, 40.1% intervention) give a ratio below 1.",
+      "why_dismissed": "The note on L14 says the adjusted risk ratio from Table 3 of Seth et al. is used instead, and the cited workbook quotes the same 1.02."
+    },
+    {
+      "cells": "Uptake!H3, Uptake!F6, Uptake!F13, Uptake!I13, Uptake!E14, Uptake!H14",
+      "suspicion": "Counts built from a rate and a sample size are not whole numbers (144.4, 332.96 and so on).",
+      "why_dismissed": "They are back-calculated from reported percentages so that G and J reproduce the published rates exactly; only the rates enter column L."
+    },
+    {
+      "cells": "Uptake!B23",
+      "suspicion": "The baseline coverage is weighted over rows 3 to 18, which includes Yunusa et al. (17% control coverage), the study the note on A28 says GiveWell has concerns about.",
+      "why_dismissed": "B22 is the pooled effect of the same sixteen studies (it reproduces from the M weights), so the baseline and the effect are consistent; which studies to pool is the authors' choice and the -45% adjustment in B28 is their stated response."
+    },
+    {
+      "cells": "Uptake!D18",
+      "suspicion": "The label says 'Full immunization for vaccines scheduled at 14 weeks', and the cited workbook has two 14-week columns for Yunusa et al.: 'immunized' (16.9% and 61.5%) and 'completely immunized' (13.4% and 61.5%). The row uses the first.",
+      "why_dismissed": "I cannot tell from the workbook or its source which column the label refers to, and the paper is not in sources/. With the second, the control rate would be lower and the study's ratio higher; recorded here for a person with the paper."
+    },
+    {
+      "cells": "Uptake!B26:B27",
+      "suspicion": "The pooled risk ratio is applied to the weighted average control coverage of the trials and the result expressed as a share of the unvaccinated, then applied to Nigeria's unvaccinated share in CEA - Main.",
+      "why_dismissed": "A modelling choice, stated in the row labels; the formulas do what the labels say."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Main!B112",
+      "note": "Filed from this unit as cea-main-b112-adjustment-reads-empty-cell (reads the empty B13 where B111 is meant). Whoever audits cea-main-r0109-r0154 should review that finding, not file it again."
+    },
+    {
+      "cells": "CEA - Main!A262",
+      "note": "Filed from this unit as cea-main-a262-label-names-new-incentives. Whoever audits cea-main-r0206-r0271 should review it, not file it again."
+    },
+    {
+      "cells": "CEA - Main!A129",
+      "note": "The label says 'Units of value generated from long-term income increases per infant counterfactually vaccinated', but B129 is =B114, the total for the cohort (1,007 units). The New Incentives model carries the same wording on its summary row, so I left it; the auditor of these rows may want to check whether it misleads here."
+    },
+    {
+      "cells": "CEA - Main!B269",
+      "note": "Not audited: the list of supplemental adjustments counted towards cost per life saved (B173:B174, B176, B178:B181, B183) should be compared with the list the New Incentives model flags; a finding in givewell-suvita shows this row going wrong in another model built from the same template."
+    },
+    {
+      "cells": "CEA - Main!A111",
+      "note": "The note on the adjustment (typed 0) discusses a 'parameter of 7' and multi-year effects, wording inherited from the New Incentives model; the value itself is 0 in both. Possibly a stale note; I did not check it."
+    }
+  ],
+  "feedback": "The unit was clean and both findings came from following its one result into another tab, so a unit's coverage record understates what was read; the 'checked' field says how far I went. The mechanical lead 'formulas that read an empty cell' pointed straight at CEA - Main!B112, but unit.py shows such leads only for the unit's own rows; a short list of the mechanical leads on cells that read the unit's results would have surfaced it sooner. A choice the instructions left to me: I filed both findings under this unit although their cells belong to CEA - Main units nobody has audited, as TASK.md step 6 says, and left handoffs so the later auditors review them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
