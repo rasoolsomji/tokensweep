@@ -1,0 +1,46 @@
+{
+  "unit": "rfmf-r0001-r0091",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Read every row of the unit. The two results: I2 (=SUMIF(H3:H479, \"<>#N/A\")*1000) and K2 (=I2*'CEA - Main'!B6), traced with trace.py; checked that the range runs from the first to the last data row of the tab (479 is the last row), that the multiplication by 1000 matches the 'Thousands' unit in column C of every births row, and that 'CEA - Main'!B6 is the cost per caregiver-infant pair (2.92 = 2.82 + 0.01*2*5, as its note says; 2.82 matches Costs!B28 = 2.824 in sources/1wgOBAp8bN, the cell the note links). Column H: read the formula and, with a short read-only script over snapshot/cells, compared it across all 477 data rows of the tab, not only rows 3 to 91, because I2 sums the whole column. It is one formula throughout apart from the outer else branch (0 in rows 3 to 19, an empty string from row 20 on) and the two typed zeros in H465:H466, which carry a note. Recomputed the total independently from columns A, B and F: 29 countries with third-dose DTP coverage under 70, births summing to 37,369.859 thousand, equal to I2. Checked the things that could make the lookup go wrong: every area name with a births row either has a coverage row under exactly the same name or shows #N/A (40 rows: territories, Kosovo, Holy See, Liechtenstein, 'Other, non specified' and 'World'); every coverage row without a births row is a regional aggregate; the only names that appear twice are seven regional aggregates; no regional aggregate is counted (the one with coverage under 70, West and Central Africa, is the pair typed to zero). Rows 3 to 91: every births row has unit 'Thousands', year 2022 and the UN source, every coverage row has unit 'Units', '%', year 2021 and the WHO/UNICEF source; the value at exactly 70 (Bolivia, row 50) is excluded, as the label 'less than 70%' says. Ran whence.py on a sample of column F. Followed the results downstream: nothing reads I2 except K2, and nothing reads K2. Then ran unit.py --leads and pick.py --existing on the whole tab: no leads, no findings.",
+  "not_checked": "The pasted figures in columns E and F were not checked against their source, the UNICEF data explorer linked from A1, which is a website and not in sources/; whence.py finds only chance near-matches in unrelated workbooks. I compared a handful of coverage figures with what I remember of the WHO/UNICEF 2021 estimates (Nigeria 56, Brazil 68, Indonesia 67, Ethiopia 65) and they agree, but that is memory, not a check. Rows 92 to 479 were examined only by script (formula text, units, names, which rows are counted), not read line by line; they belong to the other five units of this tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "RFMF!H3:H19",
+      "suspicion": "The formula's outer else branch is 0 in rows 3 to 19 and an empty string in rows 20 to 479, so column H is not uniform.",
+      "why_dismissed": "The branch is taken only on coverage rows, which contribute nothing either way; SUMIF treats 0 and an empty string alike. I2 is the same under either version (recomputed: 37,369.859 thousand). Untidy, not an error."
+    },
+    {
+      "cells": "RFMF!I2",
+      "suspicion": "The total skips 40 #N/A cells, so births in places with no coverage figure are left out without a decision on whether they belong.",
+      "why_dismissed": "The 40 are small territories, Kosovo, Holy See, Liechtenstein, an 'Other, non specified' row and the 'World' total (133,991 thousand, which must not be counted). None has a coverage row under another spelling: every coverage-only name is a regional aggregate. Skipping them is the intended effect of the \"<>#N/A\" criterion, and the README notes it."
+    },
+    {
+      "cells": "RFMF!H119:H120, RFMF!H126:H127, RFMF!H236, RFMF!H405",
+      "suspicion": "Regional aggregates (East Asia and Pacific, Eastern and Southern Africa, Least developed countries, Sub-Saharan Africa and others) have births rows and coverage rows of their own, so the formula would count a whole region on top of its countries if the region's coverage fell below 70.",
+      "why_dismissed": "Today every such region is at 71 or above (Sub-Saharan Africa 71, Least developed countries 73) except West and Central Africa (67), and the authors saw that case: H465:H466 are typed 0 with the note 'Manually adjusted because this is not an individual country'. No region is counted. The formula would need the same manual step again if the data were refreshed, which is a weakness of the design, not a slip in the current sheet."
+    },
+    {
+      "cells": "RFMF!E3:E91",
+      "suspicion": "Mechanical lead: the years in column E are read by no formula; births are for 2022 and coverage for 2021.",
+      "why_dismissed": "Column E is the pasted TIME_PERIOD of each observation. The link in A1 asks for the latest observation of each series, and those are the latest years the two sources had. Pairing them is a data choice, and no formula should read the year."
+    },
+    {
+      "cells": "RFMF!H3:H91",
+      "suspicion": "Mechanical lead: the threshold 70 is typed into every formula.",
+      "why_dismissed": "It is the threshold named in the header H2 ('less than 70% DTP3 coverage'), the same in all 475 formulas; nothing else in the workbook states it, so there is nothing for it to drift from."
+    },
+    {
+      "cells": "RFMF!K2",
+      "suspicion": "The result multiplies one year of births by a cost per caregiver-infant pair that covers reminders over the 1 to 15 month period, and counts every birth in the country, including infants who would be vaccinated anyway.",
+      "why_dismissed": "A modelling choice about how to size room for more funding. The main model also sizes its cohort as all infants targeted (note on 'CEA - Main'!A10), so the two are consistent."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For a pasted table like this one, unit.py prints the same two mechanical leads once per row (the typed 70, the unread year), about 180 lines that say one thing; grouping a lead that repeats down a column into one line would make the output readable. The tab is split into six units of about 90 rows, but its only two results (I2, K2) are in the first unit and sum the whole column, so the first unit cannot be audited without examining all 477 rows; I did that by script and say so above, and the auditors of rfmf-r0092 onward may find there is little left for them beyond reading the pasted figures. A choice the instructions left to me: I ran pick.py --existing on the whole tab although I had nothing to file, to make sure no finding on a later row bore on I2.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
