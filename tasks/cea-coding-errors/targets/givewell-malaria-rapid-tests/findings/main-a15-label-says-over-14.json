@@ -1,0 +1,74 @@
+{
+  "id": "main-a15-label-says-over-14",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0110-r0155",
+  "category": "label-mismatch",
+  "cells": [
+    "Main!A15",
+    "Sensitivity analyses!A13"
+  ],
+  "claim": "Main!A15 labels the second malaria prevalence figure '... among people over the age of 14', but C15 is a weighted average over ages 5 to 14, 15 to 19 and 20 and above, its own note calls it the 5+ age group, and rows 30 and 131 apply it to people over 5 and to children aged 5-14.",
+  "evidence": [
+    {
+      "cell": "Main!A14",
+      "value": "... among children under 5"
+    },
+    {
+      "cell": "Main!A15",
+      "value": "... among people over the age of 14"
+    },
+    {
+      "cell": "Main!D15",
+      "value": "Source: GBD 2021. There's no data for the 5+ age group in the client portal, so I calculated their prevalence by giving 30% weight to the the 5-14 group, 10% to the 15-19 group and the remaining 60% to the 20+ group."
+    },
+    {
+      "cell": "Main!C15",
+      "value": 0.205041078
+    },
+    {
+      "cell": "Main!A30",
+      "value": "... among people over the age of 5"
+    },
+    {
+      "cell": "Main!C30",
+      "formula": "=C15*(1+C$16)*SUM(C25:C26)"
+    },
+    {
+      "cell": "Main!A25",
+      "value": "number of children aged 5-14"
+    },
+    {
+      "cell": "Main!A131",
+      "value": "Number of cases counterfactually treated among children aged 5-14"
+    },
+    {
+      "cell": "Main!C131",
+      "formula": "=C25*C15*(1+C16)*(C48-C37)"
+    },
+    {
+      "cell": "Sensitivity analyses!A13",
+      "value": "... among people over the age of 14"
+    }
+  ],
+  "expected": "The label on A15 (and on its copy, 'Sensitivity analyses'!A13) should read '... among people over the age of 5'.",
+  "proposed_fix": [
+    {
+      "cell": "Main!A15",
+      "value": "... among people over the age of 5"
+    },
+    {
+      "cell": "Sensitivity analyses!A13",
+      "value": "... among people over the age of 5"
+    }
+  ],
+  "explanation": "Rows 14 and 15 give malaria prevalence for the two age groups the model works in. Row 14 is under 5. Row 15 is labelled 'over the age of 14', but its formula looks up three GBD age groups, '5 to 14', '15 to 19' and '20 and above', and weights them 30%, 10% and 60%, and its note says the purpose is to build a figure for 'the 5+ age group'. The formulas that read it treat it as the over-5 figure: C30, 'true malaria cases ... among people over the age of 5', multiplies it by the sum of the 5-14 and over-14 patient counts (C25:C26), and C131 in the income-effects block multiplies it by the count of children aged 5-14 alone. Under the label as written, C131 would be applying an over-14 prevalence to children aged 5 to 14 and C30 would be applying it to a group that includes them; under the note's reading both are consistent. The wording probably came from rows 21 and 26 just below, which really are 'people over the age of 14'. The calculation is right and only the label is wrong. The cell is outside the unit I was auditing; I reached it by tracing Main!C131.",
+  "impact": {
+    "size": "none",
+    "basis": "A15 and 'Sensitivity analyses'!A13 are text that no formula reads; the formulas in C15, C30 and C131 are correct as they stand, so rewording the labels cannot change Main!C2, Main!C120, Simple BOTEC!C19 or 'Sensitivity analyses'!F3:U3."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

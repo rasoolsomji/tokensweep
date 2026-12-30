@@ -1,0 +1,91 @@
+{
+  "id": "simple-botec-c19-leverage-and-funging-compounded",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0110-r0155",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Simple BOTEC!C19"
+  ],
+  "claim": "Simple BOTEC!C19 restates the final estimate but multiplies by (1+leverage)*(1+funging) where Main!C155 multiplies by (1+leverage+funging), so the one-page version shows 13.63 against the model's 13.55 although every other term is the same.",
+  "evidence": [
+    {
+      "cell": "Simple BOTEC!A19",
+      "value": "Final cost-effectiveness estimate"
+    },
+    {
+      "cell": "Simple BOTEC!C19",
+      "formula": "=C17*(1+Main!C148)*(1+Main!C149)*(1+Main!C150)*(1+Main!C151)*(1+Main!C152)*(1+Main!C153)"
+    },
+    {
+      "cell": "Simple BOTEC!C19",
+      "value": 13.63073897
+    },
+    {
+      "cell": "Main!C155",
+      "formula": "=C123*(1+C148)*(1+C149)*(1+C150)*(1+SUM(C151:C152))*(1+C153)"
+    },
+    {
+      "cell": "Main!C155",
+      "value": 13.54545547
+    },
+    {
+      "cell": "Simple BOTEC!C17",
+      "value": 16.46297893
+    },
+    {
+      "cell": "Main!C123",
+      "value": 16.46297893
+    },
+    {
+      "cell": "Main!A151",
+      "value": "Adjustment for leverage"
+    },
+    {
+      "cell": "Main!C151",
+      "value": -0.03002236165
+    },
+    {
+      "cell": "Main!A152",
+      "value": "Adjustment for funging"
+    },
+    {
+      "cell": "Main!C152",
+      "value": -0.1681534213
+    },
+    {
+      "cell": "GW adjustments!B30",
+      "formula": "=(1+B26)*(1+B27)*(1+SUM(B28:B29))-1"
+    },
+    {
+      "cell": "Sensitivity analyses!F150",
+      "formula": "=F119*(1+F144)*(1+F145)*(1+F146)*(1+SUM(F147:F148))*(1+F149)"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Main CEA!I195",
+      "formula": "=SUM(I192:I193)"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Main CEA!I200",
+      "formula": "=I142*(1+$H172)*(1+I189)*(1+I195)"
+    }
+  ],
+  "expected": "C19 should combine leverage and funging the way Main!C155 does, as one factor (1+Main!C151+Main!C152), so that the restated result equals Main!C2.",
+  "proposed_fix": [
+    {
+      "cell": "Simple BOTEC!C19",
+      "formula": "=C17*(1+Main!C148)*(1+Main!C149)*(1+Main!C150)*(1+Main!C151+Main!C152)*(1+Main!C153)"
+    }
+  ],
+  "explanation": "Simple BOTEC is a one-page restatement of Main. Its initial estimate C17 equals Main!C123 to every digit (16.46297893), and C19 then applies the same six adjustments from Main rows 148 to 153 that Main!C155 applies. The only difference between the two formulas is how leverage (-3.0%) and funging (-16.8%) enter: Main adds them and applies the sum once, (1+SUM(C151:C152)) = 0.8018, while Simple BOTEC applies each as its own factor, (1+C151)*(1+C152) = 0.8069. Adding the two is the convention in the rest of the workbook, in 'GW adjustments'!B30 and in row 150 of every column of Sensitivity analyses, and in GiveWell's nets model, which the income-effect inputs cite (sources/1VEtie59Tg, 'Main CEA'!I195 =SUM(I192:I193), applied once in I200). So the restated result is 0.63% above the model's, and the two cells that a reader would expect to agree (Main!C2 shows 13.5, Simple BOTEC!C19 shows 13.6) do not. With the proposed formula C19 is 13.54545547, equal to Main!C155. Innocent explanation considered: that the simple version deliberately uses a rougher method. It is not simpler (it is the same six references written out), and nothing on the tab says the result is meant to differ. The cell is outside the unit I was auditing; I reached it by checking what reads Main rows 148 to 153.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Simple BOTEC!C19 set to the proposed formula: C19 13.63073897 -> 13.54545547 (-0.626%), now equal to Main!C155. Main!C2 and Simple BOTEC!C17 unchanged. The README lists Simple BOTEC!C19 among the output cells."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
