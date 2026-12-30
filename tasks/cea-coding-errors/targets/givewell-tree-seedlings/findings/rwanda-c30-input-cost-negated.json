@@ -1,0 +1,86 @@
+{
+  "id": "rwanda-c30-input-cost-negated",
+  "snapshot": "a534d086679b",
+  "unit": "ethiopia-r0001-r0050",
+  "category": "sign-error",
+  "cells": [
+    "Rwanda!C30",
+    "Malawi!C32"
+  ],
+  "claim": "The one-time input cost in the Rwanda and Malawi tabs is entered into the cost rows with a minus sign (Rwanda!C30 and Malawi!C32 are =-H17), so a positive input cost would reduce total costs; the Ethiopia, Kenya and Burundi tabs read the same cell without the minus (=H17, =H18).",
+  "evidence": [
+    {
+      "cell": "Rwanda!B30",
+      "value": "Input Costs (one time)"
+    },
+    {
+      "cell": "Rwanda!C30",
+      "formula": "=-H17"
+    },
+    {
+      "cell": "Malawi!C32",
+      "formula": "=-H17"
+    },
+    {
+      "cell": "Ethiopia!C29",
+      "formula": "=H17"
+    },
+    {
+      "cell": "Burundi!C38",
+      "formula": "=H17"
+    },
+    {
+      "cell": "Kenya!C45",
+      "formula": "=H18"
+    },
+    {
+      "cell": "Rwanda!H17",
+      "formula": "=H14+H15"
+    },
+    {
+      "cell": "Rwanda!H17",
+      "value": 0
+    },
+    {
+      "cell": "Rwanda!C33",
+      "formula": "=SUM(C30:C32)"
+    },
+    {
+      "cell": "Rwanda!C36",
+      "formula": "=C28-C33"
+    },
+    {
+      "cell": "Malawi!C35",
+      "formula": "=SUM(C32:C34)"
+    },
+    {
+      "cell": "Summary Tables!C6",
+      "formula": "=Rwanda!H17"
+    },
+    {
+      "cell": "Summary Tables!C17",
+      "formula": "=sum(C6,C10,C15)"
+    }
+  ],
+  "expected": "Rwanda!C30 and Malawi!C32 should be =H17, so that an input cost adds to total costs in year 0 as the labour and land costs in the same sum do.",
+  "proposed_fix": [
+    {
+      "cell": "Rwanda!C30",
+      "formula": "=H17"
+    },
+    {
+      "cell": "Malawi!C32",
+      "formula": "=H17"
+    }
+  ],
+  "explanation": "In every country tab the block 'COST PER TREE' has three lines, input costs (year 0 only), labour costs and land opportunity costs, summed into 'TOTAL COSTS', which is then subtracted from revenue to give profit per tree. Labour and land enter as positive numbers. The input cost line reads 'Total Input Costs (USD)' from the inputs block (cost of seedlings plus other input costs, both typed as positive dollar amounts where they are filled in: Ethiopia 0.0137, Kenya 0.0046, Burundi 0.15). Ethiopia, Kenya and Burundi read it as it is. Rwanda and Malawi put a minus in front of it. Both tabs have zero input costs today, so the cell is 0 (it stores as -0) and nothing is affected. If a seedling price or other input cost is ever entered for either country, total costs in year 0 fall by that amount and profit rises, the opposite of what a cost should do. The workbook contradicts itself on the same number: 'Summary Tables' row 17, the total farmer cost per tree, adds the same Rwanda!H17 and Malawi!H17 as positive amounts. I found these cells while comparing the Ethiopia tab, my unit, with its sister tabs. Innocent explanation considered: that in these two tabs the inputs were meant to be typed as negative numbers. The input cells are formatted as dollars, hold zeros, sit under the same labels as in the tabs where they are positive, and the summary table adds them as positives.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Rwanda!H14 (cost of seedlings) set to 0.02 as the workbook stands: Rwanda!C30 -0 -> -0.02, total cost Rwanda!C33 0.1226638003 -> 0.1026638003 (falls), Rwanda!C50 0.08438045561 -> 0.08485547163, Cost-effectiveness analysis!H132 10.05010626 -> 10.1024734 (+0.52%), J132 5.220674265 -> 5.273041403 (+1.0%), while Summary Tables!C17 rises 0.1226638003 -> 0.1426638003. Same input with Rwanda!C30 set to =H17: C33 -> 0.1426638003, H132 -> 9.997733335 (-0.52%), J132 -> 5.168301341 (-1.0%). Malawi!H14 set to 0.02 as the workbook stands: Malawi!C35 0.6512494841 -> 0.6312494841, Cost-effectiveness analysis!K132 1.161217594 -> 1.169299152 (+0.70%), M132 0.06430162818 -> 0.07154055938 (+11.3%). With Malawi!C32 set to =H17: C35 -> 0.6712494841, K132 -> 1.153135461 (-0.70%), M132 -> 0.05706218155 (-11.3%). With both inputs at their present zero no number changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ethiopia-j8-uncut-share-typed-zero",
+  "snapshot": "a534d086679b",
+  "unit": "ethiopia-r0001-r0050",
+  "category": "hardcoded-value",
+  "cells": [
+    "Ethiopia!J8"
+  ],
+  "claim": "The share of trees left uncut after the harvest year in the Ethiopia tab (J8) is a typed 0, where the other four country tabs compute it as 1 minus the share cut (Rwanda!K8 =1-J8, Malawi!L8 =1-K8, Burundi!N8 =1-M8-L8, Kenya!P8 =1-L8-M8-N8-O8); it agrees with the typed 100% in I8 today but will not follow it.",
+  "evidence": [
+    {
+      "cell": "Ethiopia!J3",
+      "value": "Uncut Trees"
+    },
+    {
+      "cell": "Ethiopia!J8",
+      "value": 0
+    },
+    {
+      "cell": "Ethiopia!I8",
+      "value": 1
+    },
+    {
+      "cell": "Rwanda!K8",
+      "formula": "=1-J8"
+    },
+    {
+      "cell": "Malawi!L8",
+      "formula": "=1-K8"
+    },
+    {
+      "cell": "Burundi!N8",
+      "formula": "=1-M8-L8"
+    },
+    {
+      "cell": "Kenya!P8",
+      "formula": "=1-L8-M8-N8-O8"
+    },
+    {
+      "cell": "Ethiopia!C22",
+      "formula": "=if(C$20=$I$9,($I$8), 0)"
+    },
+    {
+      "cell": "Ethiopia!C23",
+      "formula": "=if(and(C$20>=$H$9,C$20<=$I$9),($H$8*$H$10), if(C$20>$I$9, ($J$8*$H$8*$H$10), 0))"
+    },
+    {
+      "cell": "Ethiopia!C30",
+      "formula": "=ifs($I$9=0,$J$17 ,$I$9>C$20,$J$17 ,$I$9<=C$20,$J$17*$J$8)"
+    }
+  ],
+  "expected": "Ethiopia!J8 should be =1-I8, so that the trees not sold to traders in the harvest year go on yielding firewood and incurring labour and land costs, as in the other country tabs.",
+  "proposed_fix": [
+    {
+      "cell": "Ethiopia!J8",
+      "formula": "=1-I8"
+    }
+  ],
+  "explanation": "Row 8 of each country tab holds, per product, the share of trees a farmer uses for it; the last column, headed 'Uncut Trees', is the share still standing after the full-tree harvest year. Rows 22, 23, 30 and 31 of the Ethiopia tab use it exactly as the sister tabs do: in the harvest year (I9, year 10) the share I8 of trees is sold; after that year firewood revenue, labour cost and land cost continue for the share J8 only. In Rwanda, Malawi, Burundi and Kenya that share is a formula, one minus everything cut. In Ethiopia it is typed as 0 beside a typed 100% in I8. The two agree today, so nothing is wrong yet. But the sold share is an estimate the authors would revise (it is 63% in Rwanda, 50% in Malawi and 34% in Kenya), and if I8 is lowered here the trees that are not sold simply disappear from the model after year 10: no firewood, no labour cost, no land cost, because J8 still says none are left. Innocent explanation considered: that One Acre Fund's Ethiopia model assumes every tree is cut, so a zero was typed. That explains the value, not why it is the one tab where the complement is not computed; a formula gives the same zero today. I file this at medium confidence because the cell may have come typed from One Acre Fund's own model and the difference shows only when I8 is changed.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Fix alone (Ethiopia!J8 set to =1-I8): J8 stays 0 and Ethiopia!C49, C50 and Cost-effectiveness analysis!N132:P132 are unchanged. Ethiopia!I8 set to 0.6 as the workbook stands: J8 stays 0, year-11 firewood Ethiopia!N23 stays 0 and costs N30, N31 stay 0; Ethiopia!C49 0.0924765804 -> 0.03168582597, Cost-effectiveness analysis!N132 1.799322289 -> 1.108064113, O132 1.990027905 -> 1.173406764, P132 1.799322289 -> 1.108064113. Same input with the fix: J8 -> 0.4, N23 -> 0.4592, N30 -> 0.01232, N31 -> 0.07392; Ethiopia!C49 -> 0.02720480823 and C50 -> 0.03022194964; Cost-effectiveness analysis!N132 -> 1.057109981 (4.6% below the uncorrected 1.108064113), O132 -> 1.113211857 (5.1% below), P132 -> 1.091418218 (1.5% below)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

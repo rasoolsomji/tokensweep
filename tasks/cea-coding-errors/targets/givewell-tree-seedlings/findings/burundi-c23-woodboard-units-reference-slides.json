@@ -1,0 +1,73 @@
+{
+  "id": "burundi-c23-woodboard-units-reference-slides",
+  "snapshot": "a534d086679b",
+  "unit": "ethiopia-r0001-r0050",
+  "category": "wrong-reference",
+  "cells": [
+    "Burundi!C23:W23"
+  ],
+  "claim": "The woodboards row of the Burundi tab multiplies by the units per tree with an unanchored reference (C23 reads L10, D23 reads M10, and so on into empty cells); only J23, the column for year 7, was pointed back at L10 by hand, so the row works for the present harvest year and returns 0 for any other.",
+  "evidence": [
+    {
+      "cell": "Burundi!B23",
+      "value": "Full Tree Use - Woodboards"
+    },
+    {
+      "cell": "Burundi!C23",
+      "formula": "=if(C$20=$L$9,($L$8*L10), 0)"
+    },
+    {
+      "cell": "Burundi!D23",
+      "formula": "=if(D$20=$L$9,($L$8*M10), 0)"
+    },
+    {
+      "cell": "Burundi!I23",
+      "formula": "=if(I$20=$L$9,($L$8*R10), 0)"
+    },
+    {
+      "cell": "Burundi!J23",
+      "formula": "=if(J$20=$L$9,($L$8*L10), 0)"
+    },
+    {
+      "cell": "Burundi!K23",
+      "formula": "=if(K$20=$L$9,($L$8*T10), 0)"
+    },
+    {
+      "cell": "Burundi!U23",
+      "formula": "=if(U$20=$L$9,($L$8*AG10), 0)"
+    },
+    {
+      "cell": "Burundi!L10",
+      "value": 1
+    },
+    {
+      "cell": "Burundi!L9",
+      "value": 7
+    },
+    {
+      "cell": "Burundi!M9",
+      "value": 8
+    },
+    {
+      "cell": "Burundi!C25",
+      "formula": "=IF(AND(C$20>=$H$9,C$20<=$M$9),($H$8*$H$10), IF(C$20>$M$9, ($N$8*$H$8*$H$10), 0))"
+    }
+  ],
+  "expected": "Every cell of Burundi!C23:W23 should read the woodboards units per tree as $L$10, the way the neighbouring rows anchor $H$10, $I$10, $J$10 and $K$10.",
+  "proposed_fix": [
+    {
+      "cell": "Burundi!C23:W23",
+      "formula": "=if(C$20=$L$9,($L$8*$L$10), 0)"
+    }
+  ],
+  "explanation": "Row 23 gives the quantity of woodboards per tree in each year: in the year the product is used (L9, year 7) it is the share of trees used for woodboards (L8) times the units per tree (L10, which is 1), and 0 in other years. The year and the share are anchored ($L$9, $L$8), but the units reference is not, so as the formula was filled across from column C it slid: C23 reads L10, D23 reads M10, I23 reads R10, K23 reads T10, U23 reads AG10. M10 and everything to its right in row 10 is empty. Column J, the year-7 column, is the one cell where the IF is true today, and it alone reads L10; someone evidently noticed the zero there and repaired that single cell instead of the anchoring. The other rows of the block (25 to 28) anchor their units as $H$10 to $K$10. The result is right today and breaks if the harvest year is changed: with L9 set to 8 the product moves to column K, K23 reads the empty T10 and woodboard revenue vanishes from the model, where it should simply arrive one year later. The year a product starts being used is a typed input in row 9 that differs between countries, so it is the kind of input that gets revised. I found this while comparing the Ethiopia tab, my unit, with its sister tabs. Innocent explanation considered: none that fits; the hand-set J23 shows the slide was not intended, and columns that read empty cells cannot be meant.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Fix alone (Burundi!C23:W23 set to =if(C$20=$L$9,($L$8*$L$10), 0), filled across): Burundi!J23 stays 0.05769 and Burundi!C57, C58, Cost-effectiveness analysis!E132:G132 (7.6298049, 8.717005816, 7.443788233) and 'Cost-effectiveness analysis at '!C132 (10.26022997) are unchanged. Burundi!L9 set to 8 as the workbook stands: J23 0.05769 -> 0, K23 stays 0, woodboard revenue J30 0.4957811379 -> 0 and K30 stays 0; Burundi!C57 0.3104956794 -> 0.2927100598; Cost-effectiveness analysis!E132 7.6298049 -> 7.235591973 (-5.17%), F132 -> 8.260516525, G132 -> 7.049575305; Summary Tables!B24 0.1959128943 -> 0.1628608184. Same input with the fix: K23 -> 0.05769, K30 -> 0.4957811379, Burundi!C57 -> 0.3045294599, Cost-effectiveness analysis!E132 -> 7.497565433 (-1.73%, the effect of the one-year delay alone), F132 -> 8.563875625, G132 -> 7.311548765, Summary Tables!B24 unchanged. As written the result is 3.5% too low in that case."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
