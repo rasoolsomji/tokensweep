@@ -1,0 +1,104 @@
+{
+  "id": "nigeria-cea-b19-rural-change-not-a-cagr",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "sierra-leone-cea-r0001-r0046",
+  "category": "unit-mismatch",
+  "cells": [
+    "Nigeria CEA!B19",
+    "wo <5 Nigeria CEA!B19",
+    "Guinea CEA!B19",
+    "wo <5 Guinea CEA!B19"
+  ],
+  "claim": "The yearly change in the rural share of the population is described as the '2012-2022 CAGR' and is added to the population growth rate as a yearly rate of growth, but the formula divides the change in percentage points by ten ((46% - 56%)/10 = -1.0% for Nigeria, (62% - 66%)/10 = -0.4% for Guinea); the compound yearly rates are -1.95% and -0.62%.",
+  "evidence": [
+    {
+      "cell": "Nigeria CEA!A19",
+      "value": "Change in rural % of population"
+    },
+    {
+      "cell": "Nigeria CEA!N19",
+      "value": "2012-2022 CAGR"
+    },
+    {
+      "cell": "Nigeria CEA!B19",
+      "formula": "=(B18-0.56)/10"
+    },
+    {
+      "cell": "Nigeria CEA!B19",
+      "value": -0.01
+    },
+    {
+      "cell": "Nigeria CEA!B18",
+      "value": 0.46
+    },
+    {
+      "cell": "Nigeria CEA!B21",
+      "formula": "=B47-(B17+B19)"
+    },
+    {
+      "cell": "Nigeria CEA!B22",
+      "formula": "=B171+B8-(B17+B20+B19)"
+    },
+    {
+      "cell": "Nigeria CEA!B30",
+      "formula": "=B16*B18*B29"
+    },
+    {
+      "cell": "Guinea CEA!N19",
+      "value": "2012-2022 CAGR"
+    },
+    {
+      "cell": "Guinea CEA!B19",
+      "formula": "=(B18-0.66)/10"
+    },
+    {
+      "cell": "Guinea CEA!B19",
+      "value": -0.004
+    },
+    {
+      "cell": "Guinea CEA!B18",
+      "value": 0.62
+    },
+    {
+      "cell": "Sierra Leone CEA!N21",
+      "value": "2012-2022 CAGR"
+    },
+    {
+      "cell": "Sierra Leone CEA!B21",
+      "value": -0.0045
+    },
+    {
+      "cell": "Sierra Leone CEA!B23",
+      "formula": "=B17-(B19+B21)"
+    }
+  ],
+  "expected": "Row 19 should hold the compound yearly rate of change of the rural share, (2022 share / 2012 share)^(1/10) - 1, which is what its description says and what rows 21 and 22 need to add to the population growth rate.",
+  "proposed_fix": [
+    {
+      "cell": "Nigeria CEA!B19",
+      "formula": "=(B18/0.56)^(1/10)-1"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B19",
+      "formula": "=(B18/0.56)^(1/10)-1"
+    },
+    {
+      "cell": "Guinea CEA!B19",
+      "formula": "=(B18/0.66)^(1/10)-1"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B19",
+      "formula": "=(B18/0.66)^(1/10)-1"
+    }
+  ],
+  "explanation": "The number of people reached at scale is population x rural share x coverage (row 30). To let that number change over time the model folds two yearly growth rates into its discount rates: rows 21 and 22 subtract the population growth rate (row 17) and the 'Change in rural % of population' (row 19) from the discount rate, so row 19 has to be the yearly rate at which the rural share itself changes, in the same unit as the population growth rate. Its description says exactly that: '2012-2022 CAGR', a compound annual growth rate, with the unit '%'. The formula does something else: =(B18-0.56)/10 in the Nigeria tabs and =(B18-0.66)/10 in the Guinea tabs, the difference between the 2022 and 2012 shares in percentage points, spread evenly over ten years. A fall from 56% to 46% is ten percentage points, one point a year, but it is a fall of 17.9% of the share, 1.95% a year compounded: (0.46/0.56)^(1/10) - 1 = -0.01948. For Guinea, 66% to 62% is -0.4 points a year but -0.62% a year. Percentage points of the whole population are being added to a percent-per-year growth rate of a quantity that is only about half of the population, so the decline is understated by roughly the reciprocal of the share (a factor of 1.9 for Nigeria, 1.6 for Guinea). My unit is the same block of the Sierra Leone tab, which I compared with these tabs row by row; that is how I came to the formulas. In the Sierra Leone tabs the corresponding cell B21 is a typed -0.0045 with the same '2012-2022 CAGR' description. It cannot be checked in the workbook because the 2012 share is not there (the cited World Bank page is not in sources/), so I have not listed it; if it was built the same way, from a 2012 share of 60.5%, the compound rate would be -0.77%, and I give the effect of that reading below for information only. Innocent explanations considered: (1) that 'CAGR' is loose wording for an average yearly change. Even so, rows 21 and 22 use the figure as a growth rate of the rural population next to row 17, and only a relative rate fits there. (2) That the difference is immaterial. It moves the effective discount rates by 0.95 points for Nigeria and the results by up to 1.8%. (3) That the typed 2012 shares are themselves approximate (Nigeria's 0.56 equals Sierra Leone's 2022 share in the other tab, and the source link in Nigeria CEA!O18 is the Sierra Leone page). I could not check them and have not relied on them; the proposed formulas keep them.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with row 19 of the two Nigeria tabs set to =(B18/0.56)^(1/10)-1 and of the two Guinea tabs to =(B18/0.66)^(1/10)-1: Nigeria CEA!B19 -0.01 -> -0.01947881713, B21 0.03085806452 -> 0.04033688164, B22 0.02485806452 -> 0.03433688164, B42 16946284.82 -> 15536535.64, B43 17909951.58 -> 16413374.06; Guinea CEA!B19 -0.004 -> -0.006232532389. Update change log!D20 27.266983 -> 27.74975461 (+1.77%), E20 45.67999248 -> 46.48877296 (+1.77%), F20 66.31769567 -> 66.839708 (+0.787%), G20 111.8552152 -> 112.735671 (+0.787%); B20 and C20 unchanged. For information, not part of the claim: Sierra Leone CEA!B21 and its 'wo <5' copy set to =(B20/0.605)^(1/10)-1 gives -0.007699374224 and moves Update change log!B20 56.11036581 -> 56.99212387 and C20 98.71881948 -> 100.270157 (+1.57%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
