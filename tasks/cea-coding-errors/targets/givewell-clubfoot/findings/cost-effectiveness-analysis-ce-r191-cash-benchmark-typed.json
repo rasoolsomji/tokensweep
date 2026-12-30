@@ -1,0 +1,65 @@
+{
+  "id": "cost-effectiveness-analysis-ce-r191-cash-benchmark-typed",
+  "snapshot": "789a52b44bda",
+  "unit": "cost-effectiveness-analysis-ce-r0157-r0196",
+  "category": "hardcoded-value",
+  "cells": [
+    "Cost-effectiveness analysis (CE!R191"
+  ],
+  "claim": "R191, the two-country result in multiples of cash transfers, divides by a typed 0.00335 where every other column of row 191 divides by the benchmark input in row 73, so it does not follow that input and, because the NGO counterfactual value in row 130 does, it moves the wrong way when the benchmark is changed.",
+  "evidence": [
+    {
+      "cell": "Cost-effectiveness analysis (CE!R2",
+      "value": "Two country (Philippines and Cote d'Ivoire)"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!R191",
+      "formula": "=R189/0.00335"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B191",
+      "formula": "=B189/B73"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!E191",
+      "formula": "=E189/E73"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B73",
+      "value": 0.00335
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!R189",
+      "formula": "=R188/sum(B120,D120)"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!R188",
+      "formula": "=sum(B188,D188)"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B130",
+      "formula": "=B73*'Intraorg funging - Whole portfo'!$C$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!R191",
+      "value": 8.549705955
+    }
+  ],
+  "expected": "R191 should divide R189 by the benchmark in row 73, as B191:O191 do (B73, or E73; the fourteen typed cells of the row are all 0.00335).",
+  "proposed_fix": [
+    {
+      "cell": "Cost-effectiveness analysis (CE!R191",
+      "formula": "=R189/B73"
+    }
+  ],
+  "explanation": "Row 191 is the result in multiples of GiveDirectly's cash transfers. In columns B to O it is =B189/B73: value per philanthropic dollar divided by row 73, 'Units of value generated per dollar spent by GiveDirectly's cash transfer program', a typed input (0.00335 in every column, sourced to the top charities analysis). Column R, headed 'Two country (Philippines and Cote d'Ivoire)', was added beside the table with three cells: R188 sums the Philippines and Cote d'Ivoire values, R189 divides by their two NGO costs, and R191 divides by a number typed into the formula. Column R has no cell in row 73, which is presumably why the figure was typed. The two agree today. They stop agreeing if the benchmark is revised, and not only by the missing division: R189 itself depends on row 73, because the value of the NGO's own funds freed in scenario 2 (row 130) is the benchmark times the portfolio's cost-effectiveness. So with the benchmark raised, B191 and D191 fall while R191, the figure for the same two countries together, rises. Checked for an innocent explanation: there is no note on R188:R191 or R2, nothing reads R191, and the other four copies of the model have no column R to compare with. It is a small slip: a displayed result that keeps its own copy of an input the rest of its row reads, and the correction is a cell reference.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Fix alone (R191 set to =R189/B73): R191 unchanged at 8.549705955. With row 73 (B73:O73) set to 0.0034 and the workbook as it stands: B191 9.096766022 -> 9.014556102 (-0.90%), D191 7.723707514 -> 7.622927255 (-1.30%), E191 8.104560541 -> 8.015677242, but R191 8.549705955 -> 8.586367264 (+0.43%), because R189 rises 0.43% and the divisor stays 0.00335. Same input with the fix: R191 -> 8.460097157 (-1.05%), between the falls of its two countries."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
