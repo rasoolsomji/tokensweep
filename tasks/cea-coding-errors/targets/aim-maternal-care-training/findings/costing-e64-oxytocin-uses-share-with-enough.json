@@ -1,0 +1,65 @@
+{
+  "id": "costing-e64-oxytocin-uses-share-with-enough",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "costing-r0001-r0048",
+  "category": "logic-slip",
+  "cells": [
+    "Costing!E64"
+  ],
+  "claim": "Costing!E64, the cost of oxytocin per birth, multiplies by E61, the percent of facilities that already have enough oxytocin, where it should multiply by the share that do not (1-E61); the two are equal only because E61 is 50%.",
+  "evidence": [
+    {
+      "cell": "Costing!A61",
+      "value": "Percent of facilities that have enough Oxytocin"
+    },
+    {
+      "cell": "Costing!B61",
+      "value": "Naively Estimating that 50% of facilities already have Oxytocin"
+    },
+    {
+      "cell": "Costing!E61",
+      "value": 0.5
+    },
+    {
+      "cell": "Costing!A64",
+      "value": "Total cost for oxytocin per birth"
+    },
+    {
+      "cell": "Costing!E64",
+      "formula": "=E60*E61*E62*E63*'Assumptions & Guidance'!B103"
+    },
+    {
+      "cell": "Costing!E64",
+      "value": 0.1392918223
+    },
+    {
+      "cell": "Costing!A60",
+      "value": "Percent of births for which Oxytocin is needed"
+    },
+    {
+      "cell": "Costing!E58",
+      "formula": "=sum(E69,E64,E84,E75)"
+    },
+    {
+      "cell": "Costing!F57",
+      "formula": "=$E$58*Reach!F4*(1+'Assumptions & Guidance'!$B$46)"
+    }
+  ],
+  "expected": "E64 should charge for oxytocin only at the facilities that do not already have enough: the share of births needing it, times one minus E61, times the price and number of doses.",
+  "proposed_fix": [
+    {
+      "cell": "Costing!E64",
+      "formula": "=E60*(1-E61)*E62*E63*'Assumptions & Guidance'!B103"
+    }
+  ],
+  "explanation": "Rows 60 to 64 cost the oxytocin the charity would supply. E60 is the share of births that need it (100%), E61 is the 'Percent of facilities that have enough Oxytocin', described as 'Naively Estimating that 50% of facilities already have Oxytocin', E62 is the price per dose and E63 the doses per birth. E64 multiplies all four. The purpose of E61 is plainly to leave out the facilities that are already supplied, so the cost should fall as E61 rises and be zero when every facility has enough. As written it does the opposite: the cost rises with E61, is zero when no facility has any oxytocin, and is at its maximum when every facility is already supplied. At 50% the share with and the share without are the same number, so today's figure is the intended one. The other three drugs (rows 66 to 84) have no such row, so there is no parallel to compare with; the label and description of E61 are the evidence. Innocent reading considered: that E61 was meant as the share of facilities lacking oxytocin and only the label is wrong. The description says 'already have', agreeing with the label, so on either reading label and formula disagree, and the formula is the one that changes numbers. Row 64 is outside the unit I was auditing (rows 1 to 48); I reached it by following row 6, which adds the drug cost in row 57.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (E64 set to =E60*(1-E61)*E62*E63*'Assumptions & Guidance'!B103): Costing!E64 unchanged at 0.1392918223 and Results!F10:O10 unchanged. With Costing!E61 = 0.8 and the workbook as it stands: E64 0.1392918223 -> 0.2228669157 (+60%), E58 0.7572745146 -> 0.8408496079, Results!F10 44.72896123 -> 45.99105103 (+2.82%), G10 +2.58%, H10 24.55277378 -> 25.53795676 (+4.01%), I10 +2.16%. Same input with the correction: E64 -> 0.05571672892 (-60%), Results!F10 -> 43.46687143 (-2.82%), H10 -> 23.56759081 (-4.01%). Results!F6:O6 do not include drugs and never move."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
