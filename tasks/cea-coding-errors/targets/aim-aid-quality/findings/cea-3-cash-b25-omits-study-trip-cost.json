@@ -1,0 +1,77 @@
+{
+  "id": "cea-3-cash-b25-omits-study-trip-cost",
+  "snapshot": "d2c8272ddb8f",
+  "unit": "cea-3-cash-r0001-r0067",
+  "category": "transcription-error",
+  "cells": [
+    "CEA 3 - Cash!A3",
+    "CEA 3 - Cash!B25"
+  ],
+  "claim": "The description of the cash model (A3) says the lobbying effort includes funding trips for officials, but the cash tab's fixed costs (B25, =B12+B14) leave out the study-trip cost of $235,187.50 that the education and health tabs add for exactly that (their row 14, summed into B26); one of the two is out of date, and if the cost was meant the cash result is 47.5% too low.",
+  "evidence": [
+    {
+      "cell": "CEA 3 - Cash!A3",
+      "value": "A policy organization lobbying for New Zealand to fund more global \"best buys\". In this specific example we would be lobbying them to fund an SMS vaccine intervention as we already have an in-house cost-effectiveness estimate of the impact of this and it is one of IPA's Best Bets. This lobbying effort will also include funding trips to visit organizations working on SMS vaccine reminders in Africa to encourage civil servants/those working in the agency to fund this intervention through seeing its impacts in real life."
+    },
+    {
+      "cell": "CEA 3 - Cash!B25",
+      "formula": "=B12+B14"
+    },
+    {
+      "cell": "CEA 3 - Cash!B25",
+      "value": 494896.1476
+    },
+    {
+      "cell": "CEA 3 - Cash!D14",
+      "value": "Policy costs: $50,000 + 5 x median local salary ($59,979)"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!A3",
+      "value": "A policy organization lobbying for aid agencies to fund more global health \"best buys\". In this specific example we would be lobbying them to fund an SMS vaccine intervention as we already have an in-house cost-effectiveness estimate of the impact of this and it is one of IPA's Best Bets. This lobbying effort will also include funding trips to visit organizations working on SMS vaccine reminders in Africa to encourage civil servants/those working in the agency to fund this intervention through seeing its impacts in real life."
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B14",
+      "formula": "=AVERAGE(440750/2,250000)"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!D14",
+      "value": "Average grant amount from Open Philanthropy to Government Relations Group which organized study trips to Ghana, Zambia, and Ethiopia for Japanese and Korean policymakers"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B26",
+      "formula": "=B12+B14+B15"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B26",
+      "value": 730083.6476
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B26",
+      "formula": "=B12+B14+B15"
+    },
+    {
+      "cell": "CEA 3 - Cash!B87",
+      "formula": "=B$25+B$26*B88"
+    },
+    {
+      "cell": "CEA 3 - Cash!B113",
+      "formula": "=(B87/(B89-B107)*1/(B$95*(1-B$101)))"
+    },
+    {
+      "cell": "CEA 3 - Cash!B113",
+      "value": 1610.656808
+    }
+  ],
+  "expected": "Either the cash tab charges the study-trip cost as the other two tabs do (a row holding =AVERAGE(440750/2,250000), added into B25), or its description in A3 stops saying that trips are funded. A3 should in any case describe cash transfers, not an SMS vaccine intervention.",
+  "proposed_fix": [],
+  "explanation": "The three CEA tabs model the same policy charity with three different programmes for the donor to fund. The education and health tabs each have two rows of 'Additional upfront fixed costs before reaching scale': row 14, =AVERAGE(440750/2,250000) = 235,187.50, described as the average Open Philanthropy grant to a group 'which organized study trips to Ghana, Zambia, and Ethiopia for Japanese and Korean policymakers', and row 15, the policy costs of $50,000 plus five median salaries. Their total fixed cost is B26 =B12+B14+B15 = 730,083.65, which is the numerator of every result. The description in A3 of both tabs explains the first of those rows: 'This lobbying effort will also include funding trips to visit organizations working on ... in Africa to encourage civil servants/those working in the agency to fund this intervention through seeing its impacts in real life.' The cash tab has the same sentence in A3, but only the policy-cost row (row 14 here, the same formula and description as row 15 of the others). Its total is B25 =B12+B14 = 494,896.15, and that is what the result B113 divides. So the tab says trips are part of the effort and does not pay for them. I cannot tell from the workbook which side is out of date. For the cost being forgotten: the description was edited for this tab (it says 'lobbying for New Zealand' where the health tab says 'lobbying for aid agencies') and the trips sentence was kept; the charity, the donor and the policy costs are otherwise identical to the health tab's New Zealand case; and in the health tab the study-trip row is the one without the uncertainty columns I to L that every original template row has, which suggests it was added there after the tab was first built, so a tab copied earlier would lack it. For the description being stale: A3 still names 'an SMS vaccine intervention' and 'SMS vaccine reminders' although rows 36 to 39 model cash transfers, so the whole paragraph was carried over from the health tab (the same kind of leftover as the cells filed in cea-2-health-best-buys-a142-note-names-structured-pedagogy), and B25 is a clean two-term sum, not a broken reference. Following the task's rule for a value and a description that contradict each other when the stale side cannot be identified, this is filed with impact unknown and the effect of each reading: if the description is the stale side, no number changes and only A3 needs rewriting; if the cost was meant, the cash result is $2,376 per DALY and not $1,611. This is not a view on whether study trips are a good idea: it is that the tab's own description and its costs disagree, and that its two sister tabs resolve the same sentence with a cost row.",
+  "impact": {
+    "size": "unknown",
+    "basis": "recalc.py. If the description is the stale side, nothing changes: CEA 3 - Cash!B113 stays 1610.656808. If the cost was meant, B25 set to =B12+B14+AVERAGE(440750/2,250000): B25 and B87 494896.1476 -> 730083.6476 (+47.5%), B112 0.6208647273 -> 0.420860764 DALYs per $1,000 (-32.2%), B113 1610.656808 -> 2376.082746 dollars per DALY (+47.5%). The education and health results do not move (CEA 2 - Health best buys!B137 stays 95.37016764)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

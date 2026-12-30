@@ -1,0 +1,57 @@
+{
+  "id": "cea-3-cash-a38-label-says-per-100",
+  "snapshot": "d2c8272ddb8f",
+  "unit": "cea-3-cash-r0001-r0067",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA 3 - Cash!A38"
+  ],
+  "claim": "A38 labels the row 'Cost-effectiveness of cash - DALYs/$100', but the cell holds DALYs per $1,000: the formula divides by B35/1000, the unit cell C38 says 'DALYs/$1000', and row 39 multiplies the figure by B35/1000.",
+  "evidence": [
+    {
+      "cell": "CEA 3 - Cash!A38",
+      "value": "Cost-effectiveness of cash - DALYs/$100"
+    },
+    {
+      "cell": "CEA 3 - Cash!C38",
+      "value": "DALYs/$1000"
+    },
+    {
+      "cell": "CEA 3 - Cash!B38",
+      "formula": "=B37/(B35/1000)"
+    },
+    {
+      "cell": "CEA 3 - Cash!B38",
+      "value": 1.196172249
+    },
+    {
+      "cell": "CEA 3 - Cash!B36",
+      "value": 836
+    },
+    {
+      "cell": "CEA 3 - Cash!B39",
+      "formula": "=B38*(B35/1000)"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!A39",
+      "value": "Cost-effectiveness of SMS vaccine reminders intervention - DALYs/$1000"
+    }
+  ],
+  "expected": "The label should read 'Cost-effectiveness of cash - DALYs/$1000'.",
+  "proposed_fix": [
+    {
+      "cell": "CEA 3 - Cash!A38",
+      "value": "Cost-effectiveness of cash - DALYs/$1000"
+    }
+  ],
+  "explanation": "B38 is =B37/(B35/1000), the DALYs averted by an average grant spent on cash transfers divided by the grant in thousands of dollars. It equals 1000/836 = 1.196, where 836 is the dollars per DALY typed in B36, so it is DALYs per $1,000; per $100 it would be 0.12. The unit cell beside it says 'DALYs/$1000', the next row turns it back into total DALYs by multiplying by B35/1000, and the corresponding row of the health tab (A39) is labelled '... - DALYs/$1000'. Only the label in A38 says $100, a zero short. A reader who takes the label at its word reads cash as ten times more cost-effective than the model has it. Another agent left this as a lead on the row; I checked the formula, the unit cell, the readers and the sister tab and agree. The formula and everything that reads it are right.",
+  "impact": {
+    "size": "none",
+    "basis": "A38 is text that no formula reads. B38 (1.196172249), B39 and the result CEA 3 - Cash!B113 (1610.656808) are correct as they stand and cannot change when the label is corrected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
