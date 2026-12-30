@@ -1,0 +1,69 @@
+{
+  "unit": "conversion-dw-phq-9-r0001-r0030",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "Read every row of the table and the four notes. Column A: checked the score runs 0 to 27 without a gap. Columns B and C: checked the bands against the notes on B2 and C2 (none 0-4, mild 5-9, moderate 10-14, moderate-severe 15-19, severe 20-27; adjusted: 15-17 moderate, 18-19 severe). Column D and the anchor cells of column E: followed every reference into 'GBD Weights 2023' rows 1119 to 1121 and checked that each takes the right severity row and the right one of the mean (D), lower (E) and upper (F) columns. Interpolated cells of column E: recomputed each by hand, checked the divisor of each block (A8 = 5; COUNTA over four cells) and the monotonic rise of the whole column, which is how the uneven last step showed. Checked each band's mean position against the rule in the note on D2. Listed every formula in the workbook that reads the tab (64 lookups in 'Effects WHO Step-by-Step' columns P:S, all INDEX on column E with an exact MATCH on the rounded score in column A), listed the scores the PHQ-9 rows look up (2, 4, 5, 7 to 14, 16, 17), and followed their results through columns U to Z and AG to AJ to Effects!F7 and Results rows 15 to 17. Then pulled, ran unit.py --leads (no leads, no findings on these rows) and pick.py --existing on the cells concerned.",
+  "not_checked": "The pasted GBD weights against IHME's published table, which is not in sources/. The PHQ-9 band limits against the cited Kroenke paper, beyond knowing them to be the standard ones. The trial scores that are looked up (earlier audits of the trial-data tab cover them). Columns AB to AE (study weights) of the effects tab.",
+  "findings": [
+    "conversion-dw-phq-9-e17-moderate-mean-one-score-high",
+    "conversion-dw-phq-9-e29-count-runs-past-table",
+    "effects-who-step-by-step-x3-control-change-omits-duration"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effects WHO Step-by-Step!P3:S45",
+      "suspicion": "The lookups round each trial mean to a whole score before reading the table, so 7.56 and 8.33 get the same weight (rows 30 and 27) while pre-treatment means of 10.12 and 10.73 in the two arms of one trial get different ones (row 39). The pooled effect is a difference of such rounded lookups and is sensitive to where means fall relative to .5.",
+      "why_dismissed": "A coarse method, not a slip: the table is built for whole scores and the formulas do what they are written to do. A person may want to know that the Method 1 result moves by several percent with small changes to the table for this reason (see the first finding's impact). Not measured with interpolated lookups, which recalc.py would need 60 rewritten formulas for."
+    },
+    {
+      "cells": "Conversion DW PHQ-9!D20:E21",
+      "suspicion": "Scores 17 and 18 get the same weight, the average of the moderate upper bound (0.531) and the severe lower bound (0.477), where the rule in the note on D2 would put the moderate upper bound at 17 and the severe lower bound at 18.",
+      "why_dismissed": "Explained by the note on B20: the row is treated as the border between moderate and severe, and GBD's two intervals overlap there, so the rule cannot be applied literally without the weight falling from 17 to 18."
+    },
+    {
+      "cells": "Conversion DW PHQ-9!E12:E13",
+      "suspicion": "At the mild/moderate border the two bounds are not averaged (0.209 at score 9, 0.267 at score 10), unlike the moderate/severe border.",
+      "why_dismissed": "The two intervals do not overlap there, so the rule in the note on D2 applies as written. A difference in treatment with a reason."
+    },
+    {
+      "cells": "Conversion DW PHQ-9!E4:E7",
+      "suspicion": "Mechanical lead: numbers typed in formulas (the multipliers 1 to 4), and E3 = 0 typed.",
+      "why_dismissed": "The multipliers equal the score in column A of the same row and the divisor is $A$8 = 5; the values are a straight line from 0 at score 0 to the mild lower bound at score 5. Typed where a reference would be tidier, but right."
+    },
+    {
+      "cells": "Conversion DW PHQ-9!D3:D30",
+      "suspicion": "Mechanical lead: column D and many cells of column E are read by nothing.",
+      "why_dismissed": "False for column E: the lookups read the whole column through INDEX($E:$E), which the lead does not count. Column D is a display of the anchors; column E repeats each anchor with the same reference, and I checked the pairs agree."
+    },
+    {
+      "cells": "Conversion DW PHQ-9!E22:E24",
+      "suspicion": "Sliding COUNTA ranges like the one that fails in E29.",
+      "why_dismissed": "C21:C24, C22:C25 and C23:C26 all lie inside the table and count 4, so the three values are right. Fragile, and I mention them in the E29 finding, but not wrong."
+    },
+    {
+      "cells": "Conversion DW PHQ-9!A1",
+      "suspicion": "The title promises a conversion to 'DW and DALY burden' but the tab has no DALY column.",
+      "why_dismissed": "The DALY step is in the effects tab. A loose title."
+    },
+    {
+      "cells": "Effects WHO Step-by-Step!P45:S46",
+      "suspicion": "Rows 45 and 46 hold HSCL-25 depression scores (about 2.4 on a 1-to-4 scale) but look them up in the PHQ-9 table like the PHQ-9 rows, returning the weight for a PHQ-9 score of 2.",
+      "why_dismissed": "A lookup on the wrong scale, but all four lookups in each row return the same weight, the net effect is 0, and nothing reads the rows; the pooled figures use only PHQ-9 rows. Left for whoever audits that tab, together with Z43:Z46, which multiply by the duration twice."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effects WHO Step-by-Step!X3",
+      "note": "Filed as effects-who-step-by-step-x3-control-change-omits-duration from this unit; whoever audits rows 1 to 48 of that tab should review it and not file it again. Z43:Z46 (duration applied twice, values 0, unread) and the HSCL-25 lookups in P45:S46 are recorded under leads_dismissed, not filed."
+    },
+    {
+      "cells": "Effects WHO Step-by-Step!W3:X45",
+      "note": "Not tested: the treatment and control DALY columns multiply a one-off change in weight (pre minus post) by the years of effect, and Effects then applies its own timing rows; with Effects!F51 = 2 both methods' results halve exactly (Results!F15 120.30 -> 60.15), so the duration does not seem to be applied twice, but I did not trace Method 2's use of it."
+    }
+  ],
+  "feedback": "Three notes for maintainers. (1) impact.size has no value for 'a stored number is wrong today but no output cell can plausibly read it' (E29 here); I used latent and said in the basis that the input change that would expose it is not a likely one. (2) The mechanical lead 'calculated numbers that nothing else reads' does not see readers that take a whole column (INDEX($E:$E), MATCH($A:$A)), so it listed most of this table as unread. (3) The first finding rests on a rule stated in a cell note; evidence items cannot quote notes, so the quotation is in the explanation only and the validator cannot check it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

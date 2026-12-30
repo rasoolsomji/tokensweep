@@ -1,0 +1,69 @@
+{
+  "id": "effects-who-step-by-step-x3-control-change-omits-duration",
+  "snapshot": "4e8ac80051bb",
+  "unit": "conversion-dw-phq-9-r0001-r0030",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Effects WHO Step-by-Step!X3"
+  ],
+  "claim": "In the tab that turns the looked-up disability weights into DALYs, X3 (control group, first row) is =(R3-S3) without the years-of-effect factor U3 that W3 applies to the treatment group and that the control cell of every other row (X4 to X46) applies; the omission is invisible while the duration is 1 year.",
+  "evidence": [
+    {
+      "cell": "Effects WHO Step-by-Step!W3",
+      "formula": "=(P3-Q3)*U3"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!X3",
+      "formula": "=(R3-S3)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!X4",
+      "formula": "=(R4-S4)*U4"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!X6",
+      "formula": "=(R6-S6)*U6"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!X9",
+      "formula": "=(R9-S9)*U9"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!Z3",
+      "formula": "=(W3-X3)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!U3",
+      "formula": "=Effects!$F$51"
+    },
+    {
+      "cell": "Effects!F51",
+      "value": 1
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AG3",
+      "formula": "=(Z3*AC3)+(Z15*AC15)+(Z30*AC30)+(Z42*AC42)"
+    },
+    {
+      "cell": "Effects!F7",
+      "formula": "='Effects WHO Step-by-Step'!AJ3"
+    }
+  ],
+  "expected": "X3 should be =(R3-S3)*U3, like W3 beside it and the control cell of every other row.",
+  "proposed_fix": [
+    {
+      "cell": "Effects WHO Step-by-Step!X3",
+      "formula": "=(R3-S3)*U3"
+    }
+  ],
+  "explanation": "I came to this cell following what reads the unit: columns P:S look up the conversion table, W and X turn each arm's change in weight into DALYs by multiplying by column U (years of effect, =Effects!$F$51), and Z is the treatment figure less the control figure. W is =(P-Q)*U in every row, and X is =(R-S)*U in every row from 4 to 46; X3 alone has no U3. With the duration at 1 this does not show. With Effects!F51 set to 2, every row's net effect doubles except row 3, where the treatment arm doubles and the control arm does not, so Z3 rises by 155%; Z3 equals Z9 today (the two rows hold the same scores) and the two part company. Z3 feeds only AG3 and its duplicate AG9, the '0 months (lower)' pooled figure, which the hidden Results Table 2 reads; the result takes the 3-month figure AJ3 (Effects!F7), which does not use row 3, so no output cell is affected even then. An earlier audit of another unit left a handoff about uneven use of the duration column in this tab; this is that point, tested. Nothing in the tab's notes sets row 3 apart. Not filed, for completeness: the net cells Z43:Z46 multiply by U a second time (=(W-X)*U) where Z3:Z42 are =(W-X); those four rows hold outcomes on other scales, all four values are 0 and nothing reads them.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with Effects!F51 = 2, workbook as it stands: 'Effects WHO Step-by-Step'!Z9 0.09696313515 -> 0.1939262703 (+100%) but Z3 0.09696313515 -> 0.2476599121 (+155%); AG3 0.1068400666 -> 0.2283871466 (+114%) while AH3, AI3 and AJ3 exactly double. Same input with X3 set to =(R3-S3)*U3: Z3 -> 0.1939262703 and AG3 -> 0.2136801332 (+100%). Results!F15:F17 are the same with and without the correction (60.15228003, 40.80595866, 48.62548087 at a duration of 2), because Effects!F7 reads AJ3."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
