@@ -1,0 +1,64 @@
+{
+  "id": "intraorg-funging-adjustment-p-c8-note-says-560-infants",
+  "snapshot": "789a52b44bda",
+  "unit": "intraorg-funging-adjustment-p-r0001-r0050",
+  "category": "label-mismatch",
+  "cells": [
+    "Intraorg funging adjustment - P!C8"
+  ],
+  "claim": "The note beside the year 1 cost per child (C8) says it 'Assumes that 560 infants would be enrolled', but B8 divides the 2024 budget by 579.75 infants (773 enrolled, less the 25% optimism adjustment); 560 is the FY2023 enrolment in 'Children treated by country'!K30, a year the cell does not use.",
+  "evidence": [
+    {
+      "cell": "Intraorg funging adjustment - P!A8",
+      "value": "Cost per child treated - year 1 of grant"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!C8",
+      "value": "Assumes that 560 infants would be enrolled; see \"Children treated by country\" sheet."
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B8",
+      "formula": "='Children treated by country'!B8"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B8",
+      "value": 596.8347391
+    },
+    {
+      "cell": "Children treated by country!B8",
+      "formula": "=B6/B5"
+    },
+    {
+      "cell": "Children treated by country!B5",
+      "value": 579.75
+    },
+    {
+      "cell": "Children treated by country!B4",
+      "value": 773
+    },
+    {
+      "cell": "Children treated by country!B6",
+      "value": 346014.94
+    },
+    {
+      "cell": "Children treated by country!K30",
+      "value": 560
+    },
+    {
+      "cell": "Children treated by country!L30",
+      "value": 773
+    }
+  ],
+  "expected": "The note on C8 should give the number of infants the cell uses for year 1 (773 enrolled in FY2024, 580 after the optimism adjustment), not 560.",
+  "proposed_fix": [],
+  "explanation": "B8 is labelled 'Cost per child treated - year 1 of grant' and reads 'Children treated by country'!B8, the 2024 column of 'Philippines cost per infant enrolled (adjusted)': the 2024 budget with overhead, 346,014.94, over 579.75 adjusted infants (773 x 0.75), which is 596.83. The text in C8 says the figure 'Assumes that 560 infants would be enrolled'. No reading of the cell gives 560: the 2024 figure is 773 before the adjustment and 579.75 after it. 560 is the typed FY2023 enrolment in K30 of the same tab, the year before the grant starts, which appears in none of the cells behind B8 (346,014.94 / 560 would be 617.88). Which side is out of date: the formula agrees with its own label, with the note on A11 ('MiracleFeet's year 1 cost per child treated') and with the note on row 159 of the main model ('1st year of grant period'), so the cell does what three other places say it does and the 560 is the stale side. I therefore file it as a note that misstates the cell, with no change to the value. It matters to a reader because 560 points at the FY2023 programme, the one MiracleFeet would maintain without the grant; for information, a year 1 benchmark built on FY2023 instead (252,613 x 1.18 over 560 x 0.75 infants, $709.72 a child) would lower B11 from 71.0% to 59.7% and raise the headline 'Cost-effectiveness analysis (CE'!E191 from 8.10 to 8.37 (+3.2%). I am not proposing that.",
+  "impact": {
+    "size": "none",
+    "basis": "C8 is text that no formula reads; B8 is consistent with its label and the other notes and is not changed. Rewording the note cannot move Cost-effectiveness analysis (CE!B191:O191 or Simple CEA!B22. (For information only, recalc.py with B8 set to 709.7222381, the FY2023 reading: B11 0.7098936421 -> 0.5969788799, E191 8.104560541 -> 8.366250702.)"
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "cost-effectiveness-analysis-ce-f139-at-scale-reads-whole-period-share",
+  "snapshot": "789a52b44bda",
+  "unit": "intraorg-funging-adjustment-p-r0001-r0050",
+  "category": "wrong-reference",
+  "cells": [
+    "Cost-effectiveness analysis (CE!F139",
+    "Cost-effectiveness analysis (CE!J139",
+    "Cost-effectiveness analysis (CE!M139",
+    "No leveraging_Cost-effectivenes!F139",
+    "No leveraging_Cost-effectivenes!J139",
+    "No leveraging_Cost-effectivenes!M139",
+    "No funging_Cost-effectiveness a!F139",
+    "No funging_Cost-effectiveness a!J139",
+    "No funging_Cost-effectiveness a!M139"
+  ],
+  "claim": "The three 'at scale' Philippines columns (F, J, M) are built on one year's budget at full scale, but row 139 gives them the share of the whole five-year budget that MiracleFeet would fund anyway ('Intraorg funging adjustment - P'!H5, 53.7%) where the final-year share (G5, 46.7%) belongs, so row 148 puts the unrestricted funding in the counterfactual at 290,652 a year when the tab's own figure for it is 252,613.",
+  "evidence": [
+    {
+      "cell": "Cost-effectiveness analysis (CE!F1",
+      "value": "Best guess cost-effectiveness (CE) at scale"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F3",
+      "formula": "='Children treated by country'!F6"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F3",
+      "value": 541258.92
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F139",
+      "formula": "='Intraorg funging adjustment - P'!$H$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!J139",
+      "formula": "='Intraorg funging adjustment - P'!$H$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!M139",
+      "formula": "='Intraorg funging adjustment - P'!$H$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B139",
+      "formula": "='Intraorg funging adjustment - P'!$H$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F148",
+      "formula": "=F139*F120"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F148",
+      "value": 290651.8176
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B148",
+      "value": 1263065
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!H2",
+      "value": "Total: 2024-2028"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!H5",
+      "value": 0.5369921988
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!G5",
+      "formula": "=G3/G4"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!G5",
+      "value": 0.4667137864
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!G3",
+      "value": 252613
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!G4",
+      "formula": "='Children treated by country'!F6"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!H3",
+      "value": 1263065
+    }
+  ],
+  "expected": "F139, J139 and M139 should read the share for the year whose budget the column uses: 'Intraorg funging adjustment - P'!G5 for column F (2028) and F5 for columns J and M (2027); both are 46.7%.",
+  "proposed_fix": [
+    {
+      "cell": "Cost-effectiveness analysis (CE!F139",
+      "formula": "='Intraorg funging adjustment - P'!$G$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!J139",
+      "formula": "='Intraorg funging adjustment - P'!$F$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!M139",
+      "formula": "='Intraorg funging adjustment - P'!$F$5"
+    }
+  ],
+  "explanation": "Row 139 is the fraction of the Philippines programme that would still happen if MiracleFeet funded it from unrestricted funds; the note on Q139 says the programme 'would be maintained at its FY2023 level absent this grant'. The supporting tab turns that into a share year by year: row 3 is the FY2023 budget held flat (252,613 a year), row 4 the budget with the grant, row 5 their ratio, 73% in 2024 falling to 46.7% in 2027 and 2028, and 53.7% for the five years together (H5, under the header 'Total: 2024-2028'). Column B of the main model is the whole grant period (B3 is the five-year budget), so H5 is the right cell for it, and B148 = B139*B120 returns exactly the 1,263,065 of H3. Columns F, J and M are the Philippines 'at scale': the note on F1 says they 'use the budget and numbers of clubfoot cases expected to be treated in 2028, the final year of the grant period', and F3 reads the single-year budget 'Children treated by country'!F6 (541,258.92; J3 and M3 read the 2027 budget, the same figure). They are given the same $H$5. A programme held at its FY2023 level is 46.7% of the at-scale year's budget, not 53.7%; as written, F148 says MiracleFeet's unrestricted funding in the counterfactual is 0.537 x 541,258.92 = 290,652 for the year, which is neither the 252,613 the tab assumes nor any other figure in it. The yearly shares C5:G5 are computed and read by nothing, which is what one would expect if the at-scale columns were filled from column B's formula. Innocent explanation considered: that the five-year average share is meant as a general parameter for the Philippines. Row 148 then stops reproducing the tab's counterfactual budget in exactly the columns where the budget is a single year's, and the tab has the single-year share ready. I could not find a note either way, hence medium confidence. The two 'No' copies of the model have the same three cells; the two sensitivity tabs have only the grant-period columns. Separately filed: the numerator of row 5 leaves out overhead (intraorg-funging-adjustment-p-b3-no-expansion-budget-omits-overhead); the two corrections are independent and the figures here are with that one not applied.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with main model F139 set to ='Intraorg funging adjustment - P'!$G$5 and J139, M139 to ='Intraorg funging adjustment - P'!$F$5: F139 0.5369921988 -> 0.4667137864, F148 290651.8176 -> 252613; Cost-effectiveness analysis (CE!I191 (three countries at scale) 8.610798504 -> 8.631755031 (+0.243%), F191 9.394170463 -> 9.440844022 (+0.497%); the optimistic and pessimistic cases J191 13.01510598 -> 13.38725859 (+2.86%), M191 6.440717878 -> 6.22191117 (-3.4%). The grant-period results B191:E191, R191 and Simple CEA!B22 do not change. Sized on the named result I191."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

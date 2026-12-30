@@ -1,0 +1,94 @@
+{
+  "id": "intraorg-funging-adjustment-p-b3-no-expansion-budget-omits-overhead",
+  "snapshot": "789a52b44bda",
+  "unit": "intraorg-funging-adjustment-p-r0001-r0050",
+  "category": "unit-mismatch",
+  "cells": [
+    "Intraorg funging adjustment - P!B3:H3",
+    "Intraorg funging adjustment - P!C5:H5"
+  ],
+  "claim": "The share of the Philippines budget that MiracleFeet would fund anyway (H5, 53.7%) divides a budget without overhead by a budget with overhead: row 3 sums the FY2023 country and programme management budgets as MiracleFeet gave them, while row 4 reads the yearly budgets after the 18% overhead has been added.",
+  "evidence": [
+    {
+      "cell": "Intraorg funging adjustment - P!B3",
+      "formula": "=SUm('Children treated by country'!K6, 'Children treated by country'!K13)"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B3",
+      "value": 252613
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!C4",
+      "formula": "='Children treated by country'!B6"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!H5",
+      "formula": "=H3/H4"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!H5",
+      "value": 0.5369921988
+    },
+    {
+      "cell": "Children treated by country!A6",
+      "value": "Philippines budget (including overhead costs)"
+    },
+    {
+      "cell": "Children treated by country!B6",
+      "formula": "=T6"
+    },
+    {
+      "cell": "Children treated by country!T6",
+      "formula": "=T5*1.18"
+    },
+    {
+      "cell": "Children treated by country!T5",
+      "formula": "=SUM(L6,L13)"
+    },
+    {
+      "cell": "Children treated by country!S5",
+      "value": "Philippines country + program management budgets"
+    },
+    {
+      "cell": "Children treated by country!K6",
+      "value": 206700
+    },
+    {
+      "cell": "Children treated by country!K13",
+      "value": 45913
+    },
+    {
+      "cell": "Children treated by country!K20",
+      "formula": "=SUM(K9, K17)*0.18"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B139",
+      "formula": "='Intraorg funging adjustment - P'!$H$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B148",
+      "formula": "=B139*B120"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!B148",
+      "value": 1263065
+    }
+  ],
+  "expected": "Row 3 should be on the same basis as row 4, the FY2023 country and programme management budgets times 1.18, so that H5 compares like with like (63.4%).",
+  "proposed_fix": [
+    {
+      "cell": "Intraorg funging adjustment - P!B3",
+      "formula": "=SUM('Children treated by country'!K6,'Children treated by country'!K13)*1.18"
+    }
+  ],
+  "explanation": "Rows 3 to 5 work out what fraction of the Philippines programme would still be funded without the grant: the budget if the programme stayed at its FY2023 level (row 3) over the budget with the grant (row 4). Row 4 reads 'Children treated by country'!B6:F6, labelled 'Philippines budget (including overhead costs)', which is row T6 of that tab: the sum of the country budget and the programme management budget for the year (T5, =SUM(L6,L13)) times 1.18. Row 3 is the same sum for FY2023, =SUM(K6,K13) = 206,700 + 45,913 = 252,613, but without the 1.18. Columns K to P of that tab are MiracleFeet's budget as pasted, in which overhead is a separate line (row 20, =SUM(K9,K17)*0.18), so K6 and K13 do not contain it. The numerator of H5 therefore leaves out the 18% that the denominator includes, and the share is 1/1.18 of what it would be on either consistent basis: 1,263,065 / 2,352,110.52 = 53.7% as written, against 63.4% with overhead on both sides (or without it on both: 1,263,065 / 1,993,314). The main model takes H5 as the fraction of the Philippines programme that would still happen if MiracleFeet funded it from unrestricted funds (row 139, probability 90% in row 134), and multiplies it by the grant amount including overhead to get the unrestricted funding displaced (B148, which comes out at exactly the 1,263,065 of H3). The rest of the workbook adds overhead whenever it uses a MiracleFeet budget figure: the note on 'Children treated by country'!S4 says total budgets are multiplied by 1.18, and the whole-portfolio tab, which holds the same FY2023 Philippines budget (GD9, 252,612.68), multiplies its costs per child by 1.25 for overhead and optimism. Innocent explanation considered: that overhead is deliberately left out of the counterfactual because MiracleFeet would bear it anyway. But the row asks what portion of the budget would be funded, the denominator counts overhead as part of that budget, and nothing in the labels or in the note on I3 says the two rows are on different bases; if overhead were meant to be excluded it would be excluded from row 4 as well, giving the same 63.4%. The effect on the headline is small because a larger funged share is partly offset in the leverage and funging block.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B3 set to =SUM('Children treated by country'!K6,'Children treated by country'!K13)*1.18: 'Intraorg funging adjustment - P'!B3 252613 -> 298083.34, H5 0.5369921988 -> 0.6336507946, main model B148 1263065 -> 1490416.7; Cost-effectiveness analysis (CE!E191 (headline) 8.104560541 -> 8.092180423 (-0.153%), B191 9.096766022 -> 9.069340607 (-0.301%), I191 8.610798504 -> 8.581975593 (-0.335%), R191 8.549705955 -> 8.533207495 (-0.193%), Simple CEA!B22 8.402046949 -> 8.382062846 (-0.238%). The optimistic and pessimistic at-scale cases for the Philippines move more: J191 13.01510598 -> 12.50325964 (-3.93%), M191 6.440717878 -> 6.741657363 (+4.67%). Sized on the named results (E191, B191:D191, I191, R191)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
