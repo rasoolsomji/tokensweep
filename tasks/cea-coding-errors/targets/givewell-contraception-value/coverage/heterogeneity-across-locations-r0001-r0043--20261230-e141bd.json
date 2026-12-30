@@ -1,0 +1,48 @@
+{
+  "unit": "heterogeneity-across-locations-r0001-r0043",
+  "snapshot": "edaeb9891059",
+  "completed": true,
+  "checked": "All 585 formula cells and the typed entries of rows 1 to 43. Country lookups: recomputed C2:J2 from the adjusted-pregnancies table and C3:J3 from the AIU 2019 data tab with a read-only script over the snapshot's cell files; all 16 equal the stored values, and reading what the selected columns of row 2 hold led to the finding. Row 3 finds its columns by header name and takes abortions over unintended pregnancies for the country, as labelled. Household size (row 16): each country column links to the row of the Household size tab that carries that country's name, and column B to the median. Scenario columns K:R: each raises exactly one input row by 10%, the one its heading names (N1's wording is already filed), and otherwise copies column B. Rows 19 to 28 and 38 to 43 against the Model rows they restate (4 to 13 and 24 to 32): the same formulas with the same references, and column B equals Model wherever it links to it; Model's under-20 survival (0.9002) is one minus B14. Row 41 and 43 in column B differ from Model!B30 and B32 only through the typed fertility rate in B15 (already filed).",
+  "not_checked": "The typed mortality and fertility figures in rows 6, 7, 9, 10, 12 to 15 against IHME, UN IGME and the World Bank, none of which is among the sources. Rows 44 onward (I audited 45 to 80 in an earlier record).",
+  "findings": [
+    "heterogeneity-across-locations-c2-query-reads-shifted-columns"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Heterogeneity across locations!B10",
+      "suspicion": "Three handoffs: the average in B10 stops at Chad and leaves out Sierra Leone.",
+      "why_dismissed": "Already filed as heterogeneity-across-locations-b10-omits-sierra-leone; the formula is as described (=AVERAGE(C10:I10)). I did not rerun the recalc figures the handoffs quote."
+    },
+    {
+      "cells": "Heterogeneity across locations!B15",
+      "suspicion": "Handoff: fertility typed as 4.5 where Model has 4.5506.",
+      "why_dismissed": "Already filed as heterogeneity-across-locations-b15-fertility-differs-from-model. Consistent with what I saw: B43 is 0.1882770056 where Model!B32 is 0.1908498315."
+    },
+    {
+      "cells": "Heterogeneity across locations!D31:E37",
+      "suspicion": "Malawi and Indonesia are empty in rows 31 to 37, and F and K copy C and I instead of their neighbours.",
+      "why_dismissed": "These rows only display Model's inputs for the existing-children benefit; row 43 does not read them (it uses rows 28 and 38 to 42, which are filled for every column), so the gaps change nothing. Untidy."
+    },
+    {
+      "cells": "Heterogeneity across locations!J9",
+      "suspicion": "Sierra Leone's IHME infant and under-5 mortality (J9, J12) are round numbers, 0.07 and 0.1, where the other countries have figures to seven or more digits.",
+      "why_dismissed": "They look like approximations typed by hand, but I have no source here to show the right figures, and the notes on J7, J10 and J13 show this column was filled in separately. Left unfiled."
+    },
+    {
+      "cells": "Heterogeneity across locations!B4",
+      "suspicion": "Row 4 averages each column with $B$3, so in column B it averages B3 with itself.",
+      "why_dismissed": "Harmless: the result is B3. The formula is written for the country columns, where the note in T4 describes it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Adjusted pregnancies averted mo!A17:R36",
+      "note": "The named range CountryAdjustedPregnanciesAverted stops at column Q although the table's result column is R. If my finding on 'Heterogeneity across locations'!C2:J2 is accepted, whoever audits this tab should check whether anything else selects columns of this table by letter."
+    }
+  ],
+  "feedback": "The README's list of named ranges, with their addresses, is what made the row 2 formula checkable; printing the heading of each column a QUERY string selects, next to the recovered formula, would make this kind of slip visible in unit.py itself.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

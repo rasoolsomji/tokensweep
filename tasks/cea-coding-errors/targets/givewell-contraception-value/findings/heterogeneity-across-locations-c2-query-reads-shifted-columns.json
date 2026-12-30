@@ -1,0 +1,81 @@
+{
+  "id": "heterogeneity-across-locations-c2-query-reads-shifted-columns",
+  "snapshot": "edaeb9891059",
+  "unit": "heterogeneity-across-locations-r0001-r0043",
+  "category": "wrong-reference",
+  "cells": [
+    "Heterogeneity across locations!C2:J2"
+  ],
+  "claim": "The country estimates of pregnancies averted in C2:J2 scale the best guess by two ratios that the formula names 'upreg' and 'upregaverted' and the note describes as unintended pregnancies and unintended pregnancies averted, but the columns it selects (B and Q of the adjusted-pregnancies table) hold all pregnancies per 1,000 women and the pregnancy rate with modern contraception; the described quantities are one column to the right, in C and R.",
+  "evidence": [
+    {
+      "cell": "Heterogeneity across locations!D2",
+      "value": 0.293155144
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!B17",
+      "value": "Average annual no. of pregnancies per 1,000 women aged 15–49"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!C17",
+      "value": "Average annual no. of unintended pregnancies per 1,000 women aged 15–49"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!Q17",
+      "value": "unintended pregnancy rates with modern contraception"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!R18",
+      "formula": "=P18-Q18"
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!B23",
+      "value": 200.5924031
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!B36",
+      "value": 201.9412314
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!Q23",
+      "value": 0.03690966244
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!Q36",
+      "value": 0.04083478265
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!C23",
+      "value": 113.4912583
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!C36",
+      "value": 85.17161522
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!R23",
+      "value": 0.5604072265
+    },
+    {
+      "cell": "Adjusted pregnancies averted mo!R36",
+      "value": 0.3362242585
+    }
+  ],
+  "expected": "The two ratios taken from column C (unintended pregnancies per 1,000 women) and column R (unintended pregnancies averted per year of modern contraception), with the named range CountryAdjustedPregnanciesAverted, which now ends at column Q, extended to R.",
+  "proposed_fix": [
+    {
+      "cell": "Heterogeneity across locations!C2",
+      "formula": "=LET(data, 'Adjusted pregnancies averted mo'!$A$17:$R$36, country, C1, upreg, QUERY(data, \"select C where A = '\"&country&\"'\", 0), upregaverted, QUERY(data, \"select R where A = '\"&country&\"'\", 0), avgC, QUERY(data, \"select C where A = 'Average'\", 0), avgR, QUERY(data, \"select R where A = 'Average'\", 0), $B$2 * (0.5 + 0.25*(upreg/avgC) + 0.25*(upregaverted/avgR)))"
+    }
+  ],
+  "explanation": "Each country cell is a LET formula: it looks the country up in the named range CountryAdjustedPregnanciesAverted with two QUERY calls, 'select B where A = country' (named upreg) and 'select Q where A = country' (named upregaverted), does the same for the 'Average' row, and returns the best guess times (0.5 + 0.25 x upreg/average + 0.25 x upregaverted/average). The note in T2 says the same in words: the best guess, the best guess times the ratio of the country's unintended pregnancies to the average country, and the best guess times the ratio of the country's unintended pregnancies averted estimate to the average. In the table as it stands, column B is the annual number of all pregnancies per 1,000 women and column C the unintended ones; column Q is the unintended pregnancy rate with modern contraception (the failure rate of users), and column R, the last column, is the pregnancies averted (P less Q). The named range runs from A to Q, so it does not even contain the averted column. Column letters inside a QUERY string do not move when a table's columns do, which is the likely history: both letters are one column to the left of the quantity named. I recomputed all eight cells from columns B and Q and got the stored values exactly, so this is what the formula does, not an artefact of the export. The effect is not small, because the two pairs of columns behave differently: Malawi is at the average for all pregnancies (200.6 against 201.9) and below it for the rate with contraception (0.0369 against 0.0408), so its estimate is 0.293, a little under the best guess of 0.301; but it has a third more unintended pregnancies than the average (113.5 against 85.2) and two thirds more pregnancies averted (0.560 against 0.336), and with those columns its estimate is 0.376. For the Democratic Republic of the Congo the stored 0.383 becomes 0.297, for Nigeria 0.321 becomes 0.259. The proposed formula is written for C2 and fills across to J2; it names the range directly because the named range would have to be extended to R to be used.",
+  "impact": {
+    "size": "large",
+    "basis": "Recomputed C2:J2 with columns C and R in a read-only script (Nigeria 0.2594042051, Malawi 0.3760549536, Indonesia 0.2409910790, Burkina Faso 0.2770411830, Togo 0.2940795928, DRC 0.2965204139, Chad 0.2521129382, Sierra Leone 0.2956270890) and entered them with recalc.py --set, since recalc.py cannot evaluate QUERY. The country results 'Heterogeneity across locations'!C154:J154 move as follows: Nigeria 8.592145172 -> 7.008904696 (-18.4%), Malawi 6.236010741 -> 7.786590283 (+24.9%), Indonesia 3.458669507 -> 3.624822662 (+4.8%), Burkina Faso 6.64695266 -> 6.693856325 (+0.7%), Togo 7.145916652 -> 6.561310548 (-8.2%), DRC 10.5097479 -> 8.318250379 (-20.9%), Chad 9.366618191 -> 8.05715364 (-14.0%), Sierra Leone 6.79625736 -> 6.952543098 (+2.3%). B154 and Model!B106 do not change. Worst column Malawi, +24.9%; the ranking of the countries changes too (DRC is highest as stored, at 10.5; with the described columns DRC, Chad and Malawi are within 0.6 of each other)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
