@@ -1,0 +1,86 @@
+{
+  "id": "simple-iron-supplementation-cea-b27-india-adjustments-empty",
+  "snapshot": "c2702c7b210b",
+  "unit": "simple-iron-supplementation-cea-r0001-r0030",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Simple iron supplementation CEA!B27",
+    "Simple iron supplementation CEA!B30"
+  ],
+  "claim": "In the short version of the model, B27 (supplemental adjustments, India) is empty while C27:D27 hold the sum of the main model's adjustment rows, and the India result B30 multiplies by (1+B27); so B30 leaves out the 9% of supplemental adjustments that the main model applies to India and shows 15.2 where 'Iron supplementation CEA'!D68 shows 16.6.",
+  "evidence": [
+    {
+      "cell": "Simple iron supplementation CEA!B1",
+      "value": "India"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!A27",
+      "value": "Supplemental adjustments"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!B27",
+      "value": null
+    },
+    {
+      "cell": "Simple iron supplementation CEA!C27",
+      "formula": "=sum('Iron supplementation CEA'!E58:E63)"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!B30",
+      "formula": "=B13/B24*(1+B27)"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!C30",
+      "formula": "=C13/C24*(1+C27)*(1+C28)"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!B30",
+      "value": 15.21798995
+    },
+    {
+      "cell": "Iron supplementation CEA!D65",
+      "formula": "=sum(D37,D55)*(1+sum(D61:D63))"
+    },
+    {
+      "cell": "Iron supplementation CEA!D61",
+      "value": 0.02
+    },
+    {
+      "cell": "Iron supplementation CEA!D62",
+      "value": 0.02
+    },
+    {
+      "cell": "Iron supplementation CEA!D63",
+      "value": 0.05
+    },
+    {
+      "cell": "Iron supplementation CEA!D68",
+      "formula": "=D66/D67"
+    },
+    {
+      "cell": "Iron supplementation CEA!D68",
+      "value": 16.58760905
+    },
+    {
+      "cell": "Simple iron fortification CEA!B54",
+      "formula": "=sum('Iron fortification CEA'!D116:D119)"
+    }
+  ],
+  "expected": "B27 should hold India's supplemental adjustments from the main model, =sum('Iron supplementation CEA'!D58:D63) (9% today), so that B30 equals the main model's result for India, D68.",
+  "proposed_fix": [
+    {
+      "cell": "Simple iron supplementation CEA!B27",
+      "formula": "=sum('Iron supplementation CEA'!D58:D63)"
+    }
+  ],
+  "explanation": "The tab restates the main model in fewer rows, one column per column of the main model (India, Bihar, Uttar Pradesh). Its last row rebuilds the result: cost-effectiveness from anaemia alone (row 13) divided by anaemia's share of benefits (row 24) gives the result before adjustments, which is then multiplied by one plus the supplemental adjustments (row 27) and, for the two states, one plus the change from leverage and funging (row 28). For Bihar and Uttar Pradesh, row 27 is the sum of rows 58 to 63 of the main model and C30 and D30 reproduce 'Iron supplementation CEA'!E70 and F70 exactly (17.27614705 and 17.01926537). For India the formula in B30 was written separately, without the leverage term (the main model has no leverage and funging for India, as the README says) but with (1+B27). B27 is empty. The main model does apply supplemental adjustments to India: D61:D63 hold 2%, 2% and 5%, and D65 multiplies by (1+sum(D61:D63)), so its India result D68 is 16.59. The short version's India result is 15.22, which is D68 divided by 1.09. The two tabs therefore give different answers for the same quantity, and the short version's does not respond to the India adjustments at all: with D63 raised to 15%, D68 moves to 18.11 and B30 stays at 15.22. The hidden sister tab for fortification does it properly for its India column: 'Simple iron fortification CEA'!B54 is =sum('Iron fortification CEA'!D116:D119) and its result multiplies by (1+B54). Innocent explanation considered: that India is meant to have no supplemental adjustments here. Then B30 would not carry the (1+B27) term, and the main model would not apply them to India either. The proposed range D58:D63 mirrors columns C and D; D58 to D60 are empty for India, so it equals sum(D61:D63).",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with 'Simple iron supplementation CEA'!B27 set to =sum('Iron supplementation CEA'!D58:D63): B27 empty -> 0.09, B30 15.21798995 -> 16.58760905 (+9%), equal to 'Iron supplementation CEA'!D68 = 16.58760905; C30 and D30 unchanged. With 'Iron supplementation CEA'!D63 = 0.15 as the workbook stands: D68 16.58760905 -> 18.10940804, B30 unchanged at 15.21798995; with the correction B30 -> 18.10940804. The README names 'Simple iron supplementation CEA'!B30:D30 as output cells; the main results E70:F70 are not affected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

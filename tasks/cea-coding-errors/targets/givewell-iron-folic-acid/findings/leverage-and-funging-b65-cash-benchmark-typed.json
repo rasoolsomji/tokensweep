@@ -1,0 +1,66 @@
+{
+  "id": "leverage-and-funging-b65-cash-benchmark-typed",
+  "snapshot": "c2702c7b210b",
+  "unit": "simple-iron-supplementation-cea-r0001-r0030",
+  "category": "hardcoded-value",
+  "cells": [
+    "Leverage and funging!B65:C65"
+  ],
+  "claim": "The final results 'Leverage and funging'!B65:C65 divide by a typed 335/100000 where the model's own benchmark input, 'Iron supplementation CEA'!E67:F67 (0.0033545), is used for the result before leverage and funging; the two differ today, so the final results are 0.13% higher than the model's benchmark gives and do not follow that input.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!B65",
+      "formula": "=(B63/B2)/(335/100000)"
+    },
+    {
+      "cell": "Leverage and funging!C65",
+      "formula": "=(C63/C2)/(335/100000)"
+    },
+    {
+      "cell": "Iron supplementation CEA!B67",
+      "value": "Units of value per dollar, GiveDirectly"
+    },
+    {
+      "cell": "Iron supplementation CEA!E67",
+      "value": 0.0033545
+    },
+    {
+      "cell": "Iron supplementation CEA!F67",
+      "value": 0.0033545
+    },
+    {
+      "cell": "Iron supplementation CEA!E68",
+      "formula": "=E66/E67"
+    },
+    {
+      "cell": "Iron supplementation CEA!E70",
+      "formula": "='Leverage and funging'!B65"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!C28",
+      "formula": "=('Iron supplementation CEA'!E70-'Iron supplementation CEA'!E68)/'Iron supplementation CEA'!E68"
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "GiveDirectly!B87",
+      "value": 0.00335453394
+    }
+  ],
+  "expected": "B65:C65 should divide by the benchmark cell of the main model, as row 68 does, so that the results before and after leverage and funging are on the same scale and both follow the input.",
+  "proposed_fix": [
+    {
+      "cell": "Leverage and funging!B65:C65",
+      "formula": "=(B63/B2)/'Iron supplementation CEA'!E67"
+    }
+  ],
+  "explanation": "The model converts units of value per dollar into multiples of cash transfers twice. Before leverage and funging, 'Iron supplementation CEA'!E68:F68 divide by the input in row 67, 0.0033545, sourced to the 2023 GiveWell cost-effectiveness analysis (whence.py matches it to GiveDirectly!B87 = 0.00335453394 in sources/18ROI6dRdK). After leverage and funging, 'Leverage and funging'!B65:C65 divide by 335/100000 typed into the formula, and these two cells are the headline results (E70:F70 copy them). So the headline does not respond to the benchmark input: with row 67 set to 0.0034, E68 falls 1.34% and E70 does not move. The two numbers also disagree today, 0.00335 against 0.0033545, a difference of 0.134%. That is small, and 0.00335 is the same figure rounded (the note on A65 says 'as 0.00335'), so I am not calling the typed value wrong in itself. What makes it a slip in this workbook is that the before and after figures are compared with each other: row 28 of the short version reports the change from leverage and funging as (E70-E68)/E68, and 0.27 percentage points of the 96.6% and 98.3% it shows are the difference between the two benchmarks, not leverage or funging. With the input at 0.0034 that row shows 99.3% and 101.0% though nothing about leverage has changed. The hidden Andersen copy of the tab has the same formula. The README of this target mentions that the benchmark is typed in both places; it does not say the two values differ.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with 'Leverage and funging'!B65:C65 set to =(B63/B2)/'Iron supplementation CEA'!E67 filled across: 'Iron supplementation CEA'!E70 17.27614705 -> 17.25297142 (-0.134%), F70 17.01926537 -> 16.99643434 (-0.134%); 'Simple iron supplementation CEA'!C28 0.966440588 -> 0.9638026442, D28 0.9831330969 -> 0.9804727604. With 'Iron supplementation CEA'!D67:F67 = 0.0034 as the workbook stands: E68 8.785491491 -> 8.667920944 (-1.34%), E70 and F70 unchanged, 'Simple iron supplementation CEA'!C28 -> 0.9931131314 and D28 -> 1.010032055; with the correction E70 -> 17.02208607 and F70 -> 16.76898206 (-1.47%) and C28, D28 stay at 0.9638026442 and 0.9804727604."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
