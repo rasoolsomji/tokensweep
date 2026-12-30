@@ -1,0 +1,84 @@
+{
+  "unit": "ethiopia-r0001-r0050",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Inputs block (rows 5 to 17): read each formula and typed value, checked the unit conversions (local price over the exchange rate in row 7; hectare to acre and acre to square metre in L15 and L17), and compared the block cell by cell with the same block of the Kenya, Burundi, Rwanda and Malawi tabs (formulas printed with rows.py). Timeline (rows 20 to 50): one formula pattern per row across C:W in every row; checked the $ anchoring of each, that quantities, revenues and costs read the product column their label names, that the harvest-year logic in rows 22, 23, 30 and 31 is the sister tabs' logic, the discount exponent in row 44, and the 15-year and 10-year sums in rows 49 and 50 (C:R and C:M, the same ranges as in the sister tabs). Row 38: the 97.8 and 15.5 match the figures quoted in the note. Row 41: 'Household Income'!G4 is the Ethiopia row. Row 47: the typed household sizes follow the same pattern as the sister tabs (5.0 from the note, less one at years 4 and 8). Listed every formula in the workbook that reads the Ethiopia tab: the three analysis columns read C49, C49 and C50 as their 15-year and 10-year headers require, the at-scale tab reads C49, and Summary Tables reads the right input rows and revenue rows. Measured each suspicion with recalc.py, with and without the correction. Then pulled main and ran unit.py --leads and pick.py --existing on each set of cells: nothing was on file.",
+  "not_checked": "The typed figures from One Acre Fund's unpublished model and report (prices, shares, units per tree, incremental trees, the 770 and 0.6 inside L15, the 0.4 inside H14, the exchange rate): their sources are not public, as the README says, so they were checked only for plausibility against the other countries. I did not audit the rows of the sister tabs beyond comparing their formulas with Ethiopia's; three of the four findings came from that comparison and lie in other units.",
+  "findings": [
+    "ethiopia-l17-land-cost-ignores-displacement-share",
+    "ethiopia-j8-uncut-share-typed-zero",
+    "rwanda-c30-input-cost-negated",
+    "burundi-c23-woodboard-units-reference-slides"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Ethiopia!J7",
+      "suspicion": "Mechanical lead: =J6/$C$6 reads the empty J6 and nothing reads J7.",
+      "why_dismissed": "Column J is 'Uncut Trees', which has no price; the formula is the row's fill and the zero is unused. The sister tabs have the same."
+    },
+    {
+      "cells": "Ethiopia!C10",
+      "suspicion": "Mechanical lead: the NPV per tree is read by nothing; it also uses the 7.5% rate in C5 where the model uses 6.5%.",
+      "why_dismissed": "It is One Acre Fund's own summary figure, kept for reference under the heading 'IMPACT'; the note on B43 explains GiveWell's separate 6.5% rate. No result depends on it. Its range D35:W35 plus C35 is right."
+    },
+    {
+      "cells": "Ethiopia!S48:W48",
+      "suspicion": "Mechanical lead: years 16 to 20 of row 48 are read by nothing.",
+      "why_dismissed": "The model deliberately counts 15 or 10 years (rows 49 and 50); the later columns are the tail of the 20-year layout. All are zero for Ethiopia anyway."
+    },
+    {
+      "cells": "Ethiopia!C49:C50",
+      "suspicion": "The 15-year and 10-year totals are identical (0.0924765804), which could mean one reads the other's range.",
+      "why_dismissed": "The ranges are C48:R48 and C48:M48 as in the sister tabs; they are equal because in Ethiopia every tree is cut in year 10 and nothing follows."
+    },
+    {
+      "cells": "Ethiopia!C49",
+      "suspicion": "The '15 year' sum covers 16 columns (years 0 to 15) and the '10 years' sum 11.",
+      "why_dismissed": "The same in all five country tabs; year 0 is the planting year with costs only, so this is the authors' convention, not a slip."
+    },
+    {
+      "cells": "Ethiopia!L15",
+      "suspicion": "The formula (770*0.6)*4047/10000 carries an unexplained 0.6, close to Burundi's 60.35% share of trees displacing productive land, which would mean the displacement share is applied inside the profit figure while L16 shows 100%.",
+      "why_dismissed": "Could not settle it: there is no note, the source is unpublished, and 0.6 could as well be a profit margin on a 770 per hectare yield. Left for a person; if it is the displacement share, L16 should hold it and L15 should not."
+    },
+    {
+      "cells": "Ethiopia!C47:W47",
+      "suspicion": "Household sizes are typed in every column where Rwanda, Burundi and Malawi use formulas (previous value less one).",
+      "why_dismissed": "The typed values equal what the formulas would give from 5.0 and Kenya's tab is typed the same way; nothing drifts unless the starting size is changed, and the row is a plain sequence. Not worth a finding."
+    },
+    {
+      "cells": "Ethiopia!C29",
+      "suspicion": "The one-time input cost appears only in column C, with D:W empty.",
+      "why_dismissed": "Intended: it is charged once in year 0; the sum in row 32 treats the empty cells as zero. Same in every tab."
+    },
+    {
+      "cells": "Ethiopia!C38:W38",
+      "suspicion": "Ethiopia multiplies the common substitution discount by a further 97.8/(15.5+97.8) typed inside the formula.",
+      "why_dismissed": "The note on B38 explains it and quotes both figures from One Acre Fund's report."
+    },
+    {
+      "cells": "Kenya!C29",
+      "suspicion": "Seen in the comparison: the first cell of Kenya's firewood row tests 'year >= L9' in its second branch where D:W test 'year > L9', and rows 30 to 32 use '>=' throughout.",
+      "why_dismissed": "The first branch already takes the case year = L9, so both forms give the same result in every case."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Rwanda!C30, Malawi!C32, Rwanda!L17, Burundi!C23:W23",
+      "note": "Filed from the Ethiopia unit as rwanda-c30-input-cost-negated, ethiopia-l17-land-cost-ignores-displacement-share and burundi-c23-woodboard-units-reference-slides after comparing the country tabs. Whoever audits those tabs should review these findings, not file them again."
+    },
+    {
+      "cells": "Malawi!C41:W41",
+      "note": "Not audited: Malawi's substitution discount carries a typed 3.56/4.71 where 4.71 is also the typed incremental trees in row 40; if row 40 is revised the ratio will not follow. I did not read the note or test it."
+    },
+    {
+      "cells": "Summary Tables!B22:E24",
+      "note": "Not audited: the 'average annual revenue over 15 year time span' rows sum 16 year columns (C:R) and divide by 15, and the table has no Malawi column. Probably the authors' convention, as in the country tabs' 15-year totals; nothing reads the tab."
+    }
+  ],
+  "feedback": "For a target whose tabs are sister copies with different row layouts, a tool that lines up rows of two tabs by label (compare.py needs ranges of the same shape) would have saved printing each tab in full. A choice the instructions left to me: three of the four findings lie in other units of this target (Rwanda, Malawi, Burundi tabs) and came from comparing sister tabs, which TASK.md asks for; I filed them under this unit as step 6 says and left a handoff so that those units' auditors review instead of refiling.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

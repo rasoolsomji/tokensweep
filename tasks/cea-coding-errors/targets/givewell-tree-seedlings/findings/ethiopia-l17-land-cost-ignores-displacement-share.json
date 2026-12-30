@@ -1,0 +1,86 @@
+{
+  "id": "ethiopia-l17-land-cost-ignores-displacement-share",
+  "snapshot": "a534d086679b",
+  "unit": "ethiopia-r0001-r0050",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Ethiopia!L17",
+    "Rwanda!L17"
+  ],
+  "claim": "The land opportunity cost per tree in the Ethiopia and Rwanda tabs (L17, =L15/4047*L14) leaves out the input beside it, '% of trees displacing productive land' (L16), which the same cell in the Kenya, Burundi and Malawi tabs multiplies by; in these two tabs L16 is read by no calculation.",
+  "evidence": [
+    {
+      "cell": "Ethiopia!K16",
+      "value": "% of trees displacing productive land"
+    },
+    {
+      "cell": "Ethiopia!L16",
+      "value": 1
+    },
+    {
+      "cell": "Ethiopia!L17",
+      "formula": "=L15/4047*L14"
+    },
+    {
+      "cell": "Rwanda!L16",
+      "value": 1
+    },
+    {
+      "cell": "Rwanda!L17",
+      "formula": "=L15/4047*L14"
+    },
+    {
+      "cell": "Burundi!L17",
+      "formula": "=(L15/4047*L14)*L16"
+    },
+    {
+      "cell": "Malawi!L17",
+      "formula": "=(L15/4047*L14)*L16"
+    },
+    {
+      "cell": "Kenya!L18",
+      "formula": "=(L16/4047*L15)*L17"
+    },
+    {
+      "cell": "Burundi!L16",
+      "value": 0.6035
+    },
+    {
+      "cell": "Malawi!L16",
+      "value": 0.15
+    },
+    {
+      "cell": "Kenya!L17",
+      "value": 0.33
+    },
+    {
+      "cell": "Summary Tables!E14",
+      "formula": "=Ethiopia!L16"
+    },
+    {
+      "cell": "Summary Tables!E15",
+      "formula": "=Ethiopia!L17"
+    }
+  ],
+  "expected": "L17 in the Ethiopia and Rwanda tabs should multiply by L16, as in the other three country tabs, so that the share of trees displacing productive land takes effect when it is set below 100%.",
+  "proposed_fix": [
+    {
+      "cell": "Ethiopia!L17",
+      "formula": "=(L15/4047*L14)*L16"
+    },
+    {
+      "cell": "Rwanda!L17",
+      "formula": "=(L15/4047*L14)*L16"
+    }
+  ],
+  "explanation": "Each country tab has the same block of three inputs for the land a tree takes from other crops: land per tree in square metres, the profit per acre of the alternative crop, and '% of trees displacing productive land' (Kenya's label says 'productive crop'). The cell below them, 'Land Opp Cost (USD)', is the yearly cost per tree that rows 31 and 32 (in Ethiopia row 31) charge every year until harvest. In Kenya, Burundi and Malawi it is profit per square metre times land per tree times the displacing share (shares of 33%, 60.35% and 15%). In Ethiopia and Rwanda the formula stops after the first two factors: =L15/4047*L14. The share is still there as an input (100% in both), 'Summary Tables' row 14 still shows it for all five countries next to the cost in row 15, but in these two tabs nothing else reads it: the only reader of Ethiopia!L16 and of Rwanda!L16 in the whole workbook is that display row. Because both are 100% today the number is the same either way, so no result changes. It becomes wrong as soon as either share is revised to something like the other countries' values: the input moves, the summary table shows the new share, and the cost and every result downstream stay where they were. Innocent explanation considered: that Ethiopia and Rwanda are meant to assume full displacement and so do not need the factor. That would be a reason for the 100%, not for dropping the input from the formula while keeping the input cell and showing it in the summary; and the three tabs that do multiply were built from the same One Acre Fund layout. The Ethiopia cells are in my unit; I found the Rwanda cell by comparing the sister tabs.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Fix alone, Ethiopia!L17 set to =(L15/4047*L14)*L16: L17 stays 0.1848 and Cost-effectiveness analysis!N132:P132 (1.799322289, 1.990027905, 1.799322289) and 'Cost-effectiveness analysis at '!F132 (2.487565669) are unchanged. Ethiopia!L16 set to 0.5 as the workbook stands: Ethiopia!L17, Ethiopia!C49, C50, N132:P132, F132 and Summary Tables!E15 all unchanged. Same input with the fix: Ethiopia!L17 0.1848 -> 0.0924, Ethiopia!C49 0.0924765804 -> 0.1270477279, Cost-effectiveness analysis!N132 1.799322289 -> 2.192434508 (+21.8%), O132 1.990027905 -> 2.454432898 (+23.3%), 'Cost-effectiveness analysis at '!F132 2.487565669 -> 3.13796858 (+26.1%). Rwanda!L16 set to 0.5 as the workbook stands: Rwanda!L17, Rwanda!C50 and Cost-effectiveness analysis!H132:J132 unchanged. With Rwanda!L17 set to =(L15/4047*L14)*L16: Rwanda!L17 0.1094638003 -> 0.05473190017, Cost-effectiveness analysis!H132 10.05010626 -> 11.14350983 (+10.9%), J132 5.220674265 -> 6.183983448 (+18.5%), 'Cost-effectiveness analysis at '!D132 10.31661784 -> 11.44134735 (+10.9%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
