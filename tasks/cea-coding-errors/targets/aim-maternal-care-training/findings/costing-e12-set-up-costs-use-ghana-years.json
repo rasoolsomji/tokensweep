@@ -1,0 +1,78 @@
+{
+  "id": "costing-e12-set-up-costs-use-ghana-years",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "results-r0001-r0027",
+  "category": "wrong-reference",
+  "cells": [
+    "Costing!E12",
+    "Costing!F8:O8"
+  ],
+  "claim": "Costing!E12 spreads the set-up cost over 'Tractability & Counterfactuals'!F9, which is Ghana's number of years to reach scale, and every country's fixed cost in Costing!F8:O8 reads the result, so Nigeria, Pakistan and India (8 years each) have their set-up cost spread over Ghana's 5 years and every country's cost moves when Ghana's input is changed.",
+  "evidence": [
+    {
+      "cell": "Costing!E12",
+      "formula": "=$E$13/'Tractability & Counterfactuals'!F9"
+    },
+    {
+      "cell": "Costing!E11",
+      "formula": "=$E$12+$E$14+$E$15"
+    },
+    {
+      "cell": "Costing!F8",
+      "formula": "=$E$11"
+    },
+    {
+      "cell": "Costing!G8",
+      "formula": "=$E$11"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!A9",
+      "value": "Number of years to reach at-scale delivery/policy implementation"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!F2",
+      "formula": "=Reach!F2"
+    },
+    {
+      "cell": "Reach!F2",
+      "value": "Ghana"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!F9",
+      "value": 5
+    },
+    {
+      "cell": "Tractability & Counterfactuals!G9",
+      "value": 8
+    },
+    {
+      "cell": "Tractability & Counterfactuals!H9",
+      "value": 8
+    },
+    {
+      "cell": "Tractability & Counterfactuals!J9",
+      "value": 8
+    },
+    {
+      "cell": "Effects!F46",
+      "formula": "='Tractability & Counterfactuals'!F9"
+    }
+  ],
+  "expected": "The annualised set-up cost should be worked out per country, dividing the set-up cost by that country's own years to reach scale, as Effects row 46 does for the benefits.",
+  "proposed_fix": [
+    {
+      "cell": "Costing!F8:O8",
+      "formula": "=$E$13/'Tractability & Counterfactuals'!F9+$E$14+$E$15"
+    }
+  ],
+  "explanation": "Costing!E12 is 'Annualized set-up costs': the 100,000 in E13 divided by the number of years to reach at-scale delivery. That number is typed per country in 'Tractability & Counterfactuals'!F9:O9 (5 by default, 8 for Nigeria, Pakistan and India, as B9 says); the shared column E of that row is empty. E12 sits in the shared column of Costing and reads F9, which is Ghana's cell. E11 adds it to the other fixed costs and all ten country columns of row 8 read $E$11. So the three 8-year countries get 20,000 a year of set-up cost where their own input gives 12,500, and the fixed cost of all ten countries depends on Ghana's input: with 'Tractability & Counterfactuals'!F9 changed from 5 to 3, Nigeria's fixed cost in Costing!G8 rises from 470,000 to 483,333 and Guinea-Bissau's cost per DALY by 2.5%, although neither country's own input changed. How it arose is visible in the three other Ambitious Impact models in this repository built on the same template (for example aim-sugary-drinks-tax Costing!G15 =G3/'Tractability & Counterfactuals'!$F$7): there column F of the tractability tab is the 'Average / Overall' column and the years to scale are entered once, so a reference to column F is a reference to the shared value. In this workbook the overall column is E and column F is the first country, so the same reference lands on Ghana. The benefit side does use each country's own years (Effects row 46 ='Tractability & Counterfactuals'!F9 filled across, feeding row 42). Innocent reading considered: that the set-up cost is meant to be spread over the default 5 years for everyone. Then the formula would hold a 5 or read a shared cell, not the cell of the reference country, whose value is free to change; and nothing in the labels says so. The effect is small because set-up is a small part of cost. The cells are in the Costing tab, outside my unit; I reached them from Results row 15.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Costing!F8:O8 set to =$E$13/'Tractability & Counterfactuals'!F9+$E$14+$E$15 filled across: Costing!G8, H8 and J8 470000 -> 462500; Results!G6 28.47675261 -> 28.42962367 (-0.165%), H6 15.62602382 -> 15.59399978 (-0.205%), J6 76.42146616 -> 76.39215784 (-0.0384%); Results!G10 -0.127%, H10 -0.13%, J10 -0.0296%; Results table!C13 41.30669301 -> 41.29313535 (-0.0328%), D13 52.41816167 -> 52.40460401 (-0.0259%); the seven 5-year countries unchanged. Dependence on Ghana's input: 'Tractability & Counterfactuals'!F9 set to 3, workbook as it stands: Costing!E12 20000 -> 33333.33333, Costing!G8 470000 -> 483333.3333, Results!G6 28.47675261 -> 28.56053739 (+0.294%), L6 156.4408954 -> 160.3369508 (+2.49%). Same input with the fix: Results!L6 unchanged at 156.4408954 and G6 at 28.42962367."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

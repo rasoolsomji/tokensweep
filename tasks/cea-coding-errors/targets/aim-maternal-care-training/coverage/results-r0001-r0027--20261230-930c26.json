@@ -1,0 +1,74 @@
+{
+  "unit": "results-r0001-r0027",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Read every row of the unit. Rows 6, 10 and 27: checked the $ anchoring of 'Tractability & Counterfactuals'!$E$4, that it is the probability of success (typed 1) and that dividing a cost per DALY by it, and multiplying DALYs by it, are the right directions. Rows 7, 11, 18, 24: checked each reads the row above. Rows 15, 16, 21, 22: followed each reference one step back with rows.py, into Costing rows 4 to 15 (variable plus fixed costs, with and without commodities; row 15 takes the training-only total and row 21 the total with commodities, matching the Estimate 1 and Estimate 2 headings) and Effects rows 4, 5 and 42 to 46 (DALYs per birth times births reached times one minus the counterfactual, with the delay discount). Listed every formula in the workbook that reads the tractability tab and the two discount rates (search of snapshot/cells and trace.py). Checked what reads the unit: 'Results table' looks up rows 27, 6 and 10 by country name and its average leaves out rows 7 and 8, Chad and Guinea-Bissau, as its label and the README say. Compared the Results, Costing and tractability layouts with the three other Ambitious Impact models in the repository built on the same template (aim-palliative-pain-relief, aim-sugary-drinks-tax, aim-digital-self-help). Recomputed rows 17 and 23 by hand for Ghana and Nigeria and ran recalc.py for each suspicion. Ran unit.py --leads and pick.py --existing at the end: no leads, findings or earlier coverage on this target.",
+  "not_checked": "The unit has no typed numbers. I did not audit the Costing, Effects or Reach tabs beyond the rows named above: the variable cost lines (Costing rows 19 to 57), the effect sizes and the births per facility were read only as far as needed to follow the totals. Nothing was checked against the report on Ambitious Impact's website.",
+  "findings": [
+    "costing-f4-costs-not-discounted-for-delay",
+    "costing-e12-set-up-costs-use-ghana-years",
+    "results-a13-unadjusted-rows-net-of-counterfactual",
+    "results-d7-reciprocal-rows-tagged-usd-per-daly"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Results!F6:O6, Results!F17:O17",
+      "suspicion": "The adjusted and unadjusted cost per DALY are identical in every column, as if the adjustment were not applied.",
+      "why_dismissed": "The adjustment divides by 'Tractability & Counterfactuals'!E4, typed as 100% with the description 'Default for direct-delivery charities = 100%'. The formula is right; the counterfactual is applied in Effects!F4 (see the finding on the heading of row 13)."
+    },
+    {
+      "cells": "Results!F16:O16, Results!F22:O22",
+      "suspicion": "Both estimates read the same benefits, Effects!F4, although Estimate 2 adds the cost of commodities.",
+      "why_dismissed": "Deliberate: the two estimates differ only in who pays for the drugs, not in the effect. The headings on rows 5, 9, 14 and 20 say so."
+    },
+    {
+      "cells": "Results!F27:O27",
+      "suspicion": "Mechanical lead: row 27 is read by nothing; and it reads row 22 where row 16 would do as well.",
+      "why_dismissed": "'Results table'!B2:B11 read it through XLOOKUP over the whole row, which the lead does not see. Rows 16 and 22 are the same cell of Effects, so either is right."
+    },
+    {
+      "cells": "Results!B6:C24, Results!E6:E24",
+      "suspicion": "Mechanical lead: empty cells in the description, source and overall columns of the result rows.",
+      "why_dismissed": "Untidy but not wrong; no formula reads them. The template has descriptions in column B that were not carried over."
+    },
+    {
+      "cells": "Results!L23",
+      "suspicion": "The note on Guinea-Bissau sits on one cell of Estimate 2 only.",
+      "why_dismissed": "A comment on the result, not a formula matter; it applies equally to L6, L10 and L17 but misleads no one."
+    },
+    {
+      "cells": "Tractability & Counterfactuals!A10",
+      "suspicion": "The label is built as 'Total probability change happens within '&F9&' years', so it says 5 years over every column, including the three with 8.",
+      "why_dismissed": "A label that takes Ghana's value; the formulas in F10:O10 each use their own column's years. Too slight to file on its own; it is the same reach for column F as in the finding on Costing!E12."
+    },
+    {
+      "cells": "Tractability & Counterfactuals!F10:O10",
+      "suspicion": "The yearly probability that the change happens anyway (3%) is added to the yearly decrease in burden (1.2% to 2.9%) and compounded over the years to reach scale, then taken off all benefits at scale.",
+      "why_dismissed": "A modelling choice about the counterfactual. E8 holds a reviewer's question, 'How is this calculated?', about the typed row 8, which I could not answer from the workbook either; the values are not in sources/."
+    },
+    {
+      "cells": "Results table!C13:D13",
+      "suspicion": "The average keeps Ghana, which the note on Reach!F2 says is a reference country and not a preferred one.",
+      "why_dismissed": "A choice of which countries to average, stated in the label as dropping two."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Costing!F4:O8",
+      "note": "Two findings filed from the Results unit are about these rows (costs not discounted for the delay to scale; set-up cost spread over Ghana's years). Whoever audits the Costing units should review them, not file them again."
+    },
+    {
+      "cells": "Effects!F42:O42, Effects!E45",
+      "note": "The delay factor uses the years to reach scale (row 46) only; the 'Delay on impact starting from intervention date' row 45 has no value in any column and is not in the formula, which is harmless while it is meant to be zero. Not audited beyond reading."
+    },
+    {
+      "cells": "Effects!A22, Effects!F24:O24",
+      "note": "Seen in passing, not audited: row 22 is labelled 'Neonatal Mortality Ratio ... (per 1,000 live births)' and row 24 divides the maternal mortality ratio per 100,000 by it times 100 to get maternal deaths per neonatal death; row 25 then applies that ratio to neonatal deaths averted, which were restricted to the first week (the 80% in E13). Whether the first-week restriction should carry into maternal deaths is for the Effects auditor to judge."
+    }
+  ],
+  "feedback": "Sister models on the same publisher template sit in other targets of this repository, not under this target's sources/, so their cells cannot be quoted in evidence with the validator's 'source' field; I described them in the explanations instead. A way to quote another target's cell would make such comparisons checkable. A choice the instructions left to me: the reciprocal rows tagged with the wrong unit are close to the task's exclusion of merely imprecise unit tags; I filed them because the unit is the inverse of what the row holds and the row has no other label to tell it apart.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
