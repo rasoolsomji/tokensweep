@@ -1,0 +1,37 @@
+{
+  "finding": "voi-priors-bauchi-b1-bauchi-headed-weighted-average",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing voi-priors-bauchi-r0106-r0166, before running unit.py --leads or pick.py --existing (a repeat find by the model that wrote the finding, recorded as the task asks). unit.py prints rows 1 to 4 as the header of every unit of this tab, and row 1 reads 'Weighted average' in B:AO while row 4 directly below it is =CEA!$C$4, the under-5 population of Bauchi alone. I then compared the tab with VOI_Priors_CEA cell by cell for the inputs that differ: there B4, B7, B37 and B77 read VOI_assumptions!$B$3:$B$6, the 'Aggregate' column that sums or population-weights four countries and fourteen Nigerian states (B4 = 56,805,233), and B30 is VOI!$B$25*B4; here the same cells read CEA!$C$4, $C$7, $C$36, $C$76 and $C$32 (B4 = 1,511,420). So the heading is right on VOI_Priors_CEA and a leftover on this tab. Tried to refute: (1) could 'Weighted average' refer to something else averaged in this tab? Nothing in it is an average over places or scenarios; the 40 columns are effect sizes, headed in VOI_Priors row 4, not here. (2) Is the tab identified elsewhere? Only by its sheet name and by VOI_Priors!A34 ('Bauchi forecasts'), which is why the slip is harmless but still a wrong heading. A further check that the tab is Bauchi's: with one column's effect size set to CEA's own total effect and the stale row 72 value corrected, its result equals CEA!C158 (Bauchi at scale) to every printed digit. I agree with the category, the size and the proposed text.",
+  "impact_check": "None possible: B1:AO1 are text and no formula reads them. For the identification of the tab, my own recalc.py run: VOI_Priors_Bauchi!N19 set to =CEA!C15*CEA!C16*CEA!C17*CEA!C18 and N72 set to 0.092067 gives N159 20.87104244 -> 21.30567703, equal to CEA!C158 21.30567703.",
+  "evidence": [
+    {
+      "cell": "VOI_Priors_Bauchi!B1",
+      "value": "Weighted average"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B4",
+      "formula": "=CEA!$C$4"
+    },
+    {
+      "cell": "VOI_Priors_Bauchi!B37",
+      "formula": "=CEA!$C$36"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B1",
+      "value": "Weighted average"
+    },
+    {
+      "cell": "VOI_Priors_CEA!B4",
+      "formula": "=VOI_assumptions!$B$3"
+    },
+    {
+      "cell": "VOI_assumptions!B3",
+      "formula": "=SUM(C3:T3)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

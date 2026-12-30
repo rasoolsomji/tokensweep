@@ -1,0 +1,56 @@
+{
+  "unit": "voi-priors-bauchi-r0106-r0166",
+  "snapshot": "329b917a40e0",
+  "completed": true,
+  "checked": "Read every row of the unit (rows 106 to 166, the leverage and funging block and the result rows) and its notes. The block has one formula pattern or one typed value per row across all 40 columns B:AO; I confirmed that from snapshot/cells for every row (40 cells each, one distinct typed value per typed row). Compared column B of every row, formula text and typed value, with the same row of VOI_Priors_CEA (identical in all 40 columns) and with column C of CEA one row higher (the same formulas with every reference shifted by one row, and the same typed values; No_leverage_CEA agrees, and No_funging_CEA differs only in its three scenario probabilities, as its purpose requires). Checked that each shifted reference lands on the row with the same label as in CEA (rows 30, 33, 65, 74, 83, 87, 95, 96, 97, 101 to 103). Read the logic of each formula: the pairing of rows 141 to 143 with rows 147 to 149 in the SUMPRODUCT of row 151, the signs of rows 127, 131, 136 and 138, the $ anchors in rows 141 to 143 and 163 to 166, that the three scenario probabilities add to 1, and that the four shares in rows 163 to 166 add to 1. Ran whence.py on B111:B112: 0.0056 and 0.0154 are the cited cells of the 2023 top-charities analysis (sources/18ROI6dRdK, 'Value of counterfactual spendin'!B16 = 0.005639 and B44 = 0.015433) rounded to two figures; the benchmark in the note on A159 is GiveDirectly!B87 = 0.003354 in sources/1B1fODKVbn. Checked what reads the unit: only row 159, by VOI_Priors!B35:AO35, each cell from its own column (trace.py --brief). Whole-block check with recalc.py: with VOI_Priors_Bauchi!N19 set to CEA's own total effect (=CEA!C15*CEA!C16*CEA!C17*CEA!C18) and N72 set to 0.092067 (the correction already filed as voi-priors-bauchi-b72-stale-smc-value), N151, N159, N160 and N163:N166 equal CEA!C150, C158, C159 and C162:C165 to every printed digit (for example N159 21.30567703 against CEA!C158 21.30567703); without the row 72 correction N159 is 21.30988681. So the unit computes exactly what CEA's block computes. Then ran unit.py --leads and pick.py --existing.",
+  "not_checked": "Rows above 106 were read only as far as the unit's formulas refer to them. The three findings already filed on these rows from the CEA copy (cea-a109-funder-scope, cea-a114-full-replacement-note, cea-b127-downstream-cost-fixed) I did not come to on my own, so I wrote no review of them.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "VOI_Priors_Bauchi!B111:AO112, VOI_Priors_Bauchi!B115:AO117, VOI_Priors_Bauchi!B120:AO122",
+      "suspicion": "These are typed copies of CEA!C110:C111, C114:C116 and C119:C121 (40 cells each), while rows 4, 7, 30, 37 and 77 of the same tab are links to CEA column C; a change to the funging assumptions in CEA would not reach this tab.",
+      "why_dismissed": "Every value equals CEA's today, the target's README describes the typed copies on the comparison tabs as a known feature, and the earlier audit of rows 1 to 51 dismissed the same point for rows 40 to 44. One copy that has in fact drifted is already filed (voi-priors-bauchi-b72-stale-smc-value). The tab reaches no result, so nothing would change even then."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B111:AO112",
+      "suspicion": "0.0056 and 0.0154 differ from the cited cells (0.005639 and 0.015433) by 0.7% and 0.2%.",
+      "why_dismissed": "Rounding of an entered value, identical in CEA; the audit of CEA rows 105 to 165 dismissed it on the same ground."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B122:AO122",
+      "suspicion": "Mechanical lead: the typed 0 (fraction of the programme that would still happen if it went unfunded) is read by nothing; rows 136 and 138 take other actors' whole spending without it.",
+      "why_dismissed": "The scenario is defined as the programme not happening, so 0 holds by definition and the formulas that assume it are consistent with the label. Same in CEA and VOI_Priors_CEA."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B107:AO108",
+      "suspicion": "Mechanical lead: the upstream and downstream totals are read by nothing.",
+      "why_dismissed": "Display rows of GiveWell's standard leverage and funging block; the scenario rows read rows 101 to 103 directly. Same in CEA."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B138:AO138, VOI_Priors_Bauchi!B148:AO149",
+      "suspicion": "Mechanical lead: 'Government in-kind costs' and 'Government financial costs' read rows labelled 'Domestic government'.",
+      "why_dismissed": "Rows 103 and 111 are the government's spending and the value of a government dollar; both kinds of government cost are meant to use them. Row 138 puts all government spending under in-kind in the unfunded scenario, which changes nothing because both kinds carry the same value in rows 148 and 149."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!A124",
+      "suspicion": "The heading says 'funding spent on community health program', wording from another model's template; this programme distributes ORS and zinc.",
+      "why_dismissed": "A section heading over correct rows; nobody would be misled about what a number is. Same in CEA."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B159:AO159",
+      "suspicion": "Mechanical lead: 335 and 100000 typed inside the formula.",
+      "why_dismissed": "The README says the cash benchmark is typed inside formulas throughout this workbook; the note on A159 names it and its source."
+    },
+    {
+      "cells": "VOI_Priors_Bauchi!B160:AO160, VOI_Priors_Bauchi!B163:AO166",
+      "suspicion": "Mechanical lead: calculated rows that nothing reads.",
+      "why_dismissed": "Reference rows at the foot of the model, as in CEA rows 159 and 162 to 165."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "This unit is a formula-for-formula copy of two units already audited (CEA rows 105 to 165 and VOI_Priors_CEA rows 106 to 166), in a tab that reaches no result; such units yield little, and the picker could rank them last or say which unit they copy. For units 40 columns wide, unit.py prints every value of every cell on one line, which makes the output hard to read; printing the distinct values when all are equal would help. A choice the instructions left to me: I had seen the id of voi-priors-bauchi-b1-bauchi-headed-weighted-average only after noticing the heading myself in unit.py's header rows, so I wrote a repeat-find review of it although row 1 is outside my unit.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
