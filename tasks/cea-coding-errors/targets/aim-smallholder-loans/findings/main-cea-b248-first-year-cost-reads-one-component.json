@@ -1,0 +1,81 @@
+{
+  "id": "main-cea-b248-first-year-cost-reads-one-component",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0314-r0359",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!B248"
+  ],
+  "claim": "B248, the variable cost in the first year of the scaling period, multiplies the households reached by B40, the workshop cost per loan alone (6.07 dollars), where every other variable-cost line uses B62, the total variable cost per household (10.72 dollars), which also includes technical assistance and default insurance.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A248",
+      "value": "Cost in first year of period"
+    },
+    {
+      "cell": "Main CEA!B248",
+      "formula": "=B246*$B$40"
+    },
+    {
+      "cell": "Main CEA!A40",
+      "value": "Total cost per loan"
+    },
+    {
+      "cell": "Main CEA!B40",
+      "formula": "=B39"
+    },
+    {
+      "cell": "Main CEA!B40",
+      "value": 6.066169269
+    },
+    {
+      "cell": "Main CEA!A62",
+      "value": "Total variable cost per household"
+    },
+    {
+      "cell": "Main CEA!B62",
+      "formula": "=B40+B50+B58"
+    },
+    {
+      "cell": "Main CEA!B62",
+      "value": 10.72368613
+    },
+    {
+      "cell": "Main CEA!B252",
+      "formula": "=B$62*B251"
+    },
+    {
+      "cell": "Main CEA!B261",
+      "formula": "=B$62*B260"
+    },
+    {
+      "cell": "Main CEA!B255",
+      "formula": "=B193* IF(B$192<B245,0, IF(B$192>B247,B254, ((B$62*B246*((1-(1-B$242)^(B$192-B245+1))) + B252*((1-(1-B$242)^(B$192-B245+1))/(B$242)-1-((B$192-B245+1)-1)*(1-B$242)^(B$192-B245+1))) /(B$242))  *(1-B$242)^(B245-1)  ))"
+    },
+    {
+      "cell": "Main CEA!B246",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!AK334",
+      "formula": "=IF(AK$328=$B$245,$B$248,IF(AK$328>$B$245,IF($B$247>=AK$328,AI334+$B$252,0),0))"
+    }
+  ],
+  "expected": "B248 should be =B246*$B$62, the households reached in the first year times the total variable cost per household.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B248",
+      "formula": "=B246*$B$62"
+    }
+  ],
+  "explanation": "The variable cost of the programme is households reached times cost per household. The cost per household is B62, 'Total variable cost per household', the sum of three parts: workshops (B40, 'Total cost per loan', 6.07 dollars), technical assistance to the cooperatives (B50, 4.42) and default insurance (B58, 0.23). The yearly increase while scaling (B252) and the cost at scale (B261) both multiply by B62. So does the closed formula for the unsuccessful case, B255, whose first term is B$62*B246, the very quantity B248 is meant to hold. B248 alone multiplies by $B$40 and so leaves out 43% of the cost per household. Row 334 of the timeline starts the scaling period from $B$248, and the closed formula B254 uses it too, so both carry the lower figure into the result. Nothing is affected today because B246, the number reached in the first year of the period, is 0, as the template suggests when the period begins in year 0. The template allows the period to begin in year 1 or 2 (B245, 'suggest range 0-2') with a starting number in B246. Then the first-year cost is understated, and the workbook contradicts itself: the timeline for the unsuccessful case (B345, built from B248) no longer matches its closed formula (B272, built from B$62*B246) and the check cell C345 shows its error text. With B248 on B62 they agree. Where it comes from: the other models on this template have the same pair of references, the first cost block's total for the first year and the overall total everywhere else (I did not check whether the two totals differ in them); here two further cost blocks were added to B62, so the two totals differ by 4.66 dollars and this one reference is left on the first block. The cell is outside the rows of my unit; I reached it from row 334, which reads it.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone: B248 stays 0 and Main CEA!B365:B367 are unchanged. With Main CEA!B245 = 1 and B246 = 1000 as the workbook stands: B248 0 -> 6066.169269, B272 951464.9722 -> 930807.4724, B345 951464.9722 -> 923790.7631, C345 '$' -> 'ERROR please check formulas are corect', B339 -> 4943964.286, B366 12.13999039 -> 12.27029886. Same inputs with the correction: B248 -> 10723.68613, B345 -> 930807.4724 (equal to B272), C345 '$', B339 -> 4965461.905, B366 -> 12.32365325, 0.43% above the uncorrected figure."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

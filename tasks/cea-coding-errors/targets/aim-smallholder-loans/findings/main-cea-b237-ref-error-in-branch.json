@@ -1,0 +1,69 @@
+{
+  "id": "main-cea-b237-ref-error-in-branch",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0314-r0359",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!B237"
+  ],
+  "claim": "B237, the value of one-off fixed costs if the charity is not successful, has #REF! twice where the yearly one-off cost B235 belongs, in the branch used when the charity stops partway through the years over which one-off costs are spread.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A237",
+      "value": "NPV of fixed costs over period, if not successful [assumes steady]"
+    },
+    {
+      "cell": "Main CEA!B237",
+      "formula": "=IF(B$192<B233,0,IF(B$192>=B234,B236, ( #REF!*((1-(1-B$212)^B$192))/(B$212) - #REF!*((1-(1-B$212)^(B233-1)))/(B$212) )))"
+    },
+    {
+      "cell": "Main CEA!B230",
+      "formula": "=IF(B$192<B226,0,IF(B$192>=B227,B229, ( B228*((1-(1-B$212)^B$192))/(B$212) - B228*((1-(1-B$212)^(B226-1)))/(B$212) )))"
+    },
+    {
+      "cell": "Main CEA!B235",
+      "formula": "=B$23/(B234-B233+1)"
+    },
+    {
+      "cell": "Main CEA!B236",
+      "formula": "=(IF(B234=\"ongoing\", B235/B$212, B235*((1-(1-B$212)^B234))/(B$212)) - B235*((1-(1-B$212)^(B233-1)))/(B$212))"
+    },
+    {
+      "cell": "Main CEA!B23",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!B192",
+      "value": 4
+    },
+    {
+      "cell": "Main CEA!B234",
+      "value": 2
+    },
+    {
+      "cell": "Main CEA!B272",
+      "formula": "=B$224+B$237+B$230+B$255+B$264"
+    },
+    {
+      "cell": "Main CEA!C345",
+      "formula": "=IF(ROUND(B345,0)=ROUND(B272,0),\"$\",\"ERROR please check formulas are corect\")"
+    }
+  ],
+  "expected": "Both #REF! in B237 should be B235, the one-off cost per year, exactly as B230 uses B228 for the ongoing fixed costs.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B237",
+      "formula": "=IF(B$192<B233,0,IF(B$192>=B234,B236, ( B235*((1-(1-B$212)^B$192))/(B$212) - B235*((1-(1-B$212)^(B233-1)))/(B$212) )))"
+    }
+  ],
+  "explanation": "B237 is built like B230 one block up: nothing if the charity fails before the cost period starts, the full value (B236) if it fails after the period ends, and otherwise the value of the yearly cost from the start of the period to the last year the charity runs (B192). In B230 that last branch multiplies the yearly cost B228; in B237 the two places where the yearly cost should stand hold #REF!, a reference to a deleted cell. The yearly one-off cost is B235, which B236 uses in the same position. The branch is not reached today, because one-off costs are zero (B23) and are spread over year 2 only (B233 and B234), so B192 = 4 is past the period and the formula returns B236. It is reached whenever one-off costs run past the last year of an unsuccessful charity. Then B237 is #REF!, and so are the closed-form totals B272, B273 and B276 and the check cell C345, which exists to confirm that the timeline total B345 is right. The final result does not break, because it reads the timeline (B345), but the check it relies on is lost. With the two references restored, B272 equals B345 to every digit under the same inputs. This is a slip in Ambitious Impact's template and not in this model's inputs: aim-air-quality-monitoring has the same cell on file (toc-1-more-local-groups-b156-ref-error-in-branch). The cell is outside the rows of my unit; I reached it from C345, which compares the timeline with it.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. As the workbook stands B237 is 0 and nothing is wrong. With Main CEA!B23 = 50000, B234 = 6 and B191 = 0.5 (one-off costs spread over years 2 to 6, failure in year 4): B237 0 -> #REF!, B272 951464.9722 -> #REF!, B273 and B276 -> #REF!, C345 '$' -> #REF!, while B345 951464.9722 -> 979128.3322 and B366 12.13999039 -> 14.61642583 are computed. Same inputs with the correction: B237 -> 27663.36, B272 -> 979128.3322 (equal to B345), C345 '$', B366 -> 14.61642583."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

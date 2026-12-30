@@ -1,0 +1,69 @@
+{
+  "id": "main-cea-b356-reach-sum-stops-at-year-27",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0314-r0359",
+  "category": "range-error",
+  "cells": [
+    "Main CEA!B356"
+  ],
+  "claim": "B356, the total reach of the charity, sums the yearly variable costs only to column AG, which is year 27, although the timeline runs to year 30 in column AJ; years 28 to 30 are left out.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A356",
+      "value": "R3: Total reach of charity, assume success (not discounted)"
+    },
+    {
+      "cell": "Main CEA!B356",
+      "formula": "=SUM(B$336:AG$336)/B$62"
+    },
+    {
+      "cell": "Main CEA!B356",
+      "value": 375618.7586
+    },
+    {
+      "cell": "Main CEA!AG328",
+      "value": 27
+    },
+    {
+      "cell": "Main CEA!AJ328",
+      "value": 30
+    },
+    {
+      "cell": "Main CEA!AJ336",
+      "formula": "=SUM(AJ334:AJ335)"
+    },
+    {
+      "cell": "Main CEA!AJ336",
+      "value": 161120.7068
+    },
+    {
+      "cell": "Main CEA!B339",
+      "formula": "=SUM(B338:AK338)"
+    },
+    {
+      "cell": "Main CEA!AG342",
+      "formula": "=IF(AG$328>$B$192,0,$B$193*AG336)"
+    },
+    {
+      "cell": "Main CEA!AK343",
+      "formula": "=SUM(AK341:AK342)"
+    }
+  ],
+  "expected": "B356 should sum row 336 over every yearly column of the timeline, B to AJ (years 0 to 30).",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B356",
+      "formula": "=SUM(B$336:AJ$336)/B$62"
+    }
+  ],
+  "explanation": "B356 gives the number of households reached over the timeline by adding up the yearly variable costs in row 336 and dividing by the cost per household. Row 328 numbers the years: AG is 27, AJ is 30 and AK is the open-ended '31 +' column (the note on A328 says 'Template timeline goes up to 30 years'). The three totals that feed the result, B339, B345 and B351, sum to AK, the whole row. B356 stops at AG. The stretch from AH to AJ holds three ordinary years, each with 161,121 dollars of variable cost, about 15,025 households a year, and they are not counted. A test shows it is the range and not a choice of horizon: ending the programme in year 27, in year 30 or never gives the same B356, 375,619, while ending it in year 20 lowers it. With the range to AJ the 30-year reach is 420,693, so the figure shown today is 10.7% short of what its own timeline holds. (For an ongoing programme the '31 +' column cannot be added without discounting, so AJ is the natural end.) The likely origin is the template's history: an earlier model on it, aim-kangaroo-care, has its year 27 in the column where its totals stop, and when the timeline was lengthened to 30 years the totals that feed the result were extended but this one was not; the finding main-cea-b266-timeline-sums-stop-at-year-27 in that target describes the same thing. Rows 341 and 342 here have the same gap (they are filled only to AG, while row 343 beside them runs to AK), but that can only matter if the last year of an unsuccessful charity (B192, now 4) were set to 28 or more, so I have not listed them. Nothing reads B356, so no result changes; it is a displayed figure that a reader would quote as the programme's reach.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell reads B356, so Main CEA!B365:B367 cannot change; I use 'small' because a number shown in the sheet is wrong today (neither 'none' nor 'latent' fits). recalc.py: with B356 set to =SUM(B$336:AJ$336)/B$62, B356 375618.7586 -> 420693.0097 (+12%). With Main CEA!B259 = 30 as the workbook stands B356 stays 375618.7586 (AK336 161120.7068 -> 0, AH336:AJ336 unchanged at 161120.7068); with B259 = 27 it is also 375618.7586; with B259 = 20 it is 270445.5062. With B259 = 30 and the correction it is 420693.0097."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

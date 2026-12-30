@@ -1,0 +1,74 @@
+{
+  "unit": "main-cea-r0314-r0359",
+  "snapshot": "dcd9e9381c93",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and the rows it reads: the timing and discounting block (rows 187 to 277), the cost rows 18 to 62 and the optional government-cost rows 284 to 312, and the result rows 362 to 380 that read it. For each timeline row I read every formula pattern, its first and last cell and the cells at the two breaks in the columns (H to M across the empty I:L, and the '31 +' column AK), and checked which input each $ reference lands on. I compared the three timeline totals with the closed formulas they are meant to equal (B339 with B271, B345 with B272, B351 with B277) with recalc.py under eleven input changes: last year if unsuccessful 2 and 8 with a 50% chance of success, fixed-cost scaling to year 5, variable scaling to year 8 with fixed costs to year 16, the programme ending in year 20 and in year 30, scaling from year 1 with 1,000 households, one-off costs over years 2 to 3 and 2 to 6, fixed costs ongoing, and a variable-cost discount rate of 3%. They agreed except in the cases filed. Compared the total formulas, the first-year cost formula and the unit test in B320 with the same cells of the other aim- targets on this template (aim-kangaroo-care, aim-aid-quality, aim-brick-kilns, aim-differentiated-learning, aim-air-quality-monitoring) by searching their snapshot cells. Checked the result rows 355 to 359 and 363 to 367 against the totals they read and the DALY conversion in B367 against B67 and B319. Then pulled main and ran unit.py --leads and pick.py --existing on each cell: no leads and no findings on these rows.",
+  "not_checked": "The inputs above row 186 beyond the cost rows, the monthly tab and the household-size tab (other units). No typed value was checked against a source: the target has no sources folder. The uncertainty columns I to L, which the README says no result reads.",
+  "findings": [
+    "main-cea-ak338-perpetuity-divides-by-fixed-rate",
+    "main-cea-b237-ref-error-in-branch",
+    "main-cea-b248-first-year-cost-reads-one-component",
+    "main-cea-b320-unit-test-never-matches",
+    "main-cea-b356-reach-sum-stops-at-year-27"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!AK330, Main CEA!AK334",
+      "suspicion": "The '31 +' cells of the two scaling rows add the yearly step to column AI, two columns back, where every other cell of the row reads the column before it (AK347 in the impact row reads AJ).",
+      "why_dismissed": "Real inconsistency, but it can only matter if a scaling period were set to end in year 31 or later (B215 or B247), which the template does not contemplate (it suggests 2 to 8), and a yearly step has no meaning in an open-ended column. Not a plausible input, so not filed."
+    },
+    {
+      "cells": "Main CEA!AH341:AK342",
+      "suspicion": "Rows 341 and 342 are filled only to AG (year 27) while row 343 sums them to AK and row 344 reads the empty cells.",
+      "why_dismissed": "Same origin as the short range in B356 (the timeline was lengthened from 27 to 30 years) and mentioned in that finding, but it changes a number only if the last year of an unsuccessful charity (B192, now 4, suggested 4) were 28 or more. Not a plausible input, so not listed among the finding's cells."
+    },
+    {
+      "cells": "Main CEA!B338, Main CEA!B344",
+      "suspicion": "Year 0 is treated differently in the two discounted cost rows: B338 adds costs undiscounted, B344 applies the factor with exponent -1.",
+      "why_dismissed": "Both rows have typed zeros in year 0 of the rows they read (B330:B332, B334:B335), so neither can produce a number; the closed formulas also start in year 1 or apply (1-r)^(B245-1)."
+    },
+    {
+      "cells": "Main CEA!B315:B319",
+      "suspicion": "Mechanical lead: formulas read empty cells and show #DIV/0!.",
+      "why_dismissed": "The optional government-cost section is unfilled, as the README says. With population and GDP entered they compute. The selector in B320 is a separate matter and is filed."
+    },
+    {
+      "cells": "Main CEA!C318",
+      "suspicion": "The unit of B318 reads 'counsumption doublings per person' although the cell is the total for the whole population.",
+      "why_dismissed": "An imprecise unit tag in an unused optional section; the label in column A says 'total'."
+    },
+    {
+      "cells": "Main CEA!B356, Main CEA!B358:B359, Main CEA!B337, Main CEA!B343",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Display rows. B358 and B359 repeat the result for the successful case and equal B365 and B366 today because the chance of success is 100%. B356 is filed for its range."
+    },
+    {
+      "cells": "Main CEA!B316:B318",
+      "suspicion": "The government-cost effect converts a discounted total cost (B302) into one year's change in consumption per person and then into doublings, which treats a multi-year cost as a single year's income.",
+      "why_dismissed": "A modelling shortcut in the template's optional section, not a mechanical slip; the section is unused here."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!B308, Main CEA!B305",
+      "note": "In the unused government-cost section: B308, 'Total spending NPV', holds a typed 100000 formatted as a percentage and is read by nothing, and B305 holds the placeholder 'Yes/no'. Template leftovers as far as I can see; for whoever audits rows 257 to 312."
+    },
+    {
+      "cells": "Main CEA!B301",
+      "note": "The discounted variable cost to government multiplies B292/B$62 by B$267, the charity's discounted variable cost. That ratio assumes B62 is the cost per household for every household reached, which holds here; the note on A301 already warns about the discount rate. Not tested further because B292 is 0."
+    },
+    {
+      "cells": "Main CEA!A1",
+      "note": "The title in A1 reads B380, the 'negative costs model (alternative)' result, not the final result B366. They are equal today because government costs are zero; if rows 290 to 292 were filled the title would show the alternative model's figure (my test with B291 = 100000 gave B380 = 13.91 against B366 = 12.14). The other models on this template may do the same; I did not check whether that is the template's intent."
+    },
+    {
+      "cells": "aim-differentiated-learning Main CEA!B260, aim-brick-kilns CEA-Health!B303 and CEA-GHG!B311, aim-aid-quality B289/B290/B265 of its three CEA tabs",
+      "note": "For other targets, seen by searching their cells and not tested: the total-reach cell sums to column AG where the year row puts year 27 in AG and year 30 in AJ, as in this workbook's B356. In aim-aid-quality the unsuccessful-cost and impact totals of 'CEA 2 Health best buys' (B278, B284) also stop at AG while the cost total B272 runs to AK."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) Three of the five findings are slips in the publisher's shared template that are already on file for a sister target; I filed them here with this workbook's own cells and figures, as the coordinating session's brief asked, and named the sister finding in each explanation. A rule on whether a template slip is filed once or per workbook would help. (2) For B356, a displayed number that is wrong today but is read by nothing, I used impact 'small' and said so in the basis, since neither 'none' nor 'latent' describes it. (3) I had seen the sister findings in this session before auditing, so the three template findings are tests of a known pattern, not independent discoveries; B248 and B320 I came to on my own. Tool note: recalc.py handled 'ongoing' as a set value for B227 here without trouble.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
