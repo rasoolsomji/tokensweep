@@ -1,0 +1,46 @@
+{
+  "unit": "external-validity-r0001-r0059",
+  "snapshot": "4f20f8fb2be5",
+  "completed": true,
+  "checked": "Read every row of the unit. Rows 8 to 31, 34 to 56 and 59 are links to Inputs: with a short read-only script over snapshot/cells I checked that each row r reads Inputs row r+56, that the label in column E is word for word the label of the Inputs row it reads (no difference in any of the 48 rows), and that the values are the same in every state column R:AC, as national figures should be. Rows 32, 33, 57 and 58 (the weighted averages for children age 6-59 months): checked both ranges of each formula (six rates against six counts for 2003, seven against seven for 2018; stunting rows 13 to 18 and 35 to 41, wasting rows 20 to 25 and 43 to 49, the counts of the matching survey as weights), recomputed row 32 by hand (0.42177) and all four with recalc.py, and checked that the result is consistent with the published under-5 rates in rows 12, 19, 34 and 42 for a plausible number and rate of children under 6 months. Row 4: reads the result row 147 of Main CEA column for column. Traced what reads the unit: rows 69, 70, 83, 87, 91, 93, 100, 101 and 102 of this tab, which I read (formulas only) to see that each takes the series its formula needs. Compared the unit formula by formula with the October 2023 version in sources/1FMx18d6pM (identical apart from the heading of column H) and looked at the wider VAS model (targets/givewell-vas), whose External validity tab has a different layout and no age-band rows. Ran whence.py on Inputs!S64 and S68:S111: every value matches cells in GiveWell's other VAS workbooks in sources/, so the figures were carried over consistently; the DHS reports they cite are PDFs and are not in sources/. Then ran unit.py --leads (no leads, no findings on these rows) and pick.py --existing on F4:AJ59 (none).",
+  "not_checked": "The typed DHS and survey figures themselves live in Inputs rows 64 to 111, which is another unit; I did not check them against the DHS 2003 and 2018 reports, which are not in sources/. Columns I:Q and AD:AJ are left over from the wider model and feed no result, so I only confirmed that they hold dashes or blanks and the same link pattern.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "External validity!F26:F31, External validity!F50:F56",
+      "suspicion": "The unit tag in column F is '%' on the rows that hold numbers of children surveyed; the Inputs rows they read are tagged '#'.",
+      "why_dismissed": "A unit tag that is wrong but misleads nobody (the label says 'Number of children'); the task excludes imprecise unit tags. Inputs!F103 has the reverse slip ('#' on a wasting rate)."
+    },
+    {
+      "cells": "External validity!R12:AC12, External validity!R19:AC19",
+      "suspicion": "Mechanical lead: the 2003 under-5 stunting and wasting rates are read by nothing in the modelled columns.",
+      "why_dismissed": "Deliberate: for R:AC rows 69 and 70 use the 6-59 month averages in rows 32, 33, 57 and 58, the age group that receives vitamin A; the under-5 figures of 2003 are used only in the leftover columns AD:AF, which have no age-band data. The 2018 under-5 figures (rows 34 and 42) are read by rows 91 and 93."
+    },
+    {
+      "cells": "External validity!I13:Q25",
+      "suspicion": "Mechanical lead: these links read empty Inputs cells.",
+      "why_dismissed": "Columns I:Q are other countries left over from the wider model; the Nigerian DHS rows do not apply to them and nothing reads them."
+    },
+    {
+      "cells": "External validity!R9:AF9",
+      "suspicion": "The survey year is stored as the text '2001' (Inputs row 65 holds text) and row 83 subtracts it from the campaign year.",
+      "why_dismissed": "Google Sheets and recalc.py both coerce the text to a number; row 83 gives 23 as it should. A formatting matter."
+    },
+    {
+      "cells": "External validity!S4:AC4",
+      "suspicion": "Mechanical lead: the result row at the top is read by nothing and its label says 'Main calcs' although the tab is called Main CEA.",
+      "why_dismissed": "A display row repeated at the top of every tab; it reads Main CEA row 147, the right row, and the old tab name in the label is cosmetic."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "External validity!F81, External validity!R81:AF81",
+      "note": "Seen while reading what uses my rows, not audited: row 81 is tagged 'ppt' and labelled an average change per year, and the note on E120 calls it a 'percentage point change', but it is row 77 (a relative change, a weighted sum of proportional changes) divided by years, and rows 84, 87, 121 and 122 apply it as a relative change (=R8*(1+R84)). The arithmetic is consistent; only the unit wording is off. The coverage record for external-validity-r0061-r0108 may already cover it."
+    }
+  ],
+  "feedback": "This unit is almost entirely one-line links to Inputs, so the audit found nothing to file. Two things I noticed outside it while following references were already filed by my own model (external-validity-e69-labels-say-under-5 and inputs-e76-wasting-rows-carry-stunting-note); I wrote short repeat-find reviews of both as TASK.md asks, and say in each that I had not judged them worth filing myself before seeing them filed. A tool suggestion: for link-only units a check that the label of each row equals the label of the row it reads would settle most of the unit in one command; I did it with a short read-only script.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
