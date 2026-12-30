@@ -1,0 +1,64 @@
+{
+  "unit": "intraorg-funging-adjustment-p-r0001-r0050",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Read every row of the unit and the rest of the tab down to row 90, since rows 19 to 50 only feed rows 52 to 90. Rows 3 to 5: traced B3 and row 4 into 'Children treated by country' and read that tab's rows 3 to 30 to see which figures carry overhead (K to P are MiracleFeet's pasted budget, T to X add 18%); checked that row 4's five columns line up with the years in row 2 and that H3:H5 cover 2024 to 2028. Rows 8 and 9: checked B8 and B9 land on the 2024 and whole-grant columns of the adjusted cost per infant. Rows 16 to 50 and 52 to 90: compared every formula and every typed input with column B of the main model (rows 3 to 74), cell by cell from the cells file: the formulas are the same construction and the typed inputs are equal (0.2, 0.5, 0.15, 0.237, 0.75, 0.165, 66, 0.47, 0.05, 2.3, 0.25, 0.15, 0.04, 2, 1.44, 0.00335), except the initial correction rate (see leads). Confirmed that B11 reduces to C19/B19 (423.69/596.83 = 0.7099), i.e. everything but the cost per child cancels. Listed every reader of H5 and B11 with trace.py and read rows 126 to 160 of the main model to see how each is used, which is where the second finding comes from. recalc.py for the three findings. Then git pull, unit.py --leads (no leads; one filed finding on C14, not refiled) and pick.py --existing on the cells concerned.",
+  "not_checked": "The typed inputs in rows 26 to 50 were checked only for equality with the main model, not against their sources; that belongs to the main model's units. The pasted MiracleFeet budget and enrolment figures in 'Children treated by country' were not checked against the budget workbook. I did not audit the whole-portfolio tab; I read its first rows only to see how it treats overhead.",
+  "findings": [
+    "intraorg-funging-adjustment-p-b3-no-expansion-budget-omits-overhead",
+    "cost-effectiveness-analysis-ce-f139-at-scale-reads-whole-period-share",
+    "intraorg-funging-adjustment-p-c8-note-says-560-infants"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Intraorg funging adjustment - P!B46:C46",
+      "suspicion": "The initial correction rate is a typed 0.78 where the main model reads 'Initial Correction'!B14 (0.7804166667).",
+      "why_dismissed": "Rounding of an entered value, and it cannot matter: the rate multiplies both columns alike and cancels in B11, the only result of rows 16 to 90 that anything reads."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!B20:C20",
+      "suspicion": "Mechanical lead: the grant amount is a typed 1,000,000.",
+      "why_dismissed": "The note on the cells says the amount is arbitrary; it cancels in the cost-effectiveness ratio."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!B21:C21",
+      "suspicion": "The optimism adjustment is 100% here against 75% in the main model.",
+      "why_dismissed": "The note on A21 explains it: the costs per child in rows 8 and 9 are already per adjusted infant."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!C5:G5",
+      "suspicion": "Mechanical lead: the yearly shares are read by nothing.",
+      "why_dismissed": "Not dismissed for the at-scale columns: filed as cost-effectiveness-analysis-ce-f139-at-scale-reads-whole-period-share. For the grant-period column the five-year total in H5 is the right cell."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!C14",
+      "suspicion": "The header says 'Final year of grant' over the whole-grant-period average.",
+      "why_dismissed": "Already filed as cost-effectiveness-analysis-ce-a159-note-says-final-year. I noticed it only after the coordinating session had told me of it, so I did not write a repeat-find review."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!B2:G2, Intraorg funging adjustment - P!B41:C41",
+      "suspicion": "Mechanical lead: entered numbers that no formula reads.",
+      "why_dismissed": "Row 2 holds year headers and row 41 is labelled an intuition check."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!C159:D159, Cost-effectiveness analysis (CE!F159:O159",
+      "suspicion": "The 71% benchmark worked out for the Philippines over the grant period is applied to Chad and Cote d'Ivoire and to the at-scale columns.",
+      "why_dismissed": "A modelling choice: the note on A11 calls it a benchmark, and no other country has a pre-grant programme to compare with."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!F139, Cost-effectiveness analysis (CE!J139, Cost-effectiveness analysis (CE!M139",
+      "note": "Filed from the supporting tab as cost-effectiveness-analysis-ce-f139-at-scale-reads-whole-period-share (at-scale columns read the five-year share). Whoever audits rows 126 to 160 of the main model or its two 'No' copies should review that finding and not file it again."
+    },
+    {
+      "cells": "Children treated by country!K30",
+      "note": "Not checked: whether FY2023 enrolment of 560 and the FY2023 budget in K6 and K13 are for the same programme year as the 'no expansion' counterfactual assumes; they are typed from MiracleFeet's budget, which I did not open."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: two of the findings move the optimistic and pessimistic at-scale columns (J191, M191) by 3 to 5% but the results the README names by under 1%; I sized them 'small' on the named results and quoted the other columns in the basis. TASK.md could say whether scenario columns inside the watch range count for impact.size. Also, an earlier helper reported leaving a handoff on this tab's C14 and C16, but unit.py --leads shows none for these rows; it may have been recorded against other cells.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
