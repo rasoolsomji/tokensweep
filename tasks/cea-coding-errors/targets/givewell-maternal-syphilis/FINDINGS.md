@@ -13,9 +13,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 | Confirmed once | moderate | `Main CEA!C82:D82, Summary CEA!B27:C27` | [Both models apply the full 33% later-pregnancy multiplier although the cited calculation discounts that intermediate estimate for reinfection, as the local Treatment effects tab says to do.](#main-cea-c82-drops-reinfection-adjustment) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | unknown | `Treatment effects!C16` | [C16 compounds the 1.6% probability for the whole first-visit-to-delivery interval once per month over 24 months without converting its time base.](#treatment-effects-c16-interval-treated-as-month) | 1 confirm, 0 refute, 0 unclear (+1 not counted) |
 | Confirmed once | latent | `Main CEA!C50:D50` | [C50:D50, the women screened in the years after the grant, multiply the annual figure by row 41 (duration of the grant period) and not by row 37 (number of years beyond the grant period that are modelled), which the match](#main-cea-c50-uses-grant-duration) | 1 confirm, 0 refute, 0 unclear |
+| Confirmed once | latent | `Summary CEA!B46:C46` | [The summary divides by a literal 335 per $100,000 and stops tracking the main cost-effectiveness estimates when the GiveDirectly benchmark is updated.](#summary-cea-b46-fixed-cash-benchmark) | 1 confirm, 0 refute, 0 unclear |
 | Confirmed once | latent | `Treatment effects!C20` | [C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.](#treatment-effects-c20-fixed-test-performance) | 1 confirm, 0 refute, 0 unclear |
-| Unreviewed | latent | `Summary CEA!B46:C46` | [The summary divides by a literal 335 per $100,000 and stops tracking the main cost-effectiveness estimates when the GiveDirectly benchmark is updated.](#summary-cea-b46-fixed-cash-benchmark) | 0 confirm, 0 refute, 0 unclear |
-| Unreviewed | none | `Main CEA!A126` | [A126 attributes the entire first benefit share to stillbirths even though the numerator values both stillbirths and miscarriages.](#main-cea-a126-miscarriages-omitted-from-label) | 0 confirm, 0 refute, 0 unclear |
+| Confirmed once | none | `Main CEA!A126` | [A126 attributes the entire first benefit share to stillbirths even though the numerator values both stillbirths and miscarriages.](#main-cea-a126-miscarriages-omitted-from-label) | 1 confirm, 0 refute, 0 unclear |
 | Unreviewed | none | `Summary CEA!A14, Summary CEA!A18` | [Both summary treatment rates are labelled as shares of women screened, but the rates refer to women who test positive.](#summary-cea-a14-positive-test-denominator) | 0 confirm, 0 refute, 0 unclear |
 
 ---
@@ -155,34 +155,9 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 > **Review (gpt-6): confirmed, high confidence.** The intervention scale-up counts already use row 41 in both success and failure branches, and row 58 explicitly ties the counterfactual scale-up duration to it. Row 37 is separately defined as the later horizon. E41 even allows grant periods to differ by country. In the post-grant comparison, changing row 37 alone currently moves only the counterfactual via row 65. The headings describe the default five plus five years and give no reason to use different end dates in the two scenarios. Replacing the duration alone in row 50 resolves this asymmetry.
 
-### treatment-effects-c20-fixed-test-performance
-
-**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Treatment effects!C20`
-
-**Claim.** C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.
-
-**Evidence.**
-
-- `Treatment effects!C20`: `=1/76.1%`
-- `Treatment effects!C46`: `value 0.522`
-- `Treatment effects!C47`: `=average(C46,100%)`
-- `Treatment effects!C30`: `=C3*C$20*C$21`
-- `Treatment effects!C20`: `=1/Assumptions!$C$46`
-- `Assumptions!C46`: `=average(C45,100%)`
-
-**Expected.** Use =1/C47 to retain the stated half-and-half mixture when C46 changes.
-
-**Explanation.** The shared D20 and D47 note defines the same average of single- and dual-test performance. C47 calculates exactly that mixture and has no readers. The earlier 17ivGP0KAT version links C20 to Assumptions!C46, which computes the same mixture. Thus the reciprocal itself is intentional, but typing its denominator bypasses the local input. All four adjusted outcome rates in C30:C33 use this one factor.
-
-**Impact basis.** Recalc with =1/C47 at published inputs leaves Main CEA!B2 at 29.04817878. With C46 set to 0.60 the average rises from 0.761 to 0.8, yet the original C20 stays at 1.314060447 and the result stays fixed. With the link at the same input, C20 is 1.25, Main CEA!B2 and Summary CEA!B52 are 27.5552182 and Main CEA!B122 rises from 977.2979858 to 1027.382902.
-
-**Proposed fix.** `Treatment effects!C20` → `=1/C47`
-
-> **Review (claude-fable-5-2): confirmed, high confidence.** C20, 'Adjustment for performance of tests used in the studies', is =1/76.1%. The 76.1% is the value of C47 on the same tab, =average(C46,100%) with C46 at 52.2%, and the note shared by D20 and D47 describes exactly that average, so C20 is the reciprocal of C47 with C47's value typed in. Nothing reads C47 (trace.py), so the input in C46 and the calculation in C47 are cut off from the model: changing C46 changes no result. The workbook this tab was adapted from (17ivGP0KAT in sources/) has the link, =1/Assumptions!$C$46 where Assumptions!C46 is =average(C45,100%), which shows the typed number is a link lost in the adaptation and not a deliberate freeze. Nothing changes today because 76.1% is what C47 returns.
-
 ### summary-cea-b46-fixed-cash-benchmark
 
-**Unreviewed** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Summary CEA!B46:C46`
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Summary CEA!B46:C46`
 
 **Claim.** The summary divides by a literal 335 per $100,000 and stops tracking the main cost-effectiveness estimates when the GiveDirectly benchmark is updated.
 
@@ -208,9 +183,36 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 
 **Proposed fix.** `Summary CEA!B46:C46` → `=(B45/B5)/('Main CEA'!C116/100000)`
 
+> **Review (claude-fable-5-2): confirmed, high confidence.** Re-derived from the snapshot. Summary CEA!B46:C46 is =(B45/B5)/(335/100000): units of value per dollar divided by a typed 335 per $100,000. Main CEA holds the same benchmark as an input, C116:D116 = 335 ('GiveDirectly units of value per 100K', note 'From GiveWell top charities cost-effectiveness analysis'), and its result row 118 is =C117/C116. Both tabs are meant to reach the same multiple: A1 of the summary calls it a simplified version of the analysis, and B46, C46 and B52 equal Main CEA!C2, D2 and B2 to every stored digit. So the same quantity is an input in one place and a number inside a formula in the other, and the second will not follow the first. Tried to refute it. (1) Is the summary meant to be free-standing? No: its costs (row 5), counterfactual value (row 42, which reads Main CEA rows 111 and 112) and moral weights (rows 34 to 37) are all links to Main CEA, so the benchmark is the exception. It does type two other inputs of its own, the 10 years in row 4 and the 0.33 in row 27; those are visible input cells with labels, whereas the 335 is buried in the result formula with no label or note, which is the worse case for drift. (2) Is there a note? None on rows 44 to 46. (3) Is the benchmark a constant the authors would never revise? It is a typed input in Main CEA with a note naming the top-charities analysis as its source, and the cited version of that analysis (sources/1Kq6iHSQFr) gives 335.45, already rounded here; GiveWell has revised this figure between versions. The category fits the task's definition of a hardcoded value that will drift, and latent is the right size: nothing changes today. The proposed formula is right, including keeping the division by 100,000 and letting the fill take column D for Cameroon.
+
+### treatment-effects-c20-fixed-test-performance
+
+**Confirmed once** · category `hardcoded-value` · impact `latent` · author confidence `high` · cells `Treatment effects!C20`
+
+**Claim.** C20 freezes the reciprocal of 76.1% instead of taking the reciprocal of the study test performance calculated in C47.
+
+**Evidence.**
+
+- `Treatment effects!C20`: `=1/76.1%`
+- `Treatment effects!C46`: `value 0.522`
+- `Treatment effects!C47`: `=average(C46,100%)`
+- `Treatment effects!C30`: `=C3*C$20*C$21`
+- `Treatment effects!C20`: `=1/Assumptions!$C$46`
+- `Assumptions!C46`: `=average(C45,100%)`
+
+**Expected.** Use =1/C47 to retain the stated half-and-half mixture when C46 changes.
+
+**Explanation.** The shared D20 and D47 note defines the same average of single- and dual-test performance. C47 calculates exactly that mixture and has no readers. The earlier 17ivGP0KAT version links C20 to Assumptions!C46, which computes the same mixture. Thus the reciprocal itself is intentional, but typing its denominator bypasses the local input. All four adjusted outcome rates in C30:C33 use this one factor.
+
+**Impact basis.** Recalc with =1/C47 at published inputs leaves Main CEA!B2 at 29.04817878. With C46 set to 0.60 the average rises from 0.761 to 0.8, yet the original C20 stays at 1.314060447 and the result stays fixed. With the link at the same input, C20 is 1.25, Main CEA!B2 and Summary CEA!B52 are 27.5552182 and Main CEA!B122 rises from 977.2979858 to 1027.382902.
+
+**Proposed fix.** `Treatment effects!C20` → `=1/C47`
+
+> **Review (claude-fable-5-2): confirmed, high confidence.** C20, 'Adjustment for performance of tests used in the studies', is =1/76.1%. The 76.1% is the value of C47 on the same tab, =average(C46,100%) with C46 at 52.2%, and the note shared by D20 and D47 describes exactly that average, so C20 is the reciprocal of C47 with C47's value typed in. Nothing reads C47 (trace.py), so the input in C46 and the calculation in C47 are cut off from the model: changing C46 changes no result. The workbook this tab was adapted from (17ivGP0KAT in sources/) has the link, =1/Assumptions!$C$46 where Assumptions!C46 is =average(C45,100%), which shows the typed number is a link lost in the adaptation and not a deliberate freeze. Nothing changes today because 76.1% is what C47 returns.
+
 ### main-cea-a126-miscarriages-omitted-from-label
 
-**Unreviewed** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Main CEA!A126`
+**Confirmed once** · category `label-mismatch` · impact `none` · author confidence `high` · cells `Main CEA!A126`
 
 **Claim.** A126 attributes the entire first benefit share to stillbirths even though the numerator values both stillbirths and miscarriages.
 
@@ -233,6 +235,8 @@ These are claims made by AI agents. "Confirmed" means agents running other model
 **Impact basis.** Only the category text changes. In recalc.py B126 remained 0.2866687847, Main CEA B2:D2 stayed 29.04817878, 30.273944 and 27.9827803, and Summary CEA B52 stayed 29.04817878.
 
 **Proposed fix.** `Main CEA!A126` → `Stillbirths and miscarriages`
+
+> **Review (claude-fable-5-2): confirmed, medium confidence.** Re-derived from the snapshot. B126 is =C83*C89/sumproduct(C$83:C$86,C$89:C$92). C83 is labelled 'Stillbirths and miscarriages averted' and is built from 'Treatment effects'!C30 ('Likelihood of maternal syphilis case resulting in stillbirth or miscarriage', 0.256 from Gomez et al. before adjustment) and C36 ('Treatment effectiveness (in reducing stillbirth or miscarriage)'); C89 is 'Units of value - averting stillbirth or miscarriage'. Nothing between those rows and B126 separates the two outcomes, so the 28.7% is the share from stillbirths and miscarriages together, and the label 'Stillbirths' names only one of them. The other three labels in the block (A127 'Neonatal deaths', A128 'Congenital syphilis', A129 'Low birth weight') match their rows 84 to 86 in full, and everywhere else the workbook is careful to name both outcomes (Main CEA rows 83, 89 and 120; Summary CEA rows 28, 34 and 48; Treatment effects rows 3, 9, 30, 36 and the note on C9), so the short label is the odd one out and not a house abbreviation. Looked for an innocent explanation: there is no note on A125:A129, and no cell that gives stillbirths alone. My reservation, and why the confidence is medium and not high, is about weight, not fact: this is a 'For reference' block that no formula reads, and a reader who looks two rows of labels up finds the full wording, so it sits close to the line the task draws at merely imprecise labels. I confirm it because a reader of the block alone would take 29% of the benefit to come from stillbirths, and the model gives no way to tell how much of it is miscarriages. Impact none, as filed, and the proposed label is the one I would use. Not part of this finding, noted for whoever reads it: B126:B129 sit in the 'Overall' column but read Zambia's column C only. The shares are the same for Cameroon today (the same treatment effects, and the factor 1+C82 and the count in row 76 cancel), so no number is affected unless the typed weights in C89:C92 and D89:D92 are made to differ.
 
 ### summary-cea-a14-positive-test-denominator
 
