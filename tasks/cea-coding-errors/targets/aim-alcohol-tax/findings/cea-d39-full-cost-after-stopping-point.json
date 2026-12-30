@@ -1,0 +1,65 @@
+{
+  "id": "cea-d39-full-cost-after-stopping-point",
+  "snapshot": "5e8d24a32543",
+  "unit": "dalys-r0001-r0051",
+  "category": "inconsistent-formula",
+  "cells": [
+    "CEA!D39:BN39"
+  ],
+  "claim": "In the charity cost row of the CEA tab only C39 uses the reduced ongoing cost (E4) for the years after the stopping point; D39:BN39 hold an older formula that uses the full ongoing cost (E3), so the 'Reduced ongoing charity costs' input never reaches the result, whereas 'CEA point estimate' and 'CEA with counterfactuals' use the reduced cost in every column.",
+  "evidence": [
+    {
+      "cell": "CEA!A4",
+      "value": "Reduced ongoing charity costs"
+    },
+    {
+      "cell": "CEA!C39",
+      "formula": "=if(isnumber(C38), if(C38<=round($E$6,0), $E$3, if(and(round(C38>=$E$6,0), round(C38<=$E$5,0)), $E$4*$E$14*$E$22, 0)))"
+    },
+    {
+      "cell": "CEA!D39",
+      "formula": "=if(isnumber(D38), if(D38<=round($E$6,0), $E$3, if(and(D38>$E$6, D38<=$E$5), $E$3*$E$14*$E$22, 0)))"
+    },
+    {
+      "cell": "CEA!BN39",
+      "formula": "=if(isnumber(BN38), if(BN38<=round($E$6,0), $E$3, if(and(BN38>$E$6, BN38<=$E$5), $E$3*$E$14*$E$22, 0)))"
+    },
+    {
+      "cell": "CEA point estimate!C39",
+      "formula": "=if(isnumber(C38), if(C38<=round($B$6,0), $B$3, if(and(round(C38>=$B$6,0), round(C38<=$B$5,0)), $B$4*$B$14*$B$22, 0)))"
+    },
+    {
+      "cell": "CEA point estimate!D39",
+      "formula": "=if(isnumber(D38), if(D38<=round($B$6,0), $B$3, if(and(round(D38>=$B$6,0), round(D38<=$B$5,0)), $B$4*$B$14*$B$22, 0)))"
+    },
+    {
+      "cell": "CEA!E4",
+      "value": 137332.4428
+    },
+    {
+      "cell": "CEA!E3",
+      "value": 290909.928
+    },
+    {
+      "cell": "CEA!E6",
+      "value": 4.349386046
+    }
+  ],
+  "expected": "D39:BN39 should hold the formula of C39 filled across, so that the years between the stopping point and the end of the charity's operation cost the reduced amount in E4 times the counterfactual share and the probability of success.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!D39:BN39",
+      "formula": "=if(isnumber(D38), if(D38<=round($E$6,0), $E$3, if(and(round(D38>=$E$6,0), round(D38<=$E$5,0)), $E$4*$E$14*$E$22, 0)))"
+    }
+  ],
+  "explanation": "Row 4 of each model tab is 'Reduced ongoing charity costs', described as 'Reduced costs at 50% of the normal ongoing costs, roughly aligned with point at which policy is introduced'; in the CEA tab it has its own minimum, maximum and random draw (E4). Row 39 is the yearly charity cost. In 'CEA point estimate' and 'CEA with counterfactuals' every column from C on uses one formula: the full ongoing cost up to the stopping point, then the reduced cost times counterfactual impact and probability of success until the charity stops. In the CEA tab the row has two formulas. C39 is that same formula, written with $E$4. D39:BN39 are a different one, with the test written as and(D38>$E$6, D38<=$E$5) and the cost as $E$3*$E$14*$E$22: the full ongoing cost. C39 is year 2, which is before the stopping point in practically every draw (E6 is drawn around 5), so its reduced-cost branch is never used, and trace.py shows C39 is the only cell that reads E4. The drawn reduced cost therefore affects nothing, and years 5 to 10 are costed at 290909.9 x E14 x E22 = 7239.76 a year where the other two tabs' formula gives 137332.4 x E14 x E22 = 3417.74. The pattern says how it happened: the formula was rewritten in C39 (it matches the point estimate's character for character apart from the column letter) and not filled across. The publisher's lead paint model on the same template uses the reduced cost in every column of its charity cost row. Innocent reading considered: that the uncertainty version deliberately keeps full costs. Then C39 would not differ from its neighbours, and the tab would not draw a random value for an input it does not use. The note on A39 speaks of 'the ongoing charity costs in expectation' in all three tabs, including the two whose formulas use the reduced cost, so it does not separate them. These cells are outside my unit; I reached them by following the unit's results through the CEA tab's timeline.",
+  "impact": {
+    "size": "moderate",
+    "basis": "Size is measured on CEA!B51, the cell the README says to watch for formulas of this tab; the headline cells CEA!B62:B65 read stored results and do not move. recalc.py with C39's formula filled across D39:BN39, on the draw stored in the export: CEA!G39:K39 7239.761814 -> 3417.738893 each, B49 1037423.247 -> 1014491.11 (-2.21%), B51 430.6897855 -> 440.4253439 (+2.26%). The effect on a properly discounted ratio that includes government costs would be of the same order."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

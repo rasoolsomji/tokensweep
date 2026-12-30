@@ -1,0 +1,98 @@
+{
+  "id": "cea-b46-outputs-not-discounted",
+  "snapshot": "5e8d24a32543",
+  "unit": "dalys-r0001-r0051",
+  "category": "inconsistent-formula",
+  "cells": [
+    "CEA!B46:B47",
+    "CEA!B49"
+  ],
+  "claim": "The current-draw outputs of the CEA tab are labelled 'Discounted health benefit', 'Discounted income benefit' and 'Discounted costs' but are plain sums of the yearly rows, and the cost sum leaves out the government cost row; the same cells in 'CEA point estimate' discount with NPV and add government costs.",
+  "evidence": [
+    {
+      "cell": "CEA!A46",
+      "value": "Discounted health benefit"
+    },
+    {
+      "cell": "CEA!B46",
+      "formula": "=SUM(42:42)"
+    },
+    {
+      "cell": "CEA!A47",
+      "value": "Discounted income benefit"
+    },
+    {
+      "cell": "CEA!B47",
+      "formula": "=SUM(43:43)"
+    },
+    {
+      "cell": "CEA!A49",
+      "value": "Discounted costs"
+    },
+    {
+      "cell": "CEA!B49",
+      "formula": "=SUM(B39:BN39)"
+    },
+    {
+      "cell": "CEA!A40",
+      "value": "Government costs"
+    },
+    {
+      "cell": "CEA!A12",
+      "value": "Discount rate"
+    },
+    {
+      "cell": "CEA!E12",
+      "value": 0.05651844566
+    },
+    {
+      "cell": "CEA point estimate!A46",
+      "value": "Discounted health benefit"
+    },
+    {
+      "cell": "CEA point estimate!B46",
+      "formula": "=npv($B$12, 42:42)"
+    },
+    {
+      "cell": "CEA point estimate!B47",
+      "formula": "=npv($B$12, 43:43)"
+    },
+    {
+      "cell": "CEA point estimate!B49",
+      "formula": "=npv($B$12, 39:39)+npv($B$12, 40:40)"
+    },
+    {
+      "cell": "CEA!B51",
+      "formula": "=B48/B49"
+    },
+    {
+      "cell": "CEA!B54",
+      "formula": "=B49/(B48/(B26*B35))"
+    }
+  ],
+  "expected": "CEA!B46, B47 and B49 should discount rows 42, 43, 39 and 40 at the drawn discount rate in E12, as rows 46, 47 and 49 of 'CEA point estimate' do at B12, with the government cost row included in the costs.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B46",
+      "formula": "=npv($E$12, 42:42)"
+    },
+    {
+      "cell": "CEA!B47",
+      "formula": "=npv($E$12, 43:43)"
+    },
+    {
+      "cell": "CEA!B49",
+      "formula": "=npv($E$12, 39:39)+npv($E$12, 40:40)"
+    }
+  ],
+  "explanation": "The CEA tab and 'CEA point estimate' share a layout row for row down to row 51 (the README says so, and I compared the inputs of the two tabs cell by cell). Rows 39 to 43 are the yearly charity costs, government costs, DALYs, health benefit and economic benefit; none of them discounts. In the point estimate the outputs then discount: B46 =npv($B$12, 42:42), B47 =npv($B$12, 43:43), B49 =npv($B$12, 39:39)+npv($B$12, 40:40). In the CEA tab the cells with the same labels are =SUM(42:42), =SUM(43:43) and =SUM(B39:BN39). Two things follow. First, nothing is discounted although every label says 'Discounted': in the draw stored in the export the benefits arrive in years 20 to 40, so summing them without discounting gives more than five times the discounted figure at the drawn rate of 5.65%. Second, the costs are the charity's only: row 40, 'Government costs', is computed in all 65 columns and then read by no cell in the workbook, and the drawn discount rate E12 is likewise read by nothing. The result shows in the tab itself: B51, the benefit-cost ratio of the current draw, is 430.7, next to 91.7 in B62 from the stored results and 111.9 in the point estimate. Checked for an innocent reading: (1) that discounting happens elsewhere for this block. It does not: rows 41 to 43 hold no discount term and no other cell reads E12. In the publisher's lead paint model on the same template, discounting is done by the 'Non-trial' row of the Uncertainty analysis tab (=npv(CEA!$E$12, ...)), and that workbook's CEA tab has no block of this kind; in this workbook that row is typed numbers (filed separately as uncertainty-analysis-b3-trials-all-identical), so no formula anywhere discounts the CEA tab's rows. (2) That the block is meant as undiscounted totals. Its labels are the same as rows 57 to 65 and as the point estimate's, and B54 turns B48 and B49 into a cost per DALY-equivalent as B65 does. (3) That government costs are left out on purpose. The note on A40 describes them as part of the model, the point estimate and the counterfactuals tab both add them, and here they are computed and dropped. These cells are outside my unit; I reached them by following DALYs!I48 through CEA!B29 to the outputs. The headline cells CEA!B57:B65 read stored results and are not changed by this, but if the simulation is re-run from this block, or anyone reads rows 46 to 54, the figures are several times too favourable.",
+  "impact": {
+    "size": "large",
+    "basis": "Size is measured on CEA!B51, the cell the README says to watch for formulas of this tab; the headline cells CEA!B62:B65 read stored results and do not move. recalc.py with the three proposed formulas, on the draw stored in the export: CEA!B46 375815402.5 -> 72472092.9 (-80.7%), B47 70992193.37 -> 13690106.36 (-80.7%), B49 1037423.247 -> 1489607.941 (+43.6%), B51 430.6897855 -> 57.84219919 (-86.6%), B54 25.47819885 -> 189.7092461. Adding the government cost row alone, still undiscounted (B49 =SUM(B39:BN39)+SUM(B40:BN40)): B49 1037423.247 -> 2425344.245, B51 430.6897855 -> 184.2244031 (-57.2%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "cea-with-counterfactuals-b32-delay-typed-20",
+  "snapshot": "5e8d24a32543",
+  "unit": "dalys-r0001-r0051",
+  "category": "hardcoded-value",
+  "cells": [
+    "CEA with counterfactuals!B32",
+    "CEA with counterfactuals!B14",
+    "CEA with counterfactuals!C42:BN42"
+  ],
+  "claim": "'CEA with counterfactuals' types its two timing inputs where the other two model tabs compute or agree on different values: B32, years until benefits are felt, is a typed 20 where CEA and 'CEA point estimate' compute 17.7 from the DALYs and Economic impacts tabs, and B14, time taken to introduce regulation, is 8 against its own description ('Assume this will take 7 years') and the 7 in both other tabs.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!B32",
+      "value": 20
+    },
+    {
+      "cell": "CEA with counterfactuals!C32",
+      "value": "Average based on estimates of proportion of immediate vs. delayed health and economic benefits"
+    },
+    {
+      "cell": "CEA point estimate!B28",
+      "formula": "=B10*((DALYs!D50+'Economic impacts'!B53)/2)+(B10+15)*((DALYs!D51+'Economic impacts'!B54)/2)"
+    },
+    {
+      "cell": "CEA point estimate!B28",
+      "value": 17.7419354
+    },
+    {
+      "cell": "CEA!B28",
+      "formula": "=B10*((DALYs!D50+'Economic impacts'!B53)/2)+(B10+15)*((DALYs!D51+'Economic impacts'!B54)/2)"
+    },
+    {
+      "cell": "CEA with counterfactuals!B14",
+      "value": 8
+    },
+    {
+      "cell": "CEA with counterfactuals!C14",
+      "value": "Assume this will take 7 years, see main report for full explanation"
+    },
+    {
+      "cell": "CEA point estimate!B10",
+      "value": 7
+    },
+    {
+      "cell": "CEA!B10",
+      "value": 7
+    },
+    {
+      "cell": "CEA with counterfactuals!C42",
+      "formula": "=if(B42+1<=$B$17+$B$32, B42+1, \"-\")"
+    },
+    {
+      "cell": "CEA point estimate!C38",
+      "formula": "=if(B38+1<=round($B$13+$B$28,0), B38+1, \"-\")"
+    },
+    {
+      "cell": "DALYs!D50",
+      "value": 0.1801602478
+    },
+    {
+      "cell": "CEA with counterfactuals!B57",
+      "value": 49.69088688
+    },
+    {
+      "cell": "CEA with counterfactuals!B58",
+      "value": 220.8292242
+    }
+  ],
+  "expected": "B14 should be 7, as its description and the other two tabs say; B32 should be the formula of 'CEA point estimate'!B28 written for this tab's rows; and the year row should round the horizon as the point estimate's does, so that a fractional delay does not cut a year off.",
+  "proposed_fix": [
+    {
+      "cell": "CEA with counterfactuals!B14",
+      "value": 7
+    },
+    {
+      "cell": "CEA with counterfactuals!B32",
+      "formula": "=B14*((DALYs!D50+'Economic impacts'!B53)/2)+(B14+15)*((DALYs!D51+'Economic impacts'!B54)/2)"
+    },
+    {
+      "cell": "CEA with counterfactuals!C42:BN42",
+      "formula": "=if(B42+1<=round($B$17+$B$32,0), B42+1, \"-\")"
+    }
+  ],
+  "explanation": "The overview describes this tab as the point estimate 'including input values for cofounder and fundraising counterfactuals': the same model on the same central values, with rows 5 to 8 added. I compared every input of the two tabs (row r of the point estimate against row r+4 here). All of them agree except two. (1) Row 32, 'Years until benefits will be felt'. Its description is word for word the one in the other tabs, 'Average based on estimates of proportion of immediate vs. delayed health and economic benefits', and in CEA and the point estimate the cell is that average: the time to regulation weighted by the immediate shares (DALYs!D50, 'Economic impacts'!B53) plus that time plus 15 years weighted by the delayed shares, 17.74. Here it is a typed 20, and DALYs!D50:D51 and 'Economic impacts'!B53:B54 are not read by this tab at all. No reading of the formula gives 20: with this tab's own B14 of 8 it gives 18.74. (2) Row 14, 'Time taken to introduce regulation', is 8, while its own description says 7 years and both other tabs hold 7. As the tab stands, B14 changes nothing (it only feeds B15, the year government costs begin, and 4 and 3.5 both round to 4), so the whole numeric effect comes from row 32: benefits start in year 21 here against year 19 in the point estimate. With both inputs brought into line, the year row has to round as the point estimate's does (C42 tests B42+1<=$B$17+$B$32 with no ROUND, so a horizon of 37.74 would stop at year 37 where the point estimate runs to 38). With all three changes this tab's discounted health and income benefits equal the point estimate's to every digit (162705562.6 and 49473175.37, against 'CEA point estimate'!B46:B47), which is the strongest sign that the tab is meant to be the same model: the only remaining difference between the two tabs is then the counterfactual rows. Innocent explanation considered: a deliberately more cautious timing for the counterfactual version. Nothing in the tab says so, the two descriptions are the unedited ones (one of them contradicting its value), and the counterfactual adjustments are in their own rows. The likelier story is that this tab was copied from an earlier state of the model and these two cells were not updated. These cells are outside my unit; I reached row 32 by listing what reads DALYs!D50:D51, the unit's results, and finding that this tab does not.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py on 'CEA with counterfactuals', which the README lists among the output cells. All three changes (B14 = 7, B32 as the formula, C42:BN42 with ROUND): B32 20 -> 17.7419354, B51 158354512.6 -> 162705562.6, B52 48150170.44 -> 49473175.37, B54 94261410.65 -> 99935465.58, B57 49.69088688 -> 52.68202418 (+6.02%), B58 220.8292242 -> 208.2911614 (-5.68%); B55 unchanged at 1896955.691. Without the ROUND in row 42 the last year is cut off and the same two input changes give B57 -> 47.78003352 (-3.85%). B32 as the formula with B14 left at 8: B32 -> 18.7419354, B57 -> 46.34031867. B14 = 7 alone: B15 4 -> 3.5 and no result changes. The reverse check: 'CEA point estimate'!B28 set to 20 gives its B46 162705562.6 -> 158354512.6 and B47 49473175.37 -> 48150170.44, which are this tab's B51 and B52 as they stand."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

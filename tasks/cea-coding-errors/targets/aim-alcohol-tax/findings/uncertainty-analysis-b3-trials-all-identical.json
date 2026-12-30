@@ -1,0 +1,110 @@
+{
+  "id": "uncertainty-analysis-b3-trials-all-identical",
+  "snapshot": "5e8d24a32543",
+  "unit": "dalys-r0001-r0051",
+  "category": "stale-value",
+  "cells": [
+    "Uncertainty analysis!B2:F2",
+    "Uncertainty analysis!B3:F1002"
+  ],
+  "claim": "All 1,000 stored trials in 'Uncertainty analysis'!B3:F1002 hold the same five numbers as the typed 'Non-trial' row 2, so the mean in row 1003 is a single draw, the standard deviation is 0, and the upper and lower credible bounds that CEA!B63:B64 report both equal the mean (91.7).",
+  "evidence": [
+    {
+      "cell": "Uncertainty analysis!A2",
+      "value": "Non-trial"
+    },
+    {
+      "cell": "Uncertainty analysis!B2",
+      "value": 140641818.042692
+    },
+    {
+      "cell": "Uncertainty analysis!B3",
+      "value": 140641818.042692
+    },
+    {
+      "cell": "Uncertainty analysis!B1002",
+      "value": 140641818.042692
+    },
+    {
+      "cell": "Uncertainty analysis!F3",
+      "value": 91.7379868791823
+    },
+    {
+      "cell": "Uncertainty analysis!F1002",
+      "value": 91.7379868791823
+    },
+    {
+      "cell": "Uncertainty analysis!F1004",
+      "formula": "=stdev(F3:F1002)"
+    },
+    {
+      "cell": "Uncertainty analysis!F1004",
+      "value": 0
+    },
+    {
+      "cell": "Uncertainty analysis!F1005",
+      "formula": "=percentile(F$3:F$1002, 0.95)"
+    },
+    {
+      "cell": "Uncertainty analysis!F1006",
+      "formula": "=percentile(F$3:F$1002, 0.05)"
+    },
+    {
+      "cell": "CEA!B62",
+      "formula": "='Uncertainty analysis'!F1003"
+    },
+    {
+      "cell": "CEA!B63",
+      "formula": "='Uncertainty analysis'!F1005"
+    },
+    {
+      "cell": "CEA!B63",
+      "value": 91.73798688
+    },
+    {
+      "cell": "CEA!B64",
+      "value": 91.73798688
+    },
+    {
+      "cell": "CEA!E12",
+      "formula": "=NORMINV(rand(), $B12, (($D12-$C12)/(1.96*2)))"
+    },
+    {
+      "cell": "Uncertainty analysis!H6",
+      "value": "NOTE: To run model, click on cell B3, then click 'Run' or 'ctrl+alt+shift+9'"
+    }
+  ],
+  "expected": "Row 2 ('Non-trial') should hold formulas that work out the discounted results of the current random draw in the CEA tab, and rows 3 to 1002 should hold 1,000 different results of running it, so that rows 1003 to 1006 and CEA!B57:B65 report a mean and an interval.",
+  "proposed_fix": [
+    {
+      "cell": "Uncertainty analysis!B2",
+      "formula": "=npv(CEA!$E$12, CEA!$42:$42)"
+    },
+    {
+      "cell": "Uncertainty analysis!C2",
+      "formula": "=npv(CEA!$E$12, CEA!$43:$43)"
+    },
+    {
+      "cell": "Uncertainty analysis!D2",
+      "formula": "=B2+C2"
+    },
+    {
+      "cell": "Uncertainty analysis!E2",
+      "formula": "=npv(CEA!$E$12, CEA!$39:$39)+npv(CEA!$E$12, CEA!$40:$40)"
+    },
+    {
+      "cell": "Uncertainty analysis!F2",
+      "formula": "=D2/E2"
+    }
+  ],
+  "explanation": "The overview calls this tab 'the sheet to run the uncertainty analysis, and the results of each simulation', and the note on CEA!A45 says the CEA outputs are 'calculated as averages of all trials'. I read the tab's cells file by script: rows 3 to 1002, columns B to F, contain exactly one distinct row of values, 140641818.04, 58183271.96, 198825090.00, 2167314.73 and 91.7380, repeated 1,000 times, and none of those cells is a formula. Row 2, labelled 'Non-trial', holds the same five numbers, also typed. So row 1003 averages 1,000 copies of one number, row 1004 is 0 in every column, and the 95th and 5th percentiles in rows 1005 and 1006 equal the mean. CEA!B62, B63 and B64, the benefit-cost ratio and its 'credible interval upper' and 'lower', therefore all show 91.74; the README of this target names CEA!B62:B65 as the headline figures with uncertainty. The cause is visible by comparing with the publisher's lead paint model on the same template (the target aim-lead-paint in this repository; I cannot quote it as evidence here because it is not under this target's sources). There, row 2 of the same tab is live: B2 is =npv(CEA!$E$12, CEA!$49:$49), C2 the same for the economic benefit row, D2 =B2+C2, E2 =npv(CEA!$E$12, CEA!$38:$38)+npv(CEA!$E$12, CEA!$39:$39) and F2 =D2/E2, and rows 3 to 1002 hold 1,000 different stored results with a standard deviation of 63. In this workbook row 2 has been overwritten with numbers, so whatever the 'Run' button copies into each trial row is the same every time. Two loose ends in the CEA tab confirm that row 2 used to be those formulas: the random draw of the discount rate, CEA!E12, and the government cost row, CEA row 40, are read by no cell anywhere in the workbook, which is exactly what one gets if the only formulas that read them (the row 2 equivalents) were replaced by values. The stored row cannot be reproduced from the workbook as it stands: with row 2 restored as in the proposed fix (rows 42, 43, 39 and 40 are this workbook's benefit and cost rows), the draw frozen in the export gives a ratio of 57.8, and the central values in 'CEA point estimate' give 111.9. Innocent explanations considered: (1) an artefact of the export. The export keeps typed numbers as they are, and the sister workbook exported the same way has varied trials and formulas in row 2. (2) The sheet was deliberately left in a reset state for readers to run themselves. The tab has a 'Reset' note (H11), but CEA!B57:B65 are presented as the model's results, and a published interval of zero width is not something the authors can have meant. I have not checked what the report quotes.",
+  "impact": {
+    "size": "unknown",
+    "basis": "The draws use NORMINV(rand(), ...), which recalc.py does not run, so the true mean and interval cannot be recomputed. What can be shown: 'Uncertainty analysis'!F1004 = 0 and F1005 = F1006 = F1003 = 91.73798688, so CEA!B62, B63 and B64 are all 91.73798688. With row 2 restored (recalc.py, --set of the five proposed formulas) the one draw stored in the export gives 'Uncertainty analysis'!B2 140641818 -> 72472092.9, C2 58183271.96 -> 13690106.36, E2 2167314.727 -> 1489607.941, F2 91.73798688 -> 57.84219919; CEA!B62:B64 stay at 91.73798688 because they read the stored trials, which only a re-run would replace. For comparison the central-value model gives 'CEA point estimate'!B51 = 111.8522373."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

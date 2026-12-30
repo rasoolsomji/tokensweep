@@ -1,0 +1,77 @@
+{
+  "unit": "dalys-r0001-r0051",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "Read every row of the unit. Rows 2 to 47: checked by script that each row carries the same measure, location, sex, age, risk, metric and year, that no cause appears twice, that every value in column I is a number (none stored as text), that upper >= value >= lower in every row, and that each J cell divides its own row by the anchored total; recomputed the total (12,390,193.68 = I48) and the shares. Row 48: the sum covers I2:I47 and J2:J47, first to last data row. Row 50: classified all 46 causes by hand as injury or not, and compared with the 23 terms of D50: the formula takes every transport, unintentional injury, self-harm and violence row and nothing else, and my recomputation gives 0.18016, the stored value. Row 51 is its complement. Then followed the unit's three results downstream with trace.py: I48 to CEA!B29 (the point estimate and the counterfactuals tab type 12390194, the same figure rounded), D50 and D51 to row 28 of CEA and of CEA point estimate. From there I compared the inputs of the three model tabs cell by cell (which is how the typed 20 and 8 in the counterfactuals tab came up), read the timeline and output formulas of all three tabs side by side, read the Uncertainty analysis tab's cells by script, and compared the CEA tab and the Uncertainty analysis tab with the same tabs of the publisher's lead paint model (target aim-lead-paint), which is on the same template. Measured each finding with recalc.py. unit.py --leads showed no leads or findings for these rows, and the target had no records at all when I started.",
+  "not_checked": "The pasted GBD figures themselves: the GBD results tool is a website and not in sources/, so I could not check the 46 values or whether the list of causes is complete (see leads_dismissed). The four findings concern cells in other units (CEA rows 39 and 46 to 49, CEA with counterfactuals rows 14, 32 and 42, Uncertainty analysis rows 2 to 1002); I examined those cells closely but did not audit the rest of those units, and I did not audit Economic impacts or Africa excise taxes beyond reading the cells that row 28 uses.",
+  "findings": [
+    "uncertainty-analysis-b3-trials-all-identical",
+    "cea-b46-outputs-not-discounted",
+    "cea-d39-full-cost-after-stopping-point",
+    "cea-with-counterfactuals-b32-delay-typed-20"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "DALYs!H2:H47, DALYs!K2:L47",
+      "suspicion": "Mechanical lead: the year and the upper and lower bounds are read by no formula.",
+      "why_dismissed": "They are columns of the pasted GBD table kept for reference. The CEA tab builds its own range for total DALYs (B29 plus or minus a third) and does not use the GBD bounds, which is a modelling choice."
+    },
+    {
+      "cells": "DALYs!J48",
+      "suspicion": "Mechanical lead: the total of the shares is read by nothing.",
+      "why_dismissed": "A check total that equals 1, as it should."
+    },
+    {
+      "cells": "DALYs!D50",
+      "suspicion": "The list of immediate causes is 23 cell references typed by hand, so a cause could have been missed or wrongly included.",
+      "why_dismissed": "I classified all 46 rows: the 23 referenced rows are exactly the injury, self-harm and violence causes, and none of the 23 disease rows is included. Treating alcohol use disorders (row 9) as delayed is a judgement, not a slip."
+    },
+    {
+      "cells": "DALYs!E2:E47",
+      "suspicion": "The pasted list may be missing causes that GBD 2017 attributes to alcohol: it has 'Unintentional firearm injuries' but no 'Other exposure to mechanical forces', and no foreign-body causes, so the total in I48 and the immediate share in D50 could both be slightly low.",
+      "why_dismissed": "I could not settle it: the GBD results are not in sources/ and I am not certain which injury causes GBD 2017 pairs with alcohol at this level of detail. Left for a person with access to the GBD results tool; if causes are missing the effect is probably small, since the listed minor injury causes are each well under 1% of the total."
+    },
+    {
+      "cells": "DALYs!I14",
+      "suspicion": "Ischemic heart disease is negative (-195,451), which lowers the total and the shares.",
+      "why_dismissed": "GBD 2017 estimates a net protective effect of alcohol for this cause; its upper bound is positive and its lower bound negative, consistent with a pasted estimate, and including it is the publisher's choice."
+    },
+    {
+      "cells": "CEA point estimate!B29, CEA with counterfactuals!B33",
+      "suspicion": "Total DALYs are typed (12390194) where CEA!B29 links to DALYs!I48 (12390193.68).",
+      "why_dismissed": "The typed figure is the linked one rounded to a whole number, a difference of 0.000003%, below the task's threshold. The README says each of the three tabs has its own typed copy of the inputs."
+    },
+    {
+      "cells": "CEA!B28, CEA point estimate!B28",
+      "suspicion": "One delay (17.7 years) is applied to all benefits, built as an average of the immediate and delayed shares of health and economic effects, instead of letting 18% of the health benefit start at once.",
+      "why_dismissed": "That is what the description says the cell is; a modelling simplification, not a slip."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA!C38:BN38",
+      "note": "The year row tests B38+1<=$E$13+$E$28 with no ROUND, while 'CEA point estimate'!C38 rounds the horizon (and so does the lead paint model's CEA tab). With fractional draws the number of benefit years then depends on the fractions (floor of the sum, against round of E28 for the first year). Probably the same un-updated formula as in 'CEA with counterfactuals'!C42, which I filed; I did not measure it here."
+    },
+    {
+      "cells": "CEA!A42, CEA point estimate!A42, CEA with counterfactuals!A47",
+      "note": "The notes say a DALY is 'equivalent to three times per capita income' while row 35 is 2.8 and the notes on the cost per DALY rows say 2.8. Possibly just rounding in the wording; not filed."
+    },
+    {
+      "cells": "CEA!B52:B53",
+      "note": "'Credible interval upper' and 'lower' in the current-draw block are empty. Harmless if the block is only a scratch copy of the layout, but see the finding cea-b46-outputs-not-discounted on the same block."
+    },
+    {
+      "cells": "CEA point estimate!C39:BN39",
+      "note": "The test for the reduced-cost years is written and(round(C38>=$B$6,0), round(C38<=$B$5,0)): ROUND is applied to the comparisons, not to the inputs. It gives the intended answer for whole-number inputs, but with the fractional draws in the CEA tab (if the formula is filled across there as I propose) the stopping year and last year are not rounded as the first branch's round($E$6,0) is. Worth a look by whoever audits those rows."
+    },
+    {
+      "cells": "Economic impacts!F44:F49, Economic impacts!B53",
+      "note": "B53 (38.8% of economic effects felt now) is a SUMPRODUCT of shares with typed 0/1 flags in column F. I used the result but did not check the flags or the shares."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the unit itself is clean, and all four findings are in other units that nobody has audited yet. I reached them by following what reads the unit's results, filed them under my unit id as TASK.md says, and expect whoever audits those units to find them again. Impact sizes: for the two findings in the CEA tab the headline cells (CEA!B62:B65) read stored results and cannot move, yet numbers in the workbook are wrong today, so neither 'latent' nor 'none' fits; I sized them on CEA!B51, the cell the target's README says to watch, and said so in each basis. TASK.md could say which size to use when a wrong number is not one of the named output cells. Evidence can quote only this target's sources/, so the comparison with the sister model on the same template (aim-lead-paint, a target of its own) is described in words in two findings and could not be validated; allowing an evidence item to name another target would help for publishers who reuse a template. The README of this target says of the Uncertainty analysis units that 'there is little in them to check'; the stored trials are all identical, which a note there would help the next agent see.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
