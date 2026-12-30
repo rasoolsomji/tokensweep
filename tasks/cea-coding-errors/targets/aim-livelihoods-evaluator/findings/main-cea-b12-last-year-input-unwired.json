@@ -1,0 +1,108 @@
+{
+  "id": "main-cea-b12-last-year-input-unwired",
+  "snapshot": "4a178bb48b39",
+  "unit": "main-cea-r0001-r0058",
+  "category": "other",
+  "cells": [
+    "Main CEA!B12",
+    "Main CEA!C52:G58",
+    "Main CEA - Alt Data!B12",
+    "Main CEA - Alt Data!C74:E80"
+  ],
+  "claim": "The input 'Last year charity runs if unsuccessful' (B12 = 3, in both CEA tabs) is read by no formula: the unsuccessful scenario in rows 52 to 58 is laid out by hand as formulas in the first three year columns and typed zeros in years 4 and 5 (formulas in C:E and nothing after them in the Alt Data tab), so changing the input changes nothing.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A12",
+      "value": "Last year charity runs if unsuccessful"
+    },
+    {
+      "cell": "Main CEA!B12",
+      "value": 3
+    },
+    {
+      "cell": "Main CEA!C52",
+      "formula": "=VLOOKUP(C43,$A$19:$B$23,2)"
+    },
+    {
+      "cell": "Main CEA!E52",
+      "formula": "=VLOOKUP(E43,$A$19:$B$23,2)"
+    },
+    {
+      "cell": "Main CEA!F52",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!G52",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!C53",
+      "formula": "=VLOOKUP(C43,$A$36:$B$40,2)*$B$13"
+    },
+    {
+      "cell": "Main CEA!F53",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!F56",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!B69",
+      "formula": "=NPV($B$7,$44:$44)*$B$11+ NPV($B$7,$52:$52)*(1-$B$11)"
+    },
+    {
+      "cell": "Main CEA!B70",
+      "formula": "=NPV($B$7,$48:$48)*B11+ NPV($B$7,$56:$56)*(1-B11)"
+    },
+    {
+      "cell": "Main CEA - Alt Data!B12",
+      "value": 3
+    },
+    {
+      "cell": "Main CEA - Alt Data!C74",
+      "formula": "=VLOOKUP(C65,$A$19:$B$34,2)"
+    }
+  ],
+  "expected": "Rows 52 to 58 (rows 74 to 80 in the Alt Data tab) should test each year column against B12, so that the unsuccessful charity's costs and money moved run through the year the input names and are zero after it.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!C52:G52",
+      "formula": "=IF(C$43<=$B$12,VLOOKUP(C$43,$A$19:$B$23,2),0)"
+    },
+    {
+      "cell": "Main CEA!C53:G53",
+      "formula": "=IF(C$43<=$B$12,VLOOKUP(C$43,$A$36:$B$40,2)*$B$13,0)"
+    },
+    {
+      "cell": "Main CEA!C54:G54",
+      "formula": "=C53*$B$34"
+    },
+    {
+      "cell": "Main CEA!C55:G55",
+      "formula": "=C53-C54"
+    },
+    {
+      "cell": "Main CEA!C56:G56",
+      "formula": "=SUM(C57:C58)"
+    },
+    {
+      "cell": "Main CEA!C57:G57",
+      "formula": "=C54*$B$29"
+    },
+    {
+      "cell": "Main CEA!C58:G58",
+      "formula": "=C55*($B$29-$B$27)"
+    }
+  ],
+  "explanation": "The Tractability block of Main CEA holds three inputs: the probability of success (B11), 'Last year charity runs if unsuccessful' (B12 = 3 years, 'Subjective assumption') and the share of money moved if unsuccessful (B13). B11 is read by the expected results in rows 68 to 73 and B13 by row 53. trace.py shows B12 is read by 0 cells. The assumption it states is instead built into the layout of the timeline: in rows 52 to 58 the columns for years 1 to 3 (C:E) hold formulas and the columns for years 4 and 5 (F:G) hold a typed 0 in all seven rows. So the model agrees with the input only because both say 3; a user who revises B12, which is offered as an input beside two inputs that do work, sees no change in any result. The expected results depend on it materially, because B69 and B70 take the NPV of rows 52 and 56 with weight 1-B11 (44%). The Alt Data tab has its own typed copy of B12 and the same hand layout (formulas in C74:E80 only, nothing in F:R), so the same holds there. This is the same construction as the timing inputs in other AIM models, where a year count is typed as an input but the yearly rows are filled by hand. Innocent explanation considered: that B12 is meant only as a description of the layout. It sits in the Value column of the assumptions table with a unit ('years') and a source ('Subjective assumption') exactly like B13, and nothing marks it as not being live. I also checked that the proposed formulas reproduce the stored values when B12 stays at 3, so the correction changes no number today. In recalc.py I used exact-match lookups (a fourth argument FALSE) because the tool does not support the approximate VLOOKUP the sheet uses; the years 1 to 5 are all present in the lookup tables, so the two give the same values.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. As written, Main CEA!B12 set to 2: B69:B73 unchanged (B73 stays 44.85134471). With rows 52 to 58 replaced by the proposed formulas (lookups written with exact match for the tool) and B12 left at 3: B69 1689204.151, B70 94155.71382 and B73 44.85134471 all unchanged. With the correction and B12 = 2: E52 580595.4008 -> 0, B69 1689204.151 -> 1460742.843 (-13.5%), B70 94155.71382 -> 91727.40099 (-2.58%), B73 44.85134471 -> 39.81206345 (-11.2%). With the correction and B12 = 4: F52 0 -> 739634.3816, B69 -> 1969052.544 (+16.6%), B73 -> 49.64153001 (+10.7%). Alt Data tab, same correction in rows 74 to 80 across C:R: as written B12 = 2 leaves B95 at 11.84493695; corrected, B12 = 3 leaves it unchanged and B12 = 2 gives 11.77003036 (-0.632%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
