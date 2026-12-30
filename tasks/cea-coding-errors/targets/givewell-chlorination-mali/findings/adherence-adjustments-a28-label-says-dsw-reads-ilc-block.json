@@ -1,0 +1,78 @@
+{
+  "id": "adherence-adjustments-a28-label-says-dsw-reads-ilc-block",
+  "snapshot": "7bc238f20dda",
+  "unit": "adherence-adjustments-r0049-r0090",
+  "category": "label-mismatch",
+  "cells": [
+    "Adherence adjustments!A28",
+    "Adherence adjustments!A55"
+  ],
+  "claim": "Rows 28 and 55 are labelled 'Adjusted counterfactual water treatment rate for DSW in Kenya / Malawi / Uganda', but they read row 84, the result of the block for Evidence Action's in-line chlorination programme; the dispensers (DSW) counterfactual is row 90, which they do not read.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!A28",
+      "value": "Adjusted counterfactual water treatment rate for DSW in Kenya / Malawi / Uganda"
+    },
+    {
+      "cell": "Adherence adjustments!B28",
+      "formula": "=AVERAGE($B$84:$D$84)"
+    },
+    {
+      "cell": "Adherence adjustments!A55",
+      "value": "Adjusted counterfactual water treatment rate for DSW in Kenya / Malawi / Uganda"
+    },
+    {
+      "cell": "Adherence adjustments!B55",
+      "formula": "=B$84"
+    },
+    {
+      "cell": "Adherence adjustments!A61",
+      "value": "Calculations for counterfactual water treatment - Evidence Action ILC"
+    },
+    {
+      "cell": "Adherence adjustments!A84",
+      "value": "Adjusted counterfactual water treatment rate, weighted average of estimates"
+    },
+    {
+      "cell": "Adherence adjustments!B84",
+      "value": 0.08701075717
+    },
+    {
+      "cell": "Adherence adjustments!A86",
+      "value": "Calculations for counterfactual water treatment - Evidence Action dispensers (DSW)"
+    },
+    {
+      "cell": "Adherence adjustments!B90",
+      "value": 0.0984142
+    },
+    {
+      "cell": "Adherence adjustments!D90",
+      "value": 0.08519211
+    },
+    {
+      "cell": "Adherence adjustments!B28",
+      "value": 0.1085684024
+    },
+    {
+      "cell": "Adherence adjustments!B18",
+      "formula": "=B32"
+    }
+  ],
+  "expected": "The labels on A28 and A55 should say that the figure is the counterfactual water treatment rate for Evidence Action's in-line chlorination programme in Kenya, Uganda and Malawi (or, if the dispensers figure was meant, the formulas should read row 90).",
+  "proposed_fix": [
+    {
+      "cell": "Adherence adjustments!A28",
+      "value": "Adjusted counterfactual water treatment rate for Evidence Action's ILC in Kenya / Malawi / Uganda"
+    }
+  ],
+  "explanation": "The tab holds two separate calculations of how much water treatment there would be without Evidence Action's programmes: rows 61 to 84, headed 'Calculations for counterfactual water treatment - Evidence Action ILC', ending in row 84 (8.7%, 12.5%, 11.4%), and rows 86 to 90, headed '... Evidence Action dispensers (DSW)', ending in row 90 (9.8%, 9.2%, 8.5%). Row 28, which carries 25% of the weight in Uduma's counterfactual treatment rate (rows 30 to 32, then B18), is labelled as the DSW figure but is =AVERAGE($B$84:$D$84), the ILC figure; row 55, in the unused second copy of the block, has the same label and reads B$84. Which side is out of date: the notes point to the label. The note on A31 says the weight goes to 'our best estimates of counterfactual water treatment rates in Evidence Action's in-line chlorination program in Malawi, Uganda, and Kenya', and the note on A61 says of the ILC section 'we give this data weight in our cost-effectiveness calculation', while the note on the DSW section (A86) says only that it is included as a rough proxy. In-line chlorination is also the programme Uduma is running. So I read the formula as intended and the label as a leftover, and file it as a label mismatch with no effect on any number. I give it medium confidence because the opposite reading cannot be ruled out from the workbook: the note on A58, in the unused copy, still says the weight goes to the Dispensers for Safe Water estimates. If the dispensers figure were the one meant, the references would be the slip and the result would move by about 1% (below). Row 28 is outside my unit; row 55 and row 84 are in it.",
+  "impact": {
+    "size": "none",
+    "basis": "As filed (label wrong, formula right) no number changes. For information, the other reading: recalc.py with B28:D28 set to =AVERAGE($B$90:$D$90) gives B28 0.1085684024 -> 0.09199300333, B32 0.1076421006 -> 0.1034982508, Uduma CEA!C2 8.056379485 -> 8.136895347 (+1.0%), G2 13.35604617 -> 13.47962123 (+0.93%), H2 9.545112868 -> 9.614442317 (+0.73%), I2 4.808782695 -> 4.873112139 (+1.34%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

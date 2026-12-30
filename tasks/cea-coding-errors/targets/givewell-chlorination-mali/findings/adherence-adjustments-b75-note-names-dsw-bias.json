@@ -1,0 +1,56 @@
+{
+  "id": "adherence-adjustments-b75-note-names-dsw-bias",
+  "snapshot": "7bc238f20dda",
+  "unit": "adherence-adjustments-r0049-r0090",
+  "category": "label-mismatch",
+  "cells": [
+    "Adherence adjustments!B75"
+  ],
+  "claim": "The note on B75 says the DHS-based counterfactual uses 'the self-report bias adjustment derived from DSW data', but the formula multiplies by row 73, 'Adjustment for self-report bias, DHS', which is =$B$113, the ratio 0.58/0.87 taken from Humphrey 2019 and not a figure derived from DSW data.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!A75",
+      "value": "Adjusted counterfactual water treatment rate, rural, all \"appropriate\" methods"
+    },
+    {
+      "cell": "Adherence adjustments!B75",
+      "formula": "=B69*B73*B72-B74"
+    },
+    {
+      "cell": "Adherence adjustments!A73",
+      "value": "Adjustment for self-report bias, DHS"
+    },
+    {
+      "cell": "Adherence adjustments!B73",
+      "formula": "=$B$113"
+    },
+    {
+      "cell": "Adherence adjustments!B113",
+      "formula": "=0.58/(0.87)"
+    },
+    {
+      "cell": "Adherence adjustments!B73",
+      "value": 0.6666666667
+    },
+    {
+      "cell": "Adherence adjustments!B89",
+      "formula": "=B88/B87"
+    },
+    {
+      "cell": "Adherence adjustments!B89",
+      "value": 0.9048938135
+    }
+  ],
+  "expected": "The note on B75 should say that the self-report adjustment is the Humphrey 2019 ratio in row 113 (as the note on A73 explains), not one derived from DSW data.",
+  "proposed_fix": [],
+  "explanation": "B75 is =B69*B73*B72-B74: the DHS self-reported treatment rate, times the self-report adjustment in row 73, times the rural adjustment, less the Kenya dispenser deduction. Its note reads: 'We use the self-report bias adjustment derived from DSW data, since it cannot be derived from DHS data.' Row 73 is not derived from DSW data. It is =$B$113 in all three columns, and B113 is =0.58/(0.87), the share of water samples with free chlorine over the share of households reporting that they ever treat water in the WASH arm of Humphrey 2019; the note on A73 says so ('We therefore use data from Humphrey 2019') and discusses that estimate's weaknesses. The adjustments that are derived from DSW data are a different set of cells, rows 66 and 89 (0.90 for Kenya's dispensers baseline, against the 0.67 used here), and row 75 does not read them. So the note on B75 describes a method the cell does not use, and a reader relying on it would expect a different ratio from the one applied (for Kenya, 0.90 from the dispensers baseline against the 0.67 used). The formula agrees with its own row label and with the longer note on A73, so the note on B75 is the stale side and no value should change. The same note sits over the same formula in the sister workbook, where it is filed as adherence-adjustments-b64-note-names-dsw-bias in givewell-water-quality-2025; I checked it here against this workbook's own cells, so this is not an independent discovery.",
+  "impact": {
+    "size": "none",
+    "basis": "The note is text. B75 and row 73 are consistent with each other and with the note on A73; rewording the note on B75 cannot change Uduma CEA!C2:I2."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
