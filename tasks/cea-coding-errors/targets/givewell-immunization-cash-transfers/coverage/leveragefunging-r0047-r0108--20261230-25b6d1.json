@@ -1,0 +1,67 @@
+{
+  "unit": "leveragefunging-r0047-r0108",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read the whole tab, not only rows 47 to 108, since the unit's formulas read rows 10 to 45 and feed rows 111 to 123. Rows 48 to 51: checked the typed fractions and that column C copies column B. Rows 55 to 68 (change in spending): read each formula against its scenario label and worked out by hand what each actor would spend with and without IRD in each scenario; checked that rows 22+23 and 25+26 equal the totals in rows 24 and 27 that scenario 4 uses. Rows 72 to 85 (value of the programme that still happens): checked that C72 reduces to the value of ZM alone (C55*C15 = C10*C48) and C76 to the value of ZM with cash transfers (C59*C16 = C11*C49). Rows 89 to 102 (value of other actors' money elsewhere): checked the sign of each and that government rows use row 38 and Gavi rows row 39. Rows 105 to 108: checked the two ranges of every sum and the sign, then followed them through rows 112 to 116 (each multiplied by its own probability in rows 42 to 45; the remainder in B45 is a formula) to rows 118 to 123, CEA Main!B66:C69 and Simple CEA!G35:H36. Ran whence.py on B38:C39: 0.00507 and 0.007 match the cells their notes cite ('New Incentives'!B287 and B288 of the 2023 analysis, sources/1OnKTKE8x2, the first after rounding). Compared the block row by row with the 2021 version of the model (sources/1VGE6PqqxZ), where the scenario rows are formulas that this version partly replaced. Then pulled main and ran unit.py --leads and pick.py --existing: no leads or findings on these rows or on rows 110 to 123.",
+  "not_checked": "Rows 1 to 45 and 110 to 123 were read and used but not audited as units; in particular I did not check the costs and effect sizes that rows 10 to 27 take from CEA Main, Costs and the effect size tabs. The probabilities in rows 42 to 44 and the fractions in rows 48 to 51 are judgement values with no notes; I checked only that they equal the 2021 model's.",
+  "findings": [
+    "leveragefunging-c55-scenario-1-omits-government-mcct-costs",
+    "leveragefunging-b121-cash-benchmark-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!B56:C56",
+      "suspicion": "Mechanical lead: two patterns in the row. B56 is =B48*(B25-B27), carried from the 2021 model, and C56 is =-C26. C56 ignores the fraction in C48, and B56 scales the lost mCCT cost by the fraction where B48*B25-B27 would be the change in Gavi spending.",
+      "why_dismissed": "With the fraction at 1 both give minus Gavi's mCCT cost, and B26 is zero by design in column B. With a fraction below 1 neither formula (nor the government row) releases the lost share of the ZM vaccination costs, so the block as a whole does not support a partial fraction; I could not name one cell that is wrong on its own. The fraction has been a typed 1 in both versions of the model."
+    },
+    {
+      "cells": "LeverageFunging!B73:C73",
+      "suspicion": "B73 is =B56*B15 and C73 a typed 0.",
+      "why_dismissed": "B56 is always zero in column B, so both are zero. B73 is a leftover of the 2021 layout; under the present layout (all value attributed to IRD, less what would happen anyway) zero is right for both."
+    },
+    {
+      "cells": "LeverageFunging!B63:C64, LeverageFunging!B80:C81, LeverageFunging!B97:C98",
+      "suspicion": "Mechanical lead: the scenario 3 spending rows are typed zeros that no formula reads, and the value rows are typed zeros too, so giving scenario 3 a probability (B44) would simply hand IRD the full value.",
+      "why_dismissed": "Scenario 3 ('Government financial costs would stay the same') is carried from the template GiveWell uses, has probability 0 here and in the 2021 model, and is not described anywhere in this workbook; there is nothing to show what its rows should hold."
+    },
+    {
+      "cells": "LeverageFunging!B84:C85",
+      "suspicion": "The 2021 model had formulas here (spending change times value per dollar); they are now typed zeros.",
+      "why_dismissed": "Deliberate and consistent with the rework: row 111 now credits IRD with the whole value of the programme (B11), so in the unfunded scenario only the counterfactual value of the downstream spending is taken off (rows 101 and 102). The 2021 formulas belonged to a layout where IRD started with a share of the value."
+    },
+    {
+      "cells": "LeverageFunging!A104:C108",
+      "suspicion": "The heading says 'Net units of value created by changes in spending by other actors in absence of IRD's spending', but the formulas carry a leading minus, so the cells show the negative of that (-27.4 where other actors would create 27.4).",
+      "why_dismissed": "A sign convention: rows 112 to 116 add these cells to IRD's value, and the result is right. The heading is imprecise, not misleading about the result."
+    },
+    {
+      "cells": "LeverageFunging!C50:C51",
+      "suspicion": "Mechanical lead: calculated cells that nothing reads.",
+      "why_dismissed": "Scenarios 3 and 4 have no programme left to scale, so no formula needs the fraction; rows 67 and 68 release the whole downstream cost."
+    },
+    {
+      "cells": "Simple CEA!G36:H36",
+      "suspicion": "The 'Adjustment for funging' sums scenarios 1 and 2 (rows 112 and 113) and leaves out scenario 3 (row 114).",
+      "why_dismissed": "Row 114 is zero whatever its probability, because the scenario 3 rows are typed zeros; see above."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "LeverageFunging!B121:C121, LeverageFunging!B123",
+      "note": "For whoever audits leveragefunging-r0110-r0123: I filed leveragefunging-b121-cash-benchmark-typed on these cells from this unit. Please review it and do not file it again."
+    },
+    {
+      "cells": "LeverageFunging!B12:C12",
+      "note": "Not audited (outside my unit). 'Total cost of ZM alone' appears to be read by nothing in this version: row 15 divides the value of ZM by IRD's ZM cost (B19), where the 2021 model divided by the total cost of ZM alone. That looks like part of the deliberate rework, but the row's label ('Units of value generated per dollar spent ... ZM alone') is the same as before; worth a look when rows 1 to 45 are audited."
+    },
+    {
+      "cells": "CEA Main!B83",
+      "note": "Not audited. =sum(B81:B82)*0.2 types the 0.2 that is the excess of B73:C73 (1.2) over 1; if the 'additional programs' adjustment in row 73 were changed, the shares in rows 81 to 84 would no longer sum to 100% as they do now."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the first finding concerns a block that was restructured between two versions of the model, and I could not tell for certain whether the government's term was dropped on purpose; I filed it at medium confidence because the Gavi row beside it and the earlier version both carry the term, and wrote the innocent reading into the explanation. Tool note: pick.py --unit shows 'reads_tabs': [] for this unit, which is true of rows 47 to 108 themselves but hides that everything they read (rows 10 to 39) comes straight from three other tabs; listing the tabs read at one remove would help the auditor see where the unit's inputs really come from.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

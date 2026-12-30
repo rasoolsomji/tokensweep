@@ -1,0 +1,117 @@
+{
+  "id": "leveragefunging-c55-scenario-1-omits-government-mcct-costs",
+  "snapshot": "2b1cfde27e35",
+  "unit": "leveragefunging-r0047-r0108",
+  "category": "inconsistent-formula",
+  "cells": [
+    "LeverageFunging!C55",
+    "LeverageFunging!C89"
+  ],
+  "claim": "In scenario 1 (the government would pay for ZM but not for the cash transfers), the change in Gavi's spending (C56) takes off the vaccination costs that only the cash transfers cause, but the change in government spending (C55) does not take off the government's share of the same costs (C23), so the value of the government money that the cash transfers tie up (C89) is left out of the adjustment.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!A54",
+      "value": "Scenario 1: Government costs would replace IRD's ZM costs (but not mCCT costs)"
+    },
+    {
+      "cell": "LeverageFunging!C55",
+      "formula": "=C19*C48"
+    },
+    {
+      "cell": "LeverageFunging!C55",
+      "value": 1472.561235
+    },
+    {
+      "cell": "LeverageFunging!C56",
+      "formula": "=-C26"
+    },
+    {
+      "cell": "LeverageFunging!C56",
+      "value": -764.9527372
+    },
+    {
+      "cell": "LeverageFunging!A23",
+      "value": "Domestic government, mCCTs"
+    },
+    {
+      "cell": "LeverageFunging!C23",
+      "value": 625.8704213
+    },
+    {
+      "cell": "LeverageFunging!A26",
+      "value": "Gavi, mCCTs"
+    },
+    {
+      "cell": "LeverageFunging!C26",
+      "value": 764.9527372
+    },
+    {
+      "cell": "LeverageFunging!C89",
+      "formula": "=-C55*C38"
+    },
+    {
+      "cell": "LeverageFunging!C89",
+      "value": -7.465885461
+    },
+    {
+      "cell": "LeverageFunging!C90",
+      "formula": "=-C56*C39"
+    },
+    {
+      "cell": "LeverageFunging!C90",
+      "value": 5.35466916
+    },
+    {
+      "cell": "LeverageFunging!C72",
+      "formula": "=C55*C15"
+    },
+    {
+      "cell": "LeverageFunging!C15",
+      "formula": "=C10/C19"
+    },
+    {
+      "cell": "LeverageFunging!C67",
+      "formula": "=-C33"
+    },
+    {
+      "cell": "LeverageFunging!C68",
+      "formula": "=-C34"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Leveragefunging!C54",
+      "formula": "=C47*(C29-(C23-C21))"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Leveragefunging!C54",
+      "value": -19.85514018
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Leveragefunging!C55",
+      "formula": "=C47*(C24-C26)"
+    }
+  ],
+  "expected": "The scenario 1 change in government spending should be the ZM cost the government takes on less the government's vaccination costs caused by the cash transfers (C19*C48-C23), as the Gavi row beside it and the 2021 version of this row do, with row 72 still giving the value of ZM alone.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!B55:C55",
+      "formula": "=B19*B48-B23"
+    },
+    {
+      "cell": "LeverageFunging!B72:C72",
+      "formula": "=B10*B48"
+    }
+  ],
+  "explanation": "Rows 54 to 56 give the change in what other actors would spend on the programme if IRD did not, in scenario 1: the government pays for ZM but nobody pays for the cash transfers (mCCTs). Without the cash transfers, the extra vaccinations they cause do not happen, and neither do the vaccination costs that fall on the government (row 23, 'Domestic government, mCCTs', 625.87 in the low coverage column) and on Gavi (row 26, 'Gavi, mCCTs', 764.95). The Gavi row allows for this: C56 is =-C26, and C90 then credits the 764.95 at Gavi's counterfactual value (+5.35 units). The government row does not: C55 is =C19*C48, the ZM cost alone, so C89 charges the government 1,472.56 of diverted spending and never credits the 625.87 it would no longer spend on vaccinations. Scenario 4 treats the two actors alike (C67 =-C33, C68 =-C34), so the difference is particular to scenario 1. The 2021 version of this model (sources/1VGE6PqqxZ, same tab, one row higher) had the term: its government row is =C47*(C29-(C23-C21)), the ZM cost less the government's mCCT vaccination cost, which came to -19.86, and its Gavi row is =C47*(C24-C26). In the present workbook the block was reworked so that the value of the programme that still happens is exactly the value of ZM alone: C15 became C10/C19, so that C72 = C55*C15 equals C10 only if C55 is the bare ZM cost, and the Gavi cell of row 73 was typed as 0. The Gavi spending cell was rewritten as =-C26 and keeps its effect through row 90; the government's term was dropped from C55, I think to make C72 come out right, and with it went its effect on row 89. Nothing in the tab says the government's saving is meant to be ignored (there are no notes on rows 47 to 108), and the label of row 53 covers both actors. The proposed fix restores the term in row 55 and makes row 72 read the value of ZM directly, which leaves C72 unchanged at 59.54. Column B is unaffected, because B23 is zero in the districts without cash transfers. Innocent reading considered: that government vaccination costs are treated as fixed in this scenario. Then scenario 4 would not release them either, and the Gavi costs for the very same vaccinations would not be released in scenario 1. The effect is small because scenario 1 has a 10% probability and the government's counterfactual value per dollar is low.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with LeverageFunging!B55:C55 set to =B19*B48-B23 and B72:C72 to =B10*B48: C55 1472.561235 -> 846.6908136, C72 unchanged at 59.53959082, C89 -7.465885461 -> -4.292722425, C105 -57.42837452 -> -60.60153755, C118 184.9492121 -> 184.6318958 (-0.172%), B118 unchanged; CEA Main!C68 9.264793619 -> 9.250892287 (-0.15%), CEA Main!C88 4461.8954 -> 4468.600298 (+0.15%), CEA Main!C77 11.98477005 -> 11.96814736 (-0.139%). Setting only C89 to =-(C55-C23)*C38 gives the same results."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
