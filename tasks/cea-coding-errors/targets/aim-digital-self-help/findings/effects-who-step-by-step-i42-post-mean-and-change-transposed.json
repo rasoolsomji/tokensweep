@@ -1,0 +1,89 @@
+{
+  "id": "effects-who-step-by-step-i42-post-mean-and-change-transposed",
+  "snapshot": "4e8ac80051bb",
+  "unit": "hli-data-on-kaya-guides-r0001-r0047",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Effects WHO Step-by-Step!I42:J42"
+  ],
+  "claim": "In the estimated 0-month row for Li et al., the two treatment-arm formulas are the wrong way round: I42 (post-treatment mean) holds the estimated change, =M42+N42, and J42 (difference) holds the mean, =H42-I42, the reverse of the matching row 39; the disability-weight lookup therefore treats a change of 4.0 points as a post-treatment PHQ-9 score of 4.",
+  "evidence": [
+    {
+      "cell": "Effects WHO Step-by-Step!I2",
+      "value": "post"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!J2",
+      "value": "Difference"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!I39",
+      "formula": "=H39-J39"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!J39",
+      "formula": "=M39+N39"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!I42",
+      "formula": "=M42+N42"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!J42",
+      "formula": "=H42-I42"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!H42",
+      "value": 10.12
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!I42",
+      "value": 4.001333333
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!J42",
+      "value": 6.118666667
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!M42",
+      "value": 3.313333333
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!N42",
+      "value": 0.688
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!Z42",
+      "value": 0.03377766855
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!J3",
+      "formula": "=H3-I3"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AI3",
+      "formula": "=Z9*AC9+Z24*AC24+Z36*AC36+Z42*AC42"
+    }
+  ],
+  "expected": "As in row 39: J42 should be the estimated change, =M42+N42, and I42 the baseline less that change, =H42-J42.",
+  "proposed_fix": [
+    {
+      "cell": "Effects WHO Step-by-Step!I42",
+      "formula": "=H42-J42"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!J42",
+      "formula": "=M42+N42"
+    }
+  ],
+  "explanation": "Came across this while following my unit's rows into this tab. Columns H, I and J are headed 'pre', 'post' and 'Difference' for the treatment arm, and in every row with reported means J is =H-I. Rows 39 and 42 have no reported follow-up mean for Li et al. and estimate it (notes on I39 and N39): the treatment arm's change is the control arm's change plus the raw effect, M+N, and the post-treatment mean is the baseline less that change. Row 39 does this as described: J39 =M39+N39 and I39 =H39-J39. Row 42 has the same two formulas in each other's cells: I42 =M42+N42 and J42 =H42-I42. So I42, under 'post', is 4.00, which is the change (3.31 + 0.69), and J42, under 'Difference', is 6.12, which is the estimated mean (10.12 - 4.00). Column Q then looks up the disability weight for ROUND(I42) = 4 where the estimated post-treatment score is 6, which overstates the treatment arm's improvement: Z42 is 0.034 where the row's own inputs give -0.009. With a larger effect the mistake would show plainly, since a bigger improvement would raise the 'post' score. Row 42 is a 0-month row, read by AG3 and AI3 only; the model's result takes AJ3, which does not use it, so no result changes. This is separate from the question of which follow-up's inputs rows 39 and 42 use (filed as effects-who-step-by-step-l39-li-rows-built-for-other-follow-up); with both corrected, I42 becomes 4.93.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline result changes: Results!F15 120.3045601 and F17 97.25096175 are the same before and after, because Effects!F7 reads AJ3 and row 42 feeds only the 0-month summaries. recalc.py with the two formulas exchanged: I42 4.001333333 -> 6.118666667, J42 6.118666667 -> 4.001333333, Z42 0.03377766855 -> -0.0091888015, AG3 0.1068400666 -> 0.09982383732 (-6.57%), AI3 0.131847122 -> 0.1248308928 (-5.32%). Marked small, not none, because stored numbers are wrong, though none reaches a result."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

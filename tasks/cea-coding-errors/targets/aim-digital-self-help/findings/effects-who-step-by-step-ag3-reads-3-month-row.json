@@ -1,0 +1,102 @@
+{
+  "id": "effects-who-step-by-step-ag3-reads-3-month-row",
+  "snapshot": "4e8ac80051bb",
+  "unit": "hli-data-on-kaya-guides-r0001-r0047",
+  "category": "wrong-reference",
+  "cells": [
+    "Effects WHO Step-by-Step!AG3",
+    "Effects WHO Step-by-Step!AG9"
+  ],
+  "claim": "AG3 (repeated in AG9), the weighted effect headed '0 months (lower)', takes Cuijpers et al. 2022b from row 15, which is that trial's 3-month row; its 0-month row is row 18, so AG3 is 0.107 where the 0-month data give 0.132.",
+  "evidence": [
+    {
+      "cell": "Effects WHO Step-by-Step!AG2",
+      "value": "0 months (lower)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AG3",
+      "formula": "=(Z3*AC3)+(Z15*AC15)+(Z30*AC30)+(Z42*AC42)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AG3",
+      "value": 0.1068400666
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AG9",
+      "formula": "=(Z3*AC3)+(Z15*AC15)+(Z30*AC30)+(Z42*AC42)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!A15",
+      "value": "Cuijpers et al. 2022b"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D15",
+      "formula": "='HLI data on Kaya Guides'!C16"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D15",
+      "value": 3
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!E15",
+      "value": "Lower lee bound"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D18",
+      "value": 0
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!E18",
+      "value": "Lower lee bound"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!Z15",
+      "value": 0.1229530751
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!Z18",
+      "value": 0.1875951652
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AI3",
+      "formula": "=Z9*AC9+Z24*AC24+Z36*AC36+Z42*AC42"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AI3",
+      "value": 0.131847122
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BI16",
+      "value": 3
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BI19",
+      "value": 0
+    },
+    {
+      "cell": "Results Table 2!AE3",
+      "formula": "='Effects WHO Step-by-Step'!AG3"
+    }
+  ],
+  "expected": "AG3 and AG9 should take the second term from row 18 (Cuijpers et al. 2022b, 0 months, lower Lee bound): Z18*AC18.",
+  "proposed_fix": [
+    {
+      "cell": "Effects WHO Step-by-Step!AG3",
+      "formula": "=(Z3*AC3)+(Z18*AC18)+(Z30*AC30)+(Z42*AC42)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AG9",
+      "formula": "=(Z3*AC3)+(Z18*AC18)+(Z30*AC30)+(Z42*AC42)"
+    }
+  ],
+  "explanation": "Reached by following my unit's rows into this tab, each row of which copies one row of 'HLI data on Kaya Guides'. AG3:AJ3 pool four trials under four headings: 0 months (lower), 3 months (lower), 0 months (multiple imputation), 3 months (multiple imputation). In the data table the first trial's rows run 0 months then 3 months, but the other three run 3 months then 0 months (column BI: rows 16 to 18 are 3, rows 19 to 21 are 0 for Cuijpers 2022b). The other three summaries allow for that: AH3 (3 months, lower) reads rows 6, 15, 27, 39, all of which show 3 in column D; AI3 (0 months, multiple imputation) reads rows 9, 24, 36, 42, all 0; AJ3 reads rows 12, 21, 33, 39, all 3. AG3 reads rows 3, 15, 30 and 42: rows 3, 30 and 42 show 0 months, but row 15 shows 3 months (D15 = 3, from the data table's C16). The 0-month lower-bound row for that trial is row 18. Row 15 is the same row AH3 uses for 3 months, so one row serves under both headings. A check that does not depend on reading labels: this tab works from the raw group means, which are the same in the lower-bound and multiple-imputation rows, so the '(lower)' and '(multiple imputation)' summaries for the same follow-up should be equal. AH3 and AJ3 are (both 0.1252543677). AG3 and AI3 are not (0.1068 against 0.1318), and the whole difference is the row-15 term. No note explains it. AG3 is not the figure the model uses: Effects!F7 reads AJ3, so no result changes. AG3 is displayed in the hidden report table 'Results Table 2'!AE3, and AG9 is an unread duplicate.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline result changes: recalc.py with AG3 set to =(Z3*AC3)+(Z18*AC18)+(Z30*AC30)+(Z42*AC42) leaves Results!F17 at 97.25096175 and Results!F20 at 25.45836695, because Effects!F7 reads AJ3. The cell itself is wrong today: AG3 0.1068400666 -> 0.131847122 (+23.4%), which then equals AI3 as it should; AH3, AI3 and AJ3 are unchanged. The wrong value is shown in 'Results Table 2'!AE3. I marked this small, not none, because a stored number is wrong, though it reaches no result."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
