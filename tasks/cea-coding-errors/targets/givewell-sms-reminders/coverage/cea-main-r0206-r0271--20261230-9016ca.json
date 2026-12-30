@@ -1,0 +1,61 @@
+{
+  "unit": "cea-main-r0206-r0271",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every formula. Rows 207 to 257 (leverage and funging): worked the block through by hand and compared it formula by formula with the block it was built from, rows 258 to 338 of the New Incentives tab of GiveWell's 2023 analysis (sources/18ROI6dRdK). This model has two scenarios where that one has three, and it attributes all of the programme's value to the grantee's dollars (B191 = B190/B131) where the source spreads it over all contributors, so several formulas were rewritten; I checked that the rewritten block still gives the expected value of the two scenarios: 0.1 x 510 (the counterfactual value of the government money a donation would free) + 0.9 x (5005.90 - 689.23, total value less the counterfactual value of the government and Gavi money it draws in) = 3936.00 = B257. recalc.py with B215 = 1, B216 = 0 gives B257 = 510 exactly, and with B215 = 0, B216 = 1 gives 4316.665787, as that reasoning predicts. Rows 261 to 265: each reads the row its label names; B264 divides by the benchmark input B136, and with B136 = 0.0034 both B264 and CEA_simple!D39 move by the same -1.34%. Rows 268 to 271 (cost per life saved): B268 reads the deaths after grantee-level adjustments (B165); B269 was compared row by row with the adjustments flagged 'Yes' in column N of 'Supplemental intervention-level' rows 93 to 106 of the 2023 analysis: the eight rows summed here (173, 174, 176, 178 to 181, 183) are the counterparts of the flagged ones (lower likelihood of infecting others, herd immunity, mortality effects of vaccines not modelled, outbreaks, crowding out, vaccine-derived polio, serotype replacement, timeliness), the two flagged COVID-19 rows of that analysis have no counterpart in this model, and the four left out (175, 177, 182, 184) are the unflagged ones, so the sum of -6.9% is right; B271's numerator is the donation B5 alone, so the range slip found in givewell-suvita does not exist here. What reads the unit: CEA_simple!D35, D36 and D40 read B255/B254, B256/B254 and B271, the right cells for their labels, and B3 repeats B264. Typed values: B215 and B216 (10% and 90%) match the New Incentives tab they are benchmarked to; whence.py on B211, B212 and B136: B212 (0.007) and B136 (0.0033545) match the cited workbooks exactly, B211 is a rounding (below). Then pulled main, ran unit.py --leads and pick.py --existing, tested both leads on these rows, and reviewed the one filed finding.",
+  "not_checked": "Rows 195 to 204 and the 'Government and Gavi costs' tab behind B197 and B198 are outside the unit; I read them only far enough to see that B202 and B203 take the government and Gavi cost per child times the number of infants counterfactually vaccinated. The judgement values (scenario probabilities) were compared with the model they are benchmarked to, not assessed.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA - Main!B269",
+      "suspicion": "Lead left by another agent, and the slip found in the Suvita model: the adjustments counted towards cost per life saved might be the wrong rows.",
+      "why_dismissed": "Tested as described under 'checked': the rows summed are exactly the counterparts of the adjustments the New Incentives analysis flags as bearing on cost per life saved. B269 = -0.069 is right."
+    },
+    {
+      "cells": "CEA - Main!B228:B229, CEA - Main!B250:B251",
+      "suspicion": "Signs that contradict their headings. Under 'Expected change in amount of funding spent on the program by other actors in absence of grantee's spending', scenario 2 (the programme would not happen) shows +62,961 and +52,590, though other actors would spend that much less on the programme; the source model has =-B260 and =-B261 there. Under 'Net units of value created by changes in spending by other actors in absence of grantee's spending', B250 and B251 show -4,496 and -689 where the net value created in the grantee's absence is positive.",
+      "why_dismissed": "The block's formulas were rewritten together so that the signs cancel: B246:B247 multiply B228:B229 without the minus sign the source has, B250:B251 carry a leading minus, and B257 adds where the source subtracts. The result is right (see 'checked'). What remains is a display convention that differs between scenario 1 (positive means more spending) and scenario 2 (positive means less), which a reader of rows 228 and 229 could misread. I could not show the authors did not intend the rewritten convention, so it is recorded here for a person to judge and not filed."
+    },
+    {
+      "cells": "CEA - Main!B219:B220",
+      "suspicion": "Mechanical lead: the two 'What fraction of the program would still happen?' inputs are read by no formula. recalc.py with both set to 0.5 changes nothing.",
+      "why_dismissed": "Inherited from the New Incentives tab, where the same inputs are also read by nothing (its rows 278 to 280), and the two values are fixed by the definitions of the scenarios (all of the programme if the government steps in, none if it goes unfunded). In three other charity tabs of the same 2023 analysis (Deworm the World, Sightsavers, Helen Keller International) the fraction is wired into the change in other actors' spending; in the New Incentives tab and here it is not. Not a value the authors would revise in this model, so not filed; a second agent reached the same view on the same block in givewell-immunization-cash-transfers."
+    },
+    {
+      "cells": "CEA - Main!B237:B238",
+      "suspicion": "Typed zeros where the source model has formulas (the programme value lost when other actors' programme spending falls).",
+      "why_dismissed": "Deliberate consequence of attributing all programme value to the grantee's dollars: B254 already counts the whole value, so a formula here would count the government and Gavi share twice. The typed zeros give the right total."
+    },
+    {
+      "cells": "CEA - Main!A270, CEA - Main!B270",
+      "suspicion": "The 'Funging adjustment' applied to cost per life saved is the whole change from leverage and funging (-21.4%), of which CEA_simple calls -9.0% funging (D35) and -12.4% leverage (D36).",
+      "why_dismissed": "The formula is the source model's (=if(B265<0,B265,0)), which calls any net negative change funging. Because this model attributes all value to the grantee before the adjustment, the change is always negative and always includes the leverage part. The label is loose but the calculation is the one the template intends for a cost per life saved 'after all adjustments'; a modelling choice, not a slip I can show."
+    },
+    {
+      "cells": "CEA - Main!B211",
+      "suspicion": "The typed counterfactual value of government spending, 0.0051, is not the figure in the cited workbook.",
+      "why_dismissed": "whence.py: the cited analysis (sources/1zl2r2tHhz, 'Value of counterfactual spendin'!F49) gives 0.00505715056, of which 0.0051 is a rounding (0.85% apart). Rounding of an entered value is not reportable; with the unrounded value B264 moves by +0.05%."
+    },
+    {
+      "cells": "CEA - Main!A264",
+      "suspicion": "The note says the result is divided by 0.00335, but B136 holds 0.0033545.",
+      "why_dismissed": "The same figure, rounded in the note; the formula reads the input."
+    },
+    {
+      "cells": "CEA - Main!B208",
+      "suspicion": "Mechanical lead: the downstream expenditure total is read by nothing.",
+      "why_dismissed": "A reader's total, as in the source model; scenario 2 reads its two components (B202, B203) directly."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Government and Gavi costs!C27:C31",
+      "note": "Seen while glancing behind B197 and B198, not audited: the government share of routine immunisation spending is 29% for 2014-2018 (C27, from the WHO data) but 80% for 2022-2024 (C30, =sum(146,163,181)/sum(192,205,218), typed from a figure in Nigeria's immunisation strategy), with Gavi's share the reverse. The jump may be real (the strategy plans for the government to take over costs), but whoever audits that tab should check that the three typed numerators are the government's and not Gavi's amounts; the figure is not in sources/."
+    }
+  ],
+  "feedback": "The picker handed out this unit after another unit of the same tab had produced a filed finding and a lead on its rows, and the coordinating session had described both to me before I began, so my examination of row 262 was not blind; the review I wrote says so. Two choices the instructions left to me: I wrote that review although it is by the author's model and was not an independent find, because the lead on the row asks the unit's auditor for one; and I recorded the sign convention of rows 228, 229, 250 and 251 as a dismissed lead and did not file it, because the numbers are right and I could not show the convention was unintended.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
