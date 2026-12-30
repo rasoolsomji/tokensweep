@@ -1,0 +1,42 @@
+{
+  "finding": "main-cea-r110-double-treatment-negated",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Noticed independently while auditing cost-per-child-calculations-r0001-r0050, before looking at the findings filed (a repeat find by the model that wrote the finding, recorded as the task asks). I was reading Main CEA rows 110 to 121 to see how the monitoring adjustments from my unit enter the result, and row 110 stood out: H110:Q110 and AD110:AJ110 are =Inputs!H232 and so on, while R110:AC110 are =-Inputs!R232, with a minus sign, and rows 111 to 119 read their inputs as entered in every column. Row 121 adds rows 110 to 119, and every deduction in the block is entered as a negative number (Inputs!I232 is -0.25, I236 is -0.15, I237 is -0.02). A deduction typed into Inputs!S232:AC232 in that convention would therefore be added, not subtracted. The inputs are 0, so nothing is wrong today. Tried to refute it. (1) Is there a reason the Nigerian states would enter double treatment as a positive number? The note on Inputs!E232 says no adjustment is needed here because it is handled in the counterfactual coverage analysis; it does not say the sign differs, and the neighbouring Nigerian columns AD:AF of the same input row hold -0.25 like the other countries. (2) Is it new? No: the October 2023 version (sources/1FMx18d6pM) has =-Inputs!R232 in the same cells. The minus sign may be a leftover from a version in which these columns took a positive coverage figure; the finding main-cea-e110-stale-coverage-link concerns the note on that row. My confidence is medium and not high for the reason the finding gives itself: the slip is certain as an inconsistency, but the row is expected to stay at zero for this programme, so whether the authors would call it an error depends on their ever using it. I agree with the category, the fix and the latent size.",
+  "impact_check": "My own recalc.py runs with a 5% deduction. Inputs!S232:AC232 = -0.05, workbook as it stands: Main CEA!S110 -0 -> 0.05, S121 0 -> 0.05, S3 54.32367013 -> 57.03480769 (+4.99%), X3 10.09075407 -> 10.59949514 (+5.04%). Same input with Main CEA!R110:AC110 set to =Inputs!R232 filled across: S110 -> -0.05, S121 -> -0.05, S3 -> 51.61253256 (-4.99%), X3 -> 9.582013001 (-5.04%).",
+  "evidence": [
+    {
+      "cell": "Main CEA!S110",
+      "formula": "=-Inputs!S232"
+    },
+    {
+      "cell": "Main CEA!I110",
+      "formula": "=Inputs!I232"
+    },
+    {
+      "cell": "Main CEA!S114",
+      "formula": "=Inputs!S236"
+    },
+    {
+      "cell": "Inputs!S232",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!I232",
+      "value": -0.25
+    },
+    {
+      "cell": "Inputs!AD232",
+      "value": -0.25
+    },
+    {
+      "source": "1FMx18d6pM",
+      "cell": "Main CEA!S110",
+      "formula": "=-Inputs!S232"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

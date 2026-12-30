@@ -1,0 +1,42 @@
+{
+  "finding": "cost-per-child-calculations-b29-monitoring-adjustments-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing cost-per-child-calculations-r0001-r0050, before looking at the findings filed on these rows (a repeat find by the model that wrote the finding, recorded as the task asks). I came to it from the other end: listing every formula in the workbook that reads this tab showed Inputs!S236:AC236 reading $B$26 and Inputs!S237:AC237 reading $B$27, the two cells that B29 already multiplies into the coverage rate as (1+B26)*(1+B27). B29 goes to Inputs!H200 and Main CEA!H40, where row 41 multiplies it by the target population, so a deduction in B26 or B27 lowers the number of children reached; Inputs rows 236 and 237 go to Main CEA rows 114 and 115, which row 121 sums into the total charity-level adjustment, so the same deduction lowers the result a second time. Both cells hold 0, so nothing is wrong today. Tried to refute it. (1) Could the Inputs rows be links kept only for display? No: Main CEA rows 114 and 115 are inside the range that row 121 sums, for the Nigerian columns as for all others. (2) Does a note settle which place is meant? The notes on C26 here and on Inputs!D235 both say no adjustment is made because self-report bias is 'already accounted for in the coverage calculation'; that explains the zeros, not the two routes. (3) Is the construction new? No: the October 2023 version (sources/1FMx18d6pM) has the same B29 and the same links in Inputs rows 236 and 237, and this tab is formula for formula the same in both. I agree with the category and the latent size. On the fix: dropping the two factors from B29 keeps the adjustments where the template and the other countries' columns carry them, and is the one I would choose too; the other way round (typed zeros in Inputs!S236:AC237) would work equally. A side effect worth stating: because B29 also divides the cost figures in B35, B36 and B38, a non-zero B26 today also raises the cost per supplement in Inputs row 18 (B38 0.4975 -> 0.5237 for -5%), which the fix removes as well.",
+  "impact_check": "My own recalc.py runs, using the other of the two cells. Fix alone (B29 set to =SUMPRODUCT(B17:B19,B21:B23)/SUM(B21:B23)*(1+B25)): B29 stays 0.67005 and Main CEA!S3:AC3 are unchanged. 'Cost per child calculations'!B27 = -0.04, workbook as it stands: B29 0.67005 -> 0.643248 (-4%), Main CEA!S115 0 -> -0.04, S121 0 -> -0.04, S3 54.32367013 -> 50.07260643 (-7.83%), X3 10.09075407 -> 9.293048072 (-7.91%), June 2025 UPDATE Simple CEA for!I32 12.14911742 -> 11.1886913 (-7.91%). Same input with the fix: B29 stays 0.67005, S121 -> -0.04, S3 -> 52.15476007 (-3.99%), X3 -> 9.683761215 (-4.03%), I32 -> 11.65910409 (-4.03%). A 4% deduction costs about 8% as the workbook stands and 4% once corrected. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "Cost per child calculations!B29",
+      "formula": "=average.weighted(B17:B19,B21:B23)*(1+B25)*(1+B26)*(1+B27)"
+    },
+    {
+      "cell": "Cost per child calculations!B27",
+      "value": 0
+    },
+    {
+      "cell": "Inputs!S237",
+      "formula": "='Cost per child calculations'!$B$27"
+    },
+    {
+      "cell": "Inputs!H200",
+      "formula": "='Cost per child calculations'!B29"
+    },
+    {
+      "cell": "Main CEA!S41",
+      "formula": "=sum(S39*$H$40)"
+    },
+    {
+      "cell": "Main CEA!I121",
+      "formula": "=SUM($H110:$H119,I110:I119)"
+    },
+    {
+      "source": "1FMx18d6pM",
+      "cell": "Inputs!S237",
+      "formula": "='Cost per child calculations'!$B$27"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

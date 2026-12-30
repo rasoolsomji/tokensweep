@@ -1,0 +1,37 @@
+{
+  "finding": "leveragefunging-y15-reads-empty-cell",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing cost-per-child-calculations-r0001-r0050, before looking at the findings filed (a repeat find by the model that wrote the finding, recorded as the task asks). Listing every formula that reads the 'Cost per child calculations' tab turned up three cells outside Inputs and Main CEA: LeverageFunging!Y15, Z15 and AA15, all ='Cost per child calculations'!$B$54. That tab ends at row 50; B54 is empty and has no label. The cells either side in the same row (X15 and AB15) are =Inputs!X15 and =Inputs!AB15 and show 10%, and Inputs!Y15:AA15 hold 10% for the same three places (FCT, Plateau, Kogi), read from $B$47 of this tab. So the three cells show blank where the model's own input is 10%. The reference to $B$54 has a visible origin: Inputs!R15, the unused Borno column, reads the same empty cell, and Inputs!R11 and R12 read $B$52 and $B$53, as if a block that once sat in rows 52 to 54 of this tab had been moved up to rows 45 to 47 and the Nigerian columns of Inputs repointed, but not these three cells. Rows 13 and 14 of LeverageFunging hold typed zeros in the same three columns where the rest of each row is a link; the values agree with Inputs, so that part is untidy only, and I would not have filed it on its own. Tried to refute the main point: nothing reads LeverageFunging row 15 (trace.py: read by 0 cells), and the spending rows below take their figures from Main CEA, so no result is touched; the October 2023 version (sources/1FMx18d6pM) has the same three references, so this is not something the 2025 update introduced. I agree with the category, the fix for row 15 and the size none.",
+  "impact_check": "My own recalc.py run: LeverageFunging!Y15:AA15 set to =Inputs!Y15 filled across: Y15, Z15 and AA15 go from blank to 0.1; Main CEA!Y3 4.750277822, Z3 6.141128308 and AA3 3.410820803 are unchanged. trace.py on LeverageFunging!Y15 and X15 reports 'read by 0 cell(s)' for both.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!Y15",
+      "formula": "='Cost per child calculations'!$B$54"
+    },
+    {
+      "cell": "LeverageFunging!X15",
+      "formula": "=Inputs!X15"
+    },
+    {
+      "cell": "Inputs!Y15",
+      "formula": "='Cost per child calculations'!$B$47"
+    },
+    {
+      "cell": "Inputs!Y15",
+      "value": 0.1
+    },
+    {
+      "cell": "Inputs!R15",
+      "formula": "='Cost per child calculations'!$B$54"
+    },
+    {
+      "cell": "Cost per child calculations!B47",
+      "formula": "=B37"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
