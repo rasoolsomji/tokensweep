@@ -1,0 +1,58 @@
+{
+  "unit": "uduma-simple-cea-r0001-r0043",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row of the unit; it holds no typed numbers, only formulas and labels. For each row I found the row of Uduma CEA it restates and checked the reference lands on the same quantity for Mali, Burkina Faso and Cote d'Ivoire (columns G, H, I there; D, E, F of Uduma costs; B, C, D of Adherence adjustments; rows 4, 9 and 14 of External validity adjustments). Read Uduma CEA rows 1 to 38 and 69 to 119, External validity adjustments, Adherence adjustments rows 1 to 32 and 106 to 110, Internal validity adjustments rows 1 to 44 and Uduma costs rows 1 to 30 to follow each reference one step back. Worked through the algebra that makes the simple tab's result equal the full model's (cost per additional child treated, effect among the treated, shares of benefit, three supplemental adjustments). Then tested it with recalc.py: with typed inputs changed in five places at once (Adherence adjustments B16:D16 and C24, Uduma costs D4, Moral weights B3, Internal validity adjustments G16) I42:K42 still equal Uduma CEA!G113:I113 and row 43 stays 0. Changed G70:I70, K70 and H85 of Uduma CEA separately to see which adjustments the simple tab follows. Compared the tab formula by formula with the hidden 'Uduma simple CEA (ITT)' tab and with 'DSW Simple CEA' in givewell-water-quality-2025. After a git pull, unit.py --leads and pick.py --existing showed no leads and no findings on these rows.",
+  "not_checked": "The tabs behind the unit beyond one step back (Baseline mortality, Moral weights, Water-linked mortality, LeverageFunging and the rest of Uduma costs) were not audited. The hidden 'Uduma simple CEA (ITT)' tab was read only for comparison; it has no units and most of it shows #REF!.",
+  "findings": [
+    "uduma-simple-cea-h38-reads-dsw-reference-column",
+    "uduma-simple-cea-i25-check-row-ref-error"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Uduma simple CEA!I17:K18",
+      "suspicion": "Mechanical lead: row 18 takes MIN of an empty plausibility cap (row 17) and the adjusted effect.",
+      "why_dismissed": "The full model applies no cap to the Uduma columns either: 'Uduma CEA'!F11:I11 are empty and row 12 is MIN(F10,F11). An empty cell in MIN is ignored, so both tabs pass the uncapped effect through and agree. The caps the template once imported ('Internal validity adjustments'!C39:C44) are for other programmes and now show #REF!. Whether Uduma should have a cap is the authors' call."
+    },
+    {
+      "cells": "Uduma simple CEA!H37",
+      "suspicion": "The grantee-level adjustment is one value, read from Mali's column ('Uduma CEA'!G95), and applied to all three countries, while the full model has a value per country.",
+      "why_dismissed": "The layout of rows 14, 15, 37 and 38 puts one value in the 'Overall' column with dashes under the countries, so a single value is the tab's design, inherited from the template. All three countries are 1 today. recalc.py with 'Uduma CEA'!H85 = 0.1 (Burkina Faso only): H113 falls 9.93% while Uduma simple CEA!J42 barely moves and J43 shows 0.1, so the check row would reveal it. A limitation of the restatement, not a wrong reference; not filed."
+    },
+    {
+      "cells": "Uduma simple CEA!D12",
+      "suspicion": "'Additional children drinking treated water as a result of the program' divides the ten-year grant by an annual cost per child, so it is child-years, not children.",
+      "why_dismissed": "An imprecise label of the kind the task excludes; row 19 multiplies by an annual mortality rate, so the arithmetic is right."
+    },
+    {
+      "cells": "Uduma simple CEA!I10:K10",
+      "suspicion": "Mechanical lead: the row label differs from the label of the row it reads.",
+      "why_dismissed": "Same quantity under two wordings: the percentage-point rise in chlorination from the programme, per country ('Adherence adjustments'!B19:D19)."
+    },
+    {
+      "cells": "Uduma simple CEA!I30:K33, Uduma simple CEA!I39:K39, Uduma simple CEA!I23:K23, Uduma simple CEA!H26",
+      "suspicion": "Mechanical leads: labels differ from the rows read.",
+      "why_dismissed": "Each reads the row for the quantity its label names (shares of benefit in 'Uduma CEA' rows 116 to 119, the leverage and funging total in row 106, the under-5 moral weight in row 14, the value of cash in 'Moral weights'!B3) and the right country column."
+    },
+    {
+      "cells": "Uduma simple CEA!I22:K22, Uduma simple CEA!I27:K27, Uduma simple CEA!I31:K34, Uduma simple CEA!I43:K43",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Display rows and the check row of a summary tab; nothing is meant to read them."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "External validity adjustments!A9, External validity adjustments!A14",
+      "note": "The notes on the Burkina Faso and Cote d'Ivoire rows say the adjustment compares the trials with 'Mali as a whole in 2022'; the formulas read columns C and D of Water-linked mortality, which are those countries. Probably the Mali note copied down. Seen while tracing row 16, not audited."
+    },
+    {
+      "cells": "Uduma CEA!F6",
+      "note": "F6 (Mali, large piped systems) reads 'Baseline mortality'!D11 while G6:I6 read column F of that tab (F11, F12, F13). The values of F6 and G6 are equal today. Seen while tracing row 13, not checked further."
+    }
+  ],
+  "feedback": "The target's README tells the auditor in advance that H15 and H38 read the reference columns and that I25:K25 show #REF!. Both are worth knowing, but stated as neutral 'things to know' they read as if already judged harmless; I filed them because nothing in the workbook explains either. For a restatement tab like this one, the most useful test was to change several typed inputs at once and watch the tab's own check row; a line in TASK.md suggesting that for 'simple' tabs would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
