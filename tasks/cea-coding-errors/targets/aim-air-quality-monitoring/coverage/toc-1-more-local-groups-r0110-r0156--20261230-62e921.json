@@ -1,0 +1,65 @@
+{
+  "unit": "toc-1-more-local-groups-r0110-r0156",
+  "snapshot": "ed659b9c52fa",
+  "completed": true,
+  "checked": "Read every row of the unit and recomputed every formula by hand. Rows 112 to 123: the probability rows (117 to 119) and the interim result (122, 123) read the inputs their labels name; B123 divides B106 by success probability times one minus the four-year chance of change anyway. Rows 131 to 143: worked the linear-increase sum through algebraically (sum of (a + k b) r^k for k = 0 to n-1) and numerically (130,000 x 2.8816 + 135,000 x 2.8032 = 753,040), and checked that Steps 1 to 5 and the one-cell version in B142 agree; B143 takes the right branch for B113 = 4. Rows 145 to 149: B148 is 400,000 times the sum of 0.96^3 to 0.96^7 = 1,633,464, discounted once (the double discounting of cost period 2 filed in aim-salt-reduction, aim-womens-groups and aim-pulmonary-rehabilitation is not in this version of the template); B149 is year 4 alone. Rows 152 to 156: B155 is 60,000 x 0.96. Followed every reference up into rows 8 to 109 (B11:B13, B16:B18, B26:B28, B34, B83, B98, B106) and read that part of the tab in full, including the whole DALY chain from B38 to B65 and the reach rows 90 to 98, recomputing B46, B47, B55, B65, B93, B95 and B104: the 20% chance that a team succeeds enters once (B46), the two years of speed-up and the 16-year delay once (B65). Followed the results down: rows 190 to 196 add the right five terms, and the timeline rows 249 to 264 read B133:B137, B145:B147 and B152:B154. With recalc.py, compared the closed-form totals B190 and B191 with the timeline totals B258 and B264 under six input changes inside this unit (B134 = 5; B146 = 16; B153 = 4; B113 = 2; B113 = 6 with B112 = 0.5; one-off costs over years 1 to 3 with period 1 ending in year 2): they agreed to the dollar every time and both check cells stayed '$'. Compared rows 110 to 156 with rows 111 to 159 of 'ToC #2 Stronger local teams ': the formulas are the same after the three-row shift and every typed input in the block is equal. Read Summary rows 1 to 6 and the Cities tab (20 typed populations, GEOMEAN over C2:C21). Then pulled main and ran unit.py --leads and pick.py --existing.",
+  "not_checked": "No typed value was checked against its source: the WHO, GBD and Our World in Data pages, the Jha and La Nauze paper and the interview behind row 90 are not in sources/. Rows 8 to 109 were read and recomputed but not audited as their own units (column K, the unused uncertainty column with #REF! cells, not at all). The second pathway tab was compared for rows 111 to 159 and read for rows 8 to 108 only.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "ToC #1 More local groups!B156",
+      "suspicion": "The closed formula for one-off costs in the failure case holds #REF! twice.",
+      "why_dismissed": "Real, but already filed for this target as toc-1-more-local-groups-b156-ref-error-in-branch. I wrote a review of it from this unit; it is not a blind repeat find, and the review says so."
+    },
+    {
+      "cells": "ToC #1 More local groups!B22, ToC #2 Stronger local teams !B23",
+      "suspicion": "Handoff from an earlier audit: a variable cost tagged '$/local team/year' is divided by all people reached, so a per-team cost would be understated by the number of teams (12.25 here).",
+      "why_dismissed": "Could not settle which side is wrong. The label on A21 says 'Variable charity cost per year' with no 'per team', under which B21/B98 is right; only the unit tag in column C says per local team, and the same tag sits on B22 where it cannot be right. B21 is 0, so no number is affected. With B21 = 1000 the model charges $1,000 a year in total; on the per-team reading it would be $12,252."
+    },
+    {
+      "cells": "Summary!B4, Summary!E4",
+      "suspicion": "Handoff from an earlier audit: the 'Total GHD' row adds both pathways' DALYs but takes its cost from the first pathway alone.",
+      "why_dismissed": "Tested as far as the workbook allows and still not settled. Every cost input of the second pathway tab is a typed copy of the first's (B11:B13, B16:B17, the period boundaries), and the description beside its one-off cost (D13) is the first pathway's, word for word: '$50,000 to develop bootcamp training materials and course structure and $10,000 on outreach / recruitment'. That fits one charity budget entered twice, under which counting it once in the total is right and each pathway's own figure is conservative. Against it, the two staff rows are labelled differently ('Bootcamp/training staff', 'Support staff'), four people each. Nothing in the workbook says which is meant. Adding both costs would double Summary!G4 from 42.36 to 84.73."
+    },
+    {
+      "cells": "ToC #1 More local groups!B33, ToC #2 Stronger local teams !B35",
+      "suspicion": "The constant tagged '[fixed]' for one year of doubled consumption in DALYs is =1/2.5 here, where most other Ambitious Impact models on the template have =1/2.3.",
+      "why_dismissed": "It is read only by B238, in the optional government-cost section, which is unfilled (zero), so no number depends on it. Probably an older template value; one other aim- target has 1/2.5 too."
+    },
+    {
+      "cells": "ToC #1 More local groups!B26",
+      "suspicion": "Year 1 fixed costs read B11 alone (130,000) while the at-scale figure adds the 200,000 of training staff (B27 = B12 + B18), so staff cost is phased in over the three scaling years.",
+      "why_dismissed": "A modelling choice about the ramp, stated by the two labels; not a slip."
+    },
+    {
+      "cells": "ToC #1 More local groups!A123",
+      "suspicion": "The label of the interim result says 'at scale in year 4', taking the 4 from B113, the last year the charity runs if unsuccessful.",
+      "why_dismissed": "Template wording: the formula applies the four-year chance of change happening anyway (B118), which is built on the same B113, so label and formula agree."
+    },
+    {
+      "cells": "ToC #1 More local groups!B135:B136, ToC #1 More local groups!B147",
+      "suspicion": "Mechanical leads: the rows read B26 and B27 under different labels, and B147 skips row 154, which carries the same label.",
+      "why_dismissed": "Rows 135, 136 and 147 are the fixed-cost periods and should read the totals in rows 26 and 27; row 154 is the one-off cost block's own yearly amount."
+    },
+    {
+      "cells": "ToC #1 More local groups!B119, ToC #1 More local groups!B122, ToC #1 More local groups!B141",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Rows 119 and 122 are display rows ('in case useful', and the reciprocal of row 123); row 141 is the last of the explanatory steps, which B142 repeats in one cell."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "ToC #2 Stronger local teams !D13",
+      "note": "The description of the second pathway's one-off cost is the first pathway's (bootcamp training materials, outreach and recruitment), although this tab models support for already-funded groups, and all its cost inputs equal the first tab's. Whoever audits toc-2-stronger-local-teams-r0001-r0057 should decide whether this is one shared budget (then the description is merely copied and Summary counting the cost once is right) or a leftover from copying the tab."
+    },
+    {
+      "cells": "ToC #1 More local groups!D46",
+      "note": "The description of the expected treatment effect says 'in reality X% may achieve full 10ug/m3 reduction', but the full effect in the model is 3.9 µg/m3 (2.32 after the validity adjustments in B44). Possibly left from an earlier effect size; no number is affected. Likewise D57 says 'see line 58' for the two years of impact, which are in row 61."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: I wrote a review of toc-1-more-local-groups-b156-ref-error-in-branch although I knew of it before auditing, because the cell is in my unit and I re-derived it; the review says it is not a blind repeat find and cannot count. The unit itself (25 formula cells of unchanged template) yielded nothing new: for template blocks like this one a single check, comparing the closed-form totals with the timeline under changed inputs, covers the whole block, and units made only of such rows could be ranked last.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
