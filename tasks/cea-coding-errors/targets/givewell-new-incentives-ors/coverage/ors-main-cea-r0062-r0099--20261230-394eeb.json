@@ -1,0 +1,56 @@
+{
+  "unit": "ors-main-cea-r0062-r0099",
+  "snapshot": "1560cba359d8",
+  "completed": true,
+  "checked": "Read every row of the unit with its notes; unit.py groups each row into one pattern across I:AU except rows 74 to 77 (column H differs) and row 68 (I:Q only). Rows 62 to 67: read each formula against rows 21, 39, 40 and H60 and checked the arithmetic for Bauchi by hand (row 62 = untreated share times one minus the reduction; rows 65 to 67 = shares times enrolment). Rows 73 to 77 and 84 to 86: followed every link into ORS Inputs rows 41 to 49 and read all the FILTER formulas there, including the separate patterns for the two cohort columns L and AM; opened the pasted rotavirus table in 'GBD estimates_ORS' (BL3:BU193: one cause, one year, one measure, five age groups per state) and checked the Bauchi, Jigawa and Kaduna rows against the values the model shows. Compared L62:L99 with AG62:AG99 and AM62:AM99 with AL62:AL99 using compare.py: the cohort columns equal their states in every rate row and differ only in the three rows that scale with enrolment. Rows 79, 81, 87, 89, 92, 98, 99: read each formula, checked the $ anchoring ($H80, $H83, $H$88, $H$96, $H97, $H107 all point at the single typed or linked cell in column H) and recomputed Bauchi by hand. Typed values: ran whence.py on H88 (0.3910940565 equals 'Vaccine efficacy'!H53 of the September 2024 New Incentives model in sources/1QMxEUilbd, the cell its note cites); H80 (-5%) and H91 (5%) are judgement values and agree with their notes. Searched snapshot/cells for every reader of rows 98 and 99 in all tabs. Then ran unit.py --leads and tested the one lead left for these rows.",
+  "not_checked": "The pasted GBD tables other than the rotavirus one were not checked beyond the three states above; the ORS Inputs rows are another unit's and I read only the formulas my rows copy. Rows 64, 68, 90 and 93 are illustrative and read by nothing; I checked their formulas but not their usefulness. I did not check the vaccination model's derivation of the 0.391 efficacy figure.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "ORS Main CEA!H74:H77",
+      "suspicion": "Column H of rows 74 to 77 reads ORS Inputs one row too high (H74 is ='ORS Inputs'!H41, the row of the probability above, and so on down), with a percent format, while I:AU read the matching row. Mechanical lead 3b and a lead left by another agent say the same.",
+      "why_dismissed": "True, but every cell involved holds the text dash used for 'not applicable' in the Overall column (ORS Inputs!H41:H45 are all '-'), no formula reads H74:H77, and the corrected cells would show the same dash. Nothing can change, so I judged it untidy and not worth a finding. A maintainer who disagrees can file it from this note: the cells should be ='ORS Inputs'!H42 to H45, or a typed dash as in H78."
+    },
+    {
+      "cells": "ORS Main CEA!R110:AU110",
+      "suspicion": "Row 99 (risk for an untreated child) is read in this tab only by I110:Q110; R110:AU110 multiply by row 98 (average risk) instead, although ORS Simple CEA row 19 reads row 99 for every state.",
+      "why_dismissed": "Real, and found independently by asking what reads row 99, but already filed as ors-main-cea-r110-prospective-states-average-risk. I wrote a review of that finding as a repeat find."
+    },
+    {
+      "cells": "ORS Inputs!K48",
+      "suspicion": "K84 and K85 (Jigawa early and late neonatal rotavirus deaths) are the same number, 50.36035612; the formula in ORS Inputs!K48 filters on 'Early Neonatal' where the rest of row 48 filters on 'Late Neonatal'.",
+      "why_dismissed": "Real, and found independently from the repeated value, but already filed as ors-inputs-k48-reads-early-neonatal. I wrote a review of that finding as a repeat find."
+    },
+    {
+      "cells": "ORS Main CEA!I87:AU89, ORS Inputs!H50, ORS Inputs!I46:AU46",
+      "suspicion": "Row 87 counts early and late neonatal rotavirus deaths in the share to which row 89 applies vaccine coverage and effectiveness, although the first rotavirus dose is given at six weeks. The vaccination model this block was taken from (sources/1QMxEUilbd, 'Disease burden' rows 147 to 150) removes deaths before the age of vaccination using exactly the two inputs that sit unread in ORS Inputs (row 46, under-5 rotavirus deaths, and H50, the assumed 10% ratio).",
+      "why_dismissed": "I cannot show that the inputs were meant to be wired in and not simply left over from a copied block; row 87 has its own label ('Share of under-1 diarrhea deaths caused by rotavirus') and the treatment may be a deliberate shortcut. The auditor of ors-inputs-r0001-r0065 reached the same suspicion and dismissed it for the same reason; recording that two passes arrived at it independently. If the authors did mean to exclude deaths before vaccination, the rotavirus adjustment in row 89 is somewhat too large (neonatal deaths are about a tenth of under-1 rotavirus deaths in Bauchi) and row 253 somewhat too low. Worth a person's look."
+    },
+    {
+      "cells": "ORS Main CEA!L87, ORS Main CEA!AG87",
+      "suspicion": "Kaduna's rotavirus share of under-1 diarrhoea deaths is 31%, against 44 to 50% in the other eight current northern states, which could mean the Kaduna lookups read a different table or row.",
+      "why_dismissed": "The pasted table holds these values for Kaduna (BL95:BS97: 30.22, 36.54, 817.09) and the formulas for L and AG read the same rows as for other states; the difference is in the GBD data, not in the spreadsheet."
+    },
+    {
+      "cells": "ORS Main CEA!I68:Q68",
+      "suspicion": "'As a percentage of the enrolled population' is filled for the nine current states only, has no unit or type tag, and repeats row 64.",
+      "why_dismissed": "An illustrative row that nothing reads; I67/I21 equals I63-I39 by construction, so it is redundant, not wrong."
+    },
+    {
+      "cells": "ORS Main CEA!I89:AU89, ORS Main CEA!I98:AU98",
+      "suspicion": "Mixed anchoring inside one formula ($H83 with $H$88; $H$96 with $H97).",
+      "why_dismissed": "The formulas are only filled across, never down, so the missing row anchors change nothing; every column reads the single cell in column H."
+    },
+    {
+      "cells": "ORS Main CEA!I79:AU79",
+      "suspicion": "The share of under-5 diarrhoea deaths that fall under age 1 is a ratio of annual counts from one table applied to a probability of death from another (row 73).",
+      "why_dismissed": "Both are GBD 2021 figures for the same state and cause; using a share from counts to split a probability is a modelling choice the labels describe."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py prints one line per row of values, which for a 39-column row runs to several thousand characters; a flag to truncate value lines (or to show only the first few columns) would make wide units far easier to read. Choice the instructions left to me: I did not file the off-by-one links in H74:H77 because every cell involved is a dash and nothing can differ; the task says both to file slips whose impact is none and not to file what is merely untidy, and I took the second as governing a case where even the displayed text would not change.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
