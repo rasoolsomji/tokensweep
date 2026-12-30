@@ -1,0 +1,41 @@
+{
+  "finding": "main-cea-b176-variable-cost-charged-for-adherent-babies-only",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing main-cea-r0269-r0295, before looking at the findings filed on this target (a repeat find by the model that wrote the finding, recorded as the task asks). I came to it by tracing the final result backwards: B280 = B278/B279, B278 is built on the timeline cost total B254, row 251 of the timeline is fed by B167 (while scaling) and B176 (at scale), and both multiply the cost per baby B31 by a reach taken from B91, the 12,600 babies who keep up more than 8 hours of contact. B31 is B25, =SUM(B22:B24)/B19: a hospital's yearly costs (set-up, hiring and facility management, monitoring) divided by the 1,200 babies it reaches. So the cost per baby is per baby reached, and a year at scale costs 15 hospitals x 68,700 = 1,030,500 dollars, not the 721,350 the timeline charges, which is the cost of 10.5 hospitals. The workbook says the same thing itself in two places: the interim result B96 is =B$30+B$31*B84, with the 18,000 babies of the 15 hospitals (a deliberate change, since Ambitious Impact's template and its other models multiply by the R1 reach row here), and the descriptions on rows 86 and 87 say '1,200 is the number of babies receiving the intervention'. The timing section still has the template's formulas, which know only one reach figure. Tried to refute: (1) is the cost meant per adherent baby? Then B25 would divide by 840, not 1,200, and B96 would not have been changed. (2) Does adherence lower the hospitals' costs? Nothing in rows 19 to 25 depends on it. (3) Is the difference absorbed elsewhere? No: the at-scale year of the timeline is 280,000 + 721,350 = 1,001,350 against B96 = 1,310,500, and the check cell C254 only compares the timeline with the closed form, which has the same slip. I agree with the category, the size and the fix. A side effect worth noting for my unit: B270, the 'total reach', is the variable cost total divided by B31, so it too counts adherent babies (176,400) and becomes 252,000 babies reached with the fix.",
+  "impact_check": "My own recalc.py run, with B167 set to =B$31*B166*B$84/B$91 and B176 to =B$31*B175*B$84/B$91: B176 721350 -> 1030500, B254 10397976.36 -> 13510603.57 (+29.9%), B278 10754793.82 -> 13867421.03, B266 unchanged at 214274.4144, B280 50.19168458 -> 64.71804425 (+28.9%), B281 19.92361899 -> 15.45164122, B270 176400 -> 252000, C254 still '$'. Together with the correction of B158 (the other finding on this target), B280 -> 38.14867938.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B176",
+      "formula": "=B$31*B175"
+    },
+    {
+      "cell": "Main CEA!B175",
+      "formula": "=B$91"
+    },
+    {
+      "cell": "Main CEA!B96",
+      "formula": "=B$30+B$31*B84"
+    },
+    {
+      "cell": "Main CEA!B25",
+      "formula": "=SUM(B22:B24)/B19"
+    },
+    {
+      "cell": "Main CEA!B84",
+      "value": 18000
+    },
+    {
+      "cell": "Main CEA!B91",
+      "value": 12600
+    },
+    {
+      "cell": "Main CEA!B270",
+      "formula": "=SUM(B$251:AC$251)/B$31"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
