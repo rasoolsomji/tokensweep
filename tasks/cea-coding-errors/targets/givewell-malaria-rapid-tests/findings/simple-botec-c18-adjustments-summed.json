@@ -1,0 +1,87 @@
+{
+  "id": "simple-botec-c18-adjustments-summed",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0110-r0155",
+  "category": "logic-slip",
+  "cells": [
+    "Simple BOTEC!C18",
+    "ACT stock savings!C22",
+    "ACT stock savings!C23"
+  ],
+  "claim": "Simple BOTEC!C18 ('Adjustments') is the plain sum of the six adjustments in Main!C148:C153, +1.1%, but the line below applies them as successive factors whose combined effect is -17.2%; 'ACT stock savings'!C22:C23 then use the +1.1% to turn approach 1's initial estimate into a 'final' one.",
+  "evidence": [
+    {
+      "cell": "Simple BOTEC!A17",
+      "value": "Initial cost-effectiveness estimate"
+    },
+    {
+      "cell": "Simple BOTEC!C17",
+      "value": 16.46297893
+    },
+    {
+      "cell": "Simple BOTEC!A18",
+      "value": "Adjustments"
+    },
+    {
+      "cell": "Simple BOTEC!C18",
+      "formula": "=sum(Main!C148:C153)"
+    },
+    {
+      "cell": "Simple BOTEC!C18",
+      "value": 0.01075477622
+    },
+    {
+      "cell": "Simple BOTEC!A19",
+      "value": "Final cost-effectiveness estimate"
+    },
+    {
+      "cell": "Simple BOTEC!C19",
+      "formula": "=C17*(1+Main!C148)*(1+Main!C149)*(1+Main!C150)*(1+Main!C151)*(1+Main!C152)*(1+Main!C153)"
+    },
+    {
+      "cell": "Simple BOTEC!C19",
+      "value": 13.63073897
+    },
+    {
+      "cell": "ACT stock savings!A22",
+      "value": "Adjustments"
+    },
+    {
+      "cell": "ACT stock savings!C22",
+      "formula": "='Simple BOTEC'!C18"
+    },
+    {
+      "cell": "ACT stock savings!A23",
+      "value": "Final cost-effectiveness estimate"
+    },
+    {
+      "cell": "ACT stock savings!C23",
+      "formula": "=C21*(100%+C22)"
+    },
+    {
+      "cell": "ACT stock savings!C23",
+      "value": 2.490115499
+    },
+    {
+      "cell": "GW adjustments!B30",
+      "formula": "=(1+B26)*(1+B27)*(1+SUM(B28:B29))-1"
+    }
+  ],
+  "expected": "C18 should be the combined effect of the adjustments as they are applied, the product of the factors minus 1 (equivalently C19/C17-1), so that the three lines read initial estimate, net adjustment, final estimate.",
+  "proposed_fix": [
+    {
+      "cell": "Simple BOTEC!C18",
+      "formula": "=C19/C17-1"
+    }
+  ],
+  "explanation": "Rows 17 to 19 of Simple BOTEC read as a three-line sum-up: initial estimate 16.46, adjustments, final estimate 13.63. The middle line shows +1% (0.0108). It is the arithmetic sum of income effects +11.9%, other benefits +39.2%, grantee factors -40%, leverage -3.0%, funging -16.8% and ACT stocks +9.8%. The model does not add these: Main!C155 and Simple BOTEC!C19 multiply them as factors, and because a -40% factor is applied to a base that the positive adjustments have enlarged, the combined effect is negative, 13.63/16.46 - 1 = -17.2% (the workbook's own 'GW adjustments'!B30 computes an overall adjustment this way, as a product minus 1). So the line reports an adjustment of the wrong sign for the step it sits in: 16.46 raised by 1% is 16.64, not 13.63. The figure has one reader. 'ACT stock savings'!C22 copies it ('From Simple CEA') and C23 applies it as (100%+C22) to approach 1's initial estimate, giving a 'Final cost-effectiveness estimate' of 2.49 where the model's net adjustment gives 2.04. Neither C18 nor C23 feeds the result: the adjustment Main takes from that tab is C24, which does not use them. Innocent explanation considered: that C18 is meant only as a rough tally. A tally that is then applied as a multiplier in another tab, and that differs in sign from the step it summarises, is not doing what its label says. I am less sure of this than of the other findings because the authors may regard the line as informal; the arithmetic is not in doubt. The cells are outside the unit I was auditing; I reached them by checking what reads Main rows 148 to 153.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell named in the README moves; two displayed numbers are wrong today. recalc.py with Simple BOTEC!C18 set to =C19/C17-1: C18 0.01075477622 -> -0.1720369061, 'ACT stock savings'!C22 the same, 'ACT stock savings'!C23 2.490115499 -> 2.039786288 (-18.1%); Main!C2 and Simple BOTEC!C19 unchanged. I used 'small' because neither 'none' nor 'latent' describes a stored number that is wrong but reaches no result."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

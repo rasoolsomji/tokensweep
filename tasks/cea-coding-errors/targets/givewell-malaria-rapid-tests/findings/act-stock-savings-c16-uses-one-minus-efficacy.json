@@ -1,0 +1,89 @@
+{
+  "id": "act-stock-savings-c16-uses-one-minus-efficacy",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0110-r0155",
+  "category": "logic-slip",
+  "cells": [
+    "ACT stock savings!C16"
+  ],
+  "claim": "'ACT stock savings'!C16 (deaths averted by the ACTs that testing saves, approach 1) multiplies the cases treated and their untreated case-fatality rate by one minus the efficacy of treatment (16%) where the efficacy itself (84%) is called for, so approach 1 is 5.25 times too small and the adjustment Main!C153 takes from it is 9.8% where it would be 41.6%.",
+  "evidence": [
+    {
+      "cell": "ACT stock savings!A12",
+      "value": "Number of ACTs used on people with malaria, who counterfactually would not recieve ACT treatment"
+    },
+    {
+      "cell": "ACT stock savings!A14",
+      "value": "CFR for untreated malaria"
+    },
+    {
+      "cell": "ACT stock savings!A15",
+      "value": "Efficacy of treatment"
+    },
+    {
+      "cell": "ACT stock savings!C15",
+      "formula": "='Simple BOTEC'!D9"
+    },
+    {
+      "cell": "ACT stock savings!C15",
+      "value": 0.84
+    },
+    {
+      "cell": "ACT stock savings!A16",
+      "value": "Deaths averted"
+    },
+    {
+      "cell": "ACT stock savings!C16",
+      "formula": "=C12*C14*(100%-C15)"
+    },
+    {
+      "cell": "ACT stock savings!C16",
+      "value": 82.87876095
+    },
+    {
+      "cell": "ACT stock savings!C42",
+      "formula": "=C31*C35*C38*C39"
+    },
+    {
+      "cell": "ACT stock savings!A39",
+      "value": "ACT effectiveness"
+    },
+    {
+      "cell": "Simple BOTEC!D11",
+      "formula": "=C4*D8*D9*D10"
+    },
+    {
+      "cell": "Main!C82",
+      "formula": "=C29*C78*C37*C40"
+    },
+    {
+      "cell": "ACT stock savings!C24",
+      "formula": "=C20/sum(Main!C118:C119)"
+    },
+    {
+      "cell": "ACT stock savings!C24",
+      "value": 0.1496460531
+    },
+    {
+      "cell": "Main!C153",
+      "formula": "=average('ACT stock savings'!$C24,'ACT stock savings'!$C57)"
+    }
+  ],
+  "expected": "C16 should multiply by the efficacy of treatment: cases who would otherwise go untreated, times the untreated case-fatality rate, times the share of those deaths that treatment prevents.",
+  "proposed_fix": [
+    {
+      "cell": "ACT stock savings!C16",
+      "formula": "=C12*C14*C15"
+    }
+  ],
+  "explanation": "Approach 1 counts the ACTs that testing saves, narrows them to those that reach a person with malaria who would otherwise have gone untreated (C12, 89,375), and turns that into deaths averted in C16. The three factors are labelled: C12 the people newly treated, C14 'CFR for untreated malaria' (0.58%), C15 'Efficacy of treatment' (84%, read from Simple BOTEC!D9, which is Main!C40, the effectiveness of ACTs). Deaths averted by treating people who would otherwise be untreated is people times the untreated fatality rate times the share of deaths treatment prevents. C16 instead multiplies by (100%-C15), 16%, which is the share of deaths that treatment does not prevent: it computes the deaths that still occur among the treated, and labels them averted. Every other place in the workbook that turns newly treated malaria cases into deaths averted multiplies by the efficacy: approach 2 on the same tab (C42 and C43, =C31*C35*C38*C39 with C39 'ACT effectiveness'), Simple BOTEC!D11 (=C4*D8*D9*D10 with D9 the same 84%) and Main rows 82 to 87 (=C29*C78*C37*C40). The test that settles it: set the efficacy to 100% (Main!C40 = 1). A perfectly effective drug should avert the most deaths; C16 goes to 0 and the approach 1 adjustment C24 to 0%. With efficacy 50% C16 is 259, three times today's 83, so as written the tab says a worse drug saves more lives. I looked for a reading under which it is right: there is no note on the tab's cells, column D says only 'Calculation', and 'efficacy' is used in the ordinary sense in the cell C15 itself copies. A deliberate haircut for conservatism would be a typed, labelled factor like the three guesstimates in C9:C11, not one minus an efficacy read from the model. The slip is outside the unit I was auditing (Main rows 110 to 155); I reached it by tracing Main!C153, which averages this tab's two results into the final estimate.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with 'ACT stock savings'!C16 set to =C12*C14*C15: C16 82.87876095 -> 435.113495, C24 0.1496460531 -> 0.7856417787, Main!C153 0.09786172196 -> 0.4158595848, Main!C2 13.54545547 -> 17.46892398 (+29%), Simple BOTEC!C19 13.63073897 -> 17.57891001 (+29%), Sensitivity analyses!F3 13.24492409 -> 17.08134307 and every other scenario in F3:U3 +29%. Main!C120 (cost per death averted) does not include this adjustment and is unchanged. Demonstration as written: Main!C40 = 1 gives C16 = 0 and C24 = 0; Main!C40 = 0.5 gives C16 = 258.996128."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

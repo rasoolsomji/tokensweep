@@ -1,0 +1,76 @@
+{
+  "unit": "main-r0110-r0155",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "Read Main in full (rows 1 to 155) so that every reference from the unit could be followed to an input. Rows 111 to 127: recomputed each formula by hand from rows 90, 91, 107 and 108, checked the SUM ranges in C120 and C121, and that the two shares in rows 126 and 127 add to 1. Ran whence.py on the typed values: the moral weights C116 and C117 match 'GiveWells moral weights and dis'!H8 and H9 (malaria, under 5 and 5 or older) in sources/1GAcGQSyBQ, and C132 matches the nets model (sources/1VEtie59Tg, Inputs!H145). Rows 130 to 145: compared the income-effects block line by line with rows 96 to 107 and 120 to 121 of the nets model's Main CEA, including the PV call with payments at the start of the period; the typed 10, 4%, 40 and 2 equal that model's values. Rows 148 to 155: checked that C149, C151 and C152 read the rows of GW adjustments with the same labels (26, 28, 29), that the four weights there sum to 1, that C153 averages the two cells labelled 'Implied adjustment for ACT stocks preserved', and read the whole ACT stock savings tab behind them. Then followed the unit's readers: listed every formula in other tabs that reads Main, checked that rows 112 to 149 of Sensitivity analyses read the Main rows with the same labels (they sit four rows higher), compared every cell of scenario columns O, Q, R and S with the base column F after adjusting for position, and recomputed Simple BOTEC rows 14 to 19 against Main. After that ran git pull, unit.py --leads (no leads, no filed findings) and pick.py --existing on the cells of each finding.",
+  "not_checked": "The typed adjustment figures in GW adjustments rows 2 to 23 against the four models they come from (the tab does not link the versions; that tab is its own unit). The cash benchmark 0.0033545 has no match in sources/ and was accepted as GiveWell's standard figure. Main rows 1 to 108, CFRs and GBD 2021 were read for orientation and for the references the unit makes into them, not audited. The typed guesstimates in ACT stock savings (C9:C11, C27) were not questioned. Sensitivity analyses was compared with Main only for the rows that read the unit and for the four scenario columns named above.",
+  "findings": [
+    "act-stock-savings-c16-uses-one-minus-efficacy",
+    "sensitivity-analyses-q45-scenarios-not-applied",
+    "simple-botec-c19-leverage-and-funging-compounded",
+    "simple-botec-c18-adjustments-summed",
+    "simple-botec-c17-cash-benchmark-typed",
+    "main-a15-label-says-over-14"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main!C120, Main!C126:C127",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "They are results for the reader (cost per death averted, shares of value); Simple BOTEC recomputes the cost per death and arrives at the same 1,520.32."
+    },
+    {
+      "cells": "Main!C130:C131",
+      "suspicion": "The income block multiplies cases newly treated by the nets model's income gain per malaria case averted, with no factor for ACT effectiveness (84%), although the mortality rows apply it.",
+      "why_dismissed": "A modelling choice about how to carry an income effect over from a prevention model to a treatment one; the labels say 'cases counterfactually treated' and the formulas do count those. Applying the 84% would lower Main!C2 by about 1.7%, for a person to judge."
+    },
+    {
+      "cells": "Main!C131",
+      "suspicion": "Cases among children aged 5-14 use the blended over-5 prevalence in C15, not the GBD figure for ages 5 to 14.",
+      "why_dismissed": "The model works with two age groups throughout and C15's note says so; a simplification, not a wrong reference. (The label on A15 is filed.)"
+    },
+    {
+      "cells": "Main!C155",
+      "suspicion": "Income effects, other benefits and ACT stocks are applied as successive factors, where the nets model adds income to the units of value before the adjustments.",
+      "why_dismissed": "Multiplying by (1+C148), with C148 the ratio of income value to mortality value, is the same as adding the income value; the other factors follow the nets model's order (supplemental adjustments, grantee factors, leverage plus funging)."
+    },
+    {
+      "cells": "Main!C150",
+      "suspicion": "The grantee-level adjustment is a typed -40% while 'GW adjustments'!B27 computes -7.8% and is unused.",
+      "why_dismissed": "Explained in the note on D150 and in the README."
+    },
+    {
+      "cells": "Main!C144",
+      "suspicion": "Row is tagged 'input' but holds =1/ln(2).",
+      "why_dismissed": "The value is the standard one (the nets model's Inputs has 1.442695041); a row-type tag that is merely imprecise."
+    },
+    {
+      "cells": "ACT stock savings!C30:C32",
+      "suspicion": "The weekly number of malaria patients divides the whole grant's cases by 8, treating the tests as two months' supply of eight weeks.",
+      "why_dismissed": "Stated in the labels of rows 27 and 28 ('two-month period'); a modelling assumption."
+    },
+    {
+      "cells": "Sensitivity analyses!C149",
+      "suspicion": "The old Nigeria column reads 'ACT stock savings'!C22 and C55 (the 'Adjustments' line and the cash benchmark) where Main reads C24 and C57.",
+      "why_dismissed": "Columns C to E are the superseded setup the README describes; they end in #REF! and nothing reads them. Not filed, but it shows rows were inserted in that tab after the column was built."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analyses!P2:P150",
+      "note": "Not checked beyond a glance: the header of column P names three changes (no prevalence adjustment, lower non-malaria efficacy, lower non-malaria rate). Whoever audits this tab should confirm all three are typed (P14, P41 and P55, P40 and P54), given that columns Q and S turned out to have none of theirs."
+    },
+    {
+      "cells": "Sensitivity analyses!F116:U117",
+      "note": "Columns F to U multiply and divide by a typed 1.08 to get from the RDT budget in row 5 back to the grant size, while Main!C120 and C121 read the grant size directly. Equal today; they part if the overhead rate in Main!C5 changes. Left for the auditor of those rows."
+    },
+    {
+      "cells": "ACT stock savings!C19",
+      "note": "Approach 1 values each death averted at the model's average units of value per death (Simple BOTEC!C16, which mixes malaria and non-malaria deaths and both age groups), while approach 2 uses the under-5 and over-5 weights separately. Probably a deliberate shortcut; not filed."
+    }
+  ],
+  "feedback": "One of the six findings ('simple-botec-c18-adjustments-summed') concerns numbers that are wrong today but reach no output cell; neither 'none' nor 'latent' describes that, so I used 'small' and said so in the basis, as earlier records in this repository have done. A size for 'a displayed number is wrong, no result moves' would remove the guesswork. Five of the six findings are outside the unit's rows, in tabs whose own units nobody has audited yet (ACT stock savings, Simple BOTEC, Sensitivity analyses); I filed them under this unit as the task says, and the auditors of those units should review them, not refile. The cautious choice I made where the instructions were silent: for the typed cash benchmark, which the target's README already mentions as typed again, I still filed a finding, because the README is this project's orientation and not a note by the publisher.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "sensitivity-analyses-q45-scenarios-not-applied",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0110-r0155",
+  "category": "other",
+  "cells": [
+    "Sensitivity analyses!Q3",
+    "Sensitivity analyses!S3",
+    "Sensitivity analyses!Q45",
+    "Sensitivity analyses!S45"
+  ],
+  "claim": "Columns Q ('CE if we assume no malaria-related benefits') and S ('Threshold malaria treatment rate = 6pp') of Sensitivity analyses hold exactly the base column's formulas, with no changed input, so both show the base result 13.24; with the change each header names, Q3 would be 2.64 and S3 8.68.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analyses!F2",
+      "value": "PMI average"
+    },
+    {
+      "cell": "Sensitivity analyses!Q2",
+      "value": "CE if we assume no malaria-related benefits (ie. no difference in ACT use from RDTs)"
+    },
+    {
+      "cell": "Sensitivity analyses!R2",
+      "value": "CE if we assume no non-malaria benefits (ie. no difference in non-malaria tx use from RDTs)"
+    },
+    {
+      "cell": "Sensitivity analyses!S2",
+      "value": "Threshold malaria treatment rate = 6pp"
+    },
+    {
+      "cell": "Sensitivity analyses!F3",
+      "value": 13.24492409
+    },
+    {
+      "cell": "Sensitivity analyses!Q3",
+      "value": 13.24492409
+    },
+    {
+      "cell": "Sensitivity analyses!S3",
+      "value": 13.24492409
+    },
+    {
+      "cell": "Sensitivity analyses!R3",
+      "value": 10.60248336
+    },
+    {
+      "cell": "Sensitivity analyses!Q34",
+      "formula": "=Main!$C37"
+    },
+    {
+      "cell": "Sensitivity analyses!Q45",
+      "formula": "=Main!$C48"
+    },
+    {
+      "cell": "Sensitivity analyses!S34",
+      "formula": "=Main!$C37"
+    },
+    {
+      "cell": "Sensitivity analyses!S45",
+      "formula": "=Main!$C48"
+    },
+    {
+      "cell": "Sensitivity analyses!F45",
+      "formula": "=Main!$C48"
+    },
+    {
+      "cell": "Sensitivity analyses!F54",
+      "formula": "=Main!$C57"
+    },
+    {
+      "cell": "Sensitivity analyses!R54",
+      "value": 0.4
+    },
+    {
+      "cell": "Sensitivity analyses!R40",
+      "formula": "=Main!$C43"
+    },
+    {
+      "cell": "Sensitivity analyses!R40",
+      "value": 0.4
+    }
+  ],
+  "expected": "Column Q should have the rate of ACT treatment with a positive test (Q45) equal to the presumptive rate without tests (Q34, 70%), as column R does for the non-malaria rates; column S should have the two rates 6 percentage points apart.",
+  "proposed_fix": [
+    {
+      "cell": "Sensitivity analyses!Q45",
+      "value": 0.7
+    },
+    {
+      "cell": "Sensitivity analyses!S45",
+      "value": 0.76
+    }
+  ],
+  "explanation": "Each column from G to U of this tab repeats the base column F with one or two inputs overtyped, as row 2 names: for example column R, 'no non-malaria benefits (ie. no difference in non-malaria tx use from RDTs)', has a typed 0.4 in R54 (the rate of non-malaria treatment with tests) equal to the rate without tests in R40, where F54 is =Main!$C57 (0.69). I compared every cell of columns Q and S with column F after adjusting for position. Apart from the header in row 2 (and an empty helper cell in row 36 that other scenario columns also have), they are identical: no typed value anywhere, and Q34, Q45, S34 and S45 are the same links to Main as F34 and F45. So Q3 and S3 equal F3 to every digit, 13.24492409. Column Q's header says there is no difference in ACT use from RDTs; the model's malaria benefit comes from the difference between row 45 (80.5% treated after a positive test) and row 34 (70% treated presumptively), so the scenario needs those two equal, the mirror of what column R does. Column S's header says the malaria treatment rate (the same difference, 10.5 points in the base) is 6 points. Neither change is present. That the changes were once there, or were meant to be, shows in the numbers they give: with Q45 = 0.7, Q3 is 2.642, and that plus R3 (10.602, the result with only malaria benefits) is 13.245, the base result, so the two columns are the two halves of a decomposition; with S45 = 0.76, S3 is 8.68, just above the 8x at which a 'threshold' would be read. A reader of the tab as published is told that the grant is still 13x with no malaria benefit at all, when the model's own answer is under 3x. Innocent explanations considered: that the scenario was run by changing Main by hand and reading off the result (then the column would hold a pasted value, not live formulas that return the base case); and that 'no malaria-related benefits' is meant to change something outside these columns (no cell of column Q differs from F, and rows 87, 88 and 122 of column Q still show malaria deaths averted and a 78% malaria share). I typed values in the proposed fix because that is how the neighbouring scenarios are entered; =Q34 and =S34+0.06 give the same results. These cells are outside the unit I was auditing; I reached them by checking which rows of this tab read Main rows 110 to 155.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py. 'Sensitivity analyses'!Q45 = 0.7: Q3 13.24492409 -> 2.642440726 (-80%), Q87 117.1493748 -> 0, Q88 294.7532365 -> 0, Q122 (share of value from malaria deaths) 0.7761044093 -> 0. 'Sensitivity analyses'!S45 = 0.76: S3 13.24492409 -> 8.677055761 (-34.5%); setting S34 to =S45-0.06 instead gives the same 8.677055761. The README names 'Sensitivity analyses'!F3:U3 among the output cells, and these are two of them; Main!C2 and the other scenarios do not move, since nothing reads this tab."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

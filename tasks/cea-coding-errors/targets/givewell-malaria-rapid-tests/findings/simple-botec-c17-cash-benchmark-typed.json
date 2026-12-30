@@ -1,0 +1,92 @@
+{
+  "id": "simple-botec-c17-cash-benchmark-typed",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0110-r0155",
+  "category": "hardcoded-value",
+  "cells": [
+    "Simple BOTEC!C17",
+    "ACT stock savings!C21",
+    "ACT stock savings!C55",
+    "Simple BOTEC!C1"
+  ],
+  "claim": "The cash benchmark 0.0033545, an input in Main!C122, is typed again inside the formulas of Simple BOTEC!C17 and 'ACT stock savings'!C21 and as a value in 'ACT stock savings'!C55 (whose own note says 'From Main CEA'), and the grant size is typed again in Simple BOTEC!C1; a change to either input in Main leaves the restated result Simple BOTEC!C19 where it was.",
+  "evidence": [
+    {
+      "cell": "Main!A122",
+      "value": "Value generated per dollar donated to GiveDirectly's unconditional cash transfer program"
+    },
+    {
+      "cell": "Main!C122",
+      "value": 0.0033545
+    },
+    {
+      "cell": "Simple BOTEC!C17",
+      "formula": "=C14*C16/C1/0.0033545"
+    },
+    {
+      "cell": "ACT stock savings!C21",
+      "formula": "=C16*C19/C3/0.0033545"
+    },
+    {
+      "cell": "ACT stock savings!C55",
+      "value": 0.0033545
+    },
+    {
+      "cell": "ACT stock savings!D55",
+      "value": "From Main CEA"
+    },
+    {
+      "cell": "ACT stock savings!C50",
+      "formula": "=Main!C116"
+    },
+    {
+      "cell": "Sensitivity analyses!F118",
+      "formula": "=Main!$C122"
+    },
+    {
+      "cell": "Simple BOTEC!A1",
+      "value": "Grant size"
+    },
+    {
+      "cell": "Simple BOTEC!C1",
+      "value": 842000
+    },
+    {
+      "cell": "Main!C4",
+      "value": 842000
+    },
+    {
+      "cell": "ACT stock savings!C3",
+      "formula": "=Main!C4"
+    }
+  ],
+  "expected": "The three benchmark cells should read Main!C122 and Simple BOTEC!C1 should read Main!C4, as the neighbouring cells of the same tabs do for their other inputs.",
+  "proposed_fix": [
+    {
+      "cell": "Simple BOTEC!C17",
+      "formula": "=C14*C16/C1/Main!C122"
+    },
+    {
+      "cell": "ACT stock savings!C21",
+      "formula": "=C16*C19/C3/Main!C122"
+    },
+    {
+      "cell": "ACT stock savings!C55",
+      "formula": "=Main!C122"
+    },
+    {
+      "cell": "Simple BOTEC!C1",
+      "formula": "=Main!C4"
+    }
+  ],
+  "explanation": "Main!C122 is the model's input for the value of a dollar given to GiveDirectly, and Main!C4 the grant budget. Both restating tabs take everything else from Main by reference: Simple BOTEC reads Main for its rates, efficacies and adjustments, and 'ACT stock savings' reads Main!C4 for the cost (C3), Main!C116:C117 for the moral weights (C50:C51, noted 'From Main CEA') and so on. The benchmark is the exception. It is a literal inside two formulas and a typed value in C55, and C55's note in column D says 'From Main CEA' like the linked cells around it, so the authors' own description is of a link. The scenario columns of Sensitivity analyses show the intended pattern (F118 =Main!$C122). Simple BOTEC!C1 likewise types the 842,000 that 'ACT stock savings'!C3 links. Nothing disagrees today. The benchmark is a figure GiveWell revises between model versions, and the grant size is the first input of the model, so both are inputs the authors would expect to change. I did not include the 1.08 overhead factor in Simple BOTEC!C2, because Main itself has it only as a number inside Main!C5. The cells are outside the unit I was auditing (which contains Main!C122); I found them by looking for what reads that input.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Main!C122 = 0.0034, workbook as it stands: Main!C2 13.54545547 -> 13.36418541 (-1.34%) and Sensitivity analyses!F3 13.24492409 -> 13.06767584, while Simple BOTEC!C17 (16.46297893), Simple BOTEC!C19 (13.63073897), 'ACT stock savings'!C21 (2.463619819) and C56 (0.7585711145) do not move. Same input with the three benchmark cells linked: Simple BOTEC!C17 -> 16.24266554, C19 -> 13.44832761, 'ACT stock savings'!C21 -> 2.430650789, C56 -> 0.7484196481, each -1.34% like Main. Main!C4 = 900000 as the workbook stands: Main!C10 2607456.955 -> 2787068.004, while Simple BOTEC!C2 stays 2607456.955 and Simple BOTEC!C14 (total deaths averted) stays 553.8319203; the ratios Main!C2, Main!C120 and Simple BOTEC!C19 do not depend on the grant size."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
