@@ -1,0 +1,63 @@
+{
+  "unit": "program-reach-r0001-r0038",
+  "snapshot": "66df6ab248a4",
+  "completed": true,
+  "checked": "Read every row of the unit. Rows 2 to 5 (the summary block): read each of the 56 formulas, checked that each state column reads the rows for its own state (rows 210 to 235, 236 to 261 and 366 to 391 run in the same state order as columns K to AJ), and reconciled the totals with what Main CEA uses (I2 = Main CEA I15 - I16; I3 = I39 - I40 - I41; K4 = K65 + K66; K5 = K87 - K88 - K89). Rows 10 to 24 (links to Inputs): checked each row against the Inputs row it names (rows 35 to 43, 47, 48 and 151), column by column through unit.py's grouping, and read the Inputs formulas and notes behind them. Rows 13 and 25 to 36: read each formula, checked the anchoring, the cap logic and that the yearly additions in rows 23 and 24 are in the same units as the year-1 figures (Inputs rows 47 and 48 already carry the SVS or MVS share, the share without treatment, the skeptical-prior discount and household size). Then checked everything that reads the unit: a script over snapshot/cells confirmed that the stored values of the TRANSPOSE rows 139 to 190 equal rows 27 to 31 and 32 to 36 of the state named in each row's label, and that rows 279 to 304 and 312 to 337 anchor the column of the state in their label and the row for the year in their column; rows 43, 44, 51, 52, 55, 56, 94, 95, 102, 103, 106, 107 and Program costs!H13 read column I for Andhra Pradesh and J for Madhya Pradesh. Followed row 18 into Inputs row 39 and the pasted JJM table in Source data (AZ3:BL35) and recomputed the shares for five states by hand, which is where the finding comes from; a check of snapshot/cells showed that the six cells in the finding are the only text cells among the 384 of BA4:BL35, and that the typed JJM rows 44 to 46 of Inputs are all numbers. Ran unit.py --leads afterwards and tested both leads.",
+  "not_checked": "The typed JJM and NFHS figures in Inputs rows 35 to 38, 41 and 44 to 46 were only sanity-checked (households times household size against rural population); their sources are websites and reports that are not in sources/. Evidence Action's unpublished estimates in Inputs row 42 cannot be checked. I did not audit rows 39 onward of Program reach beyond what reads rows 1 to 38.",
+  "findings": [
+    "source-data-be7-numbers-stored-as-text"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Program reach!I14:AJ14",
+      "suspicion": "The state cells of the discount-rate row read Inputs row 43 (skeptical prior) instead of row 151.",
+      "why_dismissed": "Real, found independently, and already filed as program-reach-i14-reads-skeptical-prior; I wrote a repeat-find review of it instead of filing again."
+    },
+    {
+      "cells": "Program reach!H5",
+      "suspicion": "The overall cell sums the additional people reached through funding opportunities in all 26 other states (1,080,914,733), while the model counts only Rajasthan, Bihar and Uttar Pradesh in this stream (Main CEA!H87:H89 are =sum(K,W,AI), per the note on Main CEA!C86): 383.6 million on the same basis. A reader of H5 would take the larger figure as the expected reach of the stream.",
+      "why_dismissed": "Not settled, so not filed. Nothing reads H5, the row computes every state just as Main CEA rows 87 to 108 do, and the total may be meant as a plain row total of what is shown. A person may want to decide whether H5 should be =sum(K5,W5,AI5)."
+    },
+    {
+      "cells": "Program reach!I2:J3",
+      "suspicion": "The sums run to column AK in I2, J2 and I3 but to AJ in J3; the year columns end at AJ.",
+      "why_dismissed": "Column AK is empty in rows 72, 73 and 121, and the rows hold text dashes beyond the modelled years, so the totals are the same. Untidy only."
+    },
+    {
+      "cells": "Program reach!K4:AJ4",
+      "suspicion": "Lead left by another agent: the second range of each sum stops at column Y where the first runs to AJ.",
+      "why_dismissed": "Tested: all 26 cells of the row have this shape. Rows 236 to 261 hold values in I:T and a dash in U:AJ, so nothing is left out; it would matter only if the MVS rows were extended past year 17, which the SVS rows are not either."
+    },
+    {
+      "cells": "Program reach!A2:A5",
+      "suspicion": "The labels say 'number of additional people reached' but the figures add people covered at the end of each year over many years, which Main CEA calls person-years of effective coverage.",
+      "why_dismissed": "Imprecise wording on a summary block that nothing reads; the Key defines person-years and Main CEA uses the term."
+    },
+    {
+      "cells": "Program reach!I27:AJ27",
+      "suspicion": "The MIN against row 25 can never bind, because row 27 is row 25 times the tap-connection share in row 20, which is at most 1.",
+      "why_dismissed": "A redundant guard, harmless; it does bind in rows 28 to 31."
+    },
+    {
+      "cells": "Program reach!K13:AJ13, Program reach!I36:J36",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "People per device is needed only where device counts are modelled (Andhra Pradesh and Madhya Pradesh); the other states are modelled from coverage rates. MVS sites are not modelled for the two grant states. Rows 2 to 5 column H are display totals."
+    },
+    {
+      "cells": "Inputs!O39",
+      "suspicion": "Telangana's SVS share is the average of the other 27 states while its neighbours are computed from the JJM table.",
+      "why_dismissed": "The pasted JJM table has no row for Telangana, so an average stands in for missing data. Outside my unit; no note explains it, but it is not a slip."
+    },
+    {
+      "cells": "Inputs!I39:AJ39",
+      "suspicion": "The share adds 'connections planned' and 'connections provided' for each scheme status, so completed and ongoing schemes are counted on both measures.",
+      "why_dismissed": "A choice of measure applied the same way to SVS and MVS and described in the note; not mechanical."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Measuring the finding took three recalc.py passes with about 90 --set arguments, because the change has to be carried by hand through two layers of TRANSPOSE rows; the README's warning about this was what made it possible. A recalc.py option to treat a TRANSPOSE of a plain range as a link would remove the need. A choice the instructions left to me: I listed the target's findings folder while checking for an existing finding on cells outside my unit, before I had run unit.py --leads, and so saw the file name of the finding on row 14; I had already noted that slip, and I say so in the review. pick.py --existing on the specific cells would have avoided it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

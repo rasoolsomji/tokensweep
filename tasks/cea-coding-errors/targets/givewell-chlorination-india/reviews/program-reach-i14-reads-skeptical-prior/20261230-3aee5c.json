@@ -1,0 +1,37 @@
+{
+  "finding": "program-reach-i14-reads-skeptical-prior",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing program-reach-r0001-r0038, before running unit.py --leads (I had seen the finding's file name in a directory listing a few minutes after noting the slip, which is how I knew not to file it again). Row 14 of Program reach is the yearly discount rate: E14 links to the label of Inputs row 151 and F14:H14 are =Inputs!F151 to =Inputs!H151. From I14 to AJ14 the formula is =Inputs!I43 filled across, which is Inputs row 43, 'Adjustment for skeptical prior (discount)', the row that Program reach row 22 reads in full (=Inputs!F43 across F:AJ). Every other linked row of the block (10 to 12, 17 to 24) reads one Inputs row across all its columns, so row 14 is the only one that changes source row partway, and the row it switches to is the one eight rows below it in the same block: a formula copied from row 22. Tried to refute: (1) both Inputs!I43:AJ43 and Inputs!I151:AJ151 hold a dash in every state column, so the cells show the same thing either way; (2) trace.py shows nothing reads I14:AJ14, since the four rows that use the discount rate (78, 127, 266, 396) all read $H$14; (3) there is no note on the row. So it is a wrong row with no possible effect on any number, as the finding says. Category, size and fix are right.",
+  "impact_check": "My own recalc.py run with Program reach!I14:AJ14 set to =Inputs!I151 filled across: I14 stays '-', and Main CEA!H2 2.552449208, H3 5.237521931, H4 6.880379686, H5 6.968903481 and H6 21.63925431 are all unchanged.",
+  "evidence": [
+    {
+      "cell": "Program reach!H14",
+      "formula": "=Inputs!H151"
+    },
+    {
+      "cell": "Program reach!I14",
+      "formula": "=Inputs!I43"
+    },
+    {
+      "cell": "Program reach!I22",
+      "formula": "=Inputs!I43"
+    },
+    {
+      "cell": "Inputs!E43",
+      "value": "Adjustment for skeptical prior (discount)"
+    },
+    {
+      "cell": "Inputs!C151",
+      "value": "Yearly discount rate for people reached in future years"
+    },
+    {
+      "cell": "Program reach!I78",
+      "formula": "=(1/(1+$H$14))^I38"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
