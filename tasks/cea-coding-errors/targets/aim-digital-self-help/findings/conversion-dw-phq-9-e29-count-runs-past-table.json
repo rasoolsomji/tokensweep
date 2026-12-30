@@ -1,0 +1,69 @@
+{
+  "id": "conversion-dw-phq-9-e29-count-runs-past-table",
+  "snapshot": "4e8ac80051bb",
+  "unit": "conversion-dw-phq-9-r0001-r0030",
+  "category": "range-error",
+  "cells": [
+    "Conversion DW PHQ-9!E29"
+  ],
+  "claim": "E29, the weight for a PHQ-9 score of 26, divides the gap between the severe mean and the severe upper bound by counta(C28:C31), a range that has slid one row past the end of the table and counts 3 where the two cells above it count 4, so the step into score 26 is a third too large and E29 is 0.782 where even steps give 0.770.",
+  "evidence": [
+    {
+      "cell": "Conversion DW PHQ-9!E27",
+      "formula": "=($E$30-$E$26)/counta(C26:C29)+E26"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E28",
+      "formula": "=($E$30-$E$26)/counta(C27:C30)+E27"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E29",
+      "formula": "=($E$30-$E$26)/counta(C28:C31)+E28"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E29",
+      "value": 0.7820773747
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E28",
+      "value": 0.7325779592
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E26",
+      "value": 0.6583288358
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E30",
+      "value": 0.8068270825
+    },
+    {
+      "cell": "Conversion DW PHQ-9!C30",
+      "value": "Severe"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!C31",
+      "value": ""
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E14",
+      "formula": "=(($E$17-$E$13)/(COUNTA($B$13:$B$16))+E13)"
+    }
+  ],
+  "expected": "E29 should add the same quarter of the gap as E27 and E28, with the count taken over a fixed range of four cells as the moderate block does with COUNTA($B$13:$B$16).",
+  "proposed_fix": [
+    {
+      "cell": "Conversion DW PHQ-9!E27:E29",
+      "formula": "=($E$30-$E$26)/COUNTA($C$26:$C$29)+E26"
+    }
+  ],
+  "explanation": "Scores 24, 25 and 26 are interpolated between the severe mean at score 23 (E26, 0.658) and the severe upper bound at score 27 (E30, 0.807): four equal steps of (E30-E26)/4 = 0.0371. Each formula gets the 4 from a COUNTA over a four-cell stretch of column C, but the stretch is written without $ signs and moves down with the formula: C26:C29 in E27, C27:C30 in E28, C28:C31 in E29. The table ends at row 30, so C31 is empty, the last count is 3, and E29 adds (E30-E26)/3 = 0.0495 to E28. The steps into scores 24 to 27 are therefore 0.0371, 0.0371, 0.0495 and 0.0247 where the construction means four of 0.0371, and E29 is 0.7821 against 0.7697. The moderate block (E14:E16) anchors its count with $ signs and does not have the problem; the block for scores 19 to 21 (E22:E24) uses sliding ranges too but they stay inside the table. In the proposed fix the range is anchored and the formula is filled down from E27, so E28 adds to E27 and E29 to E28 as now. Nothing in the notes describes an uneven step. No trial score in 'Effects WHO Step-by-Step' rounds to 26 (the highest mean looked up is 17), so no result reads the cell today.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with E29 set to =($E$30-$E$26)/counta($C$26:$C$29)+E28: E29 0.7820773747 -> 0.7697025208 (-1.58%); E27, E28 and E30 unchanged; Results!F15:F17 unchanged (120.3045601, 81.61191732, 97.25096175), because the lookups in 'Effects WHO Step-by-Step' columns P:S read no score above 17. To show the cell is live: with 'HLI data on Kaya Guides'!BT4 set to 26, 'Effects WHO Step-by-Step'!Q3 returns 0.7820773747 as written and 0.7697025208 with the correction. A trial mean of 26 is not a likely input, so in practice the wrong number is the table entry itself."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "conversion-dw-phq-9-e17-moderate-mean-one-score-high",
+  "snapshot": "4e8ac80051bb",
+  "unit": "conversion-dw-phq-9-r0001-r0030",
+  "category": "logic-slip",
+  "cells": [
+    "Conversion DW PHQ-9!D17:E18",
+    "Conversion DW PHQ-9!E14:E16",
+    "Conversion DW PHQ-9!E19"
+  ],
+  "claim": "The table puts GBD's mean weight for moderate depression at PHQ-9 scores 14 and 15 (rows 17 and 18), which the note on D2 calls the midpoint of the moderate range; but the moderate range the tab itself defines (column C and the note on C2) is 10 to 17, whose midpoint is 13.5, so by the tab's own rule the mean belongs at scores 13 and 14, as the mild and severe means sit at the middle of their bands.",
+  "evidence": [
+    {
+      "cell": "Conversion DW PHQ-9!C13",
+      "value": "Moderate"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!A13",
+      "value": 10
+    },
+    {
+      "cell": "Conversion DW PHQ-9!C20",
+      "value": "Moderate"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!A20",
+      "value": 17
+    },
+    {
+      "cell": "Conversion DW PHQ-9!C21",
+      "value": "Severe"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!A17",
+      "value": 14
+    },
+    {
+      "cell": "Conversion DW PHQ-9!D17",
+      "formula": "='GBD Weights 2023'!D1120"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!A18",
+      "value": 15
+    },
+    {
+      "cell": "Conversion DW PHQ-9!D18",
+      "formula": "='GBD Weights 2023'!D1120"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E14",
+      "formula": "=(($E$17-$E$13)/(COUNTA($B$13:$B$16))+E13)"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E19",
+      "formula": "=average(E18,E20)"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!A25",
+      "value": 22
+    },
+    {
+      "cell": "Conversion DW PHQ-9!D25",
+      "formula": "='GBD Weights 2023'!D1121"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!A26",
+      "value": 23
+    },
+    {
+      "cell": "Conversion DW PHQ-9!D26",
+      "formula": "='GBD Weights 2023'!D1121"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!A10",
+      "value": 7
+    },
+    {
+      "cell": "Conversion DW PHQ-9!D10",
+      "formula": "='GBD Weights 2023'!D1119"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!S3",
+      "formula": "=INDEX('Conversion DW PHQ-9'!$E:$E, MATCH(ROUND(L3,0), 'Conversion DW PHQ-9'!$A:$A, 0))"
+    },
+    {
+      "cell": "Effects!F7",
+      "formula": "='Effects WHO Step-by-Step'!AJ3"
+    }
+  ],
+  "expected": "The moderate mean weight at scores 13 and 14 (rows 16 and 17), with scores 11 and 12 interpolated between the lower bound at 10 and the mean, and scores 15 and 16 interpolated between the mean and the border value at 17.",
+  "proposed_fix": [
+    {
+      "cell": "Conversion DW PHQ-9!E14",
+      "formula": "=($E$16-$E$13)/3+E13"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E15",
+      "formula": "=($E$16-$E$13)/3+E14"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E16",
+      "formula": "='GBD Weights 2023'!D1120"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E18",
+      "formula": "=($E$20-$E$17)/3+E17"
+    },
+    {
+      "cell": "Conversion DW PHQ-9!E19",
+      "formula": "=($E$20-$E$17)/3+E18"
+    }
+  ],
+  "explanation": "The tab maps each PHQ-9 score to a disability weight by anchoring GBD's lower, mean and upper weights for mild, moderate and severe depression at chosen scores and interpolating between them. The note on D2 states the rule: 'We assigned each GBD disability weight (DW) to the midpoint of its corresponding PHQ-9 severity range. For example, GBD defines moderate depression as DW = 0.40, so I mapped the midpoint of the PHQ-9 moderate range (scores 14-15) to 0.40.' The note on C2 defines the ranges: the PHQ-9 'moderate-severe' band (15 to 19) is split, 'I assigned scores of 15-17 to the moderate group and 18-19 to the severe group', and column C labels scores 10 to 17 'Moderate' and 18 to 27 'Severe'. The midpoint of 10 to 17 is 13.5, which falls between scores 13 and 14, not 14 and 15. The other two bands follow the rule: mild is 5 to 9 and its mean is at 7 (row 10); severe is 18 to 27, midpoint 22.5, and its mean is at 22 and 23 (rows 25 and 26). Scores 14 and 15 are the midpoint only of 10 to 19, the moderate and moderate-severe bands taken together; so the moderate mean was placed as if moderate ran to 19 while the severe mean was placed as if severe began at 18, and scores 18 and 19 are counted in both ranges. The result shows in the shape of the band: three interpolated scores below the mean (11, 12, 13) and one above it (16), where mild has one on each side and severe three on each side. I do not question the rule, the split of the moderate-severe band at 17.5, or the averaging of the two weights at that border (the note on B20 explains it); the point is only that the rule, applied to the range the tab states, gives 13 and 14. With the mean moved, the weights for scores 11, 12, 13, 15 and 16 rise by 3.6% to 9.0% (score 13 from 0.364 to 0.396, score 15 from 0.396 to 0.432); scores 10, 14 and 17 are unchanged. That matters because the trial scores looked up by 'Effects WHO Step-by-Step' sit in this band: the pre-treatment means round to 16 or 17 and the control post-treatment means to 12, 13 or 14, while most treatment post-treatment means fall in the mild band, so the treatment arms' weight changes grow more than the controls'. Innocent reading considered: that 'the PHQ-9 moderate range' in the note means 10 to 19. The same note set says 18 and 19 are severe, the column beside it labels them so, and the severe mean is centred on 18 to 27; a moderate range of 10 to 19 would overlap it. The confidence is medium, not high, because the note names scores 14 and 15 outright, so the authors may have had the wider range in mind when they wrote it.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with E14:E16 and E18:E19 set as proposed (mean at scores 13 and 14): 'Conversion DW PHQ-9'!E14 0.299223885 -> 0.3099975667, E15 0.3315449301 -> 0.3530922935, E16 0.3638659751 -> 0.3961870202, E18 0.3961870202 -> 0.432009448, E19 0.449920662 -> 0.4678318759; Effects!F7 (Method 1 DALYs per person, ='Effects WHO Step-by-Step'!AJ3) 0.1252543677 -> 0.1463703971 (+16.9%); Results!F15 (Method 1, dollars per DALY) 120.3045601 -> 102.9489015 (-14.4%); Results!F16 (Method 2) unchanged at 81.61191732; Results!F17 97.25096175 -> 91.04703036 (-6.38%), and the same -6.38% in every country column G17:Q17 (India 92.78828277 -> 86.8690391); Results!F20 25.45836695 -> 23.83430114 (-6.38%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
