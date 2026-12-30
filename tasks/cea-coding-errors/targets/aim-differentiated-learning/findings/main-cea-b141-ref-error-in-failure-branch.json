@@ -1,0 +1,69 @@
+{
+  "id": "main-cea-b141-ref-error-in-failure-branch",
+  "snapshot": "9fdab1602390",
+  "unit": "main-cea-r0214-r0270",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!B141"
+  ],
+  "claim": "B141, the NPV of one-off fixed costs if the charity is unsuccessful, has two #REF! references where the yearly one-off cost B139 belongs, in the branch used when the charity stops partway through the years the one-off cost is spread over; in that case B141, the totals B176 and B177 and the check cell C249 all become #REF!.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A141",
+      "value": "NPV of fixed costs over period, if not successful [assumes steady]"
+    },
+    {
+      "cell": "Main CEA!B141",
+      "formula": "=IF(B$99<B137,0,IF(B$99>=B138,B140, ( #REF!*((1-(1-B$116)^B$99))/(B$116) - #REF!*((1-(1-B$116)^(B137-1)))/(B$116) )))"
+    },
+    {
+      "cell": "Main CEA!B139",
+      "formula": "=B$16/(B138-B137+1)"
+    },
+    {
+      "cell": "Main CEA!B140",
+      "formula": "=(IF(B138=\"ongoing\", B139/B$116, B139*((1-(1-B$116)^B138))/(B$116)) - B139*((1-(1-B$116)^(B137-1)))/(B$116))"
+    },
+    {
+      "cell": "Main CEA!B134",
+      "formula": "=IF(B$99<B130,0,IF(B$99>=B131,B133, ( B132*((1-(1-B$116)^B$99))/(B$116) - B132*((1-(1-B$116)^(B130-1)))/(B$116) )))"
+    },
+    {
+      "cell": "Main CEA!B176",
+      "formula": "=B$128+B$141+B$134+B$159+B$168"
+    },
+    {
+      "cell": "Main CEA!B16",
+      "value": 0
+    },
+    {
+      "cell": "Main CEA!B137",
+      "value": 2
+    },
+    {
+      "cell": "Main CEA!B138",
+      "value": 2
+    },
+    {
+      "cell": "Main CEA!B99",
+      "value": 4
+    }
+  ],
+  "expected": "Both #REF! in B141 should be B139, the one-off cost per year, mirroring B134, which has B132 (the yearly ongoing cost) in the same two places.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B141",
+      "formula": "=IF(B$99<B137,0,IF(B$99>=B138,B140, ( B139*((1-(1-B$116)^B$99))/(B$116) - B139*((1-(1-B$116)^(B137-1)))/(B$116) )))"
+    }
+  ],
+  "explanation": "Rows 137 to 141 spread a one-off fixed cost (B16) evenly over the years B137 to B138 and work out its NPV if the charity succeeds (B140) and if it does not (B141). B141 has three branches: 0 if the charity stops before the first of those years, the full B140 if it runs through the last of them, and otherwise the NPV of the yearly amount from year B137 to the last year the charity runs, B99. That third branch is written with #REF! in the two places where the yearly amount should be. The block above has the same construction for ongoing fixed costs: B134's third branch is B132*((1-(1-B$116)^B$99))/(B$116) - B132*((1-(1-B$116)^(B130-1)))/(B$116), with the yearly cost B132 in both places. The yearly one-off cost is B139, which B140 uses in the same way. Today the branch is not reached: B16 is 0 and B137 and B138 are both 2, below B99 = 4. It is reached as soon as a one-off cost is spread past the year an unsuccessful charity stops, for example $100,000 over years 2 to 5: B141 is then #REF!, and so are B176 (NPV of costs if not successful), B177, B180 and the check cell C249, which exists to compare B176 with the timeline. The final result is not broken, because B267 reads the timeline's B249 and the timeline row 245 handles the case correctly; with B139 put in place of #REF!, B176 equals the timeline total to every digit, which confirms that B139 is the missing reference. The cell is outside my unit's rows; I came to it from the check cell C249 in my unit, and tested it because the same broken reference is on file for a sister model on this template (aim-air-quality-monitoring, toc-1-more-local-groups-b156-ref-error-in-branch), so this is not an independent discovery. It is a slip in the template that this workbook carries unchanged.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with Main CEA!B16 = 100000 and B138 = 5, workbook as it stands: B139 0 -> 25000, B140 0 -> 90392.064, B141 0 -> #REF!, B176 33784209.27 -> #REF!, B177 1626374332 -> #REF!, C249 '$' -> #REF!; the timeline total B249 33784209.27 -> 33853367.67 and B270 44.90226592 -> 44.90476153, both computed correctly. Same inputs with B141 corrected: B141 -> 69158.4, B176 -> 33853367.67 (equal to B249), B177 -> 1626464724, C249 stays '$', B270 -> 44.90476153. No output cell is wrong with or without the fix; what breaks is the closed-form total and the check that relies on it."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

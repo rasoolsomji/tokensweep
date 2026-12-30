@@ -1,0 +1,102 @@
+{
+  "id": "main-cea-b260-reach-sum-stops-at-year-27",
+  "snapshot": "9fdab1602390",
+  "unit": "main-cea-r0214-r0270",
+  "category": "range-error",
+  "cells": [
+    "Main CEA!B260",
+    "Main CEA!AH245:AK246"
+  ],
+  "claim": "The timeline runs to column AK (years 28, 29, 30 and '31 +' in AH:AK), but B260, the total reach, sums row 240 only to column AG (year 27), and rows 245 and 246, the costs if the charity is unsuccessful, are filled only to AG, leaving AH245:AK246 empty under the totals in rows 247 and 248.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A260",
+      "value": "R3: Total reach of charity, assume success (not discounted)"
+    },
+    {
+      "cell": "Main CEA!B260",
+      "formula": "=SUM(B$240:AG$240)/B$39"
+    },
+    {
+      "cell": "Main CEA!B260",
+      "value": 42332132.95
+    },
+    {
+      "cell": "Main CEA!AG232",
+      "value": 27
+    },
+    {
+      "cell": "Main CEA!AJ232",
+      "value": 30
+    },
+    {
+      "cell": "Main CEA!AK232",
+      "value": 31
+    },
+    {
+      "cell": "Main CEA!AH240",
+      "value": 71939639.97
+    },
+    {
+      "cell": "Main CEA!AJ240",
+      "value": 71939639.97
+    },
+    {
+      "cell": "Main CEA!AK240",
+      "value": 71939639.97
+    },
+    {
+      "cell": "Main CEA!B243",
+      "formula": "=SUM(B242:AK242)"
+    },
+    {
+      "cell": "Main CEA!B249",
+      "formula": "=SUM(B248:AK248)"
+    },
+    {
+      "cell": "Main CEA!B255",
+      "formula": "=SUM(B254:AK254)"
+    },
+    {
+      "cell": "Main CEA!AG245",
+      "formula": "=IF(AG232>$B$99,0,AG237)"
+    },
+    {
+      "cell": "Main CEA!AG246",
+      "formula": "=IF(AG$232>$B$99,0,$B$100*AG240)"
+    },
+    {
+      "cell": "Main CEA!AH247",
+      "formula": "=SUM(AH245:AH246)"
+    },
+    {
+      "cell": "Main CEA!AK248",
+      "formula": "=AK245/$B$116*(1-$B$116)^(AK$232-1) + AK246/$B$146*(1-$B$146)^(AK$232-1)"
+    }
+  ],
+  "expected": "B260 should sum the whole of row 240, B to AK, like the three NPV totals; rows 245 and 246 should be filled across to AK like every other row of the timeline.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B260",
+      "formula": "=SUM(B$240:AK$240)/B$39"
+    },
+    {
+      "cell": "Main CEA!AH245:AK245",
+      "formula": "=IF(AH232>$B$99,0,AH237)"
+    },
+    {
+      "cell": "Main CEA!AH246:AK246",
+      "formula": "=IF(AH$232>$B$99,0,$B$100*AH240)"
+    }
+  ],
+  "explanation": "The timeline's year row 232 runs from year 0 in column B to year 30 in AJ, with '31 +' in AK (columns I to L are the empty uncertainty columns). Every row of the timeline is filled to AK and the three discounted totals sum to AK: B243 =SUM(B242:AK242), B249 =SUM(B248:AK248), B255 =SUM(B254:AK254). Two things stop four columns short, at AG, which is year 27. First, B260, the undiscounted reach in the 'assume success' results, is =SUM(B$240:AG$240)/B$39: it leaves out years 28, 29 and 30 and the '31 +' column, each of which holds the at-scale variable cost of 71,939,640 (1.73 million people a year at $41.64 each). The programme is 'ongoing', so an undiscounted total has to stop somewhere, but nothing says it should stop at year 27 when the timeline it sums has 30 years and a final column; summed over the row it is 49.2 million people, not 42.3 million. Second, rows 245 and 246 (fixed and variable costs if unsuccessful) have formulas in B:H and M:AG only; AH:AK are empty, although the rows that read them, 247 and 248, are filled to AK (AH247 is =SUM(AH245:AH246) over two empty cells, and AK248 has the special '31 +' formula reading the empty AK245 and AK246). That is harmless while the unsuccessful charity stops early (B99 is 4, and the template suggests 4): the missing cells would be 0 anyway. It would drop costs only if B99 were 28 or more. Four columns is exactly the width of the uncertainty columns I:L, and AG is where a 30-year timeline with a '31 +' column ends when those four columns are not there, so both look like leftovers from the template's earlier layout that were not extended when the timeline moved right. The same family of slip is on file for sister models (aim-kangaroo-care main-cea-b266-timeline-sums-stop-at-year-27, where three totals stop at AC, and aim-battery-recycling main-model-b252-cost-sums-stop-at-year-27); in this workbook the three NPV totals are right and only the reach total and the two unsuccessful-case rows are short. I checked B260 knowing of those findings, so this is a test of a known template slip here, not an independent discovery. Nothing reads B260 (trace.py: read by no cell), so the output cells are unaffected; the number is shown in the results block and is wrong as displayed. Note that B260 also includes the double-counted year 8 described in main-cea-b162-period-2-start-typed-8.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Main CEA!B260 set to =SUM(B$240:AK$240)/B$39: B260 42332132.95 -> 49243501.59 (+16.3%); summed to AJ (year 30, without the '31 +' column) it is 47515659.43 (+12.2%). Main CEA!B269 22.27059102 and B270 44.90226592 unchanged: no cell reads B260. Rows 245 and 246: no number changes today. With B99 = 29 and B98 = 0.5 (not plausible inputs, used only to show the mechanism) the timeline total B249 is 413150665 against the closed form B176 of 432065956.5 and C249 reports the mismatch. Size given as small because a displayed number is wrong today but no output cell moves; neither 'none' nor 'latent' describes that."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

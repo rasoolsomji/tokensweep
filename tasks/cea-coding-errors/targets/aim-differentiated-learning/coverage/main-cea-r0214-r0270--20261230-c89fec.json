@@ -1,0 +1,70 @@
+{
+  "unit": "main-cea-r0214-r0270",
+  "snapshot": "9fdab1602390",
+  "completed": true,
+  "checked": "Read every row of the unit and the rows 96 to 181 that it reads (probability of success, timing, discount rates and the closed formulas). Timeline rows 232 to 255: checked the year row is consecutive (0 to 30, then '31 +', with the empty uncertainty columns I:L skipped correctly by the special formulas in column M); read each formula pattern and its first and last cell; checked the three '31 +' formulas in AK242, AK248 and AK254 against the perpetuity X/r*(1-r)^30 term by term; checked the ranges of the three NPV sums and of B260; checked which columns each row is filled to. Results rows 259 to 270: traced each to the total it reads and checked the R4 formula against the closed form B177. Compared the timeline with the closed formulas with recalc.py under changed inputs (B119 = 5 and 10, B102 = 0.03, B144 = 0.02, B149 = 1 with B150 = 100000, B131 = 20, B98 = 0.5, B146 = 0.03, a one-off cost spread over years 2 to 5): cost and impact totals agreed in every case except the two filed (AK242 and B141). Compared B162, the result rows and the reach sum with the same cells in the sister models aim-kangaroo-care, aim-battery-recycling, aim-air-quality-monitoring, aim-brick-kilns, aim-smallholder-loans and aim-aid-quality. Tested here the template slips known from sister targets: the short sum ranges (present for B260 and rows 245 to 246, not for the NPV totals), the perpetuity divisor (present, AK242), the exponent of the '31 +' cells (correct here: all three use AK$232-1) and the #REF! branch (present, B141). Then pulled, ran unit.py --leads (no leads, no findings on these rows) and pick.py --existing for each finding's cells.",
+  "not_checked": "Rows 214 to 224 belong to the optional section on costs to governments, which is unfilled (#DIV/0! because B189 and B190 are empty) and read by no result; I read the formulas but did not test them with inputs. No typed value was checked against a source: the unit's only typed numbers are the year row and the zeros in column B. Column K and the Uncertainty tab were not examined.",
+  "findings": [
+    "main-cea-b162-period-2-start-typed-8",
+    "main-cea-ak242-ongoing-variable-cost-divided-by-fixed-rate",
+    "main-cea-b260-reach-sum-stops-at-year-27",
+    "main-cea-b141-ref-error-in-failure-branch"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B261, Main CEA!B268",
+      "suspicion": "The final result takes its cost from the timeline (B243, B249) but its impact from the closed formula B181, where the sister models aim-kangaroo-care, aim-battery-recycling and aim-air-quality-monitoring read the timeline's impact total (B255 here), and the README says the final result uses the timeline.",
+      "why_dismissed": "B181 and B255 agreed to every printed digit under every input change I tried, including the ones that separate the cost totals, so I cannot show a case where the choice gives a wrong number. Probably an older version of the template; left for a person to align with the sisters if wanted."
+    },
+    {
+      "cells": "Main CEA!AK234, Main CEA!AK238",
+      "suspicion": "The '31 +' cells of the two scaling rows add the yearly step to column AI (year 29), two columns back, where AK251 and every other cell read the column before.",
+      "why_dismissed": "The branch is reached only if the scaling period ends in year 31 or later (B119 or B151 of 31 or more), which the timeline does not model anyway. Real but not reachable with a plausible input, so not filed."
+    },
+    {
+      "cells": "Main CEA!B224",
+      "suspicion": "B224 tests C224 against '[DALY]' and '[Consumption doublings]', but C224 reads B7, which holds 'Consumption doubling', so the cell can only ever show 'please fill'.",
+      "why_dismissed": "The bracketed strings are the template's placeholder values for B7. The cell is in the optional, hidden and unfilled section and nothing reads it; a template rough edge with no effect on any result."
+    },
+    {
+      "cells": "Main CEA!B216",
+      "suspicion": "The expected non-charity cost per successful charity is read by nothing; B220 uses B206, the cost if successful, instead.",
+      "why_dismissed": "Same optional unfilled section (B206 is 0 and B219:B223 are #DIV/0!). Could not show intent either way and nothing reaches a result."
+    },
+    {
+      "cells": "Main CEA!B242",
+      "suspicion": "Year 0 is added undiscounted (=B237 + B240) while the other years use (1-r)^(year-1).",
+      "why_dismissed": "Deliberate: the general formula would give exponent -1 in year 0. Both rows are 0 in year 0 by construction (typed zeros in B234:B239)."
+    },
+    {
+      "cells": "Main CEA!C235:AK235, Main CEA!C239:AK239, Main CEA!C252:AK252",
+      "suspicion": "The tests C$232<=$B$131 and <=$B$163 compare a year with the text 'ongoing'.",
+      "why_dismissed": "In a spreadsheet any number is less than any text, so the test is true in every year, which is what 'ongoing' should do; recalc.py reproduces the stored values."
+    },
+    {
+      "cells": "Main CEA!B267",
+      "suspicion": "The unsuccessful-case cost B249 (33.8 million) has no effect on the result.",
+      "why_dismissed": "B98, the probability of success, is 100% ('100% for direct' in its label), so the weight (1-B98)/B98 is 0. An input choice, not a formula slip. With B98 = 0.5 the result moves as it should (B270 45.84)."
+    },
+    {
+      "cells": "Main CEA!M234, Main CEA!M238, Main CEA!M251",
+      "suspicion": "Mechanical lead: the formula changes in column M, which reads column H.",
+      "why_dismissed": "Correct: columns I to L are the empty uncertainty columns, so year 7 in M follows year 6 in H."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!B149:B160",
+      "note": "For whoever audits rows 143 to 181: see finding main-cea-b162-period-2-start-typed-8 before filing on B162. Related and not filed: period 1 for variable costs starts in year 0 (B149 = 0) while fixed costs start in year 1 (B118 = 1); the note on A149 explains the year-0 convention, so I read it as deliberate."
+    },
+    {
+      "cells": "Main CEA!B202, Main CEA!B205",
+      "note": "Seen while reading the optional government-cost section, not tested: B205 discounts the whole of B171 (an NPV that already runs from year 0) by a further (1-B146)^B204, and B202 takes its end year from B163. The section is unfilled, so nothing changes today."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) Three of the four findings are slips in Ambitious Impact's shared template that are already on file for sister targets. I was told which to test, so each explanation says it is a test of a known slip in this workbook and not an independent find, and names the sister finding. A maintainer may prefer one record per template slip with a list of the workbooks that carry it; the task has no way to say that at present. (2) For main-cea-b260-reach-sum-stops-at-year-27 I used impact 'small': a displayed number is wrong today but no output cell moves, which neither 'none' nor 'latent' describes. (3) B141 is outside my unit's rows; I filed it under this unit because the check cell C249 in my unit depends on it. Tool note: unit.py prints all values of a 31-column row on one line, which is hard to read; a way to show only the first, last and changed cells of a pattern would help with timeline units.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
