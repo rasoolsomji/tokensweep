@@ -1,0 +1,102 @@
+{
+  "id": "leverage-and-funging-c61-reads-bihar-columns",
+  "snapshot": "c2702c7b210b",
+  "unit": "simple-iron-supplementation-cea-r0001-r0030",
+  "category": "wrong-reference",
+  "cells": [
+    "Leverage and funging!C61",
+    "Andersen Leverage and funging!C60:C61"
+  ],
+  "claim": "'Leverage and funging'!C61, the net value of Evidence Action's spending in scenario 3 for Uttar Pradesh, is =$B$2*$B$5-C55: it takes the cost and the value per dollar from the Bihar column (B2, B5) where its own column (C2, C5) is called for, as C59 and C60 do.",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!B1",
+      "value": "Bihar"
+    },
+    {
+      "cell": "Leverage and funging!C1",
+      "value": "Uttar Pradesh"
+    },
+    {
+      "cell": "Leverage and funging!A61",
+      "value": "Scenario 3: Distributions would go unfunded"
+    },
+    {
+      "cell": "Leverage and funging!C61",
+      "formula": "=$B$2*$B$5-C55"
+    },
+    {
+      "cell": "Leverage and funging!B61",
+      "formula": "=$B$2*$B$5-B55"
+    },
+    {
+      "cell": "Leverage and funging!C60",
+      "formula": "=$C$2*$C$5-C54"
+    },
+    {
+      "cell": "Leverage and funging!C59",
+      "formula": "=C2*C5-C53"
+    },
+    {
+      "cell": "Leverage and funging!B5",
+      "formula": "='Iron supplementation CEA'!E66"
+    },
+    {
+      "cell": "Leverage and funging!C5",
+      "formula": "='Iron supplementation CEA'!F66"
+    },
+    {
+      "cell": "Leverage and funging!B5",
+      "value": 0.02947093121
+    },
+    {
+      "cell": "Leverage and funging!C5",
+      "value": 0.02878834798
+    },
+    {
+      "cell": "Leverage and funging!C13",
+      "value": 0.9
+    },
+    {
+      "cell": "Leverage and funging!C61",
+      "value": 0.021236631
+    },
+    {
+      "cell": "Leverage and funging!C63",
+      "formula": "=SUMPRODUCT(C59:C61,C11:C13)"
+    },
+    {
+      "cell": "Leverage and funging!C65",
+      "formula": "=(C63/C2)/(335/100000)"
+    },
+    {
+      "cell": "Iron supplementation CEA!F70",
+      "formula": "='Leverage and funging'!C65"
+    },
+    {
+      "cell": "Andersen Leverage and funging!C60",
+      "formula": "=$B$2*$B$5-C54"
+    },
+    {
+      "cell": "Andersen Leverage and funging!C61",
+      "formula": "=$B$2*$B$5-C55"
+    }
+  ],
+  "expected": "C61 should read Uttar Pradesh's own upstream cost and value per dollar, =$C$2*$C$5-C55, as C60 already does for scenario 2.",
+  "proposed_fix": [
+    {
+      "cell": "Leverage and funging!C61",
+      "formula": "=$C$2*$C$5-C55"
+    }
+  ],
+  "explanation": "Rows 59 to 61 give, for each scenario, the value created by Evidence Action's own spending (cost per child in row 2 times the programme's value per dollar in row 5) less the value other actors would have created. Column B is Bihar and column C is Uttar Pradesh, and row 5 differs between them (0.02947 against 0.02879, from 'Iron supplementation CEA'!E66 and F66). Row 59 uses relative references, so C59 reads C2 and C5. Rows 60 and 61 were written with absolute references in column B (=$B$2*$B$5-B54, =$B$2*$B$5-B55) and filled across, which leaves column C reading Bihar's cells. In row 60 this has been put right by hand: C60 is =$C$2*$C$5-C54. In row 61 it has not: C61 is still =$B$2*$B$5-C55. The hidden Andersen copy of the tab shows the state before the repair, with $B$2*$B$5 in both C60 and C61. So the authors saw the problem and corrected one of the two rows. The row they corrected is scenario 2, whose probability is 0; the row left uncorrected is scenario 3, which carries 90% of the weight (C13). Rows 2 are the same typed number in both columns, so only the value per dollar is affected: C61 uses Bihar's 0.02947 in place of Uttar Pradesh's 0.02879, which overstates C61 by 1.09%, C63 by 1.08% and the headline result for Uttar Pradesh, 'Iron supplementation CEA'!F70, by the same. It also makes Uttar Pradesh's result depend on Bihar-only inputs: raising Bihar's cost per person ('Iron supplementation CEA'!E9) from 0.81 to 1.00 lowers F70 by 8.8% as the workbook stands, and not at all once C61 is corrected. Looked for an innocent explanation: there is no note on rows 58 to 63, nothing in the scenario's description that would tie Uttar Pradesh to Bihar's value, and the neighbouring cells C59 and C60 read their own column. The same two cells in the hidden 'Andersen Leverage and funging' tab have the slip in both rows; they are listed because it is the same slip, though the README says that tab feeds no published result. I came to this from row 28 of my unit, which reports the change from leverage and funging as (E70-E68)/E68.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with 'Leverage and funging'!C61 set to =$C$2*$C$5-C55: C61 0.021236631 -> 0.02100578437 (-1.09%), C63 0.0192820657 -> 0.01907430373 (-1.08%), 'Iron supplementation CEA'!F70 17.01926537 -> 16.83588481 (-1.08%), E70 unchanged at 17.27614705; 'Simple iron supplementation CEA'!D30 17.01926537 -> 16.83588481 and D28 0.9831330969 -> 0.9617650728. Dependence on the other state: with 'Iron supplementation CEA'!E9 = 1.0 (Bihar only), F70 17.01926537 -> 15.51492829 (-8.84%) as written, and 16.83588481 with the correction, the same as without the change to E9. In the hidden copy, 'Andersen Leverage and funging'!C60:C61 set to =$C$2*$C$5-C54 filled down: C65 12.89529421 -> 12.75224717 (-1.11%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

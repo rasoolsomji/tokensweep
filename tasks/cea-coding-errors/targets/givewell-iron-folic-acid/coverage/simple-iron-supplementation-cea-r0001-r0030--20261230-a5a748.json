@@ -1,0 +1,69 @@
+{
+  "unit": "simple-iron-supplementation-cea-r0001-r0030",
+  "snapshot": "c2702c7b210b",
+  "completed": true,
+  "checked": "Every row of the unit, one by one, against the row of 'Iron supplementation CEA' it restates: rows 2, 4, 7 to 9, 12, 16, 18 to 21, 24 and 25 are links, and each lands on the same quantity in the matching column (B, C, D here are D, E, F there); rows 6, 10, 11, 13, 17, 22 and 30 rebuild main-model rows 35 (first two factors), 34, 35, 37 with 67, 41, 55 with 67, and 68 or 70, and each reproduces the main model's stored value. Row 15 reads 'Iron fortification CEA'!D54:F54, as main-model row 39 does. Row 27 sums main-model rows 58 to 63 and row 28 is the relative change from E68 to E70. With recalc.py: C30 and D30 equal 'Iron supplementation CEA'!E70 and F70 to every digit, and B30 does not equal D68 (finding). Compared the tab with the hidden 'Simple iron fortification CEA' and the main model with the same tab in targets/givewell-rice-fortification. Followed row 28 into 'Leverage and funging' and read that tab in full (rows 1 to 65), and compared its rows 59 to 65 with the hidden Andersen copy; two findings come from there. Ran whence.py on the benchmark in 'Iron supplementation CEA'!E67. Then pulled main, ran unit.py --leads (no leads, no findings on these rows) and pick.py --existing on every range I filed on (nothing filed).",
+  "not_checked": "The unit has no typed numbers, so nothing was checked against a source beyond the benchmark. I read the main model's rows 1 to 75 to follow the references but did not audit its inputs or its GBD lookups (the QUERY cells keep their stored values in recalc.py). In 'Leverage and funging' I checked the structure and signs of rows 21 to 65 and the $ anchoring, not the typed costs in rows 2 and 3 or the probabilities.",
+  "findings": [
+    "leverage-and-funging-c61-reads-bihar-columns",
+    "simple-iron-supplementation-cea-b27-india-adjustments-empty",
+    "leverage-and-funging-b65-cash-benchmark-typed",
+    "iron-supplementation-cea-b58-note-describes-flour-fortification"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple iron supplementation CEA!B5:D5",
+      "suspicion": "Number of people reached is grant size divided by cost per person, while the main model's row 12 also divides by the share of costs covered by the grantee (row 7).",
+      "why_dismissed": "Row 7 is 100% in every column and its note says it is assumed so for this model; nothing reads row 5 (row 6 takes the count from the main model's row 12), so no result can differ."
+    },
+    {
+      "cells": "Simple iron supplementation CEA!B24:D25",
+      "suspicion": "Mechanical lead: rows 24 and 25 read main-model rows 74 and 75 although main-model row 14 carries the same label as row 24.",
+      "why_dismissed": "Row 14 of the main model is a section heading with no values; rows 74 and 75 are the shares the labels here mean, and B13/B24 reproduces the main model's total."
+    },
+    {
+      "cells": "Simple iron supplementation CEA!B15:D15",
+      "suspicion": "The row reads the fortification model in a supplementation tab.",
+      "why_dismissed": "Deliberate: the main model's row 39 does the same and row 16 then scales the fortification effect up to supplementation; the label says 'iron fortification'."
+    },
+    {
+      "cells": "Simple iron supplementation CEA!B28",
+      "suspicion": "Empty for India, like B27.",
+      "why_dismissed": "The main model has no leverage and funging for India (README), and B30 was written without the (1+B28) term, so this hole is intended; B27 is not (finding)."
+    },
+    {
+      "cells": "Simple iron supplementation CEA!A18",
+      "suspicion": "Label is missing a closing bracket and says 'under age 15' though beneficiaries are under 20.",
+      "why_dismissed": "Spelling and wording; the row copies main-model row 49, which is restricted to 0 to 14 year-olds by rows 50 to 52."
+    },
+    {
+      "cells": "Leverage and funging!B60:C60",
+      "suspicion": "B60 and C60 hold different formulas ($B$ and $C$ anchors).",
+      "why_dismissed": "That is the corrected state: each reads its own column. The row that still needs it is 61 (finding)."
+    },
+    {
+      "cells": "Leverage and funging!B54:C54",
+      "suspicion": "Typed 0 in a block of formulas (rows 53 and 55 are sums).",
+      "why_dismissed": "Scenario 2 has zero change in government spending by definition (rows 26, 37 and 47 are =0), so the typed 0 equals what the sum would give."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Iron supplementation CEA!D22:F22, Iron supplementation CEA!D51:F51",
+      "note": "Seen while following references, not audited: the share of beneficiaries under 15 and the share of the population aged 0 to 14 are looked up for 'India' in all three columns, including Bihar and Uttar Pradesh, while row 50 in the same block uses each state's own figure (filter on the column header). Whoever audits iron-supplementation-cea-r0001-r0055 should check whether the pasted table has state rows and whether the India value is meant as a stand-in."
+    },
+    {
+      "cells": "Leverage and funging!B2:C3",
+      "note": "The upstream and downstream costs per child are typed (0.338 and 0.474, summing to the 0.81 in 'Iron supplementation CEA'!E9:F9) and are not linked to row 9, so a change to the cost per person does not reach the leverage tab's B2:C3 while it does reach B5:C5. For whoever audits leverage-and-funging-r0001-r0065; I did not test it."
+    },
+    {
+      "cells": "Leverage and funging!C61",
+      "note": "Filed as leverage-and-funging-c61-reads-bihar-columns from the unit that reads this tab; whoever audits leverage-and-funging-r0001-r0065 should review that finding, and leverage-and-funging-b65-cash-benchmark-typed, instead of filing them again."
+    }
+  ],
+  "feedback": "The README says the benchmark is typed in row 67 and inside 'Leverage and funging'!B65:C65 without saying that the two values differ (0.0033545 and 0.00335). I filed the difference at medium confidence because the short version's leverage row compares the two results; if the maintainers regard it as the known rounding the task excludes, it should be dropped. A choice the instructions left to me: two of the four findings sit in the leverage tab, which has its own unaudited unit; I filed them under my unit as TASK.md says and left a handoff pointing at them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
