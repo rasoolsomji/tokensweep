@@ -1,0 +1,69 @@
+{
+  "id": "main-cea-ak242-ongoing-variable-cost-divided-by-fixed-rate",
+  "snapshot": "9fdab1602390",
+  "unit": "main-cea-r0214-r0270",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Main CEA!AK242"
+  ],
+  "claim": "AK242, the cost of year 31 onwards if the charity succeeds, turns the ongoing variable cost into a perpetuity by dividing by the fixed-cost discount rate B116 while discounting it at the variable-cost rate B146; it should divide by B146, as AK248 does for the same term and as the closed formula B167 does.",
+  "evidence": [
+    {
+      "cell": "Main CEA!AK242",
+      "formula": "=AK237/$B$116*(1-$B$116)^(AK$232-1) + AK240/$B$116*(1-$B$146)^(AK$232-1)"
+    },
+    {
+      "cell": "Main CEA!AK248",
+      "formula": "=AK245/$B$116*(1-$B$116)^(AK$232-1) + AK246/$B$146*(1-$B$146)^(AK$232-1)"
+    },
+    {
+      "cell": "Main CEA!B167",
+      "formula": "=(IF(B163=\"ongoing\", B165/B$146, B165*((1-(1-B$146)^B163))/(B$146)) - B165*((1-(1-B$146)^(B162-1)))/(B$146))"
+    },
+    {
+      "cell": "Main CEA!AK240",
+      "value": 71939639.97
+    },
+    {
+      "cell": "Main CEA!AK242",
+      "value": 530557329.9
+    },
+    {
+      "cell": "Main CEA!B116",
+      "value": 0.04
+    },
+    {
+      "cell": "Main CEA!A146",
+      "value": "Effective discount rate, for reach of costs over time"
+    },
+    {
+      "cell": "Main CEA!B146",
+      "formula": "=B$116"
+    },
+    {
+      "cell": "Main CEA!B243",
+      "formula": "=SUM(B242:AK242)"
+    },
+    {
+      "cell": "Main CEA!B267",
+      "formula": "=B$243+((1-B$98)/B$98)*B$249"
+    }
+  ],
+  "expected": "The second term of AK242 should divide AK240 by $B$146, the rate it is discounted at.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!AK242",
+      "formula": "=AK237/$B$116*(1-$B$116)^(AK$232-1) + AK240/$B$146*(1-$B$146)^(AK$232-1)"
+    }
+  ],
+  "explanation": "Column AK of the timeline is headed '31 +' and holds, for each row, the value of everything from year 31 on (the note on AK242, AK248 and AK254 says it is 'a different formula to the adjacent formulas to account for ongoing costs'). For a constant yearly amount X discounted at rate r that value is X/r*(1-r)^30. AK242 has two terms, fixed costs and variable costs. The fixed term is AK237/$B$116*(1-$B$116)^30: divided by and discounted at the fixed-cost rate. The variable term is AK240/$B$116*(1-$B$146)^30: discounted at the variable-cost rate B146 but divided by the fixed-cost rate B116. The row for the unsuccessful case two blocks down, AK248, has the same two terms and divides the variable one by $B$146, and the closed formula the timeline is meant to reproduce, B167, uses B165/B$146. So the divisor in AK242 is a slip of one cell reference. Today it changes nothing, because B146 is =B$116 and both are 4%. But B146 exists as a separate input precisely so that it can differ: its note says 'Feel free to adjust this formula as you see fit', and suggests subtracting population growth or the change in the DALY rate. In this model the programme is 'ongoing' and AK240 is 71,939,640 a year, so AK242 is a third of the whole cost total (530.6 million of B243's 1,626 million) and the slip is one input change away from the result: B243 feeds B267 and so the final B269 and B270. With B146 at 3% the timeline total is 10.8% below the closed form, the check cell C243 reports the mismatch, and the final cost per consumption doubling comes out at $54.80 where the corrected cell gives $61.44. The same cell is on file for the sister model aim-air-quality-monitoring as toc-1-more-local-groups-ak257-perpetuity-uses-fixed-rate; there the cell is zero and three inputs must change to show it, here it holds the ongoing cost. I came to it by reading the row for myself with that finding in mind, so this is a test of a known template slip against this workbook, not an independent discovery.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone: AK242, B243, B270 unchanged (B116 equals B146 today). With Main CEA!B146 set to 0.03 and the workbook as it stands: AK242 530557329.9 -> 723264606.9, B243 1626374332 -> 1984922589 while the closed form B175 -> 2225325124, C243 '$' -> 'ERROR please check formulas are corect', B270 44.90226592 -> 54.80135795. Same input with AK242 corrected: AK242 -> 963667141.4, B243 -> 2225325124, equal to B175, C243 stays '$', B270 -> 61.43858674. The result as written is 10.8% below the corrected one."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

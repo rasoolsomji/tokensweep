@@ -1,0 +1,93 @@
+{
+  "id": "main-cea-b162-period-2-start-typed-8",
+  "snapshot": "9fdab1602390",
+  "unit": "main-cea-r0214-r0270",
+  "category": "hardcoded-value",
+  "cells": [
+    "Main CEA!B162"
+  ],
+  "claim": "B162, the year in which the running-at-scale period for variable costs and impact begins, is a typed 8, the same year in which the scaling period ends (B151 = 8), although its label says 'previous period end +1'; year 8 is therefore counted in both periods, and the cost and impact of that year enter every total twice.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A162",
+      "value": "Impact period begins on year ___ [previous period end +1]"
+    },
+    {
+      "cell": "Main CEA!B162",
+      "value": 8
+    },
+    {
+      "cell": "Main CEA!A151",
+      "value": "Impact period ends (reaches end costs) in year __ [suggest: 2-8]"
+    },
+    {
+      "cell": "Main CEA!B151",
+      "formula": "=B119"
+    },
+    {
+      "cell": "Main CEA!B151",
+      "value": 8
+    },
+    {
+      "cell": "Main CEA!A130",
+      "value": "Cost period begins in year ___ [previous period end +1]"
+    },
+    {
+      "cell": "Main CEA!B130",
+      "formula": "=B$119+1"
+    },
+    {
+      "cell": "Main CEA!B130",
+      "value": 9
+    },
+    {
+      "cell": "Main CEA!N232",
+      "value": 8
+    },
+    {
+      "cell": "Main CEA!N238",
+      "value": 71939639.97
+    },
+    {
+      "cell": "Main CEA!N239",
+      "formula": "=IF(N$232>=$B$162,IF(N$232<=$B$163,$B$165,0),0)"
+    },
+    {
+      "cell": "Main CEA!N239",
+      "value": 71939639.97
+    },
+    {
+      "cell": "Main CEA!N240",
+      "value": 143879279.9
+    },
+    {
+      "cell": "Main CEA!N253",
+      "value": 3217026.375
+    },
+    {
+      "cell": "Main CEA!B165",
+      "value": 71939639.97
+    },
+    {
+      "cell": "Main CEA!B167",
+      "formula": "=(IF(B163=\"ongoing\", B165/B$146, B165*((1-(1-B$146)^B163))/(B$146)) - B165*((1-(1-B$146)^(B162-1)))/(B$146))"
+    }
+  ],
+  "expected": "B162 should be the year after the scaling period ends, =B$151+1 (9 today), as the label says and as B130 does for fixed costs.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B162",
+      "formula": "=B$151+1"
+    }
+  ],
+  "explanation": "Variable costs and impact are modelled in two periods. Period 1 (rows 149 to 160) scales up in a straight line from year B149 to year B151, which reads B119 and is 8; by year 8 the programme is at full scale (N238 is 71,939,640, equal to the at-scale annual cost B165). Period 2 (rows 162 to 169) runs at full scale from year B162 to B163 ('ongoing'). The label of B162 says the period begins in the previous period's end plus one, but the cell is a typed 8, not 9. So in the timeline, column N (year 8) carries the period 1 amount in row 238 and the full period 2 amount again in row 239: N240 is 143,879,280, twice the at-scale annual cost and twice every later year, and N253 is 3,217,026 consumption doublings, twice the at-scale 1,608,513. The closed formulas make the same double count (B167 and B169 start their perpetuity at B162 while B158 and B160 run through B151), which is why the template's check cells in C243 and C255 do not flag it. Fixed costs are handled correctly: B130, with the same label wording, is =B$119+1 and is 9, so period 1 fixed costs run through year 8 and period 2 from year 9. Every sister model on Ambitious Impact's template that I looked at has a formula in this cell: aim-kangaroo-care 'Main CEA'!B173 is =B$162+1, aim-battery-recycling 'Main model'!B182 is =B$171+1, aim-smallholder-loans 'Main CEA'!B258 is =B$247+1, and the same in aim-air-quality-monitoring and aim-brick-kilns. Here the formula has been replaced by a number, most likely the right one for an earlier, shorter scaling period that was later lengthened in B119 (whose description reads 'In line with SP. Seems reasonable - scaling up TaRL is hard.'). Because it is typed it also no longer follows B119: with B119 = 5 the model leaves years 6 and 7 with no variable cost and no impact at all (H240 and M240 become 0), and with B119 = 10 three years are counted twice. Innocent reading considered: that period 2 is meant to start in the same year period 1 ends. The label, the fixed-cost block and the sister models all say otherwise, and nothing in the description or notes of rows 149 to 163 says the last scaling year should count double. The headline ratio barely moves because the extra year adds cost and impact in nearly the same proportion; the totals themselves are 3.3% too high.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Main CEA!B162 set to =B$151+1 (9): N240 143879279.9 -> 71939639.97, N253 3217026.375 -> 1608513.188, B243 (NPV of costs) 1626374332 -> 1572315471 (-3.32%), B255 and B181 (NPV of impact) 36220317.58 -> 35011604.41 (-3.34%), B260 (reach) 42332132.95 -> 40604290.78 (-4.08%); the output cells Main CEA!B269 22.27059102 -> 22.26754431 (-0.0137%) and B270 44.90226592 -> 44.90840958 (+0.0137%). The check cells C243, C249 and C255 show no error before or after. Drift: with B119 = 5 as written B270 is 44.91647777 and H240 and M240 are 0; with the formula it is 44.90317045 and those years hold 71939639.97."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
