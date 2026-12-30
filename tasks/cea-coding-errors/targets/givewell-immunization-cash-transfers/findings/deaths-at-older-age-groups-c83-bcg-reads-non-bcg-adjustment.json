@@ -1,0 +1,69 @@
+{
+  "id": "deaths-at-older-age-groups-c83-bcg-reads-non-bcg-adjustment",
+  "snapshot": "2b1cfde27e35",
+  "unit": "vaccine-efficacy-and-deaths-amo-r0044-r0062",
+  "category": "wrong-reference",
+  "cells": [
+    "Deaths at older age groups!C83"
+  ],
+  "claim": "C83, the BCG vaccine's efficacy for ages 5 to 14, applies the non-BCG adjustment in C75 (=B83*(1+C$75)) while the same row's cells for the two older age groups apply the BCG adjustment in row 76 (=B83*(1+D76), =B83*(1+E76)); the BCG adjustment typed for ages 5 to 14, C76, is read by nothing.",
+  "evidence": [
+    {
+      "cell": "Deaths at older age groups!A75",
+      "value": "Non-BCG Adjustment for lower vaccine efficacy over time"
+    },
+    {
+      "cell": "Deaths at older age groups!A76",
+      "value": "BCG Adjustment for lower vaccine efficacy over time"
+    },
+    {
+      "cell": "Deaths at older age groups!A83",
+      "value": "BCG vaccine"
+    },
+    {
+      "cell": "Deaths at older age groups!C83",
+      "formula": "=B83*(1+C$75)"
+    },
+    {
+      "cell": "Deaths at older age groups!D83",
+      "formula": "=B83*(1+D76)"
+    },
+    {
+      "cell": "Deaths at older age groups!E83",
+      "formula": "=B83*(1+E76)"
+    },
+    {
+      "cell": "Deaths at older age groups!C84",
+      "formula": "=B84*(1+C$75)"
+    },
+    {
+      "cell": "Deaths at older age groups!C75",
+      "value": -0.3
+    },
+    {
+      "cell": "Deaths at older age groups!C76",
+      "value": -0.3
+    },
+    {
+      "cell": "Deaths at older age groups!C87",
+      "formula": "=SUMPRODUCT(C79:C84,G67:G72)"
+    }
+  ],
+  "expected": "C83 should read the BCG adjustment for its own age group, C76, as D83 and E83 read D76 and E76.",
+  "proposed_fix": [
+    {
+      "cell": "Deaths at older age groups!C83",
+      "formula": "=B83*(1+C76)"
+    }
+  ],
+  "explanation": "Rows 75 and 76 hold two sets of typed adjustments for lower vaccine efficacy at older ages, one column per age group (C: 5-14 years, D: 15-49, E: 50 to 74): row 75 for every vaccine except BCG and row 76 for BCG, whose note says BCG gets a larger downward adjustment. Rows 79 to 84 apply them to each vaccine's efficacy. The five non-BCG rows (79 to 82 and 84) use row 75 in all three columns, for example C84 =B84*(1+C$75). The BCG row, 83, uses row 76 in columns D and E (=B83*(1+D76), =B83*(1+E76)) but row 75 in column C (=B83*(1+C$75)), the same text as the non-BCG rows above and below it, so the cell looks filled down with them and not then repointed as D83 and E83 were. trace.py confirms the consequence: C76 is read by no cell, while D76 and E76 are each read by row 83. Today C75 and C76 are both -0.3, so no number is affected. But C76 is a separate typed input with its own label, and as the model stands changing it does nothing, while changing the non-BCG figure in C75 moves the BCG efficacy for ages 5 to 14 with it. I looked for a reason BCG might be meant to share the general adjustment in this one age group: the note on A76 gives none (it speaks of BCG 'past childhood' in general and the row has a separate 5-14 entry), and there is no note on row 83. The 2021 model in sources/1VGE6PqqxZ has a different layout for this block with no separate BCG adjustment, so it offers no comparison. This cell is outside the unit I was auditing; I reached it by following 'Vaccine efficacy and deaths amo'!B46, which B83 reads.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (C83 set to =B83*(1+C76)): 'Deaths at older age groups'!C83 0.595, C87 0.5011398821, CEA Main!C68 9.264793619, C88 4461.8954 and C77 11.98477005 all unchanged. With C76 set to -0.6 and the workbook as it stands: all five unchanged (the input does nothing). With C76 = -0.6 and the correction: C83 0.595 -> 0.34, C87 0.5011398821 -> 0.4002612668, CEA Main!C68 9.264793619 -> 9.140091081 (-1.35%), C88 4461.8954 -> 4524.714644 (+1.41%), C77 11.98477005 -> 11.83565544 (-1.24%). Conversely, with C75 set to -0.1 as the workbook stands, the BCG cell C83 moves 0.595 -> 0.765."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
