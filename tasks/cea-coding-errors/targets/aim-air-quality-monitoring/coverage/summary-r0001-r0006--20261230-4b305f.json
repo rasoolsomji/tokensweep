@@ -1,0 +1,57 @@
+{
+  "unit": "summary-r0001-r0006",
+  "snapshot": "ed659b9c52fa",
+  "completed": true,
+  "checked": "All 21 formula cells of the Summary tab, each traced one step back and then far enough into the tab it reads to see what the quantity is. Row 2: B2 and C2 land on the R1 cost and impact per year at scale of ToC #1 (rows 102 and 104), E2 and F2 on its R4 total cost and total impact (rows 281 and 282); D2 and G2 reproduce that tab's own B106 (55.35) and B284 (59.89). Row 3: the same against ToC #2, whose rows sit two lower at R1 (104, 106) and three lower at R4 (284, 285); D3 and G3 reproduce its B108 (133.76) and B287 (144.74). I read both pathway tabs from the top to the R1 block (inputs, effect chain, reach) and the timing, timeline and result rows of ToC #1 that feed B281 and B282, and checked that the closed-form and timeline totals agree (2,444,104 and 40,808). Row 4: the two sums take in both pathways and nothing else; the cost is read from row 2 only (see leads_dismissed). Row 6: B6 is the yearly cost at scale, C6 reads GHG BOTEC!B16; I read every row of the GHG BOTEC tab, checked each unit conversion (µg/m3 to kg/km3, days to turnovers per year, kg to tons to kilotons, Mt to tons) and followed B3, B4 and B12 into the pathway tabs, which is where the finding is. Measured it with recalc.py three ways. Then ran unit.py --leads and pick.py --existing: no leads, handoffs or findings exist for this target.",
+  "not_checked": "The typed figures in GHG BOTEC (density 1,400, height 0.3 km, residence time 4 days, 0.3066 Mt of CO2 per kiloton of PM2.5) against the web pages and papers they cite, which are not in sources/; the density is a rounding of the quoted 1,383. The template rows of the two pathway tabs beyond what Summary reads (uncertainty columns, the optional government-cost section, the unsuccessful-charity timeline) were read only where they feed rows 281/282 and 284/285. The Key, Cities and hidden OLD 2023 CEA tabs were not audited.",
+  "findings": [
+    "ghg-botec-b12-success-chance-applied-twice"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Summary!B4, Summary!E4",
+      "suspicion": "'Total GHD' takes its cost from the first pathway alone (=B2, =E2) while adding the DALYs of both, so the second pathway's $400,000 a year never enters the total; with the costs added, Summary!G4 would be about $84.7 per DALY instead of $42.4.",
+      "why_dismissed": "Cannot be shown to be unintended from the workbook. The two tabs carry identical typed cost inputs (130,000, 200,000, 60,000 and four staff at 50,000), and the note on the upfront cost in ToC #2 still describes the bootcamp of ToC #1, which reads as one charity's budget entered on both tabs with two channels of effect. Against that, the staff rows are labelled differently ('Training staff' in ToC #1, 'Support staff' in ToC #2), which could mean eight people, not four. No note on Summary says which. A person should look: it halves or doubles a headline figure, and because B4 and E4 read row 2 only, a change to ToC #2's costs alone would not reach the total."
+    },
+    {
+      "cells": "Summary!B2:G6",
+      "suspicion": "Mechanical lead: the references land on rows whose labels differ from the Summary row labels.",
+      "why_dismissed": "The Summary rows are named after the pathway and its columns after the quantity; each reference lands on the R1 or R4 row of the right pathway tab for its column header."
+    },
+    {
+      "cells": "Summary!D2:D4, Summary!G2:G4, Summary!D6",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "They are the model's results (the README's output cells)."
+    },
+    {
+      "cells": "Summary!C6:D6",
+      "suspicion": "The CO2 row compares one year's cost at scale with CO2 that is neither discounted nor delayed, while the DALYs in the same column are discounted for a 16-year delay; and the full cost is charged to CO2 as well as to DALYs.",
+      "why_dismissed": "A back-of-envelope climate co-benefit, as the tab's first line says; how to discount it and whether to split the cost are modelling choices."
+    },
+    {
+      "cells": "GHG BOTEC!B5",
+      "suspicion": "Typed 1,400 against the 1,383 quoted beside it.",
+      "why_dismissed": "Rounding of an entered value (1.2%), which the task says not to report."
+    },
+    {
+      "cells": "GHG BOTEC!B12",
+      "suspicion": "The label says 'cities' but the figure is multiplied by years of effect (2 and 7), so it is city-years per year of the charity's work.",
+      "why_dismissed": "The comment on the cell says it includes the counterfactual duration; the arithmetic downstream (tons per year of work) is consistent with that."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "ToC #1 More local groups!B22, ToC #2 Stronger local teams !B23",
+      "note": "Labelled 'Total charity variable costs per person reached' and computed as the variable cost 'per local team per year' (B21, B22) divided by the total number of people reached by all teams (B98, B100). If the input is per team, the division should be by the people per team (B94, B96), or the input multiplied by the number of teams first. The input is 0 today so nothing changes. Not audited; for whoever takes those rows."
+    },
+    {
+      "cells": "ToC #2 Stronger local teams !B11:B18",
+      "note": "The cost inputs are typed copies of ToC #1's, not links, and the note on B13 still describes ToC #1's bootcamp. See the dismissed lead on Summary!B4: whether the two tabs describe one budget or two decides whether the 'Total GHD' row is right."
+    }
+  ],
+  "feedback": "The finding is in a tab outside my unit (GHG BOTEC has its own unit, not yet audited); I filed it under my unit as TASK.md says, because Summary!C6 is where it reaches a result. For a summary unit like this one, almost all of the work is in the tabs it reads; the unit's own 21 cells took a few minutes. The picker's size figure (formula cells) therefore understates such units.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
