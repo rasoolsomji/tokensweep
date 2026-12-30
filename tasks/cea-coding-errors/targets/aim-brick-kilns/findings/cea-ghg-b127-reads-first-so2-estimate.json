@@ -1,0 +1,97 @@
+{
+  "id": "cea-ghg-b127-reads-first-so2-estimate",
+  "snapshot": "5aed9aae4cba",
+  "unit": "cea-ghg-r0100-r0152",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA-GHG!B127"
+  ],
+  "claim": "B127, the total greenhouse-gas impact per kiln, adds the first of the two SO2 estimates (B106) to the CO2 and black carbon effects; the section goes on to build a second estimate (B121) and an 'Average' of the two (B124), which is the section's last line and is read by no cell.",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!A127",
+      "value": "Total net GHG impact per kiln per year"
+    },
+    {
+      "cell": "CEA-GHG!B127",
+      "formula": "=B72+B89+B106"
+    },
+    {
+      "cell": "CEA-GHG!A92",
+      "value": "Estimate #1"
+    },
+    {
+      "cell": "CEA-GHG!A106",
+      "value": "SO2 effect expressed in tCO2e, expressed on a 20- or 100-year basis"
+    },
+    {
+      "cell": "CEA-GHG!B106",
+      "formula": "=-B104"
+    },
+    {
+      "cell": "CEA-GHG!B106",
+      "value": -91.97621429
+    },
+    {
+      "cell": "CEA-GHG!A108",
+      "value": "Estimate #2"
+    },
+    {
+      "cell": "CEA-GHG!A121",
+      "value": "SO2 effect expressed in tCO2e, expressed on a 20- or 100-year basis"
+    },
+    {
+      "cell": "CEA-GHG!B121",
+      "value": -60.90280385
+    },
+    {
+      "cell": "CEA-GHG!A123",
+      "value": "Average"
+    },
+    {
+      "cell": "CEA-GHG!A124",
+      "value": "SO2 effect expressed in tCO2e, expressed on a 20- or 100-year basis (average)"
+    },
+    {
+      "cell": "CEA-GHG!B124",
+      "formula": "=AVERAGE(B106,B121)"
+    },
+    {
+      "cell": "CEA-GHG!B124",
+      "value": -76.43950907
+    },
+    {
+      "cell": "CEA-Health!A78",
+      "value": "SO2 emission reduction - average"
+    },
+    {
+      "cell": "CEA-Health!B80",
+      "formula": "=B78*B79/B76"
+    },
+    {
+      "cell": "CEA-Health!A85",
+      "value": "Average of estimates 1 and 2"
+    },
+    {
+      "cell": "CEA-Health!B96",
+      "formula": "=B85*B94"
+    }
+  ],
+  "expected": "B127 should add the average of the two SO2 estimates, B124, so that the block 'Estimate #1 / Estimate #2 / Average' ends in the figure the model uses.",
+  "proposed_fix": [
+    {
+      "cell": "CEA-GHG!B127",
+      "formula": "=B72+B89+B124"
+    }
+  ],
+  "explanation": "'Effect 3: SO2' (rows 91 to 124) is laid out as three blocks. 'Estimate #1' (rows 92 to 106) converts the lost cooling from SO2 into tons of CO2 by way of global temperature and ends in B106, -92 tCO2e per kiln. 'Estimate #2' (rows 108 to 121) does it with the global warming potential of SO2 and ends in B121, -61, under the same label as B106. 'Average' (rows 123 and 124) then takes AVERAGE(B106,B121) = -76 under that label again, with '(average)' added. The next line is the total, B127 = B72+B89+B106: CO2 effect, black carbon effect and the first SO2 estimate. trace.py shows B124 is read by nothing, and B121 only by B124, so the whole second estimate and the average reach no result. A closing 'Average' line that nothing reads, directly above a total that picks up one of the two things averaged, is what a total looks like when it was written before the second estimate was added and not repointed. The workbook's own habit points the same way: in CEA-Health, where two estimates of a quantity are built, the average is what the model carries forward ('SO2 emission reduction - average' in B78 feeds B80; 'Average of estimates 1 and 2' in B85 feeds B96). What I checked to rule out an innocent explanation. (1) A note saying the first estimate is preferred: there is none on rows 92 to 127, and columns D and E of rows 123 to 127 are empty. (2) The uncertainty column: K127 is =K72+K75-#REF!, a leftover that names no SO2 cell at all, so it does not show a choice either. (3) The pasted results in F311:N315 and in 'Country data' column K: they match the workbook as wired (G311 = 2.158609867 = B321; with B37 set to GWP-20 recalc.py gives B321 = 4.602370965 = F311), which shows the published figures were produced with B106 but not that B106 was chosen over the average, since the script only runs the sheet as it stands. (4) The side tab 'Calc Short-term warming' carries only Estimate #2 for SO2, so neither estimate is treated as the single authoritative one elsewhere. The reading under which the formula is right is that the authors deliberately kept the more pessimistic first estimate and left the second and the average for reference; nothing in the workbook says so, which is why the confidence is medium and not high. The two estimates are not close under the other setting of B37: with GWP-20 they are -460 and -213.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with CEA-GHG!B127 set to =B72+B89+B124: B127 463.488902 -> 479.0256073 (+3.35%), B144 2.439006531 -> 2.359899851 (-3.24%), the output cell CEA-GHG!B321 2.158609867 -> 2.088597565 dollars per ton (-3.24%); CEA-Health!B313 unchanged at 314.558381. Under the model's other documented setting, CEA-GHG!B37 = GWP-20, B106 is -459.8810714, B121 -213.1598135 and B124 -336.5204425, and B321 is 4.602370965 as written against 2.936173637 with the correction (-36%); the GWP-20 figures pasted in F311:F315 would move by the same proportion."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "unit": "cea-ghg-r0100-r0152",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Read the README and the Key tab, then every row of the unit with its notes. Rows 101 to 106 (first SO2 estimate): followed B98 back through B93:B97 to 'CEA-Health'!B78, recomputed B96, B98, B103, B104 and B106 by hand and checked the units at each step. Rows 109 to 121 (second estimate): checked that B109 reads the kiln's total SO2 emissions (B42, built from 'CEA-Health'!B78 and B76), that B110 picks the SO2 potential for the setting in B37 (B57 for GWP-100, B56 for GWP-20) and compared it with the black carbon line B78 (B53, B52), recomputed B115, B117 and B121, and compared the discounting formula in B121 with B72 and B89 (the same). Rows 124 and 127: recomputed both and ran trace.py on B106, B121, B124 and B127 to see what reads them. Rows 133 to 144: compared with 'CEA-Health' rows 121 to 132 (the same formulas twelve rows up; B140 equals 'CEA-Health'!B128) and recomputed B140, B142, B143, B144. Rows 150 to 152: checked that each reads the 'CEA-Health' row with the identical label (B140, B141, B142). Followed the unit's results downstream through rows 153 to 234 and to the results block (rows 305 to 321), and compared the pasted results in F311:N315 and 'Country data' column K with recalc.py under both settings of B37 (G311 and F311 match B321 exactly). Read rows 5 to 99 of the tab and the corresponding part of 'CEA-Health' and of 'Calc Short-term warming' for context, which is where the second finding comes from. No prior findings, coverage or leads existed for this target.",
+  "not_checked": "The typed values (B101, B102, B111, B113, B114, B119, B120, B133) were checked against their descriptions and against the same quantities elsewhere in the workbook only: the sources are web pages and a paper that are not in sources/ (this target has no sources folder), so whence.py had nothing to search. Columns I to L (the optional uncertainty section, mostly #REF! and read only by the hidden Uncertainty tab) were read but not audited. Rows 153 to 321 were read for what they do with this unit's results, not audited row by row.",
+  "findings": [
+    "cea-ghg-b127-reads-first-so2-estimate",
+    "cea-ghg-b62-co2-reduction-reads-pm25-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-GHG!B95",
+      "suspicion": "The first SO2 estimate, the one the total uses, starts from the raw emission reduction ('CEA-Health'!B78/1000) and never applies the rebound, internal validity and external validity adjustments that the CO2 effect, the black carbon effect and the second SO2 estimate all apply (rows 63 to 66, 80 to 83, 112 to 115), nor any time discounting. Because the SO2 term is a deduction, this overstates the deduction. With B95 multiplied by (1+B63)*(1+B64)*(1+B65), B106 goes from -91.98 to -55.92 and B321 from 2.158609867 to 2.002811689 (-7.2%).",
+      "why_dismissed": "Not filed: it is a step left out of a derivation, not a formula that contradicts its label, and I cannot show from the workbook that the adjustments were meant to apply to this estimate (it is built from a temperature response, not from the trial's effect size alone). It errs on the cautious side. A person may want to look at it together with the first finding."
+    },
+    {
+      "cells": "CEA-GHG!B113:B114",
+      "suspicion": "In the second SO2 estimate the internal and external validity adjustments are typed (-0.2, -0.2) while the rebound line above them links (B112 = B63) and the black carbon effect links all three (B81 = B64, B82 = B65). Changing 'CEA-Health'!B103 to -0.4 moves B66 and B83 but not B115.",
+      "why_dismissed": "Probably a block added later with typed copies, but a separate judgement for SO2 that happens to equal the others cannot be excluded, and today nothing downstream reads this estimate (see the first finding), so no result could change. If the first finding is accepted these two cells start to matter and should be linked or annotated. 'Calc Short-term warming'!B70:B71 are typed in the same way."
+    },
+    {
+      "cells": "CEA-GHG!B111",
+      "suspicion": "Typed 0.115, a copy of 'CEA-Health'!B76 (relative reduction in SO2), where B42 two steps earlier is computed from 'CEA-Health'!B76 itself.",
+      "why_dismissed": "The values agree and both rows cite the same assumption (SO2 reduction proportional to the reduction in coal use). A typed copy that could drift, in an estimate that reaches no result today; recorded here, not filed."
+    },
+    {
+      "cells": "CEA-GHG!B133",
+      "suspicion": "The number of kilns reached is typed (500) with the same description as 'CEA-Health'!B121, where most shared inputs of this tab are links to CEA-Health.",
+      "why_dismissed": "Each of the two models has its own location cell and the results block holds pasted runs for 500 and 1,000 kilns, so a separate reach input for this tab looks deliberate."
+    },
+    {
+      "cells": "CEA-GHG!B127",
+      "suspicion": "Label says 'per kiln per year' while the unit says tCO2e/kiln and the terms are discounted totals over five years.",
+      "why_dismissed": "Template wording (the same in 'CEA-Health'!A115); the formulas that read it treat it as impact per kiln reached, which is what it is."
+    },
+    {
+      "cells": "CEA-GHG!B119:B120, CEA-GHG!B97",
+      "suspicion": "Years of impact typed separately in each effect block (5 in B70, B87, B97 and B119).",
+      "why_dismissed": "The template gives each effect its own timing inputs; all are 5 and 0."
+    },
+    {
+      "cells": "CEA-GHG!K127, CEA-GHG!K136, CEA-GHG!K140:K143",
+      "suspicion": "Mechanical leads: #REF! and formulas reading empty cells in columns I to L.",
+      "why_dismissed": "The optional uncertainty section, which the README says is read only by the hidden Uncertainty tab; no result uses it."
+    },
+    {
+      "cells": "CEA-GHG!B143",
+      "suspicion": "Mechanical lead: calculated number that nothing reads.",
+      "why_dismissed": "A display result (impact per $1,000), the reciprocal form of B144; correct."
+    },
+    {
+      "cells": "CEA-GHG!C141",
+      "suspicion": "The unit text formula ends in a stray quotation mark, so the cell shows 'kilns/year\"'.",
+      "why_dismissed": "Formatting only."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA-GHG!A98",
+      "note": "The label says the basis depends on 'input in cell B39', but the GWP setting is in B37 (B39 is the heading 'Key assumptions / data'). The formula in B98 reads B37 correctly; only the cell named in the label is off."
+    },
+    {
+      "cells": "CEA-GHG!B197, CEA-GHG!B200",
+      "note": "The effective discount rate for impacts subtracts the location's population growth rate (1% for Uttar Pradesh, from 'Country data' column H), as in the health model. For tons of CO2e per kiln, population growth does not obviously apply. It takes the rate from 1.4% to 0.4%. Possibly a deliberate carry-over of the template; not audited."
+    },
+    {
+      "cells": "CEA-GHG!B45",
+      "note": "The typed black carbon conversion factor (460) is read by nothing; rows 52 and 53 took over its role. Harmless today."
+    },
+    {
+      "cells": "CEA-Health!B72, CEA-Health!B78, CEA-Health!B80",
+      "note": "Not audited, seen while tracing CEA-GHG!B42 and B95: 'SO2 emission reduction - estimate 1' (450 kg) looks like 9% of the PM2.5 emissions of 5.02 tons, while the average in B78 is later divided by 11.5% (B76) to get back to total emissions in B80 and in CEA-GHG!B42. If estimate 1 was derived with 9%, dividing it by 11.5% understates total SO2 emissions. I could not confirm where 450 comes from."
+    }
+  ],
+  "feedback": "For a target without a sources folder, step 5's 'run whence.py first' has nothing to work on; TASK.md could say so. The mechanical leads for the template's uncertainty columns (I to L) repeat on every row and could be collapsed into one line per unit. A choice the instructions left to me: the first finding rests on structure (an unread 'Average' line directly above the total) and not on a note, so I filed it at medium confidence and wrote out the reading under which the formula is deliberate, instead of leaving it as a dismissed lead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
