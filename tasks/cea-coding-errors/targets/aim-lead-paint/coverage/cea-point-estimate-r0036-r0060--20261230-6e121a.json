@@ -1,0 +1,74 @@
+{
+  "unit": "cea-point-estimate-r0036-r0060",
+  "snapshot": "d8aba7130eaf",
+  "completed": true,
+  "checked": "Read the input rows 2 to 34 for orientation, then every row of the unit. Row 37: the end test and the last filled year. Rows 38 and 39: worked through each branch by hand for years 1 to 12 against the inputs and the notes on A38 and A39, and counted the non-zero years. Rows 40 to 48: read each formula, checked which of the factors B15 (counterfactual impact), B16, B17 and B18 enter the health and the economic stream and that each enters once, checked the fall-back references to column A are never reached, and checked the years at which the with-policy and delayed-policy paths separate (6 to 13). Rows 49 and 50: the start test against B24 and the number of benefit years. Rows 54 to 60: the ranges of the four NPVs (row 57 takes whole rows 38 and 39, so the mechanical lead that nothing reads rows 38 and 39 is false), and recomputed B59 and B60. Compared the unit formula by formula with the same rows of 'CEA' (rows 37 to 50, column E inputs) and 'CEA with counterfactuals' (rows 41 to 56), and compared the 33 shared inputs of the three tabs value by value with a short read-only script: all equal. Read 'Uncertainty analysis' row 2 and rows 1003 to 1006 and checked that CEA!B53:B60 read them, that the current-draw formulas are discounted and include government costs, and that the stored trials vary. Tested the four findings filed on aim-alcohol-tax, the sister model: none of them is present here (the trials vary, the outputs are NPVs and include row 39, the cost row is the same in all three tabs, and the counterfactuals tab has no typed delay that differs). Compared the year row and the government cost row with the sister model's three tabs. Then git pull, unit.py --leads (nothing) and pick.py --existing on the cells of each finding (nothing filed).",
+  "not_checked": "The inputs in rows 2 to 34 beyond comparing them across the three tabs and reading their descriptions; the Paint market, DALYs and Other economic impacts tabs behind B25, B32 and B33; rows 44 and 45 of 'CEA with counterfactuals' (the co-founder and funding counterfactuals) beyond reading the formulas; the stored trials in 'Uncertainty analysis' rows 3 to 1002 beyond their means. No typed value was checked against sources/, since the unit holds no typed input.",
+  "findings": [
+    "cea-e31-randomized-earnings-skip-uplift-and-discount",
+    "cea-with-counterfactuals-c41-timeline-one-year-shorter",
+    "cea-point-estimate-b39-government-cost-extra-year",
+    "cea-point-estimate-c38-full-cost-ends-at-regulation-year"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA point estimate!B38:AO39",
+      "suspicion": "Mechanical lead: rows 38 and 39 are read by nothing.",
+      "why_dismissed": "False: B57 is =npv($B$12, $38:$38)+npv($B$12, $39:$39), whole-row references the script does not count as readers. Rows 40 and 45 (no-policy paths) are genuinely unread and are there for illustration."
+    },
+    {
+      "cells": "CEA point estimate!B49:BU50",
+      "suspicion": "Benefits are counted in the year they arise once the year is at least B24, with no shift: the reductions in exposure of years 6 to 19 are dropped and those of years 20 to 40 are counted with no lag, where 'years until benefits will be felt' suggests each year's reduction is felt 20 years later.",
+      "why_dismissed": "A modelling simplification that all three tabs and the sister model share and that the notes on A49 and A50 describe ('from the point at which the benefits begin'). The one-year question about where the window ends is filed separately."
+    },
+    {
+      "cells": "CEA point estimate!B38",
+      "suspicion": "Year 1 carries only the fixed cost of 100,000 and no ongoing cost, so the charity is charged for nine years of operation out of ten.",
+      "why_dismissed": "The note on A38 says 'the fixed charity cost in year 1'; a choice about what the first year costs."
+    },
+    {
+      "cells": "CEA point estimate!C38:BU39",
+      "suspicion": "Costs are multiplied by B15, the counterfactual impact, so a lower counterfactual share would lower the charity's own costs.",
+      "why_dismissed": "B15 is 1 and its description says the counterfactual is handled through the years brought forward; I could not show the authors meant costs to be exempt, and nothing changes while the input is 1. Left for a person to judge."
+    },
+    {
+      "cells": "CEA point estimate!B54:B57",
+      "suspicion": "The benefit NPVs run from column B and the cost NPVs over whole rows, which include the text label in column A.",
+      "why_dismissed": "NPV ignores text, so both start at year 1; recalc.py reproduces the stored values."
+    },
+    {
+      "cells": "CEA!B58, CEA!B61",
+      "suspicion": "The benefit-cost ratio shown is the mean of the trials' ratios (74.2) while the cost per DALY equivalent is built from the mean cost and mean benefit (which give a ratio of 70.2), so the two headline figures are not reciprocal views of one number.",
+      "why_dismissed": "Two defensible summaries of a simulation; not a mechanical slip."
+    },
+    {
+      "cells": "CEA point estimate!B41:BU42, CEA point estimate!B46:BU47",
+      "suspicion": "The fall-back branch reads the cell to the left, which in column B is the text label.",
+      "why_dismissed": "Column B is year 1, which is always inside the growth branch for any regulation year of 1 or more."
+    },
+    {
+      "cells": "CEA with counterfactuals!A34, CEA with counterfactuals!A37",
+      "suspicion": "Two labels differ from the other tabs ('Discount rate to IQ effect', 'Paint market growth rate') over the same cells.",
+      "why_dismissed": "Wording only; the values and formulas are the same."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA point estimate!B28, CEA!B28, CEA with counterfactuals!B32",
+      "note": "Seen while reading the inputs, not audited: the formula subtracts a typed 53,300,000,000 for North Africa while the description says 'Minus 48.8bn from North Africa, in 2020 prices'. The uprating factor implied by row 27 (149.16bn from 134.7bn, 1.1074) would turn 48.8bn into 54.0bn, not 53.3bn, and if 48.8bn is already in 2020 prices the typed figure is 4.5bn too large. The paper is a PDF and not in sources/; the effect on the earnings cost is under 1% either way. For whoever audits rows 1 to 34."
+    },
+    {
+      "cells": "CEA with counterfactuals!B44:BN45",
+      "note": "The co-founder and funding counterfactual rows switch from the certain to the probability-weighted regime at the stopping point ($B$10) in both branches, unlike the charity cost row 42 (see finding cea-point-estimate-c38-full-cost-ends-at-regulation-year). They subtract 99.5 million from 140 million of benefit, so they dominate this tab's result; I read the formulas but did not audit them or the inputs B5:B8 behind them (B8 is labelled '(DALYs)' over a dollar figure, and B6 values a dollar to AMF at 198 dollars)."
+    },
+    {
+      "cells": "CEA!E2:E34",
+      "note": "For whoever audits the CEA tab's inputs: I compared the calculated cells of column E with column B and found only E31 different (filed). I did not check the minimum and maximum columns or whether each draw's spread matches its description. Several drawn inputs are years (E5, E6, E10, E13, E14, E24) used partly rounded and partly unrounded in the timeline (row 37 rounds the sum E14+E24, row 49 compares with the unrounded E24)."
+    }
+  ],
+  "feedback": "Three of the four findings name cells in more than one tab because the three CEA tabs are copies of one model; I filed each once and listed every tab's cells, which seemed better than three records per slip. For the two findings that touch the simulation, the headline cells average stored trials, so their effect cannot be measured with recalc.py; I measured the stored current draw ('Uncertainty analysis' row 2) and said so, using 'large' where the stored means themselves show the size and 'unknown' where they do not. The mechanical lead 'calculated numbers that nothing else reads' misses whole-row references such as $38:$38.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "cea-with-counterfactuals-c41-timeline-one-year-shorter",
+  "snapshot": "d8aba7130eaf",
+  "unit": "cea-point-estimate-r0036-r0060",
+  "category": "inconsistent-formula",
+  "cells": [
+    "CEA with counterfactuals!C41:BN41",
+    "CEA point estimate!C37:BU37",
+    "CEA!C37:BU37"
+  ],
+  "claim": "The year row of 'CEA with counterfactuals' ends the timeline with a strict test (=if(B41+1<$B$18+$B$28, ...), last year 39) where 'CEA point estimate' and 'CEA' use <= (last year 40), so the counterfactuals tab counts 20 years of benefits and the other two 21, and its benefits before counterfactuals are 4.1% lower than the point estimate's although the two tabs hold the same inputs.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!C41",
+      "formula": "=if(B41+1<$B$18+$B$28, B41+1, \"-\")"
+    },
+    {
+      "cell": "CEA point estimate!C37",
+      "formula": "=if(B37+1<=$B$14+$B$24, B37+1, \"-\")"
+    },
+    {
+      "cell": "CEA!C37",
+      "formula": "=if(B37+1<=round($E$14+$E$24,0), B37+1, \"-\")"
+    },
+    {
+      "cell": "CEA with counterfactuals!AN41",
+      "value": 39
+    },
+    {
+      "cell": "CEA with counterfactuals!AO41",
+      "value": "-"
+    },
+    {
+      "cell": "CEA point estimate!AO37",
+      "value": 40
+    },
+    {
+      "cell": "CEA point estimate!A14",
+      "value": "Time horizon"
+    },
+    {
+      "cell": "CEA point estimate!B14",
+      "value": 20
+    },
+    {
+      "cell": "CEA point estimate!B24",
+      "value": 20
+    },
+    {
+      "cell": "CEA with counterfactuals!B18",
+      "value": 20
+    },
+    {
+      "cell": "CEA with counterfactuals!B28",
+      "value": 20
+    },
+    {
+      "cell": "CEA point estimate!AO49",
+      "formula": "=if(isnumber(AO37), if(AO37>=$B$24, AO44, 0))"
+    },
+    {
+      "cell": "CEA point estimate!AO49",
+      "value": 3899145.841
+    },
+    {
+      "cell": "CEA point estimate!AO50",
+      "value": 24030844.77
+    },
+    {
+      "cell": "CEA point estimate!B54",
+      "value": 19596408.98
+    },
+    {
+      "cell": "CEA with counterfactuals!B59",
+      "value": 18784259.62
+    },
+    {
+      "cell": "CEA point estimate!B55",
+      "value": 120774723.9
+    },
+    {
+      "cell": "CEA with counterfactuals!B60",
+      "value": 115769362.2
+    }
+  ],
+  "expected": "The three CEA tabs should end the timeline in the same year. With a time horizon of 20 years and benefits counted from year 20, the strict test of the counterfactuals tab gives 20 benefit years (20 to 39); the other two tabs give 21 (20 to 40).",
+  "proposed_fix": [
+    {
+      "cell": "CEA point estimate!C37:BU37",
+      "formula": "=if(B37+1<$B$14+$B$24, B37+1, \"-\")"
+    },
+    {
+      "cell": "CEA!C37:BU37",
+      "formula": "=if(B37+1<round($E$14+$E$24,0), B37+1, \"-\")"
+    }
+  ],
+  "explanation": "The overview tab describes 'CEA with counterfactuals' as the model on the central input values with co-founder and fundraising counterfactuals added. Its 33 inputs that also appear in 'CEA point estimate' hold identical values (I compared them row by row), and its timeline rows 46 to 56 are the point estimate's rows 40 to 50 with the references moved. Its discounted health and income benefits (B59, B60) should therefore equal the point estimate's B54 and B55, as its discounted costs do (B63 = 'CEA point estimate'!B57 = 2,604,360). They do not: 18,784,260 against 19,596,409 and 115,769,362 against 120,774,724, both 4.14% lower. The cause is the year row. In the point estimate the year continues while B37+1 <= time horizon + years until benefits are felt (20+20), so the last year is 40 (AO37); the CEA tab has the same test with the sum rounded. In the counterfactuals tab the test is B41+1 < $B$18+$B$28, so the last year is 39 (AN41) and AO41 is '-'. Rows 49 and 50 count benefits from year 20 on (>=$B$24), so the point estimate and the simulation count 21 years of benefits and the counterfactuals tab 20. The difference is exactly the year-40 benefit: 3,899,146 and 24,030,845 discounted 40 years at 4% are 812,149 and 5,005,362, the two gaps. Which side is the slip: the description of the time horizon is 'Impacts assumed to continue for 20 years after regulation introduced', which the strict test meets and the <= test exceeds by one. A direct check: with the time horizon set to 0 the point estimate still reports 7.6 million of discounted benefit (the year-20 column survives), while the counterfactuals tab reports 0. On the other hand five of six tabs use <= (the three tabs of the sister model aim-alcohol-tax all do, including its counterfactuals tab), so the strict test here may itself be the one-off edit. I am confident the tabs are not meant to differ and less sure which way the authors would align them, so the proposed fix follows the stated 20-year horizon and the effect of the opposite alignment is given as well. Not explained by any note: the notes on rows 37 and 41 are empty and the notes on rows 49, 50, 55 and 56 say only 'over the assumed time horizon'.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py. Aligning the point estimate with the counterfactuals tab ('CEA point estimate'!C37:BU37 set to =if(B37+1<$B$14+$B$24, B37+1, \"-\")): B54 19596408.98 -> 18784259.62, B55 120774723.9 -> 115769362.2, B56 140371132.8 -> 134553621.8, B59 53.89851098 -> 51.66475268 (-4.14%), B60 203.5900399 -> 212.3923842 (+4.32%); the same change in the CEA tab would act on every stored trial, which cannot be recomputed. The opposite alignment ('CEA with counterfactuals'!C41:BN41 set to the <= test): B59 18784259.62 -> 19596408.98, B60 115769362.2 -> 120774723.9, B62 35085847.3 -> 40903358.36, B65 13.47196455 -> 15.70572286 (+16.6%), B66 814.5211455 -> 698.6752599 (-14.2%); the effect is larger there because the tab subtracts 99.5 million of counterfactual disbenefits from the benefits. Zero-horizon check: 'CEA point estimate'!B14 = 0 leaves B56 at 7628809.817; 'CEA with counterfactuals'!B18 = 0 gives B59 = B60 = 0."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
