@@ -1,0 +1,91 @@
+{
+  "id": "cea-point-estimate-b39-government-cost-extra-year",
+  "snapshot": "d8aba7130eaf",
+  "unit": "cea-point-estimate-r0036-r0060",
+  "category": "logic-slip",
+  "cells": [
+    "CEA point estimate!B39:BU39",
+    "CEA!B39:BU39",
+    "CEA with counterfactuals!B43:BN43"
+  ],
+  "claim": "The government cost row charges regulation costs from the year they begin (B11 = 3) to that year plus the years the policy is brought forward (B11+B13 = 11) with both ends included, which is nine years for a policy brought forward by eight; the benefit rows count exactly eight years of difference, and with zero years brought forward the model still charges one year of regulation cost against zero benefit.",
+  "evidence": [
+    {
+      "cell": "CEA point estimate!A39",
+      "value": "Government cost"
+    },
+    {
+      "cell": "CEA point estimate!D39",
+      "formula": "=if(isnumber(D37), if(and(D37>=round($B$11,0),D37<=round($B$13+$B$11,0)), $B$8*$B$9*$B$18*$B$15*(1+$B$21)^D37, 0))"
+    },
+    {
+      "cell": "CEA point estimate!D39",
+      "value": 253698.8562
+    },
+    {
+      "cell": "CEA point estimate!L39",
+      "value": 313476.7887
+    },
+    {
+      "cell": "CEA point estimate!M39",
+      "value": 0
+    },
+    {
+      "cell": "CEA point estimate!B11",
+      "formula": "=round(B10*0.5, 0)"
+    },
+    {
+      "cell": "CEA point estimate!B11",
+      "value": 3
+    },
+    {
+      "cell": "CEA point estimate!B13",
+      "value": 8
+    },
+    {
+      "cell": "CEA point estimate!B10",
+      "value": 5
+    },
+    {
+      "cell": "CEA point estimate!B41",
+      "formula": "=if(isnumber(B37), if(B37<=round($B$10, 0), ($B$26*$B$16)*((1+$B$33)^B37), A41))"
+    },
+    {
+      "cell": "CEA point estimate!B42",
+      "formula": "=if(isnumber(B37), if(B37<=round($B$10+$B$13, 0), ($B$26*$B$16)*((1+$B$33)^B37), A42))"
+    },
+    {
+      "cell": "CEA with counterfactuals!L43",
+      "formula": "=if(isnumber(L41), if(and(L41>=round($B$15,0),L41<=round($B$15+$B$17,0)), $B$12*$B$13*$B$22*$B$19*(1+$B$25)^L41, 0))"
+    },
+    {
+      "cell": "CEA with counterfactuals!L43",
+      "value": 313476.7887
+    }
+  ],
+  "expected": "Regulation costs should be charged for as many years as the policy is brought forward: years 3 to 10 with the present inputs, since from year 11 the government would be bearing them anyway.",
+  "proposed_fix": [
+    {
+      "cell": "CEA point estimate!B39:BU39",
+      "formula": "=if(isnumber(B37), if(and(B37>=round($B$11,0),B37<round($B$13+$B$11,0)), $B$8*$B$9*$B$18*$B$15*(1+$B$21)^B37, 0))"
+    },
+    {
+      "cell": "CEA!B39:BU39",
+      "formula": "=if(isnumber(B37), if(and(B37>=round($E$11,0),B37<round($E$13+$E$11,0)), $E$8*$E$9*$E$18*$E$15*(1+$E$21)^B37, 0))"
+    },
+    {
+      "cell": "CEA with counterfactuals!B43:BN43",
+      "formula": "=if(isnumber(B41), if(and(B41>=round($B$15,0),B41<round($B$15+$B$17,0)), $B$12*$B$13*$B$22*$B$19*(1+$B$25)^B41, 0))"
+    }
+  ],
+  "explanation": "The model's premise, stated on row 13, is that the regulation 'will be introduced at some point later anyway' and the charity brings it forward by B13 = 8 years. Everything the charity causes is therefore a difference over eight years. The benefit rows follow that exactly: exposure grows until year B10 = 5 with the charity (row 41) and until year B10+B13 = 13 without it (row 42), so the two paths separate over years 6 to 13, eight years, and the gap is constant afterwards. The government's cost of running the regulation is treated the same way in principle: it begins in year B11 = 3 with the charity and would begin eight years later, in year 11, without it, so the extra cost falls in years 3 to 10. The formula's window is B37>=round(B11) and B37<=round(B13+B11), which is years 3 to 11: nine cells of row 39 are non-zero (D39 to L39), one more than the years brought forward. Year 11 is charged although the government would be paying it in that year without the charity. The test that shows the count is off and not merely differently defined: set the years brought forward to 0. Rows 41 and 42 become identical and every benefit is zero, as it should be when the charity changes nothing; row 39 still charges year 3 (253,699) and discounted costs still include it. The note on A39 points the same way from the other end: it says the cost applies 'if the year is after the year the regulation costs are expected to begin', which read strictly is years 4 to 11, again eight years; the formula's >= at the start with <= at the end gives nine. I propose making the end test strict, which keeps the labelled start year. The same formula is in the CEA tab (with column E inputs) and the counterfactuals tab, and in the sister model aim-alcohol-tax, so it is the template's construction and not a slip of one tab; that is why the confidence is medium: an inclusive end may have been written without counting the years, but I cannot rule out that the authors meant a deliberate one-year overlap. The size of the regulation cost and the 50% discount on it are not questioned here.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py. 'CEA point estimate'!B39:BU39 with the end test made strict: L39 313476.7887 -> 0, B57 (discounted costs) 2604360.126 -> 2400731.581 (-7.82%), B59 53.89851098 -> 58.47014882 (+8.48%), B60 203.5900399 -> 187.6718329 (-7.82%). The same change in 'CEA with counterfactuals'!B43:BN43: B63 2604360.126 -> 2400731.581, B65 13.47196455 -> 14.61464812 (+8.48%), B66 814.5211455 -> 750.8357306 (-7.82%). The CEA tab's headline figures average stored trials and cannot be recomputed. Zero-years check as the workbook stands: 'CEA point estimate'!B13 = 0 gives B54 = B55 = B56 = 0 while D39 stays 253698.8562 and B57 is 900119.8876."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

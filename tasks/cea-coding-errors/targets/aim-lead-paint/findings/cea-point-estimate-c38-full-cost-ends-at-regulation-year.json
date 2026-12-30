@@ -1,0 +1,87 @@
+{
+  "id": "cea-point-estimate-c38-full-cost-ends-at-regulation-year",
+  "snapshot": "d8aba7130eaf",
+  "unit": "cea-point-estimate-r0036-r0060",
+  "category": "logic-slip",
+  "cells": [
+    "CEA point estimate!C38:BU38",
+    "CEA!C38:BU38",
+    "CEA with counterfactuals!C42:BN42"
+  ],
+  "claim": "The charity cost row charges the full ongoing cost until the year regulation is introduced (B10) but starts the reduced, probability-weighted cost at the stopping point (B6), so when the two inputs differ a year in between is charged nothing (B10 below B6) or the full cost runs past the stopping point with certainty (B10 above B6); the note on the row describes one switch at the stopping point, the two are equal at their central value of 5, and in the simulation they are drawn separately, so the stored draw already shows a year with zero cost.",
+  "evidence": [
+    {
+      "cell": "CEA point estimate!A38",
+      "value": "Charity cost"
+    },
+    {
+      "cell": "CEA point estimate!C38",
+      "formula": "=if(isnumber(C37), if(C37<=round($B$10,0), $B$3, if(and(round(C37>=$B$6,0), round(C37<=$B$5,0)), $B$4*$B$15*$B$18, 0)))"
+    },
+    {
+      "cell": "CEA point estimate!B6",
+      "value": 5
+    },
+    {
+      "cell": "CEA point estimate!B10",
+      "value": 5
+    },
+    {
+      "cell": "CEA point estimate!B5",
+      "value": 10
+    },
+    {
+      "cell": "CEA!F38",
+      "formula": "=if(isnumber(F37), if(F37<=round($E$10,0), $E$3, if(and(round(F37>=$E$6,0), round(F37<=$E$5,0)), $E$4*$E$15*$E$18, 0)))"
+    },
+    {
+      "cell": "CEA!F38",
+      "value": 0
+    },
+    {
+      "cell": "CEA!E10",
+      "value": 3.646537852
+    },
+    {
+      "cell": "CEA!E6",
+      "value": 5.565220685
+    },
+    {
+      "cell": "CEA!E5",
+      "value": 7.704201887
+    },
+    {
+      "cell": "CEA with counterfactuals!C42",
+      "formula": "=if(isnumber(C41), if(C41<=round($B$14,0), $B$3, if(and(round(C41>=$B$10,0), round(C41<=$B$9,0)), $B$4*$B$19*$B$22, 0)))"
+    },
+    {
+      "cell": "Uncertainty analysis!E2",
+      "formula": "=npv(CEA!$E$12, CEA!$38:$38)+npv(CEA!$E$12, CEA!$39:$39)"
+    }
+  ],
+  "expected": "Every year from 2 to the last year of operation should carry a charity cost: the full ongoing cost up to the stopping point and the reduced cost times the probability of success after it, as the note on the row describes, with no year left empty when the regulation date and the stopping point differ.",
+  "proposed_fix": [
+    {
+      "cell": "CEA point estimate!C38:BU38",
+      "formula": "=if(isnumber(C37), if(C37<=round($B$6,0), $B$3, if(C37<=round($B$5,0), $B$4*$B$15*$B$18, 0)))"
+    },
+    {
+      "cell": "CEA!C38:BU38",
+      "formula": "=if(isnumber(C37), if(C37<=round($E$6,0), $E$3, if(C37<=round($E$5,0), $E$4*$E$15*$E$18, 0)))"
+    },
+    {
+      "cell": "CEA with counterfactuals!C42:BN42",
+      "formula": "=if(isnumber(C41), if(C41<=round($B$10,0), $B$3, if(C41<=round($B$9,0), $B$4*$B$19*$B$22, 0)))"
+    }
+  ],
+  "explanation": "Row 38 has three regimes. Year 1 is the fixed cost. From year 2 the formula charges the full ongoing cost B3 while the year is at most round(B10), the time taken to introduce regulation. Otherwise, if the year is at least B6 (the stopping point if the charity is unsuccessful) and at most B5 (charity years operating), it charges the reduced cost times the probability of success; otherwise 0. The first test and the second are keyed to different inputs. The note on A38 describes a single boundary: the ongoing cost 'if the year is less than [the] stopping point if the charity is unsuccessful or equal' to it, and the cost in expectation 'if the year is greater than the stopping point if the charity is unsuccessful and less than the year at which the charity stops operating'. The description of B6 says the same: costs after the stopping point are incurred probabilistically. The counterfactual rows of the third tab, built later for the same years of operation, switch at the stopping point in both branches (row 44 there tests $B$10, that tab's stopping point, twice). At the central values B10 = B6 = 5, so the row is right today in the point estimate. When they differ it is not. With B10 = 3 and B6 = 5, year 4 fails the first test (4 > 3) and the second (4 < 5), and the charity is charged nothing for a year in which it is operating; year 5 gets the reduced, probability-weighted cost before the stopping point has passed. With B10 = 7, years 6 and 7 are charged the full cost with certainty although the charity may have stopped at year 5. This is not hypothetical in the CEA tab, where both inputs are drawn independently around 5 (each with a stated range of 3 to 7): in the draw stored in the snapshot E10 is 3.65 (rounds to 4) and E6 is 5.57, and CEA!F38, year 5, is 0 between a full-cost year 4 and a reduced-cost year 6. Roughly, any draw in which the rounded regulation year falls below the stopping point by more than a year loses a year or more of cost, so the stored trials' discounted costs are affected in both directions. A second flaw in the same formula, corrected by the same fix: the two ROUND calls are wrapped around the comparisons (round(C37>=$B$6,0)) and not around the inputs, so in the simulation the year is compared with the unrounded draws; with E5 = 7.70 the reduced cost stops after year 7 where rounding the input would run it to year 8. The proposed formula follows the note: one boundary at the stopping point, rounded inputs. It returns today's values in the point estimate and the counterfactuals tab. I considered that B10 was chosen on purpose, because the description of the reduced cost (B4) says it is 'roughly aligned with point at which policy is introduced'; that would explain using B10 for the step down to the reduced cost, but not combining it with a second branch that begins at B6, which is what leaves the gap. If the authors want both ideas (full cost until regulation, certainty until the stopping point), the formula needs both tests in both branches; the gap year is unintended under either reading. The confidence is medium because the exact formula they would choose is not determined by the sheet.",
+  "impact": {
+    "size": "unknown",
+    "basis": "No number changes in 'CEA point estimate' or 'CEA with counterfactuals' today: recalc.py with the proposed formula in C38:BU38 leaves 'CEA point estimate'!B57 at 2604360.126 and B59:B60 unchanged. With 'CEA point estimate'!B10 = 3 as the workbook stands: E38 (year 4) 150000 -> 0, F38 (year 5) 150000 -> 15000, B57 -> 2389987.542, B59 -> 56.46299584; with the proposed formula under the same input E38 and F38 stay 150000, B57 is 2629168.33 and B59 is 51.32644232, so the row as written understates costs by 9.1% and overstates the ratio by 10%. In the CEA tab the stored draw is affected now: with the proposed formula in CEA!C38:BU38, F38 0 -> 262798.3667, G38 7454.772912 -> 262798.3667, I38 0 -> 7454.772912, 'Uncertainty analysis'!E2 (discounted costs of the current draw) 2571703.014 -> 2997841.952 (+16.6%) and F2 42.9845544 -> 36.87436159 (-14.2%). The headline cells CEA!B53:B61 average 1,000 stored trials drawn the same way and cannot be recomputed, hence 'unknown'."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

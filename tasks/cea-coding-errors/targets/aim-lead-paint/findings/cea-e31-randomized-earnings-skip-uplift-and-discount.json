@@ -1,0 +1,93 @@
+{
+  "id": "cea-e31-randomized-earnings-skip-uplift-and-discount",
+  "snapshot": "d8aba7130eaf",
+  "unit": "cea-point-estimate-r0036-r0060",
+  "category": "inconsistent-formula",
+  "cells": [
+    "CEA!E31"
+  ],
+  "claim": "In the uncertainty model, the randomized earnings cost for the country (CEA!E31) is =E28*(E20/E19): it reads the SSA figure before the uplift to 2020 (E28, not E29) and leaves out the discount factor to the IQ effect (E30), where the expected-value column and both other CEA tabs use =B29*(B20/B19)*B30; E29 and E30 are drawn and then read by nothing, so every simulated income benefit is about a third higher than the model's own formula gives.",
+  "evidence": [
+    {
+      "cell": "CEA!A31",
+      "value": "Annual earnings costs in country X (2020 prices)"
+    },
+    {
+      "cell": "CEA!B31",
+      "formula": "=B29*(B20/B19)*B30"
+    },
+    {
+      "cell": "CEA!E31",
+      "formula": "=E28*(E20/E19)"
+    },
+    {
+      "cell": "CEA!A29",
+      "value": "Annual earnings cost in SSA (uplifted to year 2020 in line with growth)"
+    },
+    {
+      "cell": "CEA!E29",
+      "formula": "=E28*(1+E23+E33)^9"
+    },
+    {
+      "cell": "CEA!A30",
+      "value": "Discount factor to IQ effect"
+    },
+    {
+      "cell": "CEA!B30",
+      "value": 0.5
+    },
+    {
+      "cell": "CEA!E30",
+      "formula": "=NORMINV(rand(), $B30, (($D30-$C30)/(1.96*2)))"
+    },
+    {
+      "cell": "CEA!E32",
+      "formula": "=E31*'Other economic impacts'!B12"
+    },
+    {
+      "cell": "CEA point estimate!B31",
+      "formula": "=B29*(B20/B19)*B30"
+    },
+    {
+      "cell": "CEA with counterfactuals!B35",
+      "formula": "=B33*(B24/B23)*B34"
+    },
+    {
+      "cell": "CEA!B54",
+      "formula": "='Uncertainty analysis'!C1003"
+    },
+    {
+      "cell": "Uncertainty analysis!C1003",
+      "value": 162584016.9
+    },
+    {
+      "cell": "Uncertainty analysis!B1003",
+      "value": 19842704.25
+    },
+    {
+      "cell": "CEA point estimate!B55",
+      "value": 120774723.9
+    },
+    {
+      "cell": "CEA point estimate!B54",
+      "value": 19596408.98
+    }
+  ],
+  "expected": "CEA!E31 should be the column E counterpart of B31: the uplifted SSA earnings cost times the country's population share times the discount factor to the IQ effect.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!E31",
+      "formula": "=E29*(E20/E19)*E30"
+    }
+  ],
+  "explanation": "Column B of the CEA tab holds the expected value of each input and column E the value used in the simulation: a random draw for a typed input, and the same formula as column B for a calculated one (E8, E11, E20, E26 and E29 repeat B8, B11, B20, B26 and B29 with E in place of B). Row 31, the annual earnings cost of lead in the country, is the exception. B31 is =B29*(B20/B19)*B30: the SSA earnings cost after it has been uplifted to 2020 for growth and paint-market growth (row 29), times the country's share of population, times the 0.5 'discount factor to IQ effect' (row 30, whose description says the authors assume a 1:1 relation where the paper assumes 2%). E31 is =E28*(E20/E19): the SSA cost before the uplift, with no IQ discount. The point estimate tab and the counterfactuals tab both use the column B formula (B31 and B35 there). The two things E31 skips are both in the sheet for the simulation and are wired to nothing: E29 computes the uplifted figure from the drawn inputs, and E30 draws the discount factor around 0.5 (its stated range is 0.35 to 0.65); trace.py shows neither is read by any cell. At the central values the two omissions do not cancel: the uplift is (1+0.026+0.0203)^9 = 1.503 and the discount is 0.5, so the intended figure is 0.752 times what E31 produces, and E31 is 1.33 times too large. Row 32 (other economic impacts) is a share of row 31, and rows 45 to 50 build the whole income benefit from rows 31 and 32, so the income benefit of every draw carries the same factor. The stored results show it. The mean of the 1,000 stored trials for the discounted income benefit ('Uncertainty analysis'!C1003, shown as CEA!B54) is 162.6 million, 1.346 times the point estimate's 120.8 million, while the mean health benefit (B1003, 19.84 million), which does not pass through row 31, is 1.013 times the point estimate's 19.60 million. The income benefit is therefore 1.33 times larger relative to health in the simulation than in the point estimate, which is the factor above (1/0.7517 = 1.330). The report's headline figures are the simulation's (the note on 'CEA with counterfactuals'!B65 says the estimate in the report is based on the uncertainty analysis). Innocent explanations considered: that the simulation deliberately treats the drawn E28 as already uplifted and discounted. E28 is drawn around B28, the figure before either step, with B28's range, and the tab then draws the discount factor and computes the uplift separately, which it would not do if they were meant to be left out. A formula typed afresh for column E and not updated when rows 29 and 30 were added is the simpler account. I found this while comparing the three CEA tabs from my unit in the point estimate tab; the cell is in unit cea-r0001-r0034.",
+  "impact": {
+    "size": "large",
+    "basis": "The headline cells CEA!B53:B61 average 1,000 stored trials and cannot be recomputed, so the size is measured on the stored current draw and inferred for the means. recalc.py with CEA!E31 set to =E29*(E20/E19)*E30: CEA!E31 2423200251 -> 1846622828 (-23.8%), CEA!E32 414683841.9 -> 316013770.8, 'Uncertainty analysis'!C2 (discounted income benefit of the current draw) 103967889.6 -> 79229720.34 (-23.8%), D2 110543508.1 -> 85805338.89 (-22.4%), F2 (benefit-cost ratio) 42.9845544 -> 33.36518191 (-22.4%); B2 and E2 unchanged. For the stored means: scaling the mean income benefit by the central factor 0.7517 takes the mean total benefit (CEA!B55, 182.4 million) to about 142.1 million (-22%), which would lower the benefit-cost ratio CEA!B58 (74.2) by about the same proportion and raise the cost per DALY equivalent CEA!B61 (156.26) by about 28%, close to the point estimate tab's 203.59. 'CEA point estimate'!B59:B60 and 'CEA with counterfactuals'!B65:B66 do not move."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
