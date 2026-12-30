@@ -1,0 +1,62 @@
+{
+  "unit": "overall-gbd-ulab-recycling-r0002-r0035",
+  "snapshot": "18635f13e3e7",
+  "completed": true,
+  "checked": "Read every row of the unit (rows 2 to 35; the tab has no cell notes). Recomputed each formula row by hand from the typed inputs and checked that each reads the row its label names: rows 3 and 22 (averages of the low and high figures), 7, 10 and 12 (corrections, growth to 2024, discount), 16 and 18 (total burden to 2024, then the 90 countries), 19, 23, 25 to 27, 30, 31, 33 to 35. Checked the constants typed into formulas: 2024-2013 in D9, the exponent 3 in row 16 (2021 to 2024), the 90 in row 25, and the 0.55 and 1/41 in D15. Checked that E9:F9 and E15:F15 copy column D. Searched snapshot/cells for every formula that reads this tab: only the hidden 'Bottom Up'!C2 (E3 times a million, correct). Compared the typed figures with the same quantities elsewhere in the workbook: 'Bottom Up'!C3 holds the paper's site counts as =Average(10599,29241), and the hidden ' Top Down - GBD' rows 3 to 6 are built like rows 14 to 16 here. Ran whence.py on D3:F3, D14 and D22:F22 (no match in sources/, which hold only a Fortify Health model and a GiveWell lead BOTEC). Read Main model rows 28 to 98, where the share this tab supports is used (B34, B38, B55, B60, B62), which is how I reached B62. Ran recalc.py for both findings. unit.py --leads showed no leads and no findings; the target had no records.",
+  "not_checked": "The typed figures against their sources: the Ericson et al. paper (rows 3 and 22) and the Our World in Data table (row 14 and the 55% in D15) are web pages that are not in sources/. The judgement inputs in rows 5, 6, 8, 11, 17, 24, 28 and 29 were read against their descriptions only. I did not audit Main model beyond reading the rows named above, nor the hidden tabs beyond the rows compared.",
+  "findings": [
+    "overall-gbd-ulab-recycling-d15-growth-over-41-years",
+    "main-model-b62-uses-locked-in-share"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Overall GBD ULAB recycling!D22:F22",
+      "suspicion": "The number of informal recyclers is 30,000 under 'Lower estimate' and 10,000 under 'High estimate', the reverse of the column order, and the figures are 30,000 and 10,000 where 'Bottom Up'!C3 has the paper's 29,241 and 10,599.",
+      "why_dismissed": "The order is deliberate: more informal sites means fewer DALYs per site and so a lower estimate for formal recycling (rows 26 and 27), in the same way that row 11 puts the largest discount in the low column. The figures are the paper's rounded to the nearest ten thousand; rounding of an entered value is not reportable. The best guess here is 20,000 against 19,920 in the hidden tab."
+    },
+    {
+      "cells": "Overall GBD ULAB recycling!D23:F23, Overall GBD ULAB recycling!D27:F27",
+      "suspicion": "Row 12 discounts the 2024 informal burden for 'less recycling being done by informal recyclers' (row 11), but row 23 grows the number of informal recyclers to 2024 without that discount, so the burden per informal site that row 27 applies to formal sites carries the discount. If the discount means fewer informal sites, row 27 is understated by the factor 1 minus row 11 (20% in the best guess; E33 would rise 0.4%).",
+      "why_dismissed": "The description of row 11 does not say whether informal recyclers are fewer or each does less, and under the second reading the formulas are right. A modelling ambiguity I cannot settle from the workbook, and nothing reads the result."
+    },
+    {
+      "cells": "Overall GBD ULAB recycling!D23:F23",
+      "suspicion": "Column D pairs the highest site count with the lowest growth rate, so the low column is not the lowest possible estimate.",
+      "why_dismissed": "The growth in row 23 cancels against the same growth in row 10 when row 27 divides row 12 by row 26, so the pairing changes nothing."
+    },
+    {
+      "cells": "Overall GBD ULAB recycling!D19:F19, Overall GBD ULAB recycling!D31:F31, Overall GBD ULAB recycling!D35:F35",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Row 31 is labelled a sanity check, and rows 19 and 35 are the tab's results, which the README says no formula reads; Main model!B34 is a typed judgement that names this tab in its description."
+    },
+    {
+      "cells": "Main model!B34",
+      "suspicion": "The typed 15% is far from this tab's best guess of 5.6% (and under its high estimate of 19.7%).",
+      "why_dismissed": "The description says it is a best guess from this tab together with a 30% figure for Dhaka and two experts' 10% and 20%. A judgement, not a copy."
+    },
+    {
+      "cells": "Overall GBD ULAB recycling!D25:F25",
+      "suspicion": "Mechanical lead: 90 typed inside the formula.",
+      "why_dismissed": "It is the 90 countries of the paper, named in rows 3, 17 and 22; a structural constant."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main model!B165:B166",
+      "note": "Seen while following what reads Main model!B62, not audited: the effective discount rate is =AVERAGE.WEIGHTED(B27,B62,B28,B96)+..., which weights the health discount rate B27 by the health benefit B62 but the consumption discount rate B28 by B96, the total of health and consumption benefits (B62+B89), where the description ('a weighted average of the health and consumption discount rates') would call for the consumption benefit B89. If that is right, health is counted in both weights and the rate leans towards the consumption rate. This is template text shared by Ambitious Impact's models, so check whether it has been filed or dismissed in another aim- target before filing."
+    },
+    {
+      "cells": "Main model!B62",
+      "note": "Filed from this unit as main-model-b62-uses-locked-in-share. Whoever audits main-model-r0001-r0062 should review it and not file it again."
+    },
+    {
+      "cells": " Top Down - GBD!C4:E5",
+      "note": "Hidden tab without units: row 4 is labelled 'last 10 years ( 2011 - 2021)' and described as 'since 1990', and row 5 takes the 41st root. Covered by overall-gbd-ulab-recycling-d15-growth-over-41-years, but which period the typed 21%, -6% and 14% cover cannot be told from the workbook."
+    }
+  ],
+  "feedback": "Impact size for a number that is wrong today but reaches no headline result (this tab's rows 15 to 35, which no formula in the model reads) is not covered: 'none' says no number can ever change and 'latent' says no number changes today, and neither is true. I used 'small' and said so in the basis, as an earlier coverage record for aim-digital-self-help did. A choice the instructions left to me: I filed Main model!B62, which is outside my unit and is reached from it by a description and not by a formula reference, because I could demonstrate it; I left the discount-rate weights in B165:B166 as a handoff because that formula is shared template text I had not compared across the other aim- targets. A tab name with a leading space (' Top Down - GBD') has to be typed with the space in every tool; rows.py's error message lists the tab names, which is how I found it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

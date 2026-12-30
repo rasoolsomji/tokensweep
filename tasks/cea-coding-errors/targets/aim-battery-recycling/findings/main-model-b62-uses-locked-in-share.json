@@ -1,0 +1,65 @@
+{
+  "id": "main-model-b62-uses-locked-in-share",
+  "snapshot": "18635f13e3e7",
+  "unit": "overall-gbd-ulab-recycling-r0002-r0035",
+  "category": "logic-slip",
+  "cells": [
+    "Main model!B62"
+  ],
+  "claim": "B62, the yearly DALY reduction in the first year, multiplies the burden and the reduction by the locked-in share B61, where the share that is not locked in, 1-B61, is called for, as B65 three rows below uses for the same quantity as a percentage.",
+  "evidence": [
+    {
+      "cell": "Main model!A61",
+      "value": "Percentage of health burden that is locked in, in the year the intervention is rolled out"
+    },
+    {
+      "cell": "Main model!B61",
+      "value": 0.5
+    },
+    {
+      "cell": "Main model!A62",
+      "value": "Total DALY reduction due to the intervention, per country per year"
+    },
+    {
+      "cell": "Main model!D62",
+      "value": "Effect in year 1"
+    },
+    {
+      "cell": "Main model!B62",
+      "formula": "=B59*B55*B61"
+    },
+    {
+      "cell": "Main model!A65",
+      "value": "Effect size in the year the intervention is rolled out"
+    },
+    {
+      "cell": "Main model!B65",
+      "formula": "=B55*(1-B61)"
+    },
+    {
+      "cell": "Main model!B66",
+      "formula": "=B55"
+    },
+    {
+      "cell": "Main model!B96",
+      "formula": "=B62+B89"
+    }
+  ],
+  "expected": "B62 should be the burden times the reduction times the share that is not locked in: =B59*B55*(1-B61), the same as B59*B65.",
+  "proposed_fix": [
+    {
+      "cell": "Main model!B62",
+      "formula": "=B59*B55*(1-B61)"
+    }
+  ],
+  "explanation": "B61 is the 'Percentage of health burden that is locked in, in the year the intervention is rolled out'. Its description explains the term: lead accumulates in the body, so 'even when a source of exposure is removed, some of its health effects will persist (or be \"locked in\")', and 'we roughly expect the locked-in portion of the health effects to be around 50%'. The locked-in part is therefore the part the intervention does not avert at first. The sheet says the same in rows 65 and 66: 'Effect size in the year the intervention is rolled out' is =B55*(1-B61), and 'Effect size once lock-in burden disappears' is =B55. B62 is the same first-year effect in DALYs (its description is 'Effect in year 1'), but it is =B59*B55*B61: burden times reduction times the locked-in share itself. With B61 at 50% the two readings give the same number, which is why nothing looks wrong. They part as soon as the input moves: raising the locked-in share makes B62 larger, so the model reports more health benefit the more of the burden cannot be averted. B62 is not a side calculation: it feeds B96 (total impact per country per year), the health share in B98, the weights of the effective discount rates in B165 and B166, and through B96 the headline results. Innocent reading considered: that B61 is meant as the share that materialises quickly. The label, the description and B65 all treat it as the share that persists, and the description says the 50% was reached as a rough guess, so it is an input the authors would expect to revise. I came across this cell while following where the share of burden supported by my unit's tab ('Overall GBD ULAB recycling', named in the description of Main model!B34) is used; it is outside my unit.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (B62 set to =B59*B55*(1-B61)): B62 2300.433408, B283 24.90734119 and B285 9.962936478 unchanged, because B61 is 0.5. With B61 = 0.8 and the workbook as it stands: B62 2300.433408 -> 3680.693453 (+60%), while B65 0.018928 -> 0.0075712 (-60%); Main model!B283 (US dollars per DALY-equivalent) 24.90734119 -> 19.46101417 (-21.9%, i.e. more cost-effective), B285 9.962936478 -> 7.784405666. Same input with the correction: B62 -> 920.1733632 (-60%), B283 -> 34.86376245 (+40%), B285 -> 13.94550498 (+40%). So for a locked-in share of 80% the result as written is 44% below the corrected one."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
