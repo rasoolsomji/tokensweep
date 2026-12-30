@@ -1,0 +1,37 @@
+{
+  "finding": "ors-inputs-k48-reads-early-neonatal",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing ors-main-cea-r0062-r0099, before looking at the findings filed on these rows (a repeat find by the model that wrote the finding, recorded as the task asks). In my unit, ORS Main CEA!K84 and K85, Jigawa's early and late neonatal rotavirus deaths, show the same number to every digit (50.36035612), which no other state does. Rows 84 and 85 copy ORS Inputs rows 47 and 48. In row 48 every state column from I to AU filters the pasted rotavirus table on \"Late Neonatal\", except K48, whose formula filters on \"Early Neonatal\" and so repeats K47; the two cohort columns L and AM copy their state's cell and are not affected. The pasted table ('GBD estimates_ORS' columns BL to BS) has a Late Neonatal row for Jigawa, BS91 = 48.78350373, next to the Early Neonatal row BS90 = 50.36035612 that K48 returns. Tried to refute: the table has one cause, one year and one measure, so there is no second Jigawa row the formula could mean; no note on K48; and the label of row 48 says late neonatal for every column. I agree with the category, the size and the fix.",
+  "impact_check": "My own recalc.py run with ORS Inputs!K48 set to the row's formula with \"Late Neonatal\": ORS Inputs!K48 and ORS Main CEA!K85 50.36035612 -> 48.78350373; K87 0.4690327446 -> 0.4684500806; K89 0.009179774501 -> 0.009182029444; K253 30.91107099 -> 30.91761785 (+0.0212%); K261 20.23349393 -> 20.23389488 (+0.00198%). J253 unchanged at 26.9854396. Small, as filed.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!K84",
+      "value": 50.36035612
+    },
+    {
+      "cell": "ORS Main CEA!K85",
+      "value": 50.36035612
+    },
+    {
+      "cell": "ORS Main CEA!K85",
+      "formula": "='ORS Inputs'!K48"
+    },
+    {
+      "cell": "GBD estimates_ORS!BS91",
+      "value": 48.78350373
+    },
+    {
+      "cell": "GBD estimates_ORS!BO91",
+      "value": "Late Neonatal"
+    },
+    {
+      "cell": "GBD estimates_ORS!BL91",
+      "value": "Jigawa"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

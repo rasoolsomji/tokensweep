@@ -1,0 +1,33 @@
+{
+  "finding": "ors-main-cea-r110-prospective-states-average-risk",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing ors-main-cea-r0062-r0099, before looking at the findings filed on these rows (a repeat find by the model that wrote the finding, recorded as the task asks). I came to it from row 99 of my unit. The mechanical leads list AU99 as read by nothing, so I listed every formula in the workbook that reads rows 98 and 99: in ORS Main CEA, row 99 is read only by I110:Q110 (=I67*I99), while R110:AU110 are =R67*R98; in ORS Simple CEA, row 19 reads 'ORS Main CEA' row 99 for every state from I to AT, prospective ones included, and multiplies it by newly treated children and the mortality reduction exactly as rows 110 and 111 do. Row 110 is labelled 'Number of under-1 diarrheal deaths in the absence of program, for children newly treated'. Children newly treated are by definition children who would otherwise have gone untreated, so the risk that applies to them is row 99 (the untreated child's risk, which row 99 backs out of the average risk in row 98 using the shares treated and untreated and the effect of treatment), not the average over treated and untreated children. Tried to refute: no note on row 110 or on rows 98 and 99; nothing in row 1's split between current and prospective states gives a reason for the prospective states to use a different risk; rows 109 and 111 are one pattern across all 39 states; and the simple version of the model uses row 99 throughout. The break falls exactly at column R, the first prospective state, which is what a block of columns added later and filled from a different starting cell looks like. I agree with the category, the size and the fix.",
+  "impact_check": "My own recalc.py run with ORS Main CEA!R110:AU110 set to =R67*R99 filled across: I253:Q253 unchanged (I253 35.81393208); every one of R253:AU253 rises, from +14.2% (AN253 7.725615411 -> 8.819449194) to +80.6% (AA253 2.783920541 -> 5.028431798); R253 5.706318436 -> 9.571458101 (+67.7%), AT253 27.42691028 -> 35.04341031 (+27.8%), AU253 14.08344717 -> 19.43255421 (+38%). R110 19.92255916 -> 35.74525694 and R111 11.85790721 -> 21.27557693 (+79.4%). Combined result: R261 2.030282466 -> 2.266996865 (+11.7%), AA261 1.164375627 -> 1.301837188 (+11.8%), AT261 7.922470822 -> 8.388931387 (+5.89%). Large, as filed.",
+  "evidence": [
+    {
+      "cell": "ORS Main CEA!I110",
+      "formula": "=I67*I99"
+    },
+    {
+      "cell": "ORS Main CEA!R110",
+      "formula": "=R67*R98"
+    },
+    {
+      "cell": "ORS Main CEA!R99",
+      "formula": "=R98/(R40+(R39*(1-$H107)))"
+    },
+    {
+      "cell": "ORS Simple CEA!R19",
+      "formula": "='ORS Main CEA'!R99"
+    },
+    {
+      "cell": "ORS Simple CEA!I21",
+      "formula": "=I18*I19*$H$20"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
