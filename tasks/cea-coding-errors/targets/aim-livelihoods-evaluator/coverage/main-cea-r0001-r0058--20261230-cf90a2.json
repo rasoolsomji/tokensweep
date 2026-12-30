@@ -1,0 +1,66 @@
+{
+  "unit": "main-cea-r0001-r0058",
+  "snapshot": "4a178bb48b39",
+  "completed": true,
+  "checked": "Read every row of the unit; the target had no earlier findings, leads or coverage. Assumptions (rows 7 to 13): ran trace.py on B8, B12, B13 and B17 to see what reads each; B11 traced into 'Probability of Success'!B7 and that tab read in full (the three methods recompute by hand: 0.6346, 0.5 and 0.5375, average 0.5574). Operating costs and money moved (rows 19 to 23 and 36 to 40): checked that each year reads the matching column E to I of 'Reference Evaluator Financials' rows 55 and 30, that those are the Mean rows of the blocks lined up by year since each evaluator began, and that the Alt Data tab's HLOOKUPs land on the same two rows (index 10 from rows 46 and 21). Read the whole Reference Evaluator Financials tab: recomputed the ACE splits in T18, U18, T43 and U43 by hand, checked that the Giving Green and ACE rows are shifted to their own first year in both blocks (R and K), and that the mean for a year averages only the evaluators that have that year. Timeline (rows 43 to 58): read each formula, checked the lookup tables are sorted so the approximate VLOOKUP returns the exact year, that new and shifted money sum to money raised, that shifted money is valued at the difference between rows 29 and 27 and new money at row 29, and that the unsuccessful block mirrors the successful one with B13 applied once. Followed the results downstream: read rows 60 to 73, listed every cell in rows 44, 48, 52 and 56 (and 66, 70, 74, 78 of the Alt Data tab) to confirm the whole-row NPVs pick up only the year columns, and compared the Alt Data tab's formulas with Main CEA row for row. Ran whence.py on B27, B33 and B34 (the target has no source workbooks, so nothing matches).",
+  "not_checked": "The typed values against their sources: B27 (income doublings per dollar to GiveDirectly, 0.0069971428), B33 (0.69, Coville and Vivalt) and B34 (0.35) cite reports that are not in the repository, and the evaluators' typed financials in Reference Evaluator Financials cite web pages. The US GDP deflator tab was not read beyond the fact that the financials look up column G by year.",
+  "findings": [
+    "main-cea-b12-last-year-input-unwired"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!F52:G58",
+      "suspicion": "Mechanical lead: typed zeros among formulas, read by nothing.",
+      "why_dismissed": "They are read by the whole-row NPVs in B69 and B70 (the script does not see row references), and the zeros are what the model intends for years 4 and 5 of an unsuccessful charity. The real issue, that they are typed and not driven by B12, is the filed finding."
+    },
+    {
+      "cells": "Main CEA!C44:G44, Main CEA!C48:G48, Main CEA!C52:E52, Main CEA!C56:E56",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Rows 62, 63, 69 and 70 read them through whole-row references such as NPV($B$7,44:44)."
+    },
+    {
+      "cells": "Main CEA!B8",
+      "suspicion": "A number typed inside a formula (=1/2.5), and the label 'One year of doubled consumption to DALYs' could be read either way round.",
+      "why_dismissed": "Rows 66 and 73 divide cost by doublings times B8, so B8 is DALYs per income doubling (0.4), which is a consistent reading of the label; the Intro tab says such shared conversion figures are deliberate."
+    },
+    {
+      "cells": "Main CEA!B36:B40",
+      "suspicion": "Row 32 says 'some discounts' are applied to the reference evaluators' money moved, but only one factor (B33, labelled 'True effect size') multiplies it.",
+      "why_dismissed": "The second factor, B34, splits the money into new and shifted in rows 46 and 47 and so discounts the benefit there. Using a replication discount on money moved is a judgement the note on B33 itself discusses."
+    },
+    {
+      "cells": "Main CEA!C52:E52",
+      "suspicion": "An unsuccessful charity is charged the full operating costs of a successful one in years 1 to 3, while its money moved is cut to 20%.",
+      "why_dismissed": "A modelling choice; nothing in the labels says costs should be scaled."
+    },
+    {
+      "cells": "Main CEA!B27",
+      "suspicion": "0.0069971428 income doublings per dollar is about twice GiveWell's commonly quoted 0.00335 units of value per dollar for GiveDirectly.",
+      "why_dismissed": "I could not check it: the cell cites no workbook, only 'GiveWell's pre-November 2024 update numbers', and the conversion from GiveWell's units to income doublings is not shown. Left for a person; if the value is too high, shifted and new money are both overvalued in proportion."
+    },
+    {
+      "cells": "Reference Evaluator Financials!E25",
+      "suspicion": "The year-1 mean of money moved averages in a typed 0 for Animal Charity Evaluators (K18), which pulls the mean down by a third.",
+      "why_dismissed": "The 0 is a typed figure for ACE's first year, in which it does record expenses (K43), so it is data and not an empty cell counted as zero."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA - Alt Data!A3, Main CEA - Alt Data!A16, Main CEA - Alt Data!A43",
+      "note": "The explanatory text still says the model covers 'the non-profit's first five years' and uses the average 'for each of the first five years', but this tab runs 16 years (rows 19 to 34, 47 to 62, columns C:R). Copied from Main CEA and not updated; a label-mismatch with no effect on numbers, left for whoever audits this tab."
+    },
+    {
+      "cells": "Reference Evaluator Financials!E36:T36, Reference Evaluator Financials!R40:U40, Reference Evaluator Financials!K44:U44",
+      "note": "The deflator lookups in the operating-costs block read the year from row 8 (the year row of the money-moved block) and not from row 33, the block's own year row. Rows 8 and 33 hold the same years, so nothing changes; noted in case the auditor of that tab wants to file it."
+    },
+    {
+      "cells": "Reference Evaluator Financials!A21, Reference Evaluator Financials!A46",
+      "note": "Both are labelled '(first five years)' over 17 year columns, of which the Alt Data tab uses 16."
+    }
+  ],
+  "feedback": "The 'entered numbers that no formula reads' and 'calculated numbers that nothing else reads' leads do not see whole-row references such as NPV($B$7,44:44), so every timeline row of this model is flagged; the README explains it, but the script could treat a row reference as reading the row. recalc.py's closing note ('6 formula(s) ... could not be recomputed and kept their stored values') still names cells whose formulas I had replaced in the same command with supported ones, which made me check by hand that the new values had been used (they had).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
