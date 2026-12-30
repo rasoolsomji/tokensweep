@@ -1,0 +1,102 @@
+{
+  "id": "cea-ghg-b62-co2-reduction-reads-pm25-row",
+  "snapshot": "5aed9aae4cba",
+  "unit": "cea-ghg-r0100-r0152",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA-GHG!B62",
+    "Calc Short-term warming!B32"
+  ],
+  "claim": "B62, 'reduction in CO2 emissions after intervention', reads B48 (reduction in PM2.5 emissions) where the row above it, B47 (reduction in CO2 emissions), is the input for that quantity; B47 and its typed uncertainty range are read by nothing, and the copy of the block in 'Calc Short-term warming' (B32 reads B14, not B13) has the same slip.",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!A62",
+      "value": "reduction in CO2 emissions after intervention"
+    },
+    {
+      "cell": "CEA-GHG!B62",
+      "formula": "=B48"
+    },
+    {
+      "cell": "CEA-GHG!A47",
+      "value": "Reduction in CO2 emissions"
+    },
+    {
+      "cell": "CEA-GHG!E47",
+      "value": "Brooks RCT p. 37 Table S12"
+    },
+    {
+      "cell": "CEA-GHG!B47",
+      "value": 0.09
+    },
+    {
+      "cell": "CEA-GHG!I47",
+      "value": 0.04
+    },
+    {
+      "cell": "CEA-GHG!J47",
+      "value": 0.14
+    },
+    {
+      "cell": "CEA-GHG!A48",
+      "value": "Reduction in PM2.5 emissions"
+    },
+    {
+      "cell": "CEA-GHG!E48",
+      "value": "Brooks RCT p. 38 Table S13"
+    },
+    {
+      "cell": "CEA-GHG!B48",
+      "value": 0.09
+    },
+    {
+      "cell": "CEA-GHG!A79",
+      "value": "reduction in black carbon emissions after intervention"
+    },
+    {
+      "cell": "CEA-GHG!B79",
+      "formula": "=B48"
+    },
+    {
+      "cell": "CEA-GHG!B61",
+      "formula": "=B40"
+    },
+    {
+      "cell": "Calc Short-term warming!A13",
+      "value": "Reduction in CO2 emissions"
+    },
+    {
+      "cell": "Calc Short-term warming!A14",
+      "value": "Reduction in PM2.5 emissions"
+    },
+    {
+      "cell": "Calc Short-term warming!A32",
+      "value": "reduction in CO2 emissions after intervention"
+    },
+    {
+      "cell": "Calc Short-term warming!B32",
+      "formula": "=B14"
+    }
+  ],
+  "expected": "B62 should read the CO2 reduction in B47 (and 'Calc Short-term warming'!B32 its own B13); the PM2.5 reduction in B48 belongs only to the black carbon effect in row 79.",
+  "proposed_fix": [
+    {
+      "cell": "CEA-GHG!B62",
+      "formula": "=B47"
+    },
+    {
+      "cell": "Calc Short-term warming!B32",
+      "formula": "=B13"
+    }
+  ],
+  "explanation": "The 'Key assumptions / data' block of CEA-GHG holds two separate reductions from the Brooks trial: B47 'Reduction in CO2 emissions' (source 'Brooks RCT p. 37 Table S12', with a typed 4% to 14% range in I47:J47) and B48 'Reduction in PM2.5 emissions' (source 'Brooks RCT p. 38 Table S13'). 'Effect 1 - CO2' multiplies the kiln's CO2 emissions (B61 = B40) by B62, 'reduction in CO2 emissions after intervention'. B62 is =B48, the PM2.5 row. 'Effect 2 : Black Carbon' takes its reduction from the same cell (B79 = B48), which is right there because black carbon is a share of PM2.5. trace.py shows B47 is read by no cell: the input the authors typed for the CO2 reduction, and the range they gave it, do nothing, and the largest term of the result (B72, 506 of the 463 net tons per kiln in B127) moves with the PM2.5 figure instead. 'Calc Short-term warming' is a copy of the same layout and repeats it: B32 'reduction in CO2 emissions after intervention' is =B14 ('Reduction in PM2.5 emissions') while B13 ('Reduction in CO2 emissions') is read by nothing; that tab feeds no result. Both inputs are 0.09 today, so no number is wrong now. Innocent explanations considered: that the two are meant to be one input (then there would not be two rows with different table references and a range typed only on the CO2 row), or that the CO2 effect is deliberately tied to the PM2.5 measurement (no note says so, and the label of B62 names CO2). Row 48's description repeats row 47's wording about tons of CO2, a sign the row was made by copying row 47, which is also how a reference meant for one could land on the other. The cells are outside my unit; I came to them from B127, which adds B72.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (CEA-GHG!B62 set to =B47): B127, B144 and the output cell CEA-GHG!B321 unchanged (2.158609867). With B47 set to 0.11 and the workbook as it stands: B62 stays 0.09, B72 stays 506.3168974 and B321 stays 2.158609867. Same input with the correction: B62 -> 0.11, B72 -> 618.8317635, B127 463.488902 -> 576.0037681, B321 -> 1.736953424 (-19.5%). In the other direction, with B48 set to 0.05 (a change to the PM2.5 figure only): as written B72 falls 506.3168974 -> 281.2871652 and B321 rises 2.158609867 -> 4.61874445 (+114%); with the correction B72 is unchanged, only the black carbon term B89 falls (49.14821891 -> 27.30456606) and B321 -> 2.265374118 (+4.95%). 'Calc Short-term warming'!B32 feeds only that tab's own total."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
