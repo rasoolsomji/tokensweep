@@ -1,0 +1,37 @@
+{
+  "finding": "main-cea-b158-counterfactual-share-added-to-yearly-discount-rate",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing main-cea-r0269-r0295, before looking at the findings filed on this target (a repeat find by the model that wrote the finding, recorded as the task asks). Tracing the impact total B279 = B266 back through the timeline, row 265 discounts each year's impact at B158, and B158 is =B$37+B$109+B$115-(B155+B156) = 9.1%: the 1.4% health discount rate plus B115, 'Percent reached who would receive treatment if no new charity' (7.7%, baseline coverage times adherence). B109 belongs in that sum, because it is a chance per year that the change happens anyway and so compounds. B115 is not a yearly rate: it is the share of the babies reached in any year who would have had kangaroo care without the charity (its unit cell says '%', against '% discounted' for B37 and B109). Added to the discount rate it takes nothing off in year 1 and 76% off by year 16 ((1-0.091)^15 = 0.239), where 7.7% of each year's babies is what the label describes. The workbook's own interim result treats it the other way: B118 divides by (1-B$111-B115), a single level deduction, and there B109 enters through B111, its cumulative form. So the same number is a level in R2 and a yearly rate in the final result. Other models on this template do not help directly: there the row carries the template's remark that it 'has not been integrated into calculations yet', and their effective discount rate is the health rate plus the yearly chance only (for example aim-smallholder-loans B243 and aim-differentiated-learning B147), which at least shows that adding B115 is this model's own change. What keeps me at medium: the author asked on the row itself whether it had been accounted for correctly below interim result 2, and the reviewer's column answers 'I think this seems fine - get a second check on this'. That is a question left open, not an explanation of the choice, but it does mean a reviewer looked at the row and let it pass. I agree with the category and the size. The fix in the finding gives the same result as mine, which applies the share to each year's impact instead of to the total.",
+  "impact_check": "My own recalc.py run, with B158 set to =B$37+B$109-(B155+B156) and (1-B$115) multiplied into the yearly impact inputs B164, B168 and B177: B158 0.091 -> 0.014, B266 and B279 214274.4144 -> 363509.8583 (+69.6%), C266 still '[DALY]', B278 unchanged, B280 50.19168458 -> 29.58597566 (-41.1%), B281 19.92361899 -> 33.79979796. Together with the correction of B167 and B176 (the other finding on this target), B280 -> 38.14867938.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B158",
+      "formula": "=B$37+B$109+B$115-(B155+B156)"
+    },
+    {
+      "cell": "Main CEA!B115",
+      "formula": "=B114*B88"
+    },
+    {
+      "cell": "Main CEA!B115",
+      "value": 0.077
+    },
+    {
+      "cell": "Main CEA!B118",
+      "formula": "=B$98*1/(B$105*(1-B$111-B115))"
+    },
+    {
+      "cell": "Main CEA!C265",
+      "formula": "=C264*(1-$B$158)^(C$243-1)"
+    },
+    {
+      "cell": "Main CEA!B279",
+      "formula": "=B$266"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

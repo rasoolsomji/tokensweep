@@ -1,0 +1,83 @@
+{
+  "id": "main-cea-b266-timeline-sums-stop-at-year-27",
+  "snapshot": "4e78984d8d78",
+  "unit": "main-cea-r0269-r0295",
+  "category": "range-error",
+  "cells": [
+    "Main CEA!B266",
+    "Main CEA!B270",
+    "Main CEA!B260"
+  ],
+  "claim": "The timeline totals do not cover the same years: the cost total B254 sums the yearly row from column B to AG (year 0 to year 31 and after), but the impact total B266, the reach total B270 and the unsuccessful-case cost total B260 stop at column AC (year 27), so with an end year after 27 the final result divides 30 years of cost by 27 years of impact.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B254",
+      "formula": "=SUM(B253:AG253)"
+    },
+    {
+      "cell": "Main CEA!B266",
+      "formula": "=SUM(B265:AC265)"
+    },
+    {
+      "cell": "Main CEA!B260",
+      "formula": "=SUM(B259:AC259)"
+    },
+    {
+      "cell": "Main CEA!B270",
+      "formula": "=SUM(B$251:AC$251)/B$31"
+    },
+    {
+      "cell": "Main CEA!AC243",
+      "value": 27
+    },
+    {
+      "cell": "Main CEA!AF243",
+      "value": 30
+    },
+    {
+      "cell": "Main CEA!AG243",
+      "value": 31
+    },
+    {
+      "cell": "Main CEA!AG265",
+      "formula": "=AG264/$B$158*(1-$B$158)^(AG$243-1)"
+    },
+    {
+      "cell": "Main CEA!B142",
+      "value": 16
+    },
+    {
+      "cell": "Main CEA!C266",
+      "formula": "=IF(ROUND(B266,0)=ROUND(B192,0),$B$6,\"ERROR please check formulas are corect\")"
+    },
+    {
+      "cell": "Main CEA!B280",
+      "formula": "=B278/B279"
+    }
+  ],
+  "expected": "B266, B270 and B260 should sum the same columns as B254, B to AG, so that the cost, impact and reach totals of the timeline cover the same years.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B266",
+      "formula": "=SUM(B265:AG265)"
+    },
+    {
+      "cell": "Main CEA!B270",
+      "formula": "=SUM(B$251:AG$251)/B$31"
+    },
+    {
+      "cell": "Main CEA!B260",
+      "formula": "=SUM(B259:AG259)"
+    }
+  ],
+  "explanation": "The 'Timeline check' lays the model out year by year in columns B to AG: row 243 holds the years 0 to 30 in B:AF and 31 ('31 +', the column for costs and impact that run on for ever) in AG, and the note on A243 says the timeline goes up to 30 years. Rows 253 (costs, discounted), 259 (costs if unsuccessful, discounted) and 265 (impact, discounted) are all filled across to AG, and AG253, AG259 and AG265 each hold the special formula for the ongoing column. The totals that the final result is built from then sum those rows over different ranges: B254 (cost if successful) takes B253:AG253, but B266 (impact) takes B265:AC265, B260 (cost if unsuccessful) takes B259:AC259, and B270 (total reach, in my unit) takes B$251:AC$251. Column AC is year 27, so the last four columns, years 28, 29, 30 and '31 +', are in the cost total and not in the impact or reach totals. The final result B280 is B278/B279, where B278 is built from B254 and B260 and B279 is B266. Today nothing is lost, because the charity is modelled to year 16 (B142) and every yearly cell after column R is zero. The slip shows as soon as the end year passes 27, which the template invites (B142's label offers a year or 'ongoing', and the timeline is drawn to 30 years for that reason): with B142 = 30, B254 counts 30 years of cost while B266 still counts impact only to year 27. The closed-form total B192 does include all 30 years, so the check cell C266 turns to 'ERROR please check formulas are corect' and the user is told something is wrong, but the final result is taken from the timeline, not from the closed form, and is wrong in the meantime. B260 is the same slip but can hardly matter: rows 256 and 257 are themselves filled only to AC, and the unsuccessful case ends in year 4 (B106). Why I am sure this is not intended: the three totals sit under the same year row and nothing distinguishes the cost row from the impact row; and Ambitious Impact's other models built on this template have the ranges aligned. In aim-differentiated-learning, aim-smallholder-loans, aim-brick-kilns and aim-air-quality-monitoring (later copies of the template, with a longer timeline) all three totals run to the last column, AK; aim-battery-recycling has the impact total running to the last column and the two cost totals stopping at AC. So the short ranges are a leftover that the publisher has since corrected in the template. No note in this workbook mentions them. Not part of this finding: the same two lines of the timeline are affected by the findings already filed on B176 and B158.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (B266 =SUM(B265:AG265), B270 =SUM(B$251:AG$251)/B$31, B260 =SUM(B259:AG259)): B260 832574.08, B266 214274.4144, B270 176400, B280 50.19168458 and B281 19.92361899 all unchanged. With Main CEA!B142 = 30 and the workbook as it stands: B254 10397976.36 -> 16069254.3 (equal to the closed form B186), B192 214274.4144 -> 269931.4292, but B266 -> 263350.6613, C266 -> 'ERROR please check formulas are corect', B270 -> 315000 and B280 50.19168458 -> 62.37338338. Same input with the correction: B266 -> 269931.4292 (equal to B192), C266 back to '[DALY]', B270 -> 352800 and B280 -> 60.85275734. As written the cost per DALY is 2.5% too high in that case. With B142 = 27 the two agree (B266 = B192 = 263350.6613); B142 = 28 is the first value at which C266 shows the error."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

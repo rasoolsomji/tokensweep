@@ -1,0 +1,70 @@
+{
+  "unit": "main-cea-r0269-r0295",
+  "snapshot": "4e78984d8d78",
+  "completed": true,
+  "checked": "Read every row of the unit and traced each result back to inputs. Rows 270 to 274 (R3): B271 and B272 read the timeline totals B254 and B266; B270 divides the undiscounted variable cost row 251 by the cost per baby. Rows 278 to 281 (R4): recomputed B278 from B254, B260 and the chance of success B105 and checked that it equals the closed-form B188; B279 = B266; B280 and B281. Rows 286 to 295 (R5, R6): B286, B287, B292, B293 read the right R4 cells and the optional government-cost section, which is unfilled (B235 is #DIV/0!, B227 is 0). To do this I read the whole of Main CEA, rows 5 to 266: the cost per baby (rows 19 to 31), the effect (rows 41 to 76), reach (rows 82 to 91), R1 and R2, the closed-form timing section (rows 127 to 192) and every row of the timeline (rows 243 to 266), checking the year tests, the discount exponents, the first and last cell of each filled row and of each SUM, and that the timeline totals equal the closed-form totals today (check cells C254, C260, C266). Compared the ranges of the three timeline totals and the reach total with the same cells in ten tabs of six other aim- models built on the template, and compared B96, B118 and B158 with aim-smallholder-loans, aim-differentiated-learning and aim-aid-quality. Ran recalc.py for each suspicion, alone and with B142 set to 27, 28 and 30. Then ran unit.py --leads and pick.py --existing.",
+  "not_checked": "The typed inputs of rows 13 to 114 were read but not checked against their sources (most cite web pages or papers that are not in sources/); they belong to other units, three of which have been audited. The optional government-cost section (rows 199 to 235) was read only far enough to see that it is unfilled. I did not test B142 = \"ongoing\": recalc.py returns #VALUE! for the closed-form rows in that case, which I take to be the tool comparing text with a number differently from Google Sheets, so the ongoing column AG was checked by reading its formulas only.",
+  "findings": [
+    "main-cea-b266-timeline-sums-stop-at-year-27"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B167, Main CEA!B176",
+      "suspicion": "The timeline charges the cost per baby for the 12,600 adherent babies, not the 18,000 babies in the hospitals reached, so the final result has 70% of the variable cost that R1 has.",
+      "why_dismissed": "Real, and found independently, but already filed as main-cea-b176-variable-cost-charged-for-adherent-babies-only. I wrote a repeat-find review instead of filing again."
+    },
+    {
+      "cells": "Main CEA!B158",
+      "suspicion": "The share of babies who would get kangaroo care anyway (7.7%) is added to the yearly discount rate for impacts, so it compounds.",
+      "why_dismissed": "Real in my view, and found independently, but already filed as main-cea-b158-counterfactual-share-added-to-yearly-discount-rate. I wrote a repeat-find review (medium confidence, because a reviewer's note on row 115 let the treatment pass)."
+    },
+    {
+      "cells": "Main CEA!B287:B289",
+      "suspicion": "R5 shows #DIV/0!.",
+      "why_dismissed": "It reads B235 of the optional government-cost section, whose population and GDP inputs (B200, B201) are empty. The README says the section was left unfilled, and no headline result reads R5."
+    },
+    {
+      "cells": "Main CEA!B270",
+      "suspicion": "'Total reach' is derived by dividing a cost total by the cost per baby instead of summing a reach row, and its label says 'not discounted' while rows 271 and 272 beside it are discounted.",
+      "why_dismissed": "Row 251 is undiscounted, so the label is right, and dividing by B31 returns the reach exactly because every cell of row 251 is B31 times a reach. The figure is the template's construction and is read by nothing. (Its range and its dependence on B176 are covered by the finding and the review.)"
+    },
+    {
+      "cells": "Main CEA!C272, Main CEA!C279, Main CEA!C287, Main CEA!C293",
+      "suspicion": "Mechanical lead: unit cells read B6 under a different label.",
+      "why_dismissed": "They display the impact unit '[DALY]' typed in B6, as intended."
+    },
+    {
+      "cells": "Main CEA!B289, Main CEA!B295",
+      "suspicion": "The 'Impact/$1000' cells carry a dollar number format although they are DALYs per $1,000 (B274 and B281 do not).",
+      "why_dismissed": "Formatting only."
+    },
+    {
+      "cells": "Main CEA!B253",
+      "suspicion": "The year-0 cell of the discounted cost row adds the two cost rows without discounting, unlike C253:AF253.",
+      "why_dismissed": "Year 0 is before the charity exists; B248 and B251 are typed and structural zeros there, and the other columns' exponent (year - 1) would give a factor above 1 for year 0."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!AG245, Main CEA!AG249",
+      "note": "For whoever audits main-cea-r0225-r0266: in the last column of the two scaling rows the formula adds the yearly step to AE245 and AE249, two columns back, where every other column adds it to the column before (C245 reads B245, and so on to AF). It can only matter if a scaling period ran to year 31, so I did not file it."
+    },
+    {
+      "cells": "Main CEA!B256:AC257",
+      "note": "For the same unit: rows 256 and 257 (costs if unsuccessful) are filled only to AC while rows 258 and 259 below them run to AG. Same leftover as the sum ranges in my finding; harmless unless the unsuccessful case ran past year 27."
+    },
+    {
+      "cells": "Main CEA!B118",
+      "note": "R2 deducts the cumulative chance that the change happens anyway (B111) and the treated-anyway share (B115) by subtracting both from 1 inside one bracket, and multiplies by the chance of success. With B109 = 0 this is the same as a product today. Outside my unit and already covered by an audit of rows 117 to 171; noted only because my review of the B158 finding leans on it."
+    },
+    {
+      "cells": "Main CEA!B254",
+      "note": "Not this target: in aim-battery-recycling the same template totals are uneven the other way round ('Main model'!B252 and B258, the two cost totals, sum to column AC while the impact total B267 sums to AK), and in aim-aid-quality the cost total runs to AK and the other two to AG. I saw these only while comparing ranges and did not test them; whoever audits those rows should."
+    }
+  ],
+  "feedback": "Before running unit.py --leads I listed the target's findings folder by accident (an ls meant to show the target's layout), so I saw the ids of the two filed findings a moment before step 8; I had already worked both out and measured them, and the repeat-find reviews say only what I had found by then. The validator cannot check a quotation from a sister target (another aim- model on the same template), only from sources/, so the comparison that settles this unit's finding is described in words. A way to quote a cell of another target as evidence would help for template-based publishers.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
