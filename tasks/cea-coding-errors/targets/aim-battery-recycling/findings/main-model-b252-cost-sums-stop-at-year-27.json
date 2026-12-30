@@ -1,0 +1,74 @@
+{
+  "id": "main-model-b252-cost-sums-stop-at-year-27",
+  "snapshot": "18635f13e3e7",
+  "unit": "main-model-r0203-r0252",
+  "category": "range-error",
+  "cells": [
+    "Main model!B252",
+    "Main model!B258"
+  ],
+  "claim": "B252 and B258 total the discounted yearly costs of the timeline with SUM(B251:AC251) and SUM(B257:AC257), which stop at year 27, although both rows are filled to column AF (year 30); costs in years 28 to 30 would be left out of the final result, which reads these two cells.",
+  "evidence": [
+    {
+      "cell": "Main model!B252",
+      "formula": "=SUM(B251:AC251)"
+    },
+    {
+      "cell": "Main model!B258",
+      "formula": "=SUM(B257:AC257)"
+    },
+    {
+      "cell": "Main model!AC241",
+      "value": 27
+    },
+    {
+      "cell": "Main model!AF241",
+      "value": 30
+    },
+    {
+      "cell": "Main model!AF251",
+      "formula": "=AF246*(1-$B$135)^(AF$241-1) + AF249*(1-$B$164)^(AF$241-1)"
+    },
+    {
+      "cell": "Main model!AF257",
+      "formula": "=AF254*(1-$B$135)^(AF$241-1) + AF255*(1-$B$164)^(AF$241-1)"
+    },
+    {
+      "cell": "Main model!B267",
+      "formula": "=SUM(B266:AK266)"
+    },
+    {
+      "cell": "Main model!B281",
+      "formula": "=B$252+((1-B$116)/B$116)*B$258"
+    },
+    {
+      "cell": "Main model!A156",
+      "value": "Cost period ends on year ___ OR \"ongoing\" [suggest: 16]"
+    },
+    {
+      "cell": "Main model!B156",
+      "value": 6
+    }
+  ],
+  "expected": "B252 should sum the whole of row 251 and B258 the whole of row 257, that is to column AF, as the impact total B267 sums the whole of row 266.",
+  "proposed_fix": [
+    {
+      "cell": "Main model!B252",
+      "formula": "=SUM(B251:AF251)"
+    },
+    {
+      "cell": "Main model!B258",
+      "formula": "=SUM(B257:AF257)"
+    }
+  ],
+  "explanation": "The timeline check lays out one column per year: row 241 runs from year 0 in B to year 30 in AF, with AG for '31 +'. Rows 243 to 251 (costs if successful) and 254 to 257 (costs if unsuccessful) hold formulas in every column to AF. The totals do not cover them: B252 is =SUM(B251:AC251) and B258 is =SUM(B257:AC257), ending at AC, which is year 27. The mechanical lead says the same from the other side: AD251:AF251 are calculated and read by nothing. These totals are not a side check. The final result reads them: B281 (R4 total cost) is =B$252+((1-B$116)/B$116)*B$258, and B283 divides it by the impact. Nothing changes today because the charity's costs end in year 6 (B156 = 6, and row 248 was edited to end the variable costs with B156 too), so AD251:AF251 are 0. It would change if the cost period were lengthened past year 27: the label of B156 invites a year or \"ongoing\" and suggests 16. With B156 = 30 the closed formulas above (B195) count costs to year 30 and the timeline total stops at 27, so the template's own check in C252 turns to 'ERROR please check formulas are corect' and the result understates the cost; with the range extended to AF the two agree again. Why I think the range is a slip and not a choice: the impact total two blocks down, B267, is =SUM(B266:AK266) and takes in every column; and in the sister models built on the same template the cost totals take in the whole row (aim-kangaroo-care 'Main CEA'!B254 is =SUM(B253:AG253); aim-brick-kilns 'CEA-Health'!B286 is =SUM(B285:AK285)). A sum that ends three columns before its row does is not something a note or label here explains. B258 has the same short range; it could matter only if an unsuccessful charity ran past year 27 (B117), which is not plausible, and it is named because it is the same slip. A further limit, mentioned for completeness and not part of the proposed fix: unlike the sisters, the cost rows here have no '31 +' column, so with B156 set to \"ongoing\" the timeline cannot match the closed formulas even after the range is corrected (below).",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone: Main model!B252 2130074.622 and B283 24.90734119 unchanged. With Main model!B156 = 30 as the workbook stands: B195 (closed formulas) 2130074.622 -> 10019582.08, B252 (timeline) -> 9401783.785, C252 '$' -> 'ERROR please check formulas are corect', B283 24.90734119 -> 55.46330395. With B156 = 30 and B252 set to =SUM(B251:AF251): B252 -> 10019582.08, equal to B195, C252 stays '$', B283 -> 58.05931283, 4.7% above the uncorrected 55.46. (With B156 = 27 the two already agree at 9401783.785, which shows the gap is exactly the three columns left out.) With B156 = \"ongoing\": B195 -> 14761638.47, B252 -> 9401783.785 as written and 10019582.08 with the range to AF; neither matches, because the cost rows have no column for years after 30."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
