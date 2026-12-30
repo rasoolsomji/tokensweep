@@ -1,0 +1,33 @@
+{
+  "finding": "dsw-long-term-b23-reads-ilc-columns",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing internal-validity-adjustment-r0002-r0048, before looking at the leads and findings on these rows (a repeat find by the model that wrote the finding, recorded as the task asks). I came to it from the other side: the mechanical leads for my unit list E6:G6 and F5:G5 of 'Internal validity adjustment' as read by nothing. Listing every formula in the workbook that reads that tab shows why: row 23 of DSW, DSW_long term and 'DSW 2022 to 2023 estimates' is ='Internal validity adjustment'!B6 filled across B:D, and rows 6 and 50 are ='Internal validity adjustment'!B5 filled across, so Kenya, Uganda and Malawi read the columns headed 'ILC Kenya', 'ILC Uganda', 'ILC Malawi'. The DSW block E:G is wired to DSW's own rows (E26 =DSW!B36, E28 =DSW!B10) and has its own typed inputs E25:G25 and E32:G32, which reach no result. Tried to refute: (1) rows 5 and 3 are the same in every column by construction, so only row 23 can ever matter; (2) B6:D6 equal E6:G6 today because row 29 depends only on the ratio of row 26 to row 28, which is the same for both programmes while no cap binds, so the finding is latent; (3) reading the ILC columns on purpose would make the DSW results depend on the typed ILC inputs and on a hidden legacy tab, which the separate DSW block exists to avoid. I agree with the category, the size and the fix. One addition to the finding: the dependence runs both ways. Not only do the DSW inputs in E25:G25 do nothing, but the ILC inputs in B25:D25 move the DSW results (below).",
+  "impact_check": "My own recalc.py runs. 'Internal validity adjustment'!B25 (the ILC Kenya copy of the enteric share) set to 0.1, workbook as it stands: 'Internal validity adjustment'!B6 0.5289214218 -> 0.4639140515, E6 unchanged, DSW!B23 0.5289214218 -> 0.4639140515, Results summary!B3 4.269041758 -> 4.177175858 (-2.15%), B4 4.27485017 -> 4.182859278 (-2.15%). Same input with DSW!B23:D23 and DSW_long term!B23:D23 set to ='Internal validity adjustment'!E6 filled across: DSW!B23 stays 0.5289214218 and Results summary!B3 and B4 are unchanged, as they should be for a change to an ILC input. Latent, as filed.",
+  "evidence": [
+    {
+      "cell": "DSW!B23",
+      "formula": "='Internal validity adjustment'!B6"
+    },
+    {
+      "cell": "Internal validity adjustment!B25",
+      "value": 0.1735
+    },
+    {
+      "cell": "Internal validity adjustment!B27",
+      "formula": "=B25*B26"
+    },
+    {
+      "cell": "Internal validity adjustment!B29",
+      "formula": "=1-B27/B28"
+    },
+    {
+      "cell": "Internal validity adjustment!E26",
+      "formula": "=DSW!B36"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "finding": "summary-cea-b46-fixed-cash-benchmark",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Re-derived from the snapshot. Summary CEA!B46:C46 is =(B45/B5)/(335/100000): units of value per dollar divided by a typed 335 per $100,000. Main CEA holds the same benchmark as an input, C116:D116 = 335 ('GiveDirectly units of value per 100K', note 'From GiveWell top charities cost-effectiveness analysis'), and its result row 118 is =C117/C116. Both tabs are meant to reach the same multiple: A1 of the summary calls it a simplified version of the analysis, and B46, C46 and B52 equal Main CEA!C2, D2 and B2 to every stored digit. So the same quantity is an input in one place and a number inside a formula in the other, and the second will not follow the first. Tried to refute it. (1) Is the summary meant to be free-standing? No: its costs (row 5), counterfactual value (row 42, which reads Main CEA rows 111 and 112) and moral weights (rows 34 to 37) are all links to Main CEA, so the benchmark is the exception. It does type two other inputs of its own, the 10 years in row 4 and the 0.33 in row 27; those are visible input cells with labels, whereas the 335 is buried in the result formula with no label or note, which is the worse case for drift. (2) Is there a note? None on rows 44 to 46. (3) Is the benchmark a constant the authors would never revise? It is a typed input in Main CEA with a note naming the top-charities analysis as its source, and the cited version of that analysis (sources/1Kq6iHSQFr) gives 335.45, already rounded here; GiveWell has revised this figure between versions. The category fits the task's definition of a hardcoded value that will drift, and latent is the right size: nothing changes today. The proposed formula is right, including keeping the division by 100,000 and letting the fill take column D for Cameroon.",
+  "impact_check": "My own recalc.py runs. Fix alone (Summary CEA!B46:C46 set to =(B45/B5)/('Main CEA'!C116/100000), filled across): B46 30.273944, C46 27.9827803 and B52 29.04817878 all unchanged. Main CEA!C116 and D116 set to 340, workbook as it stands: Main CEA!B2 29.04817878 -> 28.62099968, C2 30.273944 -> 29.82873894, D2 27.9827803 -> 27.57126882, while Summary CEA!B46, C46 and B52 stay at 30.273944, 27.9827803 and 29.04817878. Same input with the fix: Summary CEA!B46 -> 29.82873894, C46 -> 27.57126882, B52 -> 28.62099968, equal to the three Main CEA results.",
+  "evidence": [
+    {
+      "cell": "Summary CEA!B46",
+      "formula": "=(B45/B5)/(335/100000)"
+    },
+    {
+      "cell": "Main CEA!C116",
+      "value": 335
+    },
+    {
+      "cell": "Main CEA!C118",
+      "formula": "=C117/C116"
+    },
+    {
+      "cell": "Summary CEA!B42",
+      "formula": "=('Main CEA'!C111+'Main CEA'!C112)/B$4"
+    },
+    {
+      "cell": "Summary CEA!B36",
+      "formula": "='Main CEA'!C91"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
