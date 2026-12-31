@@ -1,0 +1,49 @@
+{
+  "unit": "simple-version-sms-r0001-r0021",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "All 20 formula rows of Simple version - SMS (rows 2 to 21, columns B:D; the tab has no typed numbers). For each row I found the row of Suvita - SMS it restates and checked that it reads that quantity in its own column: row 2 = row 27, 3 = 22, 4 = 28, 5 = 58 (the direct-and-indirect probability that row 72 uses through row 70), 6 = 66, 7 = 18, 8 = 72, 9 = 73, 10 = 74, 12 = 144+145 (one minus row 143), 13 = 138, 14 = 31+32 (row 220), 15 = 139, 16 = 141, 17 = row 166 less one, 18 = row 201 less one, 19 = 292, 20 = 291, 21 = 298. trace.py --brief on B2:D21: every cell reads its own column or a $-fixed cell; one pattern per row. The adjustments are multiplied in row 20, (1+B17)*(1+B18)*(1+B19), which is how the full tab combines them (row 172 = 138*166, row 205 = 172*201, and row 292 is defined as the ratio of row 291 to row 208, so row 20 equals row 291 identically). Compared with recalc.py, as published and after each of these changes: cost per infant ('Suvita - SMS'!B22=2.5, D22=0.6), the vaccination effect (B5=0.03, D5=0.01), two supplemental adjustments ('Supplemental intervention-level'!E116=0.5, E125=-0.3), the cash benchmark (GiveDirectly!B87=0.005), the scenario probabilities (B227:D227=0.8, B229:D229=0.2, which makes row 292 negative), and together the monitoring adjustment B157:D157=0.1, years of protection B130:D130=12 and government cost B24:D24=20. In every case Simple rows 8, 13, 16, 20 and 21 equalled Suvita - SMS rows 72, 138, 141, 291 and 298 to all printed digits, in all three columns. Also compared with the other two short restatements: Simple version - Ambassadors has the same construction row for row (it stops at row 20), and the lower table of Overall summary (rows 13 to 30, Maharashtra) reaches the same result by a different but consistent split (B20 equals Simple D11; B29 is row 288 over row 205 where the simple tab uses row 292 with total spending in the denominator; B30 equals B3). Following that table led to the two findings, both in Overall summary. For the second I reproduced the typed percentile results E15:F15 and E18:F18 from the model. whence.py on Overall summary!C3:C5: each matches the 'Overall' column of the cited cost-per-output workbook (F7, F18, F29).",
+  "not_checked": "The rows of Suvita - SMS behind each link were read and their formulas followed one step, not audited: a full check of rows 1 to 134 and 201 to 302 belongs to their own units. Overall summary rows 1 to 8 (the weighted average and its typed spending weights) were only read, and that unit as a whole was not audited: only rows 13 to 30 were traced, because they restate the same chain as my unit. GiveDirectly, Moral weights and the supplemental tab were looked at only where the unit's chain reads them. No review was written for the four findings already on file: the session coordinating this cycle had described them to me before I looked at the unit, so seeing them again while tracing (the sum in 'Suvita - SMS'!B298 that row 21 reads, the 'NI' key in row 198, the range in row 296) was not an independent find.",
+  "findings": [
+    "overall-summary-b19-reads-givewell-2020-column",
+    "overall-summary-e16-percentile-results-mismatch"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple version - SMS!B11:D11",
+      "suspicion": "Row 11 ('Cost-effectiveness in multiples of cash transfers, child deaths averted only') divides by the donation alone (B2), while row 15 a few lines on divides by the donation plus government and Gavi spending (sum(B2,B14)), so the two cost-effectiveness rows of the tab are on different cost bases.",
+      "why_dismissed": "Nothing reads row 11; Simple version - Ambassadors does the same; and Overall summary!B20 ('Initial cost-effectiveness, under-5 deaths averted only') is built the same way, per grant dollar, and equals Simple D11 (7.955736868). A per-donor-dollar first figure is a presentation choice, and the chain from row 13 onward is self-consistent."
+    },
+    {
+      "cells": "Simple version - SMS!B7:D7",
+      "suspicion": "The label says 'Increase in vaccination rate, pp' but the cell holds the fraction 0.0227 with number format 0.00, so it displays 0.02 where 2.27 percentage points is meant.",
+      "why_dismissed": "A display and unit-tag matter only: row 8 multiplies by the fraction, which is right, and equals 'Suvita - SMS'!B72. The ambassadors tab shows its row the same way."
+    },
+    {
+      "cells": "Simple version - SMS!B21:D21",
+      "suspicion": "Row 21 has no counterpart in Simple version - Ambassadors and reads 'Suvita - SMS'!B298, whose numerator sum(B27:B32) takes in the infant counts in rows 28 and 29.",
+      "why_dismissed": "The link itself is right (same label, own column). The numerator is the subject of a finding already on file (suvita-ambassadors-b297-cost-sum-includes-infant-counts, which names these cells), so it is not filed again."
+    },
+    {
+      "cells": "Simple version - SMS!B19:D19",
+      "suspicion": "Row 19 is a relative change computed between two different cost bases (row 291 per Suvita dollar over row 208 per dollar from all contributors), so multiplying it onto row 16 might not return row 291.",
+      "why_dismissed": "Row 16 is on the all-contributors basis like row 208, so the product is row 291 exactly; confirmed by recalc under every change listed above, including one where row 292 turns negative (-0.62 in Bihar)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Suvita - SMS!B185:C185",
+      "note": "An earlier audit left open whether Bihar should get the breastfeeding-reminder adjustment (22.5%), given that the pregnancy-reminder row below is zeroed for Bihar as Maharashtra-only. The cost workbook that row 22 cites supports it: sources/1u7_q5B3Ko 'GW cost per output estimate'!B19 labels the Bihar figure 'Cost per enrollee, SMS program (vax and breastfeeding)' (F19 = 1.712111862, the model's B22 = 1.71). So Bihar's costs include breastfeeding reminders and the adjustment is consistent with them. For scale, zeroing B185:C185 would take Bihar from 9.24 to 7.71."
+    },
+    {
+      "cells": "Suvita - SMS!D185",
+      "note": "The converse of the point above, for a person: the same cost workbook labels the Maharashtra rows 'SMS vaccination program' and 'pregnancy program' (B4, B7, B11) with no mention of breastfeeding, while the model gives Maharashtra both the breastfeeding (22.5%) and the pregnancy (18%) adjustments. Neither the workbook nor the source says whether breastfeeding reminders are sent in Maharashtra. If they are not, zeroing D185 takes 'Suvita - SMS'!D201 from 1.573 to 1.348, Overall summary!B3 from 26.41 to 22.41 and B6 from 22.87 to 20.43. Not a finding: it may simply be an imprecise label in the source."
+    },
+    {
+      "cells": "Overall summary!C16:D16",
+      "note": "For whoever audits Overall summary: I filed two findings there from outside (B19:D19 and E16:F16) after tracing rows 13 to 30 only. The percentile formulas C16:D16 and C18:D18 apply their offsets to adjusted model results (rows 18 and 65 of Suvita - SMS), which are not cells a user can type a percentile into; that is probably how E16:F16 came to be computed on the unadjusted input instead. Rows 1 to 8 were not examined."
+    }
+  ],
+  "feedback": "The instructions for a value that contradicts its neighbours when the workbook cannot say which side is stale ask for impact 'unknown'; for overall-summary-e16-percentile-results-mismatch I used 'small' instead, because under either reading no output cell changes and the only wrong numbers are stored ones in a summary table, and said so in the basis. The review step was skipped on the coordinating session's instruction. unit.py --leads showed nothing for this unit; a search of the coverage records for handoffs naming the tab also found none.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
