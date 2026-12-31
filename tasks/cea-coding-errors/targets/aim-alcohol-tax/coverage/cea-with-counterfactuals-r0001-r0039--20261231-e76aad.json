@@ -1,0 +1,65 @@
+{
+  "unit": "cea-with-counterfactuals-r0001-r0039",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "Every row of the unit, B and the column A label links. Formulas (B4, B6:B8, B12, B15, B22, B24, B25, B28, B34:B38) read one by one and traced with trace.py --brief; each reads the rows its description names, and each is the same formula as the row four above it in 'CEA point estimate' (rows.py on both tabs). The A-column links (=CEA!A2 ... =CEA!A35) each land on the label of the matching row of the CEA tab. Typed inputs B9:B39 compared with 'CEA point estimate'!B5:B35 by compare.py: 31 pairs, 3 differ (B14 8 against 7, B15 4 against 3.5 as a result, B32 20 against the computed 17.7419354), all three already filed as cea-with-counterfactuals-b32-delay-typed-20; every typed input also read against the figure in its own description (100k, 50%, 5 years, 50%, 20 years, 0.5, 50%, 46, 2.8). B6 (the handoff left for these rows) checked constant by constant against the two cited workbooks in sources/: 27 and 16 are Bednets!B145 and B146 of the GiveWell 2019 v6 model (26.95240231 and 15.95034346 deaths averted per $100,000 after leverage and funging); 0.8 is Bednets!B191 (total downside adjustment factor, 0.8); 1.26 is Bednets!B214 (total adjustment factor for excluded effects, 1.259); 1.39 stands for the development benefits (see leads_dismissed); 30 is the divisor in 'Moral weights'!B18 of the iron fortification model (=IF(B7>0,B7/30,\"\"), value of an over-5 death 85.34 = 30 YLDs at 2.84); the 47, 85 and 2.8 of the description are 'Moral weights'!B6, B7 and B18 there (47.22, 85.34, 2.84). 17.3 in B7 is Bednets!B221 (17.32712999, multiples of cash after leverage, downside and excluded-effect adjustments), the right row to pair with a B6 that carries those adjustments. 43 x 1.39 x 1.26 x 0.8 = 60.2 death-equivalents per $100,000 against 5918.35 x 1.259 x 0.8 / 100 = 59.6 in the source. B13's 50% is Scenarios!B9 of the cited pesticide model (0.5). Then the counterfactual rows to the result (rows 42 to 58, outside the unit): B6 is dollars of benefit per dollar given, on the same dollars-per-DALY basis (B30*B39) as the health benefit row; B8 is dollars per year; rows 45 and 46 are yearly, undiscounted, grown at the same (1+B31)^year as the benefit rows, and are discounted once by the same NPV at B16 in B53 as the benefits in B51:B52; year 1 of row 46 uses the fixed cost B2 as B43 does, years 2 to 5 the ongoing cost B3, years 6 to 10 the reduced cost B4 times B18 times B26, the same amounts and years as row 43; the probability of success enters each of rows 43, 45, 46, 47 and 48 once; B54 = B52+B51-B53, B55, B57 and B58 read the rows their labels name. The label and description points raised for the sister model: A8 here reads 'Counterfactual impact of cofounder time ($)', not '(DALYs)', and row 47 is labelled 'Health benefit' over dollars, so the lead paint label slip is not in this workbook; the description of B6 is the same text as in lead paint (see leads_dismissed). Only after this: unit.py --leads, pick.py --existing on B2:B39 and B42:BN58, and the handoffs in the target's coverage records that name this tab.",
+  "not_checked": "Typed inputs taken from web pages or the report (B3, B11, B19, B20, B26, B27, B29, B30, B31, B5) could not be checked against a source in the repository; they equal the point estimate's. The values behind 'Africa excise taxes'!E20, 'Economic impacts'!B52 and DALYs!I48 belong to other units; I only confirmed that B22 and B37 read the same cells as the other two tabs. Rows 42 to 58 were read and followed as readers of this unit, not audited cell by cell across all 65 columns. The CEA tab's result rows were not examined.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA with counterfactuals!B6",
+      "suspicion": "The description quotes separate values for a death under 5 (47) and over 5 (85) with a DALY at 2.8, but the formula values all 43 deaths at 30 DALYs each, which is the over-5 figure (85/2.84 = 30). With the quoted values by age, =((27*47/2.8+16*85/2.8)*(B30*B39)*1.39*1.26*0.8)/100000, B6 198.3345328 -> 144.3581082, B53 112243272.4 -> 81696446.08, B57 49.69088688 -> 65.79396536 (+32.4%), B58 220.8292242 -> 166.7812533. The same formula and description are in aim-lead-paint, where the point was left for a person.",
+      "why_dismissed": "Not shown to be unintended. The bednets workbook the description cites first gives both ages the same value in its active column (Bednets!B61 and B76 are both 100), so one figure for all deaths agrees with one of the two cited sources; the description itself calls the comparison very rough; and the sister model has the identical formula. Left for a person: the description names a by-age valuation that the formula does not use, and the choice moves the tab's result by about a third."
+    },
+    {
+      "cells": "CEA with counterfactuals!B6",
+      "suspicion": "The factor 1.39 for 'economic benefits' is not in the cited snapshot: development benefits over mortality benefits are Bednets!B152/(B150+B151) = 1628.081156/4290.274577 = 0.3795, a factor of 1.38 (the same before leverage and funging, and 1/(1-B168) = 1.38).",
+      "why_dismissed": "A rounded figure 0.7% from the snapshot, which may be a later revision than the one used (27, 16, 1.26, 0.8 and 17.3 all match). With 1.38: B6 198.3345328 -> 196.9076657, B57 49.69088688 -> 50.11657186 (+0.86%). Rounding of an entered value; not filed."
+    },
+    {
+      "cells": "CEA with counterfactuals!B6:B8",
+      "suspicion": "Mechanical lead: constants typed in the formulas (27, 16, 30, 1.39, 1.26, 0.8, 100000, 17.3, 50000).",
+      "why_dismissed": "Each is named in the description of its row and traced to the cited workbooks as described under 'checked'; 50000 is two cofounders at $25k. Nothing else in the workbook holds these figures, so there is no cell they should read."
+    },
+    {
+      "cells": "CEA with counterfactuals!B7",
+      "suspicion": "Dividing by 17.3 could mix bases if B6 were before GiveWell's adjustments and 17.3 after them (Bednets!B170 is 17.2 before, B221 is 17.3 after).",
+      "why_dismissed": "B6 includes the downside and excluded-effect factors (0.8 and 1.26), and 17.3 is the ratio after the same adjustments, so the two are on one basis."
+    },
+    {
+      "cells": "CEA with counterfactuals!B15",
+      "suspicion": "B15 is 4 here and 3.5 in the other tabs; mechanical lead on the typed 0.5.",
+      "why_dismissed": "It follows from B14 = 8 (filed). Row 44 rounds it, and 3.5 and 4 both give year 4: B14 set to 7 changes no result (B55 1896955.691, B57 49.69088688 unchanged). 0.5 is 'half way' in the description."
+    },
+    {
+      "cells": "CEA with counterfactuals!B33",
+      "suspicion": "Total DALYs typed (12390194) where CEA!B29 links to DALYs!I48 (12390193.68).",
+      "why_dismissed": "Already filed as cea-point-estimate-b29-total-dalys-typed; not repeated."
+    },
+    {
+      "cells": "CEA with counterfactuals!B28",
+      "suspicion": "Mechanical lead: 46 typed in the formula.",
+      "why_dismissed": "The description says 46 countries; the same in all three tabs."
+    },
+    {
+      "cells": "CEA with counterfactuals!A6:A8",
+      "suspicion": "The labels say '($)' but B6 and B7 are dollars of benefit per dollar donated and B8 is dollars per year; in aim-lead-paint A8 says '(DALYs)' over the same dollar figure.",
+      "why_dismissed": "Here the unit named is the right one (dollars); only 'per dollar' and 'per year' are left unsaid, which is imprecise and not misleading. The lead paint label slip is not present in this workbook."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA with counterfactuals!B45:BN46",
+      "note": "Followed from rows 5 to 8 and found in order on units and time basis (yearly dollars, same growth and one NPV as the benefits, probability applied once). Two choices a person may want to look at, neither shown to be a slip: in years 6 to 10 both deductions are multiplied by the counterfactual share B18 (0.8) as well as by the probability of success, as row 43 does with the charity's own cost (the template's construction, also in aim-lead-paint); and the cofounder deduction stays at the full B8 in years 6 to 10 while the cost and the funding deduction move to the reduced cost B4."
+    },
+    {
+      "cells": "CEA with counterfactuals!A47",
+      "note": "The note says a DALY is 'equivalent to three times per capita income'; B39 is 2.8 and the note on A58 says 2.8. The same wording is on 'CEA point estimate'!A42 and CEA!A42. Seen by three audits now and not filed: the workbook cannot show whether it is loose wording or left from an earlier weight of 3."
+    }
+  ],
+  "feedback": "The launch brief for this cycle named the findings already filed on this tab before I began, so my look at B14, B32 and B33 was not blind; I wrote the review of cea-with-counterfactuals-b32-delay-typed-20 saying which part I reached on my own. The review step with the picker was skipped as instructed by the coordinating session. Tool gap seen again: the two handoffs on the 'three times per capita income' note list cells on several tabs separated by commas and are not shown by unit.py --leads; I restated the one for this tab as a single-cell handoff.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
