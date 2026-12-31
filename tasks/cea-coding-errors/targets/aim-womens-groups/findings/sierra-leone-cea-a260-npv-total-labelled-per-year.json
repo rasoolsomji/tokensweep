@@ -1,0 +1,102 @@
+{
+  "id": "sierra-leone-cea-a260-npv-total-labelled-per-year",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "sierra-leone-cea-r0204-r0257",
+  "category": "label-mismatch",
+  "cells": [
+    "Sierra Leone CEA!A260",
+    "Sierra Leone CEA!A274",
+    "Sierra Leone CEA!A282",
+    "Nigeria CEA!A260",
+    "Nigeria CEA!A274",
+    "Nigeria CEA!A282",
+    "Guinea CEA!A260",
+    "Guinea CEA!A274",
+    "Guinea CEA!A282",
+    "wo <5 Sierra Leone CEA!A244",
+    "wo <5 Sierra Leone CEA!A258",
+    "wo <5 Sierra Leone CEA!A266",
+    "wo <5 Nigeria CEA!A244",
+    "wo <5 Nigeria CEA!A258",
+    "wo <5 Nigeria CEA!A266",
+    "wo <5 Guinea CEA!A244",
+    "wo <5 Guinea CEA!A258",
+    "wo <5 Guinea CEA!A266"
+  ],
+  "claim": "In the three net-present-value result blocks, the row labelled 'Number of participants in groups per year when at scale' (unit 'People/year') holds the discounted total of participants over the whole programme (440,293 for Sierra Leone), about nine times the yearly figure at scale that the same label carries in the at-scale block (47,156).",
+  "evidence": [
+    {
+      "cell": "Sierra Leone CEA!A247",
+      "value": "Number of participants in groups per year when at scale"
+    },
+    {
+      "cell": "Sierra Leone CEA!B247",
+      "formula": "=B246*B$49/1000"
+    },
+    {
+      "cell": "Sierra Leone CEA!B247",
+      "value": 47155.5952
+    },
+    {
+      "cell": "Sierra Leone CEA!A259",
+      "value": "Number of people reached total, NPV"
+    },
+    {
+      "cell": "Sierra Leone CEA!A260",
+      "value": "Number of participants in groups per year when at scale"
+    },
+    {
+      "cell": "Sierra Leone CEA!B260",
+      "formula": "=B259*B$49/1000"
+    },
+    {
+      "cell": "Sierra Leone CEA!B260",
+      "value": 440292.58
+    },
+    {
+      "cell": "Sierra Leone CEA!A282",
+      "value": "Number of participants in groups per year when at scale"
+    },
+    {
+      "cell": "Sierra Leone CEA!B282",
+      "formula": "=B281*B$49/1000"
+    },
+    {
+      "cell": "Sierra Leone CEA!B282",
+      "value": 416559.1135
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!A244",
+      "value": "Number of participants in groups per year when at scale"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B244",
+      "formula": "=B243*B$48/1000"
+    }
+  ],
+  "expected": "Rows 260, 274 and 282 (244, 258 and 266 in the 'wo <5' tabs) should be labelled as the total number of participants in groups, NPV, with the unit 'People', like the row above each of them.",
+  "proposed_fix": [
+    {
+      "cell": "Sierra Leone CEA!A260",
+      "value": "Number of participants in groups total, NPV"
+    },
+    {
+      "cell": "Sierra Leone CEA!A274",
+      "value": "Number of participants in groups total, NPV"
+    },
+    {
+      "cell": "Sierra Leone CEA!A282",
+      "value": "Number of participants in groups total, NPV"
+    }
+  ],
+  "explanation": "The at-scale block of each CEA tab (rows 246 to 256) starts from the number of people reached per year at scale (B246) and turns it into participants per year in row 247: people reached times participants per 1,000 of population. Its label, 'Number of participants in groups per year when at scale', and unit, 'People/year', are right there: 47,156 a year for Sierra Leone, the same figure as the sense check in B149. The three blocks that follow work in net present value. Each begins with 'Number of people reached total, NPV' (rows 259, 273, 281), a discounted sum over the 16 years of the programme, and the next row applies the same participants-per-1,000 factor to that total. The result is the discounted total of participants (440,293, or 416,559 in the last block, which starts from the reach discounted for costs), but the row kept the label and unit of row 247. A reader of the headline block would take it that 440,000 people a year attend groups at scale in Sierra Leone, where the model has 47,156; for Nigeria the row shows 1.79 million against 196,329 a year. The formulas are right for a total and nothing reads these rows (trace.py: read by 0 cells), so no number is affected. The rows are this workbook's addition to Ambitious Impact's template, whose result blocks have no participants row, so the label was copied with the row when the at-scale line was repeated in the NPV blocks; it is the same in all six CEA tabs. Checked for an innocent reading: 'per year when at scale' cannot describe a figure built from an NPV total over the scaling years and the years at scale together. The cells are outside my unit's rows; I reached them by following B243 and B246 into the blocks that restate the result.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of label cells (and the unit tag beside them) would change. The rows are read by no formula, and the figures in them are correct as discounted totals; Update change log!B20:G20 cannot move."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

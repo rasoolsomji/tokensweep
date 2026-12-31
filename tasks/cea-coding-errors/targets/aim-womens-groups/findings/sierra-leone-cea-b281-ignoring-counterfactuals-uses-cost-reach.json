@@ -1,0 +1,93 @@
+{
+  "id": "sierra-leone-cea-b281-ignoring-counterfactuals-uses-cost-reach",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "sierra-leone-cea-r0204-r0257",
+  "category": "logic-slip",
+  "cells": [
+    "Sierra Leone CEA!B281:B286",
+    "Nigeria CEA!B281:B286",
+    "Guinea CEA!B281:B286",
+    "wo <5 Sierra Leone CEA!B265:B270",
+    "wo <5 Nigeria CEA!B265:B270",
+    "wo <5 Guinea CEA!B265:B270"
+  ],
+  "claim": "The block headed 'Charity costs ignoring counterfactuals' multiplies the DALYs per person by the reach discounted for costs (B281 =B$44), which differs from the reach for impacts not only by the counterfactual term B8 but also by using the 4% cost discount rate in place of the 1.4% impact rate and by leaving out the DALY rate change; with B8 at 0, as it is in all six tabs, the block should repeat the headline result and instead shows a cost per DALY 5.7% higher.",
+  "evidence": [
+    {
+      "cell": "Sierra Leone CEA!A280",
+      "value": "Charity costs ignoring counterfactuals"
+    },
+    {
+      "cell": "Sierra Leone CEA!B281",
+      "formula": "=B$44"
+    },
+    {
+      "cell": "Sierra Leone CEA!A44",
+      "value": "Total people reached, NPV, for costs"
+    },
+    {
+      "cell": "Sierra Leone CEA!A45",
+      "value": "Total people reached, NPV, for impacts"
+    },
+    {
+      "cell": "Sierra Leone CEA!B23",
+      "formula": "=B17-(B19+B21)"
+    },
+    {
+      "cell": "Sierra Leone CEA!B24",
+      "formula": "=B16+B8-(B19+B22+B21)"
+    },
+    {
+      "cell": "Sierra Leone CEA!B8",
+      "value": 0
+    },
+    {
+      "cell": "Sierra Leone CEA!B16",
+      "value": 0.014
+    },
+    {
+      "cell": "Sierra Leone CEA!B17",
+      "value": 0.04
+    },
+    {
+      "cell": "Sierra Leone CEA!B22",
+      "value": -0.02
+    },
+    {
+      "cell": "Sierra Leone CEA!B283",
+      "formula": "=B$243*B281"
+    },
+    {
+      "cell": "Sierra Leone CEA!B285",
+      "value": 59.30725539
+    },
+    {
+      "cell": "Sierra Leone CEA!B263",
+      "value": 56.11036581
+    },
+    {
+      "cell": "Nigeria CEA!B281",
+      "formula": "=B$42"
+    },
+    {
+      "cell": "Nigeria CEA!A42",
+      "value": "Total people reached, NPV, for costs"
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B265",
+      "formula": "=B$44"
+    }
+  ],
+  "expected": "The block should count DALYs over the reach discounted for impacts with the counterfactual term B8 taken out (the rate B16-(B19+B22+B21)), so that it differs from the headline block only by what its heading says it ignores. While B8 is 0 that reach is the one in row 45 (row 43 in the Nigeria and Guinea tabs).",
+  "proposed_fix": [],
+  "explanation": "Each CEA tab ends with four result blocks. The headline block (rows 259 to 269) multiplies the DALYs per person reached per year (B243) by 'Total people reached, NPV, for impacts' (B45) and divides the expected cost (B154) by it. The last block, 'Charity costs ignoring counterfactuals' (rows 280 to 286), does the same with one change: B281 reads B44, 'Total people reached, NPV, for costs'. The only counterfactual input in the model is B8, 'Probability per year that change would happen anyway (even if no charity)'; its note says it is added to the discount rate for effects, and it appears in B24, the rate behind the reach for impacts, and not in B23, the rate behind the reach for costs. Reading the cost reach is therefore a way of getting a reach with no B8 in it. But the two rates differ in two other ways: B23 starts from the cost discount rate B17 (4%) where B24 starts from the impact discount rate B16 (1.4%), and B24 subtracts the DALY rate change B22 (-2%) where B23 does not. So the block's DALYs are discounted as if they were costs. The test that separates the two: B8 is 0 in all six tabs, so there are no counterfactuals to ignore and the block should give exactly the headline figure. It gives 59.31 dollars per DALY against 56.11 for Sierra Leone, 28.82 against 27.27 for Nigeria and 70.11 against 66.32 for Guinea, and the same 5.7% gap in the three 'wo <5' tabs. In the other direction, with B8 set to 0.02 the headline moves to 67.43 and the block stays at 59.31, which is right in direction (it ignores B8) but from the wrong starting point: it should stay at 56.11. Nothing reads rows 283 to 286, so no headline result is affected; the block is a figure offered to the reader. I came to it from row 243 of my unit, which the block reads, and from a handoff another agent left without testing it; the cells are outside my unit's rows. This is the construction of Ambitious Impact's 2023 template, not something introduced here: the unmodified template tab carried in sister targets (for example 'OLD 2023 CEA'!B159 =B$126 in aim-kangaroo-care, where row 126 is the reach for costs) has the same block. Innocent reading considered: that the block is meant as a rough figure and the cost reach was the nearest thing to hand. That may be how it came about, but the heading promises a result that differs from the headline only by counterfactuals, and with B8 at 0 the number shown differs for other reasons alone. I have not proposed a formula, because the reach without B8 is not a cell of the workbook when B8 is above 0; it would need rows 35 and 41 repeated at the rate B24-B8.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves: Update change log!B20:G20 are unchanged by any of the runs below. The size is for the block's own displayed figures, which nothing reads. recalc.py, with B281 (B265 in the 'wo <5' tabs) pointed at the reach for impacts, which is the correct reach while B8 is 0: Sierra Leone CEA!B283 83965.00539 -> 88748.91379, B285 59.30725539 -> 56.11036581 (-5.39%, equal to B263), B286 16.86134341 -> 17.8220189; Nigeria CEA!B285 28.81754617 -> 27.266983; Guinea CEA!B285 70.1051144 -> 66.31769567; wo <5 Sierra Leone CEA!B269 104.3433268 -> 98.71881948; wo <5 Nigeria CEA!B269 48.27762912 -> 45.67999248; wo <5 Guinea CEA!B269 118.243292 -> 111.8552152. With Sierra Leone CEA!B8 set to 0.02 and the workbook as it stands: B24 0.0223434 -> 0.0423434, B45 4402925.8 -> 3663993.26, B263 56.11036581 -> 67.42637329, B285 unchanged at 59.30725539, B154 unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
