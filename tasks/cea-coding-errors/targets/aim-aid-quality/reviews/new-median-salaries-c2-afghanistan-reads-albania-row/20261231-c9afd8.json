@@ -1,0 +1,33 @@
+{
+  "finding": "new-median-salaries-c2-afghanistan-reads-albania-row",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I found this independently while auditing cea-2-health-best-buys-r0057-r0115: following the cost in CEA 2!B98 back through B15 to 'NEW median salaries'!F189, I printed the first rows of the salaries tab and saw that C2 (Afghanistan, whose income in B2 is 'NA') is =B3*365*1.28 and that C3 (Albania) is empty, before I had read any finding for this target. I then checked the whole column from the cell list: of the 196 formulas in column C (rows 2 to 198), 195 are =B<own row>*365*1.28 and C2 is the only one that reads another row; C3 is the only gap; 28 rows hold 'NA' in column B, and the others (New Zealand's C131, for example) keep their own-row formula and show #VALUE!. So Afghanistan is the one 'NA' country that shows a salary (7,827, from Albania's 12.06 dollars a day and Afghanistan's own working-age and unemployment figures) and Albania is the one country with data that shows 0. That is the trace a cell moved up one row leaves. A deliberate stand-in for Afghanistan is conceivable but would not have emptied Albania's cell. On impact I agree with the facts and would word the size differently: three displayed numbers are wrong today (F2, F3 and BOTECs!I8, which looks Afghanistan up by name), but nothing reads any of them (BOTECs!N8, the policy-cost cell that would use I8, is a typed 0), so no result moves. 'small' is defensible because the size scale has no entry for wrong displayed numbers that reach no output; a reader should take it as zero effect on the headline results.",
+  "impact_check": "recalc.py with C3 set to =B3*365*1.28 and C2 set to =B2*365*1.28: 'NEW median salaries'!F3 0 -> 12753.17105, F2 7827.001811 -> #VALUE!, BOTECs!I8 7827.001811 -> #VALUE!; BOTECs!CM8 117.7758332, 'CEA 1 - Education best buys'!B137 314.7000365, 'CEA 2 - Health best buys'!B137 95.37016764 and 'CEA 3 - Cash'!B113 1610.656808 all unchanged.",
+  "evidence": [
+    {
+      "cell": "NEW median salaries!C2",
+      "formula": "=B3*365*1.28"
+    },
+    {
+      "cell": "NEW median salaries!B2",
+      "value": "NA"
+    },
+    {
+      "cell": "NEW median salaries!C4",
+      "formula": "=B4*365*1.28"
+    },
+    {
+      "cell": "NEW median salaries!F3",
+      "value": 0
+    },
+    {
+      "cell": "BOTECs!N8",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

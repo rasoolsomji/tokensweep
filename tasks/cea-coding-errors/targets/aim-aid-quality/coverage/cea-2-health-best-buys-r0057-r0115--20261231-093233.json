@@ -1,0 +1,79 @@
+{
+  "unit": "cea-2-health-best-buys-r0057-r0115",
+  "snapshot": "d2c8272ddb8f",
+  "completed": true,
+  "checked": "Read every row of the unit with its notes and traced every column B formula reference by reference (trace.py --brief on rows 58 to 62, 82, 91 to 102 and 113 to 115). Row 82: B82 reads B42, the DALYs of one average New Zealand health grant spent at the SMS reminder rate (B39 x B41/1000; B41 is 'NZ Health Funding'!B353, the average of B2:B352). Rows 98 to 102: B98 reads the fixed costs in B26 (=B12+B14+B15) plus a variable term that is zero because the reach rows 89 to 94 are unfilled; B100 reads B82; recomputed B101 (54,212.99 / 730.08 = 74.26) and B102 (13.47) by hand. Rows 108 to 115: recomputed B113 (34.31), B114 (1 - 0.98^2 = 0.0396) and B115 (1 - 0.85 x 0.9604 = 0.18366). Rows 69 to 76 are the template's 'combining estimates' example (99999, 999, 9): recomputed B75 (33,779) and B76 (1,628.8); nothing reads them. Compared the unit cell by cell with the same rows of CEA 1 (rows 54 to 112, compare.py: the only differences are the values that follow from the different programme, the words '- New Zealand' in CEA 1!A79, and the year in the description of the probability of success) and read the same block of CEA 3 (rows 48 to 102), which has the same formulas. Compared the row 114 and R2 construction with the unmodified template in aim-kangaroo-care and aim-differentiated-learning. Followed the unit's results downstream into the three health results: B137 (New Zealand) reads B98, B100 and B120; B140 (Sweden) reads B26, B45 and B125; B302 (Australia) reads B26, B48 and B130; each takes its own country's new-programme DALYs and its own country's comparison grant, both sides of each subtraction are in DALYs, and B26 equals B98 while variable costs are empty. Checked the comparison grants behind them: B118 (2,119,264) is row 251 of 'NZ Health Funding' with the link E118 gives; B123 reads 'Sweden Health Funding'!B17, the Zambian nutrition grant that A122 describes (row 16 holds a different Zambian grant of the same amount); B128 reads 'Australia Health Funding'!B24, the grant A127 names; B119 (1,974) is the figure quoted in its own description and B129 (100) the one in its. Then pulled, ran unit.py --leads (no leads, no findings on these rows) and pick.py --existing, and read the other coverage records' handoffs, one of which names a cell of this unit (see leads_dismissed, D108, and feedback).",
+  "not_checked": "No typed input of the unit (B108 0.15, B109 2, B110 0, B112 0.02) could be checked against a source: the paper cited for B108 is not in sources/ and the others are judgements. The nine figures averaged in B124 (outside the unit) were not checked against the document they come from, which is not in the repository. The optional uncertainty columns I to L were read but not audited as a model; column K's stored values are random draws. Rows 144 onwards (the unfilled timing section, which reads B82, B94, B108, B109 and B110) return #DIV/0! because their inputs are empty; I read the formulas that take this unit's cells but did not exercise them, and did not refile the template's known slips there because none changes a number in this workbook today.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA 2 - Health best buys!K58, CEA 2 - Health best buys!K82, CEA 2 - Health best buys!K100",
+      "suspicion": "In the uncertainty column K58 is =K41, the average grant in dollars, under the label 'Impact per [person] per year'; K62 and K82 therefore show 2,234,840 under a DALY unit where B82 shows 54,213, and K100 is =K$82*K99 (0) where B100 is =B$82. The tab's own instruction (I7) says column K should match the formulas in column B.",
+      "why_dismissed": "The column was never brought into line with column B when the authors replaced the per-person rows; CEA 1 and CEA 3 are the same, no result reads columns I to L (the README says so), and two earlier audits of the sister rows dismissed the same thing. An unmaintained optional section, not a slip in the model."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B114, CEA 2 - Health best buys!B137, CEA 2 - Health best buys!B140, CEA 2 - Health best buys!B302",
+      "suspicion": "All three results divide by one minus B114, a row labelled 'in case useful', which is the chance of the change happening anyway within B109 years; B109 is the last year the charity runs if unsuccessful, a cost-side input. Raising B109 from 2 to the template's suggested 4 raises every health result by 4.12% (recalc.py: B137 95.37 -> 99.30, B140 191.60 -> 199.50, B302 60.38 -> 62.87).",
+      "why_dismissed": "The template's own interim result 2 is built this way (aim-kangaroo-care Main CEA!B118, aim-differentiated-learning Main CEA!B109), and all three tabs here keep it. A feature of the shared template, used as designed."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B82, CEA 2 - Health best buys!B49:B51",
+      "suspicion": "B82 reads B42 directly and not B51, the row that applies the internal and external validity adjustments, so filling in B49 or B50 would change nothing (recalc.py with B49 = -0.4: B51 54,213 -> 32,528, B82 and the three results unchanged). B51 is read by nothing.",
+      "why_dismissed": "Rows 49 to 56 are unfilled template rows with placeholder labels, B51 covers New Zealand only, the education tab is the same and the cash tab's copy of the row is #REF!. The authors did not use these rows; nothing shows they meant the adjustments to apply."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B60, CEA 2 - Health best buys!B61, CEA 2 - Health best buys!B62",
+      "suspicion": "The years over which impact is spread (1) and the delay (0) feed only B62, which is 0 because B58 is empty and which nothing reads; they are inputs wired to nothing.",
+      "why_dismissed": "The model takes an already discounted DALY total from the reminder CEA (rows 36 to 39) and says so in A142; the per-person timing rows are template rows left at their neutral defaults in all three tabs."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B98, CEA 2 - Health best buys!B26",
+      "suspicion": "The cost 'per year, at scale' is the first-year fixed cost plus two one-off costs (B12 + B14 + B15 = 730,084), not the ongoing 280,000 in B13, and is set against the DALYs of a single grant.",
+      "why_dismissed": "The same construction in the education tab; the model treats the campaign as one-off and does not work per person (README). A modelling choice."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B100",
+      "suspicion": "B100 is =B$82 where the template (and column K) multiply by the number reached, B99.",
+      "why_dismissed": "Deliberate: the reach rows are empty, B82 already holds a total, and the education and cash tabs do the same."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B140, CEA 2 - Health best buys!B302",
+      "suspicion": "The Sweden and Australia results read the cost from B26 while the New Zealand result reads it from B98 (in the education tab it is Sweden that reads the R1 row and the other two that read row 26).",
+      "why_dismissed": "B98 is =B$26+B$27*B99 and the variable term is empty by design, so the two are the same number; they would differ only if the unused per-person rows were filled in."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!D108, CEA 1 - Education best buys!D105",
+      "suspicion": "Handoff from the audit of cea-3-cash-r0069-r0133: the description of the same adjustment to the probability of success ends '[Downward adjustment in 2025]' here and '[downward adjustment in 2026]' in the education tab.",
+      "why_dismissed": "Tested: the two texts do differ in the year and in nothing else (compare.py), and both values are 0.15. Nothing in the workbook dates the adjustment, so neither year can be shown to be the wrong one, and no number depends on it. The description also says 'we use the lower end' of 20-30% beside a value of 0.15; the bracketed addition explains that, and the cash tab's unadjusted 0.2 is already filed (cea-3-cash-b95-success-chance-not-adjusted)."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!A82",
+      "suspicion": "The label does not say the row is New Zealand's alone, where CEA 1!A79 ends '- New Zealand'.",
+      "why_dismissed": "An imprecise label; the row above the R2 results names each country and the Sweden and Australia results do not pass through this row."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!C79, CEA 2 - Health best buys!C91, CEA 2 - Health best buys!C94",
+      "suspicion": "The unit cells end in a stray double quote.",
+      "why_dismissed": "A template formula with one quote mark too many, in rows the model does not use; formatting."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA 2 - Health best buys!B124",
+      "note": "Seen while following the Sweden result upstream, not audited: the last of the nine cost-per-DALY figures averaged here is typed as 836/20.2, which reads as the $836 per DALY for cash (CEA 3!B36) divided by a multiple of cash. The Taimaka CEA cited beside it, as it stands in sources/16czhbk2xj, gives 16.58 multiples of GiveDirectly (Main!B173, shown in L10), not 20.2; whence.py finds none of the typed figures in it. The source may simply have been revised since (its own title says Q1 2024 v2), and the effect is small: with 16.58 the average goes from 126.55 to about 127.55. The other eight figures come from a document that is not in the repository."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B118, CEA 3 - Cash!B105",
+      "note": "The New Zealand comparison grant is typed (2,119,264) where the Sweden and Australia ones read their funding tabs (B123, B128); it equals 'NZ Health Funding'!B251 today. Not filed: the funding tabs are pasted lists that are unlikely to be revised in place."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B33",
+      "note": "The discount rate for impacts is 4% on the health tab, where the row's own label says 1.5% for health and 4% for income; the education tab also has 4%. It is read only by B62, which is 0 and read by nothing, so no number can change; left for whoever audits rows 1 to 56 to decide whether it is worth a line."
+    }
+  ],
+  "feedback": "1. unit.py --leads printed 'None' under leads for this unit although the coverage record of cea-3-cash-r0069-r0133 has a handoff whose cells are 'CEA 1 - Education best buys!D105, CEA 2 - Health best buys!D108', and D108 is in this unit. A handoff that lists cells of two tabs seems to be shown to neither unit; I found it only by reading the other coverage records after my own examination. 2. A choice the instructions left to me: after my own examination I found that two things I had noted outside the unit (the per-$100 label in CEA 3!A38 and the Afghanistan row of the salaries tab) were already filed by my own model. I wrote a short review of each, as TASK.md asks for a repeat find, and say in each that it does not count. I did not write reviews of the two filed findings on copied descriptions (D128, A142), although I also saw those, because I had been told before starting that findings of that kind were on file for this target, so they were not blind. 3. This unit is almost entirely template rows the authors left at their defaults; the working content of the tab is in rows 36 to 48 and 116 to 140.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
