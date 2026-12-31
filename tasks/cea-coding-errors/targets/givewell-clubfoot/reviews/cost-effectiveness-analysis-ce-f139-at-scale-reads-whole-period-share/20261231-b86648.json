@@ -1,0 +1,41 @@
+{
+  "finding": "cost-effectiveness-analysis-ce-f139-at-scale-reads-whole-period-share",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written while auditing cost-effectiveness-analysis-ce-r0093-r0156, whose rows hold these cells; the finding's author left a pointer asking the auditor of these rows to review it. It is by my own model and I knew of it before I started, so this is a re-derivation and not a blind repeat find, and it does not count as a confirmation. What I checked for myself: row 139 is the fraction of the programme that would still happen if MiracleFeet paid for it from unrestricted funds. B139, F139, J139 and M139 are all ='Intraorg funging adjustment - P'!$H$5, the share for the five years together (1,263,065 of 2,352,110.52, 53.7%). Column B is the whole grant period, so H5 fits it. Columns F, J and M are single-year columns: row 3 gives them one year's budget (F3 reads the 2028 column of 'Children treated by country', J3 and M3 the 2027 column, all 541,258.92), and row 148 multiplies that one year's budget by row 139. The result, 290,651.82 a year, is not the tab's own figure for what MiracleFeet would spend without the grant, which is 252,613 in every year (row 3 of the intraorg tab, =B3 filled across). The year-by-year shares are in C5:G5 of that tab and are read by nothing; the two that match the at-scale columns are F5 and G5, both 46.7%, and 0.4667137864 x 541,258.92 is exactly 252,613. The note on Q139 says the Philippines programme 'would be maintained at its FY2023 level absent this grant', which is the per-year reading. Looked for an innocent explanation: the header on F1 says only 'Best guess cost-effectiveness (CE) at scale', and nothing says the at-scale case should carry the period average of the counterfactual share; the other period-dependent input of these columns, row 107, does switch to its last-year version ('Treatment of neglected cases'!$B$17 against $B$8 for B:E). Medium, not high, because the authors may have regarded a single typed-through share as good enough for a scenario column, and because the companion finding intraorg-funging-adjustment-p-b3-no-expansion-budget-omits-overhead changes both shares. The proposed references (G5 for F139, F5 for J139 and M139) match the year each column's budget is read from.",
+  "impact_check": "My own recalc.py run, with F139, J139 and M139 all set to ='Intraorg funging adjustment - P'!$G$5 (G5 and F5 hold the same value): F139 0.5369921988 -> 0.4667137864, F148 290651.8176 -> 252613, F191 9.394170463 -> 9.440844022 (+0.497%), I191 8.610798504 -> 8.631755031 (+0.243%), J191 13.01510598 -> 13.38725859 (+2.86%), M191 6.440717878 -> 6.22191117 (-3.4%). B191:E191, G191, H191, K191, L191, N191, O191 and Simple CEA!B22 unchanged. Small, as filed.",
+  "evidence": [
+    {
+      "cell": "Cost-effectiveness analysis (CE!F139",
+      "formula": "='Intraorg funging adjustment - P'!$H$5"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F148",
+      "formula": "=F139*F120"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F3",
+      "formula": "='Children treated by country'!F6"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!J3",
+      "formula": "='Children treated by country'!$E$6"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F107",
+      "formula": "='Treatment of neglected cases'!$B$17"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!G5",
+      "value": 0.4667137864
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!G3",
+      "value": 252613
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

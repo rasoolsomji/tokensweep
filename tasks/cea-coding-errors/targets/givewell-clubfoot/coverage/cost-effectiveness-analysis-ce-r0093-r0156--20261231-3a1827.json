@@ -1,0 +1,61 @@
+{
+  "unit": "cost-effectiveness-analysis-ce-r0093-r0156",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and the rows it reads above it (3 to 19, 66 to 91) and the rows that continue its block below it (157 to 196). Rows 93 to 115: recomputed the two adjustment factors and the results after them by hand for columns B, E, F and I; checked that the total columns E and I sum their own three countries (I97 and I113 sum F:H), that rows 98 and 114 divide by the total cost of row 14 in every column, and that E14 and I14 are consistent with the country columns. Row 107: followed both references into 'Treatment of neglected cases' and on into 'Children treated by country' rows 39 and 45, and added up the typed totals there against the three country rows for each year (all agree); the grant-period columns read the five-year ratio and the at-scale columns the last-year ratio. Rows 120 to 156: checked each scenario formula against the standard construction (what the government and the NGO would spend without the grant in each scenario), worked scenario 2 through algebraically to rows 177 and 182, checked that the probabilities in rows 133 to 135 sum to 1 in every column and that the typed probabilities and fractions repeat across the four cases as the notes on Q133, Q134 and Q139 describe. Ran whence.py on the typed 0.0056 (row 129), 0.00335 (row 73) and -0.03 (row 108): 0.0056 is the cited analysis's 0.005639 ('Value of counterfactual spendin'!B16 in sources/1tytvmV_32) rounded, 0.00335 is its 0.00335453 rounded. Listed every formula in other tabs that reads the main model: only Simple CEA!B17 and B18 read these rows (E93 and E109), and both land on the row their label names. Compared the formula and typed value of every cell in rows 3 to 196 of the main model with the two 'No' tabs (same rows) and the two sensitivity tabs (one row lower) by script: in the country and case columns the copies differ from the main model only in the rows the README names (row 10 B:E; rows 133 to 135 B:D; row 18 B:D; row 160), and otherwise only in how the total columns E and I are built. Then ran git pull, unit.py --leads and pick.py --existing.",
+  "not_checked": "The judgement inputs (rows 108, 133, 134, 139 C:D and their copies) beyond their notes and their consistency across columns. The whole-portfolio tab behind row 130 beyond reading how C5 and AP5 are built. Rows 157 to 196 were read to follow the block through but belong to the next unit, which has been audited.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!F139, Cost-effectiveness analysis (CE!J139, Cost-effectiveness analysis (CE!M139",
+      "suspicion": "The single-year at-scale columns take the five-year share of the Philippines budget that MiracleFeet would fund anyway.",
+      "why_dismissed": "Real, but already filed as cost-effectiveness-analysis-ce-f139-at-scale-reads-whole-period-share. I re-derived it and wrote a review instead of filing again; I knew of the finding before starting, and the review says so."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B130:O130",
+      "suspicion": "Row 130 values MiracleFeet's unrestricted dollars at the whole-portfolio cost-effectiveness for financial year 2023 ('Intraorg funging - Whole portfo'!C5, 7.26 times cash), while the same tab also works out the figure for 2023 to 2028 (AP5, 5.77 times cash), which nothing reads. The counterfactual spending in rows 148 and 170 falls in the grant years.",
+      "why_dismissed": "Not filed: the label on row 130 names no period and no note says which average was meant, so I cannot show the 2023 figure was unintended. For a person to judge: with B130:D130 reading AP5, E191 goes from 8.104560541 to 7.683017046 (-5.2%), B191 from 9.096766022 to 8.379395783 (-7.89%), C191 -2.63%, D191 -2.31%."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!F3:H4, Cost-effectiveness analysis (CE!J3:O4",
+      "suspicion": "The best-guess at-scale columns read column F (2028) of 'Children treated by country' and the optimistic and pessimistic columns read column E (2027), some with $ anchors and some without.",
+      "why_dismissed": "The 2028 column is the 2027 column by construction (the exit year copies the year before, as the note on P29 says), so the two always agree. Outside the unit's rows."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B138:O138, Cost-effectiveness analysis (CE!B140:O140, Cost-effectiveness analysis (CE!B125:O125",
+      "suspicion": "Mechanical leads: the scenario 1 and scenario 3 fractions and the upstream expenditure row are read by nothing.",
+      "why_dismissed": "Rows 144 and 150 have the fractions 1 and 0 built into their formulas (=sum(B120) and =-B121), as GiveWell's template does when a scenario is all or nothing; the rows are there to state the assumption. Row 125 is the template's display of the upstream cost."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B155:O155",
+      "suspicion": "Scenario 1 multiplies the NGO cost by the value per dollar of total cost (row 114, which divides by NGO plus government cost), so the programme the government would run is valued at 1/1.2 of the whole programme's value.",
+      "why_dismissed": "This is the template's accounting: every dollar of total cost carries the same value, and row 181 nets the same product off, leaving only the counterfactual value of the government's money (B144*B129). Worked through for all three scenarios; consistent."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B107:E107",
+      "suspicion": "One ratio of neglected to infant cases (the three countries together, 11.7%) is applied to each country, though the country ratios differ.",
+      "why_dismissed": "A stated simplification: the supporting tab computes one ratio for the grant and one at scale, and its headings say so."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B129:O129",
+      "suspicion": "Mechanical lead: 0.0056 is typed inside a formula, and other GiveWell models use 0.00507 for government spending.",
+      "why_dismissed": "0.0056 is the cited analysis's value for government health spending (0.005639, 'Value of counterfactual spendin'!B16 and B45), rounded; the 0.7% difference is rounding of an entered value."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!A117",
+      "suspicion": "The note on the leverage heading speaks of national governments, the Global Fund and pharmaceutical companies, none but the first of which appears in this model.",
+      "why_dismissed": "Template text describing GiveWell's general approach; it does not describe a cell."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Simple CEA!B19:B20",
+      "note": "An earlier auditor left open whether the two 'No' tabs differ from the main model only in the rows the README names, since a stray difference would pass into these two factors. A cell-by-cell comparison of rows 3 to 196 found no stray difference in the country and case columns: only row 10 (B:E) in the leveraging copy and rows 133 to 135 (B:D) in the funging copy, plus the differently built total columns E and I. Nothing further to do unless those tabs change."
+    }
+  ],
+  "feedback": "The unit's own formulas are clean; the one real slip in its rows was already on file. trace.py --brief on a 14-column, 64-row range prints one line for every empty cell, which buries the references; skipping empty cells would make it usable on a whole unit. A choice the instructions left to me: I wrote a review of a finding by my own model that I knew of before starting, because the finding's author asked the auditor of these rows to review it; the review says it is not a blind repeat find.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
