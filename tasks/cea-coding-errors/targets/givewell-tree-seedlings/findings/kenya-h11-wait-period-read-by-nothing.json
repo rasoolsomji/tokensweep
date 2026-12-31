@@ -1,0 +1,80 @@
+{
+  "id": "kenya-h11-wait-period-read-by-nothing",
+  "snapshot": "a534d086679b",
+  "unit": "kenya-r0001-r0043",
+  "category": "other",
+  "cells": [
+    "Kenya!H11:K11"
+  ],
+  "claim": "Kenya!H11, J11 and K11, 'Wait period between two harvests' (3.8, 3.85 and 5.4 years for firewood sold, firewood used at home and poles used at home), are typed inputs that no formula reads: rows 29, 31 and 32 credit the quantity in row 10 in every year from the start year in row 9, so the wait between harvests has no effect on any result, and no note says whether row 10 already allows for it.",
+  "evidence": [
+    {
+      "cell": "Kenya!H11",
+      "value": 3.8
+    },
+    {
+      "cell": "Kenya!J11",
+      "value": 3.85
+    },
+    {
+      "cell": "Kenya!K11",
+      "value": 5.4
+    },
+    {
+      "cell": "Kenya!H10",
+      "value": 66.7
+    },
+    {
+      "cell": "Kenya!J10",
+      "value": 58.1671
+    },
+    {
+      "cell": "Kenya!K10",
+      "value": 6.7126
+    },
+    {
+      "cell": "Kenya!H9",
+      "value": 4
+    },
+    {
+      "cell": "Kenya!J9",
+      "value": 4
+    },
+    {
+      "cell": "Kenya!K9",
+      "value": 5
+    },
+    {
+      "cell": "Kenya!M10",
+      "value": 95.9
+    },
+    {
+      "cell": "Kenya!N10",
+      "value": 12.9833
+    },
+    {
+      "cell": "Kenya!D29",
+      "formula": "=if(and(D$21>=$H$9,D$21<=$L$9),($H$8*$H$10), if(and(D$21>=$H$9,D$21>$L$9), ($P$8*$H$8*$H$10), 0))"
+    },
+    {
+      "cell": "Kenya!C31",
+      "formula": "=if(and(C$21>=$J$9,C$21<=$L$9),($J$8*$J$10), if(and(C$21>=$J$9,C$21>=$L$9), ($P$8*$J$8*$J$10), 0))"
+    },
+    {
+      "cell": "Kenya!C32",
+      "formula": "=if(and(C$21>=$K$9,C$21<=$L$9),($K$8*$K$10), if(and(C$21>=$K$9,C$21>=$L$9), ($P$8*$K$8*$K$10), 0))"
+    }
+  ],
+  "expected": "One of two things, which the workbook alone cannot decide. If the quantities in H10, J10 and K10 are per harvest, rows 29, 31 and 32 should divide them by the wait period in row 11 (or credit them only in harvest years). If they are already averages per year, as the row label 'Unit / Tree/Year' says, row 11 should be marked as information that the model does not use, or removed as in the other four country tabs.",
+  "proposed_fix": [],
+  "explanation": "What is certain. Row 11 exists only in the Kenya tab. trace.py shows H11, J11 and K11 as typed values read by 0 cells, and no formula in the workbook refers to row 11 of this tab. The rows that use the columns above them (29 'Ongoing Firewood - Sale', 31 'Ongoing Firewood- Self Use', 32 'Ongoing Poles - Self Use') multiply the share of trees in row 8 by the quantity in row 10 and credit the product in each of the years from row 9's start year to year 20. No cell note mentions the row; the only note on these inputs (B1) says the sheet is adapted from One Acre Fund's internal model, which is not published. The 2023 version of the workbook in sources/1GEQDO03Zt has the same cells.\n\nWhy it matters which reading is right. An input that says a product is harvested from a tree once every 3.8 to 5.4 years sits beside a quantity that the timeline credits every year. Three readings are possible. (A) Row 10 is already a yearly average (quantity per harvest divided by the wait), and row 11 is left over from the source model: the model is right. (B) Row 8 is the share of trees harvested in a given year and row 10 the quantity from a harvested tree: the model is right. (C) Row 8 is the share of trees put to this use and row 10 the quantity per harvest: rows 29, 31 and 32 overstate the ongoing products by the factor in row 11.\n\nWhat the workbook shows for (C). The start years in row 9 are the wait periods rounded (H9 = 4 against 3.8, J9 = 4 against 3.85, K9 = 5 against 5.4), so the first harvest comes one wait period after planting and the row was live in the source model's reasoning. If row 10 were a yearly average, one harvest would be 66.7 x 3.8 = 253 sticks sold or 58.1671 x 3.85 = 224 sticks used, while a whole tree felled for firewood in the same year 4 gives 95.9 sticks (M10); and 6.7126 x 5.4 = 36 poles per harvest against 12.9833 poles from a whole tree (N10). Read per harvest, the figures (66.7 and 58.2 sticks, 6.7 poles) are below the whole-tree figures, as one would expect from pruning. Per tree used, Kenya's firewood is worth 66.7 x 0.0745 = 4.97 dollars a year sold and 4.34 used, against 0.82 to 1.98 dollars in the other four tabs (Rwanda 20.09 x 0.0984, Burundi 0.896587 x 0.9153, Malawi 3.5 x 0.2865, Ethiopia 8.2 x 0.1002); divided by the wait it would be 1.31 and 1.13. Kenya's row 8 label also lacks the words 'in a given year' that the other four tabs have.\n\nWhat it shows against (C). The row label says 'Unit / Tree/Year' and the header above H:K says 'Annual Ongoing Value Sources', the same words as in the tabs that have no wait period. Under (B) the shares are roughly what a rotation would give: 1/3.85 = 26% of trees a year against J8 = 32%. Kenya's prices are higher than the other countries', and firewood per used tree as a fraction of the price a trader pays for the whole tree is 0.27 a year in Kenya, close to Rwanda (0.21) and Burundi (0.28); divided by the wait it would be 0.07, close to Ethiopia (0.09) and Malawi (0.12). So the comparison with the sister tabs does not decide it.\n\nI am filing the part that is certain: a typed input on harvest frequency is wired to nothing in a block where it would change the main result by a large factor if it applied, and nothing in the workbook tells a reader which is the case. One Acre Fund's Kenya model, or the survey question behind the 66.7 sticks, would settle it. The same point was left as a handoff by the audit of Summary Tables (not filed there); I tested it as part of the audit of this unit and add the row 9, whole-tree and price-ratio comparisons.",
+  "impact": {
+    "size": "unknown",
+    "basis": "As the workbook stands the row changes nothing: recalc.py with Kenya!H11, J11 and K11 all set to 1 leaves Kenya!C66 (0.1464584492), Cost-effectiveness analysis!B132 (8.247146687) and Updated VOI!B44 (17.83825255) unchanged. If row 10 is already per year, no number is wrong and the size is none. If row 10 is per harvest, recalc.py with rows 29, 31 and 32 dividing by row 11 (for example C29:W29 with $H$8*$H$10/$H$11 in both branches; row 30 is left alone because column I is empty) gives: Kenya!C66 0.1464584492 -> 0.03036669999, Kenya!C67 0.1234257964 -> 0.03257511747, Cost-effectiveness analysis!B132 8.247146687 -> 2.302684046 (-72.1%), C132 8.293197517 -> 2.312232226, D132 7.067762752 -> 2.41576577, Cost-effectiveness analysis at !B132 9.089286182 -> 2.477293278 (-72.7%), Updated VOI!B44 17.83825255 -> 8.487801101 (-52.4%), Updated VOI!B51 9.919126274 -> 5.243900551 (-47.1%). The workbook cannot show which reading holds, so the size is unknown."
+  },
+  "confidence": "low",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
