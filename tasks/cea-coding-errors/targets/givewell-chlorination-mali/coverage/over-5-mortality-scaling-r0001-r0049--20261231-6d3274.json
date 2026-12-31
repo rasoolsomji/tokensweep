@@ -1,0 +1,57 @@
+{
+  "unit": "over-5-mortality-scaling-r0001-r0049",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row of the unit. Rows 4 to 7 and 10 to 13: checked each of the 24 direct references against the pasted table by its Condition, Age and Location cells (the mechanical leads list them): every cell reads enteric or all-cause deaths for its own country and age band, year 2022, both sexes, numbers. Rows 8 and 14: the sums take in the four age bands once. Cross-check that the bands are the whole of 'over 5': for each country, the under-5 deaths in 'Water-linked mortality' rows 55 to 60 plus this tab's over-5 totals equal the all-ages totals in its rows 39 to 44, for all causes and for enteric infections, to every printed digit (for Mali 100,525.44 + 95,622.06 = 196,147.50 and 6,706.66 + 6,435.50 = 13,142.16). Row 16: each column divides its own country's under-5 enteric deaths by its under-5 deaths from all causes, both 2022. Rows 17, 18, 20 and 21 recompute by hand and with recalc.py. Readers: listed every formula in the workbook that reads this tab. 'Uduma CEA'!F21:I21 read row 20 for Mali (F and G), Burkina Faso and Cote d'Ivoire; 'Baseline mortality'!B38:D38 read row 21 for the same three; 'Internal validity adjustments'!C27:E27 read row 16 under the headers Uduma Mali, Burkina Faso, Cote d'Ivoire. Followed row 21 through 'Baseline mortality' rows 35 to 42 into 'Uduma CEA' row 48, to check that deaths at ages 5 to 14 are not counted twice: they are used only for the income effect in rows 48 to 52, while deaths averted over 5 come from row 25. Compared the typed 5-14 mortality rates in 'Baseline mortality'!B30:B32 with this tab's 5-14 deaths: the implied 2022 populations are 2.3% to 3.6% above the 2021 populations beside them, as expected. Compared the tab with 'Over-5 mortality scaling factor' in givewell-water-quality-2025 and 'Adult mortality scaling factor' in the 2022 model: those type percentages by age band and take a weighted average; this one works from deaths, which is the same quantity. Ran whence.py on I26:I49: no source workbook holds these figures (they come from an IHME query), so they were checked only for internal consistency as above. Then git pull, unit.py --leads and pick.py --existing: no leads or findings on these rows or on the cells that read them.",
+  "not_checked": "The 24 pasted GBD figures against IHME's tool, which is a web page and not in sources/. The lower and upper bounds in columns J and K, which nothing reads. 'Baseline mortality' and 'Internal validity adjustments' beyond the rows that read this unit.",
+  "findings": [
+    "internal-validity-adjustments-b27-note-cites-gbd-2019"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Over-5 mortality scaling!B4:D7, Over-5 mortality scaling!B10:D13",
+      "suspicion": "Mechanical lead: 24 direct references whose row labels do not match.",
+      "why_dismissed": "Each lands on the pasted row for the right cause, age band and country; the labels differ only because one is a sentence and the other a table row."
+    },
+    {
+      "cells": "Over-5 mortality scaling!H26:K49",
+      "suspicion": "Mechanical lead: the year and the lower and upper bounds are read by nothing.",
+      "why_dismissed": "They are part of the pasted download; the model uses the central values only."
+    },
+    {
+      "cells": "Over-5 mortality scaling!B16:D16",
+      "suspicion": "The denominator of the scaling factor is the GBD 2021 under-5 enteric share alone (6.7% for Mali), while the external validity adjustment that multiplies the same over-5 effect ('Uduma CEA' row 23) rests on a blend of three sources ('Water-linked mortality'!B13, 9.5% for Mali). Taken together the over-5 effect is scaled by the blended under-5 share times the ratio of two GBD shares, not by the over-5 share alone.",
+      "why_dismissed": "A choice of method, not a slip: the ratio in rows 20 and 21 compares like with like (one source, one year, both age groups), and the other two sources in the blend (GBD 2019 as pasted, IGME) do not give the over-5 age bands this tab needs. For information, dividing by the blended share instead would lower the over-5 scaling factor for Mali from 1.01 to 0.71."
+    },
+    {
+      "cells": "Over-5 mortality scaling!B20, Over-5 mortality scaling!B21:D21",
+      "suspicion": "Implausible values: Mali's over-5 scaling factor is above 1 (1.01) and the 5-14 factors are 1.5 to 2.5, so the model gives children aged 5 to 14 a larger percentage mortality reduction than under-5s (17.5% against 8.9% for Mali).",
+      "why_dismissed": "The figures follow from the pasted data (enteric infections are 16.6% of deaths at ages 5 to 14 in Mali against 6.7% under 5) and the formulas are right. Whether a factor above 1 should be capped is a judgement. The 5-14 figure reaches the result only through the income effect in 'Uduma CEA' rows 48 to 52, where it is halved for the country columns."
+    },
+    {
+      "cells": "Baseline mortality!B41:D41",
+      "suspicion": "The 5-14 mortality reduction leaves out the plausibility cap adjustment that 'Uduma CEA' row 25 applies to over-5 deaths (row 24).",
+      "why_dismissed": "Row 24 is 1 in every Uduma column, because no cap is entered for the Uduma countries ('Uduma CEA'!F11:I11 are empty), so nothing differs; and the cap inputs for this model do not exist. Outside my unit; noted for whoever audits those rows."
+    },
+    {
+      "cells": "Uduma CEA!B21",
+      "suspicion": "The note names the tab 'Over-5 mortality scaling factor' and speaks of mortality 'attributed to diarrhea'; the tab is called 'Over-5 mortality scaling' and uses enteric infections.",
+      "why_dismissed": "Wording carried from the earlier model; a reader finds the tab. Too slight to file."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Baseline mortality!B30:B32",
+      "note": "The 5-14 mortality rates are typed inside formulas (=SUM(118.55/100000) and so on) with no source note. They agree with the 2022 deaths pasted in 'Over-5 mortality scaling'!I46, I38 and I42 divided by a 2022 population 2% to 4% above the 2021 one in column C, so they look right, but I did not check them against GBD."
+    },
+    {
+      "cells": "Baseline mortality!B39:D39",
+      "note": "The 5-14 mortality reduction uses the over-5 internal validity adjustment ('Uduma CEA'!G22:I22), which halves the Mills-Reincke share for everyone over 5. Seen while following row 21 of my unit; consistent with the labels, not examined further."
+    }
+  ],
+  "feedback": "For a tab that is mostly a pasted table with direct references into it, the 'row labels do not match' lead fired on all 24 references, each of which was right; comparing the reference's row label with the reading row's column header (country) and the age band named in its label would have confirmed them mechanically. A choice the instructions left to me: I filed a stale source note that sits one tab away from my unit, on a row that reads it, under my own unit id, as TASK.md step 6 allows.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
