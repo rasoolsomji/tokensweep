@@ -1,0 +1,63 @@
+{
+  "unit": "cea-3-cash-r0069-r0133",
+  "snapshot": "d2c8272ddb8f",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and traced each column B formula. Rows 73 to 91: B73 reads B39, the DALYs of one average New Zealand health grant spent on cash (B35 = 'NZ Health Funding'!B353, which I checked is the average of all 351 typed grants in B2:B352, divided by the typed $836 per DALY); B87 reads the fixed costs in B25 (the reach rows 80 to 88 are unfilled, so the variable term is zero); B90 and B91 recompute by hand (5.4016 and 185.13). Rows 95 to 102: recomputed B100 (34.31), B101 (0.0396) and B102 (0.23168) and compared the formula of row 101 with the unmodified template row in aim-kangaroo-care and aim-smallholder-loans, which is the same. Rows 104 to 107: checked that the comparison grant in B105 (2,119,264) is row 251 of 'NZ Health Funding' with the link the source cell gives, that the $1,974 in B106 is the figure quoted in its own description, and that B107 recomputes (1073.59). Rows 112 and 113: recomputed B113 by hand (494,896.15 / (2,673.25 - 1,073.59) / (0.2 x 0.9604) = 1,610.66) and checked that both sides of the subtraction are in DALYs. Compared rows 69 to 133 with the same blocks of CEA 1 (rows 96 to 142) and CEA 2 (rows 87 to 141) label by label and formula by formula: the New Zealand block of the health tab is identical apart from the cost row it reads and the probability of success. Listed every cell in columns F to K of the unit's rows. Rows 117 to 133 are the unfilled timing section (no discount rate, no period years); read the formulas and compared them with the template. Then pulled, ran unit.py --leads and pick.py --existing, and tested the one lead on these rows.",
+  "not_checked": "No typed figure was checked against the page it cites (the d-portal grant record, the GiveWell water page behind the $1,974, the $836 per DALY for cash in row 36 above the unit): none is in sources/. The optional uncertainty columns I to L were read but not audited as a model. Rows 117 to 133 return #DIV/0! because their inputs are empty, so their formulas were read and not exercised.",
+  "findings": [
+    "cea-3-cash-b95-success-chance-not-adjusted"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA 3 - Cash!K49, CEA 3 - Cash!K73, CEA 3 - Cash!K89",
+      "suspicion": "In the uncertainty column, K49 is =K35, so K53 and K73 hold the grant in dollars (2,234,840) under a DALY label, and K89 is =K$73*K88 where B89 is =B$73.",
+      "why_dismissed": "The column was never brought into line with column B after the authors replaced the per-person rows; K88 is 0, so K89 and K90 are 0, and no result reads columns I to L (the README says so). A displayed number in an unused optional section is not worth a finding."
+    },
+    {
+      "cells": "CEA 3 - Cash!B105, CEA 3 - Cash!B35",
+      "suspicion": "The new programme is valued for the average grant (2,234,840) but the displaced grant is 2,119,264, so 5.5% more money goes in than is taken out.",
+      "why_dismissed": "The model's stated design: row 104 says a real grant 'of similar size' is used, and all three tabs do the same. For information, with the displaced grant scaled to the same amount B113 would be 1,671.85 (+3.8%, recalc.py with B105 = 2234839.655)."
+    },
+    {
+      "cells": "CEA 3 - Cash!B101, CEA 3 - Cash!B113",
+      "suspicion": "The result multiplies by one minus the chance that the change happens anyway within B96 years, where B96 is the last year the charity runs if unsuccessful (2); the row is labelled 'in case useful' in the template.",
+      "why_dismissed": "The same in all three tabs, and the template's own row is built on B96. The authors stop at interim result 2 and chose this row as their counterfactual adjustment; a modelling choice."
+    },
+    {
+      "cells": "CEA 3 - Cash!B87",
+      "suspicion": "The cost 'per year, at scale' is the first-year fixed cost plus the one-off policy cost (B12 + B14), not the ongoing 280,000 in B13, and it is set against the DALYs of one grant.",
+      "why_dismissed": "The same construction in the education and health tabs (which add the study-trip cost, already filed as cea-3-cash-b25-omits-study-trip-cost for this tab). The model treats the campaign as a one-off and says it does not work per person."
+    },
+    {
+      "cells": "CEA 3 - Cash!B109",
+      "suspicion": "Mechanical lead: an entered number that no formula reads.",
+      "why_dismissed": "The authors' own note beside it says the line has not been integrated into the calculations; it is 0."
+    },
+    {
+      "cells": "CEA 3 - Cash!B125:B133",
+      "suspicion": "The timing section returns #DIV/0!.",
+      "why_dismissed": "Unfilled on purpose (A118 says so; the stale wording of A118 is already filed). The template's known slips in this section are latent here and are not refiled, under this session's rule for template slips."
+    },
+    {
+      "cells": "CEA 3 - Cash!B96",
+      "suspicion": "Last year the charity runs if unsuccessful is 2 where the template suggests 4.",
+      "why_dismissed": "A judgement input, equal in all three tabs."
+    },
+    {
+      "cells": "CEA 3 - Cash!C70, CEA 3 - Cash!C82, CEA 3 - Cash!C85",
+      "suspicion": "The unit cells end in a stray double quote (\"DALY/[person]/year\"\").",
+      "why_dismissed": "A template formula with one quote mark too many, in rows the model does not use; formatting."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA 1 - Education best buys!D105, CEA 2 - Health best buys!D108",
+      "note": "The two descriptions of the same downward adjustment give different years, '[downward adjustment in 2026]' in the education tab and '[Downward adjustment in 2025]' in the health tab. Seen while comparing the three tabs for the finding on CEA 3!B95; not tested, and the workbook gives no way to tell which year is meant."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the lead on B95 had been left unfiled by two earlier audits because the difference could not be shown to be unintended. I filed it, at medium confidence, because TASK.md counts an entered value that contradicts the same quantity elsewhere in the workbook and the copy history of the tab explains the difference; the finding states the innocent reading in full. If maintainers hold that a judgement input which agrees with its own description is out of scope whatever its sister tabs say, it should be dropped.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
