@@ -1,0 +1,58 @@
+{
+  "unit": "effect-size-zm-r0001-r0041",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit with its notes, and rows 42 to 86 of the same tab, which the unit reads. Ran trace.py --brief over B2:C41: every reference stays in its own district column or is fixed to column B on purpose (the three typed adjustments in B6:B8, and the single trial column $B75:$B79). Row by row: rows 2, 5 and 9 form the chain weighted average of raw per-visit effects (row 56) times the three adjustments; the weighted sum of rows 20 to 25 with the weights in rows 50 to 55 equals row 9, so every per-visit effect carries all three adjustments (the slip filed on the sister tab, one term without an adjustment, is not repeated here). Rows 13 to 18 copy rows 36 to 41 visit for visit; rows 20 to 25 read rows 43 to 48 visit for visit; rows 27 to 32 add the same visit's rows. Rows 36 to 41: BCG reads row 20 of 'Baseline vaccination coverage i', the three Penta rows average the PCV, DTP and HiB rows for doses 1, 2 and 3 (rows 21 to 29, all equal), measles reads rows 32 and 33, all in the ZM-enrolled block that the note on A35 calls for; each backs out the trial's percentage decrease in unvaccinated for its own visit (rows 75 to 79) with the algebra baseline = (observed - e)/(1 - e). Typed values B6:B8 (1.2, 0.95, 0.9) are marked 'Guess'; whence.py finds only chance matches in unrelated rows; their notes compare them with the sister tab and the comparison holds (0.95 against 0.85 for implementation at scale, 0.9 against 0.99 for internal validity). Compared the block in rows 11 to 32 with rows 49 to 70 of 'Effect size - mCCTs', which has the same layout. Followed the results out: 'CEA Main'!B24:C24 reads row 2; 'CEA Main'!B48:C48 and LeverageFunging!B12:C14 read the plain average of rows 20 to 25, as the note on 'CEA Main'!D48 says costs should; LeverageFunging!B12 equals B19+B13+B14; 'Simple CEA'!G13:H14 and G49, K49 restate 'CEA Main' rows 24 to 26 (see handoffs). Tested the two points left for these rows by the audit of rows 42 to 86: the heading in A26 (filed) and the back-out of the baseline (first dismissed lead, with my own recalc.py run). Then ran git pull, unit.py --leads and pick.py --existing on 'Effect size - ZM'!A1:G90 and on 'Simple CEA'!G13:H14: no finding on file for either.",
+  "not_checked": "The trial figures typed in rows 60 to 72 belong to the other unit of this tab and were not rechecked. The coverage figures behind 'Baseline vaccination coverage i' rows 20 to 33 were not checked against IRD's workbook: they belong to that tab's units. The judgement values in B6:B8 cannot be checked against anything. The 2021 model in sources/1VGE6PqqxZ has no ZM effect tab, so there is no earlier version of these rows to compare with. 'Simple CEA' and LeverageFunging were read only where they take this unit's results.",
+  "findings": [
+    "effect-size-zm-a26-heading-says-with-incentives"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effect size - ZM!B13:C18, Effect size - ZM!B27:C32, Effect size - ZM!B37:C41",
+      "suspicion": "Handed over by the audit of rows 42 to 86. The baseline without ZM (rows 37 to 41) is backed out of observed coverage with the raw trial effect in $B75:$B79, but the effect added back in rows 20 to 25 is that effect times 1.2 * 0.95 * 0.9 = 1.026. So the implied coverage with ZM in rows 27 to 32 is a little above the observed coverage that the note on A35 says already includes ZM (Penta-1, high coverage: B28 0.8439482116 against 0.843302 observed; Measles 2, low coverage: C32 0.07974708543 against 0.078027).",
+      "why_dismissed": "Tested and still not shown to be unintended. For: the note on A35 says observed coverage 'includes the effect of ZM', and the ZM the model credits is the adjusted effect. Against: the check columns F43:G48 beside the raw effects test exactly the unadjusted back-out and return observed coverage to every digit, so the authors verified the version they built; the heading of row 35 is 'Baseline (without SMS)', and the raw trial effect is the SMS effect; the template applies the adjustments after the implied effect on both effect size tabs; and the difference is second order (the per-visit effect changes by the factor (1 - e)/(1 - 1.026e), about 1.004 for Penta-1). My recalc.py run with rows 37 to 41 backing out e*B$6*B$7*B$8: rows 28 to 32 then equal observed coverage, 'Effect size - ZM'!B2 0.03109990004 -> 0.03124641558 (+0.471%), C2 0.03945898105 -> 0.03964712385 (+0.477%), 'CEA Main'!C68 9.264793619 -> 9.280037726 (+0.165%), C88 4461.8954 -> 4454.369954 (-0.169%), C77 11.98477005 -> 12.00299838 (+0.152%). A modelling approximation as far as the workbook can show; left for a person."
+    },
+    {
+      "cells": "Effect size - ZM!B2:C2, Effect size - ZM!B5:C5",
+      "suspicion": "Mechanical lead: direct references whose row labels differ (row 2 reads row 9, row 5 reads row 56).",
+      "why_dismissed": "Row 2 is the tab's result line and row 9 the adjusted effect it restates (D2: 'See calculation below'); row 5 is the 'Implied effect' and row 56 its weighted average over visits (D5: 'See referenced cells'). Both read the right row."
+    },
+    {
+      "cells": "Effect size - ZM!B27:C32",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads. On the sister tab the matching rows are read ('Costs'!C13 averages 'Effect size - mCCTs'!C65:C70), so a reader might have been meant here too.",
+      "why_dismissed": "Costs!C13 is the share of visits completed, used to cost the incentives paid, and incentives are paid in the mCCTs model only; nothing in the cost rows needs coverage with ZM alone. The rows here are an illustration left from the shared layout. Their heading is the subject of the finding."
+    },
+    {
+      "cells": "Effect size - ZM!A4, Effect size - ZM!A34",
+      "suspicion": "Headings say 'Benchmark 1' on a tab with a single benchmark, like the heading in A26 a remnant of the sister tab's layout.",
+      "why_dismissed": "Untidy but not wrong about any number: the rest of the heading describes this tab's method correctly. Not filed."
+    },
+    {
+      "cells": "Effect size - ZM!B36:C36",
+      "suspicion": "BCG baseline copies observed coverage without backing anything out, unlike rows 37 to 41.",
+      "why_dismissed": "The note on A36 says so and why: the effect of reminders on BCG is set to zero."
+    },
+    {
+      "cells": "Effect size - ZM!B36:C41",
+      "suspicion": "This tab takes its baseline from the ZM-enrolled coverage block (rows 20 to 33 of the baseline tab) while 'Effect size - mCCTs' rows 74 to 79 take theirs from the all-infants block (rows 4 to 17) times the phone adjustment.",
+      "why_dismissed": "Stated choice: the note on A35 says only those enrolled in ZM are used here, because only they are affected by reminders. Not a slip."
+    },
+    {
+      "cells": "Effect size - ZM!C6:C8",
+      "suspicion": "Column C holds formulas (=$B6 and so on) beside typed values in column B.",
+      "why_dismissed": "One set of adjustments for both district groups, typed once; the anchoring is right."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Simple CEA!G13:G14",
+      "note": "For whoever audits Simple CEA rows 1 to 52. In the high coverage column, G13 ('due to SMS reminders') is ='CEA Main'!B26 and G14 ('due to mCCTs') is ='CEA Main'!B27, while the low coverage column reads rows 24 and 25 (H13 ='CEA Main'!C24, H14 ='CEA Main'!C25). Row 26 of CEA Main is the total for ZM and mCCTs and row 27 is an empty spacer row, so G14 shows blank. I did not file it, because it is not clearly a mistake that matters: today B26 equals B24 (0.03109990004; the incentive in column B is 0), nothing reads G14, and G15 is =G13*G8 (not (G13+G14)*G8 as in column H), so reading the total in G13 is what keeps the simple restatement equal to the model. recalc.py with 'CEA Main'!B6 set to 0.9060955519: as built, 'Simple CEA'!F38 and 'CEA Main'!C68 both go 9.264793619 -> 8.498813545; with G13 and G14 pointed at B24 and B25 and G15 left alone, F38 would go to 7.019914263 and no longer match. So the only sure oddity is G14 pointing at an empty cell (and G13's label saying SMS reminders over a cell that reads the total). Left for that unit's auditor to judge with the rest of the tab."
+    }
+  ],
+  "feedback": "No command was refused. Choices the instructions left to me: (1) the heading in A26 misdescribes rows that nothing reads; I filed it as a label-mismatch with impact none, since the sister tab shows a different figure under the identical heading and the authors would surely reword it, and did not file the 'Benchmark 1' wording. (2) The back-out of the baseline with the unadjusted effect was handed to me untested; after testing I still cannot show it unintended and left it as a dismissed lead with figures. (3) 'Simple CEA'!G13:G14 is outside my unit and its repair is not clean, so it is a handoff, not a finding. A remark on the tools: recalc.py takes a --set whose formula begins with a quoted tab name (\"Simple CEA!G13=='CEA Main'!B24\") only when the whole argument is in double quotes, which is the opposite of the advice to put cell addresses in single quotes; a line in TASK.md on this case would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
