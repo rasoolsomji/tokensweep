@@ -1,0 +1,44 @@
+{
+  "id": "cost-effectiveness-analysis-at-b40-divides-by-donation",
+  "snapshot": "a534d086679b",
+  "unit": "cost-effectiveness-analysis-at-r0059-r0110",
+  "category": "wrong-reference",
+  "cells": [
+    "Cost-effectiveness analysis at !B40:F40",
+    "Cost-effectiveness analysis!B40:P40"
+  ],
+  "claim": "Row 40, the value per dollar that rows 87 to 99 use to value changes in any actor's spending on the programme, divides the programme's total value (row 39) by the donation in row 6 and not by total expenditure of all actors (row 49), while rows 123 to 125 credit philanthropic spending with its row 46:47 share of row 49; the two agree only while rows 47 and 48 are 0, as they are today.",
+  "evidence": [
+    {"cell": "Cost-effectiveness analysis at !A40", "value": "Units of value generated per dollar spent, before accounting for leverage/funging"},
+    {"cell": "Cost-effectiveness analysis at !B40", "formula": "=B39/B6"},
+    {"cell": "Cost-effectiveness analysis at !A6", "value": "Arbitrary donation size"},
+    {"cell": "Cost-effectiveness analysis at !A49", "value": "Total expenditure"},
+    {"cell": "Cost-effectiveness analysis at !B49", "formula": "=sum(B46:B48)"},
+    {"cell": "Cost-effectiveness analysis at !B47", "value": 0},
+    {"cell": "Cost-effectiveness analysis at !B48", "value": 0},
+    {"cell": "Cost-effectiveness analysis at !B88", "formula": "=B72*B$40"},
+    {"cell": "Cost-effectiveness analysis at !B92", "formula": "=B76*B$40"},
+    {"cell": "Cost-effectiveness analysis at !B99", "formula": "=B83*B$40"},
+    {"cell": "Cost-effectiveness analysis at !B123", "formula": "=(sum(B$46:B$47)/B$49)*B$39-B118"},
+    {"cell": "Cost-effectiveness analysis at !B123", "value": 270},
+    {"cell": "Cost-effectiveness analysis at !B124", "value": 1670},
+    {"cell": "Cost-effectiveness analysis!B40", "formula": "=B39/B6"},
+    {"source": "1tytvmV_32", "cell": "Helen Keller International!B108", "formula": "=B107/B16"},
+    {"source": "1tytvmV_32", "cell": "Helen Keller International!A16", "value": "Total amount spent on hypothetical program by all contributors"}
+  ],
+  "expected": "Row 40 should divide row 39 by total expenditure by all actors, =B39/B49, in both analysis tabs, as GiveWell's 2022 cost-effectiveness analysis does in the block this one was adapted from.",
+  "proposed_fix": [
+    {"cell": "Cost-effectiveness analysis at !B40:F40", "formula": "=B39/B49"},
+    {"cell": "Cost-effectiveness analysis!B40:P40", "formula": "=B39/B49"}
+  ],
+  "explanation": "Row 40 is read only by rows 87 to 99, which multiply a change in dollars spent on the programme by the government or by other philanthropic actors by B40 to get the value that change produces. Rows 123 to 125 then give philanthropic spending its share of the programme's value, (sum(B46:B47)/B49)*B39, less those changes. That construction treats row 39 as the value produced by everything spent on the programme (row 49), so the value of one dollar of anyone's spending is B39/B49. B40 divides by B6, the donation, which row 46 copies as the NGO's expenditure. Today rows 47 (other philanthropic actors) and 48 (domestic government) are typed 0 in every column of both tabs, so B49 equals B6 and nothing is wrong in the numbers. If either is given a value, the two halves of the adjustment stop agreeing, and an identity of the block fails: in scenarios 1 and 2 another funder replaces the philanthropic spending in full (rows 65 and 66 are 100%), the programme happens anyway, and the donation is worth exactly what the replacing funder would otherwise have done with the money, 100,000 x 0.0027 = 270 and 100,000 x 0.0167 = 1,670, whatever the programme is worth. With a government cost of 20,000 in B48 the tab gives -278 and 1,122 instead (it values the replacing funder's 100,000 dollars at the whole programme's value, including the part the government pays for, while crediting the donation with five sixths of it), and in scenario 3 it credits the donation with 3,343 units, more than the programme's whole value of 3,288 less the 54 the government's 20,000 would have produced elsewhere. With =B39/B49 the identity holds (270, 1,670) and scenario 3 gives 3,288 - 54 = 3,234. What I checked to rule out intent: the label of row 40 says 'per dollar spent', not per dollar donated; row 41 and row 132, which are per dollar donated, do not read row 40; GiveWell's 2022 cost-effectiveness analysis, which this block's notes cite and whose Helen Keller International tab has the same row layout (other philanthropic actors, government financial, government in-kind, under each scenario), divides total value by 'Total amount spent on hypothetical program by all contributors'. The slip matches two findings already on file for GiveWell models with the same three-scenario block, leverage-and-funging-b14-divides-by-taimaka-cost (givewell-malnutrition-taimaka) and leverage-and-funging-b20-divides-by-concern-cost (givewell-concern-somalia), where other actors' spending is not zero and the result is wrong today. I noticed the denominator while tracing the references of rows 87 to 99 and before I had read those findings, but the pattern is theirs, so this is not an independent discovery of a new kind of slip. Rows 47 and 48 are entered inputs of the expenditure block, which the authors would fill in if they learned of government or other donors' costs for the programme; that is why I file this as latent and not as nothing. The 2023 version of the workbook in sources/1GEQDO03Zt has the same formula.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: recalc.py with row 40 set to =B39/B49 in both tabs leaves 'Cost-effectiveness analysis at '!B132:F132, 'Cost-effectiveness analysis'!B132:P132, Updated VOI!B44 and B51 unchanged, because B49 = B6 in every column. With 'Cost-effectiveness analysis at '!B48 = 20000 and the workbook as it stands: B123 270 -> -277.9237002, B124 1670 -> 1122.0763, B125 3287.542201 -> 3343.126941, B126 3044.910871 -> 3009.969345, B132 9.089286182 -> 8.98498312, Updated VOI!B44 17.83825255 -> 17.69075077. Same input with B40:F40 set to =B39/B49: B123 270, B124 1670, B125 3233.542201, B126 2999.010871, B132 8.952271257, Updated VOI!B44 17.64449078. So the answer with a government cost of 20,000 would be 0.37% too high in B132 and the scenario rows would be wrong by far more (B123 negative where it must be 270). On the current-costs tab with 'Cost-effectiveness analysis'!B48 = 20000: B123 -222.6066942, B124 1177.393306, B132 8.139541117 as it stands; 270, 1670 and 8.110131762 with B40:P40 set to =B39/B49. With 20,000 in B47 (other philanthropic actors) instead, on the at-scale tab: B123 -333.5084403 and B124 1346.49156 as it stands; 324 and 2004 (120,000 dollars of replaced spending at 0.0027 and 0.0167) with the correction."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

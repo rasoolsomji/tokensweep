@@ -1,0 +1,62 @@
+{
+  "unit": "cost-effectiveness-analysis-at-r0059-r0110",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "Every row of the unit, in order, from unit.py: the 100 formula cells are 20 rows of one pattern each across B:F, and every typed row holds one value across B:F. Row 62: one minus rows 60 and 61. Rows 72 and 76: upstream spending sum(B46:B47) times the fraction in row 65 or 66 of the same scenario. Rows 81 and 83: minus rows 47 and 48. Rows 87 to 99: each reads the row 16 above it (71 to 73, 76 to 78, 81 to 83) times B$40. Rows 103 to 110 (and 113 to 115 below the unit): each reads the same nine rows, the other-philanthropic rows times B$57 and the two government rows times B$56, with the minus sign once. trace.py --brief on rows 62, 72, 76, 81 and 83: every cell reads its own column; no reference leaves the tab, so no country can read another's tab or cost column in these rows. Compared rows 59 to 133 of each column with the first-scenario column of the same country in 'Cost-effectiveness analysis' (B with B, C with E, D with H, E with K, F with N) using compare.py and rows.py: formulas and typed values are identical and only the values that follow from row 39 differ, as the tab's name implies. Compared the block with the tabs it descends from in sources/1tytvmV_32 (Helen Keller International rows 105 to 247, Malaria Consortium rows 186 to 254, New Incentives rows 266 to 356) and with the same three-scenario block in targets/givewell-malnutrition-taimaka: same construction row for row, except the denominator of row 40 (filed). Typed values: 0, 0.15 and the fractions in rows 65 to 67 are the same in all 20 columns of the two tabs; whence.py on B60:F61; the note on A61 cites sources/1yWneQFeOr 'loosely', which holds per-country probabilities of 0 to 0.3 for malaria programmes, so 0.15 is a judgement. Downstream: read rows 112 to 133 (rows 118 to 120 sum the three programme rows and three counterfactual rows of their own scenario; rows 123 to 125 subtract the matching row; row 126 pairs rows 123:125 with rows 60:62 in the same order); checked by hand that B126 = 0.15 x 1670 + 0.85 x 3287.54. 'Program costs and room for more'!B3:B5 read B132, C132 and D132 of this tab (Kenya, Burundi, Rwanda, matching A3:A5), and C3, C4, C5 read funding rows 16, 18 and 17 (Kenya, Burundi, Rwanda); nothing reads the current-costs tab's results; Updated VOI reads only that summary. recalc.py for the finding and for the leads below. Then git pull, unit.py --leads (no leads, no findings on these rows), a search of every coverage record's handoffs for this tab (none), and pick.py --existing on the finding's cells and on B59:F133 (nothing filed).",
+  "not_checked": "The judgement values themselves (0%, 15%, the 100% fractions) beyond consistency across columns and with their notes. Rows 112 to 133 were read as readers of this unit, not audited row by row; they are the next unit. The current-costs tab's rows 59 to 110 were compared with this tab's, not audited separately. I did not re-examine 'Updated VOI' beyond checking which cells of the summary table it reads.",
+  "findings": [
+    "cost-effectiveness-analysis-at-b40-divides-by-donation"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Cost-effectiveness analysis at !B67:F67",
+      "suspicion": "Mechanical lead: the scenario 3 fraction (0%) is read by nothing, while rows 65 and 66 are read by rows 72 and 76.",
+      "why_dismissed": "By definition nothing of the programme happens in scenario 3, and rows 81 and 83 release the other actors' whole spending directly. The same row is unread in the template (Helen Keller International row 151 in sources/1tytvmV_32, 'Leverage and funging'!B37 in givewell-malnutrition-taimaka)."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !A69",
+      "suspicion": "The headings of rows 69 and 85 say 'funding spent on Community Health Program' in a model of a tree seedlings programme: a label carried over from the model this block was copied from. The same two labels are in 'Cost-effectiveness analysis'!A69 and A85.",
+      "why_dismissed": "Not filed: the target's README already records it, the rows hold what they would hold under the right name, and the earlier audit of rows 1 to 57 treated the template wording in the notes on A43 and A52 the same way. A person may still want to correct the two labels on each tab."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !A65",
+      "suspicion": "The note on A65 says the government would 'partially cover the intervention' while B65:F65 are 100% and the note on A60 says 'fully cover'. Notes on A62, A67 and A80 speak of leveraging government costs and the Global Fund's costs, and there are none (rows 47 and 48 are 0).",
+      "why_dismissed": "Template notes. The value cannot be shown stale from the workbook, and it cannot reach a result while row 60 is 0%: recalc.py with B65:F65 = 0.5 moves B123 from 270 to 1778.771101 and leaves B126, B132:F132 and Updated VOI!B44 unchanged."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !B81:F81",
+      "suspicion": "Scenario 3 releases other philanthropic actors' spending (=-B47) as if it were downstream, while rows 52 and 123 to 125 count the same spending as upstream and credit philanthropic spending with its share of the value, so a non-zero row 47 would be credited twice (recalc.py with B47 = 20000 and row 40 corrected: B125 3287.542201 -> 3501.465902, which is B39 plus one sixth of B39 less 334).",
+      "why_dismissed": "Row 47 is 0 in every column and the workbook cannot say which side is meant. The Helen Keller International tab of the 2022 analysis does the same in its 'unfunded' scenario (row 174 = -B126, with the note that the funding 'leverages all other actors' funding') but credits only the charity's own share in its net rows. Left for a person; nothing changes today."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !B82:F82",
+      "suspicion": "Government financial costs in scenario 3 are a typed 0 while the in-kind row 83 is a formula (=-B48).",
+      "why_dismissed": "The model has one government expenditure row (48), and it is released once, through row 83. A formula in both rows would release it twice."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !E119:F119",
+      "suspicion": "For Malawi and Ethiopia the leverage and funging adjustment raises cost-effectiveness (row 133: +82% and +22%), which looks like a sign error.",
+      "why_dismissed": "It follows from the template's logic and the inputs: with 15% probability another donor would have paid, and then the donation is worth what that donor's 100,000 dollars would have done elsewhere, 1,670 units (row 57), which is more than the programme itself produces in those two countries (258 and 686 units, row 39). Row 119 is negative there for the same reason. Whether 0.0167 is the right counterfactual for a programme worth less than that is a judgement, noted in A57 as very speculative."
+    },
+    {
+      "cells": "Cost-effectiveness analysis at !B61:F61",
+      "suspicion": "15% might be a copy of a particular cell of the cited probability workbook (sources/1yWneQFeOr).",
+      "why_dismissed": "The note says 'loosely based'; the source holds several 0.15 entries among values from 0 to 0.3 for malaria programmes and no single figure for this programme. A judgement, the same in all 20 columns of the two tabs."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Cost-effectiveness analysis at !B131:F131",
+      "note": "For the audit of rows 112 to 133. Row 131, 'Units of value generated per philanthropic dollar spent', divides row 130 by the donation B6, while rows 123 to 125 credit philanthropic spending with the share sum(B46:B47)/B49, that is the NGO and other philanthropic actors together. If row 47 were not 0 the numerator would cover both and the denominator only the NGO. The Malaria Consortium tab of the 2022 analysis (sources/1tytvmV_32, B254) divides by the sum of the two. recalc.py with B47 = 20000 and row 40 corrected as in the finding cost-effectiveness-analysis-at-b40-divides-by-donation: B132 9.781629899 as it stands, 8.15135825 with B131 set to =B130/sum(B46:B47). Nothing changes today (row 47 is 0); it depends on whether the authors mean other donors' spending to be counted with the NGO's, see the dismissed lead on B81:F81. Same formula in 'Cost-effectiveness analysis'!B131:P131."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!B59:P110",
+      "note": "For the audit of the current-costs tab's rows 59 to 110: they are identical, formula for formula and typed value for typed value, to rows 59 to 110 of the at-scale tab (compared column B with B, E with C, H with D, K with E, N with F, and the 15 columns hold one pattern per row). The finding cost-effectiveness-analysis-at-b40-divides-by-donation covers row 40 of both tabs."
+    }
+  ],
+  "feedback": "Choices made where the instructions left room. (1) I filed the row 40 denominator as latent with medium confidence although nothing changes while rows 47 and 48 are 0: the same slip is filed and confirmed in two sister targets where it changes results, and rows 47 and 48 are entered inputs, not structural constants; if maintainers regard zero co-funding as fixed for this programme, it should be read as impact none. (2) I did not file the 'Community Health Program' headings because the README already records them and they mislead nobody about what the number is; carried-over labels have been filed in other targets, so this is the cautious reading and a maintainer may prefer the other. (3) While following the unit downstream I came, before reading any record, to the same question about Updated VOI!B19 (85% of the three-country average applied to funding that is Burundi's and Rwanda's only) that two earlier coverage records raise; I add no new evidence and did not file it. Tools: compare.py marks value differences only, so two rows with different formulas and equal values pass; I used rows.py on both tabs to compare the formulas.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
