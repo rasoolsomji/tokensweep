@@ -1,0 +1,63 @@
+{
+  "unit": "cea-with-counterfactuals-r0001-r0038",
+  "snapshot": "d8aba7130eaf",
+  "completed": true,
+  "checked": "Read every row of the unit (rows 2 to 38: 22 typed inputs, 15 formulas) with its description in column C. Compared every row by label with the same row of 'CEA point estimate' and 'CEA' by script: all 30 shared inputs and formulas agree in value and (after the four-row shift) in formula, including the typed 20 in B28 that the sister model aim-alcohol-tax had wrong in this tab; rows 5 to 8 exist only here. Recomputed each formula by hand. For B6 traced every constant to the two cited GiveWell workbooks in sources/: 27 and 16 are Bednets!B145 and B146 of the 2019 analysis (26.95 and 15.95 deaths per $100,000 after leverage and funging), 0.8 is its downside adjustment (B191), 1.26 its excluded-effects adjustment (B214, 1.259), 1.39 is close to total value over mortality value (B153 over B150 plus B151, 1.3795), and the 17.3 in B7 is B221 (17.33); the 30 equals the over-5 death weight divided by the YLD weight in the cited iron model ('Moral weights'!B18 is =B7/30). Followed rows 5 to 8 down through rows 44 and 45 to B61, B62, B65 and B66 and checked that each deduction is in dollars, grows with income like the benefit rows, is booked in the year the money or time is given, and is probability-weighted in years 6 to 10 as the notes say. Checked what B29, B36 and B37 read in DALYs, 'Other economic impacts' and 'Paint market' (2017 Sub-Saharan Africa row; the sum of the non-earnings, non-tax items over lifetime earnings; total annual additional exposure). Then pulled, ran unit.py --leads and pick.py --existing: no leads and no findings on these rows.",
+  "not_checked": "Typed inputs against the web pages, papers and expert conversations they cite, none of which is in sources/ (population, income, growth rates, the Attina and Trasande earnings figures, the US inflation calculator). The timeline rows 41 to 56 beyond reading rows 42 to 45 for how they use the unit's inputs; an earlier audit compared them across the three tabs.",
+  "findings": [
+    "cea-with-counterfactuals-a8-dollar-value-labelled-dalys"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA with counterfactuals!B6",
+      "suspicion": "The formula values all 43 deaths averted at 30 DALYs each, while the description in C6 gives separate weights (47 for a death under 5, 85 for a death over 5, 2.8 for a DALY), which imply about 16.8 DALYs for an under-5 death and 30.4 for an over-5 death. Valuing the 27 under-5 deaths at 47/2.8 instead would lower B6 from 198.33 to 144.36 (-27.2%), lower the counterfactual disbenefits B61 from 99.47 million to 72.40 million, and raise B65 from 13.47 to 23.87 (+77.2%) and lower B66 from 814.52 to 459.78 (my recalc.py run with B6 set to =(((27*47+16*85)/2.8)*(B26*B38)*1.39*1.26*0.8)/100000).",
+      "why_dismissed": "Not filed because I could not show the single 30 was unintended. The cited AMF model itself (sources/1zLmPuddUm, 'Moral weights'!B6:B7 as it stands) values deaths under and over 5 equally, the 1.39 uplift in the same formula is consistent with that equal valuation, 30 DALYs per death is a common round figure, and the description ends by calling the comparison very rough. A person may want to decide whether the two weights quoted in C6 were meant to be used; the effect on this tab's result is large."
+    },
+    {
+      "cells": "CEA with counterfactuals!B32, CEA point estimate!B28, CEA!B28",
+      "suspicion": "Lead left by an earlier audit: the formula subtracts a typed 53.3bn while the description says 'Minus 48.8bn from North Africa, in 2020 prices'.",
+      "why_dismissed": "53.3bn is 48.8bn uprated by 1.092, so the description reads naturally as the paper's 48.8bn expressed in 2020 prices, and the three tabs agree. One thing a person could check: B31 uprates the paper's 134.7bn by 1.1074, a slightly different factor; with the same factor the deduction would be 54.04bn and B32 0.77% lower. The inflation calculator and the paper are not in sources/, so I could not tell which factor is right, and the difference is small."
+    },
+    {
+      "cells": "CEA with counterfactuals!B28",
+      "suspicion": "In the sister model aim-alcohol-tax the delay in this tab was a typed 20 where the other tabs computed 17.7.",
+      "why_dismissed": "Here 'Years until benefits will be felt' is a typed 20 in all three tabs, with the same description; there is nothing to compute it from."
+    },
+    {
+      "cells": "CEA with counterfactuals!B6:B7",
+      "suspicion": "The constants 1.39, 1.26, 0.8 and 17.3 are typed with no explanation in the description.",
+      "why_dismissed": "Each matches a cell of the cited 2019 GiveWell analysis to the precision typed (1.3795, 1.259, 0.8, 17.33), as listed under 'checked'. 1.39 against 1.3795 is a 0.75% difference in B6, within what a later revision of the source would explain."
+    },
+    {
+      "cells": "CEA with counterfactuals!B29, CEA with counterfactuals!B37",
+      "suspicion": "Mechanical leads: the label here differs from the label of the row read, and 'Paint market' row 23 carries the same label as B37.",
+      "why_dismissed": "DALYs!I29 is the 2017 value for Sub-Saharan Africa, all ages, lead exposure, which is what B29 describes. 'Paint market'!A23 is the heading of a table of market growth estimates, not a result; B20 is the total annual additional exposure that the description of B37 names."
+    },
+    {
+      "cells": "CEA with counterfactuals!B44:BN45",
+      "suspicion": "The deductions for cofounder time and for donors' other giving might be on a different time or unit basis from the benefits they are taken from.",
+      "why_dismissed": "Both rows are in dollars a year, grow with income at B27 like the health benefit row 50, and are discounted by B61 at the same rate as the benefits. Counting the forgone giving in the year it would have been given, against lead benefits that start in year 20, is the model's design. Row 45 switches from full to reduced cost at the stopping point B10 while the cost row 42 switches at B14; that mismatch is the one already filed as cea-point-estimate-c38-full-cost-ends-at-regulation-year, and the two inputs are equal today."
+    },
+    {
+      "cells": "CEA with counterfactuals!B26",
+      "suspicion": "The description links the World Bank series for income per person in current US dollars, but 3,919 looks like the purchasing-power figure.",
+      "why_dismissed": "The overview tab says all money is in international dollars, so the value fits the model and only the link is imprecise; the page is not in sources/."
+    },
+    {
+      "cells": "Paint market!B16",
+      "suspicion": "The paint market tab takes the country's population from 'CEA point estimate'!B20, so a change to the population typed in this tab (B23) would not reach B37.",
+      "why_dismissed": "The README says each CEA tab holds its own typed copy of the inputs; the three copies are equal, and the cell is outside this unit."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA with counterfactuals!B45:BN45",
+      "note": "For whoever reviews cea-point-estimate-c38-full-cost-ends-at-regulation-year: in this tab the funding counterfactual row 45 switches from the full to the reduced cost at the stopping point (B10), as its note says, while the cost row 42 switches at the regulation year (B14). So when the two inputs differ, the deduction for donors' other giving is no longer worked out on the same cost stream as the costs. Not tested with recalc.py; it is the same cause as that finding and its fix to row 42 would remove it."
+    }
+  ],
+  "feedback": "whence.py answered 'no entered numbers in the cells given' for B6 and B32, although both formulas contain typed numbers (27, 16, 1.39, 53300000000) and TASK.md says it looks up a number typed inside a formula. A choice the instructions left to me: I did not file the B6 point (one DALY figure for deaths the description weights differently) because an innocent reading survives, and recorded it with its measured effect under leads_dismissed instead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

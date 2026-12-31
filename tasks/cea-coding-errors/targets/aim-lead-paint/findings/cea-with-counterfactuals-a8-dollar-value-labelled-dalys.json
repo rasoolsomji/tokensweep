@@ -1,0 +1,73 @@
+{
+  "id": "cea-with-counterfactuals-a8-dollar-value-labelled-dalys",
+  "snapshot": "d8aba7130eaf",
+  "unit": "cea-with-counterfactuals-r0001-r0038",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA with counterfactuals!A8"
+  ],
+  "claim": "The label on row 8, 'Counterfactual impact of cofounder time (DALYs)', gives the unit as DALYs, but B8 is a yearly amount in dollars: the cofounders' $50,000 of forgone donations times the dollar value generated per dollar given to GiveWell top charities (B6), about $9.9 million a year, which row 44 and B61 then subtract from benefits expressed in dollars.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!A8",
+      "value": "Counterfactual impact of cofounder time (DALYs)"
+    },
+    {
+      "cell": "CEA with counterfactuals!B8",
+      "formula": "=50000*B6"
+    },
+    {
+      "cell": "CEA with counterfactuals!B8",
+      "value": 9916726.64
+    },
+    {
+      "cell": "CEA with counterfactuals!B6",
+      "formula": "=((27+16)*30*(B26*B38)*1.39*1.26*0.8)/100000"
+    },
+    {
+      "cell": "CEA with counterfactuals!B6",
+      "value": 198.3345328
+    },
+    {
+      "cell": "CEA with counterfactuals!B26",
+      "value": 3919
+    },
+    {
+      "cell": "CEA with counterfactuals!B38",
+      "value": 2.8
+    },
+    {
+      "cell": "CEA with counterfactuals!A44",
+      "value": "Cofounder countefactual benefit"
+    },
+    {
+      "cell": "CEA with counterfactuals!B44",
+      "formula": "=if(isnumber(B41), if(B41<=round($B$10,0), $B$8*(1+$B$27)^B41, if(and(B41>$B$10, B41<=$B$9), $B$8*$B$19*$B$22*((1+$B$27)^B41), 0)))"
+    },
+    {
+      "cell": "CEA with counterfactuals!B61",
+      "formula": "=npv($B$16, 44:44)+npv($B$16, 45:45)"
+    },
+    {
+      "cell": "CEA with counterfactuals!B62",
+      "formula": "=B59+B60-B61"
+    }
+  ],
+  "expected": "The label on A8 should give the unit the cell holds, dollars of benefit a year (for example 'Counterfactual impact of cofounder time ($ per year)'), not DALYs.",
+  "proposed_fix": [
+    {
+      "cell": "CEA with counterfactuals!A8",
+      "value": "Counterfactual impact of cofounder time ($ per year)"
+    }
+  ],
+  "explanation": "B6 works out what a dollar given to a GiveWell top charity is worth in this model's money terms: 43 deaths averted per $100,000, times 30 DALYs each, times the dollar value of a DALY (income per person B26 times the moral weight B38, $10,973), times three adjustments, divided by 100,000. The result, 198.33, is dollars of benefit per dollar donated, and the cell is formatted as dollars. B8 multiplies it by 50,000, the two cofounders' assumed donations of $25,000 a year each (description in C8), giving $9,916,727 of benefit a year, also formatted as dollars. Row 44 ('Cofounder countefactual benefit', dollar format) carries B8 forward year by year with income growth, B61 discounts it together with the funding counterfactual, and B62 subtracts the total from the health and income benefits, which are both in dollars (B59 and B60). So every cell that reads B8 treats it as dollars, and it is dollars. The label alone says '(DALYs)'. In DALYs the figure would be 9,916,727 / (3,919 x 2.8) = about 904 a year, not 9.9 million, so a reader who takes the label at its word misreads the input by four orders of magnitude; the neighbouring labels on rows 6 and 7 carry no unit, and the calculation row 44 that uses the figure is labelled as a benefit with no mention of DALYs. Innocent readings considered: that '(DALYs)' means the figure is DALY-based (it is derived from deaths converted to DALYs) and not that it is measured in DALYs. That is possible, but rows 46 to 49 of the same tab use '(DALYs)' in their labels for quantities that are counts of DALYs, so the tag is used as a unit elsewhere in the tab. The formulas are right as they stand; only the label is wrong.",
+  "impact": {
+    "size": "none",
+    "basis": "A8 is text that no formula reads. B8, row 44, B61 and B62 are consistent in dollars as they stand, so relabelling changes nothing: CEA with counterfactuals!B65 stays 13.47196455 and B66 stays 814.5211455."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
