@@ -1,0 +1,33 @@
+{
+  "finding": "internal-validity-adjustments-c22-pools-arithmetically",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the author's model, written because I reached the same point on my own before reading the finding: I was auditing the Mortality effect tab and followed its relative risks (K5:K9), weights (Q5:Q9) and pooled figure (B12) into this block. 'Mortality effect'!B12 is EXP of the weighted average of the log relative risks, a weighted geometric mean. Internal validity adjustments!C22 pools the adjusted relative risks J16:J20 with the same weights but as a plain weighted average, and C24 = (1-C22)/(1-C23) compares the two. With trials as far apart as 0.38 and 1.97 the arithmetic mean of the unadjusted risks is 0.895 against the geometric 0.885, so the ratio is below 1 before any bundled treatment is removed. I checked that directly: with the three typed contributions G16, G18 and G20 set to 0, column J equals column I and C24 comes out 0.909, not 1. I looked for a reason the two might be pooled differently on purpose and found none: no note on rows 22 to 24, the label of C22 says only 'Pooled effect size estimate, adjusted for bundled treatments', and C23 is labelled as the original of the same thing. The same construction is in the cited 2022 workbook and both sister models, which shows it was carried forward, not that it was chosen. Medium, not high, only because the authors might prefer to fix the comparison the other way (an arithmetic original inside this tab), which gives a slightly different figure; either way the present mix is not an adjustment for bundled treatments alone. The proposed formula computes as intended in recalc.py and returns C23 exactly when nothing is bundled.",
+  "impact_check": "recalc.py, my own runs. G16, G18, G20 set to 0: C22 0.9134209085 -> 0.8951404101, C24 0.7509372997 -> 0.9094918405. C22 set to =EXP(SUMPRODUCT(LN(J16:J20),K16:K20)): C22 -> 0.9039434071, C24 -> 0.8331397014, Uduma CEA!C2 8.056379485 -> 8.786416616 (+9.06%), G2 13.35604617 -> 14.41729158 (+7.95%), H2 9.545112868 -> 10.19702705 (+6.83%), I2 4.808782695 -> 5.410844344 (+12.5%). Both changes together: C22 -> 0.8847052989, C24 -> 1. These agree with the finding's figures; 'large' is right on the worst column.",
+  "evidence": [
+    {
+      "cell": "Internal validity adjustments!C24",
+      "formula": "=(1-C22)/(1-C23)"
+    },
+    {
+      "cell": "Internal validity adjustments!C23",
+      "formula": "='Mortality effect'!B12"
+    },
+    {
+      "cell": "Mortality effect!B12",
+      "formula": "=EXP(B11)"
+    },
+    {
+      "cell": "Internal validity adjustments!C22",
+      "value": 0.9134209085
+    },
+    {
+      "cell": "Internal validity adjustments!K16",
+      "formula": "='Mortality effect'!Q5"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
