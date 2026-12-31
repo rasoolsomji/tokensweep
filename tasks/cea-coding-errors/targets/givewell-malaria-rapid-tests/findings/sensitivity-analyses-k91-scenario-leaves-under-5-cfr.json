@@ -1,0 +1,93 @@
+{
+  "id": "sensitivity-analyses-k91-scenario-leaves-under-5-cfr",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0054-r0108",
+  "category": "other",
+  "cells": [
+    "Sensitivity analyses!K91:L91"
+  ],
+  "claim": "The two scenario columns headed 'Lower non-malaria CFR' and 'Higher non-malaria CFR' change only the over-5 case-fatality rate (K92 = 0.001, L92 = 0.02); the under-5 rate in K91 and L91 is still =Main!$C95, the base 0.0025, so each scenario is applied to one of the two age groups.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analyses!K2",
+      "value": "Lower non-malaria CFR"
+    },
+    {
+      "cell": "Sensitivity analyses!L2",
+      "value": "Higher non-malaria CFR"
+    },
+    {
+      "cell": "Sensitivity analyses!A91",
+      "value": "CFR among under 5s"
+    },
+    {
+      "cell": "Sensitivity analyses!K91",
+      "formula": "=Main!$C95"
+    },
+    {
+      "cell": "Sensitivity analyses!L91",
+      "formula": "=Main!$C95"
+    },
+    {
+      "cell": "Sensitivity analyses!K91",
+      "value": 0.0025
+    },
+    {
+      "cell": "Sensitivity analyses!A92",
+      "value": "CFR among over 5s"
+    },
+    {
+      "cell": "Sensitivity analyses!K92",
+      "value": 0.001
+    },
+    {
+      "cell": "Sensitivity analyses!L92",
+      "value": 0.02
+    },
+    {
+      "cell": "Sensitivity analyses!T91",
+      "value": 0.005
+    },
+    {
+      "cell": "Sensitivity analyses!T92",
+      "value": 0.005
+    },
+    {
+      "cell": "Sensitivity analyses!M69",
+      "formula": "=(M60*M$65+M63*M$66)*(1+M$67)*0.4"
+    },
+    {
+      "cell": "Sensitivity analyses!M70",
+      "formula": "=(M61*M$65+M64*M$66)*(1+M$67)*0.4"
+    },
+    {
+      "cell": "Main!C95",
+      "value": 0.0025
+    },
+    {
+      "cell": "Main!C96",
+      "value": 0.0025
+    }
+  ],
+  "expected": "K91 and L91 should hold the scenario's rate like K92 and L92 (0.001 and 0.02), so that the lower and higher non-malaria CFR apply to under-5s and over-5s alike, as the base case and every other scenario that touches these rows do.",
+  "proposed_fix": [
+    {
+      "cell": "Sensitivity analyses!K91",
+      "value": 0.001
+    },
+    {
+      "cell": "Sensitivity analyses!L91",
+      "value": 0.02
+    }
+  ],
+  "explanation": "Rows 91 and 92 of Sensitivity analyses are the case-fatality rate of non-malaria fevers for under-5s and for over-5s; in columns F to U each normally links to Main!C95 and Main!C96, which are both a typed 0.0025. Main's comment on those inputs says 'We also think that the under-5 and over-5 CFRs would be different but haven't attempted to estimate the differences here', so the model holds one rate for both age groups. Columns K and L are headed 'Lower non-malaria CFR' and 'Higher non-malaria CFR', and row 1 of the tab says the lower and higher estimates are the authors' 25/75% confidence bounds for the parameter. In both columns the over-5 cell was overtyped (K92 = 0.001, L92 = 0.02) and the under-5 cell one row up was left as the link to Main (0.0025). So the 'lower' scenario keeps the under-5 rate at two and a half times the over-5 rate, and the 'higher' scenario keeps it at an eighth of it; under-5 deaths averted (row 107) are identical to the base column in both scenarios. Nothing in the headers, the rows or the notes says the scenarios are meant for over-5s only. Two things in the same tab show how such a scenario is otherwise built: the malaria CFR scenarios in columns M and N apply their factor to both age rows (M69 and M70, N69 and N70), and column T, the only other column that changes the non-malaria CFR, types its 0.005 into both T91 and T92. I came to these cells from my unit by checking that the sensitivity tab reads Main!C95 and C96 for the rows its labels name. Innocent reading considered: that the authors meant to vary only the over-5 rate because over-5s are most of the patients. The headers would then say so, and column T would not change both.",
+  "impact": {
+    "size": "large",
+    "basis": "The affected cells are two of the scenario results the README lists as outputs (Sensitivity analyses!F3:U3); Main!C2 does not depend on this tab. recalc.py with K91 = 0.001 and L91 = 0.02: Sensitivity analyses!K3 11.95822207 -> 11.65945965 (-2.5%), L3 28.25644755 -> 31.74200917 (+12.3%); under-5 deaths averted K107 133.6059736 -> 123.7320143 and L107 133.6059736 -> 248.8021653; K108 and L108 unchanged; Main!C2 unchanged at 13.54545547."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

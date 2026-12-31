@@ -1,0 +1,44 @@
+{
+  "id": "main-c49-note-counts-28-values",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0054-r0108",
+  "category": "transcription-error",
+  "cells": [
+    "Main!C49"
+  ],
+  "claim": "C49 averages 29 typed values, but its comment in D49 says the figure is the simple average of 28 cases from 10 studies; the row above lists 24 values against '24 cases' in its comment, so the count in the comment is meant to match the list.",
+  "evidence": [
+    {
+      "cell": "Main!C49",
+      "formula": "=1-AVERAGE(0.27,0.47,0.49,0.5,0.54,0.56,0.57,0.65,0.65,0.7,0.76,0.77,0.77,0.77,0.81,0.82,0.85,0.87,0.9,0.9,0.92,0.95,0.96,0.97,0.97,0.99,0.99,0.99,1)"
+    },
+    {
+      "cell": "Main!D49",
+      "value": "Simple average of panel C, figure 1 in Burchett et al. 2017 (Adherence to negative mRDT results (% of patients with a negative mRDT who did NOT receive ACTs) based on 28 cases from 10 studies."
+    },
+    {
+      "cell": "Main!C48",
+      "formula": "=AVERAGE(0.44,0.44,0.65,0.66,0.69,0.74,0.76,0.76,0.77,0.77,0.78,0.79,0.81,0.85,0.85,0.87,0.89,0.93,0.94,0.98,0.98,0.98,1,1)"
+    },
+    {
+      "cell": "Main!D48",
+      "value": "Simple average of panel B, figure 1 in Burchett et al. 2017 (Adherence to positive mRDT results (% of patients with a positive mRDT who did receive ACTs) based on 24 cases from 9 studies."
+    },
+    {
+      "cell": "Main!C49",
+      "value": 0.2289655172
+    }
+  ],
+  "expected": "The list in C49 and the count in D49 should agree: either one of the 29 values was typed twice or does not belong (five values appear more than once: 0.65, 0.9 and 0.97 twice, 0.77 and 0.99 three times), or the comment should say 29 cases.",
+  "proposed_fix": [],
+  "explanation": "Row 49 is the rate of ACT treatment for patients with a negative rapid test, typed as one minus the average of the adherence figures read off panel C of figure 1 in Burchett et al. 2017. The comment gives the number of figures in the panel as 28; the formula holds 29. In the row above, built the same way from panel B, the comment says 24 cases and the formula holds exactly 24 values, so the comments do count the typed lists. The paper is not in sources/ and the workbook cannot show which side is wrong, so I give both readings. If the comment is merely off by one, no number changes. If one value was entered twice or by mistake, the size of the change depends on which: removing any single value moves C49 between 0.2111 (drop 0.27) and 0.2371 (drop 1). C49 does not enter the deaths averted in Main; it is read by 'ACT stock savings'!C6 (ACTs used with tests) and through it by the stock-savings adjustment Main!C153. I noticed it while reading the inputs above my unit; the row belongs to main-r0001-r0052, which nobody has audited yet.",
+  "impact": {
+    "size": "unknown",
+    "basis": "recalc.py with C49 set to the two extremes of dropping one value. C49 = 0.2110714286: 'ACT stock savings'!C6 1074167.426 -> 1042320.951, Main!C153 0.09786172196 -> 0.1020113001, Main!C2 13.54545547 -> 13.59665311 (+0.378%). C49 = 0.2371428571: C6 -> 1088720.804, C153 -> 0.09596542472, Main!C2 -> 13.52205889 (-0.173%). If only the comment's count is wrong, nothing changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "unit": "main-r0054-r0108",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "Read every row of the unit and, for context, the whole of Main. Rows 54 to 58: checked what reads each input (a search of the tab's formulas), and that row 57 reads the negative-test antibiotic rate as its comment says. Rows 63 to 67: traced into CFRs and checked that B79, B80, B99 and B100 are the under-5 and over-5 rates for IHME Nigeria and WHO West Africa, each deaths over cases for its own age group and source (rows 4 to 7 and 36 to 39). Rows 72 to 79: recomputed by hand; compared the untreated-CFR construction with the cited CFR analysis (sources/1hVu4R14yL, Summary!N3:O10), which builds it the same way; whence.py shows the typed 0.4756 and 0.75 are that workbook's Nigeria row (Summary!L9, M9). Rows 82 to 108: checked that each age row reads its own case count and rate, that the counterfactual rows use the counterfactual treatment rate and efficacy (rows 37, 40, 43, 44) and the RDT rows the RDT ones (rows 48, 54, 57, 58), and recomputed the eight products. Then followed the unit's results: rows 110 to 127 and 130 to 131 of Main; Simple BOTEC B8:D10; ACT stock savings C35:C39; and the copy of these rows in Sensitivity analyses (rows 51 to 104), reading every row with more than one pattern to see which scenario columns overtype which input. Ran whence.py on the typed inputs with a cited workbook (C116, C117 match the moral weights workbook exactly). After my own examination ran git pull, unit.py --leads (nothing) and pick.py --existing on each cell I meant to file.",
+  "not_checked": "The typed judgement inputs (C55, C58, C68, C70, C95, C96) beyond their comments. C54 (0.84) cites a GiveWell model that is not public. The GBD lookups inside CFRs and the World Malaria Report figures typed in CFRs!C6:C7 and C38:C39 against the report. The rest of the Sensitivity analyses tab beyond the rows that repeat this unit.",
+  "findings": [
+    "sensitivity-analyses-k91-scenario-leaves-under-5-cfr",
+    "main-c49-note-counts-28-values",
+    "cfrs-c38-note-quotes-case-figures"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main!C130:C131",
+      "suspicion": "Point left for a person by the auditor of rows 110 to 155: the income block counts newly treated cases, (C48-C37) times cases, with no ACT effectiveness, while the mortality block uses C48*C54-C37*C40.",
+      "why_dismissed": "Tested, not settled. recalc.py with both cells using (C48*C54-C37*C40): Main!C148 0.1192146705 -> 0.1001403232 and Main!C2 13.54545547 -> 13.31460546 (-1.7%). Main labels the rows 'cases counterfactually treated', which the formula matches; the copy in Sensitivity analyses (A126:A127) labels the same formula 'cases successfully treated', which would call for the effectiveness factor. The value per case is GiveWell's figure per malaria case averted, so applying it to treated cases at all is a judgement, and no note says which was meant. Left for a person."
+    },
+    {
+      "cells": "Main!C131",
+      "suspicion": "Cases among children aged 5 to 14 use the blended over-5 prevalence in C15 (20.5%, weighted 30/10/60 across 5-14, 15-19 and 20+), though the pasted GBD table has the 5-14 prevalence itself (26.2%).",
+      "why_dismissed": "A simplification consistent with C30, which applies the one over-5 prevalence to both older groups; not a wrong reference. With the 5-14 figure, C131 would be about 28% higher and the result about 1% higher. Recorded for a person; rows 129 on are outside my unit."
+    },
+    {
+      "cells": "Main!C41, Main!C55, Main!C51",
+      "suspicion": "Three inputs are read by no formula: the effectiveness of ACTs for non-malaria cases in each scenario (both 0) and the antibiotic rate for patients with a positive test (0.4).",
+      "why_dismissed": "recalc.py with C41 = C55 = 0.1 and C51 = 0.9 moves nothing. The two zeros equal what the formulas assume (ACTs do nothing for a non-malaria fever), and the model gives malaria patients no benefit from antibiotics, so the rows read as stated assumptions. I could not show the authors meant them to be live, so I did not file them."
+    },
+    {
+      "cells": "Main!C40, Main!C54, Main!C44, Main!C58",
+      "suspicion": "The ACT effectiveness (0.84) and the non-malaria treatment efficacy (0.1) are each typed twice, once per scenario block, while Simple BOTEC and ACT stock savings read only the counterfactual copies (C40, C44).",
+      "why_dismissed": "The two scenario blocks are laid out alike on purpose and the Sensitivity tab's column U changes both copies together. The short version can hold only one value, so its reading C40 is a simplification, equal today."
+    },
+    {
+      "cells": "Main!D68",
+      "suspicion": "The comment says more weight goes on IHME 'because it's state-specific', but C63:C64 read the national IHME rates (CFRs!B79, B99).",
+      "why_dismissed": "Loose wording carried from the earlier state columns; the Sensitivity tab's base column does use the eleven-state average (CFRs!B94, B114), which the README already describes. No cell is wrong."
+    },
+    {
+      "cells": "Main!B63:B67, Main!B95:B96",
+      "suspicion": "Row-type tags: rows 63 to 67 are tagged 'input' but hold links, rows 95 and 96 are tagged 'calc' but hold typed values.",
+      "why_dismissed": "Imprecise type tags, which the task excludes."
+    },
+    {
+      "cells": "Main!C82:C83",
+      "suspicion": "The counterfactual deaths averted use the 84% programme effectiveness (C40) while the untreated rate is backed out with 75% real-world efficacy (C75).",
+      "why_dismissed": "Two differently defined inputs with their own sources; the cited CFR analysis backs out the untreated rate the same way. A modelling choice."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analyses!A126:A127",
+      "note": "The labels say 'Number of cases successfully treated' over the formula Main labels 'cases counterfactually treated'; see the first dismissed lead. For whoever audits rows 121 to 150 of that tab."
+    },
+    {
+      "cells": "Sensitivity analyses!K91:L91, Main!C49, CFRs!C38",
+      "note": "Three findings filed from main-r0054-r0108 name these cells, which lie in the units sensitivity-analyses-r0057-r0119, main-r0001-r0052 and cfrs-r0035-r0065. Please review them instead of filing them again."
+    },
+    {
+      "cells": "CFRs!C6:C7, CFRs!C38:C39",
+      "note": "The World Malaria Report figures typed inside these formulas (24.7m, 123.9m, 66.9m, 17,100, 311,500, 25,600) were not checked against the report, which is not in sources/. Main!C66:C67 carry 30% of the weight of the case-fatality rate."
+    }
+  ],
+  "feedback": "unit.py does not show the comments column in full (they are cut at about 400 characters), and in this model the comments are where the method is stated; I read them from snapshot/cells instead. Two choices the instructions left to me: I sized the sensitivity finding 'large' because the cells it moves are among the outputs the README names, although Main!C2 does not move; and I filed the count mismatch in Main!C49, which is outside my unit and not on a reference path from it, because I was sure of the mismatch and the task says to file what one comes across, but a maintainer may prefer such things as handoffs.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
