@@ -1,0 +1,69 @@
+{
+  "unit": "simple-cea-r0001-r0023",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Read every row of the tab and its notes, and traced all 17 formulas. For each linked row I found the main-model row it restates and checked it is the same quantity in column E, the three-country grant-period total that the tab is about: B2 (E3, grant amount; E3 equals the sum of B3:D3), B4 (E6, adjusted number of infants; E4 equals the sum of B4:D4), B5 (E17, the counterfactual share weighted by adjusted cases, recomputed by hand as 0.0851), B9 (E27), B10 (E48 times the mean of E22 and E24), B14 (E49 over E71), B17 (E93, the total charity-level factor) and B18 (E109, the total intervention-level factor). Read rows 186 to 198 of the main model and of both 'No' copies to see what B19 and B20 are: each copy's E198 is the main model's E191 over its own E191, so the two factors are the main result relative to the result without government costs and without funging. Recomputed B8, B12, B16, B21, B22 and B23 by hand. Checked the two typed round numbers against their notes: B7 (0.5) against initial correction 0.7804 times one minus relapse 0.47, raised by the 14.3% that rows 44 and 45 add to rows 42 and 43, which is 0.4727, rounded up as the note says; B11 (30) against B9 times B10, 29.57. Reconciled the short version with the main model: with B2, B4, B7, B8 and B11 unrounded, B22 is 8.0717 against the main model's E191 of 8.1046, 0.41% apart, which is the product approximation in rows 19 and 20 that the note on B22 describes; the rounding accounts for the rest of the gap (8.40 against 8.10). Recomputed all ten recorded results in columns E and F by setting each percentile value into column B in turn. Tested how the tab follows inputs with recalc.py: the cash benchmark changed in the main model alone and in all three model tabs, with and without a link in B12. Then git pull, unit.py --leads and pick.py --existing on A1:F23.",
+  "not_checked": "The percentile guesses in columns C and D are judgement values with no source; I checked only that the results recorded beside them follow from them. I did not audit the main model's rows that the tab reads beyond following each reference one or two steps back, and did not re-check the two 'No' copies against the main model, which an earlier audit did cell by cell.",
+  "findings": [
+    "simple-cea-b12-cash-benchmark-typed",
+    "simple-cea-f7-recorded-result-predates-model"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA!B19:B20",
+      "suspicion": "Mechanical lead, and my own reading: the labels 'Downstream costs to government ...' and 'Chance that other funders fund similar programs without us' sit beside 96% and 94%, which read like a cost share and a probability but are factors on cost-effectiveness.",
+      "why_dismissed": "The notes on B19 and B20 explain that each is the change in cost-effectiveness from adding that feature, taken from the matching 'No' tab, and the heading in row 16 calls the block adjustments. The cells read the right tab, row and column."
+    },
+    {
+      "cells": "Simple CEA!B19:B20",
+      "suspicion": "The two factors do not follow an input changed in the main model alone: the 'No' copies hold their own typed inputs, so a change in the main model moves both ratios as well as the linked rows, and the short version over-reacts (the benchmark changed in the main model alone lowers E191 by 1.1% and B22 by 2.18%).",
+      "why_dismissed": "That is the workbook's design, which the README describes: each copy has to be updated by hand with the main model. When the same change is made in all three tabs the ratios hold still, as my second run shows. Not a slip in this tab."
+    },
+    {
+      "cells": "Simple CEA!B19:B20",
+      "suspicion": "Lead left by another agent: a stray difference between the 'No' tabs and the main model would pass into these two factors.",
+      "why_dismissed": "The lead itself reports the comparison done and nothing stray found; I relied on it and checked only that rows 186 to 198 of the three tabs are built alike and that E198 is the right ratio."
+    },
+    {
+      "cells": "Simple CEA!B7, Simple CEA!B11",
+      "suspicion": "Typed numbers where the main model computes the quantity; the short version does not follow the effectiveness or disability-weight inputs.",
+      "why_dismissed": "Explained by the notes on B7 and B22 and by the README: they are deliberate round numbers. Both reproduce from the main model (0.4727 rounded up to 0.5; 29.57 rounded to 30)."
+    },
+    {
+      "cells": "Simple CEA!B4",
+      "suspicion": "The note on B4 says the number of children is found by dividing the grant amount by the average cost per child, but the cell rounds the main model's adjusted number of cases (targets times the 75% optimism adjustment); the average cost in the main model is derived from that number, not the other way round.",
+      "why_dismissed": "The two descriptions give the same number, and the point of the note (only NGO costs are counted here) is right. Imprecise wording, not a wrong figure."
+    },
+    {
+      "cells": "Simple CEA!B7",
+      "suspicion": "The note on B7 cites cells E30 and E31 of the main model, which are empty; the values are in columns B to D.",
+      "why_dismissed": "The total column carries no value in those rows by design and the three country columns are equal; a cell address in a note that is one column off misleads nobody about the number."
+    },
+    {
+      "cells": "Simple CEA!B10",
+      "suspicion": "B10 takes the plain average of the bilateral and unilateral weights, which equals the case-weighted average only while the bilateral share in row 16 of the main model is 50%.",
+      "why_dismissed": "Nothing reads B10; B11 beside it is a typed round number. The share is 50% in every column."
+    },
+    {
+      "cells": "Simple CEA!B17:B18",
+      "suspicion": "Mechanical lead: the cells read rows 93 and 109 of the main model although rows 76 and 106 carry the very same labels.",
+      "why_dismissed": "Rows 76 and 106 are section headings with no value; rows 93 and 109 are the total factors of those sections, which is what the short version multiplies by."
+    },
+    {
+      "cells": "Simple CEA!C4:F21",
+      "suspicion": "Mechanical lead: entered numbers that no formula reads.",
+      "why_dismissed": "They are the percentile guesses and the recorded results of trying each one, a hand-made sensitivity table. Nine of the ten recorded results match the tab; the tenth is filed."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!B66:D67",
+      "note": "Seen while following Simple CEA!B14 (the disability share) into the main model, not audited: the income benefits in rows 66 and 67 are counted for every marginal case treated without relapse (B18 or B19 times one minus the relapse rate), with no factor for the initial correction rate in row 30, while the disability rows 37 to 45 all multiply by row 30 (78%). If income gains should also be limited to initially corrected feet, multiplying rows 66 and 67 by row 30 takes E191 from 8.1046 to 7.8386 (-3.28%; B191 -2.65%, C191 -3.9%, D191 -3.95%, my recalc.py run). The 25% and 15% income effects in rows 51 and 52 are marked 'Guess' and are described as per case treated without relapse, so they may already allow for partial correction; I could not show which was meant. For whoever audits cost-effectiveness-analysis-ce-r0047-r0091."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: I filed the typed benchmark in B12 as its own finding although the same typed 0.00335 is already filed for R191 of the main model, because it is a different cell in a different tab with its own demonstration; a maintainer may prefer to merge the two. I filed F7 at medium confidence: the fact is certain, but a maintainer may judge a hand-recorded sensitivity figure that is one rounding step out of date to be below the bar. For tabs like this one, whose formulas mostly read another tab, a recalc.py option to change the same cell in several tabs at once (here row 73 in three copies of the model) would shorten the commands.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

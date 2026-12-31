@@ -1,0 +1,69 @@
+{
+  "id": "simple-cea-f7-recorded-result-predates-model",
+  "snapshot": "789a52b44bda",
+  "unit": "simple-cea-r0001-r0023",
+  "category": "stale-value",
+  "cells": [
+    "Simple CEA!F7"
+  ],
+  "claim": "Simple CEA!F7, the recorded result of changing only the long-term effectiveness of treatment to its 75th-percentile value of 75%, is a typed 12, but the tab as it stands gives 12.6, which the tab's whole-number format shows as 13; the other nine recorded results in columns E and F match the tab after rounding.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!F1",
+      "value": "75th percentile cost- effectiveness"
+    },
+    {
+      "cell": "Simple CEA!F7",
+      "value": 12
+    },
+    {
+      "cell": "Simple CEA!E7",
+      "value": 4
+    },
+    {
+      "cell": "Simple CEA!B7",
+      "value": 0.5
+    },
+    {
+      "cell": "Simple CEA!D7",
+      "value": 0.75
+    },
+    {
+      "cell": "Simple CEA!B8",
+      "formula": "=round(B2/(B4*(1-B5)*B6*B7),-2)"
+    },
+    {
+      "cell": "Simple CEA!B22",
+      "formula": "=B12*B21"
+    },
+    {
+      "cell": "Simple CEA!B22",
+      "value": 8.402046949
+    },
+    {
+      "cell": "Simple CEA!E5",
+      "value": 8
+    },
+    {
+      "cell": "Simple CEA!F11",
+      "value": 11
+    }
+  ],
+  "expected": "F7 should hold 13, the result the tab gives when B7 alone is set to 0.75 (12.6), or the ten recorded results should be recomputed together.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!F7",
+      "value": 13
+    }
+  ],
+  "explanation": "Columns C and D hold rough 25th and 75th percentile values for five inputs, and the note on E1 and F1 says of columns E and F: 'In this column, we recorded the resulting cost effectiveness when we changed only the given parameter in our best guess.' They are typed numbers, so they can be checked by doing what the note says. With recalc.py I set each of the ten values into column B in turn and read B22. Nine agree with the typed result after rounding to a whole number: B4 = 8000 gives 7.20 (typed 7) and 11000 gives 10.08 (10); B5 = 0.16 gives 7.76 (8) and 0.02 gives 9.17 (9); B7 = 0.25 gives 4.38 (4); B11 = 15 gives 4.20 (4) and 40 gives 11.20 (11); B21 = 0.9 gives 6.72 (7) and 1.3 gives 9.70 (10). The tenth does not: B7 = 0.75 gives 12.60, which rounds to 13, against the typed 12. The results are rounded, not truncated (7.76 is recorded as 8), so 12 is not a truncation of 12.6. The pattern says when the results were recorded: F7 = 12 needs a best guess below 8.33 (one and a half times the best guess, because B8 goes from 1200 to 800), and E5 = 8 needs one of at least 8.13, so the best guess was between 8.13 and 8.33 when the column was filled in and is 8.40 now. The recorded column was not redone after that last change, and F7 is the one entry the change pushed across a rounding boundary. Nothing reads the cell. I am not questioning the percentile guesses themselves (the note on C1 and D1 calls them rough), only that F7 no longer reports what its header says.",
+  "impact": {
+    "size": "none",
+    "basis": "F7 is a typed record that no formula reads. recalc.py with Simple CEA!B7 = 0.75: B22 8.402046949 -> 12.60307042. Changing F7 cannot move Cost-effectiveness analysis (CE!B191:O191 or Simple CEA!B22."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

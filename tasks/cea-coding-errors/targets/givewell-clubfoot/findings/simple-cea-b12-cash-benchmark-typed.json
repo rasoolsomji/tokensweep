@@ -1,0 +1,73 @@
+{
+  "id": "simple-cea-b12-cash-benchmark-typed",
+  "snapshot": "789a52b44bda",
+  "unit": "simple-cea-r0001-r0023",
+  "category": "hardcoded-value",
+  "cells": [
+    "Simple CEA!B12"
+  ],
+  "claim": "Simple CEA!B12 divides by a typed 0.00335, the value of cash transfers per dollar, where the main model holds that benchmark as an input in row 73; every other figure the short version shares with the main model is either a link to it or a rounded number explained in a note, so the short version's result will not follow a change in the benchmark.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!B12",
+      "formula": "=B11/B8/0.00335"
+    },
+    {
+      "cell": "Simple CEA!B22",
+      "formula": "=B12*B21"
+    },
+    {
+      "cell": "Simple CEA!B22",
+      "value": 8.402046949
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!A73",
+      "value": "Units of value generated per dollar spent by GiveDirectly's cash transfer program"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!E73",
+      "value": 0.00335
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!E191",
+      "formula": "=E189/E73"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!E191",
+      "value": 8.104560541
+    },
+    {
+      "cell": "Simple CEA!B2",
+      "formula": "=round('Cost-effectiveness analysis (CE'!E3,-5)"
+    },
+    {
+      "cell": "Simple CEA!B17",
+      "formula": "='Cost-effectiveness analysis (CE'!E93"
+    },
+    {
+      "cell": "Simple CEA!B19",
+      "formula": "='No leveraging_Cost-effectivenes'!E198"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!R191",
+      "formula": "=R189/0.00335"
+    }
+  ],
+  "expected": "B12 should read the benchmark from the main model's row 73 (column E, the three-country total the rest of the tab reads), as the main model's own result row does.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!B12",
+      "formula": "=B11/B8/'Cost-effectiveness analysis (CE'!E73"
+    }
+  ],
+  "explanation": "The Simple CEA tab restates the grant-period result of the main model, column E. It takes the grant size, the number of infants, the counterfactual share, the share of value from disability, the two supplemental adjustment factors and the leverage and funging factors by reference (B2, B4, B5, B14, B17:B20), and it types two round numbers, B7 and B11, whose notes and the note on B22 say they are rounded on purpose. The one remaining number is the 0.00335 inside B12, which turns units of value per dollar into multiples of cash. It is not a rounding: it is the exact figure the main model holds as an input in row 73 ('Units of value generated per dollar spent by GiveDirectly's cash transfer program', source 'Top charities cost-effectiveness analysis'), and the main model's results in rows 74, 99, 115 and 191 all divide by that row. No note on B12 or B22 mentions it. So the same quantity is an input in the main model and a constant inside a formula here, and the short version will not follow the input. I tested that with recalc.py by changing the benchmark to 0.0034 in row 73 of the main model and of its two 'No' copies (which hold their own typed inputs and feed B19 and B20): the main result E191 falls 1.10% while Simple CEA!B22 rises 0.40%; with B12 linked, B22 falls 1.08% and tracks the main model. The same typed 0.00335 is already filed for the two-country result of the main model (cost-effectiveness-analysis-ce-r191-cash-benchmark-typed); this is the other place it is typed, in a different tab. Innocent explanation considered: that the short version is meant to stand on its own with typed inputs. It is not built that way: ten of its cells are links to the model tabs, and the two typed ones are explained as deliberate rounding. Nothing changes today because the two values are equal.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Link alone (B12 set to =B11/B8/'Cost-effectiveness analysis (CE'!E73): Simple CEA!B12 7.462686567 and B22 8.402046949 unchanged. Benchmark set to 0.0034 in B73:O73 of the main model and of both 'No' copies, workbook as it stands: Cost-effectiveness analysis (CE!E191 8.104560541 -> 8.015677242 (-1.1%), Simple CEA!B12 unchanged at 7.462686567, B19 0.9586489193 -> 0.958798797, B20 0.9430456344 -> 0.9466241281, B22 8.402046949 -> 8.435248052 (+0.395%). Same input with B12 linked: B12 -> 7.352941176, B22 -> 8.311200287 (-1.08%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
