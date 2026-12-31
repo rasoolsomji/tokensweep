@@ -1,0 +1,52 @@
+{
+  "unit": "probability-of-death-r0043-r0089",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Every row of the unit, reference by reference. Typed probabilities (B44, B47:B49, B51, B54:B56, B58, B61:B63, B65, B68:B70, B79:B82): ran whence.py on all of them and read the matching rows of 'GBD estimates' in the New Incentives model (sources/1OJo6ncFor and 11WUg59i_k, column G 'Value', rows 264-267, 416-419, 720-723, 1024-1027, 1176-1179). Each is the Nigeria, both sexes, 2021 figure for its own cause and its own age band; the source lists the bands in the order 15-49, 50-74, 5-14, under 5, and none of the twenty values sits in a neighbouring band or cause. Share rows B45, B52, B59, B66, B85: each is one minus the 'before the recommended age' row of its own disease block in 'Deaths before vaccine administe' (B28 whooping cough, B37 diphtheria, B46 tetanus, B55 measles, B79 rotavirus); I read those formulas and their notes and checked the death counts behind them against the pasted 'Source GBD data' rows (pertussis 34-38, diphtheria 14-18, tetanus 39-43, measles 24-28, diarrhoeal 9-13, rotavirus 49-53; the FILTER ranges stop at row 48 for every cause but rotavirus, whose rows 49-53 are read by formulas that run to row 53). Products B46, B53, B60, B67: own probability times own share, deaths before vaccination taken out once. Rotavirus: B84 is rotavirus under-5 deaths over diarrhoeal under-5 deaths (40012.71/97592.76 = 0.40999670, equal to the New Incentives model's 'Disease burden'!H153); B86 applies the share and the after-vaccination share once each to the diarrhoeal under-5 probability; B87:B89 apply B$84 to the diarrhoeal probability of their own band. Compared the construction with the New Incentives model's 'Disease burden' rows 137-157 (same steps, same order) and its inputs for the six-week and nine-month shares (0.15 for diphtheria and pertussis, 0.1 above the neonatal share for tetanus and rotavirus, 0.75 for measles: the same factors as here). Readers: B91:B94 take each of the ten disease rows once per band (the tuberculosis rows 74-77 are blank by design); 'CEA - Main'!B52, B71, B85, B99 read B91, B92, B93, B94 in that order; 'Vaccine efficacy data'!B3:B12 and 'Vaccine efficacy in older age g'!B3:B8, B10:B15, B17:B22, B24:B29 read the row of the disease and band their labels name, and the two SUMPRODUCTs over vaccine efficacy line up vaccine by vaccine. Tested the suspicion carried over from the sister target about the View-Hub ratio (see handoffs).",
+  "not_checked": "The GBD figures themselves against IHME's site (not in the repository). The values and judgement factors inside 'Deaths before vaccine administe' beyond the cells my rows read: rows 47-79 of that tab are a unit of their own that has not been audited, and I read only B48:B55 and B66:B79 there. Rows 1-42 and 90-110 of this tab belong to other units; I read them for context and followed the totals in 91-94 but did not audit the illustration rows 96-110. The cited etiology write-up (a document, not in the repository).",
+  "findings": [
+    "deaths-before-vaccine-administe-a55-note-says-six-months"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Probability of death!B87:B89",
+      "suspicion": "The rotavirus share of diarrhoeal deaths in B84 is measured on under-5 deaths and is applied to the three older bands.",
+      "why_dismissed": "The New Incentives model this one was built from does the same ('Disease burden'!I155:I157 multiply by $H$153, the same 0.4099967002), and the $ anchor on B$84 shows it is meant. A modelling choice."
+    },
+    {
+      "cells": "Probability of death!B84:B85",
+      "suspicion": "B85 nets out deaths before six weeks using rotavirus deaths, while the note on 'Deaths before vaccine administe'!A79 speaks of deaths 'due to diarrheal disease'; one of the two might be the wrong base.",
+      "why_dismissed": "B86 is a rotavirus probability, so the rotavirus neonatal share (6.1%) is the consistent base, and the New Incentives model uses rotavirus deaths in the same place ('Disease burden'!I147 =SUM(I145:I146)/I144). The note is loose, not wrong: rotavirus deaths are diarrhoeal deaths. With the all-diarrhoea neonatal share (4.9%) B86 would be about 1.4% higher."
+    },
+    {
+      "cells": "Probability of death!B59",
+      "suspicion": "Only 7.9% of under-5 tetanus deaths are left after the six-week dose, far below every other disease.",
+      "why_dismissed": "Follows from 'Deaths before vaccine administe'!B46 (84% of tetanus deaths are neonatal, times 1.1). The cap in that cell is already filed as deaths-before-vaccine-administe-b46-cap-above-under-one-share; I did not come to it independently, so I wrote no review. B59 reads the right cell."
+    },
+    {
+      "cells": "Probability of death!B48:B70",
+      "suspicion": "Several typed probabilities have only three significant figures (2.68e-05, 1.21e-05, 4.15e-06) and whence.py matches them to many unrelated cells, so a neighbour's value could have been pasted.",
+      "why_dismissed": "The cited 'GBD estimates' tab holds exactly these three-figure values in the Nigeria rows for the same cause and band; the other matches are coincidences among small numbers."
+    },
+    {
+      "cells": "Probability of death!B74:B77",
+      "suspicion": "The band totals and both efficacy tabs read four blank tuberculosis cells.",
+      "why_dismissed": "The note on A71 says tuberculosis is left out on purpose; blank cells add zero and nothing divides by them."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Probability of death!B31",
+      "note": "Test of the sister finding probability-of-death-e8-source-ratio-inverted (givewell-immunization-cash-transfers) against this workbook. The slip in the cited workbook is here too: sources/1aYJ8BOW8o Main!B24 is =B21/B12, IHME over View-Hub (1.000854527), where its explainer in A7 and the HiB cell B48 (=B36/B45, copied exactly into B38 here) divide View-Hub by IHME; the stated ratio is 19.66/19.6768 = 0.99915. But the two rates are almost equal in Nigeria, and B31 holds a typed 1, not the source's 1.000854527: either way round the ratio rounds to 100%, so the cell would hold the same number if the source divided correctly. Setting B31 to 0.9991462026 moves 'CEA - Main'!B264 from 11.73348996 to 11.73268123 (-0.007%). I did not file it: the typed value is within 0.1% of both the source and the corrected figure. This agrees with the earlier handoff on this cell. The New Incentives model itself carries the uncorrected 1.00085 (Inputs!H165 in sources/1OJo6ncFor), which belongs to that workbook, not this one."
+    },
+    {
+      "cells": "Deaths before vaccine administe!A79",
+      "note": "The note says B79 is the share of under-five deaths 'due to diarrheal disease' before six weeks; B77 and B79 are computed from the rotavirus rows 72-74, which is what 'Probability of death'!B85 and B86 need. I judged the wording loose and not worth a finding; for whoever audits rows 47-79."
+    }
+  ],
+  "feedback": "1. recalc.py prints 'could not be recomputed and kept their stored values (Aggregate coverage estimates!D33)' even when D33 is set with the README's replacement formula and its value does change in the output; the note is misleading in that case. 2. A choice the instructions left open: the note on 'Deaths before vaccine administe'!A55 had been noticed by two earlier audits and left for the auditor of that tab's rows 47-79. My row B66 reads the cell, the New Incentives versions in sources/ show which side is stale, and TASK.md asks for a stale note over a correct formula to be filed with impact none, so I filed it under my unit. If the maintainers would rather not have note-only findings outside the unit, this is the one to drop. 3. The 0.1% tolerance and source-error meet awkwardly in B31: a cited ratio that is demonstrably upside down, but whose two readings both round to the typed value. I took the cautious reading (no finding) and recorded the figures in a handoff.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
