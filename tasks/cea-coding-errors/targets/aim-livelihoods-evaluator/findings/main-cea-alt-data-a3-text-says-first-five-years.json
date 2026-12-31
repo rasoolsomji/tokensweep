@@ -1,0 +1,84 @@
+{
+  "id": "main-cea-alt-data-a3-text-says-first-five-years",
+  "snapshot": "4a178bb48b39",
+  "unit": "main-cea-alt-data-r0001-r0062",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA - Alt Data!A3",
+    "Main CEA - Alt Data!A16",
+    "Main CEA - Alt Data!A43",
+    "Reference Evaluator Financials!A21",
+    "Reference Evaluator Financials!A46"
+  ],
+  "claim": "The text of the 'Main CEA - Alt Data' tab (A3, A16, A43) still says the model covers the evaluator's first five years and uses the average spend and money moved 'for each of the first five years', but this tab reads sixteen years of each (rows 19 to 34 and 47 to 62) and its results are sixteen-year NPVs; the two block headings it reads from, 'Reference Evaluator Financials'!A21 and A46, likewise say '(first five years)' over year columns 1 to 17.",
+  "evidence": [
+    {
+      "cell": "Main CEA - Alt Data!A16",
+      "value": "• Tab reference evaluator financials includes the analysis of GiveWell, Giving Green, and Animal Charity Evaluator financials - we use the average spend for each of the first five years and apply a multiplier to account for our expectation that this organization will need to pay higher salaries."
+    },
+    {
+      "cell": "Main CEA - Alt Data!A43",
+      "value": "• Tab reference evaluator financials includes the analysis of GiveWell, Giving Green, and Animal Charity Evaluator financials - we use the average money moved for each of the first five years and apply some discounts to account for uncertainty and conservatism."
+    },
+    {
+      "cell": "Main CEA - Alt Data!A34",
+      "value": 16
+    },
+    {
+      "cell": "Main CEA - Alt Data!B34",
+      "formula": "=HLOOKUP(A34,'Reference Evaluator Financials'!$E$46:$T$56,10,0)*$B$17"
+    },
+    {
+      "cell": "Main CEA - Alt Data!A62",
+      "value": 16
+    },
+    {
+      "cell": "Main CEA - Alt Data!B62",
+      "formula": "=HLOOKUP(A62,'Reference Evaluator Financials'!$E$21:$T$31,10,0)*$B$44"
+    },
+    {
+      "cell": "Main CEA - Alt Data!R65",
+      "value": 16
+    },
+    {
+      "cell": "Main CEA - Alt Data!B84",
+      "formula": "=NPV($B$7,66:66)"
+    },
+    {
+      "cell": "Main CEA!G43",
+      "value": 5
+    },
+    {
+      "cell": "Main CEA!B23",
+      "formula": "='Reference Evaluator Financials'!I55*$B$17"
+    },
+    {
+      "cell": "Reference Evaluator Financials!A21",
+      "value": "Money moved (first five years)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!T21",
+      "value": 16
+    },
+    {
+      "cell": "Reference Evaluator Financials!A46",
+      "value": "Operating costs (first five years)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!T46",
+      "value": 16
+    }
+  ],
+  "expected": "The three text cells of the Alt Data tab should say that it models the first sixteen years, and the two block headings in 'Reference Evaluator Financials' should describe the rows as years since each evaluator began (1 to 17), not the first five.",
+  "proposed_fix": [],
+  "explanation": "'Main CEA - Alt Data' was made from 'Main CEA' by lengthening the horizon. In 'Main CEA' the operating costs (rows 19 to 23) and money moved (rows 36 to 40) take the mean of the reference evaluators for years 1 to 5 (columns E to I of rows 55 and 30 of 'Reference Evaluator Financials'), the timeline in row 43 runs to year 5, and A3 says 'We model the non-profit's first five years in operation given the high levels of uncertainty involved'; there the text and the model agree. In the Alt Data tab the same two blocks run to year 16 (A19:A34 and A47:A62 are typed 1 to 16, and each B cell looks its year up across columns E to T of the reference tab), the timeline in row 65 runs to year 16, and the results in rows 84 to 95 are NPVs over all sixteen columns: B84 is 60.9 million dollars of cost where 'Main CEA'!B62 is 2.3 million. The three explanatory cells were carried over word for word: A3 still ends 'We model the non-profit's first five years in operation given the high levels of uncertainty involved', A16 still says 'we use the average spend for each of the first five years' and A43 'the average money moved for each of the first five years'. A reader of this tab is told that its result (B95, 11.84 dollars per DALY-equivalent against 44.85 in 'Main CEA') rests on five years, when eleven further years are in it, and that A3's stated reason for stopping at five years (high uncertainty) has been applied, when it has not. The same remnant is in the tab the figures come from: the headings of the two blocks that line the evaluators up by year since they began, 'Reference Evaluator Financials'!A21 and A46, say '(first five years)' over year numbers 1 to 17 in E:U, of which this tab reads 1 to 16. I compared every typed input and formula of rows 1 to 62 with 'Main CEA' and these texts are the only things left describing the old horizon; the formulas themselves were extended correctly (the lookup ranges end at column T, year 16, and the row index 10 lands on the mean rows 55 and 30). Innocent reading considered: that 'first five years' describes the reference tab's method and not this tab. A3 speaks of what 'we model', and A16 and A43 of what 'we use', so they describe this tab's own inputs. An earlier audit of 'Main CEA' left these texts as a handoff for this tab's rows without filing; I tested it here and it holds. No number is affected.",
+  "impact": {
+    "size": "none",
+    "basis": "The five cells are text that no formula reads. The formulas of rows 19 to 34 and 47 to 62 and the results in rows 84 to 95 are correct for a sixteen-year horizon as they stand; rewording cannot change 'Main CEA - Alt Data'!B95 (11.84493695) or 'Main CEA'!B73 (44.85134471)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

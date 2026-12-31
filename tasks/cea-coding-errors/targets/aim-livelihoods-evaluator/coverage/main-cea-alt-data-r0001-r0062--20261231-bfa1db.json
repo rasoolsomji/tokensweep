@@ -1,0 +1,58 @@
+{
+  "unit": "main-cea-alt-data-r0001-r0062",
+  "snapshot": "4a178bb48b39",
+  "completed": true,
+  "checked": "Read every row of the unit and compared each typed input and each formula with the same row of 'Main CEA' (compare.py on B7:B17 against B7:B17 and on Main CEA B27:B34 against B38:B45: all 19 pairs equal). Rows 19 to 34 and 47 to 62: checked the HLOOKUP ranges ($E$46:$T$56 and $E$21:$T$31, header rows 46 and 21 holding year numbers 1 to 16 in E:T), that the row index 10 lands on the mean rows 55 and 30, that the match is exact, and that the first five values equal 'Main CEA' rows 19 to 23 and 36 to 40 to every digit; recomputed several by hand from the mean row (for example B29 = 4,051,763.03 x 1.5 and B58 = 168,946,661.6 x 0.69). Followed the mean rows back through 'Reference Evaluator Financials': each evaluator's year-since-start row begins at its own first year (GiveWell column E 2007, Giving Green column R 2020, Animal Charity Evaluators column K 2013), the 2023-dollar rows apply the deflator factor once, and the two formula-typed ACE figures for 2022 and 2023 split the fifteen-month and financial-year totals consistently for money moved and for costs. Followed the unit's results down the tab: the VLOOKUP ranges in rows 66, 67, 74 and 75 cover A19:B34 and A47:B62 in full, rows 68 to 72 and 76 to 80 read B45, B40 and B38 as their labels say, the whole-row NPVs in rows 84, 85, 91 and 92 read rows 66, 70, 74 and 78, which hold numbers only in the year columns, and B95 divides by B8 once. Then pulled, ran unit.py --leads and pick.py --existing.",
+  "not_checked": "No typed figure was checked against its source: the target has no sources folder, so the evaluators' money moved and costs, the 0.69, the 35% and the value per dollar in B38 rest on the workbook alone. I did not audit 'Probability of Success' or 'US GDP deflator' beyond reading the cells this unit's chain passes through. recalc.py cannot recompute the HLOOKUP and approximate VLOOKUP cells (the README says so); I checked those by hand.",
+  "findings": [
+    "main-cea-alt-data-a3-text-says-first-five-years"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Reference Evaluator Financials!E36:T36, Reference Evaluator Financials!R40:U40, Reference Evaluator Financials!K44:U44",
+      "suspicion": "Handoff from the earlier audit, tested: the operating-cost rows convert to 2023 dollars with a deflator looked up on E$8, the year row of the money-moved block, not on row 33, the operating-cost block's own year row.",
+      "why_dismissed": "True, but rows 8 and 33 are built identically (a typed 2007 and =E+1 across), so the two can differ only if someone retypes one starting year, which would also break the block it heads. Untidy, not a slip I would expect the authors to act on."
+    },
+    {
+      "cells": "Main CEA - Alt Data!B38",
+      "suspicion": "Left for a person by the earlier audit of 'Main CEA'!B27: 0.0069971428 income doublings per dollar to GiveDirectly is about twice the 0.00335 units of value per dollar GiveWell commonly quotes.",
+      "why_dismissed": "Not settled. The cell cites no workbook and the description only says the pre-November 2024 GiveWell numbers are used. The value is identical in both CEA tabs, so nothing was mistyped between them. It scales benefits in proportion (halving it would double B95), so a person with the source should confirm it."
+    },
+    {
+      "cells": "Main CEA - Alt Data!B7:B17, Main CEA - Alt Data!B38:B45",
+      "suspicion": "Every entered assumption is typed again in this tab, not linked to 'Main CEA', so the two tabs can drift.",
+      "why_dismissed": "All equal today, and the README describes the tab as having its own copies of the entered assumptions; an alternative-scenario tab with its own inputs reads as the design."
+    },
+    {
+      "cells": "Main CEA - Alt Data!B24:B34, Main CEA - Alt Data!B52:B62",
+      "suspicion": "The 'average' of the three evaluators changes composition over the sixteen years: Giving Green has four years of data, Animal Charity Evaluators eleven, so year 5 is a mean of two, years 6 to 11 of two, and years 12 to 16 are GiveWell alone. Costs fall from year 10 to year 11 (6.92m to 6.08m) and money moved jumps from year 11 to year 12 (60.9m to 116.6m) only because an evaluator drops out of the mean.",
+      "why_dismissed": "The formula does what AVERAGE over the available rows says, and the choice to extrapolate on whoever has data is a modelling one. Recorded because the texts in A16 and A43 describe the figures as the average of the three, which is true only for years 1 to 4; a person may want to know that most of the sixteen-year result rests on GiveWell's own history."
+    },
+    {
+      "cells": "Reference Evaluator Financials!E25",
+      "suspicion": "Animal Charity Evaluators' first year enters the money-moved mean as a typed 0, pulling the year-1 mean down by a third.",
+      "why_dismissed": "K18 is a typed 0 for 2013, the year the key says expenses were first recorded, against costs of 42,688 that year. It reads as data, and I cannot check it without the source."
+    },
+    {
+      "cells": "Main CEA - Alt Data!C74:E80",
+      "suspicion": "The unsuccessful scenario has formulas in years 1 to 3 only and nothing after, where 'Main CEA' has typed zeros.",
+      "why_dismissed": "Blank and zero are the same to NPV. The fact that the three-year length is laid out by hand and does not follow B12 is already filed as main-cea-b12-last-year-input-unwired, which names this tab."
+    },
+    {
+      "cells": "Main CEA - Alt Data!B8",
+      "suspicion": "The doubling-to-DALY ratio is =1/2.5 where several sister AIM models use 1/2.3.",
+      "why_dismissed": "Labelled an AIM assumption, identical in both tabs of this workbook, and the same 1/2.5 appears in other recent AIM models; a choice of constant, not a slip here."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA - Alt Data!A64:A95",
+      "note": "For whoever audits rows 64 to 96: I read these rows to follow the unit's results and found the formulas sound (ranges cover all sixteen years, NPVs read the right rows). I did not check the labels there against the sixteen-year horizon beyond noting that A83 says 'Assuming Success' where 'Main CEA'!A61 says 'Assuming Success - 100%'."
+    }
+  ],
+  "feedback": "unit.py --leads showed no handoffs for these rows although the earlier audit's coverage record left three for this tab; they were worded without cell addresses in this tab's rows, so the picker could not attach them. A free-text 'tab' field on handoffs would let them reach the right auditor. The validator compares a quoted text value with the stored one after trimming, which was enough to quote A16 and A43; A3 holds line breaks and I did not try to quote it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
