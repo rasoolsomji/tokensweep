@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 981 of 1392 |
+| Units audited at least once | 983 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 914 |
+| Findings | 915 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 276 |
+| Unreviewed | 277 |
 
 ## Models
 
@@ -65,7 +65,7 @@ Cost-effectiveness models.
 | [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 2 of 29 | 0 of 29 | 7 | 0 of 7 |
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 1 of 18 | 0 of 18 | 6 | 0 of 6 |
 | [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 10 of 10 | 0 of 10 | 8 | 0 of 8 |
-| [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 4 of 14 | 0 of 14 | 9 | 0 of 9 |
+| [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 5 of 14 | 0 of 14 | 9 | 0 of 9 |
 | [`aim-structured-pedagogy`](aim-structured-pedagogy/README.md) | Ambitious Impact, Lesson plans CEA | 2 | 10 of 10 | 0 of 10 | 9 | 0 of 9 |
 | [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 5 of 5 | 0 of 5 | 1 | 0 of 1 |
 | [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 1 of 12 | 0 of 12 | 3 | 0 of 3 |
@@ -79,7 +79,7 @@ Cost-effectiveness models.
 | [`founders-pledge-suvita`](founders-pledge-suvita/README.md) | Founders Pledge, Suvita example CEA (2022 figures) | 2 | 2 of 2 | 0 of 2 | 2 | 0 of 2 |
 | [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 7 of 7 | 0 of 7 | 4 | 0 of 4 |
 | [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
-| [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 10 of 22 | 0 of 22 | 22 | 0 of 22 |
+| [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 11 of 22 | 0 of 22 | 23 | 0 of 23 |
 | [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 5 of 20 | 0 of 20 | 11 | 0 of 11 |
 | [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 7 of 34 | 0 of 34 | 10 | 0 of 10 |
 | [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 13 of 34 | 0 of 34 | 19 | 0 of 19 |
