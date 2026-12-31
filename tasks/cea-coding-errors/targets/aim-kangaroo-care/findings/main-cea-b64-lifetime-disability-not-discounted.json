@@ -1,0 +1,89 @@
+{
+  "id": "main-cea-b64-lifetime-disability-not-discounted",
+  "snapshot": "4e78984d8d78",
+  "unit": "main-cea-r0065-r0115",
+  "category": "unit-mismatch",
+  "cells": [
+    "Main CEA!B64",
+    "Main CEA!B66"
+  ],
+  "claim": "B66 adds two terms in different units: deaths averted are valued at 33.07 DALYs each, a figure that is already discounted (a whole life lost at age 0), while the morbidity term B64 counts 66.1 years of disability at full value (0.106 x 66.1 = 7.0 DALYs), with no discounting, and B70 then labels the sum 'discounted'.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B66",
+      "formula": "=(B45*B53*B54)+(B61*B64)"
+    },
+    {
+      "cell": "Main CEA!B64",
+      "formula": "=B62*B63"
+    },
+    {
+      "cell": "Main CEA!B64",
+      "value": 7.0066
+    },
+    {
+      "cell": "Main CEA!B62",
+      "value": 0.106
+    },
+    {
+      "cell": "Main CEA!B63",
+      "value": 66.1
+    },
+    {
+      "cell": "Main CEA!B54",
+      "formula": "='Data Standard inputs  tools  re'!B30"
+    },
+    {
+      "cell": "Data Standard inputs  tools  re!B30",
+      "value": 33.07
+    },
+    {
+      "source": "1xFvjzL8eM",
+      "cell": "YLL per death!M7",
+      "value": 33.06801755
+    },
+    {
+      "source": "1xFvjzL8eM",
+      "cell": "YLL per death!C6",
+      "value": 0.03
+    },
+    {
+      "source": "1xFvjzL8eM",
+      "cell": "YLL per death!I7",
+      "value": 82.5
+    },
+    {
+      "cell": "Main CEA!B37",
+      "value": 0.014
+    },
+    {
+      "cell": "Main CEA!B68",
+      "value": 1
+    },
+    {
+      "cell": "Main CEA!A70",
+      "formula": "=\"Value of impact in year of intervention (discounted), per \"&$B$5"
+    },
+    {
+      "cell": "Main CEA!B70",
+      "formula": "=IF(B68=\"ongoing\", B66/B$37, B66*((1-(1-B$37)^B68))/(B$37)) *(1-B$37)^(B69)"
+    }
+  ],
+  "expected": "B64 should value the 66.1 years of disability on the same discounted basis as the rest of the impact, for example with the model's own health discount rate and the template's own formula for an effect spread over a number of years, before it is added to the discounted mortality DALYs.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B64",
+      "formula": "=B62*(1-(1-B37)^B63)/B37"
+    }
+  ],
+  "explanation": "Row 66, the impact per baby, is the sum of a mortality term and a morbidity term. The mortality term multiplies deaths averted by B54, 'DALYs per neonatal death averted', which reads the standard input 33.07. That figure comes from the cited GiveWell sheet ('YLL per death'!M7 in sources/1xFvjzL8eM): the years of life lost by a death at age 0 with a life expectancy of 80 to 82.5 years, after a 3% discount rate and age weighting. So a whole life of some 80 years counts as 33 DALYs. The morbidity term multiplies the reduction in morbidity by B64, 'Morbidity and developmental impact of LBW (DALYs)', which is the disability weight 0.106 times Pakistan's life expectancy of 66.1 years: 7.0 DALYs, every one of the 66 years at full value. The two terms are added as if they were the same unit, and they are not: on the mortality term's basis a lifetime is worth about 33, on the morbidity term's basis 66. The model then implies that a lifetime with a disability weighted 0.106 costs 21% of a death at birth (7.0 against 33.07). The template has a mechanism for exactly this case and it is bypassed. Row 68 asks over how many years the impact is spread, its note says that lives saved are counted in the year they are saved while other health effects may be spread over time, and row 70 discounts an effect spread over B68 years at the health rate B37 with B66*(1-(1-B37)^B68)/B37; its label calls the result 'Value of impact in year of intervention (discounted)'. Because the two terms are summed in B66 before row 70, one value of B68 has to serve both, and it is 1, which is right for the deaths and leaves the 66-year stream undiscounted. Applying row 70's own formula to the morbidity stream alone (66.1 years at 1.4%) gives 4.59 DALYs instead of 7.0. What I checked for an innocent explanation: B64 has no description or source cell, and no note or reviewer comment in columns D to G of rows 62 to 70 says the disability years are meant to be undiscounted; the reviewers' notes on this tab concern other rows. The 2017 GiveWell basis of B54 is the template's standard input and I am not questioning it, nor the choice to apply the sepsis reduction to lifelong disability, nor the disability weight: only that one side of the sum is discounted and the other is not. It remains possible that the author chose to leave morbidity undiscounted, which is why the confidence is medium; the label on row 70 and the model's stated 1.4% health discount rate say otherwise. The correction is unfavourable to the intervention. B64 is one row above my unit; B66 and row 70 are in it.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with Main CEA!B64 set to =B62*(1-(1-B37)^B63)/B37: B64 7.0066 -> 4.589879873, B66 2.510031861 -> 2.093013324 (-16.6%), B98 41.43689893 -> 49.69291657, and the output cells B280 50.19168458 -> 60.19203316 dollars per DALY (+19.9%) and B281 19.92361899 -> 16.6134943 (-16.6%). Putting the disability years on the mortality term's own basis instead (33.07 DALYs for a lifetime, so 0.106 x 33.07 = 3.51) would lower B66 further, to about 1.91."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

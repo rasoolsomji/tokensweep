@@ -1,0 +1,68 @@
+{
+  "unit": "main-cea-r0065-r0115",
+  "snapshot": "4e78984d8d78",
+  "completed": true,
+  "checked": "Read every row of the unit with its descriptions, reviewer notes and cell notes, and rows 5 to 64 above it, which it depends on. Row 66: recomputed both terms by hand (0.1344 x 0.2926 x 33.07 = 1.301 and 0.1726 x 7.0066 = 1.209), traced B54 to the standard inputs tab and from there to the cited GiveWell sheet in sources/1xFvjzL8eM ('YLL per death'!M7, matched by whence.py), and compared the basis of the two terms. Rows 68 to 76: worked through B70 for B68 = 1 and B69 = 0. Rows 82 to 91: checked the typed 1,200, 15, 100%, 100% and 70% against their descriptions and against B19, and which count (B84 or B91) each later cost and impact row uses. Rows 95 to 99: recomputed R1. Rows 105 to 115: recomputed B110 to B112 and B115, read the author's question and the reviewer's reply beside B115, and worked out what share of the babies reached would get effective kangaroo care anyway under two readings. Listed, from snapshot/cells, every cell that reads B66, B70, B76, B84, B91, B95 to B98, B105 to B107, B109, B111, B114 and B115, and read rows 116 to 192 to see how each is used. After a git pull, ran unit.py --leads (nothing on these rows) and pick.py --existing on the cells concerned (nothing filed on them), then read the three findings and four coverage records already in the target.",
+  "not_checked": "The typed figures from sources that are not in the repository: the Ansh pilot figures (1,200 babies, 70% adherence), the 15 hospitals, the 11% baseline coverage from the Pakistan DHS, life expectancy and the GBD 2004 disability weight. The judgement inputs in rows 105 to 109 were checked against their notes only. The template rows below 116 were read to follow references, not audited.",
+  "findings": [
+    "main-cea-b64-lifetime-disability-not-discounted",
+    "main-cea-b82-babies-per-hospital-typed-twice"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B115",
+      "suspicion": "Adherence enters the counterfactual twice. B115 is baseline coverage times adherence (11% x 70% = 7.7%) and is applied to the babies reached, B91, which is already 70% of the babies in the hospitals. If the 7.7% is a share of all babies who would get effective kangaroo care anyway, it is 11% of the babies reached, not 7.7%.",
+      "why_dismissed": "Not filed, because a second reading makes the formula right and the workbook does not choose between them: among the babies who keep up 8 hours with the charity, 11% would have started kangaroo care anyway and 70% of those would have kept it up without the charity. The description states the formula as written, and the author's own question in E115 and the reviewer's reply ('seems fine - get a second check') show it was looked at. For a person: with B115 = B114, R2 in B118 moves from 64.13 to 66.51 (+3.71%), and B280 moves from 50.19 to 63.83 (+27.2%) as the workbook stands, most of that because B158 compounds the share every year (the filed finding main-cea-b158-counterfactual-share-added-to-yearly-discount-rate)."
+    },
+    {
+      "cells": "Main CEA!B96, Main CEA!B91",
+      "suspicion": "R1 charges the cost per baby for all 18,000 babies (B84) while the timing section charges it for the 12,600 adherent babies (B91).",
+      "why_dismissed": "Real, and already filed as main-cea-b176-variable-cost-charged-for-adherent-babies-only. I knew of that finding before starting, so I did not write a repeat-find review; within my rows B96 is the correct side."
+    },
+    {
+      "cells": "Main CEA!B61, Main CEA!B64",
+      "suspicion": "The morbidity term applies a reduction in the risk of sepsis (17%) to a lifetime of low-birth-weight disability, for every baby including those who die.",
+      "why_dismissed": "A modelling choice the descriptions state openly ('as a best guess, we take the reduction in the risk of sepsis'). Only the missing discounting of that term is filed."
+    },
+    {
+      "cells": "Main CEA!B86, Main CEA!B87",
+      "suspicion": "Low birth weight prevalence and kangaroo care initiation are both typed as 100%.",
+      "why_dismissed": "Explained in their descriptions: the 1,200 babies per hospital are already the low-birth-weight babies who receive the intervention."
+    },
+    {
+      "cells": "Main CEA!B110:B112",
+      "suspicion": "B110 shows 'never', B112 is read by nothing, and B111 and B112 use the last year the charity runs if unsuccessful (B106) as their horizon.",
+      "why_dismissed": "Template rows labelled 'in case useful'. With B109 = 0 the logarithm has base 1 and the IFERROR returns 'never' as designed; B111 is 0 and reaches only B118."
+    },
+    {
+      "cells": "Main CEA!B105",
+      "suspicion": "The probability of success is 70% where the label suggests 90% for a direct charity.",
+      "why_dismissed": "A judgement input; the label only suggests a default."
+    },
+    {
+      "cells": "Main CEA!B99, Main CEA!B112",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "B99 is a display of R1 in the other direction and B112 is one of the 'in case useful' rows."
+    },
+    {
+      "cells": "Main CEA!C73, Main CEA!C76, Main CEA!C95",
+      "suspicion": "The unit cells end in a stray quotation mark, and row 66 is labelled 'per year' for a once-in-a-lifetime effect.",
+      "why_dismissed": "Formatting of template text; no number is affected."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!B118",
+      "note": "R2 reads this unit's B98, B105, B111 and B115. An earlier audit left a note that it subtracts B111 and B115 inside one bracket; I add that it is the only place where B115 is applied as a one-off share, which is the reading under which the finding on B158 was filed. Nothing reads B118 except B119."
+    },
+    {
+      "cells": "Main CEA!B59:B60",
+      "note": "The descriptions beside the morbidity validity adjustments repeat the mortality ones word for word ('strong evidence that KC reduces neonatal mortality'). Outside my rows and not filed."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the suspicion about B115 has a larger effect on the headline than either finding I filed, but I could not show which reading the authors meant, so it is in leads_dismissed with its figures and not filed. For main-cea-b64-lifetime-disability-not-discounted I filed at medium confidence because the two terms are demonstrably on different bases, though the workbook does not say in words that morbidity should be discounted; drop it if an unstated choice of that kind counts as the authors' judgement. unit.py --leads did not show the earlier handoff about B118, which reads four cells of this unit but sits three rows below it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

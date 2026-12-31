@@ -1,0 +1,62 @@
+{
+  "id": "main-cea-b82-babies-per-hospital-typed-twice",
+  "snapshot": "4e78984d8d78",
+  "unit": "main-cea-r0065-r0115",
+  "category": "hardcoded-value",
+  "cells": [
+    "Main CEA!B82",
+    "Main CEA!B19"
+  ],
+  "claim": "The number of babies reached per hospital per year is typed twice, 1,200 in B19 (which turns a hospital's yearly cost into a cost per baby) and 1,200 in B82 (which sets the reach), with the same description and source; changing either alone makes the model's cost per hospital move, although the hospital costs in rows 20 to 24 are fixed amounts per hospital.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A19",
+      "value": "Number of babies reached per hospital"
+    },
+    {
+      "cell": "Main CEA!B19",
+      "value": 1200
+    },
+    {
+      "cell": "Main CEA!A82",
+      "value": "Number of babies reached per hospital per year"
+    },
+    {
+      "cell": "Main CEA!B82",
+      "value": 1200
+    },
+    {
+      "cell": "Main CEA!B25",
+      "formula": "=SUM(B22:B24)/B19"
+    },
+    {
+      "cell": "Main CEA!B84",
+      "formula": "=B82*B83"
+    },
+    {
+      "cell": "Main CEA!B96",
+      "formula": "=B$30+B$31*B84"
+    },
+    {
+      "cell": "Main CEA!B96",
+      "value": 1310500
+    }
+  ],
+  "expected": "One of the two cells should read the other (B82 =B19, or B19 =B82), so that the cost per baby and the number of babies always describe the same hospital.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B82",
+      "formula": "=B19"
+    }
+  ],
+  "explanation": "Rows 20 to 24 give a hospital's costs per year: set-up spread over three years (1,500), hiring and facility management (60,000) and monitoring (7,200), 68,700 dollars in all. B25 divides that by B19, the babies reached per hospital, to get 57.25 dollars per baby. In the reach section B82 gives the babies reached per hospital per year again, B84 multiplies it by the 15 hospitals, and B96 multiplies the cost per baby by B84. With both cells at 1,200 the two cancel and the variable cost is 68,700 x 15 = 1,030,500 a year, as it should be. The two cells carry the same description ('Data from Ansh pilot') and the same link, and the description on B86 confirms they are one quantity ('1,200 is the number of babies receiving the intervention'). Because each is typed, a revision to one of them silently changes what a hospital costs. With B82 = 1,500 alone, B96 rises from 1,310,500 to 1,568,125: fifteen hospitals now cost 25% more to run, only because more babies pass through them. With B19 = 1,500 alone the reverse happens and the same hospitals cost 20% less. Linked, the hospital cost stays at 1,030,500 and only the cost per baby moves. The template keeps costs, effect and reach in separate sections on purpose, and it expects each to be filled in once; here the per-hospital costs made the cost section need the reach figure, and it was typed again instead of referenced. Innocent explanation considered: that the two cells are meant to differ (babies costed against babies reached). Their labels, descriptions and sources are the same and nothing in the model distinguishes them.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: both cells hold 1,200. recalc.py, B82 set to 1500 with the workbook as it stands: B25 unchanged at 57.25, B84 18000 -> 22500, B96 1310500 -> 1568125 (+19.7%), B280 50.19168458 -> 46.93231551 (-6.49%). Same input with B19 reading B82: B25 57.25 -> 45.8, B96 unchanged at 1310500, B280 -> 40.15334766 (-20%). B19 set to 1500 alone: B25 -> 45.8, B96 1310500 -> 1104400 (-15.7%), B280 -> 43.41271673 (-13.5%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
