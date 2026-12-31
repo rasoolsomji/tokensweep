@@ -1,0 +1,43 @@
+{
+  "unit": "cea-simple-r0001-r0040",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "All 22 formula cells of column D, reference by reference with trace.py, each matched to the row of CEA - Main it restates (I read CEA - Main rows 1 to 271 in full for this): D9=B6, D10=B10, D11=B14, D12=B16, D13=B21, D14=B56, D15=B49, D16=B59, D20=B60, D21 = B61/B5/B136 (under-five benefits only), D24/D25 and D28:D30 = shares of B125:B129 and equal to B139:B141, D33=B186, D34=B162, D35 and D36 = B255 and B256 over B254 (scenario 1 is funging, scenario 2 is leverage, as labelled), D39 against B264, D40=B271. Worked through D39 algebraically: D21/D28 is B137, and the three factors reproduce B168, B190 and B257, with the two leverage/funging terms added inside one factor as the full tab adds B255 and B256 to B254; nothing is added where the full tab multiplies or the reverse, and the benchmark is read from B136, not typed. Compared the two tabs with recalc.py as they stand (D39 = B264 = 11.73348996, D40 = B271 = 4689.330582, D13 = B21, D16 = B59, D28:D30 = B139:B141) and after changing one input at a time: B6=2, Uptake!B30=0.2, Vaccine efficacy data!B15=0.7, B38=0.8, B179=-0.3, B153=-0.1, B215=0.4, B216=0.6, B136=0.003, B60=100, B55=0.5, B211=0.01, B5=250000, B111=0.5 (with the README's formula for Aggregate coverage estimates!D33). D39 equalled B264 and D40 equalled B271 to every digit shown in every case, and D16, D13 and the shares followed B59, B21 and B139:B141 (except under B5, below). Typed cost-effectiveness results in G9:H15: recomputed each by setting the full tab's cell to the percentile guess in E or F (B6, B14, B16, B56, B49) and reading B264: 22.70, 9.81, 15.23, 8.02, 3.97, 19.23, 5.97, 17.25, 7.99, 16.67 against the typed 23, 10, 15, 8, 4, 19, 6, 17, 8, 17; all ten agree after rounding and sit in the right column. Each best guess in D lies between its E and F. Compared the layout with the sister simple tab in sources/1wgOBAp8bN (Simple CEA rows 20 to 38): same construction, including the final formula. After my own examination: --leads showed no handoff and no finding for these rows; a search of the coverage records for handoffs naming this tab found one mention (the handoff on CEA - Main!A49, which notes that CEA_simple!C15 calls the same number mortality averted; I agree both labels describe B49, which already carries the B38 ratio, and no number is affected).",
+  "not_checked": "The percentile guesses in E9:F15 are judgement values described as rough guesses in the notes on E4 and F4; they have no source to check against. I did not audit the cells of CEA - Main that the simple tab reads beyond confirming each is the right quantity (B271's own construction in rows 268 to 270 belongs to the unit that holds it). Changes to vaccination rates were tested only through the README's replacement formula for Aggregate coverage estimates!D33.",
+  "findings": [
+    "cea-main-a129-label-says-per-infant"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA_simple!D6",
+      "suspicion": "The grant size is typed (100000) where the full tab holds it in CEA - Main!B5, while every other best-guess input in column D is pulled from the full tab. With B5=250000, recalc.py leaves D10, D13 and D16 at 34,247, 1,836 and 26.07 while B10, B21 and B59 scale by 2.5.",
+      "why_dismissed": "Nothing becomes wrong. The simple tab states its own grant size in row 6 (typed in all five columns) and its counts are right for that size; D19, D21 and D39 do not depend on it (D39 stayed equal to B264 at 11.73348996 with B5=250000), and the README calls the donation an arbitrary size. A person may still prefer D6 to read B5."
+    },
+    {
+      "cells": "CEA_simple!G9:H15",
+      "suspicion": "Typed results that might no longer match the model, or might have been produced by overriding the simple tab's own cells.",
+      "why_dismissed": "They match B264 after rounding when the full tab's input is set to each guess (figures under checked). Overriding only the simple tab's D cells gives slightly different numbers (for D15: 8.57 and 15.33 against the typed 8 and 17), because D24:D36 keep reading the full tab; the typed values follow the full-model route, which is the right one."
+    },
+    {
+      "cells": "CEA_simple!D21",
+      "suspicion": "Labelled 'Initial cost-effectiveness' but 9.0, where the full tab's initial estimate B137 is 13.4.",
+      "why_dismissed": "D21 sits under the heading 'Under-five mortality benefits' and counts those only; D39 divides it by the under-five share D28, which restores B137 exactly. The sister simple tab in sources/1wgOBAp8bN does the same."
+    },
+    {
+      "cells": "CEA_simple!D35:D36",
+      "suspicion": "Funging and leverage rows might be swapped (the sister tab lists leverage first).",
+      "why_dismissed": "D35 reads B255, the scenario in which government would replace the grantee's costs (funging), and D36 reads B256, the scenario in which the programme would go unfunded (leverage). The labels match, and D39 adds the two, so order cannot matter."
+    },
+    {
+      "cells": "CEA_simple!D15",
+      "suspicion": "Labelled as mortality averted while CEA - Main!A49 says incidence averted; and with B38 changed the older age bands do not move.",
+      "why_dismissed": "B49 carries the mortality-to-incidence ratio through B39, so the simple tab's wording is accurate. The older bands not following B38 is the filed finding cea-main-b76-older-bands-omit-mortality-ratio; the simple tab follows the full tab exactly under B38=0.8 (both 8.908420155). Likewise B111=0.5 moved neither tab, which is the filed finding on B112."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "recalc.py prints its note that Aggregate coverage estimates!D33 'could not be recomputed and kept its stored value' even when the command replaces D33 with the README's formula and the result visibly follows the change; the note is misleading in that case. I wrote a review of cea-main-a262-label-names-new-incentives as a repeat find although a review by this model is already on file, because AGENTS.md says to do so when one comes across a filed slip independently; it is not meant to count. The finding filed in this cycle is on a row outside the unit (CEA - Main row 129), reached because D25 and D30 read it; an earlier coverage record had left the same point as a handoff, which the tool did not show me because the handoff names a tab other than my unit's.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

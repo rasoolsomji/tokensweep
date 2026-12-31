@@ -1,0 +1,90 @@
+{
+  "id": "cea-main-a129-label-says-per-infant",
+  "snapshot": "914cb2f66376",
+  "unit": "cea-simple-r0001-r0040",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA - Main!A129"
+  ],
+  "claim": "The label on row 129 says the row is the units of value from long-term income increases 'per infant counterfactually vaccinated', but B129 is =B114, the total for the whole cohort (1,007 units for 1,836 infants, where a per-infant figure would be about 0.55); the wording is the New Incentives model's label for its per-infant row.",
+  "evidence": [
+    {
+      "cell": "CEA - Main!A129",
+      "value": "Units of value generated from long-term income increases per infant counterfactually vaccinated"
+    },
+    {
+      "cell": "CEA - Main!B129",
+      "formula": "=B114"
+    },
+    {
+      "cell": "CEA - Main!B129",
+      "value": 1007.127565
+    },
+    {
+      "cell": "CEA - Main!A114",
+      "value": "Units of value generated from long-term income increases"
+    },
+    {
+      "cell": "CEA - Main!B114",
+      "formula": "=B112*B113"
+    },
+    {
+      "cell": "CEA - Main!A113",
+      "value": "Units of value generated from deaths averted among people under age 15"
+    },
+    {
+      "cell": "CEA - Main!B21",
+      "value": 1836.356865
+    },
+    {
+      "cell": "CEA - Main!B133",
+      "formula": "=sum(B125:B129)"
+    },
+    {
+      "cell": "CEA - Main!A128",
+      "value": "Units of value from 50-74 deaths averted"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!E139",
+      "value": "Units of value generated from long-term income increases per infant counterfactually vaccinated"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!I139",
+      "formula": "=I98/I38"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!I139",
+      "value": 1.231804642
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!E140",
+      "value": "Units of value from long-term income increases (before accounting for leverage and funging)"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!I140",
+      "value": 14889.69447
+    }
+  ],
+  "expected": "A129 should describe a cohort total, as the four rows above it do, for example 'Units of value generated from long-term income increases' (the wording of A114, which B129 copies).",
+  "proposed_fix": [
+    {
+      "cell": "CEA - Main!A129",
+      "value": "Units of value generated from long-term income increases"
+    }
+  ],
+  "explanation": "Row 129 is the last line of the block 'Summary of value generated' (rows 125 to 129). B125 to B128 are the units of value from deaths averted in each age band for the whole cohort, and B129 is =B114. B114 is =B112*B113: a ratio times the units of value from deaths averted among people under 15 (B113, a cohort total), so it is a cohort total as well, 1,007 units. B133 ('Total units of value generated') adds B125:B129 together, which only makes sense if all five are totals, and CEA_simple!D25 and D30 divide B129 by the under-five total and by the grand total. The label nevertheless says 'per infant counterfactually vaccinated'. The cohort has 1,836 counterfactually vaccinated infants (B21), so a per-infant figure would be about 0.55, not 1,007. The wording comes from the New Incentives model this tab was adapted from (sources/11WUg59i_k, cited in the note on A110): there, row 139 with exactly this label is the per-infant figure (=I98/I38, the total divided by the children counterfactually vaccinated, 1.23 in Bauchi), and the total has its own row 140 with a different label ('Units of value from long-term income increases', 14,890 in Bauchi). In this workbook the per-infant step does not exist, and the label was put on the total. I looked for a reading under which the label is right and found none: nothing in the chain B110 to B114 is divided by the number of infants, and the number format of B129 is a whole number like the totals above it. An earlier coverage record for this target (the audit of Uptake rows 1 to 30) noted the wording and left it because the New Incentives model has the same words on its summary row; in that model the words sit on a per-infant value, so they are right there and wrong here. The formula is correct and nothing needs to change but the label. The row is outside my unit; I came to it because CEA_simple!D25 and D30 read B129.",
+  "impact": {
+    "size": "none",
+    "basis": "A129 is text that no formula reads. recalc.py gives CEA - Main!B129 = 1007.127565, B114 = 1007.127565, B21 = 1836.356864 and B133 = 4493.057668; the outputs B264 (11.73348996) and B271 (4689.330582) are correct as they stand and cannot change when the label is reworded."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
