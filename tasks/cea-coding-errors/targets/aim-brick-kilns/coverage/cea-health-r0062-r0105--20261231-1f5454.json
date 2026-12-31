@@ -1,0 +1,63 @@
+{
+  "unit": "cea-health-r0062-r0105",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Every row of the unit, reference by reference with trace.py, after reading rows 41 to 61 above it and rows 106 to 135 below it and every label, description, source and note on rows 42 to 105. B62 (top-down: DALYs from ambient air pollution in five states x 8% kiln share x 95% FCBTK and zigzag share / average kiln count; all four references are the rows their labels name and the states in the DALY sum B43:B47 are the states in the kiln count B53:B57). B69 (450 kg PM2.5 reduction / 9% = 5,000 kg emitted per kiln per year, x 0.003 DALY per kg = 15; the 5,000 kg agrees with the 5.02 tons typed in CEA-GHG!B41). B73 (61.52 lakh bricks), B75, B77 (bricks x 3 kg x 0.273 g/kg / 1000 x 11.5% = 580 kg; grams to kilogrammes handled once), B78, B80, B82 (sum of the PM2.5 and SO2 DALYs), B85 (simple average of B62 and B82, as labelled). B88:B94: each ratio is winter over summer, B93 averages the five, B94 = B93/(B93+1) is the winter share of annual exposure for two six-month seasons, as D94 says. B96, B100 (= B96), B105 (= B101 x (1+B102) x (1+B103) x (1+B104) = 9% x 0.95 x 0.8 x 0.8 = 5.472%, each adjustment once). Columns J, K and L of rows 100 to 105 against the template's formulas. Readers of the unit's rows: B107 (= B100*B105), B111, B115, B130; CEA-GHG!B42 (= B78/B76/1000, tons of SO2 emitted), CEA-GHG!B95 (= B78/1000, tons of SO2 reduction), CEA-GHG!B63:B65 (= B102, B103, B104) and 'Calc Short-term warming'!B33:B34; each reads the cell its label names. The hidden tab 'Calc DALY per kiln (not used)', an earlier version of rows 41 to 96, row by row against the unit (its rows 24 to 41 hold the same bottom-up block with the same values). Summed column O of 'Data DALY burden from GBD' for the Indian states (27,408,369.9) against the India row (27,408,370.34) after noticing that Bihar's figure is a round integer and low for its population: the states add up to the national figure, so nothing to report. Both points left by earlier audits (B80 and B96) were tested with recalc.py; see the finding and the first dismissed lead. Then unit.py --leads, pick.py --existing on B62:B105, K105:K107, E100 and CEA-GHG!B111, and a search of the target's coverage records for handoffs naming this tab.",
+  "not_checked": "No typed value could be compared with its source: the target has no source workbooks (sources/ lists none) and the figures come from papers and web pages (GBD 2021, Brooks et al., LC-IMPACT, Weyant et al., a Smart Air blog post), so 450 kg, 9%, 11.5%, 0.003 and 0.0009 DALYs per kg, 61.52 lakh bricks, the three SO2 emission factors and the ten city pollution figures in B88:B92 are unverified. I did not judge whether a six-month winter, or cities outside the Indo-Gangetic plains (Mumbai, Chennai, Hyderabad), are the right basis for the seasonality factor: those are modelling choices. Rows 106 onward and the CEA-GHG rows were read only as readers of this unit. The filed finding cea-health-a88-ratio-labels-reversed lies in these rows; I was told of it before I began, so I did not write a repeat-find review, but the cells are as it describes (B88 =196/71 under a label that says summer/winter).",
+  "findings": [
+    "cea-health-b96-seasonality-applied-to-both"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-Health!B80",
+      "suspicion": "Handoff from two earlier audits, tested here. B80 = B78*B79/B76 turns the average SO2 reduction back into total SO2 emitted by dividing by the 11.5% relative reduction (B76). One of the two averaged reductions, B72 (450 kg, 'See fig 3 at bottom, similar SO2 as PM2.5 emissions'), is the same figure as the PM2.5 reduction in B66, which the sheet ties to a 9% reduction (B67; B69 divides B66 by it). Divided by 11.5% it implies 3,913 kg of SO2 per kiln per year. The PM2.5 emitted is 5,000 kg (B66/B67; 5.02 tons in CEA-GHG!B41), and the second SO2 estimate implies 5,045 kg (B73*B74*B75/1000). So if the note means that a kiln emits about as much SO2 as PM2.5, the first estimate is understated by 22%.",
+      "why_dismissed": "Not filed, because the workbook cannot say which of three readings was meant and they lead to different cells. (a) The 450 kg is an SO2 reduction in its own right and the 11.5% applies to it: the sheet is as intended. (b) SO2 emitted equals PM2.5 emitted and falls by 9%: B80 should be =AVERAGE(B72/B67,B77/B76)*B79. recalc.py: B80 4.030957565 -> 4.520088, B85 +1.25%, CEA-Health!B313 314.558381 -> 310.675985 (-1.23%), CEA-GHG!B321 unchanged. (c) SO2 emitted equals PM2.5 emitted and falls by 11.5%: B72 should be =B66/B67*B76 (575 kg). recalc.py: the same change in CEA-Health, and in addition CEA-GHG!B42 4.478841739 -> 5.02232, CEA-GHG!B95 0.5150668 -> 0.5775668, CEA-GHG!B321 2.158609867 -> 2.211871257 (+2.47%). Under (b) and (c) both SO2 estimates give about 5.02 tons, equal to the PM2.5 figure, which fits the wording of the note on D72; but the note cites a figure in a paper that is not in the repository (medRxiv 2023.11.16.23298642), and the hidden earlier tab has the same construction with the same note ('Calc DALY per kiln (not used)'!B30, B38). A person with the paper open can settle it in a minute: does its figure 3 show SO2 emissions, or SO2 reductions?"
+    },
+    {
+      "cells": "CEA-Health!K105",
+      "suspicion": "The uncertainty-column copy of the discounted effect size is =K101*(1+K103)*(1+K104) and leaves out the rebound factor of row 102 that B105 applies (0.0576 against 0.05472). The template's rule (note on I7) is that column K repeats column B's formula. Row 102 was added by the authors; CEA-GHG!K66 has the same omission.",
+      "why_dismissed": "Real, but nothing reads K105 (K107 is =K100) and the column ends in #REF! (K115, K124, K128:K131), so no number can change: recalc.py with =K101*(1+B102)*(1+K103)*(1+K104) moves K105 to 0.05472 and nothing else. An earlier audit of rows 106 to 171 recorded the same point with K107 and did not file it; the README describes the section as unused. It would need fixing if the section were repaired."
+    },
+    {
+      "cells": "CEA-Health!E100",
+      "suspicion": "The source cell beside 'DALYs caused by each kiln' reads 'India: satellite paper / Pakistan: satellite paper / Bangladesh: satellite paper / Nepal: Emissions study' and D100 speaks of 'kiln estimates from various papers'. That describes the earlier per-country calculation in the hidden tab 'Calc DALY per kiln (not used)'. B100 now reads B96, a single figure for northern India whatever location is chosen in B4.",
+      "why_dismissed": "A leftover source note with no number behind it. D42 says plainly that only one estimate, for northern India, is calculated, and the README repeats it, so a reader is not misled about what B100 is. Untidy, not filed."
+    },
+    {
+      "cells": "CEA-Health!B101",
+      "suspicion": "The 9% reduction is typed three times: B67 (used to turn the 450 kg reduction into total emissions), B101 (the effect applied to the DALYs) and CEA-GHG!B48. D101 invites the reader to stress-test B101, and a change there does not reach B67.",
+      "why_dismissed": "B66 and B67 are a pair: 450 kg is 9% of the 5.02 tons a control kiln emits, and their quotient, the kiln's emissions, should not move when the assumed effect is varied. Linking B67 to B101 without also scaling B66 would make the bottom-up estimate wrong. So the separate typed values behave correctly under the stress test the note suggests. 450/0.09 = 5,000 against 5,020 in CEA-GHG!B41 is rounding (0.4%)."
+    },
+    {
+      "cells": "CEA-Health!B101",
+      "suspicion": "B100 includes DALYs from SO2 (4.03 of the 19.03 in the bottom-up estimate), but the whole of it is reduced by the 9% PM2.5 effect, while the sheet's own figure for the SO2 reduction is 11.5% (B76).",
+      "why_dismissed": "A simplification in the authors' favour of caution, small (the SO2 part is about a fifth of one of the two estimates), and the row is labelled as the PM2.5 effect. A modelling choice."
+    },
+    {
+      "cells": "CEA-Health!B76",
+      "suspicion": "Raising or lowering the assumed SO2 reduction changes the DALYs a kiln is said to cause before the intervention: with B76 = 10% in place of 11.5%, B80 goes from 4.03 to 4.30 and CEA-GHG!B42 (tons of SO2 a kiln emits) from 4.48 to 4.77, because the typed 450 kg in B72 does not scale with it.",
+      "why_dismissed": "The same thing as the first lead seen from another side; the PM2.5 block behaves the same way with B66 and B67. It shows the typed reductions and their percentages are pairs to be changed together, which the sheet does not say. Recorded with the first lead for a person; not a separate slip."
+    },
+    {
+      "cells": "CEA-Health!B94",
+      "suspicion": "Whether B93/(B93+1) is the right adjustment, and whether it is applied in the right direction.",
+      "why_dismissed": "If kilns cause 8% of ambient PM2.5 while they fire and nothing in the other six months, their share of the year's exposure is 8% times the winter share of annual exposure, which is winter/(winter+summer) = ratio/(ratio+1) with the ratio as winter over summer. That is what B94 holds (0.703) and what D94 says. Correct for the top-down estimate."
+    },
+    {
+      "cells": "CEA-Health!B100",
+      "suspicion": "Mechanical lead: B100 ('DALYs caused by each kiln') reads a row with a different label (B96, 'Final adjusted DALYs per kiln').",
+      "why_dismissed": "The same quantity under the template's label for the effect section; the units agree (DALYs per kiln per year)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA-GHG!B111",
+      "note": "Seen while following CEA-Health!B76 downstream, already recorded as a dismissed lead by the audit of CEA-GHG rows 100 to 152 and still unfiled: B111 is a typed 0.115, a copy of 'CEA-Health'!B76, while CEA-GHG!B42 two steps earlier divides by 'CEA-Health'!B76 itself. With 'CEA-Health'!B76 set to 0.1, B42 becomes 4.77 tons and the second SO2 estimate would then take 11.5% of it (549 kg) while the first uses 477 kg (CEA-GHG!B95). Whether it can change a result depends on the filed finding cea-ghg-b127-reads-first-so2-estimate."
+    }
+  ],
+  "feedback": "The launch message for this cycle named the one finding already filed in my rows and described the two open handoffs before I began, so my examination of B80, B96 and A88:A92 was not blind in the way TASK.md step 3 intends; I say so here so that the finding is not counted as an independent discovery of the point (two earlier audits by the same model had raised it as a handoff). What is new in the finding is the reading of the D96 note and the evidence from the hidden earlier tab. Choice the instructions left open: I filed the B96 point at medium confidence, where earlier audits held it back, because the sheet's stated reason for the factor and its own earlier version both limit it to the top-down estimate; I left the B80 point unfiled because three readings lead to three different cells. unit.py --leads cut the B96 handoff off at about 600 characters, so its last clause ('so I did not file it') was only visible in the coverage record itself.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

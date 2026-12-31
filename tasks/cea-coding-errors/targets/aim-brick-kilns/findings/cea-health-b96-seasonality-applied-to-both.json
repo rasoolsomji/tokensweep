@@ -1,0 +1,93 @@
+{
+  "id": "cea-health-b96-seasonality-applied-to-both",
+  "snapshot": "5aed9aae4cba",
+  "unit": "cea-health-r0062-r0105",
+  "category": "logic-slip",
+  "cells": [
+    "CEA-Health!B96"
+  ],
+  "claim": "B96 multiplies the average of both DALY estimates (B85) by the 70% seasonality factor (B94), but the reason the sheet gives for that factor (D87: studies that attribute a share of ambient air pollution to kilns measure it in the kiln season) concerns only the top-down estimate B62, which is the only one built on such a share (B50); the bottom-up estimate B82 is built from a kiln's emissions over the whole year and is scaled down as well.",
+  "evidence": [
+    {
+      "cell": "CEA-Health!B96",
+      "formula": "=B85*B94"
+    },
+    {
+      "cell": "CEA-Health!B85",
+      "formula": "=AVERAGE(B62,B82)"
+    },
+    {
+      "cell": "CEA-Health!D87",
+      "value": "We are concerned that the studies that attribute a % of ambient air pollution to brick kilns report numbers observed during the period that brick kilns are active, i.e. the 6 dry months of winter. If that's correct, then these studies overestimate the total contribution of kilns to PM2.5 over the whole year. Here, we calculate an adjustment factor to correct for that. It is based on the fact that pollution in the winter is generally higher, so, when calculating a full-year average, winter should be weighted more heavily (i.e., more than 50%)."
+    },
+    {
+      "cell": "CEA-Health!B62",
+      "formula": "=B48*B50*B51/B60"
+    },
+    {
+      "cell": "CEA-Health!A50",
+      "value": "Percentage of AAP attributable to kilns, IG plains"
+    },
+    {
+      "cell": "CEA-Health!B82",
+      "formula": "=B69+B80"
+    },
+    {
+      "cell": "CEA-Health!B69",
+      "formula": "=B66*B68/B67"
+    },
+    {
+      "cell": "CEA-Health!C66",
+      "value": "kg/kiln/year"
+    },
+    {
+      "cell": "CEA-Health!B80",
+      "formula": "=B78*B79/B76"
+    },
+    {
+      "cell": "CEA-Health!B94",
+      "value": 0.7033707371
+    },
+    {
+      "cell": "CEA-Health!D96",
+      "value": "Note that, if our assumption about seasonality is wrong, this is likely to be an under-estimate. But it's good to lean conservative anyway, given the uncertainty in many of our inputs."
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!N4",
+      "formula": "=N3/2"
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!M4",
+      "value": "halved to account for seasonality"
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!N3",
+      "formula": "=GEOMEAN(K17:K20)"
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!N10",
+      "formula": "=GEOMEAN(N4,D29)"
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!M10",
+      "value": "geometric mean us + Eil"
+    }
+  ],
+  "expected": "The seasonality factor applied to the top-down estimate only, before the two estimates are averaged: the average of B62*B94 and B82, which is 16.59 DALYs per kiln per year where the sheet has 13.77.",
+  "proposed_fix": [
+    {
+      "cell": "CEA-Health!B96",
+      "formula": "=AVERAGE(B62*B94,B82)"
+    }
+  ],
+  "explanation": "Rows 42 to 96 make two estimates of the DALYs a kiln causes per year and average them. Estimate 1 (B62, 'top-down') takes the DALYs from ambient air pollution in five states, multiplies by the share of that pollution attributed to kilns (B50, 8%, from a published study) and divides by the number of kilns. Estimate 2 (B82, 'bottom-up') uses no attribution share: it takes the kilogrammes of PM2.5 and SO2 a kiln emits in a year (reductions measured over the whole firing season in the Brooks trial, divided by the relative reduction, in kg/kiln/year) and multiplies by DALYs per kilogramme. B85 averages the two, and B96 multiplies that average by B94 (70%), the share of annual PM2.5 exposure that falls in the six winter months.\n\nThe reason for the 70% is written in D87 and is specific: studies that attribute a percentage of ambient pollution to kilns may report the percentage observed while kilns are firing, so that percentage overstates the kilns' share of the year's pollution. That is an argument about B50, and B50 enters only B62. Nothing in estimate 2 is a share observed in one season: a kiln's emissions for the season are its emissions for the year, since it does not fire in the other months, and the DALYs per kilogramme are not seasonal figures. So the factor corrects estimate 1 and, applied as it is to the average, also removes 30% of estimate 2 for which the sheet gives no reason.\n\nWhat I checked to rule out intent. (1) The note on D96 says the result is 'likely to be an under-estimate' if the seasonality assumption is wrong, and that it is good to lean conservative. That note is about the assumption in D87 being wrong (the studies reporting full-year shares after all); it does not say the factor is meant to cover the bottom-up estimate, and it implies the authors believed the result is not an under-estimate when the assumption holds. With the factor on both estimates it is an under-estimate even when the assumption holds. (2) The workbook's own earlier version of this calculation, the hidden tab 'Calc DALY per kiln (not used)', applies the seasonality discount to the top-down figure alone: N3 is the mean of the top-down DALYs per kiln (K17:K20, each a pollution share times DALYs divided by kilns), N4 halves it with the note 'Kilns only run half the year, and we think estimates of their contribution to air pollution are from the brick season, not averaged over the year', and only then does N10 combine it with a second, outside figure ('geometric mean us + Eil'; the cell it read, D29, is now empty). The bottom-up block on that tab (rows 23 to 41, total 19.03) is not halved. (3) No label on rows 84 to 96 says the adjustment is meant for both estimates; A96 is just 'Final adjusted DALYs per kiln'.\n\nWhat the workbook cannot show: whether the authors, having restructured the calculation into an average followed by an adjustment, chose to discount both estimates as a general margin of caution. The position of the seasonality block under the heading 'Final estimate' (row 84), after the average, is compatible with that. I rate this medium for that reason. Two earlier audits of neighbouring rows saw the same point and left it as a handoff because of the D96 note; this finding rests on the reading of that note given above and on the earlier tab.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py --set 'CEA-Health!B96==AVERAGE(B62*B94,B82)': B96 13.76533671 -> 16.58790617 (+20.5%), B107 0.7532392249 -> 0.9076902256, B312 (DALYs per $1,000) 3.179060106 -> 3.830923416 (+20.5%), B313 ($ per DALY) 314.558381 -> 261.0336703 (-17%). CEA-GHG!B321 does not change (2.158609867). The model is more cost-effective with the correction, so the present figure errs on the cautious side."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
