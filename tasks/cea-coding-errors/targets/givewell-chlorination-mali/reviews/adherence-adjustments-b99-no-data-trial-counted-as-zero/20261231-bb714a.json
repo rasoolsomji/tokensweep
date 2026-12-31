@@ -1,0 +1,25 @@
+{
+  "finding": "adherence-adjustments-b99-no-data-trial-counted-as-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the author's model: I noticed this on my own while checking that Adherence adjustments!E94:E98 read the right weights from the Mortality effect tab, before reading the finding. E94:E98 are 'Mortality effect'!Q5:Q9 in trial order and sum to 1. Row 99 is labelled 'Weighted average' and B99 and C99 are SUMPRODUCTs of rows 94 to 98 with those weights, with no division. Reller 2003 has the text '(no data)' in B94 and nothing in C94, and SUMPRODUCT counts both as zero, so the trial enters the baseline treatment rate as 0% and the self-report ratio as 0 at its 2.05% weight. Column D is unaffected, since D94 has a figure. Dividing by the weights of the four trials that report the figure is the only reading of 'Weighted average' under which a trial marked '(no data)' is not counted as zero. I looked for a note saying zero was meant for Reller and found none. The effect is small, as the finding says, because B110 subtracts only about five points of displaced baseline treatment from 52 points of coverage.",
+  "impact_check": "recalc.py, my own run with the finding's two formulas: B99 0.09623476916 -> 0.09825269627 (+2.1%), C99 0.7078213017 -> 0.7226634612 (+2.1%), B107 0.06811701958 -> 0.07100363356 (+4.24%), B110 0.4709640988 -> 0.4687472101 (-0.471%), Uduma CEA!C2 8.056379485 -> 8.104531946 (+0.598%), G2 13.35604617 -> 13.42565593 (+0.521%), H2 9.545112868 -> 9.5899423 (+0.47%), I2 4.808782695 -> 4.847882791 (+0.813%). Same as the finding's figures.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!B94",
+      "value": "(no data)"
+    },
+    {
+      "cell": "Adherence adjustments!E94",
+      "formula": "='Mortality effect'!Q5"
+    },
+    {
+      "cell": "Adherence adjustments!B99",
+      "formula": "=SUMPRODUCT(B94:B98,$E$94:$E$98)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
