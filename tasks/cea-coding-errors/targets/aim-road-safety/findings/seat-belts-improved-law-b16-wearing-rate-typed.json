@@ -1,0 +1,74 @@
+{
+  "id": "seat-belts-improved-law-b16-wearing-rate-typed",
+  "snapshot": "66795ce5497b",
+  "unit": "calculations-r0001-r0054",
+  "category": "hardcoded-value",
+  "cells": [
+    "Seat belts - Improved law!B16",
+    "Calculations!C7"
+  ],
+  "claim": "'Seat belts - Improved law'!B16, the expected seat-belt wearing rate, is a typed 0.54 with the description 'See calculations tab', while the weighted average it refers to, Calculations!C7 = 0.5425, is read by nothing; every other figure the case tabs take from Calculations is a reference, so the Egypt case is 0.46% off its own calculation and does not follow the rates and weights in Calculations!B4:C6.",
+  "evidence": [
+    {
+      "cell": "Seat belts - Improved law!A16",
+      "value": "Enforcement: Expected seat-belt wearing rate"
+    },
+    {
+      "cell": "Seat belts - Improved law!B16",
+      "value": 0.54
+    },
+    {
+      "cell": "Seat belts - Improved law!C16",
+      "value": "See calculations tab"
+    },
+    {
+      "cell": "Calculations!C7",
+      "formula": "=(B4*C4)+(B5*C5)+(B6*C6)"
+    },
+    {
+      "cell": "Calculations!C7",
+      "value": 0.5425
+    },
+    {
+      "cell": "Seat belts - Improved law!B18",
+      "formula": "=B11*B13*B14*B15*B16*(1-B17)"
+    },
+    {
+      "cell": "Seat belts - New law!B22",
+      "formula": "=Calculations!C30"
+    },
+    {
+      "cell": "Seat belts - New law!B17",
+      "formula": "=Calculations!C23"
+    },
+    {
+      "cell": "Child restraints - New law!B18",
+      "formula": "=Calculations!B46"
+    },
+    {
+      "cell": "Drink driving - Improved law!B16",
+      "formula": "=Calculations!B60"
+    },
+    {
+      "cell": "Seat belts - Improved law!B7",
+      "formula": "=Calculations!B14"
+    }
+  ],
+  "expected": "B16 should read the weighted average: =Calculations!C7.",
+  "proposed_fix": [
+    {
+      "cell": "Seat belts - Improved law!B16",
+      "formula": "=Calculations!C7"
+    }
+  ],
+  "explanation": "Calculations rows 1 to 7 are headed 'Seat belts - improved law' / 'Expected seat-belt wearing rate' and compute a weighted average of three wearing rates (70% at weight 0.45, 51.8% at 0.2, 35.4% at 0.35) in C7 = 0.5425, shown as 54% by its 0% format. The Egypt tab's B16 has the matching label and the description 'See calculations tab', but holds a typed 0.54, the displayed value, and trace.py shows that nothing reads C7. All the other rows whose description is 'See calculations tab' are references: B7 on all six tabs (=Calculations!B14), 'Seat belts - New law'!B16 and B22, 'Child restraints - New law'!B8 and B18, 'Drink driving - Improved law'!B16, and the speed bump cost ('Seat belts - New law'!B17 is a reference to this tab as well). So the three rates and three weights of this block are wired to nothing, and B16 enters the Egypt benefit (B18, B19, B27) at a value 0.46% below the calculation it cites. This is more than rounding of an entered value: the number is a result the workbook computes, the difference is above the 0.1% the instructions allow for, and a change to any rate or weight in Calculations!B4:C6 does not reach the result. The publisher's Egypt country workbook in sources/ (1U0WdV5stB) has the same typed 0.54 beside the same C7, so the typed copy was carried along with the tab. An earlier coverage record for this target (unit summary-r0001-r0011) noted the typed value as a handoff and left it unfiled as rounding; I file it from the Calculations side because C7 is the only result on this tab that no case reads.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with 'Seat belts - Improved law'!B16 set to =Calculations!C7: B18 9261.999913 -> 9304.879542 (+0.463%), Summary!C2 16.87790676 -> 16.80012839 and Summary!D2 89.69581502 -> 89.28247025 (-0.461%). It also does not follow its inputs: setting Calculations!C4 to 0.2 and C6 to 0.6 moves C7 from 0.5425 to 0.456 and leaves B16 at 0.54 and Summary!C2:D2 unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

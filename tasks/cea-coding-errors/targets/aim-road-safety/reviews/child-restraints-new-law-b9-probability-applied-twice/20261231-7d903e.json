@@ -1,0 +1,38 @@
+{
+  "finding": "child-restraints-new-law-b9-probability-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I came to it independently while auditing calculations-r0001-r0054: following Calculations!B54 (cost of a child seat) into 'Child restraints - New law'!B8 and on through B9, B10 and B11 to the yearly government cost row, before I had read any finding for this target. Checked again for this review: B9 is =935132*B28*B18*B20 and its description in C9 ends '* Probability of success'; B10 =B8*B9 prices those seats; B11 =B7+B10 adds the enforcement cost; row 36 is =$B$11*$B$20. B20 (0.15) is therefore applied to the seat cost twice and to the enforcement cost once. trace.py on B20 shows its other readers apply it once each: the DALYs in B21 carry it and the yearly DALY row is a plain =$B$21. I looked for a reading under which both factors belong: the first would have to be something other than the chance that the law passes (a share of seats the state buys, say), but the description names it as the probability of success and expected use is already a separate factor (B18). The two country workbooks in sources/ carry the same pair (1U0WdV5stB 'Child restraints - New law'!B9 =935132*B28*B18*B20 and E36 =$B$11*$B$20), so the slip came with the tab; that does not make it a choice, since nothing in either workbook explains a squared probability. Removing B20 from B9 is the fix that keeps row 36 the same as in the other five tabs. Category and size are right; it moves only the total cost per DALY, not the charity's own.",
+  "impact_check": "recalc.py with 'Child restraints - New law'!B9 set to =935132*B28*B18: B9 19337.74995 -> 128918.333, B10 2622969.641 -> 17486464.27, B11 4039264.181 -> 18902758.81, E36 605889.6271 -> 2835413.822, B43 2914949.797 -> 13641245.16, B60 and Summary!D4 318.1847824 -> 1236.733548 (+289%), B65 9.036039361 -> 2.324777412; Summary!C4 unchanged at 68.56238736. The same figures as the finding gives.",
+  "evidence": [
+    {
+      "cell": "Child restraints - New law!B9",
+      "formula": "=935132*B28*B18*B20"
+    },
+    {
+      "cell": "Child restraints - New law!B10",
+      "formula": "=B8*B9"
+    },
+    {
+      "cell": "Child restraints - New law!B11",
+      "formula": "=B7+B10"
+    },
+    {
+      "cell": "Child restraints - New law!E36",
+      "formula": "=$B$11*$B$20"
+    },
+    {
+      "cell": "Child restraints - New law!B8",
+      "formula": "=Calculations!B54"
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Child restraints - New law!B9",
+      "formula": "=935132*B28*B18*B20"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
