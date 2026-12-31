@@ -1,0 +1,68 @@
+{
+  "unit": "uduma-cea-r0001-r0038",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. For each of rows 5 to 9, 14, 19, 21, 22, 27, 31 to 34 and 37, read the supporting tab the row points into ('Baseline mortality' rows 1 to 42, 'External validity adjustments' rows 1 to 29, 'Moral weights' rows 1 to 16, 'Morbidity effect' rows 1 to 17, 'Over-5 mortality scaling' rows 14 to 21, 'Mortality effect' rows 1 to 13, 'Internal validity adjustments' rows 1 to 12 and 22 to 44) and checked that columns G, H and I land on the Mali, Burkina Faso and Cote d'Ivoire row or column, for the quantity, age group and year the label names, and that column F reads the same Mali cell as G (it does in every row but 6). Checked the calculated rows 10, 12, 13, 15, 18, 20, 23 to 26, 28, 35, 36 and 38 formula by formula and against the stored values; one pattern runs across F:I in each. Row 2: checked that C2, D2 and E2 pair each country's result with its own cost in 'Uduma costs' row 9 (C is Mali large piped, D Mali, E Burkina Faso, F Cote d'Ivoire). Listed every formula outside the unit that reads rows 1 to 38 (search of snapshot/cells) and checked each reader takes the row and column it means to: the simple CEA (rows 13 and 23), 'Baseline mortality' B37:D40, 'Internal validity adjustments' C28:E28 and C30:E30, 'LeverageFunging' F4:I4, and rows 44, 45, 58, 65, 73, 75, 101 and 116 to 119 of this tab. Compared the over-5 chain with the November 2022 model in sources/1sppKf7uwB ('ILC_long term' rows 17 to 25) and with what I had read of the DSW tab of givewell-water-quality-2025. Re-derived the two findings already filed on these rows with my own recalc.py runs and reviewed them. Then pulled, ran unit.py --leads and tested the leads left for these rows.",
+  "not_checked": "The reference block K:M beyond confirming that nothing in the Uduma columns reads it (the README says it is not part of the result and most of it is #REF!). The supporting tabs beyond the cells these rows read: their own formulas and typed values belong to their units. No typed number in columns F:I of this unit exists to run whence.py on (every cell is a formula); the typed K5:M5 and K31:M31 belong to the reference block.",
+  "findings": [
+    "uduma-cea-b20-note-describes-kremer-value",
+    "uduma-cea-b32-note-cites-clasen-2015"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Uduma CEA!F11:I11",
+      "suspicion": "The Uduma columns have no plausibility cap: row 11 is empty in F:I, so row 12, =MIN(F10,F11), returns the initial estimate and row 24 is always 1, while the note on B11 says the row places a cap on the under-5 effect. Left by earlier audits as a point for a person.",
+      "why_dismissed": "Not settled, so not filed. MIN ignores an empty reference, so the formulas do what an uncapped model needs and no number is wrong. The caps in 'Internal validity adjustments'!C39:C44 are imports for Evidence Action's programmes in Kenya, Uganda and Malawi from a workbook that is not public, and they show #REF!; no cap for Mali, Burkina Faso or Cote d'Ivoire exists anywhere in the workbook, so I cannot name what F11:I11 should contain. For scale: the initial estimates are 8.9%, 11.5% and 8.7%, against caps of 17.1% to 17.9% for in-line chlorination and 8.2% to 13.9% for dispensers in the November 2022 model. A person may want to confirm that leaving Uduma uncapped was intended; Burkina Faso's 11.5% is above two of the three dispenser caps."
+    },
+    {
+      "cells": "Uduma CEA!D2",
+      "suspicion": "Lead left by another agent: D2, headed 'Mali and Burkina Faso (large piped systems only)', averages F2 (Mali, large piped) with H2, the all-systems Burkina Faso column.",
+      "why_dismissed": "Already tested and dismissed in the coverage record of uduma-cea-r0077-r0119 (Burkina Faso's systems serve about 3,100 people each, like Mali's large piped ones, and no separate column exists). I checked the part in my rows: the weights are 'Uduma costs'!C9 for F2 and E9 for H2, the costs of the same two columns, so the average is built as its header describes."
+    },
+    {
+      "cells": "Uduma CEA!F5:G5, Uduma CEA!F19:G19, Uduma CEA!F21:G22",
+      "suspicion": "Mechanical leads: the formula changes partway across rows 5, 6, 8, 9, 19, 21, 22 and 34, with F and G both reading the Mali cell.",
+      "why_dismissed": "Deliberate: column F is Mali counting only large piped systems, so it shares Mali's population share, mortality, adjustments and moral weights with G. Only row 6 reads a different cell in F from G, and that is the filed finding uduma-cea-f6-reads-unadjusted-mortality."
+    },
+    {
+      "cells": "Uduma CEA!F23:I23",
+      "suspicion": "The over-5 chain applies the under-5 external validity adjustment (row 9), which contains the ratio of the country's under-5 enteric share to the trials', on top of the over-5 scaling factor in row 21, which already divides by the country's under-5 enteric share.",
+      "why_dismissed": "The same construction is in the November 2022 model ('ILC_long term' rows 20 to 22) and the water quality model, and the two factors use different data (a three-source blend against GBD alone), which the coverage record of over-5-mortality-scaling-r0001-r0049 already recorded as a choice of method."
+    },
+    {
+      "cells": "Uduma CEA!F36",
+      "suspicion": "Mechanical lead: F36 is read by nothing, and 'Internal validity adjustments'!C28 and C30 read column G where F22 then takes the result for column F.",
+      "why_dismissed": "F and G hold identical values in rows 12 and 36 because both are Mali, so the Mills-Reincke adjustment computed from G serves F exactly."
+    },
+    {
+      "cells": "Uduma CEA!K8:M8, Uduma CEA!K22:M22",
+      "suspicion": "In the reference block, row 8 reads the columns of 'Internal validity adjustments' headed ILC Kenya, Uganda and Malawi for a block headed DSW, and row 22 reads F8:H8, which are 0 because row 7 points at empty cells.",
+      "why_dismissed": "The reference block is not part of the result and nothing in the Uduma columns reads rows 8 or 22 of it (the simple CEA's two readers of the block are already filed as uduma-simple-cea-h38-reads-dsw-reference-column). The README lists the block as a leftover."
+    },
+    {
+      "cells": "Uduma CEA!B21",
+      "suspicion": "The note on B21 refers to the tab 'Over-5 mortality scaling factor' and to mortality 'attributed to diarrhea'; the tab is named 'Over-5 mortality scaling' and uses enteric infections.",
+      "why_dismissed": "Imprecise wording that points a reader to the right tab and the right quantity; not a mislabel."
+    },
+    {
+      "cells": "Uduma CEA!F5:I5, Uduma CEA!F6:I6",
+      "suspicion": "Row 5 uses 2021 population shares while rows 6 and 19 use 2022 mortality rates.",
+      "why_dismissed": "The column headers and notes in 'Baseline mortality' say so and give the reason (2021 was the latest population data); the README notes it too."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Internal validity adjustments!C7:E8",
+      "note": "The summary block of this tab (rows 4 to 8) is headed for Evidence Action's programmes and has no columns for Uduma; rows 7 and 8 in F:H point at empty cells of row 35 and show blank and 0. Whoever corrects uduma-cea-f22-over-5-omits-bundled-adjustment may want the product built here, in the tab's own 'Internal validity adjustment for over-5 mortality' row, for the Uduma columns, and read from Uduma CEA row 22."
+    },
+    {
+      "cells": "Uduma CEA!F44:I45",
+      "note": "Seen while listing readers of the unit, not audited: row 44 is =F13 and row 45 is =F14 (under-5 deaths averted and the under-5 moral weight) at the head of the income-effects block. The auditor of rows 41 to 53 should check that row 45 is meant to carry a moral weight into an income calculation."
+    }
+  ],
+  "feedback": "Three things. (1) Both findings filed here are stale notes that are word for word the ones filed in givewell-water-quality-2025; I filed them briefly for this target because the notes are in this workbook too, as earlier cycles did for the same tab family, and said in each that it is not an independent discovery. A maintainer who prefers one record per shared note can drop them. (2) Two findings now exist on Uduma CEA!F22:I22 for the same slip (uduma-cea-f22-over-5-omits-bundled-adjustment and uduma-cea-f22-over-5-adjustment-omits-bundled-treatments), filed by two audits running at the same time before either had merged; I reviewed the first and said in that review that the second is a duplicate. (3) I listed the target's findings folder once before running unit.py --leads, after my own examination of the rows was finished; nothing I filed or dismissed changed as a result. On the tools: unit.py prints every cell of column J as an 'empty cell inside a filled row' lead (30 lines here) although J is a spacer column with a header in row 1 only; suppressing a column that is empty in every row would shorten the output.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

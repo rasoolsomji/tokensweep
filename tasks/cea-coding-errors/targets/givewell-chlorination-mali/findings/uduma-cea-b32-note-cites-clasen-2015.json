@@ -1,0 +1,61 @@
+{
+  "id": "uduma-cea-b32-note-cites-clasen-2015",
+  "snapshot": "7bc238f20dda",
+  "unit": "uduma-cea-r0001-r0038",
+  "category": "label-mismatch",
+  "cells": [
+    "Uduma CEA!B32"
+  ],
+  "claim": "The note on B32 says the row is the effect size of home chlorination products from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias, and links the 2015 review, but the row holds 0.737, built on the 0.69 that 'Morbidity effect'!B2 takes from an unpublished 2022 update of that meta-analysis; the label also calls the figure a 'relative risk reduction' although it is a relative risk.",
+  "evidence": [
+    {
+      "cell": "Uduma CEA!B32",
+      "value": "Relative risk reduction for diarrhea episodes"
+    },
+    {
+      "cell": "Uduma CEA!F32",
+      "formula": "='Morbidity effect'!B6"
+    },
+    {
+      "cell": "Uduma CEA!F32",
+      "value": 0.737173913
+    },
+    {
+      "cell": "Morbidity effect!A6",
+      "value": "Diarrhea RR adjusted for self-report bias"
+    },
+    {
+      "cell": "Morbidity effect!B6",
+      "formula": "=1-((1-B2)*B5)"
+    },
+    {
+      "cell": "Morbidity effect!A2",
+      "value": "Diarrhea relative risk with chlorination"
+    },
+    {
+      "cell": "Morbidity effect!B2",
+      "value": 0.69
+    },
+    {
+      "cell": "Uduma CEA!F35",
+      "formula": "=F31*(1-F32)*F33*F34"
+    }
+  ],
+  "expected": "The note on B32 should name the source the value now rests on, the 2022 update of the Clasen meta-analysis described in the note on 'Morbidity effect'!A2, not the 2015 publication and its DOI; and the label should say relative risk, not relative risk reduction.",
+  "proposed_fix": [
+    {
+      "cell": "Uduma CEA!B32",
+      "value": "Relative risk for diarrhea episodes"
+    }
+  ],
+  "explanation": "Not an independent discovery: the same stale note is filed in givewell-water-quality-2025 as dsw-long-term-a33-note-cites-clasen-2015; it is in this workbook too, so it is filed here briefly. Row 32 copies 'Morbidity effect'!B6 in every column, which adjusts the typed relative risk in B2 for self-report bias (0.69 becomes 0.737). The note on B32 reads: 'This is the effect size of home chlorination products from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias.' followed by the DOI of the 2015 Cochrane review. The note on 'Morbidity effect'!A2, the cell the figure comes from, says 'Based on unpublished update to Clasen Meta-analysis, 2022 update'. So the source tab was updated to say where 0.69 comes from and the note on the model row was not; a reader who follows the DOI on B32 finds the 2015 review, whose figure the sister finding gives as 0.77, not the number behind this row. The finding filed in this target on 'Internal validity adjustments'!B11 notes the same 2015 citation on the morbidity adjustment; this is the model row itself. Separately, the label on the same cell says 'Relative risk reduction' while the value is a relative risk: rows 35 and 36 use 1-F32, and the source row is labelled 'Diarrhea RR adjusted for self-report bias'. Read literally, a 'reduction' of 0.737 would be a 74% fall in diarrhoea where the model applies 26%. I am not questioning the value 0.69, which cites an unpublished source and cannot be checked. Innocent reading considered: 'the Clasen meta-analysis' loosely covers its update. The note names the 2015 paper and links it, and the workbook itself distinguishes the two in the Morbidity effect tab. No number is affected by either point.",
+  "impact": {
+    "size": "none",
+    "basis": "The note and label sit on a cell that no formula reads. Row 32 is ='Morbidity effect'!B6 in every column and rows 35 and 36 use it correctly as a relative risk; rewording cannot change Uduma CEA!C2:I2."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
