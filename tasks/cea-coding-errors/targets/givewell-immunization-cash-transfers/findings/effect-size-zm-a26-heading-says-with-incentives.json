@@ -1,0 +1,39 @@
+{
+  "id": "effect-size-zm-a26-heading-says-with-incentives",
+  "snapshot": "2b1cfde27e35",
+  "unit": "effect-size-zm-r0001-r0041",
+  "category": "label-mismatch",
+  "cells": [
+    "Effect size - ZM!A26"
+  ],
+  "claim": "The heading in A26 calls rows 27 to 32 'Implied vaccination rates with incentives', but those rows add only the effect of ZM (reminders, no cash) to the coverage without ZM, so they are the implied rates with ZM and without incentives; the heading is the one over the matching rows of 'Effect size - mCCTs' (A64), where it is right.",
+  "evidence": [
+    {"cell": "Effect size - ZM!A26", "value": "Implied vaccination rates with incentives"},
+    {"cell": "Effect size - ZM!A2", "value": "Increase in vaccination rates due to ZM"},
+    {"cell": "Effect size - ZM!A35", "value": "Baseline (without SMS)"},
+    {"cell": "Effect size - ZM!B28", "formula": "=B14+B21"},
+    {"cell": "Effect size - ZM!B14", "formula": "=B37"},
+    {"cell": "Effect size - ZM!B21", "formula": "=B$6*B$7*B$8*B44"},
+    {"cell": "Effect size - ZM!B44", "formula": "=(1-B37)*$B75"},
+    {"cell": "Effect size - ZM!B28", "value": 0.8439482116},
+    {"cell": "Effect size - ZM!C28", "value": 0.7973521661},
+    {"cell": "Effect size - mCCTs!A64", "value": "Implied vaccination rates with incentives"},
+    {"cell": "Effect size - mCCTs!B66", "formula": "=B52+B59"},
+    {"cell": "Effect size - mCCTs!C66", "value": 0.7696396373},
+    {"cell": "CEA Main!B6", "value": 0}
+  ],
+  "expected": "A26 should say that rows 27 to 32 are the implied vaccination rates with ZM (SMS reminders and the other ZM components), not with incentives.",
+  "proposed_fix": [
+    {"cell": "Effect size - ZM!A26", "value": "Implied vaccination rates with ZM"}
+  ],
+  "explanation": "This tab estimates the effect of ZM alone (A2: 'Increase in vaccination rates due to ZM'); the cash incentives are estimated on the sister tab 'Effect size - mCCTs'. Rows 27 to 32 are each row of 'Baseline' (rows 13 to 18, which copy rows 36 to 41, headed 'Baseline (without SMS)': observed coverage of ZM-enrolled infants with the trial's SMS effect taken out) plus the same visit's row of 'Best guess for effect size' (rows 20 to 25: the SMS effect from the Korangi trial times the three ZM adjustments in rows 6 to 8). No incentive enters them: no cell of rows 13 to 25 or 36 to 48 reads the incentive amount or the mCCTs tab. In column B there is no incentive at all ('CEA Main'!B6 is 0: high coverage districts get ZM only), yet B28 is shown as a rate 'with incentives'. Rows 11 to 32 of this tab have the layout of rows 49 to 70 of 'Effect size - mCCTs', heading for heading: A11 and mCCTs A49 are both 'Best guesses across sequence', A12 and A50 'Baseline', A26 and A64 'Implied vaccination rates with incentives', and B28 (=B14+B21) has the form of mCCTs B66 (=B52+B59). On the mCCTs tab the heading is right, since rows 58 to 63 there are the effect of the incentives. So the heading came across with the block and was not reworded. A reader would be misled about what the number is: for low coverage districts the two tabs show two different Penta-1 figures under the identical heading (0.7973521661 here in C28, 0.7696396373 in 'Effect size - mCCTs'!C66), and only the second includes any effect of incentives. I looked for an innocent reading: 'incentives' is used throughout the workbook for the cash transfers only (for example 'CEA Main'!A6, 'Incentive amount per visit'), and the note on D6 of this tab lists ZM's parts as SMS and 'additional components', none of them an incentive. The other headings on the tab that came from the same template (A11, A12, A19, and 'Benchmark 1' in A4 and A34 on a tab with one benchmark) are not wrong about their numbers, so only A26 is filed. An earlier audit of rows 42 to 86 left this heading as an untested lead for these rows; this finding is the result of testing it.",
+  "impact": {
+    "size": "none",
+    "basis": "A26 is text that no formula reads, and rows 27 to 32 under it are read by nothing (the mechanical leads list them as calculated numbers nothing else reads; trace.py shows no reader). The formulas in B27:C32 are right for what they compute. Rewording A26 cannot change CEA Main!C68 (9.264793619), C88 (4461.8954) or C77 (11.98477005)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
