@@ -1,0 +1,61 @@
+{
+  "id": "leveragefunging-h8-burkina-faso-share-blank",
+  "snapshot": "7bc238f20dda",
+  "unit": "leveragefunging-r0001-r0070",
+  "category": "inconsistent-formula",
+  "cells": [
+    "LeverageFunging!H8"
+  ],
+  "claim": "H8, the share of total costs covered by GiveWell for Burkina Faso, holds a single space in place of the formula its four neighbours in the row have, so the Burkina Faso column shows no figure where 67% belongs.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!D8",
+      "value": "Percentage of total costs covered by GiveWell"
+    },
+    {
+      "cell": "LeverageFunging!G8",
+      "formula": "='Uduma costs'!D18/'Uduma costs'!D17"
+    },
+    {
+      "cell": "LeverageFunging!H8",
+      "value": " "
+    },
+    {
+      "cell": "LeverageFunging!I8",
+      "formula": "='Uduma costs'!F18/'Uduma costs'!F17"
+    },
+    {
+      "cell": "LeverageFunging!H9",
+      "formula": "='Uduma costs'!E19/'Uduma costs'!E17"
+    },
+    {
+      "cell": "LeverageFunging!H9",
+      "value": 0.3287571088
+    },
+    {
+      "cell": "Uduma costs!E18",
+      "value": 1.387951942
+    },
+    {
+      "cell": "Uduma costs!E17",
+      "value": 2.067734289
+    }
+  ],
+  "expected": "H8 should hold the same formula as the rest of row 8 for its own column, GiveWell's cost per person divided by the total cost per person for Burkina Faso, which gives 67.1%.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!H8",
+      "formula": "='Uduma costs'!E18/'Uduma costs'!E17"
+    }
+  ],
+  "explanation": "Row 8 is 'Percentage of total costs covered by GiveWell', one cell per place: Overall, Mali (large piped systems only), Mali, Burkina Faso, Cote d'Ivoire. E8, F8, G8 and I8 each divide row 18 of 'Uduma costs' (GiveWell's cost per person) by row 17 (total cost per person) in the matching column B, C, D and F. H8, the Burkina Faso cell, is not a formula: the snapshot records it as a text cell holding one space, which displays as blank. Row 9 just below, the share covered by other actors, is complete in all five columns, and its Burkina Faso cell H9 reads column E of 'Uduma costs' as expected (32.9%). The two rows are complements (in every other column they add to 1), so the missing figure is 1 - 0.3288 = 67.1%, which is what the formula for column E returns. A space typed over a cell is the usual way a formula is lost by accident; nothing in the tab gives a reason to leave Burkina Faso out of this one row, and the rows that carry Burkina Faso's own figures through the rest of the tab (12, 15, 16, 21 onwards) are all filled. Rows 8 and 9 are a display of the cost breakdown: no formula reads either, so no result is affected. What a reader loses is the one figure that shows Burkina Faso has the largest GiveWell share of the three countries.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula reads row 8. recalc.py with H8 set to ='Uduma costs'!E18/'Uduma costs'!E17: H8 blank -> 0.6712428912; E8:G8, I8 and E9:I9 unchanged; Uduma CEA!C2:I2 unchanged (C2 8.056379485, G2 13.35604617, H2 9.545112868, I2 4.808782695)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
