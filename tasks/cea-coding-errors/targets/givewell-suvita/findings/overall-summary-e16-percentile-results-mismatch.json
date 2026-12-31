@@ -1,0 +1,35 @@
+{
+  "id": "overall-summary-e16-percentile-results-mismatch",
+  "snapshot": "5fea61ebb33d",
+  "unit": "simple-version-sms-r0001-r0021",
+  "category": "transcription-error",
+  "cells": ["Overall summary!E16:F16"],
+  "claim": "Overall summary!E16:F16 give 13 and 52 as the cost-effectiveness at the 25th and 75th percentile increase in vaccination rates, but with the percentile values the same row states in C16:D16 (0.77% and 3.77%, the adjusted increase less and plus 1.5 points) the model gives 9.0 and 43.8; 13 and 52 are instead what the model gives when the unadjusted increase in 'Suvita - SMS'!D5 is set to 1% and 4%, the figures C16 and D16 display after rounding.",
+  "evidence": [
+    {"cell": "Overall summary!B16", "formula": "='Suvita - SMS'!D18"},
+    {"cell": "Overall summary!C16", "formula": "=B16-0.015"},
+    {"cell": "Overall summary!C16", "value": 0.007681434237},
+    {"cell": "Overall summary!D16", "formula": "=B16+0.015"},
+    {"cell": "Overall summary!D16", "value": 0.03768143424},
+    {"cell": "Overall summary!E16", "value": 13},
+    {"cell": "Overall summary!F16", "value": 52},
+    {"cell": "Suvita - SMS!D18", "formula": "=D5*D16"},
+    {"cell": "Suvita - SMS!D5", "value": 0.02},
+    {"cell": "Overall summary!E15", "value": 43},
+    {"cell": "Overall summary!F15", "value": 19},
+    {"cell": "Overall summary!E18", "value": 25},
+    {"cell": "Overall summary!F18", "value": 27}
+  ],
+  "expected": "E16 and F16 should be the model's result for SMS reminders in Maharashtra ('Suvita - SMS'!D291) with the increase in vaccination rates at the values in C16 and D16, everything else unchanged: 9 and 44. If 13 and 52 are the intended results, C16:D16 should instead show the adjusted increases they correspond to (about 1.13% and 4.54%).",
+  "proposed_fix": [
+    {"cell": "Overall summary!E16", "value": 9},
+    {"cell": "Overall summary!F16", "value": 44}
+  ],
+  "explanation": "The notes on E12 and F12 say columns E and F hold, for each parameter, the programme's overall cost-effectiveness at the 25th and 75th percentile value, holding all other parameters constant. Row 16 is the increase in vaccination rates: B16 reads the adjusted increase 'Suvita - SMS'!D18 (2.27%), and C16 and D16 are formulas taking 1.5 percentage points off and adding 1.5 points, 0.77% and 3.77% (the 0% number format shows them as 1% and 4%). The other two rows with percentiles reproduce from the model as it stands: setting 'Suvita - SMS'!D22 to C15 and D15 (0.24, 0.54) gives 42.8 and 19.1 against the typed 43 and 19, and setting 'Suvita - SMS'!D65 to C18 and D18 gives 24.7 and 27.0 against the typed 25 and 27. So the typed results were produced with this model. Row 16 does not reproduce: with the adjusted increase 'Suvita - SMS'!D18 at C16 and D16 the model gives 9.04 and 43.77, not 13 and 52. I tried the other ways the percentile could have been entered. Putting C16 and D16 into the unadjusted input 'Suvita - SMS'!D5 gives 10.2 and 49.6; overwriting D18 with 1% and 4% gives 11.7 and 46.5. Setting the unadjusted input D5 to 1% and 4% gives 13.28 and 52.66 (adjusted increases of 1.13% and 4.54%), which is the typed 13 and, to within a point, the typed 52. The likeliest history is that the rounded figures shown in C16 and D16 were typed into the model's unadjusted input row. Either way the row contradicts itself: the 25th-percentile result is 44% higher than the model gives at the 25th-percentile value shown beside it, and the 75th-percentile result 19% higher. The workbook cannot say which side the authors would change, so both readings are given; the proposed fix keeps the percentile formulas and corrects the typed results. Found while comparing the short restatements of the SMS model with one another; the Overall summary unit itself was not audited in this cycle.",
+  "impact": {
+    "size": "small",
+    "basis": "E16:F16 are typed and nothing reads them, so no output cell (Overall summary!B3:B8) changes under either reading; the wrong numbers are the stored ones in the summary table. recalc.py, watching 'Suvita - SMS'!D291 (26.40517863 as published): 'Suvita - SMS'!D18 set to 0.007681434237 (C16) -> 9.042514084, set to 0.03768143424 (D16) -> 43.76784319; typed results are 13 and 52. Reading under which the results stand: 'Suvita - SMS'!D5 set to 0.01 -> D18 0.01134071712, D291 13.27817416; D5 set to 0.04 -> D18 0.04536286847, D291 52.65918758; then C16:D16 (0.77%, 3.77%) are the figures that are off. Checks that the other typed results match the current model: D22=0.24 -> 42.81393422 (typed 43), D22=0.54 -> 19.11239837 (typed 19), D65=0.7497991265 -> 24.65903372 (typed 25), D65=0.9497991265 -> 26.98722694 (typed 27)."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
