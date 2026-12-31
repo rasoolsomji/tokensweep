@@ -1,0 +1,38 @@
+{
+  "unit": "household-income-r0001-r0012",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "Every cell of the tab (50 cells, 13 of them formulas). Rows 3 to 7: F is national mean times the inflation factor of its own row, G is F times $B$12 with the anchor correct in all five rows. Rows 10 to 12: B11 reads C5, which is Kenya's median and the 2015 survey its note names; B12 is filed (ratio the wrong way up). Inflation factors in E against the survey years in D: equal years carry equal factors (2015: 1.235 for Ethiopia and Kenya; 2016: 1.219 for Malawi and Rwanda; 2013: 1.256) and the factors fall as the year rises; the factor for 2015 to 2019 inside B11 (1.079) is smaller than the one for 2015 to 2022 (1.235), as it should be. whence.py on all typed figures: the only matches are the same cells of the 2023 version of this workbook (sources/1GEQDO03Zt); the PovcalNet PDF, the Laterite report and the inflation calculator are not in the repository. Every reader of the tab, traced: Kenya!C58 reads G5, Burundi!C49 reads G3, Rwanda!C42:W42 read G7, Malawi!C44:W44 read G6, Ethiopia!C41:W41 read G4, each its own country's row, each times 12, once. In each country tab I then read the rows from 'Adjusted profit' to the two totals: the baseline is added to a profit that is per adopting household per year (profit per tree times incremental trees per adopter), the change in ln(income) is discounted, multiplied by 'Household members' once, and summed; the analysis tabs read those totals (row 12) and do not apply a household size again. Kenya!D58:W58 (=$C58*D23) and Burundi!D49:W49 (=C49) carry the first column across where the other three tabs repeat the reference; the values are the same in every year.",
+  "not_checked": "The typed PovcalNet means and medians, the survey years, the inflation factors and the 79.09 against their sources: none of the cited documents is in the repository. The country tabs above the rows named, and the rest of the analysis tabs, beyond what was needed to follow the income figure to the results.",
+  "findings": ["household-income-b12-served-ratio-inverted"],
+  "leads_dismissed": [
+    {
+      "cells": "Household Income!B3:B7",
+      "suspicion": "Handoff from the Rwanda audit, tested here: PovcalNet means may be per person per month in purchasing-power dollars, while the country tabs use them as household income in the same dollars as the tree profits. If so the baseline is too small by about the household size and every result is overstated.",
+      "why_dismissed": "Not filed: nothing in the workbook contradicts itself on this, and the cited PDF is not in the repository. What the workbook says: B2 is headed only 'Mean ($/Month)', with no basis given; C2 is 'Median HH income'; G2 is 'Input: estimated mean household income for population served'; the country tabs label the reader 'Household Annual Income (Mean)' and their note says 'Monthly mean income multiplied by 12 to estimate mean household annual income'; rows 10 to 12 compare C5 with a figure the B10 note describes as the median household income of participants for the past 30 days (8,000 KSH, about 79.09 dollars), and find them within 1%. So the authors read the figures as per household per month throughout, and the formulas are consistent with that reading: profit per household per year over income per household per year, times 12 once, household members applied once to the change in ln(income) and never to the baseline. No cell says per person, per capita or PPP anywhere in the workbook. Each country tab does hold a household size (row 'Household members': Kenya 5, Burundi 4.8, Rwanda 4.3, Malawi 4.5, Ethiopia 5 in the first years). If column B is per person and column G is multiplied by those sizes, recalc.py gives: Kenya!C66 0.1464584492 -> 0.02963383926, Burundi!C57 0.3104956794 -> 0.06547217528, Rwanda!C50 0.08438045561 -> 0.01974446384, Malawi!C52 0.01639102506 -> 0.003721557977, Ethiopia!C49 0.0924765804 -> 0.01979142669; Cost-effectiveness analysis!B132 8.247146687 -> 2.265158009, E132 7.6298049 -> 2.198932343, H132 10.05010626 -> 2.924447897, K132 1.161217594 -> 0.8416358577, N132 1.799322289 -> 0.9728116255; Cost-effectiveness analysis at !B132:F132 9.089286182, 10.26022997, 10.31661784, 1.401796262, 2.487565669 -> 2.435553275, 2.753592722, 2.986809829, 0.8962588882, 1.120106415; Updated VOI!B44 17.83825255 -> -0.808406291 and B51 9.919126274 -> 0.5957968545. That scenario ignores any difference between purchasing-power and market dollars, which would work the other way. What would settle it: the column headings of the PDF cited in A2 (World_Bank_PovcalNet_country_income_data_accessed_June_17_2022.pdf), which a person can open; it is the single most consequential open point in this target."
+    },
+    {
+      "cells": "Household Income!B10",
+      "suspicion": "The note begins 'Base = Monthly median income x 12', but the cell holds the monthly figure (79.09) and is compared with a monthly figure in B11.",
+      "why_dismissed": "The ratio in B12 is month against month, so nothing is miscalculated, and the rest of the note quotes the monthly amount. A stray phrase in a note; not filed."
+    },
+    {
+      "cells": "Household Income!E3:E7",
+      "suspicion": "The note says inflation runs 'to December 2022'; the factors could not be checked.",
+      "why_dismissed": "The calculator is not in the repository. The factors are consistent with one another and with the survey years, so there is no sign of a row taking another year's factor."
+    },
+    {
+      "cells": "Household Income!C3:D7",
+      "suspicion": "Medians (other than Kenya's) and survey years are read by no formula.",
+      "why_dismissed": "They are reference columns: the year documents the inflation factor beside it and the medians sit beside the means used. The mean is what the country tabs' label and note call for."
+    },
+    {
+      "cells": "Household Income!G3:G7",
+      "suspicion": "One Kenyan ratio of medians is applied to the means of all five countries.",
+      "why_dismissed": "A modelling choice: the only participant survey the tab cites is Kenyan. Only the direction of the ratio is filed."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "For the finding's impact size I used 'moderate' although one output cell (Cost-effectiveness analysis!M132) moves by 13%: its value is near zero because the modelled benefit in that column is negative, so the percentage says little. TASK.md's 'worst affected column' rule does not cover a result close to zero. The handoff this unit received named cells on one tab but the tool cut its text short in the --leads output; the full text had to be read from the coverage record.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

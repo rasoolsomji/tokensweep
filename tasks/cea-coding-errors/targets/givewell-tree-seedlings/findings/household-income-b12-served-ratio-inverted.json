@@ -1,0 +1,28 @@
+{
+  "id": "household-income-b12-served-ratio-inverted",
+  "snapshot": "a534d086679b",
+  "unit": "household-income-r0001-r0012",
+  "category": "sign-error",
+  "cells": ["Household Income!B12"],
+  "claim": "Household Income!B12, the 'Adjustment for diffences in population served' that turns each country's national mean income (F3:F7) into the 'estimated mean household income for population served' (G3:G7), divides the national median (B11) by the programme participants' median (B10); to scale a national figure to the participants it should divide the participants' median by the national one, so the adjustment moves income the wrong way (0.9939 where 1.0062 is called for).",
+  "evidence": [
+    {"cell": "Household Income!B12", "formula": "=B11/B10"},
+    {"cell": "Household Income!B12", "value": 0.9938696422},
+    {"cell": "Household Income!B10", "formula": "=79.09"},
+    {"cell": "Household Income!B11", "formula": "=(C5*1.079)"},
+    {"cell": "Household Income!B11", "value": 78.60515},
+    {"cell": "Household Income!G7", "formula": "=F7*$B$12"},
+    {"cell": "Household Income!G7", "value": 93.49354583},
+    {"cell": "Household Income!F7", "value": 94.07023},
+    {"cell": "Rwanda!C42", "formula": "='Household Income'!$G$7*12"}
+  ],
+  "expected": "B12 should be the participants' median over the national median, B10/B11 = 79.09/78.60515 = 1.0062, so that a national mean multiplied by it becomes an estimate for the (here slightly richer) population the programme serves.",
+  "proposed_fix": [{"cell": "Household Income!B12", "formula": "=B10/B11"}],
+  "explanation": "Row 10 is labelled 'Kenya median household income - 1AF' and holds 79.09, which its note takes from the Laterite baseline report on programme participants. Row 11 is labelled 'Kenya National Median Household Income - 2019' and is the national median in C5 brought to 2019 (78.60515). Row 12, 'Adjustment for diffences in population served', is =B11/B10, national over participants, 0.9939. Column G, headed 'Input: estimated mean household income for population served', multiplies each country's inflation-adjusted national mean in column F by $B$12, and the five country tabs read column G times 12 as 'Household Annual Income (Mean)'. A factor that converts a national figure into one for the participants has to be participants over national: the participants' median is 0.6% above the national one, so the estimate for them should be 0.6% above the national mean, and the sheet instead puts it 0.6% below. The direction is wrong for any values, not only these: with a participants' median of 60 in B10 (participants poorer than the country), B12 becomes 1.31 and the 'population served' income rises by 31.8% (Kenya!C58 1470.263563 -> 1938.05242), where with B10/B11 it falls by 23.2% (-> 1129.187388). I looked for a reading under which national over participants is meant and found none: the labels of rows 10 to 12 and of column G are explicit, the notes on B10 and B11 say which figure is which, both are monthly and both are in 2019 dollars, and no note mentions the direction. The 2023 version of the workbook in sources/1GEQDO03Zt has the same tab cell for cell, so it does not help either way. Whether one Kenyan ratio of medians should be applied to the means of all five countries is the authors' choice and is not questioned here; nor is the basis of the PovcalNet figures (see the coverage record).",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with Household Income!B12 set to =B10/B11: B12 0.9938696422 -> 1.006168171, G3:G7 +1.24% (G7 93.49354583 -> 94.65047126), Rwanda!C50 0.08438045561 -> 0.08335712835 (-1.21%), Kenya!C66 0.1464584492 -> 0.144693665 (-1.2%). Outputs: Updated VOI!B44 17.83825255 -> 17.55220349 (-1.6%), Updated VOI!B51 9.919126274 -> 9.776101746 (-1.44%), Cost-effectiveness analysis!H132 10.05010626 -> 9.937291707 (-1.12%), B132 8.247146687 -> 8.156781151 (-1.1%), E132 7.6298049 -> 7.546937081 (-1.09%), K132 -0.42%, N132 -0.66%; Cost-effectiveness analysis at !B132:F132 between -0.56% and -1.12%. Cost-effectiveness analysis!M132 (Malawi, 10 years) moves 0.06430162818 -> 0.07268458688, +13% of a figure that is close to zero because the modelled benefit in that column is negative; I have sized the finding on the other columns."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
