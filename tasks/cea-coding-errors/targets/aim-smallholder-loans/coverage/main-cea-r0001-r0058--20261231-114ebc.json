@@ -1,0 +1,69 @@
+{
+  "unit": "main-cea-r0001-r0058",
+  "snapshot": "dcd9e9381c93",
+  "completed": true,
+  "checked": "Read the README, the Key and Notes tabs, then every row of the unit. Column B, rows 12 to 58: for each formula I stated the unit the label claims and recomputed the value by hand (B27 4,632 = 50,000 KSH x 12 x 0.00772; B30 238.7 = 365 x 5/7 - 12 - 10; B31 21.50; B33 53.75; B35 3.58; B37 8.09; B39 and B40 6.07; B45 2,308.28 a month; B49 10,387.26; B50 4.42; B57 30.24 KSH; B58 0.233), followed every reference with trace.py, and checked each typed number against its own description (tank price 34,000 to 38,000 in D12 and D89; working days in D30; 2.5 days against 'about 2 workshops per week'; 1.5 years against 'about one year, max two'; the 44.3% take-up against rows 112, 154 and 170, which read it). Units through the block: salary per year to cost per day to cost per workshop to cost per farmer attending to cost per loan taken up; technical assistant salary per month x 12 x years x people / SACCOs per team to cost per SACCO to cost per loan (eligible farmers per SACCO x take-up); default insurance per loan in KSH then USD. The three per-loan parts are each summed once in B62. Listed every reader of every cell of the unit by searching snapshot/cells, in all tabs (the monthly tab reads Main CEA only at B68, B76, B86, B89, B90, B92 and B93 and the name KSHtoUSD, which is B16). Followed the results down the tab: B61 and B62 into R1 (rows 181 to 187), the timing block (B216, B217, B228, B235, B248, B252, B255, B261), the timeline rows 330 to 345 and the result rows 355 to 367, and compared the first-year cost cell, the two period-end cells and the title cell A1 with the same cells of the other aim- targets on this template by searching their snapshot cells. recalc.py for the first-year cost cell, the typed 8, the two control-group take-up rates with the education switch on, the title cell, and three readings of the period-end cells. After a git pull ran unit.py --leads and pick.py --existing for each candidate; tested the one handoff (A1). Both slips I could demonstrate (B49's typed 8, B248 reading B40) were already filed, so this cycle adds two reviews and no finding.",
+  "not_checked": "No typed value could be compared with its source: the target has no sources folder, so the figures from Jack et al. (2023) (0.7% default, 96% collateralisation, 5,300 farmers per SACCO, 44.3% take-up), the Glassdoor and salaryexplorer salaries (50,000 and 299,000 KSH a month) and the exchange rate rest on their descriptions alone. The optional uncertainty columns I to L of rows 21 to 40 were read but not audited (the README says no result reads them; K40 is #REF!). Rows 150 to 312 were read only to follow the unit's cost results, not audited row by row; the monthly tab and the household-size tab were not examined beyond their references to Main CEA.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!A1",
+      "suspicion": "Handoff from the audit of rows 314 to 359, tested: the title in A1 is =\"CEA: \"&B380&\" USD/consumption doubling\" and so shows R6, the 'NEGATIVE COSTS MODEL (Alternative)' result that includes government costs, not the final result B366, which is what B367 and 'Country data'!J1 read.",
+      "why_dismissed": "The handoff asked whether this is the template's doing. It is not: no other aim- target has a formula of this kind in A1 of its CEA tab (their only A1 formulas are in the unused 'OLD 2023 CEA' tab), so the title was written for this workbook. The two cells are equal today (government costs are zero). With Main CEA!B291 = 100000, A1 shows 13.906 while B366 stays 12.140. I could not rule out that the author chose the last result on the sheet on purpose as the most inclusive one (the 'Preferred' R5 in B374 is #VALUE! today), so I did not file it. If the title is meant to show the final result it should read B366."
+    },
+    {
+      "cells": "Main CEA!A40, Main CEA!C39:C40",
+      "suspicion": "Row 40 is labelled 'Total cost per loan' but is only the workshop cost (=B39); the total of the three cost blocks is B62. The unit cells say '$/household' for a per-loan figure.",
+      "why_dismissed": "The row is the template's total of the first variable-cost block, kept with a new label; B62 sums the three blocks correctly. The label matters only as the origin of the B248 slip, which is filed. One loan per household is the model's convention."
+    },
+    {
+      "cells": "Main CEA!I21:L23, Main CEA!J39:L40, Main CEA!K40",
+      "suspicion": "D21 says the 90% interval for the seed grant is $100k to $190k, but I21 is 60,000 and J21 computes 200,000; K40 is =K39+IF(#REF!=\"\",0,#REF!/#REF!); the midpoints in L39 and L40 read empty cells.",
+      "why_dismissed": "Optional uncertainty section of the template, unfilled for most rows; the README says no result reads it and that column K has #REF! cells. I confirmed that nothing outside columns I to L reads these cells."
+    },
+    {
+      "cells": "Main CEA!B37, Main CEA!B50, Main CEA!B113, Main CEA!B172",
+      "suspicion": "The cost per loan divides by the full take-up rate (44.3%), and the reach counts every borrower, while the effect per borrower in B113 is per household that borrows because of the offer (divided by 44.3% - 2.4%). So about 5% of the loans counted carry an effect that the conversion attributes to the intervention although those households would have borrowed anyway, and B200 ('Percent reached who would receive treatment if no new charity') is blank.",
+      "why_dismissed": "A question of how the counterfactual is modelled, not a mechanical slip; B200 is a template input left empty, and it feeds only the interim result R2 (B204), not the final result. Left for a person: with B200 = 0.024/0.443 the interim R2 would rise by about 5.7%."
+    },
+    {
+      "cells": "Main CEA!B57, Main CEA!B89",
+      "suspicion": "The default-insurance cost applies the 96% collateralisation rate (B14) to the tank price, while the loan principal in B89 is the whole tank price with no deposit taken off; B14 is read by nothing else.",
+      "why_dismissed": "Both are modelling choices with no label or note against them (the earlier audit of rows 60 to 106 dismissed the B89 half for the same reason). The amounts are small: B58 is 0.23 dollars of a 10.72 dollar cost per loan."
+    },
+    {
+      "cells": "Main CEA!B172, Main CEA!B181",
+      "suspicion": "The yearly reach is net of the 0.7% of borrowers who do not repay (B171), and the variable cost is charged per household reached, so the cost of serving the borrowers who default is left out.",
+      "why_dismissed": "A 0.7% effect on variable costs only, and a defensible definition of 'reached'. Not a slip."
+    },
+    {
+      "cells": "Main CEA!E16, Main CEA!E27",
+      "suspicion": "The exchange rate is sourced to Google Finance on 5/12/2024 in row 16 and on 04/12/2024 in row 27.",
+      "why_dismissed": "Both rows use the one rate in B16; a one-day difference in a source note changes nothing."
+    },
+    {
+      "cells": "Main CEA!B27, Main CEA!B45",
+      "suspicion": "The two salaries differ by a factor of six (50,000 against 299,000 KSH a month) and one might be annual.",
+      "why_dismissed": "D27 says 'per month according to Glassdoor' and the formula multiplies by 12; A45 says 'per month' and B49 multiplies by 12; D45 calls it a high-end estimate for a financial analyst. Consistent with their own labels; the sources are not in the repository."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!B227, Main CEA!B259",
+      "note": "For whoever audits rows 200 to 312; I think a person should look at this, and it is the largest number in this record. B227 ('Cost period ends on year ___ OR \"ongoing\" [suggest: 16]') is a typed 6, so the ongoing fixed costs (B228 =B$22, 280,000 a year) are charged in years 4 to 6 only: timeline F331:H331 are 280,000 and M331 onwards 0. B259 ('Impact period ends on year ___ OR \"ongoing\"') is the typed text 'ongoing', so the variable costs (row 335, 161,120.71 a year) and the impact (row 348, 33,272 doublings a year) run for ever. From year 7 the charity is modelled with no core costs while it still pays for workshops, technical assistance teams and default insurance and reaches 15,025 households a year; 74% of the discounted impact (307,526 of 413,271) falls in those years. In the other models on this template the impact end is a formula on the cost end: aim-kangaroo-care B174 =B$142, aim-differentiated-learning B163 =B$131, aim-brick-kilns CEA-Health B206 =B174, aim-air-quality-monitoring B178 =B$146 and B181 =B$149, aim-aid-quality B193 =B$161, B192 =B$160 and B168 =B$136 (each referenced cell is that tab's 'Cost period ends on year' row). Here the formula has been typed over. Rows 173 to 175 point the same way: the yearly reach is 15% of the 600,990 eligible households spread over 6 years (B174 = 6 = B227), yet with 'ongoing' the timeline reaches 375,619 households by year 27 (B356), 62% of that group, and continues. recalc.py: with B259 set to =B$227 (the template's formula; everything ends in year 6) B366 12.13999039 -> 17.62870121 (+45.2%), B367 30.35 -> 44.07, B356 -> 60,099, and the three timeline checks still agree. With B227 = 'ongoing' instead (fixed costs for ever) B366 -> 25.39837259 (+109%), B367 -> 63.50. A third reading, the charity stopping in year 6 and the SACCOs carrying on at no cost to it (row 335 ended at B227, impact left ongoing) gives B366 -> 4.510704992 (-62.8%); aim-battery-recycling has the same 6 / 'ongoing' pair, and there the authors did end the at-scale variable costs at the cost end year. I did not file it because the workbook cannot show which of the three was meant, and both cells were typed on purpose; but under every reading I can think of one of the three lines (fixed costs, variable costs, impact) is out of step with the other two, and the result moves by more than 45% either way."
+    },
+    {
+      "cells": "Main CEA!B153",
+      "note": "Second sighting of the handoff left by the audit of rows 108 to 148: the control group's take-up is 0.02 here and 0.024 in B111 (the same quantity, pages 3163 and 3155 of the same paper), while the treatment rate in both blocks reads B36. With the education switch on (B122 = 1) and B153 set to =B111, B155 0.2832113407 -> 0.2859150289 and B366 10.7634556 -> 10.75181711 (0.11%). Probably the same figure rounded; not filed."
+    },
+    {
+      "cells": "Main CEA!B200, Main CEA!B204",
+      "note": "B200 is empty and is read only by the interim result B204; the final result does not use it. If the 2.4% of households who would borrow anyway (B111) were meant to be taken off the reach, this is where the template puts it, and nothing downstream of R2 would pick it up. I did not check whether the template is built that way in the other aim- targets."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) The mismatch between B227 and B259 is the most consequential thing I saw, and I kept it as a handoff, not a finding, following the rule that where the workbook cannot settle intent the point goes to the coverage record with its figures. A category for 'two inputs that cannot both be meant, direction unknown' with impact 'unknown' would let such a point be filed and reviewed without claiming a fix. (2) I wrote a review of the typed-8 finding although I had been told of it before starting, and said so in the review; it is on my unit's rows and I re-derived it. (3) The unit's own rows produced no new finding: both demonstrable slips were already on file from audits of later rows that had followed references back into this block.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
