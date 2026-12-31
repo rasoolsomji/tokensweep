@@ -1,0 +1,74 @@
+{
+  "id": "main-model-b188-failure-case-ignores-cost-end-year",
+  "snapshot": "18635f13e3e7",
+  "unit": "main-model-r0161-r0201",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Main model!B188",
+    "Main model!B187"
+  ],
+  "claim": "B187 and the timeline row 248 were changed to end the at-scale variable costs at the cost end year B156 (year 6), but the unsuccessful-case formula B188 still tests the failure year against the impact end B183 ('ongoing'), so it charges variable costs for years after B156 that the timeline does not; and B187 turns negative when B156 is before year 6.",
+  "evidence": [
+    {
+      "cell": "Main model!B187",
+      "formula": "=(IF(B156=\"ongoing\", B185/B$164, B185*((1-(1-B$164)^B156))/(B$164)) - B185*((1-(1-B$164)^(B182-1)))/(B$164))"
+    },
+    {
+      "cell": "Main model!B188",
+      "formula": "=B$118* IF(B$117<B182,0,IF(B$117>=B183,B187, ( B185*((1-(1-B$164)^B$117))/(B$164) - B185*((1-(1-B$164)^(B182-1)))/(B$164) ) ))"
+    },
+    {
+      "cell": "Main model!E248",
+      "formula": "=IF(E$241>=$B$182,IF(E$241<=$B$156,$B$185,0),0)"
+    },
+    {
+      "cell": "Main model!C248",
+      "formula": "=IF(C$241>=$B$182,IF(C$241<=$B$183,$B$185,0),0)"
+    },
+    {
+      "cell": "Main model!B255",
+      "formula": "=IF(B$241>$B$117,0,$B$118*B249)"
+    },
+    {
+      "cell": "Main model!B156",
+      "value": 6
+    },
+    {
+      "cell": "Main model!B183",
+      "value": "ongoing"
+    },
+    {
+      "cell": "Main model!B117",
+      "value": 4
+    },
+    {
+      "cell": "Main model!B182",
+      "formula": "=B$171+1"
+    },
+    {
+      "cell": "Main model!B196",
+      "formula": "=B$147+B$153+B$159+B$179+B$188"
+    },
+    {
+      "cell": "Main model!C258",
+      "formula": "=IF(ROUND(B258,0)=ROUND(B196,0),\"$\",\"ERROR please check formulas are corect\")"
+    }
+  ],
+  "expected": "B188 should stop at B156, as B187 and row 248 do: when the failure year is at or after B156 it should return B187, and otherwise the costs from year B182 to the failure year. B187 should not go below zero when B156 falls before the period starts.",
+  "proposed_fix": [
+    {
+      "cell": "Main model!B188",
+      "formula": "=B$118* IF(B$117<B182,0,IF(B$117>=B156,B187, ( B185*((1-(1-B$164)^B$117))/(B$164) - B185*((1-(1-B$164)^(B182-1)))/(B$164) ) ))"
+    }
+  ],
+  "explanation": "In the template, the at-scale variable costs run from B182 to the impact end year B183, in the closed forms (rows 187 and 188) and in the timeline (row 248). This workbook is a policy charity whose spending stops in year 6 while its impact is 'ongoing', so the authors repointed the end of these costs to B156, the end year of the ongoing fixed costs: B187 now tests B156, and E248:AF248 test $B$156 (C248:D248 keep the template's $B$183, which is harmless for years 1 and 2). The twin formula for an unsuccessful charity, B188, was left as the template has it. It compares the failure year B117 with B183, which holds the text 'ongoing'; a number is never greater than or equal to text, so for any failure year from B182 on it charges B118 times the costs of years B182 to B117. The timeline does not: row 255 takes B118 times row 249, which is zero after B156. Today B117 is 4, below B182 = 7, so B188 is 0 and nothing shows. With B117 = 8, B188 becomes 224,295, B196 is 1,855,542 against the timeline's 1,631,247, C258 turns to ERROR and the closed expected cost B197 is 9,552,243 where the timeline-based B281 is 8,655,063. With the proposed formula B188 stays 0 and B196 equals B258. The same repointing left B187 able to go negative: it subtracts the annuity to year B182-1 = 6 whatever B156 is, so with B156 = 5 it is -298,011 where the timeline has no at-scale costs at all, and C252 turns to ERROR. The headline result reads the timeline (B281), which is right in both cases, so only the closed-form figures B195:B197 and B200 and the two check cells are affected. Innocent explanation considered: that B188 is meant to follow the impact period. Its label is 'NPV of variable costs over period, if not successful', it multiplies B185, the annual cost, and its own first branch returns B187.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today (B188 = 0, B187 = 0, C252 and C258 both '$'). recalc.py with Main model!B117 = 8, as written: B188 0 -> 224294.8523, B196 949343.8423 -> 1855541.984, timeline B258 -> 1631247.132, C258 -> ERROR, B197 and B200 -> 9552242.56 while B281 -> 8655063.151. Same input with the proposed B188: B188 stays 0, B196 -> 1631247.132 = B258, C258 stays '$', B197 -> 8655063.151 = B281. With Main model!B156 = 5, as written: B187 0 -> -298010.8051, B195 2130074.622 -> 1603759.462 against timeline B252 1901770.267, C252 -> ERROR. The output B283 reads the timeline in every case and is not affected by the correction."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
