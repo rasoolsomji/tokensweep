@@ -1,0 +1,77 @@
+{
+  "id": "seat-belts-improved-law-b66-income-over-total-benefit",
+  "snapshot": "66795ce5497b",
+  "unit": "summary-r0001-r0011",
+  "category": "logic-slip",
+  "cells": [
+    "Seat belts - Improved law!B66:B67"
+  ],
+  "claim": "Seat belts - Improved law!B66:B67 restate the cost per DALY with the economic benefit counted in as =B56*1/(1+B$45/B$46), dividing the income benefit by the total benefit (B46); the conversion of the income benefit into DALYs is income over health benefit (B45/B44, as D54 on the same tab does), so the cells show 13.67 and 72.65 where the tab's own figures give 12.92 and 68.66.",
+  "evidence": [
+    {
+      "cell": "Seat belts - Improved law!B66",
+      "formula": "=B56*1/(1+B$45/B$46)"
+    },
+    {
+      "cell": "Seat belts - Improved law!B67",
+      "formula": "=B57*1/(1+B$45/B$46)"
+    },
+    {
+      "cell": "Seat belts - Improved law!B66",
+      "value": 13.67100323
+    },
+    {
+      "cell": "Seat belts - Improved law!B67",
+      "value": 72.65307212
+    },
+    {
+      "cell": "Seat belts - Improved law!D54",
+      "formula": "=B45/B44*B52"
+    },
+    {
+      "cell": "Seat belts - Improved law!D54",
+      "value": 17699.1807
+    },
+    {
+      "cell": "Seat belts - Improved law!B52",
+      "value": 57752.28036
+    },
+    {
+      "cell": "Seat belts - Improved law!B39",
+      "value": 974737.6031
+    },
+    {
+      "cell": "Seat belts - Improved law!B44",
+      "value": 1312496428
+    },
+    {
+      "cell": "Seat belts - Improved law!B45",
+      "value": 402237129
+    },
+    {
+      "cell": "Seat belts - Improved law!B46",
+      "formula": "=SUM(B44:B45)"
+    },
+    {
+      "cell": "Seat belts - Improved law!B56",
+      "formula": "=B39/B43"
+    }
+  ],
+  "expected": "Cost divided by health DALYs plus the DALY equivalent of the income benefit: B56/(1+B45/B44), which is the same as B39/(B52+D54) and as B56*B44/B46.",
+  "proposed_fix": [
+    {
+      "cell": "Seat belts - Improved law!B66:B67",
+      "formula": "=B56*1/(1+B$45/B$44)"
+    }
+  ],
+  "explanation": "Rows 66 and 67 carry the labels of rows 56 and 57 again and scale those two results down by a factor built from the income benefit, so they are the cost per DALY once the economic benefit is counted (the Summary heads its columns 'per DALY equivalent'). The tab already says how much the economic benefit is worth in DALYs: row 54 reads '+ economic benefits of $402,237,129 or equivalent to 17,699 DALYs', with D54 = B45/B44*B52, income benefit over health benefit times the health DALYs. Cost per DALY equivalent is therefore B39/(B52+D54) = 974,737.60/(57,752.28+17,699.18) = 12.92, which is B56/(1+B45/B44). B66 divides by 1+B45/B46 instead, taking the total benefit one row down in place of the health benefit, and gives 13.67. I looked for a reading under which the cell is right as written. Its factor is (health+income)/(health+2*income), which is no quantity of the model: counting the income benefit in means multiplying the cost per DALY by health/(health+income), and that can be written as 1/(1+income/health) or as 1-income/total, but not as 1/(1+income/total), which mixes the two forms. Both correct forms give 12.92 and 68.66. No note sits on the rows, and no other tab of this workbook or of the two country workbooks in sources/ has them, so there is no parallel to compare; an earlier audit left this as a handoff because no label says which ratio was meant, and the argument here is that only one of the two ratios yields a cost per DALY equivalent. The repeated '(health)' in the labels of A66:A67 is also out of date for these two rows. Nothing reads B66:B67; the Summary takes B56:B57. Outside the unit's rows; found while following Summary!C2:D2 into B56:B57.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B66 set to =B56*1/(1+B$45/B$44) and B67 to =B57*1/(1+B$45/B$44): B66 13.67100323 -> 12.91873728, B67 72.65307212 -> 68.65523587 (both -5.5%); Summary!C2:D7 unchanged, because nothing reads the two cells. 'small' is used for a displayed number that is wrong today but feeds no output cell."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

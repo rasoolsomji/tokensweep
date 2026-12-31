@@ -1,0 +1,49 @@
+{
+  "id": "child-restraints-new-law-b22-deaths-omit-correct-use",
+  "snapshot": "66795ce5497b",
+  "unit": "summary-r0001-r0011",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Child restraints - New law!B22"
+  ],
+  "claim": "Child restraints - New law!B22, 'Total annual deaths averted', leaves out the share of child seats used correctly (B19, 52.5%) that the DALY row above it (B21) and the economic benefit (B30) apply, so it shows 55.1 deaths where the figure matching B21 is 28.9.",
+  "evidence": [
+    {
+      "cell": "Child restraints - New law!B21",
+      "formula": "=B15*B17*B18*B20*B19"
+    },
+    {
+      "cell": "Child restraints - New law!B22",
+      "formula": "=B16*B17*B18*B20"
+    },
+    {
+      "cell": "Child restraints - New law!B22",
+      "value": 55.14013428
+    },
+    {
+      "cell": "Child restraints - New law!B19",
+      "value": 0.525
+    },
+    {
+      "cell": "Child restraints - New law!B30",
+      "formula": "=B26*B17*B18*B20*B29*B19"
+    }
+  ],
+  "expected": "The same factors as B21 applied to deaths: =B16*B17*B18*B20*B19.",
+  "proposed_fix": [
+    {
+      "cell": "Child restraints - New law!B22",
+      "formula": "=B16*B17*B18*B20*B19"
+    }
+  ],
+  "explanation": "'Total annual DALYs averted' and 'Total annual deaths averted' apply one chain of factors to the DALY burden and to the death count; in the seat belt and speed limit tabs the two rows are identical apart from the burden cell. Here B21 multiplies by B19, 'Expected % of child seats used correctly', and so does the economic benefit in B30, but B22 does not: B21/B15 = 1.978% of the burden, B22/B16 = 3.768%. A seat used incorrectly cannot be assumed to prevent deaths but not DALYs, and B17 is itself a reduction in fatalities, so there is no reading under which only the deaths row should skip the factor. The child restraint tabs of the publisher's Egypt and Brazil workbooks in sources/ have the same omission, so it came with the tab. Nothing reads B22. Outside the unit's rows; seen while following Summary!C4:D4 back to B21.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B22 set to =B16*B17*B18*B20*B19: B22 55.14013428 -> 28.9485705 (-47.5%); Summary!C4:D4 unchanged, because nothing reads the cell. 'small' is used for a displayed number that is wrong today but feeds no output cell."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
