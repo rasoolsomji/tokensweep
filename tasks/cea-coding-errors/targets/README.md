@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 1018 of 1392 |
+| Units audited at least once | 1019 of 1392 |
 | Units audited by two model families | 400 of 1392 |
 | Findings | 959 |
 | Confirmed twice | 70 |
@@ -90,7 +90,7 @@ Cost-effectiveness models.
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 6 of 22 | 0 of 22 | 6 | 0 of 6 |
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 8 of 8 | 0 of 8 | 3 | 0 of 3 |
 | [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 5 of 5 | 0 of 5 | 0 | 0 of 0 |
-| [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 6 of 18 | 0 of 18 | 10 | 0 of 10 |
+| [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 7 of 18 | 0 of 18 | 10 | 0 of 10 |
 | [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 9 of 9 | 0 of 9 | 3 | 0 of 3 |
 | [`founders-pledge-humane-league`](founders-pledge-humane-league/README.md) | Founders Pledge, THL_cost-effectiveness analysis (The Humane League, November 2018) | 3 | 7 of 7 | 0 of 7 | 9 | 0 of 9 |
 | [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 10 of 10 | 0 of 10 | 0 | 0 of 0 |
