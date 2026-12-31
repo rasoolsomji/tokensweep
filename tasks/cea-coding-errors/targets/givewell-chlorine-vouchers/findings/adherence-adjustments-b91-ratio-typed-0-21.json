@@ -1,0 +1,37 @@
+{
+  "id": "adherence-adjustments-b91-ratio-typed-0-21",
+  "snapshot": "ef3019e47235",
+  "unit": "adherence-adjustments-r0001-r0040",
+  "category": "transcription-error",
+  "cells": [
+    "Adherence adjustments!B91"
+  ],
+  "claim": "B91, the Kenya self-report adjustment in the DSW counterfactual block, is =0.21/0.85, but its note quotes 21.9 percent and gives the calculation as 0.219/0.85, and the same row of the ILC block (B65) is =0.219/0.85; a digit was dropped, so B91 is 0.247 where it should be 0.258.",
+  "evidence": [
+    {"cell": "Adherence adjustments!A91", "value": "[Kenya only] Adjustment for self-report bias"},
+    {"cell": "Adherence adjustments!B91", "formula": "=0.21/0.85"},
+    {"cell": "Adherence adjustments!B91", "value": 0.2470588235},
+    {"cell": "Adherence adjustments!A65", "value": "[Kenya only] Adjustment for self-report bias"},
+    {"cell": "Adherence adjustments!B65", "formula": "=0.219/0.85"},
+    {"cell": "Adherence adjustments!B65", "value": 0.2576470588},
+    {"cell": "Adherence adjustments!B92", "formula": "=B90*B91"},
+    {"cell": "Adherence adjustments!B96", "value": 10},
+    {"cell": "Adherence adjustments!B97", "formula": "=(B80*B94+B88*B95+B92*B96)/sum(B94:B96)"},
+    {"cell": "Adherence adjustments!D6", "formula": "=average(B71,B97)"},
+    {"cell": "Adherence adjustments!B24", "formula": "=B97"}
+  ],
+  "expected": "B91 should be =0.219/0.85, as its note says and as B65 has it.",
+  "proposed_fix": [
+    {"cell": "Adherence adjustments!B91", "formula": "=0.219/0.85"}
+  ],
+  "explanation": "Rows 89 to 92 of the DSW counterfactual block and rows 63 to 66 of the ILC block are the same estimate, taken from the control group of Kremer et al. 2022 in Kenya: a self-reported treatment rate (rows 64 and 90, both =0.173*(1-0.1)) times an adjustment for self-report bias (rows 65 and 91). The two adjustment rows have the same label and the same note. The note ends its reasoning with 'Calc: 0.219/0.85' and quotes the source: 'Of the respondents who reported chlorinating their water ..., 21.9 percent had detectable (>= 0.1 mg/L) free chlorine residual', divided by the 85% of total-chlorine positives that also test positive for free chlorine in the ILC Kenya pilot. B65 is =0.219/0.85 = 0.2576. B91 is =0.21/0.85 = 0.2471. Nothing in the note or the block gives a reason for the DSW block to use 21% where the ILC block uses 21.9% of the same respondents; the 9 was dropped when the number was typed.\n\nThe later versions of this tab confirm it. In givewell-water-quality-2025 both cells (B67 and B94 there) are =0.219/0.85, and in givewell-chlorination-mali the one remaining cell (B78) is too. The November 2022 workbook this tab was copied from (sources/1sppKf7uwB) has the same 0.21, so the slip was inherited and corrected upstream afterwards. I found this on my own while checking what row 6 and row 24 of my unit read; it is not among the findings filed on the sister targets, where the cell is already right.\n\nThe figure matters more than most in this block because the Kremer estimate carries a weight of 10 out of 13 in the Kenya DSW counterfactual (B96). Through B97 it reaches the Kenya baseline of the vouchers block (D6) and so the vouchers adherence adjustment, and it reaches the DSW adherence adjustment through B24.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B91 = 0.219/0.85: B91 0.2470588235 -> 0.2576470588 (+4.3%); B92 0.03846705882 -> 0.04011564706 (now equal to B66); B97 0.09841419916 -> 0.09968234396 (+1.3%); D6 0.09264367184 -> 0.0932790991; B12 0.2731264259 -> 0.2727761466; B13 0.5834809172 -> 0.5827929836 (-0.12%); Vouchers!B60 14.86776423 -> 14.85023489 (-0.12%); Vouchers!B125 14.51572784 -> 14.49747542 (-0.13%); Vouchers!B136 2867.994075 -> 2871.379479 (+0.12%). The DSW Kenya adherence adjustment B28, which this workbook's model does not read, goes 0.805570031 -> 0.8029440627 (-0.33%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

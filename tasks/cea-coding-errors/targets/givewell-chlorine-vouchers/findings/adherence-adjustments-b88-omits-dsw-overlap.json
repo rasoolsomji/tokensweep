@@ -1,0 +1,37 @@
+{
+  "id": "adherence-adjustments-b88-omits-dsw-overlap",
+  "snapshot": "ef3019e47235",
+  "unit": "adherence-adjustments-r0001-r0040",
+  "category": "other",
+  "cells": [
+    "Adherence adjustments!B87",
+    "Adherence adjustments!B88"
+  ],
+  "claim": "In the DSW counterfactual block, B87 ('[Kenya only] Water treatment due to DSW implementation during DHS survey (pp)') is computed and annotated but nothing reads it: B88 is =B82*B86*B85, whereas the parallel cell of the ILC block, B62, subtracts the identical row (=B56*B60*B59-B61). The Kenya DHS-based counterfactual for DSW is therefore not reduced for dispensers already present during the DHS survey, although the note on A87 says it is.",
+  "evidence": [
+    {"cell": "Adherence adjustments!A87", "value": "[Kenya only] Water treatment due to DSW implementation during DHS survey (pp)"},
+    {"cell": "Adherence adjustments!B87", "formula": "=1/(0.75*48)*B$27"},
+    {"cell": "Adherence adjustments!B87", "value": 0.01047461008},
+    {"cell": "Adherence adjustments!B88", "formula": "=B82*B86*B85"},
+    {"cell": "Adherence adjustments!B88", "value": 0.4158441948},
+    {"cell": "Adherence adjustments!B61", "formula": "=1/(0.75*48)*B$27"},
+    {"cell": "Adherence adjustments!B62", "formula": "=B56*B60*B59-B61"},
+    {"cell": "Adherence adjustments!B62", "value": 0.4053695847},
+    {"cell": "Adherence adjustments!B97", "formula": "=(B80*B94+B88*B95+B92*B96)/sum(B94:B96)"},
+    {"cell": "Adherence adjustments!B24", "formula": "=B97"},
+    {"cell": "Adherence adjustments!B27", "formula": "=B23-B24+B26"},
+    {"cell": "Adherence adjustments!D6", "formula": "=average(B71,B97)"}
+  ],
+  "expected": "B88 should deduct the Kenya DSW-presence term, as B62 does, so that the DSW block does what the note on A87 describes; or, if the term is deliberately left out of the DSW block, row 87 should not be there. A literal =B82*B86*B85-B87 cannot be used because it is circular (B87 reads B27, which reads B24 = B97, which reads B88), so the deduction needs a non-circular form, for example a typed value of the term or the closed-form solution of the loop.",
+  "proposed_fix": [],
+  "explanation": "This is the slip filed as adherence-adjustments-b91-omits-dsw-overlap in givewell-water-quality-2025, a later version of this tab. I was told of that finding before I looked, so this is not an independent discovery; I tested it on this workbook's own cells and it holds. Rows 87 and 88 are outside my unit; row 6 (D6) and row 24 of the unit read their result through B97.\n\nThe tab has two parallel blocks that estimate counterfactual water treatment from the same sources: rows 48 to 71 for ILC and rows 73 to 97 for DSW. Each has a DHS sub-block with the same rows in the same order, including a Kenya-only row for dispensers that were already installed when the 2014 Kenya DHS was collected (rows 61 and 87: same label, same formula =1/(0.75*48)*B$27, same value 0.0105, same note). The note on both A61 and A87 says: 'We roughly account for this by estimating the % of Kenya's rural population that were covered by DSW at the time of DHS survey, multiplied by the estimated increase in water treatment as a result of dispensers (pp).' In the ILC block the accounting happens: B62 is =B56*B60*B59-B61. In the DSW block it does not: B88 is =B82*B86*B85 with no deduction, and trace.py shows B87 is read by 0 cells. With B82 = B56, B86 = B60 and B85 = B59, the two blocks' Kenya DHS estimates differ only by that term (0.4158 against 0.4054).\n\nI looked for an innocent explanation. Columns C and D of row 87 are typed zeros, so only Kenya is affected. No note on B88 or row 87 says the term is left out. The likely mechanical reason is circularity: recalc.py returns #CYCLE! for =B82*B86*B85-B87, because B87 depends on B27 (the DSW increase), which depends on B24 = B97, which depends on B88. The ILC block has no such loop because B71 does not feed B27. So the row was copied into the DSW block, the subtraction could not be entered, and the row was left computing a figure that goes nowhere. That makes the omission understandable but the sheet still does not do what its note says, and it treats the two blocks differently without saying so. In this workbook the Kenya DSW counterfactual is not a dead row: D6, the Kenya baseline of the vouchers block, is the mean of B71 and B97, so the term reaches the vouchers result.\n\nSolving the loop exactly (B88 = X - (B23 + B26 - (S + B88)/13)/36 with X = 0.4158441948 and S = 2*B80 + 10*B92) gives B88 = 0.4053471551 and B97 = 0.0976067346; using the stored value of B87 as a typed deduction gives 0.4053695847 and 0.0976084599, the same to four significant figures.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with --set 'Adherence adjustments!B88==B82*B86*B85-0.01047461008' (the stored value of B87, typed to avoid the cycle): B88 0.4158441948 -> 0.4053695847; B97 0.09841419916 -> 0.09760845992 (-0.82%); D6 0.09264367184 -> 0.09223994139; D8 0.2363563282 -> 0.2367600586; B12 0.2731264259 -> 0.2733489823; B13 0.5834809172 -> 0.5839176975 (+0.075%); Vouchers!B60 14.86776423 -> 14.87889389 (+0.075%); Vouchers!B125 14.51572784 -> 14.5273166 (+0.080%); Vouchers!B136 2867.994075 -> 2865.848767 (-0.075%). The DSW Kenya adherence adjustment B28, which this workbook's model does not read, goes 0.805570031 -> 0.8072378783 (+0.21%). With the literal =B82*B86*B85-B87 every watched cell becomes #CYCLE!."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
