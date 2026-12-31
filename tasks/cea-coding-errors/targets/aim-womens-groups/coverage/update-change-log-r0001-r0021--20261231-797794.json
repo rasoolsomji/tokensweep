@@ -1,0 +1,53 @@
+{
+  "unit": "update-change-log-r0001-r0021",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "All 21 rows of the tab. Formula cells, each traced with trace.py: B15:D15 land on B177 ('Raw baseline maternal mortality') of the Sierra Leone, Nigeria and Guinea main tabs in that order, under the matching headers of row 11; B20:G20 land on B263 of the three main tabs and B247 of the three 'wo <5' tabs, each the 'Cost effectiveness ($/DALY)' row of the block headed 'Charity costs-effectiveness NPV' (the label in A18), in the order of the headers in rows 17 and 18 (Sierra Leone inc, w/o; Nigeria inc, w/o; Guinea inc, w/o); H19 and H20 average B:G of their own row; H21 is (new - old)/old of the two averages. Typed values: row 13 (new stillbirth rates) against B219 of the main tabs and B203 of the 'wo <5' tabs; rows 12 and 14 (old inputs) against the 'Was:' remarks in column P of the CEA tabs; row 14 against row 15's targets. Row 19 (old results) by reproduction: recalc.py with the old inputs of rows 12 and 14 put back into all six tabs gives 37.6232, 52.9462, 21.4618, 30.6489 for B:E (typed 37.62, 52.95, 21.46, 30.65) and 48.4597, 69.2343 for F:G (typed 48.90, 70.13; see the finding on D12). One step upstream: compared column B of each main tab with its 'wo <5' twin row by row by label (a read-only script, then compare.py on the maternal, neonatal and stillbirth blocks) to see whether the six results are built from the same inputs; the only typed differences are the three cells in the two findings on the 'wo <5' tabs. Text rows 4 to 9: checked row 8's claim by searching the Units column of all six tabs for 'DALY per member of population reached' without '/ yr' or 'per year' (none left). Isolation, with recalc.py watching B20:G20: changing B177 (main) or B174 ('wo <5') of any one tab moves only that tab's cell; changing the coverage share at scale in a main tab ('Nigeria CEA'!B29, 'Guinea CEA'!B29, 'Sierra Leone CEA'!B31) moves that country's two cells only (the 'wo <5' one slightly, through Training timelines, as the README says); changing 'wo <5 Nigeria CEA'!B29 moves E20 only. After my own pass: unit.py --leads shows no handoffs or findings on these rows, pick.py --existing shows none on the cells filed, and no coverage record has a handoff naming this tab.",
+  "not_checked": "The typed rates and ratios against Our World in Data, which is not in the repository (sources/ holds only two GiveWell workbooks; whence.py has nothing to match these against). The CEA tabs themselves beyond the result block the change log reads and the row-by-row comparison of column B between twins; columns C to L of those tabs (distribution parameters) were not compared. Whether the average in column H is a sensible summary (six results, two per country, equally weighted) is a choice and was not questioned.",
+  "findings": [
+    "wo-5-nigeria-cea-b174-maternal-mortality-not-updated",
+    "wo-5-guinea-cea-b203-stillbirth-rate-is-nigerias",
+    "update-change-log-d12-old-guinea-stillbirth-rate"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Update change log!B12:D13",
+      "suspicion": "Mechanical lead: entered numbers that no formula reads; row 13 (NEW) is typed while row 15 (NEW maternal mortality) reads the CEA tabs, so it could drift.",
+      "why_dismissed": "A change log records values; row 13 equals B219 of the three main tabs today (0.0231, 0.0225, 0.0232). The one disagreement with a CEA tab is filed ('wo <5 Guinea CEA'!B203)."
+    },
+    {
+      "cells": "Update change log!B14:D14",
+      "suspicion": "Mechanical lead: constants typed into formulas (=1120/100000 and so on).",
+      "why_dismissed": "These are the old values, written the same way as the 'Was:' remarks in column P of the main tabs, and they reproduce the OLD results for Sierra Leone and Nigeria."
+    },
+    {
+      "cells": "Update change log!H19:H21",
+      "suspicion": "The average takes a simple mean of six $/DALY figures (a mean of ratios, with each country counted twice), and the percent change is taken between the two averages, not averaged over columns.",
+      "why_dismissed": "The header says only 'AVERAGE' and the range B:G is the full set of six; the percent change is (new - old)/old, the right way round. How to summarise is the authors' choice. With the two filed corrections H20 goes 67.6581786 -> 67.49604746 and H21 0.5511408491 -> 0.5474238079."
+    },
+    {
+      "cells": "Update change log!B15:D15",
+      "suspicion": "Row 15 shows one NEW maternal mortality per country, read from the main tab only, so it hides that the 'wo <5' tabs can differ.",
+      "why_dismissed": "The reference is right for its label; the difference in the 'wo <5' tabs is filed where it is made (B174 of the Nigeria and Guinea 'wo <5' tabs)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "wo <5 Sierra Leone CEA!B18",
+      "note": "Population is a typed 8420642 here, while 'Sierra Leone CEA'!B18 looks it up in 'Other data tables' (same value today). The Nigeria and Guinea tabs type it in both the main and the 'wo <5' tab, so typing is the more common construction and I did not file it; whoever audits these rows may want to check whether it can drift."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B174:B214",
+      "note": "Two inputs of this tab are filed as carrying old or another country's values (B174, B203). I compared only column B with 'Guinea CEA' by row label; columns D to H (5% and 95% points, distribution parameters) of the same rows were not compared and may carry the same leftovers."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!B174:B214",
+      "note": "B174 is filed as not updated in August 2024. Only column B was compared with 'Nigeria CEA'; columns D to H of the benefit rows were not."
+    }
+  ],
+  "feedback": "Choice made: Update change log!D12 is a stored number that is wrong today but is read by nothing; I marked its impact 'small' and said so in the basis, following the convention the coordinating brief describes, though TASK.md's 'none' could also be argued since no result can change. The README's sentence 'The rows below those cells give the cost per life saved' reads as if it were about the change log, where the row below B20:G20 is the percent change; it is true of B263/B247 in the CEA tabs. A tool comparing two tabs row by row by label (not by position) would have found the two 'wo <5' leftovers directly; compare.py needs the ranges lined up by hand.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
