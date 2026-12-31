@@ -1,0 +1,66 @@
+{
+  "id": "internal-validity-adjustment-d3-note-says-mortality",
+  "snapshot": "ef3019e47235",
+  "unit": "internal-validity-adjustment-r0002-r0042",
+  "category": "label-mismatch",
+  "cells": [
+    "Internal validity adjustment!D3",
+    "Vouchers!A31"
+  ],
+  "claim": "The note on D3, the internal validity adjustment for morbidity, says the adjustment is for the trials in the Clasen et al. 2015 meta-analysis, 'which is the basis for our mortality reduction estimate'; the mortality estimate comes from the workbook's own pooling of five trials, and the morbidity estimate now rests on an unpublished 2022 update of that meta-analysis (0.69, not the 2015 paper's 0.77), which the note on Vouchers!A31 also still attributes to the 2015 paper.",
+  "evidence": [
+    {
+      "cell": "Internal validity adjustment!D3",
+      "value": "Internal validity adjustment for morbidity"
+    },
+    {
+      "cell": "Internal validity adjustment!E3",
+      "value": 0.9
+    },
+    {
+      "cell": "Vouchers!B32",
+      "formula": "='Internal validity adjustment'!E3"
+    },
+    {
+      "cell": "Vouchers!B31",
+      "formula": "='Morbidity effect size'!B7"
+    },
+    {
+      "cell": "Vouchers!B34",
+      "formula": "=(1-B31)*B32*B33"
+    },
+    {
+      "cell": "Morbidity effect size!A3",
+      "value": "Diarrhea relative risk with chlorination"
+    },
+    {
+      "cell": "Morbidity effect size!B3",
+      "value": 0.69
+    },
+    {
+      "cell": "Vouchers!B6",
+      "formula": "='Mortality effect size'!B12"
+    },
+    {
+      "cell": "Vouchers!B7",
+      "formula": "='Internal validity adjustment'!B6"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Morbidity effect size!B3",
+      "value": 0.77
+    }
+  ],
+  "expected": "The note on D3 should say the meta-analysis is the basis for the morbidity (diarrhoea) reduction estimate, and both notes should name the version the value now rests on, the 2022 update cited on 'Morbidity effect size'!A3.",
+  "proposed_fix": [],
+  "explanation": "The same carried-over wording as two findings in the target givewell-water-quality-2025 (internal-validity-adjustment-a10-note-says-mortality and dsw-long-term-a33-note-cites-clasen-2015), tested here on this workbook's cells; not an independent discovery. E3 is the typed 0.9 that Vouchers!B32 multiplies into the reduction in diarrhoea morbidity (B34 =(1-B31)*B32*B33). Its note on D3 begins: 'This is a general internal validity adjustment for limitations of the trials included in the Clasen et al. 2015 meta-analysis, which is the basis for our mortality reduction estimate. We correct for self-report bias separately ... We have not put much thought into this adjustment because morbidity only makes up a small share of total benefits.' The row's label, the rest of the note and the only formula that reads the cell concern morbidity. The mortality estimate has a different basis and its own adjustment: Vouchers!B6 reads 'Mortality effect size'!B12, the workbook's pooling of five chlorination trials, and Vouchers!B7 reads row 6 of this tab, not E3. So 'mortality' should be 'morbidity'. Both this note and the note on Vouchers!A31 ('This is the effect size of home chlorination products from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias', with the 2015 DOI) are also out of date about the source: 'Morbidity effect size'!B3 is 0.69 with the note 'Based on unpublished update to Clasen Meta-analysis, 2022 update', where the 2022 public model (sources/1dxRfhPnTB) had 0.77 with the note citing the 2015 abstract. The note on the source tab was rewritten for the new figure; these two were not. Innocent reading considered: that the adjustment is meant for the mortality trials; no mortality formula reads E3, and the note itself says morbidity is a small share of benefits.",
+  "impact": {
+    "size": "none",
+    "basis": "Both notes sit on label cells that no formula reads. E3, Vouchers!B31 and the cells that read them are correct as they stand; rewording the notes cannot change Vouchers!B60, B125 or B136."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
