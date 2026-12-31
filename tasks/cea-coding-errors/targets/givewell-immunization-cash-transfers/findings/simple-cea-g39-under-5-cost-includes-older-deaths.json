@@ -1,0 +1,81 @@
+{
+  "id": "simple-cea-g39-under-5-cost-includes-older-deaths",
+  "snapshot": "2b1cfde27e35",
+  "unit": "cea-main-r0058-r0088",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Simple CEA!G39:H39"
+  ],
+  "claim": "Simple CEA!G39:H39, labelled 'Final cost per under 5 life saved', multiply under-five deaths by (1+G24), the adjustment for deaths averted after age 5, so the figure is not a cost per under-five life; the row with the same label in the main model, CEA Main!C87, has no such term, and the main model's all-ages row C88 counts older deaths, not their value.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!C39",
+      "value": "Final cost per under 5 life saved"
+    },
+    {
+      "cell": "Simple CEA!G39",
+      "formula": "=G11/(G18*(1+G24)*(1+G33)*(1+G34)*(1+SUM(G35:G36)))"
+    },
+    {
+      "cell": "Simple CEA!H39",
+      "formula": "=H11/(H18*(1+H24)*(1+H33)*(1+H34)*(1+SUM(H35:H36)))"
+    },
+    {
+      "cell": "Simple CEA!C24",
+      "value": "Adjustment to account for mortalities averted after age 5"
+    },
+    {
+      "cell": "Simple CEA!G24",
+      "formula": "='CEA Main'!B34/'CEA Main'!B31"
+    },
+    {
+      "cell": "Simple CEA!G24",
+      "value": 0.2237168096
+    },
+    {
+      "cell": "Simple CEA!G39",
+      "value": 7837.449097
+    },
+    {
+      "cell": "Simple CEA!H39",
+      "value": 4190.871825
+    },
+    {
+      "cell": "CEA Main!A87",
+      "value": "For reference only - cost per under 5 life saved mCCTs + ZM immunization reminders"
+    },
+    {
+      "cell": "CEA Main!C87",
+      "formula": "=SUM(B53:C53)/(SUM(B30:C30)*(1+C42)*(1+C43)*(1+C69))"
+    },
+    {
+      "cell": "CEA Main!C87",
+      "value": 5699.579809
+    },
+    {
+      "cell": "CEA Main!C88",
+      "value": 4461.8954
+    },
+    {
+      "cell": "Simple CEA!C40",
+      "value": "Difference compared to final estimates from main CEA"
+    }
+  ],
+  "expected": "For a cost per under-five life saved, G39:H39 should leave out the (1+G24) term, as CEA Main!C87 does. (If a cost per life saved at all ages was meant, the label should say so and the term should be the ratio of deaths, not of units of value.)",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!G39:H39",
+      "formula": "=G11/(G18*(1+G33)*(1+G34)*(1+SUM(G35:G36)))"
+    }
+  ],
+  "explanation": "I came to this while comparing rows 87 and 88 of the main model, in my unit, with the Simple CEA's restatement of them. Row 39 of the Simple CEA divides the organisation's cost (G11) by under-five deaths averted (G18) scaled by four factors. Three of them are the ones CEA Main!C87 uses: the inclusion/exclusion adjustment, the downside adjustment and leverage and funging. The fourth, (1+G24), is not in C87. G24 is 'Adjustment to account for mortalities averted after age 5' and is the units of value from older deaths divided by the units of value from under-five deaths (CEA Main row 34 over row 31), 22.4%. It belongs in row 38, the cost-effectiveness in multiples of cash, where benefits of every kind are added up through G28. In a cost per under-five life saved it makes the denominator larger than the number of under-five lives, so the figure is 22.4% lower than the label describes. It is not a cost per life saved at all ages either: older deaths are worth less per death than under-five deaths in this model, so the ratio of values (22.4%) is not the ratio of deaths (0.0492 to 0.1773 in the high coverage column, 27.7%), which is what CEA Main!C88 uses through 'Deaths at older age groups'!B48:C48. So the row matches neither of the main model's two figures. A check: weighting G39 and H39 by deaths gives 4,660 for both groups together, between C87 (5,700) and C88 (4,462); without the term the two columns are 9,591 and 5,128 and their combination is 5,702, which is C87 to within the difference in how the two tabs weight leverage. The row below, 'Difference compared to final estimates from main CEA', is an empty heading, so nothing on the tab would have shown the gap. Innocent reading considered: that the authors wanted an all-ages figure and wrote the label loosely. Then the label is wrong and the term is still the wrong ratio; either way the cell does not hold what its label says. Medium confidence because I cannot tell which of the two the authors would change. This is separate from the finding on the inclusion/exclusion factor in the same cells (cea-main-c87-cost-per-life-applies-all-adjustments): the two corrections are independent and multiply.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves: nothing reads the Simple CEA, and CEA Main!C87 5699.579809 and C88 4461.8954 are unchanged. The stored figures in the two cells change: recalc.py with the proposed formula gives Simple CEA!G39 7837.449097 -> 9590.818204 and H39 4190.871825 -> 5128.440299 (+22.4% each). I use 'small' because displayed results are wrong today though no headline output is; if the label is the side to change, no number changes."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
