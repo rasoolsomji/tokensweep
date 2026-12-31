@@ -1,0 +1,38 @@
+{
+  "unit": "deaths-before-vaccine-administe-r0001-r0016",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Every row of the tab (rows 1 to 16; rows 14 and 15 are empty). For each of rows 3 to 13: read the label and the note in column J, read G, H and I, and traced each reference with trace.py --brief: every G reads its own row's early neonatal, late neonatal and under-5 counts, every H its own row's under-1 and under-5 counts, every I its own row's G or H (I5 reads I4; see leads). Checked the rule in each row against the schedule its note names: neonatal share times 1.1 for the vaccines first given at 6 weeks where neonatal counts exist (PCV, HiB, tetanus, rotavirus), 0.15 times the under-1 share for whooping cough and diphtheria, 0.75 times the under-1 share for measles at 9 months, zero for BCG at birth; the same constants are in the New Incentives supplemental workbook (sources/14yDwBsole) and the 2021 model (sources/1VGE6PqqxZ), and the April 2024 New Incentives model ('Disease burden' rows 29, 45, 63, 81, 112) states the 1.1 as an 'assumed ratio' of deaths between the neonatal period and 6 weeks to neonatal deaths of 10%, which settles that 'plus 10%' means times 1.1. Typed counts: ran whence.py on B3:I13; every count equals the 2021 model's and none equals a count in the New Incentives supplemental workbook (Nigeria), so no Nigerian figure is left; in every row the under-1 and '1-4' counts add to the under-5 count within 0.01, and neonatal counts are below under-1 counts. Compared the counts with the cited etiology workbook's notes (sources/1t6DjhT83o Main!B17, B20, B44 quote 46,645/7,851/7,311, 934/52/51 and 5,564/308/301: the same figures) and with the typed under-5 probabilities in 'Probability of death' (a constant ratio of about 1.51e-7 per death for the GBD 2019 rows, within rounding of the two-figure probabilities, and about 1.725e-7 for the two GBD 2017 meningitis rows). Shares: all of G, H, I are below one; compared I with H in every row, which gave the one finding. Downstream: 'Probability of death'!F5, F7:F14 and F17 each read the I cell of the disease named in their own row (I4, I5, I6 to I12, I13); 'Vaccine efficacy and deaths amo'!B5:B14 and 'Deaths at older age groups'!B53:B62 read the H cell of the matching disease in 'Probability of death', and the per-vaccine sums (C46:C51 and B67:B72) group the diseases under the vaccine named; CEA Main!B16 reads the total H19.",
+  "not_checked": "The counts against IHME's GBD results themselves (not in the repository; the note on B16 says the linked data no longer match). Which year and location the counts are for: nothing in the tab says; the all-cause under-5 total of 420,330 and the etiology workbook's notes indicate Pakistan as a whole, and CEA Main!D16 says Sindh is assumed in line with the Pakistan average. 'Probability of death', the efficacy tab and 'Deaths at older age groups' beyond the cells that read this tab's results.",
+  "findings": [
+    "deaths-before-vaccine-administe-i9-exceeds-under-one-share"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Deaths before vaccine administe!I5",
+      "suspicion": "I5 is =I4 where the other 6-week rows compute =G*1.1 from their own row, so the HiB row's own counts (B5:E5) and its G5 and H5 feed nothing.",
+      "why_dismissed": "Rows 4 and 5 hold the same all-cause lower respiratory infection counts by design (the split between S. pneumoniae and HiB is made by the etiology shares in 'Probability of death'!E4 and E6), so I5 can only equal I4; the New Incentives supplemental workbook and the 2021 model have the same link. It would matter only if someone entered pathogen-specific counts in row 5, which GBD does not give."
+    },
+    {
+      "cells": "Deaths before vaccine administe!F2",
+      "suspicion": "The header of column F is the number 43834 with a month-day format where the other headers are text.",
+      "why_dismissed": "It is the age band '1-4' turned into a date (4 January 2020) by the spreadsheet; it displays as 1-4, nothing reads it, and the 2021 model and the New Incentives supplemental workbook have the same cell. Formatting only. Column F's counts are read by nothing, which is as expected for a band the method does not use."
+    },
+    {
+      "cells": "Deaths before vaccine administe!B6:E6",
+      "suspicion": "The two meningitis rows use GBD 2017 while the rest use GBD 2019, and HiB meningitis deaths (5,563.76) are about six times pneumococcal meningitis deaths (934.62), an unexpected order where both vaccines are in the schedule; rows 6 and 10 might be swapped or mis-keyed.",
+      "why_dismissed": "The notes on A6 and A10 explain the GBD 2017 source. The cited etiology workbook (sources/1t6DjhT83o) independently records IHME death rates of 3.91 and 23.31 per 100,000 for the two causes (ratio 5.96, the same as the counts' 5.95) and quotes the same counts in its notes, and the typed probabilities in 'Probability of death'!G8 and G12 have the same ratio. The figures cannot be checked against IHME from the repository; within the workbook and its sources they agree."
+    },
+    {
+      "cells": "Deaths before vaccine administe!I7",
+      "suspicion": "Whooping cough and diphtheria use 0.15 of the under-1 share for a first dose at 6 weeks, although 6 weeks is 0.115 of a year, while measles uses exactly 9/12.",
+      "why_dismissed": "A judgement value carried unchanged from the New Incentives template (same constant in sources/14yDwBsole; the 2024 New Incentives model holds it as an input labelled 'assumed proportion'). Early infancy carries more than its share of these deaths, so a figure above 0.115 is not a slip."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The finding rests on a sister model (the 2024 New Incentives CEA in sources/) having a cap that this workbook lacks; I filed it at medium confidence because the uncapped value is contradicted by the adjacent cell in the same row, but a maintainer who regards the 10% rule as a pure parameter choice may prefer to treat it as a coverage note. The unit's other rows are clean. unit.py --leads showed no handoffs for this tab, and a search of the target's coverage records for handoffs naming the tab found none (two dismissed leads in the 'Probability of death' record mention it and agree with what I found).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

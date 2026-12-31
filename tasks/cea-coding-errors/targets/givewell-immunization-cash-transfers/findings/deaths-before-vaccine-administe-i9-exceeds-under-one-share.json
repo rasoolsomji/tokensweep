@@ -1,0 +1,89 @@
+{
+  "id": "deaths-before-vaccine-administe-i9-exceeds-under-one-share",
+  "snapshot": "2b1cfde27e35",
+  "unit": "deaths-before-vaccine-administe-r0001-r0016",
+  "category": "logic-slip",
+  "cells": [
+    "Deaths before vaccine administe!I9"
+  ],
+  "claim": "I9, the share of under-5 tetanus deaths that happen before the first dose at 6 weeks, is =G9*1.1 = 86.5%, which is more than the share that happen before age 1 in the next cell (H9 = 86.0%); deaths before 6 weeks are a subset of deaths before age 1, so the rule 'neonatal share plus 10%' overshoots for this row and should be capped at H9, as GiveWell's 2024 New Incentives model caps the same quantity.",
+  "evidence": [
+    {
+      "cell": "Deaths before vaccine administe!I9",
+      "formula": "=G9*1.1"
+    },
+    {
+      "cell": "Deaths before vaccine administe!I9",
+      "value": 0.8651365386
+    },
+    {
+      "cell": "Deaths before vaccine administe!G9",
+      "formula": "=(C9+D9)/B9"
+    },
+    {
+      "cell": "Deaths before vaccine administe!G9",
+      "value": 0.7864877624
+    },
+    {
+      "cell": "Deaths before vaccine administe!H9",
+      "formula": "=E9/B9"
+    },
+    {
+      "cell": "Deaths before vaccine administe!H9",
+      "value": 0.8603855494
+    },
+    {
+      "cell": "Deaths before vaccine administe!B9",
+      "value": 2054.73
+    },
+    {
+      "cell": "Deaths before vaccine administe!E9",
+      "value": 1767.86
+    },
+    {
+      "cell": "Deaths before vaccine administe!J9",
+      "value": "First dose at 6 weeks, use neonatal share plus 10%"
+    },
+    {
+      "cell": "Probability of death!F11",
+      "formula": "=1-'Deaths before vaccine administe'!I9"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Disease burden!E65",
+      "value": "Proportion of tetanus mortalities among people under age 5 that occur before the age of Penta vaccination (6 weeks)"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Disease burden!I65",
+      "formula": "=MIN(I64,I62*(1+$H63))"
+    },
+    {
+      "source": "14yDwBsole",
+      "cell": "Deaths before vaccine administe!I9",
+      "value": 0.8488072654
+    },
+    {
+      "source": "14yDwBsole",
+      "cell": "Deaths before vaccine administe!H9",
+      "value": 0.8780582937
+    }
+  ],
+  "expected": "A share of under-5 tetanus deaths before 6 weeks that is no larger than the share before age 1: the neonatal share times 1.1, capped at H9.",
+  "proposed_fix": [
+    {
+      "cell": "Deaths before vaccine administe!I9",
+      "formula": "=MIN(H9,G9*1.1)"
+    }
+  ],
+  "explanation": "Column I is the share of each disease's under-5 deaths that happen before the vaccine is given, and 'Probability of death'!F11 takes one minus it as the share a vaccine can still avert. For vaccines first given at 6 weeks the tab uses the neonatal share (deaths at 0 to 27 days over under-5 deaths, column G) raised by a tenth to allow for days 28 to 42. For tetanus the neonatal share is already 78.6% of under-5 deaths and the under-1 share (column H) is 86.0%, so the rule gives 86.5%: more than the under-1 share, although every death before 6 weeks is also a death before age 1. In counts, I9 implies 0.8651 x 2,054.73 = 1,777.6 tetanus deaths before 6 weeks, against 1,767.86 tetanus deaths in the whole first year (E9). It is the only row where this happens (rows 4, 6, 10 and 13 have I well below H). The tab was carried over from the New Incentives supplemental workbook (sources/14yDwBsole, same tab and formula), where with Nigerian counts the tetanus row gave 84.9% against an under-1 share of 87.8%, so the rule did not overshoot there; it began to when the Pakistani counts were entered (the 2021 version of this model, sources/1VGE6PqqxZ, has the same counts and the same 86.5%). GiveWell's April 2024 New Incentives model (sources/11WUg59i_k, 'Disease burden' row 65) computes the same tetanus quantity as =MIN(I64,I62*(1+$H63)), the smaller of the under-1 share and the neonatal share times 1.1, and it has that cap in the tetanus row only, where the overshoot arises; its lower-respiratory, meningitis and rotavirus rows keep the plain rule. I read that as the publisher treating the uncapped tetanus cell as an oversight in the template, not as a choice. I am not questioning the 10% rule or the count data, only the cell where the rule returns a share that the adjacent cell shows to be impossible. No note on the row mentions it.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with I9 set to =MIN(H9,G9*1.1): 'Deaths before vaccine administe'!I9 0.8651365386 -> 0.8603855494; 'Probability of death'!F11 0.1348634614 -> 0.1396144506 (+3.52%); 'Probability of death'!H11 4.180767303e-05 -> 4.328047967e-05; 'Probability of death'!H19 0.00555292267 -> 0.005554395477 (+0.0265%); CEA Main!C68 9.264793619 -> 9.268587709 (+0.041%); CEA Main!C88 4461.8954 -> 4460.100124 (-0.040%); CEA Main!C77 11.98477005 -> 11.98930688 (+0.038%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
