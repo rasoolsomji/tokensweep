@@ -1,0 +1,84 @@
+{
+  "id": "vaccination-coverage-at-time-of-c57-average-includes-measles2-zero",
+  "snapshot": "914cb2f66376",
+  "unit": "adjustment-for-vaccines-with-mu-r0002-r0026",
+  "category": "range-error",
+  "cells": [
+    "Vaccination coverage at time of!C57"
+  ],
+  "claim": "C57, the average ratio of 2017 to 2021 coverage that is used to extrapolate PCV coverage back to 2017, is =AVERAGE(C51:C56) and so takes in C53, the Measles2 ratio, which is 0 only because the second measles dose did not exist in 2017; the average should cover the five vaccines given in both years (BCG, Measles1, Penta1 to 3), which gives 0.657 instead of 0.548.",
+  "evidence": [
+    {
+      "cell": "Vaccination coverage at time of!C57",
+      "formula": "=AVERAGE(C51:C56)"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C57",
+      "value": 0.5479113648
+    },
+    {
+      "cell": "Vaccination coverage at time of!A53",
+      "value": "Measles2"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C53",
+      "formula": "=C43/C19"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C53",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C43",
+      "formula": "=C29*(1+$B$39)"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C29",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C59",
+      "formula": "=C23*C$57"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C69",
+      "formula": "=AVERAGE(C23,C59)"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C65",
+      "formula": "=AVERAGE(C43,C19)"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Vaccine coverage!I77",
+      "formula": "=AVERAGE(I72:I76)"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Vaccine coverage!E76",
+      "value": "Ratio of measles vaccine coverage from the 2017 MICS survey to the 2021 MICS survey"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Vaccine coverage!I80",
+      "formula": "=I48*I$77"
+    }
+  ],
+  "expected": "C57 should average the 2017-to-2021 ratios of the vaccines that were in the schedule in both survey years: C51 (BCG), C52 (Measles1) and C54:C56 (Penta1 to 3), leaving out the Measles2 row.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccination coverage at time of!C57",
+      "formula": "=AVERAGE(C51:C52,C54:C56)"
+    }
+  ],
+  "explanation": "Rows 51 to 56 hold, for each vaccine dose, 2017 MICS coverage divided by 2021 MICS coverage. C57 ('Average across vaccines') averages them, and rows 59 to 61 ('Extrapolated vaccination coverage for PCV in 2017') multiply 2021 PCV coverage by that average, because MICS 2017 did not report PCV. The average is therefore meant to say how much lower coverage of an existing vaccine was in 2017 than in 2021. Five of the six ratios do say that: 0.717 (BCG), 0.686 (Measles1), 0.688, 0.613 and 0.584 (Penta1 to 3). The sixth, C53 for Measles2, is exactly 0, because C29 is a typed 0 whose note on A29 reads 'The second dose of the measles vaccine had yet been introduced in Nigeria'. A dose that was not in the schedule says nothing about the trend in coverage of doses that were, yet it pulls the average from 0.657 to 0.548 and so lowers the extrapolated 2017 PCV coverage by a sixth. Nothing else reads C53: the Measles2 average in C65 reads C43 and C19 directly, so leaving row 53 out of the average disturbs nothing. The block is adapted from the New Incentives model cited throughout this workbook (sources/11WUg59i_k, 'Vaccine coverage' rows 72 to 82): there the ratio rows are BCG, Penta1 to 3 and the first measles dose only, and the average =AVERAGE(I72:I76) covers exactly those five before the same PCV extrapolation (=I48*I$77). This workbook added a Measles2 row to every block of the tab, and in this block the new row landed inside the range of the average. I looked for a note that would make the zero deliberate (for example an argument that PCV coverage in 2017 was especially low): there is none on rows 50 to 61, and the label says only 'Average across vaccines'. This lies outside my unit; I came to it by following the dose weights of my tab into the rows of this tab that use them (C139 reads C69:C71).",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Vaccination coverage at time of!C57==AVERAGE(C51:C52,C54:C56)' with the README's replacement formula for 'Aggregate coverage estimates'!D33: C57 0.5479113648 -> 0.6574936377; C59:C61 (PCV 2017) +20%; C139 (PCV effective coverage) 0.492419765 -> 0.5272799504; C146 = CEA - Main!B53 0.3880029571 -> 0.4048891617; CEA - Main!B54 0.01559262041 -> 0.01576371939; CEA - Main!B14 0.6465920114 -> 0.6464606436; CEA - Main!B264 11.73348996 -> 11.86529401 (+1.12%); CEA - Main!B271 4689.330582 -> 4639.741267 (-1.06%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
