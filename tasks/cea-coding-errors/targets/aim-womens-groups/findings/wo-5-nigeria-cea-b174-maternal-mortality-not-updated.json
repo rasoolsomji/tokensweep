@@ -1,0 +1,98 @@
+{
+  "id": "wo-5-nigeria-cea-b174-maternal-mortality-not-updated",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "update-change-log-r0001-r0021",
+  "category": "stale-value",
+  "cells": [
+    "wo <5 Nigeria CEA!B174",
+    "wo <5 Guinea CEA!B174"
+  ],
+  "claim": "The August 2024 correction of maternal mortality was not made in the 'wo <5' tabs of Nigeria and Guinea: 'wo <5 Nigeria CEA'!B174 is still =917/100000 and 'wo <5 Guinea CEA'!B174 is still =576/100000, the values the change log lists as OLD, while the main tabs and the change log's NEW row hold 1047 and 553 per 100,000.",
+  "evidence": [
+    {
+      "cell": "Update change log!A7",
+      "value": " • Data for maternal mortality appeared to differ with the source data too. It is unclear why. Best guess is that the source data had updated in the past year. This was corrected."
+    },
+    {
+      "cell": "Update change log!C14",
+      "formula": "=917/100000"
+    },
+    {
+      "cell": "Update change log!D14",
+      "formula": "=576/100000"
+    },
+    {
+      "cell": "Update change log!C15",
+      "formula": "='Nigeria CEA'!B177"
+    },
+    {
+      "cell": "Update change log!D15",
+      "formula": "='Guinea CEA'!B177"
+    },
+    {
+      "cell": "Nigeria CEA!B177",
+      "formula": "=1047/100000"
+    },
+    {
+      "cell": "Nigeria CEA!P177",
+      "value": "Was: =917/100000"
+    },
+    {
+      "cell": "Guinea CEA!B177",
+      "formula": "=553/100000"
+    },
+    {
+      "cell": "Guinea CEA!P177",
+      "value": "Was: =576/100000"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B174",
+      "formula": "=917/100000"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B174",
+      "formula": "=576/100000"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!N174",
+      "value": "2020 value"
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B174",
+      "formula": "=443/100000"
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!P174",
+      "value": "Was: =1120/100000"
+    },
+    {
+      "cell": "Update change log!E20",
+      "formula": "='wo <5 Nigeria CEA'!B247"
+    },
+    {
+      "cell": "Update change log!G20",
+      "formula": "='wo <5 Guinea CEA'!B247"
+    }
+  ],
+  "expected": "'wo <5 Nigeria CEA'!B174 and 'wo <5 Guinea CEA'!B174 should hold the corrected maternal mortality of their country, the same as B177 of the main tab and row 15 of the change log: 1047 and 553 per 100,000.",
+  "proposed_fix": [
+    {
+      "cell": "wo <5 Nigeria CEA!B174",
+      "formula": "=1047/100000"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B174",
+      "formula": "=553/100000"
+    }
+  ],
+  "explanation": "The change log says maternal mortality was corrected and lists, per country, the old value (row 14: 1120, 917, 576 per 100,000) and the new one (row 15, read from B177 of the three main tabs: 443, 1047, 553). Each 'wo <5' tab keeps its own typed copy of this input in B174. In 'wo <5 Sierra Leone CEA' the copy was corrected (=443/100000, with 'Was: =1120/100000' beside it in column P). In 'wo <5 Nigeria CEA' and 'wo <5 Guinea CEA' it was not: B174 is still =917/100000 and =576/100000, exactly the change log's OLD values, there is no 'Was:' remark, and the description in N174 still says '2020 value' as in the corrected tabs. Everything else in the maternal block is identical between each main tab and its 'wo <5' twin (effect size, validity adjustments, rural adjustment, births per person, DALYs per death), so this is not a different assumption for the variant: maternal benefits are counted the same way in both. Further evidence that only this input was missed: putting the old inputs back reproduces the change log's OLD row to the cent for 'wo <5 Nigeria' ($30.65 from B174 = 917/100000 and stillbirth rate 0.225), so the tab's stillbirth rate was divided by ten in the update while B174 was left alone. The consequence is that Update change log!E20 and G20, shown as the NEW results after the corrections, are computed with the uncorrected maternal mortality, and the 'wo <5' tabs' costs per maternal life saved differ from the main tabs' though they describe the same thing (Nigeria $5,689 against $4,983; Guinea $18,280 against $19,040). The source (Our World in Data) is not in the repository, so I rely on the workbook's own statement of the corrected values, not on a check against the source.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'wo <5 Nigeria CEA!B174==1047/100000': Update change log!E20 45.67999248 -> 44.03808873 (-3.59%); 'wo <5 Nigeria CEA'!B249 (cost to save a maternal life) 5689.381307 -> 4982.963379, equal to 'Nigeria CEA'!B265. --set 'wo <5 Guinea CEA!B174==553/100000': Update change log!G20 111.8552152 -> 112.7576523 (+0.807%); 'wo <5 Guinea CEA'!B249 18279.9447 -> 19040.23173, equal to 'Guinea CEA'!B265. With both: Update change log!H20 (average of the six) 67.6581786 -> 67.53493417 (-0.182%); the other four output cells do not move. Worst affected output cell is E20, -3.59%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

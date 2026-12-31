@@ -1,0 +1,77 @@
+{
+  "id": "wo-5-guinea-cea-b203-stillbirth-rate-is-nigerias",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "update-change-log-r0001-r0021",
+  "category": "transcription-error",
+  "cells": [
+    "wo <5 Guinea CEA!B203"
+  ],
+  "claim": "'wo <5 Guinea CEA'!B203, Guinea's raw baseline stillbirth rate, holds 0.0225, which is Nigeria's rate; the main Guinea tab and the change log give Guinea's corrected rate as 0.0232.",
+  "evidence": [
+    {
+      "cell": "wo <5 Guinea CEA!A203",
+      "value": "Raw baseline stillbirth rate"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B203",
+      "value": 0.0225
+    },
+    {
+      "cell": "Guinea CEA!B219",
+      "value": 0.0232
+    },
+    {
+      "cell": "Guinea CEA!P219",
+      "value": "Was 0.232"
+    },
+    {
+      "cell": "Update change log!D13",
+      "value": 0.0232
+    },
+    {
+      "cell": "Update change log!C13",
+      "value": 0.0225
+    },
+    {
+      "cell": "Nigeria CEA!B219",
+      "formula": "=22.5/1000"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B203",
+      "value": 0.0225
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B203",
+      "value": 0.0231
+    },
+    {
+      "cell": "Sierra Leone CEA!B219",
+      "value": 0.0231
+    },
+    {
+      "cell": "Update change log!G19",
+      "value": 70.13
+    },
+    {
+      "cell": "Update change log!G20",
+      "formula": "='wo <5 Guinea CEA'!B247"
+    }
+  ],
+  "expected": "'wo <5 Guinea CEA'!B203 should hold Guinea's stillbirth rate, 0.0232, as 'Guinea CEA'!B219 and Update change log!D13 do.",
+  "proposed_fix": [
+    {
+      "cell": "wo <5 Guinea CEA!B203",
+      "value": 0.0232
+    }
+  ],
+  "explanation": "Each 'wo <5' tab has its own typed copy of the stillbirth rate. For Sierra Leone and Nigeria the copy equals the main tab's value (0.0231 and 0.0225). For Guinea the main tab has 0.0232, the change log's NEW row says 0.0232 (D13), and the 'wo <5' tab has 0.0225, the figure the workbook gives for Nigeria (C13, 'Nigeria CEA'!B219 = 22.5/1000, 'wo <5 Nigeria CEA'!B203). The rest of the stillbirth block (rows 204 to 214 against rows 220 to 230 of the main tab) is built the same, and the stillbirth benefit is not something the 'without under-five' variant is meant to change, so the two Guinea tabs should agree. The history can be read from the change log: its OLD result for this tab, $70.13 (G19), is reproduced by recalc.py only with a stillbirth rate of 0.225 (70.127; with 0.232 it gives 69.23). So before the update the tab already held Nigeria's 0.225, and the update divided it by ten without replacing it with Guinea's figure, while the main Guinea tab received 0.0232. (That the OLD value of the main tab was also 0.225 is the subject of finding update-change-log-d12-old-guinea-stillbirth-rate.) The source is not in the repository; the claim rests on the workbook's own three statements of Guinea's rate.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py --set 'wo <5 Guinea CEA!B203=0.0232': Update change log!G20 111.8552152 -> 111.6256108 (-0.205%); 'wo <5 Guinea CEA'!B252 (cost to prevent a stillbirth) 24568.24567 -> 23826.9624 (-3.02%), equal to 'Guinea CEA'!B268. Together with the maternal mortality correction of finding wo-5-nigeria-cea-b174-maternal-mortality-not-updated, G20 goes 111.8552152 -> 112.5243321 (+0.598%). No other output cell moves."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

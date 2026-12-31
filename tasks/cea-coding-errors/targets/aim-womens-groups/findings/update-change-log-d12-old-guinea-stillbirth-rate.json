@@ -1,0 +1,78 @@
+{
+  "id": "update-change-log-d12-old-guinea-stillbirth-rate",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "update-change-log-r0001-r0021",
+  "category": "transcription-error",
+  "cells": [
+    "Update change log!D12",
+    "Guinea CEA!P219"
+  ],
+  "claim": "Update change log!D12 records Guinea's stillbirth rate before the August 2024 update as 0.232 (and 'Guinea CEA'!P219 says 'Was 0.232'), but the OLD results typed in F19 and G19 of the same tab are the model's results with 0.225, so the old value recorded for Guinea and the old results recorded for Guinea contradict each other.",
+  "evidence": [
+    {
+      "cell": "Update change log!A12",
+      "value": "Raw baseline stillbirth rate – OLD"
+    },
+    {
+      "cell": "Update change log!D12",
+      "value": 0.232
+    },
+    {
+      "cell": "Update change log!D13",
+      "value": 0.0232
+    },
+    {
+      "cell": "Update change log!D14",
+      "formula": "=576/100000"
+    },
+    {
+      "cell": "Update change log!F19",
+      "value": 48.9
+    },
+    {
+      "cell": "Update change log!G19",
+      "value": 70.13
+    },
+    {
+      "cell": "Guinea CEA!P219",
+      "value": "Was 0.232"
+    },
+    {
+      "cell": "Guinea CEA!B219",
+      "value": 0.0232
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B203",
+      "value": 0.0225
+    },
+    {
+      "cell": "Update change log!C12",
+      "value": 0.225
+    },
+    {
+      "cell": "Update change log!A5",
+      "value": " •  Data for stillbirths appeared to be 10x what it should have been. This was corrected"
+    }
+  ],
+  "expected": "D12 and 'Guinea CEA'!P219 should give the value the Guinea tabs held before the update, 0.225, which is what F19 and G19 were computed with (or, if 0.232 really was the old value, F19 and G19 should read 48.46 and 69.23).",
+  "proposed_fix": [
+    {
+      "cell": "Update change log!D12",
+      "value": 0.225
+    },
+    {
+      "cell": "Guinea CEA!P219",
+      "value": "Was 0.225"
+    }
+  ],
+  "explanation": "Rows 12 and 14 list the old inputs and row 19 the old results. Putting the old inputs back with recalc.py reproduces row 19 to the cent in four of the six columns: Sierra Leone 37.6232 (typed 37.62) and 52.9462 (52.95) from stillbirth rate 0.231 and maternal mortality 1120/100000; Nigeria 21.4618 (21.46) and 30.6489 (30.65) from 0.225 and 917/100000. For Guinea, the listed old inputs (0.232 and 576/100000) give 48.4597 in 'Guinea CEA'!B263 and 69.2343 in 'wo <5 Guinea CEA'!B247, not the typed 48.90 and 70.13. With a stillbirth rate of 0.225 and the same 576/100000 they give 48.8955 and 70.1271, matching both typed figures to the cent. Two independent matches to four significant figures, and the fact that the 'wo <5' Guinea tab still holds 0.0225 today (one tenth of 0.225), say that both Guinea tabs held 0.225, Nigeria's figure, before the update. So in the main Guinea tab the update did not divide the old value by ten, as A5 describes: it replaced 0.225 with 0.0232, and D12 and the remark in P219 appear to have been written as ten times the new value. Nothing reads D12 or P219, so no number changes; the point for the authors is that the Guinea stillbirth input was Nigeria's before the update, which is also why 'wo <5 Guinea CEA'!B203 is wrong today (finding wo-5-guinea-cea-b203-stillbirth-rate-is-nigerias). I could not check either figure against Our World in Data, which is not in the repository.",
+  "impact": {
+    "size": "small",
+    "basis": "The stored number in D12 is wrong today but reaches no output cell: D12 is read by no formula and P219 is text, so 'small' here means only that a displayed figure is wrong, not that a result moves. D12 is read by no formula and P219 is text. Under the reading taken here (D12 and P219 misreport the old input, F19 and G19 are right) no number changes. Under the other reading (0.232 was the old input and F19, G19 were mistyped), recalc.py --set 'Update change log!F19=48.46' --set 'Update change log!G19=69.23' moves H19 43.61833333 -> 43.395 and H21 0.5511408491 -> 0.55912383; Update change log!B20:G20 do not move under either reading. Reproduction of the OLD row: recalc.py with 'Guinea CEA!B177==576/100000', 'Guinea CEA!B219=0.232' gives Update change log!F20 = 48.45974951, with B219=0.225 it gives 48.89547183; with 'wo <5 Guinea CEA!B203=0.232' (B174 already 576/100000) G20 = 69.23425347, with 0.225 it gives 70.12707935."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
