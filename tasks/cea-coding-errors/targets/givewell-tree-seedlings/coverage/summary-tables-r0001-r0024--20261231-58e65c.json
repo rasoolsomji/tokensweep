@@ -1,0 +1,56 @@
+{
+  "unit": "summary-tables-r0001-r0024",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "All 66 formula cells of the tab (it ends at row 24; nothing reads it). Farmer costs (rows 4 to 15, B:F): traced every cell with trace.py --brief into the country tab named by its row 2 header (B Burundi, C Rwanda, D Kenya, E Ethiopia, F Malawi) and read each source cell in the country tab's view. Each lands on the row its label names: cost of seedlings, other input costs, total input costs (column H of the cost block), maintenance days, labour cost per day, total labour cost (column J), land per tree, profit per acre of the alternative crop, share displacing crops, land opportunity cost (column L). Kenya's block sits one row lower than the others (rows 15 to 18 against 14 to 17) and the Kenya column's references are one row lower to match. Row 17 (=sum of rows 6, 10, 15): confirmed with recalc.py that it equals the year-0 TOTAL COSTS cell of each country tab today (Burundi!C41 0.5495584816, Rwanda!C33 0.1226638003, Kenya!C48 0.5687956511, Ethiopia!C32 0.2292752137, Malawi!C35 0.6512494841). Revenues (rows 22 to 24, B:E; header order here is Burundi, Kenya, Rwanda, Ethiopia, which differs from row 2, and each formula follows its own header): checked that each range takes the revenue-per-tree rows (dollars per tree per year, undiscounted) of the product the label names and no others: firewood sale and self use; poles sale and self use; and every full-tree row (Burundi 30:31, Kenya 34:37, Rwanda 25, Ethiopia 25). Between them the three rows cover every revenue row of each tab exactly once. Recomputed several averages by hand from the country rows (Kenya C22 and C24, Burundi B24, Rwanda D24, Ethiopia E22 and E24). Tested the 16-columns-over-15 point with recalc.py (below). Read the quantity and revenue rows behind the ranges in all four tabs for the product column and price each uses. The 2023 version in sources/ is identical, so it gives no second opinion. The unit has no typed numbers except the divisor 15.",
+  "not_checked": "The typed inputs of the country tabs that this tab displays (prices, shares, units per tree, labour days and wages, alternative-crop profit): they come from One Acre Fund's unpublished model, as the README says, and belong to the country-tab units. I did not audit the country tabs beyond the cells this tab reads and the rows directly behind them. The Kenya, Burundi, Rwanda and Malawi units have not been audited by anyone yet.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Summary Tables!B22:E24",
+      "suspicion": "Handoff from the Ethiopia unit: the 'average annual revenue over 15 year time span' rows sum 16 year columns (C:R, years 0 to 15) and divide by 15, which would overstate an average over 16 years by 6.7%.",
+      "why_dismissed": "Column C is year 0, the planting year, and every revenue row is zero there in all four tabs (recalc.py --watch: Kenya!C34:C41, Burundi!C30:C35, Rwanda!C25:C27, Ethiopia!C25:C26 all 0), so the sum is the revenue of years 1 to 15, which is 15 years. Starting the ranges at column D changes nothing (recalc.py: C22 1.007046658 -> 1.007046658, B24 0.1959128943 -> 0.1959128943). The country tabs' own '15 years' totals use the same C:R span. Year 0 could hold revenue only if a product's start year were typed as 0 (recalc.py with Kenya!H9=0: C22 1.007046658 -> 1.096174062), which is not a value the authors would enter for a seedling. Not a slip."
+    },
+    {
+      "cells": "Summary Tables!E23",
+      "suspicion": "The revenue table has no Malawi column, and Ethiopia's beanpoles cell is empty.",
+      "why_dismissed": "The table is headed 'Grevillea Tree Revenues' and Malawi!C4 says its species is Albizia Lebbeck; the Ethiopia tab has no poles product (only firewood and trader sales). Both omissions are deliberate."
+    },
+    {
+      "cells": "Summary Tables!B10",
+      "suspicion": "For Burundi the displayed labour days times labour cost per day (0.51785 x 0.52696 = 0.2729) do not equal the displayed total labour cost (0.356760236), unlike the other four columns.",
+      "why_dismissed": "Burundi!J17 is =(J15*J14)+J16, and J16 is a 'Tree harvesting costs' line (0.083874) that only the Burundi tab has and the summary has no row for. The total is the right cell; the table just does not show one of its components."
+    },
+    {
+      "cells": "Summary Tables!C17",
+      "suspicion": "Row 17 adds total input costs as a positive number, while Rwanda!C30 and Malawi!C32 enter the same cell with a minus sign (=-H17), so the summary's total and the country tab's year-0 total would part if those input costs were not zero.",
+      "why_dismissed": "Already on file as rwanda-c30-input-cost-negated; the summary is the side that is right. Both input costs are 0 today, so C17 and F17 equal the country tabs' year-0 totals. I was told of that finding before I started, so this is not an independent find and I wrote no review."
+    },
+    {
+      "cells": "Summary Tables!C14",
+      "suspicion": "Rows 14 and 15 show a displacement share next to a land cost for Rwanda and Ethiopia, but Rwanda!L17 and Ethiopia!L17 do not multiply by the share.",
+      "why_dismissed": "Already on file as ethiopia-l17-land-cost-ignores-displacement-share; both shares are 100% today so the displayed figures agree. The summary reads the right cells. Not an independent find (I was told of it beforehand)."
+    },
+    {
+      "cells": "Summary Tables!B17:F17",
+      "suspicion": "The total adds a one-time cost (inputs) to two yearly costs (labour, land).",
+      "why_dismissed": "The label says so ('including 1 time costs'); the figure is the first-year cost per tree and equals each country tab's year-0 total."
+    },
+    {
+      "cells": "Summary Tables!B8:F8",
+      "suspicion": "Mechanical leads: row labels of rows 8, 12 and 15 do not match the source rows' labels; every row of the tab is read by nothing.",
+      "why_dismissed": "The country tabs put three label/value pairs side by side on each row (columns G/H, I/J, K/L), and the script joins the three labels; each reference lands next to the right label. The README says nothing reads this tab."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Kenya!H11:K11",
+      "note": "Row 11, 'Wait period between two harvests' (3.8, 3.85 and 5.4 years for firewood sold, firewood used and poles used), exists only in the Kenya tab and is read by nothing. Kenya's row 8 label also lacks the words 'in a given year' that the other four tabs have. If the units in row 10 (66.7, 58.1671 and 6.7126 per tree) are per harvest and not per year, in spite of the row label 'Unit / Tree/Year', the ongoing rows 29 to 32 should divide by the wait period. Two things make it worth a person's look: Kenya's ongoing firewood per tree is about twice any other country's in the summary (Summary Tables row 22: Kenya 1.01 dollars a year against 0.42, 0.47 and 0.05), and per tree actually used for firewood it is about 4.3 dollars a year against 0.8 to 2.0 elsewhere, which dividing by 3.85 would bring to 1.1. I could not settle it from the workbook: the figures come from One Acre Fund's unpublished model and no note mentions the row. Size if it were so (recalc.py with H10, J10, K10 divided by their wait periods): Kenya!C66 0.1464584492 -> 0.03036660934, Cost-effectiveness analysis!B132 8.247146687 -> 2.302679404, Cost-effectiveness analysis at !B132 9.089286182 -> 2.477288115, Updated VOI!B44 17.83825255 -> 8.4877938. Not filed: the label says per year and I cannot show what was meant."
+    }
+  ],
+  "feedback": "No finding from this unit: every cell reads the cell its label and header name. Choices made: (1) I was given a one-line list of the findings already on file in the country tabs before starting, so I did not treat any of them as found independently and wrote no reviews of them. (2) The review step was skipped on the coordinator's instruction that the review picker had nothing left for this model. (3) The handoff the Ethiopia unit left for this tab was shown by unit.py --leads because its cells field is a single range; I also searched the coverage records directly for handoffs naming this tab and found no others.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
