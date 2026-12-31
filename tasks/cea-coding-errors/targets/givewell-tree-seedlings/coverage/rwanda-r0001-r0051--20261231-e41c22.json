@@ -1,0 +1,55 @@
+{
+  "unit": "rwanda-r0001-r0051",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "Every row of the Rwanda tab, 1 to 51. Inputs block (rows 5 to 17): each formula traced (unit prices H7:J7 divide the local price by the exchange rate C6; uncut share K8 = 1-J8; totals H17, J17, L17), each typed value read against its label and against the same cell of the other four country tabs. Timeline (rows 19 to 49, columns C to W, years 0 to 20): each row is one formula pattern across all 21 years except row 48; I checked that each quantity row reads its own product's share, yearly quantity and start year (firewood H8, H10, H9; poles I8, I10, I9; trader sale J8, J9), that each revenue row multiplies its own quantity row by its own product's dollar price (row 25 by J7, 26 by H7, 27 by I7), that total revenue sums rows 25 to 27 and total costs rows 30 to 32 once each, that the start years take effect in the column whose year in row 19 equals the input (firewood and poles from year 3 in column F, trader sale in year 14 in column Q), that the discount row uses the 6.5% of C44 with the year of its own column, and that row 42 reads Rwanda's row (7) of Household Income and row 39 reads Substitution Evidence!B22. Totals C50 (columns C to R) and C51 (C to M) checked against their labels and the other tabs. Compared every input and formula row with the same row of the Kenya, Burundi, Malawi and Ethiopia tabs using rows.py with formulas only. Rwanda differs from all four nowhere; it differs from some in three places: L17 leaves out L16 (as Ethiopia; on file), C30 has a minus sign (as Malawi; on file), and row 39 reads the substitution adjustment with no country factor (as Kenya and Burundi; Malawi and Ethiopia multiply by a typed ratio). Downstream: Cost-effectiveness analysis!H12:I12 read Rwanda!C50 and J12 reads Rwanda!C51 under the 15, 15 and 10 year scenario headers; 'Cost-effectiveness analysis at '!D12 reads C50; H7, I7 and D7 read row 4 of the cost blocks of Program costs and room for more, which is the Rwanda row there; the summary A5:C5 of that tab reads the Rwanda column D132 and the Rwanda funding row 17. Summary Tables column C (rows 4 to 15) and D22:D24 read the Rwanda cells their labels name. whence.py on the typed inputs finds only the identical cells of the 2023 version of this workbook. For the two findings on file that name Rwanda cells I wrote reviews with my own recalc figures. Handoffs shown for the unit by unit.py --leads and by a search of the coverage records for the tab's name: only the note that those two findings exist.",
+  "not_checked": "The typed inputs themselves (prices 93.48, 15 and 8854, shares 29%, 61% and 63%, start years 3, 3 and 14, yearly quantities 20.09 and 7.79, maintenance 0.03 days at 0.44 dollars, alternative-crop profit 443 per acre, exchange rate 950, 6.8 incremental trees): they come from One Acre Fund's model and estimates, which are not in the repository. The household size 4.3 matches its note; I did not open the cited report. I did not audit Household Income, Substitution Evidence, Program costs and room for more, or the leverage and funging rows of the analysis tabs beyond checking which Rwanda cells they read.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Rwanda!C50:C51",
+      "suspicion": "The '15 year' total sums columns C to R, which are years 0 to 15 (16 yearly values), and the '10 years' total sums C to M, years 0 to 10 (11 values).",
+      "why_dismissed": "All five country tabs use exactly these ranges, and year 0 holds only the planting-year costs, so the reading 'year 0 plus 15 years of the tree' fits. Leaving year 0 out instead would give C50 0.08438045561 -> 0.08729299345 and Cost-effectiveness analysis!H132 10.05010626 -> 10.37119284 (+3.2%), J132 5.220674265 -> 5.541760846. A template-wide choice, not a slip of this tab."
+    },
+    {
+      "cells": "Rwanda!C31:W32",
+      "suspicion": "Labour and land costs drop to the uncut share (37%) in the sale year itself (year 14, condition $J$9<=C$19), while firewood and poles in rows 22 and 23 keep their full yield in that year (C$19<=$J$9) and drop the year after.",
+      "why_dismissed": "The same in all five tabs (already noted in the Kenya coverage record). Switching the costs a year later would change Rwanda!C50 0.08438045561 -> 0.08398810995 and Cost-effectiveness analysis!H132 10.05010626 -> 10.00685294 (-0.43%); the 10 year figures are unaffected. Cannot be shown to be unintended."
+    },
+    {
+      "cells": "Rwanda!C48:W48",
+      "suspicion": "Mechanical lead: the formula changes partway across (typed 4.3 in C:F, =F48-1 in G and K, copies elsewhere).",
+      "why_dismissed": "The note on B48 says household size is adjusted downward over time for children leaving; one person fewer from year 4 and another from year 8 is the same step pattern as Kenya's typed 5, 4, 3 and as the Burundi and Malawi formulas."
+    },
+    {
+      "cells": "Rwanda!C10",
+      "suspicion": "'NPV/Grevillea Tree' is read by nothing and discounts at the 7.5% of C5, not the 6.5% of C44.",
+      "why_dismissed": "It is One Acre Fund's own summary figure kept from the model the tab was adapted from (note on B1); every country tab has it, read by nothing, and it correctly takes year 0 undiscounted plus the NPV of years 1 to 20."
+    },
+    {
+      "cells": "Rwanda!C39:W39",
+      "suspicion": "The substitution adjustment is read with no country factor, where Malawi and Ethiopia multiply it by a typed ratio.",
+      "why_dismissed": "Kenya and Burundi read it plain as Rwanda does, and the note on B39 describes only the general adjustment. The two tabs that differ are the ones to look at (see handoff)."
+    },
+    {
+      "cells": "Rwanda!J15",
+      "suspicion": "Labour cost per day of 0.44 dollars is the lowest of the five tabs (Burundi 0.53, Malawi 1.29, Ethiopia 1.54, Kenya 1.85).",
+      "why_dismissed": "A typed input from One Acre Fund's unpublished model; nothing in the workbook contradicts it. Kenya and Malawi show a halving of the daily wage in their formulas ((400/C6)*50%, (1916/2)/C6), so a halved wage here is also possible. Not checkable."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Household Income!B3:B7",
+      "note": "For whoever audits Household Income, and for a person. The country tabs take column G of this tab times 12 as 'Household Annual Income (Mean)' (Rwanda!C42 = 1121.92), add the household's tree profit to it, and then multiply the change in ln(income) by the number of household members. Column B is headed 'Mean ($/Month)', column C 'Median HH income', source PovcalNet. From what I know of PovcalNet, outside this repository, its means and medians are per person per month in 2011 PPP dollars, not per household; the cited PDF is not in the repository, so I could not check and did not file. If the figures are per person, household income would be about household size times larger: with Rwanda!C42:W42 multiplied by 4.3, Rwanda!C50 goes 0.08438045561 -> 0.01974446384 and Cost-effectiveness analysis!H132 10.05010626 -> 2.924447897. B10:B12 would then also compare a household median in nominal dollars with a per-person PPP median."
+    },
+    {
+      "cells": "Malawi!C41:W41",
+      "note": "The substitution adjustment is multiplied by a typed ratio (3.56/4.71) that the note on B41 does not mention; 4.71 is the incremental trees typed in row 40, so the ratio may replace it with a lower tree count. Rwanda, Kenya and Burundi read the adjustment plain. I did not look for where 3.56 comes from. Ethiopia!C38:W38 has a similar typed ratio, 97.8/(15.5+97.8)."
+    }
+  ],
+  "feedback": "The launch message for this cycle named the two findings already filed on Rwanda cells before I began, so my examination of L17 and C30 was not blind; the two reviews say so, and both are in any case by the same model as the findings and will be shown as repeat finds. No new finding: the Rwanda tab's own rows show nothing beyond those two. tools: rows.py prints the header rows 1 to 4 of a tab again when asked for rows 14 to 28, which is helpful but worth saying in TASK.md.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
