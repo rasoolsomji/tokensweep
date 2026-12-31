@@ -1,0 +1,82 @@
+{
+  "id": "main-model-b189-closed-form-uses-one-discount-rate",
+  "snapshot": "18635f13e3e7",
+  "unit": "main-model-r0161-r0201",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Main model!B189",
+    "Main model!B201"
+  ],
+  "claim": "The closed-form impact total still discounts every year at the first-ten-years rate B165, although the model has a second rate, B166, for year 11 onward and the timeline applies it; B201 is 341,171 where the two-rate rule gives 235,385, so the check cell C267 permanently reads ERROR.",
+  "evidence": [
+    {
+      "cell": "Main model!A165",
+      "value": "Effective discount rate, for impacts over time, <10 years"
+    },
+    {
+      "cell": "Main model!A166",
+      "value": "Effective discount rate, for impacts over time, 10+ years"
+    },
+    {
+      "cell": "Main model!B166",
+      "value": 0.07239391841
+    },
+    {
+      "cell": "Main model!B189",
+      "formula": "=(IF(B183=\"ongoing\", B186/B$165, B186*((1-(1-B$165)^B183))/(B$165)) - B186*((1-(1-B$165)^(B182-1)))/(B$165))"
+    },
+    {
+      "cell": "Main model!B189",
+      "value": 303572.2086
+    },
+    {
+      "cell": "Main model!B201",
+      "formula": "=B$180+B$189"
+    },
+    {
+      "cell": "Main model!B201",
+      "value": 341170.674
+    },
+    {
+      "cell": "Main model!M266",
+      "formula": "=M265*(1-$B$165)^10*(1-$B$166)^(M$241-11)"
+    },
+    {
+      "cell": "Main model!B267",
+      "formula": "=SUM(B266:AK266)"
+    },
+    {
+      "cell": "Main model!B267",
+      "value": 237980.0375
+    },
+    {
+      "cell": "Main model!C267",
+      "formula": "=IF(ROUND(B267,0)=ROUND(B201,0),$B$6,\"ERROR please check formulas are corect\")"
+    },
+    {
+      "cell": "Main model!C267",
+      "value": "ERROR please check formulas are corect"
+    },
+    {
+      "cell": "Main model!B282",
+      "formula": "=B$267"
+    }
+  ],
+  "expected": "B189 should discount years up to 10 at B165 and year 11 onward at B166, as row 266 does, so that B201 equals the timeline total and C267 can do its job.",
+  "proposed_fix": [
+    {
+      "cell": "Main model!B189",
+      "formula": "=B186*((1-B$165)^(B182-1)-(1-B$165)^10)/B$165 + B186*(1-B$165)^10/B$166"
+    }
+  ],
+  "explanation": "The template works out each discounted total twice, with closed formulas in rows 178 to 201 and year by year in the timeline, and a cell beside each timeline total reports ERROR if the two disagree. This workbook split the template's single impact discount rate into two: B165 for the first ten years, which subtracts the expected 3% market growth, and B166 for later years, which does not (D165: 'To be conservative, we assume that the projected growth will plateau after 10 years'). The timeline was rewritten for this: row 266 uses (1-B165)^(year-1) to year 10 and (1-B165)^10*(1-B166)^(year-11) from year 11, with a perpetuity at B166 at the end. The closed forms were not. B189 is still the template's one-rate formula, a perpetuity at B165 (4.24%) from year 7 for ever, so the growth that the model says stops after ten years runs for ever there. The closed total B201 is 341,171; the two-rate rule gives 48,296 for years 7 to 10 plus 149,490 for year 11 onward, which with B180 (37,598, years 3 to 6, correctly at B165) is 235,385, so B201 is 45% too high. The final result is not affected, because B282 reads the timeline total B267 and not B201. What is lost is the check: C267 reads ERROR as the workbook stands and would read ERROR whatever else went wrong in row 266. It did hide something: with B189 corrected, B201 (235,384.5) still differs from B267 (237,980.0) by 1.1%, which is exactly the wrong exponent in AG266 already filed as main-model-ag266-terminal-value-uses-year-30; with both corrected the two totals agree to every digit and C267 shows the unit text. The proposed formula covers the case the model uses, an ongoing impact period that starts before year 11; a finite end year in B183 would need the same split. Innocent explanation considered: that the closed forms were knowingly abandoned in favour of the timeline. Nothing in the workbook says so, the cost checks C252 and C258 still pass, and the labels of rows 165 and 166 leave no doubt that two rates are meant. An earlier audit of this target left this as an untested lead; the proposed formula and the figures are mine.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves: recalc.py with B189 set to the proposed formula gives B189 303572.2086 -> 197786.0704 and B201 341170.674 -> 235384.5358, while B267 stays 237980.0375 and B283 stays 24.90734119, because the result reads the timeline. C267 still reads ERROR until AG266 is also corrected (=(AG265/B$166)*(1-$B$165)^10*(1-$B$166)^(AG$241-11)); with both, B267 -> 235384.5358, C267 -> 'DALY equivelents' and B283 -> 25.1819856, the +1.1% already reported in the AG266 finding. I use 'small' because stored numbers (B189, B201, C267) are wrong today although no headline output changes; 'latent' and 'none' as TASK.md defines them do not fit."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

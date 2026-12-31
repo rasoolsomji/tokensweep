@@ -1,0 +1,69 @@
+{
+  "unit": "main-model-r0161-r0201",
+  "snapshot": "18635f13e3e7",
+  "completed": true,
+  "checked": "Read every row of the unit and the rows it reads (5 to 160) and feeds (203 to 290). Rows 164 to 167: read each formula, recomputed B165 and B166 by hand from B27, B28, B62, B89, B96 and B121, and compared the row with the same row of two sister models on the template (aim-brick-kilns, aim-air-quality-monitoring). Rows 169 to 201: compared every formula with the template block in aim-air-quality-monitoring ('ToC #1 More local groups' rows 158 to 196); the only differences are B171 (=B169+3), the two-rate discounting, and B187's use of B156. Recomputed B179, B159 and B180 by hand year by year (116,770; 247,726; 37,598) and checked B195:B197, B200 and B201 against their parts. Checked each closed form against the timeline total it should equal with recalc.py, as the workbook stands and with B117 = 8, B156 = 5 and B163 = 0. Worked out the two-rate closed form for the impact total by hand (235,384.5) and confirmed it equals the timeline once AG266 takes its own column's year. Traced what reads the unit: B195, B196 and B201 feed only the check cells C252, C258 and C267; B197 feeds only B200, which nothing reads; B191 feeds only the unfilled optional section (B223); the results in rows 274 to 286 read the timeline. Then pulled, ran unit.py --leads and pick.py --existing on the cells concerned.",
+  "not_checked": "The typed inputs in rows 162, 163, 169 and 170 beyond their descriptions (population growth and market growth cite a web page and a judgement; no sources/ workbook covers them). The optional government-cost section (rows 203 to 237), which is unfilled. The timeline rows beyond what was needed to compare them with the closed forms; they belong to the unit below, where two findings are already filed.",
+  "findings": [
+    "main-model-b165-consumption-rate-weighted-by-total-benefit",
+    "main-model-b189-closed-form-uses-one-discount-rate",
+    "main-model-b188-failure-case-ignores-cost-end-year"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main model!B187, Main model!E248:AF248",
+      "suspicion": "Earlier note for a person: the at-scale variable costs were repointed from the impact end year B183 to the cost end year B156 (year 6), so costs stop while impact runs for ever.",
+      "why_dismissed": "Deliberate and carried through: B187 and the timeline row 248 both use B156, the cost totals agree (C252 is '$'), and it fits a policy charity whose campaign ends while the regulation stays. What was not carried through is filed as main-model-b188-failure-case-ignores-cost-end-year. A person may still want to confirm the choice of year 6, since B156 has no description and its label suggests 16."
+    },
+    {
+      "cells": "Main model!B153",
+      "suspicion": "#REF! in the unsuccessful branch of the one-off cost formula, which B196 in this unit adds in.",
+      "why_dismissed": "A known slip of the shared template, already filed in sister targets (toc-1-more-local-groups-b156-ref-error-in-branch in aim-air-quality-monitoring, main-cea-b237-ref-error-in-branch in aim-smallholder-loans). Here B151 is 0 and the branch is not reached, so B196 is unaffected today; under the session's rule for template slips it is recorded and not filed again."
+    },
+    {
+      "cells": "Main model!B171",
+      "suspicion": "Mechanical lead: a typed 3 inside =B169+3.",
+      "why_dismissed": "The scaling period is three years after the first country (1 to 3 countries, B175 = 2/3 per year); a judgement value written into the formula, read consistently by rows 175, 178, 180 and 182."
+    },
+    {
+      "cells": "Main model!B167",
+      "suspicion": "Calculated but read by nothing.",
+      "why_dismissed": "Its description says 'not currently used'; it is the template's health-only rate, kept for reference."
+    },
+    {
+      "cells": "Main model!B200",
+      "suspicion": "Mechanical lead: reads B197 under a different label and is read by nothing.",
+      "why_dismissed": "A display copy of the expected cost in the template's summary block; the result uses the timeline figure B281, which equals it today."
+    },
+    {
+      "cells": "Main model!C180, Main model!C189, Main model!C201",
+      "suspicion": "Mechanical lead: unit cells read B6 under a different label.",
+      "why_dismissed": "They display the unit text 'DALY equivelents' from B6, as intended."
+    },
+    {
+      "cells": "Main model!B165:B166",
+      "suspicion": "The per-year chance that change happens anyway (B121) is added to the discount rate, and growth is subtracted from it.",
+      "why_dismissed": "The template's design, the same in the sister models; B121 is a per-year probability as its label says. Not a slip."
+    },
+    {
+      "cells": "Main model!B135, Main model!D135",
+      "suspicion": "The description of the fixed-cost discount rate speaks of 'a weighted average of the two discount rates', but the cell is a typed 4%.",
+      "why_dismissed": "The label says '[keep fixed in all CEAs]'; the description is carried text. A stale description on a judgement input is not worth a finding."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main model!B252, Main model!B258, Main model!AG266",
+      "note": "For whoever reviews the two filed timeline findings (main-model-b252-cost-sums-stop-at-year-27, main-model-ag266-terminal-value-uses-year-30): once B189 follows the two-rate rule, the closed form equals the timeline exactly when AG266 uses its own column's year, which is independent support for the AG266 finding."
+    },
+    {
+      "cells": "Main model!B96, Main model!C96",
+      "note": "The unit cell beside the total impact per country says 'DEs/person' where the figure is per country per year; not audited, outside my unit."
+    }
+  ],
+  "feedback": "TASK.md's impact sizes have no value for a stored number that is wrong today but that no output cell reads (here B189, B201 and the check cell C267); I used 'small' and said so in the basis, as earlier records in this session do. The target's README describes the mismatch behind the B189 finding under 'Things to know' as a neutral fact; an auditor who reads the README first may take it as settled and not test it. Template slips: I filed nothing for the #REF! in B153, following the rule the coordinating session set (file a known template slip again only if it changes a number in this workbook today).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
