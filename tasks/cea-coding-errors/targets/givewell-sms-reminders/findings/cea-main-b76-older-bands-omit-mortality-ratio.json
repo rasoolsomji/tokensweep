@@ -1,0 +1,47 @@
+{
+  "id": "cea-main-b76-older-bands-omit-mortality-ratio",
+  "snapshot": "914cb2f66376",
+  "unit": "cea-main-r0058-r0107",
+  "category": "inconsistent-formula",
+  "cells": [
+    "CEA - Main!B76",
+    "CEA - Main!B90",
+    "CEA - Main!B104",
+    "CEA - Main!B68",
+    "CEA - Main!B82",
+    "CEA - Main!B96"
+  ],
+  "claim": "The deaths averted in the three older age bands ('CEA - Main'!B76, B90 and B104) never pass through the input 'Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease' (B38, restated in B58), which scales the under-5 deaths through B39 and B49; the older bands' efficacy (B68, B82, B96) comes from the same incidence-based efficacy figures without it, so the input reaches only the under-5 deaths.",
+  "evidence": [
+    {"cell": "CEA - Main!A38", "value": "Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease"},
+    {"cell": "CEA - Main!B38", "value": 1},
+    {"cell": "CEA - Main!B39", "formula": "=SUMPRODUCT(B33:B37*B38,B26:B30)"},
+    {"cell": "CEA - Main!B49", "formula": "=((B39*(1-B45)/B42))"},
+    {"cell": "CEA - Main!B58", "formula": "=B38"},
+    {"cell": "CEA - Main!B59", "formula": "=B21*B49*B56"},
+    {"cell": "CEA - Main!B68", "formula": "='Vaccine efficacy in older age g'!$B$60/B$42*(1-B$45)"},
+    {"cell": "Vaccine efficacy in older age g!B60", "formula": "=SUMPRODUCT(B38:B43,'Vaccine efficacy data'!B15:B20)"},
+    {"cell": "CEA - Main!B76", "formula": "=B$21*B75*B70"},
+    {"cell": "CEA - Main!B90", "formula": "=B$21*B89*(B84)"},
+    {"cell": "CEA - Main!B104", "formula": "=B$21*B103*B98"},
+    {"source": "11WUg59i_k", "cell": "Main CEA!E59", "value": "Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence"},
+    {"source": "11WUg59i_k", "cell": "Main CEA!I50", "formula": "=I38*I45*I48*$H49"},
+    {"source": "11WUg59i_k", "cell": "Main CEA!I60", "formula": "=I$38*I55*I58*$H59"}
+  ],
+  "expected": "The ratio in B38 should scale the older bands as it scales the under-5 band. In this workbook the under-5 chain applies it to the efficacy (B39), so the parallel form is for B68, B82 and B96 to multiply the older-age weighted efficacy by B$38. (The April 2024 New Incentives model instead multiplies each band's deaths row by the ratio; here that would be B76, B90 and B104 times B$58, which nothing reads at present.)",
+  "proposed_fix": [
+    {"cell": "CEA - Main!B68", "formula": "='Vaccine efficacy in older age g'!$B$60*B$38/B$42*(1-B$45)"},
+    {"cell": "CEA - Main!B82", "formula": "='Vaccine efficacy in older age g'!$B$61*B$38/B$42*(1-B$45)"},
+    {"cell": "CEA - Main!B96", "formula": "='Vaccine efficacy in older age g'!$B$62*B$38/B$42*(1-B$45)"}
+  ],
+  "explanation": "B38 is an input typed as 100%. Its note says the efficacy estimates are effects on the incidence of vaccine-preventable disease, and that a value below 100% means mortality falls by less than incidence. The under-5 chain uses it: B39 multiplies each vaccine's efficacy (B33:B37, from 'Vaccine efficacy data'!B15:B20) by B38 before weighting, B49 adjusts B39 for trial coverage and for lower efficacy in Nigeria, and the under-5 deaths are B59 = B21*B49*B56. The three older bands are built from the same pieces. Each band's efficacy (B68, B82, B96) takes a weighted efficacy from 'Vaccine efficacy in older age g' (B60, B61, B62), which is a SUMPRODUCT over the same 'Vaccine efficacy data'!B15:B20, and applies the same two adjustments (/B$42*(1-B$45)); each band's deaths (B76, B90, B104) are the same cohort B$21 times a probability of death times that efficacy. Neither the older-age tab nor any of rows 68 to 107 reads B38 or B58, so the ratio never reaches them. If the authors lowered the ratio, as its note contemplates, deaths averted under 5 would fall and deaths averted from age 5 to 74 would not, although both rest on the same incidence-based efficacy. B58 repeats the ratio beside the mortality rows and is read by nothing. The April 2024 New Incentives model (sources/11WUg59i_k), from whose model this section is borrowed (note on A63), shows the form the authors use when the block is rebuilt: every age band carries its own row for the ratio and multiplies by it, the 5-14 deaths =I$38*I55*I58*$H59 exactly like the under-5 deaths =I38*I45*I48*$H49, and likewise rows 73 and 86 for the two oldest bands. What I checked to rule out an innocent explanation: no note on rows 63 to 107 says the ratio is meant for under-5 deaths only (the notes on A38 and A58 speak of vaccine efficacy in general); the rows are otherwise the counterparts of the New Incentives rows (shares vaccinated 0.5, 0.2 and 0.1 of B53, efficacy declines of 10%, 40% and 70%, burden declines of 10%, 30% and 60%, discounting over AVERAGE(5,15), AVERAGE(15,50) and AVERAGE(50,75) years). Against the finding, and the reason confidence is medium and not high: the older New Incentives tabs this workbook's layout descends from (sources/1B1fODKVbn 'New Incentives' rows 64, 65, 122 and 133 to 174, and sources/18ROI6dRdK 'New Incentives' rows 45, 46, 98 and 109 to 150) have the same construction, with the ratio inside the under-5 SUMPRODUCT only, so the omission was inherited and not introduced here. I read it as the ratio never having been carried into the older-age block, which the rebuilt New Incentives model then corrected. This is the same slip as the finding deaths-at-older-age-groups-b18-omits-mortality-ratio in the sister target givewell-immunization-cash-transfers, whose record pointed at these rows; it is not an independent discovery, but the cells, the chain and the figures here were checked on this workbook. Nothing changes today because the ratio is 1.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Proposed formulas alone: B76 1.758722232, B90 1.64806651, B104 2.971555844, B264 11.73348996 and B271 4689.330582 all unchanged. With B38 = 0.8 and the workbook as it stands: B59 26.0740999 -> 19.85474386 (-23.9%), while B76, B90 and B104 do not move; B140 (share of value from deaths over age 5) 0.1026771855 -> 0.1300279465; B264 11.73348996 -> 8.908420154; B271 4689.330582 -> 6085.499946. Same input with the proposed formulas in B68, B82, B96: B76 -> 1.377950628 (-21.7%), B90 -> 1.312443059 (-20.4%), B104 -> 2.374613956 (-20.1%); B264 -> 8.574743804 (3.7% below the uncorrected 8.908420154); B271 -> 6399.917518 (5.2% above the uncorrected 6085.499946). With the alternative of multiplying B76, B90 and B104 by B$58 instead: the three fall exactly 20% (1.406977786, 1.318453208, 2.377244675), B264 -> 8.591064655, B271 -> 6388.692351."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
