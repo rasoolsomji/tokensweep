@@ -1,0 +1,72 @@
+{
+  "unit": "botecs-r0001-r0019",
+  "snapshot": "d2c8272ddb8f",
+  "completed": true,
+  "checked": "Read the tab column by column for the three filled rows (7 Indonesia scholarships for New Zealand, 8 Afghanistan teacher training for Sweden, 9 Tonga vocational education for Australia) and compared each column's formula across them. Every calculated column from G to CN holds the same formula in all three rows except the inputs and two cells: U8 (reads Y8 where rows 7 and 9 read AB) and AF7 (built from the grant amount where rows 8 and 9 multiply reach by uptake). Recomputed by hand, for each row, the annual cost R, the net present cost T, the income doublings BA, the present values BE, BF and BI, and the chain BX, CC, CJ, CK, CL, CM, CN. Read the full text of every note cell in rows 7 to 9 and checked each typed formula against its note: P7 against Q7 (nine amounts; one contradiction, filed), AV7 against AW7 (0.11, 0.04, 0.1), Y8 against Z8 (15,730 teachers x 48.79), AD8 against AE8 (60% x 80%), AV8 against AW8 (0.13, 0.04, 0.07, 0.08), AV9 against AW9, AY against the note on AX6. Checked that the three salary lookups in column I land on the right country row of 'NEW median salaries' and that Tonga's row there (the only one that reaches a result, through N9) is built like its neighbours. Listed every formula in the workbook that reads this tab: only 'CEA 1 - Education best buys'!B118, B123 and B128, which read CM7, CM8 and CM9 for New Zealand, Sweden and Australia, matching the grants described in rows 116, 121 and 126 of that tab. Checked that rows 10 to 19 are blank forms holding the same template formulas. Ran whence.py on P7 (no matches in the two source workbooks). Then pulled, ran unit.py --leads and tested the three leads left for these rows.",
+  "not_checked": "No typed figure was checked against the papers, aid-database pages and web pages the notes cite, since none is in sources/: the nine scholarship amounts, the two cost-per-pupil figures, the teacher count and ratio, the test-score and income effects, the reach and uptake taken from the STEP programme in Ethiopia, the fertility projections and the populations in column H. The 'NEW median salaries' tab was read only for the three rows this tab looks up.",
+  "findings": [
+    "botecs-p7-benin-prize-ten-times-smaller-than-note"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "BOTECs!N9, BOTECs!BJ9",
+      "suspicion": "Row 9 (Tonga vocational education, an ongoing aid programme) carries two inputs that the template reserves for policy ideas: policy costs of =50000+(5*I9), where rows 7 and 8 have a typed 0, and a chance of success of 0.4, the top of the template's 20-40% range for policy interventions, where rows 7 and 8 have 1 with the note 'Default'. Neither has a note (O9 and BK9 are empty). The note on AW9 says the income estimate draws on an earlier research round, so the row may have been adapted from a charity-idea estimate and kept those two inputs.",
+      "why_dismissed": "Not filed: both are inputs, each row is a separate estimate, and nothing in the workbook says what the author intended for this grant; a 40% chance that a vocational programme works is a judgement someone could hold. For a person to decide. Measured with recalc.py: N9 = 0 takes CM9 from 5611.96 to 5242.90 (-6.58%) and 'CEA 1 - Education best buys'!B140 from 81.1976 to 81.2559 (+0.07%); BJ9 = 1 takes CM9 to 2244.78 (-60%), the Tonga grant's DALYs in B129 from 636.5 to 1591.3 and B140 to 82.4590 (+1.55%); both together give CM9 2097.16 and B140 82.6096 (+1.74%)."
+    },
+    {
+      "cells": "BOTECs!N7:N9, BOTECs!J7:J9",
+      "suspicion": "Lead left by another agent: policy costs are a typed 0 in rows 7 and 8 and a formula in row 9, and one-off costs are empty in row 7 and 100,000 in rows 8 and 9; check against the notes in columns K, M and O.",
+      "why_dismissed": "Tested. K8 and K9 say 'Best guess' for the 100,000; K7 and all of column O are empty, so the notes do not explain the differences. I read the zeros as the deliberate side (these are aid programmes, not policy changes) and row 9 as the odd one; see the entry above. The reverse reading, rows 7 and 8 carrying row 9's formula, would move CM7 by +3.02% and CM8 by +1.67%, and the Sweden output B137 from 314.70 to 309.64 (-1.61%), and would break row 7's construction, in which annual cost equals the grant. J7 = 100,000 would move CM7 by +0.15%."
+    },
+    {
+      "cells": "BOTECs!U8",
+      "suspicion": "Lead left by another agent: the check cell reads P8*Y8 where rows 7 and 9 read P*AB.",
+      "why_dismissed": "Confirmed and harmless: AB8 is =Y8, so the two can never differ, and nothing reads column U."
+    },
+    {
+      "cells": "BOTECs!AF7",
+      "suspicion": "Lead from an earlier audit: the grant amount and the fixed cost are typed inside the formula, =(2672672-200000)/P7, though L7 holds the 200,000 and 'CEA 1 - Education best buys'!B117 holds the grant.",
+      "why_dismissed": "True, and with L7 changed the row's annual cost would no longer equal the grant (L7 = 300,000 gives R7 2,772,672). But formulas with typed numbers are the style of this quick-estimate tab (P7, Y8, AD8, AV7:AV9 are all built that way), the two readings differ by 0.45% on CM7 and 0.01% on the output B134 in that case, and I could not say the authors would call it an error. Recorded, not filed."
+    },
+    {
+      "cells": "BOTECs!AV9",
+      "suspicion": "The note on AW9 lists a 150% income increase among the estimates, but the formula averages 19.6%, 10%, 12%, 15% and 4% and gives that average a weight of 0.2 against 0.8 on zero.",
+      "why_dismissed": "The note says it is a weighted average with more weight on the null results; leaving out the 150% outlier and splitting '12-15%' into two entries are the author's weighting, not a slip I can show."
+    },
+    {
+      "cells": "BOTECs!Y8",
+      "suspicion": "A count of pupils (767,467) sits in the column headed '% of population intervention is relevant for'.",
+      "why_dismissed": "Layout only: AB8 takes it as the number reached and nothing treats it as a percentage."
+    },
+    {
+      "cells": "BOTECs!P9, BOTECs!P7",
+      "suspicion": "1,500 yuan is 206.35 USD in P9 but 633.34 USD over three years (211.11 a year) in P7.",
+      "why_dismissed": "Two exchange rates 2.3% apart for figures from different sources; rounding-level and each matches its own note."
+    },
+    {
+      "cells": "BOTECs!BE7:BE9, BOTECs!T7:T9",
+      "suspicion": "The annuity factor uses (1-(1-r)^n)/r, not the usual (1-(1+r)^-n)/r, and ongoing programmes are valued as a perpetuity on both the cost and the benefit side.",
+      "why_dismissed": "This is the template's convention, applied identically to costs and benefits in every row."
+    },
+    {
+      "cells": "BOTECs!AP7, BOTECs!AT7",
+      "suspicion": "#REF! in the GDP and labour-share lookups.",
+      "why_dismissed": "The README explains them; they belong to the top-down method, which no filled row uses (X is 'Bottom-up' in all three)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "NEW median salaries!D2",
+      "note": "Seen while checking the three lookups, not audited: column D, headed '% working age', holds (from D2 down) values that vary far more than a working-age share would (0.84 for Afghanistan, 0.90 for Angola, 0.47 for Indonesia, 0.50 for Albania, 0.73 for Tonga). It divides into every median salary in column F, and the United States row feeds the costs of all three models. Whoever audits that tab should check what the pasted column is."
+    },
+    {
+      "cells": "CEA 1 - Education best buys!B122:B124",
+      "note": "The Sweden result is sensitive to row 8 of BOTECs in a way the other two are not: the displaced grant's 16,016 DALYs come from a quick estimate whose annual cost (5.33 million, from a literature cost per pupil and the grant's own 15,730 teachers) is 2.8 times the grant itself (1.89 million). Only the ratio is used, so this is a modelling choice, but a person reading the Sweden figure may want to know."
+    }
+  ],
+  "feedback": "unit.py prints each header row of this tab as one line of several thousand characters; I had to split rows 3 and 6 on ' | ' to read them. Choices the instructions left to me: I did not file the typed constants inside AF7 (a hardcoded value in a tab whose formulas are typed constants by design) and did not file row 9's policy-style inputs (inputs with no note either way); both are recorded above with their measured effects in case a maintainer reads them differently. For the filed finding I used impact 'unknown' as TASK.md says for a value and note that contradict each other when the stale side cannot be told; under either reading the effect on an output cell is at most 0.12%.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "botecs-p7-benin-prize-ten-times-smaller-than-note",
+  "snapshot": "d2c8272ddb8f",
+  "unit": "botecs-r0001-r0019",
+  "category": "transcription-error",
+  "cells": [
+    "BOTECs!P7",
+    "BOTECs!Q7"
+  ],
+  "claim": "The cost per scholarship in BOTECs!P7 averages nine amounts, and the fourth, 13.29, is described in Q7 as '320,000/4 Francs Benin (13.29 USD)'; at the exchange rate the same note uses twice (5,000 francs = 8.31 USD), 320,000/4 = 80,000 francs is 132.96 USD, ten times the typed figure, so either the dollar amount or the franc amount is wrong by a factor of ten.",
+  "evidence": [
+    {
+      "cell": "BOTECs!P7",
+      "formula": "=AVERAGE(412.8,8.31,8.31,13.29,60,1.19,633.34,633.34,633.34)"
+    },
+    {
+      "cell": "BOTECs!P7",
+      "value": 267.1022222
+    },
+    {
+      "cell": "BOTECs!Q7",
+      "value": "Based on scholarship amounts in 3ie's summary table (Table 4.3, p141-146): 412.8 USD in Kenya, 5000 Francs in Benin (8.31 USD), 20,000/4 Francs in Benin (8.31 USD), 320,000/4 Francs Benin (13.29 USD), 20 USD per year in Cambodia (60 USD total over 3 years), 100 rupees in India (1.19 USD), 1500 yuan per year in China (633.34 USD total over 3 years),  1500 yuan in China (633.34 USD total over 3 years), 1,500 yuan per year in China (633.34 USD total over 3 years)."
+    },
+    {
+      "cell": "BOTECs!AF7",
+      "formula": "=(2672672-200000)/P7"
+    },
+    {
+      "cell": "BOTECs!AB7",
+      "formula": "=AF7"
+    },
+    {
+      "cell": "BOTECs!CM7",
+      "value": 2093.345203
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B118",
+      "formula": "=BOTECs!CM7"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B119",
+      "formula": "=B117/B118"
+    }
+  ],
+  "expected": "The fourth amount in P7 and its description in Q7 should agree at the note's own exchange rate: either 132.96 in the formula (if the prize is 320,000 francs shared by four), or '32,000/4 Francs' in the note (if 13.29 USD is right).",
+  "proposed_fix": [],
+  "explanation": "Row 7 is the quick estimate for New Zealand's tertiary scholarships grant in Indonesia, which 'CEA 1 - Education best buys'!B118 reads as the cost-effectiveness of the grant the new programme would displace. P7 is the cost per scholarship, an average of nine amounts typed into the formula, and Q7 lists where each comes from. Three of them are from Benin: '5000 Francs in Benin (8.31 USD), 20,000/4 Francs in Benin (8.31 USD), 320,000/4 Francs Benin (13.29 USD)'. The first two agree with each other: 20,000/4 is 5,000 francs, and both are given as 8.31 USD, a rate of 0.001662 USD per franc. The third does not: 320,000/4 is 80,000 francs, sixteen times 5,000, which at that rate is 132.96 USD. The note and the formula both have 13.29, which is what 8,000 francs (32,000/4) would be. The digits match under either reading (13.296 against 132.96), so this is a slipped decimal place or a slipped zero, and the workbook cannot show which: the 3ie review the note cites (Table 4.3) is not in the repository, and whence.py finds none of the nine amounts in the two source workbooks. If the franc amount in the note is right, the formula's 13.29 should be 132.96 and the average is 280.40, not 267.10. If the dollar amount is right, only the note is wrong and it should read 32,000/4. I am not questioning the choice of studies or the plain average over amounts that mix one-year and three-year totals; only that one of the nine entries contradicts its own description by a factor of ten. P7 matters because row 7 is built to spend exactly the grant: AF7 divides the grant less fixed costs by P7 to get the number of scholarships, so a higher cost per scholarship means fewer people with higher incomes for the same money.",
+  "impact": {
+    "size": "unknown",
+    "basis": "recalc.py, under the reading that the note's franc amount is right (P7 set to =AVERAGE(412.8,8.31,8.31,132.96,60,1.19,633.34,633.34,633.34)): BOTECs!P7 267.1022222 -> 280.3988889 (+4.98%), AF7 9257.399581 -> 8818.408696 (-4.74%), CM7 2093.345203 -> 2197.55442 (+4.98%), 'CEA 1 - Education best buys'!B119 1276.746901 -> 1216.202874 (-4.74%), and the output cell B134 (New Zealand) 100.2640532 -> 100.1440997 (-0.12%); B137 and B140 unchanged. Under the reading that 13.29 USD is right, no number changes and only the text of Q7 is wrong. The workbook does not settle which, so the size is given as unknown; at most it is small."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
