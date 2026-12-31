@@ -1,0 +1,30 @@
+{
+  "finding": "deaths-at-older-age-groups-b87-typed-weighted-efficacy",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before reading any record of this target, while auditing vaccine-efficacy-and-deaths-amo-r0001-r0042 and following the efficacy column of that tab ('Vaccine efficacy and deaths amo'!B46:B51) into the cells that read it; this review is from the model that wrote the finding, so it is a repeat find and not a second opinion. What I checked myself: B79:B84 of 'Deaths at older age groups' read the six efficacies in the same vaccine order as the shares in rows 67 to 72 (PCV, DTP, HiB, measles, BCG, rotavirus), and C87, D87 and E87 pair each age group's efficacy column with its share column (C with G, D with H, E with I). B87 sits under 'Under 5, adjusted' in the same row and is the only typed cell in it. trace.py shows that no cell reads it. Setting it to =SUMPRODUCT(B79:B84,F67:F72) returns the stored number to every digit shown, so the stored number is the formula's result pasted as a value. The 2021 model has a formula in the corresponding cell (B77 =sumproduct($B70:$B75,H70:H75), where H70:H75 are the under-5 shares) with the same result 0.651362203. I looked for a reason the cell might have been frozen on purpose and found none: A89 says only that the row does not match the under-5 weighted efficacy used by the model because the weights differ, which explains why the figure is there for comparison, not why it should stop following its inputs. Category, fix and impact are as the finding has them: the cell is correct today, goes stale as soon as an efficacy or a probability of death changes, and reaches no other cell.",
+  "impact_check": "recalc.py, my own runs. Correction alone: B87 0.651362203 -> 0.651362203 (+0%). With 'Vaccine efficacy and deaths amo'!B51 (measles efficacy) changed from 0.9 to 0.85 and the workbook as it stands: C87 0.5011398821 -> 0.4989075542, D87 0.1877291898 -> 0.1876904229, E87 0.09267627403 -> 0.09267597521, B87 stays 0.651362203. With the same change and B87 set to =SUMPRODUCT(B79:B84,F67:F72): B87 -> 0.6487248359 (-0.405%). CEA Main!C68 is 9.174979982 in both runs, so no result depends on B87.",
+  "evidence": [
+    {
+      "cell": "Deaths at older age groups!B87",
+      "value": 0.651362202953976
+    },
+    {
+      "cell": "Deaths at older age groups!C87",
+      "formula": "=SUMPRODUCT(C79:C84,G67:G72)"
+    },
+    {
+      "cell": "Deaths at older age groups!B79",
+      "formula": "='Vaccine efficacy and deaths amo'!B47"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Deaths at older age groups!B77",
+      "formula": "=sumproduct($B70:$B75,H70:H75)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

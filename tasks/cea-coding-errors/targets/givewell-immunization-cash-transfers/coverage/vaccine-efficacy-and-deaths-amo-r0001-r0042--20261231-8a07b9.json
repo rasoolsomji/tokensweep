@@ -1,0 +1,57 @@
+{
+  "unit": "vaccine-efficacy-and-deaths-amo-r0001-r0042",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "All 42 rows, reference by reference. Rows 5 to 15: each of B5:B14 reads the row of 'Probability of death' column H (under 5, adjusted for etiology and for deaths before vaccination) that its own label names (H5, H7, H8, H9, H10, H11, H12, H13, H14, H17); B15 sums all ten and equals 'Probability of death'!H19 (0.00555292267), which is what CEA Main!B16 reads. I glanced at what is behind them (the F column of 'Probability of death' reads rows I4:I13 of 'Deaths before vaccine administe' in the same disease order) without auditing those tabs. Rows 18 to 31: every B cell averages its own row over D:H (2015 to 2019); the derived rows do what their notes say (first dose = DTP1/DTP3 times the third dose in rows 19, 25 and 28; second dose = average of first and third in rows 20, 23 and 26; HiB3 = DTP3 in row 27); all values lie between 0 and 1. Rows 36 to 42: the typed shares of efficacy by dose against the workbook their notes cite (sources/14yDwBsole, 'Adjustment for vaccines with mu': B12 0.4, B13 0.95, B34 0.675). Downstream: the readers of every cell of the unit are in rows 46 to 51 of the same tab, and I checked that each vaccine row there takes its own diseases (C46:C51), its own doses of coverage weighted by the right dose shares (D47:D51, three-dose rows with B36:B38, two-dose rows with B41:B42) and that B57:B62 split the weights with the same shares and sum to 1; then the cells of other tabs that read this tab (CEA Main!B10 and B17, Costs!B43, Biomarkers!B9, 'Deaths at older age groups'!B79:B84, 'Effect size - ZM'!B50:C55, 'Effect size - mCCTs'!B88:C93), each against its label. Compared the whole tab with the same tab of the 2021 model (sources/1VGE6PqqxZ): every formula and every typed value of rows 1 to 62 is identical. Looked for figures left over from the New Incentives (Nigeria) workbook this tab was adapted from: none; the coverage rows hold Pakistan's values (BCG 0.86 to 0.88 against Nigeria's 0.51 to 0.67 in sources/14yDwBsole 'Baseline vaccination coverage'), the probabilities of death are Pakistan's, and the efficacies in B46:B49 equal those of the New Incentives model (sources/11WUg59i_k 'Vaccine efficacy'!H8:H11) as the note on B45 says, with the two that differ (rotavirus, measles) explained in notes. Tested the two handoffs earlier audits left on cells that read this tab (below).",
+  "not_checked": "The typed WHO/UNICEF coverage estimates in D18:H18, D21:H22, D24:H24 and D29:H31 against their source: the note cites a WHO PDF (pak.pdf) that is not in the repository, so I could only check them against the 2021 model (identical) and for plausibility. Two things a person with the PDF could look at: PCV3 for 2015 is 0.8 while DTP3 is 0.72, which makes the derived PCV1 for 2015 0.9111111111 against DTP1 0.82; and HiB3 (row 27) is a formula copying DTP3 although its note cites page 19 of the PDF as if typed from it (the two are normally equal for a pentavalent vaccine). I did not audit 'Probability of death' or 'Deaths before vaccine administe', which feed rows 5 to 14, beyond checking that the right rows are read.",
+  "findings": [
+    "vaccine-efficacy-and-deaths-amo-j20-note-names-pcv2"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine efficacy and deaths amo!B41",
+      "suspicion": "The share of efficacy from one dose of a two-dose vaccine is typed as 0.68, while the workbook its note cites computes it as the average of 0.4 and 0.95, which is 0.675 (sources/14yDwBsole 'Adjustment for vaccines with mu'!B34).",
+      "why_dismissed": "Rounding of an entered value, which the task excludes. With 0.675: CEA Main!C68 9.264793619 -> 9.263746208 (-0.011%), C88 4461.8954 -> 4462.388347, C77 11.98477005 -> 11.98351759."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!D27:H27",
+      "suspicion": "The HiB3 row is a formula (=D24, DTP3) although its note reads as a citation of the WHO PDF ('Estimate.' p. 19), unlike the other cited rows, which are typed.",
+      "why_dismissed": "The HiB vaccine is given in the pentavalent shot with DTP, so equal coverage is expected and the formula would give the published figures; I cannot show from the workbook that any value differs from the PDF. Same in the 2021 model."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!D29:H29",
+      "suspicion": "Rotavirus coverage is 0 for 2015 and 2016, which pulls the five-year averages in B28 and B29 down to 0.33 and 0.29.",
+      "why_dismissed": "The note on A17 says the 2015 to 2019 window is chosen to correspond with 2019 under-five mortality (the children under five in 2019 were vaccinated in those years); the earlier audit of rows 44 to 62 dismissed the same point for D50. A modelling choice."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!D19:H19",
+      "suspicion": "The note says 'ratio of DTP3 to DTP1' while the formula multiplies by DTP1/DTP3; also rows 19, 25 and 28 anchor the row of the DTP references with $ and not the others.",
+      "why_dismissed": "Multiplying a third-dose figure by DTP1/DTP3 is the scaling the note describes (first dose from third dose, using the DTP relation). The $ signs are on rows and the formulas are filled across columns, so they change nothing."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!B18:B31",
+      "suspicion": "Mechanical leads: the formula changes partway across rows 19, 20, 23, 25, 26, 27 and 28; column C is empty in rows 18 to 31; the years in D17:H17 and the total in B15 are read by nothing.",
+      "why_dismissed": "Column B is the average of the year columns D:H in every row, so the two patterns per row are the design; column C is a spacer; row 17 holds column headings; B15 is a check total that equals 'Probability of death'!H19."
+    },
+    {
+      "cells": "Vaccine efficacy and deaths amo!B36:B42",
+      "suspicion": "The notes on C36, C37 and C41 might still point at the New Incentives workbook the tab was adapted from, or the values might have been changed since.",
+      "why_dismissed": "The link (gid 1116590832 of sources/14yDwBsole) is the tab that derives these shares and the values match it (0.4, 0.95, and 0.675 rounded to 0.68). They are shares of efficacy by dose, not country figures."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Biomarkers!B9",
+      "note": "Tested the earlier handoff (B9 reads the measles share of deaths among the unvaccinated, G51, where the share of deaths averted, H51, is the exact weight). I would not file it. The 2021 model reads the same cell (sources/1VGE6PqqxZ Biomarkers!B11 ='Vaccine efficacy and deaths amo'!G51), and in the older workbook this block came from (sources/1__kYp-jvn 'Biomarkers adjustment'!B17) 'Contribution of measles to CEA' is a typed 0.15, which is the measles share of all vaccine-preventable deaths in the New Incentives workbook (sources/14yDwBsole 'Vaccine efficacy data'!G20 = 0.146053022), a column of the same kind as G here; that workbook has no column of the H kind. So the label has always meant the G-type share. Effect if H51 were used: Biomarkers!B14 0.9422555283 -> 0.9419161138, CEA Main!C68 9.264793619 -> 9.258794609 (-0.065%)."
+    },
+    {
+      "cells": "Costs!B43",
+      "note": "Tested the earlier handoffs (plain average of the six efficacy-weighted coverage figures in 'Vaccine efficacy and deaths amo'!D46:D51 used as the share of infants immunised). I could not show it to be unintended: the label is 'Average coverage', and the 2021 model has the same formula in the corresponding cell (sources/1VGE6PqqxZ Costs!B41). For scale: with the five-year average of DTP3 coverage (B24, 0.744) in its place, Costs!B48 36.19280328 -> 35.24332703 and CEA Main!C68 9.264793619 -> 9.283844336 (+0.21%). Left for whoever audits costs-r0041-r0054, as a question of method and not a slip."
+    }
+  ],
+  "feedback": "The unit is unchanged from the 2021 model and its formulas are sound; the one finding is a wrong dose number in a note, filed because the task says a note that contradicts correct formulas is a finding of size none; I chose to file it and not only mention it, since I can name the cell and what it should say. The review in this cycle is of a finding written by my own model that I came across independently while following this tab's efficacy column downstream; I wrote it because the instructions ask for a review in place of a duplicate, and it says plainly that it is a repeat find. whence.py is of little use for two-digit percentages (0.86 matches 170 cells across the source workbooks); for a tab adapted from an earlier model, printing the same tab of that model with rows.py and reading the two side by side was quicker and conclusive. The handoffs for Biomarkers!B9 and Costs!B43 were shown only by a search of the coverage records, not by unit.py --leads, since they are on cells outside the unit's rows.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
