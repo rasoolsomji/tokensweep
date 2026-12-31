@@ -1,0 +1,62 @@
+{
+  "id": "uduma-cea-b20-note-describes-kremer-value",
+  "snapshot": "7bc238f20dda",
+  "unit": "uduma-cea-r0001-r0038",
+  "category": "label-mismatch",
+  "cells": [
+    "Uduma CEA!B20"
+  ],
+  "claim": "The note on B20, the relative risk used for over-5 mortality, says 'We use the publication bias-corrected value reported in the Kremer et al. meta-analysis' and calls it an odds ratio, but row 20 is =F7, which is 'Mortality effect'!B12, the workbook's own pooled relative risk of five chlorination trials (0.885).",
+  "evidence": [
+    {
+      "cell": "Uduma CEA!B20",
+      "value": "Relative risk of all-cause mortality"
+    },
+    {
+      "cell": "Uduma CEA!F20",
+      "formula": "=F7"
+    },
+    {
+      "cell": "Uduma CEA!F7",
+      "formula": "='Mortality effect'!B12"
+    },
+    {
+      "cell": "Uduma CEA!F7",
+      "value": 0.8847052989
+    },
+    {
+      "cell": "Mortality effect!A12",
+      "value": "Pooled relative risk"
+    },
+    {
+      "cell": "Mortality effect!B12",
+      "formula": "=EXP(B11)"
+    },
+    {
+      "cell": "Mortality effect!B11",
+      "formula": "=AVERAGE.WEIGHTED(L5:L9,Q5:Q9)"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B19",
+      "formula": "=B6"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B6",
+      "formula": "='Mortality effect size'!B11"
+    }
+  ],
+  "expected": "The note on B20 should describe the figure the row holds: GiveWell's own pooled relative risk from the 'Mortality effect' tab (five chlorination trials drawn from the Kremer et al. meta-analysis, weighted by GiveWell), not the publication bias-corrected odds ratio reported by Kremer et al.; or the note should be removed, as it was from row 7.",
+  "proposed_fix": [],
+  "explanation": "Not an independent discovery: the same stale note is filed in givewell-water-quality-2025 as dsw-a21-note-describes-kremer-value, and another agent left it as a lead on this cell; I tested it here and it holds. Row 20 ('Relative risk of all-cause mortality', over-5 block) is =F7 in every column, and row 7 is ='Mortality effect'!B12. That cell is EXP of the weighted average of ln(RR) over the five trials in rows 5 to 9 of 'Mortality effect', whose header text explains that GiveWell began with the trials in the Kremer et al. meta-analysis, dropped those without chlorination or with short follow-up, and pooled the rest itself with its own weights. The result, 0.885, is a relative risk GiveWell computed, not a value 'reported in' Kremer et al., it is not corrected for publication bias, and it is not an odds ratio. The note reads: 'We use the publication bias-corrected value reported in the Kremer et al. meta-analysis. We treat this odds ratio as equivalent to relative risk because the two measures are similar for low-frequency outcomes such as mortality.' It describes an earlier version of the model in which the Kremer figure was used directly. In the November 2022 model (sources/1sppKf7uwB) the same sentence sat on both the under-5 row (A6) and the over-5 row (A19) of each ILC tab, already over the pooled figure. In this workbook it has been removed from the under-5 row (B7 has no note) and left on the over-5 row, which shows the authors treated it as out of date for the same number one block up. Innocent reading considered: that 'the Kremer et al. meta-analysis' loosely names the source of the trials. The note says the value is the one reported there and is an odds ratio, and neither is true of 0.885. No number is affected.",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a label cell that no formula reads. Row 20 is =F7 in every column and is correct as it stands; rewording or removing the note cannot change Uduma CEA!C2:I2."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

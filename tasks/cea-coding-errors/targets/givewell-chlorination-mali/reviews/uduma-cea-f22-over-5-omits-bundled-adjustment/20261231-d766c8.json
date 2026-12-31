@@ -1,0 +1,56 @@
+{
+  "finding": "uduma-cea-f22-over-5-omits-bundled-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A re-derivation by the model that wrote the finding, made while auditing uduma-cea-r0001-r0038, the unit that holds the cells; I knew of the finding before I started, so this is not a blind repeat find and does not count as a confirmation. A second finding, uduma-cea-f22-over-5-adjustment-omits-bundled-treatments, filed from the Baseline mortality audit before this one had merged, is an independent duplicate of the same slip on the same cells with the same figures; this review speaks for both and I have not written a second one. From the snapshot: row 22 of Uduma CEA is labelled 'Internal validity adjustment, over-5 mortality' and reads 'Internal validity adjustments'!C35 in F and G, D35 in H and E35 in I. Row 35 of that tab is 'Adjustment for smaller Mills-Reincke effect in over-5s' (=1-C31*C34), one of two components. The tab's own summary block defines the over-5 adjustment in row 8, 'Internal validity adjustment for over-5 mortality', as =F5*F7: the adjustment for bundled interventions (row 5, =$C24, 0.751) times the Mills-Reincke adjustment (row 7). Rows 7 and 8 are filled only in columns F:H, headed for other programmes, and are empty in the columns that would serve Uduma, so no cell computes the product for Uduma and the model reads the second component alone. The under-5 chain two blocks up does apply the bundled adjustment (row 8 of Uduma CEA reads C24), and row 25 of Uduma CEA multiplies (1-RR) by rows 21, 22, 23 and 24, none of which carries it, so the over-5 effect is the pooled trial effect without the deduction for bundled treatments that the under-5 effect gets. The November 2022 model (sources/1sppKf7uwB), from which this layout comes, has the identical over-5 formula ('ILC_long term'!B24 =B17*B18*(1-B19)*B20*B21*B22*B23*100000) and there row 21 reads 'Internal validity adjustment'!B$6, which is =B3*B4, the product (0.529). Tried to refute: (1) could row 35 already include the bundled adjustment in this workbook? No, it is =1-C31*C34 and its inputs are the enteric share and the two reductions. (2) Is there a note saying the over-5 effect should not be adjusted for bundled interventions? None on B22, on row 35 or on rows 7 and 8; the note on 'Internal validity adjustments'!B5 says the bundled adjustment removes the part of the trial effect that would not apply to water quality alone, which holds at any age. (3) Does the 5-to-14 income block compensate? No: 'Baseline mortality'!B39:D39 read Uduma CEA!G22:I22 and inherit the same omission. I agree with the category, the fix (row 22 reading the product of $C24 and row 35) and the size.",
+  "impact_check": "My own recalc.py run, with Uduma CEA!F22 and G22:I22 set to ='Internal validity adjustments'!$C24*'Internal validity adjustments'!C35 (filled across G:I): F22 and G22 0.5925730391 -> 0.4449851978, H22 0.6445179901 -> 0.4839925991, I22 0.6147612258 -> 0.4616471348; over-5 deaths averted in row 25 fall 24.9% in every column (F25 27.13718946 -> 20.37832778); 'Baseline mortality'!B42:D42 fall 24.9%. Uduma CEA!C2 8.056379485 -> 7.351896911 (-8.74%), D2 -7.32%, E2 -7.59%, F2 13.68099203 -> 12.67109014 (-7.38%), G2 13.35604617 -> 12.31315445 (-7.81%), H2 9.545112868 -> 8.853607061 (-7.24%), I2 4.808782695 -> 4.264342612 (-11.3%). 'Uduma simple CEA'!I42:K42 move with G2:I2. These match the filed figures of both findings.",
+  "evidence": [
+    {
+      "cell": "Uduma CEA!B22",
+      "value": "Internal validity adjustment, over-5 mortality"
+    },
+    {
+      "cell": "Uduma CEA!F22",
+      "formula": "='Internal validity adjustments'!C35"
+    },
+    {
+      "cell": "Internal validity adjustments!B35",
+      "value": "Adjustment for smaller Mills-Reincke effect in over-5s"
+    },
+    {
+      "cell": "Internal validity adjustments!B8",
+      "value": "Internal validity adjustment for over-5 mortality"
+    },
+    {
+      "cell": "Internal validity adjustments!F8",
+      "formula": "=F5*F7"
+    },
+    {
+      "cell": "Uduma CEA!F8",
+      "formula": "='Internal validity adjustments'!C24"
+    },
+    {
+      "cell": "Uduma CEA!F25",
+      "formula": "=F18*F19*(1-F20)*F21*F22*F23*F24*100000"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B21",
+      "formula": "='Internal validity adjustment'!B$6"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Internal validity adjustment!B6",
+      "formula": "=B3*B4"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B24",
+      "formula": "=B17*B18*(1-B19)*B20*B21*B22*B23*100000"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

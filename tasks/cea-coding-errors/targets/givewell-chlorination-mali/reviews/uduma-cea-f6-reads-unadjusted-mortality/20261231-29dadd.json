@@ -1,0 +1,33 @@
+{
+  "finding": "uduma-cea-f6-reads-unadjusted-mortality",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A re-derivation by the model that wrote the finding, made while auditing uduma-cea-r0001-r0038, the unit that holds the cell; I knew of the finding before I started, so this is not a blind repeat find and does not count as a confirmation. From the snapshot: row 6 ('Annual all-cause mortality in children under 5') is ='Baseline mortality'!D11 in F (Mali, large piped systems only) and ='Baseline mortality'!F11, F12, F13 in G, H, I. In 'Baseline mortality', column D is headed 'Annualized rate, 2022' (D11 =C11/100000), column E is 'Adjustment for all-cause mortality in different data sources' (a typed 0 for Mali, =(9.4/15.2)-1 for Burkina Faso), and column F is =SUM(D11*(1+E11)), the rate after that adjustment. So F6 takes Mali's rate before the adjustment and its neighbour G6, for the same country, takes it after. Every other row of rows 5 to 38 that F and G both hold reads the same cell in the two columns (rows 5, 7, 8, 9, 14, 19, 21, 22, 27, 31 to 34 and 37), which is what one expects of two columns that differ only in which of Mali's water systems they count; row 6 is the one exception in my unit. Tried to refute: (1) no note on F1, F6 or B6 says the large-piped column should use unadjusted mortality, and the adjustment is about data sources for the country, not about the kind of water system; (2) the values are equal today because E11 is 0, so nothing published changes, which makes it latent and not absent; (3) E11 is a plausible input to revise: its neighbour E12 is a formula built from other sources' estimates, and the note on E10 explains that the adjustment exists because GBD may overstate mortality. I agree with the category, the latent size and the fix (F6 reading F11).",
+  "impact_check": "My own recalc.py runs. Fix alone (Uduma CEA!F6 set to ='Baseline mortality'!F11): Uduma CEA!C2:I2 all unchanged. 'Baseline mortality'!E11 = -0.1, workbook as it stands: Uduma CEA!G6 0.02125047343 -> 0.01912542609, F6 unchanged at 0.02125047343; G2 13.35604617 -> 12.32761458 (-7.7%), C2 8.056379485 -> 7.795127019 (-3.24%), E2 -4.7%, while F2 (13.68099203) and D2 (11.32763834) do not move. Same input with the fix: F6 -> 0.01912542609, F2 -> 12.73071869 (-6.95%), D2 -> 10.91807936 (-3.62%), the other columns as before.",
+  "evidence": [
+    {
+      "cell": "Uduma CEA!F6",
+      "formula": "='Baseline mortality'!D11"
+    },
+    {
+      "cell": "Uduma CEA!G6",
+      "formula": "='Baseline mortality'!F11"
+    },
+    {
+      "cell": "Baseline mortality!F11",
+      "formula": "=SUM(D11*(1+E11))"
+    },
+    {
+      "cell": "Baseline mortality!E11",
+      "value": 0
+    },
+    {
+      "cell": "Baseline mortality!E10",
+      "value": "Adjustment for all-cause mortality in different data sources"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
