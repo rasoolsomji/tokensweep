@@ -1,0 +1,63 @@
+{
+  "unit": "external-validity-adjustments-r0001-r0029",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row and note of the unit. Traced each of the 15 formulas with trace.py: rows 4, 9 and 14 read 'Water-linked mortality'!B14, C14 and D14 (Mali, Burkina Faso, Cote d'Ivoire under that tab's row 4 headers); rows 5, 10, 15, 20, 24 and 28 read 'Adherence adjustments'!B20, C20 and D20 for the same countries; the six products recompute by hand. Listed every formula in the workbook that reads this tab: Uduma CEA!F9:I9 take B6, B6, B11, B16 (mortality), F34:I34 take B21, B21, B25, B29 (morbidity), G66:I66 take B6, B11, B16, and Uduma simple CEA!I16:K16 take B4, B9, B14 minus 1; each is the right country and the right block. Compared the tab with 'External validity adjustment' in givewell-water-quality-2025: same construction, including a morbidity adjustment that is the adherence adjustment alone. Followed rows 4, 9 and 14 one step back into 'Water-linked mortality' rows 6 to 27: checked that each country cell in rows 6 to 8 reads its own country's pasted rows for the year and age group its label names (Mali rows 71:72, 59:60, 208; Burkina Faso 67:68, 55:56, 120; Cote d'Ivoire 69:70, 57:58, 164), that the three weights are the same in rows 10 to 12 and in E25:G25, in the same source order, and sum to 1, that the trial weights in I20:I24 read 'Mortality effect'!Q5:Q9 for the same trials in the same order, that every SUMIFS in E20:G24 uses the years in column C, and that the three pasted blocks the SUMIFS read hold only the rows they assume, with no duplicates (rows 887 to 1062: 176 IGME diarrhoea fractions for under-5s, 22 years for each of 8 countries; rows 1067 to 1226: under-5 death numbers for two causes; rows 212 to 883: percentages only, one row per measure, location, age, cause and year). Glanced at 'Adherence adjustments' rows 3 to 32 to see that row 20 is each country's own rise in chlorination over the trial average in B3.",
+  "not_checked": "The pasted GBD and IGME figures against IHME's and UN IGME's tools, which are not in sources/. 'Adherence adjustments' beyond reading rows 3 to 32: its typed DHS rates, weights and the trial block were not audited here (rows 49 to 90 have their own audit). The three source weights (17%, 33%, 50%) are a stated judgement and were not questioned.",
+  "findings": [
+    "water-linked-mortality-g20-igme-reads-2000",
+    "external-validity-adjustments-a9-notes-say-mali"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "External validity adjustments!B21, External validity adjustments!B25, External validity adjustments!B29",
+      "suspicion": "The morbidity adjustment is =product(B19:B20), whose first cell is empty, so it is the adherence adjustment alone with no adjustment for the disease burden.",
+      "why_dismissed": "The same construction is in givewell-water-quality-2025 (row 31 is =B30). Burden enters the morbidity chain through each country's own YLD rate in Uduma CEA row 31, so a second burden adjustment is not called for. The product over an empty cell is untidy but returns the right number."
+    },
+    {
+      "cells": "Water-linked mortality!B13:D13, Over-5 mortality scaling!B16:D16",
+      "suspicion": "Lead from the over-5 scaling audit: this tab's under-5 enteric share is a three-source blend (9.5% for Mali) while the over-5 scaling factor divides by the GBD 2021 share alone (6.7%).",
+      "why_dismissed": "Looked at whether the blend is built as its labels say; it is. Rows 6 to 8 read GBD 2019 for 2019, GBD 2021 for 2022 and IGME for 2021 for each country, the weights in rows 10 to 12 match E25:G25 in the same order, and the trial benchmark H27 uses the same three sources at the trial years. Using the blend here and a single source in the over-5 tab, where numerator and denominator must come from one source, is a choice of method."
+    },
+    {
+      "cells": "Water-linked mortality!B6:D8",
+      "suspicion": "The country shares are for three different years (2019, 2022, 2021) while the trial shares are for the trial years.",
+      "why_dismissed": "Each label states its year and source, and each is the latest year its source offers; comparing a current country share with the trial-era share is the purpose of the adjustment."
+    },
+    {
+      "cells": "Water-linked mortality!G23, Water-linked mortality!G24",
+      "suspicion": "Null 2018 (2014-2016) uses the single year 2015 and Humphrey 2019 (2013-2016) averages only 2013 and 2016.",
+      "why_dismissed": "All three source columns of those rows do the same (E23:G23 use 2015; E24:G24 use 2013 and 2016), so it is a consistent midpoint and endpoint choice, unlike G20, which differs from its own row."
+    },
+    {
+      "cells": "Water-linked mortality!B10:D12, Water-linked mortality!E25:G25",
+      "suspicion": "The three source weights are typed twice, once for the countries and once for the trials.",
+      "why_dismissed": "Both sets are labelled inputs and are equal today (0.17, 0.33, 0.5). If one set were changed alone the numerator and the benchmark would be blended differently, but nothing shows that a link was intended; recorded for the auditor of that tab."
+    },
+    {
+      "cells": "Water-linked mortality!D26",
+      "suspicion": "The '(old)' weighted average of the all-ages shares is read by nothing.",
+      "why_dismissed": "Its label says it is the old figure, kept for reference; H27 is the one in use."
+    },
+    {
+      "cells": "External validity adjustments!B5",
+      "suspicion": "B5 is ='Adherence adjustments'!B20 without the $ that the other five adherence links carry.",
+      "why_dismissed": "A single cell in column B; the anchoring cannot change what it reads."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Water-linked mortality!G20",
+      "note": "Filed from this unit as water-linked-mortality-g20-igme-reads-2000 (IGME years 2001 and 2000 where the row's years are 2001-2002). Whoever audits water-linked-mortality-r0001-r0062 should review that finding, not refile it. Rows 6 to 27 of that tab were read here only as far as the cells External validity adjustments depends on."
+    },
+    {
+      "cells": "Adherence adjustments!B28:D28",
+      "note": "Seen, not audited: the label names DSW in Kenya, Malawi and Uganda and the formula averages B84:D84 for all three Uduma countries alike; findings on this block are already filed (adherence-adjustments-a28-label-says-dsw-reads-ilc-block)."
+    }
+  ],
+  "feedback": "unit.py --leads showed no handoffs for these rows although two earlier coverage records mention this tab's notes (A9, A14) and its relation to the over-5 scaling tab; the handoffs were probably recorded under other tabs' cells. The coordinating session passed them on. A choice the instructions left to me: the G20 slip moves the result by less than 0.1%, which is the tolerance TASK.md gives for typed values that differ from a revised source; I filed it because it is a formula reading the wrong year, not a typed value, and marked the size small.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
