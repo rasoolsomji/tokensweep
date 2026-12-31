@@ -1,0 +1,54 @@
+{
+  "id": "updated-voi-c24-note-kenya-figures-stale",
+  "snapshot": "a534d086679b",
+  "unit": "updated-voi-r0001-r0051",
+  "category": "label-mismatch",
+  "cells": [
+    "Updated VOI!C24"
+  ],
+  "claim": "The note on C24 says that with a 15% increase Kenya 'would move from 9.3 to 10.7x cash' and links to cells A3:B3 of the 2023 workbook, but Kenya's at-scale cost-effectiveness in that cell ('Program costs and room for more'!B3, in both the 2023 and this version) is 9.09, which a 15% increase takes to 10.45; the figures in the note are out of date.",
+  "evidence": [
+    {
+      "cell": "Updated VOI!C24",
+      "value": "Guess - Assume that Kenya, Burundi and Rwanda are all above 10x and we fund them at scale with a positive update"
+    },
+    {
+      "cell": "Program costs and room for more!A3",
+      "value": "Kenya"
+    },
+    {
+      "cell": "Program costs and room for more!B3",
+      "formula": "='Cost-effectiveness analysis at '!B132"
+    },
+    {
+      "cell": "Program costs and room for more!B3",
+      "value": 9.089286182
+    },
+    {
+      "source": "1GEQDO03Zt",
+      "cell": "Program costs and room for more!A3",
+      "value": "Kenya"
+    },
+    {
+      "source": "1GEQDO03Zt",
+      "cell": "Program costs and room for more!B3",
+      "value": 9.089286182
+    },
+    {
+      "cell": "Updated VOI!B25",
+      "value": 11.10086806
+    }
+  ],
+  "expected": "The note on C24 should quote Kenya's current figure and its value after the 15% increase: from 9.1 to 10.5 times cash (9.089286182 * 1.15 = 10.45). The conclusion the note supports, that Kenya would clear 10 times cash after a positive update, still holds.",
+  "proposed_fix": [],
+  "explanation": "C24 explains why the positive scenario funds Kenya as well as Burundi and Rwanda: all three are assumed to be above 10 times cash after a positive update. Its cell note gives the arithmetic for Kenya, the only one of the three now below the bar: 'With a 15% increase in CE, Kenya would move from 9.3 to 10.7x cash.', followed by a link to the 2023 version of this workbook with range=A3:B3. The only tab of that workbook whose A3:B3 is a country and a cost-effectiveness figure is 'Program costs and room for more' (A3 'Kenya', B3 9.089286182, headed 'Current best guess cost-effectiveness (at scale costs)'); the snapshot does not record which tab the link's gid belongs to, so this identification is by content. B3 is a live formula reading 'Cost-effectiveness analysis at '!B132 and holds 9.089286182 in both the 2023 snapshot and this workbook, so the note's 9.3 is 2.3% above the cell it points to, and 9.3 * 1.15 = 10.7 was evidently worked out from the older figure; with the current one the result is 10.45. No cell in the workbook holds 9.3 for Kenya: the other Kenya results are 9.81 at scale before leverage and funging ('Cost-effectiveness analysis at '!B41) and 8.25, 8.29 and 7.07 at current costs ('Cost-effectiveness analysis'!B132:D132). So the model was revised after the note was written and the note was not updated. The numbers in the model do not depend on the note: B25 applies the 15% to the live weighted average. The difference is well above the 0.1% that a routine revision of a source would explain, and it is the note, not a typed value, that is stale.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of a cell note is concerned; no formula reads it. Kenya still clears the bar in the positive scenario (10.45 against 10), so the scenario's assumption is unaffected. For information, if Kenya's figure were the note's 9.3: recalc.py --set 'Program costs and room for more!B3=9.3' gives Updated VOI!B25 11.10086806 -> 11.22963349, B44 17.83825255 -> 18.13623673, B51 9.919126274 -> 10.06811837."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

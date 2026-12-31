@@ -1,0 +1,29 @@
+{
+  "finding": "updated-voi-b50-funging-chance-on-both-terms",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: I audited the unit that contains B50 (updated-voi-r0001-r0051) and was told when the unit was handed to me that a finding on B50's funging weight was on file, before I read the row. I did not read the finding's text until my own pass over the tab was finished. Working from the formula alone I reached the same conclusion. B47 is labelled 'Chance that 1AF would fund this without us' and B48 'CE of counterfactual 1AF programming'. B50 has two terms. The second, (B48*B4)*B10*B47, is the value of the study's cost spent on One Acre Fund's other programming at 2 times cash, weighted by the chance that One Acre Fund would have paid for the study itself: that is the case in which GiveWell's grant only frees One Acre Fund's money, so B47 is the right weight there and shows which event the author took B47 to be. The first term, B47*B42, weights the whole value of the evaluation by the same chance, when the grant brings that value about only if One Acre Fund would not have paid, which has probability 1-B47. The two cases are exclusive, so the weights should add to one; as written they add to 2*B47. I looked for a reading under which B47*B42 is meant: there is no note on rows 46 to 51; the label of B47 is not ambiguous; and if B47 were instead read as the chance that the grant is needed, the second term would be wrong in its place, so one of the two terms is mis-weighted under either reading. The behaviour at the ends settles which: as written, a study One Acre Fund is certain to pay for itself (B47 = 1) is worth more than one with no funging at all, and one it would never pay for (B47 = 0) is worth nothing. The 2023 version (sources/1GEQDO03Zt) has the same formula, so it is not a slip introduced with the new study cost. Category, proposed fix and the size 'latent' are right: B47 is a typed subjective probability and the result is what was meant only at exactly 50%. One point the finding does not mention and that does not change it: B42 already carries a 5% deduction for the 'Risk that pilot/study is funded without us in a few years' (B38), a different event from B47's, and the block is headed 'Illustrative'.",
+  "impact_check": "My own recalc.py runs. Correction alone (B50 set to =((1-B47)*B42)+(B48*B4)*B10*B47): B50 54915.99429 and B51 9.919126274 unchanged, B44 17.83825255 unchanged. B47 = 0.2, as written: B50 -> 21966.39772, B51 -> 3.96765051; corrected: B50 -> 81221.94189, B51 -> 14.67060204. B47 = 0.8, as written: B50 -> 87865.59087, B51 -> 15.87060204; corrected: B50 -> 28610.0467, B51 -> 5.16765051. B47 = 0, as written: B50 -> 0, B51 -> 0; corrected: B50 -> 98759.24029, B51 -> 17.83825255, equal to B44. These agree with the figures in the finding.",
+  "evidence": [
+    {
+      "cell": "Updated VOI!B50",
+      "formula": "=(B47*B42)+(B48*B4)*B10*B47"
+    },
+    {
+      "cell": "Updated VOI!A47",
+      "value": "Chance that 1AF would fund this without us"
+    },
+    {
+      "cell": "Updated VOI!B47",
+      "value": 0.5
+    },
+    {
+      "cell": "Updated VOI!B38",
+      "value": -0.05
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
