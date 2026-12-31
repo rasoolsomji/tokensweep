@@ -1,0 +1,131 @@
+{
+  "id": "baseline-vaccination-coverage-i-b48-source-denominator-slip",
+  "snapshot": "2b1cfde27e35",
+  "unit": "baseline-vaccination-coverage-i-r0037-r0093",
+  "category": "source-error",
+  "cells": [
+    "Baseline vaccination coverage i!B48"
+  ],
+  "claim": "B48, the third-dose coverage among all infants in high coverage districts (0.658441), faithfully copies the cited IRD workbook, but the cited figure is built on a wrong denominator for one district: in that workbook's Summary_all tab the Penta-3 denominator for Badin (L7) reads the Penta-1 doses given (58,336) where every other district's cell reads the surviving birth cohort (64,482 for Badin), so the coverage should be 0.65515.",
+  "evidence": [
+    {
+      "cell": "Baseline vaccination coverage i!B48",
+      "value": 0.658441
+    },
+    {
+      "cell": "Baseline vaccination coverage i!B7",
+      "formula": "=B48"
+    },
+    {
+      "cell": "Baseline vaccination coverage i!B10",
+      "formula": "=B7"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!B53",
+      "formula": "=N41"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!N41",
+      "formula": "=M41/L41"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!N41",
+      "value": 0.658440947
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!L41",
+      "formula": "=SUMIF($B7:$B36,\"\",L7:L36)"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!L41",
+      "value": 1223358
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!F41",
+      "value": 1229504
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!M41",
+      "value": 805509
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!L7",
+      "formula": "=IF($A7='Raw data'!$A3,'Raw data'!F3,\"Error\")"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!L7",
+      "value": 58336
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!G7",
+      "formula": "=IF($A7='Raw data'!$A3,'Raw data'!F3,\"Error\")"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!F7",
+      "value": 64482
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!I7",
+      "formula": "=F7"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!O7",
+      "formula": "=F7"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!L8",
+      "formula": "=F8"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!L36",
+      "formula": "=F36"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_all!L6",
+      "value": "Surviving birth cohort"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Raw data!F2",
+      "value": "penta1_covered"
+    },
+    {
+      "source": "1nQHNtfT0g",
+      "cell": "Summary_ZM enrolled!L7",
+      "formula": "=F7"
+    }
+  ],
+  "expected": "B48 should hold the Penta-3 coverage of the 23 high coverage districts over their surviving birth cohort, 805,509 / 1,229,504 = 0.65515, which is what the cited table gives once Badin's denominator reads the same cohort as its other vaccines.",
+  "proposed_fix": [
+    {
+      "cell": "Baseline vaccination coverage i!B48",
+      "value": 0.6551495562
+    }
+  ],
+  "explanation": "Rows 45 to 50 are typed from the table 'Input into CEA' in the Summary_all tab of IRD's coverage workbook (sources/1nQHNtfT0g; the note on A43 links its range A48:C55). whence.py matches all twelve values to that table after rounding, and B48 is its B53, which is =N41, the Penta-3 coverage of the 'Non high risk' districts: Penta-3 doses M41 = 805,509 over the denominator L41 = 1,223,358. Each vaccine in that tab has a denominator column per district. Row 6 heads columns F, I, L, O and R 'Surviving birth cohort', and in every district row I, L, O and R are simply =F (the cohort read once from 'Raw data' column C). The one exception is L7, Badin's Penta-3 denominator, which holds the formula of the cell five columns to its left: =IF($A7='Raw data'!$A3,'Raw data'!F3,\"Error\"), the same formula as G7. 'Raw data' column F is headed penta1_covered, so L7 is Badin's Penta-1 doses (58,336) and not its cohort (64,482). L8:L36 are =F8 to =F36, I7, O7 and R7 are =F7, and the sister tab 'Summary_ZM enrolled' has L7 =F7. Badin is not a targeted district (B7 is blank), so the slip enters the 'Non high risk' sum: L41 is 1,223,358 where the other four surviving-cohort denominators F41, I41, O41 and R41 are 1,229,504, and the same 6,146 shortfall shows in the totals (L37 1,700,323 against F37 1,706,469) and in the share of the cohort in high risk districts (L43 28.05% against 27.95% in the other columns). With L7 = F7 the coverage is 805,509 / 1,229,504 = 0.6551495562, half a percent below the typed 0.658441. This is not a disagreement with the source or its method: the cited cell is a wrong reference that can be shown from the cited workbook alone, which is the case the task files as a source-error in the model. What the value reaches: B48 feeds B7 and through it B10 and B13 (PCV3, DTP3 and HiB3 for high coverage districts) and 'Effect size - mCCTs'!B77 and B101. Those rows scale the cash-transfer effect in the high coverage column, where the incentive is set to zero on purpose (CEA Main!B6 = 0), so no result moves today. The comparison with the 2021 model in E67, E70 and E73 of this tab is also off (-4.6% shown where the corrected figure gives -5.1%). The low coverage column C48 (0.470158) is not affected: none of the seven targeted districts has the slip.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with 'Baseline vaccination coverage i'!B48 set to 0.6551495562: CEA Main!C68 9.264793619, C88 4461.8954 and C77 11.98477005 all unchanged, because the high coverage column pays no incentive (CEA Main!B6 = 0). Changed today: B7 (and B10, B13) 0.658441 -> 0.6551495562 (-0.5%), 'Effect size - mCCTs'!B77 and B101 the same, and the 2021 comparison E67 -0.04573768116 -> -0.05050788957. I used small and not latent because stored figures in the workbook are wrong today although no output cell is. For information, if the high coverage districts were given the low coverage incentive (CEA Main!B6 = 0.9060955519), C68 would be 8.498813545 as the workbook stands and 8.500489923 with the corrected value (+0.02%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
