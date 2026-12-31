@@ -1,0 +1,70 @@
+{
+  "id": "external-validity-adjustments-a9-notes-say-mali",
+  "snapshot": "7bc238f20dda",
+  "unit": "external-validity-adjustments-r0001-r0029",
+  "category": "label-mismatch",
+  "cells": [
+    "External validity adjustments!A4",
+    "External validity adjustments!A9",
+    "External validity adjustments!A14"
+  ],
+  "claim": "The note on A9 (Burkina Faso) and A14 (Cote d'Ivoire) is the Mali note unchanged: it says the share of deaths was taken 'in Mali as a whole in 2022'. On all three rows it also describes a single GBD comparison for 2022 and a tab called 'Mortality linked to water quality', while the cells read a blend of GBD 2019 (year 2019), GBD 2021 (year 2022) and IGME (year 2021) figures from the tab 'Water-linked mortality'.",
+  "evidence": [
+    {
+      "cell": "External validity adjustments!A8",
+      "value": "Burkina Faso"
+    },
+    {
+      "cell": "External validity adjustments!B9",
+      "formula": "='Water-linked mortality'!C14"
+    },
+    {
+      "cell": "External validity adjustments!A13",
+      "value": "Cote d'Ivoire"
+    },
+    {
+      "cell": "External validity adjustments!B14",
+      "formula": "='Water-linked mortality'!D14"
+    },
+    {
+      "cell": "External validity adjustments!B4",
+      "formula": "='Water-linked mortality'!B14"
+    },
+    {
+      "cell": "Water-linked mortality!A1",
+      "value": "Adjustment for proportion of deaths linked to water quality"
+    },
+    {
+      "cell": "Water-linked mortality!C13",
+      "formula": "=SUMPRODUCT(C6:C8, C$10:C$12)"
+    },
+    {
+      "cell": "Water-linked mortality!A6",
+      "value": "Percent of total under 5 mortality attributed to enteric infections in 2019 (GBD 2019 estimates)"
+    },
+    {
+      "cell": "Water-linked mortality!A8",
+      "value": "Percent of total under 5 mortality attributed to diarrhea in 2021 (IGME estimates)"
+    },
+    {
+      "cell": "Water-linked mortality!C12",
+      "value": 0.5
+    },
+    {
+      "cell": "Water-linked mortality!C14",
+      "formula": "=C13/$H$27"
+    }
+  ],
+  "expected": "The notes on A9 and A14 should name Burkina Faso and Cote d'Ivoire, and all three notes should describe the calculation as it now stands: a weighted blend of GBD 2019, GBD 2021 and IGME under-5 shares (weights 17%, 33% and 50%), worked out in the 'Water-linked mortality' tab.",
+  "proposed_fix": [],
+  "explanation": "Rows 4, 9 and 14 hold the same adjustment for Mali, Burkina Faso and Cote d'Ivoire, each reading its own country's column of 'Water-linked mortality' row 14 (B14, C14, D14), so the numbers are right. One note is attached to all three label cells. It reads: 'I estimated this by determining the proportion of under-5 deaths that are attributed to enteric infections in the Global Burden of Diseases database, both at the time/location of the trials included in the Kremer et al. meta-analysis, and in Mali as a whole in 2022. Data and calculations are in the \"Mortality linked to water quality\" tab.' Three things in it do not match the cells. First, on rows 9 and 14 the country is wrong: those rows are Burkina Faso's and Cote d'Ivoire's. The later water quality model (givewell-water-quality-2025, same tab) has this note rewritten for each country ('in Uganda as a whole in 2019', 'in Malawi as a whole in 2019'), which shows the country name is meant to follow the row. Second, the method described is the old one. 'Water-linked mortality' row 13 is now a SUMPRODUCT of three sources, the GBD 2019 share for 2019 (row 6), the GBD 2021 share for 2022 (row 7) and the IGME diarrhoea share for 2021 (row 8), and half the weight is on IGME, which is not the Global Burden of Disease database; the trial benchmark H27 is built the same way. A reader of the note would take the adjustment to be a GBD-only comparison for 2022. Third, no tab is called 'Mortality linked to water quality'; the tab is 'Water-linked mortality'. An earlier audit left the country names as a lead; I tested it against the formulas and the sister workbook, and it holds. Nothing is wrong with the formulas; only the notes are out of date.",
+  "impact": {
+    "size": "none",
+    "basis": "The notes sit on label cells that no formula reads. Rows 4, 9 and 14 read the right country's cell as they stand; rewording the notes cannot change Uduma CEA!C2:I2."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
