@@ -1,0 +1,60 @@
+{
+  "unit": "act-stock-savings-r0001-r0057",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "All 34 formula cells and the five typed numbers of the tab, row by row, each reference followed into Main and Simple BOTEC. Approach 1 (rows 3 to 24): C5 and C6 count ACT courses over the grant period (fever cases reached times the presumptive rate; true malaria cases times the positive-test rate plus non-malaria cases times the negative-test rate), C8 their difference (751,052 courses), C12 the three typed shares applied in turn to that base (89,375 courses reaching a malaria case who would otherwise go untreated), C14 the untreated case-fatality rate weighted by the under-5 and over-5 malaria cases, C16 deaths, C19 and C20 units of value, C24 the ratio to Main's units of value from deaths averted. Approach 2 (rows 27 to 57): C28 the share of courses saved (C8/C5), C30:C32 one week's true malaria cases by age (the grant's cases over 8), C35:C36 the untreated rates by age, C42:C43 deaths averted by one stockout-free week (equal to Main!C86:C87 over 8), C46:C47 times the typed 15% and the 41%, C52:C53 units of value by age, C57 the ratio to the same Main total. Both approaches read the same inputs for the same quantities: untreated case-fatality rates Main!C78:C79 (approach 1 through Simple BOTEC!D10, weighted by the same cases Main!C29:C30 that approach 2 uses), ACT effectiveness Main!C40, the positive-test treatment rate Main!C48, and the same denominator sum(Main!C118:C119). Readers: Main!C153 takes the simple average of C24 and C57, as its note says, and Main!C155 and Simple BOTEC!C19 apply it as (1+C153); Sensitivity analyses!F149:U149 read Main!$C153 and F150:U150 apply it; Sensitivity analyses!C149 (old column) reads the wrong rows, see below. whence.py run on C9:C11, C27 and C55: the four shares are marked 'GiveWell guesstimate' and match nothing meaningful; C55 equals Main!C122 (on file). The one slip I can demonstrate, C16 multiplying by one minus the efficacy, is already filed; I wrote a review of it instead (not a blind find: the launch message named it). Why the two approaches differ once C16 is corrected, worked through with recalc.py: with C16 = C12*C14*C15 approach 1 gives 435.1 deaths and an adjustment of 78.6%, approach 2 gives 25.0 deaths and 4.6%. Both use the same fatality rate and efficacy, so the whole gap is the number of malaria cases who get treatment only because stock was saved: 89,375 in approach 1 (11.9% of the 751,052 courses saved, from the typed 85% x 40% x 35%) against 5,144 in approach 2 (15% x 41.1% x 103,467 weekly cases x 80.5% treated, which is 0.68% of the courses saved), a ratio of 17.4. The small remainder in the adjustments (17.05 against 17.4) is approach 1 valuing a death at Simple BOTEC!C16 (83.96) where approach 2's age weights average 85.56. As a cross-check, setting approach 2's two probabilities C27 and C28 to 100% (a certain week-long stockout fully prevented) gives C57 = 74.7%, still under corrected approach 1's 78.6%: corrected approach 1 is worth slightly more than a whole week of ACT treatment at the facilities reached. So the gap comes from the approaches' typed assumptions (C9:C11 against C27 and the one-week frame), not from a further mechanical slip that I could find.",
+  "not_checked": "The values of the four guesstimates (C9, C10, C11, C27): no source is cited and none is in the repository. The inputs behind the cells this tab reads in Main (rows 4 to 79, 116 to 119) and Simple BOTEC, beyond confirming each is the quantity its reader needs; those belong to other units. Whether a test result can be wrong (C6 treats every true malaria case as a positive test and every other case as a negative one, as Main does).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "ACT stock savings!C12",
+      "suspicion": "After the filed correction to C16, approach 1 implies an adjustment of 78.6% against approach 2's 4.6%; a second slip in approach 1 could be hiding behind the first.",
+      "why_dismissed": "Every step of approach 1 applies its share to the right base and in the right unit (see 'checked'). The gap is entirely the count of additionally treated cases, 89,375 against 5,144, which comes from the typed shares in C9:C11 and the typed stockout probability in C27. For a person: the two sets of guesses are far apart once the formula is right (approach 1 exceeds even a certain, fully prevented one-week stockout in approach 2's terms, 78.6% against 74.7%), and the shares in C9:C11 may have been chosen while C16 was showing 83 deaths. That is a judgement about parameter values, not a finding."
+    },
+    {
+      "cells": "ACT stock savings!D28",
+      "suspicion": "The note says 'RDTs reduce ACT consumption by 42%' while C28 computes 41.1%.",
+      "why_dismissed": "The cell is live (=C8/C5) and the note is under one percentage point behind it, so I did not file it. It does fit the filed main-c49-note-counts-28-values: with any one of the seven lowest of the 29 values in Main!C49 removed (0.27 to 0.57), C28 would be 41.85% to 42.9%, which displays as 42%; removing a higher value gives 40.4% to 41.6%. Other input changes could explain the same drift, so this is a hint only."
+    },
+    {
+      "cells": "ACT stock savings!C19",
+      "suspicion": "Approach 1 values each death at Simple BOTEC!C16 (83.96), the average over Main's malaria and non-malaria deaths, where the deaths it counts are malaria deaths with the age mix of C14 (85.56).",
+      "why_dismissed": "Handoff from two earlier coverage records, tested there (Main!C2 +0.13%). I agree: the row's note says 'From Simple CEA', a shortcut worth 1.9% of approach 1."
+    },
+    {
+      "cells": "ACT stock savings!C23",
+      "suspicion": "Handoff from simple-botec-r0001-r0019: C23 applies the whole adjustments line (C22, Simple BOTEC!C18, which includes Main!C153) to approach 1's own estimate, so the ACT-stock adjustment is applied to the ACT-stock benefit.",
+      "why_dismissed": "True as arithmetic, but C23 is read by nothing (nor are C18, C21 as a result, C30 and C56), its label and note say only 'Adjustments, From Simple CEA', and the size of C22 is already on file (simple-botec-c18-adjustments-summed). Leaving C153 out would give C22 = -8.7% and C23 = 2.25 in place of 2.49 under the filed sum, or 1.85 with the other five adjustments applied as Main applies them. The workbook cannot show which the authors wanted from a side calculation they never used."
+    },
+    {
+      "cells": "ACT stock savings!C39",
+      "suspicion": "Approach 2 describes the with-tests world (C38 reads Main!C48) but takes ACT effectiveness from the counterfactual block (Main!C40) and not the with-tests copy (Main!C54).",
+      "why_dismissed": "Both are typed 0.84 with the same source and the same label; Simple BOTEC!D9 also reads C40. An earlier coverage record reached the same view for the short tabs."
+    },
+    {
+      "cells": "ACT stock savings!C30:C32",
+      "suspicion": "Dividing the grant's cases by 8 treats two months as eight weeks (8.7 would be exact), which overstates approach 2 by about 9%.",
+      "why_dismissed": "The labels of rows 27 and 28 state the two-month, one-week frame; an approximation inside a row of guesses. Dismissed by an earlier record as well."
+    },
+    {
+      "cells": "Sensitivity analyses!C149",
+      "suspicion": "The old Nigeria column reads 'ACT stock savings'!$C22 and $C55 (the adjustments line and the cash benchmark, average 0.7%) where Main!C153 reads $C24 and $C57 (9.8%).",
+      "why_dismissed": "Found on my own by listing the tab's readers, then saw that the auditor of main-r0110-r0155 had already dismissed it. I agree with not filing: columns C to E are the superseded setup the README describes, C150 does not include row 149 and is #REF!, D149:E149 are empty, and recalc.py with the corrected reference changes C149 only (0.007054638111 -> 0.09786172196) and no result."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analyses!F149:U149",
+      "note": "Every scenario takes Main's ACT-stock adjustment as a fixed percentage (=Main!$C153), while the income adjustment in row 144 is recomputed against each column's own units of value. In the two non-malaria fatality scenarios nothing about ACT stocks changes, so holding the percentage fixed scales the stock benefit with the non-malaria death rate: keeping its absolute value instead (=Main!$C153*SUM(Main!$C118:$C119)/SUM(F114:F115)) gives K3 11.96 -> 12.12 (+1.35%) and L3 28.26 -> 26.87 (-4.89%). Columns that change the malaria fatality rate, ACT efficacy or ACT use (M, N, Q, S, U) would need the stock benefit itself recomputed. Probably a simplification; left for whoever audits rows 121 to 150."
+    },
+    {
+      "cells": "Main!C49",
+      "note": "A hint bearing on the filed main-c49-note-counts-28-values: the note in 'ACT stock savings'!D28 quotes the share of ACTs saved as 42%; today's 29 values give 41.1%, and 28 values give 42% only if the value removed is one of the seven lowest (0.27 to 0.57)."
+    }
+  ],
+  "feedback": "The launch message for this cycle described the filed finding on C16 before I had read the tab, so my agreement with it is not an independent find; the review says so. Choice not covered by the instructions: I wrote a review of that finding although my model wrote it and has reviewed it once, because the earlier review left open whether the gap between the two approaches after the correction hides a second slip, and the review is where a reader of the finding will look for the answer. Choice two: I did not file Sensitivity analyses!C149 (a demonstrable wrong reference in a superseded column that nothing reads), following the earlier auditor's recorded dismissal and the README's description of those columns; if maintainers want slips in columns C to E filed, the cell and correction are in leads_dismissed.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
