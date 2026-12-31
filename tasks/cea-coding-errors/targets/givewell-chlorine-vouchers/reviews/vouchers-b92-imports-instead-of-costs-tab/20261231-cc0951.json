@@ -1,0 +1,29 @@
+{
+  "finding": "vouchers-b92-imports-instead-of-costs-tab",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find, not an independent discovery: the target's README states that Vouchers!B92 is an import and that 'Vouchers costs'!B24 is read by nothing, and my instructions for the cycle gave me this finding's title before I began. What I checked myself, auditing vouchers-costs-r0001-r0035 before reading the record: trace.py shows 'Vouchers costs'!B20 is read by Vouchers!B54 (label 'Annual cost per person served (i.e., person's household offered voucher)', matching the costs tab's label for row 20), and 'Vouchers costs'!B24 is read by no cell. The only other place the workbook holds a government cost per person is Vouchers!B92, whose formula is an IMPORTRANGE of 'Costs!B24' from workbook 1GrRKmhr..., listed in sources/README.md as not downloadable. Its stored value, 0.593769419, equals 'Vouchers costs'!B24, and the note on Vouchers!A92 says 'See \"Vouchers Costs\" sheet' with a link to this workbook's own spreadsheet id (1ssm_DfUz...) and range A24:B24. The cell address in the import (B24, on a tab called 'Costs') and the range in the note (A24:B24) are the same row, so the other workbook's tab has the same layout as this one. The reading that fits all of this is that the costs tab was copied into the published workbook, the NGO cost was repointed to the local copy, and the government cost was not. Refutation tried: a deliberate link to a master copy. If the master were meant to rule, B54 would import too, and the note would point to the master; neither is so. I cannot rule out that the authors keep the import knowingly, which is why medium, as the finding has it. The size (latent) is right: the two figures are equal today. The category is arguable ('other', an input wired to nothing, would also fit), but the cell and the fix are right. Note that the fix should be made together with vouchers-costs-b24-government-cost-per-household, since the local cell it would read holds a per-household figure.",
+  "impact_check": "recalc.py --set \"Vouchers!B92=='Vouchers costs'!B24\" alone: Vouchers!B92 0.593769419 and B125 14.51572784 unchanged. With --set 'Vouchers costs!B10=0.5' (redemption rate) and the workbook as it stands: Vouchers costs!B20 and Vouchers!B54 1.206627835 -> 1.325047036, Vouchers costs!B24 0.593769419 -> 0.6666666667, Vouchers!B92 and B120 unchanged at 0.593769419 and 34.7268293, B125 14.51572784 -> 13.13715026. The same input with B92 reading the local cell: B92 -> 0.6666666667, B120 -> 38.99025244, B125 -> 13.01242923, which is 0.95% below the 13.13715026 the workbook gives.",
+  "evidence": [
+    {
+      "cell": "Vouchers!B54",
+      "formula": "='Vouchers costs'!B20"
+    },
+    {
+      "cell": "Vouchers!B92",
+      "value": 0.593769419
+    },
+    {
+      "cell": "Vouchers costs!B24",
+      "value": 0.593769419
+    },
+    {
+      "cell": "Vouchers costs!A24",
+      "value": "Annual govt. cost per person served (i.e., person's HH offered voucher)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

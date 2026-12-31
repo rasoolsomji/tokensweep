@@ -1,0 +1,34 @@
+{
+  "finding": "vouchers-costs-b17-household-size-typed-again",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, with a caveat on independence: my instructions for the cycle gave me this finding's title before I began, so I cannot claim to have come to it unprompted. Auditing vouchers-costs-r0001-r0035 row by row before reading the record, I did see it in the formulas: B9 on the costs tab takes the household size from Vouchers!B3 (=50227709/Vouchers!B3/(2943+1012)*0.6), while B18 and B19, eight rows below, take it from the typed B17 (=B5/B17, =B14*B10/B17). trace.py shows B17 is typed and read only by those two rows, and Vouchers!B3 is typed and read by Vouchers!B4 and by 'Vouchers costs'!B9. Both cells hold 4.7, both are described as the standard GiveWell input (C17 'Standard GW input'; the note on Vouchers!A3 'GiveWell default value'), and whence.py matches both to GiveDirectly!B8 of the cited 2023 analysis (sources/1OnKTKE8x2), so neither is mistyped: it is one input held in two cells. The household size matters more here than in most models because it enters the benefit side (Vouchers!B4, share of the people covered who are under 5) and the cost side (cost per person) in opposite directions that nearly cancel; with two copies they cancel only if both are changed. Refutation tried: that the two are different quantities (all households for the clinic count, target households for the cost per person). The labels and notes do not distinguish them, and Vouchers!B4 applies the Vouchers!B3 copy to target households, the same use B18 and B19 make of B17. Category (hardcoded-value), fix (B17 reads Vouchers!B3) and size (latent) are right.",
+  "impact_check": "recalc.py --set 'Vouchers costs!B17==Vouchers!B3' alone: Vouchers!B54 1.206627835 and B125 14.51572784 unchanged. --set 'Vouchers!B3=5.5' as the workbook stands: Vouchers costs!B9 1621.251064 -> 1385.432727, Vouchers costs!B18 0.2978723404 unchanged, Vouchers costs!B20 1.206627835 -> 1.215563029, Vouchers!B4 0.2609903825 -> 0.223028145, B60 14.86776423 -> 12.95114846 (-12.9%), B125 14.51572784 -> 12.52042606 (-13.7%), B136 2867.994075 -> 3189.3793. The same with B17 reading Vouchers!B3: Vouchers costs!B18 -> 0.2545454545, B20 -> 1.038753861, Vouchers!B60 -> 15.15559926 (+1.94%), B125 -> 14.80840215 (+2.02%), B136 -> 2725.469584. --set 'Vouchers costs!B17=5.5' alone: Vouchers!B4 unchanged, B54 -> 1.031118331, B60 -> 17.3984475 (+17.0%), B125 -> 17.14344795 (+18.1%), B136 -> 2450.831301.",
+  "evidence": [
+    {
+      "cell": "Vouchers costs!B9",
+      "formula": "=50227709/Vouchers!B3/(2943+1012)*0.6"
+    },
+    {
+      "cell": "Vouchers costs!B17",
+      "value": 4.7
+    },
+    {
+      "cell": "Vouchers!B3",
+      "value": 4.7
+    },
+    {
+      "cell": "Vouchers costs!B18",
+      "formula": "=B5/B17"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "GiveDirectly!B8",
+      "value": 4.7
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
