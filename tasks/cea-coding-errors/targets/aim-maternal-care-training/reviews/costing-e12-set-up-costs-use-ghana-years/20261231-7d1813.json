@@ -1,0 +1,37 @@
+{
+  "finding": "costing-e12-set-up-costs-use-ghana-years",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing results-table-r0001-r0013, before running unit.py --leads or looking at the target's findings (a repeat find by the model that wrote the finding, recorded as the instructions ask; it does not count as a confirmation). I came to it from the other end: testing whether a change to one country's input moves only that country's row of 'Results table' and the average. That held for every country's share of facility deliveries (Reach row 11) and for Chad's years to scale, but not for Ghana's years to scale: with 'Tractability & Counterfactuals'!F9 changed from 5 to 8, columns C and D of all ten rows of the table move. Tracing back: Results rows 15 and 21 read Costing rows 5 and 4, both add row 8, row 8 is =$E$11 in every country column, E11 adds E12, and E12 is =$E$13/'Tractability & Counterfactuals'!F9. Column F of that tab is Ghana (F2 =Reach!F2), row 9 holds the years per country (5, 8, 8, 5, 8, 5, 5, 5, 5, 5) and E9 is empty. So the set-up cost of every country is spread over Ghana's years, and Nigeria, Pakistan and India, with 8 years of their own, carry 20,000 a year where their own input gives 12,500. The benefit side uses each country's own cell (Effects!F46:O46). I checked the finding's account of how it arose in one sister model: in aim-sugary-drinks-tax, Costing!G15 is =G3/'Tractability & Counterfactuals'!$F$7 and column F there is headed 'Average / Overall', so the same column letter is the shared value in the template and the first country here. Tried to refute: fixed costs are one figure for all countries by design, and B9 calls 5 the default, so 5 for everyone could be meant. But then the divisor would be a typed 5 or a shared cell, not the cell of the reference country, which the note on Reach!F2 says is not a candidate and whose value is free to change; and the three countries given 8 years were given them on purpose. I agree with the category, with medium confidence, and with small as the size. The proposed fix does what it says: with it, Ghana's input moves only Ghana's row and the average.",
+  "impact_check": "recalc.py with Costing!F8:O8 set to =$E$13/'Tractability & Counterfactuals'!F9+$E$14+$E$15 filled across: Costing!G8, H8 and J8 470000 -> 462500; Results!G6 28.47675261 -> 28.42962367 (-0.165%), H6 15.62602382 -> 15.59399978 (-0.205%), J6 76.42146616 -> 76.39215784 (-0.0384%); Results!G10 -0.127%, H10 -0.13%, J10 -0.0296%; Results table!C13 41.30669301 -> 41.29313535 (-0.0328%), D13 52.41816167 -> 52.40460401 (-0.0259%); the other seven countries unchanged. Dependence on Ghana's input, workbook as it stands, 'Tractability & Counterfactuals'!F9 5 -> 8: Results table!C3 28.47675261 -> 28.42962367, C7 98.72624156 -> 98.3538908 (-0.377%), C8 156.4408954 -> 154.2493642 (-1.4%), C9 50.34784211 -> 49.8589111 (-0.971%), and C and D of every other row. The same change with the fix in place: rows 3, 4 and 6 stay at their corrected values (C3 28.42962367, C4 15.59399978, C6 76.39215784), rows 5 and 7 to 11 do not move, and only Ghana's row (C2 33.29315659 -> 42.80703405) and the average (C13 -> 42.48237003) respond.",
+  "evidence": [
+    {
+      "cell": "Costing!E12",
+      "formula": "=$E$13/'Tractability & Counterfactuals'!F9"
+    },
+    {
+      "cell": "Costing!F8",
+      "formula": "=$E$11"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!F9",
+      "value": 5
+    },
+    {
+      "cell": "Tractability & Counterfactuals!G9",
+      "value": 8
+    },
+    {
+      "cell": "Effects!F46",
+      "formula": "='Tractability & Counterfactuals'!F9"
+    },
+    {
+      "cell": "Results table!C8",
+      "formula": "=_xlfn.XLOOKUP(A8,Results!$2:$2,Results!$6:$6)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "unit": "results-table-r0001-r0013",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Every cell of the tab (it ends at row 13). A2 is =TRANSPOSE(Results!F2:O2) and fills A3:A11 with the ten country names in the order of Results row 2. Columns B, C and D of rows 2 to 11 are three XLOOKUP patterns, each the same in all ten rows: the country name in column A is looked up in Results row 2 and the value is taken from Results row 27 (B), row 6 (C) and row 10 (D). I checked each against its header. B1 'Total Impact / year' takes Results row 27, 'Impact at scale - adjusted', DALYs/Year. C1 'Estimate 1: CE (2023 USD / DALY) Excluding costs for provision' takes Results row 6, the adjusted cost per DALY of the Estimate 1 block (unit USD 2023/DALY), not row 7, which is its reciprocal times 1,000. D1 'Estimate 2 ... Including costs for provision' takes Results row 10, the same measure in the Estimate 2 block, not row 11. All three are the rows adjusted for the chance of success, in every country row. The lookup row holds each country name once and the five texts in A2:E2 of Results cannot match a country, so each lookup has one match; the stored values equal Results!F27:O27, F6:O6 and F10:O10 column for column. One step further back: Results row 6 is =F17*1/('Tractability & Counterfactuals'!$E$4) and row 10 the same on row 23, row 27 is =F22*('Tractability & Counterfactuals'!$E$4), so the cost per DALY is divided by the chance of success and the DALYs multiplied by it; row 17 is row 15 over row 16 and row 23 is row 21 over row 22; row 15 (Estimate 1, excluding commodities) reads Costing!F5 'Total costs (only training)' and row 21 (Estimate 2) reads Costing!F4 'Total costs (w/commodities)'; rows 16 and 22 both read Effects!F4, total net DALYs per year. Row 13: C13 is =AVERAGE(C2,C3,C4,C5,C6,C9,C10,C11) and D13 the same in column D. It is a simple unweighted mean of eight cost-per-DALY ratios, each of rows 2 to 6 and 9 to 11 once, leaving out rows 7 and 8 (Chad and Guinea-Bissau), which agrees with the label 'Average (dropping two)'. The table has no ranking, maximum, minimum or count. recalc.py: with 'Tractability & Counterfactuals'!E4 set to 0.5 every B halves and every C and D doubles, as do C13 and D13. With each country's Reach row 11 (share of facility deliveries) set to 0.5 in turn, exactly that country's B, C and D move, plus C13 and D13 for the eight averaged countries and nothing else for Chad and Guinea-Bissau. With Pakistan's Reach!H11 0.71 -> 0.6: B4 234199.0321 -> 197914.675, C4 15.62602382 -> 16.57932299, D4 24.55277378 -> 25.50607295, C13 41.30669301 -> 41.42585541, D13 52.41816167 -> 52.53732407, no other row. With Chad's years to scale ('Tractability & Counterfactuals'!K9) 5 -> 8 only row 7 moves. The one input that failed this test is Ghana's years to scale: 'Tractability & Counterfactuals'!F9 5 -> 8 moves C and D of all ten rows (for example C8, Guinea-Bissau, 156.4408954 -> 154.2493642), because Costing!E12 reads that cell for every country. That is the finding costing-e12-set-up-costs-use-ghana-years, already on file; I reviewed it instead of filing it again. After my own examination I ran unit.py --leads (no handoffs, no findings on these rows), pick.py --existing on the cells concerned, and searched the coverage records for handoffs naming this tab (none).",
+  "not_checked": "The tabs behind Results (Costing, Effects, Reach) beyond the one or two steps described: they are other units. The figures in this table carry whatever the findings already on file for Results and Costing change; I did not re-test those. I did not compare the table with the published report, which is not in the repository. A2:A11 and the XLOOKUPs: recalc.py keeps the stored result of the TRANSPOSE, so I could not test what the table does when the country order in Results row 2 changes.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Results table!C13:D13",
+      "suspicion": "Which two countries the average drops. The formula leaves out rows 7 and 8, Chad and Guinea-Bissau. The notes in the workbook that say a country was set aside name others: Reach!L38 and Results!L23 say Guinea-Bissau was deprioritised, Reach!I38 says 'We did not prioritize Ethiopia', and Reach!F2 says Ghana 'was not considered a top country' and is there for reference. Nothing in the workbook says Chad was dropped, and Ethiopia and Ghana are in the average.",
+      "why_dismissed": "Not filed, left for a person. The label says only 'dropping two' and the formula drops two. Chad and Guinea-Bissau are the two highest costs per DALY in both columns (C: 98.7 and 156.4, next India 76.4; D: 105.8 and 163.8, next India 99.1), so 'dropping the two worst' is a reading under which the formula is right, and the workbook cannot show that another pair was meant. The figures under other readings, mean of ratios for C and D: as built 41.31 and 52.42; dropping Ethiopia and Guinea-Bissau 49.15 and 60.05; dropping Ghana, Chad and Guinea-Bissau 42.45 and 53.52; all ten 58.56 and 68.90. An earlier coverage record (results-r0001-r0027) dismissed the Ghana half of this as a choice; the Ethiopia half is new."
+    },
+    {
+      "cells": "Results table!C13:D13",
+      "suspicion": "The overall line is a mean of cost-per-DALY ratios, not total cost over total DALYs, and it is unweighted, so Sierra Leone (15 thousand DALYs a year) counts as much as India (256 thousand).",
+      "why_dismissed": "The label says 'Average' and the cell is an average of the column above it, so it is the quantity named. For the same eight countries total cost over total DALYs (Results rows 15 and 21 over row 16) is 41.94 and 54.75 against 41.31 and 52.42: 1.5% and 4.4% higher. A modelling choice, not a slip."
+    },
+    {
+      "cells": "Results table!C13:D13",
+      "suspicion": "The eight rows are listed one by one, while column A is filled by a TRANSPOSE of Results row 2. If a country column were added or the order changed in Reach row 2, rows 7 and 8 would hold other countries and the average would drop them without any sign.",
+      "why_dismissed": "Nothing is wrong today: rows 7 and 8 are Chad and Guinea-Bissau. A fragile construction, not an error, and the order of countries is a structural matter, not an input the authors would expect to revise."
+    },
+    {
+      "cells": "Results table!B2:B11",
+      "suspicion": "'Total Impact / year' gives no unit, and the figure is DALYs a year after the counterfactual deduction in Effects!F4 and the chance of success.",
+      "why_dismissed": "The row it reads is labelled 'Impact at scale - adjusted', DALYs/Year; a header without a unit is not reportable. Whether rows 16 and 22 of Results should be called 'unadjusted' is the subject of a finding already on file."
+    },
+    {
+      "cells": "Results table!B2:D11",
+      "suspicion": "Mechanical leads: a typed row number in each XLOOKUP (27, 6, 10), and column B and rows 7, 8 and 13 read by nothing.",
+      "why_dismissed": "The numbers are the row references of the lookups, each checked against its header. The tab is the end of the model, made for the report, so nothing in the workbook reads it; C7:D8 are unread because the average leaves them out on purpose."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The unit was handed to me, so I did not run the picker. The one slip I met (Costing!E12) was already filed by my own model with one repeat-find review by the same model; following AGENTS.md ('Where things go') I wrote a second repeat-find review and filed nothing new. trace.py --brief prints an empty label for whole-row references such as Results!$2:$2 ('Results A2:ZZ2: \"\"'), so for XLOOKUP over whole rows the row label has to be read from the view by hand. The loop of ten recalc.py runs took over two minutes; a way to give several alternative --set scenarios in one run would help with the 'change one country at a time' test.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
