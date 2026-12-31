@@ -1,0 +1,121 @@
+{
+  "id": "consumption-benefits-b4-sindh-household-on-ni-increase",
+  "snapshot": "2b1cfde27e35",
+  "unit": "consumption-benefits-r0001-r0013",
+  "category": "logic-slip",
+  "cells": [
+    "Consumption benefits!B4:C4",
+    "Consumption benefits!B6:C6"
+  ],
+  "claim": "Row 6, labelled as New Incentives' units of value per person receiving its incentive, multiplies New Incentives' increase in ln(consumption) per household member (B3) by Sindh's household size (B4 = 6.5), although that per-member increase was computed by dividing the transfer among a New Incentives household of a different size; the result is 0.0363 where every public version of the New Incentives model gives 0.0416.",
+  "evidence": [
+    {
+      "cell": "Consumption benefits!A3",
+      "value": "Total increase in ln(consumption) per person per transfer"
+    },
+    {
+      "cell": "Consumption benefits!B3",
+      "value": 0.00387674
+    },
+    {
+      "cell": "Consumption benefits!A4",
+      "value": "Household size"
+    },
+    {
+      "cell": "Consumption benefits!B4",
+      "value": 6.5
+    },
+    {
+      "cell": "Consumption benefits!A6",
+      "value": "Units of value from consumption per person receiving incentive from New Incentives"
+    },
+    {
+      "cell": "Consumption benefits!B6",
+      "formula": "=B3*B4*B5"
+    },
+    {
+      "cell": "Consumption benefits!B6",
+      "value": 0.0362862864
+    },
+    {
+      "cell": "Consumption benefits!B7",
+      "value": 8.28
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Consumption benefits!B3",
+      "value": 0.00614257
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Consumption benefits!B4",
+      "value": 4.7
+    },
+    {
+      "source": "11HsJLpq0S",
+      "cell": "New Incentives!B198",
+      "value": 4.7
+    },
+    {
+      "source": "11HsJLpq0S",
+      "cell": "New Incentives!B199",
+      "formula": "=B197/B198"
+    },
+    {
+      "source": "11HsJLpq0S",
+      "cell": "New Incentives!B200",
+      "formula": "=ln(B189+B199)-ln(B189)"
+    },
+    {
+      "source": "11HsJLpq0S",
+      "cell": "New Incentives!B200",
+      "value": 0.006142567588
+    },
+    {
+      "source": "11HsJLpq0S",
+      "cell": "New Incentives!B201",
+      "formula": "=B48*B198*B200"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!H114",
+      "value": 6.8
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!H115",
+      "formula": "=H113/H114"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!H117",
+      "value": 0.004249655851
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!I118",
+      "formula": "=I19*$H114*$H117"
+    }
+  ],
+  "expected": "Row 4 should hold the household size that the New Incentives figure in row 3 was computed with, so that row 6 is New Incentives' value per recipient household; the difference between Nigeria and Sindh is then carried by the transfer ratio in row 13 and the adjustments in rows 9 to 12, as in the 2021 version of this tab.",
+  "proposed_fix": [
+    {
+      "cell": "Consumption benefits!B3",
+      "value": 0.004249655851
+    },
+    {
+      "cell": "Consumption benefits!B4:C4",
+      "value": 6.8
+    }
+  ],
+  "explanation": "The tab takes New Incentives as a benchmark. Row 6 is meant to be the value of New Incentives' transfers to one recipient household, and row 13 scales it to the mCCT programme by the ratio of the two transfer amounts and by adjustments for spending power, mobile delivery, encashment and poverty. In the New Incentives model the value per recipient is built in three steps: the net transfer is divided by the household size to give a consumption gain per member (11HsJLpq0S New Incentives!B199 =B197/B198; 11WUg59i_k Main CEA!H115 =H113/H114), the log increase per member follows from that, and the total multiplies the log increase by the same household size again (B201 =B48*B198*B200; I118 =I19*$H114*$H117). The household size therefore has to be the same number in both places; because the transfer is small beside annual consumption, it then nearly cancels: the 2021 model has 0.006142567588 with 4.7 people and the April 2024 model 0.004249655851 with 6.8, and both give 0.0416 units of value per recipient at this tab's 1.44 (8.28 / 285.92 x 1.44 = 0.0417 to first order). The 2021 version of this tab (sources/1VGE6PqqxZ) kept the pair together: B3 = 0.00614257 and B4 = 4.7, described as 'Default value from GiveDirectly', which is exactly New Incentives!B200 and B198, and its B6 is 0.0416. In the present workbook B3 was updated to a later New Incentives figure, 0.00387674, but B4 was replaced by Sindh's household size, 6.5, citing the MICS survey. A log increase of 0.00387674 from an 8.28 dollar transfer at the 285.92 dollar baseline consumption that every public New Incentives version uses corresponds to a household of about 7.46, not 6.5, so B6 comes out at 0.0363, 13% below New Incentives' own value per recipient, although its label says it is that value. Under no reading does Sindh's household size belong here: the per-member increase in B3 already has a Nigerian household in its denominator, and a Sindh household's own benefit would need a per-member increase recomputed with 6.5 (which gives 0.00444, and again about 0.0416 in total). The note on D3 says the New Incentives figure is from the model at the time of the grant investigation and may not match the public version, and whence.py finds no source cell for 0.00387674, so I do not question B3; the slip is pairing it with a household size from a different population. Because the version B3 came from is not public, the proposed fix uses the pair from the workbook the row cites (the April 2024 model linked in D3: 0.004249655851 and 6.8); keeping B3 and setting B4:C4 to the implied 7.4556 gives the same result to four digits. Innocent explanation considered: that the authors wanted the number of people who benefit in Sindh. That is what the cell note suggests they had in mind, but the formula then multiplies quantities from two different households, and the 2021 version shows the construction they were following.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py. With B3 = 0.004249655851 and B4:C4 = 6.8 (the cited April 2024 New Incentives pair): Consumption benefits!C6 0.0362862864 -> 0.04161263009 (+14.7%), C13 0.02017998534 -> 0.02314213849 (+14.7%), CEA Main!C38 5.136532416 -> 5.890506982, CEA Main!C68 9.264793619 -> 9.300484209 (+0.385%), C77 11.98477005 -> 12.02744751 (+0.356%), C88 4461.8954 -> 4460.229578 (-0.037%). Keeping B3 and setting B4:C4 = 7.4556 instead: C6 -> 0.04162092875, C68 -> 9.300539816 (+0.386%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
