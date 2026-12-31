@@ -1,0 +1,92 @@
+{
+  "id": "probability-of-death-e8-source-ratio-inverted",
+  "snapshot": "2b1cfde27e35",
+  "unit": "probability-of-death-r0001-r0021",
+  "category": "source-error",
+  "cells": [
+    "Probability of death!E8"
+  ],
+  "claim": "E8 (0.54), the adjustment that scales IHME's pneumococcal meningitis probabilities of death to View-Hub's, copies Main!B24 of the cited etiology workbook, and that cell divides the IHME rate by the View-Hub rate (=B21/B12) where the workbook's own explainer and its parallel HiB cell (B48 =B36/B45) divide View-Hub by IHME; the ratio as described is 6.47/3.478 = 1.86, so the model scales IHME's figure down, away from View-Hub's, where the stated method scales it up.",
+  "evidence": [
+    {
+      "cell": "Probability of death!E8",
+      "value": 0.54
+    },
+    {
+      "cell": "Probability of death!G8",
+      "formula": "=0.000161218669618335*$E$8"
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!A7",
+      "value": "To calculate % of pneumococcal meningitis deaths due to SP, we divided pneumococcal meningitis death rate from View-Hub by the pneumococcal meningitis death rate from IHME"
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!B12",
+      "value": 6.47
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!B21",
+      "formula": "=B19*(1-B20)"
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!B21",
+      "value": 3.478219062
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!A24",
+      "value": "Pneumococcal meningitis in IHME vs. View-Hub"
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!B24",
+      "formula": "=B21/B12"
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!B24",
+      "value": 0.537591818
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!A48",
+      "value": "HiB meningitis in IHME vs. View-Hub"
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!B48",
+      "formula": "=B36/B45"
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!B36",
+      "value": 0.12
+    },
+    {
+      "source": "1t6DjhT83o",
+      "cell": "Main!B45",
+      "formula": "=B43*(1-B44)"
+    }
+  ],
+  "expected": "The View-Hub pneumococcal meningitis rate divided by the IHME rate, as the source's row 7 describes and as its HiB block computes: Main!B24 as =B12/B21 = 1.86, and E8 typed from that (or 100%, if the authors would not scale IHME's figure above itself).",
+  "proposed_fix": [
+    {
+      "cell": "Probability of death!E8",
+      "value": 1.86
+    }
+  ],
+  "explanation": "Row 8 takes IHME's probability of death from pneumococcal meningitis in each age band (the constants typed into G8 and I8:K8) and multiplies it by E8. The note on E8 says what E8 is for: 'We compare deaths due to pneumococcal meningitis in IHME vs. View-Hub ... We apply an adjustment to bring IHME data in line with data from View-Hub', with the calculations in the etiology workbook (sources/1t6DjhT83o). E8 = 0.54 is that workbook's Main!B24 (0.537591818) rounded, so the model copies its source faithfully. The slip is in the source cell. The workbook has two parallel blocks, PCV (rows 2 to 24) and HiB (rows 26 to 48), built the same way: a View-Hub death rate for children aged 1 to 59 months, an IHME death rate reduced to deaths after one month, and a closing ratio labelled '... meningitis in IHME vs. View-Hub'. The explainer for the PCV block (A7) says the ratio is View-Hub divided by IHME. The HiB block does that: B48 =B36/B45, where B36 is the View-Hub rate (0.12) and B45 the IHME rate (20.76), giving 0.0058, and 20.76 x 0.0058 returns View-Hub's 0.12. The PCV block does the opposite: B24 =B21/B12, where B21 is the IHME rate (3.478) and B12 the View-Hub rate (6.47). The result, 0.54, applied to IHME's 3.478 gives 1.87 per 100,000, further from View-Hub's 6.47 than the unadjusted figure, which is the reverse of what the note on E8 says the adjustment does. Built like B48 and like its own explainer, B24 is 6.47/3.478219062 = 1.86. What I checked for an innocent explanation: (1) the two closing labels are identical in form, so the label does not tell the blocks apart; (2) inverting the HiB block instead would give 173, which cannot be meant; (3) there is no note on B24 or on the model's row 8 saying the ratio was deliberately turned over or capped; (4) the 2021 model of this programme (sources/1VGE6PqqxZ) already has E8 = 0.54, so the value was carried forward, not re-derived. The Nigerian model this one was adapted from (sources/14yDwBsole, 'Probability of death'!E8) has 100% in the same cell, from a calculations workbook that is not among the sources, so I cannot tell whether the authors would cap the adjustment at 100% here; I give the effect of both. The column header calls column E an etiology share, and a share above 100% may look odd there, but for the two meningitis rows the notes define the entry as an IHME-to-View-Hub adjustment, and under no reading is IHME divided by View-Hub the described quantity.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with 'Probability of death'!E8 = 1.86: 'Probability of death'!H8 7.648288412e-05 -> 0.0002634410453, H19 0.00555292267 -> 0.005739880831 (+3.37%), CEA Main!C68 9.264793619 -> 9.524116636 (+2.8%), C88 4461.8954 -> 4345.214964 (-2.62%), C77 11.98477005 -> 12.29485876 (+2.59%). If the adjustment were capped at 100% (E8 = 1): H19 -> 0.005618074757 (+1.17%), C68 -> 9.355168542 (+0.975%), C88 -> 4420.520837 (-0.927%), C77 -> 12.09283698 (+0.902%). E8 also scales the three older age bands (I8:K8), which is included in these figures."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

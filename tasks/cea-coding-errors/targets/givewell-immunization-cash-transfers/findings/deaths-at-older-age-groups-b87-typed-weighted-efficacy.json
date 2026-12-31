@@ -1,0 +1,62 @@
+{
+  "id": "deaths-at-older-age-groups-b87-typed-weighted-efficacy",
+  "snapshot": "2b1cfde27e35",
+  "unit": "probability-of-death-r0001-r0021",
+  "category": "hardcoded-value",
+  "cells": [
+    "Deaths at older age groups!B87"
+  ],
+  "claim": "B87, the under-5 weighted vaccine efficacy at the head of the row whose other three cells are SUMPRODUCT formulas, is a typed 0.651362202953976: a pasted copy of what =SUMPRODUCT(B79:B84,F67:F72) gives today, which no longer follows the efficacies and probabilities of death it summarises.",
+  "evidence": [
+    {
+      "cell": "Deaths at older age groups!A87",
+      "value": "Weighted VE, adjusted for lower probability of death and efficacy over time"
+    },
+    {
+      "cell": "Deaths at older age groups!B86",
+      "value": "Under 5, adjusted"
+    },
+    {
+      "cell": "Deaths at older age groups!B87",
+      "value": 0.651362202953976
+    },
+    {
+      "cell": "Deaths at older age groups!C87",
+      "formula": "=SUMPRODUCT(C79:C84,G67:G72)"
+    },
+    {
+      "cell": "Deaths at older age groups!D87",
+      "formula": "=sumproduct(D79:D84,H67:H72)"
+    },
+    {
+      "cell": "Deaths at older age groups!E87",
+      "formula": "=SUMPRODUCT(E79:E84,I67:I72)"
+    },
+    {
+      "cell": "Deaths at older age groups!F67",
+      "formula": "=B67/B$63"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Deaths at older age groups!B77",
+      "formula": "=sumproduct($B70:$B75,H70:H75)"
+    }
+  ],
+  "expected": "A formula like its three neighbours: each vaccine's under-5 efficacy (B79:B84) weighted by its share of under-5 vaccine-preventable deaths (F67:F72).",
+  "proposed_fix": [
+    {
+      "cell": "Deaths at older age groups!B87",
+      "formula": "=SUMPRODUCT(B79:B84,F67:F72)"
+    }
+  ],
+  "explanation": "Row 87 gives one weighted vaccine efficacy per age group. C87, D87 and E87 each multiply that age group's efficacy column in rows 79 to 84 by its column of death shares in rows 67 to 72 (C with G, D with H, E with I). The under-5 cell, B87, is under the heading 'Under 5, adjusted' and would be the same product for the under-5 columns, B79:B84 with F67:F72. It holds a typed number instead, carried to fifteen digits, and recalc.py shows that the formula returns exactly that number today, so the cell was pasted as a value from the calculation and not entered as an estimate. The 2021 model of the same programme (sources/1VGE6PqqxZ) has a formula in the corresponding cell (B77 =sumproduct($B70:$B75,H70:H75)) and it returns the same 0.651362203, so the formula was lost when this block was rebuilt with the adjustments for efficacy over time. Nothing reads B87 (the note in A89 says the under-5 figure is shown only for comparison, and the model takes its under-5 efficacy from 'Vaccine efficacy and deaths amo'!B52), so no result is at stake; the cell itself is the only number that goes wrong. I came to it by following the rows of 'Probability of death' into this tab: every figure in my unit feeds F67:F72, and a change to any of them, or to an efficacy in 'Vaccine efficacy and deaths amo'!B46:B51, moves C87:E87 and leaves B87 where it is.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. With the correction alone: B87 0.651362203 -> 0.651362203, CEA Main!C68 9.264793619 unchanged. With 'Vaccine efficacy and deaths amo'!B47 (PCV efficacy) changed from 0.58 to 0.7 and the workbook as it stands: C87 0.5011398821 -> 0.5178107308, D87 0.1877291898 -> 0.1909153544, E87 0.09267627403 -> 0.09542535523, B87 stays 0.651362203; with the correction B87 -> 0.6938312077 (+6.52%). With 'Probability of death'!E8 changed to 1.86 (see probability-of-death-e8-source-ratio-inverted): B87 stays 0.651362203 as it stands, -> 0.6490378087 with the correction. No cell reads B87, so no other number is affected in any case."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
