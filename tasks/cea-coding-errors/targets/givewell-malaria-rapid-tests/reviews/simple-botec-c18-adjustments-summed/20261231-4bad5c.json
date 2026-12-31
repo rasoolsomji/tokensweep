@@ -1,0 +1,33 @@
+{
+  "finding": "simple-botec-c18-adjustments-summed",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: the launch message for this cycle gave me the finding's title before I audited the unit simple-botec-r0001-r0019. On my own evidence, before opening the record: C18 is =sum(Main!C148:C153) = 0.0108, shown as 1% between an initial estimate of 16.46 and a final one of 13.63, a step of -17.2%; C19 does not read C18 but applies the six adjustments as factors. Tracing what reads C18 gave one reader, 'ACT stock savings'!C22, labelled 'Adjustments' with the note 'From Simple CEA', and C23 =C21*(100%+C22) uses it as the net adjustment factor on approach 1's estimate. That use is what moves this from an informal tally to a slip for me: the workbook itself treats C18 as the factor that takes an initial estimate to a final one, and as that factor it is +1.1% where the adjustments as applied come to -17.2%. I tried the innocent readings. (a) A first-order approximation: a sum approximates a product only for small terms; here the terms are +12%, +39%, -40%, -3%, -17% and +10%, and the sum has the opposite sign to the product. (b) A line meant only for display: then nothing would read it, but C22 does. Neither C18 nor 'ACT stock savings'!C23 reaches a result (Main!C153 takes C24 and C57, and C24 is C20 over Main's units of value, without C21:C23), so no output cell moves; the finding says so and its use of 'small' for a stored number that is wrong today matches what other records in this project do. One addition to the record: =C19/C17-1 gives -17.20% while C19 still compounds leverage and funging separately; once C19 is corrected as in simple-botec-c19-leverage-and-funging-compounded it gives -17.72%, which is the model's net adjustment (Main!C155/Main!C123-1). I hold this at medium, like the author, because a reader of the published one-page tab may be the only audience the line was written for.",
+  "impact_check": "recalc.py, my own run. Simple BOTEC!C18 set to =C19/C17-1: C18 0.01075477622 -> -0.1720369061; 'ACT stock savings'!C22 the same; 'ACT stock savings'!C23 2.490115499 -> 2.039786288 (-18.1%); 'ACT stock savings'!C21 (2.463619819) and C24 (0.1496460531), Main!C153 (0.09786172196), Main!C2 (13.54545547) and Simple BOTEC!C19 (13.63073897) unchanged.",
+  "evidence": [
+    {
+      "cell": "Simple BOTEC!C18",
+      "formula": "=sum(Main!C148:C153)"
+    },
+    {
+      "cell": "Simple BOTEC!C18",
+      "value": 0.01075477622
+    },
+    {
+      "cell": "ACT stock savings!C22",
+      "formula": "='Simple BOTEC'!C18"
+    },
+    {
+      "cell": "ACT stock savings!C23",
+      "formula": "=C21*(100%+C22)"
+    },
+    {
+      "cell": "ACT stock savings!C24",
+      "formula": "=C20/sum(Main!C118:C119)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

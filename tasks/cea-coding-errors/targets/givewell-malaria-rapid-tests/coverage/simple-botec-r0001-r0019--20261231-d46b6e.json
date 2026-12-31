@@ -1,0 +1,77 @@
+{
+  "unit": "simple-botec-r0001-r0019",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "Every formula cell of Simple BOTEC rows 1 to 19 (20 cells) and the one typed value, each read against the row of Main it restates, with Main read in full (rows 1 to 155). For each row I wrote down the quantity and group the label claims and the Main cells that hold it: C2 against Main!C10; C3 against (C29+C30)/C10; B8 against the non-malaria treatment rates C57 and C43, D8 against the ACT rates C48 and C37; B9 and D9 against the efficacies C44/C58 and C40/C54; B10 against C95 and C96, D10 against C78:C79 weighted by C29:C30; B11 against Main!C107+C108 (129.0297282 in both) and D11 against Main!C90+C91 (424.8021922 in both); C14 against C111+C112; C15 against Main!C120; C16 and C17 against Main!C121:C123; C18 and C19 against Main!C148:C155. Then recalc.py: the tab's result beside Main!C2 as it stands (13.63073897 against 13.54545547) and after changing, one at a time, the grant size (Main!C4), the test cost (C6), a malaria CFR (C63), each non-malaria CFR (C95, C96), each of the four efficacy cells (C40, C54, C44, C58), the cash benchmark (C122), leverage ('GW adjustments'!B28) and funging (B29). The rows responsible for each divergence: row 19 (today, 0.63%; on file), row 17 (cash benchmark; on file), row 10 column B (over-5 non-malaria CFR; filed here), row 1 (grant size, counts only; on file). With B10, C17 and C19 corrected the tab equals Main!C2 to every digit under a joint change of fourteen inputs. Downstream: the four cells of 'ACT stock savings' that read this tab (C14, C15, C19, C22) and what they feed (C16, C20:C24), and through C24 Main!C153. Only after that I opened the records: four reviews written, of the three findings on this tab and of act-stock-savings-c16-uses-one-minus-efficacy, each saying that it is a repeat find by the same model and that the launch message had given me the titles.",
+  "not_checked": "The values behind the Main cells this tab reads (GBD lookups, the CFRs tab, 'GW adjustments', the typed guesstimates) were not audited; they belong to the Main, CFRs and GW adjustments units. The 1.08 in C2 was compared only with the 1.08 in Main!C5 and the '8% CHAI overhead' in Main!D4. whence.py was not needed: the unit's only typed value is the grant size, which equals Main!C4. Approach 2 of 'ACT stock savings' (rows 26 to 57) was read but not audited. Sensitivity analyses was consulted only for rows 37, 51, 91 and 92.",
+  "findings": [
+    "simple-botec-b10-reads-under-5-cfr"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple BOTEC!B9, Simple BOTEC!D9",
+      "suspicion": "Each reads only the counterfactual block's efficacy (Main!C44, Main!C40), while Main applies a separate typed copy in the RDT-use block (C58, C54): Main computes C48*C54-C37*C40 where the tab computes (C48-C37)*C40. Changing one copy alone parts the two results (Main!C40 = 0.7 alone: Main!C2 +75.4%, Simple BOTEC!C19 -17.3%).",
+      "why_dismissed": "The two cells of each pair are one quantity typed once per scenario block (same label, same source), and Sensitivity analyses column U changes both together. Changed together the tab follows Main exactly (C40 = C54 = 0.7: C17 and Main!C123 both 14.3182255, C19 and Main!C2 both -4.79%; C44 = C58 = 0.2: both 20.0574373). The one-column layout can hold one efficacy, so this is the simplification the tab is for. The auditor of main-r0054-r0108 reached the same view. It differs from B10, where the pair is two age groups and the neighbouring cell D10 shows the tab's own way of collapsing such a pair."
+    },
+    {
+      "cells": "Simple BOTEC!C2",
+      "suspicion": "The overhead factor 1.08 is typed in the formula (=C1/Main!C8/1.08) and the tab could have read Main!C10.",
+      "why_dismissed": "Main has the overhead rate only as the same literal inside Main!C5 (=C4/1.08), so there is no input cell to link to; the value equals Main!C10 (2607456.955). The typed grant size in C1 is covered by simple-botec-c17-cash-benchmark-typed."
+    },
+    {
+      "cells": "Simple BOTEC!B8, Simple BOTEC!D8",
+      "suspicion": "The non-malaria column uses the antibiotic rate for patients with a negative test (Main!C57) for every non-malaria case, and the malaria column the ACT rate for patients with a positive test (Main!C48) for every malaria case, as if the test were never wrong.",
+      "why_dismissed": "Main does the same in rows 86, 87, 103 and 104; the tab restates it faithfully. A modelling choice."
+    },
+    {
+      "cells": "Simple BOTEC!B12, Simple BOTEC!D12",
+      "suspicion": "'Share of mortality benefits' is 23% and 77%, where Main!C127 and C126 give 22% and 78% for non-malaria and malaria; nothing reads the row.",
+      "why_dismissed": "The tab's row is a share of deaths, Main's a share of units of value (deaths times moral weight by age); both are what their labels say. A display row."
+    },
+    {
+      "cells": "Simple BOTEC!D10",
+      "suspicion": "Google-only AVERAGE.WEIGHTED whose result the export stores; weights might not match the cases the rate is applied to.",
+      "why_dismissed": "The weights are the true malaria cases by age (Main!C29:C30), the same cases Main multiplies by C78 and C79, and Main's factor (C48*C54-C37*C40) is common to both ages, so D11 reproduces Main!C90+C91 exactly. Stored value recomputed by hand: 0.0057957."
+    },
+    {
+      "cells": "Simple BOTEC!C16",
+      "suspicion": "Reads Main's totals (C118:C119 over C111:C112) instead of the tab's own deaths, so the tab's result is partly Main's result fed back.",
+      "why_dismissed": "Correct as an average value per death; it is why a wrong death count on this tab (see the B10 finding) shows up in C17 instead of cancelling. Not a slip in itself."
+    },
+    {
+      "cells": "Simple BOTEC!B9, Simple BOTEC!D9, Simple BOTEC!B10",
+      "suspicion": "Mechanical lead: row labels here do not match the labels of the Main rows read.",
+      "why_dismissed": "B9 and D9 read the efficacy rows their column headers call for. B10's mismatch ('CFR among under 5s' under a label for all ages) is the filed finding."
+    },
+    {
+      "cells": "Simple BOTEC!C15, Simple BOTEC!C19",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Results for the reader. C15 equals Main!C120 (1520.316849)."
+    },
+    {
+      "cells": "ACT stock savings!C19",
+      "suspicion": "Handoff from main-r0110-r0155: approach 1 values each death at Simple BOTEC!C16, the model's average over malaria and non-malaria deaths, although the deaths it counts are malaria deaths.",
+      "why_dismissed": "Tested. With the malaria-only average ((Main!C90*C116+C91*C117)/(C90+C91) = 85.56216387 against 83.9595935) 'ACT stock savings'!C24 goes 0.1496460531 -> 0.1525024072 and Main!C2 13.54545547 -> 13.56307637 (+0.13%). A shortcut with a small effect, and the row's note says 'From Simple CEA'; I agree with leaving it unfiled."
+    },
+    {
+      "cells": "ACT stock savings!C14",
+      "suspicion": "The untreated CFR for people who receive the saved ACTs is Simple BOTEC!D10, weighted by the age mix of malaria cases reached by the tests, which need not be the age mix of those other patients.",
+      "why_dismissed": "A modelling assumption; approach 2 makes the same one by using Main!C29 and C30."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "ACT stock savings!C23",
+      "note": "Read by nothing. It applies the model's whole list of adjustments (through Simple BOTEC!C18) to approach 1's own estimate, and that list includes Main!C153, the ACT-stock adjustment that is itself half derived from approach 1 (C24). The wrong size of C18 is on file (simple-botec-c18-adjustments-summed); whether C23 is meant to include C153 at all is for whoever audits this tab."
+    },
+    {
+      "cells": "ACT stock savings!C16",
+      "note": "While testing efficacy changes for Simple BOTEC I saw the effect of the filed slip in C16 on the model's response: Main!C40 = C54 = 0.7 lowers Main!C123 by 13% but Main!C2 by only 4.79%, because approach 1 rises as efficacy falls. Reviewed here (confirmed); nothing new to file."
+    }
+  ],
+  "feedback": "1. The launch message for this cycle named the three findings on this tab and the one in 'ACT stock savings' by title before I started, so my reviews of them are not blind repeat finds and say so; the examination itself was done before opening any record. 2. The brief asked for reviews of the three findings on this tab; I also reviewed act-stock-savings-c16-uses-one-minus-efficacy because I had followed this tab's readers into that cell and checked it with recalc.py. All four are by my own model, so none counts as a confirmation. 3. The finding filed here is at medium confidence, not high, because both rates are equal today by a stated assumption and the authors may regard reading one of them as good enough for a one-page summary; the evidence that they expect the two to differ is the note on Main!C95:C96 and the scenario columns K and L of Sensitivity analyses. 4. recalc.py accepts AVERAGE.WEIGHTED in --set, which made the proposed fix testable as written.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
