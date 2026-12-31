@@ -1,0 +1,59 @@
+{
+  "unit": "consumption-benefits-r0001-r0013",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row and note of the unit and traced every reference with trace.py: rows 1 and 2 to CEA Main rows 1 and 6, row 9 to 'Effect size - mCCTs' row 21 (and read its note for what the 1.1 covers), row 11 to Costs row 9, and the one reader of the result, CEA Main row 37, on to row 38 (which multiplies by the cohort in the group and by Costs row 13, the share of the six visits completed, so a value for a child paid at all six visits is weighted correctly). Recomputed rows 6, 8 and 13 by hand in both columns. Ran whence.py on B3:B7 and then read the consumption block of all three New Incentives models in sources/ (2021 top-charities workbook rows 187 to 203, 2023 workbook rows 182 to 198, April 2024 model rows 104 to 118) and the 2021 version of this tab cell by cell, to see what each typed value corresponds to and how the tab changed. Backed out the household size implied by B3 at the baseline consumption the New Incentives models use. Tested the lead that six transfers are compared with one. After a git pull, ran unit.py --leads and pick.py --existing on the unit's cells and on CEA Main rows 37 and 38: nothing on file.",
+  "not_checked": "B3 could not be checked against its source: its note says it comes from the New Incentives model at the time of the grant investigation, which is not in sources/ (the public versions have 0.00614 and 0.00425). The household size in B4 was not checked against the MICS report, which is a PDF outside the repository. The judgement values in rows 10 and 12 were checked against their notes only. Costs row 13 and 'Effect size - mCCTs' rows 65 to 70 behind CEA Main row 38 were read, not audited.",
+  "findings": [
+    "consumption-benefits-b4-sindh-household-on-ni-increase",
+    "consumption-benefits-b7-incentive-size-net-of-travel"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Consumption benefits!B7:C8",
+      "suspicion": "Lead left by an earlier auditor of CEA Main: six mCCT transfers may be compared with a single New Incentives transfer.",
+      "why_dismissed": "Not so. B7 is New Incentives' figure for all five paid visits together and B8 is the mCCT amount for all six; B3, despite 'per transfer' in its label, is the log increase from the whole package. The real mismatch between the two sides is gross against net of travel costs, filed as consumption-benefits-b7-incentive-size-net-of-travel."
+    },
+    {
+      "cells": "Consumption benefits!B8:C8",
+      "suspicion": "Mechanical lead: the number of visits, 6, is typed in the formula although Costs!B12 holds it.",
+      "why_dismissed": "The six visits of the schedule are a fixed feature of the programme design (the note in the cell says '6 visits'), not an input the authors would expect to revise, so this is untidy and not a latent error worth a record."
+    },
+    {
+      "cells": "Consumption benefits!B5",
+      "suspicion": "The value of a unit of ln(consumption) is typed as 1.44 where GiveWell's figure is 1.442695 (1/ln 2), and the Moral weights tab it cites has no such row.",
+      "why_dismissed": "Rounding of an entered value, 0.19%; it moves CEA Main!C38 by the same share and the headline by under 0.01%. The same 1.44 is in the 2021 version."
+    },
+    {
+      "cells": "CEA Main!A37",
+      "suspicion": "The label says 'per vaccination paid by mCCTs' but the figure is the value for a child paid at all six visits.",
+      "why_dismissed": "Imprecise wording carried over from the 2021 version; row 38 treats the figure correctly by multiplying by the share of visits completed, not by the number of visits. Not filed."
+    },
+    {
+      "cells": "Consumption benefits!B10:C10",
+      "suspicion": "The 0.7 adjustment for mobile against cash transfers is described in the effect-size tab as an effect on vaccination behaviour, and is reused here for the value of the money to the household.",
+      "why_dismissed": "A judgement the tab states openly with its own note ('highly speculative'); it is a typed value here, not a link, so it was chosen for this use."
+    },
+    {
+      "cells": "Consumption benefits!B12:C12",
+      "suspicion": "Direction of the 0.9 and 1.1 adjustments.",
+      "why_dismissed": "High coverage districts get 0.9 and low coverage districts 1.1, as the note describes (poorer groups, larger effect as a share of consumption). Column B is zero anyway because the incentive there is zero."
+    },
+    {
+      "cells": "Consumption benefits!B9:C9",
+      "suspicion": "The spending-power adjustment was built for the effect on vaccination, and might double count or point the wrong way for consumption.",
+      "why_dismissed": "Its note says it covers purchasing power and baseline consumption in North West Nigeria against Sindh, which is what a consumption benefit as a share of baseline consumption needs, and it is applied once."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Costs!B26, Costs!B29",
+      "note": "Seen while following CEA Main row 38 into Costs, not audited: the ZM cost for the high coverage group is the cohort share from CEA Main!B5 (a share of eligible infants in a notional cohort of 1,000) times the total ZM cost, divided by the number eligible in that group. Whether the cohort share is the right way to split a total budget between the two groups of districts is for whoever audits Costs rows 17 to 31."
+    }
+  ],
+  "feedback": "unit.py --leads showed no lead for these rows although an earlier coverage record left a handoff about this tab; it seems handoffs are matched on the cells they name, so one written about a tab in general is not shown to the auditor of that tab. I tested it because the coordinating session passed it on. A choice the instructions left to me: for B7 the value matches the cited source but in the row next to the one its label names, and the workbook cannot show which side is stale, so I filed it as transcription-error with impact unknown and both readings, not as a label-mismatch with impact none.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
