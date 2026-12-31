@@ -1,0 +1,60 @@
+{
+  "unit": "internal-validity-adjustment-r0002-r0042",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Listed every formula in the workbook that reads this tab (search of snapshot/cells): Vouchers!B7 and B48 read B6, B21 reads B7, B10 reads B11 and B32 reads E3; each is the cell its label names. Rows 3 to 7: read each formula (B3 =B42, B4 =B27, B6 =B3, B7 =B3*B4). Row 11: the imported cap names the 'Vouchers low SDI' sheet, the right one for this model's low-SDI best guess, and its stored value equals sources/16BHcu3Cdi 'Vouchers low SDI'!F15 (0.084019675). Rows 19 to 27: recomputed by hand; ran whence.py on B19, B20 and B22: 0.1735 is the Kenya under-5 enteric share in the pasted GBD data, and 0.31 and 0.132 are the cells their notes cite in the November 2022 model (sources/1sppKf7uwB, 'Internal validity adjustment'!B26 = 0.3099 and B28 = 0.1316), rounded. Rows 34 to 42: checked H and J against 'Mortality effect size' K5:K9 and Q5:Q9 row by row, the typed E and F against the notes on E33, F33 and E34 (0.5 and 0.2 for Reller, 1 and 0.2 for Luby, 1 and 0.67 for Humphrey), that the weights sum to 1, and the pooling in B40 against 'Mortality effect size'!B11:B12. As directed, tested the three findings filed on the later copy of this tab in givewell-water-quality-2025 as suspicions on this workbook's cells; all three hold here and are filed with this workbook's own figures. The fourth point from that target (model tabs reading another programme's columns of this tab) cannot occur here: the tab has one column. Then git pull, unit.py --leads and pick.py --existing: no leads and no findings on these rows.",
+  "not_checked": "The three judgement inputs (E3 = 0.9, B26 = 0.5, column F of rows 34 to 38) beyond their notes. The trial counts behind 'Mortality effect size' column K, which belong to that tab's unit. The plausibility model behind the cap beyond the one imported cell.",
+  "findings": [
+    "internal-validity-adjustment-b40-pools-arithmetically",
+    "internal-validity-adjustment-a4-note-says-2-7",
+    "internal-validity-adjustment-d3-note-says-mortality"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Internal validity adjustment!B19:B22",
+      "suspicion": "The Mills-Reincke block of this vouchers model for low-SDI countries is computed from Kenya's enteric share and from typed in-line chlorination figures for Kenya (0.31 and 0.132), not from the vouchers model's own morbidity and mortality reductions (Vouchers!B34 = 13.8% and B11 = 7.6%) and the low-SDI under-5 enteric share (14.49% in 'Adult mortality scaling factor'!B14).",
+      "why_dismissed": "The labels of rows 19 to 22 say 'Kenya 2019' and 'ILC Kenya' in words and the notes cite the in-line chlorination model, so the block does what it says; reusing another programme's ratio is a choice, and the later water quality model replaced it with a column per programme. For a person to judge, the effect of using this model's own three figures: B25 1.454 -> 2.810, B27 0.7037 -> 0.6312, Vouchers!B125 14.5157 -> 14.3433 (-1.19%). With only B20 and B22 linked to the vouchers model and Kenya's share kept, B125 falls 0.76%."
+    },
+    {
+      "cells": "Internal validity adjustment!B20, Internal validity adjustment!B22",
+      "suspicion": "The typed 0.31 and 0.132 differ from the cells their notes cite (0.3099323135 and 0.1315725465).",
+      "why_dismissed": "Rounding of entered values. With the unrounded source figures B27 moves by +0.09% and Vouchers!B125 by +0.01%."
+    },
+    {
+      "cells": "Internal validity adjustment!G35, Internal validity adjustment!G37",
+      "suspicion": "Mechanical lead: =E35*F35 and =E37*F37 read empty cells.",
+      "why_dismissed": "Boisson 2013 and Null 2018 have 'no' in column C, so the empty E and F are meant as zero and G is correctly 0."
+    },
+    {
+      "cells": "Internal validity adjustment!B6",
+      "suspicion": "Mechanical lead: row 6 reads row 3 under a different label.",
+      "why_dismissed": "The under-5 adjustment is the bundled-treatment adjustment alone; the over-5 one in row 7 adds the Mills-Reincke factor."
+    },
+    {
+      "cells": "Internal validity adjustment!B25",
+      "suspicion": "Mechanical lead: nothing reads B25.",
+      "why_dismissed": "Its label says 'for illustration only'. It is the cell the stale note on A4 describes (filed)."
+    },
+    {
+      "cells": "Internal validity adjustment!B11",
+      "suspicion": "The cap is imported and cannot be recomputed; it might be for another programme or country.",
+      "why_dismissed": "The import names the 'Vouchers low SDI' sheet and the stored value equals that sheet's F15 in sources/16BHcu3Cdi."
+    },
+    {
+      "cells": "Vouchers!B10",
+      "suspicion": "The model reads the cap with full $ anchors ($B$11) where its other references to this tab are relative.",
+      "why_dismissed": "Harmless in a one-column model; it cannot change a number."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vouchers!B9:B11, Vouchers!B23",
+      "note": "With the pooling in 'Internal validity adjustment'!B40 corrected (finding internal-validity-adjustment-b40-pools-arithmetically), the initial under-5 estimate B9 (8.45%) exceeds the plausibility cap B10 (8.40%), so the cap binds for the first time and B23 falls below 1. Whoever audits Vouchers rows 1 to 36 should check that the capped path (B11, B23 and the cells that read them) behaves as intended, since it is not exercised today."
+    }
+  ],
+  "feedback": "Three findings here repeat findings filed on the later copy of this tab in givewell-water-quality-2025; each says so and gives this workbook's own cells and recalc figures. The instructions do not say whether a slip in a tab that several targets share should be one record or one per target; I filed per target because the publisher would correct each workbook separately and the impact differs (here the correction makes the plausibility cap bind). I sized the pooling finding 'large' because the headline moves 11.0% (10.5% under the alternative correction); it sits at the boundary with 'moderate', the size given in the sister target. A choice the instructions left open: I put the stale Clasen 2015 note on Vouchers!A31, outside my rows, into the D3 finding as the same cause, where the sister target has it as a separate finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

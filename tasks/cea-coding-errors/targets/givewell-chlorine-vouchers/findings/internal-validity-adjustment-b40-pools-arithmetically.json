@@ -1,0 +1,98 @@
+{
+  "id": "internal-validity-adjustment-b40-pools-arithmetically",
+  "snapshot": "ef3019e47235",
+  "unit": "internal-validity-adjustment-r0002-r0042",
+  "category": "logic-slip",
+  "cells": [
+    "Internal validity adjustment!B40",
+    "Internal validity adjustment!B42"
+  ],
+  "claim": "B42, the adjustment for bundled treatments, is the ratio of two pooled relative risks that are pooled in different ways: B40 is the plain weighted average of the five adjusted relative risks, while B41 ('Mortality effect size'!B12) is the exponential of the weighted average of their logarithms, so B42 is 0.909 and not 1 even when every bundled-treatment contribution is set to zero.",
+  "evidence": [
+    {
+      "cell": "Internal validity adjustment!B40",
+      "formula": "=AVERAGE.WEIGHTED(I34:I38,J34:J38)"
+    },
+    {
+      "cell": "Internal validity adjustment!B40",
+      "value": 0.9134209085
+    },
+    {
+      "cell": "Internal validity adjustment!B41",
+      "formula": "='Mortality effect size'!B12"
+    },
+    {
+      "cell": "Internal validity adjustment!B41",
+      "value": 0.8847052989
+    },
+    {
+      "cell": "Internal validity adjustment!B42",
+      "formula": "=(1-B40)/(1-B41)"
+    },
+    {
+      "cell": "Internal validity adjustment!B42",
+      "value": 0.7509372997
+    },
+    {
+      "cell": "Mortality effect size!B11",
+      "formula": "=AVERAGE.WEIGHTED(L5:L9,Q5:Q9)"
+    },
+    {
+      "cell": "Mortality effect size!B12",
+      "formula": "=EXP(B11)"
+    },
+    {
+      "cell": "Mortality effect size!L5",
+      "formula": "=LN(K5)"
+    },
+    {
+      "cell": "Internal validity adjustment!H34",
+      "formula": "='Mortality effect size'!K5"
+    },
+    {
+      "cell": "Internal validity adjustment!J34",
+      "formula": "='Mortality effect size'!Q5"
+    },
+    {
+      "cell": "Internal validity adjustment!I34",
+      "formula": "=1-((1-H34)*(1-G34))"
+    },
+    {
+      "cell": "Internal validity adjustment!I34",
+      "value": 0.4416102842
+    },
+    {
+      "cell": "Internal validity adjustment!I35",
+      "value": 1.96947578
+    },
+    {
+      "cell": "Vouchers!B7",
+      "formula": "='Internal validity adjustment'!B6"
+    },
+    {
+      "cell": "Vouchers!B11",
+      "formula": "=MIN(B9,B10)"
+    },
+    {
+      "cell": "Vouchers!B10",
+      "value": 0.084019675
+    }
+  ],
+  "expected": "B40 should pool the adjusted relative risks in I34:I38 the same way 'Mortality effect size'!B11:B12 pools the original ones (weighted average of the logarithms, then EXP), so that B42 measures only the effect of removing the bundled treatments and equals 1 when there is nothing to remove.",
+  "proposed_fix": [
+    {
+      "cell": "Internal validity adjustment!B40",
+      "formula": "=EXP(SUMPRODUCT(LN(I34:I38),J34:J38))"
+    }
+  ],
+  "explanation": "This is the same slip as internal-validity-adjustment-b46-pools-arithmetically in the target givewell-water-quality-2025, whose tab is a later copy of this one; it is not an independent discovery. I knew of that finding and tested it here on this workbook's own cells and outputs. Rows 34 to 38 take each trial's original relative risk (column H, from 'Mortality effect size'!K5:K9) and its weight (column J, from Q5:Q9, which sum to 1) and shrink the trial's effect by the share attributed to bundled treatments (column I). Row 42, 'Adjustment for bundled treatments', is the pooled effect after that shrinking, 1-B40, over the pooled effect before it, 1-B41. For the ratio to mean what the label says, the two pooled figures must be pooled alike. They are not: B41 reads 'Mortality effect size'!B12, which is EXP of the weighted average of ln(RR), a weighted geometric mean (0.8847); B40 is AVERAGE.WEIGHTED over the relative risks themselves, an arithmetic mean. With trials as far apart as 0.38 (Reller) and 1.97 (Boisson) the gap between the two kinds of mean is not small: the arithmetic mean of the unadjusted relative risks with the same weights is 0.8951. So B42 mixes the bundled-treatment adjustment with the difference between two kinds of average. The test that separates them: set the three typed contributions F34, F36 and F38 to 0, so that column I equals column H and nothing is removed. B42 should then be 1; recalc.py gives 0.9094918405. Pooled consistently, the adjustment is 0.833 (both on the log scale, the proposed fix) or 0.826 (both arithmetic), not 0.751. B42 feeds B3, B6 and B7, which Vouchers rows 7, 21 and 48 apply to under-5 mortality, over-5 mortality and development effects. In this workbook the correction has a second consequence the sister target did not have: the initial under-5 estimate Vouchers!B9 rises from 7.62% to 8.45%, above the plausibility cap of 8.40% in Vouchers!B10, so the cap, which does not bind today, would start to bind and the final estimate B11 would stop at 8.40%. Checked for an innocent explanation: there is no note on A40:B42, the note on I33 is empty, and the notes on C33, E33 and F33 discuss only the size of the contributions. The 2022 public model (sources/1dxRfhPnTB, 'Internal validity adjustment'!B39:B41) has the identical block, so it is an old construction copied forward; nothing in any version says the adjusted figures are meant to be averaged differently from the originals. This is not a disagreement with the weights or the contributions: one side of a ratio was averaged with a different function from the other.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py. Demonstration: with 'Internal validity adjustment'!F34, F36 and F38 set to 0, B40 0.9134209085 -> 0.8951404101, B41 unchanged at 0.8847052989, B42 0.7509372997 -> 0.9094918405 (should be 1). Correction, B40 set to =EXP(SUMPRODUCT(LN(I34:I38),J34:J38)): B40 -> 0.9039434071, B42 0.7509372997 -> 0.8331397014; Vouchers!B9 0.07620198862 -> 0.08454354587, which exceeds the cap B10 = 0.084019675, so B11 0.07620198862 -> 0.084019675 (+10.3%); Vouchers!B60 14.86776423 -> 16.40522098 (+10.3%), Vouchers!B125 14.51572784 -> 16.11660469 (+11.0%), Vouchers!B136 2867.994075 -> 2601.138982 (-9.3%), Vouchers locations!K4 47.82338317 -> 53.09761729 (+11%), K73 0.07048805872 -> 0.07826188188 (+11%). The alternative correction, B41 in this tab set to =AVERAGE.WEIGHTED(H34:H38,J34:J38): B42 -> 0.8256668903, Vouchers!B11 -> 0.08378523614 (the cap does not bind), B125 -> 16.03818344 (+10.5%), B136 -> 2608.41721 (-9.05%). Sized large because the headline B125 moves by a little over 10% under either correction; it is at the boundary with moderate."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
