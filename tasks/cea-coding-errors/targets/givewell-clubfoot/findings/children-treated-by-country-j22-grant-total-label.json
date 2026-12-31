@@ -1,0 +1,100 @@
+{
+  "id": "children-treated-by-country-j22-grant-total-label",
+  "snapshot": "789a52b44bda",
+  "unit": "children-treated-by-country-r0001-r0052",
+  "category": "label-mismatch",
+  "cells": [
+    "Children treated by country!J22"
+  ],
+  "claim": "Row 22 of the budget block is labelled 'Grant Total', but for 2024 to 2028 its cells (L22:P22, =SUM(L19:L21)) add only the study costs and the two overhead lines, leaving out the country and programme management budgets; the label was carried over from MiracleFeet's workbook, where the same row is the whole grant.",
+  "evidence": [
+    {
+      "cell": "Children treated by country!J22",
+      "value": "Grant Total"
+    },
+    {
+      "cell": "Children treated by country!K22",
+      "formula": "=SUM(K19,K21)"
+    },
+    {
+      "cell": "Children treated by country!L22",
+      "formula": "=SUM(L19:L21)"
+    },
+    {
+      "cell": "Children treated by country!L22",
+      "value": 144361.312
+    },
+    {
+      "cell": "Children treated by country!J19",
+      "value": "Incremental study costs"
+    },
+    {
+      "cell": "Children treated by country!J20",
+      "value": "MF overhead (programming)"
+    },
+    {
+      "cell": "Children treated by country!J21",
+      "value": "MF overhead (M&E)"
+    },
+    {
+      "cell": "Children treated by country!Q22",
+      "formula": "=SUM(K22:P22)"
+    },
+    {
+      "cell": "Children treated by country!Q22",
+      "value": 1148834.388
+    },
+    {
+      "cell": "Children treated by country!Q24",
+      "formula": "=SUM(Q9,Q17,Q22)"
+    },
+    {
+      "cell": "Children treated by country!Q24",
+      "value": 5564580.988
+    },
+    {
+      "cell": "Children treated by country!J24",
+      "value": "Grant total, with Exit Funding and M&E"
+    },
+    {
+      "cell": "Children treated by country!T14",
+      "formula": "=SUM(T6,T8,T10,T12)"
+    },
+    {
+      "cell": "Children treated by country!T14",
+      "value": 900479.712
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!A50",
+      "value": "Grant Total"
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!C50",
+      "value": 782479.712
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!H50",
+      "formula": "=sum(G40,G46,G48:G49)"
+    }
+  ],
+  "expected": "J22 should name what the row holds (study costs plus overhead), or the row should hold each year's whole grant; the formulas and Q24 are consistent as they stand, so the label is the side to change.",
+  "proposed_fix": [
+    {
+      "cell": "Children treated by country!J22",
+      "value": "Study costs and MF overhead"
+    }
+  ],
+  "explanation": "Columns J to Q, rows 5 to 22, reproduce MiracleFeet's budget: country budgets (rows 6 to 9), programme management budgets (rows 13 to 17), incremental study costs (row 19), overhead (rows 20 and 21, split in two by GiveWell) and then 'Grant Total'. In MiracleFeet's workbook the 'Grant Total' row is the whole grant, country total plus programme management total plus study costs plus overhead (H50 =sum(G40,G46,G48:G49); 782,479.712 for 2024). Here the row has been turned into formulas that add only the three rows directly above it: L22 =SUM(L19:L21) = 25,000 + 114,861.312 + 4,500 = 144,361.312, against a 2024 grant of 782,479.712 in the source and 900,479.712 in this tab's own 'Total Budget' (T14, which adds the 2023 study costs). The same holds for M22:P22, and Q22 (1,148,834.388) is therefore not the grant total either, although it sits under 'Total - Grant Period'. The calculation that uses the row is right for what the row actually holds: Q24 =SUM(Q9,Q17,Q22) adds the country and programme management totals back and gives 5,564,580.988, the same as G26 and Y14. So no number is wrong; the label describes a different quantity, and a reader looking along row 22 sees a 'Grant Total' of $144,361 for 2024 and $1,148,834 for the period. Only K22 (=SUM(K19,K21), the 2023 study costs with their overhead) is in fact that year's grant total, per the note on K4. Alternative considered: that the formulas are the slip and each year should add rows 9 and 17; but then Q24 would count them twice, and Q24 agrees with the two other grant totals in the tab, so the formulas are as intended.",
+  "impact": {
+    "size": "none",
+    "basis": "Label only. Q22 is read by Q24 alone, and Q24 (5,564,580.988) equals G26 and Y14, so the formulas are right for what the row holds; renaming J22 changes no number. Row 22 and Q24 are not read by the main model (it reads Y6, Y8, Y10 and Y15)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
