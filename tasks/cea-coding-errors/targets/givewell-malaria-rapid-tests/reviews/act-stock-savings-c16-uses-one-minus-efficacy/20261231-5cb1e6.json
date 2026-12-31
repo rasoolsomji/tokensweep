@@ -1,0 +1,33 @@
+{
+  "finding": "act-stock-savings-c16-uses-one-minus-efficacy",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: the launch message for this cycle gave me the finding's title. I came to the cell from the other side, auditing Simple BOTEC and following its four readers in 'ACT stock savings' (C14, C15, C19, C22). C15 reads Simple BOTEC!D9, the 84% that Simple BOTEC!D11 multiplies by to get deaths averted among newly treated malaria cases; C16 takes the same figure and multiplies by one minus it. Arithmetic: people who would otherwise go untreated (C12) times the untreated fatality rate (C14) gives the deaths that would occur without treatment; times the efficacy gives the deaths treatment prevents; times (100%-C15) gives the deaths that occur despite treatment, which is what C16 computes under the label 'Deaths averted'. Refutation attempts: (a) that C15 is a relative risk, so that one minus it is the reduction: no, its label is 'Efficacy of treatment', it is read from the cell Main labels 'Estimated effectiveness of ACTs', and approach 2 on the same tab (C42 =C31*C35*C38*C39) and Main rows 82 to 87 multiply by the same 84% directly; (b) that the factor is a deliberate discount: the three discounts of approach 1 are typed and labelled in C9:C11, and a discount would not be tied to the drug's efficacy in reverse; (c) the limiting case: with the efficacy set to 100% in Main, approach 1 gives zero deaths averted while approach 2 rises, so the two approaches on one tab move in opposite directions for the same input. I could find no note on the tab. One caution for whoever acts on this, which does not change the verdict: with the correction approach 1 implies an adjustment of +79% against approach 2's +5%, a gap the authors might have wanted to reconsider had they seen it, so the corrected Main!C2 of 17.5 should be read as what the formulas give with the slip removed, not as what the authors would have published.",
+  "impact_check": "recalc.py, my own run. 'ACT stock savings'!C16 set to =C12*C14*C15: C16 82.87876095 -> 435.113495, C24 0.1496460531 -> 0.7856417787, Main!C153 0.09786172196 -> 0.4158595848, Main!C2 13.54545547 -> 17.46892398 (+29%), Simple BOTEC!C19 13.63073897 -> 17.57891001 (+29%), Sensitivity analyses!F3 13.24492409 -> 17.08134307 (+29%); Main!C120 unchanged at 1520.316849. As written with Main!C40 = 1 and Main!C54 = 1: 'ACT stock savings'!C16 -> 0 and C24 -> 0, while C42 116.5515917 -> 138.7518949.",
+  "evidence": [
+    {
+      "cell": "ACT stock savings!C15",
+      "formula": "='Simple BOTEC'!D9"
+    },
+    {
+      "cell": "ACT stock savings!C16",
+      "formula": "=C12*C14*(100%-C15)"
+    },
+    {
+      "cell": "Simple BOTEC!D9",
+      "formula": "=Main!C40"
+    },
+    {
+      "cell": "Simple BOTEC!D11",
+      "formula": "=C4*D8*D9*D10"
+    },
+    {
+      "cell": "ACT stock savings!C42",
+      "formula": "=C31*C35*C38*C39"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

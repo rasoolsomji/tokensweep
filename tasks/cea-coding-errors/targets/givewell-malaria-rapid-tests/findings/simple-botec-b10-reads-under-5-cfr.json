@@ -1,0 +1,97 @@
+{
+  "id": "simple-botec-b10-reads-under-5-cfr",
+  "snapshot": "12a05689a1e8",
+  "unit": "simple-botec-r0001-r0019",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Simple BOTEC!B10"
+  ],
+  "claim": "Simple BOTEC!B10, the case fatality rate applied to all non-malaria cases reached, reads only the under-5 rate (Main!C95), while the cell beside it for malaria cases (D10) takes the case-weighted average of the under-5 and over-5 rates; the over-5 rate Main!C96, which covers 87% of the non-malaria cases, never reaches the restated result.",
+  "evidence": [
+    {
+      "cell": "Simple BOTEC!B7",
+      "value": "For non-malaria cases..."
+    },
+    {
+      "cell": "Simple BOTEC!A10",
+      "value": "Case fatality rate"
+    },
+    {
+      "cell": "Simple BOTEC!B10",
+      "formula": "=Main!C95"
+    },
+    {
+      "cell": "Simple BOTEC!D10",
+      "formula": "=AVERAGE.WEIGHTED(Main!C78:C79,Main!C29:C30)"
+    },
+    {
+      "cell": "Simple BOTEC!B11",
+      "formula": "=C5*B8*B9*B10"
+    },
+    {
+      "cell": "Simple BOTEC!C5",
+      "formula": "=C2-C4"
+    },
+    {
+      "cell": "Main!A95",
+      "value": "CFR among under 5s"
+    },
+    {
+      "cell": "Main!C95",
+      "value": 0.0025
+    },
+    {
+      "cell": "Main!A96",
+      "value": "CFR among over 5s"
+    },
+    {
+      "cell": "Main!C96",
+      "value": 0.0025
+    },
+    {
+      "cell": "Main!C99",
+      "formula": "=C33*C95*C43*C44"
+    },
+    {
+      "cell": "Main!C100",
+      "formula": "=C34*C96*C43*C44"
+    },
+    {
+      "cell": "Main!C33",
+      "value": 226987.5699
+    },
+    {
+      "cell": "Main!C34",
+      "value": 1552732.819
+    },
+    {
+      "cell": "Sensitivity analyses!K2",
+      "value": "Lower non-malaria CFR"
+    },
+    {
+      "cell": "Sensitivity analyses!K92",
+      "value": 0.001
+    },
+    {
+      "cell": "Sensitivity analyses!L92",
+      "value": 0.02
+    }
+  ],
+  "expected": "B10 should be the average of Main!C95 and Main!C96 weighted by the true non-malaria cases in each age group (Main!C33 and C34), built the way D10 is built for malaria, so that B11 equals Main!C107 + Main!C108 whatever the two rates are.",
+  "proposed_fix": [
+    {
+      "cell": "Simple BOTEC!B10",
+      "formula": "=AVERAGE.WEIGHTED(Main!C95:C96,Main!C33:C34)"
+    }
+  ],
+  "explanation": "Row 10 of Simple BOTEC is 'Case fatality rate', with column B for non-malaria cases and column D for malaria cases. Row 11 multiplies each by all the cases of its kind in both age groups (B11 uses C5, every non-malaria case reached; D11 uses C4, every malaria case reached). Main keeps a separate rate for each age group in both blocks: untreated malaria CFR in C78 (under 5) and C79 (over 5), non-malaria CFR in C95 (under 5) and C96 (over 5), each multiplied by its own age group's cases (C99 =C33*C95*..., C100 =C34*C96*...). D10 collapses the malaria pair correctly, as a weighted average over the two age groups' cases, and carries a note saying so ('Weighted average CFR based on u5 and o5 cases and CFRs'). B10 does not collapse the non-malaria pair: it takes the under-5 cell alone. The under-5 group is 226,988 of the 1,779,720 non-malaria cases (12.8%), so the rate of the smaller group stands in for everyone and Main!C96 is read by nothing on this tab. Nothing differs today because both rates are typed as 0.25%: B11 is 129.0297282, equal to Main!C107 + C108. But the two cells are separate inputs that the authors expect to differ: the note on Main!C95 and C96 says 'We also think that the under-5 and over-5 CFRs would be different but haven't attempted to estimate the differences here', and the workbook's own scenarios 'Lower non-malaria CFR' and 'Higher non-malaria CFR' (Sensitivity analyses columns K and L) change the over-5 rate alone, to 0.1% and 2%. Typing either of those into Main!C96 moves Main!C2 and leaves B10, B11 and Simple BOTEC!C14 (total deaths averted) and C15 (cost per death) where they were; C16 reads Main's totals directly, so the restated result even moves the opposite way to the model's. Innocent explanation considered: that the short version deliberately holds one value, as it does for treatment efficacy (B9 and D9 read the counterfactual block's copy of a figure that Main types once per scenario block). That case differs: those are two copies of one quantity, changed together in the Sensitivity tab's column U, whereas C95 and C96 are two age groups' rates, and the neighbouring cell D10 shows how the tab handles an age-specific pair. With the weighted average in B10 and the two fixes already on file for C17 and C19, Simple BOTEC!C19 equals Main!C2 to every digit under a joint change of fourteen inputs (costs, age mix, prevalence adjustment, treatment rates, both efficacies in both blocks, a malaria CFR, the over-5 non-malaria CFR, the cash benchmark, leverage): both give 19.16460998.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. As the workbook stands B10 = 0.0025 with or without the fix and nothing changes. Main!C96 = 0.001 (the workbook's own 'Lower non-malaria CFR' value), as written: Main!C2 13.54545547 -> 12.40540187 (-8.42%), Main!C120 1520.316849 -> 1731.484071, Main!C123 16.46297893 -> 14.71270436, while Simple BOTEC!B10 stays 0.0025, C14 stays 553.8319203, C15 stays 1520.316849, C17 goes 16.46297893 -> 16.75625266 and C19 13.63073897 -> 14.21742736 (+4.3%, the wrong direction). Same input with B10 = AVERAGE.WEIGHTED(Main!C95:C96,Main!C33:C34): B10 -> 0.001191311712, B11 129.0297282 -> 61.48585056, C14 -> 486.2880427, C17 -> 14.71270436 (equal to Main!C123), C19 -> 12.48350748 (-8.42%, like Main). Main!C96 = 0.02 (the 'Higher' value), as written: Main!C2 -> 27.0822392 (+99.9%), Simple BOTEC!C19 -> 11.24828647 (-17.5%); with the fix C15 -> 627.4947827 (equal to Main!C120) and C19 -> 27.2527516 (+99.9%). Main!C95 = 0.005, as written: Main!C2 +3.39%, Simple BOTEC!C19 +23.8% (the under-5 rate applied to all ages); with the fix C19 +3.39%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

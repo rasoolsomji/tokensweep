@@ -1,0 +1,29 @@
+{
+  "finding": "simple-botec-c19-leverage-and-funging-compounded",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: I audited the unit simple-botec-r0001-r0019 row by row without opening the record, but the launch message for this cycle gave me the finding's title, so I knew what it claimed before I reached row 19. On my own evidence: I set C19's formula beside Main!C155 term by term. C17 equals Main!C123 (16.46297893 in both), the six adjustment cells are the same six, and the only difference is (1+Main!C151)*(1+Main!C152) against (1+SUM(C151:C152)). I then changed inputs that both results should follow and compared the percentage moves: a cost, a malaria CFR and the efficacies moved both alike, but leverage or funging did not (leverage -20%: Main!C2 -21.2%, Simple BOTEC!C19 -17.5%), which isolates row 19 as the row responsible for today's 0.63% gap. Refutation attempts: nothing on the tab says the short version is meant to differ; the formula is no simpler than Main's; and every other place in the workbook that combines the two (Main!C155, 'GW adjustments'!B30, Sensitivity analyses row 150) adds them. With the proposed formula, and the cash benchmark and non-malaria CFR cells linked as in the findings on C17 and B10, C19 equals Main!C2 to every digit under a joint change of fourteen inputs (19.16460998 in both). Category, fix and size are right.",
+  "impact_check": "recalc.py, my own runs. Simple BOTEC!C19 set to =C17*(1+Main!C148)*(1+Main!C149)*(1+Main!C150)*(1+Main!C151+Main!C152)*(1+Main!C153): C19 13.63073897 -> 13.54545547 (-0.626%), equal to Main!C2; C17 and Main!C2 unchanged. 'GW adjustments'!B29 (funging) = -0.4 as written: Main!C2 -> 9.628802119, Simple BOTEC!C19 -> 9.8316728 (2.1% apart); with the fix C19 -> 9.628802119. 'GW adjustments'!B28 (leverage) = -0.2 as written: Main!C2 -> 10.67397257, C19 -> 11.24210574; with the fix 10.67397257.",
+  "evidence": [
+    {
+      "cell": "Simple BOTEC!C19",
+      "formula": "=C17*(1+Main!C148)*(1+Main!C149)*(1+Main!C150)*(1+Main!C151)*(1+Main!C152)*(1+Main!C153)"
+    },
+    {
+      "cell": "Main!C155",
+      "formula": "=C123*(1+C148)*(1+C149)*(1+C150)*(1+SUM(C151:C152))*(1+C153)"
+    },
+    {
+      "cell": "Simple BOTEC!C19",
+      "value": 13.63073897
+    },
+    {
+      "cell": "Main!C155",
+      "value": 13.54545547
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

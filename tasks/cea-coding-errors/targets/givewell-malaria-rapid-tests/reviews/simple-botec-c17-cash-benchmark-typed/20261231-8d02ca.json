@@ -1,0 +1,37 @@
+{
+  "finding": "simple-botec-c17-cash-benchmark-typed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: the launch message for this cycle gave me the finding's title, and the target's README says the tab types its grant size, overhead rate and cash benchmark again. On my own evidence, before opening the record: the mechanical lead for row 17 shows the literal 0.0033545 in =C14*C16/C1/0.0033545, Main!C122 holds the same number as the model's input, and when I changed Main!C122 to 0.003 the model's result moved 11.8% while Simple BOTEC!C17 and C19 did not move at all. For the grant size, C1 is typed 842000 beside Main!C4 = 842000; changing Main!C4 leaves Simple BOTEC!C2 (people reached), C4, C5, B11, D11 and C14 (deaths averted) at the old scale while Main!C10 and the deaths in Main move, though C15, C17 and C19 are ratios and stay right. I checked the two 'ACT stock savings' cells the record adds (C21 and C55) while following what reads this tab: both hold the literal, and both feed only cells that nothing reads (C21 into C23, C55 into C56), since Main!C153 takes C24 and C57, which do not use the benchmark. So the record's description of them is accurate and its 'latent' is the right size. Refutation attempts: a one-page summary might be meant to stand alone with its own inputs, but this one takes every other figure from Main by reference, 'ACT stock savings'!D55 says 'From Main CEA' over a typed value, and the Sensitivity tab links the same input (F118 =Main!$C122). I agree with leaving out the 1.08 in Simple BOTEC!C2: Main has the overhead rate only as a literal inside Main!C5, so there is no cell for C2 to read short of reading Main!C10 or Main!C5 outright. One remark on scope: the record joins two inputs (benchmark and grant size) in one finding; they are the same kind of slip in the same restatement, so I would not split them.",
+  "impact_check": "recalc.py, my own runs. Main!C122 = 0.003 as written: Main!C2 13.54545547 -> 15.14607679 (+11.8%); Simple BOTEC!C17 (16.46297893), C19 (13.63073897), 'ACT stock savings'!C21 (2.463619819) and C56 (0.7585711145) unchanged; 'ACT stock savings'!C24 and C57 unchanged, as they should be. Same input with C17, 'ACT stock savings'!C21 and C55 reading Main!C122: Simple BOTEC!C17 -> 18.40835427, C19 -> 15.24143796, 'ACT stock savings'!C21 -> 2.754737561, C56 -> 0.8482089345, each +11.8%. Main!C4 = 1000000 as written: Main!C10 2607456.955 -> 3096742.227, Simple BOTEC!C2 stays 2607456.955 and C14 stays 553.8319203; with Simple BOTEC!C1 =Main!C4, C2 -> 3096742.227 and C14 -> 657.7576251. Main!C2, Main!C120, Simple BOTEC!C15 and C19 do not depend on the grant size.",
+  "evidence": [
+    {
+      "cell": "Simple BOTEC!C17",
+      "formula": "=C14*C16/C1/0.0033545"
+    },
+    {
+      "cell": "Main!C122",
+      "value": 0.0033545
+    },
+    {
+      "cell": "Simple BOTEC!C1",
+      "value": 842000
+    },
+    {
+      "cell": "Main!C4",
+      "value": 842000
+    },
+    {
+      "cell": "ACT stock savings!C56",
+      "formula": "=C54/C55"
+    },
+    {
+      "cell": "ACT stock savings!C57",
+      "formula": "=sum(C52:C53)/sum(Main!C118:C119)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
