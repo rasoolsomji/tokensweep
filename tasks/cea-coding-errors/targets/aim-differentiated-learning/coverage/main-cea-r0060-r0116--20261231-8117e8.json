@@ -1,0 +1,65 @@
+{
+  "unit": "main-cea-r0060-r0116",
+  "snapshot": "9fdab1602390",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and rows 5 to 59 above it for the inputs it reads. Traced every column B formula reference by reference with trace.py and recomputed each by hand: B62 (0.1 x 0.22995), B64, B65 (log2(1.022995) x 1.95 = 0.06396), B71 (an annuity of 45 payments at 4%, first payment undiscounted, moved back 9 years: 0.06396 x 21.02 x 0.6925 = 0.9309), B83, B87, B89 to B91, B93, B103 to B105, B108 and B109. Checked that the discount for the delay and for the working life is applied once (in B71 only; the timing section discounts the stream of yearly cohorts at B147 and reads B75 without touching B69 or B70), that the conversion to DALYs in B44 reaches no result in a model whose output is consumption doublings, and that the resource-sharing multiplier is applied once (B65). Followed B75 and B83 to their readers (rows 89, 153, 154, 157, 164, 166) and B98 to B102 to theirs (rows 105, 109, 128 to 168, 177, 210, 214, 216, 245, 246, 267): each takes the cell its label names. B81: the lookup lands on the Philippines row of Country data; column F there holds one formula in all 198 rows (=10^E * 7/10), and whence.py matches E145 and D145 to the publisher's geographic assessment (sources/1ufzA6eJHr, Data Population!D142 and Data GDPcapita!D142). Compared B71 and B109 with the same template rows of aim-kangaroo-care and aim-smallholder-loans. recalc.py runs: B49 = 0.4 gives B270 = 11.60137859, the pasted Country data!C145 to every digit; B98 = 0.5 with B102 = 0.02 moves rows 103 to 105, 108 and 109 as their labels say; B4 = India changes B81 and B83 and leaves the typed fertility unchanged, as the README says. Tested the lead left for B81:B83 (below). Then pulled, ran unit.py --leads and pick.py --existing: nothing is filed on these rows.",
+  "not_checked": "The typed judgement inputs (45 working years, 9 years' delay, 10% of schools, probability of success, fertility of 1.9) beyond their own descriptions and notes. Whether the Pratham cost per learner and the Angrist and Meager effect size each describe one programme or one year: neither paper is in the repository, so the same-basis question was tested only against what the workbook says. Columns I to L (the optional uncertainty section) beyond reading the formulas; the README says it was never run.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B81:B83",
+      "suspicion": "Lead left by another agent, and the question I was asked to test: reach is 10% of the whole stock of children aged 8 to 14 every year (Country data!F is seven of the ten cohorts aged 5 to 14), so a child in a reached school is counted in up to seven successive years, each time at the full cost per learner (B39) and each time credited with the full 0.23 SD and its lifetime income effect (B75). Are cost and effect on the same basis?",
+      "why_dismissed": "As far as the workbook says, yes: the cost is described as Pratham's 'stated cost per learner' and the effect as the meta-analytic effect of a TaRL programme, both per learner per round of the programme, and rows 87 and 89 multiply both by the same count. Counting a child once per year therefore repeats cost and benefit together and assumes that each further year of TaRL adds as much learning as the first; that is an unstated modelling assumption, not a slip I can demonstrate. It hardly matters to the result: with one cohort a year instead (B82 = 0.1/7), B270 goes from 44.90 to 45.97 (+2.38%), all of it from fixed costs becoming 2.7% of the total instead of 0.4%. Left for a person: the label on A62 says '(for a child that starts in year 1)', which reads like a remnant of a version in which the gain depended on when a child started, and nothing in the workbook says whether seven years of repeated gains were intended."
+    },
+    {
+      "cells": "Main CEA!B70",
+      "suspicion": "The delay before earnings begin is 9 years, described as 'intervention at age 9 and enter labour force around 18', but the children counted in reach are aged 8 to 14, whose mean age of 11 would give a delay of 7.",
+      "why_dismissed": "A judgement, and its own description says it needs looking into. With 7 years B71 rises 8.5% and B270 goes from 44.90 to 41.38 (-7.84%). Recorded for a person; not a mechanical slip."
+    },
+    {
+      "cells": "Main CEA!B69",
+      "suspicion": "45 years of impact against the template's 'Suggest: 1-40'.",
+      "why_dismissed": "The description states the choice (a 45-year working career). A parameter value."
+    },
+    {
+      "cells": "Main CEA!K67",
+      "suspicion": "Mechanical lead: in the uncertainty column K67 is =K49 (the income gain per SD, 0.1) where B67 is =B65 (consumption doublings per person per year, 0.064); K62:K65 are empty, so the uncertainty column skips the effect size, the resource-sharing multiplier and the conversion to doublings. The note on I8 says column K should match the formulas in column B.",
+      "why_dismissed": "True, but the column is an unfilled optional section: K75, K82 and everything after them are #REF!, the Uncertainty tab was never run (README), and no result can read it. Fixing K67 alone would change nothing; I judged it untidy, not a finding."
+    },
+    {
+      "cells": "Main CEA!B63:B64",
+      "suspicion": "Fertility is typed for the Philippines (1.9) although the country in B4 can be changed, and the workbook's own fertility tab (2.725 for the Philippines in 2022) feeds nothing.",
+      "why_dismissed": "The reviewer note on F63 says so and asks future users to update it; 1.9 is described as a rough projection of future fertility, not the 2022 figure. Acknowledged in the workbook, so not reportable."
+    },
+    {
+      "cells": "Main CEA!B65",
+      "suspicion": "The multiplier for resource sharing is applied outside the logarithm, so a 2.3% gain for one earner is treated as 1.95 person-doublings of log2(1.023) and not as 3.9 people each gaining half of it.",
+      "why_dismissed": "The two agree to first order (0.06396 against 0.0643) and the form follows GiveWell's resource-sharing multiplier; the reviewer note on F64 explains the choice of denominator. A modelling convention."
+    },
+    {
+      "cells": "Main CEA!A75, Main CEA!C75",
+      "suspicion": "Mechanical lead: row 75 is labelled 'impact per person per year' with unit 'Consumption doublings/person/year' but holds the present value of a lifetime of income gains per learner.",
+      "why_dismissed": "Template wording that is the same in every model on this template; the 'per year' refers to the year of delivery that the timeline multiplies by. An imprecise unit tag."
+    },
+    {
+      "cells": "Main CEA!B109",
+      "suspicion": "R2 divides by one minus the chance the change happens anyway within B99 years, where B99 is the year an unsuccessful charity stops.",
+      "why_dismissed": "The template's formula for an interim figure; only the unread B108 reads it, and B102 is 0 here. The sister models use the same construction with further terms."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Country data!C6:C203",
+      "note": "The pasted results in column C reproduce exactly with Main CEA!B49 = 0.4 (recalc.py gives 11.60137859 for the Philippines, equal to C145 to every digit), while the model is published with B49 = 0.1 and the description on D49 gives the range of the cited estimate as 10 to 45%. The README treats the mismatch as known; whoever audits Country data may want to note that the pasted column was run at 40%, not at the 45% the description names as the top of the range (at 0.45 the Philippines result would be about 10.4)."
+    },
+    {
+      "cells": "Main CEA!B144:B147",
+      "note": "Read while checking that discounting is applied once, not audited: the effective discount rate for the stream of yearly cohorts is B45 + B102 - (B144 + B145). The growth terms were not examined; they belong to the unit holding rows 117 to 160."
+    }
+  ],
+  "feedback": "A unit like this one is mostly the shared template's fixed rows; the model-specific content was three inputs and a lookup. The lead shown by unit.py --leads was the full text this time. A choice the instructions left to me: I did not file the K67 mismatch in the unfilled uncertainty column, on the ground that the README says the section was never run and every cell after it is #REF!; if maintainers want such cells filed, the dismissed lead has what is needed.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
