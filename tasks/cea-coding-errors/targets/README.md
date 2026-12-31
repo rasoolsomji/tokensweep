@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 954 of 1392 |
+| Units audited at least once | 956 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 868 |
+| Findings | 875 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 230 |
+| Unreviewed | 237 |
 
 ## Models
 
@@ -70,7 +70,7 @@ Cost-effectiveness models.
 | [`aim-sugary-drinks-tax`](aim-sugary-drinks-tax/README.md) | Ambitious Impact, "2025 - W - #1 SSB taxation CEA" (taxes on sugar-sweetened beverages) | 2 | 5 of 5 | 0 of 5 | 1 | 0 of 1 |
 | [`aim-tobacco-tax`](aim-tobacco-tax/README.md) | Ambitious Impact, Tobacco taxation CEA (2022) | 2 | 1 of 12 | 0 of 12 | 3 | 0 of 3 |
 | [`aim-violence-against-women`](aim-violence-against-women/README.md) | Ambitious Impact, VAWG CEA (January 2023) | 2 | 5 of 5 | 0 of 5 | 2 | 0 of 2 |
-| [`aim-womens-groups`](aim-womens-groups/README.md) | Ambitious Impact, 2023 SDG+ - Participatory learning and action PLA-MLH - CEA | 2 | 1 of 42 | 0 of 42 | 2 | 0 of 2 |
+| [`aim-womens-groups`](aim-womens-groups/README.md) | Ambitious Impact, 2023 SDG+ - Participatory learning and action PLA-MLH - CEA | 2 | 2 of 42 | 0 of 42 | 4 | 0 of 4 |
 | [`founders-pledge-climate-impact`](founders-pledge-climate-impact/README.md) | Founders Pledge, Impact over time (climate philanthropy, January 2021) | 2 | 7 of 7 | 0 of 7 | 2 | 0 of 2 |
 | [`founders-pledge-education-income-effects`](founders-pledge-education-income-effects/README.md) | Founders Pledge, Income Effects of Education Interventions: Shared (November 2023) | 2 | 3 of 3 | 0 of 3 | 0 | 0 of 0 |
 | [`founders-pledge-growth-wellbeing`](founders-pledge-growth-wellbeing/README.md) | Founders Pledge, Easterlin Income Doubling Calculation (August 2024) | 2 | 3 of 3 | 0 of 3 | 1 | 0 of 1 |
@@ -80,7 +80,7 @@ Cost-effectiveness models.
 | [`founders-pledge-violence-against-women`](founders-pledge-violence-against-women/README.md) | Founders Pledge, BOTEC: VAWG impacts (August 2024) | 2 | 7 of 7 | 0 of 7 | 4 | 0 of 4 |
 | [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
 | [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 6 of 22 | 0 of 22 | 11 | 0 of 11 |
-| [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 1 of 20 | 0 of 20 | 1 | 0 of 1 |
+| [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 2 of 20 | 0 of 20 | 6 | 0 of 6 |
 | [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 4 of 34 | 0 of 34 | 6 | 0 of 6 |
 | [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 8 of 34 | 0 of 34 | 13 | 0 of 13 |
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 3 of 12 | 0 of 12 | 8 | 0 of 8 |
