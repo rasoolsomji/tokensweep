@@ -1,0 +1,86 @@
+{
+  "id": "uduma-costs-g38-says-households-means-people",
+  "snapshot": "7bc238f20dda",
+  "unit": "uduma-costs-r0001-r0040",
+  "category": "label-mismatch",
+  "cells": [
+    "Uduma costs!G38"
+  ],
+  "claim": "The text in G38, which gives the reason for the 15% overreporting adjustment in B38, says Evidence Action's dispensers serve '119 to 260' households each, but 119 to 260 is the number of people per dispenser in the row the cell's own note cites; households per dispenser there are 23 to 45.",
+  "evidence": [
+    {
+      "cell": "Uduma costs!A38",
+      "value": "Adjustment to account for customer number overreporting"
+    },
+    {
+      "cell": "Uduma costs!B38",
+      "value": -0.15
+    },
+    {
+      "cell": "Uduma costs!G38",
+      "value": "This is a rough adjustment to account for our best guess that Uduma is more likely to overestimate the number of people reached by its water points than underestimate them. One factor informing this estimate is that Uduma's estimate of customers per handpump (400 on average) is significantly higher than Evidence Action's estimates of households served by each of the dispensers in its Dispensers for Safe Water Program (119 to 260, varying by country). We only put limited weight on this data because there may be differences in water infrastructure and the communities served in Uduma-managed locations, which are all in different countries to Evidence Action's programs."
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!A30",
+      "value": "Avg. No. of Housholds per Dispenser, 2019"
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!B30",
+      "value": 39.43
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!C30",
+      "value": 44.85
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!D30",
+      "value": 23.06
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!A32",
+      "value": "Average ppl per dispenser"
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!B32",
+      "formula": "=B29*B30"
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!B32",
+      "value": 181.378
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!C32",
+      "value": 260.13
+    },
+    {
+      "source": "1cCwtsgnz-",
+      "cell": "Costs!D32",
+      "value": 119.4508
+    }
+  ],
+  "expected": "G38 should say that Evidence Action estimates 119 to 260 people (users) per dispenser, not households, so that the comparison with Uduma's 400 customers per handpump is between like quantities.",
+  "proposed_fix": [
+    {
+      "cell": "Uduma costs!G38",
+      "value": "This is a rough adjustment to account for our best guess that Uduma is more likely to overestimate the number of people reached by its water points than underestimate them. One factor informing this estimate is that Uduma's estimate of customers per handpump (400 on average) is significantly higher than Evidence Action's estimates of people served by each of the dispensers in its Dispensers for Safe Water Program (119 to 260, varying by country). We only put limited weight on this data because there may be differences in water infrastructure and the communities served in Uduma-managed locations, which are all in different countries to Evidence Action's programs."
+    }
+  ],
+  "explanation": "Row 38 holds the adjustment for overreported customer numbers, -15% in B38, which rows 39 and 40 apply to the person-years that every cost per person is divided by. G38 justifies it by comparing Uduma's 400 customers per handpump with 'Evidence Action's estimates of households served by each of the dispensers in its Dispensers for Safe Water Program (119 to 260, varying by country)'. The note attached to G38 points at range A32:E32 of the tab with gid 1489192849 in GiveWell's Dispensers for Safe Water costs workbook, and calls the figures 'estimates of users per dispenser'. sources/README.md identifies that tab as 'Costs' of the snapshot in sources/1cCwtsgnz-. Row 32 there is 'Average ppl per dispenser': 181.378 for Malawi, 260.13 for Uganda and 119.4508 for Kenya, each the product of people per household (row 29) and households per dispenser (row 30). So 119 to 260 are people. Households per dispenser are row 30: 39.43, 44.85 and 23.06. The sentence only works with people: 400 customers is 'significantly higher' than 119 to 260 people, whereas 119 to 260 households of 4.6 to 5.8 people would be about 550 to 1,500 people per dispenser, more than Uduma's 400, and the argument for a downward adjustment would point the other way. I looked for a reading under which 'households' is right and found none: the figures, the cited range and the note's own word 'users' all agree on people. The numbers quoted and the adjustment itself are untouched by this; only the word in the text is wrong. Whether -15% is the right size is a judgement and not part of this finding.",
+  "impact": {
+    "size": "none",
+    "basis": "G38 is text; no formula reads it, and B38 (-0.15) is a typed judgement that does not depend on the wording. No number in the workbook changes when the word is corrected, so no recalc applies."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
