@@ -1,0 +1,41 @@
+{
+  "finding": "effect-size-mccts-c76-reads-high-coverage-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before reading the finding, while auditing rows 1 to 35 of 'Baseline vaccination coverage i' (unit baseline-vaccination-coverage-i-r0001-r0035) and listing every formula that reads row 35 of that tab. This is a repeat find by the model that wrote the finding, not a second family's confirmation. Row 35 holds the adjustment for higher coverage among those with a cell phone: 1 in column B (high coverage districts), 1.025 in column C (low coverage districts). It is read by 24 cells, the two baseline blocks of 'Effect size - mCCTs' (rows 74 to 79 and 98 to 103, columns B and C). In 23 of them the column of the reference to row 35 matches the cell's own column. The exception is C76, which reads C6, C9 and C12 for the coverage but B$35 for the adjustment, so the Penta-2 baseline for low coverage districts stays at the unadjusted 0.545392, while C100, the same quantity in the next benchmark, holds 0.5590268. I looked for an innocent reading and found none: there is no note on C76 or its row, the note on A73 only points to the baseline tab, the note on A35 of the baseline tab describes one adjustment for all visits, Penta-1 and Penta-3 on either side of the cell are adjusted, and the two benchmark blocks are otherwise cell-for-cell identical. The 2021 model in sources/ has the same adjustment row (B35 = 1, C35 = 1.025) but its effect sizes are typed, so it cannot show an earlier form of the formula. The category, the fix and the size are right as filed. C76 is also what C53 and C124 read, so the slip reaches the best-guess baseline, benchmark 3 and Costs!C13, as the finding says.",
+  "impact_check": "recalc.py with 'Effect size - mCCTs'!C76 set to the same formula ending in 'Baseline vaccination coverage i'!C$35: 'Effect size - mCCTs'!C76 0.545392 -> 0.5590268 (+2.5%); 'Effect size - mCCTs'!C60 0.07679188152 -> 0.0764055084 (-0.503%); 'Effect size - mCCTs'!C67 0.6221838815 -> 0.6354323084 (+2.13%); 'Effect size - mCCTs'!C3 0.09702022412 -> 0.09690963722 (-0.114%); 'CEA Main'!C68 9.264793619 -> 9.248989182 (-0.171%); 'CEA Main'!C88 4461.8954 -> 4470.032886 (+0.182%); 'CEA Main'!C77 11.98477005 -> 11.96491748 (-0.166%). Small, as filed.",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!B$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!C$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "value": 0.545392
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "value": 0.5590268
+    },
+    {
+      "cell": "Baseline vaccination coverage i!B35",
+      "value": 1
+    },
+    {
+      "cell": "Baseline vaccination coverage i!C35",
+      "value": 1.025
+    },
+    {
+      "cell": "Effect size - mCCTs!C124",
+      "formula": "=C76"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
