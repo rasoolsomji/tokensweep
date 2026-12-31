@@ -1,0 +1,50 @@
+{
+  "unit": "baseline-vaccination-coverage-i-r0001-r0035",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Every formula row of the unit, reference by reference with trace.py --brief: row 1 (headers from 'CEA Main'!A1:C1); rows 4 to 17 (all infants: BCG, PCV1 to PCV3, MCV1 and MCV2 read rows 45 to 50 of their own column; DTP, HiB and Rota rows copy the PCV row of the same dose); rows 20 to 33 (the same layout on the ZM-enrolled rows 54 to 59). All 56 cells read the row and column their labels call for. The typed block behind them (rows 45 to 59) was compared with the cited IRD workbook (sources/1nQHNtfT0g, 'Summary_all'!B50:C55 and 'Summary_ZM enrolled'!B50:C55): the vaccine order and the high/low columns match, and each value matches after rounding. The two typed values in row 35 were run through whence.py and compared with the 2021 model (same 1 and 1.025, same note). Downstream, I listed every formula in the workbook that reads this tab (grep of the cells files) and read each: 'CEA Main'!C5; 'Effect size - ZM'!B36:C41 (ZM-enrolled rows, with the algebra of removing the SMS effect checked against the check cells F44:G48, which return the observed rates); 'Effect size - mCCTs'!B74:C79 and B98:C103 (all-infants rows times row 35), compared with each other by compare.py; and the 2021 comparison in rows 64 to 93 of this tab (row offsets checked). I followed the mCCTs baselines one step further (rows 51 to 56, 81 to 86, 105 to 110, 122 to 134) and 'CEA Main'!C5 into Costs rows 24 to 29 and 'CEA Main'!B19, and compared rows 24 to 29 of Costs with the same rows of the 2021 model. One slip came out of this, 'Effect size - mCCTs'!C76 reading B$35; it was already filed (effect-size-mccts-c76-reads-high-coverage-adjustment), so I wrote a review of it saying I found it independently and filed nothing new.",
+  "not_checked": "The rest of the two effect size tabs beyond the cells named above; column B of benchmark 4 in 'Effect size - mCCTs' (rows 146 to 151) looked odd in passing but a finding on that block is already filed and I did not examine it. The district rows of the IRD workbook (rows 7 to 36 of its two summary tabs) beyond a glance at the first dozen: the audit of rows 37 to 93 covered them. Whether 1.025 is a reasonable adjustment (a stated guess).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Baseline vaccination coverage i!B4:C17, Baseline vaccination coverage i!B20:C33, Effect size - mCCTs!B74:C79, Effect size - mCCTs!B98:C103",
+      "suspicion": "Lead left by the audit of rows 37 to 93: the cash transfer baselines read the all-infants block (rows 4 to 17) while 'Effect size - ZM' reads the ZM-enrolled block (rows 20 to 33), although transfers go to enrolled children with a phone number.",
+      "why_dismissed": "A stated choice, not a wrong block. The note on 'Effect size - ZM'!A35 gives the ZM-enrolled base as something done for that tab specifically ('We also only include those enrolled in ZM to estimate baseline coverage, assuming only those enrolled in ZM are likely to be affected by SMS reminders'), and row 35 of this tab exists only to move the all-infants rates to those with a phone for the cash transfer tab. An incentive can also bring in children who would otherwise never be enrolled, which a reminder cannot. The 2021 model has the same two blocks and the same row 35 but typed effect sizes, so it cannot show which block fed them. For a person, because the choice is worth a lot: with rows 74 to 79 and 98 to 103 of 'Effect size - mCCTs' reading rows 20 to 33 instead, recalc.py gives 'Effect size - mCCTs'!C3 0.09702022412 -> 0.08104588188 (-16.5%), 'CEA Main'!C68 9.264793619 -> 7.919053996 (-14.5%) and 'CEA Main'!C88 4461.8954 -> 5262.851282 (+18%)."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!B14:C15, Baseline vaccination coverage i!B30:C31",
+      "suspicion": "The Rota1 and Rota2 rows are read only by the 2021 comparison below; the effect size tabs average PCV, DTP and HiB and leave rotavirus out.",
+      "why_dismissed": "The four rows of each dose are copies of one PCV figure, so the average is the same with or without rotavirus. No number can change."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!A35",
+      "suspicion": "The label says 'adjustment for those without a cell phone' while the value (1.025) raises coverage to that of those who have one.",
+      "why_dismissed": "Loose wording that the note on the same cell clears up; the value and its use are consistent with the note."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!B35",
+      "suspicion": "The high coverage districts get no cell phone adjustment (1), although eligibility there also depends on a phone number.",
+      "why_dismissed": "Same in the 2021 model, and the cash transfer effect in that column is zero by design (incentive of 0), so the only reader that matters is the share of visits completed in Costs!B13, which is multiplied by a zero cost."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!A3, Baseline vaccination coverage i!A19",
+      "suspicion": "The headings promise a 'best guess of counterfactual coverage in the near future', but the rows are plain copies of the 2020 to 2022 rates, where the 2021 model blended two periods with a weight.",
+      "why_dismissed": "The blend in 2021 answered a temporary rise in one month's data (its note says so); using the newer two-year rates directly is a choice, and the headings were simply kept."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA Main!C5, Costs!B25:C25, Costs!B27:C27",
+      "note": "Lead left for me by the audit of rows 37 to 93, tested and not filed; three earlier audits also left it. One fact they did not have: in the 2021 model (sources/1VGE6PqqxZ) Costs!A25 was 'Percent of birth cohort that is eligible for mCCTs' (0.95 and 0.9) and Costs!B24 was all surviving infants in Sindh, so C5 multiplied a share of the birth cohort by rates on the same base. In this version rows 24 and 25 of Costs were rebuilt on infants enrolled in ZM (enrolment counts by group; 'Percent of infants enrolled in ZM that are eligible', 0.275 and 0.65), and row 27 now counts the eligible in each group directly, but C5 still starts from the birth cohort share in 'Baseline vaccination coverage i'!C37. C5 says 47.8% of eligible infants are in low coverage districts; Costs!C27/(B27+C27) says 45.7%. With C5 set to =Costs!C27/(Costs!B27+Costs!C27), recalc.py gives 'CEA Main'!C5 0.4783281224 -> 0.4568752288, Costs!B29 and C29 both 2.940486196 (now 2.824339887 and 3.078558767), 'CEA Main'!C68 9.264793619 -> 9.216252744 (-0.524%) and C88 4461.8954 -> 4483.727931 (+0.489%). I did not file because the note on C37 was updated to cite the 2023 workbook's population share, so the authors looked at this input and kept it, and I cannot show which of the two splits they would keep. A second family auditing 'CEA Main' rows 1 to 56 or Costs rows 1 to 39 may judge it differently."
+    },
+    {
+      "cells": "CEA Main!B19",
+      "note": "Not filed; outside my unit and I could not rule out the innocent reading. B19 is =(1-C19*C5)/(1-C5), and the note in D19 says the two values 'are set so that average (weighted by population) is 1 across districts'. C5 is the share of the eligible cohort (47.8% low coverage), not of the population (27.95%, 'Baseline vaccination coverage i'!C37). In 2021 the two were nearly equal (32.3% and 33.5%), because eligibility was about the same in both groups; now they are far apart, and with the population shares the average of B19 and C19 is 0.7205*0.8166+0.2795*1.2 = 0.924, not 1. With B19 set to =(1-C19*'Baseline vaccination coverage i'!C37)/(1-'Baseline vaccination coverage i'!C37), recalc.py gives B19 0.8166172481 -> 0.9224149896, 'CEA Main'!C68 9.264793619 -> 9.432816559 (+1.81%), C88 4461.8954 -> 4380.507482 (-1.82%) and C77 11.98477005 -> 12.18568556. The innocent reading is that 'population' means the modelled cohort of eligible infants and the adjustment is meant to be neutral over that cohort; the formula has read C5 since 2021. The mortality figure being adjusted (row 16) is a Sindh-wide average, which argues for the population share. Worth a second opinion from whoever next audits 'CEA Main' rows 1 to 56."
+    }
+  ],
+  "feedback": "Choices the instructions left to me, taken the cautious way: (1) the mixed base in 'CEA Main'!C5 and the weighting in 'CEA Main'!B19 are recorded as handoffs with their measured effects and not filed, since each has a reading under which the formula is intended; (2) the dismissed lead on the all-infants base of the cash transfer baselines is under leads_dismissed, not handoffs, because the question is which block of my rows is the right one to read and I examined it. This cycle has no picker reviews: the only review is the repeat find of a finding my own model wrote. Tool note: new.py does not recognise --help after its arguments and creates the record anyway (I used the file it created). A --readers option on trace.py that lists every cell in the workbook reading a given tab or range would have saved a grep over the cells files; that listing is where the one slip in this cycle showed up.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
