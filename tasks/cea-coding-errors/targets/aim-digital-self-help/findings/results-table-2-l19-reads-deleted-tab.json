@@ -1,0 +1,78 @@
+{
+  "id": "results-table-2-l19-reads-deleted-tab",
+  "snapshot": "4e8ac80051bb",
+  "unit": "adjustments-based-on-kaya-guide-r0001-r0044",
+  "category": "wrong-reference",
+  "cells": [
+    "Results Table 2!L19:L23",
+    "Results Table 2!G34:G38"
+  ],
+  "claim": "In the hidden report table, the column 'Completion Rates (all sessions)' (L19:L23) reads cells J4:J8 of a tab named 'Attrition Rates Discount from Kaya Guides Data', which the workbook does not have, so all five cells and the five that copy them (G34:G38) show #REF!; the tab that holds each trial's five-session completion rate in J4:J8, in the same order of trials, is 'Attrition Rates Discount from R'.",
+  "evidence": [
+    {
+      "cell": "Results Table 2!L18",
+      "value": "Completion Rates (all sessions)"
+    },
+    {
+      "cell": "Results Table 2!L19",
+      "formula": "='Attrition Rates Discount from Kaya Guides Data'!J4"
+    },
+    {
+      "cell": "Results Table 2!L19",
+      "value": "#REF!"
+    },
+    {
+      "cell": "Results Table 2!L23",
+      "formula": "='Attrition Rates Discount from Kaya Guides Data'!J8"
+    },
+    {
+      "cell": "Results Table 2!L23",
+      "value": "#REF!"
+    },
+    {
+      "cell": "Results Table 2!G34",
+      "formula": "=L19"
+    },
+    {
+      "cell": "Results Table 2!G34",
+      "value": "#REF!"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!A4",
+      "value": "Cuijpers et al. 2022a"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!J3",
+      "value": 5
+    },
+    {
+      "cell": "Attrition Rates Discount from R!J4",
+      "value": 0.322
+    },
+    {
+      "cell": "Attrition Rates Discount from R!A8",
+      "value": "Buchert et al. 2024"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!J8",
+      "formula": "=68/266"
+    }
+  ],
+  "expected": "L19:L23 should read the share of each trial's participants who completed all five sessions, 'Attrition Rates Discount from R'!J4:J8 (32.2%, 19%, 23.56%, 24.2%, 25.56%), and G34:G38 would then show the same figures.",
+  "proposed_fix": [
+    {
+      "cell": "Results Table 2!L19:L23",
+      "formula": "='Attrition Rates Discount from R'!J4"
+    }
+  ],
+  "explanation": "Came across this outside the unit, while looking for every cell that reads the trial and Kaya Guides completion figures the unit is built on. 'Results Table 2' is a hidden tab that lays out the study table for the report: rows 19 to 23 are the five trials (Cuijpers 2022a, Cuijpers 2022b, Heim 2021, Li 2024, Buchert 2024, through B19:B23 = B3:B7) and column L is headed 'Completion Rates (all sessions)'. Each cell in L19:L23 points at J4 to J8 of 'Attrition Rates Discount from Kaya Guides Data'. No tab of that name is in the workbook (its tabs are listed in snapshot/meta.json), so the stored result of each is #REF!, and G34:G38, which copy L19:L23 into the shorter table below, show #REF! as well. The workbook does have the figures the header names, at the same addresses: 'Attrition Rates Discount from R'!J4:J8 is the column for five sessions (J3 = 5; Step-by-Step has five sessions) with one row per trial in the same order (A4:A8), which suggests the tab was renamed or rebuilt and these references were left pointing at the old name. The only other tab on completion, 'Adjustments Based on Kaya Guide', has an empty column J and holds pooled figures, not one per trial. Looked for an innocent explanation: there is no note on these cells, the other columns of the same rows (K19:K23, H19:H23) resolve, and nothing in the table marks the column as dropped. Nothing reads these cells apart from G34:G38, and no visible tab reads 'Results Table 2'. The four '=#REF!' cells in the other hidden table ('Results Table'!D8:E8 and D16:E16) are a different matter, left in the coverage record, because their formulas no longer say what they read.",
+  "impact": {
+    "size": "small",
+    "basis": "Ten cells of a hidden table show an error today; none of them reaches an output cell, and I use 'small' in the sense of a stored result that is wrong today without reaching the headline results. recalc.py with L19:L23 set to ='Attrition Rates Discount from R'!J4 filled down: 'Results Table 2'!L19 #REF! -> 0.322, L20 #REF! -> 0.19, L21 #REF! -> 0.2356, L22 #REF! -> 0.242, L23 #REF! -> 0.2556390977, and G34:G38 take the same five values; Results!F17 97.25096175 -> 97.25096175 and Results!F20 25.45836695 -> 25.45836695 (no change)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
