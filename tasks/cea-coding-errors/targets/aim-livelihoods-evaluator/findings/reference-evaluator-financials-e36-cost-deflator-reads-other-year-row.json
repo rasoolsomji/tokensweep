@@ -1,0 +1,79 @@
+{
+  "id": "reference-evaluator-financials-e36-cost-deflator-reads-other-year-row",
+  "snapshot": "4a178bb48b39",
+  "unit": "reference-evaluator-financials-r0001-r0056",
+  "category": "wrong-reference",
+  "cells": [
+    "Reference Evaluator Financials!E36:T36",
+    "Reference Evaluator Financials!R40:U40",
+    "Reference Evaluator Financials!K44:U44"
+  ],
+  "claim": "The three rows that convert operating costs to 2023 dollars (36, 40 and 44) look up each year's deflator with the year in row 8, the year row of the money-moved block above, and not with row 33, the operating-cost block's own year row, which no formula reads.",
+  "evidence": [
+    {
+      "cell": "Reference Evaluator Financials!A8",
+      "value": "Money moved"
+    },
+    {
+      "cell": "Reference Evaluator Financials!A33",
+      "value": "Operating costs"
+    },
+    {
+      "cell": "Reference Evaluator Financials!E8",
+      "value": 2007
+    },
+    {
+      "cell": "Reference Evaluator Financials!E33",
+      "value": 2007
+    },
+    {
+      "cell": "Reference Evaluator Financials!F33",
+      "formula": "=E33+1"
+    },
+    {
+      "cell": "Reference Evaluator Financials!E11",
+      "formula": "=E10*_xlfn.xlookup(E$8,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!E36",
+      "formula": "=E35*_xlfn.xlookup(E$8,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!R40",
+      "formula": "=R39*_xlfn.xlookup(R$8,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!K44",
+      "formula": "=K43*_xlfn.xlookup(K$8,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!E36",
+      "value": 150096.9477
+    }
+  ],
+  "expected": "Rows 36, 40 and 44 should take the year from row 33, the year row that heads the operating-cost columns they convert, as rows 11, 15 and 19 take it from row 8.",
+  "proposed_fix": [
+    {
+      "cell": "Reference Evaluator Financials!E36:T36",
+      "formula": "=E35*_xlfn.xlookup(E$33,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!R40:U40",
+      "formula": "=R39*_xlfn.xlookup(R$33,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!K44:U44",
+      "formula": "=K43*_xlfn.xlookup(K$33,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    }
+  ],
+  "explanation": "The tab has two blocks on one layout. The money-moved block has its calendar years in row 8 (E8 typed 2007, then =E8+1 across) and converts each evaluator's figures to 2023 dollars in rows 11, 15 and 19 by looking the year in row 8 up in the 'US GDP deflator' tab. The operating-cost block, 25 rows lower, has its own year row, row 33 (E33 typed 2007, then =E33+1), and its conversion rows 36, 40 and 44 are the same formulas, but with the year reference still E$8, R$8 and K$8: the row part is anchored, so it did not move down when the block was copied. Row 33 is therefore a year row that nothing reads (apart from each cell reading its left neighbour), and the costs in rows 35, 39 and 43, which sit under row 33's years, are deflated by years taken from another block. Nothing is wrong today, because rows 8 and 33 are built identically and hold the same years; every stored value in rows 36, 40 and 44 is the one the correct reference would give. It would go wrong if the two blocks' year rows ever differed, for example if a year of cost data were added in front or the cost series were entered from a different starting year: the costs would keep the other block's deflators without any sign of it. I checked for an innocent reading: there is no note, and a single shared year row would not have been repeated as row 33 with its own typed start. Another agent left this as a lead for these rows without filing it; I found it on my own reading of the formulas before looking at leads, tested it, and am filing it because it is a reference to the wrong row that I am sure of, of the kind the task asks for even when both rows hold the same value. The size is marked latent with the caveat that the only input that separates the two rows is the typed start year of the cost block, which is closer to a layout constant than to a parameter.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (rows 36, 40 and 44 reading row 33): all sixteen cells of 'Reference Evaluator Financials'!E55:T55 unchanged. With E33 set to 2008 (the cost block's years shifted by one) and the workbook as it stands: T33 2022 -> 2023, but E36 stays 150096.9477, T36 stays 14676897 and E55 stays 91603.09801, so the costs keep the deflators of the money-moved block's years. Same input with the correction: E36 150096.9477 -> 147247.7639 (-1.9%), T36 14676897 -> 14166724 (-3.48%), E55 91603.09801 -> 89328.43009 (-2.48%). The mean row 55 feeds 'Main CEA'!B19:B23 and 'Main CEA - Alt Data'!B19:B34; no result changes today."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
