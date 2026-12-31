@@ -1,0 +1,82 @@
+{
+  "unit": "summary-r0001-r0011",
+  "snapshot": "66795ce5497b",
+  "completed": true,
+  "checked": "All 16 formula cells and all typed cells of Summary rows 1 to 11. C2:D7: traced each reference with trace.py --brief into its case tab and confirmed by label that C lands on that case's 'Charity cost per ... DALY averted (expected)' and D on 'Charity + gov cost per ... DALY averted (expected)', for the country named in column B (B1 of each tab). Then read all six case tabs in full, rows 1 to 70, and followed each of the twelve source cells back through the discounted cost and DALY cells (NPV ranges, discount rates, which row each takes), the five timeline rows (each pattern, the typed zeros, the probability cell each tab uses) and the annual DALYs averted formula into the inputs and into Calculations and the growth-rate lookups; compared the six tabs row by row by label. All six results are discounted, expected (probability of success applied once in the DALY chain), totals over 50 years, cost alone in C and cost plus government cost in D; the differences between tabs that I found are the ones filed earlier (government cost discount rate, annual DALYs in the with-speed-bumps 'total' cells) plus the findings below. I2:I7: checked the direction of the scaling (a fixed charity cost over DALYs proportional to population, so cost per DALY times population over 25 million), the $ anchor on J1 and that each row uses its own C and H. Rows 8, 9 and 11: ran whence.py on the typed values and compared them with B18:B19 of the linked tabs of the two country workbooks in sources/, and C11 with the results of the target aim-alcohol-tax. No Summary cell averages or totals across the six cases; the only combined figures are the typed rows 8 and 9, whose source tabs sum four (Egypt) and two (Brazil) cases' discounted costs and discounted DALYs cell by cell from the same rows, so costs and DALYs are on one basis there, apart from the Egypt workbook's mixed government discount rates noted under handoffs. Every correction was measured with recalc.py.",
+  "not_checked": "The populations in H2, H3, H6 and H7 have no source or note and match nothing in the workbook or in sources/ (whence.py: no match), so they were not checked against anything. Typed inputs of the case tabs (burden figures, income, GDP, probabilities) were read for plausibility and for agreement between the two Brazil tabs but not checked against their web sources; the four cited workbooks that are not public could not be consulted. Calculations and Future growth rates were read only where a case tab's DALY chain passes through them. The linked report was not read (not in the repository).",
+  "findings": [
+    "seat-belts-new-law-b18-rear-passengers-per-car",
+    "summary-d8-country-advocacy-totals-stale",
+    "seat-belts-improved-law-b66-income-over-total-benefit",
+    "drink-driving-improved-law-b21-deaths-omit-probability",
+    "child-restraints-new-law-b22-deaths-omit-correct-use"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Summary!C2:D7",
+      "suspicion": "Mechanical lead: the row labels here (policy names) do not match the labels of the cells read (cost per DALY).",
+      "why_dismissed": "The Summary lists cases in rows and the two measures in columns C and D; each reference lands on the measure its column header names, in the tab its row names. Checked all twelve."
+    },
+    {
+      "cells": "Summary!I2:I7",
+      "suspicion": "Handoff from the with-speed-bumps unit and mechanical lead: the adjustment to a population of 25 million exists for four of the six cases, and reads cells under other headers.",
+      "why_dismissed": "The formula is right for what the header says: the charity's cost is fixed and the DALYs scale with population, so cost per DALY in a country of 25 million is C*H/J1. It reads its own row's C and H and the anchored J1. Rows 4 and 5 (Sudan, Indonesia) have neither a population nor an adjusted figure; that is a gap, not a wrong number. Only the charity-only column is adjusted."
+    },
+    {
+      "cells": "Summary!H2:H7",
+      "suspicion": "Typed populations among formulas, with no source: 113,677,680 for Egypt, 128,964,903 for Mexico, 216,422,446 for Brazil.",
+      "why_dismissed": "Nothing in the workbook or sources/ holds a population to compare with. The two Brazil rows agree. The burden figures these scale are 2017 values and the populations look like later years, which is a choice of year, not a slip I can show."
+    },
+    {
+      "cells": "Summary!C8:C9",
+      "suspicion": "The two charity-only figures are typed as text ('$5.73', '$5.48'), not numbers.",
+      "why_dismissed": "They equal B18 of the linked tabs (5.7327 and 5.4775) and nothing reads them. Formatting only. The totals beside them are the stale-value finding."
+    },
+    {
+      "cells": "Summary!C11",
+      "suspicion": "Alcohol tax, 96 dollars per DALY, typed with no source; the publisher's alcohol tax model (target aim-alcohol-tax) gives 98.10 in CEA point estimate!B52 and 119.61 in CEA!B65.",
+      "why_dismissed": "The row cites nothing, so there is no stated source for it to disagree with; 96 is 2.1% below the point estimate and may come from an earlier run or from the report. Left for a person: it is not a current result of that workbook."
+    },
+    {
+      "cells": "Summary!C1:D1",
+      "suspicion": "The headers say 'per DALY equivalent' but the six rows are cost per health DALY, with no economic benefit counted.",
+      "why_dismissed": "The README already records this. Only the Egypt tab has DALY-equivalent versions (B66:B67, see the finding on them) and the Summary does not read them; pointing row 2 at them would make it differ from the other five rows."
+    },
+    {
+      "cells": "Summary!D2:D7",
+      "suspicion": "The six totals are not on one basis: government cost is discounted at the plain rate in rows 5 to 7 and at the rate plus the yearly chance of the law passing anyway in rows 2 to 4, while the DALYs under them use the higher rate in all six.",
+      "why_dismissed": "Already filed as speed-limits-improved-law-wi-b48-government-costs-discounted-two-ways; confirmed here from the six formulas (Seat belts - Improved law!B40, Seat belts - New law!B46, Child restraints - New law!B43 against Drink driving - Improved law!B42 and the two speed tabs' B43 and B48). Not refiled."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Child restraints - New law!B9:B11, Child restraints - New law!E36:AY36",
+      "note": "Tested the earlier suspicion that the full stock of child seats (B9 = registered vehicles x share x use x probability) is bought again in every one of the 47 years. The child restraint tabs of both country workbooks in sources/ (Egypt, Brazil) are built the same way, the label says 'Ongoing cost of child seat provision' and nothing in the workbook gives a seat's life, so it still cannot be shown to be unintended. For scale: seats are 2,622,970 of the 4,039,264 a year in B11; if they were bought once, in year 4 only (F36:AY36 = $B$7*$B$20), B43 would fall from 2,914,950 to 1,255,025 and Summary!D4 from 318.18 to 176.04 (-44.7%); Summary!C4 does not move. A person who knows the report should decide. (Both sister tabs also keep the typed 935132, described as vehicles registered in Sudan, for Egypt and for Brazil; that is in the sources, not in this workbook.)"
+    },
+    {
+      "cells": "Seat belts - New law!B16:B17, Calculations!B22:C23",
+      "note": "B17, 'Enforcement: Expected front seat-belt wearing rate' (=Calculations!C23, 75.6%), is read by nothing. The rear seat uses its counterpart: B21 = B22-B20, the enforcement-weighted rate less the current rate. The front seat instead uses B16 = Calculations!B37 (30 points) directly, so the enforcement weighting of rows 19 to 23 of Calculations never reaches the front-seat benefit; by the rear seat's method the increase would be B17-B15 = 26.6 points. It cannot simply be rewired, since Calculations!B22 is B15+B16 and the reference would be circular, and B17's note describes B22 (79%), not C23. I could not tell whether the front row was left unused on purpose."
+    },
+    {
+      "cells": "Seat belts - Improved law!B16",
+      "note": "Typed 0.54 with the note 'See calculations tab'; Calculations!C7, the weighted average it refers to, is 0.5425. The equivalent cells of the other tabs are references to Calculations. A rounded copy, typed the same way in the Egypt country workbook in sources/; as a reference it would move Summary!C2:D2 by -0.46% (16.878 -> 16.800, 89.696 -> 89.282). Not filed, as rounding of an entered value."
+    },
+    {
+      "cells": "Seat belts - New law!C18",
+      "note": "The note says '0.25 of every 1.3 are in a rear seat'; 0.25 is the Egypt figure (half of 0.5), and for 1.3 occupants it is 0.15. Covered in the finding on B18; mentioned here for whoever audits the row."
+    },
+    {
+      "cells": "Speed limit-Improved law (witho!B25, Seat belts - New law!B28, Future growth rates!AU26:AX26, Future growth rates!AU114:AX114",
+      "note": "Brazil and Mexico have identical pasted forecasts for 2023 to 2026 (2.1, 2, 2, 2), so both cases grow at 2.025%. The lookups are right (exact MATCH on the country name); whether the two pasted rows should be equal I could not check without the IMF table."
+    },
+    {
+      "cells": "Seat belts - Improved law!B40, Seat belts - Improved law!B41",
+      "note": "For the reviewer of the government-cost discounting finding: the Egypt country workbook in sources/ shows the same split (its seat belt tab adds B10 to the rate, its child restraint, speed and drink driving tabs do not) and its 'Egypt' tab adds the four cases' government costs together regardless; the Brazil country workbook uses the plain rate in both of its tabs. The typed totals in Summary!D8:D9 come from those sums."
+    }
+  ],
+  "feedback": "Two points were left for a person by the earlier audit of this target and I was asked to test them. I filed the B66:B67 one at medium confidence because the arithmetic leaves only one ratio that produces a cost per DALY equivalent, and left the child seat one as a handoff with figures because nothing in the workbook or its sister workbooks settles it. For numbers that are wrong today but feed no output cell I followed the earlier record and used 'small', saying so in each basis; a size for that case would still help. whence.py does not look at text cells, so a figure typed as text ('$5.73') has to be compared by hand. For a typed copy of a result of a linked workbook that no longer matches it, the instructions point two ways (a value that matches nothing may come from 'a source that has since been rebuilt', and stale-value is a category); I filed it as stale-value at medium confidence because the neighbouring typed figure from the same tab still matches, which shows the row was copied from these cells.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

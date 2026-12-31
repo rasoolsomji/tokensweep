@@ -1,0 +1,61 @@
+{
+  "id": "drink-driving-improved-law-b21-deaths-omit-probability",
+  "snapshot": "66795ce5497b",
+  "unit": "summary-r0001-r0011",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Drink driving - Improved law!B21"
+  ],
+  "claim": "Drink driving - Improved law!B21, 'Total annual deaths averted', leaves out the probability of success (B19) that the DALY row above it (B20) and the deaths-averted rows of the seat belt and speed limit tabs apply, so it shows 33.6 deaths where the expected figure matching B20 is 16.0.",
+  "evidence": [
+    {
+      "cell": "Drink driving - Improved law!B20",
+      "formula": "=B14*B16*B17*(1-B18)*B19"
+    },
+    {
+      "cell": "Drink driving - Improved law!B21",
+      "formula": "=B15*B16*B17*(1-B18)"
+    },
+    {
+      "cell": "Drink driving - Improved law!B21",
+      "value": 33.62305121
+    },
+    {
+      "cell": "Drink driving - Improved law!B19",
+      "value": 0.4762
+    },
+    {
+      "cell": "Seat belts - Improved law!B19",
+      "formula": "=B12*B13*B14*B15*B16*(1-B17)"
+    },
+    {
+      "cell": "Seat belts - New law!B25",
+      "formula": "=((B12*B13*B14*B16)+(B12*B18*B19*B21))*B23"
+    },
+    {
+      "cell": "Speed limit-Improved law (witho!B22",
+      "formula": "=B15*B19*B20"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B27",
+      "formula": "=B18*B24*B25"
+    }
+  ],
+  "expected": "The same factors as B20 applied to deaths: =B15*B16*B17*(1-B18)*B19.",
+  "proposed_fix": [
+    {
+      "cell": "Drink driving - Improved law!B21",
+      "formula": "=B15*B16*B17*(1-B18)*B19"
+    }
+  ],
+  "explanation": "Each case tab has a pair of rows, 'Total annual DALYs averted' and 'Total annual deaths averted', which apply one chain of factors to the DALY burden and to the death count. In the two seat belt tabs and the two speed limit tabs the pair is identical apart from the burden cell, and both rows include the probability of success (Seat belts - Improved law B15, Seat belts - New law B23, speed limits B20 and B25). In this tab B20 ends in *B19 and B21 does not, so the deaths are those of a certain success while the DALYs are expected: B20/B14 = 0.2247% of the burden, B21/B15 = 0.4719%. Nothing marks the row as 'if successful'; the rows that are (B53) say so in the label. The same omission is in the drink driving tab of the publisher's Egypt workbook in sources/, so it came with the tab; that does not make the pair consistent. Nothing reads B21. Outside the unit's rows; seen while following Summary!C5:D5 back to B20.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B21 set to =B15*B16*B17*(1-B18)*B19: B21 33.62305121 -> 16.01129699 (-52.4%); Summary!C5:D5 unchanged, because nothing reads the cell. 'small' is used for a displayed number that is wrong today but feeds no output cell."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

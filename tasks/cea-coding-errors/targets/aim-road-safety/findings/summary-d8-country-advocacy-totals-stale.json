@@ -1,0 +1,79 @@
+{
+  "id": "summary-d8-country-advocacy-totals-stale",
+  "snapshot": "66795ce5497b",
+  "unit": "summary-r0001-r0011",
+  "category": "stale-value",
+  "cells": [
+    "Summary!D8:D9"
+  ],
+  "claim": "Summary!D8 (54.74) and D9 (75.13), the total cost per DALY of the two 'Country advocacy' workbooks linked in E8 and E9, no longer equal those workbooks' results (59.01 in Egypt!B19 and 79.37 in Summary!B19), although the charity-only figures typed beside them in C8 and C9 ($5.73 and $5.48) still match B18 of the same tabs.",
+  "evidence": [
+    {
+      "cell": "Summary!D8",
+      "value": 54.74
+    },
+    {
+      "cell": "Summary!C8",
+      "value": "$5.73"
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Egypt!B18",
+      "value": 5.73267095
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Egypt!B19",
+      "value": 59.00598432
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Egypt!B19",
+      "formula": "=B3/B5"
+    },
+    {
+      "cell": "Summary!D9",
+      "value": 75.13
+    },
+    {
+      "cell": "Summary!C9",
+      "value": "$5.48"
+    },
+    {
+      "source": "1EOOqxiWJI",
+      "cell": "Summary!B18",
+      "value": 5.477513106
+    },
+    {
+      "source": "1EOOqxiWJI",
+      "cell": "Summary!B19",
+      "value": 79.37375316
+    },
+    {
+      "source": "1EOOqxiWJI",
+      "cell": "Summary!B19",
+      "formula": "=B3/B5"
+    }
+  ],
+  "expected": "The linked workbooks' current 'Charity + gov cost per life DALY averted (expected)': 59.01 for Egypt and 79.37 for Brazil.",
+  "proposed_fix": [
+    {
+      "cell": "Summary!D8",
+      "value": 59.01
+    },
+    {
+      "cell": "Summary!D9",
+      "value": 79.37
+    }
+  ],
+  "explanation": "Rows 8 and 9 restate, as typed values, the results of the publisher's two country workbooks, whose links are in E8 and E9 and point at the tabs 'Egypt' and 'Summary' (both in sources/). Column C is the charity's cost per DALY and column D the total cost per DALY, as in the six rows above. whence.py finds no cell in either workbook equal to 54.74 or 75.13, exactly or within 0.1%. The cells the columns correspond to are B18 and B19 of the linked tabs: B18 is 5.7327 and 5.4775, which is what C8 and C9 show to the cent, while B19 is 59.006 and 79.374, 7.8% and 5.6% above D8 and D9. Since the charity-only ratios (charity cost over DALYs) still agree, the DALYs and the charity costs in the linked workbooks are what they were when the row was typed, and it is their government cost that has moved since. I tried to reproduce 54.74 and 75.13 from the linked workbooks by other routes (government cost alone over DALYs, the DALY-equivalent line, discounting every case's government cost at one rate) and none gives either figure, so the typed values are not a different quantity from the same version. The source snapshots were downloaded with this one (2026-12-27) and may be later than the day the values were typed; either way the Summary now shows totals that disagree with the sheets it links to, in the same column as the model's own totals, so a reader comparing 'country advocacy' with the single cases sees it 7% and 5% cheaper than its own workbook says. Nothing reads the two cells.",
+  "impact": {
+    "size": "small",
+    "basis": "No formula reads Summary!D8:D9, so recalc.py shows no change in Summary!C2:D7 whatever is typed there. The effect is on the two displayed figures themselves: 54.74 against 59.00598432 (the typed value is 7.2% below the linked result) and 75.13 against 79.37375316 (5.3% below). 'small' is used for a displayed number that is wrong today but feeds no output cell."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
