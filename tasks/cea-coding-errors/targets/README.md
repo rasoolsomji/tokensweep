@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 974 of 1392 |
+| Units audited at least once | 975 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 906 |
+| Findings | 907 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 268 |
+| Unreviewed | 269 |
 
 ## Models
 
@@ -81,7 +81,7 @@ Cost-effectiveness models.
 | [`founders-pledge-violence-prevention`](founders-pledge-violence-prevention/README.md) | Founders Pledge, BOTEC: VAWG interventions (August 2024) | 2 | 1 of 1 | 0 of 1 | 2 | 0 of 2 |
 | [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 10 of 22 | 0 of 22 | 22 | 0 of 22 |
 | [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 4 of 20 | 0 of 20 | 9 | 0 of 9 |
-| [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 5 of 34 | 0 of 34 | 8 | 0 of 8 |
+| [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 6 of 34 | 0 of 34 | 9 | 0 of 9 |
 | [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 12 of 34 | 0 of 34 | 18 | 0 of 18 |
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 3 of 12 | 0 of 12 | 8 | 0 of 8 |
 | [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 2 of 13 | 0 of 13 | 9 | 0 of 9 |
