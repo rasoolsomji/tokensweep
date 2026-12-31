@@ -1,0 +1,72 @@
+{
+  "unit": "costs-r0001-r0039",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and recomputed every formula in rows 6 to 39 by hand from the typed inputs. Ran whence.py on the typed budget figures: 3,767,392, 4,004,694 and 987,271 are 'Budget Summary'!M7, N7 and M16 of the cited IRD budget (sources/1NopI4fEuR), and the two incentive figures in C39 are M10 and N10 (the second rounded from 3,581,369.29). Checked the exponents in row 24 against the base year (October 2022 to September 2023) and the grant years, the 19% and 5% in rows 6 and 8 against the note, and that rows 26 to 31 and 34 to 38 are on one two-year basis (row 38's alternative calculation equals B37). Compared the whole block row by row with the 2021 model's Costs tab (sources/1VGE6PqqxZ) to see what was rebuilt and what was carried over. Listed every formula in other tabs that reads Costs (search of snapshot/cells) and checked each: CEA Main!C5, B38:C38 and B50:C50, LeverageFunging!B4:C7, 'Effect size - mCCTs'!B23, 'Consumption benefits'!B11:C11 and the five links in 'Updates from IRD M&E and progra'. Checked 'Baseline vaccination coverage i'!C37 against its cited IRD workbook (sources/1nQHNtfT0g, Summary_all!C43: it matches). Tested the two leads left for these rows with recalc.py. Then ran git pull, unit.py --leads and pick.py --existing.",
+  "not_checked": "The enrolment figures typed in row 24 and the two eligibility shares in row 25, whose sources (IRD's messages and its 2023 annual report) are not in sources/. The judgement inputs in rows 9, 10 and 21 beyond their notes. Rows 41 to 54 of the tab, which are another unit; I read B43 but did not test the lead on it.",
+  "findings": [
+    "costs-a22-annual-labels-on-two-year-totals",
+    "updates-from-ird-m-e-and-progra-c5-two-year-enrolment-against-one"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Costs!C24:C25",
+      "suspicion": "For a person to look at; the largest thing in this unit. The notes on two adjacent rows give two different counts for what reads like the same population in the same period. D24: 543,215 new enrolments in ZM in the 7 mCCT districts, October 2022 to September 2023. D25, quoting IRD's 2023 annual report: 911,645 children enrolled in the registry in year 2 of the programme (1 October 2022 to 31 October 2023), of whom 595,386 (65.3%) were eligible for incentives. The model takes the 65% from the second and applies it to the first, giving 353,000 eligible a year at base, against the report's 595,386.",
+      "why_dismissed": "I could not show the two counts describe the same thing: 'new enrolments in ZM' and 'children enrolled in SEIR' may differ (age at enrolment, or districts), and neither source is in the repository. It matters, so here are the numbers. With C24 rebuilt on 911,645 scaled to twelve months (841,518), recalc.py gives Costs!C31 11.16 -> 8.55 dollars per eligible infant, CEA Main!C68 9.2648 -> 11.3141 (+22.1%), C88 4,461.90 -> 3,653.71 and C77 +22%. The model's own check points the same way: IRD's incentive budget for one year (C39, 3.50 million) is 2.3 times the model's (C36, 1.49 million), and at the model's cost per paid visit that budget would pay for about 7.5 visits per eligible infant, more than the six possible, so IRD is budgeting for more eligible infants than row 27 holds. Against that, IRD's incentive budgets have been far above spending before (7.4 of 15.1 million unspent in years 1 to 3, per the Updates tab)."
+    },
+    {
+      "cells": "Costs!B3:C3, Costs!B26:C29",
+      "suspicion": "Lead left for these rows, and my own: how rows 26 and 29 split the ZM budget between the two district groups. The split uses CEA Main!B5:C5 (52.2% and 47.8% of eligible infants), which are built from the population share in 'Baseline vaccination coverage i'!C37 (27.95% in low coverage districts), while the counts they are divided by in row 27 come from the enrolments in row 24, where the low coverage districts are 26.25%. Because the two shares differ, ZM costs 2.82 dollars per eligible infant in one group and 3.08 in the other, where one consistent share would give 2.94 in both.",
+      "why_dismissed": "Both figures are IRD's and each matches its source (C37 is Summary_all!C43 of the cited coverage workbook); they are two estimates of nearly the same thing, not a wrong reference, and nothing says which the authors would prefer. With C37 set to the enrolment share (0.2625), recalc.py gives Costs!B29 and C29 both 2.9405, CEA Main!C68 9.2648 -> 9.2163 (-0.52%) and C88 +0.49%."
+    },
+    {
+      "cells": "Costs!B21",
+      "suspicion": "Lead left for these rows: the note on D21 says the 60% is set to match a roughly 1.8 million dollar annual cost of running ZM excluding phones and laptops, while 60% of the budget is now 2.33 million a year before equipment.",
+      "why_dismissed": "The same note and the same 60% are in the 2021 model, where 60% of the year 3 budget was 1.92 million. The quotation in the note says the cost would rise with inflation, and the budget has risen 21% since, so 60% is still about what the note describes (1.8 million plus 21% is 2.18 million). For information, a share that gives exactly 1.8 million (46.3%) moves CEA Main!C68 by -0.60%."
+    },
+    {
+      "cells": "Costs!C36, Costs!C39",
+      "suspicion": "The check in row 39 fails for incentives: IRD's budget is 3.50 million a year, the model's estimate 1.49 million.",
+      "why_dismissed": "Not a formula slip that I can name; see the first entry. The stale note on the check is part of the first finding."
+    },
+    {
+      "cells": "Costs!A19:A20",
+      "suspicion": "Rows 19 and 20 carry the same label although row 20 adds two thirds of the equipment cost.",
+      "why_dismissed": "The description beside row 20 says what is added; an imprecise label."
+    },
+    {
+      "cells": "Costs!B6, Costs!B19, Costs!B24:C24, Costs!B39:C39",
+      "suspicion": "Mechanical lead: numbers typed inside formulas.",
+      "why_dismissed": "Each is a figure from the cited budget or from the note beside it, and matches."
+    },
+    {
+      "cells": "Costs!C18:C19, Costs!B23, Costs!B35:C39",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "Column C copies of single inputs, the mCCT share for a group that has no mCCTs, and the room-for-more-funding and check rows, which are results for the reader."
+    },
+    {
+      "cells": "Costs!B13:C13",
+      "suspicion": "The share of visits completed is a plain average of six visit rates, and CEA Main!B38:C38 multiply the consumption benefit by this share and not by the number of visits.",
+      "why_dismissed": "The description says the average is unweighted on purpose, since each visit pays the same; and an earlier audit of 'Consumption benefits' found that its row 13 is already a total over all six visits, so multiplying by the share completed is right."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Costs!B43",
+      "note": "Lead passed on untested, for the auditor of costs-r0041-r0054: B43 takes the plain average of 'Vaccine efficacy and deaths amo'!D46:D51 as the share of infants immunised, which sets the cost per routine immunisation. Column D there is coverage adjusted for partial vaccination, per vaccine; whether an average of six vaccines' adjusted coverage is the right denominator for a spending figure that covers the whole schedule is worth a look."
+    },
+    {
+      "cells": "LeverageFunging!A5:A7, CEA Main!A50",
+      "note": "Labels only, not tested further: LeverageFunging rows 5 to 7 say 'per each infant enrolled' and 'per enrolled infant' over Costs figures that are per eligible infant (27.5% and 65% of those enrolled), and CEA Main!A50 says 'Cost of the program per eligible infant (current USD), mCCTs' over the cost of ZM and mCCTs together."
+    },
+    {
+      "cells": "Updates from IRD M&E and progra!C5:D9",
+      "note": "For the auditor of updates-from-ird-m-e-and-progra-r0002-r0024: the finding updates-from-ird-m-e-and-progra-c5-two-year-enrolment-against-one is filed on C5:D5 from this unit; review it rather than filing it again. The other live links in column C (C6, C8, C9) now show the 2024 model's values under a 2022 heading."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. I filed the stale note on Costs!A39 together with the labels on A22:A23 as one finding, as one cause (2021 text carried into the rebuilt two-year block); a maintainer may prefer two. And I used impact 'small' for the Updates tab finding, where a displayed number is wrong today but reaches no output, as other records in this target have done; TASK.md has no size for that case. Evidence items cannot quote a cell's note, so the note on A39 is quoted only in the claim and explanation.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
