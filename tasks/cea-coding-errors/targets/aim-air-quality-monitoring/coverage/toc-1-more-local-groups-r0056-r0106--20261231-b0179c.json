@@ -1,0 +1,86 @@
+{
+  "unit": "toc-1-more-local-groups-r0056-r0106",
+  "snapshot": "ed659b9c52fa",
+  "completed": true,
+  "checked": "Every column B formula of rows 56 to 106, reference by reference with trace.py, after reading rows 1 to 55 of the tab (the inputs they use), the Cities, GHG BOTEC and Summary tabs in full, and rows 107 to 190 for the cells that read the unit. Row 59 (B55*B57, DALYs per person per year after the 100% attribution), row 64 (6 + 10 years), row 65 (the two-year annuity at the 1.4% rate times the 16-year discount; recomputed by hand, 0.00023068 x 1.986 x 0.798 = 0.0003656), row 83, row 90 (60 - 31 against its description), row 93 (29 x 65% x 65% = 12.25 teams a year), row 94 (Cities!C24, a GEOMEAN over all twenty city rows C2:C21, as the description says), rows 95 and 98 (teams times people per city), and R1 in rows 102 to 106. Each reference lands on the row its label names. The 20% chance of success enters once (B46 = B44*B45), the two years of speed-up once (B61 in B65), the 16-year delay once (B64 in B65) and the attribution once (B57 in B59); the population per city and the per-city pollution effect are combined only in B104, through per-person DALYs times people. Readers of the unit: B22, B123, B168, B169, B172, B179, B181 on this tab, Summary!B2 and C2, GHG BOTEC!B4 and B12 (found by searching every formula in the workbook for references into rows 56 to 106); each reads the cell its own label names. With B61 = 3, B62 = 4 and B91 = 0.8 together, B65, B104, B282, Summary!C2, D2, G2, G4, D6 and GHG BOTEC!B12 all move and the three timeline check cells (C258, C264, C270) still report agreement. Compared rows 58 to 108 of the second pathway tab line by line with these rows: the formulas are the same construction three rows lower, and differ only in the charity's effect (rows 59, 60 and 63 there in place of the attribution row), the 7 years of speed-up and the 15 groups; the comparison gave the one finding. whence.py on the typed numbers of the unit and of the finding: no match in the one source snapshot that bears on them (the 0.65 matches are coincidences in an unrelated workbook).",
+  "not_checked": "Columns I to L of these rows (the optional uncertainty section, which no result reads and whose column K holds #REF! cells, as the README says) were read only through unit.py's grouping. The typed city populations in Cities!C2:C21, the EPIC figures (31 awardees of 60) and the GBD and population totals could not be checked: their sources are not in the repository. Rows 69 to 76 are the template's placeholder block, read by nothing. I did not audit the second pathway tab beyond the row-by-row comparison, nor rows 1 to 55 of this tab beyond what my rows read.",
+  "findings": [
+    "toc-2-stronger-local-teams-b51-burden-inputs-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "ToC #1 More local groups!B22",
+      "suspicion": "Handoff from earlier audits (it reads B98 in my unit): the variable cost is tagged '$/local team/year' and divided by all people reached, so a per-team cost would be understated by the number of teams.",
+      "why_dismissed": "Tested again and still not settled by the workbook. With B21 = 1000, B22 becomes 0.0000506, B102 goes from 400,000 to 401,000 and Summary!G2 from 59.89 to 60.02: the formula treats B21 as a yearly total, which is what the label on A21 ('Variable charity cost per year') says. Only the unit tag says per team, and the same tag sits on B22 itself, where it cannot be right. The input is 0. A unit tag that may merely be imprecise is not reportable."
+    },
+    {
+      "cells": "ToC #1 More local groups!B59",
+      "suspicion": "The unit beside the row says 'DALYs/year' but the figure is per person per year (B55 times the attribution); likewise B83 is tagged 'per person per year' though it is the discounted value of two years of effect per person reached.",
+      "why_dismissed": "Imprecise unit tags over correct formulas; B83's wording is the template's. Every reader multiplies by people reached per year, which is the right use."
+    },
+    {
+      "cells": "ToC #1 More local groups!D57",
+      "suspicion": "The description says the two years of impact are in 'line 58'; they are in row 61.",
+      "why_dismissed": "A row pointer in a description that went stale when rows moved; no number is affected and the reader finds the input three rows down. Already noted by the audit of rows 110 to 156."
+    },
+    {
+      "cells": "ToC #1 More local groups!B94",
+      "suspicion": "Mechanical lead: reads a row labelled 'Geometric mean'. Also, multiplying a geometric mean by the number of teams gives a smaller total population than the arithmetic mean would (1.61 against 3.36 million per city).",
+      "why_dismissed": "The description says the figure is the geometric average of the twenty cities, and calls it a possible underestimate; the choice of mean is the authors'. The range C2:C21 takes in all twenty cities."
+    },
+    {
+      "cells": "ToC #1 More local groups!B98",
+      "suspicion": "Mechanical lead: the label differs from that of the row it reads (B95).",
+      "why_dismissed": "The template's reach row restating the model-specific total above it; same quantity, people per year."
+    },
+    {
+      "cells": "ToC #1 More local groups!B90",
+      "suspicion": "Numbers typed into a formula (=60-31).",
+      "why_dismissed": "They are the 31 awardees and 60 competitive applications quoted in the description beside the cell."
+    },
+    {
+      "cells": "ToC #1 More local groups!B80",
+      "suspicion": "Entered number that nothing reads; B75, B76 and B105 are calculated and read by nothing.",
+      "why_dismissed": "B80 is the template's optional cost to beneficiaries, zero here; B75 and B76 are the placeholder 'combining estimates' block; B105 is the reciprocal of B106 shown for the reader."
+    },
+    {
+      "cells": "ToC #1 More local groups!K65",
+      "suspicion": "#REF! in K65, K83 and K95.",
+      "why_dismissed": "The unfilled uncertainty column, which the README says no result reads; I confirmed nothing outside columns I to L reads column K of these rows."
+    },
+    {
+      "cells": "ToC #1 More local groups!C103",
+      "suspicion": "The unit text ends in a stray quotation mark (=$B$4&\"s/year\"\"\").",
+      "why_dismissed": "Cosmetic and part of the template."
+    },
+    {
+      "cells": "ToC #1 More local groups!B93",
+      "suspicion": "GHG BOTEC!B12 reads B93, B45, B57 and B61 from this tab; GHG BOTEC!B3 already contains the 20% chance of success, so the chance enters the climate estimate twice.",
+      "why_dismissed": "Real, and already filed as ghg-botec-b12-success-chance-applied-twice. I saw the same thing when following the readers of B93, but I had been told of the finding before I began, so I wrote no review: it would not be an independent find. The references themselves land on the cells the comment on B12 names."
+    },
+    {
+      "cells": "ToC #1 More local groups!B104",
+      "suspicion": "Summary!C2 and D2 take the 'at scale' figures from R1 (B102, B104: assume success, ignore counterfactuals) and not from R2, so a chance of success below 100% would not reach the Summary's at-scale columns.",
+      "why_dismissed": "The Summary auditor dismissed the same lead; the two results are equal while B112 is 100% and B116 is 0, which the notes on those cells say is deliberate here, and which row the Summary shows is the authors' choice."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "ToC #2 Stronger local teams !B67:B68",
+      "note": "The two delays (6 years from monitoring to action, 10 from action to health benefit) are typed here with the first tab's descriptions word for word, where 'ToC #1 More local groups'!B62:B63 hold the same values. A change of the first tab's B62 moves Summary!G2 and leaves G3. I left them out of the finding on B51:B52 because a delay could in principle be set per pathway; whoever audits these rows may judge otherwise."
+    },
+    {
+      "cells": "ToC #2 Stronger local teams !B23",
+      "note": "Same construction as 'ToC #1 More local groups'!B22 (a variable cost tagged per local team divided by all people reached, B22/B100; input 0). An earlier handoff named both cells in one entry, which the tool does not show to the auditor of these rows, so it is repeated here for this tab. I could not settle whether the tag or the formula is the stale side."
+    },
+    {
+      "cells": "Cities!C2:C21",
+      "note": "Not a suspicion: for whoever audits Cities, both pathway tabs (B94 and B96) and GHG BOTEC!B4 depend on the geometric mean of these twenty typed populations and on nothing else from the tab. The populations have no source link in the workbook and I could not check them."
+    }
+  ],
+  "feedback": "The unit's own formulas were clean; the finding came from the row-by-row comparison with the sister tab and lies outside the unit. Choices the instructions left to me: (1) I filed the typed copies of the two global figures as hardcoded-value at latent, following the same kind of finding in aim-brick-kilns, but kept it to the two cells where no difference between the pathways can be meant, and left the typed delays as a handoff. (2) I did not write a review of ghg-botec-b12-success-chance-applied-twice although my rows feed it, since I was told of it beforehand and a review from this model would not count. A tool point: unit.py --leads showed 'None' for this unit although three coverage records hold handoffs that touch it (B22, which reads B98, and D57); the comma-separated 'cells' field hides them, and a handoff naming a cell outside the unit that reads the unit is never shown to the unit's auditor.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
