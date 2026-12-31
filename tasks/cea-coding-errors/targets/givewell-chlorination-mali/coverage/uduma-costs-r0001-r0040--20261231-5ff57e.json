@@ -1,0 +1,53 @@
+{
+  "unit": "uduma-costs-r0001-r0040",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "All of rows 1 to 40, formula by formula, with the lower rows 41 to 62 read alongside because rows 5 to 13 sum them. Totals: rows 5 and 6 sum the monitoring rows 53:62 (2025 to 2034) and 53:56 (2025 to 2028); rows 7, 8, 12 and 13 take 15% and 85% of the operating rows 42:51 and 42:45, which hold 2025, 2028, 2026, 2027 and then 2029 to 2034, so the four-row range is the four installation years and the ten-row range is ten years; rows 9, 10, 15 and 16 add installation, monitoring and the matching window of operating costs with no row counted twice or left out. People: rows 29 and 30 interpolate between 2025 (row 28) and 2028 (row 27) in three equal steps; row 31 grows the 2028 figure in row 27, not the 2027 figure in the row above it, and rows 32 to 36 chain on; row 37 sums ten years, row 40 the four years 2025 to 2028, and rows 39 and 40 both apply the -15% in B38. Costs per person (rows 17 to 22, traced with trace.py --brief): each divides a ten-year cost by the ten-year adjusted person-years, or a four-year cost by the four-year ones, in its own column; rows 18 and 21 use GiveWell's total, rows 19 and 22 the 85% share, rows 17 and 20 the sum, so GiveWell's share and the total are never mixed in one ratio and row 17 equals row 18 plus row 19. Column B: every total sums D:F and leaves out C, which is a subset of D; B17:B22 are averages of D:F weighted by person-years of the same window, and recalc.py confirms they equal the ratio of the column B totals (B15/B39 = 3.6024, B9/B39 = 1.3946, B16/B40 = 5.1949, B10/B40 = 3.0440). Readers in other tabs, all listed by searching the cells files for the tab's name: 'Uduma CEA'!F100:I100 read C18:F18 under matching headers (F is Mali large piped systems, G Mali, H Burkina Faso, I Cote d'Ivoire); 'Uduma CEA'!C2, D2 and E2 pair each result with the row 9 cost of the same column (G2:I2 with D9:F9, F2 with C9 and H2 with E9, G2:H2 with D9:E9); 'Uduma simple CEA'!I6:K6 read D9:F9; LeverageFunging rows 8, 9, 12, 15 and 16 read rows 17 to 19, 15, 9 and 12 with E to I mapped to B to F throughout, except the blank H8 (reviewed, see below). The hidden simple CEA (ITT) tab reads nothing from this tab and holds no typed copy of its results. Typed inputs: compared across columns as costs per device and per person (figures under leads_dismissed), and Burkina Faso's 64 devices against the note on LeverageFunging!D21 (13 systems said to be about 20% of the 2028 total: 13/64 = 20.3%). The text of G38 was checked against the row its note cites in sources/1cCwtsgnz- (one finding).",
+  "not_checked": "The typed installation costs (C4:F4), devices (C26:F26), people served (C27:F28, including the two numbers inside D28) and the operating costs they are compared with come from unpublished Uduma figures, as the README says, so none of them could be checked against a source; whence.py finds only coincidental matches. The growth rates typed into rows 31 to 36 (1.7% Mali, 1.6% Burkina Faso, 1.5% Cote d'Ivoire) cite a World Bank page that is not in the repository and were not checked. Rows 41 to 62 were read only as far as the ranges that rows 5 to 13 take from them; their formulas belong to the unit audited before this one.",
+  "findings": [
+    "uduma-costs-g38-says-households-means-people"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Uduma costs!D26:D28",
+      "suspicion": "Handoff from the audit of rows 41 to 62: Mali's people served may include handpump customers whose costs the notes on G4, D42 and G42 say were left out, since Mali beyond the large piped systems is 164 devices and 80,000 people in 2028 (488 a device), near the 400 customers per handpump in G38. That would understate Mali's cost per person.",
+      "why_dismissed": "Tested as far as the workbook allows, and it shows no sign of a mismatch; it cannot prove the bases identical, because the Uduma figures are unpublished. Every label and note on rows 4, 26 to 28 and 42 to 43 was read: the only statement about handpumps is the note on G4, D42 and G42, which says costs quoted for handpump customers are excluded in Mali; rows 26 to 28 say only 'Unpublished source' and nothing says whether the people exclude them too. What the numbers show: Mali outside the large piped systems is D minus C, that is 164 devices, 80,000 people in 2028 and 7,000 in 2025, with installation cost 901,429 - 505,439 = 395,990 and operating cost 30,745 in 2025 and 266,382 in 2028 (the second terms of D42 and D43). So those 80,000 people carry costs, and at rates as high as or higher than any other group: installation 4.95 dollars per 2028 person (Cote d'Ivoire 3.75, Burkina Faso 4.55, Mali large piped 4.12), 2,415 dollars per device (Cote d'Ivoire 2,703), operating cost in 2028 3.33 dollars per person (Cote d'Ivoire 3.07, Burkina Faso 0.66, Mali large piped 0.50). If a block of people had been counted without its costs, this slice would look cheap per person; it is the dearest. The notes on 'Uduma CEA'!D1 and F1 say Uduma has large piped systems only in Mali and Burkina Faso, so Cote d'Ivoire's 670 devices (720 people each) are also smaller systems, and the Mali remainder resembles them in every ratio. The 488 against 400 resemblance is therefore not evidence of handpumps by itself. A person with the Uduma quote could settle it by checking that the 164 devices and 80,000 people are the non-handpump systems; nothing is filed."
+    },
+    {
+      "cells": "Uduma costs!C5:F5",
+      "suspicion": "Handoffs from two earlier audits: the Mali large-piped column carries the same monitoring cost (968,428 over ten years) as all of Mali, and every country the same amount whatever its size.",
+      "why_dismissed": "Rows 53 to 56 are typed 'Rough guess' figures, identical in all four columns (60,000, 75,000, 90,000, 100,000), and G5 calls the row a placeholder pending an estimate. A flat amount per column is how the placeholder was entered, not a reference to a neighbour's cell; B5 sums D:F, so Mali's is counted once in the overall total. It is a parameter choice. For a person: it makes monitoring 62% of column C's GiveWell cost (968,428 of 1,559,915), which is why C18 (1.60) is above D18 (1.48) although the large systems are described as cheaper per person."
+    },
+    {
+      "cells": "Uduma costs!C2",
+      "suspicion": "Handoff: the header 'Mali (including large piped systems only)' contradicts itself, against 'Mali (large piped systems only)' in 'Uduma CEA'!F1 and LeverageFunging!F3.",
+      "why_dismissed": "Awkward wording, but the note on C2 and C24 says in so many words that the column is large piped systems only in Mali, and every reader treats it that way. An imprecise header that its own note explains is not reportable."
+    },
+    {
+      "cells": "Uduma costs!D27:D28, Uduma costs!D42:D43",
+      "suspicion": "The all-Mali figures repeat the large-piped figures of column C as typed numbers (58628 inside D28, 27931 and 61391 inside D42 and D43, and D27 = 202,748 = C27 + 80,000, D26 = C26 + 164, D4 typed), so a revision to column C would not carry into column D.",
+      "why_dismissed": "The copies agree today and both columns are typed from the same unpublished quote; recalc.py with C28 set to 60000 leaves D28 at 65628. That is untidy but not a slip the authors would call an error, so it is recorded here only."
+    },
+    {
+      "cells": "Uduma costs!F43",
+      "suspicion": "Cote d'Ivoire's 2028 operating cost is typed as two parts, =SUM(144905, 1338493), while its 2025 figure F42 is a single number (149,836) larger than the first part.",
+      "why_dismissed": "Outside the unit and uncheckable: the parts come from the unpublished quote and nothing in the workbook says what each is. Noted for a person; the 2028 figure per person (3.07) is in line with the Mali remainder (3.33)."
+    },
+    {
+      "cells": "Uduma costs!C7:F8, Uduma costs!C12:F13",
+      "suspicion": "The 15% and 85% shares are typed inside eight formulas, not held in one cell, and row 8 lacks the $ anchors of rows 7, 12 and 13.",
+      "why_dismissed": "The two shares add to 1 in both windows and each formula reads its own column, so the missing anchors change nothing. A typed constant repeated consistently is not an error."
+    },
+    {
+      "cells": "Uduma costs!C17:F19",
+      "suspicion": "The opex after 2028 grows by 2% inflation only while people served grow 1.5% to 1.7% a year, and installation costs are spread over person-years that include years before all devices exist.",
+      "why_dismissed": "Modelling choices stated in column G, not mechanical slips."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py --leads cut the D26:D28 handoff off in mid-sentence ('the source is unpublis'); the full text was in the earlier coverage record. LeverageFunging!H8, which I found blank while listing the readers of this tab, was already filed by my own model, so I wrote a review of it marked as a repeat find, as AGENTS.md asks, in place of a second finding. The G38 finding is about one word in a text cell; I filed it because the cited source row settles it and the sentence's argument reverses under the wrong word, following the precedent of the note findings already on file for this target.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

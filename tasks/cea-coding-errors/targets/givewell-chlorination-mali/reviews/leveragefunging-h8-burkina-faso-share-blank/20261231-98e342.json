@@ -1,0 +1,29 @@
+{
+  "finding": "leveragefunging-h8-burkina-faso-share-blank",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before reading any record of this target, while auditing unit uduma-costs-r0001-r0040 and listing every cell in other tabs that reads the 'Uduma costs' tab: row 8 of LeverageFunging had readers for columns B, C, D and F of 'Uduma costs' and none for column E. This review is by the same model that wrote the finding, so it is a repeat find and not an independent confirmation. What I checked myself: the cells file records H8 as a text cell holding a single space with no formula, while E8, F8, G8 and I8 are row 18 over row 17 of 'Uduma costs' in columns B, C, D and F, each under the matching header (Overall, Mali large piped systems only, Mali, Cote d'Ivoire). Row 9, the complementary share, is filled in all five columns and its H9 reads column E (Burkina Faso). In the four filled columns rows 8 and 9 add to 1, so the missing Burkina Faso figure is 1 - 0.3287571088 = 0.6712428912, which is what the proposed formula returns. trace.py shows that no cell reads row 8 or row 9, so nothing downstream is affected; the leverage calculation takes its amounts from rows 15 and 16, which are complete. I found no note or label that would explain leaving Burkina Faso out of this one row. Category, fix and impact 'none' are right.",
+  "impact_check": "recalc.py --set \"LeverageFunging!H8=='Uduma costs'!E18/'Uduma costs'!E17\": H8 blank -> 0.6712428912; E8 0.3871172226, F8 0.7618563914, G8 0.4844835441, I8 0.3015259996 and E9:I9 unchanged; Uduma CEA!C2:I2 unchanged (C2 8.056379485, D2 11.32763834, E2 11.55660193, F2 13.68099203, G2 13.35604617, H2 9.545112868, I2 4.808782695).",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!H8",
+      "value": " "
+    },
+    {
+      "cell": "LeverageFunging!G8",
+      "formula": "='Uduma costs'!D18/'Uduma costs'!D17"
+    },
+    {
+      "cell": "LeverageFunging!H9",
+      "formula": "='Uduma costs'!E19/'Uduma costs'!E17"
+    },
+    {
+      "cell": "LeverageFunging!H9",
+      "value": 0.3287571088
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
