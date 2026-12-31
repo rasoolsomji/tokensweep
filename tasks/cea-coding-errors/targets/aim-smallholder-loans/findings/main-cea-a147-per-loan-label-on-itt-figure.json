@@ -1,0 +1,82 @@
+{
+  "id": "main-cea-a147-per-loan-label-on-itt-figure",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0108-r0148",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA!A147",
+    "Main CEA!A148"
+  ],
+  "claim": "Rows 147 and 148 are labelled 'Value of impact in year of intervention (discounted), per loan', but the figure is per household offered a loan (the intention-to-treat effect): row 152 takes it as 'consumption doublings/intended treatment' and only row 155 divides by the take-up difference to reach the effect per loan.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A147",
+      "value": "Value of impact in year of intervention (discounted), per loan"
+    },
+    {
+      "cell": "Main CEA!A148",
+      "value": "Value of impact in year of intervention (discounted), per loan. (Depends on switch.)"
+    },
+    {
+      "cell": "Main CEA!B147",
+      "formula": "=B146*B129"
+    },
+    {
+      "cell": "Main CEA!B129",
+      "formula": "=B128*B125"
+    },
+    {
+      "cell": "Main CEA!C129",
+      "value": "enrollments/household"
+    },
+    {
+      "cell": "Main CEA!A126",
+      "value": "Girls enrollment rate after intention-to-treat"
+    },
+    {
+      "cell": "Main CEA!B148",
+      "formula": "=B147*B122"
+    },
+    {
+      "cell": "Main CEA!A152",
+      "value": "Intention-to-treat effect"
+    },
+    {
+      "cell": "Main CEA!C152",
+      "value": "consumption doublings/intended treatment"
+    },
+    {
+      "cell": "Main CEA!B152",
+      "formula": "=B148"
+    },
+    {
+      "cell": "Main CEA!B155",
+      "formula": "=B152/(B154-B153)"
+    },
+    {
+      "cell": "Main CEA!A162",
+      "value": "Number of consumption doublings per loan"
+    }
+  ],
+  "expected": "A147 and A148 should say the value is per household offered a loan (per intended treatment), as the unit on row 152 does; 'per loan' belongs to row 155.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!A147",
+      "value": "Value of impact in year of intervention (discounted), per household offered a loan"
+    },
+    {
+      "cell": "Main CEA!A148",
+      "value": "Value of impact in year of intervention (discounted), per household offered a loan. (Depends on switch.)"
+    }
+  ],
+  "explanation": "B147 multiplies the value per girl sent to school (B146) by B129, the extra enrolments per household. B129 is girls per household times B125, the two-percentage-point rise in girls' enrolment taken from the study, which rows 124 and 126 call the rate before and after 'intention-to-treat': it is the average change among all households offered the loan, most of whom did not take one. So B147 and B148 are effects per household offered a loan. The next block treats them exactly so: B152 copies B148 under the label 'Intention-to-treat effect' with the unit 'consumption doublings/intended treatment', and B155 divides by the difference in take-up (B154-B153) to get the effect per household that took a loan, which B162 then adds to the income effect as 'consumption doublings per loan'. The labels on A147 and A148 say 'per loan' one step too early. A reader who takes them at their word would either think the 0.12 is what a loan achieves (it is 0.28 after the conversion) or think row 155 converts a per-loan figure a second time. The same pattern is labelled correctly on the income side, where row 110 is headed 'Intention-to-treat effect' and row 116 is the per-take-up figure. Innocent reading considered: 'per loan' as loose wording for 'per household'. The model's unit is the household (B5), and rows 150 to 155 exist precisely because a household offered a loan and a household with a loan are different things here. The formulas are right as they stand.",
+  "impact": {
+    "size": "none",
+    "basis": "Only label text changes. Rows 147, 148, 152 and 155 compute the intended chain; with the education switch on, recalc.py gives B148 0.1197983971, B152 the same, and B155 0.2832113407, and none of these depends on the labels. Main CEA!B365:B367 cannot move."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

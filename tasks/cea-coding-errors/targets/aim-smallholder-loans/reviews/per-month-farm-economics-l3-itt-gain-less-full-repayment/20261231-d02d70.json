@@ -1,0 +1,37 @@
+{
+  "finding": "per-month-farm-economics-l3-itt-gain-less-full-repayment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A re-derivation, not a blind repeat find: I knew of this finding before auditing main-cea-r0108-r0148, and it is by my own model, so this review does not count as a confirmation. I worked rows 108 to 113 through from the formulas before rereading it. B110 copies B106, which is the 30-year total of 'Per-month farm economics' column AC divided by 12. In that tab column L is K minus J. K is 'Main CEA'!B86 in every month: pre-intervention milk income times the 15% rise in milk sales (after validity adjustments), and the note in A81 says the study's figures compare everyone offered an asset-collateralised loan with the control group, i.e. an average over households of whom 44.3% took a loan. J is the instalment schedule of one whole loan: 1,500 of principal a month on a 36,000 tank, 1% interest on the balance, and 3,400 of installation in month 1. So each month's net income change subtracts what one borrower pays from what the average offered household gains. B113 then divides the resulting doublings by B112-B111 = 0.419 to turn 'per household offered' into 'per household that took the loan'. That scaling is right for the gain and wrong for the repayment, which was already per borrower: it multiplies the repayment by 1/0.419 = 2.39. The zero-effect test shows it cleanly (below): with no milk effect at all, a borrower's loss should be the cost of one loan, and the model reports 2.39 times that. I looked for a reading under which the sheet is right. (1) If J were the average repayment per offered household it would have to be multiplied by take-up somewhere; it is not, and row 95's 'Total payments' of 43,900 is one loan's. (2) The description on B112 and the lead left on it concern which take-up rate to use, not this. (3) The log transform in column X means the conversion is not exactly linear either way, but that is a second-order point next to a factor of 2.39 on the cost side. I agree with the category and with large; the fix that converts the milk gain to a per-borrower figure before subtracting, and then leaves B113 as a plain copy, is the one I would use, since it keeps each month's income change that of a real household.",
+  "impact_check": "My own recalc.py runs. As written: B106 0.9278744061, B113 2.214497389, B366 12.13999039. Zero-effect test, Main CEA!B82=0, as written: B106 -2.380737957 (one loan's cost in doublings per offered household), B113 -5.681952164, 2.39 times as much. Correction ('Per-month farm economics'!K3:K362 set to ='Main CEA'!$B$86/('Main CEA'!$B$112-'Main CEA'!$B$111), and Main CEA!B113 set to =B110): B113 2.214497389 -> 5.301092733, B365 82.3723881 -> 197.184097, B366 12.13999039 -> 5.071402893 (-58.2%), B367 30.34997598 -> 12.67850723. Correction with B82=0: B113 -2.380737957, the cost of exactly one loan.",
+  "evidence": [
+    {
+      "cell": "Per-month farm economics!K3",
+      "formula": "='Main CEA'!$B$86"
+    },
+    {
+      "cell": "Per-month farm economics!J3",
+      "formula": "=F3+H3+I3"
+    },
+    {
+      "cell": "Per-month farm economics!L3",
+      "formula": "=K3-J3"
+    },
+    {
+      "cell": "Main CEA!B110",
+      "formula": "=B106"
+    },
+    {
+      "cell": "Main CEA!B113",
+      "formula": "=B110/(B112-B111)"
+    },
+    {
+      "cell": "Main CEA!B95",
+      "value": 43900
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
