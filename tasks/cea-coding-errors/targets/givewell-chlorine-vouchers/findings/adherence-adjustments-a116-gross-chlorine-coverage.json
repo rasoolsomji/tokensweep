@@ -1,0 +1,35 @@
+{
+  "id": "adherence-adjustments-a116-gross-chlorine-coverage",
+  "snapshot": "ef3019e47235",
+  "unit": "adherence-adjustments-r0001-r0040",
+  "category": "label-mismatch",
+  "cells": [
+    "Adherence adjustments!A116"
+  ],
+  "claim": "A116 says counterfactual chlorine coverage has already been subtracted ('Intervention chlorine coverage (minus counterfactual chlorine coverage)'), but B116 is =D106, the weighted chlorine coverage of the trials' intervention arms with nothing taken off for the control arms.",
+  "evidence": [
+    {"cell": "Adherence adjustments!A116", "value": "Intervention chlorine coverage (minus counterfactual chlorine coverage)"},
+    {"cell": "Adherence adjustments!B116", "formula": "=D106"},
+    {"cell": "Adherence adjustments!D100", "value": "Intervention chlorine coverage"},
+    {"cell": "Adherence adjustments!D102", "value": 0.32},
+    {"cell": "Adherence adjustments!D106", "formula": "=SUMPRODUCT(D101:D105,E101:E105)"},
+    {"cell": "Adherence adjustments!B115", "formula": "=B114*B111"},
+    {"cell": "Adherence adjustments!B117", "formula": "=B116-B115"},
+    {"source": "1dxRfhPnTB", "cell": "Adherence adjustments!B44", "value": "Intervention coverage (minus counterfactual water treatment coverage)"},
+    {"source": "1dxRfhPnTB", "cell": "Adherence adjustments!B46", "value": 0.3}
+  ],
+  "expected": "A116 should read 'Intervention chlorine coverage', as the column it reads is headed in D100. The subtraction of displaced baseline treatment in B117 stays as it is.",
+  "proposed_fix": [
+    {"cell": "Adherence adjustments!A116", "value": "Intervention chlorine coverage"}
+  ],
+  "explanation": "This is the slip filed as adherence-adjustments-a121-gross-chlorine-coverage in givewell-water-quality-2025, a later version of this tab. I was told of that finding before I looked, so this is not an independent discovery; I tested it on this workbook's own cells and it holds. Row 116 is outside my unit; I reached it from row 3, which reads B117.\n\nB116 is =D106, the weighted average of column D of the trial table, headed 'Intervention chlorine coverage'. The figures in that column are coverage in the intervention arms as measured. For Boisson 2013 the note on D102 says 'Residual free chlorine in intervention from table 3' and the quotation in the note on F102 gives 32% of intervention samples positive and 2% of control samples; D102 is 0.32, not 0.30. The notes on D101, D103 and D104 likewise describe intervention-arm averages with no control figure taken off. No control term enters D106 or B116.\n\nThe first public version of the model (sources/1dxRfhPnTB) explains the parenthesis. There the trial column was headed 'Intervention coverage (minus counterfactual water treatment coverage)' and really was net: Boisson was 0.30, that is 32% less 2%. A note that belonged to it is still in this tab, stranded on B55: 'Residual free chlorine in intervention minus control groups from table 3.' When the tab was rebuilt, the trial figures became gross coverage and the counterfactual was handled in a new way, by estimating the baseline treatment that chlorine displaces (B115) and subtracting it in B117. The words '(minus counterfactual chlorine coverage)' stayed on the row that now holds the gross figure, so the tab reads as if the counterfactual were taken off twice, once in B116 and again in B117. It is taken off once.",
+  "impact": {
+    "size": "none",
+    "basis": "A label only. B116 (0.5232772414) and B117 (0.4680983008) are right for the method the rows below describe, and nothing changes when the label is corrected; Vouchers!B60, B125 and B136 are unaffected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

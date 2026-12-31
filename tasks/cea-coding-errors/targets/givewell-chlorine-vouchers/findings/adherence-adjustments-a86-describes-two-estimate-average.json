@@ -1,0 +1,34 @@
+{
+  "id": "adherence-adjustments-a86-describes-two-estimate-average",
+  "snapshot": "ef3019e47235",
+  "unit": "adherence-adjustments-r0001-r0040",
+  "category": "label-mismatch",
+  "cells": [
+    "Adherence adjustments!A86"
+  ],
+  "claim": "The note on A86 says the DHS self-report adjustment in the DSW block is the average of two estimates, one from Evidence Action data and one from Humphrey 2019, but B86:D86 are all =$B$120, the Humphrey ratio alone; the twin row 60 has a note that describes the Humphrey-only method.",
+  "evidence": [
+    {"cell": "Adherence adjustments!A86", "value": "Adjustment for self-report bias, DHS"},
+    {"cell": "Adherence adjustments!B86", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!C86", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!D86", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!B120", "formula": "=0.58/(0.87)"},
+    {"cell": "Adherence adjustments!A60", "value": "Adjustment for self-report bias, DHS"},
+    {"cell": "Adherence adjustments!B60", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!C60", "formula": "=average($B$120)"},
+    {"cell": "Adherence adjustments!B79", "formula": "=B78/B77"},
+    {"cell": "Adherence adjustments!B79", "value": 0.9048938135}
+  ],
+  "expected": "The note on A86 should describe the single Humphrey 2019 adjustment that row 86 uses, as the note on A60 does, unless an average of two estimates is still intended, in which case row 86 should compute it.",
+  "proposed_fix": [],
+  "explanation": "This is the point filed as adherence-adjustments-a89-describes-two-estimate-average in givewell-water-quality-2025, a later version of this tab. I was told of that finding before I looked, so this is not an independent discovery; I tested it on this workbook's own cells and it holds. Row 86 is outside my unit; it feeds B97, which rows 6 and 24 of the unit read.\n\nRows 60 and 86 are the same row in the ILC and DSW counterfactual blocks: same label, same value (0.667), both pointing at B120 = 0.58/0.87, a ratio from one study (Humphrey 2019). Their notes differ. The note on A60 says: 'We have been unable to find data to directly estimate how to adjust for self-report bias when this specific question is asked ... We therefore use data from Humphrey 2019 (see below).' The note on A86 says instead: 'We therefore average our estimates for two, related estimates: (i) self-report bias, when respondents answer a question about chlorinating a specific water sample; we estimate this from EvAc data ... (ii) self-report bias, when respondents answer a question on \"ever\" treating water; we estimate this on the basis of Humphrey 2019.' No Evidence Action figure enters B86:D86, and nothing is averaged. C60 and D60 are =average($B$120), an AVERAGE wrapped around a single cell, which looks like what is left of a two-term average after one term was taken out.\n\nSo one of the two is stale: either the two-estimate method was dropped and the note on A86 left behind, or the DSW block was meant to keep it and the formula lost a term. The note on A60, the identical formulas in both blocks and the leftover AVERAGE point to the first, which is why I file the note and propose no change to the numbers. Intent is less certain than the discrepancy, hence medium confidence.",
+  "impact": {
+    "size": "none",
+    "basis": "Correcting the note changes no number. For scale only, if the note were what was meant and row 79 (the DSW-data adjustment) were its first estimate, recalc.py with B86:D86 = AVERAGE(B79,$B$120) gives B86 0.6666666667 -> 0.7857802401, B88 0.4158441948 -> 0.4901432268, B97 0.09841419916 -> 0.1041295093, B13 0.5834809172 -> 0.5808549015 and Vouchers!B125 14.51572784 -> 14.44605374 (-0.48%). The note does not say which Evidence Action series it means, so this is an illustration, not a proposed fix."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

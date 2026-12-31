@@ -1,0 +1,40 @@
+{
+  "id": "adherence-adjustments-b106-no-data-trial-counted-as-zero",
+  "snapshot": "ef3019e47235",
+  "unit": "adherence-adjustments-r0001-r0040",
+  "category": "range-error",
+  "cells": [
+    "Adherence adjustments!B106",
+    "Adherence adjustments!C106"
+  ],
+  "claim": "The weighted averages of the trials' baseline water treatment (B106) and self-report adjustment (C106) run over all five trials, but Reller 2003 has '(no data)' in B101 and a blank in C101; SUMPRODUCT counts both as zero while Reller keeps its 2.05% weight, so both averages are 2.1% too low and the trial benchmark in B3 is 0.5% too high.",
+  "evidence": [
+    {"cell": "Adherence adjustments!A101", "value": "Reller 2003"},
+    {"cell": "Adherence adjustments!B101", "value": "(no data)"},
+    {"cell": "Adherence adjustments!E101", "formula": "='Mortality effect size'!Q5"},
+    {"cell": "Adherence adjustments!E101", "value": 0.02053813472},
+    {"cell": "Adherence adjustments!B106", "formula": "=SUMPRODUCT(B101:B105,$E$101:$E$105)"},
+    {"cell": "Adherence adjustments!B106", "value": 0.09623476916},
+    {"cell": "Adherence adjustments!C106", "formula": "=SUMPRODUCT(C101:C105,$E$101:$E$105)"},
+    {"cell": "Adherence adjustments!C106", "value": 0.7078213017},
+    {"cell": "Adherence adjustments!B114", "formula": "=B112*B113"},
+    {"cell": "Adherence adjustments!B117", "formula": "=B116-B115"},
+    {"cell": "Adherence adjustments!B3", "formula": "=B117"},
+    {"cell": "Adherence adjustments!B13", "formula": "=B12/$B$3"}
+  ],
+  "expected": "B106 and C106 should average over the four trials that have a figure, dividing by the weight of those four, so that a trial with no data does not enter as a zero.",
+  "proposed_fix": [
+    {"cell": "Adherence adjustments!B106", "formula": "=SUMPRODUCT(B102:B105,$E$102:$E$105)/SUM($E$102:$E$105)"},
+    {"cell": "Adherence adjustments!C106", "formula": "=SUMPRODUCT(C102:C105,$E$102:$E$105)/SUM($E$102:$E$105)"}
+  ],
+  "explanation": "This is the slip filed as adherence-adjustments-b111-no-data-trial-counted-as-zero in givewell-water-quality-2025 and as adherence-adjustments-b99-no-data-trial-counted-as-zero in givewell-chlorination-mali, which hold later versions of this tab. I was told of those findings before I looked, so this is not an independent discovery; I tested the claim on this workbook's own cells, which sit at different rows, and it holds. It lies outside my unit but row 3 of the unit reads its result.\n\nRows 101 to 105 list the five trials behind the mortality effect, with each trial's baseline water treatment (column B), an adjustment for self-report bias (column C), chlorine coverage in the intervention arm (column D) and its weight (column E, taken from 'Mortality effect size'!Q5:Q9 in the right order and summing to 1). Row 106 is labelled 'Weighted average'. Column D has a figure for every trial, so its SUMPRODUCT is a true weighted average. Columns B and C have none for Reller 2003: B101 holds the text '(no data)' and C101 is empty. SUMPRODUCT treats text and blanks as zero and the formulas do not divide by the weight of the trials that have data, so Reller enters both averages as a trial with 0% baseline treatment and a self-report ratio of 0, at its full weight of 2.05%. A ratio of 0 is not an estimate of anything (the other four are 0.667 or 0.744), and the cell says '(no data)', not 0%.\n\nThe two averages are multiplied together in B114, scaled by B111 and subtracted from the trials' chlorine coverage to give B117, which is B3, the denominator of the vouchers adherence adjustment in B13 (and of the DSW and ILC ones in rows 28 and 45). Over the four trials with data, B106 goes from 0.0962 to 0.0983 and C106 from 0.708 to 0.723; B117 falls from 0.4681 to 0.4658 and B13 rises from 0.5835 to 0.5864. If a zero baseline for Reller were intended as an assumption, the blank in column C would still have to be left out; that alone moves B117 by half as much.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with both proposed formulas: B106 0.09623476916 -> 0.09825269627; C106 0.7078213017 -> 0.7226634612; B114 0.06811701958 -> 0.07100363356; B117 0.4680983008 -> 0.4657599674 (-0.50%); B13 0.5834809172 -> 0.586410265 (+0.50%); Vouchers!B60 14.86776423 -> 14.94240737 (+0.50%); Vouchers!B125 14.51572784 -> 14.59345002 (+0.54%); Vouchers!B136 2867.994075 -> 2853.667327 (-0.50%). With only C106 corrected: B117 -> 0.4669412649, B13 -> 0.5849267272, Vouchers!B125 -> 14.55408843 (+0.26%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "adherence-adjustments-a44-ilc-result-labelled-dispensers",
+  "snapshot": "ef3019e47235",
+  "unit": "adherence-adjustments-r0001-r0040",
+  "category": "label-mismatch",
+  "cells": [
+    "Adherence adjustments!A44"
+  ],
+  "claim": "Row 44, the weighted result of the in-line chlorination block, is labelled 'Increase in water treatment as a result of dispensers (pp)' and carries the dispensers note, although it averages the two ILC estimates in rows 37 and 40 and feeds the ILC adherence adjustment in row 45.",
+  "evidence": [
+    {"cell": "Adherence adjustments!A44", "value": "Increase in water treatment as a result of dispensers (pp)"},
+    {"cell": "Adherence adjustments!B44", "formula": "=((B42*B37)+(B40*B43))/sum(B42:B43)"},
+    {"cell": "Adherence adjustments!B44", "value": 0.6133282151},
+    {"cell": "Adherence adjustments!A37", "value": "Increase in water treatment as a result of ILC (pp)"},
+    {"cell": "Adherence adjustments!A40", "value": "Increase in water treatment as a result of ILC (pp)"},
+    {"cell": "Adherence adjustments!A45", "value": "Best guess adherence adjustment for ILC"},
+    {"cell": "Adherence adjustments!B45", "formula": "=B44/$B3"},
+    {"cell": "Adherence adjustments!A27", "value": "Increase in water treatment as a result of dispensers (pp)"},
+    {"cell": "Adherence adjustments!B27", "formula": "=B23-B24+B26"},
+    {"cell": "Adherence adjustments!B27", "value": 0.3770859627}
+  ],
+  "expected": "A44 should read 'Increase in water treatment as a result of ILC (pp)', like the two estimates it averages, and its note should speak of ILC where it now speaks of dispensers.",
+  "proposed_fix": [
+    {"cell": "Adherence adjustments!A44", "value": "Increase in water treatment as a result of ILC (pp)"}
+  ],
+  "explanation": "This is the slip filed as adherence-adjustments-a46-ilc-result-labelled-dispensers in givewell-water-quality-2025, a later version of this tab. I was told of that finding before I looked, so this is not an independent discovery; I tested it on this workbook's own cells and it holds. I reached row 44 by following rows 37 and 40 of my unit to the cell that reads them.\n\nThe ILC block (rows 30 to 45) builds two estimates of the increase in water treatment from in-line chlorination, one from Pickering et al. 2019 (row 37) and one from the Kenya pilot (row 40), both labelled '... as a result of ILC (pp)'. Row 44 takes their weighted average with the weights in rows 42 and 43, and row 45 divides it by trial adherence to give the 'Best guess adherence adjustment for ILC' that the External validity adjustment tab reads. Row 44's own label says 'as a result of dispensers', and its cell note is the note of row 27 word for word ('everyone who treated water prior to dispensers switched to dispensers ...'). Row 27 is the dispensers result, in the block above, with exactly this label and note. The label and note of row 44 were copied from it and not changed. The tab has a real dispensers figure under the same words 17 rows higher (0.38 for Kenya against 0.61 here), so the duplicate label invites a reader to take one for the other. The November 2022 workbook this tab was copied from (sources/1sppKf7uwB) has the same label, so the slip was inherited, not introduced here. In this workbook the ILC rows feed only the unused ILC blocks of the External validity adjustment tab.",
+  "impact": {
+    "size": "none",
+    "basis": "A row label and its note. B44:D44 (0.6133282151, 0.5680183226, 0.5611159495) are computed from the ILC rows and are read by row 45 by position, so nothing changes when the label is corrected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

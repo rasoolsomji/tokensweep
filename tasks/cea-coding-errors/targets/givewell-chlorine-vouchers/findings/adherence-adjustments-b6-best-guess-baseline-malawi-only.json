@@ -1,0 +1,44 @@
+{
+  "id": "adherence-adjustments-b6-best-guess-baseline-malawi-only",
+  "snapshot": "ef3019e47235",
+  "unit": "adherence-adjustments-r0001-r0040",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Adherence adjustments!B6",
+    "Adherence adjustments!B8"
+  ],
+  "claim": "In the vouchers block the 'Best guess' column averages the Malawi and Kenya columns in rows 7, 9, 11 and 12, but its baseline B6 is =C6, the Malawi figure alone (3.8%), although the Kenya column now has its own baseline (D6, 9.3%); B8 (=B7-B6) therefore shows 27.8% where the two studies average 25.1%, and the column no longer adds up: B8 + B11 is 30.0% against B12 = 27.3%.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B5", "value": "Best guess"},
+    {"cell": "Adherence adjustments!B6", "formula": "=C6"},
+    {"cell": "Adherence adjustments!C6", "value": 0.038},
+    {"cell": "Adherence adjustments!D6", "formula": "=average(B71,B97)"},
+    {"cell": "Adherence adjustments!D6", "value": 0.09264367184},
+    {"cell": "Adherence adjustments!B7", "formula": "=average(C7:D7)"},
+    {"cell": "Adherence adjustments!B8", "formula": "=B7-B6"},
+    {"cell": "Adherence adjustments!B8", "value": 0.278},
+    {"cell": "Adherence adjustments!C8", "value": 0.265},
+    {"cell": "Adherence adjustments!D8", "value": 0.2363563282},
+    {"cell": "Adherence adjustments!B11", "formula": "=average(C11:D11)"},
+    {"cell": "Adherence adjustments!B11", "value": 0.02244826182},
+    {"cell": "Adherence adjustments!B12", "formula": "=average(C12:D12)"},
+    {"cell": "Adherence adjustments!B12", "value": 0.2731264259},
+    {"cell": "Adherence adjustments!C12", "formula": "=C8+C11"},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!D6", "formula": "=C6"},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!H6", "formula": "=average(B71,B97)"}
+  ],
+  "expected": "B6 should be the mean of the two studies' baselines, like the other rows of the column, so that B8 is the mean of C8 and D8 and rows 8 and 11 add up to row 12.",
+  "proposed_fix": [
+    {"cell": "Adherence adjustments!B6", "formula": "=average(C6:D6)"}
+  ],
+  "explanation": "Rows 5 to 13 work out the rise in water treatment from vouchers for two studies (column C, Dupas et al. 2023 in Malawi; column D, Dupas et al. 2016 in Kenya) and a 'Best guess' in column B. In each study column, row 8 is follow-up use less baseline use, row 11 is use by households the chlorine was passed on to, and row 12 is their sum. Column B is the simple mean of the two studies wherever it has a formula of its own: B7, B9, B11 and B12 are all =average(C:D), and the notes in E7 and E9 say 'Best guess: simple mean'. B6 is the exception: it is =C6, the Malawi baseline only.\n\nThe November 2022 workbook this tab was taken from (sources/1sppKf7uwB) shows why. There the Kenya column had no baseline of its own: D6 was =C6 and the note in E6 said 'Direct chlorine test data only available for Dupas et al 2021, so assuming similar rates across all scenarios'. With both studies on the same baseline, B6 = C6 was also their mean. In this workbook the Kenya baseline was replaced by the formula that the 2022 workbook kept in a side column (H6, =average(B71,B97), 9.3%), and the note now ends 'For Kenya, we average across baseline chlorination rates for DSW and ILC'. B6 was not changed with it.\n\nThe result is a best-guess column that contradicts itself. B8 is 31.6% - 3.8% = 27.8%, higher than either study's own figure in the same row (26.5% and 23.6%), because it takes the follow-up rate from both studies and the baseline from the lower one. And B8 + B11 = 27.8% + 2.2% = 30.0%, while B12, labelled as the overall increase and computed as the mean of C12 and D12, is 27.3%. With B6 = average(C6:D6) = 6.5%, B8 becomes 25.07% and B8 + B11 equals B12 exactly (0.25068 + 0.02245 = 0.27313).\n\nI considered whether B6 = C6 is meant, on the ground that only Malawi has direct test data. That would be a reason to change D6, and the authors did the opposite: they gave Kenya a different baseline and let it into the result through D8 and D12. Nothing in the column uses the Malawi-only baseline except B8, which nothing reads.",
+  "impact": {
+    "size": "small",
+    "basis": "Two stored numbers are wrong today but neither reaches an output cell: B6 is read only by B8, and B8 is read by nothing (the result B13 goes through B12, the mean of C12 and D12). recalc.py with B6 = average(C6:D6): B6 0.038 -> 0.06532183592; B8 0.278 -> 0.2506781641; B11, B12, B13 unchanged (0.02244826182, 0.2731264259, 0.5834809172); Vouchers!B60 14.86776423, B125 14.51572784 and B136 2867.994075 unchanged. A reader who takes the column at face value and adds rows 8 and 11 gets 30.0% and an adherence adjustment of 0.64 in place of 0.58."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
