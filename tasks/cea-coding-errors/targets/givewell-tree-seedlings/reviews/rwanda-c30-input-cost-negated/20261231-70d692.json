@@ -1,0 +1,57 @@
+{
+  "finding": "rwanda-c30-input-cost-negated",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not an independent find, and written by the same model as the finding: I audited the Rwanda tab (unit rwanda-r0001-r0051) and was told before I started that a finding on Rwanda!C30 was on file. Tracing the cost block of the Rwanda tab myself I reached the same point. 'Input Costs (one time)' C30 is =-H17, where H17 ('Total Input Costs (USD)', =H14+H15) adds two typed dollar amounts, both 0. The two other cost lines, labour (row 31) and land (row 32), are positive amounts (0.0132 and 0.1094638003 in year 0); 'TOTAL COSTS' C33 is =SUM(C30:C32) and profit C36 is =C28-C33, revenue less costs. So a positive input cost would enter the sum as a negative number and raise profit. The only other reader of Rwanda!H17 is Summary Tables!C6, which Summary Tables!C17 adds to labour and land as a positive cost, so the workbook uses the same cell with both signs. Comparing the five tabs with rows.py: Ethiopia!C29 and Burundi!C38 are =H17 and Kenya!C45 is =H18, with positive input costs in all three (0.0137, 0.15, 0.0046); Malawi!C32 is =-H17 like Rwanda, also over zeros. I looked for an innocent reading. There is no note on B30, C30, H14, H15 or H17 of the Rwanda tab. The input cells could in principle be meant to hold negative numbers, but they carry a dollar format and the same labels as in the tabs where the amounts are positive, and One Acre Fund's cost blocks elsewhere in this workbook that are negative (Program costs and room for more) are typed negative and negated once by their reader, not summed with positive costs. Rwanda and Malawi share other details of layout (the lower-case =ifs( rows with the year in row 19), which fits one having been copied from the other with the minus in place. The sign-error category and the latent size are right: both tabs have zero input costs today, so C30 is 0 and nothing differs.",
+  "impact_check": "My own recalc.py runs, with a different test input from the finding's. Rwanda!H15 (other input costs) set to 0.15, Burundi's value, as the workbook stands: Rwanda!C30 -> -0.15, total cost in year 0 Rwanda!C33 0.1226638003 -> -0.02733619965 (a negative cost), Rwanda!C50 0.08438045561 -> 0.08794179737 (+4.2%), C51 0.04057325762 -> 0.04413459938, Cost-effectiveness analysis!H132 10.05010626 -> 10.44271886 (+3.9%), J132 5.220674265 -> 5.613286863 (+7.5%), 'Cost-effectiveness analysis at '!D132 10.31661784 -> 10.72047876, Updated VOI!B44 17.83825255 -> 18.12262784. Same input with Rwanda!C30 set to =H17: C33 -> 0.2726638003, C50 -> 0.08081616183 (-4.2%), H132 -> 9.657168221 (-3.9%), J132 -> 4.827736227 (-7.5%), D132 -> 9.91242215, Updated VOI!B44 -> 17.55364153. With the input at zero the fix changes nothing. Malawi!H15 set to 0.15 as the workbook stands: Malawi!C35 0.6512494841 -> 0.5012494841, Cost-effectiveness analysis!K132 1.161217594 -> 1.22181526 (+5.2%); with Malawi!C32 set to =H17: C35 -> 0.8012494841, K132 -> 1.100587561 (-5.2%). The direction and rough size agree with the finding's figures for an input of 0.02.",
+  "evidence": [
+    {
+      "cell": "Rwanda!C30",
+      "formula": "=-H17"
+    },
+    {
+      "cell": "Rwanda!H17",
+      "formula": "=H14+H15"
+    },
+    {
+      "cell": "Rwanda!H14",
+      "value": 0
+    },
+    {
+      "cell": "Rwanda!H15",
+      "value": 0
+    },
+    {
+      "cell": "Rwanda!C33",
+      "formula": "=SUM(C30:C32)"
+    },
+    {
+      "cell": "Rwanda!C36",
+      "formula": "=C28-C33"
+    },
+    {
+      "cell": "Summary Tables!C6",
+      "formula": "=Rwanda!H17"
+    },
+    {
+      "cell": "Malawi!C32",
+      "formula": "=-H17"
+    },
+    {
+      "cell": "Ethiopia!C29",
+      "formula": "=H17"
+    },
+    {
+      "cell": "Burundi!C38",
+      "formula": "=H17"
+    },
+    {
+      "cell": "Kenya!C45",
+      "formula": "=H18"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

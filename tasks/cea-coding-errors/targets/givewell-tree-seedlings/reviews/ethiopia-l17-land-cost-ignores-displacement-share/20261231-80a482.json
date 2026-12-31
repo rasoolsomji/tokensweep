@@ -1,0 +1,41 @@
+{
+  "finding": "ethiopia-l17-land-cost-ignores-displacement-share",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not an independent find, and written by the same model as the finding: I audited the Rwanda tab (unit rwanda-r0001-r0051) and was told before I started that a finding on Rwanda!L17 was on file. Reading row 17 of the Rwanda tab on its own terms I reached the same point: the block under 'Land Opportunity Cost per tree' has three inputs (land per tree L14 = 1 m2, profit per acre of the alternative crop L15 = 443, and '% of trees displacing productive land' L16 = 100%), and the result L17 is =L15/4047*L14, which uses the first two only. trace.py shows Rwanda!L16 is read by one cell in the workbook, Summary Tables!C14, a display row; no calculation reads it. I then compared the same cell in the other four tabs with rows.py: Burundi!L17 and Malawi!L17 are =(L15/4047*L14)*L16 and Kenya!L18 is =(L16/4047*L15)*L17, each multiplying by its share (60.35%, 15%, 33%); Ethiopia!L17 has the same two-factor formula as Rwanda with L16 = 100%. I looked for an innocent reading. No note sits on K16, L16 or L17 in the Rwanda tab. A deliberate assumption of full displacement explains the value 100% but not an input cell that is labelled, filled in, shown in the summary table and connected to nothing; the three tabs that multiply were built on the same layout, and the 2023 version of the workbook in sources/1GEQDO03Zt is identical. Rows 32 of Rwanda (land cost per year) and 33, 36, 41, 43 to 51 downstream read L17 correctly, so the fix is confined to L17. The category and the latent size are right: with both shares at 100% no number differs today.",
+  "impact_check": "My own recalc.py runs. Rwanda!L16 set to 0.5 as the workbook stands: Rwanda!L17 0.1094638003 unchanged, Rwanda!C50 0.08438045561 and C51 0.04057325762 unchanged, Cost-effectiveness analysis!H132:J132 (10.05010626, 10.13117398, 5.220674265), 'Cost-effectiveness analysis at '!D132 10.31661784, Updated VOI!B44 17.83825255 and B51 9.919126274 all unchanged. Same input with Rwanda!L17 set to =(L15/4047*L14)*L16: L17 -> 0.05473190017, C50 -> 0.09429858816 (+11.8%), C51 -> 0.04931131961 (+21.5%), H132 -> 11.14350983 (+10.9%), I132 -> 11.2341063, J132 -> 6.183983448 (+18.5%), D132 -> 11.44134735 (+10.9%), Updated VOI!B44 -> 18.63022143 (+4.4%), B51 -> 10.31511072 (+4.0%). The fix alone, with L16 at 100%, changes nothing. Ethiopia!L16 set to 0.5: nothing changes as the workbook stands; with Ethiopia!L17 set to =(L15/4047*L14)*L16, L17 0.1848 -> 0.0924, Cost-effectiveness analysis!N132 1.799322289 -> 2.192434508 (+21.8%), O132 1.990027905 -> 2.454432898, 'Cost-effectiveness analysis at '!F132 2.487565669 -> 3.13796858 (+26.1%). These agree with the figures in the finding.",
+  "evidence": [
+    {
+      "cell": "Rwanda!K16",
+      "value": "% of trees displacing productive land"
+    },
+    {
+      "cell": "Rwanda!L16",
+      "value": 1
+    },
+    {
+      "cell": "Rwanda!L17",
+      "formula": "=L15/4047*L14"
+    },
+    {
+      "cell": "Summary Tables!C14",
+      "formula": "=Rwanda!L16"
+    },
+    {
+      "cell": "Burundi!L17",
+      "formula": "=(L15/4047*L14)*L16"
+    },
+    {
+      "cell": "Malawi!L17",
+      "formula": "=(L15/4047*L14)*L16"
+    },
+    {
+      "cell": "Kenya!L18",
+      "formula": "=(L16/4047*L15)*L17"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
