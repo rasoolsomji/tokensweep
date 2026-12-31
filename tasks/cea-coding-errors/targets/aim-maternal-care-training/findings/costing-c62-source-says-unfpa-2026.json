@@ -1,0 +1,93 @@
+{
+  "id": "costing-c62-source-says-unfpa-2026",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "costing-r0050-r0086",
+  "category": "label-mismatch",
+  "cells": [
+    "Costing!C62"
+  ],
+  "claim": "The source cell for the oxytocin price, Costing!C62, says 'UNFPA 2026', but the row is tagged 'USD 2022', E64 converts it with the 2022 factor, and the link on C62 is the 2022 GHSC procurement module that the misoprostol row cites; the two prices that do come from UNFPA's catalogue (rows 72 and 78) are tagged 'USD 2026' and converted with the 2026 factor.",
+  "evidence": [
+    {
+      "cell": "Costing!A62",
+      "value": "Cost per dose of Oxytocin"
+    },
+    {
+      "cell": "Costing!C62",
+      "value": "UNFPA 2026"
+    },
+    {
+      "cell": "Costing!D62",
+      "value": "USD 2022"
+    },
+    {
+      "cell": "Costing!E62",
+      "formula": "=26.89/100"
+    },
+    {
+      "cell": "Costing!E64",
+      "formula": "=E60*E61*E62*E63*'Assumptions & Guidance'!B103"
+    },
+    {
+      "cell": "Assumptions & Guidance!A103",
+      "value": 2022
+    },
+    {
+      "cell": "Assumptions & Guidance!B103",
+      "value": 1.036012066
+    },
+    {
+      "cell": "Costing!C67",
+      "value": "technical information for life-saving mnch products - module iii (2023)"
+    },
+    {
+      "cell": "Costing!D67",
+      "value": "USD 2022"
+    },
+    {
+      "cell": "Costing!E69",
+      "formula": "=E66*E67*E68*'Assumptions & Guidance'!B103"
+    },
+    {
+      "cell": "Costing!D72",
+      "value": "USD 2026"
+    },
+    {
+      "cell": "Costing!E75",
+      "formula": "=E71*E74*'Assumptions & Guidance'!B107"
+    },
+    {
+      "cell": "Costing!C78",
+      "value": "UNFPA 2026"
+    },
+    {
+      "cell": "Costing!D78",
+      "value": "USD 2026"
+    },
+    {
+      "cell": "Costing!E84",
+      "formula": "=E83*E77*'Assumptions & Guidance'!B107"
+    },
+    {
+      "cell": "Assumptions & Guidance!A107",
+      "value": 2026
+    }
+  ],
+  "expected": "C62 should name the document its link and unit point to (the 'technical information for life-saving MNCH products, module III' procurement guide, as on row 67), or, if the 26.89 is in fact a 2026 UNFPA catalogue price, D62 should say USD 2026 and E64 should convert with 'Assumptions & Guidance'!B107.",
+  "proposed_fix": [
+    {
+      "cell": "Costing!C62",
+      "value": "technical information for life-saving mnch products - module iii (2023)"
+    }
+  ],
+  "explanation": "The four drug costs in rows 59 to 84 come from two sources, and the workbook keeps them apart by price year. Misoprostol (row 67) cites the GHSC procurement guide 'technical information for life-saving mnch products - module iii (2023)', is tagged USD 2022 and is converted to 2023 dollars with 'Assumptions & Guidance'!B103, the 2022 factor (1.036). Tranexamic acid (row 72) and magnesium sulfate (row 78) cite UNFPA, link to pages of globalsupply.unfpa.org, are tagged USD 2026 and are converted with B107, the 2026 factor (0.912). The oxytocin price in row 62 sits across the two: its source cell says 'UNFPA 2026', but its unit says USD 2022, E64 converts it with the 2022 factor, and the hyperlink stored on C62 in the snapshot (the link column of snapshot/cells/04-costing.tsv) is the same ghsupplychain.org module 3 PDF that C67 links, not a UNFPA page. Three things in the row agree on the 2022 guide and one, the source text, says otherwise, so I take the source text as the stale side: it reads like the label of the two UNFPA rows typed onto this one. The other reading matters for the number, so I give it. Another agent left this row as a lead, pointing out that if 26.89 is a 2026 catalogue price then E64 is 13.5% too high (1.036/0.912). Converting with B107 instead would lower E64 from 0.139 to 0.123 and the results with drugs by 0.1% to 0.8%. I could not check the price against either document, since neither is in the repository; the link and the unit are the evidence the workbook itself offers. Either way one cell in the row is wrong: the source label, or the unit tag and the conversion.",
+  "impact": {
+    "size": "none",
+    "basis": "On the reading filed, only the text of C62 changes and no number can move. For information, the other reading (a 2026 price), recalc.py with Costing!E64 set to =E60*E61*E62*E63*'Assumptions & Guidance'!B107: E64 0.1392918223 -> 0.1226845515, E58 0.7572745146 -> 0.7406672438 (-2.19%), Results!F10 44.72896123 -> 44.4781704 (-0.561%), H10 24.55277378 -> 24.35700732 (-0.797%, the largest), L10 163.8398877 -> 163.6776254 (-0.099%, the smallest), Results table!D13 52.41816167 -> 52.17448363 (-0.465%). Results!F6:O6 and Results table!C13 leave drugs out and do not move."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

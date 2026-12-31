@@ -1,0 +1,60 @@
+{
+  "id": "costing-b63-description-says-average-of-1-to-4",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "costing-r0050-r0086",
+  "category": "label-mismatch",
+  "cells": [
+    "Costing!B63"
+  ],
+  "claim": "The description of Costing!E63, doses of oxytocin needed, begins 'Average of 1 to 4 doses', but the cell holds 1, the single 10 IU prevention dose that the same description quotes and that row 60 applies to every birth; an average of 1 to 4 would be 2.5.",
+  "evidence": [
+    {
+      "cell": "Costing!A63",
+      "value": "Doses Needed of Oxytocin"
+    },
+    {
+      "cell": "Costing!E63",
+      "value": 1
+    },
+    {
+      "cell": "Costing!A60",
+      "value": "Percent of births for which Oxytocin is needed"
+    },
+    {
+      "cell": "Costing!B60",
+      "value": "The use of oxytocin (10 IU, IM/IV) is recommended for the prevention of PPH for all births."
+    },
+    {
+      "cell": "Costing!E60",
+      "value": 1
+    },
+    {
+      "cell": "Costing!E62",
+      "formula": "=26.89/100"
+    },
+    {
+      "cell": "Costing!E64",
+      "formula": "=E60*E61*E62*E63*'Assumptions & Guidance'!B103"
+    },
+    {
+      "cell": "Costing!A71",
+      "value": "Percent of births for which TXA is needed"
+    },
+    {
+      "cell": "Costing!E71",
+      "value": 0.126
+    }
+  ],
+  "expected": "The description in B63 should say that one 10 IU dose per birth is counted, for prevention, and drop 'Average of 1 to 4 doses'; or, if treatment doses were meant to be counted, they should be applied to the share of births with haemorrhage and not to every birth.",
+  "proposed_fix": [],
+  "explanation": "Row 63 is 'Doses Needed of Oxytocin' and feeds E64, the oxytocin cost per birth, which multiplies it by the share of births that need oxytocin (E60, 100%) and the price of one 10 IU ampoule (E62). The description in B63 reads: 'Average of 1 to 4 doses', followed by a quotation from the procurement guide: for prevention of postpartum haemorrhage 10 IU is given, and for treatment 10 to 40 IU. The value is 1.00. One dose is what the rest of the block calls for: B60 says oxytocin is recommended for prevention for all births, at 10 IU, which is one ampoule, and that is the case E60 = 100% describes. The range of 1 to 4 ampoules in the quotation is the treatment dose, which applies only to births with haemorrhage (the block puts those at 12.6% in E71 for tranexamic acid), and an average over it would be 2.5, not 1. So the opening words of the description do not describe the cell. The formulas are coherent as they stand, which is why I file the description and not the value: applying 2.5 doses to every birth would contradict the quotation the description itself gives. For information, that other reading would be large: with E63 = 2.5, E64 goes from 0.139 to 0.348 and the results with drugs rise by 1.3% to 10%. Looked for an innocent reading: 'average of 1 to 4' cannot be made to equal 1, and no note or neighbouring row says the value was later reduced to the prevention dose. The description of E58, the total per birth, repeats the prevention sentence, which fits the value.",
+  "impact": {
+    "size": "none",
+    "basis": "On the reading filed, only the text of B63 changes and no number can move. For information, the other reading, recalc.py with Costing!E63 = 2.5: E64 0.1392918223 -> 0.3482295557, E58 0.7572745146 -> 0.966212248 (+27.6%), Results!H10 24.55277378 -> 27.01573123 (+10%, the largest), L10 163.8398877 -> 165.8813253 (+1.25%, the smallest), Results table!D13 52.41816167 -> 55.48389944 (+5.85%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "unit": "costing-r0050-r0086",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every formula. Text messages (rows 51 to 54): recomputed 2061/40/2 and the conversion with the 2017 factor ('Assumptions & Guidance'!B98), checked that row 51 multiplies by facilities reached (Reach!F5) and that G52:O52 scale Ghana's figure by each country's own price level. Commodities (rows 57 to 84): recomputed each drug's cost per birth by hand (oxytocin 0.1393, misoprostol 0.0207, tranexamic acid 0.4087, magnesium sulfate 0.1885) and their sum in E58; checked the year factor each one uses against its unit tag (rows 64 and 69 use the 2022 factor, rows 75 and 84 the 2026 factor) and that each is applied once; checked the magnesium sulfate arithmetic (5 g per ampoule, 500 g per pack, 44 g per case) against its description; checked that row 57 multiplies by births reached (Reach!F4) and the 13% supply adjustment ('Assumptions & Guidance'!B46, whose label matches). Price level (row 86): matched all ten stored values to the 2023 column (BP) of data_pricelevel for the right country row, and listed its readers (rows 28, 37 and 52). Totals: checked that rows 51 and 57 both reach row 6 and that row 7 leaves the commodities out as its label says. Read the link stored on each source cell in snapshot/cells/04-costing.tsv. After a git pull, ran unit.py --leads and pick.py --existing and tested both leads on these rows.",
+  "not_checked": "No typed price or share was checked against its source: the GHSC procurement guide, the UNFPA catalogue pages, Willcox 2017 and the papers cited for the shares of births are not in the repository. In particular I could not check whether the 2061 dollars from Willcox 2017 are 2017 dollars (the study's cost year may be earlier than its publication year), or whether the misoprostol price of 0.20 is per tablet or per 400 to 800 microgram dose. I did not audit rows 1 to 49 beyond reading the totals and the rows that read the price level.",
+  "findings": [
+    "costing-c62-source-says-unfpa-2026",
+    "costing-b63-description-says-average-of-1-to-4"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Costing!E62",
+      "suspicion": "Lead left by another agent: the source says 'UNFPA 2026' but the price is tagged and converted as 2022 dollars; if it is a 2026 price the oxytocin cost is 13.5% too high.",
+      "why_dismissed": "Tested and turned into the finding costing-c62-source-says-unfpa-2026, filed the other way round: the link stored on C62 is the 2022 GHSC procurement guide that row 67 cites, so the unit and conversion agree with the link and the source text is the odd one out. The finding gives the effect of the other reading (-0.1% to -0.8% on Results!F10:O10)."
+    },
+    {
+      "cells": "Costing!E73",
+      "suspicion": "Lead left by another agent, and noticed independently: doses of tranexamic acid are =average(1,2) = 1.5, while the quoted source gives the standard dose as two 5 mL ampoules (1,000 mg) and the priced item in E72 is a 10 mL ampoule of 100 mg/mL, also 1,000 mg, so one priced ampoule is one dose.",
+      "why_dismissed": "Not filed, left for a person. B74 treats one priced ampoule as one dose, so 1.5 reads as an average of one and two doses, and a second dose when bleeding continues is a known practice; but the row gives no description, and the only source quoted supports one dose. If the 2 is the 'two 5-mL ampoules' of the quotation counted against a 10 mL ampoule, the cost is a half too high: with E73 = 1, E75 0.4087325486 -> 0.2724883657, E58 -18%, Results!H10 24.55277378 -> 22.94672772 (-6.54%), Results table!D13 -3.81%. I could not show which was meant."
+    },
+    {
+      "cells": "Costing!E64",
+      "suspicion": "The oxytocin cost multiplies by the share of facilities that already have enough.",
+      "why_dismissed": "Real, and already filed as costing-e64-oxytocin-uses-share-with-enough. I re-derived it and wrote a review saying it is a re-derivation by the author's model, not a blind repeat find."
+    },
+    {
+      "cells": "Costing!F52:O52",
+      "suspicion": "Mechanical lead: the formula changes partway across the row.",
+      "why_dismissed": "Deliberate: Ghana's cost comes from the Ghana study and the other countries scale it by their price level relative to Ghana's, as the README says and as rows 28 and 37 do."
+    },
+    {
+      "cells": "Costing!A54, Costing!A52",
+      "suspicion": "The labels say 'per facility' but the figure is divided by the study's two years, so it is per facility per year.",
+      "why_dismissed": "The arithmetic is right for a yearly model (row 51 multiplies by facilities reached per year); the label is merely imprecise."
+    },
+    {
+      "cells": "Costing!E77",
+      "suspicion": "The description quotes 4.6% for pre-eclampsia and 1.4% for eclampsia; the cell uses 4.6% only.",
+      "why_dismissed": "Which women receive magnesium sulfate is a modelling choice, and the cell matches the first figure its description quotes."
+    },
+    {
+      "cells": "Costing!B82",
+      "suspicion": "The description says about 0.12 dollars per gram and 5.30 per treated case, while the cells compute 0.102 per gram and 4.49 per case.",
+      "why_dismissed": "The description reports the cited paper's own figures; the cells use the UNFPA pack price in E78, and the two are close. Not a contradiction between a value and its note."
+    },
+    {
+      "cells": "Costing!E61",
+      "suspicion": "Only oxytocin carries a 'share of facilities that already have it' factor; the other three drugs are costed for every birth that needs them.",
+      "why_dismissed": "A judgement about which drugs facilities lack, stated in row 61 as a subjective estimate."
+    },
+    {
+      "cells": "Costing!F57:O57",
+      "suspicion": "Commodity costs are not scaled by the country price level, unlike the text-message and training costs.",
+      "why_dismissed": "The drugs are priced from international catalogues, so the same price in every country is the coherent choice; the supply adjustment is applied once."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Costing!E30, Costing!F32, Costing!F53",
+      "note": "Three figures from Willcox 2017 are converted with the 2017 factor. If the study reports costs in an earlier year's dollars than its publication year, all three are understated by the same ratio; the paper is not in the repository. For whoever can check the study's cost year."
+    },
+    {
+      "cells": "Costing!E67:E68",
+      "note": "Misoprostol is priced at 0.20 per 'dose' with one dose needed, and the description calls it a '400-800 mcg tablet'. If the guide's 0.20 is the price of a 200 microgram tablet, a treatment dose of 800 micrograms would be four tablets. Not checkable here; misoprostol is under 3% of the commodity cost per birth."
+    }
+  ],
+  "feedback": "Evidence items can quote a cell's value or formula but not the hyperlink stored on it, although the snapshot's cells file keeps the link in its last column; the finding on C62 rests on that link and can only describe it in words. For a contradiction between a source label and the rest of its row I followed TASK.md's rule for a value against its note: the link, unit and conversion agree, so I filed the label as the stale side with impact none and gave the effect of the other reading. If maintainers think the side cannot be told, the same record should be read as a transcription-error of unknown size. I wrote a review of costing-e64-oxytocin-uses-share-with-enough although I knew of it beforehand, because the cell is in this unit; the review says it is not a blind repeat find.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

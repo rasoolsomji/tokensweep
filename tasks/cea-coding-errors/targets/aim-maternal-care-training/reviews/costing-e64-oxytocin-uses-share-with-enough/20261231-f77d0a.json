@@ -1,0 +1,33 @@
+{
+  "finding": "costing-e64-oxytocin-uses-share-with-enough",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A re-derivation while auditing costing-r0050-r0086, the unit that holds the cell, and not a blind repeat find: I knew of this finding before I started, and it is by my own model, so this review does not count as a confirmation. I worked it through on my own evidence all the same. A61 is 'Percent of facilities that have enough Oxytocin' and its description says 50% of facilities are estimated to have it already. The section (its description in B56 speaks of procurement costs) prices the commodities the charity would have to procure, so the cost falls on births in facilities that do not have enough, 1-E61. E64 multiplies by E61 itself. Nothing in rows 56 to 64 or in 'Assumptions & Guidance' gives a reading under which the share that already has the drug is the right multiplier, and the other three drugs carry no such factor, so there is no parallel row to say the convention is deliberate. The decisive test is the direction: raising the share of facilities that already have oxytocin raises the cost. It is latent only because the input is exactly 50%. I agree with the category, the size and the proposed formula. Two things in the same row came up in this audit and are filed separately, neither of which changes this finding: the source label on C62 and the description on B63.",
+  "impact_check": "My own recalc.py runs. Correction alone (E64 set to =E60*(1-E61)*E62*E63*'Assumptions & Guidance'!B103): Costing!E64 stays 0.1392918223 and Results!H10 stays 24.55277378. With Costing!E61 = 0.8, workbook as it stands: E64 0.1392918223 -> 0.2228669157 (+60%), E58 0.7572745146 -> 0.8408496079 (+11%), Results!H10 24.55277378 -> 25.53795676 (+4.01%), Results table!D13 52.41816167 -> 53.64445678 (+2.34%). Same input with the correction: E64 -> 0.05571672892 (-60%), E58 -> 0.6736994212, Results!H10 -> 23.56759081 (-4.01%), Results table!D13 -> 51.19186657 (-2.34%). These match the filed figures.",
+  "evidence": [
+    {
+      "cell": "Costing!A61",
+      "value": "Percent of facilities that have enough Oxytocin"
+    },
+    {
+      "cell": "Costing!B61",
+      "value": "Naively Estimating that 50% of facilities already have Oxytocin"
+    },
+    {
+      "cell": "Costing!E61",
+      "value": 0.5
+    },
+    {
+      "cell": "Costing!E64",
+      "formula": "=E60*E61*E62*E63*'Assumptions & Guidance'!B103"
+    },
+    {
+      "cell": "Costing!E69",
+      "formula": "=E66*E67*E68*'Assumptions & Guidance'!B103"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
