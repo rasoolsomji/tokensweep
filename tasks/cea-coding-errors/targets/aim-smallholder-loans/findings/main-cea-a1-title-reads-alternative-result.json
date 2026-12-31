@@ -1,0 +1,73 @@
+{
+  "id": "main-cea-a1-title-reads-alternative-result",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0362-r0380",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!A1"
+  ],
+  "claim": "The title in A1, \"CEA: ... USD/consumption doubling\", takes its figure from B380, the last line of the 'NEGATIVE COSTS MODEL (Alternative)' block, and not from B366, the '$/Impact' line of '** Result 4 – cost effectiveness FINAL RESULT **'; the two are equal only while the optional government costs are zero.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A1",
+      "formula": "=\"CEA: \"&B380&\" USD/consumption doubling\""
+    },
+    {
+      "cell": "Main CEA!A376",
+      "value": "NEGATIVE COSTS MODEL (Alternative)"
+    },
+    {
+      "cell": "Main CEA!A380",
+      "value": "R6: Cost effectiveness per year ($/Impact)"
+    },
+    {
+      "cell": "Main CEA!B380",
+      "formula": "=B377/B378"
+    },
+    {
+      "cell": "Main CEA!B377",
+      "formula": "=B363+B284*B312"
+    },
+    {
+      "cell": "Main CEA!A362",
+      "value": "** Result 4 – cost effectiveness FINAL RESULT **"
+    },
+    {
+      "cell": "Main CEA!A366",
+      "value": "R4: Cost effectiveness per year ($/Impact)"
+    },
+    {
+      "cell": "Main CEA!B366",
+      "formula": "=B363/B364"
+    },
+    {
+      "cell": "Main CEA!A370",
+      "value": "DISBENEFITS MODEL (Preferred)"
+    },
+    {
+      "cell": "Country data!I1",
+      "value": "Headline result:"
+    },
+    {
+      "cell": "Country data!J1",
+      "formula": "='Main CEA'!$B$366"
+    }
+  ],
+  "expected": "A1 should show the model's final result, B366 (R4, US dollars per consumption doubling), the cell that the template's own 'Headline result' cell reads.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!A1",
+      "formula": "=\"CEA: \"&B366&\" USD/consumption doubling\""
+    }
+  ],
+  "explanation": "What the cell is. A1 is the first cell of the model tab and gives the model's result as a title: 'CEA: 12.1399903887537 USD/consumption doubling'. The label names no variant, so a reader takes it as the result of the CEA.\n\nWhat it reads. B380 is 'R6: Cost effectiveness per year ($/Impact)' under the heading 'NEGATIVE COSTS MODEL (Alternative)' (A376). Its cost, B377 '=B363+B284*B312', is the final result's cost plus 33% (B284) of the expected costs to governments and other charities (B312); its impact, B378, is the final result's impact. R6 is the second of two variants under 'Result 5 – cost effectiveness, inc. costs to government and other actors' (A369); the first, R5, is headed 'DISBENEFITS MODEL (Preferred)' (A370).\n\nWhat the workbook calls its result. Row 362 heads R4 '** Result 4 – cost effectiveness FINAL RESULT **'; the Key tab says of the R4 figures that they 'are the key results to look at' (Key!E60); and the template's own summary cell, 'Country data'!J1, labelled 'Headline result:' and called 'CEA result in box J1' in the note on G1 of that tab, reads 'Main CEA'!$B$366. So the workbook has two cells that restate its result, and they read different rows. B367, the same result in dollars per DALY, also reads B366.\n\nWhy it is not the template's doing. No other aim- target has a title of this kind (I listed every A1 formula in every aim- snapshot: apart from this one they are the older template's guard formula that prints 'Inputs', and one data import; none shows a result). Where a sister model has the 'Headline result' cell it reads the R4 '$/Impact' row (aim-differentiated-learning 'Country data'!J1 ='Main CEA'!$B$270; aim-brick-kilns 'Country data'!J1 ='CEA-Health'!$B$313 and J3 ='CEA-GHG'!$B$321). The title was added for this workbook, and B380 is the last filled row of the sheet, which is the likeliest reason it was chosen.\n\nThe innocent reading I tried. The author might have wanted the title to show the most inclusive figure, with government costs. Against that: the workbook's own labels make R5, not R6, the preferred government-cost figure, so on that reading the title would read B374; the government-cost section was not used at all (B290:B292 are 0, the population and GDP cells B285 and B286 are empty, B374 shows #VALUE!); and nothing in the title says it includes costs to other actors. Under either intention the 'Alternative' row is not the one the labels point to. I cannot exclude that B380 was picked because B374 is broken (a filed finding, main-cea-b320-unit-test-never-matches), which is why confidence is medium and not high. Two earlier audits of this target saw this point and left it in their coverage records for that reason; this is not a new discovery, only a decision to file it after comparing the labels and the sister models.\n\nNothing changes today because B312 is 0, so B377 = B363 and B380 = B366.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Today A1 shows 12.13999039 (to nine digits; the tool's own recomputation of A1 prints 12.1399903905217 against the stored 12.1399903887537) and B366 = B380 = 12.13999039. With a yearly cost to government entered, --set 'Main CEA!B291=100000': B366 12.13999039 -> 12.13999039 and 'Country data'!J1 12.13999039 -> 12.13999039, but B380 12.13999039 -> 13.90616137 (+14.5%) and A1 -> 'CEA: 13.9061613670669 USD/consumption doubling'. With a cost to government per household instead, --set 'Main CEA!B292=5': B380 -> 13.36482075 and A1 follows it, B366 unchanged. With the same B291 = 100000 and A1 set to =\"CEA: \"&B366&\" USD/consumption doubling\": A1 stays 'CEA: 12.1399903905217 USD/consumption doubling'. No output cell (B365:B367) is affected in any case; only the title is."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
