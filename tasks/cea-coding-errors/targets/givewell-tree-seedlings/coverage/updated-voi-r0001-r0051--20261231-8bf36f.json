@@ -1,0 +1,59 @@
+{
+  "unit": "updated-voi-r0001-r0051",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "All 21 formula cells and all 12 typed values of the tab, row by row, each reference followed with trace.py --brief. Scenario rows: checked that B13, B24 and B30 take the summary table's rows for the countries their notes name (the summary lists Kenya, Burundi, Rwanda in A3:A5 while the funding block it reads lists Kenya, Rwanda, Burundi in rows 16 to 18; C3, C4 and C5 read rows 16, 18 and 17, and B3:B5 read columns B, C, D of the at-scale analysis, headed Kenya, Burundi, Rwanda, so each country's cost-effectiveness is paired with its own funding gap); that the gaps are annual (averages of six yearly figures in thousands, times -0.001 to millions, times 1000000 here to dollars) and are multiplied by units of value per dollar; that B14 and B31 weight Burundi and Rwanda by their gaps; that the probabilities B17, B23 and B29 sum to one by construction (B29 is one minus the other two); that B20, B26 and B32 each subtract scenario 0's funding once; that B34 pairs each probability with its own scenario; that B35 is a ten-year annuity of the yearly figure at B9; that B40 sums rows 37 to 39 and B42 applies it once; that B43 and B44 divide by the study cost and the cash benchmark once each; and B50 and B51 (see the review of the finding on file). Typed values: whence.py on B4:B10 and B37:B48; B10 (0.00335) against the cited GiveDirectly!B86 (335.453394 per 100,000 dollars) and against the 335/100000 in the analysis tabs. Compared the whole tab with the 2023 version in sources/1GEQDO03Zt: only B4 (1333388 there, 1652649 here) and the cells that divide by it differ; B42 is 98759.24029 in both. Compared the construction with GiveWell's value of information tabs in targets/givewell-ors-zinc-bauchi (VOI) and targets/givewell-elmis-trial (VOI), which are built on a different template. Tested the two leads left for B19 and B26 and the note on the '(millions)' labels. recalc.py runs are quoted in the findings, the review and the leads below.",
+  "not_checked": "The study cost in B4 cannot be checked: its note cites a budget table in a proposal that is not in the repository, and the same note stands over a different figure in the 2023 version, so it does not say where the new amount comes from. The values behind 'Program costs and room for more'!B3:C5 (the at-scale analysis and One Acre Fund's funding projections) belong to other units; I only checked that the right cells are read. The typed guesses (B7, B8, B9, B17, B23, the 15% in B19 and B25, B37 to B39, B47, B48) are judgements and were read for plausibility only.",
+  "findings": [
+    "updated-voi-a13-millions-label-on-dollars",
+    "updated-voi-c24-note-kenya-figures-stale"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Updated VOI!B19",
+      "suspicion": "Not filed, but a person should look at it: it is the largest open question on this tab. B19, 'Cost-effectiveness of funding we allocate away from 1AF in this scenario', is 85% of the weighted average of Kenya, Burundi and Rwanda ('Program costs and room for more'!B3:B5 weighted by C3:C5, 9.65), giving 8.20. The funding allocated away in the negative scenario is B13-B18, which C13 says is the Rwanda and Burundi gap; Kenya is not funded in scenario 0, so none of the money moved is Kenya's. The Rwanda and Burundi average is B14 (10.29, read by nothing), and 85% of it is 8.75. As written, the money moved is marked down by 20% from the tab's own best guess for it, not 15%. recalc.py with B19 set to the same formula over B4:B5 and C4:C5: B19 8.204989435 -> 8.748257209, B20 30174.52807 -> 21042.07557, B34 17053.03125 -> 14008.88042, B44 17.83825255 -> 14.65393121, B51 9.919126274 -> 8.326965604. The note on C19 reads 'Assume that with a positive update, CE is 15% lower ...' in the negative scenario, so the row was made by copying row 25, whose formula has the same B3:B5 range.",
+      "why_dismissed": "The workbook cannot settle whether the three-country range is a leftover from the copy or the base the author meant. C19 and C25 both describe the base in the same words, 'the weighted average of our best guess at scale', and in row 25 that is the three-country average, so a reading under which the author applies plus and minus 15% to one programme-wide figure is coherent. B26 has the same kind of simplification (next entry), which suggests the tab treats the programme's cost-effectiveness in a scenario as a single number. The 2023 version is identical, and the two other GiveWell value of information tabs in this repository use a different template (the ORS and zinc one does value 'this reallocated funding' at its own conditional average, which supports the principle but not the intent here). I put the chance that the authors would call it a slip at about one half, and the handoff instructions I work under say to leave a point for a person when the workbook cannot settle intent."
+    },
+    {
+      "cells": "Updated VOI!B26",
+      "suspicion": "In the positive scenario the extra funding B24-B13 is Kenya's gap alone (5.69 million dollars), since Burundi and Rwanda are funded with or without the study. B26 values it at B25, 115% of the three-country average (11.10), not at 115% of Kenya's own figure (9.089286182 * 1.15 = 10.45, the comparison the note on C24 itself makes). recalc.py with B26 set to =(B24-B13)*('Program costs and room for more'!B3*1.15-B8)*B10: B26 20984.56568 -> 8628.894661, B44 17.83825255 -> 13.53005309, B51 9.919126274 -> 7.765026544. With this and the B19 change together: B34 17053.03125 -> 9890.323411, B44 -> 10.34573175, B51 -> 6.172865874.",
+      "why_dismissed": "B25 does what its label says ('Cost-effectiveness of funding to 1AF in this scenario' is the average over all three funded countries), and B26 has the same form as B20 and B32: change in funding times the scenario's cost-effectiveness less the counterfactual. Valuing the marginal funding at the scenario's average is a simplification of the template, not a reference that lands on the wrong cell, and correcting it means a new term, not a different cell. Left for a person, with the figures."
+    },
+    {
+      "cells": "Updated VOI!C19",
+      "suspicion": "The note for the negative scenario says 'Assume that with a positive update, CE is 15% lower'. 'Positive' should be 'negative'.",
+      "why_dismissed": "A wrong word in a note carried over from C25; the scenario heading and '15% lower' leave no doubt about what is meant, and the formula uses (1-0.15). Recorded here as evidence that row 19 was copied from row 25."
+    },
+    {
+      "cells": "Updated VOI!B10",
+      "suspicion": "The typed 0.00335 differs from the cited figure (GiveDirectly!B86 = 335.453394 per 100,000 dollars, B87 = 0.00335453394) by 0.135%.",
+      "why_dismissed": "Rounding of an entered value, and the analysis tabs use the same rounded 335/100000, so the benchmark is consistent across the workbook."
+    },
+    {
+      "cells": "Updated VOI!B14",
+      "suspicion": "The scenario 0 cost-effectiveness is read by nothing, which can mean a later formula points elsewhere by mistake.",
+      "why_dismissed": "No formula in the tab needs it under the tab's method (each scenario's value is the change in funding times that scenario's own cost-effectiveness less the counterfactual). B31 repeats its formula instead of referring to it, with the same result. It bears on the B19 question above: 85% of B14 is the alternative value for B19."
+    },
+    {
+      "cells": "Updated VOI!B38, Updated VOI!B47",
+      "suspicion": "Funding of the study by someone else might be deducted twice: 5% in the downside adjustment (B38, inside B42) and 50% in the funging block (B47).",
+      "why_dismissed": "Different events by their labels: B38 is the study being funded by anyone a few years later, B47 is One Acre Fund paying for it now out of its own money, and rows 46 to 51 are headed 'Illustrative'. Not demonstrable as a double count."
+    },
+    {
+      "cells": "Updated VOI!B4",
+      "suspicion": "The study cost changed from 1333388 in the 2023 version to 1652649 while its note, which cites a 2022 budget table, is word for word the same.",
+      "why_dismissed": "The cited budget is not in the repository, so neither figure can be compared with it, and the workbook's title says the 2024 version is an update. Nothing in the workbook contradicts the new figure."
+    },
+    {
+      "cells": "Updated VOI!B35",
+      "suspicion": "Ten years of benefits are counted from the year after the grant, with no allowance for the years the trial takes before it can change funding.",
+      "why_dismissed": "A modelling choice of the template (the note on B9 says the discount rate is subjective and may cover such things); not a mechanical slip."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The existing handoff on 'Program costs and room for more'!C6 (Tanzania left out of 'Other countries of unknown CE') still stands; I did not repeat it. I was told of the finding on B50 before I began, so my review of it says it is not a blind repeat find. Choice made where the instructions left room: I filed the '(millions)' labels because a typed input (B18) sits under one of them and wrong-unit labels have been filed in other targets, and I did not file B19 because I could not get above about an even chance that it is unintended; a second opinion from another model family on B19 would be worth having, since it moves the headline figure by 18%. tools: the source snapshot's meta.json lists gid 1015876160 as null, so the tab behind the link in the note on C24 had to be identified by content.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

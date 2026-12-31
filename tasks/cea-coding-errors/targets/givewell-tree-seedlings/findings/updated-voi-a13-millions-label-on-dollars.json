@@ -1,0 +1,100 @@
+{
+  "id": "updated-voi-a13-millions-label-on-dollars",
+  "snapshot": "a534d086679b",
+  "unit": "updated-voi-r0001-r0051",
+  "category": "label-mismatch",
+  "cells": [
+    "Updated VOI!A13",
+    "Updated VOI!A18",
+    "Updated VOI!A24",
+    "Updated VOI!A30"
+  ],
+  "claim": "The four rows labelled 'Annual funding to 1AF in this scenario (millions)' (A13, A18, A24, A30) hold whole dollars, not millions: B13, B24 and B30 multiply the summary table's millions by 1,000,000 and the rows that read them (B20, B26, B32) multiply by units of value per dollar, so the '(millions)' in the labels is wrong, and the typed input B18 has to be entered in dollars although its label asks for millions.",
+  "evidence": [
+    {
+      "cell": "Updated VOI!A13",
+      "value": "Annual funding to 1AF in this scenario (millions)"
+    },
+    {
+      "cell": "Updated VOI!B13",
+      "formula": "= sum('Program costs and room for more'!C5,'Program costs and room for more'!C4)*1000000"
+    },
+    {
+      "cell": "Updated VOI!B13",
+      "value": 5017977.044
+    },
+    {
+      "cell": "Updated VOI!A18",
+      "value": "Annual funding to 1AF in this scenario (millions)"
+    },
+    {
+      "cell": "Updated VOI!B18",
+      "value": 0
+    },
+    {
+      "cell": "Updated VOI!A24",
+      "value": "Annual funding to 1AF in this scenario (millions)"
+    },
+    {
+      "cell": "Updated VOI!B24",
+      "formula": "=sum('Program costs and room for more'!C3:C5)*1000000"
+    },
+    {
+      "cell": "Updated VOI!B24",
+      "value": 10708077.15
+    },
+    {
+      "cell": "Updated VOI!A30",
+      "value": "Annual funding to 1AF in this scenario (millions)"
+    },
+    {
+      "cell": "Updated VOI!B30",
+      "formula": "=sum('Program costs and room for more'!C4:C5)*1000000"
+    },
+    {
+      "cell": "Updated VOI!B20",
+      "formula": "=(B13-B18)*(B8-B19)*B10"
+    },
+    {
+      "cell": "Updated VOI!A10",
+      "value": "Units of value per dollar on unconditional cash transfers"
+    },
+    {
+      "cell": "Program costs and room for more!C2",
+      "value": "Annual room for more funding ($M, Blue Sky)"
+    },
+    {
+      "cell": "Program costs and room for more!C3",
+      "value": 5.690100107
+    }
+  ],
+  "expected": "The labels on A13, A18, A24 and A30 should say the amounts are in dollars (for example 'Annual funding to 1AF in this scenario'), as the values and the formulas that read them are. The formulas should stay as they are.",
+  "proposed_fix": [
+    {
+      "cell": "Updated VOI!A13",
+      "value": "Annual funding to 1AF in this scenario"
+    },
+    {
+      "cell": "Updated VOI!A18",
+      "value": "Annual funding to 1AF in this scenario"
+    },
+    {
+      "cell": "Updated VOI!A24",
+      "value": "Annual funding to 1AF in this scenario"
+    },
+    {
+      "cell": "Updated VOI!A30",
+      "value": "Annual funding to 1AF in this scenario"
+    }
+  ],
+  "explanation": "Each of the four scenarios has a row labelled 'Annual funding to 1AF in this scenario (millions)'. The amounts come from the summary table in 'Program costs and room for more', whose column C is headed 'Annual room for more funding ($M, Blue Sky)' and holds millions (C3 is 5.69). B13, B24 and B30 sum cells of that column and multiply by 1000000, so they hold dollars: B13 and B30 are 5,017,977 and B24 is 10,708,077, shown with the number format \"$\"#,##0. The rows that read them need dollars: B20, B26 and B32 multiply the difference in funding by a difference in multiples of cash and by B10, 'Units of value per dollar on unconditional cash transfers' (0.00335). So the arithmetic is consistent in dollars and only the '(millions)' in the four labels is wrong. It is not harmless to a user: B18 is a typed input under the same label, and anyone revising it as the label asks would be out by a factor of a million. With recalc.py, entering 2 in B18 for a 2 million dollar gap leaves B20 at 30174.51604 and B44 at 17.83824835 (unchanged to five figures), where the 2,000,000 the formulas need gives B20 18147.95728 and B44 13.6448044. Looked for an innocent reading: there is no note on these rows; the cells cannot be read as millions, since 5,017,977 million dollars a year is not a funding gap of one programme and B20 would then be a million times too large against the study cost in B4, which is in dollars. GiveWell's value of information tab for another grant in this repository (targets/givewell-ors-zinc-bauchi, tab VOI) keeps its funding rows in millions under '(millions)' labels and multiplies by 10^6 in the units-of-value row; here the multiplication was moved into the funding rows and the label kept. The 2023 version of the workbook (sources/1GEQDO03Zt) has the same labels and formulas.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of four labels is wrong; the formulas are consistent in dollars and no number changes when the labels are corrected. For information, the hazard for the typed cell under the label, with recalc.py: --set 'Updated VOI!B18=2' gives B20 30174.52807 -> 30174.51604, B44 17.83825255 -> 17.83824835, B51 9.919126274 -> 9.919124177; --set 'Updated VOI!B18=2000000' gives B20 30174.52807 -> 18147.95728, B44 17.83825255 -> 13.6448044, B51 9.919126274 -> 7.822402199."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
