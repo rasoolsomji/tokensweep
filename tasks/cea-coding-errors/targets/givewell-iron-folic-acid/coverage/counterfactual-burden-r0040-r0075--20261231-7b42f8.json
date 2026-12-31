@@ -1,0 +1,50 @@
+{
+  "unit": "counterfactual-burden-r0040-r0075",
+  "snapshot": "c2702c7b210b",
+  "completed": true,
+  "checked": "Read every row of the unit and traced each formula. Rows 45 and 58 (the 2021 starting values): listed with lookup.py the rows of the first pasted table in 'GBD 2021 estimates' that each FILTER matches. Each of the four cells matches exactly one row, for its own state: B45 Bihar 1687.7143 (row 11014), C45 Uttar Pradesh 1618.2546 (row 11590), B58 Bihar 1148.7393 (row 11026), C58 Uttar Pradesh 1121.6392 (row 11602); all are YLDs, age 'Under 20', unit 'Rate (per 100,000)'. The filters do not key on condition, sex or year, so I counted the distinct values in those columns of the table: only 'Anemia', 'Both' and 2021, so nothing else can match. The table also holds 'Number' rows for the same keys (for example Bihar 939614.3); the filters ask for the rate, as the labels in rows 69 and 70 say. No column reads India or the other state. Rows 46 to 53 and 59 to 66: each year is the year above times one plus the trend, with the anaemia block reading $B$19 and the iron deficiency block $B$40 (both -4%); the anchors hold across the two columns. Rows 69 and 70: the averages take rows 49 to 53 and 62 to 66, which are 2025 to 2029 as the labels say. Rows 74 and 75: each column multiplies its own average by its own cell of row 72 (the two formula patterns differ only in which cell of row 72 is anchored). Row 72: the note cites cell B47 of GiveWell's 2022 model of the programme (sources/1H2titzaTS, 'Counterfactual burden'), which holds 1.208709616; the typed 1.21 is that figure rounded. Downstream: 'Iron supplementation CEA'!E15:F15 read B74 and C74, and E19:F19 divide B75 by B74 and C75 by C74, Bihar under Bihar and Uttar Pradesh under Uttar Pradesh; the hidden Andersen copy does the same; no other tab reads this tab. Row 35 of the main model divides the rate by 100,000 before multiplying by people reached, and the simple CEA row 6 does the same. With recalc.py I changed B19, B40 and row 72 in turn and confirmed that the forecasts, rows 69 to 75, the two main-model rows and the output cells respond as the layout implies (B40 from -4% to -2%: E19 0.6806 to 0.7693, E70 17.28 to 19.75; B19 from -4% to -2%: E15 1601 to 1810, E70 17.28 to 16.40). Then pulled, ran unit.py --leads (no leads, no findings on these rows) and searched the target's three coverage records for handoffs naming this tab (none).",
+  "not_checked": "The two typed trend guesses of -4% (B19, which is outside the unit, and B40) are judgement values with no source to check; I only compared them with the yearly changes in column C. I did not audit rows 1 to 38 (the India series by age band and their weights), the pasted GBD tables themselves, or anything in the main model beyond the rows that read this unit. The pasted state rows were not compared with IHME's published data, which is not in the repository.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Counterfactual burden!B74:C74",
+      "suspicion": "The adjustment in row 72 is labelled as higher iron deficiency among children not receiving supplementation, but row 74 applies it to anaemia from all causes as well as to iron deficiency (row 75), so it cancels out of the iron deficiency share in 'Iron supplementation CEA'!E19:F19 and raises all anaemia, including anaemia not due to iron deficiency, by 21%.",
+      "why_dismissed": "A modelling choice I cannot show to be unintended. The cited 2022 model derives the 1.21 from the effect of supplementation on anaemia and the share of children covered ('Supplementary calcs for counter'!B16:B19), and this model's effect (risk ratio 0.5 from Low et al.) is also an effect on anaemia, so scaling the anaemia rate is consistent with how the factor was built; the row 74 label says 'with adjustments'. For a person who reads it the other way: with B74 as B69+(B72-1)*B70, E15 would be 1512 instead of 1601 and E19 0.7206 instead of 0.6806."
+    },
+    {
+      "cells": "Counterfactual burden!B72:C72",
+      "suspicion": "Typed 1.21 where the cited cell holds 1.208709616, and one national figure used for both states.",
+      "why_dismissed": "Rounding of an entered value (0.11% apart; with 1.2087 E70:F70 fall by 0.07%). The cited figure is a rough national guess (coverage of 25%/0.7) and the workbook has no state version of it."
+    },
+    {
+      "cells": "Counterfactual burden!C40",
+      "suspicion": "The note says iron deficiency declined by 1% to 2% a year in the most recent years with data, and the same wording is in C19 for anaemia and in the 2022 model this tab was adapted from; the latest year now in the tab, 2022, shows a decline of 0.32% (C38) and 0.27% for anaemia (C17).",
+      "why_dismissed": "Every other year from 2011 to 2021 is between 1.07% and 1.66%, so the note is true of all but the last row, and the trend itself is a stated rough guess. Loose wording at most; no number depends on it."
+    },
+    {
+      "cells": "Counterfactual burden!B58:C58",
+      "suspicion": "The iron deficiency lookups take the state name from row 44, the header of the anaemia block, and not from their own header in row 57.",
+      "why_dismissed": "Rows 44 and 57 hold the same two names in the same columns, so the lookup is right; it would only matter if someone reordered one header and not the other."
+    },
+    {
+      "cells": "Counterfactual burden!B45:C45",
+      "suspicion": "The base rate is for everyone under 20, including children under six months, while the tab's title rows describe ages six months to 19; and the 2021 base is rolled forward at -4% a year although the India series above has a 2022 value.",
+      "why_dismissed": "The pasted state rows only exist for 'Under 20' and for 2021, and the main model's label for the row says '<20 year-olds'. The India series in rows 5 to 38 is read by nothing but its own column C; the forecast uses the typed trend by design."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Iron supplementation CEA!E50:F50",
+      "note": "Not a claim of error, a difference for a person to weigh. The anaemia stream for the two states uses the 2025-2029 forecast and the 1.21 uplift from 'Counterfactual burden' rows 69 to 75, but the income stream's prevalence of iron deficiency in E50:F50 is read straight from the 2021 GBD row with neither. GiveWell's 2022 model of the programme (sources/1H2titzaTS, 'Counterfactual burden' rows 94 to 100) forecast the prevalence at the same -4% and applied the same uplift to it. Doing so here would multiply E50:F50 by 0.7841*1.21 = 0.949 (0.4084 to 0.3874, 0.3970 to 0.3767) and move E70:F70 from 17.28 and 17.02 to 16.89 and 16.64 (-2.3%). Nothing in the workbook says whether leaving it out was intended."
+    },
+    {
+      "cells": "Counterfactual burden!B5:C38",
+      "note": "For the auditor of rows 1 to 38: nothing outside those rows reads the India series or the yearly changes in column C. The forecasts in rows 45 to 66 start from state rows of 'GBD 2021 estimates' and use the typed trends in B19 and B40, so a slip in the age weights or in the lookups of rows 5 to 38 cannot reach the output cells; it can only affect how well the notes in C19 and C40 describe the data."
+    }
+  ],
+  "feedback": "trace.py --brief flags 'Iron supplementation CEA'!E15:F15 as reading columns headed '6 months - 19 years old' and 'Percent decline per year'. Those are row 3's headers for the India series at the top of the tab; the block the cells sit in is headed Bihar and Uttar Pradesh in row 68, so the flag is a false alarm (the full trace does show the nearer heading). I was told when handed this unit that an earlier audit found rows that look up India for the state columns; in this tab no row does (that point concerns 'Iron supplementation CEA' rows 22 and 51, where the pasted population table has India only).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
