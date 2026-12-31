@@ -1,0 +1,123 @@
+{
+  "id": "attrition-rates-discount-from-r-t2-response-rates-headed-attrition",
+  "snapshot": "4e8ac80051bb",
+  "unit": "attrition-rates-discount-from-r-r0001-r0010",
+  "category": "label-mismatch",
+  "cells": [
+    "Attrition Rates Discount from R!T2:Y3",
+    "Attrition Rates Discount from R!T4:Y8",
+    "Attrition Rates Discount from R!R3:S3",
+    "Effects!B9"
+  ],
+  "claim": "Columns T:U and W:X are headed 'Percent Attrition (Non Response)' but compute responders divided by baseline n, the share who responded, so the differences in V and Y and the discount in AD4 have the opposite sign from an attrition difference; reading them as attrition, Effects!B9 says there is more attrition in the control group, when the cells show more in the treatment group (60.1% against 54.4% at 3 months).",
+  "evidence": [
+    {
+      "cell": "Attrition Rates Discount from R!T2",
+      "value": "Percent Attrition (Non Response) at 0 months"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!W2",
+      "value": "Percent Attrition (Non Response) at 3 months"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!P3",
+      "value": "# Responders in Treatment (at 0 mo follow up)"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!N3",
+      "value": "n in treatment"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!T4",
+      "formula": "=P4/N4"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!P4",
+      "formula": "='HLI data on Kaya Guides'!BR4"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!N4",
+      "formula": "='HLI data on Kaya Guides'!BA4"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!W4",
+      "formula": "=R4/N4"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!W4",
+      "value": 0.4275618375
+    },
+    {
+      "cell": "Attrition Rates Discount from R!X4",
+      "value": 0.5559440559
+    },
+    {
+      "cell": "Attrition Rates Discount from R!Y4",
+      "formula": "=W4-X4"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!Y4",
+      "value": -0.1283822185
+    },
+    {
+      "cell": "Attrition Rates Discount from R!T8",
+      "value": 0.7781954887
+    },
+    {
+      "cell": "Attrition Rates Discount from R!AC4",
+      "formula": "=AA4*Y4"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!AD4",
+      "formula": "=sum(AC4:AC8)"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!AD4",
+      "value": -0.06115565447
+    },
+    {
+      "cell": "Effects!B9",
+      "value": "There is differential attrition between treatment and control groups in the study, where there is more attrition in the control group, which can bias the results"
+    },
+    {
+      "cell": "Effects!F9",
+      "formula": "='Attrition Rates Discount from R'!AD4"
+    },
+    {
+      "cell": "Effects!F5",
+      "formula": "=F7*(1+F8)*(1+F9)*(1+F10)*(1+F11)"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!V2",
+      "value": "Difference in attrition (non response) at 3 months between Treatment and Control"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!V4",
+      "formula": "=T4-U4"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!R3",
+      "value": "# Responders in Treatment (at 0 mo follow up)"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!R4",
+      "formula": "='HLI data on Kaya Guides'!BR7"
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BI7",
+      "value": 3
+    }
+  ],
+  "expected": "The headers of T:U and W:X should say they hold the share of each arm that responded (or the formulas should be 1 minus that share), and Effects!B9 should say that attrition is higher in the treatment group. Whether the 6.1% should then stay a discount or become an upward adjustment follows from which of the two the authors meant; the explanation gives both.",
+  "proposed_fix": [],
+  "explanation": "What the cells hold. N:O are each arm's baseline n ('HLI data on Kaya Guides' columns BA and BB), P:Q the n at the 0-month follow-up and R:S the n at the 3-month follow-up (columns BR and BS; I checked every one of the 30 references against the follow-up month in column BI, and each trial reads its own rows). T:U are =P/N and W:X are =R/N: the share of each arm still responding. For Buchert et al., T8 shows 77.8% 'attrition' in the treatment arm at 0 months, where 207 of 266 people responded, so attrition was 22.2%. The headers say the opposite of what is computed: T2 and W2 read 'Percent Attrition (Non Response)', and P2 and R2 read 'Attrition (Non- Responders)' over columns that the row below correctly calls '# Responders'. What follows from it. V and Y are treatment minus control of these shares, and Y feeds AC (weight times Y) and AD4, the sum, which Effects!F9 reads and Effects!F5 and F14 apply as (1+F9). AD4 is -6.1%: the treatment arms responded less. Summing the cells, 430 of 1,079 treatment participants and 516 of 1,131 controls responded at 3 months, so attrition was 60.1% in treatment and 54.4% in control; three of the five trials (rows 4, 5 and 7) lost more from treatment. Effects!B9, the description of the row that applies the figure, says 'there is more attrition in the control group'. That is what a negative 'difference in attrition, treatment minus control' would mean, so the description was written from the headers, and it contradicts the cells. The two readings. (1) The formulas are as intended and only the wording is wrong: the note on V4 and Y4 says 'Negative means we might be overestimating effect, so we could apply a discount', the computed figure is negative, and the model applies a 6.1% discount; nothing changes, and the headers and Effects!B9 need correcting. (2) The headers and Effects!B9 state the intent, a difference in attrition, and the formulas lack the '1 minus': then Y and AD4 change sign, and by the same note ('Positive means we might be underestimating effect, so we could apply an upward adjustment') the 6.1% becomes an upward adjustment. The workbook does not settle which: the note's rule is stated on the sign of the number without saying why, the purpose text in M2 speaks of 'responders vs non-responders', and the only cell that gives a reason, Effects!B9, gives one that the data contradict. So the size is unknown, and I am confident only that the headers and the description do not describe the cells. Two smaller header slips in the same block, listed here so they are corrected together: R3 and S3 say 'at 0 mo follow up' over the 3-month counts (R4 reads row 7 of the data table, whose follow-up is 3 months), and V2 says 'at 3 months' over the 0-month difference T-U (nothing reads column V). Another agent left the header mismatch as a lead for these rows with the question about the sign; I had reached it independently and this finding answers the lead.",
+  "impact": {
+    "size": "unknown",
+    "basis": "Reading 1 (wording stale): no number changes. Reading 2, recalc.py with T4:U8 set to =1-P4/N4 and W4:X8 set to =1-R4/N4, filled across and down: 'Attrition Rates Discount from R'!Y4 -0.1283822185 -> 0.1283822185, AD4 -0.06115565447 -> 0.06115565447, Effects!F5 0.0785749578 -> 0.08881159178 (+13%), Effects!F14 0.4424620505 -> 0.5001053785 (+13%), Results!F17 97.25096175 -> 86.04158603 (-11.5%, the same in every country column G:Q), Results!F15 120.3045601 -> 106.4379721, Results!F16 81.61191732 -> 72.20513483, Results!F20 25.45836695 -> 22.5239754 (-11.5%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

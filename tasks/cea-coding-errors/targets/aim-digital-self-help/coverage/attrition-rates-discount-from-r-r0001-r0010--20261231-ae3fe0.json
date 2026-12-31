@@ -1,0 +1,67 @@
+{
+  "unit": "attrition-rates-discount-from-r-r0001-r0010",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "Read every row and note of the unit. Columns N:S: checked all 30 references into 'HLI data on Kaya Guides' against the trial name in column A, the outcome in column B and the follow-up month in column BI of that tab; each row reads its own trial, N:O the baseline n (BA, BB), P:Q the 0-month n at follow-up and R:S the 3-month n (BR, BS), always from a depression-score row (PHQ-9, or HSCL-25 for Buchert). Columns T:Y, AA:AD: read every formula, recomputed AB4 (2,210), the five weights (they sum to 1), AC and AD4 by hand, and summed the responder counts by arm. Followed AD4 to Effects!F9 and to the two formulas that apply it (F5 and F14, both as 1+F9, once each). Columns F:J: recomputed the Heim and Buchert formulas against their notes (the Buchert denominators equal N8), counted which trials each average in row 9 covers, and followed row 9 to Reach rows 5 to 10 and to 'Adjustments Based on Kaya Guide' rows 18 to 22 and 40 to 44. Measured with recalc.py how far the results move under two other treatments of the blank cells and without the fifth trial in the discount. Then pulled main, ran unit.py --leads and pick.py --existing on the unit, Effects!A9:F9, Reach!F5:F10 and the Kaya adjustments tab.",
+  "not_checked": "The typed session-completion shares in F4:J8 and the trial counts in the data tab against the five papers, none of which is in the repository. 'Adjustments Based on Kaya Guide' beyond the rows that read this unit.",
+  "findings": [
+    "attrition-rates-discount-from-r-t2-response-rates-headed-attrition"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Attrition Rates Discount from R!F9:J9",
+      "suspicion": "Row 9 averages each session count over a different set of trials, because AVERAGE skips the blank cells: five trials for one and five sessions, three (rows 5, 6, 8) for two and four sessions, four for three sessions. Reach rows 6 to 9 then difference neighbouring averages as if they were one cohort, and 'Adjustments Based on Kaya Guide'!D18:D22 gives the source of every one as '5 RCTs'.",
+      "why_dismissed": "How to treat trials that do not report a session count is a judgement, and I cannot name the one value the cells should hold. A person may want to look, because the choice matters: with the three complete trials only, Reach!F5 177,005 -> 166,958, the Kaya adjustment -19.3% -> -14.9% and Results!F17 97.25 -> 91.80 (-5.6%); with the blanks interpolated linearly within each trial, Reach!F5 -> 186,935, the adjustment -> -24.4% and Results!F17 -> 104.24 (+7.2%). The '5 RCTs' source tag is inaccurate for rows 19 to 21 of that tab."
+    },
+    {
+      "cells": "Attrition Rates Discount from R!F7, Attrition Rates Discount from R!H7",
+      "suspicion": "For Li et al. 2024 the note 'adherance to treatment = completed at least 3 sessions' sits on the empty H7, while F7 (one session) holds 0.538. The 53.8% may be the share completing at least three sessions, typed in the one-session column.",
+      "why_dismissed": "The paper is not in the repository and no other cell quotes the figure, so I could not tell whether the value is misplaced or the note is a leftover. If 0.538 belongs in H7, F9 becomes 0.5589 and H9 0.3661."
+    },
+    {
+      "cells": "Attrition Rates Discount from R!AA6, Attrition Rates Discount from R!AC6",
+      "suspicion": "Heim et al. 2021 carries 6.2% of the weight in the attrition discount, though it contributes no effect size to either method (finding effects-f16-weights-sum-below-one).",
+      "why_dismissed": "The discount is described as covering the RCTs, and the tab's session-completion averages also use five trials; I could not show the fifth was meant to be left out. Without it AD4 is -7.19% and Results!F17 rises 1.15%."
+    },
+    {
+      "cells": "Attrition Rates Discount from R!AD4, Effects!F9",
+      "suspicion": "A difference in response shares in percentage points is applied as a relative change to the effect size, and the note on AD4 calls it a 'percent difference'.",
+      "why_dismissed": "A modelling choice about the size of the adjustment, stated in the note; not a mechanical slip."
+    },
+    {
+      "cells": "Attrition Rates Discount from R!J10",
+      "suspicion": "Mechanical lead: the formula changes in the last cell of row 10, which is =average(J4:J8) under a label about the difference between one and two sessions.",
+      "why_dismissed": "The last column has no next session to subtract, so it repeats J9; the label in A10 describes column F only. Nothing reads row 10, and Reach rebuilds the same differences from row 9."
+    },
+    {
+      "cells": "Attrition Rates Discount from R!I6",
+      "suspicion": "Heim's completion for four sessions (25.9%) is above that for three (21.9%), so the funnel is not monotonic.",
+      "why_dismissed": "It follows from the method the notes on F6:J6 describe (share who opened the session times the average completion of its activities); a limitation of that method, stated by the authors."
+    },
+    {
+      "cells": "Attrition Rates Discount from R!N4:S8",
+      "suspicion": "Mechanical leads: the references skip rows carrying the same label and land under different row labels in the data table.",
+      "why_dismissed": "The data table has one row per outcome and follow-up; each reference picks the depression-score row at the follow-up its column needs, which I checked one by one."
+    },
+    {
+      "cells": "Attrition Rates Discount from R!C4:C8, Attrition Rates Discount from R!F3:J3",
+      "suspicion": "Mechanical lead: entered numbers that no formula reads.",
+      "why_dismissed": "Publication years and the session-count headers 1 to 5."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Adjustments Based on Kaya Guide!A6:A8, Adjustments Based on Kaya Guide!A11:A15",
+      "note": "Seen while following row 9, not audited. Rows 11 to 15 are labelled 'Percent Difference in completion rates' and divide the percentage-point gap (rows 40 to 44) by the RCT rate, which is fine, but the row labels of F4:F8 call the first two 'Upward' and the last three 'Downard' adjustments 'to take into account increase number of participants'; the last three are decreases. The weights typed in F4:F8 (6.66% times 1, 2, 3, 4, and 33.4%) match the description in A2 and sum to 100%."
+    },
+    {
+      "cells": "Reach!A5",
+      "note": "The label says 'Number of total sessions completed in the RCT' over a figure scaled to the 100,000 people recruited a year (F4), not an RCT count. Wording only; the cost finding costs-g65-participant-cost-times-sessions already concerns what reads this cell."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the finding is a label that contradicts its formula where the workbook cannot show which side is intended. TASK.md gives a rule for a value against its own note (transcription-error, impact unknown) but not for a formula against its header; I used label-mismatch with impact unknown and gave the effect under each reading. The lead another agent left for these rows was cut off mid-sentence in unit.py --leads output ('...and not att'), so long leads appear to be truncated.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
