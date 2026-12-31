@@ -1,0 +1,45 @@
+{
+  "finding": "main-a15-label-says-over-14",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not a blind repeat find: the message that started this audit of main-r0001-r0052 gave me the title of this finding, so I knew a label on row 15 was in question before I read the row. I did reach the same point on my own evidence before opening the record, and that evidence is as follows. C15 looks up three rows of the pasted GBD table for Nigeria, '5 to 14' (26,193.553 per 100,000), '15 to 19' (22,077.231) and '20 and above' (17,397.198), and weights them 0.3, 0.1 and 0.6: 0.0785807 + 0.0220772 + 0.1043832 = 0.2050411, the stored value. Each lookup returns exactly one row (one Nigeria prevalence rate per age group in the table), and the weights add to 1. So the figure is a prevalence for everyone aged 5 and over, with the 5 to 14 group carrying 30% of it, and the comment in D15 says in so many words that it was built for 'the 5+ age group'. The two formulas in Main that read it use it that way: C30, labelled '... among people over the age of 5', multiplies it by SUM(C25:C26), the patients aged 5 to 14 plus those over 14; C131 multiplies it by C25 alone, the children aged 5 to 14. The copy of the label in 'Sensitivity analyses'!A13 heads a row (F13:U13) that only links to Main!C15 and is used the same way in rows 27 and 127 of that tab. I looked for the reading under which the label is right and the formula wrong (an over-14 prevalence was meant, with a separate figure for 5 to 14): the comment rules it out, and the model has no third prevalence row for a 5 to 14 figure to sit in. The phrase 'over the age of 14' is correct six rows down, in A21 and A26, where the patients are split three ways; that is the likely origin. The finding's category, its fix (the same wording as A30) and its impact of none are right. One thing the finding does not say and a reader may want: the 30/10/60 weights look like the general population's age mix, while the patients the figure is applied to are 11 parts aged 5 to 14 to 75 parts over 14 (C20, C21), about 13% to 87%; that is a choice of weights, not part of this label slip, and I have left it in my coverage record.",
+  "impact_check": "Nothing to recompute: A15 and 'Sensitivity analyses'!A13 are text cells that no formula reads. recalc.py --watch shows Main!C15 = 0.205041078, Main!C30 = 689680.1626 and Main!C131 = 9299.321184 as stored; they are right under the comment's reading and do not change with the label.",
+  "evidence": [
+    {
+      "cell": "GBD 2021!C140",
+      "value": "5 to 14"
+    },
+    {
+      "cell": "GBD 2021!I140",
+      "value": 26193.553
+    },
+    {
+      "cell": "GBD 2021!I139",
+      "value": 22077.231
+    },
+    {
+      "cell": "GBD 2021!I141",
+      "value": 17397.198
+    },
+    {
+      "cell": "Main!C15",
+      "value": 0.205041078
+    },
+    {
+      "cell": "Main!A21",
+      "value": "% of people over the age of 14"
+    },
+    {
+      "cell": "Main!C30",
+      "formula": "=C15*(1+C$16)*SUM(C25:C26)"
+    },
+    {
+      "cell": "Sensitivity analyses!A13",
+      "value": "... among people over the age of 14"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

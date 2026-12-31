@@ -1,0 +1,37 @@
+{
+  "finding": "sensitivity-analyses-k91-scenario-leaves-under-5-cfr",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Independent repeat find, though outside the rows I was auditing. While checking which scenario columns of the sensitivity tab overtype the inputs in Main rows 4 to 52, I read the rest of the tab's rows with their typed cells listed and saw, before reading any record of this target, that row 92 (non-malaria CFR, over 5s) has typed values in K, L and T while row 91 (under 5s) has a typed value in T only; K91 and L91 are still =Main!$C95. The message that started my audit did not mention this finding. The facts are as the finding gives them. The question is whether varying only the over-5 rate could be intended. Against that: the headers say 'Lower non-malaria CFR' and 'Higher non-malaria CFR' with no age group; Main holds the two rates as one guess typed twice (0.0025 in C95 and C96, with a comment that the authors have not tried to tell the ages apart); column T, which also changes this parameter, types its 0.005 into both rows; the malaria CFR scenarios M and N scale both age rows; and the paired efficacy rows are overtyped in pairs wherever a scenario changes them (G41 and G55, H41 and H55, U37 and U51). So every other two-row parameter in the tab is changed in both rows. For it: nothing but the possibility that the authors thought of over-5s as the bulk of the non-malaria cases (87% of them) and judged one row enough. I cannot rule that out from the workbook, hence medium, as the author of the finding also has it. Category 'other' is reasonable; 'inconsistent-formula' would fit as well, since row 91 differs from row 92 in the same two columns. The proposed values (the scenario's own figures from row 92) are the natural ones.",
+  "impact_check": "My own recalc.py run with 'Sensitivity analyses'!K91 = 0.001 and L91 = 0.02: K3 11.95822207 -> 11.65945965 (-2.5%), L3 28.25644755 -> 31.74200917 (+12.3%), K107 133.6059736 -> 123.7320143, L107 133.6059736 -> 248.8021653, K108 and L108 unchanged, Main!C2 unchanged at 13.54545547. These agree with the finding. The size 'large' rests on L3 being one of the scenario outputs the README lists; the main result does not move.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analyses!K91",
+      "formula": "=Main!$C95"
+    },
+    {
+      "cell": "Sensitivity analyses!L91",
+      "formula": "=Main!$C95"
+    },
+    {
+      "cell": "Sensitivity analyses!K92",
+      "value": 0.001
+    },
+    {
+      "cell": "Sensitivity analyses!L92",
+      "value": 0.02
+    },
+    {
+      "cell": "Sensitivity analyses!T91",
+      "value": 0.005
+    },
+    {
+      "cell": "Sensitivity analyses!T92",
+      "value": 0.005
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
