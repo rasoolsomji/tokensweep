@@ -1,0 +1,37 @@
+{
+  "finding": "main-cea-b248-first-year-cost-reads-one-component",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independent repeat find, by the same model that wrote the finding. I was auditing rows 1 to 58 (the cost inputs) and followed B40 and B62 down to the cells that read them, before looking at any record of this target. B62 ('Total variable cost per household', =B40+B50+B58, 10.72) is read by B181, B252, B255, B261, B301 and B356; B40 ('Total cost per loan', =B39, the workshop cost alone, 6.07) is read by B62 and by one other cell, B248. So the first-year cost of the scaling period is the only cost line that leaves out technical assistance (B50, 4.42) and default insurance (B58, 0.23). The closed formula for the unsuccessful case, B255, computes the same first-year quantity as B$62*B246, so the workbook holds both versions side by side. Innocent explanations I looked for: no note or reviewer comment on rows 40, 62 or 248; the label of A248 is plain 'Cost in first year of period'; nothing suggests that only workshop costs fall in the first year (B252 and B261 charge all three parts per household from the next year on). I searched the cells of the other models on this template for the same row: aim-differentiated-learning (B152 =B150*$B$33), aim-kangaroo-care (B163 =B161*$B$25), aim-brick-kilns (B195 =B193*$B$28), aim-aid-quality (three tabs) and aim-air-quality-monitoring (two tabs) all point this cell at the total of the first variable-cost block, but in each of them the 'Total variable cost per ...' row is a plain copy of that same cell (=B33, =B25, =B28, =B20, =B22), so the two references give one number. Only this workbook added further cost blocks (2.2 and 2.3) to the total, which is what turned the template's reference into a wrong one. I agree with the category, the proposed formula (B$62 or $B$62) and the size 'latent': B246 is 0, as the template suggests when the period starts in year 0.",
+  "impact_check": "My own recalc.py runs. Correction alone (B248 =B246*B$62): B248 0 -> 0, B365:B367 unchanged. With Main CEA!B245 = 1 and B246 = 1000 and the workbook as it stands: B248 0 -> 6066.169269, C334 -> 6066.169269, B254 434074.5487 -> 360933.1799, B255 118890.8922 -> 98233.39244, B339 5017105.655 -> 4943964.286, B272 951464.9722 -> 930807.4724 against the timeline's B345 -> 923790.7631, C345 '$' -> 'ERROR please check formulas are corect', B366 12.13999039 -> 12.27029886. Same two inputs with the correction: B248 -> 10723.68613, B254 -> 382430.7992, B255 -> 98233.39244 (unchanged by the correction, since it already uses B62), B339 -> 4965461.905, B345 -> 930807.4724 = B272, C345 stays '$', B366 -> 12.32365325. These match the figures in the finding.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B248",
+      "formula": "=B246*$B$40"
+    },
+    {
+      "cell": "Main CEA!B40",
+      "formula": "=B39"
+    },
+    {
+      "cell": "Main CEA!B62",
+      "formula": "=B40+B50+B58"
+    },
+    {
+      "cell": "Main CEA!B252",
+      "formula": "=B$62*B251"
+    },
+    {
+      "cell": "Main CEA!B261",
+      "formula": "=B$62*B260"
+    },
+    {
+      "cell": "Main CEA!B246",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

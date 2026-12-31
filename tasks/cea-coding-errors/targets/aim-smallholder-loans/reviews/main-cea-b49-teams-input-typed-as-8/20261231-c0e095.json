@@ -1,0 +1,25 @@
+{
+  "finding": "main-cea-b49-teams-input-typed-as-8",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not a blind repeat find: the coordinating session told me before I started that a typed 8 standing in for the SACCO-collaborations input was already on file, and the author is my own model. I re-derived it while auditing rows 1 to 58, which contain it. Rows 45 to 48 are the four inputs of the technical assistance cost. B49 is =((B45*12)*B46*B47)/8: monthly salary times 12, times years of work per SACCO, times people per team, divided by a typed 8. trace.py shows B48 ('Average number of SACCO collaborations per team', 8, described as an educated guess by an interviewee) is read by no cell, while B45, B46 and B47 are each read by B49 and by nothing else. The units only work if the divisor is B48: cost of one team over the 1.5 years, shared among the SACCOs the team works with, gives the row's 'cost per SACCO'. There is no other 8 in the block that the typed number could stand for, and no note on rows 45 to 50. The value is right today because the two agree. I agree with category, fix and 'latent'.",
+  "impact_check": "My own recalc.py runs. Fix alone (B49 =((B45*12)*B46*B47)/B48): B49 10387.26, B50 4.424064057 and B365:B367 unchanged. With Main CEA!B48 = 4 and the workbook as it stands: B49, B50, B62 and B365:B367 all unchanged. With B48 = 4 and the fix: B49 10387.26 -> 20774.52, B50 4.424064057 -> 8.848128114, B62 10.72368613 -> 15.14775018, B366 12.13999039 -> 15.85191976 (+30.6%), B367 30.34997598 -> 39.62979941.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B49",
+      "formula": "=((B45*12)*B46*B47)/8"
+    },
+    {
+      "cell": "Main CEA!B48",
+      "value": 8
+    },
+    {
+      "cell": "Main CEA!B50",
+      "formula": "=B49/(B15*B36)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
