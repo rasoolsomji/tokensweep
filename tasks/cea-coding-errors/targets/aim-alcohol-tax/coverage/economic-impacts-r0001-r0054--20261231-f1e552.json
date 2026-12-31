@@ -1,0 +1,67 @@
+{
+  "unit": "economic-impacts-r0001-r0054",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "Read every row of the unit and its three notes. Rows 3 to 27: checked that each country's average in column E covers B:D of its own row and skips blanks, that South Africa's D26 reads the Matzopoulos figure in B40, and that E27 averages the 24 country averages (B27, the Baumberg-only average, is read by nothing). Rows 31 to 40: read the source notes against the table (Finland left out of the Thavorncharoensap column as the note says, New Zealand and Japan kept; the 1.6 in B40 agrees with the 1.6% in its own note). Rows 44 to 50: recomputed the midpoints, the totals and the shares by hand; the six shares sum to 1. Rows 52 to 54: recomputed B52 (1.4972 x 0.6536 / 100), B53 and B54 by hand, and tested B53 by setting every flag to 1. Traced every reader with trace.py: B52 is read by row 33 of 'CEA' and 'CEA point estimate' and row 37 of 'CEA with counterfactuals', all three multiply it by the same GDP and consumption-reduction terms (rows 34, 34 and 38) and use the result as an annual, undiscounted amount in the timeline; B53 and B54 are read only by row 28 of 'CEA' (columns B and E) and 'CEA point estimate'. Compared the construction of B53:B54 with DALYs!D50:D51. Checked the percent convention (figures in percent, divided by 100 once, in B52). Ran whence.py on the typed country figures: the three source workbooks are GiveWell and pesticide models unrelated to this table, so its matches are coincidences. Then pulled, ran unit.py --leads and tested the one lead left for these rows.",
+  "not_checked": "None of the typed figures in B3:C25, B40 and B44:C49 could be checked against Baumberg, Thavorncharoensap et al. or Matzopoulos, since the papers are not in the repository. I did not audit the CEA tabs beyond the rows that read this unit.",
+  "findings": [
+    "economic-impacts-b53-shares-include-excluded-mortality"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Economic impacts!F44:F49, Economic impacts!B53",
+      "suspicion": "Lead left by another agent: B53 is a SUMPRODUCT of shares with typed flags that it had not checked.",
+      "why_dismissed": "Tested. The flags are typed judgements and read as intended, but the shares they weight include the excluded premature mortality component; filed as economic-impacts-b53-shares-include-excluded-mortality."
+    },
+    {
+      "cells": "Economic impacts!B52",
+      "suspicion": "B52 removes the premature mortality share taken from Baumberg's breakdown from an average that also includes Thavorncharoensap's and Matzopoulos's estimates, whose make-up may differ.",
+      "why_dismissed": "A modelling choice: the tab has one breakdown and applies it to the pooled figure; nothing in the workbook says the other sources split differently."
+    },
+    {
+      "cells": "Economic impacts!E27",
+      "suspicion": "The pooled figure is an average of country averages, so a country with two sources counts the same as one with one, and South Africa is the only African country of 24.",
+      "why_dismissed": "A choice of method stated by the layout; the formula does what the 'Average' label says."
+    },
+    {
+      "cells": "Economic impacts!B27",
+      "suspicion": "Mechanical lead: the Baumberg-only average is read by nothing, and columns C and D have no average.",
+      "why_dismissed": "A display figure; the model reads E27, which is the average the row label and B52 call for."
+    },
+    {
+      "cells": "Economic impacts!D26",
+      "suspicion": "Mechanical lead: South Africa's cell reads a row with a different label.",
+      "why_dismissed": "B40 is the Matzopoulos estimate for South Africa (1.6% of GDP, as its note says), which is what column D is headed."
+    },
+    {
+      "cells": "Economic impacts!B13, Economic impacts!C13, Economic impacts!B16, Economic impacts!C5",
+      "suspicion": "The value 1.9 appears four times (Japan in both sources, New Zealand, Canada), which could be a figure typed into a neighbouring row.",
+      "why_dismissed": "Cannot be settled here: the two reviews are not in the repository. Left for a person with the papers; each 1.9 moves E27 by a few hundredths at most."
+    },
+    {
+      "cells": "Economic impacts!B23",
+      "suspicion": "Sweden's Baumberg figure of 5.5% is five times its Thavorncharoensap figure (1.1%) and the highest in the table.",
+      "why_dismissed": "Cannot be checked against the paper. If it were 0.55, E27 would fall from 1.497 to 1.394 and the economic benefit by 6.9%; recorded for a person, not filed."
+    },
+    {
+      "cells": "CEA point estimate!A42",
+      "suspicion": "Seen while following the readers: the note on the health benefit row says a DALY is worth 'three times per capita income' where B35 and its description say 2.8.",
+      "why_dismissed": "Outside the unit and a rounding in a note; passed on as a handoff."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA point estimate!A42, CEA with counterfactuals!A47",
+      "note": "The notes on the health benefit rows say a DALY is equivalent to three times per capita income; the input (B35, B39) and its description say 2.8. Not tested further."
+    },
+    {
+      "cells": "CEA!B28, CEA point estimate!B28",
+      "note": "The finding economic-impacts-b53-shares-include-excluded-mortality changes this row (17.7 to 16.2 years). Whoever audits these rows should review that finding and not refile it. Not examined: the average of the health and economic shares is unweighted, although health is about three quarters of the benefit."
+    }
+  ],
+  "feedback": "whence.py lists dozens of matches for small round numbers such as 0.9 or 1.6 in unrelated workbooks; for a table of percentages copied from papers a note that no source workbook covers the tab would save the reader from scanning them. I sized the finding on 'CEA point estimate'!B51:B52, which the README names as output cells, and not on the CEA tab, whose result cells are affected by an already filed finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
