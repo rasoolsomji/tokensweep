@@ -1,0 +1,80 @@
+{
+  "id": "calculations-b26-rear-rate-typed-from-old-front-rate",
+  "snapshot": "66795ce5497b",
+  "unit": "calculations-r0001-r0054",
+  "category": "hardcoded-value",
+  "cells": [
+    "Calculations!B26"
+  ],
+  "claim": "Calculations!B26, the rear-seat wearing rate obtained by scaling the expected front-seat rate by the current rear:front ratio (6%/49%), is a typed 0.0898 that equals 73.35% x 6/49, where 73.35% is an earlier value of the expected front-seat rate; that rate is now Calculations!C23 = 75.59%, so B26 should be 0.0926 and does not follow C23.",
+  "evidence": [
+    {
+      "cell": "Calculations!A26",
+      "value": "Expected seat belt wearing rate based on proportion of current front:rear seat-belt wearing rate"
+    },
+    {
+      "cell": "Calculations!B26",
+      "value": 0.08981103299
+    },
+    {
+      "cell": "Calculations!D26",
+      "value": "Calculation: 73% * (49%/6%)"
+    },
+    {
+      "cell": "Calculations!C23",
+      "formula": "=(B19*C19)+(B20*C20)+(B21*C21)+(B22*C22)"
+    },
+    {
+      "cell": "Calculations!C23",
+      "value": 0.7558677171
+    },
+    {
+      "cell": "Seat belts - New law!B15",
+      "value": 0.49
+    },
+    {
+      "cell": "Seat belts - New law!B20",
+      "value": 0.06
+    },
+    {
+      "cell": "Calculations!C30",
+      "formula": "=(B26*C26)+(B27*C27)+(B28*C28)+(B29*C29)"
+    },
+    {
+      "cell": "Calculations!C26",
+      "value": 0.5
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Calculations!C22",
+      "formula": "=(B19*C19)+(B20*C20)+(B21*C21)"
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Calculations!C22",
+      "value": 0.7334567694
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Calculations!B25",
+      "value": 0.08981103299
+    }
+  ],
+  "expected": "B26 should be the current expected front-seat wearing rate times the current rear:front ratio, as a formula: Calculations!C23 x 'Seat belts - New law'!B20 / 'Seat belts - New law'!B15 = 0.7558677171 x 0.06/0.49 = 0.0925552307.",
+  "proposed_fix": [
+    {
+      "cell": "Calculations!B26",
+      "formula": "=C23*'Seat belts - New law'!B20/'Seat belts - New law'!B15"
+    }
+  ],
+  "explanation": "Rows 25 to 30 of Calculations work out Mexico's expected rear-seat wearing rate as a weighted average. The first term, B26, carries half the weight (C26 = 0.5). Its label says it is the expected wearing rate 'based on proportion of current front:rear seat-belt wearing rate' and its description gives the sum: 'Calculation: 73% * (49%/6%)'. The 49% and 6% are the current front and rear rates in 'Seat belts - New law'!B15 and B20; the 73% is the expected front-seat rate. (The description has the ratio upside down: 73% x 49/6 is 596%; the typed value uses 6/49.) The typed value reproduces exactly as 0.7334567694 x 0.06/0.49 = 0.0898110330. 0.7334567694 is not in this workbook any more, but it is the front-seat weighted average of the same block in the publisher's Egypt country workbook in sources/ (1U0WdV5stB Calculations!C22, =(B19*C19)+(B20*C20)+(B21*C21) with weights 2/3, 1/3 and 0 on the same three typed rates as here), and that workbook holds the same typed 0.08981103299 one row up (B25). So B26 was computed by hand from the front-seat average as it then stood. In this workbook the front-seat block has since been changed: a fourth term was added (row 22, the current rate plus the expected increase, weight 0.5) and the other weights became 50%*75% and 50%*25%, giving C23 = 0.7558677171, which 'Seat belts - New law'!B17 shows as the expected front-seat rate. B26 was not redone, so the rear-seat estimate still rests on the old 73.35%. With the current figure it is 0.7558677171 x 0.06/0.49 = 0.0925552307 (3.06% higher). Innocent readings considered: (1) that 73% is some other figure: nothing else in the workbook is 73%, the product matches the old weighted average to ten digits, and the label says the figure is derived from the front rate; (2) that the unweighted enforcement-only average was kept on purpose for the rear seat: the description names no such choice and the old average no longer exists in this workbook to be read; (3) whence.py finds the value only in the two country workbooks, which copy this tab, not in a cited source. I used C23 and not B22 (79%) as the front rate because C23 is what the workbook calls the expected front-seat wearing rate; with B22 the value would be 0.0967.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Calculations!B26 set to =C23*'Seat belts - New law'!B20/'Seat belts - New law'!B15: B26 0.08981103299 -> 0.09255523067 (+3.06%), Calculations!C30 0.2070270443 -> 0.2083991431, 'Seat belts - New law'!B21 0.1470270443 -> 0.1483991431, B24 23549.37334 -> 23559.44874 (+0.0428%), Summary!C3 18.94097462 -> 18.93287435 and Summary!D3 47.58035496 -> 47.56000682 (-0.0428%). The effect is small because the rear seat is under 5% of the benefit. It also does not follow its inputs: setting the front weights to C19 = 0.45, C20 = 0.15, C22 = 0.4 moves C23 to 0.7490412605 and leaves C30 and Summary!C3:D3 unchanged as the workbook stands; with the fix C30 becomes 0.2079811968 and Summary!C3 18.93534099."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

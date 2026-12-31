@@ -1,0 +1,88 @@
+{
+  "unit": "calculations-r0001-r0054",
+  "snapshot": "66795ce5497b",
+  "completed": true,
+  "checked": "All 54 rows, every formula and every typed number. Block by block: rows 4-7 (Egypt expected wearing rate, a fraction; weights sum to 1; C7 covers the three rows), rows 11-14 (yearly enforcement cost in dollars; each of the three formulas reproduced from the figures in its description: 4,966,129/506,580 = 9.80, 4,966,129/2,780,388 = 1.79; the average covers the three rows), rows 19-23 and 26-30 (Mexico front and rear expected wearing rates; weights sum to 1 in each; each weighted sum covers its four rows; B22 reads the current rate and the increase from the case tab), rows 33-37 (increase in wearing in percentage points; the average covers the four rows), rows 40-46 (child restraint use; the average covers both estimates), rows 49-54 (price of a child seat in dollars; the average covers the five sources). Traced every result to its readers with trace.py and listed every cell of the six case tabs that names this tab (grep of snapshot/cells): B7 on all six tabs reads B14; 'Seat belts - New law'!B16, B17, B22 read B37, C23, C30; 'Child restraints - New law'!B8 and B18 read B54 and B46; 'Drink driving - Improved law'!B16 reads B60; 'Speed limits - Improved law (wi'!B8 reads C70. Each takes the cell its label names, for its own case. Read the input blocks of all six case tabs to see how each reader is used, and compared this tab with the Calculations tabs of the two country workbooks in sources/ (1U0WdV5stB, 1EOOqxiWJI), which are earlier or parallel copies of it; that comparison is what showed where the typed B26 came from. Ran whence.py on B4:C54. Measured each point with recalc.py. Only then read the leads and the two earlier coverage records; unit.py --leads showed no handoffs for these rows, but the coverage record of summary-r0001-r0011 holds three that name this tab or its readers (the tool drops handoffs that list more than one address), and I tested all three: the unread front-seat rate (filed here, with the reason the 'circular' objection does not apply to the fix proposed), the typed 0.54 (filed here), and the '0.25 of every 1.3' note (agreed, covered by the filed finding on B18). The child seat double count in 'Child restraints - New law'!B9 I had found on my own while following B54 downstream; it is filed, so I wrote a review of it.",
+  "not_checked": "No typed study figure could be compared with its source: the cited papers, web pages and reports are not in the repository, and the three spreadsheets cited for wearing rates and child restraint use are not public (see sources/README.md). So B4, B5, B19:B21, B27:B29, B33:B36, B40, the 2.34 and 0.11 in B44:B45, the prices in B49:B53, the 300000, 221500 and 9310.19 in B11:B13 and the 0.346 in B6 are checked only against the text beside them and against each other. Rows 56 to 70 (drink driving, speed bumps) belong to the other unit of this tab; I read them and their readers but did not audit them. In the case tabs I read the input blocks and the rows that carry this tab's figures into the results; I did not audit their timelines or outputs.",
+  "findings": [
+    "calculations-b26-rear-rate-typed-from-old-front-rate",
+    "seat-belts-new-law-b17-weighted-front-rate-unused",
+    "seat-belts-improved-law-b16-wearing-rate-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Calculations!B6",
+      "suspicion": "=0.7-0.346: the 0.346 is described as the gap between front and rear wearing rates in countries with enforcement rated 7, but the workbook's own figures for those two rates (B20 = 0.827227451, B28 = 0.5180625) give a gap of 0.309, which would make B6 0.391 and C7 0.5554 instead of 0.5425. The formula also types 0.7 where B4 holds it.",
+      "why_dismissed": "D6 does not say how 0.346 was obtained, and it may come from a different set of countries (those with both figures) in the cited sheet, which is not public. I cannot show it is stale. For a person: if the gap is meant to be B20-B28, C7 rises by 2.4%. The typed 0.7 is latent only (B4 is a 2003 survey figure) and C7 feeds nothing as the workbook stands (see the finding on B16)."
+    },
+    {
+      "cells": "Calculations!B5",
+      "suspicion": "0.518 where B28, the same quantity (rear seat, enforcement rated 7), is 0.5180625.",
+      "why_dismissed": "Rounding, 0.012%."
+    },
+    {
+      "cells": "Calculations!B11:B13",
+      "suspicion": "The scaling to Egypt compares 'cars registered in Egypt' (4,966,129) with 'cars registered in South Africa' in B11 but with 'vehicles registered in China' (294,694,457) in B13, so the 1.79 may mix cars with all vehicles; and B12 uses 9310.19 dollars for a salary given as EGP 117,217 (12.59 pounds to the dollar).",
+      "why_dismissed": "The arithmetic in each description reproduces the typed multiplier (9.80 and 1.79). Whether the three registration counts are on the same basis, and the exchange rate, can only be checked against the WHO 2018 report and the salary page, which are not in the repository. Left for a person."
+    },
+    {
+      "cells": "Calculations!B14",
+      "suspicion": "A cost scaled to Egypt's car fleet is used as the government's cost in all six cases (Mexico, Sudan, Indonesia, Brazil twice).",
+      "why_dismissed": "The README records it as known; a choice. The average also mixes two whole-programme costs with one salary-only cost, which is a choice too."
+    },
+    {
+      "cells": "Calculations!C19:C22",
+      "suspicion": "The split between countries rated 4 and rated 7 is 75/25 for the front seat and 2/3 to 1/3 for the rear seat (C27:C28), for the same two enforcement ratings.",
+      "why_dismissed": "Judgement weights; each block sums to 1 and nothing says the splits should match. The country workbooks in sources/ have 2/3 and 1/3 for the front seat, so the 75/25 was set on purpose here."
+    },
+    {
+      "cells": "Calculations!D26",
+      "suspicion": "The description gives the calculation as 73% * (49%/6%), which is 596%.",
+      "why_dismissed": "The value uses 6%/49%; the description has the ratio upside down. Mentioned in the finding on B26 and not filed on its own."
+    },
+    {
+      "cells": "Calculations!B35:B36",
+      "suspicion": "Two rows cite the same page of the same report with different increases (55 and 30 points), so that source carries half of the average in B37.",
+      "why_dismissed": "Possibly two countries or two laws from the same page; cannot be checked here. The average covers the four rows it should."
+    },
+    {
+      "cells": "Calculations!B44:B46",
+      "suspicion": "B44 multiplies the expected use by 2.34 (98.96%, which would pass 100% if B40 were above 42.7%) and B45 adds 11 points; the two are averaged. B43 heads the column 'Change in use' but both cells are levels of use.",
+      "why_dismissed": "Each formula does what the text beside it says (2.34x; about 11% increase); a relative and an additive estimate averaged is a choice, and the value is below 100% today. The header is loose, not misleading about a result."
+    },
+    {
+      "cells": "Calculations!B49:B54",
+      "suspicion": "B49 averages 30 and 180 while the text carried in its link mentions convertible seats at 50 to 290 dollars; in the Egypt country workbook the case tab reads B52 (50 dollars, one source) and here it reads the average of five.",
+      "why_dismissed": "The link fragment is a search highlight, not a statement of what was taken; the page is not in the repository. 'Child restraints - New law'!B8 reads B54, the result of the block its label names. The counts of terms in B51 (35) and B53 (2) cannot be checked against the pages."
+    },
+    {
+      "cells": "Calculations!B11:B53",
+      "suspicion": "Mechanical lead: numbers typed inside formulas.",
+      "why_dismissed": "Each is a study figure or multiplier written out beside the formula, or a weight. The one typed figure that should have been a reference is B26 (filed)."
+    },
+    {
+      "cells": "Speed limits - Improved law (wi!B8",
+      "suspicion": "Reads Calculations!C70, a 30-year cost per speed bump, and charges it every year.",
+      "why_dismissed": "Already filed as speed-limits-improved-law-wi-b8-thirty-year-cost-charged-yearly; I was told of it before I started, so I have not written a review as an independent find. The sister tab without speed bumps rightly reads nothing from that block."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Calculations!B59",
+      "note": "B60, read by 'Drink driving - Improved law'!B16 as '% reduction in fatalities due to BAC reduction', averages three figures of which B59 (7.66%) is described in C59 as the reduction in injuries, not deaths; B58 and B59 are from the same report, so it has two thirds of the weight. The result multiplies DALYs and deaths alike. Possibly meant (DALYs include injuries); not audited, the row is in the other unit of this tab."
+    },
+    {
+      "cells": "Seat belts - Improved law!B18",
+      "note": "The Egypt case turns the expected wearing rate into a gain as B16*(1-B17) = 0.54*0.95 = 0.513, while the Mexico case subtracts the current rate (B21 = B22-B20). By Mexico's method Egypt's gain would be 0.54-0.05 = 0.49, 4.5% lower. C18 spells out the Egypt formula, so it is written as meant; whether a wearing rate should be applied only to those not yet wearing is for a person."
+    },
+    {
+      "cells": "Child restraints - New law!B18",
+      "note": "B18 (=Calculations!B46, 76.1%) is a level of child seat use; it multiplies the whole burden in B21 and the whole seat count in B9 with no row for use before the law, though C9 calls it the 'expected increase in child seat use'. The seat belt tabs both net off current wearing. If current use in Sudan is taken as nil this is right; the workbook does not say."
+    }
+  ],
+  "feedback": "unit.py --leads showed no handoffs for this unit although an earlier coverage record held three that name its rows or its readers, because their 'cells' fields list more than one address; a search of the coverage records by tab name found them. Two choices the instructions left to me. First, the unread front-seat rate: an earlier auditor left it for a person; I filed it at medium confidence with both readings in the impact basis, because the comparison with the country workbooks shows the front block was reworked in this workbook into the same shape as the rear block, and because the fix needs no circular reference. Second, the typed 0.54: the earlier record called it rounding; I filed it as hardcoded-value because the figure is a result the workbook computes, the gap is 0.46%, and the computed cell is read by nothing (the same pattern is filed in other targets, for example a typed 0.126 beside a computed 0.1264554). If maintainers read 'rounding of an entered value' as covering typed copies of computed cells, that finding should be dropped. I was given the unit and asked to skip the separate review step; the one review here is the repeat-find review the instructions ask for. A sister workbook in sources/ that copies the audited tab turned out to be the best evidence for a stale typed value (it preserved the earlier formula); whence.py could say so when a match is found in a same-named tab of a source at a different row.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

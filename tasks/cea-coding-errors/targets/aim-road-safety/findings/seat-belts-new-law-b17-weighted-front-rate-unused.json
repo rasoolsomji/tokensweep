@@ -1,0 +1,116 @@
+{
+  "id": "seat-belts-new-law-b17-weighted-front-rate-unused",
+  "snapshot": "66795ce5497b",
+  "unit": "calculations-r0001-r0054",
+  "category": "other",
+  "cells": [
+    "Seat belts - New law!B17",
+    "Seat belts - New law!B24:B25",
+    "Seat belts - New law!B33"
+  ],
+  "claim": "'Seat belts - New law'!B17, the expected front-seat wearing rate (=Calculations!C23, the weighted average of rows 19 to 22, 75.6%), is read by nothing: the front-seat term of B24, B25 and B33 takes the increase in wearing straight from B16 (30 points, the study average) while the rear-seat term of the same formulas takes it as B21 = B22-B20, the weighted expected rate less the current rate; done the rear seat's way the front-seat increase is B17-B15 = 26.6 points.",
+  "evidence": [
+    {
+      "cell": "Seat belts - New law!A17",
+      "value": "Enforcement: Expected front seat-belt wearing rate"
+    },
+    {
+      "cell": "Seat belts - New law!B17",
+      "formula": "=Calculations!C23"
+    },
+    {
+      "cell": "Seat belts - New law!B17",
+      "value": 0.7558677171
+    },
+    {
+      "cell": "Seat belts - New law!C17",
+      "value": "Calculation: % of front seat occupants already wearing seat-belt without law + expected increase in front seat-belt usage after law introduced"
+    },
+    {
+      "cell": "Seat belts - New law!B15",
+      "value": 0.49
+    },
+    {
+      "cell": "Seat belts - New law!B16",
+      "formula": "=Calculations!B37"
+    },
+    {
+      "cell": "Seat belts - New law!B16",
+      "value": 0.3
+    },
+    {
+      "cell": "Seat belts - New law!A22",
+      "value": "Enforcement: Expected rear seat-belt wearing rate"
+    },
+    {
+      "cell": "Seat belts - New law!B22",
+      "formula": "=Calculations!C30"
+    },
+    {
+      "cell": "Seat belts - New law!B21",
+      "formula": "=B22-B20"
+    },
+    {
+      "cell": "Seat belts - New law!B24",
+      "formula": "=((B11*B13*B14*B16)+(B11*B18*B19*B21))*B23"
+    },
+    {
+      "cell": "Seat belts - New law!B25",
+      "formula": "=((B12*B13*B14*B16)+(B12*B18*B19*B21))*B23"
+    },
+    {
+      "cell": "Seat belts - New law!B33",
+      "formula": "=B29*((B13*B14*B16)+(B18*B19*B21))*B23*B32"
+    },
+    {
+      "cell": "Calculations!B22",
+      "formula": "='Seat belts - New law'!B15+'Seat belts - New law'!B16"
+    },
+    {
+      "cell": "Calculations!C22",
+      "value": 0.5
+    },
+    {
+      "cell": "Calculations!C19",
+      "formula": "=50%*75%"
+    },
+    {
+      "cell": "Calculations!C20",
+      "formula": "=50%*25%"
+    },
+    {
+      "cell": "Calculations!C23",
+      "formula": "=(B19*C19)+(B20*C20)+(B21*C21)+(B22*C22)"
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Calculations!C22",
+      "formula": "=(B19*C19)+(B20*C20)+(B21*C21)"
+    }
+  ],
+  "expected": "The front-seat term should use the increase implied by the weighted expected rate, B17-B15, as the rear-seat term uses B22-B20: B24 =((B11*B13*B14*(B17-B15))+(B11*B18*B19*B21))*B23, and the same in B25 and B33. B16 stays as the study average that feeds Calculations!B22. If instead the authors mean the study average alone to drive the front seat, then nothing changes and only B17 is wrong: its description says it is B15+B16 (79%), which is Calculations!B22, not the 75.6% it shows.",
+  "proposed_fix": [
+    {
+      "cell": "Seat belts - New law!B24",
+      "formula": "=((B11*B13*B14*(B17-B15))+(B11*B18*B19*B21))*B23"
+    },
+    {
+      "cell": "Seat belts - New law!B25",
+      "formula": "=((B12*B13*B14*(B17-B15))+(B12*B18*B19*B21))*B23"
+    },
+    {
+      "cell": "Seat belts - New law!B33",
+      "formula": "=B29*((B13*B14*(B17-B15))+(B18*B19*B21))*B23*B32"
+    }
+  ],
+  "explanation": "The Mexico tab works out front and rear seats side by side. For the rear seat: B22 'Enforcement: Expected rear seat-belt wearing rate' =Calculations!C30 (a weighted average of an own-country estimate, weight 0.5, and the rates of countries with enforcement rated 4 and 7), B21 'Expected increase' =B22-B20, and B21 enters B24, B25 and B33. For the front seat the same pieces exist: Calculations rows 19 to 23 build a weighted average of an own-country estimate (row 22, the current rate plus the study-average increase, =B15+B16 = 79%, weight 0.5) and the rates of countries with enforcement rated 4 and 7 (weights 50%*75% and 50%*25%), and B17 'Enforcement: Expected front seat-belt wearing rate' shows the result, 75.6%. But trace.py finds no reader of B17: the front-seat term of B24, B25 and B33 multiplies by B16, the 30-point study average, directly. So the whole weighting of rows 19 to 23 has no effect on the front-seat benefit, which is 95% of the benefit: setting C22 to 0 and the other two weights to 75% and 25% moves C23 and B17 from 75.6% to 72.2% and leaves B24 and Summary!C3:D3 unchanged. Why I think this is a slip and not a choice: (1) the two seat positions are built in parallel, each with a 50/50 blend of an own-country estimate and other countries' rates, and only the rear one reaches the result; (2) in every other case tab the row labelled 'Enforcement: Expected ...' is a factor of the benefit ('Seat belts - Improved law'!B16, 'Child restraints - New law'!B18, 'Drink driving - Improved law'!B17); B17 is the only one read by nothing; (3) the front block was reworked in this workbook: the publisher's Egypt country workbook in sources/ still has the earlier form (1U0WdV5stB Calculations!C22, three terms with weights 2/3, 1/3 and 0), and here a fourth term with half the weight was added and the other weights rewritten, which is work on a figure that changes no result as the formulas stand. Against: B16's own label ('Expected increase in front seat-belt usage after law introduced') is the quantity the benefit formula needs, and B17's description still reads 'already wearing + expected increase', which suggests B17 began as a display of B15+B16 and the benefit formula was written against B16 before the blend was introduced; the workbook has no note that says which was meant in the end. An earlier coverage record for this target (unit summary-r0001-r0011) left the same point as a handoff, saying it could not be rewired because Calculations!B22 is B15+B16 and the reference would be circular; that applies to pointing B16 at B17-B15, not to the fix proposed here, which leaves B16 alone and recalculates without a loop. I had reached the point from the Calculations side (C23 has one reader, which has none) before reading that record.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with the three formulas above: 'Seat belts - New law'!B24 23549.37334 -> 20992.89427 (-10.9%), B25 409.5415354 -> 365.0824177, B33 455024032.5 -> 405627413.9, Summary!C3 18.94097462 -> 21.24757439 and Summary!D3 47.58035496 -> 53.37460991 (+12.2%), total benefit-cost ratio B68 810.02292 -> 722.0882387. This is the size if the weighted rate was meant to drive the front seat. Under the other reading (the study average alone was meant) no result changes and the only defect is B17 showing 75.6% under a description of B15+B16 = 79%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
