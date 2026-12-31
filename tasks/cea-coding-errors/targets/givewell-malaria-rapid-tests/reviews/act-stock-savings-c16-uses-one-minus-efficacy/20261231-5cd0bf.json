@@ -1,0 +1,45 @@
+{
+  "finding": "act-stock-savings-c16-uses-one-minus-efficacy",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: the launch message for this cycle described it before I read the tab. I audited the whole tab (unit act-stock-savings-r0001-r0057) row by row. C12 is malaria cases who get an ACT course and would otherwise have had none, C14 the fatality rate of untreated malaria, C15 the share of those deaths treatment prevents; deaths averted is their product, and C16 multiplies by one minus C15. Approach 2 lower on the same tab does the same step with the efficacy itself (C42 =C31*C35*C38*C39), and so do Main!C82:C87. I found no note and no reading of 'Efficacy of treatment' under which one minus it belongs there. What this review adds is an answer to the caution in the earlier review, that the corrected approach 1 (+79%) is so far from approach 2 (+5%) that something else in approach 1 might be wrong. I checked each step of both approaches for its base and unit and found no second slip. The two approaches read the same fatality rates (Main!C78:C79, weighted by the same cases Main!C29:C30), the same efficacy and the same denominator, so the gap is entirely the number of malaria cases treated only because stock was saved: C12 = 89,375 in approach 1 (the typed 85% x 40% x 35% of 751,052 courses saved) against 5,144 in approach 2 (the typed 15% chance of a one-week stockout x the 41.1% reduction x 103,467 weekly cases x 80.5% treated), a ratio of 17.4; corrected deaths are 435.1 against 25.0. In approach 2's terms, even a certain and fully prevented one-week stockout (C27 = C28 = 100%) is worth 74.7%, less than corrected approach 1's 78.6%. So the correction is right as arithmetic, and the size of what it reveals comes from the guessed shares in C9:C11 against the guessed probability in C27, which only the authors can reconcile. The corrected Main!C2 of 17.5 is what the formulas give with the slip removed and the guesses left as they are.",
+  "impact_check": "recalc.py, my own run. 'ACT stock savings'!C16 set to =C12*C14*C15: C16 82.87876095 -> 435.113495, C24 0.1496460531 -> 0.7856417787, C57 unchanged at 0.04607739083, Main!C153 0.09786172196 -> 0.4158595848, Main!C2 13.54545547 -> 17.46892398 (+29%), Simple BOTEC!C19 13.63073897 -> 17.57891001, Sensitivity analyses!F3 13.24492409 -> 17.08134307, Main!C120 unchanged at 1520.316849. With that correction and 'ACT stock savings'!C27 = 1 and C28 = 1: C57 0.04607739083 -> 0.7465201666 against C24 0.7856417787. As written with Main!C40 = 1 and Main!C54 = 1: C16 -> 0, C24 -> 0, C57 0.04607739083 -> 0.04774531293.",
+  "evidence": [
+    {
+      "cell": "ACT stock savings!C16",
+      "formula": "=C12*C14*(100%-C15)"
+    },
+    {
+      "cell": "ACT stock savings!C12",
+      "formula": "=C8*C9*C10*C11"
+    },
+    {
+      "cell": "ACT stock savings!C12",
+      "value": 89375.24073
+    },
+    {
+      "cell": "ACT stock savings!C42",
+      "formula": "=C31*C35*C38*C39"
+    },
+    {
+      "cell": "ACT stock savings!C46",
+      "formula": "=C27*C28*C42"
+    },
+    {
+      "cell": "ACT stock savings!C27",
+      "value": 0.15
+    },
+    {
+      "cell": "ACT stock savings!C28",
+      "formula": "=C8/C5"
+    },
+    {
+      "cell": "ACT stock savings!C57",
+      "value": 0.04607739083
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
