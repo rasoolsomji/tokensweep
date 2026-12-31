@@ -1,0 +1,93 @@
+{
+  "id": "vouchers-costs-e30-weight-omits-kenya-deduction",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-costs-r0001-r0035",
+  "category": "transcription-error",
+  "cells": [
+    "Vouchers costs!E30"
+  ],
+  "claim": "The weight typed for the Kenya wholesale price list (Vouchers costs!E30 = 5) contradicts the weighting rule in the note on E26, which takes one point off a 5-point scale for a Kenyan source: the row's country is Kenya, so the rule gives 4, as it gives the stated weight in each of the other six rows.",
+  "evidence": [
+    {
+      "cell": "Vouchers costs!E26",
+      "value": "Weight (see cell note)"
+    },
+    {
+      "cell": "Vouchers costs!A30",
+      "value": "Kenya, Wholesale price list, 2022"
+    },
+    {
+      "cell": "Vouchers costs!C30",
+      "value": 2022
+    },
+    {
+      "cell": "Vouchers costs!D30",
+      "value": "Kenya"
+    },
+    {
+      "cell": "Vouchers costs!F30",
+      "value": "Wholesale price"
+    },
+    {
+      "cell": "Vouchers costs!E30",
+      "value": 5
+    },
+    {
+      "cell": "Vouchers costs!D32",
+      "value": "Kenya"
+    },
+    {
+      "cell": "Vouchers costs!F32",
+      "value": "Unclear market/wholesale price, assuming wholesale based on Dupas et al. 2023"
+    },
+    {
+      "cell": "Vouchers costs!E32",
+      "value": 3
+    },
+    {
+      "cell": "Vouchers costs!D33",
+      "value": "Malawi"
+    },
+    {
+      "cell": "Vouchers costs!F33",
+      "value": "Wholesale price"
+    },
+    {
+      "cell": "Vouchers costs!E33",
+      "value": 5
+    },
+    {
+      "cell": "Vouchers costs!E27",
+      "value": 2
+    },
+    {
+      "cell": "Vouchers costs!E31",
+      "value": 3
+    },
+    {
+      "cell": "Vouchers costs!B35",
+      "formula": "=AVERAGE.WEIGHTED(B27:B33,E27:E33)"
+    },
+    {
+      "cell": "Vouchers costs!B12",
+      "formula": "=B35"
+    }
+  ],
+  "expected": "E30 should hold 4: five points, less one because the source is Kenyan, with nothing taken off for a market price (it is a wholesale price) or for a date before 2015 (it is 2022).",
+  "proposed_fix": [
+    {
+      "cell": "Vouchers costs!E30",
+      "value": 4
+    }
+  ],
+  "explanation": "The price of a bottle of WaterGuard (B12, read from B35) is a weighted average of seven quoted prices, with the weights typed in E27:E33. The note on the header E26 states the rule: 'Crude weighting system based on a 5-point scale where 1 point is subtracted for each of the following characteristics: -Market price (to increase importance of wholesale cost) -Kenya (to reduce importance of predominantly Kenya-based sources) -Before 2015 (for present-day relevance)'. I applied the rule to each row from the row's own columns C (year), D (country) and F (market or wholesale). Row 27, Kremer et al.: market price, Kenya, 2004-2010, so 5-3 = 2; typed 2. Row 28, Albert et al.: estimated market price, Kenya, 2008-2009, 2; typed 2. Row 29, Blum et al.: market price, Kenya, 2011, 2; typed 2. Row 31, Luoto et al.: market price, Bangladesh, 2009, 5-2 = 3; typed 3. Row 32, Dupas et al. 2016: taken as wholesale, Kenya, 2007-2008, 5-2 = 3; typed 3. Row 33, Dupas et al. 2023: wholesale, Malawi, 2018-2019, nothing taken off, 5; typed 5. Row 30, the Kenya wholesale price list: wholesale, 2022, but the country in D30 is 'Kenya' and the source's own name in A30 begins 'Kenya', so one point comes off and the rule gives 4; typed 5. Six of seven rows follow the rule exactly, including row 32, where the Kenya point is taken off a wholesale price, so the Kenya deduction is not something reserved for market prices. Row 30 is the only row where the typed weight differs from the rule, and it differs by exactly the Kenya point. Innocent readings considered: that the authors meant to give the most recent wholesale list full weight whatever the country. Nothing in the row or the note says so, and the note gives the Kenya deduction a purpose (too many Kenyan sources) that applies to this row as much as to the others; that the row is not really Kenyan: both A30 and D30 say it is. The weight has nothing to be checked against in sources/ (whence.py does not search such small whole numbers). The effect is very small because the row's price, 0.266, is almost the same as the weighted average.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py --set 'Vouchers costs!E30=4': Vouchers costs!B35 and B12 0.2634996706 -> 0.2633806073 (-0.045%), Vouchers costs!B20 1.206627835 -> 1.206494306 (-0.011%), Vouchers!B60 14.86776423 -> 14.86940972 (+0.011%), Vouchers!B125 14.51572784 -> 14.51743561 (+0.012%), Vouchers!B136 2867.994075 -> 2867.676695 (-0.011%). The typed weight is wrong against its own rule today, but the result moves by about a hundredth of one percent."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

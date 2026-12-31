@@ -1,0 +1,33 @@
+{
+  "finding": "vouchers-costs-b24-government-cost-per-household",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, with a caveat on independence: I audited vouchers-costs-r0001-r0035 as a unit, and my instructions for the cycle gave me this finding's title before I began, so I knew what to look for in row 24. I did not read the record until I had examined every row. On my own reading of the tab: rows 3 to 5 and 8 to 14 build two costs per household (B5, per household given a calendar, annualised; B14, per redeeming household, annualised), and rows 18 and 19 turn each into a cost per person in a household offered a voucher by dividing by the household size in B17, with the redemption rate B10 applied once to the redeeming-household cost (=B5/B17 and =B14*B10/B17). The government block has the same shape and the same heading wording ('per person served (i.e., person's HH offered voucher)'). B22 is $0.10 per household per calendar distribution, annualised over 18 months (its label says 'per HH'); B23 is $0.10 per monthly treatment handed out, times 12, which is a cost per redeeming household per year; B24 is =B22+B23*B10, which applies the redemption rate to the right term but never divides by B17. So B24 is dollars per household offered a voucher per year (0.5938), under a label that says per person; per person it is 0.5938/4.7 = 0.1263. I looked for a reading that saves the formula: (a) the $0.10 guesses being per person: row 22's label and the notes in C22 and C23 speak of a distribution and a treatment, each of which goes to a household, and row 4, the NGO's matching $0.10, is labelled 'Cost per household (HH)'; (b) the funging block wanting a per-household figure: Vouchers!B92 is labelled per person served and is set beside Vouchers!B54, which is per person, in B96, B98 and B117 to B120; (c) a sister model: the ILC tab in sources/1sppKf7uwB has government costs of 0 in its row 92, so it does not show the construction either way. Nothing rescues it. The figure in Vouchers!B92 is an import from a workbook that is not public, but its stored value equals B24 to every digit (0.593769419), so the imported cell carries the same omission. The category (unit-mismatch), the proposed formula and the size (moderate) are right. One remark on the fix: correcting B24 alone moves nothing, because nothing reads it; the result changes only when B92 takes the corrected figure, which the finding says.",
+  "impact_check": "recalc.py --set 'Vouchers costs!B24==(B22+B23*B10)/B17': Vouchers costs!B24 0.593769419 -> 0.1263339189; Vouchers!B92 0.593769419, B120 34.7268293, B60 14.86776423, B125 14.51572784 and B136 2867.994075 all unchanged. Adding --set \"Vouchers!B92=='Vouchers costs'!B24\": Vouchers!B92 0.593769419 -> 0.1263339189, B120 34.7268293 -> 7.388687085, B123 486.2768826 -> 513.068262, B125 14.51572784 -> 15.31547051 (+5.51%); B60 and B136 unchanged.",
+  "evidence": [
+    {
+      "cell": "Vouchers costs!B24",
+      "formula": "=B22+B23*B10"
+    },
+    {
+      "cell": "Vouchers costs!B19",
+      "formula": "=B14*B10/B17"
+    },
+    {
+      "cell": "Vouchers costs!B18",
+      "formula": "=B5/B17"
+    },
+    {
+      "cell": "Vouchers costs!A4",
+      "value": "Cost per household (HH)"
+    },
+    {
+      "cell": "Vouchers!B92",
+      "value": 0.593769419
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

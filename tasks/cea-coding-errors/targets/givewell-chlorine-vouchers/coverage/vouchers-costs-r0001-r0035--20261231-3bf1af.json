@@ -1,0 +1,53 @@
+{
+  "unit": "vouchers-costs-r0001-r0035",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "Every row of the tab, in order, before reading any record on it. For each formula row I wrote down the unit its label claims and the unit the formula gives. Rows 3 to 6: dollars per household per 18-month calendar, annualised by 12/18 (B5 1.40 per household per year; B6 an interpretation share, read by nothing, as its note says). Rows 8 to 15: B8 dollars per clinic per month (100 a quarter, as C8 says); B9 eligible households per clinic (Kenya population / household size / 3,955 facilities x 60%; the population 50227709 matches sources/1MsFXeSfBx Data!L23, Kenya, all ages, 2019; 2943+1012 = 3955 as the note says); B10 the redemption rate, the mean of 419/872 and 39.8%, both as quoted in the note on A10, each a share of monthly vouchers redeemed; B11 dollars per redeeming household per month (clinic cost over households that redeem); B12 reads the weighted bottle price in B35; B13 1/2 as its note says; B14 dollars per redeeming household per year; B15 an interpretation share. Rows 17 to 20: per-household figures are divided by household size once (B18, B19) and the redemption rate is applied once to the redeeming-household cost (B11 divides by it and B19 multiplies by it, so the clinic cost per offered household is B8/B9, and bottle and transport costs are scaled by redemption once). Rows 22 to 24: the government block, where B24 applies the redemption rate to the right term but does not divide by household size (already filed; reviewed). Funder and government blocks: B20 holds calendar, voucher distribution, clinic supply chain, bottles and household transport; B24 holds government storage and staff time; no item appears in both, and the Vouchers tab does not add them into one total (B54 feeds the result, B92 only the funging block). Rows 27 to 35: each typed or computed price against the quotation in its own note (0.30, 0.8/6, 0.21, 8/69, 2.33/12, 0.45 all agree; 0.266 for the 2022 price list has no quotation); each weight in E27:E33 against the rule in the note on E26 (six agree, E30 does not: filed); the ranges of B34 and B35 (rows 27 to 33, prices and weights aligned). whence.py run on B3:E35: the population and the household size match their cited sources; the prices and guesses have no source workbook. Downstream: Vouchers!B54 reads B20 under a matching label; Vouchers!B92 imports the government figure (already filed; reviewed); I read Vouchers rows 91 to 125 to see how B54 and B92 are used. recalc.py for each point (figures in the finding and reviews). After my own examination I ran unit.py --leads, pick.py --existing on my cells, and searched the coverage records for handoffs naming this tab; three findings were already on file for this tab's cells and I wrote a review of each.",
+  "not_checked": "The figures quoted from papers and documents that are not in the repository: the health facility counts 2943 and 1012 (Kenya MoH Human Resources Strategy, Table 10), the prices and exchange rates quoted in the notes on B27:B33, the 2022 wholesale price list behind B30 (0.266), the 4 km clinic distance behind B13, and the redemption figures 419, 872 and 39.8%. I checked each against the wording of its own note only. The workbook behind the import in Vouchers!B92 is not public. The funging formulas in Vouchers rows 117 to 120 are outside the unit and already have findings on file (vouchers-b117-funging-mixes-cost-bases, vouchers-b119-releases-upstream-spending); I did not review those.",
+  "findings": [
+    "vouchers-costs-e30-weight-omits-kenya-deduction"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vouchers costs!B13",
+      "suspicion": "The household's own transport and opportunity cost of redeeming a voucher ($0.50 a month per redeeming household) is added into the cost per person that Vouchers!B54 reads, and Vouchers!B57 divides the benefits by that cost under the label 'Units of value per dollar donated'. It is not money a donor spends, and it is the largest item: recalc.py with B13 set to 0 gives Vouchers costs!B20 1.206627835 -> 0.6458802259 (-46.5%) and Vouchers!B125 14.51572784 -> 27.93275408 (+92.4%). Vouchers!B96 also treats the whole of B54 as GiveWell's upstream expenditure.",
+      "why_dismissed": "The row is labelled plainly as a household cost and sits under 'Program costs' by design, with a note explaining the guess; counting a cost borne by households as a programme cost is a modelling choice, not a slip in a formula. Left here for a person because of its size: nearly half the cost per person, and so nearly half the headline result, rests on it."
+    },
+    {
+      "cells": "Vouchers costs!B9",
+      "suspicion": "Handoff from vouchers-r0088-r0136: whether the guessed 60% share of households with under-5s fits the model's own figures. It does not quite: Kenya's under-5 population in the same cited source (sources/1MsFXeSfBx Data!L2, 6,416,043) divided by the 1.2267 under-5s per target household in 'Vouchers U5s per HH'!B1 gives 5.23 million households with an under-5, which is 48.9% of the 10.69 million households that 50227709/4.7 implies.",
+      "why_dismissed": "C9 calls the 60% a guess, and the under-5s-per-household figure is for low-SDI countries as a group, not for Kenya, so the two are not required to agree. The effect is small: recalc.py with 0.489 in place of 0.6 gives B9 1621.251064 -> 1321.319617, B11 0.04680739086 -> 0.05743238143, B20 1.206627835 -> 1.218543711 (+0.99%), Vouchers!B125 14.51572784 -> 14.36484117 (-1.04%). A parameter value, not a mechanical slip."
+    },
+    {
+      "cells": "Vouchers costs!C30",
+      "suspicion": "The note on C30 says '(Accessed 2021-02-02)' for a price list that A30, C30 and the linked file name (Wholesale_pricelist_year_2022.pdf) all date to 2022; a 2022 list cannot have been accessed in February 2021.",
+      "why_dismissed": "The date in the note is most likely a typing slip for 2022 or 2023. It changes no number (the year only matters for the 'before 2015' deduction in the weights), and the file itself is not in the repository, so I cannot say which date is right. Too slight to file."
+    },
+    {
+      "cells": "Vouchers costs!B27:B33",
+      "suspicion": "The seven prices are in nominal dollars of years from 2004 to 2022 and are averaged without adjustment for inflation or for exchange-rate changes.",
+      "why_dismissed": "The column header B26 says 'Price (unadjusted)' and the weights take a point off for sources before 2015, so the authors chose this knowingly."
+    },
+    {
+      "cells": "Vouchers costs!B10",
+      "suspicion": "The redemption rate averages two different measures: coupons redeemed per month per household in one study (419/872) and the share of all vouchers redeemed over twelve months in the other (39.8%).",
+      "why_dismissed": "Each household holds one coupon per month in both studies, so both are shares of monthly vouchers redeemed; C10 says the figure is a simple mean of the two. The rate is applied consistently in B11, B19 and B24."
+    },
+    {
+      "cells": "Vouchers costs!B12",
+      "suspicion": "Mechanical lead: B12 ('Cost per bottle (month-long treatment)') reads B35, labelled 'Weighted averaged:'.",
+      "why_dismissed": "B35 is the weighted average of the bottle prices in the table headed 'Estimated cost per 150mL WaterGuard bottle', and C12 says 'Guess, see estimate below'. The right cell. B34, the unweighted average, is read by nothing and is shown for comparison."
+    },
+    {
+      "cells": "Vouchers costs!B4",
+      "suspicion": "The NGO's $0.10 per household for distributing vouchers (B4) and the government's $0.10 per distribution for storage and staff time (B22) might be one cost counted for both parties.",
+      "why_dismissed": "The labels and notes describe different things (the NGO's marginal delivery cost within the supply chain; government storage and staff time), and the two are never added together in the model."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The three findings already on file for this tab were all written by my own model, so my reviews of them are repeat finds and will not count as confirmations; a review by a model of another family is still needed for each. My instructions for this cycle gave me the titles of those three findings before I started, so the reviews say that I knew what to look for; only the row-by-row derivation and the recalc figures in them are independent. Choice the instructions left to me: the finding on E30 moves the result by about 0.01%, far below the 0.1% threshold that TASK.md sets for a typed value against its source; I filed it because the threshold is worded for source revisions and rounding, and this is a typed weight contradicting the rule stated in its own header note, which the 'small slip you are sure of' rule says to file. I marked it 'small'. If maintainers would sooner not have findings of this size, TASK.md could say so. Tool note: recalc.py prints 'formula(s) ... could not be recomputed and kept their stored values (Vouchers!B92)' even when the --set replaces that very cell's formula and the new value is shown, which reads as if the override had not taken effect.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
