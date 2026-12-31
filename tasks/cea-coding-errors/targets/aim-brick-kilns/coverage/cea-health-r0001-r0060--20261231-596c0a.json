@@ -1,0 +1,72 @@
+{
+  "unit": "cea-health-r0001-r0060",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Costs (rows 13 to 34): recomputed B21, B22, B24, B25 and B28 by hand; followed B23 into Country data (row 10 for the chosen location, column D) and from there into Data Engineer costs, reading every row of that tab; used trace.py on B13:B15, B19, B27, B28, B33, B34 and B39 to list what reads each input here, in CEA-GHG and in the side tabs, and checked that each reader is the row its label names (fixed costs into rows 163, 164, 175 and 182, the variable cost into rows 128, 195, 199, 208 and 248, the discount rate into rows 111 and 190). DALY inputs (rows 43 to 60): matched B43:B47 against the pasted GBD table ('Data DALY burden from GBD' column O) and against Country data column G; recomputed B48, B58 and B60; searched every tab of the snapshot for each typed kiln count and compared the three sets of kiln counts in the workbook (CEA-Health B53:B57, Country data column F, and the two hidden kiln-count tabs) row by row. Read rows 61 to 104 to see how the unit's inputs are used. Ran recalc.py for both findings. Then git pull, unit.py --leads and pick.py --existing on the cells concerned.",
+  "not_checked": "No typed figure was checked against its paper or web page, since the target has no sources folder: the $486 cost per kiln and the Brooks trial figures, the payscale salaries, the GBD DALYs, the 8% and 95% shares, the kiln counts of either remote-sensing paper and the 47,000 of the second estimate. The uncertainty columns I to L were read, not audited. The timing and timeline rows that read the unit's costs were checked only for which row they read.",
+  "findings": [
+    "country-data-f6-zigzag-kilns-counted-twice",
+    "country-data-d6-engineer-factor-typed-copy"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-Health!B53:B57",
+      "suspicion": "Lead left by another agent: these kiln counts differ from Country data!F10:F14 for the same states.",
+      "why_dismissed": "For the CEA-Health cells: they cite a different, later paper than the hidden kiln-count tabs, sum to the 30,638 the model uses, and are the same order of size as the second estimate in B59, so I found nothing wrong with them (the paper is not in the repository). The Country data column is the side that does not hold together, and that is filed as country-data-f6-zigzag-kilns-counted-twice."
+    },
+    {
+      "cells": "CEA-Health!B58",
+      "suspicion": "=SUM(B52:B57) starts one row above the first count, on the empty B52.",
+      "why_dismissed": "B52 is empty, so the sum is the five states' total; a row inserted there would be picked up, which is harmless."
+    },
+    {
+      "cells": "CEA-Health!B44, Data DALY burden from GBD!O6",
+      "suspicion": "Bihar's DALYs from ambient air pollution are a whole number (1,028,352) in a pasted table where every other state has many decimals, and per head of population they are about a third of Uttar Pradesh's, which looks low for Bihar.",
+      "why_dismissed": "Not settled, left for a person. The upper and lower bounds pasted beside it (1,434,285 and 698,192) bracket the figure, so it is not obviously a mistyped digit, and the GBD download is not in the repository. If Bihar's figure were in proportion to Uttar Pradesh's, B48 and the first DALY estimate would rise by about a fifth."
+    },
+    {
+      "cells": "CEA-Health!B59, CEA-Health!B48",
+      "suspicion": "The second kiln estimate (47,000) may cover more states than the five whose DALYs are summed in B48 and whose kilns are summed in B58, which would understate DALYs per kiln.",
+      "why_dismissed": "The description calls both estimates totals for the Indo-Gangetic plains; the page cited is not in the repository, so I could not tell which states it covers."
+    },
+    {
+      "cells": "CEA-Health!I13",
+      "suspicion": "The description of row 13 gives a 90% interval of $100k to $190k, but the minimum typed in the uncertainty column is 60,000 (maximum 200,000).",
+      "why_dismissed": "The same text and values come with the template (a sister model has them too), and the uncertainty columns feed only a hidden tab of pasted results."
+    },
+    {
+      "cells": "CEA-Health!K28, CEA-Health!K34",
+      "suspicion": "The uncertainty-column copy of the cost per kiln is =K19+IF(#REF!...) and shows #REF!, where column B has =B25*(1-B27).",
+      "why_dismissed": "The README says the optional uncertainty section has many such cells and that only the hidden Uncertainty tab reads them; it is a leftover of the template's own formula."
+    },
+    {
+      "cells": "Data Engineer costs!A18, Data Engineer costs!A21",
+      "suspicion": "PAK-Islamabad appears twice in the lookup table.",
+      "why_dismissed": "Both rows hold the same formulas and values, and the exact-match lookup takes the first."
+    },
+    {
+      "cells": "CEA-Health!B20",
+      "suspicion": "The engineer share of 30% is applied to a cost that the description says also covers venues, travel, food and materials, and the salary factor is for mechanical engineers only.",
+      "why_dismissed": "A judgement the row states openly (source: 'Guess'); only the engineer portion is scaled, as the description of row 23 says."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA-Health!B80",
+      "note": "The earlier lead on this cell (it divides the average of two SO2 estimates by the 11.5% relative reduction, though the first estimate may belong with the 9% PM2.5 reduction) is outside my rows and I did not settle it. For whoever audits rows 62 to 104: if estimate 1 (450 kg) is scaled by 9% as the PM2.5 row is (B66/B67) and estimate 2 by 11.5%, total SO2 emissions per kiln are about 5,022 kg and not 4,479, B80 goes from 4.03 to about 4.52 and B85 rises about 1.2%. Whether the 450 kg corresponds to a 9% or an 11.5% reduction depends on the Brooks trial figure, which the workbook does not show."
+    },
+    {
+      "cells": "CEA-Health!B303",
+      "note": "Seen while tracing what reads B34, not tested: the total reach sums the timeline only to column AG. This is the shared template's short range, on file for sister models (for example main-cea-b260-reach-sum-stops-at-year-27 in aim-differentiated-learning); under the session's rule I did not file it again."
+    },
+    {
+      "cells": "Country data!G9",
+      "note": "Seen while comparing Country data with the kiln tabs, not audited: Pakistan's kiln total F9 sums rows 19 to 27 but its DALY total G9 sums rows 19 to 24. Rows 25 to 27 are empty, so the two cover the same provinces today."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. (1) For the kiln-count finding I used impact 'small': typed numbers are wrong today but no formula reads them, and neither 'none' (defined as nothing in the workbook can change) nor 'latent' describes that. (2) I filed the two typed breaks in the engineer-cost chain as one finding, since they have one cause and would be corrected together. A tool note: one tab of this workbook is named 'Calc Kiln numbers, proportion, ' with a trailing comma and space, which is awkward to quote in an evidence item; I quoted the other kiln tab instead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
