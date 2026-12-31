@@ -1,0 +1,75 @@
+{
+  "unit": "cost-effectiveness-analysis-ce-r0001-r0045",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Every formula row of the unit (3, 4, 6, 7, 11 to 14, 17 to 19, 24, 27, 30, 32, 33, 37 to 40, 42 to 45): read the label, the formula and each cell it reads, and recomputed by hand B6, B7, B13, E17, I17, E18, B37, B39, B42 and the sums behind E3 and E4. trace.py --brief on rows 3, 4, 6, 7, 11, 13, 17 to 19, 30, 37, 39, 42 and 45: every local reference stays in its own column and the row anchors (B$31) are right. Rows 3 and 4 were followed into 'Children treated by country', which I read in full (rows 1 to 52): the Y totals behind B3:E3, the year columns behind F3:O4, the 1.18 overhead rows, the typed totals in rows 9, 17 and 39 (each equals the sum of its three countries for 2024 to 2027) and the grant totals Q24, Q25, G23, G26 (they agree with Y14 and Y15). Row 30 was followed into 'Initial Correction', read in full and recomputed (E8, F8, I8, J8, B11, B12, B14). Typed numbers: whence.py on the typed budget lines of 'Children treated by country' (K6:O8, K13:O15, K19:O19) finds every one in the cited MiracleFeet budget ('3 Country Scenario' rows 37 to 39, 43 to 45, 48), and I compared the infant and neglected-case rows 30 to 45 with rows 17 to 29 of that source by eye; source C49 confirms the 18% is a share of the other budget lines, so multiplying by 1.18 is right. The typed inputs of the unit itself (rows 5, 10, 16, 17, 22, 23, 25, 26, 31, 34) were checked against their notes (25% optimism, 47% = 365/774, 14.5/2, 338/667 bilateral, 55% in the pessimistic case) and across columns. Scenario columns: a read-only script listed every row of the tab where J:L or M:O differ from F:H (rows 3, 4, 5, 17, 30, 31, and the harmless range difference in 176 and 178). Copies: rows 1 to 45 of the two 'No ...' tabs compared with the main tab formula by formula and value by value (they differ only in B10:E10 of the leveraging copy and in the worked-through E and I cells of rows 30 to 45, whose sums equal the main tab's country cells), and rows 2 to 48 of the two sensitivity tabs read against the main tab (they differ only in row 18 of the counterfactual copy). Downstream: listed every formula in the workbook that reads rows 1 to 45 (rows 47, 59, 66, 67, 72, 98, 114, 120, 121, 194; Simple CEA B2, B4, B5, B9, B10; 'Children treated by country' rows 5, 11, 14, 17, 20, 50 to 52; 'Alternative Disability Weights' B2, B3) and read rows 46 to 75 and 137 to 196 of the main tab and the Simple CEA.",
+  "not_checked": "Values whose sources are not in the repository: the disability weights 0.237 and 0.165 (GBD 2019), life expectancy 66 (GBD Compare), the 47% relapse rate and 14.5-year follow-up (Rastogi and Agarwal 2021, checked only against the quotation in the note), and MiracleFeet's monitoring figures typed into 'Initial Correction' rows 4 to 7. The copies of these rows in the other four tabs were compared with the main tab, not audited in their own right. 'Children treated by country' and 'Initial Correction' were read as far as my rows depend on them; 'Historical growth of other prog', which reads the growth rows of the former, was not opened.",
+  "findings": [
+    "sensitivity-analyses-counterf-a18-note-says-7-6x"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!J3:O4",
+      "suspicion": "The optimistic and pessimistic at-scale columns read the 2027 column of 'Children treated by country' where F:H and the header note use 2028.",
+      "why_dismissed": "Already filed as cost-effectiveness-analysis-ce-j3-scenarios-read-2027-column; I wrote a review of it (confirmed, medium) instead of filing again. I had been told of the finding before I started, so the review says it is a re-derivation and not an independent find."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!J1, Cost-effectiveness analysis (CE!M1, Cost-effectiveness analysis (CE!J17, Cost-effectiveness analysis (CE!M17, Cost-effectiveness analysis (CE!M30:O30",
+      "suspicion": "Handoff from the auditor of rows 47 to 91, tested here: the scenario headers list two differences each from the best guess, but J17 (5%) and M17 (25%) differ from F17 (15%) and M30:O30 read 'Initial Correction'!$B$11 (Philippines only, 74%) instead of $B$14 (78%), with no note. My own recalc.py runs give the same figures as the handoff: J17 = 0.15 takes J191 13.01510598 -> 12.01713047 (-7.67%); M17 = 0.15 takes M191 6.440717878 -> 6.82823511 (+6.02%); M30:O30 = 'Initial Correction'!$B$14 takes M191 +2.04%, N191 +3.84%, O191 +3.91%.",
+      "why_dismissed": "I think these are intended and only the header text is incomplete. Every unlisted difference points the way its scenario does (less counterfactual treatment and nothing else in the optimistic case; more counterfactual treatment and a lower correction rate in the pessimistic). Row 30 is symmetric: the optimistic case takes the higher of the two rates on 'Initial Correction' (global, B12) and the pessimistic the lower (Philippines, B11), with the best guess their weighted average (B14). The short model varies the same counterfactual input between its low and high cases (Simple CEA!C5 = 16%, D5 = 2%, against 25% and 5% of the Philippines share of cases, about 14% and 3%). A full list of the differences between F:H and J:O (rows 3, 4, 5, 17, 30, 31) shows nothing else. An incomplete header over deliberate inputs is not a slip I can demonstrate, so nothing is filed; a person may still want the two headers completed, since the unlisted inputs are worth 2% to 8% of the scenario results."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!E5, Cost-effectiveness analysis (CE!I5, Cost-effectiveness analysis (CE!E6, Cost-effectiveness analysis (CE!I6, Cost-effectiveness analysis (CE!E10, Cost-effectiveness analysis (CE!I10, Cost-effectiveness analysis (CE!E16, Cost-effectiveness analysis (CE!I16",
+      "suspicion": "The total columns hold their own typed copies of the inputs (optimism 75%, government share 20%, bilateral share 50%), so E6 =product(E4:E5) equals the sum of the countries only while B5:D5 are all equal to E5. With B5 alone set to 0.9, B6 goes 5551.5 -> 6661.8 but E6 stays 9785.0625 (the countries now sum to 10895.36), and Simple CEA!B4, which reads E6, stays 9800.",
+      "why_dismissed": "A construction the authors use throughout and keep up by hand: the 'No leveraging' copy changes E10 together with B10:D10, and where the countries do differ (row 17) the total is a weighted average formula. The headline does not depend on it (E191 follows the countries: 8.104560541 -> 8.60674807 in the run above, through E188 = sum(B188:D188)); only E6, E7, E11, E194 and Simple CEA!B4 would lag. Left for a person; not filed."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B30:O30",
+      "suspicion": "Mechanical leads: the formula changes across the row ($B$14, $B$12, $B$11), the references land on rows labelled 'Global' and 'Philippines', and E30:I30 and the E and I cells of rows 31 to 45 are empty.",
+      "why_dismissed": "The three references are the scenario choices discussed above. The total columns are left empty on purpose in rows 30 to 45: E47 and I47 sum the country cells, and the copies that work the rows through in E and I reach the same sums (E42 there 27205.01011 = B42 + C42 + D42 here)."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B3:O3, Cost-effectiveness analysis (CE!B4:O4, Cost-effectiveness analysis (CE!B12:O12",
+      "suspicion": "Mechanical leads: row labels of the cells read do not match ('Philippines Total Budget (including overhead costs)', 'Total Budget without M&E', 'infants enrolled', row 12 reading row 3).",
+      "why_dismissed": "Each is the right cell under a different wording: Y6, Y8, Y10 are the five-year country budgets with overhead and without the study costs, Y15 their sum (equal to G23 and Q25), column G the five-year infant totals, and row 12 restates the grant amount as the NGO cost."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B25:O25, Cost-effectiveness analysis (CE!E18:E19, Cost-effectiveness analysis (CE!I18:I19, Cost-effectiveness analysis (CE!I24, Cost-effectiveness analysis (CE!I27, Cost-effectiveness analysis (CE!B27:O27, Cost-effectiveness analysis (CE!B32:O32",
+      "suspicion": "Mechanical leads: row 25 is read by nothing; E18, E19, I18, I19, I24 and I27 are read by nothing; 4 and 14.5 are typed inside formulas.",
+      "why_dismissed": "Row 25 is labelled an intuition check. The total-column cells are displayed totals (the benefit rows sum the countries instead). The constants are explained by the notes on Q27 (treatment takes roughly four years) and Q32 (mean follow-up of 14.5 years, halved)."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B3:O3, Cost-effectiveness analysis (CE!B4:O4",
+      "suspicion": "Row 3 is the budget for all children treated, including walking-age ('neglected') cases, while row 4 counts infants only, so the cost per infant in row 7 is on the high side.",
+      "why_dismissed": "Handled later in the model: row 107 adds the value of the neglected cases as a share of the infants' ('Treatment of neglected cases'!B8 and B17). A modelling arrangement, not a slip."
+    },
+    {
+      "cells": "Initial Correction!E8:K8",
+      "suspicion": "Handoff from the auditor of rows 47 to 91: =AVERAGE(E2:E7) starts at row 2 and takes in two heading rows.",
+      "why_dismissed": "Tested: E2 is empty, I2 and row 3 hold text, and AVERAGE ignores both; E8 = 0.7125 is the mean of the four data rows 4 to 7 (0.72, 0.74, 0.67, 0.72), and likewise F8, I8 and J8, the four cells the model uses. Harmless; not filed."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!B66:O67",
+      "note": "Reached on my own while following rows 18, 19 and 31 downstream, before I saw that two earlier auditors had raised it: the income rows 66 and 67 multiply the cases without relapse by the income gain with no initial-correction factor (row 30), while every disability row (37 to 40) carries it, so a case that is never corrected earns the full income gain and the scenario columns' different correction rates never reach the income benefit. My recalc.py run with rows 66 and 67 multiplied by row 30 gives E191 8.104560541 -> 7.838644026 (-3.28%), I191 -3.35%, the same as the auditor of rows 47 to 91 measured. I agree with that auditor that the workbook cannot settle whether the typed 25% and 15% were meant as averages over all treated cases, so I did not file it; three auditors have now stopped at the same cells, and a person should decide."
+    },
+    {
+      "cells": "Children treated by country!K39, Children treated by country!K45",
+      "note": "For whoever audits that tab. The typed 2023 totals are 605 infants and 270 neglected cases, the figures of the cited budget ('3 Country Scenario'!B23 and B29), which include Chad's 45 and 30. The notes on K35 and K43 say Chad's 2023 numbers were removed from this tab (K33 holds '-' and K43 is empty), so the totals no longer equal the rows above them (560 and 240). Nothing reads either cell and they copy their source, so I left it as a note."
+    },
+    {
+      "cells": "Sensitivity Analyses - counterf!A1",
+      "note": "The note on A1 says the tab duplicates the main model 'aside from row 17'; in this tab the changed row is 18 (row 17 is the main tab's number for it). Same kind of off-by-one row reference as the one another auditor noted on A1 of the other sensitivity tab. Trivial; mentioned for whoever audits rows 1 to 46 there, together with the finding I filed on A18's note."
+    },
+    {
+      "cells": "Children treated by country!P10:P12, Children treated by country!P16",
+      "note": "Four stray formulas (=O10, =O11, =O12, =O16) sit in the empty part of the 2028 column of the budget block, left from filling the column down; they return nothing and nothing reads them."
+    }
+  ],
+  "feedback": "The unit was assigned to me, so I did not call the picker, and by instruction I skipped the separate review step. The one review I wrote stands in for a duplicate finding and is from the same model as the finding's author; I could not honestly call it an independent find because the assigning session had named the finding to me in advance, and the review says so. Choices I had to make: (1) the finding I filed is a note outside my unit whose typed result no longer matches the tab; I used label-mismatch with impact none, as TASK.md directs for a stale note over correct formulas, and left proposed_fix empty because a note cannot be expressed as a cell value or formula. (2) Evidence cannot quote a note's text in a form the validator checks, so the note is quoted in the explanation only; a way to cite a note (for example {\"cell\": ..., \"note\": ...}) would help for findings of this kind. (3) Typed total-column copies of inputs (E5, E10 and so on) I treated as the authors' construction and not as hardcoded values, and recorded the measured lag under leads_dismissed.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
