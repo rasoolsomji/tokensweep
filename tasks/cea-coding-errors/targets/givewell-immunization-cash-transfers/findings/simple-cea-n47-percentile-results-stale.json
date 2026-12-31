@@ -1,0 +1,115 @@
+{
+  "id": "simple-cea-n47-percentile-results-stale",
+  "snapshot": "2b1cfde27e35",
+  "unit": "simple-cea-r0001-r0052",
+  "category": "stale-value",
+  "cells": [
+    "Simple CEA!N47:T52"
+  ],
+  "claim": "The eighteen typed results in Simple CEA!N47:T52 ('Implied overall CE from 25/75th') were worked out from an earlier state of the model, when the overall result was 9.18, and no longer equal what the tab gives for the percentile inputs beside them; the best guess shown between them is live (=$F$38, 9.26), so sixteen of the eighteen are 0.83% to 0.88% too low against it.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!N42",
+      "value": "Implied overall CE from 25/75th"
+    },
+    {
+      "cell": "Simple CEA!O47",
+      "formula": "=$F$38"
+    },
+    {
+      "cell": "Simple CEA!F38",
+      "value": 9.264793619
+    },
+    {
+      "cell": "Simple CEA!F47",
+      "value": 3.8
+    },
+    {
+      "cell": "Simple CEA!N47",
+      "value": 8.546971621
+    },
+    {
+      "cell": "Simple CEA!H47",
+      "value": 1.8
+    },
+    {
+      "cell": "Simple CEA!P47",
+      "value": 9.967325138
+    },
+    {
+      "cell": "Simple CEA!J47",
+      "value": 14
+    },
+    {
+      "cell": "Simple CEA!R47",
+      "value": 7.659515101
+    },
+    {
+      "cell": "Simple CEA!L47",
+      "value": 8
+    },
+    {
+      "cell": "Simple CEA!T47",
+      "value": 11.80716687
+    },
+    {
+      "cell": "Simple CEA!G11",
+      "value": 1473.378692
+    },
+    {
+      "cell": "Simple CEA!H8",
+      "value": 478.3281224
+    },
+    {
+      "cell": "Simple CEA!F11",
+      "value": 6813.828081
+    },
+    {
+      "cell": "Simple CEA!R51",
+      "value": 5.173892633
+    },
+    {
+      "cell": "Simple CEA!T51",
+      "value": 13.20910818
+    },
+    {
+      "cell": "Simple CEA!R50",
+      "value": 7.649142616
+    },
+    {
+      "cell": "Simple CEA!T50",
+      "value": 10.56105959
+    }
+  ],
+  "expected": "Each typed result should be the value of Simple CEA!F38 when the one input in its row and group is set to the 25th or 75th percentile guess beside it, with the workbook as it now stands. The proposed values are those, from recalc.py.",
+  "proposed_fix": [
+    {"cell": "Simple CEA!N47", "value": 8.620840275},
+    {"cell": "Simple CEA!P47", "value": 10.05320892},
+    {"cell": "Simple CEA!R47", "value": 7.7269185},
+    {"cell": "Simple CEA!T47", "value": 11.91106928},
+    {"cell": "Simple CEA!N49", "value": 8.663069116},
+    {"cell": "Simple CEA!P49", "value": 9.784301859},
+    {"cell": "Simple CEA!R49", "value": 8.109559206},
+    {"cell": "Simple CEA!T49", "value": 10.4842661},
+    {"cell": "Simple CEA!R50", "value": 7.660665804},
+    {"cell": "Simple CEA!T50", "value": 10.62904943},
+    {"cell": "Simple CEA!N51", "value": 8.529779291},
+    {"cell": "Simple CEA!P51", "value": 9.954201112},
+    {"cell": "Simple CEA!R51", "value": 5.216587535},
+    {"cell": "Simple CEA!T51", "value": 13.32508086},
+    {"cell": "Simple CEA!N52", "value": 9.057159266},
+    {"cell": "Simple CEA!P52", "value": 9.473758475},
+    {"cell": "Simple CEA!R52", "value": 7.817414825},
+    {"cell": "Simple CEA!T52", "value": 10.72144709}
+  ],
+  "explanation": "The second block of the Simple CEA has two tables. On the left (F:L) are guesses of the 25th and 75th percentile of five inputs, with the best guess between them read live from rows 10 to 17. On the right (N:T), under 'Implied overall CE from 25/75th', is the overall cost-effectiveness at each of those guesses; the note on N42 says the tables 'show what the overall cost-effectiveness would be at the 25th and 75th percent level of confidence, holding all other parameters constant'. The best guess columns O and S are =$F$38 and so follow the model (9.264793619); the 25th and 75th percentile results in N, P, R and T are typed. I recomputed each typed result with recalc.py by setting the one Simple CEA input to its percentile guess and reading F38 (for example Simple CEA!G10=3.8 for N47, H16=0.012 for R51). None of the eighteen comes out as typed: sixteen are between 0.83% and 0.88% below today's figure, R50 is 0.15% below and T50 0.64% below. Setting the same guesses in the main model instead (CEA Main!B50, B24, C25, B21, B13 and so on, reading CEA Main!C68) does not reproduce them either, and gives differences of varying size and sign, so the typed figures were made by overriding the Simple CEA's own cells. That they come from an earlier state of the workbook, not from a different method, can be shown from row 47 alone. Overriding the cost per child changes only the cost, so the result is (total units of value / 0.00335) divided by the new total cost. With today's costs (G11 1473.378692, H8 478.3281224), R47 gives 7.659515101 x (1473.378692 + 14 x 478.3281224) = 62,578.03 and T47 gives 11.80716687 x (1473.378692 + 8 x 478.3281224) = 62,578.03: the same total to seven figures, so the costs are today's, but today's total is F38 x F11 = 9.264793619 x 6813.828081 = 63,128.71. The typed table was therefore worked out when the overall result was 62,578.03 / 6813.828081 = 9.184, and the model's benefits have since been revised upward by 0.88% without the table being redone. The effect on a reader: the table shows a best guess of 9.26 between ends that belong to a best guess of 9.18, so every 25th percentile looks further below the best guess, and every 75th percentile closer to it, than the model now implies (for the low coverage mortality row, typed 5.17 and 13.21 against 5.22 and 13.33 today). Whether to report it: the task leaves out typed values within about 0.1% of what they copy; these are eight times that, and the tab has no note saying the table is as of an earlier date (the 'Parameter checks' tab, by contrast, says so in its last row). The percentile guesses themselves (F, H, J, L) are judgement values and I do not question them. Row 50's two results differ from today's by less than the others (0.15% and 0.64%), which suggests the revision since then was to the mCCT effect or something that moves with it, but the workbook cannot show what changed.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves: nothing reads these cells. 'small' because stored figures on the tab are wrong today by up to 0.88%. recalc.py, each line one input of the Simple CEA set to the guess beside the typed result and Simple CEA!F38 read (9.264793619 before): G10=3.8 -> 8.620840275 (typed N47 8.546971621); G10=1.8 -> 10.05320892 (P47 9.967325138); H10=14 -> 7.7269185 (R47 7.659515101); H10=8 -> 11.91106928 (T47 11.80716687); G13=0.015 -> 8.663069116 (N49 8.586925018); G13=0.045 -> 9.784301859 (P49 9.702315925); H13=0.02 -> 8.109559206 (R49 8.037837871); H13=0.06 -> 10.4842661 (T49 10.39700878); H14=0.07 -> 7.660665804 (R50 7.649142616); H14=0.12 -> 10.62904943 (T50 10.56105959); G16=0.006 -> 8.529779291 (N51 8.454329658); G16=0.026 -> 9.954201112 (P51 9.871329971); H16=0.012 -> 5.216587535 (R51 5.173892633); H16=0.036 -> 13.32508086 (T51 13.20910818); G17=0.55 -> 9.057159266 (N52 8.978961883); G17=0.79 -> 9.473758475 (P52 9.393390531); H17=0.55 -> 7.817414825 (R52 7.751215825); H17=0.79 -> 10.72144709 (T52 10.62900388)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

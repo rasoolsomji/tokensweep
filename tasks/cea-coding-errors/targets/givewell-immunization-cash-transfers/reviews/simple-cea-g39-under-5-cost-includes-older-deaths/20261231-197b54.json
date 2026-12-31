@@ -1,0 +1,39 @@
+{
+  "finding": "simple-cea-g39-under-5-cost-includes-older-deaths",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Same model as the author, so this is a repeat look and not an independent confirmation. I audited the Simple CEA as a unit and had been told this finding's title before I began, so I cannot call my reaching it independent; I did do the comparison myself before opening the record. Row by row against the main model, G39:H39 is the only result row of the tab that matches no main-model cell: G38, H38 and F38 equal CEA Main!B67, C67 and C68 to every digit, while row 39 carries a factor (1+G24) that CEA Main!C87, the cell with the same 'under 5' label, does not have. G24 is 'CEA Main'!B34/'CEA Main'!B31, units of value from deaths after age 5 over units of value from under-five deaths, so it is a ratio of values, not of deaths. My own figures agree with the record's: without the term the two columns are 9590.818204 and 5128.440299, and both groups together 5702.121131, against C87 5699.579809 (the 0.04% gap is the two tabs weighting leverage by deaths and by value). With the term both groups together come to 4659.67378, which is neither C87 nor the all-ages C88 4461.8954. One thing the record does not use, and which bears on which side the authors would change: the tab is adapted from the Simple CEA of GiveWell's New Incentives model (sources/11WUg59i_k, same row labels throughout). Its last row is labelled 'Final cost per life saved', with no 'under 5', and is the cost per under-five death times under-five deaths over deaths at all ages: =I19*('Main CEA'!I50/SUM('Main CEA'!I50,'Main CEA'!I63,'Main CEA'!I76,'Main CEA'!I89))/(1+'Main CEA'!I254). So the (1+G24) term here is most likely the stand-in for that all-ages step, and the likelier repair is the record's second reading: an all-ages figure whose label wrongly says 'under 5' and whose older-deaths step uses value where the template uses counts. Built on counts ('Deaths at older age groups'!B48:C48 added to G18:H18) the two cells would be 7508.137277 and 4014.780904, 4.2% below what they show; the ratio of deaths is 27.7% in both columns against G24's 22.4%. Either way the cell does not hold what its label says, which is the claim. The record's proposed fix (drop the term) is right for the label as it stands; a person should choose between the two. The row also moves with the moral weight for under-fives, which a count of lives should not: Moral weights!B2 = 100 gives G39 7837.449097 -> 7705.802356. Category and size as filed seem fair; nothing reads the row.",
+  "impact_check": "recalc.py. Proposed fix (term removed): Simple CEA!G39 7837.449097 -> 9590.818204, H39 4190.871825 -> 5128.440299 (+22.4% each); CEA Main!C87 5699.579809 and C88 4461.8954 unchanged. All-ages reading on death counts, =G11/((G18+'Deaths at older age groups'!B48)*(1+G33)*(1+G34)*(1+SUM(G35:G36))): G39 7837.449097 -> 7508.137277, H39 4190.871825 -> 4014.780904 (-4.2% each). Both groups combined, cost over summed adjusted deaths: 5702.121131 without the term, 4659.67378 with it.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!G39",
+      "formula": "=G11/(G18*(1+G24)*(1+G33)*(1+G34)*(1+SUM(G35:G36)))"
+    },
+    {
+      "cell": "CEA Main!C87",
+      "formula": "=SUM(B53:C53)/(SUM(B30:C30)*(1+C42)*(1+C43)*(1+C69))"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Simple CEA!E42",
+      "value": "Final cost per life saved"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Simple CEA!I42",
+      "formula": "=I19*('Main CEA'!I50/SUM('Main CEA'!I50,'Main CEA'!I63,'Main CEA'!I76,'Main CEA'!I89))/(1+'Main CEA'!I254)"
+    },
+    {
+      "cell": "Deaths at older age groups!B48",
+      "value": 0.04918109025
+    },
+    {
+      "cell": "Simple CEA!G18",
+      "value": 0.1772995432
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

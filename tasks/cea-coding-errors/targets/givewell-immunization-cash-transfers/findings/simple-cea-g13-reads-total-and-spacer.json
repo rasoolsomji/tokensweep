@@ -1,0 +1,105 @@
+{
+  "id": "simple-cea-g13-reads-total-and-spacer",
+  "snapshot": "2b1cfde27e35",
+  "unit": "simple-cea-r0001-r0052",
+  "category": "wrong-reference",
+  "cells": [
+    "Simple CEA!G13:G14"
+  ],
+  "claim": "In the high coverage column, Simple CEA!G13 ('due to SMS reminders') reads 'CEA Main'!B26, the total for ZM and mCCTs, and G14 ('due to mCCTs') reads 'CEA Main'!B27, an empty spacer row; the low coverage column reads rows 24 and 25, the two rows those labels describe, and G13:G14 should read B24 and B25, with G15 adding the two as H15 does.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!C13",
+      "value": "Total increase in vaccination rates due to SMS reminders, weighted by vaccines' contribution to deaths (percentage points)"
+    },
+    {
+      "cell": "Simple CEA!G13",
+      "formula": "='CEA Main'!B26"
+    },
+    {
+      "cell": "Simple CEA!H13",
+      "formula": "='CEA Main'!C24"
+    },
+    {
+      "cell": "Simple CEA!C14",
+      "value": "Total increase in vaccination rates due to mCCTs, weighted by vaccines' contribution to deaths  (percentage points)"
+    },
+    {
+      "cell": "Simple CEA!G14",
+      "formula": "='CEA Main'!B27"
+    },
+    {
+      "cell": "Simple CEA!H14",
+      "formula": "='CEA Main'!C25"
+    },
+    {
+      "cell": "CEA Main!A24",
+      "value": "Increase in vaccination rates from ZM, excluding mCCTs (percentage points), weighted by vaccines' contributions to deaths"
+    },
+    {
+      "cell": "CEA Main!A25",
+      "value": "Increase in vaccination rates due to mCCTs (percentage points), weighted by vaccines' contribution to deaths"
+    },
+    {
+      "cell": "CEA Main!A26",
+      "value": "Total increase in vaccination rates due to ZM and mCCTs (percentage points), weighted by vaccines' contribution to deaths"
+    },
+    {
+      "cell": "CEA Main!B26",
+      "formula": "=B24+B25"
+    },
+    {
+      "cell": "CEA Main!B25",
+      "formula": "='Effect size - mCCTs'!B3"
+    },
+    {
+      "cell": "CEA Main!B25",
+      "value": 0
+    },
+    {
+      "cell": "CEA Main!B24",
+      "value": 0.03109990004
+    },
+    {
+      "cell": "Simple CEA!G13",
+      "value": 0.03109990004
+    },
+    {
+      "cell": "Simple CEA!G15",
+      "formula": "=G13*G8"
+    },
+    {
+      "cell": "Simple CEA!H15",
+      "formula": "=(H13+H14)*H8"
+    },
+    {
+      "cell": "Simple CEA!G49",
+      "formula": "=G13"
+    }
+  ],
+  "expected": "G13 should read 'CEA Main'!B24 (the increase from ZM alone) and G14 should read 'CEA Main'!B25 (the increase due to mCCTs, 0 for this group), as H13 and H14 read C24 and C25. G15 should then add the two, =(G13+G14)*G8, as H15 does, so that the column still equals the model.",
+  "proposed_fix": [
+    {
+      "cell": "Simple CEA!G13",
+      "formula": "='CEA Main'!B24"
+    },
+    {
+      "cell": "Simple CEA!G14",
+      "formula": "='CEA Main'!B25"
+    },
+    {
+      "cell": "Simple CEA!G15",
+      "formula": "=(G13+G14)*G8"
+    }
+  ],
+  "explanation": "Rows 13 and 14 of the Simple CEA restate two rows of the main model: the increase in vaccination rates from ZM (SMS reminders) alone, CEA Main row 24, and the increase due to mCCTs, row 25. The low coverage column does that: H13 ='CEA Main'!C24, H14 ='CEA Main'!C25, and H15 multiplies their sum by the cohort. The high coverage column is shifted two rows down: G13 ='CEA Main'!B26 and G14 ='CEA Main'!B27. Row 26 is the total for ZM and mCCTs together (=B24+B25), not the figure for SMS reminders that G13's label names, and row 27 is the blank row between two sections, so G14 reads an empty cell where 'CEA Main'!B25 holds the figure its label names (0). Rows 13 and 14 are the only rows of the tab's first block in which the two columns have different patterns for a reason other than G15's; every other row that copies the main model reads the same row for both groups. What each label claims: row 13 the effect of the reminders alone, row 14 the effect of the cash transfers alone; neither cell in column G reads the row for its label. Is the column's result right by construction or by accident? By construction, given G13: G15 is =G13*G8, not (G13+G14)*G8 as in column H, so with the total in G13 the count of additional children equals the model's B7*B26 whatever the incentive. That is why two earlier auditors left this as a handoff and did not file it: re-pointing G13 and G14 alone would break the tab if the incentive for this group were ever set above zero. But the same agreement is kept, with every cell holding what its label says, by giving column G the three formulas column H already has, which is the correction proposed here. Checked with recalc.py: with the three proposed formulas and nothing else changed, G13 0.03109990004, G15 16.22394324, G38 5.375393934 and F38 9.264793619 are unchanged and G14 goes from empty to 0. With the incentive for this group, 'CEA Main'!B6, set to the low coverage amount 0.9060955519: as built, G13 0.03109990004 -> 0.07606650073 (the total, under the label for SMS reminders, and carried into the best guess G49), G14 stays empty though 'CEA Main'!B25 is 0.04496660069, and F38 9.264793619 -> 8.498813545, equal to 'CEA Main'!C68; with the proposed formulas, G13 stays 0.03109990004, G14 0.04496660069, G15 39.68175425 in both cases, and F38 8.498813545, again equal to C68. (Re-pointing G13 and G14 and leaving G15 alone gives F38 7.019914263, which no longer matches: G15 has to change with them.) Innocent reading considered: that the author pointed G13 at the total on purpose because this group gets ZM only, so total and ZM are the same thing. That may explain G13, but not G14, which then should hold 'CEA Main'!B25 or nothing, not a reference to a blank row; G14 looks like G13 filled down one row, as H14 is H13 filled down. The sister Simple CEA in GiveWell's New Incentives model (sources/11WUg59i_k) has no such pair of rows, so it does not help. The part I am sure of is G14; that G13 should read row 24 follows from its label and from column H.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: 'CEA Main'!B25 is 0 because the incentive for high coverage districts ('CEA Main'!B6) is 0, so B26 equals B24 and the empty G14 stands for a zero. recalc.py with the proposed formulas: Simple CEA!G13 0.03109990004 -> 0.03109990004, G15 16.22394324 -> 16.22394324, F38 9.264793619 -> 9.264793619, CEA Main!C68 9.264793619 unchanged. With 'CEA Main'!B6 = 0.9060955519, as built: G13 and G49 0.03109990004 -> 0.07606650073, where the model's figure for ZM alone is still 0.03109990004, and G14 stays empty where the model has 0.04496660069; with the proposed formulas G13 and G49 stay 0.03109990004 and G14 shows 0.04496660069. The tab's results (G15, G38, F38) equal the model in both cases, so only the two displayed inputs and the best guess G49 are affected. The README says B6 is zero on purpose; if it is taken as fixed, the size is 'none'."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
