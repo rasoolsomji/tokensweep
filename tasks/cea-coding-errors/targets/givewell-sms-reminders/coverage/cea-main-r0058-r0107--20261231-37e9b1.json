@@ -1,0 +1,57 @@
+{
+  "unit": "cea-main-r0058-r0107",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Every formula row of the unit, reference by reference with trace.py --brief: rows 58, 59, 61 (under-5 deaths and value), and the three older-age blocks rows 68 to 79, 82 to 93 and 96 to 107. For each block: the efficacy cell reads its own band in 'Vaccine efficacy in older age g' (B60 for 5-14, B61 for 15-49, B62 for 50-74) and applies the same two adjustments as row 49 (/B42, *(1-B45)); the probability of death reads its own band's total in 'Probability of death' (B92, B93, B94), and I read those three SUMs and the per-vaccine sums in 'Vaccine efficacy in older age g'!B3:B29 cell by cell against the age-band rows of 'Probability of death' (each takes its own band's row for every disease, and the SUMPRODUCTs in B59:B62 run over 'Vaccine efficacy data'!B15:B20 in the same vaccine order as the weights); the share vaccinated is B53 times 0.5, 0.2 and 0.1 as the notes on A72, A86 and A100 say; the back-out to the unvaccinated (rows 73, 87, 101) has the same form as B54; rows 75, 89, 103 apply that band's own burden adjustment and the indirect-deaths input B55; rows 76, 90, 104 use the cohort B21 and that band's own two factors; rows 77, 91, 105 discount by B65 over AVERAGE(5,15), AVERAGE(15,50) and AVERAGE(50,75) years; rows 79, 93, 107 multiply by that band's own moral weight. Compared the three blocks with one another (built alike apart from brackets and $ signs that change nothing in a one-column tab) and with the April 2024 New Incentives model (sources/11WUg59i_k 'Main CEA' rows 42 to 89 and Inputs rows 228 to 235): the typed adjustments (-10%, -40%, -70% efficacy; -10%, -30%, -60% burden; 0.5x, 0.2x, 0.1x coverage; 0.5% discount rate; 0.75 indirect deaths) and the discounting years (10, 32.5, 62.5) agree with that model's notes and inputs. Typed moral weights B60, B78, B92, B106 checked with whence.py against the cited sheet (sources/1GAcGQSyBQ H11:H14). Downstream: every reader of the unit's rows (B113, B119:B122, B125:B128, B132, B133, B139, B140, B165, CEA_simple D20, D24, D28, D29) takes each band once and the right row. Tested the suspicion carried over from the sister model about the mortality-to-incidence ratio: it holds here and is filed. Then pulled, ran unit.py --leads and searched the coverage records' handoffs for this tab.",
+  "not_checked": "The contents of 'Probability of death' (typed IHME figures, etiology adjustments) and of 'Vaccination coverage at time of'!C146 beyond confirming the cells read are the right ones; those belong to other units. The typed judgement values (rows 69, 74, 83, 88, 97, 102 and the 0.5, 0.2, 0.1 multipliers) only against their notes and the New Incentives model's notes, not against any outside source. Whether deaths at older ages should be conditioned on survival to that age, and whether the under-5 coverage figure is the right base for older cohorts, are modelling questions I did not consider.",
+  "findings": [
+    "cea-main-b76-older-bands-omit-mortality-ratio"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA - Main!B60",
+      "suspicion": "The four typed moral weights (B60 116, B78 134, B92 104, B106 42) are not the figures in the sheet their notes cite.",
+      "why_dismissed": "whence.py and the cited rows: sources/1GAcGQSyBQ 'GiveWells moral weights and dis'!H11:H14 hold 116.2526158, 133.7, 103.5857143 and 42.44, of which the typed values are roundings (the largest gap is 1.0%, on B106). The same rounded values appear in the 2021 analysis (sources/1B1fODKVbn 'Moral weights and discount rate'!B12:B14). Rounding of an entered value is not reportable. With the four unrounded values B264 goes 11.73348996 -> 11.75844314 (+0.21%) and B271 4689.330582 -> 4688.073079."
+    },
+    {
+      "cells": "CEA - Main!B58",
+      "suspicion": "Mechanical lead: the restated ratio in B58 is read by nothing.",
+      "why_dismissed": "Not a finding of its own: the under-5 deaths get the ratio through B39 and B49, so B59 does not need B58, and the 2021 New Incentives tab (sources/1B1fODKVbn 'New Incentives'!B122) has the same idle display row. It is part of the evidence for the filed finding (the older bands read neither B38 nor B58)."
+    },
+    {
+      "cells": "CEA - Main!B71",
+      "suspicion": "Mechanical lead: rows 71, 85 and 99 read cells whose labels do not match theirs.",
+      "why_dismissed": "The labels differ only in wording. 'Probability of death'!B92, B93 and B94 are the totals across vaccine-preventable diseases for ages 5 to 14, 15 to 49 and 50 to 74, each summing its own band's row for every disease."
+    },
+    {
+      "cells": "CEA - Main!B77",
+      "suspicion": "Mechanical lead: ages typed into the discounting formulas (rows 77, 91, 105), and the upper ages 15, 50 and 75 are one above the bands the labels name (5-14, 15-49, 50-74).",
+      "why_dismissed": "The April 2024 New Incentives model holds the same three expressions as inputs (sources/11WUg59i_k Inputs!H233:H235, AVERAGE(5,15), AVERAGE(15,50), AVERAGE(50,75)), labelled as average years between vaccination and a death in each band. Each block here uses its own pair."
+    },
+    {
+      "cells": "CEA - Main!B72",
+      "suspicion": "Mechanical lead: 0.5, 0.2 and 0.1 typed into rows 72, 86 and 100, all applied to the under-5 coverage figure B53.",
+      "why_dismissed": "The notes on A72, A86 and A100 state each multiplier and call it a rough guess; the New Incentives model's notes give the same reductions (50%, 80%, 90% lower)."
+    },
+    {
+      "cells": "CEA - Main!B68",
+      "suspicion": "The older bands weight vaccine efficacy by each vaccine's share of deaths in the whole population ('Vaccine efficacy in older age g'!B38:B57), while the under-5 chain weights by shares of deaths among the unvaccinated ('Vaccine efficacy data'!B50:B55); the older-age tab's own under-5 figure (B59, 0.578) therefore differs from B39 (0.607).",
+      "why_dismissed": "A difference of method, not a wrong reference: the older bands have no per-vaccine coverage figures to back out with, and they back out in aggregate in rows 73, 87 and 101. The sister model's older-age tab does the same and says so (sources/1wgOBAp8bN 'Deaths at older age groups'!A89: the older-age figures are not weighted by probability of death among the unvaccinated and are meant as a rough estimate). 'Vaccine efficacy in older age g'!B59 feeds only B63 and no result."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Main!B54",
+      "note": "Because the ratio B38 sits inside B39, it flows through B49 into the back-out of the unvaccinated probability of death in B54 as well as into the deaths in B59. So a ratio of 0.8 lowers under-5 deaths by 23.9%, not 20% (recalc: B59 26.0740999 -> 19.85474386). The April 2024 New Incentives model (sources/11WUg59i_k 'Main CEA'!I46, I50) backs out with the unscaled efficacy and applies the ratio only to deaths, giving exactly 20%. The 2021 and 2023 New Incentives tabs do it as this workbook does, and backing out with a mortality efficacy is defensible, so I did not file it; nothing changes while the ratio is 1."
+    },
+    {
+      "cells": "CEA - Main!A49",
+      "note": "The label calls B49 the proportion of disease incidence averted, but B49 carries the mortality-to-incidence ratio (through B39), so with a ratio below 1 it is a proportion of mortality averted. CEA_simple!C15 labels the same number as mortality averted. No effect on any number; left for whoever audits rows 1 to 57."
+    }
+  ],
+  "feedback": "The unit was assigned by a coordinating session, so I did not call the picker. The filed finding repeats one filed in the sister target givewell-immunization-cash-transfers; I filed it here with this workbook's cells and figures, as instructed, and say so in the record. Two choices the instructions do not settle: (1) which correction to propose. This workbook applies the ratio to under-5 efficacy (B39), the New Incentives model applies it to each band's deaths row; I proposed the form parallel to this workbook's own under-5 chain and gave the figures for both. (2) Which cells to name: I listed the three deaths rows, where the omission shows, and the three efficacy rows, where the proposed correction goes. The handoff shown by unit.py --leads for B68:B107 (blocks built alike, nothing wrong seen) is confirmed apart from the filed finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
