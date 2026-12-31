@@ -1,0 +1,38 @@
+{
+  "unit": "africa-excise-taxes-r0001-r0023",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "All 23 rows. Read the title, headers and row 23; there are no notes on the tab. Typed formulas B5:D7, B10, B11, B14, B15, B18, B19: counted the terms of each against its divisor (all agree: 2/2, 2/2, 2/2, 6/6, 4/4, 4/4, 2/2, 3/3, 3/3, 4/4). E3:E19: one pattern, =average(B:D) of the same row; E13 averages the single filled cell (Mauritius has beer only). B20:E20: one pattern, =average of rows 3 to 19, first and last country included; B20:D20 are read by nothing, E20 by three cells. Units: every figure is in percent and all three readers divide by 100 ('CEA point estimate'!B18, CEA!B18, 'CEA with counterfactuals'!B22, each ='Africa excise taxes'!E20/100, each labelled 'Alcohol excise tax rate' and described as the average over countries with data). Downstream: the price rise ('CEA point estimate'!B20, CEA!B20 and E20, 'CEA with counterfactuals'!B24) is rate * increase in all three, applied once; the new consumption level (B21, B21 and E21, B25) applies the elasticity once and with the right sign; CEA!C18:D18 are B18 -/+ 0.25 as fractions. Worked out which base the price-rise formula needs (share of the final price) and compared it with the title and with every country's figures; measured both readings with recalc.py. Searched the Alcohol taxes tab for any figure that could cross-check a rate: it has none for these countries.",
+  "not_checked": "No typed rate could be checked against Bird and Wallace (2010): the paper is a PDF and is not in the repository, and whence.py has nothing to match (sources/ holds three spreadsheets cited elsewhere). So the components inside the typed formulas (for example 31 and 51 for Burundi, 30 and 8 for Cote d'Ivoire, the six wine rates for DRC), whether Burundi's and Cote d'Ivoire's single figure applies to all three drinks, and why Mauritius has beer only, are untested. From general knowledge, not checked here and not used in the finding: Zambia's statutory excise rates on wine and spirits were 125% of the value before tax in the 2000s, with clear beer at 75% and opaque beer at 35% (the two rates inside B19), which would make C19:D19 faithful copies and the title the wrong side. A person with the paper can settle it in a minute.",
+  "findings": [
+    "africa-excise-taxes-c19-rates-exceed-total-price"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Africa excise taxes!E20",
+      "suspicion": "The average over countries is an average of each country's own average, so Mauritius (beer only) counts 37.8 as its whole rate, and it differs from the average of the three drink averages B20:D20 (36.79 against 36.71). Neither is weighted by population or by how much of each drink is consumed.",
+      "why_dismissed": "The readers describe it only as 'the average excise tax in the sub-Saharan African countries where data is available'; an unweighted average of country averages fits that, and the choice of weights is a modelling choice. The two ways of averaging differ by 0.2%."
+    },
+    {
+      "cells": "Africa excise taxes!B5:D6",
+      "suspicion": "Burundi and Cote d'Ivoire hold the same typed formula in all three drink columns (=(31+51)/2 and =(30+8)/2), which could be a fill-across of the beer figure.",
+      "why_dismissed": "Several other countries have one rate for all drinks (Benin, Burkina Faso, Mali, Senegal), so a single schedule for all alcohol is plausible; the paper is not in the repository and the workbook holds nothing to compare with. Left for a person with the source."
+    },
+    {
+      "cells": "Africa excise taxes!B20:D20",
+      "suspicion": "The beer, wine and spirits averages are read by nothing.",
+      "why_dismissed": "They are shown for the reader; the model uses the all-drinks average E20, as its label says. Nothing points elsewhere by mistake."
+    },
+    {
+      "cells": "Africa excise taxes!A23",
+      "suspicion": "The note quotes another paper's 74.5% average beer tax, about twice the beer average in B20 (30.3), and nothing uses it.",
+      "why_dismissed": "It is offered as another source, not as a figure of the model. Which source to use is the authors' choice."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The brief I was given described the price rise as worked out in this tab; it is worked out in the CEA tabs (row 20, or row 24 with counterfactuals), and this tab's B20 is the beer average. I filed the Zambia point as transcription-error with impact unknown, following the rule for a value and its note that contradict where the workbook cannot show which is stale; a category for 'figures on a different base from the one the formulas assume' would have fitted reading 2 better (unit-mismatch is the nearest). recalc.py could not be given a per-cell conversion of a typed range in one step, so one figure in the finding (E20 = 24.557 with each cell converted) was computed with a short read-only script and then set as a value.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
