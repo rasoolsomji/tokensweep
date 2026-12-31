@@ -1,0 +1,41 @@
+{
+  "finding": "overall-summary-b19-reads-givewell-2020-column",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the author's model, from a full audit of the Overall summary unit. I had been told this finding's title before starting, so the find is not blind, but I traced row 19 and ran the tests below before opening the finding. B19:D19 are ='Moral weights and discount rate'!$C$11; column C of that tab is headed 'GiveWell 2020' and C11 is =C8, a typed 116.2526158. Column B, headed 'Active', looks the same row up under the name in A17, and trace.py shows nothing reads B11 while Overall summary!B19:D19 are the only readers of C11. The model's own weight, 'Suvita - SMS'!D73, matches A17 against the header row, as do the other moral-weight rows of both model tabs and the GiveDirectly tab; the two Simple version tabs take the weight from the model's row 73. I worked out what the lower table computes: B13 cancels in B20, which is the model's under-5 units per grant dollar over the benchmark, and B30 = B20/B23*B27*B28*B29 reduces to 'Suvita - SMS'!D288/D27 over the benchmark, the model's D291, exactly when B19 equals D73. So the table's last row is built to reproduce B3, and the fixed column is the one thing that can break it. The note on A16 of the moral weights tab invites users to change A17. Innocent readings tried: the label of row 19 does not name a weight set, there is no note on the row, and a deliberate pin to the 2020 weights would make B30 a figure that mixes the pinned weight with shares, adjustments and a benchmark that all follow the selector, which describes nothing. The proposed fix is right; reading 'Suvita - SMS'!$D$73 would do as well and would match the Simple version tabs. Category and impact (latent) are right: A17 is an input the template expects users to change, and no number differs while it names 'GiveWell 2020'.",
+  "impact_check": "recalc.py, my own runs. Fix alone (B19:D19 ='Moral weights and discount rate'!$B$11): Overall summary!B19:D19 116.2526158 -> 116.2526158, B3 and B30 stay 26.40517863. 'Moral weights and discount rate'!A17 set to 'Conventional', no fix: B3 26.40517863 -> 33.29439425, B19 stays 116.2526158, B20 7.955736868 -> 19.88934217, B30 26.40517863 -> 105.9556645. Same change with the fix: B19:D19 -> 36.53, B20 -> 6.249817817, B30 -> 33.29439425, equal to B3.",
+  "evidence": [
+    {
+      "cell": "Overall summary!B19",
+      "formula": "='Moral weights and discount rate'!$C$11"
+    },
+    {
+      "cell": "Moral weights and discount rate!C11",
+      "formula": "=C8"
+    },
+    {
+      "cell": "Moral weights and discount rate!C1",
+      "value": "GiveWell 2020"
+    },
+    {
+      "cell": "Moral weights and discount rate!A17",
+      "value": "GiveWell 2020"
+    },
+    {
+      "cell": "Overall summary!B30",
+      "formula": "=B20/B23*product(B27:B29)"
+    },
+    {
+      "cell": "Overall summary!B29",
+      "formula": "='Suvita - SMS'!D288/'Suvita - SMS'!D205"
+    },
+    {
+      "cell": "Simple version - SMS!D9",
+      "formula": "='Suvita - SMS'!D73"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

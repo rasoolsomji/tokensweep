@@ -1,0 +1,37 @@
+{
+  "finding": "overall-summary-e16-percentile-results-mismatch",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the author's model, from a full audit of the Overall summary unit. I had been told this finding's title before starting, so the find is not blind, but I ran every percentile value through the model before opening the finding and reached the same figures. The notes on E12 and F12 define columns E and F as the programme's overall cost-effectiveness with the row's parameter at its 25th or 75th percentile value and everything else unchanged. Rows 15 and 18 reproduce from the model as published (42.81 and 19.11 against typed 43 and 19; 24.66 and 26.99 against typed 25 and 27), so the typed results were made with this model and to whole-number rounding. Row 16 does not: C16 and D16 are =B16-0.015 and =B16+0.015 on the adjusted increase (0.77% and 3.77%), and the model at those values gives 9.04 and 43.77, where 13 and 52 are typed. I looked for an input that does give the typed pair. The cost-effectiveness is close to proportional to the increase, and 13 and 52 are about half and double the best guess of 26.4, so they belong to an increase halved and doubled: the unadjusted input 'Suvita - SMS'!D5 at 1% and 4% in place of 2% gives 13.28 and 52.66. Those are the figures C16 and D16 show under their 0% format. Other entries do not fit: D5 at 0.5% and 3.5% (the offsets applied to the unadjusted 2%) gives 6.71 and 46.10; the adjusted D18 overwritten with 1% and 4% gives 11.73 and 46.45. One loose end: 52.66 rounds to 53, not the typed 52, so the upper result is not exactly reproduced under any reading I could find (it may date from a slightly earlier state of the model); this does not help the row, since the gap to the stated percentile value is far larger. The row therefore contradicts itself whichever side is taken as intended, and the workbook cannot say which side the authors would change, which is why I hold the verdict at medium confidence in the proposed fix but am sure of the mismatch. Two remarks on the record: the category could as well be stale-value, and the impact size follows the convention for a stored number that is wrong but reaches no output cell (E16:F16 are read by nothing), which the basis states.",
+  "impact_check": "recalc.py, my own runs, watching Overall summary!B3 (='Suvita - SMS'!D291, 26.40517863 as published). 'Suvita - SMS'!D18 set to 0.007681434237 -> 9.042514084; set to 0.03768143424 -> 43.76784319. 'Suvita - SMS'!D5 set to 0.01 -> 13.27817416 (D18 0.01134071712); set to 0.04 -> 52.65918758 (D18 0.04536286847). D5 set to 0.005 -> 6.714671926; set to 0.035 -> 46.09568534. D18 set to 0.01 -> 11.72627939; set to 0.04 -> 46.45160849. Controls: D22 set to 0.24 -> 42.81393422, to 0.54 -> 19.11239837; D65 set to 0.7497991265 -> 24.65903372, to 0.9497991265 -> 26.98722694. No output cell changes under either reading, since nothing reads E16:F16.",
+  "evidence": [
+    {
+      "cell": "Overall summary!C16",
+      "formula": "=B16-0.015"
+    },
+    {
+      "cell": "Overall summary!D16",
+      "formula": "=B16+0.015"
+    },
+    {
+      "cell": "Overall summary!B16",
+      "formula": "='Suvita - SMS'!D18"
+    },
+    {
+      "cell": "Overall summary!E16",
+      "value": 13
+    },
+    {
+      "cell": "Overall summary!F16",
+      "value": 52
+    },
+    {
+      "cell": "Suvita - SMS!D5",
+      "value": 0.02
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
