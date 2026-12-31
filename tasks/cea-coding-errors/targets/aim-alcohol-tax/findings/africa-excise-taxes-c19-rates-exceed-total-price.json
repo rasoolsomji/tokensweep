@@ -1,0 +1,67 @@
+{
+  "id": "africa-excise-taxes-c19-rates-exceed-total-price",
+  "snapshot": "5e8d24a32543",
+  "unit": "africa-excise-taxes-r0001-r0023",
+  "category": "transcription-error",
+  "cells": [
+    "Africa excise taxes!C19:D19"
+  ],
+  "claim": "Zambia's wine and spirits rates (C19:D19) are typed as 125 under a title (A1) that says the figures are a percent of total price, which no tax can exceed; the row average E19 = 101.7 goes into E20, and the three CEA tabs multiply E20 by the tax increase as a share of the final price, so either the two values or the base the title and the price-rise formula assume is wrong.",
+  "evidence": [
+    {
+      "cell": "Africa excise taxes!A1",
+      "value": "Average excise tax rates in African countries (percent of total price). Source: Bird and Wallace (2010) https://icepp.gsu.edu/files/2015/03/ispwp1031.pdf"
+    },
+    {
+      "cell": "Africa excise taxes!C19",
+      "value": 125
+    },
+    {
+      "cell": "Africa excise taxes!D19",
+      "value": 125
+    },
+    {
+      "cell": "Africa excise taxes!E19",
+      "formula": "=average(B19:D19)"
+    },
+    {
+      "cell": "Africa excise taxes!E19",
+      "value": 101.6666667
+    },
+    {
+      "cell": "Africa excise taxes!E20",
+      "formula": "=average(E3:E19)"
+    },
+    {
+      "cell": "Africa excise taxes!E20",
+      "value": 36.70718954
+    },
+    {
+      "cell": "CEA point estimate!B18",
+      "formula": "='Africa excise taxes'!E20/100"
+    },
+    {
+      "cell": "CEA point estimate!B20",
+      "formula": "=B18*B19"
+    },
+    {
+      "cell": "CEA point estimate!C20",
+      "value": "Calculation - excise tax rate * tax rate increase"
+    },
+    {
+      "cell": "CEA point estimate!B20",
+      "value": 0.1835359477
+    }
+  ],
+  "expected": "Figures on one base, with a price-rise calculation that suits it. If the tab holds the tax as a share of the price paid, as A1 says, C19 and D19 must each be below 100. If the tab holds statutory rates charged on the price before tax, A1 should say so and the price rise in 'CEA point estimate'!B20, CEA!B20 and E20 and 'CEA with counterfactuals'!B24 should convert the rate to a share of the final price before applying the increase (rate * increase / (1 + rate) at the least).",
+  "explanation": "A1 gives the base of every figure on the tab: percent of total price. A tax that is part of the price cannot be more than 100% of it, yet C19 and D19 are 125, and Zambia's row average E19 is 101.7. That is not a harmless label: the base decides whether the model's arithmetic is right. 'CEA point estimate'!B20 (and CEA!B20, CEA!E20, 'CEA with counterfactuals'!B24) is rate * tax increase. With the tax a share t of the final price and the price before tax unchanged, raising the tax by half raises the price by 0.5t, so the formula is exact on the base A1 names, and only on that base. With a rate r charged on the price before tax, the tax is r/(1+r) of the final price and the same increase raises the price by 0.5r/(1+r). So the formula and the title agree with each other, and C19:D19 contradict both. The workbook cannot show which side is wrong. Reading 1: the tab is on the base its title names and the two 125s are mistyped or belong to another base; then only these two cells are wrong. Reading 2: the tab holds statutory rates on the price before tax and the title is wrong; then every figure is on that base and the price rise is overstated throughout. Things in the tab that lean towards reading 2: nearly all figures are round statutory-looking numbers (5, 10, 25, 30, 45, 60, 65, 70); several cells average the lines of a rate schedule (B19 is =(35+75+35+75)/4, B10 is =(85+85+60+60)/4); excise alone at 60 to 85% of the shelf price in Kenya, Malawi, Rwanda and Uganda would be very high; and A23 quotes another paper's 'average of 74.5% beer tax in SSA'. None of that is proof, and Bird and Wallace (2010) is not in the repository, so I did not check any figure against it. I looked for an innocent explanation: there is no note on the tab; no other tab restates these rates (Alcohol taxes holds duty in euros per hectolitre for European countries and nothing reads it); all three CEA tabs read E20/100 and use it the same way; and no reading of 'percent of total price' allows a value above 100 unless 'total price' means the price before tax, which is reading 2. Full pass-through of the tax to the price is a modelling choice and is not what this finding is about. This follows up a handoff left by the audit of cea-point-estimate-r0001-r0035, tested here against the whole tab.",
+  "impact": {
+    "size": "unknown",
+    "basis": "Today: 'Africa excise taxes'!E20 36.70718954, 'CEA point estimate'!B20 0.1835359477, B51 111.8522373, B52 98.10443017, 'CEA with counterfactuals'!B57 49.69088688, B58 220.8292242. Reading 1 (only C19:D19 wrong; the right values are unknown). recalc.py with E19 set to =B19, that is leaving the two cells out: E20 -> 33.9620915, B20 -> 0.1698104575, B51 -> 103.4875174 (-7.48%), B52 -> 106.0340442, counterfactuals B57 -> 41.54985522 (-16.4%), B58 -> 264.0971898. With C19:D19 = 25 for illustration: E20 -> 32.78562092, B51 -> 99.90263747 (-10.7%), B57 -> 38.06084166 (-23.4%). Reading 2 (all rates are on the price before tax). recalc.py with 'CEA point estimate'!B20 = B18*B19/(1+B18) and 'CEA with counterfactuals'!B24 = B22*B23/(1+B22): B20 -> 0.1342547882, B51 -> 81.81884043 (-26.9%), B52 -> 134.1158093, counterfactuals B57 -> 20.46063905 (-58.8%), B58 -> 536.3077845. Converting each country's figure instead of the average (each cell r to 100r/(100+r), which gives E20 = 24.55705162; computed by hand, then set with recalc.py): B20 -> 0.1227852581, B51 -> 74.82896944 (-33.1%), B57 -> 13.65769024 (-72.5%). Size is unknown because the workbook cannot show which reading holds; under either it is moderate or large. CEA!B57:B65 summarise stored simulation results and do not move."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
