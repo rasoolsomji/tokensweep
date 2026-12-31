@@ -1,0 +1,86 @@
+{
+  "unit": "vouchers-r0001-r0037",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "All 29 formula cells and the two typed inputs of rows 1 to 37, in order. Traced every reference with trace.py and read the cell behind it: 'Vouchers U5s per HH'!B1; 'Mortality effect size'!B12 (and the whole tab, rows 5 to 15); 'Internal validity adjustment'!B6, B7, B11 and E3 (and the whole tab, including B3 =B42, B4 =B27, B7 =B3*B4); 'External validity adjustment'!B6 and B33 (the two Vouchers blocks) and behind them 'Deaths linked to water quality'!E6 (the Low SDI column) and 'Adherence adjustments'!B13; 'Baseline mortality'!D57 (Low SDI column); 'Adult mortality scaling factor'!B17 (Low SDI column); 'Morbidity effect size'!B7; 'Moral weights'!B3, B7 and B13 and the pasted rows their shares read (H193:H196 and H176:H192, all 'Low SDI'). Checked each row's label and unit against its formula, the per-100,000 factors in B12 and B24, and what reads each row (B57, B128:B131, B135, B42, 'Vouchers locations'!P13, 'Vouchers costs'!B9). Compared the block row by row with the DSW tab of the model it was adapted from (sources/1sppKf7uwB 'DSW_long term' rows 1 to 49 and sources/1dxRfhPnTB DSW). Ran whence.py on the typed values B3, B5 (1563.59) and B30 (222.96). Cross-checked the typed death rates against the workbook's own figures: under-5 enteric deaths (Moral weights!H193:H196, 387,394) over the 14.49% share and the under-5 population typed in Vouchers!B43 give 1,565 per 100,000 against the 1563.59 in B5; 'Adult mortality scaling factor'!B12 over 'Baseline mortality'!D54 gives 0.0052998, equal to B18; both together give 686.6 per 100,000 for all ages against the 686.44 typed in 'Vouchers locations'!P14. Tested the two points other auditors left for these rows with recalc.py: the capped path (below) and the household size typed twice (filed). Tested the slips found in the sister targets as suspicions: the over-5 internal validity adjustment, the column each supporting-tab reference lands in, the mortality inputs, and the notes on the two relative-risk rows. Read the cap's source workbook (sources/16BHcu3Cdi 'Vouchers low SDI'): F15 = 0.084019675 is the sum of F5:F12 and equals the stored 'Internal validity adjustment'!B11.",
+  "not_checked": "The supporting tabs were read only as far as the cells this unit reads and one step behind them; their own typed data (trial counts, GBD shares, DHS tables, adherence figures) belong to their units. The typed GBD figures B5 (1563.59) and B30 (222.96) could not be compared with the GBD results tool, which is not in the repository; whence.py finds no source cell for either, only unrelated cells within 0.02%. The moral weights document linked from A26 and A36 is not in the repository. No review-picker step was done, as instructed by the coordinating session.",
+  "findings": [
+    "vouchers-costs-b17-household-size-typed-again",
+    "vouchers-a19-note-describes-kremer-value"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vouchers!B9:B12, Vouchers!B23:B25",
+      "suspicion": "Handoff from the audit of the internal validity tab: the plausibility cap does not bind today (B9 7.62% against B10 8.40%) and would with the pooling in 'Internal validity adjustment'!B40 corrected, so the capped path is not exercised and might misbehave.",
+      "why_dismissed": "Tested with recalc.py --set 'Internal validity adjustment!B40==EXP(SUMPRODUCT(LN(I34:I38),J34:J38))'. B9 0.07620198862 -> 0.08454354587; B10 stays 0.084019675; B11 =MIN(B9,B10) -> 0.084019675; B12 31.09665627 -> 34.28691299 (uses B11); B23 =B11/B9 1 -> 0.993803538; B24 10.97553088 -> 12.1015285 and B25 0.02802329926 -> 0.03089825527, both scaled by B23; B60 14.86776423 -> 16.40522098, B125 14.51572784 -> 16.11660469, B136 2867.994075 -> 2601.138982. Under-5 and over-5 deaths are both held to the cap by the same factor, as the note on A23 says ('Applies the same plausibility constraint applied to under-5 mortality'), and the sister DSW tab has the same three formulas. The capped path does what it says. The only reader that is not capped is the development effects block: see handoffs."
+    },
+    {
+      "cells": "Vouchers!B21",
+      "suspicion": "As in the Mali model (uduma-cea-f22-over-5-omits-bundled-adjustment), the over-5 internal validity adjustment might read the Mills-Reincke component alone.",
+      "why_dismissed": "Not present here. B21 reads 'Internal validity adjustment'!B7, which is =B3*B4 (0.7509372997 * 0.7037310606 = 0.5284579023), the product of the bundled-intervention adjustment and the Mills-Reincke adjustment."
+    },
+    {
+      "cells": "Vouchers!B8, Vouchers!B13, Vouchers!B18, Vouchers!B20, Vouchers!B22, Vouchers!B26, Vouchers!B33",
+      "suspicion": "A row might read another programme's or country's column or block of a supporting tab left over from the ILC and DSW model.",
+      "why_dismissed": "Each lands on the low-SDI or Vouchers cell: 'External validity adjustment'!B6 and B33 are the blocks headed 'Vouchers' (reading 'Deaths linked to water quality'!E6, column 'Low SDI countries', and 'Adherence adjustments'!B13, 'Adherence adjustment for vouchers'); 'Baseline mortality'!D57 and 'Adult mortality scaling factor'!B17 are under 'Low SDI countries'; 'Moral weights'!B3 and B7 are the '(Low SDI countries)' rows and read pasted rows whose location is 'Low SDI'."
+    },
+    {
+      "cells": "Vouchers!B5",
+      "suspicion": "The under-5 death rate is typed inside a formula (=1563.59/100000) and could be a stale or mistyped figure, or a rate before some adjustment as in the Mali model.",
+      "why_dismissed": "There is no adjusted rate elsewhere in this workbook for it to miss. The figure agrees with the workbook's other low-SDI data to within rounding: 387,394 under-5 enteric deaths (Moral weights!H193:H196) divided by the 14.49% share ('Adult mortality scaling factor'!B14) and by the under-5 population in Vouchers!B43 (170,855,355.3) is 1,565 per 100,000. The GBD source itself is not in the repository."
+    },
+    {
+      "cells": "Vouchers!B34",
+      "suspicion": "Mechanical lead: 'Implied reduction in morbidity' is read by nothing.",
+      "why_dismissed": "Nothing in this workbook reads it, but the plausibility workbook that supplies the cap does: sources/16BHcu3Cdi 'Vouchers low SDI'!B2 is a typed 0.13802 whose note says it is imported from this row, and F15 (the cap) is that figure times the shares of infectious causes. The typed copy differs from B34 (0.1380186057) by 0.001%, which is rounding. A person may want to know that the cap therefore does not follow a change in the morbidity inputs (B31:B33, including the adherence adjustment) until that cell is retyped."
+    },
+    {
+      "cells": "Vouchers!B25",
+      "suspicion": "Mechanical lead: read by nothing.",
+      "why_dismissed": "The label says 'for illustration only', and the formula is B24 without the population share, the death rate and the 100,000."
+    },
+    {
+      "cells": "Vouchers!A31",
+      "suspicion": "The label says 'Relative risk reduction for diarrhea episodes' but the row holds a relative risk (0.737; rows 34 and 35 use 1-B31).",
+      "why_dismissed": "Wording carried from the 2022 model, where it was the same; the formulas treat the number correctly and the source row is labelled 'Diarrhea RR adjusted for self-report bias'. Imprecise, not filed; mentioned in my review of internal-validity-adjustment-d3-note-says-mortality, which already covers the out-of-date note on this cell."
+    },
+    {
+      "cells": "Vouchers!B4",
+      "suspicion": "The under-5s per target household (households with a young child) are divided by the average size of all households (the GiveWell default of 4.7), which may not be the size of a household with young children.",
+      "why_dismissed": "A choice of input, explained by the note on A4, not a mechanical slip. The same 4.7 is used on the cost side; see the finding on the second typed copy."
+    },
+    {
+      "cells": "Vouchers!A26, Vouchers!A36",
+      "suspicion": "These notes link a different document for the 2020 moral weights (id beginning 1G_CHzw) from the one linked on the Moral weights tab and in the sister models (id beginning 1hOQf6U).",
+      "why_dismissed": "Neither document is in the repository, so I cannot tell whether one link is wrong or both point at copies of the same document. Left for a person."
+    },
+    {
+      "cells": "Vouchers!B30",
+      "suspicion": "Typed YLD rate (222.96) with no source in the repository.",
+      "why_dismissed": "Cannot be checked against GBD. It is plausible beside the other low-SDI rates typed in rows 44 and 45 (369.83 for under-5s, 178.12 for ages 5 to 14) and the three countries in the sister model (179.59, 190.23, 218.97)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vouchers!B48:B50",
+      "note": "With the cap binding (pooling corrected in 'Internal validity adjustment'!B40), under-5 and over-5 deaths averted rise 10.3% and are held to the cap, while development effects (B50 =B47*B48*B49, reading the same internal and external validity adjustments) rise 10.9% (1770.507759 -> 1964.318867) because no cap factor is applied there. The sister DSW tab is built the same way and the notes on A48 and A49 only say the mortality adjustments are borrowed as a rough approximation, so I took it as a choice and did not file it; whoever audits rows 39 to 86 may want to look."
+    },
+    {
+      "cells": "External validity adjustment!A4",
+      "note": "The row is the vouchers adjustment for low-SDI countries (B4 reads 'Deaths linked to water quality'!E6, the Low SDI column), but its note, shared with A9, says the comparison is with 'Kenya as a whole in 2019'; the note on 'Deaths linked to water quality'!A6 says the same over all four columns. Looks like the carried-over wording filed in the Mali target as external-validity-adjustments-a9-notes-say-mali. Not examined further; for the auditor of that tab."
+    },
+    {
+      "cells": "Internal validity adjustment!B19",
+      "note": "Labelled 'Percent of all-cause mortality caused by enteric infections, Kenya 2019' with 17.35%; that is the under-5 share ('Adult mortality scaling factor'!C14 is 17.35), not the all-age share ('Deaths linked to water quality'!B5 is 7.65%). The under-5 share is the right one to set against the under-5 reduction in B22, so probably only the label is loose. Also the whole Mills-Reincke block uses ILC Kenya figures in a low-SDI vouchers model, which I read as a choice. Seen while following Vouchers!B21, not audited."
+    },
+    {
+      "cells": "Internal validity adjustment!B11",
+      "note": "The cap's source (sources/16BHcu3Cdi 'Vouchers low SDI'!F15) is built on a typed, rounded copy (B2 = 0.13802) of Vouchers!B34. It matches today. If the adherence or morbidity inputs are revised, the cap stays where it is until that copy is retyped; recalc.py also keeps the stored cap."
+    }
+  ],
+  "feedback": "1. The handoff on household size left in the coverage record of vouchers-r0088-r0136 has cells 'Vouchers costs!B17, Vouchers!B3'; unit.py --leads showed it neither for this unit (which contains Vouchers!B3) nor for vouchers-costs-r0001-r0035. I learnt of it from the coordinating session. It seems a handoff naming cells on two tabs is shown to nobody. 2. The out-of-date note on Vouchers!A31 was already covered by a finding whose first cell is on another tab, so I wrote a review of that finding (a repeat find by the same model) and did not file it again. 3. The note on Vouchers!A19 matches a finding in two sister targets; following the coordinating session's brief I filed it here with this workbook's cells and said in the explanation that it is not an independent discovery. 4. The two typed copies of the cash benchmark (Vouchers!B59 and B124) are outside my rows and are described in the target's README; not examined. 5. The review step of the cycle was skipped on the coordinating session's instruction that the review picker has nothing left for this model.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "finding": "internal-validity-adjustment-d3-note-says-mortality",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, and by the model that wrote this finding, so it is a repeat find and not a confirmation. While auditing vouchers-r0001-r0037, before looking at the findings filed for this target, I read the notes of rows 1 to 37 of Vouchers against what each row holds, with the matching findings of the sister targets (givewell-water-quality-2025, givewell-chlorination-mali) in mind as suspicions to test. Vouchers!A31: the note reads 'This is the effect size of home chlorination products from the Clasen et al. 2015 meta-analysis, adjusted for self-report bias.' with the DOI of the 2015 review. B31 is ='Morbidity effect size'!B7 (0.737173913), which is =1-((1-B3)*B6) on a typed B3 of 0.69 whose own note says 'Based on unpublished update to Clasen Meta-analysis, 2022 update'. In the 2022 public model in sources/1dxRfhPnTB the same cell is 0.77 with the note 'Clasen et al. 2015, abstract', B7 is 0.805, and the DSW row carries the same sentence, so the sentence was correct there and was not updated when the figure was. whence.py on 'Morbidity effect size'!B3 finds 0.69 in the later sister model (sources/1sppKf7uwB, 'Morbidity effect size'!B3) with the same 2022-update note; I do not question the value. Internal validity adjustment!D3: I read this note when following Vouchers!B32 into the tab. It calls the 2015 meta-analysis 'the basis for our mortality reduction estimate' and goes on to say that morbidity is a small share of benefits; trace.py shows E3 (0.9) is read only by Vouchers!B32, which enters B34 =(1-B31)*B32*B33 and B35, both morbidity rows. The mortality rows read 'Mortality effect size'!B12 and rows 6 and 7 of the internal validity tab, never E3. So 'mortality' in the note should be 'morbidity', and both notes name a version of the review that the value no longer rests on. I looked for an innocent reading: 'the Clasen meta-analysis' could loosely cover its update, but both notes name the 2015 paper and link its DOI, and the workbook distinguishes the two on the Morbidity effect size tab. Separately, the label on Vouchers!A31 calls the number a 'relative risk reduction' although it is a relative risk (B34 and B35 use 1-B31); that wording is unchanged from the 2022 model and I agree it is not worth a finding of its own. Category label-mismatch and impact none are right.",
+  "impact_check": "No formula reads the label cells Internal validity adjustment!D3 or Vouchers!A31. recalc.py --watch gives Vouchers!B60 14.86776423, B125 14.51572784, B136 2867.994075 as stored; rewording the notes cannot change them.",
+  "evidence": [
+    {
+      "cell": "Vouchers!A31",
+      "value": "Relative risk reduction for diarrhea episodes"
+    },
+    {
+      "cell": "Vouchers!B31",
+      "formula": "='Morbidity effect size'!B7"
+    },
+    {
+      "cell": "Morbidity effect size!B7",
+      "formula": "=1-((1-B3)*B6)"
+    },
+    {
+      "cell": "Morbidity effect size!B3",
+      "value": 0.69
+    },
+    {
+      "cell": "Vouchers!B32",
+      "formula": "='Internal validity adjustment'!E3"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Morbidity effect size!B3",
+      "value": 0.77
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Morbidity effect size!B3",
+      "value": 0.69
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
