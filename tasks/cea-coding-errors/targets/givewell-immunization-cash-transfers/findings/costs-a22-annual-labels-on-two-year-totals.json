@@ -1,0 +1,136 @@
+{
+  "id": "costs-a22-annual-labels-on-two-year-totals",
+  "snapshot": "2b1cfde27e35",
+  "unit": "costs-r0001-r0039",
+  "category": "label-mismatch",
+  "cells": [
+    "Costs!A22:A23",
+    "Costs!A39"
+  ],
+  "claim": "Rows 22 and 23 of Costs are labelled 'Total annual (non-incentive) costs' but hold shares of the two-year total in B20 (October 2025 to September 2027), about twice an annual figure; and the note on A39 still says IRD's budget 'should be slightly lower than we're estimating since they're not incorporating 10% wastage', although the wastage input is now 5% and IRD's one-year budget is 35% above the model's estimate.",
+  "evidence": [
+    {
+      "cell": "Costs!A22",
+      "value": "Total annual (non-incentive) costs to run ZM in Sindh"
+    },
+    {
+      "cell": "Costs!A23",
+      "value": "Total annual (non-incentive) costs to run mCCTs in Sindh"
+    },
+    {
+      "cell": "Costs!B22",
+      "formula": "=B21*B20"
+    },
+    {
+      "cell": "Costs!B22",
+      "value": 5058160
+    },
+    {
+      "cell": "Costs!B23",
+      "formula": "=(1-B21)*B20"
+    },
+    {
+      "cell": "Costs!A20",
+      "value": "Total (non-incentive) costs to run ZM with mCCTs in Sindh, Oct 25 - Sep 27"
+    },
+    {
+      "cell": "Costs!B20",
+      "formula": "=B19+B18*(2/3)"
+    },
+    {
+      "cell": "Costs!B19",
+      "formula": "=SUM(3767392,4004694)"
+    },
+    {
+      "cell": "Costs!A27",
+      "value": "Number eligible over the grant period in each group"
+    },
+    {
+      "cell": "Costs!B26",
+      "formula": "=B3*B22"
+    },
+    {
+      "cell": "Costs!B28",
+      "formula": "=B26/B27"
+    },
+    {
+      "cell": "Costs!B34",
+      "formula": "=B31*B27/2"
+    },
+    {
+      "cell": "Costs!A39",
+      "value": "Check: IRD budget for one year (average of year 5 and 6)"
+    },
+    {
+      "cell": "Costs!B10",
+      "value": 0.05
+    },
+    {
+      "cell": "Costs!B37",
+      "value": 5706605.366
+    },
+    {
+      "cell": "Costs!B39",
+      "value": 4215133.333
+    },
+    {
+      "cell": "Costs!C39",
+      "value": 3496098.5
+    },
+    {
+      "cell": "Costs!C36",
+      "value": 1491472.032
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Costs!A20",
+      "value": "Total annual costs to run ZM with mCCTs in Sindh"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Costs!B20",
+      "formula": "=B18+B19"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Costs!A22",
+      "value": "Total annual (non-incentive) costs to run ZM in Sindh"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Costs!B10",
+      "value": 0.1
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Costs!B35",
+      "value": 6248592.668
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Costs!B37",
+      "value": 5807063
+    }
+  ],
+  "expected": "A22 and A23 should say that the figures are for the grant period, October 2025 to September 2027, as A19, A20, A24 and A27 do. The note on A39 should give the wastage rate the model now uses (5%) and should not say that IRD's budget is expected to be slightly below the model's estimate.",
+  "proposed_fix": [
+    {
+      "cell": "Costs!A22",
+      "value": "Total (non-incentive) costs to run ZM in Sindh, Oct 25 - Sep 27"
+    },
+    {
+      "cell": "Costs!A23",
+      "value": "Total (non-incentive) costs to run mCCTs in Sindh, Oct 25 - Sep 27"
+    }
+  ],
+  "explanation": "B19 adds IRD's budgets for year 5 and year 6 (3,767,392 and 4,004,694, which whence.py finds in the cited budget workbook, sources/1NopI4fEuR, 'Budget Summary'!M7 and N7), and B20 adds two thirds of the equipment cost; both rows are labelled 'Oct 25 - Sep 27'. Rows 22 and 23 split B20 with the 60% in B21, so B22 = 5,058,160 and B23 = 3,372,107 are two-year amounts. Everything downstream treats them that way: row 26 divides them between the groups, row 28 divides by row 27, 'Number eligible over the grant period' (itself the sum of two years of enrolment in row 24), and the room-for-more-funding rows 34 to 36 halve the product to reach an annual figure. Only the two labels say 'annual'. In the 2021 model (sources/1VGE6PqqxZ) the same two labels sat over the same two formulas, and there they were right, because that model's B20 was one year's budget (=B18+B19, labelled 'Total annual costs'). When the block was rebuilt on the two-year grant period the labels on rows 19, 20, 24 and 27 were rewritten and those on rows 22 and 23 were not. A reader who takes the label at its word reads ZM as costing 5.06 million dollars a year, twice what the model uses (2.53 million). The note on A39 is a leftover of the same kind. In 2021 it sat on a check that compared the model's annual estimate (B35, 6,248,593) with IRD's year 3 budget (5,807,063): IRD's figure was 7% lower, and the note explained why, the model's 10% allowance for wasted transfers (B10 = 0.1 there). In this workbook B10 is 0.05, and the check no longer comes out that way: IRD's budget for one year is B39 + C39 = 7,711,232 against the model's B37 = 5,706,605, 35% higher. The non-incentive part agrees by construction (B39 equals B35 + C35); the whole gap is incentives, C39 = 3,496,099 against the model's C36 = 1,491,472. So the note names a rate the model no longer uses and describes a relation that no longer holds. I am filing only the stale text. Whether the incentive gap itself points at a problem I could not settle and have left in my coverage record: IRD's incentive budgets have run far ahead of spending before (the workbook's own 'Updates from IRD M&E and progra' tab records 7.4 of 15.1 million dollars of the first three years' incentive budget unspent), so the budget is not a reliable benchmark. Another agent left the labels on rows 22 and 23 as a lead for these rows; I tested it against the formulas above and against the 2021 model and it holds. I considered also filing the note on D21 (the 60% 'is set to match the roughly $1.8m annual cost to run ZM'), which now corresponds to 2.33 million a year before equipment; I did not, because the quotation in that note says the cost would rise with inflation and the budget it is a share of has risen by about a fifth, so the 60% is still roughly what the note describes.",
+  "impact": {
+    "size": "none",
+    "basis": "Labels and a note on cells that no formula reads as text. B22, B23 and every formula that reads them are right as they stand, and so is the check in row 39; rewording cannot change CEA Main!C68, C88 or C77."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

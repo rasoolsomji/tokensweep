@@ -1,0 +1,92 @@
+{
+  "id": "updates-from-ird-m-e-and-progra-c5-two-year-enrolment-against-one",
+  "snapshot": "2b1cfde27e35",
+  "unit": "costs-r0001-r0039",
+  "category": "unit-mismatch",
+  "cells": [
+    "Updates from IRD M&E and progra!C5:D5"
+  ],
+  "claim": "In the comparison of 2021 and 2022 costs, C5 ('Infant population in low coverage districts', column headed 2022) reads Costs!C24, which now holds two years of enrolment for October 2025 to September 2027, and D5 compares it with the one-year 2021 figure in B5, so the tab reports a 116% rise in the infant population where one year against one year gives 8%.",
+  "evidence": [
+    {
+      "cell": "Updates from IRD M&E and progra!A5",
+      "value": "Infant population in low coverage districts"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!B3",
+      "value": 2021
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!C3",
+      "value": 2022
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!D3",
+      "value": "% change"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!B5",
+      "formula": "=1749785*0.32"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!C5",
+      "formula": "=Costs!C24"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!C5",
+      "value": 1209087.338
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!D5",
+      "formula": "=(C5-B5)/B5"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!D5",
+      "value": 1.159349823
+    },
+    {
+      "cell": "Costs!A24",
+      "value": "Infants enrolled in ZM, Oct 25 - Sep 27"
+    },
+    {
+      "cell": "Costs!C24",
+      "formula": "=SUM(543215*(1.031)^3,543215*(1.031)^4)"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!A4",
+      "value": "Total implementation costs, annual"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!C4",
+      "formula": "=B23"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!C4",
+      "value": 3861351
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!C6",
+      "formula": "=Costs!C25"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!C8",
+      "formula": "=Costs!C28"
+    },
+    {
+      "cell": "Updates from IRD M&E and progra!C8",
+      "value": 7.36927975
+    }
+  ],
+  "expected": "C5 should hold one year's enrolment in the low coverage districts, on the same basis as B5 and as the annual cost in row 4: the 2022 figure the tab was built with, or, if the live link to Costs is kept, half of Costs!C24, with the column no longer headed 2022.",
+  "proposed_fix": [],
+  "explanation": "The tab sets the 2021 model's cost figures for the low coverage districts beside updated ones: column B is headed 2021, column C 2022, column D '% change'. Row 4 is 'Total implementation costs, annual' (C4 reads the year 4 budget typed lower in the tab, 3,861,351). Row 5 is the infant population: B5 is one year's surviving infants in those districts in the 2021 model (559,931), and the note on A5 says the '2022 population estimate (calculated on the Costs tab of this spreadsheet) is narrowed to infants enrolled in ZM'. C5 is a live link to Costs!C24. When the tab was written that cell was a one-year estimate; in the present workbook row 24 of Costs is labelled 'Infants enrolled in ZM, Oct 25 - Sep 27' and is the sum of two years, 543,215 grown at 3.1% a year for three and for four years, 1,209,087. D5 therefore divides a two-year count for 2025 to 2027 by a one-year count for 2021 and shows +115.9%. On a one-year basis (Costs!C24 divided by 2, 604,544) the change is +8.0%. The same thing has happened, without a unit error, to the other live links in the column: C6, C8 and C9 read Costs!C25, C28 and C31, which now hold the 2024 model's values for the 2025 to 2027 grant, while C4 and the rows below still hold the December 2022 budget, so the column headed 2022 no longer describes one year. Its own figures show this: C4 divided by C5 and C6 is 4.91 dollars per eligible child, not the 7.37 in C8. I am filing the population row because there the result is wrong by a factor that can be named; the rest is a tab that was not meant to follow the later rebuild of Costs. Nothing reads the tab, so no result is affected. I came to it by following what reads my unit's rows (Costs row 24); the tab has a unit of its own that nobody has audited. Innocent reading considered: that the column is meant to track the live model. Then its heading '2022' and the note on A5 are wrong and the annual cost in C4 is the wrong comparison for a two-year count; either way row 5 does not show what its labels say.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves: recalc.py with C5 set to =Costs!C24/2 gives C5 1209087.338 -> 604543.6689 and D5 1.159349823 -> 0.07967491166, with CEA Main!C68, C88 and C77 unchanged, and trace.py shows nothing reads D5. I have used 'small' because a stored number shown to the reader is wrong today (so neither 'none' nor 'latent' fits) although it reaches no result; a maintainer may prefer 'none'."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
