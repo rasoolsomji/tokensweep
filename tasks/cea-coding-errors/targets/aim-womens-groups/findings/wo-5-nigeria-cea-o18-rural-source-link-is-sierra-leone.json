@@ -1,0 +1,74 @@
+{
+  "id": "wo-5-nigeria-cea-o18-rural-source-link-is-sierra-leone",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "wo-5-nigeria-cea-r0001-r0049",
+  "category": "label-mismatch",
+  "cells": [
+    "wo <5 Nigeria CEA!O18",
+    "Nigeria CEA!O18"
+  ],
+  "claim": "The source given for Nigeria's rural share of population (O18 in both Nigeria tabs) is the World Bank page for Sierra Leone (locations=SL), the link the Sierra Leone tabs carry on the same row; the Guinea tabs' link was changed to Guinea's page (locations=GN).",
+  "evidence": [
+    {
+      "cell": "wo <5 Nigeria CEA!A18",
+      "value": "Rural % of population"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!O18",
+      "value": "https://data.worldbank.org/indicator/SP.RUR.TOTL.ZS?locations=SL"
+    },
+    {
+      "cell": "Nigeria CEA!O18",
+      "value": "https://data.worldbank.org/indicator/SP.RUR.TOTL.ZS?locations=SL"
+    },
+    {
+      "cell": "Sierra Leone CEA!O20",
+      "value": "https://data.worldbank.org/indicator/SP.RUR.TOTL.ZS?locations=SL"
+    },
+    {
+      "cell": "Guinea CEA!O18",
+      "value": "https://data.worldbank.org/indicator/SP.RUR.TOTL.ZS?locations=GN"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B18",
+      "value": 0.46
+    },
+    {
+      "cell": "Sierra Leone CEA!B20",
+      "value": 0.56
+    },
+    {
+      "cell": "Guinea CEA!B18",
+      "value": 0.62
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B19",
+      "formula": "=(B18-0.56)/10"
+    },
+    {
+      "cell": "Guinea CEA!B19",
+      "formula": "=(B18-0.66)/10"
+    }
+  ],
+  "expected": "O18 of the two Nigeria tabs should link Nigeria's page of the same indicator (locations=NG).",
+  "proposed_fix": [
+    {
+      "cell": "wo <5 Nigeria CEA!O18",
+      "value": "https://data.worldbank.org/indicator/SP.RUR.TOTL.ZS?locations=NG"
+    },
+    {
+      "cell": "Nigeria CEA!O18",
+      "value": "https://data.worldbank.org/indicator/SP.RUR.TOTL.ZS?locations=NG"
+    }
+  ],
+  "explanation": "Row 18 of the Nigeria tabs holds the rural share of Nigeria's population, a typed 0.46 described as the 2022 figure, and column O gives its source. The link there ends in locations=SL, which is the World Bank's code for Sierra Leone; it is character for character the link on the same row of the two Sierra Leone tabs (O20), whose value is 0.56. The Guinea tabs, built on the same layout, have locations=GN beside their 0.62. So when the Nigeria tabs were made from the Sierra Leone ones the value was replaced and the link was not. A reader who follows the link to check the 46% finds Sierra Leone's series, where the 2022 figure is the 56% of the Sierra Leone tab. The value itself I am not questioning: it differs from Sierra Leone's, and the tab's lower and upper bounds are built around it. Related, and recorded in my coverage record instead of here because the workbook cannot settle it: the 2012 share typed inside the next row's formula, =(B18-0.56)/10, is 0.56, the same number as Sierra Leone's 2022 share on the linked page. That could be Nigeria's own 2012 figure or a leftover of the same copy; the World Bank series is not in the repository, and the Guinea tabs' corresponding constant (0.66) is not on any other tab either, so nothing here shows which. The finding is limited to the link, which the workbook does show to be another country's. An earlier audit of the Sierra Leone tab left both points as an untested lead for the Nigeria tabs.",
+  "impact": {
+    "size": "none",
+    "basis": "O18 is a text cell that no formula reads; correcting the link cannot change Update change log!B20:G20 or any other number."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

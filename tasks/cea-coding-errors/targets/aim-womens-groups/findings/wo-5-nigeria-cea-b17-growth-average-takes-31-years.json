@@ -1,0 +1,100 @@
+{
+  "id": "wo-5-nigeria-cea-b17-growth-average-takes-31-years",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "wo-5-nigeria-cea-r0001-r0049",
+  "category": "range-error",
+  "cells": [
+    "wo <5 Nigeria CEA!B17",
+    "Nigeria CEA!B17",
+    "Guinea CEA!B17",
+    "wo <5 Guinea CEA!B17"
+  ],
+  "claim": "The population growth rate in the Nigeria and Guinea tabs is described as the average 'over next 30 years', but the filter 'Other data tables'!M:M<2053 takes the 31 years 2022 to 2052; the Sierra Leone tabs' typed 1.61566% is exactly the 30-year average for 2022 to 2051 from the same table.",
+  "evidence": [
+    {
+      "cell": "wo <5 Nigeria CEA!B17",
+      "formula": "=average(filter('Other data tables'!O:O,'Other data tables'!K:K=\"Nigeria\",'Other data tables'!M:M<2053))/100"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B17",
+      "value": 0.01914193548
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!N17",
+      "value": "Used average growth rate over next 30 years"
+    },
+    {
+      "cell": "Guinea CEA!B17",
+      "formula": "=average(filter('Other data tables'!O:O,'Other data tables'!K:K=\"Guinea\",'Other data tables'!M:M<2053))/100"
+    },
+    {
+      "cell": "Guinea CEA!B17",
+      "value": 0.01883870968
+    },
+    {
+      "cell": "Sierra Leone CEA!B19",
+      "value": 0.0161566
+    },
+    {
+      "cell": "Sierra Leone CEA!N19",
+      "value": "Used average growth rate over next 30 years"
+    },
+    {
+      "cell": "Other data tables!M84",
+      "value": 2022
+    },
+    {
+      "cell": "Other data tables!O84",
+      "value": 2.39
+    },
+    {
+      "cell": "Other data tables!M114",
+      "value": 2052
+    },
+    {
+      "cell": "Other data tables!O114",
+      "value": 1.37
+    },
+    {
+      "cell": "Other data tables!M163",
+      "value": 2022
+    },
+    {
+      "cell": "Other data tables!M192",
+      "value": 2051
+    },
+    {
+      "cell": "Other data tables!O192",
+      "value": 1.1
+    }
+  ],
+  "expected": "The filter should stop at 2051 (M:M<2052), so that the average covers the 30 years 2022 to 2051 as the description says and as the Sierra Leone figure does.",
+  "proposed_fix": [
+    {
+      "cell": "wo <5 Nigeria CEA!B17",
+      "formula": "=average(filter('Other data tables'!O:O,'Other data tables'!K:K=\"Nigeria\",'Other data tables'!M:M<2052))/100"
+    },
+    {
+      "cell": "Nigeria CEA!B17",
+      "formula": "=average(filter('Other data tables'!O:O,'Other data tables'!K:K=\"Nigeria\",'Other data tables'!M:M<2052))/100"
+    },
+    {
+      "cell": "Guinea CEA!B17",
+      "formula": "=average(filter('Other data tables'!O:O,'Other data tables'!K:K=\"Guinea\",'Other data tables'!M:M<2052))/100"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B17",
+      "formula": "=average(filter('Other data tables'!O:O,'Other data tables'!K:K=\"Guinea\",'Other data tables'!M:M<2052))/100"
+    }
+  ],
+  "explanation": "Row 17 of the Nigeria and Guinea tabs (row 19 of the Sierra Leone tabs) is the population growth rate, with the same description in all six tabs: 'Used average growth rate over next 30 years'. The pasted growth table in 'Other data tables' columns K to O holds one row per country and year, and for each of the three countries it starts in 2022 (Nigeria rows 84 to 162, Guinea rows 5 to 83, Sierra Leone rows 163 to 241). In the Nigeria and Guinea tabs the rate is a formula that averages column O for the country over the years below 2053. Counting from 2022, that is 2022 to 2052: 31 years, not 30. The Sierra Leone tabs hold a typed 0.0161566 instead of the formula, and that number settles what '30 years' means: the average of Sierra Leone's column O for 2022 to 2051 (30 rows, 163 to 192) is 1.6156667%, which is the typed value to every digit, while the 31-year average to 2052 is 1.5980645%. So the Sierra Leone figure was worked out over 30 years ending in 2051, and the Nigeria and Guinea formulas, written later with the bound typed as 2053, run one year further. Because the growth rates fall every year, the extra year lowers the average: Nigeria 1.9142% as written against 1.9323% over 30 years, Guinea 1.8839% against 1.9003%. The rate feeds both effective discount rates (rows 21 and 22) and through them every reach figure. An earlier audit of the Sierra Leone tab left this as an untested lead; I tested it by recomputing the averages from the pasted rows for several windows, and only the 2022 to 2051 window reproduces the Sierra Leone value. Innocent readings considered: that 31 years were meant (the description, identical in all six tabs, says 30, and the one tab with a typed value used 30), and that the window was meant to start in 2023 (then 2023 to 2052 would be 30 years, but that average is 1.580% for Sierra Leone, not the typed 1.6157%). The effect is small, but it is a bound that is off by one against the tab's own description and its sister tabs.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B17 of the four tabs set to the same formula with M:M<2052: Nigeria CEA!B17 and wo <5 Nigeria CEA!B17 0.01914193548 -> 0.01932333333, Guinea CEA!B17 and wo <5 Guinea CEA!B17 0.01883870968 -> 0.01900333333; Update change log!D20 27.266983 -> 27.25811782 (-0.0325%), E20 45.67999248 -> 45.66514077 (-0.0325%), F20 66.31769567 -> 66.27959771 (-0.0574%), G20 111.8552152 -> 111.790957 (-0.0574%); B20 and C20 (Sierra Leone) unchanged. In wo <5 Nigeria CEA, B21 0.03085806452 -> 0.03067666667, B22 0.02485806452 -> 0.02467666667, B42 16946284.82 -> 16974582.54 (+0.167%), B43 17909951.58 -> 17939993.14 (+0.168%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

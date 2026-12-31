@@ -1,0 +1,61 @@
+{
+  "id": "training-timelines-b10-reads-sierra-leone-row",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "wo-5-nigeria-cea-r0001-r0049",
+  "category": "wrong-reference",
+  "cells": [
+    "Training timelines!B10"
+  ],
+  "claim": "The first cell of Nigeria's attrition row, Training timelines!B10, sums row 3, Sierra Leone's facilitators trained (SUM($B3:B3)), where the rest of the row (C10:DU10) sums Nigeria's own row 9 and Guinea's first cell B16 sums Guinea's row 15.",
+  "evidence": [
+    {
+      "cell": "Training timelines!A1",
+      "value": "Sierra Leone"
+    },
+    {
+      "cell": "Training timelines!A7",
+      "value": "Nigeria"
+    },
+    {
+      "cell": "Training timelines!B10",
+      "formula": "=if(B$2=\"ongoing\", if(B$2<'Nigeria CEA'!$B$26+2,0,SUM($B3:B3)*'Nigeria CEA'!$B134), if(B$2<'Nigeria CEA'!$B$26+2,0, if(and(B$2>='Nigeria CEA'!$B$26+2,B$2<='Nigeria CEA'!$B$36),SUM($B3:B3)*'Nigeria CEA'!$B134, if(B$2>'Nigeria CEA'!$B$36,0,))))"
+    },
+    {
+      "cell": "Training timelines!C10",
+      "formula": "=if(C$2=\"ongoing\", if(C$2<'Nigeria CEA'!$B$26+2,0,SUM($B9:C9)*'Nigeria CEA'!$B134), if(C$2<'Nigeria CEA'!$B$26+2,0, if(and(C$2>='Nigeria CEA'!$B$26+2,C$2<='Nigeria CEA'!$B$36),SUM($B9:C9)*'Nigeria CEA'!$B134, if(C$2>'Nigeria CEA'!$B$36,0,))))"
+    },
+    {
+      "cell": "Training timelines!B16",
+      "formula": "=if(B$2=\"ongoing\", if(B$2<'Guinea CEA'!$B$26+2,0,SUM($B15:B15)*'Guinea CEA'!$B134), if(B$2<'Guinea CEA'!$B$26+2,0, if(and(B$2>='Guinea CEA'!$B$26+2,B$2<='Guinea CEA'!$B$36),SUM($B15:B15)*'Guinea CEA'!$B134, if(B$2>'Guinea CEA'!$B$36,0,))))"
+    },
+    {
+      "cell": "Training timelines!B10",
+      "value": 0
+    },
+    {
+      "cell": "Training timelines!B2",
+      "value": 1
+    },
+    {
+      "cell": "Nigeria CEA!B26",
+      "value": 0
+    }
+  ],
+  "expected": "B10 should hold the same formula as the rest of its row, with SUM($B9:B9) in both places.",
+  "proposed_fix": [
+    {
+      "cell": "Training timelines!B10",
+      "formula": "=if(B$2=\"ongoing\", if(B$2<'Nigeria CEA'!$B$26+2,0,SUM($B9:B9)*'Nigeria CEA'!$B134), if(B$2<'Nigeria CEA'!$B$26+2,0, if(and(B$2>='Nigeria CEA'!$B$26+2,B$2<='Nigeria CEA'!$B$36),SUM($B9:B9)*'Nigeria CEA'!$B134, if(B$2>'Nigeria CEA'!$B$36,0,))))"
+    }
+  ],
+  "explanation": "Training timelines has one block per country: Sierra Leone in rows 1 to 5, Nigeria in rows 7 to 11, Guinea in rows 13 to 17. In each, the second formula row is 'Facilitators trained to replace attrition': the facilitators trained so far (a running sum of the row above) times the attrition rate from that country's CEA tab. In Nigeria's row, C10 to DU10 hold one pattern, with SUM($B9:C9) summing Nigeria's own row 9. B10 alone differs: it reads 'Nigeria CEA' for the timing and the attrition rate but sums $B3:B3, which is the first cell of Sierra Leone's 'Facilitators trained to allow operation at this scale'. Sierra Leone's B4 correctly sums its row 3 and Guinea's B16 its row 15, so Nigeria's block was copied from Sierra Leone's and this one range in the first column was not moved (unit.py reports the row as two patterns, B and C:DU). I came to the cell from my unit because the timeline reads the unit's timing inputs (rows 26 and 36 of the Nigeria tab), and the facilitator totals in row 11 feed B137 of both Nigeria tabs. No number can change: in year 1 the formula returns 0 before it reaches the sum unless the impact period starts before year 0 ('Nigeria CEA'!B26 below -1), which the model does not allow for (the row suggests 0, range 0 to 2). I confirmed the dead branch with recalc.py by setting B26 to -1, an input outside its range: B10 then becomes 1.1228, which is Sierra Leone's B3 (7.485) times Nigeria's 15% attrition, where Nigeria's own B9 is 31.16. Not part of this finding, seen in the same rows and harmless: Nigeria's and Guinea's formulas take the year from row 2, Sierra Leone's year row, and not from their own rows 8 and 14; the three year rows are identical.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py: Training timelines!B10 is 0 as the workbook stands, and the branch that reads row 3 is reached in column B only if 'Nigeria CEA'!B26 is below -1. With the range changed to $B9:B9 the cell is still 0, so Update change log!B20:G20 cannot move. For illustration only, with 'Nigeria CEA'!B26 set to -1: Training timelines!B3 7.485015111, B9 31.16 and B10 0 -> 1.122752267 (= B3 x 0.15)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
