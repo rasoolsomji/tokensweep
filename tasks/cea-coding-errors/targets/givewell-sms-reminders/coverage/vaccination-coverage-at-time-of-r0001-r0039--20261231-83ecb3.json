@@ -1,0 +1,61 @@
+{
+  "unit": "vaccination-coverage-at-time-of-r0001-r0039",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Every row of the unit. Rows 3 to 11 (MICS 2021, unadjusted): traced each INDEX/MATCH; the lookup and result ranges are both D:L of 'Aggregate coverage estimates' rows 9 and 10 (the unadjusted block, not the adjusted block M:U with the same headers), each label in A3:A11 matches one header exactly, and the nine values equal D10:L10; eight of them also equal the 'Either' column of the 'Self-report bias for MICS' 2021 block (E4:E11) and the Nigeria row of the cited workbook (sources/1a-RBH0SSb MICS!C10:J10). Rows 13 to 15 and 37 to 39 (self-report adjustment): B13 and B37 (-0.03314) equal the cited cell minus one (1a-RBH0SSb Rapid Assessments!D64 = 0.96685985); read the notes on A13/A37 and on the source block (its row 35 says self-report may overestimate coverage, D64 = scar-implied coverage 0.5266 over reported coverage 0.5447, and the source multiplies reported coverage by it), so a negative adjustment is the direction the source describes, and C17:C25 and C41:C46 apply it as coverage*(1+adjustment), which lowers coverage; B14 and B38 read the averages F12 and F24 of the two blocks of the self-report tab (2021 and 2017 respectively, not crossed), whose values equal the April 2024 New Incentives model's Inputs!H71 and H72; B15 and B39 multiply the adjustment by the right year's share, as the New Incentives model does ('Vaccine coverage'!H43, H64). Rows 17 to 25: each reads its own vaccine and dose three blocks up (C3 to C11 in order) and the 2021 adjustment $B$15, once. Rows 27 to 32 (typed MICS 2017): whence.py finds no source cell (the New Incentives sources hold state figures only); checked internally: Penta1 >= Penta2 >= Penta3 (0.487, 0.399, 0.333), every 2017 figure is below its 2021 counterpart, Measles2 = 0 agrees with the note on A29, PCV rows are '-' and are extrapolated below. Downstream: confirmed that rows 41 to 46 read C27:C32 in order with $B$39, rows 51 to 56 and 63 to 71 read rows 17 to 25 and 41 to 46 of the matching vaccine and dose, rows 59 to 61 read C23:C25, and that C146 is what CEA - Main!B53 reads. Followed C3:C11 back into 'Aggregate coverage estimates' row 10 and its typed adjustment D6, which led to the one finding. Ran recalc.py for the finding and for the two open points below. After my own pass, tested both handoffs left for these rows (B13 and C27:C32) and searched the coverage records for others naming this tab.",
+  "not_checked": "The typed MICS figures themselves against the UNICEF reports (not in the repository): C27:C32 for 2017 and the Measles2 figure for 2021 ('Aggregate coverage estimates'!F10 = 0.375), which is in no source workbook. The internals of the 'Self-report bias for MICS' tab beyond the two averages my rows read (card + mother's report does equal 'either' to rounding in every row I looked at). Rows 40 onward were only followed as readers of my rows.",
+  "findings": [
+    "aggregate-coverage-estimates-d6-typed-copy-of-adjustment"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccination coverage at time of!B13",
+      "suspicion": "Sign of the self-report adjustment: -0.03314 here (and in B37) against +0.006 for the same parameter in the April and July 2024 New Incentives models (Inputs!H51 and H54).",
+      "why_dismissed": "Not a sign error. The value is the cited cell minus one (1a-RBH0SSb Rapid Assessments!D64 = 0.96685985), and that workbook's own text and arithmetic say over-reporting: scar-implied BCG coverage 0.5266 against reported 0.5447, applied there by multiplying reported coverage by D64. The formulas here apply it as coverage*(1+B15), which lowers coverage, as described. The New Incentives models' +0.006 comes from a later analysis in a different workbook (the note on their Inputs!E51 links it; it is not in sources/) and says under-reporting. So the two models use different vintages of the estimate: a parameter choice, not a slip. For a person: this model is dated May 2024, after the April 2024 New Incentives model switched to +0.006; with B13 and B37 at 0.006 (and D6 linked, see the finding) CEA - Main!B264 goes 11.73348996 -> 11.60629679 (-1.08%)."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C27:C32",
+      "suspicion": "The typed MICS 2017 national figures (BCG 0.535, Measles1 0.417, Penta 0.487, 0.399, 0.333) differ from the 'Either' column for the same survey and age group on the 'Self-report bias for MICS' tab (E16 BCG 0.531, E23 Measles1 0.418, E17:E19 Penta 0.493, 0.408, 0.344), by up to 3.2%; for 2021 the two tabs agree exactly.",
+      "why_dismissed": "Cannot be settled from the repository. The two blocks cite different pages of the same report (A26: p. 56; self-report tab B14: Table CH.1, p. 54), and the report is not in sources/. If the table on p. 56 has a different national row from Table CH.1 (for example a larger pooled sample), both blocks are faithful copies; if not, one of them is mistyped, and the self-report tab's is the internally consistent one (card + mother's report = either in each row). For a person with the report: with C27, C28, C30, C31, C32 set to the self-report tab's figures, C146 0.3880029571 -> 0.390187068 and CEA - Main!B264 11.73348996 -> 11.75680232 (+0.20%), B271 4689.330582 -> 4680.49306."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C33:C35",
+      "suspicion": "PCV coverage in 2017 is marked '-' and extrapolated in rows 59 to 61 (0.376, 0.341, 0.298) from the 2021 figures, while the workbook itself holds MICS 2017 PCV coverage on the 'Self-report bias for MICS' tab (E20:E22 = 0.396, 0.331, 0.272).",
+      "why_dismissed": "Inherited method, not a mechanical slip: the New Incentives model extrapolates 2017 PCV the same way ('Vaccine coverage' rows 80 to 82), and the page this block cites may not carry PCV. Recorded because the data to replace the extrapolation is in the workbook and it bears on the filed finding about the average in C57. With C59:C61 set to the self-report tab's figures times (1+$B$39): C59:C61 -> 0.3902, 0.3262, 0.2680, C146 0.3880029571 -> 0.3866124609, CEA - Main!B264 11.73348996 -> 11.72275487 (-0.09%)."
+    },
+    {
+      "cells": "Vaccination coverage at time of!B37",
+      "suspicion": "B37 is a second typed copy of the input in B13 (same value, same note), so a revision entered in B13 alone would adjust the 2021 survey but not the 2017 one; the New Incentives model holds it once ('Vaccine coverage'!H22, read by H43 and H64).",
+      "why_dismissed": "The two cells are equal today (setting B37 to =B13 changes nothing), each sits under its own survey's heading with the note attached, and a reader revising one would see the other a block below. I judged it untidy, not a slip the authors would call an error, and did not file it; the typed copy on another tab (D6) is filed."
+    },
+    {
+      "cells": "Vaccination coverage at time of!B14",
+      "suspicion": "Mechanical lead: B14 and B38 read rows labelled 'Average' on the self-report tab.",
+      "why_dismissed": "Deliberate: F12 and F24 are the averages over the eight vaccines and doses of the share of coverage resting on the mother's report, for 2021 and 2017, which is what the labels of rows 14 and 38 describe; the values match the New Incentives model's inputs for the same shares (0.217176, 0.4415068)."
+    },
+    {
+      "cells": "Vaccination coverage at time of!A26",
+      "suspicion": "Labels: row 26 says '12-23-month-olds or 24-35-month-olds' for 2017 although Measles2 is 0 that year, row 40 drops the phrase, and the note on A29 reads 'had yet been introduced' (a 'not' is missing).",
+      "why_dismissed": "Wording only; the values and formulas agree with the evident meaning."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Aggregate coverage estimates!D6",
+      "note": "Filed from this unit as aggregate-coverage-estimates-d6-typed-copy-of-adjustment (typed 0.99274 where 'Vaccination coverage at time of'!B15 computes the same MICS 2021 adjustment). Whoever audits this tab should test it independently: the question is whether a typed figure that agrees with its cited source to 0.003% is nonetheless a slip because the workbook computes the same adjustment elsewhere and the two would drift apart."
+    },
+    {
+      "cells": "Aggregate coverage estimates!F10",
+      "note": "Measles2 coverage 0.375 (MICS 2021, children aged 24 to 35 months) is typed and appears in no source workbook, and the 'Self-report bias for MICS' tab has no Measles2 row, so I could not check it; it needs the UNICEF report (p. 175 per the note on 'Vaccination coverage at time of'!A2)."
+    },
+    {
+      "cells": "Self-report bias for MICS!E16:E23",
+      "note": "For the auditor of this tab. The 'Either' figures for MICS 2017 here (BCG 0.531, Penta 0.493, 0.408, 0.344, Measles1 0.418) differ from the MICS 2017 national figures typed in 'Vaccination coverage at time of'!C27:C32 (0.535, 0.487, 0.399, 0.333, 0.417), while the 2021 blocks of the two tabs agree exactly. The two cite different pages of the same report (p. 54 here, p. 56 there), which is not in sources/, so I could not tell whether one block is mistyped or the report's two tables differ. See leads_dismissed in this record for the measured effect."
+    }
+  ],
+  "feedback": "A choice the instructions left open: 'Aggregate coverage estimates'!D6 had been noted in two earlier coverage records of this target as under the 0.1% threshold and not reportable. I filed it anyway as hardcoded-value, because the threshold rule is about calling a typed value mistyped against its source, while this claim is that the workbook computes the same quantity in another tab and the typed copy will not follow it; I sized it 'small' (not 'latent') because a headline number does change today, by 0.011%. If maintainers would rather keep such pairs out when today's difference is under 0.1%, TASK.md could say so under 'Slips that change nothing today'. Tools: whence.py on a range of common three-digit shares (0.399, 0.16, 0.23) returns hundreds of coincidental matches from the New Incentives state columns; an option to restrict matches to named source folders or tabs would make its output usable on survey figures.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

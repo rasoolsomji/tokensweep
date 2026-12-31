@@ -1,0 +1,42 @@
+{
+  "id": "aggregate-coverage-estimates-d6-typed-copy-of-adjustment",
+  "snapshot": "914cb2f66376",
+  "unit": "vaccination-coverage-at-time-of-r0001-r0039",
+  "category": "hardcoded-value",
+  "cells": ["Aggregate coverage estimates!D6"],
+  "claim": "D6, the self-report (reporting bias) adjustment applied to the MICS 2021 coverage figures in M10:U10, is a typed 0.99274, while 'Vaccination coverage at time of'!B15 computes the same adjustment for the same survey from the workbook's own inputs (1+B15 = 0.9928028) and applies it to the same nine figures in C17:C25; D6 should read that cell, so that both uses of the 2021 survey move together.",
+  "evidence": [
+    {"cell": "Aggregate coverage estimates!C6", "value": "Reporting bias adjustment"},
+    {"cell": "Aggregate coverage estimates!D6", "value": 0.99274},
+    {"cell": "Aggregate coverage estimates!M10", "formula": "=D10*$D$6"},
+    {"cell": "Aggregate coverage estimates!M10", "value": 0.73562034},
+    {"cell": "Vaccination coverage at time of!B13", "value": -0.03314},
+    {"cell": "Vaccination coverage at time of!B14", "formula": "='Self-report bias for MICS'!F12"},
+    {"cell": "Vaccination coverage at time of!B14", "value": 0.2171755235},
+    {"cell": "Vaccination coverage at time of!B15", "formula": "=B13*B14"},
+    {"cell": "Vaccination coverage at time of!B15", "value": -0.007197196849},
+    {"cell": "Vaccination coverage at time of!C3", "formula": "=INDEX('Aggregate coverage estimates'!$D$10:$L$10,MATCH($A3,'Aggregate coverage estimates'!$D$9:$L$9,0))"},
+    {"cell": "Vaccination coverage at time of!C17", "formula": "=C3*(1+$B$15)"},
+    {"cell": "Vaccination coverage at time of!C17", "value": 0.7356668771},
+    {"source": "1a-RBH0SSb", "cell": "MICS!C6", "formula": "=0.78+(0.22*'Rapid Assessments'!D64)"},
+    {"source": "1a-RBH0SSb", "cell": "MICS!C6", "value": 0.992709167},
+    {"source": "1a-RBH0SSb", "cell": "Rapid Assessments!D64", "value": 0.96685985},
+    {"source": "11WUg59i_k", "cell": "Vaccine coverage!H43", "formula": "=H22*H42"},
+    {"source": "11WUg59i_k", "cell": "Vaccine coverage!I44", "formula": "=I32*(1+$H$43)"},
+    {"source": "11WUg59i_k", "cell": "Vaccine coverage!I123", "formula": "=AVERAGE(I44,I65)"}
+  ],
+  "expected": "D6 should be a link to the adjustment the workbook computes for MICS 2021, one plus 'Vaccination coverage at time of'!B15, so that the reporting-bias adjustment is held once.",
+  "proposed_fix": [
+    {"cell": "Aggregate coverage estimates!D6", "formula": "=1+'Vaccination coverage at time of'!B15"}
+  ],
+  "explanation": "The MICS 2021 coverage figures typed in 'Aggregate coverage estimates'!D10:L10 are used twice. In that tab, M10:U10 multiply them by D6 to give present coverage without the programme (which feeds D33 and CEA - Main). In 'Vaccination coverage at time of', C3:C11 look up the same nine typed figures and C17:C25 multiply them by 1+B15 to give coverage at the time of the mortality data. Both factors are the same thing: the adjustment for over-reporting found in New Incentives' rapid assessments (source workbook 1a-RBH0SSb, Rapid Assessments!D64 = 0.96685985, i.e. -3.314%), scaled by the share of positive MICS 2021 responses that rest on the mother's report. B15 works it out inside this workbook: B13 (-0.03314) times B14 (0.2171755235, the average computed on the 'Self-report bias for MICS' tab), so 1+B15 = 0.9928028. D6 is a typed 0.99274, citing the source workbook's MICS!C6, which is =0.78+(0.22*'Rapid Assessments'!D64) = 0.992709167, the same construction with the share rounded to 22% (0.99274 is what that formula gives with D64 rounded to 0.967). So the workbook holds one adjustment in two unlinked places, once typed and once computed, and the two already differ in the fifth decimal place; M10 (0.73562034) and C17 (0.7356668771) are both 'MICS 2021 BCG coverage adjusted for self-report bias' and are not equal. The model this one was adapted from holds the adjustment once: in the April 2024 New Incentives model (source 11WUg59i_k), 'Vaccine coverage'!H43 (=H22*H42) feeds the adjusted 2021 rows (I44 and below), and those same rows feed both the baseline coverage and the average at the time of the mortality data (I123). What I checked to rule out an innocent reading: D6 is not mistyped (it is within 0.003% of its cited cell, and within 0.006% of 1+B15, both under the 0.1% threshold, which is why two earlier coverage records for this target mention the pair without filing it); there is no note saying the two tabs are meant to use different adjustments, and the labels and cited source describe the same quantity. The slip is that the typed copy does not follow B13 or the self-report share: the self-report adjustment is an input the authors have revised (the April and July 2024 New Incentives models use +0.006 for it), and a change entered in B13 would move coverage at the time of the mortality data but leave present coverage where it is, which pushes the result the wrong way (see impact). B37 repeats B13 as a second typed input for the 2017 survey; that is noted in the coverage record and is not part of this finding.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py, all runs with the README's replacement formula for 'Aggregate coverage estimates'!D33. Today, with D6 set to =1+'Vaccination coverage at time of'!B15: D6 0.99274 -> 0.9928028032, M10 0.73562034 -> 0.7356668771, D33 0.6465920114 -> 0.6466329164, CEA - Main!B264 11.73348996 -> 11.73214948 (-0.011%), B271 4689.330582 -> 4689.866373. What makes it worth fixing is the drift: with 'Vaccination coverage at time of'!B13 and B37 both set to 0.006 (the value the 2024 New Incentives models use), as the workbook stands C146 0.3880029571 -> 0.3932685692 while D33 barely moves (0.6465920114 -> 0.6465345233, through the dose weights only, because the typed D6 does not follow), and B264 11.73348996 -> 11.78991327 (+0.48%), B271 -> 4667.964715; with D6 linked as proposed, D33 -> 0.6521113203, B264 -> 11.60629679 (-1.08%), B271 -> 4741.813874. So after such a revision the unlinked workbook would move the result in the opposite direction and overstate it by about 1.6%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
