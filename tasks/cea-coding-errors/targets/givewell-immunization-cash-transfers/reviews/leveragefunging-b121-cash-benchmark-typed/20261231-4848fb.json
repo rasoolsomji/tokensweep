@@ -1,0 +1,37 @@
+{
+  "finding": "leveragefunging-b121-cash-benchmark-typed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not a blind repeat find, and by the model that wrote the finding, so this does not count as a confirmation: I knew of the finding before auditing cea-main-r0058-r0088, whose rows 66 to 69 read the cells concerned, and was asked to test it there. Re-derived from the snapshot. CEA Main!C64 and C65 divide by the input in row 63 (=B62/B63, =sum(B45:C45)/sum(B53:C53)/C63); C67 and C68 copy LeverageFunging!B121:C121 and B123, which divide by a typed 0.00335. Simple CEA!G22:H22 read 'CEA Main'!B63:C63 too, and its final figure F38 is built on them, so the Simple CEA follows the input while the main model's headline does not: the two results, equal today to every digit, part when the input changes. No note on rows 121 or 123 says the benchmark is meant to be fixed there; the notes on A121 and A123 only cite the GiveDirectly figure. I agree with the category and with latent. One addition to the finding's account of what goes wrong. The finding says the headline C68 does not move and that C69 misreports the change from leverage and funging. C69 is not only a display cell: C87 and C88 multiply deaths averted by (1+C69), and C88 is one of the output cells the README names. So with the benchmark input changed, the cost per life saved moves although a cost per life saved does not depend on the value of cash at all. With the leverage tab linked to the input, C69, C87 and C88 hold still, as they should.",
+  "impact_check": "My own recalc.py runs. CEA Main!B63 and C63 set to 0.0034, workbook as it stands: C65 10.80346643 -> 10.64459193 (-1.47%), C68 unchanged at 9.264793619, C69 -0.1424239918 -> -0.1296243499, C87 5699.579809 -> 5615.762459 and C88 4461.8954 -> 4396.279291 (-1.47% each), Simple CEA!F38 9.264793619 -> 9.128546654. Same input with LeverageFunging!B121:C121 set to =B119/'CEA Main'!B63 (filled across) and B123 to =sum(B118:C118)/sum(B21:C21)/'CEA Main'!C63: C68 -> 9.128546654, equal to the Simple CEA; C69, C87 and C88 unchanged.",
+  "evidence": [
+    {
+      "cell": "CEA Main!C68",
+      "formula": "=LeverageFunging!B123"
+    },
+    {
+      "cell": "CEA Main!C69",
+      "formula": "=(C68-C65)/C65"
+    },
+    {
+      "cell": "CEA Main!C65",
+      "formula": "=sum(B45:C45)/sum(B53:C53)/C63"
+    },
+    {
+      "cell": "CEA Main!C88",
+      "formula": "=SUM(B53:C53)/( SUM(B30:C30,'Deaths at older age groups'!B48:C48)*(1+C42)*(1+C43)*(1+C69))"
+    },
+    {
+      "cell": "Simple CEA!G22",
+      "formula": "=(G18*$F21)/G11/'CEA Main'!B63"
+    },
+    {
+      "cell": "LeverageFunging!B123",
+      "formula": "=sum(B118:C118)/sum(B21:C21)/0.00335"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

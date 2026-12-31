@@ -1,0 +1,69 @@
+{
+  "unit": "cea-main-r0058-r0088",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every formula one step back, and the result rows further. Rows 59 to 65: checked each reads its own column and the row its label names, and recomputed C65 by hand. Rows 66 to 68: read LeverageFunging rows 110 to 123 and confirmed that B118, B121:C121 and B123 are the cells the labels name and that LeverageFunging!B21:C21 is 'CEA Main'!B53:C53. Row 69 and rows 87 and 88: recomputed by hand (C87 = 6813.83 / (1.22565 x 1.223 x 0.93 x 0.85758)), checked that 'Deaths at older age groups'!B48:C48 are counts of deaths and not units of value, and compared the construction with the cost per life saved rows of the New Incentives tabs in sources/1OnKTKE8x2 and sources/11HsJLpq0S and with the 2021 model of this programme (sources/1VGE6PqqxZ), which has no such rows. Read the New Incentives block of InclusionExclusion (rows 19 to 39) and row 109, and listed every formula in the workbook that reads that tab. Rows 72 to 77 and 81 to 84: recomputed by hand and tested the typed 0.2 with recalc.py. Rows 85 and 86: checked against their labels. Compared the unit's results with Simple CEA rows 22, 38 and 39, as they stand and with the benchmark input changed. Ran whence.py on B63 and B73. Then pulled, ran unit.py --leads and pick.py --existing on the cells concerned, and tested the one lead on these rows (B83).",
+  "not_checked": "The four IMPORTRANGE cells (B58:C58, B71:C71) come from a sheet that is not public; their values were not checked. The typed 1.2 in row 73 is a judgement value. I did not audit the rest of the Simple CEA or of LeverageFunging beyond the cells that restate or feed this unit.",
+  "findings": [
+    "cea-main-c87-cost-per-life-applies-all-adjustments",
+    "simple-cea-g39-under-5-cost-includes-older-deaths",
+    "cea-main-b83-additional-programs-share-typed"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA Main!C69",
+      "suspicion": "The change from leverage and funging compares C68, built on a typed 0.00335, with C65, built on the input in row 63, and feeds the cost per life saved.",
+      "why_dismissed": "True, and already filed as leveragefunging-b121-cash-benchmark-typed (the typed benchmark is in the leverage tab). I wrote a review of that finding adding the effect on C87 and C88 instead of filing again."
+    },
+    {
+      "cells": "CEA Main!B63:C63",
+      "suspicion": "The typed 0.00335 is described as from the 2023 analysis; whence.py finds 0.00335453394 in GiveDirectly!B87 of the 2021 analysis in sources.",
+      "why_dismissed": "A rounding of the cited figure (0.13% low), which the task excludes. The effect is the same on every result in multiples of cash."
+    },
+    {
+      "cells": "CEA Main!B58:C58, CEA Main!B71:C71",
+      "suspicion": "The imported SMS programme figures imply 0.72 units of value per dollar (11.71 units for 16.34 dollars in the high coverage column), about 210 times cash, against 5 to 10 times for the programme itself; and the high coverage column has 2.09 times the low coverage column's cost and value although the cohorts are nearly equal.",
+      "why_dismissed": "Cannot be settled: the source sheet is not public and the notes on D58 and D71 call the figures rough and unvetted. A cost of about 2 cents per eligible infant may be a marginal messaging cost. Left for a person, since these cells add 0.87 to C77 (11.98 against 11.12 without them)."
+    },
+    {
+      "cells": "CEA Main!B74:C77",
+      "suspicion": "Row 73 raises benefits by 20% for additional programmes on the platform while row 59 adds no cost for them.",
+      "why_dismissed": "A modelling choice the label states ('Subjective guess' of benefits); not a mechanical slip."
+    },
+    {
+      "cells": "CEA Main!C87:C88",
+      "suspicion": "The leverage and funging change (1+C69) is a change in cost-effectiveness, applied here to deaths.",
+      "why_dismissed": "Same construction as the New Incentives model's cost per life saved, which applies its funging adjustment to deaths; deliberate."
+    },
+    {
+      "cells": "CEA Main!B64:C64, CEA Main!B67:C67, CEA Main!B75:C75, CEA Main!C77, CEA Main!B84:C88",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "They are results and reference figures for the reader. C77 and C88 are output cells."
+    },
+    {
+      "cells": "CEA Main!B81:B82",
+      "suspicion": "The two shares divide totals over both columns by column B's adjustment only.",
+      "why_dismissed": "B73 and C73 are typed equal and describe one adjustment; mentioned in the finding on B83, not filed on its own."
+    },
+    {
+      "cells": "CEA Main!B85:C86",
+      "suspicion": "Row 85's label ('vaccinations can be effective at preventing child deaths in Sindh') does not say what the number is.",
+      "why_dismissed": "The formula, efficacy times the adjusted probability of death for an unvaccinated child, is a sensible reading of it (deaths averted per child vaccinated); an imprecise label on a reference row that nothing reads."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Simple CEA!G39:H39",
+      "note": "Two findings from this audit name these cells (the full inclusion/exclusion factor, and the older-deaths term under an 'under 5' label). Whoever audits the Simple CEA unit that holds them should review those, not refile them."
+    },
+    {
+      "cells": "Simple CEA!F22",
+      "note": "Not audited: the overall initial estimate weights the two groups' figures by cost, while F38 does the same for the final figure; both look consistent with CEA Main!C65 and C68, which I checked only for F38 (equal to C68 to every digit)."
+    }
+  ],
+  "feedback": "impact.size has no value for a displayed result that is wrong today but is not one of the output cells and is read by nothing (Simple CEA!G39:H39 here); I used 'small' and said so in the basis, as other records in this session have. The 'nothing reads' mechanical lead lists output cells such as C77 and C88; marking the README's output cells in unit.py would save checking them. A choice the instructions left to me: I wrote a review of leveragefunging-b121-cash-benchmark-typed although it is by my own model and I knew of it beforehand, because my unit holds the cells that show a further consequence (the cost per life saved moves with the benchmark); the review says it is not a blind repeat find.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

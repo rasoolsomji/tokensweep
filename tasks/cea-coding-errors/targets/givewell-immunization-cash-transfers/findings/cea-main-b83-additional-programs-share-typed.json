@@ -1,0 +1,65 @@
+{
+  "id": "cea-main-b83-additional-programs-share-typed",
+  "snapshot": "2b1cfde27e35",
+  "unit": "cea-main-r0058-r0088",
+  "category": "hardcoded-value",
+  "cells": [
+    "CEA Main!B83"
+  ],
+  "claim": "CEA Main!B83, the share of value from additional programmes layered onto the ZM platform, multiplies by a typed 0.2 where the excess of the adjustment in B73 (1.2) over 1 is meant, so the breakdown in rows 81 to 84 stops adding to 100% when B73 is changed.",
+  "evidence": [
+    {
+      "cell": "CEA Main!A83",
+      "value": "Value from additional programs to be layered onto ZM platform"
+    },
+    {
+      "cell": "CEA Main!B83",
+      "formula": "=sum(B81:B82)*0.2"
+    },
+    {
+      "cell": "CEA Main!A73",
+      "value": "Adjustment for benefits from additional programs layered onto ZM platform"
+    },
+    {
+      "cell": "CEA Main!B73",
+      "value": 1.2
+    },
+    {
+      "cell": "CEA Main!B81",
+      "formula": "=(B66+C66)/(B72+C72)/B73"
+    },
+    {
+      "cell": "CEA Main!B82",
+      "formula": "=(B71+C71)/(B72+C72)/B73"
+    },
+    {
+      "cell": "CEA Main!B84",
+      "formula": "=sum(B81:B83)"
+    },
+    {
+      "cell": "CEA Main!B84",
+      "value": 1
+    },
+    {
+      "cell": "CEA Main!B74",
+      "formula": "=B72*B73"
+    }
+  ],
+  "expected": "B83 should take the additional-programmes share from B73, so that the three shares always add to 100%.",
+  "proposed_fix": [
+    {
+      "cell": "CEA Main!B83",
+      "formula": "=sum(B81:B82)*(B73-1)"
+    }
+  ],
+  "explanation": "Rows 81 to 83 split the value of the full programme (row 74, which is row 72 times the adjustment in row 73) into three parts, and B84 adds them up as a check. B81 and B82 are the two modelled components divided by B73, so together they are 1/B73 of the total. What is left, the part added by the row 73 adjustment, is (B73-1)/B73. B83 computes it as (B81+B82)*0.2, which is right only while B73 is 1.2. B73 is a typed input described in D73 as a 'Subjective guess', the kind of value that gets revised; B81 and B82 follow it, B83 does not. Another agent left this as an untested lead on the row; I tested it with recalc.py and it holds. With B73 and C73 set to 1.3, B81 and B82 fall as they should, B83 goes to 15.4% where the layered programmes are then 23.1% of the total, and the check in B84 shows 92.3%. The fix reproduces today's values exactly. A related point, not part of the claim: B81 and B82 divide the two-column totals by column B's adjustment only, which is harmless while B73 and C73 are equal. Nothing reads rows 81 to 84, so no result is affected.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Fix alone: B81 0.7703173707, B82 0.06301596264, B83 0.1666666667 and B84 1 all unchanged. CEA Main!B73 and C73 set to 1.3, workbook as it stands: B81 -> 0.7110621883, B82 -> 0.0581685809, B83 0.1666666667 -> 0.1538461538, B84 1 -> 0.9230769231. Same input with the fix: B83 -> 0.2307692308, B84 stays 1. Rows 81 to 84 are read by no formula, so CEA Main!C68, C77 and C88 are the same with and without the fix."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

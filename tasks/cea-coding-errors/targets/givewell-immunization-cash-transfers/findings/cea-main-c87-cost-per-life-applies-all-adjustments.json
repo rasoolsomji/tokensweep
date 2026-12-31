@@ -1,0 +1,120 @@
+{
+  "id": "cea-main-c87-cost-per-life-applies-all-adjustments",
+  "snapshot": "2b1cfde27e35",
+  "unit": "cea-main-r0058-r0088",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA Main!C87:C88",
+    "Simple CEA!G39:H39"
+  ],
+  "claim": "The cost per life saved in CEA Main!C87:C88 (and Simple CEA!G39:H39) scales deaths averted by the whole inclusion/exclusion adjustment, CEA Main!C42 = 22.3%, which includes morbidity, treatment-cost and income adjustments; the workbook's own total of the adjustments flagged 'Impacts cost per life saved estimates?', InclusionExclusion!M109 = 4.6%, is read by nothing.",
+  "evidence": [
+    {
+      "cell": "CEA Main!A88",
+      "value": "For reference only - cost per life saved mCCTs + ZM immunization reminders"
+    },
+    {
+      "cell": "CEA Main!C88",
+      "formula": "=SUM(B53:C53)/( SUM(B30:C30,'Deaths at older age groups'!B48:C48)*(1+C42)*(1+C43)*(1+C69))"
+    },
+    {
+      "cell": "CEA Main!C87",
+      "formula": "=SUM(B53:C53)/(SUM(B30:C30)*(1+C42)*(1+C43)*(1+C69))"
+    },
+    {
+      "cell": "CEA Main!C42",
+      "formula": "=InclusionExclusion!$M39-1"
+    },
+    {
+      "cell": "CEA Main!C42",
+      "value": 0.223
+    },
+    {
+      "cell": "InclusionExclusion!M39",
+      "formula": "=1+sum(iferror(M24:M38,0))"
+    },
+    {
+      "cell": "InclusionExclusion!N19",
+      "value": "Impacts cost per life saved estimates? (if excluded)"
+    },
+    {
+      "cell": "InclusionExclusion!L109",
+      "value": "Impacts cost per life saved estimates? (if excluded)"
+    },
+    {
+      "cell": "InclusionExclusion!M109",
+      "formula": "=SUMIFS(M20:M38,N20:N38,\"Yes\")"
+    },
+    {
+      "cell": "InclusionExclusion!M109",
+      "value": 0.046
+    },
+    {
+      "cell": "InclusionExclusion!C26",
+      "value": "Morbidity effects from directly incentivized vaccines and rotavirus"
+    },
+    {
+      "cell": "InclusionExclusion!N26",
+      "value": "-"
+    },
+    {
+      "cell": "InclusionExclusion!M26",
+      "value": 0.06
+    },
+    {
+      "cell": "InclusionExclusion!C34",
+      "value": "Treatment costs/economic losses averted from prevention"
+    },
+    {
+      "cell": "InclusionExclusion!N34",
+      "value": "-"
+    },
+    {
+      "cell": "InclusionExclusion!M34",
+      "value": 0.06
+    },
+    {
+      "cell": "Simple CEA!G39",
+      "formula": "=G11/(G18*(1+G24)*(1+G33)*(1+G34)*(1+SUM(G35:G36)))"
+    },
+    {
+      "cell": "Simple CEA!F33",
+      "formula": "='CEA Main'!B42"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B360",
+      "formula": "=sumif('Supplemental intervention-level'!$N$90:$N$109,\"Yes\",'Supplemental intervention-level'!$M$90:$M$109)"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B362",
+      "formula": "=sum(B44:B52)/(B359*(1+B360)*(1+B361))"
+    }
+  ],
+  "expected": "C87 and C88 should multiply deaths averted by one plus InclusionExclusion!M109, the sum of the adjustments flagged as bearing on cost per life saved, as GiveWell's New Incentives model does; the same in Simple CEA!G39:H39.",
+  "proposed_fix": [
+    {
+      "cell": "CEA Main!C87",
+      "formula": "=SUM(B53:C53)/(SUM(B30:C30)*(1+InclusionExclusion!M109)*(1+C43)*(1+C69))"
+    },
+    {
+      "cell": "CEA Main!C88",
+      "formula": "=SUM(B53:C53)/( SUM(B30:C30,'Deaths at older age groups'!B48:C48)*(1+InclusionExclusion!M109)*(1+C43)*(1+C69))"
+    },
+    {
+      "cell": "Simple CEA!G39:H39",
+      "formula": "=G11/(G18*(1+G24)*(1+InclusionExclusion!$M109)*(1+G34)*(1+SUM(G35:G36)))"
+    }
+  ],
+  "explanation": "Rows 87 and 88 divide IRD's costs by the number of deaths averted, scaled by three factors: the inclusion/exclusion adjustment (1+C42), the downside adjustment (1+C43) and the change from leverage and funging (1+C69). C42 is InclusionExclusion!M39 minus 1, the sum of every excluded effect in the New Incentives block (rows 24 to 38): 22.3%. That is the right factor for units of value (row 45 uses it), but several of those effects are not deaths: morbidity from the incentivised vaccines (M26, +6%), morbidity from other vaccines (M28, +0.7%), treatment costs and economic losses averted (M34, +6%) and investment of income increases (M36, +5%). The tab marks this itself. Column N is headed 'Impacts cost per life saved estimates? (if excluded)' and holds 'Yes' or '-' for each row; those four rows are '-'. And M109, labelled with the same words in L109, already adds up the 'Yes' rows: =SUMIFS(M20:M38,N20:N38,\"Yes\") = 4.6%. trace.py shows M109 is read by no cell; the only cells of other tabs that read InclusionExclusion at all read M39. So the figure built for the cost per life saved is wired to nothing, and the cost per life saved reads the figure built for total value. The block is copied from GiveWell's New Incentives model, as the tab's first line says, and there the corresponding rows do what M109 was built for: in the 2023 analysis (sources/1OnKTKE8x2) 'New Incentives'!B360 sums the adjustments flagged 'Yes' (6.1%) and B362 divides costs by deaths times (1+B360); the 2021 version (sources/11HsJLpq0S, rows 365 and 367) is the same. The 2021 model of this programme (sources/1VGE6PqqxZ) has no cost per life saved rows, so rows 87 and 88 were added in this version, which is when the reference to C42 would have been written. Simple CEA!G39:H39 ('Final cost per under 5 life saved') has the same factor, (1+G33), where G33 copies F33 = 'CEA Main'!B42. Tried to refute: (1) a note or label saying the full adjustment is meant: none; D87:D88 are empty, and the labels say only 'cost per life saved'. (2) A reading under which all 22.3% is lives: the column N flags say otherwise, row by row. (3) That M109 is a leftover from the template: no SUMIF or SUMIFS exists in the adjustments tab of either New Incentives source (there the sum sits in the model tab) or in the InclusionExclusion tab of the 2021 model of this programme; here it was written into the adjustments tab with ranges fitted to this block (M20:M38, N20:N38), so it was built for this workbook. As written, changing a non-mortality adjustment moves the cost per life saved: with InclusionExclusion!E26 (the morbidity guess) raised from 0.1 to 0.3, C88 falls 9.45% although no more deaths are averted.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py, C87 and C88 set to the proposed formulas: CEA Main!C87 5699.579809 -> 6664.040255 (+16.9%) and C88, which the README names as an output cell, 4461.8954 -> 5216.919765 (+16.9%); C68 9.264793619 and C77 11.98477005 unchanged. Simple CEA!G39:H39 with the proposed formula: G39 7837.449097 -> 9163.671363, H39 4190.871825 -> 4900.034648 (+16.9% each). As the workbook stands, InclusionExclusion!E26 = 0.3 gives C42 0.223 -> 0.343, M109 unchanged at 0.046, C88 4461.8954 -> 4040.416344 (-9.45%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
