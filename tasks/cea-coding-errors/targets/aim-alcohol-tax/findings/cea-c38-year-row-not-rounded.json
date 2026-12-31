@@ -1,0 +1,61 @@
+{
+  "id": "cea-c38-year-row-not-rounded",
+  "snapshot": "5e8d24a32543",
+  "unit": "cea-point-estimate-r0001-r0035",
+  "category": "inconsistent-formula",
+  "cells": [
+    "CEA!C38:BN38"
+  ],
+  "claim": "The year row of the CEA tab ends the timeline with =if(B38+1<=$E$13+$E$28, ...), comparing a whole year with the unrounded sum of the time horizon and the delay, where 'CEA point estimate'!C38:BN38 rounds the sum; the benefit rows start after round($E$28,0), so whenever the fractional part of the sum is one half or more the CEA tab counts one year of benefits fewer than the point estimate's formula gives for the same inputs (19 years against 20 at the central values).",
+  "evidence": [
+    {
+      "cell": "CEA!C38",
+      "formula": "=if(B38+1<=$E$13+$E$28, B38+1, \"-\")"
+    },
+    {
+      "cell": "CEA point estimate!C38",
+      "formula": "=if(B38+1<=round($B$13+$B$28,0), B38+1, \"-\")"
+    },
+    {
+      "cell": "CEA!B41",
+      "formula": "=if(isnumber(B38), if(B38<=round($E$28,0), 0, (($E$31*$E$14*$E$22*(1+$E$16)^B38))))"
+    },
+    {
+      "cell": "CEA point estimate!B13",
+      "value": 20
+    },
+    {
+      "cell": "CEA point estimate!B28",
+      "value": 17.7419354
+    },
+    {
+      "cell": "CEA point estimate!AM38",
+      "value": 38
+    },
+    {
+      "cell": "CEA!E13",
+      "value": 21.4533057
+    },
+    {
+      "cell": "CEA!E28",
+      "value": 18.89969123
+    }
+  ],
+  "expected": "The last year of the CEA tab's timeline should be the rounded sum of the drawn time horizon and the drawn delay, as in 'CEA point estimate', so that the number of benefit years is round(E13+E28) less round(E28).",
+  "proposed_fix": [
+    {
+      "cell": "CEA!C38:BN38",
+      "formula": "=if(B38+1<=round($E$13+$E$28,0), B38+1, \"-\")"
+    }
+  ],
+  "explanation": "Row 38 is the year counter of each model tab; it runs until the time horizon (row 13, 'Impacts assumed to continue for 20 years after regulation introduced') plus the years until benefits are felt (row 28) and then shows '-'. Rows 41 and 43 pay benefits in every year after round(row 28, 0). In 'CEA point estimate' the end of the counter is round($B$13+$B$28,0): with B13 = 20 and B28 = 17.74 the last year is 38 (AM38), benefits start in year 19, and 20 years are counted, which is the stated horizon. In the CEA tab the same row has no ROUND: the test is B38+1<=$E$13+$E$28, so the last year is the sum rounded down, while the first benefit year still comes from the delay rounded to the nearest whole year (rows 41 and 43 of the CEA tab use round($E$28,0) exactly as the point estimate does). The benefit years are then floor(E13+E28) - round(E28) instead of round(E13+E28) - round(E28). With a whole-number horizon of 20 that is 19 years whenever the delay's fraction is one half or more and 20 otherwise, so the count depends on a fraction and not on the horizon; with both inputs drawn at random it is on average about half a year short. The cleanest demonstration is to put the central values of column B into column E (recalc.py, the 24 drawn cells set to their column B values): E28 becomes 17.7419354, the same as the point estimate, yet the counter stops at year 37 (AM38 shows '-') where 'CEA point estimate'!AM38 is 38, and the last year of benefits is missing. With the ROUND added, AM38 is 38 and CEA!AM42 and AM43 (31651703.41 and 9624196.54) agree with 'CEA point estimate'!AM42 and AM43. What I checked for an innocent reading: (1) no note on row 38 or on A45 mentions it; (2) the model on central values is described in the overview as the same model without the uncertainty analysis, so the two tabs should count the same years for the same inputs; (3) the publisher's lead paint model on the same template (the target aim-lead-paint, which cannot be quoted as evidence here) has round($E$14+$E$24,0) in the year row of its CEA tab, so the rounded form is the corrected one and this tab was not updated. 'CEA with counterfactuals'!C42:BN42 has the same unrounded test; that is already part of the filed finding cea-with-counterfactuals-b32-delay-typed-20 and is not repeated here. This tests a handoff left by the auditor of the DALYs unit, who pointed at the row and had not measured it; I also reached it on my own by comparing the readers of rows 13 and 28 across the three tabs.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. On the draw stored in the export nothing changes: E13+E28 = 21.4533057+18.89969123 = 40.35, which rounds down and to nearest alike, so with the proposed formula CEA!AO38 stays 40, AP38 stays '-' and CEA!B48 and B51 stay 446807595.8 and 430.6897855. A different draw changes that. CEA!E13 set to 21.7 (sum 40.6): as the workbook stands nothing moves (AP38 '-', B48 446807595.8, B51 430.6897855), although the horizon is a quarter of a year longer; with the proposed formula AP38 becomes 41, B48 446807595.8 -> 474712303.2 and B51 430.6897855 -> 457.5878789 (+6.25%). Column E set to the central values of column B: as the workbook stands AM38 is '-', B48 is 612717043.2 and B51 is 530.4909465; with the proposed formula AM38 is 38, B48 is 653992943.1 and B51 is 566.2276564 (+6.74%). B48 and B51 are undiscounted sums (see the filed finding cea-b46-outputs-not-discounted), so the percentage for a discounted total would be smaller. The headline cells CEA!B62:B65 read stored trials and cannot be recomputed; the trials were presumably produced by this row, so about half of any real set of draws would be a year short, but the stored trials are copies of one row (filed separately), which is why I use 'latent' and not a size."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

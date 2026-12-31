@@ -1,0 +1,66 @@
+{
+  "id": "cea-point-estimate-b29-total-dalys-typed",
+  "snapshot": "5e8d24a32543",
+  "unit": "cea-point-estimate-r0001-r0035",
+  "category": "hardcoded-value",
+  "cells": [
+    "CEA point estimate!B29",
+    "CEA with counterfactuals!B33"
+  ],
+  "claim": "Total annual DALYs due to alcohol in SSA is a typed 12390194 in 'CEA point estimate'!B29 and 'CEA with counterfactuals'!B33, where CEA!B29 reads the total of the DALYs tab (=DALYs!I48, 12390193.68); the point estimate still reads the DALYs tab for its delay (B28), so a change to the DALYs data moves the delay and not the burden.",
+  "evidence": [
+    {
+      "cell": "CEA point estimate!B29",
+      "value": 12390194
+    },
+    {
+      "cell": "CEA with counterfactuals!B33",
+      "value": 12390194
+    },
+    {
+      "cell": "CEA!B29",
+      "formula": "=DALYs!I48"
+    },
+    {
+      "cell": "CEA!B29",
+      "value": 12390193.68
+    },
+    {
+      "cell": "DALYs!I48",
+      "formula": "=sum(I2:I47)"
+    },
+    {
+      "cell": "CEA point estimate!B28",
+      "formula": "=B10*((DALYs!D50+'Economic impacts'!B53)/2)+(B10+15)*((DALYs!D51+'Economic impacts'!B54)/2)"
+    },
+    {
+      "cell": "CEA point estimate!B18",
+      "formula": "='Africa excise taxes'!E20/100"
+    },
+    {
+      "cell": "CEA point estimate!B33",
+      "formula": "='Economic impacts'!B52"
+    }
+  ],
+  "expected": "Both cells should read the total of the DALYs tab, as CEA!B29 does.",
+  "proposed_fix": [
+    {
+      "cell": "CEA point estimate!B29",
+      "formula": "=DALYs!I48"
+    },
+    {
+      "cell": "CEA with counterfactuals!B33",
+      "formula": "=DALYs!I48"
+    }
+  ],
+  "explanation": "Row 29 of the CEA tab and of the point estimate (row 33 of the counterfactuals tab) is 'Total annual DALYs due to alcohol consumption in SSA', described as 'Total DALYs due to alcohol use in SSA - GBD 2017'. The workbook holds that figure in one place, the sum of the 46 causes in the DALYs tab (I48 = 12390193.68), and CEA!B29 links to it. In the other two tabs the cell is the same figure typed as a whole number, 12390194. The two disagree today only by the rounding (0.32 DALYs), which on its own would not be worth a record; the reason to file is that the typed copies will not follow the DALYs tab, and the rest of each tab does. The three rows of the point estimate that come from data tabs are otherwise all live: B18 reads the Africa excise taxes tab, B33 reads the Economic impacts tab, and B28, the years until benefits are felt, reads the immediate and delayed shares DALYs!D50:D51, which are computed from the same 46 rows that I48 sums. So if a cause in the DALYs tab is revised (the table is a paste of GBD 2017 results, and the overview recommends the point estimate as the place to test changes), the point estimate picks up the new timing and keeps the old burden. Test with recalc.py: halving one row, DALYs!I23 (drug-susceptible tuberculosis, 4258403 -> 2129201.6), lowers the total in CEA!B29 by 17.2%, but 'CEA point estimate'!B29:B31 do not move, and the benefit-cost ratio in B51 goes up by 1.36% (because the smaller delayed share brings the benefits a year forward) when it should fall by 12%. In the counterfactuals tab nothing moves at all, since its delay is typed as well (filed separately). An innocent reading I considered: that each of these tabs is meant to hold typed copies of the inputs. That is true of the judgement inputs, which are typed in all three tabs including CEA column B; row 29 is not one of those, because in the CEA tab it is a formula, and the other two cells fed by data tabs were kept as formulas when the point estimate was made. The auditor of the DALYs unit noted the typed value and left it unfiled as a rounding difference; I file it for the broken link, not for the 0.32.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. The fix alone changes nothing visible: 'CEA point estimate'!B29 12390194 -> 12390193.68, B51 111.8522373 -> 111.8522351, B52 98.10443017 -> 98.10443208; 'CEA with counterfactuals'!B57 49.69088688 -> 49.69088475. With DALYs!I23 set to 2129201.6 as the workbook stands: CEA!B29 12390193.68 -> 10260992.01, 'CEA point estimate'!B28 17.7419354 -> 17.46155498, B29 stays 12390194, B51 111.8522373 -> 113.3784861 (+1.36%), B52 98.10443017 -> 96.78379361; 'CEA with counterfactuals'!B57:B58 stay 49.69088688 and 220.8292242. With the same input and the two proposed formulas: 'CEA point estimate'!B29 -> 10260992.01, B31 24717.89128 -> 20470.2271, B51 -> 98.43782039 (-12%), B52 -> 111.473415; 'CEA with counterfactuals'!B57 -> 35.3455083 (-28.9%), B58 -> 310.4552891."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

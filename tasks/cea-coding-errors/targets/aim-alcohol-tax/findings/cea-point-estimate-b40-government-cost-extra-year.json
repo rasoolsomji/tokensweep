@@ -1,0 +1,87 @@
+{
+  "id": "cea-point-estimate-b40-government-cost-extra-year",
+  "snapshot": "5e8d24a32543",
+  "unit": "cea-point-estimate-r0001-r0035",
+  "category": "logic-slip",
+  "cells": [
+    "CEA point estimate!B40:BN40",
+    "CEA with counterfactuals!B44:BN44",
+    "CEA!B40:BN40"
+  ],
+  "claim": "The government cost row charges regulation costs from the year they begin (round(B11) = 4) to that year plus the time horizon (round(B13+B11) = 24) with both ends included, which is 21 years for a horizon of 20; the benefit rows count exactly 20 years, and with a horizon of 0 the model still charges one year of regulation cost against no benefit.",
+  "evidence": [
+    {
+      "cell": "CEA point estimate!B40",
+      "formula": "=if(isnumber(B38), if(and(B38>=round($B$11,0), B38<=round(($B$13+$B$11),0)), $B8*$B$9*$B$22*$B$14*(1+$B$25)^B38, 0))"
+    },
+    {
+      "cell": "CEA point estimate!B11",
+      "value": 3.5
+    },
+    {
+      "cell": "CEA point estimate!B13",
+      "value": 20
+    },
+    {
+      "cell": "CEA point estimate!C13",
+      "value": "Impacts assumed to continue for 20 years after regulation introduced"
+    },
+    {
+      "cell": "CEA point estimate!E40",
+      "value": 57309.55681
+    },
+    {
+      "cell": "CEA point estimate!Y40",
+      "value": 97262.2361
+    },
+    {
+      "cell": "CEA point estimate!Z40",
+      "value": 0
+    },
+    {
+      "cell": "CEA point estimate!B41",
+      "formula": "=if(isnumber(B38), if(B38<=round($B$28,0), 0, (($B$31*$B$14*$B$22*(1+$B$16)^B38))))"
+    },
+    {
+      "cell": "CEA point estimate!T41",
+      "value": 1087.587216
+    },
+    {
+      "cell": "CEA point estimate!AM41",
+      "value": 1087.587216
+    },
+    {
+      "cell": "CEA with counterfactuals!B44",
+      "formula": "=if(isnumber(B42), if(and(B42>=round($B$15,0), B42<=round(($B$15+$B$17), 0)), $B$12*$B$13*$B$26*$B$18*(1+$B$29)^B42, 0), 0)"
+    },
+    {
+      "cell": "CEA!B40",
+      "formula": "=if(isnumber(B38), if(and(B38>=round($E$11,0), B38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^B38, 0))"
+    }
+  ],
+  "expected": "Government costs should be charged for as many years as the time horizon: from the year regulation costs begin up to, but not including, that year plus the horizon.",
+  "proposed_fix": [
+    {
+      "cell": "CEA point estimate!B40:BN40",
+      "formula": "=if(isnumber(B38), if(and(B38>=round($B$11,0), B38<round(($B$13+$B$11),0)), $B8*$B$9*$B$22*$B$14*(1+$B$25)^B38, 0))"
+    },
+    {
+      "cell": "CEA with counterfactuals!B44:BN44",
+      "formula": "=if(isnumber(B42), if(and(B42>=round($B$15,0), B42<round(($B$15+$B$17), 0)), $B$12*$B$13*$B$26*$B$18*(1+$B$29)^B42, 0), 0)"
+    },
+    {
+      "cell": "CEA!B40:BN40",
+      "formula": "=if(isnumber(B38), if(and(B38>=round($E$11,0), B38<round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^B38, 0))"
+    }
+  ],
+  "explanation": "Row 40 is outside my unit; it is the only reader of four of my unit's rows (the ongoing cost of regulation B8, the discount to government costs B9, the year regulation costs begin B11, and, with the year row, the time horizon B13), and I followed them into it. The formula charges the yearly cost of regulation while the year is at least round(B11) and at most round(B13+B11). B11 is 3.5 and B13 is 20, so the window is years 4 to 24: E40 (year 4) to Y40 (year 24) are filled and Z40 is 0, 21 cells. The window is written as a start plus the time horizon, so it is meant to last the horizon, and the horizon is 20 years ('Impacts assumed to continue for 20 years after regulation introduced'). The benefit rows keep to that: they pay from the year after round(B28) = 18 to the end of the year row, T41 (year 19) to AM41 (year 38), 20 cells. The cost row has one more because both of its ends are inclusive (>= at the start, <= at the end), while the benefit rows have a strict start. The test that shows the count is off and not just defined differently: set the time horizon to 0. Every benefit becomes 0, as it should when the regulation has no years of effect, but E40 still charges 57309.56 for year 4. I propose making the end test strict, which keeps the labelled start year and gives 20 years. The same formula is in the CEA tab (on column E) and in the counterfactuals tab (B44:BN44, years 4 to 24 as well), so it is the template's construction and not a slip of one tab. It matches the finding cea-point-estimate-b39-government-cost-extra-year filed for the publisher's lead paint model (target aim-lead-paint), written by the same model as this record: this is that slip found again in this workbook, with this workbook's cells and figures, and not an independent discovery of a new kind. As there, the confidence is medium: an inclusive end written without counting the years is the likeliest story, but I cannot rule out that a year of overlap was meant, and under another reading (costs for as long as the regulation is in force, to year B10+B13 = 27) the window would be longer, not shorter; the formula's own B13+B11 is what says the authors meant the horizon counted from the cost start. The size of the regulation cost, its 50% discount and its multiplication by the counterfactual share are not questioned here.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with the end test made strict in 'CEA point estimate'!B40:BN40 and 'CEA with counterfactuals'!B44:BN44: 'CEA point estimate'!Y40 97262.2361 -> 0, B49 (discounted costs) 1896955.691 -> 1859011.604 (-2%), B51 111.8522373 -> 114.1352413 (+2.04%), B52 98.10443017 -> 96.14208437 (-2%); 'CEA with counterfactuals'!B55 1896955.691 -> 1859011.604, B57 49.69088688 -> 50.70512225 (+2.04%), B58 220.8292242 -> 216.4120608 (-2%). Zero-horizon check as the workbook stands: 'CEA point estimate'!B13 = 0 gives B46 = B47 = B48 = 0 while E40 stays 57309.55681 (F40 58845.45294 -> 0). In the CEA tab the row is at present read by no cell (see the filed finding cea-b46-outputs-not-discounted), so the change there moves nothing today."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
