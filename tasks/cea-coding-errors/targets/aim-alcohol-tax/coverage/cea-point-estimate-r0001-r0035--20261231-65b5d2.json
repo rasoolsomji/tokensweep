@@ -1,0 +1,73 @@
+{
+  "unit": "cea-point-estimate-r0001-r0035",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "All 34 rows of the unit, in order. For each formula row (B4, B8, B11, B18, B20, B21, B24, B28, B30, B31, B32, B33, B34) I said what the label claims and in what unit, read the formula, and followed every reference with trace.py; the 32 label cells in column A that read CEA!A2:A35 each read the same row. Chain from the tax to the results: B18 is the average excise rate from 'Africa excise taxes'!E20 (percent, divided by 100 once); B20 multiplies it by the 50% increase to give the price rise (18.4%); B21 applies the elasticity once to consumption per person; B31 and B34 apply the same proportional fall in consumption (9.18%) once each, to the country's annual DALYs and to the economic cost (share of GDP from 'Economic impacts'!B52, already a fraction, times GDP). Consumption B15 cancels out of both. B28: checked against DALYs!D50:D51 and 'Economic impacts'!B53:B54, which each sum to 1, and recomputed (7 x 0.284 + 22 x 0.716 = 17.74). Typed inputs: each compared with its description, with the same row of the CEA tab (compare.py, 34 pairs: only row 29 differs) and of 'CEA with counterfactuals' (31 pairs: rows 10, 11 and 28 differ, all on file already); descriptions compared with CEA!F2:F35 (identical). whence.py on B2:B35: B9 = 0.5 matches the cited pesticide model (Scenarios!D9, from 'Pesticide suicide (Nepal+India)'!E17), B35 = 2.8 is the cited 'Moral weights'!B18 (2.844535114) rounded as the description says. For every cell of the unit I listed what reads it: every input reaches the timeline. Downstream: read rows 38 to 52 of the point estimate, rows 1 to 65 of the CEA tab and rows 1 to 58 of the counterfactuals tab, compared the three timelines formula by formula, counted the non-zero cells of the cost and benefit rows, and measured with recalc.py (central values put into CEA column E; zero time horizon; a revised DALYs row). After my own pass I read the handoffs in the two coverage records on file (unit.py --leads shows none for these rows because their cells fields name several cells) and tested the ones that touch these rows.",
+  "not_checked": "The typed inputs whose sources are web pages or reports outside the repository (B7 cost of regulation per person, B15 consumption, B23 population, B25 and B27 growth rates, B26 income per person, B22 probability of success, B14 counterfactual share, B10 and B13 timings) could only be checked against their descriptions and the other two tabs, not against the sources. I did not audit the DALYs, Economic impacts or Africa excise taxes tabs beyond the cells my rows read, nor rows 5 to 8 of 'CEA with counterfactuals'. I did not review the filed finding economic-impacts-b53-shares-include-excluded-mortality, which moves B28: I knew of it before examining the row, so I cannot call it an independent find.",
+  "findings": [
+    "cea-point-estimate-b29-total-dalys-typed",
+    "cea-c38-year-row-not-rounded",
+    "cea-point-estimate-b40-government-cost-extra-year"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA point estimate!B20",
+      "suspicion": "The price rise is the excise rate times the tax increase, which is right only if the rate is a share of the final price and the whole tax is passed on; if the rates were shares of the price before tax the rise would be 0.5t/(1+t) = 13.4%, not 18.4%.",
+      "why_dismissed": "The title of the Africa excise taxes tab says the rates are 'percent of total price', under which the formula is exact, and full pass-through is a modelling choice. Two typed rates of 125 on that tab sit badly with that title; left as a handoff."
+    },
+    {
+      "cells": "CEA point estimate!B28",
+      "suspicion": "Mechanical lead and a handoff: the 15 years for delayed benefits is typed inside the formula, and the health and economic shares are averaged with equal weight although health is about three quarters of the benefit.",
+      "why_dismissed": "The description says the cell is an average of the two pairs of shares; the equal weights and the 15 years are judgements, the same in CEA!B28 and E28. Nothing in the workbook states another figure for either."
+    },
+    {
+      "cells": "CEA point estimate!B35",
+      "suspicion": "Handoffs from two earlier audits: the notes on the health benefit rows (A42 here) say a DALY is worth 'three times per capita income' while B35 is 2.8.",
+      "why_dismissed": "B35 agrees with its own description (2.8), with the other two tabs, with the notes on the cost per DALY rows, and with the cited workbook ('Moral weights'!B18 = 2.844535114). The 'three times' is a rounding in the wording of a note; no number depends on it, and I judged it imprecise wording, not a label that misleads."
+    },
+    {
+      "cells": "CEA point estimate!B11",
+      "suspicion": "Mechanical lead: 0.5 typed in the formula; the result 3.5 is shown as 4.",
+      "why_dismissed": "The description says costs start half way to the introduction of the regulation. Row 40 rounds it to year 4 (the counterfactuals tab's 8 gives 4 as well)."
+    },
+    {
+      "cells": "CEA point estimate!B24",
+      "suspicion": "Mechanical lead: 46 typed in the formula; B30 then multiplies by B24/B23, which is 1/46 again.",
+      "why_dismissed": "The description says the country is the average of 46 countries; the DALY share and the population use the same divisor, as they should."
+    },
+    {
+      "cells": "CEA point estimate!B27",
+      "suspicion": "One 'country growth rate' (2.6%) grows both income per person (row 42, the value of a DALY) and GDP (row 43), while population growth (B25) is applied only to government costs (row 40) and not to DALYs or GDP.",
+      "why_dismissed": "The source is not in the repository and the label does not say per person or total, so the workbook cannot show which was meant; with DALYs held flat, growing their value at the total rate is close to growing DALYs with population and income per person at the difference. A modelling choice, the same in all three tabs."
+    },
+    {
+      "cells": "CEA point estimate!B4",
+      "suspicion": "The description says the reduced cost is 'roughly aligned with point at which policy is introduced' (year 7), but row 39 switches to it after the stopping point (year 5).",
+      "why_dismissed": "The description says 'roughly', the note on A39 describes the switch at the stopping point, and all three tabs agree."
+    },
+    {
+      "cells": "CEA point estimate!B8",
+      "suspicion": "Row 40 reads it as $B8, without the $ on the row that every other reference in the formula has.",
+      "why_dismissed": "The formula is only filled across row 40, so the reference cannot slide; no number can change."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Africa excise taxes!C19:D19",
+      "note": "Zambia's wine and spirits rates are typed as 125 under a title that says the rates are 'percent of total price'; a tax cannot be more than 100% of a price that includes it. Either these two are rates on the price before tax (as the others may then be too, which would change what 'CEA point estimate'!B20 should compute) or they are mistyped. Bird and Wallace (2010) is not in sources/, so I could not check. With the two cells at 25 instead, E20 falls from 36.7 to 32.8."
+    },
+    {
+      "cells": "CEA point estimate!C39:BN39",
+      "note": "After the stopping point the reduced charity cost is multiplied by the counterfactual share (B14 = 0.8) as well as by the probability of success, so 20% of the charity's own later costs are not counted; the description of row 6 only says these costs are 'incurred probabilistically'. The same in all three tabs and in aim-lead-paint, so I took it as the template's choice and did not file it. On the earlier handoff for this row (ROUND wrapped round the comparisons): with the whole-number inputs of this tab the row gives years 2 to 5 at full cost and 6 to 10 reduced, as described."
+    },
+    {
+      "cells": "CEA with counterfactuals!B6",
+      "note": "Not examined in this audit: the formula holds six typed constants (27, 16, 30, 1.39, 1.26, 0.8) and divides by 100000, and its description cites two GiveWell workbooks that are in sources/. Worth a whence.py check by whoever audits rows 1 to 39 of that tab."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) Two of the three findings are in rows outside the unit (CEA!C38:BN38 and row 40 of the point estimate with its counterparts); I reached them by following what reads rows 8 to 13 and 28, could demonstrate both, and filed them under my unit id; whoever audits those units will meet them again. (2) The government cost finding repeats in this workbook a finding filed for aim-lead-paint that has no review yet; I filed it here at the same medium confidence and said in the record that it is not an independent discovery. (3) The typed DALY total had been dismissed by an earlier audit under the 0.1% rule; I read that rule as being about a value against its source, and filed the missing link as a latent hardcoded-value. TASK.md could say whether a typed copy that equals the linked cell after rounding is to be filed when the neighbouring tab links it. (4) For the CEA tab finding I used 'latent' because nothing moves on the stored draw, and gave the effect at the central values; the earlier findings on that tab are sized on CEA!B51. No reviews were written in this cycle. Tools: when a cell holding NORMINV(rand(), ...) is overridden with --set, recalc.py still prints that the same cell 'could not be recomputed and kept their stored values', although the override takes effect (the dependants show it); the note should leave out cells that were set. unit.py --leads showed no handoffs for these rows although two coverage records name 'CEA point estimate'!B28 and A42 in multi-cell entries.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
