@@ -1,0 +1,63 @@
+{
+  "unit": "deaths-at-older-age-groups-r0001-r0046",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every reference. Rows 4 to 9: each reads the 'CEA Main' row its label names (17, 18, 11, 12, 19, 20) in its own column. Rows 12, 24, 36: read the adjusted totals D63, F63, H63 for their own age band, times the column's mortality adjustment. Rows 13, 25, 37: read C87, D87, E87 for their own band. Rows 14 to 19 and the two parallel blocks: recomputed by hand and compared formula by formula across the three bands and with the under-5 chain in 'CEA Main' rows 10 to 30 (same efficacy adjustments once each, same back-out of the unvaccinated probability, indirect deaths once, cohort and effect from 'CEA Main' rows 7 and 26). Moral weights in rows 20, 32, 44 read 'Moral weights'!B3, B4, B5, the rows for 5-14, 15-49 and 50-74. Row 46 sums the three bands and is read by 'CEA Main'!B34:C34; 'CEA Main'!C88 reads B48:C48. Followed the unit's references down into rows 51 to 87 and checked them cell by cell although they are outside the unit: each disease row reads its own row of 'Probability of death' (5, 7, 8, 9, 10, 11, 12, 13, 14, 17) and its own age column (H to K); each adjusted column multiplies the raw column to its left; the vaccine rows 67 to 72 add the right diseases; each share divides by the total of its own age block; the efficacies in B79:B84 read the right vaccine rows of 'Vaccine efficacy and deaths amo' (47, 48, 49, 51, 46, 50, in the same vaccine order as the shares); and the three SUMPRODUCTs in row 87 pair efficacy and share columns of the same band. Compared the layout with the 2021 model (sources/1VGE6PqqxZ), the 2023 New Incentives tab (sources/1OnKTKE8x2) and the April 2024 New Incentives model (sources/11WUg59i_k), and with the same block in givewell-sms-reminders. whence.py on B3: the 0.5% discount rate is the New Incentives value. The typed 0.5, 0.2 and 0.1 in rows 15, 27 and 39 match their notes. Then git pull, unit.py --leads (no leads, no filed findings on these rows) and pick.py --existing on the cells filed.",
+  "not_checked": "The typed adjustments in rows 51, 75 and 76 and the typed probabilities of death in 'Probability of death' (outside the unit; read for orientation only). The filed finding on C83 was not re-examined. No typed figure in this unit cites a source workbook other than the discount rate.",
+  "findings": [
+    "deaths-at-older-age-groups-b18-omits-mortality-ratio"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Deaths at older age groups!B16:C16",
+      "suspicion": "The probability of death among the unvaccinated is backed out with the efficacy already reduced for waning (row 13 reads row 87), where the 2021 model and the 2023 New Incentives tab backed it out with the full efficacy and applied the waning afterwards.",
+      "why_dismissed": "A change of method, stated in the labels of rows 12 and 13 and consistent across the three bands: the people aged 5 to 14 in the IHME data who were vaccinated have the waned protection. The other adjustment (lower probability of death in future) is a common factor, so its position does not matter. Not a mechanical slip."
+    },
+    {
+      "cells": "Deaths at older age groups!B19:C19, Deaths at older age groups!B31:C31, Deaths at older age groups!B43:C43",
+      "suspicion": "The discount exponents are average(5,15), average(15,50) and average(50,75), where the 2021 model and the 2023 New Incentives tab had average(5,14), average(15,49) and average(50,74).",
+      "why_dismissed": "Deliberate: the April 2024 New Incentives model describes the same figure as average years to a death among 5-15-year-olds, and the bands run to the 15th, 50th and 75th birthday."
+    },
+    {
+      "cells": "Deaths at older age groups!C29, Deaths at older age groups!C41, Deaths at older age groups!C14, Deaths at older age groups!C26, Deaths at older age groups!C38",
+      "suspicion": "Column C reads column B's inputs ($B$9, $B$6, $B$7), while C17 reads $C$9; mechanical lead that C6 and C7 are read by nothing.",
+      "why_dismissed": "'CEA Main'!C11, C12 and C20 are themselves =$B$11, =$B12 and =$B$20, so the two columns can never differ in these inputs. Untidy anchoring, no number can change."
+    },
+    {
+      "cells": "Deaths at older age groups!B15:C15, Deaths at older age groups!B39:C39",
+      "suspicion": "Row 15 reads 'CEA Main'!B$17 directly while rows 27 and 39 read B4, and C39 reads $B39 where rows 15 and 27 read their own column.",
+      "why_dismissed": "B4:C4 are 'CEA Main'!B17:C17 and C17 is =$B17, so all four routes give the same figure."
+    },
+    {
+      "cells": "Deaths at older age groups!B5:C5",
+      "suspicion": "Mechanical lead: the under-5 probability of death in row 5 is read by nothing.",
+      "why_dismissed": "A displayed input carried over from the main tab for reference; the older-age blocks use their own probabilities. No formula should read it."
+    },
+    {
+      "cells": "Deaths at older age groups!B9:C9",
+      "suspicion": "Mechanical lead: row 9 ('Indirect deaths averted for every direct death averted') reads 'CEA Main' row 20, labelled 'Adjustment for all-cause mortality effect'.",
+      "why_dismissed": "The same quantity under two names: the description on 'CEA Main'!D20 says 0.75 deaths from other causes are averted for every death averted from vaccine-preventable disease, and both tabs apply it as (1 + 0.75)."
+    },
+    {
+      "cells": "Deaths at older age groups!B87",
+      "suspicion": "Handoff left by another agent: a typed value in a row of formulas.",
+      "why_dismissed": "Tested although it is outside the unit. The typed 0.651362203 equals SUMPRODUCT(B79:B84,F67:F72) recomputed by hand (0.65137), and trace.py shows nothing reads it; rows 13, 25 and 37 read C87:E87 only. A stored display value, harmless."
+    },
+    {
+      "cells": "Moral weights!A3:A5",
+      "suspicion": "The labels read 'an individual under 5-14', 'under 15-49', 'under 50-74'.",
+      "why_dismissed": "A wording slip ('under' left in when the label was copied from the under-5 row); the values 134, 104 and 42 are the ones each band needs. Spelling-level, not filed."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Probability of death!E6",
+      "note": "Seen while following row 54 of 'Deaths at older age groups', not audited: the share of lower respiratory infection deaths due to HiB is a typed 0%, so HiB pneumonia contributes nothing at any age and the HiB vaccine's weight rests on meningitis alone (0.15% of under-5 deaths). The row cites the etiology workbook (sources/1t6DjhT83o); whoever audits that tab should check the 0 against it."
+    }
+  ],
+  "feedback": "The sister target givewell-sms-reminders has the same construction as the finding filed here ('CEA - Main' rows 76, 90 and 104 leave out the ratio in row 58). I did not audit that target and have not filed it there; a maintainer may want one record or two. The picker described this unit as rows 1 to 46, but every figure those rows use is built in rows 51 to 87 of the same tab, which belong to the next unit; I checked them because the unit cannot be judged without them, and the next auditor will repeat that work.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

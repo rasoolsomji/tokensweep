@@ -1,0 +1,90 @@
+{
+  "id": "deaths-at-older-age-groups-b18-omits-mortality-ratio",
+  "snapshot": "2b1cfde27e35",
+  "unit": "deaths-at-older-age-groups-r0001-r0046",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Deaths at older age groups!B18:C18",
+    "Deaths at older age groups!B30:C30",
+    "Deaths at older age groups!B42:C42"
+  ],
+  "claim": "The deaths averted in the three older age bands (rows 18, 30 and 42 of 'Deaths at older age groups') leave out the input 'Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease' ('CEA Main'!B29:C29) that the under-5 deaths in 'CEA Main'!B30:C30 multiply by, so that input reaches only the under-5 deaths although the older bands rest on the same incidence-based efficacy.",
+  "evidence": [
+    {
+      "cell": "CEA Main!A29",
+      "value": "Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease"
+    },
+    {
+      "cell": "CEA Main!B29",
+      "value": 1
+    },
+    {
+      "cell": "CEA Main!C29",
+      "formula": "=$B29"
+    },
+    {
+      "cell": "CEA Main!B30",
+      "formula": "=B7*B26*B13*B21*B29"
+    },
+    {
+      "cell": "Deaths at older age groups!A18",
+      "value": "Deaths averted in cohort"
+    },
+    {
+      "cell": "Deaths at older age groups!B18",
+      "formula": "='CEA Main'!B$7*'CEA Main'!B$26*B14*B17"
+    },
+    {
+      "cell": "Deaths at older age groups!B30",
+      "formula": "='CEA Main'!B$7*'CEA Main'!B$26*B29*B26"
+    },
+    {
+      "cell": "Deaths at older age groups!B42",
+      "formula": "='CEA Main'!B$7*'CEA Main'!B$26*B41*B38"
+    },
+    {
+      "cell": "Deaths at older age groups!B17",
+      "formula": "=B16*(1+$B$9)"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!E59",
+      "value": "Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!I60",
+      "formula": "=I$38*I55*I58*$H59"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!I50",
+      "formula": "=I38*I45*I48*$H49"
+    }
+  ],
+  "expected": "Rows 18, 30 and 42 should multiply by 'CEA Main'!B$29 as 'CEA Main'!B30 does, so that the ratio of mortality reduction to incidence reduction applies to deaths averted at every age.",
+  "proposed_fix": [
+    {
+      "cell": "Deaths at older age groups!B18:C18",
+      "formula": "='CEA Main'!B$7*'CEA Main'!B$26*B14*B17*'CEA Main'!B$29"
+    },
+    {
+      "cell": "Deaths at older age groups!B30:C30",
+      "formula": "='CEA Main'!B$7*'CEA Main'!B$26*B29*B26*'CEA Main'!B$29"
+    },
+    {
+      "cell": "Deaths at older age groups!B42:C42",
+      "formula": "='CEA Main'!B$7*'CEA Main'!B$26*B41*B38*'CEA Main'!B$29"
+    }
+  ],
+  "explanation": "'CEA Main' row 29 is an input, typed as 100%, whose note says the model's vaccine efficacy comes from effects on the incidence of vaccine-preventable disease and that a value below 100% means mortality falls by less than incidence. The under-5 deaths use it: 'CEA Main'!B30 is cohort x increase in vaccination x efficacy x probability of death x B29. The older age bands are built from the same pieces. Each band's deaths averted (rows 18, 30, 42) is the same cohort ('CEA Main'!B$7) x the same increase in vaccination ('CEA Main'!B$26) x an efficacy (row 14, 26 or 38) x a probability of death (row 17, 29 or 41), and the efficacy comes from the same incidence-based meta-analyses (rows 79 to 84 read the efficacy column of 'Vaccine efficacy and deaths amo'). But none of the three multiplies by the ratio. So if the authors lowered the ratio, as its note contemplates, deaths averted under 5 would fall and deaths averted from age 5 to 74 would not. The model this tab's layout follows shows the intended form. In GiveWell's April 2024 New Incentives model (sources/11WUg59i_k), each age band has the same sequence of rows as here (probability of death, share vaccinated, efficacy, probability among the unvaccinated, the same including indirect mortalities, deaths averted, discounted deaths), and between the last two it carries the row 'Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence' in every band: the 5-14 deaths are =I$38*I55*I58*$H59, built exactly like the under-5 deaths =I38*I45*I48*$H49. This tab has every row of that block except the ratio. What I checked to rule out an innocent explanation: there is no note on rows 18, 30 or 42 and no row in the tab that mentions the ratio; nothing else in the workbook reads 'CEA Main'!B29:C29 (only B30:C30). Against the finding: the 2021 version of this model (sources/1VGE6PqqxZ) and the sister SMS reminders model have the same omission, so it is an old construction and not a slip introduced here, which is why the confidence is medium and not high. I read that as the ratio never having been carried into the older-age block, not as a decision that incidence-based efficacy needs the correction under 5 but not above it; the New Incentives model, which is the source of the input and its note, applies it throughout. The rest of rows 1 to 46 is consistent with 'CEA Main' and with the New Incentives layout. Nothing changes today because the ratio is 1.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (rows 18, 30 and 42 multiplied by 'CEA Main'!B$29): 'Deaths at older age groups'!B46 4.601127025 and C46 27.20588776 unchanged, 'CEA Main'!C68 9.264793619 and C88 4461.8954 unchanged. With 'CEA Main'!B29 = 0.8 and the workbook as it stands: 'CEA Main'!B30 0.1772995432 -> 0.1418396346 and C30 1.04834999 -> 0.8386799923 (-20%), while 'Deaths at older age groups'!B18, C18, B30, C30, B42, C42, B46 and C46 do not move; 'CEA Main'!C68 9.264793619 -> 7.974308837, C88 4461.8954 -> 5340.206244, C77 11.98477005 -> 10.44165687. Same input with the correction: the six older-age cells and B46:C46 fall 20% (C46 27.20588776 -> 21.76471021), 'CEA Main'!C68 -> 7.685605698 (3.6% below the uncorrected 7.974308837), C88 -> 5644.342931 (5.7% above the uncorrected figure), C77 -> 10.09643651."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
