@@ -1,0 +1,64 @@
+{
+  "unit": "wo-5-nigeria-cea-r0001-r0049",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Compared rows 1 to 49 of this tab with the main Nigeria CEA tab cell by cell with compare.py (784 pairs, none differ), and rows 14 to 24 and 48 with the Sierra Leone and Guinea tabs and their 'wo <5' variants. Row 16: the typed population equals the pasted 2021 figure for Nigeria ('Other data tables'!D169). Row 17: recomputed the average of the pasted growth rates for Nigeria, Guinea and Sierra Leone over seven year windows by script; the formula's window is 2022 to 2052 (31 rows), and only 2022 to 2051 (30 rows) reproduces the Sierra Leone tabs' typed 0.0161566. Rows 18 and 19: compared value, bounds, formula constant and source link across the six tabs. Rows 21 and 22: traced each term with trace.py (B47 cost discount rate, B168 impact discount rate, B8, B17, B19, B20) and what reads them. Rows 30 to 43: recomputed by hand; checked the period 1 formula algebraically against a year-by-year sum (years 0 to 10 with the template's (1-r)^(year-1) weights) and the period 2 formula as years 11 to 16. Row 48: compared the country-specific bounds across tabs. Followed the unit's results down to B137 and into Training timelines rows 7 to 11, which read rows 26, 27, 31 and 36 of the Nigeria tab. Measured the growth-window correction and the timeline's dead branch with recalc.py. Then pulled, ran unit.py --leads and pick.py --existing on every cell filed.",
+  "not_checked": "The typed rural share (0.46), the 2012 share inside B19 (0.56) and the 40,000,000 women of reproductive age in E48 against their sources, none of which is in the repository. The judgement inputs (probability of success, timing, 2% coverage, 100 participants per 1,000, DALY rate change) beyond their descriptions. Columns D to L (the simulation's distributions) beyond reading them. The two other handoffs for this workbook's Training timelines tab (attrition counting the current year's trainees) and the rest of that tab beyond rows 7 to 11.",
+  "findings": [
+    "wo-5-nigeria-cea-b17-growth-average-takes-31-years",
+    "wo-5-nigeria-cea-o18-rural-source-link-is-sierra-leone",
+    "training-timelines-b10-reads-sierra-leone-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "wo <5 Nigeria CEA!B19, Nigeria CEA!B19",
+      "suspicion": "Earlier handoff: the 2012 rural share typed inside =(B18-0.56)/10 equals Sierra Leone's 2022 share (0.56) and the source link beside row 18 is Sierra Leone's page, so the 0.56 may be a leftover of the tab this one was copied from.",
+      "why_dismissed": "Not settled, so not filed. The link is demonstrably Sierra Leone's (filed as wo-5-nigeria-cea-o18-rural-source-link-is-sierra-leone). The constant cannot be checked: the World Bank series is not in the repository, and no tab holds a 2012 rural share for any country. What the workbook shows: the Sierra Leone tabs have no such formula (a typed -0.0045), the Guinea tabs' constant is 0.66 with Guinea's own link, and Nigeria's value in B18 (0.46) was changed from Sierra Leone's, so the row was edited for Nigeria. If the 0.56 were one point too high, B19 would be -0.9% instead of -1.0%. A person with the World Bank page can settle it in a minute."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!B32:B33",
+      "suspicion": "The period 1 reach formulas end with (1-rate)^(B26-1), which with B26 = 0 multiplies by (1-rate)^-1, a factor above 1.",
+      "why_dismissed": "It is the template's convention that year 1 has weight 1 and year y has (1-rate)^(y-1); impact here starts in year 0, so year 0 has weight (1-rate)^-1. The closed form equals the year-by-year sum for years 0 to 10 with those weights."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!B12",
+      "suspicion": "Mechanical lead: nothing reads B12, and its formula 1-(1-B10)*(1-B8)^B11 gives the probability of success (0.9) under a label about change happening anyway.",
+      "why_dismissed": "An 'in case useful' template row that nothing reads; with B8 = 0 it reduces to B10. Not model-specific and no result depends on it."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!H48",
+      "suspicion": "H48 is a typed 187.4402581, the same number E48 computes from 40000000/B16*1000.",
+      "why_dismissed": "Column H is a parameter of the simulation's PERT distribution; a pasted copy of the bound beside it reaches no column B result. Would drift if the population changed, but only in the unused uncertainty columns."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!J29",
+      "suspicion": "The unit tag on '% of rural population covered at scale' says 'People'.",
+      "why_dismissed": "An imprecise unit tag; the value is a share and row 30 uses it as one."
+    },
+    {
+      "cells": "Training timelines!B9:DU10, Training timelines!B15:DU16",
+      "suspicion": "Nigeria's and Guinea's timeline formulas take the year from row 2, Sierra Leone's year row, not from their own rows 8 and 14; and the test B$2=\"ongoing\" compares a year number with text, so its branch is never taken.",
+      "why_dismissed": "The three year rows are identical (1 to 124), so the year is the same. The dead 'ongoing' test falls through to a branch that gives the same result (a number compared with the text 'ongoing' in row 36 counts as below it in Google Sheets). Neither can change a number; mentioned in the finding on B10 only in passing."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!B16",
+      "suspicion": "The population is typed here, while the main Sierra Leone tab looks it up from the pasted table.",
+      "why_dismissed": "The typed 213,401,328 equals the pasted 2021 figure for Nigeria; the README notes that the 'wo <5' tabs keep their own copies of entered values."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Training timelines!C10:DU10",
+      "note": "Untested here, left by an earlier audit and still open: the attrition row multiplies the attrition rate by the running sum of facilitators trained including the current year's (SUM($B9:C9) in C10), so attrition in year 2 is charged on year 2's own trainees. C10 is 9.349 = (31.16 + 31.16) x 0.15."
+    },
+    {
+      "cells": "Sierra Leone CEA!B19, wo <5 Sierra Leone CEA!B19",
+      "note": "The Sierra Leone growth rate is a typed 0.0161566 where the other four tabs have a formula on the pasted table. It equals the 2022 to 2051 average today (see finding wo-5-nigeria-cea-b17-growth-average-takes-31-years), so nothing is wrong now, but it will not follow the table."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: I filed the Training timelines!B10 slip although its wrong range sits in a branch that no allowed input reaches (impact none), because the cell is a demonstrable leftover of the Sierra Leone block; drop it if an unreachable branch counts as untidy. pick.py --existing lists a finding's own untracked file as 'already filed', which is confusing when a cycle is resumed after an interruption: it cannot tell the helper's own unsubmitted records from other agents'. compare.py prints every pair, not only the differing ones, unless the output is filtered; a --diff-only flag would help for wide ranges.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
