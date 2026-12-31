@@ -1,0 +1,75 @@
+{
+  "unit": "vouchers-r0088-r0136",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "Read rows 1 to 87 of the Vouchers tab for the units of what the unit reads, then every row of the unit. Rows 88 and 89: recomputed by hand (1.25; 498.07 x 0.85 x 1.25). Rows 92 to 98: traced B92 to its import and to the 'Vouchers costs' tab its note names, read that tab's rows 1 to 24 formula by formula, and listed what reads B92, B95, B97 and B98 with trace.py. Rows 100 to 110: checked that the four probabilities sum to 1 by construction and that each fraction is paired with its own scenario in both SUMPRODUCTs. Rows 113 and 114: ran whence.py on the typed numbers and compared the value with the cell its note cites (2023 analysis, 'Value of counterfactual spendin'!B16) and with the 2020 analysis the numbers match. Rows 117 to 123: worked out the units of every term, recomputed each cell by hand, rewrote the block on each of the two consistent bases with recalc.py, and compared the block formula by formula with rows 120 to 126 of the DSW tab in givewell-water-quality-2025 and rows 137 to 140 of the 2022 model in sources/1dxRfhPnTB. Rows 124 and 125: compared the typed 33.5 with the cited GiveDirectly cell (0.00335453 per dollar) and with B59. Rows 128 to 131: checked each numerator against its block's total row (14, 27, 37, 50) and that the four shares sum to 1. Rows 134 to 136: recomputed by hand. Readers: searched snapshot/cells for every formula in another tab that reads the Vouchers tab ('Vouchers locations'!P3, P6:P9 and P13, 'Vouchers costs'!B9) and checked each lands on the row its label names. Then git pull, unit.py --leads (none) and pick.py --existing on eight ranges (nothing filed).",
+  "not_checked": "The value behind the import in B92, since the workbook it comes from is not public (I compared it only with this workbook's own costs tab). The judgement inputs in rows 100 to 102, 106, 107 and 109 beyond their notes. The cost inputs of 'Vouchers costs' above row 17 beyond reading their formulas: that tab belongs to the unit vouchers-costs-r0001-r0035.",
+  "findings": [
+    "vouchers-b117-funging-mixes-cost-bases",
+    "vouchers-b119-releases-upstream-spending",
+    "vouchers-costs-b24-government-cost-per-household",
+    "vouchers-b92-imports-instead-of-costs-tab",
+    "vouchers-b113-value-predates-cited-analysis"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vouchers!B124",
+      "suspicion": "The benchmark of 33.5 is typed a second time here although B59 holds it, so the two could drift.",
+      "why_dismissed": "Both are visible, labelled input cells carrying the same note, and the target's README records it. The cited cell gives 33.545, so 33.5 is that figure rounded (0.14%), which the task excludes. Not filed; a link =B59 would be tidier."
+    },
+    {
+      "cells": "Vouchers!B95",
+      "suspicion": "The typed input 'How much of government spending is upstream of NGO' is read by nothing, and B98 takes all of B92 as downstream.",
+      "why_dismissed": "It is 0 today, so B98 = B92 is right as it stands, and the workbook does not say how an upstream government share should enter rows 108 and 119, so I could not name what the cells should contain. Mentioned in vouchers-b119-releases-upstream-spending. The DSW tab of the water quality model has the same unread row."
+    },
+    {
+      "cells": "Vouchers!B134:B136",
+      "suspicion": "Cost per life saved divides the NGO's cost by deaths averted before the 15% downside adjustment, the excluded effects and funging, and leaves out the government's cost.",
+      "why_dismissed": "The three rows do what their labels say (cost per 100,000 covered over lives saved per 100,000 covered), and nothing in the workbook says the adjustments were meant to apply. For information: with the downside factor in B81 applied to deaths, B136 would be 3,374 instead of 2,868. A modelling choice, not a slip I can show."
+    },
+    {
+      "cells": "Vouchers!B128:B131",
+      "suspicion": "The shares of cost-effectiveness are taken before the adjustments and funging, so they are not shares of B125.",
+      "why_dismissed": "The adjustments in rows 81 and 88 multiply all four outcomes alike, so the shares are unchanged by them; funging is not attributed to outcomes anywhere. The four shares sum to 1 and 'Vouchers locations'!P6:P9 read them in the right order."
+    },
+    {
+      "cells": "Vouchers!B110, Vouchers!B98",
+      "suspicion": "Mechanical leads: calculated numbers that nothing reads.",
+      "why_dismissed": "B110 is a display total of the fraction of the programme that would still happen. B98 being unread is the symptom of the slip filed as vouchers-b119-releases-upstream-spending."
+    },
+    {
+      "cells": "Vouchers!B96, Vouchers!B98",
+      "suspicion": "Mechanical leads: direct references whose row labels do not match.",
+      "why_dismissed": "Deliberate: the NGO's cost per person is the upstream expenditure and the government's cost the downstream one."
+    },
+    {
+      "cells": "Vouchers!B114",
+      "suspicion": "The 1.2 typed in the formula.",
+      "why_dismissed": "The note on A114 states it: other funders are assumed 20% more effective than government spending, a subjective guess."
+    },
+    {
+      "cells": "Vouchers costs!B17",
+      "suspicion": "The household size of 4.7 is typed here and again in Vouchers!B3, which 'Vouchers costs'!B9 reads.",
+      "why_dismissed": "Equal today and labelled 'Standard GW input'; outside my unit. Left as a handoff."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vouchers costs!B24",
+      "note": "Filed from my unit as vouchers-costs-b24-government-cost-per-household (the government cost is per household, not per person) and vouchers-b92-imports-instead-of-costs-tab (Vouchers!B92 imports the figure from another workbook and this cell is read by nothing). Whoever audits vouchers-costs-r0001-r0035 should review those findings, not refile them."
+    },
+    {
+      "cells": "Vouchers costs!B17, Vouchers!B3",
+      "note": "Household size is typed in both cells (4.7); 'Vouchers costs'!B9 reads Vouchers!B3 while rows 18 and 19 read B17. A change to one would leave the other behind. Not tested."
+    },
+    {
+      "cells": "Vouchers costs!B9",
+      "note": "Seen, not audited: eligible households per clinic is built from Kenya's population and clinic count times a guessed 60% share of households with under-5s, and row 11 divides the monthly clinic cost by households that redeem. Whether the 60% and the household size in Vouchers!B3 fit the under-5s per household computed in 'Vouchers U5s per HH' is for the auditor of that tab."
+    }
+  ],
+  "feedback": "Two of the five findings (the mixed cost basis and the upstream term in row 119) are the same slips as dsw-b120-funging-mixes-cost-bases and dsw-b122-releases-upstream-spending in givewell-water-quality-2025, which shares this layout. I filed them here with this workbook's cells and figures because they are this workbook's own cells and the first changes its headline result; if maintainers prefer one record per shared template, they can be linked to those. The target's README lists the import in Vouchers!B92 and the unread 'Vouchers costs'!B24 under 'Things to know' without comment; that pair is two of my findings, and the README's neutral wording could lead an auditor to pass over it. pick.py --existing and unit.py --leads only match on a finding's own cells, so they cannot tell an auditor that a sister target has the same block on file; a cross-target hint for tabs that share a layout would have saved the comparison by hand.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

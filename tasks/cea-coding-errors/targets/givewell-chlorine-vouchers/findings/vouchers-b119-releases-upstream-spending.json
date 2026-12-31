@@ -1,0 +1,77 @@
+{
+  "id": "vouchers-b119-releases-upstream-spending",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-r0088-r0136",
+  "category": "wrong-reference",
+  "cells": [
+    "Vouchers!B119"
+  ],
+  "claim": "B119, the scenario in which other actors' upstream costs stay the same and downstream costs shrink with the programme, values the saving on the upstream spending that the scenario holds fixed (B97) where the downstream spending that shrinks (B98, read by nothing) belongs; with no other upstream funder the scenario means no programme, yet it is credited with 0 where the identical 'programme would not exist' scenario in B120 is credited with 34.73.",
+  "evidence": [
+    {
+      "cell": "Vouchers!A119",
+      "value": "Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"
+    },
+    {
+      "cell": "Vouchers!B119",
+      "formula": "=(B89*B108)+((B97*B113*10000)*(1-B108))"
+    },
+    {
+      "cell": "Vouchers!B108",
+      "formula": "=B97/(B96+B97)"
+    },
+    {
+      "cell": "Vouchers!B97",
+      "value": 0
+    },
+    {
+      "cell": "Vouchers!A98",
+      "value": "Expenditure causally downstream of our donation"
+    },
+    {
+      "cell": "Vouchers!B98",
+      "formula": "=B92"
+    },
+    {
+      "cell": "Vouchers!B98",
+      "value": 0.593769419
+    },
+    {
+      "cell": "Vouchers!A120",
+      "value": "The program would not exist"
+    },
+    {
+      "cell": "Vouchers!B120",
+      "formula": "=(B89*B109)+B113*B92*10000"
+    },
+    {
+      "cell": "Vouchers!B119",
+      "value": 0
+    },
+    {
+      "cell": "Vouchers!B120",
+      "value": 34.7268293
+    },
+    {
+      "cell": "Vouchers!B102",
+      "value": 0
+    }
+  ],
+  "expected": "The second term of B119 should value the share (1 - B108) of the downstream spending in B98 at the government rate, as B120 does for the whole of it.",
+  "proposed_fix": [
+    {
+      "cell": "Vouchers!B119",
+      "formula": "=(B89*B108)+((B98*B113*10000)*(1-B108))"
+    }
+  ],
+  "explanation": "The label of rows 102, 108 and 119 describes one scenario: other actors' upstream costs stay the same, so a fraction B108 = B97/(B96+B97) of the programme survives, and downstream costs shrink in proportion. The value created without the NGO is then the surviving programme, B89*B108, plus the value of the downstream money that is freed, which is the fraction 1-B108 of the downstream expenditure. The downstream expenditure is row 98, the government's cost. B119 multiplies (1-B108) by B97 instead: the upstream spending of other donors, which by the scenario's own definition does not change and so frees nothing. trace.py shows what this leaves behind: B98, 'Expenditure causally downstream of our donation', is read by no cell. A consistency test shows it without any judgement about the inputs. With B97 = 0, as it is today, B108 is 0: nothing of the programme survives, which is exactly the fourth scenario, 'The program would not exist'. The two scenarios should therefore be worth the same. B120 gives 34.73 (the government's downstream costs are freed) and B119 gives 0. So moving probability from the fourth scenario to the third changes the result although the two describe the same world. Nothing moves today because the scenario's probability B102 is a typed 0; it is an input the authors label by scenario and could plausibly set. The proposed formula keeps the block's present cost basis; that basis is itself inconsistent, which is filed separately as vouchers-b117-funging-mixes-cost-bases, and on the corrected basis the term is B98/B54*B113*10000. The same formula is in the DSW tab of GiveWell's water quality model, where it is filed in the target givewell-water-quality-2025 as dsw-b122-releases-upstream-spending and confirmed; I noticed here that B98 is unread and that B119 reads B97, and then read that finding, so this is that slip found again in this workbook, with this workbook's cells and figures. Related and not filed: the typed input in B95, 'How much of government spending is upstream of NGO', is also read by nothing, and B98 takes all of B92 as downstream; it is 0 today.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: B102 is 0, so B119 has no weight in B121. recalc.py with Vouchers!B102 = 0.1 and the workbook as it stands: B103 0.98 -> 0.88, B119 stays 0, B121 42.92260032 -> 39.44991739, and the output cell B125 14.51572784 -> 14.61939002 (+0.714%), although with B97 = 0 the third and fourth scenarios are the same. Same input with B119 set to =(B89*B108)+((B98*B113*10000)*(1-B108)): B119 -> 34.7268293, equal to B120, and B121 and B125 are unchanged at 42.92260032 and 14.51572784, as they should be. With the cost basis of the block also corrected (the other finding) and B102 = 0.1: B125 is 14.76694579 with B97 in the formula against 14.68103514 with B98, the same 14.68103514 that the basis correction alone gives at B102 = 0."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

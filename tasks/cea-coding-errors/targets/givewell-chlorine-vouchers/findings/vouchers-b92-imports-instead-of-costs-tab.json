@@ -1,0 +1,65 @@
+{
+  "id": "vouchers-b92-imports-instead-of-costs-tab",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-r0088-r0136",
+  "category": "wrong-reference",
+  "cells": [
+    "Vouchers!B92"
+  ],
+  "claim": "B92, the government cost per person served, is imported from cell 'Costs!B24' of another workbook, which is not public, although its note points to this workbook's own 'Vouchers costs' tab, where B24 computes the same figure and is read by nothing; the NGO's cost in B54 reads that tab directly, so a change to the cost inputs moves one cost and not the other.",
+  "evidence": [
+    {
+      "cell": "Vouchers!A92",
+      "value": "Government costs per person served (i.e., person's HH offered voucher)"
+    },
+    {
+      "cell": "Vouchers!B92",
+      "formula": "=IMPORTRANGE(\"https://docs.google.com/spreadsheets/d/1GrRKmhrDccxiIa1qufCle1x9ZA1APXbdIOZ0vTkZ04w/edit#gid=1343845774\",\"Costs!B24\")"
+    },
+    {
+      "cell": "Vouchers!B92",
+      "value": 0.593769419
+    },
+    {
+      "cell": "Vouchers costs!A24",
+      "value": "Annual govt. cost per person served (i.e., person's HH offered voucher)"
+    },
+    {
+      "cell": "Vouchers costs!B24",
+      "formula": "=B22+B23*B10"
+    },
+    {
+      "cell": "Vouchers costs!B24",
+      "value": 0.593769419
+    },
+    {
+      "cell": "Vouchers!B54",
+      "formula": "='Vouchers costs'!B20"
+    },
+    {
+      "cell": "Vouchers costs!B19",
+      "formula": "=B14*B10/B17"
+    },
+    {
+      "cell": "Vouchers costs!B10",
+      "formula": "=average(419/872,39.8%)"
+    }
+  ],
+  "expected": "B92 should read the government cost computed in this workbook, 'Vouchers costs'!B24, as B54 reads 'Vouchers costs'!B20.",
+  "proposed_fix": [
+    {
+      "cell": "Vouchers!B92",
+      "formula": "='Vouchers costs'!B24"
+    }
+  ],
+  "explanation": "The Vouchers tab takes two costs per person served. B54, the NGO's, is ='Vouchers costs'!B20. B92, the government's, is an IMPORTRANGE of 'Costs!B24' from the workbook 1GrRKmhr..., which cannot be opened. The note on A92 reads 'See \"Vouchers Costs\" sheet' and links to this workbook's own costs tab, range A24:B24, and that cell holds the same label and exactly the same value, 0.593769419, computed from this tab's inputs (=B22+B23*B10). trace.py shows 'Vouchers costs'!B24 is read by no cell. So the costs tab was brought into this workbook and the NGO's cost was pointed at it, but the government's cost was left pointing at the copy it came from. Both costs depend on the same input, the voucher redemption rate in 'Vouchers costs'!B10: it scales the NGO's water treatment cost in B19 and the government's in B24. As the workbook stands, changing it moves B54 and leaves B92 where it was, so the funging block (B98, B120) pairs a new NGO cost with an old government cost; and a reader who changes the government guesses in rows 22 and 23 of the costs tab, which the note sends them to, changes nothing at all. Innocent reading considered: that the import is deliberate, to keep this workbook in step with a master copy. The published workbook's own tab holds the full calculation, its note cites that tab and not the other workbook, and every other figure from the costs tab is read locally. The target's README mentions the import as a fact about the workbook; I have not found it filed. A second slip sits behind this cell and is filed separately as vouchers-costs-b24-government-cost-per-household: the figure is per household, not per person. The two are independent: this finding is about where B92 reads from, that one about the formula it should read.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: the stored import equals 'Vouchers costs'!B24 (0.593769419). recalc.py with Vouchers costs!B10 (voucher redemption rate) set to 0.6 and the workbook as it stands: Vouchers costs!B20 and Vouchers!B54 1.206627835 -> 1.519983122, Vouchers costs!B24 0.593769419 -> 0.7866666667, Vouchers!B92 unchanged at 0.593769419, B120 unchanged at 34.7268293, and the output cell B125 14.51572784 -> 11.33732734. Same input with B92 set to ='Vouchers costs'!B24: B92 -> 0.7866666667, B120 -> 46.00849788, B125 -> 11.00729644, which is 2.9% below the uncorrected 11.33732734."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

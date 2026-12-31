@@ -1,0 +1,94 @@
+{
+  "id": "vouchers-costs-b24-government-cost-per-household",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-r0088-r0136",
+  "category": "unit-mismatch",
+  "cells": [
+    "Vouchers costs!B24",
+    "Vouchers!B92"
+  ],
+  "claim": "The government cost labelled 'per person served' (Vouchers costs!B24, and the identical figure imported into Vouchers!B92) adds two per-household costs without dividing by the household size, as the NGO's cost in rows 18 and 19 does; it is $0.59 per household offered a voucher, which is $0.126 per person, so the government cost used in the funging block is 4.7 times too large.",
+  "evidence": [
+    {
+      "cell": "Vouchers costs!A24",
+      "value": "Annual govt. cost per person served (i.e., person's HH offered voucher)"
+    },
+    {
+      "cell": "Vouchers costs!B24",
+      "formula": "=B22+B23*B10"
+    },
+    {
+      "cell": "Vouchers costs!B24",
+      "value": 0.593769419
+    },
+    {
+      "cell": "Vouchers costs!A22",
+      "value": "Storage/Staff time per HH calendar/vouchers distribution (annualized)"
+    },
+    {
+      "cell": "Vouchers costs!B22",
+      "formula": "=0.1*(12/18)"
+    },
+    {
+      "cell": "Vouchers costs!C22",
+      "value": "Rough guess based on $0.10 per distribution every 18 months"
+    },
+    {
+      "cell": "Vouchers costs!A23",
+      "value": "Storage/Staff time per water treatment distributed (annualized)"
+    },
+    {
+      "cell": "Vouchers costs!B23",
+      "formula": "=0.1*12"
+    },
+    {
+      "cell": "Vouchers costs!C23",
+      "value": "Rough guess based on $0.10 per monthly treatment distributed"
+    },
+    {
+      "cell": "Vouchers costs!B17",
+      "value": 4.7
+    },
+    {
+      "cell": "Vouchers costs!B18",
+      "formula": "=B5/B17"
+    },
+    {
+      "cell": "Vouchers costs!B19",
+      "formula": "=B14*B10/B17"
+    },
+    {
+      "cell": "Vouchers costs!B20",
+      "formula": "=sum(B18:B19)"
+    },
+    {
+      "cell": "Vouchers!A92",
+      "value": "Government costs per person served (i.e., person's HH offered voucher)"
+    },
+    {
+      "cell": "Vouchers!B92",
+      "value": 0.593769419
+    },
+    {
+      "cell": "Vouchers!B120",
+      "formula": "=(B89*B109)+B113*B92*10000"
+    }
+  ],
+  "expected": "The government cost per person served should be the two per-household costs divided by the household size in B17, the way rows 18 and 19 turn the NGO's per-household costs into per-person ones: (B22+B23*B10)/B17 = 0.1263.",
+  "proposed_fix": [
+    {
+      "cell": "Vouchers costs!B24",
+      "formula": "=(B22+B23*B10)/B17"
+    }
+  ],
+  "explanation": "The costs tab works out each cost per household and then per person. For the NGO: row 5 is the calendar and voucher cost per household and row 14 the water treatment cost per redeeming household; rows 18 and 19 divide them by the household size (=B5/B17 and =B14*B10/B17), and row 20 sums them into the 'Annual cost per person served' that Vouchers!B54 reads. For the government the same two steps are meant, under the heading 'Government cost per person served (i.e., person's HH offered voucher)'. Row 22 is the staff and storage cost 'per HH calendar/vouchers distribution': $0.10 per distribution every 18 months, and a calendar goes to a household (row 4, the NGO's own distribution cost, is $0.10 'per household'). Row 23 is the cost 'per water treatment distributed': $0.10 per monthly bottle, 12 a year, and a bottle goes to a household. Row 24 then adds them with the redemption rate, =B22+B23*B10, and stops: there is no division by B17. The result, 0.5938, is the government cost per household offered a voucher per year, under a label that says per person. Per person it is 0.5938/4.7 = 0.1263. The figure matters because the Vouchers tab sets it beside the NGO's per-person cost: B92 (labelled 'Government costs per person served') feeds B98 and B120, where it is multiplied by 10,000 alongside B54. B92 is an import from a workbook that is not public (its cell 'Costs!B24'), not a link to this tab, but it holds exactly the same 0.593769419 to every stored digit, and its note points to this tab's A24:B24, so the imported cell carries the same formula; correcting this tab alone will not move the model until B92 reads it (filed separately as vouchers-b92-imports-instead-of-costs-tab). Innocent readings considered: (1) that the $0.10 figures are per person. Row 22's label says 'per HH', and a calendar or a bottle of chlorine is given to a household, not to each member. (2) That 'person served' means the household. The label spells out 'person's HH offered voucher', and rows 16 to 20, under the same wording, divide by household size. (3) That government staff cost is meant to be large: at 0.59 against the NGO's 1.21 per person the government would bear a third of the programme's cost for handing out a calendar every 18 months and a bottle a month, where the stated guesses come to 59 cents per household per year against the NGO's $5.67 per household, about a tenth. I reached these cells from Vouchers!B92 in my unit; they belong to the unit vouchers-costs-r0001-r0035, which I did not audit.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py. Step 1, this tab: Vouchers costs!B24 set to =(B22+B23*B10)/B17 gives 0.593769419 -> 0.1263339189; Vouchers!B92 keeps its stored import and no result moves. Step 2, the model: Vouchers!B92 set to 0.1263339189: B98 0.593769419 -> 0.1263339189, B120 34.7268293 -> 7.388687084, B121 42.92260032 -> 16.13122094, B123 486.2768826 -> 513.068262, and the output cell B125 14.51572784 -> 15.31547051 (+5.51%); Vouchers locations!K4 47.82338317 -> 50.458208 (+5.51%). With the cost basis of rows 117 to 120 corrected as well (vouchers-b117-funging-mixes-cost-bases), B125 is 15.34382664 (+5.70%). B60 and B136 do not depend on B92."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
