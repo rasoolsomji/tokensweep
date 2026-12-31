@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 946 of 1392 |
+| Units audited at least once | 947 of 1392 |
 | Units audited by two model families | 400 of 1392 |
 | Findings | 856 |
 | Confirmed twice | 70 |
@@ -53,7 +53,7 @@ Cost-effectiveness models.
 | [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 1 of 10 | 0 of 10 | 4 | 0 of 4 |
 | [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 3 of 15 | 0 of 15 | 7 | 0 of 7 |
 | [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 3 of 23 | 0 of 23 | 5 | 0 of 5 |
-| [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 2 of 21 | 0 of 21 | 7 | 0 of 7 |
+| [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 3 of 21 | 0 of 21 | 7 | 0 of 7 |
 | [`aim-digital-self-help`](aim-digital-self-help/README.md) | Ambitious Impact, "Treating depression with guided digital self-help programs", S5 CEA (2025) | 2 | 4 of 14 | 0 of 14 | 15 | 0 of 15 |
 | [`aim-education-information`](aim-education-information/README.md) | Ambitious Impact, "2024 SDG – CEA – #48 – Education information" | 2 | 2 of 2 | 0 of 2 | 5 | 0 of 5 |
 | [`aim-kangaroo-care`](aim-kangaroo-care/README.md) | Ambitious Impact, "2024 - Replication - #25 Kangaroo care (KC) - S5 CEA" | 2 | 4 of 11 | 0 of 11 | 3 | 0 of 3 |
