@@ -1,0 +1,49 @@
+{
+  "unit": "simple-cea-r0001-r0052",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Every formula row of the tab, reference by reference, against the row of CEA Main or LeverageFunging it restates. Rows 6 to 11 (cohort, shares, cost per child, cost per cohort) read CEA Main rows 4, 5 and 50 for their own column and reproduce CEA Main row 53. Rows 13 to 18: see the finding on G13:G14; H13:H14 read C24 and C25; rows 16 and 17 read rows 21 and 13 for their own column; G18:H18 equal CEA Main!B30:C30 (0.1772995432, 1.04834999). Rows 20 to 22: arithmetic on the rows above, the under-five moral weight from Moral weights!B2 and the benchmark from 'CEA Main'!B63:C63; F22 is the cost-weighted mean of G22:H22, which is total under-five deaths times the weight over total cost over the benchmark (6.228569499), and has no counterpart in the main tab. Rows 24 to 26 divide CEA Main rows 34, 36 and 38 by row 31 for their own column; rows 28 to 31 turn those into shares that add to one. Rows 33 and 34 read CEA Main!B42 and B43 (column C of the main tab holds the same two values by formula). Rows 35 and 36 read LeverageFunging rows 115 and 112:113 over row 111. Row 38: G38, H38 and F38 equal CEA Main!B67, C67 and C68 to every digit shown (5.375393934, 10.33784163, 9.264793619), so the row left empty for it, 'Difference compared to final estimates from main CEA' (row 40, label only), would be zero. Row 39: compared with CEA Main!C87 and C88, see the two reviews. Then changed inputs one at a time with recalc.py and compared Simple CEA!F38:H38 with CEA Main!C68, B67, C67: Moral weights!B2 = 100, CEA Main!C19 = 1.3, CEA Main!B12 = 0.9, CEA Main!B43 = -0.1, LeverageFunging!B42 = 0.2, LeverageFunging!B44 = 0.1, LeverageFunging!B38 = 0.004 and CEA Main!B6 = 0.5 all leave the two tabs equal; CEA Main!B29 and CEA Main!B63:C63 do not (see the dismissed leads). Rows 47 to 52: the best guesses G and K read rows 10, 13, 14, 16 and 17 of the right column, O and S read $F$38; recomputed all eighteen typed results (see the finding). Compared the tab with the Simple CEA of GiveWell's New Incentives model (sources/11WUg59i_k), which has the same row labels and which this tab is evidently adapted from. After my own pass, read the leads: tested the handoffs on G13:G14 (two, filed here), G39:H39 (reviewed, not refiled) and F22 (above), and the dismissed lead on G36:H36.",
+  "not_checked": "The percentile guesses typed in F, H, J and L of rows 47 to 52 are judgement values with no source in the workbook; I checked only that each pair brackets its best guess and that the 25th percentile is the one giving the lower cost-effectiveness. The cells of other tabs that this tab reads were checked only as being the right cells; their own values belong to their units. I did not work out which revision of the model separates the typed percentile results from today's figures.",
+  "findings": [
+    "simple-cea-g13-reads-total-and-spacer",
+    "simple-cea-n47-percentile-results-stale"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Simple CEA!G18:H18",
+      "suspicion": "Deaths averted before age five are G15*G16*G17, without the 'Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease' that CEA Main!B30 multiplies by ('CEA Main'!B29, typed 1). With CEA Main!B29 = 0.9 the two tabs part and move in opposite directions: CEA Main!C68 9.264793619 -> 8.619551228, Simple CEA!F38 9.264793619 -> 9.577279142 (G18:H18 do not move, while rows 24 to 26 divide by the main tab's row 31, which does). With G18:H18 set to =G15*G16*G17*'CEA Main'!B29 the simple tab follows exactly (F38 8.619551228).",
+      "why_dismissed": "The template does the same: in GiveWell's New Incentives model (sources/11WUg59i_k) Simple CEA!I16 is =I13*I14*I15 while 'Main CEA'!I50 is =I38*I45*I48*$H49, H49 being the same ratio, also 1. The same construction in the sister model suggests a simplification made on purpose while the ratio is 1, not a slip of this workbook. No number is affected today. For a person: if B29 is ever moved from 1, the simple tab will be wrong and in the wrong direction."
+    },
+    {
+      "cells": "Simple CEA!G22:H22",
+      "suspicion": "The simple tab divides by the benchmark in 'CEA Main'!B63:C63, so it follows a change in it, while the main tab's final results do not: with CEA Main!B63:C63 = 0.004, Simple CEA!F38 9.264793619 -> 7.759264656 and CEA Main!C68 stays 9.264793619.",
+      "why_dismissed": "The simple tab is the one that behaves correctly; the divergence comes from the benchmark typed as 0.00335 inside LeverageFunging rows 121 and 123, which is already filed (leveragefunging-b121-cash-benchmark-typed). The same test moves CEA Main!C87 (5699.579809 -> 4773.39809) through C69, a consequence of that finding."
+    },
+    {
+      "cells": "Simple CEA!G36:H36",
+      "suspicion": "The funging adjustment sums LeverageFunging rows 112 and 113 and the leverage adjustment reads row 115; row 114 (scenario 3) is in neither.",
+      "why_dismissed": "Row 114 is zero whatever its probability, because the scenario 3 rows it multiplies are typed zeros. recalc.py with LeverageFunging!B44 = 0.1: Simple CEA!F38 and CEA Main!C68 both go to 9.347467774. An earlier auditor reached the same conclusion."
+    },
+    {
+      "cells": "Simple CEA!N52:T52",
+      "suspicion": "The results for vaccine efficacy move one group at a time (N52 and P52 for high coverage, R52 and T52 for low), although efficacy is one parameter shared by both groups ('CEA Main'!C10 is =$B10, and J52 and L52 copy F52 and H52). Moving both together would give a wider range, and moving it in the main model would also change the death rate among the unvaccinated in row 18.",
+      "why_dismissed": "How to present a sensitivity table is the authors' choice, and the note on N42 says only 'holding all other parameters constant'. Not a mechanical slip. The staleness of the same cells is in the finding."
+    },
+    {
+      "cells": "Simple CEA!C40",
+      "suspicion": "The row 'Difference compared to final estimates from main CEA' has a label and no cells.",
+      "why_dismissed": "An unfilled row, not a wrong one; the difference it would show is zero today (F38 equals CEA Main!C68). Had it been filled it would not have caught row 39, which matches no main-tab cell."
+    },
+    {
+      "cells": "Simple CEA!C15",
+      "suspicion": "Unit and type tags that do not fit: row 15 is a number of children tagged '%', and rows 24 to 36 are formulas tagged 'input'.",
+      "why_dismissed": "Tags carried over from the New Incentives Simple CEA (the same tags are there); imprecise tags are not reportable."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Choices made where the instructions left one. (1) Both findings already filed on this tab's cells were written by my own model; I was asked to review them and did, saying in each that it is a repeat look and how far my own pass got before I read the record. (2) For the typed sensitivity results I used impact 'small' on the ground that stored figures are wrong today though nothing reads them, as earlier records in this project do. (3) For G13:G14 I used 'latent' although the input that would expose it ('CEA Main'!B6) is described in the README as zero on purpose; the basis says so. Tools: validate.py has no way to quote an empty cell in evidence (I wanted to quote 'CEA Main'!B27 as empty and left it out). The target README could say that the Simple CEA is adapted from the Simple CEA tab of sources/11WUg59i_k; it settled one of my suspicions and bears on both filed findings about row 39. One correction to a record of mine was made with a short script that rewrote that one file, before validation; the other edits were made by hand.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

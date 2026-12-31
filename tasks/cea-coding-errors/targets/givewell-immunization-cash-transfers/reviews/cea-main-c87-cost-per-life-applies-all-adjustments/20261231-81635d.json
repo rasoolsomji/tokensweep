@@ -1,0 +1,45 @@
+{
+  "finding": "cea-main-c87-cost-per-life-applies-all-adjustments",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Same model as the author, so this is a repeat look and not an independent confirmation. I audited the Simple CEA as a unit and had been told this finding's title beforehand. My own row check did not reach the point: I compared Simple CEA!G39:H39 with CEA Main!C87 factor by factor, found the inclusion/exclusion factor the same in both ((1+G33), where G33 = F33 = 'CEA Main'!B42, against (1+C42)), and did not question it until I read the record. Checked afterwards from the snapshot. InclusionExclusion column N is headed 'Impacts cost per life saved estimates? (if excluded)' and marks rows 24, 25, 27, 29 to 33, 35, 37 and 38 'Yes' and rows 26, 28, 34 and 36 '-'; the four unmarked rows are the two morbidity rows, treatment costs and economic losses averted, and investment of income increases, 0.06 + 0.007 + 0.06 + 0.05 = 0.177 of the 0.223. M109 =SUMIFS(M20:M38,N20:N38,\"Yes\") is 0.046, its ranges fit this block, and trace.py shows nothing reads it. So the workbook holds a subtotal made for exactly these rows and the rows use the full total. The record cites GiveWell's 2023 and 2021 New Incentives tabs; the April 2024 New Incentives model in sources/11WUg59i_k, whose Simple CEA this workbook's Simple CEA is adapted from, shows the same intent a third time: 'Main CEA'!I252, 'Total supplemental intervention-level adjustment affecting lives saved', sums only part of the adjustments (0.061 against the full 0.328 in H227), feeds the 'Overall adjustment for program outcomes' in row 254, and that is what the template's 'Final cost per life saved' divides by. So in the template the cost per life saved, in the main tab and in the simple tab, uses the lives-saved subtotal, and here both use the total. Innocent readings I tried: a note on rows 87 and 88 (none; they are marked 'For reference only', which does not say which adjustment is meant); that the 'Yes' flags are an unmaintained leftover (they are filled for every row of the block and M109 was written for it). I agree with the category and with 'large' for C88, which the README names as an output cell. On the Simple CEA cells the proposed formula keeps the (1+G24) term that the other finding on those cells questions; the two corrections are independent, as the record says.",
+  "impact_check": "recalc.py with the record's three proposed formulas: CEA Main!C87 5699.579809 -> 6664.040255 (+16.9%), C88 4461.8954 -> 5216.919765 (+16.9%), Simple CEA!G39 7837.449097 -> 9163.671363, H39 4190.871825 -> 4900.034648 (+16.9% each); CEA Main!C68 9.264793619 and C77 11.98477005 unchanged. As the workbook stands, InclusionExclusion!E26 = 0.3 (a morbidity guess): CEA Main!C42 0.223 -> 0.343, InclusionExclusion!M109 0.046 unchanged, C87 5699.579809 -> 5161.186749, C88 4461.8954 -> 4040.416344 (-9.45% each), Simple CEA!G39 7837.449097 -> 7064.078706, H39 4190.871825 -> 3797.541435. These match the record's figures.",
+  "evidence": [
+    {
+      "cell": "InclusionExclusion!M109",
+      "formula": "=SUMIFS(M20:M38,N20:N38,\"Yes\")"
+    },
+    {
+      "cell": "InclusionExclusion!M109",
+      "value": 0.046
+    },
+    {
+      "cell": "Simple CEA!F33",
+      "formula": "='CEA Main'!B42"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!E252",
+      "value": "Total supplemental intervention-level adjustment affecting lives saved"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!I252",
+      "formula": "=SUM($H218:$H226,I218:I226)"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!H227",
+      "value": 0.328
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Simple CEA!I42",
+      "formula": "=I19*('Main CEA'!I50/SUM('Main CEA'!I50,'Main CEA'!I63,'Main CEA'!I76,'Main CEA'!I89))/(1+'Main CEA'!I254)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
