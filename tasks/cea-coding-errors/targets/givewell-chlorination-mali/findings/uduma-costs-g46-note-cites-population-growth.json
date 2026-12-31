@@ -1,0 +1,64 @@
+{
+  "id": "uduma-costs-g46-note-cites-population-growth",
+  "snapshot": "7bc238f20dda",
+  "unit": "uduma-costs-r0041-r0062",
+  "category": "label-mismatch",
+  "cells": [
+    "Uduma costs!G46:G51"
+  ],
+  "claim": "The cell notes on G46:G51 (operating costs, 2029 to 2034) give the World Bank's rural population growth page as the source, but these rows apply 2% inflation, which the text of the same cells attributes to Uduma's estimates; the note is the one that belongs to the people-served rows G31:G36 and was carried over.",
+  "evidence": [
+    {
+      "cell": "Uduma costs!A46",
+      "value": "Estimated opex costs in 2029"
+    },
+    {
+      "cell": "Uduma costs!G46",
+      "value": "Rough estimate. In line with Uduma's estimates, we assume 2% inflation per year. "
+    },
+    {
+      "cell": "Uduma costs!C46",
+      "formula": "=SUM(C43*1.02)"
+    },
+    {
+      "cell": "Uduma costs!F51",
+      "formula": "=(F50*1.02)"
+    },
+    {
+      "cell": "Uduma costs!A31",
+      "value": "Estimated number of people served in 2029"
+    },
+    {
+      "cell": "Uduma costs!G31",
+      "value": "Rough estimate. Assumes population growth in Uduma-served locations of 1.5% - 1.7% a year, varying by country, based on the World Bank's estimates of rural population growth in each country in 2023. We assume no further growth in Uduma's customer numbers from expansion to new areas. "
+    },
+    {
+      "cell": "Uduma costs!C31",
+      "formula": "=SUM(C27*1.017)"
+    },
+    {
+      "cell": "Uduma costs!F31",
+      "formula": "=SUM(F27*1.015)"
+    },
+    {
+      "cell": "Uduma costs!G57",
+      "value": "Rough guess. Assumes 2% inflation per year"
+    },
+    {
+      "cell": "Uduma costs!C57",
+      "formula": "=SUM(C56*1.02)"
+    }
+  ],
+  "expected": "G46:G51 should carry no source note, or one that points to Uduma's inflation estimate. The World Bank rural population growth link belongs only on G31:G36.",
+  "proposed_fix": [],
+  "explanation": "Rows 46 to 51 hold operating costs for 2029 to 2034. Each is the year before times 1.02 in every column (C46 is =SUM(C43*1.02), where row 43 is 2028; rows 47 to 51 chain from the row above), and the text in column G says: 'In line with Uduma's estimates, we assume 2% inflation per year.' The cell note attached to each of G46:G51 reads 'Source: https://data.worldbank.org/indicator/SP.RUR.TOTL.ZG?locations=ML-BF-CI'. That is the same note, word for word, as on G31:G36, the rows for people served in 2029 to 2034, where it fits: the text there says the growth of 1.5% to 1.7% a year is 'based on the World Bank's estimates of rural population growth in each country in 2023', and the formulas use 1.017 for Mali, 1.016 for Burkina Faso and 1.015 for Cote d'Ivoire. So the workbook itself identifies the linked page as rural population growth by country, with figures of 1.5% to 1.7%. It cannot be the source of a single 2% inflation rate that the cell text credits to Uduma. The two blocks are built alike (same labels 'Estimated ... in 2029' to '2034', same first formula shape =SUM(C27*1.017) and =SUM(C43*1.02)), which points to the cost rows having been made from the people rows, with the text rewritten and the note left behind. I looked for a reading under which the note is meant: the monitoring rows 57 to 62 make the same 2% inflation assumption ('Rough guess. Assumes 2% inflation per year') and carry no note, and nothing in rows 46 to 51 uses a population growth rate. The formulas are consistent with the cell text, so only the note is out of place. An earlier audit left this as an untested lead; I checked it against the notes and formulas of both blocks.",
+  "impact": {
+    "size": "none",
+    "basis": "A cell note is read by no formula. Rows 46 to 51 apply the 2% that the cell text describes, so removing or replacing the note cannot change Uduma CEA!C2:I2 or any other number."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
