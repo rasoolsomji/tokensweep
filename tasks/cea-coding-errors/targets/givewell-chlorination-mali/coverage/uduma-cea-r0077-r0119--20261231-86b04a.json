@@ -1,0 +1,62 @@
+{
+  "unit": "uduma-cea-r0077-r0119",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Rows 79 to 96: checked the three subtotals' ranges (79:81, 85:86, 90:92), row 95 and row 96, and that row 109 uses row 75 plus row 96. Rows 100 to 113: traced row 100 into 'Uduma costs' row 18 and read that tab in full to follow it back (GiveWell's installation, monitoring and 15% of operating costs over ten years, divided by adjusted person-years; the ten-year and four-year sums cover the right year rows although 2028 sits before 2025 in both blocks); checked that F:I read columns C:F of 'Uduma costs' and F:I of LeverageFunging under matching headers (large-piped Mali, Mali, Burkina Faso, Côte d'Ivoire); recomputed G109, G110, G111 and G113 by hand, and C2, D2 and E2 from row 113 and the weights in 'Uduma costs' row 9. Row 112: all seven cells read 'Moral weights'!B3. Rows 116 to 119: the four shares use one denominator and sum to 1; row 53 is the development-effects row the Uduma columns use. Reference block K:M: checked K100:M100 against the cited cost workbook (sources/1cCwtsgnz-, Costs!B61:D61, headed Malawi, Uganda, Kenya): each column imports its own country and the stored values match. Readers: listed every formula in other tabs that reads 'Uduma CEA' and checked those on my rows ('Uduma simple CEA'!I9:K9, I30:K33, H37, I39:K39, I43:K43; LeverageFunging!F4:I4 and F31:I31): each takes the row its label names and its own country's column. As asked, compared columns F and G of the model formula by formula from row 5 to row 113. recalc.py: a 10% monitoring deduction in F85:I85 lowers every Uduma result and the simple CEA follows with its check row at 0. Then git pull, unit.py --leads (no leads, no findings on these rows) and pick.py --existing on the cells concerned.",
+  "not_checked": "The typed zeros in rows 79 to 92 are judgement inputs with no cell notes; I could not check them against anything. The unpublished Uduma figures behind 'Uduma costs' (installation costs, devices, customers, operating costs) cannot be checked. I read 'Uduma costs' and rows 5 to 75 of the model to follow references and compare columns, but did not audit them as units. The reference block K:M beyond row 100: most of it is #REF! and it feeds no Uduma column.",
+  "findings": [
+    "uduma-cea-f6-reads-unadjusted-mortality"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Uduma CEA!D2",
+      "suspicion": "Lead from an earlier audit: D2, headed 'Mali and Burkina Faso (large piped systems only)', averages the large-piped Mali column with the all-systems Burkina Faso column.",
+      "why_dismissed": "The note on D1 says Uduma only has large piped systems in Mali and Burkina Faso, and the cost tab is consistent with Burkina Faso's systems being large ones: 200,500 people on 64 devices (about 3,100 per device) against about 4,700 per device for Mali's large piped systems, 490 for Mali's other systems and 720 in Côte d'Ivoire. There is no separate large-piped Burkina Faso column anywhere in the workbook, so the all-Burkina Faso column is the only candidate and I cannot show the header means something else. The weights (Uduma costs C9 and E9) are the right ones for the two columns averaged."
+    },
+    {
+      "cells": "Uduma CEA!F79:I92",
+      "suspicion": "Every programme-specific downside adjustment is a typed 0 for Uduma, while the reference block has 10% for unrepresentative monitoring.",
+      "why_dismissed": "Judgement inputs for a pilot grant; nothing in the workbook says a non-zero value was intended. 'Uduma simple CEA'!H37 reads the Mali cell only, which an earlier audit recorded as the tab's single-value design. Left here for a person because the zeros have no notes."
+    },
+    {
+      "cells": "Uduma CEA!F116:F119, Uduma CEA!F101",
+      "suspicion": "Mechanical lead: these column F cells are read by nothing.",
+      "why_dismissed": "The simple CEA has no large-piped column, so nothing should read them; they are display figures built like their neighbours."
+    },
+    {
+      "cells": "Uduma CEA!K110:M110",
+      "suspicion": "The reference block subtracts the leverage figure (=K109-K106) where the Uduma columns multiply (=F109*(1+F106)).",
+      "why_dismissed": "The reference block imported an adjustment in units of value from a workbook that is not public; it shows #REF! and feeds nothing."
+    },
+    {
+      "cells": "Uduma CEA!F119:I119",
+      "suspicion": "Row 119 anchors the row of its numerator (F$53) where rows 116 to 118 do not.",
+      "why_dismissed": "Harmless: the formula is not filled down."
+    },
+    {
+      "cells": "Uduma CEA!F109:I109",
+      "suspicion": "A 10% downside deduction lowers the results by more than 10% (17% for Côte d'Ivoire).",
+      "why_dismissed": "Expected: the leverage and funging tab values other actors' spending against the programme's value per dollar (LeverageFunging row 31 reads row 109), so the relative cost of displaced spending grows when the programme's value falls."
+    },
+    {
+      "cells": "Uduma costs!C27:F36, Uduma costs!C42:F51",
+      "suspicion": "The year rows are out of order (2028 before 2025), so the four-year and ten-year sums might take the wrong years.",
+      "why_dismissed": "SUM(C27:C30) and SUM(C42:C45) cover 2028, 2025, 2026 and 2027, and the ten-year sums cover 2025 to 2034 once each."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Uduma costs!C5:F5",
+      "note": "Already noted by an earlier audit and still untested: the large-piped Mali column carries the same placeholder monitoring cost (968,428) as all of Mali, and every country carries the same amount whatever its size. With GiveWell's cost per person built on it, monitoring is 62% of the large-piped column's cost. The source column calls it a placeholder, so I did not file it."
+    },
+    {
+      "cells": "Uduma CEA!F6",
+      "note": "Filed from this unit as uduma-cea-f6-reads-unadjusted-mortality. Whoever audits rows 1 to 39 should review that finding, not file it again."
+    }
+  ],
+  "feedback": "The unit itself is clean; the one finding came from the column comparison, in a cell an earlier agent had left as an untested handoff for another unit. unit.py --leads shows handoffs only to the unit that contains the cells, so a later auditor who meets the same cell from another unit cannot see that it was already noticed; I knew of it only from the earlier agent's report. compare.py marks differences in values only: a pair of cells with different formulas and equal values (the case filed here) is not marked, so I compared formulas with rows.py --no-values instead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
