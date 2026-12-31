@@ -1,0 +1,57 @@
+{
+  "unit": "wo-5-sierra-leone-cea-r0151-r0201",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "All 22 formula cells of rows 151 to 201 and every typed number in them (column B and the distribution columns D to H, K, L). For each formula row I read the label and unit, then followed every reference with trace.py --brief: the cost totals (B152 =B142+B68+B57, B153 =B143+B69+B63, B154 expected cost per successful charity), the rural birth rate (B164), the DALYs per life saved (B165 uses ages 15, 30 and 45 of the standard inputs with the 55/35/10 weights of its note; B166 age 0; B167 the average of ages 0 and 5), and the maternal and neonatal chains (rural adjustment, effect size with the two validity adjustments, lives per birth, per person reached, per 1,000, DALYs). Every reference lands on the row its label names after the three-row offset from the main tab. Typed values: whence.py on B162:H199 (no informative matches); B162 0.03136 equals 'Other data tables'!I210 (31.36 per 1,000); B168 14.52173913 equals 33.4 times the 1/2.3 of the standard inputs tab and is the same in all six CEA tabs; the PERT and normal parameters of rows 169, 177 to 179 and 191 agree with column B and with the stored means. Then a comparison of the whole tab with 'Sierra Leone CEA': rows aligned by label, every cell of every column compared, the main tab's formulas rewritten to the 'wo <5' row numbers before comparing. The only differences are: the post-neonatal block (main rows 204 to 216) is absent; its term is dropped from B217, B219, B237, B238, B240, B250, B251 and B253; the main tab has three 'Check:' rows (155 to 157) that this tab lacks; B18 is typed here and looked up there (filed); N44 and N45 carry 'Over lifetime of charity' only here; C253 carries the 'output' tag only here; and two descriptions differ in wording (N81, N129). All other typed values and formulas, including columns D to H, K and L, are identical. As a check that the August 2024 update reached both tabs alike, I set maternal mortality back to 1120/100000 and the stillbirth rate to 0.231 in both tabs with recalc.py: the results return to 37.62 and 52.95, the 'OLD' figures typed in 'Update change log'!B19:C19, so nothing else was changed in one tab only. I also compared this tab with 'wo <5 Nigeria CEA' the same way to look for slips the two Sierra Leone tabs share: the formulas are the same construction throughout. Downstream I read rows 202 to 270 (stillbirths, totals, the four result blocks) and 'Update change log'!C20, which reads B247, the cost per DALY of this tab.",
+  "not_checked": "The typed values of rows 174, 177, 188 and 191 against Our World in Data and Prost et al. 2013, which are not in the repository; I only checked that they equal the main tab's. B169 (1.07) cites a GiveWell workbook that is not public. I did not re-derive the reach and cost formulas of rows 5 to 150 or the result blocks below row 201 beyond comparing them with the main tab and with the Nigeria twin; findings already on file for those rows (period 2 discounted twice, the 'ignoring counterfactuals' block, the 'per year' label) apply to this tab and were not retested.",
+  "findings": [
+    "wo-5-sierra-leone-cea-b18-population-typed-not-looked-up"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "wo <5 Sierra Leone CEA!B162",
+      "suspicion": "The national birth rate is a typed 0.03136, where the Nigeria and Guinea tabs look theirs up in 'Other data tables' (column I divided by 1,000). A revision of the table would not reach Sierra Leone.",
+      "why_dismissed": "The value equals 'Other data tables'!I210 (31.36) today, and the main Sierra Leone tab (B165) types it too, so the pair is consistent and nothing in the workbook shows the typing was unintended; the Sierra Leone tabs look like the earlier build. Left for a person: it is the same kind of typed copy as the growth rate in B19, already noted by another auditor."
+    },
+    {
+      "cells": "wo <5 Sierra Leone CEA!B163",
+      "suspicion": "The rural birth rate adjustment is 5% in column B, but its distribution is Normal with a 5% point of 0 and a 95% point of 0.2, whose mean is 10% (K163 = 0.1). One of the two looks off.",
+      "why_dismissed": "The same in all six CEA tabs, and other rows also have an expected value away from the distribution mean (B177 is 0.49 against a mean of 0.41). Only column B feeds the results and no note says which was meant. With 10% in B163 the birth rate, and so every benefit, would be 4.8% higher."
+    },
+    {
+      "cells": "wo <5 Sierra Leone CEA!B157:B158",
+      "suspicion": "Costs to government and to other charities are entered (0) and read by nothing.",
+      "why_dismissed": "Both are 0 and every result block is labelled as charity costs only; the same in all six tabs."
+    },
+    {
+      "cells": "wo <5 Sierra Leone CEA!B167",
+      "suspicion": "DALYs per post-neonatal life saved is still calculated here though the tab has no post-neonatal benefit.",
+      "why_dismissed": "Nothing reads it, which is what the variant calls for; a leftover row, not an error."
+    },
+    {
+      "cells": "wo <5 Sierra Leone CEA!J165",
+      "suspicion": "The unit of 'DALYs per maternal life saved' reads 'DALY/post-neonatal live saved'.",
+      "why_dismissed": "An imprecise unit tag over a correct formula, the same in the main tab; the task leaves these out."
+    },
+    {
+      "cells": "wo <5 Sierra Leone CEA!C253",
+      "suspicion": "The 'output' tag for the Monte Carlo software is on 'Cost to save a life (counting stillbirths)' here and not on the matching cell of the main tab (C269).",
+      "why_dismissed": "A tag for an external tool that no formula reads; it cannot be said from the workbook which tab is the intended one."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "wo <5 Sierra Leone CEA!B237",
+      "note": "With the post-neonatal term removed, 'Cost to save a child's life at scale' (and B250 in the NPV block) counts neonatal lives only, =B$233/((B$197)*B$230). That follows from the variant's definition; the label was kept from the main tab. Not tested further."
+    },
+    {
+      "cells": "wo <5 Sierra Leone CEA!B233",
+      "note": "'Cost per year when at scale' is participants times operating cost plus the annual fixed cost (=B231*B132+B67); it leaves out the yearly cost of training replacements for facilitator turnover (about 0.15 x 75 x $188, 0.4% of the total). The same in the main tab. Probably a simplification; I did not test it."
+    }
+  ],
+  "feedback": "The launch instructions asked for a full label-matched comparison of this tab with its main tab; I did it with a short read-only script over snapshot/cells (align column A with difflib, rewrite row numbers, compare). tools/compare.py takes two ranges but cannot align rows by label when blocks are missing; a tool that does this for sister tabs would have found the three filed 'wo <5' leftovers in one pass. Choice made: the typed birth rate (B162) is recorded as a dismissed lead and not filed, because both Sierra Leone tabs type it; the typed population (B18) is filed because only one tab of the pair types it. An earlier auditor of my model family left B18 as a handoff without filing; I filed it at medium confidence after showing with recalc.py that a table revision would move the 'wo <5' result the wrong way.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

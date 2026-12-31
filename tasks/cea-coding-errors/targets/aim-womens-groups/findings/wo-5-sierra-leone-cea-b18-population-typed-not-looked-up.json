@@ -1,0 +1,49 @@
+{
+  "id": "wo-5-sierra-leone-cea-b18-population-typed-not-looked-up",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "wo-5-sierra-leone-cea-r0151-r0201",
+  "category": "hardcoded-value",
+  "cells": [
+    "wo <5 Sierra Leone CEA!B18"
+  ],
+  "claim": "The population in 'wo <5 Sierra Leone CEA'!B18 is a typed 8420642, where the same cell of its main tab, 'Sierra Leone CEA'!B18, looks the figure up in 'Other data tables'; the two agree today, but a revision of the table would move the main tab and leave the 'wo <5' tab's reach where it is.",
+  "evidence": [
+    {
+      "cell": "wo <5 Sierra Leone CEA!B18",
+      "value": 8420642
+    },
+    {
+      "cell": "Sierra Leone CEA!B18",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"filter('Other data tables'!D:D,'Other data tables'!A:A=\"\"Sierra Leone\"\")\"),8420642.0)"
+    },
+    {
+      "cell": "Other data tables!D210",
+      "value": 8420642
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B32",
+      "formula": "=B18*B20*B31"
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B138",
+      "formula": "=NPV(B23,'Training timelines'!B5:DU5)"
+    }
+  ],
+  "expected": "The same lookup of Sierra Leone's population in 'Other data tables' that the main Sierra Leone tab has in B18, so that the two tabs of the pair always start from the same population.",
+  "proposed_fix": [
+    {
+      "cell": "wo <5 Sierra Leone CEA!B18",
+      "formula": "=IFERROR(__xludf.DUMMYFUNCTION(\"filter('Other data tables'!D:D,'Other data tables'!A:A=\"\"Sierra Leone\"\")\"),8420642.0)"
+    }
+  ],
+  "explanation": "The 'wo <5' tab is described as the Sierra Leone model without the benefit to children after the first month, so it should differ from 'Sierra Leone CEA' only where that benefit enters. I lined the two tabs up by row label and compared every cell of every column, with the main tab's formulas shifted to the 'wo <5' row numbers. Apart from the removed post-neonatal block, the term for it dropped from eight result formulas, three 'Check:' rows that only the main tab has, and some text, B18 is the only cell that differs: row 18, 'Population' (source 'Our World In Data', description 2021), is a formula in the main tab that filters 'Other data tables' column D for Sierra Leone, and a typed number in the 'wo <5' tab. The value is the same today (8420642, which is 'Other data tables'!D210), so no result is wrong now. B18 drives the reach (B32 =B18*B20*B31) and through it every cost and benefit of the tab. If the population table is updated, the main tab follows and the 'wo <5' tab does not, and it also becomes inconsistent with itself: its training cost comes from 'Training timelines' row 5, which is built from the main tab's reach, so the number of facilitators trained (B138) would rise with the new population while the tab's own facilitators needed at scale (B136) and people reached stay at the old one. Against calling this a slip: the Nigeria and Guinea tabs type the population in both the main and the 'wo <5' tab, so a typed population is the more common construction in this workbook, and an earlier auditor left this cell as a note for that reason. But in those pairs the two tabs are built the same way and cannot drift apart; in the Sierra Leone pair one tab follows the table and the other does not, and nothing in the definition of the variant accounts for the difference. The birth rate two blocks further down (B162 here, B165 in the main tab) is typed in both Sierra Leone tabs and is not part of this finding.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: putting the main tab's formula into B18 leaves 'Update change log'!C20 at 98.71881948. With a revised population in the table (recalc.py --set 'Other data tables!D210=9000000'): 'Update change log'!B20 (main tab) 56.11036581 -> 54.23019297 (-3.35%), while C20 ('wo <5' tab) goes 98.71881948 -> 98.75990065 (+0.0416%), the wrong way, because only its training cost moves ('wo <5 Sierra Leone CEA'!B138 160.4441919 -> 171.4830921 while B136 stays at 74.85015111). With the lookup also in 'wo <5 Sierra Leone CEA'!B18, C20 goes 98.71881948 -> 95.41090229 (-3.35%), in step with the main tab."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
