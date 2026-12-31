@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 998 of 1392 |
+| Units audited at least once | 999 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 944 |
+| Findings | 945 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 306 |
+| Unreviewed | 307 |
 
 ## Models
 
@@ -50,7 +50,7 @@ Cost-effectiveness models.
 | [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 30 of 31 | 3 of 31 | 24 | 0 of 24 |
 | [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 6 of 29 | 0 of 29 | 9 | 0 of 9 |
 | [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 3 of 16 | 0 of 16 | 3 | 0 of 3 |
-| [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 3 of 10 | 0 of 10 | 8 | 0 of 8 |
+| [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 4 of 10 | 0 of 10 | 9 | 0 of 9 |
 | [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 3 of 15 | 0 of 15 | 7 | 0 of 7 |
 | [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 4 of 23 | 0 of 23 | 7 | 0 of 7 |
 | [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 3 of 21 | 0 of 21 | 7 | 0 of 7 |
