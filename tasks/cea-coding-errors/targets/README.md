@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 993 of 1392 |
+| Units audited at least once | 994 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 928 |
+| Findings | 929 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 290 |
+| Unreviewed | 291 |
 
 ## Models
 
@@ -82,7 +82,7 @@ Cost-effectiveness models.
 | [`givewell-chlorination-mali`](givewell-chlorination-mali/README.md) | GiveWell, Uduma in-line chlorination CEA (February 2025) [public] | 2 | 12 of 22 | 0 of 22 | 24 | 0 of 24 |
 | [`givewell-chlorine-vouchers`](givewell-chlorine-vouchers/README.md) | GiveWell, Vouchers Water Quality CEA [February 2023] (public) | 2 | 5 of 20 | 0 of 20 | 11 | 0 of 11 |
 | [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 8 of 34 | 0 of 34 | 13 | 0 of 13 |
-| [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 13 of 34 | 0 of 34 | 19 | 0 of 19 |
+| [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 14 of 34 | 0 of 34 | 20 | 0 of 20 |
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 4 of 12 | 0 of 12 | 8 | 0 of 8 |
 | [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 4 of 13 | 0 of 13 | 10 | 0 of 10 |
 | [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 19 of 19 | 0 of 19 | 9 | 0 of 9 |
