@@ -1,0 +1,69 @@
+{
+  "unit": "baseline-mortality-r0001-r0042",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and recomputed every formula by hand. Rows 5 to 7 and 18 to 20: added the three age groups for each country and compared with the typed totals (Burkina Faso exact, Mali and Cote d'Ivoire 0.01 short), and read the three check formulas. Rows 11 to 13: checked the division by 100,000, the Burkina Faso adjustment against its note (9.4/15.2 - 1), and the typed 2021 rates against the pasted 2021 under-5 deaths in 'Water-linked mortality' (rate times population reproduces H51, H47 and H49 to every digit); the 2022 rates against the 2022 deaths (H59, H55, H57), which they match with a population 1% to 3% larger. Rows 24 to 26: checked that each weighted average takes its own row's 2022 rates and its own row's populations, and compared the implied over-5 deaths with 'Over-5 mortality scaling'!B14:D14 (2.6% to 3.9% apart, consistent with population growth). Rows 30 to 32: tested the lead on the typed 5-to-14 rates against the pasted 5-to-14 deaths (I46, I38, I42) and the 2021 populations (implied 2022 population 2.3% to 3.6% above 2021), and checked that C30:C32 equal the first term of B18:B20. Rows 35 to 42: traced each reference with trace.py (own country in every column), read the cells behind rows 37 to 40 in Uduma CEA, 'Over-5 mortality scaling' and 'Internal validity adjustments', and compared the 5-to-14 chain with the over-5 chain in Uduma CEA rows 18 to 26 term by term. Listed every formula in the workbook that reads this tab (19 cells, all in Uduma CEA rows 5, 6, 19, 48 and 59) and checked that each takes the row and country its label names. Ran whence.py on the typed populations and rates. Compared the over-5 internal validity reference with the November 2022 model in sources/1sppKf7uwB and with givewell-water-quality-2025. Then pulled, ran unit.py --leads and pick.py --existing, and tested both leads left for these rows.",
+  "not_checked": "The typed GBD populations and mortality rates against IHME's tools: whence.py finds none of them in sources/ (the few near matches are unrelated rows of other workbooks), and the notes say the rates come from a data explorer that is not public. They were checked only for consistency with the deaths pasted elsewhere in the workbook. The 2021 rates in B11:B13 and B24:C26 are read by nothing and were checked only where the workbook allowed (under-fives). I did not audit 'Internal validity adjustments' or Uduma CEA beyond the cells that rows 37 to 40 read.",
+  "findings": [
+    "uduma-cea-f22-over-5-adjustment-omits-bundled-treatments",
+    "baseline-mortality-e18-population-check-cannot-fail",
+    "baseline-mortality-b10-notes-say-per-live-births"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Baseline mortality!B30:B32",
+      "suspicion": "Lead left by another agent: the 5-to-14 mortality rates are typed inside formulas with no source and were not checked.",
+      "why_dismissed": "They are consistent with the workbook's own data: the pasted 2022 deaths at ages 5 to 14 ('Over-5 mortality scaling'!I46, I38, I42) divided by the typed rates give populations of 7.25, 6.42 and 7.39 million, 3.6%, 2.5% and 2.3% above the 2021 populations in C30:C32, which is ordinary growth. On 2021 populations the rates would be 122.8, 118.4 and 95.3 against the typed 118.55, 115.48 and 93.15. They cannot be checked against GBD here."
+    },
+    {
+      "cells": "Baseline mortality!B39:D39",
+      "suspicion": "Lead left by another agent: the 5-to-14 reduction uses the over-5 internal validity adjustment, which halves the Mills-Reincke share for everyone over five.",
+      "why_dismissed": "Using the over-5 adjustment for children aged 5 to 14 is a modelling choice, and Uduma CEA row 51 adds a separate 50% adjustment for that age group with its own note. What is wrong is the cell it reads: Uduma CEA row 22 holds only the Mills-Reincke component and omits the bundled-interventions adjustment. That is filed as uduma-cea-f22-over-5-adjustment-omits-bundled-treatments."
+    },
+    {
+      "cells": "Baseline mortality!B41:D41",
+      "suspicion": "The 5-to-14 chain leaves out the plausibility cap adjustment (Uduma CEA row 24) that the over-5 chain in Uduma CEA rows 25 and 26 multiplies by.",
+      "why_dismissed": "Not filed because the cap is switched off in the Uduma columns: Uduma CEA!F11:I11 are empty, the imports that fed the caps show #REF!, and row 24 is 1. A person may still want to know what would happen if a cap were entered: with Uduma CEA!G11 = 0.05, G12 falls 44% and the over-5 reduction G26 falls 37%, but 'Baseline mortality'!B41 rises 12.3% (0.1749 to 0.1964), because the Mills-Reincke adjustment rises when the under-5 reduction falls and nothing applies the cap. With B41:D41 multiplied by 'Uduma CEA'!G24, B41 falls 37% like the over-5 figure and G2 is 7.273 against 7.372 as written."
+    },
+    {
+      "cells": "Baseline mortality!D5:D7, Baseline mortality!D30:D32",
+      "suspicion": "Population shares are for 2021 while the mortality rates they multiply are for 2022.",
+      "why_dismissed": "Stated in the headers and in the notes on B4 and C29 (2021 was the latest population available); shares of the population move little in a year."
+    },
+    {
+      "cells": "Baseline mortality!F24:F26",
+      "suspicion": "The 2022 rates for ages 5 to 19 and 20 and over are averaged with 2021 population weights, and the 2021 rate for ages 20 and over (C24:C26) is a quarter to a half higher than the 2022 one.",
+      "why_dismissed": "The weights are the latest populations in the workbook, as the notes say. The 2021 rates are read by nothing; the fall between the years is in the pasted GBD deaths too (all-age deaths in Mali are 233,833 for 2021 and 196,148 for 2022 in 'Water-linked mortality'), so it comes from the source."
+    },
+    {
+      "cells": "Baseline mortality!E12",
+      "suspicion": "The Burkina Faso adjustment is derived from mortality at 1 to 59 months but applied to all under-5 mortality.",
+      "why_dismissed": "The note on E10 says so itself and discusses the uncertainty."
+    },
+    {
+      "cells": "Baseline mortality!B11:B13, Baseline mortality!B24:C26",
+      "suspicion": "Mechanical lead: typed numbers that no formula reads.",
+      "why_dismissed": "They are the 2021 rates, kept beside the 2022 ones the model uses."
+    },
+    {
+      "cells": "Baseline mortality!D18:D20",
+      "suspicion": "Mechanical lead: empty cells inside filled rows.",
+      "why_dismissed": "Column D has no header in this block; nothing is missing."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Uduma CEA!F22:I22",
+      "note": "For whoever audits Uduma CEA rows 1 to 39 or the 'Internal validity adjustments' tab: uduma-cea-f22-over-5-adjustment-omits-bundled-treatments is filed on these cells from the Baseline mortality unit. Please review it instead of filing it again."
+    },
+    {
+      "cells": "Internal validity adjustments!F7:H8",
+      "note": "Rows 7 and 8 of the Results block still read columns F:H of row 35, which are empty since the Mills-Reincke block was rebuilt in columns C:E, so row 8 ('Internal validity adjustment for over-5 mortality') shows 0 and the headers in row 4 still name ILC and DSW programmes. Uduma CEA!K22:M22 read these zeros. I did not audit the tab."
+    }
+  ],
+  "feedback": "Three choices the instructions left to me. (1) I did not file the missing plausibility cap in the 5-to-14 chain, because it rests on an input row the authors have left empty; it is recorded above with figures in case a maintainer reads 'plausible input' more widely than I did. (2) I filed the reversed check cells although nothing reads them and the mismatch they hide is 0.01, because the slip is certain and a check that cannot fail is worse than no check. (3) I filed the 'per 100,000 live births' wording as a label-mismatch and not as an imprecise unit tag, because per birth and per person in the age group are different quantities and the model's formulas are only right for the second. Another helper is auditing 'Internal validity adjustments' in this target at the same time and may file the row 22 slip too; pick.py --existing cannot show findings in open pull requests. unit.py lists 'reads_tabs' but the fault here lay one step behind a cell the unit reads: trace.py showed the label of the cell read (Uduma CEA row 22), and only reading that cell's own formula showed it took one factor of a two-factor adjustment.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

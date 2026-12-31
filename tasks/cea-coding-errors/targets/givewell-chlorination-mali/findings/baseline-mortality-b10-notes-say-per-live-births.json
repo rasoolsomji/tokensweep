@@ -1,0 +1,75 @@
+{
+  "id": "baseline-mortality-b10-notes-say-per-live-births",
+  "snapshot": "7bc238f20dda",
+  "unit": "baseline-mortality-r0001-r0042",
+  "category": "label-mismatch",
+  "cells": [
+    "Baseline mortality!B10",
+    "Baseline mortality!C10",
+    "Baseline mortality!A22",
+    "Baseline mortality!A28"
+  ],
+  "claim": "The notes on B10, C10, A22 and A28 describe the mortality rates as deaths 'per 100,000 live births', but the figures are annual deaths per 100,000 people in the age group (2,208 for Mali's under-fives in 2021 is exactly the pasted under-5 deaths divided by the under-5 population), and the formulas use them that way.",
+  "evidence": [
+    {
+      "cell": "Baseline mortality!B10",
+      "value": "Under-5 mortality rate, 2021 (GBD)"
+    },
+    {
+      "cell": "Baseline mortality!B11",
+      "value": 2207.967701
+    },
+    {
+      "cell": "Baseline mortality!B5",
+      "value": 4580380.25
+    },
+    {
+      "cell": "Water-linked mortality!H51",
+      "value": 101133.3165
+    },
+    {
+      "cell": "Baseline mortality!B12",
+      "value": 2137.974703
+    },
+    {
+      "cell": "Baseline mortality!B6",
+      "value": 4106465
+    },
+    {
+      "cell": "Water-linked mortality!H47",
+      "value": 87795.18295
+    },
+    {
+      "cell": "Baseline mortality!D11",
+      "formula": "=C11/100000"
+    },
+    {
+      "cell": "Baseline mortality!D10",
+      "value": "Annualized rate, 2022"
+    },
+    {
+      "cell": "Uduma CEA!G13",
+      "formula": "=G5*G6*G12*100000"
+    },
+    {
+      "cell": "Baseline mortality!A22",
+      "value": "Mortality rate (national estimates)"
+    },
+    {
+      "cell": "Baseline mortality!A28",
+      "value": "5 - 14 year old deaths averted"
+    }
+  ],
+  "expected": "The four notes should say the rates are annual deaths per 100,000 population of the age group (under 5; 5 and over; 5 to 14), not per 100,000 live births.",
+  "proposed_fix": [],
+  "explanation": "The note on B10 reads 'This represents estimated annual under-5 mortality rate per 100,000 live births in 2021', the note on C10 says the same for 2022, the note on A22 says 'estimated annual over-5 mortality rate per 100,000 live births in 2022' and the note on A28 'estimated annual 5 - 14 year old mortality rate per 100,000 live births in 2022'. The figures are not per live birth. The workbook lets this be checked for 2021: Mali's B11 (2,207.967701) times the under-5 population in B5 (4,580,380.25), divided by 100,000, is 101,133.3165, which is the number of under-5 deaths in Mali in 2021 pasted in 'Water-linked mortality'!H51, to every digit; Burkina Faso's B12 times B6 gives 87,795.18, the figure in H47, and Cote d'Ivoire's gives H49 in the same way. So the rate is deaths in a year divided by the population of the age group. A mortality rate per live births is a different and much larger number for under-fives (the usual under-5 mortality rate, the chance of dying before age five, is around 10,000 per 100,000 live births in Mali), and for people over five or aged 5 to 14 a rate per live births has no meaning. The model treats the figures as what they are: D11 divides by 100,000 under the header 'Annualized rate', and Uduma CEA row 13 multiplies that annual rate by the share of the population under five, which is right for a rate per person in the age group and would be wrong for a probability per birth. So the numbers and formulas are right and the wording of the four notes is not. I am filing it, small as it is, because a reader who takes the notes at their word would conclude that rows 13 and 25 of the model apply a per-birth probability as an annual per-person rate. The 2022 figures and the rates for older ages cannot be recomputed exactly here, because the workbook has no 2022 populations, but they bear the same relation to the pasted 2022 deaths with a population 1% to 4% larger than in 2021.",
+  "impact": {
+    "size": "none",
+    "basis": "The notes sit on header cells that no formula reads. The rates and every formula that uses them are right as they stand; rewording the notes cannot change Uduma CEA!C2:I2."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
