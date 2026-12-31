@@ -1,0 +1,76 @@
+{
+  "unit": "wo-5-nigeria-cea-r0096-r0149",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "Read every row of the unit (rows 96 to 149: training cost total, operating costs per session and per participant, variable costs in net present value, sense checks) and said for each what the label claims and in what unit. Traced every reference of column B with trace.py --brief (B97 to B148) and checked each lands on the row its formula needs: B104 and B114 on the $/NGN rate of row 72, B116 on the facilitator to supervisor ratio of row 76, B97 on the three per-facilitator subtotals (rows 77, 84, 95), B135 and the sense checks on reach at scale (B30), participants per 1,000 (B48), group size and groups per facilitator, B137 on the Nigeria block of Training timelines (row 11, years 1 to 124) and the cost reach discount rate B21, B139 on the cost-discounted reach B42. Recomputed the unit arithmetic by hand (session counts, $/session, $/participant/yr). Recomputed the mean and median columns K and L from the p05 and p95 of every Normal and LogNormal row of the tab by script: all agree with the row 4 formula (the PERT rows show #N/A, as the README says). Twin comparison, the main purpose of this cycle: aligned all 327 rows of this tab with the 343 rows of 'Nigeria CEA' by their column A labels (a read-only script; the alignment is rows 1 to 153 at the same number, 154 to 200 three rows lower in the main tab, 201 on sixteen rows lower) and compared every cell of every column, typed values exactly and formulas after moving each same-tab row reference by the offset; also the cell notes. Result: rows 1 to 153, which contain this unit, are identical in every cell (compare.py on A96:P149: 864 pairs, 0 differ). All differences in the whole tab: (1) the main tab's three 'Check: ... % of total' rows 154 to 156 are absent here (display rows, nothing reads them); (2) the post-neonatal block, main rows 204 to 216, is absent, and its terms are dropped from eight formulas (B217, B219, B237, B238, B240, B250, B251, B253 here), each of which reads the right rows after the offset; (3) B174 holds =917/100000 where the main tab has =1047/100000 (already filed as wo-5-nigeria-cea-b174-maternal-mortality-not-updated), and the values downstream differ accordingly; (4) B203 is a typed 0.0225 where the main tab has =22.5/1000, the same value; (5) the 'Was: ...' remarks in column P of those two rows exist only in the main tab; (6) the text under the results names B247 here and B263 there. No formula in this tab still points at a main-tab row number, and no difference was found in the distribution columns D to H anywhere, which answers the earlier handoff on B174:B214. Compared the unit's rows with the Sierra Leone and Guinea tabs (same formulas, row numbers shifted by one in Sierra Leone; within these rows the typed values differ only in the two salaries and their labels). Followed results down to rows 150 to 153 (total costs) and across to Training timelines rows 7 to 11. Measured with recalc.py: the B136 formula with a non-zero starting reach, with and without the correction; the effect of this tab's and the main tab's B134 and B29 on B137, B138 and Update change log!D20:E20; the size of the one-year difference in discounting convention in B137. Then pulled, ran unit.py --leads (no handoffs or findings on these rows), searched the coverage records for handoffs naming this tab, and ran pick.py --existing on every cell filed.",
+  "not_checked": "The typed salaries (1,235,600 and 2,878,300 naira), the travel figures inside B106 (0.12, 0.15, 0.24 dollars and 18, 22, 25) and the group sizes inside B124 (29, 37, 24) against their sources, none of which is in the repository; whence.py finds nothing for them, as expected. The judgement inputs (12 sessions a year, 12 supervisors per program manager, 60,000 dollar program manager, 0.5 dollar recruitment, 15% turnover) beyond their descriptions. The Training timelines tab beyond rows 7 to 11. For the rest of the Nigeria pair outside this unit I did the cell-by-cell twin comparison only, not a row-by-row audit of what each formula should be.",
+  "findings": [
+    "wo-5-nigeria-cea-b136-people-subtracted-from-facilitators",
+    "wo-5-nigeria-cea-o103-salary-links-are-sierra-leones"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "wo <5 Nigeria CEA!B134:B137",
+      "suspicion": "This tab's facilitator turnover (B134) is read by nothing, and its training count B137 reads Training timelines row 11, which is built from the main tab 'Nigeria CEA' (its rows 26, 27, 31, 36, 48, 109, 124 and 134). So this tab's own turnover, timing, coverage, group size and session inputs drive its operating costs but not its training costs.",
+      "why_dismissed": "Not filed: the target's README describes it as the workbook's structure (the 'wo <5' tabs take the number of facilitators from Training timelines, which reads the main tab), all those inputs are identical in the two tabs today (the twin comparison found no difference in rows 1 to 153), and the variant is defined as the same programme with one benefit left out, so the authors may well regard the shared timeline as intended. For a person to judge, the recalc.py figures: setting this tab's B134 to 0.3 leaves B137 (654.88) and Update change log!E20 (45.68) unchanged, while setting 'Nigeria CEA'!B134 to 0.3 moves this tab's B137 to 1045.09 and E20 to 46.05 (+0.80%); doubling this tab's coverage B29 to 4% doubles B139 and B140 and leaves B137 and B138 where they were."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!B137",
+      "suspicion": "NPV() discounts the first year of the timeline by one period (1/(1+r)), while the template's reach formulas give year 1 a weight of 1 and use (1-r)^(year-1); training costs are therefore discounted one year more than the participants they serve.",
+      "why_dismissed": "A convention of the template, the same in all six tabs, and small: multiplying B137 by (1+B21) moves B137 654.88 -> 675.09 and Update change log!E20 45.68 -> 45.70 (+0.04%). The use of the effective rate B21 (cost discount rate less population growth and rural change) on a timeline computed from today's population is consistent with how the participants in B139 are treated."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!N97",
+      "suspicion": "The description of the training cost total says there is one facilitator per group, so the cost per group equals the cost per facilitator; B109 has each facilitator running 21 groups.",
+      "why_dismissed": "A remark left from an earlier design (row 3 explains the move to travelling facilitators). The number is labelled and used per facilitator (B138 multiplies it by facilitators trained), so no figure is misdescribed."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!B106",
+      "suspicion": "The description says 'Sumproduct of Tables 5 and 6' but the formula is the plain average of three products, =average(0.12*18,0.15*22,0.24*25); and the source is a study of Sierra Leone used in a Nigeria tab.",
+      "why_dismissed": "The report is not in the repository, so the six typed figures and how they should be combined cannot be checked. The same formula and link are in all six tabs, so the Sierra Leone study is used for all three countries on purpose or by default: a choice of source, not a slip the workbook can show. Units are consistent as dollars per km times km per hour."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!D101:E101",
+      "suspicion": "Venue hire has a 5% point of 0.5 and a 95% point of 0 around an expected 0: the bounds are reversed.",
+      "why_dismissed": "The row names no distribution in column C, so the simulation does not use the bounds; nothing in column B reads them. Same in all six tabs."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!E124",
+      "suspicion": "The group size's upper bound is a typed 45 (1.5 times the expected 30) where its lower bound is the formula B124*0.5 and other rows use twice the expected value; the distribution's median is then 26, below the expected 30.",
+      "why_dismissed": "A judgement about the range, the same in all six tabs; column B does not depend on it."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!N110",
+      "suspicion": "The description of the 12 sessions a year says '20 run in Sinha et al.'.",
+      "why_dismissed": "Reads as a comparison with one trial, not as the source of the value; B109's description derives monthly meetings. A parameter choice."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!B203",
+      "suspicion": "Twin comparison: the stillbirth rate is typed 0.0225 here and =22.5/1000 in the main tab, whose column P records that it was 0.225 before August 2024.",
+      "why_dismissed": "Same value in both tabs; only the way of entering it differs."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Guinea CEA!J80",
+      "note": "The unit tag of the trainer salary in the Guinea tab reads NGN/yr, where rows 103 and 113 of the same tab read GNF/yr; the value (100,561,900) is plainly in Guinean francs. A leftover of the Nigeria tab, seen while comparing salary rows across countries; an imprecise unit tag, so not filed. Whoever audits these rows may want to check that B81 uses Guinea's rate (it reads B$72, the Guinea rate)."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!J80",
+      "note": "Same NGN/yr tag on the Guinea trainer salary as in 'Guinea CEA'!J80."
+    },
+    {
+      "cells": "Training timelines!B9:DU9",
+      "note": "The scaling row trains the yearly increase in facilitators from year B26+1 to year B27, so if the starting reach ('Nigeria CEA'!B28, suggested 0) were set above zero, the facilitators needed for that starting reach would never be trained or costed. Latent with B28 = 0; I did not audit the tab. Related to finding wo-5-nigeria-cea-b136-people-subtracted-from-facilitators."
+    },
+    {
+      "cells": "wo <5 Nigeria CEA!B162:E162",
+      "note": "Seen in passing outside my rows: the rural birth rate adjustment has expected value 0.05 but a Normal distribution with 5% and 95% points 0 and 0.2, whose mean (K162) is 0.1. Same in the main tab. Probably a judgement about a skewed range; not tested."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) The two findings list the cells of every tab that carries the slip (six tabs for B136, the two Nigeria and two Guinea tabs for the salary links) because one cause is one finding, although I was told that another helper is comparing the Guinea pair at the same time; if that helper files the same points for the Guinea cells, the two are duplicates to merge. (2) I filed B136 although nothing reads it, because the unit error is demonstrable and the input that exposes it is one the template invites the user to change; drop it if an unread display row counts as untidy. (3) I did not file the 'wo <5' tab's dependence on the main tab's training timeline, because the README presents it as structure; the figures are under leads_dismissed. Tools: a label-aligned comparison of two tabs whose rows are offset (formulas compared after shifting row references) had to be done with a script of my own; compare.py only handles ranges at fixed positions. Something like compare.py --align-by A would make twin-tab checks routine. unit.py --leads did not show the earlier handoff on 'wo <5 Nigeria CEA'!B174:B214 because it lies outside this unit's rows, which is as designed, but the handoff concerned the whole tab comparison; I found it by reading the coverage records' handoffs as the brief suggested.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
