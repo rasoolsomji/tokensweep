@@ -1,0 +1,58 @@
+{
+  "id": "main-cea-d45-conversion-description-on-discount-row",
+  "snapshot": "9fdab1602390",
+  "unit": "main-cea-r0001-r0059",
+  "category": "label-mismatch",
+  "cells": [
+    "Main CEA!D45:E45"
+  ],
+  "claim": "The description and source beside the discount rate for impacts (row 45) read 'DALY value assigned to doubling consumption for one person for one year' with a link to the moral weights of a GiveWell model; they describe the constant in the row above (B44, one year of doubled consumption to DALYs), whose own description and source cells are empty.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A44",
+      "value": "One year of doubled consumption to DALYs [fixed]"
+    },
+    {
+      "cell": "Main CEA!B44",
+      "formula": "=1/2.5"
+    },
+    {
+      "cell": "Main CEA!A45",
+      "value": "Discount rate for impacts [1.4% for health, 4% for icome/other]"
+    },
+    {
+      "cell": "Main CEA!B45",
+      "value": 0.04
+    },
+    {
+      "cell": "Main CEA!D45",
+      "value": "DALY value assigned to doubling consumption for one person for one year"
+    },
+    {
+      "cell": "Main CEA!E45",
+      "value": "https://docs.google.com/spreadsheets/d/1epyGHcuM9A7YjtddVpEPByBs_lxFY5fh1FQbVLlPneA/edit#gid=171561146"
+    },
+    {
+      "source": "1epyGHcuM9",
+      "cell": "Moral weights!A3",
+      "value": "Value assigned to doubling consumption for one person for one year"
+    },
+    {
+      "source": "1epyGHcuM9",
+      "cell": "Moral weights!R3",
+      "value": 0.4
+    }
+  ],
+  "expected": "The description and link in D45:E45 belong in D44:E44, beside the conversion constant they describe; row 45 should say where the 4% discount rate comes from, or nothing.",
+  "proposed_fix": [],
+  "explanation": "Row 44 holds the template's fixed conversion between a year of doubled consumption and DALYs, =1/2.5 = 0.4, with nothing in its description and source columns. Row 45 holds the discount rate for impacts, a typed 4%, and beside it D45 says 'DALY value assigned to doubling consumption for one person for one year' and E45 links the 'Moral weights' tab of a 2019 GiveWell model (sources/1epyGHcuM9; the link's gid is that tab). That tab's row 3 is 'Value assigned to doubling consumption for one person for one year', its 'Conventional' column R3 is 0.4, and the note on R3 gives the reasoning (a DALY valued at 2.5 times annual consumption). So the text and the link are the source of B44's 1/2.5, sitting one row too low, on a quantity they do not describe. A reader checking the 4% discount rate is sent to a table of moral weights, and the conversion constant looks unsourced. Another model by the same publisher that cites the same tab puts this description and link on its conversion row (aim-structured-pedagogy, 'CEA Rwanda' row 66, 'GiveWell moral weight: Doubled years of income equivalent in DALYs'). Both values are right as they stand: B44 matches the cited cell and I am not questioning the discount rate. Innocent reading considered: that the link is meant to source the discount rate, since the same GiveWell workbook has a 4% discount rate among its user inputs. The description names the consumption-doubling weight, not a discount rate, and the link points at the Moral weights tab, not at the inputs.",
+  "impact": {
+    "size": "none",
+    "basis": "D45 and E45 are text that no formula reads. B44 and B45 are correct as they stand; moving the description cannot change Main CEA!B269:B270."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "main-cea-b38-staff-salaries-left-out-of-fixed-costs",
+  "snapshot": "9fdab1602390",
+  "unit": "main-cea-r0001-r0059",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!B38",
+    "Main CEA!B120",
+    "Main CEA!B121",
+    "Main CEA!B132",
+    "Main CEA!B22:B23"
+  ],
+  "claim": "The core staff salaries worked out in rows 17 to 20 ($23,472 a year) are added into 'Total fixed costs' in B22 (first year) and B23 (ongoing), but nothing reads those two totals: B38 'Total fixed costs when at scale' and the timing cells B120, B121 and B132 read the pre-salary lines B14 and B15, so the salaries never reach the model.",
+  "evidence": [
+    {
+      "cell": "Main CEA!A17",
+      "value": "Core staff salaries"
+    },
+    {
+      "cell": "Main CEA!B18",
+      "formula": "=3*2*INDEX('Data Median salaries'!G:G,MATCH(B4,'Data Median salaries'!A:A,0))"
+    },
+    {
+      "cell": "Main CEA!B19",
+      "formula": "=3*529*12"
+    },
+    {
+      "cell": "Main CEA!B20",
+      "formula": "=average(B18:B19)"
+    },
+    {
+      "cell": "Main CEA!B20",
+      "value": 23471.61721
+    },
+    {
+      "cell": "Main CEA!A21",
+      "value": "Total fixed costs"
+    },
+    {
+      "cell": "Main CEA!A22",
+      "value": "First year"
+    },
+    {
+      "cell": "Main CEA!B22",
+      "formula": "=B20+B14"
+    },
+    {
+      "cell": "Main CEA!B22",
+      "value": 153471.6172
+    },
+    {
+      "cell": "Main CEA!A23",
+      "value": "Ongoing"
+    },
+    {
+      "cell": "Main CEA!B23",
+      "formula": "=B20+B15"
+    },
+    {
+      "cell": "Main CEA!B23",
+      "value": 303471.6172
+    },
+    {
+      "cell": "Main CEA!A38",
+      "value": "Total fixed costs when at scale"
+    },
+    {
+      "cell": "Main CEA!B38",
+      "formula": "=B15"
+    },
+    {
+      "cell": "Main CEA!B38",
+      "value": 280000
+    },
+    {
+      "cell": "Main CEA!B120",
+      "formula": "=B$14"
+    },
+    {
+      "cell": "Main CEA!B121",
+      "formula": "=B$15"
+    },
+    {
+      "cell": "Main CEA!B132",
+      "formula": "=B$15"
+    }
+  ],
+  "expected": "B38, B121 and B132 should read the ongoing total B23, and B120 the first-year total B22, so that the staff salaries the tab works out are part of the fixed costs the model charges.",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B38",
+      "formula": "=B23"
+    },
+    {
+      "cell": "Main CEA!B120",
+      "formula": "=B$22"
+    },
+    {
+      "cell": "Main CEA!B121",
+      "formula": "=B$23"
+    },
+    {
+      "cell": "Main CEA!B132",
+      "formula": "=B$23"
+    }
+  ],
+  "explanation": "The fixed-cost section has two parts. Rows 14 to 16 are the template's operational costs ($130,000 in the first year, $280,000 a year at scale). Rows 17 to 20, which the authors added, estimate the salaries of three core staff two ways (twice the country's median wage, and a teacher's salary from Glassdoor) and average them: B20 = $23,472 a year. Rows 21 to 23 then add the two parts under the heading 'Total fixed costs': B22 'First year' =B20+B14 = $153,472 and B23 'Ongoing' =B20+B15 = $303,472. trace.py shows B22 and B23 are read by no cell, and B20 only by those two. The rows that carry fixed costs into the model skip the totals: B38, labelled 'Total fixed costs when at scale', is =B15 (280,000), and the timing block reads B$14 for the cost at the start of the scaling period (B120) and B$15 for the cost at its end and in the ongoing period (B121, B132). So the workbook shows two different figures under the same name, total fixed costs at scale: 303,472 in B23 and 280,000 in B38, and only the lower one is used. The formulas in B38, B120, B121 and B132 are the unmodified template (the sister models that have no salary block read the operational lines in the same way); when the salary block and its totals were added here the references were not moved on to the totals. A sister model that also added a line to its fixed costs did rewire the cell: in aim-air-quality-monitoring, 'Total fixed costs when at scale' is =B12+B18. Innocent reading considered: that the suggested $130,000 and $280,000 are meant to cover core staff already, so that the salary rows are only a cross-check. Nothing says so, the description on B18 presents the three staff as a cost of this programme, and rows 22 and 23 add the salaries to those figures, which would be double counting under that reading and makes no sense as a cross-check. The effect is tiny because fixed costs are 0.4% of the at-scale cost (B93), which is why it went unnoticed. I am not questioning either salary estimate.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B38 =B23, B120 =B$22, B121 =B$23 and B132 =B$23: B38 280000 -> 303471.6172, B120 130000 -> 153471.6172, B87 72219639.97 -> 72243111.59 (+0.0325%), B93 (share of costs that are fixed) 0.003877 -> 0.004201; Main CEA!B270 44.90226592 -> 44.9184665 (+0.0361%) and B269 22.27059102 -> 22.26255876 (-0.0361%). The check cell beside the timeline's fixed-cost total (C243) stays '$', so the timeline follows the closed formulas."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
