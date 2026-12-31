@@ -1,0 +1,102 @@
+{
+  "id": "effects-f67-averages-stop-before-malaysia",
+  "snapshot": "4e8ac80051bb",
+  "unit": "effects-r0050-r0080",
+  "category": "range-error",
+  "cells": [
+    "Effects!F67:F72",
+    "Effects!F75:F80"
+  ],
+  "claim": "The twelve 'Average / Overall' cells in Effects!F67:F72 and F75:F80 average columns G to P only, so they leave out the last country column, Q (Malaysia), which is filled in every one of these rows; every other country average in the tab, and the averages of the same rows in Results!F7:F12, run from G to Q.",
+  "evidence": [
+    {
+      "cell": "Effects!F67",
+      "formula": "=AVERAGE(G67:P67)"
+    },
+    {
+      "cell": "Effects!F67",
+      "value": 0.1139328791
+    },
+    {
+      "cell": "Effects!F75",
+      "formula": "=AVERAGE(G75:P75)"
+    },
+    {
+      "cell": "Effects!F75",
+      "value": 11393.28791
+    },
+    {
+      "cell": "Effects!Q2",
+      "value": "Malaysia"
+    },
+    {
+      "cell": "Effects!Q67",
+      "formula": "=Q54-$F$63-$F$62"
+    },
+    {
+      "cell": "Effects!Q67",
+      "value": 0.1148485628
+    },
+    {
+      "cell": "Effects!Q75",
+      "formula": "=Q67*Reach!$F$4"
+    },
+    {
+      "cell": "Effects!Q75",
+      "value": 11484.85628
+    },
+    {
+      "cell": "Effects!F54",
+      "formula": "=AVERAGE(G54:Q54)"
+    },
+    {
+      "cell": "Effects!F54",
+      "value": 0.1140161231
+    },
+    {
+      "cell": "Effects!F43",
+      "formula": "=AVERAGE(G43:Q43)"
+    },
+    {
+      "cell": "Results!F7",
+      "formula": "=AVERAGE(G7:Q7)"
+    },
+    {
+      "cell": "Results!F7",
+      "value": 11401.61231
+    },
+    {
+      "cell": "Results!Q7",
+      "formula": "=Effects!Q75"
+    },
+    {
+      "cell": "Results Table!D12",
+      "formula": "=Effects!F67"
+    },
+    {
+      "cell": "Results Table!D12",
+      "value": 0.1139328791
+    }
+  ],
+  "expected": "Each of the twelve cells should average all eleven country columns of its own row, G to Q, as the averages in rows 34 to 59 of the same tab and in Results!F7:F12 do.",
+  "proposed_fix": [
+    {
+      "cell": "Effects!F67:F72",
+      "formula": "=AVERAGE(G67:Q67)"
+    },
+    {
+      "cell": "Effects!F75:F80",
+      "formula": "=AVERAGE(G75:Q75)"
+    }
+  ],
+  "explanation": "Column F of Effects is headed 'Average / Overall' and the country columns run from G (India) to Q (Malaysia). Rows 67 to 72 (total net DALYs and WELLBYs per person treated) and rows 75 to 80 (the same per year) each hold one formula pattern across G:Q, so Malaysia is filled in all twelve rows (Q67 = 0.1148485628, Q75 = 11484.85628). The F cells of these twelve rows are =AVERAGE(G67:P67) and so on: the range ends at P (Ethiopia). Every other average of country columns in the tab ends at Q: F34, F36:F41, F43:F48 and F54:F59. Two comparisons inside the workbook show the result. First, because the two disbenefit inputs F62 and F63 are both 0, row 67 equals row 54 in every country column, yet F54 (eleven countries) is 0.1140161231 and F67 (ten countries) is 0.1139328791. Second, Results!G7:Q7 copy Effects!G75:Q75 and Results!F7 averages G7:Q7, giving 11401.61231, where Effects!F75, the average of the same row, gives 11393.28791. I looked for a reason to leave Malaysia out of these rows and found none: there is no note on the cells, Malaysia's cells are ordinary formulas and not a dash, and the Results tab includes Malaysia in its average of the very same figures. The likely cause is that the Malaysia column was added after these averages were written and the other rows were extended. Costs!F32:F34 also average G:P, but there only column G holds a number (H:Q hold a dash), so nothing is left out there. The cells F67:F72 are read by the hidden report table 'Results Table'!D12:E14 (effect per person by method); F75:F80 are read by nothing, since Results takes the country columns and averages them itself.",
+  "impact": {
+    "size": "small",
+    "basis": "The stored numbers are wrong today but reach no output cell, so the size is given as small for the cells themselves and the headline results do not move. recalc.py with F67:F72 set to =AVERAGE(G67:Q67) and F75:F80 to =AVERAGE(G75:Q75), filled down: Effects!F67 0.1139328791 -> 0.1140161231, F69 0.1409409701 -> 0.1410439473, F72 0.5383945059 -> 0.5387878787, F75 11393.28791 -> 11401.61231, F77 14094.09701 -> 14104.39473, F80 53839.45059 -> 53878.78787 (all twelve +0.0731%); 'Results Table'!D12 0.1139328791 -> 0.1140161231, D14 0.1409409701 -> 0.1410439473, E14 0.5383945059 -> 0.5387878787 (+0.0731%); Results!F17:Q17 and Results!F20:Q20 unchanged (F17 97.25096175, F20 25.45836695). The gap is small only because Malaysia's values lie close to the mean of the other ten; it would grow with any change that moves Malaysia away from them."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

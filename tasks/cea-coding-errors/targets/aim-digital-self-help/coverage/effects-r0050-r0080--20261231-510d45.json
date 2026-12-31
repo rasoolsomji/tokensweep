@@ -1,0 +1,66 @@
+{
+  "unit": "effects-r0050-r0080",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "Read every row of the unit (Effects rows 50 to 80) and traced every formula pattern with trace.py --brief: rows 54 to 59 (effect per person discounted for the years to reach scale), rows 67 to 72 (net of the two disbenefit inputs), rows 75 to 80 (times Reach!F4, people recruited per year), the F averages of all eighteen rows, and F53. Each of these rows holds one pattern across the eleven country columns G:Q, every cell reads its own column or a $-fixed cell, and no country column is empty or typed. Checked which columns hold countries (G India to Q Malaysia, the same in Effects, Costs and Results) and listed every AVERAGE and SUM range in Effects, Costs and Results by pattern: all country averages run G:Q except Effects!F67:F72 and F75:F80 (filed) and Costs!F32:F34 (harmless, see leads). Followed the unit into Results: G7:Q12 read Effects!G75:Q80 in their own columns, G15:Q20 divide their own column's cost by their own column's benefit, F5:Q5 read Costs!F3:Q3, and the F averages of Results rows 7 to 12 and 15 to 20 cover G:Q. Also followed F67:F72 into the hidden 'Results Table'!D12:E14. Checked the discount term against Costs!G6 and G39 (both tabs raise one minus their rate to 'Tractability & Counterfactuals'!F7), the label references in A54:A56, A62, A67:A69 and A75:A77, and that the duration F51 enters each method once (Effects!F18:F19 for Method 2, 'Effects WHO Step-by-Step'!U for Method 1) and is not applied again in rows 54 to 59. Compared the timeline rows with the same template rows in aim-maternal-care-training, aim-palliative-pain-relief and aim-sugary-drinks-tax. Typed values F51, F52, F62 and F63 were read against their descriptions.",
+  "not_checked": "The values behind the rows my unit reads (Effects rows 5 to 48, Reach!F4, 'Tractability & Counterfactuals'!F7, the discount rates) were only glanced at; they belong to other units. whence.py was not run: the four typed values in the unit are a duration of 1, a delay of 0 and two zeros, all judgement values, and sources/ holds only a table of years of life lost. Costs and Cost Conversions were looked at only for the range of their averages and for the discount term.",
+  "findings": [
+    "effects-f67-averages-stop-before-malaysia"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effects!F52",
+      "suspicion": "The delay on impact (typed 0) is read by no formula: rows 54 to 59 raise the discount factor to $F$53 (years to reach scale) only, though the description in B54 says to discount for the delay on impact 'and/or' the delay in reaching scale.",
+      "why_dismissed": "Template-wide and not a slip of this workbook: aim-maternal-care-training keeps the same delay row with no value and discounts by the years to scale only, and aim-palliative-pain-relief drops the row. The value here is 0, so nothing is wrong today. Figures for a person: with F52 = 1 nothing changes; with the exponent written as ($F$53+$F$52), Effects!G54 0.1136593632 -> 0.1120681321 and Results!F17 97.25096175 -> 98.63180705 (+1.42%)."
+    },
+    {
+      "cells": "Effects!G70:Q72, Effects!F62:F63",
+      "suspicion": "Rows 67 to 72 all subtract the same two inputs, F62 (health disbenefits per person per year) and F63 (cost per beneficiary per year), from DALY rows and from WELLBY rows alike, with no conversion (the model uses 3.82 WELLBYs per DALY elsewhere), and after discounting.",
+      "why_dismissed": "Both inputs are 0 and neither has a unit in column E, so the workbook cannot show which rows would be wrong; the description says the author expects no disbenefit, and subtracting a money cost from DALYs is how Ambitious Impact's template is built. Left for a person. Figures: with F62 = 0.01, Effects!G69 0.1406026165 -> 0.1306026165 (-7.11%) and G72 0.5371019952 -> 0.5271019952 (-1.86%), so Results!G17 rises 7.66% and Results!G20 only 1.9% and the two results stop being in the ratio 3.82."
+    },
+    {
+      "cells": "Effects!E54:E55",
+      "suspicion": "The unit cells read 'Assumptions & Guidance'!B8 and B9, which are empty, where E56 reads B7 ('DALY'); the two cells show nothing.",
+      "why_dismissed": "A real slip of a filled-down reference, but only a blank unit tag on rows whose labels already say 'in DALYs'; TASK.md excludes unit tags. The cells should read 'Assumptions & Guidance'!B7."
+    },
+    {
+      "cells": "Effects!G54:Q59",
+      "suspicion": "The description gives FV(-discount rate, years of impact, -impact per year) for an effect spread over years; the formulas do not use FV or F51.",
+      "why_dismissed": "F51 (1 year) is already multiplied into both methods upstream, so using it again here would count it twice, and FV over one year changes nothing. Whether a longer duration should be discounted year by year is a modelling matter."
+    },
+    {
+      "cells": "Effects!F53",
+      "suspicion": "Mechanical lead: the row label does not match the label of the cell it reads.",
+      "why_dismissed": "Column A of 'Tractability & Counterfactuals' row 7 is the same label, 'Number of years to reach at-scale delivery/policy implementation'; the lead compared the description column."
+    },
+    {
+      "cells": "Costs!F32:F34",
+      "suspicion": "These three averages also stop at column P.",
+      "why_dismissed": "Only column G holds a number in those rows (H:Q hold a dash, which AVERAGE ignores), so nothing is left out."
+    },
+    {
+      "cells": "Results!F15:F20",
+      "suspicion": "Column F averages the eleven countries' cost-effectiveness ratios; it is not the average cost over the average benefit (Results!F5/F9 would give about 95.6 against 97.25 in F17).",
+      "why_dismissed": "A choice of summary, stated in the header 'Average / Overall' and in the target's README."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Results Table!D8:E8, Results Table!D16:E16, Results Table 2!L19:L23",
+      "note": "These cells of the two hidden report tables hold #REF! (D8:E8 and D16:E16 are =#REF!; L19:L23 read a tab 'Attrition Rates Discount from Kaya Guides Data' that no longer exists). The tabs have no units and nothing reads them; I could not say from the workbook what the cells should contain, so nothing is filed."
+    },
+    {
+      "cells": "Tractability & Counterfactuals!B7",
+      "note": "F7 (5) is used as the years to reach scale in Effects!F53, Costs!G6, G39 and F11, and Reach!B3:B4 speak of year 5; the description in B7 instead describes running for 4 years before shutting down if unsuccessful. Looks like a description written for a different row; not checked further."
+    },
+    {
+      "cells": "Effects!F49, Reach!F93",
+      "note": "Two stray formulas with no label: Effects!F49 is =F21 (an empty cell) and Reach!F93 is =F94/F3 (value 0). Nothing reads either that I saw; for whoever audits those rows."
+    }
+  ],
+  "feedback": "Choices made where the instructions left room: (1) impact of the filed finding is given as small, following the coordinator's convention for a stored number that is wrong today but reaches no output cell; the change is 0.07% and the headline results do not move. (2) The unconverted disbenefit inputs in rows 70 to 72 and the unread delay F52 were left as leads and not filed, as the cautious choice. (3) I looked at the snapshots of three sister targets to compare the template rows, but not at their findings.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
